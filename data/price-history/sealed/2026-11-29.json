@@ -99,8 +99,8 @@
       "EU": 10000
     },
     "LGC|Pre-Rift Event Kit": {
-      "EU": 4000,
-      "US": 4999
+      "EU": 80500,
+      "US": 112500
     },
     "LGC|Pre-Rift Kit": {
       "CA": 3350,
@@ -189,7 +189,7 @@
       "CA": 4500,
       "SG": 4359,
       "UK": 2500,
-      "US": 2140
+      "US": 2468
     },
     "OGN|Sealed": {
       "EU": 140000
@@ -242,7 +242,7 @@
       "CA": 100408,
       "EU": 54980,
       "UK": 50999,
-      "US": 56798
+      "US": 56797
     },
     "RAD|Booster Pack": {
       "AU": 999,
@@ -260,7 +260,7 @@
       "US": 1957
     },
     "RAD|Bundle Case": {
-      "US": 29000
+      "US": 28999
     },
     "RAD|Champion Deck": {
       "EU": 2990
@@ -270,9 +270,8 @@
       "US": 499
     },
     "RAD|Pre-Rift Event Kit": {
-      "CA": 4995,
       "EU": 60500,
-      "US": 3300
+      "US": 42500
     },
     "RAD|Pre-Rift Kit": {
       "AU": 5000,
@@ -416,8 +415,7 @@
     },
     "SFD|Pre-Rift Event Kit": {
       "CA": 190000,
-      "EU": 9743,
-      "US": 10499
+      "US": 130000
     },
     "SFD|Pre-Rift Kit": {
       "CA": 190000,
@@ -508,9 +506,7 @@
       "US": 560
     },
     "UNL|Pre-Rift Event Kit": {
-      "CA": 4999,
-      "EU": 4500,
-      "US": 3499
+      "US": 67495
     },
     "UNL|Pre-Rift Kit": {
       "AU": 6900,
@@ -574,8 +570,7 @@
     },
     "VEN|Pre-Rift Event Kit": {
       "CA": 100000,
-      "EU": 3500,
-      "US": 3000
+      "US": 53999
     },
     "VEN|Pre-Rift Kit": {
       "AU": 4500,
