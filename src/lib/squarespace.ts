@@ -104,15 +104,32 @@ function jsonUrl(base: string, pathWithQuery: string): string {
   return u.toString();
 }
 
+/** Why the last getJson returned null, for the import log (status, content type or error). */
+export let lastSquarespaceFailure = "";
+
 async function getJson(url: string): Promise<any | null> {
+  lastSquarespaceFailure = "";
   for (let attempt = 0; attempt < 2; attempt++) {
     if (attempt > 0) await sleep(REQUEST_DELAY_MS * 4);
     try {
-      const r = await fetch(url, { headers: UA, redirect: "follow", cache: "no-store", signal: AbortSignal.timeout(45_000) });
-      if (r.status === 404 || r.status === 429) return null;
-      if (r.ok) return await r.json();
-    } catch {
-      // retried once
+      const r = await fetch(url, { headers: { ...UA, Accept: "application/json" }, redirect: "follow", cache: "no-store", signal: AbortSignal.timeout(45_000) });
+      const type = r.headers.get("content-type") ?? "";
+      if (r.status === 404 || r.status === 429) {
+        lastSquarespaceFailure = `HTTP ${r.status}`;
+        return null;
+      }
+      if (!r.ok) {
+        lastSquarespaceFailure = `HTTP ${r.status} (${type || "no content type"})`;
+        continue;
+      }
+      const text = await r.text();
+      try {
+        return JSON.parse(text);
+      } catch {
+        lastSquarespaceFailure = `HTTP ${r.status}, not JSON (${type || "no content type"}, starts "${text.slice(0, 60).replace(/\s+/g, " ")}")`;
+      }
+    } catch (e) {
+      lastSquarespaceFailure = `fetch failed: ${(e as Error)?.message ?? e}`;
     }
   }
   return null;
@@ -151,7 +168,7 @@ export async function fetchSquarespaceStoreProducts(store: RetailerInfo, paths: 
       if (page > 1) await sleep(REQUEST_DELAY_MS);
       const json = await getJson(jsonUrl(store.base, next));
       if (!json) {
-        console.warn(`  ⚠ ${store.name}: could not read ${next} — keeping this store's existing rows.`);
+        console.warn(`  ⚠ ${store.name}: could not read ${next} (${lastSquarespaceFailure || "unknown"}) — keeping this store's existing rows.`);
         return [];
       }
       const got = parseSquarespacePage(json, store.base);
