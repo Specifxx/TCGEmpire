@@ -27,3 +27,32 @@ test("the bar re-reads the clock in the browser and is never a pop-up", () => {
   assert.match(src, /Date\.now\(\)/);
   assert.doesNotMatch(src, /position:\s*["']?fixed|className="[^"]*\bfixed\b|window\.open|<dialog/);
 });
+
+test("LAST CHANCE runs only in the final stretch of TCGplayer's sale and counts down to its end", async () => {
+  const { lastChanceOn, formatCountdown } = await import("../src/lib/bf-mode");
+  assert.equal(lastChanceOn(Date.parse("2026-11-29T19:59:59Z")), false);
+  assert.equal(lastChanceOn(Date.parse("2026-11-30T12:00:00Z")), true);
+  assert.equal(lastChanceOn(Date.parse("2026-12-01T03:59:59Z")), true);
+  assert.equal(lastChanceOn(Date.parse("2026-12-01T04:00:00Z")), false);
+  assert.ok(BF_MODE.lastChance < BF_MODE.end);
+  assert.equal(formatCountdown(31 * 3600e3 + 5 * 60e3 + 9e3), "31h 05m 09s");
+  assert.equal(formatCountdown(12 * 60e3 + 5e3), "12m 05s");
+  assert.equal(formatCountdown(-5), "0s");
+});
+
+test("the LAST CHANCE card never navigates by itself, counts down off the sale's end, and opens only when nobody is typing", () => {
+  const src = readFileSync("src/components/TcgSalePopup.tsx", "utf8");
+  assert.match(src, /BF_MODE\.end - Date\.now\(\)/);
+  assert.match(src, /typingTarget\(document\.activeElement\)/);
+  assert.match(src, /prefers-reduced-motion/);
+  assert.doesNotMatch(src, /window\.open|location\.(href|assign|replace)\s*=/);
+});
+
+test("LAST CHANCE can never outlive TCGplayer's sale, and the bar only flashes it where the sale link is carried", async () => {
+  const { lastChanceOn } = await import("../src/lib/bf-mode");
+  const { tcgSaleOn } = await import("../src/components/TcgSaleChip");
+  for (let t = BF_MODE.lastChance - 3600e3; t < BF_MODE.end + 3600e3; t += 15 * 60e3) {
+    if (lastChanceOn(t)) assert.equal(tcgSaleOn(t), true, new Date(t).toISOString());
+  }
+  assert.match(readFileSync("src/components/BfModeBar.tsx", "utf8"), /Boolean\(ad\) && lastChanceOn/);
+});
