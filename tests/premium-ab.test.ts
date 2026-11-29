@@ -2,17 +2,18 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { PAB1, PAB_BOOT, pabActive, pabArm, pabKey } from "../src/lib/premium-ab";
+import { PAB1, PAB2, PAB_BOOT, PAB_TESTS, pabActive, pabArm, pabCurrent, pabKey } from "../src/lib/premium-ab";
 
 // Premium team test P1 (ops/premium/tests.md): /premium, Mon 30 Nov to Mon 7 Dec 2026.
 
 test("P1 runs exactly Monday 30 Nov to Monday 7 Dec 2026, 00:00 UTC", () => {
   assert.equal(new Date(PAB1.start).toISOString(), "2026-11-30T00:00:00.000Z");
   assert.equal(new Date(PAB1.end).toISOString(), "2026-12-07T00:00:00.000Z");
-  assert.equal(pabActive(PAB1.start - 1), false);
-  assert.equal(pabActive(PAB1.start), true);
-  assert.equal(pabActive(PAB1.end - 1), true);
-  assert.equal(pabActive(PAB1.end), false);
+  assert.equal(pabActive(PAB1.start - 1, PAB1), false);
+  assert.equal(pabActive(PAB1.start, PAB1), true);
+  assert.equal(pabActive(PAB1.end - 1, PAB1), true);
+  assert.equal(pabActive(PAB1.end, PAB1), false);
+  assert.equal(pabActive(PAB1.start - 1), false, "no test before P1");
 });
 
 test("outside the window nobody has an arm and events carry no pk", () => {
@@ -22,7 +23,8 @@ test("outside the window nobody has an arm and events carry no pk", () => {
 
 test("the boot script only acts inside the window and marks <html data-pab1>", () => {
   assert.ok(PAB_BOOT.includes(String(PAB1.start)) && PAB_BOOT.includes(String(PAB1.end)));
-  assert.ok(PAB_BOOT.includes('setAttribute("data-pab1",v)'));
+  assert.ok(PAB_BOOT.includes('setAttribute("data-"+k,v)'));
+  assert.ok(PAB_BOOT.includes('"pab1"') && PAB_BOOT.includes('"pab2"'));
   assert.ok(PAB_BOOT.includes("try{") && PAB_BOOT.includes("catch(e){}"), "storage failure must not throw");
 });
 
@@ -39,4 +41,24 @@ test("every checkout start carries the arm", () => {
     const src = readFileSync(join(__dirname, "../src/components", f), "utf8");
     assert.ok(/premium_checkout_started[\s\S]{0,400}pk: pabKey\(\)/.test(src), `${f} must send pk`);
   }
+});
+
+test("P2 runs Monday 7 Dec to Monday 14 Dec 2026, right after P1, and no two windows overlap", () => {
+  assert.equal(new Date(PAB2.start).toISOString(), "2026-12-07T00:00:00.000Z");
+  assert.equal(new Date(PAB2.end).toISOString(), "2026-12-14T00:00:00.000Z");
+  assert.equal(pabCurrent(PAB1.end - 1)?.key, "pab1");
+  assert.equal(pabCurrent(PAB2.start)?.key, "pab2");
+  assert.equal(pabCurrent(PAB2.end), null);
+  assert.equal(pabActive(PAB2.start, PAB1), false);
+  const sorted = [...PAB_TESTS].sort((a, b) => a.start - b.start);
+  for (let i = 1; i < sorted.length; i++) assert.ok(sorted[i].start >= sorted[i - 1].end, "overlapping /premium tests");
+  assert.equal(new Set(PAB_TESTS.map((t) => t.key)).size, PAB_TESTS.length);
+});
+
+test("P2's B arm only changes which plan is selected first, never a price or a plan", () => {
+  const src = readFileSync(join(__dirname, "../src/components/premium/ProPricePicker.tsx"), "utf8");
+  assert.ok(/pabCurrent\(\)\?\.key === PAB2\.key && pabArm\(\) === "b"\) setAnnual\(false\)/.test(src));
+  assert.ok(!/useEffect\([\s\S]{0,300}setAnnual\(true\)/.test(src), "the test never forces Annual");
+  const page = readFileSync(join(__dirname, "../src/app/premium/page.tsx"), "utf8");
+  assert.ok(page.includes("pabActive(Date.now(), PAB1) ? await loadPremiumProofDeal()"), "the P1 line shows only in P1's week");
 });
