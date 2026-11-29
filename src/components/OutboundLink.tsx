@@ -214,6 +214,7 @@ export function OutboundLink({
     | "bf_drops"
     | "bf_list" // the Black Friday / Cyber Monday pages' one deal list (components/SaleDeals.tsx, owner's review 2026-11-24)
     | "bf_strip"
+    | "bf_popup" // TcgSalePopup, the TCGplayer sale card (owner, 2026-11-27)
     | "bf_page"
     | "cyber_banner";
 }) {

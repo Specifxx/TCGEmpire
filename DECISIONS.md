@@ -26507,3 +26507,7 @@ the store's product: 16 player kits plus a 24-pack display, US$480 MSRP, TCGplay
 - **"Pre Rift Event Kit" with a space stays a Pre-Rift Kit** (review, 28 Nov): the classifier's Event Kit rule wants a hyphen
   or nothing. Every such title in the export is a player kit at 34-45 (lecoindujeu, timetwister x3, one eBay US), so taking
   the space would only move four good rows off the player kit pages and refuse them.
+
+## 2026-11-29 — The sale bar and card count their TCGplayer clicks
+
+The Cyber Weekend bar and the TCGplayer sale card linked TCGplayer with plain anchors, which the buy-click tracking never sees, so their clicks were missing from the clicker counts (Rift and OP showed TCGplayer flat while earnings rose). Their links now go through the tracked path (OutboundLink), surface `bf_strip` / `bf_popup`, page `sale_bar`. Nothing about the links themselves or the tags changes. Rides the next release.
