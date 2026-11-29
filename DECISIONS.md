@@ -26511,3 +26511,14 @@ the store's product: 16 player kits plus a 24-pack display, US$480 MSRP, TCGplay
 ## 2026-11-29 — The sale bar and card count their TCGplayer clicks
 
 The Cyber Weekend bar and the TCGplayer sale card linked TCGplayer with plain anchors, which the buy-click tracking never sees, so their clicks were missing from the clicker counts (Rift and OP showed TCGplayer flat while earnings rose). Their links now go through the tracked path (OutboundLink), surface `bf_strip` / `bf_popup`, page `sale_bar`. Nothing about the links themselves or the tags changes. Rides the next release.
+
+## 2026-11-29 — riftcompare.com/ig: the Instagram link-in-bio page
+
+Owner, 29 Nov: @riftcompare now posts a daily reel (compareempiretake2 `social/reels`, its DECISIONS.md of the same
+day) and wants "really good ways to funnel visitors into our website". Instagram makes no link in a reel or caption
+clickable, so every reel ends on "Link in bio" and its caption names riftcompare.com/ig. The page (`src/app/ig`, the
+list in `lib/instagram-bio.ts`) opens on the season's deals page (Black Friday, Christmas gift deals, Boxing Day,
+January sales, else today's sealed deals), then card search, the scanner, movers, alerts, the giveaway until it closes
+(14 Dec) and Legacy pre-orders, plus the Discord. Every link carries `utm_source=instagram&utm_medium=social&
+utm_campaign=bio` and its own `utm_content`. No data read, no price on the page, noindex, six-hour revalidate. The
+bio's link itself can only be changed in the Instagram phone app (the account is Meta Verified), so the owner sets it.
