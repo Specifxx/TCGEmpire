@@ -473,17 +473,21 @@ export function verifyOutcome(
 }
 
 async function verifyCheapestListings(onlyCountry: string | undefined, tcgUs: Map<string, number>): Promise<number> {
-  const rows = await prisma.retailerPrice.findMany({
-    where: { inStock: true, NOT: { retailer: { startsWith: "ebay" } }, ...(onlyCountry ? { country: onlyCountry } : {}) },
-    select: { id: true, cardId: true, priceCents: true, url: true, country: true, condition: true },
-    orderBy: { priceCents: "asc" },
-  });
+  // The database picks the cheapest in-stock listing per card per market
+  // (DISTINCT ON), so only those ~one-row-per-card-market come back instead of
+  // every in-stock row (~167k rows, ~25 MB a call: Neon transfer, 2026-11-29).
+  // The import is script-side and always talks to Neon, never the public files.
+  const rows = await prisma.$queryRaw<
+    { id: string; cardId: string; priceCents: number; url: string; country: string; condition: string | null }[]
+  >`
+    SELECT DISTINCT ON ("cardId", "country") "id", "cardId", "priceCents", "url", "country", "condition"
+    FROM "RetailerPrice"
+    WHERE "inStock" = true AND "retailer" NOT LIKE 'ebay%'
+      AND (${onlyCountry ?? null}::text IS NULL OR "country" = ${onlyCountry ?? null}::text)
+    ORDER BY "cardId", "country", "priceCents" ASC, "id" ASC`;
   // Cheapest in-stock listing per card PER MARKET, verified separately.
   const cheapest = new Map<string, { id: string; cardId: string; priceCents: number; url: string; country: string; condition: string | null }>();
-  for (const r of rows) {
-    const k = `${r.cardId}|${r.country}`;
-    if (!cheapest.has(k)) cheapest.set(k, r);
-  }
+  for (const r of rows) cheapest.set(`${r.cardId}|${r.country}`, r);
   const targets = Array.from(cheapest.values());
   // `tcgUs`: the store import's own read of TCGplayer's US market per card (the
   // too-cheap guard, lib/price-sanity.ts), passed in so the table is read once.

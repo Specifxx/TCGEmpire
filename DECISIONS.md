@@ -26541,3 +26541,16 @@ reads, and both were refused by `SEALED_EXCLUDE`: the box's "Pre Order Release 1
   kit, and a dated event. A kit whose own release note dates it is let in.
 - The eBay pass (`sealedExclusionText`) does not get this. No eBay title of that shape was found, so it is left alone.
 - It only lets back titles that were wrongly refused. No stored row changes: the export holds only accepted titles.
+
+## 2026-11-29: The verify pass asks the database for the cheapest row per card, not every row
+
+**Context.** Bill's growth report said RM9 was at 61% of its monthly transfer. A live 20-minute audit of RM9 showed the site's own
+traffic is almost nothing (about 0.01 GB a day); the cumulative audit put the weight on the scheduled jobs. The largest single
+shape was `verifyCheapestListings`' read of every in-stock `RetailerPrice` row (about 167,000 rows, 26 calls so far, roughly
+25 MB each) only to keep the cheapest per card per market in memory.
+
+**Decision.** The read is now one `SELECT DISTINCT ON ("cardId","country") ... ORDER BY "cardId","country","priceCents","id"`,
+so only about one row per card per market comes back. Same rows verified, ties now broken by id. The reset is on the 1st
+(1 Dec), not nine days out: at about 0.5 GB a day RM9 reaches roughly 4 of 5 GB, so no cutover is needed. Next largest readers,
+left alone: the demand-velocity read for the Rising list (about 8,700 rows a call) and the full-table `RetailerPrice` read in
+`syncStorePrices` (64 calls, 19,000 rows each).
