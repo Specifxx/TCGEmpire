@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-11-28T17:31:26.921Z",
+ "generatedAt": "2026-11-29T17:41:02.327Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -61,29 +61,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "AU",
-   "title": "Riftbound Unleashed Champion Deck (Vex)",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Unleashed%20Champion%20Deck%20(Vex)",
-   "cents": 2599,
-   "currency": "AUD",
-   "store": "Ozzie Collectables",
-   "image": "https://cdn.shopify.com/s/files/1/1425/8892/files/lol_riftbound-s3-render-championdeck-vex-right.jpg?v=1764084634",
-   "refCents": 4248,
-   "refLabel": "median store price",
-   "savingPct": 39
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "AU",
    "title": "Riftbound Vendetta Showdown Decks",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Vendetta%20Showdown%20Decks",
    "cents": 3500,
    "currency": "AUD",
    "store": "Groovy Collectables",
    "image": "https://cdn.shopify.com/s/files/1/0727/7553/2770/files/697971.jpg?v=1784773667",
-   "refCents": 5497,
+   "refCents": 5248,
    "refLabel": "median store price",
-   "savingPct": 36
+   "savingPct": 33
   },
   {
    "kind": "deal",
@@ -111,6 +97,20 @@
    "refCents": 24000,
    "refLabel": "median store price",
    "savingPct": 27
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "AU",
+   "title": "Riftbound Unleashed Champion Deck (Vi)",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Unleashed%20Champion%20Deck%20(Vi)",
+   "cents": 2599,
+   "currency": "AUD",
+   "store": "Ozzie Collectables",
+   "image": "https://cdn.shopify.com/s/files/1/1425/8892/files/lol_riftbound-s3-render-championdeck-vi-right.jpg?v=1764084637",
+   "refCents": 3500,
+   "refLabel": "median store price",
+   "savingPct": 26
   },
   {
    "kind": "preorder",
@@ -168,20 +168,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "League of Legends: Riftbound TCG - Gift of the Rift Bundle (PREORDER) December 4, 2026",
-   "url": "https://riftcompare.com/sealed?q=League%20of%20Legends%3A%20Riftbound%20TCG%20-%20Gift%20of%20the%20Rift%20Bundle%20(PREORDER)%20December%204%2C%202026",
-   "cents": 15999,
-   "currency": "CAD",
-   "store": "Card Brawlers",
-   "image": "https://cdn.shopify.com/s/files/1/0217/2980/4352/files/league-of-legends-riftbound-tcg-gift-of-the-rift-bundle-preorder-december-4-2026-1098060.jpg?v=1791053886",
-   "refCents": 27498,
-   "refLabel": "median store price",
-   "savingPct": 42
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
    "title": "Riftbound Origins Booster Pack",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%20Booster%20Pack",
    "cents": 1000,
@@ -210,15 +196,29 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "Riftbound Radiance Showdown Decks Display",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Showdown%20Decks%20Display",
-   "cents": 4499,
+   "title": "Riftbound Radiance Showdown Decks",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Showdown%20Decks",
+   "cents": 2495,
    "currency": "CAD",
-   "store": "PvP Shoppe",
-   "image": "https://cdn.shopify.com/s/files/1/0608/9605/1374/files/raw_1_b91cd5ab-c1d9-44c7-8a64-c53efc453db7.png?v=1792611639",
-   "refCents": 7266,
+   "store": "KanZenGames Sports & Collectibles",
+   "image": "https://cdn.shopify.com/s/files/1/0483/6543/7089/files/raw_123f9bbf-daa7-40ec-8748-0d58850cc745.png?v=1791753303",
+   "refCents": 3899,
    "refLabel": "median store price",
-   "savingPct": 38
+   "savingPct": 36
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
+   "title": "Riftbound Radiance Bundle",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Bundle",
+   "cents": 3799,
+   "currency": "CAD",
+   "store": "Face to Face Games",
+   "image": "https://cdn.shopify.com/s/files/1/0574/4692/4324/files/2a2a14346022c4099498599c1792a9c989f3eb63_Asset_SEA_COL_RBD_RB_05VB01_EN.png?v=1781107412",
+   "refCents": 5897,
+   "refLabel": "median store price",
+   "savingPct": 36
   },
   {
    "kind": "preorder",
@@ -336,8 +336,8 @@
    "url": "https://riftcompare.com/legacy-preorders",
    "cents": 20000,
    "currency": "SGD",
-   "store": "TEFUDA",
-   "image": "https://cdn.shopify.com/s/files/1/0643/5294/4312/files/1000645719.jpg?v=1793298966",
+   "store": "Brints Collectibles",
+   "image": "https://cdn.shopify.com/s/files/1/0795/3648/8727/files/riftbound-legacy-booster-display.webp?v=1793017491",
    "releaseDate": "2027-01-29"
   },
   {
@@ -376,7 +376,7 @@
    "currency": "GBP",
    "store": "Mox in the Hole",
    "image": "https://cdn.shopify.com/s/files/1/0550/7248/9648/files/897517.png?v=1790512793",
-   "refCents": 2899,
+   "refCents": 2897,
    "refLabel": "median store price",
    "savingPct": 38
   },
@@ -390,9 +390,23 @@
    "currency": "GBP",
    "store": "Mox in the Hole",
    "image": "https://cdn.shopify.com/s/files/1/0550/7248/9648/files/888360.png?v=1785491167",
-   "refCents": 2599,
+   "refCents": 2595,
    "refLabel": "median store price",
    "savingPct": 31
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "UK",
+   "title": "Riftbound Unleashed Champion Deck (Vi)",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Unleashed%20Champion%20Deck%20(Vi)",
+   "cents": 1495,
+   "currency": "GBP",
+   "store": "Topaz Cards",
+   "image": "https://static1.squarespace.com/static/68dadc42bea8106d8005c8d1/68dadf39d876c342feea6c5c/69a18cf9b370b6702be66c94/1793889923262/",
+   "refCents": 1995,
+   "refLabel": "median store price",
+   "savingPct": 25
   },
   {
    "kind": "deal",
@@ -404,23 +418,9 @@
    "currency": "GBP",
    "store": "Roll N Play",
    "image": "https://cdn.shopify.com/s/files/1/0909/8297/3773/files/144178_0_1.webp?v=1791360596",
-   "refCents": 3499,
+   "refCents": 3150,
    "refLabel": "median store price",
-   "savingPct": 29
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
-   "title": "Riftbound Unleashed Champion Deck (Vi)",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Unleashed%20Champion%20Deck%20(Vi)",
-   "cents": 1500,
-   "currency": "GBP",
-   "store": "Living Realms",
-   "image": "https://cdn.shopify.com/s/files/1/0949/0907/1697/files/CopyofProductshot1080x1080-2026-08-26T150304.143.png?v=1787752581",
-   "refCents": 1997,
-   "refLabel": "median store price",
-   "savingPct": 25
+   "savingPct": 21
   },
   {
    "kind": "deal",
@@ -440,15 +440,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "UK",
-   "title": "Riftbound Radiance Booster Box",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Booster%20Box",
-   "cents": 9495,
+   "title": "Riftbound Spirit Forged Champion Deck (Rumble)",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Spirit%20Forged%20Champion%20Deck%20(Rumble)",
+   "cents": 1685,
    "currency": "GBP",
    "store": "Roll N Play",
-   "image": "https://cdn.shopify.com/s/files/1/0909/8297/3773/files/lol_riftbound-s5-render-boosterbox-front.png?v=1790750195",
-   "refCents": 11499,
+   "image": "https://cdn.shopify.com/s/files/1/0909/8297/3773/files/Riftbound-League-of-Legends-TCG-Set-2-Spiritforged-Rumble-Deck-_-The-Card-Vault-03-28-2026_04_33_PM.png?v=1774715654",
+   "refCents": 1999,
    "refLabel": "median store price",
-   "savingPct": 17
+   "savingPct": 16
   },
   {
    "kind": "preorder",
@@ -478,20 +478,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Riftbound Origins Booster Pack",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%20Booster%20Pack",
-   "cents": 500,
-   "currency": "USD",
-   "store": "DK's Cards",
-   "image": "https://cdn.shopify.com/s/files/1/1023/1857/1813/files/635366-disc-16e15917-sf8d860ef7d-u1000.jpg?v=1795654455",
-   "refCents": 999,
-   "refLabel": "median store price",
-   "savingPct": 50
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
    "title": "Riftbound Unleashed Champion Deck (Vi)",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Unleashed%20Champion%20Deck%20(Vi)",
    "cents": 999,
@@ -515,6 +501,20 @@
    "refCents": 11499,
    "refLabel": "median store price",
    "savingPct": 50
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Riftbound Origins Booster Pack",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%20Booster%20Pack",
+   "cents": 500,
+   "currency": "USD",
+   "store": "DK's Cards",
+   "image": "https://cdn.shopify.com/s/files/1/1023/1857/1813/files/635366-disc-16e15917-sf8d860ef7d-u1000.jpg?v=1795654455",
+   "refCents": 975,
+   "refLabel": "median store price",
+   "savingPct": 49
   },
   {
    "kind": "deal",
