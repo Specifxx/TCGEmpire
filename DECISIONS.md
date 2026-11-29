@@ -26567,3 +26567,23 @@ credit, 11PM New York time on 30 Nov, from its Impact affiliate email of 17 Nov 
 link, affiliate tags untouched, `prefers-reduced-motion` stops the movement. One deliberate exception to "closed for good": the earlier
 ✕ does not keep THIS card away, because the final push is a new message; its own ✕ keeps it away for six hours. The offer calendar
 takes over after the sale as before. The files can lose the last-chance code after 1 Dec. `tests/bf-mode.test.ts`.
+
+## 2026-11-29: Member invites, in member rewards (Dex Compare first)
+
+**Context.** Owner, 2026-11-29: "lets add some loyalty and referral system on dexcompare". Member rewards (2026-11-26) already ran
+there. The only invite on Dex was the giveaway's, which counts only while a round is open. RiftCompare's own `?ref=` gives both
+sides a week of Premium (2026-11-18), but only for accounts made on RiftCompare.
+
+**Decision.** Invites join member rewards on the shared account (`lib/loyalty.ts` `INVITE`, `claimInvite` in
+`lib/loyalty-server.ts`, `POST /api/loyalty` action `invite`, new private table `LoyaltyReferral`, one row per new account).
+- A friend who makes an account with a member's link gets the owner's week of Premium (`REFERRED_PREMIUM_DAYS`, extend-only). This
+  works only for an account at most 7 days old with a confirmed email, once per account, and never with the member's own code. If
+  the grant fails, the row is taken back so it can be tried again.
+- The inviter gets 100 points per friend, but only once that friend has confirmed their email and checked in on 3 days. At most
+  10 friends count a month. A second email of one's own earns nothing until it has come back on three separate days, and the
+  points still only buy what points buy (one Premium week a month). It costs no cash.
+- RiftCompare's own referral sign-up (`applyReferral`) also writes the row. So those friends earn points too, and a friend can't
+  take a second welcome week on a sister site.
+- On Dex, `InviteCapture` keeps a `?ref=` code from any page for 30 days and sends it once after sign-in, with no prompt. It also
+  keeps the giveaway's copy, so one link counts for both. The rewards card on /account shows the link. The profile's separate
+  giveaway invite box is gone, and while a round is open the card shows the giveaway's link instead.

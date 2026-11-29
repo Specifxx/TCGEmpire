@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { currentStreak, streakDayPoints, streakOutlook, streakPoints, streakRuns, STREAK_CAP } from "../src/lib/streak";
-import { canRedeem, levelFor, LEVELS, loyaltyState, redemptionSlot, REWARDS, rewardByKey } from "../src/lib/loyalty";
+import { canRedeem, INVITE, invitePoints, levelFor, LEVELS, loyaltyState, redemptionSlot, REWARDS, rewardByKey, validRef } from "../src/lib/loyalty";
 import { checkinOutlook, checkinPointsFor, checkinRuleOf, entryPoints, GIVEAWAYS, CHECKIN_POINTS } from "../src/lib/giveaway";
 
 // Compounding daily streaks and member rewards (owner, 2026-11-26). DECISIONS.md.
@@ -79,4 +79,23 @@ test("rewards: the loyalty files never touch payments, and pages never import th
   }
   assert.ok(!readFileSync("src/components/MemberRewardsCard.tsx", "utf8").includes("loyalty-server"));
   assert.ok(!readFileSync("src/app/profile/page.tsx", "utf8").includes("loyalty-server"));
+});
+
+test("invites: a friend counts only confirmed, after three check-in days, ten a month", () => {
+  const f = (at: string, confirmed = true, checkinDays = 3) => ({ at, confirmed, checkinDays });
+  assert.deepEqual(invitePoints([]), { joined: 0, counted: 0, points: 0 });
+  assert.deepEqual(invitePoints([f("2026-12-01T00:00:00Z"), f("2026-12-02T00:00:00Z", false), f("2026-12-03T00:00:00Z", true, 2)]), {
+    joined: 3,
+    counted: 1,
+    points: INVITE.points,
+  });
+  const many = Array.from({ length: 12 }, (_, i) => f(`2026-12-${String(i + 1).padStart(2, "0")}T00:00:00Z`));
+  assert.equal(invitePoints(many).counted, INVITE.monthlyCap);
+  assert.equal(invitePoints([...many, f("2027-01-02T00:00:00Z")]).counted, INVITE.monthlyCap + 1);
+  // Invite points count toward the balance and the level, like any other points.
+  const s = loyaltyState({ days: [], contributionPoints: 0, spent: 0, invitePoints: 300 }, "2026-12-10");
+  assert.equal(s.balance, 300);
+  assert.equal(s.invitePoints, 300);
+  assert.equal(INVITE.friendPremiumDays, 7);
+  assert.ok(validRef("cmabc123xyz") && !validRef("x") && !validRef("a b c d e f") && !validRef(42));
 });

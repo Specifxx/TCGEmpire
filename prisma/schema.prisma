@@ -203,6 +203,8 @@ model User {
   contributions       Contribution[]
   loyaltyDays         LoyaltyDay[]
   loyaltyRedemptions  LoyaltyRedemption[]
+  loyaltyInvitesSent  LoyaltyReferral[] @relation("LoyaltyReferrer")
+  loyaltyInvitedBy    LoyaltyReferral?  @relation("LoyaltyReferred")
 
   @@index([googleId])
   @@index([discordId])
@@ -2647,4 +2649,20 @@ model LoyaltyRedemption {
 
   @@unique([userId, slot])
   @@index([userId])
+}
+
+// A friend who joined with a member's invite link (lib/loyalty.ts INVITE). One per new account (referredId unique), made only
+// within INVITE.newAccountDays of the account's creation. The inviter's points count once the friend has confirmed their email
+// and checked in on INVITE.qualifyDays days. Private.
+model LoyaltyReferral {
+  id         String   @id @default(cuid())
+  referrerId String
+  referredId String   @unique
+  site       String
+  createdAt  DateTime @default(now())
+
+  referrer User @relation("LoyaltyReferrer", fields: [referrerId], references: [id], onDelete: Cascade)
+  referred User @relation("LoyaltyReferred", fields: [referredId], references: [id], onDelete: Cascade)
+
+  @@index([referrerId])
 }
