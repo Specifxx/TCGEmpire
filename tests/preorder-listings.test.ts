@@ -274,4 +274,12 @@ test("a release date or a vault's contents list does not refuse a real Legacy pr
   assert.equal(isTrackableSealedTitle("Riftbound Reusable Storage Box"), false);
   assert.equal(isTrackableSealedTitle("Riftbound Booster Box Storage Box"), false);
   assert.equal(isTrackableSealedTitle("Riftbound Legacy Pre-Rift Kit 1/23/2027"), false);
+  // A bare date is not a release note: an event listing stays refused.
+  assert.equal(isTrackableSealedTitle("Riftbound Legacy Prerelease Sealed Event 1/30/2027"), false);
+  assert.equal(isTrackableSealedTitle("Riftbound Legacy Launch Booster Pack Draft 1/31/2027"), false);
+  // A storage box is let back only inside a vault or bundle's own contents list.
+  assert.equal(isTrackableSealedTitle("Riftbound Card Vault Reusable Storage Box"), false);
+  assert.equal(isTrackableSealedTitle("Riftbound Sleeve Bundle with Reusable Storage Box"), false);
+  // A Pre-Rift Kit's own release note dates the product.
+  assert.equal(isTrackableSealedTitle("Riftbound Legacy Pre-Rift Kit - Pre Order Release 1/22/2027"), true);
 });

@@ -26533,8 +26533,11 @@ Collection Realm, had its Legacy booster box (US$149.99) and Vault bundle (US$11
 reads, and both were refused by `SEALED_EXCLUDE`: the box's "Pre Order Release 1/29/2027" matched the card-number rule
 (`/\d{2,3}`, meant for "123/298"), and the Vault's contents list ("… and Reusable Storage Box") matched "storage".
 
-- Before `SEALED_EXCLUDE` only, `withoutProductNotes` takes out a full m/d/yyyy date (a card number has one slash, a date
-  has two), never from a Pre-Rift title, since a dated Pre-Rift listing is a seat. It also takes out "reusable storage box"
-  when the title names a vault or bundle. Every other check still reads the whole title. A card number, a storage box
-  sold alone and a dated Pre-Rift kit stay refused (`tests/preorder-listings.test.ts`).
+- Before `SEALED_EXCLUDE` only, `withoutProductNotes` takes out an m/d/yyyy date that directly follows a release, ship or
+  pre-order word. A card number has one slash and a date has two; a bare date stays, because a dated listing may be an
+  event's. It also takes out "reusable storage box" when it appears in the contents list of a vault or bundle that also
+  counts its booster packs. Every other check still reads the whole title. These stay refused, each pinned in
+  `tests/preorder-listings.test.ts`: a card number, a storage box sold alone or with a sleeve bundle, a dated Pre-Rift
+  kit, and a dated event. A kit whose own release note dates it is let in.
+- The eBay pass (`sealedExclusionText`) does not get this. No eBay title of that shape was found, so it is left alone.
 - It only lets back titles that were wrongly refused. No stored row changes: the export holds only accepted titles.

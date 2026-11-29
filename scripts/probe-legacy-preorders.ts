@@ -47,6 +47,7 @@ async function probe(store: { key: string; base: string }): Promise<string[]> {
   const allowed = await robotsAllows(store.base);
   if (!allowed("/sitemap.xml")) return [`${store.key.padEnd(24)} robots disallows the sitemap: skipped`];
 
+  await sleep(REQUEST_DELAY_MS);
   const index = await get(`${store.base}/sitemap.xml`);
   if (index.limited) return [`${store.key.padEnd(24)} 429 on sitemap: stopped`];
   const productMaps = index.text
@@ -55,7 +56,16 @@ async function probe(store: { key: string; base: string }): Promise<string[]> {
   if (!productMaps.length) return [`${store.key.padEnd(24)} no product sitemap (status ${index.status})`];
 
   const found = new Map<string, string>(); // handle -> image title
+  const pathOf = (u: string) => {
+    try {
+      const x = new URL(u);
+      return x.pathname + x.search;
+    } catch {
+      return u;
+    }
+  };
   for (const sm of productMaps.slice(0, MAX_PRODUCT_SITEMAPS)) {
+    if (!allowed(pathOf(sm))) continue;
     await sleep(REQUEST_DELAY_MS);
     const xml = await get(sm);
     if (xml.limited) {
@@ -74,18 +84,27 @@ async function probe(store: { key: string; base: string }): Promise<string[]> {
     return out;
   }
 
+  await sleep(REQUEST_DELAY_MS);
   const disc = await discoverCollections(store.base);
   say(`LEGACY x${found.size}; importer reads riftbound=[${disc.riftbound.join(",")}] preorder=[${disc.preorder.join(",")}]`);
 
-  const titles: string[] = [];
+  const trackable: string[] = [];
   for (const handle of [...found.keys()].slice(0, 8)) {
+    if (!allowed(`/products/${handle}.json`)) {
+      say(`  - ${handle} | robots disallows its product json`);
+      continue;
+    }
     await sleep(REQUEST_DELAY_MS);
     const p = await get(`${store.base}/products/${handle}.json`);
+    if (p.limited) {
+      say("429 on a product: stopped");
+      return out;
+    }
     let line = `  - ${handle}`;
     if (p.text) {
       try {
         const prod = JSON.parse(p.text).product as { title: string; variants: { price: string; available?: boolean }[] };
-        titles.push(prod.title);
+        if (isTrackableSealedTitle(prod.title)) trackable.push(handle);
         const v = prod.variants?.[0];
         line += ` | "${prod.title}" | ${v?.price ?? "?"} | trackable=${isTrackableSealedTitle(prod.title)} type=${classifySealed(prod.title)}`;
       } catch {
@@ -95,15 +114,20 @@ async function probe(store: { key: string; base: string }): Promise<string[]> {
     say(line);
   }
 
-  // Which collections hold the first Legacy product?
-  const first = [...found.keys()][0];
+  // Which collections hold the first Legacy product the title rules accept (else the first found)?
+  const first = trackable[0] ?? [...found.keys()][0];
   const collIndex = index.text
     ? [...index.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(/&amp;/g, "&")).filter((u) => /sitemap_collections/i.test(u))
     : [];
   const handles = new Set<string>();
   for (const sm of (collIndex.length ? collIndex : [`${store.base}/sitemap_collections_1.xml`]).slice(0, 4)) {
+    if (!allowed(pathOf(sm))) continue;
     await sleep(REQUEST_DELAY_MS);
     const xml = await get(sm);
+    if (xml.limited) {
+      say("429 on a collection sitemap: stopped");
+      return out;
+    }
     for (const m of (xml.text ?? "").matchAll(/\/collections\/([^<\/?#"]+)/g)) handles.add(m[1]);
   }
   const read = new Set([...disc.riftbound, ...disc.preorder]);
@@ -113,6 +137,10 @@ async function probe(store: { key: string; base: string }): Promise<string[]> {
     if (!allowed(`/collections/${h}/products.json`)) continue;
     await sleep(REQUEST_DELAY_MS);
     const r = await get(`${store.base}/collections/${h}/products.json?limit=250&page=1`);
+    if (r.limited) {
+      say("429 on a collection: stopped");
+      return out;
+    }
     if (!r.text) continue;
     try {
       const prods = (JSON.parse(r.text).products ?? []) as { handle: string }[];
