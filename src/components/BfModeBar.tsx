@@ -6,7 +6,7 @@
 // (lib/offer-calendar.ts) when the site passes `evergreen`: the season or the site's own event, our own page, and the
 // partner's standing offer (labelled Ad). Without `evergreen` it falls back to the ordinary line (`children`), as before.
 import { useEffect, useState, type ReactNode } from "react";
-import { BF_PHASE_LABEL, bfHref, bfModeOn, bfPhase, type BfPhase } from "@/lib/bf-mode";
+import { BF_MODE, BF_PHASE_LABEL, bfHref, bfModeOn, bfPhase, lastChanceOn, type BfPhase } from "@/lib/bf-mode";
 import {
   OFFER_PHASE_LABEL,
   OFFER_PHASE_SHORT,
@@ -76,8 +76,14 @@ export function BfModeBar({
     on ? { kind: "bf", phase: serverPhase } : read(serverNow ?? Date.now(), evergreen),
   );
   const [closed, setClosed] = useState(false);
+  // The final stretch of TCGplayer's sale (lib/bf-mode.ts lastChanceOn): the chip flashes LAST CHANCE on the sites that carry the sale link.
+  const [lastChance, setLastChance] = useState(false);
   useEffect(() => {
     const now = Date.now();
+    setLastChance(Boolean(ad) && lastChanceOn(now));
+    // A page left open across either edge of the window re-reads the clock at that edge.
+    const edge = [BF_MODE.lastChance, BF_MODE.end].find((t) => t > now);
+    const edgeTimer = edge && edge - now < 2 ** 31 - 1 ? window.setTimeout(() => setLastChance(Boolean(ad) && lastChanceOn(Date.now())), edge - now + 50) : 0;
     const s = read(now, evergreen);
     setShown(s);
     try {
@@ -85,13 +91,15 @@ export function BfModeBar({
     } catch {
       /* storage refused: the bar shows */
     }
+    return () => window.clearTimeout(edgeTimer);
     // evergreen is static per page; read the clock once a mount
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   if (shown.kind === "none") return <>{children}</>;
   if (closed) return null;
   const offer = shown.kind === "offer" ? shown : null;
-  const chip = offer ? offer.event?.label ?? OFFER_PHASE_LABEL[offer.phase] : BF_PHASE_LABEL[shown.kind === "bf" ? shown.phase : "blackFriday"];
+  const last = lastChance && !offer;
+  const chip = last ? "Last chance" : offer ? offer.event?.label ?? OFFER_PHASE_LABEL[offer.phase] : BF_PHASE_LABEL[shown.kind === "bf" ? shown.phase : "blackFriday"];
   const chipShort = offer ? offer.event?.label ?? OFFER_PHASE_SHORT[offer.phase] : chip;
   const link = offer
     ? offer.event?.href ?? evergreen?.hrefs?.[offer.phase] ?? evergreen!.href
@@ -110,8 +118,8 @@ export function BfModeBar({
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1.5 px-4 py-2 pr-11 text-center text-sm">
         <a href={link} className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1" style={{ color: "#fff", textDecoration: "none" }}>
           <span
-            className="rounded px-1.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider"
-            style={{ background: "#ffd400", color: "#0b0b0c" }}
+            className={`rounded px-1.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider${last ? " bf-lc-chip" : ""}`}
+            style={last ? { background: "#e11d2e", color: "#fff" } : { background: "#ffd400", color: "#0b0b0c" }}
           >
             <span className="sm:hidden">{chipShort}</span>
             <span className="hidden sm:inline">{chip}</span>
@@ -124,6 +132,9 @@ export function BfModeBar({
         </a>
         {paid ? <span className="text-xs sm:text-sm" style={{ color: "#d4d4d8" }}>{paid}</span> : null}
       </div>
+      {last ? (
+        <style>{`.bf-lc-chip{animation:bf-lc-flash .7s steps(2,jump-none) infinite}@keyframes bf-lc-flash{0%{background:#e11d2e;color:#fff}50%{background:#ffd400;color:#0b0b0c}100%{background:#ffd400;color:#0b0b0c}}@media (prefers-reduced-motion:reduce){.bf-lc-chip{animation:none}}`}</style>
+      ) : null}
       <button
         type="button"
         aria-label={`Hide the ${chip} bar`}

@@ -18,7 +18,27 @@ export const BF_MODE = {
   end: Date.parse("2026-12-01T04:00:00Z"),
   /** TCGplayer's own sale starts: 9AM New York time, 27 Nov 2026 (lib/tcgplayer-cyber.ts saleStart). */
   tcgplayerSale: Date.parse("2026-11-27T14:00:00Z"),
+  /** The LAST CHANCE push (owner, 2026-11-30, Cyber Monday in Sydney: "last chance to get 10% store credit … make it urgent"). It is the
+   *  final stretch of TCGplayer's sale and ends with it: the card turns bright, moves and counts down to `end`. */
+  lastChance: Date.parse("2026-11-29T20:00:00Z"),
 };
+
+/** True in the last stretch of TCGplayer's sale: from `lastChance` to `end`, never before or after. */
+export function lastChanceOn(now: number): boolean {
+  return now >= BF_MODE.lastChance && now < BF_MODE.end;
+}
+
+/** "31h 05m 09s", "12m 05s", "9s": the time left, never negative. */
+export function formatCountdown(ms: number): string {
+  const t = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(t / 3600);
+  const m = Math.floor((t % 3600) / 60);
+  const s = t % 60;
+  const two = (n: number) => String(n).padStart(2, "0");
+  if (h > 0) return `${h}h ${two(m)}m ${two(s)}s`;
+  if (m > 0) return `${m}m ${two(s)}s`;
+  return `${s}s`;
+}
 
 export function bfModeOn(now: number): boolean {
   return now >= BF_MODE.start && now < BF_MODE.end;
