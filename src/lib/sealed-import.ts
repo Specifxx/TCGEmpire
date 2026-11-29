@@ -182,7 +182,7 @@ function looksSealed(title: string): boolean {
 function looksSealedAnyLanguage(title: string): boolean {
   return (
     (SEALED_TITLE.test(title) || T1_COLLECTION.test(title) || RIOT_DRAWING_TITLE(title)) &&
-    !SEALED_EXCLUDE.test(title) &&
+    !SEALED_EXCLUDE.test(withoutProductNotes(title)) &&
     !EVENT_ENTRY.test(title) &&
     !isPreRiftEntry(title) &&
     // A graded slab (PSA/BGS/CGC/SGC) is one card in a case, never sealed product: "Riftbound Slab Caitlyn 068a Arcane
@@ -276,6 +276,23 @@ const SEALED_TITLE =
 // and "League of Legends Bundle 2 - 4 POP! Vinyls" passed as Riftbound Bundles and each made a sealed page.
 const SEALED_EXCLUDE =
   /\bsingle\b|\bKDA-\d{3}|art\s*book|concept\s*art|playmat|deck\s*box|binder|toploader|top\s*loader|dice|counter|\btoken\b|card\s*\d|\/\d{2,3}\b|chinese|japanese|korean|simplified|traditional|\bbulk\s+(?:lot|cards|commons?|singles?)\b|\bopened\b|live\s*break|\bticket\b|protector|acrylic|magnetic|\bempty\b|box\s*only|storage|\bstand\b|\bholder\b|divider|topper|\binsert\b|\b(?:nm|lp|mp|hp|dmg)\b|near\s*mint|lightly\s*played|moderately\s*played|heavily\s*played|\([^)]*\b(?:origins|spirit\s*forged|spiritforged|unleashed|vendetta|radiance|proving\s*grounds)\b[^)]*\)|\bpop!?\s*vinyls?\b|\bfunko\b/i;
+
+// Words in a title that describe the product, not refuse it (2026-11-29, the Rift loop's probe-legacy run over the US
+// sealed stores). The Collection Realm's two Legacy pre-orders sat in collections the import reads and were refused by
+// SEALED_EXCLUDE: "… Legacy Booster Box 24 Packs 336 Cards- Pre Order Release 1/29/2027" (US$149.99), whose release date
+// "/29" read as a card number ("123/298"), and "… Legacy Vault Set 6 Bundle, 6 Booster Packs, 36 Basic Runes, Full-Art
+// Foil Promo Tokens and Reusable Storage Box (PREORDER - Release Date January 29, 2027)" (US$119.99), whose contents
+// list reads "storage". A full m/d/yyyy date (two slashes, a card number has one) and a vault or bundle's "reusable
+// storage box" are taken out before that check only (the date never from a Pre-Rift title); every other refusal, and
+// every other check, reads the whole title.
+const FULL_SLASH_DATE = /\b\d{1,2}\/\d{1,2}\/\d{2,4}\b/g;
+const CONTENTS_STORAGE_BOX = /\breusable\s+storage\s+box\b/gi;
+function withoutProductNotes(title: string): string {
+  // Never on a Pre-Rift title: a dated one is a seat at an event (isPreRiftEntry), and stays refused.
+  let t = PRE_RIFT.test(title) ? title : title.replace(FULL_SLASH_DATE, " ");
+  if (/\b(?:vault|bundle)\b/i.test(t)) t = t.replace(CONTENTS_STORAGE_BOX, " ");
+  return t;
+}
 
 async function fetchText(url: string): Promise<string | null> {
   try {

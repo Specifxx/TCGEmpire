@@ -254,3 +254,24 @@ test("The Reckoning: in SETS as a pre-order, mapped from store, TCGplayer and eB
   noteUnknownSet(acc, "", "Nameless Booster Box", "Booster Box");
   assert.deepEqual([...acc.values()], [{ setName: "Set 8", sample: "Riftbound: League of Legends - Set 8 Booster Box" }]);
 });
+
+// The Collection Realm's Legacy pre-orders (2026-11-29, probe-legacy run over the US sealed stores): both sat in
+// collections the import reads and were refused, the box because its release date's "/29" read as a card number, the
+// Vault because its contents list says "Reusable Storage Box". Real titles; the refusals they were mistaken for stay.
+test("a release date or a vault's contents list does not refuse a real Legacy pre-order", () => {
+  const box = "Riftbound League of Legends Trading Card Game Legacy Booster Box 24 Packs 336 Cards- Pre Order Release 1/29/2027";
+  const vault =
+    "Riftbound League of Legends TCG Legacy Vault Set 6 Bundle, 6 Booster Packs, 36 Basic Runes, Full-Art Foil Promo Tokens and Reusable Storage Box (PREORDER - Release Date January 29, 2027)";
+  assert.equal(isTrackableSealedTitle(box), true);
+  assert.equal(classifySealed(box), "Booster Box");
+  assert.equal(detectSet(box), "LGC");
+  assert.equal(isTrackableSealedTitle(vault), true);
+  assert.equal(classifySealed(vault), "Bundle");
+  assert.equal(detectSet(vault), "LGC");
+  // Still refused: a card number, a storage box sold alone, and a dated Pre-Rift seat.
+  assert.equal(isTrackableSealedTitle("Riftbound Ahri 001/298 Booster Pack"), false);
+  assert.equal(isTrackableSealedTitle("Riftbound Legacy Booster Box 12/298"), false);
+  assert.equal(isTrackableSealedTitle("Riftbound Reusable Storage Box"), false);
+  assert.equal(isTrackableSealedTitle("Riftbound Booster Box Storage Box"), false);
+  assert.equal(isTrackableSealedTitle("Riftbound Legacy Pre-Rift Kit 1/23/2027"), false);
+});

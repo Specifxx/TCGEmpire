@@ -26522,3 +26522,19 @@ January sales, else today's sealed deals), then card search, the scanner, movers
 (14 Dec) and Legacy pre-orders, plus the Discord. Every link carries `utm_source=instagram&utm_medium=social&
 utm_campaign=bio` and its own `utm_content`. No data read, no price on the page, noindex, six-hour revalidate. The
 bio's link itself can only be changed in the Instagram phone app (the account is Meta Verified), so the owner sets it.
+
+## 2026-11-29 — A release date or a vault's contents list no longer refuses a sealed title
+
+**Found:** the 28 Nov sealed export had Legacy rows from 13 of 133 US sealed stores (US booster box page 11 rows, Canada
+21). A read-only scan of the other US Shopify stores (`maintenance.yml` task `probe-legacy`,
+`scripts/probe-legacy-preorders.ts`) read each one's product sitemaps for Legacy product. 115 stores list none yet. Two
+list Legacy Pre-Rift seats, which stay out (in a collection we don't read, or refused as dated seats). One, The
+Collection Realm, had its Legacy booster box (US$149.99) and Vault bundle (US$119.99) in collections the import already
+reads, and both were refused by `SEALED_EXCLUDE`: the box's "Pre Order Release 1/29/2027" matched the card-number rule
+(`/\d{2,3}`, meant for "123/298"), and the Vault's contents list ("… and Reusable Storage Box") matched "storage".
+
+- Before `SEALED_EXCLUDE` only, `withoutProductNotes` takes out a full m/d/yyyy date (a card number has one slash, a date
+  has two), never from a Pre-Rift title, since a dated Pre-Rift listing is a seat. It also takes out "reusable storage box"
+  when the title names a vault or bundle. Every other check still reads the whole title. A card number, a storage box
+  sold alone and a dated Pre-Rift kit stay refused (`tests/preorder-listings.test.ts`).
+- It only lets back titles that were wrongly refused. No stored row changes: the export holds only accepted titles.
