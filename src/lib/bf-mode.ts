@@ -13,7 +13,7 @@ export const BF_MODE = {
   /** Midnight at the end of Friday 27 November in Hawaii, the last place Black Friday ends. */
   blackFridayEnd: Date.parse("2026-11-28T10:00:00Z"),
   /** Cyber Monday starts in New York (lib/tcgplayer-cyber.ts cyberMonday). */
-  cyberMonday: Date.parse("2026-11-30T05:00:00Z"),
+  cyberMonday: Date.parse("2026-11-29T21:00:00Z"), // 8AM Monday 30 Nov in Sydney (owner, 2026-11-30: "today is Cyber Monday")
   /** TCGplayer's sale ends: 11PM New York time, 30 Nov 2026. The bar ends with it. */
   end: Date.parse("2026-12-01T04:00:00Z"),
   /** TCGplayer's own sale starts: 9AM New York time, 27 Nov 2026 (lib/tcgplayer-cyber.ts saleStart). */
