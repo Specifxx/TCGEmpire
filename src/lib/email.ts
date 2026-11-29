@@ -1500,6 +1500,7 @@ export function buildWelcomeEmail(opts: WelcomeEmailOpts): { subject: string; he
 
 function welcomeFooter(): string {
   return `<tr><td style="padding:16px 32px 26px;border-top:1px solid #233047;font-size:12px;color:#6b7585">
+    Want restocks sooner? <a href="${escapeHtml(DISCORD_EMAIL_INVITE)}" style="color:#9aa4b2;text-decoration:underline">Our free Discord posts sealed restocks and price drops twice a day</a>.<br/>
     You're getting this once because you created a RiftCompare account. We won't send it again.<br/>
     RiftCompare · Riftbound card price comparison.
   </td></tr>`;
