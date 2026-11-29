@@ -476,6 +476,7 @@ async function verifyCheapestListings(onlyCountry: string | undefined, tcgUs: Ma
   // The database picks the cheapest in-stock listing per card per market
   // (DISTINCT ON), so only those ~one-row-per-card-market come back instead of
   // every in-stock row (~167k rows, ~25 MB a call: Neon transfer, 2026-11-29).
+  // The import is script-side and always talks to Neon, never the public files.
   const rows = await prisma.$queryRaw<
     { id: string; cardId: string; priceCents: number; url: string; country: string; condition: string | null }[]
   >`

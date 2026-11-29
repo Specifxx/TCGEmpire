@@ -73,3 +73,11 @@ test("verify never writes a price the too-cheap guard refuses, on either path", 
   assert.deepEqual(verifyOutcome(noVariant, [iv(1, "Near Mint", "0.99")], guard), { kind: "keep" });
   assert.deepEqual(verifyOutcome(noVariant, [iv(1, "Near Mint", "6.00")], guard), { kind: "price", priceCents: 600, condition: "Near Mint", variantId: 1 });
 });
+
+test("verifyCheapestListings reads one cheapest row per card and market, never eBay", async () => {
+  const { readFileSync } = await import("node:fs");
+  const src = readFileSync("src/lib/price-import.ts", "utf8");
+  assert.match(src, /DISTINCT ON \("cardId", "country"\)/);
+  assert.match(src, /"retailer" NOT LIKE 'ebay%'/);
+  assert.match(src, /ORDER BY "cardId", "country", "priceCents" ASC/);
+});
