@@ -5,35 +5,35 @@
   "prices": {
     "cmsmrj4xu000ckx4m6e3ar8f0": {
       "BGS 9.5": 110000,
-      "PSA 10": 158561
+      "PSA 10": 164372
     },
     "cmsmrj4y3000dkx4mgouifnir": {
-      "BGS 9.5": 57311,
+      "BGS 9.5": 109489,
       "PSA 10": 164900
     },
     "cmsmrj4ya000ekx4mprhw6l8w": {
-      "CGC 10": 143277,
-      "PSA 10": 81191
+      "CGC 10": 148639,
+      "PSA 10": 84229
     },
     "cmsmrj4yg000fkx4mqb4g8513": {
-      "PSA 10": 52536
+      "PSA 10": 55000
     },
     "cmsmrj4yn000gkx4migeob27g": {
-      "BGS 10": 317121,
+      "BGS 10": 328742,
       "PSA 10": 139380
     },
     "cmsmrj4yt000hkx4mxx1nvx0p": {
       "BGS 10": 299900,
       "BGS 9.5": 189900,
-      "PSA 10": 95518
+      "PSA 10": 357380
     },
     "cmsmrj4yz000ikx4mypxon1ko": {
-      "BGS 10": 951364,
+      "BGS 10": 986228,
       "BGS 9.5": 290000,
       "PSA 10": 335443
     },
     "cmsmrj4z6000jkx4m0xnztiu4": {
-      "PSA 10": 69251
+      "PSA 10": 71842
     },
     "cmsmrj4zd000kkx4mqap0n0yh": {
       "PSA 10": 21801
@@ -42,7 +42,7 @@
       "BGS 10": 63290
     },
     "cmsmrsi7m000u2ouxl9lk9pft": {
-      "PSA 10": 62636
+      "PSA 10": 64941
     },
     "cmsmrsjmp00132oux5hvdrnrx": {
       "PSA 9": 3499
@@ -62,15 +62,14 @@
       "PSA 10": 12496
     },
     "cmsmrsrrd002i2ouxsvo5tlt2": {
-      "PSA 10": 10241
+      "PSA 10": 11787
     },
     "cmsmrsxkw003j2oux0oed5q4s": {
       "CGC 10": 15000,
       "PSA 10": 13253
     },
     "cmsmrsyd5003o2ouxei04skox": {
-      "PSA 10": 8999,
-      "PSA 9": 3644
+      "PSA 10": 8999
     },
     "cmsmrsyzs003s2oux68v50tse": {
       "CGC 10": 21274,
@@ -87,7 +86,7 @@
       "PSA 10": 8000
     },
     "cmsmrt5yq00502ouxqbw8swhc": {
-      "PSA 10": 14056
+      "PSA 10": 16187
     },
     "cmsmrt64e00512ouxsyt6xjmr": {
       "PSA 10": 7500
@@ -95,9 +94,6 @@
     "cmsmrtc5400632ouxv6kkbjr3": {
       "CGC 10": 4999,
       "PSA 10": 47500
-    },
-    "cmsmrtcrq00672ouxb7azk70z": {
-      "CGC 10": 3999
     },
     "cmsmrtded006b2oux6ulbfyfm": {
       "CGC 10": 9599
@@ -118,12 +114,12 @@
       "PSA 10": 7999
     },
     "cmsmrttcl00942ouxh15yk5pt": {
-      "BGS 9.5": 47759,
+      "BGS 9.5": 49547,
       "PSA 10": 41304
     },
     "cmsmrtti800952ouxqq7u01hu": {
       "BGS 10": 8000000,
-      "BGS 9.5": 506248,
+      "BGS 9.5": 525196,
       "PSA 10": 1250000
     },
     "cmsmrttnv00962oux4ks8vrtz": {
@@ -131,8 +127,8 @@
     },
     "cmsmrttti00972ouxhcguf5qm": {
       "BGS 10": 128822,
-      "PSA 10": 120506,
-      "PSA 9": 83579
+      "PSA 10": 131493,
+      "PSA 9": 86707
     },
     "cmsmrttz500982ouxqwc7lnfp": {
       "BGS 10": 3300726,
@@ -140,14 +136,14 @@
       "PSA 9": 21801
     },
     "cmsmrtu4v00992ouxwfg7mqo9": {
-      "BGS 10": 951364,
+      "BGS 10": 986228,
       "PSA 10": 198187
     },
     "cmsmrtuaj009a2oux1mrguo97": {
       "PSA 10": 12000
     },
     "cmsmrtug6009b2oux355bqqz2": {
-      "PSA 10": 55016
+      "PSA 10": 57075
     },
     "cmsmrtult009c2ouxs0xax819": {
       "BGS 10": 65693,
@@ -162,7 +158,7 @@
       "PSA 9": 505816
     },
     "cmsmrtux5009e2ouxy5cajuoi": {
-      "BGS 10": 38479,
+      "BGS 10": 39895,
       "PSA 10": 29728
     },
     "cmsmrtv2t009f2ouxtml6p4v3": {
@@ -185,7 +181,6 @@
       "PSA 10": 198186
     },
     "cmsmrtvv3009k2oux27zv9xmk": {
-      "BGS 9.5": 31233,
       "PSA 10": 20810
     },
     "cmsmrtw0t009l2ouxrctm9tje": {
@@ -208,12 +203,12 @@
     },
     "cmsmrtwt9009q2ouxlqo7tx6h": {
       "BGS 9.5": 15000,
-      "PSA 10": 37581
+      "PSA 10": 38964
     },
     "cmsmrtwyx009r2oux34al3xsx": {
       "BGS 10": 325000,
       "PSA 10": 133333,
-      "PSA 9": 83579
+      "PSA 9": 86707
     },
     "cmsmru5ze00bc2oux1cs3r037": {
       "PSA 10": 11900
@@ -242,9 +237,8 @@
       "PSA 10": 9999
     },
     "cmsmrv3xz00hb2ouxztf0dezd": {
-      "BGS 10": 66863,
-      "PSA 10": 35674,
-      "PSA 9": 26029
+      "BGS 10": 69365,
+      "PSA 10": 35674
     },
     "cmsmrv43m00hc2ouxhdgi2flo": {
       "BGS 10": 195652,
@@ -256,7 +250,7 @@
       "PSA 10": 19978
     },
     "cmsmrv4ex00he2ouxkwbrlbna": {
-      "PSA 10": 82452
+      "PSA 10": 85473
     },
     "cmsmrv4kk00hf2ouxknl8v6lf": {
       "PSA 10": 56962,
@@ -271,7 +265,7 @@
     },
     "cmsmrv51o00hi2ouxn930i3tc": {
       "BGS 10": 188277,
-      "BGS 9.5": 76415,
+      "BGS 9.5": 80292,
       "PSA 10": 86957
     },
     "cmsmrv57c00hj2ouxyjs797c9": {
@@ -283,13 +277,13 @@
       "PSA 10": 13000
     },
     "cmsmrv5in00hl2oux0ogf0cf8": {
-      "PSA 10": 46804
+      "PSA 10": 48555
     },
     "cmsmrv5ob00hm2ouxinbgokdd": {
       "PSA 10": 19817
     },
     "cmsmrv5tz00hn2ouxukdks5dk": {
-      "PSA 10": 47281
+      "PSA 10": 49051
     },
     "cmsmrv5zn00ho2oux276uamgs": {
       "BGS 9.5": 120000,
@@ -299,10 +293,10 @@
       "PSA 10": 9999
     },
     "cmsmrv6ax00hq2ouxx18hetiu": {
-      "PSA 10": 13014
+      "PSA 10": 15000
     },
     "cmsmrv6gk00hr2ouxft3dhkz9": {
-      "PSA 10": 73630
+      "PSA 10": 80292
     },
     "cmsmrv6m800hs2oux1cg5c2a9": {
       "BGS 9.5": 27250,
@@ -327,20 +321,20 @@
     },
     "cmsmrv7k500hy2ouxpiyuzij8": {
       "BGS 9": 48684,
-      "PSA 10": 45371,
+      "PSA 10": 47070,
       "PSA 9": 61500
     },
     "cmsmrv7pu00hz2ouxyd67kmwe": {
       "PSA 10": 13900
     },
     "cmsmrv7vh00i02ouxaymgos8y": {
-      "PSA 10": 57311
+      "PSA 10": 59457
     },
     "cmsmrv81300i12ouxpqbwjg4o": {
       "PSA 10": 14000
     },
     "cmsmrv86s00i22ouxlafudfv8": {
-      "BGS 10": 42163,
+      "BGS 10": 43714,
       "PSA 10": 17341
     },
     "cmsmrv8cf00i32ouxsrqneich": {
@@ -365,7 +359,7 @@
       "PSA 10": 29728
     },
     "cmsmrv94o00i82ouxzas6fnjg": {
-      "BGS 10": 57311,
+      "BGS 10": 59457,
       "PSA 10": 19817
     },
     "cmsmrv9ab00i92ouxfqno0ipq": {
@@ -374,7 +368,7 @@
     "cmsmrv9fz00ia2ouxg1l8stal": {
       "BGS 9": 29727,
       "BGS 9.5": 29999,
-      "PSA 10": 38207
+      "PSA 10": 39637
     },
     "cmsmrv9ln00ib2ouxki76srmi": {
       "PSA 10": 71861
@@ -423,7 +417,7 @@
       "PSA 9": 4900
     },
     "cmsmrweny00pj2ouxzi7c976j": {
-      "BGS 10": 81191,
+      "BGS 10": 84229,
       "BGS 9.5": 40000,
       "PSA 10": 19818,
       "PSA 9": 21143
@@ -435,13 +429,13 @@
     "cmsmrwezb00pl2ouxtmclf91x": {
       "BGS 9": 17886,
       "BGS 9.5": 18050,
-      "PSA 10": 36775
+      "PSA 10": 38151
     },
     "cmsmrwf5000pm2ouxh6spa3z5": {
       "BGS 9": 22296,
       "BGS 9.5": 22500,
       "CGC 10": 22296,
-      "PSA 10": 38207,
+      "PSA 10": 39637,
       "PSA 9": 17000
     },
     "cmsmrwfap00pn2ouxfdmrasbg": {
@@ -454,22 +448,22 @@
       "PSA 10": 39637
     },
     "cmsmrwfm100pp2ouxhkc3fcxr": {
-      "PSA 10": 36296,
+      "PSA 10": 37654,
       "PSA 9": 24773
     },
     "cmsmrwfrs00pq2ouxqg1nmuis": {
       "PSA 10": 79999,
-      "PSA 9": 66862
+      "PSA 9": 69364
     },
     "cmsmrwg3400ps2ouxyp7yylq6": {
       "BGS 9.5": 83333,
-      "PSA 10": 82452,
-      "PSA 9": 54444
+      "PSA 10": 85473,
+      "PSA 9": 56448
     },
     "cmsmrwgeh00pu2oux8x4useb3": {
       "BGS 9": 141209,
       "BGS 9.5": 94891,
-      "PSA 10": 57310
+      "PSA 10": 57473
     },
     "cmsmrwgk700pv2ouxpms521ld": {
       "PSA 10": 17575
@@ -482,13 +476,10 @@
       "PSA 10": 20315
     },
     "cmsmrwh1700py2ouxuv64t41q": {
-      "PSA 10": 82452
+      "PSA 10": 85473
     },
     "cmsmrwh6u00pz2ouxiq6okcx5": {
       "PSA 10": 20810
-    },
-    "cmsmrwhi700q12ouxoc681dhw": {
-      "PSA 10": 28630
     },
     "cmsmrwhnu00q22ouxk2n47iqd": {
       "PSA 10": 80000
@@ -511,37 +502,35 @@
       "PSA 10": 189500
     },
     "cmsmrwigm00q72oux65gdklgo": {
-      "BGS 9.5": 175381,
+      "BGS 9.5": 181608,
       "CGC 10": 14495,
       "PSA 10": 17689
     },
     "cmsmrwima00q82ouxaocqtdlv": {
-      "PSA 10": 145876
+      "PSA 10": 145985
     },
     "cmsmrwirz00q92ouxx5pr24vr": {
       "PSA 10": 15000
     },
     "cmsmrwj3g00qb2ouxce6ovtba": {
-      "PSA 10": 33430
+      "PSA 10": 34682
     },
     "cmsmrwj9300qc2ouxm1qhs3gr": {
       "BGS 9": 49547,
       "BGS 9.5": 50000,
-      "PSA 10": 76109,
+      "PSA 10": 78898,
       "PSA 9": 49051
     },
     "cmsmrwjes00qd2oux65ls2ni9": {
       "BGS 9": 208097,
-      "BGS 9.5": 200589,
       "PSA 10": 275000,
       "PSA 9": 193233
     },
     "cmsms3552000211ehab5le80n": {
       "BGS 10": 43795,
-      "BGS 9.5": 8329,
-      "CGC 9": 10173,
+      "BGS 9.5": 25547,
       "PSA 10": 10000,
-      "PSA 9": 31712
+      "PSA 9": 33333
     },
     "cmsms38f6000p11ehgo86y1yq": {
       "PSA 10": 54501
@@ -572,7 +561,6 @@
       "PSA 10": 19818
     },
     "cmsms3ifj002n11ehc7exb7jo": {
-      "BGS 10": 63042,
       "PSA 10": 12000
     },
     "cmsms3ipu002p11ehtfrqtrc2": {
@@ -588,7 +576,6 @@
     },
     "cmsms3kuv003411ehvohf6m46": {
       "BGS 10": 31386,
-      "BGS 9.5": 12494,
       "PSA 10": 11500
     },
     "cmsms3lff003811ehdyb2bqmi": {
@@ -620,7 +607,7 @@
       "BGS 9.5": 29728
     },
     "cmsms3yg7005r11ehlszcdcnv": {
-      "PSA 10": 38207,
+      "PSA 10": 39637,
       "PSA 9": 10000
     },
     "cmsms405t006311ehqdmvbjei": {
@@ -634,17 +621,16 @@
       "PSA 10": 19818
     },
     "cmsms98n30007hnqmgdfvc793": {
-      "PSA 10": 75999,
-      "PSA 8": 14350
+      "PSA 10": 75999
     },
     "cmsms98qb0009hnqmugusojhb": {
-      "PSA 10": 42984
+      "PSA 10": 44592
     },
     "cmsms98wz000dhnqmzkkq6xth": {
       "PSA 10": 510949
     },
     "cmsms99rj000whnqmf3a5g4mw": {
-      "PSA 10": 3820741
+      "PSA 10": 3963740
     },
     "cmsms9cri002rhnqm1ttun5sh": {
       "PSA 10": 150000
@@ -706,7 +692,7 @@
       "PSA 10": 1783683
     },
     "cmvnnyx7z000hu0y881b75jt9": {
-      "PSA 10": 1719333
+      "PSA 10": 1800000
     },
     "cmvnnyxn1001ju0y8q9chhdgd": {
       "PSA 10": 1850069
@@ -718,7 +704,7 @@
       "PSA 10": 500000
     },
     "cmvnnyxrn001zu0y87ztlmgwh": {
-      "PSA 10": 602430
+      "PSA 10": 625941
     },
     "cmwm60oqr000gqgt41pzguzbu": {
       "PSA 10": 36076
