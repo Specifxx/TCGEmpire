@@ -25,7 +25,7 @@ import type { OpsDeps } from "../src/lib/ops/deps";
 test("never Dex or Compare Empire, and every small site from the plan is a target", () => {
   for (const h of NEVER_HOSTS) assert.ok(!TARGETS.some((t) => t.host === h), h);
   const hosts = TARGETS.map((t) => t.host);
-  for (const h of ["kaeyoung.com", "scentcompare.app", "bandaicompare.com", "sportscardcompare.com", "motorcompare.app", "figurecompare.com", "wargamecompare.com", "gundamcompare.com", "lorcanacompare.com", "ygocompare.com", "cyberpunkcompare.com"]) {
+  for (const h of ["kaeyoung.com", "scentcompare.app", "bandaicompare.com", "sportscardcompare.com", "motorcompare.app", "figurecompare.com", "wargamecompare.com", "gundamcompare.com", "lorcanacompare.com", "ygocompare.com", "cyberpunkcompare.com", "tcgprices.app"]) {
     assert.ok(hosts.includes(h), h);
   }
   assert.equal(eligibility("dexcompare.app", true, 0).go, false);
