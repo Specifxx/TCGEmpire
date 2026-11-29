@@ -66,7 +66,7 @@ import { ldJson } from "@/lib/jsonld";
 import { PremiumRecoveryBeacon } from "@/components/PremiumRecoveryBeacon";
 import { AppPremiumNotice } from "@/components/AppPremiumNotice";
 import { PremiumDealProof } from "@/components/premium/PremiumDealProof";
-import { pabActive } from "@/lib/premium-ab";
+import { PAB1, pabActive } from "@/lib/premium-ab";
 import { freeWeekMayCheckout } from "@/lib/premium-free-week-server";
 import { premiumStartHref } from "@/lib/premium-start";
 import { loadPremiumProofDeal } from "@/lib/premium-proof";
@@ -198,7 +198,7 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
   const landing = !already && !plusLive;
   const rating = landing ? await getSiteRating() : null;
   // Test P1 (lib/premium-ab.ts): the B line's one real deal, read only while the test runs.
-  const proofDeal = landing && pabActive() ? await loadPremiumProofDeal() : null;
+  const proofDeal = landing && pabActive(Date.now(), PAB1) ? await loadPremiumProofDeal() : null;
   const landingPrices = {
     monthly: tierMonthlyAmount("premium"),
     annual: PREMIUM_ANNUAL_AMOUNT,
