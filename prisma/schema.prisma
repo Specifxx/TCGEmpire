@@ -155,6 +155,11 @@ model User {
   // without a handle a contribution still counts, but no name is ever published. Additive and nullable.
   handle String? @unique
 
+  // ── Profile picture (2026-11-30, owner: "having a profile picture could be good"; lib/avatars.ts) ──
+  // "photo" = the Google or Discord picture in avatarUrl; a preset id = one of our own drawn avatars; null = the default
+  // (the photo when there is one, else the initial). We never take an upload. Additive and nullable.
+  avatarPick String?
+
   // ── Saved default shipping address (marketplace checkout) ─────────────────────
   // Prefills the checkout address step; a fresh snapshot is copied onto each Order
   // at purchase time (see Order.ship* below) so editing this later never rewrites

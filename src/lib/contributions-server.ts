@@ -44,6 +44,18 @@ export async function myContributions(userId: string, now = new Date()): Promise
   return { month: m._count._all, monthPoints: m._sum.points ?? 0, total: t };
 }
 
+/** All-time contributions by kind, and all points they earned: the member's own profile (never anyone else's). */
+export async function myContributionKinds(userId: string): Promise<{ kinds: Record<string, number>; points: number }> {
+  const rows = await prisma.contribution.groupBy({ by: ["kind"], where: { userId }, _count: { _all: true }, _sum: { points: true } });
+  const kinds: Record<string, number> = {};
+  let points = 0;
+  for (const r of rows) {
+    kinds[r.kind] = r._count._all;
+    points += r._sum.points ?? 0;
+  }
+  return { kinds, points };
+}
+
 /**
  * The month's Top deal hunters on one site (or every site with site "all"): only members who chose a handle, never the team.
  * Points made on the site that month, then contributions, then who started first.

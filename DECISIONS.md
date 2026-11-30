@@ -26608,3 +26608,16 @@ stand. Owner, 2026-11-29: deploy sale work urgently and ignore the deploy limits
 ## 2026-11-30 — The TCGplayer sale card never covers a bar at the foot of the screen
 
 On phones the sale card (TcgSalePopup) is a sheet along the bottom at a high z-index. On Dex it hid the quick-buy bar from 28 Nov and phone store clicks per visit fell by about a third (Click Integrity). While the card is open it now checks the bottom edge every 600 ms. Any fixed or sticky bar there (a quick-buy bar or a dock) lifts the card above it. The same code is on every card site, because each has its own bottom bars. Rides the next release: the CSS lift (Click Integrity, same day) already shipped for the quick-buy bar, and its !important rule wins where both apply.
+
+## 2026-11-30 — Profile pictures and a real profile on the shared account
+
+Owner, 2026-11-30: "fix up the account section … having a profile picture could be good as well. The profile needs to be an
+actual profile." The shared account now keeps a picture choice, `User.avatarPick` (additive, nullable): one of twelve drawings of
+our own (`lib/avatars.ts` `AVATAR_PRESETS`, drawn by each card site's `components/account/avatars.tsx` with the same ids), or
+"photo" for the Google or Discord picture already in `avatarUrl`, or nothing (the photo when there is one, else the initial).
+We never take an upload: no storage, no moderation queue, nothing on a profile we did not draw or the sign-in provider did not
+give us, and a photo is shown only from Google's or Discord's own hosts (`safePhoto`).
+
+`/api/community/me` also returns the member's own picture, when they joined, their days active and their contributions by kind
+(`myContributionKinds`), so the card sites can draw a profile with badges; `/api/community/avatar` saves the pick. Both are the
+member's own row only, through `communityMember` (token and exact origin), and the email never leaves. `tests/avatars.test.ts`.
