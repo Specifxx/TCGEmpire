@@ -25,6 +25,9 @@ import { affiliateUrl } from "@/lib/affiliate";
 import { ENTRY_TIER_NAME } from "@/lib/site";
 import { COUNTRIES } from "@/lib/country";
 
+import { UsCheapestRow } from "@/components/UsCheapestRow";
+import { getUsRowPick } from "@/lib/us-row-pick";
+
 export const dynamic = "force-dynamic";
 
 // The PUBLIC face of a minted RiftCompare Hot 40 snapshot. No account, no subscription, no
@@ -204,6 +207,7 @@ export default async function RisingSnapshotPage({ params }: { params: { token: 
   const showMove = !legacy && (!!data.weekAgo || !!data.previousChart);
   const newTitle = data.weekAgo ? "No searches 7 days before" : "Not on the previous chart";
   const ebayCount = data.picks.filter((p) => p.ebay).length;
+  const usRowPick = await getUsRowPick();
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
@@ -223,6 +227,11 @@ export default async function RisingSnapshotPage({ params }: { params: { token: 
         <span aria-hidden>📌</span>
         Frozen on {snapshotDateLabel(taken)} — prices have moved since
       </p>
+
+      {/* "Cheapest in the US now", a live price (US buy-row A/B from 3 Dec, lib/us-row.ts): US visitors only, half of them. */}
+      <div className="mt-4">
+        <UsCheapestRow pick={usRowPick} page="rising" />
+      </div>
 
       {data.picks.length > 0 && (
         <div className="mt-5">

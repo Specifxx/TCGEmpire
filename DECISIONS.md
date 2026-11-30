@@ -26643,3 +26643,16 @@ alerts); it lacked one place to say "none of it". Now:
 - `sendEmail` and `sendViaBrevo` refuse any `marketing` send with no `List-Unsubscribe` header and no https `unsubUrl`
   (`withListUnsubscribe`), so a new campaign can never go out without an opt-out. Every existing marketing call site now passes its
   unsubscribe page; the welcome and checkout-recovery emails link `/profile#email`. These campaigns stay off (`MARKETING_EMAIL_OFF`).
+
+## 2026-11-30 — US buy row, 50/50 from 3 Dec
+
+The owner's US-first strategy (2026-11-22) and the US growth plan of 19 Nov (item 2): US visitors land on pages with no price to
+click (the home page, blog posts, shared Hot 40 snapshots) and clicked buy 7.5 times per 100 against 23 in Australia (14-21 Nov).
+`UsCheapestRow` (lib/us-row.ts) shows ONE line under the page's opening on those three pages: "Cheapest in the US now", the newest
+released set's booster box at its cheapest open US offer (else the released box most US stores have open), its price, the US store
+count and a Buy button to that store. US visitors only (CountryProvider's market), browser only (nothing in the server HTML), 50/50
+in localStorage `us-row`, and nothing runs before 3 Dec 00:00 UTC (`US_ROW_START`), when the rift-top-pair and ebay-pop reads end,
+so it cannot touch them. buy_click already carries the 16 properties Vercel keeps, so the arm rides two events of its own:
+`us_row_seen {arm, page}` (exposure, both arms) and `us_row_click {arm, page}` (any outbound click by an exposed visitor). Read
+17 Dec: clickers per exposed visitor per arm, humans only (ops/ab-daily/RULES.md). Keep: make usRowArm() return "row"; drop: "off".
+The product comes from the self-caching US sealed groups, so no new query and no page's revalidate moves. `tests/us-row.test.ts`.
