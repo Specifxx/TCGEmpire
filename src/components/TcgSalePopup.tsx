@@ -128,6 +128,39 @@ export function TcgSalePopup({
     }, 1000);
     return () => window.clearInterval(tick);
   }, [open, last]);
+  useEffect(() => {
+    if (!open) return;
+    // Never over the site's own bar at the foot of the screen (owner's rule: nothing covers a buy button). On phones the card is a
+    // sheet along the bottom; from 28 Nov it hid Dex's quick-buy bar and phone store clicks fell by a third (Click Integrity,
+    // 2026-11-30). So while it is open, any fixed or sticky bar touching the screen's bottom edge (a quick-buy bar, a dock)
+    // lifts the card above it. Checked every 600 ms because those bars slide in and out on scroll.
+    const BASE = "max(12px, env(safe-area-inset-bottom))";
+    const lift = () => {
+      const h = window.innerHeight;
+      const w = window.innerWidth;
+      document.querySelectorAll<HTMLElement>("[data-tcg-sale-popup]").forEach((card) => {
+        let top = h;
+        for (const x of [8, w / 2, w - 8]) {
+          for (const el of document.elementsFromPoint(x, h - 2)) {
+            if (card.contains(el)) continue;
+            for (let n: HTMLElement | null = el as HTMLElement; n && n !== document.body && n !== document.documentElement; n = n.parentElement) {
+              const s = getComputedStyle(n);
+              if (s.position !== "fixed" && s.position !== "sticky") continue;
+              const r = n.getBoundingClientRect();
+              if (r.height > 0 && r.height < h / 2) top = Math.min(top, r.top);
+              break;
+            }
+          }
+        }
+        const inset = Math.max(0, Math.round(h - top));
+        const want = inset > 0 ? `${inset + 12}px` : BASE;
+        if (card.style.bottom !== want) card.style.bottom = want;
+      });
+    };
+    lift();
+    const t = window.setInterval(lift, 600);
+    return () => window.clearInterval(t);
+  }, [open, last]);
   function close() {
     try {
       if (last) localStorage.setItem(LAST_CLOSED_KEY, String(Date.now()));
