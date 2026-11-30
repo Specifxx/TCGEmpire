@@ -6,26 +6,36 @@
 // are real people too; since 2026-11-22 they keep a tagged link and only skip the SERVER-side click log (suspectClick). The
 // browser's own buy_click event still counts them. History: a crawler opened ~28,000 links 10-13 Nov and came back with full
 // browser headers on 14 Nov (DECISIONS.md, "Bot clicks on TCGplayer"); those clicks now reach the networks tagged, by design.
-// 2026-12-01 ("A script with no ALPN"): Impact counted 43,552 TCGplayer clicks on 26 Nov against 1-2k a day, with flat sales.
-// Vercel's firewall showed the source: 32,600 of Dex's 46,700 /go requests in one day came from ONE TLS fingerprint,
-// JA4 t13d131100_..., from Alibaba, Tencent and BytePlus clouds, under rotating Chrome User-Agents, and none of them looked
-// like a click on our page (Dex logged ~350 go_click events that day). The "00" at the end of the JA4's first part means the
-// client offered NO ALPN, which no browser ever does (every browser offers h2 or http/1.1). So a request with no ALPN that ALSO
-// lacks the signs of a click on our page (suspectClick) is a script, and goes untagged. A person's browser always offers ALPN,
-// so this cannot untag a person. Without Vercel's x-vercel-ja4-digest header (dev, tests, another host) the rule does nothing.
-// Our own crawlers say so in their User-Agent (CompareEmpireAffiliateAudit, CompareEmpireQABot) and are bots too.
+// 2026-11-30 ("A script with no ALPN"): Impact counted 43,552 TCGplayer clicks on 26 Nov against 1-2k a day, with flat sales.
+// Vercel's firewall (read 30 Nov, last 24 h) showed the source: 32,600 of Dex's 46,700 /go requests came from ONE TLS
+// fingerprint, JA4 t13d131100_f57a46bbacb6_f50d94e863eb, from Alibaba, Tencent and BytePlus clouds under rotating Chrome
+// User-Agents, while Dex logged ~350 go_click events. The "00" closing the JA4's first part means the client offered NO ALPN,
+// which a browser connecting to us directly never does. A TLS-intercepting office proxy might, so no ALPN alone untags nobody:
+// it must come with no Sec-Fetch-Mode (which every current browser sends on a navigation, whatever proxy it sits behind), or be
+// the flood's exact fingerprint with no sign of a click on our page. Without Vercel's x-vercel-ja4-digest (dev, tests, another
+// host) the rule does nothing. Our own audit crawler is deliberately NOT a bot here: affiliate-gap-audit reads the tagged redirect.
 const BOT_UA =
-  /affiliateaudit|compareempire|bot\b|bot\/|crawl|spider|slurp|scrape|headless|phantom|puppeteer|playwright|selenium|python|curl|wget|httpx|okhttp|axios|node-fetch|undici|go-http|java\/|libwww|aiohttp|scrapy|feedfetcher|facebookexternalhit|bytespider|gptbot|claudebot|ccbot|perplexity|amazonbot|petalbot|semrush|ahrefs|mj12|dotbot/i;
+  /bot\b|bot\/|crawl|spider|slurp|scrape|headless|phantom|puppeteer|playwright|selenium|python|curl|wget|httpx|okhttp|axios|node-fetch|undici|go-http|java\/|libwww|aiohttp|scrapy|feedfetcher|facebookexternalhit|bytespider|gptbot|claudebot|ccbot|perplexity|amazonbot|petalbot|semrush|ahrefs|mj12|dotbot/i;
 
-/** A self-declared crawler or script, or a no-ALPN client that did not click on our page: the ONLY reasons a link is sent untagged. Pure and edge-safe. */
+/** A self-declared crawler or script, or a script's TLS (scriptTls): the ONLY reasons a link is sent untagged. Pure and edge-safe. */
 export function looksLikeBot(headers: Headers): boolean {
   const ua = headers.get("user-agent") ?? "";
-  return !ua || BOT_UA.test(ua) || (noAlpn(headers) && notOurPageClick(headers));
+  return !ua || BOT_UA.test(ua) || scriptTls(headers);
+}
+
+/** JA4 digests seen flooding our TCGplayer links (DECISIONS.md, 2026-11-30). Each offers no ALPN. */
+const FLOOD_JA4 = new Set(["t13d131100_f57a46bbacb6_f50d94e863eb"]);
+
+/** A no-ALPN client that sent no Sec-Fetch-Mode, or the flood's own fingerprint not clicking on our page. */
+function scriptTls(headers: Headers): boolean {
+  if (!noAlpn(headers)) return false;
+  if (!headers.get("sec-fetch-mode")) return true;
+  return FLOOD_JA4.has((headers.get("x-vercel-ja4-digest") ?? "").toLowerCase()) && notOurPageClick(headers);
 }
 
 /** The TLS client offered no ALPN (JA4 part a ends in "00"): never a browser. False when Vercel did not send the digest. */
 export function noAlpn(headers: Headers): boolean {
-  return /^[tqd]\d{2}[di]\d{4}00_/i.test(headers.get("x-vercel-ja4-digest") ?? "");
+  return /^[tqd][0-9a-z]{2}[di]\d{4}00_/i.test(headers.get("x-vercel-ja4-digest") ?? "");
 }
 
 function notOurPageClick(headers: Headers): boolean {

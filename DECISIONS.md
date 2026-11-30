@@ -26668,20 +26668,20 @@ read it, the set's five dearest cards at their cheapest US price, and ONE verdic
 groups and the page's own price guide: no new query, no revalidate change, nothing read about the visitor (tests/card-cdn.test.ts).
 A missing figure drops its line; nothing is guessed. Read positions and clicks on the set pages 9 Dec. `tests/set-us-read.test.ts`.
 
-## 2026-12-01 — A script with no ALPN (the 26 Nov TCGplayer click flood)
+## 2026-11-30 — A script with no ALPN (the 26 Nov TCGplayer click flood)
 
 Impact counted 43,552 TCGplayer clicks on 26 Nov and 25,462 on 27 Nov, against a normal 1-2k a day, and sales did not move.
 Most of the clicks came from the Dex, Rift, MTG and OP links. To TCGplayer, our conversion rate looks broken.
 
-**What the data showed.** Vercel's firewall, last 24 hours on 1 Dec:
+**What the data showed.** Vercel's firewall, last 24 hours on 30 Nov:
 - Dex's `/go` had 46,700 requests. 32,600 of them came from ONE TLS fingerprint, JA4 `t13d131100_f57a46bbacb6_f50d94e863eb`, from Alibaba, Tencent and BytePlus clouds, under rotating Chrome User-Agents. Dex logged only ~350 `go_click` events that day, so none of those requests looked like a click on our page.
-- On MTG's `/out/tcgplayer` (861 requests), 60 came from our own `CompareEmpireAffiliateAudit` crawler, which the bot pattern did not catch.
+- On MTG's `/out/tcgplayer` (861 requests), 60 came from our own `CompareEmpireAffiliateAudit` crawler. It is deliberately NOT a bot: the weekly gap audit checks that it gets the tag, and would fail red if we untagged it.
 
 The `00` at the end of the JA4's first part means the client offered no ALPN. No browser does that: every browser offers h2 or http/1.1.
 
-**The rule** (`lib/bot-click.ts`, `tests/bot-click-ja4.test.ts`): `looksLikeBot` is now true for two new cases. The first is a request whose `x-vercel-ja4-digest` shows no ALPN AND which lacks the signs of a click on our page: `Accept-Language` or `Sec-Fetch-Mode` missing, or `Sec-Fetch-Site` not same-origin or same-site. The second is our own crawlers (`affiliateaudit`, `compareempire` in the User-Agent).
+**The rule** (`lib/bot-click.ts`, `tests/bot-click-ja4.test.ts`): `looksLikeBot` is now also true for a request whose `x-vercel-ja4-digest` shows no ALPN AND either (a) carries no `Sec-Fetch-Mode` at all (a script, not a browser), or (b) has exactly the flood fingerprint above and lacks the signs of a click on our page (`Accept-Language` missing, or `Sec-Fetch-Site` not same-origin or same-site).
 
-The owner's rule of 22 Nov, zero false negatives on people, holds. A person's browser always offers ALPN, so the JA4 rule can't untag a person. And a no-ALPN request that does carry every sign of a click on our page still keeps its tag. Without the digest header (dev, tests, another host) the rule does nothing.
+No ALPN alone untags nobody: an office proxy that re-terminates TLS can drop ALPN for a real person, and that person's browser still sends fetch metadata. The owner's rule of 22 Nov, zero false negatives on people, holds: a person's own browser always offers ALPN, and a person behind such a proxy keeps the tag unless their request matches the flood fingerprint exactly AND arrives from off our pages. Without the digest header (dev, tests, another host) the rule does nothing.
 
 A bot is still sent on to the page it asked for, untagged, so Impact never counts it as our click.
 

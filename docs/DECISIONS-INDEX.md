@@ -18,22 +18,15 @@ heading's line (`#L<line>`); where a viewer renders the markdown and ignores
 line anchors, open DECISIONS.md at the number in the Line column.
 For what is still in force, read [CURRENT-STATE.md](CURRENT-STATE.md) first.
 
-Months: [December 2026](#december-2026) · [November 2026](#november-2026) · [October 2026](#october-2026) · [September 2026](#september-2026) · [August 2026](#august-2026) · [Undated](#undated)
-
-## December 2026
-
-1 entry.
-
-| Date | Entry | Line |
-| --- | --- | ---: |
-| 2026-12-01 | [2026-12-01 — A script with no ALPN (the 26 Nov TCGplayer click flood)](../DECISIONS.md#L26671) | 26671 |
+Months: [November 2026](#november-2026) · [October 2026](#october-2026) · [September 2026](#september-2026) · [August 2026](#august-2026) · [Undated](#undated)
 
 ## November 2026
 
-336 entries.
+337 entries.
 
 | Date | Entry | Line |
 | --- | --- | ---: |
+| 2026-11-30 | [2026-11-30 — A script with no ALPN (the 26 Nov TCGplayer click flood)](../DECISIONS.md#L26671) | 26671 |
 | 2026-11-30 | [2026-11-30 — Set pages get a US buyer's read](../DECISIONS.md#L26660) | 26660 |
 | 2026-11-30 | [2026-11-30 — US buy row, 50/50 from 3 Dec](../DECISIONS.md#L26647) | 26647 |
 | 2026-11-30 | [2026-11-30: Unsubscribe options on every site: email preferences, "unsubscribe everywhere", and no marketing send without List-Unsubscribe](../DECISIONS.md#L26632) | 26632 |
