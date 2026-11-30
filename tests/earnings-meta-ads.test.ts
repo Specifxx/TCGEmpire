@@ -40,3 +40,11 @@ test("anfAds: AUD days at the spend date, USD total, cap", () => {
   assert.equal(summary.capUsdCents, ANF_AD_CAP_USD_CENTS);
   assert.equal(summary.lastDay, "2026-11-27");
 });
+
+test("name filter takes ANF_launch and ANF2 but not other words", () => {
+  const f = campaignFilter(undefined);
+  assert.equal(f({ campaign_name: "ANF_dec_signups" }), true);
+  assert.equal(f({ campaign_name: "ANF2" }), true);
+  assert.equal(f({ campaign_name: "Dex launch" }), false);
+  assert.equal(f({ campaign_name: "Planfix" }), false);
+});

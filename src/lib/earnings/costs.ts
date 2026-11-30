@@ -203,17 +203,16 @@ async function metaAnfLine(fresh: boolean, stored: Map<string, StoredLine>): Pro
     };
   }
   return autoLine("cost:meta-anf", base, fresh, stored, async () => {
-    const until = dayIn(Date.now(), "UTC");
     const q = new URLSearchParams({
       level: "campaign",
       fields: "campaign_id,campaign_name,spend,account_currency,date_start",
       time_increment: "1",
-      time_range: JSON.stringify({ since: EARNINGS_SINCE, until }),
+      date_preset: "maximum", // the account's own calendar, so no UTC-vs-account-timezone day is ever out of range
       limit: "500",
     });
     let url: string | null = `https://graph.facebook.com/v21.0/act_${account}/insights?${q}`;
     const rows: Parameters<typeof metaSpendDays>[0][number][] = [];
-    for (let i = 0; i < 10 && url; i++) {
+    for (let i = 0; i < 60 && url; i++) {
       const r: Response = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, cache: "no-store", signal: AbortSignal.timeout(25_000) });
       const text = await r.text();
       if (!r.ok) throw new Error(`${r.status} ${text.slice(0, 160).replace(/\s+/g, " ")}`);
@@ -221,6 +220,7 @@ async function metaAnfLine(fresh: boolean, stored: Map<string, StoredLine>): Pro
       rows.push(...(json.data ?? []));
       url = json.paging?.next ?? null;
     }
+    if (url) throw new Error("Meta insights has more pages than were read; the total would be understated.");
     const { days, summary } = anfAds(metaSpendDays(rows, campaignFilter(process.env.META_ADS_CAMPAIGN_ID)));
     return { days, ads: summary, detail: "Meta Ads API insights, read-only. Each day in AUD at that day's RBA rate." };
   });

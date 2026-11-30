@@ -700,7 +700,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
             </div>
             <p className="mt-1 text-xs text-slate-500">
               {a
-                ? `Marketing expense, Meta Ads API (read-only)${a.firstDay ? `, ${a.firstDay} to ${a.lastDay}` : ""}. AUD is each day's spend at that day's RBA rate (the latest rate on file for newer days), and is the figure in the cost table above.`
+                ? `${anf.status === "error" ? `LAST GOOD FIGURES, the latest refresh failed (${anf.detail ?? "error"}). ` : ""}Marketing expense, Meta Ads API (read-only)${a.firstDay ? `, ${a.firstDay} to ${a.lastDay}` : ""}. AUD is each day's spend at that day's RBA rate (the latest rate on file for newer days), and is the figure in the cost table above.`
                 : anf.detail}
             </p>
           </div>

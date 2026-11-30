@@ -73,7 +73,7 @@ export function metaSpendDays(
 export function campaignFilter(ids: string | undefined): (r: { campaign_id?: string; campaign_name?: string }) => boolean {
   const list = (ids ?? "").split(",").map((s) => s.trim()).filter(Boolean);
   if (list.length) return (r) => list.includes(String(r.campaign_id ?? ""));
-  return (r) => /apply\s*-?\s*no\s*-?\s*further|\banf\b/i.test(String(r.campaign_name ?? ""));
+  return (r) => /apply\s*-?\s*no\s*-?\s*further|(^|[^a-z])anf([^a-z]|$)/i.test(String(r.campaign_name ?? ""));
 }
 
 export interface AnfAdsSummary {
