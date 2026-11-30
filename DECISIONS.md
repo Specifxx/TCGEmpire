@@ -26628,3 +26628,18 @@ The owner asked for every related site to reach the same standard. RiftCompare's
 card sites (`components/account/ProfileCard.tsx`, same-origin with the session cookie): the picture, the community name, member
 since, points, times helped, days active, badges and "Edit profile" for the name and picture. The separate handle card is folded into
 it. The header's account button shows the chosen drawing (`/api/me` carries `avatarPick`), else the Google or Discord photo as before.
+
+## 2026-11-30: Unsubscribe options on every site: email preferences, "unsubscribe everywhere", and no marketing send without List-Unsubscribe
+
+A reader asked by email to come off every OP Compare list, and the owner asked for unsubscribe options on every site (Australian Spam
+Act 2003, CAN-SPAM). RiftCompare already had a one-click link per flow (alerts, announcements, digest, newsletter, release alerts, sister
+alerts); it lacked one place to say "none of it". Now:
+- `/profile` has **Email preferences** (`EmailPreferences`, `/api/account/email-prefs`): price alerts (`AlertMute`) and news and offers
+  (`AnnouncementOptOut` and `UserDigestOptOut`; off also removes the newsletter, release-alert and sister-digest rows). Own address only.
+  Turning news on again never re-subscribes anyone. Sign-in, receipts and other account mail is not marketing and always arrives.
+- `POST /api/admin/unsubscribe-email {email}` (admin or ADMIN_TOKEN) = every switch off plus the sister-site alerts, for a reader who asks
+  by email. Reply to confirm the same day (limits: 5 working days AU, 10 business days US). RiftCompare holds the shared accounts and alerts
+  for the sister sites, so one call covers them; OP Compare has its own copy.
+- `sendEmail` and `sendViaBrevo` refuse any `marketing` send with no `List-Unsubscribe` header and no https `unsubUrl`
+  (`withListUnsubscribe`), so a new campaign can never go out without an opt-out. Every existing marketing call site now passes its
+  unsubscribe page; the welcome and checkout-recovery emails link `/profile#email`. These campaigns stay off (`MARKETING_EMAIL_OFF`).

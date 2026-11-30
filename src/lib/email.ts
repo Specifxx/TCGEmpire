@@ -75,6 +75,8 @@ export interface SendEmailExtras {
   marketing?: boolean;
   /** The one marketing campaign the owner turned back on (MARKETING_ALLOWED); every other one stays refused. */
   campaign?: MarketingCampaign;
+  /** The recipient's unsubscribe page. A marketing send without this or its own List-Unsubscribe header is refused (2026-11-30). */
+  unsubUrl?: string;
 }
 
 // Bill, 2026-11-22: "marketing email is switched off … can we please fix that" for the Premium email
@@ -97,8 +99,25 @@ function marketingBlocked(extras: SendEmailExtras): boolean {
   return true;
 }
 
+// Spam Act 2003 (AU) and CAN-SPAM (US), owner 2026-11-30: no marketing email leaves without a List-Unsubscribe header (and every
+// template carries its visible link). A caller passes the header itself or `unsubUrl`; with neither, the send is refused, so a new
+// campaign can never go out without an opt-out. Pure, exported for tests/email-preferences.test.ts.
+export function withListUnsubscribe(extras: SendEmailExtras): SendEmailExtras | null {
+  if (!extras.marketing) return extras;
+  const has = Object.keys(extras.headers ?? {}).some((k) => k.toLowerCase() === "list-unsubscribe");
+  if (has) return extras;
+  if (!extras.unsubUrl || !/^https:\/\//.test(extras.unsubUrl)) return null;
+  return { ...extras, headers: { ...(extras.headers ?? {}), "List-Unsubscribe": `<${extras.unsubUrl}>` } };
+}
+
 export async function sendEmail(to: string, subject: string, html: string, extras: SendEmailExtras = {}): Promise<boolean> {
   if (marketingBlocked(extras)) return false;
+  const listed = withListUnsubscribe(extras);
+  if (!listed) {
+    lastEmailError = "Marketing email refused: no List-Unsubscribe (DECISIONS.md, 2026-11-30)";
+    return false;
+  }
+  extras = listed;
   const key = process.env.RESEND_API_KEY;
   if (!key) {
     console.warn(`[email] RESEND_API_KEY not set — "${subject}" to ${to} was NOT sent.`);
@@ -192,6 +211,12 @@ export async function sendEmailBrevoAccount(key: string | undefined, keyName: st
 
 async function sendViaBrevo(key: string | undefined, keyName: string, sender: { name: string; email: string }, to: string, subject: string, html: string, extras: SendEmailExtras): Promise<boolean> {
   if (marketingBlocked(extras)) return false;
+  const listed = withListUnsubscribe(extras);
+  if (!listed) {
+    lastEmailError = "Marketing email refused: no List-Unsubscribe (DECISIONS.md, 2026-11-30)";
+    return false;
+  }
+  extras = listed;
   if (!key) {
     console.warn(`[email] ${keyName} not set — "${subject}" to ${to} was NOT sent.`);
     lastEmailError = `Brevo: ${keyName} not set`;
@@ -1002,7 +1027,7 @@ export async function sendNewsletterDigestEmail(to: string, subject: string, hea
   // so the weekly digest carries the generic account CTA. Some subscribers may
   // also hold accounts — acceptable noise for one soft block, unlike the alert
   // emails where the caller knows userId and gates it precisely.
-  return sendEmail(to, subject, emailShell(heading, inner + accountCtaBlock("newsletter"), newsletterFooter(unsubUrl)), { marketing: true });
+  return sendEmail(to, subject, emailShell(heading, inner + accountCtaBlock("newsletter"), newsletterFooter(unsubUrl)), { marketing: true, unsubUrl });
 }
 
 // One-off release-day blast for a new set (e.g. Vendetta, 31 Jul 2026). Sent to the
@@ -1161,7 +1186,7 @@ export async function sendReleaseDayEmail(
       : `${setName} is out — see every card's cheapest price`;
 
   const footer = recipient === "account" ? announcementFooter(unsubUrl) : newsletterFooter(unsubUrl);
-  return sendEmail(to, subject, emailShell(`${setName} is here`, inner, footer), { marketing: true });
+  return sendEmail(to, subject, emailShell(`${setName} is here`, inner, footer), { marketing: true, unsubUrl });
 }
 
 // ─── Weekly digest to registered accounts (not opt-in subscribers) ──────────
@@ -1198,7 +1223,7 @@ export async function sendUserDigestEmail(
   via: "brevo" | "resend" = "brevo"
 ): Promise<boolean> {
   const html = emailShell(heading, inner, accountDigestFooter(unsubUrl));
-  return via === "resend" ? sendEmail(to, subject, html, { marketing: true }) : sendEmailBrevo(to, subject, html, { marketing: true });
+  return via === "resend" ? sendEmail(to, subject, html, { marketing: true, unsubUrl }) : sendEmailBrevo(to, subject, html, { marketing: true, unsubUrl });
 }
 
 // ─── Premium trial reminder ──────────────────────────────────────────────────
@@ -1355,7 +1380,7 @@ const CHECKOUT_RECOVERY_TOOLS = [
 function checkoutRecoveryFooter(name: string): string {
   return `<tr><td style="padding:16px 32px 26px;border-top:1px solid #233047;font-size:12px;color:#6b7585">
     You're getting this once because you started RiftCompare ${name} checkout. We won't send it again.<br/>
-    RiftCompare · Riftbound card price comparison.
+    <a href="${SITE_URL}/profile#email" style="color:#9aa4b2;text-decoration:underline">Email preferences</a> · RiftCompare · Riftbound card price comparison.
   </td></tr>`;
 }
 
@@ -1420,7 +1445,7 @@ export async function sendCheckoutRecoveryEmail(
   trialFeeCents = 0,
 ): Promise<boolean> {
   const { subject, html } = buildCheckoutRecoveryEmail(trialDays, fromLine, tier, trialFeeCents);
-  return sendEmail(to, subject, html, { marketing: true });
+  return sendEmail(to, subject, html, { marketing: true, unsubUrl: `${SITE_URL}/profile#email` });
 }
 
 // ─── Welcome email to a new account (one-time) ────────────────────────────────
@@ -1502,13 +1527,13 @@ function welcomeFooter(): string {
   return `<tr><td style="padding:16px 32px 26px;border-top:1px solid #233047;font-size:12px;color:#6b7585">
     Want restocks sooner? <a href="${escapeHtml(DISCORD_EMAIL_INVITE)}" style="color:#9aa4b2;text-decoration:underline">Our free Discord posts sealed restocks and price drops twice a day</a>.<br/>
     You're getting this once because you created a RiftCompare account. We won't send it again.<br/>
-    RiftCompare · Riftbound card price comparison.
+    <a href="${SITE_URL}/profile#email" style="color:#9aa4b2;text-decoration:underline">Email preferences</a> · RiftCompare · Riftbound card price comparison.
   </td></tr>`;
 }
 
 export async function sendWelcomeEmail(to: string, opts: WelcomeEmailOpts): Promise<boolean> {
   const { subject, html } = buildWelcomeEmail(opts);
-  return sendEmail(to, subject, html, { marketing: true });
+  return sendEmail(to, subject, html, { marketing: true, unsubUrl: `${SITE_URL}/profile#email` });
 }
 
 // The welcome for an account that is ALREADY IN A TRIAL (2026-09-24). Twelve of
@@ -2017,7 +2042,7 @@ export function buildPremiumWinbackEmail(opts: PremiumWinbackEmailOpts): { subje
 
 export async function sendPremiumWinbackEmail(to: string, opts: PremiumWinbackEmailOpts): Promise<boolean> {
   const { subject, html } = buildPremiumWinbackEmail(opts);
-  return opts.via === "resend" ? sendEmail(to, subject, html, { marketing: true }) : sendEmailBrevo(to, subject, html, { marketing: true });
+  return opts.via === "resend" ? sendEmail(to, subject, html, { marketing: true, unsubUrl: opts.unsubUrl }) : sendEmailBrevo(to, subject, html, { marketing: true, unsubUrl: opts.unsubUrl });
 }
 
 // Sent once on first signup so subscribers hear from us immediately (and get the
@@ -2043,7 +2068,7 @@ export async function sendNewsletterWelcomeEmail(to: string, unsubUrl: string, s
       The next edition lands this Saturday morning (Sydney time).
     </td></tr>
     <tr><td style="padding:4px 32px 24px"><a href="${SITE_URL}/movers?utm_source=newsletter&utm_medium=email&utm_campaign=welcome" style="display:inline-block;background:#1ea65c;color:#1e3043;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px">See this week's movers</a></td></tr>`;
-  return sendEmail(to, `You're on the ${SITE_NAME} weekly Index summary`, emailShell("Welcome aboard", inner, newsletterFooter(unsubUrl)), { marketing: true });
+  return sendEmail(to, `You're on the ${SITE_NAME} weekly Index summary`, emailShell("Welcome aboard", inner, newsletterFooter(unsubUrl)), { marketing: true, unsubUrl });
 }
 
 // ─── Wrong-price report fixed (thank-you) ────────────────────────────────────

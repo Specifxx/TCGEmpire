@@ -9,6 +9,7 @@ import { MyCollection } from "@/components/MyCollection";
 import { ReferralLinkCard } from "@/components/ReferralLinkCard";
 import { ProfileCard } from "@/components/account/ProfileCard";
 import { MemberRewardsCard } from "@/components/MemberRewardsCard";
+import { EmailPreferences } from "@/components/account/EmailPreferences";
 import { REFERRAL_PREMIUM_DAYS, isPremium } from "@/lib/premium";
 import { SITE_URL } from "@/lib/site";
 
@@ -58,6 +59,8 @@ export default async function ProfilePage() {
       {REFERRAL_PREMIUM_DAYS > 0 && (
         <ReferralLinkCard url={`${SITE_URL}/?ref=${user.id}`} days={REFERRAL_PREMIUM_DAYS} />
       )}
+
+      <EmailPreferences />
 
       {/* Account & security */}
       <div className="card-surface mt-5 p-5">
