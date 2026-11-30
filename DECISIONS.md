@@ -26656,3 +26656,14 @@ so it cannot touch them. buy_click already carries the 16 properties Vercel keep
 `us_row_seen {arm, page}` (exposure, both arms) and `us_row_click {arm, page}` (any outbound click by an exposed visitor). Read
 17 Dec: clickers per exposed visitor per arm, humans only (ops/ab-daily/RULES.md). Keep: make usRowArm() return "row"; drop: "off".
 The product comes from the self-caching US sealed groups, so no new query and no page's revalidate moves. `tests/us-row.test.ts`.
+
+## 2026-11-30 — Set pages get a US buyer's read
+
+The US growth plan of 19 Nov, item 4 ("money pages beat the #1 guide"), under the owner's US-first strategy (2026-11-22). A
+released set's page, on its US view (the HTML baseline; a `?market=` page pinned elsewhere has none), gains one section under the
+price board: "Buying <set> in the US: box price vs MSRP". It shows the booster box's cheapest open US offer against the published
+US MSRP (lib/msrp.ts, as the sealed pages use), the five cheapest US stores with each price's gap to the cheapest and when we last
+read it, the set's five dearest cards at their cheapest US price, and ONE verdict sentence picked by a fixed rule from those figures
+(`usVerdict`: at/under MSRP, up to 15% over, more than 15% over, no MSRP, no box). Everything comes from the self-caching US sealed
+groups and the page's own price guide: no new query, no revalidate change, nothing read about the visitor (tests/card-cdn.test.ts).
+A missing figure drops its line; nothing is guessed. Read positions and clicks on the set pages 9 Dec. `tests/set-us-read.test.ts`.
