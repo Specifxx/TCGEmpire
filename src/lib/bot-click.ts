@@ -6,21 +6,37 @@
 // are real people too; since 2026-11-22 they keep a tagged link and only skip the SERVER-side click log (suspectClick). The
 // browser's own buy_click event still counts them. History: a crawler opened ~28,000 links 10-13 Nov and came back with full
 // browser headers on 14 Nov (DECISIONS.md, "Bot clicks on TCGplayer"); those clicks now reach the networks tagged, by design.
+// 2026-12-01 ("A script with no ALPN"): Impact counted 43,552 TCGplayer clicks on 26 Nov against 1-2k a day, with flat sales.
+// Vercel's firewall showed the source: 32,600 of Dex's 46,700 /go requests in one day came from ONE TLS fingerprint,
+// JA4 t13d131100_..., from Alibaba, Tencent and BytePlus clouds, under rotating Chrome User-Agents, and none of them looked
+// like a click on our page (Dex logged ~350 go_click events that day). The "00" at the end of the JA4's first part means the
+// client offered NO ALPN, which no browser ever does (every browser offers h2 or http/1.1). So a request with no ALPN that ALSO
+// lacks the signs of a click on our page (suspectClick) is a script, and goes untagged. A person's browser always offers ALPN,
+// so this cannot untag a person. Without Vercel's x-vercel-ja4-digest header (dev, tests, another host) the rule does nothing.
+// Our own crawlers say so in their User-Agent (CompareEmpireAffiliateAudit, CompareEmpireQABot) and are bots too.
 const BOT_UA =
-  /bot\b|bot\/|crawl|spider|slurp|scrape|headless|phantom|puppeteer|playwright|selenium|python|curl|wget|httpx|okhttp|axios|node-fetch|undici|go-http|java\/|libwww|aiohttp|scrapy|feedfetcher|facebookexternalhit|bytespider|gptbot|claudebot|ccbot|perplexity|amazonbot|petalbot|semrush|ahrefs|mj12|dotbot/i;
+  /affiliateaudit|compareempire|bot\b|bot\/|crawl|spider|slurp|scrape|headless|phantom|puppeteer|playwright|selenium|python|curl|wget|httpx|okhttp|axios|node-fetch|undici|go-http|java\/|libwww|aiohttp|scrapy|feedfetcher|facebookexternalhit|bytespider|gptbot|claudebot|ccbot|perplexity|amazonbot|petalbot|semrush|ahrefs|mj12|dotbot/i;
 
-/** A self-declared crawler or script. The ONLY reason a link is sent untagged. Pure and edge-safe. */
+/** A self-declared crawler or script, or a no-ALPN client that did not click on our page: the ONLY reasons a link is sent untagged. Pure and edge-safe. */
 export function looksLikeBot(headers: Headers): boolean {
   const ua = headers.get("user-agent") ?? "";
-  return !ua || BOT_UA.test(ua);
+  return !ua || BOT_UA.test(ua) || (noAlpn(headers) && notOurPageClick(headers));
+}
+
+/** The TLS client offered no ALPN (JA4 part a ends in "00"): never a browser. False when Vercel did not send the digest. */
+export function noAlpn(headers: Headers): boolean {
+  return /^[tqd]\d{2}[di]\d{4}00_/i.test(headers.get("x-vercel-ja4-digest") ?? "");
+}
+
+function notOurPageClick(headers: Headers): boolean {
+  if (!headers.get("accept-language") || !headers.get("sec-fetch-mode")) return true;
+  const site = headers.get("sec-fetch-site");
+  return !!site && site !== "same-origin" && site !== "same-site";
 }
 
 /** Probably not a click on our page (or a declared bot). Used only to leave a click out of the server-side log, never to untag. */
 export function suspectClick(headers: Headers): boolean {
-  if (looksLikeBot(headers)) return true;
-  if (!headers.get("accept-language") || !headers.get("sec-fetch-mode")) return true;
-  const site = headers.get("sec-fetch-site");
-  return !!site && site !== "same-origin" && site !== "same-site";
+  return looksLikeBot(headers) || notOurPageClick(headers);
 }
 
 /** Where a bot is sent: TCGplayer's own page instead of our Impact link to it; any other destination as it is. */
