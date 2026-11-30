@@ -1,3 +1,4 @@
+import { unwrapOutLink } from "./affiliate";
 // THE CART LIST (owner, 2026-11-06: "I really like the cart feature … all of our websites").
 // The same file in every Compare Empire site; port fixes by hand to the others.
 //
@@ -101,7 +102,7 @@ const VARIANT = /^\d{6,20}$/;
 function hostOf(url: string): string | null {
   try {
     // rover.ebay.com, m.ebay.co.uk, smile.amazon.com… are one eBay / Amazon per domain.
-    return new URL(url).hostname
+    return new URL(unwrapOutLink(url)).hostname
       .replace(/^www\./i, "")
       .toLowerCase()
       .replace(/^(?:[a-z0-9-]+\.)+((?:ebay|amazon)\.[a-z.]+)$/, "$1");

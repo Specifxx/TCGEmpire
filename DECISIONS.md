@@ -26643,3 +26643,23 @@ alerts); it lacked one place to say "none of it". Now:
 - `sendEmail` and `sendViaBrevo` refuse any `marketing` send with no `List-Unsubscribe` header and no https `unsubUrl`
   (`withListUnsubscribe`), so a new campaign can never go out without an opt-out. Every existing marketing call site now passes its
   unsubscribe page; the welcome and checkout-recovery emails link `/profile#email`. These campaigns stay off (`MARKETING_EMAIL_OFF`).
+
+## 2026-11-30: Bot clicks stop at the redirect: HEAD, no Accept-Language and more crawler names go out untagged (owner)
+
+Owner (2026-11-30): the affiliate dashboards (Impact, EPN, Awin, Amazon) showed outbound clicks peaking near 45K a day over about two weeks with
+conversions flat (0.32%), so bots and crawlers were following links. Every outbound link already went through a redirect here (`/go` or
+`/out/tcgplayer`) with `lib/bot-click.ts`, which untagged only a declared crawler or an empty User-Agent. A crawler that came back with full
+browser headers (14 Nov) reached the networks tagged, by design (2026-11-22).
+
+Changed: the redirect now also sends a request to the merchant's own page, with no affiliate parameter, when it is a **HEAD** probe or has **no
+Accept-Language** (`untagReason`), and the crawler list gained `anthropic`, `scrap`, `whatsapp`, `discordbot`, `slackbot`, `twitterbot`
+(`bot\b` already covered Googlebot, Bingbot, Yandexbot and the rest). A listing URL that already carries our EPN or Amazon tag (eBay's
+`itemAffiliateWebUrl`) is stripped before it is sent (`stripAffiliateParams`), so an untagged click really is untagged. Every click logs one line,
+`{"evt":"bot_filter","route":…,"verdict":"allowed"|"untagged","reason":…,"allowed":n,"untagged":n}`, with the instance's running counts.
+
+Never a 403: a person this misjudges still reaches the shop and costs us only the commission, which is the safe side of the trade (it reverses the
+2026-11-22 line that a missing Accept-Language stays tagged; that line protected the sale, this one protects the network's click count, and the
+owner chose it). Still tagged, on purpose: a missing Sec-Fetch-* (iOS before 16.4, in-app browsers) and a Sec-Fetch-Site of `none` or `cross-site`
+(a pasted link, Discord, an email). Not done in the first step; done in the second (below).
+
+Second step, same day (owner: no raw affiliate URL left in the HTML): `affiliateUrl()` now returns `/out/link?u=<plain url>&s=<sub-id>&l=<page>` for an eBay, Amazon or Awin link (`needsOutLink`); the route `src/app/out/link/route.ts` builds the tag server-side with `affiliateUrlDirect` (the old builder), so the tag, sub-id and campaign are exactly what they were. Emails and links that carry no network keep the direct URL. Code that read a link's host uses `unwrapOutLink`. Still raw on purpose: emails, the public JSON and alert feeds, and a bot that sends full browser headers from our own pages (a Vercel Firewall rate limit is the next layer).

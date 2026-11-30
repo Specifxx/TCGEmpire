@@ -201,7 +201,7 @@ test("the mint route checks each pick in its own basis market, through the self-
 });
 
 test("the snapshot page links the listing through EPN, measured, with Paid link beside it and the disclosure above", async () => {
-  const { affiliateUrl } = await import("../src/lib/affiliate");
+  const { affiliateUrlDirect: affiliateUrl } = await import("../src/lib/affiliate");
   const u = new URL(affiliateUrl("https://www.ebay.com/itm/9", "ebay_us_cheapest", "/rising"));
   assert.equal(u.searchParams.get("campid"), "5339155912");
   assert.equal(u.searchParams.get("mkevt"), "1");

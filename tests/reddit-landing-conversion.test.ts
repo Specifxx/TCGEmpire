@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { classifyEntry } from "../src/lib/entry-source";
-import { affiliateUrl, ebaySearchUrl } from "../src/lib/affiliate";
+import { affiliateUrlDirect as affiliateUrl, ebaySearchUrl } from "../src/lib/affiliate";
 import { getArticle } from "../src/lib/articles";
 
 // ─────────────────────────────────────────────────────────────────────────────

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { isCheckoutLink, isShopify, shopifyCartUrl, withShopifyVariant, withoutShopifyVariant } from "../src/lib/checkout-link";
-import { affiliateUrl } from "../src/lib/affiliate";
+import { affiliateUrlDirect as affiliateUrl } from "../src/lib/affiliate";
 import { bestVariantPrice } from "../src/lib/price-import";
 
 const PRODUCT = "https://www.cherrycollectables.com.au/products/jinx-rebel";
@@ -53,7 +53,7 @@ test("affiliateUrl: an untracked Shopify store row opens checkout, tagged; the r
 
 test("a store with its own programme (Awin, a partner ref) is returned before the cart rewrite", () => {
   const src = readFileSync(new URL("../src/lib/affiliate.ts", import.meta.url), "utf8");
-  const body = src.slice(src.indexOf("export function affiliateUrl("));
+  const body = src.slice(src.indexOf("export function affiliateUrlDirect("));
   const direct = body.indexOf("if (direct) return direct;");
   const awin = body.indexOf("if (awin) return awin;");
   const cart = body.indexOf("shopifyCartUrl(plain)");

@@ -20,6 +20,7 @@
 //   an hour), so no page gains a function, a database read or a build step.
 
 import { useEffect, useState, type CSSProperties, type MouseEvent } from "react";
+import { unwrapOutLink } from "@/lib/affiliate";
 
 export const STORE_VOTES_API = "https://riftcompare.com/api/store-votes";
 export const TRUSTED_MIN_UP = 3;
@@ -41,7 +42,7 @@ const CHANGE = "store-votes:change";
 export function storeKey(url: string | null | undefined): string | null {
   if (!url) return null;
   try {
-    const u = new URL(url.includes("://") ? url : `https://${url}`);
+    const u = new URL(unwrapOutLink(url).includes("://") ? unwrapOutLink(url) : `https://${unwrapOutLink(url)}`);
     if (u.protocol !== "https:" && u.protocol !== "http:") return null;
     // rover.ebay.com, m.ebay.co.uk, smile.amazon.com… share their domain's one tally.
     const host = u.hostname.toLowerCase().replace(/^www\./, "").replace(/\.$/, "").replace(/^(?:[a-z0-9-]+\.)+((?:ebay|amazon)\.[a-z.]+)$/, "$1");

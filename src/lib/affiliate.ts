@@ -381,7 +381,7 @@ export function withStoreUtm(u: URL, page = "home"): string {
 // `subId` (the store/retailer key when callers pass it) and `loc` (the source page)
 // are accepted for signature compatibility with per-store programs that may want a
 // sub-id; unused by the current programs. Safe on any string.
-export function affiliateUrl(
+export function affiliateUrlDirect(
   url: string | null | undefined,
   subId = "riftcompare",
   loc: string = SITE_URL,
@@ -464,6 +464,56 @@ export function affiliateUrl(
   return url;
 }
 
+/** Our own redirect for an eBay, Amazon or Awin link (src/app/out/link/route.ts): the page links here, the route builds the tagged URL. */
+export const OUT_LINK_PATH = "/out/link";
+
+/** Does this link reach an affiliate network (eBay EPN, Amazon Associates, Awin)? Then it must not sit in a page as a raw URL. */
+export function needsOutLink(input: string, direct: string): boolean {
+  try {
+    const i = new URL(input);
+    if (/(?:^|\.)(?:ebay|amazon)\./i.test(i.hostname)) return true;
+    return /(?:^|\.)awin1\.com$/i.test(new URL(direct).hostname);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The link a page renders for any outbound URL (owner, 2026-11-30: no raw affiliate URL in the HTML). A TCGplayer link is already
+ * /out/tcgplayer; an eBay, Amazon or Awin link becomes /out/link?u=<plain url>, and the route adds the tag server-side, so a
+ * crawler that follows it is sent on untagged. Store links with no network, and emails (a mail client's click would read as a bot),
+ * keep the direct URL.
+ */
+export function affiliateUrl(
+  url: string | null | undefined,
+  subId = "riftcompare",
+  loc: string = SITE_URL,
+  opts: { checkout?: boolean } = {},
+): string {
+  const direct = affiliateUrlDirect(url, subId, loc, opts);
+  if (!url || direct === "#" || direct.startsWith(`${SITE_URL}${OUT_TCGPLAYER_PATH}`)) return direct;
+  let page = "";
+  try {
+    page = new URL(loc, SITE_URL).pathname.split("/").filter(Boolean)[0] ?? "";
+  } catch {
+    /* leave empty */
+  }
+  if (page.startsWith("email") || !needsOutLink(url, direct)) return direct;
+  const q = new URLSearchParams({ u: url, s: subId, l: page.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40), c: opts.checkout === false ? "0" : "1" });
+  return `${SITE_URL}${OUT_LINK_PATH}?${q}`;
+}
+
+/** The plain destination inside one of our /out/link URLs; any other href comes back as it is. For code that reads a link's host. */
+export function unwrapOutLink(href: string): string {
+  try {
+    const u = new URL(href, SITE_URL);
+    if (u.pathname === OUT_LINK_PATH) return u.searchParams.get("u") ?? href;
+  } catch {
+    /* not a URL */
+  }
+  return href;
+}
+
 // rel attribute for outbound merchant anchors. Links already affiliated — eBay EPN
 // (campid), TCGplayer Impact, or Amazon (tag) — are marked "sponsored"; all outbound
 // merchant links are nofollow + noopener + noreferrer.
@@ -485,7 +535,7 @@ export function isPaidLink(href: string | null | undefined): boolean {
   if (!href) return false;
   try {
     const u = new URL(href, SITE_URL);
-    if (u.pathname === OUT_TCGPLAYER_PATH) return true;
+    if (u.pathname === OUT_TCGPLAYER_PATH || u.pathname === OUT_LINK_PATH) return true;
     if (/(?:^|\.)ebay\./i.test(u.hostname)) return true;
     if (/(?:^|\.)amazon\./i.test(u.hostname)) return true;
     if (TCGPLAYER_IMPACT_LINK && /(?:^|\.)tcgplayer\.com$/i.test(u.hostname)) return true;
