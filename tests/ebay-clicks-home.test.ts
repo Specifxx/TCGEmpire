@@ -1,3 +1,4 @@
+import { tagged } from "./helpers/tagged";
 import test, { before } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -185,7 +186,7 @@ test("cheapestEbayDeal: the row names its postage, its gap, and tags the listing
   assert.equal(deal.gapCents, 766);
   assert.equal(deal.subtitle, "OGN · 001");
   assert.equal(deal.outboundRetailer, "ebay_us");
-  const u = new URL(deal.outboundUrl);
+  const u = new URL(tagged(deal.outboundUrl));
   assert.equal(u.pathname, "/itm/555", "the listing itself, not a search");
   assert.equal(u.searchParams.get("mkevt"), "1", "affiliate-tagged");
   assert.equal(u.searchParams.get("customid"), "rc-us-ebay_us_cheapest-home-product", "the homepage row reports under its own sub-id");
@@ -428,7 +429,7 @@ test("the Deal Finder's eBay rows report the Deal Finder in EPN's customid, not 
     row({ cardId: "d1", retailer: "tcgplayer_market", priceCents: 1500 }),
   ];
   const page = await arb.getArbitrageVsTcgplayer("US", { buy: ["ebay_us"], sort: "saving" });
-  assert.equal(new URL(page.items[0].buyUrl).searchParams.get("customid"), "rc-us-ebay_us-tools-product");
+  assert.equal(new URL(tagged(page.items[0].buyUrl)).searchParams.get("customid"), "rc-us-ebay_us-tools-product");
 });
 
 test("/movers: an eBay CTA straight after the movers lists, the page still static", () => {

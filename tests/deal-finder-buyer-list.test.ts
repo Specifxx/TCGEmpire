@@ -1,3 +1,4 @@
+import { tagged } from "./helpers/tagged";
 import test, { before } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -228,7 +229,7 @@ test("a listing with stated postage wins whenever its delivered price is no high
   ];
   const page = await arb.getArbitrageVsTcgplayer("US", { buy: ["ebay_us"], sort: "saving" });
   assert.equal(page.items[0].buyStoreName, "eBay (delivered)");
-  assert.match(page.items[0].buyUrl, /\/known\?/);
+  assert.match(tagged(page.items[0].buyUrl), /\/known\?/);
   const sql = (db.calls.find((c) => c.op === "$queryRaw")?.args as { sql?: string } | undefined)?.sql;
   assert.ok(sql, "the eBay pull ran");
   assert.match(sql!, /ORDER BY "cardId", \("priceCents" \+ COALESCE\("shippingCents", 0\)\) ASC, \("shippingCents" IS NULL\) ASC/);
@@ -247,10 +248,10 @@ test("an eBay row with no stated postage is labelled '+ postage' on the page, wi
   assert.equal(e1.buyStoreName, "eBay + postage");
   assert.equal(e1.postageIncluded, false);
   assert.equal(e1.buyCents, 600, "item price, no invented postage");
-  assert.match(e1.buyUrl, /\/e1\?/, "the listing's own (affiliate-tagged) link");
+  assert.match(tagged(e1.buyUrl), /\/e1\?/, "the listing's own (affiliate-tagged) link");
   assert.equal(e2.buyStoreName, "eBay (delivered)");
   assert.equal(e2.buyCents, 700, "stated postage is included");
-  assert.match(e2.buyUrl, /\/e2\?/);
+  assert.match(tagged(e2.buyUrl), /\/e2\?/);
 });
 
 // ── The US "TCGplayer low" rule ──────────────────────────────────────────────

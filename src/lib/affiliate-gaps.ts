@@ -1,3 +1,5 @@
+import { affiliateUrlDirect, OUT_LINK_PATH } from "./affiliate";
+import { SITE_URL } from "./site";
 // Pure rules for the weekly affiliate gap audit (scripts/affiliate-gap-audit.ts).
 //
 // 2026-11-08 (owner: "make sure all of our websites are making money … let me know if there are
@@ -75,6 +77,11 @@ export function classifyLink(url: string): LinkKind {
   }
   if (/(^|\.)amazon\.[a-z.]+$/.test(h) || h === "amzn.to") return /[?&]tag=[^&]+/.test(q) || h === "amzn.to" ? "amazon" : "amazon-untagged";
   if (u.pathname === "/out/tcgplayer") return "tcgplayer";
+  // Our redirect for eBay, Amazon and Awin: classify the URL the route would send a person to (the tag is added server-side).
+  if (u.pathname === OUT_LINK_PATH) {
+    const page = (u.searchParams.get("l") ?? "").replace(/[^A-Za-z0-9_-]/g, "");
+    return classifyLink(affiliateUrlDirect(u.searchParams.get("u"), u.searchParams.get("s") ?? "riftcompare", page ? `${SITE_URL}/${page}` : SITE_URL, { checkout: u.searchParams.get("c") !== "0" }));
+  }
   if (/(^|\.)partner\.tcgplayer\.com$/.test(h) || /\.(pxf|sjv)\.io$/.test(h)) return "tcgplayer";
   if (/(^|\.)tcgplayer\.com$/.test(h)) return "tcgplayer-untagged";
   if (/(^|\.)awin1\.com$/.test(h)) return "awin";

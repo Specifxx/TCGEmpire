@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { amazonFor, amazonSearchUrl, amazonSellsSealed, amazonTagForHost } from "../src/lib/amazon";
-import { affiliateUrl } from "../src/lib/affiliate";
+import { affiliateUrlDirect as affiliateUrl } from "../src/lib/affiliate";
 import { buildBoard } from "../src/lib/pokemon/board";
 
 test("each Amazon store gets its own account's tag, hard-coded (owner, 2026-11-02)", () => {

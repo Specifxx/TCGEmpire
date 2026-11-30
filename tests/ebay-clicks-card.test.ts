@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { buyButtonClass, buyButtonLabel } from "../src/components/CardMarketSection";
-import { affiliateUrl, ebaySearchUrl, riftboundEbayQuery } from "../src/lib/affiliate";
+import { affiliateUrlDirect as affiliateUrl, ebaySearchUrl, riftboundEbayQuery } from "../src/lib/affiliate";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Pushing eBay clicks: the card page, QuickView and the footer (2026-09-26).

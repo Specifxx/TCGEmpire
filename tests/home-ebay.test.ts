@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { affiliateUrl, ebayAffiliateUrl } from "../src/lib/affiliate";
+import { affiliateUrlDirect as affiliateUrl, ebayAffiliateUrl } from "../src/lib/affiliate";
 
 // The homepage's eBay pass (DECISIONS.md, "The homepage's eBay column",
 // 2026-09-26): an eBay button on every row of "Riftbound card prices today",

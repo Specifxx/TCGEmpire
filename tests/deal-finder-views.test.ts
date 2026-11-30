@@ -1,3 +1,4 @@
+import { tagged } from "./helpers/tagged";
 import test, { before } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -291,8 +292,8 @@ test("getUnderpricedVsEbay: the same cached reads as Cheapest on eBay, then ONE 
   assert.equal(page.items[1].postageKnown, false, "c's eBay seller stated no postage");
   // Both links are the listing's own, tagged with the Deal Finder as their page.
   assert.ok(decodeURIComponent(a.storeUrl).includes(`store.test/${stores[1]}/a`), `the winning store's own listing: ${a.storeUrl}`);
-  assert.match(a.ebayUrl, /ebay\.com\.au\/itm\/a/);
-  assert.equal(new URL(a.ebayUrl).searchParams.get("customid"), "rc-au-ebay-tools-product", "EPN names the Deal Finder's page, as the default list's eBay rows do — not -home");
+  assert.match(tagged(a.ebayUrl), /ebay\.com\.au\/itm\/a/);
+  assert.equal(new URL(tagged(a.ebayUrl)).searchParams.get("customid"), "rc-au-ebay-tools-product", "EPN names the Deal Finder's page, as the default list's eBay rows do — not -home");
 
   const detail = db.calls.filter((c) => c.op === "card.findMany");
   assert.equal(detail.length, 1, "one detail query");
