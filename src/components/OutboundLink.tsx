@@ -216,7 +216,8 @@ export function OutboundLink({
     | "bf_strip"
     | "bf_popup" // TcgSalePopup, the TCGplayer sale card (owner, 2026-11-27)
     | "bf_page"
-    | "cyber_banner";
+    | "cyber_banner"
+    | "us_row"; // "Cheapest in the US now", the US buy-row A/B (components/UsCheapestRow.tsx, lib/us-row.ts)
 }) {
   // Record that a buy link exists on this page (lib/buy-intent.ts). Built so
   // the signup popup (removed 2026-09-30) could stay off the buy path; kept as
