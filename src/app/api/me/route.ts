@@ -30,6 +30,7 @@ export async function GET() {
             displayName: user.displayName,
             email: user.email,
             avatarUrl: user.avatarUrl ?? null,
+            avatarPick: user.avatarPick ?? null,
             emailVerified: !!user.emailVerified,
             balanceCents: user.balanceCents,
             preferredCountry: user.preferredCountry,

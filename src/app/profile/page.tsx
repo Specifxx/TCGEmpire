@@ -7,9 +7,9 @@ import { LogoutButton, ResendVerifyButton } from "@/components/ProfileActions";
 import { WelcomeChecklist } from "@/components/WelcomeChecklist";
 import { MyCollection } from "@/components/MyCollection";
 import { ReferralLinkCard } from "@/components/ReferralLinkCard";
-import { CommunityHandleCard } from "@/components/CommunityHandleCard";
+import { ProfileCard } from "@/components/account/ProfileCard";
 import { MemberRewardsCard } from "@/components/MemberRewardsCard";
-import { REFERRAL_PREMIUM_DAYS } from "@/lib/premium";
+import { REFERRAL_PREMIUM_DAYS, isPremium } from "@/lib/premium";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = { robots: { index: false } }; // auth/utility — never indexed
@@ -32,30 +32,19 @@ export default async function ProfilePage() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <div className="card-surface flex flex-wrap items-center justify-between gap-4 p-5">
-        <div className="flex items-center gap-4">
-          {user.avatarUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={user.avatarUrl} alt="" aria-hidden="true" className="h-14 w-14 rounded-full object-cover" referrerPolicy="no-referrer" />
-          ) : (
-            <div className="grid h-14 w-14 place-items-center rounded-full bg-brand-500 text-2xl font-black text-white">
-              {user.displayName.slice(0, 1).toUpperCase()}
-            </div>
-          )}
-          <div>
-            <h1 className="text-xl font-extrabold text-white">{user.displayName}</h1>
-            <p className="text-sm text-slate-400">{user.email}</p>
-          </div>
-        </div>
-        <LogoutButton />
-      </div>
+      {/* The profile (owner, 2026-11-30: "the profile needs to be an actual profile"): picture, community name, member since,
+          points, badges, and Edit profile for the name and the picture. Replaces the plain name row and the handle card. */}
+      <ProfileCard
+        displayName={user.displayName}
+        email={user.email}
+        premium={isPremium(user)}
+        photoFallback={user.avatarUrl}
+        actions={<LogoutButton />}
+      />
 
       {/* Renders nothing once dismissed, no longer eligible, or all three
           steps are done — see its own comment. */}
       <WelcomeChecklist />
-
-      {/* The community handle (community plan move 3): one public name for votes, flags, pulse answers and pull logs. */}
-      <CommunityHandleCard />
 
       {/* Member rewards (lib/loyalty.ts): points, the daily streak, the level and the rewards. */}
       <MemberRewardsCard />

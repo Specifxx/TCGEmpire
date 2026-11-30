@@ -26621,3 +26621,10 @@ give us, and a photo is shown only from Google's or Discord's own hosts (`safePh
 `/api/community/me` also returns the member's own picture, when they joined, their days active and their contributions by kind
 (`myContributionKinds`), so the card sites can draw a profile with badges; `/api/community/avatar` saves the pick. Both are the
 member's own row only, through `communityMember` (token and exact origin), and the email never leaves. `tests/avatars.test.ts`.
+
+## 2026-11-30 — RiftCompare's /profile becomes the same profile
+
+The owner asked for every related site to reach the same standard. RiftCompare's /profile now opens with the same profile card as the
+card sites (`components/account/ProfileCard.tsx`, same-origin with the session cookie): the picture, the community name, member
+since, points, times helped, days active, badges and "Edit profile" for the name and picture. The separate handle card is folded into
+it. The header's account button shows the chosen drawing (`/api/me` carries `avatarPick`), else the Google or Discord photo as before.
