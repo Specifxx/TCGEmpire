@@ -2404,12 +2404,3 @@ table tbody tr:hover { background: rgb(var(--c-ink-850) / 0.7); }
   .gw-flash { animation: none; }
   .gw-prize, .gw-prize:hover { transform: none; transition: none; }
 }
-
-/* Phones: TCGplayer's sale card (TcgSalePopup) sits ABOVE the product page's quick-buy bar, never over it (Click Integrity,
-   2026-11-30). Both are fixed to the foot of the screen and the card's z-index is higher, so it hid the bar's buy button;
-   on DexCompare phone store clicks per visit fell by a third to a half while it did. */
-@media (max-width: 1023px) {
-  body[data-rc-buybar] [data-tcg-sale-popup] {
-    bottom: calc(var(--native-banner-h) + env(safe-area-inset-bottom, 0px) + 4.75rem) !important;
-  }
-}
