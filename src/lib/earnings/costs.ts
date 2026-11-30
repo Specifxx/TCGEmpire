@@ -2,6 +2,7 @@ import { prisma } from "@/lib/db";
 import { addDays, anthropicCostDays, dayIn, expandCost, mapLimit, mergeDays, windows, type CostEntry, type CostRecurrence, type DayAmount } from "./core";
 import { EARNINGS_SINCE, scrubSecrets, overdueDetail } from "./sources";
 import { readStored, writeStored } from "./stored";
+import { anfAds, campaignFilter, metaSpendDays, type AnfAdsSummary } from "./meta-ads";
 import { projectDays, siteForLabel, vercelCharges, type ProjectCharge } from "./sites";
 
 // The earnings dashboard's costs (2026-10-25, owner: "add costs on the website …
@@ -37,6 +38,8 @@ export interface CostLine {
   entry?: CostEntry & { note: string | null };
   /** Vercel only: the same charges per project, for cost per site. */
   projects?: ProjectCharge[];
+  /** ApplyNoFurther ads only: exact USD and AUD (at each spend date) totals, for the panel under the costs table. */
+  ads?: AnfAdsSummary;
 }
 
 const SEEDS: { seedKey: string; label: string; category: string; amountCents: number; currency: string; startDay: string; recurrence: CostRecurrence; note: string }[] = [
@@ -86,7 +89,7 @@ async function ensureSeeded(): Promise<void> {
 // The page reads the stored line; the refresh cron and "Refresh" ask the API.
 // A line remembers when it was fetched so the ops monitor can tell a stopped cron.
 type StoredLine = CostLine & { fetchedAt?: number };
-const AUTO_KEYS = ["cost:anthropic-api", "cost:vercel"] as const;
+const AUTO_KEYS = ["cost:anthropic-api", "cost:vercel", "cost:meta-anf"] as const;
 
 async function autoLine(
   storeKey: (typeof AUTO_KEYS)[number],
@@ -181,6 +184,48 @@ async function vercelLine(fresh: boolean, stored: Map<string, StoredLine>): Prom
   });
 }
 
+// ── ApplyNoFurther's Meta ads (2026-11-30, owner) ──────────────────────────
+// Read-only: the Marketing API's insights for the ad account, one row per campaign and day. META_ADS_TOKEN
+// (the same token ApplyNoFurther's own finance tab uses; shared as a Vercel variable, never committed),
+// META_ADS_ACCOUNT_ID (the ad account, digits, with or without "act_") and optionally META_ADS_CAMPAIGN_ID
+// (comma list; without it only campaigns named ApplyNoFurther / ANF count, because the account also runs
+// the ad tests of the other sites). Each day is converted to AUD at that day's RBA rate (meta-ads.ts).
+async function metaAnfLine(fresh: boolean, stored: Map<string, StoredLine>): Promise<StoredLine> {
+  const base = { key: "meta-anf", label: "ApplyNoFurther ads", category: "Ads" };
+  const token = process.env.META_ADS_TOKEN;
+  const account = (process.env.META_ADS_ACCOUNT_ID ?? "").replace(/^act_/, "").trim();
+  if (!token || !/^\d+$/.test(account)) {
+    return {
+      ...base,
+      status: "not-configured",
+      detail: "Set META_ADS_TOKEN (the ApplyNoFurther Vercel token, read access to ads) and META_ADS_ACCOUNT_ID for ApplyNoFurther's ad spend. Read-only: nothing here can change an ad.",
+      days: [],
+    };
+  }
+  return autoLine("cost:meta-anf", base, fresh, stored, async () => {
+    const until = dayIn(Date.now(), "UTC");
+    const q = new URLSearchParams({
+      level: "campaign",
+      fields: "campaign_id,campaign_name,spend,account_currency,date_start",
+      time_increment: "1",
+      time_range: JSON.stringify({ since: EARNINGS_SINCE, until }),
+      limit: "500",
+    });
+    let url: string | null = `https://graph.facebook.com/v21.0/act_${account}/insights?${q}`;
+    const rows: Parameters<typeof metaSpendDays>[0][number][] = [];
+    for (let i = 0; i < 10 && url; i++) {
+      const r: Response = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, cache: "no-store", signal: AbortSignal.timeout(25_000) });
+      const text = await r.text();
+      if (!r.ok) throw new Error(`${r.status} ${text.slice(0, 160).replace(/\s+/g, " ")}`);
+      const json = JSON.parse(text) as { data?: typeof rows; paging?: { next?: string } };
+      rows.push(...(json.data ?? []));
+      url = json.paging?.next ?? null;
+    }
+    const { days, summary } = anfAds(metaSpendDays(rows, campaignFilter(process.env.META_ADS_CAMPAIGN_ID)));
+    return { days, ads: summary, detail: "Meta Ads API insights, read-only. Each day in AUD at that day's RBA rate." };
+  });
+}
+
 /** A hand-entered Vercel invoice (not a domain) that the billing API now covers from `from` on. */
 export const isVercelInvoice = (label: string) => /\bvercel\b/i.test(label) && !/domain/i.test(label);
 
@@ -189,9 +234,10 @@ export async function loadCosts(fresh = false): Promise<CostLine[]> {
   await ensureSeeded();
   const today = dayIn(Date.now());
   const stored = await readStored<StoredLine>(AUTO_KEYS);
-  const [auto, vercel, rows] = await Promise.all([
+  const [auto, vercel, meta, rows] = await Promise.all([
     anthropicLine(fresh, stored),
     vercelLine(fresh, stored),
+    metaAnfLine(fresh, stored),
     prisma.manualCost
       .findMany({
         where: { removedAt: null },
@@ -212,13 +258,13 @@ export async function loadCosts(fresh = false): Promise<CostLine[]> {
     if (site) days = days.map((d) => ({ ...d, site }));
     return { key: `entry:${r.id}`, label: r.label, category: r.category, status: "ok" as const, days, entry };
   });
-  return [auto, vercel, ...entries];
+  return [auto, vercel, meta, ...entries];
 }
 
 /** For the ops monitor: the automatic cost sources' status only. */
 export async function costsHealth(): Promise<{ key: string; status: CostLine["status"]; detail?: string }[]> {
   const stored = await readStored<StoredLine>(AUTO_KEYS);
-  const lines = await Promise.all([anthropicLine(false, stored), vercelLine(false, stored)]);
+  const lines = await Promise.all([anthropicLine(false, stored), vercelLine(false, stored), metaAnfLine(false, stored)]);
   return lines.map((a) => {
     const overdue = a.status === "ok" && a.fetchedAt ? overdueDetail(a.fetchedAt) : undefined;
     if (overdue) return { key: a.key, status: "error" as const, detail: overdue };

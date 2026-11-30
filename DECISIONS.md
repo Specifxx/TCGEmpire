@@ -26643,3 +26643,18 @@ alerts); it lacked one place to say "none of it". Now:
 - `sendEmail` and `sendViaBrevo` refuse any `marketing` send with no `List-Unsubscribe` header and no https `unsubUrl`
   (`withListUnsubscribe`), so a new campaign can never go out without an opt-out. Every existing marketing call site now passes its
   unsubscribe page; the welcome and checkout-recovery emails link `/profile#email`. These campaigns stay off (`MARKETING_EMAIL_OFF`).
+
+## 2026-11-30: ApplyNoFurther's Meta ads are a live cost line on the earnings dashboard
+
+Owner: add ApplyNoFurther's ad spend (about US$55 by 29 Nov, cap US$250, desktop only, US/CA/UK/NZ/IE) as a marketing expense, read from the
+Meta Ads API, labelled "ApplyNoFurther ads", in USD with AUD at the spend date; ApplyNoFurther keeps its own finance-tab line.
+- `lib/earnings/costs.ts` `metaAnfLine` is a third automatic cost line (stored like Anthropic and Vercel, refreshed by the 3-hour cron). It
+  GETs the ad account's insights (`level=campaign`, `time_increment=1`) with `META_ADS_TOKEN` and `META_ADS_ACCOUNT_ID`; it never writes to
+  the Marketing API, so it cannot change an ad or its spend. Without both variables it is "Not connected" and costs nothing.
+- Only ApplyNoFurther's campaigns count: `META_ADS_CAMPAIGN_ID` (comma list) when set, else a campaign named ApplyNoFurther or ANF, because
+  the account also runs the Rift, Dex and Cyberpunk ad tests (already in the finance ledger as Shared).
+- Each day converts to AUD at that day's RBA F11.1 rate (`lib/earnings/rba-rates.ts`, copied from the finance ledger's
+  `rba-rates-2026.csv`; a weekend or a day newer than the table takes the latest earlier row). The cost table uses those AUD days; the panel
+  under it shows the exact USD total against the US$250 cap and the AUD total. Append new RBA rows to keep newer days exact.
+- Finance ledger: its ANF ad rows (A$49.29 owed, the US$268 estimate) are Bill's receipts view and stay; the dashboard line is the live
+  figure and replaces the estimate once the token is set. `tests/earnings-meta-ads.test.ts`.

@@ -679,6 +679,33 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
           </tbody>
         </table>
       </div>
+      {/* ApplyNoFurther's Meta ads (2026-11-30, owner): live from the Meta Ads API, USD with AUD at each spend date's RBA rate */}
+      {(() => {
+        const anf = costs.find((c) => c.key === "meta-anf");
+        if (!anf) return null;
+        const a = anf.ads;
+        const usd = (c: number) => `US$${(c / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        const aud = (c: number) => `A$${(c / 100).toLocaleString("en-AU", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        return (
+          <div className="card-surface mt-3 rounded-2xl border border-ink-700 px-4 py-3 text-sm">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <span className="font-semibold text-slate-200">ApplyNoFurther ads</span>
+              {a ? (
+                <span className="num font-bold text-white">
+                  {usd(a.usdCents)} <span className="text-slate-400">of {usd(a.capUsdCents)} cap</span> · {aud(a.audCents)}
+                </span>
+              ) : (
+                <span className="text-slate-500">{anf.status === "error" ? "Error" : "Not connected"}</span>
+              )}
+            </div>
+            <p className="mt-1 text-xs text-slate-500">
+              {a
+                ? `Marketing expense, Meta Ads API (read-only)${a.firstDay ? `, ${a.firstDay} to ${a.lastDay}` : ""}. AUD is each day's spend at that day's RBA rate (the latest rate on file for newer days), and is the figure in the cost table above.`
+                : anf.detail}
+            </p>
+          </div>
+        );
+      })()}
       <p className="mt-2 text-xs text-slate-500">
         All time = since {EARNINGS_SINCE}. Figures are fetched from each network every three hours, or when you press Refresh (oldest read {new Date(oldest).toLocaleString("en-AU", { timeZone: "Australia/Sydney", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} Sydney). Stripe is net of fees and refunds; TCGplayer and eBay include pending commissions until approved (reversed ones excluded); AdSense is its estimate.
       </p>

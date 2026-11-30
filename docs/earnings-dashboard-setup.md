@@ -59,6 +59,10 @@ PART 3b. Anthropic API usage (optional; only if you use the Claude API, not just
 14c. Settings → Admin keys → Create admin key (name "RiftCompare earnings", read access is enough).
 14d. In Vercel set ANTHROPIC_ADMIN_API_KEY.
 
+PART 3c. ApplyNoFurther's Meta ads (2026-11-30, read-only)
+14e. In Vercel (Production) set META_ADS_TOKEN (the same Meta token as ApplyNoFurther's project; ads_read is enough) and
+     META_ADS_ACCOUNT_ID (digits). Optional META_ADS_CAMPAIGN_ID to pin the campaign; otherwise campaigns named ApplyNoFurther/ANF.
+
 PART 4. Redeploy
 15. Vercel → Deployments → the latest Production deployment → ⋯ → Redeploy (so
     the new variables are read).
