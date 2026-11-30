@@ -1,127 +1,138 @@
 {
-  "generatedAt": "2026-11-29T15:41:57.580Z",
+  "generatedAt": "2026-11-30T19:28:46.818Z",
   "status": "ok",
   "sites": [
     {
       "host": "kaeyoung.com",
-      "indexed": 151,
+      "indexed": 156,
       "verified": true,
       "quotaDaily": -1,
       "quotaMonthly": -1,
       "candidates": 0,
       "source": "-",
       "submitted": 0,
-      "status": "skipped: graduated (151 indexed)"
+      "status": "skipped: graduated (156 indexed)"
     },
     {
       "host": "scentcompare.app",
-      "indexed": 17,
-      "verified": true,
-      "quotaDaily": 100,
-      "quotaMonthly": 200,
-      "candidates": 574,
-      "source": "search demand",
-      "submitted": 0,
-      "status": "skipped: every sitemap URL sent in the last 30 days"
-    },
-    {
-      "host": "bandaicompare.com",
       "indexed": 21,
       "verified": true,
       "quotaDaily": 100,
-      "quotaMonthly": 200,
-      "candidates": 413,
+      "quotaMonthly": 100,
+      "candidates": 575,
       "source": "search demand",
-      "submitted": 0,
-      "status": "skipped: every sitemap URL sent in the last 30 days"
-    },
-    {
-      "host": "sportscardcompare.com",
-      "indexed": 23,
-      "verified": true,
-      "quotaDaily": 100,
-      "quotaMonthly": 200,
-      "candidates": 2878,
-      "source": "sitemap order",
-      "submitted": 100,
+      "submitted": 3,
       "status": "submitted"
     },
     {
-      "host": "motorcompare.app",
-      "indexed": 6,
+      "host": "bandaicompare.com",
+      "indexed": 23,
       "verified": true,
       "quotaDaily": 100,
-      "quotaMonthly": 200,
-      "candidates": 215,
-      "source": "sitemap order",
+      "quotaMonthly": 100,
+      "candidates": 422,
+      "source": "search demand",
+      "submitted": 8,
+      "status": "submitted"
+    },
+    {
+      "host": "sportscardcompare.com",
+      "indexed": 44,
+      "verified": true,
+      "quotaDaily": -1,
+      "quotaMonthly": -1,
+      "candidates": 0,
+      "source": "-",
       "submitted": 0,
-      "status": "skipped: every sitemap URL sent in the last 30 days"
+      "status": "skipped: graduated (44 indexed)"
+    },
+    {
+      "host": "motorcompare.app",
+      "indexed": 10,
+      "verified": true,
+      "quotaDaily": 100,
+      "quotaMonthly": 100,
+      "candidates": 218,
+      "source": "sitemap order",
+      "submitted": 97,
+      "status": "submitted"
     },
     {
       "host": "figurecompare.com",
-      "indexed": 103,
+      "indexed": 109,
       "verified": true,
       "quotaDaily": -1,
       "quotaMonthly": -1,
       "candidates": 0,
       "source": "-",
       "submitted": 0,
-      "status": "skipped: graduated (103 indexed)"
+      "status": "skipped: graduated (109 indexed)"
     },
     {
       "host": "wargamecompare.com",
-      "indexed": 791,
+      "indexed": 829,
       "verified": true,
       "quotaDaily": -1,
       "quotaMonthly": -1,
       "candidates": 0,
       "source": "-",
       "submitted": 0,
-      "status": "skipped: graduated (791 indexed)"
+      "status": "skipped: graduated (829 indexed)"
     },
     {
       "host": "gundamcompare.com",
-      "indexed": 928,
+      "indexed": 952,
       "verified": true,
       "quotaDaily": -1,
       "quotaMonthly": -1,
       "candidates": 0,
       "source": "-",
       "submitted": 0,
-      "status": "skipped: graduated (928 indexed)"
+      "status": "skipped: graduated (952 indexed)"
     },
     {
       "host": "lorcanacompare.com",
-      "indexed": 643,
+      "indexed": 651,
       "verified": true,
       "quotaDaily": -1,
       "quotaMonthly": -1,
       "candidates": 0,
       "source": "-",
       "submitted": 0,
-      "status": "skipped: graduated (643 indexed)"
+      "status": "skipped: graduated (651 indexed)"
     },
     {
       "host": "ygocompare.com",
-      "indexed": 86,
+      "indexed": 97,
       "verified": true,
       "quotaDaily": -1,
       "quotaMonthly": -1,
       "candidates": 0,
       "source": "-",
       "submitted": 0,
-      "status": "skipped: graduated (86 indexed)"
+      "status": "skipped: graduated (97 indexed)"
     },
     {
       "host": "cyberpunkcompare.com",
-      "indexed": 163,
+      "indexed": 165,
       "verified": true,
       "quotaDaily": -1,
       "quotaMonthly": -1,
       "candidates": 0,
       "source": "-",
       "submitted": 0,
-      "status": "skipped: graduated (163 indexed)"
+      "status": "skipped: graduated (165 indexed)"
+    },
+    {
+      "host": "tcgprices.app",
+      "indexed": 8,
+      "verified": true,
+      "quotaDaily": 97,
+      "quotaMonthly": 97,
+      "candidates": 1957,
+      "source": "sitemap order",
+      "submitted": 97,
+      "status": "submitted"
     }
   ],
   "history": [
@@ -1444,6 +1455,78 @@
       "host": "cyberpunkcompare.com",
       "indexed": 163,
       "submitted": 0
+    },
+    {
+      "date": "2026-11-30",
+      "host": "kaeyoung.com",
+      "indexed": 156,
+      "submitted": 0
+    },
+    {
+      "date": "2026-11-30",
+      "host": "scentcompare.app",
+      "indexed": 21,
+      "submitted": 3
+    },
+    {
+      "date": "2026-11-30",
+      "host": "bandaicompare.com",
+      "indexed": 23,
+      "submitted": 8
+    },
+    {
+      "date": "2026-11-30",
+      "host": "sportscardcompare.com",
+      "indexed": 44,
+      "submitted": 0
+    },
+    {
+      "date": "2026-11-30",
+      "host": "motorcompare.app",
+      "indexed": 10,
+      "submitted": 97
+    },
+    {
+      "date": "2026-11-30",
+      "host": "figurecompare.com",
+      "indexed": 109,
+      "submitted": 0
+    },
+    {
+      "date": "2026-11-30",
+      "host": "wargamecompare.com",
+      "indexed": 829,
+      "submitted": 0
+    },
+    {
+      "date": "2026-11-30",
+      "host": "gundamcompare.com",
+      "indexed": 952,
+      "submitted": 0
+    },
+    {
+      "date": "2026-11-30",
+      "host": "lorcanacompare.com",
+      "indexed": 651,
+      "submitted": 0
+    },
+    {
+      "date": "2026-11-30",
+      "host": "ygocompare.com",
+      "indexed": 97,
+      "submitted": 0
+    },
+    {
+      "date": "2026-11-30",
+      "host": "cyberpunkcompare.com",
+      "indexed": 165,
+      "submitted": 0
+    },
+    {
+      "date": "2026-11-30",
+      "host": "tcgprices.app",
+      "indexed": 8,
+      "submitted": 97
     }
   ]
 }
