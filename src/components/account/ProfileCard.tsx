@@ -164,7 +164,7 @@ export function ProfileCard({ displayName, email, premium: member, photoFallback
           <p className="text-xs text-slate-400">Shown on the deals you vouch for and on the monthly Top deal hunters. Letters, numbers and _.</p>
           <span className="mt-2 flex items-center rounded-lg border border-ink-700 bg-ink-950 px-3 focus-within:ring-2 focus-within:ring-brand-500">
             <span className="text-slate-400" aria-hidden>@</span>
-            <input id="profile-name" value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={21} placeholder="pick_a_name" autoComplete="off" className="min-w-0 flex-1 bg-transparent py-2 pl-1 text-white outline-none" />
+            <input id="profile-name" value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={21} placeholder="pick_a_name" autoComplete="off" className="min-w-0 flex-1 bg-transparent py-2 pl-1 text-white focus-visible:outline-none" />
           </span>
 
           <p className="mt-4 text-sm font-semibold">Picture</p>
