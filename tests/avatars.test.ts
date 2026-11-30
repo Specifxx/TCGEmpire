@@ -28,3 +28,13 @@ test("the avatar route takes a pick for the signed-in member only, and never an 
   assert.match(me, /safePhoto\(u\?\.avatarUrl\)/);
   assert.doesNotMatch(me, /email: true/);
 });
+
+test("every preset the account accepts has a drawing, and /profile draws the profile card", () => {
+  const art = readFileSync("src/components/account/avatars.tsx", "utf8");
+  for (const p of AVATAR_PRESETS) assert.match(art, new RegExp(`\\n  ${p}: \\{`), p);
+  const page = readFileSync("src/app/profile/page.tsx", "utf8");
+  assert.match(page, /<ProfileCard/);
+  const card = readFileSync("src/components/account/ProfileCard.tsx", "utf8");
+  assert.match(card, /\/api\/community\/avatar/);
+  assert.doesNotMatch(card, /RiftCompare/);
+});
