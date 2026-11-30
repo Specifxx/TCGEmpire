@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { looksLikeBot } from "../src/lib/bot-click";
-import { GET } from "../src/app/out/tcgplayer/route";
+import { GET, HEAD } from "../src/app/out/tcgplayer/route";
 
 const human = { "user-agent": "Mozilla/5.0 (Macintosh) Chrome/120", "accept-language": "en-US", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin" };
 const u = encodeURIComponent("https://www.tcgplayer.com/product/1");
@@ -22,11 +22,11 @@ test("a declared bot goes to TCGplayer untagged", () => {
   }
 });
 
-test("owner, 2026-11-22: a real person is never untagged, whatever headers their browser leaves out", () => {
+test("owner, 2026-11-22: a person is not untagged for missing Sec-Fetch-* or a link opened from outside (a missing Accept-Language is, since 2026-11-30)", () => {
   const people: Record<string, string>[] = [
     { ...human, "sec-fetch-site": "cross-site" },
     { ...human, "sec-fetch-site": "none" },
-    { "user-agent": human["user-agent"] },
+    { "user-agent": human["user-agent"], "accept-language": "en-US" },
     { "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.6.6 Mobile/15E148 Safari/604.1", "accept-language": "en-AU" },
   ];
   for (const h of people) {
@@ -39,4 +39,22 @@ test("not an open redirect", () => {
   assert.equal(call(human, `u=${encodeURIComponent("https://evil.example/")}`).headers.get("location"), "/");
   assert.equal(call(human, `u=${encodeURIComponent("http://www.tcgplayer.com/x")}`).headers.get("location"), "/");
   assert.equal(call(human, "").headers.get("location"), "/");
+});
+
+test("owner, 2026-11-30: HEAD, no Accept-Language, no User-Agent and wider crawler UAs go to TCGplayer untagged, never a 403", () => {
+  const plain = "https://www.tcgplayer.com/product/1";
+  for (const h of [
+    { "user-agent": human["user-agent"], "sec-fetch-mode": "navigate" },
+    { ...human, "user-agent": "Mozilla/5.0 (compatible; ClaudeBot/1.0; +claudebot@anthropic.com)" },
+    { ...human, "user-agent": "Go-http-client/2.0" },
+    { ...human, "user-agent": "WhatsApp/2.23.20.0" },
+    { ...human, "user-agent": "Discordbot/2.0" },
+  ]) {
+    const r = call(h);
+    assert.equal(r.status, 302);
+    assert.equal(r.headers.get("location"), plain);
+    assert.match(r.headers.get("x-robots-tag")!, /noindex, nofollow/);
+  }
+  const head = HEAD(new Request(`https://riftcompare.com/out/tcgplayer?u=${u}&sharedid=rc-us-card`, { method: "HEAD", headers: human }));
+  assert.equal(head.headers.get("location"), plain);
 });
