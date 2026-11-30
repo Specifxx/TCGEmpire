@@ -1,0 +1,15 @@
+{
+ "v": 1,
+ "at": "2026-11-30T15:37:40Z",
+ "site": "riftcompare",
+ "kind": "wrong-price",
+ "page": "/sealed/rad-booster-box",
+ "product": "sealed RAD|Booster Box",
+ "store": "Progress CCG",
+ "storeUrl": null,
+ "region": "US",
+ "shown": "US$57.88",
+ "actual": null,
+ "issue": "WRONG_ITEM",
+ "note": null
+}
