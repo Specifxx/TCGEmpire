@@ -26596,3 +26596,11 @@ sides a week of Premium (2026-11-18), but only for accounts made on RiftCompare.
 - On Dex, `InviteCapture` keeps a `?ref=` code from any page for 30 days and sends it once after sign-in, with no prompt. It also
   keeps the giveaway's copy, so one link counts for both. The rewards card on /account shows the link. The profile's separate
   giveaway invite box is gone, and while a round is open the card shows the giveaway's link instead.
+
+## 2026-11-30: The sale card sits above the buy bar on phones (Click Integrity)
+
+TCGplayer's sale card (`TcgSalePopup`) is fixed to the foot of a phone screen at z-index 60, exactly where the product page's quick-buy
+bar sits, and it stays until ✕: it hid the bar's buy button. On DexCompare, phone store clicks per visit fell from about 0.50 to 0.30
+(and 0.18 under LAST CHANCE) from the day the card shipped, while TCGplayer clicks only rose from 0.05 to 0.10. Now, while the bar shows,
+the card's bottom edge sits above the bar (globals.css): both stay on screen, and the card's rules (once a visit, never while typing, ✕)
+stand. Owner, 2026-11-29: deploy sale work urgently and ignore the deploy limits. `tests/tcg-card-buybar.test.ts`.
