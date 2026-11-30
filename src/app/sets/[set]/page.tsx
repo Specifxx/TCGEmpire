@@ -89,6 +89,9 @@ const PRE_RELEASE_LINKS: Record<string, { href: string; label: string }[]> = {
 import { SITE_URL } from "@/lib/site";
 import { pageAlternates, pageOpenGraph } from "@/lib/seo";
 import { FamilyDeals } from "@/components/FamilyDeals";
+import { SetUsBuyersRead } from "@/components/sets/SetUsBuyersRead";
+import { buildUsSetRead } from "@/lib/set-us-read";
+import { getSealedGroups } from "@/lib/sealed-import";
 
 // searchParams-driven (filters/pagination), so the route stays dynamic — same
 // tradeoff as /browse.
@@ -418,6 +421,9 @@ export default async function SetPage({
   // singlesLive). Everything on this page about card PRICES reads this, not
   // set.comingSoon; sealed pre-order copy still reads comingSoon.
   const live = singlesLive(set);
+  // The US buyer's read (lib/set-us-read.ts): a released set, on the US view of the page (the baseline), from the
+  // self-caching US sealed groups and this view's own price guide. No new query.
+  const usRead = live && country === "US" ? buildUsSetRead(set.code, set.name, await getSealedGroups("US").catch(() => []), view.priceGuide) : null;
   // Pre-order comparison page for THIS set, while it is still upcoming. Read from
   // the release calendar rather than hardcoded, so this template never names a
   // set and the link retires itself on release day (see preordersHrefForSet).
@@ -691,6 +697,8 @@ export default async function SetPage({
           block (2026-09-26, "Blog and tools, joined up"): our own writing
           leads the commercial one. Released sets only: a set still in preview
           has its reading list in PRE_RELEASE_LINKS above. */}
+      {usRead && <SetUsBuyersRead setName={set.name} read={usRead} />}
+
       {live && <RelatedGuides guides={guidesForSet(set.code)} className="card-surface p-5" />}
 
 
