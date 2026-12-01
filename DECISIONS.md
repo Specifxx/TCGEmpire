@@ -26686,3 +26686,11 @@ No ALPN alone untags nobody: an office proxy that re-terminates TLS can drop ALP
 A bot is still sent on to the page it asked for, untagged, so Impact never counts it as our click.
 
 **Not done here.** A Mac "Chrome/150" crawler on hosting networks (Datacamp, Web2Objects, EGIHosting) offers ALPN h2 and made 462 of MTG's 861 `/out/tcgplayer` requests. It still passes, because nothing it sends proves it is not a person. Read the firewall again on 4 Dec before adding a rule for it.
+
+## 2026-12-01: The hub's layout lives in code (owner: "tidy up our discord and make it much nicer and modern")
+
+`src/lib/discord/hub-layout.ts` lists the hub's categories and rooms by id: an emoji, a dot and the old name
+("⚡・pokemon"), one-line topics, three categories (START HERE, DEALS & RESTOCKS, GAMES). `discord-hub-tidy.yml` reads
+the server and the plan (`read`) or applies it (`apply`). It only renames, re-describes and moves listed rooms; it
+never deletes a channel, a message or a role, and a room it does not list stays as it is. Every script posts by id,
+so a rename breaks nothing. The #sealed-sniper topic discloses its eBay and TCGplayer affiliate links.
