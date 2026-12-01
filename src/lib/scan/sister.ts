@@ -11,6 +11,9 @@ import { createHash } from "node:crypto";
 
 export const SISTER_SCAN_SITES: { key: string; url: string; games: string[] }[] = [
   { key: "sdb", url: "https://tcgsinglesdb.com", games: ["pokemon", "yugioh", "one-piece"] },
+  // The same scanner on its new home, tcgprices.app/singles (owner, 2026-12-01: the singles site moved onto TCG Prices). Same key, so
+  // the per-visitor and daily counts stay one budget across both origins.
+  { key: "sdb", url: "https://tcgprices.app", games: ["pokemon", "yugioh", "one-piece"] },
 ];
 export const DEFAULT_SISTER_SCAN_DAILY_CAP = 500;
 export const DEFAULT_SISTER_SCAN_FREE_PER_DAY = 5;

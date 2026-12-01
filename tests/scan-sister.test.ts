@@ -10,6 +10,8 @@ test("only the exact https sister origin is allowed", () => {
   assert.equal(sisterScanSite("http://tcgsinglesdb.com"), null);
   assert.equal(sisterScanSite("https://tcgsinglesdb.com.evil.io"), null);
   assert.equal(sisterScanSite("https://evil-tcgsinglesdb.com"), null);
+  assert.equal(sisterScanSite("https://tcgprices.app")?.key, "sdb");
+  assert.equal(sisterScanSite("https://tcgprices.app.evil.io"), null);
   assert.equal(sisterScanSite(null), null);
   assert.equal(sisterScanCors("https://evil.io")["Access-Control-Allow-Origin"], undefined);
   assert.equal(sisterScanCors("https://tcgsinglesdb.com")["Access-Control-Allow-Origin"], "https://tcgsinglesdb.com");
