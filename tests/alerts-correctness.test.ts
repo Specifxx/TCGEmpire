@@ -145,7 +145,7 @@ test("/alerts: no shipping claim, the real weekly cadence, and a Plus section qu
   // Plus is off sale since 2026-10-23: the section sells ENTRY_TIER_NAME
   // (Premium, unlimited), and quotes Plus's shared limit only while Plus is sold.
   assert.match(page, /\{PLUS_ON_SALE \? \([\s\S]{0,200}on up to\{" "\}\s*\{PLUS_TARGET_ALERT_LIMIT\} cards/);
-  assert.match(page, /\{ENTRY_TIER_NAME\} is ad-free/, "every surface that describes the paid plan says it is ad-free");
+  assert.doesNotMatch(page, /ad-free/, "no surface sells the paid plan as ad-free (owner, 2026-12-01)");
   assert.match(page, /Can I watch a card with no price yet\?/);
 });
 
@@ -241,7 +241,7 @@ test("the watchlist hands itself to Best Basket", () => {
 
 test("Plus copy on /watching and the watchlist: ad-free, the real limit, the below-market trigger, the real cadence", () => {
   const page = code("src/app/watching/page.tsx");
-  assert.match(page, /With Plus \(ad-free\), set your own price on up to \{PLUS_TARGET_ALERT_LIMIT\} cards/);
+  assert.match(page, /With Plus, set your own price on up to \{PLUS_TARGET_ALERT_LIMIT\} cards/);
   assert.doesNotMatch(page, /on any card and hear/, "Plus is capped, not 'any card'");
   assert.match(page, /onPlus \? `up to \$\{PLUS_TARGET_ALERT_LIMIT\} cards` : "any card"/);
   assert.match(page, /below TCGplayer market/);

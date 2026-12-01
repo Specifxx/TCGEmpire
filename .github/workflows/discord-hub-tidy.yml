@@ -1,0 +1,32 @@
+name: Discord hub tidy
+
+# The hub's layout (owner, 2026-12-01; lib/discord/hub-layout.ts, scripts/discord-hub-tidy.ts). "read" prints the server
+# and the plan; "apply" renames, re-describes and moves the rooms the layout lists. Never deletes anything.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "read or apply"
+        required: true
+        default: read
+        type: choice
+        options: [read, apply]
+
+permissions:
+  contents: read
+
+jobs:
+  tidy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Hub tidy
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          MODE: ${{ inputs.mode }}
+        run: npx -y tsx scripts/discord-hub-tidy.ts

@@ -26686,3 +26686,16 @@ No ALPN alone untags nobody: an office proxy that re-terminates TLS can drop ALP
 A bot is still sent on to the page it asked for, untagged, so Impact never counts it as our click.
 
 **Not done here.** A Mac "Chrome/150" crawler on hosting networks (Datacamp, Web2Objects, EGIHosting) offers ALPN h2 and made 462 of MTG's 861 `/out/tcgplayer` requests. It still passes, because nothing it sends proves it is not a person. Read the firewall again on 4 Dec before adding a rule for it.
+
+## 2026-12-01 — Premium keeps the ads (owner)
+
+The owner found that "no ads" was a Premium perk while every new account was on a free pass or the free week, so those visitors saw no eBay or TCGplayer links at all. Those ads are useful to a buyer and are the sites' income, so **no tier is ad-free**.
+
+`/api/me` now publishes `adFree: false` for everyone; the `rc_adfree` hint boot script and its cookie no longer pause ads, and `syncAdFree(false)` clears an old cookie. Every placement still reads the one flag, so the line can move again. Every "ad-free" / "no ads" line was taken off the Premium page, dialog, tier tables, plan cards, emails, gift pass, articles and llms.txt. The same change shipped to OP Compare and every shared-Premium sister site (their `data-adfree` hint is never set). The existing rules still hold: one pop-up a visit, never while typing, no eBay or Amazon in pop-ups.
+## 2026-12-01: The hub's layout lives in code (owner: "tidy up our discord and make it much nicer and modern")
+
+`src/lib/discord/hub-layout.ts` lists the hub's categories and rooms by id: an emoji, a dot and the old name
+("⚡・pokemon"), one-line topics, three categories (START HERE, DEALS & RESTOCKS, GAMES). `discord-hub-tidy.yml` reads
+the server and the plan (`read`) or applies it (`apply`). It only renames, re-describes and moves listed rooms; it
+never deletes a channel, a message or a role, and a room it does not list stays as it is. Every script posts by id,
+so a rename breaks nothing. The #sealed-sniper topic discloses its eBay and TCGplayer affiliate links.

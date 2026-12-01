@@ -84,7 +84,7 @@ export function PremiumBenefits({ proof, us }: { proof: PremiumProof; us: boolea
   const collection: Benefit = {
     icon: "📈",
     title: "Track everything you own",
-    body: "An unlimited watchlist and collection, every day of price history with CSV export, graded prices, and a set checklist that fits whole sets. No ads anywhere.",
+    body: "An unlimited watchlist and collection, every day of price history with CSV export, graded prices, and a set checklist that fits whole sets.",
     free: `Free: unlimited watchlist and portfolio, ${FREE_HISTORY_DAYS} days of history`,
   };
   const order = us ? [alerts, deals, collection, basket] : [basket, alerts, deals, collection];

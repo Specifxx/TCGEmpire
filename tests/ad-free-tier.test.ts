@@ -31,17 +31,13 @@ const code = (p: string) =>
 // is what the ad placements read, so the ad-free line can move again in
 // /api/me alone without touching a single placement.
 // ─────────────────────────────────────────────────────────────────────────────
-test("the tier table says ad-free is on both paid tiers", () => {
-  const row = TIER_COMPARISON.find((r) => r.feature === "Ad-free experience");
-  assert.ok(row, "expected an Ad-free experience row — the feature string is matched verbatim by DIALOG_OMIT_FEATURES and by three other tests");
-  assert.equal(row!.account, false);
-  assert.equal(row!.plus, true, "Plus includes ad-free again");
-  assert.equal(row!.premium, true);
+test("the tier table no longer lists an ad-free row (owner, 2026-12-01: Premium keeps the ads)", () => {
+  assert.ok(!TIER_COMPARISON.some((r) => /ad-free|no ads/i.test(r.feature)));
 });
 
 test("the ad components gate on adFree, which is computed at the plus minimum", () => {
   const me = code("src/app/api/me/route.ts");
-  assert.match(me, /adFree: isPremium\(user\)/, "/api/me must publish adFree for every paid tier");
+  assert.match(me, /adFree: false/, "/api/me never hides ads: Premium keeps them (owner, 2026-12-01)");
   assert.match(me, /premium: isPremium\(user\)/, "`premium` must stay at the default (plus) minimum — other gates depend on it");
 
   const useMe = code("src/lib/use-me.ts");
@@ -54,27 +50,17 @@ test("the ad components gate on adFree, which is computed at the plus minimum", 
   assert.ok(!/const \{ premium \} = useMe\(\)/.test(provider), "reading `premium` here would give ad-free back to every Plus account");
 });
 
-test("both paid tiers sell ad-free, and Plus LEADS with it", () => {
-  // 2026-10-22: the cards carry a tagline and three or four bullets again
-  // (lib/premium-plan-copy.ts). Plus's tagline names no ads in every market,
-  // "No ads" is one of its bullets (first outside the US, where target alerts
-  // lead), and "No ads" is still the first row after the free one in the
-  // comparison, ticked for both paid tiers.
+test("no plan card, tagline or tick row sells ad-free (owner, 2026-12-01)", () => {
   const cards = code("src/components/PremiumPricingCards.tsx");
   assert.match(cards, /tier="plus"[\s\S]{0,80}tagline=\{planTagline\("plus", market\)\}/, "Plus's card takes its tagline from the shared copy");
   for (const market of ["US", "AU", "GB", null]) {
-    assert.match(planTagline("plus", market), /no ads/i, `Plus's tagline names no ads (${market})`);
-    assert.ok(planBullets("plus", market).includes("No ads"), `Plus's bullets say "No ads" (${market})`);
+    assert.doesNotMatch(planTagline("plus", market), /no ads/i, `Plus's tagline names no ads (${market})`);
+    assert.ok(!planBullets("plus", market).some((b) => /no ads/i.test(b)), `Plus's bullets do not say "No ads" (${market})`);
+    assert.ok(!planBullets("premium", market).some((b) => /no ads/i.test(b)), `Premium's bullets do not say "No ads" (${market})`);
   }
-  assert.equal(planBullets("plus", "AU")[0], "No ads", "outside the US, Plus leads with ad-free");
   assert.match(planBullets("plus", "US")[0], /^Target-price alerts/, "in the US, target alerts lead (the market's own pitch)");
   assert.equal(TICK_ROWS[1].name, "Best Basket & Buy this list plans");
-  const noAds = TICK_ROWS.find((r) => r.name === "No ads");
-  assert.ok(noAds);
-  assert.equal(cellValue(noAds.from, "plus"), true);
-  assert.equal(cellValue(noAds.from, "premium"), true);
-  assert.equal(cellValue(noAds.from, "free"), false);
-  assert.ok(!/Premium adds an ad-free site/.test(code("src/app/premium/page.tsx")), "/premium must not sell ad-free as Premium-only");
+  assert.ok(!TICK_ROWS.some((r) => r.name === "No ads"));
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -184,8 +170,9 @@ test("the ad-free boot script pauses AdSense and marks <html> for a hinted membe
   };
   // data-ads-paused (2026-10-16) goes with every pause: globals.css hides a
   // Google slot that will now never fill.
-  assert.deepEqual(run("theme=light; rc_adfree=1"), { attrs: { [ADS_PAUSED_ATTR]: "1", [AD_FREE_ATTR]: "1" }, paused: 1 });
-  assert.deepEqual(run("rc_adfree=1"), { attrs: { [ADS_PAUSED_ATTR]: "1", [AD_FREE_ATTR]: "1" }, paused: 1 });
+  // Premium keeps the ads (owner, 2026-12-01): a leftover rc_adfree cookie pauses nothing.
+  assert.deepEqual(run("theme=light; rc_adfree=1"), { attrs: {}, paused: undefined });
+  assert.deepEqual(run("rc_adfree=1"), { attrs: {}, paused: undefined });
   assert.deepEqual(run("theme=dark"), { attrs: {}, paused: undefined }, "no hint: the loader runs untouched");
   assert.deepEqual(run("xrc_adfree=1; rc_adfree=0"), { attrs: {}, paused: undefined });
 });
@@ -229,7 +216,7 @@ test("the boot script pauses ad requests on /games and /riftle for every visitor
   for (const p of ["/", "/card/x", "/gamestop", "/riftles", "/blog/games"]) {
     assert.deepEqual(run(p), { attrs: {}, paused: undefined }, `${p}: the loader runs untouched`);
   }
-  assert.deepEqual(run("/", "rc_adfree=1"), { attrs: { [ADS_PAUSED_ATTR]: "1", [AD_FREE_ATTR]: "1" }, paused: 1 }, "a member is still paused everywhere");
+  assert.deepEqual(run("/", "rc_adfree=1"), { attrs: {}, paused: undefined }, "a member is paused nowhere: Premium keeps the ads (owner, 2026-12-01)");
 });
 
 test("a client navigation re-decides the pause, and the arcade never un-pauses for a non-member", async () => {

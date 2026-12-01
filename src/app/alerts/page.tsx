@@ -62,7 +62,7 @@ const FAQS = [
   },
   {
     q: "Do price alerts cost anything?",
-    a: `No. Watchlists and new-low alerts are free on as many cards as you like and need only an account (or just an email) so we have somewhere to send the notification. A free account can also set its own target price on ${FREE_TARGET_ALERT_LIMIT} card and watch one sealed product; a target on every card is part of ${ENTRY_TIER_NAME}, which is also ad-free.`,
+    a: `No. Watchlists and new-low alerts are free on as many cards as you like and need only an account (or just an email) so we have somewhere to send the notification. A free account can also set its own target price on ${FREE_TARGET_ALERT_LIMIT} card and watch one sealed product; a target on every card is part of ${ENTRY_TIER_NAME}.`,
   },
   {
     q: "Which price triggers the alert?",
@@ -210,7 +210,6 @@ export default function AlertsPage() {
           along in the same email, so you never wait a week behind an email that is going out anyway.
         </p>
         <p className="mt-2">
-          {ENTRY_TIER_NAME} is ad-free, too.{" "}
           <Link href="/premium" className="text-brand-400 underline">
             See {ENTRY_TIER_NAME}
           </Link>

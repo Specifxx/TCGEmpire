@@ -20,7 +20,7 @@ const BOT_UA =
 /** A self-declared crawler or script, or a script's TLS (scriptTls): the ONLY reasons a link is sent untagged. Pure and edge-safe. */
 export function looksLikeBot(headers: Headers): boolean {
   const ua = headers.get("user-agent") ?? "";
-  return !ua || BOT_UA.test(ua) || scriptTls(headers);
+  return !ua || BOT_UA.test(ua.replace(/cubot/gi, "")) || scriptTls(headers);
 }
 
 /** JA4 digests seen flooding our TCGplayer links (DECISIONS.md, 2026-11-30). Each offers no ALPN. */

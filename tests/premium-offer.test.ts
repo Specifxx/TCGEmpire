@@ -273,7 +273,7 @@ test("the attribution source is valid end to end: click allow-list, start step, 
 
 test("each tier's one-line summary matches the current lineup", () => {
   for (const body of [email.html, email.text]) {
-    assert.match(body, /No ads on any page/);
+    assert.doesNotMatch(body, /No ads on any page/, "Premium keeps the ads (owner, 2026-12-01)");
     assert.ok(!body.includes(`target-price alerts on up to ${PLUS_TARGET_ALERT_LIMIT} cards`), "Plus's capped line is not sold");
     assert.match(body, /only my cards/);
     assert.match(body, /full Rising Cards list/);
@@ -314,7 +314,7 @@ test("it lists the features, the scanner included, each linking to its own riftc
     assert.match(body, /Every deal in Deal Finder/);
     assert.match(body, /100 card scans a day/);
     assert.match(body, /free accounts get 5/);
-    assert.match(body, /No ads on any page/);
+    assert.doesNotMatch(body, /No ads on any page/);
   }
 });
 
