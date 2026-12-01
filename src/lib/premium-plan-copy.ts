@@ -37,7 +37,7 @@ export const PREMIUM_HERO_SUBLINE =
   "Premium finds the cheapest delivered order for your whole list with unlimited Best Basket plans, bulk prices a binder in one paste, and emails you the moment a card, box or deck hits your price. Comparing prices stays free for everyone.";
 
 export function planTagline(tier: "plus" | "premium", _market?: string | null): string {
-  if (tier === "plus") return "Watches prices for you, with no ads";
+  if (tier === "plus") return "Watches prices for you";
   return PLUS_ON_SALE ? "Everything in Plus, plus the cheapest delivered order" : PREMIUM_PROMISE;
 }
 
@@ -45,7 +45,7 @@ export function planBullets(tier: "plus" | "premium", market: string | null | un
   const us = isUsMarket(market);
   if (tier === "plus") {
     const alerts = `Target-price alerts on up to ${PLUS_TARGET_ALERT_LIMIT} cards`;
-    const rest = ["No ads", "Unlimited watchlist and portfolio", "Full Deal Finder and Rising Cards"];
+    const rest = ["Unlimited watchlist and portfolio", "Full Deal Finder and Rising Cards"];
     return us ? [alerts, ...rest] : [...rest, alerts];
   }
   if (!PLUS_ON_SALE) {
@@ -54,10 +54,9 @@ export function planBullets(tier: "plus" | "premium", market: string | null | un
     const basket = "The cheapest delivered order for any deck or list, every time";
     const deals = "Every deal below market, not just the top 3";
     const collection = "Unlimited watchlist and collection, with full price history";
-    const ads = "No ads, anywhere on the site";
     // Owner, 2026-11-07: sellers feature their own eBay listings on /featured.
     const featured = "Feature your own eBay listings on RiftCompare";
-    return us ? [alerts, deals, collection, basket, featured, ads] : [basket, alerts, deals, collection, featured, ads];
+    return us ? [alerts, deals, collection, basket, featured] : [basket, alerts, deals, collection, featured];
   }
   const plan = "Store-by-store buying plan, postage included, as often as you like";
   const deck = "Deck price watch: an email when a deck's delivered total drops";

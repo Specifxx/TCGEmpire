@@ -305,8 +305,8 @@ function PremiumDialog({ onClose, initialTier }: { onClose: () => void; initialT
           <h2 id="premium-dialog-title" className="text-lg font-extrabold text-white">{PREMIUM_PROMISE}</h2>
           <p className="mt-1 text-sm text-slate-400">
             {premiumPlus
-              ? "Plus and Premium are ad-free. Plus tracks whole sets with no card limit and emails you when a card or a box you watch hits your price; Premium plans the order, store by store, at the condition you'll play. Price comparison and the set checklist stay free."
-              : "An email the moment a card or box hits your price, every deal below market, and the cheapest delivered order for any list. No ads. Comparing prices stays free."}
+              ? "Plus tracks whole sets with no card limit and emails you when a card or a box you watch hits your price; Premium plans the order, store by store, at the condition you'll play. Price comparison and the set checklist stay free."
+              : "An email the moment a card or box hits your price, every deal below market, and the cheapest delivered order for any list. Comparing prices stays free."}
           </p>
 
           {/* The lock-in banner: ONLY while a real, higher price is announced

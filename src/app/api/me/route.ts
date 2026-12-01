@@ -48,11 +48,9 @@ export async function GET() {
       // link shows): ShareButton puts it after the # of a shared link (lib/share-link.ts).
       inviteCode: user ? user.id : null,
       premium: isPremium(user),
-      // Whether to hide ads. Every paid tier is ad-free again (owner's call,
-      // 2026-09-25 — DECISIONS.md, "Plus is ad-free again"); it was
-      // Premium-only from 2026-09-14. Kept as its own flag so the tier line
-      // can move again without touching every ad placement.
-      adFree: isPremium(user),
+      // Whether to hide ads: never (owner, 2026-12-01). Premium and Plus members see the same ads as everyone;
+      // 'no ads' is not a perk. Kept as its own flag so every placement keeps reading one switch.
+      adFree: false,
       // Which paid tier ("plus" | "premium"), or null if not entitled at all —
       // for surfaces that need to NAME the tier rather than just gate on it.
       tier: premiumTierOf(user),

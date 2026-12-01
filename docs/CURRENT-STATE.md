@@ -431,7 +431,7 @@ longer lands on its entry.
 - **Tiers (lineup of 2026-09-25, prices of 2026-09-26; a $1 first month from
   2026-09-30, above):** Plus, $2.99/mo or
   $23.99/yr, is
-  **ad-free**, has the full Deal Finder (with "Only my cards") and Rising
+  has the full Deal Finder (with "Only my cards") and Rising
   Cards lists, no watchlist or portfolio limit (so a whole set fits in the set
   tracker), and target-price alerts on up to `PLUS_TARGET_ALERT_LIMIT`
   (25) cards and sealed watches on up to `SEALED_WATCH_LIMIT_PLUS` (10)
@@ -487,15 +487,13 @@ longer lands on its entry.
   so every Plus-only limit on this page (25 targets, 10 sealed watches, 100
   searches, no deck watch…) currently applies to nobody
   ([2026-10-23](../DECISIONS.md#L19306)). Never reuse a Price across tiers: the new Premium amounts equal the old Plus
-  ones, so they are new Prices. Ad-free is enforced client-side too: the eBay
-  carousel and the app's AdMob banner check `adFree`, and the `rc_adfree`
-  boot script pauses ad requests before the (ungated) loader. **Set
+  ones, so they are new Prices. **No tier is ad-free (owner, 2026-12-01):** `/api/me` publishes `adFree: false`, so Plus and Premium members see every ad, and the `rc_adfree` hint is cleared on load; the plumbing stays so one flag can change it. **Set
   `AD_STRATEGY=manual`, or verify anchor/vignette ads stay off on a Plus
   account, before AdSense Auto ads go on.** [2026-09-11](../DECISIONS.md#L4774),
   [2026-09-14](../DECISIONS.md#L6038), [2026-09-25](../DECISIONS.md#L12842)
 - **Copy:** members see their real tier; marketing says "Premium", except
   that a Plus-level wall sells Plus (`<PremiumButton tier="plus">`) and every
-  surface describing Plus says it is ad-free; never link a member to a wall. The pitch is "Never overpay for a Riftbound card", with
+  surface describing Plus names its real features (never "ad-free"); never link a member to a wall. The pitch is "Never overpay for a Riftbound card", with
   no flipper or "ahead of the market" language. No fake scarcity,
   countdowns, invented numbers, savings totals or testimonials; the one
   saving figure allowed is Best Basket's, the viewer's own list's computed
