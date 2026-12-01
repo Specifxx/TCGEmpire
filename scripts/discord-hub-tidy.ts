@@ -59,6 +59,7 @@ async function main() {
   console.log(`\nplan: ${plan.edits.length} channel edits, ${plan.create.length} categories to create, ${plan.missing.length} rooms not found${plan.missing.length ? ` (${plan.missing.join(", ")})` : ""}`);
   for (const e of plan.edits) console.log(`  #${byId.get(e.id)?.name ?? e.id} -> ${JSON.stringify(e.patch)}`);
   for (const k of plan.create) console.log(`  create category ${k}`);
+  for (const [id, name] of Object.entries(plan.renames)) console.log(`  rename category ${byId.get(id)?.name} -> ${name}`);
   if (mode !== "apply") return;
 
   // categories first (create the missing ones), then each room's name, topic and parent, then the order
@@ -68,6 +69,10 @@ async function main() {
     if (r.status >= 300) throw new Error(`create category ${name}: HTTP ${r.status} ${JSON.stringify(r.json)}`);
     catIds[name] = (r.json as { id: string }).id;
     console.log(`created category ${name}`);
+  }
+  for (const [id, name] of Object.entries(plan.renames)) {
+    const r = await call(token, "PATCH", `/channels/${id}`, { name });
+    console.log(`${r.status < 300 ? "ok" : `HTTP ${r.status}`} category ${name}`);
   }
   for (const e of plan.edits) {
     const patch = { ...e.patch } as Record<string, unknown>;

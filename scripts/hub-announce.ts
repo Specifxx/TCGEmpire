@@ -10,6 +10,7 @@ import path from "node:path";
 export const ROOMS: Record<string, { id: string; pin: boolean }> = {
   announcements: { id: "1564578305166803054", pin: true },
   "sealed-sniper": { id: "1573082997203275887", pin: false },
+  welcome: { id: "1573094931805773835", pin: true },
 };
 const TELEGRAM_CHAT = "@tcgdealsrestocks";
 const MEDIA = /\.(mp4|jpe?g|png)$/i;
