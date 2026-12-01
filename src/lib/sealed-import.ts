@@ -783,6 +783,10 @@ export function classifySealed(title: string): string {
   // image map, put a picture of two decks on the booster-box tile. Any future
   // "<something> Display" that isn't a booster display needs a rule up here too.
   if (/showdown\s*decks?/.test(t)) return /\bdisplay\b/.test(t) ? "Showdown Decks Display" : "Showdown Decks";
+  // "Riftbound: Radiance: Starter Deck: Evelynn vs Seraphine Display (x 4 indv.)" (Progress CCG US, US$57.88) hit the
+  // `\bdisplay\b` catch-all and published as the set's Booster Box beside the real ~US$100+ displays (wrong-price
+  // report, 2026-11-30). A head-to-head "starter deck <a> vs <b>" pair is the Showdown Decks product, as above.
+  if (/starter\s*(?:deck|set)/.test(t) && /\bvs\.?\s/.test(t)) return /\bdisplay\b/.test(t) ? "Showdown Decks Display" : "Showdown Decks";
   if (/sleeved\s*booster/.test(t)) return /\[set of|art\s*bundle/.test(t) ? "Sleeved Booster (Art Set)" : "Sleeved Booster";
   // `booster case` — the plainest way anyone writes it — was NOT in this
   // alternation until 2026-09-20, so "League of Legends Riftbound TCG: Origins
