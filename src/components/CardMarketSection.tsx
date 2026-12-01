@@ -1,6 +1,7 @@
 "use client";
 
 import { StoreVote } from "./StoreVote";
+import { buyButtonClass } from "@/lib/buy-button-class";
 import { useEffect, useMemo, useState } from "react";
 import { useCountry } from "./CountryProvider";
 import { OutboundLink } from "./OutboundLink";
@@ -54,10 +55,7 @@ export type EbaySearchMap = Record<string, { url: string; label: string } | null
 // mobile buy bar keep sharing one rule.
 // 2026-11-12 (owner: "make eBay and TCGplayer links stand out so more people click them"): the two paid marketplaces wear the
 // site's one orange filled button, other rows keep the green one. Position and ranking never change.
-export function buyButtonClass(retailer: string): string {
-  if (retailer === "tcgplayer") return "btn-tcg";
-  return retailer.startsWith("ebay") ? "btn-primary" : "btn-buy";
-}
+export { buyButtonClass };
 
 export function buyButtonLabel(retailer: string): string {
   if (retailer.startsWith("ebay")) return "Buy on eBay →";
