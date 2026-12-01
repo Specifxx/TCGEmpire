@@ -40,6 +40,15 @@ async function main() {
   const token = process.env.DISCORD_BOT_TOKEN?.trim();
   if (!token) return console.log("hub-tidy: no bot token");
   const mode = (process.env.MODE ?? "read").trim();
+  if (mode === "invite") {
+    // A permanent invite to #welcome, so one site surface can be counted on its own
+    // (each invite's uses are the join count; the 8 Dec read compares them).
+    const r = await call(token, "POST", `/channels/1573094931805773835/invites`, { max_age: 0, max_uses: 0, unique: true });
+    const code = (r.json as { code?: string } | null)?.code;
+    console.log(`invite: HTTP ${r.status} https://discord.gg/${code ?? "?"}`);
+    if (r.status >= 300 || !code) process.exitCode = 1;
+    return;
+  }
   if (mode === "icon") {
     const name = (process.env.ICON ?? "plain").trim();
     if (!/^[a-z0-9-]+$/.test(name)) throw new Error("ICON must be a file name in social/hub-icon");
