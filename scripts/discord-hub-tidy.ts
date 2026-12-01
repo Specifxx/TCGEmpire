@@ -1,7 +1,10 @@
 // The hub's layout, read and tidied (owner, 2026-12-01: "tidy up our discord and make it much nicer and modern").
 // MODE=read (default) prints the server's categories, channels (name, type, topic, position), roles and settings.
+// MODE=icon sets the server icon from social/hub-icon/<ICON>.png (owner, 2026-12-01: "I need an icon for the discord
+// server"; plain, or santa until 27 Dec).
 // MODE=apply sets the layout in lib/discord/hub-layout.ts: names, topics, categories and order. It only renames,
 // re-describes and moves rooms; it never deletes a channel, a message or a role. Dispatch-only (discord-hub-tidy.yml).
+import fs from "node:fs";
 import { HUB_GUILD, HUB_LAYOUT, planLayout, type HubChannel } from "../src/lib/discord/hub-layout";
 
 const API = "https://discord.com/api/v10";
@@ -37,6 +40,15 @@ async function main() {
   const token = process.env.DISCORD_BOT_TOKEN?.trim();
   if (!token) return console.log("hub-tidy: no bot token");
   const mode = (process.env.MODE ?? "read").trim();
+  if (mode === "icon") {
+    const name = (process.env.ICON ?? "plain").trim();
+    if (!/^[a-z0-9-]+$/.test(name)) throw new Error("ICON must be a file name in social/hub-icon");
+    const png = fs.readFileSync(`social/hub-icon/hub-icon-${name}.png`).toString("base64");
+    const r = await call(token, "PATCH", `/guilds/${HUB_GUILD}`, { icon: `data:image/png;base64,${png}` });
+    console.log(`icon ${name}: HTTP ${r.status}${r.status < 300 ? "" : ` ${JSON.stringify(r.json)}`}`);
+    if (r.status >= 300) process.exitCode = 1;
+    return;
+  }
   const g = await call(token, "GET", `/guilds/${HUB_GUILD}?with_counts=true`);
   const guild = g.json as { name?: string; description?: string | null; icon?: string | null; banner?: string | null; splash?: string | null; features?: string[]; approximate_member_count?: number; system_channel_id?: string | null; rules_channel_id?: string | null; premium_tier?: number } | null;
   console.log(`guild: HTTP ${g.status} ${JSON.stringify({ name: guild?.name, description: guild?.description, icon: !!guild?.icon, banner: !!guild?.banner, features: guild?.features, members: guild?.approximate_member_count, system: guild?.system_channel_id, rules: guild?.rules_channel_id, boost: guild?.premium_tier })}`);
