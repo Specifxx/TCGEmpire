@@ -80,7 +80,8 @@ async function main() {
     const r = await call(token, "PATCH", `/channels/${e.id}`, patch);
     console.log(`${r.status < 300 ? "ok" : `HTTP ${r.status}`} #${byId.get(e.id)?.name} ${r.status < 300 ? "" : JSON.stringify(r.json)}`);
   }
-  const order = plan.order(catIds);
+  // every room was moved under its category above, one PATCH each: Discord takes only one parent change per bulk call
+  const order = plan.order(catIds).map(({ id, position }) => ({ id, position }));
   const r = await call(token, "PATCH", `/guilds/${HUB_GUILD}/channels`, order);
   console.log(`order: HTTP ${r.status} ${r.status < 300 ? "" : JSON.stringify(r.json)}`);
 }
