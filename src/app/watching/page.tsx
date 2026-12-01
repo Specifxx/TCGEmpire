@@ -181,7 +181,7 @@ export default async function WatchingPage() {
             Premium: any), a card at least 15% below TCGplayer market,
             and restocks — send after each price update, without the weekly
             wait. Snooze and pause are lib/alert-actions.ts and
-            lib/alert-mute.ts. Plus is described as ad-free wherever it is
+            lib/alert-mute.ts. Plus is described by its real features wherever it is
             described (lineup marketing rule). */}
         <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-slate-400">
           <li>
@@ -199,9 +199,9 @@ export default async function WatchingPage() {
               <>
                 Your free account sets its own price on {FREE_TARGET_ALERT_LIMIT} card, and watches as many cards as you like.{" "}
                 {PLUS_ON_SALE ? (
-                  <>With Plus (ad-free), set your own price on up to {PLUS_TARGET_ALERT_LIMIT} cards and hear as soon as</>
+                  <>With Plus, set your own price on up to {PLUS_TARGET_ALERT_LIMIT} cards and hear as soon as</>
                 ) : (
-                  <>With Premium (ad-free), set your own price on every card you watch and hear as soon as</>
+                  <>With Premium, set your own price on every card you watch and hear as soon as</>
                 )}{" "}
                 it&apos;s met, after every price update, and when one drops below TCGplayer market.
               </>
