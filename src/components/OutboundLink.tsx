@@ -215,6 +215,7 @@ export function OutboundLink({
     | "bf_list" // the Black Friday / Cyber Monday pages' one deal list (components/SaleDeals.tsx, owner's review 2026-11-24)
     | "bf_strip"
     | "bf_popup" // TcgSalePopup, the TCGplayer sale card (owner, 2026-11-27)
+    | "gift_popup" // TcgSalePopup, the Christmas gift ideas (owner, 2026-12-01)
     | "bf_page"
     | "cyber_banner"
     | "us_row"; // "Cheapest in the US now", the US buy-row A/B (components/UsCheapestRow.tsx, lib/us-row.ts)

@@ -65,6 +65,7 @@ export function TcgSalePopup({
   slotKey,
   dealsHref,
   offerHref,
+  gifts,
   children,
 }: {
   /** The site's own one-prompt-a-visit sessionStorage key. */
@@ -73,6 +74,9 @@ export function TcgSalePopup({
   dealsHref: string;
   /** Our own deals page once the sale is over (defaults to `dealsHref`). */
   offerHref?: string;
+  /** Christmas gift ideas (owner, 2026-12-01: "the site should be poised around Christmas … pop-ups … with suggestions"): tagged
+   *  TCGplayer searches drawn by the site, each an <a> holding a <b> title and a <span> note. Shown only in the Christmas phases. */
+  gifts?: ReactNode;
   /** Two or three tagged TCGplayer links, drawn by the site. */
   children: ReactNode;
 }) {
@@ -232,6 +236,65 @@ export function TcgSalePopup({
           Or compare store prices first →
         </a>
         <style>{`.tcg-sale-popup-links a{display:inline-block;background:#eef2ff;color:#1e3a8a;border:1px solid #c7d2fe;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;text-decoration:none}.tcg-sale-popup-links a:hover{background:#e0e7ff}`}</style>
+      </aside>
+    );
+  }
+  if (offer && gifts && (offer === "christmas" || offer === "greenMonday" || offer === "lastOrders")) {
+    // The Christmas gift guide (owner, 2026-12-01): a big, calm card with four gift ideas, each a tagged TCGplayer search. The words
+    // claim only TCGplayer's standing offer (TCG_OFFER_COPY); no invented discount, no countdown, nothing that flashes or moves.
+    const xmas = TCG_OFFER_COPY[offer];
+    return (
+      <aside
+        data-tcg-sale-popup=""
+        data-tcg-offer={offer}
+        data-tcg-gifts=""
+        role="dialog"
+        aria-modal="false"
+        aria-label={`TCGplayer: ${xmas.head}`}
+        style={{
+          position: "fixed",
+          zIndex: 60,
+          left: "max(12px, env(safe-area-inset-left))",
+          right: "max(12px, env(safe-area-inset-right))",
+          bottom: "max(12px, env(safe-area-inset-bottom))",
+          maxWidth: 520,
+          maxHeight: "calc(100vh - 24px)",
+          overflowY: "auto",
+          marginLeft: "auto",
+          background: "#ffffff",
+          color: "#18181b",
+          border: "1px solid #e4e4e7",
+          borderTop: "4px solid #166534",
+          borderRadius: 16,
+          boxShadow: "0 12px 40px rgba(15,23,42,.18)",
+          padding: "18px 20px 16px",
+          fontSize: 15,
+          lineHeight: 1.45,
+        }}
+      >
+        <button
+          type="button"
+          aria-label="Close the Christmas gift ideas"
+          onClick={close}
+          style={{ position: "absolute", top: 10, right: 10, width: 36, height: 36, borderRadius: 999, color: "#52525b", background: "transparent", fontSize: 16 }}
+        >
+          ✕
+        </button>
+        <p style={{ display: "flex", alignItems: "center", gap: 8, margin: 0, paddingRight: 36 }}>
+          <span style={{ background: "#dcfce7", color: "#166534", borderRadius: 6, padding: "2px 8px", fontSize: 12, fontWeight: 700 }}>
+            {OFFER_PHASE_SHORT[offer]} gift ideas
+          </span>
+          <span style={{ color: "#71717a", fontSize: 12 }}>Ad · TCGplayer</span>
+        </p>
+        <p style={{ margin: "10px 0 4px", fontSize: 22, lineHeight: 1.25, fontWeight: 800 }}>{xmas.head}</p>
+        <p style={{ margin: 0, color: "#3f3f46", fontSize: 14 }}>{xmas.line}</p>
+        <div className="tcg-gift-grid" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8, margin: "14px 0 12px" }}>
+          {gifts}
+        </div>
+        <a href={offerHref ?? dealsHref} style={{ color: "#1d4ed8", fontSize: 14, fontWeight: 600 }}>
+          Or compare store prices first →
+        </a>
+        <style>{`.tcg-gift-grid a{display:flex;flex-direction:column;gap:2px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;color:#18181b;text-decoration:none}.tcg-gift-grid a:hover{border-color:#166534;background:#f0fdf4}.tcg-gift-grid b{font-size:14px;font-weight:700;color:#14532d}.tcg-gift-grid span{font-size:12.5px;color:#52525b;line-height:1.35}`}</style>
       </aside>
     );
   }

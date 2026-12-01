@@ -8,5 +8,6 @@ const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "u
 test("while the quick-buy bar shows, the sale card is lifted above it on phones", () => {
   const css = read("src/app/globals.css");
   assert.match(css, /\[data-tcg-sale-popup\] \{\s*bottom: calc\(.+\) !important;/);
-  assert.equal((read("src/components/TcgSalePopup.tsx").match(/data-tcg-sale-popup=""/g) || []).length, 2, "both cards carry the hook");
+  const popup = read("src/components/TcgSalePopup.tsx");
+  assert.equal((popup.match(/data-tcg-sale-popup=""/g) || []).length, (popup.match(/<aside/g) || []).length, "every card carries the hook");
 });
