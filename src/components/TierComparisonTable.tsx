@@ -192,7 +192,6 @@ export const TIER_COMPARISON: TierRow[] = [
   // 2026-09-25 (owner's call — DECISIONS.md, "Plus is ad-free again"): with
   // the half-price intro, $2.49/mo Plus is the entry tier, and "no ads" is
   // the most broadly understood reason to pay anything at all. Kept LAST.
-  { feature: "Ad-free experience", account: false, plus: true, premium: true },
 ];
 
 export function TierCell({ v, dialog = false }: { v: boolean | string; dialog?: boolean }) {

@@ -53,7 +53,7 @@ test("desktop is unchanged, and so is a browser without matchMedia", async () =>
   }
   // The arcade and the member hint still win at every width.
   assert.equal((await boot("/games/pack-sim", 1440)).paused, 1);
-  assert.equal((await boot("/card/x", 1440, "rc_adfree=1")).paused, 1);
+  assert.equal((await boot("/card/x", 1440, "rc_adfree=1")).paused, undefined, "the old member hint pauses nothing (owner, 2026-12-01)");
 });
 
 test("a client navigation on a phone re-decides the pause the same way", async () => {

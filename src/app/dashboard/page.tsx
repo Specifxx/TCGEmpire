@@ -79,7 +79,7 @@ export default async function DashboardPage() {
                 isFree ? "bg-ink-700 text-slate-300" : isPlus ? "bg-slate-500/15 text-slate-200" : "bg-gold/15 text-gold"
               }`}
             >
-              {isPlus ? "Plus · ad-free" : tierName}
+              {isPlus ? "Plus" : tierName}
             </span>
           </div>
           <p className="mt-1 text-sm text-slate-400">

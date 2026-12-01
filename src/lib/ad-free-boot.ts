@@ -98,7 +98,7 @@ function isMobileViewport(): boolean {
 const esc = (r: string) => r.replace(/\//g, "\\/");
 const ROUTE_PATTERN = `^(?:${AD_FREE_GAME_ROUTES.map(esc).join("|")})(?:\\/|$)`;
 const MOBILE_PATTERN = `^(?:${MOBILE_AD_FREE_ROUTES.map(esc).join("|")})(?:\\/|$)`;
-const HINT_PATTERN = `(?:^|;\\s*)${AD_FREE_COOKIE}=1(?:;|$)`;
+export const HINT_PATTERN = `(?:^|;\\s*)${AD_FREE_COOKIE}=1(?:;|$)`;
 const MOBILE_TEST = `!!window.matchMedia&&window.matchMedia("${MOBILE_AD_QUERY}").matches`;
 
 // Inlined in <head> by the root layout, BEFORE <AdSenseLoader />. Pauses ad
@@ -107,7 +107,7 @@ const MOBILE_TEST = `!!window.matchMedia&&window.matchMedia("${MOBILE_AD_QUERY}"
 // (globals.css hides a Google slot that will now never fill); only the member
 // hint stamps data-adfree, which hides the site's own placements (the arcade
 // and those pages keep them: they are not AdSense).
-export const AD_FREE_BOOT_SCRIPT = `(function(){try{var h=/${HINT_PATTERN}/.test(document.cookie),l=window.location,g=!!l&&/${ROUTE_PATTERN}/.test(l.pathname),m=!!l&&/${MOBILE_PATTERN}/.test(l.pathname)&&${MOBILE_TEST};if(h||g||m){(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1;document.documentElement.setAttribute("${ADS_PAUSED_ATTR}","1");}if(h){document.documentElement.setAttribute("${AD_FREE_ATTR}","1");}}catch(e){}})();`;
+export const AD_FREE_BOOT_SCRIPT = `(function(){try{var h=false,l=window.location,g=!!l&&/${ROUTE_PATTERN}/.test(l.pathname),m=!!l&&/${MOBILE_PATTERN}/.test(l.pathname)&&${MOBILE_TEST};if(h||g||m){(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1;document.documentElement.setAttribute("${ADS_PAUSED_ATTR}","1");}if(h){document.documentElement.setAttribute("${AD_FREE_ATTR}","1");}}catch(e){}})();`;
 
 // Inlined as the FIRST child of <body> (the class must be on <body> to keep ad
 // intent anchors away, and <body> does not exist yet when the <head> script
@@ -138,7 +138,7 @@ export const MOBILE_NO_VIGNETTE_SCRIPT = `(function(){try{if(${MOBILE_TEST}){var
 type AdsWindow = { adsbygoogle?: unknown[] & { pauseAdRequests?: number } };
 
 function hinted(): boolean {
-  return new RegExp(HINT_PATTERN).test(document.cookie);
+  return false; // Premium keeps the ads (owner, 2026-12-01): the cookie no longer pauses anything.
 }
 
 /**

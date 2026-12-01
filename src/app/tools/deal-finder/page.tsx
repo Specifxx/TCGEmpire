@@ -163,7 +163,7 @@ const DEAL_FAQS = [
   },
   {
     q: "Do I need to pay to use it?",
-    a: "Not to start. Cheapest on eBay is free for everyone, no account needed. For the other two lists a free account shows the top three cards, updated daily; Premium shows every one, with the store filter, sorting and a filter for just the cards you watch or own, takes the ads off every page, and can email you when a watched card hits your price. Price comparison, the card database, price movers and the deck builder are free for everyone.",
+    a: "Not to start. Cheapest on eBay is free for everyone, no account needed. For the other two lists a free account shows the top three cards, updated daily; Premium shows every one, with the store filter, sorting and a filter for just the cards you watch or own, and can email you when a watched card hits your price. Price comparison, the card database, price movers and the deck builder are free for everyone.",
   },
 ];
 

@@ -36,7 +36,6 @@ const HERO_TICKS = [
   "Unlimited store-by-store buying plans",
   "Every day of price history, with CSV",
   "Target-price alerts on every card",
-  "No ads, anywhere",
 ];
 
 // Line icons (24×24, 1.75 stroke), drawn in the link orange.
@@ -129,7 +128,6 @@ const FEATURES: { icon: keyof typeof ICONS; title: string; body: string }[] = [
   { icon: "trend", title: "Every deal and riser", body: "The full Deal Finder and Rising Cards lists, not just the top three." },
   { icon: "search", title: "Demand Finder", body: "The cards players are searching for and opening this week." },
   { icon: "list", title: "Bulk price a list", body: `Paste a binder or a buylist: ${DECK_LINE_CAP} lines priced at once (${FREE_BULK_LINES} free).` },
-  { icon: "shield", title: "No ads", body: "Every page, ad-free, for as long as you are a member." },
 ];
 
 // Free beside Premium. `true` is a tick, `false` a dash, a string the real limit.
@@ -144,7 +142,6 @@ const COMPARISON: { feature: string; free: string | boolean; pro: string | boole
   { feature: "Sealed watches", free: false, pro: "Every product" },
   { feature: "Deck price watch", free: false, pro: `${DECK_WATCH_LIMIT} decks` },
   { feature: "Full Deal Finder, Rising and Demand lists", free: false, pro: true },
-  { feature: "No ads", free: false, pro: true },
 ];
 
 // The card scanner, with its real limits (lib/scan/caps.ts), only while it is
