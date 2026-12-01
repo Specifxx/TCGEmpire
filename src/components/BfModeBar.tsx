@@ -126,11 +126,14 @@ export function BfModeBar({
           </span>
           <b>{words}</b>
           {sub ? <span className="hidden md:inline" style={{ color: "#d4d4d8" }}>{sub}</span> : null}
-          <span className="rounded-full px-3 py-0.5 font-bold" style={{ background: "#ffd400", color: "#0b0b0c" }}>
+          <span className="font-semibold underline underline-offset-2" style={{ color: "#fff" }}>
             {button} →
           </span>
         </a>
-        {paid ? <span className="text-xs sm:text-sm" style={{ color: "#d4d4d8" }}>{paid}</span> : null}
+        {/* The partner's paid link is the bar's button and our own page a plain underlined link (owner, 2026-12-01: "make the
+            see the deals underlined and the ad the actual button"). The "Ad" label stays inside the button. */}
+        {paid ? <span data-bar-ad="" className="text-xs sm:text-sm">{paid}</span> : null}
+        <style>{`[data-bar-ad] a{display:inline-block;border-radius:9999px;padding:4px 14px;background:#ffd400;color:#0b0b0c!important;font-weight:800;text-decoration:none!important;line-height:1.3;box-shadow:0 1px 0 rgba(0,0,0,.35)}[data-bar-ad] a *{color:#0b0b0c!important}[data-bar-ad] a:hover{background:#ffe14d}`}</style>
       </div>
       <button
         type="button"
