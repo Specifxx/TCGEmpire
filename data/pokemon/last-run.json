@@ -1,6 +1,6 @@
 {
-  "startedAt": "2026-12-01T10:14:02.761Z",
-  "finishedAt": "2026-12-01T10:14:39.810Z",
+  "startedAt": "2026-12-01T23:52:02.592Z",
+  "finishedAt": "2026-12-01T23:52:03.054Z",
   "ok": true,
   "summary": {
     "groups": {
@@ -10,7 +10,7 @@
     },
     "catalog": {
       "sets": 43,
-      "products": 1041,
+      "products": 1042,
       "deactivated": 0,
       "skipped": {
         "out-of-scope kind": 558,
@@ -18,8 +18,8 @@
       }
     },
     "tcgplayer": {
-      "listings": 962,
-      "market": 927
+      "listings": 960,
+      "market": 925
     },
     "cardmarket": {
       "enabled": false,
@@ -27,11 +27,11 @@
       "written": 0
     },
     "ebay": {
-      "enabled": true,
-      "remaining": 4150,
-      "budget": 60,
-      "searched": 60,
-      "matched": 41
+      "enabled": false,
+      "remaining": null,
+      "budget": 0,
+      "searched": 0,
+      "matched": 0
     }
   }
 }
