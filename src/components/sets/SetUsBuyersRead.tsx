@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { OutboundLink } from "@/components/OutboundLink";
-import { buyButtonClass } from "@/components/CardMarketSection";
+import { buyButtonClass } from "@/lib/buy-button-class";
 import { affiliateUrl } from "@/lib/affiliate";
 import { cardHref } from "@/lib/card-url";
 import type { UsSetRead } from "@/lib/set-us-read";
