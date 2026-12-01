@@ -11,7 +11,11 @@ on:
         required: true
         default: read
         type: choice
-        options: [read, apply]
+        options: [read, apply, icon]
+      icon:
+        description: "icon file (social/hub-icon/hub-icon-<name>.png): plain or santa"
+        required: false
+        default: plain
 
 permissions:
   contents: read
@@ -29,4 +33,5 @@ jobs:
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           MODE: ${{ inputs.mode }}
+          ICON: ${{ inputs.icon }}
         run: npx -y tsx scripts/discord-hub-tidy.ts
