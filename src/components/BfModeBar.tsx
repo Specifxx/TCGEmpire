@@ -13,6 +13,7 @@ import {
   activeEvent,
   offerCalendarOn,
   offerPhase,
+  tcgOrderByNote,
   type OfferEvent,
   type OfferPhase,
 } from "@/lib/offer-calendar";
@@ -32,6 +33,8 @@ export type EvergreenBar = {
   events?: readonly OfferEvent[];
   /** The partner's standing offer as a labelled paid link, drawn by the site with its own tagged helper. */
   ad?: ReactNode;
+  /** A TCGplayer site: the bar also carries TCGplayer's Christmas order-by date while it is ahead (tcgOrderByNote). */
+  tcgplayer?: boolean;
 };
 
 type Shown = { kind: "bf"; phase: BfPhase } | { kind: "offer"; phase: OfferPhase; event: OfferEvent | null } | { kind: "none" };
@@ -76,6 +79,8 @@ export function BfModeBar({
     on ? { kind: "bf", phase: serverPhase } : read(serverNow ?? Date.now(), evergreen),
   );
   const [closed, setClosed] = useState(false);
+  // TCGplayer's Christmas order-by date, read against the browser's clock only (never in the server HTML the CDN keeps).
+  const [note, setNote] = useState<string | null>(null);
   // The final stretch of TCGplayer's sale (lib/bf-mode.ts lastChanceOn): the chip says "Cyber Monday · last day" (calm, no flashing: owner, 2026-11-30) on the sites that carry the sale link.
   const [lastChance, setLastChance] = useState(false);
   useEffect(() => {
@@ -86,6 +91,7 @@ export function BfModeBar({
     const edgeTimer = edge && edge - now < 2 ** 31 - 1 ? window.setTimeout(() => setLastChance(Boolean(ad) && lastChanceOn(Date.now())), edge - now + 50) : 0;
     const s = read(now, evergreen);
     setShown(s);
+    setNote(s.kind === "offer" && evergreen?.tcgplayer ? tcgOrderByNote(s.phase, now) : null);
     try {
       if (sessionStorage.getItem(s.kind === "offer" ? OFFER_CLOSED_KEY : CLOSED_KEY) === "1") setClosed(true);
     } catch {
@@ -133,6 +139,7 @@ export function BfModeBar({
         {/* The partner's paid link is the bar's button and our own page a plain underlined link (owner, 2026-12-01: "make the
             see the deals underlined and the ad the actual button"). The "Ad" label stays inside the button. */}
         {paid ? <span data-bar-ad="" className="text-xs sm:text-sm">{paid}</span> : null}
+        {note ? <span data-bar-note="" className="basis-full text-xs" style={{ color: "#d4d4d8" }}>{note}</span> : null}
         <style>{`[data-bar-ad] a{display:inline-block;border-radius:9999px;padding:4px 14px;background:#ffd400;color:#0b0b0c!important;font-weight:800;text-decoration:none!important;line-height:1.3;box-shadow:0 1px 0 rgba(0,0,0,.35)}[data-bar-ad] a *{color:#0b0b0c!important}[data-bar-ad] a:hover{background:#ffe14d}`}</style>
       </div>
       <button

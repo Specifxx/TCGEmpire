@@ -34,14 +34,14 @@ test("parsers read each site's own file, and anything malformed is null", () => 
   }
 });
 
-test("ok under the warn line, warn near the limit, crit at the limit, over a cap, or on a 429", () => {
+test("ok under the warn line, warn near the limit, over a cap, or on a 429", () => {
   const r = (a: number, b: number, extra: object = {}) => judgeKeyset(ks, [{ key: "a", spend: { day: "2026-11-18", calls: a, ...extra } }, { key: "b", spend: { day: "2026-11-18", calls: b } }], now);
   assert.equal(r(2400, 2000).severity, "ok");
   assert.equal(r(2500, 2400).severity, "crit", "B over its own 2,000 cap");
   assert.equal(r(2500, 1900).severity, "ok");
   const near: Keyset = { ...ks, sites: [ks.sites[0], { ...ks.sites[1], cap: 2500 }] };
   assert.equal(judgeKeyset(near, [{ key: "a", spend: { day: "2026-11-18", calls: 2500 } }, { key: "b", spend: { day: "2026-11-18", calls: 2400 } }], now).severity, "warn");
-  assert.equal(judgeKeyset(near, [{ key: "a", spend: { day: "2026-11-18", calls: 2500 } }, { key: "b", spend: { day: "2026-11-18", calls: 2500 } }], now).severity, "crit");
+  assert.equal(judgeKeyset(near, [{ key: "a", spend: { day: "2026-11-18", calls: 2500 } }, { key: "b", spend: { day: "2026-11-18", calls: 2500 } }], now).severity, "warn", "the whole plan spent, nobody over a cap or refused: warn, not red");
   assert.equal(r(100, 100, { rateLimited: true }).severity, "crit");
   assert.equal(r(100, 100).metric?.value, 200);
 });

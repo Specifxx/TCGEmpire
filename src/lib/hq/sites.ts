@@ -44,7 +44,7 @@ export interface HqSite {
    * Where its committed public data lives (path inside the repo, on main): HQ then counts real eBay and TCGplayer
    * coverage from it (coverage.ts), not just whether the import ran. `tcg` names the TCGplayer price file when it has one.
    */
-  coverage?: { dir: string; tcg?: boolean };
+  coverage?: { dir: string; tcg?: boolean } | { snapshot: true } | { state: string };
   /** RiftCompare holds the target "hold"; everyone else is a sister (+15%/week). */
   rift?: boolean;
 }
@@ -53,7 +53,7 @@ export const OWNER_REPO = "Specifxx";
 
 export const HQ_SITES: HqSite[] = [
   { key: "rc", label: "RiftCompare", url: "https://riftcompare.com", host: "riftcompare.com", repo: "TCGEmpire", tags: ["rc", "pkmn"], monitor: null, rift: true },
-  { key: "oc", label: "OP Compare", url: "https://opcompare.app", host: "opcompare.app", repo: "OpCompare", tags: ["oc"], monitor: { workflow: "watchdog.yml", everyH: 8 } },
+  { key: "oc", label: "OP Compare", url: "https://opcompare.app", host: "opcompare.app", repo: "OpCompare", tags: ["oc"], monitor: { workflow: "watchdog.yml", everyH: 8 }, coverage: { snapshot: true } },
   {
     key: "dex",
     label: "DexCompare",
@@ -82,10 +82,10 @@ export const HQ_SITES: HqSite[] = [
       { file: "ebay-import.yml", label: "eBay import", maxAgeH: 28, critH: 40 },
     ],
   },
-  { key: "gundam", label: "Gundam Compare", url: "https://gundamcompare.com", host: "gundamcompare.com", repo: "GundamCompare", tags: ["gundam"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
-  { key: "lorcana", label: "Lorcana Compare", url: "https://lorcanacompare.com", host: "lorcanacompare.com", repo: "lorcanacompare", tags: ["lorcana"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
-  { key: "ygo", label: "YGO Compare", url: "https://ygocompare.com", host: "ygocompare.com", repo: "ygocompare", tags: ["ygo"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
-  { key: "cyberpunk", label: "Cyberpunk Compare", url: "https://cyberpunkcompare.com", host: "cyberpunkcompare.com", repo: "cyberpunkcompare", tags: ["cyberpunk"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
+  { key: "gundam", label: "Gundam Compare", url: "https://gundamcompare.com", host: "gundamcompare.com", repo: "GundamCompare", tags: ["gundam"], monitor: { workflow: "ops-monitor.yml", everyH: 3 }, coverage: { state: "data/state/ebay.json" } },
+  { key: "lorcana", label: "Lorcana Compare", url: "https://lorcanacompare.com", host: "lorcanacompare.com", repo: "lorcanacompare", tags: ["lorcana"], monitor: { workflow: "ops-monitor.yml", everyH: 3 }, coverage: { state: "data/state/ebay.json" } },
+  { key: "ygo", label: "YGO Compare", url: "https://ygocompare.com", host: "ygocompare.com", repo: "ygocompare", tags: ["ygo"], monitor: { workflow: "ops-monitor.yml", everyH: 3 }, coverage: { state: "data/state/ebay.json" } },
+  { key: "cyberpunk", label: "Cyberpunk Compare", url: "https://cyberpunkcompare.com", host: "cyberpunkcompare.com", repo: "cyberpunkcompare", tags: ["cyberpunk"], monitor: { workflow: "ops-monitor.yml", everyH: 3 }, coverage: { state: "data/state/ebay.json" } },
   { key: "bandai", label: "BandaiCompare", url: "https://bandaicompare.com", host: "bandaicompare.com", repo: "bandaicompare", tags: ["bandai"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
   { key: "wgc", label: "WargameCompare", url: "https://wargamecompare.com", host: "wargamecompare.com", repo: "wargamecompare", tags: ["wgc"], monitor: { workflow: "ops-monitor.yml", everyH: 168 } },
   { key: "figure", label: "FigureCompare", url: "https://figurecompare.com", host: "figurecompare.com", repo: "figurecompare", tags: ["figure"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },

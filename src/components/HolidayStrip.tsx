@@ -55,6 +55,7 @@ export function HolidayStrip({ today = new Date().toISOString().slice(0, 10) }: 
     <BfModeBar
       on={on} phase={bfPhase(now)} now={now}
       evergreen={{
+        tcgplayer: true,
         title: "Riftbound sealed deals",
         line: "booster boxes and displays against every store and eBay today",
         href: "/sealed",
