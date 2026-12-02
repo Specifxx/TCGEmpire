@@ -9,8 +9,6 @@ import { CheckedAgo } from "./CheckedAgo";
 import { SealedOffers } from "./SealedQuickView";
 import { SealedWatchButton } from "./SealedWatchButton";
 import { BlackFridayStrip, type BlackFridayStripData } from "./BlackFridayStrip";
-import { DropShare } from "./DropShare";
-import { dropText, isStoreRetailer } from "@/lib/share-link";
 import { headlineOffer } from "@/lib/sealed-offers";
 import { useEffect, useState } from "react";
 import { OutboundLink } from "./OutboundLink";
@@ -31,13 +29,8 @@ const SEALED_TOP_ATTR = "data-sealed-price";
 export function SealedProductView({
   byMarket,
   bf = {},
-  sharePath,
-  preorder = false,
 }: {
   byMarket: Partial<Record<Country, SealedGroup>>;
-  /** This page's path, for "Share this deal" (components/DropShare.tsx); none, no button. */
-  sharePath?: string;
-  preorder?: boolean;
   /** The Black Friday strip per market (lib/bf-strip-sealed.ts), through 1 Dec 2026; {} after. */
   bf?: Partial<Record<Country, BlackFridayStripData>>;
 }) {
@@ -101,13 +94,6 @@ export function SealedProductView({
           )}
         </div>
         <SealedWatchButton groupKey={group.groupKey} name={group.name} market={shownMarket} className="w-full" />
-        {own && sharePath && (
-          <DropShare
-            path={sharePath}
-            name={group.name}
-            text={dropText(group.name, headlineOffer(group.listings.filter((l) => isStoreRetailer(l.retailer))), COUNTRIES[shownMarket].place, fmt, preorder)}
-          />
-        )}
       </div>
       <div id={SEALED_BOARD_ID} className="card-surface min-w-0 p-4 sm:p-5">
         {!own && (
