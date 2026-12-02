@@ -16,7 +16,7 @@ import {
   type PremiumTierKey,
 } from "./site";
 import { premiumStartHref } from "./premium-start";
-import { PREMIUM_TRIAL_DAYS } from "./trial-config";
+import { PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS } from "./trial-config";
 import { DECK_WATCH_LIMIT, PLUS_TARGET_ALERT_LIMIT, SEALED_CHECK_CADENCE, SEALED_WATCH_LIMIT_PLUS } from "./alert-limits";
 
 import { formatMoney } from "./format";
@@ -815,7 +815,7 @@ export interface BuiltEmail {
 // moment the limit is felt. States only what Premium really does for alerts and the real trial terms; a paid digest (target or
 // below-market rows) never carries it.
 function premiumAfterAlertCopy(): string {
-  const trial = PREMIUM_TRIAL_DAYS > 0 ? ` ${PREMIUM_TRIAL_DAYS}-day free trial, card required.` : "";
+  const trial = PREMIUM_TRIAL_DAYS > 0 && PREMIUM_TRIAL_FEE_CENTS === 0 ? ` ${PREMIUM_TRIAL_DAYS}-day free trial, card required.` : "";
   return `Premium checks your alerts after every price update and emails them straight away, with as many target prices as you like (${PREMIUM_PRICE_AMOUNT} a month).${trial}`;
 }
 function premiumAfterAlertUrl(campaign: string): string {
