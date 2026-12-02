@@ -2,7 +2,6 @@
 
 import { OutboundLink } from "./OutboundLink";
 import { AffiliateDisclosure } from "./AffiliateDisclosure";
-import { usePremium } from "./PremiumProvider";
 import { useCountry } from "./CountryProvider";
 import { formatMoney } from "@/lib/format";
 import { affiliateUrl } from "@/lib/affiliate";
@@ -28,8 +27,9 @@ const MIN_TILES = 4;
  * Compare design the owner picked on 2026-10-29. A boxed, horizontally
  * scrolling row of real card art, each with TCGplayer's price on a badge, a
  * "Shop TCGplayer" button and an end tile, the "Ad" label and the disclosure
- * directly under it. Hidden for ad-free members like every other ad. TCGplayer
- * is the US marketplace: prices stay US$, and outside the US the line says so.
+ * directly under it. Premium members see it too (owner, 2026-12-02: Premium
+ * sees all ads). TCGplayer is the US marketplace: prices stay US$, and outside
+ * the US the line says so.
  */
 export function TcgplayerPicksLive({
   picks,
@@ -45,14 +45,13 @@ export function TcgplayerPicksLive({
   pageType: string;
 }) {
   const { country } = useCountry();
-  const adFree = usePremium();
-  if (adFree || picks.length < MIN_TILES) return null;
+  if (picks.length < MIN_TILES) return null;
   const page = PAGE[pageType] ?? "/";
   const searchHref = affiliateUrl(`${SEARCH}?q=${encodeURIComponent(searchName)}&view=grid`, "tcg_strip", page);
   const tagline = country === "US" ? "Market prices from thousands of US sellers" : "US marketplace · prices in US$";
   return (
     <section
-      data-ad-placement=""
+      data-ad=""
       aria-label={heading}
       className={`overflow-hidden rounded-xl border bg-ink-900/60 ${className ?? ""}`}
       style={{ borderColor: `${ACCENT}55`, backgroundImage: `linear-gradient(135deg, ${ACCENT}14, transparent 55%)` }}
