@@ -5,7 +5,8 @@
 // Every read is guarded: a source that cannot be read is "unknown", never an
 // alert and never a false ok. DECISIONS.md, "Empire HQ and the one Monday report".
 import { HQ_SITES, OWNER_REPO, repoPath, statusUrl, type HqSite } from "./sites";
-import { healthFromProbe, healthFromStatus, type RunLite, type SiteHealth } from "./status";
+import { judgeEbayCoverage, judgeTcgFile, measureEbay, type EbayRowLite } from "./coverage";
+import { healthFromProbe, healthFromStatus, type HqProblem, type RunLite, type SiteHealth } from "./status";
 
 type Fetch = (url: string, init?: RequestInit) => Promise<Response>;
 
@@ -37,6 +38,31 @@ async function runsOf(deps: CollectDeps, site: HqSite, file: string): Promise<Ru
   }
 }
 
+/** The site's committed public data, from its main branch. */
+async function rawJson(deps: CollectDeps, site: HqSite, path: string): Promise<unknown | null> {
+  const r = await text(deps, `https://raw.githubusercontent.com/${repoPath(site)}/main/${path}`);
+  if (!r || r.status !== 200) return null;
+  try {
+    return JSON.parse(r.body);
+  } catch {
+    return null;
+  }
+}
+
+/** What a visitor would see: eBay listings per product, and TCGplayer's file (coverage.ts). Unreadable is "unknown", never ok. */
+export async function coverageOf(deps: CollectDeps, site: HqSite): Promise<HqProblem[]> {
+  const c = site.coverage;
+  if (!c) return [];
+  const [rows, products, tcg] = await Promise.all([
+    rawJson(deps, site, `${c.dir}/ebay-listings.json`),
+    rawJson(deps, site, `${c.dir}/products.json`),
+    c.tcg ? rawJson(deps, site, `${c.dir}/tcg-market.json`) : Promise.resolve(undefined),
+  ]);
+  const out = judgeEbayCoverage(Array.isArray(rows) && Array.isArray(products) ? measureEbay(rows as EbayRowLite[], products.length, deps.now) : null);
+  if (c.tcg) out.push(...judgeTcgFile(tcg, deps.now));
+  return out;
+}
+
 async function one(deps: CollectDeps, site: HqSite): Promise<SiteHealth> {
   if (site.monitor) {
     const r = await text(deps, `${statusUrl(site)}?t=${deps.now.getTime()}`);
@@ -45,7 +71,8 @@ async function one(deps: CollectDeps, site: HqSite): Promise<SiteHealth> {
   const live = await text(deps, site.url);
   const runs: Record<string, RunLite[] | null> = {};
   for (const j of site.jobs ?? []) runs[j.file] = await runsOf(deps, site, j.file);
-  return healthFromProbe(site, live ? live.status : null, runs, deps.now);
+  const coverage = await coverageOf(deps, site);
+  return healthFromProbe(site, live ? live.status : null, runs, deps.now, coverage);
 }
 
 /** Every site but RiftCompare (whose row comes from its own report). */
