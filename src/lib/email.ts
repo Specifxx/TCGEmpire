@@ -811,6 +811,23 @@ export interface BuiltEmail {
   headers: Record<string, string>;
 }
 
+// The one Premium offer in a FREE price-drop email (owner's Premium prompt, 2 Dec 2026, item 1): the alert just fired, which is the
+// moment the limit is felt. States only what Premium really does for alerts and the real trial terms; a paid digest (target or
+// below-market rows) never carries it.
+function premiumAfterAlertCopy(): string {
+  const trial = PREMIUM_TRIAL_DAYS > 0 ? ` ${PREMIUM_TRIAL_DAYS}-day free trial, card required.` : "";
+  return `Premium checks your alerts after every price update and emails them straight away, with as many target prices as you like (${PREMIUM_PRICE_AMOUNT} a month).${trial}`;
+}
+function premiumAfterAlertUrl(campaign: string): string {
+  return `${SITE_URL}/premium?from=alert-fired&${utm(campaign)}`;
+}
+function premiumAfterAlertBlock(campaign: string): string {
+  return `<tr><td style="padding:0 32px 18px;font-size:13px;line-height:1.6;color:#b8c0cc">${escapeHtml(premiumAfterAlertCopy())} <a href="${escapeHtml(premiumAfterAlertUrl(campaign))}" style="color:#34d17e;font-weight:700;text-decoration:none">See Premium →</a></td></tr>`;
+}
+function premiumAfterAlertText(campaign: string): string {
+  return `${premiumAfterAlertCopy()} See Premium: ${premiumAfterAlertUrl(campaign)}`;
+}
+
 // The digest itself. `anonymous` = this address has no linked account
 // (PriceAlert.userId null on every row): the manage link is the token page,
 // and only these recipients get the account CTA.
@@ -837,6 +854,7 @@ export function buildPriceDropEmail(items: PriceDropItem[], unsubToken: string, 
     <tr><td style="padding:4px 32px 20px">${button(links.manage, "Manage your watchlist")}
     ${paid ? `<div style="margin-top:10px;font-size:13px"><a href="${escapeHtml(dealFinder)}" style="color:#34d17e;font-weight:700;text-decoration:none">Your watched cards in Deal Finder →</a></div>` : ""}
     <div style="margin-top:12px;font-size:13px;color:#b8c0cc">What would make RiftCompare better? <a href="${escapeHtml(feedbackHref)}" style="color:#34d17e;font-weight:700;text-decoration:none">Tell us in a sentence →</a></div></td></tr>
+    ${paid ? "" : premiumAfterAlertBlock(campaign)}
     ${anonymous ? accountCtaBlock("price-drop", "Manage your price watches with a free account — your existing alerts come with you automatically.") : ""}`;
   const text = [
     heading,
@@ -847,6 +865,7 @@ export function buildPriceDropEmail(items: PriceDropItem[], unsubToken: string, 
     ...(moreLine ? [`${moreLine}: ${links.manage}`] : []),
     `Manage your watchlist: ${links.manage}`,
     ...(paid ? [`Your watched cards in Deal Finder: ${dealFinder}`] : []),
+    ...(paid ? [] : [premiumAfterAlertText(campaign)]),
     `What would make RiftCompare better? Tell us in a sentence: ${feedbackHref}`,
     "",
     alertFooterText(links),
