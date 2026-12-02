@@ -16,13 +16,14 @@
 // TCGplayer market). Metric: premium_checkout_started with pk per pab_seen
 // visitor. Call on 7 Dec at p < 0.10 with 150+ visitors an arm.
 //
-// pab2 (P2): A is today's picker (Annual selected first); B opens the picker on
-// Monthly. The price, the trial and both plans are unchanged: only which one is
-// selected when the page loads (ProPricePicker). Most subscribers pick Monthly
-// although Annual is the default, so the test asks whether leading with
-// Monthly lifts checkout starts. Metric as
-// P1 (premium_checkout_started with pk per pab_seen visitor), second read: plan
-// mix and cash. If P1 needs a second week, move PAB2 back a week first.
+// pab2 (P2, re-aimed 3 Dec): the upgrade DIALOG, not /premium. The 3 Dec read
+// found /premium reaches a handful of signed-out visitors a week while the
+// dialog opens for hundreds, and most checkouts start there; /premium could
+// never reach 150 a side. A is today's dialog (Monthly selected first); B opens
+// it on Annual. The price, the trial and both plans are unchanged: only which
+// one is selected when it opens (PremiumDialog). Metric: premium_checkout_started
+// with pk per pab_seen visitor (pab_seen fires when the dialog opens to sell),
+// second read: plan mix and cash, since Annual is paid up front.
 
 export interface PabTest {
   key: "pab1" | "pab2";
@@ -64,6 +65,25 @@ export function pabArm(now: number = Date.now()): PabArm | null {
   try {
     const v = window.localStorage.getItem(t.key);
     return v === "a" || v === "b" ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * For surfaces with no boot script (the upgrade dialog): the visitor's arm in the running
+ * test, flipping and keeping the coin on first sight. Null outside every window or when
+ * storage is unavailable (then the visitor sees A and sends no pk).
+ */
+export function pabEnsureArm(now: number = Date.now()): PabArm | null {
+  const t = pabCurrent(now);
+  if (!t || typeof window === "undefined") return null;
+  const have = pabArm(now);
+  if (have) return have;
+  try {
+    const v: PabArm = Math.random() < 0.5 ? "a" : "b";
+    window.localStorage.setItem(t.key, v);
+    return window.localStorage.getItem(t.key) === v ? v : null;
   } catch {
     return null;
   }
