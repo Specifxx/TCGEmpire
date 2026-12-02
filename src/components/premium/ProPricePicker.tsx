@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { PremiumCta } from "@/components/PremiumCta";
-import { PAB2, pabArm, pabCurrent } from "@/lib/premium-ab";
 
 // Monthly / Annual, a segmented control, one price, one button (2026-10-26;
 // restyled in the site's theme 2026-11-02, see ProLanding). Annual is selected first: it is the
@@ -28,11 +27,6 @@ export interface ProCtaProps {
 
 export function ProPricePicker({ prices, cta }: { prices: ProPriceFigures; cta: ProCtaProps }) {
   const [annual, setAnnual] = useState(prices.annualLive);
-  // P2 (lib/premium-ab.ts): arm B opens on Monthly. Runs once on mount, before any
-  // click, so a visitor's own choice is never overridden. Same height either way.
-  useEffect(() => {
-    if (prices.annualLive && pabCurrent()?.key === PAB2.key && pabArm() === "b") setAnnual(false);
-  }, [prices.annualLive]);
   const opt = (on: boolean) =>
     `flex flex-1 items-center justify-center gap-1.5 rounded px-3 py-1.5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 ${
       on ? "bg-ink-700 text-white shadow-sm" : "text-slate-400 hover:text-slate-200"
