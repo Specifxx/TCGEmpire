@@ -26758,3 +26758,15 @@ Egress: `lib/box-ev-summary.ts` runs the calculator's two whole-catalogue reads,
 hundred bytes) for a day, with one in-flight compute per instance, and the sealed page calls it at its top level (never
 inside another cache). The page's CDN day is unchanged. Its success read is buy clicks from these cards by 15 Dec
 (`box_ev_card` event, plus clicks per view).
+
+## 2026-12-03: Collection check-up test stopped (read)
+
+The two-week check-up test (2026-11-19, "Collection check-up test") is read and stopped. From 19 Nov to 3 Dec the
+riftcompare inbox received **zero** "Collection check-up request" emails from any site (Rift's binder from 19 Nov, MTG
+Compare's collection page from its next daily release, OP Compare's portfolio from 23 Nov). Over the same days the same
+inbox pipeline delivered giveaway and wrong-price reports, so the alert path works; nobody asked. No check-up was written
+or sent. Under the stop rule (under 20 requests) the weekly AI note is not built, and no AI API ceiling is asked for.
+
+Likely reasons, for whoever revisits it: few members keep 10+ cards in a binder on our sites, and an offer that waits on
+the binder page reaches only them. The `/api/checkup` route, `/admin/checkups` and the offer cards stay in place for now
+(they cost nothing and read nothing until used); removing them is a cleanup, not a decision.
