@@ -44,7 +44,7 @@ export interface HqSite {
    * Where its committed public data lives (path inside the repo, on main): HQ then counts real eBay and TCGplayer
    * coverage from it (coverage.ts), not just whether the import ran. `tcg` names the TCGplayer price file when it has one.
    */
-  coverage?: { dir: string; tcg?: boolean };
+  coverage?: { dir: string; tcg?: boolean } | { snapshot: true };
   /** RiftCompare holds the target "hold"; everyone else is a sister (+15%/week). */
   rift?: boolean;
 }
@@ -53,7 +53,7 @@ export const OWNER_REPO = "Specifxx";
 
 export const HQ_SITES: HqSite[] = [
   { key: "rc", label: "RiftCompare", url: "https://riftcompare.com", host: "riftcompare.com", repo: "TCGEmpire", tags: ["rc", "pkmn"], monitor: null, rift: true },
-  { key: "oc", label: "OP Compare", url: "https://opcompare.app", host: "opcompare.app", repo: "OpCompare", tags: ["oc"], monitor: { workflow: "watchdog.yml", everyH: 8 } },
+  { key: "oc", label: "OP Compare", url: "https://opcompare.app", host: "opcompare.app", repo: "OpCompare", tags: ["oc"], monitor: { workflow: "watchdog.yml", everyH: 8 }, coverage: { snapshot: true } },
   {
     key: "dex",
     label: "DexCompare",

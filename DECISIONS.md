@@ -26719,3 +26719,10 @@ judges what a visitor sees: the share of the catalogue with a US item feed a pag
 size of TCGplayer's price file. A red goes through `hqChecks` and mails the owner. Dex and MTG Compare have it (`HqSite.coverage`).
 The eBay import job is red at 40 hours (`HqJob.critH`), not 56: a daily job that misses a day is already losing revenue.
 An unreadable file is "unknown", never ok. The other sites publish no per-product eBay data in files; they need an adapter each.
+
+## 2026-12-02: HQ price coverage reaches OP Compare, and a live monitor cannot hide it (owner)
+
+OP Compare's data is its `snapshot` branch, so `judgeSnapshotCoverage` reads its `meta.json` (age of the last price import: amber over 30 h,
+red over 54 h; offers under 1,000 is red) and `ebay.json.gz` (products with an eBay listing: red under 150, amber under 400, 819 on
+2 Dec; newest listing amber over 30 h, red over 48 h). OP has its own monitor, which cannot see what visitors see, so a red
+coverage line now becomes its own owner-mailing check (`hq:<site>:coverage`) even when the monitor is alive.

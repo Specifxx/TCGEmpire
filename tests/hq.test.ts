@@ -224,3 +224,19 @@ test("a coverage failure turns the site red and reaches hqChecks; a daily job go
   assert.equal(late.severity, "crit");
   assert.ok(dex.coverage && site("mtg").coverage);
 });
+
+import { judgeSnapshotCoverage } from "../src/lib/hq/coverage";
+test("OP Compare: the snapshot's import age and eBay panel are judged; red reaches hqChecks despite a live monitor", () => {
+  const meta = (h: number) => ({ generatedAt: ago(h), lastImportAt: ago(h), counts: { offers: 700000 } });
+  const panel = (n: number, h: number) => ({ listings: Object.fromEntries(Array.from({ length: n }, (_, i) => [String(i), [{ u: NOW.getTime() - h * 3_600_000 }]])) });
+  assert.ok(judgeSnapshotCoverage(meta(5), panel(800, 10), NOW).every((p) => p.severity === "ok"));
+  assert.equal(judgeSnapshotCoverage(meta(60), panel(800, 10), NOW)[0].severity, "crit");
+  const dead = judgeSnapshotCoverage(meta(5), panel(20, 60), NOW);
+  assert.ok(dead.some((p) => p.name === "eBay coverage" && p.severity === "crit") && dead.some((p) => p.name === "eBay freshness" && p.severity === "crit"));
+  assert.equal(judgeSnapshotCoverage(null, null, NOW)[0].severity, "unknown");
+  const file = JSON.stringify({ v: 1, site: "oc", at: ago(2), overall: "ok", checks: [{ name: "Live site", status: "ok", detail: "200" }] });
+  const h = healthFromStatus(site("oc"), file, NOW, dead);
+  assert.equal(h.severity, "crit");
+  const checks = hqChecks([h], NOW);
+  assert.ok(checks.some((c) => c.id === "hq:oc:coverage" && c.severity === "crit"));
+});
