@@ -25,11 +25,12 @@ test("each banner takes up to four tiles of its own, and a side with fewer than 
   assert.deepEqual(inlineTiles({ set: "x", ebay: [], tcg: [pick(1)] } as never, "US"), { ebay: [], tcg: [] }, "fewer than two tiles show none");
 });
 
-test("the block is eBay and TCGplayer only, labelled, sponsored, ad-free aware, browser only", () => {
+test("the block is eBay and TCGplayer only, labelled, sponsored, shown to Premium members, browser only", () => {
   const s = code("src/components/InlineAds.tsx");
   assert.match(s, /^"use client";/);
-  assert.match(s, /data-ad-placement=""/, "hidden under the ad-free hint, and the phone dock yields to it");
-  assert.match(s, /if \(adFree \|\| data === null\) return null;/);
+  assert.match(s, /data-ad=""/, "marked as an ad unit, and the phone dock yields to it");
+  assert.match(s, /if \(data === null\) return null;/);
+  assert.doesNotMatch(s, /adFree/, "Premium sees all ads (owner, 2026-12-02): no ad-free gate here");
   assert.match(s, />Ad<\/span>/);
   assert.match(s, /surface="inline_ads"/);
   assert.doesNotMatch(s, /amazon|fetch ?tcg|position:\s*fixed|\bfixed\b|sticky/i, "no Amazon, no Fetch, nothing floating");
