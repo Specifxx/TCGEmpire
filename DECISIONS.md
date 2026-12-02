@@ -26780,3 +26780,10 @@ or sent. Under the stop rule (under 20 requests) the weekly AI note is not built
 Likely reasons, for whoever revisits it: few members keep 10+ cards in a binder on our sites, and an offer that waits on
 the binder page reaches only them. The `/api/checkup` route, `/admin/checkups` and the offer cards stay in place for now
 (they cost nothing and read nothing until used); removing them is a cleanup, not a decision.
+
+## 2026-12-02 — Top-pair A/B ends: no winner, the muted line stays (Head of Conversion)
+
+The card page's phone top-pair test (2026-11-19, `lib/top-pair.ts`) closed with no winner. Clickers per arm, summed to 1 Dec, were
+line 161 and pair 155 (p 0.74), and two more days could not move that under the 0.05 bar. Under the verdict rule the control stays:
+`topArm()` returns "line" for everyone. It is not ported to OP, the engine sites or TCG Prices. This also frees Rift for its single
+3 Dec test (the sealed page's phone buy bar, `lib/bar-test.ts`).
