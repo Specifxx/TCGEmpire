@@ -131,3 +131,37 @@ export function judgeSnapshotCoverage(meta: unknown, ebay: unknown, now: Date): 
   else if (newestH !== null && newestH > NEWEST_WARN_H) out.push({ name: "eBay freshness", severity: "warn", detail: `The newest eBay listing is ${Math.round(newestH)} hours old: a run was missed.` });
   return out;
 }
+
+// ── Lorcana, Gundam, YGO, Cyberpunk: data/state/ebay.json is { <productId>: { <MARKET>: { at, offer | null } } } ────
+/** Priced US offers still inside the 72 h window, as a share of all priced US offers (the rest are shown stale or gone). */
+export const STATE_FRESH_WARN = 0.6;
+export const STATE_FRESH_CRIT = 0.3;
+
+export function judgeEbayState(raw: unknown, now: Date): HqProblem[] {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return [{ name: "eBay coverage", severity: "unknown", detail: "Could not read its eBay state file." }];
+  let priced = 0;
+  let fresh = 0;
+  let newest = -Infinity;
+  for (const v of Object.values(raw as Record<string, { US?: { at?: unknown; offer?: unknown } }>)) {
+    const u = v?.US;
+    if (!u || typeof u.at !== "string") continue;
+    const t = Date.parse(u.at);
+    if (!Number.isFinite(t)) continue;
+    if (t > newest) newest = t;
+    if (u.offer) {
+      priced++;
+      if ((now.getTime() - t) / H <= SHOWABLE_H) fresh++;
+    }
+  }
+  if (!Number.isFinite(newest)) return [{ name: "eBay coverage", severity: "crit", detail: "Its eBay state file holds no US check at all." }];
+  const newestH = (now.getTime() - newest) / H;
+  const out: HqProblem[] = [];
+  const share = priced ? fresh / priced : 0;
+  const line = `${fresh} of ${priced} US eBay prices are under ${SHOWABLE_H}h old (${pct(fresh, priced)}%); the newest check was ${Math.round(newestH)}h ago.`;
+  if (!priced || share < STATE_FRESH_CRIT) out.push({ name: "eBay coverage", severity: "crit", detail: `Revenue risk: only ${line}` });
+  else if (share < STATE_FRESH_WARN) out.push({ name: "eBay coverage", severity: "warn", detail: `Low: ${line}` });
+  else out.push({ name: "eBay coverage", severity: "ok", detail: line });
+  if (newestH > SNAPSHOT_CRIT_H) out.push({ name: "eBay freshness", severity: "crit", detail: `The newest eBay check is ${Math.round(newestH)} hours old: the eBay pass has missed at least two runs.` });
+  else if (newestH > NEWEST_WARN_H) out.push({ name: "eBay freshness", severity: "warn", detail: `The newest eBay check is ${Math.round(newestH)} hours old: a run was missed or is late.` });
+  return out;
+}

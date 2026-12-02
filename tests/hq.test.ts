@@ -240,3 +240,16 @@ test("OP Compare: the snapshot's import age and eBay panel are judged; red reach
   const checks = hqChecks([h], NOW);
   assert.ok(checks.some((c) => c.id === "hq:oc:coverage" && c.severity === "crit"));
 });
+
+import { judgeEbayState } from "../src/lib/hq/coverage";
+test("Lorcana/Gundam/YGO/Cyberpunk: the eBay state file is judged on fresh priced offers and the newest check", () => {
+  const row = (h: number, priced = true) => ({ US: { at: ago(h), offer: priced ? { cents: 1 } : null } });
+  const ok = judgeEbayState(Object.fromEntries(Array.from({ length: 20 }, (_, i) => [String(i), row(5)])), NOW);
+  assert.ok(ok.every((p) => p.severity === "ok"));
+  const dead = judgeEbayState(Object.fromEntries(Array.from({ length: 20 }, (_, i) => [String(i), row(100)])), NOW);
+  assert.equal(dead[0].severity, "crit");
+  assert.ok(dead.some((p) => p.name === "eBay freshness" && p.severity === "crit"));
+  assert.equal(judgeEbayState(Object.fromEntries([["1", row(40)]]), NOW)[1].severity, "warn");
+  assert.equal(judgeEbayState(null, NOW)[0].severity, "unknown");
+  for (const k of ["gundam", "lorcana", "ygo", "cyberpunk"]) assert.ok(site(k).coverage);
+});

@@ -26726,3 +26726,11 @@ OP Compare's data is its `snapshot` branch, so `judgeSnapshotCoverage` reads its
 red over 54 h; offers under 1,000 is red) and `ebay.json.gz` (products with an eBay listing: red under 150, amber under 400, 819 on
 2 Dec; newest listing amber over 30 h, red over 48 h). OP has its own monitor, which cannot see what visitors see, so a red
 coverage line now becomes its own owner-mailing check (`hq:<site>:coverage`) even when the monitor is alive.
+
+## 2026-12-02: HQ reads the eBay state file of the four card-engine sites (owner)
+
+Lorcana, Gundam, YGO and Cyberpunk keep `data/state/ebay.json` (`{ productId: { MARKET: { at, offer } } }`). `judgeEbayState` goes
+amber under 60% and red under 30% of priced US offers being under 72 hours old, and amber over 30 hours, red over 54, for the newest
+check. On 2 Dec Cyberpunk's newest check was already 30 hours old (its 00:17 UTC schedule had slipped to 16:08 the day before), the same
+slow drift that blanked DexCompare. FigureCompare, KaeYoung, ScentCompare and MotorCompare keep `data/public/ebay.json` with no per-row
+time, so they need a stamp written by their eBay pass before HQ can judge them.

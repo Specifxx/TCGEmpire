@@ -6,7 +6,7 @@
 // alert and never a false ok. DECISIONS.md, "Empire HQ and the one Monday report".
 import { HQ_SITES, OWNER_REPO, repoPath, statusUrl, type HqSite } from "./sites";
 import { gunzipSync } from "node:zlib";
-import { judgeEbayCoverage, judgeSnapshotCoverage, judgeTcgFile, measureEbay, type EbayRowLite } from "./coverage";
+import { judgeEbayCoverage, judgeEbayState, judgeSnapshotCoverage, judgeTcgFile, measureEbay, type EbayRowLite } from "./coverage";
 import { healthFromProbe, healthFromStatus, type HqProblem, type RunLite, type SiteHealth } from "./status";
 
 type Fetch = (url: string, init?: RequestInit) => Promise<Response>;
@@ -66,6 +66,7 @@ async function rawUrlJson(deps: CollectDeps, url: string, gz: boolean): Promise<
 export async function coverageOf(deps: CollectDeps, site: HqSite): Promise<HqProblem[]> {
   const c = site.coverage;
   if (!c) return [];
+  if ("state" in c) return judgeEbayState(await rawJson(deps, site, c.state), deps.now);
   if ("snapshot" in c) {
     const base = `https://raw.githubusercontent.com/${repoPath(site)}/snapshot`;
     const meta = await rawUrlJson(deps, `${base}/meta.json`, false);
