@@ -26723,3 +26723,18 @@ An unreadable file is "unknown", never ok. The other sites publish no per-produc
 ## 2026-12-02: "Share this deal" button retired
 
 The group-chat share button under the best price (DropShare, 23 Nov) logged 2 shares and 0 visits from its links across all nine card sites from 23 Nov to 2 Dec, including Black Friday and Cyber Weekend. Product & UX rule (24 Nov handover): near zero after Cyber Weekend means remove it to cut clutter (UX guard, Bill 23 Nov). The component and its mount are gone; the text helpers in lib stay (tested, cheap) in case a share idea comes back as a test. The regular Share button is unchanged.
+## 2026-12-02: "Is this box worth it?" on Booster Box and Booster Case pages
+
+The box value calculator (/tools/box-ev) answered the question people ask on a box's page, but no box page linked to it.
+A Booster Box or Booster Case page of a released set now carries one small card (`components/BoxEvCard.tsx`): the expected
+value of opening one box, from the calculator's own default model (TCGplayer US market prices, Riot's slot and chase
+rates, the Showcase estimate, 24 packs; `boxEvSummaries` in `lib/box-ev.ts`), beside the cheapest open box on that page
+in the visitor's market, a plain verdict, and one link to the calculator with the set chosen (`?set=`, read after mount).
+A set whose pack cards are under 80% priced (`MIN_PRICED_SHARE`) gets no card: an unpriced card counts as zero in a
+pool's mean, so a thin set would read far too low. Pre-order sets get none. A case page states the per-box value only:
+we do not claim how many boxes a case holds.
+
+Egress: `lib/box-ev-summary.ts` runs the calculator's two whole-catalogue reads, but caches only one row per set (a few
+hundred bytes) for a day, with one in-flight compute per instance, and the sealed page calls it at its top level (never
+inside another cache). The page's CDN day is unchanged. Its success read is buy clicks from these cards by 15 Dec
+(`box_ev_card` event, plus clicks per view).
