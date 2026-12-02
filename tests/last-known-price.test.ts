@@ -258,6 +258,7 @@ test("the headline computation and the comparison never learn about it", () => {
   // In the card's market section only CardPriceMetrics takes it: the
   // comparison list, the out-of-stock list and the eBay fallback do not.
   const section = read("src/components/CardMarketSection.tsx");
-  const comparison = section.slice(section.indexOf("export function CardPriceComparison"));
+  // renderLastKnownRow is the stale eBay fallback row (2026-12-02), a different feature from the card price's last known price.
+  const comparison = section.slice(section.indexOf("export function CardPriceComparison")).replaceAll("renderLastKnownRow", "");
   assert.doesNotMatch(comparison, /lastKnown|LastKnown/);
 });

@@ -89,10 +89,10 @@ test("the card board renders the last-known eBay row with its last-checked time 
 test("positioning (owner, 2026-12-02): the cheapest marketplace row leads the sealed product page, not the block below the stores", () => {
   const src = readFileSync(new URL("../src/components/SealedQuickView.tsx", import.meta.url), "utf8");
   assert.match(src, /const bestMarketplace = best && isMarketplace\(best\) \? best : null;/, "the cheapest marketplace row is identified");
-  const belowAt = src.indexOf("{bestMarketplace && renderRow(bestMarketplace, false)}");
-  const storesAt = src.indexOf("{storeRows.map((l) => renderRow(l, false))}");
+  const belowAt = src.indexOf("{bestMarketplace && renderRow(bestMarketplace)}");
+  const storesAt = src.indexOf("{storeRows.map((l) => renderRow(l))}");
   assert.ok(belowAt > 0 && storesAt > belowAt, "the cheapest marketplace row renders before the store rows");
-  assert.match(src, /lead\.filter\(\(l\) => l !== bestMarketplace\)\.map\(\(l\) => renderRow\(l, false\)\)/, "it is not rendered twice, in the block as well");
+  assert.match(src, /lead\.filter\(\(l\) => l !== bestMarketplace\)\.map\(\(l\) => renderRow\(l\)\)/, "it is not rendered twice, in the block as well");
 });
 
 test("bigger quick-view ads (owner, 2026-12-02): pinned marketplace rows and the best row are larger, with a larger price and CTA", () => {

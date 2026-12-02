@@ -26706,6 +26706,12 @@ Owner (1 Dec): "make the see the deals underlined and the ad the actual button f
 TCGplayer's standing offer) is the yellow pill with its "Ad" label inside; our own deals page is an underlined link. Released urgently on the
 owner's go (decision card, 1 Dec 07:36 UTC).
 
+## 2026-12-02: A keyset spent exactly to plan is a warning, not red
+
+The second account (FigureCompare 2,500 + WargameCompare 2,500) used its whole 5,000 as planned and the HQ monitor mailed the owner a red
+"allowance ran out" (`judgeKeyset` treated `known >= 5000` as crit). Red now needs a site over its own cap, a 429 from eBay, or a total
+above the limit; the whole plan spent with nobody over or refused is a warn. The after-deploy SEO check the same email flagged failed on
+1 Dec (two runs) and has passed on every run since 2 Dec 05:12 UTC, so nothing was changed for it.
 ## 2026-12-02: HQ measures price coverage, not just whether the import ran (owner)
 
 DexCompare showed no eBay prices for most of 1 to 2 Dec while HQ said it was healthy. Cause: the eBay import's scheduled run was
@@ -26723,6 +26729,20 @@ An unreadable file is "unknown", never ok. The other sites publish no per-produc
 ## 2026-12-02: "Share this deal" button retired
 
 The group-chat share button under the best price (DropShare, 23 Nov) logged 2 shares and 0 visits from its links across all nine card sites from 23 Nov to 2 Dec, including Black Friday and Cyber Weekend. Product & UX rule (24 Nov handover): near zero after Cyber Weekend means remove it to cut clutter (UX guard, Bill 23 Nov). The component and its mount are gone; the text helpers in lib stay (tested, cheap) in case a share idea comes back as a test. The regular Share button is unchanged.
+## 2026-12-02: HQ price coverage reaches OP Compare, and a live monitor cannot hide it (owner)
+
+OP Compare's data is its `snapshot` branch, so `judgeSnapshotCoverage` reads its `meta.json` (age of the last price import: amber over 30 h,
+red over 54 h; offers under 1,000 is red) and `ebay.json.gz` (products with an eBay listing: red under 150, amber under 400, 819 on
+2 Dec; newest listing amber over 30 h, red over 48 h). OP has its own monitor, which cannot see what visitors see, so a red
+coverage line now becomes its own owner-mailing check (`hq:<site>:coverage`) even when the monitor is alive.
+
+## 2026-12-02: HQ reads the eBay state file of the four card-engine sites (owner)
+
+Lorcana, Gundam, YGO and Cyberpunk keep `data/state/ebay.json` (`{ productId: { MARKET: { at, offer } } }`). `judgeEbayState` goes
+amber under 60% and red under 30% of priced US offers being under 72 hours old, and amber over 30 hours, red over 54, for the newest
+check. On 2 Dec Cyberpunk's newest check was already 30 hours old (its 00:17 UTC schedule had slipped to 16:08 the day before), the same
+slow drift that blanked DexCompare. FigureCompare, KaeYoung, ScentCompare and MotorCompare keep `data/public/ebay.json` with no per-row
+time, so they need a stamp written by their eBay pass before HQ can judge them.
 ## 2026-12-02: "Is this box worth it?" on Booster Box and Booster Case pages
 
 The box value calculator (/tools/box-ev) answered the question people ask on a box's page, but no box page linked to it.
