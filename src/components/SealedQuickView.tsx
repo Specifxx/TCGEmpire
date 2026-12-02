@@ -197,6 +197,9 @@ function SealedQuickViewModal({ group, currency, onClose }: { group: SealedGroup
  * Prices here are the item price, and the list is sorted by that same price (mobile test BUG-05, 2026-12-02): the
  * number a row shows is the number it is ranked by. Sealed offers carry no shipping figure, so there is no
  * delivered total to rank by instead; the heading says so.
+ *
+ * Release 2026-12-02: mobile bug fixes live (BUG-01 product-page links, BUG-02 cheapest-first Sponsored board,
+ * BUG-05 sort label, BUG-07 bigger labels and tap targets, BUG-08 "as of" stock).
  */
 export function SealedOffers({ group, currency, amazon = false, source = "sealed-quickview" }: { group: SealedGroup; currency: string; amazon?: boolean; source?: "sealed-quickview" | "sealed-page" }) {
   const { country } = useCountry();
