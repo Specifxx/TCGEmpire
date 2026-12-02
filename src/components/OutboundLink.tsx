@@ -166,6 +166,9 @@ export function OutboundLink({
    *  - `sealed_pinned` / `sealed_row` / `ebay_pinned`: the sealed QuickView's
    *    pinned eBay/TCGplayer rows, its other rows and its pinned eBay search
    *    row (2026-10-27);
+   *  - `sealed_stale`: the sealed QuickView's "last known price" stale row
+   *    shown when the live feed has expired with no fresh listing (2026-12-02,
+   *    stale-fallback work);
    *  - `deck_cart`: a published deck's "Buy all on TCGplayer" (one Mass Entry
    *    cart for the whole list, 2026-10-27);
    *  - `amazon_search`: a price board's "Check price on Amazon" search
@@ -212,6 +215,7 @@ export function OutboundLink({
     | "featured_listing"
     | "sealed_pinned"
     | "sealed_row"
+    | "sealed_stale"
     | "ebay_pinned"
     | "amazon_search"
     | "amazon_also"
@@ -300,3 +304,4 @@ export function OutboundLink({
     </a>
   );
 }
+
