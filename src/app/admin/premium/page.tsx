@@ -5,6 +5,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { freeWeekRead, type FreeWeekArmRead } from "@/lib/premium-free-week-server";
 import { FREE_WEEK } from "@/lib/premium-free-week";
+import { alertFunnelByDay, type AlertFunnelDay } from "@/lib/admin-alert-funnel";
 
 export const dynamic = "force-dynamic";
 
@@ -42,6 +43,7 @@ export default async function PremiumInterestAdminPage({ searchParams }: { searc
   let anon = 0;
   let converted = 0;
   let error = false;
+  const funnel: AlertFunnelDay[] = await alertFunnelByDay(now).catch(() => []);
   // The free Premium week test (lib/premium-free-week.ts): new accounts 2-16 Dec 2026, read 6 Jan 2027.
   const fw: FreeWeekArmRead[] = now.getTime() >= FREE_WEEK.start ? await freeWeekRead().catch(() => []) : [];
   try {
@@ -135,6 +137,29 @@ export default async function PremiumInterestAdminPage({ searchParams }: { searc
               ))}
             </tbody>
           </table>
+        </div>
+      )}
+
+      {funnel.length > 0 && (
+        <div className="mt-4 overflow-x-auto rounded-xl border border-ink-700 bg-ink-850 p-4 text-sm" data-alert-funnel>
+          <div className="text-[11px] uppercase tracking-wide text-slate-500">Alerts to Premium · RiftCompare · last 14 days (UTC)</div>
+          <table className="mt-2 w-full min-w-[420px] text-left">
+            <thead><tr className="text-slate-500"><th className="py-1">Day</th><th>Alerts set</th><th>Addresses</th><th>Emailed (latest)</th><th>Checkouts started</th></tr></thead>
+            <tbody>
+              {funnel.map((r) => (
+                <tr key={r.day} className="text-slate-200">
+                  <td className="py-1">{r.day}</td>
+                  <td className="num">{num(r.set)}</td>
+                  <td className="num">{num(r.addresses)}</td>
+                  <td className="num">{num(r.emailed)}</td>
+                  <td className="num">{num(r.checkouts)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-2 text-xs text-slate-500">
+            &ldquo;Emailed&rdquo; counts a watch on the day of its latest alert email only, so it is a floor. DexCompare and MTG Compare alerts run through RiftCompare&apos;s shared service and are not in these rows.
+          </p>
         </div>
       )}
 

@@ -177,3 +177,79 @@ test("wiring: the monitor collects HQ, the Monday report replaces the digest and
   const page = fs.readFileSync("src/app/admin/hq/page.tsx", "utf8");
   assert.match(page, /if \(!\(keyOk \|\| me\?\.isAdmin\)\) notFound\(\)/);
 });
+
+// Price coverage (owner, 2026-12-02): DexCompare lost its eBay prices while the import workflow was green.
+import { judgeEbayCoverage, judgeTcgFile, measureEbay } from "../src/lib/hq/coverage";
+
+test("eBay coverage: rows that aged out are red even though the import ran", () => {
+  const row = (id: number, h: number) => ({ feed: `EBAY_US|item:${id}`, fetchedAt: ago(h) });
+  const fresh = Array.from({ length: 85 }, (_, i) => row(i, 10));
+  const ok = judgeEbayCoverage(measureEbay(fresh, 100, NOW));
+  assert.equal(ok[0].severity, "ok");
+  // Yesterday's dead day: every row 80 h old, nothing a page can show.
+  const dead = judgeEbayCoverage(measureEbay(fresh.map((r, i) => row(i, 80)), 100, NOW));
+  assert.equal(dead[0].severity, "crit");
+  assert.ok(dead.some((p) => p.name === "eBay freshness" && p.severity === "crit"));
+  // Stale but showable (38 h): coverage holds, freshness warns/crit by age.
+  const stale = judgeEbayCoverage(measureEbay(fresh.map((r, i) => row(i, 38)), 100, NOW));
+  assert.equal(stale[0].severity, "ok");
+  assert.equal(stale[1].severity, "warn");
+  assert.equal(judgeEbayCoverage(measureEbay([], 100, NOW))[0].severity, "crit");
+  assert.equal(judgeEbayCoverage(null)[0].severity, "unknown", "an unreadable file is grey, never ok");
+  // Only US item feeds count, and each feed once.
+  const m = measureEbay([row(1, 1), row(1, 2), { feed: "EBAY_AU|item:1", fetchedAt: ago(1) }, { feed: "EBAY_US|chase", fetchedAt: ago(1) }], 10, NOW);
+  assert.equal(m.usShowable, 1);
+  assert.equal(judgeEbayCoverage(measureEbay(Array.from({ length: 50 }, (_, i) => row(i, 5)), 100, NOW))[0].severity, "warn");
+});
+
+test("TCGplayer price file: stale or thin is flagged", () => {
+  const day = Math.floor(NOW.getTime() / 86_400_000);
+  const prices = Object.fromEntries(Array.from({ length: 800 }, (_, i) => [String(i), 100]));
+  assert.equal(judgeTcgFile({ day, prices }, NOW)[0].severity, "ok");
+  assert.equal(judgeTcgFile({ day: day - 3, prices }, NOW)[0].severity, "warn");
+  assert.equal(judgeTcgFile({ day: day - 6, prices }, NOW)[0].severity, "crit");
+  assert.equal(judgeTcgFile({ day, prices: { a: 1 } }, NOW)[0].severity, "crit");
+  assert.equal(judgeTcgFile(null, NOW)[0].severity, "unknown");
+});
+
+test("a coverage failure turns the site red and reaches hqChecks; a daily job goes red after one missed day", () => {
+  const dex = site("dex");
+  const runs = { "dexcompare-sealed-import.yml": [{ conclusion: "success", createdAt: ago(2) }], "dexcompare-ebay-import.yml": [{ conclusion: "success", createdAt: ago(20) }] };
+  const bad = healthFromProbe(dex, 200, runs, NOW, judgeEbayCoverage(measureEbay([], 100, NOW)));
+  assert.equal(bad.severity, "crit");
+  const check = hqChecks([bad], NOW)[0];
+  assert.equal(check.severity, "crit");
+  assert.match(check.summary, /eBay coverage/);
+  const late = judgeJob(dex.jobs!.find((j) => j.file === "dexcompare-ebay-import.yml")!, [{ conclusion: "success", createdAt: ago(41) }], NOW);
+  assert.equal(late.severity, "crit");
+  assert.ok(dex.coverage && site("mtg").coverage);
+});
+
+import { judgeSnapshotCoverage } from "../src/lib/hq/coverage";
+test("OP Compare: the snapshot's import age and eBay panel are judged; red reaches hqChecks despite a live monitor", () => {
+  const meta = (h: number) => ({ generatedAt: ago(h), lastImportAt: ago(h), counts: { offers: 700000 } });
+  const panel = (n: number, h: number) => ({ listings: Object.fromEntries(Array.from({ length: n }, (_, i) => [String(i), [{ u: NOW.getTime() - h * 3_600_000 }]])) });
+  assert.ok(judgeSnapshotCoverage(meta(5), panel(800, 10), NOW).every((p) => p.severity === "ok"));
+  assert.equal(judgeSnapshotCoverage(meta(60), panel(800, 10), NOW)[0].severity, "crit");
+  const dead = judgeSnapshotCoverage(meta(5), panel(20, 60), NOW);
+  assert.ok(dead.some((p) => p.name === "eBay coverage" && p.severity === "crit") && dead.some((p) => p.name === "eBay freshness" && p.severity === "crit"));
+  assert.equal(judgeSnapshotCoverage(null, null, NOW)[0].severity, "unknown");
+  const file = JSON.stringify({ v: 1, site: "oc", at: ago(2), overall: "ok", checks: [{ name: "Live site", status: "ok", detail: "200" }] });
+  const h = healthFromStatus(site("oc"), file, NOW, dead);
+  assert.equal(h.severity, "crit");
+  const checks = hqChecks([h], NOW);
+  assert.ok(checks.some((c) => c.id === "hq:oc:coverage" && c.severity === "crit"));
+});
+
+import { judgeEbayState } from "../src/lib/hq/coverage";
+test("Lorcana/Gundam/YGO/Cyberpunk: the eBay state file is judged on fresh priced offers and the newest check", () => {
+  const row = (h: number, priced = true) => ({ US: { at: ago(h), offer: priced ? { cents: 1 } : null } });
+  const ok = judgeEbayState(Object.fromEntries(Array.from({ length: 20 }, (_, i) => [String(i), row(5)])), NOW);
+  assert.ok(ok.every((p) => p.severity === "ok"));
+  const dead = judgeEbayState(Object.fromEntries(Array.from({ length: 20 }, (_, i) => [String(i), row(100)])), NOW);
+  assert.equal(dead[0].severity, "crit");
+  assert.ok(dead.some((p) => p.name === "eBay freshness" && p.severity === "crit"));
+  assert.equal(judgeEbayState(Object.fromEntries([["1", row(40)]]), NOW)[1].severity, "warn");
+  assert.equal(judgeEbayState(null, NOW)[0].severity, "unknown");
+  for (const k of ["gundam", "lorcana", "ygo", "cyberpunk"]) assert.ok(site(k).coverage);
+});

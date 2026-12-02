@@ -24,7 +24,7 @@ export type OfferPhase =
   | "everyday";
 
 export const OFFER_PHASE_LABEL: Record<OfferPhase, string> = {
-  christmas: "Christmas",
+  christmas: "Merry Christmas",
   greenMonday: "Green Monday",
   lastOrders: "Last orders for Christmas",
   boxingDay: "Boxing Day",
@@ -40,7 +40,7 @@ export const OFFER_PHASE_LABEL: Record<OfferPhase, string> = {
 
 /** Short chip text for phones. */
 export const OFFER_PHASE_SHORT: Record<OfferPhase, string> = {
-  christmas: "Christmas",
+  christmas: "Merry Christmas",
   greenMonday: "Green Monday",
   lastOrders: "Last orders",
   boxingDay: "Boxing Day",
@@ -142,21 +142,61 @@ export const TCGPLAYER_STANDING = {
   long: "TCGplayer Direct ships free in the US on orders over $50.",
 };
 
-/** The card's headline and line for each season, around TCGplayer's standing offer. */
+/** The card's headline and line for each season, around TCGplayer's standing offer. Warm, never pushy (owner, 2026-12-02:
+ * "make sites and ads a little more welcoming now that black friday is over and Christmas is coming up"). */
 export const TCG_OFFER_COPY: Record<OfferPhase, { head: string; line: string }> = {
-  christmas: { head: "Christmas gifts on TCGplayer", line: `${TCGPLAYER_STANDING.long} Some places to start:` },
-  greenMonday: { head: "Green Monday: order in time", line: `US delivery slows in late December. ${TCGPLAYER_STANDING.long} Start here:` },
-  lastOrders: { head: "Order soon for Christmas", line: `US delivery slows in late December. ${TCGPLAYER_STANDING.long} Start here:` },
-  boxingDay: { head: "Boxing Day: gift cards to spend?", line: `${TCGPLAYER_STANDING.long} Some places to start:` },
-  afterChristmas: { head: "Gift cards to spend?", line: `${TCGPLAYER_STANDING.long} Some places to start:` },
-  newYear: { head: "New year, new boxes", line: `${TCGPLAYER_STANDING.long} Some places to start:` },
-  lunarNewYear: { head: "Happy Lunar New Year", line: `${TCGPLAYER_STANDING.long} Some places to start:` },
-  valentines: { head: "A Valentine's gift they'll open", line: `${TCGPLAYER_STANDING.long} Some places to start:` },
-  singlesDay: { head: "Shopping on 11.11?", line: `Compare first. ${TCGPLAYER_STANDING.long} Some places to start:` },
-  blackFriday: { head: "Black Friday on TCGplayer", line: `Compare first. ${TCGPLAYER_STANDING.long} Some places to start:` },
-  cyberMonday: { head: "Cyber Monday on TCGplayer", line: `Compare first. ${TCGPLAYER_STANDING.long} Some places to start:` },
-  everyday: { head: "Free US shipping over $50", line: "On TCGplayer Direct orders. Some places to start:" },
+  christmas: { head: "Merry Christmas from all of us", line: `${TCGPLAYER_STANDING.long} A few gift ideas to get you started:` },
+  greenMonday: { head: "Christmas gift ideas", line: `${TCGPLAYER_STANDING.long} A few gift ideas to get you started:` },
+  lastOrders: { head: "Still shopping for Christmas?", line: `Check delivery times before you buy. ${TCGPLAYER_STANDING.long} A few ideas:` },
+  boxingDay: { head: "Happy Boxing Day", line: `Gift cards to spend? ${TCGPLAYER_STANDING.long} A few ideas:` },
+  afterChristmas: { head: "Hope you had a lovely Christmas", line: `Gift cards to spend? ${TCGPLAYER_STANDING.long} A few ideas:` },
+  newYear: { head: "Happy New Year", line: `${TCGPLAYER_STANDING.long} A few ideas to start the year:` },
+  lunarNewYear: { head: "Happy Lunar New Year", line: `${TCGPLAYER_STANDING.long} A few ideas:` },
+  valentines: { head: "A Valentine's gift they'll open", line: `${TCGPLAYER_STANDING.long} A few ideas:` },
+  singlesDay: { head: "Shopping on 11.11?", line: `Compare first. ${TCGPLAYER_STANDING.long} A few ideas:` },
+  blackFriday: { head: "Black Friday on TCGplayer", line: `Compare first. ${TCGPLAYER_STANDING.long} A few ideas:` },
+  cyberMonday: { head: "Cyber Monday on TCGplayer", line: `Compare first. ${TCGPLAYER_STANDING.long} A few ideas:` },
+  everyday: { head: "Free US shipping over $50", line: "On TCGplayer Direct orders. A few ideas:" },
 };
+
+/** A friendly heading for each season, for the deals card on the sites without TCGplayer. */
+export const OFFER_WELCOME: Record<OfferPhase, string> = {
+  christmas: "Christmas gift ideas, at today's prices",
+  greenMonday: "Christmas gift ideas, at today's prices",
+  lastOrders: "Still shopping for Christmas?",
+  boxingDay: "Happy Boxing Day",
+  afterChristmas: "Hope you had a lovely Christmas",
+  newYear: "Happy New Year",
+  lunarNewYear: "Happy Lunar New Year",
+  valentines: "A little something for Valentine's Day",
+  singlesDay: "Shopping on 11.11?",
+  blackFriday: "Black Friday picks",
+  cyberMonday: "Cyber Monday picks",
+  everyday: "A few picks for you today",
+};
+
+/**
+ * TCGplayer's recommended order-by date for US Christmas delivery on TCGplayer Direct: 11 December 2026 (TCGplayer's partner
+ * contact, 2 Dec 2026). Held to the end of that day in New York. Set it again each year only from TCGplayer's own word.
+ */
+export const TCGPLAYER_XMAS_ORDER_BY = Date.UTC(2026, 11, 12, 5);
+const XMAS_PHASES: readonly OfferPhase[] = ["christmas", "greenMonday", "lastOrders"];
+const sameYear = (now: number) => new Date(now).getUTCFullYear() === new Date(TCGPLAYER_XMAS_ORDER_BY - 1).getUTCFullYear();
+
+/** The bar's note on the card sites while TCGplayer's order-by date is ahead; null otherwise. */
+export function tcgOrderByNote(phase: OfferPhase, now: number): string | null {
+  if (!XMAS_PHASES.includes(phase) || !sameYear(now) || now >= TCGPLAYER_XMAS_ORDER_BY) return null;
+  return "Order on TCGplayer Direct by Thu 11 Dec for US Christmas delivery";
+}
+
+/** The card's copy for a season, with TCGplayer's order-by date around Christmas. */
+export function tcgOfferCopy(phase: OfferPhase, now: number): { head: string; line: string } {
+  const base = TCG_OFFER_COPY[phase];
+  if (!XMAS_PHASES.includes(phase) || !sameYear(now)) return base;
+  if (now < TCGPLAYER_XMAS_ORDER_BY)
+    return { head: base.head, line: `TCGplayer recommends ordering from TCGplayer Direct by Thursday 11 December for US Christmas delivery. ${TCGPLAYER_STANDING.long} A few gift ideas:` };
+  return { head: "Still shopping for Christmas?", line: `TCGplayer's recommended US order date for Christmas (11 December) has passed, so check delivery times before you buy. ${TCGPLAYER_STANDING.long} A few ideas:` };
+}
 
 /** How long the card's ✕ keeps it away once the sale is over: a week, then once a visit again. */
 export const OFFER_CLOSE_DAYS = 7;
