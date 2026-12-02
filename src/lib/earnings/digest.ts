@@ -1,6 +1,8 @@
 import { formatMoney } from "../format";
 import { SOURCE_LABELS, tagBreakdown, totalFor, type RangeKey, type SourceResult } from "./core";
 import type { CostLine } from "./costs";
+import { addDays } from "./core";
+import { networkWeekLines, type ReportedClicks } from "./network-clicks";
 
 // THE MONEY SECTION OF THE WEEKLY DIGEST (2026-10-26, owner: "be my business
 // manager … where we're making the most money"). DECISIONS.md, "Money in the
@@ -30,7 +32,29 @@ export interface EarningsDigest {
   text: string;
 }
 
-export function earningsDigest(sources: readonly SourceResult[], costs: readonly CostLine[], today: string, adminUrl: string): EarningsDigest {
+/**
+ * The network-reported click lines (2026-12-02): last 7 whole days against the 7 before, per network: clicks, conversion
+ * (orders / clicks) and earnings per click. Empty when the networks' clicks have not been read.
+ */
+export function clickDigestLines(sources: readonly Pick<SourceResult, "key" | "days" | "tags">[], net: ReportedClicks | null | undefined, today: string, money: (c: number) => string): string[] {
+  if (!net) return [];
+  const end = addDays(today, -1);
+  const weeks = [
+    { start: addDays(end, -13), end: addDays(end, -7) },
+    { start: addDays(end, -6), end },
+  ];
+  const p = (cur: number, prev: number) => (prev > 0 ? `${cur >= prev ? "+" : ""}${Math.round(((cur - prev) / prev) * 100)}%` : cur > 0 ? "new" : "-");
+  return networkWeekLines(net, sources, weeks, DISPLAY)
+    .filter((l) => l.clicks.some(Boolean))
+    .map((l) => {
+      const [c0, c1] = l.clicks;
+      const conv = (i: number) => (l.clicks[i] > 0 ? (l.orders[i] / l.clicks[i]) * 100 : 0);
+      const epc = (i: number) => (l.clicks[i] > 0 ? l.cents[i] / l.clicks[i] : 0);
+      return `${l.label} network clicks ${c1} (${p(c1, c0)} on the week before), conversion ${conv(1).toFixed(1)}% (${conv(0).toFixed(1)}% before), ${money(Math.round(epc(1)))} per click (${money(Math.round(epc(0)))} before)`;
+    });
+}
+
+export function earningsDigest(sources: readonly SourceResult[], costs: readonly CostLine[], today: string, adminUrl: string, net?: ReportedClicks | null): EarningsDigest {
   const money = (c: number) => formatMoney(c, DISPLAY);
   const live = sources.filter((s) => s.status !== "not-configured" || s.days.length);
   const sum = (r: RangeKey) => live.reduce((n, s) => n + totalFor(s.days, r, today, DISPLAY).cents, 0);
@@ -52,6 +76,7 @@ export function earningsDigest(sources: readonly SourceResult[], costs: readonly
     return groups.length ? [{ name: key === "ebay" ? "eBay" : key === "amazon" ? "Amazon" : "TCGplayer", groups }] : [];
   });
 
+  const clickLines = clickDigestLines(sources, net, today, money);
   const total7 = sum("7d");
   const total30 = sum("30d");
   const cost30 = costSum("30d");
@@ -66,6 +91,10 @@ export function earningsDigest(sources: readonly SourceResult[], costs: readonly
     html += `<tr><td style="${cell}">${esc(r.label)}${r.note ? ` <span style="color:#eab308">(${esc(r.note)})</span>` : ""}</td><td style="${num}">${esc(money(r.d7))}</td><td style="${num}">${esc(money(r.d30))}</td></tr>`;
   }
   html += `</table></td></tr>`;
+  if (clickLines.length) {
+    html += `<tr><td style="padding:10px 32px 2px;font-size:13px;color:#e6ebf2"><strong>Clicks the networks counted, last 7 days</strong></td></tr>`;
+    for (const l of clickLines) html += `<tr><td style="padding:2px 32px;${"font-size:13px;color:#b8c0cc"}">${esc(l)}</td></tr>`;
+  }
   for (const { name, groups: sites } of bySite) {
     html += `<tr><td style="padding:10px 32px 2px;font-size:13px;color:#e6ebf2"><strong>${name} by site, 30 days</strong></td></tr>`;
     html += `<tr><td style="padding:2px 32px"><table role="presentation" cellpadding="0" cellspacing="0" width="100%">`;
@@ -83,6 +112,7 @@ export function earningsDigest(sources: readonly SourceResult[], costs: readonly
     "MONEY",
     `  Last 30 days: ${money(total30)} earned (7 days: ${money(total7)}). Costs ${money(cost30)}, profit ${money(total30 - cost30)}.`,
     ...rows.map((r) => `  ${r.label}: ${money(r.d7)} (7d), ${money(r.d30)} (30d)${r.note ? `, ${r.note}` : ""}`),
+    ...(clickLines.length ? ["  Clicks the networks counted, last 7 days:", ...clickLines.map((l) => `    ${l}`)] : []),
     ...bySite.flatMap(({ name, groups }) => [
       `  ${name} by site, 30 days:`,
       ...groups.flatMap((g) => [

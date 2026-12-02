@@ -230,6 +230,10 @@ longer lands on its entry.
   hours, classifier-matched, 60–160% of the store median) and shows the price
   with its time for 24 hours; never stored, ranked, in alerts or the quick view;
   credentials in Vercel only. [2026-11-05](../DECISIONS.md#L22477)
+- **Network-reported clicks (2026-12-02):** the networks' own click counts (EPN and Impact from their Reports APIs, Amazon from
+  the daily Chrome read) sit beside earnings on `/admin/earnings`, in the growth report and in the digest, with conversion,
+  earnings per click and a reconciliation against our tracked buy clicks. Counts only; read by the earnings-refresh cron and
+  watched by the ops monitor's `network-clicks` entry. [2026-12-02](../DECISIONS.md)
 - **Earnings dashboard (2026-10-24):** `/admin/earnings` shows Stripe, TCGplayer
   (Impact API), eBay Partner Network (Performance by Day report), AdSense
   (Management API) and Mediavine (entered by hand) for today / 7 / 30 / 90 days /

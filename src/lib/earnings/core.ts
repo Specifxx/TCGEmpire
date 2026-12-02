@@ -648,7 +648,7 @@ function recordsOf(json: unknown): Record<string, unknown>[] {
 // Column names compared without case, spaces or underscores ("Event Date",
 // "event_date" and "EventDate" are one column), so a renamed v2 column still reads.
 const colKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
-const pick = (r: Record<string, unknown>, ...names: string[]) => {
+export const pick = (r: Record<string, unknown>, ...names: string[]) => {
   for (const n of names) for (const k of Object.keys(r)) if (colKey(k) === colKey(n)) return r[k];
   return undefined;
 };
