@@ -382,6 +382,12 @@ export function CardPriceComparison({
     return [...byRetailer.values()];
   }, [prices, outOfStock]);
   const ebay = m.hasEbay ? null : ebaySearch[country] ?? null;
+  // Last-known eBay price (owner, 2026-12-02): with no eBay listing in stock
+  // in this market, the cheapest out-of-stock eBay row is still a real price a
+  // real seller published, with the date we last saw it. It stands in the
+  // marketplace block with its last-checked time instead of the empty search
+  // row. Never the best price: it is not in `prices`, so no cheapest mark.
+  const lastEbay = m.hasEbay ? null : outOfStock.find((p) => p.retailer.startsWith("ebay")) ?? null;
   // TCGplayer's tagged search for this card: the pinned TCGplayer row when the market has no TCGplayer row or reference (2026-11-19).
   const tcgSearchHref = affiliateUrl(`https://www.tcgplayer.com/search/riftbound-league-of-legends-trading-card-game/product?q=${encodeURIComponent(displayName)}`, "tcgplayer", "/card");
   const pin = useMemo(() => pinMarketplaces(prices), [prices]);
@@ -650,6 +656,53 @@ export function CardPriceComparison({
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
+  // A stale/out-of-stock eBay row, kept visible with its last price and
+  // last-checked time (owner, 2026-12-02). The price is the last one we
+  // recorded, never a price you can pay today: no Cheapest mark, and no strike
+  // — the row is still the listing, still linked, just last checked a while ago.
+  const renderLastKnownRow = (p: ComputedRow) => (
+    <li className={`flex flex-wrap items-center gap-x-3 gap-y-2 p-3 sm:flex-nowrap sm:p-4 ${PIN_OUTLINE.ebay}`}>
+      <div className="w-5 shrink-0 sm:w-6" />
+      <div className="min-w-0 flex-1">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="min-w-0 truncate font-semibold text-white">{p.retailerName}</span>
+          <StoreVote url={rowStoreUrl(p)} name={p.retailerName} className="shrink-0 text-slate-400" />
+        </div>
+        <p className="mt-0.5 text-xs text-slate-500">
+          Last known price{mounted ? ` · checked ${timeAgo(p.lastSeen)}` : ""}. Search eBay&apos;s current listings. <PaidLinkTag />
+        </p>
+      </div>
+      <div className="shrink-0 text-right">
+        <div className="num text-lg font-bold text-white">{fmt(p.priceCents)}</div>
+      </div>
+      <div className="order-last flex w-full basis-full items-stretch gap-2 sm:order-none sm:w-auto sm:basis-auto">
+        <CartAddButton
+          href={p.buyHref}
+          productUrl={rowStoreUrl(p)}
+          storeName={p.retailerName}
+          title={displayName}
+          detail="Last known listing"
+          priceCents={p.priceCents}
+          currency={m.currency}
+          image={image}
+          className="text-slate-300"
+        />
+        <OutboundLink
+          href={p.buyHref}
+          retailer={p.retailer}
+          country={country}
+          cardId={cardId}
+          cardName={displayName}
+          pageType="card_detail"
+          surface="ebay_last_known"
+          className="btn-primary flex-1 justify-center sm:flex-none xl:min-w-[11.25rem]"
+        >
+          View on eBay →
+        </OutboundLink>
+      </div>
+    </li>
+  );
+
   return (
     <>
       <div id="price-comparison" className="card-surface mt-4 scroll-mt-header overflow-hidden sm:mt-6">
@@ -741,7 +794,9 @@ export function CardPriceComparison({
             {pin.tcgFirst && pin.tcgplayer && renderRow(pin.tcgplayer, true)}
             {pin.ebay
               ? renderRow(pin.ebay, true)
-              : ebay && (
+              : lastEbay
+                ? renderLastKnownRow(lastEbay)
+                : ebay && (
                   <li className={`flex flex-wrap items-center gap-x-3 gap-y-2 p-3 sm:flex-nowrap sm:p-4 ${PIN_OUTLINE.ebay}`}>
                     <div className="w-5 shrink-0 sm:w-6" />
                     <div className="min-w-0 flex-1">

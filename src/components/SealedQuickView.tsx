@@ -17,7 +17,7 @@ import { formatMoney } from "@/lib/format";
 import { sealedImageAlt } from "@/lib/image-alt";
 import { Dialog } from "./ui/Dialog";
 import { CheckedAgo } from "./CheckedAgo";
-import { headlineOffer, offerStock, offerStockLabel, rankOffers } from "@/lib/sealed-offers";
+import { headlineOffer, offerStock, offerStockLabel, rankOffers, staleMarketplaceFallbacks } from "@/lib/sealed-offers";
 import { isPreorderSetCode } from "@/lib/constants";
 import { SealedWatchButton } from "./SealedWatchButton";
 import { PaidLinkTag } from "./AffiliateDisclosure";
@@ -97,7 +97,12 @@ function SealedQuickViewModal({ group, currency, onClose }: { group: SealedGroup
     };
   }, [group.name]);
 
-  const lowest = group.lowestPriceCents;
+  // The header's cheapest price is the board's own best row, live: the baked
+  // group.lowestPriceCents can name a row that has since gone stale (its 72 h
+  // window crossed after the import), so the header and the board's BEST PRICE
+  // mark would disagree. headlineOffer is fresh-only, like the board; null
+  // when nothing is orderable right now.
+  const lowest = headlineOffer(rankOffers(group.listings))?.priceCents ?? null;
 
   return (
     <div className="max-h-[88vh] overflow-hidden rounded-lg border border-ink-700 bg-ink-900 shadow-2xl">
@@ -211,8 +216,18 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
   // not worth the top slot. With no open eBay row, eBay's search leads instead
   // of sitting under the list. Display only: "Best price" stays on `best`.
   const pin = pinMarketplaces(listings.filter((l) => offerStock(l) === "open"));
+  // Stale marketplace fallback (owner, 2026-12-02): when eBay or TCGplayer have
+  // no fresh row, keep showing the last price we have, with its last-checked
+  // time, instead of the empty search row. Never the best price: headlineOffer
+  // is fresh-only, so a stale row can never carry the mark.
+  const fallbacks = staleMarketplaceFallbacks(listings);
+  const fallbackEbay = fallbacks.find((l) => l.retailer.startsWith("ebay")) ?? null;
+  const fallbackTcgplayer = fallbacks.find((l) => l.retailer.startsWith("tcgplayer")) ?? null;
+  // A fallback rendered on its own must not also render as a struck "Unknown"
+  // row in the ranked list below.
+  const shownFallbacks = [fallbackEbay, fallbackTcgplayer].filter((l): l is (typeof listings)[number] => l != null);
   const lead = (pin.tcgFirst ? [pin.tcgplayer, pin.ebay] : [pin.ebay, pin.tcgplayer]).filter((l): l is (typeof listings)[number] => l != null);
-  const shown = [...lead, ...listings.filter((l) => !lead.includes(l))];
+  const shown = [...lead, ...listings.filter((l) => !lead.includes(l) && !shownFallbacks.includes(l))];
 
   const amazonStore = amazon && amazonSellsSealed(group) ? amazonFor(country) : null;
   const amazonHref = amazonStore ? amazonSearchUrl(country, riftboundEbayQuery(group.name), `${source}-amazon`) : null;
@@ -232,7 +247,14 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
   const below = source === "sealed-page";
   const isMarketplace = (l: (typeof listings)[number]) => l.retailer.startsWith("ebay") || l.retailer.startsWith("tcgplayer");
   const storeRows = listings.filter((l) => !isMarketplace(l));
-  const marketRest = listings.filter((l) => isMarketplace(l) && !lead.includes(l));
+  const marketRest = listings.filter((l) => isMarketplace(l) && !lead.includes(l) && !shownFallbacks.includes(l));
+  // Positioning (owner, 2026-12-02): the cheapest row leads, whoever it is.
+  // On the product page the stores lead and the marketplaces sit under a
+  // labelled block below them — so when eBay or TCGplayer IS the cheapest,
+  // its row was buried under every store row even though it is the row the
+  // visitor came to decide on. Promote that one row to the top of the board,
+  // with its Best price mark; the other marketplace rows stay in the block.
+  const bestMarketplace = best && isMarketplace(best) ? best : null;
   const ebaySearchRow = (
           <li className={`-mx-2 flex items-center gap-3 px-2 py-2.5 ${PIN_OUTLINE.ebay}`}>
             <div className="min-w-0 flex-1">
@@ -251,6 +273,38 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
           </li>
   );
 
+  // A stale marketplace row, kept visible with its last price and last-checked
+  // time (owner, 2026-12-02). The price is the last one we recorded, never a
+  // price you can pay today: no Best price mark, and no strike — the row is
+  // still the listing, still linked, just last checked a while ago.
+  const fallbackRow = (l: (typeof listings)[number], label: string) => (
+    <li key={`stale-${l.retailer}`} data-stale-marketplace className={`-mx-2 flex items-center gap-3 px-2 py-3.5 ${PIN_OUTLINE.ebay}`}>
+      <div className="min-w-0 flex-1">
+        <div className="flex min-w-0 items-center gap-1.5">
+          <span className="truncate text-sm font-semibold text-white">{label}</span>
+          {l.retailer.startsWith("tcgplayer") ? <TcgSaleChip /> : null}
+        </div>
+        <div className="flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
+          <span>Last known price</span>
+          <CheckedAgo iso={l.lastSeen} className="text-slate-500" />
+          <PaidLinkTag />
+        </div>
+      </div>
+      <div className="num text-right text-lg font-extrabold text-white">{fmt(l.priceCents)}</div>
+      <OutboundLink
+        href={affiliateUrl(l.url, l.retailer, "/sealed")}
+        retailer={l.retailer}
+        country={country}
+        kind="sealed"
+        pageType="sealed"
+        surface="sealed_stale"
+        className="px-4 py-2 text-sm btn-buy"
+      >
+        View →
+      </OutboundLink>
+    </li>
+  );
+
   // One store row; `after` adds the Amazon rows under the last pinned marketplace (the quick view's order).
   const renderRow = (l: (typeof listings)[number], after = true) => {
           const state = offerStock(l);
@@ -259,9 +313,13 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
           const pinned = lead.includes(l);
           // Owner, 2026-11-18: loud only on a paid cheapest row; a plain store gets a neutral tag and a note.
           const bt = bestTreatment(isBest, { ebay: l.retailer.startsWith("ebay"), source: l.retailer, paid: isPaidLink(l.url) });
+          // Bigger quick-view rows (owner, 2026-12-02): a pinned marketplace row, and the best row, are the ads the
+          // visitor decides on — larger row, larger price, larger CTA — so they read at a glance on phone and desktop.
+          // Every other row keeps the compact size, so the board stays scannable and the best row stays the most prominent.
+          const big = pinned || isBest;
           const noteHas = { ebay: true, tcgplayer: Boolean(pin.tcgplayer) };
           return [
-            <li key={`${l.retailer}|${l.url}`} data-stock={state} className={`flex items-center gap-3 py-2.5  ${(() => { const o = rowOutline({ cheapest: bt === "loud" && listings.length > 1, ebay: pinned && l === pin.ebay }); return o ? `-mx-2 px-2 ${o}` : ""; })()}`}>
+            <li key={`${l.retailer}|${l.url}`} data-stock={state} className={`flex items-center gap-3 ${big ? "py-3.5" : "py-2.5"}  ${(() => { const o = rowOutline({ cheapest: bt === "loud" && listings.length > 1, ebay: pinned && l === pin.ebay }); return o ? `-mx-2 px-2 ${o}` : ""; })()}`}>
               <div className="min-w-0 flex-1">
                 <div className={pinned ? "flex min-w-0 items-center gap-1.5" : "flex min-w-0 flex-wrap items-center gap-x-1.5"}>
                   {/* A store's name wraps instead of being cut ("Miniature…", "Sweets a…" on a phone, 2026-11-14), and the
@@ -297,7 +355,7 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
               {/* On a phone the chip squeezed the store's name to three letters: the label moves under it there. */}
               {isBest && bt !== "plain" && <span className="chip hidden shrink-0 bg-gold/20 text-gold sm:inline-flex">Best price</span>}
               {bt === "plain" && <BestPriceTag className="hidden shrink-0 sm:inline-flex" />}
-              <div className={`num text-right text-sm font-bold ${isBest && bt !== "plain" ? "text-accent" : "text-white"} ${!isOpen ? "!text-slate-500 line-through" : ""}`}>
+              <div className={`num text-right ${big ? "text-lg font-extrabold" : "text-sm font-bold"} ${isBest && bt !== "plain" ? "text-accent" : "text-white"} ${!isOpen ? "!text-slate-500 line-through" : ""}`}>
                 {fmt(l.priceCents)}
               </div>
               {isOpen && (
@@ -321,7 +379,7 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
                 surface={pinned ? "sealed_pinned" : "sealed_row"}
                 className={
                   isOpen
-                    ? `px-3 py-1.5 text-xs ${isBest ? "btn-accent" : "btn-buy"}`
+                    ? `${big ? "px-4 py-2 text-sm" : "px-3 py-1.5 text-xs"} ${isBest ? "btn-accent" : "btn-buy"}`
                     : "px-3 py-1.5 text-xs text-slate-500 underline-offset-2 hover:underline"
                 }
               >
@@ -351,26 +409,31 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
       <ul className="divide-y divide-ink-800">
         {below ? (
           // The product page (owner's UX review, 2026-11-24, P1 10): the stores lead, in the stock-then-price order, and
-          // eBay, TCGplayer and Amazon sit under a labelled "Marketplaces · Ad" block below them. The quick view keeps
+          // eBay, TCGplayer and Amazon sit under a labelled "Marketplaces · Ad" block below them — EXCEPT the cheapest
+          // row when it is a marketplace row: that one leads the whole board (owner, 2026-12-02), because it is the row
+          // the visitor came to decide on, and burying it under the stores hid the best price. The quick view keeps
           // the pinned order until its own read.
           <>
+            {bestMarketplace && renderRow(bestMarketplace, false)}
             {storeRows.map((l) => renderRow(l, false))}
             <li className="pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wide text-slate-400" data-marketplaces>
               Marketplaces <span className="font-normal normal-case text-slate-500">· Ad, paid links</span>
             </li>
-            {!pin.ebay && ebaySearchRow}
-            {lead.map((l) => renderRow(l, false))}
+            {!pin.ebay && fallbackEbay ? fallbackRow(fallbackEbay, "eBay") : !pin.ebay && ebaySearchRow}
+            {lead.filter((l) => l !== bestMarketplace).map((l) => renderRow(l, false))}
+            {!pin.tcgplayer && fallbackTcgplayer && fallbackRow(fallbackTcgplayer, "TCGplayer")}
             {amazonRow}
             {checkRow}
             {marketRest.map((l) => renderRow(l, false))}
           </>
         ) : (
           <>
-            {!pin.ebay && ebaySearchRow}
+            {!pin.ebay && fallbackEbay ? fallbackRow(fallbackEbay, "eBay") : !pin.ebay && ebaySearchRow}
             {/* Amazon is the second row, right under eBay (owner, 2026-11-06). */}
             {!pin.ebay && amazonRow}
             {!pin.ebay && checkRow}
             {shown.map((l) => renderRow(l))}
+            {!pin.tcgplayer && fallbackTcgplayer && fallbackRow(fallbackTcgplayer, "TCGplayer")}
           </>
         )}
       </ul>
