@@ -8,26 +8,26 @@
 
 | | images | right printing | right card (any printing) | in the "Wrong card?" picker | wrong card marked "Match" |
 |---|---:|---:|---:|---:|---:|
-| all | 594 | 92.9% | 97.5% | 98.0% | 0.2% |
+| all | 594 | 92.6% | 97.3% | 98.0% | 0.2% |
 
 ### By photo condition
 
 | | images | right printing | right card (any printing) | in the "Wrong card?" picker | wrong card marked "Match" |
 |---|---:|---:|---:|---:|---:|
-| far and small | 99 | 86.9% | 93.9% | 96.0% | 0.0% |
 | glare | 99 | 94.9% | 99.0% | 99.0% | 0.0% |
-| dim light | 99 | 91.9% | 97.0% | 98.0% | 0.0% |
-| tilted on a table | 99 | 93.9% | 98.0% | 98.0% | 0.0% |
-| clean | 99 | 96.0% | 99.0% | 99.0% | 0.0% |
+| tilted on a table | 99 | 92.9% | 98.0% | 98.0% | 0.0% |
 | foil sheen | 99 | 93.9% | 98.0% | 98.0% | 1.0% |
+| clean | 99 | 96.0% | 99.0% | 99.0% | 0.0% |
+| far and small | 99 | 85.9% | 92.9% | 96.0% | 0.0% |
+| dim light | 99 | 91.9% | 97.0% | 98.0% | 0.0% |
 
 ### By kind of card
 
 | | images | right printing | right card (any printing) | in the "Wrong card?" picker | wrong card marked "Match" |
 |---|---:|---:|---:|---:|---:|
 | base | 240 | 97.5% | 99.2% | 100.0% | 0.4% |
-| alt art | 120 | 99.2% | 99.2% | 99.2% | 0.0% |
-| overnumbered / signature | 72 | 88.9% | 93.1% | 94.4% | 0.0% |
+| alt art | 120 | 98.3% | 98.3% | 99.2% | 0.0% |
+| overnumbered / signature | 72 | 87.5% | 93.1% | 94.4% | 0.0% |
 | promo | 78 | 65.4% | 91.0% | 91.0% | 0.0% |
 | battlefield | 54 | 100.0% | 100.0% | 100.0% | 0.0% |
 | rune | 30 | 100.0% | 100.0% | 100.0% | 0.0% |
@@ -36,20 +36,21 @@
 
 | confidence | images | share of scans | right printing |
 |---|---:|---:|---:|
-| high | 465 | 78.3% | 99.8% |
-| medium | 93 | 15.7% | 75.3% |
-| low | 36 | 6.1% | 50.0% |
+| high | 466 | 78.5% | 99.8% |
+| medium | 93 | 15.7% | 74.2% |
+| low | 34 | 5.7% | 47.1% |
+| none | 1 | 0.2% | 0.0% |
 
 ### Look-alike printings (second call comparing pictures)
 
 | twin check | images | right printing |
 |---|---:|---:|
 | promo-twin | 96 | 69.8% |
-| picked | 104 | 99.0% |
-| none | 387 | 98.4% |
-| unsure | 7 | 14.3% |
+| picked | 102 | 99.0% |
+| none | 388 | 98.2% |
+| unsure | 8 | 12.5% |
 
-Latency (model calls, both steps): median 1.47 s, 90th percentile 2.52 s. Cost of this whole run: US$0.177; per Haiku scan US$0.00030.
+Latency (model calls, both steps): median 1.39 s, 90th percentile 2.43 s. Cost of this whole run: US$0.176; per Haiku scan US$0.00030.
 
 ### Wrong cards marked "Match" (up to 25)
 
