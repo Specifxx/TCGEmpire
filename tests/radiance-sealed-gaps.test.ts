@@ -155,3 +155,9 @@ test("a player kit or seat called an 'Event Kit' never prices the 16-player stor
   // The player kit's own page keeps its floor: TCGplayer's US$21.45 Radiance kit and US$29.99 store kits stay.
   assert.ok(2145 >= sealedFloorCents("Pre-Rift Kit"));
 });
+
+test("a Vault Bundle master carton is a case, not the single Vault Bundle (Progress CCG US$499.99, 2026-12-02)", () => {
+  assert.equal(classifySealed("Riftbound: Radiance: Vault Bundle Master Carton (x12 indv.)"), "Bundle Case");
+  assert.equal(classifySealed("Riftbound: Radiance: Vault Bundle"), "Bundle");
+  assert.equal(classifySealed("Riftbound: Radiance: Starter Deck: Evelynn vs Seraphine Display (x 4 indv.)"), "Showdown Decks Display");
+});
