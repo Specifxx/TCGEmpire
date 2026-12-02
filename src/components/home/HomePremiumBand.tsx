@@ -10,11 +10,12 @@ import { PREMIUM_ANNUAL_AMOUNT, PREMIUM_PRICE_AMOUNT } from "@/lib/site";
 // trial is stated plainly. Premium does not remove ads and comparing prices stays free, so neither is promised or
 // gated here. Members never see it (useMe, after the cached page loads); its click is the `nav:home` Premium surface.
 // Below the product rows, one calm card: no popup, no overlay (the 2026-09-28 rule stands).
-// trialDays comes from the server page (PREMIUM_TRIAL_DAYS is not a NEXT_PUBLIC variable, so the client cannot read it).
-export function HomePremiumBand({ trialDays }: { trialDays: number }) {
+// trialDays and trialFeeCents come from the server page (PREMIUM_TRIAL_DAYS is not a NEXT_PUBLIC variable, so the client cannot read it).
+export function HomePremiumBand({ trialDays, trialFeeCents }: { trialDays: number; trialFeeCents: number }) {
   const me = useMe();
   if (me.premium) return null;
-  const trial = trialDays > 0 ? ` Start with a ${trialDays}-day free trial (a card is required; the plan price starts after it unless you cancel).` : "";
+  // Said only when the trial really is free (fee 0): a paid first month never reads as free (tests/trial-copy.test.ts).
+  const trial = trialDays > 0 && trialFeeCents === 0 ? ` Start with ${trialDays} days free (a card is required; the plan price starts after it unless you cancel).` : "";
   return (
     <section aria-labelledby="home-premium-h" className="card-surface p-4 sm:p-5">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

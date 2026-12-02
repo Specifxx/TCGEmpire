@@ -134,5 +134,5 @@ test("the homepage carries one Premium band: real constants, card-required trial
   assert.match(band, /me\.premium\) return null/);
   assert.match(band, /firePremiumClickBeacon\("nav:home"\)/);
   assert.doesNotMatch(band, /no ads|ad-free|remove ads/i, "Premium does not remove ads");
-  assert.match(readCode("src/app/page.tsx"), /<HomePremiumBand trialDays=\{PREMIUM_TRIAL_DAYS\} \/>/);
+  assert.match(readCode("src/app/page.tsx"), /<HomePremiumBand trialDays=\{PREMIUM_TRIAL_DAYS\} trialFeeCents=\{PREMIUM_TRIAL_FEE_CENTS\} \/>/);
 });
