@@ -26755,3 +26755,13 @@ Egress: `lib/box-ev-summary.ts` runs the calculator's two whole-catalogue reads,
 hundred bytes) for a day, with one in-flight compute per instance, and the sealed page calls it at its top level (never
 inside another cache). The page's CDN day is unchanged. Its success read is buy clicks from these cards by 15 Dec
 (`box_ev_card` event, plus clicks per view).
+
+## 2026-12-02 — Every visitor sees the ads on every page
+
+Owner: "every single user must be able to see the ads", signed in and Premium included. The earlier Premium removal had left one gate:
+`AdRouteGate` hid the phone dock on Premium, account, sign-in, collection, watches, portfolio, profile and giveaway pages, and
+`lib/ad-routes.ts` kept the banners and gutter column off `/premium` (`SALES_ROUTES`) and off account, dashboard, profile, portfolio, watchlist
+and settings (`OWN_BLOCK`). All three are gone: `AdRouteGate` is deleted, `SALES_ROUTES` is empty, and only `/admin` stays bare. Policy and
+trust pages and the arcade keep their older exclusions. `lib/ad-free-paths.ts` stays only as the list where the giveaway PROMPT stands down.
+Unchanged: one prompt per visit, never while typing, no eBay in a pop-up, no Amazon in a pop-up or strip, Premium keeps all ads.
+`tests/ads-every-visitor.test.ts` pins that no ad component reads who the visitor is.

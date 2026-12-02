@@ -33,16 +33,14 @@ export const OFF_TOPIC_ROUTES = ["/pokemon"] as const;
 // Ads stay on the pages where people are buying.
 export { AD_FREE_GAME_ROUTES };
 
-// The plans page (2026-10-22, owner: "remove the eBay and TCGplayer promo ad
-// blocks from /premium"). A page selling an ad-free plan should not open on two
-// ads; with no affiliate link left on it, the disclosure line goes with them.
-// /premium/* (start, welcome, claim) included.
-export const SALES_ROUTES = ["/premium"] as const;
+// The plans page used to carry no ad block (2026-10-22). Owner, 2026-12-02: every visitor sees the ads on every page, signed in or
+// Premium, so /premium carries them like any page and this list is empty on purpose (tests/ads-every-visitor.test.ts).
+export const SALES_ROUTES = [] as readonly string[];
 
 // Pages that carry the in-page ad block themselves (homes, set hubs, card and sealed product pages, browse), the Mediavine articles
 // (/blog and /guides: no new block there, never next to a Mediavine unit), and pages that are not for shopping. Every other page gets
 // the one block above the banners (owner, 2026-11-13: one horizontal native block, replacing the side rails and the small strips).
-const OWN_BLOCK = [/^\/$/, /^\/(au|uk|ca|eu|sg)\/?$/, /^\/sets\/[^/]+\/?$/, /^\/card\//, /^\/sealed\/[^/]+/, /^\/browse(\/|$)/, /^\/(blog|guides)(\/|$)/, /^\/(account|admin|login|dashboard|profile|portfolio|watchlist|settings)(\/|$)/];
+const OWN_BLOCK = [/^\/$/, /^\/(au|uk|ca|eu|sg)\/?$/, /^\/sets\/[^/]+\/?$/, /^\/card\//, /^\/sealed\/[^/]+/, /^\/browse(\/|$)/, /^\/(blog|guides)(\/|$)/, /^\/admin(\/|$)/];
 export function inlineAdsAllowed(pathname: string | null): boolean {
   return !!pathname && !OWN_BLOCK.some((r) => r.test(pathname));
 }
