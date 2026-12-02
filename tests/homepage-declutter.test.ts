@@ -125,3 +125,14 @@ test("where the rail remains, a new visitor and a crawler see nothing of it", ()
     "a server snapshot is what keeps the prerendered pages rail-free",
   );
 });
+
+test("the homepage carries one Premium band: real constants, card-required trial stated, hidden for members, its own surface", () => {
+  const band = readCode("src/components/home/HomePremiumBand.tsx");
+  assert.match(band, /PREMIUM_PRICE_AMOUNT/);
+  assert.match(band, /PREMIUM_ANNUAL_AMOUNT/);
+  assert.match(band, /a card is required/);
+  assert.match(band, /me\.premium\) return null/);
+  assert.match(band, /firePremiumClickBeacon\("nav:home"\)/);
+  assert.doesNotMatch(band, /no ads|ad-free|remove ads/i, "Premium does not remove ads");
+  assert.match(readCode("src/app/page.tsx"), /<HomePremiumBand trialDays=\{PREMIUM_TRIAL_DAYS\} \/>/);
+});
