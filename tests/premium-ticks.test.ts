@@ -48,7 +48,6 @@ test("the cells the owner sees", () => {
     "Compare prices across every store": "✓/✓/✓",
     "Best Basket & Buy this list plans": `${plans}/${plans}/Unlimited`,
     "Bulk price a list": `${FREE_BULK_LINES} lines/${FREE_BULK_LINES} lines/${DECK_LINE_CAP} lines`,
-    "No ads": "—/✓/✓",
     Watchlist: "Unlimited/Unlimited/Unlimited",
     Portfolio: "Unlimited/Unlimited/Unlimited",
     "Deal Finder & Rising Cards": "Top 3/Full/Full",

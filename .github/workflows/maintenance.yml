@@ -33,6 +33,7 @@ on:
           - set-pipeline     # scrape playriftbound.com's official gallery for ONE set and import its reveals (set_slug input; defaults to the next announced-but-unreleased set — Radiance today). Replaced 'vendetta-pipeline', which could only ever do VEN.
           - backfill-card-text # FILL-ONLY: printed rules text (Card.description) for OGN/OGS/SFD/UNL from the official gallery, matched on externalId + name + collector number, written only where description is NULL. Report-only unless `apply` is ticked — read the format canary, match and mismatch counts in the job summary first. NEVER use set-pipeline for these sets instead: it keys rows differently and would create ~950 duplicate cards.
           - probe-sg         # read-only Singapore store scan (no DB writes)
+          - probe-legacy     # read-only: US sealed stores that list Legacy (Set 6) product the sealed import does not read, and which collection holds it (scripts/probe-legacy-preorders.ts; no DB, writes nothing)
           - live-health      # read-only live check of EVERY Compare site (pages, robots, sitemaps, redirects, canonicals, affiliate tags, eBay deletion endpoints, console errors); url input = comma list of hosts
           - probe-url        # read-only page fetch + font/style diagnostics (url input)
           - probe-imgur      # read-only: render an Imgur album (JS SPA — curl gets an empty shell) and dump every full-res image URL (url input)
@@ -5272,6 +5273,10 @@ jobs:
       - name: Probe Singapore stores (read-only market scan)
         if: inputs.task == 'probe-sg'
         run: npx tsx scripts/probe-sg-stores.ts
+
+      - name: Probe US stores for Legacy product we do not read (read-only)
+        if: inputs.task == 'probe-legacy'
+        run: npx tsx scripts/probe-legacy-preorders.ts
 
       # Post-deploy gate. The sandbox these branches are written in cannot reach
       # riftcompare.com, so this is how the smoke test gets run against the REAL

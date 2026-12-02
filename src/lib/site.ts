@@ -21,7 +21,7 @@ export const DISCORD_URL = "https://discord.gg/5pdA3QVPBS";
 // Official social profiles — shown in the footer and listed in the Organization
 // JSON-LD's sameAs (see app/layout.tsx) for entity-disambiguation SEO.
 export const INSTAGRAM_URL = "https://www.instagram.com/riftcompare/";
-export const X_URL = "https://x.com/RiftCompareTCG";
+export const X_URL = "https://x.com/tcgprices_app";
 export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61591482521945";
 
 // Canonical origin (no trailing slash). Used for metadata, sitemap and robots.
@@ -93,11 +93,12 @@ export const PREMIUM_ANNUAL_PERIOD = process.env.NEXT_PUBLIC_PREMIUM_ANNUAL_PERI
 // Lives here (client-safe, no DB) so articles, the comparison table and client
 // components read the same flag; lib/premium.ts re-exports it.
 export const PLUS_ON_SALE = false;
-// The plan a visitor is told to buy for what Plus used to unlock (no ads, the
-// full deal lists, target alerts, sealed watches, no free limits): "Plus" while
-// Plus is on sale, "Premium" (which includes all of it) while it is not. For
-// upsell copy only — a sentence addressed to a CURRENT Plus member still says
-// "Plus".
+// The plan a visitor is told to buy for what Plus used to unlock (the full
+// deal lists, target alerts, sealed watches, no free limits): "Plus" while Plus
+// is on sale, "Premium" (which includes all of it) while it is not. No ads in
+// the list: Premium sees all ads (owner, 2026-12-02), so "no ads" is not a
+// Premium benefit any more. For upsell copy only — a sentence addressed to a
+// CURRENT Plus member still says "Plus".
 export const ENTRY_TIER_NAME: "Plus" | "Premium" = PLUS_ON_SALE ? "Plus" : "Premium";
 export const PLUS_PRICE_AMOUNT = process.env.NEXT_PUBLIC_PLUS_PRICE_AMOUNT || "$2.99";
 export const PLUS_ANNUAL_AMOUNT = process.env.NEXT_PUBLIC_PLUS_ANNUAL_AMOUNT || "$23.99";

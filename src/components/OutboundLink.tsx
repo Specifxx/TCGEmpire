@@ -12,6 +12,7 @@ import { cartArmNow } from "@/lib/cart-list";
 import { dockArmNow } from "@/lib/dock-arm";
 import { adLookNow } from "@/lib/ad-look";
 import { topArmNow } from "@/lib/top-pair";
+import { barTestClick } from "@/lib/bar-test";
 import { ebayBtnNow } from "@/lib/ebay-btn";
 import { ebayPopNow } from "@/lib/ebay-pop";
 import { isNativeApp, openExternal } from "@/lib/native";
@@ -147,6 +148,9 @@ export function OutboundLink({
    *    pre-order table's per-product line, a gallery's per-card links);
    *  - `ebay_fallback`: the card page / QuickView search shown when a market
    *    has no eBay row for the card;
+   *  - `ebay_last_known`: the card page's "last known" eBay listing shown
+   *    when the live eBay feed has expired with no fresh listing (2026-12-02,
+   *    stale-fallback work);
    *  - `ebay_cta`, `ebay_banner`, `ebay_picks`, `ebay_carousel`,
    *    `ebay_graded`: EbayBuyCta, EbayAd, EbayPicksLive, EbayAdCarouselLive and
    *    EbayGradedLive, which fired with no surface at all until then;
@@ -162,6 +166,9 @@ export function OutboundLink({
    *  - `sealed_pinned` / `sealed_row` / `ebay_pinned`: the sealed QuickView's
    *    pinned eBay/TCGplayer rows, its other rows and its pinned eBay search
    *    row (2026-10-27);
+   *  - `sealed_stale`: the sealed QuickView's "last known price" stale row
+   *    shown when the live feed has expired with no fresh listing (2026-12-02,
+   *    stale-fallback work);
    *  - `deck_cart`: a published deck's "Buy all on TCGplayer" (one Mass Entry
    *    cart for the whole list, 2026-10-27);
    *  - `amazon_search`: a price board's "Check price on Amazon" search
@@ -182,12 +189,14 @@ export function OutboundLink({
     | "ebay_panel"
     | "ebay_search"
     | "ebay_fallback"
+    | "ebay_last_known"
     | "tcg_fallback"
     | "ebay_cta"
     | "ebay_banner"
     | "ebay_picks"
     | "tcg_strip"
     | "inline_ads"
+    | "gutter_ads"
     | "ad_dock"
     | "ebay_carousel"
     | "ebay_graded"
@@ -206,14 +215,18 @@ export function OutboundLink({
     | "featured_listing"
     | "sealed_pinned"
     | "sealed_row"
+    | "sealed_stale"
     | "ebay_pinned"
     | "amazon_search"
     | "amazon_also"
     | "bf_drops"
     | "bf_list" // the Black Friday / Cyber Monday pages' one deal list (components/SaleDeals.tsx, owner's review 2026-11-24)
     | "bf_strip"
+    | "bf_popup" // TcgSalePopup, the TCGplayer sale card (owner, 2026-11-27)
+    | "gift_popup" // TcgSalePopup, the Christmas gift ideas (owner, 2026-12-01)
     | "bf_page"
-    | "cyber_banner";
+    | "cyber_banner"
+    | "us_row"; // "Cheapest in the US now", the US buy-row A/B (components/UsCheapestRow.tsx, lib/us-row.ts)
 }) {
   // Record that a buy link exists on this page (lib/buy-intent.ts). Built so
   // the signup popup (removed 2026-09-30) could stay off the buy path; kept as
@@ -227,6 +240,7 @@ export function OutboundLink({
     // Straight-to-checkout test (lib/checkout-link.ts): did this click open the
     // store's checkout with the item in it, or its product page?
     const checkout = isCheckoutLink(href);
+    barTestClick(e.currentTarget, isPaidLink(href));
     trackEvent("buy_click", { dock_arm: dockArmNow(), ad_look: adLookNow(), cart_arm: cartArmNow(), top_arm: topArmNow(), ebay_btn: ebayBtnNow(), ebay_pop: ebayPopNow(),
       link_type: checkout ? "checkout" : "product",
       retailer,
@@ -290,3 +304,4 @@ export function OutboundLink({
     </a>
   );
 }
+

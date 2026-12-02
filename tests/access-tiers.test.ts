@@ -292,7 +292,7 @@ test("every dialog-only row override names a row that actually exists", async ()
   for (const r of TIER_COMPARISON) {
     assert.equal(DIALOG_OMIT_FEATURES.has(r.feature), allTick(r), `${r.feature}: omitted from the dialog iff it is ticked for everyone`);
   }
-  assert.ok(shown.some((r) => r.feature === "Ad-free experience"), "the dialog must show that Plus is ad-free");
+  assert.ok(!TIER_COMPARISON.some((r) => r.feature === "Ad-free experience"), "no tier is ad-free (owner, 2026-12-01)");
   // The binary collapse only ever ticks a paid column that already gets the
   // FULL thing — never Best Basket, whose Plus cell is a monthly allowance.
   for (const f of DIALOG_BINARY_FEATURES) {

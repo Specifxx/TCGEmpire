@@ -999,6 +999,7 @@ export const TAG_NAMES: Record<string, string> = {
   wax: "SportsCardCompare",
   motor: "MotorCompare",
   tcgprices: "TCG Prices",
+  brick: "BrickCompare (LEGO)",
   // Amazon tracking IDs several sites share (lib/earnings/amazon.ts).
   amazon: "Amazon, shared ID (several sites)",
 };
@@ -1095,7 +1096,7 @@ export function windows(from: string, to: string, maxDays: number): [string, str
 // one charge per period up to today, so ranges and profit work the same way as
 // earnings.
 export type CostRecurrence = "once" | "monthly" | "yearly";
-export const COST_CATEGORIES = ["Hosting", "AI", "Ads", "Software", "Other"] as const;
+export const COST_CATEGORIES = ["Hosting", "AI", "Ads", "Giveaways", "Software", "Other"] as const;
 
 export interface CostEntry {
   id: string;

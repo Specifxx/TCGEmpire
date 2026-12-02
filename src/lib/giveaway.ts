@@ -19,7 +19,9 @@
 //
 // This file is pure (no database, no node built-ins) so the pages, the client islands, the API and the tests share it.
 
-export type GiveawaySite = "rift" | "dex" | "mtg" | "ygo" | "op";
+import { streakOutlook, streakPoints } from "./streak";
+
+export type GiveawaySite = "rift" | "dex" | "mtg" | "ygo" | "op" | "tcgprices";
 
 export interface GiveawaySiteInfo {
   name: string;
@@ -36,6 +38,7 @@ export const GIVEAWAY_SITES: Record<GiveawaySite, GiveawaySiteInfo> = {
   mtg: { name: "MTG Compare", url: "https://mtgcompare.app", game: "Magic: The Gathering", owner: "Wizards of the Coast" },
   ygo: { name: "YGO Compare", url: "https://ygocompare.com", game: "Yu-Gi-Oh! TCG", owner: "Konami" },
   op: { name: "OP Compare", url: "https://opcompare.app", game: "One Piece Card Game", owner: "Bandai and Eiichiro Oda / Shueisha" },
+  tcgprices: { name: "TCG Prices", url: "https://tcgprices.app", game: "Pokémon TCG", owner: "Nintendo, Creatures, GAME FREAK and The Pokémon Company" },
 };
 
 export interface Giveaway {
@@ -57,6 +60,30 @@ export interface Giveaway {
   closesAt: string; // ISO
   drawOn: string; // human date
   claimDays: number;
+  /**
+   * How check-ins score (lib/streak.ts). "flat": CHECKIN_POINTS a day, the rule the December 2026 rounds opened with and keep
+   * to their close (a published rule is never changed mid-round). "streak" (the default for every later round, owner
+   * 2026-11-26): 1 on the first day of a streak, 2 on the second ... up to STREAK_CAP a day; a missed day starts again at 1.
+   */
+  checkinRule?: CheckinRule;
+}
+
+export type CheckinRule = "flat" | "streak";
+
+/** A round's check-in rule: "streak" unless the round says "flat". */
+export function checkinRuleOf(g: Pick<Giveaway, "checkinRule">): CheckinRule {
+  return g.checkinRule === "flat" ? "flat" : "streak";
+}
+
+/** Points for an entrant's check-in days (Sydney YYYY-MM-DD, inside the window) under a round's rule. */
+export function checkinPointsFor(rule: CheckinRule, days: string[]): number {
+  return rule === "flat" ? new Set(days).size * CHECKIN_POINTS : streakPoints(days);
+}
+
+/** What today's check-in is (or was) worth under a rule, and tomorrow's if the streak holds. */
+export function checkinOutlook(rule: CheckinRule, days: string[], today: string): { streak: number; today: number; tomorrow: number } {
+  const o = streakOutlook(days, today);
+  return rule === "flat" ? { streak: o.streak, today: CHECKIN_POINTS, tomorrow: CHECKIN_POINTS } : { streak: o.streak, today: o.today, tomorrow: o.tomorrow };
 }
 
 // Every giveaway closes on the 14th at 23:59 Sydney time and is drawn on the 15th; a new round opens on the 15th, every two
@@ -84,6 +111,7 @@ export const GIVEAWAYS: Giveaway[] = [
     closesAt: DEC_CLOSE,
     drawOn: "15 December 2026",
     claimDays: 14,
+    checkinRule: "flat",
   },
   {
     key: "dex-delta-reign-2026-12",
@@ -98,6 +126,7 @@ export const GIVEAWAYS: Giveaway[] = [
     closesAt: DEC_CLOSE,
     drawOn: "15 December 2026",
     claimDays: 14,
+    checkinRule: "flat",
   },
   {
     key: "mtg-star-trek-2026-12",
@@ -112,6 +141,7 @@ export const GIVEAWAYS: Giveaway[] = [
     closesAt: DEC_CLOSE,
     drawOn: "15 December 2026",
     claimDays: 14,
+    checkinRule: "flat",
   },
   {
     key: "ygo-beyond-the-brave-2026-12",
@@ -126,6 +156,7 @@ export const GIVEAWAYS: Giveaway[] = [
     closesAt: DEC_CLOSE,
     drawOn: "15 December 2026",
     claimDays: 14,
+    checkinRule: "flat",
   },
   {
     key: "op-op18-2026-12",
@@ -140,6 +171,25 @@ export const GIVEAWAYS: Giveaway[] = [
     closesAt: DEC_CLOSE,
     drawOn: "15 December 2026",
     claimDays: 14,
+    checkinRule: "flat",
+  },
+  // TCG Prices' launch draw for its collection app (owner's tap, 2026-11-26: "Yes, one pack, closes 14 Dec"). Same rules and
+  // points as the others, plus APP_POINTS for the first APP_POINTS_CAP entrants who open the collection from their home screen.
+  {
+    key: "tcgprices-app-launch-2026-12",
+    site: "tcgprices",
+    title: "Win a Delta Reign booster pack",
+    prizeShort: "a Delta Reign booster pack",
+    prize: "One Pokémon TCG Mega Evolution: Delta Reign (ME06) booster pack",
+    prizeDetail: `One sealed English booster pack, ${POSTED}.`,
+    prizeHref: "/collection",
+    imageUrl: "https://tcgplayer-cdn.tcgplayer.com/product/712099_200w.jpg",
+    approxValue: "about A$9 (A$8.95 to A$9.99 at Australian stores, 22 Nov 2026)",
+    opensAt: "2026-11-26T00:00:00Z",
+    closesAt: DEC_CLOSE,
+    drawOn: "15 December 2026",
+    claimDays: 14,
+    checkinRule: "flat",
   },
 ];
 
@@ -200,6 +250,12 @@ export const REFERRAL_POINTS = 25;
  */
 export const STAR_REFERRAL_POINTS = 100;
 export const STAR_FRIEND_CHECKINS = 3;
+/**
+ * TCG Prices' launch (2026-11-26): points for opening the collection app from the home screen, once per entrant, for the first
+ * APP_POINTS_CAP entrants of that draw. Free for anyone (no purchase), so the draw stays a free prize draw.
+ */
+export const APP_POINTS = 25;
+export const APP_POINTS_CAP = 500;
 export const MAX_REFERRALS = 10;
 
 export type BonusVia = "premium" | "watch" | "claim";
@@ -214,10 +270,16 @@ export interface PointsInput {
   bonusClaimed: boolean;
   /** Sydney days checked in while the giveaway was open. */
   checkins: number;
+  /** Check-in points already scored by the round's rule (checkinPointsFor); when absent, checkins × CHECKIN_POINTS. */
+  checkinPoints?: number;
   /** Confirmed friends who joined through the invite link while it was open. */
   referrals?: number;
   /** Of those, friends with Premium or STAR_FRIEND_CHECKINS check-ins (worth STAR_REFERRAL_POINTS each). */
   starReferrals?: number;
+  /** Community contribution points made while it was open (lib/contributions.ts: votes, flags, pulse answers, pull logs; capped a day). */
+  contributions?: number;
+  /** Opened the collection app from the home screen (APP_POINTS, TCG Prices' launch draw only). */
+  app?: boolean;
 }
 
 export interface Points {
@@ -227,6 +289,10 @@ export interface Points {
   bonusVia: BonusVia | null;
   checkin: number;
   referral: number;
+  /** Community contribution points (lib/contributions.ts). */
+  contribution: number;
+  /** APP_POINTS, or 0. */
+  app: number;
   /** Friends counted (after the cap). */
   referralsCounted: number;
   /** Of those, star friends (Premium or active). */
@@ -240,11 +306,13 @@ export function entryPoints(p: PointsInput): Points {
   const checkins = Math.max(0, Math.floor(p.checkins));
   const entry = ENTRY_POINTS;
   const bonus = bonusVia ? BONUS_POINTS : 0;
-  const checkin = checkins * CHECKIN_POINTS;
+  const checkin = p.checkinPoints !== undefined ? Math.max(0, Math.floor(p.checkinPoints)) : checkins * CHECKIN_POINTS;
   // Star friends count first, so the cap of ten keeps the best ones.
   const starCounted = Math.max(0, Math.min(referralsCounted, Math.floor(p.starReferrals ?? 0)));
   const referral = starCounted * STAR_REFERRAL_POINTS + (referralsCounted - starCounted) * REFERRAL_POINTS;
-  return { points: entry + bonus + checkin + referral, entry, bonus, bonusVia, checkin, referral, referralsCounted, starCounted, reason: bonusVia ?? "base" };
+  const contribution = Math.max(0, Math.floor(p.contributions ?? 0));
+  const app = p.app ? APP_POINTS : 0;
+  return { points: entry + bonus + checkin + referral + contribution + app, entry, bonus, bonusVia, checkin, referral, contribution, app, referralsCounted, starCounted, reason: bonusVia ?? "base" };
 }
 
 // ---------------------------------------------------------------------------------------------------------------

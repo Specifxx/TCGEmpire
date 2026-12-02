@@ -479,6 +479,8 @@ export const JOBS: { file: string; title: string; staleH: number; scheduledSince
   { file: "discord-commands.yml", title: "Discord bot setup job", staleH: 36, scheduledSince: "2026-11-03T00:49:00Z" },
   // Twice a day (2026-11-23): publishes the Sealed Sniper drops to servers that follow #sealed-sniper.
   { file: "discord-publish.yml", title: "Discord publish job", staleH: 36, scheduledSince: "2026-11-23T00:00:00Z" },
+  // Monthly (2026-11-26): last month's Top deal hunters in the Discord hub (community plan move 3).
+  { file: "discord-top-hunters.yml", title: "Discord top hunters job (monthly)", staleH: 800, scheduledSince: "2026-12-01T09:17:00Z" },
   // Weekly (2026-11-02): every site's store domains checked from outside (docs/store-vetting.md).
   { file: "store-vetting.yml", title: "Store vetting job (weekly)", staleH: 200 },
   // Weekly (2026-11-08): every site's outbound links; red when a tag is lost (lib/affiliate-gaps.ts).
@@ -496,6 +498,9 @@ export const JOBS: { file: string; title: string; staleH: number; scheduledSince
   { file: "coverage-audit.yml", title: "Riftbound coverage audit (weekly)", staleH: 200, scheduledSince: "2026-11-24T09:23:00Z" },
   // Every six hours (2026-11-22): the five sites' giveaway draws, winner emails and redraws (lib/giveaway-run.ts).
   { file: "giveaway-draw.yml", title: "Giveaway draw job", staleH: 18, scheduledSince: "2026-11-23T00:41:00Z" },
+  // Hourly (2026-11-26): the QA guard walks every live site's core journeys after each release (scripts/qa-guard/).
+  // Red here means the guard itself broke; a broken SITE is a `qa-guard` issue the daily fix session works.
+  { file: "qa-guard.yml", title: "QA guard (live site journeys)", staleH: 30, scheduledSince: "2026-11-26T01:00:00Z" },
 ];
 
 export async function scheduledJobs(d: OpsDeps): Promise<CheckResult[]> {
@@ -882,6 +887,27 @@ export async function storeVotes(d: OpsDeps): Promise<CheckResult> {
   return result(d, { id, area, title, severity: "ok", summary: `${votes} vote${votes === 1 ? "" : "s"} on ${stores} store${stores === 1 ? "" : "s"}.` });
 }
 
+/**
+ * Community pull rates (DECISIONS.md 2026-11-26, lib/pull-rates.ts): /pull-rates reads the one tally that
+ * /api/pulls/rates serves. Not answering JSON is a warn (the pages show Riot's odds only and logs may not
+ * save). Never crit: no price, link or buy depends on it. The summary carries the totals for the Monday read.
+ */
+export async function pullRates(d: OpsDeps): Promise<CheckResult> {
+  const id = "site:pull-rates";
+  const area: OpsArea = "site";
+  const title = "Community pull rates";
+  const r = await d.fetch(`${SITE}/api/pulls/rates`, { headers: { "User-Agent": "RiftCompareOpsMonitor/1.0" } });
+  const action = 'Open riftcompare.com/api/pulls/rates; tell Claude: "the community pull rates tally is down".';
+  if (!r.ok) return result(d, { id, area, title, severity: "warn", summary: `The tally answered HTTP ${r.status}.`, action });
+  const j = (await r.json().catch(() => null)) as { sets?: Record<string, { packs: number; logs: number; members: number; published: boolean }> } | null;
+  if (!j || typeof j.sets !== "object" || j.sets === null) return result(d, { id, area, title, severity: "warn", summary: "The tally did not answer JSON.", action });
+  const sets = Object.values(j.sets);
+  const packs = sets.reduce((n, s) => n + (s.packs ?? 0), 0);
+  const logs = sets.reduce((n, s) => n + (s.logs ?? 0), 0);
+  const live = sets.filter((s) => s.published).length;
+  return result(d, { id, area, title, severity: "ok", summary: `${logs} log${logs === 1 ? "" : "s"}, ${packs} pack${packs === 1 ? "" : "s"}; ${live} set${live === 1 ? "" : "s"} published.` });
+}
+
 export async function stripeChecks(d: OpsDeps): Promise<CheckResult[]> {
   const key = d.env.STRIPE_SECRET_KEY;
   const authTitle = "Stripe connection";
@@ -1033,6 +1059,24 @@ export async function newSetDetected(d: OpsDeps): Promise<CheckResult> {
 // that email was missed. Whether STRIPE_STORE_PRICE_ID is still set while plans
 // exist is the site's own "Site settings" check (lib/ops/self-report.ts), since
 // that variable lives in Vercel, not here.
+/**
+ * The Premium price ladder test (lib/premium-pass.ts, 7-21 Dec 2026): the Founder Lifetime has a hard 100-seat limit.
+ * Ok with the tallies; warn when every seat is taken (the offer stops by itself; the owner may want to know). Never crit.
+ */
+export async function premiumPasses(d: OpsDeps): Promise<CheckResult> {
+  const id = "money:premium-passes";
+  const title = "Premium Week Pass and Founder Lifetime (test)";
+  if (!d.db?.premiumPasses) return unknown(d, id, "money", title, "No database connection from here.");
+  try {
+    const { founderSeats, weekSold } = await d.db.premiumPasses();
+    const summary = `${founderSeats} of 100 Founder places taken; ${weekSold} Week Pass${weekSold === 1 ? "" : "es"} sold.`;
+    if (founderSeats >= 100) return result(d, { id, area: "money", title, severity: "warn", summary: `${summary} Founder is sold out and no longer offered.`, action: "Nothing to do unless you want more Founder places; tell Claude if so." });
+    return result(d, { id, area: "money", title, severity: "ok", summary });
+  } catch (e) {
+    return unknown(d, id, "money", title, `Could not read it (${msg(e)}).`);
+  }
+}
+
 export async function storePlansUnlinked(d: OpsDeps): Promise<CheckResult> {
   const id = "stores:unlinked";
   const title = "Stores plan: stores waiting for their report";
@@ -1285,6 +1329,7 @@ export async function runChecks(d: OpsDeps): Promise<CheckResult[]> {
   await add("deploy:production", "site", "Latest production build", () => deployState(d));
   await add("site:live", "site", "Live site", () => siteProbe(d));
   await add("site:store-votes", "site", "Store thumbs up / down (every site)", () => storeVotes(d));
+  await add("site:pull-rates", "site", "Community pull rates", () => pullRates(d));
   await add("discord:bot", "site", "Discord price bot", () => discordBot(d));
   await add("discord:members", "site", "Discord hub members", () => discordMembers(d));
   await add("partner:dexcompare", "data", "DexCompare store prices (Pokémon)", () => dexcompareIndex(d));
@@ -1292,6 +1337,7 @@ export async function runChecks(d: OpsDeps): Promise<CheckResult[]> {
 
   await add("stripe", "money", "Stripe", () => stripeChecks(d));
   await add("stores:unlinked", "money", "Stores plan: stores waiting for their report", () => storePlansUnlinked(d));
+  await add("money:premium-passes", "money", "Premium Week Pass and Founder Lifetime (test)", () => premiumPasses(d));
   await add("stores:codes", "money", "Store partner codes", async () => storeCodesRecheck(d));
   await add("amazon:prices", "money", "Amazon prices (Creators API)", () => amazonPrices(d));
   await add("fetchtcg:row", "money", "Fetch TCG row (card pages)", () => fetchtcgRow(d));

@@ -61,8 +61,17 @@ export interface RetailerInfo {
   // `sealedCollections` the paths the sealed importer reads. A theme that draws
   // its grid in the browser cannot be read; the probe
   // (scripts/probe-html-stores.ts) proves a store before it is added.
-  platform?: "shopify" | "woocommerce" | "cardhive" | "bigcommerce" | "shopware";
-  // BigCommerce / Shopware only: category paths holding Riftbound SEALED product,
+  //
+  // "squarespace" reads the shop's `?format=json` view (lib/squarespace.ts,
+  // 2026-11-27), which Squarespace's default robots.txt disallows: it is read
+  // ONLY with the owner's written yes recorded in `squarespaceConsent`.
+  // `sealedCollections` are then the shop paths ("/shop/other-tcgs/riftbound").
+  platform?: "shopify" | "woocommerce" | "cardhive" | "bigcommerce" | "shopware" | "squarespace";
+  // Squarespace only: who said yes to reading ?format=json, when and how
+  // ("2026-11-27, Mike (owner), email to riftcompare@"). Without it the
+  // adapter refuses the store.
+  squarespaceConsent?: string;
+  // BigCommerce / Shopware / Squarespace only: category paths holding Riftbound SEALED product,
   // read by lib/sealed-import.ts (the Shopify path discovers these itself).
   sealedCollections?: string[];
   // The currency the storefront actually CHARGES, when it is not the market's
@@ -3515,6 +3524,30 @@ export const RETAILERS: Record<string, RetailerInfo> = {
     shippingNote: "US$6.25-7.43 Ground Advantage, US$2.09 letter (probed 2026-11-25) · no free-shipping threshold",
     country: "US",
   }, // sweep 2026-11-25: 754 in-stock singles match, cur=USD
+  // EU sweep 2026-11-26 (scripts/store-candidates.ts over the eurozone shops the sister sites
+  // vet): the two that cleared every check, 20+ in-stock singles on our cards and 80%+ of the
+  // collection matching. Postage is the EU section's uniform placeholder until the shipping
+  // probe measures them (shipping-rates.json "unmeasured").
+  tcgking: {
+    key: "tcgking",
+    name: "TCGKing",
+    base: "https://tcgking.nl",
+    collections: ["riftbound-all"],
+    shippingFlatCents: 495,
+    freeOverCents: 6000,
+    shippingNote: "est. €4.95 · free over €60",
+    country: "EU",
+  }, // EU sweep 2026-11-26: 270 in-stock singles match, cur=EUR (NL)
+  tcgstars: {
+    key: "tcgstars",
+    name: "TCG Stars",
+    base: "https://www.tcgstars.nl",
+    collections: ["riftbound-single", "riftbound", "radiance-en", "riftbound-display"],
+    shippingFlatCents: 495,
+    freeOverCents: 6000,
+    shippingNote: "est. €4.95 · free over €60",
+    country: "EU",
+  }, // EU sweep 2026-11-26: 450 in-stock singles match, cur=EUR (NL)
 
 };
 

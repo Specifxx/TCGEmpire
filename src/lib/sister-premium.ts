@@ -11,10 +11,12 @@
 // links (lib/sister-sign-in.ts) but carries `use: "premium-session"`, which a
 // sign-in link never has, so one can never stand in for the other. It names
 // ONE site (aud) and an address (sub); it grants nothing by itself.
+import { grantFreeWeekIfNew } from "./premium-free-week-server";
 import { SignJWT, createRemoteJWKSet, jwtVerify } from "jose";
 import { sisterKeyPair, SISTER_SIGN_IN_ISSUER } from "./sister-sign-in";
 import { isPremium } from "./premium";
 import { prisma } from "./db";
+import type { SisterAlertSite } from "./sister-alerts/sites";
 
 export interface PremiumSite {
   key: string;
@@ -45,7 +47,24 @@ export const SISTER_PREMIUM_SITES: PremiumSite[] = [
   { key: "cyberpunk", name: "Cyberpunk Compare", url: "https://cyberpunkcompare.com" },
   // SportsCardCompare (2026-11-19, the same rollout): sign-in, watch list, back-in-stock, collection behind sign-in and Premium. Quiet.
   { key: "wax", name: "SportsCardCompare", url: "https://sportscardcompare.com" },
+  // Compare Empire (2026-11-28, owner: "stores like Compare Empire should also have login … all the features that users have"): sign-in,
+  // Premium (no banner ads) and its OWN price alerts, which stay in its own table (DECISIONS.md there, 2026-11-19). Quiet: never names RiftCompare.
+  { key: "ce", name: "Compare Empire", url: "https://compareempire.com" },
+  // BrickCompare (2026-11-28, owner: sealed LEGO; the collection tracker and alerts on the same account). Email link only until it has
+  // its own Google client. brickcompare.vercel.app is accepted while the domain is not bought (lib/sister-alerts/sites.ts).
+  { key: "brick", name: "BrickCompare", url: "https://brickcompare.app", oldHosts: ["brickcompare.vercel.app"] },
 ];
+
+/**
+ * The sign-in email's look for a premium site that keeps its own alerts and so is not a shared-alert site (Compare Empire, 2026-11-28:
+ * its alert table is its own, and it must never accept a shared alert, tests/sister-alerts.test.ts). Quiet: the email names only it.
+ */
+const SIGN_IN_ONLY_BRANDS: Record<string, { color: string }> = { ce: { color: "#5B3DF5" } };
+
+export function signInMailBrand(site: PremiumSite): SisterAlertSite | null {
+  const b = SIGN_IN_ONLY_BRANDS[site.key];
+  return b ? { key: site.key as SisterAlertSite["key"], name: site.name, url: site.url, group: "home" as SisterAlertSite["group"], color: b.color, quiet: true } : null;
+}
 
 export const PREMIUM_SESSION_DAYS = 60;
 const KID = "sister-sign-in-1";
@@ -254,5 +273,7 @@ export async function memberFor(email: string, google?: GoogleIdentity | null, s
     },
     select: { id: true, email: true },
   });
+  // The free Premium week test (lib/premium-free-week.ts): half of new accounts, 2-16 Dec 2026 only.
+  await grantFreeWeekIfNew(created.id).catch(() => false);
   return { ...created, isNew: true };
 }

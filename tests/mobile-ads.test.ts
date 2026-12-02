@@ -53,7 +53,7 @@ test("desktop is unchanged, and so is a browser without matchMedia", async () =>
   }
   // The arcade and the member hint still win at every width.
   assert.equal((await boot("/games/pack-sim", 1440)).paused, 1);
-  assert.equal((await boot("/card/x", 1440, "rc_adfree=1")).paused, 1);
+  assert.equal((await boot("/card/x", 1440, "rc_adfree=1")).paused, undefined, "the old member hint pauses nothing (owner, 2026-12-01)");
 });
 
 test("a client navigation on a phone re-decides the pause the same way", async () => {
@@ -170,7 +170,7 @@ test("every pause stamps data-ads-paused, and releasing it removes the stamp", a
     syncAdPause("/tools/best-basket");
     assert.equal(attrs.get(ADS_PAUSED_ATTR), "1", "a phone's list builder");
     syncAdPause("/", true);
-    assert.equal(attrs.get(ADS_PAUSED_ATTR), "1", "an ad-free member");
+    assert.equal(attrs.has(ADS_PAUSED_ATTR), false, "a Premium member keeps the ads (owner, 2026-12-02: Premium sees all ads)");
     syncAdPause("/", false);
     assert.equal(attrs.has(ADS_PAUSED_ATTR), false, "a phone homepage keeps its ads");
   } finally {

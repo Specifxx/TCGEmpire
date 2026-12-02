@@ -8,6 +8,7 @@ import "@/components/cart/cart.css";
 import "@/components/cart/cart-drawer.css";
 import { Navbar } from "@/components/Navbar";
 import { PhoneDockAds } from "@/components/PhoneDockAds";
+import { GutterAds } from "@/components/GutterAds";
 import { BottomNav } from "@/components/BottomNav";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme-shared";
 import { CHRISTMAS_FESTIVE_LAYER, SEASON_BOOT_SCRIPT } from "@/lib/season";
@@ -36,6 +37,7 @@ import { SignupWelcome } from "@/components/SignupWelcome";
 import { FeedbackLink } from "@/components/FeedbackLink";
 import { FeedbackAsk } from "@/components/FeedbackAsk";
 import { HolidayStrip } from "@/components/HolidayStrip";
+import { AndroidBetaStrip } from "@/components/AndroidBetaStrip";
 import { GoogleAnalyticsUser } from "@/components/GoogleAnalyticsUser";
 import { ConsentGatedAnalytics } from "@/components/ConsentGatedAnalytics";
 import { AiReferralTracker } from "@/components/AiReferralTracker";
@@ -74,9 +76,6 @@ const RateUsStrip = dynamic(() => import("@/components/RateUsStrip").then((m) =>
 });
 // The giveaway's one corner card while it is open (owner, 2026-11-22; lib/giveaway-prompt.ts): browser-only.
 const GiveawayPrompt = dynamic(() => import("@/components/giveaway/GiveawayPrompt").then((m) => m.GiveawayPrompt), { ssr: false });
-const RateUsPrompt = dynamic(() => import("@/components/RateUsPrompt").then((m) => m.RateUsPrompt), {
-  ssr: false,
-});
 // Real footer ad content — kept SSR'd (ssr: true, the default) for the same
 // reason the rest of the site's ad units are: an AdSense reviewer or crawler
 // fetching raw HTML must still see it. Only the JS is split out of the
@@ -115,7 +114,7 @@ const ReferralCapture = dynamic(() => import("@/components/ReferralCapture").the
 // through next/font/local. Nothing changes for visitors: same families, same
 // CSS variables, same display: swap and size-matched fallbacks.
 const inter = localFont({
-  src: "./fonts/inter-latin-wght.woff2",
+  src: "./fonts/Geist-Variable.woff2",
   weight: "100 900",
   variable: "--font-sans",
   display: "swap",
@@ -130,20 +129,21 @@ const inter = localFont({
 // matched, so the swap does not move anything. Inter (body) and Cinzel (the
 // H1) stay preloaded.
 const jetbrainsMono = localFont({
-  src: "./fonts/jetbrains-mono-latin-wght.woff2",
-  weight: "100 800",
+  src: "./fonts/GeistMono-Variable.woff2",
+  weight: "100 900",
   variable: "--font-mono",
   display: "swap",
   preload: false,
   adjustFontFallback: "Arial",
 });
-// Roman titling serif for headings only — the Beaufort-style look-alike (see note above).
+// Headings: Geist since the 2026-11-27 design v2 ("Ledger"; the Cinzel titling serif before it). The const names
+// stay so the preload rules and tests that name them still read; the files are Geist and Geist Mono (OFL, fonts/Geist-OFL.txt).
 const cinzel = localFont({
-  src: "./fonts/cinzel-latin-wght.woff2",
-  weight: "700 800",
+  src: "./fonts/Geist-Variable.woff2",
+  weight: "100 900",
   variable: "--font-display",
   display: "swap",
-  adjustFontFallback: "Times New Roman",
+  adjustFontFallback: "Arial",
 });
 
 export const metadata: Metadata = {
@@ -439,10 +439,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 {/* ONE COLUMN, NO RAIL (owner, 2026-11-13; DECISIONS.md "Minimal redesign"): the pinned side rail is gone,
                     so nothing here reserves a left edge any more. The header's menu button opens the full index
                     (CinematicNavMenu) at every width, and the footer's site map carries every link in the HTML. */}
-                <div>
+                <div className="relative">
                   {/* Black Friday, then Cyber Monday (lib/holiday-strip.ts): one server-rendered line, outside <main> so the
                       homepage's full-bleed hero (-mt-6) never slides over it. */}
                   <HolidayStrip />
+                  {/* Android visitors only, first page of a visit, shown before paint by its inline script (AndroidBetaStrip.tsx). */}
+                  <AndroidBetaStrip />
                   <main id="main-content" className="container-app min-w-0 py-6">
                     {children}
                     {/* The two ad banners sit BELOW every page's own content (owner, 2026-11-19: "all the ads that can negatively
@@ -453,6 +455,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                         page, never a pop-up; gone once this browser rated. */}
                     <RateUsStrip />
                   </main>
+                  {/* The gutter column (owner, 2026-11-25): a labelled TCGplayer column in the empty right side of a wide window (1440px+). */}
+                  <GutterAds />
                 </div>
                 <PriceAlertModal providers={enabledProviders()} />
                 {/* No uninvited Premium or sign-up prompt anywhere (owner, 2026-11-03:
@@ -469,9 +473,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <SignupWelcome />
                 {/* Feedback panel: opened only by the footer's "Rate & review" link. Never auto-opens, no floating button. */}
                 <FeedbackWidget />
-                {/* The one uninvited opinion ask: a corner rating card, only
-                    after real engagement, at most twice (lib/rate-prompt.ts). */}
-                <RateUsPrompt />
+                {/* The corner rating card (RateUsPrompt) is off (owner, 2026-11-27: "the feedback pop-up on Rift Compare can be
+                    taken down … we already have enough feedback"). Ratings still come from the footer link and the
+                    "Rate us" strip at the end of a page, both in the page and opened only when asked. */}
                 {/* The giveaway card shares the rating card's one-interruption-a-visit slot (lib/giveaway-prompt.ts). */}
                 <GiveawayPrompt />
                 {/* A fixed bottom tab bar USED TO BE here (<BottomTabBar />).

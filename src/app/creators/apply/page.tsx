@@ -84,7 +84,7 @@ export default function CreatorCodesPage() {
         <h2 className="text-base font-extrabold text-white">What your code is worth to your viewers</h2>
         <p className="mt-1 leading-relaxed">
           Premium is {premium} a month; with your code it is {discountedAmount(premium)}. They get every deal, price and stock alerts,
-          the store-by-store plan for their whole list, and no ads. See{" "}
+          the store-by-store plan for their whole list. See{" "}
           <Link href="/premium" className="text-gold hover:underline">
             what Premium includes
           </Link>

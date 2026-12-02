@@ -20,13 +20,13 @@ import { getSetRevealCount } from "@/lib/set-reveal-count";
 import { preordersHrefForSet, releaseDateLabel as calendarDateLabel } from "@/lib/release-calendar";
 import { RadianceHub } from "@/components/sets/RadianceHub";
 import { LegacyHub } from "@/components/sets/LegacyHub";
-import { LEGACY_FAQ } from "@/lib/sets/legacy";
+import { LEGACY_FAQ, LEGACY_TOTAL_CARDS } from "@/lib/sets/legacy";
 import { ReckoningHub } from "@/components/sets/ReckoningHub";
 import { RECKONING_FAQ } from "@/lib/sets/reckoning";
 import { ReleaseAlertSignup } from "@/components/ReleaseAlertSignup";
 import { RadiancePreorderCta } from "@/components/RadiancePreorderCta";
-import { RadianceReveals } from "@/components/sets/RadianceReveals";
-import { getRadianceReveals } from "@/lib/radiance-reveals";
+import { RadianceReveals, SetRevealsStrip } from "@/components/sets/RadianceReveals";
+import { getLegacyReveals, getRadianceReveals } from "@/lib/radiance-reveals";
 import { RADIANCE_FAQ, isBeforeRadianceRelease } from "@/lib/sets/radiance";
 import { faqPage } from "@/lib/jsonld";
 import { RelatedGuides } from "@/components/RelatedGuides";
@@ -89,6 +89,9 @@ const PRE_RELEASE_LINKS: Record<string, { href: string; label: string }[]> = {
 import { SITE_URL } from "@/lib/site";
 import { pageAlternates, pageOpenGraph } from "@/lib/seo";
 import { FamilyDeals } from "@/components/FamilyDeals";
+import { SetUsBuyersRead } from "@/components/sets/SetUsBuyersRead";
+import { buildUsSetRead } from "@/lib/set-us-read";
+import { getSealedGroups } from "@/lib/sealed-import";
 
 // searchParams-driven (filters/pagination), so the route stays dynamic — same
 // tradeoff as /browse.
@@ -224,11 +227,20 @@ export async function generateMetadata({
         // the page keeps the query it will own once cards import.
         [`Riftbound ${set.name}: Legends, Products & Card List`, `Riftbound ${set.name}: Legends & Products`]
       : [
-        // 2026-10-23 CTR pass (owner-approved): brand-free, the count and the
-        // "cheapest first" hook up front. The "+ Prices" rung stays next.
-        ...(cardCount > 0 ? [`${set.name} Card List: All ${cardCount} Cards, Cheapest First`] : []),
-        ...(cardCount > 0 ? [`Riftbound ${set.name} Card List: All ${cardCount} Cards + Prices`] : []),
+        // 2026-11-27 (Search Console, 28 days to 23 Nov): the price-guide rung
+        // leads again. The 2026-10-23 "<Set> Card List: All N Cards, Cheapest
+        // First" lead dropped both "Riftbound" and the word "price", and
+        // /sets/radiance (3,583 impressions, 1.2% CTR, position 8.1) is found
+        // almost only by price searches: "riftbound radiance card list price"
+        // 393 (10 clicks), "riftbound radiance price guide" 274 at 5.9 and
+        // "radiance price guide" 143 at 6.9 (0 clicks between them), "price
+        // list" 259, "card prices" 245, "card price" 153. "Card List" still
+        // leads the words (list intent first, tests/seo-landing-pages.test.ts);
+        // the count stays. Longer set names fall to the "+ Prices" rung, then
+        // to the old brand-free rung, which is kept as a fallback.
         ...(cardCount > 0 ? [`Riftbound ${set.name} Card List & Price Guide (All ${cardCount} Cards)`] : []),
+        ...(cardCount > 0 ? [`Riftbound ${set.name} Card List: All ${cardCount} Cards + Prices`] : []),
+        ...(cardCount > 0 ? [`${set.name} Card List: All ${cardCount} Cards, Cheapest First`] : []),
         `Riftbound ${set.name} Card List & Price Guide`,
         ...titleCandidates.map((t) => `${t} | RiftCompare`),
       ];
@@ -382,6 +394,7 @@ export default async function SetPage({
   const { totalInSet, page, totalPages } = view;
 
   const radianceReveals = set.slug === "radiance" ? await getRadianceReveals(country) : null;
+  const legacyReveals = set.slug === "legacy" ? await getLegacyReveals(country) : null;
 
   const otherSets = SETS.filter((s) => s.slug !== set.slug && !s.comingSoon);
   // A comingSoon set (singles not on sale yet) can still be FULLY revealed —
@@ -408,6 +421,9 @@ export default async function SetPage({
   // singlesLive). Everything on this page about card PRICES reads this, not
   // set.comingSoon; sealed pre-order copy still reads comingSoon.
   const live = singlesLive(set);
+  // The US buyer's read (lib/set-us-read.ts): a released set, on the US view of the page (the baseline), from the
+  // self-caching US sealed groups and this view's own price guide. No new query.
+  const usRead = live && country === "US" ? buildUsSetRead(set.code, set.name, await getSealedGroups("US").catch(() => []), view.priceGuide) : null;
   // Pre-order comparison page for THIS set, while it is still upcoming. Read from
   // the release calendar rather than hardcoded, so this template never names a
   // set and the link retires itself on release day (see preordersHrefForSet).
@@ -588,6 +604,17 @@ export default async function SetPage({
           within one screen. */}
       {set.slug === "radiance" && isBeforeRadianceRelease() && <RadiancePreorderCta placement="section" />}
       {set.slug === "radiance" && <RadianceHub country={country} />}
+      {/* Legacy preview season (2026-11-27): the reveal counter and newest imported cards above the hub. */}
+      {set.slug === "legacy" && (
+        <SetRevealsStrip
+          data={legacyReveals}
+          setName="Legacy"
+          total={LEGACY_TOTAL_CARDS}
+          logHref="/blog/riftbound-legacy-spoilers-set-6"
+          logLabel="Every Legacy spoiler, with what each one means →"
+          emptyNote="No Legacy card has been revealed yet. Previews start at Convergence Fest on 13 December 2026; each card gets its page here the day Riot shows it."
+        />
+      )}
       {/* Legacy's hub (2026-11-01), the same role RadianceHub played before
           Radiance's cards imported: it is what earns LGC's hubReady. */}
       {set.slug === "legacy" && <LegacyHub country={country} />}
@@ -670,6 +697,8 @@ export default async function SetPage({
           block (2026-09-26, "Blog and tools, joined up"): our own writing
           leads the commercial one. Released sets only: a set still in preview
           has its reading list in PRE_RELEASE_LINKS above. */}
+      {usRead && <SetUsBuyersRead setName={set.name} read={usRead} />}
+
       {live && <RelatedGuides guides={guidesForSet(set.code)} className="card-surface p-5" />}
 
 

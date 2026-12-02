@@ -1,6 +1,6 @@
 {
- "at": "2026-11-23T15:20:48.209Z",
- "checked": 2528,
+ "at": "2026-11-30T16:09:51.005Z",
+ "checked": 2552,
  "stores": [
   {
    "host": "primepulltcg.com",
@@ -8,18 +8,17 @@
     "dexcompare",
     "tcgprices"
    ],
-   "score": 63,
+   "score": 66,
    "verdict": "watch",
    "signals": [
-    "domain 47 days old",
-    "contact only via WhatsApp or Telegram",
-    "AI read: medium (50/100)"
+    "domain 54 days old",
+    "AI read: high (68/100)"
    ],
    "ai": [
-    "No legal business name, registered address, or company registration details appear in the page text; the footer shows only a copyright line and the domain name.",
-    "Review evidence is empty, so no independent customer experience can be checked.",
-    "Payment methods are not listed; the page says they 'will be displayed at checkout', so the accepted payment options cannot be verified from this text.",
-    "Shipping destinations, costs, and delivery times are not stated; the page defers to a shipping policy that is not included in the text."
+    "No review evidence was provided (the review field is empty), so there is no independent customer feedback to check the shop's claims against.",
+    "No legal business name, registered address, phone number, or direct email appears in the page text. Contact is only through a 'Contact Us' page, so the operator's identity cannot be verified from this text.",
+    "The page claims every product is '100% authentic, officially licensed' and 'sourced from trusted distributors', but it names no distributor or authorization. These claims cannot be verified from the text.",
+    "Payment methods are not stated: 'Available payment methods will be displayed at checkout.' Shipping destinations, methods, costs, and delivery times are also deferred to later display, so the text does not show how or whether orders ship."
    ]
   },
   {
@@ -27,36 +26,36 @@
    "sites": [
     "compareempire"
    ],
-   "score": 52,
+   "score": 63,
    "verdict": "watch",
    "signals": [
-    "domain 63 days old",
-    "AI read: medium (45/100)"
+    "domain 70 days old",
+    "AI read: medium (64/100)"
    ],
    "ai": [
-    "The shop sells kitchen appliances and utensils rather than trading cards or collectibles, so the assessment is based on general online-shop risk signals.",
-    "No legal business name, registered address, company number or VAT number appears in the page text, so the seller's identity cannot be verified from this text.",
-    "Review evidence is empty, and the on-page ratings (mostly 1 to 7 reviews, all 5 stars) cannot be checked against any independent source.",
-    "Shipping terms conflict: the header says 'Free shipping over £99' while another section says 'Free shipping From all orders over $100', using a different currency."
+    "The page shows no legal business name, registered company number, VAT number, or physical address, so the operator's identity cannot be verified from the text.",
+    "Contact is only a generic 'Contact' link and a 'Client Support' label, with no email address, phone number, or postal details visible.",
+    "The stated free-shipping threshold is inconsistent: the banner says 'over £99' while another line says 'over $100', and the prices are in pounds, so the shop's currency and terms are unclear.",
+    "Policy pages (Shipping, Refunds, Terms, Delivery Methods, Protection Policy) are listed as links, but none of their content appears in the text, so the claimed 30-day returns and secure shopping cannot be checked."
    ]
   },
   {
-   "host": "madridnortetcg.com",
+   "host": "doubleboxgames.com",
    "sites": [
     "tcgprices"
    ],
    "score": 51,
    "verdict": "watch",
    "signals": [
-    "domain 322 days old",
+    "domain 116 days old",
     "contact only via WhatsApp or Telegram",
     "AI read: medium (55/100)"
    ],
    "ai": [
-    "No legal company name, registration number, tax ID (CIF/NIF/VAT), or physical postal address appears in the page text, so the seller's identity cannot be verified from this text.",
-    "Contact details are limited to an email address, a WhatsApp number, and a phone number, with no named contact person or business hours.",
-    "No review evidence was provided (the evidence field is empty), so customer experience cannot be verified.",
-    "The page text contains no visible return policy, refund terms, shipping-cost terms, or complaint procedure."
+    "No legal business name, registered address, or phone number appears in the page text; the footer offers only generic links (Contact, Privacy Policy, Customer Service) and a '© 2026 DBG' notice.",
+    "The shop name ('Double Box Games') and the copyright holder ('DBG') are not linked to any stated legal entity, so the operator's identity cannot be verified from the text.",
+    "No review evidence was provided, so there is no independent record of delivered orders.",
+    "Most listings are preorders with 'Reserve' buttons and no confirmed ship or release date in the listings. Prepaying for unreleased sealed product is a common pattern in non-delivery scams."
    ]
   },
   {
@@ -73,15 +72,18 @@
     "AI read: medium (45/100)"
    ],
    "ai": [
-    "No public review evidence was supplied, so the shop's reputation cannot be verified from the available data.",
-    "The page names no legal entity, company registration number, tax ID (NIF/CIF), or physical business address. It only links to 'Condiciones legales', which cannot be read here.",
-    "The only contact details are a Spanish mobile phone number and a free webmail address (Gmail). Neither is tied to a verifiable business identity.",
-    "The page claims 'Pago seguro' (secure payment) but lists no payment methods, payment processor, or checkout details in the text."
+    "No public review evidence was provided, so there is no independent check on the shop's delivery or payment history.",
+    "No legal company name, registered address, or tax ID appears in the page text. The 'Condiciones legales' link is present, but its content is not shown.",
+    "The only contact details are a Spanish phone number and a generic free webmail address (gmail.com). These cannot be verified from the text.",
+    "The page lists 'Pago seguro' and return and privacy policies, but the text shows no payment methods, shipping terms, delivery times, or return conditions."
    ]
   },
   {
    "host": "pokechest.at",
    "sites": [
+    "dexcompare",
+    "ygocompare",
+    "bandaicompare",
     "tcgprices"
    ],
    "score": 50,
@@ -92,10 +94,56 @@
     "AI read: medium (45/100)"
    ],
    "ai": [
-    "No public reviews were provided, so there is no independent evidence of customer experience with shipping or payment.",
-    "The page text shows no legal entity name, company registration, or postal address. The Impressum (legal notice) is linked, but its content is not included, so the operator's identity cannot be verified from this text.",
-    "Crypto payment is promoted ('Jetzt neu: Zahlung mit Crypto!'), a payment method that is harder to reverse or trace than card or bank payments.",
-    "Pre-orders are a prominent category ('Vorbestellungen'), and the text contains no delivery dates, shipping timelines, or order-status information."
+    "No customer reviews are provided (review evidence is empty), so there is no independent check of whether orders are shipped or paid for.",
+    "The page text contains no product listings or prices, so fake pricing cannot be assessed from it.",
+    "A banner announces 'Zahlung mit Crypto!' (payment with crypto). Cryptocurrency payment is a common feature of scam shops, but it is also used by legitimate sellers, so this is a warning sign rather than proof.",
+    "The page links to an Impressum (legal notice), Terms, Shipping and Return policies, and a Privacy statement, but their contents are not in the text, so the legal name, address and policy details cannot be verified."
+   ]
+  },
+  {
+   "host": "cherrycollectables.com.au",
+   "sites": [
+    "riftcompare",
+    "opcompare",
+    "mtgcompare",
+    "dexcompare",
+    "gundamcompare",
+    "lorcanacompare",
+    "ygocompare",
+    "bandaicompare",
+    "tcgprices",
+    "waxcompare"
+   ],
+   "score": 48,
+   "verdict": "watch",
+   "signals": [
+    "asks for crypto, Zelle, gift-card or bank-transfer payment",
+    "AI read: medium (55/100)"
+   ],
+   "ai": [
+    "No customer reviews were provided, so there is no independent evidence of past orders being delivered.",
+    "The home page text is mostly unrelated JavaScript and tracking code, with no product listings, prices, shipping terms, returns policy, or payment methods visible.",
+    "The only location reference is 'Melb CBD', which is a general area rather than a street address.",
+    "No company name, ABN, registered business details, or contact information is visible in the supplied text, so the seller's identity cannot be verified from this evidence."
+   ]
+  },
+  {
+   "host": "grandlinecards.shop",
+   "sites": [
+    "opcompare",
+    "tcgprices"
+   ],
+   "score": 48,
+   "verdict": "watch",
+   "signals": [
+    "asks for crypto, Zelle, gift-card or bank-transfer payment",
+    "AI read: medium (55/100)"
+   ],
+   "ai": [
+    "No legal entity name, registered business address, VAT or company registration number appears in the page text, so the seller's identity cannot be verified from this content alone.",
+    "The 'Contatti', 'Chi Siamo', 'Spedizioni & Resi' and 'Termini & Condizioni' pages are listed as links but their contents are not included, so shipping, return and contact terms cannot be checked.",
+    "The review evidence field is empty, and the on-page testimonials use only first names and initials with no links, order references or platform source, so the 'Recensioni verificate' label cannot be verified.",
+    "Prominent pre-order promotion ('Preordini Aperti', 'Garanzia di prezzo e disponibilità') is present, and pre-orders are a common vector for payment without delivery; the page gives no delivery timeline or refund conditions."
    ]
   },
   {
@@ -110,113 +158,16 @@
     "AI read: medium (55/100)"
    ],
    "ai": [
-    "No review evidence was provided, so the claimed 4.9★ rating from 1,000+ reviews and the '10,000 customers across NZ' figure cannot be verified from the text.",
-    "The page shows no legal business name, company registration number, physical street address, phone number, or email. The only location given is 'Ships from Auckland', which is a city, not a verifiable address.",
-    "Authenticity claims ('100% authentic, every item checked', 'Every item inspected and tagged') are repeated but no authentication process, certifier, or verification method is described.",
-    "Sourcing claims for high-value resale goods ('sourced through our global network of trusted distributors') name no distributors or suppliers, so they cannot be checked."
+    "No public review evidence was provided, so the claimed 4.9★ rating from 1,000+ reviews and the 10,000-customer figure cannot be verified from the material available.",
+    "The page text contains no legal business name, registered company number, street address, phone number, or contact email, so the seller's identity cannot be confirmed from the page.",
+    "Authenticity is asserted repeatedly ('100% authentic, every item checked') but no authentication process, third-party verifier, or grading method is described.",
+    "Supreme products are said to be 'sourced through our global network of trusted distributors' without naming any distributor, which makes the supply chain unverifiable."
    ]
   },
   {
-   "host": "pokaratcg.co.uk",
+   "host": "goldcoasthifi.com.au",
    "sites": [
-    "tcgprices"
-   ],
-   "score": 48,
-   "verdict": "watch",
-   "signals": [
-    "domain 85 days old",
-    "AI read: medium (38/100)"
-   ],
-   "ai": [
-    "No legal business name, registered company number, or postal address appears in the page text, so the seller's identity cannot be verified from this page alone.",
-    "No contact details (email, phone, or contact form) are visible in the text; only social media links (Facebook, Instagram, TikTok) are listed.",
-    "No returns, refund, or shipping policy text is visible; the only shipping reference is 'shipping calculated at checkout', so delivery terms cannot be checked.",
-    "No product prices appear in the text, so whether prices are realistic for the listed goods cannot be assessed."
-   ]
-  },
-  {
-   "host": "cardhaven-games.com",
-   "sites": [
-    "opcompare",
-    "mtgcompare",
-    "tcgprices"
-   ],
-   "score": 45,
-   "verdict": "watch",
-   "signals": [
-    "domain 276 days old",
-    "AI read: medium (58/100)"
-   ],
-   "ai": [
-    "The page names a city (Bellingham, WA) but gives no street address, legal business name, phone number, or email, so the operator's identity cannot be verified from this text.",
-    "No shipping policy, return policy, or payment methods are shown; shipping is only described as 'calculated at checkout.'",
-    "Product images use generic placeholder file names (e.g., 'pkm_placeholder'), which does not match listings for specific cards.",
-    "Several listings show low prices for high-rarity cards (e.g., an Ultra Rare at $2.99 and two Double Rares at $1.00), which is unusual but not conclusive on its own."
-   ]
-  },
-  {
-   "host": "doubleboxgames.com",
-   "sites": [
-    "tcgprices"
-   ],
-   "score": 45,
-   "verdict": "watch",
-   "signals": [
-    "domain 109 days old",
-    "contact only via WhatsApp or Telegram",
-    "AI read: medium (45/100)"
-   ],
-   "ai": [
-    "No legal business name, registration number, or physical address appears in the page text; the only identifiers are the brand names 'Double Box Games' and 'DBG'.",
-    "The review evidence field is empty, so no independent customer feedback can be checked.",
-    "The page has a Contact link, a Customer Service link, and a Privacy Policy link, but their contents are not in the text, so they cannot be verified here.",
-    "No shipping, return, refund, or payment-security policy text is visible, so the stated shipping and returns terms cannot be checked."
-   ]
-  },
-  {
-   "host": "laboutiquedelsobre.com",
-   "sites": [
-    "tcgprices"
-   ],
-   "score": 45,
-   "verdict": "watch",
-   "signals": [
-    "domain 117 days old",
-    "AI read: medium (58/100)"
-   ],
-   "ai": [
-    "No review evidence was provided (the review field is empty), so customer experience cannot be checked from the supplied data.",
-    "The home page mentions Trustpilot and customer opinions but includes no ratings, review text, or verifiable links to a review profile.",
-    "No legal company name, registration number, postal address, or tax ID appears in the text; only a generic 'Contacto' link is shown, so the seller's identity cannot be verified from the page.",
-    "No payment methods, shipping times, return or refund policy, or terms of sale are described in the text, so buyer protections cannot be assessed."
-   ]
-  },
-  {
-   "host": "onitcgcard.com",
-   "sites": [
-    "tcgprices"
-   ],
-   "score": 45,
-   "verdict": "watch",
-   "signals": [
-    "domain 105 days old",
-    "AI read: medium (58/100)"
-   ],
-   "ai": [
-    "No public review evidence was provided, so there is no independent check of the shop's delivery or payment history.",
-    "The page shows no legal company name, registered business address, tax or registration number, or physical location. The only identity markers are a support email, business hours, and a copyright line.",
-    "Contact details are limited to one email address and stated response times. No phone number, postal address, or live chat is listed.",
-    "Shipping claims ('envío rápido y seguro a clientes en todo el mundo', 5-7 días hábiles) are generic. The text gives no carrier, tracking process, or dispatch location."
-   ]
-  },
-  {
-   "host": "tradingcardworld.store",
-   "sites": [
-    "opcompare",
-    "dexcompare",
-    "gundamcompare",
-    "tcgprices",
-    "waxcompare"
+    "compareempire"
    ],
    "score": 45,
    "verdict": "watch",
@@ -225,10 +176,35 @@
     "AI read: medium (50/100)"
    ],
    "ai": [
-    "No legal business name, registered address, or direct contact details appear in the page text, so the seller's identity cannot be verified from this text.",
-    "No public review evidence was provided (the field is empty), so there is no independent record of whether orders are delivered.",
-    "The page text contains no shipping, delivery, returns, or refund policy, so shipping practices cannot be verified.",
-    "Crypto payment is prominently promoted with a store-credit incentive; this text does not show buyer protections for that payment method."
+    "No registered legal business name, ABN/ACN, or physical street address appears in the page text; only trading-style names and a copyright line are shown, so the operator cannot be verified from this text.",
+    "Three different contact email domains are listed (gchifi.com.au, gchifi.com, goldcoasthifi.com.au), and no phone number is given.",
+    "Multiple storefront names appear (GC HiFi, Gold Coast HiFi, Southport HiFi, Cairns HiFi, Townsville HiFi, NQ HiFi, Stereo World, Mackay Hifi), and the page does not explain how these entities relate to one another.",
+    "Many products display 'Login to see prices', so prices cannot be checked from the public page and the text provides no price comparison basis."
+   ]
+  },
+  {
+   "host": "madridnortetcg.com",
+   "sites": [
+    "opcompare",
+    "dexcompare",
+    "gundamcompare",
+    "lorcanacompare",
+    "ygocompare",
+    "bandaicompare",
+    "tcgprices"
+   ],
+   "score": 45,
+   "verdict": "watch",
+   "signals": [
+    "domain 329 days old",
+    "contact only via WhatsApp or Telegram",
+    "AI read: medium (45/100)"
+   ],
+   "ai": [
+    "No public review evidence was provided, so there is no independent check of whether customers received orders.",
+    "The page shows no legal company name, registered address, VAT or company registration number, or legal notice. The only copyright line is '© 2026' with no owner named.",
+    "The only contact details are an email address, a WhatsApp number and a phone number, all the same mobile line. No postal address or business hours are shown.",
+    "The page makes unverified claims: 'Productos originales y sellados' (original sealed products), '24/72h laborables' shipping and 'Pago seguro'. Nothing in the text confirms these."
    ]
   },
   {
@@ -244,42 +220,56 @@
     "AI read: medium (35/100)"
    ],
    "ai": [
-    "The provided page text is almost entirely compiled CSS font declarations; the visible content is only a title and tagline ('Peter Rogers Photo', 'Stafford's photographic retailer').",
-    "No product listings, prices, or trading card or collectible goods are visible, so the claimed product range cannot be checked against the text.",
-    "No payment methods, checkout process, shipping or returns policy, or delivery terms are visible, so these cannot be verified.",
-    "No contact details, company registration, VAT number, or full postal address are visible; only a town name (Stafford) appears."
+    "The visible page text is only a title and a one-line description ('Stafford's photographic retailer') followed by CSS font declarations, so the shop's product range, prices, and payment and shipping terms cannot be verified.",
+    "The page text does not mention trading cards or collectibles, so it cannot be confirmed that the shop sells the goods in question.",
+    "No legal name, company registration number, postal address, contact details, or returns policy appears in the provided text, so the seller's identity cannot be verified from this text.",
+    "The public review evidence field is empty, so there is no independent record of customers receiving goods or of the shop's reputation."
    ]
   },
   {
-   "host": "goldcoasthifi.com.au",
+   "host": "lemantcg.fr",
    "sites": [
-    "compareempire"
-   ],
-   "score": 42,
-   "verdict": "watch",
-   "signals": [
-    "asks for crypto, Zelle, gift-card or bank-transfer payment",
-    "AI read: medium (45/100)"
-   ],
-   "ai": [
-    "No legal entity name, ABN/ACN, or street address appears in the text. The site shows only trading names (GC HiFi, Gold Coast HiFi, Southport HiFi) and a claimed Gold Coast base, so the business's identity cannot be verified from this page.",
-    "Three different contact email domains are listed (gchifi.com.au, gchifi.com, goldcoasthifi.com.au) and no phone number appears. Opening hours are given only as 'Online Shop 24/7'.",
-    "Prices are hidden behind 'Login to see prices' on the featured, new and sale products, so the listed prices cannot be checked from the page.",
-    "The page offers payment by Visa, Mastercard, Amex, PayPal and crypto, and claims '100% Secure payments'. The text does not say how payment security is provided or which entity receives payments. Crypto acceptance is a notable point to verify."
-   ]
-  },
-  {
-   "host": "papajoeys.com",
-   "sites": [
-    "opcompare",
     "mtgcompare",
-    "dexcompare",
-    "gundamcompare",
     "lorcanacompare",
     "ygocompare",
-    "bandaicompare",
-    "tcgprices",
-    "waxcompare"
+    "tcgprices"
+   ],
+   "score": 43,
+   "verdict": "watch",
+   "signals": [
+    "domain 343 days old",
+    "AI read: medium (55/100)"
+   ],
+   "ai": [
+    "The page text shows no legal company name, registered address, SIRET or VAT number, so the seller's identity cannot be verified from this text.",
+    "No customer service contact (email, phone or address) appears in the page text, which limits the ability to check who operates the shop.",
+    "The review evidence is empty, so no independent customer feedback is available to confirm that orders are delivered.",
+    "The FAQ answer about what happens after an order is cut off at 'Après paiement,', so the page does not state the delivery, payment or refund process."
+   ]
+  },
+  {
+   "host": "treasurevaultau.com",
+   "sites": [
+    "dexcompare",
+    "tcgprices"
+   ],
+   "score": 43,
+   "verdict": "watch",
+   "signals": [
+    "domain 308 days old",
+    "AI read: medium (55/100)"
+   ],
+   "ai": [
+    "No legal business name, ABN, street address, phone number, or email appears in the page text, so the seller's identity cannot be verified from this text.",
+    "The review evidence field is empty. The '4.8 out of 5 · 93 reviews' rating and '1,300+ orders shipped' figure cannot be checked against any independent source.",
+    "The 'Authenticity guaranteed' and 'genuine, factory sealed' claims are stated but not backed by any visible supplier, distributor, or certificate information.",
+    "The delivery guarantee ('in-stock orders before Christmas or your money back') links to 'guarantee terms' that are not included in the text, so the refund conditions cannot be verified."
+   ]
+  },
+  {
+   "host": "k-beauty4you.de",
+   "sites": [
+    "kaeyoung"
    ],
    "score": 42,
    "verdict": "watch",
@@ -288,10 +278,10 @@
     "AI read: medium (45/100)"
    ],
    "ai": [
-    "The provided page text is almost entirely embedded site-analytics script. It contains no product listings, prices, shipping terms, return policy, or payment details, so none of these can be checked.",
-    "The only visible identifier is the store title \"Papa Joey's Collectibles!\". No legal business name, registration number, physical address, or contact details appear in the text.",
-    "No public review evidence was provided (empty), so there is no independent record of whether orders are shipped or paid for.",
-    "The script references a common e-commerce platform's analytics framework. This shows only that the site uses standard tooling and says nothing about whether the shop is legitimate or fraudulent."
+    "No review evidence was provided (the field is empty), so customer experience with delivery and payment cannot be checked.",
+    "The visible page text contains no legal name, company registration, VAT ID, postal address, or Impressum, so the operator's identity cannot be verified from the text.",
+    "The page text is cut off mid-sentence, so footer content such as contact details, return policy, and payment methods may exist but cannot be assessed.",
+    "Shipping claims ('Schneller Versand aus DE', free shipping in DE from 39 Euro) are stated but not backed by any verifiable shipping terms, carrier, or dispatch details."
    ]
   },
   {
@@ -306,48 +296,53 @@
     "AI read: medium (45/100)"
    ],
    "ai": [
-    "The supplied text contains no product listings, prices, shipping terms, returns policy, or payment methods, so pricing and fulfilment claims cannot be checked.",
-    "No legal business name, registered address, company number, or VAT number appears in the text, so the trader's identity cannot be verified from it.",
-    "The only visible contact route is a support form. It has no direct email address, phone number, or postal address that could be checked.",
-    "The store backend identifier ('start-new-fitness.myshopify.com') differs from the displayed brand name ('Start Fitness'). This is a discrepancy to clarify, not proof of wrongdoing."
+    "The page text contains no product listings, prices, payment methods, shipping terms, or returns policy, so none of these can be checked from it.",
+    "No legal business name, registered address, company number, or VAT number appears in the text, so the seller's identity cannot be verified.",
+    "The page title says 'Start Fitness' while the embedded shop URL is 'start-new-fitness.myshopify.com'. The two names differ, which is a point to verify, though it does not by itself prove anything.",
+    "The review evidence field is empty, so there is no public third-party feedback to corroborate or contradict the shop."
    ]
   },
   {
-   "host": "qollectorau.com",
+   "host": "tradingcardworld.store",
    "sites": [
-    "tcgprices"
+    "riftcompare",
+    "opcompare",
+    "dexcompare",
+    "gundamcompare",
+    "tcgprices",
+    "waxcompare"
    ],
-   "score": 40,
+   "score": 42,
    "verdict": "watch",
    "signals": [
-    "domain 256 days old",
-    "AI read: medium (50/100)"
+    "asks for crypto, Zelle, gift-card or bank-transfer payment",
+    "AI read: medium (45/100)"
    ],
    "ai": [
-    "No reviews were provided (empty review evidence), so there is no independent check on whether orders are shipped or paid for.",
-    "The page text shows no legal business name, ABN, registered address, phone number, or other verifiable contact details, so the seller's identity cannot be confirmed from the text.",
-    "Shipping and authenticity claims ('100% Sealed & Authentic', 'Fast Shipping', 'Free Shipping on orders over $200') are unsubstantiated in the text, with no returns, refund, or authenticity-verification policy shown.",
-    "The claim 'Australia's #1 TCG Store' is a superlative that cannot be verified from the text."
+    "No public review evidence was provided, so there is no independent check of whether customers received orders.",
+    "The page text shows no legal business name, registered address, company registration, or contact details, so the seller's identity cannot be verified from the text.",
+    "No shipping, delivery timeframe, returns, or refund policy appears in the visible text, so buyer protections cannot be verified.",
+    "Payment is promoted as 'PAY WITH CRYPTO' with a store-credit incentive. Crypto payments are generally harder to reverse, which raises risk if the seller is not legitimate."
    ]
   },
   {
-   "host": "wyattswarehouse.com",
+   "host": "kaizencards.de",
    "sites": [
-    "mtgcompare",
     "dexcompare",
     "tcgprices"
    ],
-   "score": 40,
+   "score": 41,
    "verdict": "watch",
    "signals": [
-    "domain 334 days old",
-    "AI read: medium (50/100)"
+    "no contact or policy links",
+    "contact only via WhatsApp or Telegram",
+    "AI read: low (30/100)"
    ],
    "ai": [
-    "No public review evidence was provided (the review field is empty), so customer experience cannot be verified.",
-    "The page text contains no legal business name, registered company details, physical address, or contact details beyond a generic 'Get in Touch!' link, so the operator's identity cannot be verified.",
-    "No product prices, stock levels, or product listings appear in the text, so the pricing cannot be checked against market value.",
-    "No shipping policy, delivery times, return or refund policy, or terms of service appear, so the fulfilment and buyer-protection terms cannot be verified."
+    "The page states a company name (Kaizen Cards GmbH), a street address in Hannover, opening hours, an email address and links to Impressum, AGBs, Datenschutzerklärung and Widerrufsrecht. These are checkable legal-identity markers, though the text alone cannot confirm they are genuine.",
+    "The text does not include a commercial register number, managing director name, VAT ID or phone number, so the company's registration and identity cannot be verified from this page alone.",
+    "No review evidence was provided (the review field is empty), so there is no independent customer feedback to confirm that orders are shipped and paid as described.",
+    "No product prices appear in the page text, so fake-pricing cannot be assessed from it."
    ]
   },
   {
@@ -362,165 +357,99 @@
     "AI read: medium (40/100)"
    ],
    "ai": [
-    "No public review evidence was provided, so there is no independent check of customer experiences with payment, delivery or refunds.",
-    "The page text gives no legal company name, business ID, postal address or contact details. The name 'Finanime' appears only as a brand.",
-    "No product prices are visible in the text, so price plausibility cannot be assessed. The cart shows only '0,00 €'.",
-    "Payment methods and shipping terms are not shown, only link labels such as 'Toimitusehdot' (terms of delivery) and 'Usein kysyttyä' (FAQ). Their contents cannot be verified from this text."
+    "No legal entity name, business ID, postal address, or contact details (phone, email) appear in the page text, so the seller's identity cannot be verified from this text alone.",
+    "The page text shows no payment methods, shipping terms, return policy, or delivery times, so it cannot be verified whether the shop takes payment and ships goods.",
+    "No product prices appear in the text (only a cart showing 0,00 €), so the claim of fair or fake prices cannot be assessed.",
+    "The text lists trading-card categories (TCG, card boxes, card sleeves, playmats), but no card listings, stock levels, or card-specific details are visible to check against."
    ]
   },
   {
-   "host": "lowes.com",
-   "sites": [
-    "compareempire"
-   ],
-   "score": 39,
-   "verdict": "ok",
-   "signals": [
-    "no contact or policy links",
-    "AI read: medium (40/100)"
-   ],
-   "ai": [
-    "The page text is only an 'Access Denied' error from an edge server, not a storefront, so no products, prices, or sales terms can be assessed.",
-    "No payment methods, checkout flow, or shipping and return policies are visible in the provided text.",
-    "No legal entity name, registered business address, or contact details appear in the provided text.",
-    "Review evidence is empty, so there is no independent customer feedback to check for non-delivery, fake pricing, or identity complaints."
-   ]
-  },
-  {
-   "host": "orbitopia-figures.com",
-   "sites": [
-    "figurecompare"
-   ],
-   "score": 39,
-   "verdict": "ok",
-   "signals": [
-    "domain 264 days old",
-    "AI read: medium (48/100)"
-   ],
-   "ai": [
-    "The page text shows no legal business name, registered company details, or physical address, so the operator's identity cannot be verified from this text.",
-    "No contact details such as a phone number, email address, or support form appear in the provided text.",
-    "No shipping, returns, or refund policy is visible, so delivery and refund terms cannot be checked.",
-    "No product prices appear in the text, so whether prices are fake or unusually low cannot be assessed."
-   ]
-  },
-  {
-   "host": "stonebrookcollectibles.com",
-   "sites": [
-    "dexcompare",
-    "tcgprices"
-   ],
-   "score": 39,
-   "verdict": "ok",
-   "signals": [
-    "domain 339 days old",
-    "AI read: medium (48/100)"
-   ],
-   "ai": [
-    "The review evidence field is empty, so the claimed 223 reviews, 4.94 rating, and 500+ orders cannot be verified from the provided material.",
-    "The page links to a TCGplayer profile and displays a 'Verified' badge, but the text does not show what the verification consists of or allow the profile to be checked.",
-    "No legal business name, registered company, or full street address appears in the page text. Only 'Maryland' is given as the shipping origin.",
-    "The page provides a 'Contact us' link but no phone number, email address, or other direct contact details."
-   ]
-  },
-  {
-   "host": "bandegames.com",
-   "sites": [
-    "mtgcompare",
-    "tcgprices"
-   ],
-   "score": 38,
-   "verdict": "ok",
-   "signals": [
-    "asks for crypto, Zelle, gift-card or bank-transfer payment",
-    "AI read: medium (38/100)"
-   ],
-   "ai": [
-    "No legal business name, registered address, or phone number appears in the page text; only a trade name is shown, and the 'Contact information' link's contents are not included, so the operator's identity cannot be verified from this text.",
-    "The 'In-store' and 'Events' navigation items suggest a physical presence, but no store location or hours are given, so that claim cannot be checked here.",
-    "Payment methods are listed (including PayPal, Apple Pay, Shop Pay, and major cards), which is a common storefront pattern but does not by itself confirm the seller's legitimacy.",
-    "Refund, shipping, privacy, and terms policy links are present, but their content is not included, so their existence cannot be used to judge fairness or enforceability."
-   ]
-  },
-  {
-   "host": "kaizencards.de",
-   "sites": [
-    "dexcompare",
-    "tcgprices"
-   ],
-   "score": 38,
-   "verdict": "ok",
-   "signals": [
-    "no contact or policy links",
-    "contact only via WhatsApp or Telegram",
-    "AI read: low (25/100)"
-   ],
-   "ai": [
-    "The page names a legal entity (Kaizen Cards GmbH) and a street address in Hannover, which is a point in its favour, but the registration and the existence of the address cannot be verified from this text alone.",
-    "The text lists an email address, opening hours, and links to Impressum, AGB, Datenschutzerklärung and Widerrufsrecht, but the content of those pages is not included, so their completeness cannot be checked.",
-    "No review evidence was provided (empty), so there is no independent third-party information about delivery, payment or identity.",
-    "The page shows no product prices, payment methods, or shipping costs beyond a free-shipping threshold of 150 €, so price plausibility and payment safety cannot be assessed."
-   ]
-  },
-  {
-   "host": "mythic-hobbies.com",
+   "host": "gamesempire.com.au",
    "sites": [
     "mtgcompare",
     "dexcompare",
     "gundamcompare",
-    "ygocompare",
+    "lorcanacompare",
+    "bandaicompare",
+    "wargamecompare",
     "tcgprices"
    ],
-   "score": 37,
+   "score": 39,
    "verdict": "ok",
    "signals": [
-    "domain 360 days old",
-    "AI read: medium (45/100)"
+    "asks for crypto, Zelle, gift-card or bank-transfer payment",
+    "AI read: medium (40/100)"
    ],
    "ai": [
-    "No public review evidence was provided, so there is no independent check on whether orders are shipped or paid for.",
-    "No legal business name, street address, or registration details appear in the page text. 'Miami Card Shop' is a descriptor, not a verifiable legal identity.",
-    "Contact and About Us pages are linked, but their content is not included, so the shop's identity and location cannot be verified from this text.",
-    "Every listed product is marked 'Sold out', and the page leads with presale and preorder offers. Taking payment for items that are not in stock is a known pattern in scam shops, though it also occurs in legitimate ones."
+    "The page names a company, \"Games Empire Pty Limited\", but gives no street address, ABN, or registration number, so the entity cannot be checked from this text.",
+    "The only contact method shown is an email address (sales@gamesempire.com.au). No phone number, physical location, or contact form appears.",
+    "The page shows flat-fee shipping of $8.99 and prices in Australian dollars, but no product prices, payment methods, or checkout details appear, so pricing and payment cannot be assessed.",
+    "The page has a broad catalogue of recognised brands and product lines. This is consistent with a legitimate retailer, but the text does not confirm that any listed item is in stock or that the brands are authorised resellers."
    ]
   },
   {
-   "host": "pantheoncards.store",
+   "host": "westcoast-hobbies.com",
    "sites": [
+    "dexcompare",
+    "cyberpunkcompare",
     "tcgprices"
+   ],
+   "score": 39,
+   "verdict": "ok",
+   "signals": [
+    "domain 288 days old",
+    "AI read: medium (48/100)"
+   ],
+   "ai": [
+    "No customer reviews are provided, so there is no independent evidence of past orders being shipped or paid out.",
+    "The page shows no legal business name, registered address, or company registration details, so the operator's identity cannot be verified from the text.",
+    "The only visible contact method is an email address; the store phone number is listed as 'TBA', which suggests incomplete setup.",
+    "The page has no visible return, refund, shipping-policy, or payment-method information, so the terms of purchase cannot be verified."
+   ]
+  },
+  {
+   "host": "wilsontradingcardco.com",
+   "sites": [
+    "mtgcompare",
+    "dexcompare",
+    "gundamcompare",
+    "lorcanacompare",
+    "ygocompare",
+    "tcgprices",
+    "waxcompare"
    ],
    "score": 37,
    "verdict": "ok",
    "signals": [
-    "domain 147 days old",
+    "domain 214 days old",
     "AI read: medium (45/100)"
    ],
    "ai": [
-    "No legal business name, registered company number, or postal address appears in the visible page text, so the seller's identity cannot be verified from this text.",
-    "The page claims to ship from the UK and offers free shipping over £100, but shipping times, carriers, tracking, and delivery terms are not described.",
-    "The store lists prices in USD, while the banner references GBP and the currency selector covers many countries. The pricing basis and currency handling are unclear.",
-    "Several listings are marked 'Sold out' and there is urgency language ('Secure your order now before it's gone!'). Stock availability cannot be confirmed."
+    "The page shows no legal business name, registered entity, or physical address; the only name is the brand 'Wilson Trading Card Co.' in the header and copyright line, which cannot be verified from this text.",
+    "Contact details are not shown; there is only a 'Contact us' link, so the reachability of a real business cannot be confirmed from the page text.",
+    "The 'U.S. based retailer' and 'Next day shipping' claims are unsupported by any visible address, carrier, or shipping terms in the provided text. The shipping and refund policy pages are linked but their content is not included, so they cannot be assessed.",
+    "No public review evidence was provided (the review field is empty), so there is no independent track record to check against."
    ]
   },
   {
-   "host": "shopmysterytavern.co.uk",
+   "host": "zone151.ca",
    "sites": [
     "opcompare",
-    "mtgcompare",
-    "lorcanacompare",
+    "dexcompare",
+    "cyberpunkcompare",
     "tcgprices"
    ],
    "score": 37,
    "verdict": "ok",
    "signals": [
-    "domain 285 days old",
+    "domain 207 days old",
     "AI read: medium (45/100)"
    ],
    "ai": [
-    "No public review evidence was provided (empty), so the shop's reputation cannot be independently verified from the supplied material.",
-    "The on-page testimonials repeat the same entries several times and include unfilled placeholder text ('Author name'), so they cannot be treated as reliable evidence of genuine customers.",
-    "The shop's domain (shopmysterytavern.co.uk) differs from the contact email domain (mysterytavern.co.uk). The text does not explain this, and it is not possible to confirm from the page alone which domain is authoritative.",
-    "No legal business name, registered company number, or postal address appears in the supplied text. The contact details are an email address and a UK mobile-style phone number (07944 prefix), which cannot be verified from the text."
+    "No review evidence was provided, so the shop's reputation and delivery track record cannot be checked.",
+    "The page text shows no legal business name, registered address, company number, or phone number. The only trace of contact is a 'Contact' link, and its destination is not shown.",
+    "The page shows no return, refund, or warranty policy, and no accepted payment methods, so buyer protections cannot be assessed from the text.",
+    "Claims such as '2K+ Produits en inventaire', '100% Produits authentiques', and '48 heures Livraison rapide' are unsupported by any visible evidence, such as supplier information or shipping terms."
    ]
   },
   {
@@ -535,22 +464,43 @@
     "AI read: medium (35/100)"
    ],
    "ai": [
-    "The page sells small kitchen appliances, not trading cards or collectibles, so it falls outside the category this assessment was framed around. The assessment below is based only on the supplied text.",
-    "No review evidence was provided (the review field is empty), so customer experience and delivery history cannot be checked.",
-    "The excerpt contains no legal entity name, registered business address, company registration number, or contact details. Identity cannot be verified from the text.",
-    "Listed items show 'Sale price' and 'Regular price' labels, but the regular price values are blank in the text. Discount size (up to 40% off, 25% off $50+) cannot be checked against any reference price."
+    "The page text does not include a legal business name, registered address, or company registration details, so the seller's identity cannot be verified from the page.",
+    "No contact details (email, phone, or support address) appear in the extracted text, though a support link is listed in navigation.",
+    "No public review evidence was provided, so customer experiences with shipping, delivery, or refunds cannot be checked.",
+    "The store sells small kitchen appliances, not trading cards or collectibles, so the stated product category does not match the scope of the assessment."
    ]
   },
   {
-   "host": "gamesempire.com.au",
+   "host": "lowes.com",
    "sites": [
+    "compareempire"
+   ],
+   "score": 36,
+   "verdict": "ok",
+   "signals": [
+    "no contact or policy links",
+    "AI read: medium (35/100)"
+   ],
+   "ai": [
+    "The page text is an 'Access Denied' error with a server reference code, not a storefront, so it shows no product listings, prices, checkout, payment methods, or shipping terms.",
+    "The text does not show any trading cards, collectibles, or other goods, so the offering cannot be assessed.",
+    "No review evidence was provided (the field is empty), so there is no public feedback on whether orders are paid for and delivered.",
+    "The page contains no legal business name, registration details, contact information, or physical address, so the seller's identity cannot be verified from this text."
+   ]
+  },
+  {
+   "host": "papajoeys.com",
+   "sites": [
+    "riftcompare",
+    "opcompare",
     "mtgcompare",
     "dexcompare",
     "gundamcompare",
     "lorcanacompare",
+    "ygocompare",
     "bandaicompare",
-    "wargamecompare",
-    "tcgprices"
+    "tcgprices",
+    "waxcompare"
    ],
    "score": 36,
    "verdict": "ok",
@@ -559,16 +509,17 @@
     "AI read: medium (35/100)"
    ],
    "ai": [
-    "The page names a legal entity, 'Games Empire Pty Limited' (a registered-company form in Australia), but the text does not include an ABN or ACN that would let that name be checked against a public register.",
-    "No physical business address, phone number or postal details appear in the text. The only contact method shown is an email address, which cannot be verified from the page alone.",
-    "No customer reviews or review evidence were provided (the evidence field is empty), so there is no independent check on whether orders are delivered or payments are honoured.",
-    "The text shows a flat $8.99 shipping fee and Australian-dollar pricing, but no product prices, so fake or unusually low prices cannot be assessed from this text."
+    "The page text contains only a shop title and a block of script code; no product listings, prices, shipping terms, return policy, or payment methods are visible, so none of these can be checked.",
+    "No contact details, business registration, legal name, or physical address appear in the text, so the shop's identity cannot be verified from this evidence.",
+    "The review evidence is empty, so there is no independent customer feedback on whether orders are delivered or prices are genuine.",
+    "The script code points to a standard e-commerce storefront framework, which says nothing about whether this particular seller is legitimate."
    ]
   },
   {
-   "host": "k-beauty4you.de",
+   "host": "wnygaming.com",
    "sites": [
-    "kaeyoung"
+    "lorcanacompare",
+    "ygocompare"
    ],
    "score": 36,
    "verdict": "ok",
@@ -577,10 +528,246 @@
     "AI read: medium (35/100)"
    ],
    "ai": [
-    "The provided page text contains no legal company name, registered address, VAT ID, or Impressum content, so the operator's identity cannot be verified from this text. The 'Über uns' link is present but its content is not included.",
-    "No contact details (phone, email, postal address, or support hours) appear in the provided text, so the seller's reachability cannot be checked from it.",
-    "No shipping timeframes, carrier names, tracking information, or return and refund policy are shown. The only shipping statements are 'Schneller Versand aus DE' and free shipping in Germany from 39 euro.",
-    "The listed prices are internally consistent: the unit prices per 100 ml match the stated package sizes (for example 13.10 euro for 50 ml gives 26.20 euro per 100 ml). Price levels for the named products are not implausible, but they cannot be confirmed against market data from this text."
+    "The page text describes a multi-service operation (escape rooms, indoor court rental, events, in-store food ordering), and the shop lists social media links, so it presents as an operating business. The excerpt does not confirm whether those services or the business are real.",
+    "The catalog shows product listings with Near Mint to Damaged condition grades, set and edition details, and 'SOLD OUT' labels, which is consistent with a functioning inventory system. Prices shown (e.g., $18.75, $25.00) are plausible for the listed singles, but no market comparison is possible from the text alone.",
+    "The text shows a cart, checkout, wishlist, buylist, and a Contact Us link, but it does not show which payment methods are accepted, whether payment is taken securely, or what the checkout flow looks like.",
+    "No legal business name, street address, phone number, or company registration appears in the excerpt, so the shop's identity cannot be verified from this text."
+   ]
+  },
+  {
+   "host": "finalformcards.com",
+   "sites": [
+    "opcompare",
+    "tcgprices"
+   ],
+   "score": 35,
+   "verdict": "ok",
+   "signals": [
+    "domain 346 days old",
+    "AI read: medium (42/100)"
+   ],
+   "ai": [
+    "No review evidence was provided, so there is no independent customer feedback to confirm whether orders are shipped or paid for.",
+    "The page names two physical locations (Carrollton and Lake Highlands) but gives no street address, phone number, or business registration, so those locations cannot be verified from the text.",
+    "No legal business name or registered entity appears; the footer shows only a copyright line and a generic brand name.",
+    "The shipping, refund, terms, and privacy policy links are listed, but their contents are not shown, so shipping and refund terms cannot be checked."
+   ]
+  },
+  {
+   "host": "mintsidecards.com",
+   "sites": [
+    "mtgcompare",
+    "dexcompare",
+    "ygocompare",
+    "tcgprices"
+   ],
+   "score": 35,
+   "verdict": "ok",
+   "signals": [
+    "domain 157 days old",
+    "AI read: medium (42/100)"
+   ],
+   "ai": [
+    "No legal business name, registered address, company number, or contact details appear in the page text; the 'Contact us' and policy links cannot be checked from the text provided.",
+    "The review evidence field is empty, so there is no independent customer feedback to corroborate the shop's claims.",
+    "The testimonials are labelled 'Verified Buyer' but no verification method or independent source is shown, so their authenticity cannot be confirmed.",
+    "Shipping, dispatch, secure payment, and 14-day returns claims are stated without any detail on carrier, payment provider, or the returns process, so they cannot be verified from the text."
+   ]
+  },
+  {
+   "host": "shopmysterytavern.co.uk",
+   "sites": [
+    "opcompare",
+    "mtgcompare",
+    "lorcanacompare",
+    "tcgprices"
+   ],
+   "score": 35,
+   "verdict": "ok",
+   "signals": [
+    "domain 292 days old",
+    "AI read: medium (42/100)"
+   ],
+   "ai": [
+    "No registered company name, company number, or postal address appears in the page text, so the seller's legal identity cannot be verified from this text.",
+    "The only contact method shown is a UK mobile number (07944 420881). No landline, email address, or physical street address is listed, which makes the seller harder to verify.",
+    "Public review evidence was empty, so no independent customer feedback could be checked.",
+    "The on-page testimonials repeat verbatim several times (for example the 'Mrs C' and 'Jordan L.' entries), and no review dates, platforms, or verifiable reviewer details are given. This is a pattern that can indicate fabricated reviews."
+   ]
+  },
+  {
+   "host": "xraygamestcg.com",
+   "sites": [
+    "gundamcompare",
+    "cyberpunkcompare",
+    "tcgprices"
+   ],
+   "score": 35,
+   "verdict": "ok",
+   "signals": [
+    "domain 243 days old",
+    "AI read: medium (42/100)"
+   ],
+   "ai": [
+    "No review evidence was provided, so there is no independent customer feedback to confirm whether orders are paid for and shipped.",
+    "The page text contains no legal business name, street address, or registration details. The only location reference is a 'Hours and Location' link with no details shown.",
+    "The 'About Us' and 'Contact' links appear, but their contents are not in the text, so the shop's identity and reachability cannot be verified from this page.",
+    "No shipping policy, return or refund policy, or accepted payment methods are visible in the text."
+   ]
+  },
+  {
+   "host": "6ixtcgsmarkham.ca",
+   "sites": [
+    "riftcompare",
+    "opcompare",
+    "dexcompare",
+    "ygocompare",
+    "bandaicompare",
+    "tcgprices"
+   ],
+   "score": 34,
+   "verdict": "ok",
+   "signals": [
+    "domain 147 days old",
+    "AI read: medium (40/100)"
+   ],
+   "ai": [
+    "No customer reviews were provided, so there is no independent evidence of whether orders are shipped or paid for.",
+    "The page text shows no legal business name, street address, phone number, business registration number, or return/refund policy. Only a 'Contact' link appears, with no details visible.",
+    "A physical location is referenced (an in-store league event in Markham), but this text cannot confirm that the location exists or is operated by the seller.",
+    "Some listings show a 'Regular price' struck through beside a lower 'Sale price', and one listing is a discounted, damaged item. These are common retail patterns and cannot be checked against market prices from this text alone."
+   ]
+  },
+  {
+   "host": "ateliertcg.com",
+   "sites": [
+    "riftcompare",
+    "opcompare",
+    "mtgcompare",
+    "dexcompare",
+    "tcgprices"
+   ],
+   "score": 34,
+   "verdict": "ok",
+   "signals": [
+    "domain 215 days old",
+    "AI read: medium (40/100)"
+   ],
+   "ai": [
+    "No public review evidence was provided, so there is no independent check of whether orders are delivered or payments are honored.",
+    "The page gives no legal business name, registered address, company number, or customer service contact. Only a brand name and the city 'Laval' appear, so the operator's identity cannot be verified from this text.",
+    "The page claims a physical store in Laval, pickup options, and tracked delivery across Canada, but gives no street address, hours, shipping terms, or carrier details that could be checked.",
+    "No payment methods, return or refund policy, or terms of sale appear in the text."
+   ]
+  },
+  {
+   "host": "belvera.co.uk",
+   "sites": [
+    "kaeyoung"
+   ],
+   "score": 34,
+   "verdict": "ok",
+   "signals": [
+    "domain 355 days old",
+    "AI read: medium (40/100)"
+   ],
+   "ai": [
+    "No legal business name, registered company number, postal address, or contact details appear in the page text, so the seller's identity cannot be verified from this text.",
+    "No customer reviews were supplied (the review evidence is empty), so there is no independent corroboration of whether orders are shipped and paid for.",
+    "Claims of free UK delivery, 30-day returns, and automatic 10% checkout discounts are stated but no returns, shipping, or payment policy text is included to check them against.",
+    "No payment methods, checkout security details, or terms of sale are visible, so how payment is taken and handled cannot be assessed."
+   ]
+  },
+  {
+   "host": "jiggletcg.com",
+   "sites": [
+    "dexcompare",
+    "tcgprices"
+   ],
+   "score": 34,
+   "verdict": "ok",
+   "signals": [
+    "domain 159 days old",
+    "AI read: medium (40/100)"
+   ],
+   "ai": [
+    "No public review evidence was provided, so the shop's track record cannot be checked from the available material.",
+    "The page states it is ACRA-registered, but no UEN, registered entity name, or registration number appears in the text, so this claim cannot be verified from the page alone.",
+    "The page claims 100% authenticity and links to an Authenticity Guarantee, but the text of that policy is not included, so its terms cannot be assessed.",
+    "The page lists About Us, Shipping & Returns, and Payment methods pages, but their contents are not shown, so refund, delivery, and payment terms cannot be verified."
+   ]
+  },
+  {
+   "host": "pokaratcg.co.uk",
+   "sites": [
+    "tcgprices"
+   ],
+   "score": 34,
+   "verdict": "ok",
+   "signals": [
+    "domain 92 days old",
+    "AI read: medium (40/100)"
+   ],
+   "ai": [
+    "No public review evidence was provided (the review field is empty), so no independent customer experience can be checked.",
+    "The home page text shows no legal company name, registered address, company number, or direct contact email or phone number, so the seller's identity cannot be verified from this text.",
+    "No shipping, delivery, returns, or refund policy appears in the visible text, so the shop's fulfilment and refund terms cannot be checked.",
+    "No product listings with prices are visible, so prices cannot be compared against market values to test for fake or unrealistic pricing."
+   ]
+  },
+  {
+   "host": "tcgzonecanada.com",
+   "sites": [
+    "dexcompare",
+    "tcgprices"
+   ],
+   "score": 34,
+   "verdict": "ok",
+   "signals": [
+    "domain 163 days old",
+    "AI read: medium (40/100)"
+   ],
+   "ai": [
+    "No legal business name or registered company details appear in the page text, so the seller's identity cannot be verified from the text alone.",
+    "No physical street address is shown, although the page refers to store hours and a 'store' to call, so the claimed physical presence cannot be verified.",
+    "A phone number (365 area code) is listed, but the text does not show whether it belongs to the business, and it cannot be checked from the page.",
+    "No shipping, return, or refund policy is visible in the text; only a generic 'Privacy policy' link appears, so delivery terms cannot be assessed."
+   ]
+  },
+  {
+   "host": "thedropcardshop.com",
+   "sites": [
+    "riftcompare"
+   ],
+   "score": 34,
+   "verdict": "ok",
+   "signals": [
+    "domain 332 days old",
+    "AI read: medium (40/100)"
+   ],
+   "ai": [
+    "No public reviews were provided, so there is no independent evidence of delivery or customer experience.",
+    "The text gives only a city (Richmond, BC) with no street address, legal business name, or company registration details.",
+    "No shipping, returns, or payment-policy text appears in the captured page, so the shop's delivery and refund terms cannot be verified.",
+    "The contact method is limited to a 'Contact Us' link and social media links, with no visible email, phone number, or business hours."
+   ]
+  },
+  {
+   "host": "consiglioskitchenware.com",
+   "sites": [
+    "compareempire"
+   ],
+   "score": 33,
+   "verdict": "ok",
+   "signals": [
+    "asks for crypto, Zelle, gift-card or bank-transfer payment",
+    "AI read: low (30/100)"
+   ],
+   "ai": [
+    "The home page text claims the business is Canadian owned and family run since 1975, but this cannot be verified from the text alone.",
+    "No legal business name, registration number, or street address appears in the page text. The 'Store Location' link is present, but its contents are not shown.",
+    "No review evidence was supplied (the field is empty), so customer experiences with delivery, payment, or product authenticity cannot be checked.",
+    "The page text shows no shipping terms, return or refund policy, payment methods, or contact details, so these key transaction terms cannot be assessed."
    ]
   },
   {
@@ -591,35 +778,17 @@
     "cyberpunkcompare",
     "tcgprices"
    ],
-   "score": 36,
+   "score": 33,
    "verdict": "ok",
    "signals": [
     "asks for crypto, Zelle, gift-card or bank-transfer payment",
-    "AI read: medium (35/100)"
+    "AI read: medium (30/100)"
    ],
    "ai": [
-    "No public review evidence was provided, so there is no third-party confirmation of whether orders are delivered or payments are honored.",
-    "The page lists a physical address in Phoenix, AZ, a phone number, an email address, and store hours. These details are present but cannot be verified from the text alone.",
-    "No registered legal business name or entity is shown on the page; only the brand name 'Meeples & Beyond' appears.",
-    "The page links to a cancellation and return policy and a FAQ, but their contents are not included in the provided text, so their terms cannot be assessed."
-   ]
-  },
-  {
-   "host": "mimo-mimo.com",
-   "sites": [
-    "kaeyoung"
-   ],
-   "score": 36,
-   "verdict": "ok",
-   "signals": [
-    "asks for crypto, Zelle, gift-card or bank-transfer payment",
-    "AI read: medium (35/100)"
-   ],
-   "ai": [
-    "No legal company name, postal address, or imprint is visible in the page text, so the seller cannot be identified from this text.",
-    "No product prices, shipping terms, payment methods, or return policy appear in the extracted text, so these claims cannot be checked.",
-    "The only promotional claim is 'Up to 26% off' with no reference prices or specific products, so the discount cannot be verified.",
-    "Review evidence is empty, and the on-page reviews are unattributed, have no dates or order references, and include translation pairs, so they cannot be independently verified."
+    "No public review evidence was provided (the review field is empty), so customer experience with shipping, refunds, or card authenticity cannot be verified.",
+    "The page lists a physical store address, phone number, support email, and store hours, which are contact details that can be checked independently.",
+    "The page does not state a registered legal business name, company registration number, or owner identity, so the operating entity cannot be confirmed from this text.",
+    "Payment methods, shipping terms, and delivery timelines are not described in the visible text, so these cannot be verified."
    ]
   },
   {
@@ -628,174 +797,39 @@
     "dexcompare",
     "tcgprices"
    ],
-   "score": 36,
+   "score": 33,
    "verdict": "ok",
    "signals": [
     "no contact or policy links",
-    "AI read: medium (35/100)"
+    "AI read: medium (30/100)"
    ],
    "ai": [
-    "No review evidence was provided, so the shop's reputation cannot be checked.",
-    "A street address (Orapihlajatie 33, 00320 Helsinki), a phone number, an email address and opening hours are listed, but none of them can be verified from the text alone.",
-    "No legal company name, business ID (Y-tunnus), or VAT information appears in the visible text, so the operating entity cannot be identified.",
-    "Payment methods, shipping costs, delivery times and return conditions are not stated in the visible text. Policy pages (returns, terms, privacy) are linked but their contents are not included."
+    "No public reviews were provided, so customer experience with shipping, payment, and product authenticity cannot be verified.",
+    "The page lists a physical address (Orapihlajatie 33, 00320 Helsinki), a phone number, a support email, and opening hours. These are contact details that could be checked against outside sources, but the text alone does not confirm they are real.",
+    "No legal business name, company registration (business ID), or operator identity appears on the page. The brand name alone is shown, so the seller's legal identity cannot be verified from this text.",
+    "The page links to privacy policy, terms, returns, and a card-condition guide, which is consistent with a established shop, but the content of these pages is not included and cannot be checked."
    ]
   },
   {
-   "host": "boostrclub.com",
+   "host": "vaultedcardclub.com",
    "sites": [
-    "tcgprices"
-   ],
-   "score": 35,
-   "verdict": "ok",
-   "signals": [
-    "domain 283 days old",
-    "AI read: medium (42/100)"
-   ],
-   "ai": [
-    "No legal company name, registered address, or SIRET number appears in the page text. The claim 'Entreprise française, basée en Haute-Savoie' is not backed by verifiable identifiers.",
-    "Trustpilot rating (4.6/5 from 29 'verified' reviews) is asserted on the page, but no review evidence was provided, so it cannot be checked.",
-    "Several pre-order listings give release dates that conflict with the site's own news items. For example, BP03 Eternal Ascent is listed with 'Sortie le 29 janv.' while the news section gives 6 Nov 2026 for the same set. Cyberpunk's release is listed as 2 Apr while the news refers to a different date.",
-    "Pre-order items are shown as 'Complet' alongside active 'Précommander' buttons, which is inconsistent and cannot be verified from the text alone."
-   ]
-  },
-  {
-   "host": "ri-play.com",
-   "sites": [
-    "dexcompare",
-    "tcgprices"
-   ],
-   "score": 35,
-   "verdict": "ok",
-   "signals": [
-    "domain 322 days old",
-    "AI read: medium (42/100)"
-   ],
-   "ai": [
-    "No legal company name, registration number (OIB/company ID), or full postal address appears in the page text; only a vague reference to a store in Rijeka's old town.",
-    "No payment methods, shipping terms, return policy, or delivery timelines are visible in the text, so these cannot be verified.",
-    "Public review evidence is empty, so there is no independent customer feedback to check against.",
-    "Contact details are limited to an obfuscated email, a phone number, and social media labels without visible links; their legitimacy cannot be confirmed from the text alone."
-   ]
-  },
-  {
-   "host": "finalformcards.com",
-   "sites": [
-    "opcompare"
-   ],
-   "score": 34,
-   "verdict": "ok",
-   "signals": [
-    "domain 339 days old",
-    "AI read: medium (40/100)"
-   ],
-   "ai": [
-    "No reviews were provided (review evidence is empty), so there is no independent customer feedback to confirm that orders are shipped or paid for.",
-    "The page names two physical locations (Carrollton and Lake Highlands) and includes a Get Directions link, but no street addresses, phone number, or business registration details appear in the text, so these locations cannot be verified from the text alone.",
-    "The page does not show a legal business name. The footer shows only a brand name with a copyright year, and the Terms, Shipping, Refund, and Privacy policies are listed as links whose contents are not included, so their terms cannot be checked.",
-    "Listed prices (e.g., $5 for an Ultra Rare, $33 for a Special Illustration Rare) cannot be compared against market values using only this text, so pricing cannot be confirmed as fair or inflated."
-   ]
-  },
-  {
-   "host": "mymintcards.com",
-   "sites": [
-    "mtgcompare",
-    "dexcompare",
-    "ygocompare",
-    "tcgprices"
-   ],
-   "score": 34,
-   "verdict": "ok",
-   "signals": [
-    "domain 257 days old",
-    "AI read: medium (40/100)"
-   ],
-   "ai": [
-    "No review evidence was provided, so there is no independent customer feedback to check the shop's claims against.",
-    "The page text shows no legal business name, registered company details, or physical address. Only a generic 'Contact' link appears, and no phone number or email is shown.",
-    "The 'Trusted Seller' and '100% Authentic' badges and the '5.0' rating are self-asserted and cannot be verified from the text.",
-    "No shipping policy, return or refund policy, or accepted payment methods are visible in the text, so buyer protections cannot be verified."
-   ]
-  },
-  {
-   "host": "buyanycards.co.uk",
-   "sites": [
-    "dexcompare",
     "tcgprices"
    ],
    "score": 33,
    "verdict": "ok",
    "signals": [
-    "domain 360 days old",
+    "domain 264 days old",
     "AI read: medium (38/100)"
    ],
    "ai": [
-    "No public review evidence was provided, so there is no independent record of whether orders are shipped or refunds are paid.",
-    "The page shows no registered company name, company number, VAT number, or full postal address. It names only a town (Trowbridge) as the store location, which cannot be verified from the text.",
-    "The page states a 30-day returns policy and 1-3 day delivery, but the shipping, returns, and terms pages are not in the text, so the claims cannot be checked.",
-    "No payment methods, payment security details, or checkout terms are visible in the text."
+    "No customer reviews are provided, so there is no independent evidence of past orders being shipped or paid out.",
+    "A street address (3 Jill Ct., Hillsborough, NJ) and a phone number are listed, but neither can be verified from the text alone.",
+    "The text names a business but does not state a registered legal entity, owner, or operator identity beyond the phrase 'Collector-Owned & Operated'.",
+    "No shipping, return, refund, or terms-of-service policy appears in the page text, so buyer protections cannot be assessed."
    ]
   },
   {
-   "host": "thecoffeecollective.co.uk",
-   "sites": [
-    "compareempire"
-   ],
-   "score": 33,
-   "verdict": "ok",
-   "signals": [
-    "domain 166 days old",
-    "AI read: medium (38/100)"
-   ],
-   "ai": [
-    "No customer reviews are provided (review evidence is empty), so there is no independent third-party evidence of past orders being shipped or paid for.",
-    "The page text shows no registered company name, company number, VAT number, or postal address, so the seller's legal identity cannot be verified from this text.",
-    "No shipping, returns, refund, or payment-method policies appear in the text, so buyer protections cannot be checked.",
-    "No contact details such as a phone number, email address, or contact form are visible in the text."
-   ]
-  },
-  {
-   "host": "wnygaming.com",
-   "sites": [
-    "lorcanacompare",
-    "ygocompare"
-   ],
-   "score": 33,
-   "verdict": "ok",
-   "signals": [
-    "asks for crypto, Zelle, gift-card or bank-transfer payment",
-    "AI read: low (30/100)"
-   ],
-   "ai": [
-    "No public review evidence was supplied, so customer experiences of payment, shipping, or refunds cannot be checked.",
-    "The page references a physical business (escape room, indoor court rental, in-store food ordering, events), but no address, phone number, or business registration is shown in the text, so this cannot be verified.",
-    "No legal business name, contact email, or return/refund policy appears in the provided text. The text is also truncated, so these may exist elsewhere on the site.",
-    "Listed prices (e.g., $18.75, $27.50) fall within a plausible range for singles, and the listings show condition grades and stock status (SOLD OUT), which is consistent with a working store."
-   ]
-  },
-  {
-   "host": "zone151.ca",
-   "sites": [
-    "opcompare",
-    "dexcompare",
-    "cyberpunkcompare",
-    "tcgprices"
-   ],
-   "score": 33,
-   "verdict": "ok",
-   "signals": [
-    "domain 200 days old",
-    "AI read: medium (38/100)"
-   ],
-   "ai": [
-    "No public review evidence was provided, so customer experience with payment, shipping, or product authenticity cannot be verified.",
-    "The page text shows no legal business name, registration number, or physical address; the About and Contact pages are listed as links but their contents are not in the text.",
-    "No visible refund, return, or payment-method policy appears in the provided text, so payment and dispute terms cannot be verified.",
-    "Product prices (e.g., $500 USD for a Star Trek collector box, $400 USD for an ultra-premium collection) cannot be checked against market value from the text alone."
-   ]
-  },
-  {
-   "host": "kitchenkapers.com",
+   "host": "chefswarehouse.com.au",
    "sites": [
     "compareempire"
    ],
@@ -806,30 +840,75 @@
     "AI read: low (28/100)"
    ],
    "ai": [
-    "No public review evidence was provided, so the shop's track record cannot be verified from the available data.",
-    "The page shows a phone number and an email contact link, but no legal business name, postal address, or company registration details appear in the text.",
-    "The claim 'Established in 1975' and 'Inspiring Cooks Since 1975' cannot be checked against any independent source in the provided text.",
-    "Shipping claims ('Most items ship same day', 'Free Shipping on $75!') are stated without carrier, dispatch location, or tracking details, so they cannot be verified."
+    "The page gives a physical street address (30 Gordon Street, Rozelle NSW 2039), a phone number, and opening hours. These are present but cannot be verified from the text alone.",
+    "The page describes click-and-collect from a store and Australia-wide delivery, which is consistent with a real trading operation, but no shipping times, costs, or tracking details are given.",
+    "No legal entity name, company registration number, or ABN appears in the text. The page refers to trade customers needing an ABN but does not show the shop's own ABN.",
+    "The text lists no payment methods, checkout security information, returns or refund policy, or warranty terms, so the payment and post-purchase process cannot be assessed."
    ]
   },
   {
-   "host": "shopmancalamonk.com",
+   "host": "unpluggedgames.com.au",
    "sites": [
     "mtgcompare",
     "lorcanacompare",
+    "wargamecompare",
+    "tcgprices",
+    "waxcompare"
+   ],
+   "score": 32,
+   "verdict": "ok",
+   "signals": [
+    "asks for crypto, Zelle, gift-card or bank-transfer payment",
+    "AI read: low (28/100)"
+   ],
+   "ai": [
+    "The page gives a physical street address (58 Ballina Rd, Lismore) and a landline phone number, which can be checked independently of the website.",
+    "The page shows a broad, specific product catalogue (trading card brands, miniatures, accessories, events), which is consistent with an established retail business, though this alone does not prove legitimacy.",
+    "No legal business name, ABN or company registration appears in the text, so the operating entity cannot be verified from this page.",
+    "No shipping, delivery, returns, refund or payment-security policies appear in the text, so buyer protections cannot be assessed."
+   ]
+  },
+  {
+   "host": "oportogg.com",
+   "sites": [
+    "mtgcompare",
+    "dexcompare",
+    "lorcanacompare",
+    "ygocompare",
+    "cyberpunkcompare",
+    "bandaicompare",
     "tcgprices"
    ],
    "score": 31,
    "verdict": "ok",
    "signals": [
-    "domain 361 days old",
+    "domain 278 days old",
     "AI read: medium (35/100)"
    ],
    "ai": [
-    "The page gives a physical street address (1229 Cannon St E, Hamilton) and describes an in-store board game café, which are checkable claims, though the text itself does not confirm them.",
-    "Pre-orders are a central offer, and pre-orders for upcoming products are a common vector for non-delivery fraud, so payment terms and delivery timing matter here.",
-    "The listed offer is order-online-and-collect, which lowers exposure to shipping-based non-delivery, but the text does not state how payment is taken or whether pickup is required.",
-    "No prices appear in the page text, so price plausibility cannot be assessed."
+    "No public review evidence was provided, so there is no independent record of whether customers received orders or were paid out.",
+    "The visible text gives no legal business name, registered address, VAT number, or company registration, so the operator's identity cannot be verified from this page.",
+    "No contact details (email, phone, or postal address) appear in the text, leaving no verifiable route for disputes or returns.",
+    "Claims of in-person delivery in Porto, free shipping above 150€, and tracked shipments are stated but cannot be checked from the page text."
+   ]
+  },
+  {
+   "host": "ri-play.com",
+   "sites": [
+    "dexcompare",
+    "tcgprices"
+   ],
+   "score": 31,
+   "verdict": "ok",
+   "signals": [
+    "domain 330 days old",
+    "AI read: medium (35/100)"
+   ],
+   "ai": [
+    "No review evidence was provided, so there is no independent customer feedback to confirm delivery or payment experiences.",
+    "The page gives no legal company name, registration number, VAT/tax ID, or full street address. It mentions a physical store in 'the old town of Rijeka' but not a verifiable address.",
+    "Contact details are a phone number (+385 prefix, Croatian) and an obfuscated email, plus social media links. These are not verifiable from the text alone.",
+    "The page shows no payment methods, shipping terms, return policy, or checkout details, so payment and delivery practices cannot be assessed."
    ]
   },
   {
@@ -842,18 +921,18 @@
    "score": 31,
    "verdict": "ok",
    "signals": [
-    "domain 347 days old",
+    "domain 354 days old",
     "AI read: medium (35/100)"
    ],
    "ai": [
-    "The page claims a 4.9-star rating from 320+ reviews, but no review evidence was provided, so this claim cannot be verified.",
-    "The page names a city for local pickup (Richmond, BC) but gives no street address, so a physical location cannot be verified from the text.",
-    "No legal business name, registration number, or full postal address appears in the visible page text.",
-    "Policy links (Terms, Refund, Shipping, Privacy, Legal notice, Contact information) are listed, but their contents are not in the provided text, so shipping, refund, and identity terms cannot be checked."
+    "The review evidence field is empty, so the claimed 4.9-star rating from 320+ reviews cannot be verified from the provided material.",
+    "No legal business name, street address, registration number, or phone number appears in the page text; only a city and province (Richmond, BC) are given, and the contact and policy pages are linked but their contents are not shown.",
+    "The page lists no product prices, so fake or unrealistic pricing cannot be assessed from this text.",
+    "Shipping and pickup claims (free shipping across Canada from $175, local pickup in Richmond, BC) are stated but cannot be checked against any carrier, store location, or policy text."
    ]
   },
   {
-   "host": "chefswarehouse.com.au",
+   "host": "audioconnection.com.au",
    "sites": [
     "compareempire"
    ],
@@ -864,14 +943,32 @@
     "AI read: low (25/100)"
    ],
    "ai": [
-    "The page gives a physical street address (30 Gordon Street, Rozelle NSW 2039), a phone number, and business hours, which are checkable details, though the text alone cannot confirm they are accurate.",
-    "It describes click-and-collect and in-store pickup at a named location, which is a verifiable offline presence if the address exists.",
-    "The page names only a trading brand. No registered legal entity name, ACN, or ABN for the seller appears, so the operating company cannot be verified from this text.",
-    "A trade discount is offered to customers 'with an ABN', but the page does not show the seller's own ABN."
+    "The page gives a physical street address (515 Parramatta Rd, Leichhardt NSW 2040) and a landline phone number. The text does not show whether either is genuine.",
+    "No legal entity name, ABN, or company registration details appear in the text, so the seller's legal identity cannot be confirmed from the page alone.",
+    "Review evidence is empty, so there is no independent public record of customer experiences, shipping, or refunds.",
+    "Listed prices are very high (e.g., $150,000 and $13,500 for audio equipment). These are consistent with the high-end audio category but cannot be checked against market data from this text."
    ]
   },
   {
-   "host": "consiglioskitchenware.com",
+   "host": "bandegames.com",
+   "sites": [
+    "mtgcompare"
+   ],
+   "score": 30,
+   "verdict": "ok",
+   "signals": [
+    "asks for crypto, Zelle, gift-card or bank-transfer payment",
+    "AI read: low (25/100)"
+   ],
+   "ai": [
+    "No customer reviews were provided, so reputation and fulfilment history cannot be verified from the evidence.",
+    "The page text shows no legal business name, street address, or registration details; the contact and policy pages are linked but their contents are not shown.",
+    "Listed prices for the visible board game and card products fall in ordinary ranges and are not obviously implausible.",
+    "Some items show a higher 'regular price' next to a lower sale price (e.g., one dice set at $35.98 marked down to $24.95). This is a common pricing tactic, but it cannot be checked against the shop's sales history from this text."
+   ]
+  },
+  {
+   "host": "kitchenkapers.com",
    "sites": [
     "compareempire"
    ],
@@ -882,16 +979,15 @@
     "AI read: low (25/100)"
    ],
    "ai": [
-    "The page text shows a broad, organized catalog with brand names, navigation to Track Order, Store Location, Reviews, FAQ and Contact Us pages, which are features legitimate shops commonly have. None of these links is verified.",
-    "No public review evidence was supplied (the field is empty), so the shop's reputation and delivery history cannot be checked from the provided material.",
-    "The text contains no legal business name, registered company details, or physical street address. The 'Store Location' link is present, but no address appears in the excerpt.",
-    "The claims 'Canadian owned and family run since 1975' and the Black Friday offer (15% off with code BFCM15, 'exclusions apply') cannot be verified from the text alone, and the exclusions are not listed."
+    "The page is a kitchenware retailer (cookware, knives, coffee equipment), not a trading card or collectibles shop, so this assessment rests on general scam indicators.",
+    "A phone number (856-424-3400) and an 'Email Us' and 'About Us' link are shown, which are contact points that can be checked independently.",
+    "The page claims the business has been 'Established in 1975,' but no registration, legal entity name, or history is given in the text to verify that claim.",
+    "No physical street address or legal business name appears in the provided text, so the business's identity and location cannot be verified from this text alone."
    ]
   },
   {
-   "host": "jbhifi.com.au",
+   "host": "mytoque.com",
    "sites": [
-    "camcompare",
     "compareempire"
    ],
    "score": 30,
@@ -901,50 +997,31 @@
     "AI read: low (25/100)"
    ],
    "ai": [
-    "The supplied review evidence is empty, so there is no public customer feedback to confirm or contradict shipping, payment, or product-authenticity claims.",
-    "The page text shows a business-style title and a product navigation menu for computers, tablets, and refurbished devices, but it does not show any trading card or collectible listings, so the sample does not test the card-specific risks in scope.",
-    "No legal entity name, ABN, registered business address, or contact details appear in the text provided, so the operator's identity cannot be verified from this sample.",
-    "No pricing, payment methods, shipping terms, returns policy, or checkout flow is visible, so fake-price and non-shipment risks cannot be assessed from this text."
+    "The page describes a physical location: it references a Santa Cruz base, an 'In-Store Knife Sharpening Service', and 'In-Store' gift certificates, which suggests a real brick-and-mortar presence that can be checked independently.",
+    "The text claims the business is 'family owned & operated since 1996', a historical claim that cannot be verified from the page alone.",
+    "No legal business name, street address, phone number, email, or company registration appears in the text, so the seller's identity cannot be confirmed from this page.",
+    "No payment methods, return or refund policy, shipping terms beyond a free-shipping threshold, or privacy and terms pages are visible in the text, so the purchase conditions cannot be assessed."
    ]
   },
   {
-   "host": "samsclub.com",
+   "host": "foxfablehaven.com",
    "sites": [
-    "compareempire"
-   ],
-   "score": 30,
-   "verdict": "ok",
-   "signals": [
-    "no contact or policy links",
-    "AI read: low (25/100)"
-   ],
-   "ai": [
-    "The text is only a bot-verification page and footer. It shows no product listings, trading card or collectible goods, prices, payment methods, or shipping terms, so none of these can be assessed.",
-    "No public reviews were provided (the review evidence field is empty), so there is no independent signal about whether orders are fulfilled.",
-    "The footer names a company in its copyright line but gives no street address, phone number, contact email, or registration details. The legal name is present; a physical address is not.",
-    "Links to Help center, Terms, and Privacy appear, but their contents are not in the text, so the policies cannot be checked."
-   ]
-  },
-  {
-   "host": "unpluggedgames.com.au",
-   "sites": [
-    "mtgcompare",
-    "lorcanacompare",
+    "ygocompare",
+    "bandaicompare",
     "wargamecompare",
-    "tcgprices",
-    "waxcompare"
+    "tcgprices"
    ],
-   "score": 30,
+   "score": 28,
    "verdict": "ok",
    "signals": [
-    "asks for crypto, Zelle, gift-card or bank-transfer payment",
-    "AI read: low (25/100)"
+    "domain 331 days old",
+    "AI read: medium (30/100)"
    ],
    "ai": [
-    "The page shows a physical street address (58 Ballina Rd, Lismore), a phone number and opening hours, which are checkable claims, though the text alone cannot confirm they are real.",
-    "The page text shows no legal business name, ABN or company registration, so the operator's identity cannot be verified from this text.",
-    "No payment methods, shipping terms, delivery times or returns policy appear in the text, so the shop's handling of payment and delivery cannot be assessed.",
-    "No public review evidence was provided (the field is empty), so there is no independent record of customers receiving goods."
+    "The provided text contains no legal business name, street address, phone number, or contact details, so the shop's identity cannot be verified from this text alone.",
+    "The page describes a physical location: it offers free in-store pick-up for online orders and advertises workshops and a table-top room, which is consistent with an established local business but is not independently confirmed.",
+    "No shipping option, shipping policy, return or refund policy, or accepted payment methods appear in the text, so the buyer cannot confirm how orders are delivered or what recourse exists.",
+    "Listed prices (e.g., $15.00 for Nanoblock sets) and the category structure look ordinary; no obviously fake or far-below-market prices are visible in this text."
    ]
   },
   {
@@ -960,19 +1037,57 @@
    "score": 28,
    "verdict": "ok",
    "signals": [
-    "domain 341 days old",
-    "AI read: medium (30/100)"
+    "domain 348 days old",
+    "AI read: low (30/100)"
    ],
    "ai": [
-    "No public review evidence was provided, so there is no independent customer feedback to confirm that orders are paid for and shipped.",
-    "The page text does not show a legal company name, a street address, or a registration number. It mentions only a town (Bad Vöslau) and a local shop since 2014. The Impressum and Kontaktinformationen links exist, but their contents are not in the text.",
-    "The page names a physical location and an in-person shop with regular tournaments. This is a claim that cannot be verified from the text alone.",
-    "It links to Cardmarket for single cards, which is an external marketplace that can be checked independently."
+    "No review evidence was provided, so reputation cannot be checked from the supplied data.",
+    "The page names a physical location in Bad Vöslau open since 2014, but no street address or verifiable business registration appears in the text, so this claim cannot be confirmed.",
+    "Footer links to Impressum, AGB, Widerrufsrecht, Versand, Datenschutzerklärung and Kontaktinformationen exist, but their contents are not shown, so the operator's identity and shipping terms cannot be verified.",
+    "The page does not show payment methods, checkout details, or any shipping or return terms, so whether payment leads to delivery cannot be assessed."
    ]
   },
   {
-   "host": "mytoque.com",
+   "host": "kraftmusic.com",
    "sites": [
+    "compareempire"
+   ],
+   "score": 28,
+   "verdict": "ok",
+   "signals": [
+    "asks for crypto, Zelle, gift-card or bank-transfer payment",
+    "AI read: low (22/100)"
+   ],
+   "ai": [
+    "The page lists a phone number (800-783-3368), a 'Contact Us' page, and policy pages for shipping, returns, payment, and financing, which are features a legitimate retailer would typically have. None of these pages' contents are included in the text, so their substance cannot be verified.",
+    "A physical location is mentioned as 'Visit The Gallery (Milwaukee, WI)', but only a city and state are given. No street address is shown, so the location cannot be verified from this text.",
+    "No legal company name, registration number, or full business address appears in the page text. The only name is the brand 'Kraft Music', so the operating entity's identity cannot be confirmed.",
+    "The page describes financing up to 36 months, instant rebates, a 'Kraft Music Guarantee', and free shipping over $99. These claims are not backed by terms or third-party verification in the text provided."
+   ]
+  },
+  {
+   "host": "rawmon.org",
+   "sites": [
+    "dexcompare",
+    "tcgprices"
+   ],
+   "score": 28,
+   "verdict": "ok",
+   "signals": [
+    "domain 179 days old",
+    "AI read: low (30/100)"
+   ],
+   "ai": [
+    "No public review evidence was provided, so customer experience with shipping, payment, or authenticity cannot be checked.",
+    "The page lists two physical street addresses (La Mirada and Santa Fe Springs) with opening hours, which can be looked up independently, though the page text alone does not confirm they are operating.",
+    "The footer names a company, 'Rawmon LLC', but no state registration number, agent, or business ID is given, so the entity cannot be verified from the text.",
+    "No phone number, email address, or direct contact method appears in the text; contact is limited to social links whose accounts cannot be checked here."
+   ]
+  },
+  {
+   "host": "jbhifi.com.au",
+   "sites": [
+    "camcompare",
     "compareempire"
    ],
    "score": 27,
@@ -982,59 +1097,75 @@
     "AI read: low (20/100)"
    ],
    "ai": [
-    "The page describes a physical kitchenware business: it references a Santa Cruz location, a family-owned history since 1996, and an in-store knife sharpening service, which are consistent with an established retailer.",
-    "The review evidence field is empty, so no customer feedback can be checked for non-delivery, fake prices, or identity problems.",
-    "The visible text includes no prices, checkout or payment flow, return policy, or shipping terms beyond a free-shipping threshold, so payment and fake-pricing risk cannot be assessed from this text.",
-    "No full street address, company registration, or legal entity name appears in the excerpt. 'Santa Cruz' is only a city, and 'Toque Blanche' is a trade name, so the business identity cannot be verified from this text alone."
-   ]
-  },
-  {
-   "host": "rawmon.org",
-   "sites": [
-    "dexcompare",
-    "tcgprices"
-   ],
-   "score": 27,
-   "verdict": "ok",
-   "signals": [
-    "domain 172 days old",
-    "AI read: low (28/100)"
-   ],
-   "ai": [
-    "The page lists two physical street addresses (La Mirada and Santa Fe Springs) with daily hours, which gives a checkable location, though the text does not confirm either site exists.",
-    "The footer names a company, 'Rawmon LLC', but no state registration number, owner name, or agent is given, so the entity cannot be verified from this text alone.",
-    "No phone number, email address, or live chat contact appears; the only contact channels listed are social media links, which is a gap for a shop that takes online payments.",
-    "Online checkout is described, but accepted payment methods are not stated, and the 'Shipping & Pickup' policy is linked without its content shown, so shipping availability and terms cannot be confirmed."
-   ]
-  },
-  {
-   "host": "twinmoonstcg.com",
-   "sites": [
-    "opcompare",
-    "mtgcompare",
-    "dexcompare",
-    "gundamcompare",
-    "lorcanacompare",
-    "cyberpunkcompare",
-    "tcgprices"
-   ],
-   "score": 25,
-   "verdict": "ok",
-   "signals": [
-    "domain 221 days old",
-    "AI read: low (25/100)"
-   ],
-   "ai": [
-    "The page gives a physical street address (70 East Beaver Creek Rd Unit 10, Richmond Hill, ON) and a 'Visit Us' page, which can be checked independently, though the text alone does not confirm the address is real or occupied by this business.",
-    "The page states the shop offers store pick-up only, so it makes no shipping promise that could go unfulfilled. Its checkout is therefore not tied to a mail-delivery claim.",
-    "No registered legal business name, company number, or owner identity appears; only the trading name 'Twin Moons Cards & Games' and a copyright line are shown.",
-    "No customer reviews were provided (the review evidence field is empty), so there is no independent record of transactions being completed."
+    "The page text shows a structured retail navigation with product categories, collection links and a refurbished section, which is consistent with a functioning shop.",
+    "The page text contains a brand name and a domain, but no legal entity name, registered business details, ABN, or postal address is visible, so the operator's identity cannot be verified from this text.",
+    "No payment methods, shipping terms, returns policy, or contact details appear in the provided text, so these aspects cannot be assessed.",
+    "No review evidence was provided (the field is empty), so there is no independent customer feedback to confirm or contradict the shop's reliability."
    ]
   },
   {
    "host": "comic-attack.de",
    "sites": [
     "dexcompare"
+   ],
+   "score": 26,
+   "verdict": "ok",
+   "signals": [
+    "no contact or policy links",
+    "AI read: low (18/100)"
+   ],
+   "ai": [
+    "The page lists a physical street address (Paulstraße 9, 99084 Erfurt) and opening hours, which are checkable claims.",
+    "The page links to an Impressum, AGB, Widerrufsbelehrung and Datenschutz, but their contents are not in the provided text, so the legal entity, responsible person and terms cannot be verified.",
+    "No public review evidence was provided, so the shop's reputation and customer experience cannot be assessed.",
+    "The page text shows no product prices, payment methods, shipping terms or checkout flow, so fake pricing or payment-without-delivery cannot be evaluated from this text."
+   ]
+  },
+  {
+   "host": "gamefellastcgandgames.com",
+   "sites": [
+    "opcompare"
+   ],
+   "score": 25,
+   "verdict": "ok",
+   "signals": [
+    "domain 283 days old",
+    "AI read: low (25/100)"
+   ],
+   "ai": [
+    "The page lists a physical street address (9300 S I-35 Frontage Rd C700, Austin, TX 78748), a phone number, and store hours. These can be checked against outside sources such as a map listing or a call, though the page itself does not prove them.",
+    "The page describes two local store locations and a history dating to 1994, with a Google Maps link. These claims are checkable but are not verified by the page alone.",
+    "No legal business name or company registration details appear on the page, so the operating entity cannot be confirmed from the text.",
+    "The page has no visible product listings, individual prices, or shipping terms, so pricing and delivery practices cannot be assessed from this text."
+   ]
+  },
+  {
+   "host": "sleevedupcollectibles.com",
+   "sites": [
+    "mtgcompare",
+    "dexcompare",
+    "lorcanacompare",
+    "ygocompare",
+    "wargamecompare",
+    "tcgprices"
+   ],
+   "score": 25,
+   "verdict": "ok",
+   "signals": [
+    "domain 189 days old",
+    "AI read: low (25/100)"
+   ],
+   "ai": [
+    "A physical street address is listed (114 S Main St, Morganton, NC 28655) with a store location and hours page, which gives a concrete point to check, though the text alone cannot confirm it exists.",
+    "No legal business name, registration number, or owner identity appears in the text, so the seller's identity cannot be verified from this page.",
+    "Refund, shipping, privacy, and terms policies are linked, but their contents are not included, so their adequacy cannot be assessed.",
+    "Review evidence is empty, so there is no independent customer feedback to confirm shipping or refund behavior."
+   ]
+  },
+  {
+   "host": "calumet.de",
+   "sites": [
+    "camcompare"
    ],
    "score": 24,
    "verdict": "ok",
@@ -1043,59 +1174,16 @@
     "AI read: low (15/100)"
    ],
    "ai": [
-    "The page lists a physical street address (Paulstraße 9, 99084 Erfurt) and weekly opening hours, which can be checked against outside sources.",
-    "Impressum, AGB, Widerrufsbelehrung and Datenschutz links are present, but their contents are not in the provided text, so the legal identity and shipping or return terms cannot be verified.",
-    "No review evidence was provided (the field is empty), so the shop's reputation and customer experience cannot be assessed.",
-    "No prices, payment methods, or checkout flow appear in the text, so fake pricing and payment-handling risks cannot be evaluated from this page alone."
+    "The page text describes a physical retail network: 13 branches across Germany, Click and Collect, and telephone consultation. These are claims that could be checked against outside sources, though the text itself does not verify them.",
+    "Product listings include stock status and delivery estimates (\"Auf Lager\", \"In 2-4 Werktagen\", \"Versand aus einer Filiale\", \"Bald wieder lieferbar\"), and show a 30-day best-price reference, which is consistent with German price-display practice.",
+    "Stated policies include a 30-day free return window and a used-goods buyback program, which are verifiable only through the shop's terms, not the home page text.",
+    "No legal company name, registered address, imprint, or commercial register details appear in the provided text, so the operating entity cannot be verified from this evidence."
    ]
   },
   {
-   "host": "prestigegames.ca",
+   "host": "bestbuy.com",
    "sites": [
-    "opcompare",
-    "mtgcompare",
-    "dexcompare",
-    "gundamcompare",
-    "lorcanacompare",
-    "ygocompare",
-    "tcgprices"
-   ],
-   "score": 23,
-   "verdict": "ok",
-   "signals": [
-    "domain 241 days old",
-    "AI read: low (22/100)"
-   ],
-   "ai": [
-    "No public review evidence was provided, so there is no independent record of customers receiving orders or being shipped goods.",
-    "The page shows a street address (177 Main St., Unionville, Markham, ON), a phone number, and store hours. These are not verifiable from the text alone and could be checked with the local business registry or by phone.",
-    "The copyright line names only 'Prestige Games'. No registered legal entity name, business number, or owner identity appears in the text.",
-    "Policy pages (Refund, Shipping, Terms of Service, Privacy, Contact) are listed as links, but their contents are not in the text, so the shop's actual refund, shipping, and dispute commitments cannot be assessed."
-   ]
-  },
-  {
-   "host": "razzocards.com",
-   "sites": [
-    "mtgcompare",
-    "tcgprices",
-    "waxcompare"
-   ],
-   "score": 23,
-   "verdict": "ok",
-   "signals": [
-    "domain 317 days old",
-    "AI read: low (22/100)"
-   ],
-   "ai": [
-    "The page lists a physical street address in Kalamazoo, MI, a phone number, and store hours. These cannot be verified from the text alone.",
-    "Shipping, refund, privacy, terms, and contact policies are linked, but their contents are not shown, so their terms cannot be checked.",
-    "No public review evidence was provided, so there is no independent record of whether orders are delivered or payments are honored.",
-    "Listed prices for sealed trading card products look broadly consistent with typical sealed-product pricing, but market prices are not provided here, so this cannot be confirmed."
-   ]
-  },
-  {
-   "host": "wayfair.com",
-   "sites": [
+    "camcompare",
     "compareempire"
    ],
    "score": 22,
@@ -1105,66 +1193,10 @@
     "AI read: low (12/100)"
    ],
    "ai": [
-    "The provided page text shows a large home-goods retail layout with category menus, brand sections, delivery and financing references, and no trading card or collectible listings, so it is outside the product type this assessment targets.",
-    "No public review evidence was supplied (the field is empty), so reputation cannot be checked from the provided material.",
-    "The page text contains no legal entity name, registered business address, company registration number, or contact details, so the operator's identity cannot be verified from this text.",
-    "Claims such as 'Verified', 'Free Delivery', and 'Free Trial' cannot be confirmed from the text alone, and no pricing, checkout, or payment-flow details appear in the excerpt to test for fake prices or non-shipping."
-   ]
-  },
-  {
-   "host": "walmart.com",
-   "sites": [
-    "camcompare",
-    "compareempire"
-   ],
-   "score": 21,
-   "verdict": "ok",
-   "signals": [
-    "no contact or policy links",
-    "AI read: low (10/100)"
-   ],
-   "ai": [
-    "The page is the home page of a large, established retail site with departments, store directory, careers, help, accessibility and privacy links, and a consumer-facing support structure, which are consistent with a legitimate operation.",
-    "The text cites registered trademarks and a copyright line, but these are not verifiable from this text alone and do not establish identity.",
-    "No review evidence was provided (the review field is empty), so customer experience cannot be checked.",
-    "The text shows no product listings, prices, payment methods, shipping terms, or seller identities, so claims of fake prices, non-shipment, or fake sellers cannot be assessed from it."
-   ]
-  },
-  {
-   "host": "calumet.de",
-   "sites": [
-    "camcompare"
-   ],
-   "score": 20,
-   "verdict": "ok",
-   "signals": [
-    "no contact or policy links",
-    "AI read: low (8/100)"
-   ],
-   "ai": [
-    "The page text describes a physical retail network (\"13 Filialen deutschlandweit\") and in-store shipping options, but the text alone cannot confirm these claims.",
-    "No legal company name, registered address, or Impressum appears in the supplied text, so the operator's identity cannot be verified from this page alone.",
-    "Listed prices include a 30-day best-price reference alongside discounts, a pattern that is checkable against price history but cannot be verified from this text.",
-    "Review evidence is empty, so no public customer feedback is available to corroborate shipping or payment behavior."
-   ]
-  },
-  {
-   "host": "bestbuy.com",
-   "sites": [
-    "camcompare",
-    "compareempire"
-   ],
-   "score": 19,
-   "verdict": "ok",
-   "signals": [
-    "asks for crypto, Zelle, gift-card or bank-transfer payment",
-    "AI read: low (6/100)"
-   ],
-   "ai": [
-    "The page is the home page of a large, established retailer, and its text shows a full category menu, support center, returns and price-match policies, and a corporate information section.",
-    "The text names the company repeatedly (Best Buy, trademark notice, copyright line for 2026) and links to corporate, careers, and sustainability pages, though this text alone cannot confirm those pages are authentic.",
-    "No street address, registered entity name, or company registration number appears in the supplied text, so the legal identity cannot be verified from this page alone.",
-    "The sale prices shown (e.g., $449.99 laptop, $169.99 headphones) cannot be checked against market prices from this text, and the page states that prices and offers are subject to change."
+    "The page has many standard retailer features: a support center, order status, shipping and returns policies, a price match guarantee, a trade-in program, privacy and terms links, and corporate information links.",
+    "No review evidence was provided (the field is empty), so customer reputation cannot be verified from the input.",
+    "The page text does not show a legal entity name or a physical street address. Its only identity markers are trademark and copyright lines (\"© 2026 Best Buy\", \"trademarks of Best Buy and its affiliated companies\"), and the corporate and contact pages are referenced but their contents are not in the text.",
+    "The title contains an unrendered template placeholder, \"$(csi.user.businessName)\", which indicates a page-generation artifact. It is not evidence of fraud, but it cannot be used to confirm the business identity."
    ]
   },
   {
@@ -1202,19 +1234,6 @@
    ]
   },
   {
-   "host": "playntradewpg.com",
-   "sites": [
-    "mtgcompare",
-    "ygocompare",
-    "wargamecompare"
-   ],
-   "score": 15,
-   "verdict": "ok",
-   "signals": [
-    "no contact or policy links"
-   ]
-  },
-  {
    "host": "thevacuumshop.com.au",
    "sites": [
     "compareempire"
@@ -1226,37 +1245,6 @@
    ]
   },
   {
-   "host": "6ixtcgsmarkham.ca",
-   "sites": [
-    "riftcompare",
-    "opcompare",
-    "dexcompare",
-    "ygocompare",
-    "bandaicompare",
-    "tcgprices"
-   ],
-   "score": 10,
-   "verdict": "ok",
-   "signals": [
-    "domain 140 days old"
-   ]
-  },
-  {
-   "host": "ateliertcg.com",
-   "sites": [
-    "riftcompare",
-    "opcompare",
-    "mtgcompare",
-    "dexcompare",
-    "tcgprices"
-   ],
-   "score": 10,
-   "verdict": "ok",
-   "signals": [
-    "domain 208 days old"
-   ]
-  },
-  {
    "host": "aurak.co.uk",
    "sites": [
     "kaeyoung"
@@ -1264,18 +1252,44 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 157 days old"
+    "domain 164 days old"
    ]
   },
   {
-   "host": "belvera.co.uk",
+   "host": "bangerpack.com",
    "sites": [
-    "kaeyoung"
+    "tcgprices"
    ],
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 348 days old"
+    "domain 110 days old"
+   ]
+  },
+  {
+   "host": "boostrclub.com",
+   "sites": [
+    "dexcompare",
+    "gundamcompare",
+    "ygocompare"
+   ],
+   "score": 10,
+   "verdict": "ok",
+   "signals": [
+    "domain 290 days old"
+   ]
+  },
+  {
+   "host": "cardhaven-games.com",
+   "sites": [
+    "opcompare",
+    "mtgcompare",
+    "tcgprices"
+   ],
+   "score": 10,
+   "verdict": "ok",
+   "signals": [
+    "domain 283 days old"
    ]
   },
   {
@@ -1289,7 +1303,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 205 days old"
+    "domain 212 days old"
    ]
   },
   {
@@ -1302,19 +1316,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 217 days old"
-   ]
-  },
-  {
-   "host": "elitestoretcg.com",
-   "sites": [
-    "dexcompare",
-    "tcgprices"
-   ],
-   "score": 10,
-   "verdict": "ok",
-   "signals": [
-    "domain 364 days old"
+    "domain 224 days old"
    ]
   },
   {
@@ -1332,7 +1334,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 338 days old"
+    "domain 345 days old"
    ]
   },
   {
@@ -1343,44 +1345,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 271 days old"
-   ]
-  },
-  {
-   "host": "foxfablehaven.com",
-   "sites": [
-    "ygocompare",
-    "bandaicompare",
-    "wargamecompare",
-    "tcgprices"
-   ],
-   "score": 10,
-   "verdict": "ok",
-   "signals": [
-    "domain 324 days old"
-   ]
-  },
-  {
-   "host": "fuhrious-tc.shop",
-   "sites": [
-    "mtgcompare",
-    "dexcompare"
-   ],
-   "score": 10,
-   "verdict": "ok",
-   "signals": [
-    "domain 340 days old"
-   ]
-  },
-  {
-   "host": "gamefellastcgandgames.com",
-   "sites": [
-    "opcompare"
-   ],
-   "score": 10,
-   "verdict": "ok",
-   "signals": [
-    "domain 276 days old"
+    "domain 278 days old"
    ]
   },
   {
@@ -1392,7 +1357,21 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 160 days old"
+    "domain 167 days old"
+   ]
+  },
+  {
+   "host": "iconic-tcg.com",
+   "sites": [
+    "opcompare",
+    "mtgcompare",
+    "dexcompare",
+    "tcgprices"
+   ],
+   "score": 10,
+   "verdict": "ok",
+   "signals": [
+    "domain 153 days old"
    ]
   },
   {
@@ -1404,19 +1383,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 116 days old"
-   ]
-  },
-  {
-   "host": "jiggletcg.com",
-   "sites": [
-    "dexcompare",
-    "tcgprices"
-   ],
-   "score": 10,
-   "verdict": "ok",
-   "signals": [
-    "domain 152 days old"
+    "domain 123 days old"
    ]
   },
   {
@@ -1427,7 +1394,19 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 229 days old"
+    "domain 236 days old"
+   ]
+  },
+  {
+   "host": "laboutiquedelsobre.com",
+   "sites": [
+    "dexcompare",
+    "tcgprices"
+   ],
+   "score": 10,
+   "verdict": "ok",
+   "signals": [
+    "domain 124 days old"
    ]
   },
   {
@@ -1441,18 +1420,18 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 318 days old"
+    "domain 325 days old"
    ]
   },
   {
-   "host": "lemantcg.fr",
+   "host": "legacy-tcg.com",
    "sites": [
-    "tcgprices"
+    "lorcanacompare"
    ],
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 336 days old"
+    "domain 249 days old"
    ]
   },
   {
@@ -1464,7 +1443,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 230 days old"
+    "domain 237 days old"
    ]
   },
   {
@@ -1482,23 +1461,11 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 215 days old"
+    "domain 222 days old"
    ]
   },
   {
-   "host": "magnoliatcgexchange.com",
-   "sites": [
-    "dexcompare",
-    "tcgprices"
-   ],
-   "score": 10,
-   "verdict": "ok",
-   "signals": [
-    "domain 278 days old"
-   ]
-  },
-  {
-   "host": "mintsidecards.com",
+   "host": "mymintcards.com",
    "sites": [
     "mtgcompare",
     "dexcompare",
@@ -1508,18 +1475,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 150 days old"
-   ]
-  },
-  {
-   "host": "multivers.ca",
-   "sites": [
-    "tcgprices"
-   ],
-   "score": 10,
-   "verdict": "ok",
-   "signals": [
-    "domain 360 days old"
+    "domain 264 days old"
    ]
   },
   {
@@ -1534,7 +1490,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 324 days old"
+    "domain 331 days old"
    ]
   },
   {
@@ -1552,19 +1508,24 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 297 days old"
+    "domain 304 days old"
    ]
   },
   {
    "host": "ninpostore.com",
    "sites": [
+    "opcompare",
+    "mtgcompare",
+    "gundamcompare",
+    "lorcanacompare",
     "cyberpunkcompare",
+    "bandaicompare",
     "tcgprices"
    ],
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 216 days old"
+    "domain 223 days old"
    ]
   },
   {
@@ -1582,18 +1543,29 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 262 days old"
+    "domain 269 days old"
    ]
   },
   {
-   "host": "oportogg.com",
+   "host": "orbitopia-figures.com",
+   "sites": [
+    "figurecompare"
+   ],
+   "score": 10,
+   "verdict": "ok",
+   "signals": [
+    "domain 272 days old"
+   ]
+  },
+  {
+   "host": "pantheoncards.store",
    "sites": [
     "tcgprices"
    ],
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 271 days old"
+    "domain 154 days old"
    ]
   },
   {
@@ -1605,7 +1577,35 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 305 days old"
+    "domain 312 days old"
+   ]
+  },
+  {
+   "host": "prestigegames.ca",
+   "sites": [
+    "opcompare",
+    "mtgcompare",
+    "dexcompare",
+    "gundamcompare",
+    "lorcanacompare",
+    "ygocompare",
+    "tcgprices"
+   ],
+   "score": 10,
+   "verdict": "ok",
+   "signals": [
+    "domain 248 days old"
+   ]
+  },
+  {
+   "host": "qollectorau.com",
+   "sites": [
+    "tcgprices"
+   ],
+   "score": 10,
+   "verdict": "ok",
+   "signals": [
+    "domain 263 days old"
    ]
   },
   {
@@ -1620,7 +1620,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 161 days old"
+    "domain 168 days old"
    ]
   },
   {
@@ -1631,18 +1631,20 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 180 days old"
+    "domain 187 days old"
    ]
   },
   {
-   "host": "showdownvaluecardsandgames.com",
+   "host": "razzocards.com",
    "sites": [
-    "opcompare"
+    "mtgcompare",
+    "tcgprices",
+    "waxcompare"
    ],
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 338 days old"
+    "domain 324 days old"
    ]
   },
   {
@@ -1659,23 +1661,30 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 191 days old"
+    "domain 198 days old"
    ]
   },
   {
-   "host": "sleevedupcollectibles.com",
+   "host": "showdownvaluecardsandgames.com",
    "sites": [
-    "mtgcompare",
+    "opcompare"
+   ],
+   "score": 10,
+   "verdict": "ok",
+   "signals": [
+    "domain 345 days old"
+   ]
+  },
+  {
+   "host": "stonebrookcollectibles.com",
+   "sites": [
     "dexcompare",
-    "lorcanacompare",
-    "ygocompare",
-    "wargamecompare",
     "tcgprices"
    ],
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 182 days old"
+    "domain 346 days old"
    ]
   },
   {
@@ -1691,7 +1700,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 207 days old"
+    "domain 214 days old"
    ]
   },
   {
@@ -1703,30 +1712,18 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 122 days old"
+    "domain 129 days old"
    ]
   },
   {
-   "host": "tcgzonecanada.com",
+   "host": "thecoffeecollective.co.uk",
    "sites": [
-    "dexcompare",
-    "tcgprices"
+    "compareempire"
    ],
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 156 days old"
-   ]
-  },
-  {
-   "host": "thedropcardshop.com",
-   "sites": [
-    "riftcompare"
-   ],
-   "score": 10,
-   "verdict": "ok",
-   "signals": [
-    "domain 325 days old"
+    "domain 173 days old"
    ]
   },
   {
@@ -1738,7 +1735,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 201 days old"
+    "domain 208 days old"
    ]
   },
   {
@@ -1749,7 +1746,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 291 days old"
+    "domain 298 days old"
    ]
   },
   {
@@ -1762,7 +1759,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 195 days old"
+    "domain 202 days old"
    ]
   },
   {
@@ -1775,31 +1772,22 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 320 days old"
+    "domain 327 days old"
    ]
   },
   {
    "host": "treasurehubtcg.com",
    "sites": [
+    "opcompare",
     "mtgcompare",
     "dexcompare",
+    "cyberpunkcompare",
     "tcgprices"
    ],
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 236 days old"
-   ]
-  },
-  {
-   "host": "treasurevaultau.com",
-   "sites": [
-    "dexcompare"
-   ],
-   "score": 10,
-   "verdict": "ok",
-   "signals": [
-    "domain 301 days old"
+    "domain 243 days old"
    ]
   },
   {
@@ -1810,18 +1798,24 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 257 days old"
+    "domain 265 days old"
    ]
   },
   {
-   "host": "vaultedcardclub.com",
+   "host": "twinmoonstcg.com",
    "sites": [
+    "opcompare",
+    "mtgcompare",
+    "dexcompare",
+    "gundamcompare",
+    "lorcanacompare",
+    "cyberpunkcompare",
     "tcgprices"
    ],
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 257 days old"
+    "domain 228 days old"
    ]
   },
   {
@@ -1832,7 +1826,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 179 days old"
+    "domain 186 days old"
    ]
   },
   {
@@ -1845,20 +1839,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 220 days old"
-   ]
-  },
-  {
-   "host": "westcoast-hobbies.com",
-   "sites": [
-    "dexcompare",
-    "cyberpunkcompare",
-    "tcgprices"
-   ],
-   "score": 10,
-   "verdict": "ok",
-   "signals": [
-    "domain 281 days old"
+    "domain 228 days old"
    ]
   },
   {
@@ -1872,42 +1853,31 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 102 days old"
+    "domain 109 days old"
    ]
   },
   {
-   "host": "wilsontradingcardco.com",
+   "host": "wyattswarehouse.com",
    "sites": [
     "mtgcompare",
     "dexcompare",
-    "gundamcompare",
-    "lorcanacompare",
-    "ygocompare",
-    "tcgprices",
-    "waxcompare"
-   ],
-   "score": 10,
-   "verdict": "ok",
-   "signals": [
-    "domain 207 days old"
-   ]
-  },
-  {
-   "host": "xraygamestcg.com",
-   "sites": [
-    "gundamcompare",
-    "cyberpunkcompare",
     "tcgprices"
    ],
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 236 days old"
+    "domain 342 days old"
    ]
   },
   {
    "host": "aie-games.be",
    "sites": [
+    "riftcompare",
+    "mtgcompare",
+    "dexcompare",
+    "lorcanacompare",
+    "ygocompare",
+    "bandaicompare",
     "tcgprices"
    ],
    "score": 8,
@@ -1953,7 +1923,20 @@
    "host": "animerch.nl",
    "sites": [
     "dexcompare",
+    "gundamcompare",
+    "ygocompare",
     "tcgprices"
+   ],
+   "score": 8,
+   "verdict": "ok",
+   "signals": [
+    "contact only via WhatsApp or Telegram"
+   ]
+  },
+  {
+   "host": "assemblycoffee.co.uk",
+   "sites": [
+    "compareempire"
    ],
    "score": 8,
    "verdict": "ok",
@@ -1975,10 +1958,14 @@
   {
    "host": "baruzcard.it",
    "sites": [
+    "opcompare",
     "mtgcompare",
     "dexcompare",
+    "gundamcompare",
     "lorcanacompare",
+    "ygocompare",
     "cyberpunkcompare",
+    "bandaicompare",
     "tcgprices",
     "waxcompare"
    ],
@@ -1991,6 +1978,8 @@
   {
    "host": "bayzing.com",
    "sites": [
+    "dexcompare",
+    "bandaicompare",
     "tcgprices"
    ],
    "score": 8,
@@ -2002,6 +1991,11 @@
   {
    "host": "brothersincards.nl",
    "sites": [
+    "opcompare",
+    "mtgcompare",
+    "dexcompare",
+    "lorcanacompare",
+    "bandaicompare",
     "tcgprices"
    ],
    "score": 8,
@@ -2013,7 +2007,9 @@
   {
    "host": "card-binder.com",
    "sites": [
+    "opcompare",
     "dexcompare",
+    "lorcanacompare",
     "tcgprices"
    ],
    "score": 8,
@@ -2039,6 +2035,8 @@
    "host": "cardcorner.at",
    "sites": [
     "mtgcompare",
+    "dexcompare",
+    "lorcanacompare",
     "tcgprices"
    ],
    "score": 8,
@@ -2052,6 +2050,17 @@
    "sites": [
     "opcompare",
     "tcgprices"
+   ],
+   "score": 8,
+   "verdict": "ok",
+   "signals": [
+    "contact only via WhatsApp or Telegram"
+   ]
+  },
+  {
+   "host": "cashconverters.sg",
+   "sites": [
+    "camcompare"
    ],
    "score": 8,
    "verdict": "ok",
@@ -2102,6 +2111,7 @@
    "sites": [
     "mtgcompare",
     "dexcompare",
+    "lorcanacompare",
     "tcgprices"
    ],
    "score": 8,
@@ -2155,6 +2165,19 @@
     "lorcanacompare",
     "ygocompare",
     "cyberpunkcompare",
+    "bandaicompare",
+    "tcgprices"
+   ],
+   "score": 8,
+   "verdict": "ok",
+   "signals": [
+    "contact only via WhatsApp or Telegram"
+   ]
+  },
+  {
+   "host": "elturnoextra.es",
+   "sites": [
+    "mtgcompare",
     "tcgprices"
    ],
    "score": 8,
@@ -2167,6 +2190,8 @@
    "host": "exchangeplayinvest.com",
    "sites": [
     "dexcompare",
+    "lorcanacompare",
+    "ygocompare",
     "cyberpunkcompare",
     "tcgprices"
    ],
@@ -2180,6 +2205,8 @@
    "host": "fumetteriageco.it",
    "sites": [
     "mtgcompare",
+    "gundamcompare",
+    "ygocompare",
     "tcgprices"
    ],
    "score": 8,
@@ -2215,6 +2242,8 @@
   {
    "host": "grancards.com",
    "sites": [
+    "dexcompare",
+    "bandaicompare",
     "tcgprices"
    ],
    "score": 8,
@@ -2232,6 +2261,7 @@
     "gundamcompare",
     "lorcanacompare",
     "ygocompare",
+    "cyberpunkcompare",
     "bandaicompare",
     "tcgprices"
    ],
@@ -2247,6 +2277,7 @@
     "opcompare",
     "dexcompare",
     "lorcanacompare",
+    "bandaicompare",
     "tcgprices"
    ],
    "score": 8,
@@ -2258,7 +2289,9 @@
   {
    "host": "itsmaxtoys.nl",
    "sites": [
+    "dexcompare",
     "cyberpunkcompare",
+    "bandaicompare",
     "tcgprices"
    ],
    "score": 8,
@@ -2285,6 +2318,22 @@
   {
    "host": "kaibacards.at",
    "sites": [
+    "gundamcompare",
+    "ygocompare",
+    "bandaicompare",
+    "tcgprices"
+   ],
+   "score": 8,
+   "verdict": "ok",
+   "signals": [
+    "contact only via WhatsApp or Telegram"
+   ]
+  },
+  {
+   "host": "kartenbasis.de",
+   "sites": [
+    "mtgcompare",
+    "lorcanacompare",
     "tcgprices"
    ],
    "score": 8,
@@ -2306,9 +2355,11 @@
    ]
   },
   {
-   "host": "keeobeauty.fr",
+   "host": "kofuku.de",
    "sites": [
-    "kaeyoung"
+    "mtgcompare",
+    "dexcompare",
+    "tcgprices"
    ],
    "score": 8,
    "verdict": "ok",
@@ -2328,13 +2379,41 @@
    ]
   },
   {
+   "host": "laconteacardsandgames.it",
+   "sites": [
+    "opcompare",
+    "lorcanacompare",
+    "tcgprices"
+   ],
+   "score": 8,
+   "verdict": "ok",
+   "signals": [
+    "contact only via WhatsApp or Telegram"
+   ]
+  },
+  {
    "host": "lakecards.de",
    "sites": [
     "riftcompare",
     "opcompare",
     "mtgcompare",
     "dexcompare",
+    "gundamcompare",
+    "lorcanacompare",
     "ygocompare",
+    "bandaicompare",
+    "tcgprices"
+   ],
+   "score": 8,
+   "verdict": "ok",
+   "signals": [
+    "contact only via WhatsApp or Telegram"
+   ]
+  },
+  {
+   "host": "ludusbelli.com",
+   "sites": [
+    "lorcanacompare",
     "tcgprices"
    ],
    "score": 8,
@@ -2346,8 +2425,12 @@
   {
    "host": "magicomens.com",
    "sites": [
+    "opcompare",
     "mtgcompare",
+    "dexcompare",
     "gundamcompare",
+    "lorcanacompare",
+    "ygocompare",
     "bandaicompare",
     "tcgprices",
     "waxcompare"
@@ -2394,18 +2477,10 @@
   {
    "host": "mikiscardshop.at",
    "sites": [
-    "tcgprices"
-   ],
-   "score": 8,
-   "verdict": "ok",
-   "signals": [
-    "contact only via WhatsApp or Telegram"
-   ]
-  },
-  {
-   "host": "mistcards.nl",
-   "sites": [
+    "mtgcompare",
     "dexcompare",
+    "ygocompare",
+    "bandaicompare",
     "tcgprices"
    ],
    "score": 8,
@@ -2417,10 +2492,27 @@
   {
    "host": "miraicards.pt",
    "sites": [
+    "riftcompare",
     "mtgcompare",
     "dexcompare",
     "gundamcompare",
     "lorcanacompare",
+    "ygocompare",
+    "cyberpunkcompare",
+    "bandaicompare",
+    "tcgprices"
+   ],
+   "score": 8,
+   "verdict": "ok",
+   "signals": [
+    "contact only via WhatsApp or Telegram"
+   ]
+  },
+  {
+   "host": "mistcards.nl",
+   "sites": [
+    "opcompare",
+    "dexcompare",
     "tcgprices"
    ],
    "score": 8,
@@ -2435,6 +2527,7 @@
     "opcompare",
     "mtgcompare",
     "dexcompare",
+    "bandaicompare",
     "tcgprices"
    ],
    "score": 8,
@@ -2472,6 +2565,8 @@
    "sites": [
     "opcompare",
     "dexcompare",
+    "ygocompare",
+    "bandaicompare",
     "tcgprices"
    ],
    "score": 8,
@@ -2494,7 +2589,12 @@
   {
    "host": "pelikrypta.fi",
    "sites": [
+    "riftcompare",
+    "opcompare",
     "dexcompare",
+    "ygocompare",
+    "cyberpunkcompare",
+    "bandaicompare",
     "tcgprices"
    ],
    "score": 8,
@@ -2517,8 +2617,9 @@
    ]
   },
   {
-   "host": "plugstarsath.com",
+   "host": "planeswalkers.shop",
    "sites": [
+    "dexcompare",
     "tcgprices"
    ],
    "score": 8,
@@ -2528,7 +2629,7 @@
    ]
   },
   {
-   "host": "planeswalkers.shop",
+   "host": "plugstarsath.com",
    "sites": [
     "dexcompare",
     "tcgprices"
@@ -2542,7 +2643,9 @@
   {
    "host": "pokeca.nl",
    "sites": [
+    "opcompare",
     "dexcompare",
+    "gundamcompare",
     "lorcanacompare",
     "ygocompare",
     "bandaicompare",
@@ -2584,6 +2687,8 @@
   {
    "host": "pruckis.de",
    "sites": [
+    "mtgcompare",
+    "ygocompare",
     "tcgprices"
    ],
    "score": 8,
@@ -2599,6 +2704,7 @@
     "mtgcompare",
     "dexcompare",
     "lorcanacompare",
+    "ygocompare",
     "bandaicompare",
     "tcgprices"
    ],
@@ -2612,6 +2718,19 @@
    "host": "sawadeekard.com",
    "sites": [
     "dexcompare",
+    "tcgprices"
+   ],
+   "score": 8,
+   "verdict": "ok",
+   "signals": [
+    "contact only via WhatsApp or Telegram"
+   ]
+  },
+  {
+   "host": "secretwonderscollectibles.be",
+   "sites": [
+    "dexcompare",
+    "bandaicompare",
     "tcgprices"
    ],
    "score": 8,
@@ -2635,18 +2754,6 @@
    ]
   },
   {
-   "host": "secretwonderscollectibles.be",
-   "sites": [
-    "dexcompare",
-    "tcgprices"
-   ],
-   "score": 8,
-   "verdict": "ok",
-   "signals": [
-    "contact only via WhatsApp or Telegram"
-   ]
-  },
-  {
    "host": "sg.narwal.com",
    "sites": [
     "compareempire"
@@ -2658,26 +2765,12 @@
    ]
   },
   {
-   "host": "shopponistore.com",
-   "sites": [
-    "riftcompare",
-    "opcompare",
-    "gundamcompare",
-    "lorcanacompare",
-    "bandaicompare",
-    "tcgprices"
-   ],
-   "score": 8,
-   "verdict": "ok",
-   "signals": [
-    "contact only via WhatsApp or Telegram"
-   ]
-  },
-  {
    "host": "skupisve.hr",
    "sites": [
+    "riftcompare",
     "mtgcompare",
     "dexcompare",
+    "ygocompare",
     "cyberpunkcompare",
     "tcgprices"
    ],
@@ -2702,10 +2795,15 @@
   {
    "host": "spielewelt.de",
    "sites": [
+    "riftcompare",
+    "opcompare",
     "mtgcompare",
     "dexcompare",
+    "gundamcompare",
     "lorcanacompare",
+    "ygocompare",
     "cyberpunkcompare",
+    "bandaicompare",
     "tcgprices",
     "waxcompare"
    ],
@@ -2777,18 +2875,8 @@
   {
    "host": "thepokestops.com",
    "sites": [
+    "riftcompare",
     "dexcompare",
-    "tcgprices"
-   ],
-   "score": 8,
-   "verdict": "ok",
-   "signals": [
-    "contact only via WhatsApp or Telegram"
-   ]
-  },
-  {
-   "host": "thetcgshop.co.uk",
-   "sites": [
     "tcgprices"
    ],
    "score": 8,
@@ -2806,6 +2894,7 @@
     "dexcompare",
     "gundamcompare",
     "lorcanacompare",
+    "ygocompare",
     "cyberpunkcompare",
     "bandaicompare",
     "tcgprices"
@@ -2819,6 +2908,7 @@
   {
    "host": "todohits.com",
    "sites": [
+    "opcompare",
     "dexcompare",
     "lorcanacompare",
     "bandaicompare",
@@ -2857,6 +2947,17 @@
    "host": "tozostore.com",
    "sites": [
     "compareempire"
+   ],
+   "score": 8,
+   "verdict": "ok",
+   "signals": [
+    "contact only via WhatsApp or Telegram"
+   ]
+  },
+  {
+   "host": "tsukicenter.com",
+   "sites": [
+    "dexcompare"
    ],
    "score": 8,
    "verdict": "ok",

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
-import { isAdminEmail } from "@/lib/admin-emails";
+import { isGiveawayTeamEmail } from "@/lib/admin-emails";
 import { escapeHtml, sendEmail } from "@/lib/email";
 import {
   EMAIL_SHAPE,
@@ -27,7 +27,7 @@ export const dynamic = "force-dynamic";
 // giveaway only: { method: "email", email } mails a 20-minute link to opcompare.app/giveaway#c=<code>, and { code } turns that
 // proof of the inbox into the RiftCompare account for the address (memberFor) and a premium-session token for OP, which the page
 // keeps. Nothing about OP's own account is read or changed.
-const SITES: GiveawaySite[] = ["dex", "mtg", "ygo", "op"];
+const SITES: GiveawaySite[] = ["dex", "mtg", "ygo", "op", "tcgprices"];
 const OP_SITE: PremiumSite = { key: "op", name: "OP Compare", url: "https://opcompare.app" };
 
 function siteFor(origin: string | null): PremiumSite | null {
@@ -117,7 +117,7 @@ export async function POST(req: Request) {
       if (!r.ok) return NextResponse.json({ error: r.error }, { status: r.status, headers });
       if (r.first) await milestone(g);
     }
-    const me = await myGiveaway(g, user, isAdminEmail, site.url);
+    const me = await myGiveaway(g, user, isGiveawayTeamEmail, site.url);
     return NextResponse.json({ ok: true, giveaway: g.key, ...me, ...(site === OP_SITE && body?.code !== undefined ? { token } : {}) }, { headers });
   } catch (e) {
     console.warn("[sister-giveaway] failed:", e);

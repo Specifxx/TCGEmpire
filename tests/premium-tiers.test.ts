@@ -202,7 +202,7 @@ test("comp grants only write the tier when creating access, never when extending
   assert.match(body, /\.\.\.\(hadActive \? \{\} : \{ premiumTier: tier \}\)/, "the tier write must be skipped when extending an already-active period");
 });
 
-test("TIER_COMPARISON is exactly the 2026-09-25 lineup, in order, with Ad-free last", () => {
+test("TIER_COMPARISON is exactly the 2026-09-25 lineup, in order, with no ad-free row (owner, 2026-12-01)", () => {
   assert.deepEqual(
     TIER_COMPARISON.map((r) => r.feature),
     [
@@ -243,7 +243,6 @@ test("TIER_COMPARISON is exactly the 2026-09-25 lineup, in order, with Ad-free l
       "Full price history — every day since tracking began, with CSV download",
       "Graded price tracking — history and new-low alerts for each grade (PSA 10, BGS 9.5…)",
       "Auction alerts — email when a card you watch has an eBay auction ending within 24 hours",
-      "Ad-free experience",
     ],
   );
   // The retired tools are gone rather than ticked for everyone.
@@ -316,12 +315,9 @@ test("TIER_COMPARISON's paid columns agree with the real gates", () => {
   assert.equal(demand.premium, true);
   assert.match(read("src/app/tools/demand/page.tsx"), /const premium = isPremium\(user, "premium"\);/);
 
-  // Ad-free: every paid tier, exactly what /api/me publishes.
-  assert.deepEqual(
-    [row("Ad-free experience").account, row("Ad-free experience").plus, row("Ad-free experience").premium],
-    [false, true, true],
-  );
-  assert.match(read("src/app/api/me/route.ts"), /adFree: isPremium\(user\)/);
+  // Ad-free: no tier (owner, 2026-12-01), exactly what /api/me publishes.
+  assert.ok(!TIER_COMPARISON.some((r) => /ad-free/i.test(r.feature)));
+  assert.match(read("src/app/api/me/route.ts"), /adFree: false/);
 });
 
 test("the retired tools' URLs redirect permanently to the free page carrying their useful part", () => {
@@ -611,7 +607,7 @@ test("the dashboard never calls a Plus member Premium", () => {
   assert.ok(!/\bPremium\b/.test(footer.slice(0, 400)), "the footer must not hard-code a tier name");
   // The chip: Plus names its headline benefit, and Free never wears gold
   // (gold marks Premium — CURRENT-STATE, Navigation & chrome).
-  assert.match(src, /\{isPlus \? "Plus · ad-free" : tierName\}/);
+  assert.match(src, /\{isPlus \? "Plus" : tierName\}/);
   assert.match(src, /isFree \? "bg-ink-700 text-slate-300" : isPlus \? "bg-slate-500\/15 text-slate-200" : "bg-gold\/15 text-gold"/);
 });
 

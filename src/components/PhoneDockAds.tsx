@@ -2,7 +2,6 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { OutboundLink } from "./OutboundLink";
-import { usePremium } from "./PremiumProvider";
 import { useCountry } from "./CountryProvider";
 import { formatMoney } from "@/lib/format";
 import { affiliateUrl } from "@/lib/affiliate";
@@ -15,7 +14,8 @@ import { AdDock, DockGate, DockTile, DOCK_LINK, type DockSide } from "./AdDock";
 // live here are gone (owner, 2026-11-13: replaced by the one horizontal block inside the page).
 //
 // The dock: eBay's cheapest live listing in the visitor's market and TCGplayer's market price, from /api/mini-picks, in one bar along
-// the foot of a screen under MIN_WIDTH, asked for only once the visitor scrolls (AdDock.tsx has the rules). Ad-free for Plus and Premium.
+// the foot of a screen under MIN_WIDTH, asked for only once the visitor scrolls (AdDock.tsx has the rules). Shown to everyone,
+// Premium members included (owner, 2026-12-02: Premium sees all ads).
 
 export const MIN_WIDTH = 1280;
 export const MAX_TILES = 10;
@@ -30,7 +30,7 @@ export interface MiniData {
 export type Tile = { key: string; href: string; image: string | null; name: string; price: string; cardId: string; cents: number };
 
 /** The dock's and the in-page block's tiles, each tagged with where it shows (dock_us / inline_us, tcg_dock / tcg_inline). Pure. */
-export function railTiles(data: MiniData, country: string, where: "inline" | "dock", arm = ""): { ebay: Tile[]; tcg: Tile[] } {
+export function railTiles(data: MiniData, country: string, where: "inline" | "dock" | "gutter", arm = ""): { ebay: Tile[]; tcg: Tile[] } {
   const ebay: Tile[] = selectPicks(data.ebay, country, MAX_TILES).map((l) => ({
     key: l.cardId,
     href: affiliateUrl(l.url, `${where}${arm}_${l.country.toLowerCase()}`, `/${where}-ads`),
@@ -53,7 +53,6 @@ export function railTiles(data: MiniData, country: string, where: "inline" | "do
 }
 
 export function PhoneDockAds() {
-  const adFree = usePremium();
   const [narrow, setNarrow] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia(`(min-width: ${MIN_WIDTH}px)`);
@@ -62,7 +61,7 @@ export function PhoneDockAds() {
     mq.addEventListener("change", update);
     return () => mq.removeEventListener("change", update);
   }, []);
-  if (!narrow || adFree) return null;
+  if (!narrow) return null;
   return (
     <DockGate minWidth={MIN_WIDTH}>
       <PhoneDock />
@@ -73,9 +72,10 @@ export function PhoneDockAds() {
 /**
  * The phone dock (owner, 2026-11-06: the rails "on mobile … in the best way that doesn't interrupt user experience"): the rails'
  * tiles from the same /api/mini-picks answer, eBay and TCGplayer taking turns, in one bar along the foot of a narrow screen.
- * AdDock.tsx has the rules: it yields to every ad unit ([data-ad-placement]) and the rating card ([data-rate-prompt], the visit's
- * one prompt), never shows on a card page (its buy bar, .buybar) or for Plus/Premium; the corner buttons lift above it
- * (globals.css, html[data-ad-dock]). Tagged dock_<market> / tcg_dock, surface ad_dock.
+ * AdDock.tsx has the rules: it yields to every ad unit ([data-ad]) and the rating card ([data-rate-prompt], the visit's
+ * one prompt), never shows on a card page (its buy bar, .buybar); the corner buttons lift above it
+ * (globals.css, html[data-ad-dock]). Tagged dock_<market> / tcg_dock, surface ad_dock. Shown to everyone, Premium
+ * members included (owner, 2026-12-02: Premium sees all ads).
  */
 function PhoneDock() {
   const { country } = useCountry();
@@ -117,5 +117,5 @@ function PhoneDock() {
   if (e.length >= 2) sides.push({ key: "ebay", items: e.map((t) => link(t, "ebay_dock", brandEbay)) });
   if (g.length >= 2) sides.push({ key: "tcgplayer", items: g.map((t) => link(t, "tcgplayer_dock", brandTcg)) });
   if (sides.length === 0) return null;
-  return <AdDock label="Sponsored: Riftbound cards on eBay and TCGplayer" sides={sides} placement="dock-rail" minWidth={MIN_WIDTH} yieldTo="[data-ad-placement], [data-rate-prompt]" buybar=".buybar" />;
+  return <AdDock label="Sponsored: Riftbound cards on eBay and TCGplayer" sides={sides} placement="dock-rail" minWidth={MIN_WIDTH} yieldTo="[data-ad], [data-rate-prompt]" buybar=".buybar" />;
 }

@@ -22,6 +22,8 @@ export interface SessionUser {
   email: string;
   displayName: string;
   avatarUrl: string | null;
+  /** The profile picture choice (lib/avatars.ts): a preset id, "photo" or null. */
+  avatarPick: string | null;
   emailVerified: boolean;
   balanceCents: number;
   isAdmin: boolean;
@@ -121,7 +123,7 @@ export const getCurrentUser = cache(async function getCurrentUser(): Promise<Ses
     const user = await prisma.user.findUnique({
       where: { id: userId },
       select: {
-        id: true, email: true, displayName: true, avatarUrl: true, emailVerified: true,
+        id: true, email: true, displayName: true, avatarUrl: true, avatarPick: true, emailVerified: true,
         balanceCents: true, isAdmin: true, premiumUntil: true, premiumTier: true,
         premiumTierFloor: true, trialStartedAt: true, preferredCountry: true, stripeCustomerId: true,
         lastActiveAt: true, activeDays: true, createdAt: true,
@@ -138,6 +140,7 @@ export const getCurrentUser = cache(async function getCurrentUser(): Promise<Ses
       email: user.email,
       displayName: user.displayName,
       avatarUrl: user.avatarUrl,
+      avatarPick: user.avatarPick,
       emailVerified: !!user.emailVerified,
       balanceCents: user.balanceCents,
       isAdmin: user.isAdmin || isAdminEmail(user.email),

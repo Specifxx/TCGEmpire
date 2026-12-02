@@ -1,0 +1,162 @@
+// The offer calendar (owner, 2026-11-28: "how do we continue this after that promotion ends … keep the banners going and the
+// pop-ups going"). The Cyber Weekend bar and TCGplayer's sale card earned a record day, so once TCGplayer's sale ends
+// (BF_MODE.end) the same bar and the same card keep running all year, carrying whatever is TRUE at the time: the season
+// (Christmas, last orders, after Christmas, the new year, then everyday deals), an event a site names itself (a set's
+// previews or release, with its own dates and page), and a standing offer of the partner's own. Never an invented
+// discount, code, countdown or "ends soon": a line here states only what the partner's own help pages say, and only
+// while it is true. Every date is checked against the clock in the browser too, so a page the CDN kept switches on time
+// with no build. The same file in every site: change one, change all. PURE: tests/offer-calendar.test.ts.
+
+import { BF_MODE } from "./bf-mode";
+
+export type OfferPhase =
+  | "christmas"
+  | "greenMonday"
+  | "lastOrders"
+  | "boxingDay"
+  | "afterChristmas"
+  | "newYear"
+  | "lunarNewYear"
+  | "valentines"
+  | "singlesDay"
+  | "blackFriday"
+  | "cyberMonday"
+  | "everyday";
+
+export const OFFER_PHASE_LABEL: Record<OfferPhase, string> = {
+  christmas: "Christmas",
+  greenMonday: "Green Monday",
+  lastOrders: "Last orders for Christmas",
+  boxingDay: "Boxing Day",
+  afterChristmas: "After Christmas",
+  newYear: "New Year",
+  lunarNewYear: "Lunar New Year",
+  valentines: "Valentine's Day",
+  singlesDay: "Singles Day 11.11",
+  blackFriday: "Black Friday",
+  cyberMonday: "Cyber Monday",
+  everyday: "Deals",
+};
+
+/** Short chip text for phones. */
+export const OFFER_PHASE_SHORT: Record<OfferPhase, string> = {
+  christmas: "Christmas",
+  greenMonday: "Green Monday",
+  lastOrders: "Last orders",
+  boxingDay: "Boxing Day",
+  afterChristmas: "After Xmas",
+  newYear: "New Year",
+  lunarNewYear: "Lunar New Year",
+  valentines: "Valentine's",
+  singlesDay: "11.11",
+  blackFriday: "Black Friday",
+  cyberMonday: "Cyber Monday",
+  everyday: "Deals",
+};
+
+/** The calendar runs once Black Friday mode has ended; before that the sale bar and card have the slot. */
+export function offerCalendarOn(now: number): boolean {
+  return now >= BF_MODE.end;
+}
+
+/** Lunar New Year's day (New York date), from the published calendar; add the next years before they run out. */
+export const LUNAR_NEW_YEAR: Record<number, string> = { 2027: "02-06", 2028: "01-26", 2029: "02-13", 2030: "02-03" };
+
+/** The day of the month of the `n`th `weekday` (0 = Sunday) of `month` (1-12). */
+function nthWeekday(year: number, month: number, weekday: number, n: number): number {
+  const first = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
+  return 1 + ((weekday - first + 7) % 7) + (n - 1) * 7;
+}
+
+/**
+ * The season, every year, read in New York time (TCGplayer's own clock; UTC-5 in winter). Only shopping days everyone
+ * knows by name, each with a fixed rule, so nothing here needs a date to be announced first:
+ * - Black Friday (the day after US Thanksgiving, the fourth Thursday of November) through the weekend, then Cyber Monday;
+ *   in a year TCGplayer runs its own sale, BF_MODE has the slot first and this is only the fallback.
+ * - Christmas from 1 December; Green Monday (the second Monday of December); last orders from 14 December (standard US
+ *   delivery gets slow after mid-December); Boxing Day on the 26th, after Christmas to the 31st; the new year 1 to 7 January.
+ * - Lunar New Year's day and the two after it (LUNAR_NEW_YEAR), Valentine's Day 9 to 14 February, Singles Day on 11 November.
+ * - Everyday deals the rest of the year.
+ * A sale whose dates its organiser announces each year (Prime Day, Click Frenzy, EOFY, a partner's own sale) is never
+ * guessed here: it goes in as a site's OfferEvent, or BF_MODE, once the organiser has published it.
+ */
+export function offerPhase(now: number): OfferPhase {
+  const ny = new Date(now - 5 * 3600 * 1000);
+  const y = ny.getUTCFullYear();
+  const m = ny.getUTCMonth() + 1;
+  const d = ny.getUTCDate();
+  if (m === 11) {
+    const friday = nthWeekday(y, 11, 4, 4) + 1;
+    // The year BF_MODE ran TCGplayer's own sale, its end hands straight to Christmas (no second "Cyber Monday" chip).
+    if (y <= new Date(BF_MODE.end).getUTCFullYear()) return d >= friday ? "christmas" : d === 11 ? "singlesDay" : "everyday";
+    if (d >= friday && d < friday + 3) return "blackFriday";
+    if (d === friday + 3) return "cyberMonday";
+    if (d > friday + 3) return "christmas"; // after Cyber Monday, before New York's 1 December
+    if (d === 11) return "singlesDay";
+    return "everyday";
+  }
+  if (m === 12) {
+    if (d === 26) return "boxingDay";
+    if (d > 26) return "afterChristmas";
+    if (d === nthWeekday(y, 12, 1, 2)) return "greenMonday";
+    if (d >= 14) return "lastOrders";
+    return "christmas";
+  }
+  const lny = LUNAR_NEW_YEAR[y];
+  if (lny) {
+    const start = Date.UTC(y, Number(lny.slice(0, 2)) - 1, Number(lny.slice(3)));
+    const day = Date.UTC(y, m - 1, d);
+    if (day >= start && day < start + 3 * 86400_000) return "lunarNewYear";
+  }
+  if (m === 1 && d <= 7) return "newYear";
+  if (m === 2 && d >= 9 && d <= 14) return "valentines";
+  return "everyday";
+}
+
+/** A site's own dated event (a set's previews, a release): it takes the chip and the bar while it runs. */
+export type OfferEvent = {
+  /** ISO times; the event shows from `from` (inclusive) to `to` (exclusive). */
+  from: string;
+  to: string;
+  /** Chip text, e.g. "Legacy previews". */
+  label: string;
+  /** The bar's words, e.g. "Legacy preview season: pre-order prices across stores". */
+  title: string;
+  /** Our own page for it. */
+  href: string;
+};
+
+export function activeEvent(events: readonly OfferEvent[] | undefined, now: number): OfferEvent | null {
+  for (const e of events ?? []) if (now >= Date.parse(e.from) && now < Date.parse(e.to)) return e;
+  return null;
+}
+
+/**
+ * TCGplayer's standing offers, worded as TCGplayer's own help pages state them (checked 2026-11-28):
+ * - "If your Direct package is over $50 (before taxes and fees), and you are in the United States, your entire order ships
+ *   for free with TCGplayer Direct" (help.tcgplayer.com, "Buying from TCGplayer Direct").
+ * Change a line only after reading the page again, and remove it the day the page stops saying it.
+ */
+export const TCGPLAYER_STANDING = {
+  short: "Free US shipping over $50 with TCGplayer Direct",
+  long: "TCGplayer Direct ships free in the US on orders over $50.",
+};
+
+/** The card's headline and line for each season, around TCGplayer's standing offer. */
+export const TCG_OFFER_COPY: Record<OfferPhase, { head: string; line: string }> = {
+  christmas: { head: "Christmas gifts on TCGplayer", line: `${TCGPLAYER_STANDING.long} Some places to start:` },
+  greenMonday: { head: "Green Monday: order in time", line: `US delivery slows in late December. ${TCGPLAYER_STANDING.long} Start here:` },
+  lastOrders: { head: "Order soon for Christmas", line: `US delivery slows in late December. ${TCGPLAYER_STANDING.long} Start here:` },
+  boxingDay: { head: "Boxing Day: gift cards to spend?", line: `${TCGPLAYER_STANDING.long} Some places to start:` },
+  afterChristmas: { head: "Gift cards to spend?", line: `${TCGPLAYER_STANDING.long} Some places to start:` },
+  newYear: { head: "New year, new boxes", line: `${TCGPLAYER_STANDING.long} Some places to start:` },
+  lunarNewYear: { head: "Happy Lunar New Year", line: `${TCGPLAYER_STANDING.long} Some places to start:` },
+  valentines: { head: "A Valentine's gift they'll open", line: `${TCGPLAYER_STANDING.long} Some places to start:` },
+  singlesDay: { head: "Shopping on 11.11?", line: `Compare first. ${TCGPLAYER_STANDING.long} Some places to start:` },
+  blackFriday: { head: "Black Friday on TCGplayer", line: `Compare first. ${TCGPLAYER_STANDING.long} Some places to start:` },
+  cyberMonday: { head: "Cyber Monday on TCGplayer", line: `Compare first. ${TCGPLAYER_STANDING.long} Some places to start:` },
+  everyday: { head: "Free US shipping over $50", line: "On TCGplayer Direct orders. Some places to start:" },
+};
+
+/** How long the card's ✕ keeps it away once the sale is over: a week, then once a visit again. */
+export const OFFER_CLOSE_DAYS = 7;
