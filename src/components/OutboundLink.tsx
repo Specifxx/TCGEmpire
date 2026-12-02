@@ -148,6 +148,9 @@ export function OutboundLink({
    *    pre-order table's per-product line, a gallery's per-card links);
    *  - `ebay_fallback`: the card page / QuickView search shown when a market
    *    has no eBay row for the card;
+   *  - `ebay_last_known`: the card page's "last known" eBay listing shown
+   *    when the live eBay feed has expired with no fresh listing (2026-12-02,
+   *    stale-fallback work);
    *  - `ebay_cta`, `ebay_banner`, `ebay_picks`, `ebay_carousel`,
    *    `ebay_graded`: EbayBuyCta, EbayAd, EbayPicksLive, EbayAdCarouselLive and
    *    EbayGradedLive, which fired with no surface at all until then;
@@ -183,6 +186,7 @@ export function OutboundLink({
     | "ebay_panel"
     | "ebay_search"
     | "ebay_fallback"
+    | "ebay_last_known"
     | "tcg_fallback"
     | "ebay_cta"
     | "ebay_banner"
