@@ -20,6 +20,8 @@ import { buildWeeklyEmail, buyClicksBySite } from "@/lib/hq/weekly-email";
 import { bingLines, bingSubmitLines, loadBing, loadBingSubmit } from "@/lib/hq/bing";
 import { loadBuyClickCounts } from "@/lib/analytics/vercel";
 import { loadNetworkClicks } from "@/lib/analytics/click-networks";
+import { loadReportedClicks, reportedClicksText } from "@/lib/earnings/network-clicks";
+import { loadAmazonClicks } from "@/lib/earnings/amazon-clicks";
 import { loadSisterSignups, signupLines } from "@/lib/sister-alerts/report";
 import { loadSearchTest, searchTestInput } from "@/lib/earnings/search-test";
 import { abTestLines, loadAbTest } from "@/lib/earnings/ab-test";
@@ -54,7 +56,7 @@ async function handlePOST(req: Request) {
   const today = dayIn(Date.now());
   const weekFrom = addDays(today, -7);
   const weekTo = addDays(today, -1);
-  const [hq, report, sources, costs, clicks, buy, nets, searchTest, bing, bingSubmit, signups, abTest] = await Promise.all([
+  const [hq, report, sources, costs, clicks, buy, nets, searchTest, bing, bingSubmit, signups, abTest, reported] = await Promise.all([
     loadHq(true),
     getLatestReport(),
     within(loadEarnings(false), 25_000, null),
@@ -67,8 +69,9 @@ async function handlePOST(req: Request) {
     within(loadBingSubmit(), 10_000, null),
     within(loadSisterSignups(prisma), 10_000, null),
     within(loadAbTest(), 10_000, null),
+    within(loadReportedClicks(), 10_000, null),
   ]);
-  const money = sources && costs ? earningsDigest(sources, costs, today, `${origin}/admin/earnings`) : EARNINGS_UNAVAILABLE;
+  const money = sources && costs ? earningsDigest(sources, costs, today, `${origin}/admin/earnings`, reported) : EARNINGS_UNAVAILABLE;
   const vercel = costs?.find((c) => c.key === "vercel");
   const growthDetail = sources
     ? growthReportText(
@@ -84,7 +87,10 @@ async function handlePOST(req: Request) {
         .then(([amazon, top]) => sellingReportText(allItems(sources, [...amazon.values()]), top, today))
         .catch(() => null)
     : null;
-  const growthText = growthDetail && selling ? `${growthDetail}\n\n${selling}` : growthDetail;
+  const trackedAmazon = sources ? await loadAmazonClicks().catch(() => null) : null;
+  const reportedText = sources ? reportedClicksText(sources, reported, trackedAmazon?.sites, today) : null;
+  const growthParts = [growthDetail, reportedText, selling].filter(Boolean);
+  const growthText = growthDetail ? growthParts.join("\n\n") : growthDetail;
   const mail = buildWeeklyEmail({ hq, riftChecks: report?.results ?? [], money, growthText, siteUrl: origin, today, buyClicks: buy?.status === "ok" ? buyClicksBySite(buy.sites, weekFrom, weekTo) : null, trends: sources ? { visitors: visitorsWeek(buy?.status === "ok" ? buy.sites : [], today), earnings: earningsTrend(sources, today) } : null, networks: nets?.status === "ok" ? nets.sites : null, search: searchTestInput(searchTest, sources, today), abTests: abTestLines(abTest, today), bing: bingLines(bing), bingSubmit: bingSubmitLines(bingSubmit), signups: signupLines(signups) });
 
   const recipients = [...new Set([ownerEmail(), growthReportEmail()])];

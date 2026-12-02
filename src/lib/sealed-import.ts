@@ -843,7 +843,9 @@ export function classifySealed(title: string): string {
   // A CASE of Vault Bundles (TCGplayer "Radiance - Vault Bundle Case", ~US$1,600)
   // must not fall into the ~US$35 Bundle row below — it has no "booster" or
   // "display" beside "case", so the Booster Case rule above does not see it.
-  if (/(?:vault|bundle)\s*(?:bundle\s*)?case\b/.test(t)) return "Bundle Case";
+  // "Riftbound: Radiance: Vault Bundle Master Carton (x12 indv.)" (Progress CCG US, US$499.99) hit the bare `bundle` rule
+  // below and sat in the Vault Bundle row beside ~US$35 stores (2026-12-02): a master carton is a CASE of the product.
+  if (/(?:vault|bundle)\s*(?:bundle\s*)?(?:case\b|master\s*carton)/.test(t)) return "Bundle Case";
   if (/vault\s*bundle|\bvault\b|worlds\s*bundle|booster\s*bundle|\bbundle\b|gift\s*box/.test(t)) return "Bundle";
   if (/two[-\s]?player|starter|precon/.test(t)) return "Starter Set";
   if (/\btin\b/.test(t)) return "Tin";

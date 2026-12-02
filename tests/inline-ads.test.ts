@@ -59,7 +59,7 @@ test("one block per page: where it sits, and never on an article, a quick view o
   for (const f of ["src/components/QuickView.tsx", "src/components/SealedQuickView.tsx", "src/components/ArticleView.tsx"]) assert.doesNotMatch(code(f), /<InlineAds\b/, `${f}: no block here`);
   // The footer zone (InlineAdsZone) places it only where the page has none and never under Mediavine (articles, guides).
   const { inlineAdsAllowed } = await import("../src/lib/ad-routes");
-  for (const p of ["/", "/au", "/card/jinx", "/sealed/some-box", "/sets/origins", "/browse", "/blog/some-post", "/guides/some-guide", "/account"]) assert.equal(inlineAdsAllowed(p), false, p);
+  for (const p of ["/", "/au", "/card/jinx", "/sealed/some-box", "/sets/origins", "/browse", "/blog/some-post", "/guides/some-guide", "/admin"]) assert.equal(inlineAdsAllowed(p), false, p);
   for (const p of ["/sealed", "/movers", "/trade"]) assert.equal(inlineAdsAllowed(p), true, p);
 });
 

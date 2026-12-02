@@ -26759,6 +26759,16 @@ hundred bytes) for a day, with one in-flight compute per instance, and the seale
 inside another cache). The page's CDN day is unchanged. Its success read is buy clicks from these cards by 15 Dec
 (`box_ev_card` event, plus clicks per view).
 
+## 2026-12-02 — Every visitor sees the ads on every page
+
+Owner: "every single user must be able to see the ads", signed in and Premium included. The earlier Premium removal had left one gate:
+`AdRouteGate` hid the phone dock on Premium, account, sign-in, collection, watches, portfolio, profile and giveaway pages, and
+`lib/ad-routes.ts` kept the banners and gutter column off `/premium` (`SALES_ROUTES`) and off account, dashboard, profile, portfolio, watchlist
+and settings (`OWN_BLOCK`). All three are gone: `AdRouteGate` is deleted, `SALES_ROUTES` is empty, and only `/admin` stays bare. Policy and
+trust pages and the arcade keep their older exclusions. `lib/ad-free-paths.ts` stays only as the list where the giveaway PROMPT stands down.
+Unchanged: one prompt per visit, never while typing, no eBay in a pop-up, no Amazon in a pop-up or strip, Premium keeps all ads.
+`tests/ads-every-visitor.test.ts` pins that no ad component reads who the visitor is.
+
 ## 2026-12-03: Collection check-up test stopped (read)
 
 The two-week check-up test (2026-11-19, "Collection check-up test") is read and stopped. From 19 Nov to 3 Dec the
@@ -26782,3 +26792,36 @@ button) with the coloured buttons; Amazon (API price only, never any other numbe
 delivered total, then out of stock. The cheapest row, whichever it is, wears Best price; a store row never says "Best deal" or
 "Best store price" while a marketplace is cheaper. Affiliate links, tracking and `rel=sponsored` are untouched, and the rows stay
 in the server HTML. Pinned by each repo's row-order / price-rows / board tests.
+## 2026-12-02 — Top-pair A/B ends: no winner, the muted line stays (Head of Conversion)
+
+The card page's phone top-pair test (2026-11-19, `lib/top-pair.ts`) closed with no winner. Clickers per arm, summed to 1 Dec, were
+line 161 and pair 155 (p 0.74), and two more days could not move that under the 0.05 bar. Under the verdict rule the control stays:
+`topArm()` returns "line" for everyone. It is not ported to OP, the engine sites or TCG Prices. This also frees Rift for its single
+3 Dec test (the sealed page's phone buy bar, `lib/bar-test.ts`).
+
+## 2026-12-02 — Network-reported clicks: the networks' own click counts beside revenue (owner)
+
+Owner: track the clicks eBay Partner Network, TCGplayer (Impact) and Amazon themselves report, not only our own buy clicks, and let
+them drive the growth reading. What exists, checked first: EPN and Impact both have partner Reports APIs behind the keys the earnings
+read already holds (`EPN_ACCOUNT_SID`/`EPN_AUTH_TOKEN`, `IMPACT_ACCOUNT_SID`/`IMPACT_AUTH_TOKEN`); Amazon has none at our size, so its
+Clicks and Ordered Items columns ride on the daily Claude-in-Chrome read that already types the earnings in (`lib/earnings/amazon.ts`
+`day`/`id` lines take two optional numbers; the runbook and `read-report.js` in `/mnt/project-files/amazon/auto-earnings/` were updated).
+
+`lib/earnings/network-clicks.ts`: eBay Performance by Day and by Custom ID, Impact `partner_performance_by_day` and `_by_subid`
+(overridable with `EPN_CUSTOMID_REPORT`, `IMPACT_DAILY_REPORT`, `IMPACT_SUBID_REPORT`). The first read goes back 35 days; later reads
+re-read 7 and keep the older days. Per-tag reports are one request a day. Stored as `earnings:network-clicks` (Amazon per store as
+`earnings:amazon-net-clicks-<store>`), refreshed by `/api/cron/earnings-refresh`; the ops monitor's earnings list carries a
+`network-clicks` entry (RED after 12 hours). Counts only: no amount and no visitor.
+
+What it feeds: the dashboard section "Clicks the networks counted" (four weeks, week on week, conversion = orders / network clicks,
+earnings per click, a 14-day table, per-site rows by tag); the growth report's and Monday email's `NETWORK-REPORTED CLICKS` section;
+and one line per network in the earnings digest. Reconciliation compares the network's clicks with our tracked buy clicks, which
+`lib/earnings/amazon-clicks.ts` now counts for eBay and TCGplayer from the SAME Vercel `buy_click` queries as Amazon's (no extra
+requests; the largest key per network, never a sum). A ratio far under 1 means clicks are lost before the network; above 1 is normal
+because analytics under-counts.
+
+Honest limits: Amazon has one shared tracking ID, so it has no per-site clicks and no daily week-over-week by site; its orders are
+ordered items. Impact reports Dex/Rift/MTG sharedids partly in a blank row, so per-site TCGplayer clicks can read low. The click
+column names were NOT readable from the build environment (no keys there): they are matched loosely, and when a report answers rows
+with no readable click column the read fails with the column names it got (shown on the dashboard), the way the earnings read does.
+If that shows, fix `CLICK_COLS`/`ORDER_COLS`/`TAG_COLS` in `network-clicks.ts`. `tests/earnings-network-clicks.test.ts`.

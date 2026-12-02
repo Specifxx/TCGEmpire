@@ -6,6 +6,7 @@ import { liveRoute } from "@/lib/public-data/live-route";
 import { prisma } from "@/lib/db";
 import { earningsHealth, loadEarnings } from "@/lib/earnings/sources";
 import { costsHealth, loadCosts } from "@/lib/earnings/costs";
+import { loadReportedClicks, networkClicksHealth } from "@/lib/earnings/network-clicks";
 import { dayIn } from "@/lib/earnings/core";
 import { EARNINGS_MARKER, EARNINGS_UNAVAILABLE, earningsDigest, fillEarnings } from "@/lib/earnings/digest";
 
@@ -42,8 +43,8 @@ async function handleGET(req: Request) {
   // Capped at 20 s (this route has 30): a slow source leaves the earnings line out
   // rather than costing the rest of the report.
   const earnings = await Promise.race([
-    Promise.all([earningsHealth(), costsHealth()])
-      .then(([e, c]) => [...e, ...c])
+    Promise.all([earningsHealth(), costsHealth(), networkClicksHealth()])
+      .then(([e, c, n]) => [...e, ...c, ...n])
       .catch(() => undefined),
     new Promise<undefined>((r) => setTimeout(() => r(undefined), 20_000)),
   ]);
@@ -70,8 +71,8 @@ async function handlePOST(req: Request) {
   let mail: { html: string; text?: string } = { html, text };
   if (html.includes(EARNINGS_MARKER)) {
     const block = await Promise.race([
-      Promise.all([loadEarnings(false), loadCosts(false)])
-        .then(([sources, costs]) => earningsDigest(sources, costs, dayIn(Date.now()), `${new URL(req.url).origin}/admin/earnings`))
+      Promise.all([loadEarnings(false), loadCosts(false), loadReportedClicks().catch(() => null)])
+        .then(([sources, costs, net]) => earningsDigest(sources, costs, dayIn(Date.now()), `${new URL(req.url).origin}/admin/earnings`, net))
         .catch(() => EARNINGS_UNAVAILABLE),
       new Promise<typeof EARNINGS_UNAVAILABLE>((r) => setTimeout(() => r(EARNINGS_UNAVAILABLE), 20_000)),
     ]);

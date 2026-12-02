@@ -88,13 +88,10 @@ test("the footer zone renders only the one InlineAds block, never a banner (owne
   for (const gone of ["FooterAds", "EbayAd", "TcgplayerAd"]) assert.ok(!existsSync(join(ROOT, `src/components/${gone}.tsx`)), `${gone} is deleted`);
 });
 
-test("no ad block on /premium and below", async () => {
-  // 2026-10-22 (owner): a page selling an ad-free plan does not open on two ads.
-  // The early return above drops banners and line together, so the invariant holds.
+test("/premium carries the ad block like any page (owner, 2026-12-02)", async () => {
   const { SALES_ROUTES, adBlockAllowed: footerBannersAllowed } = await import("../src/lib/ad-routes");
-  assert.deepEqual([...SALES_ROUTES], ["/premium"]);
-  for (const p of ["/premium", "/premium/welcome", "/premium/start"]) assert.equal(footerBannersAllowed(p), false, p);
-  for (const p of ["/", "/trade", "/premiums", "/cards/jinx"]) assert.equal(footerBannersAllowed(p), true, p);
+  assert.deepEqual([...SALES_ROUTES], []);
+  for (const p of ["/premium", "/premium/welcome", "/premium/start", "/", "/trade", "/premiums", "/cards/jinx"]) assert.equal(footerBannersAllowed(p), true, p);
 });
 
 // ── Sitemap ─────────────────────────────────────────────────────────────────
