@@ -22,6 +22,7 @@ import { isPreorderSetCode } from "@/lib/constants";
 import { SealedWatchButton } from "./SealedWatchButton";
 import { PaidLinkTag } from "./AffiliateDisclosure";
 import { PIN_OUTLINE, pinMarketplaces, rowOutline } from "@/lib/market-rows";
+import { isCheckoutLink } from "@/lib/checkout-link";
 import { amazonFor, amazonSearchUrl, amazonSellsSealed } from "@/lib/amazon";
 import { sealedPath, sealedSlug } from "@/lib/sealed-slug";
 import { AmazonLiveSlot } from "./AmazonLiveSlot";
@@ -134,7 +135,7 @@ function SealedQuickViewModal({ group, currency, onClose }: { group: SealedGroup
               <div className="mt-2">
                 {lowest != null ? (
                   <>
-                    <div className="text-[11px] uppercase tracking-wide text-slate-500">Cheapest price</div>
+                    <div className="text-xs uppercase tracking-wide text-slate-500">Cheapest price</div>
                     <div className="num text-2xl font-extrabold text-accent">{fmt(lowest)}</div>
                   </>
                 ) : (
@@ -184,13 +185,18 @@ function SealedQuickViewModal({ group, currency, onClose }: { group: SealedGroup
 }
 
 /**
- * A sealed product's price comparison: every tracked store, eBay and TCGplayer pinned first (the cheaper on top), then
- * the rest by stock and price. Shared by the quick view and the product page, /sealed/<slug> (2026-11-03). `amazon` adds
- * a tagged search of the visitor's Amazon as the third pinned row, after eBay and TCGplayer (owner, 2026-11-03: "the
- * third row out of the three"), with Amazon's own price from the Creators API where the store's account has access
- * (AmazonLiveSlot, 2026-11-05): never ranked or the best price. The quick view carries the same tagged link (owner,
- * 2026-11-06: a visitor-opened view of this one product is the Associates policy's "pop-up windows in conjunction with
- * your Site promoting Products closely associated with the materials on your Site"), but never Amazon's price.
+ * A sealed product's price comparison: every tracked store, cheapest in-stock first. The quick view and the product
+ * page, /sealed/<slug> (2026-11-03), share this one order (mobile test BUG-02, 2026-12-02): the cheapest row leads,
+ * whoever it is, then the other stores in price order, and eBay, TCGplayer and Amazon sit under a labelled
+ * "Sponsored" block below them — never above the cheapest store. The quick view used to pin eBay and TCGplayer
+ * first; that read is now done and the pinned order is gone. `amazon` adds a tagged search of the visitor's Amazon
+ * in the Sponsored block (owner, 2026-11-03), with Amazon's own price from the Creators API where the store's
+ * account has access (AmazonLiveSlot, 2026-11-05): never ranked or the best price. The quick view carries the same
+ * tagged link (owner, 2026-11-06), but never Amazon's price.
+ *
+ * Prices here are the item price, and the list is sorted by that same price (mobile test BUG-05, 2026-12-02): the
+ * number a row shows is the number it is ranked by. Sealed offers carry no shipping figure, so there is no
+ * delivered total to rank by instead; the heading says so.
  */
 export function SealedOffers({ group, currency, amazon = false, source = "sealed-quickview" }: { group: SealedGroup; currency: string; amazon?: boolean; source?: "sealed-quickview" | "sealed-page" }) {
   const { country } = useCountry();
@@ -227,7 +233,6 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
   // row in the ranked list below.
   const shownFallbacks = [fallbackEbay, fallbackTcgplayer].filter((l): l is (typeof listings)[number] => l != null);
   const lead = (pin.tcgFirst ? [pin.tcgplayer, pin.ebay] : [pin.ebay, pin.tcgplayer]).filter((l): l is (typeof listings)[number] => l != null);
-  const shown = [...lead, ...listings.filter((l) => !lead.includes(l) && !shownFallbacks.includes(l))];
 
   const amazonStore = amazon && amazonSellsSealed(group) ? amazonFor(country) : null;
   const amazonHref = amazonStore ? amazonSearchUrl(country, riftboundEbayQuery(group.name), `${source}-amazon`) : null;
@@ -244,16 +249,16 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
     <AmazonCheckRow country={country} slug={sealedSlug(group.groupKey)} name={group.name} label={amazonStore.label} href={amazonHref} lookup={source === "sealed-page"} currency={currency} image={group.imageUrl} />
   ) : null;
 
-  const below = source === "sealed-page";
   const isMarketplace = (l: (typeof listings)[number]) => l.retailer.startsWith("ebay") || l.retailer.startsWith("tcgplayer");
   const storeRows = listings.filter((l) => !isMarketplace(l));
   const marketRest = listings.filter((l) => isMarketplace(l) && !lead.includes(l) && !shownFallbacks.includes(l));
-  // Positioning (owner, 2026-12-02): the cheapest row leads, whoever it is.
-  // On the product page the stores lead and the marketplaces sit under a
-  // labelled block below them — so when eBay or TCGplayer IS the cheapest,
-  // its row was buried under every store row even though it is the row the
-  // visitor came to decide on. Promote that one row to the top of the board,
-  // with its Best price mark; the other marketplace rows stay in the block.
+  // Positioning (owner, 2026-12-02; mobile test BUG-02): the cheapest row
+  // leads, whoever it is. The stores lead and the marketplaces sit under a
+  // labelled Sponsored block below them — so when eBay or TCGplayer IS the
+  // cheapest, its row was buried under every store row even though it is the
+  // row the visitor came to decide on. Promote that one row to the top of the
+  // board, with its Best price mark; the other marketplace rows stay in the
+  // block. Same order in the quick view and on the product page.
   const bestMarketplace = best && isMarketplace(best) ? best : null;
   const ebaySearchRow = (
           <li className={`-mx-2 flex items-center gap-3 px-2 py-2.5 ${PIN_OUTLINE.ebay}`}>
@@ -261,7 +266,7 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
               <div className="flex min-w-0 items-center gap-1.5">
                 <span className="truncate text-sm font-semibold text-white">eBay</span>
               </div>
-              <div className="flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
+              <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-500">
                 <span>Search current listings</span>
                 <PaidLinkTag />
               </div>
@@ -277,14 +282,21 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
   // time (owner, 2026-12-02). The price is the last one we recorded, never a
   // price you can pay today: no Best price mark, and no strike — the row is
   // still the listing, still linked, just last checked a while ago.
-  const fallbackRow = (l: (typeof listings)[number], label: string) => (
+  const fallbackRow = (l: (typeof listings)[number], label: string) => {
+    // Product page, not checkout (mobile test BUG-01, 2026-12-02): same as
+    // renderRow below. eBay/TCGplayer links are never checkout links, so
+    // this is a no-op for them today; the label logic stays so a checkout
+    // URL can never pass as a plain "View".
+    const href = affiliateUrl(l.url, l.retailer, "/sealed", { checkout: false });
+    const checkout = isCheckoutLink(href);
+    return (
     <li key={`stale-${l.retailer}`} data-stale-marketplace className={`-mx-2 flex items-center gap-3 px-2 py-3.5 ${PIN_OUTLINE.ebay}`}>
       <div className="min-w-0 flex-1">
         <div className="flex min-w-0 items-center gap-1.5">
           <span className="truncate text-sm font-semibold text-white">{label}</span>
           {l.retailer.startsWith("tcgplayer") ? <TcgSaleChip /> : null}
         </div>
-        <div className="flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
+        <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-500">
           <span>Last known price</span>
           <CheckedAgo iso={l.lastSeen} className="text-slate-500" />
           <PaidLinkTag />
@@ -292,7 +304,7 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
       </div>
       <div className="num text-right text-lg font-extrabold text-white">{fmt(l.priceCents)}</div>
       <OutboundLink
-        href={affiliateUrl(l.url, l.retailer, "/sealed")}
+        href={href}
         retailer={l.retailer}
         country={country}
         kind="sealed"
@@ -300,13 +312,21 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
         surface="sealed_stale"
         className="px-4 py-2 text-sm btn-buy"
       >
-        View →
+        {checkout ? "Go to checkout" : "View →"}
       </OutboundLink>
     </li>
-  );
+    );
+  };
 
-  // One store row; `after` adds the Amazon rows under the last pinned marketplace (the quick view's order).
-  const renderRow = (l: (typeof listings)[number], after = true) => {
+  // One store row. The link goes to the store's PRODUCT page, not its
+  // checkout (mobile test BUG-01, 2026-12-02): affiliateUrl() used to turn a
+  // Shopify product URL into a cart permalink that opens checkout with the
+  // item already in it, so a visitor landed on a payment form for a store
+  // they had never seen, without seeing the product first. Sealed rows opt
+  // out of that ({ checkout: false }); if the URL still IS a checkout URL,
+  // the button says so ("Go to checkout") instead of "View". The link opens
+  // in a new tab (OutboundLink, target _blank), so Back returns here.
+  const renderRow = (l: (typeof listings)[number]) => {
           const state = offerStock(l);
           const isOpen = state === "open";
           const isBest = l === best;
@@ -318,7 +338,10 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
           // Every other row keeps the compact size, so the board stays scannable and the best row stays the most prominent.
           const big = pinned || isBest;
           const noteHas = { ebay: true, tcgplayer: Boolean(pin.tcgplayer) };
-          return [
+          // The one href for this row: product page, affiliate-tagged.
+          const href = affiliateUrl(l.url, l.retailer, "/sealed", { checkout: false });
+          const checkout = isCheckoutLink(href);
+          return (
             <li key={`${l.retailer}|${l.url}`} data-stock={state} className={`flex items-center gap-3 ${big ? "py-3.5" : "py-2.5"}  ${(() => { const o = rowOutline({ cheapest: bt === "loud" && listings.length > 1, ebay: pinned && l === pin.ebay }); return o ? `-mx-2 px-2 ${o}` : ""; })()}`}>
               <div className="min-w-0 flex-1">
                 <div className={pinned ? "flex min-w-0 items-center gap-1.5" : "flex min-w-0 flex-wrap items-center gap-x-1.5"}>
@@ -331,16 +354,16 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
                   <StoreVote url={l.url} name={l.retailerName} className="shrink-0 text-slate-400" />
                 </div>
                 {bt === "plain" && <BestPriceNote has={noteHas} />}
-                <div className="flex flex-wrap items-center gap-x-2 text-[11px]">
+                <div className="flex flex-wrap items-center gap-x-2 text-xs">
                   <span className={isOpen ? "text-up" : "text-slate-500"}>● {offerStockLabel(state, preorder)}</span>
                   {isBest && bt !== "plain" && <span className="font-semibold text-gold sm:hidden">Best price</span>}
                   {bt === "plain" && <BestPriceTag className="sm:hidden" />}
                   <CheckedAgo iso={l.lastSeen} className="text-slate-500" />
-                  {isOpen && <StoreCodeChip href={l.url} className="text-[10px]" />}
+                  {isOpen && <StoreCodeChip href={l.url} className="text-xs" />}
                   {isOpen && (
                     <CartAddButton
                       inline
-                      href={affiliateUrl(l.url, l.retailer, "/sealed")}
+                      href={href}
                       productUrl={l.url}
                       storeName={l.retailerName}
                       title={group.name}
@@ -360,7 +383,7 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
               </div>
               {isOpen && (
                 <CartAddButton
-                  href={affiliateUrl(l.url, l.retailer, "/sealed")}
+                  href={href}
                   productUrl={l.url}
                   storeName={l.retailerName}
                   title={group.name}
@@ -371,7 +394,7 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
                 />
               )}
               <OutboundLink
-                href={affiliateUrl(l.url, l.retailer, "/sealed")}
+                href={href}
                 retailer={l.retailer}
                 country={country}
                 kind="sealed"
@@ -383,17 +406,15 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
                     : "px-3 py-1.5 text-xs text-slate-500 underline-offset-2 hover:underline"
                 }
               >
-                View →
+                {checkout ? "Go to checkout" : "View →"}
               </OutboundLink>
-            </li>,
-            after && lead.length && l === lead[lead.length - 1] ? amazonRow : null,
-            after && lead.length && l === lead[lead.length - 1] ? checkRow : null,
-          ];
+            </li>
+          );
   };
 
   return (
     <>
-    <div className="mb-1 px-1 text-xs font-semibold uppercase tracking-wide text-slate-400">Price comparison</div>
+    <div className="mb-1 px-1 text-xs font-semibold uppercase tracking-wide text-slate-400">Price comparison · Sorted by price, cheapest first</div>
     {listings.length === 0 ? (
       <div className="p-4 text-center text-sm text-slate-400">
         <p>No store is listing this right now.</p>
@@ -407,40 +428,28 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
       </div>
     ) : (
       <ul className="divide-y divide-ink-800">
-        {below ? (
-          // The product page (owner's UX review, 2026-11-24, P1 10): the stores lead, in the stock-then-price order, and
-          // eBay, TCGplayer and Amazon sit under a labelled "Marketplaces · Ad" block below them — EXCEPT the cheapest
-          // row when it is a marketplace row: that one leads the whole board (owner, 2026-12-02), because it is the row
-          // the visitor came to decide on, and burying it under the stores hid the best price. The quick view keeps
-          // the pinned order until its own read.
-          <>
-            {bestMarketplace && renderRow(bestMarketplace, false)}
-            {storeRows.map((l) => renderRow(l, false))}
-            <li className="pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wide text-slate-400" data-marketplaces>
-              Marketplaces <span className="font-normal normal-case text-slate-500">· Ad, paid links</span>
-            </li>
-            {!pin.ebay && fallbackEbay ? fallbackRow(fallbackEbay, "eBay") : !pin.ebay && ebaySearchRow}
-            {lead.filter((l) => l !== bestMarketplace).map((l) => renderRow(l, false))}
-            {!pin.tcgplayer && fallbackTcgplayer && fallbackRow(fallbackTcgplayer, "TCGplayer")}
-            {amazonRow}
-            {checkRow}
-            {marketRest.map((l) => renderRow(l, false))}
-          </>
-        ) : (
-          <>
-            {!pin.ebay && fallbackEbay ? fallbackRow(fallbackEbay, "eBay") : !pin.ebay && ebaySearchRow}
-            {/* Amazon is the second row, right under eBay (owner, 2026-11-06). */}
-            {!pin.ebay && amazonRow}
-            {!pin.ebay && checkRow}
-            {shown.map((l) => renderRow(l))}
-            {!pin.tcgplayer && fallbackTcgplayer && fallbackRow(fallbackTcgplayer, "TCGplayer")}
-          </>
-        )}
+        {/* One order on both surfaces (mobile test BUG-02, 2026-12-02): the
+            cheapest row leads, whoever it is, then the other stores in
+            price order, and eBay, TCGplayer and Amazon sit under a labelled
+            "Sponsored" block below them — never above the cheapest store.
+            The quick view's old pinned order (eBay/TCGplayer first) is gone;
+            that read is now done. */}
+        {bestMarketplace && renderRow(bestMarketplace)}
+        {storeRows.map((l) => renderRow(l))}
+        <li className="pb-1 pt-4 text-xs font-semibold uppercase tracking-wide text-slate-400" data-marketplaces>
+          Marketplaces · Sponsored <span className="font-normal normal-case text-slate-500">— paid links</span>
+        </li>
+        {!pin.ebay && fallbackEbay ? fallbackRow(fallbackEbay, "eBay") : !pin.ebay && ebaySearchRow}
+        {lead.filter((l) => l !== bestMarketplace).map((l) => renderRow(l))}
+        {!pin.tcgplayer && fallbackTcgplayer && fallbackRow(fallbackTcgplayer, "TCGplayer")}
+        {amazonRow}
+        {checkRow}
+        {marketRest.map((l) => renderRow(l))}
       </ul>
     )}
 
     {listings.length > 0 && (
-      <p className="mt-2 border-t border-ink-800 pt-2 text-right text-[11px]">
+      <p className="mt-2 border-t border-ink-800 pt-2 text-right text-xs">
         <OutboundLink href={ebayHref} retailer="ebay_sealed_search" country={country} kind="sealed" pageType="sealed" surface="ebay_search" className="font-semibold text-brand-400 hover:underline">
           Search eBay for more listings →
         </OutboundLink>

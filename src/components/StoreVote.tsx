@@ -127,7 +127,11 @@ const btn: CSSProperties = {
   display: "inline-flex",
   alignItems: "center",
   gap: 3,
-  padding: "2px 4px",
+  // Bigger tap targets (mobile test BUG-07, 2026-12-02): the thumbs were a
+  // 2px-padded ~15px hit area, the smallest control on a price row. 28px
+  // tall fits inside the row without stretching it; 44px would.
+  padding: "6px 8px",
+  minHeight: 28,
   margin: 0,
   border: 0,
   borderRadius: 6,
@@ -198,7 +202,7 @@ export function StoreVote({ url, name, className }: { url: string | null | undef
   return (
     <span
       className={className}
-      style={{ display: "inline-flex", alignItems: "center", gap: 2, verticalAlign: "middle", whiteSpace: "nowrap", fontSize: 11, lineHeight: 1 }}
+      style={{ display: "inline-flex", alignItems: "center", gap: 2, verticalAlign: "middle", whiteSpace: "nowrap", fontSize: 12, lineHeight: 1 }}
       data-store-vote={key}
     >
       {trusted && (
