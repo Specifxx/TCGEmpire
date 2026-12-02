@@ -120,7 +120,7 @@
     },
     "OGN|Booster Box": {
       "AU": 32500,
-      "CA": 21000,
+      "CA": 20439,
       "EU": 6497,
       "SG": 26000,
       "UK": 14500,
@@ -134,7 +134,7 @@
     },
     "OGN|Booster Pack": {
       "AU": 1600,
-      "CA": 975,
+      "CA": 937,
       "EU": 549,
       "UK": 700,
       "US": 500
@@ -275,7 +275,7 @@
     },
     "RAD|Pre-Rift Kit": {
       "AU": 5000,
-      "CA": 3448,
+      "CA": 3446,
       "EU": 2500,
       "UK": 2495,
       "US": 2217
@@ -286,7 +286,7 @@
       "EU": 1200,
       "SG": 3257,
       "UK": 1615,
-      "US": 1058
+      "US": 1102
     },
     "RAD|Showdown Decks Display": {
       "AU": 5200,
@@ -353,7 +353,7 @@
     },
     "SFD|Booster Pack": {
       "AU": 1400,
-      "CA": 1028,
+      "CA": 995,
       "EU": 355,
       "US": 600
     },
@@ -441,7 +441,7 @@
     },
     "UNL|Booster Box": {
       "AU": 23999,
-      "CA": 21743,
+      "CA": 21755,
       "EU": 8999,
       "SG": 25000,
       "UK": 9899,
@@ -451,7 +451,7 @@
       "AU": 144999,
       "EU": 55000,
       "UK": 71994,
-      "US": 89999
+      "US": 92975
     },
     "UNL|Booster Pack": {
       "AU": 1100,
@@ -508,7 +508,7 @@
     },
     "UNL|Pre-Rift Kit": {
       "AU": 6900,
-      "CA": 5915,
+      "CA": 5910,
       "EU": 2999,
       "UK": 5500,
       "US": 3298
@@ -532,14 +532,14 @@
       "EU": 8800,
       "SG": 15000,
       "UK": 7999,
-      "US": 10280
+      "US": 10995
     },
     "VEN|Booster Case": {
       "AU": 125870,
       "CA": 96999,
       "EU": 59690,
       "UK": 54995,
-      "US": 66893
+      "US": 66890
     },
     "VEN|Booster Pack": {
       "AU": 1000,
@@ -551,7 +551,7 @@
     },
     "VEN|Bundle": {
       "AU": 6499,
-      "CA": 5895,
+      "CA": 5395,
       "EU": 2900,
       "UK": 2974,
       "US": 3200
@@ -587,7 +587,7 @@
     },
     "VEN|Showdown Decks Display": {
       "AU": 4499,
-      "CA": 16999,
+      "CA": 4995,
       "US": 4280
     },
     "VEN|Sleeved Booster": {
@@ -620,8 +620,8 @@
     },
     "giftoftheriftbundle": {
       "AU": 34500,
-      "CA": 17499,
-      "EU": 11404,
+      "CA": 16374,
+      "EU": 10999,
       "UK": 10999,
       "US": 9999
     },
@@ -740,7 +740,7 @@
     },
     "riftboundxkdacouturecollectionsealedprom": {
       "CA": 35000,
-      "US": 25200
+      "US": 42646
     },
     "riftboundxt12025worldschampionsignaturee": {
       "EU": 100000
