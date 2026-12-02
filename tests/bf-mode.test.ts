@@ -44,7 +44,8 @@ test("the LAST CHANCE card never navigates by itself, counts down off the sale's
   const src = readFileSync("src/components/TcgSalePopup.tsx", "utf8");
   assert.match(src, /BF_MODE\.end - Date\.now\(\)/);
   assert.match(src, /typingTarget\(document\.activeElement\)/);
-  assert.match(src, /prefers-reduced-motion/);
+  // Calm (owner, 2026-11-30): nothing flashes, moves or turns red.
+  assert.doesNotMatch(src, /animation|@keyframes|#e11d2e/);
   assert.doesNotMatch(src, /window\.open|location\.(href|assign|replace)\s*=/);
 });
 

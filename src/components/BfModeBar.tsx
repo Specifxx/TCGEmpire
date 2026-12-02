@@ -76,7 +76,7 @@ export function BfModeBar({
     on ? { kind: "bf", phase: serverPhase } : read(serverNow ?? Date.now(), evergreen),
   );
   const [closed, setClosed] = useState(false);
-  // The final stretch of TCGplayer's sale (lib/bf-mode.ts lastChanceOn): the chip flashes LAST CHANCE on the sites that carry the sale link.
+  // The final stretch of TCGplayer's sale (lib/bf-mode.ts lastChanceOn): the chip says "Cyber Monday · last day" (calm, no flashing: owner, 2026-11-30) on the sites that carry the sale link.
   const [lastChance, setLastChance] = useState(false);
   useEffect(() => {
     const now = Date.now();
@@ -99,7 +99,7 @@ export function BfModeBar({
   if (closed) return null;
   const offer = shown.kind === "offer" ? shown : null;
   const last = lastChance && !offer;
-  const chip = last ? "Last chance" : offer ? offer.event?.label ?? OFFER_PHASE_LABEL[offer.phase] : BF_PHASE_LABEL[shown.kind === "bf" ? shown.phase : "blackFriday"];
+  const chip = last ? "Cyber Monday · last day" : offer ? offer.event?.label ?? OFFER_PHASE_LABEL[offer.phase] : BF_PHASE_LABEL[shown.kind === "bf" ? shown.phase : "blackFriday"];
   const chipShort = offer ? offer.event?.label ?? OFFER_PHASE_SHORT[offer.phase] : chip;
   const link = offer
     ? offer.event?.href ?? evergreen?.hrefs?.[offer.phase] ?? evergreen!.href
@@ -118,23 +118,23 @@ export function BfModeBar({
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1.5 px-4 py-2 pr-11 text-center text-sm">
         <a href={link} className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1" style={{ color: "#fff", textDecoration: "none" }}>
           <span
-            className={`rounded px-1.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider${last ? " bf-lc-chip" : ""}`}
-            style={last ? { background: "#e11d2e", color: "#fff" } : { background: "#ffd400", color: "#0b0b0c" }}
+            className="rounded px-1.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider"
+            style={{ background: "#ffd400", color: "#0b0b0c" }}
           >
             <span className="sm:hidden">{chipShort}</span>
             <span className="hidden sm:inline">{chip}</span>
           </span>
           <b>{words}</b>
           {sub ? <span className="hidden md:inline" style={{ color: "#d4d4d8" }}>{sub}</span> : null}
-          <span className="rounded-full px-3 py-0.5 font-bold" style={{ background: "#ffd400", color: "#0b0b0c" }}>
+          <span className="font-semibold underline underline-offset-2" style={{ color: "#fff" }}>
             {button} →
           </span>
         </a>
-        {paid ? <span className="text-xs sm:text-sm" style={{ color: "#d4d4d8" }}>{paid}</span> : null}
+        {/* The partner's paid link is the bar's button and our own page a plain underlined link (owner, 2026-12-01: "make the
+            see the deals underlined and the ad the actual button"). The "Ad" label stays inside the button. */}
+        {paid ? <span data-bar-ad="" className="text-xs sm:text-sm">{paid}</span> : null}
+        <style>{`[data-bar-ad] a{display:inline-block;border-radius:9999px;padding:4px 14px;background:#ffd400;color:#0b0b0c!important;font-weight:800;text-decoration:none!important;line-height:1.3;box-shadow:0 1px 0 rgba(0,0,0,.35)}[data-bar-ad] a *{color:#0b0b0c!important}[data-bar-ad] a:hover{background:#ffe14d}`}</style>
       </div>
-      {last ? (
-        <style>{`.bf-lc-chip{animation:bf-lc-flash .7s steps(2,jump-none) infinite}@keyframes bf-lc-flash{0%{background:#e11d2e;color:#fff}50%{background:#ffd400;color:#0b0b0c}100%{background:#ffd400;color:#0b0b0c}}@media (prefers-reduced-motion:reduce){.bf-lc-chip{animation:none}}`}</style>
-      ) : null}
       <button
         type="button"
         aria-label={`Hide the ${chip} bar`}

@@ -48,16 +48,16 @@ test("the paid alert step runs AFTER the sealed import, and the paid route runs 
   assert.match(sealed, /sealedWatchCeiling\(user \? premiumTierOf\(user\) : null\)/, "the Plus cap (and Premium's sanity ceiling) is honoured in the run too");
 });
 
-test("the tier table carries both watches before Ad-free, from the constants; the copy version is bumped", () => {
+test("the tier table carries both watches, from the constants; the copy version is bumped", () => {
   const features = TIER_COMPARISON.map((r) => r.feature);
   const sealed = TIER_COMPARISON.find((r) => r.feature.startsWith("Sealed watches"))!;
   const deck = TIER_COMPARISON.find((r) => r.feature.startsWith("Deck price watch"))!;
   assert.ok(sealed && deck);
   assert.deepEqual([sealed.account, sealed.plus, sealed.premium], [`${FREE_SEALED_WATCH_LIMIT} product`, `${SEALED_WATCH_LIMIT_PLUS} products`, "Unlimited"]);
   assert.deepEqual([deck.account, deck.plus, deck.premium], [false, false, true]);
-  // Sealed then deck watches, then (2026-10-09) the history, graded and auction rows, then Ad-free.
+  // Sealed then deck watches, then (2026-10-09) the history, graded and auction rows, last.
   assert.ok(features.indexOf(sealed.feature) < features.indexOf(deck.feature) && features.indexOf(deck.feature) < features.length - 1);
-  assert.equal(features[features.length - 1], "Ad-free experience");
+  assert.ok(!features.includes("Ad-free experience"), "no ad-free row (owner, 2026-12-01)");
   // "nudges-2026-09-29" since the value-first nudges, then "trial-2026-09-30" for the $1 first month (DECISIONS.md, "A $1 first month for both tiers"),
   // then "signup-inline-2026-09-30" when the sign-up slider was removed ("The sign-up slider is gone"); plans and prices unchanged;
   // then "search-caps-2026-10-09" when search was metered again and the plans gained history, graded and auction rows.

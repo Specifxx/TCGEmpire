@@ -11,6 +11,8 @@ import { CinematicHero } from "@/components/home/CinematicHero";
 import { HomeSections } from "@/components/home/HomeSections";
 import { HomeFeaturedListing } from "@/components/home/HomeFeaturedListing";
 import { GiveawayHomeBanner } from "@/components/giveaway/GiveawayHomeBanner";
+import { UsCheapestRow } from "@/components/UsCheapestRow";
+import { getUsRowPick } from "@/lib/us-row-pick";
 import { YourCardsToday } from "@/components/home/YourCardsToday";
 import { RIOT_DRAWINGS } from "@/lib/riot-drawings";
 import { EditorialHub } from "@/components/home/EditorialHub";
@@ -322,6 +324,8 @@ export default async function HomePage() {
   const popularCards = rankItems(popularPool, cardFacts, HOME_DEMAND).slice(0, 12);
   // One memoised aggregate; null (hidden) until 100 real ratings exist.
   const rating = await getSiteRating();
+  // The US buy-row A/B (lib/us-row.ts): its product, read from the self-caching US sealed groups.
+  const usRowPick = await getUsRowPick();
   const storeCount = statsByCountry[country].stores;
   const storeWord = storeCount === 1 ? "store" : "stores";
   // Per-market Top Deals/movers, so HomeSections' sections can localise
@@ -341,6 +345,9 @@ export default async function HomePage() {
         freshnessAt={freshnessAt}
         rating={rating}
       />
+
+      {/* "Cheapest in the US now" (US buy-row A/B from 3 Dec, lib/us-row.ts): US visitors only, browser only, half of them. */}
+      <UsCheapestRow pick={usRowPick} page="home" />
 
       {/* The giveaway, right under the hero while it is open (owner, 2026-11-22: "we got to feature it on our homepage"). */}
       <GiveawayHomeBanner />

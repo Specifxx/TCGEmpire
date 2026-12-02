@@ -173,7 +173,7 @@ export function SubscriptionActions({
             <p className="mt-1 text-[11px] text-slate-500">
               Takes effect now. The unused part of this period is credited against your next invoice; Best
               Basket&apos;s store-by-store plans go back to {FREE_PLANS_PER_MONTH} a month, Demand Finder locks, and target alerts go back to{" "}
-              {PLUS_TARGET_ALERT_LIMIT} cards. Plus stays ad-free.
+              {PLUS_TARGET_ALERT_LIMIT} cards. 
             </p>
           </div>
         )}

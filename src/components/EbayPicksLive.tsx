@@ -3,7 +3,6 @@
 import { OutboundLink } from "./OutboundLink";
 import { EbayBuyCta } from "./EbayBuyCta";
 import { AffiliateDisclosure } from "./AffiliateDisclosure";
-import { usePremium } from "./PremiumProvider";
 import { useCountry } from "./CountryProvider";
 import { formatMoney } from "@/lib/format";
 import { ebayImg, ebaySrcSet } from "@/lib/ebay";
@@ -92,9 +91,9 @@ export function EbayPicksLive({
   pageType?: string;
 }) {
   const { country } = useCountry();
-  const adFree = usePremium();
-  // Plus and Premium are ad-free everywhere else on the site; this is an ad.
-  if (adFree) return null;
+  // Premium members see this too (owner, 2026-12-02: Premium sees all ads,
+  // including eBay rows). No ad-free gate here, and no data-ad-placement
+  // marker for one to hide under.
 
   const items = selectPicks(listings, country, MAX_TILES);
 
@@ -106,7 +105,7 @@ export function EbayPicksLive({
   }
 
   return (
-    <section data-ad-placement="" className={className} aria-label={heading}>
+    <section data-ad="" className={className} aria-label={heading}>
       <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1">
         <EbayMark className="text-sm" />
         <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">

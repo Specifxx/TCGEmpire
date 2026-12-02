@@ -125,9 +125,7 @@ export default function PrivacyPage() {
               <code className="rounded bg-ink-800 px-1 text-xs">theme</code> light or dark mode (a year
               each); <code className="rounded bg-ink-800 px-1 text-xs">eur_display</code> remembers whether
               UK store prices are shown in pounds or euros, set when you are placed in the UK market (a
-              year);{" "}
-              <code className="rounded bg-ink-800 px-1 text-xs">rc_adfree</code> stops ads loading
-              for {TIER_NAMES.plus} and {TIER_NAMES.premium} members (a month, renewed while you are one).
+              year).
             </li>
             <li>
               <strong className="text-white">Sign-up attribution</strong> —{" "}

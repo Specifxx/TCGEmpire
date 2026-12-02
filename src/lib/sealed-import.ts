@@ -783,6 +783,10 @@ export function classifySealed(title: string): string {
   // image map, put a picture of two decks on the booster-box tile. Any future
   // "<something> Display" that isn't a booster display needs a rule up here too.
   if (/showdown\s*decks?/.test(t)) return /\bdisplay\b/.test(t) ? "Showdown Decks Display" : "Showdown Decks";
+  // "Riftbound: Radiance: Starter Deck: Evelynn vs Seraphine Display (x 4 indv.)" (Progress CCG US, US$57.88) hit the
+  // `\bdisplay\b` catch-all and published as the set's Booster Box beside the real ~US$100+ displays (wrong-price
+  // report, 2026-11-30). A head-to-head "starter deck <a> vs <b>" pair is the Showdown Decks product, as above.
+  if (/starter\s*(?:deck|set)/.test(t) && /\bvs\.?\s/.test(t)) return /\bdisplay\b/.test(t) ? "Showdown Decks Display" : "Showdown Decks";
   if (/sleeved\s*booster/.test(t)) return /\[set of|art\s*bundle/.test(t) ? "Sleeved Booster (Art Set)" : "Sleeved Booster";
   // `booster case` — the plainest way anyone writes it — was NOT in this
   // alternation until 2026-09-20, so "League of Legends Riftbound TCG: Origins
@@ -1501,8 +1505,16 @@ export async function refreshTcgplayerSealed(): Promise<number> {
       inStock: true,
     });
   }
-  await prisma.sealedListing.deleteMany({ where: { retailer: "tcgplayer" } });
-  if (rows.length) await prisma.sealedListing.createMany({ data: rows });
+  // Keep the last TCGplayer prices when there is no fresh data (owner,
+  // 2026-12-02): a run that fetches nothing must not wipe the rows the pages
+  // show — an empty result is "no new data", not "TCGplayer has nothing".
+  // Only replace the stored rows once the fresh set is built.
+  if (rows.length) {
+    await prisma.sealedListing.deleteMany({ where: { retailer: "tcgplayer" } });
+    await prisma.sealedListing.createMany({ data: rows });
+  } else {
+    console.warn("TCGplayer sealed: no products this run — keeping the last stored rows.");
+  }
   console.log(`TCGplayer sealed: ${rows.length} products.`);
   await recordUnknownSets(unknownSets);
   return rows.length;

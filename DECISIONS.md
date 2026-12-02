@@ -26643,3 +26643,65 @@ alerts); it lacked one place to say "none of it". Now:
 - `sendEmail` and `sendViaBrevo` refuse any `marketing` send with no `List-Unsubscribe` header and no https `unsubUrl`
   (`withListUnsubscribe`), so a new campaign can never go out without an opt-out. Every existing marketing call site now passes its
   unsubscribe page; the welcome and checkout-recovery emails link `/profile#email`. These campaigns stay off (`MARKETING_EMAIL_OFF`).
+
+## 2026-11-30 — US buy row, 50/50 from 3 Dec
+
+The owner's US-first strategy (2026-11-22) and the US growth plan of 19 Nov (item 2): US visitors land on pages with no price to
+click (the home page, blog posts, shared Hot 40 snapshots) and clicked buy 7.5 times per 100 against 23 in Australia (14-21 Nov).
+`UsCheapestRow` (lib/us-row.ts) shows ONE line under the page's opening on those three pages: "Cheapest in the US now", the newest
+released set's booster box at its cheapest open US offer (else the released box most US stores have open), its price, the US store
+count and a Buy button to that store. US visitors only (CountryProvider's market), browser only (nothing in the server HTML), 50/50
+in localStorage `us-row`, and nothing runs before 3 Dec 00:00 UTC (`US_ROW_START`), when the rift-top-pair and ebay-pop reads end,
+so it cannot touch them. buy_click already carries the 16 properties Vercel keeps, so the arm rides two events of its own:
+`us_row_seen {arm, page}` (exposure, both arms) and `us_row_click {arm, page}` (any outbound click by an exposed visitor). Read
+17 Dec: clickers per exposed visitor per arm, humans only (ops/ab-daily/RULES.md). Keep: make usRowArm() return "row"; drop: "off".
+The product comes from the self-caching US sealed groups, so no new query and no page's revalidate moves. `tests/us-row.test.ts`.
+
+## 2026-11-30 — Set pages get a US buyer's read
+
+The US growth plan of 19 Nov, item 4 ("money pages beat the #1 guide"), under the owner's US-first strategy (2026-11-22). A
+released set's page, on its US view (the HTML baseline; a `?market=` page pinned elsewhere has none), gains one section under the
+price board: "Buying <set> in the US: box price vs MSRP". It shows the booster box's cheapest open US offer against the published
+US MSRP (lib/msrp.ts, as the sealed pages use), the five cheapest US stores with each price's gap to the cheapest and when we last
+read it, the set's five dearest cards at their cheapest US price, and ONE verdict sentence picked by a fixed rule from those figures
+(`usVerdict`: at/under MSRP, up to 15% over, more than 15% over, no MSRP, no box). Everything comes from the self-caching US sealed
+groups and the page's own price guide: no new query, no revalidate change, nothing read about the visitor (tests/card-cdn.test.ts).
+A missing figure drops its line; nothing is guessed. Read positions and clicks on the set pages 9 Dec. `tests/set-us-read.test.ts`.
+
+## 2026-11-30 — A script with no ALPN (the 26 Nov TCGplayer click flood)
+
+Impact counted 43,552 TCGplayer clicks on 26 Nov and 25,462 on 27 Nov, against a normal 1-2k a day, and sales did not move.
+Most of the clicks came from the Dex, Rift, MTG and OP links. To TCGplayer, our conversion rate looks broken.
+
+**What the data showed.** Vercel's firewall, last 24 hours on 30 Nov:
+- Dex's `/go` had 46,700 requests. 32,600 of them came from ONE TLS fingerprint, JA4 `t13d131100_f57a46bbacb6_f50d94e863eb`, from Alibaba, Tencent and BytePlus clouds, under rotating Chrome User-Agents. Dex logged only ~350 `go_click` events that day, so none of those requests looked like a click on our page.
+- On MTG's `/out/tcgplayer` (861 requests), 60 came from our own `CompareEmpireAffiliateAudit` crawler. It is deliberately NOT a bot: the weekly gap audit checks that it gets the tag, and would fail red if we untagged it.
+
+The `00` at the end of the JA4's first part means the client offered no ALPN. No browser does that: every browser offers h2 or http/1.1.
+
+**The rule** (`lib/bot-click.ts`, `tests/bot-click-ja4.test.ts`): `looksLikeBot` is now also true for a request whose `x-vercel-ja4-digest` shows no ALPN AND either (a) carries no `Sec-Fetch-Mode` at all (a script, not a browser), or (b) has exactly the flood fingerprint above and lacks the signs of a click on our page (`Accept-Language` missing, or `Sec-Fetch-Site` not same-origin or same-site).
+
+No ALPN alone untags nobody: an office proxy that re-terminates TLS can drop ALPN for a real person, and that person's browser still sends fetch metadata. The owner's rule of 22 Nov, zero false negatives on people, holds: a person's own browser always offers ALPN, and a person behind such a proxy keeps the tag unless their request matches the flood fingerprint exactly AND arrives from off our pages. Without the digest header (dev, tests, another host) the rule does nothing.
+
+A bot is still sent on to the page it asked for, untagged, so Impact never counts it as our click.
+
+**Not done here.** A Mac "Chrome/150" crawler on hosting networks (Datacamp, Web2Objects, EGIHosting) offers ALPN h2 and made 462 of MTG's 861 `/out/tcgplayer` requests. It still passes, because nothing it sends proves it is not a person. Read the firewall again on 4 Dec before adding a rule for it.
+
+## 2026-12-01 — Premium keeps the ads (owner)
+
+The owner found that "no ads" was a Premium perk while every new account was on a free pass or the free week, so those visitors saw no eBay or TCGplayer links at all. Those ads are useful to a buyer and are the sites' income, so **no tier is ad-free**.
+
+`/api/me` now publishes `adFree: false` for everyone; the `rc_adfree` hint boot script and its cookie no longer pause ads, and `syncAdFree(false)` clears an old cookie. Every placement still reads the one flag, so the line can move again. Every "ad-free" / "no ads" line was taken off the Premium page, dialog, tier tables, plan cards, emails, gift pass, articles and llms.txt. The same change shipped to OP Compare and every shared-Premium sister site (their `data-adfree` hint is never set). The existing rules still hold: one pop-up a visit, never while typing, no eBay or Amazon in pop-ups.
+## 2026-12-01: The hub's layout lives in code (owner: "tidy up our discord and make it much nicer and modern")
+
+`src/lib/discord/hub-layout.ts` lists the hub's categories and rooms by id: an emoji, a dot and the old name
+("⚡・pokemon"), one-line topics, three categories (START HERE, DEALS & RESTOCKS, GAMES). `discord-hub-tidy.yml` reads
+the server and the plan (`read`) or applies it (`apply`). It only renames, re-describes and moves listed rooms; it
+never deletes a channel, a message or a role, and a room it does not list stays as it is. Every script posts by id,
+so a rename breaks nothing. The #sealed-sniper topic discloses its eBay and TCGplayer affiliate links.
+
+## 2026-12-01: The sale bar's paid link is its button
+
+Owner (1 Dec): "make the see the deals underlined and the ad the actual button for all sites". The partner link (eBay Daily Deals or
+TCGplayer's standing offer) is the yellow pill with its "Ad" label inside; our own deals page is an underlined link. Released urgently on the
+owner's go (decision card, 1 Dec 07:36 UTC).

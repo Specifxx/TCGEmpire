@@ -270,22 +270,22 @@ test("the gate sells the plan that unlocks the list (Premium while Plus is off s
   // Plus unlocks the list, but Plus is off sale since 2026-10-23: the copy
   // names ENTRY_TIER_NAME ("Premium" now), never a hard-coded "Plus".
   assert.doesNotMatch(src, /Plus shows every/, "no hard-coded Plus pitch");
-  assert.match(src, /\{ENTRY_TIER_NAME\} shows every one with no ads/);
+  assert.match(src, /\{ENTRY_TIER_NAME\} shows every one/);
   assert.doesNotMatch(src, /price: "0"|"@type": "Offer"/, "no WebApplication offer at price 0");
-  assert.match(src, /no ads on any page|removes ads/i, "a surface that describes Plus says it is ad-free");
+  assert.doesNotMatch(src, /no ads|ad-free/i, "no surface sells ad-free (owner, 2026-12-01)");
   // …and so does the gate line itself, not only the FAQ (QA, 2026-09-25).
   const gate = src.slice(src.indexOf("more ranked picks"), src.indexOf('surface="gate:rising"'));
-  assert.match(gate, /no ads/i, "the Rising gate line says Plus is ad-free");
+  assert.doesNotMatch(gate, /no ads/i, "the Rising gate line sells no ad-free");
 });
 
-test("every Plus gate line and free nudge says Plus is ad-free", async () => {
+test("no Plus gate line or free nudge sells ad-free", async () => {
   const nudge = await import("../src/lib/premium-nudge");
-  assert.match(nudge.PLUS_GATE_LINE, /no ads/i, "Deal Finder's gate and teaser line");
+  assert.doesNotMatch(nudge.PLUS_GATE_LINE, /no ads/i, "Deal Finder's gate and teaser line");
   const n = { watched: { deals: 0, dealsFree: 0, rising: 3, risingFree: 1 }, owned: { deals: 0, dealsFree: 0, rising: 0, risingFree: 0 }, example: null };
-  assert.match(nudge.nudgeCopy(n, "watched")!.line, /Premium shows every pick, with no ads\./, "the Rising nudge (Plus off sale since 2026-10-23)");
+  assert.match(nudge.nudgeCopy(n, "watched")!.line, /Premium shows every pick\./, "the Rising nudge (Plus off sale since 2026-10-23)");
   const df = code("src/app/tools/deal-finder/page.tsx");
   const faq = df.slice(df.indexOf('q: "Do I need to pay to use it?"'));
-  assert.match(faq.slice(0, 600), /ads off every page/, "Deal Finder's pricing FAQ");
+  assert.doesNotMatch(faq.slice(0, 600), /ads off every page/, "Deal Finder's pricing FAQ sells no ad-free");
 });
 
 test("a failed load reads 'temporarily unavailable', never 'no price history yet'", () => {

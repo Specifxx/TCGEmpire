@@ -7,8 +7,8 @@
 // wait. It takes the visit's one prompt slot (`slotKey`, each site's own) and stands down when another prompt already has it.
 // The links are drawn by the site with its own tagged helpers (`children`). It never opens a window and never navigates by
 // itself.
-// LAST CHANCE (owner, 2026-11-30, the sale's final day): from BF_MODE.lastChance to the sale's end the card turns bright, moves and
-// counts down to the second. Same rules: once a visit, never while typing, no backdrop, ✕ keeps it away for 6 hours (it deliberately ignores the earlier "closed for good": the final push is a new message, owner 2026-11-30), reduced motion
+// LAST DAY (owner, 2026-11-30, the sale's final day): from BF_MODE.lastChance to the sale's end the card is a bigger, calm
+// Cyber Monday card with the time left (no flashing, no red, no movement: owner, 2026-11-30, "way too salesy"). Same rules: once a visit, never while typing, no backdrop, ✕ keeps it away for 6 hours (it deliberately ignores the earlier "closed for good": the final push is a new message, owner 2026-11-30), reduced motion
 // stops the movement, and it removes itself when the countdown reaches zero.
 // After the sale (owner, 2026-11-28: "keep the banners going and the pop-ups going"), the same card keeps its slot all year with
 // the offer calendar's words (lib/offer-calendar.ts): the season and TCGplayer's own standing offer, never an invented discount.
@@ -65,6 +65,7 @@ export function TcgSalePopup({
   slotKey,
   dealsHref,
   offerHref,
+  gifts,
   children,
 }: {
   /** The site's own one-prompt-a-visit sessionStorage key. */
@@ -73,6 +74,9 @@ export function TcgSalePopup({
   dealsHref: string;
   /** Our own deals page once the sale is over (defaults to `dealsHref`). */
   offerHref?: string;
+  /** Christmas gift ideas (owner, 2026-12-01: "the site should be poised around Christmas … pop-ups … with suggestions"): tagged
+   *  TCGplayer searches drawn by the site, each an <a> holding a <b> title and a <span> note. Shown only in the Christmas phases. */
+  gifts?: ReactNode;
   /** Two or three tagged TCGplayer links, drawn by the site. */
   children: ReactNode;
 }) {
@@ -173,80 +177,124 @@ export function TcgSalePopup({
   }
   if (!open) return null;
   if (last) {
+    // Calm and big (owner, 2026-11-30: "way too salesy … get rid of all the flashing … don't make it red … make it a really big
+    // pop-up, and make the colors more tame"; "it's not Black Friday, it's Cyber Monday"). Nothing moves or flashes, no red, no marquee: a large,
+    // readable white card in the corner (a full-width sheet on a phone), still no backdrop and nothing blocked.
+    const hours = Math.floor(left / 3600e3);
+    const mins = Math.floor((left % 3600e3) / 60e3);
     return (
       <aside
         data-tcg-sale-popup=""
         data-tcg-last-chance=""
         role="dialog"
         aria-modal="false"
-        aria-label="Last chance: TCGplayer's 10% store credit sale ends 30 Nov"
-        className="tcg-last-chance"
+        aria-label="Cyber Monday: TCGplayer's 10% store credit sale ends today"
         style={{
           position: "fixed",
           zIndex: 60,
           left: "max(12px, env(safe-area-inset-left))",
           right: "max(12px, env(safe-area-inset-right))",
           bottom: "max(12px, env(safe-area-inset-bottom))",
-          maxWidth: 380,
+          maxWidth: 480,
           marginLeft: "auto",
-          background: "#0b0b0c",
-          color: "#fff",
-          borderRadius: 12,
-          overflow: "hidden",
-          fontSize: 14,
-          lineHeight: 1.4,
+          background: "#ffffff",
+          color: "#18181b",
+          border: "1px solid #e4e4e7",
+          borderRadius: 16,
+          boxShadow: "0 12px 40px rgba(15,23,42,.18)",
+          padding: "20px 22px 18px",
+          fontSize: 15,
+          lineHeight: 1.5,
         }}
       >
-        <div aria-hidden="true" className="tcg-lc-marquee">
-          <div className="tcg-lc-track">
-            {Array.from({ length: 8 }, (_, i) => (
-              <span key={i}>LAST CHANCE ★ LAST CHANCE ★ LAST CHANCE ★ </span>
-            ))}
-          </div>
-        </div>
         <button
           type="button"
-          aria-label="Close the last chance card"
+          aria-label="Close the Cyber Monday card"
           onClick={close}
-          style={{ position: "absolute", top: 28, right: 4, width: 32, height: 32, borderRadius: 999, color: "#d4d4d8", background: "transparent", zIndex: 2 }}
+          style={{ position: "absolute", top: 10, right: 10, width: 36, height: 36, borderRadius: 999, color: "#52525b", background: "transparent", fontSize: 16 }}
         >
           ✕
         </button>
-        <div style={{ padding: "10px 16px 12px" }}>
-          <p style={{ display: "flex", alignItems: "center", gap: 8, margin: 0, paddingRight: 30 }}>
-            <span className="tcg-lc-pulse" style={{ background: "#ffd400", color: "#0b0b0c", borderRadius: 4, padding: "1px 6px", fontSize: 11, fontWeight: 800, letterSpacing: ".05em", textTransform: "uppercase" }}>
-              Ends 30 Nov
-            </span>
-            <span style={{ color: "#a1a1aa", fontSize: 12 }}>Ad · TCGplayer</span>
-          </p>
-          <p style={{ margin: "8px 0 2px", fontSize: 20, lineHeight: 1.2, fontWeight: 900 }}>Last chance: 10% back in TCGplayer store credit</p>
-          <p style={{ margin: 0, color: "#d4d4d8", fontSize: 13 }}>On TCGplayer orders until 11PM Monday 30 Nov, New York time.</p>
-          <p className="tcg-lc-count" style={{ margin: "10px 0 0", display: "flex", alignItems: "baseline", gap: 8 }}>
-            <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: ".06em", textTransform: "uppercase", color: "#ff5a5f" }}>Sale ends in</span>
-            <span data-tcg-countdown="" style={{ fontSize: 24, fontWeight: 900, color: "#ffd400", fontVariantNumeric: "tabular-nums" }}>
-              {formatCountdown(left)}
-            </span>
-          </p>
-          <div className="tcg-sale-popup-links" style={{ display: "flex", flexWrap: "wrap", gap: 6, margin: "10px 0 8px" }}>
-            {children}
-          </div>
-          <a href={bfHref(dealsHref, phase)} style={{ color: "#ffd400", fontSize: 13, fontWeight: 700 }}>
-            Or compare store prices first →
-          </a>
+        <p style={{ display: "flex", alignItems: "center", gap: 8, margin: 0, paddingRight: 36 }}>
+          <span style={{ background: "#e0e7ff", color: "#1e3a8a", borderRadius: 6, padding: "2px 8px", fontSize: 12, fontWeight: 700 }}>
+            Cyber Monday · last day
+          </span>
+          <span style={{ color: "#71717a", fontSize: 12 }}>Ad · TCGplayer</span>
+        </p>
+        <p style={{ margin: "12px 0 4px", fontSize: 24, lineHeight: 1.25, fontWeight: 800 }}>10% back in TCGplayer store credit</p>
+        <p style={{ margin: 0, color: "#3f3f46", fontSize: 15 }}>
+          On TCGplayer orders until 11PM Monday 30 Nov, New York time
+          <span data-tcg-countdown="" style={{ color: "#52525b", fontVariantNumeric: "tabular-nums" }}>
+            {` (about ${hours > 0 ? `${hours}h ` : ""}${mins}m left)`}
+          </span>
+          . Some places to start:
+        </p>
+        <div className="tcg-sale-popup-links" style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "14px 0 12px" }}>
+          {children}
         </div>
-        <style>{`
-.tcg-last-chance{border:3px solid #ffd400;animation:tcg-lc-border 1s steps(2,jump-none) infinite}
-.tcg-lc-marquee{background:#e11d2e;color:#fff;overflow:hidden;white-space:nowrap;font-weight:900;font-size:13px;letter-spacing:.08em;height:24px;line-height:24px}
-.tcg-lc-track{display:inline-block;animation:tcg-lc-scroll 14s linear infinite}
-.tcg-lc-pulse{animation:tcg-lc-pulse .8s ease-in-out infinite alternate}
-.tcg-lc-count span:last-child{animation:tcg-lc-pulse .8s ease-in-out infinite alternate}
-.tcg-sale-popup-links a{display:inline-block;background:#ffd400;color:#0b0b0c;border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px;text-decoration:none}
-.tcg-sale-popup-links a:hover{background:#ffe34d}
-@keyframes tcg-lc-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes tcg-lc-border{0%{border-color:#ffd400}50%{border-color:#e11d2e}100%{border-color:#e11d2e}}
-@keyframes tcg-lc-pulse{from{transform:scale(1)}to{transform:scale(1.08)}}
-@media (prefers-reduced-motion:reduce){.tcg-last-chance,.tcg-lc-track,.tcg-lc-pulse,.tcg-lc-count span:last-child{animation:none}.tcg-lc-track{display:block}}
-`}</style>
+        <a href={bfHref(dealsHref, phase)} style={{ color: "#1d4ed8", fontSize: 14, fontWeight: 600 }}>
+          Or compare store prices first →
+        </a>
+        <style>{`.tcg-sale-popup-links a{display:inline-block;background:#eef2ff;color:#1e3a8a;border:1px solid #c7d2fe;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;text-decoration:none}.tcg-sale-popup-links a:hover{background:#e0e7ff}`}</style>
+      </aside>
+    );
+  }
+  if (offer && gifts && (offer === "christmas" || offer === "greenMonday" || offer === "lastOrders")) {
+    // The Christmas gift guide (owner, 2026-12-01): a big, calm card with four gift ideas, each a tagged TCGplayer search. The words
+    // claim only TCGplayer's standing offer (TCG_OFFER_COPY); no invented discount, no countdown, nothing that flashes or moves.
+    const xmas = TCG_OFFER_COPY[offer];
+    return (
+      <aside
+        data-tcg-sale-popup=""
+        data-tcg-offer={offer}
+        data-tcg-gifts=""
+        role="dialog"
+        aria-modal="false"
+        aria-label={`TCGplayer: ${xmas.head}`}
+        style={{
+          position: "fixed",
+          zIndex: 60,
+          left: "max(12px, env(safe-area-inset-left))",
+          right: "max(12px, env(safe-area-inset-right))",
+          bottom: "max(12px, env(safe-area-inset-bottom))",
+          maxWidth: 520,
+          maxHeight: "calc(100vh - 24px)",
+          overflowY: "auto",
+          marginLeft: "auto",
+          background: "#ffffff",
+          color: "#18181b",
+          border: "1px solid #e4e4e7",
+          borderTop: "4px solid #166534",
+          borderRadius: 16,
+          boxShadow: "0 12px 40px rgba(15,23,42,.18)",
+          padding: "18px 20px 16px",
+          fontSize: 15,
+          lineHeight: 1.45,
+        }}
+      >
+        <button
+          type="button"
+          aria-label="Close the Christmas gift ideas"
+          onClick={close}
+          style={{ position: "absolute", top: 10, right: 10, width: 36, height: 36, borderRadius: 999, color: "#52525b", background: "transparent", fontSize: 16 }}
+        >
+          ✕
+        </button>
+        <p style={{ display: "flex", alignItems: "center", gap: 8, margin: 0, paddingRight: 36 }}>
+          <span style={{ background: "#dcfce7", color: "#166534", borderRadius: 6, padding: "2px 8px", fontSize: 12, fontWeight: 700 }}>
+            {OFFER_PHASE_SHORT[offer]} gift ideas
+          </span>
+          <span style={{ color: "#71717a", fontSize: 12 }}>Ad · TCGplayer</span>
+        </p>
+        <p style={{ margin: "10px 0 4px", fontSize: 22, lineHeight: 1.25, fontWeight: 800 }}>{xmas.head}</p>
+        <p style={{ margin: 0, color: "#3f3f46", fontSize: 14 }}>{xmas.line}</p>
+        <div className="tcg-gift-grid" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8, margin: "14px 0 12px" }}>
+          {gifts}
+        </div>
+        <a href={offerHref ?? dealsHref} style={{ color: "#1d4ed8", fontSize: 14, fontWeight: 600 }}>
+          Or compare store prices first →
+        </a>
+        <style>{`.tcg-gift-grid a{display:flex;flex-direction:column;gap:2px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;color:#18181b;text-decoration:none}.tcg-gift-grid a:hover{border-color:#166534;background:#f0fdf4}.tcg-gift-grid b{font-size:14px;font-weight:700;color:#14532d}.tcg-gift-grid span{font-size:12.5px;color:#52525b;line-height:1.35}`}</style>
       </aside>
     );
   }
@@ -266,14 +314,14 @@ export function TcgSalePopup({
         left: "max(12px, env(safe-area-inset-left))",
         right: "max(12px, env(safe-area-inset-right))",
         bottom: "max(12px, env(safe-area-inset-bottom))",
-        maxWidth: 360,
+        maxWidth: 440,
         marginLeft: "auto",
-        background: "#0b0b0c",
-        color: "#fff",
-        border: "1px solid #27272a",
-        borderRadius: 10,
-        boxShadow: "0 10px 30px rgba(0,0,0,.35)",
-        padding: "14px 16px 12px",
+        background: "#ffffff",
+        color: "#18181b",
+        border: "1px solid #e4e4e7",
+        borderRadius: 14,
+        boxShadow: "0 12px 40px rgba(15,23,42,.18)",
+        padding: "18px 20px 16px",
         fontSize: 14,
         lineHeight: 1.4,
       }}
@@ -282,27 +330,27 @@ export function TcgSalePopup({
         type="button"
         aria-label={offer ? "Close the TCGplayer card" : "Close the TCGplayer sale card"}
         onClick={close}
-        style={{ position: "absolute", top: 6, right: 6, width: 32, height: 32, borderRadius: 999, color: "#a1a1aa", background: "transparent" }}
+        style={{ position: "absolute", top: 6, right: 6, width: 32, height: 32, borderRadius: 999, color: "#52525b", background: "transparent" }}
       >
         ✕
       </button>
       <p style={{ display: "flex", alignItems: "center", gap: 8, margin: 0, paddingRight: 28 }}>
-        <span style={{ background: "#ffd400", color: "#0b0b0c", borderRadius: 4, padding: "1px 6px", fontSize: 11, fontWeight: 800, letterSpacing: ".05em", textTransform: "uppercase" }}>
+        <span style={{ background: "#e0e7ff", color: "#1e3a8a", borderRadius: 6, padding: "2px 8px", fontSize: 12, fontWeight: 700 }}>
           {label}
         </span>
-        <span style={{ color: "#a1a1aa", fontSize: 12 }}>Ad · TCGplayer</span>
+        <span style={{ color: "#71717a", fontSize: 12 }}>Ad · TCGplayer</span>
       </p>
-      <p style={{ margin: "8px 0 2px", fontSize: 17, fontWeight: 800 }}>{copy ? copy.head : "10% back in TCGplayer store credit"}</p>
-      <p style={{ margin: 0, color: "#d4d4d8", fontSize: 13 }}>
+      <p style={{ margin: "10px 0 4px", fontSize: 21, lineHeight: 1.25, fontWeight: 800 }}>{copy ? copy.head : "10% back in TCGplayer store credit"}</p>
+      <p style={{ margin: 0, color: "#3f3f46", fontSize: 14 }}>
         {copy ? copy.line : "On TCGplayer orders until 11PM Monday 30 Nov, New York time. Some places to start:"}
       </p>
       <div className="tcg-sale-popup-links" style={{ display: "flex", flexWrap: "wrap", gap: 6, margin: "10px 0 8px" }}>
         {children}
       </div>
-      <a href={offer ? offerHref ?? dealsHref : bfHref(dealsHref, phase)} style={{ color: "#ffd400", fontSize: 13, fontWeight: 700 }}>
+      <a href={offer ? offerHref ?? dealsHref : bfHref(dealsHref, phase)} style={{ color: "#1d4ed8", fontSize: 14, fontWeight: 600 }}>
         Or compare store prices first →
       </a>
-      <style>{`.tcg-sale-popup-links a{display:inline-block;background:#ffd400;color:#0b0b0c;border-radius:999px;padding:5px 11px;font-weight:700;font-size:13px;text-decoration:none}.tcg-sale-popup-links a:hover{background:#ffe34d}`}</style>
+      <style>{`.tcg-sale-popup-links a{display:inline-block;background:#eef2ff;color:#1e3a8a;border:1px solid #c7d2fe;border-radius:999px;padding:7px 13px;font-weight:600;font-size:14px;text-decoration:none}.tcg-sale-popup-links a:hover{background:#e0e7ff}`}</style>
     </aside>
   );
 }

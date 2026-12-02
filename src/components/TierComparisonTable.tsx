@@ -58,7 +58,6 @@
 //                        Premium's without limit and shares the
 //                        FREE_PLANS_PER_MONTH allowance below it;
 //                        SET_GAP_CHUNK cards a plan (2026-09-29)
-//   Ad-free              /api/me adFree = isPremium(user) — any paid tier
 //   Watchlist, Portfolio lib/free-limits.ts: a free account adds up to
 //                        FREE_WATCHLIST_LIMIT / FREE_PORTFOLIO_LIMIT distinct
 //                        cards (api/alerts/watchlist, api/alerts/subscribe,
@@ -69,11 +68,13 @@
 // Finder, Rising Sealed and the Condition Impact Calculator left the product,
 // each 301'd to the free page that now carries its useful part
 // (next.config.js), and the Bulk Pricer's paste-a-list pricing folded into the
-// free /deck — so their rows are gone, not ticked for everyone. Plus is "no
-// ads, every deal, and an email naming the store when a card you watch hits
-// your price"; Premium is "buy your whole list for less, and see what players
-// are hunting for". Demand Finder left the same morning and came back that
-// day as a Premium row (owner: Plus was "not much different to premium").
+// free /deck — so their rows are gone, not ticked for everyone. Plus is "every
+// deal, and an email naming the store when a card you watch hits your price";
+// Premium is "buy your whole list for less, and see what players are hunting
+// for". There is deliberately no ad-free row: Premium sees all ads (owner,
+// 2026-12-02), so "no ads" is not a Premium benefit any more. Demand Finder
+// left the same morning and came back that day as a Premium row (owner: Plus
+// was "not much different to premium").
 //
 // NO "NO ACCOUNT" COLUMN (2026-09-22, owner's call). It had four columns doing
 // the work of three: signed-out and free-account differ on exactly two rows
@@ -192,7 +193,6 @@ export const TIER_COMPARISON: TierRow[] = [
   // 2026-09-25 (owner's call — DECISIONS.md, "Plus is ad-free again"): with
   // the half-price intro, $2.49/mo Plus is the entry tier, and "no ads" is
   // the most broadly understood reason to pay anything at all. Kept LAST.
-  { feature: "Ad-free experience", account: false, plus: true, premium: true },
 ];
 
 export function TierCell({ v, dialog = false }: { v: boolean | string; dialog?: boolean }) {

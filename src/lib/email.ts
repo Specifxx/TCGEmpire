@@ -1364,10 +1364,10 @@ export async function sendTrialEndingNoChargeEmail(
 // The list is the 2026-09-25 lineup in buyer's words (the rows of
 // TierComparisonTable's TIER_COMPARISON a payment changes) — kept as a
 // separate plain-string list because an email template has no business
-// importing React component modules. It leads with "No ads on any page",
-// Plus's headline, and names no retired tool (tests/ad-free-tier.test.ts).
+// importing React component modules. It names no retired tool, and no ad-free
+// benefit: Premium sees all ads (owner, 2026-12-02), so "no ads" is not a
+// Premium feature any more (tests/ad-free-tier.test.ts).
 const CHECKOUT_RECOVERY_TOOLS = [
-  "No ads on any page",
   "Every deal: the full Deal Finder and Rising Cards lists",
   "An email naming the store when a card you watch hits your target price",
   "No limit on your watchlist or portfolio, so a whole set fits in the set checklist",
@@ -1415,8 +1415,8 @@ export function buildCheckoutRecoveryEmail(
       : "Buying a whole deck? Premium adds Best Basket's store-by-store plan and Demand Finder, on the same page.";
   const bothPitch =
     PLUS_ON_SALE || tier === "plus"
-      ? "Plus and Premium are both ad-free and show every deal; Premium also works out the cheapest way to buy a whole want-list or decklist, postage included."
-      : "Premium is ad-free, shows every deal, and works out the cheapest way to buy a whole want-list or decklist, postage included.";
+      ? "Plus and Premium both show every deal; Premium also works out the cheapest way to buy a whole want-list or decklist, postage included."
+      : "Premium shows every deal and works out the cheapest way to buy a whole want-list or decklist, postage included.";
   const inner = `
     <tr><td style="padding:8px 32px 4px;font-size:14px;line-height:1.6;color:#b8c0cc">
       You started signing up for RiftCompare ${name} but didn't finish checkout. ${trialLine} ${bothPitch} ${otherPlan}
@@ -1501,7 +1501,6 @@ export function buildWelcomeEmail(opts: WelcomeEmailOpts): { subject: string; he
         <div style="font-size:13px;line-height:1.55;color:#d8cfa8">
           <strong style="color:#f3c969">Want every deal, not just the top three?</strong> ${PLUS_ON_SALE ? "Plus and Premium both come with" : "Premium comes with"}:
           <ul style="margin:6px 0;padding-left:18px">
-            <li>No ads on any page</li>
             <li>No limit on your watchlist or portfolio, so a whole set fits in the set checklist</li>
             <li>Every deal: the full Deal Finder and Rising Cards lists</li>
             <li>An email naming the store when a card you watch hits your target price</li>
@@ -1576,16 +1575,15 @@ export function buildTrialWelcomeEmail(opts: TrialWelcomeEmailOpts): { subject: 
     </td></tr>
     ${/* FIRST since 2026-10-12: trialists with an alert or a collection cancelled 13% of the time, those with neither 38% (trial-cancel-report). */ ""}
     ${step(1, "Start here: watch the cards you want", `Watch a card and tell us what you'd pay. After every price update we check every tracked store in your country and email you the store when it's there. ${link("/browse", "Find&nbsp;cards&nbsp;→")} ${link("/watching", "Your&nbsp;watchlist&nbsp;→")}`)}
-    ${step(2, "No ads on any page", `Every page is ad-free from now on, on the website and in the app. Nothing to switch on.`)}
-    ${step(3, "Every deal, not just three", `The full Deal Finder lists: every card underpriced vs TCGplayer or vs eBay at a real store, which you can narrow to only the cards you watch or own. ${link("/tools/deal-finder?mine=watch", "Deal&nbsp;Finder&nbsp;→")}`)}
-    ${step(4, "Watch a sealed product", `Tap the heart on a box: we email you when it is back in stock after selling out everywhere, at RRP, or at your price. Stores are checked ${SEALED_CHECK_CADENCE}, and each email says when. ${link("/sealed", "Sealed&nbsp;products&nbsp;→")}`)}
-    ${step(5, "Track a whole set", `Your binder has no card limit now, so a whole set fits. The set checklist shows what's missing and the cheapest listing for each card, before postage. ${link("/portfolio/sets", "Set&nbsp;checklist&nbsp;→")}`)}
+    ${step(2, "Every deal, not just three", `The full Deal Finder lists: every card underpriced vs TCGplayer or vs eBay at a real store, which you can narrow to only the cards you watch or own. ${link("/tools/deal-finder?mine=watch", "Deal&nbsp;Finder&nbsp;→")}`)}
+    ${step(3, "Watch a sealed product", `Tap the heart on a box: we email you when it is back in stock after selling out everywhere, at RRP, or at your price. Stores are checked ${SEALED_CHECK_CADENCE}, and each email says when. ${link("/sealed", "Sealed&nbsp;products&nbsp;→")}`)}
+    ${step(4, "Track a whole set", `Your binder has no card limit now, so a whole set fits. The set checklist shows what's missing and the cheapest listing for each card, before postage. ${link("/portfolio/sets", "Set&nbsp;checklist&nbsp;→")}`)}
     ${
       opts.planName === "Plus"
         ? ""
-        : `${step(6, "Watch a whole deck's price", `Save a list from Best Basket or the deck pricer with the delivered price you'd pay; we re-price it after every update and email you when it's there. ${link("/tools/best-basket", "Best&nbsp;Basket&nbsp;→")}`)}
-    ${step(7, "Buy a whole list for less", `Send a decklist, your watchlist or the rest of a set to Best Basket, skip the copies you own, choose the lowest condition you'll accept, and get the cheapest delivered order. ${link("/tools/best-basket", "Best&nbsp;Basket&nbsp;→")}`)}
-    ${step(8, "See what people are searching for", `Demand Finder ranks the cards most searched and most viewed over the last 7 or 30 days. ${link("/tools/demand", "Demand&nbsp;Finder&nbsp;→")}`)}`
+        : `${step(5, "Watch a whole deck's price", `Save a list from Best Basket or the deck pricer with the delivered price you'd pay; we re-price it after every update and email you when it's there. ${link("/tools/best-basket", "Best&nbsp;Basket&nbsp;→")}`)}
+    ${step(6, "Buy a whole list for less", `Send a decklist, your watchlist or the rest of a set to Best Basket, skip the copies you own, choose the lowest condition you'll accept, and get the cheapest delivered order. ${link("/tools/best-basket", "Best&nbsp;Basket&nbsp;→")}`)}
+    ${step(7, "See what people are searching for", `Demand Finder ranks the cards most searched and most viewed over the last 7 or 30 days. ${link("/tools/demand", "Demand&nbsp;Finder&nbsp;→")}`)}`
     }
     <tr><td style="padding:10px 32px 22px;font-size:13px;line-height:1.55;color:#8b95a5">
       Manage or cancel any time: ${link("/premium", "your account page")}.
@@ -1741,13 +1739,14 @@ function priceDropTierLine(tier: PremiumTierKey): string {
 }
 
 // What each tier includes — the 2026-09-25 lineup as TierComparisonTable and
-// PremiumPricingCards state it (Plus leads with "no ads": tests/ad-free-tier.test.ts).
-export const PRICE_DROP_PLUS_INCLUDES = `No ads on any page, every deal in Deal Finder (including "only my cards"), the full Rising Cards list, target-price alerts on up to ${PLUS_TARGET_ALERT_LIMIT} cards, and sealed watches on up to ${SEALED_WATCH_LIMIT_PLUS} products (back in stock, at RRP, or at your price).`;
+// PremiumPricingCards state it. No ad-free benefit is listed: Premium sees
+// all ads (owner, 2026-12-02) (tests/ad-free-tier.test.ts).
+export const PRICE_DROP_PLUS_INCLUDES = `Every deal in Deal Finder (including "only my cards"), the full Rising Cards list, target-price alerts on up to ${PLUS_TARGET_ALERT_LIMIT} cards, and sealed watches on up to ${SEALED_WATCH_LIMIT_PLUS} products (back in stock, at RRP, or at your price).`;
 // While Plus is off sale (PLUS_ON_SALE, 2026-10-23) the email sells Premium
 // alone, so Premium's line names everything rather than "everything in Plus".
 export const PRICE_DROP_PREMIUM_INCLUDES = PLUS_ON_SALE
   ? `Everything in Plus, plus unlimited target-price alerts and sealed watches, a deck price watch (up to ${DECK_WATCH_LIMIT} saved lists re-priced delivered after every price update, emailed at your price), Best Basket's store-by-store plan and Buy this list for your deck or watchlist, and Demand Finder: the cards players search for and open most.`
-  : `No ads on any page, every deal in Deal Finder (including "only my cards"), the full Rising Cards list, unlimited target-price alerts and sealed watches (back in stock, at RRP, or at your price), a deck price watch (up to ${DECK_WATCH_LIMIT} saved lists re-priced delivered after every price update, emailed at your price), Best Basket's store-by-store plan and Buy this list for your deck or watchlist, and Demand Finder: the cards players search for and open most.`;
+  : `Every deal in Deal Finder (including "only my cards"), the full Rising Cards list, unlimited target-price alerts and sealed watches (back in stock, at RRP, or at your price), a deck price watch (up to ${DECK_WATCH_LIMIT} saved lists re-priced delivered after every price update, emailed at your price), Best Basket's store-by-store plan and Buy this list for your deck or watchlist, and Demand Finder: the cards players search for and open most.`;
 
 // The feature list, one row each: title, one line, link. Facts only, each one a
 // Premium feature as /premium states it.
@@ -1759,7 +1758,6 @@ function premiumEmailFeatures(): { icon: string; title: string; line: string; ur
     { icon: "🔔", title: "Unlimited price alerts and sealed watches", line: "An email when a card hits your price, or sealed is back in stock or at RRP.", url: t.alerts },
     { icon: "🧺", title: "Best Basket and deck price watch", line: `The cheapest store-by-store plan for your deck, and up to ${DECK_WATCH_LIMIT} saved lists re-priced after every update.`, url: t.basket },
     { icon: "📈", title: "Demand Finder and the full Rising Cards list", line: "The cards players search for and open most, before the price moves.", url: t.demand },
-    { icon: "🚫", title: "No ads on any page", line: "The whole site, clean.", url: priceDropLinks().compare },
   ];
 }
 
@@ -2026,7 +2024,7 @@ export function buildPremiumWinbackEmail(opts: PremiumWinbackEmailOpts): { subje
     </td></tr>
     <tr><td style="padding:4px 32px 4px;font-size:14px;line-height:1.6;color:#b8c0cc">
       You joined RiftCompare recently, so here's a proper look at what Premium adds on top of the free tools you're
-      already using: no ads on any page, the full Deal Finder and Rising Cards lists, target-price alerts that name
+      already using: the full Deal Finder and Rising Cards lists, target-price alerts that name
       the store, Best Basket's cheapest delivered order for a whole deck, watchlist or binder, and Demand Finder's
       most searched and most viewed cards.
     </td></tr>
