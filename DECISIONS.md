@@ -26706,9 +26706,41 @@ Owner (1 Dec): "make the see the deals underlined and the ad the actual button f
 TCGplayer's standing offer) is the yellow pill with its "Ad" label inside; our own deals page is an underlined link. Released urgently on the
 owner's go (decision card, 1 Dec 07:36 UTC).
 
+<<<<<<< HEAD
 ## 2026-12-02: A keyset spent exactly to plan is a warning, not red
 
 The second account (FigureCompare 2,500 + WargameCompare 2,500) used its whole 5,000 as planned and the HQ monitor mailed the owner a red
 "allowance ran out" (`judgeKeyset` treated `known >= 5000` as crit). Red now needs a site over its own cap, a 429 from eBay, or a total
 above the limit; the whole plan spent with nobody over or refused is a warn. The after-deploy SEO check the same email flagged failed on
 1 Dec (two runs) and has passed on every run since 2 Dec 05:12 UTC, so nothing was changed for it.
+=======
+## 2026-12-02: HQ measures price coverage, not just whether the import ran (owner)
+
+DexCompare showed no eBay prices for most of 1 to 2 Dec while HQ said it was healthy. Cause: the eBay import's scheduled run was
+missed on 1 Dec (the last good run was 30 Nov 21:38 UTC, the next 2 Dec 06:04, 32 hours; the freshness workflow went red, but
+that is a GitHub email, not HQ), so every row passed Dex's 26-hour bound and the strips blanked. HQ's only check was the
+workflow's age, with amber at 30 hours and red at 60, and amber never mails.
+
+Now `lib/hq/coverage.ts` reads the site's committed `data/public/ebay-listings.json`, `products.json` and `tcg-market.json` and
+judges what a visitor sees: the share of the catalogue with a US item feed a page can still show (72-hour stale horizon: red under
+35%, amber under 60%; Dex ran 85% and MTG 91%), the age of the newest eBay row (amber over 30 hours, red over 48), and the age and
+size of TCGplayer's price file. A red goes through `hqChecks` and mails the owner. Dex and MTG Compare have it (`HqSite.coverage`).
+The eBay import job is red at 40 hours (`HqJob.critH`), not 56: a daily job that misses a day is already losing revenue.
+An unreadable file is "unknown", never ok. The other sites publish no per-product eBay data in files; they need an adapter each.
+
+## 2026-12-02: "Is this box worth it?" on Booster Box and Booster Case pages
+
+The box value calculator (/tools/box-ev) answered the question people ask on a box's page, but no box page linked to it.
+A Booster Box or Booster Case page of a released set now carries one small card (`components/BoxEvCard.tsx`): the expected
+value of opening one box, from the calculator's own default model (TCGplayer US market prices, Riot's slot and chase
+rates, the Showcase estimate, 24 packs; `boxEvSummaries` in `lib/box-ev.ts`), beside the cheapest open box on that page
+in the visitor's market, a plain verdict, and one link to the calculator with the set chosen (`?set=`, read after mount).
+A set whose pack cards are under 80% priced (`MIN_PRICED_SHARE`) gets no card: an unpriced card counts as zero in a
+pool's mean, so a thin set would read far too low. Pre-order sets get none. A case page states the per-box value only:
+we do not claim how many boxes a case holds.
+
+Egress: `lib/box-ev-summary.ts` runs the calculator's two whole-catalogue reads, but caches only one row per set (a few
+hundred bytes) for a day, with one in-flight compute per instance, and the sealed page calls it at its top level (never
+inside another cache). The page's CDN day is unchanged. Its success read is buy clicks from these cards by 15 Dec
+(`box_ev_card` event, plus clicks per view).
+>>>>>>> origin/main
