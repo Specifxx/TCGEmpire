@@ -18,7 +18,7 @@ test("Journey loads only on blog and guide articles", () => {
     assert.match(read(p), /<MediavineLoader \/>/, p);
   }
   const loader = read("src/components/MediavineLoader.tsx");
-  assert.match(loader, /hasAttribute\(AD_FREE_ATTR\)\) return;/, "never for an ad-free member");
+  assert.doesNotMatch(loader, /AD_FREE_ATTR|adFree|data-adfree/, "Premium members see Journey too (owner, 2026-12-02: Premium sees all ads)");
   assert.match(loader, /window\.location\.assign/, "links off an article are full page loads");
 });
 

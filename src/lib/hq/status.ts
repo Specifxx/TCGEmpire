@@ -107,7 +107,7 @@ export function judgeJob(job: HqJob, runs: readonly RunLite[] | null, now: Date)
   const ageH = (now.getTime() - Date.parse(runs[0].createdAt)) / H;
   const failed = (r?: RunLite) => !!r && r.conclusion !== "success" && r.conclusion !== "skipped" && r.conclusion !== "neutral";
   if (failed(runs[0]) && failed(runs[1])) return { name: job.label, severity: "crit", detail: "Failed twice in a row." };
-  if (ageH > job.maxAgeH * 2) return { name: job.label, severity: "crit", detail: `Has not run for ${Math.round(ageH)} hours.` };
+  if (ageH > (job.critH ?? job.maxAgeH * 2)) return { name: job.label, severity: "crit", detail: `Has not run for ${Math.round(ageH)} hours.` };
   if (failed(runs[0])) return { name: job.label, severity: "warn", detail: "The latest run failed." };
   if (ageH > job.maxAgeH) return { name: job.label, severity: "warn", detail: `Latest run ${Math.round(ageH)} hours ago.` };
   return { name: job.label, severity: "ok", detail: `Ran ${Math.max(1, Math.round(ageH))}h ago.` };
@@ -121,8 +121,9 @@ export function judgeLive(status: number | null | undefined): HqProblem {
   return { name: "Live site", severity: status >= 500 || status === 404 ? "crit" : "warn", detail: `HTTP ${status}` };
 }
 
-export function healthFromProbe(site: HqSite, live: number | null | undefined, runs: Record<string, RunLite[] | null>, now: Date): SiteHealth {
-  const checks = [judgeLive(live), ...(site.jobs ?? []).map((j) => judgeJob(j, runs[j.file] ?? null, now))];
+/** `coverage`: what the site's published data shows a visitor (coverage.ts), judged by the collector. */
+export function healthFromProbe(site: HqSite, live: number | null | undefined, runs: Record<string, RunLite[] | null>, now: Date, coverage: readonly HqProblem[] = []): SiteHealth {
+  const checks = [judgeLive(live), ...(site.jobs ?? []).map((j) => judgeJob(j, runs[j.file] ?? null, now)), ...coverage];
   let severity: Severity = "unknown";
   for (const c of checks) severity = worse(severity, c.severity);
   const problems = sortProblems(checks);

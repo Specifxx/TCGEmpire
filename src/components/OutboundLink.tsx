@@ -148,6 +148,9 @@ export function OutboundLink({
    *    pre-order table's per-product line, a gallery's per-card links);
    *  - `ebay_fallback`: the card page / QuickView search shown when a market
    *    has no eBay row for the card;
+   *  - `ebay_last_known`: the card page's "last known" eBay listing shown
+   *    when the live eBay feed has expired with no fresh listing (2026-12-02,
+   *    stale-fallback work);
    *  - `ebay_cta`, `ebay_banner`, `ebay_picks`, `ebay_carousel`,
    *    `ebay_graded`: EbayBuyCta, EbayAd, EbayPicksLive, EbayAdCarouselLive and
    *    EbayGradedLive, which fired with no surface at all until then;
@@ -163,6 +166,9 @@ export function OutboundLink({
    *  - `sealed_pinned` / `sealed_row` / `ebay_pinned`: the sealed QuickView's
    *    pinned eBay/TCGplayer rows, its other rows and its pinned eBay search
    *    row (2026-10-27);
+   *  - `sealed_stale`: the sealed QuickView's "last known price" stale row
+   *    shown when the live feed has expired with no fresh listing (2026-12-02,
+   *    stale-fallback work);
    *  - `deck_cart`: a published deck's "Buy all on TCGplayer" (one Mass Entry
    *    cart for the whole list, 2026-10-27);
    *  - `amazon_search`: a price board's "Check price on Amazon" search
@@ -183,6 +189,7 @@ export function OutboundLink({
     | "ebay_panel"
     | "ebay_search"
     | "ebay_fallback"
+    | "ebay_last_known"
     | "tcg_fallback"
     | "ebay_cta"
     | "ebay_banner"
@@ -208,6 +215,7 @@ export function OutboundLink({
     | "featured_listing"
     | "sealed_pinned"
     | "sealed_row"
+    | "sealed_stale"
     | "ebay_pinned"
     | "amazon_search"
     | "amazon_also"
@@ -296,3 +304,4 @@ export function OutboundLink({
     </a>
   );
 }
+

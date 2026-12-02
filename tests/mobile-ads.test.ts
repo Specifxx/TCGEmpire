@@ -170,7 +170,7 @@ test("every pause stamps data-ads-paused, and releasing it removes the stamp", a
     syncAdPause("/tools/best-basket");
     assert.equal(attrs.get(ADS_PAUSED_ATTR), "1", "a phone's list builder");
     syncAdPause("/", true);
-    assert.equal(attrs.get(ADS_PAUSED_ATTR), "1", "an ad-free member");
+    assert.equal(attrs.has(ADS_PAUSED_ATTR), false, "a Premium member keeps the ads (owner, 2026-12-02: Premium sees all ads)");
     syncAdPause("/", false);
     assert.equal(attrs.has(ADS_PAUSED_ATTR), false, "a phone homepage keeps its ads");
   } finally {

@@ -103,13 +103,15 @@ test("the card page and the footer carry no eBay or TCGplayer banner, only the o
   for (const f of ["src/components/EbayAd.tsx", "src/components/TcgplayerAd.tsx", "src/components/FooterAds.tsx"]) assert.ok(!existsSync(join(process.cwd(), f)), `${f} is deleted`);
 });
 
-test("the one block is still an ad: labelled, and hidden for ad-free members", () => {
+test("the one block is still an ad: labelled, and shown to Premium members too", () => {
   const inline = read("src/components/InlineAds.tsx");
-  assert.match(inline, /if \(adFree \|\| data === null\) return null;/);
+  assert.match(inline, /if \(data === null\) return null;/);
+  assert.doesNotMatch(inline, /adFree/, "Premium sees all ads (owner, 2026-12-02): no ad-free gate here");
   assert.match(inline, />Ad<\/span>/, "keeps its Ad label");
-  assert.match(inline, /data-ad-placement=""/);
+  assert.match(inline, /data-ad=""/);
   const zone = read("src/components/InlineAdsZone.tsx");
-  assert.match(zone, /if \(adFree \|\| !adBlockAllowed\(pathname\) \|\| !inlineAdsAllowed\(pathname\)\) return null;/);
+  assert.match(zone, /if \(!adBlockAllowed\(pathname\) \|\| !inlineAdsAllowed\(pathname\)\) return null;/);
+  assert.doesNotMatch(zone, /adFree/, "Premium sees all ads (owner, 2026-12-02): no ad-free gate here");
   // The block carries its own affiliate line, so the zone adds no second disclosure.
   assert.match(inline, /Affiliate links: RiftCompare may earn a commission/);
 });

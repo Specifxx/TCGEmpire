@@ -6,6 +6,7 @@ import { FEATURE_FLOOR_CENTS, featuredMovers } from "@/lib/featured-floor";
 import { getRecentlyUpdated, getPriceMovers, type PriceMovers } from "@/lib/price-history";
 import { COUNTRIES, COUNTRY_LIST, type Country } from "@/lib/country";
 import { COUNTRY_GUIDE_SLUGS } from "@/lib/seo";
+import { comparePricesPath, type CompareRegion } from "@/lib/compare-prices";
 import { ebayLabel } from "@/lib/affiliate";
 import { CinematicHero } from "./CinematicHero";
 import { HomeFeaturedListing } from "./HomeFeaturedListing";
@@ -43,7 +44,7 @@ const COUNTRY_CODES: Country[] = COUNTRY_LIST.map((c) => c.code);
 // (getCachedTopDeals/getPriceMovers/getRecentlyUpdated are all keyed by
 // market, not by route — see their own doc comments), so this costs no
 // extra DB egress beyond what "/" was already computing once every six hours.
-export async function RegionHome({ region }: { region: Country }) {
+export async function RegionHome({ region }: { region: CompareRegion }) {
   const info = COUNTRIES[region];
   const [
     { totalCards, statsByCountry, freshness, freshnessAt },
@@ -146,6 +147,9 @@ export async function RegionHome({ region }: { region: Country }) {
           </Link>
           <Link href="/sets" className="font-semibold text-brand-300 underline-offset-2 hover:underline">
             Browse by set →
+          </Link>
+          <Link href={comparePricesPath(region)} className="font-semibold text-brand-300 underline-offset-2 hover:underline">
+            Compare Riftbound card prices in {info.place} →
           </Link>
           <Link href="/deck" className="font-semibold text-brand-300 underline-offset-2 hover:underline">
             Price a decklist →

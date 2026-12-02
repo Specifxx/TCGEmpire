@@ -872,13 +872,11 @@ body {
    animated must be declared before it. Keep that ordering for whatever lands
    here next. */
 
-/* A returning paid member (the rc_adfree hint, stamped on <html> before first
-   paint by lib/ad-free-boot.ts): the site's own ad placements are hidden from
-   the first byte instead of showing until /api/me answers. Each placement also
-   renders nothing once React knows the viewer is ad-free. */
-:root[data-adfree] [data-ad-placement] {
-  display: none !important;
-}
+/* REMOVED (owner, 2026-12-02): the rule that hid every [data-ad-placement]
+   under :root[data-adfree]. Premium members see all ads, so no selector may
+   hide an ad placement for a paying member. The placements carry no
+   data-ad-placement marker any more either, so there is nothing left for such
+   a rule to hide. */
 
 /* Google's own ad slots never leave a blank hole (2026-10-16, owner, a phone
    screenshot of /au with ~460px of nothing between the header and the hero:
@@ -890,10 +888,10 @@ body {
       This selector is Google's documented fix (AdSense Help 10762946). It
       matches only once AdSense has answered "unfilled", never a slot still
       waiting to fill, so it cannot stop an ad from loading.
-   2. A slot while ad requests are paused (an ad-free member, the arcade, a
-      phone's list builders: lib/ad-free-boot.ts stamps data-ads-paused with
-      the pause). If Auto ads placed a slot before the pause took hold, it
-      waits for a request that never comes. A filled ad is never hidden. */
+   2. A slot while ad requests are paused (the arcade, a phone's list
+      builders: lib/ad-free-boot.ts stamps data-ads-paused with the pause).
+      If Auto ads placed a slot before the pause took hold, it waits for a
+      request that never comes. A filled ad is never hidden. */
 ins.adsbygoogle[data-ad-status="unfilled"],
 :root[data-ads-paused] ins.adsbygoogle:not([data-ad-status="filled"]) {
   display: none !important;
