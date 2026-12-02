@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { PAB1, PAB2, PAB_BOOT, PAB_TESTS, pabActive, pabArm, pabCurrent, pabKey } from "../src/lib/premium-ab";
+import { PAB1, PAB2, PAB_BOOT, PAB_TESTS, pabActive, pabArm, pabCurrent, pabEnsureArm, pabKey } from "../src/lib/premium-ab";
 
 // Premium team test P1 (ops/premium/tests.md): /premium, Mon 30 Nov to Mon 7 Dec 2026.
 
@@ -55,10 +55,20 @@ test("P2 runs Monday 7 Dec to Monday 14 Dec 2026, right after P1, and no two win
   assert.equal(new Set(PAB_TESTS.map((t) => t.key)).size, PAB_TESTS.length);
 });
 
-test("P2's B arm only changes which plan is selected first, never a price or a plan", () => {
-  const src = readFileSync(join(__dirname, "../src/components/premium/ProPricePicker.tsx"), "utf8");
-  assert.ok(/pabCurrent\(\)\?\.key === PAB2\.key && pabArm\(\) === "b"\) setAnnual\(false\)/.test(src));
-  assert.ok(!/useEffect\([\s\S]{0,300}setAnnual\(true\)/.test(src), "the test never forces Annual");
+test("P2 runs in the upgrade dialog: B opens on Annual, never a price or a plan, and only for someone being sold to", () => {
+  const dlg = readFileSync(join(__dirname, "../src/components/PremiumDialog.tsx"), "utf8");
+  assert.ok(/pabCurrent\(\)\?\.key !== PAB2\.key/.test(dlg));
+  assert.ok(/!loaded \|\| premium \|\| !premiumCheckout/.test(dlg), "never members, never before /api/me answers");
+  assert.ok(/trackEvent\("pab_seen", \{ pk: pabKey\(\) \}\);\s*if \(arm === "b"\) setPlan\("annual"\)/.test(dlg));
+  assert.ok(!/setPlan\("monthly"\);\s*\}, \[/.test(dlg), "arm A is today's dialog");
+  assert.ok(/premium_checkout_started[\s\S]{0,200}pk: pabKey\(\)/.test(dlg), "the dialog's checkout carries the arm");
+  const picker = readFileSync(join(__dirname, "../src/components/premium/ProPricePicker.tsx"), "utf8");
+  assert.ok(!picker.includes("premium-ab"), "/premium's picker is no longer part of P2");
   const page = readFileSync(join(__dirname, "../src/app/premium/page.tsx"), "utf8");
   assert.ok(page.includes("pabActive(Date.now(), PAB1) ? await loadPremiumProofDeal()"), "the P1 line shows only in P1's week");
+});
+
+test("pabEnsureArm assigns nothing outside a window or on the server", () => {
+  assert.equal(pabEnsureArm(PAB1.start - 1), null);
+  assert.equal(pabEnsureArm(PAB2.start), null, "no window object in node");
 });

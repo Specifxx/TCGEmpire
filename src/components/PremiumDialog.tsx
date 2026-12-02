@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useMe, invalidateMe } from "@/lib/use-me";
@@ -16,6 +16,7 @@ import { TrialPriceBlock } from "./TrialPriceBlock";
 import { TierComparisonTable } from "./TierComparisonTable";
 import { planSwitchPriceLabel } from "@/lib/plan-switch-price";
 import { PREMIUM_PROMISE } from "@/lib/premium-plan-copy";
+import { PAB2, pabCurrent, pabEnsureArm, pabKey } from "@/lib/premium-ab";
 import {
   PREMIUM_PRICE_LABEL,
   PREMIUM_PRICE_AMOUNT,
@@ -120,6 +121,18 @@ function PremiumDialog({ onClose, initialTier }: { onClose: () => void; initialT
   // carries its own one-line pointer to the annual rate (see below), so that
   // tap is never more than a click away from the number that sells it.
   const [plan, setPlan] = useState<"monthly" | "annual">("monthly");
+  // P2 (lib/premium-ab.ts, 7-14 Dec): arm B opens on Annual. Once per open, before any
+  // click, so a visitor's own choice is never overridden; pab_seen is the exposure.
+  // Only for someone being sold to: never a member, and only once /api/me has answered.
+  const pabDone = useRef(false);
+  useEffect(() => {
+    if (pabDone.current || !loaded || premium || !premiumCheckout || pabCurrent()?.key !== PAB2.key) return;
+    pabDone.current = true;
+    const arm = pabEnsureArm();
+    if (!arm) return;
+    trackEvent("pab_seen", { pk: pabKey() });
+    if (arm === "b") setPlan("annual");
+  }, [loaded, premium, premiumCheckout]);
   const annualForSellTier = sellTier === "plus" ? plusAnnual : premiumAnnual;
   const activePlan = annualForSellTier ? plan : "monthly";
   // A SIGNED-OUT visitor has, by definition, never started a trial — the same
@@ -134,7 +147,7 @@ function PremiumDialog({ onClose, initialTier }: { onClose: () => void; initialT
     setError(null);
     // Fired BEFORE the fetch — dual-destination (see PremiumCta.tsx's own
     // comment on why this event isn't in GA4_ONLY_EVENTS).
-    trackEvent("premium_checkout_started", { plan: selected, tier: sellTier, trial_eligible: trialEligible, source: "dialog", copy: PREMIUM_COPY_VERSION });
+    trackEvent("premium_checkout_started", { plan: selected, tier: sellTier, trial_eligible: trialEligible, source: "dialog", copy: PREMIUM_COPY_VERSION, pk: pabKey() });
     trackUpgradeCta(clickContext(!!user), sellTier, selected);
     try {
       const res = await fetch("/api/premium/checkout", {
