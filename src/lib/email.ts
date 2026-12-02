@@ -1364,8 +1364,9 @@ export async function sendTrialEndingNoChargeEmail(
 // The list is the 2026-09-25 lineup in buyer's words (the rows of
 // TierComparisonTable's TIER_COMPARISON a payment changes) — kept as a
 // separate plain-string list because an email template has no business
-// importing React component modules. It leads with "No ads on any page",
-// Plus's headline, and names no retired tool (tests/ad-free-tier.test.ts).
+// importing React component modules. It names no retired tool, and no ad-free
+// benefit: Premium sees all ads (owner, 2026-12-02), so "no ads" is not a
+// Premium feature any more (tests/ad-free-tier.test.ts).
 const CHECKOUT_RECOVERY_TOOLS = [
   "Every deal: the full Deal Finder and Rising Cards lists",
   "An email naming the store when a card you watch hits your target price",
@@ -1738,7 +1739,8 @@ function priceDropTierLine(tier: PremiumTierKey): string {
 }
 
 // What each tier includes — the 2026-09-25 lineup as TierComparisonTable and
-// PremiumPricingCards state it (Plus leads with "no ads": tests/ad-free-tier.test.ts).
+// PremiumPricingCards state it. No ad-free benefit is listed: Premium sees
+// all ads (owner, 2026-12-02) (tests/ad-free-tier.test.ts).
 export const PRICE_DROP_PLUS_INCLUDES = `Every deal in Deal Finder (including "only my cards"), the full Rising Cards list, target-price alerts on up to ${PLUS_TARGET_ALERT_LIMIT} cards, and sealed watches on up to ${SEALED_WATCH_LIMIT_PLUS} products (back in stock, at RRP, or at your price).`;
 // While Plus is off sale (PLUS_ON_SALE, 2026-10-23) the email sells Premium
 // alone, so Premium's line names everything rather than "everything in Plus".

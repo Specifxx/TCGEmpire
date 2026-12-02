@@ -1,31 +1,14 @@
-// Ad-free from the first byte for a returning paid member (review + QA,
-// 2026-09-25). No React, no DOM at module level — importable anywhere, like
-// lib/theme-shared.ts, whose cookie + inline-script pattern this copies.
-//
-// ── The two gaps it closes ───────────────────────────────────────────────────
-// 1. AUTO ADS. The AdSense loader ships to every visitor, paid members
-//    included, and must never be gated (components/AdSenseLoader.tsx,
-//    scripts/adsense-guard.ts). Every ad-free check in the app gates only the
-//    site's OWN placements, so once Auto ads are switched on after approval,
-//    Google would place ads for Plus and Premium members — while every pitch
-//    promises "no ads on any page". `adsbygoogle.pauseAdRequests = 1` is
-//    Google's switch for holding the loader's ad requests; the boot script
-//    sets it before adsbygoogle.js can run (the loader is async, so it cannot
-//    execute before this inline script is parsed).
-// 2. THE FIRST PAINT. adFree resolves client-side from /api/me (the layout
-//    must not read cookies() — it would end ISR site-wide), so the HTML every
-//    page ships contains the house and affiliate placements, and a paid member
-//    saw them until /api/me answered. The boot script also stamps
-//    data-adfree on <html>, and globals.css hides every element marked
-//    [data-ad-placement] under it until React takes over (each placement then
-//    returns null for an ad-free viewer anyway).
-//
-// ── The cookie ───────────────────────────────────────────────────────────────
-// A HINT, not an entitlement: PremiumProvider writes it whenever /api/me says
-// adFree and clears it (and resumes ad requests) whenever /api/me says not —
-// a lapsed subscription or a sign-out corrects itself on the next /api/me.
-// Nothing server-side ever reads it. Only the very first page view after
-// subscribing, before the cookie exists, can still show an Auto ad.
+// Premium keeps the ads (owner, 2026-12-02). There is no ad-free state any
+// more: no Premium benefit promises "no ads", and no code may hide, suppress
+// or replace an ad row for a paying member. What remains here is the
+// route-based pausing that applies to EVERY visitor, not to members: Auto ads
+// are paused on the arcade (they break the games) and on a phone's list
+// builders and set pages (they broke the flows), and the site's own
+// placements render nothing on those routes either. The boot script, the
+// cookie and the data-adfree attribute below are dead machinery kept only so
+// the names still resolve: syncAdFree now always CLEARS the cookie and the
+// attribute (a stale rc_adfree cookie from before the decision must not be
+// honoured), and hinted() always returns false.
 export const AD_FREE_COOKIE = "rc_adfree";
 export const AD_FREE_COOKIE_MAX_AGE = 60 * 60 * 24 * 31;
 export const AD_FREE_ATTR = "data-adfree";
@@ -102,11 +85,11 @@ export const HINT_PATTERN = `(?:^|;\\s*)${AD_FREE_COOKIE}=1(?:;|$)`;
 const MOBILE_TEST = `!!window.matchMedia&&window.matchMedia("${MOBILE_AD_QUERY}").matches`;
 
 // Inlined in <head> by the root layout, BEFORE <AdSenseLoader />. Pauses ad
-// requests for a hinted member anywhere, for everyone in the arcade, and on a
-// phone on the list builders above. Any pause stamps data-ads-paused on <html>
-// (globals.css hides a Google slot that will now never fill); only the member
-// hint stamps data-adfree, which hides the site's own placements (the arcade
-// and those pages keep them: they are not AdSense).
+// requests for everyone in the arcade, and on a phone on the list builders
+// above. Any pause stamps data-ads-paused on <html> (globals.css hides a
+// Google slot that will now never fill). The member hint is gone: `h` is
+// always false, so data-adfree is never stamped and no placement is ever
+// hidden for a paying member (owner, 2026-12-02: Premium sees all ads).
 export const AD_FREE_BOOT_SCRIPT = `(function(){try{var h=false,l=window.location,g=!!l&&/${ROUTE_PATTERN}/.test(l.pathname),m=!!l&&/${MOBILE_PATTERN}/.test(l.pathname)&&${MOBILE_TEST};if(h||g||m){(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1;document.documentElement.setAttribute("${ADS_PAUSED_ATTR}","1");}if(h){document.documentElement.setAttribute("${AD_FREE_ATTR}","1");}}catch(e){}})();`;
 
 // Inlined as the FIRST child of <body> (the class must be on <body> to keep ad
@@ -138,20 +121,21 @@ export const MOBILE_NO_VIGNETTE_SCRIPT = `(function(){try{if(${MOBILE_TEST}){var
 type AdsWindow = { adsbygoogle?: unknown[] & { pauseAdRequests?: number } };
 
 function hinted(): boolean {
-  return false; // Premium keeps the ads (owner, 2026-12-01): the cookie no longer pauses anything.
+  return false; // No ad-free state any more (owner, 2026-12-02): the cookie no longer pauses anything.
 }
 
 /**
- * Hold ad requests on an arcade route, on a phone's ad-free pages, or for an
- * ad-free member; release them otherwise. `adFree` defaults to the hint cookie.
+ * Hold ad requests on an arcade route or on a phone's ad-free pages; release
+ * them otherwise. The adFree parameter is ignored now: there is no member
+ * whose ad requests should be held (owner, 2026-12-02: Premium sees all ads).
  * Browser only.
  */
-export function syncAdPause(pathname: string | null | undefined, adFree?: boolean): void {
+export function syncAdPause(pathname: string | null | undefined, _adFree?: boolean): void {
   try {
     const w = window as unknown as AdsWindow;
     const ads = (w.adsbygoogle = w.adsbygoogle ?? []) as NonNullable<AdsWindow["adsbygoogle"]>;
     const mobile = isMobileAdFreeRoute(pathname) && isMobileViewport();
-    const paused = isAdFreeRoute(pathname) || mobile || (adFree ?? hinted());
+    const paused = isAdFreeRoute(pathname) || mobile;
     ads.pauseAdRequests = paused ? 1 : 0;
     const root = document.documentElement;
     if (root) {
@@ -164,16 +148,15 @@ export function syncAdPause(pathname: string | null | undefined, adFree?: boolea
 }
 
 // Called by PremiumProvider once /api/me has answered. Browser only.
-export function syncAdFree(adFree: boolean): void {
+// Never sets the ad-free cookie or attribute any more: Premium members see
+// all ads (owner, 2026-12-02), so this always clears both, in case a stale
+// rc_adfree cookie from before that decision is still on the browser.
+export function syncAdFree(_adFree: boolean): void {
   try {
-    document.cookie = adFree
-      ? `${AD_FREE_COOKIE}=1; Path=/; Max-Age=${AD_FREE_COOKIE_MAX_AGE}; SameSite=Lax`
-      : `${AD_FREE_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`;
-    if (adFree) document.documentElement.setAttribute(AD_FREE_ATTR, "1");
-    else document.documentElement.removeAttribute(AD_FREE_ATTR);
+    document.cookie = `${AD_FREE_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`;
+    document.documentElement.removeAttribute(AD_FREE_ATTR);
   } catch {
-    /* cookies blocked — the placements still hide once React knows */
+    /* cookies blocked — nothing to clear */
   }
-  // A visitor who is not ad-free still gets no ads in the arcade.
-  syncAdPause(typeof window === "undefined" ? null : window.location.pathname, adFree);
+  syncAdPause(typeof window === "undefined" ? null : window.location.pathname);
 }

@@ -58,6 +58,36 @@ export function headlineOffer<T extends SealedOffer>(offers: readonly T[], now: 
   return best;
 }
 
+// ─── Stale marketplace fallback (owner, 2026-12-02) ─────────────────────────
+// When eBay or TCGplayer have no FRESH price (their row is past OFFER_STALE_H,
+// so offerStock calls it "unknown"), the row must not vanish into an empty row
+// or a Search button: the last price we have is still the best answer we can
+// give, labelled with when we last checked it. The fallback rows are DISPLAY
+// ONLY: they never count as the best price (headlineOffer stays fresh-only),
+// never feed a sort, a header, JSON-LD or an alert. SealedQuickView renders
+// them with their price and last-checked time; CardMarketSection does the same
+// for singles from computeMarket's out-of-stock rows.
+
+/** True when the row is a marketplace row (eBay or TCGplayer). */
+export function isMarketplaceRow(r: { retailer: string }): boolean {
+  return r.retailer.startsWith("ebay") || r.retailer.startsWith("tcgplayer");
+}
+
+/** True when the row is a STALE marketplace row: priced, but not read inside OFFER_STALE_H. */
+export function isStaleMarketplaceRow<T extends SealedOffer & { retailer: string }>(o: T, now: number = Date.now()): boolean {
+  return isMarketplaceRow(o) && offerStock(o, now) === "unknown";
+}
+
+/**
+ * The stale marketplace rows to keep showing, cheapest first: eBay/TCGplayer
+ * rows whose last read is past OFFER_STALE_H but which still carry a price.
+ * Empty when every marketplace row is fresh (or there is none): then the live
+ * rows speak for themselves and no fallback is needed. Non-mutating.
+ */
+export function staleMarketplaceFallbacks<T extends SealedOffer & { retailer: string }>(offers: readonly T[], now: number = Date.now()): T[] {
+  return [...offers].filter((o) => isStaleMarketplaceRow(o, now)).sort((a, b) => a.priceCents - b.priceCents);
+}
+
 /** Distinct stores with an open offer — what "N stores taking pre-orders" may count. */
 export function openStoreCount(offers: readonly (SealedOffer & { retailer: string })[], now: number = Date.now()): number {
   return new Set(offers.filter((o) => offerStock(o, now) === "open").map((o) => o.retailer)).size;

@@ -1505,8 +1505,16 @@ export async function refreshTcgplayerSealed(): Promise<number> {
       inStock: true,
     });
   }
-  await prisma.sealedListing.deleteMany({ where: { retailer: "tcgplayer" } });
-  if (rows.length) await prisma.sealedListing.createMany({ data: rows });
+  // Keep the last TCGplayer prices when there is no fresh data (owner,
+  // 2026-12-02): a run that fetches nothing must not wipe the rows the pages
+  // show — an empty result is "no new data", not "TCGplayer has nothing".
+  // Only replace the stored rows once the fresh set is built.
+  if (rows.length) {
+    await prisma.sealedListing.deleteMany({ where: { retailer: "tcgplayer" } });
+    await prisma.sealedListing.createMany({ data: rows });
+  } else {
+    console.warn("TCGplayer sealed: no products this run — keeping the last stored rows.");
+  }
   console.log(`TCGplayer sealed: ${rows.length} products.`);
   await recordUnknownSets(unknownSets);
   return rows.length;

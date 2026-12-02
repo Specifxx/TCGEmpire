@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { applyAdLook } from "@/lib/ad-look";
 import { OutboundLink } from "./OutboundLink";
-import { usePremium } from "./PremiumProvider";
 import { useCountry } from "./CountryProvider";
 import { affiliateUrl, ebaySearchUrl } from "@/lib/affiliate";
 import { inlinePicksUrl } from "@/lib/inline-picks-url";
@@ -19,7 +18,9 @@ import { railTiles, TCG_SEARCH, type MiniData, type Tile } from "./PhoneDockAds"
 //     hydration, and both banners' height is reserved from the first paint of the client (CLS 0). A side with fewer than two tiles keeps
 //     its banner and shows the button alone.
 //   • Calm and native: the site's own card surface, hairline border and slate text; no brand colours, no pop-up, nothing fixed.
-//   • Ad-free for Plus and Premium like every ad (data-ad-placement is hidden under the data-adfree hint, and usePremium returns null).
+//   • Shown to everyone, Premium members included (owner, 2026-12-02:
+//     Premium sees all ads). No ad-free gate here, and no data-ad-placement
+//     marker for one to hide under.
 //   • eBay and TCGplayer only, every link through OutboundLink (rel sponsored), surface `inline_ads`. Never a store row, a best price, a
 //     deal or an alert. One of each per page: pages place the pair once; articles (Mediavine) and the quick views never carry it.
 
@@ -51,7 +52,7 @@ export const BANNER_H = 280;
 
 function Banner({ brand, headline, cta, ctaHref, ctaRetailer, tiles, retailer, note, pageType, country }: { brand: string; headline: string; cta: string; ctaHref: string; ctaRetailer: string; tiles: Tile[]; retailer: string; note: string; pageType: string; country: ReturnType<typeof useCountry>["country"] }) {
   return (
-    <aside data-ad-placement="" data-inline-ads="" aria-label={`Sponsored: ${headline}`} className="card-surface flex min-w-0 flex-col overflow-hidden p-3 sm:p-4" style={{ height: BANNER_H }}>
+    <aside data-ad="" data-inline-ads="" aria-label={`Sponsored: ${headline}`} className="card-surface flex min-w-0 flex-col overflow-hidden p-3 sm:p-4" style={{ height: BANNER_H }}>
       <div className="flex h-11 shrink-0 items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="flex items-center gap-2">
@@ -89,20 +90,18 @@ function Banner({ brand, headline, cta, ctaHref, ctaRetailer, tiles, retailer, n
 export function InlineAds({ setCode = "", pageType, className = "", arm = "" }: { setCode?: string; pageType: string; className?: string; arm?: string }) {
   useEffect(() => applyAdLook(), []);
   const { country } = useCountry();
-  const adFree = usePremium();
   const [data, setData] = useState<MiniData | null | undefined>(undefined);
   useEffect(() => {
-    if (adFree) return;
     let live = true;
     load(setCode).then((d) => live && setData(d));
     return () => {
       live = false;
     };
-  }, [setCode, adFree]);
-  if (adFree || data === null) return null;
+  }, [setCode]);
+  if (data === null) return null;
   if (data === undefined) {
     return (
-      <div className={`grid gap-3 lg:grid-cols-2 ${className}`} aria-hidden="true" data-ad-placement="">
+      <div className={`grid gap-3 lg:grid-cols-2 ${className}`} aria-hidden="true">
         <div style={{ height: BANNER_H }} />
         <div style={{ height: BANNER_H }} />
       </div>
