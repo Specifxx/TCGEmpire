@@ -26705,3 +26705,10 @@ so a rename breaks nothing. The #sealed-sniper topic discloses its eBay and TCGp
 Owner (1 Dec): "make the see the deals underlined and the ad the actual button for all sites". The partner link (eBay Daily Deals or
 TCGplayer's standing offer) is the yellow pill with its "Ad" label inside; our own deals page is an underlined link. Released urgently on the
 owner's go (decision card, 1 Dec 07:36 UTC).
+
+## 2026-12-02: A keyset spent exactly to plan is a warning, not red
+
+The second account (FigureCompare 2,500 + WargameCompare 2,500) used its whole 5,000 as planned and the HQ monitor mailed the owner a red
+"allowance ran out" (`judgeKeyset` treated `known >= 5000` as crit). Red now needs a site over its own cap, a 429 from eBay, or a total
+above the limit; the whole plan spent with nobody over or refused is a warn. The after-deploy SEO check the same email flagged failed on
+1 Dec (two runs) and has passed on every run since 2 Dec 05:12 UTC, so nothing was changed for it.
