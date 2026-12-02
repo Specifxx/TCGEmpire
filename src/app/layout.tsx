@@ -46,7 +46,6 @@ import { PrivacySettingsLink } from "@/components/PrivacySettingsLink";
 import { ADSENSE_CLIENT_ID, ADSENSE_CONFIGURED, ADSENSE_SERVING } from "@/lib/adsense";
 import NextTopLoader from "nextjs-toploader";
 import { ReturnBeacon } from "@/components/ReturnBeacon";
-import { AdRouteGate } from "@/components/AdRouteGate";
 import { EbayBtnArm } from "@/components/EbayBtnArm";
 
 // Not needed for the initial paint or SEO: the alert modal only opens in
@@ -428,7 +427,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Navbar />
                 {/* The phone dock (PhoneDockAds.tsx; owner, 2026-11-06): browser-only, narrow screens, after a scroll, never on a product page;
                     none for ad-free members. The side rails are gone (2026-11-13). */}
-                <AdRouteGate><PhoneDockAds /></AdRouteGate>
+                <PhoneDockAds />
                 {/* The phone bottom nav (BottomNav.tsx; owner, 2026-11-18): browser-only, phones only, behind BOTTOM_NAV in lib/site.ts. */}
                 {BOTTOM_NAV !== "off" && <BottomNav mode={BOTTOM_NAV} />}
                 {/* The eBay-button A/B (lib/ebay-btn.ts, 2026-11-19): sets <html data-ebaybtn> in the browser. */}
