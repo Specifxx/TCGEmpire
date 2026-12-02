@@ -91,3 +91,77 @@ export function judgeTcgFile(raw: unknown, now: Date): HqProblem[] {
   if (ageDays > TCG_WARN_DAYS) return [{ name: "TCGplayer prices", severity: "warn", detail: `Its TCGplayer prices are ${ageDays} days old (${n} prices).` }];
   return [{ name: "TCGplayer prices", severity: "ok", detail: `${n} prices, ${Math.max(0, ageDays)} day${ageDays === 1 ? "" : "s"} old.` }];
 }
+
+// ── OP Compare: its public data is the `snapshot` branch (meta.json, ebay.json.gz), not data/public ──────────────
+/** OP's eBay listing panel: products with a listing, and the newest listing's age. Panels drop at 72 h, so a count that
+ *  shrinks is the signal; the floor is what the panel held on 2026-12-02 (819) with room. */
+export const OP_PANEL_WARN = 400;
+export const OP_PANEL_CRIT = 150;
+export const SNAPSHOT_WARN_H = 30;
+export const SNAPSHOT_CRIT_H = 54;
+
+export function judgeSnapshotCoverage(meta: unknown, ebay: unknown, now: Date): HqProblem[] {
+  const m = meta as { generatedAt?: unknown; lastImportAt?: unknown; counts?: { offers?: unknown } } | null;
+  const out: HqProblem[] = [];
+  if (!m || typeof m !== "object" || typeof m.generatedAt !== "string") {
+    return [{ name: "Price snapshot", severity: "unknown", detail: "Could not read its snapshot's meta.json." }];
+  }
+  const imp = typeof m.lastImportAt === "string" ? Date.parse(m.lastImportAt) : Date.parse(m.generatedAt);
+  const ageH = (now.getTime() - imp) / H;
+  const offers = typeof m.counts?.offers === "number" ? m.counts.offers : 0;
+  const line = `last price import ${Math.round(ageH)}h ago, ${offers} offers (TCGplayer and store prices).`;
+  if (!Number.isFinite(ageH) || offers < 1000) out.push({ name: "Price snapshot", severity: "crit", detail: `Revenue risk: ${line}` });
+  else if (ageH > SNAPSHOT_CRIT_H) out.push({ name: "Price snapshot", severity: "crit", detail: `Revenue risk: ${line}` });
+  else if (ageH > SNAPSHOT_WARN_H) out.push({ name: "Price snapshot", severity: "warn", detail: `Late: ${line}` });
+  else out.push({ name: "Price snapshot", severity: "ok", detail: line });
+  const l = (ebay as { listings?: Record<string, { u?: unknown }[]> } | null)?.listings;
+  if (!l || typeof l !== "object") {
+    out.push({ name: "eBay coverage", severity: "unknown", detail: "Could not read its eBay listings file." });
+    return out;
+  }
+  const products = Object.keys(l).length;
+  let newest = -Infinity;
+  for (const rows of Object.values(l)) for (const r of rows ?? []) if (typeof r.u === "number" && r.u > newest) newest = r.u;
+  const newestH = Number.isFinite(newest) ? (now.getTime() - newest) / H : null;
+  const text = `${products} products show an eBay listing; newest ${newestH === null ? "unknown" : `${Math.round(newestH)}h`} old.`;
+  if (products < OP_PANEL_CRIT) out.push({ name: "eBay coverage", severity: "crit", detail: `Revenue risk: only ${text}` });
+  else if (products < OP_PANEL_WARN) out.push({ name: "eBay coverage", severity: "warn", detail: `Low: ${text}` });
+  else out.push({ name: "eBay coverage", severity: "ok", detail: text });
+  if (newestH !== null && newestH > NEWEST_CRIT_H) out.push({ name: "eBay freshness", severity: "crit", detail: `The newest eBay listing is ${Math.round(newestH)} hours old: the eBay pass has missed at least two runs.` });
+  else if (newestH !== null && newestH > NEWEST_WARN_H) out.push({ name: "eBay freshness", severity: "warn", detail: `The newest eBay listing is ${Math.round(newestH)} hours old: a run was missed.` });
+  return out;
+}
+
+// ── Lorcana, Gundam, YGO, Cyberpunk: data/state/ebay.json is { <productId>: { <MARKET>: { at, offer | null } } } ────
+/** Priced US offers still inside the 72 h window, as a share of all priced US offers (the rest are shown stale or gone). */
+export const STATE_FRESH_WARN = 0.6;
+export const STATE_FRESH_CRIT = 0.3;
+
+export function judgeEbayState(raw: unknown, now: Date): HqProblem[] {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return [{ name: "eBay coverage", severity: "unknown", detail: "Could not read its eBay state file." }];
+  let priced = 0;
+  let fresh = 0;
+  let newest = -Infinity;
+  for (const v of Object.values(raw as Record<string, { US?: { at?: unknown; offer?: unknown } }>)) {
+    const u = v?.US;
+    if (!u || typeof u.at !== "string") continue;
+    const t = Date.parse(u.at);
+    if (!Number.isFinite(t)) continue;
+    if (t > newest) newest = t;
+    if (u.offer) {
+      priced++;
+      if ((now.getTime() - t) / H <= SHOWABLE_H) fresh++;
+    }
+  }
+  if (!Number.isFinite(newest)) return [{ name: "eBay coverage", severity: "crit", detail: "Its eBay state file holds no US check at all." }];
+  const newestH = (now.getTime() - newest) / H;
+  const out: HqProblem[] = [];
+  const share = priced ? fresh / priced : 0;
+  const line = `${fresh} of ${priced} US eBay prices are under ${SHOWABLE_H}h old (${pct(fresh, priced)}%); the newest check was ${Math.round(newestH)}h ago.`;
+  if (!priced || share < STATE_FRESH_CRIT) out.push({ name: "eBay coverage", severity: "crit", detail: `Revenue risk: only ${line}` });
+  else if (share < STATE_FRESH_WARN) out.push({ name: "eBay coverage", severity: "warn", detail: `Low: ${line}` });
+  else out.push({ name: "eBay coverage", severity: "ok", detail: line });
+  if (newestH > SNAPSHOT_CRIT_H) out.push({ name: "eBay freshness", severity: "crit", detail: `The newest eBay check is ${Math.round(newestH)} hours old: the eBay pass has missed at least two runs.` });
+  else if (newestH > NEWEST_WARN_H) out.push({ name: "eBay freshness", severity: "warn", detail: `The newest eBay check is ${Math.round(newestH)} hours old: a run was missed or is late.` });
+  return out;
+}

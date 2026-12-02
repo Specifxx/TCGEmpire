@@ -15,7 +15,7 @@
 // It is still once a visit, never while typing, and its ✕ keeps it away for OFFER_CLOSE_DAYS.
 import { useEffect, useState, type ReactNode } from "react";
 import { BF_MODE, BF_PHASE_LABEL, bfHref, bfPhase, formatCountdown, lastChanceOn, type BfPhase } from "@/lib/bf-mode";
-import { OFFER_CLOSE_DAYS, OFFER_PHASE_SHORT, TCG_OFFER_COPY, offerCalendarOn, offerPhase, type OfferPhase } from "@/lib/offer-calendar";
+import { OFFER_CLOSE_DAYS, OFFER_PHASE_SHORT, offerCalendarOn, tcgOfferCopy, offerPhase, type OfferPhase } from "@/lib/offer-calendar";
 import { tcgSaleOn } from "@/components/TcgSaleChip";
 
 export const OPEN_AFTER_MS = 9000;
@@ -242,7 +242,7 @@ export function TcgSalePopup({
   if (offer && gifts && (offer === "christmas" || offer === "greenMonday" || offer === "lastOrders")) {
     // The Christmas gift guide (owner, 2026-12-01): a big, calm card with four gift ideas, each a tagged TCGplayer search. The words
     // claim only TCGplayer's standing offer (TCG_OFFER_COPY); no invented discount, no countdown, nothing that flashes or moves.
-    const xmas = TCG_OFFER_COPY[offer];
+    const xmas = tcgOfferCopy(offer, Date.now());
     return (
       <aside
         data-tcg-sale-popup=""
@@ -282,7 +282,7 @@ export function TcgSalePopup({
         </button>
         <p style={{ display: "flex", alignItems: "center", gap: 8, margin: 0, paddingRight: 36 }}>
           <span style={{ background: "#dcfce7", color: "#166534", borderRadius: 6, padding: "2px 8px", fontSize: 12, fontWeight: 700 }}>
-            {OFFER_PHASE_SHORT[offer]} gift ideas
+            {offer === "christmas" ? "Christmas" : OFFER_PHASE_SHORT[offer]} gift ideas
           </span>
           <span style={{ color: "#71717a", fontSize: 12 }}>Ad · TCGplayer</span>
         </p>
@@ -299,7 +299,7 @@ export function TcgSalePopup({
     );
   }
   const label = offer ? OFFER_PHASE_SHORT[offer] : BF_PHASE_LABEL[phase];
-  const copy = offer ? TCG_OFFER_COPY[offer] : null;
+  const copy = offer ? tcgOfferCopy(offer, Date.now()) : null;
   return (
     <aside
       data-tcg-sale-popup=""
