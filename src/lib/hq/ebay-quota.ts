@@ -226,7 +226,10 @@ export function judgeKeyset(ks: Keyset, readings: readonly SiteReading[], now: D
   }
   let severity: Severity = "ok";
   if (fresh === 0) severity = "unknown";
-  else if (known >= KEYSET_LIMIT || over.length || limited.length) severity = "crit";
+  // Spending the whole day exactly as planned (every site within its cap, nobody refused with a 429) is the design, not a fault
+  // (2026-12-02: the second account's 2,500 + 2,500 mailed the owner as red). Red only when a site overspent, eBay refused a call, or
+  // the total passed the limit; the full-plan case is a warn.
+  else if (known > KEYSET_LIMIT || over.length || limited.length) severity = "crit";
   else if (known >= KEYSET_LIMIT * WARN_SHARE) severity = "warn";
   const capSum = ks.sites.reduce((a, s) => a + s.cap, 0);
   const summary = fresh === 0 && ks.note
