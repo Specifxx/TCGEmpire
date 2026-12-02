@@ -259,5 +259,6 @@ test("the headline computation and the comparison never learn about it", () => {
   // comparison list, the out-of-stock list and the eBay fallback do not.
   const section = read("src/components/CardMarketSection.tsx");
   const comparison = section.slice(section.indexOf("export function CardPriceComparison"));
-  assert.doesNotMatch(comparison, /lastKnown|LastKnown/);
+  // The stale eBay row (renderLastKnownRow, 2026-12-02) is the out-of-stock listing itself, not the history price.
+  assert.doesNotMatch(comparison, /\blastKnown\b|LastKnownPrice|last-known-price|lastKnownLabel|lastKnownTitle/);
 });

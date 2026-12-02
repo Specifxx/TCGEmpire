@@ -16,7 +16,8 @@ test("the bar shows only in the 'bar' arm, in the visitor's own market, with the
   const view = read("src/components/SealedProductView.tsx");
   assert.match(view, /\{arm === "bar" && own && <SealedStickyBuyBar/);
   assert.match(view, /const best = headlineOffer\(group\.listings\);/);
-  assert.match(view, /affiliateUrl\(best\.url, best\.retailer, "\/sealed"\)/);
+  // Product page, not checkout (mobile test BUG-01, 2026-12-02).
+  assert.match(view, /affiliateUrl\(best\.url, best\.retailer, "\/sealed", \{ checkout: false \}\)/);
   assert.match(view, /lg:hidden/);
 });
 

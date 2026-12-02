@@ -72,10 +72,11 @@ test("nothing the page's server render reaches reads the visitor (one CDN copy s
   assert.deepEqual(offenders, []);
 });
 
-test("Amazon is the second row, right under eBay; the quick view has its tagged link but never its price (owner, 2026-11-06)", () => {
+test("Amazon sits in the Sponsored block after eBay and TCGplayer; the quick view has its tagged link but never its price (owner, 2026-11-06; mobile test BUG-02, 2026-12-02)", () => {
   const qv = read("src/components/SealedQuickView.tsx");
-  assert.match(qv, /\{!pin\.ebay && amazonRow\}/, "right after eBay's search row when eBay has no listing");
-  assert.match(qv, /lead\.length && l === lead\[lead\.length - 1\] \? amazonRow : null/, "right after the last pinned row");
+  const block = qv.slice(qv.indexOf("data-marketplaces"));
+  assert.ok(block.indexOf("ebaySearchRow}") >= 0 && block.indexOf("{amazonRow}") > block.indexOf("ebaySearchRow}"), "under eBay, inside the Sponsored block");
+  assert.doesNotMatch(qv, /\{!pin\.ebay && amazonRow\}/, "never above the stores any more");
   assert.match(qv, /const amazonStore = amazon && amazonSellsSealed\(group\) \? amazonFor\(country\) : null;/, "only for set products Amazon sells (2026-11-12)");
   assert.match(qv, /<AffiliateDisclosure partner="amazon" \/>/, "Amazon's statement beside its link");
   const modal = qv.slice(qv.indexOf("function SealedQuickViewModal"), qv.indexOf("export function SealedOffers"));
