@@ -3,7 +3,8 @@ import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { forgetEarnings } from "@/lib/earnings/sources";
 import { AMAZON_STORES, allocateAmazonEntry, amazonProductsKey, amazonTag, parseAmazonEntry, type AmazonStoredProducts } from "@/lib/earnings/amazon";
-import { writeStored } from "@/lib/earnings/stored";
+import { readStored, writeStored } from "@/lib/earnings/stored";
+import { amazonNetClicksKey, mergeAmazonClicks, type AmazonStoredClicks } from "@/lib/earnings/network-clicks";
 import { liveRoute } from "@/lib/public-data/live-route";
 
 export const dynamic = "force-dynamic";
@@ -64,6 +65,11 @@ async function handlePOST(req: Request) {
     if (e.products?.length) {
       const kept: AmazonStoredProducts = { store: store.key, currency: store.currency, from, to, products: e.products.slice(0, 200) };
       await writeStored(amazonProductsKey(store.key), kept);
+    }
+    // The network's own click counts (Clicks / Ordered Items columns), kept apart from earnings: day rows merge by day, ids replace.
+    if (e.days.some((d) => d.clicks != null)) {
+      const prior = (await readStored<AmazonStoredClicks>([amazonNetClicksKey(store.key)])).get(amazonNetClicksKey(store.key)) ?? null;
+      await writeStored(amazonNetClicksKey(store.key), mergeAmazonClicks(prior, e));
     }
     saved.push({
       store: store.key,
