@@ -255,14 +255,6 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
   const isMarketplace = (l: (typeof listings)[number]) => l.retailer.startsWith("ebay") || l.retailer.startsWith("tcgplayer");
   const storeRows = listings.filter((l) => !isMarketplace(l));
   const marketRest = listings.filter((l) => isMarketplace(l) && !lead.includes(l) && !shownFallbacks.includes(l));
-  // Positioning (owner, 2026-12-02; mobile test BUG-02): the cheapest row
-  // leads, whoever it is. The stores lead and the marketplaces sit under a
-  // labelled Sponsored block below them — so when eBay or TCGplayer IS the
-  // cheapest, its row was buried under every store row even though it is the
-  // row the visitor came to decide on. Promote that one row to the top of the
-  // board, with its Best price mark; the other marketplace rows stay in the
-  // block. Same order in the quick view and on the product page.
-  const bestMarketplace = best && isMarketplace(best) ? best : null;
   const ebaySearchRow = (
           <li className={`-mx-2 flex items-center gap-3 px-2 py-2.5 ${PIN_OUTLINE.ebay}`}>
             <div className="min-w-0 flex-1">
@@ -431,23 +423,17 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
       </div>
     ) : (
       <ul className="divide-y divide-ink-800">
-        {/* One order on both surfaces (mobile test BUG-02, 2026-12-02): the
-            cheapest row leads, whoever it is, then the other stores in
-            price order, and eBay, TCGplayer and Amazon sit under a labelled
-            "Sponsored" block below them — never above the cheapest store.
-            The quick view's old pinned order (eBay/TCGplayer first) is gone;
-            that read is now done. */}
-        {bestMarketplace && renderRow(bestMarketplace)}
-        {storeRows.map((l) => renderRow(l))}
-        <li className="pb-1 pt-4 text-xs font-semibold uppercase tracking-wide text-slate-400" data-marketplaces>
-          Marketplaces · Sponsored <span className="font-normal normal-case text-slate-500">— paid links</span>
-        </li>
+        {/* One order on both surfaces (owner, 2026-12-02: "eBay and TCGplayer should behave exactly like the other store prices … except
+            they have an extra best price tag, are always shown on top, and have coloured buttons"): eBay and TCGplayer (the cheaper on
+            top), then Amazon, then every store in price order, in one list with no separate label. This reverses the BUG-02 order
+            (stores first, a "Sponsored" block below). "Best price" stays on the cheapest row, whoever it is. */}
         {!pin.ebay && fallbackEbay ? fallbackRow(fallbackEbay, "eBay") : !pin.ebay && ebaySearchRow}
-        {lead.filter((l) => l !== bestMarketplace).map((l) => renderRow(l))}
+        {lead.map((l) => renderRow(l))}
         {!pin.tcgplayer && fallbackTcgplayer && fallbackRow(fallbackTcgplayer, "TCGplayer")}
         {amazonRow}
         {checkRow}
         {marketRest.map((l) => renderRow(l))}
+        {storeRows.map((l) => renderRow(l))}
       </ul>
     )}
 

@@ -26,10 +26,9 @@ test("the sealed QuickView pins eBay and TCGplayer the same way, open rows only,
   assert.match(src, /pinMarketplaces\(listings\.filter\(\(l\) => offerStock\(l\) === "open"\)\)/);
   assert.match(src, /pin\.tcgFirst \? \[pin\.tcgplayer, pin\.ebay\] : \[pin\.ebay, pin\.tcgplayer\]/);
   assert.match(src, /!pin\.ebay && ebaySearchRow/);
-  // The product page (source "sealed-page") draws the stores first and the marketplaces in a labelled block under them
-  // (owner's UX review, 2026-11-24, P1 10); the quick view keeps the pinned order.
-  // Since BUG-02 (2026-12-02) both surfaces share one order: stores first, the marketplaces under the Sponsored label.
-  assert.match(src, /\{storeRows\.map\(\(l\) => renderRow\(l\)\)\}\s*<li[^>]*data-marketplaces/);
+  // Owner, 2026-12-02: eBay and TCGplayer are the first rows of the one list on both surfaces, then Amazon, then the stores.
+  assert.doesNotMatch(src, /data-marketplaces/, "no separate Marketplaces label");
+  assert.ok(src.indexOf("{lead.map((l) => renderRow(l))}") < src.indexOf("{storeRows.map((l) => renderRow(l))}"), "marketplaces before the stores");
   assert.doesNotMatch(src, /Shown ?First/, "no wording about the order (owner, 2026-10-30)");
   assert.match(src, /const isBest = l === best;/, "Best price stays on the real cheapest");
 });
