@@ -26719,3 +26719,19 @@ judges what a visitor sees: the share of the catalogue with a US item feed a pag
 size of TCGplayer's price file. A red goes through `hqChecks` and mails the owner. Dex and MTG Compare have it (`HqSite.coverage`).
 The eBay import job is red at 40 hours (`HqJob.critH`), not 56: a daily job that misses a day is already losing revenue.
 An unreadable file is "unknown", never ok. The other sites publish no per-product eBay data in files; they need an adapter each.
+
+## 2026-12-02: "Is this box worth it?" on Booster Box and Booster Case pages
+
+The box value calculator (/tools/box-ev) answered the question people ask on a box's page, but no box page linked to it.
+A Booster Box or Booster Case page of a released set now carries one small card (`components/BoxEvCard.tsx`): the expected
+value of opening one box, from the calculator's own default model (TCGplayer US market prices, Riot's slot and chase
+rates, the Showcase estimate, 24 packs; `boxEvSummaries` in `lib/box-ev.ts`), beside the cheapest open box on that page
+in the visitor's market, a plain verdict, and one link to the calculator with the set chosen (`?set=`, read after mount).
+A set whose pack cards are under 80% priced (`MIN_PRICED_SHARE`) gets no card: an unpriced card counts as zero in a
+pool's mean, so a thin set would read far too low. Pre-order sets get none. A case page states the per-box value only:
+we do not claim how many boxes a case holds.
+
+Egress: `lib/box-ev-summary.ts` runs the calculator's two whole-catalogue reads, but caches only one row per set (a few
+hundred bytes) for a day, with one in-flight compute per instance, and the sealed page calls it at its top level (never
+inside another cache). The page's CDN day is unchanged. Its success read is buy clicks from these cards by 15 Dec
+(`box_ev_card` event, plus clicks per view).
