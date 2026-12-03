@@ -26902,3 +26902,13 @@ cannot show whether eBay earns more, so it is a clean split.
 - `gsc-keyword-scoreboard` (maintenance, read-only): every property's target searches (`scripts/seo-target-keywords.json`) with clicks, impressions, position and page, week on week. Read every Monday.
 
 **Read.** 17 Dec: the scoreboard's rows for "riftbound card prices", "compare riftbound card prices", "riftbound singles" against this week's.
+
+## 2026-12-03: Deal Planet's daily feed reposts store-checked TCG deals
+
+Growth plan (3 Dec): Deal Planet must never be empty when someone arrives. `scripts/discord-deals-feed.ts`
+(`discord-deals-feed.yml`, daily 21:41 UTC) reads TCG Prices' public Sealed Sniper log and posts, as forum posts in the
+region forums, only price drops of 5% or more and US restocks at or under TCGplayer's market price from the last 30 hours,
+at most 3 per region a day, biggest drop first (`lib/discord/deals-feed.ts`). Every one was checked live at the store by
+TCG Prices before the hub posted it; no store is visited here. Links are the store's own page (unpaid) and our compare
+page, with no affiliate link, so the post says "No paid links" and names TCG Prices as ours. Votes, not the bot, decide
+what reaches #hot-deals. A post whose name is already in the forum is not posted again.
