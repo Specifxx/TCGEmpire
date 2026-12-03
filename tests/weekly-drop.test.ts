@@ -100,6 +100,7 @@ test("RiftCompare's own drops join the issue and the issue is capped", () => {
   const rift = [
     { name: "Jinx", path: "/card/jinx-1", nowCents: 1250, pct: -12.4, currency: "USD" },
     { name: "Rising card", path: "/card/up", nowCents: 900, pct: 20, currency: "USD" },
+    { name: "Too good to be true", path: "/card/wow", nowCents: 100, pct: -61, currency: "USD" },
     { name: "Bad path", path: "https://evil.example/x", nowCents: 900, pct: -30, currency: "USD" },
   ];
   const issue = pickIssue({ region: "US", edition: "2026-W49", sister: { tcgprices: [drop("a", "A", 100000, 80000), drop("b", "B", 5000, 4000)] }, rift })!;
@@ -108,7 +109,7 @@ test("RiftCompare's own drops join the issue and the issue is capped", () => {
   assert.equal(jinx.pct, 12);
   assert.equal(jinx.now, "US$12.50");
   assert.equal(jinx.was, null);
-  assert.ok(!issue.rows.some((r) => r.name === "Rising card" || r.name === "Bad path"));
+  assert.ok(!issue.rows.some((r) => r.name === "Rising card" || r.name === "Bad path" || r.name === "Too good to be true"));
   const many: Record<string, SisterDropIn[]> = {};
   for (const k of WEEKLY_DROP_SITES) many[k] = [1, 2, 3].map((i) => drop(`${k}${i}`, `${k} ${i}`, 10000, 8000));
   assert.equal(pickIssue({ region: "US", edition: "2026-W49", sister: many, rift })!.rows.length, MAX_ROWS);
