@@ -87,7 +87,15 @@ function Banner({ brand, headline, cta, ctaHref, ctaRetailer, tiles, retailer, n
 }
 
 // `arm` ("low") marks the home page's banners (the 2026-11-18 position test ended 2026-11-19 with the pair below the deals): it reaches EPN's customid and buy_click's pageType.
-export function InlineAds({ setCode = "", pageType, className = "", arm = "" }: { setCode?: string; pageType: string; className?: string; arm?: string }) {
+/** OFF since 2026-12-03 (owner: "remove any of the other ads that aren't getting clicks"): 18 clicking visitors in 14 days out of 6,473, under the bar (2 clicks per 100 viewers, or A$20 a week outside a sale). DECISIONS.md, 2026-12-03. */
+export const INLINE_ADS_ON = false;
+
+export function InlineAds(props: { setCode?: string; pageType: string; className?: string; arm?: string }) {
+  if (!INLINE_ADS_ON) return null;
+  return <InlineAdsOn {...props} />;
+}
+
+function InlineAdsOn({ setCode = "", pageType, className = "", arm = "" }: { setCode?: string; pageType: string; className?: string; arm?: string }) {
   useEffect(() => applyAdLook(), []);
   const { country } = useCountry();
   const [data, setData] = useState<MiniData | null | undefined>(undefined);

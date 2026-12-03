@@ -31,7 +31,15 @@ export function pastBanner<T>(tiles: T[]): T[] {
   return (rest.length >= MAX / 2 ? rest : tiles).slice(0, MAX);
 }
 
+/** OFF since 2026-12-03 (owner: remove the ads that get no clicks): 4 clicking visitors in 14 days. DECISIONS.md, 2026-12-03. */
+export const GUTTER_ADS_ON = false;
+
 export function GutterAds() {
+  if (!GUTTER_ADS_ON) return null;
+  return <GutterAdsOn />;
+}
+
+function GutterAdsOn() {
   const pathname = usePathname();
   const { country } = useCountry();
   const [wide, setWide] = useState(false);

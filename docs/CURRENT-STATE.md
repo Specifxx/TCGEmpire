@@ -764,7 +764,9 @@ longer lands on its entry.
   cheapest first, same URL, no redirect ([2026-10-24](../DECISIONS.md#L19340)). All 219 official printings plus 16
   Signatures are in the catalogue; all nine Legends are named everywhere
   (`RADIANCE_LEGENDS_CONFIRMED`). [2026-10-22](../DECISIONS.md#L18959)
-- **AdSense off; Journey on articles only (owner, 2026-11-03):**
+- **No-click ad placements off (owner, 2026-12-03):** `InlineAds`, `GutterAds`, `PhoneDockAds` and Journey (`MEDIAVINE_ON`) are
+  switched off: about 1 click per 1,000 visitors, under the pop-up bar ([2026-12-03](../DECISIONS.md#2026-12-03-ad-placements-that-get-no-clicks-are-switched-off-owner)).
+- **AdSense off; Journey on articles only (owner, 2026-11-03; Journey off since 2026-12-03):**
   AdSense was switched off, back on "for now", off again the next day because
   the ads were too annoying, back on 2026-11-01, and off again 2026-11-03
   because visitors complained:
