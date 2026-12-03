@@ -33,7 +33,7 @@ import { normalizeSearch } from "./format";
 import { AUTHORS } from "./content/authors";
 import { REGION_HOME_PATH } from "./seo";
 import { COMPARE_REGIONS, comparePricesPath } from "./compare-prices";
-import { pokemonSectionOn } from "./pokemon/flag";
+import { pokemonSectionIndexed, pokemonSectionOn } from "./pokemon/flag";
 import { pokemonSitemapEntries } from "./pokemon/sitemap";
 import { withoutOffSeasonSales } from "@/lib/sale-seasons";
 
@@ -58,10 +58,10 @@ const ALL_SECTIONS = [
   "pokemon",
 ] as const;
 export type SectionId = (typeof ALL_SECTIONS)[number];
-// "pokemon" (2026-10-01) exists only while the section's switch is on, so a
+// "pokemon" (2026-10-01) exists only while the section's switch is on and, since 2026-12-03, POKEMON_INDEX_SECTION=1, so a
 // switched-off section leaves no empty child sitemap behind in the index,
 // robots.txt or the purge list (all three read SECTIONS).
-export const SECTIONS: readonly SectionId[] = ALL_SECTIONS.filter((s) => s !== "pokemon" || pokemonSectionOn());
+export const SECTIONS: readonly SectionId[] = ALL_SECTIONS.filter((s) => s !== "pokemon" || (pokemonSectionOn() && pokemonSectionIndexed()));
 
 // Honest lastModified for price-bearing pages: the day of the latest price
 // snapshot (i.e. when the page's content really last changed). Stamping every URL
