@@ -26921,3 +26921,12 @@ at most 3 per region a day, biggest drop first (`lib/discord/deals-feed.ts`). Ev
 TCG Prices before the hub posted it; no store is visited here. Links are the store's own page (unpaid) and our compare
 page, with no affiliate link, so the post says "No paid links" and names TCG Prices as ours. Votes, not the bot, decide
 what reaches #hot-deals. A post whose name is already in the forum is not posted again.
+
+## 2026-12-03: Votes fill #hot-deals, and members get "Spotted by" credit
+
+Growth plan (3 Dec): Deal Planet's #hot-deals is filled by votes, not by the bot's choice. `scripts/discord-hot-deals.ts`
+(a second step of `discord-deals-feed.yml`) reposts once any region or freebies post from the last 48 hours with at least
+2 👍 (`HOT_MIN`, low while the server is small), most votes first, 5 a run, crediting "Spotted by <display name>" (or
+"Checked by the Deal Planet bot"), and publishes it so following servers get it. The hub's #restock-sightings posts of
+the last day go into one "Spotted today" roundup in #announcements with the same credit. Names are plain text, never a
+ping or link (`safeName`); posts only, never edits or deletes.
