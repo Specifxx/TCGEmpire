@@ -1,0 +1,82 @@
+name: Weekly price-drop email
+
+# "TCG Price Drops": one email a week to the accounts and newsletter subscribers who have not opted out
+# (lib/weekly-drop.ts, DECISIONS.md 2026-12-03). The send happens ON VERCEL (/api/cron/weekly-drop), where the Brevo key
+# lives; this job only calls it with CRON_SECRET.
+#
+# Schedule: Wednesday to Sunday 22:17 UTC, one batch of at most 240 a day (Brevo's free plan is 300 a day and alerts share it),
+# each address once per ISO week. The scheduled runs SEND only while the repository variable WEEKLY_DROP_LIVE is "on"; until then
+# they are dry runs (counts only). Pilot: dispatch mode "test" (one copy to the owner), then "send" with a small limit (the first
+# addresses in the fixed order are the test group), read mode "report", then set WEEKLY_DROP_LIVE=on.
+on:
+  schedule:
+    - cron: "17 22 * * 0,3,4,5,6"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry (counts), preview (the email, saved as an artifact), test (one copy to the owner), send (one batch), report (opens and clicks)"
+        type: choice
+        options: ["dry", "preview", "test", "send", "report"]
+        default: "dry"
+      limit:
+        description: "send: most addresses in this batch (max 250)"
+        type: string
+        default: "50"
+      region:
+        description: "preview/test: US, UK, CA, AU, EU or SG"
+        type: string
+        default: "US"
+      edition:
+        description: "report: the issue, e.g. 2026-W49 (blank = this week)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-drop
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Ask the site
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          SITE: ${{ vars.SITE_URL || 'https://riftcompare.com' }}
+          LIVE: ${{ vars.WEEKLY_DROP_LIVE }}
+          EVENT: ${{ github.event_name }}
+          IN_MODE: ${{ inputs.mode }}
+          IN_LIMIT: ${{ inputs.limit }}
+          IN_REGION: ${{ inputs.region }}
+          IN_EDITION: ${{ inputs.edition }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then echo "::error::CRON_SECRET is not set"; exit 1; fi
+          if [ "$EVENT" = "schedule" ]; then
+            if [ "$LIVE" = "on" ]; then MODE=send; LIMIT=240; else MODE=dry; LIMIT=0; fi
+            REGION=US; EDITION=
+          else
+            MODE="$IN_MODE"; LIMIT="$IN_LIMIT"; REGION="$IN_REGION"; EDITION="$IN_EDITION"
+          fi
+          case "$LIMIT" in ''|*[!0-9]*) echo "::error::limit must be a number"; exit 1;; esac
+          case "$REGION" in US|UK|CA|AU|NZ|EU|SG) ;; *) echo "::error::bad region"; exit 1;; esac
+          case "$EDITION" in ''|[0-9][0-9][0-9][0-9]-W[0-9][0-9]) ;; *) echo "::error::bad edition"; exit 1;; esac
+          code=$(curl -sS -o result.json -w '%{http_code}' -X POST --max-time 290 \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "$SITE/api/cron/weekly-drop?mode=$MODE&limit=$LIMIT&region=$REGION&edition=$EDITION")
+          echo "HTTP $code (mode $MODE)"
+          if [ "$code" = "404" ]; then echo "::warning::The route is not deployed yet; it ships with the next release."; exit 0; fi
+          # Counts and reasons only; the route never returns an address. A preview's HTML goes to an artifact, not the log.
+          jq 'del(.preview.html)' result.json
+          [ "$MODE" = "preview" ] && jq -r '.preview.html // empty' result.json > preview.html
+          [ "$code" = "200" ] || { echo "::error::HTTP $code"; exit 1; }
+      - name: Save the preview
+        if: ${{ inputs.mode == 'preview' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-drop-preview
+          path: preview.html
+          if-no-files-found: warn
