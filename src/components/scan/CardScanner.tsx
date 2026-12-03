@@ -157,7 +157,7 @@ export function CardScanner() {
                 {it.error && <p className="text-rose-300">{it.error}</p>}
                 {it.limited && (
                   <p className="mt-2 text-slate-200">
-                    Premium scans up to 100 cards a day, free for 14 days.{" "}
+                    Premium scans up to 100 cards a day.{" "}
                     <a href="/premium?src=scan-limit" className="font-semibold text-brand-400 underline" onClick={() => firePremiumClickBeacon("limit:scan")}>
                       See Premium
                     </a>

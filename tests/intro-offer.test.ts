@@ -56,12 +56,12 @@ test("the intro offer is OFF by default: only NEXT_PUBLIC_PREMIUM_INTRO_OFFER=1 
   assert.match(route.slice(Math.max(0, callAt - 200), callAt), /if \(introOfferEnabled\(\) && plan === "monthly"/, "…and it sits inside the intro switch");
 });
 
-test("the trial is a free 14 days by default (2026-11-05, August's trial; 3 days 2026-11-03, off 10-26 to 11-03), env can still change or kill it", () => {
-  assert.equal(PREMIUM_TRIAL_DAYS, 14);
+test("the trial is OFF (owner, 2026-12-03; was a free 14 days from 2026-11-05), hard-coded so no environment value revives it", () => {
+  assert.equal(PREMIUM_TRIAL_DAYS, 0);
   assert.equal(PREMIUM_TRIAL_FEE_CENTS, 0);
-  assert.equal(premiumTrialEnabled(), true);
+  assert.equal(premiumTrialEnabled(), false);
   const cfg = read("src/lib/trial-config.ts");
-  assert.match(cfg, /parseTrialEnv\(process\.env\.PREMIUM_TRIAL_DAYS, 14\)/, "the default is 14 (free trial, 2026-11-05), the env can still set a length or 0");
+  assert.match(cfg, /export const PREMIUM_TRIAL_DAYS = 0;/, "hard off: the environment value is not read");
   assert.match(cfg, /parseTrialFeeCents\(process\.env\.PREMIUM_TRIAL_FEE_CENTS\)/);
   assert.match(read("src/lib/premium.ts"), /export \{ PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS,/, "premium.ts is where every server caller imports them from");
   // Checkout adds trial_period_days only for a trial-eligible account, which
