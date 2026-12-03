@@ -26903,6 +26903,15 @@ cannot show whether eBay earns more, so it is a clean split.
 
 **Read.** 17 Dec: the scoreboard's rows for "riftbound card prices", "compare riftbound card prices", "riftbound singles" against this week's.
 
+## 2026-12-03 — The Pokémon section leaves Google (noindex, follow) after the core update
+
+The Search Console review of 3 Dec (project file `seo/ranking-review-2026-12-03/`) found riftcompare.com's card pages down from
+1,479 to 207 impressions a day after the 17 Nov core update, with the domain's topical signal diluted by an off-topic section:
+`/pokemon` ranked around position 25, earned almost no clicks, and its pages share one template. Rather than delete it (the
+owner kept it on 2026-11-01), the whole `/pokemon` tree now answers `X-Robots-Tag: noindex, follow` from `next.config.js` (a
+header, so no page's own `robots` metadata can undo it) and its child sitemap is gone from the index and robots.txt
+(`SECTIONS` in `lib/sitemap-sections.ts`). Pages stay live and linked; visitors see no change. `POKEMON_INDEX_SECTION=1` in
+Vercel (and a build) reverses it. `tests/pokemon-noindex.test.ts` pins it. Read again with `gsc-trend` on 17 Dec.
 ## 2026-12-03: Deal Planet's daily feed reposts store-checked TCG deals
 
 Growth plan (3 Dec): Deal Planet must never be empty when someone arrives. `scripts/discord-deals-feed.ts`
