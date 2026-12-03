@@ -24,6 +24,10 @@ import {
 
 const API = "https://discord.com/api/v10";
 
+// Onboarding prompts and options need an id; a new one may be any snowflake-shaped number (Discord assigns the real one).
+let seq = 0;
+const newId = (): string => String((BigInt(Date.now() - 1420070400000) << 22n) + BigInt(++seq));
+
 async function call(token: string, method: string, path: string, body?: unknown): Promise<{ status: number; json: any }> {
   for (let tries = 0; tries < 5; tries++) {
     const r = await fetch(`${API}${path}`, {
@@ -202,14 +206,14 @@ async function main() {
   }
 
   // 6. onboarding (needs Community): where you shop and what you want, then the welcome screen
-  const region = REGIONS.map((r) => ({ title: r.name, emoji_name: r.flag, role_ids: [roleId[`region-${r.key}`]].filter(Boolean), channel_ids: [id(`deals-${r.key}`)].filter(Boolean), description: `Deals in ${r.name}` }));
-  const cats = CATEGORIES.map((c) => ({ title: c.name, emoji_name: c.emoji, role_ids: [roleId[`cat-${c.key}`]].filter(Boolean), channel_ids: [] as string[] }));
+  const region = REGIONS.map((r) => ({ id: newId(), title: r.name, emoji_name: r.flag, role_ids: [roleId[`region-${r.key}`]].filter(Boolean), channel_ids: [id(`deals-${r.key}`)].filter(Boolean), description: `Deals in ${r.name}` }));
+  const cats = CATEGORIES.map((c) => ({ id: newId(), title: c.name, emoji_name: c.emoji, role_ids: [roleId[`cat-${c.key}`]].filter(Boolean), channel_ids: [] as string[] }));
   say(
     "onboarding",
     await call(token, "PUT", `/guilds/${guild}/onboarding`, {
       prompts: [
-        { type: 0, title: "Where do you shop?", single_select: false, required: true, in_onboarding: true, options: region },
-        { type: 0, title: "What deals do you want?", single_select: false, required: false, in_onboarding: true, options: cats },
+        { id: newId(), type: 0, title: "Where do you shop?", single_select: false, required: true, in_onboarding: true, options: region },
+        { id: newId(), type: 0, title: "What deals do you want?", single_select: false, required: false, in_onboarding: true, options: cats },
       ],
       default_channel_ids: ONBOARDING_DEFAULTS.map(id).filter(Boolean),
       enabled: true,

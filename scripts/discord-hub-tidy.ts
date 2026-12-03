@@ -9,6 +9,10 @@ import { HUB_GAME_ROLES, HUB_GUILD, HUB_LAYOUT, HUB_PROMPT_GAMES, HUB_PROMPT_REG
 
 const API = "https://discord.com/api/v10";
 
+// Onboarding prompts and options need an id; a new one may be any snowflake-shaped number (Discord assigns the real one).
+let seq = 0;
+const newId = (): string => String((BigInt(Date.now() - 1420070400000) << 22n) + BigInt(++seq));
+
 async function call(token: string, method: string, path: string, body?: unknown): Promise<{ status: number; json: unknown }> {
   for (let tries = 0; tries < 4; tries++) {
     const r = await fetch(`${API}${path}`, {
@@ -72,20 +76,22 @@ async function main() {
     const prompts = (ob?.prompts ?? []).filter((p) => p.title !== HUB_PROMPT_GAMES && p.title !== HUB_PROMPT_REGION);
     console.log(`onboarding: ${prompts.length} existing questions kept (${prompts.map((p) => p.title).join(" / ")})`);
     const games = {
+      id: newId(),
       type: 0,
       title: HUB_PROMPT_GAMES,
       single_select: false,
       required: true,
       in_onboarding: true,
-      options: HUB_GAME_ROLES.map((g) => ({ title: g.name.replace(/^\S+ /, ""), emoji_name: g.name.split(" ")[0], role_ids: [roleId[g.key]].filter(Boolean), channel_ids: [g.channel] })),
+      options: HUB_GAME_ROLES.map((g) => ({ id: newId(), title: g.name.replace(/^\S+ /, ""), emoji_name: g.name.split(" ")[0], role_ids: [roleId[g.key]].filter(Boolean), channel_ids: [g.channel] })),
     };
     const region = {
+      id: newId(),
       type: 0,
       title: HUB_PROMPT_REGION,
       single_select: false,
       required: false,
       in_onboarding: true,
-      options: HUB_REGION_ROLES.map((g) => ({ title: g.name.replace(/^\S+ /, ""), emoji_name: g.name.split(" ")[0], role_ids: [roleId[g.key]].filter(Boolean), channel_ids: [] })),
+      options: HUB_REGION_ROLES.map((g) => ({ id: newId(), title: g.name.replace(/^\S+ /, ""), emoji_name: g.name.split(" ")[0], role_ids: [roleId[g.key]].filter(Boolean), channel_ids: [] })),
     };
     const put = await call(token, "PUT", `/guilds/${HUB_GUILD}/onboarding`, { prompts: [games, region, ...prompts], default_channel_ids: ob?.default_channel_ids ?? [], enabled: ob?.enabled ?? true, mode: ob?.mode ?? 0 });
     console.log(`onboarding: HTTP ${put.status}${put.status < 300 ? "" : ` ${JSON.stringify(put.json)}`}`);
