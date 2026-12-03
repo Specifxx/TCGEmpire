@@ -11,7 +11,7 @@ on:
         required: true
         default: read
         type: choice
-        options: [read, apply, icon, invite]
+        options: [read, apply, icon, invite, v2]
       icon:
         description: "icon file (social/hub-icon/hub-icon-<name>.png): plain or santa"
         required: false
