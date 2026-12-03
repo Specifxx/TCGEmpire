@@ -179,8 +179,10 @@ async function main() {
     say(`AutoMod ${a.name}`, await call(token, "POST", `/guilds/${guild}/auto-moderation/rules`, { name: a.name, event_type: 1, trigger_type: a.trigger_type, trigger_metadata: a.trigger_metadata, actions, enabled: true, exempt_roles: roleId.mod ? [roleId.mod] : [] }));
   }
 
-  // 5. the guides, posted and pinned in their read-only rooms (only when the room is empty)
-  for (const key of ["welcome", "rules", "how-to-post"]) {
+  // 5. the guides, each under its header card, posted and pinned in their read-only rooms (only when the room is empty);
+  // #hot-deals gets its card and one line. Christmas cards until 27 Dec.
+  const xmas = new Date() < new Date("2026-12-28T00:00:00Z") ? "_xmas" : "";
+  for (const key of ["welcome", "rules", "how-to-post", "hot-deals"]) {
     const cid = id(key);
     if (!cid) continue;
     const last = (await call(token, "GET", `/channels/${cid}/messages?limit=1`)).json as unknown[];
@@ -188,10 +190,15 @@ async function main() {
       console.log(`#${key} already has a post`);
       continue;
     }
-    const text = fs.readFileSync(`social/deals-posts/${key}.md`, "utf8").trim();
-    const m = await call(token, "POST", `/channels/${cid}/messages`, { content: text, allowed_mentions: { parse: [] } });
+    const text = key === "hot-deals" ? "The most-voted deals from every region land here. Follow this room to get them in your own server." : fs.readFileSync(`social/deals-posts/${key}.md`, "utf8").trim();
+    const card = `social/discord-assets/deals/cards/${key}${xmas}.jpg`;
+    const form = new FormData();
+    form.append("payload_json", JSON.stringify({ content: text, allowed_mentions: { parse: [] } }));
+    if (fs.existsSync(card)) form.append("files[0]", new Blob([fs.readFileSync(card)], { type: "image/jpeg" }), `${key}.jpg`);
+    const r = await fetch(`${API}/channels/${cid}/messages`, { method: "POST", headers: { authorization: `Bot ${token}` }, body: form });
+    const m = { status: r.status, json: await r.json().catch(() => null) };
     say(`post #${key}`, m);
-    if (ok(m.status)) say(`pin #${key}`, await call(token, "PUT", `/channels/${cid}/pins/${m.json.id}`));
+    if (ok(m.status) && key !== "hot-deals") say(`pin #${key}`, await call(token, "PUT", `/channels/${cid}/pins/${m.json.id}`));
   }
 
   // 6. onboarding (needs Community): where you shop and what you want, then the welcome screen
