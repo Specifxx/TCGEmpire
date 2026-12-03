@@ -23,7 +23,7 @@ export function GiveawayNext({
       <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
         {imageUrl && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={imageUrl} alt="" aria-hidden="true" width={72} height={100} loading="lazy" className="h-[100px] w-[72px] flex-none rounded-md" />
+          <img src={imageUrl} alt={title ?? prizeShort} width={72} height={100} loading="lazy" className="h-[100px] w-[72px] flex-none rounded-md" />
         )}
         <div className="min-w-0 flex-1">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-300">Coming next · opens {opensText}</p>
