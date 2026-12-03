@@ -18,7 +18,10 @@ test("a store is its host without www, the same on the server and in the browser
     assert.equal(f("https://rover.ebay.co.uk/x"), "ebay.co.uk");
     assert.equal(f("https://www.amazon.com.au/dp/x"), "amazon.com.au");
     assert.equal(f("https://smile.amazon.com/dp/x"), "amazon.com");
-    assert.equal(f("https://www.tcgplayer.com/product/1"), null);
+    assert.equal(f("https://www.tcgplayer.com/product/1"), "tcgplayer.com", "TCGplayer rows get thumbs (owner, 2026-12-03)");
+    assert.equal(f("https://partner.tcgplayer.com/x"), "tcgplayer.com");
+    assert.equal(f("https://tcgplayer.pxf.io/c/1/2/3"), "tcgplayer.com", "TCGplayer's Impact link is TCGplayer's tally");
+    assert.equal(f("https://other.pxf.io/x"), null, "any other affiliate redirect is never a store");
     assert.equal(f("https://www.awin1.com/cread.php?x"), null, "an affiliate redirect is never a store");
     assert.equal(f("javascript:alert(1)"), null);
     assert.equal(f("https://localhost/"), null);
@@ -33,7 +36,8 @@ test("a vote is a known host, 1, -1 or 0, and a browser id", () => {
   assert.equal(parseStoreVote({ store: "Example.com", vote: 1, vid: "a".repeat(32) }).kind, "error");
   assert.equal(parseStoreVote({ store: "ebay.com", vote: 1, vid: "a".repeat(32) }).kind, "ok");
   assert.equal(parseStoreVote({ store: "rover.ebay.com", vote: 1, vid: "a".repeat(32) }).kind, "error", "one tally per eBay domain");
-  assert.equal(parseStoreVote({ store: "tcgplayer.com", vote: 1, vid: "a".repeat(32) }).kind, "error");
+  assert.equal(parseStoreVote({ store: "tcgplayer.com", vote: 1, vid: "a".repeat(32) }).kind, "ok");
+  assert.equal(parseStoreVote({ store: "partner.tcgplayer.com", vote: 1, vid: "a".repeat(32) }).kind, "error", "one tally for TCGplayer");
   assert.equal(parseStoreVote({ store: "example.com", vote: 1, vid: "short" }).kind, "error");
   assert.equal(parseStoreVote({ store: "x".repeat(90) + ".com", vote: 1, vid: "a".repeat(32) }).kind, "error");
   assert.equal(parseStoreVote(null).kind, "error");
