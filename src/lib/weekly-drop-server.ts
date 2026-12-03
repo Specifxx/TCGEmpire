@@ -34,7 +34,7 @@ import {
   type SisterDropIn,
 } from "./weekly-drop";
 
-export type WeeklyDropMode = "dry" | "preview" | "test" | "send" | "report";
+export type WeeklyDropMode = "dry" | "preview" | "test" | "send" | "report" | "reset";
 const THROTTLE_MS = 600;
 const DAY = 86_400_000;
 
@@ -57,6 +57,7 @@ export interface WeeklyDropResult {
   failed?: number;
   skippedThin?: number;
   remaining?: number;
+  released?: number;
   errors?: string[];
   preview?: { region: string; subject: string; html: string; rows: number } | null;
   report?: Record<string, unknown>;
@@ -166,6 +167,12 @@ export async function runWeeklyDrop(opts: { mode: WeeklyDropMode; limit?: number
   const edition = opts.edition && /^\d{4}-W\d{2}$/.test(opts.edition) ? opts.edition : weeklyDropEdition(now);
   const { mode } = opts;
   const base = { mode, edition };
+  // Owner repair only: forget this issue's sent marks, for when a whole batch was accepted by the API but rejected
+  // downstream (the 2026-12-03 pilot, before riftcompare.com was authenticated in Brevo). Never run it on a delivered issue.
+  if (mode === "reset") {
+    const r = await prisma.counter.deleteMany({ where: { key: { startsWith: sentPrefix(edition) } } });
+    return { ok: true, ...base, released: r.count };
+  }
   if (mode === "report") return { ok: true, ...base, report: await weeklyDropReport(edition) };
   const { make, sister } = await issueMaker(now, edition);
 

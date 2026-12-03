@@ -16,7 +16,7 @@ on:
       mode:
         description: "dry (counts), preview (the email, saved as an artifact), test (one copy to the owner), send (one batch), report (opens and clicks)"
         type: choice
-        options: ["dry", "preview", "test", "send", "report"]
+        options: ["dry", "preview", "test", "send", "report", "reset"]
         default: "dry"
       limit:
         description: "send: most addresses in this batch (max 250)"
