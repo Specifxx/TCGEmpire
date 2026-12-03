@@ -27146,3 +27146,17 @@ each test pooled over its sites, then per site. A return goal (`back`) is divide
 better arm, otherwise the control stays. Before the end only the guardrail can show (300+ deciding hits, an arm 30%+ under at
 p < 0.01: "STOP"). The reader never switches anything: a CALL or STOP is shipped by a person or a thread as an ordinary change.
 `tests/experiments.test.ts`.
+
+
+## 2026-12-03: Ad placements that get no clicks are switched off (owner)
+
+Bill (2026-12-03): "can we also remove any of the other ads that aren't getting clicks pls", after the pop-ups went the same day.
+Measured over 19 Nov to 3 Dec in Vercel Web Analytics (buy_click by placement) and over 30 days in the earnings tags. The banner
+pairs, gutter columns, phone docks and strips drew about 1 clicking visitor per 1,000: DexCompare 21 of 20,352 visitors for its
+banner pair and 15 for its gutters, MTG Compare 23 of 41,525 and 5, RiftCompare 18 of 6,473 and 4 (dock 3). Their 30-day earnings
+across every site were about A$70, most of it in the Cyber Weekend sale; most sites' blocks earned nothing. The bar is the pop-ups'
+one: a placement stays only at 2+ clicks per 100 viewers or A$20+ a week outside a sale. None of these passed, so each has an
+`*_ON = false` switch at the top of its component (mounts left in place, so turning one back on is one line). What stays: the price
+rows with eBay and TCGplayer at the top, the sale bar, the quick view's eBay and TCGplayer pair where it earns (DexCompare: 186
+clicking visitors and about A$100 in 30 days), and the heavy-ad test's own placements until it is read on 10 Dec. Ads that stay are
+shown to everyone, Premium included.

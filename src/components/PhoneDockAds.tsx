@@ -52,7 +52,15 @@ export function railTiles(data: MiniData, country: string, where: "inline" | "do
   return { ebay, tcg };
 }
 
+/** OFF since 2026-12-03 (owner: remove the ads that get no clicks): 3 clicking visitors in 14 days. DECISIONS.md, 2026-12-03. */
+export const PHONE_DOCK_ADS_ON = false;
+
 export function PhoneDockAds() {
+  if (!PHONE_DOCK_ADS_ON) return null;
+  return <PhoneDockAdsOn />;
+}
+
+function PhoneDockAdsOn() {
   const [narrow, setNarrow] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia(`(min-width: ${MIN_WIDTH}px)`);

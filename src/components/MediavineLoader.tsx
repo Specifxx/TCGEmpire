@@ -25,8 +25,13 @@ export const MEDIAVINE_SCRIPT_SRC =
 
 const ARTICLE_PATH = /^\/(blog|guides)\/[^/]+\/?$/;
 
+/** OFF since 2026-12-03 (owner: remove the ads that earn nothing): Journey has never shown an earning on the dashboard in six weeks,
+ *  and every link off an article became a full page reload. DECISIONS.md, 2026-12-03. */
+export const MEDIAVINE_ON = false;
+
 export function MediavineLoader() {
   useEffect(() => {
+    if (!MEDIAVINE_ON) return;
     const d = document;
     if (!d.querySelector(`script[src="${MEDIAVINE_SCRIPT_SRC}"]`)) {
       const s = d.createElement("script");
