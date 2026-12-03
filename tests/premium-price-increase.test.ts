@@ -304,8 +304,9 @@ test("the Premium-explained article states the price the site actually charges, 
   assert.ok(!haystack.includes("$9.99"), "article must not still quote the retired $9.99 price anywhere");
   assert.ok(!haystack.includes("$79.99"), "article must not still quote the retired $79.99 annual price anywhere");
   assert.ok(!/half price for their first/i.test(haystack), "no intro while it is off");
-  // The free 14-day trial is back from 2026-11-05 (3 days from 2026-11-03).
-  assert.ok(/14[- ]days?\b[^.]{0,40}free|free[^.]{0,20}14[- ]day/i.test(haystack), "the article quotes the 14-day free trial now that it is on");
+  // The trial is off from 2026-12-03 (owner): the article must not promise one.
+  assert.ok(!/14[- ]days?\b[^.]{0,40}free|free[^.]{0,20}14[- ]day/i.test(haystack), "the article must not promise a free trial now that it is off");
+  assert.ok(/no (free )?trial/i.test(haystack), "the article says there is no trial");
   assert.ok(!haystack.includes("$6.99") && !haystack.includes("$47.88"), "the retired $6.99 / $47.88 Premium prices are not quoted");
 });
 

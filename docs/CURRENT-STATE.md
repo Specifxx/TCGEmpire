@@ -326,6 +326,7 @@ longer lands on its entry.
   RiftCompare on a sister), listing that site's /premium features; a send grants 3 days extend-only (Counter `gp3:<id>`),
   batches per site by the dispatch-only `premium-gift-pass-send.yml`, sends stop 1 Dec 12:00 UTC; a holder may still subscribe
   ([2026-11-27](../DECISIONS.md#2026-11-27-a-3-day-premium-pass-emailed-per-site-to-free-accounts)).
+- **NO PREMIUM TRIAL since 2026-12-03 (owner: "we already have the 3-day premium thing"):** `PREMIUM_TRIAL_DAYS` is the constant 0, the environment is ignored, checkout charges the plan at once; running trials keep going; free week, 3-day pass, Week Pass and Founder Lifetime unchanged ([entry](../DECISIONS.md#2026-12-03-the-premium-card-gated-trial-is-off-the-free-week-3-day-pass-week-pass-and-founder-lifetime-stay-owner)). The bullet below describes the 5 Nov setup it replaces.
 - **RiftCompare Premium at $4.99/mo or $39.99/yr with a free 14-day trial again (owner,
   2026-11-05: "use something that we used early on which had the best
   retention"; August's setup, 7 of 7 trials paid):** the
