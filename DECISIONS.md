@@ -26872,6 +26872,26 @@ also have a community", with "really good graphics".
 - **Two sides.** Deal Planet is not a site page, so `sameSide` does not bind it, but each bot post links only its own
   product's site, and nothing links one site from another.
 
+## 2026-12-03: The pop-up advertiser test, TCGplayer's card against live eBay listings
+
+The owner (2026-12-03): "change the pop up ad from TCGplayer to eBay listings across all sites and see if that gives us more
+revenue". That is an explicit, one-off override of the standing "no eBay in pop-ups" rule, for this test only. A full switch
+cannot show whether eBay earns more, so it is a clean split.
+
+- **The split** (`lib/popup-arm.ts`, `lib/popup-ab.ts`; the same on the nine card sites): the corner card
+  (`TcgSalePopup`) is 50/50 by visitor, sticky in localStorage `pop-arm`, assigned when a visitor is first due the card.
+  `tcg` is today's card. `ebay` is the same slot and the same rules (once a visit, never while typing, the visit's one prompt,
+  Christmas look, no backdrop) with up to four live eBay listings from the site's own day-old eBay data (the answer the dock and
+  inline block already read: no new eBay call, no new quota). Labelled "Ad · eBay", rel sponsored, EPN placement `popup_<market>`
+  and surface `ebay_popup`. Never Amazon. A visitor in the eBay arm whose market has fewer than two listings sees the TCGplayer card
+  and is recorded `ebay_empty`. The Cyber Monday last-day card was TCGplayer's sale and is not part of the test.
+- **Measured:** `popup_shown {arm, site, market}` when it opens, `popup_click {arm, site, kind}` on any click inside it (three
+  properties each, under Vercel's 16), plus the existing buy_click / `/api/click` for the eBay arm under retailer and surface
+  `ebay_popup`. Earnings per arm come from the networks' own custom id: EPN `popup_*` is the eBay arm, Impact `bf-popup` and
+  `gift-popup` the TCGplayer arm. The daily A/B reader carries the test (`ops/ab-daily/reader.js`).
+- **Window:** 3 Dec 03:00 UTC to 10 Dec 03:00 UTC, in code (`POPUP_TEST`), so it ends without a deploy and everyone returns to the
+  TCGplayer card. First read 6 Dec (clicks, impressions, EPN by custom id; EPN reports up to 48 hours late), full read 10 Dec on
+  earnings per exposed visitor, not clicks. Keep eBay: make `popupArm()` return `ebay`; drop it: `tcg`.
 ## 2026-12-03 — Search Recovery: the home title names the comparison, /singles shows prices
 
 **Context.** Owner, 3 Dec: "compare riftbound card prices" finds no RiftCompare page in the top 50, and Google clicks are trending down. Search Console (3 Nov to 30 Nov): "riftbound card prices" 401 impressions at position 8.8, split between `/browse` (pos 8.3) and `/` (8.5); "riftbound singles" and "buy riftbound singles" at position 31 on `/singles`, a page of links with no prices on it.
