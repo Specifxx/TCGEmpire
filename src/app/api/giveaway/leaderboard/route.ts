@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { isGiveawayTeamEmail } from "@/lib/admin-emails";
-import { CURRENT_GIVEAWAY, GIVEAWAY_SITES, giveawayFor, giveawayState, type GiveawaySite } from "@/lib/giveaway";
+import { GIVEAWAY_SITES, giveawayFor, giveawayState, type GiveawaySite } from "@/lib/giveaway";
 import { latestWinner, publicBoard } from "@/lib/giveaway-server";
 
 // The public view of a site's giveaway (owner, 2026-11-19: "a leaderboard ... the top 100"; 2026-11-22: the winner's "trophy
@@ -14,7 +14,7 @@ const SITES = Object.keys(GIVEAWAY_SITES) as GiveawaySite[];
 export async function GET(req: Request) {
   const q = new URL(req.url).searchParams.get("site");
   const site = (SITES as string[]).includes(q ?? "") ? (q as GiveawaySite) : "rift";
-  const g = site === "rift" ? CURRENT_GIVEAWAY : giveawayFor(site, new Date());
+  const g = giveawayFor(site, new Date());
   const headers = {
     "Cache-Control": "public, s-maxage=21600, stale-while-revalidate=43200",
     "Access-Control-Allow-Origin": "*",

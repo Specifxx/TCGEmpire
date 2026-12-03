@@ -8,13 +8,13 @@ import { useCountry } from "./CountryProvider";
 import { CheckedAgo } from "./CheckedAgo";
 import { SealedOffers } from "./SealedQuickView";
 import { SealedWatchButton } from "./SealedWatchButton";
+import { SealedBuyFollowUp } from "./SealedBuyFollowUp";
 import { BlackFridayStrip, type BlackFridayStripData } from "./BlackFridayStrip";
-import { DropShare } from "./DropShare";
-import { dropText, isStoreRetailer } from "@/lib/share-link";
 import { headlineOffer } from "@/lib/sealed-offers";
 import { useEffect, useState } from "react";
 import { OutboundLink } from "./OutboundLink";
 import { affiliateUrl } from "@/lib/affiliate";
+import { isCheckoutLink } from "@/lib/checkout-link";
 import { buyButtonClass } from "./CardMarketSection";
 import { barTestSeen, type BarArm } from "@/lib/bar-test";
 
@@ -30,13 +30,8 @@ const SEALED_TOP_ATTR = "data-sealed-price";
 export function SealedProductView({
   byMarket,
   bf = {},
-  sharePath,
-  preorder = false,
 }: {
   byMarket: Partial<Record<Country, SealedGroup>>;
-  /** This page's path, for "Share this deal" (components/DropShare.tsx); none, no button. */
-  sharePath?: string;
-  preorder?: boolean;
   /** The Black Friday strip per market (lib/bf-strip-sealed.ts), through 1 Dec 2026; {} after. */
   bf?: Partial<Record<Country, BlackFridayStripData>>;
 }) {
@@ -72,7 +67,7 @@ export function SealedProductView({
         <div className="min-w-0 flex-1">
           {lowest != null ? (
             <>
-              <div className="text-[11px] uppercase tracking-wide text-slate-500">Cheapest price in {COUNTRIES[shownMarket].place}</div>
+              <div className="text-xs uppercase tracking-wide text-slate-500">Cheapest price in {COUNTRIES[shownMarket].place}</div>
               <div className="num text-3xl font-extrabold text-accent">{fmt(lowest)}</div>
             </>
           ) : (
@@ -100,13 +95,7 @@ export function SealedProductView({
           )}
         </div>
         <SealedWatchButton groupKey={group.groupKey} name={group.name} market={shownMarket} className="w-full" />
-        {own && sharePath && (
-          <DropShare
-            path={sharePath}
-            name={group.name}
-            text={dropText(group.name, headlineOffer(group.listings.filter((l) => isStoreRetailer(l.retailer))), COUNTRIES[shownMarket].place, fmt, preorder)}
-          />
-        )}
+        <SealedBuyFollowUp groupKey={group.groupKey} name={group.name} market={shownMarket} />
       </div>
       <div id={SEALED_BOARD_ID} className="card-surface min-w-0 p-4 sm:p-5">
         {!own && (
@@ -151,6 +140,10 @@ function SealedStickyBuyBar({ group, fmt, country }: { group: SealedGroup; fmt: 
   }, [show]);
   if (!best) return null;
   const store = best.retailerName.length > 22 ? `${best.retailerName.slice(0, 21)}…` : best.retailerName;
+  // Product page, not checkout (mobile test BUG-01, 2026-12-02): same as the
+  // board rows. If the URL still IS a checkout URL, the button says so.
+  const href = affiliateUrl(best.url, best.retailer, "/sealed", { checkout: false });
+  const checkout = isCheckoutLink(href);
   return (
     <div
       aria-hidden={!show}
@@ -164,7 +157,7 @@ function SealedStickyBuyBar({ group, fmt, country }: { group: SealedGroup; fmt: 
           <span className="text-slate-400"> at {store}</span>
         </div>
         <OutboundLink
-          href={affiliateUrl(best.url, best.retailer, "/sealed")}
+          href={href}
           retailer={best.retailer}
           country={country}
           kind="sealed"
@@ -173,7 +166,7 @@ function SealedStickyBuyBar({ group, fmt, country }: { group: SealedGroup; fmt: 
           inStock
           className={`${buyButtonClass(best.retailer)} shrink-0 justify-center`}
         >
-          Buy →
+          {checkout ? "Go to checkout" : "Buy →"}
         </OutboundLink>
       </div>
     </div>

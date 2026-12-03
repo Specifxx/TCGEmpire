@@ -6,10 +6,18 @@ import { pageAlternates, pageOpenGraph } from "@/lib/seo";
 import {
   BONUS_POINTS,
   CHECKIN_POINTS,
-  CURRENT_GIVEAWAY as G,
   checkinRuleOf,
+  CLAIM_REMINDER_DAYS,
+  currentGiveaway,
+  giveawayState,
+  MAX_REDRAWS,
+  nextGiveawayFor,
+  NEXT_TEASERS,
+  sydneyDate,
+  sydneyDateTime,
+  sydneyZone,
+  winnerTimeline,
   ENTRY_POINTS,
-  GIVEAWAY_EVERY_MONTHS,
   MAX_REFERRALS,
   PREMIUM_START_POINTS,
   REFERRAL_POINTS,
@@ -20,29 +28,30 @@ import { GiveawayEnter } from "@/components/giveaway/GiveawayEnter";
 import { CONTRIBUTION_POINTS, DAILY_CONTRIBUTION_CAP } from "@/lib/contributions";
 import { GiveawayCountdown } from "@/components/giveaway/GiveawayCountdown";
 import { GiveawayBoard } from "@/components/giveaway/GiveawayBoard";
+import { GiveawayWinners } from "@/components/giveaway/GiveawayWinners";
+import { GiveawayNext } from "@/components/giveaway/GiveawayNext";
 
 // /giveaway: the current prize draw, its points and its official rules (lib/giveaway.ts; owner 2026-11-18, points 2026-11-22).
 // Static: the entry state comes from /api/giveaway after mount, the board and winner from the CDN-held leaderboard.
-export const revalidate = 86400;
+// Six hours (the site floor): the page rolls to the next round and shows the winner within a few hours of the close.
+export const revalidate = 21600;
 
-export const metadata: Metadata = {
-  title: "Riftbound Giveaway: Win a Miss Fortune, Captain Alt Art",
-  description:
-    "Free to enter, worldwide: win a Miss Fortune, Captain Showcase alternate art from Origins. Earn points by checking in and inviting friends, watch the live leaderboard, and see the winner drawn from a public random number. Closes 14 December 2026.",
-  alternates: pageAlternates("/giveaway"),
-  openGraph: pageOpenGraph({
-    title: "Win a Miss Fortune, Captain alt art (free, worldwide)",
-    description: "Free to enter with a RiftCompare account, ships worldwide. Closes 14 December 2026.",
-    url: "/giveaway",
-  }),
-};
+export function generateMetadata(): Metadata {
+  const G = currentGiveaway();
+  const closes = sydneyDate(G.closesAt);
+  return {
+    title: `Riftbound Giveaway: ${G.title}`,
+    description: `Free to enter, worldwide: ${G.title.replace(/^Win /, "win ")}. Earn points by checking in and inviting friends, watch the live leaderboard, and see the winner drawn from a public random number. Closes ${closes}.`,
+    alternates: pageAlternates("/giveaway"),
+    openGraph: pageOpenGraph({
+      title: `${G.title} (free, worldwide)`,
+      description: `Free to enter with a RiftCompare account, ships worldwide. Closes ${closes}.`,
+      url: "/giveaway",
+    }),
+  };
+}
 
-const closesText = "14 December 2026 at 11:59 pm Sydney time (AEDT)";
-
-// The December 2026 round keeps the flat check-in it opened with; later rounds score streaks (lib/giveaway.ts checkinRuleOf).
-const STREAK = checkinRuleOf(G) === "streak";
-
-const WAYS = [
+const ways = (STREAK: boolean) => [
   { pts: `+${ENTRY_POINTS}`, title: "Enter", text: "Sign in free and press Enter. That's your first 10 tickets.", tone: "text-brand-400" },
   { pts: `+${BONUS_POINTS}`, title: "Free bonus", text: "Watch any card's price, or just claim it. Premium members get it automatically.", tone: "text-gold" },
   STREAK
@@ -53,6 +62,16 @@ const WAYS = [
 ];
 
 export default function GiveawayPage() {
+  const now = new Date();
+  const G = currentGiveaway(now);
+  const STREAK = checkinRuleOf(G) === "streak";
+  const WAYS = ways(STREAK);
+  const open = giveawayState(G, now) === "open";
+  const closesText = `${sydneyDateTime(G.closesAt)} Sydney time (${sydneyZone(G.closesAt)})`;
+  const closesShort = sydneyDate(G.closesAt);
+  const next = nextGiveawayFor("rift", now);
+  const teaser = !next && NEXT_TEASERS.rift && Date.parse(NEXT_TEASERS.rift.opensAt) > now.getTime() ? NEXT_TEASERS.rift : null;
+  const timeline = winnerTimeline(G);
   return (
     <main className="mx-auto max-w-4xl px-4 py-8">
       {/* Hero: the prize, the clock and the entry panel. */}
@@ -61,7 +80,7 @@ export default function GiveawayPage() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={G.imageUrl}
-            alt="Miss Fortune, Captain, Origins 162a/298 alternate art"
+            alt={G.prize}
             width={230}
             height={321}
             className="gw-prize mx-auto rounded-xl shadow-2xl"
@@ -75,19 +94,43 @@ export default function GiveawayPage() {
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
               <span className="opacity-75">Closes in</span>
-              <GiveawayCountdown closesAt={G.closesAt} fallback="14 December 2026" />
+              <GiveawayCountdown closesAt={G.closesAt} fallback={closesShort} />
             </div>
-            <GiveawayEnter giveaway={G.key} cardHref={`/card/${G.cardSlug}`} closesText="14 Dec, 11:59 pm Sydney" />
-            <p className="mt-3 text-sm opacity-75">
-              See what this card costs at every store:{" "}
-              <Link href={`/card/${G.cardSlug}`} className="underline">
-                Miss Fortune, Captain prices
-              </Link>
-              .
-            </p>
+            <GiveawayEnter giveaway={G.key} cardHref={G.prizeHref} closesText={sydneyDateTime(G.closesAt).replace(/ 20\d\d,/, ",") + " Sydney"} />
+            {G.cardSlug && (
+              <p className="mt-3 text-sm opacity-75">
+                See what this card costs at every store:{" "}
+                <Link href={`/card/${G.cardSlug}`} className="underline">
+                  {G.prizeShort.replace(/^an? /, "")} prices
+                </Link>
+                .
+              </p>
+            )}
           </div>
         </div>
       </section>
+
+      {/* The Winners spotlight: every closed round's winner by the name they chose (owner, 2026-12-03). */}
+      <section id="winners" className="mt-10 scroll-mt-20" aria-labelledby="winners-h">
+        <h2 id="winners-h" className="text-xl font-semibold">
+          Winners spotlight
+        </h2>
+        <p className="mt-1 text-sm opacity-80">Every winner is drawn from a public random number and announced here by the name they chose.</p>
+        <GiveawayWinners url="/api/giveaway/winners?site=rift" className="mt-3" />
+      </section>
+
+      {(next || teaser) && (
+        <div className="mt-10">
+          <GiveawayNext
+            prizeShort={(next ?? teaser)!.prizeShort}
+            title={next ? next.title : undefined}
+            imageUrl={next?.imageUrl}
+            opensAt={(next ?? teaser)!.opensAt}
+            opensText={sydneyDateTime((next ?? teaser)!.opensAt)}
+            closesText={sydneyDate((next ?? teaser)!.closesAt)}
+          />
+        </div>
+      )}
 
       <section className="mt-10">
         <h2 className="text-xl font-semibold">How to earn points</h2>
@@ -109,7 +152,7 @@ export default function GiveawayPage() {
       <section className="mt-10">
         <h2 className="text-xl font-semibold">Leaderboard</h2>
         <p className="mt-1 text-sm opacity-80">The top 100 by points. Once entries close, the winner appears here with the winning ticket.</p>
-        <GiveawayBoard url="/api/giveaway/leaderboard?site=rift" prize={G.prize} />
+        <GiveawayBoard url="/api/giveaway/leaderboard?site=rift" prize={G.prize} hideWinner />
       </section>
 
       <section className="mt-10 grid gap-3 sm:grid-cols-2">
@@ -121,11 +164,31 @@ export default function GiveawayPage() {
           </p>
         </div>
         <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-          <h2 className="text-lg font-semibold">A new giveaway every {GIVEAWAY_EVERY_MONTHS} months</h2>
+          <h2 className="text-lg font-semibold">The next giveaway starts straight away</h2>
           <p className="mt-1 text-sm leading-relaxed opacity-85">
-            The next one opens after this draw, announced here. Your account is all you need to enter each one.
+            A new round opens the moment each one closes, so there is always one to enter. Your account is all you need.
           </p>
         </div>
+      </section>
+
+      <section className="mt-10" aria-labelledby="timeline-h">
+        <h2 id="timeline-h" className="text-xl font-semibold">
+          What happens when it closes
+        </h2>
+        <p className="mt-1 text-sm opacity-80">
+          The winner is contacted by email, has {G.claimDays} days to claim, and if they don&apos;t, the prize passes to a new winner automatically. These are
+          the real dates for this giveaway.
+        </p>
+        <ol className="mt-3 space-y-2">
+          {timeline.map((t, i) => (
+            <li key={i} className="flex gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 text-sm">
+              <span className="flex h-6 w-6 flex-none items-center justify-center rounded-full bg-gold/20 text-xs font-bold text-gold">{i + 1}</span>
+              <span>
+                <b>{t.when}.</b> {t.what}
+              </span>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="mt-10">
@@ -177,13 +240,17 @@ export default function GiveawayPage() {
             randomness and the winning ticket are published on this page.
           </li>
           <li>
-            <strong>Winner.</strong> We email the winner at their account&apos;s address with a link to a private claim form for their postal address.
-            They have {G.claimDays} days to claim. If they don&apos;t, or can&apos;t accept the prize, we draw again from the remaining tickets (up to
-            two redraws) the same published way. We show the winner&apos;s first name and last initial and country only.
+            <strong>Winner and the deadline.</strong> Within hours of the draw we email the winner at their account&apos;s address with a link to a private claim
+            form. They confirm their email, choose how their name appears (a nickname, their community handle, or &quot;Anonymous winner&quot;) and give a
+            postal address. They have {G.claimDays} days from that email to claim, and we send a reminder {CLAIM_REMINDER_DAYS.join(" and ")} days before the
+            deadline. If they don&apos;t claim in time, or can&apos;t accept the prize, we draw again automatically from the remaining tickets the same
+            published way (up to {MAX_REDRAWS} redraws, each with its own {G.claimDays}-day window), email the new winner straight away and tell the earlier
+            one the prize has moved on. If the last winner doesn&apos;t claim either, the prize is not awarded and we say so on this page. We announce only the
+            winner&apos;s chosen name, country and winning ticket, never an address or email.
           </li>
           <li>
             <strong>Privacy.</strong> We use your account and entry only to run this draw and contact the winner, and the winner&apos;s address only to
-            post the prize. The public leaderboard shows the top 100 entrants by first name and last initial and their points, never an email; untick
+            post the prize; it is kept private, never published, and shared only with the courier. The public leaderboard shows the top 100 entrants by first name and last initial and their points, never an email; untick
             &quot;Show my first name&quot; to appear as &quot;Anonymous entrant&quot;. Entering does not sign you up to any marketing email. See our{" "}
             <Link className="underline" href="/privacy">
               privacy policy

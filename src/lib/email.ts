@@ -16,7 +16,7 @@ import {
   type PremiumTierKey,
 } from "./site";
 import { premiumStartHref } from "./premium-start";
-import { PREMIUM_TRIAL_DAYS } from "./trial-config";
+import { PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS } from "./trial-config";
 import { DECK_WATCH_LIMIT, PLUS_TARGET_ALERT_LIMIT, SEALED_CHECK_CADENCE, SEALED_WATCH_LIMIT_PLUS } from "./alert-limits";
 
 import { formatMoney } from "./format";
@@ -27,7 +27,7 @@ import { issueNoun } from "./price-report";
 import { RADIANCE_RELEASE_DATE } from "./sets/radiance";
 import type { AlertActionLinks } from "./alert-actions";
 import { DROP_MIN_CENTS, DROP_MIN_PCT } from "./alert-thresholds";
-import { CURRENT_GIVEAWAY, giveawayState } from "./giveaway";
+import { currentGiveaway, giveawayState, sydneyDate } from "./giveaway";
 import { DEFAULT_SCAN_FREE_PER_DAY, DEFAULT_SCAN_PREMIUM_PER_DAY } from "./scan/caps";
 
 export function isEmailEnabled(): boolean {
@@ -75,17 +75,23 @@ export interface SendEmailExtras {
   marketing?: boolean;
   /** The one marketing campaign the owner turned back on (MARKETING_ALLOWED); every other one stays refused. */
   campaign?: MarketingCampaign;
+  /** The recipient's unsubscribe page. A marketing send without this or its own List-Unsubscribe header is refused (2026-11-30). */
+  unsubUrl?: string;
+  /** Brevo tags: its statistics report opens, clicks and unsubscribes per tag (the weekly price-drop issue's own id). Brevo only. */
+  tags?: string[];
 }
 
 // Bill, 2026-11-22: "marketing email is switched off … can we please fix that" for the Premium email
 // (/admin/premium-offer). Only that campaign is let through; the newsletter, digests, welcome, release-day,
 // win-back and checkout-recovery mail stay off (DECISIONS.md, 2026-11-22). It keeps its opt-out link,
 // List-Unsubscribe headers and the announcement opt-out list.
-export type MarketingCampaign = "premium-offer" | "watch-recap" | "premium-gift-pass";
+export type MarketingCampaign = "premium-offer" | "watch-recap" | "premium-gift-pass" | "weekly-drop";
 // Bill, 2026-11-22 (decision card): "Yes, send it" for the one-off watchlist recap to dormant accounts.
 // Bill, 2026-11-27: "send like batches separately per website to all of these registered users who aren't premium … give them
 // like a 3-day pass" (lib/premium-gift-pass.ts; it stops sending by itself on 1 Dec 2026).
-export const MARKETING_ALLOWED: ReadonlySet<MarketingCampaign> = new Set(["premium-offer", "watch-recap", "premium-gift-pass"]);
+// Bill, 2026-12-03: "lets do all of this then and implement and deploy" for the weekly price-drop email to the owned list
+// (lib/weekly-drop.ts; accounts and newsletter subscribers who have not opted out).
+export const MARKETING_ALLOWED: ReadonlySet<MarketingCampaign> = new Set(["premium-offer", "watch-recap", "premium-gift-pass", "weekly-drop"]);
 
 // Bill, 2026-11-09: email is for accounts, billing and the alerts people asked for. Every promotional,
 // news or announcement send passes `marketing: true` and is refused here, whichever provider carries it.
@@ -97,8 +103,25 @@ function marketingBlocked(extras: SendEmailExtras): boolean {
   return true;
 }
 
+// Spam Act 2003 (AU) and CAN-SPAM (US), owner 2026-11-30: no marketing email leaves without a List-Unsubscribe header (and every
+// template carries its visible link). A caller passes the header itself or `unsubUrl`; with neither, the send is refused, so a new
+// campaign can never go out without an opt-out. Pure, exported for tests/email-preferences.test.ts.
+export function withListUnsubscribe(extras: SendEmailExtras): SendEmailExtras | null {
+  if (!extras.marketing) return extras;
+  const has = Object.keys(extras.headers ?? {}).some((k) => k.toLowerCase() === "list-unsubscribe");
+  if (has) return extras;
+  if (!extras.unsubUrl || !/^https:\/\//.test(extras.unsubUrl)) return null;
+  return { ...extras, headers: { ...(extras.headers ?? {}), "List-Unsubscribe": `<${extras.unsubUrl}>` } };
+}
+
 export async function sendEmail(to: string, subject: string, html: string, extras: SendEmailExtras = {}): Promise<boolean> {
   if (marketingBlocked(extras)) return false;
+  const listed = withListUnsubscribe(extras);
+  if (!listed) {
+    lastEmailError = "Marketing email refused: no List-Unsubscribe (DECISIONS.md, 2026-11-30)";
+    return false;
+  }
+  extras = listed;
   const key = process.env.RESEND_API_KEY;
   if (!key) {
     console.warn(`[email] RESEND_API_KEY not set — "${subject}" to ${to} was NOT sent.`);
@@ -153,6 +176,7 @@ export function brevoPayload(
     ...base,
     ...(extras.text ? { textContent: extras.text } : {}),
     ...(extras.headers && Object.keys(extras.headers).length ? { headers: extras.headers } : {}),
+    ...(extras.tags?.length ? { tags: extras.tags } : {}),
   };
 }
 
@@ -192,6 +216,12 @@ export async function sendEmailBrevoAccount(key: string | undefined, keyName: st
 
 async function sendViaBrevo(key: string | undefined, keyName: string, sender: { name: string; email: string }, to: string, subject: string, html: string, extras: SendEmailExtras): Promise<boolean> {
   if (marketingBlocked(extras)) return false;
+  const listed = withListUnsubscribe(extras);
+  if (!listed) {
+    lastEmailError = "Marketing email refused: no List-Unsubscribe (DECISIONS.md, 2026-11-30)";
+    return false;
+  }
+  extras = listed;
   if (!key) {
     console.warn(`[email] ${keyName} not set — "${subject}" to ${to} was NOT sent.`);
     lastEmailError = `Brevo: ${keyName} not set`;
@@ -713,11 +743,13 @@ export function tcgplayerSaleFooterLine(now: Date = new Date()): { html: string;
 }
 
 function giveawayLine(now: Date = new Date()): { html: string; text: string } | null {
-  if (giveawayState(CURRENT_GIVEAWAY, now) !== "open") return null;
+  const g = currentGiveaway(now);
+  if (giveawayState(g, now) !== "open") return null;
+  const closes = sydneyDate(g.closesAt).replace(/ 20\d\d$/, "");
   const url = `${SITE_URL}/giveaway?utm_source=email&utm_medium=email&utm_campaign=giveaway-footer`;
   return {
-    html: `Free giveaway: <a href="${escapeHtml(url)}" style="color:#9aa4b2;text-decoration:underline">${escapeHtml(CURRENT_GIVEAWAY.title)}</a> (worldwide, closes 14 Dec).<br/>`,
-    text: `Free giveaway, ${CURRENT_GIVEAWAY.title} (worldwide, closes 14 Dec): ${url}`,
+    html: `Free giveaway: <a href="${escapeHtml(url)}" style="color:#9aa4b2;text-decoration:underline">${escapeHtml(g.title)}</a> (worldwide, closes ${escapeHtml(closes)}).<br/>`,
+    text: `Free giveaway, ${g.title} (worldwide, closes ${closes}): ${url}`,
   };
 }
 
@@ -786,6 +818,23 @@ export interface BuiltEmail {
   headers: Record<string, string>;
 }
 
+// The one Premium offer in a FREE price-drop email (owner's Premium prompt, 2 Dec 2026, item 1): the alert just fired, which is the
+// moment the limit is felt. States only what Premium really does for alerts and the real trial terms; a paid digest (target or
+// below-market rows) never carries it.
+function premiumAfterAlertCopy(): string {
+  const trial = PREMIUM_TRIAL_DAYS > 0 && PREMIUM_TRIAL_FEE_CENTS === 0 ? ` ${PREMIUM_TRIAL_DAYS}-day free trial, card required.` : "";
+  return `Premium checks your alerts after every price update and emails them straight away, with as many target prices as you like (${PREMIUM_PRICE_AMOUNT} a month).${trial}`;
+}
+function premiumAfterAlertUrl(campaign: string): string {
+  return `${SITE_URL}/premium?from=alert-fired&${utm(campaign)}`;
+}
+function premiumAfterAlertBlock(campaign: string): string {
+  return `<tr><td style="padding:0 32px 18px;font-size:13px;line-height:1.6;color:#b8c0cc">${escapeHtml(premiumAfterAlertCopy())} <a href="${escapeHtml(premiumAfterAlertUrl(campaign))}" style="color:#34d17e;font-weight:700;text-decoration:none">See Premium →</a></td></tr>`;
+}
+function premiumAfterAlertText(campaign: string): string {
+  return `${premiumAfterAlertCopy()} See Premium: ${premiumAfterAlertUrl(campaign)}`;
+}
+
 // The digest itself. `anonymous` = this address has no linked account
 // (PriceAlert.userId null on every row): the manage link is the token page,
 // and only these recipients get the account CTA.
@@ -812,6 +861,7 @@ export function buildPriceDropEmail(items: PriceDropItem[], unsubToken: string, 
     <tr><td style="padding:4px 32px 20px">${button(links.manage, "Manage your watchlist")}
     ${paid ? `<div style="margin-top:10px;font-size:13px"><a href="${escapeHtml(dealFinder)}" style="color:#34d17e;font-weight:700;text-decoration:none">Your watched cards in Deal Finder →</a></div>` : ""}
     <div style="margin-top:12px;font-size:13px;color:#b8c0cc">What would make RiftCompare better? <a href="${escapeHtml(feedbackHref)}" style="color:#34d17e;font-weight:700;text-decoration:none">Tell us in a sentence →</a></div></td></tr>
+    ${paid ? "" : premiumAfterAlertBlock(campaign)}
     ${anonymous ? accountCtaBlock("price-drop", "Manage your price watches with a free account — your existing alerts come with you automatically.") : ""}`;
   const text = [
     heading,
@@ -822,6 +872,7 @@ export function buildPriceDropEmail(items: PriceDropItem[], unsubToken: string, 
     ...(moreLine ? [`${moreLine}: ${links.manage}`] : []),
     `Manage your watchlist: ${links.manage}`,
     ...(paid ? [`Your watched cards in Deal Finder: ${dealFinder}`] : []),
+    ...(paid ? [] : [premiumAfterAlertText(campaign)]),
     `What would make RiftCompare better? Tell us in a sentence: ${feedbackHref}`,
     "",
     alertFooterText(links),
@@ -1002,7 +1053,7 @@ export async function sendNewsletterDigestEmail(to: string, subject: string, hea
   // so the weekly digest carries the generic account CTA. Some subscribers may
   // also hold accounts — acceptable noise for one soft block, unlike the alert
   // emails where the caller knows userId and gates it precisely.
-  return sendEmail(to, subject, emailShell(heading, inner + accountCtaBlock("newsletter"), newsletterFooter(unsubUrl)), { marketing: true });
+  return sendEmail(to, subject, emailShell(heading, inner + accountCtaBlock("newsletter"), newsletterFooter(unsubUrl)), { marketing: true, unsubUrl });
 }
 
 // One-off release-day blast for a new set (e.g. Vendetta, 31 Jul 2026). Sent to the
@@ -1161,7 +1212,7 @@ export async function sendReleaseDayEmail(
       : `${setName} is out — see every card's cheapest price`;
 
   const footer = recipient === "account" ? announcementFooter(unsubUrl) : newsletterFooter(unsubUrl);
-  return sendEmail(to, subject, emailShell(`${setName} is here`, inner, footer), { marketing: true });
+  return sendEmail(to, subject, emailShell(`${setName} is here`, inner, footer), { marketing: true, unsubUrl });
 }
 
 // ─── Weekly digest to registered accounts (not opt-in subscribers) ──────────
@@ -1198,7 +1249,7 @@ export async function sendUserDigestEmail(
   via: "brevo" | "resend" = "brevo"
 ): Promise<boolean> {
   const html = emailShell(heading, inner, accountDigestFooter(unsubUrl));
-  return via === "resend" ? sendEmail(to, subject, html, { marketing: true }) : sendEmailBrevo(to, subject, html, { marketing: true });
+  return via === "resend" ? sendEmail(to, subject, html, { marketing: true, unsubUrl }) : sendEmailBrevo(to, subject, html, { marketing: true, unsubUrl });
 }
 
 // ─── Premium trial reminder ──────────────────────────────────────────────────
@@ -1339,10 +1390,10 @@ export async function sendTrialEndingNoChargeEmail(
 // The list is the 2026-09-25 lineup in buyer's words (the rows of
 // TierComparisonTable's TIER_COMPARISON a payment changes) — kept as a
 // separate plain-string list because an email template has no business
-// importing React component modules. It leads with "No ads on any page",
-// Plus's headline, and names no retired tool (tests/ad-free-tier.test.ts).
+// importing React component modules. It names no retired tool, and no ad-free
+// benefit: Premium sees all ads (owner, 2026-12-02), so "no ads" is not a
+// Premium feature any more (tests/ad-free-tier.test.ts).
 const CHECKOUT_RECOVERY_TOOLS = [
-  "No ads on any page",
   "Every deal: the full Deal Finder and Rising Cards lists",
   "An email naming the store when a card you watch hits your target price",
   "No limit on your watchlist or portfolio, so a whole set fits in the set checklist",
@@ -1355,7 +1406,7 @@ const CHECKOUT_RECOVERY_TOOLS = [
 function checkoutRecoveryFooter(name: string): string {
   return `<tr><td style="padding:16px 32px 26px;border-top:1px solid #233047;font-size:12px;color:#6b7585">
     You're getting this once because you started RiftCompare ${name} checkout. We won't send it again.<br/>
-    RiftCompare · Riftbound card price comparison.
+    <a href="${SITE_URL}/profile#email" style="color:#9aa4b2;text-decoration:underline">Email preferences</a> · RiftCompare · Riftbound card price comparison.
   </td></tr>`;
 }
 
@@ -1390,8 +1441,8 @@ export function buildCheckoutRecoveryEmail(
       : "Buying a whole deck? Premium adds Best Basket's store-by-store plan and Demand Finder, on the same page.";
   const bothPitch =
     PLUS_ON_SALE || tier === "plus"
-      ? "Plus and Premium are both ad-free and show every deal; Premium also works out the cheapest way to buy a whole want-list or decklist, postage included."
-      : "Premium is ad-free, shows every deal, and works out the cheapest way to buy a whole want-list or decklist, postage included.";
+      ? "Plus and Premium both show every deal; Premium also works out the cheapest way to buy a whole want-list or decklist, postage included."
+      : "Premium shows every deal and works out the cheapest way to buy a whole want-list or decklist, postage included.";
   const inner = `
     <tr><td style="padding:8px 32px 4px;font-size:14px;line-height:1.6;color:#b8c0cc">
       You started signing up for RiftCompare ${name} but didn't finish checkout. ${trialLine} ${bothPitch} ${otherPlan}
@@ -1420,7 +1471,7 @@ export async function sendCheckoutRecoveryEmail(
   trialFeeCents = 0,
 ): Promise<boolean> {
   const { subject, html } = buildCheckoutRecoveryEmail(trialDays, fromLine, tier, trialFeeCents);
-  return sendEmail(to, subject, html, { marketing: true });
+  return sendEmail(to, subject, html, { marketing: true, unsubUrl: `${SITE_URL}/profile#email` });
 }
 
 // ─── Welcome email to a new account (one-time) ────────────────────────────────
@@ -1476,7 +1527,6 @@ export function buildWelcomeEmail(opts: WelcomeEmailOpts): { subject: string; he
         <div style="font-size:13px;line-height:1.55;color:#d8cfa8">
           <strong style="color:#f3c969">Want every deal, not just the top three?</strong> ${PLUS_ON_SALE ? "Plus and Premium both come with" : "Premium comes with"}:
           <ul style="margin:6px 0;padding-left:18px">
-            <li>No ads on any page</li>
             <li>No limit on your watchlist or portfolio, so a whole set fits in the set checklist</li>
             <li>Every deal: the full Deal Finder and Rising Cards lists</li>
             <li>An email naming the store when a card you watch hits your target price</li>
@@ -1500,14 +1550,15 @@ export function buildWelcomeEmail(opts: WelcomeEmailOpts): { subject: string; he
 
 function welcomeFooter(): string {
   return `<tr><td style="padding:16px 32px 26px;border-top:1px solid #233047;font-size:12px;color:#6b7585">
+    Want restocks sooner? <a href="${escapeHtml(DISCORD_EMAIL_INVITE)}" style="color:#9aa4b2;text-decoration:underline">Our free Discord posts sealed restocks and price drops twice a day</a>.<br/>
     You're getting this once because you created a RiftCompare account. We won't send it again.<br/>
-    RiftCompare · Riftbound card price comparison.
+    <a href="${SITE_URL}/profile#email" style="color:#9aa4b2;text-decoration:underline">Email preferences</a> · RiftCompare · Riftbound card price comparison.
   </td></tr>`;
 }
 
 export async function sendWelcomeEmail(to: string, opts: WelcomeEmailOpts): Promise<boolean> {
   const { subject, html } = buildWelcomeEmail(opts);
-  return sendEmail(to, subject, html, { marketing: true });
+  return sendEmail(to, subject, html, { marketing: true, unsubUrl: `${SITE_URL}/profile#email` });
 }
 
 // The welcome for an account that is ALREADY IN A TRIAL (2026-09-24). Twelve of
@@ -1550,16 +1601,15 @@ export function buildTrialWelcomeEmail(opts: TrialWelcomeEmailOpts): { subject: 
     </td></tr>
     ${/* FIRST since 2026-10-12: trialists with an alert or a collection cancelled 13% of the time, those with neither 38% (trial-cancel-report). */ ""}
     ${step(1, "Start here: watch the cards you want", `Watch a card and tell us what you'd pay. After every price update we check every tracked store in your country and email you the store when it's there. ${link("/browse", "Find&nbsp;cards&nbsp;→")} ${link("/watching", "Your&nbsp;watchlist&nbsp;→")}`)}
-    ${step(2, "No ads on any page", `Every page is ad-free from now on, on the website and in the app. Nothing to switch on.`)}
-    ${step(3, "Every deal, not just three", `The full Deal Finder lists: every card underpriced vs TCGplayer or vs eBay at a real store, which you can narrow to only the cards you watch or own. ${link("/tools/deal-finder?mine=watch", "Deal&nbsp;Finder&nbsp;→")}`)}
-    ${step(4, "Watch a sealed product", `Tap the heart on a box: we email you when it is back in stock after selling out everywhere, at RRP, or at your price. Stores are checked ${SEALED_CHECK_CADENCE}, and each email says when. ${link("/sealed", "Sealed&nbsp;products&nbsp;→")}`)}
-    ${step(5, "Track a whole set", `Your binder has no card limit now, so a whole set fits. The set checklist shows what's missing and the cheapest listing for each card, before postage. ${link("/portfolio/sets", "Set&nbsp;checklist&nbsp;→")}`)}
+    ${step(2, "Every deal, not just three", `The full Deal Finder lists: every card underpriced vs TCGplayer or vs eBay at a real store, which you can narrow to only the cards you watch or own. ${link("/tools/deal-finder?mine=watch", "Deal&nbsp;Finder&nbsp;→")}`)}
+    ${step(3, "Watch a sealed product", `Tap the heart on a box: we email you when it is back in stock after selling out everywhere, at RRP, or at your price. Stores are checked ${SEALED_CHECK_CADENCE}, and each email says when. ${link("/sealed", "Sealed&nbsp;products&nbsp;→")}`)}
+    ${step(4, "Track a whole set", `Your binder has no card limit now, so a whole set fits. The set checklist shows what's missing and the cheapest listing for each card, before postage. ${link("/portfolio/sets", "Set&nbsp;checklist&nbsp;→")}`)}
     ${
       opts.planName === "Plus"
         ? ""
-        : `${step(6, "Watch a whole deck's price", `Save a list from Best Basket or the deck pricer with the delivered price you'd pay; we re-price it after every update and email you when it's there. ${link("/tools/best-basket", "Best&nbsp;Basket&nbsp;→")}`)}
-    ${step(7, "Buy a whole list for less", `Send a decklist, your watchlist or the rest of a set to Best Basket, skip the copies you own, choose the lowest condition you'll accept, and get the cheapest delivered order. ${link("/tools/best-basket", "Best&nbsp;Basket&nbsp;→")}`)}
-    ${step(8, "See what people are searching for", `Demand Finder ranks the cards most searched and most viewed over the last 7 or 30 days. ${link("/tools/demand", "Demand&nbsp;Finder&nbsp;→")}`)}`
+        : `${step(5, "Watch a whole deck's price", `Save a list from Best Basket or the deck pricer with the delivered price you'd pay; we re-price it after every update and email you when it's there. ${link("/tools/best-basket", "Best&nbsp;Basket&nbsp;→")}`)}
+    ${step(6, "Buy a whole list for less", `Send a decklist, your watchlist or the rest of a set to Best Basket, skip the copies you own, choose the lowest condition you'll accept, and get the cheapest delivered order. ${link("/tools/best-basket", "Best&nbsp;Basket&nbsp;→")}`)}
+    ${step(7, "See what people are searching for", `Demand Finder ranks the cards most searched and most viewed over the last 7 or 30 days. ${link("/tools/demand", "Demand&nbsp;Finder&nbsp;→")}`)}`
     }
     <tr><td style="padding:10px 32px 22px;font-size:13px;line-height:1.55;color:#8b95a5">
       Manage or cancel any time: ${link("/premium", "your account page")}.
@@ -1715,13 +1765,14 @@ function priceDropTierLine(tier: PremiumTierKey): string {
 }
 
 // What each tier includes — the 2026-09-25 lineup as TierComparisonTable and
-// PremiumPricingCards state it (Plus leads with "no ads": tests/ad-free-tier.test.ts).
-export const PRICE_DROP_PLUS_INCLUDES = `No ads on any page, every deal in Deal Finder (including "only my cards"), the full Rising Cards list, target-price alerts on up to ${PLUS_TARGET_ALERT_LIMIT} cards, and sealed watches on up to ${SEALED_WATCH_LIMIT_PLUS} products (back in stock, at RRP, or at your price).`;
+// PremiumPricingCards state it. No ad-free benefit is listed: Premium sees
+// all ads (owner, 2026-12-02) (tests/ad-free-tier.test.ts).
+export const PRICE_DROP_PLUS_INCLUDES = `Every deal in Deal Finder (including "only my cards"), the full Rising Cards list, target-price alerts on up to ${PLUS_TARGET_ALERT_LIMIT} cards, and sealed watches on up to ${SEALED_WATCH_LIMIT_PLUS} products (back in stock, at RRP, or at your price).`;
 // While Plus is off sale (PLUS_ON_SALE, 2026-10-23) the email sells Premium
 // alone, so Premium's line names everything rather than "everything in Plus".
 export const PRICE_DROP_PREMIUM_INCLUDES = PLUS_ON_SALE
   ? `Everything in Plus, plus unlimited target-price alerts and sealed watches, a deck price watch (up to ${DECK_WATCH_LIMIT} saved lists re-priced delivered after every price update, emailed at your price), Best Basket's store-by-store plan and Buy this list for your deck or watchlist, and Demand Finder: the cards players search for and open most.`
-  : `No ads on any page, every deal in Deal Finder (including "only my cards"), the full Rising Cards list, unlimited target-price alerts and sealed watches (back in stock, at RRP, or at your price), a deck price watch (up to ${DECK_WATCH_LIMIT} saved lists re-priced delivered after every price update, emailed at your price), Best Basket's store-by-store plan and Buy this list for your deck or watchlist, and Demand Finder: the cards players search for and open most.`;
+  : `Every deal in Deal Finder (including "only my cards"), the full Rising Cards list, unlimited target-price alerts and sealed watches (back in stock, at RRP, or at your price), a deck price watch (up to ${DECK_WATCH_LIMIT} saved lists re-priced delivered after every price update, emailed at your price), Best Basket's store-by-store plan and Buy this list for your deck or watchlist, and Demand Finder: the cards players search for and open most.`;
 
 // The feature list, one row each: title, one line, link. Facts only, each one a
 // Premium feature as /premium states it.
@@ -1733,7 +1784,6 @@ function premiumEmailFeatures(): { icon: string; title: string; line: string; ur
     { icon: "🔔", title: "Unlimited price alerts and sealed watches", line: "An email when a card hits your price, or sealed is back in stock or at RRP.", url: t.alerts },
     { icon: "🧺", title: "Best Basket and deck price watch", line: `The cheapest store-by-store plan for your deck, and up to ${DECK_WATCH_LIMIT} saved lists re-priced after every update.`, url: t.basket },
     { icon: "📈", title: "Demand Finder and the full Rising Cards list", line: "The cards players search for and open most, before the price moves.", url: t.demand },
-    { icon: "🚫", title: "No ads on any page", line: "The whole site, clean.", url: priceDropLinks().compare },
   ];
 }
 
@@ -2000,7 +2050,7 @@ export function buildPremiumWinbackEmail(opts: PremiumWinbackEmailOpts): { subje
     </td></tr>
     <tr><td style="padding:4px 32px 4px;font-size:14px;line-height:1.6;color:#b8c0cc">
       You joined RiftCompare recently, so here's a proper look at what Premium adds on top of the free tools you're
-      already using: no ads on any page, the full Deal Finder and Rising Cards lists, target-price alerts that name
+      already using: the full Deal Finder and Rising Cards lists, target-price alerts that name
       the store, Best Basket's cheapest delivered order for a whole deck, watchlist or binder, and Demand Finder's
       most searched and most viewed cards.
     </td></tr>
@@ -2016,7 +2066,7 @@ export function buildPremiumWinbackEmail(opts: PremiumWinbackEmailOpts): { subje
 
 export async function sendPremiumWinbackEmail(to: string, opts: PremiumWinbackEmailOpts): Promise<boolean> {
   const { subject, html } = buildPremiumWinbackEmail(opts);
-  return opts.via === "resend" ? sendEmail(to, subject, html, { marketing: true }) : sendEmailBrevo(to, subject, html, { marketing: true });
+  return opts.via === "resend" ? sendEmail(to, subject, html, { marketing: true, unsubUrl: opts.unsubUrl }) : sendEmailBrevo(to, subject, html, { marketing: true, unsubUrl: opts.unsubUrl });
 }
 
 // Sent once on first signup so subscribers hear from us immediately (and get the
@@ -2042,7 +2092,7 @@ export async function sendNewsletterWelcomeEmail(to: string, unsubUrl: string, s
       The next edition lands this Saturday morning (Sydney time).
     </td></tr>
     <tr><td style="padding:4px 32px 24px"><a href="${SITE_URL}/movers?utm_source=newsletter&utm_medium=email&utm_campaign=welcome" style="display:inline-block;background:#1ea65c;color:#1e3043;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px">See this week's movers</a></td></tr>`;
-  return sendEmail(to, `You're on the ${SITE_NAME} weekly Index summary`, emailShell("Welcome aboard", inner, newsletterFooter(unsubUrl)), { marketing: true });
+  return sendEmail(to, `You're on the ${SITE_NAME} weekly Index summary`, emailShell("Welcome aboard", inner, newsletterFooter(unsubUrl)), { marketing: true, unsubUrl });
 }
 
 // ─── Wrong-price report fixed (thank-you) ────────────────────────────────────

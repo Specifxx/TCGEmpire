@@ -33,6 +33,7 @@ on:
           - set-pipeline     # scrape playriftbound.com's official gallery for ONE set and import its reveals (set_slug input; defaults to the next announced-but-unreleased set — Radiance today). Replaced 'vendetta-pipeline', which could only ever do VEN.
           - backfill-card-text # FILL-ONLY: printed rules text (Card.description) for OGN/OGS/SFD/UNL from the official gallery, matched on externalId + name + collector number, written only where description is NULL. Report-only unless `apply` is ticked — read the format canary, match and mismatch counts in the job summary first. NEVER use set-pipeline for these sets instead: it keys rows differently and would create ~950 duplicate cards.
           - probe-sg         # read-only Singapore store scan (no DB writes)
+          - probe-legacy     # read-only: US sealed stores that list Legacy (Set 6) product the sealed import does not read, and which collection holds it (scripts/probe-legacy-preorders.ts; no DB, writes nothing)
           - live-health      # read-only live check of EVERY Compare site (pages, robots, sitemaps, redirects, canonicals, affiliate tags, eBay deletion endpoints, console errors); url input = comma list of hosts
           - probe-url        # read-only page fetch + font/style diagnostics (url input)
           - probe-imgur      # read-only: render an Imgur album (JS SPA — curl gets an empty shell) and dump every full-res image URL (url input)
@@ -89,6 +90,8 @@ on:
           - gsc-identifiers  # read-only: every property's searches that name a product code (card number, barcode, ASIN, set or part code), 90 days, with the page shown. Search terms only.
           - gsc-pagetypes    # read-only LONG-TAIL PAGE-TYPE REPORT: per property, 90 days of impressions grouped by page template (card, set, sealed, hub...), share of each template's sitemap that earns impressions, before/after the 10 Nov core update, query intent, and live sample page weight/text. Paths, counts and search terms only.
           - gsc-queries      # read-only SEARCH CONSOLE QUERY REPORT: top queries, striking-distance queries (position 4-20), rising queries and top pages for the last 28 days, so new articles target searches the site already nearly wins.
+          - gsc-trend        # read-only SIX-MONTH TREND REVIEW: per property (url = comma list, empty = all) 26 weekly totals, page templates before the 10 Nov core update vs the last three weeks, sitemap URLs that earned no impression in 90 days, and the non-brand queries and pages that lost most. Paths, counts and search terms only.
+          - gsc-keyword-scoreboard # read-only WEEKLY KEYWORD SCOREBOARD: each property's target searches (scripts/seo-target-keywords.json) with clicks, impressions, position and page, last settled week vs the week before. `url` narrows to a comma list of properties. Search terms only.
           - impact-report    # read-only DAILY IMPACT REPORT: per UTC day for the last 35 days, Search Console clicks/impressions, card views and searches (DemandSnapshot), new accounts by source and PremiumClick by surface, plus window averages around a change date (2026-10-09, the search allowance). Answers "did this change cost visitors or sign-ups?" days after it ships, where funnel-report's weeks are too coarse. Aggregate only, writes nothing.
           - funnel-report    # read-only WEEKLY PREMIUM FUNNEL: accounts, signup sources, PremiumClick, trial stamps and entitlement expiries from Postgres, joined to Stripe subscriptions/trials/conversions/churn, bucketed by ISO week for the last 8 (WEEKS= to change). Exists because neither admin page can answer "were more people signing up before?" — /admin/subscriptions' trial->paid is an ALL-TIME ratio with no time dimension, and /admin/accounts only looks back 30 days. Aggregate only, no PII. Writes nothing.
           - grandfather-plus-adfree # ONE-OFF (2026-09-14): pin every CURRENT Plus subscriber to premiumTierFloor='premium' so moving ad-free from Plus to Premium takes nothing away from someone who already paid for it. Idempotent. Report-only unless `apply` is ticked.
@@ -5273,6 +5276,10 @@ jobs:
         if: inputs.task == 'probe-sg'
         run: npx tsx scripts/probe-sg-stores.ts
 
+      - name: Probe US stores for Legacy product we do not read (read-only)
+        if: inputs.task == 'probe-legacy'
+        run: npx tsx scripts/probe-legacy-preorders.ts
+
       # Post-deploy gate. The sandbox these branches are written in cannot reach
       # riftcompare.com, so this is how the smoke test gets run against the REAL
       # deployment — the one check that would have caught the homepage shipping a
@@ -5788,6 +5795,20 @@ jobs:
           GSC_PROPERTY: ${{ inputs.url }}
           DAYS: ${{ inputs.url && '90' || '28' }}
         run: npx tsx scripts/gsc-queries.ts
+
+      - name: Search Console six-month trend review (read-only)
+        if: inputs.task == 'gsc-trend'
+        env:
+          GSC_SA_KEY: ${{ secrets.GSC_SA_KEY }}
+          DIAG: ${{ inputs.url }}
+        run: npx tsx scripts/gsc-trend.ts
+
+      - name: Keyword scoreboard (read-only)
+        if: inputs.task == 'gsc-keyword-scoreboard'
+        env:
+          GSC_SA_KEY: ${{ secrets.GSC_SA_KEY }}
+          GSC_PROPERTY: ${{ inputs.url }}
+        run: npx tsx scripts/gsc-keyword-scoreboard.ts
 
       - name: Promo art from TCGplayer (report unless apply)
         if: inputs.task == 'promo-art'

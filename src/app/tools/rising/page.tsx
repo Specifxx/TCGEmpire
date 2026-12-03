@@ -28,7 +28,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: { absolute: "Rising Cards — Riftbound Cards With Rising Demand | RiftCompare" },
   description:
-    "Riftbound cards ranked by demand and price-timing signals: search interest that is high or rising on cards whose price hasn't moved up yet, with the reason for every pick. Free accounts see the top three; Premium shows every pick, ad-free. Not financial advice.",
+    "Riftbound cards ranked by demand and price-timing signals: search interest that is high or rising on cards whose price hasn't moved up yet, with the reason for every pick. Free accounts see the top three; Premium shows every pick. Not financial advice.",
   keywords: ["riftbound rising cards", "riftbound card demand", "riftbound cards going up", "riftbound trending cards"],
   alternates: pageAlternates("/tools/rising"),
   openGraph: { title: "Rising Cards — Riftbound cards with rising demand", url: `${SITE_URL}/tools/rising` },
@@ -334,7 +334,7 @@ export default async function RisingPage({ searchParams }: { searchParams: { sco
               <p className="text-sm font-bold text-white">See the top 3 rising cards, free</p>
               <p className="mx-auto mt-0.5 max-w-sm text-xs text-slate-400">
                 A free account shows the three highest-ranked picks and why each one ranks. {ENTRY_TIER_NAME} shows all{" "}
-                {Math.min(40, analysis.picks.length)}, in every market or Global, with no ads on any page.
+                {Math.min(40, analysis.picks.length)}, in every market or Global.
               </p>
               <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
                 <Link rel="nofollow" href="/login?next=/tools/rising&src=tool_preview" className="btn-primary text-sm">Create a free account</Link>
@@ -382,7 +382,7 @@ export default async function RisingPage({ searchParams }: { searchParams: { sco
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-gold/30 bg-gold/5 px-4 py-3">
               <p className="text-sm text-slate-300">
                 <strong className="text-white">{hiddenCount} more ranked picks</strong>
-                {where} — {ENTRY_TIER_NAME} shows every one with no ads, and can email you when one hits your price.
+                {where} — {ENTRY_TIER_NAME} shows every one, and can email you when one hits your price.
               </p>
               <div className="flex flex-wrap items-center gap-2">
                 <PremiumButton tier="plus" surface="gate:rising" />

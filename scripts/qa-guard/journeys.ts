@@ -384,7 +384,10 @@ export async function basketJourney(t: Tracked, site: Site, product?: Link): Pro
   let added = false;
   if (product) {
     await go(t, product.href);
-    const add = t.page.getByRole("button", { name: /^\s*\+?\s*(shortlist|add to (shortlist|basket|list))\b|^save .+ to your shortlist$/i }).first();
+    // Best Basket prices real stores only (never eBay, TCGplayer or Amazon rows, which have a shortlist button too), so take a store row's button.
+    const add = t.page
+      .getByRole("button", { name: /^(?!.*\bat (ebay|tcgplayer|amazon)\b)(\s*\+?\s*(shortlist|add to (shortlist|basket|list))\b|save .+ to your shortlist$)/i })
+      .first();
     if (await add.isVisible().catch(() => false)) {
       await add.click({ timeout: 5000 }).catch(() => {});
       await t.page.waitForTimeout(800);

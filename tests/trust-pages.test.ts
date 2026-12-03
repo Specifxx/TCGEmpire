@@ -311,7 +311,6 @@ test("every cookie /privacy names is one the code sets, under that name", () => 
     ["src/lib/country.ts", "COUNTRY_COOKIE"],
     ["src/lib/country.ts", "EUR_DISPLAY_COOKIE"],
     ["src/lib/theme-shared.ts", "THEME_COOKIE"],
-    ["src/lib/ad-free-boot.ts", "AD_FREE_COOKIE"],
     ["src/lib/referral-cookie.ts", "REFERRAL_COOKIE"],
     ["src/lib/signup-source-shared.ts", "SIGNUP_SOURCE_COOKIE"],
   ];

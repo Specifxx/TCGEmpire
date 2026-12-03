@@ -9,22 +9,48 @@
 
 import { BF_MODE } from "./bf-mode";
 
-export type OfferPhase = "christmas" | "lastOrders" | "afterChristmas" | "newYear" | "everyday";
+export type OfferPhase =
+  | "christmas"
+  | "greenMonday"
+  | "lastOrders"
+  | "boxingDay"
+  | "afterChristmas"
+  | "newYear"
+  | "lunarNewYear"
+  | "valentines"
+  | "singlesDay"
+  | "blackFriday"
+  | "cyberMonday"
+  | "everyday";
 
 export const OFFER_PHASE_LABEL: Record<OfferPhase, string> = {
-  christmas: "Christmas",
+  christmas: "Merry Christmas",
+  greenMonday: "Green Monday",
   lastOrders: "Last orders for Christmas",
+  boxingDay: "Boxing Day",
   afterChristmas: "After Christmas",
   newYear: "New Year",
+  lunarNewYear: "Lunar New Year",
+  valentines: "Valentine's Day",
+  singlesDay: "Singles Day 11.11",
+  blackFriday: "Black Friday",
+  cyberMonday: "Cyber Monday",
   everyday: "Deals",
 };
 
 /** Short chip text for phones. */
 export const OFFER_PHASE_SHORT: Record<OfferPhase, string> = {
-  christmas: "Christmas",
+  christmas: "Merry Christmas",
+  greenMonday: "Green Monday",
   lastOrders: "Last orders",
+  boxingDay: "Boxing Day",
   afterChristmas: "After Xmas",
   newYear: "New Year",
+  lunarNewYear: "Lunar New Year",
+  valentines: "Valentine's",
+  singlesDay: "11.11",
+  blackFriday: "Black Friday",
+  cyberMonday: "Cyber Monday",
   everyday: "Deals",
 };
 
@@ -33,20 +59,57 @@ export function offerCalendarOn(now: number): boolean {
   return now >= BF_MODE.end;
 }
 
+/** Lunar New Year's day (New York date), from the published calendar; add the next years before they run out. */
+export const LUNAR_NEW_YEAR: Record<number, string> = { 2027: "02-06", 2028: "01-26", 2029: "02-13", 2030: "02-03" };
+
+/** The day of the month of the `n`th `weekday` (0 = Sunday) of `month` (1-12). */
+function nthWeekday(year: number, month: number, weekday: number, n: number): number {
+  const first = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
+  return 1 + ((weekday - first + 7) % 7) + (n - 1) * 7;
+}
+
 /**
- * The season, every year, read in New York time (TCGplayer's own clock; UTC-5 in winter): Christmas from 1 December, last
- * orders from 14 December (standard US delivery gets slow after mid-December), after Christmas from the 26th, the new year
- * 1 to 7 January, everyday deals the rest of the year.
+ * The season, every year, read in New York time (TCGplayer's own clock; UTC-5 in winter). Only shopping days everyone
+ * knows by name, each with a fixed rule, so nothing here needs a date to be announced first:
+ * - Black Friday (the day after US Thanksgiving, the fourth Thursday of November) through the weekend, then Cyber Monday;
+ *   in a year TCGplayer runs its own sale, BF_MODE has the slot first and this is only the fallback.
+ * - Christmas from 1 December; Green Monday (the second Monday of December); last orders from 14 December (standard US
+ *   delivery gets slow after mid-December); Boxing Day on the 26th, after Christmas to the 31st; the new year 1 to 7 January.
+ * - Lunar New Year's day and the two after it (LUNAR_NEW_YEAR), Valentine's Day 9 to 14 February, Singles Day on 11 November.
+ * - Everyday deals the rest of the year.
+ * A sale whose dates its organiser announces each year (Prime Day, Click Frenzy, EOFY, a partner's own sale) is never
+ * guessed here: it goes in as a site's OfferEvent, or BF_MODE, once the organiser has published it.
  */
 export function offerPhase(now: number): OfferPhase {
   const ny = new Date(now - 5 * 3600 * 1000);
+  const y = ny.getUTCFullYear();
   const m = ny.getUTCMonth() + 1;
   const d = ny.getUTCDate();
-  if (m === 11 && d === 30) return "christmas"; // the hour after TCGplayer's sale ends, before New York's 1 December
-  if (m === 12 && d >= 26) return "afterChristmas";
-  if (m === 12 && d >= 14) return "lastOrders";
-  if (m === 12) return "christmas";
+  if (m === 11) {
+    const friday = nthWeekday(y, 11, 4, 4) + 1;
+    // The year BF_MODE ran TCGplayer's own sale, its end hands straight to Christmas (no second "Cyber Monday" chip).
+    if (y <= new Date(BF_MODE.end).getUTCFullYear()) return d >= friday ? "christmas" : d === 11 ? "singlesDay" : "everyday";
+    if (d >= friday && d < friday + 3) return "blackFriday";
+    if (d === friday + 3) return "cyberMonday";
+    if (d > friday + 3) return "christmas"; // after Cyber Monday, before New York's 1 December
+    if (d === 11) return "singlesDay";
+    return "everyday";
+  }
+  if (m === 12) {
+    if (d === 26) return "boxingDay";
+    if (d > 26) return "afterChristmas";
+    if (d === nthWeekday(y, 12, 1, 2)) return "greenMonday";
+    if (d >= 14) return "lastOrders";
+    return "christmas";
+  }
+  const lny = LUNAR_NEW_YEAR[y];
+  if (lny) {
+    const start = Date.UTC(y, Number(lny.slice(0, 2)) - 1, Number(lny.slice(3)));
+    const day = Date.UTC(y, m - 1, d);
+    if (day >= start && day < start + 3 * 86400_000) return "lunarNewYear";
+  }
   if (m === 1 && d <= 7) return "newYear";
+  if (m === 2 && d >= 9 && d <= 14) return "valentines";
   return "everyday";
 }
 
@@ -79,14 +142,61 @@ export const TCGPLAYER_STANDING = {
   long: "TCGplayer Direct ships free in the US on orders over $50.",
 };
 
-/** The card's headline and line for each season, around TCGplayer's standing offer. */
+/** The card's headline and line for each season, around TCGplayer's standing offer. Warm, never pushy (owner, 2026-12-02:
+ * "make sites and ads a little more welcoming now that black friday is over and Christmas is coming up"). */
 export const TCG_OFFER_COPY: Record<OfferPhase, { head: string; line: string }> = {
-  christmas: { head: "Christmas gifts on TCGplayer", line: `${TCGPLAYER_STANDING.long} Some places to start:` },
-  lastOrders: { head: "Order soon for Christmas", line: `US delivery slows in late December. ${TCGPLAYER_STANDING.long} Start here:` },
-  afterChristmas: { head: "Gift cards to spend?", line: `${TCGPLAYER_STANDING.long} Some places to start:` },
-  newYear: { head: "New year, new boxes", line: `${TCGPLAYER_STANDING.long} Some places to start:` },
-  everyday: { head: "Free US shipping over $50", line: "On TCGplayer Direct orders. Some places to start:" },
+  christmas: { head: "Merry Christmas from all of us", line: `${TCGPLAYER_STANDING.long} A few gift ideas to get you started:` },
+  greenMonday: { head: "Christmas gift ideas", line: `${TCGPLAYER_STANDING.long} A few gift ideas to get you started:` },
+  lastOrders: { head: "Still shopping for Christmas?", line: `Check delivery times before you buy. ${TCGPLAYER_STANDING.long} A few ideas:` },
+  boxingDay: { head: "Happy Boxing Day", line: `Gift cards to spend? ${TCGPLAYER_STANDING.long} A few ideas:` },
+  afterChristmas: { head: "Hope you had a lovely Christmas", line: `Gift cards to spend? ${TCGPLAYER_STANDING.long} A few ideas:` },
+  newYear: { head: "Happy New Year", line: `${TCGPLAYER_STANDING.long} A few ideas to start the year:` },
+  lunarNewYear: { head: "Happy Lunar New Year", line: `${TCGPLAYER_STANDING.long} A few ideas:` },
+  valentines: { head: "A Valentine's gift they'll open", line: `${TCGPLAYER_STANDING.long} A few ideas:` },
+  singlesDay: { head: "Shopping on 11.11?", line: `Compare first. ${TCGPLAYER_STANDING.long} A few ideas:` },
+  blackFriday: { head: "Black Friday on TCGplayer", line: `Compare first. ${TCGPLAYER_STANDING.long} A few ideas:` },
+  cyberMonday: { head: "Cyber Monday on TCGplayer", line: `Compare first. ${TCGPLAYER_STANDING.long} A few ideas:` },
+  everyday: { head: "Free US shipping over $50", line: "On TCGplayer Direct orders. A few ideas:" },
 };
+
+/** A friendly heading for each season, for the deals card on the sites without TCGplayer. */
+export const OFFER_WELCOME: Record<OfferPhase, string> = {
+  christmas: "Christmas gift ideas, at today's prices",
+  greenMonday: "Christmas gift ideas, at today's prices",
+  lastOrders: "Still shopping for Christmas?",
+  boxingDay: "Happy Boxing Day",
+  afterChristmas: "Hope you had a lovely Christmas",
+  newYear: "Happy New Year",
+  lunarNewYear: "Happy Lunar New Year",
+  valentines: "A little something for Valentine's Day",
+  singlesDay: "Shopping on 11.11?",
+  blackFriday: "Black Friday picks",
+  cyberMonday: "Cyber Monday picks",
+  everyday: "A few picks for you today",
+};
+
+/**
+ * TCGplayer's recommended order-by date for US Christmas delivery on TCGplayer Direct: 11 December 2026 (TCGplayer's partner
+ * contact, 2 Dec 2026). Held to the end of that day in New York. Set it again each year only from TCGplayer's own word.
+ */
+export const TCGPLAYER_XMAS_ORDER_BY = Date.UTC(2026, 11, 12, 5);
+const XMAS_PHASES: readonly OfferPhase[] = ["christmas", "greenMonday", "lastOrders"];
+const sameYear = (now: number) => new Date(now).getUTCFullYear() === new Date(TCGPLAYER_XMAS_ORDER_BY - 1).getUTCFullYear();
+
+/** The bar's note on the card sites while TCGplayer's order-by date is ahead; null otherwise. */
+export function tcgOrderByNote(phase: OfferPhase, now: number): string | null {
+  if (!XMAS_PHASES.includes(phase) || !sameYear(now) || now >= TCGPLAYER_XMAS_ORDER_BY) return null;
+  return "Order on TCGplayer Direct by Thu 11 Dec for US Christmas delivery";
+}
+
+/** The card's copy for a season, with TCGplayer's order-by date around Christmas. */
+export function tcgOfferCopy(phase: OfferPhase, now: number): { head: string; line: string } {
+  const base = TCG_OFFER_COPY[phase];
+  if (!XMAS_PHASES.includes(phase) || !sameYear(now)) return base;
+  if (now < TCGPLAYER_XMAS_ORDER_BY)
+    return { head: base.head, line: `TCGplayer recommends ordering from TCGplayer Direct by Thursday 11 December for US Christmas delivery. ${TCGPLAYER_STANDING.long} A few gift ideas:` };
+  return { head: "Still shopping for Christmas?", line: `TCGplayer's recommended US order date for Christmas (11 December) has passed, so check delivery times before you buy. ${TCGPLAYER_STANDING.long} A few ideas:` };
+}
 
 /** How long the card's ✕ keeps it away once the sale is over: a week, then once a visit again. */
 export const OFFER_CLOSE_DAYS = 7;

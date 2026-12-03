@@ -66,7 +66,7 @@ import { ldJson } from "@/lib/jsonld";
 import { PremiumRecoveryBeacon } from "@/components/PremiumRecoveryBeacon";
 import { AppPremiumNotice } from "@/components/AppPremiumNotice";
 import { PremiumDealProof } from "@/components/premium/PremiumDealProof";
-import { pabActive } from "@/lib/premium-ab";
+import { PAB1, pabActive } from "@/lib/premium-ab";
 import { freeWeekMayCheckout } from "@/lib/premium-free-week-server";
 import { premiumStartHref } from "@/lib/premium-start";
 import { loadPremiumProofDeal } from "@/lib/premium-proof";
@@ -84,8 +84,8 @@ const TRIAL_LINE = premiumTrialEnabled() && PREMIUM_TRIAL_FEE_CENTS === 0 ? `${P
 const META_TITLE = `RiftCompare Premium: ${TRIAL_LINE ? `${PREMIUM_TRIAL_DAYS} days free, then ` : ""}${usd(PREMIUM_PRICE_AMOUNT)}/mo`;
 // Premium-only while Plus is off sale (PLUS_ON_SALE, 2026-10-23).
 const META_DESCRIPTION = PLUS_ON_SALE
-  ? "Compare Riftbound card prices across every store, free, and track what your binder is missing. Plus and Premium watch prices for you: your own target price on cards, sealed products back in stock or at RRP, and (Premium) a whole deck's delivered total re-priced after every update, the store-by-store plan for a deck or the rest of a set, at the condition you'll play. No ads on either."
-  : `The lowest delivered price for your whole Riftbound list, alerts when a card, sealed box or deck hits your price, every card below market, and no ads. ${PRICE_LINE}; ${TRIAL_LINE}cancel anytime. Comparing prices stays free.`;
+  ? "Compare Riftbound card prices across every store, free, and track what your binder is missing. Plus and Premium watch prices for you: your own target price on cards, sealed products back in stock or at RRP, and (Premium) a whole deck's delivered total re-priced after every update, the store-by-store plan for a deck or the rest of a set, at the condition you'll play."
+  : `The lowest delivered price for your whole Riftbound list, alerts when a card, sealed box or deck hits your price, every card below market. ${PRICE_LINE}; ${TRIAL_LINE}cancel anytime. Comparing prices stays free.`;
 
 export const metadata: Metadata = {
   title: META_TITLE,
@@ -97,10 +97,10 @@ export const metadata: Metadata = {
 // The Product JSON-LD's per-tier descriptions: each names only what that tier
 // really gets (TIER_COMPARISON's rows), so a rich result can't credit Plus
 // with Premium's list tools or leave its ad-free benefit out.
-const PLUS_OFFER_DESCRIPTION = `Plus: no ads on any page, an unlimited watchlist and portfolio (so a whole set fits in the set tracker), target-price alerts on up to ${PLUS_TARGET_ALERT_LIMIT} watched cards, sealed watches on up to ${SEALED_WATCH_LIMIT_PLUS} products (back in stock, at RRP in ${SEALED_RRP_MARKETS}, or at your price, checked ${SEALED_CHECK_CADENCE}), the full Deal Finder and Rising Cards lists, and ${FREE_PLANS_PER_MONTH} store-by-store Best Basket plans a month.`;
+const PLUS_OFFER_DESCRIPTION = `Plus: an unlimited watchlist and portfolio (so a whole set fits in the set tracker), target-price alerts on up to ${PLUS_TARGET_ALERT_LIMIT} watched cards, sealed watches on up to ${SEALED_WATCH_LIMIT_PLUS} products (back in stock, at RRP in ${SEALED_RRP_MARKETS}, or at your price, checked ${SEALED_CHECK_CADENCE}), the full Deal Finder and Rising Cards lists, and ${FREE_PLANS_PER_MONTH} store-by-store Best Basket plans a month.`;
 const PREMIUM_OFFER_DESCRIPTION = `Premium: everything in Plus, plus a deck price watch (up to ${DECK_WATCH_LIMIT} saved lists re-priced delivered after every price update, emailed at your price), unlimited target-price alerts and sealed watches, unlimited store-by-store plans for the cheapest delivered order (Best Basket, Buy this list and Finish this set, at the minimum condition you set; a free account or Plus gets ${FREE_PLANS_PER_MONTH} a month), and Demand Finder's most searched and most viewed cards.`;
 const PREMIUM_STANDALONE_DESCRIPTION =
-  "No ads on any page, an unlimited watchlist and portfolio, target-price alerts, sealed watches, a deck price watch, the full Deal Finder and Rising Cards lists, Best Basket's store-by-store plan, Buy this list and Demand Finder.";
+  "An unlimited watchlist and portfolio, target-price alerts, sealed watches, a deck price watch, the full Deal Finder and Rising Cards lists, Best Basket's store-by-store plan, Buy this list and Demand Finder.";
 
 // "6 Sep 2026" — same convention admin/premium/page.tsx already uses for this
 // exact field, so a user's own account page and the admin's view of the same
@@ -110,7 +110,7 @@ const fmtDate = (d: Date) => d.toLocaleDateString("en-AU", { day: "numeric", mon
 // The comparison's headline rows (PremiumTicks names; every other row sits
 // under "Every other feature and limit"): what decides a purchase — free price
 // comparison and the basics against Premium's delivered order, bulk pricing,
-// alerts, deals, unlimited tracking with history and no ads. Best Basket and
+// alerts, deals, unlimited tracking with history. Best Basket and
 // bulk pricing lead (2026-10-25: what members buy it for). Cells are
 // TIER_COMPARISON's own.
 const HEADLINE_TICK_ROWS = [
@@ -125,7 +125,6 @@ const HEADLINE_TICK_ROWS = [
   "Watchlist",
   "Portfolio",
   "Price history",
-  "No ads",
 ];
 
 export default async function PremiumPage({ searchParams }: { searchParams?: { keep?: string; code?: string } }) {
@@ -198,7 +197,7 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
   const landing = !already && !plusLive;
   const rating = landing ? await getSiteRating() : null;
   // Test P1 (lib/premium-ab.ts): the B line's one real deal, read only while the test runs.
-  const proofDeal = landing && pabActive() ? await loadPremiumProofDeal() : null;
+  const proofDeal = landing && pabActive(Date.now(), PAB1) ? await loadPremiumProofDeal() : null;
   const landingPrices = {
     monthly: tierMonthlyAmount("premium"),
     annual: PREMIUM_ANNUAL_AMOUNT,

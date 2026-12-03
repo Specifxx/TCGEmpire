@@ -4,7 +4,6 @@ import { useCountry } from "./CountryProvider";
 import { OutboundLink } from "./OutboundLink";
 import { EbayBuyCta } from "./EbayBuyCta";
 import { AffiliateDisclosure } from "./AffiliateDisclosure";
-import { usePremium } from "./PremiumProvider";
 import { formatMoney } from "@/lib/format";
 
 export interface AdListing {
@@ -74,19 +73,15 @@ export function EbayAdCarouselLive({
   preRelease?: boolean;
 }) {
   const { country } = useCountry();
-  // AD-FREE MEANS THIS TOO (2026-09-25). This carousel is labelled "Ad" and
-  // is the first thing under a card's prices, so a Plus buyer's first card
-  // page showed "Ad · live listings on eBay" — the leak in "no ads on any
-  // page". A paying viewer gets the plain eBay buy-path instead (the same
-  // non-ad CTA the no-listings case uses, no "Ad" label), which keeps the
-  // card's eBay route without the advert. Matches EbayPicksLive.
-  const adFree = usePremium();
+  // Premium members see this carousel too (owner, 2026-12-02: Premium sees
+  // all ads, including eBay rows). The only fallback is no listings yet: the
+  // plain eBay buy-path, which keeps the card's eBay route without the tiles.
   const items = listings
     .filter((l) => l.country === country)
     .sort((a, b) => a.rank - b.rank)
     .slice(0, compact ? 4 : undefined);
 
-  if (adFree || items.length === 0) {
+  if (items.length === 0) {
     // bare carries through: QuickView renders this bare under its own
     // disclosure, and dropping the flag here stacked two identical EPN lines
     // 50px apart (2026-09-23).
@@ -96,7 +91,7 @@ export function EbayAdCarouselLive({
   }
 
   return (
-    <div data-ad-placement="" className={className}>
+    <div data-ad="" className={className}>
       <div className={`mb-1.5 flex items-center gap-2 ${compact ? "" : "mb-2"}`}>
         <EbayMark className="text-sm" />
         <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Ad · live listings on eBay</span>
@@ -112,7 +107,7 @@ export function EbayAdCarouselLive({
             positionInList={l.rank + 1}
             pageType={pageType}
             surface="ebay_carousel"
-            className={`flex shrink-0 flex-col rounded-lg border border-ink-700 bg-ink-900 transition-colors hover:border-[#0064d2]/60 hover:bg-ink-800 ${compact ? "w-20 p-1.5" : "w-32 p-2"}`}
+            className={`flex shrink-0 flex-col rounded-lg border border-ink-700 bg-ink-900 transition-colors hover:border-[#0064d2]/60 hover:bg-ink-800 ${compact ? "w-24 p-2" : "w-32 p-2"}`}
           >
             <div className="aspect-[3/4] w-full overflow-hidden rounded bg-ink-950">
               {l.imageUrl && (
@@ -121,7 +116,7 @@ export function EbayAdCarouselLive({
               )}
             </div>
             {!compact && <div className="mt-1.5 line-clamp-2 text-[11px] leading-tight text-slate-300">{truncate(l.title, 60)}</div>}
-            <div className={`num mt-1 font-extrabold text-white ${compact ? "text-xs" : "text-sm"}`}>{formatMoney(l.priceCents, l.currency)}</div>
+            <div className="num mt-1 font-extrabold text-white text-sm">{formatMoney(l.priceCents, l.currency)}</div>
             {!compact && l.shippingCents === 0 && <div className="text-[10px] text-brand-400">Free shipping</div>}
           </OutboundLink>
         ))}

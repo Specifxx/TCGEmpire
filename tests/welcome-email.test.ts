@@ -68,3 +68,8 @@ test("exactly once: a window, a conditional claim, and a released claim on failu
   assert.match(read("prisma/schema.prisma"), /welcomeEmailSentAt DateTime\?/, "additive, nullable column");
 });
 
+
+test("the welcome footer invites the reader to the Discord hub, once", () => {
+  const { html } = buildWelcomeEmail({ displayName: "Sam", trialDays: 0, fromLine: "US$4.99/mo", trialFeeCents: 0 } as Parameters<typeof buildWelcomeEmail>[0]);
+  assert.equal(html.split("discord.gg/cdJEpmuTW2").length - 1, 1);
+});

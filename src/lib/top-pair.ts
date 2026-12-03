@@ -12,16 +12,9 @@ import { PAID_ALTERNATIVE_BAND, type PricedRow } from "./paid-alternative";
 export const TOP_ARM_KEY = "top-arm";
 export type TopArm = "pair" | "line";
 
+// Verdict 2 Dec 2026 (ops/ab-daily/log.md): line 161 / pair 155 clickers, p 0.74, no winner, so the control stays for everyone.
 export function topArm(): TopArm {
-  try {
-    const v = localStorage.getItem(TOP_ARM_KEY);
-    if (v === "pair" || v === "line") return v;
-    const n: TopArm = Math.random() < 0.5 ? "pair" : "line";
-    localStorage.setItem(TOP_ARM_KEY, n);
-    return n;
-  } catch {
-    return "line";
-  }
+  return "line";
 }
 
 /** The arm already given (never assigns one), for buy_click: "" before the card page assigned one. */

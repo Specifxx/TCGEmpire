@@ -155,6 +155,11 @@ model User {
   // without a handle a contribution still counts, but no name is ever published. Additive and nullable.
   handle String? @unique
 
+  // ── Profile picture (2026-11-30, owner: "having a profile picture could be good"; lib/avatars.ts) ──
+  // "photo" = the Google or Discord picture in avatarUrl; a preset id = one of our own drawn avatars; null = the default
+  // (the photo when there is one, else the initial). We never take an upload. Additive and nullable.
+  avatarPick String?
+
   // ── Saved default shipping address (marketplace checkout) ─────────────────────
   // Prefills the checkout address step; a fresh snapshot is copied onto each Order
   // at purchase time (see Order.ship* below) so editing this later never rewrites
@@ -203,6 +208,8 @@ model User {
   contributions       Contribution[]
   loyaltyDays         LoyaltyDay[]
   loyaltyRedemptions  LoyaltyRedemption[]
+  loyaltyInvitesSent  LoyaltyReferral[] @relation("LoyaltyReferrer")
+  loyaltyInvitedBy    LoyaltyReferral?  @relation("LoyaltyReferred")
 
   @@index([googleId])
   @@index([discordId])
@@ -1763,6 +1770,11 @@ model GiveawayDraw {
   status       String    @default("pending")
   claimedAt    DateTime?
   shippedAt    DateTime?
+  // Reminder emails sent to a winner who has not claimed (lib/giveaway.ts CLAIM_REMINDER_DAYS): how many, and when the last went.
+  reminders    Int       @default(0)
+  remindedAt   DateTime?
+  // When the winner was told the window closed and the prize moved on (2026-12-03).
+  expiredNoticeAt DateTime?
 
   @@unique([giveaway, attempt])
   @@index([giveaway])
@@ -1783,6 +1795,12 @@ model GiveawayClaim {
   phone     String?
   note      String?
   createdAt DateTime @default(now())
+  // How the winner shows in the public Winners spotlight (2026-12-03): the name they chose, or hidden. Never an address or email.
+  spotlightName   String?
+  spotlightHidden Boolean  @default(false)
+  // The email the winner confirmed we should write to (their account's, unless they gave another), and when they confirmed it.
+  contactEmail     String?
+  emailConfirmedAt DateTime?
 
   @@unique([giveaway, userId])
 }
@@ -2647,4 +2665,20 @@ model LoyaltyRedemption {
 
   @@unique([userId, slot])
   @@index([userId])
+}
+
+// A friend who joined with a member's invite link (lib/loyalty.ts INVITE). One per new account (referredId unique), made only
+// within INVITE.newAccountDays of the account's creation. The inviter's points count once the friend has confirmed their email
+// and checked in on INVITE.qualifyDays days. Private.
+model LoyaltyReferral {
+  id         String   @id @default(cuid())
+  referrerId String
+  referredId String   @unique
+  site       String
+  createdAt  DateTime @default(now())
+
+  referrer User @relation("LoyaltyReferrer", fields: [referrerId], references: [id], onDelete: Cascade)
+  referred User @relation("LoyaltyReferred", fields: [referredId], references: [id], onDelete: Cascade)
+
+  @@index([referrerId])
 }

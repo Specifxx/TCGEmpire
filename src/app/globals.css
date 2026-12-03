@@ -872,13 +872,11 @@ body {
    animated must be declared before it. Keep that ordering for whatever lands
    here next. */
 
-/* A returning paid member (the rc_adfree hint, stamped on <html> before first
-   paint by lib/ad-free-boot.ts): the site's own ad placements are hidden from
-   the first byte instead of showing until /api/me answers. Each placement also
-   renders nothing once React knows the viewer is ad-free. */
-:root[data-adfree] [data-ad-placement] {
-  display: none !important;
-}
+/* REMOVED (owner, 2026-12-02): the rule that hid every [data-ad-placement]
+   under :root[data-adfree]. Premium members see all ads, so no selector may
+   hide an ad placement for a paying member. The placements carry no
+   data-ad-placement marker any more either, so there is nothing left for such
+   a rule to hide. */
 
 /* Google's own ad slots never leave a blank hole (2026-10-16, owner, a phone
    screenshot of /au with ~460px of nothing between the header and the hero:
@@ -890,10 +888,10 @@ body {
       This selector is Google's documented fix (AdSense Help 10762946). It
       matches only once AdSense has answered "unfilled", never a slot still
       waiting to fill, so it cannot stop an ad from loading.
-   2. A slot while ad requests are paused (an ad-free member, the arcade, a
-      phone's list builders: lib/ad-free-boot.ts stamps data-ads-paused with
-      the pause). If Auto ads placed a slot before the pause took hold, it
-      waits for a request that never comes. A filled ad is never hidden. */
+   2. A slot while ad requests are paused (the arcade, a phone's list
+      builders: lib/ad-free-boot.ts stamps data-ads-paused with the pause).
+      If Auto ads placed a slot before the pause took hold, it waits for a
+      request that never comes. A filled ad is never hidden. */
 ins.adsbygoogle[data-ad-status="unfilled"],
 :root[data-ads-paused] ins.adsbygoogle:not([data-ad-status="filled"]) {
   display: none !important;
@@ -1871,7 +1869,6 @@ html[data-ad-dock] .above-bottombar {
 .bn-tab[aria-current="page"] .bn-ico { transform: translateY(-1px); }
 /* Members (BottomNav data-member, 2026-11-18): a thin gold line along the top of the bar, their Premium mark. No blur, no layout change. */
 .bn[data-member] { border-top-color: rgb(234 179 8 / 0.55); }
-.bn-dot { position: absolute; right: -3px; top: -2px; width: 8px; height: 8px; border-radius: 999px; background: rgb(234 179 8); }
 .bn-badge { position: absolute; right: -10px; top: -6px; min-width: 16px; padding: 0 4px; border-radius: 999px; background: rgb(var(--c-brand-400)); color: rgb(var(--c-ink-950)); font-size: 10px; font-weight: 700; line-height: 16px; text-align: center; }
 /* Room under the footer while the visitor has the bar, on top of the native banner's reservation (never in place of it). */
 html[data-bottomnav-on] body { padding-bottom: calc(var(--native-banner-h, 0px) + var(--bn-space) + 8px); }
@@ -2390,6 +2387,15 @@ table tbody tr:hover { background: rgb(var(--c-ink-850) / 0.7); }
 /* Scroll: nothing rises in or drifts (the .rb-sd entrances and the parallax depths). */
 .rb-sd, .rb-sd-stagger > *, .rb-depth-slow, .rb-depth-mid { animation: none !important; opacity: 1 !important; transform: none !important; }
 /* empire-v2:end */
+
+/* Phones: TCGplayer's sale card (TcgSalePopup) sits ABOVE the product page's quick-buy bar, never over it (Click Integrity,
+   2026-11-30). Both are fixed to the foot of the screen and the card's z-index is higher, so it hid the bar's buy button;
+   on DexCompare phone store clicks per visit fell by a third to a half while it did. */
+@media (max-width: 1023px) {
+  body[data-rc-buybar] [data-tcg-sale-popup] {
+    bottom: calc(var(--native-banner-h) + env(safe-area-inset-bottom, 0px) + 4.75rem) !important;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .gw-flash { animation: none; }

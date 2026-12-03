@@ -20,6 +20,7 @@
 // Pure: no database, no node built-ins. The server half is lib/loyalty-server.ts.
 
 import { streakOutlook, streakPoints } from "./streak";
+import { REFERRED_PREMIUM_DAYS } from "./premium-days";
 
 export const LOYALTY_ENABLED = true;
 
@@ -76,6 +77,8 @@ export interface LoyaltyInput {
   contributionPoints: number;
   /** Points already spent. */
   spent: number;
+  /** Points from friends who joined with this member's invite (invitePoints). */
+  invitePoints?: number;
 }
 
 export interface LoyaltyState {
@@ -83,6 +86,7 @@ export interface LoyaltyState {
   balance: number;
   checkinPoints: number;
   contributionPoints: number;
+  invitePoints: number;
   streak: number;
   checkedInToday: boolean;
   /** What today's check-in is (or was) worth, and tomorrow's if the streak holds. */
@@ -96,13 +100,15 @@ export interface LoyaltyState {
 export function loyaltyState(input: LoyaltyInput, today: string): LoyaltyState {
   const checkinPoints = streakPoints(input.days);
   const contributionPoints = Math.max(0, Math.floor(input.contributionPoints));
-  const lifetime = checkinPoints + contributionPoints;
+  const invitePoints = Math.max(0, Math.floor(input.invitePoints ?? 0));
+  const lifetime = checkinPoints + contributionPoints + invitePoints;
   const o = streakOutlook(input.days, today);
   return {
     lifetime,
     balance: Math.max(0, lifetime - Math.max(0, Math.floor(input.spent))),
     checkinPoints,
     contributionPoints,
+    invitePoints,
     streak: o.streak,
     checkedInToday: o.checkedInToday,
     today: o.today,
@@ -119,4 +125,49 @@ export function canRedeem(reward: Reward, s: { balance: number; paying: boolean;
   if (reward.premiumDays > 0 && s.paying) return { ok: false, error: "You already have a Premium subscription, so save your points for the next reward." };
   if (s.slotTaken) return { ok: false, error: "One Premium reward a month. Your next one opens on the 1st." };
   return { ok: true };
+}
+
+// INVITES (owner, 2026-11-29: "lets add some loyalty and referral system on dexcompare"). A member's link (/?ref=<account>) gives a
+// NEW friend a week of Premium when they make an account with it (the owner's 2026-11-18 offer, REFERRED_PREMIUM_DAYS), and the
+// member INVITE.points once that friend has confirmed their email and checked in on INVITE.qualifyDays days: a friend made of a
+// second email address earns nothing until it has come back on three separate days. At most INVITE.monthlyCap friends count a
+// calendar month. Points only: no cash is paid for an invite, and an invite never changes giveaway entries (those count invites
+// on their own rules).
+export const INVITE = {
+  points: 100,
+  qualifyDays: 3,
+  monthlyCap: 10,
+  /** An invite is taken only by an account at most this many days old. */
+  newAccountDays: 7,
+  friendPremiumDays: REFERRED_PREMIUM_DAYS,
+} as const;
+
+export interface InviteFriend {
+  /** When the friend joined, ISO. */
+  at: string;
+  confirmed: boolean;
+  checkinDays: number;
+}
+
+/**
+ * Friends who joined, friends who count (confirmed, enough check-ins, inside the monthly cap), and the points they earn. The cap
+ * is per month of JOINING (INVITE.monthlyCap friends who joined in one calendar month, UTC), oldest first.
+ */
+export function invitePoints(friends: InviteFriend[]): { joined: number; counted: number; points: number } {
+  const perMonth = new Map<string, number>();
+  let counted = 0;
+  for (const f of [...friends].sort((a, b) => a.at.localeCompare(b.at))) {
+    if (!f.confirmed || f.checkinDays < INVITE.qualifyDays) continue;
+    const m = f.at.slice(0, 7);
+    const n = perMonth.get(m) ?? 0;
+    if (n >= INVITE.monthlyCap) continue;
+    perMonth.set(m, n + 1);
+    counted++;
+  }
+  return { joined: friends.length, counted, points: counted * INVITE.points };
+}
+
+/** A ref code as the sites send it (an account id). */
+export function validRef(ref: unknown): ref is string {
+  return typeof ref === "string" && /^[A-Za-z0-9_-]{6,40}$/.test(ref);
 }

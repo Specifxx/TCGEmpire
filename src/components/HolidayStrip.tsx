@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BfModeBar } from "@/components/BfModeBar";
+import { OutboundLink } from "@/components/OutboundLink";
 import { TcgSalePopup } from "@/components/TcgSalePopup";
 import { affiliateUrl } from "@/lib/affiliate";
 import { bfModeOn, bfPhase } from "@/lib/bf-mode";
@@ -54,38 +55,43 @@ export function HolidayStrip({ today = new Date().toISOString().slice(0, 10) }: 
     <BfModeBar
       on={on} phase={bfPhase(now)} now={now}
       evergreen={{
+        tcgplayer: true,
         title: "Riftbound sealed deals",
         line: "booster boxes and displays against every store and eBay today",
         href: "/sealed",
         hrefs: { afterChristmas: "/boxing-day", newYear: "/january-sales" },
         events: RIFT_EVENTS,
         ad: (
-          <a href={affiliateUrl(tcgplayerSealed, "tcgplayer", "/offer-bar")} rel="sponsored nofollow noopener noreferrer" target="_blank" className="underline underline-offset-2">
-            <span style={{ color: "#fff" }}>{TCGPLAYER_STANDING.short}</span> · Ad
-          </a>
+          <OutboundLink href={affiliateUrl(tcgplayerSealed, "tcgplayer", "/offer-bar")} retailer="tcgplayer" country="us" kind="sealed" surface="bf_strip" pageType="sale_bar" className="underline underline-offset-2">
+            <span style={{ color: "#fff" }}>{TCGPLAYER_STANDING.short}</span>
+          </OutboundLink>
         ),
       }}
       href="/black-friday"
       title="Riftbound sealed deals"
       line="booster boxes and displays against every store and eBay today"
       ad={
-        <a
+        <OutboundLink
           href={affiliateUrl("https://www.tcgplayer.com/search/riftbound-league-of-legends-trading-card-game/product?ProductTypeName=Sealed+Products", "tcgplayer", "/bf-mode")}
-          rel="sponsored nofollow noopener noreferrer"
-          target="_blank"
+          retailer="tcgplayer" country="us" kind="sealed" surface="bf_strip" pageType="sale_bar"
           className="underline underline-offset-2"
         >
-          <span style={{ color: "#fff" }}>TCGplayer sale: 10% store credit on everything</span> · Ad
-        </a>
+          <span style={{ color: "#fff" }}>TCGplayer sale: 10% store credit on everything</span>
+        </OutboundLink>
       }
     >
       {strip}
     </BfModeBar>
     {/* TCGplayer's sale card (owner, 2026-11-27): once a visit, never while typing, closes for good (TcgSalePopup.tsx). */}
-    <TcgSalePopup slotKey="rc_prompt_slot" dealsHref="/black-friday" offerHref="/sealed">
-      <a href={affiliateUrl("https://www.tcgplayer.com/search/riftbound-league-of-legends-trading-card-game/product?productLineName=riftbound-league-of-legends-trading-card-game&q=booster+box&ProductTypeName=Sealed+Products", "tcgplayer", "/bf-popup")} rel="sponsored nofollow noopener noreferrer" target="_blank">Booster boxes</a>
-      <a href={affiliateUrl("https://www.tcgplayer.com/search/riftbound-league-of-legends-trading-card-game/product?productLineName=riftbound-league-of-legends-trading-card-game&ProductTypeName=Sealed+Products", "tcgplayer", "/bf-popup")} rel="sponsored nofollow noopener noreferrer" target="_blank">All sealed</a>
-      <a href={affiliateUrl("https://www.tcgplayer.com/search/riftbound-league-of-legends-trading-card-game/product?productLineName=riftbound-league-of-legends-trading-card-game&ProductTypeName=Cards", "tcgplayer", "/bf-popup")} rel="sponsored nofollow noopener noreferrer" target="_blank">Singles</a>
+    <TcgSalePopup slotKey="rc_prompt_slot" dealsHref="/black-friday" offerHref="/sealed" gifts={<>
+        <OutboundLink href={affiliateUrl("https://www.tcgplayer.com/search/riftbound-league-of-legends-trading-card-game/product?productLineName=riftbound-league-of-legends-trading-card-game&q=booster+pack&ProductTypeName=Sealed+Products", "tcgplayer", "/gift-popup")} retailer="tcgplayer" country="us" kind="sealed" surface="gift_popup" pageType="sale_bar"><b>Stocking stuffers</b><span>Booster packs</span></OutboundLink>
+        <OutboundLink href={affiliateUrl("https://www.tcgplayer.com/search/riftbound-league-of-legends-trading-card-game/product?productLineName=riftbound-league-of-legends-trading-card-game&q=booster+box&ProductTypeName=Sealed+Products", "tcgplayer", "/gift-popup")} retailer="tcgplayer" country="us" kind="sealed" surface="gift_popup" pageType="sale_bar"><b>The big gift</b><span>A booster box</span></OutboundLink>
+        <OutboundLink href={affiliateUrl("https://www.tcgplayer.com/search/riftbound-league-of-legends-trading-card-game/product?productLineName=riftbound-league-of-legends-trading-card-game&q=champion+deck&ProductTypeName=Sealed+Products", "tcgplayer", "/gift-popup")} retailer="tcgplayer" country="us" kind="sealed" surface="gift_popup" pageType="sale_bar"><b>For a new player</b><span>Champion decks</span></OutboundLink>
+        <OutboundLink href={affiliateUrl("https://www.tcgplayer.com/search/riftbound-league-of-legends-trading-card-game/product?productLineName=riftbound-league-of-legends-trading-card-game&ProductTypeName=Cards", "tcgplayer", "/gift-popup")} retailer="tcgplayer" country="us" kind="sealed" surface="gift_popup" pageType="sale_bar"><b>For the collector</b><span>Chase singles</span></OutboundLink>
+      </>}>
+      <OutboundLink href={affiliateUrl("https://www.tcgplayer.com/search/riftbound-league-of-legends-trading-card-game/product?productLineName=riftbound-league-of-legends-trading-card-game&q=booster+box&ProductTypeName=Sealed+Products", "tcgplayer", "/bf-popup")} retailer="tcgplayer" country="us" kind="sealed" surface="bf_popup" pageType="sale_bar">Booster boxes</OutboundLink>
+      <OutboundLink href={affiliateUrl("https://www.tcgplayer.com/search/riftbound-league-of-legends-trading-card-game/product?productLineName=riftbound-league-of-legends-trading-card-game&ProductTypeName=Sealed+Products", "tcgplayer", "/bf-popup")} retailer="tcgplayer" country="us" kind="sealed" surface="bf_popup" pageType="sale_bar">All sealed</OutboundLink>
+      <OutboundLink href={affiliateUrl("https://www.tcgplayer.com/search/riftbound-league-of-legends-trading-card-game/product?productLineName=riftbound-league-of-legends-trading-card-game&ProductTypeName=Cards", "tcgplayer", "/bf-popup")} retailer="tcgplayer" country="us" kind="sealed" surface="bf_popup" pageType="sale_bar">Singles</OutboundLink>
     </TcgSalePopup>
     </>
   );

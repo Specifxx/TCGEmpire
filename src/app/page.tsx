@@ -11,9 +11,12 @@ import { CinematicHero } from "@/components/home/CinematicHero";
 import { HomeSections } from "@/components/home/HomeSections";
 import { HomeFeaturedListing } from "@/components/home/HomeFeaturedListing";
 import { GiveawayHomeBanner } from "@/components/giveaway/GiveawayHomeBanner";
-import { YourCardsToday } from "@/components/home/YourCardsToday";
+import { UsCheapestRow } from "@/components/UsCheapestRow";
+import { getUsRowPick } from "@/lib/us-row-pick";
 import { RIOT_DRAWINGS } from "@/lib/riot-drawings";
 import { EditorialHub } from "@/components/home/EditorialHub";
+import { HomePremiumBand } from "@/components/home/HomePremiumBand";
+import { PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS } from "@/lib/trial-config";
 import { COUNTRIES } from "@/lib/country";
 import { homeMetadata } from "@/lib/home-metadata";
 import { webPage, faqPage, webApplication } from "@/lib/jsonld";
@@ -322,6 +325,8 @@ export default async function HomePage() {
   const popularCards = rankItems(popularPool, cardFacts, HOME_DEMAND).slice(0, 12);
   // One memoised aggregate; null (hidden) until 100 real ratings exist.
   const rating = await getSiteRating();
+  // The US buy-row A/B (lib/us-row.ts): its product, read from the self-caching US sealed groups.
+  const usRowPick = await getUsRowPick();
   const storeCount = statsByCountry[country].stores;
   const storeWord = storeCount === 1 ? "store" : "stores";
   // Per-market Top Deals/movers, so HomeSections' sections can localise
@@ -342,11 +347,11 @@ export default async function HomePage() {
         rating={rating}
       />
 
+      {/* "Cheapest in the US now" (US buy-row A/B from 3 Dec, lib/us-row.ts): US visitors only, browser only, half of them. */}
+      <UsCheapestRow pick={usRowPick} page="home" />
+
       {/* The giveaway, right under the hero while it is open (owner, 2026-11-22: "we got to feature it on our homepage"). */}
       <GiveawayHomeBanner />
-
-      {/* "Your cards today" (2026-11-18): an account's watched cards, browser-only, nothing in the server HTML or for visitors. */}
-      <YourCardsToday />
 
       {/* The reviews section, the sealed shelf and Welcome back left the front page 2026-11-13 (owner). */}
 
@@ -403,6 +408,8 @@ export default async function HomePage() {
         moversByCountry={moversByCountry}
         recentlyUpdated={recentlyUpdated}
       />
+
+      <HomePremiumBand trialDays={PREMIUM_TRIAL_DAYS} trialFeeCents={PREMIUM_TRIAL_FEE_CENTS} />
 
       {/* Guides, news & market updates: one compact card after the products (2026-11-13). It was the very last block
           from 2026-10-19 (owner: "move the guides, news, and market updates to the very bottom"); the only thing under

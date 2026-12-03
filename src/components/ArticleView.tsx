@@ -28,6 +28,8 @@ import { ArticleToc } from "./ArticleToc";
 import { ArticleFaq } from "./ArticleFaq";
 import { ArticleShare } from "./ArticleShare";
 import { ArticleTopValue } from "./ArticleTopValue";
+import { UsCheapestRow } from "./UsCheapestRow";
+import { getUsRowPick } from "@/lib/us-row-pick";
 import { Picture } from "./Picture";
 import { getPopularCards } from "@/lib/cheapest-cards";
 import { ScrollDepthTracker } from "./ScrollDepthTracker";
@@ -389,6 +391,8 @@ export async function ArticleView({ article }: { article: Article }) {
   const toc = extractToc(article.body);
   const bodyHasFaqSection = /^##+ .*\bFAQ\b/m.test(article.body);
   const isGuide = article.category === "guide";
+  // The US buy-row A/B (lib/us-row.ts) runs on blog posts only.
+  const usRowPick = isGuide ? null : await getUsRowPick();
   const backHref = isGuide ? "/guides" : "/blog";
   const backLabel = isGuide ? "All guides" : "All posts";
 
@@ -522,6 +526,13 @@ export async function ArticleView({ article }: { article: Article }) {
       <div className="mt-4">
         <ArticleShare url={articleUrl} title={article.title} />
       </div>
+
+      {/* "Cheapest in the US now" (US buy-row A/B from 3 Dec): US visitors only, browser only, half of them. */}
+      {!isGuide && (
+        <div className="mt-4">
+          <UsCheapestRow pick={usRowPick} page="blog" />
+        </div>
+      )}
 
       {/* Featured image. `priority` because on an article this IS the LCP element,
           and <Picture> serves it as AVIF/WebP with explicit intrinsic dimensions

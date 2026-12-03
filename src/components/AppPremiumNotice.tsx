@@ -11,7 +11,7 @@ export function AppPremiumNotice() {
   const inApp = useIsNativeApp();
   const me = useMe();
   if (!inApp) return null;
-  const member = !!me?.adFree;
+  const member = !!me?.premium;
   return (
     <div className="fixed inset-0 z-40 overflow-y-auto bg-ink-950 px-4 pb-28 pt-24">
       <div className="card-surface mx-auto max-w-sm p-6">

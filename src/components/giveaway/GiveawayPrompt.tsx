@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { armNudge, countSessionView } from "@/lib/nudge-runtime";
 import { PRICING_NUDGE_SESSION_KEY, RATE_SESSION_KEY } from "@/lib/rate-prompt";
-import { CURRENT_GIVEAWAY as G } from "@/lib/giveaway";
+import { currentGiveaway, sydneyDate } from "@/lib/giveaway";
 import {
   GIVEAWAY_PROMPT_DELAY_MS,
   GIVEAWAY_PROMPT_SESSION_KEY,
@@ -49,6 +49,7 @@ export function markGiveawayEntered() {
 }
 
 export function GiveawayPrompt() {
+  const G = currentGiveaway();
   const path = usePathname() ?? "/";
   const [open, setOpen] = useState(false);
 
@@ -102,7 +103,7 @@ export function GiveawayPrompt() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={G.imageUrl} alt="" aria-hidden="true" width={56} height={78} className="h-[78px] w-14 flex-none rounded-md" />
         <div className="min-w-0 pr-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-gold">Free giveaway · closes 14 Dec</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-gold">Free giveaway · closes {sydneyDate(G.closesAt).replace(/ 20\d\d$/, "")}</p>
           <p className="mt-0.5 font-bold leading-snug">{G.title}</p>
           <p className="mt-1 text-sm opacity-80">Free to enter, worldwide. 50 points free, +5 for every daily check-in.</p>
         </div>

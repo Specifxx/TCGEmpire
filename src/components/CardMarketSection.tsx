@@ -1,6 +1,7 @@
 "use client";
 
 import { StoreVote } from "./StoreVote";
+import { buyButtonClass } from "@/lib/buy-button-class";
 import { useEffect, useMemo, useState } from "react";
 import { useCountry } from "./CountryProvider";
 import { OutboundLink } from "./OutboundLink";
@@ -54,10 +55,7 @@ export type EbaySearchMap = Record<string, { url: string; label: string } | null
 // mobile buy bar keep sharing one rule.
 // 2026-11-12 (owner: "make eBay and TCGplayer links stand out so more people click them"): the two paid marketplaces wear the
 // site's one orange filled button, other rows keep the green one. Position and ranking never change.
-export function buyButtonClass(retailer: string): string {
-  if (retailer === "tcgplayer") return "btn-tcg";
-  return retailer.startsWith("ebay") ? "btn-primary" : "btn-buy";
-}
+export { buyButtonClass };
 
 export function buyButtonLabel(retailer: string): string {
   if (retailer.startsWith("ebay")) return "Buy on eBay →";
@@ -384,6 +382,12 @@ export function CardPriceComparison({
     return [...byRetailer.values()];
   }, [prices, outOfStock]);
   const ebay = m.hasEbay ? null : ebaySearch[country] ?? null;
+  // Last-known eBay price (owner, 2026-12-02): with no eBay listing in stock
+  // in this market, the cheapest out-of-stock eBay row is still a real price a
+  // real seller published, with the date we last saw it. It stands in the
+  // marketplace block with its last-checked time instead of the empty search
+  // row. Never the best price: it is not in `prices`, so no cheapest mark.
+  const lastEbay = m.hasEbay ? null : outOfStock.find((p) => p.retailer.startsWith("ebay")) ?? null;
   // TCGplayer's tagged search for this card: the pinned TCGplayer row when the market has no TCGplayer row or reference (2026-11-19).
   const tcgSearchHref = affiliateUrl(`https://www.tcgplayer.com/search/riftbound-league-of-legends-trading-card-game/product?q=${encodeURIComponent(displayName)}`, "tcgplayer", "/card");
   const pin = useMemo(() => pinMarketplaces(prices), [prices]);
@@ -652,6 +656,53 @@ export function CardPriceComparison({
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
+  // A stale/out-of-stock eBay row, kept visible with its last price and
+  // last-checked time (owner, 2026-12-02). The price is the last one we
+  // recorded, never a price you can pay today: no Cheapest mark, and no strike
+  // — the row is still the listing, still linked, just last checked a while ago.
+  const renderLastKnownRow = (p: ComputedRow) => (
+    <li className={`flex flex-wrap items-center gap-x-3 gap-y-2 p-3 sm:flex-nowrap sm:p-4 ${PIN_OUTLINE.ebay}`}>
+      <div className="w-5 shrink-0 sm:w-6" />
+      <div className="min-w-0 flex-1">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="min-w-0 truncate font-semibold text-white">{p.retailerName}</span>
+          <StoreVote url={rowStoreUrl(p)} name={p.retailerName} className="shrink-0 text-slate-400" />
+        </div>
+        <p className="mt-0.5 text-xs text-slate-500">
+          Last known price{mounted ? ` · checked ${timeAgo(p.lastSeen)}` : ""}. Search eBay&apos;s current listings. <PaidLinkTag />
+        </p>
+      </div>
+      <div className="shrink-0 text-right">
+        <div className="num text-lg font-bold text-white">{fmt(p.priceCents)}</div>
+      </div>
+      <div className="order-last flex w-full basis-full items-stretch gap-2 sm:order-none sm:w-auto sm:basis-auto">
+        <CartAddButton
+          href={p.buyHref}
+          productUrl={rowStoreUrl(p)}
+          storeName={p.retailerName}
+          title={displayName}
+          detail="Last known listing"
+          priceCents={p.priceCents}
+          currency={m.currency}
+          image={image}
+          className="text-slate-300"
+        />
+        <OutboundLink
+          href={p.buyHref}
+          retailer={p.retailer}
+          country={country}
+          cardId={cardId}
+          cardName={displayName}
+          pageType="card_detail"
+          surface="ebay_last_known"
+          className="btn-primary flex-1 justify-center sm:flex-none xl:min-w-[11.25rem]"
+        >
+          View on eBay →
+        </OutboundLink>
+      </div>
+    </li>
+  );
+
   return (
     <>
       <div id="price-comparison" className="card-surface mt-4 scroll-mt-header overflow-hidden sm:mt-6">
@@ -688,62 +739,22 @@ export function CardPriceComparison({
         </div>
 
 
-        {prices.length === 0 && fetchItems.length > 0 ? (
-          <ul className="divide-y divide-ink-800">{fetchItems.map((x) => x.node)}</ul>
-        ) : prices.length === 0 && outOfStock.length === 0 && emptyState ? (
-          <div className="p-3 sm:p-4">{emptyState}</div>
-        ) : prices.length === 0 && outOfStock.length === 0 ? (
-          <div className="p-8 text-center text-sm text-slate-400">
-            <p className="font-semibold text-white">No prices found yet</p>
-            <p className="mt-1">
-              We haven&apos;t matched this card to a store listing in this market. Check back soon —
-              our price feeds refresh regularly.
-            </p>
-          </div>
-        ) : prices.length === 0 ? (
-          <div className="p-6 text-center text-sm text-slate-400">
-            <p className="font-semibold text-white">Currently sold out everywhere</p>
-            {/* Distinct retailers, matching the disclosure's own count (see the
-                note in OutOfStockDisclosure). And "expand … below" rather than
-                the old "see them below": the list underneath is a
-                closed-by-default disclosure, so there is nothing to see until
-                the reader opens it — the copy has to name the action. */}
-            <p className="mt-1">
-              {(() => {
-                const n = new Set(outOfStock.map((p) => p.retailer)).size;
-                return `${n} ${n === 1 ? "store has" : "stores have"}`;
-              })()}{" "}
-              listed this card but it&apos;s out of stock right now — expand the list below to see
-              their last known prices.
-            </p>
-          </div>
-        ) : (
-          <ul className="divide-y divide-ink-800">
-            {[...rest.map((p) => ({ price: p.priceCents, node: renderRow(p, false) })), ...fetchItems]
-              .sort((x, y) => x.price - y.price)
-              .map((x) => x.node)}
-          </ul>
-        )}
-
-        {/* MARKETPLACES BELOW THE STORES (owner's UX review, 2026-11-24, P1 10: "the product page puts eBay, TCGplayer and
-            Amazon rows above the actual cheapest store. Lead with the best-price store and move marketplaces to a labelled
-            block below"). This block led the table from 2026-10-27 to 2026-11-24. Each row keeps its price rank number, so a
-            marketplace that is the cheapest still says 1 and wears the Cheapest mark.
-            eBay and TCGplayer (owner, 2026-10-27), the cheaper of the two
-            on top (tcgFirst): the cheapest listing of each when this market has one, else eBay's search and,
-            outside the US, TCGplayer's US market price as a labelled reference.
-            Stores follow below, ranked by price. */}
+        {/* MARKETPLACES FIRST (owner, 2026-12-02: "eBay and TCGplayer should behave exactly like the other store prices … except they have an
+            extra best price tag, are always shown on top, and have coloured buttons"). This reverses the 2026-11-24 "marketplaces in a labelled
+            block below the stores" (UX review P1 10): the rows are the first rows of the one table, with no separate label, in the store rows'
+            layout. Each row keeps its price rank number, so a marketplace that is the cheapest still says 1 and wears the Cheapest mark.
+            eBay and TCGplayer (owner, 2026-10-27), the cheaper of the two on top (tcgFirst): the cheapest listing of each when this market
+            has one, else eBay's search and, outside the US, TCGplayer's US market price as a labelled reference. Stores follow, ranked by price. */}
         {/* Always drawn (2026-11-19, "a row that is always there beats a perfect row that is often missing"): with no TCGplayer row
             or reference for this market, a tagged TCGplayer search (tcgSearchHref) stands in, as eBay's search does for eBay. */}
         {(pin.ebay || ebay || pin.tcgplayer || tcg || tcgSearchHref) && (
-          <ul className="divide-y divide-ink-800 border-t border-ink-800" aria-label="Marketplaces, paid links">
-            <li className="px-3 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-wide text-slate-400 sm:px-4" data-marketplaces>
-              Marketplaces <span className="font-normal normal-case text-slate-500">· Ad, paid links</span>
-            </li>
+          <ul className="divide-y divide-ink-800" aria-label="Marketplaces, paid links" data-marketplaces>
             {pin.tcgFirst && pin.tcgplayer && renderRow(pin.tcgplayer, true)}
             {pin.ebay
               ? renderRow(pin.ebay, true)
-              : ebay && (
+              : lastEbay
+                ? renderLastKnownRow(lastEbay)
+                : ebay && (
                   <li className={`flex flex-wrap items-center gap-x-3 gap-y-2 p-3 sm:flex-nowrap sm:p-4 ${PIN_OUTLINE.ebay}`}>
                     <div className="w-5 shrink-0 sm:w-6" />
                     <div className="min-w-0 flex-1">
@@ -876,6 +887,44 @@ export function CardPriceComparison({
                 )}
           </ul>
         )}
+
+        {prices.length === 0 && fetchItems.length > 0 ? (
+          <ul className="divide-y divide-ink-800">{fetchItems.map((x) => x.node)}</ul>
+        ) : prices.length === 0 && outOfStock.length === 0 && emptyState ? (
+          <div className="p-3 sm:p-4">{emptyState}</div>
+        ) : prices.length === 0 && outOfStock.length === 0 ? (
+          <div className="p-8 text-center text-sm text-slate-400">
+            <p className="font-semibold text-white">No prices found yet</p>
+            <p className="mt-1">
+              We haven&apos;t matched this card to a store listing in this market. Check back soon —
+              our price feeds refresh regularly.
+            </p>
+          </div>
+        ) : prices.length === 0 ? (
+          <div className="p-6 text-center text-sm text-slate-400">
+            <p className="font-semibold text-white">Currently sold out everywhere</p>
+            {/* Distinct retailers, matching the disclosure's own count (see the
+                note in OutOfStockDisclosure). And "expand … below" rather than
+                the old "see them below": the list underneath is a
+                closed-by-default disclosure, so there is nothing to see until
+                the reader opens it — the copy has to name the action. */}
+            <p className="mt-1">
+              {(() => {
+                const n = new Set(outOfStock.map((p) => p.retailer)).size;
+                return `${n} ${n === 1 ? "store has" : "stores have"}`;
+              })()}{" "}
+              listed this card but it&apos;s out of stock right now — expand the list below to see
+              their last known prices.
+            </p>
+          </div>
+        ) : (
+          <ul className="divide-y divide-ink-800">
+            {[...rest.map((p) => ({ price: p.priceCents, node: renderRow(p, false) })), ...fetchItems]
+              .sort((x, y) => x.price - y.price)
+              .map((x) => x.node)}
+          </ul>
+        )}
+
 
         {/* Renders nothing when there are no out-of-stock rows, so it's safe to
             place once here rather than inside each branch above. */}

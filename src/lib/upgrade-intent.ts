@@ -30,6 +30,9 @@ export const UPGRADE_FEATURES = [
   "demand_finder",
   "price_history",
   "auction_alerts",
+  "auction_filters",
+  "saved_views",
+  "advanced_sort",
   "other",
 ] as const;
 export type UpgradeFeature = (typeof UPGRADE_FEATURES)[number];
@@ -60,6 +63,10 @@ const BY_SURFACE: Record<string, UpgradeFeature> = {
   "gate:price-history": "price_history",
   "gate:graded-history": "price_history",
   "gate:auction-alerts": "auction_alerts",
+  "gate:auction-under-market": "auction_filters",
+  "gate:auction-discount-sort": "auction_filters",
+  "gate:saved-views": "saved_views",
+  "gate:under-market-sort": "advanced_sort",
 };
 
 /** The feature a surface sells, "other" for anything else (nav links, the slide-in…). */
@@ -78,6 +85,9 @@ export function tierRequiredFor(feature: UpgradeFeature): "plus" | "premium" {
     case "set_checklist":
     case "sealed_watch":
     case "price_history":
+    case "auction_filters":
+    case "saved_views":
+    case "advanced_sort":
       return "plus";
     default:
       return "premium";

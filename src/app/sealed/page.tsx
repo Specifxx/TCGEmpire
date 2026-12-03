@@ -147,14 +147,18 @@ export default async function SealedPage({ searchParams }: { searchParams: Seale
         <span className="text-slate-300">Sealed</span>
       </nav>
 
-      {/* Compact hero: flat panel with a brand accent rule. */}
+      {/* Compact hero: flat panel with a brand accent rule. On a search
+          (mobile test BUG-04, 2026-12-02) the intro is dropped and the
+          padding tightened, so the first results start on the first screen
+          instead of below the hero: a visitor who searched wants matches,
+          not the "how to read a tile" copy. */}
       <section className="card-surface mb-5 overflow-hidden border-l-2 border-brand-500 bg-ink-900">
-        <div className="px-6 py-8">
+        <div className={q ? "px-5 py-4" : "px-6 py-8"}>
           <h1 className="text-2xl font-extrabold text-white">Sealed Products</h1>
           {/* How to read a tile, what MSRP means and the guides (2026-09-26,
               "Blog and tools, joined up"): lib/content/hub-intros.ts. It
               replaced a one-line lede; the box EV link moved into it. */}
-          <HubIntro path="/sealed" />
+          {!q && <HubIntro path="/sealed" />}
           {q && (
             <p className="mt-2 text-sm text-slate-400">
               Showing matches for <span className="text-brand-400">“{q}”</span>.{" "}
@@ -216,7 +220,7 @@ export default async function SealedPage({ searchParams }: { searchParams: Seale
 
 
       <div className="mt-6 text-center">
-        <p className="text-[11px] text-slate-500">
+        <p className="text-xs text-slate-500">
           Sealed prices are collected from public store listings and may change.
         </p>
         <AffiliateDisclosure partner="both" tight />

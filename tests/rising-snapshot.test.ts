@@ -262,7 +262,7 @@ test("the public page reads both payload shapes, and sells the plan that unlocks
   assert.doesNotMatch(src, /\{data\.qualifying\.toLocaleString\(\)\} most-searched/, "the footer counts the ranked set");
   assert.doesNotMatch(src, /part of Premium/);
   // ENTRY_TIER_NAME: Plus while it is sold, Premium since Plus went off sale (2026-10-23).
-  assert.match(src, /part of[\s\S]{0,12}\{ENTRY_TIER_NAME\}, which also removes ads from every page/, "a surface that describes the paid plan says it is ad-free");
+  assert.match(src, /part of[\s\S]{0,12}\{ENTRY_TIER_NAME\}\./, "the gate names the plan and sells no ad-free (owner, 2026-12-01)");
 });
 
 test("a failed load is refused, never frozen into a public snapshot", () => {

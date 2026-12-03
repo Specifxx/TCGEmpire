@@ -165,7 +165,7 @@ export default async function AlertActionPage({ searchParams }: { searchParams: 
       return (
         <Shell title={`Target prices are part of ${ENTRY_TIER_NAME}`}>
           <p className="mt-2 text-sm leading-relaxed text-slate-300">
-            {ENTRY_TIER_NAME} (ad-free) lets you set your own price on{" "}
+            {ENTRY_TIER_NAME} lets you set your own price on{" "}
             {PLUS_ON_SALE ? `up to ${PLUS_TARGET_ALERT_LIMIT} watched cards` : "any watched card"} and emails you as soon as
             it&apos;s met, after every price update. Your free alerts keep working either way.
           </p>
@@ -193,7 +193,7 @@ export default async function AlertActionPage({ searchParams }: { searchParams: 
     return (
       <Shell title={`Set your own price with ${ENTRY_TIER_NAME}`}>
         <p className="mt-2 text-sm leading-relaxed text-slate-300">
-          Target prices are part of {ENTRY_TIER_NAME} (ad-free): set your own price on{" "}
+          Target prices are part of {ENTRY_TIER_NAME}: set your own price on{" "}
           {PLUS_ON_SALE ? `up to ${PLUS_TARGET_ALERT_LIMIT} watched cards` : "any watched card"} and hear
           as soon as it&apos;s met, after every price update. Your free alerts for {cardName} keep working either way.
         </p>

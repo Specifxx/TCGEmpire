@@ -182,7 +182,7 @@ function looksSealed(title: string): boolean {
 function looksSealedAnyLanguage(title: string): boolean {
   return (
     (SEALED_TITLE.test(title) || T1_COLLECTION.test(title) || RIOT_DRAWING_TITLE(title)) &&
-    !SEALED_EXCLUDE.test(title) &&
+    !SEALED_EXCLUDE.test(withoutProductNotes(title)) &&
     !EVENT_ENTRY.test(title) &&
     !isPreRiftEntry(title) &&
     // A graded slab (PSA/BGS/CGC/SGC) is one card in a case, never sealed product: "Riftbound Slab Caitlyn 068a Arcane
@@ -276,6 +276,24 @@ const SEALED_TITLE =
 // and "League of Legends Bundle 2 - 4 POP! Vinyls" passed as Riftbound Bundles and each made a sealed page.
 const SEALED_EXCLUDE =
   /\bsingle\b|\bKDA-\d{3}|art\s*book|concept\s*art|playmat|deck\s*box|binder|toploader|top\s*loader|dice|counter|\btoken\b|card\s*\d|\/\d{2,3}\b|chinese|japanese|korean|simplified|traditional|\bbulk\s+(?:lot|cards|commons?|singles?)\b|\bopened\b|live\s*break|\bticket\b|protector|acrylic|magnetic|\bempty\b|box\s*only|storage|\bstand\b|\bholder\b|divider|topper|\binsert\b|\b(?:nm|lp|mp|hp|dmg)\b|near\s*mint|lightly\s*played|moderately\s*played|heavily\s*played|\([^)]*\b(?:origins|spirit\s*forged|spiritforged|unleashed|vendetta|radiance|proving\s*grounds)\b[^)]*\)|\bpop!?\s*vinyls?\b|\bfunko\b/i;
+
+// Words in a title that describe the product, not refuse it (2026-11-29, the Rift loop's probe-legacy run over the US
+// sealed stores). The Collection Realm's two Legacy pre-orders sat in collections the import reads and were refused by
+// SEALED_EXCLUDE: "… Legacy Booster Box 24 Packs 336 Cards- Pre Order Release 1/29/2027" (US$149.99), whose release date
+// "/29" read as a card number ("123/298"), and "… Legacy Vault Set 6 Bundle, 6 Booster Packs, 36 Basic Runes, Full-Art
+// Foil Promo Tokens and Reusable Storage Box (PREORDER - Release Date January 29, 2027)" (US$119.99), whose contents
+// list reads "storage". Before that check only: a full m/d/yyyy date right after a release, ship or pre-order word (a
+// card number has one slash; a bare date may be an event's, so it stays), and "reusable storage box" in the contents
+// list of a vault or bundle that also counts its booster packs. Every other refusal, and every other check, reads the
+// whole title (review, 29 Nov).
+const RELEASE_NOTE_DATE =
+  /\b(?:release[sd]?|releasing|release\s+date|ships?|shipping|pre-?\s?orders?|available|out)\b([^/\d]{0,20})\d{1,2}\/\d{1,2}\/\d{2,4}\b/gi;
+const CONTENTS_STORAGE_BOX = /(?:,|\band\b|\bwith\b)\s*(?:a\s+)?reusable\s+storage\s+box\b/gi;
+function withoutProductNotes(title: string): string {
+  let t = title.replace(RELEASE_NOTE_DATE, (_m, gap: string) => `release${gap}`);
+  if (/\b(?:vault|bundle)\b/i.test(t) && /\b\d+\s+booster\s+packs?\b/i.test(t)) t = t.replace(CONTENTS_STORAGE_BOX, " ");
+  return t;
+}
 
 async function fetchText(url: string): Promise<string | null> {
   try {
@@ -765,6 +783,10 @@ export function classifySealed(title: string): string {
   // image map, put a picture of two decks on the booster-box tile. Any future
   // "<something> Display" that isn't a booster display needs a rule up here too.
   if (/showdown\s*decks?/.test(t)) return /\bdisplay\b/.test(t) ? "Showdown Decks Display" : "Showdown Decks";
+  // "Riftbound: Radiance: Starter Deck: Evelynn vs Seraphine Display (x 4 indv.)" (Progress CCG US, US$57.88) hit the
+  // `\bdisplay\b` catch-all and published as the set's Booster Box beside the real ~US$100+ displays (wrong-price
+  // report, 2026-11-30). A head-to-head "starter deck <a> vs <b>" pair is the Showdown Decks product, as above.
+  if (/starter\s*(?:deck|set)/.test(t) && /\bvs\.?\s/.test(t)) return /\bdisplay\b/.test(t) ? "Showdown Decks Display" : "Showdown Decks";
   if (/sleeved\s*booster/.test(t)) return /\[set of|art\s*bundle/.test(t) ? "Sleeved Booster (Art Set)" : "Sleeved Booster";
   // `booster case` — the plainest way anyone writes it — was NOT in this
   // alternation until 2026-09-20, so "League of Legends Riftbound TCG: Origins
@@ -821,7 +843,9 @@ export function classifySealed(title: string): string {
   // A CASE of Vault Bundles (TCGplayer "Radiance - Vault Bundle Case", ~US$1,600)
   // must not fall into the ~US$35 Bundle row below — it has no "booster" or
   // "display" beside "case", so the Booster Case rule above does not see it.
-  if (/(?:vault|bundle)\s*(?:bundle\s*)?case\b/.test(t)) return "Bundle Case";
+  // "Riftbound: Radiance: Vault Bundle Master Carton (x12 indv.)" (Progress CCG US, US$499.99) hit the bare `bundle` rule
+  // below and sat in the Vault Bundle row beside ~US$35 stores (2026-12-02): a master carton is a CASE of the product.
+  if (/(?:vault|bundle)\s*(?:bundle\s*)?(?:case\b|master\s*carton)/.test(t)) return "Bundle Case";
   if (/vault\s*bundle|\bvault\b|worlds\s*bundle|booster\s*bundle|\bbundle\b|gift\s*box/.test(t)) return "Bundle";
   if (/two[-\s]?player|starter|precon/.test(t)) return "Starter Set";
   if (/\btin\b/.test(t)) return "Tin";
@@ -1483,8 +1507,16 @@ export async function refreshTcgplayerSealed(): Promise<number> {
       inStock: true,
     });
   }
-  await prisma.sealedListing.deleteMany({ where: { retailer: "tcgplayer" } });
-  if (rows.length) await prisma.sealedListing.createMany({ data: rows });
+  // Keep the last TCGplayer prices when there is no fresh data (owner,
+  // 2026-12-02): a run that fetches nothing must not wipe the rows the pages
+  // show — an empty result is "no new data", not "TCGplayer has nothing".
+  // Only replace the stored rows once the fresh set is built.
+  if (rows.length) {
+    await prisma.sealedListing.deleteMany({ where: { retailer: "tcgplayer" } });
+    await prisma.sealedListing.createMany({ data: rows });
+  } else {
+    console.warn("TCGplayer sealed: no products this run — keeping the last stored rows.");
+  }
   console.log(`TCGplayer sealed: ${rows.length} products.`);
   await recordUnknownSets(unknownSets);
   return rows.length;

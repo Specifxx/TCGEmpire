@@ -54,7 +54,6 @@ export interface GiftFeature {
   path: string;
 }
 
-const NO_ADS: GiftFeature = { title: "No banner ads", line: "Every page, on your phone too.", path: "/" };
 const ALERTS: GiftFeature = { title: "Up to 200 price alerts", line: "An email the day a product drops to your price (free accounts get 25).", path: "/watches" };
 const WATCH: GiftFeature = { title: "Your watch list with today's lowest price", line: "Everything you're tracking, cheapest store first, in one place.", path: "/watches" };
 const RESTOCK: GiftFeature = { title: "One-tap back-in-stock alerts", line: "Sold out? Tap once and we email you when a store has it again.", path: "/watches" };
@@ -63,16 +62,18 @@ const ONE_ACCOUNT: GiftFeature = { title: "One account across our sites", line: 
 
 /** Sister keys whose /premium page lists these lines (their PremiumPanel FEATURES). Anything else is not claimed. */
 export const GIFT_FEATURES: Record<string, GiftFeature[]> = {
-  dex: [NO_ADS, ALERTS, RESTOCK, WATCH, COLLECTION, ONE_ACCOUNT],
-  mtg: [NO_ADS, ALERTS, RESTOCK, WATCH, COLLECTION, ONE_ACCOUNT],
-  ygo: [NO_ADS, ALERTS, WATCH, COLLECTION, ONE_ACCOUNT],
-  tcgprices: [NO_ADS, ALERTS, WATCH, ONE_ACCOUNT],
-  gundam: [NO_ADS, ALERTS, WATCH, ONE_ACCOUNT],
-  lorcana: [NO_ADS, ALERTS, COLLECTION, WATCH, ONE_ACCOUNT],
-  cyberpunk: [NO_ADS, ALERTS, COLLECTION, WATCH, ONE_ACCOUNT],
-  wax: [NO_ADS, ALERTS, RESTOCK, WATCH, COLLECTION],
-  scent: [NO_ADS, ALERTS, WATCH, { title: "Back-in-stock and price-drop emails", line: "For every bottle on your list.", path: "/watches" }],
-  kaeyoung: [NO_ADS, ALERTS, WATCH, { title: "Back-in-stock and price-drop emails", line: "For every product on your list.", path: "/watches" }],
+  dex: [ALERTS, RESTOCK, WATCH, COLLECTION, ONE_ACCOUNT],
+  mtg: [ALERTS, RESTOCK, WATCH, COLLECTION, ONE_ACCOUNT],
+  ygo: [ALERTS, WATCH, COLLECTION, ONE_ACCOUNT],
+  tcgprices: [ALERTS, WATCH, ONE_ACCOUNT],
+  gundam: [ALERTS, WATCH, ONE_ACCOUNT],
+  lorcana: [ALERTS, COLLECTION, WATCH, ONE_ACCOUNT],
+  cyberpunk: [ALERTS, COLLECTION, WATCH, ONE_ACCOUNT],
+  wax: [ALERTS, RESTOCK, WATCH, COLLECTION],
+  scent: [ALERTS, WATCH, { title: "Back-in-stock and price-drop emails", line: "For every bottle on your list.", path: "/watches" }],
+  kaeyoung: [ALERTS, WATCH, { title: "Back-in-stock and price-drop emails", line: "For every product on your list.", path: "/watches" }],
+  // Compare Empire's /premium (2026-11-28): no banner ads, and price alerts that need no confirmation email when signed in.
+  ce: [{ title: "Price alerts without the confirmation email", line: "Signed in, an alert is live the moment you set it.", path: "/account" }],
   // RiftCompare's own Premium, as /premium states it (lib/email.ts premiumEmailFeatures).
   rift: [
     { title: "Every deal in Deal Finder", line: "Cards selling below TCGplayer market right now, the whole list.", path: "/tools/deal-finder" },
@@ -80,7 +81,6 @@ export const GIFT_FEATURES: Record<string, GiftFeature[]> = {
     { title: "Best Basket for your deck", line: "The cheapest store-by-store plan for a whole list, and a deck price watch.", path: "/tools/best-basket" },
     { title: "More card scans a day", line: "Point your phone at a card and see its price in every store.", path: "/scan" },
     { title: "Demand Finder and the full Rising Cards list", line: "The cards players search for and open most, before the price moves.", path: "/rising" },
-    { title: "No ads on any page", line: "The whole site, clean.", path: "/" },
   ],
 };
 

@@ -648,7 +648,7 @@ function recordsOf(json: unknown): Record<string, unknown>[] {
 // Column names compared without case, spaces or underscores ("Event Date",
 // "event_date" and "EventDate" are one column), so a renamed v2 column still reads.
 const colKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
-const pick = (r: Record<string, unknown>, ...names: string[]) => {
+export const pick = (r: Record<string, unknown>, ...names: string[]) => {
   for (const n of names) for (const k of Object.keys(r)) if (colKey(k) === colKey(n)) return r[k];
   return undefined;
 };
@@ -665,8 +665,14 @@ export function reportDay(v: unknown): string | null {
   if (m) return ymd(+m[1], +m[2], +m[3]);
   m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s);
   if (m) return ymd(+m[3], +m[1], +m[2]);
-  m = /^([a-z]{3})[a-z]*\.? (\d{1,2}),? (\d{4})/i.exec(s);
+  m = /^([a-z]{3})[a-z]*\.?[ -](\d{1,2}),?[ -](\d{4})/i.exec(s);
   if (m && MONTHS.includes(m[1].toLowerCase())) return ymd(+m[3], MONTHS.indexOf(m[1].toLowerCase()) + 1, +m[2]);
+  // "01-Dec-2026", "1 Dec 2026" (day first).
+  m = /^(\d{1,2})[ -]([a-z]{3})[a-z]*\.?[ -](\d{4})/i.exec(s);
+  if (m && MONTHS.includes(m[2].toLowerCase())) return ymd(+m[3], MONTHS.indexOf(m[2].toLowerCase()) + 1, +m[1]);
+  // "2026/12/01", "20261201".
+  m = /^(\d{4})\/(\d{1,2})\/(\d{1,2})/.exec(s) ?? /^(\d{4})(\d{2})(\d{2})$/.exec(s);
+  if (m) return ymd(+m[1], +m[2], +m[3]);
   return null;
 }
 
@@ -999,6 +1005,7 @@ export const TAG_NAMES: Record<string, string> = {
   wax: "SportsCardCompare",
   motor: "MotorCompare",
   tcgprices: "TCG Prices",
+  brick: "BrickCompare (LEGO)",
   // Amazon tracking IDs several sites share (lib/earnings/amazon.ts).
   amazon: "Amazon, shared ID (several sites)",
 };
@@ -1095,7 +1102,7 @@ export function windows(from: string, to: string, maxDays: number): [string, str
 // one charge per period up to today, so ranges and profit work the same way as
 // earnings.
 export type CostRecurrence = "once" | "monthly" | "yearly";
-export const COST_CATEGORIES = ["Hosting", "AI", "Ads", "Software", "Other"] as const;
+export const COST_CATEGORIES = ["Hosting", "AI", "Ads", "Giveaways", "Software", "Other"] as const;
 
 export interface CostEntry {
   id: string;

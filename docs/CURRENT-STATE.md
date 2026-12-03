@@ -171,6 +171,7 @@ longer lands on its entry.
   [2026-11-10](../DECISIONS.md#L23131)
 - **The weekly watched-cards email on Rift (2026-11-18):** opt-in only, offered on `/watching` to half the accounts (`watchDigestArm`), the other half the control; `lib/watch-digest.ts`, `WatchDigestSub`, sent after the 07:00 alert run through Brevo, no affiliate links ([entry](../DECISIONS.md#2026-11-18-the-weekly-your-watched-cards-email-opt-in-tested-by-arm-retention-lever-3)).
 - **A member's sister-site collection follows them, with an opt-in weekly value email (2026-11-26):** `SisterStash` via `/api/sister-premium/stash` (premium-session token, compare-and-set on `rev`, `STASH_SITES`: TCG Prices), valued weekly from the site's feed, names and links from the feed only, inside the digest's 20 of 30 daily mails; stopping the email never deletes the list ([entry](../DECISIONS.md#2026-11-26--a-signed-in-members-collection-follows-them-and-a-weekly-stash-email)).
+- **The weekly price-drop email, "TCG Price Drops" (2026-12-03):** the fourth campaign in `MARKETING_ALLOWED`; accounts and newsletter subscribers who have not opted out (never alert-only addresses), real drops only from the card sites and Rift movers, links to our own pages tagged `utm_source=weekly-drop` (no eBay or Amazon link in email), one-click opt-out, at most 240 a day, sends only while repository variable `WEEKLY_DROP_LIVE` is `on` ([entry](../DECISIONS.md#2026-12-03-the-weekly-price-drop-email-tcg-price-drops-to-the-owned-list)).
 - **A weekly biggest-drops email for the sister sites (2026-11-08):** opt-in only (an unticked box on their alert form,
   a button on the manage page, or since 2026-11-12 the sites' own "weekly price drops" box, `kind: "weekly"`), double opt-in, one edition a week per site from its feed (8–60% drops, three or
   more), links only to the site (no eBay or Amazon), inside 20 of the service's 30 daily mails. `SisterDigest`, `SisterDigestEdition`.
@@ -230,6 +231,10 @@ longer lands on its entry.
   hours, classifier-matched, 60–160% of the store median) and shows the price
   with its time for 24 hours; never stored, ranked, in alerts or the quick view;
   credentials in Vercel only. [2026-11-05](../DECISIONS.md#L22477)
+- **Network-reported clicks (2026-12-02):** the networks' own click counts (EPN and Impact from their Reports APIs, Amazon from
+  the daily Chrome read) sit beside earnings on `/admin/earnings`, in the growth report and in the digest, with conversion,
+  earnings per click and a reconciliation against our tracked buy clicks. Counts only; read by the earnings-refresh cron and
+  watched by the ops monitor's `network-clicks` entry. [2026-12-02](../DECISIONS.md)
 - **Earnings dashboard (2026-10-24):** `/admin/earnings` shows Stripe, TCGplayer
   (Impact API), eBay Partner Network (Performance by Day report), AdSense
   (Management API) and Mediavine (entered by hand) for today / 7 / 30 / 90 days /
@@ -321,6 +326,7 @@ longer lands on its entry.
   RiftCompare on a sister), listing that site's /premium features; a send grants 3 days extend-only (Counter `gp3:<id>`),
   batches per site by the dispatch-only `premium-gift-pass-send.yml`, sends stop 1 Dec 12:00 UTC; a holder may still subscribe
   ([2026-11-27](../DECISIONS.md#2026-11-27-a-3-day-premium-pass-emailed-per-site-to-free-accounts)).
+- **NO PREMIUM TRIAL since 2026-12-03 (owner: "we already have the 3-day premium thing"):** `PREMIUM_TRIAL_DAYS` is the constant 0, the environment is ignored, checkout charges the plan at once; running trials keep going; free week, 3-day pass, Week Pass and Founder Lifetime unchanged ([entry](../DECISIONS.md#2026-12-03-the-premium-card-gated-trial-is-off-the-free-week-3-day-pass-week-pass-and-founder-lifetime-stay-owner)). The bullet below describes the 5 Nov setup it replaces.
 - **RiftCompare Premium at $4.99/mo or $39.99/yr with a free 14-day trial again (owner,
   2026-11-05: "use something that we used early on which had the best
   retention"; August's setup, 7 of 7 trials paid):** the
@@ -341,13 +347,18 @@ longer lands on its entry.
   ([2026-11-03](../DECISIONS.md#one-interruption-per-visit-never-on-arrival));
   while a giveaway is open its corner card shares that one slot (from a visit's second page, at most three times two
   days apart, never on the home page, giveaway, account or Premium pages, never after an entry), and the home page
-  carries its banner under the hero ([2026-11-22](../DECISIONS.md#2026-11-22-giveaway-on-the-home-page-and-one-corner-card); entries are points, one RiftCompare account for five sites' giveaways (Rift, Dex, MTG, YGO, OP), every two months, drawn from a public drand number, the winner claiming by a private address form ([2026-11-22](../DECISIONS.md#2026-11-22-giveaways-on-five-sites-by-points-drawn-in-public)); from the rounds after December 2026 a check-in compounds (1, 2, 3 ... up to 10 a day, a missed day starts again), and one shared-account Member rewards balance (streak + contribution points, spent only on cash-free rewards: 7 days of Premium a month, never for payers, never touching tickets) sits on the profile page, no prompt ([2026-11-26](../DECISIONS.md#2026-11-26-compounding-daily-streaks-and-member-rewards));
+  carries its banner under the hero ([2026-11-22](../DECISIONS.md#2026-11-22-giveaway-on-the-home-page-and-one-corner-card); entries are points, one RiftCompare account for five sites' giveaways (Rift, Dex, MTG, YGO, OP), every two months, drawn from a public drand number, the winner claiming by a private address form ([2026-11-22](../DECISIONS.md#2026-11-22-giveaways-on-five-sites-by-points-drawn-in-public)); winners are announced in a public Winners spotlight by the name they chose, claim by a private form that also confirms their email, get reminders at 7 and 2 days, and a prize unclaimed after 14 days is redrawn automatically (twice at most), and the next round opens the second the last closes ([2026-12-03](../DECISIONS.md#2026-12-03-giveaway-winners-in-the-spotlight-a-contact-and-fallback-system-and-the-next-round-straight-away)); from the rounds after December 2026 a check-in compounds (1, 2, 3 ... up to 10 a day, a missed day starts again), and one shared-account Member rewards balance (streak + contribution points, spent only on cash-free rewards: 7 days of Premium a month, never for payers, never touching tickets) sits on the profile page, no prompt ([2026-11-26](../DECISIONS.md#2026-11-26-compounding-daily-streaks-and-member-rewards));
   a tapped star counts even when the form is closed unsent ([2026-10-28](../DECISIONS.md#L20608)); one rating-and-review form everywhere (corner card,
   footer panel, a "Rate us" row at the end of every page except the home pages (2026-11-13), /feedback), reviews
   shown unless unticked, still admin-approved ([2026-10-27](../DECISIONS.md#L20240)); no floating button ([2026-10-27](../DECISIONS.md#L20201)); the homepage hero and the
   Pro page show the real average with its count from the first rating
   (2026-10-27), approved and consented reviews on both, never in JSON-LD.
   [2026-10-26](../DECISIONS.md#L19772)
+- **Member rewards and invites:** daily check-ins compound (1, 2, 3 … up to 10 a day; a missed Sydney day starts at 1) from the
+  giveaway rounds after December 2026, which stay flat at 5 ([2026-11-26](../DECISIONS.md#2026-11-26--compounding-daily-streaks-and-member-rewards)).
+  One points balance on the shared account; the only reward is 7 Premium days for 300 points, once a month, never for a paying
+  subscriber, and no points for buying. Invites: the friend gets the Premium week, the inviter 100 points once the friend has
+  confirmed and checked in on 3 days, 10 friends a month ([2026-11-29](../DECISIONS.md#2026-11-29-member-invites-in-member-rewards-dex-compare-first)).
 - **Every sister site's ratings and reviews live here (2026-11-03):** the same
   corner card on each sister site posts to `/api/site-reviews`; stars count in
   that site's public score at once, written reviews wait for `/admin/reviews`
@@ -426,7 +437,7 @@ longer lands on its entry.
 - **Tiers (lineup of 2026-09-25, prices of 2026-09-26; a $1 first month from
   2026-09-30, above):** Plus, $2.99/mo or
   $23.99/yr, is
-  **ad-free**, has the full Deal Finder (with "Only my cards") and Rising
+  has the full Deal Finder (with "Only my cards") and Rising
   Cards lists, no watchlist or portfolio limit (so a whole set fits in the set
   tracker), and target-price alerts on up to `PLUS_TARGET_ALERT_LIMIT`
   (25) cards and sealed watches on up to `SEALED_WATCH_LIMIT_PLUS` (10)
@@ -482,15 +493,13 @@ longer lands on its entry.
   so every Plus-only limit on this page (25 targets, 10 sealed watches, 100
   searches, no deck watch…) currently applies to nobody
   ([2026-10-23](../DECISIONS.md#L19306)). Never reuse a Price across tiers: the new Premium amounts equal the old Plus
-  ones, so they are new Prices. Ad-free is enforced client-side too: the eBay
-  carousel and the app's AdMob banner check `adFree`, and the `rc_adfree`
-  boot script pauses ad requests before the (ungated) loader. **Set
+  ones, so they are new Prices. **No tier is ad-free (owner, 2026-12-01):** `/api/me` publishes `adFree: false`, so Plus and Premium members see every ad, and the `rc_adfree` hint is cleared on load; the plumbing stays so one flag can change it. **Set
   `AD_STRATEGY=manual`, or verify anchor/vignette ads stay off on a Plus
   account, before AdSense Auto ads go on.** [2026-09-11](../DECISIONS.md#L4774),
   [2026-09-14](../DECISIONS.md#L6038), [2026-09-25](../DECISIONS.md#L12842)
 - **Copy:** members see their real tier; marketing says "Premium", except
   that a Plus-level wall sells Plus (`<PremiumButton tier="plus">`) and every
-  surface describing Plus says it is ad-free; never link a member to a wall. The pitch is "Never overpay for a Riftbound card", with
+  surface describing Plus names its real features (never "ad-free"); never link a member to a wall. The pitch is "Never overpay for a Riftbound card", with
   no flipper or "ahead of the market" language. No fake scarcity,
   countdowns, invented numbers, savings totals or testimonials; the one
   saving figure allowed is Best Basket's, the viewer's own list's computed
@@ -522,6 +531,7 @@ longer lands on its entry.
   that already watches ten is at the limit too), and the import adds up to
   the allowance and reports the rest.
   [2026-09-28](../DECISIONS.md#L14549)
+- **Watcher prompts (2026-12-03):** in the page, signed-out only, never a popup: card page (heart, `CardConversionCta`, `inline_card`, `BuyFollowUp`), `/sets/[set]` (`inline_set`), sealed page (watch form + `SealedBuyFollowUp` after a buy click). The funnel (accounts → watched by day 7 → back) is `/admin/accounts` ([entry](../DECISIONS.md#2026-12-03-turn-visitors-into-watchers-watch-funnel-set-prompt-sealed-after-buy)).
 - **Free accounts get one alert (2026-10-23, owner: "One free alert is the
   strongest hook"):** a free signed-in account (a lapsed one included) sets
   ONE target price on a card and keeps ONE sealed watch

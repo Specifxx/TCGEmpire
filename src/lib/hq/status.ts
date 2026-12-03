@@ -78,21 +78,22 @@ const sortProblems = (ps: HqProblem[]) => ps.filter((p) => p.severity === "warn"
 /** A monitor that has not reported for this long has stopped (GitHub pauses idle schedules, a workflow breaks…). */
 export const monitorStaleH = (everyH: number) => Math.max(24, everyH * 3);
 
-export function healthFromStatus(site: HqSite, raw: string | null, now: Date): SiteHealth {
+export function healthFromStatus(site: HqSite, raw: string | null, now: Date, coverage: readonly HqProblem[] = []): SiteHealth {
   const link = site.monitor ? actionsUrl(site, site.monitor.workflow) : null;
   const p = parseStatusFile(raw);
   if (!p) {
     return { key: site.key, severity: "unknown", at: null, source: "monitor", problems: [], summary: "No status published yet (it appears after the monitor's next run).", link };
   }
   const ageH = (now.getTime() - Date.parse(p.at)) / H;
-  const problems = sortProblems(p.checks);
+  const problems = sortProblems([...p.checks, ...coverage]);
+  const overall = coverage.reduce<Severity>((acc, c) => (c.severity === "unknown" ? acc : worse(acc, c.severity)), p.overall);
   if (site.monitor && ageH > monitorStaleH(site.monitor.everyH)) {
     problems.unshift({ name: "Monitor", severity: "crit", detail: `The site's monitor has not reported for ${Math.round(ageH / 24) >= 2 ? `${Math.round(ageH / 24)} days` : `${Math.round(ageH)} hours`}.` });
     return { key: site.key, severity: "crit", at: p.at, source: "monitor", problems, summary: "Its monitor has stopped reporting.", link };
   }
   const n = p.checks.filter((c) => c.severity !== "unknown").length;
   const summary = problems.length ? `${problems.length} of ${n} checks flagged` : `All ${n} checks ok`;
-  return { key: site.key, severity: p.overall, at: p.at, source: "monitor", problems, summary, link };
+  return { key: site.key, severity: overall, at: p.at, source: "monitor", problems, summary, link };
 }
 
 export interface RunLite {
@@ -107,7 +108,7 @@ export function judgeJob(job: HqJob, runs: readonly RunLite[] | null, now: Date)
   const ageH = (now.getTime() - Date.parse(runs[0].createdAt)) / H;
   const failed = (r?: RunLite) => !!r && r.conclusion !== "success" && r.conclusion !== "skipped" && r.conclusion !== "neutral";
   if (failed(runs[0]) && failed(runs[1])) return { name: job.label, severity: "crit", detail: "Failed twice in a row." };
-  if (ageH > job.maxAgeH * 2) return { name: job.label, severity: "crit", detail: `Has not run for ${Math.round(ageH)} hours.` };
+  if (ageH > (job.critH ?? job.maxAgeH * 2)) return { name: job.label, severity: "crit", detail: `Has not run for ${Math.round(ageH)} hours.` };
   if (failed(runs[0])) return { name: job.label, severity: "warn", detail: "The latest run failed." };
   if (ageH > job.maxAgeH) return { name: job.label, severity: "warn", detail: `Latest run ${Math.round(ageH)} hours ago.` };
   return { name: job.label, severity: "ok", detail: `Ran ${Math.max(1, Math.round(ageH))}h ago.` };
@@ -121,8 +122,9 @@ export function judgeLive(status: number | null | undefined): HqProblem {
   return { name: "Live site", severity: status >= 500 || status === 404 ? "crit" : "warn", detail: `HTTP ${status}` };
 }
 
-export function healthFromProbe(site: HqSite, live: number | null | undefined, runs: Record<string, RunLite[] | null>, now: Date): SiteHealth {
-  const checks = [judgeLive(live), ...(site.jobs ?? []).map((j) => judgeJob(j, runs[j.file] ?? null, now))];
+/** `coverage`: what the site's published data shows a visitor (coverage.ts), judged by the collector. */
+export function healthFromProbe(site: HqSite, live: number | null | undefined, runs: Record<string, RunLite[] | null>, now: Date, coverage: readonly HqProblem[] = []): SiteHealth {
+  const checks = [judgeLive(live), ...(site.jobs ?? []).map((j) => judgeJob(j, runs[j.file] ?? null, now)), ...coverage];
   let severity: Severity = "unknown";
   for (const c of checks) severity = worse(severity, c.severity);
   const problems = sortProblems(checks);
@@ -167,6 +169,11 @@ export function hqChecks(sites: readonly SiteHealth[], now: Date): CheckResult[]
     if (!site || site.rift) continue;
     if (h.source === "monitor") {
       const silent = h.problems.find((p) => p.name === "Monitor" && p.severity === "crit");
+      // Price coverage red (coverage.ts) reaches the owner even though the site's own monitor is alive: it cannot see it.
+      const covered = h.problems.filter((p) => p.severity === "crit" && /^eBay (coverage|freshness)|^TCGplayer prices|^Price snapshot/.test(p.name));
+      if (covered.length) {
+        out.push({ id: `hq:${site.key}:coverage`, area: "sites", title: `${site.label}: price coverage`, severity: "crit", summary: covered.map((p) => `${p.name}: ${p.detail}`).join(" "), action: `Paste this to Claude: "${site.label} is missing eBay or TCGplayer prices; find out why and fix it."`, checkedAt: at });
+      }
       out.push({
         id: `hq:${site.key}:monitor`,
         area: "sites",

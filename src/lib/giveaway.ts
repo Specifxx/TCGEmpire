@@ -54,6 +54,8 @@ export interface Giveaway {
   /** RiftCompare's card slug, for the Rift prize's price link. */
   cardSlug?: string;
   imageUrl: string;
+  /** A JPEG or PNG of the prize for the share image when there is no copy in assets/og (satori cannot draw WebP). */
+  ogImageUrl?: string;
   /** Approximate value shown in the rules, from a store price on the day it was set. */
   approxValue: string;
   opensAt: string; // ISO
@@ -94,6 +96,10 @@ export function checkinOutlook(rule: CheckinRule, days: string[], today: string)
 const DEC_CLOSE = "2026-12-14T12:59:59Z"; // 14 Dec 2026, 23:59 AEDT (UTC+11)
 const DEC_OPEN_SISTERS = "2026-11-22T00:00:00Z";
 const POSTED = "shipped to anywhere we can legally post it, at our cost";
+const POSTED_SINGLE = "in a sleeve and top loader, posted to anywhere we can legally post it, at our cost";
+/** The next round opens as the December one closes: 15 Dec 2026 00:00 AEDT, and runs two months (14 Feb 2027 23:59 AEDT). */
+const NEXT_OPEN = "2026-12-14T13:00:00Z";
+const NEXT_CLOSE = "2027-02-14T12:59:59Z";
 
 export const GIVEAWAYS: Giveaway[] = [
   {
@@ -191,10 +197,129 @@ export const GIVEAWAYS: Giveaway[] = [
     claimDays: 14,
     checkinRule: "flat",
   },
+  // ---- The next rounds (owner, 2026-12-03: "the next giveaway should start as soon as possible"). Each opens the moment the
+  // December round closes (15 Dec 2026, 00:00 Sydney) and runs two months, so a site always has a giveaway open and the
+  // two-month cadence (owner, 2026-11-22) is kept. The prizes are about US$30 singles the owner buys on eBay and posts; the values
+  // are TCGplayer market prices from the TCG Singles DB import of 2 Dec 2026. These rounds score check-ins as streaks (the default).
+  {
+    key: "lee-sin-centered-2027-02",
+    site: "rift",
+    title: "Win a Lee Sin, Centered promo (Origins 151b/298)",
+    prizeShort: "a Lee Sin, Centered promo",
+    prize: "Lee Sin, Centered (Origins 151b/298, Showcase promo)",
+    prizeDetail: `One English Riftbound single, ungraded, ${POSTED_SINGLE}.`,
+    cardSlug: "lee-sin-centered-ogn-151b-298-promo",
+    prizeHref: "/card/lee-sin-centered-ogn-151b-298-promo",
+    imageUrl: "https://static.dotgg.gg/riftbound/cards/OGN-151b.webp",
+    ogImageUrl: "https://tcgplayer-cdn.tcgplayer.com/product/693156_in_400x400.jpg",
+    approxValue: "about US$34 (lowest US store price on RiftCompare, 3 Dec 2026)",
+    opensAt: NEXT_OPEN,
+    closesAt: NEXT_CLOSE,
+    drawOn: "15 February 2027",
+    claimDays: 14,
+  },
+  {
+    key: "dex-charizard-ex-2027-02",
+    site: "dex",
+    title: "Win a Charizard ex (Obsidian Flames, 215/197)",
+    prizeShort: "a Charizard ex 215/197",
+    prize: "Charizard ex (Obsidian Flames 215/197, Ultra Rare)",
+    prizeDetail: `One English Pokémon TCG single, ungraded, ${POSTED_SINGLE}.`,
+    imageUrl: "https://tcgplayer-cdn.tcgplayer.com/product/509963_200w.jpg",
+    approxValue: "about US$16 (TCGplayer market price, 2 Dec 2026)",
+    opensAt: NEXT_OPEN,
+    closesAt: NEXT_CLOSE,
+    drawOn: "15 February 2027",
+    claimDays: 14,
+  },
+  {
+    key: "mtg-birds-of-paradise-2027-02",
+    site: "mtg",
+    title: "Win a Birds of Paradise (Ravnica Remastered)",
+    prizeShort: "a Birds of Paradise",
+    prize: "Birds of Paradise (Ravnica Remastered, rare)",
+    prizeDetail: `One English Magic: The Gathering single, ungraded, ${POSTED_SINGLE}.`,
+    imageUrl: "https://tcgplayer-cdn.tcgplayer.com/product/517666_200w.jpg",
+    approxValue: "about US$14 (TCGplayer market price, 2 Dec 2026)",
+    opensAt: NEXT_OPEN,
+    closesAt: NEXT_CLOSE,
+    drawOn: "15 February 2027",
+    claimDays: 14,
+  },
+  // Next rounds only for Dex Compare and MTG Compare (owner, 2026-12-03). TCG Prices, YGO Compare and OP Compare run no next round; their current round still draws and shows its winner.
 ];
 
-/** RiftCompare's own current giveaway (its pages, emails and referral links). */
-export const CURRENT_GIVEAWAY = GIVEAWAYS[0];
+/**
+ * The prize a site has chosen for its next round but not yet named in full (no entry above), shown as "Next giveaway" only.
+ * RiftCompare: the owner's Elysian-themed card (2026-12-03). Delete the teaser the day the round is added to GIVEAWAYS.
+ */
+export const NEXT_TEASERS: Partial<Record<GiveawaySite, { prizeShort: string; opensAt: string; closesAt: string; drawOn: string }>> = {
+};
+
+/** The round a site is running now: its open one, else the one that closed last (RiftCompare's own pages, emails and links). */
+export function currentGiveaway(now: Date = new Date()): Giveaway {
+  return giveawayFor("rift", now) ?? GIVEAWAYS[0];
+}
+
+/** The round that opens next on a site, while another is open or just closed. */
+export function nextGiveawayFor(site: GiveawaySite, now: Date, list: Giveaway[] = GIVEAWAYS): Giveaway | null {
+  return list.filter((g) => g.site === site && giveawayState(g, now) === "upcoming").sort((a, b) => Date.parse(a.opensAt) - Date.parse(b.opensAt))[0] ?? null;
+}
+
+/** The round that closed most recently on a site (its winner is the one in the spotlight), or null. */
+export function lastClosedGiveawayFor(site: GiveawaySite, now: Date, list: Giveaway[] = GIVEAWAYS): Giveaway | null {
+  return list.filter((g) => g.site === site && giveawayState(g, now) === "closed").sort((a, b) => Date.parse(b.closesAt) - Date.parse(a.closesAt))[0] ?? null;
+}
+
+/** "14 December 2026, 11:59 pm" in Sydney time (en-AU), for rules and timelines that name real moments. */
+export function sydneyDateTime(iso: string | number | Date): string {
+  const d = new Date(iso);
+  const day = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", day: "numeric", month: "long", year: "numeric" }).format(d);
+  const time = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", hour: "numeric", minute: "2-digit", hour12: true }).format(d).replace(/[\u202f\u00a0]/g, " ").toLowerCase();
+  return `${day}, ${time}`;
+}
+
+/** Sydney's zone name on a date: "AEDT" in summer, "AEST" in winter. */
+export function sydneyZone(iso: string | number | Date): string {
+  return new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", timeZoneName: "short" }).formatToParts(new Date(iso)).find((p) => p.type === "timeZoneName")?.value ?? "Sydney time";
+}
+
+/** "14 December 2026" in Sydney time. */
+export function sydneyDate(iso: string | number | Date): string {
+  return new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", day: "numeric", month: "long", year: "numeric" }).format(new Date(iso));
+}
+
+/** How many redraws the rules promise after the first draw: a prize nobody claims moves to the next winner, twice at most. */
+export const MAX_REDRAWS = 2;
+/** Days before the claim deadline when the winner gets a reminder email (the second is the last call). */
+export const CLAIM_REMINDER_DAYS = [7, 2] as const;
+
+/**
+ * The winner timeline the rules page and the terms show, in order, built from the round's own dates so it never goes stale.
+ * Draw day is the day after the close (the draw runs every six hours and waits for drand's round at the close); each claim window
+ * is `claimDays` from the email, so the dates are "about": the email carries the exact deadline.
+ */
+export function winnerTimeline(g: Pick<Giveaway, "closesAt" | "claimDays" | "drawOn">): { when: string; what: string }[] {
+  const closes = Date.parse(g.closesAt);
+  const drawDay = closes + 86_400_000; // the 15th, the day after the 14th at 23:59 Sydney
+  const win = g.claimDays * 86_400_000;
+  const out = [
+    { when: sydneyDateTime(g.closesAt), what: "Entries close. Points stop counting." },
+    { when: `${g.drawOn}`, what: "The draw runs from drand's public random number and the winner is announced in the Winners spotlight (public name and ticket only)." },
+    { when: "Within hours of the draw", what: "We email the winner a private claim link. They confirm their email, choose how their name shows, and send a postal address." },
+  ];
+  for (let i = 0; i <= MAX_REDRAWS; i++) {
+    const by = drawDay + win * (i + 1);
+    out.push({
+      when: `About ${sydneyDate(by)}`,
+      what:
+        i < MAX_REDRAWS
+          ? `${i === 0 ? "Claim deadline" : `Redraw ${i} deadline`}. We remind the winner ${CLAIM_REMINDER_DAYS.map((d) => `${d} days`).join(" and ")} before. No reply by then and the prize passes to a new winner, drawn the same public way and emailed straight away.`
+          : "Final deadline. If the last winner has not claimed, the prize is not awarded and we say so on the giveaway page.",
+    });
+  }
+  return out;
+}
 
 /** How often a new round opens (owner, 2026-11-22). */
 export const GIVEAWAY_EVERY_MONTHS = 2;

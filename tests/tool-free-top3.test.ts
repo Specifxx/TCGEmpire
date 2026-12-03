@@ -124,7 +124,7 @@ test("every tier table says Top 3 for the free account", () => {
   // (2026-10-23, PLUS_ON_SALE): every row is Feature + Free account + Premium.
   assert.ok(!rows[0].includes("No account"), "the No account column must stay gone");
   assert.ok(!/\| Plus \|/.test(rows[0]), "no Plus column while Plus is off sale");
-  for (const r of rows.filter((l) => /^\| (Deal Finder|Rising Cards|Ad-free experience) \|/.test(l))) {
+  for (const r of rows.filter((l) => /^\| (Deal Finder|Rising Cards) \|/.test(l))) {
     assert.equal(r.split("|").length - 2, 3, `row has the wrong number of cells: ${r}`);
   }
   const cellsFor = (feature: string) => {
@@ -141,7 +141,7 @@ test("every tier table says Top 3 for the free account", () => {
   // 2026-09-25; no table may still carry its row.
   assert.ok(!rows.some((r) => r.startsWith("| Rising Sealed |")), "the Rising Sealed row must be gone");
   assert.ok(!TIER_COMPARISON.some((r) => r.feature.startsWith("Rising Sealed")), "…from TIER_COMPARISON too");
-  assert.deepEqual(cellsFor("Ad-free experience"), ["—", "✓"], "ad-free is on Premium (and on every paid tier, 2026-09-25)");
+  assert.ok(!rows.some((r) => r.startsWith("| Ad-free experience |")), "no ad-free row (owner, 2026-12-01)");
 });
 
 // Promises that were true at some point and are not now: "Premium only" (09-22
