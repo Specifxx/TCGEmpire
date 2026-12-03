@@ -501,6 +501,9 @@ export const JOBS: { file: string; title: string; staleH: number; scheduledSince
   // Hourly (2026-11-26): the QA guard walks every live site's core journeys after each release (scripts/qa-guard/).
   // Red here means the guard itself broke; a broken SITE is a `qa-guard` issue the daily fix session works.
   { file: "qa-guard.yml", title: "QA guard (live site journeys)", staleH: 30, scheduledSince: "2026-11-26T01:00:00Z" },
+  // Wednesday to Sunday (2026-12-03): the weekly price-drop email (lib/weekly-drop.ts). Dry runs (green) until WEEKLY_DROP_LIVE is "on".
+  // Idle Monday and Tuesday, so the longest gap is Sunday 22:17 to Wednesday 22:17 (72 hours).
+  { file: "weekly-drop.yml", title: "Weekly price-drop email job", staleH: 80, scheduledSince: "2026-12-04T00:00:00Z" },
 ];
 
 export async function scheduledJobs(d: OpsDeps): Promise<CheckResult[]> {

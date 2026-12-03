@@ -8,6 +8,7 @@ import { useCountry } from "./CountryProvider";
 import { CheckedAgo } from "./CheckedAgo";
 import { SealedOffers } from "./SealedQuickView";
 import { SealedWatchButton } from "./SealedWatchButton";
+import { SealedBuyFollowUp } from "./SealedBuyFollowUp";
 import { BlackFridayStrip, type BlackFridayStripData } from "./BlackFridayStrip";
 import { headlineOffer } from "@/lib/sealed-offers";
 import { useEffect, useState } from "react";
@@ -94,6 +95,7 @@ export function SealedProductView({
           )}
         </div>
         <SealedWatchButton groupKey={group.groupKey} name={group.name} market={shownMarket} className="w-full" />
+        <SealedBuyFollowUp groupKey={group.groupKey} name={group.name} market={shownMarket} />
       </div>
       <div id={SEALED_BOARD_ID} className="card-surface min-w-0 p-4 sm:p-5">
         {!own && (

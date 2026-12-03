@@ -26964,3 +26964,53 @@ terms; and "the next giveaway should start as soon as possible", not a week late
   the owner chose an Elysian-themed card but no card was named, so add its `GIVEAWAYS` entry before 14 Dec; until then Rift's page shows the
   December winner and "Coming next" and no round is open.
 - The `/giveaway` share image and the Instagram link still describe the December Miss Fortune prize; redo them with the Rift entry.
+
+## 2026-12-03: The weekly price-drop email ("TCG Price Drops") to the owned list
+
+Owner (3 Dec, on the community step-change plan): "sure lets do all of this then and implement and deploy". The owned-channel
+lever is one real, useful email a week. `lib/weekly-drop.ts` (pure) and `lib/weekly-drop-server.ts` (data and mail), run by
+`weekly-drop.yml` through `/api/cron/weekly-drop` (CRON_SECRET), sent through Brevo like the other marketing sends.
+
+- **Allowed past the marketing switch:** campaign `weekly-drop` joins `MARKETING_ALLOWED` (the fourth, after the Premium email, the
+  watch recap and the 3-day pass). `MARKETING_EMAIL_OFF` stays on for everything else, including the old Rift newsletter, which this
+  email replaces for its subscribers.
+- **Audience:** verified accounts (Rift and sister) and Rift newsletter subscribers, once each, minus anyone opted out of
+  announcements or the digest, minus addresses that already get a site's own weekly drops email (`SisterDigest`), admins and seeds.
+  Price-alert-only addresses are NOT included: they asked for alerts, not a newsletter (Spam Act, CAN-SPAM). Asking them to opt in is
+  the way to grow it.
+- **Content:** only real drops: the card sites' this-week-against-last-week drops (`SisterDigestEdition`, 8-60% down, lowest in-stock
+  store price, never eBay or Amazon) and RiftCompare's own biggest movers. Nothing written by hand; fewer than three drops in a
+  region means no email for it that week. Card-side sites only (`WEEKLY_DROP_SITES`).
+- **Links:** product pages on our own sites with `utm_source=weekly-drop`, `utm_campaign=weekly-drop-<ISO week>`,
+  `utm_content=<site>`; the affiliate tags and buy-click events live on those pages. No eBay or Amazon link in the email (EPN allows
+  no tracked eBay link in email without messaging approval). One extra link: the Deal Planet invite (`DEAL_PLANET_INVITE` overrides).
+- **Compliance:** one-click unsubscribe (List-Unsubscribe and List-Unsubscribe-Post, the announcements opt-out row), visible
+  unsubscribe, postal address, honest "why you got this" line. The mail layer refuses a marketing send without an opt-out header.
+- **Schedule and size:** Wednesday to Sunday 22:17 UTC, at most 240 a day (Brevo's free plan is 300 a day and alerts share it), each
+  address once per ISO week (Counter `wd:<week>:<hash>`, claimed before the send, released if the provider refuses). The audience's
+  fixed hash order makes "the first N" a fair pilot and every later batch continue it. Scheduled runs only send while the repository
+  variable `WEEKLY_DROP_LIVE` is `on`; otherwise they are dry runs.
+- **Rollout:** dispatch `preview`, then `test` (one copy to the owner), then `send` with limit 50 (the pilot), read `report`, then set
+  `WEEKLY_DROP_LIVE=on`.
+- **Measured per issue:** Brevo tag = `weekly-drop-<week>`: unique opens (approximate), clicks, unsubscribes and bounces, plus clicks by
+  destination site; buy clicks per issue from each site's analytics on the utm campaign. The ops monitor watches the job (`JOBS`).
+
+**Read:** after the pilot, then each Monday: delivered, unsubscribes per send (stop if over 1%), clicks per site.
+
+## 2026-12-03: Turn visitors into watchers (watch funnel, set prompt, sealed after-buy)
+
+Bill approved the growth plan's watcher lever (3 Dec). Evidence: Rift accounts with a watch or alert come back 56% of the
+time against 25% without. The audit found the card page already carries every intent-moment prompt (the heart beside the
+price, `CardConversionCta`, `CardSignupPrompt`, `BuyFollowUp` after a buy click, `PENDING_WATCH_KEY` finishing a watch after
+sign-in; signed in, one tap), and the sealed page carries the watch form. The gaps were three: set pages had no watch
+prompt, a sealed buy click had no follow-up, and nothing read "did the week's new accounts watch something and come
+back". Shipped, all within the standing rules (in the page, signed-out only, no popup, no timer, max one prompt, no
+paywall, no price on a prompt):
+- `inline_set`: an `InlineSignupPrompt` on `/sets/[set]` under the cards and guides (a signup source and a pinned placement).
+- `SealedBuyFollowUp`: after a buy click on a sealed page, an inline "watch it" block that reuses `SealedWatchButton`
+  (one tap for an account, the email form otherwise). `OutboundLink` announces `kind: "sealed"` on `rc:buy-click`.
+- `/admin/accounts` "Watch funnel" (`lib/watch-funnel.ts`): per signup week and per signup source, from the database
+  (real rows): accounts, share with a card alert or sealed watch by day 7, and share active again a day or more after
+  signing up, split by watched or not. Prompt views and clicks stay the GA4 events `signup_inline_view` /
+  `signup_inline_click` with `surface`; the signup source joins them to this table.
+Read the funnel on 10 Dec and 17 Dec; judge `inline_set` and the sealed follow-up on watches created, not on views.
