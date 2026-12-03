@@ -57,7 +57,7 @@ export function GiveawayWinners({ url, className = "" }: { url: string; classNam
       {d.pending.map((p) => (
         <article key={p.giveaway} className="gw-trophy flex items-center gap-4 rounded-2xl border border-gold/40 p-4 sm:p-5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={p.imageUrl} alt="" aria-hidden="true" width={64} height={89} loading="lazy" className="h-[89px] w-16 flex-none rounded-md" />
+          <img src={p.imageUrl} alt={p.title} width={64} height={89} loading="lazy" className="h-[89px] w-16 flex-none rounded-md" />
           <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Drawing {p.drawOn}</p>
             <p className="mt-1 text-lg font-bold leading-snug">Entries closed for {p.prizeShort}</p>
@@ -69,7 +69,7 @@ export function GiveawayWinners({ url, className = "" }: { url: string; classNam
         <article key={w.giveaway} className="gw-trophy relative overflow-hidden rounded-2xl border border-gold/40 p-5 sm:p-7" aria-label={`Winner: ${w.title}`}>
           <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:text-left">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={w.imageUrl} alt="" aria-hidden="true" width={120} height={168} loading="lazy" className="h-[168px] w-[120px] flex-none rounded-lg shadow-2xl" />
+            <img src={w.imageUrl} alt={w.title} width={120} height={168} loading="lazy" className="h-[168px] w-[120px] flex-none rounded-lg shadow-2xl" />
             <div className="min-w-0 flex-1">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">🏆 Winner{w.attempt > 0 ? " (redraw)" : ""} · {day(w.drawnAt)}</p>
               <p className="mt-1 break-words text-3xl font-extrabold leading-tight sm:text-4xl">{w.name}</p>
