@@ -26871,3 +26871,14 @@ also have a community", with "really good graphics".
   us, and are tagged 🤖 Checked by bot and voted on like anyone's: votes, never commission, decide #hot-deals.
 - **Two sides.** Deal Planet is not a site page, so `sameSide` does not bind it, but each bot post links only its own
   product's site, and nothing links one site from another.
+
+## 2026-12-03 — Search Recovery: the home title names the comparison, /singles shows prices
+
+**Context.** Owner, 3 Dec: "compare riftbound card prices" finds no RiftCompare page in the top 50, and Google clicks are trending down. Search Console (3 Nov to 30 Nov): "riftbound card prices" 401 impressions at position 8.8, split between `/browse` (pos 8.3) and `/` (8.5); "riftbound singles" and "buy riftbound singles" at position 31 on `/singles`, a page of links with no prices on it.
+
+**Decision.**
+- Home title: `Riftbound Card Prices & Price Guide: Compare N Stores` (count-free fallback `… Compare Stores + eBay`). The head term stays first (the 2026-09-24 rule); "Compare" names the decision the page answers and the comparison search the description already led with; "Price Guide" keeps the guide search the old title carried.
+- `/singles`: a server-rendered table of the 20 most-searched singles with the lowest in-stock US listing (a store or eBay, said so) and how many US stores have each in stock, linked to each card. One bounded read, cached a day like the page.
+- `gsc-keyword-scoreboard` (maintenance, read-only): every property's target searches (`scripts/seo-target-keywords.json`) with clicks, impressions, position and page, week on week. Read every Monday.
+
+**Read.** 17 Dec: the scoreboard's rows for "riftbound card prices", "compare riftbound card prices", "riftbound singles" against this week's.

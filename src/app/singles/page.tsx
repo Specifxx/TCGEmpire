@@ -12,6 +12,9 @@ import { RelatedGuides } from "@/components/RelatedGuides";
 import { COUNTRY_LIST } from "@/lib/country";
 import { getArticles } from "@/lib/articles";
 import { articleHref, guidesForTool } from "@/lib/content/tool-guides";
+import { getPopularCards } from "@/lib/cheapest-cards";
+import { pickPrice } from "@/lib/country";
+import { formatMoney } from "@/lib/format";
 
 // SEO hub for the "Riftbound singles" search intent. Market-neutral, richly
 // internally-linked, indexable — funnels searchers into the database / sets /
@@ -66,12 +69,21 @@ const FAQS: { q: string; a: string }[] = [
   },
 ];
 
+// Search Recovery, 2026-12-03 (owner: "capture more of those keywords"; "riftbound singles" and "buy riftbound singles" sat at
+// position 31 on a page of links with no prices). The most-searched singles with today's lowest US listing and how many
+// US stores have them in stock, server-rendered, so the page answers the search it is for. One bounded read, cached a day like
+// the page; getPopularCards does not cache itself.
+const WANTED = 20;
+function getWanted() {
+  return unstable_cache(() => getPopularCards(WANTED, "US"), ["singles-wanted-us"], { revalidate: 86400, tags: [CONTENT_TAG] })().catch(() => []);
+}
+
 async function getTotal(): Promise<number> {
   return unstable_cache(() => prisma.card.count(), ["singles-total"], { revalidate: 86400, tags: [CONTENT_TAG] })().catch(() => 0);
 }
 
 export default async function SinglesPage() {
-  const total = await getTotal();
+  const [total, wanted] = await Promise.all([getTotal(), getWanted()]);
   const published = getArticles();
   const marketGuides = COUNTRY_LIST.flatMap((c) => {
     const a = published.find((x) => x.slug === COUNTRY_GUIDE_SLUGS[c.code]);
@@ -138,6 +150,52 @@ export default async function SinglesPage() {
           <EbayBuyCta className="mt-5 max-w-2xl" />
         </div>
       </section>
+
+      {/* The singles people search for most, with today's price: the answer to "where do I buy it now". */}
+      {wanted.length > 0 && (
+        <section>
+          <h2 className="mb-2 text-xl font-extrabold text-white">Where to buy the most-wanted Riftbound singles now</h2>
+          <p className="mb-4 max-w-2xl text-sm text-slate-400">
+            The {wanted.length} singles searched most on RiftCompare, with the lowest in-stock US listing today and how many US stores have
+            each one. Open a card for every store&apos;s price in your own market.
+          </p>
+          <div className="card-surface overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="text-left text-xs uppercase tracking-wide text-slate-500">
+                  <th className="px-4 py-2">Card</th>
+                  <th className="px-4 py-2">Set</th>
+                  <th className="px-4 py-2 text-right">Lowest US listing</th>
+                  <th className="px-4 py-2 text-right">US stores in stock</th>
+                </tr>
+              </thead>
+              <tbody>
+                {wanted.map((c) => {
+                  const cents = pickPrice(c, "US");
+                  const stores = c.storeCounts?.US ?? null;
+                  return (
+                    <tr key={c.id} className="border-t border-ink-800">
+                      <td className="px-4 py-2">
+                        {c.slug ? (
+                          <Link href={`/card/${c.slug}`} className="font-semibold text-slate-100 hover:text-brand-400">
+                            {c.name}
+                          </Link>
+                        ) : (
+                          <span className="font-semibold text-slate-100">{c.name}</span>
+                        )}
+                      </td>
+                      <td className="px-4 py-2 text-slate-400">{c.setName}</td>
+                      <td className="num px-4 py-2 text-right text-slate-100">{cents != null ? formatMoney(cents, "USD") : "—"}</td>
+                      <td className="num px-4 py-2 text-right text-slate-400">{stores ?? "—"}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-2 text-xs text-slate-500">Item price before postage: the lowest in-stock US listing at a store or on eBay, refreshed twice a day.</p>
+        </section>
+      )}
 
       {/* Entry points */}
       <section>
