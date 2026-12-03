@@ -26965,6 +26965,20 @@ terms; and "the next giveaway should start as soon as possible", not a week late
   December winner and "Coming next" and no round is open.
 - The `/giveaway` share image and the Instagram link still describe the December Miss Fortune prize; redo them with the Rift entry.
 
+## 2026-12-03: The Premium card-gated trial is off; the free week, 3-day pass, Week Pass and Founder Lifetime stay (owner)
+
+Owner, 3 Dec: "the trial conversion is pretty bad ... because we already have the 3-day premium thing, I feel like we can just
+get rid of the trial." Growth report of 3 Dec (Stripe, every site): 32 trials started in the window, 11 converted (34%), 5
+still running, so about 41% of the 27 finished; 12 paying (10 monthly, 2 yearly), 2 new subscriptions in 7 days, MRR US$54.56.
+The sample is small and the trial-to-paid rate is not the weak step (checkout openers are), so the P7 free week and P8 pass
+tests that read on 30 Dec / 4 Jan are the real read on what replaces it.
+`PREMIUM_TRIAL_DAYS` is now the constant 0 in `lib/trial-config.ts`, NOT read from the environment, so a value left in Vercel
+cannot bring it back. Every copy helper already reads it (`premiumTrialEnabled()`), so checkout (Rift and every sister through
+`/api/sister-premium/checkout`) charges the plan at once and the pages, emails, terms and articles say "no trial". Trials
+already running are untouched: they live on their Stripe subscriptions, and the webhook, reminder cron and cancel report read
+those. Price (US$4.99 / 39.99), ads for Premium members and the free cheapest price are unchanged. To bring a trial back, edit
+that one line. OP Compare (own checkout) and the sister sites' hard-coded "14-day trial" copy change in their own PRs.
+
 ## 2026-12-03: The weekly price-drop email ("TCG Price Drops") to the owned list
 
 Owner (3 Dec, on the community step-change plan): "sure lets do all of this then and implement and deploy". The owned-channel
