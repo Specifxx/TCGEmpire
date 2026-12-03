@@ -210,7 +210,13 @@ async function readEpn(sid: string, token: string, since: string, today: string)
     await mapLimit(windows(from, today, 31), 2, ([a, b]) => pages(host, `${root}/${EPN_CLICK_DAILY}.json?CAMPAIGN_ID=0&CHECKOUT_SITE=0&START_DATE=${a}&END_DATE=${b}`, headers))
   ).flat();
   const days = clickDaysFromReport(dailyRecords, "ebay");
-  mustRead("eBay Performance by Day", dailyRecords, days.reduce((n, d) => n + d.clicks, 0));
+  // A zero daily total is not fatal here: the per-tag report below may still carry clicks.
+  let dailyProblem: unknown = null;
+  try {
+    mustRead("eBay Performance by Day", dailyRecords, days.reduce((n, d) => n + d.clicks, 0));
+  } catch (e) {
+    dailyProblem = e;
+  }
   // Per tag: one request a day (the report has no day split of its own); a failure here never loses the totals.
   let tags: ClickTagDay[] = [];
   let tagNote = "";
@@ -221,8 +227,9 @@ async function readEpn(sid: string, token: string, since: string, today: string)
     });
     tags = perDay.flatMap((x) => x.rows);
     const all = perDay.flatMap((x) => x.rec);
-    mustRead("eBay Performance by Custom ID", all, tags.reduce((n, d) => n + d.clicks, 0));
+    if (dailyProblem) mustRead("eBay Performance by Custom ID", all, tags.reduce((n, d) => n + d.clicks, 0));
   } catch (e) {
+    if (dailyProblem) throw dailyProblem;
     tagNote = ` Per-tag clicks unavailable (${e instanceof Error ? scrubSecrets(e.message).slice(0, 120) : "failed"}).`;
   }
   return { days, tags, from, note: `eBay ${dailyRecords.length} daily rows from ${from}.${tagNote}` };
