@@ -27114,3 +27114,22 @@ or product.
 endpoint and the two-condition `and` filter are untested against the live API. If the page's click status shows
 "refused", the per-network split falls back to unknown and only the sales half stands; fix the query, not the view.
 `tests/earnings-by-product.test.ts`.
+
+## 2026-12-03: The A/B programme's reader (owner: more A/B testing on revenue, growth, retention)
+
+**Why.** Until now each A/B test had its own reader: the quick view's (`lib/earnings/ab-test.ts`) on this server, every other one
+in `reader.js` run from the owner's Chrome by the daily A/B read, which was off on 21 Nov and 1-2 Dec. A test nobody reads is a
+test that never ships. The programme (strategy/ab-programme-2026-12-03.html) runs fewer, bolder tests on DexCompare, MTG Compare
+and TCG Prices with one kit (their `lib/xp.ts`: ONE event `xp`, k = "<test>:<arm>:<stage>"), so one reader serves them all.
+
+**What.** `lib/earnings/experiments.ts`: `EXPERIMENTS` lists every test (id, area revenue/growth/retention, sites, event, arms with
+the control first, the exposure stage and its sampling weight, the goals with the deciding one first, dates). The kit's tests and
+the older single-event ones (`mkt_order`, `bar_test`, `popup_ab`: k = "<arm>:<stage>") read the same way. The earnings refresh
+asks Vercel's public API once per (site, event), grouped by `eventData/k` with `limit=100` (the API keeps 10 rows otherwise: the
+26 Nov reader bug), and keeps one OpsSnapshot row (`experiments`). Empire HQ (section "A/B programme") and the Monday report print
+each test pooled over its sites, then per site. A return goal (`back`) is divided by `first` and read 14 days after the end.
+
+**The rule, unchanged** (ops/ab-daily/RULES.md): no verdict before the end; then the first goal at p < 0.05 two-sided ships the
+better arm, otherwise the control stays. Before the end only the guardrail can show (300+ deciding hits, an arm 30%+ under at
+p < 0.01: "STOP"). The reader never switches anything: a CALL or STOP is shipped by a person or a thread as an ordinary change.
+`tests/experiments.test.ts`.

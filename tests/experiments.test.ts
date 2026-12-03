@@ -1,0 +1,75 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { EXPERIMENTS, armCounts, experimentLines, readExperiment, readUntil, type ExperimentsData } from "../src/lib/earnings/experiments";
+
+// The A/B programme's reader (lib/earnings/experiments.ts, DECISIONS.md 2026-12-03): one query per site and event, the kit's
+// "<test>:<arm>:<stage>" and the older "<arm>:<stage>" keys, the rule fixed before the data.
+const r1 = EXPERIMENTS.find((x) => x.id === "r1")!;
+const t1 = EXPERIMENTS.find((x) => x.id === "t1")!;
+const bar = EXPERIMENTS.find((x) => x.id === "bar-test")!;
+
+const data = (counts: ExperimentsData["counts"]): ExperimentsData => ({ status: "ok", fetchedAt: 0, counts });
+
+test("every test has two arms, a known area, dates in order, and its first goal decides", () => {
+  const ids = new Set<string>();
+  for (const x of EXPERIMENTS) {
+    assert.ok(!ids.has(x.id), x.id);
+    ids.add(x.id);
+    assert.equal(x.arms.length, 2);
+    assert.ok(["revenue", "growth", "retention"].includes(x.area));
+    assert.ok(x.from <= x.to && x.goals.length > 0);
+  }
+  // one of each area in the kit's first wave
+  for (const area of ["revenue", "growth", "retention"]) assert.ok(EXPERIMENTS.some((x) => x.kit && x.area === area), area);
+});
+
+test("counts split by arm and stage, only the test's own keys, pooled over sites; a sampled exposure is weighted", () => {
+  const d = data({
+    "dex|xp": { "r1:on:seen": 100, "r1:off:seen": 90, "r1:on:paid": 20, "g1:b:seen": 500, "junk": 3 },
+    "mtg|xp": { "r1:on:seen": 10, "r1:off:paid": 9 },
+    "mtg|bar_test": { "paid:seen": 30, "store:seen": 31, "paid:paid": 40 },
+  });
+  assert.deepEqual(armCounts(r1, d, ["dex", "mtg"]), { off: { seen: 90, paid: 9 }, on: { seen: 110, paid: 20 } });
+  assert.deepEqual(armCounts(bar, d, ["mtg"]), { store: { seen: 310 }, paid: { seen: 300, paid: 40 } });
+});
+
+test("no verdict before the end, only a guardrail stop; then p < 0.05 calls it, else the control stays", () => {
+  const big = data({ "dex|xp": { "r1:off:seen": 2000, "r1:on:seen": 2000, "r1:off:paid": 400, "r1:on:paid": 200 } });
+  assert.equal(readExperiment(r1, big, "2026-12-10").verdict.kind, "stop");
+  assert.equal(readExperiment(r1, big, "2026-12-10").verdict.arm, "on");
+  const close = data({ "dex|xp": { "r1:off:seen": 2000, "r1:on:seen": 2000, "r1:off:paid": 400, "r1:on:paid": 460 } });
+  assert.equal(readExperiment(r1, close, "2026-12-10").verdict.kind, "running");
+  const ended = readExperiment(r1, close, "2026-12-19").verdict;
+  assert.equal(ended.kind, "call");
+  assert.equal(ended.arm, "on");
+  const flat = data({ "dex|xp": { "r1:off:seen": 2000, "r1:on:seen": 2000, "r1:off:paid": 400, "r1:on:paid": 410 } });
+  assert.equal(readExperiment(r1, flat, "2026-12-19").verdict.kind, "no-call");
+  assert.equal(readExperiment(r1, flat, "2026-12-04").verdict.kind, "waiting");
+});
+
+test("a return is read on `first`, and a return-first test waits 14 days past its end", () => {
+  assert.equal(readUntil(t1), "2027-01-01");
+  const d = data({ "tcgprices|xp": { "t1:off:seen": 900, "t1:on:seen": 900, "t1:off:first": 600, "t1:on:first": 600, "t1:off:back": 30, "t1:on:back": 60, "t1:off:signup": 1, "t1:on:signup": 25 } });
+  const r = readExperiment(t1, d, "2026-12-19");
+  assert.match(r.parts[1], /^back off 5\.0% \(30\/600\) vs on 10\.0% \(60\/600\)/);
+  // t1 decides on sign-ups (its first goal), at the end date
+  assert.equal(r.verdict.kind, "call");
+});
+
+test("the lines name the area, the sites and the rule, and stop a week after the last read", () => {
+  const d = data({ "dex|xp": { "g1:a:seen": 300, "g1:b:seen": 300, "g1:a:buy": 60, "g1:b:buy": 70 }, "mtg|xp": { "g1:a:seen": 100, "g1:b:seen": 100, "g1:a:buy": 20, "g1:b:buy": 21 } });
+  const lines = experimentLines(d, "2026-12-10");
+  assert.ok(lines.some((l) => l.startsWith("Growth · g1 (Dex + MTG, 2026-12-05 to 2026-12-18)") && l.includes("no verdict before the end")));
+  assert.ok(lines.some((l) => l.startsWith("  Dex: buy a 20.0% (60/300) vs b 23.3% (70/300)")));
+  assert.deepEqual(experimentLines(d, "2027-02-01"), []);
+  assert.ok(experimentLines(null, "2026-12-10").some((l) => l.includes("not collected yet")));
+});
+
+test("the refresh, Empire HQ and the Monday report read it; every grouped query asks for 100 rows", () => {
+  const src = readFileSync(new URL("../src/lib/earnings/experiments.ts", import.meta.url), "utf8");
+  assert.match(src, /by: "eventData\/k", limit: "100"/);
+  assert.match(readFileSync(new URL("../src/app/api/cron/earnings-refresh/route.ts", import.meta.url), "utf8"), /storeExperiments\(\)/);
+  assert.match(readFileSync(new URL("../src/app/admin/hq/page.tsx", import.meta.url), "utf8"), /experimentLines\(xp, /);
+  assert.match(readFileSync(new URL("../src/app/api/cron/weekly-report/route.ts", import.meta.url), "utf8"), /experiments: experimentLines\(xp, today\)/);
+});
