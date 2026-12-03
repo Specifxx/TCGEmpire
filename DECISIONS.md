@@ -26930,3 +26930,36 @@ Growth plan (3 Dec): Deal Planet's #hot-deals is filled by votes, not by the bot
 "Checked by the Deal Planet bot"), and publishes it so following servers get it. The hub's #restock-sightings posts of
 the last day go into one "Spotted today" roundup in #announcements with the same credit. Names are plain text, never a
 ping or link (`safeName`); posts only, never edits or deletes.
+
+## 2026-12-03: Giveaway winners in the spotlight, a contact-and-fallback system, and the next round straight away
+
+Owner (3 Dec), with the December rounds about to close (14 Dec, 23:59 Sydney, on Rift, Dex, MTG, YGO, OP and TCG Prices): a
+"really nice area to announce the winners", a system that reaches each winner, collects their email confirmation and address
+privately, and "if they don't reply in a certain time period we select another winner", all of it clear on the page and in the
+terms; and "the next giveaway should start as soon as possible", not a week later.
+
+- **The draw, claim and redraw engine already existed** (2026-11-22: `giveaway-run.ts`, three attempts, 14-day claim windows). What
+  was missing and is now built: **(1) Winners spotlight**: `/api/giveaway/winners?site=` (CDN 6 h, public name, country, ticket and
+  drand round only) and `GiveawayWinners`, a big card per closed round, plus a "drawing soon" card until the draw is in. It outlives the
+  round, because the next round opens the second the last one closes and the leaderboard moves to it. **(2) Chosen names only**: the
+  draw names the winner by their community handle if they have one, else first name and last initial; the claim form lets them type a
+  nickname or hide it ("Anonymous winner") (`GiveawayClaim.spotlightName/Hidden`). Never an address or email (`tests/giveaway.test.ts`).
+  **(3) Contact**: the winner email states the exact Sydney deadline and the fallback; the claim form asks them to confirm the email we write
+  to (or give another) before the address (`GiveawayClaim.contactEmail/emailConfirmedAt`); reminders go out with 7 and 2 days left
+  (`CLAIM_REMINDER_DAYS`; `GiveawayDraw.reminders`); a winner who lets the window close is told the prize moved on, and the owner is told
+  if the third draw is also unclaimed (the prize is then not awarded; he keeps it for the next round). The published 14-day window and two
+  redraws are unchanged (a published rule is never changed mid-round); `MAX_REDRAWS` is pinned to `MAX_ATTEMPTS` by a test.
+  **(4) Clarity**: the giveaway page has a "What happens when it closes" timeline built from the round's own dates (`winnerTimeline`),
+  rule 7 spells out deadline, reminders and redraws, and `/terms` has a new section 9, "Prize giveaways" (later sections renumbered).
+- **The next round starts the moment this one closes** (15 Dec, 00:00 Sydney) and runs two months to 14 Feb 2027, so a site always has one
+  open and the 2026-11-22 "every two months" cadence still holds (it is the round cadence, now back to back). Rounds after December score
+  check-ins as streaks (the 2026-11-26 default). `CURRENT_GIVEAWAY` is gone: `currentGiveaway(now)` rolls to the open round, and the giveaway
+  page, banner, corner card and email footers read it at render time (page revalidate 21600). A "Next giveaway" block with a countdown to the
+  opening shows the prize before it starts (`GiveawayNext`, `nextGiveawayFor`).
+- **Prizes** (owner buys on eBay, about US$30 each, no spend by agents; values are TCGplayer market prices from the TCG Singles DB import of
+  2 Dec 2026): Dex Pikachu ex 219/191 (Surging Sparks, US$20), TCG Prices Charizard ex 215/197 (Obsidian Flames, US$16), MTG Craterhoof
+  Behemoth (Tarkir: Dragonstorm, US$24), One Piece Monkey.D.Luffy OP13-001 Leader alt art (US$29), YGO Blue-Eyes White Dragon DUSA-EN043 1st
+  Edition (US$26). Swapping a card is a one-entry edit in `GIVEAWAYS` and in each sister's copy. **Rift's round is a teaser** (`NEXT_TEASERS`):
+  the owner chose an Elysian-themed card but no card was named, so add its `GIVEAWAYS` entry before 14 Dec; until then Rift's page shows the
+  December winner and "Coming next" and no round is open.
+- The `/giveaway` share image and the Instagram link still describe the December Miss Fortune prize; redo them with the Rift entry.

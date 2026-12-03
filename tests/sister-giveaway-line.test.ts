@@ -11,5 +11,10 @@ test("sister giveaway line: the site's own giveaway while open, nothing for othe
   assert.match(dex!.text, /Delta Reign/);
   assert.match(sisterGiveawayLine("mtg", open)!.text, /mtgcompare\.app\/giveaway/);
   assert.equal(sisterGiveawayLine("gundam", open), null);
-  assert.equal(sisterGiveawayLine("dex", new Date("2026-12-15T00:00:00Z")), null);
+  assert.match(dex!.text, /closes 14 December/);
+  // The next round opens as December closes (owner, 2026-12-03): the line rolls to it, and ends with it.
+  const next = sisterGiveawayLine("dex", new Date("2026-12-15T00:00:00Z"));
+  assert.match(next!.text, /Pikachu ex/);
+  assert.match(next!.text, /closes 14 February/);
+  assert.equal(sisterGiveawayLine("dex", new Date("2027-02-15T00:00:00Z")), null);
 });

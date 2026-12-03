@@ -27,7 +27,7 @@ import { issueNoun } from "./price-report";
 import { RADIANCE_RELEASE_DATE } from "./sets/radiance";
 import type { AlertActionLinks } from "./alert-actions";
 import { DROP_MIN_CENTS, DROP_MIN_PCT } from "./alert-thresholds";
-import { CURRENT_GIVEAWAY, giveawayState } from "./giveaway";
+import { currentGiveaway, giveawayState, sydneyDate } from "./giveaway";
 import { DEFAULT_SCAN_FREE_PER_DAY, DEFAULT_SCAN_PREMIUM_PER_DAY } from "./scan/caps";
 
 export function isEmailEnabled(): boolean {
@@ -738,11 +738,13 @@ export function tcgplayerSaleFooterLine(now: Date = new Date()): { html: string;
 }
 
 function giveawayLine(now: Date = new Date()): { html: string; text: string } | null {
-  if (giveawayState(CURRENT_GIVEAWAY, now) !== "open") return null;
+  const g = currentGiveaway(now);
+  if (giveawayState(g, now) !== "open") return null;
+  const closes = sydneyDate(g.closesAt).replace(/ 20\d\d$/, "");
   const url = `${SITE_URL}/giveaway?utm_source=email&utm_medium=email&utm_campaign=giveaway-footer`;
   return {
-    html: `Free giveaway: <a href="${escapeHtml(url)}" style="color:#9aa4b2;text-decoration:underline">${escapeHtml(CURRENT_GIVEAWAY.title)}</a> (worldwide, closes 14 Dec).<br/>`,
-    text: `Free giveaway, ${CURRENT_GIVEAWAY.title} (worldwide, closes 14 Dec): ${url}`,
+    html: `Free giveaway: <a href="${escapeHtml(url)}" style="color:#9aa4b2;text-decoration:underline">${escapeHtml(g.title)}</a> (worldwide, closes ${escapeHtml(closes)}).<br/>`,
+    text: `Free giveaway, ${g.title} (worldwide, closes ${closes}): ${url}`,
   };
 }
 

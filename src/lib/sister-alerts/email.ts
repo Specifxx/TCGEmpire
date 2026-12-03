@@ -6,7 +6,7 @@
 import { MAILING_ADDRESS, mailingAddressRow } from "../mailing-address";
 import { discordInvite, telegramChannel } from "./discord";
 import { escapeHtml } from "../email";
-import { giveawayFor, giveawayState, sitePath, type GiveawaySite } from "../giveaway";
+import { giveawayFor, giveawayState, sitePath, sydneyDate, type GiveawaySite } from "../giveaway";
 import { SITE_URL } from "../site";
 import { impactUrl } from "../affiliate";
 import { cyberBannerState, cyberBannerText } from "../tcgplayer-cyber";
@@ -244,9 +244,10 @@ export function sisterGiveawayLine(siteKey: string, now: Date = new Date()): { h
   const g = giveawayFor(siteKey as GiveawaySite, now);
   if (!g || giveawayState(g, now) !== "open") return null;
   const url = `${sitePath(g)}?utm_source=email&utm_medium=email&utm_campaign=giveaway-footer`;
+  const closes = sydneyDate(g.closesAt).replace(/ 20\d\d$/, "");
   return {
-    html: `Free giveaway: <a href="${escapeHtml(url)}" style="color:#4b5563">${escapeHtml(g.title)}</a> (worldwide, closes 14 Dec)<br/>`,
-    text: `Free giveaway, ${g.title} (worldwide, closes 14 Dec): ${url}`,
+    html: `Free giveaway: <a href="${escapeHtml(url)}" style="color:#4b5563">${escapeHtml(g.title)}</a> (worldwide, closes ${escapeHtml(closes)})<br/>`,
+    text: `Free giveaway, ${g.title} (worldwide, closes ${closes}): ${url}`,
   };
 }
 

@@ -10,6 +10,7 @@ import {
   checkinRuleOf,
   giveawayByKey,
   entryPoints,
+  GIVEAWAYS,
   giveawayState,
   publicName,
   REFERRAL_POINTS,
@@ -17,6 +18,7 @@ import {
   STAR_REFERRAL_POINTS,
   type EntryReason,
   type Giveaway,
+  type GiveawaySite,
   type Points,
 } from "@/lib/giveaway";
 
@@ -394,14 +396,34 @@ export interface PublicWinner {
   drawnAt: string;
 }
 
+type DrawLike = { giveaway: string; publicName: string };
+
+/** How a winner shows in public: the nickname they chose on the claim form, "Anonymous winner" if they hid it, else the draw's name. */
+async function spotlightNames(draws: (DrawLike & { winnerId: string })[]): Promise<Map<string, string>> {
+  const out = new Map<string, string>();
+  if (draws.length === 0) return out;
+  const claims = await prisma.giveawayClaim
+    .findMany({
+      where: { OR: draws.map((d) => ({ giveaway: d.giveaway, userId: d.winnerId })) },
+      select: { giveaway: true, userId: true, spotlightName: true, spotlightHidden: true },
+    })
+    .catch(() => []);
+  for (const d of draws) {
+    const c = claims.find((x) => x.giveaway === d.giveaway && x.userId === d.winnerId);
+    out.set(d.giveaway, c?.spotlightHidden ? "Anonymous winner" : c?.spotlightName?.trim() || d.publicName);
+  }
+  return out;
+}
+
 export async function latestWinner(giveaway: string): Promise<PublicWinner | null> {
   const draws = await prisma.giveawayDraw
     .findMany({ where: { giveaway }, orderBy: { attempt: "desc" }, take: 1 })
     .catch(() => []);
   const d = draws[0];
   if (!d) return null;
+  const names = await spotlightNames([d]);
   return {
-    name: d.publicName,
+    name: names.get(d.giveaway) ?? d.publicName,
     country: d.country,
     ticket: d.ticket,
     totalTickets: d.totalTickets,
@@ -412,6 +434,72 @@ export async function latestWinner(giveaway: string): Promise<PublicWinner | nul
     status: d.status,
     drawnAt: d.drawnAt.toISOString(),
   };
+}
+
+export interface WinnerCard extends PublicWinner {
+  giveaway: string;
+  site: GiveawaySite;
+  title: string;
+  prizeShort: string;
+  imageUrl: string;
+  closesAt: string;
+  /** The deadline the current winner has to claim, while the prize is unclaimed (so the page can say what happens next). */
+  claimBy: string | null;
+}
+export interface PendingDraw {
+  giveaway: string;
+  site: GiveawaySite;
+  title: string;
+  prizeShort: string;
+  imageUrl: string;
+  closesAt: string;
+  drawOn: string;
+}
+
+/**
+ * The Winners spotlight (owner, 2026-12-03): every closed round's winner, newest first, with the rounds still waiting for their
+ * draw. Public name, country, ticket and the drand round only: no email, id or address. A redrawn winner replaces the earlier one.
+ */
+export async function publicWinners(site: GiveawaySite | null, now: Date = new Date()): Promise<{ winners: WinnerCard[]; pending: PendingDraw[] }> {
+  const closed = GIVEAWAYS.filter((g) => (!site || g.site === site) && giveawayState(g, now) === "closed");
+  if (closed.length === 0) return { winners: [], pending: [] };
+  const rows = await prisma.giveawayDraw
+    .findMany({ where: { giveaway: { in: closed.map((g) => g.key) } }, orderBy: [{ giveaway: "asc" }, { attempt: "desc" }] })
+    .catch(() => []);
+  const latest = new Map<string, (typeof rows)[number]>();
+  for (const r of rows) if (!latest.has(r.giveaway)) latest.set(r.giveaway, r);
+  const names = await spotlightNames([...latest.values()]);
+  const winners: WinnerCard[] = [];
+  const pending: PendingDraw[] = [];
+  for (const g of closed.sort((a, b) => Date.parse(b.closesAt) - Date.parse(a.closesAt))) {
+    const d = latest.get(g.key);
+    if (!d) {
+      pending.push({ giveaway: g.key, site: g.site, title: g.title, prizeShort: g.prizeShort, imageUrl: g.imageUrl, closesAt: g.closesAt, drawOn: g.drawOn });
+      continue;
+    }
+    // An expired final draw has no winner to show: the page says the prize was not awarded.
+    if (d.status === "expired") continue;
+    winners.push({
+      giveaway: g.key,
+      site: g.site,
+      title: g.title,
+      prizeShort: g.prizeShort,
+      imageUrl: g.imageUrl,
+      closesAt: g.closesAt,
+      name: names.get(g.key) ?? d.publicName,
+      country: d.country,
+      ticket: d.ticket,
+      totalTickets: d.totalTickets,
+      entrants: d.entrants,
+      drandRound: d.drandRound,
+      randomness: d.randomness,
+      attempt: d.attempt,
+      status: d.status,
+      drawnAt: d.drawnAt.toISOString(),
+      claimBy: d.status === "pending" ? d.claimBy.toISOString() : null,
+    });
+  }
+  return { winners, pending };
 }
 
 export async function publicBoard(g: Giveaway, isAdminEmail: (e: string) => boolean) {

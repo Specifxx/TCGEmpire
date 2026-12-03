@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 
-type Info = { ok: boolean; prize?: string; imageUrl?: string; title?: string };
+type Info = { ok: boolean; prize?: string; imageUrl?: string; title?: string; claimByText?: string; emailHint?: string | null; publicName?: string; status?: string };
 const FIELDS: { name: string; label: string; required?: boolean; auto: string; max: number }[] = [
   { name: "fullName", label: "Full name", required: true, auto: "name", max: 120 },
   { name: "line1", label: "Street address", required: true, auto: "address-line1", max: 200 },
@@ -35,7 +35,10 @@ export function GiveawayClaimForm() {
     e.preventDefault();
     setBusy(true);
     setError(null);
-    const data = Object.fromEntries(new FormData(e.currentTarget).entries());
+    const fd = new FormData(e.currentTarget);
+    const data: Record<string, unknown> = Object.fromEntries(fd.entries());
+    data.confirmEmail = fd.get("confirmEmail") === "on";
+    data.hideName = fd.get("hideName") === "on";
     try {
       const r = await fetch("/api/giveaway/claim", {
         method: "POST",
@@ -67,7 +70,7 @@ export function GiveawayClaimForm() {
           🎉
         </div>
         <h1 className="mt-2 text-2xl font-bold">Got it, thank you!</h1>
-        <p className="mt-2 opacity-90">We&apos;ll post {info.prize} to you soon and email you when it&apos;s on its way.</p>
+        <p className="mt-2 opacity-90">We&apos;ll post {info.prize} to you soon and email you when it&apos;s on its way. Your address stays private: only we see it, to post the prize.</p>
       </div>
     );
   return (
@@ -80,8 +83,40 @@ export function GiveawayClaimForm() {
         )}
         <h1 className="text-2xl font-bold">{info.prize}</h1>
       </div>
-      <p className="mt-3 text-sm opacity-85">Where should we post it? We use this address only to send your prize, and postage is on us.</p>
+      {info.claimByText && (
+        <p className="mt-3 rounded-lg border border-gold/40 bg-gold/10 px-3 py-2 text-sm">
+          <b>Please claim by {info.claimByText} Sydney time.</b> If we haven&apos;t heard from you by then, the prize passes to a new winner, drawn the same public
+          way. We&apos;ll email a reminder first.
+        </p>
+      )}
+      <p className="mt-3 text-sm opacity-85">Three quick steps: confirm your email, choose how your name shows, and tell us where to post it. Postage is on us.</p>
       <form onSubmit={submit} className="mt-4 space-y-3">
+        <fieldset className="space-y-2 rounded-xl border border-white/10 p-3">
+          <legend className="px-1 text-xs font-semibold uppercase tracking-wide opacity-70">1 · Your email</legend>
+          <label className="flex items-start gap-2 text-sm">
+            <input type="checkbox" name="confirmEmail" required className="mt-1" />
+            <span>We&apos;ll write to {info.emailHint ?? "your account email"} about this prize, and I confirm it&apos;s right.</span>
+          </label>
+          <label className="block text-sm">
+            <span className="opacity-85">Prefer another email for this prize? (optional)</span>
+            <input name="contactEmail" type="email" maxLength={200} autoComplete="email" className="mt-1 w-full rounded-lg border border-white/15 bg-black/20 px-3 py-2" />
+          </label>
+        </fieldset>
+        <fieldset className="space-y-2 rounded-xl border border-white/10 p-3">
+          <legend className="px-1 text-xs font-semibold uppercase tracking-wide opacity-70">2 · Your name in the Winners spotlight</legend>
+          <p className="text-sm opacity-80">
+            We&apos;ll announce the win publicly as <b>{info.publicName ?? "the winner"}</b>. Pick a nickname instead, or hide it. Never your address or email.
+          </p>
+          <label className="block text-sm">
+            <span className="opacity-85">Nickname (optional, up to 40 characters)</span>
+            <input name="spotlightName" maxLength={40} className="mt-1 w-full rounded-lg border border-white/15 bg-black/20 px-3 py-2" />
+          </label>
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" name="hideName" />
+            <span>Announce me as &quot;Anonymous winner&quot;</span>
+          </label>
+        </fieldset>
+        <p className="pt-1 text-xs font-semibold uppercase tracking-wide opacity-70">3 · Where to post it</p>
         {FIELDS.map((f) => (
           <label key={f.name} className="block text-sm">
             <span className="opacity-85">{f.label}</span>
