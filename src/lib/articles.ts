@@ -11865,8 +11865,12 @@ For one champion in full, **[every Ahri card in Riftbound](/blog/every-ahri-card
     slug: "shen-eye-of-twilight-signature-underrated-vendetta",
     category: "blog",
     title: "Armpit Boi: Shen, Eye of Twilight (VEN 193★)",
+    // Search Console (28 days to 18 Nov): "armpit shen" 170 impressions at 7.3
+    // and "armpit shen riftbound" 110 at 8.1, 0 clicks, under a title that said
+    // only "Armpit Boi". The <title> now leads with the words people type.
+    seoTitle: "Armpit Shen Riftbound Card Price (Armpit Boi, VEN 193★)",
     excerpt:
-      "Why collectors call Shen, Eye of Twilight’s hand-signed Vendetta Signature “Armpit Boi”, how the ★ tells it from the unsigned 193/166, plus live prices.",
+      "“Armpit Shen” (“Armpit Boi”) is Shen, Eye of Twilight’s hand-signed Vendetta Signature, VEN 193★. Live price, how to spot it, and is it worth it?",
     author: "RiftCompare",
     date: "2026-08-13",
     readMins: 5,
@@ -11883,7 +11887,7 @@ For one champion in full, **[every Ahri card in Riftbound](/blog/every-ahri-card
     ],
     faq: [
       {
-        q: "What is the Shen \"Armpit Boi\" card in Riftbound?",
+        q: "What is the \"Armpit Shen\" (\"Armpit Boi\") card in Riftbound?",
         a: "It's the community nickname for Shen, Eye of Twilight (VEN 193★/166) — Shen's Signature-tier Legend printing from Vendetta, hand-signed by artist Oscar Vega. The nickname comes from the art's unusually tight crop, framed around a raised-arm pose.",
       },
       {
