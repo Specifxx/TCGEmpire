@@ -12,10 +12,11 @@ export const EPN_CAMPAIGN = "5339155912";
 
 /** Our own sites: links between them are not store links. */
 export const FAMILY_HOSTS = [
-  "riftcompare.com", "opcompare.app", "mtgcompare.app", "dexcompare.app", "gundamcompare.com",
+  "riftcompare.com", "opcompare.app", "mtgcompare.app", "dexcompare.io", "gundamcompare.com",
   "lorcanacompare.com", "ygocompare.com", "cyberpunkcompare.com", "bandaicompare.com",
   "camcompare.app", "compareempire.com", "wargamecompare.com", "figurecompare.com", "kaeyoung.com",
   "scentcompare.app", "sportscardcompare.com", "motorcompare.app", "billyang.site",
+  "tcgprices.app", "tcgsinglesdb.com",
 ];
 
 /** Links that are never a shop: social, docs, licences, review sites we cite. */
@@ -44,7 +45,7 @@ export const KNOWN_PROGRAMMES: Array<[RegExp, string]> = [
 ];
 
 export type LinkKind =
-  | "ebay" | "ebay-untagged" | "amazon" | "amazon-untagged" | "tcgplayer" | "tcgplayer-untagged"
+  | "ebay" | "ebay-untagged" | "ebay-no-customid" | "amazon" | "amazon-untagged" | "tcgplayer" | "tcgplayer-untagged"
   | "awin" | "network" | "store" | "family" | "ignore";
 
 export function hostOf(url: string): string {
@@ -67,12 +68,18 @@ export function classifyLink(url: string): LinkKind {
   const h = u.hostname.toLowerCase().replace(/^www\./, "");
   const q = u.search + u.hash;
   if (/(^|\.)ebay\.[a-z.]+$/.test(h) || h === "ebay.us") {
-    return new RegExp(`campid=${EPN_CAMPAIGN}`).test(q) ? "ebay" : "ebay-untagged";
+    if (!new RegExp(`campid=${EPN_CAMPAIGN}`).test(q)) return "ebay-untagged";
+    // Without a customid the sale reaches EPN (now on Impact, where it is "Sub ID 1") with no site or page on it
+    // (owner, 2026-11-13: most eBay sales showed an empty Sub ID 1).
+    return /[?&]customid=[^&]+/.test(q) ? "ebay" : "ebay-no-customid";
   }
   if (/(^|\.)amazon\.[a-z.]+$/.test(h) || h === "amzn.to") return /[?&]tag=[^&]+/.test(q) || h === "amzn.to" ? "amazon" : "amazon-untagged";
+  if (u.pathname === "/out/tcgplayer") return "tcgplayer";
   if (/(^|\.)partner\.tcgplayer\.com$/.test(h) || /\.(pxf|sjv)\.io$/.test(h)) return "tcgplayer";
   if (/(^|\.)tcgplayer\.com$/.test(h)) return "tcgplayer-untagged";
   if (/(^|\.)awin1\.com$/.test(h)) return "awin";
+  // Our own Impact brands (src/lib/awin.ts: accounts 7385758 and 8139279), on whatever vanity host the brand uses.
+  if (/^\/c\/(7385758|8139279)\/\d+\/\d+\/?$/.test(u.pathname)) return "network";
   if (/(^|\.)(t\.cfjump\.com|anrdoezrs\.net|dpbolvw\.net|jdoqocy\.com|kqzyfj\.com|tkqlhce\.com|click\.linksynergy\.com|prf\.hn|track\.flexlinkspro\.com|7eer\.net|ojrq\.net|evyy\.net|linkconnector\.com|goaffpro\.com)$/.test(h)) return "network";
   if (FAMILY_HOSTS.some((f) => h === f || h.endsWith(`.${f}`))) return "family";
   if (NOT_A_SHOP.test(h) || /^(mailto|tel):/.test(url)) return "ignore";
@@ -111,7 +118,7 @@ export function addLink(t: SiteTally, url: string, joinedAwin: string[]): void {
     case "ebay": case "amazon": case "tcgplayer": case "awin": case "network":
       t.tracked[kind]++;
       return;
-    case "ebay-untagged": case "amazon-untagged": case "tcgplayer-untagged":
+    case "ebay-untagged": case "ebay-no-customid": case "amazon-untagged": case "tcgplayer-untagged":
       if (t.broken.length < 20) t.broken.push({ kind, url: url.slice(0, 200) });
       return;
     case "store": {

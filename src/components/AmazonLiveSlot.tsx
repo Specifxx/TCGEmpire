@@ -38,6 +38,8 @@ export function AmazonLiveSlot({ country, slug, label, searchHref, cart, priced 
   const cartInput =
     live?.url && cart && live.priceCents ? { href: live.url, productUrl: live.url, storeName: "Amazon", title: cart.title, priceCents: live.priceCents, currency: live.currency ?? cart.currency, image: cart.image ?? null } : null;
   const when = live?.at ? new Date(live.at).toLocaleString("en-GB", { timeZone: live.timeZone, day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "";
+  // Amazon is shown only with a real price (owner, 2026-11-12): no price, no row (the wrapper hides when empty).
+  if (!live) return null;
   return (
     <>
       <div className="min-w-0 flex-1">
@@ -45,13 +47,13 @@ export function AmazonLiveSlot({ country, slug, label, searchHref, cart, priced 
           <span className="truncate text-sm font-semibold text-white">{label}</span>
           <StoreVote url={live?.url ?? searchHref} name="Amazon" className="shrink-0 text-slate-400" />
         </div>
-        <div className="flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
+        <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-500">
           {live && <span className="text-up">● In stock</span>}
           <span>{live ? `Amazon's own listing · as of ${when} ${live.zoneLabel}*` : "Also check the price on Amazon"}</span>
           <PaidLinkTag />
           {live && cartInput && <CartAddButton inline {...cartInput} className="sm:hidden" />}
         </div>
-        {live && <p className="mt-0.5 text-[10px] leading-4 text-slate-600">* {AMAZON_PRICE_DISCLAIMER}</p>}
+        {live && <p className="mt-0.5 text-xs leading-4 text-slate-600">* {AMAZON_PRICE_DISCLAIMER}</p>}
       </div>
       {live && (
         <span className="shrink-0 text-right text-sm font-semibold tabular-nums text-white" title={AMAZON_PRICE_DISCLAIMER}>
@@ -60,7 +62,7 @@ export function AmazonLiveSlot({ country, slug, label, searchHref, cart, priced 
       )}
       {live && cartInput && <CartAddButton {...cartInput} className="hidden text-slate-300 sm:inline-flex" />}
       <OutboundLink href={live?.url ?? searchHref} retailer="amazon_sealed" country={country} kind="sealed" pageType="sealed" surface={live ? "amazon_live" : "amazon_search"} className="btn-buy px-3 py-1.5 text-xs">
-        {live ? "View →" : "Check Amazon →"}
+        View →
       </OutboundLink>
     </>
   );

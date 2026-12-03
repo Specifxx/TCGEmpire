@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   NEON_FREE_TRANSFER_BYTES,
   ageSeverity,
@@ -482,21 +483,24 @@ test("store prices: only the live markets count; a retired market's old rows nev
   const missing = (await priceFreshness(mk(six.filter((m) => m.country !== "CA"))))[0]!;
   assert.equal(missing.severity, "crit");
   assert.match(missing.summary, /CA no prices/);
-  const stale = (await priceFreshness(mk(six.map((m) => (m.country === "UK" ? { ...m, newest: new Date(NOW.getTime() - 40 * 3_600_000) } : m)))))[0]!;
+  // Owner's UX review (2026-11-24, P0 2): amber past 12 hours (one run missed), red past 20.
+  const stale = (await priceFreshness(mk(six.map((m) => (m.country === "UK" ? { ...m, newest: new Date(NOW.getTime() - 14 * 3_600_000) } : m)))))[0]!;
   assert.equal(stale.severity, "warn");
-  assert.match(stale.summary, /UK 40 hours/);
+  assert.match(stale.summary, /UK 14 hours/);
+  const dead = (await priceFreshness(mk(six.map((m) => (m.country === "UK" ? { ...m, newest: new Date(NOW.getTime() - 30 * 3_600_000) } : m)))))[0]!;
+  assert.equal(dead.severity, "crit", "a page saying \"checked 30 hours ago\" is red");
 });
 
 test("DexCompare index: a readable index is ok, a changed format warns, an outage is grey", async () => {
   const img = (n: number) => `https://tcgplayer-cdn.tcgplayer.com/product/${n}_in_1000x1000.jpg`;
   const rows = Array.from({ length: 120 }, (_, i) => [`p-${i}`, "P", "Booster Box", "sv8", img(1000 + i), 100, 1, 1, 0, null]);
   const on = { "https://riftcompare.com/pokemon": () => new Response("", { status: 200 }) };
-  const ok = await dexcompareIndex(deps({ fetch: fakeFetch({ ...on, "https://www.dexcompare.app/api/browse/us": json({ v: 1, region: "us", checkedAt: null, rows }) }).f }));
+  const ok = await dexcompareIndex(deps({ fetch: fakeFetch({ ...on, "https://dexcompare.io/api/browse/us": json({ v: 1, region: "us", checkedAt: null, rows }) }).f }));
   assert.equal(ok.severity, "ok");
-  const changed = await dexcompareIndex(deps({ fetch: fakeFetch({ ...on, "https://www.dexcompare.app/api/browse/us": json({ v: 2, region: "us", rows }) }).f }));
+  const changed = await dexcompareIndex(deps({ fetch: fakeFetch({ ...on, "https://dexcompare.io/api/browse/us": json({ v: 2, region: "us", rows }) }).f }));
   assert.equal(changed.severity, "warn");
   assert.match(changed.action ?? "", /DexCompare parser/);
-  const down = await dexcompareIndex(deps({ fetch: fakeFetch({ ...on, "https://www.dexcompare.app/api/browse/us": () => new Response("x", { status: 503 }) }).f }));
+  const down = await dexcompareIndex(deps({ fetch: fakeFetch({ ...on, "https://dexcompare.io/api/browse/us": () => new Response("x", { status: 503 }) }).f }));
   assert.equal(down.severity, "unknown");
   // The section switched off: grey, and DexCompare is not even asked.
   const off = fakeFetch({ "https://riftcompare.com/pokemon": () => new Response("", { status: 404 }) });
@@ -533,6 +537,17 @@ test("Amazon prices: unknown without credentials, warn when refused, ok with or 
   assert.equal((await ask(500)).severity, "warn");
   const nolist = await amazonPrices(deps({ fetch: fakeFetch({ "https://riftcompare.com/api/v1/sealed.json": json({}, 503) }).f }));
   assert.equal(nolist.severity, "unknown");
+});
+
+test("Fetch TCG row: ok when the card page shows it, warn when it does not, unknown when the page is down", async () => {
+  const { fetchtcgRow } = await import("../src/lib/ops/checks");
+  const page = (body: string, status = 200) => new Response(body, { status });
+  const ask = (r: Response) => fetchtcgRow(deps({ fetch: fakeFetch({ "https://riftcompare.com/card/blazing-scorcher-ogn-001-298": r }).f }));
+  assert.equal((await ask(page("<a>View on Fetch TCG →</a>"))).severity, "ok");
+  assert.equal((await ask(page("<p>no row</p>"))).severity, "warn");
+  assert.equal((await ask(page("", 503))).severity, "unknown");
+  // The row is Australia-only and the monitor runs from the US: the check must ask for the AU market.
+  assert.match(readFileSync("src/lib/ops/checks.ts", "utf8"), /Cookie: "country=AU"/);
 });
 
 test("Awin programmes: unknown before the token, ok when read today, warn when stale, never crit", async () => {

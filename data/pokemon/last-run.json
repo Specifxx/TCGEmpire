@@ -1,25 +1,25 @@
 {
-  "startedAt": "2026-11-08T11:56:12.590Z",
-  "finishedAt": "2026-11-08T11:56:13.070Z",
+  "startedAt": "2026-12-03T05:00:39.328Z",
+  "finishedAt": "2026-12-03T05:00:39.873Z",
   "ok": true,
   "summary": {
     "groups": {
-      "inScope": 50,
-      "fetched": 50,
+      "inScope": 51,
+      "fetched": 51,
       "failed": []
     },
     "catalog": {
-      "sets": 42,
-      "products": 1023,
+      "sets": 43,
+      "products": 1042,
       "deactivated": 0,
       "skipped": {
-        "out-of-scope kind": 549,
+        "out-of-scope kind": 558,
         "before scope": 340
       }
     },
     "tcgplayer": {
-      "listings": 942,
-      "market": 910
+      "listings": 959,
+      "market": 925
     },
     "cardmarket": {
       "enabled": false,

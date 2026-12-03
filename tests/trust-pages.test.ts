@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { OAUTH_PROVIDERS } from "../src/lib/oauth";
 import { METHODOLOGY_BREAKS } from "../src/lib/methodology-breaks";
@@ -72,8 +72,24 @@ test("no request-time AI call exists, and the policy says so", () => {
   for (const p of ["src/app/api/trade-roast/route.ts", "src/lib/ai-insight.ts", "src/app/api/card/[id]/insight/route.ts"]) {
     assert.ok(!existsSync(join(process.cwd(), p)), `${p} should be gone`);
   }
-  const pkg = JSON.parse(read("package.json"));
-  assert.ok(!pkg.dependencies["@anthropic-ai/sdk"], "no AI SDK left to bill");
+  // The one model call since 2026-11-19 is the card scanner's READ of a photo (lib/scan/read.ts): it writes no
+  // prose, the policy says so, and the privacy page names Anthropic as its processor. Nothing else may import the SDK.
+  // /api/scan/read (2026-11-20) is the same read made for TCG Singles DB's scanner (DECISIONS.md 2026-11-20).
+  assert.match(policy, /The card scanner reads, it does not write/);
+  assert.match(text("src/app/privacy/page.tsx"), /Anthropic<\/strong> — only when you use the card scanner/);
+  // Since 2026-11-20 the same read also serves TCG Singles DB's scanner (api/scan/read): the pages say so.
+  assert.match(text("src/app/privacy/page.tsx"), /serves the scanner on our sister site TCG Singles DB/);
+  assert.match(policy, /the photo is not kept/);
+  const users: string[] = [];
+  const walk = (d: string) => {
+    for (const f of readdirSync(join(process.cwd(), d), { withFileTypes: true })) {
+      const p = join(d, f.name);
+      if (f.isDirectory()) walk(p);
+      else if (/\.(ts|tsx)$/.test(f.name) && /@anthropic-ai\/sdk/.test(read(p))) users.push(p);
+    }
+  };
+  walk("src");
+  assert.deepEqual(users.sort(), ["src/app/api/scan/identify/route.ts", "src/app/api/scan/read/route.ts", "src/lib/scan/identify.ts", "src/lib/scan/read.ts"], "only the card scanner calls a model");
 });
 
 // ── /about ────────────────────────────────────────────────────────────────────
@@ -145,13 +161,16 @@ test("the refresh list matches the importer's real cadence", () => {
 
   const markets = (name: string) =>
     [...new RegExp(`${name}: EbayMarketCfg\\[\\] = \\[([\\s\\S]*?)\\];`).exec(importer)![1].matchAll(/country: "(\w+)"/g)].map((m) => m[1]);
-  assert.deepEqual(markets("EBAY_ALWAYS_MARKETS"), ["AU", "US"]);
-  assert.deepEqual(markets("EBAY_ROTATING_MARKETS"), ["UK", "SG", "EU"]);
-  assert.match(policy, /Australia and the US are searched every day; the UK, Singapore and the EU take turns, one a day/);
+  assert.deepEqual(markets("EBAY_ALWAYS_MARKETS"), ["AU", "US", "CA"]);
+  assert.deepEqual(markets("EBAY_ROTATING_MARKETS"), ["UK", "EU"]);
+  assert.deepEqual(markets("EBAY_WEEKLY_MARKETS"), ["SG"]);
+  assert.match(policy, /The US, Australia and Canada are searched every day; the UK and the EU take turns, one a day, so each is refreshed about every two days, and Singapore is searched once a week/);
   assert.match(importer, /refreshEbayChasePrintings\(ebayMarketsForDay\(ebayDayIndex\(\)\)\)/);
   assert.match(policy, /promo, Signature and overnumbered printings in that day&rsquo;s markets are searched again/);
-  assert.match(importer, /retailerName: "eBay US",[\s\S]{0,80}USD_TO\.CAD/);
-  assert.match(policy, /Canada&rsquo;s eBay rows are the US results converted to Canadian dollars/);
+  // Canada is a real EBAY_CA search since 2026-11-10; the US-derived copy is gone.
+  assert.match(importer, /country: "CA", marketplace: "EBAY_CA", currency: "CAD", retailer: EBAY_CA_RETAILER/);
+  assert.doesNotMatch(importer, /retailerName: "eBay US",[\s\S]{0,80}USD_TO\.CAD/);
+  assert.match(policy, /Canada&rsquo;s eBay rows are listings on eBay Canada from sellers in Canada, in Canadian dollars/);
 
   // Daily since 2026-10-03 (weekly 2026-08-31 → 10-03): every import writes or
   // replaces the day's file (lib/price-history-store.ts) with no interval gate.
@@ -208,9 +227,9 @@ test("the homepage's Cheapest on eBay rule is the one the ranking applies", () =
   assert.equal(num(lib, "CHEAPEST_EBAY_MAX_GAP_PCT"), 80);
   assert.match(page, /It must be at least 1\.00, at least 0\.50 cheaper than the cheapest of those sources, and less than 80% cheaper/);
   assert.match(read(lib), /RANKED_NON_STORE_SOURCES: Partial<Record<Country, string\[\]>> = \{ EU: \[CARDTRADER_RETAILER\] \}/);
-  assert.match(read(lib), /const EBAY_CROSS_BORDER: Partial<Record<Country, true>> = \{ CA: true \}/);
+  assert.match(read(lib), /const EBAY_CROSS_BORDER: Partial<Record<Country, true>> = \{\};/);
   assert.match(page, /CardTrader in the EU, and TCGplayer&rsquo;s cheapest listing in the US/);
-  assert.match(page, /Canada is left out/);
+  assert.doesNotMatch(page, /Canada is left out/, "Canada's eBay rows are local since 2026-11-10");
 });
 
 test("cross-market gaps are described as a gap, with the board's real cut-offs", () => {
@@ -292,7 +311,6 @@ test("every cookie /privacy names is one the code sets, under that name", () => 
     ["src/lib/country.ts", "COUNTRY_COOKIE"],
     ["src/lib/country.ts", "EUR_DISPLAY_COOKIE"],
     ["src/lib/theme-shared.ts", "THEME_COOKIE"],
-    ["src/lib/ad-free-boot.ts", "AD_FREE_COOKIE"],
     ["src/lib/referral-cookie.ts", "REFERRAL_COOKIE"],
     ["src/lib/signup-source-shared.ts", "SIGNUP_SOURCE_COOKIE"],
   ];
@@ -345,7 +363,7 @@ test("/contact and /support say what they are for and promise no response time",
 // ── All seven ────────────────────────────────────────────────────────────────
 
 test("no trust page carries an in-page affiliate banner pair (owner, 2026-09-26)", () => {
-  for (const f of TRUST_PAGES) assert.doesNotMatch(code(f), /<(EbayAd|TcgplayerAd)\b/, f);
+  for (const f of TRUST_PAGES) assert.doesNotMatch(code(f), /<(EbayAd|TcgplayerAd|InlineAds)\b/, f);
 });
 
 test("the trust pages keep their cache windows", () => {

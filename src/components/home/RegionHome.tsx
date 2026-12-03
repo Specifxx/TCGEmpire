@@ -1,22 +1,16 @@
 import Link from "next/link";
-import { TcgplayerPicks } from "@/components/TcgplayerPicks";
-import { getPopularCards, getSetChaseTiles } from "@/lib/cheapest-cards";
-import { featuredSet } from "@/lib/constants";
+import { getPopularCards } from "@/lib/cheapest-cards";
 import { getHomeStats } from "@/lib/home-stats";
 import { getCachedTopDeals, type TopDeals } from "@/lib/top-deals";
+import { FEATURE_FLOOR_CENTS, featuredMovers } from "@/lib/featured-floor";
 import { getRecentlyUpdated, getPriceMovers, type PriceMovers } from "@/lib/price-history";
 import { COUNTRIES, COUNTRY_LIST, type Country } from "@/lib/country";
 import { COUNTRY_GUIDE_SLUGS } from "@/lib/seo";
+import { comparePricesPath, type CompareRegion } from "@/lib/compare-prices";
 import { ebayLabel } from "@/lib/affiliate";
 import { CinematicHero } from "./CinematicHero";
 import { HomeFeaturedListing } from "./HomeFeaturedListing";
 import { HomeSections } from "./HomeSections";
-import { TodaysTopDeals } from "@/components/TodaysTopDeals";
-import { EbayPicks } from "@/components/EbayPicks";
-import { RiotDrawingsRow } from "@/components/home/RiotDrawingsRow";
-import { getSealedGroups, type SealedGroup } from "@/lib/sealed-import";
-import { RIOT_DRAWINGS } from "@/lib/riot-drawings";
-import { sydneyDayKey } from "@/lib/price-history";
 import { EditorialHub } from "./EditorialHub";
 import { webPage, faqPage, breadcrumb, ldJson } from "@/lib/jsonld";
 
@@ -50,47 +44,35 @@ const COUNTRY_CODES: Country[] = COUNTRY_LIST.map((c) => c.code);
 // (getCachedTopDeals/getPriceMovers/getRecentlyUpdated are all keyed by
 // market, not by route — see their own doc comments), so this costs no
 // extra DB egress beyond what "/" was already computing once every six hours.
-export async function RegionHome({ region }: { region: Country }) {
+export async function RegionHome({ region }: { region: CompareRegion }) {
   const info = COUNTRIES[region];
-  // The set whose chase cards lead the popular-cards strip (lib/constants.ts featuredSet).
-  const chaseSet = featuredSet();
   const [
     { totalCards, statsByCountry, freshness, freshnessAt },
     popularCards,
     topDealsArr,
     recentlyUpdated,
     moversArr,
-    chaseCards,
-    sealedArr,
   ] = await Promise.all([
     getHomeStats(),
-    getPopularCards(12, region),
+    getPopularCards(12, region, undefined, FEATURE_FLOOR_CENTS[region].card),
     Promise.all(COUNTRY_CODES.map((c) => getCachedTopDeals(c))),
     getRecentlyUpdated(region, 24),
-    Promise.all(COUNTRY_CODES.map((c) => getPriceMovers(c, 6))),
-    chaseSet ? getSetChaseTiles(chaseSet.code, 16, region) : Promise.resolve([]),
-    // Every market's sealed groups (the /sealed loader, cached and memoised),
-    // for RiotDrawingsRow's tiles, which follow the visitor's market as on "/".
-    Promise.all(COUNTRY_CODES.map((c) => getSealedGroups(c).catch(() => []))),
+    Promise.all(COUNTRY_CODES.map((c) => getPriceMovers(c, 30).then((m) => featuredMovers(m, c, 6)))),
   ]);
-  const drawingKeys = new Set(RIOT_DRAWINGS.map((d) => d.groupKey));
-  const drawingGroups = Object.fromEntries(
-    COUNTRY_CODES.map((c, i) => [c, sealedArr[i].filter((g) => drawingKeys.has(g.groupKey))]),
-  ) as Record<Country, SealedGroup[]>;
   const trendingCards = popularCards.slice(0, 6);
   const stat = statsByCountry[region];
   const storeWord = stat.stores === 1 ? "store" : "stores";
   const guideSlug = COUNTRY_GUIDE_SLUGS[region];
   const topDealsByCountry = Object.fromEntries(COUNTRY_CODES.map((c, i) => [c, topDealsArr[i]])) as Record<Country, TopDeals>;
   const moversByCountry = Object.fromEntries(COUNTRY_CODES.map((c, i) => [c, moversArr[i]])) as Record<Country, PriceMovers>;
-  const topDealsAny = COUNTRY_CODES.some((c) => topDealsByCountry[c].hasAny);
 
   // Both answers corrected 2026-09-26 ("Blog and tools, joined up" in
   // DECISIONS.md). The first claimed a ranking "by total delivered cost":
   // computeMarket (lib/market-rows.ts) sorts by item price, with postage only
   // breaking ties and a delivered total only where the store publishes it. The
   // second said "no conversion" in every market, but Canada's "eBay US" rows
-  // are US listings the import converts to CAD (lib/price-import.ts).
+  // were US listings the import converted to CAD (until 2026-11-10, when Canada
+  // got its own eBay Canada search).
   const faqs = [
     {
       q: `Where can I buy Riftbound cards in ${info.place}?`,
@@ -100,7 +82,7 @@ export async function RegionHome({ region }: { region: Country }) {
       q: `Are prices shown in ${info.currency}?`,
       a:
         region === "CA"
-          ? `Yes — every store price on this page and across the ${info.adjective} store listings is in ${info.currency}, the currency those stores charge in. Two kinds of figure are converted at our reference rate: rows marked "eBay US", which are US listings, and figures from our weekly worldwide price history, such as the 7-day change and price drops.`
+          ? `Yes — every store and eBay price on this page and across the ${info.adjective} store listings is in ${info.currency}, the currency those stores and eBay Canada sellers charge in. Figures from our weekly worldwide price history, such as the 7-day change and price drops, are converted into ${info.currency} at our reference rate.`
           : `Yes — every store price on this page and across the ${info.adjective} store listings is in ${info.currency}, the real currency those stores charge in. Figures from our weekly worldwide price history, such as the 7-day change and price drops, are converted into ${info.currency} at our reference rate.`,
     },
   ];
@@ -119,20 +101,12 @@ export async function RegionHome({ region }: { region: Country }) {
       {/* A featured eBay listing, until it ends, as on "/" (owner, 2026-11-07). */}
       <HomeFeaturedListing />
 
-      {/* Riot's drawing-only drops, near the top, as on "/" (owner, 2026-11-04). */}
-      <RiotDrawingsRow groupsByCountry={drawingGroups} today={sydneyDayKey()} />
-
-      {/* eBay Picks directly under the hero, above Today's Top Deals, as on "/"
-          (owner, 2026-10-19). HomeSections gets showEbayPicks={false}. */}
-      <EbayPicks pageType="homepage" />
-      {/* Its TCGplayer twin, the Gundam Compare card strip (owner, 2026-10-29). */}
-      <TcgplayerPicks pageType="homepage" />
+      {/* The K/DA and Worlds drawing row was removed 2026-11-12 (owner): the events are over. */}
 
       {/* Today's Top Deals straight under the hero, as on "/" (owner's tidy-up,
           2026-10-19): the editorial band moved to the bottom of the page and
           the price guide callout went. HomeSections gets showTopDeals={false}
           so the deals render once. */}
-      {topDealsAny && <TodaysTopDeals dealsByCountry={topDealsByCountry} />}
 
       {/* The full "/" feature set — Top Deals, eBay Picks, popular cards, How
           It Works, Explore, reviews, partners — see HomeSections.tsx and this
@@ -145,11 +119,8 @@ export async function RegionHome({ region }: { region: Country }) {
         // The "Most popular" shelf carries the ItemList now the price table
         // is gone (2026-10-02, as on "/" since 2026-09-30).
         popularCards={popularCards}
-        chaseCards={chaseCards}
-        chaseSet={chaseSet ? { name: chaseSet.name, slug: chaseSet.slug } : null}
         popularItemList
-        showTopDeals={false}
-        showEbayPicks={false}
+        showTopDeals
         topDealsByCountry={topDealsByCountry}
         moversByCountry={moversByCountry}
         recentlyUpdated={recentlyUpdated}
@@ -176,6 +147,9 @@ export async function RegionHome({ region }: { region: Country }) {
           </Link>
           <Link href="/sets" className="font-semibold text-brand-300 underline-offset-2 hover:underline">
             Browse by set →
+          </Link>
+          <Link href={comparePricesPath(region)} className="font-semibold text-brand-300 underline-offset-2 hover:underline">
+            Compare Riftbound card prices in {info.place} →
           </Link>
           <Link href="/deck" className="font-semibold text-brand-300 underline-offset-2 hover:underline">
             Price a decklist →

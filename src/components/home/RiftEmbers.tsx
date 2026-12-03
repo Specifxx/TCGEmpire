@@ -70,11 +70,11 @@ interface Eyes {
 // [rgb, weight] per palette entry; weights pick a mote's colour.
 const PALETTES: Record<"rift" | "halloween", Record<Theme, [string, number][]>> = {
   rift: {
-    dark: [["239,125,0", 0.68], ["242,180,90", 0.22], ["56,189,248", 0.1]],
+    dark: [["30,166,92", 0.68], ["242,180,90", 0.22], ["56,189,248", 0.1]],
     light: [["224,111,0", 0.68], ["184,134,42", 0.22], ["3,105,161", 0.1]],
   },
   halloween: {
-    dark: [["239,125,0", 0.4], ["167,139,250", 0.32], ["125,211,252", 0.14], ["242,180,90", 0.14]],
+    dark: [["30,166,92", 0.4], ["167,139,250", 0.32], ["125,211,252", 0.14], ["242,180,90", 0.14]],
     light: [["224,111,0", 0.42], ["109,40,217", 0.34], ["3,105,161", 0.12], ["184,134,42", 0.12]],
   },
 };
@@ -120,10 +120,8 @@ export function RiftEmbers() {
     let w = 0;
     let h = 0;
     let dpr = 1;
-    // The hero runs the full window width, but from lg the side rail covers
-    // its left edge (--sidenav-w). Anything that has to be SEEN (the eyes, the
-    // centre of the dark) is placed in the visible part, from x0 to w.
-    let x0 = 0;
+    // The left edge of the visible hero. 0 since the desktop rail went (2026-11-13); it was the rail's width from lg.
+    const x0 = 0;
     let motes: Mote[] = [];
     let bats: Bat[] = [];
     let spiders: Spider[] = [];
@@ -180,9 +178,6 @@ export function RiftEmbers() {
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const rail = getComputedStyle(root).getPropertyValue("--sidenav-w").trim();
-      const remPx = parseFloat(getComputedStyle(root).fontSize) || 16;
-      x0 = rail.endsWith("rem") ? parseFloat(rail) * remPx : parseFloat(rail) || 0;
       const want = Math.max(36, Math.min(150, Math.round((w * h) / 8000)));
       const embers = motes.filter((m) => m.life === Infinity);
       const sparks = motes.filter((m) => m.life !== Infinity);

@@ -32,8 +32,10 @@ import { staticPageDate } from "./static-page-dates";
 import { normalizeSearch } from "./format";
 import { AUTHORS } from "./content/authors";
 import { REGION_HOME_PATH } from "./seo";
-import { pokemonSectionOn } from "./pokemon/flag";
+import { COMPARE_REGIONS, comparePricesPath } from "./compare-prices";
+import { pokemonSectionIndexed, pokemonSectionOn } from "./pokemon/flag";
 import { pokemonSitemapEntries } from "./pokemon/sitemap";
+import { withoutOffSeasonSales } from "@/lib/sale-seasons";
 
 export interface SitemapEntry {
   url: string;
@@ -56,10 +58,10 @@ const ALL_SECTIONS = [
   "pokemon",
 ] as const;
 export type SectionId = (typeof ALL_SECTIONS)[number];
-// "pokemon" (2026-10-01) exists only while the section's switch is on, so a
+// "pokemon" (2026-10-01) exists only while the section's switch is on and, since 2026-12-03, POKEMON_INDEX_SECTION=1, so a
 // switched-off section leaves no empty child sitemap behind in the index,
 // robots.txt or the purge list (all three read SECTIONS).
-export const SECTIONS: readonly SectionId[] = ALL_SECTIONS.filter((s) => s !== "pokemon" || pokemonSectionOn());
+export const SECTIONS: readonly SectionId[] = ALL_SECTIONS.filter((s) => s !== "pokemon" || (pokemonSectionOn() && pokemonSectionIndexed()));
 
 // Honest lastModified for price-bearing pages: the day of the latest price
 // snapshot (i.e. when the page's content really last changed). Stamping every URL
@@ -118,6 +120,14 @@ async function core(): Promise<SitemapEntry[]> {
   return [
     { url: `${SITE_URL}/`, changeFrequency: "daily", priority: 1, lastModified: day },
     ...regionHomeEntries,
+    // Per-region "Compare Riftbound Card Prices" landing pages (2026-12-02):
+    // one URL per non-US market, region-locked content, no US head page.
+    ...COMPARE_REGIONS.map((r) => ({
+      url: `${SITE_URL}${comparePricesPath(r)}`,
+      changeFrequency: "daily" as const,
+      priority: 0.8,
+      lastModified: day,
+    })),
     { url: `${SITE_URL}/browse`, changeFrequency: "daily", priority: 0.9, lastModified: day },
     // The site-wide price guide (2026-10-02): force-dynamic, so `day`, never
     // staticPageDate(). Only the clean URL; ?page=N is reached by its links.
@@ -152,6 +162,9 @@ async function core(): Promise<SitemapEntry[]> {
     { url: `${SITE_URL}/tools/box-ev`, changeFrequency: "daily", priority: 0.7, lastModified: day },
     // The pull tracker, one page per set (2026-10-16). Shared results (/s/…) are noindex and stay out.
     ...["radiance", "vendetta", "unleashed", "spiritforged", "origins"].map((s) => ({ url: `${SITE_URL}/tools/pull-tracker/${s}`, changeFrequency: "daily" as const, priority: 0.6, lastModified: day })),
+    // Community pull rates (2026-11-26): the hub only. A set's page is noindex until enough packs are in,
+    // and is reached by the hub's links once it is published.
+    { url: `${SITE_URL}/pull-rates`, changeFrequency: "daily", priority: 0.7, lastModified: day },
     { url: `${SITE_URL}/tools/selling-fees`, changeFrequency: "monthly", priority: 0.7, lastModified: staticPageDate("/tools/selling-fees") },
     { url: `${SITE_URL}/tools/is-this-a-good-price`, changeFrequency: "monthly", priority: 0.7, lastModified: staticPageDate("/tools/is-this-a-good-price") },
     // Raised from 0.6 to 0.8 when it briefly had a header nav item and a
@@ -217,12 +230,12 @@ async function core(): Promise<SitemapEntry[]> {
     ...openAutoPreorderSets().map((s) => ({ url: `${SITE_URL}/preorders/${s.slug}`, changeFrequency: "daily" as const, priority: 0.8 })),
     // Black Friday sealed deals (2026-10-30), one URL kept year round so it builds history.
     { url: `${SITE_URL}/black-friday`, changeFrequency: "daily", priority: 0.8, lastModified: staticPageDate("/black-friday") },
+    // The prize draw (2026-11-18): indexable while it runs, so "Riftbound giveaway" searches can find it.
+    { url: `${SITE_URL}/giveaway`, changeFrequency: "weekly", priority: 0.6, lastModified: staticPageDate("/giveaway") },
     // Cyber Monday's own URL (2026-11-06), the same page and price watch under the Monday query.
     { url: `${SITE_URL}/cyber-monday`, changeFrequency: "daily", priority: 0.8, lastModified: staticPageDate("/cyber-monday") },
-    // The seasonal sale pages (2026-11-02), one URL each kept year round like /black-friday.
-    { url: `${SITE_URL}/boxing-day`, changeFrequency: "daily", priority: 0.8, lastModified: staticPageDate("/boxing-day") },
-    { url: `${SITE_URL}/january-sales`, changeFrequency: "daily", priority: 0.8, lastModified: staticPageDate("/january-sales") },
-    { url: `${SITE_URL}/lunar-new-year`, changeFrequency: "daily", priority: 0.8, lastModified: staticPageDate("/lunar-new-year") },
+    // The seasonal sale pages (2026-11-02): only while each is in season (2026-11-19, lib/sale-seasons.ts saleIndexable).
+    ...withoutOffSeasonSales(["/boxing-day", "/january-sales"] as const, new Date().toISOString().slice(0, 10)).map((p) => ({ url: `${SITE_URL}${p}`, changeFrequency: "daily" as const, priority: 0.8, lastModified: staticPageDate(p) })),
     // /feedback is NOT submitted: src/app/feedback/page.tsx sets
     // robots: { index: false, follow: true } (AdSense remediation § Phase 7 —
     // /contact already covers the same intent with real content). Submitting a

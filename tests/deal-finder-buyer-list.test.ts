@@ -158,8 +158,8 @@ test("TCGplayer is a source outside Australia but never on the Deal Finder's buy
   }
 });
 
-test("Canada's eBay feed (US listings, postage unquoted) is off the default buy side but still selectable", () => {
-  assert.ok(!arb.defaultTcgBuyKeys("CA").includes("ebay_ca"));
+test("Canada's eBay feed (eBay Canada listings since 2026-11-10) is on the default buy side like every market's", () => {
+  assert.ok(arb.defaultTcgBuyKeys("CA").includes("ebay_ca"));
   assert.ok(arb.dealFinderSources("CA").some((s) => s.key === "ebay_ca" && s.isEbay));
   assert.ok(arb.defaultTcgBuyKeys("US").includes("ebay_us"), "elsewhere eBay stays in the default");
 });
@@ -187,14 +187,13 @@ test("unknown eBay postage is never counted as free, and never called delivered"
   assert.deepEqual(us.get("a"), { cents: 500, url: "u1", postageKnown: false });
   assert.deepEqual(us.get("b"), { cents: 650, url: "u2", postageKnown: true });
   assert.deepEqual(us.get("c"), { cents: 500, url: "u3", postageKnown: true }, "stated free postage IS known");
-  // Canada's rows are US listings: postage to Canada is never known.
-  assert.equal(arb.cheapestEbayByCard("CA", rows).get("b")?.postageKnown, false);
-  assert.equal(arb.cheapestEbayByCard("CA", rows).get("b")?.cents, 500, "compared on the item price there");
+  // Canada's rows are eBay Canada listings since 2026-11-10: stated postage counts there like anywhere.
+  assert.equal(arb.cheapestEbayByCard("CA", rows).get("b")?.postageKnown, true);
 
   assert.equal(arb.ebayBuyLabel("US", true), "eBay (delivered)");
   assert.equal(arb.ebayBuyLabel("US", false), "eBay + postage");
-  assert.equal(arb.ebayBuyLabel("CA", true), "eBay US + intl postage");
-  assert.equal(arb.ebayBuyLabel("CA", false), "eBay US + intl postage");
+  assert.equal(arb.ebayBuyLabel("CA", true), "eBay (delivered)");
+  assert.equal(arb.ebayBuyLabel("CA", false), "eBay + postage");
 });
 
 test("a listing with stated postage wins whenever its delivered price is no higher", async () => {
@@ -589,7 +588,7 @@ test("members' nudges link to their own cards; free accounts keep the Plus upsel
   const n = { watched: { deals: 4, dealsFree: 1, rising: 0, risingFree: 0 }, owned: { deals: 0, dealsFree: 0, rising: 0, risingFree: 0 }, example: null };
   const free = nudge.nudgeCopy(n, "watched")!;
   // Plus is off sale since 2026-10-23: the free upsell names Premium.
-  assert.match(free.line, /Premium shows every one with no ads, and can email you when one hits your price\.$/);
+  assert.match(free.line, /Premium shows every one, and can email you when one hits your price\.$/);
   assert.equal(free.kind, "deal");
   const member = nudge.nudgeCopy(n, "watched", "member")!;
   assert.doesNotMatch(member.line, /Plus|Premium|free top 3/, "a member is never pitched");

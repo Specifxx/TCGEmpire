@@ -9,7 +9,15 @@ import { loadHq } from "@/lib/hq/load";
 import type { Week } from "@/lib/hq/view";
 import { pctChange } from "@/lib/hq/view";
 import { GROWTH_TARGETS } from "@/lib/admin-growth";
+import { FAMILY_TRENDS, earningsTrend, trendMet, visitorsWeek } from "@/lib/hq/trends";
+import { loadBuyClickCounts } from "@/lib/analytics/vercel";
+import { addDays } from "@/lib/earnings/core";
 import { StepDone } from "./StepDone";
+import { loadSearchTest, searchTestInput } from "@/lib/earnings/search-test";
+import { abTestLines, loadAbTest } from "@/lib/earnings/ab-test";
+import { loadEarnings } from "@/lib/earnings/sources";
+import { searchTestLines } from "@/lib/hq/weekly-email";
+import { dayIn } from "@/lib/earnings/core";
 
 export const dynamic = "force-dynamic";
 
@@ -35,13 +43,13 @@ function Change({ w }: { w: Week }) {
   return <span className={p >= 0 ? "text-up" : "text-rose-400"}>{p > 0 ? "+" : ""}{p}%</span>;
 }
 
-function Target({ label, w, target }: { label: string; w: Week; target: number }) {
-  const met = w.last7 == null || w.prev7 == null ? null : w.last7 >= w.prev7 * (1 + target / 100);
+function Target({ label, w, target, fmt = n, met: metIn }: { label: string; w: Week; target: number; fmt?: (v: number | null) => string; met?: boolean | null }) {
+  const met = metIn !== undefined ? metIn : w.last7 == null || w.prev7 == null ? null : w.last7 >= w.prev7 * (1 + target / 100);
   return (
     <div className="rounded-xl border border-ink-700 bg-ink-850 p-3">
       <div className="text-xs uppercase tracking-wide text-slate-500">{label} · target {target ? `+${target}%` : "hold"}</div>
       <div className="mt-1 text-xl font-extrabold text-white">
-        {n(w.last7)} <span className="text-sm font-normal text-slate-400">vs {n(w.prev7)}</span> <span className="text-sm"><Change w={w} /></span>
+        {fmt(w.last7)} <span className="text-sm font-normal text-slate-400">vs {fmt(w.prev7)}</span> <span className="text-sm"><Change w={w} /></span>
       </div>
       <div className={`text-xs font-bold ${met == null ? "text-slate-500" : met ? "text-up" : "text-rose-400"}`}>{met == null ? "not enough data yet" : met ? "on target" : "below target"}</div>
     </div>
@@ -54,7 +62,17 @@ export default async function HqPage({ searchParams }: { searchParams: { key?: s
   const me = await getCurrentUser();
   if (!(keyOk || me?.isAdmin)) notFound();
 
-  const hq = await loadHq();
+  const [hq, searchTest, sources, abTest, buy] = await Promise.all([
+    loadHq(),
+    loadSearchTest().catch(() => null),
+    loadEarnings(false).catch(() => null),
+    loadAbTest().catch(() => null),
+    loadBuyClickCounts(addDays(dayIn(Date.now()), -14), addDays(dayIn(Date.now()), -1)).catch(() => null),
+  ]);
+  const visitors = visitorsWeek(buy?.status === "ok" ? buy.sites : [], dayIn(Date.now()));
+  const earnings = sources ? earningsTrend(sources, dayIn(Date.now())) : { last7: null, prev7: null };
+  const abLines = abTestLines(abTest, dayIn(Date.now()));
+  const searchLines = searchTestLines(searchTestInput(searchTest, sources, dayIn(Date.now())));
   const now = Date.now();
   const open = hq.steps.filter((s) => !s.doneAt);
   const done = hq.steps.filter((s) => s.doneAt);
@@ -77,10 +95,12 @@ export default async function HqPage({ searchParams }: { searchParams: { key?: s
         </ul>
       )}
 
-      <div className="mt-5 grid gap-3 sm:grid-cols-3">
+      <div className="mt-5 grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
         <Target label="Sister sites" w={hq.totals.sisters} target={GROWTH_TARGETS.sisters.pct} />
         <Target label="RiftCompare" w={hq.totals.rift} target={GROWTH_TARGETS.rift.pct} />
         <Target label="Every site" w={hq.totals.all} target={GROWTH_TARGETS.family.pct} />
+        <Target label={FAMILY_TRENDS.visitors.label} w={visitors} target={FAMILY_TRENDS.visitors.pct} met={trendMet(visitors, FAMILY_TRENDS.visitors.pct)} />
+        <Target label={FAMILY_TRENDS.earnings.label} w={earnings} target={FAMILY_TRENDS.earnings.pct} fmt={money} met={trendMet(earnings, FAMILY_TRENDS.earnings.pct)} />
       </div>
 
       <section id="steps" className="mt-6 rounded-xl border border-ink-700 bg-ink-850 p-4">
@@ -170,6 +190,32 @@ export default async function HqPage({ searchParams }: { searchParams: { key?: s
           {hq.costsConnected ? "" : " Vercel cost per site appears once the billing token is set (a step above)."} Health: each site&apos;s own monitor, or for a site without one, its home page and import jobs.
         </p>
       </section>
+
+      <section id="search-test" className="mt-6 rounded-xl border border-ink-700 bg-ink-850 p-4">
+        <h2 className="text-sm font-semibold text-white">Compare search test (gate 8 Dec)</h2>
+        <div className="mt-2 space-y-1 text-sm text-slate-300">
+          {searchLines.map((l) => (
+            <p key={l}>{l}</p>
+          ))}
+        </div>
+        <p className="mt-2 text-[11px] text-slate-500">
+          compareempire.com/search, from Web Analytics (refreshed every three hours). Paid clicks are the pinned eBay row; earned is eBay sales tagged ce-search or ce-mcp. Go on 8 Dec if search earns more than its Vercel cost and paid clicks per 100 searches are at least half DexCompare&apos;s per 100 visits.
+        </p>
+      </section>
+
+      {abLines.length > 0 && (
+        <section id="ab-tests" className="mt-6 rounded-xl border border-ink-700 bg-ink-850 p-4">
+          <h2 className="text-sm font-semibold text-white">A/B tests, quick view (20 Nov to 3 Dec)</h2>
+          <div className="mt-2 space-y-1 text-sm text-slate-300">
+            {abLines.map((l) => (
+              <p key={l}>{l}</p>
+            ))}
+          </div>
+          <p className="mt-2 text-[11px] text-slate-500">
+            DexCompare and MTG Compare, inside the quick view only, 50/50, from Web Analytics (refreshed every three hours). Every figure is a share of the visits that opened a quick view; A is the site as it was. A test is won only at p under 0.05 on its first measure once the last day has passed.
+          </p>
+        </section>
+      )}
     </div>
   );
 }

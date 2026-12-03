@@ -25,7 +25,10 @@ test("the sealed QuickView pins eBay and TCGplayer the same way, open rows only,
   const src = readFileSync(new URL("../src/components/SealedQuickView.tsx", import.meta.url), "utf8");
   assert.match(src, /pinMarketplaces\(listings\.filter\(\(l\) => offerStock\(l\) === "open"\)\)/);
   assert.match(src, /pin\.tcgFirst \? \[pin\.tcgplayer, pin\.ebay\] : \[pin\.ebay, pin\.tcgplayer\]/);
-  assert.match(src, /\{!pin\.ebay && \(/);
+  assert.match(src, /!pin\.ebay && ebaySearchRow/);
+  // Owner, 2026-12-02: eBay and TCGplayer are the first rows of the one list on both surfaces, then Amazon, then the stores.
+  assert.doesNotMatch(src, /data-marketplaces/, "no separate Marketplaces label");
+  assert.ok(src.indexOf("{lead.map((l) => renderRow(l))}") < src.indexOf("{storeRows.map((l) => renderRow(l))}"), "marketplaces before the stores");
   assert.doesNotMatch(src, /Shown ?First/, "no wording about the order (owner, 2026-10-30)");
   assert.match(src, /const isBest = l === best;/, "Best price stays on the real cheapest");
 });

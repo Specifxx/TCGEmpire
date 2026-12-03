@@ -1,0 +1,1589 @@
+{
+ "note": "Eurozone shops our sister sites already list (Dex, MTG, TCG Prices, OP, Lorcana, YGO, Cyberpunk, Bandai, Gundam; 2026-11-26), minus the ones Rift tracks. scripts/store-candidates.ts reads each one's /collections.json for Riftbound collections; nothing is added to retailers.ts or sealed-stores.ts without a measured ADD. The US pool (2026-11-25) is in git history.",
+ "stores": [
+  {
+   "key": "1uprm",
+   "name": "1UP",
+   "base": "https://1uprm.com",
+   "country": "EU"
+  },
+  {
+   "key": "adcardcollectibles",
+   "name": "AdCard Collectibles",
+   "base": "https://adcardcollectibles.com",
+   "country": "EU"
+  },
+  {
+   "key": "aiegames",
+   "name": "Aie Games",
+   "base": "https://aie-games.be",
+   "country": "EU"
+  },
+  {
+   "key": "allyoucanplay",
+   "name": "All You Can Play",
+   "base": "https://allyoucanplay.eu",
+   "country": "EU"
+  },
+  {
+   "key": "animerch",
+   "name": "Animerch",
+   "base": "https://animerch.nl",
+   "country": "EU"
+  },
+  {
+   "key": "arcaneforge",
+   "name": "Arcane Forge",
+   "base": "https://arcaneforge.nl",
+   "country": "EU"
+  },
+  {
+   "key": "area151",
+   "name": "Area151",
+   "base": "https://area151.es",
+   "country": "EU"
+  },
+  {
+   "key": "ashtcg",
+   "name": "ASH TCG",
+   "base": "https://ash-tcg.com",
+   "country": "EU"
+  },
+  {
+   "key": "azcardtrading",
+   "name": "AZ Card  & Games",
+   "base": "https://azcardtrading.it",
+   "country": "EU"
+  },
+  {
+   "key": "baroncollections",
+   "name": "BaronCollections",
+   "base": "https://baroncollections.fr",
+   "country": "EU"
+  },
+  {
+   "key": "baruzcard",
+   "name": "Baruzcard.it",
+   "base": "https://baruzcard.it",
+   "country": "EU"
+  },
+  {
+   "key": "battlebear",
+   "name": "Battle Bear Trading Cards & Games",
+   "base": "https://battle-bear.de",
+   "country": "EU"
+  },
+  {
+   "key": "bayzing",
+   "name": "Bayzing",
+   "base": "https://bayzing.com",
+   "country": "EU"
+  },
+  {
+   "key": "beamcardshop",
+   "name": "Beam Card Shop",
+   "base": "https://beamcardshop.com",
+   "country": "EU"
+  },
+  {
+   "key": "bescards",
+   "name": "Bescards",
+   "base": "https://www.bescards.com",
+   "country": "EU"
+  },
+  {
+   "key": "biridama",
+   "name": "Biridama TCG",
+   "base": "https://www.biridama.pt",
+   "country": "EU"
+  },
+  {
+   "key": "blockhousegames",
+   "name": "Blockhouse Games",
+   "base": "https://blockhousegames.net",
+   "country": "EU"
+  },
+  {
+   "key": "boostertcg",
+   "name": "Booster - Trading Cards & more",
+   "base": "https://boostertcg.de",
+   "country": "EU"
+  },
+  {
+   "key": "boostrclub",
+   "name": "Boostrclub",
+   "base": "https://boostrclub.com",
+   "country": "EU"
+  },
+  {
+   "key": "boutiqueludik",
+   "name": "Ludik",
+   "base": "https://boutique-ludik.fr",
+   "country": "EU"
+  },
+  {
+   "key": "breakthecase",
+   "name": "BreakTheCase",
+   "base": "https://www.breakthecase.de",
+   "country": "EU"
+  },
+  {
+   "key": "brothersincards",
+   "name": "Brothers in Cards",
+   "base": "https://brothersincards.nl",
+   "country": "EU"
+  },
+  {
+   "key": "bsastore",
+   "name": "BSA Carte Collezionabili",
+   "base": "https://bsastore.it",
+   "country": "EU"
+  },
+  {
+   "key": "cardbinder",
+   "name": "Card-Binder",
+   "base": "https://card-binder.com",
+   "country": "EU"
+  },
+  {
+   "key": "cardcollector",
+   "name": "Card Collector",
+   "base": "https://card-collector.net",
+   "country": "EU"
+  },
+  {
+   "key": "cardhouse",
+   "name": "Card House Of The East",
+   "base": "https://card-house.nl",
+   "country": "EU"
+  },
+  {
+   "key": "cardknights",
+   "name": "Card-Knights",
+   "base": "https://card-knights.de",
+   "country": "EU"
+  },
+  {
+   "key": "cardbuddys",
+   "name": "Cardbuddys",
+   "base": "https://cardbuddys.de",
+   "country": "EU"
+  },
+  {
+   "key": "cardcapital",
+   "name": "CardCapital",
+   "base": "https://cardcapital.shop",
+   "country": "EU"
+  },
+  {
+   "key": "cardclub",
+   "name": "Card Club",
+   "base": "https://cardclub.de",
+   "country": "EU"
+  },
+  {
+   "key": "cardcollective",
+   "name": "Card Collective",
+   "base": "https://cardcollective.eu",
+   "country": "EU"
+  },
+  {
+   "key": "cardcorner",
+   "name": "Cardcorner",
+   "base": "https://cardcorner.at",
+   "country": "EU"
+  },
+  {
+   "key": "cardcosmos",
+   "name": "CardCosmos",
+   "base": "https://cardcosmos.de",
+   "country": "EU"
+  },
+  {
+   "key": "cardgames24",
+   "name": "cardgames24",
+   "base": "https://cardgames24.de",
+   "country": "EU"
+  },
+  {
+   "key": "cardgamestore",
+   "name": "Card Game Store",
+   "base": "https://cardgamestore.de",
+   "country": "EU"
+  },
+  {
+   "key": "cardgazer",
+   "name": "Cardgazer TCG",
+   "base": "https://cardgazertcg.de",
+   "country": "EU"
+  },
+  {
+   "key": "cardhome",
+   "name": "Cardhome",
+   "base": "https://cardhome.at",
+   "country": "EU"
+  },
+  {
+   "key": "cardhorizon",
+   "name": "Card Horizon",
+   "base": "https://cardhorizon.com",
+   "country": "EU"
+  },
+  {
+   "key": "cardsplace",
+   "name": "Cardsplace",
+   "base": "https://cardsplace.de",
+   "country": "EU"
+  },
+  {
+   "key": "cardverse",
+   "name": "Cardverse",
+   "base": "https://cardverse.it",
+   "country": "EU"
+  },
+  {
+   "key": "cardworld",
+   "name": "Cardworld",
+   "base": "https://cardworld.be",
+   "country": "EU"
+  },
+  {
+   "key": "cardyx",
+   "name": "CardyX",
+   "base": "https://cardyx.sk",
+   "country": "EU"
+  },
+  {
+   "key": "cardzone",
+   "name": "CardZone",
+   "base": "https://cardzone.es",
+   "country": "EU"
+  },
+  {
+   "key": "cartespokemon",
+   "name": "Cartes Pokémon",
+   "base": "https://cartespokemon.com",
+   "country": "EU"
+  },
+  {
+   "key": "ccncards",
+   "name": "CCN Cards",
+   "base": "https://ccncards.de",
+   "country": "EU"
+  },
+  {
+   "key": "cityof",
+   "name": "City Of Cards",
+   "base": "https://cityof.cards",
+   "country": "EU"
+  },
+  {
+   "key": "collectavenue",
+   "name": "Collect Avenue",
+   "base": "https://collect-avenue.com",
+   "country": "EU"
+  },
+  {
+   "key": "collectionmania",
+   "name": "Collection Mania",
+   "base": "https://www.collectionmania.ie",
+   "country": "EU"
+  },
+  {
+   "key": "collectorexpert",
+   "name": "Collector Expert",
+   "base": "https://collector-expert.de",
+   "country": "EU"
+  },
+  {
+   "key": "collectorstorecards",
+   "name": "Collector Store Cards",
+   "base": "https://collectorstorecards.it",
+   "country": "EU"
+  },
+  {
+   "key": "collgamers",
+   "name": "CollGamers",
+   "base": "https://collgamers.nl",
+   "country": "EU"
+  },
+  {
+   "key": "comicattack",
+   "name": "Comic Attack",
+   "base": "https://comic-attack.de",
+   "country": "EU"
+  },
+  {
+   "key": "completecollections",
+   "name": "Complete Collections",
+   "base": "https://www.completecollections.ie",
+   "country": "EU"
+  },
+  {
+   "key": "crispycards",
+   "name": "Crispy Cards",
+   "base": "https://crispycards.de",
+   "country": "EU"
+  },
+  {
+   "key": "daansshop",
+   "name": "Daans Shop Berkel",
+   "base": "https://daansshop.com",
+   "country": "EU"
+  },
+  {
+   "key": "dadiemattoncini",
+   "name": "Dadi e Mattoncini",
+   "base": "https://dadiemattoncini.it",
+   "country": "EU"
+  },
+  {
+   "key": "dateacard",
+   "name": "Date A Card",
+   "base": "https://dateacard.fr",
+   "country": "EU"
+  },
+  {
+   "key": "davidptcg",
+   "name": "DavidPTCG",
+   "base": "https://davidptcg.nl",
+   "country": "EU"
+  },
+  {
+   "key": "dctrading",
+   "name": "DC-Trading",
+   "base": "https://dctrading.at",
+   "country": "EU"
+  },
+  {
+   "key": "dedondersteen",
+   "name": "De Dondersteen",
+   "base": "https://de-dondersteen.nl",
+   "country": "EU"
+  },
+  {
+   "key": "debroergrot",
+   "name": "De Broergrot",
+   "base": "https://www.debroergrot.nl",
+   "country": "EU"
+  },
+  {
+   "key": "defconduezero",
+   "name": "DEFCON 2.0",
+   "base": "https://defconduezero.com",
+   "country": "EU"
+  },
+  {
+   "key": "deichcards",
+   "name": "Deichcards",
+   "base": "https://deichcards.de",
+   "country": "EU"
+  },
+  {
+   "key": "dennistheripper",
+   "name": "Dennis The Ripper",
+   "base": "https://www.dennistheripper.de",
+   "country": "EU"
+  },
+  {
+   "key": "discarded",
+   "name": "Discarded",
+   "base": "https://discarded.ie",
+   "country": "EU"
+  },
+  {
+   "key": "divinecards",
+   "name": "Divine Cards",
+   "base": "https://divine-cards.at",
+   "country": "EU"
+  },
+  {
+   "key": "donmazo",
+   "name": "Don Mazo",
+   "base": "https://donmazo.com",
+   "country": "EU"
+  },
+  {
+   "key": "dracaugames",
+   "name": "DracauGames",
+   "base": "https://www.dracaugames.com",
+   "country": "EU"
+  },
+  {
+   "key": "dragoncard",
+   "name": "The Dragoncard",
+   "base": "https://www.dragoncard.nl",
+   "country": "EU"
+  },
+  {
+   "key": "duelspoint",
+   "name": "Duels Point - Trading Card Games",
+   "base": "https://duelspoint.it",
+   "country": "EU"
+  },
+  {
+   "key": "dungeonstreet",
+   "name": "Dungeon Street",
+   "base": "https://dungeonstreet.com",
+   "country": "EU"
+  },
+  {
+   "key": "dutchtcgcompany",
+   "name": "DutchTCGCompany",
+   "base": "https://dutchtcgcompany.com",
+   "country": "EU"
+  },
+  {
+   "key": "eclipsetcg",
+   "name": "Eclipse TCG",
+   "base": "https://eclipsetcg.be",
+   "country": "EU"
+  },
+  {
+   "key": "elitestoretcg",
+   "name": "ELITESTORETCG",
+   "base": "https://elitestoretcg.com",
+   "country": "EU"
+  },
+  {
+   "key": "emeraldcardcave",
+   "name": "EmeraldCardCave",
+   "base": "https://emeraldcardcave.de",
+   "country": "EU"
+  },
+  {
+   "key": "engelfuss",
+   "name": "EngelFuẞ Verlag & Atelier",
+   "base": "https://engelfuss.com",
+   "country": "EU"
+  },
+  {
+   "key": "escamon",
+   "name": "Escamon",
+   "base": "https://www.escamon.de",
+   "country": "EU"
+  },
+  {
+   "key": "evlutcg",
+   "name": "Evolution TCG",
+   "base": "https://evlutcg.com",
+   "country": "EU"
+  },
+  {
+   "key": "exchangeplayinvest",
+   "name": "E.P.I.di moscatiello gian luca",
+   "base": "https://exchangeplayinvest.com",
+   "country": "EU"
+  },
+  {
+   "key": "factorycardstcg",
+   "name": "Factory Cards",
+   "base": "https://factorycardstcg.com",
+   "country": "EU"
+  },
+  {
+   "key": "fancytreasure",
+   "name": "FancyTreasure",
+   "base": "https://fancytreasure.de",
+   "country": "EU"
+  },
+  {
+   "key": "fantasiacards",
+   "name": "FantasiaCards",
+   "base": "https://fantasiacards.de",
+   "country": "EU"
+  },
+  {
+   "key": "feenturm",
+   "name": "Feenturm.de",
+   "base": "https://feenturm.de",
+   "country": "EU"
+  },
+  {
+   "key": "freakcorp",
+   "name": "FreakCorp",
+   "base": "https://freakcorp.com",
+   "country": "EU"
+  },
+  {
+   "key": "freakshowstore",
+   "name": "FREAKSHOW STORE GIRONA, SL",
+   "base": "https://freakshowstore.com",
+   "country": "EU"
+  },
+  {
+   "key": "fuhrioustc",
+   "name": "Fuhrious Tradingcards",
+   "base": "https://fuhrious-tc.shop",
+   "country": "EU"
+  },
+  {
+   "key": "fumetteriageco",
+   "name": "Fumetteria Geco",
+   "base": "https://fumetteriageco.it",
+   "country": "EU"
+  },
+  {
+   "key": "funside",
+   "name": "Funside Mantova",
+   "base": "https://funside.it",
+   "country": "EU"
+  },
+  {
+   "key": "gamersacademy",
+   "name": "Gamers Academy",
+   "base": "https://gamers-academy.org",
+   "country": "EU"
+  },
+  {
+   "key": "gamerzparadize",
+   "name": "GamerzParadize",
+   "base": "https://gamerzparadize.nl",
+   "country": "EU"
+  },
+  {
+   "key": "gamesalley",
+   "name": "Games Alley di Andrea Lancioni & Co SNC",
+   "base": "https://gamesalley.it",
+   "country": "EU"
+  },
+  {
+   "key": "gamesavenue",
+   "name": "Games Avenue",
+   "base": "https://gamesavenue.fr",
+   "country": "EU"
+  },
+  {
+   "key": "gameslink",
+   "name": "Games Link",
+   "base": "https://gameslink.gr",
+   "country": "EU"
+  },
+  {
+   "key": "gamestimeaversa",
+   "name": "Games Time Aversa",
+   "base": "https://gamestimeaversa.com",
+   "country": "EU"
+  },
+  {
+   "key": "geekfactorydeauville",
+   "name": "Geek Factory Touques",
+   "base": "https://geekfactorydeauville.fr",
+   "country": "EU"
+  },
+  {
+   "key": "geeksheaven",
+   "name": "Geeksheaven",
+   "base": "https://geeksheaven.de",
+   "country": "EU"
+  },
+  {
+   "key": "gemcards",
+   "name": "Gem Cards",
+   "base": "https://gemcards.de",
+   "country": "EU"
+  },
+  {
+   "key": "glitchless",
+   "name": "Glitchless Game Store",
+   "base": "https://glitchless.de",
+   "country": "EU"
+  },
+  {
+   "key": "godofcards",
+   "name": "God Of Cards",
+   "base": "https://godofcards.com",
+   "country": "EU"
+  },
+  {
+   "key": "goodiesstore",
+   "name": "GOODIES STORE",
+   "base": "https://goodies-store.fr",
+   "country": "EU"
+  },
+  {
+   "key": "goosegames",
+   "name": "Goose Games",
+   "base": "https://goose-games.de",
+   "country": "EU"
+  },
+  {
+   "key": "goretrogaming",
+   "name": "GoRetroGaming",
+   "base": "https://goretrogaming.com",
+   "country": "EU"
+  },
+  {
+   "key": "grancards",
+   "name": "GranCards",
+   "base": "https://grancards.com",
+   "country": "EU"
+  },
+  {
+   "key": "hallofgamestcg",
+   "name": "Hall of Games",
+   "base": "https://hallofgamestcg.de",
+   "country": "EU"
+  },
+  {
+   "key": "heartforcards",
+   "name": "Heartforcards",
+   "base": "https://heartforcards.com",
+   "country": "EU"
+  },
+  {
+   "key": "hikarudistribution",
+   "name": "Hikaru Distribution",
+   "base": "https://hikarudistribution.com",
+   "country": "EU"
+  },
+  {
+   "key": "hitechgames",
+   "name": "Hi-Tech Games",
+   "base": "https://www.hitechgames.it",
+   "country": "EU"
+  },
+  {
+   "key": "hobbyhub",
+   "name": "HobbyHub",
+   "base": "https://hobbyhub.gr",
+   "country": "EU"
+  },
+  {
+   "key": "homelands",
+   "name": "Homelands",
+   "base": "https://homelands.es",
+   "country": "EU"
+  },
+  {
+   "key": "iberiancollect",
+   "name": "Iberian Collect",
+   "base": "https://iberiancollect.com",
+   "country": "EU"
+  },
+  {
+   "key": "iconiccards",
+   "name": "ICONIC CARDS",
+   "base": "https://iconic-cards.it",
+   "country": "EU"
+  },
+  {
+   "key": "ikigaicomicstienda",
+   "name": "IKIGAI COMICS",
+   "base": "https://ikigaicomicstienda.com",
+   "country": "EU"
+  },
+  {
+   "key": "isengard",
+   "name": "Isengard Fantasy Shop",
+   "base": "https://isengard.com.cy",
+   "country": "EU"
+  },
+  {
+   "key": "itsmaxtoys",
+   "name": "ITSMAXTOYS",
+   "base": "https://itsmaxtoys.nl",
+   "country": "EU"
+  },
+  {
+   "key": "jjcollection",
+   "name": "JJ Collection",
+   "base": "https://www.jjcollection.es",
+   "country": "EU"
+  },
+  {
+   "key": "kaibacards",
+   "name": "Kaiba Cards",
+   "base": "https://kaibacards.at",
+   "country": "EU"
+  },
+  {
+   "key": "kaiofcards",
+   "name": "Kai of Cards",
+   "base": "https://kaiofcards.com",
+   "country": "EU"
+  },
+  {
+   "key": "kaizencards",
+   "name": "Kaizen Cards",
+   "base": "https://kaizencards.de",
+   "country": "EU"
+  },
+  {
+   "key": "kardsgreifswald",
+   "name": "KARDS Greifswald",
+   "base": "https://kardsgreifswald.de",
+   "country": "EU"
+  },
+  {
+   "key": "kardz",
+   "name": "Kardz.eu",
+   "base": "https://kardz.eu",
+   "country": "EU"
+  },
+  {
+   "key": "kartenmeier",
+   "name": "Kartenmeier",
+   "base": "https://kartenmeier.de",
+   "country": "EU"
+  },
+  {
+   "key": "kazuma",
+   "name": "Kazuma Ravenna",
+   "base": "https://kazuma.it",
+   "country": "EU"
+  },
+  {
+   "key": "kingcards",
+   "name": "King Cards",
+   "base": "https://kingcards.nl",
+   "country": "EU"
+  },
+  {
+   "key": "koffiespel",
+   "name": "Koffie & Spel",
+   "base": "https://koffie-spel.be",
+   "country": "EU"
+  },
+  {
+   "key": "konobacards",
+   "name": "Konoba Cards",
+   "base": "https://konobacards.fr",
+   "country": "EU"
+  },
+  {
+   "key": "laboutiquedelsobre",
+   "name": "La Boutique del Sobre",
+   "base": "https://www.laboutiquedelsobre.com",
+   "country": "EU"
+  },
+  {
+   "key": "laescotillajuegos",
+   "name": "La Escotilla",
+   "base": "https://laescotillajuegos.com",
+   "country": "EU"
+  },
+  {
+   "key": "lagildastore",
+   "name": "La Gilda di Busto",
+   "base": "https://lagildastore.it",
+   "country": "EU"
+  },
+  {
+   "key": "lairosshop",
+   "name": "Lairo's Shop",
+   "base": "https://lairos.shop",
+   "country": "EU"
+  },
+  {
+   "key": "laliane",
+   "name": "L'ALIANE",
+   "base": "https://laliane.com",
+   "country": "EU"
+  },
+  {
+   "key": "lantredepo",
+   "name": "L'Antre de Po",
+   "base": "https://lantredepo.com",
+   "country": "EU"
+  },
+  {
+   "key": "laregledujeu",
+   "name": "La regle du jeu",
+   "base": "https://laregledujeu.fr",
+   "country": "EU"
+  },
+  {
+   "key": "laroccadelwargaming",
+   "name": "La Rocca Del Wargaming",
+   "base": "https://laroccadelwargaming.it",
+   "country": "EU"
+  },
+  {
+   "key": "lebarjeu",
+   "name": "Le Bar'Jeu",
+   "base": "https://lebarjeu.fr",
+   "country": "EU"
+  },
+  {
+   "key": "lemantcg",
+   "name": "Leman TCG",
+   "base": "https://lemantcg.fr",
+   "country": "EU"
+  },
+  {
+   "key": "lepotoryko",
+   "name": "LE POTO RYKO",
+   "base": "https://lepotoryko.fr",
+   "country": "EU"
+  },
+  {
+   "key": "lesdesmaskes",
+   "name": "Les Dés Maskés",
+   "base": "https://lesdesmaskes.fr",
+   "country": "EU"
+  },
+  {
+   "key": "lmshandel",
+   "name": "lms-handel",
+   "base": "https://lms-handel.de",
+   "country": "EU"
+  },
+  {
+   "key": "lootboxjeux",
+   "name": "Lootbox",
+   "base": "https://lootboxjeux.fr",
+   "country": "EU"
+  },
+  {
+   "key": "lorenzone",
+   "name": "LorenZone",
+   "base": "https://lorenzone.fr",
+   "country": "EU"
+  },
+  {
+   "key": "lotusvalley",
+   "name": "Lotus Valley",
+   "base": "https://lotusvalley.pt",
+   "country": "EU"
+  },
+  {
+   "key": "luckydice",
+   "name": "Lucky Dice",
+   "base": "https://luckydice.it",
+   "country": "EU"
+  },
+  {
+   "key": "ludisphere",
+   "name": "Ludisphere",
+   "base": "https://ludisphere.fr",
+   "country": "EU"
+  },
+  {
+   "key": "mabasso",
+   "name": "MaBasso",
+   "base": "https://mabasso.com",
+   "country": "EU"
+  },
+  {
+   "key": "madridnortetcg",
+   "name": "Madrid Norte TCG",
+   "base": "https://madridnortetcg.com",
+   "country": "EU"
+  },
+  {
+   "key": "magicomens",
+   "name": "Magic Omens",
+   "base": "https://magicomens.com",
+   "country": "EU"
+  },
+  {
+   "key": "magictraders",
+   "name": "Magic Traders",
+   "base": "https://magictraders.nl",
+   "country": "EU"
+  },
+  {
+   "key": "manamecha",
+   "name": "Mana Mecha",
+   "base": "https://manamecha.fr",
+   "country": "EU"
+  },
+  {
+   "key": "manatrust",
+   "name": "ManaTrust",
+   "base": "https://manatrust.com",
+   "country": "EU"
+  },
+  {
+   "key": "manavortex",
+   "name": "MANA VORTEX SHOP",
+   "base": "https://manavortex.es",
+   "country": "EU"
+  },
+  {
+   "key": "manuelpoke3",
+   "name": "manuelpoke3",
+   "base": "https://manuelpoke3.it",
+   "country": "EU"
+  },
+  {
+   "key": "mazeek",
+   "name": "Mazeek di Andrea Fiore ",
+   "base": "https://mazeek.it",
+   "country": "EU"
+  },
+  {
+   "key": "mbforce",
+   "name": "MB-Force",
+   "base": "https://mb-force.de",
+   "country": "EU"
+  },
+  {
+   "key": "mcgillicuddystoyshopx",
+   "name": "McGillicuddy's Toy Shop",
+   "base": "https://mcgillicuddystoyshop.com",
+   "country": "EU"
+  },
+  {
+   "key": "mcgillicuddystoyshop",
+   "name": "McGillicuddy's Toy Shop",
+   "base": "https://mcgillicuddystoyshop.ie",
+   "country": "EU"
+  },
+  {
+   "key": "mentalvaultgames",
+   "name": "Mental Vault",
+   "base": "https://mentalvaultgames.com",
+   "country": "EU"
+  },
+  {
+   "key": "metamorfo",
+   "name": "Metamorfo (Santiago Palacios)",
+   "base": "https://metamorfo.es",
+   "country": "EU"
+  },
+  {
+   "key": "metamorphcenter",
+   "name": "Metamorph Center",
+   "base": "https://metamorphcenter.com",
+   "country": "EU"
+  },
+  {
+   "key": "mikiscardshop",
+   "name": "Miki's Card Shop",
+   "base": "https://mikiscardshop.at",
+   "country": "EU"
+  },
+  {
+   "key": "miraicards",
+   "name": "Mirai Cards Portugal",
+   "base": "https://miraicards.pt",
+   "country": "EU"
+  },
+  {
+   "key": "mistcards",
+   "name": "MIST Cards",
+   "base": "https://mistcards.nl",
+   "country": "EU"
+  },
+  {
+   "key": "misticards",
+   "name": "MistiCards",
+   "base": "https://misticards.com",
+   "country": "EU"
+  },
+  {
+   "key": "mocards",
+   "name": "MoCards",
+   "base": "https://mocards.de",
+   "country": "EU"
+  },
+  {
+   "key": "mojocards",
+   "name": "Mojo Cards",
+   "base": "https://mojocards.nl",
+   "country": "EU"
+  },
+  {
+   "key": "moonshadow",
+   "name": "Moon-Shadow Store",
+   "base": "https://moon-shadow.de",
+   "country": "EU"
+  },
+  {
+   "key": "mrcollect",
+   "name": "Poke Planet (Mr Collect)",
+   "base": "https://mr-collect.de",
+   "country": "EU"
+  },
+  {
+   "key": "mucollectibles",
+   "name": "MuCollectibles",
+   "base": "https://www.mucollectibles.de",
+   "country": "EU"
+  },
+  {
+   "key": "mulligantcg",
+   "name": "Mulligan TCG Shop",
+   "base": "https://mulligantcg.com",
+   "country": "EU"
+  },
+  {
+   "key": "mytradingcards",
+   "name": "Sit and Game by My-Tradingcards",
+   "base": "https://my-tradingcards.de",
+   "country": "EU"
+  },
+  {
+   "key": "mysticaltavern",
+   "name": "The Mystical Tavern",
+   "base": "https://mysticaltavern.com",
+   "country": "EU"
+  },
+  {
+   "key": "nerdbank",
+   "name": "Spielewelt",
+   "base": "https://nerdbank.de",
+   "country": "EU"
+  },
+  {
+   "key": "nextgentcg",
+   "name": "NextGen TCG",
+   "base": "https://nextgen-tcg.de",
+   "country": "EU"
+  },
+  {
+   "key": "ninpostore",
+   "name": "Ninpo Store",
+   "base": "https://ninpostore.com",
+   "country": "EU"
+  },
+  {
+   "key": "ohmygame",
+   "name": "Oh My Game",
+   "base": "https://ohmygame.fi",
+   "country": "EU"
+  },
+  {
+   "key": "onepiececardsfr",
+   "name": "Boutique Carte One Piece (onepiece-cards.com)",
+   "base": "https://onepiece-cards.com",
+   "country": "EU"
+  },
+  {
+   "key": "onitcgcard",
+   "name": "ONITCGCARD",
+   "base": "https://onitcgcard.com",
+   "country": "EU"
+  },
+  {
+   "key": "oportogg",
+   "name": "OportoGG",
+   "base": "https://oportogg.com",
+   "country": "EU"
+  },
+  {
+   "key": "opssmarket",
+   "name": "OPSS Market",
+   "base": "https://opssmarket.com",
+   "country": "EU"
+  },
+  {
+   "key": "orksendorks",
+   "name": "Orks & Dorks",
+   "base": "https://orksendorks.nl",
+   "country": "EU"
+  },
+  {
+   "key": "otakura",
+   "name": "Otakura",
+   "base": "https://otakura.com",
+   "country": "EU"
+  },
+  {
+   "key": "outpostbrussels",
+   "name": "Outpost Brussels",
+   "base": "https://outpostbrussels.be",
+   "country": "EU"
+  },
+  {
+   "key": "ozjuegos",
+   "name": "OZ JUEGOS",
+   "base": "https://ozjuegos.com",
+   "country": "EU"
+  },
+  {
+   "key": "panterland",
+   "name": "Panterland",
+   "base": "https://panterland.be",
+   "country": "EU"
+  },
+  {
+   "key": "peeronline",
+   "name": "Peer Online Shop",
+   "base": "https://www.peer-online.de",
+   "country": "EU"
+  },
+  {
+   "key": "pelikrypta",
+   "name": "Ikamaan Pelikrypta/Ikamaa Oy",
+   "base": "https://pelikrypta.fi",
+   "country": "EU"
+  },
+  {
+   "key": "phoenixfeather",
+   "name": "Phoenix Feather",
+   "base": "https://phoenix-feather.eu",
+   "country": "EU"
+  },
+  {
+   "key": "pikamon",
+   "name": "Pikamon",
+   "base": "https://pikamon.eu",
+   "country": "EU"
+  },
+  {
+   "key": "pkmwinkel",
+   "name": "PKMWinkel",
+   "base": "https://www.pkmwinkel.nl",
+   "country": "EU"
+  },
+  {
+   "key": "planeswalkers",
+   "name": "Planeswalkers Valencia",
+   "base": "https://planeswalkers.shop",
+   "country": "EU"
+  },
+  {
+   "key": "playmaniac",
+   "name": "Play-Maniac",
+   "base": "https://www.play-maniac.de",
+   "country": "EU"
+  },
+  {
+   "key": "plugstarsath",
+   "name": "Plugstars Ath",
+   "base": "https://plugstarsath.com",
+   "country": "EU"
+  },
+  {
+   "key": "pokepower",
+   "name": "PokePower",
+   "base": "https://poke-power.eu",
+   "country": "EU"
+  },
+  {
+   "key": "pokebundles",
+   "name": "Pokebundles",
+   "base": "https://www.pokebundles.ie",
+   "country": "EU"
+  },
+  {
+   "key": "pokeca",
+   "name": "Pokeca",
+   "base": "https://pokeca.nl",
+   "country": "EU"
+  },
+  {
+   "key": "slabstore",
+   "name": "Slabstore",
+   "base": "https://pokecardsstore.it",
+   "country": "EU"
+  },
+  {
+   "key": "pokechest",
+   "name": "PokeChest",
+   "base": "https://pokechest.at",
+   "country": "EU"
+  },
+  {
+   "key": "pokefamily",
+   "name": "PokeFamily",
+   "base": "https://pokefamily.nl",
+   "country": "EU"
+  },
+  {
+   "key": "pokemillon",
+   "name": "PokeMillon",
+   "base": "https://www.pokemillon.com",
+   "country": "EU"
+  },
+  {
+   "key": "pokestock",
+   "name": "Pokestock",
+   "base": "https://pokestock.com",
+   "country": "EU"
+  },
+  {
+   "key": "poneglyphcards",
+   "name": "PoneglyphCards",
+   "base": "https://poneglyphcards.it",
+   "country": "EU"
+  },
+  {
+   "key": "primeprotector",
+   "name": "Prime Protector",
+   "base": "https://primeprotector.at",
+   "country": "EU"
+  },
+  {
+   "key": "pruckis",
+   "name": "Prückis Cards",
+   "base": "https://pruckis.de",
+   "country": "EU"
+  },
+  {
+   "key": "psydeck",
+   "name": "Psydeck TCG",
+   "base": "https://psydeck.com",
+   "country": "EU"
+  },
+  {
+   "key": "pushdichtcg",
+   "name": "Pushdich TCG",
+   "base": "https://www.pushdich-tcg.de",
+   "country": "EU"
+  },
+  {
+   "key": "racoonrises",
+   "name": "Zum Waschbaeren",
+   "base": "https://racoon-rises.com",
+   "country": "EU"
+  },
+  {
+   "key": "rarecards",
+   "name": "RareCards",
+   "base": "https://rarecards.nl",
+   "country": "EU"
+  },
+  {
+   "key": "recollectibles",
+   "name": "ReCollectibles",
+   "base": "https://recollectibles.de",
+   "country": "EU"
+  },
+  {
+   "key": "relictcg",
+   "name": "Relic",
+   "base": "https://relictcg.com",
+   "country": "EU"
+  },
+  {
+   "key": "riplay",
+   "name": "RiPlay",
+   "base": "https://ri-play.com",
+   "country": "EU"
+  },
+  {
+   "key": "ronintcg",
+   "name": "Ronin il Covo dei Samurai",
+   "base": "https://ronintcg.it",
+   "country": "EU"
+  },
+  {
+   "key": "sgames",
+   "name": "S-Games",
+   "base": "https://s-games.at",
+   "country": "EU"
+  },
+  {
+   "key": "sarumangames",
+   "name": "Saruman Games SC",
+   "base": "https://sarumangames.es",
+   "country": "EU"
+  },
+  {
+   "key": "secretwonderscollectibles",
+   "name": "Secret Wonders Collectibles",
+   "base": "https://secretwonderscollectibles.be",
+   "country": "EU"
+  },
+  {
+   "key": "sephigames",
+   "name": "SephiGames",
+   "base": "https://sephigames.com",
+   "country": "EU"
+  },
+  {
+   "key": "shoguntcg",
+   "name": "Shogun TCG",
+   "base": "https://www.shoguntcg.nl",
+   "country": "EU"
+  },
+  {
+   "key": "loufoque",
+   "name": "Loufoque",
+   "base": "https://shop.loufoque.fr",
+   "country": "EU"
+  },
+  {
+   "key": "side7",
+   "name": "Side7",
+   "base": "https://side7.nl",
+   "country": "EU"
+  },
+  {
+   "key": "skupisve",
+   "name": "Skupi sve",
+   "base": "https://skupisve.hr",
+   "country": "EU"
+  },
+  {
+   "key": "speldorado",
+   "name": "Speldorado",
+   "base": "https://speldorado.com",
+   "country": "EU"
+  },
+  {
+   "key": "spelenmeer",
+   "name": "Spel en Meer",
+   "base": "https://spelenmeer.nl",
+   "country": "EU"
+  },
+  {
+   "key": "spieles",
+   "name": "spiel-es.de",
+   "base": "https://spiel-es.de",
+   "country": "EU"
+  },
+  {
+   "key": "spieleheldtcg",
+   "name": "Spieleheld TCG",
+   "base": "https://spieleheldtcg.at",
+   "country": "EU"
+  },
+  {
+   "key": "spielewelt",
+   "name": "Spielewelt Amberg",
+   "base": "https://spielewelt.de",
+   "country": "EU"
+  },
+  {
+   "key": "sunnystore",
+   "name": "Sunnystore",
+   "base": "https://sunnystore.es",
+   "country": "EU"
+  },
+  {
+   "key": "superelfcards",
+   "name": "Superelf Cards",
+   "base": "https://superelf-cards.de",
+   "country": "EU"
+  },
+  {
+   "key": "swagykarp",
+   "name": "Swagykarp",
+   "base": "https://swagykarp.fi",
+   "country": "EU"
+  },
+  {
+   "key": "tavernadelgargoyle",
+   "name": "Taverna del Gargoyle",
+   "base": "https://tavernadelgargoyle.it",
+   "country": "EU"
+  },
+  {
+   "key": "tcggarden",
+   "name": "TCG Garden",
+   "base": "https://tcg-garden.myshopify.com",
+   "country": "EU"
+  },
+  {
+   "key": "otakuyatcg",
+   "name": "OTAKUYA TCG",
+   "base": "https://tcg.otakuya.es",
+   "country": "EU"
+  },
+  {
+   "key": "tcgfamily",
+   "name": "TCGFAMILY",
+   "base": "https://tcgfamily.nl",
+   "country": "EU"
+  },
+  {
+   "key": "tcgking",
+   "name": "TCG King",
+   "base": "https://tcgking.nl",
+   "country": "EU"
+  },
+  {
+   "key": "tcglegends",
+   "name": "TCG Legends",
+   "base": "https://tcglegends.nl",
+   "country": "EU"
+  },
+  {
+   "key": "tcgplatform",
+   "name": "TCG Platform",
+   "base": "https://tcgplatform.nl",
+   "country": "EU"
+  },
+  {
+   "key": "tcgreus",
+   "name": "TcgReus",
+   "base": "https://www.tcgreus.nl",
+   "country": "EU"
+  },
+  {
+   "key": "tcgsphere",
+   "name": "TCG Sphere",
+   "base": "https://tcgsphere.fr",
+   "country": "EU"
+  },
+  {
+   "key": "tcgstar",
+   "name": "TCG STAR",
+   "base": "https://tcgstar.eu",
+   "country": "EU"
+  },
+  {
+   "key": "tcgstars",
+   "name": "TCG Stars",
+   "base": "https://www.tcgstars.nl",
+   "country": "EU"
+  },
+  {
+   "key": "tcgtavern",
+   "name": "TCG Tavern",
+   "base": "https://tcgtavern.de",
+   "country": "EU"
+  },
+  {
+   "key": "tcgviert",
+   "name": "TCGViert",
+   "base": "https://tcgviert.com",
+   "country": "EU"
+  },
+  {
+   "key": "teamlunti",
+   "name": "Team Lunti Trading Cards",
+   "base": "https://teamlunti.de",
+   "country": "EU"
+  },
+  {
+   "key": "templarsarena",
+   "name": "Templars Arena",
+   "base": "https://templarsarena.com",
+   "country": "EU"
+  },
+  {
+   "key": "thehouseofgames",
+   "name": "House of Games",
+   "base": "https://thehouseofgames.eu",
+   "country": "EU"
+  },
+  {
+   "key": "thelabgamestore",
+   "name": "The Lab Game Store",
+   "base": "https://thelabgamestore.com",
+   "country": "EU"
+  },
+  {
+   "key": "threestonesgames",
+   "name": "Three Stones Games",
+   "base": "https://threestonesgames.com",
+   "country": "EU"
+  },
+  {
+   "key": "tierra616",
+   "name": "Tierra616",
+   "base": "https://tierra616.es",
+   "country": "EU"
+  },
+  {
+   "key": "tkcollectibles",
+   "name": "TKCollectibles",
+   "base": "https://www.tkcollectibles.it",
+   "country": "EU"
+  },
+  {
+   "key": "tobistoys",
+   "name": "Tobis Toys",
+   "base": "https://tobistoys.de",
+   "country": "EU"
+  },
+  {
+   "key": "todohits",
+   "name": "TodoHits",
+   "base": "https://todohits.com",
+   "country": "EU"
+  },
+  {
+   "key": "topdeck",
+   "name": "TopDeck",
+   "base": "https://topdeck.es",
+   "country": "EU"
+  },
+  {
+   "key": "toytreasure",
+   "name": "Toy Treasure",
+   "base": "https://toy-treasure.com",
+   "country": "EU"
+  },
+  {
+   "key": "tradehunter",
+   "name": "Trade Hunter",
+   "base": "https://tradehunter.fr",
+   "country": "EU"
+  },
+  {
+   "key": "tradingtoys",
+   "name": "Trading Toys",
+   "base": "https://www.tradingtoys.de",
+   "country": "EU"
+  },
+  {
+   "key": "treasurehubtcg",
+   "name": "TreasureHub TCG",
+   "base": "https://treasurehubtcg.com",
+   "country": "EU"
+  },
+  {
+   "key": "tsukicenter",
+   "name": "Tsuki Center",
+   "base": "https://tsukicenter.com",
+   "country": "EU"
+  },
+  {
+   "key": "underpaidcollectibles",
+   "name": "Underpaid Collectibles",
+   "base": "https://underpaidcollectibles.com",
+   "country": "EU"
+  },
+  {
+   "key": "varietycards",
+   "name": "Variety Cards",
+   "base": "https://variety-cards.de",
+   "country": "EU"
+  },
+  {
+   "key": "vaultofdelights",
+   "name": "Vault of Delights",
+   "base": "https://vaultofdelights.com",
+   "country": "EU"
+  },
+  {
+   "key": "vegastore",
+   "name": "VegaStore",
+   "base": "https://www.vegastore.fr",
+   "country": "EU"
+  },
+  {
+   "key": "venturacardgames",
+   "name": "Ventura Games",
+   "base": "https://venturacardgames.com",
+   "country": "EU"
+  },
+  {
+   "key": "versusgamecenter",
+   "name": "Versus Gamecenter Lisboa",
+   "base": "https://versusgamecenter.pt",
+   "country": "EU"
+  },
+  {
+   "key": "welpietoys",
+   "name": "Welpie Toys (Corio Center)",
+   "base": "https://welpietoys.nl",
+   "country": "EU"
+  },
+  {
+   "key": "yonkotcg",
+   "name": "Yonko TCG",
+   "base": "https://yonko-tcg.de",
+   "country": "EU"
+  },
+  {
+   "key": "zillerstore",
+   "name": "Zillerstore",
+   "base": "https://zillerstore.it",
+   "country": "EU"
+  },
+  {
+   "key": "zukacards",
+   "name": "ZukaCards",
+   "base": "https://zukacards.com",
+   "country": "EU"
+  }
+ ]
+}

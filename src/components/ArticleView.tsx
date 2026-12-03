@@ -1,6 +1,10 @@
 import { Fragment } from "react";
+import { SetRevealsStrip } from "@/components/sets/RadianceReveals";
+import { getLegacyReveals } from "@/lib/radiance-reveals";
+import { LEGACY_TOTAL_CARDS } from "@/lib/sets/legacy";
 import { TcgplayerPicks } from "@/components/TcgplayerPicks";
 import Link from "next/link";
+import { PageTrail } from "@/components/PageTrail";
 import type { Article, ArticleCloseUp, ArticleEmbed } from "@/lib/articles";
 import { ARTICLES } from "@/lib/articles";
 import { prisma } from "@/lib/db";
@@ -24,6 +28,8 @@ import { ArticleToc } from "./ArticleToc";
 import { ArticleFaq } from "./ArticleFaq";
 import { ArticleShare } from "./ArticleShare";
 import { ArticleTopValue } from "./ArticleTopValue";
+import { UsCheapestRow } from "./UsCheapestRow";
+import { getUsRowPick } from "@/lib/us-row-pick";
 import { Picture } from "./Picture";
 import { getPopularCards } from "@/lib/cheapest-cards";
 import { ScrollDepthTracker } from "./ScrollDepthTracker";
@@ -343,6 +349,8 @@ export async function ArticleView({ article }: { article: Article }) {
   // Every legacy-tagged post until Legacy's street date (lib/sets/legacy.ts).
   // Never both: a post tagged for both sets keeps Radiance's block.
   const legacyCta = !preorderCta && carriesLegacyPreorderCta(article);
+  // A spoilers post's live reveal strip, placed with [[reveals]] (2026-11-27).
+  const reveals = article.reveals === "legacy" ? await getLegacyReveals(DEFAULT_COUNTRY, 86400) : null;
   const radianceAlertOpen = !!setByCode(RADIANCE_SET_CODE)?.comingSoon;
   // Radiance posts lead with "Follow the chase cards" instead of the email box
   // (2026-10-16 growth pass, components/ChaseWatchCta.tsx): their readers came
@@ -369,7 +377,7 @@ export async function ArticleView({ article }: { article: Article }) {
   // the viewer's market. Resolved here, at ISR render time.
   const mentions = await resolveArticleCardMentions(article.body);
   const cards = mentions.cards;
-  const bodyParts = mentions.body.split(/^\[\[(embed|closeup|shop)(?::(\d+))?\]\]$/m);
+  const bodyParts = mentions.body.split(/^\[\[(embed|closeup|shop|reveals)(?::(\d+))?\]\]$/m);
   const placed = new Set<number>();
   for (let i = 1; i < bodyParts.length; i += 3) {
     if (bodyParts[i] === "embed") placed.add(parseInt(bodyParts[i + 1], 10));
@@ -383,6 +391,8 @@ export async function ArticleView({ article }: { article: Article }) {
   const toc = extractToc(article.body);
   const bodyHasFaqSection = /^##+ .*\bFAQ\b/m.test(article.body);
   const isGuide = article.category === "guide";
+  // The US buy-row A/B (lib/us-row.ts) runs on blog posts only.
+  const usRowPick = isGuide ? null : await getUsRowPick();
   const backHref = isGuide ? "/guides" : "/blog";
   const backLabel = isGuide ? "All guides" : "All posts";
 
@@ -472,18 +482,18 @@ export async function ArticleView({ article }: { article: Article }) {
         }}
       />
 
-      <Link href={backHref} className="mb-4 inline-flex items-center gap-1 text-sm text-slate-400 hover:text-white">
-        ← {backLabel}
-      </Link>
+      {/* One page header across page types (2026-11-14): the visible trail matches breadcrumbLd above. "← All
+          guides" / "← All posts" stays at the foot of the article. */}
+      <PageTrail trail={[{ name: isGuide ? "Guides" : "Blog", href: backHref }]} className="mb-3" />
 
-      <div className="mb-2 flex flex-wrap gap-1.5">
+      <div className="mb-3 flex flex-wrap gap-1.5">
         {article.tags.map((t) => (
           <span key={t} className="chip bg-ink-800 text-slate-400">{t}</span>
         ))}
       </div>
 
       <h1 className="text-3xl font-extrabold leading-tight text-white">{article.title}</h1>
-      <div className="mt-2 text-sm text-slate-500">
+      <div className="mt-3 text-sm text-slate-500">
         {/* The byline links to a real author page with a real bio, and to the
             editorial policy. Anonymous long-form content at scale is one of the
             strongest "machine-generated" signals a reviewer looks for. */}
@@ -513,9 +523,16 @@ export async function ArticleView({ article }: { article: Article }) {
           the H1 (lib/banlist.ts). */}
       {article.slug === BANLIST_SLUG && <BanListTable />}
 
-      <div className="mt-3">
+      <div className="mt-4">
         <ArticleShare url={articleUrl} title={article.title} />
       </div>
+
+      {/* "Cheapest in the US now" (US buy-row A/B from 3 Dec): US visitors only, browser only, half of them. */}
+      {!isGuide && (
+        <div className="mt-4">
+          <UsCheapestRow pick={usRowPick} page="blog" />
+        </div>
+      )}
 
       {/* Featured image. `priority` because on an article this IS the LCP element,
           and <Picture> serves it as AVIF/WebP with explicit intrinsic dimensions
@@ -606,6 +623,20 @@ export async function ArticleView({ article }: { article: Article }) {
           if (i % 3 === 0) return part.trim() ? <Markdown key={i} content={part} cards={cards} /> : null;
           if (i % 3 === 2) return null; // the index token — consumed with its kind below
           const n = parseInt(bodyParts[i + 1], 10);
+          if (part === "reveals") {
+            return reveals ? (
+              <div key={i} className="my-6">
+                <SetRevealsStrip
+                  data={reveals}
+                  setName="Legacy"
+                  total={LEGACY_TOTAL_CARDS}
+                  logHref="/sets/legacy"
+                  logLabel="Every revealed Legacy card on the set page →"
+                  emptyNote="No Legacy card has been revealed yet. Previews start at Convergence Fest on 13 December 2026; this list fills the day Riot shows each card."
+                />
+              </div>
+            ) : null;
+          }
           if (part === "shop") {
             return article.shop && article.shop.length > 0 ? (
               <ArticleShopStrip key={i} items={article.shop} placement="inline" />

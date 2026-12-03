@@ -26,7 +26,9 @@ export interface MarketRow {
   lastSeen: string; // ISO — timeAgo() accepts strings
   buyHref: string; // affiliate-tagged outbound URL (country-independent)
   policyUrl: string | null; // store shipping-policy page, when verified
-  storeUrl?: string | null; // the store's own listing URL, for the store thumbs (components/StoreVote.tsx)
+  // The store's own listing URL, for the store thumbs (components/StoreVote.tsx). Left OUT when it is
+  // buyHref minus our utm tags (the server checks it is exactly that): read it through rowStoreUrl().
+  storeUrl?: string | null;
 }
 
 export interface ComputedRow extends MarketRow {
@@ -127,16 +129,13 @@ export function computeMarket(rows: MarketRow[], country: Country): MarketView {
  * ranking itself, `lowest`, the headline, CardTopBuy, the sticky bar and the
  * JSON-LD all keep reading `prices`, so the cheapest is still the cheapest.
  */
-/**
- * The pinned rows' outlines (owner, 2026-11-06: eBay and Amazon rows work exactly like a store row, "sit on the very
- * top. And it has a different colored outline"): eBay green, Amazon amber. Inset, so the row keeps its layout.
- */
+/** The rows' marks. Since 2026-11-12 (owner: "too many colors … all the colored rows") the pinned eBay, Fetch and Amazon rows
+ *  carry no outline: their place on top and their "Ad" tag tell them apart. The cheapest row keeps the one mark, a green edge
+ *  (green is the colour of money here); it still wins over eBay's when eBay is itself the cheapest. */
 export const PIN_OUTLINE = {
-  ebay: "rounded-lg outline outline-2 -outline-offset-2 outline-[#16a34a]",
-  amazon: "rounded-lg outline outline-2 -outline-offset-2 outline-[#f59e0b]",
-  // The cheapest row (owner, 2026-11-07: "the cheapest listing should also have an outline too"): sky blue, so it never
-  // reads as eBay's green or Amazon's amber. It wins over eBay's outline when eBay is itself the cheapest.
-  cheapest: "rounded-lg outline outline-2 -outline-offset-2 outline-[#0ea5e9]",
+  ebay: "",
+  amazon: "",
+  cheapest: "rounded-lg shadow-[inset_3px_0_0_#16a34a]",
 } as const;
 
 /** The outline a price row wears: the cheapest row's first, else eBay's when the row is the pinned eBay row. */
@@ -162,8 +161,7 @@ export function pinMarketplaces<T extends { retailer: string; priceCents: number
  * partner that pays about 2.5 times more per click to the second row.
  */
 export function tcgplayerLeads(_ebay?: { priceCents: number } | null, _tcgplayer?: { priceCents: number } | null): boolean {
-  // Since 2026-11-06 eBay always leads (owner: eBay and Amazon rows "sit on the very top",
-  // eBay first, Amazon second), so TCGplayer never goes above it. Kept as a function so
+  // Owner, 2026-11-17 (final): eBay first, then TCGplayer, then Amazon, so TCGplayer never goes above eBay. Kept as a function so
   // every caller's `tcgFirst` branch stays one switch.
   return false;
 }
@@ -261,4 +259,31 @@ export function stockElsewhere(
     markets: found.length,
     first: found[0].place,
   };
+}
+
+const UTM_TAGS = ["utm_source", "utm_medium", "utm_campaign"] as const;
+
+/** `href` without the three utm tags affiliateUrl() adds to a store with no programme. Pure. */
+export function withoutUtm(href: string): string | null {
+  try {
+    const u = new URL(href);
+    for (const k of UTM_TAGS) u.searchParams.delete(k);
+    return u.toString();
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * A row's store listing URL. The card page leaves `storeUrl` out of a row whose buyHref is
+ * that URL plus our utm tags and nothing else: 147 rows on six markets repeated ~14 KB of
+ * URLs in the page payload (site review X2, 2026-11-10). Pure.
+ */
+export function rowStoreUrl(r: Pick<MarketRow, "storeUrl" | "buyHref">): string | null | undefined {
+  return r.storeUrl !== undefined ? r.storeUrl : withoutUtm(r.buyHref);
+}
+
+/** The `storeUrl` field to serialize: omitted (undefined) when rowStoreUrl() rebuilds it exactly. */
+export function packedStoreUrl(storeUrl: string, buyHref: string): string | undefined {
+  return buyHref !== storeUrl && withoutUtm(buyHref) === storeUrl ? undefined : storeUrl;
 }

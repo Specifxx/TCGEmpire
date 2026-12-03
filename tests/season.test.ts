@@ -155,13 +155,14 @@ test("scroll motion is scroll-driven, guarded, and declared before the reduced-m
 
 test("the Halloween set dressing is season-gated decoration: hidden by default, aria-hidden, cached art", () => {
   const css = read("src/app/globals.css");
-  assert.match(css, /\.rb-decor,\s*\n\.rb-rail-web \{\s*display: none;/);
-  assert.match(css, /:root\[data-season="halloween"\] \.rb-decor,\s*\n:root\[data-season="halloween"\] \.rb-rail-web \{\s*display: block;/);
+  assert.match(css, /\.rb-decor \{\s*display: none;/);
+  assert.match(css, /:root\[data-season="halloween"\] \.rb-decor \{\s*display: block;/);
+  // The rail's own cobweb went with the rail (2026-11-13).
+  assert.doesNotMatch(css, /rb-rail-web/);
   const decor = read("src/components/home/HalloweenDecor.tsx");
   assert.match(decor, /if \(!seasonMarkupLive\("halloween"\)\) return null;/);
   assert.match(decor, /<div className="rb-decor" aria-hidden="true">/);
   assert.match(read("src/components/home/CinematicHero.tsx"), /<HalloweenDecor \/>/);
-  assert.match(read("src/components/SideNav.tsx"), /<span aria-hidden="true" className="rb-rail-web" \/>/);
   for (const f of ["public/brand/cobweb.svg", "public/brand/pumpkin.svg"]) {
     const svg = read(f);
     assert.ok(svg.startsWith("<svg") && svg.length < 4000, `${f} stays a small vector file`);
@@ -177,8 +178,39 @@ test("Christmas is one quiet line, not a costume (owner, 2026-11-08: the theme m
   }
   assert.ok(!existsSync(join(process.cwd(), "src/components/home/ChristmasDecor.tsx")));
   assert.doesNotMatch(read("src/components/home/RiftEmbers.tsx"), /"christmas"|flake/, "the embers stay embers");
-  assert.doesNotMatch(read("src/components/BrandLogo.tsx"), /rb-hat|Santa/);
+  // The Santa hat and lights came back on the owner's ask (2026-11-20), as CSS only: the xmas-logo block, gated by the
+  // festive layer's switch, three inline SVGs, no image file, no motion, nothing in the flow.
+  const logo = css.slice(css.indexOf("xmas-logo:start"), css.indexOf("xmas-logo:end")).replace(/\/\*[\s\S]*?\*\//g, "");
+  assert.match(logo, /:root\[data-season="christmas"\]\[data-xmas-layer\] \.xmas-cap::before \{[^}]*position: absolute;[^}]*pointer-events: none;/);
+  for (const gone of ["@keyframes", "animation:", "url(/", "--c-ink-", "--c-brand-"]) assert.ok(!logo.includes(gone), `${gone} stays out of the logo CSS`);
+  assert.match(read("src/components/Navbar.tsx"), /<BrandLogo cap \/>/);
   // The one touch: the gifts line, gated by the season.
   assert.match(css, /:root\[data-season="christmas"\] \.rb-gifts-row \{\s*display: flex;/);
   assert.match(read("src/components/home/ChristmasGifts.tsx"), /if \(!seasonMarkupLive\("christmas"\)\) return null;/);
+});
+
+test("Christmas festive layer (owner, 2026-11-12): tasteful accents only, one off switch, still no costume", () => {
+  const css = read("src/app/globals.css");
+  const season = read("src/lib/season.ts");
+  const layout = read("src/app/layout.tsx");
+  const gifts = read("src/components/home/ChristmasGifts.tsx");
+  // The one off switch: gates the banner and the attribute the CSS keys on.
+  assert.match(season, /export const CHRISTMAS_FESTIVE_LAYER = true;/);
+  assert.match(layout, /data-xmas-layer=\{CHRISTMAS_FESTIVE_LAYER \? "" : undefined\}/);
+  assert.match(gifts, /if \(!CHRISTMAS_FESTIVE_LAYER\)/);
+  assert.match(gifts, /seasonMarkupLive\("christmas"\)/);
+  // Banner: a link to the existing gift guide, server HTML, inline currentColor icon, not a heading.
+  assert.match(gifts, /href="\/blog\/[a-z0-9-]*gift-guide[a-z0-9-]*"/);
+  assert.match(gifts, /stroke="currentColor"/);
+  assert.doesNotMatch(gifts, /<h[1-6]|"use client"|<img|<canvas/);
+  // Hairline and accents: CSS from the attribute only, two flat tones, no stripes.
+  const block = css.slice(css.indexOf("xmas-common:start"), css.indexOf("xmas-common:end")).replace(/\/\*[\s\S]*?\*\//g, "");
+  assert.match(block, /:root\[data-season="christmas"\]\[data-xmas-layer\]::before \{[^}]*height: 3px;[^}]*linear-gradient\(90deg, var\(--xmas-red\) 50%, var\(--xmas-pine\) 50%\)/);
+  assert.match(block, /\[data-holiday-strip\]/);
+  assert.match(block, /:root\[data-season="christmas"\]\[data-theme="light"\]/, "the light theme has its own, darker pair");
+  assert.match(block, /\.xmas-banner-row \{\s*display: none;/);
+  // Still gone: snow, flakes, canvas, candy stripes, motion, images, palette swap.
+  for (const gone of ["snow", "flake", "canvas", "repeating-linear-gradient", "45deg", "@keyframes", "animation:", "url(", "--c-ink-", "--c-brand-"]) {
+    assert.ok(!block.includes(gone), `${gone} stays out of the Christmas CSS`);
+  }
 });

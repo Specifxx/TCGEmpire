@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { applyAdLook } from "@/lib/ad-look";
+import { dockArm } from "@/lib/dock-arm";
 
 // The phone dock (owner, 2026-11-06: "how can we have those [side rail ads] on mobile … in the best way that doesn't interrupt user
 // experience"): the side rails' eBay and TCGplayer tiles, one of each, side by side in a slim bar along the foot of a screen too narrow
@@ -56,13 +58,20 @@ function dismissedThisVisit(): boolean {
 }
 
 /**
+ * The phone dock is OFF (Head of Product, 2026-11-21; owner 2026-11-20: "there actually might be too many ads"). In 28 days it
+ * drew ~23 of 15,053 buy clickers across the sites (0.15%, Vercel by placement) while covering the foot of every phone screen.
+ * Off means nothing renders and nothing is fetched. `true` brings it back exactly as it was.
+ */
+export const PHONE_DOCK_ON = false;
+
+/**
  * Renders its children (the dock and the data hooks that feed it) only on a screen narrower than `minWidth`, once the visitor has
  * scrolled a third of a screen and has not hidden the dock this visit. Before that: nothing, and no request.
  */
 export function DockGate({ minWidth, children }: { minWidth: number; children: ReactNode }) {
   const [armed, setArmed] = useState(false);
   useEffect(() => {
-    if (dismissedThisVisit()) return;
+    if (!PHONE_DOCK_ON || dismissedThisVisit()) return;
     const wide = window.matchMedia(`(min-width: ${minWidth}px)`);
     const check = () => {
       if (!wide.matches && window.scrollY >= window.innerHeight * (DOCK_ARM / 2)) {
@@ -108,10 +117,13 @@ export function DockTile({ img, alt, brand, title, price, cta, plate = false }: 
  * `buybar`: the site's phone buy bar (a page that has one never shows the dock).
  */
 export function AdDock({ label, sides, placement, minWidth, yieldTo = "[data-ad]", buybar = "[data-buybar]" }: { label: string; sides: DockSide[]; placement: string; minWidth: number; yieldTo?: string; buybar?: string }) {
+  useEffect(() => applyAdLook(), []);
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [turn, setTurn] = useState(0);
+  // The dock A/B (lib/dock-arm.ts): "on" stacks the dock above the bottom nav instead of yielding to it. The dock mounts in the browser only.
+  const [stack] = useState(() => dockArm() === "on");
   const visible = shown && !dismissed;
 
   // When to show: scrolled past DOCK_ARM of a screen, and nothing that hides it is in (or 120 px from) view.
@@ -122,7 +134,8 @@ export function AdDock({ label, sides, placement, minWidth, yieldTo = "[data-ad]
     const blockers = new Set<Element>();
     let typing = false;
     const modal = () =>
-      !!document.querySelector("dialog[open], [aria-modal='true']") || document.body.style.overflow === "hidden" || document.documentElement.style.overflow === "hidden";
+      // The cart drawer is always in the DOM, aria-modal but inert and aria-hidden while closed (it kept the dock from ever showing): only an open one counts.
+      [...document.querySelectorAll("dialog[open], [aria-modal='true']")].some((d) => !d.closest("[inert], [aria-hidden='true']")) || document.body.style.overflow === "hidden" || document.documentElement.style.overflow === "hidden";
     const update = () =>
       setShown(
         dockShows({
@@ -131,8 +144,9 @@ export function AdDock({ label, sides, placement, minWidth, yieldTo = "[data-ad]
           screen: window.innerHeight,
           blockers: blockers.size,
           buybar: !!document.querySelector(buybar),
-          // An ad-free visitor (Plus/Premium where a site has them) and a native app with its own banner: never.
-          modal: modal() || document.documentElement.matches("[data-adfree], .capacitor-native"),
+          // Never while the phone bottom nav shows (BottomNav.tsx): the two take turns, the nav on scroll up, the dock on scroll down.
+          // Premium members see it too (owner, 2026-12-02: Premium sees all ads); the Android app shows it like the phone site.
+          modal: modal() || (!stack && document.documentElement.matches("[data-bottomnav]")),
           typing,
           dismissed: false,
         }),
@@ -191,7 +205,7 @@ export function AdDock({ label, sides, placement, minWidth, yieldTo = "[data-ad]
       document.removeEventListener("focusout", onBlur);
       wide.removeEventListener?.("change", update);
     };
-  }, [minWidth, yieldTo, buybar]);
+  }, [minWidth, yieldTo, buybar, stack]);
 
   // Each time it comes back, the next pair.
   useEffect(() => {
@@ -230,6 +244,7 @@ export function AdDock({ label, sides, placement, minWidth, yieldTo = "[data-ad]
       aria-hidden={visible ? undefined : true}
       data-ad={visible ? placement : undefined}
       data-dock={visible ? "shown" : "hidden"}
+      data-dock-stack={stack ? "" : undefined}
       className={`fixed inset-x-0 bottom-0 z-30 border-t border-ink-700 bg-ink-950/95 px-3 pb-[max(8px,env(safe-area-inset-bottom))] pt-2 shadow-[0_-10px_30px_-12px_rgba(0,0,0,0.45)] backdrop-blur ${
         visible ? "translate-y-0 transition-transform duration-200 ease-out motion-reduce:transition-none" : "invisible translate-y-full"
       }`}

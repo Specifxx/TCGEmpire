@@ -71,6 +71,7 @@ export default function MethodologyPage() {
   ];
 
   const sections: [id: string, label: string][] = [
+    ["scope", "Scope and editor"],
     ["sources", "Sources"],
     ["matching", "Matching"],
     ["conditions", "Conditions"],
@@ -116,6 +117,36 @@ export default function MethodologyPage() {
       </nav>
 
       <div className="mt-8 space-y-8 border-t border-ink-800 pt-8 text-sm leading-relaxed text-slate-300">
+        <section id="scope" className="scroll-mt-header space-y-3">
+          <h2 className="text-lg font-bold text-white">Who edits this, what we track and what we don&rsquo;t</h2>
+          <p>
+            {SITE_NAME} is edited by{" "}
+            <Link href="/authors/bill" className="text-brand-400 hover:underline">Bill</Link>, its founder, who
+            makes the editorial calls and answers corrections sent through the{" "}
+            <Link href="/contact" className="text-brand-400 hover:underline">contact form</Link>.
+          </p>
+          <p>
+            <strong className="text-white">We track:</strong> the in-stock, new-or-stated-condition item price of
+            Riftbound cards and sealed product at the stores listed on{" "}
+            <Link href="/stores/tracked" className="text-brand-400 hover:underline">stores we track</Link>, eBay
+            listings, TCGplayer&rsquo;s listings and market price, and the postage each store charges, measured
+            from its own checkout. Every price page shows when its prices were last checked.
+          </p>
+          <p>
+            <strong className="text-white">We don&rsquo;t track:</strong> anything behind a login, private sales,
+            a listing that cannot be tied to one card or product (it is skipped, not guessed), out-of-stock
+            prices as live prices (they appear as &ldquo;last seen&rdquo; and never rank), or what you buy: we
+            see that a link was clicked, never the purchase. Postage is shown beside a price and never silently
+            added to it, and one currency is never converted into another to rank a row.
+          </p>
+          <p>
+            <strong className="text-white">How we are paid:</strong> some links (eBay, TCGplayer, Amazon and a few
+            stores) earn us a commission when you buy; they are marked &ldquo;Paid link&rdquo;. Commission never
+            decides the order, which is by item price. The full statement is under{" "}
+            <Link href="/editorial-policy#money" className="text-brand-400 hover:underline">how we make money</Link>.
+          </p>
+        </section>
+
         <section id="sources" className="scroll-mt-header space-y-3">
           <h2 className="text-lg font-bold text-white">Where our data comes from</h2>
           <ul className="list-disc space-y-2 pl-5">
@@ -137,6 +168,12 @@ export default function MethodologyPage() {
             <li>
               <strong className="text-white">CardTrader</strong> — CardTrader&rsquo;s documented API, for the
               EU marketplace listings in the EU comparison.
+            </li>
+            <li>
+              <strong className="text-white">Fetch TCG</strong> — the listing feed of{" "}
+              <a href="https://www.fetchtcg.com/" className="text-brand-400 hover:underline">Fetch TCG</a>, the
+              Australian and New Zealand card marketplace, used with Fetch&rsquo;s permission. In Australia a card
+              Fetch lists shows its price as an ordinary store row, linked to that listing on Fetch.
             </li>
             <li>
               <strong className="text-white">Cardmarket</strong> — Cardmarket&rsquo;s public price-guide and
@@ -194,7 +231,7 @@ export default function MethodologyPage() {
             you can see the translation rather than trust it blindly.
           </p>
           <div className="card-surface mt-2 overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="w-full min-w-[34rem] text-sm">
               <thead>
                 <tr className="border-b border-ink-800 text-left text-xs uppercase tracking-wide text-slate-500">
                   <th scope="col" className="px-4 py-3">Source</th>
@@ -242,9 +279,9 @@ export default function MethodologyPage() {
           </p>
         </section>
 
-        {/* The old copy said we "never convert between currencies"; Canada's
-            "eBay US" rows (price-import.ts) and the TCGplayer benchmark
-            (lib/arbitrage.ts) both do. Every use is listed instead. */}
+        {/* The old copy said we "never convert between currencies"; the
+            TCGplayer benchmark (lib/arbitrage.ts) does (and Canada's "eBay US"
+            rows did until 2026-11-10). Every use is listed instead. */}
         <section id="currency" className="scroll-mt-header space-y-3">
           <h2 className="text-lg font-bold text-white">Currency conversion</h2>
           <p>
@@ -252,11 +289,6 @@ export default function MethodologyPage() {
             charges. We convert between currencies only in these places:
           </p>
           <ul className="list-disc space-y-1 pl-5">
-            <li>
-              <strong className="text-white">Canada&rsquo;s &ldquo;eBay US&rdquo; rows</strong> — eBay listings
-              from the US, converted to Canadian dollars, with postage left unquoted because a Canadian buyer
-              pays international postage the listing doesn&rsquo;t state.
-            </li>
             <li>
               <strong className="text-white">TCGplayer&rsquo;s market price</strong> — converted into your
               currency for the reference block, the Deal Finder, the homepage&rsquo;s savings figures and Box
@@ -401,8 +433,7 @@ export default function MethodologyPage() {
               <Link href="/tools/deal-finder" className="text-brand-400 hover:underline">Deal Finder</Link>{" "}
               lists cards you can buy in your market for less than TCGplayer&rsquo;s US market price, converted
               into your currency. For each card it takes the cheapest price on the buy side you choose — by
-              default every store we track in your market plus eBay (in Canada, whose eBay rows are US
-              listings with unquoted postage, eBay is off by default). An eBay price includes the postage the
+              default every store we track in your market plus eBay. An eBay price includes the postage the
               seller states, or is marked &ldquo;+ postage&rdquo; when the seller states none.
             </p>
             <p>
@@ -424,8 +455,6 @@ export default function MethodologyPage() {
               postage where there is one, and says so. It must be at least 1.00, at least 0.50 cheaper than
               the cheapest of those sources, and less than 80% cheaper — a copy at a fifth of every
               store&rsquo;s price is almost always a mismatched listing. Cards are ordered by the money saved.
-              Canada is left out,
-              because its eBay rows carry international postage nobody has quoted.
             </p>
           </div>
 
@@ -441,7 +470,6 @@ export default function MethodologyPage() {
               price must be at least 1.00, at least 0.50 below eBay, and less than 80% below it — a store at a
               fifth of the cheapest eBay copy almost always means that listing is a different product, such as a
               graded card. Equal prices are not listed. Ordered by the amount below eBay, or by the percentage.
-              Canada is left out for the same reason as above.
             </p>
           </div>
 

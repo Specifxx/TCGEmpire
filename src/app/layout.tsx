@@ -5,11 +5,14 @@ import localFont from "next/font/local";
 import "./globals.css";
 // The cart list's styles (components/cart): imported here, never from a component, so node tests can load them.
 import "@/components/cart/cart.css";
+import "@/components/cart/cart-drawer.css";
 import { Navbar } from "@/components/Navbar";
-import { SideNav } from "@/components/SideNav";
-import { SideRails } from "@/components/SideRails";
+import { PhoneDockAds } from "@/components/PhoneDockAds";
+import { GutterAds } from "@/components/GutterAds";
+import { BottomNav } from "@/components/BottomNav";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme-shared";
-import { SEASON_BOOT_SCRIPT } from "@/lib/season";
+import { CHRISTMAS_FESTIVE_LAYER, SEASON_BOOT_SCRIPT } from "@/lib/season";
+import { IMG_FALLBACK_SCRIPT } from "@/lib/img-fallback";
 import { AD_FREE_BOOT_SCRIPT, MOBILE_AD_INTENTS_SCRIPT, MOBILE_NO_VIGNETTE_SCRIPT } from "@/lib/ad-free-boot";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { QuickViewProvider } from "@/components/QuickView";
@@ -21,10 +24,10 @@ import { CountryProvider } from "@/components/CountryProvider";
 import { PremiumProvider } from "@/components/PremiumProvider";
 import { PremiumDialogProvider } from "@/components/PremiumDialog";
 import { DEFAULT_COUNTRY } from "@/lib/country";
-import { CONTACT_EMAIL, DISCORD_URL, FACEBOOK_URL, INSTAGRAM_URL, SITE_NAME, SITE_URL, X_URL } from "@/lib/site";
+import { DiscordCta } from "@/components/DiscordCta";
+import { BOTTOM_NAV, CONTACT_EMAIL, DISCORD_URL, FACEBOOK_URL, INSTAGRAM_URL, SITE_NAME, SITE_URL, X_URL } from "@/lib/site";
 import { IMPACT_SITE_VERIFICATION, IMPACT_SITE_VERIFICATION_2 } from "@/lib/affiliate";
 import { FooterNav } from "@/components/FooterNav";
-import { ShareRow } from "@/components/ShareRow";
 import { enabledProviders } from "@/lib/oauth";
 import { AdSenseLoader } from "@/components/AdSenseLoader";
 import { ConsentDefaults } from "@/components/ConsentDefaults";
@@ -32,13 +35,18 @@ import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { GAPageViewTracker } from "@/components/GAPageViewTracker";
 import { SignupWelcome } from "@/components/SignupWelcome";
 import { FeedbackLink } from "@/components/FeedbackLink";
+import { FeedbackAsk } from "@/components/FeedbackAsk";
 import { HolidayStrip } from "@/components/HolidayStrip";
+import { AndroidBetaStrip } from "@/components/AndroidBetaStrip";
 import { GoogleAnalyticsUser } from "@/components/GoogleAnalyticsUser";
 import { ConsentGatedAnalytics } from "@/components/ConsentGatedAnalytics";
+import { AiReferralTracker } from "@/components/AiReferralTracker";
 import { ShareArrival } from "@/components/ShareArrival";
 import { PrivacySettingsLink } from "@/components/PrivacySettingsLink";
 import { ADSENSE_CLIENT_ID, ADSENSE_CONFIGURED, ADSENSE_SERVING } from "@/lib/adsense";
 import NextTopLoader from "nextjs-toploader";
+import { ReturnBeacon } from "@/components/ReturnBeacon";
+import { EbayBtnArm } from "@/components/EbayBtnArm";
 
 // Not needed for the initial paint or SEO: the alert modal only opens in
 // response to a PriceWatchButton click. ssr:false + dynamic import keeps it out
@@ -65,14 +73,13 @@ const FeedbackWidget = dynamic(() => import("@/components/FeedbackWidget").then(
 const RateUsStrip = dynamic(() => import("@/components/RateUsStrip").then((m) => m.RateUsStrip), {
   ssr: false,
 });
-const RateUsPrompt = dynamic(() => import("@/components/RateUsPrompt").then((m) => m.RateUsPrompt), {
-  ssr: false,
-});
+// The giveaway's one corner card while it is open (owner, 2026-11-22; lib/giveaway-prompt.ts): browser-only.
+const GiveawayPrompt = dynamic(() => import("@/components/giveaway/GiveawayPrompt").then((m) => m.GiveawayPrompt), { ssr: false });
 // Real footer ad content — kept SSR'd (ssr: true, the default) for the same
 // reason the rest of the site's ad units are: an AdSense reviewer or crawler
 // fetching raw HTML must still see it. Only the JS is split out of the
 // initial hydration bundle.
-const FooterAds = dynamic(() => import("@/components/FooterAds").then((m) => m.FooterAds));
+const InlineAdsZone = dynamic(() => import("@/components/InlineAdsZone").then((m) => m.InlineAdsZone));
 // Both render nothing on the web (NativeShell no-ops outside the Capacitor
 // native app; ReferralCapture is a pure side-effect that writes a cookie) —
 // ssr:false costs nothing content-wise and keeps their JS out of the bundle
@@ -106,7 +113,7 @@ const ReferralCapture = dynamic(() => import("@/components/ReferralCapture").the
 // through next/font/local. Nothing changes for visitors: same families, same
 // CSS variables, same display: swap and size-matched fallbacks.
 const inter = localFont({
-  src: "./fonts/inter-latin-wght.woff2",
+  src: "./fonts/Geist-Variable.woff2",
   weight: "100 900",
   variable: "--font-sans",
   display: "swap",
@@ -121,20 +128,21 @@ const inter = localFont({
 // matched, so the swap does not move anything. Inter (body) and Cinzel (the
 // H1) stay preloaded.
 const jetbrainsMono = localFont({
-  src: "./fonts/jetbrains-mono-latin-wght.woff2",
-  weight: "100 800",
+  src: "./fonts/GeistMono-Variable.woff2",
+  weight: "100 900",
   variable: "--font-mono",
   display: "swap",
   preload: false,
   adjustFontFallback: "Arial",
 });
-// Roman titling serif for headings only — the Beaufort-style look-alike (see note above).
+// Headings: Geist since the 2026-11-27 design v2 ("Ledger"; the Cinzel titling serif before it). The const names
+// stay so the preload rules and tests that name them still read; the files are Geist and Geist Mono (OFL, fonts/Geist-OFL.txt).
 const cinzel = localFont({
-  src: "./fonts/cinzel-latin-wght.woff2",
-  weight: "700 800",
+  src: "./fonts/Geist-Variable.woff2",
+  weight: "100 900",
   variable: "--font-display",
   display: "swap",
-  adjustFontFallback: "Times New Roman",
+  adjustFontFallback: "Arial",
 });
 
 export const metadata: Metadata = {
@@ -312,11 +320,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       className={`${inter.variable} ${jetbrainsMono.variable} ${cinzel.variable}`}
+      // Christmas festive layer's off switch (lib/season.ts): the hairline and accents key on it.
+      data-xmas-layer={CHRISTMAS_FESTIVE_LAYER ? "" : undefined}
       // The theme and season boot scripts below stamp data-theme / data-season
       // on this element before React hydrates; React must not report that as a
-      // mismatch. (A second
-      // script used to stamp data-sidenav here too — removed with the rail's
-      // collapsed mode on 2026-09-21; the rail has one width now.)
+      // mismatch.
       suppressHydrationWarning
     >
       <head>
@@ -375,6 +383,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Seasonal theme (Halloween until 31 October): data-season on <html>
             from the visitor's own date, before first paint. lib/season.ts. */}
         <script dangerouslySetInnerHTML={{ __html: SEASON_BOOT_SCRIPT }} />
+        {/* A broken image retries once, then shows the site mark (lib/img-fallback.ts, UX review 2026-11-24). */}
+        <script dangerouslySetInnerHTML={{ __html: IMG_FALLBACK_SCRIPT }} />
       </head>
       {/* suppressHydrationWarning: MOBILE_AD_INTENTS_SCRIPT below may add one
           class (google-anno-skip) before React hydrates. */}
@@ -405,7 +415,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             2px, no spinner (the fade in template.tsx is the rest of the
             feedback). zIndex 200 matches the skip link's own z-[200] above —
             it must win over every overlay's backdrop, including a modal. */}
-        <NextTopLoader color="#ef7d00" height={2} showSpinner={false} shadow={false} zIndex={200} />
+        <NextTopLoader color="#1ea65c" height={2} showSpinner={false} shadow={false} zIndex={200} />
         <PremiumProvider>
         <PremiumDialogProvider>
         <CountryProvider initial={DEFAULT_COUNTRY}>
@@ -415,31 +425,37 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <MegaMenuProvider>
               <WatchlistDrawerProvider>
                 <Navbar />
-                <SideNav />
-                {/* eBay and TCGplayer side rails from 1280px (SideRails.tsx; owner, 2026-11-06): browser-only, fixed beside the
-                    column, nothing in the server HTML; none for ad-free members. */}
-                <SideRails />
+                {/* The phone dock (PhoneDockAds.tsx; owner, 2026-11-06): browser-only, narrow screens, after a scroll, never on a product page;
+                    none for ad-free members. The side rails are gone (2026-11-13). */}
+                <PhoneDockAds />
+                {/* The phone bottom nav (BottomNav.tsx; owner, 2026-11-18): browser-only, phones only, behind BOTTOM_NAV in lib/site.ts. */}
+                {BOTTOM_NAV !== "off" && <BottomNav mode={BOTTOM_NAV} />}
+                {/* The eBay-button A/B (lib/ebay-btn.ts, 2026-11-19): sets <html data-ebaybtn> in the browser. */}
+                <EbayBtnArm />
                 {/* No announcement ribbon here any more — the homepage's Vendetta
                     block (right under the hero) carries the "it's here" message
                     with real prices instead of a repeating marquee claim. */}
-                {/* pl-[var(--sidenav-w)] on this OUTER wrapper, not on <main> itself
-                    — combining a pl-* utility with container-app's own px-* on the
-                    SAME element is a well-known Tailwind footgun (both set
-                    padding-left; which one wins depends on generated CSS order,
-                    not className order). Keeping them on separate elements sidesteps
-                    that entirely. 0 below lg, so a no-op everywhere SideNav is
-                    hidden; SideNav itself is `position: fixed`, not a layout
-                    participant, so this is what actually reserves its space. */}
-                <div className="pl-[var(--sidenav-w)]">
+                {/* ONE COLUMN, NO RAIL (owner, 2026-11-13; DECISIONS.md "Minimal redesign"): the pinned side rail is gone,
+                    so nothing here reserves a left edge any more. The header's menu button opens the full index
+                    (CinematicNavMenu) at every width, and the footer's site map carries every link in the HTML. */}
+                <div className="relative">
                   {/* Black Friday, then Cyber Monday (lib/holiday-strip.ts): one server-rendered line, outside <main> so the
                       homepage's full-bleed hero (-mt-6) never slides over it. */}
                   <HolidayStrip />
+                  {/* Android visitors only, first page of a visit, shown before paint by its inline script (AndroidBetaStrip.tsx). */}
+                  <AndroidBetaStrip />
                   <main id="main-content" className="container-app min-w-0 py-6">
                     {children}
+                    {/* The two ad banners sit BELOW every page's own content (owner, 2026-11-19: "all the ads that can negatively
+                        impact our indexing let's remove and have more strategically placed ads"), on pages that do not place them
+                        themselves; policy and trust pages carry none. Client country context, so the layout stays cacheable. */}
+                    <InlineAdsZone />
                     {/* "Rate us" at the end of every page's content: in the
                         page, never a pop-up; gone once this browser rated. */}
                     <RateUsStrip />
                   </main>
+                  {/* The gutter column (owner, 2026-11-25): a labelled TCGplayer column in the empty right side of a wide window (1440px+). */}
+                  <GutterAds />
                 </div>
                 <PriceAlertModal providers={enabledProviders()} />
                 {/* No uninvited Premium or sign-up prompt anywhere (owner, 2026-11-03:
@@ -456,10 +472,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <SignupWelcome />
                 {/* Feedback panel: opened only by the footer's "Rate & review" link. Never auto-opens, no floating button. */}
                 <FeedbackWidget />
-                {/* The one uninvited opinion ask: a corner rating card, only
-                    after real engagement, at most twice (lib/rate-prompt.ts). */}
-                <RateUsPrompt />
-                {/* SideNav's mobile complement USED TO BE <BottomTabBar /> here.
+                {/* The corner rating card (RateUsPrompt) is off (owner, 2026-11-27: "the feedback pop-up on Rift Compare can be
+                    taken down … we already have enough feedback"). Ratings still come from the footer link and the
+                    "Rate us" strip at the end of a page, both in the page and opened only when asked. */}
+                {/* The giveaway card shares the rating card's one-interruption-a-visit slot (lib/giveaway-prompt.ts). */}
+                <GiveawayPrompt />
+                {/* A fixed bottom tab bar USED TO BE here (<BottomTabBar />).
                     Removed outright: three successive attempts to keep a fixed
                     bottom bar pinned on a phone all failed (see
                     components/HeaderMenuButton.tsx for the list), and the
@@ -472,49 +490,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </CommandLauncherProvider>
           </SealedQuickViewProvider>
           </QuickViewProvider>
-        {/* Site-wide affiliate banners above the footer — BOTH live partners
-            (TCGplayer Impact + eBay Partner Network) on every page except the
-            policy and trust pages, which carry none (FooterAds'
-            BANNER_FREE_ROUTES, owner decision 2026-09-26). Both are
-            CPC/affiliate: they pay on click-through purchases, so
-            placement-where-relevant beats raw banner count.
-            FooterAds reads the market from the client country context (inside
-            CountryProvider) so the layout stays cookie-free and cacheable.
-            SideNav is `position: fixed` and spans the FULL page height (it
-            doesn't scroll away), so the ad zone needs the same pl-[var(--sidenav-w)]
-            reservation as <main> above — without it, the fixed panel would sit
-            on top of (not beside) these banners once scrolled into view. */}
-        <div className="pl-[var(--sidenav-w)]">
-          <FooterAds />
-        </div>
         </CountryProvider>
-        {/* The rail reservation sits on the <footer> ITSELF (2026-09-23), the
-            same pattern as the <main> wrapper above, and the inner box is a
-            plain content container. The reservation used to share that inner
-            box, where the utility always beat the component-layer gutter:
-            padding-left was 0 below 1024 (the newsletter input, the accordion
-            rows and the share buttons touched x=0 at 390) and exactly the
-            rail's 17rem from 1024, and the capped box was centred on the
-            whole window rather than on the area beside the rail. Footer
-            content now lines up with <main> at every width, and border-t
-            still spans the full width under the fixed rail. */}
-        <footer className="border-t border-ink-800 py-8 pl-[var(--sidenav-w)] text-center text-xs text-slate-500">
+        <footer className="border-t border-ink-800 py-8 text-center text-xs text-slate-500">
         <div className="container-app">
+          {/* "Was this page useful?" (owner, 2026-11-18: more feedback). One inline line, never a pop-up. */}
+          <div className="mb-6 flex justify-center text-left text-sm text-slate-300"><FeedbackAsk email={CONTACT_EMAIL} /></div>
           <NewsletterSignup siteName="RiftCompare" />
+          <DiscordCta className="mx-auto mb-6 max-w-2xl" />
           {/* Site-map — surfaced here so every page links to every feature even
-              on mobile/tablet, where the lg-and-up SideNav is hidden. 4 columns
+              now that no rail lists them (and on a phone, where none ever did). 4 columns
               on desktop, collapsible accordions on mobile — see FooterNav /
               nav-groups.ts's FOOTER_GROUPS for the re-bucketing. */}
           <FooterNav />
-          {/* Share band. The site's only other share controls are per-article
-              (ArticleShare) and per-card (ShareButton), so there was nowhere to
-              share RiftCompare ITSELF from — the thing a happy visitor is most
-              likely to want to pass on. Sits in the footer on every page:
-              always reachable, never an interruption. */}
-          <div className="mb-5 flex flex-col items-center gap-2 border-y border-ink-800/70 py-4">
-            <span className="text-xs text-slate-400">Find RiftCompare useful? Send it to someone who buys Riftbound.</span>
-            <ShareRow source="footer" size="sm" className="justify-center" />
-          </div>
+          {/* The share band ("Find RiftCompare useful? Send it to someone…", five buttons on every page) left the
+              footer on 2026-11-13 (owner: "cull the features that we show"). Sharing stays where it is asked for:
+              per article (ArticleShare) and per card (ShareButton). */}
           {/* NO "·" SEPARATORS (2026-09-23): items are separated by the row's
               own gap. The eleven "·" spans wrapped independently of their
               links, so on phones lines ended "Privacy policy ·" or
@@ -536,11 +526,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/blog" className="tap-link text-slate-300 hover:text-brand-400">Blog</Link>
             <Link href="/guides" className="tap-link text-slate-300 hover:text-brand-400">Guides</Link>
             <Link href="/tools" className="tap-link text-slate-300 hover:text-brand-400">Tools</Link>
+            {/* Creators (2026-11-13): /creators is hideInFooter in the site map and was linked on every page by the
+                rail and by the home hero's badge. Both went with the minimal redesign, so its one server-rendered
+                link is here. */}
+            <Link href="/creators" className="tap-link text-slate-300 hover:text-brand-400">Creators</Link>
+            {/* Android beta sign-up (2026-11-18): Play needs 12 testers for 14 days before launch. */}
+            <Link href="/android" prefetch={false} className="tap-link text-slate-300 hover:text-brand-400">Android app (beta)</Link>
             <Link href="/about" className="tap-link text-slate-300 hover:text-brand-400">About us</Link>
             <Link href="/editorial-policy" className="tap-link text-slate-300 hover:text-brand-400">Editorial policy</Link>
             <Link href="/methodology" className="tap-link text-slate-300 hover:text-brand-400">Methodology</Link>
             <Link href="/authors" className="tap-link text-slate-300 hover:text-brand-400">Who writes this</Link>
             <Link href="/contact" className="tap-link text-slate-300 hover:text-brand-400">Contact</Link>
+            <Link href="/feedback" className="tap-link text-slate-300 hover:text-brand-400">Send feedback</Link>
             <FeedbackLink className="tap-link text-slate-300 hover:text-brand-400" />
             <Link href="/privacy" className="tap-link text-slate-300 hover:text-brand-400">Privacy policy</Link>
             <Link href="/terms" className="tap-link text-slate-300 hover:text-brand-400">Terms of service</Link>
@@ -628,6 +625,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Australia, the US, the UK, Singapore, Canada and the EU. Prices are sourced from public store listings and may be out
             of date — always confirm on the retailer&apos;s site.
           </p>
+          <p>RiftCompare is not affiliated with Riot Games, eBay, TCGplayer or Amazon.</p>
+          <p>This product uses TCGplayer data but is not endorsed or certified by TCGplayer.</p>
           {/* Riot's Legal Jibber Jabber policy requires this EXACT notice, displayed
               conspicuously, for any fan project using Riot-owned assets (card art,
               names, the Riftbound marks). Keep the wording verbatim — it's what
@@ -657,9 +656,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Outside the consent message's scope this mounts after a short grace
             period, so non-EEA measurement is unaffected. */}
         <ConsentGatedAnalytics />
+        <AiReferralTracker />
         <ShareArrival />
         </PremiumDialogProvider>
         </PremiumProvider>
+        <ReturnBeacon />
       </body>
     </html>
   );

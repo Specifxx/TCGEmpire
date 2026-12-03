@@ -1,29 +1,29 @@
 import type { Metadata } from "next";
 import { ADSENSE_SERVING } from "@/lib/adsense";
-import { TcgplayerPicks } from "@/components/TcgplayerPicks";
 import Link from "next/link";
-import { getPopularCards, getSetChaseTiles } from "@/lib/cheapest-cards";
-import { featuredSet } from "@/lib/constants";
+import { getPopularCards } from "@/lib/cheapest-cards";
 import { DEFAULT_COUNTRY, type Country } from "@/lib/country";
-import { getCachedTopDeals, type TopDeals } from "@/lib/top-deals";
+import { getCachedTopDeals, topDealsForGrid, type TopDeals } from "@/lib/top-deals";
 import { getRecentlyUpdated, getPriceMovers, type PriceMovers } from "@/lib/price-history";
+import { FEATURE_FLOOR_CENTS, featuredMovers } from "@/lib/featured-floor";
 import { getHomeStats } from "@/lib/home-stats";
 import { CinematicHero } from "@/components/home/CinematicHero";
 import { HomeSections } from "@/components/home/HomeSections";
-import { ReviewsSection } from "@/components/ReviewsSection";
-import { RiotDrawingsRow } from "@/components/home/RiotDrawingsRow";
 import { HomeFeaturedListing } from "@/components/home/HomeFeaturedListing";
-import { sydneyDayKey } from "@/lib/price-history";
+import { GiveawayHomeBanner } from "@/components/giveaway/GiveawayHomeBanner";
+import { UsCheapestRow } from "@/components/UsCheapestRow";
+import { getUsRowPick } from "@/lib/us-row-pick";
 import { RIOT_DRAWINGS } from "@/lib/riot-drawings";
 import { EditorialHub } from "@/components/home/EditorialHub";
-import { TodaysTopDeals } from "@/components/TodaysTopDeals";
-import { EbayPicks } from "@/components/EbayPicks";
-import { HomeSealedShelf, type SealedShelf } from "@/components/home/HomeSealedShelf";
-import { getSealedGroups, type SealedGroup } from "@/lib/sealed-import";
+import { HomePremiumBand } from "@/components/home/HomePremiumBand";
+import { PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS } from "@/lib/trial-config";
 import { COUNTRIES } from "@/lib/country";
 import { homeMetadata } from "@/lib/home-metadata";
 import { webPage, faqPage, webApplication } from "@/lib/jsonld";
 import { getSiteRating } from "@/lib/site-rating";
+import { rankItems, type RankFacts } from "@/lib/home-rank";
+import { HOME_DEMAND } from "@/lib/home-demand";
+import type { CardTileData } from "@/components/CardTile";
 
 // RESTORED (2026-08-17), overriding a same-day "one job" redesign that had
 // briefly replaced this body with ProofStrip + DealsRow: direct owner
@@ -256,40 +256,43 @@ const FAQS: { q: string; a: string }[] = [
     q: "Does RiftCompare cover Riftbound singles and sealed products?",
     a: "Yes — compare prices on individual Riftbound singles as well as sealed products like booster boxes, booster packs, Proving Grounds and Nexus Night packs, all priced across local retailers.",
   },
-  // The conversion sentence (2026-09-26): Canada's "eBay US" rows are US
-  // listings the import converts to CAD (lib/price-import.ts), and the 7-day
+  // The conversion sentence (2026-09-26; Canada's converted "eBay US" rows
+  // left it 2026-11-10, when Canada got its own eBay Canada search): the 7-day
   // change and price-drop deals read the weekly USD history, converted
   // (lib/price-history.ts), so "no conversions" was untrue.
   {
     q: "Are the Riftbound prices shown in my local currency?",
-    a: "Yes. Prices are shown in the local currency of your selected market — AUD in Australia, USD in the US, GBP in the UK, SGD in Singapore, CAD in Canada and EUR in the EU — and store prices are shown as the stores themselves charge them. Two kinds of figure are converted at our reference rate: Canada's rows marked \"eBay US\", which are US listings, and figures from our weekly worldwide price history, such as the 7-day change and the price-drop deals.",
+    a: "Yes. Prices are shown in the local currency of your selected market — AUD in Australia, USD in the US, GBP in the UK, SGD in Singapore, CAD in Canada and EUR in the EU — and store prices are shown as the stores themselves charge them. Figures from our weekly worldwide price history, such as the 7-day change and the price-drop deals, are converted at our reference rate.",
   },
 ];
+
+/** What the home ranking reads of a card tile (the AU baseline the page renders on). */
+const cardFacts = (c: CardTileData & { storeCounts?: Partial<Record<Country, number>> }): RankFacts => ({
+  paths: [`/card/${c.slug}`, `/card/${c.id}`],
+  clickKey: c.slug ?? undefined,
+  priceCents: c.lowestPriceCents,
+  inStock: c.storeCounts?.[DEFAULT_COUNTRY] ?? 0,
+});
 
 export default async function HomePage() {
   // AU-baseline data on the cached render (deal sections are honestly labelled
   // "Australia"); CardTile re-prices to the visitor's market after hydration.
   // The copy Google indexes (hero, FAQs, about) is market-neutral.
   const country = DEFAULT_COUNTRY;
-  const COUNTRY_CODES: Country[] = ["AU", "US", "UK", "SG", "CA", "EU"];
-  // The set whose chase cards lead the popular-cards strip: Radiance from its
-  // "New" day (lib/constants.ts featuredSet), the next set on its own.
-  const chaseSet = featuredSet();
+  const COUNTRY_CODES: Country[] = ["US", "AU", "UK", "SG", "CA", "EU"];
   const [
     { totalCards, statsByCountry, freshness, freshnessAt },
-    popularCards,
+    popularPool,
     topDealsArr,
     recentlyUpdated,
     moversArr,
-    chaseCards,
-    sealedArr,
   ] = await Promise.all([
     // Per-market stat tiles + the "Prices updated Xh ago" freshness signal —
     // shared with the 4 region home pages (see lib/home-stats.ts) so they read
     // the exact same cached figures instead of a second, potentially-drifting copy.
     getHomeStats(),
     // Most-searched singles (ties → more expensive card) — the cards people most want.
-    getPopularCards(12, country),
+    getPopularCards(24, country, undefined, FEATURE_FLOOR_CENTS[country].card),
     // Today's Top Deals blends four signals; cache per-market. We serialize ALL four
     // markets so the section localises to the visitor's chosen market client-side —
     // the page is ISR-cached with DEFAULT_COUNTRY baked in, so a single-market render
@@ -314,35 +317,26 @@ export default async function HomePage() {
     // day-cached (see price-history.ts), so this is six cheap cache reads, not
     // six fresh DB scans. moversByCountry[country] (the baseline) also feeds the
     // popular-cards carousel's "Movers" tab below, unchanged from before.
-    Promise.all(COUNTRY_CODES.map((c) => getPriceMovers(c, 6))),
-    // The featured set's chase printings, dearest first (16 rows).
-    chaseSet ? getSetChaseTiles(chaseSet.code, 16, country) : Promise.resolve([]),
-    // The sealed shelf, per market like Top Deals. getSealedGroups caches
-    // itself (data cache + memo, CONTENT_TAG-busted), and Top Deals already
-    // reads the same six entries, so this adds no database read.
-    Promise.all(COUNTRY_CODES.map((c) => getSealedGroups(c).catch(() => []))),
+    Promise.all(COUNTRY_CODES.map((c) => getPriceMovers(c, 30).then((m) => featuredMovers(m, c, 6)))),
   ]);
+  // HOME RANKING (owner, 2026-11-18; lib/home-rank.ts, DECISIONS.md "Home pages rank items by demand"): the most-searched 24
+  // are ordered by what visitors did with each card (page views and buy clicks, data/demand.json) times what a click can earn
+  // (stores in stock, price), and the first 12 shown; the hero's six trending cards are the head of that list.
+  const popularCards = rankItems(popularPool, cardFacts, HOME_DEMAND).slice(0, 12);
   // One memoised aggregate; null (hidden) until 100 real ratings exist.
   const rating = await getSiteRating();
+  // The US buy-row A/B (lib/us-row.ts): its product, read from the self-caching US sealed groups.
+  const usRowPick = await getUsRowPick();
   const storeCount = statsByCountry[country].stores;
   const storeWord = storeCount === 1 ? "store" : "stores";
   // Per-market Top Deals/movers, so HomeSections' sections can localise
   // client-side to whichever market the VISITOR is actually in (see its own
   // doc comment) — not just the AU baseline this page's ISR render bakes in.
   const topDealsByCountry = Object.fromEntries(COUNTRY_CODES.map((c, i) => [c, topDealsArr[i]])) as Record<Country, TopDeals>;
-  const anyDeals = COUNTRY_CODES.some((c) => topDealsByCountry[c].hasAny);
-  const sealedShelves = Object.fromEntries(COUNTRY_CODES.map((c, i) => [c, sealedShelf(sealedArr[i], COUNTRIES[c].currency)])) as Record<Country, SealedShelf>;
-  // Riot's drawing products, per market, for RiotDrawingsRow's tiles (the
-  // groups always exist: sealed-import.ts synthesises them until eBay lists one).
-  const drawingGroups = Object.fromEntries(
-    COUNTRY_CODES.map((c, i) => [c, sealedArr[i].filter((g) => DRAWING_KEYS.has(g.groupKey))]),
-  ) as Record<Country, SealedGroup[]>;
-  // A market with no sealed rows of its own shows the US shelf in USD, as /sealed does.
-  for (const c of COUNTRY_CODES) if (sealedShelves[c].groups.length === 0) sealedShelves[c] = sealedShelves.US;
   const moversByCountry = Object.fromEntries(COUNTRY_CODES.map((c, i) => [c, moversArr[i]])) as Record<Country, PriceMovers>;
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="home-flow flex flex-col gap-10">
       {/* Cinematic full-bleed hero — search-first (see CinematicHero + Task 3). */}
       <CinematicHero
         totalCards={totalCards}
@@ -353,26 +347,18 @@ export default async function HomePage() {
         rating={rating}
       />
 
-      {/* Real, approved reviews and the site's rating, right under the hero
-          (owner, 2026-11-03: "we have a couple reviews published … we need it
-          visible on the home page"). Nothing at all when there are none.
-          HomeSections gets showReviews={false} so it appears once. */}
-      <ReviewsSection rating={rating} />
+      {/* "Cheapest in the US now" (US buy-row A/B from 3 Dec, lib/us-row.ts): US visitors only, browser only, half of them. */}
+      <UsCheapestRow pick={usRowPick} page="home" />
+
+      {/* The giveaway, right under the hero while it is open (owner, 2026-11-22: "we got to feature it on our homepage"). */}
+      <GiveawayHomeBanner />
+
+      {/* The reviews section, the sealed shelf and Welcome back left the front page 2026-11-13 (owner). */}
 
       {/* A featured eBay listing, until it ends (owner, 2026-11-07). */}
       <HomeFeaturedListing />
 
-      {/* Riot's drawing-only drops (the K/DA Couture Collection, the Worlds 2026
-          Edition), near the top (owner, 2026-11-04). Facts in lib/riot-drawings.ts. */}
-      <RiotDrawingsRow groupsByCountry={drawingGroups} today={sydneyDayKey()} />
-
-      {/* eBay Picks (the newest set's chase cards, cheapest live listing
-          each) directly under the hero, above Today's Top Deals (owner,
-          2026-10-19: "ebay chase cards should be at the top above todays top
-          deals"). HomeSections gets showEbayPicks={false} so it appears once. */}
-      <EbayPicks pageType="homepage" />
-      {/* Its TCGplayer twin, the Gundam Compare card strip (owner, 2026-10-29). */}
-      <TcgplayerPicks pageType="homepage" />
+      {/* The K/DA and Worlds drawing row was removed 2026-11-12 (owner): the events are over. */}
 
       {/* Today's Top Deals, straight under the hero since 2026-10-19 (owner's
           tidy-up: the editorial band moved to the bottom of the page and the
@@ -383,15 +369,6 @@ export default async function HomePage() {
           wrapper is different: pure CSS, tied to the scroll position, so it
           needs no hydration and anything already on screen is already in
           place (globals.css, "Scroll motion"). */}
-      {anyDeals && (
-        <div className="rb-sd">
-          <TodaysTopDeals dealsByCountry={topDealsByCountry} />
-        </div>
-      )}
-
-      {/* Booster boxes and sealed, right under the deals (owner, 2026-10-28:
-          sealed is as big a market as singles, so it gets the front page). */}
-      <HomeSealedShelf shelves={sealedShelves} />
 
       {/* REMOVED 2026-09-30: "Riftbound card prices today", the price table
           (PriceTodayTable, lib/price-table.ts), on the owner's instruction ("get
@@ -425,19 +402,34 @@ export default async function HomePage() {
         // The "Most popular" shelf is back (owner, 2026-09-26) and carries the
         // ItemList for these cards now the price table is gone (2026-09-30).
         popularCards={popularCards}
-        chaseCards={chaseCards}
-        chaseSet={chaseSet ? { name: chaseSet.name, slug: chaseSet.slug } : null}
         popularItemList
-        showTopDeals={false}
-        showEbayPicks={false}
+        showTopDeals
         topDealsByCountry={topDealsByCountry}
         moversByCountry={moversByCountry}
         recentlyUpdated={recentlyUpdated}
       />
 
-      {/* About + FAQ — keyword-relevant content for search */}
-      <section className="card-surface p-6">
-        <h2 className="text-xl font-extrabold text-white">Riftbound prices in Australia, the US, the UK, Singapore, Canada and the EU — all in one place</h2>
+      <HomePremiumBand trialDays={PREMIUM_TRIAL_DAYS} trialFeeCents={PREMIUM_TRIAL_FEE_CENTS} />
+
+      {/* Guides, news & market updates: one compact card after the products (2026-11-13). It was the very last block
+          from 2026-10-19 (owner: "move the guides, news, and market updates to the very bottom"); the only thing under
+          it now is the folded text below. */}
+      <div className="rb-sd">
+        <EditorialHub freshness={freshness} freshnessAt={freshnessAt} />
+      </div>
+
+      {/* About + FAQ: the page's reference text, FOLDED since 2026-11-13 (owner: "cull the features that we show";
+          DECISIONS.md "Minimal redesign"). Two native <details>, closed: every word is still in the server HTML for
+          search and for anyone who opens them, and the page ends two short rows after the products. */}
+      <section className="card-surface divide-y divide-ink-800 px-5 sm:px-6">
+        <details className="group/about py-1">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-3 [&::-webkit-details-marker]:hidden">
+            <h2 className="text-base font-bold text-white sm:text-lg">Riftbound prices in Australia, the US, the UK, Singapore, Canada and the EU — all in one place</h2>
+            <svg className="h-4 w-4 shrink-0 text-slate-500 transition-transform group-open/about:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <div className="pb-4">
         {/* Full width, matching the heading above — a capped/centred measure
             here just shifted the paragraph out of alignment with the heading
             (text starting a third of the way across the card reads as broken,
@@ -490,8 +482,17 @@ export default async function HomePage() {
           </Link>{" "}
           values both sides of a trade at the cheapest in-stock store price before you swap.
         </p>
-        {/* Collapsible FAQ — tidy on mobile; answers still in the DOM for SEO. */}
-        <div className="mt-5 divide-y divide-ink-800 border-t border-ink-800">
+          </div>
+        </details>
+        {/* The FAQ: one row that opens the list; each answer is its own <details> inside. Answers stay in the DOM. */}
+        <details className="group/faq py-1">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-3 [&::-webkit-details-marker]:hidden">
+            <span className="text-base font-bold text-white sm:text-lg">Questions and answers</span>
+            <svg className="h-4 w-4 shrink-0 text-slate-500 transition-transform group-open/faq:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+        <div className="divide-y divide-ink-800 border-t border-ink-800 pb-2">
           {FAQS.map((f) => (
             <details key={f.q} className="group py-1">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-3 font-semibold text-white [&::-webkit-details-marker]:hidden">
@@ -510,12 +511,8 @@ export default async function HomePage() {
             </details>
           ))}
         </div>
+        </details>
       </section>
-
-      {/* Guides, news & market updates, at the very bottom since 2026-10-19
-          (owner: "move the guides, news, and market updates to the very
-          bottom"). They sat directly under the hero from 2026-10-02. */}
-      <EditorialHub freshness={freshness} freshnessAt={freshnessAt} />
 
       {/* The homepage is the site's canonical entity landing page and carried
           no node describing itself — only an FAQPage, unlinked to the
@@ -574,16 +571,4 @@ export default async function HomePage() {
   );
 }
 
-// The homepage sealed shelf for one market: in-stock headline products in
-// getSealedGroups' own order (boxes first, then cheapest), never cases or bulk
-// runes (a case at the top of the front page reads as a price error).
 const DRAWING_KEYS = new Set(RIOT_DRAWINGS.map((d) => d.groupKey));
-const SHELF_SKIP = /case|bulk runes|^sealed$/i;
-function sealedShelf(groups: SealedGroup[], currency: string): SealedShelf {
-  const open = groups.filter((g) => g.lowestPriceCents != null);
-  return {
-    groups: open.filter((g) => !SHELF_SKIP.test(g.productType)).slice(0, 8),
-    currency,
-    types: Array.from(new Set(open.map((g) => g.productType))),
-  };
-}

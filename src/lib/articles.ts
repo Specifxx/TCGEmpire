@@ -8,7 +8,9 @@ import type { Country } from "./country";
 import { SEO_PACK_ARTICLES } from "./content/seo-pack-articles";
 import { RADIANCE_TIER_GUIDES } from "./content/radiance-tier-guides";
 import { LEGACY_SEASON_ARTICLES } from "./content/legacy-season-articles";
+import { RADIANCE_PRICE_ARTICLES } from "./content/radiance-price-articles";
 import { RIOT_DRAWINGS_ARTICLES } from "./content/riot-drawings-articles";
+import { COLLECTION_ARTICLES } from "./content/collection-articles";
 import { TREND_ARTICLES } from "./content/trend-articles";
 import { monthYear } from "./content/month-year";
 import { REACTION_REMINDERS } from "./keywords";
@@ -194,6 +196,10 @@ export interface Article {
   // Multiple galleries. Position each inside `body` with a `[[embed:N]]` marker on
   // its own line (N = index into this array); unplaced embeds render after the body.
   embeds?: ArticleEmbed[];
+  // A set's live "Latest reveals" strip (components/sets/RadianceReveals.tsx
+  // SetRevealsStrip), placed in `body` with a `[[reveals]]` line. Database cards
+  // only, imported by set-reveals.yml; renders nothing after the set's release.
+  reveals?: "legacy";
   // Card-image close-ups, positioned in `body` with `[[closeup:N]]` markers.
   closeups?: ArticleCloseUp[];
   // Override for the "Ready to buy?" CTA at the end of the article — lets a guide
@@ -1239,7 +1245,7 @@ Two tools on RiftCompare answer the rest with live numbers:
     faq: [
       {
         q: "When do the Riftbound Radiance rules changes take effect?",
-        a: "On 16 October 2026, the first day of Radiance Pre-Rift events. Riot published the core rules patch notes, the Radiance errata and the October 2026 tournament rules changelog together on 9 October 2026, and all three apply from 16 October. Radiance itself releases on 23 October 2026.",
+        a: "On 16 October 2026, the first day of Radiance Pre-Rift events. Riot published the core rules patch notes, the Radiance errata and the October 2026 tournament rules changelog together on 9 October 2026, and all three apply from 16 October. Radiance itself released on 23 October 2026.",
       },
       {
         q: "Which Riftbound cards got errata for Radiance?",
@@ -1371,7 +1377,7 @@ Two of these are worth a note. The bluffing rule puts in writing what most playe
 
 ## What this update does not do
 
-It does not ban anything. The last changes to the ban list took effect on 18 September, and our **[ban list explainer](/guides/riftbound-banlist-explained)** has the current list. It does not change any card's power level, because Riot rules that out in the patch notes. It does not rotate any set out of Standard: the only Standard change is that Radiance joins.
+It does not ban anything. Bans are announced separately (the newest wave takes effect on 23 November 2026), and our **[ban list explainer](/guides/riftbound-banlist-explained)** has the current list. It does not change any card's power level, because Riot rules that out in the patch notes. It does not rotate any set out of Standard: the only Standard change is that Radiance joins.
 
 Riot also says that a bigger rules rewrite is coming in January with **Legacy**. It will reformat the rules to make them easier to read, and Riot says it will not change how any mechanic works. A further FAQ article is planned after Radiance releases.
 
@@ -1564,41 +1570,42 @@ After release, Radiance products move from the pre-order page to **[the sealed c
   {
     slug: "riftbound-radiance-chase-cards",
     category: "blog",
-    title: "Riftbound Radiance Chase Cards: What to Expect",
+    title: "Riftbound Radiance Chase Cards: Prices One Month In",
+    seoTitle: "Radiance Chase Cards: Every Tier's Price One Month In",
     excerpt:
-      "Radiance's chase cards so far, and what Vendetta's chase prices did after launch: signed Legends, overnumbered units, specials, Seraphine and Riven.",
+      "Every Radiance chase tier, priced on 18 Oct, in launch week and on 20 Nov: signed Legends, overnumbers, SP specials, alt arts and Packed Amphitheater.",
     author: "RiftCompare",
     date: "2026-10-07",
-    updated: "2026-10-17", // linked to the Seraphine Signature post
-    readMins: 9,
+    updated: "2026-11-20", // one month of prices: the tier table, the dearest cards and the Vendetta comparison
+    readMins: 12,
     tags: ["radiance", "chase cards", "prices", "seraphine", "riven", "collecting"],
     hero: {
       src: "/radiance-spoilers/seraphine-starry-eyed-songstress.jpg",
       alt: "Seraphine, Starry-Eyed Songstress, the Riftbound Radiance Legend whose overnumbered 174/167 and signed 174*/167 printings are among the set's chase cards",
     },
     summary: [
-      "**Radiance has no prices yet, so this is a map, not a forecast.** We show which chase tiers the set has so far and what the same tiers did in Vendetta, the last set to launch.",
-      "**In Vendetta the money was in the signed Legends.** Nine signed twins made up 72% of what one of each of its 40 chase printings cost on 6 October, and the five dearest chase cards were all signed Legends.",
-      "**Pre release prices were not where Vendetta settled.** The median overnumbered unit cost $177 four days before release and $81 in launch week. The SP1 to SP6 specials fell from $130 to $44.",
-      "**Seraphine's Legend has a signed twin; Riven has no Legend shown yet.** Riven's Vendetta chase print sat in the middle of the pack, so a Riven Legend with a signed twin is the thing to watch for.",
-      "**The Ultimate Rare is Packed Amphitheater, a Battlefield.** riftbound.gg reports it at about 0.025% of packs, a quarter of Unleashed's Baron Nashor, which has not traded under $1,100 since our history began.",
+      "**The signed Legends are the chase, and they are 71% below their first listings.** The median of the 16 Signatures was US$1,400 on 18 October and US$393 on 20 November.",
+      "**They make up 83% of the set's chase money.** One of each of the 56 chase printings cost US$8,885 on 20 November, and US$7,300 of it was the 16 Signatures.",
+      "**The dearest card is Evelynn 175\\* at US$900,** then the Chinese Seraphine 174a\\* (US$891), Seraphine 174\\* (US$710) and Riven 173\\* (US$692). Packed Amphitheater, the Ultimate Rare, is US$380.",
+      "**Radiance fell harder after launch than Vendetta did.** From launch week to now its median Signature lost 40% and its median overnumbered unit 28%; Vendetta's Signatures were higher a month after launch.",
+      "**Prices have levelled off since 12 November.** The Signature median moved 1%, and the overnumbered Legend and unit medians rose about 3% and 8%.",
     ],
     faq: [
       {
         q: "What are the chase cards in Riftbound Radiance?",
+        a: "Sixteen Signatures (numbered with an asterisk, 168* to 183* plus the Chinese 174a*), nine overnumbered Legends (168 to 176), seven overnumbered units (177 to 183), five K/DA SP specials, eighteen alternate arts and the Ultimate Rare, Packed Amphitheater 184/167. On 20 November the Signatures were 83% of what one of each cost.",
+      },
+      {
+        q: "What is the most expensive Radiance card?",
+        a: "Evelynn, Agony's Embrace 175* at US$900 on 20 November 2026, by the cheapest in-stock listing we track. Next were the Chinese Seraphine 174a* (US$891), Seraphine 174* (US$710) and Riven, The Exile 173* (US$692).",
+      },
+      {
+        q: "What were the Radiance chase cards before release?",
         a: "So far: five signed Legends (Ekko 168*, Ziggs 169*, Mordekaiser 170*, Orianna 171* and Seraphine 174*), eight overnumbered Legends numbered 168 to 176, six overnumbered units numbered 178 to 183, five SP specials numbered out of 005 (Ahri, Akali, Evelynn, Kai'Sa and Seraphine), twelve alternate art units and six alternate art runes. The Ultimate Rare is Packed Amphitheater, a Battlefield numbered 184/167.",
       },
       {
-        q: "Will Seraphine be expensive in Radiance?",
-        a: "We do not predict prices. What the data supports is narrower: Seraphine's Legend has an overnumbered printing and a signed twin, and in Vendetta the signed Legend twins were the dearest cards in the set by a wide margin. She also has an SP special, and Vendetta's equivalent tier, the Crystal Rose cards, lost about half its price after launch week. Radiance has no prices yet.",
-      },
-      {
-        q: "Is there a Riven Legend in Radiance?",
-        a: "None has been shown. Riot's gallery has Riven, Broken Blade (043/167) and a Showcase alternate art, and her signature gear, Blade of the Exile (150/167). Every Legend shown so far has a signature card, which makes a Riven Legend a reasonable reading, but it is an inference and Riot has not said so.",
-      },
-      {
         q: "Do chase card prices fall after a set releases?",
-        a: "In Vendetta, the median overnumbered unit cost $177 four days before release and $81 in launch week, and the six SP specials went from $130 to $44. That is one set and a handful of early listings, so treat it as a pattern to check against, not a rule.",
+        a: "In Radiance they did. The median Signature went from US$1,400 on 18 October, before release, to US$656 in launch week and US$393 on 20 November; the median overnumbered unit from US$185 to US$57 and US$41. Vendetta fell before launch too, but its Signatures held up better afterwards.",
       },
       {
         q: "What is the Radiance Ultimate Rare?",
@@ -1623,7 +1630,7 @@ After release, Radiance products move from the pre-order page to **[the sealed c
     embeds: [
       {
         title: "Radiance's signed Legends so far",
-        note: "The asterisk printings, straight from our database. Prices land from release day.",
+        note: "All sixteen asterisk printings, with today's cheapest listing for each.",
         chaseSet: "RAD",
         chaseTier: "signature",
       },
@@ -1652,7 +1659,55 @@ After release, Radiance products move from the pre-order page to **[the sealed c
         ],
       },
     ],
-    body: `**Radiance releases on 23 October, and no Radiance single has a price yet.** What exists is a chase run Riot has been showing for two weeks, and a complete price history for Vendetta, the last set to launch. This post sets the two side by side. It is not a price prediction, because we do not publish those. It is a map of which cards sit in the tiers where Vendetta's money was, and of what those tiers did after launch.
+    body: `**Radiance has been out four weeks, and its chase cards now have a month of prices.** This post opens with what each chase tier costs today and how far it has come from its first listings, then keeps our pre-release map from 7 October below it, so you can see what was expected and what happened. Every price is the cheapest in-stock listing for that exact printing across the AU, US, UK and Singapore stores and marketplaces we track, in US dollars. These are asking prices, not sold prices.
+
+## One month in: what each chase tier costs
+
+The median cheapest listing of each tier on four days: 18 October (before release, when only a few listings existed), 26 October (launch week), 12 November and 20 November.
+
+| Tier (cards) | 18 Oct | 26 Oct | 12 Nov | 20 Nov |
+| --- | --- | --- | --- | --- |
+| Signatures (16) | $1,400 | $656 | $397 | $393 |
+| Overnumbered Legends (9) | $187 | $114 | $76 | $79 |
+| Overnumbered units (7) | $185 | $57 | $38 | $41 |
+| SP specials (5) | $80 | $23 | $16 | $14 |
+| Alternate arts (18) | $27 | $3.74 | $2.67 | $1.98 |
+| Ultimate Rare (1) | $2,298 | $492 | $380 | $380 |
+
+Three things stand out.
+
+**1. The Signatures are the set.** One of each of the 56 chase printings cost $8,885 on 20 November, and $7,300 of that, 83%, was the sixteen Signatures. Vendetta looked the same: its nine signed Legends were 72% of its chase money in October.
+
+**2. Radiance kept falling after launch, where Vendetta did not.** From launch week to 20 November the median Signature lost 40% and the median overnumbered unit 28%. Vendetta's signed Legends were higher a month after launch ($707 in launch week, $983 a month later), and its overnumbered units barely moved. Radiance has sixteen Signatures against Vendetta's nine, which may be part of it: more of them are for sale.
+
+**3. The fall has stopped for now.** Since 12 November the Signature median moved by 1%, and the overnumbered Legends and units rose about 3% and 8%. Sett, Kingpin 183/167 went from $60 to $93, the biggest rise among the chase cards. Eight days is short and the markets are thin, so read that as a pause, not a turn.
+
+## The dearest Radiance cards today
+
+| Card | Number | 18 Oct | 20 Nov |
+| --- | --- | --- | --- |
+| [Evelynn, Agony's Embrace](/card/evelynn-agony-s-embrace-rad-175s-167) | 175\\* | $2,633 | $900 |
+| [Seraphine, Starry-Eyed Songstress (Chinese)](/card/seraphine-starry-eyed-songstress-rad-174as-167) | 174a\\* | $1,232 | $891 |
+| [Seraphine, Starry-Eyed Songstress](/card/seraphine-starry-eyed-songstress-rad-174s-167) | 174\\* | $3,700 | $710 |
+| [Riven, The Exile](/card/riven-the-exile-rad-173s-167) | 173\\* | $2,400 | $692 |
+| [Ziggs, Hexplosives Expert](/card/ziggs-hexplosives-expert-rad-169s-167) | 169\\* | $1,394 | $575 |
+| [Mordekaiser, Iron Revenant](/card/mordekaiser-iron-revenant-rad-170s-167) | 170\\* | $987 | $525 |
+| [Orianna, Lady of Clockwork](/card/orianna-lady-of-clockwork-rad-171s-167) | 171\\* | $1,400 | $436 |
+| [Kayn, Unleashed](/card/kayn-unleashed-rad-182s-167) | 182\\* | $1,450 | $400 |
+| [Sett, Kingpin](/card/sett-kingpin-rad-183s-167) | 183\\* | $1,250 | $387 |
+| [Packed Amphitheater](/card/packed-amphitheater-rad-184-167) | 184/167 | $2,298 | $380 |
+
+Seraphine 174\\*, the card everyone expected to lead the set, had the highest first listing and the biggest fall, 81%. The Chinese-exclusive Seraphine 174a\\* fell least of the Signatures and now sits within $10 of Evelynn. Below the Signatures, the dearest unsigned chase cards are Riven's overnumbered [173/167](/card/riven-the-exile-rad-173-167) at $117 and Evelynn's [175/167](/card/evelynn-agony-s-embrace-rad-175-167) at $115. Each Signature costs four to twelve times its unsigned overnumbered twin. For all sixteen with three dates each, see [Radiance Signature prices now](/blog/riftbound-radiance-signature-prices-now).
+
+## The cheaper chase tiers
+
+The five K/DA SP specials fell from a median of $80 to $14, and the cheapest, [Seraphine, Not Alone SP5/005](/card/seraphine-not-alone-rad-sp5-005), is $6.25. The alternate arts fell furthest of all: a median of $27 before release and $1.98 now, with Riven, Deserter 114a at $7.59 the dearest of them. That is the same thing Vendetta's Crystal Rose specials did, only more so. For the full list, see [Radiance alt art cards](/guides/riftbound-radiance-alt-art-cards).
+
+[[embed:0]]
+
+## Before release: our map from 7 October
+
+*What follows was written on 7 October, before any Radiance single had a price, and is kept as written. Some of what it waited for has since happened: Riven got her Legend, The Exile 173/167, with a Signature, and Evelynn got hers too.*
 
 For every Radiance card in one place, not just the chase run, see **[the Radiance card list](/sets/radiance)**.
 
@@ -1670,8 +1725,6 @@ As of 7 October our catalogue holds 170 Radiance cards, 43 of them Showcase prin
 | **Ultimate Rare** | A single card above the overnumbered tier | Packed Amphitheater, a Battlefield, 184/167 |
 
 Two things stand out. The Legend run is close to complete, and only five of its eight overnumbered Legends have a signed twin so far; Vendetta gave all nine of its Legends one. And Riot's rundown said 66 Showcase printings against our 43, a figure that does not reconcile with the printed 167 either (see [what we know about Radiance](/blog/riftbound-radiance-what-we-know)), so read the gap as more to be shown, not as a count.
-
-[[embed:0]]
 
 ## What Vendetta's chase prices did after launch
 
@@ -1764,6 +1817,7 @@ For every Radiance card as it is shown, the [live spoiler tracker](/blog/riftbou
       "Radiance signature cards: all 16 signed prints, 168* to 183*/167 plus 174a*, who signed each and release-day prices, cheapest first. Updated daily.",
     author: "RiftCompare",
     date: "2026-10-17",
+    updated: "2026-11-12",
     readMins: 12,
     tags: ["radiance", "signature", "chase cards", "collecting", "heartsteel", "price guide"],
     hero: {
@@ -1833,9 +1887,10 @@ For every Radiance card as it is shown, the [live spoiler tracker](/blog/riftbou
     summary: [
       "**Riftbound: Radiance has 16 Signature cards:** the nine overnumbered Legends signed by their artists (168\\* to 176\\*/167), the six HEARTSTEEL Champion Units signed with the band members' names (178\\* to 183\\*/167), and a Chinese-exclusive Seraphine, 174a\\*.",
       "**The asterisk is the Signature.** 174/167 is Seraphine's overnumbered Legend; 174\\*/167 is the same card with the signature in foil. Riot's card gallery and TCGplayer list none of them, which is why this list exists.",
-      "**First prices, 17 October:** the cheapest listings we track had **Ziggs 169\\*** at US$5,000, **Seraphine 174\\*** at US$3,606.53, **Evelynn 175\\*** at US$2,778.40 and **Ezreal 180\\*** at US$2,500. Seven had no listing yet.",
+      "**Prices on 12 November:** every Signature is down from its first listing, by a median of 67%. The dearest are **Evelynn 175\\*** and **Riven 173\\*** at US$900, **Seraphine 174\\*** is US$747 and the cheapest, **K'Sante 178\\***, is US$221. Thirteen were US$1,000 or more on 20 October; none are now. [Every card, three dates](/blog/riftbound-radiance-signature-prices-now).",
+      "**Opening prices, 17 October,** are kept below for the record: **Ziggs 169\\*** at US$5,000, **Seraphine 174\\*** at US$3,606.53, **Evelynn 175\\*** at US$2,778.40 and **Ezreal 180\\*** at US$2,500.",
       "**The chase is Seraphine 174\\*.** She is Radiance's headline champion; the [Seraphine Signature post](/blog/riftbound-radiance-seraphine-signature) explains why.",
-      "**These are opening prices from a week before release** (23 October 2026). One unsigned overnumber, Riven 173, fell from US$1,200 to US$500 in a single day.",
+      "**The 17 October table is a week before release** (23 October 2026), when a handful of sellers set the asking prices.",
     ],
     faq: [
       {
@@ -1848,7 +1903,7 @@ For every Radiance card as it is shown, the [live spoiler tracker](/blog/riftbou
       },
       {
         q: "What is the most expensive Radiance Signature?",
-        a: "On 17 October the dearest listing we tracked was Ziggs, Hexplosives Expert 169*/167 at US$5,000, ahead of Seraphine 174* at US$3,606.53 and Evelynn 175* at US$2,778.40. These are the first listings from the Pre-Rift week, before Radiance's 23 October release, and early asking prices move by the day.",
+        a: "On 12 November 2026 the dearest are Evelynn, Agony's Embrace 175* and Riven, The Exile 173*, both US$900 by cheapest listing. On 17 October, before release, the dearest listing was Ziggs, Hexplosives Expert 169*/167 at US$5,000; it is US$675 now. Early asking prices moved by the day.",
       },
       {
         q: "Which Radiance Signature is the chase card?",
@@ -1886,7 +1941,32 @@ Radiance's base run stops at 167, the number printed after the slash on every ca
 
 Radiance's Signatures come in two kinds. The nine **Legend Signatures** are signed by the artist who painted the card: Anna Nikonova's name is on Seraphine, Kindlejack's on Ziggs. The six **HEARTSTEEL Signatures** are signed in character, with the band member's name scrawled across the art the way a K-pop photocard is.
 
-## Radiance Signature prices on 17 October
+## Current Radiance Signature prices (12 November)
+
+Three weeks after release, every Signature is below its first listing. Cheapest in-stock listing across the AU, US, UK and Singapore stores we track, in US dollars, sorted by today's price:
+
+| Card | Signature | 20 Oct | 12 Nov |
+|---|---|---|---|
+| [Evelynn, Agony's Embrace](/card/evelynn-agony-s-embrace-rad-175s-167) | 175\\*/167 | US$1,945 | **US$900** |
+| [Riven, The Exile](/card/riven-the-exile-rad-173s-167) | 173\\*/167 | US$3,174 | **US$900** |
+| [Seraphine, Starry-Eyed Songstress](/card/seraphine-starry-eyed-songstress-rad-174s-167) | 174\\*/167 | US$1,582 | **US$747** |
+| [Seraphine, Starry-Eyed Songstress](/card/seraphine-starry-eyed-songstress-rad-174as-167) | 174a\\*/167 | US$930 | **US$718** |
+| [Ziggs, Hexplosives Expert](/card/ziggs-hexplosives-expert-rad-169s-167) | 169\\*/167 | US$1,800 | **US$675** |
+| [Mordekaiser, Iron Revenant](/card/mordekaiser-iron-revenant-rad-170s-167) | 170\\*/167 | US$1,500 | **US$522** |
+| [Orianna, Lady of Clockwork](/card/orianna-lady-of-clockwork-rad-171s-167) | 171\\*/167 | US$1,200 | **US$437** |
+| [Kayn, Unleashed](/card/kayn-unleashed-rad-182s-167) | 182\\*/167 | US$1,266 | **US$400** |
+| [Sett, Kingpin](/card/sett-kingpin-rad-183s-167) | 183\\*/167 | US$1,013 | **US$394** |
+| [Ezreal, Dashing](/card/ezreal-dashing-rad-180s-167) | 180\\*/167 | US$1,300 | **US$380** |
+| [Ekko, Boy Who Shattered Time](/card/ekko-boy-who-shattered-time-rad-168s-167) | 168\\*/167 | US$1,300 | **US$332** |
+| [Jarvan IV, Exemplar of Demacia](/card/jarvan-iv-exemplar-of-demacia-rad-176s-167) | 176\\*/167 | US$1,000 | **US$304** |
+| [Yone, Blademaster](/card/yone-blademaster-rad-181s-167) | 181\\*/167 | US$644 | **US$299** |
+| [K'Sante, Pride of Nazumah](/card/k-sante-pride-of-nazumah-rad-172s-167) | 172\\*/167 | US$1,228 | **US$259** |
+| [Aphelios, Exalted](/card/aphelios-exalted-rad-179s-167) | 179\\*/167 | US$1,150 | **US$250** |
+| [K'Sante, Courageous](/card/k-sante-courageous-rad-178s-167) | 178\\*/167 | US$850 | **US$221** |
+
+The median fall is 67%, and 13 of the 16 were US$1,000 or more on 20 October. The full table, with 31 October, the unsigned twins and the premium for the signature, is in **[Radiance Signature prices now](/blog/riftbound-radiance-signature-prices-now)**. The table further down is the 17 October snapshot, before release.
+
+## Radiance Signature prices on 17 October (before release)
 
 The cheapest listing we track for each, in US dollars unless marked, from our 17 October snapshot, with the unsigned overnumber beside it:
 
@@ -1999,7 +2079,7 @@ The Signatures are the top of Radiance's chase cards, not all of them. **[Packed
       "Seraphine, Starry-Eyed Songstress 174*/167 is the Riftbound: Radiance card collectors are chasing. Every Radiance Signature so far, and what they cost.",
     author: "RiftCompare",
     date: "2026-10-17",
-    updated: "2026-10-17", // first Signature prices; links the all-Signatures post
+    updated: "2026-11-25", // 25 Nov: release-day tense and one month of prices; 17 Oct first Signature prices
     readMins: 9,
     tags: ["radiance", "chase cards", "signature", "collecting", "seraphine", "heartsteel"],
     // 17 Oct, later: photos of 172*, 175*, 176* and 180* added to the gallery.
@@ -2161,7 +2241,7 @@ If you pull a Radiance Signature, sleeve it straight from the pack and put it in
 
 Most of the time, not on the first day. New sets sell their chase cards dearest in their first week, because the people who want them most buy first and supply is still in packs. The median Vendetta overnumbered unit cost $177 four days before release, $81 in launch week and $73 by early October.
 
-Radiance releases on **23 October 2026**, and listings will multiply over the following fortnight. If you want the Seraphine Signature at a better price than its first listing, watch it: a free account emails you when a store lists it and again when the price drops. If you want it first, the card page shows every store's price side by side the moment it appears.
+Radiance released on **23 October 2026**, and the Seraphine Signature's listings multiplied over the following fortnight: its cheapest fell from about $1,582 on 20 October to $696 at a US store on 25 November. If you want it cheaper still, watch it: a free account emails you when a store lists it and again when the price drops. If you want it first, the card page shows every store's price side by side the moment it appears.
 
 ## Every Radiance Signature
 
@@ -2184,10 +2264,10 @@ The HEARTSTEEL Signatures are signed in character: Aphelios, Kayn and Yone each 
     category: "blog",
     title: "Riftbound K/DA Cards: All 5 Specials & Prices",
     excerpt:
-      "All five K/DA special cards in Riftbound: Radiance, SP1 to SP5: Ahri, Akali, Evelynn, Kai'Sa and Seraphine. What each does and what to expect on price.",
+      "All five Riftbound K/DA specials, SP1 to SP5: Ahri, Akali, Evelynn, Kai'Sa and Seraphine. What each does, and what they cost a month after release.",
     author: "RiftCompare",
     date: "2026-10-15",
-    updated: "2026-10-21", // linked to the K/DA Couture Collection post
+    updated: "2026-11-25", // one month of prices after release (freshness sweep); 21 Oct linked the Couture Collection post
     readMins: 6,
     tags: ["radiance", "k/da", "alt art", "collecting", "chase cards"],
     hero: {
@@ -2208,12 +2288,12 @@ The HEARTSTEEL Signatures are signed in character: Aphelios, Kayn and Yone each 
       "**Each is a K/DA art printing of a Radiance Champion Unit.** The same card also has a regular print in the main set, so the K/DA version changes nothing about how it plays.",
       "**It is the first time all five members are in the game.** Ahri and Kai'Sa came in Origins and Akali in Vendetta; Evelynn and Seraphine debut in Radiance.",
       "**They are not rarer than an alt art**, according to riftbound.gg's reporting: about the same rate as a regular alternate art, never guaranteed in a pack or box. Riot publishes no pull rates.",
-      "**Vendetta's closest equivalent, the six Crystal Rose specials, fell hard after launch:** a median of $130 four days before release, $44 in launch week and $22 by 6 October.",
+      "**They fell the way Vendetta's Crystal Rose specials did.** The five K/DA cards' median first listing on 16 October was about $133; on 25 November TCGplayer's US market price for them ran from **$7.67 (Seraphine) to $23.43 (Ahri)**, a median of $13.73.",
     ],
     embeds: [
       {
         title: "The five K/DA specials",
-        note: "SP1 to SP5 of 005, with Riot's own card images. Prices appear on each card as stores list them, most likely from the Pre-Rift events on 16 to 22 October.",
+        note: "SP1 to SP5 of 005, with Riot's own card images. Each card shows every store's live price; click one for its price history.",
         slugs: [
           "ahri-confident-rad-sp1-005",
           "akali-brash-rad-sp2-005",
@@ -2256,7 +2336,7 @@ The HEARTSTEEL Signatures are signed in character: Aphelios, Kayn and Yone each 
     faq: [
       {
         q: "Are there K/DA cards in Riftbound?",
-        a: "Yes. Riftbound: Radiance has five K/DA special cards, numbered SP1 to SP5 of 005: Ahri, Confident; Akali, Brash; Evelynn, In Control; Kai'Sa, Rebel and Seraphine, Not Alone. Radiance releases on 23 October 2026.",
+        a: "Yes. Riftbound: Radiance has five K/DA special cards, numbered SP1 to SP5 of 005: Ahri, Confident; Akali, Brash; Evelynn, In Control; Kai'Sa, Rebel and Seraphine, Not Alone. Radiance released on 23 October 2026.",
       },
       {
         q: "Are the K/DA cards new cards?",
@@ -2272,7 +2352,7 @@ The HEARTSTEEL Signatures are signed in character: Aphelios, Kayn and Yone each 
       },
       {
         q: "How much are the K/DA cards worth?",
-        a: "Nothing has a settled price before release. The closest guide is Vendetta's Crystal Rose specials, whose median fell from $130 four days before release to $44 in launch week and $22 by 6 October. Each K/DA card's page compares every store's price as listings appear.",
+        a: "On 25 November 2026, TCGplayer's US market price was $23.43 for Ahri, Confident (SP1), $14.69 for Kai'Sa, Rebel (SP4), $13.73 for Akali, Brash (SP2), $12.86 for Evelynn, In Control (SP3) and $7.67 for Seraphine, Not Alone (SP5): about $72 for all five. The first listings on 16 October were several times that. Each card's page compares every store's live price.",
       },
       {
         q: "Which K/DA member is in Riftbound for the first time?",
@@ -2280,6 +2360,8 @@ The HEARTSTEEL Signatures are signed in character: Aphelios, Kayn and Yone each 
       },
     ],
     body: `**Update, 21 October:** Riot has announced the **Riftbound x K/DA Couture Collection**, a $150 bundle with four new K/DA Legend cards, sold by drawing from 27 October. **[Our Couture Collection guide](/blog/riftbound-kda-couture-collection)** has the dates, the contents and how the drawing works.
+
+**Update, 25 November:** a month after release, the five K/DA specials have settled at $8 to $23 each on TCGplayer's US market price, down from first listings of $100 to $380. The numbers, card by card, are in **What they cost now**, below.
 
 Riftbound: Radiance is a music set, and it was always going to need K/DA. Riot's virtual pop group gets **five special cards**, one for each member, numbered **SP1 to SP5 of 005**. Here is every card, what it does, how it compares with the cards you can already buy, and what Vendetta's Crystal Rose specials say about prices after release.
 
@@ -2339,7 +2421,27 @@ The specials are only one corner of the K/DA story in Radiance. Each member has 
 
 For a collector chasing the group, that makes Seraphine the deepest K/DA member in Radiance by a distance: nine printings of her own counting the special, before her signature spell.
 
-## What to expect on price
+For every K/DA printing in one live gallery, the Couture Collection's five cards included, see [our K/DA card guide](/guides/riftbound-kda-collection).
+
+## What they cost now
+
+Radiance has been out since 23 October, so the K/DA cards now have a month of real prices. The first column is the cheapest in-stock listing we tracked on 16 October, the first day of Pre-Rift events (across our US, UK, Australian and Singapore stores, converted to US dollars); the next two are from 25 November 2026.
+
+| Card | Cheapest listing, 16 Oct | TCGplayer US market, 25 Nov | Cheapest US store, 25 Nov |
+| --- | --- | --- | --- |
+| [Ahri, Confident (SP1)](/card/ahri-confident-rad-sp1-005) | $379.75 | $23.43 | $23.59 |
+| [Kai'Sa, Rebel (SP4)](/card/kai-sa-rebel-rad-sp4-005) | $133.33 | $14.69 | $12.09 |
+| [Akali, Brash (SP2)](/card/akali-brash-rad-sp2-005) | $100.00 | $13.73 | $10.95 |
+| [Evelynn, In Control (SP3)](/card/evelynn-in-control-rad-sp3-005) | $200.00 | $12.86 | $11.75 |
+| [Seraphine, Not Alone (SP5)](/card/seraphine-not-alone-rad-sp5-005) | $133.33 | $7.67 | $6.48 |
+
+The median fell from about **$133 to $13.73**, roughly a tenth, and almost all of the fall came in the first two weeks: by 30 October the cheapest listings were already between $4 and $38. Since mid-November they have moved by a dollar or two a week. A full set of five cost about **$72** at TCGplayer's market price on 25 November.
+
+The pattern is the one Vendetta's Crystal Rose specials set, and the section below, written before release, is kept as it was. The top of K/DA moved the same way: the signed Seraphine Legend, [174\\*/167](/card/seraphine-starry-eyed-songstress-rad-174s-167), had a cheapest listing of about $1,582 on 20 October and $696 at a US store on 25 November, with TCGplayer's US market price at $985.65.
+
+*Prices are from RiftCompare's daily price history (cheapest in-stock store price) and TCGplayer's US market price (recent sales), read on 25 November 2026. [How we collect prices](/methodology).*
+
+## What we expected before release
 
 The closest thing Riftbound has had to a K/DA tier is Vendetta's Crystal Rose run, and its prices are a warning. Using our daily price history, the median Crystal Rose special cost **$130 four days before Vendetta's release, $44 in launch week, $38 a month later and $22 by 6 October**. Today the dearest two, Kai'Sa and Ahri, are around $70; the other four are around $11 to $20. The full breakdown is in **[Radiance chase cards: what Vendetta's prices say to expect](/blog/riftbound-radiance-chase-cards)**.
 
@@ -2356,7 +2458,7 @@ Those are the 14 October US prices behind the live cards above: Ahri's signed Or
 ## Before you buy a K/DA card
 
 - **Check the number, not just the name.** "Ahri SP" could be Radiance's [Ahri, Confident SP1/005](/card/ahri-confident-rad-sp1-005) or Vendetta's Crystal Rose [Ahri, Inquisitive SP3/006](/card/ahri-inquisitive-ven), and "Kai'Sa SP" could be Radiance's SP4/005 or Vendetta's Crystal Rose SP1/006. The denominator, 005 or 006, tells you which set it is from.
-- **Pre-order or in hand.** Until 23 October, a listing for a K/DA single is a promise to post a card the seller may not have pulled yet. Read the dispatch date.
+- **In hand, not pre-sold.** Radiance is out, so a K/DA single should ship now. A listing with a dispatch date weeks away is a seller who has not pulled the card yet.
 - **Language.** Riftbound is printed in more than one language, and our prices compare English printings. A listing that does not say which language it is should be asked about before you pay.
 - **Compare stores.** Each card page lists every store we track that has the card in stock, cheapest first, in your currency, with eBay alongside.
 
@@ -2511,6 +2613,8 @@ Riot asks everyone to do two things before registration opens:
 ## When it ships
 
 Riot's FAQ says two things about fulfilment. It expects to "begin fulfilling orders within 1-3 business days after they're placed", where fulfilment means processing, packing and shipping, not a delivery date. Separately, it says drawn items "will begin fulfillment the day of the product's wide release". Riot hasn't published a wide release date for the Couture Collection, so if you're drawn, expect the shipping email around the time the product goes wide rather than a fixed date.
+
+All five Couture cards now have their own pages and prices, gathered with Radiance's SP cards in [our K/DA card guide](/guides/riftbound-kda-collection).
 
 ## Are the cards worth anything?
 
@@ -3185,11 +3289,14 @@ For the running list of everything Riot has genuinely shown — kept strictly se
     slug: "riftbound-secret-garden-bundle",
     category: "blog",
     title: "Riftbound Secret Garden Bundle: What's In It",
+    // 26 Nov: 208 impressions in 28 days at position 9.6 and no click (page scorecard, 23 Nov). The events are over and
+    // the bundle now has its own price page, so a searcher wants its price first, then its contents.
+    seoTitle: "Riftbound Secret Garden Bundle Price + What's Inside",
     excerpt:
-      "What's in Riot's US$70 Secret Garden Bundle, every 2026 event where you can still buy one, and the supply map behind its Europe-vs-US price gap.",
+      "What Riot's US$70 Secret Garden Bundle holds, what it sells for now (live store, TCGplayer and Cardmarket prices) and why Europe once paid double.",
     author: "RiftCompare",
     date: "2026-09-12",
-    updated: "2026-09-25", // Deal Finder's cross-region view was cut; the gap line points at /market/records
+    updated: "2026-11-26", // its own sealed price page (/sealed/secretgardenbox) now that resellers list it
     readMins: 8,
     tags: ["news", "collecting", "sealed", "prices"],
     shop: [
@@ -3197,7 +3304,8 @@ For the running list of everything Riot has genuinely shown — kept strictly se
       { label: "Riftbound sealed on eBay", query: "Riftbound TCG sealed box" },
     ],
     summary: [
-      "**The Secret Garden Bundle is US$70 and event-exclusive** — no shop sells it, so it will never appear on our [sealed comparison](/sealed) at a retail price.",
+      "**Its price today is on [the Secret Garden Bundle price page](/sealed/secretgardenbox)** (updated 26 November): every store, TCGplayer and Cardmarket listing of it, by market. On 25 November TCGplayer's market price was US$230 and Cardmarket's lowest was EUR 69.98.",
+      "**The Secret Garden Bundle was US$70 and event-exclusive** — Riot sold it only at events, so the prices we compare are resale: shops and marketplaces reselling boxes bought there.",
       "**Nine events remain in 2026**, announced 11 September: PAX West and RQ Singapore (early Sept), RQ Los Angeles, PAX Australia, Paris Games Week, Spiel Essen, Lucca, the European Regional Championship and Convergence Fest in Las Vegas.",
       "**Europe has had zero Secret Garden events so far** — and four land inside 18 days in late October and early November. That is the single biggest scheduled supply event for this product.",
       "**Resale is running around €165-180 in Europe** against roughly US$88 and up in the States. That gap is geography, not grading.",
@@ -3225,7 +3333,17 @@ For the running list of everything Riot has genuinely shown — kept strictly se
         a: "The promos are alternate-art printings of existing cards, so they play as those cards. Nothing in the box is a new mechanic or a card you cannot otherwise obtain — the value proposition is the art and the object, not the deck.",
       },
     ],
-    body: `Riot published its remaining 2026 event schedule for the **Secret Garden Bundle** on 11 September, and for the first time the full distribution plan for this product is public. Read by region rather than by date, that list explains something the price data has been showing for weeks and nobody had a reason for: why the same US$70 box costs roughly twice as much in Europe as it does in the United States.
+    embeds: [
+      {
+        title: "The Secret Garden Bundle's three cards",
+        note: "Lillia, Ivern and the Ultrasoft Poro, numbered 001 to 003 of 003, priced live.",
+        slugs: ["lillia-bashful-bloom-unl-001-003-promo", "ivern-green-father-unl-002-003-promo", "ultrasoft-poro-unl-003-003-promo"],
+        ebaySearch: true,
+      },
+    ],
+    body: `*Updated 26 November:* the events below are now behind us, and the bundle has a page of its own. **[Compare Secret Garden Bundle prices](/sealed/secretgardenbox)** across the stores, TCGplayer and Cardmarket, in your market. On 25 November TCGplayer's market price was US$230 and Cardmarket's lowest listing EUR 69.98: the Europe-over-US gap this post describes has turned the other way. The rest of this post is as published in September.
+
+Riot published its remaining 2026 event schedule for the **Secret Garden Bundle** on 11 September, and for the first time the full distribution plan for this product is public. Read by region rather than by date, that list explains something the price data has been showing for weeks and nobody had a reason for: why the same US$70 box costs roughly twice as much in Europe as it does in the United States.
 
 ## What the Secret Garden Bundle actually is
 
@@ -3257,7 +3375,7 @@ Nine events were listed, and three have already passed:
 | 6-8 Nov | European Regional Championship, Stuttgart | Europe |
 | 11-13 Dec | Convergence Fest / NA Regional Championship, Las Vegas | North America |
 
-There is no tenth option. No local game store can order this, it is not on TCGplayer as retail stock, and it will never appear on [our sealed comparison](/sealed) with a shop price — the same situation as the [T1 Worlds Champion Collection](/blog/riftbound-t1-worlds-champion-collection), which is also distributed outside the retail channel entirely.
+There is no tenth option. No local game store can order this, it is not on TCGplayer as retail stock, and no shop sells it at Riot's price: what shops and TCGplayer list is resale, which is what [the bundle's price page](/sealed/secretgardenbox) compares — the same situation as the [T1 Worlds Champion Collection](/blog/riftbound-t1-worlds-champion-collection), which is also distributed outside the retail channel entirely.
 
 ## The price gap nobody had an explanation for
 
@@ -3280,6 +3398,8 @@ Two things would prove me wrong, and they are worth stating because they are the
 **Booth allocations could be small.** "Available at an event" is not a quantity. One report from PAX West describes the bundle selling out each day under a two-per-person limit. If European booths receive a few hundred boxes each against 190,000 attendees, four events barely move the needle and the premium holds.
 
 **Demand could arrive with the supply.** An event puts the product in front of people who did not know it existed. Four European shows in 18 days is also four marketing events, and it is genuinely possible that European demand grows faster than European supply.
+
+[[embed:0]]
 
 ## What makes it scarce, and what does not
 
@@ -4316,7 +4436,10 @@ Radiance releases **23 October 2026**.`,
     slug: "riftbound-deploy-explained",
     category: "guide",
     title: "Riftbound Deploy Explained: Official Rules",
-    seoTitle: "Riftbound Deploy Explained: Rules + Every Deploy Card",
+    // 2026-11-27: still 0.8% CTR at position 7.0 (2,377 impressions, 28 days to
+    // 17 Nov) after the 3 Nov FAQ fix; "riftbound deploy" 204 at 5.2, 0 clicks.
+    // The searcher's question leads the title now, as on Disarm's.
+    seoTitle: "What Is Deploy in Riftbound? Gear Rules + Every Card",
     // 2026-11-03: "deploy riftbound" + "riftbound deploy" 1,430 impressions in
     // 28 days at position 6–7 and ONE click. The FAQ (which feeds FAQPage
     // JSON-LD and the snippet) still answered from the PAX West leak, "not yet
@@ -4326,7 +4449,7 @@ Radiance releases **23 October 2026**.`,
       "Deploy gear is played to a battlefield, not a unit, and is killed when an opponent holds that battlefield. The rules, Deploy vs Equip, every card priced.",
     author: "RiftCompare",
     date: "2026-09-08",
-    updated: "2026-10-23",
+    updated: "2026-11-27",
     readMins: 5,
     tags: ["radiance", "mechanics", "deploy", "leak", "spoilers", "guide"],
     hero: {
@@ -4335,8 +4458,8 @@ Radiance releases **23 October 2026**.`,
     },
     summary: [
       "**Official since Riot's 9 October patch notes.** The Radiance core rules define Deploy (in effect from 16 October); the details are in [our patch notes write-up](/blog/riftbound-radiance-patch-notes-errata).",
-      "**Deploy is a leaked Gear keyword from Riftbound: Radiance**, reportedly tied to holding one specific battlefield rather than being attached to a unit.",
-      "**Lose the battlefield, lose the card**: the leaked wording says an opponent taking that battlefield kills the Gear outright, not just switches it off.",
+      "**Deploy is a Gear keyword from Riftbound: Radiance**: the gear is played to a battlefield rather than your base or a unit.",
+      "**Lose the battlefield, lose the card**: when an opponent holds that battlefield, the gear is killed outright, not just switched off.",
       "**It's the opposite risk profile from [Equip](/keywords/equip)**, which stays functional on its unit regardless of what's happening on the board.",
       "**Confirmed in print, 29 September.** First seen in a photo of Riot's PAX West demo material ([the leak roundup](/blog/riftbound-radiance-spoilers)); now printed on Pillaged Armory and Dockside Lock-Up, two finished Radiance cards.",
     ],
@@ -4526,12 +4649,19 @@ Yes. Riot's Radiance core rules patch notes (9 October 2026, in effect from 16 O
     slug: "riftbound-disarm-explained",
     category: "guide",
     title: "Riftbound Disarm Explained: Official Rules",
-    seoTitle: "Riftbound Disarm Explained: Official Rules + Cards",
+    // 2026-11-27 (Search Console, 28 days to 17 Nov): 2,529 impressions, 17
+    // clicks (0.7%) at position 6.0; "riftbound disarm" 351 at 5.0 with ZERO
+    // clicks. The snippet said "confirmed" while the summary and FAQ (which feeds
+    // FAQPage JSON-LD) still said "leaked", "reportedly" and "exact numbers
+    // aren't known yet", six weeks after the rules made it official. Same fix as
+    // Deploy's on 2026-11-03, plus the searcher's question as the title (R17 and
+    // the keyword pages, #643). Read CTR after ~10 Dec; Showoff is the control.
+    seoTitle: "What Does Disarm Do in Riftbound? Rules + Every Card",
     excerpt:
-      "Riftbound Disarm, confirmed in Riot's Radiance rules: what the attack trigger does, how it differs from Assault, and every Disarm card with prices.",
+      "Disarm: the first time this unit attacks in a combat, an enemy unit there gets -1 Might this turn (-2 for Disarm 2). Rules, vs Assault, every card.",
     author: "RiftCompare",
     date: "2026-09-08",
-    updated: "2026-10-23",
+    updated: "2026-11-27",
     readMins: 5,
     tags: ["radiance", "mechanics", "disarm", "leak", "spoilers", "guide"],
     hero: {
@@ -4540,18 +4670,18 @@ Yes. Riot's Radiance core rules patch notes (9 October 2026, in effect from 16 O
     },
     summary: [
       "**Official since Riot's 9 October patch notes.** The Radiance core rules define Disarm (in effect from 16 October); the details are in [our patch notes write-up](/blog/riftbound-radiance-patch-notes-errata).",
-      "**Disarm is a leaked combat mechanic from Riftbound: Radiance**, reportedly weakening an enemy unit's Might when the Disarm unit attacks.",
-      "**It's the reported mirror image of [Assault](/keywords/assault)**: Assault gives the attacker +X Might; Disarm instead lowers an enemy unit's Might — a debuff aimed outward rather than a self-buff.",
-      "**It reportedly pairs with direct-damage spells** like Falling Star — shrink a blocker's Might first, and a fixed amount of damage goes further toward lethal.",
+      "**Disarm is an attack trigger from Riftbound: Radiance**: the first time a unit with Disarm attacks in a combat, an enemy unit at that battlefield gets -1 Might this turn (-2 for Disarm 2).",
+      "**It's the mirror image of [Assault](/keywords/assault)**: Assault gives the attacker +X Might; Disarm instead lowers an enemy unit's Might — a debuff aimed outward rather than a self-buff.",
+      "**The PAX West source suggested pairing it with direct-damage spells** like Falling Star — shrink a blocker's Might first, and a fixed amount of damage goes further toward lethal.",
       "**Confirmed in print, 29 September.** First seen in a photo of Riot's PAX West demo material ([the leak roundup](/blog/riftbound-radiance-spoilers)); now printed on Kai'Sa, Rebel and Disposal Expert, two finished Radiance cards.",
     ],
     faq: [
       { q: "What is Disarm in Riftbound?", a: "Disarm is a Radiance attack trigger. The first time a unit with Disarm attacks in a combat, an enemy unit at that battlefield gets -1 Might this turn (-2 for Disarm 2). Several instances of Disarm combine into one trigger using their total. It is in Riot's Radiance core rules, in effect from 16 October 2026." },
       { q: "How does the Disarm mechanic work?", a: "When your Disarm unit attacks, pick an enemy unit at that battlefield; it loses Might equal to the Disarm value for the rest of the turn. It is built into the unit, so it happens every combat that unit attacks in, not once like a spell." },
-      { q: "Is Disarm the opposite of Assault?", a: "That's how the leak's own source frames it, and the wording supports the comparison: Assault gives the attacker +X Might while attacking — a self-buff. Disarm, as leaked, instead lowers an enemy unit's Might when this unit attacks — a debuff aimed at the opponent's board." },
-      { q: "Does Disarm work with direct damage spells?", a: "The leak's own source suggests pairing Disarm with direct-damage spells like Falling Star — a real Fury-domain Spell from the Origins set. Shrinking a blocker's Might first would make a fixed amount of direct damage go further toward actually killing it, though Disarm's exact numbers aren't known yet." },
+      { q: "Is Disarm the opposite of Assault?", a: "In effect, yes: Assault gives the attacker +X Might while attacking — a self-buff. Disarm instead lowers an enemy unit's Might by its value (-1, or -2 for Disarm 2) for the turn when this unit attacks — a debuff aimed at the opponent's board." },
+      { q: "Does Disarm work with direct damage spells?", a: "The leak's own source suggests pairing Disarm with direct-damage spells like Falling Star — a real Fury-domain Spell from the Origins set. Shrinking a blocker's Might first would make a fixed amount of direct damage go further toward actually killing it; Disarm takes off 1 Might (2 for Disarm 2) for the turn." },
       { q: "Is Disarm confirmed by Riot?", a: "Yes. It was first reported from a fan photo of Riot's demo reference material at PAX West 2026, appeared on finished Radiance cards from Preview Season (25 September), and Riot's Radiance core rules patch notes of 9 October 2026 add it to the rules, in effect from 16 October." },
-      { q: "How is Disarm different from Deploy and Showoff?", a: "Disarm weakens an enemy unit's Might on attack; Deploy is a Gear keyword tied to holding a battlefield; Showoff is a modal reveal effect triggered on play. All three reportedly leaked together but don't appear designed to combo directly." },
+      { q: "How is Disarm different from Deploy and Showoff?", a: "Disarm weakens an enemy unit's Might on attack; Deploy is a Gear keyword tied to holding a battlefield; Showoff is a modal reveal effect triggered on play. All three first leaked together at PAX West but don't appear designed to combo directly." },
     ],
     browseCta: {
       href: "/blog/riftbound-radiance-spoilers",
@@ -4830,7 +4960,7 @@ The only cards not legal are the specific ones on the **[ban list](/guides/riftb
 
 These get conflated constantly, and the difference matters a lot for what you buy.
 
-**A ban is a scalpel.** It removes one named card because that card is distorting the format. It is targeted, it is rare, and it is announced with a reason. Riftbound's **[September 2026 bans](/blog/riftbound-september-2026-bans-meta-shift)** are the most recent example, after the **[July 2026 wave](/blog/riftbound-july-2026-ban-list-update)**.
+**A ban is a scalpel.** It removes one named card because that card is distorting the format. It is targeted, it is rare, and it is announced with a reason. Riftbound's **[November 2026 bans](/blog/riftbound-november-2026-bans-riven-baited-hook)** are the most recent example, after the **[September](/blog/riftbound-september-2026-bans-meta-shift)** and **[July 2026](/blog/riftbound-july-2026-ban-list-update)** waves.
 
 **A rotation is a scheduled amputation.** It removes entire sets at once on a calendar, whether or not their cards were causing any problem at all. Cards that were perfectly reasonable simply stop being legal because of their age. Several long-running card games work this way; Riftbound, so far, does not.
 
@@ -7367,11 +7497,11 @@ For the full picture, read the **[Empower](/guides/riftbound-empower-explained)*
     // `updated` below.
     title: `Riftbound Ban List (${monthYear(BANLIST_UPDATED)}): ${BANNED_CARDS.length} Banned Cards`,
     excerpt:
-      "Which Riftbound cards are banned in Standard and 2v2 right now, what the September 2026 wave added, and why Riot banned each one — with live prices.",
+      "All 23 Riftbound cards banned in Standard and 2v2, including the 10 added from 23 Nov 2026 (Riven, Baited Hook), why Riot banned each, and live prices.",
     author: "RiftCompare",
     date: "2026-07-16",
     updated: BANLIST_UPDATED,
-    readMins: 7,
+    readMins: 9,
     tags: ["banlist", "competitive", "rules", "guide"],
     // ItemList JSON-LD from the same list as the table under the H1.
     itemList: {
@@ -7385,7 +7515,15 @@ For the full picture, read the **[Empower](/guides/riftbound-empower-explained)*
     faq: [
       {
         q: "What cards are banned in Riftbound?",
-        a: "There have been three waves of bans so far: Riot banned seven cards from competitive constructed play on 31 March 2026, four more bans effective 24 July 2026, and two more effective 18 September 2026. The July wave also introduced a separate Constructed 2v2 ban list.",
+        a: "There have been four waves of bans so far: Riot banned seven cards from competitive constructed play on 31 March 2026, four more effective 24 July 2026, two more effective 18 September 2026, and ten more effective 23 November 2026 (Riven, Broken Blade, Zhonya's Hourglass, Stellacorn Herder, Nocturne, Horrifying, Rhasa the Sunderer, Brynhir Thundersong, Dazzling Aurora, Baited Hook, Emperor's Dais and Star Spring). The July wave also introduced a separate Constructed 2v2 ban list. The table at the top of this page lists every card.",
+      },
+      {
+        q: "Is Riven, Broken Blade banned in Riftbound?",
+        a: "Yes, from 23 November 2026, in both Standard and Constructed 2v2. Riot announced it on 13 November 2026 after Riven decks made up 43% of registered decks at the European Regional Championship and took three of the top four places. The battlefields Star Spring and Emperor's Dais were banned with it. The Riven legends are not banned.",
+      },
+      {
+        q: "Is Baited Hook banned in Riftbound?",
+        a: "Yes, from 23 November 2026, in both Standard and Constructed 2v2. Riot said the card puts expensive units into play for free because it checks Might, not Energy cost, and that it expects cards in upcoming sets, Legacy included, to combine badly with it. Dazzling Aurora, the other Origins epic in the wave, was banned on the same date.",
       },
       {
         q: "Why was Ekko, Recurrent banned?",
@@ -7420,6 +7558,23 @@ For the full picture, read the **[Empower](/guides/riftbound-empower-explained)*
     // [[embed:N]] appears under, so a new wave goes at index 0 and the rest shift.
     embeds: [
       {
+        title: "November 2026 additions",
+        note: "The 10 additions to the banlist on 13 November 2026 (effective 23 November), with live prices across every store RiftCompare tracks.",
+        slugs: [
+          "riven-broken-blade-rad-043-167",
+          "riven-broken-blade-rad-043a-167",
+          "zhonya-s-hourglass-ogn-077-298",
+          "stellacorn-herder-sfd-048-221",
+          "nocturne-horrifying-ogn-194-298",
+          "rhasa-the-sunderer-ogn-195-298",
+          "brynhir-thundersong-ogn-026-298",
+          "dazzling-aurora-ogn-160-298",
+          "baited-hook-ogn-242-298",
+          "emperor-s-dais-sfd-207-221",
+          "star-spring-unl-215-219",
+        ],
+      },
+      {
         title: "September 2026 additions",
         note: "The 2 cards added to the banlist on 15 September 2026 (effective 18 September), with live prices across every store RiftCompare tracks.",
         slugs: ["ekko-recurrent-ogn-110-298", "stacked-deck-ogn-183-298"],
@@ -7449,7 +7604,27 @@ For the full picture, read the **[Empower](/guides/riftbound-empower-explained)*
         ],
       },
     ],
-    body: `Riftbound's first banlist landed on **31 March 2026**, when Riot Games banned seven cards from competitive constructed play. On **17 July 2026** Riot announced a second wave — four more bans, effective **24 July 2026** — plus a brand-new **Constructed 2v2 ban list**. On **15 September 2026** Riot announced a third wave — two more bans, effective **18 September 2026** — the first wave to hit the Standard and 2v2 ban lists together from day one, rather than needing a separate 2v2-only addendum. Here's the complete, current picture: every banned card, why each was banned, and what it means if you own one.
+    body: `Riftbound's first banlist landed on **31 March 2026**, when Riot Games banned seven cards from competitive constructed play. On **17 July 2026** Riot announced a second wave — four more bans, effective **24 July 2026** — plus a brand-new **Constructed 2v2 ban list**. On **15 September 2026** Riot announced a third wave — two more bans, effective **18 September 2026** — the first wave to hit the Standard and 2v2 ban lists together from day one, rather than needing a separate 2v2-only addendum. On **13 November 2026** Riot announced the fourth and largest wave: eight cards and two battlefields, effective **23 November 2026**, again on both lists. Here's the complete, current picture: every banned card, why each was banned, and what it means if you own one.
+
+## November 2026 update: 10 more bans, led by Riven
+
+Effective **23 November 2026**, Riot adds ten entries to **both** the Standard and Constructed 2v2 ban lists. Until that date all ten are still legal.
+
+- **Riven, Broken Blade** (Radiance, Calm) — Riot says Riven decks were 43% of registered decks at the European Regional Championship, took three of the top four places and won about 60% or more of their games against the rest of the field. It calls this 4-cost Unit "an incredible guaranteed turn two play". The Riven legends stay legal.
+- **Star Spring** (Unleashed, Battlefield) and **Emperor's Dais** (Spiritforged, Battlefield) — banned with Riven because, in Riot's words, they "negate the risk of conquering", the same problem as Reaver's Row.
+- **Zhonya's Hourglass** (Origins, Calm) — strong with Astral Heron and hard to answer because it gets around Gear removal.
+- **Stellacorn Herder** (Spiritforged, Calm) — a reward for movement effects with no limit on how often it pays out; Riot says it "shores up the weaknesses of the Calm domain too well".
+- **Nocturne, Horrifying** (Origins, Chaos) — a "zero energy play" that costs no card when the deck finds it. Riot calls Kennen's best draws with it "a pretty unhealthy pattern".
+- **Rhasa the Sunderer** (Origins, Chaos) — a very strong payoff for filling the trash that costs 0 Energy when it lands. September's ban of Stacked Deck went around Nocturne and Rhasa; this wave bans them directly. Kennen is not banned.
+- **Brynhir Thundersong** (Origins, Fury) — can stop an opponent playing cards on their own turn, and with blink effects becomes "an extremely powerful removal tool".
+- **Dazzling Aurora** (Origins, Body) — Riot says it "homogenizes all energy-ramping decks into one form".
+- **Baited Hook** (Origins, Order) — checks Might, not Energy cost, so it "cheats out free units of high cost". Banned ahead of the January World Showcase because Riot expects cards in upcoming sets, Legacy included, to combine badly with it.
+
+Three more things changed with this wave. **The global ban list is over:** ban lists now follow each regional circuit, and these ten bans do not apply to competitive events in Korea or the Traditional Chinese regions until Radiance releases there. **Bans get a calendar from 2027:** Riot will announce changes in ban windows, on the Friday two weeks before each Continental event and the Friday two weeks after. **And store events count:** Riot says banned cards cannot be played at official events, Nexus Nights included.
+
+[[embed:0]]
+
+For what each of the ten cost on the eve of the announcement, and the full timeline of events either side of 23 November, see **[our November ban wave breakdown](/blog/riftbound-november-2026-bans-riven-baited-hook)**.
 
 ## September 2026 update: 2 more bans, hitting both formats at once
 
@@ -7460,7 +7635,7 @@ Effective **18 September 2026**, Riot added two cards to **both** the Standard a
 
 Riot published the reasoning fast on purpose: the **Shenyang Regional Open** had just wrapped, and with the **Los Angeles Regional Qualifier** and the **Chengdu Major** both ahead, Riot wanted players adjusting decklists before either event rather than after. Both cards are two-year-old Origins prints, not new Vendetta cards — a reminder that a card can sit fine in the format for a long time and still get banned once a later set's release changes what it enables.
 
-[[embed:0]]
+[[embed:1]]
 
 For how the community reacted to this specific wave, and the (explicitly speculative) theories going around about which decks gain ground now that Chaos lost one of its cheapest consistency pieces, see **[our September ban reaction roundup](/blog/riftbound-september-2026-bans-meta-shift)**.
 
@@ -7478,7 +7653,7 @@ Effective **24 July 2026**, Riot added three cards to the Standard banlist and o
 
 Riot's own words on how they decide a ban: *"there are three questions we ask ourselves when considering whether to ban a card: is this card overrepresented in an unhealthy way? Are the problems with this card likely to get better or worse over time? Does this card promote unhealthy play patterns?"* Going forward, Riot says any ban that applies to both formats will say so explicitly — otherwise assume a new Standard ban does **not** automatically apply to 2v2, and vice versa.
 
-[[embed:1]]
+[[embed:2]]
 
 ## The original 7 banned cards (31 March 2026)
 
@@ -7490,11 +7665,11 @@ Riot's own words on how they decide a ban: *"there are three questions we ask ou
 - **The Dreaming Tree** (Origins) — provided so much card flow it tipped the balance toward specific deck styles.
 - **Obelisk of Power** (Origins) — banned for its sheer ubiquity; it was in nearly every competitive list.
 
-[[embed:2]]
+[[embed:3]]
 
 ## What "banned" actually means
 
-A banned card can't be included in a deck for **competitive constructed play** — organized tournaments and ranked events run under Riot's official rules. It doesn't necessarily mean your local game store's casual nights follow the same list; check with your local organizer if you're unsure, since casual play often runs looser rules than sanctioned events. And as of July 2026, "banned" isn't one list any more — a card can be banned in Standard, in 2v2 only, or in both. September's wave was the first to do the latter from day one, hitting both lists in the same announcement rather than needing a separate 2v2-only addendum.
+A banned card can't be included in a deck for **competitive constructed play** — organized tournaments and ranked events run under Riot's official rules. It doesn't necessarily mean your local game store's casual nights follow the same list; check with your local organizer if you're unsure, since casual play often runs looser rules than sanctioned events. And as of July 2026, "banned" isn't one list any more — a card can be banned in Standard, in 2v2 only, or in both. September's wave was the first to hit both lists in the same announcement, and November's did the same. Since November 2026 the list can also differ by region: check your local organiser if you play in Korea or a Traditional Chinese region.
 
 ## Does a ban affect a card's price?
 
@@ -7506,7 +7681,7 @@ If you're building a deck today, none of the cards above are legal in sanctioned
 
 We'll update this guide the moment any further changes to either ban list are announced.
 
-*Ban reasoning summarized from Riot Games' official announcements (31 March 2026, 17 July 2026 and 15 September 2026) and community coverage of Riftbound's ban history.*`,
+*Ban reasoning summarized from Riot Games' official announcements (31 March 2026, 17 July 2026, 15 September 2026 and 13 November 2026) and community coverage of Riftbound's ban history.*`,
   },
   {
     slug: "riftbound-july-2026-ban-list-update",
@@ -7589,6 +7764,192 @@ Same as any ban: these cards stay perfectly playable outside sanctioned events (
 For the complete, always-current picture — including March's original 7 bans — see our **[full Riftbound banlist guide](/guides/riftbound-banlist-explained)**, which we update the moment anything changes.
 
 *Ban reasoning and effective dates are Riot Games' own words from their 17 July 2026 announcement.*`,
+  },
+  {
+    slug: "riftbound-november-2026-bans-riven-baited-hook",
+    category: "blog",
+    title: "Riftbound Bans Nov 2026: Riven, Baited Hook +8",
+    excerpt:
+      "Riot bans Riven, Broken Blade, Baited Hook, Dazzling Aurora and seven more Riftbound cards from 23 November 2026. The list, Riot's reasons and prices.",
+    author: "RiftCompare",
+    date: "2026-11-14",
+    readMins: 8,
+    tags: ["banlist", "news", "competitive", "meta", "radiance"],
+    shop: [
+      { label: "Riftbound singles on eBay", query: "Riftbound TCG singles" },
+    ],
+    summary: [
+      "**Riot banned 8 cards and 2 battlefields on 13 November 2026**, effective **Monday 23 November**, in both Standard and Constructed 2v2: Riven, Broken Blade, Zhonya's Hourglass, Stellacorn Herder, Nocturne, Horrifying, Rhasa the Sunderer, Brynhir Thundersong, Dazzling Aurora, Baited Hook, Emperor's Dais and Star Spring.",
+      "**Riven drove the wave:** Riot says Riven decks were 43% of registered decks at the European Regional Championship and took three of the top four places.",
+      "**The money is in three Origins cards.** On 13 November, before the news, the cheapest Baited Hook we tracked was $30.37, Dazzling Aurora $15.82 and Zhonya's Hourglass $8.85; the other seven cards together cost under $7.",
+      "**The global ban list is over.** Lists now follow each regional circuit, and these bans wait for Radiance's release in Korea and the Traditional Chinese regions.",
+      "**From 2027 bans come in set windows:** the Friday two weeks before each Continental event and the Friday two weeks after.",
+    ],
+    faq: [
+      {
+        q: "Which cards did Riftbound ban in November 2026?",
+        a: "Ten: Riven, Broken Blade, Zhonya's Hourglass, Stellacorn Herder, Nocturne, Horrifying, Rhasa the Sunderer, Brynhir Thundersong, Dazzling Aurora and Baited Hook, plus the battlefields Emperor's Dais and Star Spring. Riot announced them on 13 November 2026 and they apply to the Standard and Constructed 2v2 ban lists from 23 November 2026.",
+      },
+      {
+        q: "When do the November 2026 Riftbound bans take effect?",
+        a: "Monday 23 November 2026. The cards stay legal until then, so events on the weekends of 13 to 15 and 20 to 22 November are played with them. In Korea and the Traditional Chinese regions the bans do not apply until Radiance releases there.",
+      },
+      {
+        q: "Why was Riven, Broken Blade banned?",
+        a: "Riot's announcement says Riven decks were 43% of registered decks at the European Regional Championship, took three of the top four places and won about 60% or more of their games against the rest of the field. It banned the 4-cost Unit Riven, Broken Blade and the battlefields Star Spring and Emperor's Dais, not the Riven legends.",
+      },
+      {
+        q: "Is Kennen banned in Riftbound?",
+        a: "No. Kennen stays legal, but two of the deck's payoff cards, Nocturne, Horrifying and Rhasa the Sunderer, are banned from 23 November 2026, after Stacked Deck was banned in September.",
+      },
+      {
+        q: "Can I play the banned cards at my local store?",
+        a: "Not at official events from 23 November 2026: Riot's announcement says banned cards cannot be played at official events and names Nexus Nights as included. Casual games outside official events are up to the players.",
+      },
+      {
+        q: "Where can I see Riftbound's complete, current ban list?",
+        a: "The ban list guide has every banned card in Standard and 2v2 in one table, with the date each ban applies and its live price.",
+      },
+    ],
+    embeds: [{
+      title: "The 10 newly banned cards",
+      note: "Banned 13 November 2026, effective 23 November, with live prices across every store RiftCompare tracks. Riven's Showcase printing is banned with the base card.",
+      slugs: [
+        "baited-hook-ogn-242-298",
+        "dazzling-aurora-ogn-160-298",
+        "zhonya-s-hourglass-ogn-077-298",
+        "riven-broken-blade-rad-043-167",
+        "riven-broken-blade-rad-043a-167",
+        "brynhir-thundersong-ogn-026-298",
+        "nocturne-horrifying-ogn-194-298",
+        "rhasa-the-sunderer-ogn-195-298",
+        "stellacorn-herder-sfd-048-221",
+        "emperor-s-dais-sfd-207-221",
+        "star-spring-unl-215-219",
+      ],
+    }],
+    browseCta: {
+      href: "/guides/riftbound-banlist-explained",
+      label: "See the complete, current ban list →",
+      blurb: "Every banned card in Standard and 2v2 in one table, with the date each ban applies and its live price.",
+    },
+    body: `Riot announced Riftbound's fourth and largest ban wave on **13 November 2026**: eight cards and two battlefields, all effective **Monday 23 November 2026**, all added to both the Standard and Constructed 2v2 ban lists. The headline is **Riven, Broken Blade**, a Radiance rare that is barely six weeks old, but the wave reaches back to Origins for some of the most expensive Gear in the game, **Baited Hook** and **Dazzling Aurora** included. The complete list of every banned card, old and new, is in **[our ban list guide](/guides/riftbound-banlist-explained)**. This piece covers the new wave on its own: what was banned, what Riot said about each card, what the cards cost on the eve of the news, and what changes about bans from 2027.
+
+## Every card banned from 23 November
+
+**Cards (8):**
+
+- **[Riven, Broken Blade](/card/riven-broken-blade-rad-043-167)** — Calm Unit, Radiance (rare, plus a Showcase printing)
+- **[Zhonya's Hourglass](/card/zhonya-s-hourglass-ogn-077-298)** — Calm Gear, Origins
+- **[Stellacorn Herder](/card/stellacorn-herder-sfd-048-221)** — Calm Unit, Spiritforged
+- **[Nocturne, Horrifying](/card/nocturne-horrifying-ogn-194-298)** — Chaos Unit, Origins
+- **[Rhasa the Sunderer](/card/rhasa-the-sunderer-ogn-195-298)** — Chaos Unit, Origins
+- **[Brynhir Thundersong](/card/brynhir-thundersong-ogn-026-298)** — Fury Unit, Origins
+- **[Dazzling Aurora](/card/dazzling-aurora-ogn-160-298)** — Body Gear, Origins (epic)
+- **[Baited Hook](/card/baited-hook-ogn-242-298)** — Order Gear, Origins (epic)
+
+**Battlefields (2):**
+
+- **[Emperor's Dais](/card/emperor-s-dais-sfd-207-221)** — Spiritforged
+- **[Star Spring](/card/star-spring-unl-215-219)** — Unleashed
+
+That takes the Standard ban list from 12 cards to 22, and the Constructed 2v2 list from 13 to 23 (2v2 also bans Master Yi, Wuju Bladesman). A ban covers every printing of a card, so Riven's Showcase version and Stellacorn Herder's promo are banned along with the base cards.
+
+[[embed:0]]
+
+## When it takes effect, and where
+
+The bans apply from **Monday 23 November 2026**. Until then all of them are legal, which matters for anyone playing this weekend: Riot's announcement says it avoids changing the list within two weeks of a premier event, and it lists the events around this wave. The CCS 50K in Houston (13 to 15 November) and the Ningbo Minor and Gen.G Showdown in Los Angeles (20 to 22 November) are played before the bans apply. The Qingdao Minor (5 to 6 December), the North America Regional Championship in Las Vegas (11 to 13 December) and the China Regional Championship in Guangzhou (2 to 3 January) are played after.
+
+Two details are easy to miss:
+
+- **Store play counts.** Riot's announcement says banned cards cannot be played at official events, and it names Nexus Nights as included. Casual games at a kitchen table are your own business; an official store event is not.
+- **Korea and Traditional Chinese regions are different.** The announcement ends the single global ban list. Ban lists now follow each regional circuit, and these ten bans do not apply to competitive events in Korea or the Traditional Chinese regions until Radiance releases there. Riot also says some cards may be unbanned in those regions until Spiritforged, Vendetta and Radiance arrive, with dates that can differ. If you play in one of those regions, check your local organiser rather than this list.
+
+## Why Riot banned each card
+
+Riot's game director Dave Guskin signed the announcement and repeated the three questions the team asks before any ban: is the card overrepresented in an unhealthy way, will the problem get better or worse over time, and does the card promote unhealthy play patterns. Here is what the announcement says about each card, in our words, with Riot's own numbers where it gave them.
+
+### Riven, Broken Blade, Star Spring and Emperor's Dais
+
+This is the part of the wave driven by tournament results. Riot says Riven decks were **43% of registered decks** at the European Regional Championship, took **three of the top four places**, and won about **60% or more** of their games against the rest of the field once mirror matches are left out. Riot describes the 4-cost Riven, Broken Blade as "an incredible guaranteed turn two play", and banned it rather than a Riven legend.
+
+The two battlefields go with her. Riot's reasoning is that Star Spring and Emperor's Dais "negate the risk of conquering", and it compares them directly to Reaver's Row, a battlefield banned in the first wave on 31 March. Battlefields have now been banned in three of the four waves, after The Arena's Greatest and Aspirant's Climb in July.
+
+### Zhonya's Hourglass and Stellacorn Herder
+
+Both are Calm cards, like Riven. Riot says Zhonya's Hourglass "seems somewhat innocuous" on its face but is strong alongside Astral Heron and is hard to answer because it gets around Gear removal. Stellacorn Herder is described as a very strong reward for movement effects with no limit on how many times it pays out in a turn, and Riot's summary is that it "shores up the weaknesses of the Calm domain too well". Taken with Riven, three of the eight banned cards are Calm.
+
+### Nocturne, Horrifying and Rhasa the Sunderer
+
+These two are the Chaos cards the September wave went around. In September Riot banned Stacked Deck, the cheap card that helped Kennen decks find Nocturne and fill the trash for Rhasa, and said at the time it wanted to bring Kennen back in line rather than remove the deck. This wave bans the payoffs themselves. Riot calls Nocturne a "zero energy play" that does not cost a card when the deck finds it, and says Kennen's best draws with it are "a pretty unhealthy pattern". Rhasa is called a very strong payoff for filling the trash that costs 0 Energy when it lands, so there is little cost to building around it.
+
+Kennen himself is not banned. Riot notes that a Kennen deck still won the European event, with about 15% of registered players on the legend.
+
+### Brynhir Thundersong
+
+A Fury Unit from Origins. Riot says Brynhir can stop an opponent from playing cards on their own turn, and that with blink effects it turns into "an extremely powerful removal tool". The concern here is the play pattern, a locked-out opponent, more than a win rate.
+
+### Dazzling Aurora
+
+One of the two epics in the wave. Riot says Dazzling Aurora has been a long-running problem for decks that ramp Energy, and that it "homogenizes all energy-ramping decks into one form": if you ramp, you play Aurora, and every ramp deck ends up looking the same. The announcement also says the team has held back from banning some epic staples since launch out of respect for what players paid for them, which makes this ban, and the next one, a change of approach.
+
+### Baited Hook
+
+The other epic, and the most expensive card in the wave. Baited Hook checks a Unit's Might, not its Energy cost, so in Riot's words it "cheats out free units of high cost". The reason for banning it now is forward-looking: Riot says it expects cards in upcoming sets, **[Legacy](/legacy-preorders)** included, to combine badly with it, and it wanted the card gone before the World Showcase in January rather than after.
+
+## What the banned cards cost on the eve of the ban
+
+These are the cheapest in-stock listings RiftCompare tracked across all stores and markets on **13 November 2026**, converted to US dollars. That snapshot was taken before Riot's announcement, so it is the last full day of prices from a format where all of them were legal.
+
+| Card | Rarity | Cheapest listing, 13 Nov |
+|---|---|---|
+| Baited Hook | Epic | $30.37 |
+| Dazzling Aurora | Epic | $15.82 |
+| Zhonya's Hourglass | Rare | $8.85 |
+| Riven, Broken Blade (Showcase) | Showcase | $4.99 |
+| Brynhir Thundersong | Rare | $3.11 |
+| Nocturne, Horrifying | Rare | $1.53 |
+| Rhasa the Sunderer | Rare | $0.99 |
+| Stellacorn Herder | Uncommon | $0.80 |
+| Riven, Broken Blade | Rare | $0.13 |
+| Star Spring | Uncommon | $0.10 |
+| Emperor's Dais | Uncommon | $0.06 |
+
+Two things stand out. The money in this wave is in three cards: Baited Hook, Dazzling Aurora and Zhonya's Hourglass together cost about $55 a copy on 13 November, and the other seven cards together cost under $7. And the card that dominated the European Regional Championship, the base Riven, Broken Blade, was a 13-cent rare, because Radiance is still being opened in volume.
+
+We are not going to tell you where these prices go next. A ban usually removes tournament demand, and tournament demand is most of the reason a $30 Gear costs $30, but collectors, casual players and the regions where the card stays legal all still buy. The live prices are in the card gallery above and on each card's own page, where the price history chart shows what has happened since the announcement. If you are selling, compare stores first: the gap between the cheapest and the dearest listing of a just-banned card is usually wide in the first week, while stores reprice at different speeds.
+
+## What changes from 2027: ban windows
+
+The announcement also changes how bans are scheduled. From 2027, Riot says it will use **ban windows**: an announcement on the Friday two weeks before each Continental event, and another on the Friday two weeks after it. The aim is that players know in advance which Fridays can bring a ban, instead of a wave arriving whenever a problem gets bad enough.
+
+Two more signals for next year:
+
+- Riot says its tolerance for unhealthy cards will be "a bit stricter" than it has been. Ten bans in one wave, after two in September, is already a step in that direction.
+- For 2v2, Riot notes Yasuo is strong but makes no 2v2-only changes now, and says it will share 2v2 changes early next year.
+
+For how bans sit next to set rotation, which Riftbound still does not have, see **[does Riftbound rotate?](/guides/riftbound-format-legality-rotation)**.
+
+## If you own these cards
+
+- **Playing an event before 23 November?** The cards are legal. Nothing changes for this weekend or next.
+- **Playing after 23 November?** Take all ten out of Standard and 2v2 lists. The **[deck builder](/deck)** prices your replacement cards at the cheapest store in your market as you edit the list.
+- **Riven players** lose the 4-cost Unit and both battlefields, not the legend. Check the full **[ban list](/guides/riftbound-banlist-explained)** before you pick new battlefields. Five are banned in total: Reaver's Row, The Arena's Greatest, Aspirant's Climb, Emperor's Dais and Star Spring.
+- **Holding Baited Hook or Dazzling Aurora?** Both are still real cards for casual play and for regions where the ban does not apply yet. Check the live price before you decide anything, and set a **[price alert](/alerts)** if you would rather buy them cheaply than sell them.
+
+## The four waves so far
+
+| Announced | Effective | Cards |
+|---|---|---|
+| 31 March 2026 | 31 March 2026 | 7: Scrapheap, Called Shot, Draven, Vanquisher, Reaver's Row, Fight or Flight, The Dreaming Tree, Obelisk of Power |
+| 17 July 2026 | 24 July 2026 | 4: Stealthy Pursuer, The Arena's Greatest, Aspirant's Climb, plus Master Yi, Wuju Bladesman in 2v2 only |
+| 15 September 2026 | 18 September 2026 | 2: Ekko, Recurrent and Stacked Deck |
+| 13 November 2026 | 23 November 2026 | 10: this wave |
+
+The earlier waves are covered in **[July's ban update](/blog/riftbound-july-2026-ban-list-update)** and **[September's ban reaction](/blog/riftbound-september-2026-bans-meta-shift)**, and the weekly **[price movers](/movers)** show which cards are rising and falling as lists get rebuilt.
+
+*Ban facts (cards, effective date, tournament figures and Riot's stated reasoning) are from [Riot Games' 13 November 2026 announcement](https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026/), summarised in our own words with short quotations. Prices are RiftCompare's own daily record of the cheapest in-stock listing for each card on 13 November 2026.*`,
   },
   {
     slug: "riftbound-september-2026-bans-meta-shift",
@@ -7975,7 +8336,7 @@ Every card was personally chosen by the corresponding member of T1's championshi
 
 [[embed:0]]
 
-All six printings — the five cards plus Faker's serialised Galio, numbered T1S 001/005 through 005/005 — are now catalogued on RiftCompare, so each has a real page ready for the moment secondary-market listings appear.
+All six printings — the five cards plus Faker's serialised Galio, numbered T1S 001/005 through 005/005 — are now catalogued on RiftCompare, so each has a real page ready for the moment secondary-market listings appear. Every T1 printing, the Player Bundle's own T1A art and the other serial-numbered Signatures included, is in [our T1 card guide](/guides/riftbound-t1-cards).
 
 **One caveat on Seraphine.** Seraphine, Not Alone comes from **Radiance**, Riftbound's fifth set, which does not release until 23 October 2026 (see [the set roadmap](/blog/riftbound-2027-set-roadmap)). Until then it is not legal for sanctioned play, so a Player Bundle bought to actually play with arrives with one card you cannot yet use.
 
@@ -9503,7 +9864,7 @@ Buying from outside the eurozone? RiftCompare also covers **[Australia](/blog/bu
       },
       {
         q: "Is RiftCompare free to use?",
-        a: "Yes. The card database, price comparison, price-drop alerts and the weekly price movers are free with no account needed. A free account adds the top 3 of Deal Finder and Rising Cards; Premium shows the full lists with no ads, and adds Best Basket's store-by-store plan for buying a whole list, and Demand Finder.",
+        a: "Yes. The card database, price comparison, price-drop alerts and the weekly price movers are free with no account needed. A free account adds the top 3 of Deal Finder and Rising Cards; Premium shows the full lists, and adds Best Basket's store-by-store plan for buying a whole list, and Demand Finder.",
       },
     ],
     hero: {
@@ -9838,6 +10199,8 @@ Unlike Vendetta's other alt-art printings (which carry a lettered variant of a n
 
 Despite the different numbering, they pull at the **same rate as any other alt-art card** in [Vendetta boosters](/sealed?q=vendetta) — there's no separate box or bundle required to chase them. Any booster you open has a shot at one.
 
+The SP range came back for K/DA in Radiance: [every K/DA card](/guides/riftbound-kda-collection) is gathered in one gallery, and the [Worlds cards](/guides/riftbound-worlds-cards) do the same for the Worlds Bundle promos.
+
 ## Why Kai'Sa and Ezreal stand out
 
 Two of the six — **Kai'Sa, Survivor** and **Ezreal, Prodigy** — are reprints of cards that were already strong and notoriously hard to get before Vendetta. A second printing via the Crystal Rose line means more copies in circulation, which is good news if you've been trying to complete a deck around either of them without paying a premium for the original print.
@@ -10122,7 +10485,8 @@ Vendetta introduced three mechanics, and they generate the bulk of current rules
 ## What's currently legal
 
 - **[The banlist explained](/guides/riftbound-banlist-explained)** — how bans work and what they mean for your decks, kept current with every wave.
-- **[September 2026 ban reaction & meta shift](/blog/riftbound-september-2026-bans-meta-shift)** — the most recent wave, plus how the community thinks the meta responds.
+- **[November 2026 ban wave](/blog/riftbound-november-2026-bans-riven-baited-hook)** — the most recent wave: Riven, Baited Hook and eight more, effective 23 November.
+- **[September 2026 ban reaction & meta shift](/blog/riftbound-september-2026-bans-meta-shift)** — the wave before it, plus how the community thought the meta would respond.
 
 Bans and errata move prices as well as decks — **[why Riftbound prices change](/guides/why-riftbound-card-prices-change)** covers that side.
 
@@ -10145,7 +10509,7 @@ Each keyword family has its own explainer: **[combat keywords](/guides/riftbound
       { q: "What is Flow in Riftbound?", a: "Flow is a Vendetta keyword that lets you play a card straight from your trash instead of your hand, so your discarded and used cards become a second pool of plays rather than being gone for good." },
       { q: "What is Burn in Riftbound?", a: "Burn sends cards from a Main Deck to the trash — either your own (to fuel Flow and other trash payoffs) or your opponent's (a deck attack)." },
       { q: "What does Overnumbered mean on a Riftbound card?", a: "It's a collector number that runs past the set's stated total, marking a chase printing that sits outside the main numbered run. Overnumbered prints and signed prints are distinct — the Overnumbers guide covers the difference." },
-      { q: "Where can I find Riftbound's current banned cards?", a: "RiftCompare's banlist guide explains how bans work in Riftbound and stays current with every wave, and the September 2026 ban reaction piece covers the most recent changes." },
+      { q: "Where can I find Riftbound's current banned cards?", a: "RiftCompare's banlist guide explains how bans work in Riftbound and stays current with every wave, and the November 2026 ban wave breakdown covers the most recent changes." },
     ],
   },
   {
@@ -11501,8 +11865,12 @@ For one champion in full, **[every Ahri card in Riftbound](/blog/every-ahri-card
     slug: "shen-eye-of-twilight-signature-underrated-vendetta",
     category: "blog",
     title: "Armpit Boi: Shen, Eye of Twilight (VEN 193★)",
+    // Search Console (28 days to 18 Nov): "armpit shen" 170 impressions at 7.3
+    // and "armpit shen riftbound" 110 at 8.1, 0 clicks, under a title that said
+    // only "Armpit Boi". The <title> now leads with the words people type.
+    seoTitle: "Armpit Shen Riftbound Card Price (Armpit Boi, VEN 193★)",
     excerpt:
-      "Why collectors call Shen, Eye of Twilight’s hand-signed Vendetta Signature “Armpit Boi”, how the ★ tells it from the unsigned 193/166, plus live prices.",
+      "“Armpit Shen” (“Armpit Boi”) is Shen, Eye of Twilight’s hand-signed Vendetta Signature, VEN 193★. Live price, how to spot it, and is it worth it?",
     author: "RiftCompare",
     date: "2026-08-13",
     readMins: 5,
@@ -11519,7 +11887,7 @@ For one champion in full, **[every Ahri card in Riftbound](/blog/every-ahri-card
     ],
     faq: [
       {
-        q: "What is the Shen \"Armpit Boi\" card in Riftbound?",
+        q: "What is the \"Armpit Shen\" (\"Armpit Boi\") card in Riftbound?",
         a: "It's the community nickname for Shen, Eye of Twilight (VEN 193★/166) — Shen's Signature-tier Legend printing from Vendetta, hand-signed by artist Oscar Vega. The nickname comes from the art's unusually tight crop, framed around a raised-arm pose.",
       },
       {
@@ -12128,7 +12496,7 @@ We built the price tracking, the price history, and the alerts specifically beca
     },
     summary: [
       `**Comparing Riftbound card prices is free, with no limit and no account.** On top of that there is one paid plan, Premium, at ${PREMIUM_PRICE_AMOUNT}/mo or ${PREMIUM_ANNUAL_AMOUNT}/yr (roughly a ${annualSavingPct()}% saving on the annual plan), billed through Stripe${PREMIUM_TRIAL_ARTICLE_SUMMARY}, and you can cancel anytime.`,
-      `**Premium watches prices for you.** No ads, an unlimited watchlist and portfolio, every deal in Deal Finder and Rising Cards, and target-price alerts and sealed watches with no limit: an email when a card reaches your price, or when a box is back in stock, at RRP, or at your price (checked ${SEALED_CHECK_CADENCE}). With no card limit, a whole set fits in the set checklist.`,
+      `**Premium watches prices for you.** An unlimited watchlist and portfolio, every deal in Deal Finder and Rising Cards, and target-price alerts and sealed watches with no limit: an email when a card reaches your price, or when a box is back in stock, at RRP, or at your price (checked ${SEALED_CHECK_CADENCE}). With no card limit, a whole set fits in the set checklist.`,
       `**Premium also plans the order.** Best Basket's store-by-store plan for a deck, a list or the rest of a set (which stores, with each store's postage counted), at the minimum condition you set, and a deck price watch: save up to ${DECK_WATCH_LIMIT} lists and we re-price each one delivered after every price update and email you when the total reaches your price. Also Buy this list, and Demand Finder.`,
       `**A free account is genuinely useful**: an unlimited watchlist with new-low emails, an unlimited portfolio with a set checklist showing what each set is missing and the cheapest listing to finish it, the top 3 of each deal list and your own Best Basket total with ${FREE_PLANS_PER_MONTH} store-by-store plans a month.`,
     ],
@@ -12144,7 +12512,7 @@ We built the price tracking, the price history, and the alerts specifically beca
       },
       {
         q: "What do you actually get with RiftCompare Premium?",
-        a: `No ads on any page, an unlimited watchlist and portfolio, the full Deal Finder and Rising Cards lists, target-price alerts and sealed watches with no limit, a deck price watch (up to ${DECK_WATCH_LIMIT} saved lists re-priced delivered after every price update and emailed at your price), Best Basket's store-by-store plan for the cheapest delivered order (at the minimum condition you set), Finish this set for the cards a set is missing, Buy this list for a deck, your watchlist or your binder, the plan behind your portfolio's replacement cost, the full price history with CSV download, graded price tracking, and Demand Finder — the cards players are searching for and opening most, over 7 or 30 days.`,
+        a: `An unlimited watchlist and portfolio, the full Deal Finder and Rising Cards lists, target-price alerts and sealed watches with no limit, a deck price watch (up to ${DECK_WATCH_LIMIT} saved lists re-priced delivered after every price update and emailed at your price), Best Basket's store-by-store plan for the cheapest delivered order (at the minimum condition you set), Finish this set for the cards a set is missing, Buy this list for a deck, your watchlist or your binder, the plan behind your portfolio's replacement cost, the full price history with CSV download, graded price tracking, and Demand Finder — the cards players are searching for and opening most, over 7 or 30 days.`,
       },
       {
         q: "What happened to RiftCompare Plus?",
@@ -12176,7 +12544,7 @@ We built the price tracking, the price history, and the alerts specifically beca
       },
       {
         q: "Is price comparison free without Premium?",
-        a: "Yes, entirely. Searching, browsing every card, comparing live prices across every store and eBay, the deck builder and list pricer, trade calculator, box EV calculator, the RiftCompare Index and price movers are all free with no account at all. Premium is about no ads, the full deal lists, the watches that run for you, and the list tools covered above.",
+        a: "Yes, entirely. Searching, browsing every card, comparing live prices across every store and eBay, the deck builder and list pricer, trade calculator, box EV calculator, the RiftCompare Index and price movers are all free with no account at all. Premium is about the full deal lists, the watches that run for you, and the list tools covered above.",
       },
       {
         q: "What's the difference between a free account and Premium?",
@@ -12199,7 +12567,7 @@ We built the price tracking, the price history, and the alerts specifically beca
       },
       {
         q: "Does Premium remove ads on RiftCompare?",
-        a: "Yes. Every page is ad-free, on the website and in the app, the moment you're on Premium (or on Plus, if you already have it). It's automatic; there's nothing to switch on separately.",
+        a: "No. Premium and Plus members see the same ads as everyone else: eBay and TCGplayer links that are labelled as ads and never change which store is cheapest or the order of the price rows.",
       },
       {
         q: "What happened to the Value Finder, Bulk Pricer, Rising Sealed and Condition Calculator?",
@@ -12209,7 +12577,6 @@ We built the price tracking, the price history, and the alerts specifically beca
     itemList: {
       name: "What's included with RiftCompare Premium",
       items: [
-        { name: "Ad-free site", description: "No ads on any page, on the website and in the app.", url: "/premium" },
         { name: "Unlimited watchlist and portfolio", description: `Free accounts watch and track as many cards as they like.`, url: "/watching" },
         { name: "Target-price alerts", description: "Set the price you'd pay on a watched card; after every price update we email you the store when it's there.", url: "/watching" },
         { name: "Sealed watches", description: "An email when a sealed product is back in stock, at RRP, or at your price, with no limit on how many products you watch.", url: "/sealed" },
@@ -12251,59 +12618,55 @@ The pattern is deliberate: **nothing about seeing a price is ever gated.** A fre
 
 ## What Premium adds
 
-### 1. No ads on any page
-
-**What it does:** removes every ad on every page — card pages, set lists, guides and the app — from the moment you subscribe. Nothing to switch on. **When you'd use it:** you use the site every week. It's listed first because it's the benefit that needs no explaining.
-
-### 2. An unlimited watchlist and portfolio
+### 1. An unlimited watchlist and portfolio
 
 **What it does:** a free account watches and tracks as many cards as you like, at no cost. **When you'd use it:** whenever you want to know what your collection is worth or when a card you want gets cheaper.
 
-### 3. Target-price alerts
+### 2. Target-price alerts
 
 **What it does:** every account can watch a card and get an email when it hits a new low. A target is the price **you** set: a free account sets one, on one card, checked after the morning price update. Premium sets one on every card: tell us what you'd pay for a watched card, and after every price update we check every tracked store in your country and email you the store and a link to the listing when it's there, with no weekly cap and no limit on how many cards. The email quotes the item price and says when postage is extra. **When you'd use it:** you know what a card is worth to you and don't want to check every day.
 
-### 4. Sealed watches
+### 3. Sealed watches
 
 **What it does:** tap the heart on a booster box, bundle, Proving Grounds set or any other product on [sealed](/sealed) (or in its quick view), and we email you when it is **back in stock** after being sold out at every store we track for several hours, when a store has it **at or under RRP**, when it reaches **your own price**, or when it **drops for real** (at least 5% and a whole unit below the last price we told you). Sealed products are checked **${SEALED_CHECK_CADENCE}**, not instantly, and a Discord stock bot may be faster. A restock email comes at most once every six hours per product, the others at most once a day, and never from an eBay listing — only a store you can actually order from. The email names the price, the RRP and the gap ("$118, RRP $120"), the store and, in bold, when we last read that listing, because stock can sell out again before you get there. A free account watches one product; with Premium there's no limit on how many. **When you'd use it:** a box sold out at launch, or every listing is over RRP, and you'd rather be told than keep checking.
 
-### 5. Deal Finder — underpriced vs TCGplayer and vs eBay
+### 4. Deal Finder — underpriced vs TCGplayer and vs eBay
 
 **What it does:** lists every Riftbound card that a real store or eBay is selling for less than TCGplayer's US market price, converted into your currency and ranked by how far below it sits — the **Underpriced vs TCGplayer** tab. Filter it to the stores you actually buy from, or to eBay alone. A second tab, **Underpriced vs eBay**, lists the cards a store sells for less than the cheapest eBay listing, and a third, **Cheapest on eBay**, is free for everyone. With Premium you can also narrow it to **only the cards on your watchlist or in your binder** — the quickest way to see whether anything you actually want is cheap right now. A free account sees the top three of each Underpriced list; Premium gets the full, sortable lists. **When you'd use it:** before you buy anything.
 
 TCGplayer's market price is a US sales-based reference, so treat it as a yardstick rather than a guarantee, and check the listing before you pay; store prices are the item price, with postage added at checkout.
 
-### 6. Rising Cards — the full list
+### 5. Rising Cards — the full list
 
 **What it does:** ranks cards by a composite of **demand and price-timing signals** — search interest that's high or actively rising, combined with a card sitting near its own recent low rather than one that's already spiked. It is a screen, not a prediction or financial advice. A free account sees the top three picks, each with the reason it ranks; Premium unlocks the full ranked list for every market RiftCompare tracks. **When you'd use it:** you're deciding what to pick up next and want to see what other players are looking at.
 
-### 7. Deck price watch
+### 6. Deck price watch
 
 **What it does:** save a deck or card list — from Best Basket, or the free [deck pricer](/deck) — with the delivered price you'd pay for the lot. After every price update we re-price the whole list across every store in your country, cards plus each store's real postage, exactly the way Best Basket does, and email you when the total is at or under your price. Leave the price empty and we email you on a real drop instead (at least 5% and a whole unit below the last figure we told you). The email names the delivered total, the postage, the stores the plan buys from and a button that opens the store-by-store plan; one tap stops or snoozes the watch. Up to ${DECK_WATCH_LIMIT} lists, each managed from your watchlist. **When you'd use it:** you want a whole deck but not at today's price. Set the price once, and get on with your life.
 
-### 8. Best Basket — the cheapest delivered order for a list
+### 7. Best Basket — the cheapest delivered order for a list
 
 **What it does:** answers the question that matters when you're buying more than one card: what's the cheapest way to actually buy the whole list, postage included? Send it a decklist or your watchlist (or your binder, to see what re-buying it would cost, delivered), and it searches combinations of your country's stores for the lowest delivered total — each store's postage and free-shipping threshold counted — and shows the best one-store and two-store orders beside it, because sometimes one parcel is worth a little more. Cards it can't match or can't find in stock are listed, never silently dropped.
 
 Any signed-in account sees its own list's delivered total, how many stores it takes and the saving against buying each card's cheapest copy separately — in money, from your own list, so you can see whether the plan pays for itself on the first order — and gets ${FREE_PLANS_PER_MONTH} store-by-store plans a month. Premium shows which store to buy each card from, with the links, every time. **When you'd use it:** buying a whole deck or list. It helps most outside the US, where the stores RiftCompare tracks each charge their own postage.
 
-### 9. Minimum condition
+### 8. Minimum condition
 
 **What it does:** set the lowest condition you'll accept — Near Mint only, Lightly Played or better, or anything — and Best Basket's plan, Buy this list and the deck price watch only use listings at or above it, so the cheapest plan can't quietly include a heavily played copy. Each line still shows its condition, and a card with nothing at that grade in stock is shown as not covered, never filled with a played copy. The deck watch email uses the same rule as the page. Without Premium, your own total counts each store's cheapest copy in any condition and says how many played copies that includes. **When you'd use it:** you play your cards, or you're completing a collection, and want the cheapest copy in the condition you'll accept.
 
-### 10. Finish this set
+### 9. Finish this set
 
 **What it does:** press "Plan the purchase" on your set checklist, or choose "Finish a set" in Best Basket, and it prices the cards you're missing from that set — one copy each, everything you own left out — as one delivered order with each store's measured postage. A plan holds up to ${SET_GAP_CHUNK} cards: a bigger gap is planned ${SET_GAP_CHUNK} at a time, cheapest first, and it says how many more aren't included. Cards no tracked store has in stock are listed apart. Any signed-in account sees its own total and saving; Premium shows which store to buy each card from. **When you'd use it:** you're most of the way through a set and want the rest ordered without a dozen small postage bills.
 
-### 11. Buy this list
+### 10. Buy this list
 
 **What it does:** sends a list from the deck builder or your whole watchlist straight into Best Basket, and **Skip copies I already own** subtracts what's in your portfolio before it optimises, so you never re-buy a card you already have. Your binder can be sent too — it prices what replacing it would cost, the same number as your portfolio's replacement cost. **When you'd use it:** you built the deck on the site and already own half of it.
 
-### 12. The plan behind your replacement cost
+### 11. The plan behind your replacement cost
 
 **What it does:** every account's portfolio shows what it would cost to replace your collection, delivered. Premium adds the store-by-store plan behind that number. **When you'd use it:** insurance, or a rebuild after a sale.
 
-### 13. Demand Finder — what players are searching for
+### 12. Demand Finder — what players are searching for
 
 **What it does:** [Demand Finder](/tools/demand) ranks the cards RiftCompare visitors search for and open most, over the last 7 or 30 days: the top 25 by searches and the top 25 by card views, with both counts and your market's price beside each card. It's raw attention, not a score and not a forecast — a card can be busy because it just came out, because it's in a popular deck, or because everyone is checking what it's worth. Each browser counts a card once a day and bots aren't counted. Everyone sees the top 10 most searched cards of the week on [price movers](/movers#most-searched); Premium opens the full lists. **When you'd use it:** you're curious what other players are looking at this week.
 
@@ -12327,7 +12690,7 @@ It never asks for a payment method. If Premium turns out to not be for you, the 
 
 Being straightforward here, since the point of this post is accuracy over hype: if you only ever check a handful of card prices before buying, the free account already does that job completely — you'd be paying for features you won't use. Premium is for two kinds of buyer:
 
-1. **You buy singles and sealed regularly** — Premium takes the ads away, shows every card below TCGplayer market, and emails you when a card you watch reaches your price or a box you want is back at RRP.
+1. **You buy singles and sealed regularly** — Premium shows every card below TCGplayer market, and emails you when a card you watch reaches your price or a box you want is back at RRP.
 2. **You buy a whole deck or list, without checking every day** — the deck price watch tells you when the whole thing is at your price, and Best Basket and Buy this list turn it into the cheapest delivered order across your country's stores, skipping what you already own. It also opens Demand Finder in full.
 
 If neither of those describes how you use the site, the free tier — which still includes full price comparison, an unlimited watchlist and portfolio tracker — is genuinely not a downgrade. That's a deliberate design choice, not a limitation we're hoping you won't notice.
@@ -12594,6 +12957,7 @@ That doesn't make top-two by 2028 a sure thing, and it's genuinely possible to b
     author: "RiftCompare",
     date: "2026-09-12",
     readMins: 14,
+    reveals: "legacy",
     tags: ["legacy", "news", "set", "spoilers", "release", "draft"],
     // Riot's own Legacy key art from the 2027 product announcement, re-hosted
     // locally so next/image has a manifest entry and the thumbnail survives a
@@ -12668,6 +13032,8 @@ That doesn't make top-two by 2028 a sure thing, and it's genuinely possible to b
 Riftbound's sixth set, **Legacy**, releases on **29 January 2027**. It is a genuinely significant release: 239 cards with a record 93 Showcase printings, a regional-identity theme, the game's first draft-focused design, and the first change Riftbound has ever made to what a booster pack contains.
 
 It has also been described as the biggest Riftbound set ever, and that part does not survive a careful look.
+
+[[reveals]]
 
 ## First, the size claim
 
@@ -12828,7 +13194,9 @@ We will update this page as previews land from Convergence Fest onward. Until th
   ...SEO_PACK_ARTICLES,
   ...RADIANCE_TIER_GUIDES,
   ...LEGACY_SEASON_ARTICLES,
+  ...RADIANCE_PRICE_ARTICLES,
   ...RIOT_DRAWINGS_ARTICLES,
+  ...COLLECTION_ARTICLES,
   ...TREND_ARTICLES,
   {
     slug: "riftbound-gift-of-the-rift-bundle",
@@ -13019,6 +13387,11 @@ We will update this post as the price is confirmed and as the first store listin
     // without the measurement loses to every result that has it. The answer
     // leads the title, the description and the body's first sentence.
     title: "Riftbound Card Size: 63 × 88 mm + Sleeve Guide",
+    // R&D test R17 (2026-11-18): the SERP title is the searcher's own question
+    // plus the answer. 28 days to 17 Nov: 8,338 impressions, 34 clicks (0.4%) at
+    // position 6.2. The h1, URL, canonical and excerpt are unchanged. Read the
+    // page's CTR 14 days after the release carrying this against that baseline.
+    seoTitle: "What Size Are Riftbound Cards? 63 × 88 mm — RiftCompare",
     excerpt:
       "Riftbound cards are 63 × 88 mm (2.5 × 3.5 in), standard TCG size. Which sleeves fit (66 × 91 mm), how many a deck needs, and the boxes and binders to use.",
     author: "RiftCompare",

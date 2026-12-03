@@ -1,6 +1,5 @@
 import { metalKindOf } from "@/lib/metal-cards";
-import { MiniPicks } from "@/components/MiniPicks";
-import { TcgplayerPicks } from "@/components/TcgplayerPicks";
+import { InlineAds } from "@/components/InlineAds";
 import { publicRead, routeRaw } from "@/lib/public-data/route";
 import { BanNotice } from "@/components/BanNotice";
 import type { Metadata } from "next";
@@ -13,6 +12,7 @@ import { CardImage } from "@/components/CardImage";
 import { DomainBadge, RarityBadge, VariantBadge, OvernumberedBadge, PromoBadge, SignatureBadge, CrystalRoseBadge } from "@/components/Badge";
 import { displayRarity, isUltimate, isOvernumbered, isSignature, isCrystalRose, normaliseCondition, isFallbackRetailer } from "@/lib/constants";
 import { PriceWatchButton } from "@/components/PriceWatchButton";
+import { BuyFollowUp } from "@/components/BuyFollowUp";
 import { PriceDropAlertCta } from "@/components/PriceDropAlertCta";
 import { cardHref } from "@/lib/card-url";
 import { enabledProviders } from "@/lib/oauth";
@@ -37,6 +37,7 @@ import { PriceHistoryChart } from "@/components/PriceHistoryChart";
 import { getPriceHistory } from "@/lib/price-history";
 import { CardConversionCta } from "@/components/CardConversionCta";
 import { RecentlyViewedRail } from "@/components/home/RecentlyViewedRail";
+import { fetchRowsFor } from "@/lib/fetchtcg";
 import { CardPriceMetrics, CardPriceComparison, type EbaySearchMap } from "@/components/CardMarketSection";
 import { CardMarketsTable } from "@/components/CardMarketsTable";
 import { EbayCardPanel } from "@/components/EbayCardPanel";
@@ -46,7 +47,7 @@ import { decksUsingCard } from "@/lib/published-decks-server";
 import { RADIANCE_SET_CODE } from "@/lib/sets/radiance";
 import { EbayPanelIntro } from "@/components/EbayPanelIntro";
 import { EbayBuyCta } from "@/components/EbayBuyCta";
-import { computeMarket, type MarketRow } from "@/lib/market-rows";
+import { computeMarket, packedStoreUrl, type MarketRow } from "@/lib/market-rows";
 import { compareMarkets, marketPriceListSentence, marketSpreadSentence } from "@/lib/market-comparison";
 import { KeywordText } from "@/components/KeywordTooltip";
 import { championForCardName, championCardWhere } from "@/lib/champions";
@@ -396,7 +397,11 @@ export default async function CardPage({ params }: { params: { id: string } }) {
     buyHref: affiliateUrl(p.url, p.retailer, `${SITE_URL}/card/${card.slug ?? params.id}`),
     policyUrl: shippingPolicyUrl(p.retailer),
     storeUrl: p.url,
-  }));
+  })).map(({ storeUrl, ...r }) => {
+    // Key left out (not undefined, which serializes as "$undefined") when rowStoreUrl() rebuilds it.
+    const packed = packedStoreUrl(storeUrl as string, r.buyHref);
+    return packed === undefined ? r : { ...r, storeUrl: packed };
+  });
 
   // BASELINE view for the cached HTML — structured data, prose and FAQ. This is
   // the same market the SSR'd client components render before hydration, i.e.
@@ -462,6 +467,9 @@ export default async function CardPage({ params }: { params: { id: string } }) {
       },
     ])
   );
+
+  // Fetch TCG's own listing of this printing (AU only, lib/fetchtcg.ts): null without the build-time file.
+  const fetchRows = fetchRowsFor(card);
 
   // Structured data so Google can show a rich price snippet ("$X, N stores").
   // Google requires a Product to carry "offers", "review", or "aggregateRating";
@@ -1014,6 +1022,7 @@ export default async function CardPage({ params }: { params: { id: string } }) {
         </ol>
       </nav>
 
+
       <div className="grid grid-cols-1 gap-4 lg:gap-6 lg:grid-cols-[160px_1fr] xl:grid-cols-[320px_1fr]">
         {/* Card visual. Capped much smaller on phones than desktop (was a flat
             max-w-[320px] at every breakpoint) — at 390px wide, a 320px-wide
@@ -1093,6 +1102,8 @@ export default async function CardPage({ params }: { params: { id: string } }) {
             {/* Phones: the cheapest listing in the visitor's market and its Buy
                 button directly under the name (2026-09-26) — see CardMobileBuy. */}
             <CardTopBuy rows={rows} displayName={displayName} />
+            {/* After a buy click on this card: watch it or add it to the collection (inline, 2026-11-22). */}
+            <BuyFollowUp cardId={card.id} cardName={displayName} />
 
             {/* Market-localised metrics (SSR = AU baseline; client reconciles). */}
             <CardPriceMetrics rows={rows} energyCost={card.energyCost} might={card.might} power={card.power} lastKnown={lastKnown} />
@@ -1110,11 +1121,6 @@ export default async function CardPage({ params }: { params: { id: string } }) {
               unpriced={priceState.isEmpty && !priceState.noRetailChannel}
               preorder={isPreorderSetCode(card.setCode)}
             />
-
-            {/* The small eBay + TCGplayer pair of this set's chase cards, near
-                the top under the price and alert (owner, 2026-10-29: "much
-                smaller … not intrusive"); the full strips stay further down. */}
-            <MiniPicks setCode={card.setCode} pageType="card_detail" className="mt-4" />
 
             {/* A revealed card from an unreleased set has no price to compare
                 yet; what its visitor came for is the rest of the reveal
@@ -1267,6 +1273,22 @@ export default async function CardPage({ params }: { params: { id: string } }) {
               so it never reads as one of its rows. */}
           {featured && <FeaturedListingBox listing={featured} imageUrl={cardImageSrc(card, { absolute: true })} />}
 
+          {/* Jump links (owner's UX review, 2026-11-24, P1 13: "add anchors (Prices, History, Facts, FAQ)"). Plain anchors in the
+              server HTML: no script, no cookie, and the URL never changes. */}
+          <nav aria-label="On this page" className="mt-5 hidden flex-wrap gap-x-1 gap-y-1 text-xs sm:flex">
+            {[
+              ["#price-comparison", "Prices"],
+              ["#price-history", "History"],
+              ["#about-card", "About"],
+              ["#card-faq", "FAQ"],
+              ["#card-details", "Details"],
+            ].map(([href, label]) => (
+              <a key={href} href={href} className="chip min-h-9 border border-ink-700 bg-ink-900 px-3 text-slate-300 hover:border-ink-600 hover:text-white focus-visible:ring-2 focus-visible:ring-brand-400">
+                {label}
+              </a>
+            ))}
+          </nav>
+
           <section className="mt-4 sm:mt-6">
             <h2 className="sr-only">Price history &amp; where to buy {card.name}</h2>
             {/* How the list below is ordered, and where that is explained in
@@ -1285,7 +1307,7 @@ export default async function CardPage({ params }: { params: { id: string } }) {
               displayName={displayName}
               image={cardImageSrc(card, { absolute: true }) ?? null}
               ebaySearch={ebaySearch}
-              ebayQuery={`${cardSearchName(card.name, card)} ${card.collectorNumber}`}
+              fetchRows={fetchRows}
               preRelease={preview}
               emptyState={
                 isRadianceCard ? (
@@ -1310,7 +1332,9 @@ export default async function CardPage({ params }: { params: { id: string } }) {
 
             {/* Price-history chart — free for everyone (AU history; the series is
                 collected on the AU baseline market). */}
-            <PriceHistoryChart cardId={card.id} rows={rows} />
+            <div id="price-history" className="scroll-mt-header">
+              <PriceHistoryChart cardId={card.id} rows={rows} />
+            </div>
 
             {/* The same card on RiftboundStocks, our sister site: US (TCGplayer)
                 price history, foil prices and daily movers — the chart above is
@@ -1347,7 +1371,7 @@ export default async function CardPage({ params }: { params: { id: string } }) {
               column, so an AdSense reviewer (or a reader) hits real, original
               writing well before any affiliate content. See docs/adsense-
               remediation.md § Phase 8. */}
-          <section className="card-surface mt-6 p-5">
+          <section id="about-card" className="card-surface mt-6 scroll-mt-header p-5">
             <h2 className="font-bold text-white">About {card.name}</h2>
             {/* max-w-3xl (2026-09-23): a measure cap, left-aligned, so the
                 card-surface still fills its row. At 1920 the paragraphs ran
@@ -1406,7 +1430,7 @@ export default async function CardPage({ params }: { params: { id: string } }) {
             </div>
           </section>
 
-          <section className="card-surface mt-6 p-5">
+          <section id="card-faq" className="card-surface mt-6 scroll-mt-header p-5">
             <h2 className="font-bold text-white">Frequently asked questions</h2>
             <dl className="mt-3 space-y-4">
               {faqs.map((f) => (
@@ -1463,7 +1487,7 @@ export default async function CardPage({ params }: { params: { id: string } }) {
               Signature, Overnumbered, Crystal Rose, Promo) already exist in the badge
               row and the About prose above; this just gives them one crawlable,
               explicitly-headed answer for "is this printing rare/special" queries. */}
-          <section className="card-surface mt-6 p-5">
+          <section id="card-details" className="card-surface mt-6 scroll-mt-header p-5">
             <h2 className="font-bold text-white">Card details</h2>
             {/* WHAT THIS CARD IS, as data rather than as prose.
                 This list used to carry four cells — Rarity, Printing, Set and a
@@ -1607,9 +1631,6 @@ export default async function CardPage({ params }: { params: { id: string } }) {
               className="mt-3"
             />
           </section>
-          {/* The set's top cards on TCGplayer, under the eBay panel: the
-              Gundam Compare card strip (owner, 2026-10-29). */}
-          <TcgplayerPicks pageType="card_detail" setCode={card.setCode} className="mt-6" />
         </div>
       </div>
 
@@ -1739,6 +1760,8 @@ export default async function CardPage({ params }: { params: { id: string } }) {
           Play online on Rift Atlas
         </a>
       </p>
+      {/* Ads sit below the page's own content, never above it (2026-11-19, core-update quality pass). */}
+      <InlineAds setCode={card.setCode} pageType="card_detail" className="mt-8" />
     </div>
   );
 }

@@ -1,0 +1,43 @@
+name: Deal Planet feed
+
+# Posts the day's store-checked TCG deals into Deal Planet's region forums (growth plan, 2026-12-03;
+# lib/discord/deals-feed.ts). Daily, after TCG Prices' morning import has published its Sealed Sniper log.
+# Creates forum posts only.
+
+on:
+  schedule:
+    - cron: "41 21 * * *"
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "1 prints the posts without sending"
+        required: false
+        default: "0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: discord-deals-feed
+  cancel-in-progress: false
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Post the feed
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DRY: ${{ inputs.dry || '0' }}
+        run: npx -y tsx scripts/discord-deals-feed.ts
+      - name: Hot deals and Spotted today
+        if: always()
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DRY: ${{ inputs.dry || '0' }}
+        run: npx -y tsx scripts/discord-hot-deals.ts

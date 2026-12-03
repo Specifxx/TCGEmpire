@@ -1,7 +1,6 @@
 "use client";
 
 import { StoreVote } from "./StoreVote";
-import { MiniPicks } from "./MiniPicks";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { sendCardView } from "@/lib/card-views";
@@ -19,8 +18,12 @@ import { cardHref } from "@/lib/card-url";
 import { QUANTITY_CAP } from "@/lib/collection-cost";
 import { cardDisplayName, cardSearchName } from "@/lib/card-name";
 import { effectiveShippingCents, shippingPolicyUrl } from "@/lib/retailers";
+import { bestTreatment } from "@/lib/best-price";
+import { BestPriceTag, BestPriceNote } from "./BestPriceTag";
 import { affiliateUrl, ebayLabel, ebaySearchUrl as buildEbaySearchUrl, isPaidLink, riftboundEbayQuery } from "@/lib/affiliate";
 import { OutboundLink } from "./OutboundLink";
+import { CartAddButton } from "@/components/cart/CartAddButton";
+import type { FetchRows } from "@/lib/fetchtcg";
 import { StoreCodeChip } from "./StoreCodeChip";
 import { FeaturedListingBox } from "./FeaturedListingBox";
 import { featuredListingFor } from "@/lib/featured-listings";
@@ -73,6 +76,7 @@ export function QuickViewProvider({
 }) {
   const [card, setCard] = useState<CardTileData | null>(null);
   const pushedRef = useRef(false);
+  const openedAtRef = useRef(0);
   // The last card shown, kept around through a close so the panel still has
   // something to render WHILE Dialog's exit transition plays — `card` itself
   // goes null the instant close() runs, but the fade-out needs a frame or two
@@ -86,6 +90,7 @@ export function QuickViewProvider({
   // the browser Back button closes the modal, and visiting that URL directly still
   // renders the full card page.
   const open = useCallback((c: CardTileData) => {
+    openedAtRef.current = performance.now();
     setCard(c);
     const url = cardHref(c);
     if (typeof window !== "undefined" && window.location.pathname !== url) {
@@ -116,6 +121,37 @@ export function QuickViewProvider({
       window.history.back(); // restore the previous URL
     }
   }, []);
+
+  // Owner, 2026-11-17: the quick view opens from EVERY card link, not only the tiles that wrap CardQuickLink. A plain /card/<slug>
+  // link is caught in the capture phase (before Next's Link would navigate), its default is stopped, and once the click has been
+  // handled everywhere: if nothing called open() meanwhile (a tile's own handler does), the card is read from /api/card/<slug> and
+  // opened; if that read fails the browser goes to the card's page as it always did.
+  useEffect(() => {
+    const onDocClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const t = e.target as Element | null;
+      if (!t?.closest || t.closest("button")) return;
+      const a = t.closest("a[href]") as HTMLAnchorElement | null;
+      if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download") || a.closest("[role=dialog]")) return;
+      const href = a.getAttribute("href") ?? "";
+      const m = /^\/card\/([^/?#]+)\/?$/.exec(href);
+      if (!m || window.location.pathname.replace(/\/$/, "") === href.replace(/\/$/, "")) return;
+      e.preventDefault();
+      const at = performance.now();
+      setTimeout(() => {
+        if (openedAtRef.current >= at) return; // the link's own handler opened it
+        fetch(`/api/card/${m[1]}`)
+          .then((r) => (r.ok ? r.json() : Promise.reject(new Error("card"))))
+          .then((d: CardTileData) => {
+            if (!d?.id) throw new Error("card");
+            open(d);
+          })
+          .catch(() => window.location.assign(href));
+      }, 0);
+    };
+    document.addEventListener("click", onDocClick, true);
+    return () => document.removeEventListener("click", onDocClick, true);
+  }, [open]);
 
   // Back/forward button: just close the modal (the URL has already changed).
   useEffect(() => {
@@ -155,9 +191,11 @@ function QuickViewModal({
   const [graded, setGraded] = useState<GradedRow[]>([]);
   const [ebayCheckedAt, setEbayCheckedAt] = useState<string | null>(null);
   const [history, setHistory] = useState<PricePoint[] | null>(null);
+  const [marketHistory, setMarketHistory] = useState<PricePoint[]>([]);
   // The history series' newest recorded day for the market it was fetched for
   // (the history route's `lastKnown`), so a late response for another market is
   // never shown under this one. Display-only: see lib/last-known-price.ts.
+  const [fetchRows, setFetchRows] = useState<FetchRows | null>(null);
   const [recorded, setRecorded] = useState<{ country: string; price: LastKnownPrice | null } | null>(null);
   const [coll, setColl] = useState<"idle" | "saving" | "added" | "full" | "signin" | "error">("idle");
   const [collFoil, setCollFoil] = useState(false);
@@ -215,7 +253,7 @@ function QuickViewModal({
     sendCardView(ref, "view", card.id);
     fetch(`/api/card/${ref}`)
       .then((r) => r.json())
-      .then((d) => { if (alive) { setPrices(d.retailerPrices ?? []); setAdListings(d.ebayAdListings ?? []); setGraded(d.ebayGradedListings ?? []); setEbayCheckedAt(d.ebayCheckedAt ?? null); } })
+      .then((d) => { if (alive) { setPrices(d.retailerPrices ?? []); setAdListings(d.ebayAdListings ?? []); setGraded(d.ebayGradedListings ?? []); setEbayCheckedAt(d.ebayCheckedAt ?? null); setFetchRows(d.fetchRows ?? null); } })
       .catch(() => { if (alive) setPrices([]); });
     // Region-specific price history (its own currency), keyed by URL for clean caching.
     fetch(`/api/card/${ref}/history?country=${country}`)
@@ -223,13 +261,14 @@ function QuickViewModal({
       .then((d) => {
         if (!alive) return;
         setHistory(d.points ?? []);
+        setMarketHistory(Array.isArray(d.market) ? d.market : []);
         const lk = d.lastKnown;
         setRecorded({
           country,
           price: lk && typeof lk.cents === "number" && typeof lk.day === "string" ? { cents: lk.cents, day: lk.day } : null,
         });
       })
-      .catch(() => { if (alive) setHistory([]); });
+      .catch(() => { if (alive) { setHistory([]); setMarketHistory([]); } });
     return () => {
       alive = false;
     };
@@ -257,6 +296,11 @@ function QuickViewModal({
       return { ...p, ship, delivered: p.priceCents + (ship ?? 0), buyHref: affiliateUrl(p.url, p.retailer, href) };
     })
     .sort((a, b) => a.priceCents - b.priceCents || a.delivered - b.delivered);
+
+  // Fetch TCG (AU only), an ordinary store row exactly as on the card page (CardMarketSection); the full page lists it
+  // even when no other store has stock, so this popup must too (owner, 2026-11-16: Defy in Australia said "nothing in
+  // stock" beside a page that showed Fetch).
+  const fetchHere = country === "AU" && fetchRows ? fetchRows.rows : [];
 
   // One entry per STORE for the report picker — in-stock and out-of-stock alike,
   // since "you list it as available and it isn't" is one of the issue types and
@@ -301,6 +345,7 @@ function QuickViewModal({
       // Raw url here, unlike the card page's pre-wrapped buyHref — same call the
       // comparison rows' buy buttons make.
       href: affiliateUrl(src.url, src.retailer),
+      productUrl: src.url,
     };
   })();
 
@@ -370,8 +415,8 @@ function QuickViewModal({
             <CardImage card={card} full sizes="(max-width: 640px) 190px, 320px" className="mx-auto aspect-[5/7] w-full max-w-[190px] sm:max-w-none" />
             {/* Plain anchor = a real navigation to the full page (the URL is already
                 /card/slug via history, so this loads the full server-rendered page). */}
-            <a href={href} className="btn-ghost mt-3 flex w-full justify-center text-sm">
-              View full page →
+            <a href={href} data-quickview-fullpage className="btn-primary mt-3 flex min-h-11 w-full justify-center text-sm">
+              See full page: price history and details →
             </a>
           </div>
 
@@ -436,10 +481,6 @@ function QuickViewModal({
                 </div>
               );
             })()}
-
-            {/* The small eBay + TCGplayer pair of this set's chase cards (owner,
-                2026-10-29: "much smaller … not intrusive"). */}
-            <MiniPicks setCode={card.setCode} pageType="quickview" className="mt-3" />
 
             {/* The card page's featured listing, here too (owner, 2026-10-19;
                 lib/featured-listings.ts). Labelled and above the comparison. */}
@@ -580,9 +621,9 @@ function QuickViewModal({
                   <Spinner size="sm" />
                   Loading live prices…
                 </div>
-              ) : inStock.length === 0 ? (
+              ) : inStock.length === 0 && fetchHere.length === 0 ? (
                 <div className="py-4 text-sm text-slate-500">
-                  <p>No in-stock listings right now.</p>
+                  <p>{tcgRef ? "No local store has it in stock right now." : "No in-stock listings right now."}</p>
                   {/* Never a dead end: a zero-stock modal still offers the
                       affiliate eBay search. An OutboundLink, like the fallback
                       further down (2026-09-26): as a bare <a> this was the one
@@ -596,6 +637,18 @@ function QuickViewModal({
                       clicks apart from the card page's identical fallback. */}
                   {ebaySearchUrl && ebayMkt && (
                     <>
+                      <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+                      <CartAddButton
+                        href={ebaySearchUrl}
+                        productUrl={ebaySearchUrl}
+                        storeName={ebayMkt.label}
+                        title={cardDisplayName(card.name, card)}
+                        detail="Search results"
+                        priceCents={0}
+                        currency={COUNTRIES[country].currency}
+                        image={cardImageSrc(card)}
+                        className="text-slate-300"
+                      />
                       <OutboundLink
                         href={ebaySearchUrl}
                         retailer="ebay_no_listing"
@@ -604,16 +657,62 @@ function QuickViewModal({
                         cardName={cardDisplayName(card.name, card)}
                         pageType="quickview"
                         surface="ebay_fallback"
-                        className="btn-buy mt-3 inline-flex text-xs"
+                        className="btn-buy inline-flex text-xs"
                       >
                         Search {ebayMkt.label} →
                       </OutboundLink>
+                      </div>
                       <AffiliateDisclosure partner="ebay" tight />
                     </>
                   )}
                 </div>
               ) : (
                 <ul className="divide-y divide-ink-800">
+                  {fetchHere.map((r) => (
+                    <li key={`fetchtcg-${r.finish}`} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2 md:flex-nowrap">
+                      <div className="min-w-0 flex-1">
+                        <span className="min-w-0 truncate text-sm font-semibold text-white">Fetch TCG</span>
+                        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-500">
+                          {r.finish === "Foil" && <span className="font-semibold text-gold">✦ Foil</span>}
+                          <span>{normaliseCondition(r.condition) ? CONDITIONS[normaliseCondition(r.condition)!].label : r.condition}</span>
+                          <span className="text-up">● In stock</span>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-sm font-bold text-white">{fmt(r.priceCents)}</div>
+                        <div className="text-[10px] text-slate-500">+ postage</div>
+                      </div>
+                      <div className="order-last flex w-full basis-full items-stretch gap-2 md:order-none md:w-auto md:basis-auto">
+                        <CartAddButton
+                          href={r.url}
+                          productUrl={r.url}
+                          storeName="Fetch TCG"
+                          title={cardDisplayName(card.name, card)}
+                          detail={[r.condition, r.finish === "Foil" ? "Foil" : null].filter(Boolean).join(" · ") || null}
+                          priceCents={r.priceCents}
+                          currency="AUD"
+                          image={cardImageSrc(card)}
+                          className="text-slate-300"
+                        />
+                        <OutboundLink
+                          href={r.url}
+                          retailer="fetchtcg"
+                          country={country}
+                          cardId={card.id}
+                          cardName={cardDisplayName(card.name, card)}
+                          price={r.priceCents / 100}
+                          pageType="card_detail"
+                          inStock
+                          variant={r.finish === "Foil" ? "foil" : "nonfoil"}
+                          condition={r.condition}
+                          surface="modal"
+                          className="btn-buy flex-1 justify-center px-3 py-1.5 text-xs md:flex-none"
+                        >
+                          View on Fetch TCG →
+                        </OutboundLink>
+                      </div>
+                    </li>
+                  ))}
                   {/* eBay and TCGplayer first, the cheaper on top (pinMarketplaces, owner 2026-10-27); `i`
                       stays the PRICE rank, so "Cheapest" stays on the cheapest. */}
                   {(() => {
@@ -622,8 +721,13 @@ function QuickViewModal({
                     return [...lead.map((p) => ({ p, pinned: true })), ...pin.rest.map((p) => ({ p, pinned: false }))].slice(0, 6);
                   })().map(({ p, pinned }) => {
                     const i = inStock.indexOf(p);
+                    // Owner, 2026-11-18: loud only on a paid cheapest row; a plain store gets a neutral tag and a note.
+                    const bt = bestTreatment(i === 0 && inStock.length > 1, { ebay: p.retailer.startsWith("ebay"), source: p.retailer, paid: isPaidLink(p.buyHref) });
+                    // Bigger quick-view rows (owner, 2026-12-02): a pinned marketplace row, and the cheapest row, are
+                    // the ads the visitor decides on — larger row, larger price, larger CTA. Other rows stay compact.
+                    const big = pinned || bt === "loud";
                     return (
-                    <li key={p.id} className={`flex flex-wrap items-center gap-x-3 gap-y-2 py-2 md:flex-nowrap ${(() => { const o = rowOutline({ cheapest: i === 0 && inStock.length > 1, ebay: pinned && p.retailer.startsWith("ebay") }); return o ? `-mx-2 px-2 ${o}` : ""; })()}`}>
+                    <li key={p.id} className={`flex flex-wrap items-center gap-x-3 gap-y-2 ${big ? "py-3" : "py-2"} md:flex-nowrap ${(() => { const o = rowOutline({ cheapest: bt === "loud", ebay: pinned && p.retailer.startsWith("ebay") }); return o ? `-mx-2 px-2 ${o}` : ""; })()}`}>
                       {/* Wraps below md, with the buy button on its own
                           full-width line (2026-09-23): an inline button squeezed
                           store names to 51px at 390, and eBay's to 0px at 320.
@@ -637,12 +741,14 @@ function QuickViewModal({
                         <div className="flex min-w-0 flex-wrap items-center gap-1.5 gap-y-0.5">
                           <span className="min-w-0 truncate text-sm font-semibold text-white">{p.retailerName}</span>
                           <StoreVote url={p.url} name={p.retailerName} className="shrink-0 text-slate-400" />
-                          {i === 0 && inStock.length > 1 && (
+                          {bt === "loud" && (
                             <span className="chip shrink-0 bg-buy/20 text-[9px] font-bold uppercase tracking-wide text-brand-300">
                               Cheapest
                             </span>
                           )}
+                          {bt === "plain" && <BestPriceTag className="shrink-0" />}
                         </div>
+                        {bt === "plain" && <BestPriceNote has={{ ebay: inStock.some((x) => x.retailer.startsWith("ebay")) || Boolean(ebaySearchUrl && ebayMkt), tcgplayer: inStock.some((x) => x.retailer.startsWith("tcgplayer")) }} />}
                         <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-500">
                           {p.isFoil && <span className="font-semibold text-gold">✦ Foil</span>}
                           {(() => {
@@ -659,7 +765,7 @@ function QuickViewModal({
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className={`text-sm font-bold ${i === 0 ? "text-accent" : "text-white"}`}>{fmt(p.priceCents)}</div>
+                        <div className={`${big ? "text-lg font-extrabold" : "text-sm font-bold"} ${bt === "loud" ? "text-accent" : "text-white"}`}>{fmt(p.priceCents)}</div>
                         <div className="text-[10px] text-slate-500">
                           {p.ship == null ? (
                             shippingPolicyUrl(p.retailer) ? (
@@ -676,6 +782,20 @@ function QuickViewModal({
                           )}
                         </div>
                       </div>
+                      {/* The card page's "Add to cart" beside the buy button (owner, 2026-11-14: the quick view needs it
+                          too); on phones both share the row's own full-width line. */}
+                      <div className="order-last flex w-full basis-full items-stretch gap-2 md:order-none md:w-auto md:basis-auto">
+                      <CartAddButton
+                        href={p.buyHref}
+                        productUrl={p.url}
+                        storeName={p.retailerName}
+                        title={cardDisplayName(card.name, card)}
+                        detail={[p.condition, p.isFoil ? "Foil" : null].filter(Boolean).join(" · ") || null}
+                        priceCents={p.priceCents}
+                        currency={COUNTRIES[country].currency}
+                        image={cardImageSrc(card)}
+                        className="text-slate-300"
+                      />
                       <OutboundLink
                         href={p.buyHref}
                         retailer={p.retailer}
@@ -689,10 +809,11 @@ function QuickViewModal({
                         variant={p.isFoil ? "foil" : "nonfoil"}
                         condition={p.condition}
                         surface="modal"
-                        className={`${buyButtonClass(p.retailer)} order-last w-full basis-full justify-center px-3 py-1.5 text-xs md:order-none md:w-auto md:basis-auto`}
+                        className={`${buyButtonClass(p.retailer)} flex-1 justify-center ${big ? "px-4 py-2 text-sm" : "px-3 py-1.5 text-xs"} md:flex-none`}
                       >
                         {buyButtonLabel(p.retailer)}
                       </OutboundLink>
+                      </div>
                     </li>
                     );
                   })}
@@ -751,6 +872,9 @@ function QuickViewModal({
                 usdCentsFoil={tcgRef.usdCentsFoil}
                 href={tcgRef.href}
                 compact
+                cartTitle={cardDisplayName(card.name, card)}
+                productUrl={tcgRef.productUrl}
+                image={cardImageSrc(card)}
               />
             )}
 
@@ -794,6 +918,21 @@ function QuickViewModal({
                 <span className="shrink-0 text-xs font-semibold text-slate-300">Search {ebayMkt.label} →</span>
               </OutboundLink>
             )}
+            {ebaySearchUrl && ebayMkt && (
+              <div className="mt-2 flex justify-start">
+                <CartAddButton
+                  href={ebaySearchUrl}
+                  productUrl={ebaySearchUrl}
+                  storeName={ebayMkt.label}
+                  title={cardDisplayName(card.name, card)}
+                  detail="Search results"
+                  priceCents={0}
+                  currency={COUNTRIES[country].currency}
+                  image={cardImageSrc(card)}
+                  className="text-slate-300"
+                />
+              </div>
+            )}
             {ebaySearchUrl && ebayMkt && <AffiliateDisclosure partner="ebay" tight />}
 
             {/* Price history — free for everyone, right in the preview (viewer's
@@ -808,7 +947,15 @@ function QuickViewModal({
                     cheapest price" fix as the full card page — history is a
                     daily import snapshot, inStock[0] is this modal's own
                     live cheapest row, already sorted price-ascending above. */}
-                <PriceChart points={history} currency={currency} compact nowOverrideCents={inStock[0]?.priceCents ?? null} rawCardHistory />
+                <PriceChart
+                  points={history}
+                  reference={marketHistory}
+                  referenceLabel={country === "US" ? "TCGplayer market" : "TCGplayer market (converted)"}
+                  currency={currency}
+                  compact
+                  nowOverrideCents={inStock[0]?.priceCents ?? null}
+                  rawCardHistory
+                />
               </div>
             )}
 

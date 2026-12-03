@@ -69,6 +69,10 @@ export interface CheckoutParamsInput {
   surface?: string | null;
   /** A sanitized on-site path to return to. */
   back?: string | null;
+  /** The site the member is buying on (lib/premium-brand.ts): a sister's checkout names that site, never RiftCompare. */
+  brand?: { name: string; sister: boolean; billedBy: string } | null;
+  /** A sister site's own absolute success and cancel URLs (lib/sister-premium.ts): fixed per site, never from the request. */
+  returnUrls?: { success: string; cancel: string } | null;
   /**
    * Stripe Adaptive Pricing: show and charge the price in the buyer's own
    * currency. Stripe's payment report of 2026-10-12 showed an Australian member's
@@ -124,7 +128,7 @@ export function buildCheckoutSessionParams(i: CheckoutParamsInput): Stripe.Check
             price_data: {
               currency: i.currency,
               unit_amount: fee,
-              product_data: { name: `RiftCompare ${TIER_NAMES[tier]} — first ${trial.days} days` },
+              product_data: { name: `${i.brand?.sister ? i.brand.name : "RiftCompare"} ${TIER_NAMES[tier]} — first ${trial.days} days` },
             },
             quantity: 1,
           },
@@ -182,13 +186,21 @@ export function buildCheckoutSessionParams(i: CheckoutParamsInput): Stripe.Check
     },
     // Force card collection even though the recurring line is $0 during a trial.
     ...(trial ? { payment_method_collection: "always" as const } : {}),
-    ...(trial
+    // A sister's checkout opens with who bills it (lib/premium-brand.ts billedByLine), so the company name on Stripe's
+    // page and the statement is expected rather than a surprise.
+    ...(trial || i.brand?.sister
       ? {
           custom_text: {
             submit: {
-              message:
-                trialCheckoutMessage(trial, afterTrialPrice(tier, plan, coupon, affiliateDiscount ? i.affiliate!.percentOff : 0)) +
-                (i.adaptivePricing ? ADAPTIVE_PRICING_NOTE : ""),
+              message: [
+                i.brand?.sister ? i.brand.billedBy : "",
+                trial
+                  ? trialCheckoutMessage(trial, afterTrialPrice(tier, plan, coupon, affiliateDiscount ? i.affiliate!.percentOff : 0)) +
+                    (i.adaptivePricing ? ADAPTIVE_PRICING_NOTE : "")
+                  : "",
+              ]
+                .filter(Boolean)
+                .join(" "),
             },
           },
         }
@@ -199,8 +211,8 @@ export function buildCheckoutSessionParams(i: CheckoutParamsInput): Stripe.Check
     // Stripe substitutes the real session id on the redirect. The welcome page
     // re-reads that session and checks it belongs to the viewer before showing
     // anything (entitlement itself still comes from the webhook).
-    success_url: `${SITE_URL}/premium/welcome?session_id={CHECKOUT_SESSION_ID}${i.back ? `&back=${encodeURIComponent(i.back)}` : ""}`,
-    cancel_url: `${SITE_URL}${i.back ?? "/premium"}`,
+    success_url: i.returnUrls?.success ?? `${SITE_URL}/premium/welcome?session_id={CHECKOUT_SESSION_ID}${i.back ? `&back=${encodeURIComponent(i.back)}` : ""}`,
+    cancel_url: i.returnUrls?.cancel ?? `${SITE_URL}${i.back ?? "/premium"}`,
     // Stripe refuses `discounts` together with allow_promotion_codes, so a
     // checkout carrying the intro offer or a creator code takes no second code;
     // everyone else can still enter one (a creator code typed there works too).

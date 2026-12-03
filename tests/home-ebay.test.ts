@@ -19,18 +19,20 @@ const code = (p: string) => read(p).replace(/(^|[^:])\/\/.*$/gm, "$1").replace(/
 // second band on every home: hero, editorial band, eBay Picks, Today's Top
 // Deals, price guide. All six share one structure (DECISIONS.md, 2026-10-02),
 // so "/" and the five region homes move together.
-test("eBay Picks sits directly under the hero, above Today's Top Deals, on all six homes, and renders once", () => {
-  // Owner, 2026-10-19: "ebay chase cards should be at the top above todays top deals".
+test("the in-page ad block (2026-11-13) renders once per home, from HomeSections, after Today's Top Deals (2026-11-19)", () => {
+  // Owner, 2026-11-13: the eBay and TCGplayer strips under the hero became ONE horizontal block between sections.
   for (const f of ["src/app/page.tsx", "src/components/home/RegionHome.tsx"]) {
     const src = code(f);
-    const hero = src.indexOf("<CinematicHero");
-    const picks = src.indexOf("<EbayPicks");
-    assert.ok(hero >= 0 && hero < picks && picks < src.indexOf("<TodaysTopDeals"), `${f}: hero, Picks, Top Deals`);
-    assert.match(src, /showTopDeals=\{false\}\n\s*showEbayPicks=\{false\}/, `${f}: HomeSections must not render it a second time`);
+    assert.doesNotMatch(src, /<(EbayPicks|TcgplayerPicks|InlineAds)\b/, `${f}: HomeSections draws it, once`);
+    assert.doesNotMatch(src, /<TodaysTopDeals/, `${f}: HomeSections draws Top Deals once, under the chase cards (owner, 2026-11-16)`);
+    assert.doesNotMatch(src, /showEbayPicks=\{false\}/, `${f}: HomeSections must render the block`);
   }
   const sections = code("src/components/home/HomeSections.tsx");
-  assert.match(sections, /showEbayPicks = true,/, "any other caller still gets the unit");
-  assert.match(sections, /\{showEbayPicks && <EbayPicks pageType="homepage" \/>\}/);
+  assert.match(sections, /showEbayPicks = true,/);
+  // 2026-11-19 (core-update quality pass): the position test ended; the pair follows the deals for every visitor, below the content.
+  assert.equal(sections.match(/<InlineAds\b/g)?.length, 1);
+  assert.match(sections, /\{showEbayPicks && <InlineAds pageType="homepage" arm="low" \/>\}/);
+  assert.ok(sections.indexOf("<InlineAds") > sections.indexOf("<TodaysTopDeals"), "the banners follow the deals, never under the hero");
 });
 
 test("Cheapest on eBay left Today's Top Deals for Deal Finder (2026-09-30)", () => {
@@ -45,7 +47,7 @@ test("the Most popular shelf is back and carries the ItemList on every home", ()
   }
   // No home has a price table any more (2026-10-02), so the shelf always carries it.
   for (const f of ["src/app/page.tsx", "src/components/home/RegionHome.tsx"]) {
-    assert.match(code(f), /\bpopularItemList\n\s*showTopDeals=\{false\}/, f);
+    assert.match(code(f), /\bpopularItemList\n\s*showTopDeals\n/, f);
   }
   const home = code("src/components/home/HomeSections.tsx");
   assert.match(home, /popularItemList = true,/);
@@ -58,7 +60,6 @@ test("eBay Picks clicks name their page to EPN, and an unknown page keeps the st
   assert.match(c, /const PICKS_PAGE: Record<string, string> = \{ homepage: "\/", browse: "\/browse", set_hub: "\/sets", article: "\/blog" \};/);
   assert.match(c, /href=\{pageType && PICKS_PAGE\[pageType\] \? affiliateUrl\(l\.url, `picks_\$\{l\.country\.toLowerCase\(\)\}`, PICKS_PAGE\[pageType\]\) : l\.url\}/);
   assert.match(read("src/components/ArticleView.tsx"), /<EbayPicks\s+className="mt-8"\s+pageType="article"/);
-  assert.match(read("src/app/sets/[set]/page.tsx"), /<EbayPicks\s+pageType="set_hub"/);
 });
 
 test("a Singapore Picks click still says Singapore to EPN after the re-tag", () => {

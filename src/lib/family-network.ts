@@ -25,11 +25,13 @@ export type FamilySiteId =
   | "op"
   | "dex"
   | "mtg"
+  | "wax"
   | "gundam"
   | "lorcana"
   | "ygo"
   | "cyberpunk"
   | "bandai"
+  | "sealed"
   | "wargame"
   | "figure"
   | "empire"
@@ -57,13 +59,15 @@ const RAW = "https://raw.githubusercontent.com/Specifxx";
 export const FAMILY_SITES: readonly FamilySite[] = [
   { id: "rift", name: "RiftCompare", url: "https://riftcompare.com", label: "Riftbound card prices", topic: "Riftbound", clusters: ["cards"], feed: `${RAW}/TCGEmpire/main/data/public/family/family-feed.json`, report: "/market/report" },
   { id: "op", name: "OP Compare", url: "https://opcompare.app", label: "One Piece card prices", topic: "One Piece", clusters: ["cards"], feed: `${RAW}/OpCompare/snapshot/family-feed.json`, report: "/market" },
-  { id: "dex", name: "DexCompare", url: "https://dexcompare.app", label: "Pokémon TCG sealed prices", topic: "Pokémon", clusters: ["cards"], feed: `${RAW}/CompareEmpire/main/apps/dexcompare-sealed/data/public/family/family-feed.json` },
+  { id: "dex", name: "DexCompare", url: "https://dexcompare.io", label: "Pokémon TCG sealed prices", topic: "Pokémon", clusters: ["cards"], feed: `${RAW}/CompareEmpire/main/apps/dexcompare-sealed/data/public/family/family-feed.json` },
   { id: "mtg", name: "MTG Compare", url: "https://mtgcompare.app", label: "Magic: The Gathering sealed prices", topic: "Magic", clusters: ["cards"], feed: `${RAW}/mtgcompare/main/data/public/family/family-feed.json` },
+  { id: "wax", name: "SportsCardCompare", url: "https://sportscardcompare.com", label: "Sealed sports card box prices", topic: "Sports cards", clusters: ["cards"], feed: `${RAW}/waxcompare/main/data/public/family/family-feed.json` },
   { id: "gundam", name: "Gundam Compare", url: "https://gundamcompare.com", label: "Gundam card and Gunpla prices", topic: "Gundam", clusters: ["cards", "hobby"], feed: `${RAW}/GundamCompare/main/data/public/family/family-feed.json`, report: "/price-report" },
   { id: "lorcana", name: "Lorcana Compare", url: "https://lorcanacompare.com", label: "Disney Lorcana card prices", topic: "Lorcana", clusters: ["cards"], feed: `${RAW}/lorcanacompare/main/data/public/family/family-feed.json`, report: "/price-report" },
   { id: "ygo", name: "YGO Compare", url: "https://ygocompare.com", label: "Yu-Gi-Oh! card prices", topic: "Yu-Gi-Oh!", clusters: ["cards"], feed: `${RAW}/ygocompare/main/data/public/family/family-feed.json`, report: "/price-report" },
   { id: "cyberpunk", name: "Cyberpunk Compare", url: "https://cyberpunkcompare.com", label: "Cyberpunk TCG prices", topic: "Cyberpunk TCG", clusters: ["cards"], feed: `${RAW}/cyberpunkcompare/main/data/public/family/family-feed.json`, report: "/price-report" },
   { id: "bandai", name: "BandaiCompare", url: "https://bandaicompare.com", label: "Union Arena, DBS and Digimon prices", topic: "Bandai card games", clusters: ["cards"], feed: `${RAW}/bandaicompare/main/data/public/family/family-feed.json`, report: "/price-report" },
+  { id: "sealed", name: "TCG Prices", url: "https://tcgprices.app", label: "Sealed prices for every card game", topic: "Every TCG", clusters: ["cards"], feed: `${RAW}/tcgcompare/main/data/public/family/family-feed.json`, report: "/price-report" },
   { id: "wargame", name: "WargameCompare", url: "https://wargamecompare.com", label: "Miniature wargame prices", topic: "Wargames", clusters: ["hobby"], feed: `${RAW}/wargamecompare/main/data/family/family-feed.json`, report: "/price-report" },
   { id: "figure", name: "FigureCompare", url: "https://figurecompare.com", label: "Anime figure prices", topic: "Anime figures", clusters: ["hobby"], feed: `${RAW}/figurecompare/main/data/family/family-feed.json` },
   { id: "empire", name: "Compare Empire", url: "https://compareempire.com", label: "Tech and appliance prices", topic: "Tech", clusters: ["tech"], feed: `${RAW}/compareempiretake2/claude/admiring-newton-5xtu2p/data/family/family-feed.json` },
@@ -87,9 +91,26 @@ export function familySite(id: FamilySiteId): FamilySite {
   return s;
 }
 
-/** The other sites in a cluster, in registry order. */
+/**
+ * The two sides of the network (owner, 2026-11-17, Grok growth report item 9): the trading-card and
+ * wargame sites on one side, everything else (perfume, K-beauty, car parts, cameras, figures, sports
+ * cards, tech) on the other. A site never links, tiles or lists a site on the other side: unrelated
+ * audiences cross-linked sitewide read as a link network. Same side only.
+ */
+const TCG_SIDE: readonly string[] = ["rift", "op", "dex", "mtg", "gundam", "lorcana", "ygo", "cyberpunk", "bandai", "sealed", "wargame"];
+
+export function isTcgSide(id: string): boolean {
+  return TCG_SIDE.includes(id);
+}
+
+/** True when two sites are on the same side of the network (see TCG_SIDE). */
+export function sameSide(a: string, b: string): boolean {
+  return isTcgSide(a) === isTcgSide(b);
+}
+
+/** The other sites in a cluster, on this site's side of the network, in registry order. */
 export function clusterSisters(self: FamilySiteId, cluster: ClusterId): FamilySite[] {
-  return FAMILY_SITES.filter((s) => s.id !== self && s.clusters.includes(cluster));
+  return FAMILY_SITES.filter((s) => s.id !== self && s.clusters.includes(cluster) && sameSide(self, s.id));
 }
 
 /**
@@ -151,12 +172,16 @@ export const FEED_MAX_PRODUCTS = 4000;
 const REF_LABELS: readonly RefLabel[] = ["median store price", "TCGplayer market price", "RRP", "MSRP", "dearest store"];
 const CURRENCY_OF: Record<FamilyRegion, string> = { US: "USD", UK: "GBP", AU: "AUD", CA: "CAD", NZ: "NZD", EU: "EUR", SG: "SGD" };
 
+/** A site's earlier address, still accepted in a feed until it republishes (DexCompare moved to dexcompare.io on 2026-11-17; the old host 301s). */
+const LEGACY_HOSTS: Record<string, readonly string[]> = { dex: ["dexcompare.app"] };
+
 function onSite(url: unknown, site: FamilySite): url is string {
   if (typeof url !== "string") return false;
   try {
     const u = new URL(url);
     const home = new URL(site.url);
-    return u.protocol === "https:" && u.hostname.replace(/^www\./, "") === home.hostname.replace(/^www\./, "");
+    const host = u.hostname.replace(/^www\./, "");
+    return u.protocol === "https:" && (host === home.hostname.replace(/^www\./, "") || (LEGACY_HOSTS[site.id] ?? []).includes(host));
   } catch {
     return false;
   }

@@ -6,6 +6,7 @@
 // sold-out line from the checkout, and shows a changed price. Manual lines (stores
 // whose commission rides on their own product link) keep that link.
 import { useEffect, useMemo, useRef, useState } from "react";
+import { track as vaTrack } from "@vercel/analytics";
 import {
   cartRef,
   checkoutUrl,
@@ -21,6 +22,7 @@ import {
   type LiveCheck,
 } from "@/lib/cart-list";
 import { CART_SITE } from "./cart-config";
+import { CartThumb } from "./CartThumb";
 import { CartIcon } from "./CartIcon";
 
 type Checks = Record<string, LiveCheck>;
@@ -98,8 +100,8 @@ export function CartListView() {
       <div className="ce-cart-page">
         <div className="ce-cart-empty">
           <CartIcon size={36} />
-          <p className="ce-cart-strong">Your cart is empty</p>
-          <p>Tap the cart button beside any store&apos;s price to add it. Add from as many stores as you like: each store gets its own checkout button here.</p>
+          <p className="ce-cart-strong">Your shortlist is empty</p>
+          <p>Tap Save beside any store&apos;s price to keep it here. Add from as many stores as you like: each store gets its own checkout button here.</p>
           <a className="ce-cart-btn" href="/">
             Find prices
           </a>
@@ -119,9 +121,9 @@ export function CartListView() {
       <p className="ce-cart-summary">
         <b>
           {groups.length} store{groups.length === 1 ? "" : "s"} · {items} item{items === 1 ? "" : "s"} ·{" "}
-          {[...totals.entries()].map(([c, v]) => formatMoney(v, c)).join(" + ")}
+          {[...totals.entries()].filter(([, v]) => v > 0).map(([c, v]) => formatMoney(v, c)).join(" + ") || "price at each store"}
         </b>{" "}
-        before postage
+        {[...totals.values()].some((v) => v > 0) ? "before postage" : ""}
       </p>
       <p className="ce-cart-note">
         {checking
@@ -146,7 +148,7 @@ export function CartListView() {
             <header className="ce-cart-store-head">
               <h2>{g.storeName}</h2>
               <span className="ce-cart-sub">
-                Subtotal <b>{formatMoney(subtotal, g.currency)}</b> + postage
+                {subtotal > 0 ? <>Subtotal <b>{formatMoney(subtotal, g.currency)}</b> + postage</> : <b>Price at the store</b>}
               </span>
             </header>
             <ul>
@@ -156,8 +158,7 @@ export function CartListView() {
                 const changed = c?.priceCents != null && c.priceCents !== l.priceCents;
                 return (
                   <li key={l.id} className={out ? "is-out" : undefined}>
-                    {/* eslint-disable-next-line @next/next/no-img-element -- store and card photos are hotlinked, never optimised */}
-                    {l.image ? <img src={l.image} alt="" aria-hidden="true" loading="lazy" referrerPolicy="no-referrer" onError={(e) => (e.currentTarget.style.visibility = "hidden")} /> : <span className="ce-cart-noimg" />}
+                    <CartThumb image={l.image} alt={l.title} noimgClass="ce-cart-noimg" />
                     <div className="ce-cart-main">
                       <a href={l.page || l.href} className="ce-cart-title">
                         {l.title}
@@ -208,6 +209,7 @@ export function CartListView() {
                         currency: g.currency,
                         items: units,
                       });
+                      vaTrack("cart_checkout", { store: g.store, items: units, via: "cart-page", kind: "store", paid: false });
                     } catch {
                       /* best-effort */
                     }
@@ -230,10 +232,10 @@ export function CartListView() {
         type="button"
         className="ce-cart-clear"
         onClick={() => {
-          if (confirm("Empty your cart?")) writeCart([]);
+          if (confirm("Empty your shortlist?")) writeCart([]);
         }}
       >
-        Empty cart
+        Empty shortlist
       </button>
     </div>
   );

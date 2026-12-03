@@ -58,7 +58,6 @@
 //                        Premium's without limit and shares the
 //                        FREE_PLANS_PER_MONTH allowance below it;
 //                        SET_GAP_CHUNK cards a plan (2026-09-29)
-//   Ad-free              /api/me adFree = isPremium(user) — any paid tier
 //   Watchlist, Portfolio lib/free-limits.ts: a free account adds up to
 //                        FREE_WATCHLIST_LIMIT / FREE_PORTFOLIO_LIMIT distinct
 //                        cards (api/alerts/watchlist, api/alerts/subscribe,
@@ -69,11 +68,13 @@
 // Finder, Rising Sealed and the Condition Impact Calculator left the product,
 // each 301'd to the free page that now carries its useful part
 // (next.config.js), and the Bulk Pricer's paste-a-list pricing folded into the
-// free /deck — so their rows are gone, not ticked for everyone. Plus is "no
-// ads, every deal, and an email naming the store when a card you watch hits
-// your price"; Premium is "buy your whole list for less, and see what players
-// are hunting for". Demand Finder left the same morning and came back that
-// day as a Premium row (owner: Plus was "not much different to premium").
+// free /deck — so their rows are gone, not ticked for everyone. Plus is "every
+// deal, and an email naming the store when a card you watch hits your price";
+// Premium is "buy your whole list for less, and see what players are hunting
+// for". There is deliberately no ad-free row: Premium sees all ads (owner,
+// 2026-12-02), so "no ads" is not a Premium benefit any more. Demand Finder
+// left the same morning and came back that day as a Premium row (owner: Plus
+// was "not much different to premium").
 //
 // NO "NO ACCOUNT" COLUMN (2026-09-22, owner's call). It had four columns doing
 // the work of three: signed-out and free-account differ on exactly two rows
@@ -186,13 +187,17 @@ export const TIER_COMPARISON: TierRow[] = [
   { feature: "Full price history — every day since tracking began, with CSV download", account: `${FREE_HISTORY_DAYS} days`, plus: "Full + CSV", premium: "Full + CSV" },
   { feature: "Graded price tracking — history and new-low alerts for each grade (PSA 10, BGS 9.5…)", account: false, plus: true, premium: true },
   { feature: "Auction alerts — email when a card you watch has an eBay auction ending within 24 hours", account: false, plus: false, premium: true },
+  // THE ADVANCED FILTERS (2026-12-03, owner: make the user-suggested filters Premium so
+  // people have a reason to buy). Visible and locked for everyone else
+  // (components/useFeatureGate.ts). The listings themselves, every price and the
+  // "under market" badge on each lot stay free; only narrowing and ranking by it is gated.
+  { feature: "Advanced auction filters — Under market, Biggest discount and a minimum % under market", account: false, plus: true, premium: true },
   // RiftCompare Coins (2026-10-16) left this table on 2026-10-29 when the owner
   // switched them off (lib/coins.ts COINS_ENABLED).
   // Ad-free moved Plus → Premium on 2026-09-14 and back to every paid tier on
   // 2026-09-25 (owner's call — DECISIONS.md, "Plus is ad-free again"): with
   // the half-price intro, $2.49/mo Plus is the entry tier, and "no ads" is
   // the most broadly understood reason to pay anything at all. Kept LAST.
-  { feature: "Ad-free experience", account: false, plus: true, premium: true },
 ];
 
 export function TierCell({ v, dialog = false }: { v: boolean | string; dialog?: boolean }) {

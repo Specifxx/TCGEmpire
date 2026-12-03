@@ -1,18 +1,14 @@
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { Reveal } from "@/components/Reveal";
-import { EbayPicks } from "@/components/EbayPicks";
+import { InlineAds } from "@/components/InlineAds";
 import { ReviewsSection } from "@/components/ReviewsSection";
-import { AccountStrip } from "@/components/home/AccountStrip";
-import { WelcomeBack } from "@/components/home/WelcomeBack";
 import { NextSetCountdownCard } from "@/components/home/NextSetCountdownCard";
-import { PartnersStrip } from "@/components/home/PartnersStrip";
-import { PokemonHomePromo } from "@/components/pokemon/PokemonHomePromo";
 import { SETS, hasSetGallery, hasSetHub, newestReleasedSet, nextUpcomingSet, showsAsNew } from "@/lib/constants";
 import { preordersHrefForSet, spoilersHrefForSet } from "@/lib/release-calendar";
 import { SITE_URL } from "@/lib/site";
 import type { Country } from "@/lib/country";
-import type { TopDeals } from "@/lib/top-deals";
+import { topDealsForGrid, type TopDeals } from "@/lib/top-deals";
 import type { PriceMovers } from "@/lib/price-history";
 import type { CardTileData } from "@/components/CardTile";
 import type { RecentUpdate } from "@/lib/price-history";
@@ -26,7 +22,9 @@ const TodaysTopDeals = dynamic(() => import("@/components/TodaysTopDeals").then(
 const PopularCardsCarousel = dynamic(() =>
   import("@/components/home/PopularCardsCarousel").then((m) => m.PopularCardsCarousel),
 );
-const ReturnVisitCards = dynamic(() => import("@/components/home/ReturnVisitCards").then((m) => m.ReturnVisitCards));
+
+/** The text link into the set gallery, as a 44px row: see where it is drawn, under the set grid. */
+const GALLERY_LINK = "inline-flex min-h-11 items-center font-semibold text-brand-300 underline-offset-2 hover:underline";
 
 export interface HomeSectionsProps {
   // The market this PAGE is scoped to for the single-market computations below
@@ -39,8 +37,6 @@ export interface HomeSectionsProps {
   popularCards: CardTileData[];
   /** The featured set's chase cards (lib/cheapest-cards.ts getSetChaseTiles):
    *  the popular-cards strip's first tab when there are any. */
-  chaseCards?: CardTileData[];
-  chaseSet?: { name: string; slug: string } | null;
   /** Emit the "Most popular Riftbound cards" ItemList JSON-LD. False where the
    *  page's "Riftbound card prices today" table already lists these cards and
    *  owns that markup (2026-09-24); the carousel came back on 2026-09-26 as a
@@ -79,8 +75,6 @@ export function HomeSections({
   storeCount,
   storeWord,
   popularCards,
-  chaseCards = [],
-  chaseSet = null,
   popularItemList = true,
   showTopDeals = true,
   showEbayPicks = true,
@@ -103,7 +97,9 @@ export function HomeSections({
   // Same trim for "Recently updated" — a separate variable (not reassigning
   // the `recentlyUpdated` prop) because the JSON-LD ItemList further down
   // still needs the full RecentUpdate list it was passed.
-  const recentlyUpdatedCards = recentlyUpdated.map((u) => ({ card: u.card, pct: u.pct }));
+  // The shelf shows 12 (site review X2, 2026-11-10: 24 tiles were ~80 KB of the page, below the
+  // fold, and "See all movers" lists the rest); the ItemList keeps all of them, unchanged.
+  const recentlyUpdatedCards = recentlyUpdated.slice(0, 12).map((u) => ({ card: u.card, pct: u.pct }));
   const newestSet = newestReleasedSet();
   // The next announced-but-unreleased set (Radiance today; rolls forward on
   // its own — see nextUpcomingSet's doc comment). undefined hides the card.
@@ -123,6 +119,7 @@ export function HomeSections({
 
   return (
     <>
+
       {/* Recently viewed WAS the first thing here (2026-09-19 to 2026-09-28).
           Removed from the homepage on the owner's instruction ("get rid of
           recently viewed from the homepage"). It stays where it is useful
@@ -149,36 +146,12 @@ export function HomeSections({
           "how it works" story still ends past the till at something playable,
           and nothing was removed to make room — all still pinned by the same
           test file. Hidden entirely if no market has data. */}
-      {showTopDeals && anyDeals && (
-        <Reveal>
-          <TodaysTopDeals dealsByCountry={topDealsByCountry} />
-        </Reveal>
-      )}
 
-      {/* THE 2026-10-19 ORDER (owner: "we're just tidying it up"): Top Deals,
-          the Radiance countdown, the chase cards, eBay Picks, Pokémon, then
-          Welcome back above the pack simulator, Riftle and watch cards. The
-          creators strip (the hero carries creators) and "How RiftCompare works"
-          went; the editorial band moved to the bottom of the page. */}
-      {/* Next-set countdown ("Radiance is coming"), right under Today's Top
-          Deals since 2026-10-19 (owner's tidy-up of the homepage). New-set
-          searches are the biggest organic traffic spikes in TCGs. Hides itself
-          once nothing upcoming is announced. */}
-      {showNextSetCard && (
-        <Reveal>
-          {/* preorders passed down 2026-09-17: Market Pulse used to carry the
-              homepage's ONLY link to /radiance-preorders, and removing it would
-              have silently dropped the pre-order CTA from the homepage six
-              weeks before Radiance ships. This card is already the "next set"
-              slot, so the link belongs here rather than being lost as
-              collateral from a layout change nobody intended that way. */}
-          <NextSetCountdownCard
-            set={nextSet}
-            preorders={preordersHref ? { href: preordersHref, setName: nextSet!.name } : null}
-            spoilers={spoilersHref ? { href: spoilersHref, setName: nextSet!.name } : null}
-          />
-        </Reveal>
-      )}
+      {/* THE 2026-11-13 ORDER (owner: "we're making things too complicated, and before it was simplicity that was
+          driving it"; DECISIONS.md "Minimal redesign"): Top Deals, the chase cards, the one ad block, the sets. Nothing
+          else. The next-set countdown is one line under the set grid now; the Pokémon line, the three return-visit
+          cards (pack simulator, Riftle, watch a card), the free-account strip and the partners strip left the home
+          pages, and each is still one click away in the menu and the footer. */}
 
       {/* Unified popular-cards carousel — the all-time most-popular list, with
           a "Biggest movers" tab and "Recently updated prices" (each once its
@@ -204,7 +177,6 @@ export function HomeSections({
           behind the two commercial units, and is still the section that sends
           the most visitors into card pages. */}
       <PopularCardsCarousel
-        chase={chaseSet ? { cards: chaseCards, setName: chaseSet.name, setSlug: chaseSet.slug } : null}
         allTime={popularCards}
         movers={biggestMovers}
         recentlyUpdated={recentlyUpdatedCards}
@@ -212,57 +184,25 @@ export function HomeSections({
         storeWord={storeWord}
       />
 
+      {/* Today's Top Deals sit BELOW the popular-cards strip on every home (owner, 2026-11-16; the chase tab left it 2026-11-20). */}
+      {showTopDeals && anyDeals && (
+        <Reveal>
+          <TodaysTopDeals dealsByCountry={Object.fromEntries(Object.entries(topDealsByCountry).map(([c, d]) => [c, topDealsForGrid(d)])) as Record<Country, TopDeals>} />
+        </Reveal>
+      )}
+
+      {/* The two ad banners, below the chase cards and Today's Top Deals for every visitor (owner, 2026-11-19: ads that can hurt
+          indexing out, the rest placed lower). The top-vs-low position test ended here; "low" stays in the tags so clicks compare. */}
+      {showEbayPicks && <InlineAds pageType="homepage" arm="low" />}
+
       {/* Real, consented, approved reviews — renders NOTHING when there are
           none (see ReviewsSection); no placeholder or seeded example. Moved up
           from the bottom of the page on 2026-10-27 (owner: "feedback and trust
           is very important … display it and be transparent"). */}
       {showReviews && <ReviewsSection />}
 
-      {/* eBay Picks — the newest set's chase cards with their cheapest live
-          listing, rather than a generic banner. Held the top slot from
-          2026-09-17 (where it replaced the removed Market Pulse) until
-          2026-09-21, when Today's Top Deals was moved above it on the owner's
-          instruction — see that section's comment and DECISIONS.md.
-          2026-10-06 (owner: "move the ebay chase card ad right below the news
-          and guides"): every home now renders it itself, directly under the
-          editorial band, and passes showEbayPicks={false}. It stays here as the
-          default for any caller that does not. */}
-      {showEbayPicks && <EbayPicks pageType="homepage" />}
 
-      {/* The Pokémon section's one line (2026-10-01, owner's request), on all
-          six homes: after Top Deals and the editorial band, never above them.
-          Renders nothing while the section is off (lib/pokemon/flag.ts). */}
-      <PokemonHomePromo />
-
-      {/* Welcome back, directly above the return-visit cards (owner,
-          2026-10-19). Signed-in only; AccountStrip below is its signed-out twin. */}
-      <WelcomeBack />
-
-      {/* Return-visit hooks — Riftle, the pack simulator, and price alerts.
-          These were moved ABOVE the commercial run on 2026-09-16, after
-          repeated reader feedback that the site read as "simply a too
-          greedy/capitalistic/money focused site for a card GAME for me" and
-          the page order was the evidence for it. That ordering was reversed in
-          two steps by owner instruction — eBay Picks on 2026-09-17, Today's
-          Top Deals on 2026-09-21 — so the playable sections now sit behind
-          both, as they did before that pass. See DECISIONS.md.
-
-          They remain the site's best "come back tomorrow" mechanics that
-          aren't the price data itself, and they still sit ahead of the
-          explainer and the set/domain grid below. The editorial run no longer
-          follows them: since 2026-09-26 it is the band above this component,
-          under the price table (owner decision; see EditorialHub.tsx). */}
-      {/* Three across only from 1440 (2026-09-23): beside the 17rem rail the
-          three cards were 224px at 1024 and ~300px at 1280, leaving their text
-          columns 16-110px wide next to the shrink-0 CTA, one word per line and
-          running under the button. Below 1440 it is two across with the last
-          card spanning the row, which also ends the half-width orphan at
-          640-1023. grid-cols-1 per tests/grid-base-columns.test.ts. */}
-      <Reveal stagger className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:[&>*:last-child]:col-span-2 min-[1440px]:grid-cols-3 min-[1440px]:[&>*:last-child]:col-span-1">
-        <ReturnVisitCards newestSetName={newestSet?.name} />
-      </Reveal>
-
-      {/* Explore — sets + domains consolidated into one entry point */}
+      {/* Explore by set: one compact row of tiles, then the next set's one line. */}
       <section>
         <h2 className="mb-4 text-xl font-extrabold text-white">Explore the database</h2>
 
@@ -273,7 +213,7 @@ export function HomeSections({
             DECISIONS "Grid density" is the rule: no lonely second row. It was 6
             columns ([5,1] regressed it once, RAD alone); xl rather than lg
             because from lg the 17rem rail leaves only ~704px (2026-09-23). */}
-        <Reveal stagger className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-7 [&>*:last-child]:col-span-2 sm:[&>*:last-child]:col-span-1">
+        <Reveal stagger className={`grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-8 ${SETS.length % 2 === 1 ? "[&>*:last-child]:col-span-2 sm:[&>*:last-child]:col-span-1" : ""}`}>
           {SETS.map((s) =>
             // An unreleased set in its preview season (comingSoon + hubReady,
             // Radiance from 25 Sep 2026) keeps its "Coming soon" cue but links to
@@ -325,17 +265,15 @@ export function HomeSections({
           )}
         </Reveal>
 
-        {/* The homepage's link into the visual gallery, inherited from the
-            removed Vendetta launch band. Points at whichever set is CURRENT
-            rather than at one set by name: the set in its preview season when
-            there is one (its gallery is the page people are looking for, and
-            it has no complete count to quote yet), else the newest released
-            set, which is Radiance again from 23 October. */}
+        {/* The homepage's link into the visual gallery: whichever set is CURRENT, never one set by name. The set in
+            its preview season when it has a gallery (no complete count to quote yet), else the newest released set.
+            A 44px row (GALLERY_LINK): the countdown card sits straight under it since 2026-11-13, and as a 17px line
+            of text it was too close to that card's links to tap (Lighthouse "target-size", accessibility 1.00 → 0.97). */}
         {nextSet && hasSetGallery(nextSet) ? (
-          <p className="mt-3 text-sm">
+          <p className="mt-1 text-sm">
             <Link
               href={`/sets/${nextSet.slug}/gallery`}
-              className="font-semibold text-brand-300 underline-offset-2 hover:underline"
+              className={GALLERY_LINK}
             >
               {showsAsNew(nextSet)
                 ? `See every ${nextSet.name} card in the gallery →`
@@ -343,14 +281,25 @@ export function HomeSections({
             </Link>
           </p>
         ) : newestSet && (
-          <p className="mt-3 text-sm">
+          <p className="mt-1 text-sm">
             <Link
               href={`/sets/${newestSet.slug}/gallery`}
-              className="font-semibold text-brand-300 underline-offset-2 hover:underline"
+              className={GALLERY_LINK}
             >
               See all{newestSet.totalCards ? ` ${newestSet.totalCards}` : ""} {newestSet.name} cards in the gallery →
             </Link>
           </p>
+        )}
+
+        {/* The next set's countdown, one line under the grid (release details, the cards revealed so far, pre-order
+            prices). It sat in a slot of its own above the chase cards until 2026-11-13; it hides itself once nothing
+            upcoming is announced. */}
+        {showNextSetCard && (
+          <NextSetCountdownCard
+            set={nextSet}
+            preorders={preordersHref ? { href: preordersHref, setName: nextSet!.name } : null}
+            spoilers={spoilersHref ? { href: spoilersHref, setName: nextSet!.name } : null}
+          />
         )}
 
         {/* THE "BY DOMAIN" CHIP ROW (Fury/Calm/Mind/Body/Chaos/Order) WAS
@@ -370,17 +319,6 @@ export function HomeSections({
           that the owner placed above this whole component, directly under the
           price table — see its header and "Blog and tools, joined up" in
           DECISIONS.md. */}
-
-      {/* The homepage's one account-shaped slot: AccountStrip pitches the free
-          tier and hides itself for members; WelcomeBack is its signed-in
-          twin and hides itself for everyone else. Exactly one renders. */}
-      <AccountStrip />
-
-      {/* Approved partners + affiliate disclosure. Client component (reads
-          useCountry() itself) so every visitor's eBay click here is tagged
-          with THEIR actual market rather than whichever market this page's
-          ISR render happened to bake in. */}
-      <PartnersStrip />
 
       <script
         type="application/ld+json"

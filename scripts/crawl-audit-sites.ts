@@ -12,6 +12,9 @@
  *   crawl          breadth-first from the homepage (CRAWL pages): depth reached, broken
  *                  internal links, indexable pages missing from the sitemap, sitemap URLs
  *                  the crawl never linked to
+ *   meta           over every crawled indexable page: missing, short, long or duplicate titles and
+ *                  meta descriptions, a title that is only the site name, and link text that says
+ *                  nothing ("click here", "read more", "here", an empty link with no label)
  *   Search Console sitemaps submitted (and when Google last read them), pages with
  *                  impressions in 28 days, and URL Inspection of the sample
  *
@@ -23,7 +26,7 @@ const ALL = [
   "https://riftcompare.com",
   "https://opcompare.app",
   "https://mtgcompare.app",
-  "https://dexcompare.app",
+  "https://dexcompare.io",
   "https://gundamcompare.com",
   "https://lorcanacompare.com",
   "https://ygocompare.com",
@@ -32,6 +35,13 @@ const ALL = [
   "https://wargamecompare.com",
   "https://figurecompare.com",
   "https://kaeyoung.com",
+  "https://tcgprices.app",
+  "https://scentcompare.app",
+  "https://sportscardcompare.com",
+  "https://motorcompare.app",
+  "https://cyberpunkcompare.com",
+  "https://tcgsinglesdb.com",
+  "https://brickcompare.app",
 ];
 const pick = (process.env.SITES ?? "").split(",").map((s) => s.trim()).filter(Boolean);
 const SITES = pick.length ? ALL.filter((o) => pick.some((p) => o.includes(p))) : ALL;
@@ -71,7 +81,14 @@ async function follow(url: string) {
 type Page = {
   url: string; status: number; hops: number; final: string; ms: number; kb: number; cache: string;
   canonical: string | null; noindex: boolean; h1: number; text: number; price: boolean; bailout: boolean; links: string[];
+  title: string; description: string | null; vague: string[]; empty: string[];
 };
+
+const decode = (t: string) =>
+  t.replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;|&#160;/g, " ").replace(/\s+/g, " ").trim();
+// Link text that tells neither a reader nor Google where it goes. "link" alone is the price tables' own column word (owner's
+// rule), so it is counted apart and not called a fault.
+const VAGUE = /^(click here|here|read more|more|learn more|see more|view more|this|this page|go|details|info|continue|view|see|open)$/i;
 
 function readPage(url: string, res: Awaited<ReturnType<typeof follow>>, origin: string): Page {
   const html = res.body;
@@ -82,6 +99,18 @@ function readPage(url: string, res: Awaited<ReturnType<typeof follow>>, origin: 
     .replace(/\s+/g, " ");
   const host = new URL(origin).host;
   const links = new Set<string>();
+  const vague: string[] = [];
+  const empty: string[] = [];
+  for (const m of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+    const href = /\bhref="([^"]*)"/i.exec(m[1])?.[1] ?? "";
+    if (!href || href.startsWith("#")) continue;
+    const label = /\baria-label="([^"]*)"/i.exec(m[1])?.[1] ?? /\btitle="([^"]*)"/i.exec(m[1])?.[1] ?? "";
+    const alts = [...m[2].matchAll(/\balt="([^"]*)"/gi)].map((a) => a[1]).join(" ");
+    const words = decode(m[2].replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " "));
+    const shown = words || decode(alts) || decode(label);
+    if (!shown) empty.push(decode(href).slice(0, 80));
+    else if (!label && VAGUE.test(words)) vague.push(`"${words}" -> ${decode(href).slice(0, 80)}`);
+  }
   for (const m of html.matchAll(/<a\b[^>]*\bhref="([^"#]+)"[^>]*>/gi)) {
     if (/\brel="[^"]*nofollow/i.test(m[0])) continue;
     try {
@@ -103,6 +132,13 @@ function readPage(url: string, res: Awaited<ReturnType<typeof follow>>, origin: 
     price: /(?:US\$|A\$|NZ\$|C\$|CA\$|S\$|SG\$|[$£€])\s?\d[\d,]*(?:\.\d\d)?|\d[\d.,]*\s?(?:€|kr)/.test(text),
     bailout: html.includes("BAILOUT_TO_CLIENT_SIDE_RENDERING"),
     links: [...links],
+    title: decode(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? ""),
+    description: (() => {
+      const d = /<meta[^>]+name="description"[^>]+content="([^"]*)"/i.exec(html)?.[1] ?? /<meta[^>]+content="([^"]*)"[^>]+name="description"/i.exec(html)?.[1];
+      return d == null ? null : decode(d);
+    })(),
+    vague,
+    empty,
   };
 }
 
@@ -210,6 +246,7 @@ async function audit(origin: string, tok: string | null, properties: string[]) {
   const inbound = new Map<string, number>();
   const crawled = new Map<string, Page>();
   const broken: string[] = [];
+  const linkedFrom = new Map<string, string>();
   let frontier = [norm(`${origin}/`)];
   while (frontier.length && crawled.size < CRAWL) {
     const batch = frontier.splice(0, 4);
@@ -223,9 +260,10 @@ async function audit(origin: string, tok: string | null, properties: string[]) {
     for (const p of got) {
       if (!p) continue;
       crawled.set(p.url, p);
-      if (p.status >= 400) broken.push(`${p.url.replace(origin, "")} (${p.status})`);
+      if (p.status >= 400) broken.push(`${p.url.replace(origin, "")} (${p.status}, linked from ${linkedFrom.get(p.url) ?? "?"})`);
       const d = depth.get(p.url) ?? 0;
       for (const l of p.links) {
+        if (!linkedFrom.has(l)) linkedFrom.set(l, p.url.replace(origin, "") || "/");
         inbound.set(l, (inbound.get(l) ?? 0) + 1);
         if (!depth.has(l)) {
           depth.set(l, d + 1);
@@ -248,6 +286,44 @@ async function audit(origin: string, tok: string | null, properties: string[]) {
   console.log(`  indexable but NOT in sitemap: ${notInMap.length}${notInMap.length ? ` e.g. ${notInMap.slice(0, 8).map((p) => p.url.replace(origin, "")).join(", ")}` : ""}`);
   console.log(`  linked but noindex: ${linkedNoindex.length}${linkedNoindex.length ? ` e.g. ${linkedNoindex.slice(0, 6).map((p) => p.url.replace(origin, "")).join(", ")}` : ""}`);
   console.log(`  sitemap URLs not among the ${linked.length} links found so far: ${mapNotLinked.length} of ${inMap.size}${mapNotLinked.length ? ` e.g. ${mapNotLinked.slice(0, 5).map((u) => u.replace(origin, "")).join(", ")}` : ""}`);
+
+  // meta: titles, descriptions and link text over every crawled indexable page
+  const live = [...crawled.values()].filter((p) => p.status === 200 && !p.noindex && norm(p.final) === p.url);
+  const path = (p: Page) => p.url.replace(origin, "") || "/";
+  const dupes = (key: (p: Page) => string | null) => {
+    const by = new Map<string, string[]>();
+    for (const p of live) {
+      const k = key(p);
+      if (k) by.set(k, [...(by.get(k) ?? []), path(p)]);
+    }
+    return [...by].filter(([, ps]) => ps.length > 1).sort((a, b) => b[1].length - a[1].length);
+  };
+  const dupTitles = dupes((p) => p.title.toLowerCase() || null);
+  const dupDesc = dupes((p) => p.description?.toLowerCase() || null);
+  const siteName = (live.find((p) => path(p) === "/")?.title ?? "").split(/\s[|·–—-]\s/)[0].trim().toLowerCase();
+  const show = (ps: Page[], f: (p: Page) => string) => (ps.length ? ` e.g. ${ps.slice(0, 6).map(f).join("; ")}` : "");
+  const noTitle = live.filter((p) => !p.title);
+  const shortTitle = live.filter((p) => p.title && p.title.length < 25);
+  const longTitle = live.filter((p) => p.title.length > 65);
+  const bareTitle = live.filter((p) => siteName && p.title.toLowerCase() === siteName && path(p) !== "/");
+  const noDesc = live.filter((p) => !p.description);
+  const shortDesc = live.filter((p) => p.description && p.description.length < 70);
+  const longDesc = live.filter((p) => (p.description?.length ?? 0) > 170);
+  const vague = new Map<string, number>();
+  const empty = new Map<string, number>();
+  for (const p of live) {
+    for (const v of p.vague) vague.set(v, (vague.get(v) ?? 0) + 1);
+    for (const e of p.empty) empty.set(e, (empty.get(e) ?? 0) + 1);
+  }
+  console.log(`meta over ${live.length} indexable crawled pages:`);
+  console.log(`  titles: ${noTitle.length} missing, ${shortTitle.length} under 25 chars, ${longTitle.length} over 65, ${bareTitle.length} only the site name, ${dupTitles.length} shared by 2+ pages${show(shortTitle, (p) => `${path(p)} "${p.title}"`)}`);
+  for (const [t, ps] of dupTitles.slice(0, 8)) console.log(`    DUP TITLE x${ps.length} "${t}": ${ps.slice(0, 4).join(", ")}`);
+  if (longTitle.length) console.log(`    long:${show(longTitle, (p) => `${path(p)} (${p.title.length}) "${p.title}"`)}`);
+  console.log(`  descriptions: ${noDesc.length} missing, ${shortDesc.length} under 70, ${longDesc.length} over 170, ${dupDesc.length} shared by 2+ pages${show(noDesc, path)}`);
+  for (const [t, ps] of dupDesc.slice(0, 6)) console.log(`    DUP DESC x${ps.length} "${t.slice(0, 90)}": ${ps.slice(0, 4).join(", ")}`);
+  console.log(`  vague link text: ${vague.size} distinct${vague.size ? ` e.g. ${[...vague].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([v, n]) => `${v} (x${n})`).join("; ")}` : ""}`);
+  console.log(`  links with no text, alt or label: ${empty.size} distinct${empty.size ? ` e.g. ${[...empty].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([v, n]) => `${v} (x${n})`).join("; ")}` : ""}`);
+  console.log(`SEOMETA ${JSON.stringify({ origin, pages: live.length, dupTitles: dupTitles.slice(0, 40), dupDesc: dupDesc.slice(0, 20), short: shortTitle.map((p) => [path(p), p.title]).slice(0, 40), long: longTitle.map((p) => [path(p), p.title]).slice(0, 40), noDesc: noDesc.map(path).slice(0, 40), longDesc: longDesc.map(path).slice(0, 20), vague: [...vague].slice(0, 40), empty: [...empty].slice(0, 40), broken })}`);
 
   // Search Console
   if (!tok) return;

@@ -23,6 +23,8 @@ export type SisterReviewSiteKey =
   | "figure"
   | "kaeyoung"
   | "scentcompare"
+  | "motorcompare"
+  | "wax"
   | "cam"
   | "compareempire";
 
@@ -37,7 +39,7 @@ export const RIFT_SITE_KEY = "riftcompare";
 
 export const SISTER_REVIEW_SITES: SisterReviewSite[] = [
   { key: "op", name: "OP Compare", url: "https://opcompare.app" },
-  { key: "dex", name: "DexCompare", url: "https://dexcompare.app" },
+  { key: "dex", name: "DexCompare", url: "https://dexcompare.io" },
   { key: "mtg", name: "MTG Compare", url: "https://mtgcompare.app" },
   { key: "gundam", name: "Gundam Compare", url: "https://gundamcompare.com" },
   { key: "lorcana", name: "Lorcana Compare", url: "https://lorcanacompare.com" },
@@ -48,6 +50,8 @@ export const SISTER_REVIEW_SITES: SisterReviewSite[] = [
   { key: "figure", name: "FigureCompare", url: "https://figurecompare.com" },
   { key: "kaeyoung", name: "KaeYoung", url: "https://kaeyoung.com" },
   { key: "scentcompare", name: "ScentCompare", url: "https://scentcompare.app" },
+  { key: "motorcompare", name: "MotorCompare", url: "https://motorcompare.app" },
+  { key: "wax", name: "SportsCardCompare", url: "https://sportscardcompare.com" },
   { key: "cam", name: "CamCompare", url: "https://www.camcompare.app" },
   { key: "compareempire", name: "Compare Empire", url: "https://compareempire.com" },
 ];

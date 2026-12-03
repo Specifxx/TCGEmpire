@@ -1,10 +1,12 @@
+import { saleStrip } from "@/lib/holiday-strip";
 import { DISCORD_URL } from "@/lib/site";
 import { SETS, hasSetGallery } from "@/lib/constants";
 import { pokemonSectionOn } from "@/lib/pokemon/flag";
 import { CARD_SHOP_FINDER } from "@/lib/partners";
 
 // The grouped site navigation, shared by the ⌘K command launcher
-// (CommandLauncher.tsx), the persistent desktop rail (SideNav.tsx), the footer
+// (CommandLauncher.tsx), the menu the header's button opens (CinematicNavMenu.tsx;
+// it was also a desktop rail, SideNav.tsx, from 2026-09-21 to 2026-11-13), the footer
 // site-map (FOOTER_GROUPS below) and /llms.txt — edit a link here once and all
 // four follow.
 import type { NavIconName } from "./NavIcon";
@@ -17,7 +19,7 @@ export interface NavGroupLink {
    * through next/link's client-side navigation or router.push — both would
    * either mis-handle an absolute non-app URL or navigate the current tab
    * away from RiftCompare). Every renderer of NavGroupLink (FooterNav,
-   * CinematicNavMenu, CommandLauncher, SideNav) must branch on this.
+   * CinematicNavMenu, CommandLauncher) must branch on this.
    */
   external?: boolean;
   /**
@@ -60,8 +62,8 @@ export interface NavGroup {
    * and client components) and so re-drawing an icon touches no nav data.
    *
    * Was an emoji until 2026-09-11 — see NavIcon.tsx for why that changed.
-   * Required in practice for NAV_GROUPS, since SideNav renders every group as
-   * an icon; optional on the type because the footer groups never collapse.
+   * Required in practice for NAV_GROUPS, since the menu draws every group's
+   * icon; optional on the type because the footer groups carry none.
    */
   icon?: NavIconName;
   links: NavGroupLink[];
@@ -76,6 +78,12 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/browse", label: "Card Database", keywords: ["cards", "search", "find", "lookup", "compare prices", "database", "singles"] },
       // The site-wide price guide (2026-10-02): every card in one sortable table.
       { href: "/price-guide", label: "Price Guide", keywords: ["price list", "price guide", "card values", "all prices", "value"] },
+      // By how a Riftbound buyer looks cards up: set, domain, champion, type and rarity (2026-11-09 nav audit; they sat in "The card
+      // database", closed by default, a click further than the search box). Then the sealed buyer's links, then the market.
+      { href: "/sets", label: "Sets & card lists", keywords: ["sets", "set list", "card list", "vendetta", "origins", "unleashed", "spirit forged", "proving grounds", "radiance"] },
+      { href: "/domains", label: "Domains", keywords: ["domains", "colours", "colors", "fury", "calm", "mind", "body", "chaos", "order"] },
+      { href: "/champions", label: "Champions", keywords: ["champions", "by champion", "legends"] },
+      { href: "/cards", label: "By type & rarity", keywords: ["type", "rarity", "showcase", "epic", "signature", "promo", "printings", "facets", "alt art"] },
       { href: "/sealed", label: "Sealed Products", keywords: ["booster box", "packs", "boxes", "bundles", "cases", "sealed"] },
       // Label deliberately omits the word "prices": nav search scores the label, and
       // "Radiance pre-order prices" outranked the Bulk Pricer on a bare "prices"
@@ -87,14 +95,10 @@ export const NAV_GROUPS: NavGroup[] = [
       // before Radiance shipped. The bare "preorder" keywords moved here: a
       // pre-order searcher now wants Legacy. Same no-"prices" label rule.
       { href: "/legacy-preorders", label: "Legacy pre-orders", keywords: ["legacy", "set 6", "legacy booster box", "legacy preorder", "preorder", "pre-order", "upcoming set"] },
+      { href: "/release-dates", label: "Release dates", keywords: ["release date", "release dates", "countdown", "when", "next set", "upcoming", "radiance", "legacy", "when does the next set come out"] },
       // Black Friday sealed deals (2026-10-30, the weekly growth review). No "prices" or bare "deals" in the label: "deals" belongs to the Deal Finder (tests/nav-search.test.ts).
-      { href: "/black-friday", label: "Black Friday", keywords: ["black friday", "black friday deals", "sale", "discount", "cheap booster box", "christmas", "holiday"] },
       // Cyber Monday's own page (2026-11-06): the same deals and price watch under the Monday query.
-      { href: "/cyber-monday", label: "Cyber Monday", keywords: ["cyber monday", "cyber monday deals", "cyber week", "online sale"] },
       // The seasonal sale pages (2026-11-02, DECISIONS.md "Seasonal sale pages"): same no-"deals"/"prices" label rule.
-      { href: "/boxing-day", label: "Boxing Day", keywords: ["boxing day", "boxing day sale", "boxing day sales", "boxing day deals", "end of year sale"] },
-      { href: "/january-sales", label: "January sales", keywords: ["january sale", "january sales", "new year sale", "after christmas sale"] },
-      { href: "/lunar-new-year", label: "Lunar New Year", keywords: ["lunar new year", "chinese new year", "cny sale", "lunar new year sale"] },
       { href: "/market", label: "Market Index", keywords: ["index", "market", "chart", "trend", "how is the market"] },
       { href: "/movers", label: "Weekly Movers", keywords: ["movers", "risers", "fallers", "gainers", "drops", "trending", "biggest movers", "most searched", "popular cards"] },
       { href: "/auctions", label: "Live Auctions", keywords: ["auctions", "auction", "ebay auctions", "bid", "bidding", "ending soon", "ending soonest", "hot auctions", "graded auctions", "psa auction", "slab", "bidding war"] },
@@ -123,6 +127,13 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/tools/box-ev", label: "Box EV Calc", keywords: ["ev", "expected value", "is a box worth it", "booster box value", "box ev"] },
       { href: "/tools/pull-tracker/radiance", label: "Pull Tracker", keywords: ["pulls", "what did i pull", "box value", "pack opening", "log my pulls", "radiance pulls"] },
       { href: "/tools/selling-fees", label: "Selling Fee Calc", keywords: ["tcgplayer fees", "ebay fees", "selling fees", "net proceeds", "marketplace commission"] },
+      // The seasonal sale pages (moved here from Prices in the 2026-11-09 nav audit: Prices opens on a first visit and is for
+      // how to look a card or product up; these are deals).
+      { href: "/black-friday", label: "Black Friday", keywords: ["black friday", "black friday deals", "sale", "discount", "cheap booster box", "christmas", "holiday"] },
+      { href: "/cyber-monday", label: "Cyber Monday", keywords: ["cyber monday", "cyber monday deals", "cyber week", "online sale"] },
+      { href: "/boxing-day", label: "Boxing Day", keywords: ["boxing day", "boxing day sale", "boxing day sales", "boxing day deals", "end of year sale"] },
+      { href: "/january-sales", label: "January sales", keywords: ["january sale", "january sales", "new year sale", "after christmas sale"] },
+      { href: "/lunar-new-year", label: "Lunar New Year", keywords: ["lunar new year", "chinese new year", "cny sale", "lunar new year sale"] },
       { href: "/tools", label: "All Tools", keywords: ["tools", "calculators", "utilities"] },
     ],
   },
@@ -149,9 +160,9 @@ export const NAV_GROUPS: NavGroup[] = [
     // SECOND, right under Prices, and OPEN BY DEFAULT in the rail (owner,
     // 2026-09-28: "we need the blog and guides to be prominent so that we get
     // approved for adsense with their lazy crawlers"). It sat seventh and
-    // collapsed, and SideNav renders a collapsed group's links not at all, so
-    // no page's HTML carried a rail link to /guides or /blog. Order here is the
-    // rail's, the phone menu's and the launcher's.
+    // collapsed, and the rail of the time (SideNav, removed 2026-11-13) rendered a
+    // collapsed group's links not at all, so no page's HTML carried a rail link to
+    // /guides or /blog. Order here is the menu's and the launcher's.
     title: "Guides & News",
     icon: "news",
     links: [
@@ -161,7 +172,7 @@ export const NAV_GROUPS: NavGroup[] = [
       // navigation surface you were in: PRIMARY_NAV (the top bar) has always said
       // "Blog", the page's own H1 is "Blog", and its <title> is "Riftbound Blog —
       // …" — while this entry, which feeds the Explore overlay, the footer,
-      // SideNav and the ⌘K launcher, said "News & analysis". Clicking it landed
+      // the menu and the ⌘K launcher, said "News & analysis". Clicking it landed
       // you on a page headed something else. The `keywords` below already carry
       // news/articles/announcements, so ⌘K still finds it by any of the old words.
       { href: "/blog", label: "Blog", keywords: ["blog", "news", "articles", "posts", "updates", "announcements", "analysis"] },
@@ -169,11 +180,14 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/forum", label: "Community forum", keywords: ["forum", "community", "discussion", "talk", "chat", "questions", "ask"] },
       // hideInFooter: the footer's four columns are already at the top of their
       // readable-spread ceiling (tests/nav-search.test.ts) — still reachable via
-      // the ⌘K launcher, SideNav and llms.txt, plus the direct links this page
+      // the ⌘K launcher, the menu and llms.txt, plus the direct links this page
       // added on /blog and /guides themselves.
       // The creators hub (2026-10-15): beside Community links, where a reader
       // looking for "who else makes Riftbound content" looks. Moved from Help.
       { href: "/creators", label: "Riftbound Creators", keywords: ["socials", "social media", "discord", "instagram", "twitter", "x", "facebook", "follow us", "creators", "content creators", "influencers", "partner", "partnership", "youtube", "twitch", "tiktok", "buy a pack", "tip", "donate", "support creators"], hideInFooter: true },
+      // The prize draw (2026-11-18, closes 14 Dec 2026): free entry with an account. In the menu and the launcher
+      // while it runs; hideInFooter keeps the footer's columns at their ceiling.
+      { href: "/giveaway", label: "Giveaway", keywords: ["giveaway", "win", "prize", "contest", "competition", "free card", "draw", "miss fortune"], hideInFooter: true },
       { href: "/learn", label: "Learn Riftbound", keywords: ["learn", "beginner", "how to play", "getting started", "rules"] },
       { href: "/authors", label: "Who writes this", keywords: ["authors", "team", "byline", "who writes"] },
       { href: "/editorial-policy", label: "Editorial policy", keywords: ["editorial", "policy", "standards", "corrections"] },
@@ -190,9 +204,6 @@ export const NAV_GROUPS: NavGroup[] = [
     title: "The card database",
     icon: "browse",
     links: [
-      { href: "/sets", label: "Sets & card lists", keywords: ["sets", "set list", "card list", "vendetta", "origins", "unleashed", "spirit forged", "proving grounds", "radiance"] },
-      { href: "/champions", label: "Champions", keywords: ["champions", "by champion", "legends"] },
-      { href: "/cards", label: "By type & rarity", keywords: ["type", "rarity", "showcase", "epic", "signature", "promo", "printings", "facets", "alt art"] },
       { href: "/cards/all", label: "Every card (A-Z)", keywords: ["all cards", "every card", "full list", "complete list", "card index", "sitemap", "a-z", "list of all riftbound cards"] },
       // The set-agnostic hub for /sets/<set>/gallery (added 2026-08-20 to target
       // "riftbound card gallery" directly — see that route's own doc comment for
@@ -208,7 +219,6 @@ export const NAV_GROUPS: NavGroup[] = [
         const n = s.name.toLowerCase();
         return { href: `/sets/${s.slug}/gallery`, label: `${s.name} card gallery`, keywords: [`${n} gallery`, `${n} card gallery`, `${n} cards`, `${n} card images`] };
       }),
-      { href: "/domains", label: "Domains", keywords: ["domains", "colours", "colors", "fury", "calm", "mind", "body", "chaos", "order"] },
       // 2026-09-24: "riftbound ban list" is 8.7K impressions a month; the guide
       // now opens with the full banned-card table (lib/banlist.ts).
       { href: "/guides/riftbound-banlist-explained", label: "Ban list", keywords: ["ban list", "banlist", "banned", "banned cards", "bans", "restricted", "legal cards", "2v2 bans"] },
@@ -260,60 +270,13 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
-    // The catch-all. A page belongs here when it answers a real question but is
-    // none of the things the other groups are about — not a price, not a view of
-    // the card database, not a tool, not our own writing.
-    //
-    // /release-dates is the founding member, and the reason the group exists. It
-    // had been filed under "The card database" (and under "Prices" before
-    // that), because a release countdown is adjacent to both and squarely in
-    // neither — it was the one entry in a database-views group that shows no
-    // cards, exactly as it had been the one entry in a prices group with nothing
-    // to do with comparing a price. Rather than move it a third time, it gets a
-    // group whose whole definition is "doesn't fit the others".
-    title: "Miscellaneous",
-    icon: "calendar",
-    links: [
-      // Deliberately NOT named after a set. Its two predecessors were
-      // (/vendetta-countdown, then /radiance-countdown) and both went stale on a
-      // known date, taking a nav label with them; this one reads the release
-      // calendar and rolls forward on its own. The keywords carry every
-      // set-specific phrasing people actually type, so "radiance release date"
-      // still lands here without the label having to say it.
-      { href: "/release-dates", label: "Release dates", keywords: ["release date", "release dates", "countdown", "when", "next set", "upcoming", "radiance", "legacy", "when does the next set come out"] },
-    ],
-  },
-  {
-    // The B2B side, and the only group here aimed at someone SELLING rather
-    // than buying. It exists as its own group instead of being folded into
-    // Help or Prices because both of those are read by players: a shop owner
-    // who lands on the site had no path to /stores from the navigation at all
-    // (2026-09-21 — the pages existed, nothing linked to them), and a store
-    // hunting for "do they have anything for retailers" will not think to
-    // look under Help. One group, one icon, one obvious answer.
-    //
-    // /stores/tracked stays under Prices and /stores/suggest stays under Help
-    // ON PURPOSE. Both are read by PLAYERS ("which stores do you compare?",
-    // "you're missing my local") far more than by retailers, and moving them
-    // here to tidy the URL prefix would bury them for the bigger audience. A
-    // link lives where its READER looks, not where its path says.
-    title: "For stores",
-    icon: "store",
-    links: [
-      {
-        href: "/stores",
-        label: "RiftCompare for Stores",
-        keywords: ["for stores", "retailers", "my store", "i own a store", "b2b", "sell riftbound", "repricing", "repricing report", "store report", "lgs", "game store", "shop owner"],
-      },
-    ],
-  },
-  {
     title: "Help",
     icon: "help",
     links: [
       { href: "/support", label: "Support", keywords: ["support", "help", "faq", "problem", "issue", "something is broken"] },
       { href: "/contact", label: "Contact", keywords: ["contact", "email", "get in touch", "reach us"] },
       { href: "/feedback", label: "Rate & review", keywords: ["feedback", "rate", "review", "rating", "suggest", "idea", "feature request"] },
+      { href: "/stores", label: "RiftCompare for Stores", keywords: ["for stores", "retailers", "my store", "i own a store", "b2b", "sell riftbound", "repricing", "repricing report", "store report", "lgs", "game store", "shop owner"] },
       { href: "/stores/suggest", label: "List your store", keywords: ["suggest a store", "add a store", "missing store", "list my store", "list your store", "get listed"] },
       { href: "/how-we-pick-stores", label: "How we pick stores", keywords: ["scam", "fake store", "trusted stores", "report a store", "how we pick stores", "vetting"] },
       { href: "/about", label: "About RiftCompare", keywords: ["about", "who we are", "riftcompare", "compare"] },
@@ -346,9 +309,7 @@ export const NAV_GROUPS: NavGroup[] = [
 ];
 
 // NOT RENDERED. Nothing draws this list: Navbar.tsx writes the header's links
-// out by hand (Database, Sealed, Blog, Tools, Premium — the owner's curated
-// shortlist, see its comments), and SideNav is forbidden from using it
-// (tests/sidenav.test.ts). It survives only because
+// out by hand (Database, Sealed, Pricing — see its comments). It survives only because
 // tests/market-index-restore.test.ts reads its /market entry. Editing it
 // changes nothing on screen: to change the header, edit Navbar.tsx.
 //
@@ -362,6 +323,62 @@ export const PRIMARY_NAV: { href: string; label: string }[] = [
   { href: "/sealed", label: "Sealed" },
   { href: "/market", label: "Index" },
   { href: "/blog", label: "Blog" },
+];
+
+// The header's dropdown menus (HeaderMegaMenu.tsx, from 1440px; owner 2026-11-09). Picked BY HREF from NAV_GROUPS, with the link's
+// own label, so a rename or removal there reaches the header, rail, phone menu and launcher together; a href that is no longer
+// in NAV_GROUPS throws at import (tests/header-menus.test.ts). 7 top-level items or fewer in the header row.
+export interface HeaderMenu {
+  label: string;
+  // Where a click on the label goes: the section page (owner, 2026-11-23), a NAV_GROUPS page.
+  href: string;
+  columns: { title: string; links: { href: string; label: string }[] }[];
+}
+const ALL_NAV_LINKS = NAV_GROUPS.flatMap((g) => g.links);
+function pick(...hrefs: string[]): { href: string; label: string }[] {
+  return hrefs.map((href) => {
+    const l = ALL_NAV_LINKS.find((x) => x.href === href);
+    if (!l) throw new Error(`HEADER_MENUS: ${href} is not in NAV_GROUPS`);
+    return { href: l.href, label: l.label };
+  });
+}
+// The sale page in season, if any, picked from NAV_GROUPS like every other header link. Read at module load: the header is
+// in cached HTML that the daily release refreshes, and the sale pages themselves say when their sale is over.
+function seasonalPick(today = new Date().toISOString().slice(0, 10)): { href: string; label: string }[] {
+  const s = saleStrip(today);
+  return s ? pick(s.href).map((l) => ({ ...l, label: `${l.label} ★` })) : [];
+}
+export const HEADER_MENUS: HeaderMenu[] = [
+  {
+    label: "Singles",
+    href: "/singles",
+    columns: [
+      { title: "Browse cards by", links: pick("/sets", "/domains", "/champions", "/cards") },
+      { title: "Find a card", links: pick("/browse", "/price-guide", "/cards/all", "/gallery", "/graded") },
+    ],
+  },
+  {
+    label: "Sealed",
+    href: "/sealed",
+    columns: [
+      { title: "Boxes & packs", links: pick("/sealed", "/singles") },
+      { title: "Sets & pre-orders", links: pick("/sets/radiance", "/legacy-preorders", "/release-dates") },
+      { title: "Opening product", links: pick("/tools/box-ev", "/tools/pull-tracker/radiance") },
+    ],
+  },
+  {
+    label: "Deals & market",
+    href: "/tools/deal-finder",
+    columns: [
+      { title: "Market", links: pick("/market", "/movers", "/auctions") },
+      // Fewer, clearer deal links (owner's UX review, 2026-11-24, P2 16: "reduce to four or five, with seasonal pages as one
+      // highlighted item"): the Deal Finder, Rising and the sale page in season (saleStrip, the same date rule as the line under
+      // the header). Best Basket and Demand stay in the full menu and the footer.
+      { title: "Deals", links: [...pick("/tools/deal-finder", "/tools/rising"), ...seasonalPick()] },
+      // The prize draw (owner, 2026-11-19): visible in the header while one runs, not only in the launcher.
+      { title: "Win", links: pick("/giveaway") },
+    ],
+  },
 ];
 
 // The footer's own grouping — 4 columns instead of NAV_GROUPS' 8-9. Same links,
@@ -399,22 +416,33 @@ const miscLinks = byTitle["Miscellaneous"] ?? [];
 // conventionally goes looking for the "for partners" link anyway.
 const storeLinks = byTitle["For stores"] ?? [];
 
-export const FOOTER_GROUPS: NavGroup[] = [
+// The footer keeps the pages a buyer and a search engine most need (2026-11-19, core-update quality pass: about 63
+// links on every page down to these). The full index stays in the header menu and /sitemap.
+const FOOTER_KEEP = new Set([
+  "/browse", "/price-guide", "/sets", "/cards", "/sealed", "/release-dates", "/market", "/movers", "/stores/tracked",
+  "/decks", "/deck", "/watching", "/portfolio", "/alerts",
+  "/tools/deal-finder", "/tools/best-basket", "/tools/box-ev", "/tools",
+  "/games/pack-sim", "/riftle",
+  "/learn", "/guides", "/blog", "/about", "/methodology", "/editorial-policy", "/how-we-pick-stores", "/contact",
+]);
+const keep = (l: NavGroupLink) => FOOTER_KEEP.has(l.href) || l.href === CARD_SHOP_FINDER.url;
+
+const FOOTER_ALL: NavGroup[] = [
   {
     title: "Shop",
     links: [...(byTitle["Prices"] ?? []), ...miscLinks, ...storeLinks],
   },
   {
-    title: "Cards & collection",
-    links: [...(byTitle["The card database"] ?? []), ...(byTitle["Your collection"] ?? [])],
+    title: "Cards, decks & collection",
+    links: [...(byTitle["The card database"] ?? []), ...(byTitle["Decks"] ?? []), ...(byTitle["Your collection"] ?? [])],
   },
   // Games sit with the tools since 2026-09-25: the premium lineup took four
   // tools out of "Deals & value", which left that column at 8 links against
   // Learn's 17, past the 2x spread above. Moving the three footer games across
   // (the other seven are hideInFooter) rebalances to 10 / 13 / 11 / 14.
   {
-    title: "Tools, decks & games",
-    links: [...(byTitle["Deals & value"] ?? []), ...(byTitle["Decks"] ?? []), ...(byTitle["Games"] ?? [])],
+    title: "Tools & games",
+    links: [...(byTitle["Deals & value"] ?? []), ...(byTitle["Games"] ?? [])],
   },
   {
     title: "Learn & help",
@@ -428,3 +456,5 @@ export const FOOTER_GROUPS: NavGroup[] = [
     ],
   },
 ];
+
+export const FOOTER_GROUPS: NavGroup[] = FOOTER_ALL.map((g) => ({ ...g, links: g.links.filter(keep) }));

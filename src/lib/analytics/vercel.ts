@@ -50,7 +50,7 @@ export interface AnalyticsData {
 
 let memo: { at: number; data: AnalyticsData } | null = null;
 
-function credentials(): { token: string; team: string; tokenVar: string } | null {
+export function credentials(): { token: string; team: string; tokenVar: string } | null {
   const team = process.env.VERCEL_TEAM_ID?.trim();
   const own = process.env.VERCEL_ANALYTICS_TOKEN?.trim();
   const billing = process.env.VERCEL_BILLING_TOKEN?.trim();
@@ -68,7 +68,7 @@ class ApiError extends Error {
   }
 }
 
-async function get(path: string, q: Record<string, string>, token: string): Promise<unknown> {
+export async function get(path: string, q: Record<string, string>, token: string): Promise<unknown> {
   const r = await fetch(`${API}${path}?${new URLSearchParams(q)}`, {
     headers: { Authorization: `Bearer ${token}` },
     cache: "no-store",
@@ -79,7 +79,7 @@ async function get(path: string, q: Record<string, string>, token: string): Prom
   return JSON.parse(text) as unknown;
 }
 
-async function listProjects(token: string, team: string): Promise<{ id: string; name: string }[]> {
+export async function listProjects(token: string, team: string): Promise<{ id: string; name: string }[]> {
   const out: { id: string; name: string }[] = [];
   let until: string | null = null;
   for (let i = 0; i < 5; i++) {
@@ -95,7 +95,7 @@ async function listProjects(token: string, team: string): Promise<{ id: string; 
 }
 
 /** Run `fn` over `items`, at most `n` at a time. */
-async function pool<T, R>(items: readonly T[], n: number, fn: (t: T) => Promise<R>): Promise<R[]> {
+export async function pool<T, R>(items: readonly T[], n: number, fn: (t: T) => Promise<R>): Promise<R[]> {
   const out: R[] = new Array(items.length);
   let next = 0;
   await Promise.all(
@@ -252,6 +252,53 @@ export async function loadShareCounts(since: string, until: string): Promise<Sha
       const at = (t: string) => days.get(t) ?? days.set(t, { day: t, shares: 0, visits: 0 }).get(t)!;
       for (const x of r.shares) at(x.t).shares += x.count;
       for (const x of r.visits) at(x.t).visits += x.count;
+      bySite.set(r.site, days);
+    }
+    return {
+      status: "ok",
+      sites: [...bySite.entries()].map(([key, days]) => ({ key, label: label(key, key), days: [...days.values()].sort((a, b) => a.day.localeCompare(b.day)) })),
+    };
+  } catch (e) {
+    return { status: "error", detail: e instanceof Error ? scrubSecrets(e.message).slice(0, 200) : "Request failed", sites: [] };
+  }
+}
+
+// BUY CLICKS PER VISITOR (2026-11-10, site review X6): every site sends a `buy_click`
+// event when a visitor leaves for a store, eBay, TCGplayer or Amazon. The Monday
+// report shows, per site and week, daily visitors summed and buy clicks, so a layout
+// change can be judged the week it ships instead of when sales arrive weeks later.
+// Counts only, from the same public API and credentials. Two requests a project.
+export interface BuyClickDay {
+  day: string;
+  visitors: number;
+  clicks: number;
+}
+
+export interface BuyClickCounts {
+  status: AnalyticsStatus;
+  detail?: string;
+  sites: { key: string; label: string; days: BuyClickDay[] }[];
+}
+
+export async function loadBuyClickCounts(since: string, until: string): Promise<BuyClickCounts> {
+  const cred = credentials();
+  if (!cred) return { status: "not-configured", sites: [] };
+  try {
+    const projects = await listProjects(cred.token, cred.team);
+    const per = await pool(projects, 4, async (p) => {
+      const q = (extra: Record<string, string> = {}) => ({ teamId: cred.team, projectId: p.id, since, until, by: "day", limit: "100", ...extra });
+      const [v, c] = await Promise.all([
+        get("/v1/query/web-analytics/visits/aggregate", q(), cred.token).catch(() => null),
+        get("/v1/query/web-analytics/events/aggregate", q({ filter: "eventName eq 'buy_click'" }), cred.token).catch(() => null),
+      ]);
+      return { site: analyticsSite(p.name), visits: parseTimeRows(v), clicks: parseTimeRows(c) };
+    });
+    const bySite = new Map<string, Map<string, BuyClickDay>>();
+    for (const r of per) {
+      const days = bySite.get(r.site) ?? new Map<string, BuyClickDay>();
+      const at = (t: string) => days.get(t) ?? days.set(t, { day: t, visitors: 0, clicks: 0 }).get(t)!;
+      for (const x of r.visits) at(x.t).visitors += x.visitors;
+      for (const x of r.clicks) at(x.t).clicks += x.count;
       bySite.set(r.site, days);
     }
     return {

@@ -54,10 +54,13 @@ import { useWatchlistDrawer } from "./WatchlistDrawerProvider";
  * drawer opens over whatever page you're already on — so that's gone; `open`
  * from the shared drawer state drives the same highlight instead.
  */
-export function HeaderWatchButton({ className = "" }: { className?: string }) {
+export function HeaderWatchButton({ className = "", onlyWhenWatching = false }: { className?: string; onlyWhenWatching?: boolean }) {
   const { watched } = useWatchlist();
   const { open, setOpen } = useWatchlistDrawer();
   const count = watched?.size ?? 0;
+  // The header's copy (owner, 2026-11-13, the minimal header): nothing for a visitor who watches no card yet; the menu's
+  // "My Watchlist" is their way in. The server and the first client render both draw nothing, so nothing mismatches.
+  if (onlyWhenWatching && count === 0) return null;
 
   return (
     <button
@@ -65,6 +68,8 @@ export function HeaderWatchButton({ className = "" }: { className?: string }) {
       onClick={() => setOpen(!open)}
       aria-expanded={open}
       aria-label={count > 0 ? `Watchlist, ${count} card${count === 1 ? "" : "s"}` : "Watchlist"}
+      // A tooltip on every header icon (owner's UX review, 2026-11-24, P2 20: "the star and theme icons have no labels").
+      title="Watchlist: cards you starred"
       className={`tap-icon relative rounded-lg transition-colors hover:bg-ink-800 hover:text-white ${
         open ? "text-brand-400" : "text-slate-200"
       } ${className}`}

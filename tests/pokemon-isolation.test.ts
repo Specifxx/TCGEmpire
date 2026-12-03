@@ -18,8 +18,7 @@ const POKEMON_DIRS = ["src/lib/pokemon", "src/components/pokemon", "src/app/poke
 
 /** The Riftbound files allowed to mention the section — the removal checklist. */
 const HOST_TOUCHPOINTS = [
-  "src/components/FooterAds.tsx", // OFF_TOPIC_ROUTES: no Riftbound banners on /pokemon
-  "src/components/home/HomeSections.tsx", // <PokemonHomePromo />
+  "src/lib/ad-routes.ts", // OFF_TOPIC_ROUTES: no Riftbound ad block on /pokemon
   "src/components/nav-groups.ts", // the gated "Pokémon (beta)" link
   "src/lib/nudge-gate.ts", // no Premium slide-in on /pokemon
   "src/lib/ops/checks.ts", // dexcompareIndex: the section's DexCompare index check, skipped while /pokemon 404s
@@ -51,7 +50,7 @@ test("the Riftbound code knows about the Pokémon section in exactly the listed 
 test("every host touchpoint that renders or lists something is behind the switch", () => {
   const read = (rel: string) => readFileSync(join(ROOT, rel), "utf8");
   assert.match(read("src/components/nav-groups.ts"), /\.\.\.\(pokemonSectionOn\(\)\s*\?/);
-  assert.match(read("src/lib/sitemap-sections.ts"), /s !== "pokemon" \|\| pokemonSectionOn\(\)/);
+  assert.match(read("src/lib/sitemap-sections.ts"), /s !== "pokemon" \|\| \(pokemonSectionOn\(\) && pokemonSectionIndexed\(\)\)/);
   assert.match(read("src/components/pokemon/PokemonHomePromo.tsx"), /if \(!pokemonSectionOn\(\)\) return null;/);
   assert.match(read("src/app/pokemon/layout.tsx"), /if \(!pokemonEnabled\(\)\) notFound\(\);/);
   assert.match(read("src/app/api/pokemon/revalidate/route.ts"), /if \(!pokemonEnabled\(\)\)/);
@@ -100,8 +99,8 @@ test("the switch follows the build: on only when next.config.js saw data/pokemon
   // The section's files go only into its own functions, never every route.
   assert.match(config, /"\/pokemon\/\*\*": \["\.\/data\/pokemon\/\*\*\/\*\.json"\]/);
   assert.doesNotMatch(config, /"\/\*\*": \[[^\]]*data\/pokemon/);
-  // No redirect away from the section while it is live.
-  assert.doesNotMatch(config, /source: "\/pokemon/);
+  // No redirect away from the section while it is live (the 2026-12-03 noindex HEADER rules are not redirects).
+  assert.doesNotMatch(config, /source: "\/pokemon[^"]*",\s*destination/);
   assert.equal(pokemonIndexProducts(), false);
   assert.doesNotMatch(readFileSync(join(ROOT, ".env.production"), "utf8"), /POKEMON/);
 });

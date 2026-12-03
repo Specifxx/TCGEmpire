@@ -247,8 +247,36 @@ export default function TermsPage() {
           </p>
         </section>
 
+        <section className="space-y-2" id="giveaways">
+          <h2 className="text-lg font-bold text-white">9. Prize giveaways</h2>
+          <p>
+            We run free prize giveaways on {SITE_NAME} and our sister price sites. Each has its own official rules on its{" "}
+            <Link className="underline" href="/giveaway">
+              giveaway page
+            </Link>
+            , which apply together with these terms; if they differ, the giveaway&apos;s rules win for that giveaway. In short:
+          </p>
+          <ul className="list-disc space-y-1 pl-5">
+            <li>Entry is free: no purchase is ever needed, and buying anything never gives more chances than free activity can. You must be 18 or over, or the age of majority where you live if higher.</li>
+            <li>
+              Each point is one numbered ticket. The winner is chosen by a public random number (the drand beacon&apos;s round at the close), so anyone can check the draw.
+              The draw runs the day after entries close.
+            </li>
+            <li>
+              The winner is emailed at their account&apos;s address with a private claim link. They have 14 days from that email to confirm their email, choose how their name
+              shows publicly (a nickname, their handle, or &quot;Anonymous winner&quot;) and give a postal address. We send reminders 7 and 2 days before the deadline.
+            </li>
+            <li>
+              If the winner doesn&apos;t claim in time, or can&apos;t accept, we draw again automatically the same public way, up to two redraws, each with its own 14-day
+              window, and tell the earlier winner the prize has moved on. If the last winner doesn&apos;t claim, the prize is not awarded.
+            </li>
+            <li>We announce only the winner&apos;s chosen name, country and winning ticket. The postal address is used only to post the prize, kept private and never published. Postage is paid by us; any import duty or tax is the winner&apos;s.</li>
+            <li>There is no cash alternative and the prize can&apos;t be transferred. We may change or cancel a giveaway that can&apos;t run fairly, and say so on its page. Giveaways are not sponsored or endorsed by any game publisher, Reddit, Instagram or Meta.</li>
+          </ul>
+        </section>
+
         <section className="space-y-2">
-          <h2 className="text-lg font-bold text-white">9. Disclaimer &amp; limitation of liability</h2>
+          <h2 className="text-lg font-bold text-white">10. Disclaimer &amp; limitation of liability</h2>
           <p>
             The Site is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;, without warranties of
             any kind. To the maximum extent permitted by law, {SITE_NAME} is not liable for any loss
@@ -259,7 +287,7 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-lg font-bold text-white">10. Changes</h2>
+          <h2 className="text-lg font-bold text-white">11. Changes</h2>
           <p>
             We may update these Terms from time to time. Material changes are reflected by the &ldquo;last
             updated&rdquo; date above; continued use of the Site means you accept the updated Terms.
@@ -267,7 +295,7 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-lg font-bold text-white">11. Contact</h2>
+          <h2 className="text-lg font-bold text-white">12. Contact</h2>
           <p>
             Questions about these Terms? Email{" "}
             <a href={`mailto:${CONTACT_EMAIL}`} className="text-gold hover:underline">{CONTACT_EMAIL}</a>{" "}

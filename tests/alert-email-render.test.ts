@@ -320,3 +320,13 @@ test("the confirmation names the cards, their market and today's price, and stat
   const mixed = buildAlertConfirmationEmail([cards[0]!, { ...cards[1]!, market: "US" as const }], 2, "tok");
   assert.match(mixed.text, /at least 50 cents or pence, in your market's currency/);
 });
+
+test("a free digest carries one Premium offer after the fired alert; a paid digest never does", () => {
+  const free = buildPriceDropEmail([item({ alertId: "f", name: "Free" })], "tok", false);
+  assert.match(free.html, /See Premium →/);
+  assert.match(free.html, /\/premium\?from=alert-fired&/);
+  assert.match(free.text, /Premium checks your alerts after every price update/);
+  assert.doesNotMatch(free.html + free.text, /no ads|ad-free/i);
+  const paid = buildPriceDropEmail([{ ...VARIANTS.target!, alertId: "t", name: "Target" }], "tok", false);
+  assert.doesNotMatch(paid.html, /from=alert-fired/);
+});

@@ -399,9 +399,11 @@ export async function runPremiumTrialReminders(): Promise<number> {
       stripeCustomerId: { not: null },
       premiumUntil: { gt: new Date(), lte: cutoff },
     },
-    select: { id: true, email: true, stripeCustomerId: true },
+    select: { id: true, email: true, stripeCustomerId: true, signupSource: true },
   });
   if (!candidates.length) return 0;
+  // Lazy: premium-brand reads sister-premium, which imports this module.
+  const { premiumBrandFor, brandFrom } = await import("./premium-brand");
 
   let sent = 0;
   for (const u of candidates) {
@@ -417,6 +419,9 @@ export async function runPremiumTrialReminders(): Promise<number> {
         const price = sub.items.data[0]?.price;
         const planName = tierFromPriceId(price?.id) === "plus" ? "Plus" : "Premium";
         const endsAt = new Date(sub.trial_end * 1000);
+        // The site the trial was started on names the notice and sends it (lib/premium-brand.ts).
+        const b = premiumBrandFor({ surface: sub.metadata?.surface ?? null, signupSource: u.signupSource });
+        const brand = { name: b.name, url: b.url, sister: b.sister, color: b.color, from: brandFrom(b) };
         const interval = price?.recurring?.interval === "year" ? "year" : price?.recurring?.interval === "month" ? "month" : null;
         const coupon = sub.discount?.coupon;
         const introAmountOff = coupon && isIntroCouponId(coupon.id) ? coupon.amount_off ?? 0 : 0;
@@ -440,7 +445,7 @@ export async function runPremiumTrialReminders(): Promise<number> {
             interval,
             introAmountOff: introOnKeep ? introAmountOffCents(price!.unit_amount!) : introAmountOff,
           });
-          if (await sendTrialEndingNoChargeEmail(u.email, endsAt, planName, keepLine)) {
+          if (await sendTrialEndingNoChargeEmail(u.email, endsAt, planName, keepLine, brand)) {
             sent++;
             void notify(u.id, "trial_ending", "Your trial ends soon", "Renewal is off, so nothing more will be charged.", "/premium?keep=1").catch(() => {});
           }
@@ -457,7 +462,7 @@ export async function runPremiumTrialReminders(): Promise<number> {
             off > 0 && price?.unit_amount != null
               ? `${formatMoney(price.unit_amount, price.currency.toUpperCase())}/${price.recurring?.interval ?? "mo"}${months ? ` after ${months} months` : ""}`
               : undefined;
-          if (await sendTrialEndingEmail(u.email, endsAt, amountLabel, planName, thenLabel, trialFeeCentsOf(sub))) {
+          if (await sendTrialEndingEmail(u.email, endsAt, amountLabel, planName, thenLabel, trialFeeCentsOf(sub), brand)) {
             sent++;
             void notify(u.id, "trial_ending", "Your trial ends soon", `${amountLabel} starts once it converts.`, "/premium").catch(() => {});
           }
@@ -811,8 +816,12 @@ export async function getPremiumUntil(userId: string): Promise<Date | null> {
 // soliciting one and showing it unlabelled. Hard 0, not an env default, so a
 // leftover FEEDBACK_PREMIUM_DAYS in Vercel can't switch it back on.
 export const FEEDBACK_PREMIUM_DAYS: number = 0;
-// +3 days of Premium to the REFERRER for each friend who signs up via their link.
-export const REFERRAL_PREMIUM_DAYS = Math.max(0, Math.floor(Number(process.env.REFERRAL_PREMIUM_DAYS ?? 3)));
+// Invite a friend, both get a week (owner, 2026-11-18, "Both get 7 days Premium"):
+// 7 days of Premium to the REFERRER for each friend who signs up via their link,
+// and 7 days to the FRIEND's new account. Hard numbers, not env defaults, so a
+// leftover REFERRAL_PREMIUM_DAYS in Vercel can't quietly change the owner's offer.
+import { REFERRAL_PREMIUM_DAYS, REFERRED_PREMIUM_DAYS } from "./premium-days";
+export { REFERRAL_PREMIUM_DAYS, REFERRED_PREMIUM_DAYS };
 export function feedbackPremiumActive(): boolean {
   return FEEDBACK_PREMIUM_DAYS > 0;
 }
@@ -821,6 +830,9 @@ export function referralPremiumActive(): boolean {
 }
 
 // NO PREMIUM ON SIGNUP. REMOVED 2026-08-23, DELIBERATELY AND ENTIRELY.
+// ONE MEASURED EXCEPTION (owner, 2026-11-26): lib/premium-free-week.ts gives half of the accounts created between
+// 2 and 16 Dec 2026 a 7-day week, by arm, with hard-coded dates and no environment switch, so it can be read and ends
+// by itself. Nothing below changes outside that window.
 //
 // New accounts used to receive an automatic 3-day Premium grant in the OAuth
 // callback's isNew branch (SIGNUP_PREMIUM_DAYS, env-overridable). The whole
@@ -902,6 +914,14 @@ export const NOT_SEED_WHERE = {
   NOT: {
     OR: [{ email: { endsWith: "@tcgempire.au" } }, { email: { equals: "test@test.com" } }],
   },
+};
+
+// An account a SISTER site made (signupSource "sister:<site>…", lib/sister-premium.ts) is a DexCompare, MTG Compare… member
+// who never visited riftcompare.com. Owner, 2026-11-25: such a member never sees "RiftCompare". So RiftCompare's own
+// welcome, Premium-offer and win-back mail (Riftbound content, RiftCompare's name) skips them; mail they must get
+// (the trial-ending notice) is sent in their site's name (lib/premium-brand.ts).
+export const RIFT_SIGNUP_WHERE = {
+  OR: [{ signupSource: null }, { NOT: { signupSource: { startsWith: "sister:" } } }],
 };
 
 // ── Portfolio ─────────────────────────────────────────────────────────────────

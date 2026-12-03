@@ -39,7 +39,8 @@ export type ShopifySealedStore = RetailerInfo & {
   currency: string;
   country: NonNullable<RetailerInfo["country"]>;
   /** "bigcommerce" / "shopware": read from category pages (lib/storefront-html.ts), `sealedCollections` being the paths. */
-  platform?: "shopify" | "bigcommerce" | "shopware";
+  /** "squarespace": the shop's ?format=json view (lib/squarespace.ts), only with `squarespaceConsent`. */
+  platform?: "shopify" | "bigcommerce" | "shopware" | "squarespace";
   /** Pages of 250 to read per configured collection (default 10). Only for a
    *  store whose Riftbound products sit deep in a big general collection. */
   maxPages?: number;
@@ -52,6 +53,25 @@ export type ShopifySealedStore = RetailerInfo & {
 // Shopify stores, sealed only. Probed 2026-09-24: storefront currency from
 // /cart.js, collections from the store's own sitemap (discoverCollections).
 export const SEALED_ONLY_SHOPIFY: ShopifySealedStore[] = [
+  {
+    // Topaz Cards, UK (Topaz Cards Ltd, Companies House 16751520), on Squarespace
+    // Commerce. Its owner asked to be listed (11 Nov) and said yes IN WRITING on
+    // 2026-11-27 to our reading ?format=json once or twice a day, which
+    // Squarespace's default robots.txt otherwise disallows (lib/squarespace.ts).
+    // Sealed, GBP, code RIFTCOMPARE5 (5% off a first order). Postage not measured.
+    key: "topazcards",
+    name: "Topaz Cards",
+    base: "https://topaz-cards.co.uk",
+    collections: [],
+    sealedCollections: ["/shop/other-tcgs/riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "UK",
+    currency: "GBP",
+    platform: "squarespace",
+    squarespaceConsent: "2026-11-27, Mike (owner), email to riftcompare@gmail.com: yes to ?format=json once or twice a day",
+  },
   {
     // Miniature Market, St. Louis: one of the biggest US game retailers, on
     // Shopware 6 (no feed). Its Riftbound category is read from its listing
@@ -191,6 +211,23 @@ export const SEALED_ONLY_SHOPIFY: ShopifySealedStore[] = [
     country: "CA",
     currency: "CAD",
   },
+  {
+    // TokyoToys, Birmingham (UK mainland only, GBP storefront), added 2026-11-09 on Bill's ask. Its
+    // riftbound-league-of-legends-tcg collection holds 14 products on 2026-11-09 (Radiance Booster Box
+    // £120, Booster Pack £5, Vendetta Box £120, Origins Box £160, showdown decks), all with tracked
+    // Shopify inventory; sealed only (singles are not a range). Titles are prefixed "RELEASE 23RD
+    // OCTOBER 2026:", so the Riftbound title gate stays on.
+    key: "tokyotoys",
+    name: "TokyoToys",
+    base: "https://tokyotoys.com",
+    collections: ["riftbound-league-of-legends-tcg"],
+    strictTitles: true,
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "UK",
+    currency: "GBP",
+  },
   // ── Moved here from RETAILERS, 2026-10-16 (store audit) ───────────────────
   // Each one's Riftbound collections hold sealed product, accessories and
   // event tickets, and few or no matchable singles, so as a singles store each
@@ -259,6 +296,1496 @@ export const SEALED_ONLY_SHOPIFY: ShopifySealedStore[] = [
     country: "UK",
     currency: "GBP",
   },
+  // US sweep, 2026-11-25 (US-first: Rift had 3 sealed-only US shops against ~45 sealed
+  // stores in all). scripts/store-candidates.ts read each of the 454 US shops TCG Prices
+  // lists (data/store-vetting/rift-discovery.json): its own /collections.json for
+  // Riftbound collections, then those collections through the SAME gates this importer
+  // runs (Riftbound + sealed title, an in-stock variant over the type's floor), plus the
+  // store-level vetting (domain age, banned list and denylist, robots.txt, USD). Each shop
+  // below had 3+ in-stock Riftbound sealed products and no store-level flag; the shops
+  // that also sell matching singles went into RETAILERS instead. Collections are the
+  // discovered ones (events, supplies, playmats and other games' handles left out); the
+  // importer's own sitemap discovery still runs first.
+  {
+    key: "4gsgames",
+    name: "4GS Games",
+    base: "https://4gsgames.com",
+    collections: ["riftbound-tcg"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 4 in-stock Riftbound sealed, cur=USD
+  {
+    key: "alchemistsrefuge",
+    name: "Alchemist's Refuge",
+    base: "https://alchemistsrefuge.shop",
+    collections: ["all-riftbound-products"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 9 in-stock Riftbound sealed, cur=USD
+  {
+    key: "animetcg",
+    name: "Anime TCG.net",
+    base: "https://animetcg.net",
+    collections: ["riftbound-trading-card-game"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 7 in-stock Riftbound sealed, cur=USD
+  {
+    key: "atlantiscomics",
+    name: "Atlantis Games & Comics Norfolk",
+    base: "https://atlantis-comics.com",
+    collections: ["riftbound-preorder", "riftbound-sealed"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 3 in-stock Riftbound sealed, cur=USD
+  {
+    key: "bluemistcollectibles",
+    name: "Blue Mist",
+    base: "https://bluemistcollectibles.com",
+    collections: ["riftbound-league-of-legends-tcg", "league-of-legends-riftbound", "riftbound-league-of-legends-tcg-spiritforged", "riftbound-league-of-legends-tcg-unleashed"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 13 in-stock Riftbound sealed, cur=USD
+  {
+    key: "boosterpackcards",
+    name: "Booster Pack Cards",
+    base: "https://boosterpackcards.com",
+    collections: ["riftbound-booster-boxes", "riftbound-booster-packs", "riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 12 in-stock Riftbound sealed, cur=USD
+  {
+    key: "brickandboardgames",
+    name: "Brick & Board Games and Cards",
+    base: "https://brickandboardgames.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 7 in-stock Riftbound sealed, cur=USD
+  {
+    key: "cadetstoys",
+    name: "Cadets Toys and Comics",
+    base: "https://cadetstoys.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 4 in-stock Riftbound sealed, cur=USD
+  {
+    key: "cardcooptcg",
+    name: "The Card Coop",
+    base: "https://cardcooptcg.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 4 in-stock Riftbound sealed, cur=USD
+  {
+    key: "cardshopnear",
+    name: "Card Shop Near Me",
+    base: "https://cardshopnear.me",
+    collections: ["riftbound-sealed", "riftbound-singles"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 6 in-stock Riftbound sealed, cur=USD
+  {
+    key: "cardshq",
+    name: "CardsHQ",
+    base: "https://cardshq.com",
+    collections: ["riftbound-boxes", "riftbound", "riftbound-raw", "riftbound-unleshed"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 10 in-stock Riftbound sealed, cur=USD
+  {
+    key: "ccgprime",
+    name: "CCGPrime - Annex",
+    base: "https://ccgprime.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 3 in-stock Riftbound sealed, cur=USD
+  {
+    key: "championcardcollector",
+    name: "Champion Card Collector",
+    base: "https://championcardcollector.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 11 in-stock Riftbound sealed, cur=USD
+  {
+    key: "championtcg",
+    name: "ChampionTCG",
+    base: "https://championtcg.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 8 in-stock Riftbound sealed, cur=USD
+  {
+    key: "cobbco",
+    name: "Arena Games",
+    base: "https://cobbco.store",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 7 in-stock Riftbound sealed, cur=USD
+  {
+    key: "colestreetgamevault",
+    name: "Cole Street Game Vault",
+    base: "https://colestreetgamevault.com",
+    collections: ["radiance-riftbound", "riftbound-league-of-legends-tcg", "riftbound-spiritforged", "riftbound-vendetta"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 4 in-stock Riftbound sealed, cur=USD
+  {
+    key: "commonlands",
+    name: "Common Lands",
+    base: "https://common-lands.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 3 in-stock Riftbound sealed, cur=USD
+  {
+    key: "creatorpultgames",
+    name: "Creatorpult Games",
+    base: "https://creatorpultgames.com",
+    collections: ["riftbound-tcg"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 3 in-stock Riftbound sealed, cur=USD
+  {
+    key: "cromatcg",
+    name: "Croma TCG",
+    base: "https://cromatcg.com",
+    collections: ["riftbound-radiance", "riftbound", "riftbound-origins", "riftbound-spiritforged"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 8 in-stock Riftbound sealed, cur=USD
+  {
+    key: "dealsndragons",
+    name: "Deals N Dragons",
+    base: "https://dealsndragons.com",
+    collections: ["riftbound-sealed"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 7 in-stock Riftbound sealed, cur=USD
+  {
+    key: "doubleinfinitygaming",
+    name: "Double Infinity Gaming",
+    base: "https://doubleinfinitygaming.com",
+    collections: ["riftbound-tcg"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 7 in-stock Riftbound sealed, cur=USD
+  {
+    key: "envycardstore",
+    name: "Envy Cards",
+    base: "https://envycardstore.com",
+    collections: ["league-of-legends-riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 3 in-stock Riftbound sealed, cur=USD
+  {
+    key: "epictradingcollectibles",
+    name: "Epic Trading Collectibles",
+    base: "https://epictradingcollectibles.com",
+    collections: ["league-of-legends-riftbound-tcg"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 6 in-stock Riftbound sealed, cur=USD
+  {
+    key: "eternalgameschesterfield",
+    name: "Eternal Games Chesterfield",
+    base: "https://eternalgameschesterfield.com",
+    collections: ["riftbound-1", "riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 4 in-stock Riftbound sealed, cur=USD
+  {
+    key: "evolvecardshop",
+    name: "Evolve Card Shop",
+    base: "https://evolvecardshop.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 7 in-stock Riftbound sealed, cur=USD
+  {
+    key: "fabfoundry",
+    name: "FaB Foundry",
+    base: "https://fabfoundry.co",
+    collections: ["riftbound-league-of-legends-tcg"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 9 in-stock Riftbound sealed, cur=USD
+  {
+    key: "fabledtavern",
+    name: "Fabled Tavern",
+    base: "https://fabledtavern.com",
+    collections: ["riftbound-booster-box", "riftbound-booster-packs", "riftbound-deck", "riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 10 in-stock Riftbound sealed, cur=USD
+  {
+    key: "galactictoys",
+    name: "Galactic Toys & Collectibles",
+    base: "https://galactictoys.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 28 in-stock Riftbound sealed, cur=USD
+  {
+    key: "gameostorus",
+    name: "Game-O-Storus",
+    base: "https://gameostorus.com",
+    collections: ["riftbound-all"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 13 in-stock Riftbound sealed, cur=USD
+  {
+    key: "gamerealm",
+    name: "Game Realm",
+    base: "https://gamerealm.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 10 in-stock Riftbound sealed, cur=USD
+  {
+    key: "gamersgauntlet",
+    name: "Gamer's Gauntlet",
+    base: "https://gamersgauntlet.net",
+    collections: ["radiance-riftbound", "riftbound-origins", "spiritforged-riftbound", "unleashed-riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 4 in-stock Riftbound sealed, cur=USD
+  {
+    key: "gamersguildusa",
+    name: "Gamers Guild AZ",
+    base: "https://gamersguildusa.com",
+    collections: ["riftbound-league-of-legends-tcg"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 3 in-stock Riftbound sealed, cur=USD
+  {
+    key: "gamesandstuffonline",
+    name: "Games and Stuff",
+    base: "https://gamesandstuffonline.com",
+    collections: ["riftbound-league-of-legends-trading-card-game"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 4 in-stock Riftbound sealed, cur=USD
+  {
+    key: "gatecitygames",
+    name: "Gate City Games",
+    base: "https://gatecitygames.us",
+    collections: ["riftbound-sealed"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 3 in-stock Riftbound sealed, cur=USD
+  {
+    key: "geekerygames",
+    name: "Geekery Games",
+    base: "https://geekerygames.com",
+    collections: ["riftbound-league-of-legends-tcg", "riftbound-league-of-legends-tcg-set-2-spiritforged", "riftbound-tcg-unleashed", "riftbound-league-of-legends-tcg-set-1-origins"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 3 in-stock Riftbound sealed, cur=USD
+  {
+    key: "glhfinc",
+    name: "Good Luck Have Fun Games",
+    base: "https://glhfinc.com",
+    collections: ["riftbound-league-of-legends-tcg"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 5 in-stock Riftbound sealed, cur=USD
+  {
+    key: "guubuu",
+    name: "GuuBuu Hobby",
+    base: "https://guubuu.com",
+    collections: ["riftbound-league-of-legends-tcg"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 3 in-stock Riftbound sealed, cur=USD
+  {
+    key: "haikupop",
+    name: "Haiku Pop",
+    base: "https://haikupop.com",
+    collections: ["riftbound-league-of-legends-tcg"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 7 in-stock Riftbound sealed, cur=USD
+  {
+    key: "hauntedgamecafeus",
+    name: "The Haunted Game Cafe",
+    base: "https://hauntedgamecafe.com",
+    collections: ["riftbound-tcg"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 6 in-stock Riftbound sealed, cur=USD
+  {
+    key: "hypercollectiblestcg",
+    name: "Hyper Collectibles",
+    base: "https://hypercollectiblestcg.com",
+    collections: ["riftbound-league-of-legends"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 6 in-stock Riftbound sealed, cur=USD
+  {
+    key: "itstimecards",
+    name: "IT'S TIME! Sports Cards, TCG and eSports",
+    base: "https://itstimecards.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 6 in-stock Riftbound sealed, cur=USD
+  {
+    key: "j2games",
+    name: "J2Games",
+    base: "https://j2games.com",
+    collections: ["league-of-legends-riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 3 in-stock Riftbound sealed, cur=USD
+  {
+    key: "jandjgamingfactory",
+    name: "J and J Gaming Factory",
+    base: "https://jandjgamingfactory.com",
+    collections: ["riftbound-sealed", "riftbound", "riftbound-origins", "riftbound-radiance", "riftbound-unleashed"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 17 in-stock Riftbound sealed, cur=USD
+  {
+    key: "jawbreakers",
+    name: "jawbreakers",
+    base: "https://jawbreakers.cards",
+    collections: ["riftbound-booster-boxes", "riftbound-collection-boxes", "riftbound-starter-decks", "riftbound-packs", "riftbound-tcg"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 22 in-stock Riftbound sealed, cur=USD
+  {
+    key: "jwwcards",
+    name: "JWW Sports Cards & Gaming",
+    base: "https://jwwcards.com",
+    collections: ["riftbound", "riftbound-origins", "riftbound-spiritforged", "riftbound-unleashed"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 9 in-stock Riftbound sealed, cur=USD
+  {
+    key: "keystonegames",
+    name: "Keystone Games LLC",
+    base: "https://keystonegames.net",
+    collections: ["riftbound-pre-orders", "riftbound-league-of-legends"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 13 in-stock Riftbound sealed, cur=USD
+  {
+    key: "kitchentabletcg",
+    name: "Kitchen Table Cards and Games",
+    base: "https://kitchentabletcg.com",
+    collections: ["riftbound-league-of-legends-tcg"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 5 in-stock Riftbound sealed, cur=USD
+  {
+    key: "kwcollectibles",
+    name: "Game Grid Key LLC",
+    base: "https://kwcollectibles.com",
+    collections: ["riftbound", "riftbound-unleashed", "riftbound-vendetta"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 14 in-stock Riftbound sealed, cur=USD
+  {
+    key: "lasportscards",
+    name: "LA Sports Cards",
+    base: "https://lasportscards.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 3 in-stock Riftbound sealed, cur=USD
+  {
+    key: "lingstergames",
+    name: "LingSter Games",
+    base: "https://lingstergames.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 8 in-stock Riftbound sealed, cur=USD
+  {
+    key: "lootcardshop",
+    name: "Loot Card Shop",
+    base: "https://lootcardshop.com",
+    collections: ["riftbound-booster-boxes", "riftbound-starter-decks"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 3 in-stock Riftbound sealed, cur=USD
+  {
+    key: "lthobbies",
+    name: "LTs Hobbies",
+    base: "https://lthobbies.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 4 in-stock Riftbound sealed, cur=USD
+  {
+    key: "metagames",
+    name: "MetaGames.toys",
+    base: "https://metagames.toys",
+    collections: ["riftbound-booster-boxes", "riftbound-booster-packs", "riftbound", "riftbound-origins", "riftbound-spiritforged", "riftbound-unleashed"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 17 in-stock Riftbound sealed, cur=USD
+  {
+    key: "mintedtcg",
+    name: "Minted TCG",
+    base: "https://mintedtcg.com",
+    collections: ["riftbound", "riftbound-radiance"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 12 in-stock Riftbound sealed, cur=USD
+  {
+    key: "moonshotgamestore",
+    name: "Moonshot Games",
+    base: "https://moonshotgamestore.com",
+    collections: ["riftbound-league-of-legends-trading-card-game", "riftbound-unleashed"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 10 in-stock Riftbound sealed, cur=USD
+  {
+    key: "mystictcg",
+    name: "Mystic TCG",
+    base: "https://mystictcg.com",
+    collections: ["boxes-riftbound", "packs-riftbound", "riftbound", "riftbound-radiance", "riftbound-vendetta"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 23 in-stock Riftbound sealed, cur=USD
+  {
+    key: "nxtlegacigaming",
+    name: "Nxt Legaci Gaming",
+    base: "https://nxtlegacigaming.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 5 in-stock Riftbound sealed, cur=USD
+  {
+    key: "papajoeys",
+    name: "Papa Joey's Collectibles",
+    base: "https://papajoeys.com",
+    collections: ["riftbound-booster-packs", "riftbound-sealed-product"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 7 in-stock Riftbound sealed, cur=USD
+  {
+    key: "phantomich",
+    name: "Phantomich",
+    base: "https://phantomich.com",
+    collections: ["riftbound-league-of-legends"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 7 in-stock Riftbound sealed, cur=USD
+  {
+    key: "phatcatzgaming",
+    name: "Phat Catz Gaming",
+    base: "https://phatcatzgaming.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 7 in-stock Riftbound sealed, cur=USD
+  {
+    key: "phillytcg",
+    name: "Philly TCG",
+    base: "https://phillytcg.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 6 in-stock Riftbound sealed, cur=USD
+  {
+    key: "progressccg",
+    name: "Progress CCG",
+    base: "https://progressccg.com",
+    collections: ["riftbound-sealed", "riftbound-league-of-legends"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 12 in-stock Riftbound sealed, cur=USD
+  {
+    key: "realgoodeal",
+    name: "Realgoodeal",
+    base: "https://realgoodeal.com",
+    collections: ["riftbound-tcg"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 14 in-stock Riftbound sealed, cur=USD
+  {
+    key: "reapergamestore",
+    name: "Reaper Game Store",
+    base: "https://reapergamestore.com",
+    collections: ["riftbound-tcg"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 3 in-stock Riftbound sealed, cur=USD
+  {
+    key: "retrofixgames",
+    name: "Retrofix Games",
+    base: "https://retrofixgames.com",
+    collections: ["all-riftbound", "riftbound-radiance", "riftbound-unleashed", "riftbound-vendetta"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 6 in-stock Riftbound sealed, cur=USD
+  {
+    key: "revcollectibles",
+    name: "R.E.V. Collectibles",
+    base: "https://revcollectibles.com",
+    collections: ["riftbound-trading-card-game"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 3 in-stock Riftbound sealed, cur=USD
+  {
+    key: "robohunters",
+    name: "Robo Hunters",
+    base: "https://robohunters.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 3 in-stock Riftbound sealed, cur=USD
+  {
+    key: "saltcitygames",
+    name: "Salt City Games",
+    base: "https://saltcitygames.shop",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 3 in-stock Riftbound sealed, cur=USD
+  {
+    key: "shufflenroll",
+    name: "Shuffle N Roll",
+    base: "https://shufflenroll.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 4 in-stock Riftbound sealed, cur=USD
+  {
+    key: "skyboxct",
+    name: "Skybox Collectibles",
+    base: "https://skyboxct.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 7 in-stock Riftbound sealed, cur=USD
+  {
+    key: "spankyslootstash",
+    name: "Spanky's Loot Stash",
+    base: "https://spankyslootstash.com",
+    collections: ["riftbound-league-of-legends-tcg-sealed-products", "riftbound-league-of-legends-tcg", "riftbound-league-of-legends-tcg-singles"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 4 in-stock Riftbound sealed, cur=USD
+  {
+    key: "sparkstradingcards",
+    name: "Sparks Trading Cards",
+    base: "https://sparkstradingcards.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 3 in-stock Riftbound sealed, cur=USD
+  {
+    key: "spellcastersstash",
+    name: "Spellcasters Stash",
+    base: "https://spellcastersstash.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 5 in-stock Riftbound sealed, cur=USD
+  {
+    key: "thehobhub",
+    name: "The Hobby Hub",
+    base: "https://thehobhub.com",
+    collections: ["riftbound-tcg"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 6 in-stock Riftbound sealed, cur=USD
+  {
+    key: "theperkcards",
+    name: "The Perk",
+    base: "https://theperkcards.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 4 in-stock Riftbound sealed, cur=USD
+  {
+    key: "thepokestops",
+    name: "Pokestops",
+    base: "https://thepokestops.com",
+    collections: ["riftbound-products"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 5 in-stock Riftbound sealed, cur=USD
+  {
+    key: "topspot",
+    name: "Topspot Cards",
+    base: "https://topspot.cards",
+    collections: ["riftbound-english-boosters", "riftbound-english-decks", "riftbound-english-specialty-products", "riftbound", "riftbound-copy"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 12 in-stock Riftbound sealed, cur=USD
+  {
+    key: "tradeshop",
+    name: "Trade Shop",
+    base: "https://tradeshop.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 4 in-stock Riftbound sealed, cur=USD
+  {
+    key: "tradingcardworld",
+    name: "Trading Card World",
+    base: "https://tradingcardworld.store",
+    collections: ["riftbound-league-of-legends-trading-card-game"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 3 in-stock Riftbound sealed, cur=USD
+  {
+    key: "undiscoveredrealm",
+    name: "Undiscovered Realm",
+    base: "https://undiscoveredrealm.com",
+    collections: ["riftbound-booster-box", "riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 5 in-stock Riftbound sealed, cur=USD
+  {
+    key: "unpluggedgamestore",
+    name: "Unplugged Gaming",
+    base: "https://unpluggedgamestore.com",
+    collections: ["riftbound-league-of-legends-sealed", "riftbound", "riftbound-radiance", "spiritforged-riftbound-league-of-legends"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 8 in-stock Riftbound sealed, cur=USD
+  {
+    key: "uppercrust",
+    name: "Upper Crust Games",
+    base: "https://uppercrust.games",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 7 in-stock Riftbound sealed, cur=USD
+  {
+    key: "storedevastation",
+    name: "Devastation Store Miami",
+    base: "https://us.storedevastation.com",
+    collections: ["sealed-riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 11 in-stock Riftbound sealed, cur=USD
+  {
+    key: "vgmx",
+    name: "VGMX",
+    base: "https://vgmx.com",
+    collections: ["riftbound-league-of-legends-preorders", "riftbound-league-of-legends"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 4 in-stock Riftbound sealed, cur=USD
+  {
+    key: "wegeektogether",
+    name: "We Geek Together",
+    base: "https://wegeektogether.com",
+    collections: ["riftbound", "riftbound-legacy", "riftbound-radiance"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 15 in-stock Riftbound sealed, cur=USD
+  {
+    key: "wolcowgaming",
+    name: "wolcow gaming",
+    base: "https://wolcowgaming.com",
+    collections: ["riftbound-card-game"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 5 in-stock Riftbound sealed, cur=USD
+  {
+    key: "zulusgames",
+    name: "Zulus Games",
+    base: "https://zulusgames.com",
+    collections: ["riftbound-league-of-legends-tcg"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "US",
+    currency: "USD",
+  }, // US sweep 2026-11-25: 3 in-stock Riftbound sealed, cur=USD
+  // EU sweep, 2026-11-26 (owner: "a much bigger European scene"). scripts/store-candidates.ts read the
+  // eurozone shops our sister sites already vet (data/store-vetting/rift-discovery.json): each one's
+  // own Riftbound collections through the SAME gates this importer runs, plus the store-level
+  // vetting (domain age, banned list and denylist, robots.txt, EUR at ?country=ES). Each shop below
+  // had 3+ in-stock Riftbound sealed products and no store-level flag; the two that also sell
+  // matching singles went into RETAILERS. Events, accessories and other-language handles left out.
+  {
+    key: "aiegames",
+    name: "Aie Games",
+    base: "https://aie-games.be",
+    collections: ["riftbound", "riftbound-vault", "riftbound-booster-box", "riftbound-booster-packs", "riftbound-starter-decks"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 4 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "allyoucanplay",
+    name: "All You Can Play",
+    base: "https://allyoucanplay.eu",
+    collections: ["riftbound", "riftbound-legacy", "riftbound-origins", "riftbound-radiance"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 8 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "azcardtrading",
+    name: "AZ Card  & Games",
+    base: "https://azcardtrading.it",
+    collections: ["riftbound-league-of-legends-tcg"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 6 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "cardcosmos",
+    name: "CardCosmos",
+    base: "https://cardcosmos.de",
+    collections: ["riftbound-release-2026", "neu-eingetroffen-riftbound", "riftbound-radiance-set", "riftbound-league-of-legends-booster", "riftbound-league-of-legends-booster-displays", "riftbound-league-of-legends-champion-deck"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 11 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "cardgazer",
+    name: "Cardgazer TCG",
+    base: "https://cardgazertcg.de",
+    collections: ["riftbound-league-of-legends", "riftbound-league-of-legends-display", "riftbound-league-of-legends-booster", "riftbound-league-of-legends-decks"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 4 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "cardhorizon",
+    name: "Card Horizon",
+    base: "https://cardhorizon.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 11 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "cardsplace",
+    name: "Cardsplace",
+    base: "https://cardsplace.de",
+    collections: ["riftbound-league-of-legends-trading-card-game", "riftbound-league-of-legends-trading-card-game-unleashed-unl", "riftbound-league-of-legends-trading-card-game-booster-displays", "riftbound-league-of-legends-trading-card-game-booster-packs", "riftbound-league-of-legends-trading-card-game-special-boxen-sets", "riftbound-league-of-legends-trading-card-game-starter-decks"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 24 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "cardyx",
+    name: "CardyX",
+    base: "https://cardyx.sk",
+    collections: ["riftbound-kusove-karty-1", "ostatne-riftbound-boxy", "riftbound-booster-boxy", "riftbound-booster-packs"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 9 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "collgamers",
+    name: "CollGamers",
+    base: "https://collgamers.nl",
+    collections: ["riftbound-league-of-legends-tcg"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 11 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "dadiemattoncini",
+    name: "Dadi e Mattoncini",
+    base: "https://dadiemattoncini.it",
+    collections: ["carte-riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 3 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "dateacard",
+    name: "Date A Card",
+    base: "https://dateacard.fr",
+    collections: ["coffret-riftbound", "display-riftbound", "riftbound", "booster-riftbound", "deck-de-structure-riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 4 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "defconduezero",
+    name: "DEFCON 2.0",
+    base: "https://defconduezero.com",
+    collections: ["riftbound", "riftbound-prodotto-sigillato", "riftbound-booster-box", "riftbound-starter-decks"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 22 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "dracaugames",
+    name: "DracauGames",
+    base: "https://www.dracaugames.com",
+    collections: ["coffrets-packs-riftbound-league-of-legends", "displays-riftbound-league-of-legends", "riftbound-league-of-legends-tcg", "boosters-riftbound-league-of-legends", "decks-riftbound-league-of-legends"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 8 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "dragoncard",
+    name: "The Dragoncard",
+    base: "https://www.dragoncard.nl",
+    collections: ["riftbound", "riftbound-expansion-origins", "riftbound-expansion-spiritforged", "riftbound-booster-display", "riftbound-booster-pack", "riftbound-box-sets", "riftbound-champion-deck"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 6 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "dutchtcgcompany",
+    name: "DutchTCGCompany",
+    base: "https://dutchtcgcompany.com",
+    collections: ["riftbound-tcg"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 4 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "evlutcg",
+    name: "Evolution TCG",
+    base: "https://evlutcg.com",
+    collections: ["riftbound-league-of-legends-tcg"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 9 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "factorycardstcg",
+    name: "Factory Cards",
+    base: "https://factorycardstcg.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 3 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "gamerzparadize",
+    name: "GamerzParadize",
+    base: "https://gamerzparadize.nl",
+    collections: ["riftbound-league-of-legends", "riftbound-league-of-legends-special-editions", "riftbound-league-of-legends-booster-boxen", "riftbound-league-of-legends-booster-packs", "riftbound-league-of-legends-decks"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 22 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "gamesalley",
+    name: "Games Alley di Andrea Lancioni & Co SNC",
+    base: "https://gamesalley.it",
+    collections: ["riftbound-league-of-legends"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 3 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "gamesavenue",
+    name: "Games Avenue",
+    base: "https://gamesavenue.fr",
+    collections: ["cartes-a-lunite-riftbound", "display-riftbound-anglais", "display-riftbound-fr", "deck-riftbound-anglais", "deck-riftbound-fr", "riftbound-deck"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 3 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "geeksheaven",
+    name: "Geeksheaven",
+    base: "https://geeksheaven.de",
+    collections: ["riftbound-league-of-legends-tcg"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 13 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "heartforcards",
+    name: "Heartforcards",
+    base: "https://heartforcards.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 9 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "ikigaicomicstienda",
+    name: "IKIGAI COMICS",
+    base: "https://ikigaicomicstienda.com",
+    collections: ["riftbound-lol"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 4 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "laescotillajuegos",
+    name: "La Escotilla",
+    base: "https://laescotillajuegos.com",
+    collections: ["riftbound-league-of-legends-tcg"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 6 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "lagildastore",
+    name: "La Gilda di Busto",
+    base: "https://lagildastore.it",
+    collections: ["riftbound-legacy", "riftbound-vendetta-copy", "riftbound-unleashed", "riftbound-vendetta"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 6 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "laroccadelwargaming",
+    name: "La Rocca Del Wargaming",
+    base: "https://laroccadelwargaming.it",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 5 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "luckydice",
+    name: "Lucky Dice",
+    base: "https://luckydice.it",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 3 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "ludisphere",
+    name: "Ludisphere",
+    base: "https://ludisphere.fr",
+    collections: ["riftbound-league-of-legends-tcg"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 5 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "manatrust",
+    name: "ManaTrust",
+    base: "https://manatrust.com",
+    collections: ["altri-prodotti-riftbound", "riftbound", "booster-box-riftbound", "booster-riftbound", "champion-deck"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 8 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "mcgillicuddystoyshop",
+    name: "McGillicuddy's Toy Shop",
+    base: "https://mcgillicuddystoyshop.ie",
+    collections: ["riftbound-lol-tcg"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 10 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "miraicards",
+    name: "Mirai Cards Portugal",
+    base: "https://miraicards.pt",
+    collections: ["riftbound-league-of-legends", "riftbound-booster-boxes", "riftbound-booster-packs", "riftbound-bundles", "riftbound-decks"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 4 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "moonshadow",
+    name: "Moon-Shadow Store",
+    base: "https://moon-shadow.de",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 5 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "mucollectibles",
+    name: "MuCollectibles",
+    base: "https://www.mucollectibles.de",
+    collections: ["riftbound-league-of-legend"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 6 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "mytradingcards",
+    name: "Sit and Game by My-Tradingcards",
+    base: "https://my-tradingcards.de",
+    collections: ["riftbound", "weitere-riftbound-produkte", "riftbound-booster-displays"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 5 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "otakura",
+    name: "Otakura",
+    base: "https://otakura.com",
+    collections: ["carte-riftbound", "carte-riftbound-unleashed", "riftbound-origins", "riftbound-radiance", "riftbound-booster-box", "riftbound-starter-deck"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 8 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "pelikrypta",
+    name: "Ikamaan Pelikrypta/Ikamaa Oy",
+    base: "https://pelikrypta.fi",
+    collections: ["riftbound-1"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 7 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "pokepower",
+    name: "PokePower",
+    base: "https://poke-power.eu",
+    collections: ["riftbound-origins", "riftbound-radiance", "riftbound-spiritforged", "riftbound-league-of-legends-tcg", "riftbound-booster-display", "riftbound-booster-pack", "riftbound-deck"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 8 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "pokemillon",
+    name: "PokeMillon",
+    base: "https://www.pokemillon.com",
+    collections: ["league-of-legends"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 11 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "poneglyphcards",
+    name: "PoneglyphCards",
+    base: "https://poneglyphcards.it",
+    collections: ["box-riftbound-eng"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 3 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "psydeck",
+    name: "Psydeck TCG",
+    base: "https://psydeck.com",
+    collections: ["riftbound-legacy", "riftbound-league-of-legends-tcg-radiance", "riftbound-league-of-legends-tcg-vault", "riftbound-league-of-legends-tcg", "riftbound-league-of-legends-tcg-booster-boxes", "riftbound-league-of-legends-tcg-booster-packs", "riftbound-league-of-legends-tcg-decks", "riftbound-pre-orders"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 9 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "skupisve",
+    name: "Skupi sve",
+    base: "https://skupisve.hr",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 4 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "spielewelt",
+    name: "Spielewelt Amberg",
+    base: "https://spielewelt.de",
+    collections: ["riftbound", "riftbound-sonstiges", "riftbound-booster-displays", "riftbound-starter-decks", "riftbound-booster"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 14 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "superelfcards",
+    name: "Superelf Cards",
+    base: "https://superelf-cards.de",
+    collections: ["riftbound-league-of-legends-tcg"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 6 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "tcgstar",
+    name: "TCG STAR",
+    base: "https://tcgstar.eu",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 3 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "tcgtavern",
+    name: "TCG Tavern",
+    base: "https://tcgtavern.de",
+    collections: ["riftbound-league-of-legends-karten-produktubersicht"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 4 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "thehouseofgames",
+    name: "House of Games",
+    base: "https://thehouseofgames.eu",
+    collections: ["riftbound-spiritforged", "riftbound-league-of-legends-tcg"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 3 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "threestonesgames",
+    name: "Three Stones Games",
+    base: "https://threestonesgames.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 0,
+    freeOverCents: 0,
+    shippingNote: "shipping at checkout",
+    country: "EU",
+    currency: "EUR",
+  }, // EU sweep 2026-11-26: 5 in-stock Riftbound sealed, cur=EUR
 ];
 
 export const PRODUCT_PAGE_STORES: ProductPageStore[] = [
@@ -269,7 +1796,12 @@ export const PRODUCT_PAGE_STORES: ProductPageStore[] = [
     country: "US",
     currency: "USD",
     platform: "product-pages",
-    productUrls: ["https://www.gamenerdz.com/riftbound-league-of-legends-tcg-radiance-booster-box-preorder"],
+    // Gift of the Rift Bundle added 2026-11-19 (releases 4 Dec): its own pre-order page, filed under the one
+    // SET_LESS_GROUPS key. Game Nerdz listed no Legacy (Set 6) page that day; add one when it does.
+    productUrls: [
+      "https://www.gamenerdz.com/riftbound-league-of-legends-tcg-radiance-booster-box-preorder",
+      "https://www.gamenerdz.com/riftbound-league-of-legends-tcg-gift-of-the-rift-bundle-preorder",
+    ],
     crawlDelayMs: 10_000,
   },
   {
@@ -279,10 +1811,38 @@ export const PRODUCT_PAGE_STORES: ProductPageStore[] = [
     country: "US",
     currency: "USD",
     platform: "product-pages",
-    productUrls: ["https://www.miniaturemarket.com/Riftbound-TCG-Radiance-Booster-Box-24-Preorder/UVSRB05BD01-BOX"],
+    // Its whole Riftbound category is read too (SEALED_ONLY_SHOPIFY, shopware):
+    // these pages only make sure the boxes buyers search for are read even on a
+    // day the category read fails. Legacy (Set 6) pages added 2026-11-19, the
+    // URLs from Miniature Market's own listing (UVSRB06…).
+    productUrls: [
+      "https://www.miniaturemarket.com/Riftbound-TCG-Radiance-Booster-Box-24-Preorder/UVSRB05BD01-BOX",
+      "https://www.miniaturemarket.com/Riftbound-TCG-Legacy-Booster-Box-24-Preorder/UVSRB06BD01-BOX",
+      "https://www.miniaturemarket.com/Riftbound-TCG-Legacy-Booster-Pack-Preorder/UVSRB06BD01-PACK",
+      "https://www.miniaturemarket.com/Riftbound-TCG-Legacy-Vault-Bundle-Preorder/UVSRB06VB01",
+    ],
     crawlDelayMs: 10_000,
   },
 ];
+
+/**
+ * What the product-page pass may delete before it writes a store's rows.
+ *
+ * Until 2026-11-19 it deleted EVERY row of the store. Miniature Market is read
+ * twice, its whole Riftbound category (shopware, in importSealed) and then one
+ * product page, and the second read wiped the first: the snapshot of 18 Nov had
+ * one Miniature Market row (the Radiance box) where its category lists ~24, and
+ * no Legacy pre-order. A store that also has a category read now only replaces
+ * the products its pages read; a pages-only store (Game Nerdz) still replaces
+ * all its rows, so a page it no longer lists drops out. Pure.
+ */
+export function productPageReplaceScope(
+  storeKey: string,
+  groupKeys: readonly string[],
+  categoryKeys: ReadonlySet<string>,
+): { retailer: string; groupKey?: { in: string[] } } {
+  return categoryKeys.has(storeKey) ? { retailer: storeKey, groupKey: { in: [...groupKeys] } } : { retailer: storeKey };
+}
 
 // A store that publishes its own Riftbound stock feed: one JSON document of
 // { game, currency, items: [{ type, name, set_name, language, price, quantity,

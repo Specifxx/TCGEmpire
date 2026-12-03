@@ -96,7 +96,7 @@ test("a rating or Don't ask again ends it for good; closing waits a month; it gi
 
 test("the prompt is a closable corner card, not a modal, and still posts a rating", () => {
   const layout = read("src/app/layout.tsx");
-  assert.match(layout, /<RateUsPrompt \/>/);
+  assert.doesNotMatch(layout, /<RateUsPrompt|RateUsPrompt"\)/, "the corner card is off (owner, 2026-11-27: enough feedback)");
   const c = read("src/components/RateUsPrompt.tsx");
   assert.doesNotMatch(c, /<Dialog\b/, "never a modal: the page stays usable");
   assert.match(c, /useEscapeLayer\(open, close\)/, "Escape closes it");
@@ -144,8 +144,7 @@ test("the rating shown is real and only shown once there are enough", () => {
   assert.match(landing, /<div className="pt-12 empty:hidden">\s*<ReviewsSection rating=\{rating\} \/>/, "approved reviews on the Premium page");
   assert.ok(landing.indexOf("<ReviewsSection") < landing.indexOf('id="features"'), "reviews sit under the hero, above the feature panels (owner, 2026-11-03)");
   const home = read("src/app/page.tsx");
-  assert.match(home, /<ReviewsSection rating=\{rating\} \/>/, "the homepage shows the reviews too");
-  assert.ok(home.indexOf("<ReviewsSection") < home.indexOf("<EbayPicks"), "right under the homepage hero");
+  assert.doesNotMatch(home, /<ReviewsSection/, "the reviews section left the homepage (owner, 2026-11-13)");
   assert.match(home, /showReviews=\{false\}/, "and only once");
   const reviews = read("src/components/ReviewsSection.tsx");
   assert.match(reviews, /if \(reviews\.length < MIN_REVIEWS_TO_DISPLAY\) return null;/, "no reviews, no section");
@@ -186,4 +185,11 @@ test("a review card needs a written comment (owner, 2026-11-03)", async () => {
   assert.equal(hasComment({ message: null }), false);
   assert.equal(hasComment({ message: "Great site" }), true);
   assert.match(read("src/lib/reviews.ts"), /rows\.filter\(hasComment\)/);
+});
+
+test("the Premium page names the card scanner with its real limits, only while it is on (Premium team, 2026-11-26)", () => {
+  const landing = read("src/components/premium/ProLanding.tsx");
+  assert.match(landing, /c\.enabled && c\.public && c\.premiumPerDay > c\.freePerDay/, "no scanner claim while it is off, closed, or no better on Premium");
+  assert.match(landing, /\$\{scan\.premium\} scans a day \(\$\{scan\.free\} free\)/, "limits from lib/scan/caps.ts, never typed in");
+  assert.match(landing, /feature: "Card scanner", free: `\$\{scan\.free\} a day`, pro: `\$\{scan\.premium\} a day`/);
 });

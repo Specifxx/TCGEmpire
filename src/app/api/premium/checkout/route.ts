@@ -8,10 +8,12 @@ import { introOfferEnabled } from "@/lib/site";
 import { buildCheckoutSessionParams } from "@/lib/checkout-params";
 import { parseCheckoutSelection, sanitizeBackPath } from "@/lib/premium-start";
 import { isPremiumSurface } from "@/lib/premium-surface";
+import { freeWeekMayCheckout } from "@/lib/premium-free-week-server";
 import { cookies } from "next/headers";
 import { affiliateCheckoutDiscount, findActiveAffiliate } from "@/lib/creator-affiliate";
 import { AFFILIATE_COOKIE } from "@/lib/creator-affiliate-code";
 import type { CheckoutAffiliate } from "@/lib/checkout-params";
+import { APP_NO_PURCHASE, isAppUserAgent } from "@/lib/app-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +26,9 @@ export const dynamic = "force-dynamic";
 // email's account. The sign-in step before paying was where most of the
 // Premium page's visitors stopped (DECISIONS.md, "Premium without signing in first").
 export async function POST(req: Request) {
+  // Google Play does not allow a digital subscription to be sold in the Android app outside Play billing (owner, 2026-11-19:
+  // "hide buying in the app for now"). Members keep everything they have there.
+  if (isAppUserAgent(req.headers.get("user-agent"))) return NextResponse.json({ error: APP_NO_PURCHASE }, { status: 403 });
   const user = await getCurrentUser();
   if (!premiumCheckoutEnabled()) {
     return NextResponse.json({ error: "Premium checkout isn't configured yet" }, { status: 503 });
@@ -34,7 +39,9 @@ export async function POST(req: Request) {
   // upgrade, prorated) and a Premium member has nothing to buy. /premium/start
   // redirects these people too, but this is the real fence: the route is
   // reachable directly.
-  if (user && isPremium(user) && !user.isAdmin) {
+  // The one exception: a free-week member (lib/premium-free-week.ts) has no subscription to double, and starting
+  // the 14-day card trial before the week ends is the whole point of that test.
+  if (user && isPremium(user) && !user.isAdmin && !(await freeWeekMayCheckout(user))) {
     return NextResponse.json(
       { error: "You already have a subscription — manage it from /premium" },
       { status: 409 }

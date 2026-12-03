@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { AD_FREE_ATTR } from "@/lib/ad-free-boot";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Journey by Mediavine — on blog and guide articles ONLY (owner, 2026-10-26).
@@ -13,10 +12,8 @@ import { AD_FREE_ATTR } from "@/lib/ad-free-boot";
 // articles only"). Four weeks on, affiliate earnings per article visit decide
 // whether it stays.
 //
-// Three rules:
-//   • An ad-free visitor (a paid member: data-adfree, set in <head> by
-//     lib/ad-free-boot.ts before anything paints) never loads it. Premium
-//     promises no ads.
+// Two rules (owner, 2026-12-02: Premium sees all ads, so there is no ad-free
+// exemption any more — a paying member loads Journey on articles like everyone):
 //   • Injected from an effect, so a client-side visit to an article loads it
 //     too (an inline <script> React inserts on navigation never runs).
 //   • Once loaded it cannot be unloaded, so a link from the article to any
@@ -31,7 +28,6 @@ const ARTICLE_PATH = /^\/(blog|guides)\/[^/]+\/?$/;
 export function MediavineLoader() {
   useEffect(() => {
     const d = document;
-    if (d.documentElement.hasAttribute(AD_FREE_ATTR)) return;
     if (!d.querySelector(`script[src="${MEDIAVINE_SCRIPT_SRC}"]`)) {
       const s = d.createElement("script");
       s.async = true;

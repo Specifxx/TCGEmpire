@@ -16,11 +16,14 @@
 //   • A region with fewer than MIN_DROPS drops sends nothing that week.
 import type { Prisma as PrismaNS } from "@prisma/client";
 import type { prisma as Prisma } from "../db";
-import { escapeHtml, getLastEmailError, sendEmail } from "../email";
+import { escapeHtml, getLastEmailError } from "../email";
+import { sendSisterMail } from "./send";
+import { discordInvite } from "./discord";
+import { MAILING_ADDRESS } from "../mailing-address";
 import { fetchFeed as realFetchFeed, feedIsFresh, type AlertFeed } from "./feed";
-import { button, fromFor, money, REGION_LABEL, serviceUrl, shell, siteLink, type BuiltMail } from "./email";
+import { button, tcgplayerSaleLine, discordLine, discordText, sisterGiveawayLine, feedbackAsk, fromFor, money, REGION_LABEL, serviceUrl, shell, senderOf, siteLink, type BuiltMail } from "./email";
 import { SISTER_ALERT_SITES, SISTER_REGIONS, sisterSite, type SisterAlertSite, type SisterRegion } from "./sites";
-import { claimMailSlot, SISTER_DAILY_MAIL_CAP } from "./mail-cap";
+import { claimMailSlot, mailLane, SISTER_DAILY_MAIL_CAP } from "./mail-cap";
 
 /** An edition is rebuilt this long after the last one (a little under a week: the cron runs at a fixed hour). */
 export const EDITION_EVERY_MS = 7 * 24 * 60 * 60 * 1000 - 2 * 60 * 60 * 1000;
@@ -122,18 +125,39 @@ export function computeDrops(previous: PriceSnapshot, feed: Pick<AlertFeed, "ite
 
 export const editionId = (now: Date) => now.toISOString().slice(0, 10);
 
+/**
+ * Cyber Weekend 2026 (owner, 2026-11-21: "capitalise on cyber weekend"): the editions land on Black Friday and Cyber Monday
+ * mornings (the daily run is 14:20 UTC, 9:20 in New York). On those UTC days every site with subscribers builds a fresh edition
+ * unless it already built one that day; in the three days before one, a regular edition waits for it, so the Black Friday email
+ * compares with the week before instead of a day. Still real feed prices only and still MIN_DROPS: a quiet site sends nothing.
+ */
+export const PINNED_EDITIONS: Record<string, string> = { "2026-11-27": "Black Friday", "2026-11-30": "Cyber Monday" };
+const PIN_HOLD_MS = 3 * 24 * 60 * 60 * 1000;
+const utcDay = (d: Date) => d.toISOString().slice(0, 10);
+
+/** The occasion an edition built at this time is for ("Black Friday"), or null for an ordinary week. */
+export function editionOccasion(builtAt: Date): string | null {
+  return PINNED_EDITIONS[utcDay(builtAt)] ?? null;
+}
+
 export function editionDue(builtAt: Date | null, now: Date): boolean {
-  return !builtAt || now.getTime() - builtAt.getTime() >= EDITION_EVERY_MS;
+  if (!builtAt) return true;
+  if (PINNED_EDITIONS[utcDay(now)]) return utcDay(builtAt) !== utcDay(now);
+  const nextPin = Object.keys(PINNED_EDITIONS).map((d) => Date.parse(`${d}T00:00:00Z`)).find((t) => t > now.getTime() && t - now.getTime() <= PIN_HOLD_MS);
+  if (nextPin != null) return false;
+  return now.getTime() - builtAt.getTime() >= EDITION_EVERY_MS;
 }
 
 const pctOff = (d: Drop) => Math.round(((d.was - d.now) / d.was) * 100);
 
 /** One subscriber's weekly email: the site's biggest drops in their region, each linking to the site's own page. */
-export function buildDigestEmail(siteKey: string, region: SisterRegion, drops: Drop[], token: string): BuiltMail {
+export function buildDigestEmail(siteKey: string, region: SisterRegion, drops: Drop[], token: string, occasion: string | null = null, now: Date = new Date()): BuiltMail {
   const site = sisterSite(siteKey)!;
   const rows = drops.slice(0, MAX_DROPS);
   const top = rows[0]!;
-  const subject = `This week's biggest price drops on ${site.name}: ${top.n} −${pctOff(top)}%`;
+  const subject = occasion
+    ? `${occasion}: the real price drops on ${site.name}, ${top.n} −${pctOff(top)}%`
+    : `This week's biggest price drops on ${site.name}: ${top.n} −${pctOff(top)}%`;
   const items = rows
     .map((d) => {
       const link = siteLink(site, d.u, "weekly-drops", region);
@@ -145,19 +169,30 @@ export function buildDigestEmail(siteKey: string, region: SisterRegion, drops: D
     })
     .join("");
   const cta = `<tr><td style="padding:14px 28px 6px">${button(site, siteLink(site, "/", "weekly-drops", region), `Compare prices on ${site.name}`)}</td></tr>`;
-  const note = `<tr><td style="padding:10px 28px 16px;font-size:12px;line-height:1.6;color:#6b7280">Each price is the lowest in-stock price at ${REGION_LABEL[region]} stores we compare, this week against last week, before postage. Stores change prices quickly, so check before you buy.</td></tr>`;
-  const stop = `${serviceUrl("manage", token)}&stop=${encodeURIComponent(`digest:${site.key}`)}`;
-  const footer = `<tr><td style="padding:14px 28px 22px;border-top:1px solid #e5e7eb;font-size:12px;line-height:1.6;color:#6b7280">You're getting this because you asked ${escapeHtml(site.name)} for its weekly biggest price drops. <a href="${escapeHtml(stop)}" style="color:#4b5563">Stop the weekly email</a> · <a href="${escapeHtml(serviceUrl("manage", token))}" style="color:#4b5563">Manage your emails</a><br/>Sent by our sister site RiftCompare's alert service (riftcompare.com).</td></tr>`;
+  // TCGplayer's Cyber Weekend sale, while it is on (owner, 2026-11-27): one labelled block under the drops, never above them.
+  const sale = tcgplayerSaleLine(site.key, now);
+  const saleHtml = sale
+    ? `<tr><td style="padding:8px 28px 2px"><div style="border:1px solid #e5e7eb;border-radius:10px;padding:11px 14px;font-size:14px;line-height:1.5;color:#374151">${sale.html.replace(/<br\/>$/, "")}</div></td></tr>`
+    : "";
+  const note = `<tr><td style="padding:10px 28px 16px;font-size:12px;line-height:1.6;color:#6b7280">Each price is the lowest in-stock price at ${REGION_LABEL[region]} stores we compare, this week against last week, before postage. Stores change prices quickly, so check before you buy.<br/>${feedbackAsk(site, "weekly-drops")}</td></tr>`;
+  const stop = `${serviceUrl("manage", token, site)}&stop=${encodeURIComponent(`digest:${site.key}`)}`;
+  const footer = `<tr><td style="padding:14px 28px 22px;border-top:1px solid #e5e7eb;font-size:12px;line-height:1.6;color:#6b7280">You're getting this because you asked ${escapeHtml(site.name)} for its weekly biggest price drops. <a href="${escapeHtml(stop)}" style="color:#4b5563">Stop the weekly email</a> · <a href="${escapeHtml(serviceUrl("manage", token, site))}" style="color:#4b5563">Manage your emails</a><br/>${sisterGiveawayLine(site.key)?.html ?? ""}${discordLine(site.key)}Sent by ${senderOf(site)}.</td></tr>`;
   const text = [
     subject,
     "",
     ...rows.map((d) => `${d.n}: ${money(d.now, region)} (was ${money(d.was, region)}, down ${pctOff(d)}%)\n${siteLink(site, d.u, "weekly-drops", region)}`),
     "",
+    ...(sale ? [sale.text, ""] : []),
     `Lowest in-stock price at ${REGION_LABEL[region]} stores, this week against last week, before postage.`,
+    `What would make ${site.name} better? Tell us in a sentence: ${siteLink(site, "/feedback", "weekly-drops", region)}`,
     `Stop the weekly email: ${stop}`,
+    ...(sisterGiveawayLine(site.key) ? [sisterGiveawayLine(site.key)!.text] : []),
+    ...(discordInvite(site.key) ? [discordText(site.key)!] : []),
+    "",
+    MAILING_ADDRESS,
   ].join("\n");
   const heading = `${rows.length} biggest price drops this week`;
-  return { subject, html: shell(site, heading, items + cta + note, footer, `${top.n}: ${money(top.now, region)}, down ${pctOff(top)}%`), text };
+  return { subject, html: shell(site, heading, items + cta + saleHtml + note, footer, `${top.n}: ${money(top.now, region)}, down ${pctOff(top)}%`), text };
 }
 
 /** RFC 8058 one-click unsubscribe for the weekly email: stops that site's digest only. */
@@ -174,7 +209,7 @@ export interface DigestDeps {
   db: Db;
   now?: Date;
   fetchFeed?: (site: SisterAlertSite) => Promise<AlertFeed>;
-  send?: (to: string, subject: string, html: string, extras: { text: string; headers: Record<string, string>; from: string }) => Promise<boolean>;
+  send?: (to: string, subject: string, html: string, extras: { text: string; headers: Record<string, string>; from: string }, siteKey?: string) => Promise<boolean>;
   dryRun?: boolean;
 }
 
@@ -192,7 +227,7 @@ export async function runSisterDigest(deps: DigestDeps): Promise<DigestSummary> 
   const { db } = deps;
   const now = deps.now ?? new Date();
   const fetchFeed = deps.fetchFeed ?? ((s: SisterAlertSite) => realFetchFeed(s));
-  const send = deps.send ?? ((to, subject, html, extras) => sendEmail(to, subject, html, extras));
+  const send = deps.send ?? ((to, subject, html, extras, siteKey) => sendSisterMail(siteKey, to, subject, html, extras));
   const dryRun = !!deps.dryRun;
   const summary: DigestSummary = { subscribers: 0, sites: {}, emailed: 0, skippedFewDrops: 0, deferred: 0, failed: 0 };
 
@@ -236,7 +271,8 @@ export async function runSisterDigest(deps: DigestDeps): Promise<DigestSummary> 
 
   // 3. Send each fresh edition once per subscriber, inside the digest's share of the daily cap.
   const dropsCache = new Map<string, DropsByRegion>();
-  let capped = false;
+  // Per lane (mail-cap.ts): DexCompare's own counter running out never stops the shared one, or the reverse.
+  const capped = new Set<string>();
   for (const s of live) {
     const ed = edOf.get(s.site);
     if (!ed || s.lastEdition === ed.edition || now.getTime() - ed.builtAt.getTime() > EDITION_SEND_WINDOW_MS) continue;
@@ -249,7 +285,7 @@ export async function runSisterDigest(deps: DigestDeps): Promise<DigestSummary> 
       summary.skippedFewDrops += 1;
       continue;
     }
-    if (capped) {
+    if (capped.has(mailLane(s.site))) {
       summary.deferred += 1;
       continue;
     }
@@ -257,15 +293,15 @@ export async function runSisterDigest(deps: DigestDeps): Promise<DigestSummary> 
       summary.emailed += 1;
       continue;
     }
-    if (!(await claimMailSlot(db, now, DIGEST_MAIL_CEILING))) {
-      capped = true; // stop claiming: every refused claim still spends a slot of the day
+    if (!(await claimMailSlot(db, now, DIGEST_MAIL_CEILING, s.site))) {
+      capped.add(mailLane(s.site)); // stop claiming: every refused claim still spends a slot of the day
       summary.deferred += 1;
       continue;
     }
     const site = sisterSite(s.site)!;
     const token = tokenOf.get(s.email)!;
-    const mail = buildDigestEmail(site.key, s.region as SisterRegion, drops, token);
-    const ok = await send(s.email, mail.subject, mail.html, { text: mail.text, headers: digestUnsubscribeHeaders(token, site.key), from: fromFor(site) });
+    const mail = buildDigestEmail(site.key, s.region as SisterRegion, drops, token, editionOccasion(ed.builtAt));
+    const ok = await send(s.email, mail.subject, mail.html, { text: mail.text, headers: digestUnsubscribeHeaders(token, site.key), from: fromFor(site) }, site.key);
     if (ok) {
       summary.emailed += 1;
       await db.sisterDigest.update({ where: { email_site: { email: s.email, site: s.site } }, data: { lastEdition: ed.edition, lastSentAt: now } });

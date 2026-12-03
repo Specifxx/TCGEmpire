@@ -4,7 +4,7 @@
 
 **One production build per 12 hours, and production only (owner, 2026-11-02: Vercel spend capped at $5–6 a
 day).** `scripts/vercel-ignore-build.sh` skips a `[deploy]` commit within 12 hours of the last production
-deployment (it rides the next release); `[urgent]` in the subject overrides that, only when the owner says
+deployment (it rides the next release); `[urgent]` in the subject shortens that to 8 hours (never less: 2026-11-19, a network ceiling of 57 builds a day), only when the owner says
 so. `vercel.json` disables every branch except production (`"**": false`), so no preview is ever built.
 Never dispatch a manual release just to ship a merge. DECISIONS.md, 2026-11-02.
 
@@ -64,8 +64,8 @@ So, for automated sessions:
 
 ## Databases
 
-Two Neon projects: operational and history. The live names rotate (RM11 and
-`HISTORY_DATABASE_URL_4` as of 2026-11-06) — `OPERATIONAL_VARS` / the history
+Two Neon projects: operational and history. The live names rotate (RM9 and
+`HISTORY_DATABASE_URL_4` as of 2026-11-22) — `OPERATIONAL_VARS` / the history
 chain in `src/lib/db-chains.ts` are the source of truth, not this file. Both resolve
 through `src/lib/db-chains.ts`; never hand-roll a connection chain in a script
 (`tests/db-chain.test.ts` fails if you do). Free-tier transfer is 5 GB/month
@@ -116,6 +116,20 @@ median, and the CDN holds the answer six hours: nothing is stored, the row shows
 (Amazon's licence), and a store whose account has no API access yet keeps the search link. Never a store row, the best
 price, a deal, an alert, a watch, history or the quick view. Credentials `AMAZON_CREATORS_AU_*` are Vercel Production
 variables only; `tests/amazon-api.test.ts` and the ops monitor's `amazon:prices` check pin it.
+
+## URL freeze, and no surprise navigation (owner, 2026-11-17; Grok growth report, items 5 and 9)
+
+- **Public URLs are frozen.** No mass path change (renaming a path pattern, moving a folder of pages, a new slug scheme) ships
+  without a redirect map that 301s every old URL to its new one, and a test that pins it. An old URL never 404s.
+- **Hosts never change.** An agent never flips a site's host or domain. The one change in force is DexCompare's move to
+  dexcompare.io (owner); every other host stays as it is.
+- **No pop-unders, no `window.open` on load, no cross-host redirects, no interstitials, no ad-network pop scripts.** The only
+  automatic navigation is a same-host market choice, and a click never opens anything but what it names.
+- **Two sides, one footer link.** The trading-card and wargame sites (tcgprices, Rift, OP, MTG, Dex, Gundam, Lorcana, YGO, Cyberpunk,
+  Bandai, Wargame) are one side of the network; Scent, KaeYoung, Motor, Cam, Figure, Sports cards and Compare Empire are the other.
+  A site never lists, tiles, searches or links a site on the other side (`sameSide` in `lib/family-network.ts`, the same file in every
+  repo). A page carries at most ONE link to another site of ours, in the footer, to `/our-sites` (brand names, one URL each).
+  A contextual link from a guide to another game is allowed when it is natural; a block repeated on every page is not.
 
 ## Checks
 

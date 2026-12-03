@@ -15,11 +15,11 @@ const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
 test("ban list: title, count, date and ItemList all come from lib/banlist.ts", () => {
   const a = getArticle(BANLIST_SLUG)!;
   assert.equal(a.updated, BANLIST_UPDATED, "dateModified is the last wave's date");
-  assert.equal(a.title, `Riftbound Ban List (Sep 2026): ${BANNED_CARDS.length} Banned Cards`);
+  assert.equal(a.title, `Riftbound Ban List (Nov 2026): ${BANNED_CARDS.length} Banned Cards`);
   assert.ok(`${a.title} — RiftCompare`.length <= 60);
   assert.equal(a.itemList?.items.length, BANNED_CARDS.length);
-  assert.equal(BANNED_CARDS.length, 13);
-  assert.equal(BANNED_CARDS.filter((b) => b.formats.includes("Standard")).length, 12);
+  assert.equal(BANNED_CARDS.length, 23);
+  assert.equal(BANNED_CARDS.filter((b) => b.formats.includes("Standard")).length, 22);
   assert.deepEqual(BANNED_CARDS.filter((b) => !b.formats.includes("Standard")).map((b) => b.name), ["Master Yi, Wuju Bladesman"]);
   // Every table row is also an embed on the page, so it resolves to a real card.
   const embedded = new Set((a.embeds ?? []).flatMap((e) => e.slugs));
@@ -63,6 +63,9 @@ test("card size: the answer leads the title, the description and the first sente
   assert.match(a.excerpt, /^Riftbound cards are 63 × 88 mm/);
   assert.match(a.body, /^Riftbound cards are \*\*63 × 88 mm\*\*/);
   assert.equal(a.updated, "2026-09-24");
+  // R17: the SERP title asks the searcher's question and answers it, within 60.
+  assert.match(a.seoTitle ?? "", /^What Size Are Riftbound Cards\? 63 × 88 mm/);
+  assert.ok((a.seoTitle ?? "").length <= 60);
 });
 
 test("set pages: 'Card List: All N Cards + Prices' leads, and the grid is not pushed below the intro", () => {
@@ -83,6 +86,13 @@ test("set pages: 'Card List: All N Cards + Prices' leads, and the grid is not pu
   assert.match(previewArm, /Card List: \$\{revealLabel\} So Far/);
   assert.doesNotMatch(previewArm, /All \$\{|\+ Prices|Price Guide|Revealed|Spoilers/);
   assert.match(releasedArm, /Card List: All \$\{cardCount\} Cards \+ Prices/);
+  // 2026-11-27: the price-guide rung leads the released arm (/sets/radiance is
+  // found by price searches), and fits 60 for the sets that drive them.
+  const lead = releasedArm.indexOf("Card List & Price Guide (All ${cardCount} Cards)");
+  assert.ok(lead > 0 && lead < releasedArm.indexOf("Cards + Prices") && lead < releasedArm.indexOf("Cheapest First"));
+  for (const [name, n] of [["Radiance", 199], ["Unleashed", 219], ["Origins", 298], ["Vendetta", 166]] as const) {
+    assert.ok(`Riftbound ${name} Card List & Price Guide (All ${n} Cards)`.length <= 60, name);
+  }
   const previewDesc = src.slice(src.indexOf("const previewDescCandidates"), src.indexOf("const descCandidates"));
   assert.ok(previewDesc.length > 0);
   assert.doesNotMatch(previewDesc, /compared across stores|Updated daily|complete/);

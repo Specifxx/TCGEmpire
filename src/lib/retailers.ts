@@ -61,8 +61,17 @@ export interface RetailerInfo {
   // `sealedCollections` the paths the sealed importer reads. A theme that draws
   // its grid in the browser cannot be read; the probe
   // (scripts/probe-html-stores.ts) proves a store before it is added.
-  platform?: "shopify" | "woocommerce" | "cardhive" | "bigcommerce" | "shopware";
-  // BigCommerce / Shopware only: category paths holding Riftbound SEALED product,
+  //
+  // "squarespace" reads the shop's `?format=json` view (lib/squarespace.ts,
+  // 2026-11-27), which Squarespace's default robots.txt disallows: it is read
+  // ONLY with the owner's written yes recorded in `squarespaceConsent`.
+  // `sealedCollections` are then the shop paths ("/shop/other-tcgs/riftbound").
+  platform?: "shopify" | "woocommerce" | "cardhive" | "bigcommerce" | "shopware" | "squarespace";
+  // Squarespace only: who said yes to reading ?format=json, when and how
+  // ("2026-11-27, Mike (owner), email to riftcompare@"). Without it the
+  // adapter refuses the store.
+  squarespaceConsent?: string;
+  // BigCommerce / Shopware / Squarespace only: category paths holding Riftbound SEALED product,
   // read by lib/sealed-import.ts (the Shopify path discovers these itself).
   sealedCollections?: string[];
   // The currency the storefront actually CHARGES, when it is not the market's
@@ -949,7 +958,7 @@ export const RETAILERS: Record<string, RetailerInfo> = {
   // playmats and alt-art printings, not unparseable titles:
   //   thewarpgate 400/459 (87%) · wulfgaming 142/158 (90%) · larrysgamestore
   //   95/101 (94%) · gatorscardden 87/127 · sweetsandgeeks 45/66
-  // Rejected: solacido.com. Its 250 "singles" are bare card names ("Abandon")
+  // Rejected (until 2026-11-25, see the US sweep below): solacido.com. Its 250 "singles" are bare card names ("Abandon")
   // with no set or collector number and none in stock, so nothing would match.
   // A store with no published free-shipping threshold gets freeOverCents 0 (no
   // threshold) rather than an invented one; see the Quack Opens entry.
@@ -1083,6 +1092,49 @@ export const RETAILERS: Record<string, RetailerInfo> = {
     shippingNote: "est. $5.00",
     country: "US",
   },
+  // 2026-11-18: found by TCG Singles DB's weekly store probe (Riftbound singles
+  // collections at US Shopify stores Rift did not list), then measured and vetted by
+  // scripts/store-candidates.ts from an Actions runner: domain over a year old,
+  // contact details, USD, robots.txt allows the catalogue, and the importer's own
+  // matcher places 96%+ of the collection on one card. Seven others were held
+  // (empty collection, too few singles, or a domain under a year old), and
+  // Columbus Card Shop stays out: the 2026-10-16 audit found its online store
+  // not taking orders (tests/store-audit.test.ts).
+  // 469 in stock, 99% matched.
+  cardsnmo: {
+    key: "cardsnmo",
+    name: "Cards N MO",
+    base: "https://cardsnmo.com",
+    collections: ["riftbound-singles"],
+    shippingFlatCents: 500,
+    freeOverCents: 0,
+    shippingNote: "est. $5.00",
+    country: "US",
+  },
+  // 666 in stock, 98% matched.
+  five6gaming: {
+    key: "five6gaming",
+    name: "FIVE6 Gaming",
+    base: "https://www.five6gaming.com",
+    collections: ["in-stock-riftbound-singles"],
+    shippingFlatCents: 500,
+    freeOverCents: 0,
+    shippingNote: "est. $5.00",
+    country: "US",
+  },
+  // 105 in stock, 96% matched.
+  pcatoys: {
+    key: "pcatoys",
+    name: "PCA Designer Toys",
+    base: "https://pcatoys.com",
+    collections: ["riftbound-singles"],
+    shippingFlatCents: 500,
+    freeOverCents: 0,
+    shippingNote: "est. $5.00",
+    country: "US",
+  },
+
+
 
   // Store audit, 2026-10-16, second batch (the rest of the registry sweep).
   // Gilroy CA; 711 in stock, 100% matched.
@@ -1686,6 +1738,27 @@ export const RETAILERS: Record<string, RetailerInfo> = {
     freeOverCents: 0,
     shippingNote: "est. A$9.95",
     country: "AU",
+    platform: "bigcommerce",
+  },
+  // Forge and Fire Gaming, Maryland Heights MO (2462 Schuetz Rd; on the official
+  // Flesh and Blood store locator; 1,355 TCGplayer sales over two years). Its
+  // staff asked to be listed on Reddit (2026-11-20). BigCommerce, read in the
+  // browser 2026-11-20 with this file's parser: /riftbound-1/ holds all 23 of its
+  // Riftbound sealed products (boxes, champion decks, vault bundles, playmats),
+  // every price in US$. Sealed only: it lists no Riftbound singles. Ships to the
+  // 48 contiguous states only. Postage measured 2026-11-20 from its own checkout
+  // (BigCommerce storefront API, carts of US$14.95 and US$474.85, New York, San
+  // Francisco, Dallas, Chicago): "Flat Rate" US$6 every time, tracked (UPS/USPS).
+  forgeandfire: {
+    key: "forgeandfire",
+    name: "Forge and Fire Gaming",
+    base: "https://forgeandfiregaming.com",
+    collections: [],
+    sealedCollections: ["/riftbound-1/"],
+    shippingFlatCents: 600,
+    freeOverCents: 0,
+    shippingNote: "$6.00 flat",
+    country: "US",
     platform: "bigcommerce",
   },
 
@@ -3426,6 +3499,55 @@ export const RETAILERS: Record<string, RetailerInfo> = {
     shippingNote: "est. US$2.50 · free over US$50",
     country: "US",
   }, // sweep 2026-10-28: 64 in-stock singles, cur=USD
+  // US sweep 2026-11-25 (scripts/store-candidates.ts over the 454 US shops TCG Prices
+  // lists): the two that cleared every check (Columbus Card Shop also passed, but its online
+  // store is not taking orders: tests/store-audit.test.ts), 20+ in-stock singles on our cards and
+  // 80%+ of the collection matching. Solacido was turned away in September for bare
+  // card names; its "riftbound" collection now reads 754 in-stock singles that match.
+  castlegameshoppe: {
+    key: "castlegameshoppe",
+    name: "The Castle Games",
+    base: "https://castlegameshoppe.com",
+    collections: ["riftbound-single"],
+    shippingFlatCents: 899,
+    freeOverCents: 0,
+    shippingNote: "US$8.99 Economy (probed 2026-11-25) · no free-shipping threshold",
+    country: "US",
+  }, // sweep 2026-11-25: 154 in-stock singles match, cur=USD
+  solacido: {
+    key: "solacido",
+    name: "Solacido",
+    base: "https://solacido.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 679,
+    freeOverCents: 0,
+    shippingNote: "US$6.25-7.43 Ground Advantage, US$2.09 letter (probed 2026-11-25) · no free-shipping threshold",
+    country: "US",
+  }, // sweep 2026-11-25: 754 in-stock singles match, cur=USD
+  // EU sweep 2026-11-26 (scripts/store-candidates.ts over the eurozone shops the sister sites
+  // vet): the two that cleared every check, 20+ in-stock singles on our cards and 80%+ of the
+  // collection matching. Postage is the EU section's uniform placeholder until the shipping
+  // probe measures them (shipping-rates.json "unmeasured").
+  tcgking: {
+    key: "tcgking",
+    name: "TCGKing",
+    base: "https://tcgking.nl",
+    collections: ["riftbound-all"],
+    shippingFlatCents: 495,
+    freeOverCents: 6000,
+    shippingNote: "est. €4.95 · free over €60",
+    country: "EU",
+  }, // EU sweep 2026-11-26: 270 in-stock singles match, cur=EUR (NL)
+  tcgstars: {
+    key: "tcgstars",
+    name: "TCG Stars",
+    base: "https://www.tcgstars.nl",
+    collections: ["riftbound-single", "riftbound", "radiance-en", "riftbound-display"],
+    shippingFlatCents: 495,
+    freeOverCents: 6000,
+    shippingNote: "est. €4.95 · free over €60",
+    country: "EU",
+  }, // EU sweep 2026-11-26: 450 in-stock singles match, cur=EUR (NL)
 
 };
 

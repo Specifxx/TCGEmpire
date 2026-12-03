@@ -64,7 +64,7 @@ test("the audience is unpaid (isPremium-checked), non-admin, non-seed, not-too-o
   const src = read("src/lib/premium-winback.ts");
   const fnAt = src.indexOf("export async function runPremiumWinbackBlast");
   const body = src.slice(fnAt, fnAt + 6000);
-  assert.match(body, /where: NOT_SEED_WHERE/, "must exclude the seed personas");
+  assert.match(body, /where: \{ AND: \[NOT_SEED_WHERE, RIFT_SIGNUP_WHERE\] \}/, "must exclude the seed personas, and accounts a sister site made (lib/premium-brand.ts)");
   assert.match(body, /if \(isPremium\(u\)\) \{/, "must use the SAME entitlement check every paid gate uses — not a hand-rolled premiumUntil comparison");
   assert.match(body, /u\.createdAt\.getTime\(\) < cutoff\.getTime\(\)/, "must exclude accounts registered before the cutoff");
   assert.match(body, /announcementOptOut\s*\.findMany\(\{ where: \{ optedOutAt: \{ not: null \} \}/, "must honour the announcement opt-out list");
@@ -211,7 +211,8 @@ test("the admin page is gated like the other admin pages and lists the audience 
   assert.match(page, /robots: \{ index: false, follow: false \}/);
   assert.match(page, /listPremiumWinbackAudience\(/);
   const index = read("src/app/admin/page.tsx");
-  assert.match(index, /href: "\/admin\/premium-winback"/, "must be reachable from the admin home");
+  assert.match(index, /href: "\/admin\/premium-offer"/, "reachable from the admin home through the one Premium email page");
+  assert.match(read("src/app/admin/premium-offer/page.tsx"), /<PremiumWinbackConsole/, "the win-back console lives on the Premium email page (2026-11-21)");
 });
 
 test("the console confirms before sending and never calls a grant endpoint — the claim link is the only grant path", () => {

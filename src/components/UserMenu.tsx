@@ -8,6 +8,7 @@ import { useMe } from "@/lib/use-me";
 import { useDismiss } from "@/lib/use-dismiss";
 import { markSignupSource } from "@/lib/signup-source";
 import { trackSignupCta } from "@/lib/growth-events";
+import { AVATAR_PRESETS, Avatar, type AvatarPreset } from "@/components/account/avatars";
 
 // Auth routes we never want to "return to" after sign-in (would loop).
 const AUTH_PATHS = ["/login", "/verify"];
@@ -16,6 +17,8 @@ export interface MenuUser {
   displayName: string;
   email: string;
   avatarUrl: string | null;
+  /** The profile picture choice (lib/avatars.ts); optional because server-rendered MenuUser values may not carry it. */
+  avatarPick?: string | null;
   emailVerified: boolean;
   balanceCents: number;
   // The account's remembered market (see prisma User.preferredCountry) — null
@@ -141,7 +144,10 @@ export function UserMenu({ user }: { user: MenuUser | null }) {
             touch box around it. */}
         <span className="relative grid h-8 w-8 place-items-center sm:h-9 sm:w-9">
           <span className="grid h-full w-full place-items-center overflow-hidden rounded-full border border-ink-600 bg-ink-800 text-xs font-bold text-white hover:border-brand-500">
-            {user.avatarUrl ? (
+            {/* The member's chosen picture (lib/avatars.ts, chosen on /profile): one of our drawings, else their photo. */}
+            {user.avatarPick && user.avatarPick !== "photo" && (AVATAR_PRESETS as readonly string[]).includes(user.avatarPick) ? (
+              <Avatar pick={user.avatarPick as AvatarPreset} who={user.displayName} fluid className="!rounded-full" />
+            ) : user.avatarUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={user.avatarUrl} alt="" aria-hidden="true" className="h-full w-full object-cover" referrerPolicy="no-referrer" />
             ) : (
@@ -193,6 +199,8 @@ export function UserMenu({ user }: { user: MenuUser | null }) {
               </PremiumNavLink>
             )}
             <MenuLink href="/profile" onClick={() => setOpen(false)}>Profile</MenuLink>
+            {/* Invite a friend, both get a week (owner, 2026-11-18): the link and the reward, one tap from every page. */}
+            <MenuLink href="/profile#invite" onClick={() => setOpen(false)}>Invite friends · you both get 7 days Premium</MenuLink>
             <MenuLink href="/profile#collection" onClick={() => setOpen(false)}>My collection</MenuLink>
             <MenuLink href="/watching" onClick={() => setOpen(false)}>My watchlist</MenuLink>
             {/* The P2P marketplace was removed entirely (2026-08), so the seller

@@ -11,27 +11,27 @@
      renders pixel-identically. The light set is further down under
      `:root[data-theme="light"]`; src/lib/theme-shared.ts explains the switch
      and tests/theme.test.ts pins that both sets define every variable. */
-  /* Riftbound's deep teal-navy (2026-10-16 rebrand, DECISIONS.md "The
+  /* Design v2 (2026-11-27): neutral near-black greys, Rift green the one accent. Before it, Riftbound's deep teal-navy (2026-10-16 rebrand, DECISIONS.md "The
      Riftbound rebrand"). The official site sits on #013951 with #336073
      rules; these surfaces are that hue taken darker, because a price table
      reads better on a near-black ground and the 4.5:1 text guarantees below
      have to hold on every one of them. #336073 itself is ink-600's neighbour,
      and the hero band (.rb-hero-band) shows the true #013951. */
-  --c-ink-950: 4 19 28;
-  --c-ink-900: 7 26 37;
-  --c-ink-850: 11 34 48;
-  --c-ink-800: 16 43 59;
-  --c-ink-700: 29 60 78;
-  --c-ink-600: 47 86 106;
-  /* Orange text on the dark surfaces: #F29733, the official button hover. */
-  --c-brand-400: 242 151 51;
+  --c-ink-950: 9 10 12;
+  --c-ink-900: 17 18 21;
+  --c-ink-850: 24 26 30;
+  --c-ink-800: 31 33 38;
+  --c-ink-700: 44 46 53;
+  --c-ink-600: 62 65 73;
+  /* Green text on the dark surfaces: #34D17E (green again, owner 2026-11-20). */
+  --c-brand-400: 52 209 126;
   --c-slate-100: 241 245 249;
   --c-slate-200: 226 232 240;
-  --c-slate-300: 203 213 225;
-  --c-slate-400: 148 163 184;
-  --c-slate-500: 133 147 166;
+  --c-slate-300: 214 215 219;
+  --c-slate-400: 166 169 177;
+  --c-slate-500: 150 153 162;
   /* Lifted again for the teal surfaces: #76828f measured 4.17:1 on ink-850. */
-  --c-slate-600: 128 144 156;
+  --c-slate-600: 132 135 145;
   --c-slate-700: 51 65 85;
   --c-slate-800: 30 41 59;
   --c-slate-900: 15 23 42;
@@ -58,47 +58,22 @@
   --c-lime-300: 190 242 100;
   --c-purple-300: 216 180 254;
   --c-blue-300: 147 197 253;
-  --page-bg: #05161f;
-  --page-fg: #e8eef1;
+  --page-bg: #090a0c;
+  --page-fg: #ededef;
   /* The wordmark gradient (lib/brand.ts FLAME_STOPS): gold at the top to the
      Riftbound orange by 58% of the height. Painted through the logo masks and
      .rb-flame-text; decoration only, never a button. */
-  --rc-flame: linear-gradient(180deg, #d7a63e 0%, #ef7d00 58%, #ef7d00 100%);
+  --rc-flame: linear-gradient(180deg, #6af0a6 0%, #1ea65c 58%, #1ea65c 100%);
   --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.02), 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-glow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 4px 12px rgba(0, 0, 0, 0.45);
   /* The scrolled header's drop (NavbarShell SCROLLED, tailwind `shadow-header`). */
   --shadow-header: 0 8px 30px rgba(0, 0, 0, 0.35);
-  --scroll-track: #071a25;
-  --scroll-thumb: #1d3c4e;
-  --scroll-thumb-hover: #2f566a;
-  /* Reserved width for the persistent desktop SideNav (components/SideNav.tsx),
-     0 by default so every element that pads/positions against it (the header,
-     main, the footer ad zone, the footer itself, CinematicHero's full-bleed
-     breakout) is a no-op below the breakpoint where SideNav actually renders.
-     Read via `var(--sidenav-w)` rather than a Tailwind `lg:` prefix on each
-     consumer so ALL of them share exactly one breakpoint decision —
-     SideNav.tsx's own `hidden lg:flex` and the media query below must always
-     agree, or the panel either overlaps un-padded content or leaves a dead
-     gap. tests/sidenav.test.ts pins both against the same "1024px" value.
-
-     ONE WIDTH, ONE BREAKPOINT, since 2026-09-21. There used to be two rail
-     modes — a 4rem icon strip and a 17rem list — chosen by a `data-sidenav`
-     attribute stamped before first paint from a cookie, with a chevron and a
-     `[` shortcut to flip between them. That whole mechanism is gone
-     ("the collapsible option is actually, there's no point — have the default
-     as uncollapsed"), and with it the boot script, the cookie, the
-     `.sidenav-expanded`/`.sidenav-collapsed` display toggles and the flyouts
-     the icon mode needed. The rail is simply the list now. */
-  --sidenav-w: 0px;
+  --scroll-track: #111215;
+  --scroll-thumb: #2c2e35;
+  --scroll-thumb-hover: #3e4149;
   /* Height of the native AdMob banner inside the Capacitor shell — see the
      native-app rule further down. 0 on the web, where there is no banner. */
   --native-banner-h: 0px;
-}
-
-@media (min-width: 1024px) {
-  :root {
-    --sidenav-w: 17rem;
-  }
 }
 
 /* ── Palette: LIGHT ──────────────────────────────────────────────────────
@@ -124,8 +99,8 @@
   --c-ink-800: 219 229 234;
   --c-ink-700: 195 210 218;
   --c-ink-600: 165 185 196;
-  /* #EF7D00 is 2.6:1 on white; links take a burnt orange (5.07:1 on ink-850). */
-  --c-brand-400: 163 76 0;
+  /* #1EA65C is too light on white; links take the pre-rebrand dark green #157A45. */
+  --c-brand-400: 21 122 69;
   --c-slate-100: 15 23 42;
   --c-slate-200: 30 41 59;
   --c-slate-300: 51 65 85;
@@ -160,7 +135,7 @@
   --page-bg: #f2f6f8;
   --page-fg: #061a24;
   /* The same gold-to-orange, a step darker so the logo holds on white. */
-  --rc-flame: linear-gradient(180deg, #b8862a 0%, #e06f00 58%, #e06f00 100%);
+  --rc-flame: linear-gradient(180deg, #1ea65c 0%, #188a4c 58%, #188a4c 100%);
   --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.1);
   --shadow-glow: 0 4px 12px rgba(16, 24, 40, 0.12);
   /* A soft 12px lift, not the dark theme's 30px black drop: that one measured a
@@ -282,6 +257,21 @@ h1 {
   outline-offset: 2px;
 }
 
+/* Breadcrumb links (every `nav[aria-label="Breadcrumb"]`: components/Breadcrumbs.tsx and the pages that write their
+   own). A crumb was a 16px-tall line of 12px text with 6px between it and the next: 24px is the floor for a mouse, 40px
+   for a finger (2026-11-14). The words, the trail and its JSON-LD are untouched. */
+nav[aria-label="Breadcrumb"] a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+@media (pointer: coarse) {
+  nav[aria-label="Breadcrumb"] a {
+    min-height: 40px;
+    padding-inline: 2px;
+  }
+}
+
 /* Skip rendering off-screen card tiles so a long infinite-scroll grid stays smooth
    (the browser only lays out / paints tiles near the viewport). */
 .cv-auto {
@@ -339,16 +329,17 @@ html {
   background-color: #caa85a;
 }
 :root[data-theme="light"] .bg-gold\/85 {
-  background-color: rgb(202 168 90 / 0.85);
+  background-color: rgb(var(--c-gold) / 0.85);
 }
 :root[data-theme="light"] .bg-brand-400 {
-  background-color: #f29733;
+  background-color: #34d17e;
 }
 /* .btn-primary's hover shade is brand-400, which the light palette darkens for
    link legibility — dark ink on burnt orange would be 3:1. Hover to the
    official lighter orange instead, as in the dark theme. */
+:root[data-theme="light"] .btn-tcg { color: #fff; }
 :root[data-theme="light"] .btn-primary:hover {
-  background-color: #f29733;
+  background-color: #34d17e;
 }
 /* The buy button's light hover, as the green primary button had it. */
 :root[data-theme="light"] .btn-buy:hover {
@@ -372,8 +363,10 @@ html {
 }
 
 @layer components {
+  /* THE CONTENT COLUMN: 1200px, centred (owner, 2026-11-13, DECISIONS.md "Minimal redesign"). It was 1400px beside a
+     17rem rail; with the rail gone a narrower column keeps lines readable and leaves air at the sides. */
   .container-app {
-    @apply mx-auto w-full max-w-[1400px] px-4 sm:px-6;
+    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6;
   }
   /* min-h-11 = 44px, the Apple HIG / Google mobile-usability tap-target floor.
      px-4 py-2 at 14px text laid out at 37px tall, which the 375px audit flagged
@@ -382,12 +375,12 @@ html {
   .btn {
     @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-[background-color,border-color,color,box-shadow,transform] duration-fast active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 aria-busy:pointer-events-none aria-busy:opacity-70;
   }
-  /* Primary action: flat, solid Riftbound orange (#EF7D00) — the one accent.
+  /* Primary action: flat, solid RiftCompare green (#1EA65C) — the one accent.
      No gradient/glow: the official buttons are flat too. */
-  /* Dark ink on the orange, not white. White on #EF7D00 measures 2.6:1 — a
+  /* Dark ink on the green, not white. White on #1EA65C measures 3.15:1 — a
      BRIGHT accent takes dark text, as the official buttons set it (navy on
      orange). The near-black teal ink measures 6.8:1, and the hover lightens to
-     brand-400, #F29733 (8.3:1), the official hover shade. */
+     brand-400, #34D17E. */
   .btn-primary {
     @apply btn bg-brand-500 text-ink-950 hover:bg-brand-400;
   }
@@ -396,6 +389,15 @@ html {
      `buy`), so the buttons that earn are exactly as they were. */
   .btn-buy {
     @apply btn bg-buy text-ink-950 hover:bg-buy-400;
+  }
+  /* Amazon's own action (owner, 2026-11-18): a calm amber with DARK ink in both themes, so the Amazon row is never mistaken for the
+     orange brand button, the green store button or the eBay and TCGplayer blues. Fixed hexes; tests/amazon-button.test.ts. */
+  .btn-amazon {
+    @apply btn border border-[#B7791F] bg-[#F5A524] text-[#111111] hover:bg-[#DC8A0B];
+  }
+  /* TCGplayer's button (owner, 2026-11-12): blue, white text, so the marketplace row is picked out by its button alone. */
+  .btn-tcg {
+    @apply btn bg-[#1d4ed8] text-white hover:bg-[#2563eb];
   }
   .btn-ghost {
     @apply btn border border-ink-700 bg-ink-850 text-slate-200 hover:border-ink-600 hover:bg-ink-800;
@@ -489,30 +491,12 @@ html {
      rename across all of them would be churn for no behaviour. What it no
      longer carries is --bottombar-h (gone — nothing reserves that space any
      more) or --chrome-lift (gone with the bar whose position it corrected). */
-  /* The shared corner for every bottom-left nudge (PremiumSlideIn,
-     AnnualSwitchNudge; SignupPromoPopup until its removal on 2026-09-30). It clears the phone tab bar's space
-     below lg and, since 2026-09-21, clears the DESKTOP RAIL from lg up:
-     those cards are `left-4`, which from 1024px put them on top of the
-     sidebar ("for any sliders (sign up and premium), it should be shifted to
-     the right so it doesn't overlap with the sidebar").
-
-     Done HERE rather than as an `lg:left-…` on each card, and that is the
-     point: tests/signup-inline.test.ts pins both to one identical
-     corner string precisely so a fix applied to one of them cannot leave the
-     other behind — which is exactly what the first attempt at this did.
-     `--sidenav-w` is 0 below lg, so the override is a no-op there and the
-     `left-4` in the shared string still decides. */
+  /* The shared corner for every bottom-left nudge (PremiumSlideIn, AnnualSwitchNudge): a plain `left-4` since the desktop
+     rail went on 2026-11-13 (it used to be pushed right of the rail from 1024px). tests/signup-inline.test.ts pins both
+     nudges to one identical corner string. */
   .above-bottombar {
     bottom: calc(var(--native-banner-h) + env(safe-area-inset-bottom, 0px) + 1rem);
   }
-  /* SCOPED TO THE LEFT-ANCHORED NUDGES, via the `left-4` they all carry. The
-     first version of this put `left` on `.above-bottombar` itself, which also
-     caught FeedbackWidget — that one is `right-4`, and giving a right-anchored
-     fixed element a `left` too stretched it across the whole viewport
-     (measured: 1136px wide instead of 114px). Matching on `.left-4` is what
-     makes "left-anchored" expressible in CSS at all, and the two nudges are
-     pinned to that exact class string by tests/signup-inline.test.ts, so the
-     set this applies to cannot quietly drift. */
   /* The card page's sticky buy bar (CardMobileBuy, 2026-09-26) sits on the
      native-banner line; while it shows, the corner launchers lift above it. */
   .buybar {
@@ -523,9 +507,6 @@ html {
     body[data-rc-buybar] .above-bottombar {
       bottom: calc(var(--native-banner-h) + env(safe-area-inset-bottom, 0px) + 4.75rem);
     }
-  }
-  .above-bottombar.left-4 {
-    left: calc(var(--sidenav-w) + 1rem);
   }
   /* A nudge that was ALREADY showing yields to any Dialog or nav menu opened after
      it. z-[70] (Z.nudge) outranks z-overlay (60), which QuickView, SealedQuickView
@@ -681,14 +662,14 @@ html {
     height: 1px;
     flex: 1;
   }
-  .rb-divider::before { background-image: linear-gradient(90deg, transparent, #ef7d00); }
-  .rb-divider::after { background-image: linear-gradient(270deg, transparent, #ef7d00); }
+  .rb-divider::before { background-image: linear-gradient(90deg, transparent, #1ea65c); }
+  .rb-divider::after { background-image: linear-gradient(270deg, transparent, #1ea65c); }
   .rb-divider > i {
     width: 9px;
     height: 9px;
     transform: rotate(45deg);
-    border: 2px solid #ef7d00;
-    outline: 1px solid #ef7d00;
+    border: 2px solid #1ea65c;
+    outline: 1px solid #1ea65c;
     outline-offset: 2px;
   }
 }
@@ -697,6 +678,25 @@ html {
   /* Flat terminal panel: hairline border, square-ish corners, quiet elevation. */
   .card-surface {
     @apply rounded-lg border border-ink-800 bg-ink-900 shadow-card transition-colors duration-150;
+  }
+  /* Card tile (CardTile.tsx) and its watch icon (PriceWatchButton.tsx): one short class each
+     instead of the same utility list on every tile. A homepage draws 64 tiles, so the lists
+     were ~30 KB of its HTML and payload (site review X2, 2026-11-10). Same utilities; after .card-surface so its transition does not win. */
+  .ct-tile {
+    @apply relative flex h-full flex-col overflow-hidden transition-[transform,box-shadow,border-color] duration-base ease-out motion-safe:hover:-translate-y-0.5 hover:border-ink-600 hover:shadow-glow focus-within:border-brand-500/60 active:translate-y-0;
+  }
+  .ct-art {
+    @apply h-full w-full transition-transform duration-slow ease-out motion-safe:group-hover:scale-[1.03];
+  }
+  .ct-count {
+    @apply shrink-0 whitespace-nowrap text-right text-[11px] font-semibold text-brand-400;
+  }
+  /* Mega-menu links (HeaderMegaMenu.tsx): on every page. */
+  .mm-link {
+    @apply block whitespace-nowrap rounded-md px-2 py-1.5 text-sm text-slate-200 hover:bg-ink-800 hover:text-white focus-visible:bg-ink-800 focus-visible:text-white;
+  }
+  .wb-off {
+    @apply border-ink-600 bg-ink-950/80 text-slate-300 hover:border-gold/50 hover:text-gold;
   }
   .chip {
     @apply inline-flex items-center gap-1 rounded px-2.5 py-0.5 text-xs font-medium;
@@ -744,11 +744,18 @@ html {
    when the site is running inside the iOS/Android shell.
    --------------------------------------------------------------------------- */
 
-/* The native AdMob banner's height, folded into --native-banner-h so the body
-   padding below and the bottom bar's own position (bottom-[var(--native-banner-h)])
-   stack rather than fight — the tab bar sits ABOVE the banner, not under it. */
-html.capacitor-native.has-native-banner {
-  --native-banner-h: 64px;
+/* The native AdMob banner is gone (2026-11-19: it ran on Google's test ids and earned nothing); the app shows the phone site's
+   bottom nav and ad strip instead, so --native-banner-h stays 0 and the body padding below is just the safe area. */
+
+/* Inside the Android app: no way to buy Premium (Google Play's payments policy; owner, 2026-11-19), and no promo for the app
+   it is already running in. /premium and /premium/start are covered by AppPremiumNotice. */
+html.capacitor-native a[href="/premium"],
+html.capacitor-native a[href^="/premium?"],
+html.capacitor-native a[href^="/premium#"],
+html.capacitor-native a[href^="/premium/start"],
+html.capacitor-native a[href="/android"],
+html.capacitor-native a[href^="/android?"] {
+  display: none !important;
 }
 
 /* Reserve space at the bottom for the native AdMob banner (the Capacitor
@@ -865,13 +872,11 @@ body {
    animated must be declared before it. Keep that ordering for whatever lands
    here next. */
 
-/* A returning paid member (the rc_adfree hint, stamped on <html> before first
-   paint by lib/ad-free-boot.ts): the site's own ad placements are hidden from
-   the first byte instead of showing until /api/me answers. Each placement also
-   renders nothing once React knows the viewer is ad-free. */
-:root[data-adfree] [data-ad-placement] {
-  display: none !important;
-}
+/* REMOVED (owner, 2026-12-02): the rule that hid every [data-ad-placement]
+   under :root[data-adfree]. Premium members see all ads, so no selector may
+   hide an ad placement for a paying member. The placements carry no
+   data-ad-placement marker any more either, so there is nothing left for such
+   a rule to hide. */
 
 /* Google's own ad slots never leave a blank hole (2026-10-16, owner, a phone
    screenshot of /au with ~460px of nothing between the header and the hero:
@@ -883,10 +888,10 @@ body {
       This selector is Google's documented fix (AdSense Help 10762946). It
       matches only once AdSense has answered "unfilled", never a slot still
       waiting to fill, so it cannot stop an ad from loading.
-   2. A slot while ad requests are paused (an ad-free member, the arcade, a
-      phone's list builders: lib/ad-free-boot.ts stamps data-ads-paused with
-      the pause). If Auto ads placed a slot before the pause took hold, it
-      waits for a request that never comes. A filled ad is never hidden. */
+   2. A slot while ad requests are paused (the arcade, a phone's list
+      builders: lib/ad-free-boot.ts stamps data-ads-paused with the pause).
+      If Auto ads placed a slot before the pause took hold, it waits for a
+      request that never comes. A filled ad is never hidden. */
 ins.adsbygoogle[data-ad-status="unfilled"],
 :root[data-ads-paused] ins.adsbygoogle:not([data-ad-status="filled"]) {
   display: none !important;
@@ -927,9 +932,9 @@ ins.adsbygoogle[data-ad-status="unfilled"],
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    rgb(239 125 0 / 0.34) 38deg,
+    rgb(30 166 92 / 0.34) 38deg,
     transparent 92deg,
-    rgb(215 166 62 / 0.24) 150deg,
+    rgb(106 240 166 / 0.24) 150deg,
     transparent 205deg,
     rgb(56 189 248 / 0.18) 268deg,
     transparent 330deg
@@ -955,7 +960,7 @@ ins.adsbygoogle[data-ad-status="unfilled"],
     background-size: 260% 100%, 100% 100%;
     background-repeat: no-repeat;
     background-position: 170% 0, 0 0;
-    filter: drop-shadow(0 0 16px rgb(239 125 0 / 0.35));
+    filter: drop-shadow(0 0 16px rgb(30 166 92 / 0.35));
     animation: rb-flame-sheen 7s ease-in-out 1.2s infinite;
   }
   :root[data-theme="light"] .rb-flame-live {
@@ -982,7 +987,7 @@ ins.adsbygoogle[data-ad-status="unfilled"],
   inset: -3px;
   z-index: -1;
   border-radius: 9px;
-  background: conic-gradient(from var(--rb-aura), rgb(239 125 0 / 0.0), rgb(239 125 0 / 0.75), rgb(215 166 62 / 0.5), rgb(56 189 248 / 0.35), rgb(239 125 0 / 0.0) 70%, rgb(239 125 0 / 0.0));
+  background: conic-gradient(from var(--rb-aura), rgb(30 166 92 / 0.0), rgb(30 166 92 / 0.75), rgb(106 240 166 / 0.5), rgb(56 189 248 / 0.35), rgb(30 166 92 / 0.0) 70%, rgb(30 166 92 / 0.0));
   filter: blur(8px);
   opacity: 0.55;
   transition: opacity 200ms ease;
@@ -1003,7 +1008,62 @@ ins.adsbygoogle[data-ad-status="unfilled"],
 }
 .rb-glow-hover:hover,
 .rb-glow-hover:focus-visible {
-  box-shadow: 0 0 0 1px rgb(239 125 0 / 0.35), 0 0 18px rgb(239 125 0 / 0.28);
+  box-shadow: 0 0 0 1px rgb(30 166 92 / 0.35), 0 0 18px rgb(30 166 92 / 0.28);
+}
+
+/* THE HERO'S ENTRANCE AND ITS WAYS IN (2026-11-13, DECISIONS.md "Minimal redesign").
+     .rb-rise   a part of the hero rises into place, each one 80ms after the one before (--rise is its
+                place in the order). Never the h1: it is the LCP element and paints at once. `backwards`,
+                so a part that has arrived carries no transform (one would trap the search's dropdown in
+                a stacking context). Off under prefers-reduced-motion.
+     .rb-way    one of the six doors under the search: a line icon over a label; it lifts on hover. */
+@media (prefers-reduced-motion: no-preference) {
+  .rb-rise {
+    animation: rb-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    animation-delay: calc(var(--rise, 0) * 80ms + 60ms);
+  }
+}
+@keyframes rb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.rb-way {
+  display: flex;
+  min-height: 4.5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px solid rgb(var(--c-ink-700) / 0.8);
+  border-radius: 0.875rem;
+  background: rgb(var(--c-ink-900) / 0.55);
+  padding: 0.6rem 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: rgb(var(--c-slate-200));
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+.rb-way svg {
+  color: rgb(var(--c-brand-400));
+}
+.rb-way:hover,
+.rb-way:focus-visible {
+  border-color: rgb(var(--c-brand-400) / 0.6);
+  background: rgb(var(--c-ink-800) / 0.8);
+  color: rgb(var(--c-white, 255 255 255));
+}
+@media (min-width: 640px) {
+  .rb-way {
+    font-size: 0.8125rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rb-way:hover {
+    transform: translateY(-2px);
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -1114,23 +1174,23 @@ ins.adsbygoogle[data-ad-status="unfilled"],
     transparent 0deg,
     rgb(139 92 246 / 0.38) 40deg,
     transparent 95deg,
-    rgb(239 125 0 / 0.3) 155deg,
+    rgb(30 166 92 / 0.3) 155deg,
     transparent 210deg,
     rgb(125 211 252 / 0.16) 270deg,
     transparent 330deg
   );
 }
 :root[data-season="halloween"] .rb-flame-live {
-  filter: drop-shadow(0 0 14px rgb(239 125 0 / 0.5)) drop-shadow(0 0 30px rgb(139 92 246 / 0.4));
+  filter: drop-shadow(0 0 14px rgb(30 166 92 / 0.5)) drop-shadow(0 0 30px rgb(139 92 246 / 0.4));
 }
 /* The R mark flickers like a jack-o'-lantern, sitewide, while it lasts. */
 :root[data-season="halloween"] .rb-mark {
   animation: rb-lantern 3.4s ease-in-out infinite;
 }
 @keyframes rb-lantern {
-  0%, 100% { filter: drop-shadow(0 0 3px rgb(239 125 0 / 0.55)); }
-  42% { filter: drop-shadow(0 0 7px rgb(239 125 0 / 0.85)); }
-  48% { filter: drop-shadow(0 0 2px rgb(239 125 0 / 0.35)); }
+  0%, 100% { filter: drop-shadow(0 0 3px rgb(30 166 92 / 0.55)); }
+  42% { filter: drop-shadow(0 0 7px rgb(30 166 92 / 0.85)); }
+  48% { filter: drop-shadow(0 0 2px rgb(30 166 92 / 0.35)); }
   56% { filter: drop-shadow(0 0 8px rgb(255 170 60 / 0.9)); }
 }
 :root[data-season="halloween"] .rb-nocturne {
@@ -1172,20 +1232,16 @@ ins.adsbygoogle[data-ad-status="unfilled"],
 }
 :root[data-theme="light"] .rb-nocturne b { color: #2e1065; }
 :root[data-theme="light"] .rb-nocturne span { color: #5b21b6; }
-/* Set dressing (HalloweenDecor.tsx, SideNav): cobwebs in the hero's top
-   corners and the rail's, candlelit jack-o'-lanterns in the hero's bottom
-   corners. The web is a mask (public/brand/cobweb.svg) so each theme tints it;
-   the left one starts where the rail ends (--sidenav-w), not under it. */
-.rb-decor,
-.rb-rail-web {
+/* Set dressing (HalloweenDecor.tsx): cobwebs in the hero's top corners, candlelit
+   jack-o'-lanterns in its bottom corners. The web is a mask
+   (public/brand/cobweb.svg) so each theme tints it. */
+.rb-decor {
   display: none;
 }
-:root[data-season="halloween"] .rb-decor,
-:root[data-season="halloween"] .rb-rail-web {
+:root[data-season="halloween"] .rb-decor {
   display: block;
 }
-.rb-web,
-.rb-rail-web {
+.rb-web {
   position: absolute;
   top: 0;
   aspect-ratio: 1;
@@ -1198,20 +1254,13 @@ ins.adsbygoogle[data-ad-status="unfilled"],
   width: clamp(92px, 13vw, 200px);
 }
 .rb-web-l {
-  left: var(--sidenav-w);
+  left: 0;
 }
-.rb-web-r,
-.rb-rail-web {
+.rb-web-r {
   right: 0;
   transform: scaleX(-1);
 }
-.rb-rail-web {
-  width: 76px;
-  z-index: 1;
-  background-color: rgb(225 220 255 / 0.22);
-}
-:root[data-theme="light"] .rb-web,
-:root[data-theme="light"] .rb-rail-web {
+:root[data-theme="light"] .rb-web {
   background-color: rgb(60 40 110 / 0.3);
 }
 .rb-pumpkins {
@@ -1222,7 +1271,7 @@ ins.adsbygoogle[data-ad-status="unfilled"],
   gap: 4px;
 }
 .rb-pumpkins-l {
-  left: calc(var(--sidenav-w) + 14px);
+  left: 14px;
 }
 .rb-pumpkins-r {
   right: 14px;
@@ -1282,11 +1331,81 @@ ins.adsbygoogle[data-ad-status="unfilled"],
    Christmas (data-season="christmas", lib/season.ts; 1 November to Boxing Day).
    Owner, 2026-11-08: the first Christmas look (snow, lights, trees, Santa hats,
    candy-cane stripes, palette swaps) was "a bit too much: the theme must match
-   the domain". So the season is ONE quiet touch: the gifts line (.xmas-pill),
-   drawn in the site's own colours (it inherits them through currentColor).
-   No snow, lights, art, hats, stripes or palette change: the site looks like
-   itself. Hidden unless <html> carries the attribute, so it ends on its own.
+   the domain". Owner, 2026-11-12: "more festive again". So the season is a few
+   TASTEFUL ACCENTS, all CSS from the attribute (CHRISTMAS_FESTIVE_LAYER in
+   lib/season.ts is the one off switch): a gift-guide banner on the home page
+   (.xmas-banner), a 3px two-tone cranberry/pine hairline across the top of the
+   page, and the same two colours as tokens on the gifts pill and the sale
+   strip. No snow, lights, art, hats, stripes, palette swap, motion or image:
+   the site still looks like itself. Hidden unless <html> carries the
+   attribute, so it ends on its own.
    --------------------------------------------------------------------------- */
+:root[data-season="christmas"] {
+  --xmas-red: #d1435c;
+  --xmas-pine: #2f8a63;
+  --xmas-pine-fg: #6fcf9f;
+}
+:root[data-season="christmas"][data-theme="light"] {
+  --xmas-red: #a11d33;
+  --xmas-pine: #1f6b4a;
+  --xmas-pine-fg: #1f6b4a;
+}
+:root[data-season="christmas"][data-xmas-layer]::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 60;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--xmas-red) 50%, var(--xmas-pine) 50%);
+}
+:root[data-season="christmas"][data-xmas-layer] [data-holiday-strip] {
+  box-shadow: inset 3px 0 0 var(--xmas-red);
+  border-bottom-color: color-mix(in srgb, var(--xmas-pine) 50%, transparent);
+}
+:root[data-season="christmas"][data-xmas-layer] .rb-gifts {
+  border-color: color-mix(in srgb, var(--xmas-pine) 55%, transparent);
+  box-shadow: inset 3px 0 0 var(--xmas-red);
+}
+.xmas-banner-row {
+  display: none;
+}
+:root[data-season="christmas"] .xmas-banner-row {
+  display: flex;
+}
+.xmas-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.25rem;
+  border: 1px solid color-mix(in srgb, var(--xmas-pine) 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  padding: 0.3rem 0.85rem 0.3rem 0.7rem;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: inherit;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+.xmas-banner:hover,
+.xmas-banner:focus-visible {
+  border-color: color-mix(in srgb, var(--xmas-pine) 80%, transparent);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.xmas-banner svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--xmas-red);
+}
+.xmas-banner b {
+  font-weight: 600;
+}
+.xmas-banner-go {
+  flex: none;
+  font-weight: 600;
+  color: var(--xmas-pine-fg);
+}
 .xmas-only {
   display: none !important;
 }
@@ -1323,6 +1442,44 @@ ins.adsbygoogle[data-ad-status="unfilled"],
   opacity: 0.75;
 }
 /* xmas-common:end */
+
+/* xmas-logo:start (the same block on every Compare site) */
+/* ---------------------------------------------------------------------------
+   Christmas logo (owner, 2026-11-20: "put a Santa hat on top of the logos for all
+   of our websites, and add some decorations here and there, like some Christmas
+   lights … and Santa Claus"). A Santa hat on the logo mark (.xmas-cap), and a small Santa on the
+   home page's gift-guide line (.xmas-banner / .xmas-guide). CSS only: three small inline SVGs,
+   no request, no script, no motion, nothing in the flow (absolute and
+   pointer-events none, so no layout shift and no click is ever caught).
+   Same switch as the festive layer: CHRISTMAS_FESTIVE_LAYER in lib/season.ts
+   (data-xmas-layer on <html>), and the season window ends it by itself on
+   27 December. Remove after New Year: delete this block and the xmas-cap class.
+   --------------------------------------------------------------------------- */
+:root[data-season="christmas"][data-xmas-layer] .xmas-cap {
+  position: relative;
+}
+:root[data-season="christmas"][data-xmas-layer] .xmas-cap::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: -16%;
+  top: -34%;
+  width: 74%;
+  aspect-ratio: 64 / 56;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 56'%3E%3Cpath d='M9 43C11 27 21 10 37 7c10-2 18 3 22 12 1 3 1 6 0 8-3-5-8-8-13-6 3 6 6 14 8 22z' fill='%23d42a3c'/%3E%3Cpath d='M37 7c-9 4-16 15-19 31' fill='none' stroke='%239e1527' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3Ccircle cx='58' cy='29' r='6.2' fill='%23fff' stroke='%23c9ced6' stroke-width='1.2'/%3E%3Crect x='4' y='39.5' width='55' height='13' rx='6.5' fill='%23fff' stroke='%23c9ced6' stroke-width='1.2'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: rotate(-18deg);
+}
+:root[data-season="christmas"][data-xmas-layer] .xmas-banner::before,
+:root[data-season="christmas"][data-xmas-layer] .xmas-guide::before {
+  content: "";
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M8 18C9 9 16 3 25 4c6 1 9 5 10 9-3-2-6-2-8 0 1 2 2 4 2 6z' fill='%23d42a3c'/%3E%3Ccircle cx='35' cy='14' r='3.4' fill='%23fff'/%3E%3Ccircle cx='20' cy='24' r='9' fill='%23f6c9a8'/%3E%3Cpath d='M10 25c0 9 4 14 10 14s10-5 10-14c-3 3-6 4-10 4s-7-1-10-4z' fill='%23fff' stroke='%23d6dae0' stroke-width='.8'/%3E%3Crect x='6' y='16' width='28' height='6' rx='3' fill='%23fff' stroke='%23d6dae0' stroke-width='.8'/%3E%3Ccircle cx='16.5' cy='24' r='1.2' fill='%233a2a22'/%3E%3Ccircle cx='23.5' cy='24' r='1.2' fill='%233a2a22'/%3E%3Ccircle cx='20' cy='27' r='1.8' fill='%23e8857a'/%3E%3Cpath d='M16 30c2.5 1.6 5.5 1.6 8 0' fill='none' stroke='%23c9ced6' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* xmas-logo:end */
+
 
 /* The R mark's host span (BrandLogo). */
 .rb-mark-host {
@@ -1415,8 +1572,8 @@ ins.adsbygoogle[data-ad-status="unfilled"],
   50% { filter: drop-shadow(0 0 8px rgb(243 212 136 / 0.75)); }
 }
 @keyframes premium-cta-glow-hover {
-  0%, 100% { filter: drop-shadow(0 0 6px rgb(243 212 136 / 0.8)) drop-shadow(0 0 12px rgb(202 168 90 / 0.4)); }
-  50% { filter: drop-shadow(0 0 9px rgb(255 240 190 / 0.95)) drop-shadow(0 0 18px rgb(202 168 90 / 0.55)); }
+  0%, 100% { filter: drop-shadow(0 0 6px rgb(243 212 136 / 0.8)) drop-shadow(0 0 12px rgb(var(--c-gold) / 0.4)); }
+  50% { filter: drop-shadow(0 0 9px rgb(255 240 190 / 0.95)) drop-shadow(0 0 18px rgb(var(--c-gold) / 0.55)); }
 }
 /* Light theme: the palette's text gold, and a warmer, smaller glow so the label
    keeps its 5.58:1 on the white header (the highlight dips to 3.59:1 as it
@@ -1640,24 +1797,33 @@ ins.adsbygoogle[data-ad-status="unfilled"],
   --fm-radius: 12px;
 }
 
-/* ── The side rails (components/SideRails.tsx; owner, 2026-11-06) ───────────
-   DexCompare's and MTG Compare's layout: from 1280px (every regular 16:9 and
-   16:10 screen) every content column (container-app: main, the ad zone and the
-   footer) is a little thinner, leaving 160px on each side (a 136px rail and a
-   12px gutter either side of it) for an eBay rail beside the navigation rail
-   and a TCGplayer rail at the right. Pure CSS, the same on the server and in
-   the browser, so nothing shifts when the rails mount. Ad-free members get no
-   rails and keep the full width (data-adfree is set before first paint). */
-@media (min-width: 1280px) {
-  :root:not([data-adfree]) .container-app { max-width: min(1400px, calc(100% - 320px)); }
-}
-.rail-scroll { scrollbar-width: thin; scrollbar-color: rgb(var(--c-ink-700, 51 65 85)) transparent; }
-
-
-/* The phone dock (AdDock.tsx: the side rails' tiles in a bar along the foot of a screen under 1280px) is showing: the corner
+/* The phone dock (AdDock.tsx: eBay and TCGplayer tiles in a bar along the foot of a screen under 1280px) is showing: the corner
    buttons lift above it, as they do for the card page's buy bar. */
 html[data-ad-dock] .above-bottombar {
   bottom: calc(var(--native-banner-h, 0px) + env(safe-area-inset-bottom, 0px) + 4.75rem);
+}
+
+/* A hub page's intro on a phone (components/HubIntro.tsx, 2026-11-13): the first paragraph is three lines until "Read more" is
+   opened, so the products are on the first screen or just under it. Only where a closed "Read more" follows it: an intro of one
+   paragraph is never cut, and a browser without :has() drops this rule and shows the paragraph whole. The words are in the HTML
+   either way. */
+@media (max-width: 639px) {
+  [data-hub-intro]:has(> details:not([open])) > p:first-child {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+}
+/* Wider screens: one line plus "How it works" (owner's UX review, 2026-11-24, P1 14: "limit this to one line plus a 'How it
+   works' link"). Two lines on a phone above, one here; opening "How it works" shows everything. */
+@media (min-width: 640px) {
+  [data-hub-intro]:has(> details:not([open])) > p:first-child {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+  }
 }
 
 /* The header's "Try Premium" callout (PricingNudge, 2026-10-25): slides in under
@@ -1687,11 +1853,551 @@ html[data-ad-dock] .above-bottombar {
 .pricing-nudge-arrow {
   animation: pricing-nudge-bob 1.1s ease-in-out infinite;
 }
+/* The phone bottom nav (components/BottomNav.tsx; owner, 2026-11-18, ported from TCG Prices). Fixed to the foot of the screen with NO
+   position arithmetic (DECISIONS.md "The mobile bottom tab bar is deleted", 2026-09-18, is why): it moves on transform only, is opaque
+   (a blur on a fixed bar repaints every scroll frame on a phone) and sits above the native banner line like the buy bar. */
+.bn { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: rgb(var(--c-ink-950)); border-top: 1px solid rgb(var(--c-ink-700)); padding-bottom: env(safe-area-inset-bottom); contain: layout paint; will-change: transform; transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0s; transform: translateY(0); }
+.bn[data-bottomnav-bar="hidden"] { transform: translateY(100%); visibility: hidden; transition: transform 0.22s cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 0.22s; }
+.bn-row { display: flex; align-items: stretch; margin: 0 auto; max-width: 640px; padding: 0; list-style: none; }
+.bn-cell { display: flex; flex: 1 1 0; min-width: 0; }
+.bn-tab { position: relative; display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 56px; min-width: 0; font-size: 11px; font-weight: 600; line-height: 1; color: rgb(var(--c-slate-400)); background: transparent; border: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent; outline-offset: -3px; }
+.bn-ico { position: relative; display: inline-flex; transition: transform 0.12s ease-out; }
+.bn-tab:active { color: rgb(var(--c-slate-100)); background: rgb(var(--c-ink-850)); }
+.bn-tab:active .bn-ico { transform: scale(0.88); }
+.bn-tab[aria-current="page"] { color: rgb(var(--c-brand-400)); }
+.bn-tab[aria-current="page"]::before { content: ""; position: absolute; top: 0; left: 24%; right: 24%; height: 2px; border-radius: 0 0 2px 2px; background: rgb(var(--c-brand-400)); }
+.bn-tab[aria-current="page"] .bn-ico { transform: translateY(-1px); }
+/* Members (BottomNav data-member, 2026-11-18): a thin gold line along the top of the bar, their Premium mark. No blur, no layout change. */
+.bn[data-member] { border-top-color: rgb(234 179 8 / 0.55); }
+.bn-badge { position: absolute; right: -10px; top: -6px; min-width: 16px; padding: 0 4px; border-radius: 999px; background: rgb(var(--c-brand-400)); color: rgb(var(--c-ink-950)); font-size: 10px; font-weight: 700; line-height: 16px; text-align: center; }
+/* Room under the footer while the visitor has the bar, on top of the native banner's reservation (never in place of it). */
+html[data-bottomnav-on] body { padding-bottom: calc(var(--native-banner-h, 0px) + var(--bn-space) + 8px); }
+/* While it shows, the corner buttons (feedback, rating card, toasts) lift above it, as they do for the buy bar and the ad dock. */
+html[data-bottomnav] .above-bottombar { bottom: calc(var(--native-banner-h, 0px) + var(--bn-space) + 16px); }
+
+/* The dock A/B (lib/dock-arm.ts, 2026-11-18): in the "on" arm the phone dock stays up while the bottom nav shows, lifted just above it
+   (the nav is 56px plus its 1px border; the dock's own safe-area padding sits under the nav). Moved with `translate` only (CLS 0). */
+html [data-dock-stack] { transition: transform 0.2s ease-out, translate 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+html[data-bottomnav] [data-dock-stack] { translate: 0 calc(-1 * var(--bn-space) - 4px); padding-bottom: 6px; z-index: 29; }
+/* The floating pill (owner, 2026-11-18, after Catchback's): the bar floats above the screen's foot with a small gap, rounded ends,
+   so the home indicator and the device's safe area never touch it. --bn-space is everything it takes from the bottom of the screen;
+   the ad dock (data-dock-stack) and the nudges stack above it. Geometry only: colours stay the site's own. */
+:root { --bn-h: 54px; --bn-gap: max(8px, calc(env(safe-area-inset-bottom) - 14px)); --bn-space: calc(var(--bn-h) + var(--bn-gap)); }
+.bn { left: 12px; right: 12px; bottom: var(--bn-gap); max-width: 460px; margin: 0 auto; padding: 0 4px; border: 1px solid rgb(var(--c-ink-700)); border-radius: 999px; box-shadow: 0 10px 28px rgb(0 0 0 / 0.22), 0 2px 6px rgb(0 0 0 / 0.1); overflow: hidden; }
+.bn[data-bottomnav-bar="hidden"] { transform: translateY(calc(100% + var(--bn-gap) + 24px)); }
+.bn-tab { height: 52px; border-radius: 999px; }
+.bn-tab[aria-current="page"]::before { top: 4px; left: 32%; right: 32%; border-radius: 2px; }
+.bn[data-member] { border-color: rgb(234 179 8 / 0.55); }
+@media (prefers-reduced-motion: reduce) { html [data-dock-stack] { transition: none; } }
+
+
+/* The ad-look A/B (lib/ad-look.ts, owner 2026-11-18: "more attractive … more decorated and more highlighted so people can actually
+   click on them"). Look "b" only; look "a" is everything above, unchanged. Each sponsored unit wears its brand's own colours (eBay's
+   four-colour stripe and blue button, TCGplayer's blue), a filled button with a slow shine, a lift on hover. Paint only: no size,
+   position, timing, label or content changes (CLS 0), and every motion stops under reduced motion. */
+html[data-adlook="b"] {
+  --al-ebay: #0064d2;
+  --al-ebay-stripe: linear-gradient(90deg, #e53238 0 25%, #0064d2 25% 50%, #f5af02 50% 75%, #86b817 75% 100%);
+  --al-tcg: #1f6fe5;
+  --al-tcg-stripe: linear-gradient(90deg, #0b2c6b, #1f6fe5 55%, #5fa0ff);
+}
+html[data-adlook="b"] aside[aria-label^="Sponsored"] {
+  position: relative;
+  border-color: color-mix(in srgb, var(--al-c, var(--al-ebay)) 50%, transparent);
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--al-c, var(--al-ebay)) 16%, transparent), transparent 75%);
+  box-shadow: 0 10px 28px -14px color-mix(in srgb, var(--al-c, var(--al-ebay)) 55%, transparent);
+}
+html[data-adlook="b"] aside[aria-label^="Sponsored"][aria-label*="eBay"] { --al-c: var(--al-ebay); --al-s: var(--al-ebay-stripe); }
+html[data-adlook="b"] aside[aria-label^="Sponsored"][aria-label*="TCGplayer"] { --al-c: var(--al-tcg); --al-s: var(--al-tcg-stripe); }
+html[data-adlook="b"] aside[aria-label^="Sponsored"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--al-s, var(--al-ebay-stripe));
+  pointer-events: none;
+}
+/* The head's button: filled in the brand colour, white words, a soft glow and a shine that crosses it every few seconds. */
+html[data-adlook="b"] aside[aria-label^="Sponsored"] > div:first-child > a:is(.btn-ad, .rounded-full) {
+  position: relative;
+  overflow: hidden;
+  border-color: transparent;
+  border-radius: 9999px;
+  background: var(--al-c, var(--al-ebay));
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--al-c, var(--al-ebay)) 80%, transparent);
+}
+html[data-adlook="b"] aside[aria-label^="Sponsored"] > div:first-child > a:is(.btn-ad, .rounded-full):hover {
+  background: color-mix(in srgb, var(--al-c, var(--al-ebay)) 85%, #000);
+}
+html[data-adlook="b"] aside[aria-label^="Sponsored"] > div:first-child > a:is(.btn-ad, .rounded-full)::after,
+html[data-adlook="b"] [data-dock="shown"] .dock-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: al-shine 5.5s ease-in-out 1.5s infinite;
+  pointer-events: none;
+}
+@keyframes al-shine {
+  0%, 70% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+/* The tiles: a lift and a brand ring on hover, the price in the brand colour. */
+html[data-adlook="b"] aside[aria-label^="Sponsored"] li > a {
+  border-radius: 10px;
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+html[data-adlook="b"] aside[aria-label^="Sponsored"] li > a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--al-c, var(--al-ebay)) 45%, transparent), 0 8px 18px -10px rgb(0 0 0 / 0.35);
+}
+html[data-adlook="b"] aside[aria-label^="Sponsored"] li :is(.tabular, .num) {
+  color: color-mix(in srgb, var(--al-c, var(--al-ebay)) 65%, currentColor);
+}
+/* A head that links in words (no button): the words in the brand colour, bold. */
+html[data-adlook="b"] aside[aria-label^="Sponsored"] > div:first-child > a:not(.btn-ad, .rounded-full) {
+  color: color-mix(in srgb, var(--al-c, var(--al-ebay)) 75%, currentColor);
+  font-weight: 800;
+}
+/* The phone dock: the eBay stripe along its top edge and a filled button. */
+html[data-adlook="b"] [data-dock="shown"] {
+  border-top-color: transparent;
+  box-shadow: 0 -10px 26px -14px color-mix(in srgb, var(--al-ebay) 60%, transparent);
+}
+html[data-adlook="b"] [data-dock="shown"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--al-ebay-stripe);
+  pointer-events: none;
+}
+html[data-adlook="b"] [data-dock="shown"] .dock-cta {
+  position: relative;
+  overflow: hidden;
+  border-color: transparent;
+  background: var(--al-ebay);
+  color: #fff;
+  box-shadow: 0 4px 12px -5px color-mix(in srgb, var(--al-ebay) 80%, transparent);
+}
+/* The leave nudge: a brand stripe, a ring and a stronger shadow, so it reads as the offer it is. */
+html[data-adlook="b"] [data-leave-nudge] {
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--al-ebay) 35%, transparent);
+  box-shadow: 0 18px 40px -16px color-mix(in srgb, var(--al-ebay) 55%, transparent);
+}
+html[data-adlook="b"] [data-leave-nudge]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--al-ebay-stripe);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-adlook="b"] aside[aria-label^="Sponsored"] > div:first-child > a:is(.btn-ad, .rounded-full)::after,
+  html[data-adlook="b"] [data-dock="shown"] .dock-cta::after { animation: none; display: none; }
+  html[data-adlook="b"] aside[aria-label^="Sponsored"] li > a { transition: none; }
+  html[data-adlook="b"] aside[aria-label^="Sponsored"] li > a:hover { transform: none; }
+}
+/* The eBay-button A/B (lib/ebay-btn.ts, 2026-11-19): in arm "b" an eBay link wearing the filled site button is drawn in eBay's
+   own blue, white ink in both themes. Colour only. */
+html[data-ebaybtn="b"] a[data-ebay].btn-primary {
+  background-color: #0064d2;
+  border-color: #0064d2;
+  color: #ffffff;
+}
+html[data-ebaybtn="b"] a[data-ebay].btn-primary:hover {
+  background-color: #0079e6;
+}
+/* The eBay stand-out A/B (lib/ebay-pop.ts, 2026-11-19): in arm "pop" an eBay button is bolder and larger with a soft blue halo, and
+   the list row holding one is tinted eBay blue with a blue edge. Shape and colour only: no words, no claim, no position. */
+html[data-ebaypop="pop"] a[data-ebay]:is(.btn-primary, .btn-buy, .btn-ad) {
+  background-color: #0064d2;
+  border-color: #0064d2;
+  color: #ffffff;
+  font-weight: 800;
+  min-height: 2.75rem;
+  padding-left: 1.1rem;
+  padding-right: 1.1rem;
+  box-shadow: 0 0 0 3px rgba(0, 100, 210, 0.28), 0 4px 14px -4px rgba(0, 100, 210, 0.55);
+}
+html[data-ebaypop="pop"] a[data-ebay]:is(.btn-primary, .btn-buy, .btn-ad):hover {
+  background-color: #0079e6;
+}
+html[data-ebaypop="pop"] li:has(a[data-ebay]:is(.btn-primary, .btn-buy, .btn-ad)) {
+  background-color: rgba(0, 100, 210, 0.09);
+  box-shadow: inset 3px 0 0 #0064d2;
+}
+
+
 @media (prefers-reduced-motion: reduce) {
   .plan-glow,
   .pricing-nudge,
   .pricing-nudge-arrow {
     animation: none;
   }
+  .bn,
+  .bn[data-bottomnav-bar="hidden"],
+  .bn-ico {
+    transition: none;
+  }
 }
 
+
+
+/* The card scanner's "reading" sweep across the frame (components/scan/Viewfinder.tsx, DECISIONS.md 2026-11-19). */
+@keyframes scan-sweep {
+  from { transform: translateY(-4rem); }
+  to { transform: translateY(calc(100% + 40rem)); }
+}
+.scan-sweep { top: 0; animation: scan-sweep 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .scan-sweep { animation: none; top: 45%; }
+}
+
+/* /premium test P1 (lib/premium-ab.ts): the B block, shown only to arm B, set before paint. */
+html[data-pab1="b"] .pab1-b { display: block; }
+
+
+/* One primary action per price row (owner's UX review, 2026-11-24, P1 11): on a phone a store row keeps its price, its
+   "View" button and a small Save; the thumbs up/down (StoreVote, which sets its own inline display) step aside. */
+@media (max-width: 639px) {
+  [data-store-vote] {
+    display: none !important;
+  }
+}
+
+
+/* The gutter column (components/GutterAds.tsx, owner 2026-11-25): one slim labelled TCGplayer column in the empty right side of a wide window (light site). It
+   sits absolutely inside the layout's content wrapper (position: relative), so it starts under the header line and ends where the content ends; its card is
+   sticky under the header. Sized to the gutter beside the page's 1152px content (about 110px at 1440, at most 180px), always at least
+   14px clear of the content and of the window. Mounted only from 1440px (GUTTER_MIN), so the page column never gives up any width. */
+.gutter-ads {
+  --g: calc((100% - 1152px) / 2);
+  --gw: min(180px, calc(var(--g) - 28px));
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  width: var(--gw);
+  z-index: 10;
+}
+.gutter-ads-right { right: calc((var(--g) - var(--gw)) / 2); }
+.gutter-card {
+  position: sticky;
+  top: 88px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 150px);
+  padding: 10px;
+}
+.gutter-list {
+  display: grid;
+  gap: 12px;
+  min-height: 0;
+  flex: 1 1 auto;
+  margin-top: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+
+/* Giveaways (owner, 2026-11-22: "as nice and aesthetic ... as possible"; components/giveaway/). */
+.gw-hero {
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgb(var(--c-gold) / 0.16), transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, rgb(var(--c-brand-400) / 0.10), transparent 60%),
+    rgb(255 255 255 / 0.03);
+}
+.gw-prize { transform: rotate(-2.5deg); transition: transform 0.3s ease; }
+.gw-prize:hover { transform: rotate(0deg) scale(1.02); }
+.gw-panel { backdrop-filter: blur(6px); }
+.gw-flash { animation: gw-flash 2.4s ease-out forwards; }
+@keyframes gw-flash {
+  0% { opacity: 0; transform: translateY(6px) scale(0.9); }
+  15% { opacity: 1; transform: translateY(0) scale(1.05); }
+  25% { transform: scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+.gw-trophy {
+  background:
+    radial-gradient(80% 120% at 50% 0%, rgb(var(--c-gold) / 0.28), transparent 65%),
+    linear-gradient(180deg, rgb(var(--c-gold) / 0.08), rgb(255 255 255 / 0.02));
+  box-shadow: 0 0 40px rgb(var(--c-gold) / 0.18) inset;
+}
+/* ── The phone's home page, tidied (owner, 2026-11-26: "there's just too much going on, especially for mobile phone"). On a phone
+   the page is one path: the headline, a row of ways in, the popular cards, the giveaway, the deals, the sets. What the header already
+   offers (the search and the market, in its own chooser) and what repeats (the sale strip is the page's one promo, so the gift pill
+   goes while it shows; the sub-lines and the line of counts) is hidden below 640px. The same HTML at every width: nothing leaves the
+   page for a crawler or a desktop, no URL, heading or JSON-LD changes, and no ad moves. DECISIONS.md, 2026-11-26. ── */
+@media (max-width: 639px) {
+  body:has([data-holiday-strip]:not([style*="none"])) .hero-gift,
+  .hero-sub,
+  .hero-markets,
+  .hero-meta,
+  .home-shelf .shelf-note {
+    display: none;
+  }
+  /* The ways in: one sideways row of chips instead of two rows of tiles. */
+  .hero-ways {
+    display: flex;
+    max-width: none;
+    margin-top: 1.25rem;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    gap: 0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    contain: inline-size;
+  }
+  .hero-ways::-webkit-scrollbar {
+    display: none;
+  }
+  .hero-ways > .rb-way {
+    flex: 0 0 auto;
+    flex-direction: row;
+    min-height: 2.75rem;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.375rem 0.875rem;
+    white-space: nowrap;
+  }
+  /* The popular cards come before the giveaway: the same blocks, the phone's order only (the page is already a flex column). */
+  .home-flow > .home-give {
+    order: 1;
+  }
+  .home-flow > .home-shelf ~ * {
+    order: 2;
+  }
+}
+
+/* empire-v2:start — "Ledger", the Empire design language v2 (2026-11-27; the project's design-system/README.md).
+   Owner (2026-11-27): rework the sites so they look state of the art and expert-designed, not vibe-coded. v1 took the
+   template tells off; v2 gives the site a point of view, a price ledger: Geist for words and headings, Geist Mono for
+   every figure, near-black neutral surfaces (tokens set in place at the top of this file), product photos on one paper
+   plate, mono table heads over hairline rows, nothing that blurs or rises in on scroll. The brand colour stays the one
+   accent (Rift green), buy buttons keep their fill, the Santa hat and the owner's Premium label stay. The first
+   numbered sections (1-8) are v1, rift-ds (the Rift thread's redesign, same day), folded in; the second run (1-5) is v2. CSS and fonts only: no word, order, URL, heading or ranking change. */
+
+/* v1 (rift-ds), kept: */
+
+/* 1. The coloured word in the h1 and the logo: one solid brand green, no gradient, no sheen, no glow. */
+.rb-flame-text,
+.rb-flame-live {
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: rgb(var(--c-brand-400)) !important;
+  filter: none !important;
+  animation: none !important;
+}
+/* 2. The hero is a masthead: no vortex, embers or paranoia wash; a flat band with a hairline under it, content
+   that starts at the top instead of floating in a third of the screen, left-aligned from 640px. */
+#rc-hero .rb-vortex,
+#rc-hero .rb-depth-slow,
+#rc-hero canvas,
+#rc-hero .rb-paranoia {
+  display: none !important;
+}
+#rc-hero {
+  min-height: 0 !important;
+}
+#rc-hero .rb-hero-band {
+  background: rgb(var(--c-ink-950)) !important;
+  border-bottom: 1px solid rgb(var(--c-ink-800)) !important;
+}
+#rc-hero h1 {
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+@media (min-width: 640px) {
+  #rc-hero .rb-hero-content {
+    text-align: left;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+  #rc-hero .rb-hero-content > *,
+  #rc-hero .rb-hero-content h1,
+  #rc-hero .rb-hero-content .hero-sub,
+  #rc-hero .rb-hero-content nav {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  #rc-hero .rb-hero-content form,
+  #rc-hero .rb-hero-content [role="search"],
+  #rc-hero .rb-hero-content .mx-auto {
+    margin-left: 0 !important;
+  }
+  #rc-hero .rb-hero-content .justify-center {
+    justify-content: flex-start !important;
+  }
+  #rc-hero .hero-markets > div {
+    align-items: flex-start !important;
+  }
+  #rc-hero .rb-hero-content .text-center {
+    text-align: left !important;
+  }
+}
+/* The seasonal line above the h1 (xmas-common, until 27 Dec) is a plain link here, not a pill. */
+#rc-hero .xmas-banner {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  color: rgb(var(--c-brand-400)) !important;
+}
+
+/* 3. The search: solid, a firm 1.5px edge, the brand focus ring. No turning aura. */
+.rb-search-aura::before {
+  content: none !important;
+  animation: none !important;
+}
+#rc-hero input[type="search"],
+#rc-hero input[type="text"],
+header input[type="search"],
+header input[type="text"] {
+  border-width: 1.5px !important;
+  border-color: rgb(var(--c-ink-600)) !important;
+  border-radius: 10px !important;
+}
+.input:focus,
+#rc-hero input:focus,
+header input:focus {
+  border-color: rgb(var(--c-brand-400)) !important;
+  box-shadow: 0 0 0 3px rgb(var(--c-brand-400) / 0.18) !important;
+  outline: none !important;
+}
+
+/* 4. Shape: 10px on cards, plates, inputs and buttons; 6px on badges and tags. Pills stay only on filter chips and
+   the header's account and Premium controls (rounded-full utilities, untouched). */
+.card-surface,
+.rb-way {
+  border-radius: 12px !important;
+}
+.btn,
+.input {
+  border-radius: 8px !important;
+}
+.chip,
+.tag {
+  border-radius: 6px !important;
+}
+
+/* 5. Interaction: hover is a firmer border, never a lift, a glow or a spotlight. */
+.card-surface,
+.rb-way {
+  box-shadow: none !important;
+}
+.rb-way:hover,
+.rb-way:focus-visible {
+  transform: none !important;
+}
+.group:hover .ct-art {
+  transform: none !important;
+}
+.rb-glow-hover:hover,
+.rb-glow-hover:focus-visible {
+  box-shadow: none !important;
+}
+.ct-tile:hover,
+[class*="hover:-translate-y"]:hover {
+  transform: none !important;
+}
+.ct-tile:hover,
+[class*="hover:shadow-glow"]:hover {
+  box-shadow: none !important;
+}
+
+/* 6. No glass. Panels that blurred what was behind them get a solid surface instead. */
+[class*="backdrop-blur"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+header[class*="backdrop-blur"],
+header [class*="backdrop-blur"] {
+  background-color: rgb(var(--c-ink-950)) !important;
+}
+
+/* 7. Loading skeletons may pulse; nothing else on Rift does (checked 2026-11-27). */
+
+/* 8. Type: tighter display headings. */
+main h2 {
+  letter-spacing: -0.01em;
+}
+/* 1. Type: one family. Tight display tracking, mono figures. */
+body {
+  font-feature-settings: "ss01", "cv11";
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .font-display { letter-spacing: -0.03em; }
+h1 { font-weight: 700; }
+h2, h3 { font-weight: 600 !important; }
+.num, .font-mono, .tabular-nums { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+/* 2. Surfaces: flat bordered cards, 12 / 8 / 6 radii, no shadow, a firmer edge on hover. */
+.card-surface { border-radius: 12px !important; box-shadow: none !important; }
+.btn, .input { border-radius: 8px !important; }
+.chip, .tag { border-radius: 6px !important; }
+.card-surface:hover { box-shadow: none !important; }
+
+/* 3. Product photos: one paper plate, inset inside the card, the photo multiplied onto it. */
+.card-surface > .bg-white\/95,
+.card-surface > a > .bg-white\/95 {
+  background: #f3f2ee !important;
+  margin: 6px 6px 0;
+  border-radius: 8px;
+}
+.card-surface .bg-white\/95 img { mix-blend-mode: multiply; }
+.card-surface > .bg-white\/95 > span.rounded-sm {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.02em;
+  border-radius: 4px !important;
+}
+
+/* 4. The price is the loudest thing on a tile. */
+.card-surface .num.text-lg { font-size: 1.2rem; font-weight: 650; letter-spacing: -0.025em; }
+
+/* 5. Price tables: a ledger. Mono uppercase heads, hairline rows with a hover tint. */
+table thead th {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+table tbody tr { transition: background-color 120ms ease; }
+table tbody tr:hover { background: rgb(var(--c-ink-850) / 0.7); }
+/* Sealed photos on Rift: the same paper plate (SealedTile draws its photo on an ink-950 square). */
+.card-surface > .aspect-square.bg-ink-950 {
+  background: #f3f2ee !important;
+  margin: 6px 6px 0;
+  border-radius: 8px;
+}
+.card-surface > .aspect-square.bg-ink-950 img { mix-blend-mode: multiply; }
+.card-surface > .aspect-square.bg-ink-950 img, .group:hover .card-surface > .aspect-square.bg-ink-950 img { transform: none !important; }
+/* Scroll: nothing rises in or drifts (the .rb-sd entrances and the parallax depths). */
+.rb-sd, .rb-sd-stagger > *, .rb-depth-slow, .rb-depth-mid { animation: none !important; opacity: 1 !important; transform: none !important; }
+/* empire-v2:end */
+
+/* Phones: TCGplayer's sale card (TcgSalePopup) sits ABOVE the product page's quick-buy bar, never over it (Click Integrity,
+   2026-11-30). Both are fixed to the foot of the screen and the card's z-index is higher, so it hid the bar's buy button;
+   on DexCompare phone store clicks per visit fell by a third to a half while it did. */
+@media (max-width: 1023px) {
+  body[data-rc-buybar] [data-tcg-sale-popup] {
+    bottom: calc(var(--native-banner-h) + env(safe-area-inset-bottom, 0px) + 4.75rem) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gw-flash { animation: none; }
+  .gw-prize, .gw-prize:hover { transform: none; transition: none; }
+}

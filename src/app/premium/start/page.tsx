@@ -7,10 +7,12 @@ import { getCurrentUser } from "@/lib/auth";
 import { AuthForm } from "@/components/AuthForm";
 import { CheckoutLauncher } from "@/components/CheckoutLauncher";
 import { enabledProviders } from "@/lib/oauth";
+import { freeWeekMayCheckout } from "@/lib/premium-free-week-server";
 import { isPremium, premiumCheckoutEnabled, premiumPlusEnabled, premiumTrialEnabled, trialOfferedTo, PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS, hasEverPaid } from "@/lib/premium";
 import { parseCheckoutSelection, parseStartSrc, sanitizeBackPath, PREMIUM_START_PATH } from "@/lib/premium-start";
 import { TIER_NAMES, premiumTrialFee, trialDaysPhrase, tierAnnualAmount, tierMonthlyAmount, PREMIUM_PRICE_PERIOD, introOfferEnabled, introPriceLine } from "@/lib/site";
 import { pageAlternates } from "@/lib/seo";
+import { AppPremiumNotice } from "@/components/AppPremiumNotice";
 
 // SIGN-IN AS A STEP INSIDE CHECKOUT, NOT A GATE IN FRONT OF IT.
 //
@@ -56,7 +58,8 @@ export default async function PremiumStartPage({
   // wants Premium upgrades IN PLACE there (prorated, api/premium/upgrade);
   // sending them through checkout would open a second subscription. The checkout
   // route refuses this too — this is just the version with somewhere to go.
-  if (isPremium(user)) redirect("/premium");
+  // A free-week member (lib/premium-free-week.ts) may start the card trial before the week ends.
+  if (isPremium(user) && !(user && (await freeWeekMayCheckout(user)))) redirect("/premium");
 
   const tierName = TIER_NAMES[tier];
   const fullPriceLine =
@@ -80,6 +83,7 @@ export default async function PremiumStartPage({
     priceLine = introShown(await hasEverPaid(dbUser?.stripeCustomerId)) ? introPriceLine(tier) : fullPriceLine;
     return (
       <div className="mx-auto w-full max-w-lg px-4">
+        <AppPremiumNotice />
         <p className="pt-10 text-center text-xs font-bold uppercase tracking-[0.2em] text-slate-500">
           RiftCompare {tierName}
         </p>
@@ -107,6 +111,7 @@ export default async function PremiumStartPage({
 
   return (
     <div className="mx-auto w-full max-w-sm px-4 py-10">
+      <AppPremiumNotice />
       <div className="card-surface p-6">
         <Link href={back ?? "/premium"} className="mb-3 inline-block text-xs text-slate-500 hover:text-white">
           ← Back
@@ -116,15 +121,13 @@ export default async function PremiumStartPage({
         <p className="mt-2 text-sm text-slate-300">
           {premiumTrialEnabled() ? (
             <>
-              Your account is free and takes one tap — no card needed for it. Checkout opens straight
-              after: {premiumTrialFee(PREMIUM_TRIAL_FEE_CENTS)} due today for your first {trialDaysPhrase(PREMIUM_TRIAL_DAYS)}{PREMIUM_TRIAL_FEE_CENTS > 0 ? "" : " (free)"} if you
-              haven&apos;t had a trial before, then {priceLine}. A card is required to start the trial, and you can
-              cancel any time before day {PREMIUM_TRIAL_DAYS}.
+              Free account, one tap. Then {premiumTrialFee(PREMIUM_TRIAL_FEE_CENTS)} today for{" "}
+              {trialDaysPhrase(PREMIUM_TRIAL_DAYS)}{PREMIUM_TRIAL_FEE_CENTS > 0 ? "" : " (free)"} if it&apos;s your first trial, then{" "}
+              {priceLine}. Card needed; cancel before day {PREMIUM_TRIAL_DAYS}.
             </>
           ) : (
             <>
-              Your account is free and takes one tap. Checkout opens straight after — {priceLine}, cancel
-              anytime.
+              Free account, one tap. Then {priceLine}, cancel anytime.
             </>
           )}
         </p>

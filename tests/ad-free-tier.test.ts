@@ -15,33 +15,30 @@ const code = (p: string) =>
     .replace(/^\s*\/\/.*$/gm, "");
 
 // ─────────────────────────────────────────────────────────────────────────────
-// AD-FREE IS ON EVERY PAID TIER — Plus included (2026-09-25). See DECISIONS.md,
-// "Plus is ad-free again" and "Premium lineup: fewer tools, each one worth
-// paying for".
+// AD-FREE IS GONE (owner, 2026-12-02). Premium users see ALL ads on all
+// sites — eBay rows, TCGplayer rows, Amazon affiliate rows and display ads —
+// and ad-free / no-ads is no longer a Premium benefit anywhere: not on the
+// pricing pages, not in a benefit table, not in a FAQ, and not in code that
+// gates ad display on premium status. This file pins that removal: the tier
+// table lists no ad-free row, no plan copy sells it, no component gates on
+// it, the boot script never stamps data-adfree, and globals.css carries no
+// rule that could hide an ad placement for a paying member.
 //
-// History: ad-free moved from Plus to Premium on 2026-09-14, to give the $9.99
-// tier a broad reason to exist (nobody who had bought Plus lost it:
-// premiumTierFloor raised them at read time, scripts/grandfather-plus-adfree.ts).
-// With the half-price intro, Plus is the entry tier and "no ads on any page" is
-// its headline, so ad-free is back on both paid tiers and every surface that
-// describes Plus must say so.
-//
-// `premium` and `adFree` stay DIFFERENT flags even though they agree today:
-// `isPremium(user)` (min "plus") gates the Plus-level features, and `adFree`
-// is what the ad placements read, so the ad-free line can move again in
-// /api/me alone without touching a single placement.
+// History: ad-free moved from Plus to Premium on 2026-09-14, back to both
+// paid tiers on 2026-09-25 ("Plus is ad-free again"), was made dead at
+// runtime on 2026-12-01 (/api/me adFree: false), and was removed entirely on
+// 2026-12-02. The `adFree` field still travels in /api/me and useMe (the API
+// contract), and PremiumProvider still reads it — only so syncAdFree can
+// clear a stale rc_adfree cookie from before the decision. Nothing gates an
+// ad on it any more.
 // ─────────────────────────────────────────────────────────────────────────────
-test("the tier table says ad-free is on both paid tiers", () => {
-  const row = TIER_COMPARISON.find((r) => r.feature === "Ad-free experience");
-  assert.ok(row, "expected an Ad-free experience row — the feature string is matched verbatim by DIALOG_OMIT_FEATURES and by three other tests");
-  assert.equal(row!.account, false);
-  assert.equal(row!.plus, true, "Plus includes ad-free again");
-  assert.equal(row!.premium, true);
+test("the tier table no longer lists an ad-free row (owner, 2026-12-01: Premium keeps the ads)", () => {
+  assert.ok(!TIER_COMPARISON.some((r) => /ad-free|no ads/i.test(r.feature)));
 });
 
-test("the ad components gate on adFree, which is computed at the plus minimum", () => {
+test("adFree is always false, and no ad component gates on it (owner, 2026-12-02: Premium sees all ads)", () => {
   const me = code("src/app/api/me/route.ts");
-  assert.match(me, /adFree: isPremium\(user\)/, "/api/me must publish adFree for every paid tier");
+  assert.match(me, /adFree: false/, "/api/me never hides ads: Premium keeps them (owner, 2026-12-01)");
   assert.match(me, /premium: isPremium\(user\)/, "`premium` must stay at the default (plus) minimum — other gates depend on it");
 
   const useMe = code("src/lib/use-me.ts");
@@ -52,29 +49,24 @@ test("the ad components gate on adFree, which is computed at the plus minimum", 
   assert.match(provider, /const \{ adFree(, [a-z]+)* \} = useMe\(\)/, "the ad provider must read adFree, not premium");
   assert.doesNotMatch(provider, /\bpremium\b[^,}]*\} = useMe/, "…and not premium");
   assert.ok(!/const \{ premium \} = useMe\(\)/.test(provider), "reading `premium` here would give ad-free back to every Plus account");
+
+  // No ad surface may read the flag at all any more: Premium sees every ad.
+  for (const f of ["EbayPicksLive", "TcgplayerPicksLive", "EbayAdCarouselLive", "EbaySearchPanel", "InlineAds", "InlineAdsZone", "GutterAds", "PhoneDockAds", "AdSlot", "MediavineLoader", "EbayPanelIntro"]) {
+    assert.doesNotMatch(code(`src/components/${f}.tsx`), /usePremium\(\)|adFree/, `${f} must not gate on premium/ad-free`);
+  }
 });
 
-test("both paid tiers sell ad-free, and Plus LEADS with it", () => {
-  // 2026-10-22: the cards carry a tagline and three or four bullets again
-  // (lib/premium-plan-copy.ts). Plus's tagline names no ads in every market,
-  // "No ads" is one of its bullets (first outside the US, where target alerts
-  // lead), and "No ads" is still the first row after the free one in the
-  // comparison, ticked for both paid tiers.
+test("no plan card, tagline or tick row sells ad-free (owner, 2026-12-01)", () => {
   const cards = code("src/components/PremiumPricingCards.tsx");
   assert.match(cards, /tier="plus"[\s\S]{0,80}tagline=\{planTagline\("plus", market\)\}/, "Plus's card takes its tagline from the shared copy");
   for (const market of ["US", "AU", "GB", null]) {
-    assert.match(planTagline("plus", market), /no ads/i, `Plus's tagline names no ads (${market})`);
-    assert.ok(planBullets("plus", market).includes("No ads"), `Plus's bullets say "No ads" (${market})`);
+    assert.doesNotMatch(planTagline("plus", market), /no ads/i, `Plus's tagline names no ads (${market})`);
+    assert.ok(!planBullets("plus", market).some((b) => /no ads/i.test(b)), `Plus's bullets do not say "No ads" (${market})`);
+    assert.ok(!planBullets("premium", market).some((b) => /no ads/i.test(b)), `Premium's bullets do not say "No ads" (${market})`);
   }
-  assert.equal(planBullets("plus", "AU")[0], "No ads", "outside the US, Plus leads with ad-free");
   assert.match(planBullets("plus", "US")[0], /^Target-price alerts/, "in the US, target alerts lead (the market's own pitch)");
   assert.equal(TICK_ROWS[1].name, "Best Basket & Buy this list plans");
-  const noAds = TICK_ROWS.find((r) => r.name === "No ads");
-  assert.ok(noAds);
-  assert.equal(cellValue(noAds.from, "plus"), true);
-  assert.equal(cellValue(noAds.from, "premium"), true);
-  assert.equal(cellValue(noAds.from, "free"), false);
-  assert.ok(!/Premium adds an ad-free site/.test(code("src/app/premium/page.tsx")), "/premium must not sell ad-free as Premium-only");
+  assert.ok(!TICK_ROWS.some((r) => r.name === "No ads"));
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -107,24 +99,22 @@ test("nothing sells ad-free as a Premium-only benefit", () => {
   }
 });
 
-test("the ad placements that leaked to paying members now read adFree", () => {
-  // The card page's eBay carousel is labelled "Ad" and rendered for everyone;
-  // a Plus buyer's first card page showed it (2026-09-25).
+test("the ad placements show to paying members: the carousel's only fallback is no listings (owner, 2026-12-02)", () => {
+  // The card page's eBay carousel is labelled "Ad" and renders for everyone,
+  // Premium members included — the 2026-09-25 leak (a Plus buyer's first card
+  // page showed it) is the intended behaviour now, not a bug.
   const carousel = code("src/components/EbayAdCarouselLive.tsx");
-  assert.match(carousel, /const adFree = usePremium\(\)/, "the carousel must read the ad-free flag");
-  assert.match(carousel, /if \(adFree \|\| items\.length === 0\) \{/, "an ad-free viewer gets the plain buy-path");
-  const fallbackAt = carousel.indexOf("if (adFree || items.length === 0) {");
+  assert.doesNotMatch(carousel, /usePremium|adFree/, "the carousel must not read the ad-free flag");
+  assert.match(carousel, /if \(items\.length === 0\) \{/, "the only fallback is no listings at all");
+  const fallbackAt = carousel.indexOf("if (items.length === 0) {");
   assert.match(carousel.slice(fallbackAt, fallbackAt + 400), /<EbayBuyCta /, "…the non-ad EbayBuyCta, as EbayPicksLive does");
   assert.doesNotMatch(read("src/components/EbayBuyCta.tsx"), /Ad ·/, "the fallback CTA itself carries no 'Ad' label");
 
-  // The native app's AdMob banner was shown unconditionally.
+  // The native app's AdMob banner (test ids, shown to paying members too) is gone since 2026-11-19: the app shows the phone
+  // site's ad strip, which shows to everyone like the web, and takes down any banner an older page left up.
   const shell = code("src/components/NativeShell.tsx");
-  const meAt = shell.indexOf("await fetchMe()");
-  const showAt = shell.indexOf("AdMob.showBanner(");
-  assert.ok(meAt > 0 && showAt > meAt, "the session must be read before the banner is shown");
-  assert.match(shell.slice(meAt, showAt), /if \(me\.adFree\) \{[\s\S]*?return;/, "an ad-free viewer never gets the banner");
-  assert.match(shell, /AdMob\.hideBanner\(\)/, "a banner left from before sign-in is taken down");
-  assert.match(shell, /ME_INVALIDATED_EVENT/, "and it comes down when the session changes in place (a purchase activating)");
+  assert.doesNotMatch(shell, /showBanner\(/, "the app never shows a native banner");
+  assert.match(shell, /removeBanner\?\.\(\)/, "a banner left from before is taken down");
   assert.match(code("src/lib/use-me.ts"), /window\.dispatchEvent\(new Event\(ME_INVALIDATED_EVENT\)\)/);
 });
 
@@ -170,13 +160,14 @@ test("both maintenance tasks are registered and runnable", () => {
   assert.match(grandfatherStep.slice(0, 400), /inputs\.dry_run/, "the write half must respect the dry_run input");
 });
 
-// ── Ad-free from the first byte (review + QA, 2026-09-25) ────────────────────
-// The AdSense loader must stay ungated, so Auto ads — once switched on after
-// approval — would fill for paid members; and adFree resolves only after
-// /api/me, so the HTML a member got carried the site's own placements. The
-// rc_adfree hint cookie + an inline boot script close both (lib/ad-free-boot.ts).
+// ── No ad-free state from the first byte (owner, 2026-12-02) ─────────────────
+// The AdSense loader stays ungated, and there is no adFree to resolve from
+// /api/me any more: the boot script never stamps data-adfree, and syncAdFree
+// only clears a stale rc_adfree cookie. The rc_adfree hint cookie + inline
+// boot script remain only for the route-based pause (arcade, phone list
+// builders), which applies to every visitor.
 
-test("the ad-free boot script pauses AdSense and marks <html> for a hinted member, and does nothing otherwise", async () => {
+test("the ad-free boot script never marks <html> ad-free, whatever the cookie says", async () => {
   const { AD_FREE_BOOT_SCRIPT, AD_FREE_ATTR, ADS_PAUSED_ATTR } = await import("../src/lib/ad-free-boot");
   const run = (cookie: string) => {
     const attrs: Record<string, string> = {};
@@ -187,13 +178,14 @@ test("the ad-free boot script pauses AdSense and marks <html> for a hinted membe
   };
   // data-ads-paused (2026-10-16) goes with every pause: globals.css hides a
   // Google slot that will now never fill.
-  assert.deepEqual(run("theme=light; rc_adfree=1"), { attrs: { [ADS_PAUSED_ATTR]: "1", [AD_FREE_ATTR]: "1" }, paused: 1 });
-  assert.deepEqual(run("rc_adfree=1"), { attrs: { [ADS_PAUSED_ATTR]: "1", [AD_FREE_ATTR]: "1" }, paused: 1 });
+  // Premium keeps the ads (owner, 2026-12-01): a leftover rc_adfree cookie pauses nothing.
+  assert.deepEqual(run("theme=light; rc_adfree=1"), { attrs: {}, paused: undefined });
+  assert.deepEqual(run("rc_adfree=1"), { attrs: {}, paused: undefined });
   assert.deepEqual(run("theme=dark"), { attrs: {}, paused: undefined }, "no hint: the loader runs untouched");
   assert.deepEqual(run("xrc_adfree=1; rc_adfree=0"), { attrs: {}, paused: undefined });
 });
 
-test("the boot script runs before the (still ungated) AdSense loader, and the hint follows adFree", () => {
+test("the boot script runs before the (still ungated) AdSense loader, and /api/me's answer only clears the stale hint", () => {
   const layout = code("src/app/layout.tsx");
   const boot = layout.indexOf("__html: AD_FREE_BOOT_SCRIPT");
   const loader = layout.indexOf("<AdSenseLoader />");
@@ -205,10 +197,13 @@ test("the boot script runs before the (still ungated) AdSense loader, and the hi
   assert.match(read("src/lib/use-me.ts"), /r\.ok \? r\.json\(\)\.then\(\(d\) => \(\{ \.\.\.d, answered: true \}\)\) : EMPTY_ME/);
 });
 
-test("every site ad placement is hidden under the hint until React takes over", () => {
-  assert.match(read("src/app/globals.css"), /:root\[data-adfree\] \[data-ad-placement\] \{\s*display: none !important;/);
-  for (const f of ["AdSlot", "EbayAd", "TcgplayerAd", "EbayPicksLive", "FooterAds", "EbayAdCarouselLive"]) {
-    assert.match(read(`src/components/${f}.tsx`), /data-ad-placement=""/, `${f} is marked`);
+test("no site ad placement can be hidden for a paying member: no hiding rule, no marker", () => {
+  assert.doesNotMatch(read("src/app/globals.css"), /:root\[data-adfree\] \[data-ad-placement\]/, "the hiding rule is gone");
+  for (const f of ["AdSlot", "InlineAds", "InlineAdsZone", "EbayPicksLive", "EbayAdCarouselLive"]) {
+    // code(): comments stripped — the comments still record that the marker was removed.
+    const src = code(`src/components/${f}.tsx`);
+    assert.doesNotMatch(src, /data-ad-placement/, `${f} carries no hiding marker`);
+    assert.match(src, /data-ad=""/, `${f} still carries the neutral dock-yield marker`);
   }
 });
 
@@ -232,7 +227,7 @@ test("the boot script pauses ad requests on /games and /riftle for every visitor
   for (const p of ["/", "/card/x", "/gamestop", "/riftles", "/blog/games"]) {
     assert.deepEqual(run(p), { attrs: {}, paused: undefined }, `${p}: the loader runs untouched`);
   }
-  assert.deepEqual(run("/", "rc_adfree=1"), { attrs: { [ADS_PAUSED_ATTR]: "1", [AD_FREE_ATTR]: "1" }, paused: 1 }, "a member is still paused everywhere");
+  assert.deepEqual(run("/", "rc_adfree=1"), { attrs: {}, paused: undefined }, "a member is paused nowhere: Premium keeps the ads (owner, 2026-12-01)");
 });
 
 test("a client navigation re-decides the pause, and the arcade never un-pauses for a non-member", async () => {
@@ -250,7 +245,7 @@ test("a client navigation re-decides the pause, and the arcade never un-pauses f
     syncAdPause("/riftle", false);
     assert.equal(w.adsbygoogle?.pauseAdRequests, 1, "not ad-free, but in the arcade");
     syncAdPause("/", true);
-    assert.equal(w.adsbygoogle?.pauseAdRequests, 1, "a member");
+    assert.equal(w.adsbygoogle?.pauseAdRequests, 0, "a member's ad requests are never held now (owner, 2026-12-02)");
   } finally {
     g.window = had.window;
     g.document = had.document;
@@ -258,5 +253,5 @@ test("a client navigation re-decides the pause, and the arcade never un-pauses f
   assert.equal(isAdFreeRoute("/gamestop"), false);
   const provider = code("src/components/PremiumProvider.tsx");
   assert.match(provider, /const pathname = usePathname\(\);\s*useEffect\(\(\) => \{\s*syncAdPause\(pathname\);\s*\}, \[pathname\]\);/);
-  assert.match(read("src/lib/ad-free-boot.ts"), /syncAdPause\(typeof window === "undefined" \? null : window\.location\.pathname, adFree\);/, "the /api/me answer keeps the arcade paused");
+  assert.match(read("src/lib/ad-free-boot.ts"), /syncAdPause\(typeof window === "undefined" \? null : window\.location\.pathname\);/, "the /api/me answer no longer passes adFree: the pause is route-only now");
 });

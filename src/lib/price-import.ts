@@ -9,9 +9,10 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "./db";
 import { writeCardHistoryDay, writeGradedHistoryDay } from "./price-history-store";
 import { gradedSnapshot } from "./graded-history";
+import { deniedKeys, loadDenylist } from "./denylist";
 import { DECOMMISSIONED_RETAILERS, RETAILER_LIST, RetailerInfo, SINGLES_RETIRED_RETAILERS, STORE_ROWS_MAX_AGE_H } from "./retailers";
 import { offerCurrencyOk, storeCurrency } from "./offer-currency";
-import { isEbayEnabled, isEbayRateLimited, searchEbayLowest, primeEbayBudget, ebaySpentThisRun, parseGrade, type EbayResult } from "./ebay";
+import { isEbayEnabled, isEbayRateLimited, searchEbayLowest, primeEbayBudget, ebaySpentThisRun, parseGrade, SEALED_EBAY_HOLD, type EbayResult } from "./ebay";
 import { importSealed } from "./sealed-import";
 import { sydneyDay } from "./price-history";
 import { snapshotDemand } from "./demand-snapshot";
@@ -19,7 +20,7 @@ import { refreshTcgplayerPrices } from "./tcgplayer";
 import { preferMarketRows, TCG_US_MARKET_READ_KEYS } from "./tcg-market-rows";
 import { refreshCardmarketPrices } from "./cardmarket";
 import { refreshCardTraderPrices } from "./cardtrader";
-import { conditionRank, listingCondition } from "./condition";
+import { conditionRank, isGradedVariant, listingCondition } from "./condition";
 import { ALL_FALLBACK_RETAILERS, pricePrioritySetCodes, PRICE_PRIORITY_WINDOW_DAYS, chasePrintRarity, isSignature, isOvernumbered, EBAY_CA_RETAILER, SETS } from "./constants";
 import { currencyOf, isoCountry, priceField, type Country } from "./country";
 import { USD_TO, convertCents } from "./fx";
@@ -400,7 +401,7 @@ export function bestVariantPrice(
   variants: ShopifyVariant[],
   sameConditionAs?: { condition: string | null },
 ): { priceCents: number; condition: string | null; variantId?: number } | null {
-  let priced = variants.filter((v) => parseFloat(v.price) > 0 && (v.available as boolean | null | undefined) !== false);
+  let priced = variants.filter((v) => parseFloat(v.price) > 0 && (v.available as boolean | null | undefined) !== false && !isGradedVariant(v.title));
   if (sameConditionAs) {
     const rank = conditionRank(sameConditionAs.condition ?? "");
     priced = priced.filter((v) => conditionRank(v.title) === rank);
@@ -424,24 +425,77 @@ export function bestVariantPrice(
 // product.json. The collection products.json feed we scrape can lag the live
 // product page (a card showed $33 when the product page was $45), so we confirm the
 // one price we actually display per card. Updates the row if it has drifted.
-async function verifyCheapestListings(onlyCountry?: string): Promise<number> {
-  const rows = await prisma.retailerPrice.findMany({
-    where: { inStock: true, NOT: { retailer: { startsWith: "ebay" } }, ...(onlyCountry ? { country: onlyCountry } : {}) },
-    select: { id: true, cardId: true, priceCents: true, url: true, country: true, condition: true },
-    orderBy: { priceCents: "asc" },
-  });
-  // Cheapest in-stock listing per card PER MARKET, verified separately.
-  const cheapest = new Map<string, { id: string; priceCents: number; url: string; country: string; condition: string | null }>();
-  for (const r of rows) {
-    const k = `${r.cardId}|${r.country}`;
-    if (!cheapest.has(k)) cheapest.set(k, r);
+// What the verify pass may do to one row, decided from its product.json.
+//
+// THE ROW'S OWN VARIANT, NEVER ANOTHER (2026-11-25, a Best Basket report). A
+// Shopify row's URL carries the variant the collection feed found IN STOCK
+// (`?variant=`). Before this, the pass re-picked "the cheapest variant of the
+// same condition rank" from product.json, which carries NO availability at all,
+// so a product holding an in-stock Near Mint copy and a SOLD-OUT US$0.99 "Near
+// Mint Foil" variant was rewritten to the sold-out one: Level Up Games MD's
+// Sprite Fountain sat at US$0.99 "in stock" for two weeks (TCGplayer market
+// US$5.86), won every Best Basket for it, and the store's checkout refused it.
+// Now:
+//   • with a variant id, only that variant is read: its price is corrected; a
+//     variant that is gone, or says `available: false` outright, takes the row
+//     out of stock ("gone"); the condition label never changes;
+//   • without one, the old same-rank rule stands;
+//   • either way a corrected price the too-cheap guard refuses is not written
+//     (the feed path already applies it; this path used to skip it).
+// Exported for tests/price-verify.test.ts.
+export type VerifyOutcome =
+  | { kind: "keep" }
+  | { kind: "price"; priceCents: number; condition: string | null; variantId?: number }
+  | { kind: "gone" };
+export function verifyOutcome(
+  row: { url: string; priceCents: number; condition: string | null },
+  variants: ShopifyVariant[],
+  tooCheap: (priceCents: number, condition: string | null) => boolean = () => false,
+): VerifyOutcome {
+  let variantId: string | null = null;
+  try {
+    variantId = new URL(row.url).searchParams.get("variant");
+  } catch {
+    variantId = null;
   }
+  if (variantId) {
+    const own = variants.find((v) => v.id != null && String(v.id) === variantId);
+    if (!own || (own.available as boolean | null | undefined) === false) return { kind: "gone" };
+    const cents = Math.round(parseFloat(own.price) * 100);
+    if (!(cents > 0) || cents === row.priceCents || tooCheap(cents, row.condition)) return { kind: "keep" };
+    return { kind: "price", priceCents: cents, condition: row.condition };
+  }
+  const v = bestVariantPrice(variants, { condition: row.condition });
+  if (!v || !(v.priceCents > 0)) return { kind: "keep" };
+  if (v.priceCents === row.priceCents && v.condition === row.condition) return { kind: "keep" };
+  if (tooCheap(v.priceCents, v.condition)) return { kind: "keep" };
+  return { kind: "price", ...v };
+}
+
+async function verifyCheapestListings(onlyCountry: string | undefined, tcgUs: Map<string, number>): Promise<number> {
+  // The database picks the cheapest in-stock listing per card per market
+  // (DISTINCT ON), so only those ~one-row-per-card-market come back instead of
+  // every in-stock row (~167k rows, ~25 MB a call: Neon transfer, 2026-11-29).
+  // The import is script-side and always talks to Neon, never the public files.
+  const rows = await prisma.$queryRaw<
+    { id: string; cardId: string; priceCents: number; url: string; country: string; condition: string | null }[]
+  >`
+    SELECT DISTINCT ON ("cardId", "country") "id", "cardId", "priceCents", "url", "country", "condition"
+    FROM "RetailerPrice"
+    WHERE "inStock" = true AND "retailer" NOT LIKE 'ebay%'
+      AND (${onlyCountry ?? null}::text IS NULL OR "country" = ${onlyCountry ?? null}::text)
+    ORDER BY "cardId", "country", "priceCents" ASC, "id" ASC`;
+  // Cheapest in-stock listing per card PER MARKET, verified separately.
+  const cheapest = new Map<string, { id: string; cardId: string; priceCents: number; url: string; country: string; condition: string | null }>();
+  for (const r of rows) cheapest.set(`${r.cardId}|${r.country}`, r);
   const targets = Array.from(cheapest.values());
+  // `tcgUs`: the store import's own read of TCGplayer's US market per card (the
+  // too-cheap guard, lib/price-sanity.ts), passed in so the table is read once.
 
   // Fetch a product's authoritative price. Uses the CLEAN product.json URL (no
   // cache-bust query param — that returned a stale/blocked response from the runner;
   // the plain URL returns the live price) with a browser UA, and one retry.
-  async function fetchProductPrice(url: string, country: string, condition: string | null): Promise<{ priceCents: number; condition: string | null; variantId?: number } | null> {
+  async function fetchProductVariants(url: string, country: string): Promise<ShopifyVariant[] | null> {
     // `${url}.json` is a SHOPIFY convention. A WooCommerce product URL is a
     // WordPress permalink (/producto/<slug>/ …) with no .json sibling, so this
     // would spend two requests per listing to get two 404s and return null —
@@ -464,7 +518,7 @@ async function verifyCheapestListings(onlyCountry?: string): Promise<number> {
         const data = (await res.json()) as { product?: { variants?: ShopifyVariant[] } };
         const variants = data.product?.variants;
         if (!variants?.length) return null;
-        return bestVariantPrice(variants, { condition });
+        return variants;
       } catch {
         /* retry */
       }
@@ -478,20 +532,29 @@ async function verifyCheapestListings(onlyCountry?: string): Promise<number> {
     await Promise.all(
       targets.slice(i, i + BATCH).map(async (t) => {
         try {
-          const v = await fetchProductPrice(t.url, t.country, t.condition);
-          if (!v) return;
-          // Only correct the PRICE — never flip availability from this endpoint
-          // (its `available` is unreliable). Guard against absurd values too.
-          if ((v.priceCents !== t.priceCents || v.condition !== t.condition) && v.priceCents > 0) {
-            // A row that opens checkout follows the corrected price to its variant,
-            // so the cart holds the copy at the price shown (lib/checkout-link.ts).
-            const variant = new URL(t.url).searchParams.has("variant") && v.variantId != null ? withShopifyVariant(t.url, v.variantId) : t.url;
-            await prisma.retailerPrice.update({
-              where: { id: t.id },
-              data: { priceCents: v.priceCents, condition: v.condition, ...(variant !== t.url ? { url: variant } : {}) },
-            });
+          const variants = await fetchProductVariants(t.url, t.country);
+          if (!variants) return;
+          const tooCheap = (cents: number, condition: string | null) =>
+            implausiblyCheap(cents, currencyOf(t.country as Country), tcgUs.get(t.cardId), condition);
+          const v = verifyOutcome(t, variants, tooCheap);
+          if (v.kind === "keep") return;
+          if (v.kind === "gone") {
+            // The exact copy the feed saw is gone or says sold out: no plan,
+            // card page or alert may offer it until the next feed read.
+            await prisma.retailerPrice.update({ where: { id: t.id }, data: { inStock: false } });
             corrected++;
+            return;
           }
+          // A row that opens checkout follows the corrected price to its variant,
+          // so the cart holds the copy at the price shown (lib/checkout-link.ts).
+          // (Only the no-variant path can name a different variant, and its URL
+          // has none to follow.)
+          const variant = new URL(t.url).searchParams.has("variant") && v.variantId != null ? withShopifyVariant(t.url, v.variantId) : t.url;
+          await prisma.retailerPrice.update({
+            where: { id: t.id },
+            data: { priceCents: v.priceCents, condition: v.condition, ...(variant !== t.url ? { url: variant } : {}) },
+          });
+          corrected++;
         } catch {
           /* leave the feed price as-is on any failure */
         }
@@ -759,6 +822,17 @@ export interface EbayMarketCfg { country: string; marketplace: string; currency:
 export const EBAY_ALWAYS_MARKETS: EbayMarketCfg[] = [
   { country: "AU", marketplace: "EBAY_AU", currency: "AUD", retailer: "ebay" },
   { country: "US", marketplace: "EBAY_US", currency: "USD", retailer: "ebay_us" },
+  // ── CANADA IS A SEARCHED MARKET AGAIN, DAILY (owner, 2026-11-10) ───────────
+  // From 2026-08 until 2026-11-10 Canada's rows were the US results converted to
+  // CAD with postage blanked (see the note at the old write site in
+  // refreshEbayMarkets). The site-by-region review measured Canada as the site's
+  // second biggest country (2,413 visitors in 30 days, 127 eBay clicks) with no
+  // Canadian listing, no Canadian postage and no Canadian seller on any row.
+  // EBAY_CA returns ebay.ca listings in CAD from sellers who post to Canada, so
+  // the rows are local like every other market's. It reuses the `ebay_ca`
+  // retailer key (EBAY_CA_RETAILER), which sealed-import.ts already searches
+  // under, so every reader keeps working.
+  { country: "CA", marketplace: "EBAY_CA", currency: "CAD", retailer: EBAY_CA_RETAILER },
 ];
 
 /**
@@ -782,9 +856,29 @@ export const EBAY_ALWAYS_MARKETS: EbayMarketCfg[] = [
  */
 export const EBAY_ROTATING_MARKETS: EbayMarketCfg[] = [
   { country: "UK", marketplace: "EBAY_GB", currency: "GBP", retailer: "ebay_uk" },
-  { country: "SG", marketplace: "EBAY_SG", currency: "SGD", retailer: "ebay_sg" },
   { country: "EU", marketplace: "EBAY_ES", currency: "EUR", retailer: "ebay_eu" },
 ];
+
+/**
+ * Searched ONE day in seven, taking that day's rotating slot (owner, 2026-11-10).
+ *
+ * Singapore left the UK/SG/EU rotation the day Canada became a daily market. The
+ * eBay Partner Network has no Singapore programme: in the 30 days to 10 November
+ * Singapore sent 1,262 visitors, 73 eBay clicks and one sale, worth A$0.00 (see
+ * the SG reroute in ebay.ts). Its rows are kept fresh enough to compare, once a
+ * week, and the day it runs it REPLACES the UK/EU pick rather than adding a fifth
+ * market, so no day searches more markets than an ordinary one. UK and EU
+ * therefore alternate on the other six days: each about every second day, at
+ * worst three, fresher than the one-in-three they had before.
+ *
+ * The 7-day ebayAdListing sweep in refreshEbayMarkets is exactly one cycle, so a
+ * Singapore carousel row refreshed on its day is never swept before the next.
+ */
+export const EBAY_WEEKLY_MARKETS: EbayMarketCfg[] = [
+  { country: "SG", marketplace: "EBAY_SG", currency: "SGD", retailer: "ebay_sg" },
+];
+/** Which day of the 7-day cycle (dayIndex % 7) belongs to EBAY_WEEKLY_MARKETS. */
+export const EBAY_WEEKLY_DAY = 0;
 
 /**
  * The markets a run on `dayIndex` will search, IN THE ORDER IT WILL SEARCH THEM.
@@ -854,8 +948,17 @@ export function ebayMarketsForDay(dayIndex: number): EbayMarketCfg[] {
   // `undefined` and append it, and the pass would crash on `mkt.marketplace`
   // rather than simply searching the always-markets.
   const r = EBAY_ROTATING_MARKETS.length;
-  if (r === 0) return always;
-  const today = EBAY_ROTATING_MARKETS[((dayIndex % r) + r) % r];
+  const w = EBAY_WEEKLY_MARKETS.length;
+  const weekDay = ((dayIndex % 7) + 7) % 7;
+  let today: EbayMarketCfg | undefined;
+  if (w > 0 && weekDay === EBAY_WEEKLY_DAY) {
+    // One weekly market per weekly day; with more than one they take turns week by week.
+    const week = Math.floor(dayIndex / 7);
+    today = EBAY_WEEKLY_MARKETS[((week % w) + w) % w];
+  } else if (r > 0) {
+    today = EBAY_ROTATING_MARKETS[((dayIndex % r) + r) % r];
+  }
+  if (!today) return always;
 
   // ── THE ROTATING MARKET GOES FIRST, NOT LAST (2026-08-23) ──────────────────
   // Appending it — the obvious reading of "always-markets, then today's extra" —
@@ -881,8 +984,8 @@ export function ebayMarketsForDay(dayIndex: number): EbayMarketCfg[] {
 }
 
 // EBAY_CA_RETAILER moved to constants.ts (2026-08-20) so sealed-import.ts can
-// share it without an import cycle — see the note there. Rows here are still
-// derived from the US pass, not a separate search; see the write site below.
+// share it without an import cycle — see the note there. Since 2026-11-10 the
+// singles rows under it are a real EBAY_CA search (EBAY_ALWAYS_MARKETS).
 
 /**
  * Every Riftbound product a SHOPIFY store lists, de-duplicated across its
@@ -1010,11 +1113,16 @@ export async function refreshEbayMarkets(
   // take turns one per day, so a run searches 3 markets rather than 4 — LESS
   // than before EU existed. Each rotating market is at most ~72h stale, which is
   // the real cost of this design and the number to watch if a market's prices
-  // start looking wrong. CA still costs nothing: its rows are derived from the
-  // US pass and converted (see the write site below).
+  // start looking wrong.
+  //
+  // 2026-11-10 (owner): CA joined the daily markets as a real EBAY_CA search
+  // (it was derived from the US pass, at no cost) and SG dropped to one day in
+  // seven, in the rotating slot. A day is now FOUR markets: US, AU, CA and one of
+  // UK/EU/SG. The keyset is shared with MTG Compare (1,500 a day); the budget
+  // test models Rift's day against what is left after that share.
   const ALWAYS = EBAY_ALWAYS_MARKETS;
   const ROTATING = EBAY_ROTATING_MARKETS;
-  const ALL = [...ALWAYS, ...ROTATING];
+  const ALL = [...ALWAYS, ...ROTATING, ...EBAY_WEEKLY_MARKETS];
 
   // EBAY_ONLY_MARKET=SG restricts the pass to one marketplace (~1k calls) — used
   // for new-market rollouts, or to refresh a rotating market off-cycle. It bypasses
@@ -1042,12 +1150,16 @@ export async function refreshEbayMarkets(
         (ROTATING.length
           ? `; ${ROTATING.map((m) => m.country).join("/")} one per day (each every ${ROTATING.length}d)`
           : "") +
+        (EBAY_WEEKLY_MARKETS.length
+          ? `; ${EBAY_WEEKLY_MARKETS.map((m) => m.country).join("/")} once a week in that slot`
+          : "") +
         `; use EBAY_ONLY_MARKET=<code> to refresh one off-cycle).`
     );
   }
   // Check the live quota and set a spend budget (leaves a reserve) so this can never
-  // exhaust eBay's 5,000/day limit, however many times the importer runs.
-  await primeEbayBudget();
+  // exhaust eBay's 5,000/day limit, however many times the importer runs. Singles leave
+  // SEALED_EBAY_HOLD calls for the sealed pass that runs next (sealed first, owner 2026-11-19).
+  await primeEbayBudget({ hold: SEALED_EBAY_HOLD });
   let written = 0;
   // Cards the pass actually queried (before the budget/quota cut it off). Used to
   // tell "no eBay listing because none exist" apart from "we never got to check".
@@ -1195,42 +1307,14 @@ export async function refreshEbayMarkets(
       console.log(`eBay graded ${mkt.country}: ${gradedRows.length} slabs across ${queriedIds.length} cards (0 extra Browse calls).`);
     }
 
-    // ── CANADA IS DERIVED FROM THE US PASS, NOT SEARCHED ────────────────────
-    // eBay CA used to be its own marketplace query — a full ~1,400 extra Browse
-    // calls for the smallest market, on a budget that no longer covers even the
-    // markets we search. It is also the most redundant: eBay US ships to Canada
-    // as a matter of course (eBay International Shipping), so the listings a
-    // Canadian buyer sees substantially ARE the US ones.
-    //
-    // So CA now reuses the US result set, converted to CAD, at zero quota cost.
-    //
-    // Two honesty constraints, both load-bearing:
-    //   • shippingCents is NULLED. The figure eBay returned is US DOMESTIC
-    //     postage; a Canadian buyer pays international postage instead. null
-    //     means "unknown / at checkout" in the UI, which is true — carrying the
-    //     US number over would understate the delivered cost and make these rows
-    //     beat genuine Canadian listings they might well lose to.
-    //   • retailerName says "eBay US", so the row is visibly a cross-border buy
-    //     rather than a local one.
-    // Unlike the converted TCGplayer references (see ALL_FALLBACK_RETAILERS),
-    // this stays a REAL comparison row, because it is a real purchasable listing
-    // — the price is genuine and the item genuinely ships to Canada. What is
-    // unknown is the postage, and the UI already has a way to say that.
-    if (mkt.country === "US" && rows.length > 0 && !truncated) {
-      const caRows: Prisma.RetailerPriceCreateManyInput[] = rows.map((r) => ({
-        ...r,
-        retailer: EBAY_CA_RETAILER,
-        retailerName: "eBay US",
-        priceCents: Math.round((r.priceCents as number) * USD_TO.CAD),
-        shippingCents: null,
-        currency: "CAD",
-        country: "CA",
-      }));
-      await prisma.retailerPrice.deleteMany({ where: { retailer: EBAY_CA_RETAILER } });
-      await prisma.retailerPrice.createMany({ data: caRows });
-      written += caRows.length;
-      console.log(`eBay CA: ${caRows.length} rows derived from the US pass (0 extra Browse calls).`);
-    }
+    // ── CANADA USED TO BE DERIVED FROM THE US PASS HERE (until 2026-11-10) ───
+    // The US rows were copied to `ebay_ca`, converted to CAD with postage nulled
+    // and labelled "eBay US". Canada is now its own EBAY_CA search in
+    // EBAY_ALWAYS_MARKETS, written by this loop like every market. No derived
+    // fallback is kept: on a day Canada's pass does not complete, yesterday's
+    // real Canadian rows stay (the truncation guard above), which beats a
+    // converted US listing with unknown postage. Before Canada's first completed
+    // pass the last derived rows simply stay until it replaces them wholesale.
   }
   // Sweep carousel rows for cards this pass no longer covers.
   //
@@ -1806,8 +1890,13 @@ export async function importPrices(): Promise<ImportSummary> {
   // A store removed from RETAILERS is never visited by the loop below, so its
   // rows would otherwise sit on card pages indefinitely. Idempotent and indexed
   // on `retailer`; a no-op once the rows are gone.
-  if (DECOMMISSIONED_RETAILERS.length) {
-    const where = { retailer: { in: [...DECOMMISSIONED_RETAILERS] } };
+  // The shared scam denylist (TCGEmpire scam sweep, owner 2026-11-16): denied stores are skipped and their rows purged.
+  // Best-effort: a failed fetch denies nothing.
+  const deny = await loadDenylist();
+  const denied = deniedKeys(RETAILER_LIST, deny);
+  if (denied.length) console.log(`Shared scam denylist: skipping and purging ${denied.join(", ")}.`);
+  if (DECOMMISSIONED_RETAILERS.length || denied.length) {
+    const where = { retailer: { in: [...DECOMMISSIONED_RETAILERS, ...denied] } };
     const purged = await prisma.retailerPrice.deleteMany({ where });
     const purgedSealed = await prisma.sealedListing.deleteMany({ where });
     if (purged.count || purgedSealed.count) {
@@ -1830,6 +1919,7 @@ export async function importPrices(): Promise<ImportSummary> {
   let tooCheap = 0;
 
   for (const store of RETAILER_LIST) {
+    if (denied.includes(store.key)) continue;
     const cc = store.country ?? "AU";
     if (onlyCountry && cc !== onlyCountry) continue;
     // Currency guard (lib/offer-currency.ts): a store that charges in another
@@ -1844,6 +1934,8 @@ export async function importPrices(): Promise<ImportSummary> {
         ? await fetchWooStoreProducts(store)
         : store.platform === "cardhive"
           ? await fetchCardHiveProducts(store.base, allCardRows)
+          : store.platform === "squarespace"
+            ? [] // sealed only (lib/squarespace.ts); never the Shopify path, which would read nothing
           : store.platform === "bigcommerce" || store.platform === "shopware"
             ? await fetchHtmlStoreProducts(store, store.collections ?? [])
             : await fetchShopifyStoreProducts(store);
@@ -1886,7 +1978,7 @@ export async function importPrices(): Promise<ImportSummary> {
       // Prefer in-stock variants. If none are available but the store still LISTS
       // the card with a price, record it as out-of-stock so the card page can show
       // "Store had it — currently sold out" (useful demand/availability signal).
-      const priced = p.variants.filter((v) => parseFloat(v.price) > 0);
+      const priced = p.variants.filter((v) => parseFloat(v.price) > 0 && !isGradedVariant(v.title));
       if (!priced.length) continue;
       const avail = priced.filter((v) => v.available);
       const inStock = avail.length > 0;
@@ -1957,7 +2049,7 @@ export async function importPrices(): Promise<ImportSummary> {
   // Confirm each card's displayed (cheapest) price against the live product page,
   // since the collection feed can lag it. In single-market mode only that market's
   // rows are verified (the others weren't rescraped this run).
-  const corrected = await verifyCheapestListings(onlyCountry || undefined);
+  const corrected = await verifyCheapestListings(onlyCountry || undefined, tcgUs);
   if (corrected) console.log(`Verified cheapest listings — corrected ${corrected} stale prices.`);
 
   // ---- eBay AU + US (optional; only when EBAY_CLIENT_ID/SECRET are set) ---------
@@ -2102,7 +2194,7 @@ export async function importPrices(): Promise<ImportSummary> {
     // are thin markets — often one or two live listings — so a single sale moves
     // the cheapest price outright, and they are the most expensive cards we
     // track, which makes a stale figure on one the most costly kind of wrong.
-    await primeEbayBudget();
+    await primeEbayBudget({ hold: SEALED_EBAY_HOLD });
     try {
       // The SAME market set the catalogue pass used today, not
       // EBAY_ALWAYS_MARKETS. Those were the same list until 2026-08-23; once UK
