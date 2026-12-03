@@ -8,14 +8,15 @@ on:
   workflow_dispatch:
     inputs:
       guild:
-        description: "the server's id"
-        required: true
+        description: "the server's id (not needed for link)"
+        required: false
+        default: ""
       mode:
-        description: "plan or apply"
+        description: "link (the add-the-bot link), plan or apply"
         required: true
         default: plan
         type: choice
-        options: [plan, apply]
+        options: [link, plan, apply]
 
 permissions:
   contents: read

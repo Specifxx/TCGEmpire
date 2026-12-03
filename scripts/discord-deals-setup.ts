@@ -17,6 +17,7 @@ import {
   T,
   WELCOME_ROOMS,
   bare,
+  botInviteUrl,
   planSetup,
   type Existing,
 } from "../src/lib/discord/deals-layout";
@@ -56,6 +57,11 @@ async function main() {
   const guild = (process.env.GUILD ?? "").trim();
   const apply = (process.env.MODE ?? "plan").trim() === "apply";
   if (!token) return console.log("deals-setup: no bot token");
+  if ((process.env.MODE ?? "").trim() === "link") {
+    // the link the owner clicks to add the bot to the new server (the bot's user id is its application's id)
+    const me = (await call(token, "GET", "/users/@me")).json as { id: string; username: string };
+    return console.log(`add ${me.username}: ${botInviteUrl(me.id)}`);
+  }
   if (!/^\d{17,20}$/.test(guild)) throw new Error("GUILD must be the server's id (Server Settings > Widget, or right-click the server > Copy Server ID)");
 
   const g = await call(token, "GET", `/guilds/${guild}`);
