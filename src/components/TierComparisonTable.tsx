@@ -187,6 +187,11 @@ export const TIER_COMPARISON: TierRow[] = [
   { feature: "Full price history — every day since tracking began, with CSV download", account: `${FREE_HISTORY_DAYS} days`, plus: "Full + CSV", premium: "Full + CSV" },
   { feature: "Graded price tracking — history and new-low alerts for each grade (PSA 10, BGS 9.5…)", account: false, plus: true, premium: true },
   { feature: "Auction alerts — email when a card you watch has an eBay auction ending within 24 hours", account: false, plus: false, premium: true },
+  // THE ADVANCED FILTERS (2026-12-03, owner: make the user-suggested filters Premium so
+  // people have a reason to buy). Visible and locked for everyone else
+  // (components/useFeatureGate.ts). The listings themselves, every price and the
+  // "under market" badge on each lot stay free; only narrowing and ranking by it is gated.
+  { feature: "Advanced auction filters — Under market, Biggest discount and a minimum % under market", account: false, plus: true, premium: true },
   // RiftCompare Coins (2026-10-16) left this table on 2026-10-29 when the owner
   // switched them off (lib/coins.ts COINS_ENABLED).
   // Ad-free moved Plus → Premium on 2026-09-14 and back to every paid tier on

@@ -27038,3 +27038,12 @@ Birds of Paradise (Ravnica Remastered) is confirmed by the owner. `/giveaway`'s 
 86400); a round with no art copy at `assets/og/giveaway-<key>.jpg` reads its `ogImageUrl` (a JPEG, TCGplayer's own
 image of the card) once a day at render time and inlines it, and draws without a picture if that fails (satori cannot draw the WebP the card page
 uses). The cloud container cannot reach image hosts, so this was not rendered with the picture; check the live image after 15 Dec.
+
+## 2026-12-03: Advanced auction filters are Premium (owner), visible and padlocked
+
+Owner: make the advanced filters users asked for Premium on every site so people have a reason to buy. On Rift the live auctions board's **Under market** filter, **Biggest discount** sort and the new **10% / 20% / 30%+ under** floors are Premium's (any paid tier, `Me.premium`). The sister sites' list bars gate the same idea (`% under market` sort, 10/20% floors, saved views; see their DECISIONS).
+
+- **Visible, never hidden** (`components/useFeatureGate.tsx`): a free or signed-out visitor sees each chip with a padlock in gold; pressing it opens the Premium dialog on that wall (`gate:auction-under-market`, `gate:auction-discount-sort`). Nothing opens on page load. Until `/api/me` has answered nobody sees a lock and a press does nothing.
+- **Free and unchanged:** every lot, every bid, the per-lot "% under market" badge, Ending soonest, Most bids, Highest and Lowest bid, grade, bids, under 1h left and Buy It Now. Only narrowing and ranking by how far under market is gated; the price and cheapest-lot finding are not.
+- **Measured per feature, no new events:** the press is `upgrade_dialog_open {feature: auction_filters}`, the plan click `upgrade_cta_click {feature}`, and the surface rides into checkout and the subscription's metadata (the upgrade). `auction_filters`, `saved_views` and `advanced_sort` are new `UPGRADE_FEATURES`, tier_required plus. `TIER_COMPARISON` has the row, so /premium and the dialog list it.
+- Not gated, on purpose: Browse's printing filters, the Deal Finder's store picker and every basic sort; free visitors use them to find the cheapest price.
