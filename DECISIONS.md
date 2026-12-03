@@ -26826,6 +26826,31 @@ column names were NOT readable from the build environment (no keys there): they 
 with no readable click column the read fails with the column names it got (shown on the dashboard), the way the earnings read does.
 If that shows, fix `CLICK_COLS`/`ORDER_COLS`/`TAG_COLS` in `network-clicks.ts`. `tests/earnings-network-clicks.test.ts`.
 
+## 2026-12-03 — Auctions value comparer: the bid against TCGplayer's raw market price (Discord #feedback)
+
+A member (underscore, Discord #feedback, 28 Nov) asked for a value comparer on the auctions tab, as BargainTCG has. BargainTCG prices
+eBay and TCGplayer deals against raw and PSA 10 values. What we can honestly do with data we already hold, and nothing more:
+
+`lib/auction-value.ts` matches each live RAW lot to a card by title with the same identity rules the eBay price pass and the auction
+alerts use (`cardIdentityStages`), and shows the bid and Buy It Now against TCGplayer's US market price (converted into the market's
+currency). Rules only refuse: exactly one candidate card may match (cards of US$50+ market only), a graded slab gets no comparison
+(we hold no PSA 10 price, and a raw market price beside a slab would mislead), and a bid under a quarter or over four times market is a
+wrong match and shows nothing. The tile says "N% under/over market" and the TCGplayer figure; the board gains an "Under market" filter and
+a "Biggest discount" sort. The auction rows still carry no card id. No eBay call, no new store read, nothing stored: the candidate list is
+one self-cached read (`auction-value-refs-v1`, six hours, day-keyed) kept OUTSIDE `getLiveAuctions` (db.ts rule 6), and the page fails
+open to the plain board. Copy says it is the bid at our last check and can still rise. Not done, on purpose: a graded (PSA 10) value
+(no data source we may use), Fanatics Collect auctions (no affiliate programme or data feed we hold; scraping is not worked around), and
+any new eBay call or key (eBay refuses trading-card quota expansion; the shared price cache stays the rule).
+## 2026-12-02: "Your cards today" is removed: the test could not be read, so the control stays
+
+The 50/50 test of 2026-11-18 ("Your cards today": watched cards under the home hero, the Watching dot) was read on 2 Dec from
+Vercel Web Analytics, 19 Nov to 2 Dec. `yct_eligible` (one per browser a day, signed-in with watched cards, on the home page)
+fired 36 times in 14 days: "on" 9, "off" 27. `yct_shown` 8, `yct_click` 1. About 2.5 eligible browser-days a day is far too few
+to compare return visits (it would take months to reach the A/B rules' 300 per arm), and the arm that saw the strip came back
+no more often, if anything less (Vercel's daily visitor id cannot separate one keen browser from many). One click in two weeks
+is no sign members use it. Under the A/B rules (no win at the read, the control stays) the strip, its route
+`/api/alerts/today`, `lib/your-cards-today.ts`, its test and the phone bar's Watching dot are removed. The members' phone bar
+itself (#514: the Watching tab and its gold line) stays. A stale `yct-*` key in a browser's storage is now read by nothing.
 ## 2026-12-03: Deal Planet, a global deals server, and hub v2
 
 The owner (2026-12-03): the hub is "awesome" but should be "more dynamic and inviting and welcoming", and "another Discord

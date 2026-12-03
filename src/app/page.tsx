@@ -13,7 +13,6 @@ import { HomeFeaturedListing } from "@/components/home/HomeFeaturedListing";
 import { GiveawayHomeBanner } from "@/components/giveaway/GiveawayHomeBanner";
 import { UsCheapestRow } from "@/components/UsCheapestRow";
 import { getUsRowPick } from "@/lib/us-row-pick";
-import { YourCardsToday } from "@/components/home/YourCardsToday";
 import { RIOT_DRAWINGS } from "@/lib/riot-drawings";
 import { EditorialHub } from "@/components/home/EditorialHub";
 import { HomePremiumBand } from "@/components/home/HomePremiumBand";
@@ -353,9 +352,6 @@ export default async function HomePage() {
 
       {/* The giveaway, right under the hero while it is open (owner, 2026-11-22: "we got to feature it on our homepage"). */}
       <GiveawayHomeBanner />
-
-      {/* "Your cards today" (2026-11-18): an account's watched cards, browser-only, nothing in the server HTML or for visitors. */}
-      <YourCardsToday />
 
       {/* The reviews section, the sealed shelf and Welcome back left the front page 2026-11-13 (owner). */}
 
