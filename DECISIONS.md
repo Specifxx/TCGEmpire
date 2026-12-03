@@ -27059,3 +27059,12 @@ page (`contains(requestPath,'<fragment>')`, the static part of each product rout
 WargameCompare (keys by product id) and RiftCompare (its own ClickEvent rows) are left out; a route with no static
 segment (Compare Empire's `/[category]/[slug]`) gets no fallback. The admin "Most clicked" table reads the same loader,
 so those sites now show clicks instead of views. Tests: tests/item-demand.test.ts.
+
+## 2026-11-08 — Amazon clicks counted apart from the stores
+
+Bill asked which sites send clicks to Amazon. Associates Central blocks AI agents ("Access restricted" on sign-in in the
+Claude browser), so its per-tracking-ID clicks reach us only when Bill pastes the Reports page. To have a number of our
+own, `/api/click` now counts any retailer key containing "amazon" (`amazon_sealed`, `amazon_sealed_search`,
+`pkmn_amazon_search`) in its own `amazon` group instead of `store`, shown on /admin/growth and in the growth report.
+Store clicks drop by the same amount from today; the sum is unchanged. The other sites have no click counter, so this is
+RiftCompare only.
