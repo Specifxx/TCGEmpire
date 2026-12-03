@@ -665,8 +665,14 @@ export function reportDay(v: unknown): string | null {
   if (m) return ymd(+m[1], +m[2], +m[3]);
   m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s);
   if (m) return ymd(+m[3], +m[1], +m[2]);
-  m = /^([a-z]{3})[a-z]*\.? (\d{1,2}),? (\d{4})/i.exec(s);
+  m = /^([a-z]{3})[a-z]*\.?[ -](\d{1,2}),?[ -](\d{4})/i.exec(s);
   if (m && MONTHS.includes(m[1].toLowerCase())) return ymd(+m[3], MONTHS.indexOf(m[1].toLowerCase()) + 1, +m[2]);
+  // "01-Dec-2026", "1 Dec 2026" (day first).
+  m = /^(\d{1,2})[ -]([a-z]{3})[a-z]*\.?[ -](\d{4})/i.exec(s);
+  if (m && MONTHS.includes(m[2].toLowerCase())) return ymd(+m[3], MONTHS.indexOf(m[2].toLowerCase()) + 1, +m[1]);
+  // "2026/12/01", "20261201".
+  m = /^(\d{4})\/(\d{1,2})\/(\d{1,2})/.exec(s) ?? /^(\d{4})(\d{2})(\d{2})$/.exec(s);
+  if (m) return ymd(+m[1], +m[2], +m[3]);
   return null;
 }
 

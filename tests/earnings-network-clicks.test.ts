@@ -114,3 +114,14 @@ test("tracked clicks per network come from the same events, summed within a key"
   const out = foldSites([{ project: "a", d7: 0, d30: 0, e7: 2, e30: 5, t7: 0, t30: 0 }], (p) => p);
   assert.equal(out[0].ebay30, 5);
 });
+
+test("Impact's Performance by Day dates its rows in date_display", () => {
+  const rows = [
+    { date_display: "Dec 1, 2026", Impressions: "0", Clicks: "212", Actions: "4" },
+    { date_display: "Dec 2, 2026", Impressions: "0", Clicks: "1,180", Actions: "9" },
+  ];
+  assert.deepEqual(clickDaysFromReport(rows, "tcgplayer"), [
+    { day: "2026-12-01", network: "tcgplayer", clicks: 212, orders: 4 },
+    { day: "2026-12-02", network: "tcgplayer", clicks: 1180, orders: 9 },
+  ]);
+});
