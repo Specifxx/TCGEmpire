@@ -5,7 +5,7 @@
 // MODE=apply sets the layout in lib/discord/hub-layout.ts: names, topics, categories and order. It only renames,
 // re-describes and moves rooms; it never deletes a channel, a message or a role. Dispatch-only (discord-hub-tidy.yml).
 import fs from "node:fs";
-import { HUB_GUILD, HUB_LAYOUT, planLayout, type HubChannel } from "../src/lib/discord/hub-layout";
+import { HUB_GAME_ROLES, HUB_GUILD, HUB_LAYOUT, HUB_PROMPT_GAMES, HUB_PROMPT_REGION, HUB_REGION_ROLES, HUB_WELCOME, planLayout, type HubChannel } from "../src/lib/discord/hub-layout";
 
 const API = "https://discord.com/api/v10";
 
@@ -47,6 +47,48 @@ async function main() {
     const code = (r.json as { code?: string } | null)?.code;
     console.log(`invite: HTTP ${r.status} https://discord.gg/${code ?? "?"}`);
     if (r.status >= 300 || !code) process.exitCode = 1;
+    return;
+  }
+  if (mode === "v2") {
+    // roles (created when missing, matched by name), then the two onboarding questions added to the ones there,
+    // then the welcome screen. Never removes a role or an existing question.
+    const roles = ((await call(token, "GET", `/guilds/${HUB_GUILD}/roles`)).json ?? []) as { id: string; name: string }[];
+    const roleId: Record<string, string> = {};
+    for (const spec of [...HUB_GAME_ROLES, ...HUB_REGION_ROLES]) {
+      const found = roles.find((r) => r.name === spec.name);
+      if (found) {
+        roleId[spec.key] = found.id;
+        continue;
+      }
+      const r = await call(token, "POST", `/guilds/${HUB_GUILD}/roles`, { name: spec.name, permissions: "0", mentionable: false });
+      console.log(`role ${spec.name}: HTTP ${r.status}${r.status < 300 ? "" : ` ${JSON.stringify(r.json)}`}`);
+      if (r.status < 300) roleId[spec.key] = (r.json as { id: string }).id;
+      else process.exitCode = 1;
+    }
+    const ob = (await call(token, "GET", `/guilds/${HUB_GUILD}/onboarding`)).json as { prompts?: Record<string, unknown>[]; default_channel_ids?: string[]; enabled?: boolean; mode?: number } | null;
+    const prompts = (ob?.prompts ?? []).filter((p) => p.title !== HUB_PROMPT_GAMES && p.title !== HUB_PROMPT_REGION);
+    console.log(`onboarding: ${prompts.length} existing questions kept (${prompts.map((p) => p.title).join(" / ")})`);
+    const games = {
+      type: 0,
+      title: HUB_PROMPT_GAMES,
+      single_select: false,
+      required: true,
+      in_onboarding: true,
+      options: HUB_GAME_ROLES.map((g) => ({ title: g.name.replace(/^\S+ /, ""), emoji_name: g.name.split(" ")[0], role_ids: [roleId[g.key]].filter(Boolean), channel_ids: [g.channel] })),
+    };
+    const region = {
+      type: 0,
+      title: HUB_PROMPT_REGION,
+      single_select: false,
+      required: false,
+      in_onboarding: true,
+      options: HUB_REGION_ROLES.map((g) => ({ title: g.name.replace(/^\S+ /, ""), emoji_name: g.name.split(" ")[0], role_ids: [roleId[g.key]].filter(Boolean), channel_ids: [] })),
+    };
+    const put = await call(token, "PUT", `/guilds/${HUB_GUILD}/onboarding`, { prompts: [games, region, ...prompts], default_channel_ids: ob?.default_channel_ids ?? [], enabled: ob?.enabled ?? true, mode: ob?.mode ?? 0 });
+    console.log(`onboarding: HTTP ${put.status}${put.status < 300 ? "" : ` ${JSON.stringify(put.json)}`}`);
+    const ws = await call(token, "PATCH", `/guilds/${HUB_GUILD}/welcome-screen`, { enabled: true, description: HUB_WELCOME.description, welcome_channels: HUB_WELCOME.rooms.map((r) => ({ channel_id: r.id, description: r.description, emoji_name: r.emoji })) });
+    console.log(`welcome screen: HTTP ${ws.status}${ws.status < 300 ? "" : ` ${JSON.stringify(ws.json)}`}`);
+    if (put.status >= 300 || ws.status >= 300) process.exitCode = 1;
     return;
   }
   if (mode === "icon") {

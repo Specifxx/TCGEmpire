@@ -1,0 +1,37 @@
+name: Discord deals server setup
+
+# Builds Deal Planet, the global deals server (owner, 2026-12-03; lib/discord/deals-layout.ts,
+# scripts/discord-deals-setup.ts) in the server the owner made and added the bot to. "plan" prints what is missing;
+# "apply" creates it. Creates only, never deletes; safe to run again.
+
+on:
+  workflow_dispatch:
+    inputs:
+      guild:
+        description: "the server's id"
+        required: true
+      mode:
+        description: "plan or apply"
+        required: true
+        default: plan
+        type: choice
+        options: [plan, apply]
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Deals server setup
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          GUILD: ${{ inputs.guild }}
+          MODE: ${{ inputs.mode }}
+        run: npx -y tsx scripts/discord-deals-setup.ts

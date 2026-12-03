@@ -55,3 +55,11 @@ test("a layout that already holds makes no edits", () => {
   const p = planLayout(ch, HUB_LAYOUT);
   assert.deepEqual([p.edits.length, p.create.length, p.missing.length], [0, 0, 0]);
 });
+
+test("hub v2: a game role per game room, five welcome rooms, all in the layout", async () => {
+  const { HUB_GAME_ROLES, HUB_WELCOME } = await import("../src/lib/discord/hub-layout");
+  const ids = HUB_LAYOUT.flatMap((k) => k.rooms.map((r) => r.id));
+  for (const g of HUB_GAME_ROLES) assert.ok(ids.includes(g.channel), g.key);
+  assert.equal(HUB_WELCOME.rooms.length, 5);
+  for (const r of HUB_WELCOME.rooms) assert.ok(ids.includes(r.id), r.id);
+});

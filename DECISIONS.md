@@ -26825,3 +26825,24 @@ ordered items. Impact reports Dex/Rift/MTG sharedids partly in a blank row, so p
 column names were NOT readable from the build environment (no keys there): they are matched loosely, and when a report answers rows
 with no readable click column the read fails with the column names it got (shown on the dashboard), the way the earnings read does.
 If that shows, fix `CLICK_COLS`/`ORDER_COLS`/`TAG_COLS` in `network-clicks.ts`. `tests/earnings-network-clicks.test.ts`.
+
+## 2026-12-03: Deal Planet, a global deals server, and hub v2
+
+The owner (2026-12-03): the hub is "awesome" but should be "more dynamic and inviting and welcoming", and "another Discord
+server just for deals in general … like an Oz bargain, but … for the entire world … affiliated with our websites … and
+also have a community", with "really good graphics".
+
+- **Hub v2** (`discord-hub-tidy.yml` mode `v2`, `HUB_GAME_ROLES` / `HUB_REGION_ROLES` / `HUB_WELCOME` in
+  `lib/discord/hub-layout.ts`): a role per game and region picked in onboarding (each game's option also opens its room),
+  added to the questions already there, never replacing them; and a welcome screen of five rooms. Nothing is deleted.
+- **Deal Planet** (`lib/discord/deals-layout.ts`, `scripts/discord-deals-setup.ts`, `discord-deals-setup.yml`): the
+  owner makes an empty server and adds the bot with `botInviteUrl` (named permissions, never Administrator); one run
+  builds it. One FORUM per region (US, AU, UK, CA, NZ, EU, SG), tagged by category, 👍 as the default reaction, so a deal
+  is a post people vote on, as on OzBargain; a read-only `#hot-deals` the bot fills from the most-voted posts; freebies,
+  deal requests, hauls, gift ideas; a staff-only mod log. Text rooms are made first, then Community is turned on (it
+  needs the rules and updates rooms), then the forums and announcement rooms.
+- **Honest by construction.** Members may not post referral, affiliate, short or invite links (AutoMod regexes, tested
+  with real URLs); a member who works for a store says so. The bot's posts from our sites carry "#ad" where a link pays
+  us, and are tagged 🤖 Checked by bot and voted on like anyone's: votes, never commission, decide #hot-deals.
+- **Two sides.** Deal Planet is not a site page, so `sameSide` does not bind it, but each bot post links only its own
+  product's site, and nothing links one site from another.

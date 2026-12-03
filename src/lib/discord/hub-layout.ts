@@ -135,3 +135,36 @@ export function planLayout(channels: readonly HubChannel[], layout: readonly Cat
   };
   return { edits, create, renames, categoryIds, missing, order };
 }
+
+// Hub v2 (owner, 2026-12-03: "make it more dynamic and inviting and welcoming"): game and region roles picked in
+// onboarding, so each member sees their own games' rooms first, and a welcome screen of five rooms.
+export const HUB_GAME_ROLES: { key: string; name: string; channel: string }[] = [
+  { key: "pokemon", name: "⚡ Pokémon", channel: "1573095127163998399" },
+  { key: "one-piece", name: "🏴‍☠️ One Piece", channel: "1573095173410390159" },
+  { key: "riftbound", name: "🌀 Riftbound", channel: "1573095221007487037" },
+  { key: "magic", name: "🔮 Magic", channel: "1573095266444251146" },
+  { key: "lorcana", name: "✨ Lorcana", channel: "1573095310010486855" },
+  { key: "yugioh", name: "🐉 Yu-Gi-Oh!", channel: "1573095354407190699" },
+  { key: "more", name: "🎴 Other TCGs", channel: "1574350129824141353" },
+];
+export const HUB_REGION_ROLES: { key: string; name: string }[] = [
+  { key: "us", name: "🇺🇸 US" },
+  { key: "au", name: "🇦🇺 Australia" },
+  { key: "uk", name: "🇬🇧 UK" },
+  { key: "ca", name: "🇨🇦 Canada" },
+  { key: "nz", name: "🇳🇿 New Zealand" },
+  { key: "eu", name: "🇪🇺 Europe" },
+  { key: "sg", name: "🇸🇬 Singapore" },
+];
+export const HUB_PROMPT_GAMES = "Which games do you collect?";
+export const HUB_PROMPT_REGION = "Where do you buy?";
+export const HUB_WELCOME = {
+  description: "Sealed TCG restocks and price drops, checked at the store first. Pick your games, then say hi.",
+  rooms: [
+    { id: "1573094931805773835", description: "Start here", emoji: "👋" },
+    { id: "1573082997203275887", description: "Checked deals, every game", emoji: "🎯" },
+    { id: "1575416782443913308", description: "Post a restock you spotted", emoji: "👀" },
+    { id: "1573095082104590346", description: "Win sealed product", emoji: "🎁" },
+    { id: "1564578154453147700", description: "Say hi", emoji: "💬" },
+  ],
+};
