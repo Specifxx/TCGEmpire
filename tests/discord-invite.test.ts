@@ -14,6 +14,9 @@ test("card sites get their own invite; other sides get none", () => {
     assert.equal(discordLine(k), "", k);
   }
   assert.match(discordLine("dex"), /Get these first on <a href="https:\/\/discord\.gg\/n6nc7EQH2D"[^>]*>Discord<\/a> or <a href="https:\/\/t\.me\/tcgdealsrestocks"/);
+  // Deal Planet rides the same line with its own price-email invite (2026-12-03).
+  assert.match(discordLine("dex"), /<a href="https:\/\/discord\.gg\/sEcYgXDzNV"[^>]*>Deal Planet<\/a>/);
+  assert.equal(discordLine("scent"), "");
 });
 
 test("RiftCompare points at the hub with its own invite, and shows a reason to join", () => {

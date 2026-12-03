@@ -22,4 +22,5 @@ test("the hub roundup credits members' sightings of the last day only", () => {
   assert.equal(spottedRoundup("g", [t("1", 0, 30), t("2", 0, 1, null)], now), null);
   const r = spottedRoundup("g", [t("1", 1, 2, "Ana")], now)!;
   assert.match(r, /spotted by \*\*Ana\*\*/);
+  assert.match(r, /<https:\/\/discord\.gg\/MRVevS4zWJ>/, "the hub roundup links Deal Planet with its own invite, embed suppressed");
 });
