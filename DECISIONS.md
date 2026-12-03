@@ -26726,6 +26726,9 @@ size of TCGplayer's price file. A red goes through `hqChecks` and mails the owne
 The eBay import job is red at 40 hours (`HqJob.critH`), not 56: a daily job that misses a day is already losing revenue.
 An unreadable file is "unknown", never ok. The other sites publish no per-product eBay data in files; they need an adapter each.
 
+## 2026-12-02: "Share this deal" button retired
+
+The group-chat share button under the best price (DropShare, 23 Nov) logged 2 shares and 0 visits from its links across all nine card sites from 23 Nov to 2 Dec, including Black Friday and Cyber Weekend. Product & UX rule (24 Nov handover): near zero after Cyber Weekend means remove it to cut clutter (UX guard, Bill 23 Nov). The component and its mount are gone; the text helpers in lib stay (tested, cheap) in case a share idea comes back as a test. The regular Share button is unchanged.
 ## 2026-12-02: HQ price coverage reaches OP Compare, and a live monitor cannot hide it (owner)
 
 OP Compare's data is its `snapshot` branch, so `judgeSnapshotCoverage` reads its `meta.json` (age of the last price import: amber over 30 h,
@@ -26755,6 +26758,89 @@ Egress: `lib/box-ev-summary.ts` runs the calculator's two whole-catalogue reads,
 hundred bytes) for a day, with one in-flight compute per instance, and the sealed page calls it at its top level (never
 inside another cache). The page's CDN day is unchanged. Its success read is buy clicks from these cards by 15 Dec
 (`box_ev_card` event, plus clicks per view).
+
+## 2026-12-02 — Every visitor sees the ads on every page
+
+Owner: "every single user must be able to see the ads", signed in and Premium included. The earlier Premium removal had left one gate:
+`AdRouteGate` hid the phone dock on Premium, account, sign-in, collection, watches, portfolio, profile and giveaway pages, and
+`lib/ad-routes.ts` kept the banners and gutter column off `/premium` (`SALES_ROUTES`) and off account, dashboard, profile, portfolio, watchlist
+and settings (`OWN_BLOCK`). All three are gone: `AdRouteGate` is deleted, `SALES_ROUTES` is empty, and only `/admin` stays bare. Policy and
+trust pages and the arcade keep their older exclusions. `lib/ad-free-paths.ts` stays only as the list where the giveaway PROMPT stands down.
+Unchanged: one prompt per visit, never while typing, no eBay in a pop-up, no Amazon in a pop-up or strip, Premium keeps all ads.
+`tests/ads-every-visitor.test.ts` pins that no ad component reads who the visitor is.
+
+## 2026-12-03: Collection check-up test stopped (read)
+
+The two-week check-up test (2026-11-19, "Collection check-up test") is read and stopped. From 19 Nov to 3 Dec the
+riftcompare inbox received **zero** "Collection check-up request" emails from any site (Rift's binder from 19 Nov, MTG
+Compare's collection page from its next daily release, OP Compare's portfolio from 23 Nov). Over the same days the same
+inbox pipeline delivered giveaway and wrong-price reports, so the alert path works; nobody asked. No check-up was written
+or sent. Under the stop rule (under 20 requests) the weekly AI note is not built, and no AI API ceiling is asked for.
+
+Likely reasons, for whoever revisits it: few members keep 10+ cards in a binder on our sites, and an offer that waits on
+the binder page reaches only them. The `/api/checkup` route, `/admin/checkups` and the offer cards stay in place for now
+(they cost nothing and read nothing until used); removing them is a cleanup, not a decision.
+
+## 2026-12-02: eBay, TCGplayer and Amazon lead the one price table, as rows
+
+Owner, urgent, with screenshots: "why are ebay and tcgplayer not in the actual page price rows? ... they should behave exactly
+like the other store prices except they have an extra best price tag (if they are), are always shown on top, and have coloured
+buttons", and "why does it say best deal when ebay is the best deal". This reverses the 23 Nov / 2 Dec "Marketplaces block below
+the stores" layout on every price table: there is no separate block, no "Marketplaces · Ad" label row. eBay then TCGplayer (their
+own pin order) are the first rows of the same list, drawn like a store row (price, postage and total, freshness, shortlist, buy
+button) with the coloured buttons; Amazon (API price only, never any other number) sits right under them; the stores follow by
+delivered total, then out of stock. The cheapest row, whichever it is, wears Best price; a store row never says "Best deal" or
+"Best store price" while a marketplace is cheaper. Affiliate links, tracking and `rel=sponsored` are untouched, and the rows stay
+in the server HTML. Pinned by each repo's row-order / price-rows / board tests.
+## 2026-12-02 — Top-pair A/B ends: no winner, the muted line stays (Head of Conversion)
+
+The card page's phone top-pair test (2026-11-19, `lib/top-pair.ts`) closed with no winner. Clickers per arm, summed to 1 Dec, were
+line 161 and pair 155 (p 0.74), and two more days could not move that under the 0.05 bar. Under the verdict rule the control stays:
+`topArm()` returns "line" for everyone. It is not ported to OP, the engine sites or TCG Prices. This also frees Rift for its single
+3 Dec test (the sealed page's phone buy bar, `lib/bar-test.ts`).
+
+## 2026-12-02 — Network-reported clicks: the networks' own click counts beside revenue (owner)
+
+Owner: track the clicks eBay Partner Network, TCGplayer (Impact) and Amazon themselves report, not only our own buy clicks, and let
+them drive the growth reading. What exists, checked first: EPN and Impact both have partner Reports APIs behind the keys the earnings
+read already holds (`EPN_ACCOUNT_SID`/`EPN_AUTH_TOKEN`, `IMPACT_ACCOUNT_SID`/`IMPACT_AUTH_TOKEN`); Amazon has none at our size, so its
+Clicks and Ordered Items columns ride on the daily Claude-in-Chrome read that already types the earnings in (`lib/earnings/amazon.ts`
+`day`/`id` lines take two optional numbers; the runbook and `read-report.js` in `/mnt/project-files/amazon/auto-earnings/` were updated).
+
+`lib/earnings/network-clicks.ts`: eBay Performance by Day and by Custom ID, Impact `partner_performance_by_day` and `_by_subid`
+(overridable with `EPN_CUSTOMID_REPORT`, `IMPACT_DAILY_REPORT`, `IMPACT_SUBID_REPORT`). The first read goes back 35 days; later reads
+re-read 7 and keep the older days. Per-tag reports are one request a day. Stored as `earnings:network-clicks` (Amazon per store as
+`earnings:amazon-net-clicks-<store>`), refreshed by `/api/cron/earnings-refresh`; the ops monitor's earnings list carries a
+`network-clicks` entry (RED after 12 hours). Counts only: no amount and no visitor.
+
+What it feeds: the dashboard section "Clicks the networks counted" (four weeks, week on week, conversion = orders / network clicks,
+earnings per click, a 14-day table, per-site rows by tag); the growth report's and Monday email's `NETWORK-REPORTED CLICKS` section;
+and one line per network in the earnings digest. Reconciliation compares the network's clicks with our tracked buy clicks, which
+`lib/earnings/amazon-clicks.ts` now counts for eBay and TCGplayer from the SAME Vercel `buy_click` queries as Amazon's (no extra
+requests; the largest key per network, never a sum). A ratio far under 1 means clicks are lost before the network; above 1 is normal
+because analytics under-counts.
+
+Honest limits: Amazon has one shared tracking ID, so it has no per-site clicks and no daily week-over-week by site; its orders are
+ordered items. Impact reports Dex/Rift/MTG sharedids partly in a blank row, so per-site TCGplayer clicks can read low. The click
+column names were NOT readable from the build environment (no keys there): they are matched loosely, and when a report answers rows
+with no readable click column the read fails with the column names it got (shown on the dashboard), the way the earnings read does.
+If that shows, fix `CLICK_COLS`/`ORDER_COLS`/`TAG_COLS` in `network-clicks.ts`. `tests/earnings-network-clicks.test.ts`.
+
+## 2026-12-03 — Auctions value comparer: the bid against TCGplayer's raw market price (Discord #feedback)
+
+A member (underscore, Discord #feedback, 28 Nov) asked for a value comparer on the auctions tab, as BargainTCG has. BargainTCG prices
+eBay and TCGplayer deals against raw and PSA 10 values. What we can honestly do with data we already hold, and nothing more:
+
+`lib/auction-value.ts` matches each live RAW lot to a card by title with the same identity rules the eBay price pass and the auction
+alerts use (`cardIdentityStages`), and shows the bid and Buy It Now against TCGplayer's US market price (converted into the market's
+currency). Rules only refuse: exactly one candidate card may match (cards of US$50+ market only), a graded slab gets no comparison
+(we hold no PSA 10 price, and a raw market price beside a slab would mislead), and a bid under a quarter or over four times market is a
+wrong match and shows nothing. The tile says "N% under/over market" and the TCGplayer figure; the board gains an "Under market" filter and
+a "Biggest discount" sort. The auction rows still carry no card id. No eBay call, no new store read, nothing stored: the candidate list is
+one self-cached read (`auction-value-refs-v1`, six hours, day-keyed) kept OUTSIDE `getLiveAuctions` (db.ts rule 6), and the page fails
+open to the plain board. Copy says it is the bid at our last check and can still rise. Not done, on purpose: a graded (PSA 10) value
+(no data source we may use), Fanatics Collect auctions (no affiliate programme or data feed we hold; scraping is not worked around), and
+any new eBay call or key (eBay refuses trading-card quota expansion; the shared price cache stays the rule).
 ## 2026-12-02: "Your cards today" is removed: the test could not be read, so the control stays
 
 The 50/50 test of 2026-11-18 ("Your cards today": watched cards under the home hero, the Watching dot) was read on 2 Dec from

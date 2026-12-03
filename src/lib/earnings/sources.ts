@@ -69,14 +69,14 @@ const memo: Map<string, SourceResult> = ((globalThis as { __rcEarnings?: Map<str
 
 const notConfigured = (detail: string) => ({ status: "not-configured" as const, detail, days: [] as DayAmount[] });
 
-async function getJson(url: string, init: RequestInit = {}): Promise<unknown> {
+export async function getJson(url: string, init: RequestInit = {}): Promise<unknown> {
   const r = await fetch(url, { ...init, cache: "no-store", signal: AbortSignal.timeout(TIMEOUT_MS) });
   const text = await r.text();
   if (!r.ok) throw new Error(`${r.status} ${text.slice(0, 160).replace(/\s+/g, " ")}`);
   return text ? JSON.parse(text) : null;
 }
 
-const basic = (user: string, pass: string) => `Basic ${Buffer.from(`${user}:${pass}`).toString("base64")}`;
+export const basic = (user: string, pass: string) => `Basic ${Buffer.from(`${user}:${pass}`).toString("base64")}`;
 
 // ── Stripe ───────────────────────────────────────────────────────────────────
 const STRIPE_MAX_TXNS = 20_000;

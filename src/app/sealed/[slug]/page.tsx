@@ -98,7 +98,7 @@ export default async function SealedProductPage({ params }: { params: { slug: st
         </p>
       </header>
 
-      <SealedProductView byMarket={byMarket} bf={bfStripByMarket(byMarket, g.setCode)} sharePath={`/sealed/${params.slug}`} preorder={preorder} />
+      <SealedProductView byMarket={byMarket} bf={bfStripByMarket(byMarket, g.setCode)} />
 
       {ev && g.setCode && (
         <BoxEvCard setCode={g.setCode} setName={set?.name ?? g.setCode} evBoxUsdCents={ev.evBoxUsdCents} isCase={g.productType === "Booster Case"} boxPrices={boxPrices} />

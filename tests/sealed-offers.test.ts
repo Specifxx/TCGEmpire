@@ -86,13 +86,13 @@ test("the card board renders the last-known eBay row with its last-checked time 
   assert.match(src, /renderLastKnownRow\(lastEbay\)/, "the row renders in the marketplace block in place of the search row");
 });
 
-test("positioning (owner, 2026-12-02): the cheapest marketplace row leads the sealed product page, not the block below the stores", () => {
+test("positioning (owner, 2026-12-02): eBay and TCGplayer are the first rows of the sealed list, before every store row", () => {
   const src = readFileSync(new URL("../src/components/SealedQuickView.tsx", import.meta.url), "utf8");
-  assert.match(src, /const bestMarketplace = best && isMarketplace\(best\) \? best : null;/, "the cheapest marketplace row is identified");
-  const belowAt = src.indexOf("{bestMarketplace && renderRow(bestMarketplace, false)}");
-  const storesAt = src.indexOf("{storeRows.map((l) => renderRow(l, false))}");
-  assert.ok(belowAt > 0 && storesAt > belowAt, "the cheapest marketplace row renders before the store rows");
-  assert.match(src, /lead\.filter\(\(l\) => l !== bestMarketplace\)\.map\(\(l\) => renderRow\(l, false\)\)/, "it is not rendered twice, in the block as well");
+  const leadAt = src.indexOf("{lead.map((l) => renderRow(l))}");
+  const storesAt = src.indexOf("{storeRows.map((l) => renderRow(l))}");
+  assert.ok(leadAt > 0 && storesAt > leadAt, "the marketplace rows render before the store rows");
+  assert.doesNotMatch(src, /bestMarketplace/, "no separate promotion: the marketplaces already lead");
+  assert.match(src, /const isBest = l === best;/, "Best price stays on the cheapest row, whoever it is");
 });
 
 test("bigger quick-view ads (owner, 2026-12-02): pinned marketplace rows and the best row are larger, with a larger price and CTA", () => {

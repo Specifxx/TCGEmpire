@@ -63,14 +63,13 @@ test("the colour is the only thing that changed: both tables still rank by price
 // TCGplayer lead every price list".
 // Since 2026-11-24 (owner's UX review, P1 10: "lead with the best-price store and move marketplaces to a labelled block
 // below") the block sits UNDER the ranked stores, labelled "Marketplaces · Ad", in the same eBay-then-TCGplayer order.
-test("eBay and TCGplayer sit in a labelled Marketplaces block under the stores: a listing when there is one, else the search and the market price", () => {
+test("eBay and TCGplayer are the first rows of the card table (owner, 2026-12-02): a listing when there is one, else the search and the market price", () => {
   const src = read(SECTION);
   const lead = src.indexOf('{(pin.ebay || ebay || pin.tcgplayer || tcg || tcgSearchHref) && (');
   const ranked = src.indexOf("{[...rest.map((p) => ({ price: p.priceCents, node: renderRow(p, false) })), ...fetchItems]");
-  assert.ok(ranked > 0 && lead > ranked, "the stores render before the marketplaces");
-  const block = codeOnly(src.slice(lead, src.indexOf("<OutOfStockDisclosure", lead)));
+  assert.ok(ranked > 0 && lead > 0 && lead < ranked, "the marketplaces render before the stores");
+  const block = codeOnly(src.slice(lead, ranked));
   assert.match(block, /data-marketplaces/);
-  assert.match(block, /Marketplaces/);
   const tcgLead = block.indexOf("{pin.tcgFirst && pin.tcgplayer && renderRow(pin.tcgplayer, true)}");
   const ebayRow = block.indexOf("renderRow(pin.ebay, true)");
   assert.ok(tcgLead >= 0 && tcgLead < ebayRow, "TCGplayer on top when it is the cheaper (tcgFirst)");
