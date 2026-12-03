@@ -59,7 +59,12 @@ const QUERY_DISALLOW = "/*?";
 // and those views are noindex anyway. A bare "?page=" prefix also matches "?page=2&size=…", which still canonicalises to
 // the clean page, so nothing new reaches the index.
 const PAGINATION_ALLOWS = ["/browse?page=", "/sets/*?page="];
-const QUERY_ALLOWS = ["/_next/", "/*opengraph-image", "/*twitter-image", "/icon", "/apple-icon", "/*utm_source=share", ...PAGINATION_ALLOWS];
+// /login?next=<page> (2026-12-03): every "sign in to watch" link carries the page it came from, so Google met one /login?next=
+// URL per card, champion and tool page. "/*?" blocked them, Google never saw the login page's noindex, and Search Console
+// counted 627 of them "Indexed, though blocked by robots.txt" (a quarter of the 2,720 indexed URLs: empty sign-in shells in
+// the index of a site the core update had just judged thin). Allowing the crawl lets Google read the noindex and drop them.
+const LOGIN_ALLOWS = ["/login?"];
+const QUERY_ALLOWS = ["/_next/", "/*opengraph-image", "/*twitter-image", "/icon", "/apple-icon", "/*utm_source=share", ...PAGINATION_ALLOWS, ...LOGIN_ALLOWS];
 
 export default function robots(): MetadataRoute.Robots {
   return {
