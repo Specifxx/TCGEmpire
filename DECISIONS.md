@@ -26956,10 +26956,11 @@ terms; and "the next giveaway should start as soon as possible", not a week late
   check-ins as streaks (the 2026-11-26 default). `CURRENT_GIVEAWAY` is gone: `currentGiveaway(now)` rolls to the open round, and the giveaway
   page, banner, corner card and email footers read it at render time (page revalidate 21600). A "Next giveaway" block with a countdown to the
   opening shows the prize before it starts (`GiveawayNext`, `nextGiveawayFor`).
-- **Prizes** (owner buys on eBay, about US$30 each, no spend by agents; values are TCGplayer market prices from the TCG Singles DB import of
-  2 Dec 2026): Dex Pikachu ex 219/191 (Surging Sparks, US$20), TCG Prices Charizard ex 215/197 (Obsidian Flames, US$16), MTG Craterhoof
-  Behemoth (Tarkir: Dragonstorm, US$24), One Piece Monkey.D.Luffy OP13-001 Leader alt art (US$29), YGO Blue-Eyes White Dragon DUSA-EN043 1st
-  Edition (US$26). Swapping a card is a one-entry edit in `GIVEAWAYS` and in each sister's copy. **Rift's round is a teaser** (`NEXT_TEASERS`):
+- **Prizes, revised by the owner the same day** (owner buys on eBay, no spend by agents; values are TCGplayer market prices from the TCG Singles
+  DB import of 2 Dec 2026): next rounds only for **Dex Compare** (Charizard ex 215/197, Obsidian Flames, about US$16) and **MTG Compare** (a
+  cheaper card, about A$20: Birds of Paradise from Ravnica Remastered, about US$14, a placeholder until the owner picks from Sol Ring, Thoughtseize
+  or Birds). **TCG Prices, YGO Compare and OP Compare run no next round** (those sites are not doing well); their December round still draws,
+  claims and shows its winner. Swapping a card is a one-entry edit in `GIVEAWAYS` and in each sister's copy. **Rift's round is a teaser** (`NEXT_TEASERS`):
   the owner chose an Elysian-themed card but no card was named, so add its `GIVEAWAYS` entry before 14 Dec; until then Rift's page shows the
   December winner and "Coming next" and no round is open.
 - The `/giveaway` share image and the Instagram link still describe the December Miss Fortune prize; redo them with the Rift entry.

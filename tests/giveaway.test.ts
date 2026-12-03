@@ -202,7 +202,9 @@ import { MAX_ATTEMPTS } from "../src/lib/giveaway-run";
 test("the next round opens the moment December closes, and no site has two open at once", () => {
   const dec = new Date("2026-12-10T00:00:00Z");
   const after = new Date("2026-12-14T13:00:30Z");
-  for (const site of ["dex", "mtg", "ygo", "op", "tcgprices"] as const) {
+  // No next round for tcgprices, ygo or op (owner, 2026-12-03): their December round still draws and shows its winner.
+  for (const site of ["tcgprices", "ygo", "op"] as const) assert.equal(nextGiveawayFor(site, dec), null, `${site} has no next round`);
+  for (const site of ["dex", "mtg"] as const) {
     const cur = giveawayFor(site, dec)!;
     const nxt = nextGiveawayFor(site, dec)!;
     assert.ok(nxt, `${site} has a next round`);
