@@ -20,13 +20,23 @@ function file(...p: string[]): Buffer {
   return readFileSync(join(process.cwd(), ...p));
 }
 
-export default function OgImage() {
+export default async function OgImage() {
   const fontBuf = file("assets", "fonts", "Inter-ExtraBold.ttf");
   const font = fontBuf.buffer.slice(fontBuf.byteOffset, fontBuf.byteOffset + fontBuf.byteLength) as ArrayBuffer;
   const G = currentGiveaway();
   // The prize art is a copy in assets/og/giveaway-<key>.jpg; a round with no copy yet draws the card without its picture.
   const artPath = join("assets", "og", G.key === "mf-captain-2026-12" ? "giveaway-mf-captain.jpg" : `giveaway-${G.key}.jpg`);
-  const art = existsSync(join(process.cwd(), artPath)) ? `data:image/jpeg;base64,${file(artPath).toString("base64")}` : null;
+  let art: string | null = existsSync(join(process.cwd(), artPath)) ? `data:image/jpeg;base64,${file(artPath).toString("base64")}` : null;
+  if (!art && G.ogImageUrl) {
+    // No copy yet: read the prize's JPEG once (this image is cached a day) and inline it. Any failure draws the card without a picture.
+    try {
+      const r = await fetch(G.ogImageUrl, { signal: AbortSignal.timeout(4000) });
+      const type = r.headers.get("content-type") ?? "";
+      if (r.ok && /^image\/(jpeg|png)/.test(type)) art = `data:${type.split(";")[0]};base64,${Buffer.from(await r.arrayBuffer()).toString("base64")}`;
+    } catch {
+      /* no picture */
+    }
+  }
   const lead = G.title.replace(/^Win an? /, "");
   const closes = sydneyDate(G.closesAt).replace(/ 20\d\d$/, "").replace(/ (\w{3})\w+$/, " $1");
   return new ImageResponse(

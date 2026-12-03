@@ -27035,5 +27035,6 @@ The owner named Rift's next prize (the card he had called "Elysian-themed"): Lee
 (`lee-sin-centered-ogn-151b-298-promo`, about US$34 lowest US store price on RiftCompare, 3 Dec 2026; a little over the usual US$30 and
 his to buy). `GIVEAWAYS` has the entry (opens 15 Dec 00:00 Sydney, closes 14 Feb 2027, drawn 15 Feb); the teaser is gone. MTG Compare's
 Birds of Paradise (Ravnica Remastered) is confirmed by the owner. `/giveaway`'s share image now follows the current round (revalidate
-86400); a round with no art copy at `assets/og/giveaway-<key>.jpg` draws without the card picture, so add
-`giveaway-lee-sin-centered-2027-02.jpg` (from the card's art) before 15 Dec.
+86400); a round with no art copy at `assets/og/giveaway-<key>.jpg` reads its `ogImageUrl` (a JPEG, TCGplayer's own
+image of the card) once a day at render time and inlines it, and draws without a picture if that fails (satori cannot draw the WebP the card page
+uses). The cloud container cannot reach image hosts, so this was not rendered with the picture; check the live image after 15 Dec.

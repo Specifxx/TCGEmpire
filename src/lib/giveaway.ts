@@ -54,6 +54,8 @@ export interface Giveaway {
   /** RiftCompare's card slug, for the Rift prize's price link. */
   cardSlug?: string;
   imageUrl: string;
+  /** A JPEG or PNG of the prize for the share image when there is no copy in assets/og (satori cannot draw WebP). */
+  ogImageUrl?: string;
   /** Approximate value shown in the rules, from a store price on the day it was set. */
   approxValue: string;
   opensAt: string; // ISO
@@ -209,6 +211,7 @@ export const GIVEAWAYS: Giveaway[] = [
     cardSlug: "lee-sin-centered-ogn-151b-298-promo",
     prizeHref: "/card/lee-sin-centered-ogn-151b-298-promo",
     imageUrl: "https://static.dotgg.gg/riftbound/cards/OGN-151b.webp",
+    ogImageUrl: "https://tcgplayer-cdn.tcgplayer.com/product/693156_in_400x400.jpg",
     approxValue: "about US$34 (lowest US store price on RiftCompare, 3 Dec 2026)",
     opensAt: NEXT_OPEN,
     closesAt: NEXT_CLOSE,
