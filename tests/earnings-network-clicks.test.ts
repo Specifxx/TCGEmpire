@@ -125,3 +125,8 @@ test("Impact's Performance by Day dates its rows in date_display", () => {
     { day: "2026-12-02", network: "tcgplayer", clicks: 1180, orders: 9 },
   ]);
 });
+
+test("Impact's date_display column is read as the day", () => {
+  const rows = [{ date_display: "2026-12-01", Impressions: 0, Clicks: 42, Actions: 2 }];
+  assert.deepEqual(clickDaysFromReport(rows, "tcgplayer"), [{ day: "2026-12-01", network: "tcgplayer", clicks: 42, orders: 2 }]);
+});
