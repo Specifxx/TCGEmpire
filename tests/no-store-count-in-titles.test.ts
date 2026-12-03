@@ -65,7 +65,7 @@ test("the market homepage titles quote a LIVE in-stock store count, derived, nev
   // (home-stats liveStoresByCountry), recomputed hourly, and a zero or failed
   // read drops the number rather than printing one. Articles and every other
   // route stay count-free (the tests above).
-  assert.equal(homeTitle(172), "Riftbound Card Prices: Live Price Guide, 172 Stores + eBay");
+  assert.equal(homeTitle(172), "Riftbound Card Prices & Price Guide: Compare 172 Stores");
   assert.equal(regionHomeTitle("AU", 28), "Riftbound Card Prices Australia: Compare 28 AU Stores");
   for (const n of [null, 0]) {
     assert.ok(!STORE_COUNT.test(homeTitle(n)), homeTitle(n));
