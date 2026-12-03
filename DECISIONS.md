@@ -26930,3 +26930,35 @@ Growth plan (3 Dec): Deal Planet's #hot-deals is filled by votes, not by the bot
 "Checked by the Deal Planet bot"), and publishes it so following servers get it. The hub's #restock-sightings posts of
 the last day go into one "Spotted today" roundup in #announcements with the same credit. Names are plain text, never a
 ping or link (`safeName`); posts only, never edits or deletes.
+
+## 2026-12-03: The weekly price-drop email ("TCG Price Drops") to the owned list
+
+Owner (3 Dec, on the community step-change plan): "sure lets do all of this then and implement and deploy". The owned-channel
+lever is one real, useful email a week. `lib/weekly-drop.ts` (pure) and `lib/weekly-drop-server.ts` (data and mail), run by
+`weekly-drop.yml` through `/api/cron/weekly-drop` (CRON_SECRET), sent through Brevo like the other marketing sends.
+
+- **Allowed past the marketing switch:** campaign `weekly-drop` joins `MARKETING_ALLOWED` (the fourth, after the Premium email, the
+  watch recap and the 3-day pass). `MARKETING_EMAIL_OFF` stays on for everything else, including the old Rift newsletter, which this
+  email replaces for its subscribers.
+- **Audience:** verified accounts (Rift and sister) and Rift newsletter subscribers, once each, minus anyone opted out of
+  announcements or the digest, minus addresses that already get a site's own weekly drops email (`SisterDigest`), admins and seeds.
+  Price-alert-only addresses are NOT included: they asked for alerts, not a newsletter (Spam Act, CAN-SPAM). Asking them to opt in is
+  the way to grow it.
+- **Content:** only real drops: the card sites' this-week-against-last-week drops (`SisterDigestEdition`, 8-60% down, lowest in-stock
+  store price, never eBay or Amazon) and RiftCompare's own biggest movers. Nothing written by hand; fewer than three drops in a
+  region means no email for it that week. Card-side sites only (`WEEKLY_DROP_SITES`).
+- **Links:** product pages on our own sites with `utm_source=weekly-drop`, `utm_campaign=weekly-drop-<ISO week>`,
+  `utm_content=<site>`; the affiliate tags and buy-click events live on those pages. No eBay or Amazon link in the email (EPN allows
+  no tracked eBay link in email without messaging approval). One extra link: the Deal Planet invite (`DEAL_PLANET_INVITE` overrides).
+- **Compliance:** one-click unsubscribe (List-Unsubscribe and List-Unsubscribe-Post, the announcements opt-out row), visible
+  unsubscribe, postal address, honest "why you got this" line. The mail layer refuses a marketing send without an opt-out header.
+- **Schedule and size:** Wednesday to Sunday 22:17 UTC, at most 240 a day (Brevo's free plan is 300 a day and alerts share it), each
+  address once per ISO week (Counter `wd:<week>:<hash>`, claimed before the send, released if the provider refuses). The audience's
+  fixed hash order makes "the first N" a fair pilot and every later batch continue it. Scheduled runs only send while the repository
+  variable `WEEKLY_DROP_LIVE` is `on`; otherwise they are dry runs.
+- **Rollout:** dispatch `preview`, then `test` (one copy to the owner), then `send` with limit 50 (the pilot), read `report`, then set
+  `WEEKLY_DROP_LIVE=on`.
+- **Measured per issue:** Brevo tag = `weekly-drop-<week>`: unique opens (approximate), clicks, unsubscribes and bounces, plus clicks by
+  destination site; buy clicks per issue from each site's analytics on the utm campaign. The ops monitor watches the job (`JOBS`).
+
+**Read:** after the pilot, then each Monday: delivered, unsubscribes per send (stop if over 1%), clicks per site.
