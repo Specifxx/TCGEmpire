@@ -1,6 +1,6 @@
 {
-  "startedAt": "2026-12-02T17:03:29.292Z",
-  "finishedAt": "2026-12-02T17:03:30.724Z",
+  "startedAt": "2026-12-03T05:00:39.328Z",
+  "finishedAt": "2026-12-03T05:00:39.873Z",
   "ok": true,
   "summary": {
     "groups": {
@@ -18,7 +18,7 @@
       }
     },
     "tcgplayer": {
-      "listings": 960,
+      "listings": 959,
       "market": 925
     },
     "cardmarket": {
@@ -27,8 +27,8 @@
       "written": 0
     },
     "ebay": {
-      "enabled": true,
-      "remaining": 2240,
+      "enabled": false,
+      "remaining": null,
       "budget": 0,
       "searched": 0,
       "matched": 0
