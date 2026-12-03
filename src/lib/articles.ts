@@ -196,6 +196,10 @@ export interface Article {
   // Multiple galleries. Position each inside `body` with a `[[embed:N]]` marker on
   // its own line (N = index into this array); unplaced embeds render after the body.
   embeds?: ArticleEmbed[];
+  // A set's live "Latest reveals" strip (components/sets/RadianceReveals.tsx
+  // SetRevealsStrip), placed in `body` with a `[[reveals]]` line. Database cards
+  // only, imported by set-reveals.yml; renders nothing after the set's release.
+  reveals?: "legacy";
   // Card-image close-ups, positioned in `body` with `[[closeup:N]]` markers.
   closeups?: ArticleCloseUp[];
   // Override for the "Ready to buy?" CTA at the end of the article — lets a guide
@@ -4432,7 +4436,10 @@ Radiance releases **23 October 2026**.`,
     slug: "riftbound-deploy-explained",
     category: "guide",
     title: "Riftbound Deploy Explained: Official Rules",
-    seoTitle: "Riftbound Deploy Explained: Rules + Every Deploy Card",
+    // 2026-11-27: still 0.8% CTR at position 7.0 (2,377 impressions, 28 days to
+    // 17 Nov) after the 3 Nov FAQ fix; "riftbound deploy" 204 at 5.2, 0 clicks.
+    // The searcher's question leads the title now, as on Disarm's.
+    seoTitle: "What Is Deploy in Riftbound? Gear Rules + Every Card",
     // 2026-11-03: "deploy riftbound" + "riftbound deploy" 1,430 impressions in
     // 28 days at position 6–7 and ONE click. The FAQ (which feeds FAQPage
     // JSON-LD and the snippet) still answered from the PAX West leak, "not yet
@@ -4442,7 +4449,7 @@ Radiance releases **23 October 2026**.`,
       "Deploy gear is played to a battlefield, not a unit, and is killed when an opponent holds that battlefield. The rules, Deploy vs Equip, every card priced.",
     author: "RiftCompare",
     date: "2026-09-08",
-    updated: "2026-10-23",
+    updated: "2026-11-27",
     readMins: 5,
     tags: ["radiance", "mechanics", "deploy", "leak", "spoilers", "guide"],
     hero: {
@@ -4451,8 +4458,8 @@ Radiance releases **23 October 2026**.`,
     },
     summary: [
       "**Official since Riot's 9 October patch notes.** The Radiance core rules define Deploy (in effect from 16 October); the details are in [our patch notes write-up](/blog/riftbound-radiance-patch-notes-errata).",
-      "**Deploy is a leaked Gear keyword from Riftbound: Radiance**, reportedly tied to holding one specific battlefield rather than being attached to a unit.",
-      "**Lose the battlefield, lose the card**: the leaked wording says an opponent taking that battlefield kills the Gear outright, not just switches it off.",
+      "**Deploy is a Gear keyword from Riftbound: Radiance**: the gear is played to a battlefield rather than your base or a unit.",
+      "**Lose the battlefield, lose the card**: when an opponent holds that battlefield, the gear is killed outright, not just switched off.",
       "**It's the opposite risk profile from [Equip](/keywords/equip)**, which stays functional on its unit regardless of what's happening on the board.",
       "**Confirmed in print, 29 September.** First seen in a photo of Riot's PAX West demo material ([the leak roundup](/blog/riftbound-radiance-spoilers)); now printed on Pillaged Armory and Dockside Lock-Up, two finished Radiance cards.",
     ],
@@ -4642,12 +4649,19 @@ Yes. Riot's Radiance core rules patch notes (9 October 2026, in effect from 16 O
     slug: "riftbound-disarm-explained",
     category: "guide",
     title: "Riftbound Disarm Explained: Official Rules",
-    seoTitle: "Riftbound Disarm Explained: Official Rules + Cards",
+    // 2026-11-27 (Search Console, 28 days to 17 Nov): 2,529 impressions, 17
+    // clicks (0.7%) at position 6.0; "riftbound disarm" 351 at 5.0 with ZERO
+    // clicks. The snippet said "confirmed" while the summary and FAQ (which feeds
+    // FAQPage JSON-LD) still said "leaked", "reportedly" and "exact numbers
+    // aren't known yet", six weeks after the rules made it official. Same fix as
+    // Deploy's on 2026-11-03, plus the searcher's question as the title (R17 and
+    // the keyword pages, #643). Read CTR after ~10 Dec; Showoff is the control.
+    seoTitle: "What Does Disarm Do in Riftbound? Rules + Every Card",
     excerpt:
-      "Riftbound Disarm, confirmed in Riot's Radiance rules: what the attack trigger does, how it differs from Assault, and every Disarm card with prices.",
+      "Disarm: the first time this unit attacks in a combat, an enemy unit there gets -1 Might this turn (-2 for Disarm 2). Rules, vs Assault, every card.",
     author: "RiftCompare",
     date: "2026-09-08",
-    updated: "2026-10-23",
+    updated: "2026-11-27",
     readMins: 5,
     tags: ["radiance", "mechanics", "disarm", "leak", "spoilers", "guide"],
     hero: {
@@ -4656,18 +4670,18 @@ Yes. Riot's Radiance core rules patch notes (9 October 2026, in effect from 16 O
     },
     summary: [
       "**Official since Riot's 9 October patch notes.** The Radiance core rules define Disarm (in effect from 16 October); the details are in [our patch notes write-up](/blog/riftbound-radiance-patch-notes-errata).",
-      "**Disarm is a leaked combat mechanic from Riftbound: Radiance**, reportedly weakening an enemy unit's Might when the Disarm unit attacks.",
-      "**It's the reported mirror image of [Assault](/keywords/assault)**: Assault gives the attacker +X Might; Disarm instead lowers an enemy unit's Might — a debuff aimed outward rather than a self-buff.",
-      "**It reportedly pairs with direct-damage spells** like Falling Star — shrink a blocker's Might first, and a fixed amount of damage goes further toward lethal.",
+      "**Disarm is an attack trigger from Riftbound: Radiance**: the first time a unit with Disarm attacks in a combat, an enemy unit at that battlefield gets -1 Might this turn (-2 for Disarm 2).",
+      "**It's the mirror image of [Assault](/keywords/assault)**: Assault gives the attacker +X Might; Disarm instead lowers an enemy unit's Might — a debuff aimed outward rather than a self-buff.",
+      "**The PAX West source suggested pairing it with direct-damage spells** like Falling Star — shrink a blocker's Might first, and a fixed amount of damage goes further toward lethal.",
       "**Confirmed in print, 29 September.** First seen in a photo of Riot's PAX West demo material ([the leak roundup](/blog/riftbound-radiance-spoilers)); now printed on Kai'Sa, Rebel and Disposal Expert, two finished Radiance cards.",
     ],
     faq: [
       { q: "What is Disarm in Riftbound?", a: "Disarm is a Radiance attack trigger. The first time a unit with Disarm attacks in a combat, an enemy unit at that battlefield gets -1 Might this turn (-2 for Disarm 2). Several instances of Disarm combine into one trigger using their total. It is in Riot's Radiance core rules, in effect from 16 October 2026." },
       { q: "How does the Disarm mechanic work?", a: "When your Disarm unit attacks, pick an enemy unit at that battlefield; it loses Might equal to the Disarm value for the rest of the turn. It is built into the unit, so it happens every combat that unit attacks in, not once like a spell." },
-      { q: "Is Disarm the opposite of Assault?", a: "That's how the leak's own source frames it, and the wording supports the comparison: Assault gives the attacker +X Might while attacking — a self-buff. Disarm, as leaked, instead lowers an enemy unit's Might when this unit attacks — a debuff aimed at the opponent's board." },
-      { q: "Does Disarm work with direct damage spells?", a: "The leak's own source suggests pairing Disarm with direct-damage spells like Falling Star — a real Fury-domain Spell from the Origins set. Shrinking a blocker's Might first would make a fixed amount of direct damage go further toward actually killing it, though Disarm's exact numbers aren't known yet." },
+      { q: "Is Disarm the opposite of Assault?", a: "In effect, yes: Assault gives the attacker +X Might while attacking — a self-buff. Disarm instead lowers an enemy unit's Might by its value (-1, or -2 for Disarm 2) for the turn when this unit attacks — a debuff aimed at the opponent's board." },
+      { q: "Does Disarm work with direct damage spells?", a: "The leak's own source suggests pairing Disarm with direct-damage spells like Falling Star — a real Fury-domain Spell from the Origins set. Shrinking a blocker's Might first would make a fixed amount of direct damage go further toward actually killing it; Disarm takes off 1 Might (2 for Disarm 2) for the turn." },
       { q: "Is Disarm confirmed by Riot?", a: "Yes. It was first reported from a fan photo of Riot's demo reference material at PAX West 2026, appeared on finished Radiance cards from Preview Season (25 September), and Riot's Radiance core rules patch notes of 9 October 2026 add it to the rules, in effect from 16 October." },
-      { q: "How is Disarm different from Deploy and Showoff?", a: "Disarm weakens an enemy unit's Might on attack; Deploy is a Gear keyword tied to holding a battlefield; Showoff is a modal reveal effect triggered on play. All three reportedly leaked together but don't appear designed to combo directly." },
+      { q: "How is Disarm different from Deploy and Showoff?", a: "Disarm weakens an enemy unit's Might on attack; Deploy is a Gear keyword tied to holding a battlefield; Showoff is a modal reveal effect triggered on play. All three first leaked together at PAX West but don't appear designed to combo directly." },
     ],
     browseCta: {
       href: "/blog/riftbound-radiance-spoilers",
@@ -9850,7 +9864,7 @@ Buying from outside the eurozone? RiftCompare also covers **[Australia](/blog/bu
       },
       {
         q: "Is RiftCompare free to use?",
-        a: "Yes. The card database, price comparison, price-drop alerts and the weekly price movers are free with no account needed. A free account adds the top 3 of Deal Finder and Rising Cards; Premium shows the full lists with no ads, and adds Best Basket's store-by-store plan for buying a whole list, and Demand Finder.",
+        a: "Yes. The card database, price comparison, price-drop alerts and the weekly price movers are free with no account needed. A free account adds the top 3 of Deal Finder and Rising Cards; Premium shows the full lists, and adds Best Basket's store-by-store plan for buying a whole list, and Demand Finder.",
       },
     ],
     hero: {
@@ -11851,8 +11865,12 @@ For one champion in full, **[every Ahri card in Riftbound](/blog/every-ahri-card
     slug: "shen-eye-of-twilight-signature-underrated-vendetta",
     category: "blog",
     title: "Armpit Boi: Shen, Eye of Twilight (VEN 193★)",
+    // Search Console (28 days to 18 Nov): "armpit shen" 170 impressions at 7.3
+    // and "armpit shen riftbound" 110 at 8.1, 0 clicks, under a title that said
+    // only "Armpit Boi". The <title> now leads with the words people type.
+    seoTitle: "Armpit Shen Riftbound Card Price (Armpit Boi, VEN 193★)",
     excerpt:
-      "Why collectors call Shen, Eye of Twilight’s hand-signed Vendetta Signature “Armpit Boi”, how the ★ tells it from the unsigned 193/166, plus live prices.",
+      "“Armpit Shen” (“Armpit Boi”) is Shen, Eye of Twilight’s hand-signed Vendetta Signature, VEN 193★. Live price, how to spot it, and is it worth it?",
     author: "RiftCompare",
     date: "2026-08-13",
     readMins: 5,
@@ -11869,7 +11887,7 @@ For one champion in full, **[every Ahri card in Riftbound](/blog/every-ahri-card
     ],
     faq: [
       {
-        q: "What is the Shen \"Armpit Boi\" card in Riftbound?",
+        q: "What is the \"Armpit Shen\" (\"Armpit Boi\") card in Riftbound?",
         a: "It's the community nickname for Shen, Eye of Twilight (VEN 193★/166) — Shen's Signature-tier Legend printing from Vendetta, hand-signed by artist Oscar Vega. The nickname comes from the art's unusually tight crop, framed around a raised-arm pose.",
       },
       {
@@ -12478,7 +12496,7 @@ We built the price tracking, the price history, and the alerts specifically beca
     },
     summary: [
       `**Comparing Riftbound card prices is free, with no limit and no account.** On top of that there is one paid plan, Premium, at ${PREMIUM_PRICE_AMOUNT}/mo or ${PREMIUM_ANNUAL_AMOUNT}/yr (roughly a ${annualSavingPct()}% saving on the annual plan), billed through Stripe${PREMIUM_TRIAL_ARTICLE_SUMMARY}, and you can cancel anytime.`,
-      `**Premium watches prices for you.** No ads, an unlimited watchlist and portfolio, every deal in Deal Finder and Rising Cards, and target-price alerts and sealed watches with no limit: an email when a card reaches your price, or when a box is back in stock, at RRP, or at your price (checked ${SEALED_CHECK_CADENCE}). With no card limit, a whole set fits in the set checklist.`,
+      `**Premium watches prices for you.** An unlimited watchlist and portfolio, every deal in Deal Finder and Rising Cards, and target-price alerts and sealed watches with no limit: an email when a card reaches your price, or when a box is back in stock, at RRP, or at your price (checked ${SEALED_CHECK_CADENCE}). With no card limit, a whole set fits in the set checklist.`,
       `**Premium also plans the order.** Best Basket's store-by-store plan for a deck, a list or the rest of a set (which stores, with each store's postage counted), at the minimum condition you set, and a deck price watch: save up to ${DECK_WATCH_LIMIT} lists and we re-price each one delivered after every price update and email you when the total reaches your price. Also Buy this list, and Demand Finder.`,
       `**A free account is genuinely useful**: an unlimited watchlist with new-low emails, an unlimited portfolio with a set checklist showing what each set is missing and the cheapest listing to finish it, the top 3 of each deal list and your own Best Basket total with ${FREE_PLANS_PER_MONTH} store-by-store plans a month.`,
     ],
@@ -12494,7 +12512,7 @@ We built the price tracking, the price history, and the alerts specifically beca
       },
       {
         q: "What do you actually get with RiftCompare Premium?",
-        a: `No ads on any page, an unlimited watchlist and portfolio, the full Deal Finder and Rising Cards lists, target-price alerts and sealed watches with no limit, a deck price watch (up to ${DECK_WATCH_LIMIT} saved lists re-priced delivered after every price update and emailed at your price), Best Basket's store-by-store plan for the cheapest delivered order (at the minimum condition you set), Finish this set for the cards a set is missing, Buy this list for a deck, your watchlist or your binder, the plan behind your portfolio's replacement cost, the full price history with CSV download, graded price tracking, and Demand Finder — the cards players are searching for and opening most, over 7 or 30 days.`,
+        a: `An unlimited watchlist and portfolio, the full Deal Finder and Rising Cards lists, target-price alerts and sealed watches with no limit, a deck price watch (up to ${DECK_WATCH_LIMIT} saved lists re-priced delivered after every price update and emailed at your price), Best Basket's store-by-store plan for the cheapest delivered order (at the minimum condition you set), Finish this set for the cards a set is missing, Buy this list for a deck, your watchlist or your binder, the plan behind your portfolio's replacement cost, the full price history with CSV download, graded price tracking, and Demand Finder — the cards players are searching for and opening most, over 7 or 30 days.`,
       },
       {
         q: "What happened to RiftCompare Plus?",
@@ -12526,7 +12544,7 @@ We built the price tracking, the price history, and the alerts specifically beca
       },
       {
         q: "Is price comparison free without Premium?",
-        a: "Yes, entirely. Searching, browsing every card, comparing live prices across every store and eBay, the deck builder and list pricer, trade calculator, box EV calculator, the RiftCompare Index and price movers are all free with no account at all. Premium is about no ads, the full deal lists, the watches that run for you, and the list tools covered above.",
+        a: "Yes, entirely. Searching, browsing every card, comparing live prices across every store and eBay, the deck builder and list pricer, trade calculator, box EV calculator, the RiftCompare Index and price movers are all free with no account at all. Premium is about the full deal lists, the watches that run for you, and the list tools covered above.",
       },
       {
         q: "What's the difference between a free account and Premium?",
@@ -12549,7 +12567,7 @@ We built the price tracking, the price history, and the alerts specifically beca
       },
       {
         q: "Does Premium remove ads on RiftCompare?",
-        a: "Yes. Every page is ad-free, on the website and in the app, the moment you're on Premium (or on Plus, if you already have it). It's automatic; there's nothing to switch on separately.",
+        a: "No. Premium and Plus members see the same ads as everyone else: eBay and TCGplayer links that are labelled as ads and never change which store is cheapest or the order of the price rows.",
       },
       {
         q: "What happened to the Value Finder, Bulk Pricer, Rising Sealed and Condition Calculator?",
@@ -12559,7 +12577,6 @@ We built the price tracking, the price history, and the alerts specifically beca
     itemList: {
       name: "What's included with RiftCompare Premium",
       items: [
-        { name: "Ad-free site", description: "No ads on any page, on the website and in the app.", url: "/premium" },
         { name: "Unlimited watchlist and portfolio", description: `Free accounts watch and track as many cards as they like.`, url: "/watching" },
         { name: "Target-price alerts", description: "Set the price you'd pay on a watched card; after every price update we email you the store when it's there.", url: "/watching" },
         { name: "Sealed watches", description: "An email when a sealed product is back in stock, at RRP, or at your price, with no limit on how many products you watch.", url: "/sealed" },
@@ -12601,59 +12618,55 @@ The pattern is deliberate: **nothing about seeing a price is ever gated.** A fre
 
 ## What Premium adds
 
-### 1. No ads on any page
-
-**What it does:** removes every ad on every page — card pages, set lists, guides and the app — from the moment you subscribe. Nothing to switch on. **When you'd use it:** you use the site every week. It's listed first because it's the benefit that needs no explaining.
-
-### 2. An unlimited watchlist and portfolio
+### 1. An unlimited watchlist and portfolio
 
 **What it does:** a free account watches and tracks as many cards as you like, at no cost. **When you'd use it:** whenever you want to know what your collection is worth or when a card you want gets cheaper.
 
-### 3. Target-price alerts
+### 2. Target-price alerts
 
 **What it does:** every account can watch a card and get an email when it hits a new low. A target is the price **you** set: a free account sets one, on one card, checked after the morning price update. Premium sets one on every card: tell us what you'd pay for a watched card, and after every price update we check every tracked store in your country and email you the store and a link to the listing when it's there, with no weekly cap and no limit on how many cards. The email quotes the item price and says when postage is extra. **When you'd use it:** you know what a card is worth to you and don't want to check every day.
 
-### 4. Sealed watches
+### 3. Sealed watches
 
 **What it does:** tap the heart on a booster box, bundle, Proving Grounds set or any other product on [sealed](/sealed) (or in its quick view), and we email you when it is **back in stock** after being sold out at every store we track for several hours, when a store has it **at or under RRP**, when it reaches **your own price**, or when it **drops for real** (at least 5% and a whole unit below the last price we told you). Sealed products are checked **${SEALED_CHECK_CADENCE}**, not instantly, and a Discord stock bot may be faster. A restock email comes at most once every six hours per product, the others at most once a day, and never from an eBay listing — only a store you can actually order from. The email names the price, the RRP and the gap ("$118, RRP $120"), the store and, in bold, when we last read that listing, because stock can sell out again before you get there. A free account watches one product; with Premium there's no limit on how many. **When you'd use it:** a box sold out at launch, or every listing is over RRP, and you'd rather be told than keep checking.
 
-### 5. Deal Finder — underpriced vs TCGplayer and vs eBay
+### 4. Deal Finder — underpriced vs TCGplayer and vs eBay
 
 **What it does:** lists every Riftbound card that a real store or eBay is selling for less than TCGplayer's US market price, converted into your currency and ranked by how far below it sits — the **Underpriced vs TCGplayer** tab. Filter it to the stores you actually buy from, or to eBay alone. A second tab, **Underpriced vs eBay**, lists the cards a store sells for less than the cheapest eBay listing, and a third, **Cheapest on eBay**, is free for everyone. With Premium you can also narrow it to **only the cards on your watchlist or in your binder** — the quickest way to see whether anything you actually want is cheap right now. A free account sees the top three of each Underpriced list; Premium gets the full, sortable lists. **When you'd use it:** before you buy anything.
 
 TCGplayer's market price is a US sales-based reference, so treat it as a yardstick rather than a guarantee, and check the listing before you pay; store prices are the item price, with postage added at checkout.
 
-### 6. Rising Cards — the full list
+### 5. Rising Cards — the full list
 
 **What it does:** ranks cards by a composite of **demand and price-timing signals** — search interest that's high or actively rising, combined with a card sitting near its own recent low rather than one that's already spiked. It is a screen, not a prediction or financial advice. A free account sees the top three picks, each with the reason it ranks; Premium unlocks the full ranked list for every market RiftCompare tracks. **When you'd use it:** you're deciding what to pick up next and want to see what other players are looking at.
 
-### 7. Deck price watch
+### 6. Deck price watch
 
 **What it does:** save a deck or card list — from Best Basket, or the free [deck pricer](/deck) — with the delivered price you'd pay for the lot. After every price update we re-price the whole list across every store in your country, cards plus each store's real postage, exactly the way Best Basket does, and email you when the total is at or under your price. Leave the price empty and we email you on a real drop instead (at least 5% and a whole unit below the last figure we told you). The email names the delivered total, the postage, the stores the plan buys from and a button that opens the store-by-store plan; one tap stops or snoozes the watch. Up to ${DECK_WATCH_LIMIT} lists, each managed from your watchlist. **When you'd use it:** you want a whole deck but not at today's price. Set the price once, and get on with your life.
 
-### 8. Best Basket — the cheapest delivered order for a list
+### 7. Best Basket — the cheapest delivered order for a list
 
 **What it does:** answers the question that matters when you're buying more than one card: what's the cheapest way to actually buy the whole list, postage included? Send it a decklist or your watchlist (or your binder, to see what re-buying it would cost, delivered), and it searches combinations of your country's stores for the lowest delivered total — each store's postage and free-shipping threshold counted — and shows the best one-store and two-store orders beside it, because sometimes one parcel is worth a little more. Cards it can't match or can't find in stock are listed, never silently dropped.
 
 Any signed-in account sees its own list's delivered total, how many stores it takes and the saving against buying each card's cheapest copy separately — in money, from your own list, so you can see whether the plan pays for itself on the first order — and gets ${FREE_PLANS_PER_MONTH} store-by-store plans a month. Premium shows which store to buy each card from, with the links, every time. **When you'd use it:** buying a whole deck or list. It helps most outside the US, where the stores RiftCompare tracks each charge their own postage.
 
-### 9. Minimum condition
+### 8. Minimum condition
 
 **What it does:** set the lowest condition you'll accept — Near Mint only, Lightly Played or better, or anything — and Best Basket's plan, Buy this list and the deck price watch only use listings at or above it, so the cheapest plan can't quietly include a heavily played copy. Each line still shows its condition, and a card with nothing at that grade in stock is shown as not covered, never filled with a played copy. The deck watch email uses the same rule as the page. Without Premium, your own total counts each store's cheapest copy in any condition and says how many played copies that includes. **When you'd use it:** you play your cards, or you're completing a collection, and want the cheapest copy in the condition you'll accept.
 
-### 10. Finish this set
+### 9. Finish this set
 
 **What it does:** press "Plan the purchase" on your set checklist, or choose "Finish a set" in Best Basket, and it prices the cards you're missing from that set — one copy each, everything you own left out — as one delivered order with each store's measured postage. A plan holds up to ${SET_GAP_CHUNK} cards: a bigger gap is planned ${SET_GAP_CHUNK} at a time, cheapest first, and it says how many more aren't included. Cards no tracked store has in stock are listed apart. Any signed-in account sees its own total and saving; Premium shows which store to buy each card from. **When you'd use it:** you're most of the way through a set and want the rest ordered without a dozen small postage bills.
 
-### 11. Buy this list
+### 10. Buy this list
 
 **What it does:** sends a list from the deck builder or your whole watchlist straight into Best Basket, and **Skip copies I already own** subtracts what's in your portfolio before it optimises, so you never re-buy a card you already have. Your binder can be sent too — it prices what replacing it would cost, the same number as your portfolio's replacement cost. **When you'd use it:** you built the deck on the site and already own half of it.
 
-### 12. The plan behind your replacement cost
+### 11. The plan behind your replacement cost
 
 **What it does:** every account's portfolio shows what it would cost to replace your collection, delivered. Premium adds the store-by-store plan behind that number. **When you'd use it:** insurance, or a rebuild after a sale.
 
-### 13. Demand Finder — what players are searching for
+### 12. Demand Finder — what players are searching for
 
 **What it does:** [Demand Finder](/tools/demand) ranks the cards RiftCompare visitors search for and open most, over the last 7 or 30 days: the top 25 by searches and the top 25 by card views, with both counts and your market's price beside each card. It's raw attention, not a score and not a forecast — a card can be busy because it just came out, because it's in a popular deck, or because everyone is checking what it's worth. Each browser counts a card once a day and bots aren't counted. Everyone sees the top 10 most searched cards of the week on [price movers](/movers#most-searched); Premium opens the full lists. **When you'd use it:** you're curious what other players are looking at this week.
 
@@ -12677,7 +12690,7 @@ It never asks for a payment method. If Premium turns out to not be for you, the 
 
 Being straightforward here, since the point of this post is accuracy over hype: if you only ever check a handful of card prices before buying, the free account already does that job completely — you'd be paying for features you won't use. Premium is for two kinds of buyer:
 
-1. **You buy singles and sealed regularly** — Premium takes the ads away, shows every card below TCGplayer market, and emails you when a card you watch reaches your price or a box you want is back at RRP.
+1. **You buy singles and sealed regularly** — Premium shows every card below TCGplayer market, and emails you when a card you watch reaches your price or a box you want is back at RRP.
 2. **You buy a whole deck or list, without checking every day** — the deck price watch tells you when the whole thing is at your price, and Best Basket and Buy this list turn it into the cheapest delivered order across your country's stores, skipping what you already own. It also opens Demand Finder in full.
 
 If neither of those describes how you use the site, the free tier — which still includes full price comparison, an unlimited watchlist and portfolio tracker — is genuinely not a downgrade. That's a deliberate design choice, not a limitation we're hoping you won't notice.
@@ -12944,6 +12957,7 @@ That doesn't make top-two by 2028 a sure thing, and it's genuinely possible to b
     author: "RiftCompare",
     date: "2026-09-12",
     readMins: 14,
+    reveals: "legacy",
     tags: ["legacy", "news", "set", "spoilers", "release", "draft"],
     // Riot's own Legacy key art from the 2027 product announcement, re-hosted
     // locally so next/image has a manifest entry and the thumbnail survives a
@@ -13018,6 +13032,8 @@ That doesn't make top-two by 2028 a sure thing, and it's genuinely possible to b
 Riftbound's sixth set, **Legacy**, releases on **29 January 2027**. It is a genuinely significant release: 239 cards with a record 93 Showcase printings, a regional-identity theme, the game's first draft-focused design, and the first change Riftbound has ever made to what a booster pack contains.
 
 It has also been described as the biggest Riftbound set ever, and that part does not survive a careful look.
+
+[[reveals]]
 
 ## First, the size claim
 

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { isAdminEmail } from "@/lib/admin-emails";
-import { CURRENT_GIVEAWAY, GIVEAWAY_SITES, giveawayFor, giveawayState, type GiveawaySite } from "@/lib/giveaway";
+import { isGiveawayTeamEmail } from "@/lib/admin-emails";
+import { GIVEAWAY_SITES, giveawayFor, giveawayState, type GiveawaySite } from "@/lib/giveaway";
 import { latestWinner, publicBoard } from "@/lib/giveaway-server";
 
 // The public view of a site's giveaway (owner, 2026-11-19: "a leaderboard ... the top 100"; 2026-11-22: the winner's "trophy
@@ -14,7 +14,7 @@ const SITES = Object.keys(GIVEAWAY_SITES) as GiveawaySite[];
 export async function GET(req: Request) {
   const q = new URL(req.url).searchParams.get("site");
   const site = (SITES as string[]).includes(q ?? "") ? (q as GiveawaySite) : "rift";
-  const g = site === "rift" ? CURRENT_GIVEAWAY : giveawayFor(site, new Date());
+  const g = giveawayFor(site, new Date());
   const headers = {
     "Cache-Control": "public, s-maxage=21600, stale-while-revalidate=43200",
     "Access-Control-Allow-Origin": "*",
@@ -23,7 +23,7 @@ export async function GET(req: Request) {
   let board = { entrants: 0, points: 0, top: [] as { name: string; points: number }[] };
   let winner = null;
   try {
-    [board, winner] = await Promise.all([publicBoard(g, isAdminEmail), latestWinner(g.key)]);
+    [board, winner] = await Promise.all([publicBoard(g, isGiveawayTeamEmail), latestWinner(g.key)]);
   } catch (e) {
     console.error("[giveaway] leaderboard failed:", e);
   }

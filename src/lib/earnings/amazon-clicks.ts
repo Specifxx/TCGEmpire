@@ -22,6 +22,11 @@ export interface AmazonClickSite {
   projects: string[];
   d7: number;
   d30: number;
+  /** eBay and TCGplayer buy clicks from the same events (2026-12-02, for network click reconciliation); absent in older stored copies. */
+  ebay7?: number;
+  ebay30?: number;
+  tcgplayer7?: number;
+  tcgplayer30?: number;
 }
 export interface AmazonClicks {
   status: "ok" | "not-configured" | "error";
@@ -42,16 +47,38 @@ export function amazonCount(json: unknown): number {
   return n;
 }
 
+/** The same rows' eBay and TCGplayer counts (a value naming the network). Pure. */
+export function networkCounts(json: unknown): { amazon: number; ebay: number; tcgplayer: number } {
+  const rows = (json as { data?: Record<string, unknown>[] } | null)?.data;
+  const out = { amazon: 0, ebay: 0, tcgplayer: 0 };
+  if (!Array.isArray(rows)) return out;
+  for (const r of rows) {
+    const value = Object.entries(r).find(([k]) => k.toLowerCase().startsWith("eventdata"))?.[1];
+    if (typeof value !== "string") continue;
+    const n = Number(r.count) || 0;
+    if (/amazon|amzn/i.test(value)) out.amazon += n;
+    if (/ebay/i.test(value)) out.ebay += n;
+    if (/tcgplayer|tcg-player/i.test(value)) out.tcgplayer += n;
+  }
+  return out;
+}
+
+type Row = { project: string; d7: number; d30: number; e7?: number; e30?: number; t7?: number; t30?: number };
+
 /** Fold per-project counts into per-site rows, biggest first. Pure. */
-export function foldSites(rows: { project: string; d7: number; d30: number }[], siteOf: (p: string) => string = siteForProject): AmazonClickSite[] {
+export function foldSites(rows: Row[], siteOf: (p: string) => string = siteForProject): AmazonClickSite[] {
   const by = new Map<string, AmazonClickSite>();
   for (const r of rows) {
-    if (!r.d30 && !r.d7) continue;
+    if (!r.d30 && !r.d7 && !r.e30 && !r.e7 && !r.t30 && !r.t7) continue;
     const key = siteOf(r.project);
     const s = by.get(key) ?? { site: key, projects: [], d7: 0, d30: 0 };
     s.projects.push(r.project);
     s.d7 += r.d7;
     s.d30 += r.d30;
+    s.ebay7 = (s.ebay7 ?? 0) + (r.e7 ?? 0);
+    s.ebay30 = (s.ebay30 ?? 0) + (r.e30 ?? 0);
+    s.tcgplayer7 = (s.tcgplayer7 ?? 0) + (r.t7 ?? 0);
+    s.tcgplayer30 = (s.tcgplayer30 ?? 0) + (r.t30 ?? 0);
     by.set(key, s);
   }
   return [...by.values()].sort((a, b) => b.d30 - a.d30);
@@ -68,7 +95,7 @@ export async function refreshAmazonClicks(): Promise<AmazonClicks> {
     const until = day(0);
     let answered = 0;
     const rows = await pool(projects, 4, async (p) => {
-      const count = async (since: string, key: string) => {
+      const count = async (since: string, key: string): Promise<{ amazon: number; ebay: number; tcgplayer: number }> => {
         try {
           const j = await get(
             "/v1/query/web-analytics/events/aggregate",
@@ -76,14 +103,18 @@ export async function refreshAmazonClicks(): Promise<AmazonClicks> {
             cred.token,
           );
           answered++;
-          return amazonCount(j);
+          return networkCounts(j);
         } catch {
-          return 0; // Web Analytics off for this project
+          return { amazon: 0, ebay: 0, tcgplayer: 0 }; // Web Analytics off for this project
         }
       };
-      const best = async (since: string) => Math.max(0, ...(await Promise.all(CLICK_KEYS.map((k) => count(since, k)))));
-      const [d7, d30] = await Promise.all([best(day(-6)), best(day(-29))]);
-      return { project: p.name, d7, d30 };
+      // One request per key answers all three networks; the largest key count per network is used, never a sum.
+      const best = async (since: string) => {
+        const all = await Promise.all(CLICK_KEYS.map((k) => count(since, k)));
+        return { amazon: Math.max(0, ...all.map((c) => c.amazon)), ebay: Math.max(0, ...all.map((c) => c.ebay)), tcgplayer: Math.max(0, ...all.map((c) => c.tcgplayer)) };
+      };
+      const [a7, a30] = await Promise.all([best(day(-6)), best(day(-29))]);
+      return { project: p.name, d7: a7.amazon, d30: a30.amazon, e7: a7.ebay, e30: a30.ebay, t7: a7.tcgplayer, t30: a30.tcgplayer };
     });
     if (!answered) return { ...base, status: "error", detail: "Vercel answered no analytics request." };
     return { ...base, status: "ok", sites: foldSites(rows) };

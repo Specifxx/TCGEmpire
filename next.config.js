@@ -601,6 +601,14 @@ const nextConfig = {
       // "-<hash>" suffix, at the root and under any route.
       { source: "/opengraph-image:suffix(.*)", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
       { source: "/:path*/opengraph-image:suffix(.*)", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      // The Pokémon section (2026-12-03, Search Console review after the November core update): off-topic for a
+      // Riftbound site, position ~25, and the section's pages share one template. noindex, follow by HEADER for the
+      // whole /pokemon tree (one rule, so no page's own metadata can undo it) and out of the sitemap
+      // (lib/sitemap-sections.ts). Pages stay live and linked. POKEMON_INDEX_SECTION=1 in Vercel brings it back.
+      ...(process.env.POKEMON_INDEX_SECTION === "1" ? [] : [
+        { source: "/:section(pokemon)", headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }] }, // the hub itself; a param, so no static source shadows the route
+        { source: "/pokemon/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }] },
+      ]),
 
       // ─────────────────────────────────────────────────────────────────────
       // STATIC IMAGE CACHING. Measured, not assumed.

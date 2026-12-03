@@ -11,27 +11,27 @@
      renders pixel-identically. The light set is further down under
      `:root[data-theme="light"]`; src/lib/theme-shared.ts explains the switch
      and tests/theme.test.ts pins that both sets define every variable. */
-  /* Riftbound's deep teal-navy (2026-10-16 rebrand, DECISIONS.md "The
+  /* Design v2 (2026-11-27): neutral near-black greys, Rift green the one accent. Before it, Riftbound's deep teal-navy (2026-10-16 rebrand, DECISIONS.md "The
      Riftbound rebrand"). The official site sits on #013951 with #336073
      rules; these surfaces are that hue taken darker, because a price table
      reads better on a near-black ground and the 4.5:1 text guarantees below
      have to hold on every one of them. #336073 itself is ink-600's neighbour,
      and the hero band (.rb-hero-band) shows the true #013951. */
-  --c-ink-950: 4 19 28;
-  --c-ink-900: 7 26 37;
-  --c-ink-850: 11 34 48;
-  --c-ink-800: 16 43 59;
-  --c-ink-700: 29 60 78;
-  --c-ink-600: 47 86 106;
+  --c-ink-950: 9 10 12;
+  --c-ink-900: 17 18 21;
+  --c-ink-850: 24 26 30;
+  --c-ink-800: 31 33 38;
+  --c-ink-700: 44 46 53;
+  --c-ink-600: 62 65 73;
   /* Green text on the dark surfaces: #34D17E (green again, owner 2026-11-20). */
   --c-brand-400: 52 209 126;
   --c-slate-100: 241 245 249;
   --c-slate-200: 226 232 240;
-  --c-slate-300: 203 213 225;
-  --c-slate-400: 148 163 184;
-  --c-slate-500: 133 147 166;
+  --c-slate-300: 214 215 219;
+  --c-slate-400: 166 169 177;
+  --c-slate-500: 150 153 162;
   /* Lifted again for the teal surfaces: #76828f measured 4.17:1 on ink-850. */
-  --c-slate-600: 128 144 156;
+  --c-slate-600: 132 135 145;
   --c-slate-700: 51 65 85;
   --c-slate-800: 30 41 59;
   --c-slate-900: 15 23 42;
@@ -58,8 +58,8 @@
   --c-lime-300: 190 242 100;
   --c-purple-300: 216 180 254;
   --c-blue-300: 147 197 253;
-  --page-bg: #05161f;
-  --page-fg: #e8eef1;
+  --page-bg: #090a0c;
+  --page-fg: #ededef;
   /* The wordmark gradient (lib/brand.ts FLAME_STOPS): gold at the top to the
      Riftbound orange by 58% of the height. Painted through the logo masks and
      .rb-flame-text; decoration only, never a button. */
@@ -68,9 +68,9 @@
   --shadow-glow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 4px 12px rgba(0, 0, 0, 0.45);
   /* The scrolled header's drop (NavbarShell SCROLLED, tailwind `shadow-header`). */
   --shadow-header: 0 8px 30px rgba(0, 0, 0, 0.35);
-  --scroll-track: #071a25;
-  --scroll-thumb: #1d3c4e;
-  --scroll-thumb-hover: #2f566a;
+  --scroll-track: #111215;
+  --scroll-thumb: #2c2e35;
+  --scroll-thumb-hover: #3e4149;
   /* Height of the native AdMob banner inside the Capacitor shell — see the
      native-app rule further down. 0 on the web, where there is no banner. */
   --native-banner-h: 0px;
@@ -872,13 +872,11 @@ body {
    animated must be declared before it. Keep that ordering for whatever lands
    here next. */
 
-/* A returning paid member (the rc_adfree hint, stamped on <html> before first
-   paint by lib/ad-free-boot.ts): the site's own ad placements are hidden from
-   the first byte instead of showing until /api/me answers. Each placement also
-   renders nothing once React knows the viewer is ad-free. */
-:root[data-adfree] [data-ad-placement] {
-  display: none !important;
-}
+/* REMOVED (owner, 2026-12-02): the rule that hid every [data-ad-placement]
+   under :root[data-adfree]. Premium members see all ads, so no selector may
+   hide an ad placement for a paying member. The placements carry no
+   data-ad-placement marker any more either, so there is nothing left for such
+   a rule to hide. */
 
 /* Google's own ad slots never leave a blank hole (2026-10-16, owner, a phone
    screenshot of /au with ~460px of nothing between the header and the hero:
@@ -890,10 +888,10 @@ body {
       This selector is Google's documented fix (AdSense Help 10762946). It
       matches only once AdSense has answered "unfilled", never a slot still
       waiting to fill, so it cannot stop an ad from loading.
-   2. A slot while ad requests are paused (an ad-free member, the arcade, a
-      phone's list builders: lib/ad-free-boot.ts stamps data-ads-paused with
-      the pause). If Auto ads placed a slot before the pause took hold, it
-      waits for a request that never comes. A filled ad is never hidden. */
+   2. A slot while ad requests are paused (the arcade, a phone's list
+      builders: lib/ad-free-boot.ts stamps data-ads-paused with the pause).
+      If Auto ads placed a slot before the pause took hold, it waits for a
+      request that never comes. A filled ad is never hidden. */
 ins.adsbygoogle[data-ad-status="unfilled"],
 :root[data-ads-paused] ins.adsbygoogle:not([data-ad-status="filled"]) {
   display: none !important;
@@ -1871,7 +1869,6 @@ html[data-ad-dock] .above-bottombar {
 .bn-tab[aria-current="page"] .bn-ico { transform: translateY(-1px); }
 /* Members (BottomNav data-member, 2026-11-18): a thin gold line along the top of the bar, their Premium mark. No blur, no layout change. */
 .bn[data-member] { border-top-color: rgb(234 179 8 / 0.55); }
-.bn-dot { position: absolute; right: -3px; top: -2px; width: 8px; height: 8px; border-radius: 999px; background: rgb(234 179 8); }
 .bn-badge { position: absolute; right: -10px; top: -6px; min-width: 16px; padding: 0 4px; border-radius: 999px; background: rgb(var(--c-brand-400)); color: rgb(var(--c-ink-950)); font-size: 10px; font-weight: 700; line-height: 16px; text-align: center; }
 /* Room under the footer while the visitor has the bar, on top of the native banner's reservation (never in place of it). */
 html[data-bottomnav-on] body { padding-bottom: calc(var(--native-banner-h, 0px) + var(--bn-space) + 8px); }
@@ -2177,6 +2174,226 @@ html[data-pab1="b"] .pab1-b { display: block; }
   }
   .home-flow > .home-shelf ~ * {
     order: 2;
+  }
+}
+
+/* empire-v2:start — "Ledger", the Empire design language v2 (2026-11-27; the project's design-system/README.md).
+   Owner (2026-11-27): rework the sites so they look state of the art and expert-designed, not vibe-coded. v1 took the
+   template tells off; v2 gives the site a point of view, a price ledger: Geist for words and headings, Geist Mono for
+   every figure, near-black neutral surfaces (tokens set in place at the top of this file), product photos on one paper
+   plate, mono table heads over hairline rows, nothing that blurs or rises in on scroll. The brand colour stays the one
+   accent (Rift green), buy buttons keep their fill, the Santa hat and the owner's Premium label stay. The first
+   numbered sections (1-8) are v1, rift-ds (the Rift thread's redesign, same day), folded in; the second run (1-5) is v2. CSS and fonts only: no word, order, URL, heading or ranking change. */
+
+/* v1 (rift-ds), kept: */
+
+/* 1. The coloured word in the h1 and the logo: one solid brand green, no gradient, no sheen, no glow. */
+.rb-flame-text,
+.rb-flame-live {
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: rgb(var(--c-brand-400)) !important;
+  filter: none !important;
+  animation: none !important;
+}
+/* 2. The hero is a masthead: no vortex, embers or paranoia wash; a flat band with a hairline under it, content
+   that starts at the top instead of floating in a third of the screen, left-aligned from 640px. */
+#rc-hero .rb-vortex,
+#rc-hero .rb-depth-slow,
+#rc-hero canvas,
+#rc-hero .rb-paranoia {
+  display: none !important;
+}
+#rc-hero {
+  min-height: 0 !important;
+}
+#rc-hero .rb-hero-band {
+  background: rgb(var(--c-ink-950)) !important;
+  border-bottom: 1px solid rgb(var(--c-ink-800)) !important;
+}
+#rc-hero h1 {
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+@media (min-width: 640px) {
+  #rc-hero .rb-hero-content {
+    text-align: left;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+  #rc-hero .rb-hero-content > *,
+  #rc-hero .rb-hero-content h1,
+  #rc-hero .rb-hero-content .hero-sub,
+  #rc-hero .rb-hero-content nav {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  #rc-hero .rb-hero-content form,
+  #rc-hero .rb-hero-content [role="search"],
+  #rc-hero .rb-hero-content .mx-auto {
+    margin-left: 0 !important;
+  }
+  #rc-hero .rb-hero-content .justify-center {
+    justify-content: flex-start !important;
+  }
+  #rc-hero .hero-markets > div {
+    align-items: flex-start !important;
+  }
+  #rc-hero .rb-hero-content .text-center {
+    text-align: left !important;
+  }
+}
+/* The seasonal line above the h1 (xmas-common, until 27 Dec) is a plain link here, not a pill. */
+#rc-hero .xmas-banner {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  color: rgb(var(--c-brand-400)) !important;
+}
+
+/* 3. The search: solid, a firm 1.5px edge, the brand focus ring. No turning aura. */
+.rb-search-aura::before {
+  content: none !important;
+  animation: none !important;
+}
+#rc-hero input[type="search"],
+#rc-hero input[type="text"],
+header input[type="search"],
+header input[type="text"] {
+  border-width: 1.5px !important;
+  border-color: rgb(var(--c-ink-600)) !important;
+  border-radius: 10px !important;
+}
+.input:focus,
+#rc-hero input:focus,
+header input:focus {
+  border-color: rgb(var(--c-brand-400)) !important;
+  box-shadow: 0 0 0 3px rgb(var(--c-brand-400) / 0.18) !important;
+  outline: none !important;
+}
+
+/* 4. Shape: 10px on cards, plates, inputs and buttons; 6px on badges and tags. Pills stay only on filter chips and
+   the header's account and Premium controls (rounded-full utilities, untouched). */
+.card-surface,
+.rb-way {
+  border-radius: 12px !important;
+}
+.btn,
+.input {
+  border-radius: 8px !important;
+}
+.chip,
+.tag {
+  border-radius: 6px !important;
+}
+
+/* 5. Interaction: hover is a firmer border, never a lift, a glow or a spotlight. */
+.card-surface,
+.rb-way {
+  box-shadow: none !important;
+}
+.rb-way:hover,
+.rb-way:focus-visible {
+  transform: none !important;
+}
+.group:hover .ct-art {
+  transform: none !important;
+}
+.rb-glow-hover:hover,
+.rb-glow-hover:focus-visible {
+  box-shadow: none !important;
+}
+.ct-tile:hover,
+[class*="hover:-translate-y"]:hover {
+  transform: none !important;
+}
+.ct-tile:hover,
+[class*="hover:shadow-glow"]:hover {
+  box-shadow: none !important;
+}
+
+/* 6. No glass. Panels that blurred what was behind them get a solid surface instead. */
+[class*="backdrop-blur"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+header[class*="backdrop-blur"],
+header [class*="backdrop-blur"] {
+  background-color: rgb(var(--c-ink-950)) !important;
+}
+
+/* 7. Loading skeletons may pulse; nothing else on Rift does (checked 2026-11-27). */
+
+/* 8. Type: tighter display headings. */
+main h2 {
+  letter-spacing: -0.01em;
+}
+/* 1. Type: one family. Tight display tracking, mono figures. */
+body {
+  font-feature-settings: "ss01", "cv11";
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .font-display { letter-spacing: -0.03em; }
+h1 { font-weight: 700; }
+h2, h3 { font-weight: 600 !important; }
+.num, .font-mono, .tabular-nums { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+/* 2. Surfaces: flat bordered cards, 12 / 8 / 6 radii, no shadow, a firmer edge on hover. */
+.card-surface { border-radius: 12px !important; box-shadow: none !important; }
+.btn, .input { border-radius: 8px !important; }
+.chip, .tag { border-radius: 6px !important; }
+.card-surface:hover { box-shadow: none !important; }
+
+/* 3. Product photos: one paper plate, inset inside the card, the photo multiplied onto it. */
+.card-surface > .bg-white\/95,
+.card-surface > a > .bg-white\/95 {
+  background: #f3f2ee !important;
+  margin: 6px 6px 0;
+  border-radius: 8px;
+}
+.card-surface .bg-white\/95 img { mix-blend-mode: multiply; }
+.card-surface > .bg-white\/95 > span.rounded-sm {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.02em;
+  border-radius: 4px !important;
+}
+
+/* 4. The price is the loudest thing on a tile. */
+.card-surface .num.text-lg { font-size: 1.2rem; font-weight: 650; letter-spacing: -0.025em; }
+
+/* 5. Price tables: a ledger. Mono uppercase heads, hairline rows with a hover tint. */
+table thead th {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+table tbody tr { transition: background-color 120ms ease; }
+table tbody tr:hover { background: rgb(var(--c-ink-850) / 0.7); }
+/* Sealed photos on Rift: the same paper plate (SealedTile draws its photo on an ink-950 square). */
+.card-surface > .aspect-square.bg-ink-950 {
+  background: #f3f2ee !important;
+  margin: 6px 6px 0;
+  border-radius: 8px;
+}
+.card-surface > .aspect-square.bg-ink-950 img { mix-blend-mode: multiply; }
+.card-surface > .aspect-square.bg-ink-950 img, .group:hover .card-surface > .aspect-square.bg-ink-950 img { transform: none !important; }
+/* Scroll: nothing rises in or drifts (the .rb-sd entrances and the parallax depths). */
+.rb-sd, .rb-sd-stagger > *, .rb-depth-slow, .rb-depth-mid { animation: none !important; opacity: 1 !important; transform: none !important; }
+/* empire-v2:end */
+
+/* Phones: TCGplayer's sale card (TcgSalePopup) sits ABOVE the product page's quick-buy bar, never over it (Click Integrity,
+   2026-11-30). Both are fixed to the foot of the screen and the card's z-index is higher, so it hid the bar's buy button;
+   on DexCompare phone store clicks per visit fell by a third to a half while it did. */
+@media (max-width: 1023px) {
+  body[data-rc-buybar] [data-tcg-sale-popup] {
+    bottom: calc(var(--native-banner-h) + env(safe-area-inset-bottom, 0px) + 4.75rem) !important;
   }
 }
 

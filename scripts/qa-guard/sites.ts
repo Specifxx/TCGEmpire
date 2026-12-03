@@ -37,6 +37,8 @@ export type Site = {
   filters?: { path: string; q: string };
   /** The Best Basket page. */
   basket?: string;
+  /** Product pages carry the Collector pulse box (MTG's CollectorPulse.tsx): checked at phone width, never answered. */
+  pulse?: boolean;
   /** Paths whose console errors are known and owned elsewhere (rare; say why). */
   notes?: string;
 };
@@ -92,6 +94,7 @@ export const SITES: Site[] = [
     product: /^\/[a-z]{2}\/p\/[^/]+\/?$/,
     filters: { path: "/us/sealed", q: "commander" },
     basket: "/us/best-basket",
+    pulse: true,
   },
   {
     key: "gundam",
@@ -181,6 +184,17 @@ export const SITES: Site[] = [
     product: /^\/product\/[^/]+\/?$/,
     searchPage: "/search?q={q}",
     basket: "/basket",
+  },
+  {
+    key: "brick",
+    name: "BrickCompare",
+    url: "https://brickcompare.app",
+    repo: "compare-empire/brickcompare",
+    searches: [{ kind: "sealed", q: "Millennium Falcon", expect: ["falcon"] }],
+    product: /^\/(?:(?:au|uk|ca|eu|sg)\/)?set\/\d{3,7}-[^/]+\/?$/,
+    searchPage: "/search?q={q}",
+    filters: { path: "/deals", q: "star" },
+    basket: "/shortlist",
   },
   {
     key: "scent",

@@ -31,7 +31,13 @@ export function parseTrialEnv(raw: string | undefined, fallback: number): number
 // had the best retention"): August's free 14-day card-gated trial at $4.99
 // converted 7 of 7 and lost none; the 3-day trial at $6.99 converted nobody.
 // DECISIONS.md, "Premium goes back to what worked in August".
-export const PREMIUM_TRIAL_DAYS = parseTrialEnv(process.env.PREMIUM_TRIAL_DAYS, 14);
+// 0 from 2026-12-03 (owner: "the trial conversion is pretty bad ... we already have the
+// 3-day premium thing ... just get rid of the trial"). The free week for new accounts, the
+// emailed 3-day pass, the Week Pass and Founder Lifetime stay. HARD OFF: the environment value
+// is no longer read, so a PREMIUM_TRIAL_DAYS left in Vercel from an earlier era cannot bring
+// the trial back. To bring it back, change this line (DECISIONS.md, 2026-12-03). Trials already
+// running are untouched: they live on their Stripe subscriptions and the webhook and cron read those.
+export const PREMIUM_TRIAL_DAYS: number = 0;
 export function premiumTrialEnabled(): boolean {
   return PREMIUM_TRIAL_DAYS > 0;
 }

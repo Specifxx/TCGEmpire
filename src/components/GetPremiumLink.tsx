@@ -50,7 +50,7 @@ export function GetPremiumLink({
     );
   }
   return (
-    <PremiumNavLink surface={surface} className={`premium-cta ${nudge ? "relative" : ""} ${className}`} title="Pricing: Premium, every deal, price watches, ad-free">
+    <PremiumNavLink surface={surface} className={`premium-cta ${nudge ? "relative" : ""} ${className}`} title="Pricing: Premium, every deal, price watches">
       {/* One label span carries the gold text and its sheen (.premium-cta-label). */}
       <span className="premium-cta-label">
         <span aria-hidden="true" className={full ? "" : "hidden xl:inline"}>✦ </span>

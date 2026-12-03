@@ -56,7 +56,7 @@ export function AffiliateDisclosure({
     <p
       // slate-400 on the dark surfaces clears WCAG AA comfortably — a disclosure
       // that's technically present but visually washed out isn't "prominent".
-      className={`${tight ? "mt-1" : "mt-2"} text-[11px] leading-snug text-slate-400 ${className ?? ""}`}
+      className={`${tight ? "mt-1" : "mt-2"} text-xs leading-snug text-slate-400 ${className ?? ""}`}
     >
       {TEXT[partner]}
     </p>
@@ -75,7 +75,7 @@ export function AffiliateDisclosure({
 export function PaidLinkTag({ className }: { className?: string }) {
   return (
     <span
-      className={`chip bg-ink-800 text-[10px] text-slate-400 ${className ?? ""}`}
+      className={`chip bg-ink-800 text-xs text-slate-400 ${className ?? ""}`}
       title="We earn a commission on purchases through this link, at no extra cost to you."
     >
       Paid link

@@ -723,8 +723,11 @@ function QuickViewModal({
                     const i = inStock.indexOf(p);
                     // Owner, 2026-11-18: loud only on a paid cheapest row; a plain store gets a neutral tag and a note.
                     const bt = bestTreatment(i === 0 && inStock.length > 1, { ebay: p.retailer.startsWith("ebay"), source: p.retailer, paid: isPaidLink(p.buyHref) });
+                    // Bigger quick-view rows (owner, 2026-12-02): a pinned marketplace row, and the cheapest row, are
+                    // the ads the visitor decides on — larger row, larger price, larger CTA. Other rows stay compact.
+                    const big = pinned || bt === "loud";
                     return (
-                    <li key={p.id} className={`flex flex-wrap items-center gap-x-3 gap-y-2 py-2 md:flex-nowrap ${(() => { const o = rowOutline({ cheapest: bt === "loud", ebay: pinned && p.retailer.startsWith("ebay") }); return o ? `-mx-2 px-2 ${o}` : ""; })()}`}>
+                    <li key={p.id} className={`flex flex-wrap items-center gap-x-3 gap-y-2 ${big ? "py-3" : "py-2"} md:flex-nowrap ${(() => { const o = rowOutline({ cheapest: bt === "loud", ebay: pinned && p.retailer.startsWith("ebay") }); return o ? `-mx-2 px-2 ${o}` : ""; })()}`}>
                       {/* Wraps below md, with the buy button on its own
                           full-width line (2026-09-23): an inline button squeezed
                           store names to 51px at 390, and eBay's to 0px at 320.
@@ -762,7 +765,7 @@ function QuickViewModal({
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className={`text-sm font-bold ${bt === "loud" ? "text-accent" : "text-white"}`}>{fmt(p.priceCents)}</div>
+                        <div className={`${big ? "text-lg font-extrabold" : "text-sm font-bold"} ${bt === "loud" ? "text-accent" : "text-white"}`}>{fmt(p.priceCents)}</div>
                         <div className="text-[10px] text-slate-500">
                           {p.ship == null ? (
                             shippingPolicyUrl(p.retailer) ? (
@@ -806,7 +809,7 @@ function QuickViewModal({
                         variant={p.isFoil ? "foil" : "nonfoil"}
                         condition={p.condition}
                         surface="modal"
-                        className={`${buyButtonClass(p.retailer)} flex-1 justify-center px-3 py-1.5 text-xs md:flex-none`}
+                        className={`${buyButtonClass(p.retailer)} flex-1 justify-center ${big ? "px-4 py-2 text-sm" : "px-3 py-1.5 text-xs"} md:flex-none`}
                       >
                         {buyButtonLabel(p.retailer)}
                       </OutboundLink>

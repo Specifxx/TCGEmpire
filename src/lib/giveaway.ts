@@ -19,7 +19,9 @@
 //
 // This file is pure (no database, no node built-ins) so the pages, the client islands, the API and the tests share it.
 
-export type GiveawaySite = "rift" | "dex" | "mtg" | "ygo" | "op";
+import { streakOutlook, streakPoints } from "./streak";
+
+export type GiveawaySite = "rift" | "dex" | "mtg" | "ygo" | "op" | "tcgprices";
 
 export interface GiveawaySiteInfo {
   name: string;
@@ -36,6 +38,7 @@ export const GIVEAWAY_SITES: Record<GiveawaySite, GiveawaySiteInfo> = {
   mtg: { name: "MTG Compare", url: "https://mtgcompare.app", game: "Magic: The Gathering", owner: "Wizards of the Coast" },
   ygo: { name: "YGO Compare", url: "https://ygocompare.com", game: "Yu-Gi-Oh! TCG", owner: "Konami" },
   op: { name: "OP Compare", url: "https://opcompare.app", game: "One Piece Card Game", owner: "Bandai and Eiichiro Oda / Shueisha" },
+  tcgprices: { name: "TCG Prices", url: "https://tcgprices.app", game: "Pokémon TCG", owner: "Nintendo, Creatures, GAME FREAK and The Pokémon Company" },
 };
 
 export interface Giveaway {
@@ -51,12 +54,38 @@ export interface Giveaway {
   /** RiftCompare's card slug, for the Rift prize's price link. */
   cardSlug?: string;
   imageUrl: string;
+  /** A JPEG or PNG of the prize for the share image when there is no copy in assets/og (satori cannot draw WebP). */
+  ogImageUrl?: string;
   /** Approximate value shown in the rules, from a store price on the day it was set. */
   approxValue: string;
   opensAt: string; // ISO
   closesAt: string; // ISO
   drawOn: string; // human date
   claimDays: number;
+  /**
+   * How check-ins score (lib/streak.ts). "flat": CHECKIN_POINTS a day, the rule the December 2026 rounds opened with and keep
+   * to their close (a published rule is never changed mid-round). "streak" (the default for every later round, owner
+   * 2026-11-26): 1 on the first day of a streak, 2 on the second ... up to STREAK_CAP a day; a missed day starts again at 1.
+   */
+  checkinRule?: CheckinRule;
+}
+
+export type CheckinRule = "flat" | "streak";
+
+/** A round's check-in rule: "streak" unless the round says "flat". */
+export function checkinRuleOf(g: Pick<Giveaway, "checkinRule">): CheckinRule {
+  return g.checkinRule === "flat" ? "flat" : "streak";
+}
+
+/** Points for an entrant's check-in days (Sydney YYYY-MM-DD, inside the window) under a round's rule. */
+export function checkinPointsFor(rule: CheckinRule, days: string[]): number {
+  return rule === "flat" ? new Set(days).size * CHECKIN_POINTS : streakPoints(days);
+}
+
+/** What today's check-in is (or was) worth under a rule, and tomorrow's if the streak holds. */
+export function checkinOutlook(rule: CheckinRule, days: string[], today: string): { streak: number; today: number; tomorrow: number } {
+  const o = streakOutlook(days, today);
+  return rule === "flat" ? { streak: o.streak, today: CHECKIN_POINTS, tomorrow: CHECKIN_POINTS } : { streak: o.streak, today: o.today, tomorrow: o.tomorrow };
 }
 
 // Every giveaway closes on the 14th at 23:59 Sydney time and is drawn on the 15th; a new round opens on the 15th, every two
@@ -67,6 +96,10 @@ export interface Giveaway {
 const DEC_CLOSE = "2026-12-14T12:59:59Z"; // 14 Dec 2026, 23:59 AEDT (UTC+11)
 const DEC_OPEN_SISTERS = "2026-11-22T00:00:00Z";
 const POSTED = "shipped to anywhere we can legally post it, at our cost";
+const POSTED_SINGLE = "in a sleeve and top loader, posted to anywhere we can legally post it, at our cost";
+/** The next round opens as the December one closes: 15 Dec 2026 00:00 AEDT, and runs two months (14 Feb 2027 23:59 AEDT). */
+const NEXT_OPEN = "2026-12-14T13:00:00Z";
+const NEXT_CLOSE = "2027-02-14T12:59:59Z";
 
 export const GIVEAWAYS: Giveaway[] = [
   {
@@ -84,6 +117,7 @@ export const GIVEAWAYS: Giveaway[] = [
     closesAt: DEC_CLOSE,
     drawOn: "15 December 2026",
     claimDays: 14,
+    checkinRule: "flat",
   },
   {
     key: "dex-delta-reign-2026-12",
@@ -98,6 +132,7 @@ export const GIVEAWAYS: Giveaway[] = [
     closesAt: DEC_CLOSE,
     drawOn: "15 December 2026",
     claimDays: 14,
+    checkinRule: "flat",
   },
   {
     key: "mtg-star-trek-2026-12",
@@ -112,6 +147,7 @@ export const GIVEAWAYS: Giveaway[] = [
     closesAt: DEC_CLOSE,
     drawOn: "15 December 2026",
     claimDays: 14,
+    checkinRule: "flat",
   },
   {
     key: "ygo-beyond-the-brave-2026-12",
@@ -126,6 +162,7 @@ export const GIVEAWAYS: Giveaway[] = [
     closesAt: DEC_CLOSE,
     drawOn: "15 December 2026",
     claimDays: 14,
+    checkinRule: "flat",
   },
   {
     key: "op-op18-2026-12",
@@ -140,11 +177,149 @@ export const GIVEAWAYS: Giveaway[] = [
     closesAt: DEC_CLOSE,
     drawOn: "15 December 2026",
     claimDays: 14,
+    checkinRule: "flat",
   },
+  // TCG Prices' launch draw for its collection app (owner's tap, 2026-11-26: "Yes, one pack, closes 14 Dec"). Same rules and
+  // points as the others, plus APP_POINTS for the first APP_POINTS_CAP entrants who open the collection from their home screen.
+  {
+    key: "tcgprices-app-launch-2026-12",
+    site: "tcgprices",
+    title: "Win a Delta Reign booster pack",
+    prizeShort: "a Delta Reign booster pack",
+    prize: "One Pokémon TCG Mega Evolution: Delta Reign (ME06) booster pack",
+    prizeDetail: `One sealed English booster pack, ${POSTED}.`,
+    prizeHref: "/collection",
+    imageUrl: "https://tcgplayer-cdn.tcgplayer.com/product/712099_200w.jpg",
+    approxValue: "about A$9 (A$8.95 to A$9.99 at Australian stores, 22 Nov 2026)",
+    opensAt: "2026-11-26T00:00:00Z",
+    closesAt: DEC_CLOSE,
+    drawOn: "15 December 2026",
+    claimDays: 14,
+    checkinRule: "flat",
+  },
+  // ---- The next rounds (owner, 2026-12-03: "the next giveaway should start as soon as possible"). Each opens the moment the
+  // December round closes (15 Dec 2026, 00:00 Sydney) and runs two months, so a site always has a giveaway open and the
+  // two-month cadence (owner, 2026-11-22) is kept. The prizes are about US$30 singles the owner buys on eBay and posts; the values
+  // are TCGplayer market prices from the TCG Singles DB import of 2 Dec 2026. These rounds score check-ins as streaks (the default).
+  {
+    key: "lee-sin-centered-2027-02",
+    site: "rift",
+    title: "Win a Lee Sin, Centered promo (Origins 151b/298)",
+    prizeShort: "a Lee Sin, Centered promo",
+    prize: "Lee Sin, Centered (Origins 151b/298, Showcase promo)",
+    prizeDetail: `One English Riftbound single, ungraded, ${POSTED_SINGLE}.`,
+    cardSlug: "lee-sin-centered-ogn-151b-298-promo",
+    prizeHref: "/card/lee-sin-centered-ogn-151b-298-promo",
+    imageUrl: "https://static.dotgg.gg/riftbound/cards/OGN-151b.webp",
+    ogImageUrl: "https://tcgplayer-cdn.tcgplayer.com/product/693156_in_400x400.jpg",
+    approxValue: "about US$34 (lowest US store price on RiftCompare, 3 Dec 2026)",
+    opensAt: NEXT_OPEN,
+    closesAt: NEXT_CLOSE,
+    drawOn: "15 February 2027",
+    claimDays: 14,
+  },
+  {
+    key: "dex-charizard-ex-2027-02",
+    site: "dex",
+    title: "Win a Charizard ex (Obsidian Flames, 215/197)",
+    prizeShort: "a Charizard ex 215/197",
+    prize: "Charizard ex (Obsidian Flames 215/197, Ultra Rare)",
+    prizeDetail: `One English Pokémon TCG single, ungraded, ${POSTED_SINGLE}.`,
+    imageUrl: "https://tcgplayer-cdn.tcgplayer.com/product/509963_200w.jpg",
+    approxValue: "about US$16 (TCGplayer market price, 2 Dec 2026)",
+    opensAt: NEXT_OPEN,
+    closesAt: NEXT_CLOSE,
+    drawOn: "15 February 2027",
+    claimDays: 14,
+  },
+  {
+    key: "mtg-birds-of-paradise-2027-02",
+    site: "mtg",
+    title: "Win a Birds of Paradise (Ravnica Remastered)",
+    prizeShort: "a Birds of Paradise",
+    prize: "Birds of Paradise (Ravnica Remastered, rare)",
+    prizeDetail: `One English Magic: The Gathering single, ungraded, ${POSTED_SINGLE}.`,
+    imageUrl: "https://tcgplayer-cdn.tcgplayer.com/product/517666_200w.jpg",
+    approxValue: "about US$14 (TCGplayer market price, 2 Dec 2026)",
+    opensAt: NEXT_OPEN,
+    closesAt: NEXT_CLOSE,
+    drawOn: "15 February 2027",
+    claimDays: 14,
+  },
+  // Next rounds only for Dex Compare and MTG Compare (owner, 2026-12-03). TCG Prices, YGO Compare and OP Compare run no next round; their current round still draws and shows its winner.
 ];
 
-/** RiftCompare's own current giveaway (its pages, emails and referral links). */
-export const CURRENT_GIVEAWAY = GIVEAWAYS[0];
+/**
+ * The prize a site has chosen for its next round but not yet named in full (no entry above), shown as "Next giveaway" only.
+ * RiftCompare: the owner's Elysian-themed card (2026-12-03). Delete the teaser the day the round is added to GIVEAWAYS.
+ */
+export const NEXT_TEASERS: Partial<Record<GiveawaySite, { prizeShort: string; opensAt: string; closesAt: string; drawOn: string }>> = {
+};
+
+/** The round a site is running now: its open one, else the one that closed last (RiftCompare's own pages, emails and links). */
+export function currentGiveaway(now: Date = new Date()): Giveaway {
+  return giveawayFor("rift", now) ?? GIVEAWAYS[0];
+}
+
+/** The round that opens next on a site, while another is open or just closed. */
+export function nextGiveawayFor(site: GiveawaySite, now: Date, list: Giveaway[] = GIVEAWAYS): Giveaway | null {
+  return list.filter((g) => g.site === site && giveawayState(g, now) === "upcoming").sort((a, b) => Date.parse(a.opensAt) - Date.parse(b.opensAt))[0] ?? null;
+}
+
+/** The round that closed most recently on a site (its winner is the one in the spotlight), or null. */
+export function lastClosedGiveawayFor(site: GiveawaySite, now: Date, list: Giveaway[] = GIVEAWAYS): Giveaway | null {
+  return list.filter((g) => g.site === site && giveawayState(g, now) === "closed").sort((a, b) => Date.parse(b.closesAt) - Date.parse(a.closesAt))[0] ?? null;
+}
+
+/** "14 December 2026, 11:59 pm" in Sydney time (en-AU), for rules and timelines that name real moments. */
+export function sydneyDateTime(iso: string | number | Date): string {
+  const d = new Date(iso);
+  const day = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", day: "numeric", month: "long", year: "numeric" }).format(d);
+  const time = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", hour: "numeric", minute: "2-digit", hour12: true }).format(d).replace(/[\u202f\u00a0]/g, " ").toLowerCase();
+  return `${day}, ${time}`;
+}
+
+/** Sydney's zone name on a date: "AEDT" in summer, "AEST" in winter. */
+export function sydneyZone(iso: string | number | Date): string {
+  return new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", timeZoneName: "short" }).formatToParts(new Date(iso)).find((p) => p.type === "timeZoneName")?.value ?? "Sydney time";
+}
+
+/** "14 December 2026" in Sydney time. */
+export function sydneyDate(iso: string | number | Date): string {
+  return new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", day: "numeric", month: "long", year: "numeric" }).format(new Date(iso));
+}
+
+/** How many redraws the rules promise after the first draw: a prize nobody claims moves to the next winner, twice at most. */
+export const MAX_REDRAWS = 2;
+/** Days before the claim deadline when the winner gets a reminder email (the second is the last call). */
+export const CLAIM_REMINDER_DAYS = [7, 2] as const;
+
+/**
+ * The winner timeline the rules page and the terms show, in order, built from the round's own dates so it never goes stale.
+ * Draw day is the day after the close (the draw runs every six hours and waits for drand's round at the close); each claim window
+ * is `claimDays` from the email, so the dates are "about": the email carries the exact deadline.
+ */
+export function winnerTimeline(g: Pick<Giveaway, "closesAt" | "claimDays" | "drawOn">): { when: string; what: string }[] {
+  const closes = Date.parse(g.closesAt);
+  const drawDay = closes + 86_400_000; // the 15th, the day after the 14th at 23:59 Sydney
+  const win = g.claimDays * 86_400_000;
+  const out = [
+    { when: sydneyDateTime(g.closesAt), what: "Entries close. Points stop counting." },
+    { when: `${g.drawOn}`, what: "The draw runs from drand's public random number and the winner is announced in the Winners spotlight (public name and ticket only)." },
+    { when: "Within hours of the draw", what: "We email the winner a private claim link. They confirm their email, choose how their name shows, and send a postal address." },
+  ];
+  for (let i = 0; i <= MAX_REDRAWS; i++) {
+    const by = drawDay + win * (i + 1);
+    out.push({
+      when: `About ${sydneyDate(by)}`,
+      what:
+        i < MAX_REDRAWS
+          ? `${i === 0 ? "Claim deadline" : `Redraw ${i} deadline`}. We remind the winner ${CLAIM_REMINDER_DAYS.map((d) => `${d} days`).join(" and ")} before. No reply by then and the prize passes to a new winner, drawn the same public way and emailed straight away.`
+          : "Final deadline. If the last winner has not claimed, the prize is not awarded and we say so on the giveaway page.",
+    });
+  }
+  return out;
+}
 
 /** How often a new round opens (owner, 2026-11-22). */
 export const GIVEAWAY_EVERY_MONTHS = 2;
@@ -200,6 +375,12 @@ export const REFERRAL_POINTS = 25;
  */
 export const STAR_REFERRAL_POINTS = 100;
 export const STAR_FRIEND_CHECKINS = 3;
+/**
+ * TCG Prices' launch (2026-11-26): points for opening the collection app from the home screen, once per entrant, for the first
+ * APP_POINTS_CAP entrants of that draw. Free for anyone (no purchase), so the draw stays a free prize draw.
+ */
+export const APP_POINTS = 25;
+export const APP_POINTS_CAP = 500;
 export const MAX_REFERRALS = 10;
 
 export type BonusVia = "premium" | "watch" | "claim";
@@ -214,10 +395,16 @@ export interface PointsInput {
   bonusClaimed: boolean;
   /** Sydney days checked in while the giveaway was open. */
   checkins: number;
+  /** Check-in points already scored by the round's rule (checkinPointsFor); when absent, checkins × CHECKIN_POINTS. */
+  checkinPoints?: number;
   /** Confirmed friends who joined through the invite link while it was open. */
   referrals?: number;
   /** Of those, friends with Premium or STAR_FRIEND_CHECKINS check-ins (worth STAR_REFERRAL_POINTS each). */
   starReferrals?: number;
+  /** Community contribution points made while it was open (lib/contributions.ts: votes, flags, pulse answers, pull logs; capped a day). */
+  contributions?: number;
+  /** Opened the collection app from the home screen (APP_POINTS, TCG Prices' launch draw only). */
+  app?: boolean;
 }
 
 export interface Points {
@@ -227,6 +414,10 @@ export interface Points {
   bonusVia: BonusVia | null;
   checkin: number;
   referral: number;
+  /** Community contribution points (lib/contributions.ts). */
+  contribution: number;
+  /** APP_POINTS, or 0. */
+  app: number;
   /** Friends counted (after the cap). */
   referralsCounted: number;
   /** Of those, star friends (Premium or active). */
@@ -240,11 +431,13 @@ export function entryPoints(p: PointsInput): Points {
   const checkins = Math.max(0, Math.floor(p.checkins));
   const entry = ENTRY_POINTS;
   const bonus = bonusVia ? BONUS_POINTS : 0;
-  const checkin = checkins * CHECKIN_POINTS;
+  const checkin = p.checkinPoints !== undefined ? Math.max(0, Math.floor(p.checkinPoints)) : checkins * CHECKIN_POINTS;
   // Star friends count first, so the cap of ten keeps the best ones.
   const starCounted = Math.max(0, Math.min(referralsCounted, Math.floor(p.starReferrals ?? 0)));
   const referral = starCounted * STAR_REFERRAL_POINTS + (referralsCounted - starCounted) * REFERRAL_POINTS;
-  return { points: entry + bonus + checkin + referral, entry, bonus, bonusVia, checkin, referral, referralsCounted, starCounted, reason: bonusVia ?? "base" };
+  const contribution = Math.max(0, Math.floor(p.contributions ?? 0));
+  const app = p.app ? APP_POINTS : 0;
+  return { points: entry + bonus + checkin + referral + contribution + app, entry, bonus, bonusVia, checkin, referral, contribution, app, referralsCounted, starCounted, reason: bonusVia ?? "base" };
 }
 
 // ---------------------------------------------------------------------------------------------------------------

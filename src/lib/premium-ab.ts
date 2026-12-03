@@ -15,35 +15,86 @@
 // biggest real gap the Deal Finder shows today (a US store price under
 // TCGplayer market). Metric: premium_checkout_started with pk per pab_seen
 // visitor. Call on 7 Dec at p < 0.10 with 150+ visitors an arm.
+//
+// pab2 (P2, re-aimed 3 Dec): the upgrade DIALOG, not /premium. The 3 Dec read
+// found /premium reaches a handful of signed-out visitors a week while the
+// dialog opens for hundreds, and most checkouts start there; /premium could
+// never reach 150 a side. A is today's dialog (Monthly selected first); B opens
+// it on Annual. The price, the trial and both plans are unchanged: only which
+// one is selected when it opens (PremiumDialog). Metric: premium_checkout_started
+// with pk per pab_seen visitor (pab_seen fires when the dialog opens to sell),
+// second read: plan mix and cash, since Annual is paid up front.
 
-export const PAB1 = {
+export interface PabTest {
+  key: "pab1" | "pab2";
+  start: number;
+  end: number;
+}
+
+export const PAB1: PabTest = {
   key: "pab1",
   start: Date.UTC(2026, 10, 30), // Mon 30 Nov 2026 00:00 UTC
   end: Date.UTC(2026, 11, 7), // Mon 7 Dec 2026 00:00 UTC
-} as const;
+};
+
+export const PAB2: PabTest = {
+  key: "pab2",
+  start: Date.UTC(2026, 11, 7), // Mon 7 Dec 2026 00:00 UTC
+  end: Date.UTC(2026, 11, 14), // Mon 14 Dec 2026 00:00 UTC
+};
+
+/** Every /premium test, in order. Windows never overlap (tests/premium-ab.test.ts). */
+export const PAB_TESTS: readonly PabTest[] = [PAB1, PAB2];
 
 export type PabArm = "a" | "b";
 
-export function pabActive(now: number = Date.now()): boolean {
-  return now >= PAB1.start && now < PAB1.end;
+/** The test running now, or null. */
+export function pabCurrent(now: number = Date.now()): PabTest | null {
+  return PAB_TESTS.find((t) => now >= t.start && now < t.end) ?? null;
 }
 
-/** The visitor's arm, or null outside the window or before the boot script ran. Never assigns one. */
+/** Is a test running (any, or the one named)? */
+export function pabActive(now: number = Date.now(), test?: PabTest): boolean {
+  return test ? now >= test.start && now < test.end : pabCurrent(now) != null;
+}
+
+/** The visitor's arm in the running test, or null outside every window or before the boot script ran. Never assigns one. */
 export function pabArm(now: number = Date.now()): PabArm | null {
-  if (!pabActive(now) || typeof window === "undefined") return null;
+  const t = pabCurrent(now);
+  if (!t || typeof window === "undefined") return null;
   try {
-    const v = window.localStorage.getItem(PAB1.key);
+    const v = window.localStorage.getItem(t.key);
     return v === "a" || v === "b" ? v : null;
   } catch {
     return null;
   }
 }
 
-/** The `pk` property for analytics events: "pab1-a", "pab1-b", or undefined (dropped by trackEvent). */
-export function pabKey(now: number = Date.now()): string | undefined {
-  const arm = pabArm(now);
-  return arm ? `${PAB1.key}-${arm}` : undefined;
+/**
+ * For surfaces with no boot script (the upgrade dialog): the visitor's arm in the running
+ * test, flipping and keeping the coin on first sight. Null outside every window or when
+ * storage is unavailable (then the visitor sees A and sends no pk).
+ */
+export function pabEnsureArm(now: number = Date.now()): PabArm | null {
+  const t = pabCurrent(now);
+  if (!t || typeof window === "undefined") return null;
+  const have = pabArm(now);
+  if (have) return have;
+  try {
+    const v: PabArm = Math.random() < 0.5 ? "a" : "b";
+    window.localStorage.setItem(t.key, v);
+    return window.localStorage.getItem(t.key) === v ? v : null;
+  } catch {
+    return null;
+  }
 }
 
-/** Inline, before paint: inside the window, flip (or reuse) the coin and mark <html data-pab1>. */
-export const PAB_BOOT = `(function(){try{var n=Date.now();if(n<${PAB1.start}||n>=${PAB1.end})return;var k="${PAB1.key}",v=localStorage.getItem(k);if(v!=="a"&&v!=="b"){v=Math.random()<0.5?"a":"b";localStorage.setItem(k,v)}document.documentElement.setAttribute("data-${PAB1.key}",v)}catch(e){}})()`;
+/** The `pk` property for analytics events: "pab1-a", "pab2-b", or undefined (dropped by trackEvent). */
+export function pabKey(now: number = Date.now()): string | undefined {
+  const t = pabCurrent(now);
+  const arm = pabArm(now);
+  return t && arm ? `${t.key}-${arm}` : undefined;
+}
+
+/** Inline, before paint: inside a test's window, flip (or reuse) its coin and mark <html data-<key>>. */
+export const PAB_BOOT = `(function(){try{var n=Date.now(),T=${JSON.stringify(PAB_TESTS.map((t) => [t.key, t.start, t.end]))};for(var i=0;i<T.length;i++){var t=T[i];if(n<t[1]||n>=t[2])continue;var k=t[0],v=localStorage.getItem(k);if(v!=="a"&&v!=="b"){v=Math.random()<0.5?"a":"b";localStorage.setItem(k,v)}document.documentElement.setAttribute("data-"+k,v)}}catch(e){}})()`;

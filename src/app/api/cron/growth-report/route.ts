@@ -13,6 +13,8 @@ import { stripeEnabled } from "@/lib/stripe";
 import { computeSubscriptionMetrics, fetchAllSubscriptions } from "@/lib/subscription-metrics";
 import { premiumReportSection } from "@/lib/premium-report";
 import { readStored } from "@/lib/earnings/stored";
+import { loadReportedClicks, reportedClicksText } from "@/lib/earnings/network-clicks";
+import { loadAmazonClicks } from "@/lib/earnings/amazon-clicks";
 import { AMAZON_PRODUCT_KEYS, allItems, sellingReportText } from "@/lib/earnings/top-items";
 import { loadTopClicks } from "@/lib/earnings/top-clicks";
 import type { AmazonStoredProducts } from "@/lib/earnings/amazon";
@@ -24,6 +26,17 @@ async function sellingSection(sources: Awaited<ReturnType<typeof loadEarnings>>,
     return sellingReportText(allItems(sources, [...amazon.values()]), clicks, today);
   } catch {
     return "WHAT'S SELLING: could not be read this time.";
+  }
+}
+
+// NETWORK-REPORTED CLICKS (lib/earnings/network-clicks.ts): the networks' own click counts beside revenue, with
+// conversion, earnings per click and the reconciliation against our tracked buy clicks. Never fails the report.
+async function reportedClicksSection(sources: Awaited<ReturnType<typeof loadEarnings>>, today: string): Promise<string> {
+  try {
+    const [read, tracked] = await Promise.all([loadReportedClicks(), loadAmazonClicks().catch(() => null)]);
+    return reportedClicksText(sources, read, tracked?.sites, today);
+  } catch {
+    return "NETWORK-REPORTED CLICKS: could not be read this time.";
   }
 }
 
@@ -70,7 +83,7 @@ async function handlePOST(req: Request) {
       vercel: vercel?.status === "ok" ? vercel.projects ?? [] : null,
       other: costs.filter((c) => c.key !== "vercel").flatMap((c) => c.days),
     }, shares?.status === "ok" ? shares.sites : null),
-  )}\n\n${await sellingSection(sources, today)}\n\n${premium}`;
+  )}\n\n${await reportedClicksSection(sources, today)}\n\n${await sellingSection(sources, today)}\n\n${premium}`;
   const subject = `Growth report ${today}`;
   const to = growthReportEmail();
   if (await sendEmail(to, subject, growthReportHtml(text), { text })) return NextResponse.json({ ok: true, via: "resend" });

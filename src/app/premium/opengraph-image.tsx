@@ -37,7 +37,7 @@ export default function OgImage() {
           The lowest delivered price for every Riftbound card you buy
         </div>
         <div style={{ display: "flex", marginTop: 30, fontSize: 32, color: "#cbd5e1" }}>
-          Deck pricing · price alerts · every below-market deal · no ads
+          Deck pricing · price alerts · every below-market deal
         </div>
         <div style={{ display: "flex", marginTop: 36, fontSize: 34, fontWeight: 800, color: "#34d17e" }}>
           {freeTrial ? `${PREMIUM_TRIAL_DAYS} days free, then ${price}` : price}

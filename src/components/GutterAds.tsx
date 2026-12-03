@@ -9,12 +9,11 @@
 //     over the page, the header or the footer: it sits absolutely in the layout's content wrapper and its card is sticky under the header.
 //   • Browser only: nothing in the server HTML (no SEO change), absolutely placed, so nothing moves when it mounts (CLS 0).
 //   • Labelled "Ad", rel sponsored through OutboundLink, tagged tcg_gutter, surface gutter_ads. TCGplayer only, never Amazon.
-//     Ad-free members see nothing (usePremium), and neither do the routes without the banners (adBlockAllowed).
+//     Premium members see it like everyone (owner, 2026-12-02: Premium sees all ads). Routes without the banners (adBlockAllowed) get none.
 //   • Static: nothing animates, opens or covers anything; the tiles scroll inside the card on a short window.
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { OutboundLink } from "./OutboundLink";
-import { usePremium } from "./PremiumProvider";
 import { useCountry } from "./CountryProvider";
 import { affiliateUrl } from "@/lib/affiliate";
 import { adBlockAllowed } from "@/lib/ad-routes";
@@ -33,7 +32,6 @@ export function pastBanner<T>(tiles: T[]): T[] {
 }
 
 export function GutterAds() {
-  const adFree = usePremium();
   const pathname = usePathname();
   const { country } = useCountry();
   const [wide, setWide] = useState(false);
@@ -46,7 +44,7 @@ export function GutterAds() {
     mq.addEventListener("change", update);
     return () => mq.removeEventListener("change", update);
   }, []);
-  const on = wide && !adFree && adBlockAllowed(pathname);
+  const on = wide && adBlockAllowed(pathname);
   useEffect(() => {
     if (!on) return;
     let live = true;
@@ -61,7 +59,7 @@ export function GutterAds() {
   const pageType = `gutter-${pathname?.split("/")[1] || "home"}`;
   return (
     <div className="gutter-ads gutter-ads-right">
-      <aside data-ad-placement="gutter-ads" aria-label="Sponsored: TCGplayer" className="gutter-card card-surface">
+      <aside data-ad="" aria-label="Sponsored: TCGplayer" className="gutter-card card-surface">
         <p className="flex shrink-0 items-center gap-1.5">
           <span className="rounded border border-ink-700 px-1.5 text-[11px] font-bold leading-[18px] text-slate-400">Ad</span>
           <span className="truncate text-sm font-bold tracking-tight text-white">TCGplayer</span>

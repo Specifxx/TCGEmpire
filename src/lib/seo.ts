@@ -217,8 +217,10 @@ const firstFit = (candidates: string[]) => candidates.find((t) => t.length <= TI
 export function homeTitle(liveStores: number | null | undefined): string {
   const n = liveStores && liveStores > 0 ? liveStores : null;
   return firstFit([
-    ...(n ? [`Riftbound Card Prices: Live Price Guide, ${n} Stores + eBay`, `Riftbound Card Prices: ${n} Stores + eBay, Updated Daily`] : []),
-    "Riftbound Card Prices: Live Price Guide, Stores + eBay",
+    // Search Recovery, 2026-12-03 (owner: "compare riftbound card prices" finds no RiftCompare page in the top 50): the head term
+    // stays first, "Compare" names the decision the page answers, and "Price Guide" keeps the guide search it carried.
+    ...(n ? [`Riftbound Card Prices & Price Guide: Compare ${n} Stores`, `Riftbound Card Prices: Compare ${n} Stores + eBay`] : []),
+    "Riftbound Card Prices & Price Guide: Compare Stores + eBay",
   ]);
 }
 

@@ -1,6 +1,6 @@
-// Pages that never carry an ad (coordinator for the owner, 2026-11-19): Premium (it promises no ads), the account, sign-in,
-// collection, watch list, portfolio and giveaway pages are conversion and utility pages, so the layout's ad units stand down on
-// them. Pure, for the tests.
+// Pages where a PROMPT (the giveaway card) stands down: account, sign-in, collection, watch list, portfolio and giveaway pages.
+// This is NOT an ad list: every visitor sees the ads on every page, signed in or Premium (owner, 2026-12-02;
+// tests/ads-every-visitor.test.ts). Only lib/giveaway-prompt.ts reads it. Pure, for the tests.
 export const AD_FREE_PREFIXES = [
   "/premium",
   "/account",

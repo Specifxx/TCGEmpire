@@ -1,8 +1,16 @@
 import { prisma } from "@/lib/db";
+import { contributionPoints } from "@/lib/contributions-server";
+import { recordLoyaltyDay } from "@/lib/loyalty-server";
 import {
+  APP_POINTS_CAP,
   assignTickets,
   checkinDay,
+  checkinOutlook,
+  checkinPointsFor,
+  checkinRuleOf,
+  giveawayByKey,
   entryPoints,
+  GIVEAWAYS,
   giveawayState,
   publicName,
   REFERRAL_POINTS,
@@ -10,6 +18,7 @@ import {
   STAR_REFERRAL_POINTS,
   type EntryReason,
   type Giveaway,
+  type GiveawaySite,
   type Points,
 } from "@/lib/giveaway";
 
@@ -30,7 +39,25 @@ export interface LiveWeight extends Points {
 }
 
 type WeightUser = { id: string; email: string; isAdmin: boolean; premiumUntil: Date | null };
-type WindowGiveaway = Pick<Giveaway, "key" | "opensAt" | "closesAt">;
+type WindowGiveaway = Pick<Giveaway, "key" | "opensAt" | "closesAt" | "checkinRule">;
+
+async function allCheckinDays(giveaway: string, ids: string[], window: { gte: Date; lte: Date }): Promise<{ userId: string; day: string }[]> {
+  const out: { userId: string; day: string }[] = [];
+  const PAGE = 20_000;
+  let cursor: string | undefined;
+  for (;;) {
+    const rows = await prisma.giveawayCheckin.findMany({
+      where: { giveaway, userId: { in: ids }, createdAt: window },
+      select: { id: true, userId: true, day: true },
+      orderBy: { id: "asc" },
+      take: PAGE,
+      ...(cursor ? { skip: 1, cursor: { id: cursor } } : {}),
+    });
+    for (const r of rows) out.push({ userId: r.userId, day: r.day });
+    if (rows.length < PAGE) return out;
+    cursor = rows[rows.length - 1].id;
+  }
+}
 
 /** Each account's points right now (lib/giveaway.ts entryPoints). */
 export async function liveWeights(
@@ -43,18 +70,22 @@ export async function liveWeights(
   const ids = users.map((u) => u.id);
   const emails = users.map((u) => u.email.toLowerCase());
   const window = { gte: new Date(g.opensAt), lte: new Date(g.closesAt) };
-  const [byUser, byEmail, sealed, refs, checkins, claims] = await Promise.all([
+  const [byUser, byEmail, sealed, refs, checkins, claims, contrib, apps] = await Promise.all([
     prisma.priceAlert.groupBy({ by: ["userId"], where: { userId: { in: ids } }, _count: { _all: true } }).catch(() => []),
     prisma.priceAlert.groupBy({ by: ["email"], where: { email: { in: emails } }, _count: { _all: true } }).catch(() => []),
     prisma.sealedWatch.groupBy({ by: ["userId"], where: { userId: { in: ids } }, _count: { _all: true } }).catch(() => []),
     prisma.giveawayReferral
       .findMany({ where: { giveaway: g.key, referrerId: { in: ids } }, select: { referrerId: true, referredId: true }, take: 20_000 })
       .catch(() => []),
-    prisma.giveawayCheckin
-      .groupBy({ by: ["userId"], where: { giveaway: g.key, userId: { in: ids }, createdAt: window }, _count: { _all: true } })
-      .catch(() => []),
+    // Every check-in day, not a count: a streak round (lib/giveaway.ts checkinRuleOf) scores the days in order. Read in full,
+    // page by page, and a failure throws: a partial list would silently change the draw's weights.
+    allCheckinDays(g.key, ids, window),
     prisma.giveawayEntry
       .findMany({ where: { giveaway: g.key, userId: { in: ids }, bonusClaimedAt: { not: null } }, select: { userId: true } })
+      .catch(() => []),
+    contributionPoints(ids, window).catch(() => new Map<string, number>()),
+    prisma.giveawayEntry
+      .findMany({ where: { giveaway: g.key, userId: { in: ids }, appClaimedAt: window }, select: { userId: true } })
       .catch(() => []),
   ]);
   // A referral counts once the friend's account has a confirmed email, and never for the inviter's own account. A star friend
@@ -90,15 +121,20 @@ export async function liveWeights(
   for (const r of byUser) add(r.userId, r._count._all);
   for (const r of sealed) add(r.userId, r._count._all);
   const emailCount = new Map(byEmail.map((r) => [r.email, r._count._all] as const));
-  const checkinCount = new Map(checkins.map((r) => [r.userId, r._count._all] as const));
+  const checkinDays = new Map<string, string[]>();
+  for (const r of checkins) checkinDays.set(r.userId, [...(checkinDays.get(r.userId) ?? []), r.day]);
+  // The registry is the source of truth for a round's rule; an object passed in without one falls back to it.
+  const rule = checkinRuleOf(giveawayByKey(g.key) ?? g);
   const claimed = new Set(claims.map((c) => c.userId));
+  const appOpened = new Set(apps.map((a) => a.userId));
   const now = Date.now();
   for (const u of users) {
     const premium = !!u.premiumUntil && u.premiumUntil.getTime() > now;
     const referrals = refCount.get(u.id) ?? 0;
     const held = (watches.get(u.id) ?? 0) + (emailCount.get(u.email.toLowerCase()) ?? 0);
-    const c = checkinCount.get(u.id) ?? 0;
-    const p = entryPoints({ premium, watches: held, bonusClaimed: claimed.has(u.id), checkins: c, referrals, starReferrals: starCount.get(u.id) ?? 0 });
+    const days = checkinDays.get(u.id) ?? [];
+    const c = new Set(days).size;
+    const p = entryPoints({ premium, watches: held, bonusClaimed: claimed.has(u.id), checkins: c, checkinPoints: checkinPointsFor(rule, days), referrals, starReferrals: starCount.get(u.id) ?? 0, contributions: contrib.get(u.id) ?? 0, app: appOpened.has(u.id) });
     out.set(u.id, { ...p, weight: p.points, referrals, watches: held, checkins: c, admin: u.isAdmin || isAdminEmail(u.email) });
   }
   return out;
@@ -185,11 +221,18 @@ export interface MyGiveaway {
   emailVerified: boolean;
   entered: boolean;
   points: number;
-  breakdown: { entry: number; bonus: number; bonusVia: string | null; checkin: number; referral: number; referralsCounted: number; starCounted: number };
+  breakdown: { entry: number; bonus: number; bonusVia: string | null; checkin: number; referral: number; contribution: number; app: number; referralsCounted: number; starCounted: number };
+  /** TCG Prices' launch draw: whether this entrant has the home-screen points, and how many of the APP_POINTS_CAP are left. */
+  app: { claimed: boolean; left: number } | null;
   checkins: number;
   checkedInToday: boolean;
   /** Consecutive Sydney days checked in, ending today or yesterday. */
   streak: number;
+  /** How this round scores check-ins (lib/giveaway.ts checkinRuleOf). */
+  checkinRule: "flat" | "streak";
+  /** What today's check-in is (or was) worth, and tomorrow's if the streak holds. */
+  checkinToday: number;
+  checkinTomorrow: number;
   premium: boolean;
   showName: boolean;
   tickets: { from: number; to: number; total: number } | null;
@@ -205,19 +248,6 @@ export async function accountByEmail(email: string): Promise<Account | null> {
   return prisma.user
     .findUnique({ where: { email }, select: { id: true, email: true, isAdmin: true, premiumUntil: true, emailVerified: true } })
     .catch(() => null);
-}
-
-function streakOf(days: string[], today: string): number {
-  const set = new Set(days);
-  const d = new Date(`${today}T12:00:00Z`);
-  // Today not yet checked in: the streak still stands from yesterday.
-  if (!set.has(today)) d.setUTCDate(d.getUTCDate() - 1);
-  let n = 0;
-  while (set.has(d.toISOString().slice(0, 10))) {
-    n++;
-    d.setUTCDate(d.getUTCDate() - 1);
-  }
-  return n;
 }
 
 export async function myGiveaway(g: Giveaway, user: Account, isAdminEmail: (e: string) => boolean, inviteBase: string): Promise<MyGiveaway> {
@@ -237,16 +267,22 @@ export async function myGiveaway(g: Giveaway, user: Account, isAdminEmail: (e: s
     if (mine) tickets = { from: mine.from, to: mine.to, total };
   }
   const p = w ?? entryPoints({ premium: false, watches: 0, bonusClaimed: false, checkins: 0, referrals: 0 });
+  const rule = checkinRuleOf(g);
+  const outlook = checkinOutlook(rule, dayList, today);
   return {
     state: giveawayState(g, now),
     signedIn: true,
     emailVerified: !!user.emailVerified,
     entered: !!entry,
     points: entry ? p.points : 0,
-    breakdown: { entry: p.entry, bonus: p.bonus, bonusVia: p.bonusVia, checkin: p.checkin, referral: p.referral, referralsCounted: p.referralsCounted, starCounted: p.starCounted },
+    breakdown: { entry: p.entry, bonus: p.bonus, bonusVia: p.bonusVia, checkin: p.checkin, referral: p.referral, contribution: p.contribution, app: p.app, referralsCounted: p.referralsCounted, starCounted: p.starCounted },
+    app: g.site === "tcgprices" ? { claimed: p.app > 0, left: await appPointsLeft(g) } : null,
     checkins: w?.checkins ?? 0,
     checkedInToday: dayList.includes(today),
-    streak: streakOf(dayList, today),
+    streak: outlook.streak,
+    checkinRule: rule,
+    checkinToday: outlook.today,
+    checkinTomorrow: outlook.tomorrow,
     premium: !!user.premiumUntil && user.premiumUntil.getTime() > now.getTime(),
     showName: entry?.showName ?? true,
     tickets,
@@ -297,6 +333,14 @@ export async function giveawayAction(
     await prisma.giveawayEntry.update({ where: key, data: { bonusClaimedAt: new Date() }, select: { id: true } });
     return { ok: true };
   }
+  // TCG Prices' launch: opened from the home screen. Once per entrant, for the first APP_POINTS_CAP of the draw.
+  if (action === "app" && g.site === "tcgprices") {
+    const had = await prisma.giveawayEntry.findUnique({ where: key, select: { appClaimedAt: true } });
+    if (had?.appClaimedAt) return { ok: true };
+    if ((await appPointsLeft(g)) <= 0) return { ok: false, status: 409, error: "The home-screen points have all gone." };
+    await prisma.giveawayEntry.update({ where: key, data: { appClaimedAt: new Date() }, select: { id: true } });
+    return { ok: true };
+  }
   if (action === "show-name" && typeof opts.showName === "boolean") {
     await prisma.giveawayEntry.update({ where: key, data: { showName: opts.showName }, select: { id: true } });
     return { ok: true };
@@ -304,12 +348,21 @@ export async function giveawayAction(
   return { ok: false, status: 400, error: "Unknown action." };
 }
 
+/** How many of APP_POINTS_CAP are left in this draw. */
+export async function appPointsLeft(g: Giveaway): Promise<number> {
+  const n = await prisma.giveawayEntry.count({ where: { giveaway: g.key, appClaimedAt: { not: null } } }).catch(() => APP_POINTS_CAP);
+  return Math.max(0, APP_POINTS_CAP - n);
+}
+
 async function checkIn(g: Giveaway, userId: string): Promise<void> {
+  const day = checkinDay(new Date());
   await prisma.giveawayCheckin
-    .create({ data: { giveaway: g.key, userId, day: checkinDay(new Date()) }, select: { id: true } })
+    .create({ data: { giveaway: g.key, userId, day }, select: { id: true } })
     .catch((e: unknown) => {
       if ((e as { code?: string })?.code !== "P2002") throw e;
     });
+  // A giveaway check-in is also the day's member-rewards check-in (lib/loyalty.ts): one tap, both streaks.
+  await recordLoyaltyDay(userId, g.site, day);
 }
 
 /**
@@ -343,14 +396,34 @@ export interface PublicWinner {
   drawnAt: string;
 }
 
+type DrawLike = { giveaway: string; publicName: string };
+
+/** How a winner shows in public: the nickname they chose on the claim form, "Anonymous winner" if they hid it, else the draw's name. */
+async function spotlightNames(draws: (DrawLike & { winnerId: string })[]): Promise<Map<string, string>> {
+  const out = new Map<string, string>();
+  if (draws.length === 0) return out;
+  const claims = await prisma.giveawayClaim
+    .findMany({
+      where: { OR: draws.map((d) => ({ giveaway: d.giveaway, userId: d.winnerId })) },
+      select: { giveaway: true, userId: true, spotlightName: true, spotlightHidden: true },
+    })
+    .catch(() => []);
+  for (const d of draws) {
+    const c = claims.find((x) => x.giveaway === d.giveaway && x.userId === d.winnerId);
+    out.set(d.giveaway, c?.spotlightHidden ? "Anonymous winner" : c?.spotlightName?.trim() || d.publicName);
+  }
+  return out;
+}
+
 export async function latestWinner(giveaway: string): Promise<PublicWinner | null> {
   const draws = await prisma.giveawayDraw
     .findMany({ where: { giveaway }, orderBy: { attempt: "desc" }, take: 1 })
     .catch(() => []);
   const d = draws[0];
   if (!d) return null;
+  const names = await spotlightNames([d]);
   return {
-    name: d.publicName,
+    name: names.get(d.giveaway) ?? d.publicName,
     country: d.country,
     ticket: d.ticket,
     totalTickets: d.totalTickets,
@@ -361,6 +434,72 @@ export async function latestWinner(giveaway: string): Promise<PublicWinner | nul
     status: d.status,
     drawnAt: d.drawnAt.toISOString(),
   };
+}
+
+export interface WinnerCard extends PublicWinner {
+  giveaway: string;
+  site: GiveawaySite;
+  title: string;
+  prizeShort: string;
+  imageUrl: string;
+  closesAt: string;
+  /** The deadline the current winner has to claim, while the prize is unclaimed (so the page can say what happens next). */
+  claimBy: string | null;
+}
+export interface PendingDraw {
+  giveaway: string;
+  site: GiveawaySite;
+  title: string;
+  prizeShort: string;
+  imageUrl: string;
+  closesAt: string;
+  drawOn: string;
+}
+
+/**
+ * The Winners spotlight (owner, 2026-12-03): every closed round's winner, newest first, with the rounds still waiting for their
+ * draw. Public name, country, ticket and the drand round only: no email, id or address. A redrawn winner replaces the earlier one.
+ */
+export async function publicWinners(site: GiveawaySite | null, now: Date = new Date()): Promise<{ winners: WinnerCard[]; pending: PendingDraw[] }> {
+  const closed = GIVEAWAYS.filter((g) => (!site || g.site === site) && giveawayState(g, now) === "closed");
+  if (closed.length === 0) return { winners: [], pending: [] };
+  const rows = await prisma.giveawayDraw
+    .findMany({ where: { giveaway: { in: closed.map((g) => g.key) } }, orderBy: [{ giveaway: "asc" }, { attempt: "desc" }] })
+    .catch(() => []);
+  const latest = new Map<string, (typeof rows)[number]>();
+  for (const r of rows) if (!latest.has(r.giveaway)) latest.set(r.giveaway, r);
+  const names = await spotlightNames([...latest.values()]);
+  const winners: WinnerCard[] = [];
+  const pending: PendingDraw[] = [];
+  for (const g of closed.sort((a, b) => Date.parse(b.closesAt) - Date.parse(a.closesAt))) {
+    const d = latest.get(g.key);
+    if (!d) {
+      pending.push({ giveaway: g.key, site: g.site, title: g.title, prizeShort: g.prizeShort, imageUrl: g.imageUrl, closesAt: g.closesAt, drawOn: g.drawOn });
+      continue;
+    }
+    // An expired final draw has no winner to show: the page says the prize was not awarded.
+    if (d.status === "expired") continue;
+    winners.push({
+      giveaway: g.key,
+      site: g.site,
+      title: g.title,
+      prizeShort: g.prizeShort,
+      imageUrl: g.imageUrl,
+      closesAt: g.closesAt,
+      name: names.get(g.key) ?? d.publicName,
+      country: d.country,
+      ticket: d.ticket,
+      totalTickets: d.totalTickets,
+      entrants: d.entrants,
+      drandRound: d.drandRound,
+      randomness: d.randomness,
+      attempt: d.attempt,
+      status: d.status,
+      drawnAt: d.drawnAt.toISOString(),
+      claimBy: d.status === "pending" ? d.claimBy.toISOString() : null,
+    });
+  }
+  return { winners, pending };
 }
 
 export async function publicBoard(g: Giveaway, isAdminEmail: (e: string) => boolean) {

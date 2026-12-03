@@ -8,7 +8,7 @@
 //     Premium pages (the ad-free list), never after this browser entered or said "Don't show again", and at most
 //     GIVEAWAY_PROMPT_MAX_SHOWS times, GIVEAWAY_PROMPT_GAP_MS apart. It stops by itself when the giveaway closes.
 import { adFreePath } from "./ad-free-paths";
-import { CURRENT_GIVEAWAY, giveawayState, type Giveaway } from "./giveaway";
+import { currentGiveaway, giveawayState, type Giveaway } from "./giveaway";
 
 export const GIVEAWAY_PROMPT_STORAGE_KEY = "rc_gw_prompt";
 /** Set for the visit when the card shows: the rating card and the Pricing callout then stand down. */
@@ -27,11 +27,11 @@ export interface GiveawayPromptState {
   done: boolean;
 }
 
-export function freshPromptState(g: Giveaway = CURRENT_GIVEAWAY): GiveawayPromptState {
+export function freshPromptState(g: Giveaway = currentGiveaway()): GiveawayPromptState {
   return { key: g.key, shows: 0, lastShownAt: 0, done: false };
 }
 
-export function parsePromptState(raw: string | null, g: Giveaway = CURRENT_GIVEAWAY): GiveawayPromptState {
+export function parsePromptState(raw: string | null, g: Giveaway = currentGiveaway()): GiveawayPromptState {
   if (!raw) return freshPromptState(g);
   try {
     const j = JSON.parse(raw) as Partial<GiveawayPromptState>;
@@ -52,7 +52,7 @@ export function shouldShowGiveawayPrompt(
   now: number,
   path: string,
   visit: { pages: number; otherPromptShown: boolean },
-  g: Giveaway = CURRENT_GIVEAWAY,
+  g: Giveaway = currentGiveaway(),
 ): boolean {
   if (giveawayState(g, new Date(now)) !== "open") return false;
   if (s.done || s.shows >= GIVEAWAY_PROMPT_MAX_SHOWS) return false;

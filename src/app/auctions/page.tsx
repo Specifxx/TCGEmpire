@@ -15,6 +15,7 @@ import {
   AUCTION_GRADED_MIN_USD_CENTS,
   EBAY_SITE_LABEL,
 } from "@/lib/ebay-auctions";
+import { attachAuctionValues, getAuctionValueRefs } from "@/lib/auction-value";
 import { SITE_URL } from "@/lib/site";
 import { pageAlternates } from "@/lib/seo";
 
@@ -62,7 +63,10 @@ function parseMarket(v?: string): Country {
 
 export default async function AuctionsPage({ searchParams }: { searchParams: { market?: string } }) {
   const market = parseMarket(searchParams.market);
-  const rows = await getLiveAuctions(market);
+  const liveRows = await getLiveAuctions(market);
+  // The value comparer (lib/auction-value.ts): each raw lot we can match to exactly one card gets TCGplayer's market price beside its
+  // bid. Pure matching over data we already hold; fails open to the plain board.
+  const rows = await getAuctionValueRefs().then((refs) => attachAuctionValues(liveRows, refs, market)).catch(() => liveRows);
   // The eBay site front, not the market's label: EU is eBay Spain (EBAY_SITE_LABEL).
   const site = EBAY_SITE_LABEL[market];
   const minUsd = Math.round(AUCTION_MIN_USD_CENTS / 100);

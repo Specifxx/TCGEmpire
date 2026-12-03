@@ -7,6 +7,7 @@ import { formatMoney } from "@/lib/format";
 import {
   RANGES,
   SOURCE_LABELS,
+  addDays,
   dayIn,
   forecastQuarters,
   isRangeKey,
@@ -32,12 +33,14 @@ import {
   PROGRAMME_MONTHLY_CAP_CENTS,
   TRIAL_DAYS,
   creatorDealRows,
+  programmeHeadroom,
   programmeSpentThisMonth,
   type CreatorStats,
 } from "@/lib/earnings/creator-deals";
 import { readStored } from "@/lib/earnings/stored";
 import { ManualEarningsForm } from "@/components/admin/ManualEarningsForm";
 import { loadAmazonClicks } from "@/lib/earnings/amazon-clicks";
+import { CLICK_NETWORKS, NETWORK_LABEL, lastWeeks, loadReportedClicks, networkWeekLines, siteClickRows, trackedFor, trackedSites } from "@/lib/earnings/network-clicks";
 import { AmazonUploadForm } from "@/components/admin/AmazonUploadForm";
 import { AMAZON_STORES, amazonChromePrompt } from "@/lib/earnings/amazon";
 import { CostEntriesForm } from "@/components/admin/CostEntriesForm";
@@ -135,6 +138,14 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
     return { key: st.key, label: st.label, from: r?._min.day ?? null, to: r?._max.day ?? null };
   });
   const amazonClicks = await loadAmazonClicks().catch(() => null);
+  // Clicks the networks themselves counted (2026-12-02, owner): lib/earnings/network-clicks.ts.
+  const reported = await loadReportedClicks().catch(() => null);
+  const tracked = trackedSites(amazonClicks?.sites);
+  const clickWeeks = lastWeeks(today);
+  const clickLines = networkWeekLines(reported, sources, clickWeeks, display);
+  const clickSites = siteClickRows(reported, tracked, today).filter((r) => r.clicks30 > 0).slice(0, 20);
+  const clickDays = Array.from({ length: 14 }, (_, i) => addDays(today, -13 + i));
+  const wow = (a: number[]) => (a.length > 1 && a[a.length - 2] > 0 ? `${a[a.length - 1] >= a[a.length - 2] ? "+" : ""}${Math.round(((a[a.length - 1] - a[a.length - 2]) / a[a.length - 2]) * 100)}%` : "–");
   // Amazon's shared tracking IDs, split by each site's 30-day Amazon clicks (COO, 2026-11-25). An ESTIMATE from clicks,
   // shown only here: never added to a site's own earnings, the by-site table or any total. Amazon reports subtags
   // only to accounts it grants subtag reporting, and per-site tracking IDs are off by the owner's rule.
@@ -162,6 +173,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
     display,
   );
   const creatorMonthSpent = programmeSpentThisMonth(costEntries, today, display);
+  const creatorHeadroom = programmeHeadroom(creatorRows, costEntries, today, display);
   // What's selling (2026-11-25, owner): the networks' item rows, and every site's buy clicks. lib/earnings/top-items.ts.
   const amazonProducts = [...(await readStored<AmazonStoredProducts>(AMAZON_PRODUCT_KEYS)).values()];
   const items = allItems(sources, amazonProducts);
@@ -488,7 +500,9 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
           <h2 className="text-sm font-extrabold text-white">
             Paid creators: {money(creatorMonthSpent)} of {money(toDisplay(PROGRAMME_MONTHLY_CAP_CENTS, "AUD", display))} this month
           </h2>
-          <span className="text-xs text-slate-400">
+          <span className="text-xs text-slate-400" data-clipper-intake={creatorHeadroom.newClippersOpen ? "open" : "paused"}>
+            {money(creatorHeadroom.committed)} paid or owed, {money(creatorHeadroom.remaining)} left.{" "}
+            {creatorHeadroom.newClippersOpen ? "New clippers: open." : "New clippers: PAUSED until next month (90% of the cap is committed)."}{" "}
             Paid per tracked buy click. Paid = Costs entries in &ldquo;Creators&rdquo; with the deal&apos;s [id] in the label. Earned = real sales whose tag carries the creator&apos;s marker. Under {KEEP_ROI}x on day {TRIAL_DAYS}: cut.
           </span>
         </div>
@@ -511,7 +525,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
                 {creatorRows.map((r) => (
                   <tr key={r.deal.id} data-creator-deal={r.deal.id} data-creator-verdict={r.verdict.key}>
                     <td className="px-3 py-2 text-white">
-                      {r.deal.handle}
+                      {r.deal.handle}{r.deal.kind === "clipper" ? " (clipper)" : ""}
                       <span className="block text-xs text-slate-500">
                         [{r.deal.id}] · {r.deal.platform} · {r.deal.sites.join(", ")} · tag {r.mark} · from {r.deal.start}
                         {r.stats ? ` · read ${r.stats.asOf.slice(0, 16).replace("T", " ")} UTC` : ""}
@@ -522,6 +536,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
                     <td className="num px-3 py-2 text-right text-slate-200">
                       {money(r.paid)}
                       {r.owed ? <span className="block text-xs text-slate-500">{money(r.owed)} owed</span> : null}
+                      {r.heldByCap ? <span className="block text-xs text-amber-400">{money(r.heldByCap)} over the month&apos;s cap</span> : null}
                     </td>
                     <td className="num px-3 py-2 text-right text-slate-200">{r.earned.sales}</td>
                     <td className="num px-3 py-2 text-right text-white">
@@ -754,6 +769,108 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
           </table>
         ) : (
           <p className="mt-3 text-sm text-slate-500">No counts yet. They appear after the next three-hourly refresh.</p>
+        )}
+      </section>
+
+      <section className="mt-8" data-network-clicks>
+        <h2 className="text-lg font-extrabold text-white">Clicks the networks counted</h2>
+        <p className="mt-1 text-sm text-slate-400">
+          Each affiliate network&apos;s own click count (eBay Partner Network and TCGplayer on Impact are read from their reporting APIs every three hours; Amazon comes from the daily Chrome read of the Reports page), beside the earnings they led to. Conversion is the network&apos;s orders divided by its clicks (Amazon: ordered items); earnings per click is earnings including pending. Reconciliation compares the network&apos;s clicks with our own tracked buy clicks (Vercel Web Analytics, a floor because visitors can decline analytics): a ratio far under 1 means clicks are being lost before they reach the network.
+        </p>
+        {clickLines.length ? (
+          <>
+            <table className="mt-3 w-full max-w-4xl text-sm text-slate-200">
+              <thead>
+                <tr className="text-left text-slate-400">
+                  <th className="py-1 pr-4 font-semibold">Network</th>
+                  {clickWeeks.map((w, i) => (
+                    <th key={w.start} className="py-1 pr-3 text-right font-semibold" title={`${w.start} to ${w.end}`}>W{i + 1} clicks</th>
+                  ))}
+                  <th className="py-1 pr-3 text-right font-semibold">Clicks vs last week</th>
+                  <th className="py-1 pr-3 text-right font-semibold">Conversion (last week)</th>
+                  <th className="py-1 pr-3 text-right font-semibold">Earnings per click</th>
+                  <th className="py-1 text-right font-semibold">Network / tracked clicks, 30 days</th>
+                </tr>
+              </thead>
+              <tbody>
+                {clickLines.map((l) => {
+                  const n = l.clicks.length - 1;
+                  const t30 = trackedFor(tracked, l.network, 30);
+                  const net28 = l.clicks.reduce((a, b) => a + b, 0);
+                  return (
+                    <tr key={l.network} className="border-t border-slate-800">
+                      <td className="py-1 pr-4">{l.label}</td>
+                      {l.clicks.map((c, i) => (
+                        <td key={i} className="py-1 pr-3 text-right tabular-nums">{c}</td>
+                      ))}
+                      <td className="py-1 pr-3 text-right tabular-nums">{wow(l.clicks)}</td>
+                      <td className="py-1 pr-3 text-right tabular-nums">{l.clicks[n] > 0 ? `${((l.orders[n] / l.clicks[n]) * 100).toFixed(1)}%` : "–"}</td>
+                      <td className="py-1 pr-3 text-right tabular-nums">{l.clicks[n] > 0 ? money(Math.round(l.cents[n] / l.clicks[n])) : "–"}</td>
+                      <td className="py-1 text-right tabular-nums">{t30 ? `${net28} / ${t30} = ${(net28 / ((t30 * 28) / 30)).toFixed(2)}` : "–"}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+            <p className="mt-2 text-xs text-slate-500">
+              Weeks are whole 7-day weeks ending yesterday, oldest first (W4 is the latest). The reconciliation scales our 30 days to the same 28.
+              {reported?.reads.filter((r) => r.status !== "ok").map((r) => ` ${NETWORK_LABEL[r.network]}: ${r.status === "error" ? "could not be read" : "not connected"}${r.detail ? ` (${r.detail})` : ""}.`)}
+              {reported && !reported.reads.some((r) => r.network === "amazon") ? " Amazon: no clicks typed in yet; the daily Chrome read adds them." : ""}
+            </p>
+            <table className="mt-4 w-full max-w-4xl text-xs text-slate-300">
+              <thead>
+                <tr className="text-left text-slate-400">
+                  <th className="py-1 pr-3 font-semibold">Day</th>
+                  {CLICK_NETWORKS.map((n) => (
+                    <th key={n} className="py-1 pr-3 text-right font-semibold">{NETWORK_LABEL[n]} clicks</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {[...clickDays].reverse().map((d) => (
+                  <tr key={d} className="border-t border-slate-800">
+                    <td className="py-0.5 pr-3">{d}</td>
+                    {CLICK_NETWORKS.map((n) => {
+                      const row = reported?.days.find((x) => x.day === d && x.network === n);
+                      return <td key={n} className="py-0.5 pr-3 text-right tabular-nums">{row ? row.clicks : "–"}</td>;
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {clickSites.length > 0 && (
+              <>
+                <h3 className="mt-4 text-sm font-bold text-white">By site, 30 days</h3>
+                <table className="mt-2 w-full max-w-3xl text-sm text-slate-200">
+                  <thead>
+                    <tr className="text-left text-slate-400">
+                      <th className="py-1 pr-4 font-semibold">Site · network</th>
+                      <th className="py-1 pr-3 text-right font-semibold">Network clicks</th>
+                      <th className="py-1 pr-3 text-right font-semibold">Our tracked clicks</th>
+                      <th className="py-1 pr-3 text-right font-semibold">Ratio</th>
+                      <th className="py-1 text-right font-semibold">Orders</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {clickSites.map((r) => (
+                      <tr key={`${r.site}|${r.network}`} className="border-t border-slate-800">
+                        <td className="py-1 pr-4">{r.label} · {NETWORK_LABEL[r.network]}</td>
+                        <td className="py-1 pr-3 text-right tabular-nums">{r.clicks30}</td>
+                        <td className="py-1 pr-3 text-right tabular-nums">{r.tracked30 ?? "–"}</td>
+                        <td className="py-1 pr-3 text-right tabular-nums">{r.tracked30 ? (r.clicks30 / r.tracked30).toFixed(2) : "–"}</td>
+                        <td className="py-1 text-right tabular-nums">{r.orders30}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p className="mt-2 text-xs text-slate-500">Per site comes from the tag on each click (eBay customid, Impact sharedid or sub id). Amazon has one shared tracking ID, so it has no per-site clicks.</p>
+              </>
+            )}
+          </>
+        ) : (
+          <p className="mt-3 text-sm text-slate-500">
+            {reported ? `Nothing counted in the last four weeks. ${reported.detail ?? ""}` : "No counts yet. eBay and TCGplayer appear after the next three-hourly refresh; Amazon after the next daily Chrome read."}
+          </p>
         )}
       </section>
 

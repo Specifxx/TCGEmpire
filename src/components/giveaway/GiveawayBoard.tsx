@@ -70,13 +70,13 @@ export function GiveawayWinner({ w, prize }: { w: Winner; prize: string }) {
   );
 }
 
-export function GiveawayBoard({ url, prize }: { url: string; prize: string }) {
+export function GiveawayBoard({ url, prize, hideWinner = false }: { url: string; prize: string; hideWinner?: boolean }) {
   const { b, failed } = useGiveawayBoard(url);
   if (failed) return <p className="mt-3 text-sm opacity-70">The leaderboard didn&apos;t load. Try again later.</p>;
   if (!b) return <div className="mt-3 min-h-[160px] rounded-2xl border border-white/10" aria-busy="true" />;
   return (
     <div className="mt-3 space-y-5">
-      {b.winner && <GiveawayWinner w={b.winner} prize={prize} />}
+      {b.winner && !hideWinner && <GiveawayWinner w={b.winner} prize={prize} />}
       <div className="grid grid-cols-2 gap-3">
         <div className="rounded-xl border border-white/10 p-3">
           <p className="text-2xl font-extrabold tabular-nums">{fmt(b.entrants)}</p>

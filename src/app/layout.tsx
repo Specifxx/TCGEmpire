@@ -46,7 +46,6 @@ import { PrivacySettingsLink } from "@/components/PrivacySettingsLink";
 import { ADSENSE_CLIENT_ID, ADSENSE_CONFIGURED, ADSENSE_SERVING } from "@/lib/adsense";
 import NextTopLoader from "nextjs-toploader";
 import { ReturnBeacon } from "@/components/ReturnBeacon";
-import { AdRouteGate } from "@/components/AdRouteGate";
 import { EbayBtnArm } from "@/components/EbayBtnArm";
 
 // Not needed for the initial paint or SEO: the alert modal only opens in
@@ -76,9 +75,6 @@ const RateUsStrip = dynamic(() => import("@/components/RateUsStrip").then((m) =>
 });
 // The giveaway's one corner card while it is open (owner, 2026-11-22; lib/giveaway-prompt.ts): browser-only.
 const GiveawayPrompt = dynamic(() => import("@/components/giveaway/GiveawayPrompt").then((m) => m.GiveawayPrompt), { ssr: false });
-const RateUsPrompt = dynamic(() => import("@/components/RateUsPrompt").then((m) => m.RateUsPrompt), {
-  ssr: false,
-});
 // Real footer ad content — kept SSR'd (ssr: true, the default) for the same
 // reason the rest of the site's ad units are: an AdSense reviewer or crawler
 // fetching raw HTML must still see it. Only the JS is split out of the
@@ -117,7 +113,7 @@ const ReferralCapture = dynamic(() => import("@/components/ReferralCapture").the
 // through next/font/local. Nothing changes for visitors: same families, same
 // CSS variables, same display: swap and size-matched fallbacks.
 const inter = localFont({
-  src: "./fonts/inter-latin-wght.woff2",
+  src: "./fonts/Geist-Variable.woff2",
   weight: "100 900",
   variable: "--font-sans",
   display: "swap",
@@ -132,20 +128,21 @@ const inter = localFont({
 // matched, so the swap does not move anything. Inter (body) and Cinzel (the
 // H1) stay preloaded.
 const jetbrainsMono = localFont({
-  src: "./fonts/jetbrains-mono-latin-wght.woff2",
-  weight: "100 800",
+  src: "./fonts/GeistMono-Variable.woff2",
+  weight: "100 900",
   variable: "--font-mono",
   display: "swap",
   preload: false,
   adjustFontFallback: "Arial",
 });
-// Roman titling serif for headings only — the Beaufort-style look-alike (see note above).
+// Headings: Geist since the 2026-11-27 design v2 ("Ledger"; the Cinzel titling serif before it). The const names
+// stay so the preload rules and tests that name them still read; the files are Geist and Geist Mono (OFL, fonts/Geist-OFL.txt).
 const cinzel = localFont({
-  src: "./fonts/cinzel-latin-wght.woff2",
-  weight: "700 800",
+  src: "./fonts/Geist-Variable.woff2",
+  weight: "100 900",
   variable: "--font-display",
   display: "swap",
-  adjustFontFallback: "Times New Roman",
+  adjustFontFallback: "Arial",
 });
 
 export const metadata: Metadata = {
@@ -430,7 +427,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Navbar />
                 {/* The phone dock (PhoneDockAds.tsx; owner, 2026-11-06): browser-only, narrow screens, after a scroll, never on a product page;
                     none for ad-free members. The side rails are gone (2026-11-13). */}
-                <AdRouteGate><PhoneDockAds /></AdRouteGate>
+                <PhoneDockAds />
                 {/* The phone bottom nav (BottomNav.tsx; owner, 2026-11-18): browser-only, phones only, behind BOTTOM_NAV in lib/site.ts. */}
                 {BOTTOM_NAV !== "off" && <BottomNav mode={BOTTOM_NAV} />}
                 {/* The eBay-button A/B (lib/ebay-btn.ts, 2026-11-19): sets <html data-ebaybtn> in the browser. */}
@@ -475,9 +472,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <SignupWelcome />
                 {/* Feedback panel: opened only by the footer's "Rate & review" link. Never auto-opens, no floating button. */}
                 <FeedbackWidget />
-                {/* The one uninvited opinion ask: a corner rating card, only
-                    after real engagement, at most twice (lib/rate-prompt.ts). */}
-                <RateUsPrompt />
+                {/* The corner rating card (RateUsPrompt) is off (owner, 2026-11-27: "the feedback pop-up on Rift Compare can be
+                    taken down … we already have enough feedback"). Ratings still come from the footer link and the
+                    "Rate us" strip at the end of a page, both in the page and opened only when asked. */}
                 {/* The giveaway card shares the rating card's one-interruption-a-visit slot (lib/giveaway-prompt.ts). */}
                 <GiveawayPrompt />
                 {/* A fixed bottom tab bar USED TO BE here (<BottomTabBar />).
