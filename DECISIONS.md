@@ -26825,3 +26825,19 @@ ordered items. Impact reports Dex/Rift/MTG sharedids partly in a blank row, so p
 column names were NOT readable from the build environment (no keys there): they are matched loosely, and when a report answers rows
 with no readable click column the read fails with the column names it got (shown on the dashboard), the way the earnings read does.
 If that shows, fix `CLICK_COLS`/`ORDER_COLS`/`TAG_COLS` in `network-clicks.ts`. `tests/earnings-network-clicks.test.ts`.
+
+## 2026-12-03 — Auctions value comparer: the bid against TCGplayer's raw market price (Discord #feedback)
+
+A member (underscore, Discord #feedback, 28 Nov) asked for a value comparer on the auctions tab, as BargainTCG has. BargainTCG prices
+eBay and TCGplayer deals against raw and PSA 10 values. What we can honestly do with data we already hold, and nothing more:
+
+`lib/auction-value.ts` matches each live RAW lot to a card by title with the same identity rules the eBay price pass and the auction
+alerts use (`cardIdentityStages`), and shows the bid and Buy It Now against TCGplayer's US market price (converted into the market's
+currency). Rules only refuse: exactly one candidate card may match (cards of US$50+ market only), a graded slab gets no comparison
+(we hold no PSA 10 price, and a raw market price beside a slab would mislead), and a bid under a quarter or over four times market is a
+wrong match and shows nothing. The tile says "N% under/over market" and the TCGplayer figure; the board gains an "Under market" filter and
+a "Biggest discount" sort. The auction rows still carry no card id. No eBay call, no new store read, nothing stored: the candidate list is
+one self-cached read (`auction-value-refs-v1`, six hours, day-keyed) kept OUTSIDE `getLiveAuctions` (db.ts rule 6), and the page fails
+open to the plain board. Copy says it is the bid at our last check and can still rise. Not done, on purpose: a graded (PSA 10) value
+(no data source we may use), Fanatics Collect auctions (no affiliate programme or data feed we hold; scraping is not worked around), and
+any new eBay call or key (eBay refuses trading-card quota expansion; the shared price cache stays the rule).
