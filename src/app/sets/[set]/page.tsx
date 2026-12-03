@@ -92,6 +92,7 @@ import { FamilyDeals } from "@/components/FamilyDeals";
 import { SetUsBuyersRead } from "@/components/sets/SetUsBuyersRead";
 import { buildUsSetRead } from "@/lib/set-us-read";
 import { getSealedGroups } from "@/lib/sealed-import";
+import { InlineSignupPrompt } from "@/components/InlineSignupPrompt";
 
 // searchParams-driven (filters/pagination), so the route stays dynamic — same
 // tradeoff as /browse.
@@ -701,6 +702,15 @@ export default async function SetPage({
 
       {live && <RelatedGuides guides={guidesForSet(set.code)} className="card-surface p-5" />}
 
+
+      {/* A watch prompt where a set's cards were just read (2026-12-03): signed-out visitors only, in the page, never a popup. */}
+      {totalInSet > 0 && (
+        <InlineSignupPrompt
+          surface="inline_set"
+          title={`Get an email when ${set.name} cards get cheaper`}
+          body="A free account watches as many cards as you like and emails you when one drops in price. Your watchlist lives in one place, on any device."
+        />
+      )}
 
       {/* Internal links to the other sets (crawl + UX) */}
       <section>
