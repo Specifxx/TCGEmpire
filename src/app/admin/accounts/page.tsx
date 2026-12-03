@@ -11,6 +11,7 @@ import { stripeEnabled } from "@/lib/stripe";
 import { fetchAllSubscriptions, splitPremiumAccounts } from "@/lib/subscription-metrics";
 import { DexTab } from "./DexTab";
 import { SISTER_PREMIUM_SITES } from "@/lib/sister-premium";
+import { loadWatchFunnel, pct, type FunnelRow } from "@/lib/watch-funnel";
 
 export const dynamic = "force-dynamic";
 
@@ -101,6 +102,7 @@ export default async function AccountsAdminPage({
   // is answerable from this page instead of being two bare integers (7d/30d).
   let daily: { day: string; count: number }[] = [];
   let bySource: [string, number][] = [];
+  let funnel: { weeks: FunnelRow[]; sources: FunnelRow[] } | null = null;
   // Paying vs trial vs promotional, of everyone with Plus or Premium on now. Null when
   // Stripe isn't configured or can't be read: the page says so rather than guessing.
   let premiumSplit: { paying: number; trial: number; promotional: number; capped: boolean } | null = null;
@@ -213,6 +215,7 @@ export default async function AccountsAdminPage({
         console.error("[admin/accounts] premium split failed:", e);
       }
     }
+    funnel = await loadWatchFunnel().catch(() => null);
     unclaimedAlertEmails = Number(anonEmails[0]?.n ?? 0);
     releaseAlertEmails = Number(releaseEmails[0]?.n ?? 0);
     // Bucket by UTC day, zero-filling so a quiet day renders as a gap, not a
@@ -339,6 +342,53 @@ export default async function AccountsAdminPage({
                   {src} · <span className="num font-bold text-slate-200">{num(count)}</span>
                 </span>
               ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* The watch funnel (2026-12-03): did the week's new accounts watch something, and did they come back? */}
+      {funnel && funnel.weeks.length > 0 && (
+        <div className="mt-5 rounded-xl border border-ink-700 bg-ink-850 p-4">
+          <h2 className="text-sm font-bold text-white">Watch funnel: new accounts that watch something come back</h2>
+          <p className="mt-1 text-xs text-slate-500">
+            By signup week. &quot;Watched by day 7&quot; = a card alert or sealed watch in the account&apos;s first week; &quot;Back&quot; = active at least a day after signing up. Prompt views and clicks are the GA4 events signup_inline_view / signup_inline_click (surface = placement).
+          </p>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full text-left text-xs text-slate-300">
+              <thead className="text-slate-500">
+                <tr><th className="py-1 pr-3">Week of</th><th className="pr-3">Accounts</th><th className="pr-3">Watched by day 7</th><th className="pr-3">Back (watchers)</th><th className="pr-3">Back (no watch)</th></tr>
+              </thead>
+              <tbody>
+                {funnel.weeks.map((w) => (
+                  <tr key={w.key} className="border-t border-ink-700">
+                    <td className="py-1 pr-3">{w.key}</td>
+                    <td className="pr-3 num">{num(w.accounts)}</td>
+                    <td className="pr-3 num">{num(w.watched7)} ({pct(w.watched7, w.accounts)})</td>
+                    <td className="pr-3 num">{pct(w.returnedWatched, w.watched7)}</td>
+                    <td className="pr-3 num">{pct(w.returnedUnwatched, w.accounts - w.watched7)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {funnel.sources.length > 0 && (
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead className="text-slate-500">
+                  <tr><th className="py-1 pr-3">Signup source, 30 days</th><th className="pr-3">Accounts</th><th className="pr-3">Watched by day 7</th><th className="pr-3">Back</th></tr>
+                </thead>
+                <tbody>
+                  {funnel.sources.map((s) => (
+                    <tr key={s.key} className="border-t border-ink-700">
+                      <td className="py-1 pr-3">{s.key}</td>
+                      <td className="pr-3 num">{num(s.accounts)}</td>
+                      <td className="pr-3 num">{pct(s.watched7, s.accounts)}</td>
+                      <td className="pr-3 num">{pct(s.returned, s.accounts)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           )}
         </div>

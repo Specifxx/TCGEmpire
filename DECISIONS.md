@@ -26944,3 +26944,21 @@ cannot bring it back. Every copy helper already reads it (`premiumTrialEnabled()
 already running are untouched: they live on their Stripe subscriptions, and the webhook, reminder cron and cancel report read
 those. Price (US$4.99 / 39.99), ads for Premium members and the free cheapest price are unchanged. To bring a trial back, edit
 that one line. OP Compare (own checkout) and the sister sites' hard-coded "14-day trial" copy change in their own PRs.
+
+## 2026-12-03: Turn visitors into watchers (watch funnel, set prompt, sealed after-buy)
+
+Bill approved the growth plan's watcher lever (3 Dec). Evidence: Rift accounts with a watch or alert come back 56% of the
+time against 25% without. The audit found the card page already carries every intent-moment prompt (the heart beside the
+price, `CardConversionCta`, `CardSignupPrompt`, `BuyFollowUp` after a buy click, `PENDING_WATCH_KEY` finishing a watch after
+sign-in; signed in, one tap), and the sealed page carries the watch form. The gaps were three: set pages had no watch
+prompt, a sealed buy click had no follow-up, and nothing read "did the week's new accounts watch something and come
+back". Shipped, all within the standing rules (in the page, signed-out only, no popup, no timer, max one prompt, no
+paywall, no price on a prompt):
+- `inline_set`: an `InlineSignupPrompt` on `/sets/[set]` under the cards and guides (a signup source and a pinned placement).
+- `SealedBuyFollowUp`: after a buy click on a sealed page, an inline "watch it" block that reuses `SealedWatchButton`
+  (one tap for an account, the email form otherwise). `OutboundLink` announces `kind: "sealed"` on `rc:buy-click`.
+- `/admin/accounts` "Watch funnel" (`lib/watch-funnel.ts`): per signup week and per signup source, from the database
+  (real rows): accounts, share with a card alert or sealed watch by day 7, and share active again a day or more after
+  signing up, split by watched or not. Prompt views and clicks stay the GA4 events `signup_inline_view` /
+  `signup_inline_click` with `surface`; the signup source joins them to this table.
+Read the funnel on 10 Dec and 17 Dec; judge `inline_set` and the sealed follow-up on watches created, not on views.
