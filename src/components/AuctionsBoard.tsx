@@ -6,6 +6,7 @@ import { AffiliateDisclosure } from "@/components/AffiliateDisclosure";
 import { formatMoney, timeAgo } from "@/lib/format";
 import { ebayImg, ebaySrcSet } from "@/lib/ebay";
 import type { AuctionRowWithValue as AuctionRow } from "@/lib/auction-value";
+import { LockIcon, useFeatureGate } from "@/components/useFeatureGate";
 
 // The live auction board. Rendered on the server like any client component, so
 // the lots are in the HTML for crawlers; the clock is the only thing that needs
@@ -76,7 +77,10 @@ function Chip({
   children,
   tone = "brand",
   ariaLabel,
+  locked = false,
 }: {
+  /** A Premium control shown to a free visitor: padlocked, and the press opens the upgrade dialog. */
+  locked?: boolean;
   active: boolean;
   onClick: () => void;
   children: React.ReactNode;
@@ -98,12 +102,17 @@ function Chip({
     <button
       type="button"
       onClick={onClick}
-      aria-pressed={active}
-      aria-label={ariaLabel}
+      aria-pressed={locked ? undefined : active}
+      aria-label={locked ? `${ariaLabel ?? ""} Premium feature, opens the upgrade options`.trim() : ariaLabel}
       className={`chip min-h-11 sm:[@media(pointer:fine)]:min-h-8 border px-2.5 py-1 text-xs font-semibold transition-colors ${
-        active ? on : "border-ink-700 text-slate-400 hover:border-ink-600 hover:text-slate-200"
+        locked
+          ? "inline-flex items-center gap-1 border-gold/50 text-gold hover:bg-gold/10"
+          : active
+            ? on
+            : "border-ink-700 text-slate-400 hover:border-ink-600 hover:text-slate-200"
       }`}
     >
+      {locked && <LockIcon />}
       {children}
     </button>
   );
@@ -292,6 +301,11 @@ export function AuctionsBoard({
   const [closingOnly, setClosingOnly] = useState(false);
   const [binOnly, setBinOnly] = useState(false);
   const [underOnly, setUnderOnly] = useState(false);
+  // Premium (2026-12-03): "under market by at least N%" on top of the plain Under market filter.
+  const [minUnderPct, setMinUnderPct] = useState(0);
+  // The advanced controls are Premium's, shown locked to everyone else (useFeatureGate).
+  const underGate = useFeatureGate("gate:auction-under-market");
+  const sortGate = useFeatureGate("gate:auction-discount-sort");
   // null until mounted: the first render must match the server's, so the clock
   // starts in an effect rather than during render. See endLabelUtc above.
   const [now, setNow] = useState<number | null>(null);
@@ -313,7 +327,7 @@ export function AuctionsBoard({
       if (grade === "raw" && r.grader != null) return false;
       if (r.bidCount < minBids) return false;
       if (binOnly && r.buyItNowCents == null) return false;
-      if (underOnly && !(r.value && r.value.bidBelowPct > 0)) return false;
+      if (underOnly && !(r.value && r.value.bidBelowPct > 0 && r.value.bidBelowPct >= minUnderPct)) return false;
       // Only applicable once the clock is running; before that every lot passes,
       // which keeps the pre-hydration render identical to the server's.
       if (closingOnly && now != null && new Date(r.endsAt).getTime() - now > CLOSING_SOON_MS) return false;
@@ -338,7 +352,7 @@ export function AuctionsBoard({
         sorted.sort((a, b) => a.endsAt.localeCompare(b.endsAt));
     }
     return sorted;
-  }, [rows, now, grade, minBids, binOnly, underOnly, closingOnly, sort]);
+  }, [rows, now, grade, minBids, binOnly, underOnly, minUnderPct, closingOnly, sort]);
 
   const anyFilter = grade !== "all" || bids !== "any" || closingOnly || binOnly || underOnly;
 
@@ -369,11 +383,17 @@ export function AuctionsBoard({
     <div>
       <div className="mb-3 space-y-2">
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Sort auctions">
-          {SORTS.map((s) => (
-            <Chip key={s.key} active={sort === s.key} onClick={() => setSort(s.key)}>
-              {s.label}
-            </Chip>
-          ))}
+          {SORTS.map((s) =>
+            s.key === "discount" ? (
+              <Chip key={s.key} active={sort === s.key} locked={sortGate.locked} onClick={() => sortGate.press(() => setSort(s.key))}>
+                {s.label}
+              </Chip>
+            ) : (
+              <Chip key={s.key} active={sort === s.key} onClick={() => setSort(s.key)}>
+                {s.label}
+              </Chip>
+            ),
+          )}
         </div>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter auctions">
           {GRADES.map((g) => (
@@ -401,9 +421,23 @@ export function AuctionsBoard({
           <Chip tone="neutral" active={binOnly} onClick={() => setBinOnly((v) => !v)} ariaLabel="Only lots that also have a Buy It Now price">
             Buy It Now
           </Chip>
-          <Chip tone="neutral" active={underOnly} onClick={() => setUnderOnly((v) => !v)} ariaLabel="Only lots whose bid is under TCGplayer's market price">
+          <Chip
+            tone="neutral"
+            active={underOnly}
+            locked={underGate.locked}
+            onClick={() => underGate.press(() => setUnderOnly((v) => !v))}
+            ariaLabel="Only lots whose bid is under TCGplayer's market price"
+          >
             Under market
           </Chip>
+          {/* Premium: how far under. Shown only once the Under market filter is on, so a free visitor's
+              locked chip above is the one thing to press. */}
+          {underOnly && !underGate.locked &&
+            [10, 20, 30].map((n) => (
+              <Chip key={n} tone="neutral" active={minUnderPct === n} onClick={() => setMinUnderPct((v) => (v === n ? 0 : n))} ariaLabel={`Only lots at least ${n} percent under market`}>
+                {n}%+ under
+              </Chip>
+            ))}
         </div>
       </div>
 
@@ -423,6 +457,7 @@ export function AuctionsBoard({
               setClosingOnly(false);
               setBinOnly(false);
               setUnderOnly(false);
+              setMinUnderPct(0);
             }}
             className="mt-2 text-xs font-semibold text-brand-400 hover:underline"
           >

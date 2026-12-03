@@ -243,6 +243,8 @@ test("TIER_COMPARISON is exactly the 2026-09-25 lineup, in order, with no ad-fre
       "Full price history — every day since tracking began, with CSV download",
       "Graded price tracking — history and new-low alerts for each grade (PSA 10, BGS 9.5…)",
       "Auction alerts — email when a card you watch has an eBay auction ending within 24 hours",
+      // 2026-12-03 (owner): the advanced auction filters, locked-but-visible for free accounts.
+      "Advanced auction filters — Under market, Biggest discount and a minimum % under market",
     ],
   );
   // The retired tools are gone rather than ticked for everyone.
