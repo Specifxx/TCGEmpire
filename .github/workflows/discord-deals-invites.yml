@@ -1,0 +1,34 @@
+name: Deal Planet invites
+
+# One Deal Planet invite per source, and the members each brought (lib/discord/deals-invites.ts). make creates the
+# missing invites and prints the map to commit; read prints uses by source (also weekly, Mondays).
+
+on:
+  schedule:
+    - cron: "23 22 * * 0"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "make or read"
+        required: true
+        default: read
+        type: choice
+        options: [read, make]
+
+permissions:
+  contents: read
+
+jobs:
+  invites:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Invites
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          MODE: ${{ inputs.mode || 'read' }}
+        run: npx -y tsx scripts/discord-deals-invites.ts
