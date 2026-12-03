@@ -27028,3 +27028,13 @@ paywall, no price on a prompt):
   signing up, split by watched or not. Prompt views and clicks stay the GA4 events `signup_inline_view` /
   `signup_inline_click` with `surface`; the signup source joins them to this table.
 Read the funnel on 10 Dec and 17 Dec; judge `inline_set` and the sealed follow-up on watches created, not on views.
+
+## 2026-12-03: Rift's next giveaway is the Lee Sin, Centered promo
+
+The owner named Rift's next prize (the card he had called "Elysian-themed"): Lee Sin, Centered, Origins 151b/298 Showcase promo
+(`lee-sin-centered-ogn-151b-298-promo`, about US$34 lowest US store price on RiftCompare, 3 Dec 2026; a little over the usual US$30 and
+his to buy). `GIVEAWAYS` has the entry (opens 15 Dec 00:00 Sydney, closes 14 Feb 2027, drawn 15 Feb); the teaser is gone. MTG Compare's
+Birds of Paradise (Ravnica Remastered) is confirmed by the owner. `/giveaway`'s share image now follows the current round (revalidate
+86400); a round with no art copy at `assets/og/giveaway-<key>.jpg` reads its `ogImageUrl` (a JPEG, TCGplayer's own
+image of the card) once a day at render time and inlines it, and draws without a picture if that fails (satori cannot draw the WebP the card page
+uses). The cloud container cannot reach image hosts, so this was not rendered with the picture; check the live image after 15 Dec.

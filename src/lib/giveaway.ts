@@ -54,6 +54,8 @@ export interface Giveaway {
   /** RiftCompare's card slug, for the Rift prize's price link. */
   cardSlug?: string;
   imageUrl: string;
+  /** A JPEG or PNG of the prize for the share image when there is no copy in assets/og (satori cannot draw WebP). */
+  ogImageUrl?: string;
   /** Approximate value shown in the rules, from a store price on the day it was set. */
   approxValue: string;
   opensAt: string; // ISO
@@ -199,7 +201,23 @@ export const GIVEAWAYS: Giveaway[] = [
   // December round closes (15 Dec 2026, 00:00 Sydney) and runs two months, so a site always has a giveaway open and the
   // two-month cadence (owner, 2026-11-22) is kept. The prizes are about US$30 singles the owner buys on eBay and posts; the values
   // are TCGplayer market prices from the TCG Singles DB import of 2 Dec 2026. These rounds score check-ins as streaks (the default).
-  // RiftCompare's is NOT listed yet: the owner chose an Elysian-themed card and has not named it (see NEXT_TEASERS).
+  {
+    key: "lee-sin-centered-2027-02",
+    site: "rift",
+    title: "Win a Lee Sin, Centered promo (Origins 151b/298)",
+    prizeShort: "a Lee Sin, Centered promo",
+    prize: "Lee Sin, Centered (Origins 151b/298, Showcase promo)",
+    prizeDetail: `One English Riftbound single, ungraded, ${POSTED_SINGLE}.`,
+    cardSlug: "lee-sin-centered-ogn-151b-298-promo",
+    prizeHref: "/card/lee-sin-centered-ogn-151b-298-promo",
+    imageUrl: "https://static.dotgg.gg/riftbound/cards/OGN-151b.webp",
+    ogImageUrl: "https://tcgplayer-cdn.tcgplayer.com/product/693156_in_400x400.jpg",
+    approxValue: "about US$34 (lowest US store price on RiftCompare, 3 Dec 2026)",
+    opensAt: NEXT_OPEN,
+    closesAt: NEXT_CLOSE,
+    drawOn: "15 February 2027",
+    claimDays: 14,
+  },
   {
     key: "dex-charizard-ex-2027-02",
     site: "dex",
@@ -236,7 +254,6 @@ export const GIVEAWAYS: Giveaway[] = [
  * RiftCompare: the owner's Elysian-themed card (2026-12-03). Delete the teaser the day the round is added to GIVEAWAYS.
  */
 export const NEXT_TEASERS: Partial<Record<GiveawaySite, { prizeShort: string; opensAt: string; closesAt: string; drawOn: string }>> = {
-  rift: { prizeShort: "an Elysian-themed Riftbound card", opensAt: NEXT_OPEN, closesAt: NEXT_CLOSE, drawOn: "15 February 2027" },
 };
 
 /** The round a site is running now: its open one, else the one that closed last (RiftCompare's own pages, emails and links). */
