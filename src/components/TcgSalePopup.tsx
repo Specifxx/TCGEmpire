@@ -258,7 +258,7 @@ export function TcgSalePopup({
         <p style={{ margin: 0, color: "#3f3f46", fontSize: 14 }}>Real listings from our latest eBay check. Paid links: we may earn a commission.</p>
         <div className="pop-ebay-grid" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8, margin: "14px 0 12px" }}>
           {tiles.map((t) => (
-            <a key={t.key} href={t.href} target="_blank" rel="sponsored nofollow noopener">
+            <a key={t.key} href={t.href} target="_blank" rel="sponsored nofollow noopener" data-retailer="ebay_popup" data-page="sale_bar" data-surface="ebay_popup" data-card={t.key}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={t.image} alt="" width={56} height={56} loading="lazy" />
               <span className="pop-ebay-txt">
