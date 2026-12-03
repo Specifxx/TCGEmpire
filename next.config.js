@@ -185,6 +185,8 @@ const nextConfig = {
       // ~300 Riftbound functions have no use for them.
       "/card/[id]": ["./data/fetch-live/**/*.json"],
       "/api/card/[id]": ["./data/fetch-live/**/*.json"],
+      // The monthly cheapest-store record (lib/store-wins.ts): the store pages and their leaderboard.
+      "/stores/**": ["./data/store-wins/**/*.json"],
       "/pokemon/**": ["./data/pokemon/**/*.json"],
       "/api/pokemon/**": ["./data/pokemon/**/*.json"],
       "/sitemaps/**": ["./data/pokemon/**/*.json"],
@@ -578,6 +580,12 @@ const nextConfig = {
       // Everything else keeps the clickjacking-protective defaults (negative
       // lookahead so this rule never double-sets headers on /embed/*).
       { source: "/((?!embed/).*)", headers: securityHeaders },
+      // The card scanner's live viewfinder (DECISIONS.md 2026-11-19 "Card scanner v2") is the one page that may ask for
+      // the camera, and only for this origin. Next applies the last matching rule for a header key, so this overrides
+      // the camera=() above on /scan alone; every other page still denies it. Written as a pattern (it matches exactly
+      // "/scan") so tests/watchlist.test.ts's redirect-shadow check, which reads every static source, does not take it
+      // for a redirect.
+      { source: "/:page(scan)", headers: [{ key: "Permissions-Policy", value: "camera=(self), microphone=(), geolocation=()" }] },
 
       // /llm/* — the markdown mirrors of card, blog, guide and market pages for
       // AI agents (llms.txt, and each page's rel=alternate). Search Console had
@@ -593,6 +601,14 @@ const nextConfig = {
       // "-<hash>" suffix, at the root and under any route.
       { source: "/opengraph-image:suffix(.*)", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
       { source: "/:path*/opengraph-image:suffix(.*)", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      // The Pokémon section (2026-12-03, Search Console review after the November core update): off-topic for a
+      // Riftbound site, position ~25, and the section's pages share one template. noindex, follow by HEADER for the
+      // whole /pokemon tree (one rule, so no page's own metadata can undo it) and out of the sitemap
+      // (lib/sitemap-sections.ts). Pages stay live and linked. POKEMON_INDEX_SECTION=1 in Vercel brings it back.
+      ...(process.env.POKEMON_INDEX_SECTION === "1" ? [] : [
+        { source: "/:section(pokemon)", headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }] }, // the hub itself; a param, so no static source shadows the route
+        { source: "/pokemon/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }] },
+      ]),
 
       // ─────────────────────────────────────────────────────────────────────
       // STATIC IMAGE CACHING. Measured, not assumed.

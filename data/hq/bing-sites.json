@@ -1,282 +1,306 @@
 {
-  "generatedAt": "2026-11-16T17:30:23.845Z",
+  "generatedAt": "2026-11-30T20:33:25.279Z",
   "sites": [
     {
       "host": "bandaicompare.com",
-      "indexed": "4",
-      "crawled": "34",
-      "errors": "8",
-      "impr": "11",
-      "clicks": "0",
+      "indexed": "23",
+      "crawled": "692",
+      "errors": "9",
+      "impr": "46",
+      "clicks": "1",
       "sitemap": {
         "url": "https://bandaicompare.com/sitemap.xml",
-        "lastCrawled": "2026-11-10",
-        "status": "Failed"
+        "lastCrawled": "2026-11-27",
+        "status": "Success"
       },
-      "action": "needs submit (Bing status \"Failed\")"
+      "action": "read 2026-11-27"
     },
     {
       "host": "camcompare.vercel.app",
-      "indexed": "0",
-      "crawled": "5",
-      "errors": "1",
-      "impr": "0",
-      "clicks": "0",
-      "sitemap": {
-        "url": "https://camcompare.vercel.app/sitemap.xml",
-        "lastCrawled": "2026-11-10",
-        "status": "Success"
-      },
-      "action": "read 2026-11-10"
+      "indexed": "?",
+      "crawled": "?",
+      "errors": "?",
+      "impr": "?",
+      "clicks": "?",
+      "sitemap": null,
+      "action": "GetFeeds failed: HTTP 400 {\"ErrorCode\":14,\"Message\":\"ERROR!!! NotAuthorized\"}"
     },
     {
       "host": "cyberpunkcompare.com",
-      "indexed": "35",
-      "crawled": "1032",
-      "errors": "90",
-      "impr": "4591",
-      "clicks": "193",
+      "indexed": "165",
+      "crawled": "3052",
+      "errors": "92",
+      "impr": "7091",
+      "clicks": "280",
       "sitemap": {
         "url": "https://cyberpunkcompare.com/sitemap.xml",
-        "lastCrawled": "2026-11-07",
+        "lastCrawled": "2026-11-28",
         "status": "Success"
       },
-      "action": "read 2026-11-07"
+      "action": "read 2026-11-28"
     },
     {
       "host": "dexcompare.app",
-      "indexed": "4004",
-      "crawled": "16724",
-      "errors": "15913",
-      "impr": "4333",
-      "clicks": "166",
+      "indexed": "3503",
+      "crawled": "23562",
+      "errors": "16016",
+      "impr": "3881",
+      "clicks": "148",
       "sitemap": {
         "url": "https://dexcompare.app/sitemap.xml",
-        "lastCrawled": "2026-11-07",
+        "lastCrawled": "2026-11-24",
+        "status": "Success"
+      },
+      "action": "skipped by rule"
+    },
+    {
+      "host": "dexcompare.io",
+      "indexed": "281",
+      "crawled": "5873",
+      "errors": "117",
+      "impr": "4089",
+      "clicks": "98",
+      "sitemap": {
+        "url": "https://dexcompare.io/sitemap.xml",
+        "lastCrawled": "2026-11-27",
         "status": "Success"
       },
       "action": "skipped by rule"
     },
     {
       "host": "figurecompare.com",
-      "indexed": "10",
-      "crawled": "175",
-      "errors": "6",
-      "impr": "37",
-      "clicks": "0",
+      "indexed": "109",
+      "crawled": "877",
+      "errors": "112",
+      "impr": "114",
+      "clicks": "3",
       "sitemap": {
         "url": "https://figurecompare.com/sitemap.xml",
-        "lastCrawled": "2026-11-07",
+        "lastCrawled": "2026-11-28",
         "status": "Success"
       },
-      "action": "read 2026-11-07"
+      "action": "read 2026-11-28"
     },
     {
       "host": "gundamcompare.com",
-      "indexed": "167",
-      "crawled": "962",
-      "errors": "49",
-      "impr": "245",
-      "clicks": "4",
+      "indexed": "952",
+      "crawled": "2557",
+      "errors": "51",
+      "impr": "324",
+      "clicks": "5",
       "sitemap": {
         "url": "https://gundamcompare.com/sitemap.xml",
-        "lastCrawled": "2026-11-07",
+        "lastCrawled": "2026-11-28",
         "status": "Success"
       },
-      "action": "read 2026-11-07"
+      "action": "read 2026-11-28"
     },
     {
       "host": "kaeyoung.com",
-      "indexed": "2",
-      "crawled": "122",
-      "errors": "19",
-      "impr": "4",
+      "indexed": "156",
+      "crawled": "1458",
+      "errors": "202",
+      "impr": "59",
       "clicks": "0",
       "sitemap": {
         "url": "https://kaeyoung.com/sitemap.xml",
-        "lastCrawled": "2026-11-07",
+        "lastCrawled": "2026-11-28",
         "status": "Success"
       },
-      "action": "read 2026-11-07"
+      "action": "read 2026-11-28"
     },
     {
       "host": "learnnarutomythos.app",
       "indexed": "0",
-      "crawled": "2",
-      "errors": "2",
+      "crawled": "4",
+      "errors": "4",
       "impr": "0",
       "clicks": "0",
       "sitemap": {
         "url": "https://learnnarutomythos.app/sitemap.xml",
-        "lastCrawled": "2026-11-07",
+        "lastCrawled": "2026-11-18",
         "status": "Failed"
       },
       "action": "needs submit (Bing status \"Failed\")"
     },
     {
       "host": "lorcanacompare.com",
-      "indexed": "212",
-      "crawled": "1878",
-      "errors": "106",
-      "impr": "487",
-      "clicks": "12",
+      "indexed": "651",
+      "crawled": "3976",
+      "errors": "132",
+      "impr": "501",
+      "clicks": "18",
       "sitemap": {
         "url": "https://lorcanacompare.com/sitemap.xml",
-        "lastCrawled": "2026-11-07",
+        "lastCrawled": "2026-11-28",
         "status": "Success"
       },
-      "action": "read 2026-11-07"
+      "action": "read 2026-11-28"
     },
     {
       "host": "motorcompare.app",
-      "indexed": "2",
-      "crawled": "0",
+      "indexed": "10",
+      "crawled": "73",
       "errors": "0",
-      "impr": "0",
+      "impr": "6",
       "clicks": "0",
       "sitemap": {
         "url": "https://motorcompare.app/sitemap.xml",
         "lastCrawled": "2026-11-10",
         "status": "Success"
       },
-      "action": "read 2026-11-10"
+      "action": "needs submit (last read 20 days ago)"
     },
     {
       "host": "mtgcompare.app",
-      "indexed": "1514",
-      "crawled": "11644",
-      "errors": "1608",
-      "impr": "3192",
-      "clicks": "73",
+      "indexed": "2290",
+      "crawled": "16258",
+      "errors": "1815",
+      "impr": "2971",
+      "clicks": "81",
       "sitemap": {
         "url": "https://mtgcompare.app/sitemap.xml",
-        "lastCrawled": "2026-11-07",
-        "status": "Failed"
+        "lastCrawled": "2026-11-28",
+        "status": "Success"
       },
-      "action": "needs submit (Bing status \"Failed\")"
+      "action": "read 2026-11-28"
     },
     {
       "host": "opcompare.app",
-      "indexed": "1633",
-      "crawled": "3563",
-      "errors": "111",
-      "impr": "1760",
-      "clicks": "114",
+      "indexed": "2715",
+      "crawled": "6820",
+      "errors": "163",
+      "impr": "5550",
+      "clicks": "238",
       "sitemap": {
         "url": "https://opcompare.app/sitemap.xml",
-        "lastCrawled": "2026-11-07",
-        "status": "Failed"
+        "lastCrawled": "2026-11-28",
+        "status": "Success"
       },
-      "action": "needs submit (Bing status \"Failed\")"
+      "action": "read 2026-11-28"
     },
     {
       "host": "riftboundstocks.com",
-      "indexed": "1291",
-      "crawled": "8601",
-      "errors": "182",
-      "impr": "1157",
-      "clicks": "42",
+      "indexed": "1119",
+      "crawled": "12183",
+      "errors": "187",
+      "impr": "960",
+      "clicks": "27",
       "sitemap": {
         "url": "https://riftboundstocks.com/sitemap.xml",
-        "lastCrawled": "2026-11-07",
+        "lastCrawled": "2026-11-27",
         "status": "Success"
       },
-      "action": "read 2026-11-07"
+      "action": "read 2026-11-27"
     },
     {
       "host": "riftcompare.com",
-      "indexed": "3028",
-      "crawled": "139654",
-      "errors": "8912",
-      "impr": "39084",
-      "clicks": "1219",
+      "indexed": "3356",
+      "crawled": "163491",
+      "errors": "9461",
+      "impr": "26347",
+      "clicks": "786",
       "sitemap": {
         "url": "https://riftcompare.com/sitemap.xml",
-        "lastCrawled": "2026-11-07",
+        "lastCrawled": "2026-11-28",
         "status": "Success"
       },
-      "action": "read 2026-11-07"
+      "action": "read 2026-11-28"
     },
     {
       "host": "scentcompare.app",
-      "indexed": "3",
-      "crawled": "20",
-      "errors": "9",
-      "impr": "3",
-      "clicks": "0",
+      "indexed": "21",
+      "crawled": "288",
+      "errors": "31",
+      "impr": "632",
+      "clicks": "1",
       "sitemap": {
         "url": "https://scentcompare.app/sitemap.xml",
-        "lastCrawled": "2026-11-06",
+        "lastCrawled": "2026-11-28",
         "status": "Success"
       },
-      "action": "read 2026-11-06"
+      "action": "read 2026-11-28"
     },
     {
       "host": "sportscardcompare.com",
-      "indexed": "4",
-      "crawled": "99",
-      "errors": "4",
-      "impr": "2",
+      "indexed": "44",
+      "crawled": "1696",
+      "errors": "125",
+      "impr": "65",
       "clicks": "0",
       "sitemap": {
         "url": "https://sportscardcompare.com/sitemap.xml",
-        "lastCrawled": "2026-11-09",
+        "lastCrawled": "2026-11-28",
         "status": "Success"
       },
-      "action": "read 2026-11-09"
+      "action": "read 2026-11-28"
     },
     {
       "host": "tcgprices.app",
-      "indexed": "0",
-      "crawled": "0",
+      "indexed": "8",
+      "crawled": "535",
       "errors": "0",
-      "impr": "0",
-      "clicks": "0",
+      "impr": "713",
+      "clicks": "44",
       "sitemap": {
         "url": "https://tcgprices.app/sitemap.xml",
         "lastCrawled": "2026-11-14",
         "status": "Success"
       },
-      "action": "read 2026-11-14"
+      "action": "needs submit (last read 16 days ago)"
+    },
+    {
+      "host": "tcgsinglesdb.com",
+      "indexed": "4",
+      "crawled": "627",
+      "errors": "0",
+      "impr": "51",
+      "clicks": "1",
+      "sitemap": {
+        "url": "https://tcgsinglesdb.com/sitemap.xml",
+        "lastCrawled": "2026-11-18",
+        "status": "Success"
+      },
+      "action": "read 2026-11-18"
     },
     {
       "host": "wargamecompare.com",
-      "indexed": "53",
-      "crawled": "1185",
-      "errors": "405",
-      "impr": "52",
-      "clicks": "2",
+      "indexed": "829",
+      "crawled": "5558",
+      "errors": "697",
+      "impr": "264",
+      "clicks": "14",
       "sitemap": {
         "url": "https://wargamecompare.com/sitemap.xml",
-        "lastCrawled": "2026-11-07",
+        "lastCrawled": "2026-11-28",
         "status": "Success"
       },
-      "action": "read 2026-11-07"
+      "action": "read 2026-11-28"
     },
     {
       "host": "camcompare.app",
-      "indexed": "615",
-      "crawled": "3419",
-      "errors": "277",
-      "impr": "532",
-      "clicks": "3",
+      "indexed": "1197",
+      "crawled": "5788",
+      "errors": "467",
+      "impr": "1682",
+      "clicks": "16",
       "sitemap": {
         "url": "https://www.camcompare.app/sitemap.xml",
-        "lastCrawled": "2026-11-07",
+        "lastCrawled": "2026-11-28",
         "status": "Success"
       },
-      "action": "read 2026-11-07"
+      "action": "read 2026-11-28"
     },
     {
       "host": "compareempire.com",
-      "indexed": "75",
-      "crawled": "1589",
-      "errors": "662",
-      "impr": "386",
-      "clicks": "5",
+      "indexed": "682",
+      "crawled": "8383",
+      "errors": "682",
+      "impr": "1970",
+      "clicks": "18",
       "sitemap": {
         "url": "https://compareempire.com/sitemap.xml",
-        "lastCrawled": "2026-11-07",
+        "lastCrawled": "2026-11-28",
         "status": "Success"
       },
       "action": "skipped by rule"
@@ -293,17 +317,17 @@
     },
     {
       "host": "ygocompare.com",
-      "indexed": "20",
-      "crawled": "1236",
+      "indexed": "97",
+      "crawled": "2550",
       "errors": "72",
-      "impr": "553",
+      "impr": "497",
       "clicks": "4",
       "sitemap": {
         "url": "https://ygocompare.com/sitemap.xml",
-        "lastCrawled": "2026-11-07",
+        "lastCrawled": "2026-11-28",
         "status": "Success"
       },
-      "action": "read 2026-11-07"
+      "action": "read 2026-11-28"
     }
   ]
 }

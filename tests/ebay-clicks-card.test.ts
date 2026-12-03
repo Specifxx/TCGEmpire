@@ -61,12 +61,15 @@ test("the colour is the only thing that changed: both tables still rank by price
 // they are not the cheapest") the eBay search and TCGplayer's reference lead
 // the comparison panel instead of following it. DECISIONS.md, "eBay and
 // TCGplayer lead every price list".
-test("eBay and TCGplayer lead the panel, the cheaper on top: a listing when there is one, else the search and the market price", () => {
+// Since 2026-11-24 (owner's UX review, P1 10: "lead with the best-price store and move marketplaces to a labelled block
+// below") the block sits UNDER the ranked stores, labelled "Marketplaces · Ad", in the same eBay-then-TCGplayer order.
+test("eBay and TCGplayer are the first rows of the card table (owner, 2026-12-02): a listing when there is one, else the search and the market price", () => {
   const src = read(SECTION);
-  const lead = src.indexOf('{(pin.ebay || ebay || pin.tcgplayer || tcg) && (');
+  const lead = src.indexOf('{(pin.ebay || ebay || pin.tcgplayer || tcg || tcgSearchHref) && (');
   const ranked = src.indexOf("{[...rest.map((p) => ({ price: p.priceCents, node: renderRow(p, false) })), ...fetchItems]");
-  assert.ok(lead > 0 && ranked > lead, "the pinned rows render before the ranked rest");
+  assert.ok(ranked > 0 && lead > 0 && lead < ranked, "the marketplaces render before the stores");
   const block = codeOnly(src.slice(lead, ranked));
+  assert.match(block, /data-marketplaces/);
   const tcgLead = block.indexOf("{pin.tcgFirst && pin.tcgplayer && renderRow(pin.tcgplayer, true)}");
   const ebayRow = block.indexOf("renderRow(pin.ebay, true)");
   assert.ok(tcgLead >= 0 && tcgLead < ebayRow, "TCGplayer on top when it is the cheaper (tcgFirst)");
@@ -74,6 +77,7 @@ test("eBay and TCGplayer lead the panel, the cheaper on top: a listing when ther
   assert.match(block, /\{pin\.tcgFirst\s*\?\s*null\s*:\s*pin\.tcgplayer/, "never drawn twice");
   assert.match(block, /retailer="ebay_no_listing"/);
   assert.match(block, /surface="ebay_fallback"/);
+  assert.match(block, /surface="tcg_fallback"/, "TCGplayer's tagged search when the market has no TCGplayer row (2026-11-19)");
   assert.doesNotMatch(block, /TCGplayer may not ship|approximate rate|Check on TCGplayer/, "no reference or approximate wording on the TCGplayer row (owner, 2026-11-12)");
   assert.doesNotMatch(block, /cheaper|guarantee|buyer protection/i);
   // Nothing else moved: the gate, and Cardmarket stays a reference outside the list.
@@ -98,13 +102,15 @@ test("the card page and the footer carry no eBay or TCGplayer banner, only the o
   for (const f of ["src/components/EbayAd.tsx", "src/components/TcgplayerAd.tsx", "src/components/FooterAds.tsx"]) assert.ok(!existsSync(join(process.cwd(), f)), `${f} is deleted`);
 });
 
-test("the one block is still an ad: labelled, and hidden for ad-free members", () => {
+test("the one block is still an ad: labelled, and shown to Premium members too", () => {
   const inline = read("src/components/InlineAds.tsx");
-  assert.match(inline, /if \(adFree \|\| data === null\) return null;/);
+  assert.match(inline, /if \(data === null\) return null;/);
+  assert.doesNotMatch(inline, /adFree/, "Premium sees all ads (owner, 2026-12-02): no ad-free gate here");
   assert.match(inline, />Ad<\/span>/, "keeps its Ad label");
-  assert.match(inline, /data-ad-placement=""/);
+  assert.match(inline, /data-ad=""/);
   const zone = read("src/components/InlineAdsZone.tsx");
-  assert.match(zone, /if \(adFree \|\| !adBlockAllowed\(pathname\) \|\| !inlineAdsAllowed\(pathname\)\) return null;/);
+  assert.match(zone, /if \(!adBlockAllowed\(pathname\) \|\| !inlineAdsAllowed\(pathname\)\) return null;/);
+  assert.doesNotMatch(zone, /adFree/, "Premium sees all ads (owner, 2026-12-02): no ad-free gate here");
   // The block carries its own affiliate line, so the zone adds no second disclosure.
   assert.match(inline, /Affiliate links: RiftCompare may earn a commission/);
 });
@@ -210,7 +216,7 @@ test("QuickView's two no-eBay-row searches are eBay-blue fallbacks with honest c
     assert.match(l, /pageType="quickview"/);
     assert.doesNotMatch(codeOnly(l.slice(0, l.indexOf("</OutboundLink>"))), /amber|gold|btn-primary/);
   }
-  assert.match(links[0], /className="btn-buy mt-3 inline-flex text-xs"/);
+  assert.match(links[0], /className="btn-buy inline-flex text-xs"/);
   const block = codeOnly(links[1].slice(0, links[1].indexOf("</OutboundLink>")));
   assert.match(block, /rounded-lg border border-ink-800 p-3/);
   assert.match(block, /Search \{ebayMkt\.label\} for \{cardDisplayName\(card\.name, card\)\}/);

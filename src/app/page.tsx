@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { ADSENSE_SERVING } from "@/lib/adsense";
 import Link from "next/link";
-import { getPopularCards, getSetChaseTiles } from "@/lib/cheapest-cards";
-import { featuredSet } from "@/lib/constants";
+import { getPopularCards } from "@/lib/cheapest-cards";
 import { DEFAULT_COUNTRY, type Country } from "@/lib/country";
 import { getCachedTopDeals, topDealsForGrid, type TopDeals } from "@/lib/top-deals";
 import { getRecentlyUpdated, getPriceMovers, type PriceMovers } from "@/lib/price-history";
@@ -11,12 +10,20 @@ import { getHomeStats } from "@/lib/home-stats";
 import { CinematicHero } from "@/components/home/CinematicHero";
 import { HomeSections } from "@/components/home/HomeSections";
 import { HomeFeaturedListing } from "@/components/home/HomeFeaturedListing";
+import { GiveawayHomeBanner } from "@/components/giveaway/GiveawayHomeBanner";
+import { UsCheapestRow } from "@/components/UsCheapestRow";
+import { getUsRowPick } from "@/lib/us-row-pick";
 import { RIOT_DRAWINGS } from "@/lib/riot-drawings";
 import { EditorialHub } from "@/components/home/EditorialHub";
+import { HomePremiumBand } from "@/components/home/HomePremiumBand";
+import { PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS } from "@/lib/trial-config";
 import { COUNTRIES } from "@/lib/country";
 import { homeMetadata } from "@/lib/home-metadata";
 import { webPage, faqPage, webApplication } from "@/lib/jsonld";
 import { getSiteRating } from "@/lib/site-rating";
+import { rankItems, type RankFacts } from "@/lib/home-rank";
+import { HOME_DEMAND } from "@/lib/home-demand";
+import type { CardTileData } from "@/components/CardTile";
 
 // RESTORED (2026-08-17), overriding a same-day "one job" redesign that had
 // briefly replaced this body with ProofStrip + DealsRow: direct owner
@@ -259,29 +266,33 @@ const FAQS: { q: string; a: string }[] = [
   },
 ];
 
+/** What the home ranking reads of a card tile (the AU baseline the page renders on). */
+const cardFacts = (c: CardTileData & { storeCounts?: Partial<Record<Country, number>> }): RankFacts => ({
+  paths: [`/card/${c.slug}`, `/card/${c.id}`],
+  clickKey: c.slug ?? undefined,
+  priceCents: c.lowestPriceCents,
+  inStock: c.storeCounts?.[DEFAULT_COUNTRY] ?? 0,
+});
+
 export default async function HomePage() {
   // AU-baseline data on the cached render (deal sections are honestly labelled
   // "Australia"); CardTile re-prices to the visitor's market after hydration.
   // The copy Google indexes (hero, FAQs, about) is market-neutral.
   const country = DEFAULT_COUNTRY;
-  const COUNTRY_CODES: Country[] = ["AU", "US", "UK", "SG", "CA", "EU"];
-  // The set whose chase cards lead the popular-cards strip: Radiance from its
-  // "New" day (lib/constants.ts featuredSet), the next set on its own.
-  const chaseSet = featuredSet();
+  const COUNTRY_CODES: Country[] = ["US", "AU", "UK", "SG", "CA", "EU"];
   const [
     { totalCards, statsByCountry, freshness, freshnessAt },
-    popularCards,
+    popularPool,
     topDealsArr,
     recentlyUpdated,
     moversArr,
-    chaseCards,
   ] = await Promise.all([
     // Per-market stat tiles + the "Prices updated Xh ago" freshness signal —
     // shared with the 4 region home pages (see lib/home-stats.ts) so they read
     // the exact same cached figures instead of a second, potentially-drifting copy.
     getHomeStats(),
     // Most-searched singles (ties → more expensive card) — the cards people most want.
-    getPopularCards(12, country, undefined, FEATURE_FLOOR_CENTS[country].card),
+    getPopularCards(24, country, undefined, FEATURE_FLOOR_CENTS[country].card),
     // Today's Top Deals blends four signals; cache per-market. We serialize ALL four
     // markets so the section localises to the visitor's chosen market client-side —
     // the page is ISR-cached with DEFAULT_COUNTRY baked in, so a single-market render
@@ -307,11 +318,15 @@ export default async function HomePage() {
     // six fresh DB scans. moversByCountry[country] (the baseline) also feeds the
     // popular-cards carousel's "Movers" tab below, unchanged from before.
     Promise.all(COUNTRY_CODES.map((c) => getPriceMovers(c, 30).then((m) => featuredMovers(m, c, 6)))),
-    // The featured set's chase printings, dearest first (16 rows).
-    chaseSet ? getSetChaseTiles(chaseSet.code, 16, country) : Promise.resolve([]),
   ]);
+  // HOME RANKING (owner, 2026-11-18; lib/home-rank.ts, DECISIONS.md "Home pages rank items by demand"): the most-searched 24
+  // are ordered by what visitors did with each card (page views and buy clicks, data/demand.json) times what a click can earn
+  // (stores in stock, price), and the first 12 shown; the hero's six trending cards are the head of that list.
+  const popularCards = rankItems(popularPool, cardFacts, HOME_DEMAND).slice(0, 12);
   // One memoised aggregate; null (hidden) until 100 real ratings exist.
   const rating = await getSiteRating();
+  // The US buy-row A/B (lib/us-row.ts): its product, read from the self-caching US sealed groups.
+  const usRowPick = await getUsRowPick();
   const storeCount = statsByCountry[country].stores;
   const storeWord = storeCount === 1 ? "store" : "stores";
   // Per-market Top Deals/movers, so HomeSections' sections can localise
@@ -321,7 +336,7 @@ export default async function HomePage() {
   const moversByCountry = Object.fromEntries(COUNTRY_CODES.map((c, i) => [c, moversArr[i]])) as Record<Country, PriceMovers>;
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="home-flow flex flex-col gap-10">
       {/* Cinematic full-bleed hero — search-first (see CinematicHero + Task 3). */}
       <CinematicHero
         totalCards={totalCards}
@@ -331,6 +346,12 @@ export default async function HomePage() {
         freshnessAt={freshnessAt}
         rating={rating}
       />
+
+      {/* "Cheapest in the US now" (US buy-row A/B from 3 Dec, lib/us-row.ts): US visitors only, browser only, half of them. */}
+      <UsCheapestRow pick={usRowPick} page="home" />
+
+      {/* The giveaway, right under the hero while it is open (owner, 2026-11-22: "we got to feature it on our homepage"). */}
+      <GiveawayHomeBanner />
 
       {/* The reviews section, the sealed shelf and Welcome back left the front page 2026-11-13 (owner). */}
 
@@ -381,14 +402,14 @@ export default async function HomePage() {
         // The "Most popular" shelf is back (owner, 2026-09-26) and carries the
         // ItemList for these cards now the price table is gone (2026-09-30).
         popularCards={popularCards}
-        chaseCards={chaseCards}
-        chaseSet={chaseSet ? { name: chaseSet.name, slug: chaseSet.slug } : null}
         popularItemList
         showTopDeals
         topDealsByCountry={topDealsByCountry}
         moversByCountry={moversByCountry}
         recentlyUpdated={recentlyUpdated}
       />
+
+      <HomePremiumBand trialDays={PREMIUM_TRIAL_DAYS} trialFeeCents={PREMIUM_TRIAL_FEE_CENTS} />
 
       {/* Guides, news & market updates: one compact card after the products (2026-11-13). It was the very last block
           from 2026-10-19 (owner: "move the guides, news, and market updates to the very bottom"); the only thing under

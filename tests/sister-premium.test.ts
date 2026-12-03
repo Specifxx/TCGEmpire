@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { signSisterSignIn, signInSite } from "../src/lib/sister-sign-in";
 import { maskEmail, SISTER_PREMIUM_SITES, premiumSite, premiumSiteForOrigin, premiumCors, signPremiumSession, verifyPremiumSession } from "../src/lib/sister-premium";
 import { evaluateAlert, isRestockTarget, RESTOCK_TARGET_CENTS } from "../src/lib/sister-alerts/evaluate";
-import { buildAlertEmail } from "../src/lib/sister-alerts/email";
+import { buildAlertEmail, buildConfirmEmail } from "../src/lib/sister-alerts/email";
 
 // DexCompare Premium is a RiftCompare Premium account (2026-11-10).
 const read = (f: string) => readFileSync(join(__dirname, "..", f), "utf8");
@@ -13,19 +13,23 @@ const read = (f: string) => readFileSync(join(__dirname, "..", f), "utf8");
 test("only DexCompare's exact https origin may ask", () => {
   assert.equal(premiumSiteForOrigin("https://dexcompare.io")?.key, "dex");
   assert.equal(premiumSiteForOrigin("https://dexcompare.app")?.key, "dex");
-  for (const o of [null, "http://dexcompare.app", "https://dexcompare.io:8443", "https://dexcompare.io.evil.com", "https://mtgcompare.app", "https://riftcompare.com"]) {
+  for (const o of [null, "http://dexcompare.app", "https://dexcompare.io:8443", "https://dexcompare.io.evil.com", "https://mtgcompare.app.evil.com", "https://riftcompare.com"]) {
     assert.equal(premiumSiteForOrigin(o), null, String(o));
   }
   assert.equal(premiumCors("https://evil.com")["Access-Control-Allow-Origin"], undefined);
   assert.equal(premiumCors("https://dexcompare.io")["Access-Control-Allow-Origin"], "https://dexcompare.io");
-  assert.deepEqual(SISTER_PREMIUM_SITES.map((s) => s.key), ["dex"]);
+  assert.deepEqual(SISTER_PREMIUM_SITES.map((s) => s.key), ["dex", "mtg", "tcgprices", "gundam", "ygo", "scent", "kaeyoung", "lorcana", "cyberpunk", "wax", "ce", "brick"]);
+  assert.equal(premiumSiteForOrigin("https://brickcompare.app")?.key, "brick");
+  assert.equal(premiumSiteForOrigin("https://www.gundamcompare.com")?.key, "gundam");
+  assert.equal(premiumSiteForOrigin("https://tcgprices.app")?.key, "tcgprices");
+  assert.equal(premiumSiteForOrigin("https://mtgcompare.app")?.key, "mtg");
 });
 
 test("a premium session verifies for its own site and address only; a sign-in link never stands in", async () => {
   const dex = premiumSite("dex")!;
   const token = await signPremiumSession(dex, "a@b.co");
   assert.equal(await verifyPremiumSession(token, dex), "a@b.co");
-  assert.equal(await verifyPremiumSession(token, { key: "x", name: "X", url: "https://mtgcompare.app" }), null);
+  assert.equal(await verifyPremiumSession(token, premiumSite("mtg")!), null, "a Dex token never works on MTG");
   assert.equal(await verifyPremiumSession(token + "x", dex), null);
   assert.equal(await verifyPremiumSession(undefined, dex), null);
   // an OP sign-in link (no `use` claim) is refused, even re-audienced
@@ -98,4 +102,13 @@ test("a Google credential that is not a Google-signed token is refused", async (
   const { verifyGoogleCredential } = await import("../src/lib/sister-premium");
   assert.equal(await verifyGoogleCredential("x".repeat(200), "abc.apps.googleusercontent.com"), null);
   assert.equal(await verifyGoogleCredential(42, "abc"), null);
+});
+
+test("back in stock is free for everyone (owner, 2026-11-18): no Premium gate on kind restock", () => {
+  const s = read("src/app/api/sister-alerts/route.ts");
+  assert.doesNotMatch(s, /Back-in-stock alerts are for Premium/);
+  assert.match(s, /if \(kind === "restock"\) targetCents = RESTOCK_TARGET_CENTS;/);
+  const m = buildConfirmEmail("dex", "tok", RESTOCK_TARGET_CENTS, "US");
+  assert.match(m.text, /back in stock/);
+  assert.doesNotMatch(m.text, /or less/);
 });

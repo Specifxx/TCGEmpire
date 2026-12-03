@@ -73,9 +73,9 @@ test("an empty market yields no tiles, so the CTA fallback takes over", () => {
 
 // ── Affiliate + ad contract ──────────────────────────────────────────────────
 
-test("the unit is Premium-gated and always carries a disclosure", () => {
+test("the unit shows for Premium members too and always carries a disclosure", () => {
   const src = read("src/components/EbayPicksLive.tsx");
-  assert.match(src, /if \(adFree\) return null/, "Premium is ad-free sitewide");
+  assert.doesNotMatch(src, /adFree/, "Premium sees all ads (owner, 2026-12-02): no ad-free gate here");
   assert.match(src, /<AffiliateDisclosure partner="ebay"/, "EPN requires a disclosure under the links");
   assert.match(src, /<EbayBuyCta/, "the eBay buy-path must survive an empty market");
 });
@@ -107,7 +107,7 @@ test("the unit is on all five requested pages", () => {
   // "/" renders it via HomeSections.tsx (shared with the 5 region home pages)
   // rather than inline — see that file's own header comment.
   // pageType since 2026-09-26: the clicks name their page (buy_click and EPN).
-  assert.match(read("src/components/home/HomeSections.tsx"), /<InlineAds pageType="homepage" \/>/, "/ must render the in-page ad block (2026-11-13)");
+  assert.match(read("src/components/home/HomeSections.tsx"), /<InlineAds pageType="homepage" arm="low" \/>/, "/ must render the in-page ad block (2026-11-13; below the deals since 2026-11-19)");
   assert.match(read("src/components/browse/BrowseView.tsx"), /<InlineAds /, "/browse must render it");
 
   // The three articles opt in through data, not a slug check in the view.

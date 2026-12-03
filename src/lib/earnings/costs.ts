@@ -50,6 +50,29 @@ const SEEDS: { seedKey: string; label: string; category: string; amountCents: nu
     recurrence: "once",
     note: "Approximate total so far, as one entry.",
   },
+  {
+    // Bought on Vercel 2026-11-28 with the owner's written yes; auto-renew off (owner: "dont renew"), so one charge only.
+    seedKey: "domain-brickcompare-app-2026",
+    label: "Domain brickcompare.app (purchase)",
+    category: "Hosting",
+    amountCents: 1099,
+    currency: "USD",
+    startDay: "2026-11-28",
+    recurrence: "once",
+    note: "US$9.99 + US$1.00 tax on Vercel. Auto-renew off; expires 2027-11-28.",
+  },
+  {
+    // The owner's own card, kept for a RiftCompare giveaway prize (owner, 2026-11-30: giveaway cards and shipping are
+    // marketing costs, at the cost paid, never the market value). Ledger: /mnt/project-files/finance/data/giveaways.csv.
+    seedKey: "giveaway-lee-sin-centered-2026",
+    label: "Giveaway prize: Lee Sin, Centered promo (OGN 151b/298)",
+    category: "Giveaways",
+    amountCents: 7565,
+    currency: "AUD",
+    startDay: "2026-07-09",
+    recurrence: "once",
+    note: "Elemental Arcade order #LMNT-3120-2: A$72.70 card + A$2.95 shipping. Receipt to come from the owner. Posting it to the winner is a separate entry when it happens.",
+  },
 ];
 
 let seeded = false;

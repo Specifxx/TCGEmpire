@@ -12,6 +12,7 @@ import {
   googleClientIdFor,
   maskEmail,
   memberFor,
+  sisterSignupSource,
   premiumCors,
   premiumSiteForOrigin,
   premiumStatusFor,
@@ -20,6 +21,7 @@ import {
   verifyEmailLinkCode,
   verifyGoogleCredential,
   type PremiumSite,
+  signInMailBrand,
 } from "@/lib/sister-premium";
 
 export const dynamic = "force-dynamic";
@@ -53,7 +55,7 @@ export async function POST(req: Request) {
   if (!rateLimit(`sister-premium-sign-in:${ip}`, 12, 10 * 60_000).ok) {
     return NextResponse.json({ error: "Too many tries. Wait a few minutes." }, { status: 429, headers });
   }
-  const body = (await req.json().catch(() => null)) as { method?: unknown; credential?: unknown; email?: unknown; code?: unknown } | null;
+  const body = (await req.json().catch(() => null)) as { method?: unknown; credential?: unknown; email?: unknown; code?: unknown; src?: unknown } | null;
 
   try {
     if (body?.method === "google") {
@@ -61,7 +63,7 @@ export async function POST(req: Request) {
       if (!clientId) return NextResponse.json({ error: "Google sign-in isn't set up yet. Use the email link." }, { status: 503, headers });
       const g = await verifyGoogleCredential(body.credential, clientId);
       if (!g) return NextResponse.json({ error: "Google didn't confirm that sign-in. Try again." }, { status: 401, headers });
-      const m = await memberFor(g.email, g);
+      const m = await memberFor(g.email, g, sisterSignupSource(site.key, body.src));
       return await session(site, m.email, headers);
     }
 
@@ -71,7 +73,7 @@ export async function POST(req: Request) {
       if (!rateLimit(`sister-premium-link:${email}`, 3, 60 * 60_000).ok) {
         return NextResponse.json({ error: "We've just sent you a link. Check your inbox (and spam)." }, { status: 429, headers });
       }
-      const mailSite = sisterSite(site.key);
+      const mailSite = sisterSite(site.key) ?? signInMailBrand(site);
       if (!mailSite) return NextResponse.json({ error: "Email sign-in isn't available here." }, { status: 503, headers });
       const url = emailLinkUrl(site, await signEmailLinkCode(site, email));
       const subject = `Your ${site.name} sign-in link`;
@@ -89,7 +91,7 @@ export async function POST(req: Request) {
     if (body?.method === "link") {
       const email = await verifyEmailLinkCode(body.code, site);
       if (!email) return NextResponse.json({ error: "That link has expired. Ask for a new one." }, { status: 401, headers });
-      const m = await memberFor(email);
+      const m = await memberFor(email, null, sisterSignupSource(site.key, body.src));
       return await session(site, m.email, headers);
     }
   } catch (e) {

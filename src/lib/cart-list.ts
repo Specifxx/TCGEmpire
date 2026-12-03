@@ -26,6 +26,30 @@
 //
 // Pure apart from the guarded localStorage/window helpers at the bottom.
 
+// The cart A/B (owner, 2026-11-18: buy clicks per visitor halved on OP and Compare Empire from 14 Nov, the day labelled
+// "Add to cart" went on every row; "we cannot sustain click leaks"). Half of the visitors (localStorage `cart-arm` "off") see no
+// cart at all; every buy_click carries `cart_arm`, so the cart's effect is buy clickers per arm. Storage that fails counts as
+// "off": the buy button alone. Read 2 Dec; roll back by making cartArm() return "on" (keep) or "off" (remove).
+export const CART_ARM_KEY = "cart-arm";
+export function cartArm(): "on" | "off" {
+  try {
+    const a = localStorage.getItem(CART_ARM_KEY);
+    if (a === "on" || a === "off") return a;
+    const n = Math.random() < 0.5 ? "on" : "off";
+    localStorage.setItem(CART_ARM_KEY, n);
+    return n;
+  } catch {
+    return "off";
+  }
+}
+/** The arm already given (never assigns one), for analytics. */
+export function cartArmNow(): string {
+  try {
+    return localStorage.getItem(CART_ARM_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
 export const CART_KEY = "ce_cart_v1";
 export const CART_EVENT = "ce-cart-change";
 export const CART_ADDED_EVENT = "ce-cart-added";
@@ -127,10 +151,13 @@ export function isMarketplace(host: string | null | undefined): boolean {
   return !!host && MARKETPLACE.test(host);
 }
 
-/** Build the line a row adds, or null when the row has no usable link or price. */
+/**
+ * Build the line a row adds, or null when the row has no usable link. A priceCents of 0 is a row with no price (an eBay or TCGplayer
+ * search row, an Amazon link): the line opens that row's own tagged link and says "See today's price" (owner, 2026-11-17: every row gets Add to cart).
+ */
 export function makeLine(input: CartAddInput, now = new Date()): CartLine | null {
   const store = storeHost(input);
-  if (!store || isMarketplace(store) || isMarketplace(hostOf(input.href)) || !input.title || !Number.isFinite(input.priceCents) || input.priceCents <= 0) return null;
+  if (!store || isMarketplace(store) || isMarketplace(hostOf(input.href)) || !input.title || !Number.isFinite(input.priceCents) || input.priceCents < 0) return null;
   // eBay and Amazon are never a Shopify checkout, whatever the link looks like.
   const cart = /^(?:ebay|amazon)\./.test(store) ? null : cartTarget(input.href);
   const id = cart ? `${store}:v:${cart.variantId}` : `${store}:u:${input.productUrl || input.href}`;

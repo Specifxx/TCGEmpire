@@ -7,10 +7,10 @@ import { CountryHeroToggle } from "@/components/CountryHeroToggle";
 import { SearchBar } from "@/components/SearchBar";
 import { NavIcon, type NavIconName } from "@/components/NavIcon";
 import { HeroStats, type MarketStat } from "./HeroStats";
-import { RiftEmbers } from "./RiftEmbers";
 import { NocturneComing } from "./NocturneComing";
 import { HalloweenDecor } from "./HalloweenDecor";
 import { ChristmasGifts } from "./ChristmasGifts";
+import { MascotGuide } from "@/components/MascotGuide";
 import type { CardTileData } from "@/components/CardTile";
 import type { Country } from "@/lib/country";
 
@@ -105,17 +105,15 @@ export function CinematicHero({
       {/* Background: flat band, the slow vortex, the embers. All decorative. */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden>
         <div className="rb-hero-band absolute inset-0 border-b border-ink-800 bg-ink-950" />
-        <div className="rb-depth-slow absolute inset-0">
-          <div className="rb-vortex" />
-        </div>
-        <RiftEmbers />
+        {/* The vortex and the embers canvas went with the 2026-11-27 redesign (globals.css rift-ds): no glows or
+            particles behind the headline. */}
         <HalloweenDecor />
         <div className="rb-paranoia absolute inset-0" />
       </div>
 
       <div className="rb-hero-content container-app relative z-10 w-full py-8 text-center sm:py-14 lg:py-16">
         {/* The one eyebrow, in season only: each of these renders nothing outside its own season. */}
-        <div className="rb-rise" style={riseAt(0)}>
+        <div className="rb-rise hero-gift" style={riseAt(0)}>
           <NocturneComing />
           <ChristmasGifts />
         </div>
@@ -124,7 +122,7 @@ export function CinematicHero({
           <span className="rb-flame-text rb-flame-live">Riftbound</span> Card Prices{region ? ` in ${SHORT_PLACE[region.code]}` : ""}
         </h1>
 
-        <p className="rb-rise mx-auto mt-4 max-w-4xl text-slate-300 sm:mt-5" style={riseAt(1)}>
+        <p className="rb-rise hero-sub mx-auto mt-4 max-w-4xl text-slate-300 sm:mt-5" style={riseAt(1)}>
           <strong className="block text-lg font-semibold text-white sm:text-xl">Buy Riftbound cards at the best price</strong>
           <span className="mt-1.5 block text-sm leading-relaxed sm:text-base">
             Price check any card and find the cheapest place to buy — live Riftbound prices from every {heroAdjective} retailer we track, updated daily.
@@ -138,12 +136,14 @@ export function CinematicHero({
             <SearchBar variant="hero" autoFocusDesktop trendingCards={trendingCards} />
           </Suspense>
         </div>
+        {/* Penny suggests a first search (owner, 2026-11-27: "a little mascot saying, hey, search this term here"). */}
+        <MascotGuide examples={["Jinx", "Kai'Sa", "Booster Box"]} fallbackHref="/browse?q=" />
 
-        <div className="rb-rise" style={riseAt(3)}>
+        <div className="rb-rise hero-markets" style={riseAt(3)}>
           <CountryHeroToggle />
         </div>
 
-        <nav aria-label="Start here" className="rb-rise mx-auto mt-6 grid max-w-3xl grid-cols-3 gap-2 sm:mt-8 sm:grid-cols-6 sm:gap-3" style={riseAt(4)}>
+        <nav aria-label="Start here" className="rb-rise hero-ways mx-auto mt-6 grid max-w-3xl grid-cols-3 gap-2 sm:mt-8 sm:grid-cols-6 sm:gap-3" style={riseAt(4)}>
           {WAYS.map((w) => (
             <Link key={w.href} href={w.href} prefetch={false} className="rb-way">
               <NavIcon name={w.icon} className="h-5 w-5" />

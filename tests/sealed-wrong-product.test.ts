@@ -205,3 +205,13 @@ test("Cardmarket's sealed feed does not publish a Chinese box as the English one
     "no Chinese SKU may reach SealedListing",
   );
 });
+
+test("a Starter Deck vs display is not filed as a Booster Box", () => {
+  // Progress CCG US, US$57.88, reported 2026-11-30 as "Wrong card or product" on /sealed/rad-booster-box.
+  assert.equal(
+    classifySealed("Riftbound: Radiance: Starter Deck: Evelynn vs Seraphine Display (x 4 indv.)"),
+    "Showdown Decks Display",
+  );
+  assert.equal(classifySealed("Riftbound: Radiance: Starter Deck: Evelynn vs Seraphine"), "Showdown Decks");
+  assert.equal(classifySealed("Riftbound: Radiance Booster Display"), "Booster Box");
+});

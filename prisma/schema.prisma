@@ -95,6 +95,9 @@ model User {
   // because every account stamped by the "month on us" offer must still get
   // this one. Set on a successful send only. Additive + nullable, no backfill.
   priceDropEmailSentAt DateTime?
+  // The one-off "your watchlist" recap to dormant accounts (lib/watch-recap.ts, 2026-11-22).
+  // Stamped only on a successful send, so the batched run is resumable. Additive, nullable.
+  watchRecapSentAt     DateTime?
   // Set once when the early-adopter "first 100 users get Premium" comp is granted,
   // so the grant is idempotent (never re-granted / re-extended on re-runs).
   earlyPremiumGranted Boolean   @default(false)
@@ -146,6 +149,17 @@ model User {
   // rather than passing a whole row through.
   collectionShareId String? @unique
 
+  // ── Community handle (2026-11-26, community plan move 3; lib/handles.ts) ──
+  // The one public name a member chooses, shown on what they contribute ("First vouched by @name", the monthly Top deal hunters)
+  // on every site of the shared account. Lowercase, 3-20 of a-z 0-9 _, starting with a letter. Null = never shown anywhere:
+  // without a handle a contribution still counts, but no name is ever published. Additive and nullable.
+  handle String? @unique
+
+  // ── Profile picture (2026-11-30, owner: "having a profile picture could be good"; lib/avatars.ts) ──
+  // "photo" = the Google or Discord picture in avatarUrl; a preset id = one of our own drawn avatars; null = the default
+  // (the photo when there is one, else the initial). We never take an upload. Additive and nullable.
+  avatarPick String?
+
   // ── Saved default shipping address (marketplace checkout) ─────────────────────
   // Prefills the checkout address step; a fresh snapshot is copied onto each Order
   // at purchase time (see Order.ship* below) so editing this later never rewrites
@@ -189,6 +203,13 @@ model User {
   // a Premium member's watchlist; the email's stop link sets Off, snooze sets Until.
   auctionAlertsOff    Boolean   @default(false)
   auctionAlertsSnoozedUntil DateTime?
+  // Packs a member logged for the community pull rates (2026-11-26, lib/pull-rates.ts).
+  pullLogs            PullLog[]
+  contributions       Contribution[]
+  loyaltyDays         LoyaltyDay[]
+  loyaltyRedemptions  LoyaltyRedemption[]
+  loyaltyInvitesSent  LoyaltyReferral[] @relation("LoyaltyReferrer")
+  loyaltyInvitedBy    LoyaltyReferral?  @relation("LoyaltyReferred")
 
   @@index([googleId])
   @@index([discordId])
@@ -999,6 +1020,8 @@ model SisterAlert {
   productId         String
   region            String
   targetCents       Int
+  // A follow (DexCompare, 2026-11-26): the price alert also emails once when the product is back after selling out.
+  alsoRestock       Boolean   @default(false)
   name              String?
   path              String?
   lastPriceCents    Int?
@@ -1060,6 +1083,26 @@ model SisterDigestEdition {
   builtAt DateTime
   prices  Json
   drops   Json
+}
+
+// A signed-in member's /collection list on a sister site (lib/sister-stash.ts, 2026-11-26): it follows them between
+// devices, and with `weekly` on (opt-in) it is valued once a week from the site's /alert-feed.json and emailed to the
+// account's own address. `rev` is the optimistic-concurrency revision every write names. `lastPrices` is each item's
+// unit price at the last weekly email ("<market>:<id>" → cents), for the week-on-week change. PRIVATE, never exported.
+model SisterStash {
+  email      String
+  site       String
+  items      Json
+  rev        Int       @default(0)
+  weekly     Boolean   @default(false)
+  weeklyAt   DateTime?
+  lastSentAt DateTime?
+  lastPrices Json?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@id([email, site])
+  @@index([weekly, lastSentAt])
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1670,6 +1713,112 @@ model MarketplaceReview {
 // reachable without a raw-DDL migration channel; this table is the workaround.
 // Rows are seeded lazily (upsert) the first time each key is used, starting at the
 // offsets in lib/order-number.ts (orders @ 100000, tickets @ 10000).
+// Prize-draw entries (lib/giveaway.ts, owner 2026-11-18). One row per account per
+// giveaway; the unique key is the "one entry per account" rule. PRIVATE: never in
+// PUBLIC_MODELS or data/public. The winner is drawn by /admin/giveaway.
+model GiveawayEntry {
+  id        String   @id @default(cuid())
+  giveaway  String
+  userId    String
+  createdAt DateTime @default(now())
+  // Entries this account counts as in the draw (lib/giveaway.ts entryWeight): 3 for Premium or for a free
+  // account that watches a price, else 1. Raised when the account presses the button again; the admin page and the
+  // draw also recompute it, so the higher of the two counts.
+  weight    Int      @default(1)
+  // The public leaderboard on /giveaway shows a short form of the account's name unless the entrant hides it.
+  showName  Boolean  @default(true)
+  // "Claim the free bonus" (lib/giveaway.ts BONUS_POINTS): the free way to the same points Premium gets automatically.
+  bonusClaimedAt DateTime?
+  // The sister site the entry was made on (dex, mtg, ygo, op, tcgprices), or null for RiftCompare itself.
+  site      String?
+  // TCG Prices' launch draw (lib/giveaway.ts APP_POINTS): when the entrant first opened the collection app from the home screen.
+  appClaimedAt DateTime?
+
+  @@unique([giveaway, userId])
+  @@index([giveaway])
+}
+
+// One row per Sydney day an entrant checked in (lib/giveaway.ts CHECKIN_POINTS, 2026-11-22). Private.
+model GiveawayCheckin {
+  id        String   @id @default(cuid())
+  giveaway  String
+  userId    String
+  day       String
+  createdAt DateTime @default(now())
+
+  @@unique([giveaway, userId, day])
+  @@index([giveaway, userId])
+}
+
+// Each draw of a giveaway (lib/giveaway-run.ts): attempt 0 is the first, a redraw after an unclaimed prize is 1, 2. The ticket
+// comes from the public drand round (randomness). publicName is what the winner banner shows. Private (the winner id).
+model GiveawayDraw {
+  id           String    @id @default(cuid())
+  giveaway     String
+  attempt      Int
+  drandRound   Int
+  randomness   String
+  totalTickets Int
+  entrants     Int
+  ticket       Int
+  winnerId     String
+  publicName   String
+  country      String?
+  drawnAt      DateTime  @default(now())
+  claimBy      DateTime
+  // pending (emailed, waiting), claimed (address in), shipped (the owner sent it), expired (not claimed in time: redrawn)
+  status       String    @default("pending")
+  claimedAt    DateTime?
+  shippedAt    DateTime?
+  // Reminder emails sent to a winner who has not claimed (lib/giveaway.ts CLAIM_REMINDER_DAYS): how many, and when the last went.
+  reminders    Int       @default(0)
+  remindedAt   DateTime?
+  // When the winner was told the window closed and the prize moved on (2026-12-03).
+  expiredNoticeAt DateTime?
+
+  @@unique([giveaway, attempt])
+  @@index([giveaway])
+}
+
+// The winner's postal address, from the claim form (/giveaway/claim). Private: read only by /admin/giveaway and the owner's email.
+model GiveawayClaim {
+  id        String   @id @default(cuid())
+  giveaway  String
+  userId    String
+  fullName  String
+  line1     String
+  line2     String?
+  city      String
+  region    String?
+  postcode  String
+  country   String
+  phone     String?
+  note      String?
+  createdAt DateTime @default(now())
+  // How the winner shows in the public Winners spotlight (2026-12-03): the name they chose, or hidden. Never an address or email.
+  spotlightName   String?
+  spotlightHidden Boolean  @default(false)
+  // The email the winner confirmed we should write to (their account's, unless they gave another), and when they confirmed it.
+  contactEmail     String?
+  emailConfirmedAt DateTime?
+
+  @@unique([giveaway, userId])
+}
+
+// A friend who joined through an entrant's invite link while a giveaway was open (lib/referral.ts). Each new
+// account counts once per giveaway; it earns the inviter a bonus entry only once the friend's email is confirmed
+// (lib/giveaway-server.ts), capped at MAX_REFERRAL_ENTRIES. Private.
+model GiveawayReferral {
+  id         String   @id @default(cuid())
+  giveaway   String
+  referrerId String
+  referredId String
+  createdAt  DateTime @default(now())
+
+  @@unique([giveaway, referredId])
+  @@index([giveaway, referrerId])
+}
+
 model Counter {
   key   String @id
   value Int
@@ -1856,6 +2005,24 @@ model UserDigestOptOut {
 
   @@index([optedOutAt])
   @@index([lastEditionKey])
+}
+
+// The weekly "your watched cards" email (retention lever 3, owner 2026-11-18; lib/watch-digest.ts).
+// OPT-IN ONLY: a row exists once an account presses "Turn on" on /watching, and only accounts in the
+// offer arm (watchDigestArm, a hash of the user id) are shown that button; the control arm never is,
+// so the two arms' return rates measure the email. Keyed by user id; the email is the account's at
+// opt-in. optedOutAt set = stopped (from the email's link or /watching). lastEditionKey makes the
+// daily run idempotent per ISO week.
+model WatchDigestSub {
+  userId         String    @id
+  email          String
+  token          String    @unique
+  createdAt      DateTime  @default(now())
+  optedOutAt     DateTime?
+  lastEditionKey String?
+  sentCount      Int       @default(0)
+
+  @@index([optedOutAt])
 }
 
 // A visitor telling us one of our prices is wrong.
@@ -2364,4 +2531,154 @@ model SisterAd {
 
   @@index([site, status, endsAt])
   @@index([status, createdAt])
+}
+
+/// Hot/cold votes and "expired" flags on Sealed Sniper drops shown on a sister site's deal board
+/// (TCG Prices first, 2026-11-26; lib/deal-votes.ts). PRIVATE: never in PUBLIC_MODELS or the export.
+/// No account and no IP: `voter` is an HMAC (key derived from AUTH_SECRET) of IP + user agent, cut to 22 characters, so one
+/// visitor holds one vote per drop and the address itself is never stored.
+model DealVote {
+  site    String
+  /// the drop's id from the site's sniper-drops.json
+  dropId  String
+  voter   String
+  /// 1 hot, -1 cold, 0 none (an expired flag alone)
+  vote    Int      @default(0)
+  expired Boolean  @default(false)
+  at      DateTime @default(now()) @updatedAt
+
+  @@id([site, dropId, voter])
+  @@index([site, dropId])
+}
+
+// COLLECTOR PULSE (2026-11-26, DECISIONS.md "Collector pulse"; lib/sentiment.ts). "Buying / holding / skipping" on a sister
+// site's product page. No account: voter is an HMAC of IP + user agent, never the address. Public only as a split per
+// product once MIN_PUBLIC answered; never orders a price, a deal or an alert.
+model SentimentVote {
+  site      String
+  /// the sister site's own product id
+  productId String
+  voter     String
+  /// "buy" | "hold" | "skip"
+  choice    String
+  at        DateTime @default(now()) @updatedAt
+
+  @@id([site, productId, voter])
+  @@index([site, productId])
+}
+
+// COMMUNITY PULL RATES (2026-11-26, DECISIONS.md "Community pull rates"; lib/pull-rates.ts).
+// A signed-in member says "I opened N packs of <set> and these were every Epic and Showcase in them".
+// PRIVATE: a log is never shown on its own. Pages read only lib/pull-rates-server.ts's grouped
+// counts per set, published once MIN_MEMBERS different members and MIN_PACKS packs are in. Deleted
+// with the account (cascade) and by its author (DELETE /api/pulls).
+model PullLog {
+  id        String   @id @default(cuid())
+  userId    String
+  /// SETS code, e.g. "RAD"; only PULL_RATE_SETS
+  setCode   String
+  /// booster packs opened, 1..MAX_PACKS_PER_LOG (a box is 24)
+  packs     Int
+  /// "scan" when at least one hit came through the card scanner, else "pick"
+  source    String   @default("pick")
+  createdAt DateTime @default(now())
+
+  user User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  hits PullHit[]
+
+  @@index([userId, createdAt])
+  @@index([setCode])
+}
+
+model PullHit {
+  id      String @id @default(cuid())
+  logId   String
+  /// denormalised from the log, so the public tally is one groupBy
+  setCode String
+  cardId  String
+  /// pullTier() at the time of logging: epic | altart | overnumbered | signature | ultimate | showcase
+  tier    String
+  qty     Int    @default(1)
+
+  log PullLog @relation(fields: [logId], references: [id], onDelete: Cascade)
+
+  @@index([setCode, cardId])
+  @@index([logId])
+}
+
+/// COMMUNITY CONTRIBUTIONS (2026-11-26, community plan move 3: "names on contributions"; lib/contributions.ts).
+/// One row per thing a signed-in member gave the community: a hot or cold vote or an expired flag on a deal-board drop, a
+/// collector-pulse answer, a pull log. Each is worth a few points (capped per Sydney day) that count in the open giveaway and on
+/// the monthly Top deal hunters list. PRIVATE: never in PUBLIC_MODELS or the export; only a member's chosen handle and point
+/// total are ever shown, and only when they chose a handle. Deleted with the account (cascade).
+model Contribution {
+  id        String   @id @default(cuid())
+  userId    String
+  /// hot | cold | flag | pulse | pull
+  kind      String
+  /// the site it was made on (lib/sister-premium.ts keys, or "rift")
+  site      String
+  /// what it was on: a drop id, a product slug, a pull log id
+  ref       String
+  /// points it earned after the day's cap (0 once the cap is reached: it still counts as a contribution)
+  points    Int
+  /// Sydney day, YYYY-MM-DD (the cap is per day)
+  day       String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, kind, site, ref])
+  @@index([userId, day])
+  @@index([site, createdAt])
+  @@index([site, kind, ref])
+}
+
+// Member rewards (lib/loyalty.ts, 2026-11-26): one row per Sydney day a member checked in, on any of our sites. Private: never in
+// PUBLIC_MODELS or data/public. The streak and the points are computed from these rows; nothing else is stored.
+model LoyaltyDay {
+  id        String   @id @default(cuid())
+  userId    String
+  /// Sydney day, YYYY-MM-DD
+  day       String
+  /// the site the check-in was made on (lib/sister-premium.ts keys, or "rift")
+  site      String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, day])
+  @@index([userId])
+}
+
+// A reward a member took with their points (lib/loyalty.ts REWARDS). `slot` makes "one Premium reward a month" race-proof. Private.
+model LoyaltyRedemption {
+  id        String   @id @default(cuid())
+  userId    String
+  reward    String
+  points    Int
+  slot      String
+  site      String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, slot])
+  @@index([userId])
+}
+
+// A friend who joined with a member's invite link (lib/loyalty.ts INVITE). One per new account (referredId unique), made only
+// within INVITE.newAccountDays of the account's creation. The inviter's points count once the friend has confirmed their email
+// and checked in on INVITE.qualifyDays days. Private.
+model LoyaltyReferral {
+  id         String   @id @default(cuid())
+  referrerId String
+  referredId String   @unique
+  site       String
+  createdAt  DateTime @default(now())
+
+  referrer User @relation("LoyaltyReferrer", fields: [referrerId], references: [id], onDelete: Cascade)
+  referred User @relation("LoyaltyReferred", fields: [referredId], references: [id], onDelete: Cascade)
+
+  @@index([referrerId])
 }

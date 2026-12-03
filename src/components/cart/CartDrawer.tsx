@@ -5,21 +5,25 @@
 // or the add button on a price row (a pop-up for a new visitor never opens it; nothing can add a
 // line but a click). "Check out" opens every store's checkout in its own tab from that click,
 // each with the row's own affiliate-tagged link; lines from one Shopify store share ONE checkout
-// (src/lib/cart-checkout.ts). A browser gives one click one tab (Chrome, Safari), so the click
-// opens the first store and the drawer walks the rest as steps: one big "Open next store (2 of 5)"
-// button, each store ticked off, never a "blocked" message and never a plain link in place of the
-// tagged one. Where the browser allows several tabs (Firefox) the one click opens them all.
+// (src/lib/cart-checkout.ts). One click tries every store. Chrome, Safari and Firefox give one click
+// one tab until the visitor allows pop-ups for the site (tested in Chrome 157: no timing or anchor
+// trick opens more), so when the browser refuses the rest the drawer shows the exact steps for that
+// browser, once, and the same button opens the remaining stores. Every link is the row's own tagged link, never a plain one. (2026-11-17, owner: all the tabs or nothing, never a one-at-a-time walk.)
 // The cart lives in this browser only (src/lib/cart-list.ts); /cart stays as the no-script page.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { track as vaTrack } from "@vercel/analytics";
 import { cartRef, formatMoney, groupByStore, onCartChange, readCart, setQty, writeCart, type CartLine } from "@/lib/cart-list";
-import { buildCheckout, checkLines, isGone, openAll, type CheckoutItem, type Checks } from "@/lib/cart-checkout";
+import { browserKind, buildCheckout, checkLines, isGone, openAll, popupSteps, readPopupMemory, writePopupMemory, type CheckoutItem, type Checks } from "@/lib/cart-checkout";
 import { CART_SITE } from "./cart-config";
 import { CartThumb } from "./CartThumb";
 import { CartIcon } from "./CartIcon";
+import { isNativeApp, openExternal } from "@/lib/native";
 
 function track(name: string, params: Record<string, unknown>) {
   try {
+    // Vercel too (2026-11-18), where the buy clicks are read: strings, numbers and booleans only.
+    vaTrack(name, Object.fromEntries(Object.entries(params).filter(([, v]) => ["string", "number", "boolean"].includes(typeof v))) as Record<string, string | number | boolean>);
     (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", name, params);
   } catch {
     /* analytics is best-effort */
@@ -59,7 +63,7 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
   // Live price and stock from each Shopify store, each time the drawer opens or a line is added or removed.
   const key = lines.map((l) => l.id).join("|");
   useEffect(() => {
-    if (!open || !lines.some((l) => l.variantId && l.productUrl)) return;
+    if (!open || !mounted || !lines.some((l) => l.variantId && l.productUrl)) return;
     let live = true;
     setChecking(true);
     checkLines(lines).then((c) => {
@@ -71,11 +75,13 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
       live = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, key]);
+  }, [open, key, mounted]);
 
   // Escape closes; the page behind stops scrolling; focus goes in and comes back.
   useEffect(() => {
-    if (!open) return;
+    // Only the drawer that draws locks the page (owner, 2026-11-18): a header that mounts the cart button twice ran this twice, and the
+    // second copy restored the first copy's "hidden" on close, so the page stayed locked and the phone bottom nav never came back.
+    if (!open || !mounted) return;
     const prevFocus = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -102,7 +108,7 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
       document.body.style.overflow = prevOverflow;
       prevFocus?.focus?.();
     };
-  }, [open, onClose]);
+  }, [open, onClose, mounted]);
 
   const groups = useMemo(() => groupByStore(lines), [lines]);
   const items = useMemo(() => buildCheckout(lines, checks, CART_SITE, ref.current), [lines, checks]);
@@ -111,6 +117,7 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
   const price = (l: CartLine) => checks[l.id]?.priceCents ?? l.priceCents;
   const totals = new Map<string, number>();
   for (const l of lines) if (!isGone(checks[l.id])) totals.set(l.currency, (totals.get(l.currency) ?? 0) + price(l) * l.qty);
+  const unpriced = lines.some((l) => !isGone(checks[l.id]) && !price(l));
   const units = lines.filter((l) => !isGone(checks[l.id])).reduce((s, l) => s + l.qty, 0);
 
   // Only stores still in the cart count; a cart that changes keeps the stores already opened ticked.
@@ -124,25 +131,49 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
   }, [started]);
   const markDone = (it: CheckoutItem, via: string) => {
     setDone((d) => (d.includes(it.key) ? d : [...d, it.key]));
-    track("cart_checkout", { store: it.storeName, value: it.cents / 100, currency: it.currency, items: it.units, via });
+    track("cart_checkout", { store: it.storeName, value: it.cents / 100, currency: it.currency, items: it.units, via, kind: it.kind, paid: /ebay|tcgplayer|amazon|[?&]s=(ebay|tcgplayer|amazon)/i.test(it.url) });
   };
+  // One click tries every store. A browser that allows one tab per click opens the first and refuses the rest;
+  // then the drawer says how to allow pop-ups for this site once, and the same button opens the rest.
+  const [blockedTry, setBlockedTry] = useState(false);
+  const [again, setAgain] = useState(false); // pop-ups worked here before, so this is "blocked again"
+  const [help, setHelp] = useState<{ kind: ReturnType<typeof browserKind>; host: string }>({ kind: "chrome", host: "this site" });
+  useEffect(() => {
+    setAgain(readPopupMemory());
+    setHelp({ kind: browserKind(navigator.userAgent), host: location.host });
+  }, []);
+  // Inside the Android app there are no tabs: each store opens in its own browser sheet, one per tap, and the button then
+  // names the next store (lib/native.ts).
+  const [inApp, setInApp] = useState(false);
+  useEffect(() => setInApp(isNativeApp()), []);
   const checkout = () => {
-    // The first tab opens from this click; more only while the browser still counts the click as live.
+    if (inApp) {
+      const first = todo[0];
+      if (first) void openExternal(first.url).then((ok) => ok && markDone(first, "app"));
+      return;
+    }
     const r = openAll(todo);
-    for (const it of r.opened) markDone(it, "drawer");
+    for (const it of r.opened) markDone(it, blockedTry ? "drawer-retry" : "drawer");
+    if (r.opened.length > 1) {
+      writePopupMemory();
+      setAgain(true);
+    }
+    setBlockedTry(r.pending.length > 0);
+    track("cart_popups", { opened: r.opened.length, blocked: r.pending.length, kind: help.kind });
   };
+  const showHelp = blockedTry && todo.length > 0;
 
   // Portalled to <body>: the header has a backdrop-filter, which would otherwise become the containing block of a fixed drawer.
   if (!mounted) return null;
   return createPortal(
     <div className={`cd-root${open ? " is-open" : ""}`} aria-hidden={!open} {...(open ? {} : { inert: true })}>
       <div className="cd-backdrop" onClick={onClose} />
-      <div ref={panel} className="cd-panel" role="dialog" aria-modal="true" aria-label="Your cart">
+      <div ref={panel} className="cd-panel" role="dialog" aria-modal="true" aria-label="Your shortlist">
         <header className="cd-head">
           <h2>
-            Your cart{units > 0 && <span className="cd-count"> · {units} item{units === 1 ? "" : "s"}</span>}
+            Your shortlist{units > 0 && <span className="cd-count"> · {units} item{units === 1 ? "" : "s"}</span>}
           </h2>
-          <button ref={closeBtn} type="button" className="cd-x" onClick={onClose} aria-label="Close cart">
+          <button ref={closeBtn} type="button" className="cd-x" onClick={onClose} aria-label="Close shortlist">
             ×
           </button>
         </header>
@@ -150,8 +181,8 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
         {!lines.length ? (
           <div className="cd-empty">
             <CartIcon size={34} />
-            <p className="cd-strong">Your cart is empty</p>
-            <p>Tap Add to cart beside any store&apos;s price. Add from as many stores as you like and check out all of them in one go.</p>
+            <p className="cd-strong">Your shortlist is empty</p>
+            <p>Tap Save beside any store&apos;s price to keep it here. RiftCompare sells nothing: you buy at each store on its own site. Save from as many stores as you like and open all their checkouts in one go.</p>
             <button type="button" className="cd-btn" onClick={onClose}>
               Keep browsing
             </button>
@@ -159,6 +190,11 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
         ) : (
           <>
             <div className="cd-body">
+              <div className="cd-handoff" role="note">
+                {/* Said every time the drawer opens, not only when it is empty (owner's UX review, 2026-11-24, P1 12). */}
+                <p className="cd-handoff-lead">Prices you saved. RiftCompare sells nothing: you buy at each store on its own site, and we never take payment.</p>
+                <p>{checking ? "Checking prices and stock at each store… " : ""}Each store adds its own postage. Opening a Shopify store&apos;s checkout replaces anything already in your cart there.</p>
+              </div>
               {groups.map((g) => {
                 const sub = g.lines.filter((l) => !isGone(checks[l.id])).reduce((s, l) => s + price(l) * l.qty, 0);
                 const one = items.find((i) => i.key === `${g.key}#store`);
@@ -167,7 +203,7 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
                     <header>
                       <h3>{g.storeName}</h3>
                       <span>
-                        <b>{formatMoney(sub, g.currency)}</b> + postage
+                        {sub > 0 ? <><b>{formatMoney(sub, g.currency)}</b> + postage</> : <b>Price at the store</b>}
                       </span>
                     </header>
                     {one && one.units > 1 && <p className="cd-note">{one.units} items, one checkout at {g.storeName}</p>}
@@ -220,43 +256,29 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
                   </section>
                 );
               })}
-              <p className="cd-fine">
-                {checking ? "Checking prices and stock at each store… " : ""}Each store takes payment on its own site, never us, and adds its own postage. Opening a Shopify store&apos;s checkout replaces anything already in your cart there.
-              </p>
-              {items.length > 1 && (
-                <section ref={steps} className="cd-steps" aria-label="Checkout steps">
-                  <p className="cd-strong">
-                    {!started ? `${items.length} stores, one tab each` : todo.length ? `Opened ${doneKeys.length} of ${items.length} stores` : `All ${items.length} stores opened`}
-                  </p>
-                  {!started && <p className="cd-steps-note">Your browser opens one tab per tap, so after the first we&apos;ll keep your place and open the rest one tap at a time.</p>}
-                  <ol>
-                    {items.map((b) => {
-                      const isDone = doneKeys.includes(b.key);
-                      return (
-                        <li key={b.key} className={isDone ? "is-done" : undefined}>
-                          <span className="cd-step-name">
-                            {isDone ? "✓ " : ""}
-                            {b.label}
-                          </span>
-                          <a href={b.url} target="_blank" rel={b.rel} onClick={() => markDone(b, isDone ? "drawer-again" : "drawer-step")}>
-                            {isDone ? "Open again" : "Open"} ↗
-                          </a>
-                        </li>
-                      );
-                    })}
-                  </ol>
-                  {started && (
-                    <button type="button" className="cd-steps-reset" onClick={() => setDone([])}>
-                      Start over
-                    </button>
-                  )}
+              {items.length > 1 && !showHelp && !started && <p className="cd-steps-note">Each store opens in its own tab. If your browser asks, allow pop-ups for this site.</p>}
+              {items.length > 1 && showHelp && (
+                <section ref={steps} aria-label="Allow pop-ups">
+                  <div className="cd-popup" role="status">
+                    <p className="cd-strong">
+                      {doneKeys.length ? `Opened ${doneKeys.length} of ${items.length} stores. ` : "Your browser blocked the extra tabs, so nothing was opened yet. "}
+                      {again ? "Pop-ups look blocked again for this site." : `One quick step so all ${items.length} stores open at once: allow pop-ups for this site.`}
+                    </p>
+                    <ol>
+                      {popupSteps(help.kind, help.host).map((t) => (
+                        <li key={t}>{t}</li>
+                      ))}
+                      <li>Come back here and press “Try again”.</li>
+                    </ol>
+                    <p className="cd-steps-note">You only do this once.</p>
+                  </div>
                 </section>
               )}
             </div>
             <footer className="cd-foot">
               <div className="cd-total">
-                <span>Total before postage</span>
-                <b>{[...totals.entries()].map(([c, v]) => formatMoney(v, c)).join(" + ")}</b>
+                <span>Estimated total (before postage)</span>
+                <b>{[...totals.entries()].filter(([, v]) => v > 0).map(([c, v]) => formatMoney(v, c)).join(" + ") || "See each store"}{unpriced && [...totals.values()].some((v) => v > 0) ? " + unpriced" : ""}</b>
               </div>
               {items.length === 1 ? (
                 <a
@@ -268,15 +290,11 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
                 >
                   Check out at {items[0].storeName} ↗
                 </a>
-              ) : started && todo.length ? (
-                <a className="cd-btn" href={todo[0].url} target="_blank" rel={todo[0].rel} onClick={() => markDone(todo[0], "drawer-step")}>
-                  Open next: {todo[0].storeName} ({doneKeys.length + 1} of {items.length}) ↗
-                </a>
-              ) : started ? (
+              ) : started && !todo.length ? (
                 <p className="cd-alldone">All {items.length} stores are open. Finish paying in each tab.</p>
               ) : (
                 <button type="button" className="cd-btn" onClick={checkout} disabled={!items.length}>
-                  Check out {items.length} stores
+                  {inApp && todo[0] ? `Open ${todo[0].storeName}${todo.length > 1 ? `, then ${todo.length - 1} more` : ""}` : showHelp ? `Try again: open all ${todo.length} stores` : started ? `Open the other ${todo.length === 1 ? "store" : `${todo.length} stores`}` : `Check out ${items.length} stores`}
                 </button>
               )}
               <div className="cd-links2">

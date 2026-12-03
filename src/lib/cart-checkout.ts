@@ -70,38 +70,112 @@ export function buildCheckout(lines: CartLine[], checks: Checks, site: string, r
   return out;
 }
 
+/** The slice of a browser window `openAll` uses (injectable for tests). */
+export interface PopupWindow {
+  opener: unknown;
+  location: { href: string };
+  close: () => void;
+}
+
 /**
- * Open stores in their own tabs from the click that asked for it. A browser lets ONE click open
- * ONE tab (Chrome and Safari spend the click on the first; Firefox allows a few), so this opens
- * the first, then goes on only while the browser still counts the click as live
- * (`navigator.userActivation.isActive`) and the last open worked. It never fires a second open
- * the browser is going to block, so nobody sees a "blocked" warning. Whatever is left comes back
- * as `pending`, for the drawer's one-tap-per-store steps. `open` and `live` are injectable for tests.
+ * ALL the stores or NONE, from the one click (owner, 2026-11-18: "it either opens all the tabs or
+ * it doesn't"; the model is url-opener.com, which also closes what it opened when the browser
+ * refuses a later tab). Chrome, Safari and Firefox give one click ONE tab until the visitor allows
+ * pop-ups for the site (tested in Chrome 157 on dexcompare.io and on url-opener.com itself,
+ * 2026-11-18: both open one tab and block the rest; with pop-ups allowed, both open every tab).
+ * So: first open one blank tab per store, all inside the click. If the browser refuses any, close the
+ * blanks and return every store as `pending` (the refused try is what makes the browser show its
+ * "pop-up blocked" control, where "always allow" lives; no store was visited, nothing was clicked).
+ * If every blank opens, send each to its store's own tagged link. `open` is injectable for tests.
  */
 export function openAll(
   items: CheckoutItem[],
-  open: (url: string) => { opener: unknown } | null = (u) => window.open(u, "_blank"),
-  live: () => boolean = () => (typeof navigator !== "undefined" ? (navigator as Navigator & { userActivation?: { isActive: boolean } }).userActivation?.isActive ?? true : true),
+  open: () => PopupWindow | null = () => window.open("about:blank", "_blank") as PopupWindow | null,
 ): { opened: CheckoutItem[]; pending: CheckoutItem[] } {
-  const opened: CheckoutItem[] = [];
-  let i = 0;
-  for (; i < items.length; i++) {
-    if (i > 0 && !live()) break;
-    let w: { opener: unknown } | null = null;
+  const wins: PopupWindow[] = [];
+  for (let i = 0; i < items.length; i++) {
+    let w: PopupWindow | null = null;
     try {
-      w = open(items[i].url);
+      w = open();
     } catch {
       w = null;
     }
-    if (!w) break;
+    if (!w) {
+      for (const x of wins) {
+        try {
+          x.close();
+        } catch {
+          /* already gone */
+        }
+      }
+      return { opened: [], pending: items };
+    }
+    wins.push(w);
+  }
+  const opened: CheckoutItem[] = [];
+  items.forEach((it, i) => {
+    const w = wins[i];
     try {
       w.opener = null; // the store never gets a handle on our page
     } catch {
-      /* cross-origin: fine */
+      /* fine */
     }
-    opened.push(items[i]);
+    try {
+      w.location.href = it.url;
+      opened.push(it);
+    } catch {
+      try {
+        w.close();
+      } catch {
+        /* fine */
+      }
+    }
+  });
+  return { opened, pending: items.filter((it) => !opened.includes(it)) };
+}
+
+export type BrowserKind = "chrome" | "firefox" | "safari" | "ios" | "android";
+
+/** Which pop-up instructions to show. Chrome covers Edge, Brave and Opera, which share its blocked-pop-up icon. */
+export function browserKind(ua: string): BrowserKind {
+  if (/iphone|ipad|ipod/i.test(ua)) return "ios";
+  if (/android/i.test(ua)) return "android";
+  if (/firefox|fxios/i.test(ua)) return "firefox";
+  if (/safari/i.test(ua) && !/chrome|chromium|crios|edg|opr\//i.test(ua)) return "safari";
+  return "chrome";
+}
+
+/** The exact steps for allowing pop-ups for this site, plain words, in the browser's own labels. */
+export function popupSteps(kind: BrowserKind, host: string): string[] {
+  switch (kind) {
+    case "firefox":
+      return ["Click Options on the yellow bar under the toolbar (or the blocked icon at the right of the address bar).", `Choose “Allow pop-ups for ${host}”.`];
+    case "safari":
+      return ["In the menu bar choose Safari, then Settings for This Website.", "Set Pop-up Windows to Allow."];
+    case "ios":
+      return ["Open the Settings app, then Safari (on newer iPhones: Apps, then Safari).", "Turn off Block Pop-ups."];
+    case "android":
+      return ["Tap “Pop-up blocked” at the bottom of the page (or the icon in the address bar).", "Choose Always show pop-ups from this site."];
+    default:
+      return ["Click the pop-up blocked icon at the right end of the address bar (a small window with a red cross).", `Choose “Always allow pop-ups and redirects from ${host}”, then Done.`];
   }
-  return { opened, pending: items.slice(i) };
+}
+
+const POPUP_KEY = "ce_popups_v1";
+/** Remembered when one click opened several tabs, so a later block reads as "blocked again", not a first-time ask. */
+export function readPopupMemory(): boolean {
+  try {
+    return window.localStorage.getItem(POPUP_KEY) === "all";
+  } catch {
+    return false;
+  }
+}
+export function writePopupMemory() {
+  try {
+    window.localStorage.setItem(POPUP_KEY, "all");
+  } catch {
+    /* private mode: fine */
+  }
 }
 
 /** Re-check each Shopify line's live price and stock from the store itself (CORS-open, no function of ours). */

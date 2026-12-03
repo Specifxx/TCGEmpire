@@ -1,0 +1,51 @@
+name: Discord server graphics
+
+# Uploads custom emoji, Penny stickers and (deals) the icon from social/discord-assets/<server>/ (owner, 2026-12-03;
+# scripts/discord-assets.ts). Season: xmas until 27 Dec, plain after; "yes" to replace swaps existing ones.
+
+on:
+  workflow_dispatch:
+    inputs:
+      server:
+        description: "hub or deals"
+        required: true
+        default: hub
+        type: choice
+        options: [hub, deals]
+      guild:
+        description: "the deals server's id (deals only)"
+        required: false
+        default: ""
+      season:
+        description: "auto, xmas or plain"
+        required: false
+        default: auto
+        type: choice
+        options: [auto, xmas, plain]
+      replace:
+        description: "replace existing emoji and stickers with this season's (yes/no)"
+        required: false
+        default: "no"
+        type: choice
+        options: ["no", "yes"]
+
+permissions:
+  contents: read
+
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Upload graphics
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          SERVER: ${{ inputs.server }}
+          GUILD: ${{ inputs.guild }}
+          SEASON: ${{ inputs.season }}
+          REPLACE: ${{ inputs.replace }}
+        run: npx -y tsx scripts/discord-assets.ts

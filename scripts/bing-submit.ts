@@ -58,6 +58,8 @@ export const TARGETS: { host: string; repo: string }[] = [
   { host: "lorcanacompare.com", repo: "Specifxx/lorcanacompare" },
   { host: "ygocompare.com", repo: "Specifxx/ygocompare" },
   { host: "cyberpunkcompare.com", repo: "Specifxx/cyberpunkcompare" },
+  // TCG Prices, the flagship (owner, 2026-11-29: "we need to get tcgprices to blow up"): Bing held 3 of its pages on 23 Nov.
+  { host: "tcgprices.app", repo: "Specifxx/tcgcompare" },
 ];
 export const NEVER_HOSTS = ["dexcompare.app", "dexcompare.io", "compareempire.com"];
 

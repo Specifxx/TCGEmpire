@@ -1,0 +1,5971 @@
+{
+ "month": "2026-11",
+ "basis": "For each sealed product in each market, on each UTC day of the month: the store or stores with the lowest in-stock price, counted only when two or more stores had it in stock that day. Store prices only (no eBay, TCGplayer or Cardmarket), in the market's own currency.",
+ "days": [
+  "2026-11-01",
+  "2026-11-02",
+  "2026-11-03",
+  "2026-11-04",
+  "2026-11-05",
+  "2026-11-06",
+  "2026-11-07",
+  "2026-11-08",
+  "2026-11-09",
+  "2026-11-10",
+  "2026-11-11",
+  "2026-11-12",
+  "2026-11-13",
+  "2026-11-14",
+  "2026-11-15",
+  "2026-11-16",
+  "2026-11-17",
+  "2026-11-18",
+  "2026-11-19",
+  "2026-11-20",
+  "2026-11-21",
+  "2026-11-22",
+  "2026-11-23",
+  "2026-11-24",
+  "2026-11-26",
+  "2026-11-27",
+  "2026-11-28",
+  "2026-11-29",
+  "2026-11-30"
+ ],
+ "products": {
+  "giftoftheriftbundle": {
+   "title": "Riftbound: League of Legends TCG: Gift of the Rift Bundle – English (PREORDER)",
+   "productType": "Bundle"
+  },
+  "LGC|Booster Box": {
+   "title": "Legacy Booster Box",
+   "productType": "Booster Box"
+  },
+  "LGC|Booster Case": {
+   "title": "Legacy Booster Case",
+   "productType": "Booster Case"
+  },
+  "LGC|Booster Pack": {
+   "title": "Legacy Booster Pack",
+   "productType": "Booster Pack"
+  },
+  "LGC|Bundle": {
+   "title": "Legacy Bundle",
+   "productType": "Bundle"
+  },
+  "LGC|Champion Deck": {
+   "title": "Legacy Champion Deck",
+   "productType": "Champion Deck"
+  },
+  "LGC|Champion Deck (Ashe)": {
+   "title": "Legacy Champion Deck (Ashe)",
+   "productType": "Champion Deck (Ashe)"
+  },
+  "LGC|Champion Deck (Garen)": {
+   "title": "Legacy Champion Deck (Garen)",
+   "productType": "Champion Deck (Garen)"
+  },
+  "LGC|Champion Deck (Lux)": {
+   "title": "Legacy Champion Deck (Lux)",
+   "productType": "Champion Deck (Lux)"
+  },
+  "LGC|Champion Deck (Tryndamere)": {
+   "title": "Legacy Champion Deck (Tryndamere)",
+   "productType": "Champion Deck (Tryndamere)"
+  },
+  "LGC|Pre-Rift Kit": {
+   "title": "Legacy Pre-Rift Kit",
+   "productType": "Pre-Rift Kit"
+  },
+  "LGC|Proving Grounds 2nd Edition": {
+   "title": "Legacy Proving Grounds 2nd Edition",
+   "productType": "Proving Grounds 2nd Edition"
+  },
+  "OGN|Booster Box": {
+   "title": "Origins Booster Box",
+   "productType": "Booster Box"
+  },
+  "OGN|Booster Case": {
+   "title": "Origins Booster Case",
+   "productType": "Booster Case"
+  },
+  "OGN|Booster Pack": {
+   "title": "Origins Booster Pack",
+   "productType": "Booster Pack"
+  },
+  "OGN|Champion Deck": {
+   "title": "Origins Champion Deck",
+   "productType": "Champion Deck"
+  },
+  "OGN|Champion Deck (Jinx)": {
+   "title": "Origins Champion Deck (Jinx)",
+   "productType": "Champion Deck (Jinx)"
+  },
+  "OGN|Champion Deck (Lee Sin)": {
+   "title": "Origins Champion Deck (Lee Sin)",
+   "productType": "Champion Deck (Lee Sin)"
+  },
+  "OGN|Champion Deck (Viktor)": {
+   "title": "Origins Champion Deck (Viktor)",
+   "productType": "Champion Deck (Viktor)"
+  },
+  "OGN|Sleeved Booster": {
+   "title": "Origins Sleeved Booster",
+   "productType": "Sleeved Booster"
+  },
+  "OGS|Proving Grounds": {
+   "title": "Proving Grounds",
+   "productType": "Proving Grounds"
+  },
+  "RAD|Booster Box": {
+   "title": "Radiance Booster Box",
+   "productType": "Booster Box"
+  },
+  "RAD|Booster Case": {
+   "title": "Radiance Booster Case",
+   "productType": "Booster Case"
+  },
+  "RAD|Booster Pack": {
+   "title": "Radiance Booster Pack",
+   "productType": "Booster Pack"
+  },
+  "RAD|Bundle": {
+   "title": "Radiance Vault Bundle",
+   "productType": "Bundle"
+  },
+  "RAD|Pre-Rift Kit": {
+   "title": "Radiance Pre-Rift Kit",
+   "productType": "Pre-Rift Kit"
+  },
+  "RAD|Showdown Decks": {
+   "title": "Radiance Showdown Decks",
+   "productType": "Showdown Decks"
+  },
+  "RAD|Showdown Decks Display": {
+   "title": "Radiance Showdown Decks Display",
+   "productType": "Showdown Decks Display"
+  },
+  "REC|Booster Box": {
+   "title": "The Reckoning Booster Box",
+   "productType": "Booster Box"
+  },
+  "REC|Booster Case": {
+   "title": "The Reckoning Booster Case",
+   "productType": "Booster Case"
+  },
+  "REC|Bundle": {
+   "title": "The Reckoning Bundle",
+   "productType": "Bundle"
+  },
+  "REC|Champion Deck": {
+   "title": "The Reckoning Champion Deck",
+   "productType": "Champion Deck"
+  },
+  "REC|Champion Deck (Shyvana)": {
+   "title": "The Reckoning Champion Deck (Shyvana)",
+   "productType": "Champion Deck (Shyvana)"
+  },
+  "REC|Champion Deck (Vayne)": {
+   "title": "The Reckoning Champion Deck (Vayne)",
+   "productType": "Champion Deck (Vayne)"
+  },
+  "riftboundchampiondeckvi": {
+   "title": "Riftbound Champion Deck: Vi",
+   "productType": "Champion Deck (Vi)"
+  },
+  "riftboundleagueoflegendstcgevelynnvssera": {
+   "title": "Riftbound: League of Legends TCG - Evelynn vs Seraphine Showdown Decks",
+   "productType": "Showdown Decks"
+  },
+  "riftboundshowdowndeckevelynnvsseraphine": {
+   "title": "RIFTBOUND SHOWDOWN DECK - EVELYNN VS SERAPHINE",
+   "productType": "Showdown Decks"
+  },
+  "secretgardenbox": {
+   "title": "Riftbound: League of Legends TCG – Secret Garden Gift Box (chinesisch) – Ivern, Lillia & Poro Promos",
+   "productType": "Bundle"
+  },
+  "SFD|Booster Box": {
+   "title": "Spiritforged Booster Box",
+   "productType": "Booster Box"
+  },
+  "SFD|Booster Case": {
+   "title": "Spiritforged Booster Case",
+   "productType": "Booster Case"
+  },
+  "SFD|Booster Pack": {
+   "title": "Spiritforged Booster Pack",
+   "productType": "Booster Pack"
+  },
+  "SFD|Champion Deck": {
+   "title": "Spiritforged Champion Deck",
+   "productType": "Champion Deck"
+  },
+  "SFD|Champion Deck (Fiora)": {
+   "title": "Spiritforged Champion Deck (Fiora)",
+   "productType": "Champion Deck (Fiora)"
+  },
+  "SFD|Champion Deck (Fiora) Display": {
+   "title": "Spiritforged Champion Deck (Fiora) Display",
+   "productType": "Champion Deck (Fiora) Display"
+  },
+  "SFD|Champion Deck (Rumble)": {
+   "title": "Spiritforged Champion Deck (Rumble)",
+   "productType": "Champion Deck (Rumble)"
+  },
+  "SFD|Champion Deck (Rumble) Display": {
+   "title": "Spiritforged Champion Deck (Rumble) Display",
+   "productType": "Champion Deck (Rumble) Display"
+  },
+  "SFD|Pre-Rift Kit": {
+   "title": "Spiritforged Pre-Rift Kit",
+   "productType": "Pre-Rift Kit"
+  },
+  "UNL|Booster Box": {
+   "title": "Unleashed Booster Box",
+   "productType": "Booster Box"
+  },
+  "UNL|Booster Case": {
+   "title": "Unleashed Booster Case",
+   "productType": "Booster Case"
+  },
+  "UNL|Booster Pack": {
+   "title": "Unleashed Booster Pack",
+   "productType": "Booster Pack"
+  },
+  "UNL|Bundle": {
+   "title": "Unleashed Bundle",
+   "productType": "Bundle"
+  },
+  "UNL|Champion Deck": {
+   "title": "Unleashed Champion Deck",
+   "productType": "Champion Deck"
+  },
+  "UNL|Champion Deck (Vex)": {
+   "title": "Unleashed Champion Deck (Vex)",
+   "productType": "Champion Deck (Vex)"
+  },
+  "UNL|Champion Deck (Vex) Display": {
+   "title": "Unleashed Champion Deck (Vex) Display",
+   "productType": "Champion Deck (Vex) Display"
+  },
+  "UNL|Champion Deck (Vi)": {
+   "title": "Unleashed Champion Deck (Vi)",
+   "productType": "Champion Deck (Vi)"
+  },
+  "UNL|Champion Deck (Vi) Display": {
+   "title": "Unleashed Champion Deck (Vi) Display",
+   "productType": "Champion Deck (Vi) Display"
+  },
+  "UNL|Pre-Rift Kit": {
+   "title": "Unleashed Pre-Rift Kit",
+   "productType": "Pre-Rift Kit"
+  },
+  "UNL|Starter Set": {
+   "title": "Unleashed Starter Set",
+   "productType": "Starter Set"
+  },
+  "VEN|Booster Box": {
+   "title": "Vendetta Booster Box",
+   "productType": "Booster Box"
+  },
+  "VEN|Booster Case": {
+   "title": "Vendetta Booster Case",
+   "productType": "Booster Case"
+  },
+  "VEN|Booster Pack": {
+   "title": "Vendetta Booster Pack",
+   "productType": "Booster Pack"
+  },
+  "VEN|Bundle": {
+   "title": "Vendetta Bundle",
+   "productType": "Bundle"
+  },
+  "VEN|Pre-Rift Kit": {
+   "title": "Vendetta Pre-Rift Kit",
+   "productType": "Pre-Rift Kit"
+  },
+  "VEN|Showdown Decks": {
+   "title": "Vendetta Showdown Decks",
+   "productType": "Showdown Decks"
+  },
+  "VEN|Showdown Decks Display": {
+   "title": "Vendetta Showdown Decks Display",
+   "productType": "Showdown Decks Display"
+  },
+  "VEN|Sleeved Booster": {
+   "title": "Vendetta Sleeved Booster",
+   "productType": "Sleeved Booster"
+  }
+ },
+ "stores": {
+  "3mana": {
+   "name": "3 Mana",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "VEN|Booster Box": 14
+   }
+  },
+  "4gsgames": {
+   "name": "4GS Games",
+   "country": "US",
+   "wins": {
+    "UNL|Champion Deck (Vex)": 5
+   },
+   "contested": {
+    "UNL|Champion Deck (Vex)": 5,
+    "VEN|Booster Box": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "6ixtcgsmarkham": {
+   "name": "The6ixtcgsMarkham",
+   "country": "CA",
+   "wins": {
+    "SFD|Booster Box": 1,
+    "REC|Booster Box": 5,
+    "LGC|Pre-Rift Kit": 4
+   },
+   "contested": {
+    "VEN|Booster Box": 8,
+    "SFD|Booster Box": 6,
+    "REC|Booster Box": 5,
+    "LGC|Pre-Rift Kit": 4,
+    "SFD|Booster Case": 1
+   }
+  },
+  "abbyboardwalk": {
+   "name": "Abby Boardwalk",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Bundle": 15,
+    "VEN|Pre-Rift Kit": 5,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "abyssgamestore": {
+   "name": "Abyss Game Store",
+   "country": "CA",
+   "wins": {
+    "giftoftheriftbundle": 2,
+    "RAD|Booster Box": 4
+   },
+   "contested": {
+    "RAD|Booster Box": 29,
+    "RAD|Booster Pack": 27,
+    "RAD|Showdown Decks": 29,
+    "VEN|Showdown Decks": 29,
+    "RAD|Bundle": 17,
+    "giftoftheriftbundle": 2
+   }
+  },
+  "acecollectibles": {
+   "name": "Ace Collectibles",
+   "country": "AU",
+   "wins": {
+    "RAD|Bundle": 2,
+    "SFD|Champion Deck (Fiora) Display": 29,
+    "SFD|Champion Deck (Rumble) Display": 29,
+    "UNL|Champion Deck (Vex) Display": 29,
+    "UNL|Champion Deck (Vi) Display": 29
+   },
+   "contested": {
+    "OGN|Champion Deck (Jinx)": 29,
+    "OGS|Proving Grounds": 29,
+    "RAD|Booster Box": 29,
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks Display": 29,
+    "SFD|Champion Deck (Fiora) Display": 29,
+    "SFD|Champion Deck (Rumble) Display": 29,
+    "UNL|Booster Box": 29,
+    "UNL|Champion Deck (Vex) Display": 29,
+    "UNL|Champion Deck (Vi) Display": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Showdown Decks": 29,
+    "SFD|Booster Box": 14
+   }
+  },
+  "adventurers": {
+   "name": "The Adventurers Guild",
+   "country": "AU",
+   "wins": {},
+   "contested": {
+    "OGN|Champion Deck (Jinx)": 29,
+    "OGN|Champion Deck (Viktor)": 29,
+    "OGS|Proving Grounds": 29,
+    "UNL|Champion Deck (Vex)": 29,
+    "UNL|Champion Deck (Vi)": 29
+   }
+  },
+  "aiegames": {
+   "name": "Aie Games",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "RAD|Showdown Decks": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "alchemistsrefuge": {
+   "name": "Alchemist's Refuge",
+   "country": "US",
+   "wins": {
+    "LGC|Pre-Rift Kit": 2
+   },
+   "contested": {
+    "LGC|Pre-Rift Kit": 2,
+    "OGN|Booster Pack": 5,
+    "OGS|Proving Grounds": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "UNL|Pre-Rift Kit": 2,
+    "VEN|Booster Pack": 5,
+    "VEN|Bundle": 5,
+    "VEN|Pre-Rift Kit": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "allyoucanplay": {
+   "name": "All You Can Play",
+   "country": "EU",
+   "wins": {
+    "giftoftheriftbundle": 1
+   },
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Booster Pack": 5,
+    "RAD|Showdown Decks": 5,
+    "SFD|Booster Box": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "giftoftheriftbundle": 2
+   }
+  },
+  "altf4": {
+   "name": "Alt F4",
+   "country": "CA",
+   "wins": {
+    "VEN|Booster Case": 2,
+    "OGN|Booster Box": 2
+   },
+   "contested": {
+    "OGN|Booster Pack": 29,
+    "SFD|Booster Box": 24,
+    "SFD|Booster Pack": 29,
+    "SFD|Champion Deck (Rumble)": 24,
+    "UNL|Booster Pack": 29,
+    "UNL|Champion Deck (Vi)": 24,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Case": 17,
+    "VEN|Showdown Decks": 24,
+    "LGC|Booster Box": 5,
+    "OGN|Booster Box": 2,
+    "RAD|Booster Pack": 5,
+    "VEN|Booster Pack": 5
+   }
+  },
+  "alwaysgames": {
+   "name": "Always Games",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 11,
+    "OGN|Booster Pack": 29
+   }
+  },
+  "amusengames": {
+   "name": "Amuse N Games",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "animealley": {
+   "name": "Anime Alley",
+   "country": "CA",
+   "wins": {
+    "VEN|Booster Pack": 2
+   },
+   "contested": {
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 28
+   }
+  },
+  "animetcg": {
+   "name": "Anime TCG.net",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 5,
+    "OGN|Champion Deck (Jinx)": 5,
+    "SFD|Booster Box": 5,
+    "SFD|Champion Deck (Rumble)": 5,
+    "UNL|Booster Box": 5,
+    "UNL|Bundle": 5,
+    "VEN|Booster Box": 5
+   }
+  },
+  "ateliertcg": {
+   "name": "L'Atelier TCG",
+   "country": "CA",
+   "wins": {
+    "SFD|Booster Box": 24,
+    "VEN|Booster Box": 1,
+    "VEN|Booster Pack": 1,
+    "OGN|Booster Box": 5,
+    "RAD|Bundle": 6,
+    "UNL|Booster Box": 4,
+    "OGN|Booster Pack": 2,
+    "LGC|Bundle": 11,
+    "LGC|Proving Grounds 2nd Edition": 11,
+    "REC|Bundle": 11,
+    "LGC|Booster Box": 9,
+    "LGC|Champion Deck": 5,
+    "SFD|Booster Pack": 4
+   },
+   "contested": {
+    "OGN|Booster Box": 29,
+    "OGN|Booster Pack": 29,
+    "RAD|Booster Box": 29,
+    "RAD|Booster Pack": 29,
+    "RAD|Bundle": 9,
+    "SFD|Booster Box": 29,
+    "SFD|Booster Pack": 29,
+    "UNL|Booster Box": 29,
+    "UNL|Booster Pack": 29,
+    "VEN|Booster Box": 22,
+    "VEN|Booster Pack": 22,
+    "VEN|Bundle": 1,
+    "VEN|Showdown Decks": 22,
+    "LGC|Booster Box": 11,
+    "LGC|Bundle": 11,
+    "LGC|Proving Grounds 2nd Edition": 11,
+    "REC|Booster Box": 11,
+    "REC|Bundle": 11,
+    "RAD|Showdown Decks Display": 9,
+    "LGC|Champion Deck": 5
+   }
+  },
+  "atlantiscomics": {
+   "name": "Atlantis Games & Comics Norfolk",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Booster Pack": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "atomilicollectables": {
+   "name": "ATOMILI COLLECTABLES",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Showdown Decks": 5
+   }
+  },
+  "axionnow": {
+   "name": "Axion Now",
+   "country": "UK",
+   "wins": {},
+   "contested": {
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Showdown Decks": 29,
+    "SFD|Booster Box": 6,
+    "RAD|Booster Box": 2
+   }
+  },
+  "azcardtrading": {
+   "name": "AZ Card  & Games",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "OGS|Proving Grounds": 5,
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 5,
+    "RAD|Pre-Rift Kit": 5,
+    "UNL|Pre-Rift Kit": 5,
+    "VEN|Booster Box": 5
+   }
+  },
+  "bananagames": {
+   "name": "Banana Games & Hobby",
+   "country": "CA",
+   "wins": {
+    "LGC|Booster Box": 3,
+    "VEN|Showdown Decks Display": 18,
+    "LGC|Bundle": 17,
+    "UNL|Booster Box": 9,
+    "VEN|Booster Box": 10,
+    "REC|Bundle": 7,
+    "LGC|Champion Deck (Garen)": 13,
+    "LGC|Champion Deck (Tryndamere)": 13,
+    "REC|Booster Box": 7,
+    "VEN|Booster Pack": 11,
+    "RAD|Booster Case": 2
+   },
+   "contested": {
+    "LGC|Booster Box": 29,
+    "SFD|Booster Box": 26,
+    "SFD|Booster Pack": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Booster Box": 23,
+    "UNL|Booster Pack": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Bundle": 29,
+    "VEN|Showdown Decks Display": 29,
+    "LGC|Bundle": 17,
+    "RAD|Booster Box": 9,
+    "RAD|Booster Pack": 5,
+    "REC|Booster Box": 18,
+    "REC|Bundle": 18,
+    "LGC|Champion Deck (Garen)": 13,
+    "LGC|Champion Deck (Tryndamere)": 13,
+    "RAD|Booster Case": 9,
+    "giftoftheriftbundle": 6
+   }
+  },
+  "battlebearkl": {
+   "name": "Battle Bear Kaiserslautern",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "RAD|Pre-Rift Kit": 1
+   }
+  },
+  "beardycards": {
+   "name": "BeardyCards",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Pack": 11,
+    "RAD|Booster Box": 29,
+    "RAD|Booster Pack": 29,
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "bentogaming": {
+   "name": "Bento Gaming",
+   "country": "CA",
+   "wins": {
+    "VEN|Booster Box": 4
+   },
+   "contested": {
+    "OGN|Booster Box": 29,
+    "OGS|Proving Grounds": 29,
+    "RAD|Showdown Decks": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Showdown Decks": 29,
+    "RAD|Booster Box": 1
+   }
+  },
+  "blacklistcards": {
+   "name": "Blacklist Cards",
+   "country": "AU",
+   "wins": {},
+   "contested": {
+    "UNL|Booster Box": 9,
+    "VEN|Booster Box": 29,
+    "SFD|Booster Box": 20
+   }
+  },
+  "blackrosehobbies": {
+   "name": "Black Rose Hobbies",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 1,
+    "VEN|Booster Box": 8,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "blackvaultgaming": {
+   "name": "Black Vault Gaming",
+   "country": "US",
+   "wins": {
+    "UNL|Champion Deck (Vex)": 7
+   },
+   "contested": {
+    "RAD|Booster Box": 23,
+    "RAD|Booster Pack": 29,
+    "RAD|Showdown Decks": 29,
+    "SFD|Booster Pack": 17,
+    "UNL|Champion Deck (Vex)": 12,
+    "VEN|Booster Pack": 28,
+    "VEN|Showdown Decks": 29,
+    "RAD|Bundle": 10,
+    "OGN|Booster Pack": 4
+   }
+  },
+  "bluemistcollectibles": {
+   "name": "Blue Mist",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGS|Proving Grounds": 5,
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "boardsandswords": {
+   "name": "Boards & Swords",
+   "country": "UK",
+   "wins": {},
+   "contested": {
+    "OGN|Champion Deck (Lee Sin)": 29,
+    "SFD|Champion Deck (Rumble)": 29
+   }
+  },
+  "boosterpackcards": {
+   "name": "Booster Pack Cards",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Pack": 5,
+    "SFD|Booster Pack": 5,
+    "UNL|Booster Box": 5,
+    "UNL|Booster Pack": 5,
+    "VEN|Booster Box": 5,
+    "VEN|Booster Pack": 5
+   }
+  },
+  "boutiquelapioche": {
+   "name": "La Pioche",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 29,
+    "OGN|Booster Pack": 29,
+    "OGN|Champion Deck (Lee Sin)": 29,
+    "OGS|Proving Grounds": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 25
+   }
+  },
+  "boutiquelechevalier": {
+   "name": "Le Chevalier",
+   "country": "CA",
+   "wins": {
+    "RAD|Booster Box": 1,
+    "UNL|Champion Deck (Vi)": 5
+   },
+   "contested": {
+    "RAD|Showdown Decks": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Showdown Decks": 29,
+    "RAD|Booster Box": 5
+   }
+  },
+  "brickandboardgames": {
+   "name": "Brick & Board Games and Cards",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 2,
+    "RAD|Booster Pack": 5,
+    "SFD|Booster Pack": 5,
+    "UNL|Booster Box": 2,
+    "VEN|Booster Box": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "brints": {
+   "name": "Brints Collectibles",
+   "country": "SG",
+   "wins": {
+    "OGN|Champion Deck (Lee Sin)": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "VEN|Booster Box": 6,
+    "LGC|Booster Box": 2
+   },
+   "contested": {
+    "OGN|Champion Deck (Lee Sin)": 29,
+    "SFD|Booster Box": 4,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Booster Box": 4,
+    "VEN|Booster Box": 29,
+    "LGC|Booster Box": 2,
+    "LGC|Bundle": 2
+   }
+  },
+  "cadetstoys": {
+   "name": "Cadets Toys and Comics",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 2,
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 5,
+    "VEN|Booster Box": 2
+   }
+  },
+  "cardboardhero": {
+   "name": "Cardboard Hero",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 3,
+    "RAD|Booster Pack": 29,
+    "RAD|Showdown Decks": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "cardbot": {
+   "name": "Cardbot",
+   "country": "AU",
+   "wins": {},
+   "contested": {
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "UNL|Booster Box": 21
+   }
+  },
+  "cardbrawlers": {
+   "name": "Card Brawlers",
+   "country": "CA",
+   "wins": {
+    "giftoftheriftbundle": 1
+   },
+   "contested": {
+    "RAD|Showdown Decks": 29,
+    "UNL|Champion Deck (Vi)": 24,
+    "VEN|Booster Box": 5,
+    "giftoftheriftbundle": 1
+   }
+  },
+  "cardcaster": {
+   "name": "Card Caster Games",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 29,
+    "RAD|Booster Pack": 29,
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks": 29,
+    "SFD|Booster Box": 29,
+    "SFD|Booster Pack": 7,
+    "UNL|Booster Box": 16,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Bundle": 29,
+    "VEN|Showdown Decks": 29,
+    "LGC|Booster Box": 12,
+    "OGN|Booster Box": 12,
+    "giftoftheriftbundle": 6
+   }
+  },
+  "cardcooptcg": {
+   "name": "The Card Coop",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Showdown Decks": 5,
+    "SFD|Champion Deck": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "cardcosmos": {
+   "name": "CardCosmos",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 1,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5
+   }
+  },
+  "carddynasty": {
+   "name": "Card Dynasty",
+   "country": "CA",
+   "wins": {
+    "RAD|Showdown Decks": 21,
+    "UNL|Champion Deck (Vi)": 26,
+    "giftoftheriftbundle": 4,
+    "REC|Champion Deck (Shyvana)": 5,
+    "REC|Champion Deck (Vayne)": 5,
+    "SFD|Booster Case": 1,
+    "UNL|Booster Box": 3,
+    "UNL|Booster Pack": 4,
+    "RAD|Booster Case": 3,
+    "SFD|Booster Box": 2
+   },
+   "contested": {
+    "LGC|Booster Box": 29,
+    "OGN|Booster Box": 29,
+    "OGN|Booster Pack": 29,
+    "OGS|Proving Grounds": 29,
+    "RAD|Booster Box": 9,
+    "RAD|Booster Pack": 28,
+    "RAD|Bundle": 1,
+    "RAD|Showdown Decks": 25,
+    "SFD|Booster Pack": 9,
+    "SFD|Champion Deck (Rumble)": 8,
+    "UNL|Booster Pack": 7,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Case": 2,
+    "VEN|Booster Pack": 28,
+    "LGC|Pre-Rift Kit": 25,
+    "LGC|Proving Grounds 2nd Edition": 13,
+    "REC|Booster Box": 13,
+    "REC|Bundle": 13,
+    "giftoftheriftbundle": 11,
+    "REC|Champion Deck (Shyvana)": 5,
+    "REC|Champion Deck (Vayne)": 5,
+    "RAD|Booster Case": 4,
+    "REC|Booster Case": 4,
+    "SFD|Booster Box": 4,
+    "SFD|Booster Case": 1,
+    "UNL|Booster Box": 3
+   }
+  },
+  "cardfathertcg": {
+   "name": "Card Father TCG",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "VEN|Showdown Decks": 29,
+    "VEN|Pre-Rift Kit": 5
+   }
+  },
+  "cardgazer": {
+   "name": "Cardgazer TCG",
+   "country": "EU",
+   "wins": {
+    "RAD|Showdown Decks": 5
+   },
+   "contested": {
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5
+   }
+  },
+  "cardgoblin": {
+   "name": "Card Goblin",
+   "country": "UK",
+   "wins": {
+    "OGS|Proving Grounds": 1,
+    "RAD|Booster Pack": 6
+   },
+   "contested": {
+    "OGS|Proving Grounds": 9,
+    "RAD|Booster Pack": 6
+   }
+  },
+  "cardhorizon": {
+   "name": "Card Horizon",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 5,
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "SFD|Booster Box": 5,
+    "VEN|Booster Box": 5,
+    "VEN|Booster Pack": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "cardhub": {
+   "name": "The Card Hub Australia",
+   "country": "AU",
+   "wins": {},
+   "contested": {
+    "VEN|Booster Box": 29,
+    "VEN|Bundle": 29,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "cardsbeyond": {
+   "name": "Cards Beyond",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "SFD|Booster Box": 24,
+    "VEN|Booster Box": 4,
+    "VEN|Bundle": 29,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "cardshopnear": {
+   "name": "Card Shop Near Me",
+   "country": "US",
+   "wins": {
+    "RAD|Bundle": 2,
+    "VEN|Booster Box": 2
+   },
+   "contested": {
+    "OGN|Booster Pack": 5,
+    "RAD|Bundle": 2,
+    "SFD|Booster Pack": 5,
+    "UNL|Booster Pack": 5,
+    "VEN|Booster Box": 5,
+    "VEN|Booster Pack": 5
+   }
+  },
+  "cardshq": {
+   "name": "CardsHQ",
+   "country": "US",
+   "wins": {
+    "OGN|Sleeved Booster": 5,
+    "UNL|Champion Deck": 5
+   },
+   "contested": {
+    "OGN|Sleeved Booster": 5,
+    "RAD|Booster Box": 5,
+    "RAD|Booster Pack": 5,
+    "RAD|Pre-Rift Kit": 3,
+    "RAD|Showdown Decks": 5,
+    "SFD|Champion Deck": 5,
+    "UNL|Champion Deck": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "cardsnmo": {
+   "name": "Cards N MO",
+   "country": "US",
+   "wins": {
+    "UNL|Champion Deck (Vi)": 7,
+    "VEN|Showdown Decks": 2,
+    "SFD|Booster Box": 4,
+    "VEN|Pre-Rift Kit": 4,
+    "VEN|Booster Pack": 5,
+    "UNL|Booster Box": 2
+   },
+   "contested": {
+    "OGN|Booster Pack": 12,
+    "OGS|Proving Grounds": 12,
+    "SFD|Booster Box": 5,
+    "SFD|Champion Deck (Fiora)": 12,
+    "SFD|Champion Deck (Rumble)": 12,
+    "UNL|Booster Box": 12,
+    "UNL|Booster Pack": 12,
+    "UNL|Champion Deck (Vex)": 5,
+    "UNL|Champion Deck (Vi)": 12,
+    "UNL|Pre-Rift Kit": 12,
+    "VEN|Booster Box": 9,
+    "VEN|Booster Pack": 12,
+    "VEN|Bundle": 12,
+    "VEN|Pre-Rift Kit": 12,
+    "VEN|Showdown Decks": 12,
+    "OGN|Champion Deck (Lee Sin)": 6,
+    "SFD|Pre-Rift Kit": 6,
+    "OGN|Champion Deck (Viktor)": 5
+   }
+  },
+  "cardsplace": {
+   "name": "Cardsplace",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "OGN|Champion Deck (Lee Sin)": 5,
+    "OGS|Proving Grounds": 5,
+    "RAD|Booster Pack": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "SFD|Booster Pack": 5,
+    "SFD|Champion Deck (Fiora)": 5,
+    "SFD|Champion Deck (Rumble)": 5,
+    "VEN|Booster Box": 5,
+    "VEN|Booster Pack": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "cardyx": {
+   "name": "CardyX",
+   "country": "EU",
+   "wins": {
+    "UNL|Booster Pack": 4
+   },
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Booster Pack": 5,
+    "RAD|Showdown Decks": 5,
+    "SFD|Booster Pack": 5,
+    "UNL|Booster Box": 5,
+    "UNL|Booster Pack": 5,
+    "VEN|Booster Box": 5,
+    "VEN|Booster Pack": 5,
+    "VEN|Showdown Decks": 5,
+    "SFD|Booster Box": 3
+   }
+  },
+  "cartesleo": {
+   "name": "Cartes Léo",
+   "country": "CA",
+   "wins": {
+    "OGN|Booster Box": 1,
+    "RAD|Booster Box": 6,
+    "VEN|Booster Box": 1,
+    "VEN|Booster Pack": 11
+   },
+   "contested": {
+    "OGN|Booster Box": 4,
+    "RAD|Booster Box": 29,
+    "RAD|Booster Pack": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Showdown Decks": 6,
+    "VEN|Booster Pack": 23,
+    "SFD|Booster Box": 6
+   }
+  },
+  "cartessportivesrivesud": {
+   "name": "Cartes Sportives Rive Sud",
+   "country": "CA",
+   "wins": {
+    "LGC|Booster Box": 11,
+    "LGC|Bundle": 15,
+    "VEN|Bundle": 1
+   },
+   "contested": {
+    "OGS|Proving Grounds": 29,
+    "RAD|Booster Box": 29,
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Bundle": 25,
+    "VEN|Showdown Decks": 29,
+    "OGN|Booster Box": 28,
+    "VEN|Booster Box": 28,
+    "LGC|Booster Box": 26,
+    "LGC|Bundle": 26,
+    "giftoftheriftbundle": 1,
+    "LGC|Champion Deck": 5
+   }
+  },
+  "castlegameshoppe": {
+   "name": "The Castle Games",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "LGC|Booster Box": 5,
+    "LGC|Booster Pack": 5,
+    "LGC|Bundle": 5,
+    "OGN|Booster Box": 5,
+    "OGN|Booster Pack": 5,
+    "OGS|Proving Grounds": 5,
+    "RAD|Booster Box": 5,
+    "RAD|Booster Pack": 5,
+    "RAD|Bundle": 5,
+    "RAD|Pre-Rift Kit": 5,
+    "RAD|Showdown Decks": 5,
+    "SFD|Booster Box": 5,
+    "SFD|Booster Pack": 5,
+    "UNL|Booster Box": 5,
+    "UNL|Booster Pack": 5,
+    "UNL|Bundle": 5,
+    "UNL|Champion Deck (Vex)": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "UNL|Pre-Rift Kit": 5,
+    "VEN|Booster Box": 5,
+    "VEN|Booster Pack": 5,
+    "VEN|Bundle": 5,
+    "VEN|Pre-Rift Kit": 5,
+    "VEN|Showdown Decks": 5,
+    "giftoftheriftbundle": 5
+   }
+  },
+  "ccgprime": {
+   "name": "CCGPrime - Annex",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Booster Box": 5,
+    "VEN|Bundle": 5
+   }
+  },
+  "cgrealm": {
+   "name": "The CG Realm",
+   "country": "CA",
+   "wins": {
+    "RAD|Booster Box": 9,
+    "OGN|Booster Box": 1,
+    "VEN|Booster Pack": 10
+   },
+   "contested": {
+    "RAD|Booster Box": 28,
+    "RAD|Bundle": 3,
+    "VEN|Booster Box": 29,
+    "OGN|Booster Box": 1,
+    "VEN|Booster Pack": 22
+   }
+  },
+  "championcardcollector": {
+   "name": "Champion Card Collector",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 5,
+    "OGN|Booster Pack": 5,
+    "RAD|Bundle": 5,
+    "SFD|Booster Pack": 5,
+    "SFD|Champion Deck": 5,
+    "UNL|Bundle": 5,
+    "UNL|Champion Deck": 5,
+    "VEN|Booster Box": 5,
+    "VEN|Booster Pack": 5,
+    "VEN|Bundle": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "championcitygames": {
+   "name": "Champion City Games",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "OGN|Champion Deck (Lee Sin)": 29,
+    "SFD|Champion Deck (Fiora)": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 29,
+    "OGN|Booster Box": 28,
+    "SFD|Booster Box": 7,
+    "VEN|Showdown Decks": 2
+   }
+  },
+  "championtcg": {
+   "name": "ChampionTCG",
+   "country": "US",
+   "wins": {
+    "VEN|Showdown Decks": 3
+   },
+   "contested": {
+    "OGN|Booster Box": 1,
+    "OGN|Booster Pack": 1,
+    "UNL|Booster Box": 5,
+    "UNL|Booster Pack": 5,
+    "VEN|Booster Pack": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "cherry": {
+   "name": "Cherry Collectables",
+   "country": "AU",
+   "wins": {
+    "OGN|Champion Deck (Viktor)": 21,
+    "RAD|Booster Pack": 14,
+    "RAD|Showdown Decks": 9
+   },
+   "contested": {
+    "OGN|Champion Deck (Jinx)": 29,
+    "OGN|Champion Deck (Lee Sin)": 29,
+    "OGN|Champion Deck (Viktor)": 21,
+    "OGS|Proving Grounds": 29,
+    "RAD|Booster Box": 6,
+    "RAD|Booster Pack": 16,
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks": 29,
+    "UNL|Booster Box": 29,
+    "UNL|Booster Pack": 29,
+    "UNL|Champion Deck (Vex)": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Showdown Decks": 29,
+    "OGN|Booster Pack": 5,
+    "SFD|Booster Pack": 5,
+    "VEN|Booster Pack": 5
+   }
+  },
+  "chonkycollectibles": {
+   "name": "Chonky Collectibles",
+   "country": "CA",
+   "wins": {
+    "RAD|Booster Pack": 11,
+    "LGC|Booster Box": 2
+   },
+   "contested": {
+    "RAD|Booster Box": 27,
+    "RAD|Booster Pack": 23,
+    "UNL|Booster Pack": 6,
+    "LGC|Booster Box": 2
+   }
+  },
+  "clawmebaby": {
+   "name": "Claw Me Baby",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 23,
+    "RAD|Booster Pack": 24,
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks": 29,
+    "VEN|Showdown Decks": 29,
+    "VEN|Booster Pack": 20,
+    "OGN|Booster Box": 5,
+    "VEN|Booster Box": 5
+   }
+  },
+  "cobbco": {
+   "name": "Arena Games",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 3,
+    "RAD|Booster Box": 5,
+    "RAD|Showdown Decks": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "colestreetgamevault": {
+   "name": "Cole Street Game Vault",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "VEN|Booster Pack": 3,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "collgamers": {
+   "name": "CollGamers",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 5,
+    "OGN|Champion Deck (Lee Sin)": 5,
+    "OGN|Champion Deck (Viktor)": 5,
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 5,
+    "RAD|Pre-Rift Kit": 5,
+    "RAD|Showdown Decks": 5,
+    "SFD|Booster Box": 5,
+    "UNL|Pre-Rift Kit": 5,
+    "VEN|Pre-Rift Kit": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "commonboxgames": {
+   "name": "Common Box Games",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "VEN|Booster Box": 29,
+    "VEN|Showdown Decks": 18
+   }
+  },
+  "commonlands": {
+   "name": "Common Lands",
+   "country": "US",
+   "wins": {
+    "VEN|Sleeved Booster": 5
+   },
+   "contested": {
+    "OGN|Booster Pack": 3,
+    "VEN|Showdown Decks": 5,
+    "VEN|Sleeved Booster": 5
+   }
+  },
+  "creatorpultgames": {
+   "name": "Creatorpult Games",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Showdown Decks": 5,
+    "SFD|Champion Deck": 5,
+    "giftoftheriftbundle": 5
+   }
+  },
+  "cromatcg": {
+   "name": "Croma TCG",
+   "country": "US",
+   "wins": {
+    "RAD|Showdown Decks": 4
+   },
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Booster Pack": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "OGN|Booster Box": 3
+   }
+  },
+  "cryptmtg": {
+   "name": "Crypt MTG",
+   "country": "CA",
+   "wins": {
+    "VEN|Showdown Decks": 2,
+    "OGN|Booster Box": 2,
+    "giftoftheriftbundle": 1
+   },
+   "contested": {
+    "OGS|Proving Grounds": 29,
+    "RAD|Showdown Decks": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Bundle": 29,
+    "VEN|Showdown Decks": 29,
+    "OGN|Booster Box": 28,
+    "giftoftheriftbundle": 1
+   }
+  },
+  "crystalcollectables": {
+   "name": "Crystal Collectables TCG",
+   "country": "AU",
+   "wins": {
+    "VEN|Booster Box": 3,
+    "VEN|Bundle": 13,
+    "VEN|Booster Pack": 11
+   },
+   "contested": {
+    "UNL|Champion Deck (Vex) Display": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Bundle": 29,
+    "VEN|Showdown Decks": 29,
+    "VEN|Showdown Decks Display": 29
+   }
+  },
+  "dadiemattoncini": {
+   "name": "Dadi e Mattoncini",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "RAD|Showdown Decks": 5,
+    "UNL|Champion Deck (Vex)": 5,
+    "UNL|Champion Deck (Vi)": 5
+   }
+  },
+  "danireon": {
+   "name": "Danireon Cards & Games",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 29,
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks": 29,
+    "UNL|Booster Box": 6,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Showdown Decks": 29,
+    "RAD|Booster Box": 26,
+    "RAD|Booster Pack": 18,
+    "VEN|Booster Pack": 6
+   }
+  },
+  "danireonca": {
+   "name": "Danireon Cards & Games",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 29,
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Booster Box": 6,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Showdown Decks": 29,
+    "RAD|Booster Box": 26,
+    "RAD|Booster Pack": 18,
+    "VEN|Booster Pack": 6
+   }
+  },
+  "dateacard": {
+   "name": "Date A Card",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "VEN|Bundle": 5
+   }
+  },
+  "dealsndragons": {
+   "name": "Deals N Dragons",
+   "country": "US",
+   "wins": {
+    "OGN|Champion Deck (Lee Sin)": 4,
+    "OGN|Champion Deck (Viktor)": 5
+   },
+   "contested": {
+    "OGN|Champion Deck (Lee Sin)": 5,
+    "OGN|Champion Deck (Viktor)": 5,
+    "OGS|Proving Grounds": 5,
+    "RAD|Booster Box": 5,
+    "SFD|Champion Deck (Rumble)": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Booster Box": 5
+   }
+  },
+  "deckoutgaming": {
+   "name": "Deck Out Gaming",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 7,
+    "RAD|Showdown Decks": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "defconduezero": {
+   "name": "DEFCON 2.0",
+   "country": "EU",
+   "wins": {
+    "SFD|Champion Deck (Rumble)": 5,
+    "UNL|Pre-Rift Kit": 5
+   },
+   "contested": {
+    "OGS|Proving Grounds": 5,
+    "RAD|Bundle": 5,
+    "RAD|Pre-Rift Kit": 5,
+    "RAD|Showdown Decks": 5,
+    "SFD|Champion Deck (Rumble)": 5,
+    "UNL|Champion Deck (Vex)": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "UNL|Pre-Rift Kit": 5,
+    "VEN|Bundle": 5,
+    "VEN|Pre-Rift Kit": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "derpycards": {
+   "name": "Derpy Cards",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 28,
+    "RAD|Bundle": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Showdown Decks": 29,
+    "RAD|Booster Box": 19
+   }
+  },
+  "desertcitygames": {
+   "name": "Desert City Games",
+   "country": "CA",
+   "wins": {
+    "OGN|Booster Pack": 17,
+    "RAD|Bundle": 10
+   },
+   "contested": {
+    "OGN|Booster Pack": 17,
+    "RAD|Bundle": 26,
+    "RAD|Showdown Decks": 24
+   }
+  },
+  "dkscards": {
+   "name": "DK's Cards",
+   "country": "US",
+   "wins": {
+    "VEN|Booster Pack": 17,
+    "RAD|Pre-Rift Kit": 3,
+    "OGN|Booster Pack": 5
+   },
+   "contested": {
+    "RAD|Booster Box": 9,
+    "RAD|Booster Pack": 29,
+    "RAD|Bundle": 11,
+    "RAD|Pre-Rift Kit": 17,
+    "RAD|Showdown Decks": 29,
+    "VEN|Booster Box": 12,
+    "VEN|Booster Pack": 29,
+    "OGN|Booster Pack": 5
+   }
+  },
+  "doubleinfinitygaming": {
+   "name": "Double Infinity Gaming",
+   "country": "US",
+   "wins": {
+    "RAD|Pre-Rift Kit": 5,
+    "giftoftheriftbundle": 1,
+    "UNL|Booster Box": 4
+   },
+   "contested": {
+    "OGS|Proving Grounds": 5,
+    "RAD|Bundle": 5,
+    "RAD|Pre-Rift Kit": 5,
+    "UNL|Booster Box": 5,
+    "VEN|Booster Box": 4,
+    "giftoftheriftbundle": 5
+   }
+  },
+  "dracaugames": {
+   "name": "DracauGames",
+   "country": "EU",
+   "wins": {
+    "VEN|Bundle": 2
+   },
+   "contested": {
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "VEN|Bundle": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "dragoncard": {
+   "name": "The Dragoncard",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "OGS|Proving Grounds": 5,
+    "VEN|Bundle": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "drawforturn": {
+   "name": "Draw for Turn",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "VEN|Booster Box": 21,
+    "VEN|Showdown Decks": 29,
+    "OGN|Booster Box": 5,
+    "LGC|Pre-Rift Kit": 2
+   }
+  },
+  "dutchtcgcompany": {
+   "name": "DutchTCGCompany",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Booster Pack": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5
+   }
+  },
+  "eacollectibles": {
+   "name": "EA Collectibles",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 29,
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Showdown Decks": 29,
+    "OGN|Booster Box": 26,
+    "SFD|Booster Box": 14
+   }
+  },
+  "eclipsegames": {
+   "name": "Eclipse Games",
+   "country": "CA",
+   "wins": {
+    "OGN|Booster Box": 1
+   },
+   "contested": {
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Showdown Decks": 29,
+    "OGN|Booster Box": 9
+   }
+  },
+  "elduelista": {
+   "name": "El Duelista",
+   "country": "EU",
+   "wins": {
+    "OGS|Proving Grounds": 20,
+    "RAD|Booster Box": 6,
+    "RAD|Booster Case": 1,
+    "giftoftheriftbundle": 3
+   },
+   "contested": {
+    "OGS|Proving Grounds": 20,
+    "UNL|Champion Deck (Vi)": 29,
+    "RAD|Booster Box": 9,
+    "RAD|Booster Case": 9,
+    "giftoftheriftbundle": 10,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "elementalarcade": {
+   "name": "Elemental Arcade",
+   "country": "AU",
+   "wins": {
+    "SFD|Champion Deck (Fiora) Display": 29,
+    "SFD|Champion Deck (Rumble) Display": 29,
+    "UNL|Champion Deck (Vi) Display": 29,
+    "VEN|Showdown Decks Display": 29
+   },
+   "contested": {
+    "RAD|Showdown Decks Display": 29,
+    "SFD|Champion Deck (Fiora) Display": 29,
+    "SFD|Champion Deck (Rumble) Display": 29,
+    "UNL|Booster Box": 1,
+    "UNL|Champion Deck (Vi) Display": 29,
+    "VEN|Showdown Decks Display": 29
+   }
+  },
+  "emmettstoystop": {
+   "name": "Emmett's Toy Stop",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 29,
+    "RAD|Booster Pack": 28,
+    "RAD|Showdown Decks": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 29,
+    "RAD|Bundle": 22
+   }
+  },
+  "empiretradings": {
+   "name": "Empire Trading",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 29,
+    "RAD|Booster Box": 29,
+    "RAD|Booster Pack": 29,
+    "SFD|Booster Box": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 29,
+    "UNL|Booster Box": 15
+   }
+  },
+  "endturn": {
+   "name": "End Turn",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "VEN|Bundle": 15,
+    "VEN|Showdown Decks": 28
+   }
+  },
+  "enterthebattlefield": {
+   "name": "Enter the Battlefield",
+   "country": "CA",
+   "wins": {
+    "OGN|Champion Deck (Lee Sin)": 29,
+    "UNL|Booster Pack": 25,
+    "UNL|Booster Box": 9
+   },
+   "contested": {
+    "OGN|Booster Box": 29,
+    "OGN|Booster Pack": 29,
+    "OGN|Champion Deck (Lee Sin)": 29,
+    "RAD|Booster Box": 29,
+    "RAD|Booster Pack": 29,
+    "RAD|Bundle": 28,
+    "RAD|Showdown Decks": 29,
+    "SFD|Booster Box": 29,
+    "SFD|Booster Pack": 29,
+    "UNL|Booster Box": 29,
+    "UNL|Booster Pack": 27,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Bundle": 29,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "envycardstore": {
+   "name": "Envy Cards",
+   "country": "US",
+   "wins": {
+    "SFD|Champion Deck": 5
+   },
+   "contested": {
+    "SFD|Champion Deck": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "epictradingcollectibles": {
+   "name": "Epic Trading Collectibles",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "UNL|Booster Pack": 5,
+    "UNL|Champion Deck": 5,
+    "VEN|Booster Pack": 5
+   }
+  },
+  "espercards": {
+   "name": "Esper Cards & Games",
+   "country": "CA",
+   "wins": {
+    "SFD|Champion Deck": 29
+   },
+   "contested": {
+    "OGN|Booster Box": 24,
+    "RAD|Booster Box": 29,
+    "RAD|Booster Pack": 24,
+    "RAD|Showdown Decks": 29,
+    "SFD|Booster Pack": 28,
+    "SFD|Champion Deck": 29,
+    "UNL|Booster Box": 29,
+    "UNL|Champion Deck": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 16,
+    "UNL|Booster Pack": 26,
+    "OGN|Booster Pack": 20
+   }
+  },
+  "eternalgameschesterfield": {
+   "name": "Eternal Games Chesterfield",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "UNL|Booster Box": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "eternalmagic": {
+   "name": "Eternal Magic",
+   "country": "AU",
+   "wins": {
+    "SFD|Booster Box": 24,
+    "OGN|Booster Box": 1
+   },
+   "contested": {
+    "OGN|Champion Deck (Viktor)": 29,
+    "SFD|Booster Box": 29,
+    "OGN|Booster Box": 1
+   }
+  },
+  "etoysworld": {
+   "name": "eTOYSWORLD",
+   "country": "UK",
+   "wins": {
+    "VEN|Showdown Decks": 24,
+    "OGN|Booster Pack": 22
+   },
+   "contested": {
+    "OGN|Booster Box": 14,
+    "OGN|Champion Deck (Lee Sin)": 19,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Bundle": 29,
+    "VEN|Showdown Decks": 29,
+    "OGN|Booster Pack": 22
+   }
+  },
+  "evlutcg": {
+   "name": "Evolution TCG",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "OGN|Champion Deck (Jinx)": 5,
+    "OGN|Champion Deck (Lee Sin)": 5,
+    "OGN|Champion Deck (Viktor)": 5,
+    "SFD|Champion Deck (Rumble)": 5,
+    "UNL|Booster Box": 5,
+    "UNL|Booster Case": 5,
+    "UNL|Champion Deck (Vex)": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Booster Box": 5
+   }
+  },
+  "evolvecardshop": {
+   "name": "Evolve Card Shop",
+   "country": "US",
+   "wins": {
+    "UNL|Bundle": 5
+   },
+   "contested": {
+    "SFD|Booster Box": 5,
+    "SFD|Booster Pack": 5,
+    "UNL|Booster Box": 5,
+    "UNL|Bundle": 5,
+    "VEN|Booster Box": 5,
+    "VEN|Booster Pack": 5,
+    "VEN|Bundle": 5
+   }
+  },
+  "exorgames": {
+   "name": "Exor Games",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "OGS|Proving Grounds": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Bundle": 29,
+    "riftboundchampiondeckvi": 22,
+    "riftboundshowdowndeckevelynnvsseraphine": 22,
+    "RAD|Showdown Decks": 7,
+    "UNL|Champion Deck (Vi)": 7,
+    "VEN|Showdown Decks": 7
+   }
+  },
+  "fabfoundry": {
+   "name": "FaB Foundry",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 5,
+    "RAD|Booster Pack": 5,
+    "RAD|Bundle": 5,
+    "RAD|Pre-Rift Kit": 5,
+    "RAD|Showdown Decks": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "UNL|Pre-Rift Kit": 5,
+    "VEN|Booster Pack": 5,
+    "VEN|Showdown Decks": 5,
+    "VEN|Booster Box": 4
+   }
+  },
+  "fabledtavern": {
+   "name": "Fabled Tavern",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 5,
+    "OGN|Booster Pack": 5,
+    "RAD|Booster Box": 5,
+    "RAD|Booster Pack": 5,
+    "RAD|Showdown Decks": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Booster Pack": 5,
+    "VEN|Bundle": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "fabricatorsforge": {
+   "name": "Fabricator's Forge",
+   "country": "US",
+   "wins": {
+    "RAD|Bundle": 3,
+    "OGN|Booster Box": 1
+   },
+   "contested": {
+    "RAD|Booster Box": 10,
+    "RAD|Bundle": 7,
+    "OGN|Booster Box": 3
+   }
+  },
+  "facetoface": {
+   "name": "Face to Face Games",
+   "country": "CA",
+   "wins": {
+    "RAD|Pre-Rift Kit": 21,
+    "VEN|Showdown Decks": 9,
+    "VEN|Booster Pack": 3,
+    "SFD|Booster Pack": 7,
+    "RAD|Booster Pack": 11,
+    "RAD|Booster Box": 3,
+    "RAD|Bundle": 5,
+    "OGN|Champion Deck (Viktor)": 3
+   },
+   "contested": {
+    "OGS|Proving Grounds": 29,
+    "RAD|Booster Box": 29,
+    "RAD|Booster Pack": 29,
+    "RAD|Bundle": 29,
+    "RAD|Pre-Rift Kit": 29,
+    "RAD|Showdown Decks": 29,
+    "SFD|Booster Box": 29,
+    "SFD|Booster Pack": 29,
+    "SFD|Champion Deck (Fiora)": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Champion Deck (Vi)": 2,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Showdown Decks": 29,
+    "OGN|Booster Box": 7,
+    "OGN|Champion Deck (Viktor)": 4
+   }
+  },
+  "factorycardstcg": {
+   "name": "Factory Cards",
+   "country": "EU",
+   "wins": {
+    "RAD|Pre-Rift Kit": 5,
+    "giftoftheriftbundle": 2
+   },
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Pre-Rift Kit": 5,
+    "VEN|Showdown Decks": 5,
+    "giftoftheriftbundle": 4
+   }
+  },
+  "fafnirshoard": {
+   "name": "Fafnir's Hoard",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Pack": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Showdown Decks": 29,
+    "VEN|Booster Pack": 28,
+    "OGN|Booster Box": 21
+   }
+  },
+  "fantasyforged": {
+   "name": "Fantasy Forged",
+   "country": "CA",
+   "wins": {
+    "VEN|Showdown Decks Display": 11,
+    "OGN|Champion Deck (Viktor)": 4,
+    "VEN|Bundle": 4
+   },
+   "contested": {
+    "OGN|Booster Box": 29,
+    "OGS|Proving Grounds": 29,
+    "SFD|Booster Box": 29,
+    "SFD|Booster Pack": 29,
+    "SFD|Champion Deck (Fiora)": 15,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Booster Pack": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Showdown Decks": 29,
+    "VEN|Showdown Decks Display": 29,
+    "VEN|Bundle": 21,
+    "OGN|Champion Deck (Lee Sin)": 4,
+    "OGN|Champion Deck (Viktor)": 4
+   }
+  },
+  "fireanddice": {
+   "name": "Fire and Dice",
+   "country": "EU",
+   "wins": {
+    "UNL|Champion Deck (Vi)": 3
+   },
+   "contested": {
+    "UNL|Champion Deck (Vi)": 3,
+    "giftoftheriftbundle": 11
+   }
+  },
+  "five6gaming": {
+   "name": "FIVE6 Gaming",
+   "country": "US",
+   "wins": {
+    "SFD|Booster Pack": 3,
+    "VEN|Bundle": 8
+   },
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Booster Pack": 12,
+    "RAD|Showdown Decks": 12,
+    "SFD|Booster Pack": 3,
+    "UNL|Booster Box": 9,
+    "UNL|Champion Deck (Vi)": 12,
+    "VEN|Booster Box": 12,
+    "VEN|Booster Pack": 12,
+    "VEN|Bundle": 12
+   }
+  },
+  "flukeandbox": {
+   "name": "Fluke & Box",
+   "country": "AU",
+   "wins": {
+    "OGN|Booster Box": 21,
+    "OGN|Champion Deck (Jinx)": 7
+   },
+   "contested": {
+    "SFD|Booster Box": 29,
+    "VEN|Booster Box": 29,
+    "OGN|Booster Box": 24,
+    "OGN|Champion Deck (Jinx)": 7
+   }
+  },
+  "fourelements": {
+   "name": "4elements",
+   "country": "SG",
+   "wins": {
+    "SFD|Booster Box": 4,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Booster Box": 4,
+    "VEN|Booster Box": 7,
+    "OGN|Booster Box": 5
+   },
+   "contested": {
+    "SFD|Booster Box": 4,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Booster Box": 4,
+    "VEN|Booster Box": 18,
+    "VEN|Showdown Decks": 29,
+    "RAD|Booster Box": 17,
+    "OGN|Booster Box": 5,
+    "RAD|Showdown Decks": 3
+   }
+  },
+  "freshbrewed": {
+   "name": "Fresh Brewed Games Ltd.",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Pack": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "fusiongamingonline": {
+   "name": "Fusion Gaming",
+   "country": "CA",
+   "wins": {
+    "RAD|Booster Pack": 10
+   },
+   "contested": {
+    "OGN|Booster Pack": 29,
+    "RAD|Booster Box": 29,
+    "RAD|Booster Pack": 29,
+    "RAD|Bundle": 25,
+    "RAD|Showdown Decks": 29,
+    "SFD|Booster Pack": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Booster Pack": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Showdown Decks": 29,
+    "OGN|Booster Box": 26,
+    "VEN|Booster Box": 26
+   }
+  },
+  "gachaboba": {
+   "name": "Gacha Boba",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Pack": 29,
+    "RAD|Booster Box": 29,
+    "RAD|Booster Pack": 29,
+    "RAD|Bundle": 29,
+    "SFD|Booster Pack": 29,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "galactictoys": {
+   "name": "Galactic Toys & Collectibles",
+   "country": "US",
+   "wins": {
+    "RAD|Booster Pack": 5,
+    "VEN|Booster Pack": 2
+   },
+   "contested": {
+    "OGN|Booster Box": 5,
+    "OGN|Booster Pack": 5,
+    "RAD|Booster Box": 5,
+    "RAD|Booster Pack": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "SFD|Booster Box": 5,
+    "SFD|Booster Pack": 5,
+    "UNL|Booster Box": 5,
+    "UNL|Booster Pack": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Booster Box": 5,
+    "VEN|Booster Pack": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "game3": {
+   "name": "Game 3 TCG & Hobby",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "OGS|Proving Grounds": 29,
+    "RAD|Showdown Decks": 29,
+    "VEN|Showdown Decks": 29,
+    "RAD|Booster Box": 21,
+    "RAD|Bundle": 16,
+    "VEN|Booster Box": 21,
+    "RAD|Booster Pack": 18,
+    "VEN|Booster Pack": 18
+   }
+  },
+  "gamenerdz": {
+   "name": "Game Nerdz",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 29
+   }
+  },
+  "gameostorus": {
+   "name": "Game-O-Storus",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 5,
+    "OGN|Booster Pack": 5,
+    "OGS|Proving Grounds": 5,
+    "SFD|Booster Box": 5,
+    "SFD|Booster Pack": 3,
+    "SFD|Champion Deck (Rumble)": 5,
+    "UNL|Booster Box": 5,
+    "UNL|Booster Pack": 5,
+    "UNL|Champion Deck (Vex)": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Booster Box": 5,
+    "VEN|Booster Pack": 5,
+    "VEN|Pre-Rift Kit": 5
+   }
+  },
+  "gamerealm": {
+   "name": "Game Realm",
+   "country": "US",
+   "wins": {
+    "UNL|Booster Pack": 5
+   },
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Booster Pack": 5,
+    "RAD|Bundle": 5,
+    "RAD|Pre-Rift Kit": 5,
+    "RAD|Showdown Decks": 5,
+    "UNL|Booster Pack": 5,
+    "UNL|Champion Deck (Vex)": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Booster Pack": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "gamersgauntlet": {
+   "name": "Gamer's Gauntlet",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 5,
+    "OGN|Booster Pack": 5,
+    "UNL|Champion Deck": 5
+   }
+  },
+  "gamersguildusa": {
+   "name": "Gamers Guild AZ",
+   "country": "US",
+   "wins": {
+    "VEN|Showdown Decks": 2,
+    "RAD|Bundle": 2
+   },
+   "contested": {
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "gamerslair": {
+   "name": "Gamer's Lair (Duel Kingdom)",
+   "country": "CA",
+   "wins": {
+    "RAD|Booster Pack": 7
+   },
+   "contested": {
+    "RAD|Booster Pack": 7
+   }
+  },
+  "gamerslodge": {
+   "name": "The Gamers Lodge",
+   "country": "UK",
+   "wins": {},
+   "contested": {
+    "RAD|Showdown Decks": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Showdown Decks": 29,
+    "OGS|Proving Grounds": 23
+   }
+  },
+  "gamerzparadize": {
+   "name": "GamerzParadize",
+   "country": "EU",
+   "wins": {
+    "LGC|Champion Deck (Garen)": 5,
+    "OGN|Booster Pack": 4
+   },
+   "contested": {
+    "LGC|Booster Box": 5,
+    "LGC|Champion Deck (Garen)": 5,
+    "LGC|Proving Grounds 2nd Edition": 5,
+    "OGN|Booster Pack": 5,
+    "RAD|Booster Pack": 5,
+    "RAD|Pre-Rift Kit": 5,
+    "RAD|Showdown Decks": 2
+   }
+  },
+  "games401": {
+   "name": "401 Games",
+   "country": "CA",
+   "wins": {
+    "VEN|Booster Pack": 13,
+    "LGC|Proving Grounds 2nd Edition": 3,
+    "RAD|Booster Box": 6,
+    "VEN|Booster Box": 1,
+    "VEN|Showdown Decks": 19,
+    "REC|Booster Box": 5,
+    "REC|Bundle": 7,
+    "REC|Champion Deck": 7,
+    "OGN|Booster Box": 3,
+    "RAD|Bundle": 6
+   },
+   "contested": {
+    "OGN|Booster Box": 21,
+    "OGN|Booster Pack": 23,
+    "OGS|Proving Grounds": 29,
+    "RAD|Booster Box": 29,
+    "RAD|Booster Pack": 29,
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks": 29,
+    "SFD|Champion Deck (Rumble)": 24,
+    "UNL|Booster Box": 29,
+    "UNL|Booster Pack": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Showdown Decks": 29,
+    "LGC|Proving Grounds 2nd Edition": 14,
+    "REC|Booster Box": 5,
+    "REC|Bundle": 18,
+    "REC|Champion Deck": 7,
+    "REC|Champion Deck (Shyvana)": 5,
+    "REC|Champion Deck (Vayne)": 5
+   }
+  },
+  "gamesalley": {
+   "name": "Games Alley di Andrea Lancioni & Co SNC",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "SFD|Champion Deck (Rumble)": 5,
+    "VEN|Bundle": 5
+   }
+  },
+  "gamesandstuffonline": {
+   "name": "Games and Stuff",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 5,
+    "OGN|Champion Deck (Jinx)": 5,
+    "RAD|Booster Box": 5,
+    "UNL|Champion Deck (Vi)": 5
+   }
+  },
+  "gamesarena88": {
+   "name": "88 Games Arena",
+   "country": "AU",
+   "wins": {},
+   "contested": {
+    "RAD|Showdown Decks": 29,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "gamesavenue": {
+   "name": "Games Avenue",
+   "country": "EU",
+   "wins": {
+    "RAD|Bundle": 5,
+    "VEN|Bundle": 3
+   },
+   "contested": {
+    "RAD|Bundle": 5,
+    "VEN|Bundle": 3,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "gatecitygames": {
+   "name": "Gate City Games",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Booster Pack": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "gatorscardden": {
+   "name": "Gator's Card Den",
+   "country": "US",
+   "wins": {
+    "RAD|Booster Box": 1,
+    "RAD|Booster Pack": 24,
+    "RAD|Bundle": 15,
+    "RAD|Pre-Rift Kit": 1,
+    "RAD|Showdown Decks": 20,
+    "SFD|Booster Box": 1,
+    "SFD|Booster Pack": 17,
+    "SFD|Champion Deck (Fiora)": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Booster Box": 1,
+    "UNL|Booster Pack": 24
+   },
+   "contested": {
+    "RAD|Booster Box": 1,
+    "RAD|Booster Pack": 29,
+    "RAD|Bundle": 23,
+    "RAD|Pre-Rift Kit": 1,
+    "RAD|Showdown Decks": 29,
+    "SFD|Booster Box": 1,
+    "SFD|Booster Pack": 17,
+    "SFD|Champion Deck (Fiora)": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Booster Box": 1,
+    "UNL|Booster Pack": 24,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 1
+   }
+  },
+  "geargaming": {
+   "name": "Gear Gaming",
+   "country": "US",
+   "wins": {
+    "SFD|Booster Pack": 3
+   },
+   "contested": {
+    "SFD|Booster Pack": 3,
+    "VEN|Booster Pack": 10,
+    "VEN|Showdown Decks": 13,
+    "VEN|Booster Box": 1
+   }
+  },
+  "geekandco": {
+   "name": "Geek & Co.",
+   "country": "CA",
+   "wins": {
+    "SFD|Champion Deck (Rumble)": 19,
+    "VEN|Booster Pack": 3,
+    "RAD|Booster Pack": 11,
+    "RAD|Booster Box": 7
+   },
+   "contested": {
+    "RAD|Booster Box": 29,
+    "RAD|Booster Pack": 25,
+    "RAD|Bundle": 29,
+    "RAD|Pre-Rift Kit": 29,
+    "RAD|Showdown Decks": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Showdown Decks": 29,
+    "OGN|Sleeved Booster": 8
+   }
+  },
+  "geekerygames": {
+   "name": "Geekery Games",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5
+   }
+  },
+  "geeksheaven": {
+   "name": "Geeksheaven",
+   "country": "EU",
+   "wins": {
+    "secretgardenbox": 5
+   },
+   "contested": {
+    "OGS|Proving Grounds": 5,
+    "RAD|Booster Box": 5,
+    "RAD|Booster Pack": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "SFD|Booster Box": 5,
+    "UNL|Starter Set": 5,
+    "VEN|Showdown Decks": 5,
+    "giftoftheriftbundle": 5,
+    "secretgardenbox": 5
+   }
+  },
+  "gglegends": {
+   "name": "GG Legends",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 6,
+    "RAD|Showdown Decks": 29,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "glhfinc": {
+   "name": "Good Luck Have Fun Games",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "SFD|Champion Deck (Rumble)": 5,
+    "VEN|Bundle": 5
+   }
+  },
+  "goblingaming": {
+   "name": "Goblin Gaming",
+   "country": "UK",
+   "wins": {
+    "RAD|Booster Pack": 23,
+    "VEN|Booster Pack": 29,
+    "VEN|Booster Box": 6,
+    "VEN|Bundle": 18
+   },
+   "contested": {
+    "RAD|Booster Box": 29,
+    "RAD|Booster Pack": 29,
+    "RAD|Showdown Decks": 29,
+    "SFD|Champion Deck (Rumble)": 6,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 7,
+    "VEN|Booster Pack": 29,
+    "VEN|Bundle": 29,
+    "VEN|Showdown Decks": 29,
+    "RAD|Bundle": 21
+   }
+  },
+  "grandjgames": {
+   "name": "Grand J Games",
+   "country": "AU",
+   "wins": {
+    "RAD|Booster Box": 4,
+    "VEN|Booster Box": 4
+   },
+   "contested": {
+    "RAD|Booster Box": 26,
+    "RAD|Bundle": 26,
+    "RAD|Showdown Decks": 26,
+    "VEN|Booster Box": 26
+   }
+  },
+  "grognardgames": {
+   "name": "Grognard Games",
+   "country": "US",
+   "wins": {
+    "SFD|Champion Deck (Rumble)": 29
+   },
+   "contested": {
+    "SFD|Champion Deck (Rumble)": 29
+   }
+  },
+  "groovycollectables": {
+   "name": "Groovy Collectables",
+   "country": "AU",
+   "wins": {
+    "VEN|Showdown Decks": 29,
+    "UNL|Champion Deck (Vex)": 2
+   },
+   "contested": {
+    "UNL|Champion Deck (Vex)": 16,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Showdown Decks": 29,
+    "VEN|Showdown Decks Display": 29
+   }
+  },
+  "gsgameon": {
+   "name": "GS-GameOn",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "gtgames": {
+   "name": "GT Games",
+   "country": "CA",
+   "wins": {
+    "SFD|Champion Deck": 29,
+    "VEN|Booster Case": 19
+   },
+   "contested": {
+    "OGN|Booster Pack": 1,
+    "SFD|Champion Deck": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 28,
+    "VEN|Showdown Decks": 29,
+    "RAD|Booster Box": 10,
+    "VEN|Booster Case": 19
+   }
+  },
+  "guubuu": {
+   "name": "GuuBuu Hobby",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "haikupop": {
+   "name": "Haiku Pop",
+   "country": "US",
+   "wins": {
+    "UNL|Pre-Rift Kit": 5
+   },
+   "contested": {
+    "OGS|Proving Grounds": 5,
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 5,
+    "RAD|Pre-Rift Kit": 5,
+    "RAD|Showdown Decks": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "UNL|Pre-Rift Kit": 5
+   }
+  },
+  "hastygoblingames": {
+   "name": "Hasty Goblin Games",
+   "country": "US",
+   "wins": {
+    "UNL|Champion Deck": 29
+   },
+   "contested": {
+    "RAD|Booster Box": 3,
+    "UNL|Champion Deck": 29,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "hauntedgamecafeus": {
+   "name": "The Haunted Game Cafe",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Booster Pack": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "VEN|Booster Pack": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "hbtcollectables": {
+   "name": "HBT Collectables",
+   "country": "AU",
+   "wins": {
+    "VEN|Bundle": 4
+   },
+   "contested": {
+    "OGN|Booster Box": 4,
+    "OGS|Proving Grounds": 4,
+    "SFD|Champion Deck (Fiora)": 4,
+    "SFD|Champion Deck (Rumble)": 4,
+    "VEN|Bundle": 4
+   }
+  },
+  "heartforcards": {
+   "name": "Heartforcards",
+   "country": "EU",
+   "wins": {
+    "OGN|Booster Box": 5,
+    "SFD|Booster Box": 5,
+    "SFD|Booster Pack": 5
+   },
+   "contested": {
+    "OGN|Booster Box": 5,
+    "OGS|Proving Grounds": 5,
+    "SFD|Booster Box": 5,
+    "SFD|Booster Pack": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "hfxgames": {
+   "name": "HFX Games",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "RAD|Showdown Decks": 29,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "hobbiesville": {
+   "name": "Hobbiesville",
+   "country": "US",
+   "wins": {
+    "UNL|Booster Box": 14,
+    "RAD|Bundle": 6,
+    "RAD|Pre-Rift Kit": 3,
+    "SFD|Booster Box": 1
+   },
+   "contested": {
+    "OGS|Proving Grounds": 27,
+    "RAD|Bundle": 22,
+    "RAD|Showdown Decks": 29,
+    "VEN|Booster Box": 22,
+    "VEN|Pre-Rift Kit": 17,
+    "VEN|Showdown Decks": 29,
+    "UNL|Booster Box": 15,
+    "RAD|Pre-Rift Kit": 3,
+    "LGC|Proving Grounds 2nd Edition": 1,
+    "RAD|Booster Box": 5,
+    "OGN|Booster Box": 2,
+    "SFD|Booster Box": 1
+   }
+  },
+  "hobbiesvilleca": {
+   "name": "Hobbiesville",
+   "country": "CA",
+   "wins": {
+    "LGC|Proving Grounds 2nd Edition": 1,
+    "RAD|Bundle": 2,
+    "RAD|Pre-Rift Kit": 3,
+    "UNL|Booster Box": 1,
+    "SFD|Booster Box": 1
+   },
+   "contested": {
+    "OGS|Proving Grounds": 27,
+    "RAD|Bundle": 22,
+    "RAD|Showdown Decks": 29,
+    "VEN|Booster Box": 22,
+    "VEN|Pre-Rift Kit": 17,
+    "VEN|Showdown Decks": 29,
+    "LGC|Proving Grounds 2nd Edition": 2,
+    "UNL|Booster Box": 15,
+    "RAD|Pre-Rift Kit": 3,
+    "RAD|Booster Box": 5,
+    "OGN|Booster Box": 2,
+    "SFD|Booster Box": 1
+   }
+  },
+  "hobbycollectorsaustralia": {
+   "name": "Hobby Collectors Australia",
+   "country": "AU",
+   "wins": {
+    "UNL|Booster Pack": 1,
+    "RAD|Booster Pack": 15,
+    "VEN|Booster Pack": 11,
+    "OGN|Booster Pack": 8,
+    "SFD|Booster Pack": 5,
+    "OGN|Booster Box": 1,
+    "UNL|Champion Deck (Vex)": 2
+   },
+   "contested": {
+    "OGN|Booster Box": 29,
+    "RAD|Showdown Decks": 29,
+    "SFD|Champion Deck (Fiora)": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Booster Pack": 1,
+    "UNL|Champion Deck (Vex)": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Showdown Decks": 29,
+    "SFD|Booster Pack": 14,
+    "SFD|Booster Box": 21,
+    "RAD|Booster Pack": 20,
+    "RAD|Bundle": 17,
+    "VEN|Booster Pack": 11,
+    "OGN|Booster Pack": 8,
+    "UNL|Booster Box": 3
+   }
+  },
+  "hobbyexpert": {
+   "name": "Boutique Hobby Expert",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "RAD|Showdown Decks": 8,
+    "VEN|Showdown Decks": 7
+   }
+  },
+  "hobbysag": {
+   "name": "Hobby Saguenay",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "UNL|Champion Deck (Vi)": 29
+   }
+  },
+  "hpwcards": {
+   "name": "HPW CARDS INC.",
+   "country": "CA",
+   "wins": {
+    "OGN|Booster Box": 6
+   },
+   "contested": {
+    "OGN|Booster Box": 29
+   }
+  },
+  "hypercollectiblestcg": {
+   "name": "Hyper Collectibles",
+   "country": "US",
+   "wins": {
+    "OGN|Champion Deck (Jinx)": 5
+   },
+   "contested": {
+    "LGC|Booster Box": 5,
+    "OGN|Champion Deck (Jinx)": 5,
+    "RAD|Booster Box": 2,
+    "RAD|Showdown Decks": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "ikigaicomicstienda": {
+   "name": "IKIGAI COMICS",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "impactgamingcenter": {
+   "name": "Impact Gaming Center",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "SFD|Champion Deck (Fiora)": 29,
+    "SFD|Champion Deck (Rumble)": 29
+   }
+  },
+  "impactleague": {
+   "name": "Impact League TCG",
+   "country": "UK",
+   "wins": {
+    "OGN|Booster Box": 4,
+    "VEN|Booster Pack": 29,
+    "SFD|Booster Box": 13,
+    "VEN|Bundle": 2,
+    "UNL|Booster Box": 5,
+    "RAD|Booster Box": 1,
+    "VEN|Booster Box": 1
+   },
+   "contested": {
+    "OGN|Booster Box": 4,
+    "RAD|Booster Box": 29,
+    "RAD|Showdown Decks": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Bundle": 4,
+    "VEN|Showdown Decks": 18,
+    "SFD|Booster Box": 13,
+    "UNL|Booster Box": 5
+   }
+  },
+  "infinitycards": {
+   "name": "Infinity Cards & Collectibles",
+   "country": "CA",
+   "wins": {
+    "VEN|Booster Box": 7,
+    "OGN|Booster Pack": 3
+   },
+   "contested": {
+    "RAD|Booster Pack": 11,
+    "RAD|Showdown Decks": 29,
+    "UNL|Champion Deck (Vi)": 13,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 24,
+    "VEN|Showdown Decks": 29,
+    "OGN|Booster Box": 9,
+    "OGN|Booster Pack": 4,
+    "giftoftheriftbundle": 2
+   }
+  },
+  "inngames": {
+   "name": "Inn Games",
+   "country": "AU",
+   "wins": {},
+   "contested": {
+    "UNL|Champion Deck (Vex)": 29
+   }
+  },
+  "invasioninc": {
+   "name": "Invasion Inc",
+   "country": "CA",
+   "wins": {
+    "RAD|Booster Box": 2,
+    "VEN|Booster Box": 5
+   },
+   "contested": {
+    "OGS|Proving Grounds": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "RAD|Booster Box": 16,
+    "OGN|Booster Box": 3
+   }
+  },
+  "itsgametime": {
+   "name": "Game Time Collectibles",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 24,
+    "OGS|Proving Grounds": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Bundle": 6,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "itstimecards": {
+   "name": "IT'S TIME! Sports Cards, TCG and eSports",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "SFD|Booster Box": 2,
+    "VEN|Booster Box": 2,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "j2games": {
+   "name": "J2Games",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Pack": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "jacksonqueen": {
+   "name": "Jack's On Queen",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 29,
+    "OGN|Booster Pack": 29,
+    "OGN|Champion Deck (Lee Sin)": 29,
+    "OGS|Proving Grounds": 20,
+    "RAD|Booster Box": 29,
+    "RAD|Booster Pack": 18,
+    "RAD|Bundle": 13,
+    "RAD|Showdown Decks": 29,
+    "SFD|Booster Box": 29,
+    "SFD|Booster Pack": 29,
+    "SFD|Champion Deck (Fiora)": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Booster Box": 29,
+    "UNL|Champion Deck (Vi)": 25,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 22,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "jandjgamingfactory": {
+   "name": "J and J Gaming Factory",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 1,
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "SFD|Booster Box": 5,
+    "VEN|Booster Box": 4,
+    "VEN|Booster Pack": 5
+   }
+  },
+  "jawbreakers": {
+   "name": "jawbreakers",
+   "country": "US",
+   "wins": {
+    "OGN|Sleeved Booster": 5
+   },
+   "contested": {
+    "OGN|Sleeved Booster": 5,
+    "OGS|Proving Grounds": 5,
+    "RAD|Booster Box": 3,
+    "RAD|Booster Pack": 4,
+    "RAD|Showdown Decks": 5,
+    "UNL|Champion Deck (Vex)": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Showdown Decks": 5,
+    "VEN|Sleeved Booster": 5
+   }
+  },
+  "jeux3dragons": {
+   "name": "Jeux 3 Dragons",
+   "country": "CA",
+   "wins": {
+    "VEN|Showdown Decks": 2,
+    "VEN|Booster Pack": 3,
+    "LGC|Champion Deck (Ashe)": 11,
+    "LGC|Champion Deck (Lux)": 11,
+    "RAD|Booster Pack": 2
+   },
+   "contested": {
+    "OGN|Booster Box": 29,
+    "RAD|Booster Box": 29,
+    "RAD|Booster Pack": 29,
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Bundle": 29,
+    "VEN|Showdown Decks": 29,
+    "LGC|Booster Box": 11,
+    "LGC|Bundle": 11,
+    "LGC|Champion Deck (Ashe)": 11,
+    "LGC|Champion Deck (Garen)": 11,
+    "LGC|Champion Deck (Lux)": 11,
+    "LGC|Champion Deck (Tryndamere)": 11,
+    "REC|Booster Box": 11,
+    "REC|Bundle": 11,
+    "REC|Champion Deck": 6,
+    "REC|Champion Deck (Shyvana)": 5,
+    "REC|Champion Deck (Vayne)": 5
+   }
+  },
+  "jwwcards": {
+   "name": "JWW Sports Cards & Gaming",
+   "country": "US",
+   "wins": {
+    "UNL|Champion Deck (Vex)": 5
+   },
+   "contested": {
+    "SFD|Champion Deck (Fiora)": 5,
+    "SFD|Champion Deck (Rumble)": 5,
+    "UNL|Champion Deck (Vex)": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "kadoone": {
+   "name": "KadOone",
+   "country": "CA",
+   "wins": {
+    "OGS|Proving Grounds": 1,
+    "LGC|Proving Grounds 2nd Edition": 5,
+    "LGC|Booster Box": 1
+   },
+   "contested": {
+    "OGN|Booster Box": 22,
+    "OGS|Proving Grounds": 29,
+    "RAD|Showdown Decks": 29,
+    "SFD|Booster Pack": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 16,
+    "VEN|Booster Pack": 15,
+    "SFD|Booster Box": 6,
+    "LGC|Proving Grounds 2nd Edition": 10,
+    "RAD|Booster Box": 8,
+    "LGC|Booster Box": 1,
+    "RAD|Bundle": 5
+   }
+  },
+  "kanzengames": {
+   "name": "KanZenGames Sports & Collectibles",
+   "country": "CA",
+   "wins": {
+    "RAD|Booster Box": 2,
+    "VEN|Showdown Decks": 16,
+    "RAD|Showdown Decks": 8
+   },
+   "contested": {
+    "RAD|Booster Pack": 6,
+    "RAD|Bundle": 6,
+    "RAD|Showdown Decks": 29,
+    "VEN|Booster Box": 13,
+    "VEN|Booster Pack": 14,
+    "RAD|Booster Box": 2,
+    "VEN|Showdown Decks": 17
+   }
+  },
+  "keystonegames": {
+   "name": "Keystone Games LLC",
+   "country": "US",
+   "wins": {
+    "giftoftheriftbundle": 2
+   },
+   "contested": {
+    "OGN|Booster Box": 5,
+    "OGN|Booster Pack": 5,
+    "OGS|Proving Grounds": 5,
+    "RAD|Booster Box": 5,
+    "RAD|Booster Pack": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "SFD|Champion Deck (Fiora)": 5,
+    "SFD|Champion Deck (Rumble)": 5,
+    "UNL|Booster Pack": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Booster Box": 5,
+    "VEN|Booster Pack": 5,
+    "VEN|Showdown Decks": 5,
+    "giftoftheriftbundle": 2
+   }
+  },
+  "kingdomtitans": {
+   "name": "Kingdom Titans",
+   "country": "CA",
+   "wins": {
+    "VEN|Booster Case": 1,
+    "OGN|Booster Box": 1,
+    "RAD|Booster Case": 7,
+    "REC|Booster Box": 4,
+    "REC|Booster Case": 4
+   },
+   "contested": {
+    "UNL|Champion Deck (Vi)": 29,
+    "OGN|Booster Box": 13,
+    "RAD|Booster Box": 20,
+    "RAD|Booster Pack": 20,
+    "RAD|Bundle": 20,
+    "RAD|Showdown Decks": 20,
+    "VEN|Booster Box": 20,
+    "VEN|Booster Case": 20,
+    "VEN|Booster Pack": 20,
+    "RAD|Booster Case": 12,
+    "giftoftheriftbundle": 11,
+    "LGC|Booster Box": 4,
+    "REC|Booster Box": 4,
+    "REC|Booster Case": 4,
+    "REC|Champion Deck (Shyvana)": 4,
+    "REC|Champion Deck (Vayne)": 4
+   }
+  },
+  "kitchentabletcg": {
+   "name": "Kitchen Table Cards and Games",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 2,
+    "RAD|Showdown Decks": 5,
+    "VEN|Bundle": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "kollecter": {
+   "name": "Kollecter",
+   "country": "AU",
+   "wins": {
+    "UNL|Starter Set": 7
+   },
+   "contested": {
+    "RAD|Booster Box": 26,
+    "RAD|Booster Pack": 29,
+    "RAD|Showdown Decks": 29,
+    "UNL|Starter Set": 7,
+    "VEN|Showdown Decks": 29,
+    "RAD|Bundle": 14,
+    "OGN|Champion Deck (Lee Sin)": 7
+   }
+  },
+  "kollectkorner": {
+   "name": "Kollect Korner",
+   "country": "US",
+   "wins": {
+    "REC|Bundle": 24
+   },
+   "contested": {
+    "REC|Booster Box": 24,
+    "REC|Bundle": 24,
+    "LGC|Booster Box": 10,
+    "LGC|Bundle": 5
+   }
+  },
+  "kunaigames": {
+   "name": "Kunai Games",
+   "country": "CA",
+   "wins": {
+    "RAD|Pre-Rift Kit": 3,
+    "OGN|Booster Box": 1
+   },
+   "contested": {
+    "RAD|Booster Pack": 29,
+    "RAD|Showdown Decks": 29,
+    "VEN|Booster Box": 19,
+    "VEN|Booster Pack": 17,
+    "VEN|Showdown Decks": 23,
+    "OGN|Booster Box": 8,
+    "OGN|Booster Pack": 11,
+    "RAD|Booster Box": 11,
+    "RAD|Pre-Rift Kit": 11,
+    "RAD|Bundle": 10,
+    "RAD|Showdown Decks Display": 5
+   }
+  },
+  "kwcollectibles": {
+   "name": "Game Grid Key LLC",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 5,
+    "OGN|Booster Pack": 5,
+    "OGS|Proving Grounds": 5,
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "UNL|Pre-Rift Kit": 5,
+    "VEN|Booster Pack": 5,
+    "VEN|Bundle": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "laboitemystere": {
+   "name": "La Boîte Mystère",
+   "country": "CA",
+   "wins": {
+    "VEN|Bundle": 4
+   },
+   "contested": {
+    "VEN|Bundle": 20
+   }
+  },
+  "laboutiquemythique": {
+   "name": "La Boutique Mythique | Lévis",
+   "country": "CA",
+   "wins": {
+    "OGN|Booster Box": 2,
+    "OGN|Booster Pack": 6,
+    "UNL|Champion Deck": 8,
+    "VEN|Showdown Decks": 1
+   },
+   "contested": {
+    "OGN|Champion Deck": 29,
+    "OGS|Proving Grounds": 29,
+    "UNL|Champion Deck": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Showdown Decks": 29,
+    "OGN|Booster Box": 26,
+    "OGN|Booster Pack": 27,
+    "LGC|Proving Grounds 2nd Edition": 11
+   }
+  },
+  "laescotillajuegos": {
+   "name": "La Escotilla",
+   "country": "EU",
+   "wins": {
+    "RAD|Pre-Rift Kit": 1
+   },
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Pre-Rift Kit": 5,
+    "RAD|Showdown Decks": 5,
+    "SFD|Booster Box": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "lagildastore": {
+   "name": "La Gilda di Busto",
+   "country": "EU",
+   "wins": {
+    "LGC|Champion Deck": 5,
+    "UNL|Champion Deck (Vex)": 5
+   },
+   "contested": {
+    "LGC|Booster Box": 5,
+    "LGC|Bundle": 5,
+    "LGC|Champion Deck": 5,
+    "LGC|Proving Grounds 2nd Edition": 5,
+    "UNL|Champion Deck (Vex)": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "lakecards": {
+   "name": "Lake Cards",
+   "country": "EU",
+   "wins": {
+    "VEN|Showdown Decks": 19,
+    "UNL|Champion Deck (Vex)": 2
+   },
+   "contested": {
+    "OGN|Booster Box": 29,
+    "UNL|Champion Deck (Vex)": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "laroccadelwargaming": {
+   "name": "La Rocca Del Wargaming",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "SFD|Booster Box": 5,
+    "UNL|Champion Deck (Vex)": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Bundle": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "lasportscards": {
+   "name": "LA Sports Cards",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Showdown Decks": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "lecoindujeu": {
+   "name": "Le Coin du Jeu",
+   "country": "CA",
+   "wins": {
+    "VEN|Booster Pack": 3,
+    "RAD|Booster Pack": 13,
+    "RAD|Booster Box": 2,
+    "SFD|Booster Pack": 3
+   },
+   "contested": {
+    "OGN|Booster Box": 25,
+    "OGN|Booster Pack": 29,
+    "RAD|Booster Pack": 28,
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks": 29,
+    "SFD|Booster Pack": 29,
+    "UNL|Booster Box": 16,
+    "UNL|Booster Pack": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Bundle": 18,
+    "VEN|Showdown Decks": 29,
+    "RAD|Booster Box": 20
+   }
+  },
+  "letsplaycards": {
+   "name": "Let's Play! Cards and Games",
+   "country": "CA",
+   "wins": {
+    "SFD|Champion Deck (Fiora)": 29,
+    "UNL|Champion Deck (Vex)": 7,
+    "SFD|Champion Deck (Rumble)": 4
+   },
+   "contested": {
+    "SFD|Champion Deck (Fiora)": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Champion Deck (Vex)": 7,
+    "UNL|Champion Deck (Vi)": 29,
+    "RAD|Showdown Decks": 5
+   }
+  },
+  "levelupgames": {
+   "name": "Level Up Games",
+   "country": "CA",
+   "wins": {
+    "SFD|Booster Pack": 22,
+    "SFD|Booster Box": 1
+   },
+   "contested": {
+    "OGN|Champion Deck (Lee Sin)": 29,
+    "OGN|Champion Deck (Viktor)": 27,
+    "OGS|Proving Grounds": 29,
+    "RAD|Booster Box": 29,
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks": 29,
+    "SFD|Booster Pack": 22,
+    "UNL|Booster Box": 22,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Showdown Decks": 7,
+    "SFD|Booster Box": 2
+   }
+  },
+  "levelupgamesmd": {
+   "name": "Level Up Games MD",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Bundle": 6,
+    "VEN|Showdown Decks": 26
+   }
+  },
+  "lingstergames": {
+   "name": "LingSter Games",
+   "country": "US",
+   "wins": {
+    "SFD|Booster Pack": 5,
+    "UNL|Booster Pack": 5
+   },
+   "contested": {
+    "OGN|Booster Box": 5,
+    "OGN|Booster Pack": 5,
+    "RAD|Booster Pack": 5,
+    "RAD|Bundle": 5,
+    "SFD|Booster Pack": 5,
+    "UNL|Booster Pack": 5,
+    "VEN|Booster Box": 5,
+    "VEN|Booster Pack": 5
+   }
+  },
+  "livingrealms": {
+   "name": "Living Realms",
+   "country": "UK",
+   "wins": {
+    "OGN|Champion Deck (Jinx)": 7,
+    "OGN|Champion Deck (Lee Sin)": 29,
+    "UNL|Champion Deck (Vi)": 27,
+    "OGN|Booster Pack": 1
+   },
+   "contested": {
+    "OGN|Champion Deck (Jinx)": 7,
+    "OGN|Champion Deck (Lee Sin)": 29,
+    "OGS|Proving Grounds": 29,
+    "RAD|Booster Box": 22,
+    "RAD|Booster Pack": 29,
+    "RAD|Bundle": 5,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 18,
+    "VEN|Booster Pack": 29,
+    "VEN|Showdown Decks": 25,
+    "OGN|Booster Pack": 1
+   }
+  },
+  "lootcardshop": {
+   "name": "Loot Card Shop",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "UNL|Booster Box": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Showdown Decks": 5,
+    "OGN|Booster Box": 3
+   }
+  },
+  "lthobbies": {
+   "name": "LTs Hobbies",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "luckydice": {
+   "name": "Lucky Dice",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Pack": 5,
+    "RAD|Bundle": 5,
+    "UNL|Champion Deck (Vi)": 5
+   }
+  },
+  "ludisphere": {
+   "name": "Ludisphere",
+   "country": "EU",
+   "wins": {
+    "LGC|Bundle": 5
+   },
+   "contested": {
+    "LGC|Bundle": 5,
+    "LGC|Champion Deck": 5,
+    "OGS|Proving Grounds": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5
+   }
+  },
+  "madmerchantgames": {
+   "name": "Mad Merchant Cards and Games Limited",
+   "country": "CA",
+   "wins": {
+    "riftboundchampiondeckvi": 22,
+    "riftboundshowdowndeckevelynnvsseraphine": 22
+   },
+   "contested": {
+    "RAD|Booster Pack": 27,
+    "VEN|Booster Box": 29,
+    "riftboundchampiondeckvi": 22,
+    "riftboundshowdowndeckevelynnvsseraphine": 22,
+    "OGN|Booster Pack": 6,
+    "VEN|Booster Pack": 19,
+    "OGN|Booster Box": 16,
+    "RAD|Booster Box": 18,
+    "RAD|Bundle": 8,
+    "RAD|Showdown Decks": 7,
+    "SFD|Champion Deck (Rumble)": 7,
+    "UNL|Champion Deck (Vi)": 7,
+    "VEN|Showdown Decks": 7,
+    "giftoftheriftbundle": 2
+   }
+  },
+  "manaconfluence": {
+   "name": "Mana Confluence",
+   "country": "CA",
+   "wins": {
+    "UNL|Booster Box": 3
+   },
+   "contested": {
+    "UNL|Booster Box": 3,
+    "VEN|Booster Box": 29
+   }
+  },
+  "manamarket": {
+   "name": "Mana Market",
+   "country": "AU",
+   "wins": {
+    "OGS|Proving Grounds": 6,
+    "OGN|Champion Deck (Viktor)": 8
+   },
+   "contested": {
+    "OGN|Champion Deck (Jinx)": 29,
+    "OGN|Champion Deck (Lee Sin)": 29,
+    "OGN|Champion Deck (Viktor)": 29,
+    "OGS|Proving Grounds": 7,
+    "SFD|Booster Box": 23,
+    "SFD|Champion Deck (Fiora)": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Booster Box": 29,
+    "UNL|Champion Deck (Vex)": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "manamarketeu": {
+   "name": "Mana Market EU",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "giftoftheriftbundle": 3
+   }
+  },
+  "manatrust": {
+   "name": "ManaTrust",
+   "country": "EU",
+   "wins": {
+    "UNL|Starter Set": 5
+   },
+   "contested": {
+    "SFD|Booster Box": 5,
+    "UNL|Starter Set": 5,
+    "VEN|Bundle": 5
+   }
+  },
+  "mantatrading": {
+   "name": "Manta Trading",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 26,
+    "VEN|Showdown Decks": 29,
+    "RAD|Showdown Decks": 7
+   }
+  },
+  "manyrealms": {
+   "name": "Many Realms",
+   "country": "US",
+   "wins": {
+    "RAD|Pre-Rift Kit": 12,
+    "REC|Booster Box": 24,
+    "OGN|Booster Box": 4,
+    "giftoftheriftbundle": 6,
+    "VEN|Booster Box": 2,
+    "OGN|Champion Deck (Lee Sin)": 1
+   },
+   "contested": {
+    "RAD|Booster Box": 29,
+    "RAD|Booster Case": 1,
+    "RAD|Showdown Decks": 29,
+    "UNL|Booster Box": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 27,
+    "VEN|Booster Pack": 29,
+    "VEN|Showdown Decks": 29,
+    "RAD|Bundle": 25,
+    "RAD|Pre-Rift Kit": 13,
+    "REC|Booster Box": 24,
+    "REC|Bundle": 24,
+    "OGN|Booster Box": 8,
+    "giftoftheriftbundle": 11,
+    "OGN|Champion Deck (Lee Sin)": 1
+   }
+  },
+  "masterset": {
+   "name": "MasterSet Co.",
+   "country": "CA",
+   "wins": {
+    "UNL|Champion Deck": 21
+   },
+   "contested": {
+    "RAD|Booster Box": 29,
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks": 29,
+    "SFD|Champion Deck": 29,
+    "UNL|Champion Deck": 21,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "mayhemcollectables": {
+   "name": "Mayhem Collectables",
+   "country": "AU",
+   "wins": {
+    "OGS|Proving Grounds": 5
+   },
+   "contested": {
+    "VEN|Showdown Decks": 25,
+    "OGS|Proving Grounds": 5,
+    "UNL|Champion Deck (Vex)": 5,
+    "UNL|Champion Deck (Vi)": 5
+   }
+  },
+  "mcgillicuddystoyshop": {
+   "name": "McGillicuddy's Toy Shop",
+   "country": "EU",
+   "wins": {
+    "VEN|Booster Pack": 5
+   },
+   "contested": {
+    "OGN|Booster Box": 5,
+    "OGS|Proving Grounds": 5,
+    "RAD|Booster Box": 5,
+    "RAD|Booster Pack": 5,
+    "RAD|Bundle": 5,
+    "SFD|Booster Box": 5,
+    "VEN|Booster Box": 5,
+    "VEN|Booster Pack": 5,
+    "VEN|Bundle": 5,
+    "VEN|Showdown Decks": 5,
+    "giftoftheriftbundle": 2
+   }
+  },
+  "metagames": {
+   "name": "MetaGames.toys",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Booster Pack": 5,
+    "RAD|Bundle": 5,
+    "RAD|Pre-Rift Kit": 5,
+    "RAD|Showdown Decks": 5,
+    "UNL|Booster Pack": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Booster Pack": 5,
+    "VEN|Showdown Decks": 5,
+    "SFD|Booster Pack": 1
+   }
+  },
+  "miniaturemarket": {
+   "name": "Miniature Market",
+   "country": "US",
+   "wins": {
+    "RAD|Booster Box": 1,
+    "LGC|Booster Box": 8,
+    "RAD|Booster Pack": 6,
+    "LGC|Booster Pack": 4,
+    "LGC|Bundle": 5,
+    "LGC|Champion Deck (Ashe)": 4,
+    "LGC|Champion Deck (Garen)": 4,
+    "LGC|Champion Deck (Lux)": 4,
+    "LGC|Champion Deck (Tryndamere)": 4,
+    "giftoftheriftbundle": 2
+   },
+   "contested": {
+    "RAD|Booster Box": 29,
+    "LGC|Booster Box": 9,
+    "OGN|Booster Box": 10,
+    "OGN|Booster Pack": 8,
+    "RAD|Booster Pack": 11,
+    "RAD|Bundle": 11,
+    "SFD|Booster Box": 11,
+    "SFD|Booster Pack": 11,
+    "UNL|Booster Box": 11,
+    "UNL|Booster Pack": 11,
+    "VEN|Booster Box": 11,
+    "VEN|Booster Pack": 11,
+    "VEN|Bundle": 11,
+    "LGC|Booster Pack": 5,
+    "LGC|Bundle": 5,
+    "LGC|Champion Deck (Ashe)": 4,
+    "LGC|Champion Deck (Garen)": 4,
+    "LGC|Champion Deck (Lux)": 4,
+    "LGC|Champion Deck (Tryndamere)": 4,
+    "giftoftheriftbundle": 3
+   }
+  },
+  "mintcollectables": {
+   "name": "Mint Collectables",
+   "country": "AU",
+   "wins": {
+    "RAD|Bundle": 2
+   },
+   "contested": {
+    "OGS|Proving Grounds": 29,
+    "RAD|Booster Box": 29,
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks": 29,
+    "UNL|Starter Set": 7,
+    "VEN|Booster Box": 23,
+    "VEN|Showdown Decks": 29,
+    "VEN|Bundle": 1
+   }
+  },
+  "mintedtcg": {
+   "name": "Minted TCG",
+   "country": "US",
+   "wins": {
+    "OGN|Booster Box": 1
+   },
+   "contested": {
+    "OGN|Booster Box": 4,
+    "OGS|Proving Grounds": 5,
+    "RAD|Booster Box": 4,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "VEN|Booster Box": 4,
+    "VEN|Bundle": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "miraicards": {
+   "name": "Mirai Cards Portugal",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Showdown Decks": 5
+   }
+  },
+  "monstercardcorner": {
+   "name": "Monster Card Corner",
+   "country": "UK",
+   "wins": {
+    "RAD|Showdown Decks": 22,
+    "RAD|Booster Box": 1,
+    "OGN|Booster Box": 11
+   },
+   "contested": {
+    "OGS|Proving Grounds": 29,
+    "RAD|Booster Box": 29,
+    "RAD|Showdown Decks": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Bundle": 29,
+    "OGN|Booster Box": 12,
+    "RAD|Bundle": 9,
+    "SFD|Booster Box": 7,
+    "UNL|Booster Box": 5
+   }
+  },
+  "moonshadow": {
+   "name": "Moon-Shadow Store",
+   "country": "EU",
+   "wins": {
+    "OGS|Proving Grounds": 5,
+    "VEN|Showdown Decks": 1
+   },
+   "contested": {
+    "OGS|Proving Grounds": 5,
+    "RAD|Bundle": 5,
+    "VEN|Showdown Decks": 1
+   }
+  },
+  "moonshotgamestore": {
+   "name": "Moonshot Games",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "LGC|Pre-Rift Kit": 2,
+    "OGN|Booster Box": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "SFD|Booster Pack": 5,
+    "SFD|Champion Deck": 5,
+    "UNL|Champion Deck": 5,
+    "UNL|Pre-Rift Kit": 3,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "moxinthehole": {
+   "name": "Mox in the Hole",
+   "country": "UK",
+   "wins": {
+    "RAD|Booster Box": 6,
+    "VEN|Booster Box": 13,
+    "RAD|Showdown Decks": 5,
+    "VEN|Showdown Decks": 5
+   },
+   "contested": {
+    "RAD|Booster Box": 24,
+    "RAD|Bundle": 7,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Showdown Decks": 29,
+    "riftboundleagueoflegendstcgevelynnvssera": 9,
+    "RAD|Showdown Decks": 7
+   }
+  },
+  "mucollectibles": {
+   "name": "MuCollectibles",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "SFD|Booster Box": 5,
+    "VEN|Bundle": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "mysterymtg": {
+   "name": "Mystery MTG",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Bundle": 8,
+    "RAD|Showdown Decks": 29,
+    "VEN|Bundle": 18
+   }
+  },
+  "mystictcg": {
+   "name": "Mystic TCG",
+   "country": "US",
+   "wins": {
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Bundle": 3
+   },
+   "contested": {
+    "OGN|Booster Box": 5,
+    "OGS|Proving Grounds": 5,
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "SFD|Champion Deck (Fiora)": 5,
+    "SFD|Champion Deck (Rumble)": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Booster Box": 5,
+    "VEN|Bundle": 3,
+    "VEN|Pre-Rift Kit": 5
+   }
+  },
+  "mythicstore": {
+   "name": "The Mythic Store",
+   "country": "US",
+   "wins": {
+    "OGN|Booster Box": 2,
+    "OGN|Booster Pack": 1,
+    "LGC|Proving Grounds 2nd Edition": 6,
+    "OGN|Champion Deck": 5
+   },
+   "contested": {
+    "OGS|Proving Grounds": 29,
+    "UNL|Champion Deck": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Showdown Decks": 29,
+    "OGN|Booster Box": 22,
+    "OGN|Booster Pack": 25,
+    "LGC|Proving Grounds 2nd Edition": 6,
+    "OGN|Champion Deck": 5
+   }
+  },
+  "mytradingcards": {
+   "name": "Sit and Game by My-Tradingcards",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "LGC|Booster Box": 5,
+    "LGC|Bundle": 5,
+    "RAD|Booster Box": 5
+   }
+  },
+  "nerdmerchant": {
+   "name": "The Nerd Merchant",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "VEN|Showdown Decks": 7
+   }
+  },
+  "newrealmgames": {
+   "name": "New Realm Games",
+   "country": "CA",
+   "wins": {
+    "LGC|Proving Grounds 2nd Edition": 1,
+    "REC|Booster Box": 7,
+    "REC|Bundle": 1
+   },
+   "contested": {
+    "OGN|Booster Box": 26,
+    "RAD|Showdown Decks": 29,
+    "VEN|Showdown Decks": 29,
+    "LGC|Booster Box": 9,
+    "LGC|Proving Grounds 2nd Edition": 12,
+    "REC|Booster Box": 12,
+    "REC|Bundle": 12,
+    "REC|Champion Deck": 7,
+    "REC|Champion Deck (Shyvana)": 5,
+    "REC|Champion Deck (Vayne)": 5
+   }
+  },
+  "nexustabletopgames": {
+   "name": "Nexus Tabletop Games",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "nordiclegends": {
+   "name": "Nordic Legends",
+   "country": "EU",
+   "wins": {
+    "SFD|Champion Deck (Rumble)": 17,
+    "VEN|Showdown Decks": 5,
+    "OGS|Proving Grounds": 4
+   },
+   "contested": {
+    "OGS|Proving Grounds": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Showdown Decks": 29,
+    "SFD|Champion Deck (Rumble)": 28,
+    "giftoftheriftbundle": 5
+   }
+  },
+  "npcollectibles": {
+   "name": "NP Collectibles",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 26,
+    "SFD|Booster Box": 20,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Booster Box": 21,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 13,
+    "VEN|Bundle": 29,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "npcollectiblesca": {
+   "name": "NexPack Collectibles",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 26,
+    "SFD|Booster Box": 20,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Booster Box": 21,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 13,
+    "VEN|Bundle": 29,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "nxtlegacigaming": {
+   "name": "Nxt Legaci Gaming",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "obsessiongaming": {
+   "name": "Obsession Gaming",
+   "country": "AU",
+   "wins": {},
+   "contested": {
+    "OGN|Champion Deck (Lee Sin)": 29,
+    "SFD|Champion Deck (Fiora)": 29,
+    "SFD|Champion Deck (Rumble)": 29
+   }
+  },
+  "onboardgaming": {
+   "name": "On-Board Gaming",
+   "country": "US",
+   "wins": {
+    "RAD|Pre-Rift Kit": 16,
+    "OGN|Booster Box": 2
+   },
+   "contested": {
+    "RAD|Pre-Rift Kit": 29,
+    "VEN|Showdown Decks": 29,
+    "OGN|Booster Box": 2,
+    "giftoftheriftbundle": 2
+   }
+  },
+  "onecollectiblestcg": {
+   "name": "1Collectibles",
+   "country": "SG",
+   "wins": {
+    "RAD|Booster Box": 18,
+    "VEN|Booster Box": 16,
+    "VEN|Showdown Decks": 23,
+    "RAD|Showdown Decks": 3
+   },
+   "contested": {
+    "VEN|Showdown Decks": 29,
+    "RAD|Booster Box": 23,
+    "VEN|Booster Box": 28,
+    "RAD|Showdown Decks": 3
+   }
+  },
+  "oneplacetcs": {
+   "name": "One Place Trading Card Store",
+   "country": "AU",
+   "wins": {
+    "UNL|Booster Pack": 28,
+    "SFD|Booster Pack": 9,
+    "UNL|Champion Deck (Vex)": 3
+   },
+   "contested": {
+    "SFD|Champion Deck (Fiora)": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Booster Pack": 29,
+    "UNL|Champion Deck (Vex)": 22,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Showdown Decks": 29,
+    "SFD|Booster Pack": 9
+   }
+  },
+  "onestoptcg": {
+   "name": "OneStopTCG",
+   "country": "US",
+   "wins": {
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Pre-Rift Kit": 20,
+    "VEN|Bundle": 6,
+    "VEN|Showdown Decks": 3
+   },
+   "contested": {
+    "OGN|Booster Pack": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Bundle": 21,
+    "VEN|Pre-Rift Kit": 21,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "otakura": {
+   "name": "Otakura",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "SFD|Booster Box": 5,
+    "UNL|Champion Deck (Vex)": 5,
+    "VEN|Bundle": 5,
+    "VEN|Showdown Decks": 5,
+    "giftoftheriftbundle": 5
+   }
+  },
+  "ozzie": {
+   "name": "Ozzie Collectables",
+   "country": "AU",
+   "wins": {
+    "RAD|Booster Pack": 9,
+    "UNL|Champion Deck (Vex)": 16,
+    "UNL|Champion Deck (Vi)": 29
+   },
+   "contested": {
+    "OGN|Champion Deck (Jinx)": 24,
+    "RAD|Booster Box": 29,
+    "RAD|Booster Pack": 29,
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks": 29,
+    "SFD|Champion Deck (Fiora)": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Champion Deck (Vex)": 16,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "papajoeys": {
+   "name": "Papa Joey's Collectibles",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Booster Pack": 5,
+    "RAD|Showdown Decks": 5,
+    "SFD|Booster Pack": 5,
+    "VEN|Booster Pack": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "paradoxtcg": {
+   "name": "ParadoxTCG",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 1,
+    "UNL|Champion Deck (Vi)": 15,
+    "VEN|Booster Box": 1,
+    "VEN|Showdown Decks": 1
+   }
+  },
+  "pcatoys": {
+   "name": "PCA Designer Toys",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "VEN|Showdown Decks": 12
+   }
+  },
+  "pelikrypta": {
+   "name": "Ikamaan Pelikrypta/Ikamaa Oy",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "LGC|Booster Box": 5,
+    "LGC|Bundle": 5,
+    "RAD|Booster Box": 5,
+    "SFD|Booster Box": 5,
+    "UNL|Booster Box": 5,
+    "VEN|Booster Box": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "phantomich": {
+   "name": "Phantomich",
+   "country": "US",
+   "wins": {
+    "LGC|Booster Box": 3
+   },
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "UNL|Booster Box": 5,
+    "VEN|Booster Box": 5,
+    "VEN|Bundle": 5,
+    "VEN|Showdown Decks": 5,
+    "LGC|Booster Box": 4,
+    "LGC|Bundle": 4,
+    "LGC|Champion Deck (Ashe)": 4,
+    "LGC|Champion Deck (Garen)": 4,
+    "LGC|Champion Deck (Lux)": 4,
+    "LGC|Champion Deck (Tryndamere)": 4,
+    "giftoftheriftbundle": 4
+   }
+  },
+  "phatcatzgaming": {
+   "name": "Phat Catz Gaming",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Pack": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "UNL|Champion Deck (Vex)": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Booster Pack": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "phillytcg": {
+   "name": "Philly TCG",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "UNL|Booster Box": 5,
+    "UNL|Champion Deck (Vex)": 5,
+    "VEN|Bundle": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "plenty": {
+   "name": "Plenty of Games",
+   "country": "AU",
+   "wins": {},
+   "contested": {
+    "UNL|Champion Deck (Vi)": 29
+   }
+  },
+  "pokebox": {
+   "name": "PokéBox",
+   "country": "AU",
+   "wins": {
+    "VEN|Booster Pack": 18,
+    "RAD|Showdown Decks": 26
+   },
+   "contested": {
+    "RAD|Booster Box": 29,
+    "RAD|Booster Pack": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 17,
+    "VEN|Booster Pack": 18,
+    "RAD|Showdown Decks": 26,
+    "RAD|Bundle": 3
+   }
+  },
+  "pokeboxusa": {
+   "name": "PokeBox USA",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 14,
+    "VEN|Booster Pack": 16,
+    "RAD|Showdown Decks": 28
+   }
+  },
+  "pokejeux": {
+   "name": "PokéJeux",
+   "country": "CA",
+   "wins": {
+    "OGN|Champion Deck (Viktor)": 23
+   },
+   "contested": {
+    "OGN|Champion Deck (Lee Sin)": 29,
+    "OGN|Champion Deck (Viktor)": 23,
+    "RAD|Showdown Decks": 29,
+    "VEN|Booster Box": 10,
+    "giftoftheriftbundle": 1
+   }
+  },
+  "pokemillon": {
+   "name": "PokeMillon",
+   "country": "EU",
+   "wins": {
+    "UNL|Booster Box": 5
+   },
+   "contested": {
+    "OGN|Booster Box": 5,
+    "OGS|Proving Grounds": 5,
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "SFD|Booster Box": 5,
+    "SFD|Champion Deck (Fiora)": 5,
+    "SFD|Champion Deck (Rumble)": 5,
+    "UNL|Booster Box": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "pokepower": {
+   "name": "PokePower",
+   "country": "EU",
+   "wins": {
+    "giftoftheriftbundle": 1
+   },
+   "contested": {
+    "RAD|Booster Box": 2,
+    "RAD|Showdown Decks": 5,
+    "VEN|Showdown Decks": 5,
+    "giftoftheriftbundle": 1
+   }
+  },
+  "poneglyphcards": {
+   "name": "PoneglyphCards",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Bundle": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "progressccg": {
+   "name": "Progress CCG",
+   "country": "US",
+   "wins": {
+    "RAD|Booster Box": 5
+   },
+   "contested": {
+    "OGS|Proving Grounds": 5,
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 4,
+    "VEN|Showdown Decks": 3
+   }
+  },
+  "psydeck": {
+   "name": "Psydeck TCG",
+   "country": "EU",
+   "wins": {
+    "RAD|Booster Pack": 4
+   },
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Booster Pack": 5,
+    "RAD|Showdown Decks": 5
+   }
+  },
+  "punkouter": {
+   "name": "PunkOuter Games",
+   "country": "US",
+   "wins": {
+    "OGN|Booster Box": 1
+   },
+   "contested": {
+    "RAD|Booster Box": 27,
+    "RAD|Booster Pack": 29,
+    "RAD|Showdown Decks": 29,
+    "SFD|Booster Pack": 17,
+    "UNL|Booster Pack": 29,
+    "VEN|Booster Box": 2,
+    "VEN|Booster Pack": 29,
+    "OGN|Booster Box": 6,
+    "OGN|Booster Pack": 9
+   }
+  },
+  "pvpshoppe": {
+   "name": "PvP Shoppe",
+   "country": "CA",
+   "wins": {
+    "LGC|Booster Box": 2,
+    "LGC|Champion Deck (Ashe)": 11,
+    "LGC|Champion Deck (Lux)": 11,
+    "RAD|Showdown Decks Display": 9
+   },
+   "contested": {
+    "OGN|Booster Box": 29,
+    "OGS|Proving Grounds": 29,
+    "RAD|Booster Box": 29,
+    "RAD|Bundle": 29,
+    "UNL|Champion Deck (Vex)": 1,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Showdown Decks": 29,
+    "LGC|Booster Box": 13,
+    "LGC|Champion Deck (Garen)": 13,
+    "LGC|Champion Deck (Tryndamere)": 13,
+    "LGC|Champion Deck (Ashe)": 11,
+    "LGC|Champion Deck (Lux)": 11,
+    "RAD|Showdown Decks Display": 9,
+    "SFD|Champion Deck (Rumble)": 7
+   }
+  },
+  "quicktcg": {
+   "name": "QuickTCG",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Showdown Decks": 29,
+    "LGC|Proving Grounds 2nd Edition": 2
+   }
+  },
+  "raptorgames": {
+   "name": "Raptor Games",
+   "country": "AU",
+   "wins": {
+    "RAD|Showdown Decks Display": 29,
+    "SFD|Champion Deck (Fiora)": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Champion Deck (Vex)": 6
+   },
+   "contested": {
+    "OGN|Booster Box": 29,
+    "RAD|Booster Box": 29,
+    "RAD|Booster Pack": 26,
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks Display": 29,
+    "SFD|Champion Deck (Fiora)": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Showdown Decks": 29,
+    "UNL|Champion Deck (Vex)": 6,
+    "UNL|Champion Deck (Vi)": 10,
+    "SFD|Booster Pack": 3
+   }
+  },
+  "realgoodeal": {
+   "name": "Realgoodeal",
+   "country": "US",
+   "wins": {
+    "SFD|Booster Box": 2
+   },
+   "contested": {
+    "OGN|Booster Box": 5,
+    "OGN|Champion Deck": 5,
+    "OGS|Proving Grounds": 5,
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 5,
+    "SFD|Booster Box": 5,
+    "SFD|Champion Deck (Rumble)": 5,
+    "UNL|Booster Box": 5,
+    "UNL|Champion Deck (Vex)": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Booster Box": 5,
+    "VEN|Bundle": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "reapergamestore": {
+   "name": "Reaper Game Store",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "redriotgames": {
+   "name": "Red Riot Games",
+   "country": "CA",
+   "wins": {
+    "OGN|Champion Deck": 29
+   },
+   "contested": {
+    "OGN|Champion Deck": 29,
+    "RAD|Showdown Decks": 29
+   }
+  },
+  "redsun": {
+   "name": "Red Sun Collectables",
+   "country": "UK",
+   "wins": {
+    "RAD|Booster Pack": 23,
+    "RAD|Showdown Decks": 2,
+    "LGC|Booster Box": 2
+   },
+   "contested": {
+    "RAD|Booster Pack": 29,
+    "RAD|Showdown Decks": 29,
+    "LGC|Proving Grounds 2nd Edition": 7,
+    "LGC|Booster Box": 2
+   }
+  },
+  "reefsidegames": {
+   "name": "Reefside Games",
+   "country": "AU",
+   "wins": {
+    "UNL|Champion Deck (Vi) Display": 29
+   },
+   "contested": {
+    "RAD|Showdown Decks": 29,
+    "UNL|Champion Deck (Vi) Display": 29,
+    "VEN|Showdown Decks Display": 29,
+    "UNL|Champion Deck (Vi)": 7
+   }
+  },
+  "retroempire": {
+   "name": "Retro Empire Gaming",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "RAD|Showdown Decks": 19
+   }
+  },
+  "retrofixgames": {
+   "name": "Retrofix Games",
+   "country": "US",
+   "wins": {
+    "VEN|Bundle": 4
+   },
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "VEN|Booster Box": 3,
+    "VEN|Bundle": 4,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "revcollectibles": {
+   "name": "R.E.V. Collectibles",
+   "country": "US",
+   "wins": {
+    "SFD|Booster Box": 2
+   },
+   "contested": {
+    "OGS|Proving Grounds": 5,
+    "SFD|Booster Box": 5,
+    "UNL|Booster Box": 5
+   }
+  },
+  "robohunters": {
+   "name": "Robo Hunters",
+   "country": "US",
+   "wins": {
+    "RAD|Showdown Decks": 4
+   },
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Showdown Decks": 5,
+    "VEN|Booster Box": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "rollnplay": {
+   "name": "Roll N Play",
+   "country": "UK",
+   "wins": {
+    "OGS|Proving Grounds": 27,
+    "RAD|Bundle": 29,
+    "RAD|Booster Box": 21,
+    "VEN|Booster Box": 9,
+    "SFD|Champion Deck (Rumble)": 14
+   },
+   "contested": {
+    "OGN|Champion Deck (Jinx)": 7,
+    "OGN|Champion Deck (Lee Sin)": 29,
+    "OGS|Proving Grounds": 28,
+    "RAD|Booster Box": 29,
+    "RAD|Booster Pack": 29,
+    "RAD|Bundle": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Bundle": 28,
+    "RAD|Showdown Decks": 22,
+    "VEN|Showdown Decks": 22,
+    "VEN|Booster Box": 18,
+    "VEN|Booster Pack": 16
+   }
+  },
+  "royaltycardsandcollectibles": {
+   "name": "Royalty Cards and Collectibles",
+   "country": "CA",
+   "wins": {
+    "UNL|Booster Pack": 2
+   },
+   "contested": {
+    "UNL|Booster Box": 8,
+    "UNL|Champion Deck (Vi)": 5,
+    "UNL|Booster Pack": 21,
+    "VEN|Showdown Decks": 10,
+    "OGN|Booster Box": 2
+   }
+  },
+  "saltcitygames": {
+   "name": "Salt City Games",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "sccollection": {
+   "name": "SC Collection",
+   "country": "SG",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 18
+   }
+  },
+  "screenfreegames": {
+   "name": "Screen Free Games",
+   "country": "CA",
+   "wins": {
+    "LGC|Pre-Rift Kit": 14
+   },
+   "contested": {
+    "OGN|Booster Box": 29,
+    "OGN|Booster Pack": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 29,
+    "LGC|Bundle": 28,
+    "RAD|Booster Pack": 24,
+    "RAD|Booster Box": 22,
+    "LGC|Pre-Rift Kit": 14,
+    "REC|Booster Box": 18
+   }
+  },
+  "sephigames": {
+   "name": "SephiGames",
+   "country": "EU",
+   "wins": {
+    "giftoftheriftbundle": 6
+   },
+   "contested": {
+    "RAD|Booster Box": 11,
+    "giftoftheriftbundle": 11
+   }
+  },
+  "shippintexas": {
+   "name": "Shippin Texas",
+   "country": "US",
+   "wins": {
+    "VEN|Bundle": 6,
+    "VEN|Showdown Decks": 14,
+    "VEN|Booster Pack": 5,
+    "RAD|Showdown Decks": 4,
+    "RAD|Bundle": 1,
+    "SFD|Booster Pack": 7,
+    "SFD|Booster Box": 4
+   },
+   "contested": {
+    "OGS|Proving Grounds": 29,
+    "RAD|Booster Box": 28,
+    "RAD|Booster Pack": 29,
+    "RAD|Showdown Decks": 29,
+    "SFD|Booster Box": 26,
+    "SFD|Booster Pack": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Bundle": 29,
+    "VEN|Showdown Decks": 29,
+    "RAD|Bundle": 22,
+    "OGN|Booster Box": 11,
+    "OGN|Booster Pack": 11,
+    "OGN|Booster Case": 3
+   }
+  },
+  "shopponistore": {
+   "name": "Shopponi Store",
+   "country": "EU",
+   "wins": {
+    "OGN|Booster Box": 1,
+    "UNL|Champion Deck (Vex)": 2
+   },
+   "contested": {
+    "OGN|Booster Box": 1,
+    "OGS|Proving Grounds": 4,
+    "SFD|Booster Box": 1,
+    "VEN|Bundle": 29,
+    "SFD|Champion Deck (Rumble)": 28,
+    "UNL|Champion Deck (Vex)": 25,
+    "UNL|Champion Deck (Vi)": 28,
+    "VEN|Showdown Decks": 28,
+    "giftoftheriftbundle": 11
+   }
+  },
+  "shuffleandcutgames": {
+   "name": "Shuffle n Cut Melbourne",
+   "country": "AU",
+   "wins": {
+    "UNL|Booster Box": 7,
+    "SFD|Booster Box": 4
+   },
+   "contested": {
+    "OGN|Champion Deck (Lee Sin)": 29,
+    "SFD|Champion Deck (Fiora)": 29,
+    "UNL|Booster Box": 20,
+    "UNL|Champion Deck (Vi)": 13,
+    "VEN|Booster Box": 29,
+    "VEN|Showdown Decks": 29,
+    "OGN|Booster Box": 4,
+    "SFD|Booster Box": 4
+   }
+  },
+  "shufflenroll": {
+   "name": "Shuffle N Roll",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "silvergoblin": {
+   "name": "Gobelin d'Argent - Silver Goblin",
+   "country": "CA",
+   "wins": {
+    "OGS|Proving Grounds": 28
+   },
+   "contested": {
+    "OGS|Proving Grounds": 28,
+    "RAD|Showdown Decks": 29,
+    "VEN|Showdown Decks": 29,
+    "RAD|Booster Box": 8,
+    "RAD|Bundle": 8,
+    "OGN|Booster Box": 2
+   }
+  },
+  "skupisve": {
+   "name": "Skupi sve",
+   "country": "EU",
+   "wins": {
+    "VEN|Booster Box": 5
+   },
+   "contested": {
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Booster Box": 5,
+    "VEN|Bundle": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "skyboxct": {
+   "name": "Skybox Collectibles",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGS|Proving Grounds": 5,
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 3,
+    "UNL|Champion Deck (Vex)": 5,
+    "VEN|Booster Box": 3,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "skyfoxgames": {
+   "name": "Sky Fox Games",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 29,
+    "OGN|Booster Pack": 29,
+    "RAD|Booster Box": 29,
+    "RAD|Booster Pack": 29,
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks": 29,
+    "SFD|Booster Box": 29,
+    "SFD|Booster Pack": 29,
+    "SFD|Champion Deck": 29,
+    "UNL|Booster Pack": 29,
+    "UNL|Champion Deck": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Showdown Decks": 29,
+    "LGC|Booster Box": 20,
+    "LGC|Bundle": 4,
+    "LGC|Proving Grounds 2nd Edition": 4,
+    "REC|Booster Box": 4,
+    "REC|Bundle": 4
+   }
+  },
+  "solacido": {
+   "name": "Solacido",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "spankyscardshop": {
+   "name": "Spanky's Card Shop",
+   "country": "US",
+   "wins": {
+    "OGN|Booster Pack": 14,
+    "SFD|Booster Box": 17
+   },
+   "contested": {
+    "OGN|Booster Box": 29,
+    "OGN|Booster Pack": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 28,
+    "VEN|Showdown Decks": 29,
+    "SFD|Booster Box": 25,
+    "SFD|Booster Pack": 28
+   }
+  },
+  "spankyslootstash": {
+   "name": "Spanky's Loot Stash",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Showdown Decks": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "sparkstradingcards": {
+   "name": "Sparks Trading Cards",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Showdown Decks": 5
+   }
+  },
+  "spellboundgames": {
+   "name": "Spellbound Games",
+   "country": "UK",
+   "wins": {
+    "riftboundleagueoflegendstcgevelynnvssera": 9,
+    "OGS|Proving Grounds": 1
+   },
+   "contested": {
+    "OGS|Proving Grounds": 25,
+    "RAD|Booster Box": 29,
+    "VEN|Booster Box": 29,
+    "riftboundleagueoflegendstcgevelynnvssera": 9,
+    "RAD|Showdown Decks": 7
+   }
+  },
+  "spellcastersstash": {
+   "name": "Spellcasters Stash",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Pack": 5,
+    "UNL|Champion Deck (Vex)": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Booster Pack": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "spellnexus": {
+   "name": "SpellNexus",
+   "country": "EU",
+   "wins": {
+    "RAD|Booster Box": 23,
+    "SFD|Booster Box": 24,
+    "VEN|Booster Box": 9,
+    "VEN|Bundle": 9,
+    "UNL|Champion Deck (Vi)": 26,
+    "RAD|Bundle": 14,
+    "LGC|Booster Box": 10,
+    "LGC|Bundle": 9,
+    "LGC|Proving Grounds 2nd Edition": 14,
+    "REC|Booster Box": 1,
+    "LGC|Booster Case": 8,
+    "RAD|Booster Case": 8,
+    "UNL|Booster Case": 5
+   },
+   "contested": {
+    "OGS|Proving Grounds": 3,
+    "RAD|Booster Box": 29,
+    "RAD|Bundle": 20,
+    "SFD|Booster Box": 29,
+    "UNL|Booster Box": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Bundle": 29,
+    "VEN|Showdown Decks": 29,
+    "LGC|Booster Box": 10,
+    "LGC|Bundle": 14,
+    "LGC|Proving Grounds 2nd Edition": 14,
+    "REC|Booster Box": 1,
+    "LGC|Booster Case": 8,
+    "RAD|Booster Case": 8,
+    "LGC|Champion Deck (Garen)": 5,
+    "UNL|Booster Case": 5,
+    "VEN|Booster Case": 5,
+    "secretgardenbox": 5
+   }
+  },
+  "spellroo": {
+   "name": "Spellroo Gaming",
+   "country": "AU",
+   "wins": {
+    "RAD|Bundle": 2,
+    "VEN|Booster Pack": 11,
+    "OGN|Booster Pack": 1
+   },
+   "contested": {
+    "OGN|Booster Box": 2,
+    "OGN|Champion Deck (Jinx)": 14,
+    "OGN|Champion Deck (Viktor)": 5,
+    "RAD|Booster Box": 29,
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks": 29,
+    "SFD|Champion Deck (Fiora)": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Booster Pack": 18,
+    "UNL|Champion Deck (Vex)": 15,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Showdown Decks": 29,
+    "UNL|Pre-Rift Kit": 22,
+    "OGN|Booster Pack": 8
+   }
+  },
+  "spielewelt": {
+   "name": "Spielewelt Amberg",
+   "country": "EU",
+   "wins": {
+    "OGN|Champion Deck (Jinx)": 5,
+    "OGN|Champion Deck (Lee Sin)": 5,
+    "OGN|Champion Deck (Viktor)": 5
+   },
+   "contested": {
+    "OGN|Champion Deck (Jinx)": 5,
+    "OGN|Champion Deck (Lee Sin)": 5,
+    "OGN|Champion Deck (Viktor)": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "springerhobbies": {
+   "name": "Springer Hobbies",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 29,
+    "RAD|Booster Box": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "VEN|Booster Box": 29,
+    "RAD|Bundle": 2
+   }
+  },
+  "storedevastation": {
+   "name": "Devastation Store Miami",
+   "country": "US",
+   "wins": {
+    "SFD|Pre-Rift Kit": 5
+   },
+   "contested": {
+    "OGN|Booster Box": 5,
+    "SFD|Booster Box": 5,
+    "SFD|Champion Deck (Rumble)": 5,
+    "SFD|Pre-Rift Kit": 5,
+    "UNL|Champion Deck (Vex)": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Bundle": 5,
+    "VEN|Pre-Rift Kit": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "sunnyhobbies": {
+   "name": "Sunny Hobbies",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "RAD|Showdown Decks": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 29
+   }
+  },
+  "superelfcards": {
+   "name": "Superelf Cards",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "RAD|Bundle": 5,
+    "RAD|Pre-Rift Kit": 5,
+    "RAD|Showdown Decks": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Pre-Rift Kit": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "sweetsandgeeks": {
+   "name": "Sweets and Geeks",
+   "country": "US",
+   "wins": {
+    "OGN|Booster Pack": 14,
+    "RAD|Booster Pack": 20,
+    "OGN|Champion Deck (Lee Sin)": 1,
+    "SFD|Pre-Rift Kit": 1,
+    "UNL|Booster Box": 1
+   },
+   "contested": {
+    "OGN|Booster Box": 29,
+    "OGN|Booster Pack": 29,
+    "RAD|Booster Box": 29,
+    "RAD|Booster Pack": 29,
+    "RAD|Bundle": 29,
+    "RAD|Pre-Rift Kit": 29,
+    "RAD|Showdown Decks": 29,
+    "SFD|Booster Box": 29,
+    "SFD|Booster Pack": 22,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Booster Pack": 2,
+    "UNL|Champion Deck (Vex)": 3,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Pre-Rift Kit": 29,
+    "VEN|Showdown Decks": 29,
+    "VEN|Booster Box": 9,
+    "OGN|Champion Deck (Lee Sin)": 1,
+    "SFD|Pre-Rift Kit": 1,
+    "UNL|Booster Box": 4,
+    "UNL|Pre-Rift Kit": 1,
+    "VEN|Bundle": 1
+   }
+  },
+  "tapsgames": {
+   "name": "Taps Games",
+   "country": "CA",
+   "wins": {
+    "OGN|Booster Box": 5,
+    "OGN|Booster Pack": 1
+   },
+   "contested": {
+    "RAD|Booster Box": 29,
+    "SFD|Champion Deck (Rumble)": 14,
+    "UNL|Booster Box": 18,
+    "UNL|Booster Pack": 24,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Showdown Decks": 29,
+    "OGN|Booster Box": 17,
+    "OGN|Booster Pack": 22,
+    "RAD|Showdown Decks": 7,
+    "LGC|Booster Box": 3
+   }
+  },
+  "tcgalchemists": {
+   "name": "The TCG Alchemists",
+   "country": "SG",
+   "wins": {
+    "OGN|Champion Deck (Lee Sin)": 29,
+    "SFD|Champion Deck (Rumble)": 29
+   },
+   "contested": {
+    "OGN|Champion Deck (Lee Sin)": 29,
+    "SFD|Champion Deck (Rumble)": 29
+   }
+  },
+  "tcgking": {
+   "name": "TCGKing",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 5,
+    "OGN|Booster Pack": 5,
+    "OGN|Champion Deck (Jinx)": 5,
+    "OGN|Champion Deck (Lee Sin)": 5,
+    "OGN|Champion Deck (Viktor)": 5,
+    "OGS|Proving Grounds": 5,
+    "RAD|Booster Box": 5,
+    "RAD|Booster Pack": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "SFD|Booster Box": 5,
+    "SFD|Booster Pack": 5,
+    "SFD|Champion Deck (Fiora)": 5,
+    "SFD|Champion Deck (Rumble)": 5,
+    "UNL|Booster Box": 5,
+    "UNL|Booster Pack": 5,
+    "UNL|Champion Deck (Vex)": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Booster Box": 5,
+    "VEN|Booster Pack": 5,
+    "VEN|Bundle": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "tcgstar": {
+   "name": "TCG STAR",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 5,
+    "VEN|Showdown Decks": 5,
+    "giftoftheriftbundle": 5
+   }
+  },
+  "tcgstars": {
+   "name": "TCG Stars",
+   "country": "EU",
+   "wins": {
+    "RAD|Booster Pack": 1
+   },
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Booster Pack": 5,
+    "RAD|Bundle": 5
+   }
+  },
+  "tcgtavern": {
+   "name": "TCG Tavern",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "teamcardgame": {
+   "name": "Team Card Game",
+   "country": "SG",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 5
+   }
+  },
+  "teamcardtitan": {
+   "name": "Team Card Titan",
+   "country": "AU",
+   "wins": {
+    "RAD|Bundle": 23,
+    "VEN|Bundle": 16,
+    "RAD|Booster Box": 21,
+    "VEN|Booster Box": 22
+   },
+   "contested": {
+    "RAD|Booster Box": 29,
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks": 29,
+    "SFD|Booster Box": 12,
+    "VEN|Booster Box": 29,
+    "VEN|Bundle": 16,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "tefuda": {
+   "name": "TEFUDA",
+   "country": "SG",
+   "wins": {
+    "VEN|Showdown Decks": 6,
+    "RAD|Booster Box": 5,
+    "LGC|Booster Box": 2,
+    "LGC|Bundle": 2
+   },
+   "contested": {
+    "VEN|Showdown Decks": 6,
+    "OGN|Booster Box": 5,
+    "RAD|Booster Box": 5,
+    "LGC|Booster Box": 2,
+    "LGC|Bundle": 2
+   }
+  },
+  "thecardcave": {
+   "name": "The Card Cave",
+   "country": "AU",
+   "wins": {
+    "RAD|Showdown Decks": 9
+   },
+   "contested": {
+    "RAD|Showdown Decks": 29
+   }
+  },
+  "thecollectionrealm": {
+   "name": "The Collection Realm",
+   "country": "US",
+   "wins": {
+    "UNL|Booster Box": 7,
+    "OGN|Booster Box": 2
+   },
+   "contested": {
+    "OGN|Booster Box": 25,
+    "SFD|Booster Box": 29,
+    "UNL|Booster Box": 29,
+    "VEN|Booster Box": 29,
+    "RAD|Booster Box": 21,
+    "giftoftheriftbundle": 11,
+    "LGC|Booster Box": 2,
+    "LGC|Bundle": 2
+   }
+  },
+  "thecombatcompany": {
+   "name": "The Combat Company",
+   "country": "AU",
+   "wins": {
+    "RAD|Booster Box": 2,
+    "RAD|Bundle": 7,
+    "UNL|Booster Box": 5
+   },
+   "contested": {
+    "RAD|Booster Box": 21,
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks": 29,
+    "UNL|Booster Box": 11,
+    "VEN|Booster Box": 11
+   }
+  },
+  "thedropcardshop": {
+   "name": "The Drop Card Shop",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 1
+   }
+  },
+  "thegamescorner": {
+   "name": "The Games Corner",
+   "country": "AU",
+   "wins": {
+    "RAD|Booster Box": 1,
+    "RAD|Bundle": 2,
+    "UNL|Booster Box": 1
+   },
+   "contested": {
+    "OGN|Champion Deck (Jinx)": 29,
+    "RAD|Showdown Decks": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Champion Deck (Vex)": 20,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Showdown Decks": 29,
+    "OGN|Booster Box": 3,
+    "RAD|Booster Box": 12,
+    "RAD|Bundle": 20,
+    "UNL|Booster Box": 1,
+    "SFD|Champion Deck (Fiora)": 13,
+    "VEN|Booster Box": 3,
+    "RAD|Booster Pack": 1
+   }
+  },
+  "thegamesdistrict": {
+   "name": "The Games District",
+   "country": "AU",
+   "wins": {
+    "OGN|Booster Box": 6
+   },
+   "contested": {
+    "OGN|Booster Box": 26,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Showdown Decks": 29,
+    "RAD|Bundle": 14
+   }
+  },
+  "thehobhub": {
+   "name": "The Hobby Hub",
+   "country": "US",
+   "wins": {
+    "OGN|Booster Case": 3,
+    "VEN|Pre-Rift Kit": 5
+   },
+   "contested": {
+    "OGN|Booster Case": 3,
+    "RAD|Booster Pack": 5,
+    "RAD|Bundle": 4,
+    "RAD|Pre-Rift Kit": 5,
+    "VEN|Pre-Rift Kit": 5
+   }
+  },
+  "thehouseofgames": {
+   "name": "House of Games",
+   "country": "EU",
+   "wins": {},
+   "contested": {
+    "OGS|Proving Grounds": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5
+   }
+  },
+  "thehubtcg": {
+   "name": "The Hub TCG",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Pack": 29,
+    "RAD|Showdown Decks": 29,
+    "VEN|Showdown Decks": 29,
+    "RAD|Booster Box": 6
+   }
+  },
+  "theperkcards": {
+   "name": "The Perk",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 5,
+    "RAD|Booster Box": 5,
+    "RAD|Showdown Decks": 5,
+    "VEN|Booster Box": 5
+   }
+  },
+  "thepokestops": {
+   "name": "Pokestops",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 5,
+    "RAD|Booster Box": 5,
+    "SFD|Booster Box": 5,
+    "VEN|Booster Box": 5,
+    "VEN|Bundle": 5
+   }
+  },
+  "thesidedeck": {
+   "name": "The Side Deck",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 29,
+    "RAD|Booster Pack": 29,
+    "RAD|Bundle": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Booster Box": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Showdown Decks": 29,
+    "RAD|Showdown Decks": 7
+   }
+  },
+  "thetcggroup": {
+   "name": "The TCG Group",
+   "country": "UK",
+   "wins": {},
+   "contested": {
+    "RAD|Bundle": 29,
+    "RAD|Pre-Rift Kit": 9,
+    "RAD|Showdown Decks": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "thewarpgate": {
+   "name": "The Warp Gate",
+   "country": "US",
+   "wins": {
+    "OGN|Booster Box": 8,
+    "OGN|Booster Pack": 3
+   },
+   "contested": {
+    "OGN|Booster Box": 10,
+    "UNL|Booster Pack": 29,
+    "VEN|Pre-Rift Kit": 20,
+    "VEN|Showdown Decks": 29,
+    "VEN|Booster Pack": 5,
+    "OGN|Booster Pack": 10
+   }
+  },
+  "thistletavern": {
+   "name": "Thistle Tavern",
+   "country": "UK",
+   "wins": {
+    "LGC|Champion Deck (Ashe)": 22,
+    "LGC|Champion Deck (Garen)": 22,
+    "LGC|Champion Deck (Lux)": 22,
+    "LGC|Champion Deck (Tryndamere)": 22,
+    "SFD|Champion Deck (Rumble)": 15,
+    "UNL|Champion Deck (Vi)": 4,
+    "VEN|Bundle": 9,
+    "RAD|Booster Pack": 5
+   },
+   "contested": {
+    "LGC|Champion Deck (Ashe)": 29,
+    "LGC|Champion Deck (Garen)": 29,
+    "LGC|Champion Deck (Lux)": 29,
+    "LGC|Champion Deck (Tryndamere)": 29,
+    "OGS|Proving Grounds": 29,
+    "RAD|Booster Pack": 29,
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks": 29,
+    "SFD|Champion Deck (Rumble)": 15,
+    "UNL|Champion Deck (Vi)": 4,
+    "VEN|Bundle": 25,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "threestonesgames": {
+   "name": "Three Stones Games",
+   "country": "EU",
+   "wins": {
+    "RAD|Booster Box": 4,
+    "VEN|Showdown Decks": 4
+   },
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Booster Pack": 5,
+    "RAD|Bundle": 5,
+    "VEN|Bundle": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "tierzerogames": {
+   "name": "Tier Zero Games",
+   "country": "UK",
+   "wins": {
+    "LGC|Champion Deck (Ashe)": 7,
+    "LGC|Champion Deck (Garen)": 7,
+    "LGC|Champion Deck (Lux)": 7,
+    "LGC|Champion Deck (Tryndamere)": 7,
+    "LGC|Bundle": 2
+   },
+   "contested": {
+    "LGC|Champion Deck (Ashe)": 29,
+    "LGC|Champion Deck (Garen)": 29,
+    "LGC|Champion Deck (Lux)": 29,
+    "LGC|Champion Deck (Tryndamere)": 29,
+    "OGS|Proving Grounds": 25,
+    "RAD|Booster Box": 25,
+    "RAD|Showdown Decks": 29,
+    "SFD|Champion Deck (Fiora)": 3,
+    "LGC|Bundle": 2
+   }
+  },
+  "timetwister": {
+   "name": "Timetwister Games",
+   "country": "EU",
+   "wins": {
+    "OGN|Booster Box": 23,
+    "RAD|Bundle": 2,
+    "UNL|Booster Box": 16,
+    "VEN|Booster Box": 15,
+    "VEN|Bundle": 15,
+    "RAD|Pre-Rift Kit": 1,
+    "UNL|Pre-Rift Kit": 9,
+    "VEN|Pre-Rift Kit": 5
+   },
+   "contested": {
+    "OGN|Booster Box": 29,
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks": 29,
+    "SFD|Booster Box": 29,
+    "UNL|Booster Box": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Bundle": 29,
+    "VEN|Showdown Decks": 29,
+    "RAD|Booster Box": 26,
+    "RAD|Pre-Rift Kit": 6,
+    "UNL|Pre-Rift Kit": 14,
+    "VEN|Pre-Rift Kit": 5
+   }
+  },
+  "tkotoyco": {
+   "name": "TKO Toy Co",
+   "country": "CA",
+   "wins": {
+    "SFD|Champion Deck": 29,
+    "VEN|Pre-Rift Kit": 17,
+    "RAD|Pre-Rift Kit": 2,
+    "VEN|Booster Pack": 1
+   },
+   "contested": {
+    "OGN|Champion Deck": 29,
+    "RAD|Booster Box": 29,
+    "RAD|Booster Pack": 29,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 29,
+    "SFD|Champion Deck": 29,
+    "UNL|Champion Deck": 4,
+    "VEN|Booster Box": 20,
+    "VEN|Booster Pack": 29,
+    "VEN|Bundle": 13,
+    "VEN|Pre-Rift Kit": 17,
+    "VEN|Showdown Decks": 29,
+    "OGN|Booster Box": 27,
+    "OGN|Booster Pack": 11,
+    "RAD|Pre-Rift Kit": 15
+   }
+  },
+  "tokyotoys": {
+   "name": "TokyoToys",
+   "country": "UK",
+   "wins": {
+    "OGN|Booster Box": 7,
+    "OGN|Booster Pack": 21
+   },
+   "contested": {
+    "OGN|Booster Box": 19,
+    "OGN|Booster Pack": 21,
+    "RAD|Booster Box": 21,
+    "RAD|Booster Pack": 21,
+    "RAD|Bundle": 2,
+    "RAD|Showdown Decks": 21,
+    "VEN|Booster Box": 21
+   }
+  },
+  "topazcards": {
+   "name": "Topaz Cards",
+   "country": "UK",
+   "wins": {
+    "LGC|Bundle": 2,
+    "UNL|Champion Deck (Vi)": 2
+   },
+   "contested": {
+    "LGC|Booster Box": 2,
+    "LGC|Bundle": 2,
+    "LGC|Champion Deck (Ashe)": 2,
+    "LGC|Champion Deck (Garen)": 2,
+    "LGC|Champion Deck (Lux)": 2,
+    "LGC|Champion Deck (Tryndamere)": 2,
+    "RAD|Booster Box": 2,
+    "RAD|Bundle": 2,
+    "RAD|Showdown Decks": 2,
+    "UNL|Champion Deck (Vi)": 2,
+    "VEN|Showdown Decks": 2
+   }
+  },
+  "topspot": {
+   "name": "Topspot Cards",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 5,
+    "RAD|Booster Box": 5,
+    "RAD|Showdown Decks": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "torchlightgh": {
+   "name": "Torchlight Games and Hobbies",
+   "country": "CA",
+   "wins": {
+    "VEN|Bundle": 24,
+    "SFD|Champion Deck (Rumble)": 6,
+    "giftoftheriftbundle": 2
+   },
+   "contested": {
+    "RAD|Showdown Decks": 29,
+    "SFD|Booster Box": 25,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Bundle": 24,
+    "VEN|Showdown Decks": 29,
+    "VEN|Booster Box": 18,
+    "giftoftheriftbundle": 5
+   }
+  },
+  "totalcards": {
+   "name": "Total Cards",
+   "country": "UK",
+   "wins": {},
+   "contested": {
+    "RAD|Showdown Decks": 29,
+    "VEN|Booster Box": 5
+   }
+  },
+  "toysnowman": {
+   "name": "Toy Snowman",
+   "country": "CA",
+   "wins": {
+    "OGN|Booster Box": 1
+   },
+   "contested": {
+    "OGN|Booster Box": 24,
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Showdown Decks": 29,
+    "RAD|Booster Box": 11
+   }
+  },
+  "tradeshop": {
+   "name": "Trade Shop",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 5,
+    "OGS|Proving Grounds": 5,
+    "VEN|Booster Box": 2,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "tradingcardsxxx": {
+   "name": "Tradingcardsxxx",
+   "country": "EU",
+   "wins": {
+    "RAD|Bundle": 8,
+    "UNL|Champion Deck (Vex)": 22,
+    "VEN|Bundle": 8
+   },
+   "contested": {
+    "OGS|Proving Grounds": 29,
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks": 29,
+    "UNL|Champion Deck (Vex)": 27,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Bundle": 19,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "tradingcardworld": {
+   "name": "Trading Card World",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 5,
+    "VEN|Showdown Decks": 5,
+    "SFD|Booster Box": 2
+   }
+  },
+  "triadgroup": {
+   "name": "Triad Cards and Gaming",
+   "country": "US",
+   "wins": {
+    "OGS|Proving Grounds": 29,
+    "UNL|Pre-Rift Kit": 7,
+    "VEN|Showdown Decks": 5
+   },
+   "contested": {
+    "OGS|Proving Grounds": 29,
+    "SFD|Champion Deck (Rumble)": 11,
+    "VEN|Showdown Decks": 29,
+    "UNL|Pre-Rift Kit": 7,
+    "OGN|Booster Box": 9,
+    "UNL|Champion Deck (Vex)": 5
+   }
+  },
+  "trinityhobby": {
+   "name": "Trinity Hobby",
+   "country": "CA",
+   "wins": {
+    "LGC|Booster Box": 2,
+    "giftoftheriftbundle": 1
+   },
+   "contested": {
+    "OGN|Booster Box": 17,
+    "RAD|Showdown Decks": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Showdown Decks": 29,
+    "LGC|Booster Box": 3,
+    "giftoftheriftbundle": 1
+   }
+  },
+  "trinketmage": {
+   "name": "Trinket Mage",
+   "country": "EU",
+   "wins": {
+    "RAD|Showdown Decks": 24
+   },
+   "contested": {
+    "RAD|Booster Box": 3,
+    "RAD|Showdown Decks": 29,
+    "SFD|Booster Box": 17,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Showdown Decks": 29,
+    "giftoftheriftbundle": 1
+   }
+  },
+  "trollaustralia": {
+   "name": "Troll Australia",
+   "country": "AU",
+   "wins": {
+    "SFD|Booster Box": 1
+   },
+   "contested": {
+    "SFD|Champion Deck (Rumble)": 29,
+    "RAD|Bundle": 27,
+    "SFD|Booster Box": 1,
+    "VEN|Booster Box": 27
+   }
+  },
+  "trollaustraliamelb": {
+   "name": "Troll Aus Melbourne",
+   "country": "AU",
+   "wins": {
+    "OGN|Champion Deck (Jinx)": 22,
+    "OGN|Champion Deck (Lee Sin)": 29,
+    "VEN|Booster Pack": 11
+   },
+   "contested": {
+    "OGN|Champion Deck (Jinx)": 29,
+    "OGN|Champion Deck (Lee Sin)": 29,
+    "SFD|Booster Box": 3,
+    "SFD|Champion Deck (Fiora)": 29,
+    "SFD|Champion Deck (Rumble)": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Showdown Decks": 29,
+    "VEN|Booster Pack": 13
+   }
+  },
+  "troveofcollectibles": {
+   "name": "Trove of Collectibles",
+   "country": "US",
+   "wins": {
+    "OGN|Booster Pack": 11
+   },
+   "contested": {
+    "RAD|Booster Box": 29,
+    "OGN|Booster Pack": 11,
+    "UNL|Champion Deck (Vi)": 7
+   }
+  },
+  "turnordergames": {
+   "name": "Turn Order Games",
+   "country": "AU",
+   "wins": {
+    "OGS|Proving Grounds": 18
+   },
+   "contested": {
+    "OGS|Proving Grounds": 29,
+    "SFD|Champion Deck (Fiora)": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29
+   }
+  },
+  "turtletcg": {
+   "name": "Turtle TCG",
+   "country": "AU",
+   "wins": {
+    "UNL|Booster Pack": 1,
+    "UNL|Pre-Rift Kit": 22,
+    "UNL|Booster Box": 16
+   },
+   "contested": {
+    "OGN|Champion Deck (Jinx)": 29,
+    "RAD|Booster Box": 12,
+    "RAD|Showdown Decks": 29,
+    "UNL|Booster Box": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Bundle": 10,
+    "UNL|Booster Pack": 1,
+    "UNL|Pre-Rift Kit": 22,
+    "VEN|Booster Pack": 8,
+    "RAD|Booster Pack": 15
+   }
+  },
+  "ultimacards": {
+   "name": "Ultima Cards",
+   "country": "CA",
+   "wins": {
+    "OGN|Sleeved Booster": 8
+   },
+   "contested": {
+    "OGN|Sleeved Booster": 8
+   }
+  },
+  "undiscoveredrealm": {
+   "name": "Undiscovered Realm",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Booster Box": 5
+   }
+  },
+  "unioncounty": {
+   "name": "Union County Games",
+   "country": "UK",
+   "wins": {},
+   "contested": {
+    "RAD|Showdown Decks": 1
+   }
+  },
+  "universetcg": {
+   "name": "Universe TCG",
+   "country": "EU",
+   "wins": {
+    "UNL|Booster Box": 8,
+    "SFD|Champion Deck (Rumble)": 6,
+    "LGC|Bundle": 8,
+    "SFD|Champion Deck (Fiora)": 5,
+    "VEN|Booster Case": 5,
+    "OGN|Booster Pack": 1,
+    "UNL|Booster Pack": 1
+   },
+   "contested": {
+    "OGS|Proving Grounds": 29,
+    "SFD|Booster Box": 9,
+    "UNL|Booster Box": 9,
+    "VEN|Bundle": 29,
+    "SFD|Champion Deck (Rumble)": 20,
+    "UNL|Champion Deck (Vex)": 1,
+    "UNL|Champion Deck (Vi)": 20,
+    "VEN|Showdown Decks": 17,
+    "LGC|Booster Box": 10,
+    "LGC|Bundle": 14,
+    "LGC|Proving Grounds 2nd Edition": 14,
+    "RAD|Booster Box": 14,
+    "RAD|Booster Case": 1,
+    "RAD|Bundle": 14,
+    "RAD|Showdown Decks": 14,
+    "REC|Booster Box": 1,
+    "UNL|Pre-Rift Kit": 14,
+    "giftoftheriftbundle": 11,
+    "LGC|Booster Case": 8,
+    "SFD|Champion Deck (Fiora)": 5,
+    "VEN|Booster Case": 5,
+    "OGN|Booster Pack": 1,
+    "RAD|Booster Pack": 1,
+    "UNL|Booster Pack": 1,
+    "VEN|Booster Box": 1,
+    "VEN|Booster Pack": 1
+   }
+  },
+  "unpluggedgamestore": {
+   "name": "Unplugged Gaming",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Champion Deck (Jinx)": 5,
+    "RAD|Booster Box": 5,
+    "RAD|Bundle": 5,
+    "RAD|Showdown Decks": 5,
+    "UNL|Booster Box": 5
+   }
+  },
+  "uppercrust": {
+   "name": "Upper Crust Games",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 4,
+    "OGN|Booster Pack": 4,
+    "RAD|Booster Box": 5,
+    "RAD|Booster Pack": 5,
+    "RAD|Bundle": 5,
+    "RAD|Pre-Rift Kit": 2,
+    "RAD|Showdown Decks": 5,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "vaultgamestore": {
+   "name": "The Vault Game Store",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 25,
+    "VEN|Booster Box": 24
+   }
+  },
+  "vgmx": {
+   "name": "VGMX",
+   "country": "US",
+   "wins": {
+    "LGC|Booster Box": 1,
+    "LGC|Booster Pack": 1,
+    "LGC|Champion Deck": 1
+   },
+   "contested": {
+    "OGN|Booster Box": 4,
+    "OGN|Booster Pack": 5,
+    "RAD|Booster Box": 5,
+    "RAD|Booster Pack": 5,
+    "LGC|Booster Box": 1,
+    "LGC|Booster Pack": 1,
+    "LGC|Bundle": 1,
+    "LGC|Champion Deck": 1
+   }
+  },
+  "vulcancollectibles": {
+   "name": "Vulcan Collectibles",
+   "country": "CA",
+   "wins": {},
+   "contested": {
+    "UNL|Champion Deck (Vex)": 7,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Bundle": 4,
+    "VEN|Showdown Decks": 29,
+    "riftboundshowdowndeckevelynnvsseraphine": 22,
+    "RAD|Showdown Decks": 7,
+    "SFD|Booster Box": 5
+   }
+  },
+  "wanderingadventures": {
+   "name": "Wandering Adventures",
+   "country": "CA",
+   "wins": {
+    "LGC|Pre-Rift Kit": 7
+   },
+   "contested": {
+    "OGN|Booster Box": 5,
+    "LGC|Pre-Rift Kit": 21,
+    "VEN|Booster Box": 12,
+    "VEN|Booster Pack": 6
+   }
+  },
+  "wegeektogether": {
+   "name": "We Geek Together",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "LGC|Booster Box": 5,
+    "LGC|Bundle": 5,
+    "LGC|Proving Grounds 2nd Edition": 5,
+    "RAD|Booster Box": 5,
+    "RAD|Pre-Rift Kit": 5,
+    "RAD|Showdown Decks": 5,
+    "VEN|Booster Box": 5,
+    "LGC|Champion Deck": 1
+   }
+  },
+  "wolcowgaming": {
+   "name": "wolcow gaming",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "OGN|Booster Box": 5,
+    "OGS|Proving Grounds": 5,
+    "RAD|Showdown Decks": 5,
+    "UNL|Booster Pack": 5,
+    "VEN|Showdown Decks": 5
+   }
+  },
+  "wolfdentcg": {
+   "name": "Wolf Den Gaming",
+   "country": "US",
+   "wins": {
+    "OGN|Booster Pack": 14
+   },
+   "contested": {
+    "OGN|Booster Pack": 29,
+    "OGS|Proving Grounds": 15,
+    "RAD|Booster Box": 29,
+    "RAD|Booster Pack": 29,
+    "RAD|Bundle": 29,
+    "RAD|Showdown Decks": 29,
+    "SFD|Booster Pack": 29,
+    "VEN|Booster Box": 11,
+    "VEN|Booster Pack": 20,
+    "VEN|Bundle": 3,
+    "VEN|Showdown Decks": 29,
+    "OGN|Booster Box": 3,
+    "SFD|Champion Deck": 5
+   }
+  },
+  "wonderlandgames": {
+   "name": "Wonderland Games",
+   "country": "AU",
+   "wins": {
+    "RAD|Bundle": 3,
+    "RAD|Booster Box": 1
+   },
+   "contested": {
+    "RAD|Booster Box": 23,
+    "RAD|Bundle": 23,
+    "RAD|Showdown Decks Display": 29,
+    "VEN|Booster Box": 22,
+    "VEN|Showdown Decks": 29
+   }
+  },
+  "wulfgaming": {
+   "name": "Wulf Gaming",
+   "country": "US",
+   "wins": {
+    "RAD|Booster Case": 1,
+    "UNL|Champion Deck (Vi)": 17,
+    "VEN|Booster Box": 26,
+    "RAD|Booster Box": 22,
+    "VEN|Bundle": 5,
+    "OGN|Booster Box": 8,
+    "RAD|Bundle": 3,
+    "RAD|Pre-Rift Kit": 6,
+    "VEN|Showdown Decks": 8,
+    "RAD|Booster Pack": 9,
+    "VEN|Booster Pack": 2,
+    "UNL|Champion Deck (Vex)": 2,
+    "giftoftheriftbundle": 1
+   },
+   "contested": {
+    "RAD|Booster Box": 29,
+    "RAD|Booster Case": 1,
+    "RAD|Booster Pack": 29,
+    "RAD|Bundle": 29,
+    "RAD|Pre-Rift Kit": 29,
+    "RAD|Showdown Decks": 29,
+    "SFD|Champion Deck (Fiora)": 29,
+    "UNL|Champion Deck (Vi)": 29,
+    "VEN|Booster Box": 29,
+    "VEN|Booster Pack": 29,
+    "VEN|Showdown Decks": 29,
+    "OGN|Booster Box": 15,
+    "VEN|Bundle": 5,
+    "OGN|Booster Pack": 10,
+    "UNL|Champion Deck (Vex)": 2,
+    "giftoftheriftbundle": 1
+   }
+  },
+  "yardsgames": {
+   "name": "Yard's Games",
+   "country": "UK",
+   "wins": {},
+   "contested": {
+    "RAD|Bundle": 29
+   }
+  },
+  "zamliytcg": {
+   "name": "Zamliy TCG",
+   "country": "US",
+   "wins": {},
+   "contested": {
+    "RAD|Booster Box": 29,
+    "OGN|Booster Pack": 11
+   }
+  },
+  "zatugames": {
+   "name": "Zatu Games",
+   "country": "UK",
+   "wins": {
+    "RAD|Pre-Rift Kit": 9,
+    "SFD|Champion Deck (Fiora)": 3,
+    "RAD|Booster Pack": 7,
+    "LGC|Proving Grounds 2nd Edition": 7
+   },
+   "contested": {
+    "OGS|Proving Grounds": 23,
+    "RAD|Pre-Rift Kit": 9,
+    "VEN|Showdown Decks": 29,
+    "RAD|Bundle": 9,
+    "SFD|Champion Deck (Fiora)": 3,
+    "SFD|Champion Deck (Rumble)": 26,
+    "RAD|Booster Box": 8,
+    "RAD|Showdown Decks": 21,
+    "RAD|Booster Pack": 13,
+    "VEN|Booster Box": 11,
+    "VEN|Booster Pack": 11,
+    "LGC|Proving Grounds 2nd Edition": 7
+   }
+  },
+  "zulusgames": {
+   "name": "Zulus Games",
+   "country": "US",
+   "wins": {
+    "VEN|Bundle": 1,
+    "RAD|Bundle": 1
+   },
+   "contested": {
+    "RAD|Booster Box": 3,
+    "RAD|Bundle": 3,
+    "UNL|Champion Deck (Vi)": 5,
+    "VEN|Bundle": 1
+   }
+  }
+ }
+}

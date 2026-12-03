@@ -1,3 +1,4 @@
+import { ShareButton } from "@/components/ShareButton";
 import type { Metadata } from "next";
 import { notFoundMetadata } from "@/lib/not-found-metadata";
 import Link from "next/link";
@@ -19,11 +20,13 @@ import { getSetRevealCount } from "@/lib/set-reveal-count";
 import { preordersHrefForSet, releaseDateLabel as calendarDateLabel } from "@/lib/release-calendar";
 import { RadianceHub } from "@/components/sets/RadianceHub";
 import { LegacyHub } from "@/components/sets/LegacyHub";
-import { LEGACY_FAQ } from "@/lib/sets/legacy";
+import { LEGACY_FAQ, LEGACY_TOTAL_CARDS } from "@/lib/sets/legacy";
+import { ReckoningHub } from "@/components/sets/ReckoningHub";
+import { RECKONING_FAQ } from "@/lib/sets/reckoning";
 import { ReleaseAlertSignup } from "@/components/ReleaseAlertSignup";
 import { RadiancePreorderCta } from "@/components/RadiancePreorderCta";
-import { RadianceReveals } from "@/components/sets/RadianceReveals";
-import { getRadianceReveals } from "@/lib/radiance-reveals";
+import { RadianceReveals, SetRevealsStrip } from "@/components/sets/RadianceReveals";
+import { getLegacyReveals, getRadianceReveals } from "@/lib/radiance-reveals";
 import { RADIANCE_FAQ, isBeforeRadianceRelease } from "@/lib/sets/radiance";
 import { faqPage } from "@/lib/jsonld";
 import { RelatedGuides } from "@/components/RelatedGuides";
@@ -75,10 +78,21 @@ const PRE_RELEASE_LINKS: Record<string, { href: string; label: string }[]> = {
     { href: "/release-dates", label: "Countdown & release calendar" },
     { href: "/guides/riftbound-pre-rift-rules-explained", label: "Pre-Rift event rules" },
   ],
+  // Coming soon since 2026-11-05, hub since 2026-11-24; every link is a page that exists today.
+  "the-reckoning": [
+    { href: "/preorders/the-reckoning", label: "Pre-order prices, every store" },
+    { href: "/sets/legacy", label: "Legacy, the set before it" },
+    { href: "/blog/riftbound-2027-set-roadmap", label: "The 2027 set roadmap" },
+    { href: "/release-dates", label: "Countdown & release calendar" },
+  ],
 };
 import { SITE_URL } from "@/lib/site";
 import { pageAlternates, pageOpenGraph } from "@/lib/seo";
 import { FamilyDeals } from "@/components/FamilyDeals";
+import { SetUsBuyersRead } from "@/components/sets/SetUsBuyersRead";
+import { buildUsSetRead } from "@/lib/set-us-read";
+import { getSealedGroups } from "@/lib/sealed-import";
+import { InlineSignupPrompt } from "@/components/InlineSignupPrompt";
 
 // searchParams-driven (filters/pagination), so the route stays dynamic — same
 // tradeoff as /browse.
@@ -214,11 +228,20 @@ export async function generateMetadata({
         // the page keeps the query it will own once cards import.
         [`Riftbound ${set.name}: Legends, Products & Card List`, `Riftbound ${set.name}: Legends & Products`]
       : [
-        // 2026-10-23 CTR pass (owner-approved): brand-free, the count and the
-        // "cheapest first" hook up front. The "+ Prices" rung stays next.
-        ...(cardCount > 0 ? [`${set.name} Card List: All ${cardCount} Cards, Cheapest First`] : []),
-        ...(cardCount > 0 ? [`Riftbound ${set.name} Card List: All ${cardCount} Cards + Prices`] : []),
+        // 2026-11-27 (Search Console, 28 days to 23 Nov): the price-guide rung
+        // leads again. The 2026-10-23 "<Set> Card List: All N Cards, Cheapest
+        // First" lead dropped both "Riftbound" and the word "price", and
+        // /sets/radiance (3,583 impressions, 1.2% CTR, position 8.1) is found
+        // almost only by price searches: "riftbound radiance card list price"
+        // 393 (10 clicks), "riftbound radiance price guide" 274 at 5.9 and
+        // "radiance price guide" 143 at 6.9 (0 clicks between them), "price
+        // list" 259, "card prices" 245, "card price" 153. "Card List" still
+        // leads the words (list intent first, tests/seo-landing-pages.test.ts);
+        // the count stays. Longer set names fall to the "+ Prices" rung, then
+        // to the old brand-free rung, which is kept as a fallback.
         ...(cardCount > 0 ? [`Riftbound ${set.name} Card List & Price Guide (All ${cardCount} Cards)`] : []),
+        ...(cardCount > 0 ? [`Riftbound ${set.name} Card List: All ${cardCount} Cards + Prices`] : []),
+        ...(cardCount > 0 ? [`${set.name} Card List: All ${cardCount} Cards, Cheapest First`] : []),
         `Riftbound ${set.name} Card List & Price Guide`,
         ...titleCandidates.map((t) => `${t} | RiftCompare`),
       ];
@@ -372,6 +395,7 @@ export default async function SetPage({
   const { totalInSet, page, totalPages } = view;
 
   const radianceReveals = set.slug === "radiance" ? await getRadianceReveals(country) : null;
+  const legacyReveals = set.slug === "legacy" ? await getLegacyReveals(country) : null;
 
   const otherSets = SETS.filter((s) => s.slug !== set.slug && !s.comingSoon);
   // A comingSoon set (singles not on sale yet) can still be FULLY revealed —
@@ -398,6 +422,9 @@ export default async function SetPage({
   // singlesLive). Everything on this page about card PRICES reads this, not
   // set.comingSoon; sealed pre-order copy still reads comingSoon.
   const live = singlesLive(set);
+  // The US buyer's read (lib/set-us-read.ts): a released set, on the US view of the page (the baseline), from the
+  // self-caching US sealed groups and this view's own price guide. No new query.
+  const usRead = live && country === "US" ? buildUsSetRead(set.code, set.name, await getSealedGroups("US").catch(() => []), view.priceGuide) : null;
   // Pre-order comparison page for THIS set, while it is still upcoming. Read from
   // the release calendar rather than hardcoded, so this template never names a
   // set and the link retires itself on release day (see preordersHrefForSet).
@@ -436,7 +463,7 @@ export default async function SetPage({
   // FAQPage JSON-LD only where a real, visible FAQ backs it (RadianceHub renders
   // the identical RADIANCE_FAQ array via HubFaq) — Google only honours FAQPage
   // when the answer text is actually on the page, and every other set has none.
-  const faqLd = set.slug === "radiance" ? faqPage(RADIANCE_FAQ) : set.slug === "legacy" ? faqPage(LEGACY_FAQ) : null;
+  const faqLd = set.slug === "radiance" ? faqPage(RADIANCE_FAQ) : set.slug === "legacy" ? faqPage(LEGACY_FAQ) : set.slug === "the-reckoning" ? faqPage(RECKONING_FAQ) : null;
 
   return (
     <SetOwnedProvider setCode={set.code} enabled={trackerOpen}>
@@ -477,6 +504,7 @@ export default async function SetPage({
           <h1 className="text-2xl font-extrabold text-white sm:text-3xl">
             Riftbound {set.name} card list &amp; prices
           </h1>
+          <ShareButton className="mt-3" name={`Riftbound ${set.name} card list & prices`} medium="set" />
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-400">
             {!live ? (
               <>
@@ -555,8 +583,6 @@ export default async function SetPage({
           ) : null}
         </div>
       </section>
-      {/* The two big ad banners (owner, 2026-11-14): at the top, directly under the hero. */}
-      <InlineAds pageType="set_hub" setCode={set.code} />
 
       {/* Radiance content hub — confirmed facts, legends, products + a real
           pre-order table, a release timeline, and the FAQ backing faqLd above.
@@ -579,9 +605,22 @@ export default async function SetPage({
           within one screen. */}
       {set.slug === "radiance" && isBeforeRadianceRelease() && <RadiancePreorderCta placement="section" />}
       {set.slug === "radiance" && <RadianceHub country={country} />}
+      {/* Legacy preview season (2026-11-27): the reveal counter and newest imported cards above the hub. */}
+      {set.slug === "legacy" && (
+        <SetRevealsStrip
+          data={legacyReveals}
+          setName="Legacy"
+          total={LEGACY_TOTAL_CARDS}
+          logHref="/blog/riftbound-legacy-spoilers-set-6"
+          logLabel="Every Legacy spoiler, with what each one means →"
+          emptyNote="No Legacy card has been revealed yet. Previews start at Convergence Fest on 13 December 2026; each card gets its page here the day Riot shows it."
+        />
+      )}
       {/* Legacy's hub (2026-11-01), the same role RadianceHub played before
           Radiance's cards imported: it is what earns LGC's hubReady. */}
       {set.slug === "legacy" && <LegacyHub country={country} />}
+      {/* The Reckoning's hub (2026-11-24): what earns REC's hubReady. */}
+      {set.slug === "the-reckoning" && <ReckoningHub country={country} />}
 
       {/* Card grid — shown whenever cards EXIST, even for a comingSoon set: through
           spoiler season the official-gallery importer populates revealed cards early
@@ -659,8 +698,19 @@ export default async function SetPage({
           block (2026-09-26, "Blog and tools, joined up"): our own writing
           leads the commercial one. Released sets only: a set still in preview
           has its reading list in PRE_RELEASE_LINKS above. */}
+      {usRead && <SetUsBuyersRead setName={set.name} read={usRead} />}
+
       {live && <RelatedGuides guides={guidesForSet(set.code)} className="card-surface p-5" />}
 
+
+      {/* A watch prompt where a set's cards were just read (2026-12-03): signed-out visitors only, in the page, never a popup. */}
+      {totalInSet > 0 && (
+        <InlineSignupPrompt
+          surface="inline_set"
+          title={`Get an email when ${set.name} cards get cheaper`}
+          body="A free account watches as many cards as you like and emails you when one drops in price. Your watchlist lives in one place, on any device."
+        />
+      )}
 
       {/* Internal links to the other sets (crawl + UX) */}
       <section>
@@ -691,6 +741,8 @@ export default async function SetPage({
         </section>
       )}
 
+      {/* Ads sit below the page's own content, never above it (2026-11-19, core-update quality pass). */}
+      <InlineAds pageType="set_hub" setCode={set.code} className="mt-8" />
       {/* One block per page (DECISIONS.md "Sites that grow each other"): the next set's page shows other games' pre-orders. */}
       <FamilyDeals kind={set.comingSoon ? "preorder" : "deal"} country={country} allMarkets className="" />
     </div>

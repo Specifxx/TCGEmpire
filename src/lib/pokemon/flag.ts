@@ -33,3 +33,12 @@ export function pokemonSectionOn(): boolean {
 export function pokemonIndexProducts(): boolean {
   return process.env.POKEMON_INDEX_PRODUCTS === "1";
 }
+
+/**
+ * The whole section asks to be indexed only when POKEMON_INDEX_SECTION is "1" (2026-12-03, Search Console review after the
+ * November core update: off-topic for riftcompare.com, position ~25). Off, next.config.js sends noindex, follow on every
+ * /pokemon URL and the sitemap leaves the section out (lib/sitemap-sections.ts). The pages stay live. Server-only.
+ */
+export function pokemonSectionIndexed(): boolean {
+  return process.env.POKEMON_INDEX_SECTION === "1";
+}

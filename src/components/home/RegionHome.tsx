@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { getPopularCards, getSetChaseTiles } from "@/lib/cheapest-cards";
-import { featuredSet } from "@/lib/constants";
+import { getPopularCards } from "@/lib/cheapest-cards";
 import { getHomeStats } from "@/lib/home-stats";
 import { getCachedTopDeals, type TopDeals } from "@/lib/top-deals";
 import { FEATURE_FLOOR_CENTS, featuredMovers } from "@/lib/featured-floor";
 import { getRecentlyUpdated, getPriceMovers, type PriceMovers } from "@/lib/price-history";
 import { COUNTRIES, COUNTRY_LIST, type Country } from "@/lib/country";
 import { COUNTRY_GUIDE_SLUGS } from "@/lib/seo";
+import { comparePricesPath, type CompareRegion } from "@/lib/compare-prices";
 import { ebayLabel } from "@/lib/affiliate";
 import { CinematicHero } from "./CinematicHero";
 import { HomeFeaturedListing } from "./HomeFeaturedListing";
@@ -44,24 +44,20 @@ const COUNTRY_CODES: Country[] = COUNTRY_LIST.map((c) => c.code);
 // (getCachedTopDeals/getPriceMovers/getRecentlyUpdated are all keyed by
 // market, not by route — see their own doc comments), so this costs no
 // extra DB egress beyond what "/" was already computing once every six hours.
-export async function RegionHome({ region }: { region: Country }) {
+export async function RegionHome({ region }: { region: CompareRegion }) {
   const info = COUNTRIES[region];
-  // The set whose chase cards lead the popular-cards strip (lib/constants.ts featuredSet).
-  const chaseSet = featuredSet();
   const [
     { totalCards, statsByCountry, freshness, freshnessAt },
     popularCards,
     topDealsArr,
     recentlyUpdated,
     moversArr,
-    chaseCards,
   ] = await Promise.all([
     getHomeStats(),
     getPopularCards(12, region, undefined, FEATURE_FLOOR_CENTS[region].card),
     Promise.all(COUNTRY_CODES.map((c) => getCachedTopDeals(c))),
     getRecentlyUpdated(region, 24),
     Promise.all(COUNTRY_CODES.map((c) => getPriceMovers(c, 30).then((m) => featuredMovers(m, c, 6)))),
-    chaseSet ? getSetChaseTiles(chaseSet.code, 16, region) : Promise.resolve([]),
   ]);
   const trendingCards = popularCards.slice(0, 6);
   const stat = statsByCountry[region];
@@ -123,8 +119,6 @@ export async function RegionHome({ region }: { region: Country }) {
         // The "Most popular" shelf carries the ItemList now the price table
         // is gone (2026-10-02, as on "/" since 2026-09-30).
         popularCards={popularCards}
-        chaseCards={chaseCards}
-        chaseSet={chaseSet ? { name: chaseSet.name, slug: chaseSet.slug } : null}
         popularItemList
         showTopDeals
         topDealsByCountry={topDealsByCountry}
@@ -153,6 +147,9 @@ export async function RegionHome({ region }: { region: Country }) {
           </Link>
           <Link href="/sets" className="font-semibold text-brand-300 underline-offset-2 hover:underline">
             Browse by set →
+          </Link>
+          <Link href={comparePricesPath(region)} className="font-semibold text-brand-300 underline-offset-2 hover:underline">
+            Compare Riftbound card prices in {info.place} →
           </Link>
           <Link href="/deck" className="font-semibold text-brand-300 underline-offset-2 hover:underline">
             Price a decklist →

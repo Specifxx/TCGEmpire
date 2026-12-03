@@ -8,6 +8,10 @@ import { loadCosts } from "@/lib/earnings/costs";
 import { addDays, dayIn } from "@/lib/earnings/core";
 import { EARNINGS_UNAVAILABLE, earningsDigest } from "@/lib/earnings/digest";
 import { buildGrowthReport, growthReportText, WEEKS } from "@/lib/earnings/growth-report";
+import { readStored } from "@/lib/earnings/stored";
+import { AMAZON_PRODUCT_KEYS, allItems, sellingReportText } from "@/lib/earnings/top-items";
+import { loadTopClicks } from "@/lib/earnings/top-clicks";
+import type { AmazonStoredProducts } from "@/lib/earnings/amazon";
 import { readClickCounts } from "@/lib/click-counter";
 import { getLatestReport } from "@/lib/ops/snapshot";
 import { loadHq } from "@/lib/hq/load";
@@ -16,6 +20,8 @@ import { buildWeeklyEmail, buyClicksBySite } from "@/lib/hq/weekly-email";
 import { bingLines, bingSubmitLines, loadBing, loadBingSubmit } from "@/lib/hq/bing";
 import { loadBuyClickCounts } from "@/lib/analytics/vercel";
 import { loadNetworkClicks } from "@/lib/analytics/click-networks";
+import { loadReportedClicks, reportedClicksText } from "@/lib/earnings/network-clicks";
+import { loadAmazonClicks } from "@/lib/earnings/amazon-clicks";
 import { loadSisterSignups, signupLines } from "@/lib/sister-alerts/report";
 import { loadSearchTest, searchTestInput } from "@/lib/earnings/search-test";
 import { abTestLines, loadAbTest } from "@/lib/earnings/ab-test";
@@ -50,7 +56,7 @@ async function handlePOST(req: Request) {
   const today = dayIn(Date.now());
   const weekFrom = addDays(today, -7);
   const weekTo = addDays(today, -1);
-  const [hq, report, sources, costs, clicks, buy, nets, searchTest, bing, bingSubmit, signups, abTest] = await Promise.all([
+  const [hq, report, sources, costs, clicks, buy, nets, searchTest, bing, bingSubmit, signups, abTest, reported] = await Promise.all([
     loadHq(true),
     getLatestReport(),
     within(loadEarnings(false), 25_000, null),
@@ -63,10 +69,11 @@ async function handlePOST(req: Request) {
     within(loadBingSubmit(), 10_000, null),
     within(loadSisterSignups(prisma), 10_000, null),
     within(loadAbTest(), 10_000, null),
+    within(loadReportedClicks(), 10_000, null),
   ]);
-  const money = sources && costs ? earningsDigest(sources, costs, today, `${origin}/admin/earnings`) : EARNINGS_UNAVAILABLE;
+  const money = sources && costs ? earningsDigest(sources, costs, today, `${origin}/admin/earnings`, reported) : EARNINGS_UNAVAILABLE;
   const vercel = costs?.find((c) => c.key === "vercel");
-  const growthText = sources
+  const growthDetail = sources
     ? growthReportText(
         buildGrowthReport(sources, clicks, today, {
           vercel: vercel?.status === "ok" ? vercel.projects ?? [] : null,
@@ -74,6 +81,16 @@ async function handlePOST(req: Request) {
         }),
       )
     : null;
+  // What's selling (lib/earnings/top-items.ts), under the growth detail. Never fails the report.
+  const selling = sources
+    ? await Promise.all([readStored<AmazonStoredProducts>(AMAZON_PRODUCT_KEYS), loadTopClicks()])
+        .then(([amazon, top]) => sellingReportText(allItems(sources, [...amazon.values()]), top, today))
+        .catch(() => null)
+    : null;
+  const trackedAmazon = sources ? await loadAmazonClicks().catch(() => null) : null;
+  const reportedText = sources ? reportedClicksText(sources, reported, trackedAmazon?.sites, today) : null;
+  const growthParts = [growthDetail, reportedText, selling].filter(Boolean);
+  const growthText = growthDetail ? growthParts.join("\n\n") : growthDetail;
   const mail = buildWeeklyEmail({ hq, riftChecks: report?.results ?? [], money, growthText, siteUrl: origin, today, buyClicks: buy?.status === "ok" ? buyClicksBySite(buy.sites, weekFrom, weekTo) : null, trends: sources ? { visitors: visitorsWeek(buy?.status === "ok" ? buy.sites : [], today), earnings: earningsTrend(sources, today) } : null, networks: nets?.status === "ok" ? nets.sites : null, search: searchTestInput(searchTest, sources, today), abTests: abTestLines(abTest, today), bing: bingLines(bing), bingSubmit: bingSubmitLines(bingSubmit), signups: signupLines(signups) });
 
   const recipients = [...new Set([ownerEmail(), growthReportEmail()])];

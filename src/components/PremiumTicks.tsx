@@ -27,7 +27,6 @@ export const TICK_ROWS: { name: string; from: string | null; short?: string }[] 
   // premium because they want to use the best basket feature").
   { name: "Best Basket & Buy this list plans", from: "Best Basket — store-by-store plan", short: "Best Basket plans" },
   { name: "Bulk price a list", from: "Bulk price a list" },
-  { name: "No ads", from: "Ad-free experience" },
   { name: "Watchlist", from: "Watchlist & new-low alerts" },
   { name: "Portfolio", from: "Portfolio — value, P&L, CSV & replacement cost" },
   { name: "Deal Finder & Rising Cards", from: "Deal Finder" },

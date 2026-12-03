@@ -11,10 +11,12 @@
 // links (lib/sister-sign-in.ts) but carries `use: "premium-session"`, which a
 // sign-in link never has, so one can never stand in for the other. It names
 // ONE site (aud) and an address (sub); it grants nothing by itself.
+import { grantFreeWeekIfNew } from "./premium-free-week-server";
 import { SignJWT, createRemoteJWKSet, jwtVerify } from "jose";
 import { sisterKeyPair, SISTER_SIGN_IN_ISSUER } from "./sister-sign-in";
 import { isPremium } from "./premium";
 import { prisma } from "./db";
+import type { SisterAlertSite } from "./sister-alerts/sites";
 
 export interface PremiumSite {
   key: string;
@@ -26,7 +28,43 @@ export interface PremiumSite {
 }
 
 /** Sites whose members can use their RiftCompare Premium there. Add a site here only once it has the perks. */
-export const SISTER_PREMIUM_SITES: PremiumSite[] = [{ key: "dex", name: "DexCompare", url: "https://dexcompare.io", oldHosts: ["dexcompare.app"] }];
+export const SISTER_PREMIUM_SITES: PremiumSite[] = [
+  { key: "dex", name: "DexCompare", url: "https://dexcompare.io", oldHosts: ["dexcompare.app"] },
+  // MTG Compare (2026-11-18, owner: expand accounts beyond Rift and OP): the same sign-in, watch list and Premium as DexCompare. Email
+  // link only until it has its own Google client (MTG_GOOGLE_CLIENT_ID); the email goes from the shared alert sender.
+  { key: "mtg", name: "MTG Compare", url: "https://mtgcompare.app" },
+  // TCG Prices (2026-11-18): sign-in, watch list and Premium (no back-in-stock button yet: its pages are multi-market).
+  { key: "tcgprices", name: "TCG Prices", url: "https://tcgprices.app" },
+  // Gundam Compare and YGO Compare (2026-11-18): the same sign-in, watch list and Premium, no back-in-stock button yet.
+  { key: "gundam", name: "Gundam Compare", url: "https://gundamcompare.com" },
+  { key: "ygo", name: "YGO Compare", url: "https://ygocompare.com" },
+  // ScentCompare and KaeYoung (2026-11-19, owner: accounts and Premium on every compare site): sign-in, watch list, back-in-stock and
+  // Premium. Their emails never name RiftCompare (`quiet` in lib/sister-alerts/sites.ts).
+  { key: "scent", name: "ScentCompare", url: "https://scentcompare.app" },
+  { key: "kaeyoung", name: "KaeYoung", url: "https://kaeyoung.com" },
+  // Lorcana Compare and Cyberpunk Compare (2026-11-19, the same rollout): sign-in, watch list, collection behind sign-in and Premium.
+  { key: "lorcana", name: "Lorcana Compare", url: "https://lorcanacompare.com" },
+  { key: "cyberpunk", name: "Cyberpunk Compare", url: "https://cyberpunkcompare.com" },
+  // SportsCardCompare (2026-11-19, the same rollout): sign-in, watch list, back-in-stock, collection behind sign-in and Premium. Quiet.
+  { key: "wax", name: "SportsCardCompare", url: "https://sportscardcompare.com" },
+  // Compare Empire (2026-11-28, owner: "stores like Compare Empire should also have login … all the features that users have"): sign-in,
+  // Premium (no banner ads) and its OWN price alerts, which stay in its own table (DECISIONS.md there, 2026-11-19). Quiet: never names RiftCompare.
+  { key: "ce", name: "Compare Empire", url: "https://compareempire.com" },
+  // BrickCompare (2026-11-28, owner: sealed LEGO; the collection tracker and alerts on the same account). Email link only until it has
+  // its own Google client. brickcompare.vercel.app is accepted while the domain is not bought (lib/sister-alerts/sites.ts).
+  { key: "brick", name: "BrickCompare", url: "https://brickcompare.app", oldHosts: ["brickcompare.vercel.app"] },
+];
+
+/**
+ * The sign-in email's look for a premium site that keeps its own alerts and so is not a shared-alert site (Compare Empire, 2026-11-28:
+ * its alert table is its own, and it must never accept a shared alert, tests/sister-alerts.test.ts). Quiet: the email names only it.
+ */
+const SIGN_IN_ONLY_BRANDS: Record<string, { color: string }> = { ce: { color: "#5B3DF5" } };
+
+export function signInMailBrand(site: PremiumSite): SisterAlertSite | null {
+  const b = SIGN_IN_ONLY_BRANDS[site.key];
+  return b ? { key: site.key as SisterAlertSite["key"], name: site.name, url: site.url, group: "home" as SisterAlertSite["group"], color: b.color, quiet: true } : null;
+}
 
 export const PREMIUM_SESSION_DAYS = 60;
 const KID = "sister-sign-in-1";
@@ -196,7 +234,18 @@ export const EMAIL_SHAPE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
  * The RiftCompare account for an address its owner just proved (Google said so, or they opened the emailed link): linked by Google id
  * first, then by address, else created. Same rules as the OAuth callback: an address only enters the system verified.
  */
-export async function memberFor(email: string, google?: GoogleIdentity | null): Promise<{ id: string; email: string; isNew: boolean }> {
+/**
+ * User.signupSource for an account a sister site created (owner, 2026-11-22: sign-in prompts on every site): "sister:<site>", plus
+ * ":<surface>" when the sister names the prompt that sent the visitor (home, product, corner, signin, giveaway, collection…). The owned-
+ * audience count credits these accounts to the sister ("dex:account"), and /admin/accounts shows each surface. Only a known site key
+ * and a short lower-case surface pass; anything else is just "sister:<site>".
+ */
+export function sisterSignupSource(siteKey: string, surface?: unknown): string {
+  const s = typeof surface === "string" && /^[a-z][a-z_]{1,19}$/.test(surface) ? `:${surface}` : "";
+  return `sister:${siteKey}${s}`;
+}
+
+export async function memberFor(email: string, google?: GoogleIdentity | null, signupSource?: string): Promise<{ id: string; email: string; isNew: boolean }> {
   if (google) {
     const byGoogle = await prisma.user.findFirst({ where: { googleId: google.sub }, select: { id: true, email: true } });
     if (byGoogle) return { ...byGoogle, isNew: false };
@@ -219,9 +268,12 @@ export async function memberFor(email: string, google?: GoogleIdentity | null): 
       displayName: (google?.name ?? email.split("@")[0]!).slice(0, 24),
       emailVerified: new Date(),
       ...(google ? { googleId: google.sub, avatarUrl: google.picture } : {}),
+      ...(signupSource ? { signupSource } : {}),
       lastLoginAt: new Date(),
     },
     select: { id: true, email: true },
   });
+  // The free Premium week test (lib/premium-free-week.ts): half of new accounts, 2-16 Dec 2026 only.
+  await grantFreeWeekIfNew(created.id).catch(() => false);
   return { ...created, isNew: true };
 }

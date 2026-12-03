@@ -43,6 +43,8 @@ test("the footer's always-visible row links every page the brief names, in order
     ["/methodology", "Methodology"],
     ["/authors", "Who writes this"],
     ["/contact", "Contact"],
+    // 2026-11-18 (owner: more feedback): the full feedback form, with "You asked, we built it".
+    ["/feedback", "Send feedback"],
     ["/privacy", "Privacy policy"],
     ["/terms", "Terms of service"],
   ]);
@@ -79,19 +81,17 @@ test("the footer zone renders only the one InlineAds block, never a banner (owne
   // Whole-line // comments go first: one of them names "/premium/*", which the
   // block-comment pass would otherwise read as an opening /* and swallow code.
   const src = codeOnly(read("src/components/InlineAdsZone.tsx").replace(/^\s*\/\/.*$/gm, ""));
-  assert.match(src, /if \(adFree \|\| !adBlockAllowed\(pathname\) \|\| !inlineAdsAllowed\(pathname\)\) return null;/);
+  assert.match(src, /if \(!adBlockAllowed\(pathname\) \|\| !inlineAdsAllowed\(pathname\)\) return null;/);
+  assert.doesNotMatch(src, /adFree/, "Premium sees all ads (owner, 2026-12-02): no ad-free gate here");
   assert.equal(src.match(/<InlineAds\b/g)?.length, 1, "exactly one block");
   assert.doesNotMatch(src, /<(EbayAd|TcgplayerAd|AdSlot)\b/, "no banner path in the zone");
   for (const gone of ["FooterAds", "EbayAd", "TcgplayerAd"]) assert.ok(!existsSync(join(ROOT, `src/components/${gone}.tsx`)), `${gone} is deleted`);
 });
 
-test("no ad block on /premium and below", async () => {
-  // 2026-10-22 (owner): a page selling an ad-free plan does not open on two ads.
-  // The early return above drops banners and line together, so the invariant holds.
+test("/premium carries the ad block like any page (owner, 2026-12-02)", async () => {
   const { SALES_ROUTES, adBlockAllowed: footerBannersAllowed } = await import("../src/lib/ad-routes");
-  assert.deepEqual([...SALES_ROUTES], ["/premium"]);
-  for (const p of ["/premium", "/premium/welcome", "/premium/start"]) assert.equal(footerBannersAllowed(p), false, p);
-  for (const p of ["/", "/trade", "/premiums", "/cards/jinx"]) assert.equal(footerBannersAllowed(p), true, p);
+  assert.deepEqual([...SALES_ROUTES], []);
+  for (const p of ["/premium", "/premium/welcome", "/premium/start", "/", "/trade", "/premiums", "/cards/jinx"]) assert.equal(footerBannersAllowed(p), true, p);
 });
 
 // ── Sitemap ─────────────────────────────────────────────────────────────────

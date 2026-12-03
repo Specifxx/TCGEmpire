@@ -113,7 +113,7 @@ test("the tools index lists only the kept tools, with the badges their gates ear
   const src = read("src/app/tools/page.tsx");
   const groups = src.slice(src.indexOf("const GROUPS"), src.indexOf("export default function"));
   const hrefs = [...groups.matchAll(/href: "([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(hrefs, ["/tools/is-this-a-good-price", "/tools/deal-finder", "/tools/rising", "/tools/best-basket", "/tools/demand", "/portfolio/sets", "/tools/box-ev", "/tools/pull-tracker/radiance", "/sealed", "/deck", "/trade", "/tools/selling-fees"]);
+  assert.deepEqual(hrefs, ["/tools/is-this-a-good-price", "/tools/deal-finder", "/tools/rising", "/tools/best-basket", "/tools/demand", "/portfolio/sets", "/tools/box-ev", "/tools/pull-tracker/radiance", "/pull-rates", "/sealed", "/deck", "/trade", "/tools/selling-fees"]);
   const badgeFor = (href: string) => {
     const at = groups.indexOf(`href: "${href}"`);
     return /badge: ([^,\n]+),/.exec(groups.slice(at, groups.indexOf("}", at)))?.[1];
@@ -131,7 +131,7 @@ test("the tools index lists only the kept tools, with the badges their gates ear
   // being true.
   const faq = code(src).slice(code(src).indexOf("const FAQS"), code(src).indexOf("interface Tool"));
   assert.doesNotMatch(faq, /single best result|top pick|value finder|bulk pricer|rising sealed/i);
-  assert.match(faq, /show nothing when you're signed out, the top 3 with a free account, and every row with \$\{LIST_BADGE\}, which is also ad-free/);
+  assert.match(faq, /show nothing when you're signed out, the top 3 with a free account, and every row with \$\{LIST_BADGE\}\. /);
   // 2026-10-22: a free account (and Plus) gets FREE_PLANS_PER_MONTH plans a month,
   // read from lib/basket-meter.ts, never typed; Premium plans without a limit.
   assert.match(faq, /Best Basket shows your own list's delivered total with a free account, plus \$\{FREE_PLANS_PER_MONTH\} store-by-store plans a month; Premium plans without a limit/);

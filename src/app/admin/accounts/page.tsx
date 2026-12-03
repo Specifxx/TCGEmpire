@@ -7,7 +7,11 @@ import { AccountsExport, type ExportUser } from "@/components/admin/AccountsExpo
 import { GrantPremiumForm } from "@/components/admin/GrantPremiumForm";
 import { TierFloorForm } from "@/components/admin/TierFloorForm";
 import { NOT_SEED_WHERE } from "@/lib/premium";
+import { stripeEnabled } from "@/lib/stripe";
+import { fetchAllSubscriptions, splitPremiumAccounts } from "@/lib/subscription-metrics";
 import { DexTab } from "./DexTab";
+import { SISTER_PREMIUM_SITES } from "@/lib/sister-premium";
+import { loadWatchFunnel, pct, type FunnelRow } from "@/lib/watch-funnel";
 
 export const dynamic = "force-dynamic";
 
@@ -29,7 +33,7 @@ export default async function AccountsAdminPage({
   const me = await getCurrentUser();
   if (!(keyOk || me?.isAdmin)) notFound(); // don't reveal the page exists
 
-  const dexTab = searchParams.site === "dex";
+  const sisterTab = SISTER_PREMIUM_SITES.find((s) => s.key === searchParams.site) ?? null;
   const q = (searchParams.q ?? "").trim();
   const FILTERS = ["paid", "plus", "premium", "verified", "active"] as const;
   const filter = (FILTERS as readonly string[]).includes(searchParams.f ?? "")
@@ -41,9 +45,9 @@ export default async function AccountsAdminPage({
   const tabKey = keyOk && !me?.isAdmin ? `key=${encodeURIComponent(token!)}` : "";
   const tabBar = (
     <div className="mt-3 flex gap-1.5">
-      {([["", "RiftCompare"], ["dex", "DexCompare"]] as const).map(([k, label]) => {
+      {([["", "RiftCompare"], ...SISTER_PREMIUM_SITES.map((s) => [s.key, s.name] as const)] as const).map(([k, label]) => {
         const qs = [k ? `site=${k}` : "", tabKey].filter(Boolean).join("&");
-        const on = (k === "dex") === dexTab;
+        const on = k === (sisterTab?.key ?? "");
         return (
           <Link
             key={label}
@@ -56,7 +60,7 @@ export default async function AccountsAdminPage({
       })}
     </div>
   );
-  if (dexTab) {
+  if (sisterTab) {
     return (
       <div className="mx-auto max-w-5xl px-4 py-10">
         <nav className="mb-2 flex items-center gap-1.5 text-xs text-slate-500">
@@ -66,7 +70,7 @@ export default async function AccountsAdminPage({
         </nav>
         <h1 className="text-2xl font-bold text-white">Accounts</h1>
         {tabBar}
-        <DexTab />
+        <DexTab site={sisterTab.key} name={sisterTab.name} />
       </div>
     );
   }
@@ -98,6 +102,10 @@ export default async function AccountsAdminPage({
   // is answerable from this page instead of being two bare integers (7d/30d).
   let daily: { day: string; count: number }[] = [];
   let bySource: [string, number][] = [];
+  let funnel: { weeks: FunnelRow[]; sources: FunnelRow[] } | null = null;
+  // Paying vs trial vs promotional, of everyone with Plus or Premium on now. Null when
+  // Stripe isn't configured or can't be read: the page says so rather than guessing.
+  let premiumSplit: { paying: number; trial: number; promotional: number; capped: boolean } | null = null;
   let unclaimedAlertEmails = 0;
   let releaseAlertEmails = 0;
   let error = false;
@@ -196,6 +204,18 @@ export default async function AccountsAdminPage({
     ]);
     rows = list;
     totals = { all, verified, premium, plus, active7, new7, new30 };
+    if (stripeEnabled()) {
+      try {
+        const [subs, holders] = await Promise.all([
+          fetchAllSubscriptions(),
+          prisma.user.findMany({ where: { AND: [notSeed, active] }, select: { stripeCustomerId: true }, take: 20_000 }),
+        ]);
+        premiumSplit = { ...splitPremiumAccounts(holders, subs.rows), capped: subs.capped };
+      } catch (e) {
+        console.error("[admin/accounts] premium split failed:", e);
+      }
+    }
+    funnel = await loadWatchFunnel().catch(() => null);
     unclaimedAlertEmails = Number(anonEmails[0]?.n ?? 0);
     releaseAlertEmails = Number(releaseEmails[0]?.n ?? 0);
     // Bucket by UTC day, zero-filling so a quiet day renders as a gap, not a
@@ -266,6 +286,24 @@ export default async function AccountsAdminPage({
         <Stat label="Radiance release alert" value={num(releaseAlertEmails)} sub="distinct emails signed up" />
       </div>
 
+      {/* Plus + Premium split by where the days came from (owner, 2026-11-28). Paying
+          is read from Stripe, not from premiumUntil, which promotions extend too. */}
+      {!error && (
+        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <Stat
+            label="Paying (Stripe)"
+            value={premiumSplit ? num(premiumSplit.paying) : "—"}
+            sub={premiumSplit ? `active subscription${premiumSplit.capped ? " · list capped" : ""}` : "Stripe not readable"}
+          />
+          <Stat label="On a trial" value={premiumSplit ? num(premiumSplit.trial) : "—"} sub="card on file, not charged yet" />
+          <Stat
+            label="Promotional"
+            value={premiumSplit ? num(premiumSplit.promotional) : "—"}
+            sub="3-day pass, free week, promo, rewards, grants"
+          />
+        </div>
+      )}
+
       {/* Signups over time + where they came from. The bar strip answers "did
           last week's change move signups"; the source table answers "which
           sign-in surface converts" (User.signupSource, stamped by the OAuth
@@ -304,6 +342,53 @@ export default async function AccountsAdminPage({
                   {src} · <span className="num font-bold text-slate-200">{num(count)}</span>
                 </span>
               ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* The watch funnel (2026-12-03): did the week's new accounts watch something, and did they come back? */}
+      {funnel && funnel.weeks.length > 0 && (
+        <div className="mt-5 rounded-xl border border-ink-700 bg-ink-850 p-4">
+          <h2 className="text-sm font-bold text-white">Watch funnel: new accounts that watch something come back</h2>
+          <p className="mt-1 text-xs text-slate-500">
+            By signup week. &quot;Watched by day 7&quot; = a card alert or sealed watch in the account&apos;s first week; &quot;Back&quot; = active at least a day after signing up. Prompt views and clicks are the GA4 events signup_inline_view / signup_inline_click (surface = placement).
+          </p>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full text-left text-xs text-slate-300">
+              <thead className="text-slate-500">
+                <tr><th className="py-1 pr-3">Week of</th><th className="pr-3">Accounts</th><th className="pr-3">Watched by day 7</th><th className="pr-3">Back (watchers)</th><th className="pr-3">Back (no watch)</th></tr>
+              </thead>
+              <tbody>
+                {funnel.weeks.map((w) => (
+                  <tr key={w.key} className="border-t border-ink-700">
+                    <td className="py-1 pr-3">{w.key}</td>
+                    <td className="pr-3 num">{num(w.accounts)}</td>
+                    <td className="pr-3 num">{num(w.watched7)} ({pct(w.watched7, w.accounts)})</td>
+                    <td className="pr-3 num">{pct(w.returnedWatched, w.watched7)}</td>
+                    <td className="pr-3 num">{pct(w.returnedUnwatched, w.accounts - w.watched7)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {funnel.sources.length > 0 && (
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead className="text-slate-500">
+                  <tr><th className="py-1 pr-3">Signup source, 30 days</th><th className="pr-3">Accounts</th><th className="pr-3">Watched by day 7</th><th className="pr-3">Back</th></tr>
+                </thead>
+                <tbody>
+                  {funnel.sources.map((s) => (
+                    <tr key={s.key} className="border-t border-ink-700">
+                      <td className="py-1 pr-3">{s.key}</td>
+                      <td className="pr-3 num">{num(s.accounts)}</td>
+                      <td className="pr-3 num">{pct(s.watched7, s.accounts)}</td>
+                      <td className="pr-3 num">{pct(s.returned, s.accounts)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           )}
         </div>

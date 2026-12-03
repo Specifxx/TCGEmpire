@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { usePremium } from "./PremiumProvider";
 import { AD_STRATEGY, AD_UNITS_ENABLED, ADSENSE_CLIENT_ID } from "@/lib/adsense";
 
 // Mounts the real ad unit only once its slot scrolls near the viewport, so an ad
@@ -164,9 +163,9 @@ export function AdSlot({
   pageIsThin?: boolean;
   pageIsNoindex?: boolean;
 }) {
-  const premium = usePremium();
+  // Shown to everyone, Premium members included (owner, 2026-12-02: Premium
+  // sees all ads). No premium gate here.
   const [ref, near] = useNearViewport<HTMLDivElement>();
-  if (premium) return null;
 
   // Nothing at all on a page not worth indexing — not even a house promo. The
   // point is that such a page stays as bare as possible.
@@ -180,7 +179,7 @@ export function AdSlot({
   const showRealUnit = canServeUnit && near;
 
   return (
-    <div ref={ref} data-ad-placement="" className={`relative overflow-hidden ${className ?? ""}`} style={{ height }}>
+    <div ref={ref} data-ad="" className={`relative overflow-hidden ${className ?? ""}`} style={{ height }}>
       {showRealUnit ? (
         <>
           {/* Google requires ad units to be distinguishable from content. */}

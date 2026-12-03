@@ -4,6 +4,8 @@ import { loadCosts } from "@/lib/earnings/costs";
 import { storeAmazonClicks } from "@/lib/earnings/amazon-clicks";
 import { storeSearchTest } from "@/lib/earnings/search-test";
 import { storeAbTest } from "@/lib/earnings/ab-test";
+import { storeReportedClicks } from "@/lib/earnings/network-clicks";
+import { storeTopClicks } from "@/lib/earnings/top-clicks";
 import { liveRoute } from "@/lib/public-data/live-route";
 
 // Refreshes the earnings dashboard's stored copy (lib/earnings/stored.ts; DECISIONS.md
@@ -22,8 +24,18 @@ async function handleGET(req: Request) {
   }
   const started = Date.now();
   // storeAbTest: the quick view's A/B tests on DexCompare and MTG Compare (lib/earnings/ab-test.ts); idle outside their dates.
-  const [sources, costs, clicks, search, ab] = await Promise.all([loadEarnings(true), loadCosts(true), storeAmazonClicks(), storeSearchTest(), storeAbTest()]);
-  const status = [...sources.map((s) => ({ key: s.key, status: s.status })), ...costs.filter((c) => !c.entry).map((c) => ({ key: c.key, status: c.status })), { key: "amazon-clicks", status: clicks.status }, { key: "search-test", status: search.status }, { key: "ab-test", status: ab.status }];
+  // storeTopClicks: every site's most-clicked items for the dashboard's "What's selling" (lib/earnings/top-clicks.ts), at most once in 20 hours.
+  // storeReportedClicks: the networks' own click counts, eBay and Impact (lib/earnings/network-clicks.ts).
+  const [sources, costs, clicks, search, ab, topClicks, netClicks] = await Promise.all([
+    loadEarnings(true),
+    loadCosts(true),
+    storeAmazonClicks(),
+    storeSearchTest(),
+    storeAbTest(),
+    storeTopClicks().catch(() => ({ status: "error" as const })),
+    storeReportedClicks().catch(() => ({ status: "error" as const })),
+  ]);
+  const status = [...sources.map((s) => ({ key: s.key, status: s.status })), ...costs.filter((c) => !c.entry).map((c) => ({ key: c.key, status: c.status })), { key: "amazon-clicks", status: clicks.status }, { key: "search-test", status: search.status }, { key: "ab-test", status: ab.status }, { key: "top-clicks", status: topClicks.status }, { key: "network-clicks", status: netClicks.status }];
   return NextResponse.json({ ok: status.every((s) => s.status !== "error"), seconds: Math.round((Date.now() - started) / 1000), status });
 }
 

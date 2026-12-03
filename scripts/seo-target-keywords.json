@@ -1,0 +1,86 @@
+{
+  "_about": "Target searches per Search Console property for the weekly keyword scoreboard (scripts/gsc-keyword-scoreboard.ts). Search Recovery owns this list (owner, 2026-12-03: 'capture more of those keywords'). Decision-first searches: price, cheapest, where to buy, booster box, set and product names. Add a keyword when a page is built for it; never remove one that once earned clicks.",
+  "https://riftcompare.com/": [
+    "riftbound card prices",
+    "compare riftbound card prices",
+    "riftbound prices",
+    "riftbound price guide",
+    "riftbound price checker",
+    "riftbound card price",
+    "riftbound booster box",
+    "riftbound booster box price",
+    "cheapest riftbound booster box",
+    "where to buy riftbound",
+    "riftbound legacy booster box",
+    "riftbound legacy preorder",
+    "riftbound card list",
+    "riftbound radiance card list",
+    "riftbound singles"
+  ],
+  "sc-domain:dexcompare.io": [
+    "pokemon booster box price",
+    "cheapest pokemon booster box",
+    "pokemon booster box",
+    "pokemon etb price",
+    "where to buy pokemon cards",
+    "pokemon booster box australia",
+    "pokemon card prices australia",
+    "prismatic evolutions etb price",
+    "destined rivals booster box",
+    "phantasmal flames booster box",
+    "delta reign booster box",
+    "pokemon sealed price comparison"
+  ],
+  "sc-domain:mtgcompare.app": [
+    "mtg booster box prices",
+    "mtg booster box price",
+    "cheapest mtg booster box",
+    "mtg collector booster box price",
+    "where to buy mtg booster boxes",
+    "mtg booster box australia",
+    "mtg commander precon prices",
+    "star trek mtg collector booster",
+    "marvel super heroes mtg booster box",
+    "mtg sealed prices"
+  ],
+  "sc-domain:opcompare.app": [
+    "one piece card prices",
+    "one piece tcg price guide",
+    "one piece card game prices",
+    "one piece booster box price",
+    "cheapest one piece booster box",
+    "one piece tcg prices",
+    "one piece card price checker"
+  ],
+  "sc-domain:tcgprices.app": [
+    "tcg prices",
+    "tcg booster box prices",
+    "cheapest booster boxes",
+    "sealed tcg prices",
+    "lorcana booster box price",
+    "flesh and blood booster box price",
+    "star wars unlimited booster box price",
+    "digimon booster box price",
+    "union arena booster box price",
+    "yugioh booster box price",
+    "gundam card game booster box price"
+  ],
+  "sc-domain:lorcanacompare.com": [
+    "lorcana card prices",
+    "lorcana price guide",
+    "lorcana booster box price",
+    "cheapest lorcana booster box"
+  ],
+  "sc-domain:ygocompare.com": [
+    "yugioh booster box price",
+    "yugioh booster box",
+    "cheapest yugioh booster box",
+    "yugioh sealed prices"
+  ],
+  "sc-domain:gundamcompare.com": [
+    "gundam card game prices",
+    "gundam card game booster box",
+    "gundam tcg price guide",
+    "gunpla prices"
+  ]
+}

@@ -18,8 +18,10 @@ export interface HqJob {
   /** Workflow file in the site's repo. */
   file: string;
   label: string;
-  /** The newest run older than this is late (warn), twice this is stopped (crit). */
+  /** The newest run older than this is late (warn), twice this (or `critH`) is stopped (crit). */
   maxAgeH: number;
+  /** Red sooner than twice maxAgeH: a daily job that has missed one run is already losing revenue (owner, 2026-12-02). */
+  critH?: number;
 }
 
 export interface HqSite {
@@ -28,14 +30,21 @@ export interface HqSite {
   url: string;
   /** Search Console host, normalised (no scheme, no www). */
   host: string;
-  /** GitHub repo under Specifxx. */
+  /** GitHub repo under Specifxx (or under `owner`). */
   repo: string;
+  /** The repo's owner when it is not Specifxx (BrickCompare lives in the compare-empire organisation). */
+  owner?: string;
   /** Affiliate-tag prefixes whose earnings belong to this site. */
   tags: string[];
   /** Its own monitor publishes ops-status/status.json; null for RiftCompare (HQ reads its report directly) and sites without one. */
   monitor: { workflow: string; everyH: number } | null;
   /** For a site without a monitor: the workflows that keep its prices fresh. */
   jobs?: HqJob[];
+  /**
+   * Where its committed public data lives (path inside the repo, on main): HQ then counts real eBay and TCGplayer
+   * coverage from it (coverage.ts), not just whether the import ran. `tcg` names the TCGplayer price file when it has one.
+   */
+  coverage?: { dir: string; tcg?: boolean } | { snapshot: true } | { state: string };
   /** RiftCompare holds the target "hold"; everyone else is a sister (+15%/week). */
   rift?: boolean;
 }
@@ -44,7 +53,7 @@ export const OWNER_REPO = "Specifxx";
 
 export const HQ_SITES: HqSite[] = [
   { key: "rc", label: "RiftCompare", url: "https://riftcompare.com", host: "riftcompare.com", repo: "TCGEmpire", tags: ["rc", "pkmn"], monitor: null, rift: true },
-  { key: "oc", label: "OP Compare", url: "https://opcompare.app", host: "opcompare.app", repo: "OpCompare", tags: ["oc"], monitor: { workflow: "watchdog.yml", everyH: 8 } },
+  { key: "oc", label: "OP Compare", url: "https://opcompare.app", host: "opcompare.app", repo: "OpCompare", tags: ["oc"], monitor: { workflow: "watchdog.yml", everyH: 8 }, coverage: { snapshot: true } },
   {
     key: "dex",
     label: "DexCompare",
@@ -53,9 +62,10 @@ export const HQ_SITES: HqSite[] = [
     repo: "CompareEmpire",
     tags: ["dex"],
     monitor: null,
+    coverage: { dir: "apps/dexcompare-sealed/data/public", tcg: true },
     jobs: [
       { file: "dexcompare-sealed-import.yml", label: "Sealed price import", maxAgeH: 18 },
-      { file: "dexcompare-ebay-import.yml", label: "eBay import", maxAgeH: 30 },
+      { file: "dexcompare-ebay-import.yml", label: "eBay import", maxAgeH: 28, critH: 40 },
     ],
   },
   {
@@ -66,24 +76,26 @@ export const HQ_SITES: HqSite[] = [
     repo: "mtgcompare",
     tags: ["mtg"],
     monitor: null,
+    coverage: { dir: "data/public" },
     jobs: [
       { file: "sealed-import.yml", label: "Sealed price import", maxAgeH: 18 },
-      { file: "ebay-import.yml", label: "eBay import", maxAgeH: 30 },
+      { file: "ebay-import.yml", label: "eBay import", maxAgeH: 28, critH: 40 },
     ],
   },
-  { key: "gundam", label: "Gundam Compare", url: "https://gundamcompare.com", host: "gundamcompare.com", repo: "GundamCompare", tags: ["gundam"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
-  { key: "lorcana", label: "Lorcana Compare", url: "https://lorcanacompare.com", host: "lorcanacompare.com", repo: "lorcanacompare", tags: ["lorcana"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
-  { key: "ygo", label: "YGO Compare", url: "https://ygocompare.com", host: "ygocompare.com", repo: "ygocompare", tags: ["ygo"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
-  { key: "cyberpunk", label: "Cyberpunk Compare", url: "https://cyberpunkcompare.com", host: "cyberpunkcompare.com", repo: "cyberpunkcompare", tags: ["cyberpunk"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
+  { key: "gundam", label: "Gundam Compare", url: "https://gundamcompare.com", host: "gundamcompare.com", repo: "GundamCompare", tags: ["gundam"], monitor: { workflow: "ops-monitor.yml", everyH: 3 }, coverage: { state: "data/state/ebay.json" } },
+  { key: "lorcana", label: "Lorcana Compare", url: "https://lorcanacompare.com", host: "lorcanacompare.com", repo: "lorcanacompare", tags: ["lorcana"], monitor: { workflow: "ops-monitor.yml", everyH: 3 }, coverage: { state: "data/state/ebay.json" } },
+  { key: "ygo", label: "YGO Compare", url: "https://ygocompare.com", host: "ygocompare.com", repo: "ygocompare", tags: ["ygo"], monitor: { workflow: "ops-monitor.yml", everyH: 3 }, coverage: { state: "data/state/ebay.json" } },
+  { key: "cyberpunk", label: "Cyberpunk Compare", url: "https://cyberpunkcompare.com", host: "cyberpunkcompare.com", repo: "cyberpunkcompare", tags: ["cyberpunk"], monitor: { workflow: "ops-monitor.yml", everyH: 3 }, coverage: { state: "data/state/ebay.json" } },
   { key: "bandai", label: "BandaiCompare", url: "https://bandaicompare.com", host: "bandaicompare.com", repo: "bandaicompare", tags: ["bandai"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
-  { key: "wgc", label: "WargameCompare", url: "https://wargamecompare.com", host: "wargamecompare.com", repo: "wargamecompare", tags: ["wgc"], monitor: { workflow: "ops-monitor.yml", everyH: 6 } },
+  { key: "wgc", label: "WargameCompare", url: "https://wargamecompare.com", host: "wargamecompare.com", repo: "wargamecompare", tags: ["wgc"], monitor: { workflow: "ops-monitor.yml", everyH: 168 } },
   { key: "figure", label: "FigureCompare", url: "https://figurecompare.com", host: "figurecompare.com", repo: "figurecompare", tags: ["figure"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
   { key: "ky", label: "KaeYoung", url: "https://kaeyoung.com", host: "kaeyoung.com", repo: "kaeyoung", tags: ["ky"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
   { key: "sc", label: "ScentCompare", url: "https://scentcompare.app", host: "scentcompare.app", repo: "scentcompare", tags: ["sc"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
+  // Idle since 2026-11-19 (owner): both imports run weekly, on Mondays, so a job is late only after eight days.
   { key: "wax", label: "SportsCardCompare", url: "https://sportscardcompare.com", host: "sportscardcompare.com", repo: "waxcompare", tags: ["wax"], monitor: null,
     jobs: [
-      { file: "sealed-import.yml", label: "Sealed price import", maxAgeH: 18 },
-      { file: "ebay-import.yml", label: "eBay import", maxAgeH: 30 },
+      { file: "sealed-import.yml", label: "Sealed price import", maxAgeH: 192 },
+      { file: "ebay-import.yml", label: "eBay import", maxAgeH: 192 },
     ],
   },
   {
@@ -95,6 +107,18 @@ export const HQ_SITES: HqSite[] = [
     tags: ["cc"],
     monitor: null,
     jobs: [{ file: "refresh-prices.yml", label: "Price refresh", maxAgeH: 12 }],
+  },
+  // BrickCompare (owner, 2026-11-28): sealed LEGO, launched 28 Nov. No published ops-status yet: HQ watches its price refresh.
+  {
+    key: "brick",
+    label: "BrickCompare",
+    url: "https://brickcompare.app",
+    host: "brickcompare.app",
+    repo: "brickcompare",
+    owner: "compare-empire",
+    tags: ["brick"],
+    monitor: null,
+    jobs: [{ file: "refresh-prices.yml", label: "Price refresh", maxAgeH: 14 }],
   },
   { key: "motor", label: "MotorCompare", url: "https://motorcompare.app", host: "motorcompare.app", repo: "motorcompare", tags: ["motor"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
   // A private repository: Actions runs cannot be read with RiftCompare's token, so only its home page is probed.
@@ -116,5 +140,6 @@ export function siteForTag(prefix: string): HqSite | null {
   return HQ_SITES.find((s) => s.tags.includes(prefix)) ?? null;
 }
 
-export const statusUrl = (s: HqSite) => `https://raw.githubusercontent.com/${OWNER_REPO}/${s.repo}/ops-status/status.json`;
-export const actionsUrl = (s: HqSite, workflow: string) => `https://github.com/${OWNER_REPO}/${s.repo}/actions/workflows/${workflow}`;
+export const repoPath = (s: Pick<HqSite, "repo" | "owner">) => `${s.owner ?? OWNER_REPO}/${s.repo}`;
+export const statusUrl = (s: HqSite) => `https://raw.githubusercontent.com/${repoPath(s)}/ops-status/status.json`;
+export const actionsUrl = (s: HqSite, workflow: string) => `https://github.com/${repoPath(s)}/actions/workflows/${workflow}`;

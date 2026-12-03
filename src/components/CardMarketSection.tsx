@@ -1,6 +1,7 @@
 "use client";
 
 import { StoreVote } from "./StoreVote";
+import { buyButtonClass } from "@/lib/buy-button-class";
 import { useEffect, useMemo, useState } from "react";
 import { useCountry } from "./CountryProvider";
 import { OutboundLink } from "./OutboundLink";
@@ -15,7 +16,9 @@ import { StoreCodeChip } from "./StoreCodeChip";
 import { COUNTRIES, COUNTRY_LIST, DEFAULT_COUNTRY } from "@/lib/country";
 import { normaliseCondition, CONDITIONS, cardmarketRetailerFor } from "@/lib/constants";
 import { tcgReferenceRows } from "@/lib/tcg-reference";
-import { isPaidLink } from "@/lib/affiliate";
+import { affiliateUrl, isPaidLink } from "@/lib/affiliate";
+import { bestTreatment } from "@/lib/best-price";
+import { BestPriceTag, BestPriceNote } from "./BestPriceTag";
 import { playedDiscounts, playedDiscountText } from "@/lib/played-discount";
 import type { FetchRows } from "@/lib/fetchtcg";
 import { lastKnownLabel, lastKnownTitle, type LastKnownPrice } from "@/lib/last-known-price";
@@ -52,10 +55,7 @@ export type EbaySearchMap = Record<string, { url: string; label: string } | null
 // mobile buy bar keep sharing one rule.
 // 2026-11-12 (owner: "make eBay and TCGplayer links stand out so more people click them"): the two paid marketplaces wear the
 // site's one orange filled button, other rows keep the green one. Position and ranking never change.
-export function buyButtonClass(retailer: string): string {
-  if (retailer === "tcgplayer") return "btn-tcg";
-  return retailer.startsWith("ebay") ? "btn-primary" : "btn-buy";
-}
+export { buyButtonClass };
 
 export function buyButtonLabel(retailer: string): string {
   if (retailer.startsWith("ebay")) return "Buy on eBay →";
@@ -382,6 +382,14 @@ export function CardPriceComparison({
     return [...byRetailer.values()];
   }, [prices, outOfStock]);
   const ebay = m.hasEbay ? null : ebaySearch[country] ?? null;
+  // Last-known eBay price (owner, 2026-12-02): with no eBay listing in stock
+  // in this market, the cheapest out-of-stock eBay row is still a real price a
+  // real seller published, with the date we last saw it. It stands in the
+  // marketplace block with its last-checked time instead of the empty search
+  // row. Never the best price: it is not in `prices`, so no cheapest mark.
+  const lastEbay = m.hasEbay ? null : outOfStock.find((p) => p.retailer.startsWith("ebay")) ?? null;
+  // TCGplayer's tagged search for this card: the pinned TCGplayer row when the market has no TCGplayer row or reference (2026-11-19).
+  const tcgSearchHref = affiliateUrl(`https://www.tcgplayer.com/search/riftbound-league-of-legends-trading-card-game/product?q=${encodeURIComponent(displayName)}`, "tcgplayer", "/card");
   const pin = useMemo(() => pinMarketplaces(prices), [prices]);
   const rest = pin.rest;
   // "LP · 22% under the cheapest NM here" on each played in-stock row that has
@@ -500,10 +508,12 @@ export function CardPriceComparison({
   // more says by how much.
   const renderRow = (p: ComputedRow, pinned: boolean) => {
     const i = prices.indexOf(p);
+    // Owner, 2026-11-18: the cheapest mark is loud only on a paid row; a plain store gets a small neutral tag and a note.
+    const best = bestTreatment(i === 0 && prices.length > 1, { ebay: p.retailer.startsWith("ebay"), source: p.retailer, paid: isPaidLink(p.buyHref) });
     return (
               <li
                 key={p.id}
-                className={`flex flex-wrap items-center gap-x-3 gap-y-2 p-3 hover:bg-ink-900/50 sm:flex-nowrap sm:p-4 ${rowOutline({ cheapest: i === 0 && prices.length > 1, ebay: pinned && p.retailer.startsWith("ebay") })}`}
+                className={`flex flex-wrap items-center gap-x-3 gap-y-2 p-3 hover:bg-ink-900/50 sm:flex-nowrap sm:p-4 ${rowOutline({ cheapest: best === "loud", ebay: pinned && p.retailer.startsWith("ebay") })}`}
               >
                 <div className="w-5 shrink-0 text-center text-sm font-bold text-slate-500 sm:w-6">{i + 1}</div>
                 <div className="min-w-0 flex-1">
@@ -515,12 +525,14 @@ export function CardPriceComparison({
                     {/* The cheapest row is the one visitors should click — a small
                         badge draws the eye there, the same way a highlighted price
                         naturally pulls clicks. */}
-                    {i === 0 && prices.length > 1 && (
+                    {best === "loud" && (
                       <span className="chip shrink-0 bg-buy/20 text-[10px] font-bold uppercase tracking-wide text-brand-300">
                         Cheapest
                       </span>
                     )}
+                    {best === "plain" && <BestPriceTag className="shrink-0" />}
                   </div>
+                  {best === "plain" && <BestPriceNote has={{ ebay: Boolean(pin.ebay || ebay), tcgplayer: Boolean(pin.tcgplayer || tcg) }} className="mt-0.5" />}
                   <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
                     {/* Foil is a per-row BADGE, never a filter: a foil listing
                         ranks in this one combined list on its price like any
@@ -580,7 +592,7 @@ export function CardPriceComparison({
                   </div>
                 </div>
                 <div className="shrink-0 text-right">
-                  <div className={`num text-lg font-bold ${i === 0 ? "text-accent" : "text-white"}`}>
+                  <div className={`num text-lg font-bold ${best === "loud" ? "text-accent" : "text-white"}`}>
                     {fmt(p.priceCents)}
                   </div>
                   {pinned && i > 0 && prices[0].priceCents > 0 && (
@@ -644,6 +656,53 @@ export function CardPriceComparison({
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
+  // A stale/out-of-stock eBay row, kept visible with its last price and
+  // last-checked time (owner, 2026-12-02). The price is the last one we
+  // recorded, never a price you can pay today: no Cheapest mark, and no strike
+  // — the row is still the listing, still linked, just last checked a while ago.
+  const renderLastKnownRow = (p: ComputedRow) => (
+    <li className={`flex flex-wrap items-center gap-x-3 gap-y-2 p-3 sm:flex-nowrap sm:p-4 ${PIN_OUTLINE.ebay}`}>
+      <div className="w-5 shrink-0 sm:w-6" />
+      <div className="min-w-0 flex-1">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="min-w-0 truncate font-semibold text-white">{p.retailerName}</span>
+          <StoreVote url={rowStoreUrl(p)} name={p.retailerName} className="shrink-0 text-slate-400" />
+        </div>
+        <p className="mt-0.5 text-xs text-slate-500">
+          Last known price{mounted ? ` · checked ${timeAgo(p.lastSeen)}` : ""}. Search eBay&apos;s current listings. <PaidLinkTag />
+        </p>
+      </div>
+      <div className="shrink-0 text-right">
+        <div className="num text-lg font-bold text-white">{fmt(p.priceCents)}</div>
+      </div>
+      <div className="order-last flex w-full basis-full items-stretch gap-2 sm:order-none sm:w-auto sm:basis-auto">
+        <CartAddButton
+          href={p.buyHref}
+          productUrl={rowStoreUrl(p)}
+          storeName={p.retailerName}
+          title={displayName}
+          detail="Last known listing"
+          priceCents={p.priceCents}
+          currency={m.currency}
+          image={image}
+          className="text-slate-300"
+        />
+        <OutboundLink
+          href={p.buyHref}
+          retailer={p.retailer}
+          country={country}
+          cardId={cardId}
+          cardName={displayName}
+          pageType="card_detail"
+          surface="ebay_last_known"
+          className="btn-primary flex-1 justify-center sm:flex-none xl:min-w-[11.25rem]"
+        >
+          View on eBay →
+        </OutboundLink>
+      </div>
+    </li>
+  );
+
   return (
     <>
       <div id="price-comparison" className="card-surface mt-4 scroll-mt-header overflow-hidden sm:mt-6">
@@ -679,16 +738,23 @@ export function CardPriceComparison({
           )}
         </div>
 
-        {/* eBay and TCGplayer first (owner, 2026-10-27), the cheaper of the two
-            on top (tcgFirst): the cheapest listing of each when this market has one, else eBay's search and,
-            outside the US, TCGplayer's US market price as a labelled reference.
-            Stores follow below, ranked by price. */}
-        {(pin.ebay || ebay || pin.tcgplayer || tcg) && (
-          <ul className="divide-y divide-ink-800 border-b border-ink-800">
+
+        {/* MARKETPLACES FIRST (owner, 2026-12-02: "eBay and TCGplayer should behave exactly like the other store prices … except they have an
+            extra best price tag, are always shown on top, and have coloured buttons"). This reverses the 2026-11-24 "marketplaces in a labelled
+            block below the stores" (UX review P1 10): the rows are the first rows of the one table, with no separate label, in the store rows'
+            layout. Each row keeps its price rank number, so a marketplace that is the cheapest still says 1 and wears the Cheapest mark.
+            eBay and TCGplayer (owner, 2026-10-27), the cheaper of the two on top (tcgFirst): the cheapest listing of each when this market
+            has one, else eBay's search and, outside the US, TCGplayer's US market price as a labelled reference. Stores follow, ranked by price. */}
+        {/* Always drawn (2026-11-19, "a row that is always there beats a perfect row that is often missing"): with no TCGplayer row
+            or reference for this market, a tagged TCGplayer search (tcgSearchHref) stands in, as eBay's search does for eBay. */}
+        {(pin.ebay || ebay || pin.tcgplayer || tcg || tcgSearchHref) && (
+          <ul className="divide-y divide-ink-800" aria-label="Marketplaces, paid links" data-marketplaces>
             {pin.tcgFirst && pin.tcgplayer && renderRow(pin.tcgplayer, true)}
             {pin.ebay
               ? renderRow(pin.ebay, true)
-              : ebay && (
+              : lastEbay
+                ? renderLastKnownRow(lastEbay)
+                : ebay && (
                   <li className={`flex flex-wrap items-center gap-x-3 gap-y-2 p-3 sm:flex-nowrap sm:p-4 ${PIN_OUTLINE.ebay}`}>
                     <div className="w-5 shrink-0 sm:w-6" />
                     <div className="min-w-0 flex-1">
@@ -702,6 +768,19 @@ export function CardPriceComparison({
                         <PaidLinkTag />
                       </p>
                     </div>
+                    {/* Every price row has an Add to cart (owner, 2026-11-17), a search row too: the line opens this tagged search and says "See today's price". */}
+                    <div className="order-last flex w-full basis-full items-stretch gap-2 sm:order-none sm:w-auto sm:basis-auto">
+                    <CartAddButton
+                      href={ebay.url}
+                      productUrl={ebay.url}
+                      storeName={ebay.label}
+                      title={displayName}
+                      detail="Search results"
+                      priceCents={0}
+                      currency={COUNTRIES[country].currency}
+                      image={image}
+                      className="text-slate-300"
+                    />
                     <OutboundLink
                       href={ebay.url}
                       retailer="ebay_no_listing"
@@ -710,17 +789,55 @@ export function CardPriceComparison({
                       cardName={displayName}
                       pageType="card_detail"
                       surface="ebay_fallback"
-                      className="btn-buy order-last w-full basis-full justify-center sm:order-none sm:w-auto sm:basis-auto xl:min-w-[11.25rem]"
+                      className="btn-primary flex-1 justify-center sm:flex-none xl:min-w-[11.25rem]"
                     >
                       Search {ebay.label} →
                     </OutboundLink>
+                    </div>
                   </li>
                 )}
             {pin.tcgFirst
               ? null
               : pin.tcgplayer
               ? renderRow(pin.tcgplayer, true)
-              : tcg && (
+              : !tcg?.href ? (
+                  <li className="flex flex-wrap items-center gap-x-3 gap-y-2 p-3 sm:flex-nowrap sm:p-4">
+                    <div className="w-5 shrink-0 sm:w-6" />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex min-w-0 items-center gap-2">
+                        <span className="min-w-0 truncate font-semibold text-white">TCGplayer</span>
+                      </div>
+                      <p className="mt-0.5 text-xs text-slate-500">
+                        No TCGplayer price on file for this card. Search TCGplayer&apos;s listings. <PaidLinkTag />
+                      </p>
+                    </div>
+                    <div className="order-last flex w-full basis-full items-stretch gap-2 sm:order-none sm:w-auto sm:basis-auto">
+                    <CartAddButton
+                      href={tcgSearchHref}
+                      productUrl={tcgSearchHref}
+                      storeName="TCGplayer"
+                      title={displayName}
+                      detail="Search results"
+                      priceCents={0}
+                      currency={COUNTRIES[country].currency}
+                      image={image}
+                      className="text-slate-300"
+                    />
+                    <OutboundLink
+                      href={tcgSearchHref}
+                      retailer="tcgplayer"
+                      country={country}
+                      cardId={cardId}
+                      cardName={displayName}
+                      pageType="card_detail"
+                      surface="tcg_fallback"
+                      className="btn-tcg flex-1 justify-center sm:flex-none xl:min-w-[11.25rem]"
+                    >
+                      Search TCGplayer →
+                    </OutboundLink>
+                    </div>
+                  </li>
+                ) : (
                   <li className="flex flex-wrap items-center gap-x-3 gap-y-2 p-3 sm:flex-nowrap sm:p-4">
                     <div className="w-5 shrink-0 sm:w-6" />
                     <div className="min-w-0 flex-1">
@@ -741,19 +858,17 @@ export function CardPriceComparison({
                     )}
                     {tcg.href && (
                       <div className="order-last flex w-full basis-full items-stretch gap-2 sm:order-none sm:w-auto sm:basis-auto">
-                      {(tcg.usdCents ?? tcg.usdCentsFoil) != null && (
-                        <CartAddButton
-                          href={tcg.href}
-                          productUrl={tcg.productUrl}
-                          storeName="TCGplayer"
-                          title={displayName}
-                          detail={tcg.usdCents == null ? "Foil" : null}
-                          priceCents={convertUsdCents((tcg.usdCents ?? tcg.usdCentsFoil)!, COUNTRIES[country].currency)}
-                          currency={COUNTRIES[country].currency}
-                          image={image}
-                          className="text-slate-300"
-                        />
-                      )}
+                      <CartAddButton
+                        href={tcg.href}
+                        productUrl={tcg.productUrl}
+                        storeName="TCGplayer"
+                        title={displayName}
+                        detail={(tcg.usdCents ?? tcg.usdCentsFoil) == null ? "Search results" : tcg.usdCents == null ? "Foil" : null}
+                        priceCents={(tcg.usdCents ?? tcg.usdCentsFoil) != null ? convertUsdCents((tcg.usdCents ?? tcg.usdCentsFoil)!, COUNTRIES[country].currency) : 0}
+                        currency={COUNTRIES[country].currency}
+                        image={image}
+                        className="text-slate-300"
+                      />
                       <OutboundLink
                         href={tcg.href}
                         retailer="tcgplayer"
@@ -809,6 +924,7 @@ export function CardPriceComparison({
               .map((x) => x.node)}
           </ul>
         )}
+
 
         {/* Renders nothing when there are no out-of-stock rows, so it's safe to
             place once here rather than inside each branch above. */}

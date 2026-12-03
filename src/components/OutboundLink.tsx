@@ -5,9 +5,18 @@ import { trackEvent } from "@/lib/analytics";
 import { isPaidLink, outboundRel } from "@/lib/affiliate";
 import { markBuyClick, registerBuyLink } from "@/lib/buy-intent";
 import { reportOutboundConversion } from "@/lib/google-ads";
-import { readEntrySource } from "@/lib/entry-source";
+import { readCampaign, readEntrySource } from "@/lib/entry-source";
 import { earnCoin } from "@/lib/coins-client";
 import { isCheckoutLink } from "@/lib/checkout-link";
+import { cartArmNow } from "@/lib/cart-list";
+import { dockArmNow } from "@/lib/dock-arm";
+import { adLookNow } from "@/lib/ad-look";
+import { topArmNow } from "@/lib/top-pair";
+import { barTestClick } from "@/lib/bar-test";
+import { ebayBtnNow } from "@/lib/ebay-btn";
+import { ebayPopNow } from "@/lib/ebay-pop";
+import { isNativeApp, openExternal } from "@/lib/native";
+import { announceBuyClick } from "@/lib/buy-click-event";
 
 // An outbound "buy" link. It fires a click beacon to /api/click, which adds one
 // to a per-day, per-network Counter row (2026-10-27, "Click counts by day" in
@@ -139,6 +148,9 @@ export function OutboundLink({
    *    pre-order table's per-product line, a gallery's per-card links);
    *  - `ebay_fallback`: the card page / QuickView search shown when a market
    *    has no eBay row for the card;
+   *  - `ebay_last_known`: the card page's "last known" eBay listing shown
+   *    when the live eBay feed has expired with no fresh listing (2026-12-02,
+   *    stale-fallback work);
    *  - `ebay_cta`, `ebay_banner`, `ebay_picks`, `ebay_carousel`,
    *    `ebay_graded`: EbayBuyCta, EbayAd, EbayPicksLive, EbayAdCarouselLive and
    *    EbayGradedLive, which fired with no surface at all until then;
@@ -154,6 +166,9 @@ export function OutboundLink({
    *  - `sealed_pinned` / `sealed_row` / `ebay_pinned`: the sealed QuickView's
    *    pinned eBay/TCGplayer rows, its other rows and its pinned eBay search
    *    row (2026-10-27);
+   *  - `sealed_stale`: the sealed QuickView's "last known price" stale row
+   *    shown when the live feed has expired with no fresh listing (2026-12-02,
+   *    stale-fallback work);
    *  - `deck_cart`: a published deck's "Buy all on TCGplayer" (one Mass Entry
    *    cart for the whole list, 2026-10-27);
    *  - `amazon_search`: a price board's "Check price on Amazon" search
@@ -174,11 +189,14 @@ export function OutboundLink({
     | "ebay_panel"
     | "ebay_search"
     | "ebay_fallback"
+    | "ebay_last_known"
+    | "tcg_fallback"
     | "ebay_cta"
     | "ebay_banner"
     | "ebay_picks"
     | "tcg_strip"
     | "inline_ads"
+    | "gutter_ads"
     | "ad_dock"
     | "ebay_carousel"
     | "ebay_graded"
@@ -187,6 +205,7 @@ export function OutboundLink({
     | "search_box"
     | "card_top_buy"
     | "card_top_alt"
+    | "card_top_pair"
     | "table_pinned"
     | "sticky_buy_bar"
     | "price_table_ebay"
@@ -196,9 +215,18 @@ export function OutboundLink({
     | "featured_listing"
     | "sealed_pinned"
     | "sealed_row"
+    | "sealed_stale"
     | "ebay_pinned"
     | "amazon_search"
-    | "amazon_also";
+    | "amazon_also"
+    | "bf_drops"
+    | "bf_list" // the Black Friday / Cyber Monday pages' one deal list (components/SaleDeals.tsx, owner's review 2026-11-24)
+    | "bf_strip"
+    | "bf_popup" // TcgSalePopup, the TCGplayer sale card (owner, 2026-11-27)
+    | "gift_popup" // TcgSalePopup, the Christmas gift ideas (owner, 2026-12-01)
+    | "bf_page"
+    | "cyber_banner"
+    | "us_row"; // "Cheapest in the US now", the US buy-row A/B (components/UsCheapestRow.tsx, lib/us-row.ts)
 }) {
   // Record that a buy link exists on this page (lib/buy-intent.ts). Built so
   // the signup popup (removed 2026-09-30) could stay off the buy path; kept as
@@ -212,7 +240,8 @@ export function OutboundLink({
     // Straight-to-checkout test (lib/checkout-link.ts): did this click open the
     // store's checkout with the item in it, or its product page?
     const checkout = isCheckoutLink(href);
-    trackEvent("buy_click", {
+    barTestClick(e.currentTarget, isPaidLink(href));
+    trackEvent("buy_click", { dock_arm: dockArmNow(), ad_look: adLookNow(), cart_arm: cartArmNow(), top_arm: topArmNow(), ebay_btn: ebayBtnNow(), ebay_pop: ebayPopNow(),
       link_type: checkout ? "checkout" : "product",
       retailer,
       country,
@@ -230,8 +259,11 @@ export function OutboundLink({
       // touch — lib/entry-source.ts. Answers "do the Reddit readers click
       // through?", which neither destination could before.
       entry: readEntrySource(),
+      campaign: readCampaign(),
       transport_type: "beacon",
     });
+    // Lets the card page offer a watch or a collection add after the click (BuyFollowUp, 2026-11-22).
+    announceBuyClick(cardId, kind);
     // Our own daily click count per network for /admin/growth (lib/click-counter.ts).
     try {
       const q = new URLSearchParams({ r: retailer, c: country });
@@ -249,15 +281,13 @@ export function OutboundLink({
     // RiftCompare Coins: visiting a store is a task. A no-op for anyone but a
     // Premium member under today's cap (lib/coins-client.ts).
     earnCoin("visit");
-    // Inside the native app, open retailer links in the system browser so the user
-    // leaves our WebView (and can come back), instead of getting stuck on the
-    // store's site. On the web this branch never runs — it's a normal link.
-    const cap = (window as any).Capacitor;
-    if (cap?.isNativePlatform?.()) {
+    // Inside the Android app, a store opens in a browser sheet (a Chrome Custom Tab) over the app, so the visitor comes straight
+    // back to us when they close it, through the app's own runtime (lib/native.ts). On the web this branch never runs.
+    if (isNativeApp()) {
       e.preventDefault();
-      import("@capacitor/browser")
-        .then(({ Browser }) => Browser.open({ url: href }))
-        .catch(() => window.open(href, "_blank"));
+      void openExternal(href).then((ok) => {
+        if (!ok) window.location.href = href;
+      });
     }
   }
   return (
@@ -267,9 +297,11 @@ export function OutboundLink({
       rel={outboundRel(href)}
       className={className}
       aria-label={ariaLabel}
+      data-ebay={retailer.startsWith("ebay") ? "" : undefined}
       onClick={onClick}
     >
       {children}
     </a>
   );
 }
+

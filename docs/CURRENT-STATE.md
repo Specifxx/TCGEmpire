@@ -32,7 +32,7 @@ longer lands on its entry.
 - **At most one production build every 12 hours, and production only (owner, 2026-11-02):**
   Vercel spend is capped at $5–6 a day; 1 November cost $11.82 after 14 `[deploy]` builds here. The
   ignore script skips a `[deploy]` commit within 12 hours of the last production deployment
-  (`VERCEL_GIT_PREVIOUS_SHA`); `[urgent]` in the subject overrides, only on the owner's word.
+  (`VERCEL_GIT_PREVIOUS_SHA`); `[urgent]` in the subject shortens the wait to 8 hours, only on the owner's word ([2026-11-19](../DECISIONS.md#2026-11-19-urgent-needs-eight-hours-too-a-network-ceiling-of-57-builds-a-day)).
   `vercel.json` sets `"**": false` with `"main": true`, so no branch or pull request builds a
   preview, `[preview]` included. [2026-11-02](../DECISIONS.md#L21685)
 - **The after-deploy check reads the public site (2026-11-13):** `seo-preview-gate.yml` checks a
@@ -111,6 +111,9 @@ longer lands on its entry.
   deploy, import or purge. [2026-09-11](../DECISIONS.md#L5370),
   [2026-09-18](../DECISIONS.md#L8523), [2026-09-22](../DECISIONS.md#L10455)
 
+- **Home lists rank by demand × value (owner, 2026-11-18):** `src/lib/home-rank.ts` (same file in every repo) orders each home list by product page views and buy clicks (`data/demand.json`, from `/api/demand/<site>`, `src/lib/analytics/item-demand.ts`) times stock, paid rows, price and recency; one exploration slot in eight; `NEXT_PUBLIC_HOME_RANK=off` turns it off. [2026-11-18](../DECISIONS.md#2026-11-18-home-pages-rank-items-by-demand-owner-the-most-popular-items-should-be-on-the-homepage-in-that-order)
+- **eBay calls go to sealed first (owner, 2026-11-19):** the singles passes prime with `hold: SEALED_EBAY_HOLD` (500) so the sealed pass after them always has its calls; the 600 live-remaining reserve is the hard stop. Cards get eBay only from what sealed leaves. [2026-11-19](../DECISIONS.md#ebay-calls-go-to-sealed-first-the-most-popular-first-cards-get-what-is-left-2026-11-19-owner)
+
 ## Databases
 
 - **Public data can be served from files** (`data/public/`, `src/lib/public-data/`):
@@ -141,6 +144,11 @@ longer lands on its entry.
   and ratings excluded [2026-10-30](../DECISIONS.md#L20941); a new job, API or limit gets a
   check in `lib/ops/checks.ts`. The Neon rows need the `NEON_API_KEY` Actions secret.
   `docs/ops-monitor.md`. [2026-10-14](../DECISIONS.md#L16978)
+- **A QA guard walks every live site like a buyer (owner, 2026-11-26):** `qa-guard.yml` (hourly after each release, all
+  sites daily) searches a single and a sealed product from each site's header box, opens it, checks the price and our buy
+  tags, the list filter and Best Basket, at 1366px and 390px, with no console errors or overflow; a broken site is one
+  `qa-guard` issue here that a daily Claude session fixes, and only `qa:owner` reaches the owner. `docs/qa-guard.md`.
+  [2026-11-26](../DECISIONS.md#2026-11-26-a-daily-qa-guard-walks-every-live-sites-core-journeys-search-product-filters-best-basket)
 - **Price reports and store suggestions are also filed in GitHub (2026-10-31):** each site's own
   repo, on a `reports` branch that never deploys or merges, one JSON file per report
   (`lib/reports-github.ts`, `REPORTS_GITHUB_TOKEN`); no user id, email or IP, and no page reads it. The daily
@@ -158,15 +166,18 @@ longer lands on its entry.
   30-a-day cap (DexCompare's mail, sent through its own Brevo account, counts on its own 250-a-day lane since 2026-11-12). Private tables `SisterAlert`, `SisterAlertAddress`. KaeYoung, OP Compare, CamCompare and Compare Empire are not in it.
   [2026-11-02](../DECISIONS.md#L21386)
 - **DexCompare Premium is a RiftCompare Premium account (2026-11-10):** `/sister-premium/dex` signs a premium-session token the
-  browser hands to Dex (fragment, 60 days); `/api/sister-premium/*` re-reads the account every call. Members get back-in-stock
-  watches (`RESTOCK_TARGET_CENTS`), 200 alerts and a watch list; free alerts stay free. Same Stripe, price and trial as Rift.
+  browser hands to Dex (fragment, 60 days); `/api/sister-premium/*` re-reads the account every call. Members get 200 alerts and
+  a watch list; back-in-stock watches (`RESTOCK_TARGET_CENTS`) are free for everyone since 2026-11-18 (owner; [entry](../DECISIONS.md#2026-11-18-back-in-stock-alerts-on-the-sister-sites-are-free-for-everyone-owner)). Same Stripe, price and trial as Rift.
   [2026-11-10](../DECISIONS.md#L23131)
+- **The weekly watched-cards email on Rift (2026-11-18):** opt-in only, offered on `/watching` to half the accounts (`watchDigestArm`), the other half the control; `lib/watch-digest.ts`, `WatchDigestSub`, sent after the 07:00 alert run through Brevo, no affiliate links ([entry](../DECISIONS.md#2026-11-18-the-weekly-your-watched-cards-email-opt-in-tested-by-arm-retention-lever-3)).
+- **A member's sister-site collection follows them, with an opt-in weekly value email (2026-11-26):** `SisterStash` via `/api/sister-premium/stash` (premium-session token, compare-and-set on `rev`, `STASH_SITES`: TCG Prices), valued weekly from the site's feed, names and links from the feed only, inside the digest's 20 of 30 daily mails; stopping the email never deletes the list ([entry](../DECISIONS.md#2026-11-26--a-signed-in-members-collection-follows-them-and-a-weekly-stash-email)).
+- **The weekly price-drop email, "TCG Price Drops" (2026-12-03):** the fourth campaign in `MARKETING_ALLOWED`; accounts and newsletter subscribers who have not opted out (never alert-only addresses), real drops only from the card sites and Rift movers, links to our own pages tagged `utm_source=weekly-drop` (no eBay or Amazon link in email), one-click opt-out, at most 240 a day, sends only while repository variable `WEEKLY_DROP_LIVE` is `on` ([entry](../DECISIONS.md#2026-12-03-the-weekly-price-drop-email-tcg-price-drops-to-the-owned-list)).
 - **A weekly biggest-drops email for the sister sites (2026-11-08):** opt-in only (an unticked box on their alert form,
   a button on the manage page, or since 2026-11-12 the sites' own "weekly price drops" box, `kind: "weekly"`), double opt-in, one edition a week per site from its feed (8–60% drops, three or
   more), links only to the site (no eBay or Amazon), inside 20 of the service's 30 daily mails. `SisterDigest`, `SisterDigestEdition`.
   [2026-11-08](../DECISIONS.md#L22993)
 - **Live names** (since 2026-11-16; `src/lib/db-chains.ts` is the source of
-  truth): operational `RM12`, one variable, never a chain, because
+  truth): operational `RM9`, one variable, never a chain, because
   `resolveVar()` takes the first SET variable, not the first healthy one.
   History: `HISTORY_DATABASE_URL_4`, then `_3`, then `DATABASE_URL`
   (terminal). Never rotate onto `DATABASE_URL`.
@@ -220,6 +231,10 @@ longer lands on its entry.
   hours, classifier-matched, 60–160% of the store median) and shows the price
   with its time for 24 hours; never stored, ranked, in alerts or the quick view;
   credentials in Vercel only. [2026-11-05](../DECISIONS.md#L22477)
+- **Network-reported clicks (2026-12-02):** the networks' own click counts (EPN and Impact from their Reports APIs, Amazon from
+  the daily Chrome read) sit beside earnings on `/admin/earnings`, in the growth report and in the digest, with conversion,
+  earnings per click and a reconciliation against our tracked buy clicks. Counts only; read by the earnings-refresh cron and
+  watched by the ops monitor's `network-clicks` entry. [2026-12-02](../DECISIONS.md)
 - **Earnings dashboard (2026-10-24):** `/admin/earnings` shows Stripe, TCGplayer
   (Impact API), eBay Partner Network (Performance by Day report), AdSense
   (Management API) and Mediavine (entered by hand) for today / 7 / 30 / 90 days /
@@ -290,6 +305,28 @@ longer lands on its entry.
   after entitlement and never fatal. The intro coupon, when on, keeps the one
   discount slot. Paid out by hand ("Mark paid"). All four tables private.
   [2026-10-16](../DECISIONS.md#L17655)
+- **Pay-per-click creators (2026-11-20, owner):** paid only per tracked buy click (default
+  A$0.04, A$25 trial cap) or a creator code, A$300 a month in all; a creator's link
+  (`utm_medium=creator`) tags their visitors' sub-ids `cr<handle6>`, and the "Paid creators"
+  panel on /admin/earnings sets paid ("Creators" costs naming `[id]`) against real tagged sales;
+  under 1.5x on day 21 is cut. [2026-11-20](../DECISIONS.md#L24883) Since 2026-11-26 it is open to any clipper
+  on the same terms; the ledger credits owed oldest first up to A$300 a month and pauses new clippers at 90%.
+  [2026-11-26](../DECISIONS.md#L26163)
+- **Week Pass US$2.99 and Founder Lifetime US$99 (100 seats), as a test on sister /premium pages, 7 to 21 Dec 2026
+  only (owner, 2026-11-26):** arm by account id (`lib/premium-pass.ts`), one-off Checkout with inline prices, no saved
+  customer, webhook `premium_pass`, extend-only, hard constants; read 4 Jan 2027
+  ([2026-11-26](../DECISIONS.md#2026-11-26--a-week-pass-and-a-founder-lifetime-as-a-test-on-the-sister-sites-premium-pages)).
+- **A free Premium week for half of new accounts, as a test, 2 to 16 Dec 2026 only (owner, 2026-11-26):** arm by account
+  id (`lib/premium-free-week.ts`), 7 days extend-only at creation (OAuth, emailed link, sister sign-in), hard-coded dates,
+  no env; a free-week member may start the 14-day card trial early; read on /admin/premium, 6 Jan 2027. Outside the
+  window, still no Premium on sign-up
+  ([2026-11-26](../DECISIONS.md#2026-11-26--a-free-premium-week-for-half-of-new-accounts-as-a-test)).
+- **A 3-day Premium pass, emailed per site to free accounts, 27 Nov to 1 Dec 2026 only (owner, 2026-11-27):** one email per
+  verified non-paying account, in the name of the site it was made on (RiftCompare or a shared-Premium sister, never
+  RiftCompare on a sister), listing that site's /premium features; a send grants 3 days extend-only (Counter `gp3:<id>`),
+  batches per site by the dispatch-only `premium-gift-pass-send.yml`, sends stop 1 Dec 12:00 UTC; a holder may still subscribe
+  ([2026-11-27](../DECISIONS.md#2026-11-27-a-3-day-premium-pass-emailed-per-site-to-free-accounts)).
+- **NO PREMIUM TRIAL since 2026-12-03 (owner: "we already have the 3-day premium thing"):** `PREMIUM_TRIAL_DAYS` is the constant 0, the environment is ignored, checkout charges the plan at once; running trials keep going; free week, 3-day pass, Week Pass and Founder Lifetime unchanged ([entry](../DECISIONS.md#2026-12-03-the-premium-card-gated-trial-is-off-the-free-week-3-day-pass-week-pass-and-founder-lifetime-stay-owner)). The bullet below describes the 5 Nov setup it replaces.
 - **RiftCompare Premium at $4.99/mo or $39.99/yr with a free 14-day trial again (owner,
   2026-11-05: "use something that we used early on which had the best
   retention"; August's setup, 7 of 7 trials paid):** the
@@ -308,12 +345,20 @@ longer lands on its entry.
   on return from a store tab from the second page of a visit, at most twice 30
   days apart, and is the one uninvited opinion ask
   ([2026-11-03](../DECISIONS.md#one-interruption-per-visit-never-on-arrival));
+  while a giveaway is open its corner card shares that one slot (from a visit's second page, at most three times two
+  days apart, never on the home page, giveaway, account or Premium pages, never after an entry), and the home page
+  carries its banner under the hero ([2026-11-22](../DECISIONS.md#2026-11-22-giveaway-on-the-home-page-and-one-corner-card); entries are points, one RiftCompare account for five sites' giveaways (Rift, Dex, MTG, YGO, OP), every two months, drawn from a public drand number, the winner claiming by a private address form ([2026-11-22](../DECISIONS.md#2026-11-22-giveaways-on-five-sites-by-points-drawn-in-public)); winners are announced in a public Winners spotlight by the name they chose, claim by a private form that also confirms their email, get reminders at 7 and 2 days, and a prize unclaimed after 14 days is redrawn automatically (twice at most), and the next round opens the second the last closes ([2026-12-03](../DECISIONS.md#2026-12-03-giveaway-winners-in-the-spotlight-a-contact-and-fallback-system-and-the-next-round-straight-away)); from the rounds after December 2026 a check-in compounds (1, 2, 3 ... up to 10 a day, a missed day starts again), and one shared-account Member rewards balance (streak + contribution points, spent only on cash-free rewards: 7 days of Premium a month, never for payers, never touching tickets) sits on the profile page, no prompt ([2026-11-26](../DECISIONS.md#2026-11-26-compounding-daily-streaks-and-member-rewards));
   a tapped star counts even when the form is closed unsent ([2026-10-28](../DECISIONS.md#L20608)); one rating-and-review form everywhere (corner card,
   footer panel, a "Rate us" row at the end of every page except the home pages (2026-11-13), /feedback), reviews
   shown unless unticked, still admin-approved ([2026-10-27](../DECISIONS.md#L20240)); no floating button ([2026-10-27](../DECISIONS.md#L20201)); the homepage hero and the
   Pro page show the real average with its count from the first rating
   (2026-10-27), approved and consented reviews on both, never in JSON-LD.
   [2026-10-26](../DECISIONS.md#L19772)
+- **Member rewards and invites:** daily check-ins compound (1, 2, 3 … up to 10 a day; a missed Sydney day starts at 1) from the
+  giveaway rounds after December 2026, which stay flat at 5 ([2026-11-26](../DECISIONS.md#2026-11-26--compounding-daily-streaks-and-member-rewards)).
+  One points balance on the shared account; the only reward is 7 Premium days for 300 points, once a month, never for a paying
+  subscriber, and no points for buying. Invites: the friend gets the Premium week, the inviter 100 points once the friend has
+  confirmed and checked in on 3 days, 10 friends a month ([2026-11-29](../DECISIONS.md#2026-11-29-member-invites-in-member-rewards-dex-compare-first)).
 - **Every sister site's ratings and reviews live here (2026-11-03):** the same
   corner card on each sister site posts to `/api/site-reviews`; stars count in
   that site's public score at once, written reviews wait for `/admin/reviews`
@@ -350,10 +395,13 @@ longer lands on its entry.
 - **Free 14-day trial (2026-10-12; replaces the $1 first month below):**
   `PREMIUM_TRIAL_DAYS` 14 and `PREMIUM_TRIAL_FEE_CENTS` 0 by default, card
   required, prices unchanged. Leave price, trial and pitch alone until two
-  14-day cohorts have matured (late November). Since 2026-10-27 `/admin/premium-offer` sends
-  the feedback + Pro email instead (one-tap star rating, then Pro at its own
-  prices, no trial, no affiliate links) to every non-paying account.
-  [2026-10-27](../DECISIONS.md#feedback-and-pro-email-to-registered-accounts--2026-10-27) `/premium/welcome` leads with
+  14-day cohorts have matured (late November). Since 2026-11-21 `/admin/premium-offer` is the one
+  Premium email page: the showcase email (live Deal Finder snippet, feature list, Premium at its own
+  prices, no trial, no affiliate links) to every non-paying account, newest first, plus the win-back console.
+  [2026-11-21](../DECISIONS.md#2026-11-21-one-premium-email-page-the-showcase-email-with-a-live-deal-finder-snippet-newest-members-first)
+  It, the one-off dormant watchlist recap and the 3-day pass are the ONLY marketing sends let past `MARKETING_EMAIL_OFF` (`MARKETING_ALLOWED`); every other promotional
+  sender stays off. [2026-11-22](../DECISIONS.md#2026-11-22-the-premium-email-is-the-one-marketing-send-turned-back-on)
+  [2026-11-22](../DECISIONS.md#2026-11-22-the-watchlist-recap-is-let-through-the-owner-said-yes) `/premium/welcome` leads with
   watching a card until the account has one. [2026-10-12](../DECISIONS.md#L16934)
 - **Superseded 2026-10-12, kept for its mechanics: the $1 first month, no intro (2026-09-30, owner: "Can we do $1 free trial for both
   pro and premium please? And the trial is for the first month?"):** a PAID trial on
@@ -389,7 +437,7 @@ longer lands on its entry.
 - **Tiers (lineup of 2026-09-25, prices of 2026-09-26; a $1 first month from
   2026-09-30, above):** Plus, $2.99/mo or
   $23.99/yr, is
-  **ad-free**, has the full Deal Finder (with "Only my cards") and Rising
+  has the full Deal Finder (with "Only my cards") and Rising
   Cards lists, no watchlist or portfolio limit (so a whole set fits in the set
   tracker), and target-price alerts on up to `PLUS_TARGET_ALERT_LIMIT`
   (25) cards and sealed watches on up to `SEALED_WATCH_LIMIT_PLUS` (10)
@@ -445,15 +493,13 @@ longer lands on its entry.
   so every Plus-only limit on this page (25 targets, 10 sealed watches, 100
   searches, no deck watch…) currently applies to nobody
   ([2026-10-23](../DECISIONS.md#L19306)). Never reuse a Price across tiers: the new Premium amounts equal the old Plus
-  ones, so they are new Prices. Ad-free is enforced client-side too: the eBay
-  carousel and the app's AdMob banner check `adFree`, and the `rc_adfree`
-  boot script pauses ad requests before the (ungated) loader. **Set
+  ones, so they are new Prices. **No tier is ad-free (owner, 2026-12-01):** `/api/me` publishes `adFree: false`, so Plus and Premium members see every ad, and the `rc_adfree` hint is cleared on load; the plumbing stays so one flag can change it. **Set
   `AD_STRATEGY=manual`, or verify anchor/vignette ads stay off on a Plus
   account, before AdSense Auto ads go on.** [2026-09-11](../DECISIONS.md#L4774),
   [2026-09-14](../DECISIONS.md#L6038), [2026-09-25](../DECISIONS.md#L12842)
 - **Copy:** members see their real tier; marketing says "Premium", except
   that a Plus-level wall sells Plus (`<PremiumButton tier="plus">`) and every
-  surface describing Plus says it is ad-free; never link a member to a wall. The pitch is "Never overpay for a Riftbound card", with
+  surface describing Plus names its real features (never "ad-free"); never link a member to a wall. The pitch is "Never overpay for a Riftbound card", with
   no flipper or "ahead of the market" language. No fake scarcity,
   countdowns, invented numbers, savings totals or testimonials; the one
   saving figure allowed is Best Basket's, the viewer's own list's computed
@@ -485,6 +531,7 @@ longer lands on its entry.
   that already watches ten is at the limit too), and the import adds up to
   the allowance and reports the rest.
   [2026-09-28](../DECISIONS.md#L14549)
+- **Watcher prompts (2026-12-03):** in the page, signed-out only, never a popup: card page (heart, `CardConversionCta`, `inline_card`, `BuyFollowUp`), `/sets/[set]` (`inline_set`), sealed page (watch form + `SealedBuyFollowUp` after a buy click). The funnel (accounts → watched by day 7 → back) is `/admin/accounts` ([entry](../DECISIONS.md#2026-12-03-turn-visitors-into-watchers-watch-funnel-set-prompt-sealed-after-buy)).
 - **Free accounts get one alert (2026-10-23, owner: "One free alert is the
   strongest hook"):** a free signed-in account (a lapsed one included) sets
   ONE target price on a card and keeps ONE sealed watch
@@ -665,7 +712,7 @@ longer lands on its entry.
   Basket's preview (`limit:basket`, leading with the list's own saving) and
   the tool walls — the header's Pricing callout (`PricingNudge`) and the
   monthly→annual corner card (`AnnualSwitchNudge`) are GONE since 11-03 (owner:
-  no Pro or sign-up sliders; the rating card is the only uninvited prompt)
+  no Pro or sign-up sliders; the rating card is the only uninvited prompt, beside an open giveaway's card since 11-22)
   ([2026-11-03](../DECISIONS.md#the-trial-on-the-pro-page-and-no-pro-or-sign-up-sliders-at-all-2026-11-03));
   the corner `PremiumSlideIn` is gone — and a tick on a set page (the same
   `limit:portfolio` panel, reworded for a set). The header carries the shiny
@@ -691,9 +738,8 @@ longer lands on its entry.
   carries the pulls, no database row. The owner's outreach list is
   `docs/GROWTH-PLAYBOOK-2026-10.md`. [2026-10-16](../DECISIONS.md#L18158)
 - **Radiance leads (2026-10-17):** `featuredSet()` (upcoming set from its
-  `newFrom`, else newest released) drives eBay Picks and the homepage strip's
-  first tab, "<set> chase cards" (`getSetChaseTiles`, art only); "Most popular"
-  is second. `singlesLive()` (released, or past `newFrom`) gates every card-price
+  `newFrom`, else newest released) drives eBay Picks (the homepage strip's chase tab went
+  2026-11-20: "Most popular" leads). `singlesLive()` (released, or past `newFrom`) gates every card-price
   surface on `/sets/<slug>` and its gallery; sealed copy keeps
   `isPreorderSetCode()`. Signatures (`*`) are in no official feed: add them to
   `prisma/manual-cards.json` with their own `externalId`.
@@ -815,8 +861,11 @@ longer lands on its entry.
   By-surface numbers compare only from 2026-09-26 on (the eBay-only surfaces
   from 09-27). [2026-09-26](../DECISIONS.md#L13640),
   [2026-09-26](../DECISIONS.md#L13751)
-- **eBay and TCGplayer lead every price list** (owner, 2026-10-27): the card
-  page's comparison and the QuickView draw the cheapest eBay row and the
+- **Product pages: stores first, marketplaces below** (owner's UX review, [2026-11-24](../DECISIONS.md#2026-11-24-the-owners-ux-review-on-riftcompare-p0-p1-p2)):
+  the card page and the sealed product page draw the stores in price order, then eBay, TCGplayer and Amazon under a labelled
+  "Marketplaces · Ad" block. The quick views keep the pinned order below.
+- **eBay and TCGplayer lead every price list** (owner, 2026-10-27; product pages since 2026-11-24: above): the
+  QuickView draws the cheapest eBay row and the
   cheapest TCGplayer row, eBay always on top since [2026-11-06](../DECISIONS.md#2026-11-06--ebay-and-amazon-rows-are-full-price-rows-on-top-outlined) (no
   coloured outline since [2026-11-12](../DECISIONS.md#2026-11-12--a-calmer-price-table-owner): only the cheapest row is marked, with a
   green edge; `tcgFirst` is always false; the sealed page's Amazon row second),
@@ -892,13 +941,16 @@ longer lands on its entry.
 - **Footer:** the always-visible row is Home, Blog, Guides, Tools, About us,
   Editorial policy, Methodology, Who writes this, Contact & feedback, Privacy
   policy, Terms of service (the site map stays collapsed on `/`). Privacy and
-  Terms are also in the menu's Help group (`hideInFooter`). The footer's share band is gone (2026-11-13). `InlineAdsZone` (2026-11-13: the footer banner pair is gone, one block per page)
+  Terms are also in the menu's Help group (`hideInFooter`). The footer's share band is gone (2026-11-13). Since 2026-11-19 every page's ad block sits below its own content (`InlineAdsZone` after `{children}`; the
+  home position test ended) and the site map is the short `FOOTER_KEEP` list. `InlineAdsZone` (2026-11-13: the footer banner pair is gone, one block per page)
   renders no ad block on /about, /authors(/*), /contact, /editorial-policy,
   /methodology, /privacy, /support and /terms, nor on `/pokemon` (another game:
   `OFF_TOPIC_ROUTES`). The arcade (/games/*, /riftle) is ad-free for everyone:
   no footer pair, no in-page pair, no AdSlot (`AD_FREE_GAME_ROUTES`), and
   Auto ads' requests paused there by the boot script and on every client
   navigation (`syncAdPause`, [2026-10-16](../DECISIONS.md#L17845)).
+  From 1440px one labelled TCGplayer column sits in the empty right side of the window (`GutterAds`, owner 2026-11-25), never over
+  or narrowing the page. [2026-11-25](../DECISIONS.md)
   [2026-09-26](../DECISIONS.md#L14680), [2026-10-01](../DECISIONS.md#L16105), [2026-10-02](../DECISIONS.md#L16478)
 - **Phones get fewer Google ads (2026-10-16, owner: "reduce the impact of ads
   on a mobile phone"):** below 1024px, no ad intents on any page
@@ -944,8 +996,11 @@ longer lands on its entry.
   its button only. On /browse that is the same metered search as the header's.
   `q` is the search, not a facet: no chip, no count, and "Clear" keeps it and
   the sort (`clearedFilters`). [2026-10-19](../DECISIONS.md#L18619)
-- **No mobile bottom tab bar** (fixed-bottom UI cannot track browser chrome)
-  **and no notification bell** (build a `/notifications` page rather than
+- **The phone bottom nav is back, without position arithmetic** (owner, 2026-11-18: `BottomNav.tsx`, `BOTTOM_NAV` in
+  `lib/site.ts` is the rollback, `?bn=0`/`?bn=1` per visitor): `fixed; bottom: 0`, transform only, hides on scroll down, zoom,
+  keyboard, any dialog, the buy bar and over an Add to cart. Never compute where the browser's chrome is (the 2026-09-18 bar
+  died of that). Its last tab is Collection (`/portfolio`, owner 2026-11-19), not Menu; `HeaderMenuButton` stays the one menu opener. [2026-11-18](../DECISIONS.md#L24186)
+- **No notification bell** (build a `/notifications` page rather than
   restore it). One control opens `CinematicNavMenu` below lg.
   The one fixed-bottom exception is the card page's owner-requested sticky
   buy bar (`CardStickyBuyBar`, below lg, hidden over the comparison); if it
@@ -973,7 +1028,7 @@ longer lands on its entry.
   [2026-09-16](../DECISIONS.md#L7031), [2026-09-18](../DECISIONS.md#L8417),
   [2026-09-28](../DECISIONS.md#L14549)
 - **Homepage order (all six homes, owner 2026-11-13):** the hero (words, the search, the market switch, six ways in, one
-  line of numbers; no products, chips, creators badge or Premium link), Today's Top Deals, the tabbed chase-cards shelf (it
+  line of numbers; no products, chips, creators badge or Premium link), Today's Top Deals, the tabbed popular-cards shelf, Most popular first since 2026-11-20 (it
   carries the ItemList on `/`), the one ad block, the set grid with the next set's one-line countdown, the guides and news
   card (`EditorialHub`), then the reference text and FAQ folded in `<details>`. Off the homes since 2026-11-13: the
   Pokémon line, the return-visit cards (Riftle, pack simulator, watch a card), the free-account strip, the partners
@@ -1038,9 +1093,10 @@ longer lands on its entry.
   `FACET_THIN_THRESHOLD`, champions `CHAMPION_THIN_THRESHOLD`.
   [2026-10-23](../DECISIONS.md#L19025)
 - **Card pages are always indexable** (09-17 reversed Phase 7a); only
-  `getCanonicalTwin` duplicates are noindexed. Card titles aim for 60
+  `getCanonicalTwin` duplicates are noindexed (a metal Prize Wall / Best Of
+  reprint is never a duplicate of its promo). Card titles aim for 60
   characters, but uniqueness beats length.
-  [2026-09-17](../DECISIONS.md#L7393), [2026-09-17](../DECISIONS.md#L7801)
+  [2026-09-17](../DECISIONS.md#L7393), [2026-09-17](../DECISIONS.md#L7801), [2026-11-18](../DECISIONS.md#L24209)
 - **Set-agnostic code:** nothing names the current set; a new set is a data
   row. [2026-08-27](../DECISIONS.md#L3501), [2026-09-21](../DECISIONS.md#L9560)
 - **"New" is a badge, not a release (2026-10-12):** `SetInfo.newFrom` plus
@@ -1123,6 +1179,9 @@ longer lands on its entry.
   60% of the body (`tests/reddit-landing-conversion.test.ts`). Links posted
   to Reddit should carry `?utm_source=reddit`: the apps often send no
   referrer. [2026-09-26](../DECISIONS.md#L13640)
+- **Snapshot pages and /movers sell:** a "Shop the top risers" strip (top three, today's cheapest in the visitor's
+  market, Buy into the quick view) in the first screen, and a Buy link or pill on every row; nothing new read, caches
+  unchanged. [2026-11-20](../DECISIONS.md#L25011)
 - **RiftboundStocks per-page links:** card, champion and set pages link to
   the same page on RiftboundStocks.com through the map it publishes
   (`lib/riftboundstocks.ts`); no link when there is no match. Copy describes
@@ -1407,6 +1466,16 @@ longer lands on its entry.
 
 ## Removed, declined, kept
 
+- **Card scanner (2026-11-19):** `/scan`, open to everyone signed in (5 a day free, 100 Premium, admins unlimited;
+  `SCAN_PUBLIC=0` closes it); a live viewfinder that finds, outlines and captures the card on its own (`camera=(self)` on `/scan` only); one Haiku 5.5
+  read of name + set + number, our pure matcher picks the printing, the quick view shows prices; never eBay, photo never
+  stored, `SCAN_DAILY_CAP` 1,000 a day. [2026-11-19](../DECISIONS.md#L24530), [2026-11-19 v2](../DECISIONS.md#L24786)
+- **Community pull rates (2026-11-26):** members add packs and every Epic-and-up pull from the pull tracker (tapped or
+  scanned) to `/api/pulls`; two private tables, 10 logs a day, 480 packs a set per member, three hits a pack at most.
+  `/pull-rates` pages show only per-set totals beside Riot's odds, and nothing per tier until 3 members and 24 packs; a set
+  page is noindex until then. Legacy logging opens at Pre-Rift, 22 Jan 2027. [2026-11-26](../DECISIONS.md#2026-11-26--community-pull-rates)
+- **Sister scanner read (2026-11-20):** `POST /api/scan/read` serves TCG Singles DB only (exact origin), one Haiku read, 5 a
+  visitor a day by salted IP hash, 500 a day per sister; the sister matches. [2026-11-20](../DECISIONS.md#L25037)
 - **Meta decks:** never from a hand copy; rebuild a meta/tier list only from
   a licensed source. `/decks` is live again (2026-09-26) as the PLAYER-published
   library only — signed-in publishes and owner imports, nothing seeded, no
@@ -1471,21 +1540,20 @@ longer lands on its entry.
 - **Theme:** dark by default, no `prefers-color-scheme`. Light is a `theme`
   cookie stamped before paint; the root layout never reads cookies.
   [2026-09-12](../DECISIONS.md#L5530)
-- **Brand (2026-10-16):** Riftbound's palette, read from playriftbound.com:
-  teal-navy ink, orange `#ef7d00` as the one accent (`brand-*`; `#f29733` as
-  text on dark), Cinzel headings (the Beaufort stand-in), Inter body. The logo
-  is the R mark (`public/brand/r-mark.svg`, a CSS mask over the `--rc-flame`
-  gold-to-orange gradient) beside "Rift" + "Compare" as live mixed-case text,
-  "Compare" in the same gradient (owner: not all caps). The gradient is
-  decoration only (the logo, the H1's "Riftbound"). Purchases keep the
-  pre-rebrand green, `buy` / `.btn-buy`: every store's buy button, Premium's
-  checkout, the Cheapest and savings chips. eBay stays blue, the header's
-  Premium link gold, and a green that means something (gains, in stock) green.
-  The homepage hero moves (RiftEmbers, `.rb-vortex`, `.rb-flame-live`,
-  `.rb-search-aura`), stilled by reduced motion. Mask classes live in
-  `@layer components`, or they beat `hidden`. `lib/brand.ts` holds the hexes
-  for OG images and email.
-  [2026-10-16](../DECISIONS.md#L17677), [2026-10-16](../DECISIONS.md#L17713)
+- **Brand (2026-10-16, green again 2026-11-20):** Riftbound's teal-navy ink,
+  Cinzel headings (the Beaufort stand-in), Inter body, and RiftCompare GREEN as
+  the one accent (`brand-*`, `#1ea65c`; `#34d17e` as text on dark, `#157a45` in
+  light): the owner disliked the rebrand's orange logo and text. The logo is the
+  R mark (`public/brand/r-mark.svg`, a CSS mask over the `--rc-flame` green
+  gradient) beside "Rift" + "Compare" as live mixed-case text, "Compare" in the
+  same gradient (owner: not all caps). The gradient is decoration only (the
+  logo, the H1's "Riftbound"). Purchases use `buy` / `.btn-buy` (the same
+  green): every store's buy button, Premium's checkout, the Cheapest and
+  savings chips. eBay stays blue, the header's Premium link gold. The homepage
+  hero moves (RiftEmbers, `.rb-vortex`, `.rb-flame-live`, `.rb-search-aura`),
+  stilled by reduced motion. Mask classes live in `@layer components`, or they
+  beat `hidden`. `lib/brand.ts` holds the hexes for OG images and email.
+  [2026-10-16](../DECISIONS.md#L17677), [2026-10-16](../DECISIONS.md#L17713), [2026-11-20](../DECISIONS.md#L24935)
 - **Seasons and scroll motion (2026-10-16):** a season is a local-date window
   (`lib/season.ts`; Halloween 16-31 Oct, Christmas 1 Nov to 26 Dec) stamped
   as `data-season` on `<html>` before paint, so it starts and ends with no
@@ -1496,9 +1564,12 @@ longer lands on its entry.
   so a season comes out by deleting them. Christmas is a few tasteful accents
   in the site's own colours (a gift-guide banner, a 3px cranberry/pine
   hairline, the two colours as tokens on the gifts pill and sale strip; one off
-  switch, `CHRISTMAS_FESTIVE_LAYER`): no snow, lights, art, hats, stripes or
-  palette swap, on any sister site; the theme must match the domain
-  ([2026-11-08](../DECISIONS.md#L22966), [2026-11-12](../DECISIONS.md#L23420)).
+  switch, `CHRISTMAS_FESTIVE_LAYER`), plus, since the owner asked on 2026-11-20,
+  a Santa hat on the header's logo (the `xmas-logo` block, CSS only; its
+  string of lights under the header was removed on 2026-11-26, the owner
+  disliked it): no snow, art, stripes or palette swap, on
+  any sister site; the theme must match the domain
+  ([2026-11-08](../DECISIONS.md#L22966), [2026-11-12](../DECISIONS.md#L23420), [2026-11-20](../DECISIONS.md#L24952), [2026-11-26](../DECISIONS.md#L25743)).
   Scroll motion is scroll-driven CSS (scroll/view timelines; transform and
   opacity only) under `@supports` and no-preference; `Reveal` steps aside where
   it runs. No scroll-jacking library. Riftbound 2048 is retired
