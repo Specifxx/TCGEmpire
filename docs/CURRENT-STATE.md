@@ -529,6 +529,7 @@ longer lands on its entry.
   that already watches ten is at the limit too), and the import adds up to
   the allowance and reports the rest.
   [2026-09-28](../DECISIONS.md#L14549)
+- **Watcher prompts (2026-12-03):** in the page, signed-out only, never a popup: card page (heart, `CardConversionCta`, `inline_card`, `BuyFollowUp`), `/sets/[set]` (`inline_set`), sealed page (watch form + `SealedBuyFollowUp` after a buy click). The funnel (accounts → watched by day 7 → back) is `/admin/accounts` ([entry](../DECISIONS.md#2026-12-03-turn-visitors-into-watchers-watch-funnel-set-prompt-sealed-after-buy)).
 - **Free accounts get one alert (2026-10-23, owner: "One free alert is the
   strongest hook"):** a free signed-in account (a lapsed one included) sets
   ONE target price on a card and keeps ONE sealed watch

@@ -42,6 +42,7 @@ const PLACEMENTS: Record<string, string> = {
   "src/components/CardSignupPrompt.tsx": "inline_card",
   "src/app/rising/[token]/page.tsx": "inline_rising",
   "src/components/HolidaySalePage.tsx": "inline_black_friday",
+  "src/app/sets/[set]/page.tsx": "inline_set",
 };
 
 function walk(dir: string, out: string[] = []): string[] {
@@ -179,7 +180,7 @@ test("each placement's copy states only what a free account gets, and no limit w
   }
   // A watchlist claim says what a free account gets, and "drops in price" is
   // what the free alert run sends (lib/price-alerts.ts NEW LOW).
-  for (const file of ["src/components/browse/BrowseMarketBoard.tsx", "src/app/movers/page.tsx", "src/app/champions/[slug]/page.tsx", "src/components/DeckBuilder.tsx"]) {
+  for (const file of ["src/components/browse/BrowseMarketBoard.tsx", "src/app/movers/page.tsx", "src/app/champions/[slug]/page.tsx", "src/components/DeckBuilder.tsx", "src/app/sets/[set]/page.tsx"]) {
     assert.match(promptBlocks(file)[0], /as many cards as you like|any of its cards/, file);
   }
   for (const file of ["src/components/browse/BrowseMarketBoard.tsx", "src/app/champions/[slug]/page.tsx"]) {
