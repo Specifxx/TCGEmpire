@@ -15,7 +15,7 @@ async function call(init?: RequestInit, giveaway?: string): Promise<Me> {
   return j;
 }
 
-export function GiveawayEnter({ giveaway, cardHref, closesText }: { giveaway: string; cardHref: string; closesText: string }) {
+export function GiveawayEnter({ giveaway, cardHref, closesText }: { giveaway: string; cardHref?: string; closesText: string }) {
   const api: PanelApi = {
     load: () => call(undefined, giveaway),
     act: (action, extra = {}) =>
@@ -43,7 +43,7 @@ export function GiveawayEnter({ giveaway, cardHref, closesText }: { giveaway: st
       watchHint={
         <>
           watch any card&apos;s price (try{" "}
-          <a href={cardHref} className="underline">
+          <a href={cardHref ?? "/price-guide"} className="underline">
             this one
           </a>
           )

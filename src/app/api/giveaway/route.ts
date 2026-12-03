@@ -4,7 +4,7 @@ import { rateLimit, tooManyRequests } from "@/lib/rate-limit";
 import { entryMilestone as milestone } from "@/lib/giveaway-run";
 import { SITE_URL } from "@/lib/site";
 import { isGiveawayTeamEmail } from "@/lib/admin-emails";
-import { CURRENT_GIVEAWAY, giveawayByKey, giveawayState, type Giveaway } from "@/lib/giveaway";
+import { currentGiveaway, giveawayByKey, giveawayState, type Giveaway } from "@/lib/giveaway";
 import { giveawayAction, myGiveaway, type Account } from "@/lib/giveaway-server";
 
 export const dynamic = "force-dynamic";
@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 const noStore = { "Cache-Control": "no-store" };
 
 function pick(key: string | null | undefined): Giveaway | null {
-  const g = key ? giveawayByKey(key) : CURRENT_GIVEAWAY;
+  const g = key ? giveawayByKey(key) : currentGiveaway();
   return g && g.site === "rift" ? g : null;
 }
 

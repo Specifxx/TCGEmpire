@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { CURRENT_GIVEAWAY as G } from "../src/lib/giveaway";
+import { GIVEAWAYS } from "../src/lib/giveaway";
+const G = GIVEAWAYS[0];
 import {
   GIVEAWAY_PROMPT_GAP_MS,
   GIVEAWAY_PROMPT_MAX_SHOWS,

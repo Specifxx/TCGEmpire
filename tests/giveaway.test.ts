@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { CURRENT_GIVEAWAY as G, entryCounts, giveawayState, notifyOnCount } from "../src/lib/giveaway";
+import { entryCounts, giveawayState, notifyOnCount } from "../src/lib/giveaway";
+const G = GIVEAWAYS[0];
 import { PUBLIC_MODELS } from "../src/lib/public-data/models";
 
 test("giveaway window: upcoming, open, closed", () => {
@@ -126,7 +127,7 @@ test("five sites, one giveaway each, every two months, prizes under the owner's 
   }
   const keys = new Set(GIVEAWAYS.map((g) => g.key));
   assert.equal(keys.size, GIVEAWAYS.length);
-  for (const g of GIVEAWAYS.filter((x) => x.site !== "rift")) assert.match(g.approxValue, /A\$(?:[1-9]|1[0-9]|20)\b/);
+  for (const g of GIVEAWAYS.filter((x) => x.site !== "rift" && x.key.endsWith("2026-12"))) assert.match(g.approxValue, /A\$(?:[1-9]|1[0-9]|20)\b/);
 });
 
 test("TCG Prices' launch draw: one pack, closes with the others, home-screen points once", () => {
@@ -192,4 +193,76 @@ test("a star friend (Premium, or the same free check-ins) is worth 100, never mo
   // The free route: lib/giveaway-server.ts counts a friend with STAR_FRIEND_CHECKINS check-ins exactly like a Premium friend.
   const server = readFileSync("src/lib/giveaway-server.ts", "utf8");
   assert.match(server, /premiumUntil\.getTime\(\) > nowMs\) \|\| \(friendActive\.get\(u\.id\) \?\? 0\) >= STAR_FRIEND_CHECKINS/);
+});
+
+// ---- Next rounds, winners spotlight, winner timeline (owner, 2026-12-03) ----
+import { currentGiveaway, nextGiveawayFor, lastClosedGiveawayFor, NEXT_TEASERS, winnerTimeline, sydneyDateTime, MAX_REDRAWS, CLAIM_REMINDER_DAYS } from "../src/lib/giveaway";
+import { MAX_ATTEMPTS } from "../src/lib/giveaway-run";
+
+test("the next round opens the moment December closes, and no site has two open at once", () => {
+  const dec = new Date("2026-12-10T00:00:00Z");
+  const after = new Date("2026-12-14T13:00:30Z");
+  // No next round for tcgprices, ygo or op (owner, 2026-12-03): their December round still draws and shows its winner.
+  for (const site of ["tcgprices", "ygo", "op"] as const) assert.equal(nextGiveawayFor(site, dec), null, `${site} has no next round`);
+  for (const site of ["dex", "mtg"] as const) {
+    const cur = giveawayFor(site, dec)!;
+    const nxt = nextGiveawayFor(site, dec)!;
+    assert.ok(nxt, `${site} has a next round`);
+    assert.equal(Date.parse(nxt.opensAt), Date.parse(cur.closesAt) + 1000, `${site} next opens the second after the close`);
+    assert.equal(giveawayFor(site, after)!.key, nxt.key);
+    assert.equal(lastClosedGiveawayFor(site, after)!.key, cur.key, "the closed round stays the spotlight's");
+    for (const g of GIVEAWAYS.filter((x) => x.site === site)) {
+      const open = GIVEAWAYS.filter((x) => x.site === site && giveawayState(x, new Date(Date.parse(g.opensAt) + 5000)) === "open");
+      assert.equal(open.length, 1, `${site}: one open round at ${g.key}'s opening`);
+    }
+  }
+  assert.equal(currentGiveaway(dec).key, "mf-captain-2026-12");
+  assert.equal(giveawayState(GIVEAWAYS[0], after), "closed");
+});
+
+test("Rift's Elysian round is a teaser until the card is named", () => {
+  assert.ok(NEXT_TEASERS.rift);
+  assert.equal(nextGiveawayFor("rift", new Date("2026-12-10T00:00:00Z")), null);
+  assert.equal(NEXT_TEASERS.rift!.opensAt, "2026-12-14T13:00:00Z");
+});
+
+test("next-round prizes carry a price source and a ~US$30 value", () => {
+  for (const g of GIVEAWAYS.filter((x) => x.key.endsWith("2027-02"))) {
+    assert.match(g.approxValue, /US\$\d+ \(TCGplayer market price, 2 Dec 2026\)/);
+    const n = Number(/US\$(\d+)/.exec(g.approxValue)![1]);
+    assert.ok(n >= 10 && n <= 30, `${g.key} value ${n}`);
+    assert.equal(g.closesAt, "2027-02-14T12:59:59Z");
+    assert.equal(g.checkinRule, undefined, "later rounds score streaks");
+  }
+});
+
+test("winner timeline names real dates and the fallback", () => {
+  const t = winnerTimeline(GIVEAWAYS[0]);
+  assert.equal(t[0].when, "14 December 2026, 11:59 pm");
+  assert.match(t[1].what, /drand/);
+  assert.equal(t.length, 3 + MAX_REDRAWS + 1);
+  assert.match(t[3].when, /29 December 2026/);
+  assert.match(t[4].what, /passes to a new winner/);
+  assert.match(t[t.length - 1].what, /not awarded/);
+  assert.equal(MAX_ATTEMPTS, MAX_REDRAWS + 1, "the rules' redraw count matches the draw runner");
+  assert.deepEqual([...CLAIM_REMINDER_DAYS], [7, 2]);
+  assert.equal(sydneyDateTime("2027-02-14T12:59:59Z"), "14 February 2027, 11:59 pm");
+});
+
+test("the rules page and terms state the deadline, the reminder and the fallback", () => {
+  const page = readFileSync("src/app/giveaway/page.tsx", "utf8");
+  assert.match(page, /Winners spotlight/);
+  assert.match(page, /What happens when it closes/);
+  assert.match(page, /passes to a new winner|draw again automatically/);
+  const terms = readFileSync("src/app/terms/page.tsx", "utf8");
+  assert.match(terms, /Prize giveaways/);
+  assert.match(terms, /14 days from that email/);
+  assert.match(terms, /redraws/);
+});
+
+test("the public winners data never carries an email, id or address", () => {
+  const server = readFileSync("src/lib/giveaway-server.ts", "utf8");
+  const i = server.indexOf("export interface WinnerCard");
+  const block = server.slice(i, server.indexOf("export async function publicBoard")).replace(/\/\/.*|\/\*[\s\S]*?\*\//g, "");
+  assert.doesNotMatch(block, /email|winnerId|line1|postcode|phone/i);
 });

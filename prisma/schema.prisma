@@ -1770,6 +1770,11 @@ model GiveawayDraw {
   status       String    @default("pending")
   claimedAt    DateTime?
   shippedAt    DateTime?
+  // Reminder emails sent to a winner who has not claimed (lib/giveaway.ts CLAIM_REMINDER_DAYS): how many, and when the last went.
+  reminders    Int       @default(0)
+  remindedAt   DateTime?
+  // When the winner was told the window closed and the prize moved on (2026-12-03).
+  expiredNoticeAt DateTime?
 
   @@unique([giveaway, attempt])
   @@index([giveaway])
@@ -1790,6 +1795,12 @@ model GiveawayClaim {
   phone     String?
   note      String?
   createdAt DateTime @default(now())
+  // How the winner shows in the public Winners spotlight (2026-12-03): the name they chose, or hidden. Never an address or email.
+  spotlightName   String?
+  spotlightHidden Boolean  @default(false)
+  // The email the winner confirmed we should write to (their account's, unless they gave another), and when they confirmed it.
+  contactEmail     String?
+  emailConfirmedAt DateTime?
 
   @@unique([giveaway, userId])
 }

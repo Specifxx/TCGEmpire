@@ -11,7 +11,7 @@ import { prisma } from "./db";
 import { grantPremiumDays, REFERRAL_PREMIUM_DAYS, REFERRED_PREMIUM_DAYS } from "./premium";
 import { REFERRAL_COOKIE } from "./referral-cookie";
 import { rewardReferral } from "./coins-server";
-import { CURRENT_GIVEAWAY, giveawayState } from "./giveaway";
+import { currentGiveaway, giveawayState } from "./giveaway";
 
 export { REFERRAL_COOKIE };
 
@@ -53,9 +53,9 @@ export async function applyReferral(newUserId: string): Promise<void> {
     // Coins, lib/coins-server.ts). Keyed by the new account, so once per friend.
     await rewardReferral(referrer.id, newUserId);
     // A friend who joins while a giveaway is open can earn the inviter a bonus entry (lib/giveaway.ts).
-    if (giveawayState(CURRENT_GIVEAWAY, new Date()) === "open") {
+    if (giveawayState(currentGiveaway(), new Date()) === "open") {
       await prisma.giveawayReferral
-        .create({ data: { giveaway: CURRENT_GIVEAWAY.key, referrerId: referrer.id, referredId: newUserId }, select: { id: true } })
+        .create({ data: { giveaway: currentGiveaway().key, referrerId: referrer.id, referredId: newUserId }, select: { id: true } })
         .catch(() => {});
     }
   } catch {
