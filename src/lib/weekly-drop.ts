@@ -32,6 +32,7 @@ export const WEEKLY_DROP_SITES = ["tcgprices", "dex", "mtg", "ygo", "lorcana", "
 /** Deal Planet, the global Discord deals server (community first, built 2026-12-03). Overridable without a deploy: DEAL_PLANET_INVITE. */
 export const DEAL_PLANET_INVITE = "https://discord.gg/MXZBQudnxc";
 export const MIN_DROPS = 3;
+export const MAX_DROP_PCT = 60;
 export const MAX_ROWS = 12;
 export const PER_SITE = 3;
 export const RIFT_ROWS = 3;
@@ -216,7 +217,8 @@ export function pickIssue(input: {
     }
   }
   for (const r of input.rift.slice(0, RIFT_ROWS)) {
-    if (!(r.pct < 0) || !r.path.startsWith("/")) continue;
+    // Same ceiling as the sister sites' drops: a "drop" over 60% is more likely a wrong match or a mispriced listing than a deal.
+    if (!(r.pct < 0 && r.pct >= -MAX_DROP_PCT) || !r.path.startsWith("/")) continue;
     const pct = Math.round(Math.abs(r.pct));
     rows.push({
       site: "rift",
