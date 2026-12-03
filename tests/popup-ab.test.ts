@@ -43,7 +43,7 @@ test("the eBay arm is labelled, sponsored, never Amazon, and never opens while t
   assert.match(popup, /isLast \? "tcg"/);
   // Tagged as its own placement so EPN's Custom ID report splits the arms.
   assert.match(ab, /popup_/);
-  assert.match(ab, /fetch\("\/api\//, "reads the site's existing eBay answer, no new eBay call");
+  assert.match(ab, /fetch\(["`]\/api\//, "reads the site's existing eBay answer, no new eBay call");
 });
 
 test("the events stay under Vercel's 16 properties", () => {

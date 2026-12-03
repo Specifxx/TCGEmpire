@@ -260,7 +260,7 @@ export function TcgSalePopup({
           {tiles.map((t) => (
             <a key={t.key} href={t.href} target="_blank" rel="sponsored nofollow noopener" data-retailer="ebay_popup" data-page="sale_bar" data-surface="ebay_popup" data-card={t.key}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={t.image} alt="" width={56} height={56} loading="lazy" />
+              <img src={t.image} alt={t.name} width={56} height={56} loading="lazy" />
               <span className="pop-ebay-txt">
                 <b>{t.name}</b>
                 <span>{t.price} on eBay</span>
