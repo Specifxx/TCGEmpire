@@ -8,7 +8,7 @@ import { liveRoute } from "@/lib/public-data/live-route";
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
-const MODES = new Set<WeeklyDropMode>(["dry", "preview", "test", "send", "report"]);
+const MODES = new Set<WeeklyDropMode>(["dry", "preview", "test", "send", "report", "reset"]);
 
 function authorized(req: Request): boolean {
   const secret = process.env.CRON_SECRET;
