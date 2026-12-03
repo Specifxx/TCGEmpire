@@ -87,7 +87,7 @@ const num = (v: unknown): number => {
   return Number.isFinite(n) ? Math.max(0, Math.round(n)) : 0;
 };
 
-const DATE_COLS = ["Date", "EventDate", "Day", "ReportDate", "TransactionDate"];
+const DATE_COLS = ["Date", "date_display", "EventDate", "Day", "ReportDate", "TransactionDate"];
 const CLICK_COLS = ["Clicks", "Click", "ClickCount", "TotalClicks", "RawClicks"];
 const ORDER_COLS = ["Transactions", "Orders", "Actions", "Conversions", "Sales", "TransactionCount", "ActionCount"];
 const TAG_COLS = ["CustomId", "CustomID", "Custom", "SharedId", "SubId1", "SubId", "Tag"];
@@ -194,7 +194,10 @@ interface ReadResult {
 /** Throws when a report answered rows but none carried a click column (names the columns it got). */
 function mustRead(label: string, records: readonly Record<string, unknown>[], got: number): void {
   if (records.length && !got) {
-    throw new Error(`${label} answered ${records.length} rows but no click column could be read. Columns: ${Object.keys(records[0]).slice(0, 20).join(", ")}`);
+    // The first row's date and clicks cells (a date and a count, never a secret) say which of the two failed to parse.
+    const r0 = records[0];
+    const cell = (v: unknown) => JSON.stringify(v ?? null).slice(0, 40);
+    throw new Error(`${label} answered ${records.length} rows but no click column could be read. Columns: ${Object.keys(r0).slice(0, 20).join(", ")}. First row: date ${cell(pick(r0, ...DATE_COLS))}, clicks ${cell(pick(r0, ...CLICK_COLS))}`);
   }
 }
 
