@@ -65,7 +65,10 @@ async function main() {
       if (r.status < 300) roleId[spec.key] = (r.json as { id: string }).id;
       else process.exitCode = 1;
     }
-    const ob = (await call(token, "GET", `/guilds/${HUB_GUILD}/onboarding`)).json as { prompts?: Record<string, unknown>[]; default_channel_ids?: string[]; enabled?: boolean; mode?: number } | null;
+    const obr = await call(token, "GET", `/guilds/${HUB_GUILD}/onboarding`);
+    // without a readable onboarding the PUT below would wipe the questions already there: stop instead
+    if (obr.status >= 300) throw new Error(`onboarding: can't read it (HTTP ${obr.status}), so nothing is changed; the bot needs Manage Server and Manage Roles`);
+    const ob = obr.json as { prompts?: Record<string, unknown>[]; default_channel_ids?: string[]; enabled?: boolean; mode?: number } | null;
     const prompts = (ob?.prompts ?? []).filter((p) => p.title !== HUB_PROMPT_GAMES && p.title !== HUB_PROMPT_REGION);
     console.log(`onboarding: ${prompts.length} existing questions kept (${prompts.map((p) => p.title).join(" / ")})`);
     const games = {
