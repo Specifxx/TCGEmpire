@@ -20,6 +20,9 @@
     "15842025ambessadoranriftboundxt12025worl": {
       "AU": 199900
     },
+    "2025riftboundworldsbundle": {
+      "US": 61999
+    },
     "KDA|K/DA Couture Collection|EN": {
       "AU": 48900,
       "CA": 37325,
@@ -120,7 +123,7 @@
     },
     "OGN|Booster Box": {
       "AU": 32500,
-      "CA": 20439,
+      "CA": 19999,
       "EU": 6497,
       "SG": 26000,
       "UK": 14500,
@@ -130,7 +133,7 @@
       "AU": 210000,
       "CA": 149999,
       "EU": 66000,
-      "US": 90900
+      "US": 88999
     },
     "OGN|Booster Pack": {
       "AU": 1600,
@@ -248,19 +251,19 @@
       "AU": 999,
       "CA": 599,
       "EU": 375,
-      "UK": 400,
+      "UK": 450,
       "US": 395
     },
     "RAD|Bundle": {
       "AU": 4840,
-      "CA": 3995,
+      "CA": 3899,
       "EU": 2369,
       "SG": 4373,
       "UK": 2495,
       "US": 1700
     },
     "RAD|Bundle Case": {
-      "US": 32477
+      "US": 37980
     },
     "RAD|Champion Deck": {
       "EU": 2990
@@ -278,7 +281,7 @@
       "CA": 2699,
       "EU": 2500,
       "UK": 2495,
-      "US": 2215
+      "US": 1995
     },
     "RAD|Showdown Decks": {
       "AU": 3500,
@@ -306,7 +309,7 @@
     "REC|Booster Box": {
       "CA": 14999,
       "EU": 11900,
-      "US": 13499
+      "US": 12700
     },
     "REC|Booster Case": {
       "CA": 109999,
@@ -337,12 +340,12 @@
       "CA": 7882
     },
     "SFD|Booster Box": {
-      "AU": 28000,
+      "AU": 25000,
       "CA": 21999,
       "EU": 7117,
       "SG": 15892,
       "UK": 9999,
-      "US": 16495
+      "US": 15776
     },
     "SFD|Booster Case": {
       "AU": 174000,
@@ -451,11 +454,11 @@
       "AU": 144999,
       "EU": 55000,
       "UK": 71994,
-      "US": 92973
+      "US": 92975
     },
     "UNL|Booster Pack": {
       "AU": 1100,
-      "CA": 799,
+      "CA": 899,
       "EU": 300,
       "US": 600
     },
@@ -508,7 +511,7 @@
     },
     "UNL|Pre-Rift Kit": {
       "AU": 6900,
-      "CA": 5910,
+      "CA": 5904,
       "EU": 2999,
       "UK": 5500,
       "US": 3298
@@ -539,7 +542,7 @@
       "CA": 96999,
       "EU": 59690,
       "UK": 54495,
-      "US": 66889
+      "US": 66738
     },
     "VEN|Booster Pack": {
       "AU": 1000,
@@ -570,7 +573,7 @@
     },
     "VEN|Pre-Rift Event Kit": {
       "CA": 100000,
-      "US": 47500
+      "US": 49895
     },
     "VEN|Pre-Rift Kit": {
       "AU": 4500,
@@ -596,7 +599,7 @@
       "US": 775
     },
     "VEN|Sleeved Booster (Art Set)": {
-      "US": 3288
+      "US": 3290
     },
     "W26|Worlds 2026 Edition|EN": {
       "AU": 29500,
@@ -622,8 +625,8 @@
     "giftoftheriftbundle": {
       "AU": 32000,
       "CA": 16374,
-      "EU": 10999,
-      "UK": 10999,
+      "EU": 10995,
+      "UK": 9999,
       "US": 9999
     },
     "leagueoflegendsriftboundstarterdecks": {
@@ -712,6 +715,9 @@
     "riftboundshowdowndeck": {
       "US": 1800
     },
+    "riftboundstarterdeckrumble": {
+      "EU": 1995
+    },
     "riftboundtcgleagueoflegendsarcaneboxset": {
       "US": 44900
     },
@@ -758,9 +764,6 @@
     "secretgardenbox": {
       "EU": 5300,
       "US": 8290
-    },
-    "starterdeckriftboundrumble": {
-      "EU": 1995
     },
     "t1worldschampionplayerbundle": {
       "US": 17000
