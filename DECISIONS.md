@@ -27060,6 +27060,60 @@ WargameCompare (keys by product id) and RiftCompare (its own ClickEvent rows) ar
 segment (Compare Empire's `/[category]/[slug]`) gets no fallback. The admin "Most clicked" table reads the same loader,
 so those sites now show clicks instead of views. Tests: tests/item-demand.test.ts.
 
+## 2026-11-08 — Amazon clicks counted apart from the stores
+
+Bill asked which sites send clicks to Amazon. Associates Central blocks AI agents ("Access restricted" on sign-in in the
+Claude browser), so its per-tracking-ID clicks reach us only when Bill pastes the Reports page. To have a number of our
+own, `/api/click` now counts any retailer key containing "amazon" (`amazon_sealed`, `amazon_sealed_search`,
+`pkmn_amazon_search`) in its own `amazon` group instead of `store`, shown on /admin/growth and in the growth report.
+Store clicks drop by the same amount from today; the sum is unchanged. The other sites have no click counter, so this is
+RiftCompare only.
+
+## /browse stops asking for the price search — 2026-11-17
+
+The 27 Oct re-check of the page folds (`gsc-queries`, 18 Oct–14 Nov): "riftbound radiance card list" fell from 6,134 to 272 impressions a
+month (launch demand gone), still split gallery (206 at 8.0) against `/sets/radiance` (54 at 10.3); the set page itself has 5,020
+impressions at 8.0 on price queries and the gallery 2,120 at 7.7, so Google has not yet folded them. The canonical stays on the set page:
+flipping it now would restart the consolidation. The new pair in SPLIT QUERIES was `/` against `/browse` on "riftbound card prices" and its
+variants (about 3,200 impressions a month, both near position 8). `/browse`'s title ("… — Compare Prices") and description ("live prices
+compared") were asking for the homepage's query. The title is now "Riftbound Card List — Every Card, Filterable" and the description
+names what the page is (the card list, its filters, the six markets); prices stay on the page, the snippet just stops competing. Google
+clicks over the same window: about 215 a day in late October, 90–130 a day in November, so the site is below its launch-week level, not
+above it; the folds are still being reindexed (the old heartsteel URL still shows 68 impressions). Next read in mid-December.
+
+## 2026-11-26 — Earnings by product and set, for DexCompare and MTG Compare
+
+**Asked:** the owner (26 Nov): earnings are only by link placement tag, never by product or set. A view for DexCompare and
+MTG Compare with earnings, clicks and sales by product and set for the last 30 days, split by TCGplayer and eBay, plus
+Amazon clicks by product. Read only, no change to either site.
+
+**What:** `/admin/earnings/products?site=mtg|dex` (linked "By product" from `/admin/earnings`, same gate). Per site: a
+card per network (earned under the site's tags, what the named item rows cover, buy clicks on product pages, earned per
+click), a set table and a product table, each with TCGplayer and eBay clicks, orders, sale value and earnings side by side,
+then Amazon clicks and all buy clicks (DexCompare adds its `buy_product` clicks, quick view included).
+
+**How the halves are joined** (`lib/earnings/product-earnings.ts`, pure): no sub-id names a product (`mtg-us-product-table`
+names site, market and placement), so a SALE is the network's item row (eBay Transaction Detail title, TCGplayer SKU
+line; "Top sellers", 2026-11-25) under the site's tag, matched to ONE catalogue product when every significant word of the
+product's name is in the title and no other product of the same length fits; a tie or no fit stays unmatched under its own
+title. The catalogue is each site's public `products.json` on GitHub; a product's set is its set code, labelled by the
+shortest name its products reduce to (no code: the product type). CLICKS (`lib/earnings/product-clicks.ts`) are Vercel's
+`buy_click` events grouped by the page they fired on (`requestPath`), per network by an extra `eventData/retailer eq`
+filter for each TCGplayer, eBay and Amazon retailer value; the earnings-refresh cron reads them at most once in 20 hours
+(about 20 queries a site), kept in the OpsSnapshot row `earnings:product-clicks`. A query Vercel refuses leaves that part
+unknown (shown as "not split by Vercel"), never zero; the page lists which retailer values counted as which network.
+
+**What it cannot attribute, shown, never spread:** untagged sales (about a fifth of eBay's; ones whose title looks like
+the site's game are counted, but RiftCompare and TCG Prices sell the same products, so none goes to the site), tagged
+sales whose item has no name, sales no product matched, and clicks off product pages (list quick views, home, guides).
+Clicks are not sales: eBay pays on any purchase within 24 hours of a click. Clicks are unsampled (only MTG's impression
+events are sampled 1 in 10). Amazon earnings stay off this view: Amazon reports per tracking ID and store, not per site
+or product.
+
+**Unverified at merge:** the container cannot reach Vercel's analytics API, so the `requestPath` grouping on the events
+endpoint and the two-condition `and` filter are untested against the live API. If the page's click status shows
+"refused", the per-network split falls back to unknown and only the sales half stands; fix the query, not the view.
+`tests/earnings-by-product.test.ts`.
 ## 2026-12-03 — Pop-up ads off on every site (owner)
 
 Bill (2026-12-03): "are the pop up ads getting any clicks on our websites? if not then get rid of them as they cause annoyance".
