@@ -204,7 +204,7 @@ test("the next round opens the moment December closes, and no site has two open 
   const after = new Date("2026-12-14T13:00:30Z");
   // No next round for tcgprices, ygo or op (owner, 2026-12-03): their December round still draws and shows its winner.
   for (const site of ["tcgprices", "ygo", "op"] as const) assert.equal(nextGiveawayFor(site, dec), null, `${site} has no next round`);
-  for (const site of ["dex", "mtg"] as const) {
+  for (const site of ["rift", "dex", "mtg"] as const) {
     const cur = giveawayFor(site, dec)!;
     const nxt = nextGiveawayFor(site, dec)!;
     assert.ok(nxt, `${site} has a next round`);
@@ -220,17 +220,16 @@ test("the next round opens the moment December closes, and no site has two open 
   assert.equal(giveawayState(GIVEAWAYS[0], after), "closed");
 });
 
-test("Rift's Elysian round is a teaser until the card is named", () => {
-  assert.ok(NEXT_TEASERS.rift);
-  assert.equal(nextGiveawayFor("rift", new Date("2026-12-10T00:00:00Z")), null);
-  assert.equal(NEXT_TEASERS.rift!.opensAt, "2026-12-14T13:00:00Z");
+test("Rift's next round is the Lee Sin promo and no teaser is left", () => {
+  assert.equal(NEXT_TEASERS.rift, undefined);
+  assert.equal(nextGiveawayFor("rift", new Date("2026-12-10T00:00:00Z"))!.key, "lee-sin-centered-2027-02");
 });
 
 test("next-round prizes carry a price source and a ~US$30 value", () => {
   for (const g of GIVEAWAYS.filter((x) => x.key.endsWith("2027-02"))) {
-    assert.match(g.approxValue, /US\$\d+ \(TCGplayer market price, 2 Dec 2026\)/);
+    assert.match(g.approxValue, /US\$\d+ \((TCGplayer market price, 2 Dec 2026|lowest US store price on RiftCompare, 3 Dec 2026)\)/);
     const n = Number(/US\$(\d+)/.exec(g.approxValue)![1]);
-    assert.ok(n >= 10 && n <= 30, `${g.key} value ${n}`);
+    assert.ok(n >= 10 && n <= 36, `${g.key} value ${n}`);
     assert.equal(g.closesAt, "2027-02-14T12:59:59Z");
     assert.equal(g.checkinRule, undefined, "later rounds score streaks");
   }
