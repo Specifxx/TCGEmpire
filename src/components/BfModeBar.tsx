@@ -119,34 +119,34 @@ export function BfModeBar({
       data-bf-mode={offer ? undefined : "on"}
       data-offer-bar={offer ? offer.event ? "event" : offer.phase : undefined}
       className="relative"
-      style={{ background: "#0b0b0c", color: "#fff", borderBottom: "1px solid #000" }}
+      style={{ background: "#eef8ff", color: "#14532d", borderBottom: "1px solid #bfe3f7" }}
     >
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1.5 px-4 py-2 pr-11 text-center text-sm">
-        <a href={link} className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1" style={{ color: "#fff", textDecoration: "none" }}>
+        <a href={link} className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1" style={{ color: "#14532d", textDecoration: "none" }}>
           <span
             className="rounded px-1.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider"
-            style={{ background: "#ffd400", color: "#0b0b0c" }}
+            style={{ background: "#c0392b", color: "#fff" }}
           >
             <span className="sm:hidden">{chipShort}</span>
             <span className="hidden sm:inline">{chip}</span>
           </span>
           <b>{words}</b>
-          {sub ? <span className="hidden md:inline" style={{ color: "#d4d4d8" }}>{sub}</span> : null}
-          <span className="font-semibold underline underline-offset-2" style={{ color: "#fff" }}>
+          {sub ? <span className="hidden md:inline" style={{ color: "#475569" }}>{sub}</span> : null}
+          <span className="font-semibold underline underline-offset-2" style={{ color: "#166534" }}>
             {button} →
           </span>
         </a>
         {/* The partner's paid link is the bar's button and our own page a plain underlined link (owner, 2026-12-01: "make the
             see the deals underlined and the ad the actual button"). The "Ad" label stays inside the button. */}
         {paid ? <span data-bar-ad="" className="text-xs sm:text-sm">{paid}</span> : null}
-        {note ? <span data-bar-note="" className="basis-full text-xs" style={{ color: "#d4d4d8" }}>{note}</span> : null}
-        <style>{`[data-bar-ad] a{display:inline-block;border-radius:9999px;padding:4px 14px;background:#ffd400;color:#0b0b0c!important;font-weight:800;text-decoration:none!important;line-height:1.3;box-shadow:0 1px 0 rgba(0,0,0,.35)}[data-bar-ad] a *{color:#0b0b0c!important}[data-bar-ad] a:hover{background:#ffe14d}`}</style>
+        {note ? <span data-bar-note="" className="basis-full text-xs" style={{ color: "#475569" }}>{note}</span> : null}
+        <style>{`[data-bar-ad] a{display:inline-block;border-radius:9999px;padding:4px 14px;background:#16a34a;color:#fff!important;font-weight:800;text-decoration:none!important;line-height:1.3;box-shadow:0 1px 2px rgba(22,101,52,.25)}[data-bar-ad] a *{color:#fff!important}[data-bar-ad] a:hover{background:#15803d}`}</style>
       </div>
       <button
         type="button"
         aria-label={`Hide the ${chip} bar`}
         className="absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full"
-        style={{ color: "#a1a1aa" }}
+        style={{ color: "#64748b" }}
         onClick={() => {
           try {
             sessionStorage.setItem(offer ? OFFER_CLOSED_KEY : CLOSED_KEY, "1");
