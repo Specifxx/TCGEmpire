@@ -26912,3 +26912,12 @@ owner kept it on 2026-11-01), the whole `/pokemon` tree now answers `X-Robots-Ta
 header, so no page's own `robots` metadata can undo it) and its child sitemap is gone from the index and robots.txt
 (`SECTIONS` in `lib/sitemap-sections.ts`). Pages stay live and linked; visitors see no change. `POKEMON_INDEX_SECTION=1` in
 Vercel (and a build) reverses it. `tests/pokemon-noindex.test.ts` pins it. Read again with `gsc-trend` on 17 Dec.
+## 2026-12-03: Deal Planet's daily feed reposts store-checked TCG deals
+
+Growth plan (3 Dec): Deal Planet must never be empty when someone arrives. `scripts/discord-deals-feed.ts`
+(`discord-deals-feed.yml`, daily 21:41 UTC) reads TCG Prices' public Sealed Sniper log and posts, as forum posts in the
+region forums, only price drops of 5% or more and US restocks at or under TCGplayer's market price from the last 30 hours,
+at most 3 per region a day, biggest drop first (`lib/discord/deals-feed.ts`). Every one was checked live at the store by
+TCG Prices before the hub posted it; no store is visited here. Links are the store's own page (unpaid) and our compare
+page, with no affiliate link, so the post says "No paid links" and names TCG Prices as ours. Votes, not the bot, decide
+what reaches #hot-deals. A post whose name is already in the forum is not posted again.
