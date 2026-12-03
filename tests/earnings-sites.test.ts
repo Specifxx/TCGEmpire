@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import type { SourceResult } from "../src/lib/earnings/core";
 import { siteForLabel, siteForProject, siteLedger, vercelCharges } from "../src/lib/earnings/sites";
 import { buildGrowthReport, growthReportText } from "../src/lib/earnings/growth-report";
-import { isVercelInvoice } from "../src/lib/earnings/costs";
+import { extraVercelTeams, isVercelInvoice } from "../src/lib/earnings/costs";
 
 const focus = (o: Record<string, unknown>) =>
   JSON.stringify({ BillingCurrency: "USD", ChargeCategory: "Usage", ServiceName: "Function Invocations", SkuId: "fn", Tags: {}, ...o });
@@ -144,4 +144,39 @@ test("TCG Prices has its own row: its Vercel project, tags and tcgprices.app dom
   assert.equal(r?.label, "TCG Prices");
   assert.equal(r?.earned, 500);
   assert.equal(r?.vercel, 100);
+});
+
+test("TCG Singles DB has its own row: its Vercel project, tcgsdb tags and tcgsinglesdb.com domain (owner, 2026-12-04)", () => {
+  assert.equal(siteForProject("tcgsinglesdb"), "tcgsdb");
+  assert.equal(siteForLabel("Domain tcgsinglesdb.com (purchase, incl. US$1.20 tax)"), "tcgsdb");
+  assert.equal(siteForLabel("Domain tcgprices.app (purchase)"), "tcgprices");
+  const rows = siteLedger(
+    [src("ebay", [{ day: "2026-11-20", currency: "AUD", cents: 100 }], [{ day: "2026-11-20", tag: "tcgsdb-us-card-1", currency: "AUD", cents: 100, pendingCents: 0, sales: 1 }])],
+    [{ day: "2026-11-20", project: "tcgsinglesdb", currency: "AUD", cents: 40 }],
+    [{ day: "2026-11-18", currency: "AUD", cents: 1985, site: "tcgsdb" }],
+    "2026-11-01",
+    "2026-11-30",
+    "AUD",
+  );
+  const r = rows.find((x) => x.key === "tcgsdb")!;
+  assert.equal(r.label, "TCG Singles DB");
+  assert.deepEqual([r.earned, r.vercel, r.other], [100, 40, 1985]);
+  assert.ok(!rows.some((x) => x.key === "project:tcgsinglesdb"));
+});
+
+test("a second Vercel team: its hand invoices give way only once the billing API read that team", () => {
+  const prev = process.env.VERCEL_EXTRA_TEAMS;
+  process.env.VERCEL_EXTRA_TEAMS = "on-devil=team_ABC123, junk, x=notateam";
+  try {
+    assert.deepEqual(extraVercelTeams(process.env.VERCEL_EXTRA_TEAMS), [{ slug: "on-devil", id: "team_ABC123" }]);
+    const label = "Vercel invoice On Devil team 2026-11 (Pro + extra seat)";
+    assert.equal(isVercelInvoice(label, ["main"]), false);
+    assert.equal(isVercelInvoice(label, ["main", "on-devil"]), true);
+    assert.equal(isVercelInvoice("Vercel invoice 2026-07", ["main"]), true);
+    assert.equal(isVercelInvoice("Domain rockup.now (purchase, On Devil team, Vercel)", ["main", "on-devil"]), false);
+  } finally {
+    if (prev === undefined) delete process.env.VERCEL_EXTRA_TEAMS;
+    else process.env.VERCEL_EXTRA_TEAMS = prev;
+  }
+  assert.deepEqual(extraVercelTeams(undefined), []);
 });

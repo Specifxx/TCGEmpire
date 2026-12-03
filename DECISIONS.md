@@ -27170,3 +27170,18 @@ eBay's, which has carried thumbs since 2026-11-06, so it now carries the same th
 every card site's copy of `StoreVote.tsx`, and rows with no TCGplayer URL of their own (the "No TCGplayer price" search and
 reference rows) vote on `https://www.tcgplayer.com`. Votes still never order prices or decide the Best price tag.
 `tests/store-votes.test.ts`.
+
+## 2026-12-04: Every Vercel team and TCG Singles DB on the earnings dashboard
+
+Owner, 4 Dec: "can you add my vercel costs to the dashboard? for example some like tcg singles db domain is missing". Read in
+Vercel that day: the owner has two Pro teams. The main one (every comparison site) was already read by the billing API. The
+second, On Devil (CamCompare, 88risers, rockup), was not: its own Pro plan and extra seat (US$44 on 5 Nov) and the rockup.now
+domain (US$43.99, 9 Nov) were on no line, and CamCompare's usage never reached its row. The tcgsinglesdb.com domain WAS
+entered (US$13.23, 18 Nov), but TCG Singles DB had no site, so it, its Vercel project and its `tcgsdb-` tags sat on three
+different rows (Shared, "Vercel project tcgsinglesdb", "TCGSDB").
+
+- TCG Singles DB is a site in `SITES` (project `tcgsinglesdb`, tag `tcgsdb`), so its domain, Vercel cost and earnings share a row.
+- `VERCEL_EXTRA_TEAMS` (`slug=team_…`, comma-separated) adds teams to the billing read, with `VERCEL_EXTRA_BILLING_TOKEN` or
+  else the main token. A team the token cannot read is named in the line's detail and never fails the line.
+- A hand "Vercel invoice …" entry that names another team ("On Devil") gives way to the API only once the API has read THAT
+  team; until then it counts, so the second team's plan is never missing and never counted twice.
