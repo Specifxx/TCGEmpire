@@ -27048,6 +27048,18 @@ Owner: make the advanced filters users asked for Premium on every site so people
 - **Measured per feature, no new events:** the press is `upgrade_dialog_open {feature: auction_filters}`, the plan click `upgrade_cta_click {feature}`, and the surface rides into checkout and the subscription's metadata (the upgrade). `auction_filters`, `saved_views` and `advanced_sort` are new `UPGRADE_FEATURES`, tier_required plus. `TIER_COMPARISON` has the row, so /premium and the dialog list it.
 - Not gated, on purpose: Browse's printing filters, the Deal Finder's store picker and every basic sort; free visitors use them to find the cheapest price.
 
+## 2026-11-28: Home-page demand counts buy clicks on every site, not only DexCompare
+
+`/api/demand/<site>` (lib/analytics/item-demand.ts) fed every sister's home ranking with product page views plus
+`buy_product` clicks, but only DexCompare sends `buy_product`, so 17 sites ranked by page views alone, and views are the
+number the scraper bots inflate (MTG Compare 21-27 Nov: 7,971 visitors with no device and 16,064 desktop beside 7,912
+phones; its 788 buy clickers that week were real). A site with no `buy_product` now gets its `buy_click` events by product
+page (`contains(requestPath,'<fragment>')`, the static part of each product route), keyed by the page's slug, which is the
+`clickKey` every home ranking already reads. The quick view moves the URL to the product page, so its clicks count too.
+WargameCompare (keys by product id) and RiftCompare (its own ClickEvent rows) are left out; a route with no static
+segment (Compare Empire's `/[category]/[slug]`) gets no fallback. The admin "Most clicked" table reads the same loader,
+so those sites now show clicks instead of views. Tests: tests/item-demand.test.ts.
+
 ## 2026-11-26 — Earnings by product and set, for DexCompare and MTG Compare
 
 **Asked:** the owner (26 Nov): earnings are only by link placement tag, never by product or set. A view for DexCompare and

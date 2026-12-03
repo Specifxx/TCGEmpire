@@ -44,33 +44,26 @@ function repo(prevAgeHours: number) {
   return { builds, done: () => rmSync(dir, { recursive: true, force: true }) };
 }
 
-test("a [deploy] commit within 12 hours of the last production build is skipped", () => {
-  const r = repo(3);
+// Since 2026-12-04 there is NO gap (owner: "get rid of the limit"; "the daily price releases must always ignore the limits"):
+// on 3 Dec urgent code releases kept resetting the 12-hour gap and every site's price release was skipped. [deploy] still decides.
+test("no gap: a [deploy] commit builds right after the last production build; without [deploy] it never does", () => {
+  const r = repo(0.1);
   try {
-    assert.equal(r.builds("feat: thing [deploy]"), false);
-    assert.equal(r.builds("hotfix [deploy] [urgent]"), false, "[urgent] still needs eight hours (owner, 2026-11-19)");
-    assert.equal(r.builds("feat: thing [deploy]", { VERCEL_GIT_PREVIOUS_SHA: "" }), true, "no last deployment: build");
-    assert.equal(r.builds("feat: thing [deploy]", { VERCEL_GIT_PREVIOUS_SHA: "0123456789abcdef0123456789abcdef01234567" }), true, "unreadable last deployment: build");
+    assert.equal(r.builds("feat: thing [deploy]"), true);
+    assert.equal(r.builds("hotfix [deploy] [urgent]"), true);
     assert.equal(r.builds("feat: thing"), false, "no [deploy]: still skipped");
   } finally {
     r.done();
   }
 });
 
-test("a [deploy] commit 12 hours or more after the last production build builds", () => {
-  const r = repo(13);
+test("a price release builds even when a gap is configured", () => {
+  const r = repo(0.1);
   try {
-    assert.equal(r.builds("data: daily prices [deploy]"), true);
-  } finally {
-    r.done();
-  }
-});
-
-test("[urgent] builds 8 hours or more after the last production build, a plain [deploy] still waits", () => {
-  const r = repo(9);
-  try {
-    assert.equal(r.builds("hotfix [deploy] [urgent]"), true);
-    assert.equal(r.builds("feat: thing [deploy]"), false);
+    assert.equal(r.builds("feat: thing [deploy]", { MIN_GAP_HOURS: "12" }), false, "code waits for a configured gap");
+    for (const subject of ["data: daily prices 2026-12-04 [deploy]", "data: prices 2026-12-04T03:59Z [deploy]", "data: weekly prices 2026-12-04 [deploy]", "Card prices: 2026-12-04T10:42Z (run 1) [deploy]", "DexCompare data: 2026-12-04T11:45Z (run 1) [deploy]", "MTG Compare data: 2026-12-04T10:58Z (run 1) [deploy]"]) {
+      assert.equal(r.builds(subject, { MIN_GAP_HOURS: "12" }), true, subject);
+    }
   } finally {
     r.done();
   }
