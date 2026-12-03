@@ -606,7 +606,7 @@ const nextConfig = {
       // whole /pokemon tree (one rule, so no page's own metadata can undo it) and out of the sitemap
       // (lib/sitemap-sections.ts). Pages stay live and linked. POKEMON_INDEX_SECTION=1 in Vercel brings it back.
       ...(process.env.POKEMON_INDEX_SECTION === "1" ? [] : [
-        { source: "/pokemon", headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }] },
+        { source: "/:section(pokemon)", headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }] }, // the hub itself; a param, so no static source shadows the route
         { source: "/pokemon/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }] },
       ]),
 

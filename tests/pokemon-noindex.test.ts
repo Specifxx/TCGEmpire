@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 test("the Pokémon section is noindex, follow and out of the sitemap by default", async () => {
   const cfg = readFileSync("next.config.js", "utf8");
   assert.match(cfg, /POKEMON_INDEX_SECTION === "1" \? \[\] : \[/);
-  assert.match(cfg, /source: "\/pokemon", headers: \[\{ key: "X-Robots-Tag", value: "noindex, follow" \}\]/);
+  assert.match(cfg, /source: "\/:section\(pokemon\)", headers: \[\{ key: "X-Robots-Tag", value: "noindex, follow" \}\]/);
   assert.match(cfg, /source: "\/pokemon\/:path\*", headers: \[\{ key: "X-Robots-Tag", value: "noindex, follow" \}\]/);
   const { pokemonSectionIndexed } = await import("../src/lib/pokemon/flag");
   delete process.env.POKEMON_INDEX_SECTION;
