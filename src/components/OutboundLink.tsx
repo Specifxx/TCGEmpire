@@ -263,7 +263,7 @@ export function OutboundLink({
       transport_type: "beacon",
     });
     // Lets the card page offer a watch or a collection add after the click (BuyFollowUp, 2026-11-22).
-    announceBuyClick(cardId);
+    announceBuyClick(cardId, kind);
     // Our own daily click count per network for /admin/growth (lib/click-counter.ts).
     try {
       const q = new URLSearchParams({ r: retailer, c: country });
