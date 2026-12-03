@@ -15,6 +15,7 @@ import { addDays } from "@/lib/earnings/core";
 import { StepDone } from "./StepDone";
 import { loadSearchTest, searchTestInput } from "@/lib/earnings/search-test";
 import { abTestLines, loadAbTest } from "@/lib/earnings/ab-test";
+import { experimentLines, loadExperiments } from "@/lib/earnings/experiments";
 import { loadEarnings } from "@/lib/earnings/sources";
 import { searchTestLines } from "@/lib/hq/weekly-email";
 import { dayIn } from "@/lib/earnings/core";
@@ -62,16 +63,18 @@ export default async function HqPage({ searchParams }: { searchParams: { key?: s
   const me = await getCurrentUser();
   if (!(keyOk || me?.isAdmin)) notFound();
 
-  const [hq, searchTest, sources, abTest, buy] = await Promise.all([
+  const [hq, searchTest, sources, abTest, buy, xp] = await Promise.all([
     loadHq(),
     loadSearchTest().catch(() => null),
     loadEarnings(false).catch(() => null),
     loadAbTest().catch(() => null),
     loadBuyClickCounts(addDays(dayIn(Date.now()), -14), addDays(dayIn(Date.now()), -1)).catch(() => null),
+    loadExperiments().catch(() => null),
   ]);
   const visitors = visitorsWeek(buy?.status === "ok" ? buy.sites : [], dayIn(Date.now()));
   const earnings = sources ? earningsTrend(sources, dayIn(Date.now())) : { last7: null, prev7: null };
   const abLines = abTestLines(abTest, dayIn(Date.now()));
+  const xpLines = experimentLines(xp, dayIn(Date.now()));
   const searchLines = searchTestLines(searchTestInput(searchTest, sources, dayIn(Date.now())));
   const now = Date.now();
   const open = hq.steps.filter((s) => !s.doneAt);
@@ -202,6 +205,22 @@ export default async function HqPage({ searchParams }: { searchParams: { key?: s
           compareempire.com/search, from Web Analytics (refreshed every three hours). Paid clicks are the pinned eBay row; earned is eBay sales tagged ce-search or ce-mcp. Go on 8 Dec if search earns more than its Vercel cost and paid clicks per 100 searches are at least half DexCompare&apos;s per 100 visits.
         </p>
       </section>
+
+      {xpLines.length > 0 && (
+        <section id="experiments" className="mt-6 rounded-xl border border-ink-700 bg-ink-850 p-4">
+          <h2 className="text-sm font-semibold text-white">A/B programme: revenue, growth, retention</h2>
+          <div className="mt-2 space-y-1 text-sm text-slate-300">
+            {xpLines.map((l) => (
+              <p key={l} className={l.startsWith("  ") ? "pl-4 text-slate-400" : undefined}>
+                {l.trim()}
+              </p>
+            ))}
+          </div>
+          <p className="mt-2 text-[11px] text-slate-500">
+            Every running test on DexCompare, MTG Compare and TCG Prices, 50/50, from Web Analytics (refreshed every three hours; lib/earnings/experiments.ts). Each rate is visits that reached the goal over visits that saw the test (a return: visitors back on a later day within 14 days over visitors first exposed). The first goal decides at p under 0.05 after the end date; before it only a guardrail STOP can show.
+          </p>
+        </section>
+      )}
 
       {abLines.length > 0 && (
         <section id="ab-tests" className="mt-6 rounded-xl border border-ink-700 bg-ink-850 p-4">

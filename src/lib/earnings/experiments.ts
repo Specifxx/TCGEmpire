@@ -1,0 +1,197 @@
+import { credentials, get, listProjects } from "@/lib/analytics/vercel";
+import { compare } from "./ab-test";
+import { scrubSecrets } from "./sources";
+import { siteForProject } from "./sites";
+import { readStored, writeStored } from "./stored";
+import { valueCounts } from "./search-test";
+
+// THE A/B PROGRAMME'S READER (owner, 2026-12-03: "we need to do some more A/B testing on these major areas: revenue (ads / Premium),
+// growth (buy clicks, analytics, visitors), retention"; DECISIONS.md "The A/B programme's reader"; plan
+// strategy/ab-programme-2026-12-03.html). Every test the sites send as ONE event with ONE property k = "<arm>:<stage>" (the older
+// hand-built tests: mkt_order, bar_test, popup_ab) or as the test kit's `xp` event, k = "<test>:<arm>:<stage>" (lib/xp.ts on
+// DexCompare, MTG Compare and TCG Prices, from 5 Dec), is a line in EXPERIMENTS. The earnings refresh (every three hours) asks Vercel's
+// PUBLIC Web Analytics API once per site and event (by eventData/k, limit 100: the API otherwise keeps 10 rows and folds the rest into
+// "Others", the 26 Nov reader bug), keeps one copy, and Empire HQ and the Monday report print it. No browser, no owner's Chrome.
+//
+// THE RULE, fixed before any number (ops/ab-daily/RULES.md): no verdict before the end date. From the day after it, the FIRST goal
+// decides: two-sided two-proportion test, p < 0.05 → the better arm ships to everyone; otherwise the control (arms[0]) stays. A goal
+// read on `first` (a return, `back`) is read XP_BACK_DAYS after the end. Guardrail only, while running: an arm with 300+ hits in the
+// deciding goal (both arms), 30%+ under the other at p < 0.01 → "STOP: switch it off" (protects money; it is not a win).
+
+export const EXPERIMENTS_KEY = "experiments";
+export type Area = "revenue" | "growth" | "retention";
+
+export interface Experiment {
+  /** The test's id: for the kit, its XP_TESTS id; else a name. */
+  id: string;
+  area: Area;
+  what: string;
+  /** Earnings site keys (lib/earnings/sites.ts) the test runs on; their numbers are also pooled when there are several. */
+  sites: string[];
+  /** The Vercel event, and for the kit the id prefix inside k. */
+  event: string;
+  kit: boolean;
+  /** arms[0] is the control. */
+  arms: [string, string];
+  /** The exposure stage, and its sampling weight (bar_test's `seen` is sent by 1 in 10 visitors with w: 10). */
+  seen: string;
+  seenWeight?: number;
+  /** Goal stages, the FIRST decides. `back` is divided by `first`, every other goal by the exposure. */
+  goals: string[];
+  /** First and last whole day (UTC) the test runs. */
+  from: string;
+  to: string;
+}
+
+export const BACK_DAYS = 14;
+
+export const EXPERIMENTS: readonly Experiment[] = [
+  // The test kit's first wave (lib/xp.ts, DECISIONS.md "The test kit", 2026-12-03).
+  { id: "r1", area: "revenue", what: '"Also on TCGplayer" (Ad) under the best-price card when the best store pays nothing', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["paid", "tcg", "buy"], from: "2026-12-05", to: "2026-12-18" },
+  { id: "g1", area: "growth", what: 'best-price card button "View deal at <store>" (b) vs today\'s words (a)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["a", "b"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-05", to: "2026-12-18" },
+  { id: "t1", area: "retention", what: "weekly price-drops email box on product pages", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["signup", "back", "buy"], from: "2026-12-05", to: "2026-12-18" },
+  // The hand-built tests already running, read here too so nothing needs the owner's Chrome.
+  { id: "mkt-order", area: "revenue", what: "non-US Marketplaces block: local eBay + Amazon above TCGplayer", sites: ["dex"], event: "mkt_order", kit: false, arms: ["now", "local"], seen: "seen", goals: ["ebay", "amz", "tcg"], from: "2026-12-03", to: "2026-12-16" },
+  { id: "bar-test", area: "revenue", what: "phone buy bar carries the paid link instead of an unpaid store", sites: ["mtg"], event: "bar_test", kit: false, arms: ["store", "paid"], seen: "seen", seenWeight: 10, goals: ["paid", "store"], from: "2026-12-03", to: "2026-12-15" },
+  { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
+];
+
+export interface ExperimentsData {
+  status: "ok" | "not-configured" | "error";
+  detail?: string;
+  fetchedAt: number;
+  /** "<site>|<event>" → k → count. */
+  counts: Record<string, Record<string, number>>;
+}
+
+/** Sum one test's counts for a site (or several, pooled) into arm → stage → count. Pure. */
+export function armCounts(x: Experiment, data: ExperimentsData, sites: string[]): Record<string, Record<string, number>> {
+  const out: Record<string, Record<string, number>> = Object.fromEntries(x.arms.map((a) => [a, {}]));
+  for (const site of sites) {
+    for (const [k, n] of Object.entries(data.counts[`${site}|${x.event}`] ?? {})) {
+      const parts = k.split(":");
+      const [arm, stage] = x.kit ? (parts[0] === x.id && parts.length === 3 ? [parts[1], parts[2]] : [null, null]) : parts.length === 2 ? [parts[0], parts[1]] : [null, null];
+      if (!arm || !stage || !(arm in out)) continue;
+      const w = stage === x.seen ? (x.seenWeight ?? 1) : 1;
+      out[arm][stage] = (out[arm][stage] ?? 0) + n * w;
+    }
+  }
+  return out;
+}
+
+const addDays = (d: string, n: number) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+/** The last day a test's numbers can still change (its end, or BACK_DAYS later for a return goal). Pure. */
+export const readUntil = (x: Experiment) => (x.goals.includes("back") ? addDays(x.to, BACK_DAYS) : x.to);
+const pc = (v: number) => `${(v * 100).toFixed(1)}%`;
+const num = (v: number) => Math.round(v).toLocaleString("en-US");
+const SITE_LABEL: Record<string, string> = { dex: "Dex", mtg: "MTG", tcgprices: "TCG Prices" };
+const AREA_LABEL: Record<Area, string> = { revenue: "Revenue", growth: "Growth", retention: "Retention" };
+
+export type Verdict = { kind: "waiting" | "running" | "stop" | "call" | "no-call"; arm?: string; line: string };
+
+/**
+ * One test's read: its numbers per goal (pooled over its sites) and what the rule says on `today`. Pure.
+ * The first goal decides; for `back`, the verdict waits BACK_DAYS past the end.
+ */
+export function readExperiment(x: Experiment, data: ExperimentsData | null, today: string, sites: string[] = x.sites): { parts: string[]; verdict: Verdict } {
+  if (today < x.from) return { parts: [], verdict: { kind: "waiting", line: `starts ${x.from}` } };
+  if (!data || data.status !== "ok") return { parts: [], verdict: { kind: "waiting", line: data ? `not read: ${data.detail ?? data.status}` : "not collected yet" } };
+  const c = armCounts(x, data, sites);
+  const [a, b] = x.arms;
+  const parts: string[] = [];
+  let decide: ReturnType<typeof compare> = null;
+  let decideHits = 0;
+  x.goals.forEach((g, i) => {
+    const base = g === "back" ? "first" : x.seen;
+    const r = compare({ hits: c[a][g] ?? 0, n: c[a][base] ?? 0 }, { hits: c[b][g] ?? 0, n: c[b][base] ?? 0 });
+    if (!r) return;
+    parts.push(`${g} ${a} ${pc(r.rateA)} (${num(c[a][g] ?? 0)}/${num(c[a][base] ?? 0)}) vs ${b} ${pc(r.rateB)} (${num(c[b][g] ?? 0)}/${num(c[b][base] ?? 0)})${r.lift == null ? "" : `, ${r.lift >= 0 ? "+" : ""}${Math.round(r.lift * 100)}%`}, p ${r.p.toFixed(3)}`);
+    if (i === 0) {
+      decide = r;
+      decideHits = (c[a][g] ?? 0) + (c[b][g] ?? 0);
+    }
+  });
+  const d = decide as ReturnType<typeof compare>;
+  const ended = today > (x.goals[0] === "back" ? readUntil(x) : x.to);
+  if (!d) return { parts, verdict: { kind: ended ? "no-call" : "running", line: ended ? `ended with no exposure in both arms: ${a} (control) stays` : "no exposure in both arms yet" } };
+  if (!ended) {
+    const low = d.rateA < d.rateB ? a : b;
+    const ratio = Math.min(d.rateA, d.rateB) / Math.max(d.rateA, d.rateB || 1e-9);
+    if (decideHits >= 300 && d.p < 0.01 && ratio <= 0.7) return { parts, verdict: { kind: "stop", arm: low, line: `STOP: arm ${low} is ${Math.round((1 - ratio) * 100)}% under at p ${d.p.toFixed(3)}; switch it off (guardrail, not a win)` } };
+    return { parts, verdict: { kind: "running", line: `running to ${x.to}; no verdict before the end` } };
+  }
+  if (d.p < 0.05) {
+    const win = d.rateB > d.rateA ? b : a;
+    return { parts, verdict: { kind: "call", arm: win, line: `CALL: ${win} wins on ${x.goals[0]} (p ${d.p.toFixed(3)}); ship it to everyone` } };
+  }
+  return { parts, verdict: { kind: "no-call", line: `no difference on ${x.goals[0]} (p ${d.p.toFixed(3)}): ${a} (the control) stays` } };
+}
+
+/** Empire HQ's and the Monday report's lines: every test from its start until a week after its last read. Pure. */
+export function experimentLines(data: ExperimentsData | null, today: string): string[] {
+  const shown = EXPERIMENTS.filter((x) => today >= x.from && today <= addDays(readUntil(x), 7));
+  if (!shown.length) return [];
+  const out: string[] = [];
+  for (const x of shown) {
+    const pooled = readExperiment(x, data, today);
+    const where = x.sites.map((s) => SITE_LABEL[s] ?? s).join(" + ");
+    out.push(`${AREA_LABEL[x.area]} · ${x.id} (${where}, ${x.from} to ${x.to}): ${x.what}. ${pooled.verdict.line}.${pooled.parts.length ? ` ${pooled.parts.join("; ")}.` : ""}`);
+    if (x.sites.length > 1 && pooled.parts.length) {
+      for (const s of x.sites) {
+        const one = readExperiment(x, data, today, [s]);
+        if (one.parts.length) out.push(`  ${SITE_LABEL[s] ?? s}: ${one.parts[0]}.`);
+      }
+    }
+  }
+  return out;
+}
+
+/** Ask Vercel once per (site, event) any shown test needs. */
+export async function refreshExperiments(today: string): Promise<ExperimentsData> {
+  const base: ExperimentsData = { status: "ok", fetchedAt: Date.now(), counts: {} };
+  const cred = credentials();
+  if (!cred) return { ...base, status: "not-configured", detail: "VERCEL_ANALYTICS_TOKEN or VERCEL_BILLING_TOKEN and VERCEL_TEAM_ID are not set." };
+  const live = EXPERIMENTS.filter((x) => today >= x.from && today <= addDays(readUntil(x), 7));
+  if (!live.length) return base;
+  // One window per (site, event): the earliest start to the latest read of the tests that share it.
+  const want = new Map<string, { site: string; event: string; since: string; until: string }>();
+  for (const x of live)
+    for (const site of x.sites) {
+      const key = `${site}|${x.event}`;
+      const w = want.get(key);
+      const until = readUntil(x) < today ? readUntil(x) : today;
+      want.set(key, w ? { ...w, since: x.from < w.since ? x.from : w.since, until: until > w.until ? until : w.until } : { site, event: x.event, since: x.from, until });
+    }
+  try {
+    const projects = (await listProjects(cred.token, cred.team)).map((p) => ({ ...p, site: siteForProject(p.name) }));
+    await Promise.all(
+      [...want.entries()].map(async ([key, w]) => {
+        const into: Record<string, number> = (base.counts[key] = {});
+        for (const p of projects.filter((q) => q.site === w.site)) {
+          const m = valueCounts(
+            await get("/v1/query/web-analytics/events/aggregate", { teamId: cred.team, projectId: p.id, since: w.since, until: w.until, by: "eventData/k", limit: "100", filter: `eventName eq '${w.event}'` }, cred.token),
+          );
+          for (const [k, v] of m) if (k) into[k] = (into[k] ?? 0) + v;
+        }
+      }),
+    );
+    return base;
+  } catch (e) {
+    return { ...base, status: "error", detail: e instanceof Error ? scrubSecrets(e.message).slice(0, 200) : "Request failed" };
+  }
+}
+
+const todayUtc = () => new Date().toISOString().slice(0, 10);
+
+/** Refresh and keep, only while a test is shown. A failed refresh never replaces a good copy. */
+export async function storeExperiments(): Promise<{ status: ExperimentsData["status"] | "idle" }> {
+  const d = todayUtc();
+  if (!EXPERIMENTS.some((x) => d >= x.from && d <= addDays(readUntil(x), 7))) return { status: "idle" };
+  const fresh = await refreshExperiments(d);
+  if (fresh.status === "ok") await writeStored(EXPERIMENTS_KEY, fresh);
+  return { status: fresh.status };
+}
+
+export async function loadExperiments(): Promise<ExperimentsData | null> {
+  return (await readStored<ExperimentsData>([EXPERIMENTS_KEY])).get(EXPERIMENTS_KEY) ?? null;
+}
