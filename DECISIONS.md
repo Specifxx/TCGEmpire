@@ -27060,6 +27060,27 @@ WargameCompare (keys by product id) and RiftCompare (its own ClickEvent rows) ar
 segment (Compare Empire's `/[category]/[slug]`) gets no fallback. The admin "Most clicked" table reads the same loader,
 so those sites now show clicks instead of views. Tests: tests/item-demand.test.ts.
 
+## 2026-11-08 — Amazon clicks counted apart from the stores
+
+Bill asked which sites send clicks to Amazon. Associates Central blocks AI agents ("Access restricted" on sign-in in the
+Claude browser), so its per-tracking-ID clicks reach us only when Bill pastes the Reports page. To have a number of our
+own, `/api/click` now counts any retailer key containing "amazon" (`amazon_sealed`, `amazon_sealed_search`,
+`pkmn_amazon_search`) in its own `amazon` group instead of `store`, shown on /admin/growth and in the growth report.
+Store clicks drop by the same amount from today; the sum is unchanged. The other sites have no click counter, so this is
+RiftCompare only.
+
+## /browse stops asking for the price search — 2026-11-17
+
+The 27 Oct re-check of the page folds (`gsc-queries`, 18 Oct–14 Nov): "riftbound radiance card list" fell from 6,134 to 272 impressions a
+month (launch demand gone), still split gallery (206 at 8.0) against `/sets/radiance` (54 at 10.3); the set page itself has 5,020
+impressions at 8.0 on price queries and the gallery 2,120 at 7.7, so Google has not yet folded them. The canonical stays on the set page:
+flipping it now would restart the consolidation. The new pair in SPLIT QUERIES was `/` against `/browse` on "riftbound card prices" and its
+variants (about 3,200 impressions a month, both near position 8). `/browse`'s title ("… — Compare Prices") and description ("live prices
+compared") were asking for the homepage's query. The title is now "Riftbound Card List — Every Card, Filterable" and the description
+names what the page is (the card list, its filters, the six markets); prices stay on the page, the snippet just stops competing. Google
+clicks over the same window: about 215 a day in late October, 90–130 a day in November, so the site is below its launch-week level, not
+above it; the folds are still being reindexed (the old heartsteel URL still shows 68 impressions). Next read in mid-December.
+
 ## 2026-11-26 — Earnings by product and set, for DexCompare and MTG Compare
 
 **Asked:** the owner (26 Nov): earnings are only by link placement tag, never by product or set. A view for DexCompare and
