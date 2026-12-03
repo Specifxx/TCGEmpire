@@ -806,6 +806,7 @@ export function CardPriceComparison({
                     <div className="min-w-0 flex-1">
                       <div className="flex min-w-0 items-center gap-2">
                         <span className="min-w-0 truncate font-semibold text-white">TCGplayer</span>
+                        <StoreVote url="https://www.tcgplayer.com" name="TCGplayer" className="shrink-0 text-slate-400" />
                       </div>
                       <p className="mt-0.5 text-xs text-slate-500">
                         No TCGplayer price on file for this card. Search TCGplayer&apos;s listings. <PaidLinkTag />
@@ -843,6 +844,7 @@ export function CardPriceComparison({
                     <div className="min-w-0 flex-1">
                       <div className="flex min-w-0 items-center gap-2">
                         <span className="min-w-0 truncate font-semibold text-white">TCGplayer</span>
+                        <StoreVote url="https://www.tcgplayer.com" name="TCGplayer" className="shrink-0 text-slate-400" />
                       </div>
                       <p className="mt-0.5 text-xs text-slate-500">
                         {isPaidLink(tcg.href) && <PaidLinkTag />}

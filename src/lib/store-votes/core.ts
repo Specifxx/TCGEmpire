@@ -10,9 +10,10 @@
 // public tally back (CDN six hours). Pure, so tests/store-votes.test.ts pins it.
 
 export const MAX_KEY = 80;
-/** Networks and references are not one store: no thumbs for them (TCGplayer, Cardmarket, affiliate hosts…).
+/** Networks and references are not one store: no thumbs for them (Cardmarket, affiliate hosts…). TCGplayer gets thumbs like
+ *  eBay and Amazon since 2026-12-03 (owner: "tcgplayer should also have upvotes"), one tally, tcgplayer.com.
  *  eBay and Amazon rows get thumbs like a store row (owner, 2026-11-06), one tally per eBay / Amazon domain (marketKey). */
-export const NOT_A_STORE = /(?:^|\.)(?:tcgplayer|cardmarket|etsy|aliexpress|walmart|awin1|anrdoezrs|dpbolvw|jdoqocy|kqzyfj|tkqlhce|linksynergy|shareasale|rakuten)\.com$|(?:^|\.)(?:sjv|pxf)\.io$/;
+export const NOT_A_STORE = /(?:^|\.)(?:cardmarket|etsy|aliexpress|walmart|awin1|anrdoezrs|dpbolvw|jdoqocy|kqzyfj|tkqlhce|linksynergy|shareasale|rakuten)\.com$|(?:^|\.)(?:sjv|pxf)\.io$/;
 /** A store's host: letters, digits, dots and hyphens, at least one dot. */
 const HOST = /^(?=.{3,80}$)[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/;
 /** The browser's random id (localStorage), never a person's name or address. */
@@ -31,7 +32,7 @@ export const MAX_TALLY_STORES = 5000;
 /** "https://www.Example.com/products/x" → "example.com"; null for anything that is not an http(s) host. */
 /** rover.ebay.com, m.ebay.co.uk, smile.amazon.com… → ebay.com, ebay.co.uk, amazon.com: one tally per domain. */
 export function marketKey(host: string): string {
-  return host.replace(/^(?:[a-z0-9-]+\.)+((?:ebay|amazon)\.[a-z.]+)$/, "$1");
+  return host.replace(/^(?:[a-z0-9-]+\.)+((?:ebay|amazon|tcgplayer)\.[a-z.]+)$/, "$1").replace(/^tcgplayer\.pxf\.io$/, "tcgplayer.com");
 }
 
 export function storeKey(url: string | null | undefined): string | null {

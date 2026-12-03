@@ -27160,3 +27160,13 @@ one: a placement stays only at 2+ clicks per 100 viewers or A$20+ a week outside
 rows with eBay and TCGplayer at the top, the sale bar, the quick view's eBay and TCGplayer pair where it earns (DexCompare: 186
 clicking visitors and about A$100 in 30 days), and the heavy-ad test's own placements until it is read on 10 Dec. Ads that stay are
 shown to everyone, Premium included.
+
+## 2026-12-03: TCGplayer rows get thumbs too
+
+Owner, 3 Dec: "tcgplayer should also have upvotes". The TCGplayer row sits at the top of every card site's price table beside
+eBay's, which has carried thumbs since 2026-11-06, so it now carries the same thumbs. `tcgplayer` leaves `NOT_A_STORE`, and
+`marketKey` folds every TCGplayer host (www., partner., and the Impact redirect `tcgplayer.pxf.io`) into ONE tally,
+`tcgplayer.com`, as it does for each eBay and Amazon domain; any other affiliate host still gets none. The same change is in
+every card site's copy of `StoreVote.tsx`, and rows with no TCGplayer URL of their own (the "No TCGplayer price" search and
+reference rows) vote on `https://www.tcgplayer.com`. Votes still never order prices or decide the Best price tag.
+`tests/store-votes.test.ts`.

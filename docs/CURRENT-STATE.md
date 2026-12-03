@@ -372,9 +372,10 @@ longer lands on its entry.
   votes go to `/api/store-votes` here (`StoreVote` table, one per browser per
   store, three browsers per network per store, hashes only) and one public
   tally comes back (CDN six hours). "Trusted" from 3 thumbs up and 80%.
-  Votes never order prices, hide a store or decide "cheapest"; TCGplayer,
-  Cardmarket and affiliate hosts get none. eBay and Amazon rows get thumbs like a
-  store row, one tally per domain (`marketKey`), since [2026-11-06](../DECISIONS.md#2026-11-06--ebay-and-amazon-rows-are-full-price-rows-on-top-outlined).
+  Votes never order prices, hide a store or decide "cheapest"; Cardmarket and
+  affiliate hosts get none. eBay and Amazon rows get thumbs like a
+  store row, one tally per domain (`marketKey`), since [2026-11-06](../DECISIONS.md#2026-11-06--ebay-and-amazon-rows-are-full-price-rows-on-top-outlined);
+  TCGplayer rows too, one tally `tcgplayer.com`, since [2026-12-03](../DECISIONS.md#2026-12-03-tcgplayer-rows-get-thumbs-too).
   [2026-11-06](../DECISIONS.md#store-thumbs-up-and-down-one-tally-for-every-site)
 - **One paid plan again (2026-10-23, supersedes the trial and tier bullets
   below):** Premium $9.99/mo or $79.99/yr with a free 30-day card-gated trial;
