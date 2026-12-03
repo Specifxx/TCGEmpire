@@ -27068,3 +27068,15 @@ own, `/api/click` now counts any retailer key containing "amazon" (`amazon_seale
 `pkmn_amazon_search`) in its own `amazon` group instead of `store`, shown on /admin/growth and in the growth report.
 Store clicks drop by the same amount from today; the sum is unchanged. The other sites have no click counter, so this is
 RiftCompare only.
+
+## /browse stops asking for the price search — 2026-11-17
+
+The 27 Oct re-check of the page folds (`gsc-queries`, 18 Oct–14 Nov): "riftbound radiance card list" fell from 6,134 to 272 impressions a
+month (launch demand gone), still split gallery (206 at 8.0) against `/sets/radiance` (54 at 10.3); the set page itself has 5,020
+impressions at 8.0 on price queries and the gallery 2,120 at 7.7, so Google has not yet folded them. The canonical stays on the set page:
+flipping it now would restart the consolidation. The new pair in SPLIT QUERIES was `/` against `/browse` on "riftbound card prices" and its
+variants (about 3,200 impressions a month, both near position 8). `/browse`'s title ("… — Compare Prices") and description ("live prices
+compared") were asking for the homepage's query. The title is now "Riftbound Card List — Every Card, Filterable" and the description
+names what the page is (the card list, its filters, the six markets); prices stay on the page, the snippet just stops competing. Google
+clicks over the same window: about 215 a day in late October, 90–130 a day in November, so the site is below its launch-week level, not
+above it; the folds are still being reindexed (the old heartsteel URL still shows 68 impressions). Next read in mid-December.
