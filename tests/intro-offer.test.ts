@@ -61,7 +61,7 @@ test("the trial is OFF (owner, 2026-12-03; was a free 14 days from 2026-11-05), 
   assert.equal(PREMIUM_TRIAL_FEE_CENTS, 0);
   assert.equal(premiumTrialEnabled(), false);
   const cfg = read("src/lib/trial-config.ts");
-  assert.match(cfg, /export const PREMIUM_TRIAL_DAYS = 0;/, "hard off: the environment value is not read");
+  assert.match(cfg, /export const PREMIUM_TRIAL_DAYS: number = 0;/, "hard off: the environment value is not read");
   assert.match(cfg, /parseTrialFeeCents\(process\.env\.PREMIUM_TRIAL_FEE_CENTS\)/);
   assert.match(read("src/lib/premium.ts"), /export \{ PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS,/, "premium.ts is where every server caller imports them from");
   // Checkout adds trial_period_days only for a trial-eligible account, which
