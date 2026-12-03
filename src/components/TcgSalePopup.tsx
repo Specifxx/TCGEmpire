@@ -13,10 +13,11 @@
 // After the sale (owner, 2026-11-28: "keep the banners going and the pop-ups going"), the same card keeps its slot all year with
 // the offer calendar's words (lib/offer-calendar.ts): the season and TCGplayer's own standing offer, never an invented discount.
 // It is still once a visit, never while typing, and its ✕ keeps it away for OFFER_CLOSE_DAYS.
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import { BF_MODE, BF_PHASE_LABEL, bfHref, bfPhase, formatCountdown, lastChanceOn, type BfPhase } from "@/lib/bf-mode";
 import { OFFER_CLOSE_DAYS, OFFER_PHASE_SHORT, offerCalendarOn, tcgOfferCopy, offerPhase, type OfferPhase } from "@/lib/offer-calendar";
 import { tcgSaleOn } from "@/components/TcgSaleChip";
+import { MIN_TILES, loadPopupEbay, popupArm, popupClick, popupShown, usePopupMarket, type PopupTile } from "@/lib/popup-ab";
 
 export const OPEN_AFTER_MS = 9000;
 export const QUIET_MS = 5000;
@@ -85,6 +86,10 @@ export function TcgSalePopup({
   const [offer, setOffer] = useState<OfferPhase | null>(null);
   const [last, setLast] = useState(false);
   const [left, setLeft] = useState(0);
+  // The advertiser test (lib/popup-ab.ts): "ebay" swaps the card's body for live eBay listings; any other value is TCGplayer's card.
+  const [arm, setArm] = useState("tcg");
+  const [tiles, setTiles] = useState<PopupTile[]>([]);
+  const market = usePopupMarket();
   useEffect(() => {
     const live = (t: number) => tcgSaleOn(t) || offerCalendarOn(t);
     if (!live(Date.now())) return;
@@ -93,16 +98,36 @@ export function TcgSalePopup({
     window.addEventListener("keydown", onKey, { capture: true, passive: true });
     window.addEventListener("input", onKey, { capture: true, passive: true });
     let timer = 0;
+    // The eBay arm's listings are read once, before the card is due, so a thin market falls back to TCGplayer's card unseen.
+    let ebay: PopupTile[] | null = null;
+    let asked = false;
+    let dead = false;
     const tryOpen = () => {
       const now = Date.now();
-      if (!live(now)) return;
+      if (dead || !live(now)) return;
       if (typingTarget(document.activeElement) || now - lastKey < QUIET_MS || document.querySelector("dialog[open]")) {
         timer = window.setTimeout(tryOpen, 2000);
         return;
       }
       const sale = tcgSaleOn(now);
       const isLast = sale && lastChanceOn(now);
+      if (!isLast && !asked && popupArm(now) === "ebay") {
+        asked = true;
+        void loadPopupEbay(market).then((t) => {
+          ebay = t;
+          tryOpen();
+        });
+        return;
+      }
+      if (asked && ebay === null) return;
       if (!claimSlot(slotKey, sale, isLast)) return;
+      // The final-day card is TCGplayer's sale and is never part of the test.
+      const want = isLast ? "tcg" : popupArm(now);
+      const use = want === "ebay" && ebay && ebay.length >= MIN_TILES;
+      const shown = want === "ebay" && !use ? "ebay_empty" : want;
+      setArm(use ? "ebay" : "tcg");
+      setTiles(use ? ebay!.slice(0, 4) : []);
+      if (!isLast) popupShown(shown, market);
       setOffer(sale ? null : offerPhase(now));
       setPhase(bfPhase(now));
       setLast(isLast);
@@ -111,11 +136,12 @@ export function TcgSalePopup({
     };
     timer = window.setTimeout(tryOpen, lastChanceOn(Date.now()) ? LAST_CHANCE_OPEN_MS : OPEN_AFTER_MS);
     return () => {
+      dead = true;
       window.clearTimeout(timer);
       window.removeEventListener("keydown", onKey, { capture: true });
       window.removeEventListener("input", onKey, { capture: true });
     };
-  }, [slotKey]);
+  }, [slotKey, market]);
   useEffect(() => {
     if (!open) return;
     const esc = (e: KeyboardEvent) => e.key === "Escape" && close();
@@ -176,6 +202,79 @@ export function TcgSalePopup({
     setOpen(false);
   }
   if (!open) return null;
+  const onCardClick = (e: ReactMouseEvent) => {
+    const a = (e.target as Element | null)?.closest?.("a") ?? null;
+    if (a) popupClick(last ? "tcg" : arm, a as HTMLAnchorElement, market);
+  };
+  if (arm === "ebay" && !last && tiles.length >= MIN_TILES) {
+    // THE eBAY ARM (lib/popup-ab.ts): the Christmas card's calm look, but live eBay listings from the site's own day-old eBay data.
+    // Labelled Ad, every link rel sponsored; it claims nothing about price beyond each listing's own, and no "cheapest" or discount.
+    const xmas = offer === "christmas" || offer === "greenMonday" || offer === "lastOrders";
+    return (
+      <aside
+        data-tcg-sale-popup=""
+        data-tcg-offer={offer ?? undefined}
+        data-pop-arm="ebay"
+        role="dialog"
+        aria-modal="false"
+        aria-label="Live eBay listings (ad)"
+        onClick={onCardClick}
+        style={{
+          position: "fixed",
+          zIndex: 60,
+          left: "max(12px, env(safe-area-inset-left))",
+          right: "max(12px, env(safe-area-inset-right))",
+          bottom: "max(12px, env(safe-area-inset-bottom))",
+          maxWidth: 520,
+          maxHeight: "calc(100vh - 24px)",
+          overflowY: "auto",
+          marginLeft: "auto",
+          background: "#ffffff",
+          color: "#18181b",
+          border: "1px solid #e4e4e7",
+          borderTop: "4px solid #166534",
+          borderRadius: 16,
+          boxShadow: "0 12px 40px rgba(15,23,42,.18)",
+          padding: "18px 20px 16px",
+          fontSize: 15,
+          lineHeight: 1.45,
+        }}
+      >
+        <button
+          type="button"
+          aria-label="Close the eBay listings"
+          onClick={close}
+          style={{ position: "absolute", top: 10, right: 10, width: 36, height: 36, borderRadius: 999, color: "#52525b", background: "transparent", fontSize: 16 }}
+        >
+          ✕
+        </button>
+        <p style={{ display: "flex", alignItems: "center", gap: 8, margin: 0, paddingRight: 36 }}>
+          <span style={{ background: "#dcfce7", color: "#166534", borderRadius: 6, padding: "2px 8px", fontSize: 12, fontWeight: 700 }}>
+            {xmas ? "Christmas gift ideas" : "Live listings"}
+          </span>
+          <span style={{ color: "#71717a", fontSize: 12 }}>Ad · eBay</span>
+        </p>
+        <p style={{ margin: "10px 0 4px", fontSize: 21, lineHeight: 1.25, fontWeight: 800 }}>{xmas ? "Gift ideas on eBay right now" : "On eBay right now"}</p>
+        <p style={{ margin: 0, color: "#3f3f46", fontSize: 14 }}>Real listings from our latest eBay check. Paid links: we may earn a commission.</p>
+        <div className="pop-ebay-grid" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8, margin: "14px 0 12px" }}>
+          {tiles.map((t) => (
+            <a key={t.key} href={t.href} target="_blank" rel="sponsored nofollow noopener" data-retailer="ebay_popup" data-page="sale_bar" data-surface="ebay_popup" data-card={t.key}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={t.image} alt={t.name} width={56} height={56} loading="lazy" />
+              <span className="pop-ebay-txt">
+                <b>{t.name}</b>
+                <span>{t.price} on eBay</span>
+              </span>
+            </a>
+          ))}
+        </div>
+        <a href={offerHref ?? dealsHref} style={{ color: "#1d4ed8", fontSize: 14, fontWeight: 600 }}>
+          Or compare store prices first →
+        </a>
+        <style>{`.pop-ebay-grid a{display:flex;align-items:center;gap:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:8px 10px;color:#18181b;text-decoration:none;min-width:0}.pop-ebay-grid a:hover{border-color:#166534;background:#f0fdf4}.pop-ebay-grid img{width:56px;height:56px;object-fit:contain;flex:none;border-radius:8px;background:#fff}.pop-ebay-txt{display:flex;flex-direction:column;gap:2px;min-width:0}.pop-ebay-txt b{font-size:13px;font-weight:700;color:#14532d;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.pop-ebay-txt span{font-size:12.5px;color:#52525b}`}</style>
+      </aside>
+    );
+  }
   if (last) {
     // Calm and big (owner, 2026-11-30: "way too salesy … get rid of all the flashing … don't make it red … make it a really big
     // pop-up, and make the colors more tame"; "it's not Black Friday, it's Cyber Monday"). Nothing moves or flashes, no red, no marquee: a large,
@@ -186,6 +285,7 @@ export function TcgSalePopup({
       <aside
         data-tcg-sale-popup=""
         data-tcg-last-chance=""
+        onClick={onCardClick}
         role="dialog"
         aria-modal="false"
         aria-label="Cyber Monday: TCGplayer's 10% store credit sale ends today"
@@ -248,6 +348,7 @@ export function TcgSalePopup({
         data-tcg-sale-popup=""
         data-tcg-offer={offer}
         data-tcg-gifts=""
+        onClick={onCardClick}
         role="dialog"
         aria-modal="false"
         aria-label={`TCGplayer: ${xmas.head}`}
@@ -306,6 +407,7 @@ export function TcgSalePopup({
       role="dialog"
       aria-modal="false"
       data-tcg-offer={offer ?? undefined}
+      onClick={onCardClick}
       aria-label={offer ? `TCGplayer: ${copy!.head}` : `TCGplayer ${BF_PHASE_LABEL[phase]} sale`}
       className="tcg-sale-popup"
       style={{
