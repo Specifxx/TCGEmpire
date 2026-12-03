@@ -137,8 +137,8 @@ export function BfModeBar({
           </span>
         </a>
         {/* The partner's paid link is the bar's button and our own page a plain underlined link (owner, 2026-12-01: "make the
-            see the deals underlined and the ad the actual button"). The "Ad" label stays inside the button. */}
-        {paid ? <span data-bar-ad="" className="text-xs sm:text-sm">{paid}</span> : null}
+            see the deals underlined and the ad the actual button"). The "Ad" disclosure is small fine print beside the button, never its text (owner, 2026-12-03). */}
+        {paid ? <span className="inline-flex items-center gap-1"><span data-bar-ad="" className="text-xs sm:text-sm">{paid}</span><span data-bar-ad-tag="" style={{ fontSize: 9, lineHeight: 1, letterSpacing: "0.05em", textTransform: "uppercase", color: "#64748b" }}>Ad</span></span> : null}
         {note ? <span data-bar-note="" className="basis-full text-xs" style={{ color: "#475569" }}>{note}</span> : null}
         <style>{`[data-bar-ad] a{display:inline-block;border-radius:9999px;padding:4px 14px;background:#16a34a;color:#fff!important;font-weight:800;text-decoration:none!important;line-height:1.3;box-shadow:0 1px 2px rgba(22,101,52,.25)}[data-bar-ad] a *{color:#fff!important}[data-bar-ad] a:hover{background:#15803d}`}</style>
       </div>

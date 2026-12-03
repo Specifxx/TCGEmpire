@@ -63,7 +63,7 @@ export function HolidayStrip({ today = new Date().toISOString().slice(0, 10) }: 
         events: RIFT_EVENTS,
         ad: (
           <OutboundLink href={affiliateUrl(tcgplayerSealed, "tcgplayer", "/offer-bar")} retailer="tcgplayer" country="us" kind="sealed" surface="bf_strip" pageType="sale_bar" className="underline underline-offset-2">
-            <span style={{ color: "#fff" }}>{TCGPLAYER_STANDING.short}</span> · Ad
+            <span style={{ color: "#fff" }}>{TCGPLAYER_STANDING.short}</span>
           </OutboundLink>
         ),
       }}
@@ -76,7 +76,7 @@ export function HolidayStrip({ today = new Date().toISOString().slice(0, 10) }: 
           retailer="tcgplayer" country="us" kind="sealed" surface="bf_strip" pageType="sale_bar"
           className="underline underline-offset-2"
         >
-          <span style={{ color: "#fff" }}>TCGplayer sale: 10% store credit on everything</span> · Ad
+          <span style={{ color: "#fff" }}>TCGplayer sale: 10% store credit on everything</span>
         </OutboundLink>
       }
     >
