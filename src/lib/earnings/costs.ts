@@ -64,6 +64,17 @@ const SEEDS: { seedKey: string; label: string; category: string; amountCents: nu
     note: "US$9.99 + US$1.00 tax on Vercel. Auto-renew off; expires 2027-11-28.",
   },
   {
+    // Bought on Vercel 2026-12-04 by the owner (TCG Release Dates SEO proof of concept); auto-renew off (owner: "dont auto renew").
+    seedKey: "domain-tcgreleasedates-com-2026",
+    label: "Domain tcgreleasedates.com (purchase)",
+    category: "Hosting",
+    amountCents: 1323,
+    currency: "USD",
+    startDay: "2026-12-04",
+    recurrence: "once",
+    note: "US$12.03 + US$1.20 estimated tax on Vercel. Auto-renew off; expires 2027-12-04.",
+  },
+  {
     // The owner's own card, kept for a RiftCompare giveaway prize (owner, 2026-11-30: giveaway cards and shipping are
     // marketing costs, at the cost paid, never the market value). Ledger: /mnt/project-files/finance/data/giveaways.csv.
     seedKey: "giveaway-lee-sin-centered-2026",
