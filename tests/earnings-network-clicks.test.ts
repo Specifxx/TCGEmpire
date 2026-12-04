@@ -130,3 +130,10 @@ test("Impact's date_display column is read as the day", () => {
   const rows = [{ date_display: "2026-12-01", Impressions: 0, Clicks: 42, Actions: 2 }];
   assert.deepEqual(clickDaysFromReport(rows, "tcgplayer"), [{ day: "2026-12-01", network: "tcgplayer", clicks: 42, orders: 2 }]);
 });
+
+test("tagged-only clicks are reported when most clicks are untagged", () => {
+  const r = { ...reported, days: [{ day: "2026-11-20", network: "tcgplayer" as const, clicks: 1000, orders: 10 }], tags: [{ day: "2026-11-20", network: "tcgplayer" as const, tag: "dex-us-card", clicks: 100, orders: 10 }, { day: "2026-11-20", network: "tcgplayer" as const, tag: "", clicks: 900, orders: 0 }] };
+  const lines = networkWeekLines(r, [{ key: "tcgplayer" as const, days: [], tags: undefined }], weeks);
+  assert.deepEqual(lines[0].tagged, [0, 100]);
+  assert.match(networkClicksText(lines, null, [], r), /tagged clicks only .*0 \| 100.*conversion on tagged clicks - \| 10\.0%.*90% of last week's clicks were untagged/);
+});

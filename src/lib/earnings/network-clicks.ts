@@ -365,6 +365,8 @@ export interface NetworkWeekLine {
   orders: number[];
   /** Display-currency cents earned. */
   cents: number[];
+  /** Clicks that carried one of our tags (the rest are untagged: bots, crawlers, links outside our sites). 0s when the network has no per-tag read. */
+  tagged: number[];
 }
 
 /** Clicks, orders and earnings per whole week for each network that has clicks or earnings. Pure. */
@@ -372,13 +374,18 @@ export function networkWeekLines(clicks: ReportedClicks | null, sources: readonl
   const wi = (day: string) => weeks.findIndex((w) => day >= w.start && day <= w.end);
   const out: NetworkWeekLine[] = [];
   for (const network of CLICK_NETWORKS) {
-    const line: NetworkWeekLine = { network, label: NETWORK_LABEL[network], clicks: weeks.map(() => 0), orders: weeks.map(() => 0), cents: weeks.map(() => 0) };
+    const line: NetworkWeekLine = { network, label: NETWORK_LABEL[network], clicks: weeks.map(() => 0), orders: weeks.map(() => 0), cents: weeks.map(() => 0), tagged: weeks.map(() => 0) };
     for (const d of clicks?.days ?? []) {
       if (d.network !== network) continue;
       const i = wi(d.day);
       if (i < 0) continue;
       line.clicks[i] += d.clicks;
       line.orders[i] += d.orders;
+    }
+    for (const t of clicks?.tags ?? []) {
+      if (t.network !== network || !t.tag) continue;
+      const i = wi(t.day);
+      if (i >= 0) line.tagged[i] += t.clicks;
     }
     const src = sources.find((s) => s.key === network);
     for (const d of src?.days ?? []) {
@@ -438,6 +445,11 @@ export function networkClicksText(lines: readonly NetworkWeekLine[], tracked: re
     const conv = l.clicks.map((c, i) => (c > 0 ? `${((l.orders[i] / c) * 100).toFixed(1)}%` : "-"));
     out.push(`  ${l.label}: clicks ${l.clicks.join(" | ")} ${pct(l.clicks[n - 1], l.clicks[n - 2])}`.trimEnd());
     out.push(`    orders ${l.orders.join(" | ")}; conversion (orders/clicks) ${conv.join(" | ")}; earnings per click ${epc.join(" | ")}`);
+    // Untagged clicks (Impact counts every hit on a link, bots included) swamp the headline for TCGplayer: say the tagged-only view too.
+    if (l.tagged.some(Boolean) && l.tagged[n - 1] < l.clicks[n - 1] * 0.8) {
+      const tconv = l.tagged.map((c, i) => (c > 0 ? `${((l.orders[i] / c) * 100).toFixed(1)}%` : "-"));
+      out.push(`    tagged clicks only (carry one of our tags) ${l.tagged.join(" | ")} ${pct(l.tagged[n - 1], l.tagged[n - 2])}; conversion on tagged clicks ${tconv.join(" | ")}; ${Math.round(100 - (l.tagged[n - 1] / Math.max(1, l.clicks[n - 1])) * 100)}% of last week's clicks were untagged`);
+    }
     const t30 = trackedFor(tracked, l.network, 30);
     const net30 = l.clicks.slice(-4).reduce((a, b) => a + b, 0);
     if (t30 != null && t30 > 0) {
