@@ -1,0 +1,15 @@
+{
+ "v": 1,
+ "at": "2026-12-04T08:11:20Z",
+ "site": "scentcompare",
+ "kind": "suggest-store",
+ "page": "/stores",
+ "product": null,
+ "store": "TEST - ignore (Claude check 4 Dec)",
+ "storeUrl": "example.com",
+ "region": null,
+ "shown": null,
+ "actual": null,
+ "issue": null,
+ "note": "TEST submission from the suggest-a-store check, please ignore"
+}
