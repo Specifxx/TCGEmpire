@@ -2,7 +2,7 @@
 // by affiliate tag, health, and the owner's open steps. PURE (buildHqRows); the
 // loader is lib/hq/load.ts. DECISIONS.md, "Empire HQ and the one Monday report".
 import type { Severity } from "../ops/types";
-import { addDays } from "../earnings/core";
+import { addDays, toDisplay, type SourceResult } from "../earnings/core";
 import type { SiteRow } from "../earnings/sites";
 import { GROWTH_TARGETS } from "../admin-growth";
 import { HQ_SITES, normaliseHost, siteForTag, type HqSite } from "./sites";
@@ -121,4 +121,34 @@ export function familyTotals(rows: readonly HqRow[]): { sisters: Week; rift: Wee
   };
   const w = (pick: (r: HqRow) => boolean): Week => ({ last7: add(pick, "last7"), prev7: add(pick, "prev7") });
   return { sisters: w((r) => !r.site.rift), rift: w((r) => !!r.site.rift), all: w(() => true) };
+}
+
+/** Which Amazon store each currency is (one store per currency in Associates). */
+export const AMAZON_STORE: Record<string, string> = { USD: "US", AUD: "AU", CAD: "CA", GBP: "UK", EUR: "DE" };
+
+export interface AmazonWeek {
+  /** Display cents (AUD), last 7 full days and the 7 before; null when Amazon has no figures. */
+  earned: Week;
+  /** Last 7 days per store, in the store's own currency (minor units), biggest first. */
+  stores: { store: string; currency: string; cents: number }[];
+  /** The newest day any store's saved report has earnings for. */
+  through: string | null;
+}
+
+/**
+ * Amazon Associates for HQ (owner, 2026-12-04: "get the amazon earnings on the dashboard"). Its one shared
+ * tracking ID serves every site, so it is its own row, never split into a site's Earned column: the figures
+ * are only what the daily Chrome read of each store's Reports page saved on /admin/earnings, never an estimate.
+ */
+export function amazonWeek(sources: readonly SourceResult[] | null, last: [string, string], prev: [string, string], display = "AUD"): AmazonWeek | null {
+  const amz = sources?.find((s) => s.key === "amazon");
+  if (!amz || amz.status !== "ok" || amz.days.length === 0) return null;
+  const sum = ([from, to]: [string, string]) => amz.days.filter((d) => d.day >= from && d.day <= to).reduce((n, d) => n + toDisplay(d.cents, d.currency, display), 0);
+  const per = new Map<string, number>();
+  for (const d of amz.days) if (d.day >= last[0] && d.day <= last[1]) per.set(d.currency, (per.get(d.currency) ?? 0) + d.cents);
+  const stores = [...per].filter(([, c]) => c !== 0).map(([currency, cents]) => ({ store: AMAZON_STORE[currency] ?? currency, currency, cents }));
+  stores.sort((a, b) => toDisplay(b.cents, b.currency, display) - toDisplay(a.cents, a.currency, display));
+  const through = amz.days.filter((d) => d.cents !== 0).reduce<string | null>((m, d) => (!m || d.day > m ? d.day : m), null);
+  const first = amz.days.reduce<string | null>((m, d) => (!m || d.day < m ? d.day : m), null);
+  return { earned: { last7: sum(last), prev7: first && first <= prev[0] ? sum(prev) : null }, stores, through };
 }

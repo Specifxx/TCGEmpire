@@ -253,3 +253,26 @@ test("Lorcana/Gundam/YGO/Cyberpunk: the eBay state file is judged on fresh price
   assert.equal(judgeEbayState(null, NOW)[0].severity, "unknown");
   for (const k of ["gundam", "lorcana", "ygo", "cyberpunk"]) assert.ok(site(k).coverage);
 });
+
+test("Amazon is its own HQ row: saved report figures only, per store in its own currency", async () => {
+  const { amazonWeek } = await import("../src/lib/hq/view");
+  const src = (days: { day: string; currency: string; cents: number }[]) => [{ key: "amazon" as const, status: "ok" as const, days, fetchedAt: 0 }];
+  assert.equal(amazonWeek(null, ["2026-11-27", "2026-12-03"], ["2026-11-20", "2026-11-26"]), null);
+  assert.equal(amazonWeek([{ key: "amazon", status: "not-configured", days: [], fetchedAt: 0 }], ["2026-11-27", "2026-12-03"], ["2026-11-20", "2026-11-26"]), null);
+  const a = amazonWeek(
+    src([
+      { day: "2026-11-20", currency: "USD", cents: 500 },
+      { day: "2026-11-28", currency: "USD", cents: 1000 },
+      { day: "2026-12-01", currency: "AUD", cents: 2000 },
+      { day: "2026-12-02", currency: "GBP", cents: 300 },
+      { day: "2026-12-03", currency: "CAD", cents: 0 },
+    ]),
+    ["2026-11-27", "2026-12-03"],
+    ["2026-11-20", "2026-11-26"],
+  )!;
+  assert.deepEqual(a.stores.map((s) => `${s.store} ${s.cents}`), ["AU 2000", "US 1000", "UK 300"]);
+  assert.equal(a.through, "2026-12-02");
+  assert.ok(a.earned.last7! > 2000 && a.earned.prev7! > 0);
+  // Reports that start inside the week before cannot be compared with it.
+  assert.equal(amazonWeek(src([{ day: "2026-11-28", currency: "USD", cents: 1 }]), ["2026-11-27", "2026-12-03"], ["2026-11-20", "2026-11-26"])!.earned.prev7, null);
+});
