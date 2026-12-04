@@ -1006,6 +1006,7 @@ export const TAG_NAMES: Record<string, string> = {
   motor: "MotorCompare",
   tcgprices: "TCG Prices",
   brick: "BrickCompare (LEGO)",
+  tcgsdb: "TCG Singles DB",
   // Amazon tracking IDs several sites share (lib/earnings/amazon.ts).
   amazon: "Amazon, shared ID (several sites)",
 };

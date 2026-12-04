@@ -37,6 +37,8 @@ export interface CostLine {
   entry?: CostEntry & { note: string | null };
   /** Vercel only: the same charges per project, for cost per site. */
   projects?: ProjectCharge[];
+  /** Vercel only: the teams the billing API read ("main", then each extra team's slug). */
+  teams?: string[];
 }
 
 const SEEDS: { seedKey: string; label: string; category: string; amountCents: number; currency: string; startDay: string; recurrence: CostRecurrence; note: string }[] = [
@@ -150,6 +152,38 @@ async function anthropicLine(fresh: boolean, stored: Map<string, StoredLine>): P
 // a few MB. The token needs only a Billing (or Viewer-like) role on the team.
 export const VERCEL_DAYS = 120;
 
+// The owner's second Vercel team (On Devil: CamCompare, 88risers, rockup) bills its own Pro plan and seat
+// (owner, 2026-12-04: "add my vercel costs to the dashboard"). VERCEL_EXTRA_TEAMS names each extra team as
+// `slug=team_…`, comma-separated; it is read with VERCEL_EXTRA_BILLING_TOKEN, else the main token (a token
+// scoped to one team gets a 403 on another: that team is then reported and its hand entries keep counting).
+export function extraVercelTeams(env: string | undefined): { slug: string; id: string }[] {
+  return (env ?? "")
+    .split(",")
+    .map((x) => x.trim())
+    .filter(Boolean)
+    .map((x) => {
+      const [a, b] = x.includes("=") ? x.split("=") : ["", x];
+      const id = (b ?? "").trim();
+      return { slug: (a || id).trim().toLowerCase(), id };
+    })
+    .filter((t) => /^team_[A-Za-z0-9]+$/.test(t.id));
+}
+
+async function teamCharges(team: string, token: string, from: string, today: string): Promise<ProjectCharge[]> {
+  const perWindow = await mapLimit(windows(from, today, 31), 4, async ([a, b]) => {
+    const q = new URLSearchParams({ teamId: team, from: `${a}T00:00:00Z`, to: `${addDays(b, 1)}T00:00:00Z` });
+    const r = await fetch(`https://api.vercel.com/v1/billing/charges?${q}`, {
+      headers: { Authorization: `Bearer ${token}`, "Accept-Encoding": "gzip" },
+      cache: "no-store",
+      signal: AbortSignal.timeout(25_000),
+    });
+    const text = await r.text();
+    if (!r.ok) throw new Error(`${r.status} ${text.slice(0, 160).replace(/\s+/g, " ")}`);
+    return vercelCharges(text);
+  });
+  return perWindow.flat();
+}
+
 async function vercelLine(fresh: boolean, stored: Map<string, StoredLine>): Promise<StoredLine> {
   const base = { key: "vercel", label: "Vercel (per project)", category: "Hosting" };
   const token = process.env.VERCEL_BILLING_TOKEN;
@@ -165,24 +199,41 @@ async function vercelLine(fresh: boolean, stored: Map<string, StoredLine>): Prom
   return autoLine("cost:vercel", base, fresh, stored, async () => {
     const today = dayIn(Date.now(), "UTC");
     const from = addDays(today, -(VERCEL_DAYS - 1));
-    const perWindow = await mapLimit(windows(from, today, 31), 4, async ([a, b]) => {
-      const q = new URLSearchParams({ teamId: team, from: `${a}T00:00:00Z`, to: `${addDays(b, 1)}T00:00:00Z` });
-      const r = await fetch(`https://api.vercel.com/v1/billing/charges?${q}`, {
-        headers: { Authorization: `Bearer ${token}`, "Accept-Encoding": "gzip" },
-        cache: "no-store",
-        signal: AbortSignal.timeout(25_000),
-      });
-      const text = await r.text();
-      if (!r.ok) throw new Error(`${r.status} ${text.slice(0, 160).replace(/\s+/g, " ")}`);
-      return vercelCharges(text);
-    });
-    const projects: ProjectCharge[] = perWindow.flat();
-    return { days: projectDays(projects), projects, detail: `Last ${VERCEL_DAYS} days from the billing API (domains excluded: enter those by hand).` };
+    const projects: ProjectCharge[] = await teamCharges(team, token, from, today);
+    const teams = ["main"];
+    const notes: string[] = [];
+    for (const extra of extraVercelTeams(process.env.VERCEL_EXTRA_TEAMS)) {
+      try {
+        projects.push(...(await teamCharges(extra.id, process.env.VERCEL_EXTRA_BILLING_TOKEN || token, from, today)));
+        teams.push(extra.slug);
+      } catch (e) {
+        console.error(`[costs] vercel team ${extra.slug} failed:`, e);
+        notes.push(`team ${extra.slug} not read (${e instanceof Error ? scrubSecrets(e.message).slice(0, 80) : "failed"}): its hand entries count`);
+      }
+    }
+    projects.sort((a, b) => a.day.localeCompare(b.day) || a.project.localeCompare(b.project));
+    const read = teams.length > 1 ? `${teams.length} teams (${teams.join(", ")})` : "the main team";
+    return {
+      days: projectDays(projects),
+      projects,
+      teams,
+      detail: `Last ${VERCEL_DAYS} days from the billing API, ${read} (domains excluded: enter those by hand)${notes.length ? `; ${notes.join("; ")}` : ""}.`,
+    };
   });
 }
 
-/** A hand-entered Vercel invoice (not a domain) that the billing API now covers from `from` on. */
-export const isVercelInvoice = (label: string) => /\bvercel\b/i.test(label) && !/domain/i.test(label);
+/**
+ * A hand-entered Vercel invoice (not a domain) that the billing API now covers from `from` on, when the API
+ * read its team. An entry naming another team ("Vercel invoice On Devil team …") belongs to that team; any
+ * other belongs to the main team.
+ */
+export function isVercelInvoice(label: string, teamsRead: readonly string[] = ["main"]): boolean {
+  if (!/\bvercel\b/i.test(label) || /domain/i.test(label)) return false;
+  const squashed = label.toLowerCase().replace(/[^a-z0-9]+/g, "");
+  const other = extraVercelTeams(process.env.VERCEL_EXTRA_TEAMS).find((t) => squashed.includes(t.slug.replace(/[^a-z0-9]+/g, "")));
+  const named = other?.slug ?? (/on[\s-]?devil/i.test(label) ? "on-devil" : "main");
+  return teamsRead.includes(named);
+}
 
 /** Every cost line: the automatic ones, then each live entry (oldest start first). */
 export async function loadCosts(fresh = false): Promise<CostLine[]> {
@@ -207,7 +258,7 @@ export async function loadCosts(fresh = false): Promise<CostLine[]> {
   const entries: CostLine[] = rows.map((r) => {
     const entry = { ...r, recurrence: (["once", "monthly", "yearly"].includes(r.recurrence) ? r.recurrence : "once") as CostRecurrence };
     let days = expandCost(entry, today);
-    if (apiFrom && isVercelInvoice(r.label)) days = days.filter((d) => d.day < apiFrom);
+    if (apiFrom && isVercelInvoice(r.label, vercel.teams ?? ["main"])) days = days.filter((d) => d.day < apiFrom);
     const site = siteForLabel(r.label);
     if (site) days = days.map((d) => ({ ...d, site }));
     return { key: `entry:${r.id}`, label: r.label, category: r.category, status: "ok" as const, days, entry };

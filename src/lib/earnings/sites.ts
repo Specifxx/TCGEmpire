@@ -78,6 +78,9 @@ export const SITES: { key: string; label: string; project: RegExp }[] = [
   { key: "bandai", label: "BandaiCompare", project: /bandai/ },
   { key: "tcgprices", label: "TCG Prices", project: /tcgprices|tcgcompare/ },
   { key: "brick", label: "BrickCompare", project: /brickcompare/ },
+  // tcgprices.app/singles since 2026-12-01; its own Vercel project, tags (tcgsdb-…) and tcgsinglesdb.com domain
+  // (owner, 2026-12-04: "tcg singles db domain is missing").
+  { key: "tcgsdb", label: "TCG Singles DB", project: /tcgsinglesdb|tcgsdb/ },
 ];
 export const SHARED = "shared";
 
