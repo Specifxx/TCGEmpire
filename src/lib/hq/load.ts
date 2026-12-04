@@ -11,7 +11,7 @@ import { addDays, dayIn } from "../earnings/core";
 import { siteLedger, span } from "../earnings/sites";
 import { healthFromReport, parseHqSnapshot, type SiteHealth } from "./status";
 import { loadSteps, parseDone, stepViews, STEPS_DONE_KEY, type StepView } from "./owner-steps";
-import { buildHqRows, familyTotals, gscWeeks, type GscSnapshot, type HqRow } from "./view";
+import { amazonWeek, buildHqRows, familyTotals, gscWeeks, type AmazonWeek, type GscSnapshot, type HqRow } from "./view";
 
 export const HQ_SNAPSHOT_KEY = "hq:sites";
 
@@ -24,6 +24,8 @@ export interface Hq {
   collectedAt: string | null;
   earningsDays: [string, string];
   costsConnected: boolean;
+  /** Amazon Associates' shared tracking ID, its own row (not in any site's Earned); null without figures. */
+  amazon?: AmazonWeek | null;
   errors: string[];
 }
 
@@ -66,5 +68,5 @@ export async function loadHq(fresh = false): Promise<Hq> {
 
   const views = stepViews(steps, parseDone(get(STEPS_DONE_KEY)));
   const hqRows = buildHqRows({ gsc, ledgerLast, ledgerPrev, costsConnected, health, steps: views });
-  return { rows: hqRows, totals: familyTotals(hqRows), steps: views, gscEnd: gsc.end, collectedAt: snap?.at ?? null, earningsDays: [from, to], costsConnected, errors };
+  return { rows: hqRows, totals: familyTotals(hqRows), steps: views, gscEnd: gsc.end, collectedAt: snap?.at ?? null, earningsDays: [from, to], costsConnected, amazon: amazonWeek(sources, [from, to], [pFrom, pTo]), errors };
 }

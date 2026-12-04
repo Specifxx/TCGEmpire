@@ -36,6 +36,7 @@ export const metadata: Metadata = {
 const DOT: Record<Severity, string> = { ok: "bg-brand-400", warn: "bg-gold", crit: "bg-rose-500", unknown: "bg-slate-600" };
 const WORD: Record<Severity, string> = { ok: "OK", warn: "Heads up", crit: "Needs action", unknown: "Not checked" };
 const money = (c: number | null) => (c == null ? "–" : formatMoney(c, "AUD"));
+const amazonStores = (xs: readonly { store: string; currency: string; cents: number }[]) => xs.map((x) => `${x.store} ${formatMoney(x.cents, x.currency)}`).join(" · ");
 const n = (v: number | null) => (v == null ? "–" : v.toLocaleString("en-AU"));
 
 function Change({ w }: { w: Week }) {
@@ -186,10 +187,27 @@ export default async function HqPage({ searchParams }: { searchParams: { key?: s
                 </td>
               </tr>
             ))}
+            {hq.amazon && (
+              <tr className="border-t border-ink-800 align-top">
+                <td className="py-2 pr-3">
+                  <a href="/admin/earnings" className="font-semibold text-slate-100 hover:underline">Amazon Associates</a>
+                  <div className="text-[11px] text-slate-500">one shared tracking ID, every site</div>
+                </td>
+                <td className="py-2 pr-3 text-right text-slate-500">–</td>
+                <td className="py-2 pr-3" />
+                <td className="py-2 pr-3 text-right text-slate-200">{money(hq.amazon.earned.last7)}</td>
+                <td className="py-2 pr-3 text-right text-slate-400">{money(hq.amazon.earned.prev7)}</td>
+                {hq.costsConnected && <td className="py-2 pr-3 text-right text-slate-500">–</td>}
+                <td className="py-2 text-xs text-slate-400">
+                  {amazonStores(hq.amazon.stores) || "No sales in these 7 days."}
+                  {hq.amazon.through && <div className="mt-0.5 text-[11px] text-slate-500">Reports read to {hq.amazon.through}; Amazon shows a day once its items ship.</div>}
+                </td>
+              </tr>
+            )}
           </tbody>
         </table>
         <p className="mt-2 text-[11px] text-slate-500">
-          Earnings: eBay and TCGplayer by each link&apos;s tag; Stripe and ads count to RiftCompare; untagged sales (mostly the eBay app) are on /admin/earnings.
+          Earnings: eBay and TCGplayer by each link&apos;s tag; Amazon on its own row (one tracking ID for every site, from each store&apos;s Reports page, read daily); Stripe and ads count to RiftCompare; untagged sales (mostly the eBay app) are on /admin/earnings.
           {hq.costsConnected ? "" : " Vercel cost per site appears once the billing token is set (a step above)."} Health: each site&apos;s own monitor, or for a site without one, its home page and import jobs.
         </p>
       </section>

@@ -20,6 +20,9 @@ export const WEEKLY_SUBJECT_PREFIX = "Empire weekly";
 const COLOR: Record<Severity, string> = { ok: "#34d17e", warn: "#eab308", crit: "#ef4444", unknown: "#6b7585" };
 const WORD: Record<Severity, string> = { ok: "OK", warn: "Heads up", crit: "Needs action", unknown: "Not checked" };
 const money = (c: number | null) => (c == null ? "–" : formatMoney(c, "AUD"));
+/** Amazon's 7 days per store in each store's own currency, and how far its reports reach. */
+export const amazonLine = (a: NonNullable<Hq["amazon"]>) =>
+  `${a.stores.map((x) => `${x.store} ${formatMoney(x.cents, x.currency)}`).join(" · ") || "no sales in these 7 days"}${a.through ? ` (reports to ${a.through})` : ""}`;
 const n = (v: number | null) => (v == null ? "–" : v.toLocaleString("en-US"));
 const pct = (p: number | null) => (p == null ? "" : `${p > 0 ? "+" : ""}${p}%`);
 const plural = (k: number, w: string) => `${k} ${w}${k === 1 ? "" : "s"}`;
@@ -157,6 +160,7 @@ export function buildWeeklyEmail(x: WeeklyInput): { subject: string; html: strin
     const top = r.health.problems[0];
     inner += `<tr><td style="${cell}"><strong style="color:#e6ebf2">${esc(r.site.label)}</strong></td><td style="${num}">${n(r.clicks.last7)} <span style="color:#6b7585">${esc(pct(r.clicksPct))}</span>${mark}</td><td style="${num}">${esc(money(r.earned.last7))}</td>${x.buyClicks ? `<td style="${num}">${esc(visitorsCell(x.buyClicks.get(r.site.key)))}</td><td style="${num}">${esc(buyCell(x.buyClicks.get(r.site.key)))}</td>` : ""}${x.networks ? `<td style="${num}">${esc(paidCell(x.networks.get(r.site.key), x.buyClicks?.get(r.site.key)?.clicks))}</td>` : ""}<td style="${cell}"><span style="color:${COLOR[r.health.severity]}">●</span> ${esc(top ? `${top.name}: ${top.detail}` : r.health.summary)}</td></tr>`;
   }
+  if (hq.amazon) inner += `<tr><td style="${cell}"><strong style="color:#e6ebf2">Amazon Associates</strong><br/><span style="font-size:11px;color:#6b7585">shared ID, every site</span></td><td style="${num}">–</td><td style="${num}">${esc(money(hq.amazon.earned.last7))}</td>${x.buyClicks ? `<td style="${num}">–</td><td style="${num}">–</td>` : ""}${x.networks ? `<td style="${num}">–</td>` : ""}<td style="${cell}">${esc(amazonLine(hq.amazon))}</td></tr>`;
   inner += `</table></td></tr>`;
   inner += `<tr><td style="padding:4px 32px;font-size:11px;color:#6b7585">Clicks: Google, this week vs last (✓ met the target: sisters +${GROWTH_TARGETS.sisters.pct}%, RiftCompare hold). Earned: eBay and TCGplayer by tag, Stripe and ads on RiftCompare, AUD incl. pending.${x.buyClicks ? " Visitors: daily visitors summed (Vercel Web Analytics). Buy clicks: visitors leaving for a store, eBay, TCGplayer or Amazon (Vercel buy_click events), and per 100 visitors." : ""}${x.networks ? " To who pays: those clicks to TCGplayer, eBay, Amazon and the stores we joined on Awin, and their share; the rest went to stores that pay us nothing." : ""}${hq.costsConnected ? "" : " Vercel cost per site is not connected yet."}</td></tr>`;
 
@@ -216,6 +220,7 @@ export function buildWeeklyEmail(x: WeeklyInput): { subject: string; html: strin
       const top = r.health.problems[0];
       return `  ${r.site.label}: ${n(r.clicks.last7)} clicks ${pct(r.clicksPct)}${r.met == null ? "" : r.met ? " ✓" : " ✗"} · ${money(r.earned.last7)}${x.buyClicks ? ` · visitors ${visitorsCell(x.buyClicks.get(r.site.key))} · buy clicks ${buyCell(x.buyClicks.get(r.site.key))}` : ""}${x.networks ? ` · to who pays ${paidCell(x.networks.get(r.site.key), x.buyClicks?.get(r.site.key)?.clicks)}` : ""} · [${WORD[r.health.severity]}] ${top ? `${top.name}: ${top.detail}` : r.health.summary}`;
     }),
+    ...(hq.amazon ? [`  Amazon Associates (shared ID, every site): ${money(hq.amazon.earned.last7)} · ${amazonLine(hq.amazon)}`] : []),
     ...(flagged.length ? ["", "RIFTCOMPARE CHECKS FLAGGED", ...flagged.map((r) => `  [${WORD[r.severity]}] ${r.title}: ${r.summary}`)] : []),
     ...(bingLines.length ? ["", "BING, PAGES INDEXED PER SITE", ...bingLines.map((l) => `  ${l}`)] : []),
     ...(submitLines.length ? ["", "BING URL SUBMISSION, SMALL SITES", ...submitLines.map((l) => `  ${l}`)] : []),

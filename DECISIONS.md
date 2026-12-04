@@ -27198,3 +27198,13 @@ So `offerBarDue` (lib/offer-calendar.ts) now decides whether the bar shows at al
 on a named sale day (Black Friday, Cyber Monday, Boxing Day), or, on a TCGplayer site, while TCGplayer's Christmas
 order-by date is still ahead. Any other day there is no bar. `offerBarPaid` allows the paid button only beside that
 order-by date. The TCGplayer sale card (pop-up) is unchanged. This replaces the 28 Nov rule that the bar runs all year.
+
+## 2026-12-04: Amazon Associates gets its own row on Empire HQ
+
+Owner, 2026-12-04 ("get the amazon earnings on the dashboard pls"). /admin/earnings already counted Amazon (the daily Chrome
+read of each store's Reports page, saved through the "Amazon figures" box), but Empire HQ's "Every site" table and the Monday
+report only showed earnings a tag ties to one site, and Amazon has one tracking ID shared by every site, so A$865 of the last
+30 days was invisible there. `amazonWeek` (lib/hq/view.ts) adds one "Amazon Associates" row: the last 7 days and the 7 before
+in AUD, each store's 7 days in its own currency (US, AU, CA, UK, DE) and the newest day the reports reach. It reads only the
+saved figures, never an estimate, and is never split into a site's Earned column (the clicks-based split stays an estimate on
+/admin/earnings only).
