@@ -81,6 +81,8 @@ export const SITES: { key: string; label: string; project: RegExp }[] = [
   // tcgprices.app/singles since 2026-12-01; its own Vercel project, tags (tcgsdb-…) and tcgsinglesdb.com domain
   // (owner, 2026-12-04: "tcg singles db domain is missing").
   { key: "tcgsdb", label: "TCG Singles DB", project: /tcgsinglesdb|tcgsdb/ },
+  // tcgreleasedates.com (owner, 2026-12-04): the SEO proof of concept, release calendar and pre-order prices; tags trd-….
+  { key: "trd", label: "TCG Release Dates", project: /tcgreleasedates|releasedates/ },
 ];
 export const SHARED = "shared";
 
