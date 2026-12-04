@@ -44,13 +44,12 @@ function repo(prevAgeHours: number) {
   return { builds, done: () => rmSync(dir, { recursive: true, force: true }) };
 }
 
-// Since 2026-12-04 there is NO gap (owner: "get rid of the limit"; "the daily price releases must always ignore the limits"):
-// on 3 Dec urgent code releases kept resetting the 12-hour gap and every site's price release was skipped. [deploy] still decides.
-test("no gap: a [deploy] commit builds right after the last production build; without [deploy] it never does", () => {
+// 2026-12-05: the 12-hour code gap is back (owner, decision card); price data commits always build.
+test("12h gap: a code [deploy] right after a build waits (urgent 8h); without [deploy] never builds", () => {
   const r = repo(0.1);
   try {
-    assert.equal(r.builds("feat: thing [deploy]"), true);
-    assert.equal(r.builds("hotfix [deploy] [urgent]"), true);
+    assert.equal(r.builds("feat: thing [deploy]"), false, "inside the 12h gap");
+    assert.equal(r.builds("hotfix [deploy] [urgent]"), false, "inside the 8h urgent gap");
     assert.equal(r.builds("feat: thing"), false, "no [deploy]: still skipped");
   } finally {
     r.done();
