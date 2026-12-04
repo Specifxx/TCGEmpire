@@ -120,9 +120,11 @@ export const HQ_SITES: HqSite[] = [
     monitor: null,
     jobs: [{ file: "refresh-prices.yml", label: "Price refresh", maxAgeH: 14 }],
   },
-  // TCG Release Dates (owner, 2026-12-04): SEO proof of concept. A private repository, so its Actions runs cannot be
-  // read with RiftCompare's token: only its home page is probed (its daily sync commits a [deploy] data release).
-  { key: "trd", label: "TCG Release Dates", url: "https://tcgreleasedates.com", host: "tcgreleasedates.com", repo: "tcgreleasedates", owner: "compare-empire", tags: ["trd"], monitor: null, jobs: [] },
+  // TCG Release Dates (owner, 2026-12-04): SEO proof of concept. Public since launch day; HQ watches its daily sync,
+  // whose data commit is the one [deploy] release a day.
+  { key: "trd", label: "TCG Release Dates", url: "https://tcgreleasedates.com", host: "tcgreleasedates.com", repo: "tcgreleasedates", owner: "compare-empire", tags: ["trd"], monitor: null,
+    jobs: [{ file: "sync.yml", label: "Daily prices", maxAgeH: 26 }],
+  },
   { key: "motor", label: "MotorCompare", url: "https://motorcompare.app", host: "motorcompare.app", repo: "motorcompare", tags: ["motor"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
   // A private repository: Actions runs cannot be read with RiftCompare's token, so only its home page is probed.
   { key: "ce", label: "Compare Empire", url: "https://compareempire.com", host: "compareempire.com", repo: "compareempiretake2", tags: ["ce"], monitor: null, jobs: [] },
