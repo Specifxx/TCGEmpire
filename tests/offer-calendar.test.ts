@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { BF_MODE, bfModeOn } from "../src/lib/bf-mode";
-import { TCG_OFFER_COPY, TCGPLAYER_STANDING, activeEvent, offerCalendarOn, offerPhase } from "../src/lib/offer-calendar";
+import { TCG_OFFER_COPY, TCGPLAYER_STANDING, activeEvent, offerCalendarOn, offerBarDue, offerBarPaid, offerPhase } from "../src/lib/offer-calendar";
 
 test("the offer calendar takes over the moment TCGplayer's sale ends, with no gap and no overlap", () => {
   const end = BF_MODE.end;
@@ -73,4 +73,22 @@ test("the named shopping days land on their own dates every year, and none is gu
   assert.equal(at("2026-11-30T23:30:00Z"), "christmas");
   const src = readFileSync("src/lib/offer-calendar.ts", "utf8");
   assert.doesNotMatch(src, /prime day"|click frenzy"|eofy"/i, "announced sales are site events, never guessed dates");
+});
+
+test("the offer bar shows only while something dated is true, and its paid button only beside TCGplayer's order-by date (owner, 2026-12-04)", () => {
+  const ms = (iso: string) => Date.parse(iso);
+  // A TCGplayer site before the order-by date: bar and button.
+  assert.equal(offerBarDue("christmas", false, true, ms("2026-12-05T12:00:00Z")), true);
+  assert.equal(offerBarPaid("christmas", false, true, ms("2026-12-05T12:00:00Z")), true);
+  // After it, an ordinary December day: no bar.
+  assert.equal(offerBarDue("lastOrders", false, true, ms("2026-12-15T12:00:00Z")), false);
+  assert.equal(offerBarDue("christmas", false, false, ms("2026-12-05T12:00:00Z")), false);
+  // A named sale day or a site's own event: the bar, without the paid button.
+  assert.equal(offerBarDue("boxingDay", false, false, ms("2026-12-26T12:00:00Z")), true);
+  assert.equal(offerBarPaid("boxingDay", false, true, ms("2026-12-26T12:00:00Z")), false);
+  assert.equal(offerBarDue("everyday", true, false, ms("2027-03-01T12:00:00Z")), true);
+  assert.equal(offerBarPaid("christmas", true, true, ms("2026-12-05T12:00:00Z")), false);
+  for (const p of ["everyday", "newYear", "afterChristmas", "valentines", "lunarNewYear", "singlesDay", "greenMonday"] as const)
+    assert.equal(offerBarDue(p, false, false, ms("2027-01-03T12:00:00Z")), false, p);
+  assert.match(readFileSync("src/components/BfModeBar.tsx", "utf8"), /offerBarDue\(/);
 });

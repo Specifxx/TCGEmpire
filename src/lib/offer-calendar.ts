@@ -189,6 +189,23 @@ export function tcgOrderByNote(phase: OfferPhase, now: number): string | null {
   return "Order on TCGplayer Direct by Thu 11 Dec for US Christmas delivery";
 }
 
+/**
+ * When the offer bar shows at all (owner, 2026-12-04, after the 3 Dec read: outside the sale the bar's paid button drew about one
+ * click per 1,000 visitors and A$0 in 30 days; its value was sending people to the deals page while a sale was on). The bar
+ * shows only while something dated is true: the site's own event, a named sale day (Black Friday, Cyber Monday, Boxing Day),
+ * or, on a TCGplayer site, TCGplayer's Christmas order-by date still ahead. Any other day there is no bar. PURE.
+ */
+export const OFFER_BAR_PHASES: readonly OfferPhase[] = ["blackFriday", "cyberMonday", "boxingDay"];
+
+export function offerBarDue(phase: OfferPhase, hasEvent: boolean, tcgplayer: boolean, now: number): boolean {
+  return hasEvent || OFFER_BAR_PHASES.includes(phase) || (tcgplayer && tcgOrderByNote(phase, now) !== null);
+}
+
+/** The partner's paid button rides the bar only beside TCGplayer's order-by date (a dated reason to click), never on its own. */
+export function offerBarPaid(phase: OfferPhase, hasEvent: boolean, tcgplayer: boolean, now: number): boolean {
+  return tcgplayer && !hasEvent && tcgOrderByNote(phase, now) !== null;
+}
+
 /** The card's copy for a season, with TCGplayer's order-by date around Christmas. */
 export function tcgOfferCopy(phase: OfferPhase, now: number): { head: string; line: string } {
   const base = TCG_OFFER_COPY[phase];

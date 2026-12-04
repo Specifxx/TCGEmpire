@@ -27185,3 +27185,16 @@ different rows (Shared, "Vercel project tcgsinglesdb", "TCGSDB").
   else the main token. A team the token cannot read is named in the line's detail and never fails the line.
 - A hand "Vercel invoice …" entry that names another team ("On Devil") gives way to the API only once the API has read THAT
   team; until then it counts, so the second team's plan is never missing and never counted twice.
+
+## 2026-12-04: The offer bar shows only on dated sale days
+
+Owner, 2026-12-04 ("yep lets change it then please"), after the 3 Dec read of the top bar. Over 30 days the bar's paid
+TCGplayer button drew about one click per 1,000 visitors (Dex 6 of 9,184 visitors in the sale and 4 of 5,977 after it,
+MTG 4 of 4,830 and 1 of 1,914, Rift 4 of 961 and OP 3 of 355 after it). Its tagged earnings were A$0. What the bar was
+worth came from sending visitors to the deals pages during the sale (Dex deal pages ~1,100 visitors with 287 buy
+clickers, MTG ~950 with 112), and that traffic fell away once the sale ended.
+
+So `offerBarDue` (lib/offer-calendar.ts) now decides whether the bar shows at all. It shows for the site's own event,
+on a named sale day (Black Friday, Cyber Monday, Boxing Day), or, on a TCGplayer site, while TCGplayer's Christmas
+order-by date is still ahead. Any other day there is no bar. `offerBarPaid` allows the paid button only beside that
+order-by date. The TCGplayer sale card (pop-up) is unchanged. This replaces the 28 Nov rule that the bar runs all year.

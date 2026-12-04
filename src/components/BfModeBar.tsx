@@ -12,6 +12,8 @@ import {
   OFFER_PHASE_SHORT,
   activeEvent,
   offerCalendarOn,
+  offerBarDue,
+  offerBarPaid,
   offerPhase,
   tcgOrderByNote,
   type OfferEvent,
@@ -41,7 +43,12 @@ type Shown = { kind: "bf"; phase: BfPhase } | { kind: "offer"; phase: OfferPhase
 
 function read(now: number, evergreen: EvergreenBar | undefined): Shown {
   if (bfModeOn(now)) return { kind: "bf", phase: bfPhase(now) };
-  if (evergreen && offerCalendarOn(now)) return { kind: "offer", phase: offerPhase(now), event: activeEvent(evergreen.events, now) };
+  if (evergreen && offerCalendarOn(now)) {
+    // Only while something dated is true (offerBarDue, owner 2026-12-04); any other day, no bar.
+    const phase = offerPhase(now);
+    const event = activeEvent(evergreen.events, now);
+    return offerBarDue(phase, Boolean(event), Boolean(evergreen.tcgplayer), now) ? { kind: "offer", phase, event } : { kind: "none" };
+  }
   return { kind: "none" };
 }
 
@@ -79,6 +86,8 @@ export function BfModeBar({
     on ? { kind: "bf", phase: serverPhase } : read(serverNow ?? Date.now(), evergreen),
   );
   const [closed, setClosed] = useState(false);
+  // The clock the paid button is judged by (offerBarPaid): the server's, then the browser's once mounted.
+  const [clock, setClock] = useState<number>(() => serverNow ?? Date.now());
   // TCGplayer's Christmas order-by date, read against the browser's clock only (never in the server HTML the CDN keeps).
   const [note, setNote] = useState<string | null>(null);
   // The final stretch of TCGplayer's sale (lib/bf-mode.ts lastChanceOn): the chip says "Cyber Monday · last day" (calm, no flashing: owner, 2026-11-30) on the sites that carry the sale link.
@@ -89,6 +98,7 @@ export function BfModeBar({
     // A page left open across either edge of the window re-reads the clock at that edge.
     const edge = [BF_MODE.lastChance, BF_MODE.end].find((t) => t > now);
     const edgeTimer = edge && edge - now < 2 ** 31 - 1 ? window.setTimeout(() => setLastChance(Boolean(ad) && lastChanceOn(Date.now())), edge - now + 50) : 0;
+    setClock(now);
     const s = read(now, evergreen);
     setShown(s);
     setNote(s.kind === "offer" && evergreen?.tcgplayer ? tcgOrderByNote(s.phase, now) : null);
@@ -113,7 +123,7 @@ export function BfModeBar({
   const words = offer ? offer.event?.title ?? evergreen!.title : title;
   const sub = offer ? (offer.event ? undefined : evergreen!.line) : line;
   const button = offer ? evergreen!.cta ?? "See the deals" : cta;
-  const paid = offer ? evergreen!.ad : ad;
+  const paid = offer ? (offerBarPaid(offer.phase, Boolean(offer.event), Boolean(evergreen!.tcgplayer), clock) ? evergreen!.ad : null) : ad;
   return (
     <div
       data-bf-mode={offer ? undefined : "on"}
