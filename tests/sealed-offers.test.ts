@@ -95,16 +95,16 @@ test("positioning (owner, 2026-12-02): eBay and TCGplayer are the first rows of 
   assert.match(src, /const isBest = l === best;/, "Best price stays on the cheapest row, whoever it is");
 });
 
-test("bigger quick-view ads (owner, 2026-12-02): pinned marketplace rows and the best row are larger, with a larger price and CTA", () => {
+test("quick-view rows are all the same size as a store row (owner, 2026-12-05: paid rows blend in; the 2026-12-02 bigger rows are ended)", () => {
   const sealed = readFileSync(new URL("../src/components/SealedQuickView.tsx", import.meta.url), "utf8");
-  assert.match(sealed, /const big = pinned \|\| isBest;/, "the sealed board sizes its pinned/best rows up");
-  assert.match(sealed, /big \? "text-lg font-extrabold" : "text-sm font-bold"/, "…with a larger price");
-  assert.match(sealed, /big \? "px-4 py-2 text-sm" : "px-3 py-1\.5 text-xs"/, "…and a larger CTA");
-  assert.match(sealed, /data-stale-marketplace className=\{`[^`]*py-3\.5/, "the last-known marketplace row is the same larger size");
+  assert.match(sealed, /const big = false;/, "the sealed board sizes every row the same");
+  assert.doesNotMatch(sealed, /const big = pinned \|\| isBest;/);
+  assert.match(sealed, /big \? "text-lg font-extrabold" : "text-sm font-bold"/);
+  assert.doesNotMatch(sealed, /data-stale-marketplace className=\{`[^`]*py-3\.5/, "the last-known marketplace row is the same size as the rest");
   const quick = readFileSync(new URL("../src/components/QuickView.tsx", import.meta.url), "utf8");
-  assert.match(quick, /const big = pinned \|\| bt === "loud";/, "the singles quick view sizes its pinned/cheapest rows up");
-  assert.match(quick, /big \? "text-lg font-extrabold" : "text-sm font-bold"/, "…with a larger price");
-  assert.match(quick, /big \? "px-4 py-2 text-sm" : "px-3 py-1\.5 text-xs"/, "…and a larger CTA");
+  assert.match(quick, /const big = false;/, "the singles quick view sizes every row the same");
+  assert.doesNotMatch(quick, /const big = pinned \|\| bt === "loud";/);
+  assert.match(quick, /big \? "px-4 py-2 text-sm" : "px-3 py-1\.5 text-xs"/, "the CTA follows the one size");
   const carousel = readFileSync(new URL("../src/components/EbayAdCarouselLive.tsx", import.meta.url), "utf8");
   assert.match(carousel, /compact \? "w-24 p-2" : "w-32 p-2"/, "the quick view's compact carousel tiles are wider");
   assert.doesNotMatch(carousel, /compact \? "text-xs" : "text-sm"/, "…and their prices are no longer the small size");
