@@ -112,7 +112,7 @@ export function TcgMarketPrice({
             href={href}
             retailer="tcgplayer"
             country={country}
-            className="btn-tcg flex-1 justify-center text-sm sm:flex-none"
+            className="btn-buy flex-1 justify-center text-sm sm:flex-none"
           >
             Buy on TCGplayer →
           </OutboundLink>
