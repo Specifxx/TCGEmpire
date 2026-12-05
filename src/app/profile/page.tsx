@@ -10,7 +10,7 @@ import { ReferralLinkCard } from "@/components/ReferralLinkCard";
 import { ProfileCard } from "@/components/account/ProfileCard";
 import { MemberRewardsCard } from "@/components/MemberRewardsCard";
 import { EmailPreferences } from "@/components/account/EmailPreferences";
-import { REFERRAL_PREMIUM_DAYS, isPremium } from "@/lib/premium";
+import { isPremium } from "@/lib/premium";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = { robots: { index: false } }; // auth/utility — never indexed
@@ -53,12 +53,8 @@ export default async function ProfilePage() {
       {/* My Collection — cards the user owns, valued live (separate from wishlist) */}
       <MyCollection />
 
-      {/* Referral link — hidden entirely when the program is off. The capture
-          + grant machinery (ReferralCapture, applyReferral) has existed all
-          along; this is its first UI. */}
-      {REFERRAL_PREMIUM_DAYS > 0 && (
-        <ReferralLinkCard url={`${SITE_URL}/?ref=${user.id}`} days={REFERRAL_PREMIUM_DAYS} />
-      )}
+      {/* Referral link: the invite earns member points (lib/loyalty.ts INVITE), not Premium time. */}
+      <ReferralLinkCard url={`${SITE_URL}/?ref=${user.id}`} />
 
       <EmailPreferences />
 

@@ -30,10 +30,8 @@ export async function applyReferral(newUserId: string): Promise<void> {
     });
     if (!referrer || referrer.id === newUserId) return;
 
-    // Both sides get a week (owner, 2026-11-18): the referrer per friend who joins,
-    // and the friend's new account once (best-effort, extend-only).
-    // Called exactly once per new signup (cookie is cleared above), so it's one grant
-    // per referred user. No-op when REFERRAL_PREMIUM_DAYS=0.
+    // Premium for referrals is off (Bill, 5 Dec 2026: points only). Both grants below are no-ops while the
+    // day counts are 0 (lib/premium-days.ts). The friend's points come from the loyalty invite (lib/loyalty.ts INVITE).
     await grantPremiumDays(referrer.id, REFERRAL_PREMIUM_DAYS).catch(() => {});
     const welcomed = await grantPremiumDays(newUserId, REFERRED_PREMIUM_DAYS).then(
       () => true,
@@ -45,9 +43,8 @@ export async function applyReferral(newUserId: string): Promise<void> {
     await prisma.counter
       .upsert({ where: { key: `referral:${month}` }, create: { key: `referral:${month}`, value: 1 }, update: { value: { increment: 1 } } })
       .catch(() => {});
-    // Member rewards (lib/loyalty.ts INVITE): the same friend counts toward the inviter's points, and can't take a second
-    // welcome week with another invite on a sister site.
-    // Only when the friend's week landed: the row also stops a second welcome week through another invite.
+    // Member rewards (lib/loyalty.ts INVITE): the same friend counts toward the inviter's points, and can't be claimed twice
+    // through another invite on a sister site. Written whether or not a welcome week was granted (the week may be off).
     if (welcomed) await prisma.loyaltyReferral.create({ data: { referrerId: referrer.id, referredId: newUserId, site: "rift" }, select: { id: true } }).catch(() => {});
     // And five coin pulls, if the referrer is a Premium member (RiftCompare
     // Coins, lib/coins-server.ts). Keyed by the new account, so once per friend.

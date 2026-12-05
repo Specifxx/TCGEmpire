@@ -2,28 +2,19 @@
 
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
-import { useMe } from "@/lib/use-me";
-import { TIER_NAMES } from "@/lib/site";
+import { INVITE } from "@/lib/loyalty";
 
 // The referral program's first-ever UI. The server side has been complete for
 // a while — ReferralCapture writes the ?ref= cookie on any landing, and
-// applyReferral grants the referrer REFERRAL_PREMIUM_DAYS when the referred
-// visitor creates an account — but nothing anywhere generated or showed a
-// member their link, so the channel sat at exactly zero. This card turns every
-// existing member into a free-account acquisition channel; the reward costs
-// Premium time, not cash, and the *referred* user is precisely the free
-// signup the growth plan is after.
+// Nothing anywhere generated or showed a member their invite link, so the
+// channel sat at exactly zero. This card turns every member into a free-account
+// acquisition channel. The reward is member points (no cash, no Premium).
 //
-// Server component parent (profile/page.tsx) passes the fully-built URL and
-// the days figure and hides the card entirely when the program is off
-// (REFERRAL_PREMIUM_DAYS=0) — this client half only handles the copy button.
-export function ReferralLinkCard({ url, days }: { url: string; days: number }) {
+// Since 5 Dec 2026 (Bill: "give points only") the reward is member points, not Premium time: the card names INVITE.points
+// and the rule that earns them. The server half is lib/loyalty.ts INVITE and lib/loyalty-server.ts claimInvite. The
+// profile page always renders this card.
+export function ReferralLinkCard({ url }: { url: string }) {
   const [copied, setCopied] = useState(false);
-  // applyReferral extends the referrer's existing plan at its own tier rather
-  // than upgrading it, so this has to name the tier they're actually on — a
-  // Plus member earning "days of Premium" would never get the pro tools.
-  const { tier } = useMe();
-  const rewardName = TIER_NAMES[tier ?? "premium"];
 
   async function copy() {
     try {
@@ -40,11 +31,10 @@ export function ReferralLinkCard({ url, days }: { url: string; days: number }) {
     <div id="invite" className="card-surface mt-5 scroll-mt-24 p-5">
       <h2 className="font-bold text-white">Invite a friend</h2>
       <p className="mt-1 text-sm text-slate-400">
-        Share your link, or tap Share on any page while signed in. When a friend creates a free account, you{" "}
-        <span className="font-semibold text-gold">
-          both get {days === 1 ? "1 day" : `${days} days`} of {rewardName}
-        </span>
-        .
+        Share your link, or tap Share on any page while signed in. When a friend creates a free account and confirms their email,
+        and checks in on {INVITE.qualifyDays} different days, you earn{" "}
+        <span className="font-semibold text-gold">{INVITE.points} member points</span>
+        {" "}(up to {INVITE.monthlyCap} friends a month). Points buy Premium days in your member rewards.
       </p>
       <div className="mt-3 flex gap-2">
         <input
