@@ -96,6 +96,6 @@ test("invites: a friend counts only confirmed, after three check-in days, ten a 
   const s = loyaltyState({ days: [], contributionPoints: 0, spent: 0, invitePoints: 300 }, "2026-12-10");
   assert.equal(s.balance, 300);
   assert.equal(s.invitePoints, 300);
-  assert.equal(INVITE.friendPremiumDays, 7);
+  assert.equal(INVITE.friendPremiumDays, 0); // points only (Bill, 5 Dec 2026)
   assert.ok(validRef("cmabc123xyz") && !validRef("x") && !validRef("a b c d e f") && !validRef(42));
 });

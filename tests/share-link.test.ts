@@ -66,6 +66,7 @@ test("inviteCodeFrom reads ?ref= first, then #r=, and refuses junk", () => {
 });
 
 test("both sides of an invite get the owner's week (2026-11-18)", () => {
-  assert.equal(REFERRAL_PREMIUM_DAYS, 7);
-  assert.equal(REFERRED_PREMIUM_DAYS, 7);
+  // Premium for referrals is off (Bill, 5 Dec 2026: points only).
+  assert.equal(REFERRAL_PREMIUM_DAYS, 0);
+  assert.equal(REFERRED_PREMIUM_DAYS, 0);
 });

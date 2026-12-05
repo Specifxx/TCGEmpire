@@ -357,8 +357,8 @@ longer lands on its entry.
 - **Member rewards and invites:** daily check-ins compound (1, 2, 3 … up to 10 a day; a missed Sydney day starts at 1) from the
   giveaway rounds after December 2026, which stay flat at 5 ([2026-11-26](../DECISIONS.md#2026-11-26--compounding-daily-streaks-and-member-rewards)).
   One points balance on the shared account; the only reward is 7 Premium days for 300 points, once a month, never for a paying
-  subscriber, and no points for buying. Invites: the friend gets the Premium week, the inviter 100 points once the friend has
-  confirmed and checked in on 3 days, 10 friends a month ([2026-11-29](../DECISIONS.md#2026-11-29-member-invites-in-member-rewards-dex-compare-first)).
+  subscriber, and no points for buying. Invites: points only (since 2026-12-05: no Premium week for either side), the inviter 100 points once the friend has
+  confirmed and checked in on 3 days, 10 friends a month ([2026-11-29](../DECISIONS.md#2026-11-29-member-invites-in-member-rewards-dex-compare-first); [2026-12-05](../DECISIONS.md#2026-12-05-referrals-earn-member-points-not-premium)).
 - **Every sister site's ratings and reviews live here (2026-11-03):** the same
   corner card on each sister site posts to `/api/site-reviews`; stars count in
   that site's public score at once, written reviews wait for `/admin/reviews`

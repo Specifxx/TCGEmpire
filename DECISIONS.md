@@ -27208,3 +27208,15 @@ report only showed earnings a tag ties to one site, and Amazon has one tracking 
 in AUD, each store's 7 days in its own currency (US, AU, CA, UK, DE) and the newest day the reports reach. It reads only the
 saved figures, never an estimate, and is never split into a site's Earned column (the clicks-based split stays an estimate on
 /admin/earnings only).
+
+## 2026-12-05: Referrals earn member points, not Premium
+
+Bill, 5 Dec 2026: "we're giving out premium way too easily … especially with the refer a friend … Stop giving premium for
+referring a friend; give points only. That's the only lever now." The 18 Nov offer (both sides get 7 days of Premium,
+`REFERRAL_PREMIUM_DAYS` and `REFERRED_PREMIUM_DAYS`) is switched off: both constants are 0 in `lib/premium-days.ts`, so
+`applyReferral` grants nothing and the friend's welcome week from the loyalty invite (`INVITE.friendPremiumDays`) is off too.
+The inviter keeps the points the loyalty invite already paid (`INVITE.points`, 100, once the friend confirms and checks in on
+3 days, up to 10 a month). The invite copy (profile card, Share, user menu) now names points. The profile card always shows.
+Premium already granted by referral is not removed. Other easy Premium routes (the 2-16 Dec free-week test, the feedback
+grant, the win-back email, the giveaway's Premium bonus) are untouched and were reported to Bill, not changed.
+To bring a referral week back, set the two constants to a day count and the copy follows.
