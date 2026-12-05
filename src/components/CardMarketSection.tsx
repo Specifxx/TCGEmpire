@@ -832,7 +832,7 @@ export function CardPriceComparison({
                       cardName={displayName}
                       pageType="card_detail"
                       surface="tcg_fallback"
-                      className="btn-tcg flex-1 justify-center sm:flex-none xl:min-w-[11.25rem]"
+                      className="btn-buy flex-1 justify-center sm:flex-none xl:min-w-[11.25rem]"
                     >
                       Search TCGplayer →
                     </OutboundLink>
@@ -879,7 +879,7 @@ export function CardPriceComparison({
                         cardName={displayName}
                         pageType="card_detail"
                         surface="table_pinned"
-                        className="btn-tcg flex-1 justify-center sm:flex-none xl:min-w-[11.25rem]"
+                        className="btn-buy flex-1 justify-center sm:flex-none xl:min-w-[11.25rem]"
                       >
                         Buy on TCGplayer →
                       </OutboundLink>
