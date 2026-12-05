@@ -27208,3 +27208,7 @@ report only showed earnings a tag ties to one site, and Amazon has one tracking 
 in AUD, each store's 7 days in its own currency (US, AU, CA, UK, DE) and the newest day the reports reach. It reads only the
 saved figures, never an estimate, and is never split into a site's Earned column (the clicks-based split stays an estimate on
 /admin/earnings only).
+
+## 2026-12-05, owner (Bill): paid rows blend in as ordinary price rows at the top; only the Best price tag and a small Ad tag remain; no coloured or larger pinned rows
+
+The owner's call: in the quick views and the card and sealed price tables, eBay and TCGplayer rows (and Amazon where shown) sit at the top as ordinary rows, the same size, price size and button as a store row. The only extras are the "Best price" tag on the cheapest row and the small "Ad" tag. So: every row's button is `btn-buy` (`buyButtonClass`), the eBay-button arm and the eBay stand-out arm no longer colour or enlarge anything (their CSS is removed; the arms still assign and count), the quick views draw every row at the compact size with no outline and no coloured price, and the sealed quick view's cheapest paid row is not outlined. The ad strip under the card page's price table is labelled "Ad" (`InlineAds`). The eBay carousel above the quick view's comparison is unchanged.

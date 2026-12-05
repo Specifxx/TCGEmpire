@@ -21,7 +21,7 @@ import { headlineOffer, offerStock, offerStockLabel, rankOffers, staleMarketplac
 import { isPreorderSetCode } from "@/lib/constants";
 import { SealedWatchButton } from "./SealedWatchButton";
 import { PaidLinkTag } from "./AffiliateDisclosure";
-import { PIN_OUTLINE, pinMarketplaces, rowOutline } from "@/lib/market-rows";
+import { PIN_OUTLINE, pinMarketplaces } from "@/lib/market-rows";
 import { isCheckoutLink } from "@/lib/checkout-link";
 import { amazonFor, amazonSearchUrl, amazonSellsSealed } from "@/lib/amazon";
 import { sealedPath, sealedSlug } from "@/lib/sealed-slug";
@@ -285,7 +285,7 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
     const href = affiliateUrl(l.url, l.retailer, "/sealed", { checkout: false });
     const checkout = isCheckoutLink(href);
     return (
-    <li key={`stale-${l.retailer}`} data-stale-marketplace className={`-mx-2 flex items-center gap-3 px-2 py-3.5 ${PIN_OUTLINE.ebay}`}>
+    <li key={`stale-${l.retailer}`} data-stale-marketplace className="flex items-center gap-3 py-2.5">
       <div className="min-w-0 flex-1">
         <div className="flex min-w-0 items-center gap-1.5">
           <span className="truncate text-sm font-semibold text-white">{label}</span>
@@ -331,13 +331,13 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
           // Bigger quick-view rows (owner, 2026-12-02): a pinned marketplace row, and the best row, are the ads the
           // visitor decides on — larger row, larger price, larger CTA — so they read at a glance on phone and desktop.
           // Every other row keeps the compact size, so the board stays scannable and the best row stays the most prominent.
-          const big = pinned || isBest;
+          const big = false; // every row is the same size as a store row (owner, 2026-12-05)
           const noteHas = { ebay: true, tcgplayer: Boolean(pin.tcgplayer) };
           // The one href for this row: product page, affiliate-tagged.
           const href = affiliateUrl(l.url, l.retailer, "/sealed", { checkout: false });
           const checkout = isCheckoutLink(href);
           return (
-            <li key={`${l.retailer}|${l.url}`} data-stock={state} className={`flex items-center gap-3 ${big ? "py-3.5" : "py-2.5"}  ${(() => { const o = rowOutline({ cheapest: bt === "loud" && listings.length > 1, ebay: pinned && l === pin.ebay }); return o ? `-mx-2 px-2 ${o}` : ""; })()}`}>
+            <li key={`${l.retailer}|${l.url}`} data-stock={state} className={`flex items-center gap-3 ${big ? "py-3.5" : "py-2.5"}`}>
               <div className="min-w-0 flex-1">
                 <div className={pinned ? "flex min-w-0 items-center gap-1.5" : "flex min-w-0 flex-wrap items-center gap-x-1.5"}>
                   {/* A store's name wraps instead of being cut ("Miniature…", "Sweets a…" on a phone, 2026-11-14), and the
@@ -373,7 +373,7 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
               {/* On a phone the chip squeezed the store's name to three letters: the label moves under it there. */}
               {isBest && bt !== "plain" && <span className="chip hidden shrink-0 bg-gold/20 text-gold sm:inline-flex">Best price</span>}
               {bt === "plain" && <BestPriceTag className="hidden shrink-0 sm:inline-flex" />}
-              <div className={`num text-right ${big ? "text-lg font-extrabold" : "text-sm font-bold"} ${isBest && bt !== "plain" ? "text-accent" : "text-white"} ${!isOpen ? "!text-slate-500 line-through" : ""}`}>
+              <div className={`num text-right ${big ? "text-lg font-extrabold" : "text-sm font-bold"} text-white ${!isOpen ? "!text-slate-500 line-through" : ""}`}>
                 {fmt(l.priceCents)}
               </div>
               {isOpen && (
@@ -397,7 +397,7 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
                 surface={pinned ? "sealed_pinned" : "sealed_row"}
                 className={
                   isOpen
-                    ? `${big ? "px-4 py-2 text-sm" : "px-3 py-1.5 text-xs"} ${isBest ? "btn-accent" : "btn-buy"}`
+                    ? `${big ? "px-4 py-2 text-sm" : "px-3 py-1.5 text-xs"} ${isBest && !pinned ? "btn-accent" : "btn-buy"}`
                     : "px-3 py-1.5 text-xs text-slate-500 underline-offset-2 hover:underline"
                 }
               >

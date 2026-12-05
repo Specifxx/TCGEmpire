@@ -46,5 +46,5 @@ test("every surface goes through bestTreatment, and the green edge is only worn 
   const board = fs.readFileSync("src/components/CardMarketSection.tsx", "utf8");
   assert.match(board, /cheapest: best === "loud"/);
   const sealed = fs.readFileSync("src/components/SealedQuickView.tsx", "utf8");
-  assert.match(sealed, /cheapest: bt === "loud" && listings\.length > 1/);
+  assert.doesNotMatch(sealed, /rowOutline\(/, "paid rows wear no outline (owner, 2026-12-05): the Best price tag alone");
 });

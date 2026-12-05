@@ -34,10 +34,8 @@ const PAGE = "src/app/card/[id]/page.tsx";
 
 // ── 1. The buy button's colour, never its position ──────────────────────────
 
-test("buyButtonClass: eBay and TCGplayer wear the site's one orange filled button, every other row the green (owner, 2026-11-12: make them stand out)", () => {
-  for (const r of ["ebay", "ebay_us", "ebay_au", "ebay_uk", "ebay_ca", "ebay_eu"]) assert.equal(buyButtonClass(r), "btn-primary", r);
-  assert.equal(buyButtonClass("tcgplayer"), "btn-tcg", "TCGplayer's button is blue (owner, 2026-11-12)");
-  for (const r of ["tcgplayer_uk", "cherrycollectables", "cardtrader", ""]) assert.equal(buyButtonClass(r), "btn-buy", r || "(empty)");
+test("buyButtonClass: every row, eBay and TCGplayer included, wears the store's own green button (owner, 2026-12-05: paid rows blend in)", () => {
+  for (const r of ["ebay", "ebay_us", "ebay_au", "ebay_uk", "ebay_ca", "ebay_eu", "tcgplayer", "tcgplayer_uk", "cherrycollectables", "cardtrader", ""]) assert.equal(buyButtonClass(r), "btn-buy", r || "(empty)");
   // The label rule is the same prefix test, so the two can never disagree.
   assert.equal(buyButtonLabel("ebay_au"), "Buy on eBay →");
 });

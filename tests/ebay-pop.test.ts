@@ -8,9 +8,7 @@ const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
 
 test("arm pop makes eBay buttons bolder with a halo and tints the row that holds one; shape and colour only", () => {
   const css = read("src/app/globals.css");
-  assert.match(css, /html\[data-ebaypop="pop"\] a\[data-ebay\]:is\(\.btn-primary, \.btn-buy, \.btn-ad\) \{[^}]*font-weight: 800/);
-  assert.match(css, /html\[data-ebaypop="pop"\] li:has\(a\[data-ebay\]/);
-  assert.doesNotMatch(css, /data-ebaypop[^{]*\{[^}]*content:/, "the arm adds no words");
+  assert.doesNotMatch(css, /html\[data-ebaypop="pop"\]/, "the arm restyles nothing any more (owner, 2026-12-05)");
 });
 
 test("the arm is assigned in the browser and carried on buy_click", () => {
