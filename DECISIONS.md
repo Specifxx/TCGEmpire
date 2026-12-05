@@ -27220,3 +27220,6 @@ The inviter keeps the points the loyalty invite already paid (`INVITE.points`, 1
 Premium already granted by referral is not removed. Other easy Premium routes (the 2-16 Dec free-week test, the feedback
 grant, the win-back email, the giveaway's Premium bonus) are untouched and were reported to Bill, not changed.
 To bring a referral week back, set the two constants to a day count and the copy follows.
+## 2026-12-05, owner (Bill): paid rows blend in as ordinary price rows at the top; only the Best price tag and a small Ad tag remain; no coloured or larger pinned rows
+
+The owner's call: in the quick views and the card and sealed price tables, eBay and TCGplayer rows (and Amazon where shown) sit at the top as ordinary rows, the same size, price size and button as a store row. The only extras are the "Best price" tag on the cheapest row and the small "Ad" tag. So: every row's button is `btn-buy` (`buyButtonClass`), the eBay-button arm and the eBay stand-out arm no longer colour or enlarge anything (their CSS is removed; the arms still assign and count), the quick views draw every row at the compact size with no outline and no coloured price, and the sealed quick view's cheapest paid row is not outlined. The ad strip under the card page's price table is labelled "Ad" (`InlineAds`). The eBay carousel above the quick view's comparison is unchanged.

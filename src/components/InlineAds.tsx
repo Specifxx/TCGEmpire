@@ -52,7 +52,7 @@ export const BANNER_H = 280;
 
 function Banner({ brand, headline, cta, ctaHref, ctaRetailer, tiles, retailer, note, pageType, country }: { brand: string; headline: string; cta: string; ctaHref: string; ctaRetailer: string; tiles: Tile[]; retailer: string; note: string; pageType: string; country: ReturnType<typeof useCountry>["country"] }) {
   return (
-    <aside data-ad="" data-inline-ads="" aria-label={`Sponsored: ${headline}`} className="card-surface flex min-w-0 flex-col overflow-hidden p-3 sm:p-4" style={{ height: BANNER_H }}>
+    <aside data-ad="" data-inline-ads="" aria-label={`Ad: ${headline}`} className="card-surface flex min-w-0 flex-col overflow-hidden p-3 sm:p-4" style={{ height: BANNER_H }}>
       <div className="flex h-11 shrink-0 items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="flex items-center gap-2">
