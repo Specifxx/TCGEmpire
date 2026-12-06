@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-05T17:38:01.821Z",
+ "generatedAt": "2026-12-06T17:43:11.176Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -154,6 +154,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "Riftbound Radiance Bundle",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Bundle",
+   "cents": 3799,
+   "currency": "CAD",
+   "store": "Toy Snowman",
+   "image": "https://cdn.shopify.com/s/files/1/0536/2801/0658/files/711372.jpg?v=1792770595",
+   "refCents": 5995,
+   "refLabel": "median store price",
+   "savingPct": 37
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "Riftbound Origins Champion Deck (Lee Sin)",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%20Champion%20Deck%20(Lee%20Sin)",
    "cents": 2899,
@@ -163,20 +177,6 @@
    "refCents": 4497,
    "refLabel": "median store price",
    "savingPct": 36
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "Riftbound Radiance Bundle",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Bundle",
-   "cents": 3899,
-   "currency": "CAD",
-   "store": "Toy Snowman",
-   "image": "https://cdn.shopify.com/s/files/1/0536/2801/0658/files/711372.jpg?v=1792770595",
-   "refCents": 5995,
-   "refLabel": "median store price",
-   "savingPct": 35
   },
   {
    "kind": "deal",
@@ -198,27 +198,27 @@
    "region": "CA",
    "title": "Riftbound Radiance Pre-Rift Kit",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Pre-Rift%20Kit",
-   "cents": 3411,
+   "cents": 3354,
    "currency": "CAD",
    "store": "Kunai Games",
    "image": "https://cdn.shopify.com/s/files/1/0926/6488/9528/files/711370.jpg?v=1795028442",
    "refCents": 4999,
    "refLabel": "median store price",
-   "savingPct": 32
+   "savingPct": 33
   },
   {
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "Riftbound Radiance Booster Pack",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Booster%20Pack",
-   "cents": 599,
+   "title": "Riftbound Origins Booster Pack",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%20Booster%20Pack",
+   "cents": 937,
    "currency": "CAD",
-   "store": "Le Coin du Jeu",
-   "image": "https://cdn.shopify.com/s/files/1/0578/5511/5445/files/riftbound-radiance-booster-pack-en-league-of-legends-sealed-560.webp?v=1794858930",
-   "refCents": 843,
+   "store": "L'Atelier TCG",
+   "image": "https://ateliertcg.com/img/307050-9149d13f/l.webp",
+   "refCents": 1299,
    "refLabel": "median store price",
-   "savingPct": 29
+   "savingPct": 28
   },
   {
    "kind": "preorder",
@@ -282,7 +282,7 @@
    "currency": "EUR",
    "store": "SpellNexus",
    "image": "https://cdn.shopify.com/s/files/1/1048/0061/6789/files/RiftboundUnleashedChampionDeckViEnglish.png?v=1795695922",
-   "refCents": 2290,
+   "refCents": 2295,
    "refLabel": "median store price",
    "savingPct": 39
   },
@@ -432,7 +432,7 @@
    "currency": "GBP",
    "store": "Impact League TCG",
    "image": "https://cdn.shopify.com/s/files/1/0936/9020/0410/files/radianceboosterdisplay.jpg?v=1792755151",
-   "refCents": 10498,
+   "refCents": 10495,
    "refLabel": "median store price",
    "savingPct": 24
   },
@@ -498,9 +498,9 @@
    "currency": "USD",
    "store": "DK's Cards",
    "image": "https://cdn.shopify.com/s/files/1/1023/1857/1813/files/635366-disc-16e15917-sf8d860ef7d-u1000.jpg?v=1795654455",
-   "refCents": 976,
+   "refCents": 900,
    "refLabel": "median store price",
-   "savingPct": 49
+   "savingPct": 44
   },
   {
    "kind": "deal",
@@ -512,9 +512,9 @@
    "currency": "USD",
    "store": "Gator's Card Den",
    "image": "https://cdn.shopify.com/s/files/1/0714/4774/0450/files/SpiritforgedFioraDeck.png?v=1770924232",
-   "refCents": 3399,
+   "refCents": 3499,
    "refLabel": "median store price",
-   "savingPct": 41
+   "savingPct": 43
   },
   {
    "kind": "deal",
