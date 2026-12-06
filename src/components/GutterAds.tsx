@@ -21,7 +21,7 @@ import { railTiles, type MiniData, type Tile } from "./PhoneDockAds";
 export const GUTTER_MIN = 1440;
 const BANNER = 4;
 /** Tiles per side. */
-export const PER_SIDE = 3;
+export const PER_SIDE = 5;
 
 /** The tiles after the banner's four, so a page never shows the same card twice; all of them when too few are left. Pure. */
 export function pastBanner<T>(tiles: T[]): T[] {
