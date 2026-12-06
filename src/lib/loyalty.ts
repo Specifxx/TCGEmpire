@@ -59,7 +59,9 @@ export interface Reward {
 // Priced so the week of Premium needs about five weeks of daily visits: a member who comes back every day for a month has already
 // earned us more than the week costs (nothing in cash; see the plan's model). At most 7 Premium days a month, the cap the Premium
 // pricing plan set for loyalty milestones (2026-11-26), and extend-only on User.premiumUntil, as the referral week is.
-export const REWARDS: Reward[] = [{ key: "premium-7", title: "7 days of Premium", points: 300, premiumDays: 7, cashCost: 0 }];
+// Points no longer buy Premium (owner, 2026-12-06: the only way to get Premium is to purchase it). The 7-day reward is removed;
+// points still count toward levels and invites. Add a reward here only if it is not Premium.
+export const REWARDS: Reward[] = [];
 
 export function rewardByKey(key: unknown): Reward | null {
   return REWARDS.find((r) => r.key === key) ?? null;

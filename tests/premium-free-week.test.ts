@@ -5,13 +5,13 @@ import { FREE_WEEK, freeWeekArm, freeWeekGrantFor, freeWeekOpen, freeWeekUntil }
 
 // The free Premium week test (owner, 2026-11-26; DECISIONS.md "A free Premium week for half of new accounts, as a test").
 
-test("the window is 2 Dec to 16 Dec 2026, UTC, and closes by itself", () => {
+test("the free week is closed (6 Dec 2026): the window is empty, so nobody is granted one", () => {
   assert.equal(new Date(FREE_WEEK.start).toISOString(), "2026-12-02T00:00:00.000Z");
-  assert.equal(new Date(FREE_WEEK.end).toISOString(), "2026-12-16T00:00:00.000Z");
+  assert.equal(new Date(FREE_WEEK.end).toISOString(), "2026-12-02T00:00:00.000Z");
   assert.equal(FREE_WEEK.days, 7);
   assert.equal(freeWeekOpen(FREE_WEEK.start - 1), false);
-  assert.equal(freeWeekOpen(FREE_WEEK.start), true);
-  assert.equal(freeWeekOpen(FREE_WEEK.end), false);
+  assert.equal(freeWeekOpen(FREE_WEEK.start), false);
+  assert.equal(freeWeekOpen(FREE_WEEK.start + 86_400_000), false);
 });
 
 test("accounts split about 50/50 and keep their arm", () => {
@@ -26,7 +26,7 @@ test("only arm b, only inside the window, gets the week", () => {
   const b = ids.find((id) => freeWeekArm(id) === "b")!;
   const a = ids.find((id) => freeWeekArm(id) === "a")!;
   const mid = FREE_WEEK.start + 86_400_000;
-  assert.equal(freeWeekGrantFor(b, mid), true);
+  assert.equal(freeWeekGrantFor(b, mid), false, "closed: no arm gets a week");
   assert.equal(freeWeekGrantFor(a, mid), false);
   assert.equal(freeWeekGrantFor(b, FREE_WEEK.end + 1), false);
   assert.equal(freeWeekGrantFor(b, FREE_WEEK.start - 1), false);
