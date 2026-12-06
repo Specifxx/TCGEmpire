@@ -39,8 +39,8 @@ test("the same dates as the sites: fourteen whole days from 20 November", () => 
 
 test("nothing before the first day or after the last report; no verdict while the tests run", () => {
   assert.deepEqual(abTestLines(stored, "2026-11-19"), []);
-  assert.deepEqual(abTestLines(stored, "2026-12-15"), []);
-  assert.equal(AB_SHOWN_UNTIL, "2026-12-14");
+  assert.deepEqual(abTestLines(stored, "2026-12-07"), []);
+  assert.equal(AB_SHOWN_UNTIL, "2026-12-06");
   const running = abTestLines(stored, "2026-11-23");
   assert.match(running[0], /Running.*no verdict before the last day/);
   assert.ok(running.every((l) => !/RESULT/.test(l)));

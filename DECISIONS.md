@@ -27225,3 +27225,13 @@ To bring a referral week back, set the two constants to a day count and the copy
 The owner's call: in the quick views and the card and sealed price tables, eBay and TCGplayer rows (and Amazon where shown) sit at the top as ordinary rows, the same size, price size and button as a store row. The only extras are the "Best price" tag on the cheapest row and the small "Ad" tag. So: every row's button is `btn-buy` (`buyButtonClass`), the eBay-button arm and the eBay stand-out arm no longer colour or enlarge anything (their CSS is removed; the arms still assign and count), the quick views draw every row at the compact size with no outline and no coloured price, and the sealed quick view's cheapest paid row is not outlined. The ad strip under the card page's price table is labelled "Ad" (`InlineAds`). The eBay carousel above the quick view's comparison is unchanged.
 
 2026-12-05, owner (Bill), round 3: the leftover TCGplayer buttons on the card and sealed market panels (TcgMarketPrice, CardMarketSection) wear the store buy class (`btn-buy`), not the blue `btn-tcg`. The sealed quick view and sticky buy bar already used the store classes. Arm CSS and "Sponsored" aria labels are unchanged.
+
+## 2026-12-07: The quick view's A/B tests are over: both controls stay, and the Monday report drops the section
+
+The two tests that ran on DexCompare and MTG Compare from 20 November to 3 December ended with the controls ahead or level:
+"Buy now" on TCGplayer's button lost to "View deal" (visits with a paid click 748 against 861; p 0.003 as shares of the visits that
+saw, p 0.005 as clicks against the fair 50/50 coin), and moving the small eBay + TCGplayer pair above the prices on Dex phones made no
+difference (365 against 380, p 0.51). Nothing changes for visitors and the arm code is gone (CompareEmpire #505, mtgcompare #398).
+`AB_SHOWN_UNTIL` moves from 14 to 6 December: MTG Compare samples `ab_seen` one visitor in ten since 24 November (mtgcompare #269)
+while every click is sent, so the report's per-visit rates for MTG would read wrong. The result is in each site's DECISIONS.md and
+the verdict page `/mnt/project-files/strategy/ab-verdict-2026-12-07.html`.

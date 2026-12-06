@@ -23,8 +23,10 @@ export const AB_TEST_KEY = "ab-test";
 /** The first and last whole day (UTC) the sites split and send. */
 export const AB_FROM = "2026-11-20";
 export const AB_TO = "2026-12-03";
-/** The report prints the tests until this day (the Monday after the last one), then drops the section. */
-export const AB_SHOWN_UNTIL = "2026-12-14";
+/** The report prints the tests until this day, then drops the section. Cut from 14 to 6 December (DECISIONS.md 2026-12-07): MTG Compare
+ * samples ab_seen 1 visitor in 10 since 24 November (mtgcompare #269) while every click is sent, so its per-visit rates here would read
+ * wrong. The verdict was read with clicks per arm against the fair coin instead, and lives in DECISIONS.md and the verdict page. */
+export const AB_SHOWN_UNTIL = "2026-12-06";
 
 export const AB_EVENTS = ["ab_seen", "ab_paid", "ab_tcg", "ab_ebay", "ab_amazon", "ab_store", "ab_mini_tcg", "ab_mini_ebay"] as const;
 export type AbEvent = (typeof AB_EVENTS)[number];
