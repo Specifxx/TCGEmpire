@@ -2043,37 +2043,30 @@ html[data-pab1="b"] .pab1-b { display: block; }
 }
 
 
-/* The gutter column (components/GutterAds.tsx, owner 2026-11-25): one slim labelled TCGplayer column in the empty right side of a wide window (light site). It
-   sits absolutely inside the layout's content wrapper (position: relative), so it starts under the header line and ends where the content ends; its card is
-   sticky under the header. Sized to the gutter beside the page's 1152px content (about 110px at 1440, at most 180px), always at least
-   14px clear of the content and of the window. Mounted only from 1440px (GUTTER_MIN), so the page column never gives up any width. */
+/* The side rails (components/GutterAds.tsx, owner 2026-12-06): two TCGplayer tiles either side of a wide window, blending into the page.
+   Sized to the empty space beside the 1152px content (at most 160px, at least 14px clear of the content and the window). Mounted only from
+   1440px (GUTTER_MIN); absolutely placed in the content wrapper, so the page column never gives up width and nothing shifts. */
 .gutter-ads {
   --g: calc((100% - 1152px) / 2);
-  --gw: min(180px, calc(var(--g) - 28px));
+  --gw: min(160px, calc(var(--g) - 28px));
   position: absolute;
-  top: 24px;
-  bottom: 24px;
+  top: 96px;
   width: var(--gw);
   z-index: 10;
 }
 .gutter-ads-right { right: calc((var(--g) - var(--gw)) / 2); }
-.gutter-card {
-  position: sticky;
-  top: 88px;
-  display: flex;
-  flex-direction: column;
-  max-height: calc(100vh - 150px);
-  padding: 10px;
+.gutter-ads-left { left: calc((var(--g) - var(--gw)) / 2); }
+.gutter-ad-label {
+  font-size: 8px;
+  line-height: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.45;
+  margin-bottom: 4px;
 }
 .gutter-list {
   display: grid;
-  gap: 12px;
-  min-height: 0;
-  flex: 1 1 auto;
-  margin-top: 8px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
+  gap: 16px;
 }
 
 
