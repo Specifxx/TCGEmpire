@@ -134,7 +134,7 @@ export function BfModeBar({
           {paid ? <span className="inline-flex items-center gap-1"><span data-bar-ad="" data-compact="" className="text-xs">{paid}</span><span data-bar-ad-tag="" style={{ fontSize: 9, lineHeight: 1, letterSpacing: "0.05em", textTransform: "uppercase", color: "#64748b" }}>Ad</span></span> : null}
           <span style={{ color: "#475569" }}>Offer ends 11 Dec</span>
         </div>
-        <style>{`[data-bar-ad][data-compact] a{padding:1px 8px;font-size:11px}`}</style>
+        <style>{`[data-bar-ad][data-compact] a{display:inline-block;border-radius:9999px;padding:2px 10px;background:#16a34a;color:#fff!important;font-weight:800;text-decoration:none!important;line-height:1.3;font-size:11px}[data-bar-ad][data-compact] a *{color:#fff!important}[data-bar-ad][data-compact] a:hover{background:#15803d}`}</style>
         <button
           type="button"
           aria-label="Hide the Christmas deals bar"
