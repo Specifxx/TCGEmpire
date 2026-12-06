@@ -124,6 +124,36 @@ export function BfModeBar({
   const sub = offer ? (offer.event ? undefined : evergreen!.line) : line;
   const button = offer ? evergreen!.cta ?? "See the deals" : cta;
   const paid = offer ? (offerBarPaid(offer.phase, Boolean(offer.event), Boolean(evergreen!.tcgplayer), clock) ? evergreen!.ad : null) : ad;
+  // Christmas on a TCGplayer site (owner, 2026-12-06: "get rid of all the texts … Christmas deals, the free shipping ad and
+  // Offer ends 11 Dec … half the size"): while TCGplayer's order-by date is ahead, one slim line, no chip, no button, no note.
+  if (offer && evergreen?.tcgplayer && !offer.event && tcgOrderByNote(offer.phase, clock) !== null) {
+    return (
+      <div data-offer-bar={offer.phase} data-xmas-bar="" className="relative" style={{ background: "#eef8ff", color: "#14532d", borderBottom: "1px solid #bfe3f7" }}>
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-2 px-4 py-1 pr-10 text-center text-xs">
+          <b>Christmas deals</b>
+          {paid ? <span className="inline-flex items-center gap-1"><span data-bar-ad="" data-compact="" className="text-xs">{paid}</span><span data-bar-ad-tag="" style={{ fontSize: 9, lineHeight: 1, letterSpacing: "0.05em", textTransform: "uppercase", color: "#64748b" }}>Ad</span></span> : null}
+          <span style={{ color: "#475569" }}>Offer ends 11 Dec</span>
+        </div>
+        <style>{`[data-bar-ad][data-compact] a{padding:1px 8px;font-size:11px}`}</style>
+        <button
+          type="button"
+          aria-label="Hide the Christmas deals bar"
+          className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full"
+          style={{ color: "#64748b" }}
+          onClick={() => {
+            try {
+              sessionStorage.setItem(OFFER_CLOSED_KEY, "1");
+            } catch {
+              /* storage refused: it hides for this page */
+            }
+            setClosed(true);
+          }}
+        >
+          ✕
+        </button>
+      </div>
+    );
+  }
   return (
     <div
       data-bf-mode={offer ? undefined : "on"}
