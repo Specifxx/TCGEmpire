@@ -349,7 +349,12 @@ export type ClaimResult =
 // in Postgres — two concurrent requests for the same token can never both
 // report count 1, so this can never double-grant even without a
 // transaction. Kept in the lib (not the route) so it has its own tests.
+// Purchase-only Premium (owner, 2026-12-06): the free win-back days are switched off in code. A hard constant, not
+// an env value, so a leftover PREMIUM_WINBACK_DAYS cannot reopen it. Checked before any write.
+export const WINBACK_CLAIMS_OPEN = false;
+
 export async function claimPremiumWinbackTrial(token: string): Promise<ClaimResult> {
+  if (!WINBACK_CLAIMS_OPEN) return { ok: false, reason: "expired" };
   const trial = await prisma.premiumWinbackTrial.findUnique({ where: { token } });
   if (!trial) return { ok: false, reason: "not-found" };
   if (trial.claimedAt) return { ok: false, reason: "already-claimed" };

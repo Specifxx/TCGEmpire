@@ -27225,3 +27225,17 @@ To bring a referral week back, set the two constants to a day count and the copy
 The owner's call: in the quick views and the card and sealed price tables, eBay and TCGplayer rows (and Amazon where shown) sit at the top as ordinary rows, the same size, price size and button as a store row. The only extras are the "Best price" tag on the cheapest row and the small "Ad" tag. So: every row's button is `btn-buy` (`buyButtonClass`), the eBay-button arm and the eBay stand-out arm no longer colour or enlarge anything (their CSS is removed; the arms still assign and count), the quick views draw every row at the compact size with no outline and no coloured price, and the sealed quick view's cheapest paid row is not outlined. The ad strip under the card page's price table is labelled "Ad" (`InlineAds`). The eBay carousel above the quick view's comparison is unchanged.
 
 2026-12-05, owner (Bill), round 3: the leftover TCGplayer buttons on the card and sealed market panels (TcgMarketPrice, CardMarketSection) wear the store buy class (`btn-buy`), not the blue `btn-tcg`. The sealed quick view and sticky buy bar already used the store classes. Arm CSS and "Sponsored" aria labels are unchanged.
+
+## 2026-12-06: Premium is bought, never granted (owner: "the only way to get Premium is by purchasing it")
+Every free route to Premium is closed in code. Nothing here reverses an existing grant: accounts already holding a free
+week, win-back days, loyalty days or an emailed 3-day pass keep them until they run out.
+- Free week for new accounts (the 2-16 Dec test, `lib/premium-free-week.ts`): window ended on 6 Dec (end = start, so the
+  window is empty). The test's read on /admin/premium still runs on the arm counts it has.
+- Win-back claim (`lib/premium-winback.ts`): `WINBACK_CLAIMS_OPEN = false`, checked before any write. The env var no longer
+  reopens it.
+- Loyalty (`lib/loyalty.ts`): the 7-day Premium reward (300 points) is removed; `REWARDS` is empty. Points still count
+  toward levels and invites.
+- Already closed before this: referral and feedback Premium (0 days, `lib/premium-days.ts`, `lib/premium.ts`), the free
+  card trial (`PREMIUM_TRIAL_DAYS = 0` since 3 Dec), the emailed 3-day pass (sends stopped 1 Dec 12:00 UTC).
+- Left in place on purpose: the admin grant (`/api/admin/grant-premium`), which only the owner's admin session can call.
+  Premium purchased through Stripe (monthly, annual, Week Pass, Founder Lifetime) is unchanged.

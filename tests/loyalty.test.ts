@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { currentStreak, streakDayPoints, streakOutlook, streakPoints, streakRuns, STREAK_CAP } from "../src/lib/streak";
-import { canRedeem, INVITE, invitePoints, levelFor, LEVELS, loyaltyState, redemptionSlot, REWARDS, rewardByKey, validRef } from "../src/lib/loyalty";
+import { INVITE, invitePoints, levelFor, LEVELS, loyaltyState, REWARDS, rewardByKey, validRef } from "../src/lib/loyalty";
 import { checkinOutlook, checkinPointsFor, checkinRuleOf, entryPoints, GIVEAWAYS, CHECKIN_POINTS } from "../src/lib/giveaway";
 
 // Compounding daily streaks and member rewards (owner, 2026-11-26). DECISIONS.md.
@@ -56,13 +56,9 @@ test("rewards: balance, levels and what can be taken", () => {
   assert.equal(loyaltyState({ days: [], contributionPoints: 50, spent: 80 }, "2026-12-03").balance, 0, "never negative");
   assert.equal(levelFor(0).level.key, "member");
   assert.equal(levelFor(LEVELS[LEVELS.length - 1].min).next, null);
-  const week = rewardByKey("premium-7")!;
-  assert.equal(canRedeem(week, { balance: week.points, paying: false, slotTaken: false }).ok, true);
-  assert.equal(canRedeem(week, { balance: week.points - 1, paying: false, slotTaken: false }).ok, false);
-  assert.equal(canRedeem(week, { balance: 9999, paying: true, slotTaken: false }).ok, false, "a paying subscriber gets nothing from days");
-  assert.equal(canRedeem(week, { balance: 9999, paying: false, slotTaken: true }).ok, false, "one Premium reward a month");
-  assert.equal(redemptionSlot(week, "2026-12-31"), redemptionSlot(week, "2026-12-01"), "one slot a month");
-  assert.notEqual(redemptionSlot(week, "2026-12-31"), redemptionSlot(week, "2027-01-01"));
+  // Purchase-only Premium (2026-12-06): no points reward grants Premium days.
+  assert.equal(rewardByKey("premium-7"), null, "points never buy Premium");
+  assert.equal(REWARDS.filter((r) => r.premiumDays > 0).length, 0);
   assert.ok(REWARDS.filter((r) => r.premiumDays > 0).every((r) => r.premiumDays <= 7), "at most 7 Premium days a month");
 });
 

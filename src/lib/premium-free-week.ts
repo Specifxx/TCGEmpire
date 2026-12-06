@@ -15,7 +15,9 @@
 export const FREE_WEEK = {
   key: "fw1",
   start: Date.UTC(2026, 11, 2), // 2 Dec 2026 00:00 UTC
-  end: Date.UTC(2026, 11, 16), // 16 Dec 2026 00:00 UTC
+  // Closed on 6 Dec 2026 (owner: "the only way to get Premium is by purchasing it"). End = start, so the window is empty
+  // and no account is granted a week. Nothing else changes: the arms and the read stay as they were.
+  end: Date.UTC(2026, 11, 2), // 2 Dec 2026 00:00 UTC (was 16 Dec)
   days: 7,
   /** The day the arms are compared: 21 days after the last sign-up in the window. */
   readOn: Date.UTC(2027, 0, 6),
