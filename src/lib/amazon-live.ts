@@ -12,11 +12,13 @@ import { classifySealed, detectSet, isTrackableSealedTitle } from "./sealed-impo
 export type AmazonLiveStatus = "ok" | "none" | "off" | "no-credentials" | "no-store" | "refused" | "error";
 
 /**
- * Off (owner, 2026-11-19): card buyers do not buy on Amazon, and the network's Creators API allowance (one account a
- * country, shared by every site) goes to ScentCompare and KaeYoung. The route answers "off" without calling Amazon, so the
- * row keeps its tagged search link. Turning it back on is the owner's call (DECISIONS.md).
+ * On again (owner, 2026-12-07; off from 2026-11-19 to save the shared Creators API allowance): the priced Amazon rows of
+ * DexCompare and MTG Compare draw about 90 Amazon clicks a week each, and the API backlog is empty. The cap is the route's
+ * six-hour CDN answer: four calls a day per product and market at most, only for pages people open. This is the one
+ * switch: set it false if Amazon rate-limits the shared account (the health check's "refused"), and the route answers
+ * "off" without calling Amazon (DECISIONS.md).
  */
-export const AMAZON_LIVE_ON = false;
+export const AMAZON_LIVE_ON = true;
 export interface AmazonLiveAnswer {
   status: AmazonLiveStatus;
   /** Amazon's own item page, tagged, with the sub id (only with a price). */
