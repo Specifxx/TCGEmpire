@@ -27239,3 +27239,14 @@ week, win-back days, loyalty days or an emailed 3-day pass keep them until they 
   card trial (`PREMIUM_TRIAL_DAYS = 0` since 3 Dec), the emailed 3-day pass (sends stopped 1 Dec 12:00 UTC).
 - Left in place on purpose: the admin grant (`/api/admin/grant-premium`), which only the owner's admin session can call.
   Premium purchased through Stripe (monthly, annual, Week Pass, Founder Lifetime) is unchanged.
+
+## 2026-12-07: the sealed page's priced Amazon row links Amazon's own vended URL, unchanged
+Amazon sets a Creators API credential's daily limit, after its first 30 days (the US one ends about 8 December), from the
+shipped revenue "from orders resulting from clicks through links you created using Creators API", and only when we "retain
+all the URL parameters that the API returns". ScentCompare and KaeYoung (2026-11-29), then DexCompare, MTG Compare and
+Compare Empire, already link the API's `detailPageURL` as returned. RiftCompare and OP Compare still built their own
+`/dp/<asin>?tag=&ascsubtag=` link for the live sealed row, so those sales most likely never counted toward the shared
+limit. `amazonLivePrice` now returns the vended link when it is https, on the market's own Amazon, for the picked ASIN and
+carries our own tag (`amazonVendedUrl`, `lib/amazon-live.ts`); otherwise our tagged item link stands in as before. Nothing
+is appended, so a priced click loses `ascsubtag`; the earnings reader groups Amazon by tracking ID, never by sub-tag.
+Unpriced Amazon links (the search row) are not API-vended and keep their sub-tags. `tests/amazon-api.test.ts`.

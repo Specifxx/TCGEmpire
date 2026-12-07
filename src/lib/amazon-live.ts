@@ -55,6 +55,26 @@ export function amazonItemUrl(asin: string, country: Country, sub: string): stri
   return u.toString();
 }
 
+/**
+ * Amazon's own vended link to an item the Creators API priced (its detailPageURL), EXACTLY as returned (2026-12-07; the
+ * sister sites since 2026-11-29). Amazon counts only clicks on vended links ("retain all the URL parameters", "do not
+ * edit"; linkCode=ogi marks them) toward the shipped revenue that sets our daily API limit after a credential's first
+ * 30 days (the US one ends about 8 December), so nothing is added, not even ascsubtag. Kept only when it is https, on
+ * the market's own Amazon, for this ASIN and carries our own tag; otherwise null and the caller keeps amazonItemUrl.
+ */
+export function amazonVendedUrl(country: Country, asin: string, url: string | undefined): string | null {
+  const a = amazonFor(country);
+  if (!a || !url || !/^[A-Z0-9]{10}$/.test(asin)) return null;
+  let u: URL;
+  try {
+    u = new URL(url);
+  } catch {
+    return null;
+  }
+  if (u.protocol !== "https:" || u.host !== a.host || !new RegExp(`/dp/${asin}(?:[/?]|$)`).test(u.pathname) || u.searchParams.get("tag") !== a.tag) return null;
+  return url;
+}
+
 /** Whether an Amazon title is THIS sealed group: a trackable Riftbound sealed title of the same set and product type. */
 export function amazonTitleMatches(title: string, group: { productType: string; setCode: string | null }): boolean {
   // Amazon titles name the game; a set name alone ("Origins") is shared with other games' products there.
@@ -97,7 +117,8 @@ export async function amazonLivePrice(
       median(group.listings.filter((l) => l.inStock && !/^(ebay|tcgplayer)/i.test(l.retailer)).map((l) => l.priceCents)),
     );
     if (!pick) return { status: "none" };
-    const url = amazonItemUrl(pick.asin, country, sub);
+    // Amazon's vended link, untouched, when it is safely ours; else our own tagged item link.
+    const url = amazonVendedUrl(country, pick.asin, items.find((it) => it.asin === pick.asin)?.detailPageURL) ?? amazonItemUrl(pick.asin, country, sub);
     if (!url) return { status: "no-store" };
     return { status: "ok", url, asin: pick.asin, priceCents: pick.cents, currency: market.currency, at: new Date().toISOString() };
   } catch (e) {
