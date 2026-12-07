@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import { credentialsFor, itemsOf, pickListing, tokenEndpoint, type Item } from "../src/lib/amazon-creators";
-import { amazonItemUrl, amazonTitleMatches, median, pickAmazonItem } from "../src/lib/amazon-live";
+import { amazonItemUrl, amazonTitleMatches, amazonVendedUrl, median, pickAmazonItem } from "../src/lib/amazon-live";
 
 test("the token endpoint follows the credential version, else the store's home region", () => {
   assert.equal(tokenEndpoint("3.1", "AU"), "https://api.amazon.com/auth/o2/token");
@@ -64,6 +64,20 @@ test("an item link goes to Amazon's own page with the market's tag and the sub i
   assert.match(amazonItemUrl("B0ABCDEFGH", "AU", "x")!, /amazon\.com\.au\/dp\/.*tag=riftcompare-22/);
   assert.equal(amazonItemUrl("B0ABCDEFGH", "SG", "x"), null, "no Amazon Singapore");
   assert.equal(amazonItemUrl("not-an-asin", "US", "x"), null);
+});
+
+test("a priced row links Amazon's vended URL exactly as returned, only when it is safely ours", () => {
+  const vended = "https://www.amazon.com/dp/B0ABCDEFGH?tag=riftcompare-20&linkCode=ogi&th=1&psc=1";
+  assert.equal(amazonVendedUrl("US", "B0ABCDEFGH", vended), vended, "nothing added, nothing removed");
+  assert.equal(amazonVendedUrl("US", "B0ABCDEFGH", undefined), null);
+  assert.equal(amazonVendedUrl("US", "B0ABCDEFGH", "http://www.amazon.com/dp/B0ABCDEFGH?tag=riftcompare-20"), null, "https only");
+  assert.equal(amazonVendedUrl("US", "B0ABCDEFGH", "https://www.amazon.com/dp/B0ABCDEFGH?tag=someone-20"), null, "another tag");
+  assert.equal(amazonVendedUrl("US", "B0ABCDEFGH", "https://www.amazon.com/dp/B0ZZZZZZZZ?tag=riftcompare-20"), null, "another item");
+  assert.equal(amazonVendedUrl("AU", "B0ABCDEFGH", vended), null, "another market's Amazon");
+  assert.equal(amazonVendedUrl("US", "B0ABCDEFGH", "https://evil.example/dp/B0ABCDEFGH?tag=riftcompare-20"), null, "another host");
+  assert.equal(amazonVendedUrl("SG", "B0ABCDEFGH", vended), null, "no Amazon Singapore");
+  const src = fs.readFileSync(path.join(process.cwd(), "src/lib/amazon-live.ts"), "utf8");
+  assert.match(src, /amazonVendedUrl\(country, pick\.asin, .*detailPageURL\) \?\? amazonItemUrl\(pick\.asin/, "the live answer prefers the vended link");
 });
 
 const walk = (d: string): string[] => fs.readdirSync(d).flatMap((f) => (fs.statSync(path.join(d, f)).isDirectory() ? walk(path.join(d, f)) : [path.join(d, f)]));
