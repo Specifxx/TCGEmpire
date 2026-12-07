@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AD_REGIONS } from "@/lib/sister-ads/core";
 import { TIERS, TIER_INFO, usd, type Scope, type Tier } from "@/lib/sister-ads/packages";
 
 // THE /advertise PAGE'S TWO FORMS (owner, 2026-12-07). "Book" sends the ad and opens Stripe
@@ -85,15 +84,8 @@ export function AdvertiseForms({ api, scopes, priced, contactEmail }: { api: str
             <label>Link people land on<input name="destUrl" type="url" required placeholder="https://yourshop.com/sale" /></label>
             <label>Picture link (a square image works best)<input name="imageUrl" type="url" required placeholder="https://yourshop.com/banner.jpg" /></label>
             <label>One line of text (optional)<input name="blurb" maxLength={140} /></label>
-            <div className="adv-row">
-              <label>Price to show (optional)<input name="priceText" maxLength={30} placeholder="from US$45" /></label>
-              <label>
-                Show it in
-                <select name="region" defaultValue="ALL">
-                  {AD_REGIONS.map((r) => <option key={r} value={r}>{r === "ALL" ? "Every region" : r}</option>)}
-                </select>
-              </label>
-            </div>
+            <label>Price to show (optional)<input name="priceText" maxLength={30} placeholder="from US$45" /></label>
+            <input type="hidden" name="region" value="ALL" />
             <label>Your email<input name="email" type="email" required autoComplete="email" /></label>
             <label className="adv-check"><input name="terms" type="checkbox" required /> <span>This is a genuine, legal offer I am entitled to make, and I accept that every ad is reviewed and labelled as an ad.</span></label>
           </>

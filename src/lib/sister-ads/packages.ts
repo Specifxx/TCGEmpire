@@ -37,23 +37,23 @@ export const TIER_INFO: Record<Tier, TierInfo> = {
   bronze: {
     key: "bronze",
     name: "Bronze",
-    line: "A labelled featured box where shoppers browse a set or a product type.",
-    placements: ["Featured box on set and category pages"],
-    share: "One of up to three advertisers, rotating",
+    line: "A labelled featured box on the pages where shoppers browse sets, product types and lists.",
+    placements: ["Featured box on browse pages: sets, categories and lists"],
+    share: "One of up to three advertisers shown together",
   },
   silver: {
     key: "silver",
     name: "Silver",
-    line: "Bronze, plus the home page and the side column on desktop.",
-    placements: ["Featured box on set and category pages", "Home page", "Side column card on desktop"],
-    share: "One of up to three advertisers, rotating",
+    line: "Bronze, plus the home page, the most visited page of every site.",
+    placements: ["Featured box on browse pages: sets, categories and lists", "Featured box on the home page"],
+    share: "One of up to three advertisers shown together",
   },
   gold: {
     key: "gold",
     name: "Gold",
-    line: "Every placement, shown first, with a monthly report of views and clicks.",
-    placements: ["Featured box on set and category pages", "Home page", "Side column card on desktop", "Product pages and the quick view", "Shown first in every placement", "Monthly report: views and clicks"],
-    share: "One Gold advertiser per site",
+    line: "Every page, product pages included, always shown first, with a monthly report.",
+    placements: ["Featured box on browse pages: sets, categories and lists", "Featured box on the home page", "Featured box on product pages, where people decide where to buy", "Shown first wherever it appears", "Monthly report of views and clicks"],
+    share: "Shown first, ahead of Silver and Bronze",
   },
 };
 
@@ -65,6 +65,8 @@ export interface AdSite {
   name: string;
   url: string;
   game: string;
+  /** The site's colour for the page's buttons (white text reads on it). */
+  accent: string;
   /** 30 days to AUDIENCE_AS_OF, Vercel Web Analytics. Visits are daily visitors added up. */
   visits: number;
   pageViews: number;
@@ -74,16 +76,16 @@ export interface AdSite {
 export const AUDIENCE_AS_OF = "2026-12-07";
 
 export const AD_SITES: AdSite[] = [
-  { key: "dex", name: "DexCompare", url: "https://dexcompare.io", game: "Pokémon TCG sealed", visits: 32_558, pageViews: 98_274, buyClicks: 14_772 },
+  { key: "dex", name: "DexCompare", url: "https://dexcompare.io", game: "Pokémon TCG sealed", accent: "#e3350d", visits: 32_558, pageViews: 98_274, buyClicks: 14_772 },
   // MTG's raw visits (50,158) include a scraper spike on 26 Nov; the visits shown are held to Dex's visits-per-page-view rate.
-  { key: "mtg", name: "MTG Compare", url: "https://mtgcompare.app", game: "Magic: The Gathering sealed", visits: 31_800, pageViews: 96_153, buyClicks: 6_469 },
-  { key: "rift", name: "RiftCompare", url: "https://riftcompare.com", game: "Riftbound singles and sealed", visits: 12_299, pageViews: 38_608, buyClicks: 4_881 },
-  { key: "op", name: "OP Compare", url: "https://opcompare.app", game: "One Piece Card Game", visits: 9_769, pageViews: 22_800, buyClicks: 2_722 },
-  { key: "tcgprices", name: "TCG Prices", url: "https://tcgprices.app", game: "Sealed product for 31 card games", visits: 6_485, pageViews: 10_388, buyClicks: 745 },
-  { key: "ygo", name: "YGO Compare", url: "https://ygocompare.com", game: "Yu-Gi-Oh! sealed", visits: 4_132, pageViews: 5_410, buyClicks: 401 },
-  { key: "lorcana", name: "Lorcana Compare", url: "https://lorcanacompare.com", game: "Disney Lorcana", visits: 3_975, pageViews: 8_900, buyClicks: 651 },
-  { key: "gundam", name: "Gundam Compare", url: "https://gundamcompare.com", game: "Gundam Card Game and Gunpla", visits: 2_776, pageViews: 4_717, buyClicks: 209 },
-  { key: "cyberpunk", name: "Cyberpunk Compare", url: "https://cyberpunkcompare.com", game: "Cyberpunk TCG", visits: 2_649, pageViews: 9_082, buyClicks: 510 },
+  { key: "mtg", name: "MTG Compare", url: "https://mtgcompare.app", game: "Magic: The Gathering sealed", accent: "#7c3aed", visits: 31_800, pageViews: 96_153, buyClicks: 6_469 },
+  { key: "rift", name: "RiftCompare", url: "https://riftcompare.com", game: "Riftbound singles and sealed", accent: "#16a34a", visits: 12_299, pageViews: 38_608, buyClicks: 4_881 },
+  { key: "op", name: "OP Compare", url: "https://opcompare.app", game: "One Piece Card Game", accent: "#dc2626", visits: 9_769, pageViews: 22_800, buyClicks: 2_722 },
+  { key: "tcgprices", name: "TCG Prices", url: "https://tcgprices.app", game: "Sealed product for 31 card games", accent: "#2457e0", visits: 6_485, pageViews: 10_388, buyClicks: 745 },
+  { key: "ygo", name: "YGO Compare", url: "https://ygocompare.com", game: "Yu-Gi-Oh! sealed", accent: "#b45309", visits: 4_132, pageViews: 5_410, buyClicks: 401 },
+  { key: "lorcana", name: "Lorcana Compare", url: "https://lorcanacompare.com", game: "Disney Lorcana", accent: "#6d28d9", visits: 3_975, pageViews: 8_900, buyClicks: 651 },
+  { key: "gundam", name: "Gundam Compare", url: "https://gundamcompare.com", game: "Gundam Card Game and Gunpla", accent: "#1d4ed8", visits: 2_776, pageViews: 4_717, buyClicks: 209 },
+  { key: "cyberpunk", name: "Cyberpunk Compare", url: "https://cyberpunkcompare.com", game: "Cyberpunk TCG", accent: "#0891b2", visits: 2_649, pageViews: 9_082, buyClicks: 510 },
 ];
 
 export function adSite(key: string): AdSite | null {
@@ -183,6 +185,23 @@ export function packagePrice(scopeKey: string, tier: string): number | null {
   return s.price[tier as Tier];
 }
 
+/** The kind of page a path is, which decides the tier an ad needs to show there. The same rule on every site. */
+export type PageKind = "home" | "product" | "browse" | "none";
+const NO_ADS = /^\/(advertise|admin|login|account|profile|premium|cart|watching|dashboard|portfolio|unsubscribe|verify|alerts|api|embed|out|go)(\/|$)/;
+const PRODUCT = /^\/(?:[a-z]{2}\/)?(?:card|p|product)\/[^/]+/;
+/** `sealedIsProduct`: on RiftCompare and OP Compare /sealed/<slug> is a product page; elsewhere it is a hub. */
+export function pageKind(path: string, sealedIsProduct = false): PageKind {
+  const p = path.replace(/\/+$/, "") || "/";
+  if (p === "/" || /^\/[a-z]{2}$/.test(p)) return "home";
+  if (NO_ADS.test(p) || NO_ADS.test(p.replace(/^\/[a-z]{2}(?=\/)/, ""))) return "none";
+  if (PRODUCT.test(p) || (sealedIsProduct && /^\/sealed\/[^/]+/.test(p))) return "product";
+  return "browse";
+}
+/** The lowest tier that shows on a kind of page: Bronze on browse pages, Silver on the home page, Gold on product pages. */
+export function tierNeeded(kind: PageKind): Tier | null {
+  return kind === "browse" ? "bronze" : kind === "home" ? "silver" : kind === "product" ? "gold" : null;
+}
+
 /** Does an ad of `tier` show in a placement that needs at least `min`? */
 export function tierAtLeast(tier: string | null | undefined, min: Tier): boolean {
   const i = TIERS.indexOf((tier ?? "bronze") as Tier);
@@ -226,7 +245,7 @@ export function faq(siteName: string, priced: boolean): { q: string; a: string }
     },
     {
       q: "What ad formats are there?",
-      a: "One format, drawn in several places: your picture, a title of up to 80 characters, an optional line of text and price, and a link to any page you choose. Bronze shows it in a featured box on set and category pages, Silver adds the home page and the desktop side column, and Gold adds product pages and the quick view and is shown first.",
+      a: "One format, drawn in several places: your picture, a title of up to 80 characters, an optional line of text and price, and a link to any page you choose. Bronze shows it in a featured box on browse pages (sets, categories and lists), Silver adds the home page, and Gold adds product pages and is always shown first.",
     },
     {
       q: "How much does it cost?",

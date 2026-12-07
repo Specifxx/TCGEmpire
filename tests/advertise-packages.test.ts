@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { AD_SITES, SCOPES, TIERS, adCorsHeaders, adSiteForOrigin, audience, faq, packagePrice, packagesOn, roundDown, scopesCovering, scopesFor, tierAtLeast, usd, validateEnquiry } from "../src/lib/sister-ads/packages";
+import { pageKind, tierNeeded, AD_SITES, SCOPES, TIERS, adCorsHeaders, adSiteForOrigin, audience, faq, packagePrice, packagesOn, roundDown, scopesCovering, scopesFor, tierAtLeast, usd, validateEnquiry } from "../src/lib/sister-ads/packages";
 
 test("the prices are the ones the owner approved on 2026-12-07 (US cents for four weeks)", () => {
   const gold = Object.fromEntries(SCOPES.map((s) => [s.key, s.price.gold]));
@@ -81,4 +81,23 @@ test("the page never links another of our sites and always carries the Ad rule",
   assert.ok(!/href=\{?[`"']https?:\/\/(?!schema\.org)/.test(kit), "no outbound link in the kit");
   assert.ok(kit.includes("Every ad carries an Ad label"));
   assert.ok(kit.includes("never changes the order of stores"));
+});
+
+test("Bronze shows on browse pages, Silver on the home page too, Gold on product pages too; never on account or advertise pages", () => {
+  assert.equal(pageKind("/"), "home");
+  assert.equal(pageKind("/au"), "home");
+  assert.equal(pageKind("/sets/origins"), "browse");
+  assert.equal(pageKind("/us/sets/base"), "browse");
+  assert.equal(pageKind("/sealed"), "browse");
+  assert.equal(pageKind("/card/jinx-loose-cannon"), "product");
+  assert.equal(pageKind("/us/p/booster-box"), "product");
+  assert.equal(pageKind("/sealed/origins-booster-box", true), "product");
+  assert.equal(pageKind("/sealed/booster-boxes"), "browse");
+  for (const p of ["/advertise", "/admin/sister-ads", "/login", "/premium", "/cart", "/us/cart", "/account/billing"]) assert.equal(pageKind(p), "none", p);
+  assert.equal(tierNeeded("browse"), "bronze");
+  assert.equal(tierNeeded("home"), "silver");
+  assert.equal(tierNeeded("product"), "gold");
+  assert.equal(tierNeeded("none"), null);
+  const box = readFileSync("src/components/advertise/SponsorAds.tsx", "utf8");
+  assert.ok(box.includes('rel="sponsored nofollow noopener noreferrer"') && box.includes(">Ad</span>"));
 });

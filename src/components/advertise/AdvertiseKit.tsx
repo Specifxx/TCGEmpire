@@ -49,14 +49,15 @@ const CSS = `
 .adv .adv-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 `;
 
-export function AdvertiseKit({ site: siteKey, accent, contactEmail, api = "https://riftcompare.com", hub = false }: { site: AdSiteKey; accent: string; contactEmail: string; api?: string; hub?: boolean }) {
+export function AdvertiseKit({ site: siteKey, accent, contactEmail, api = "https://riftcompare.com", hub = false, origin }: { site: AdSiteKey; /** The site's canonical origin when it differs from the list's (a www host). */ origin?: string; accent?: string; contactEmail: string; api?: string; hub?: boolean }) {
   const site = adSite(siteKey)!;
   const priced = packagesOn();
   const scopes = hub ? SCOPES : scopesFor(siteKey);
   const all = audience(SCOPES.find((s) => s.key === "all9")!);
   const asOf = new Date(`${AUDIENCE_AS_OF}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const questions = faq(site.name, priced);
-  const pageUrl = `${site.url}/advertise`;
+  const home = (origin ?? site.url).replace(/\/+$/, "");
+  const pageUrl = `${home}/advertise`;
 
   const jsonLd = [
     {
@@ -70,7 +71,7 @@ export function AdvertiseKit({ site: siteKey, accent, contactEmail, api = "https
       name: `Advertising on ${site.name}`,
       serviceType: "Online advertising for trading card game shops and brands",
       url: pageUrl,
-      provider: { "@type": "Organization", name: site.name, url: site.url },
+      provider: { "@type": "Organization", name: site.name, url: home },
       audience: { "@type": "Audience", audienceType: "Trading card game collectors and players comparing prices before buying" },
       areaServed: ["US", "GB", "CA", "AU", "NZ", "EU"],
       ...(priced
@@ -85,14 +86,14 @@ export function AdvertiseKit({ site: siteKey, accent, contactEmail, api = "https
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: site.name, item: site.url },
+        { "@type": "ListItem", position: 1, name: site.name, item: home },
         { "@type": "ListItem", position: 2, name: "Advertise", item: pageUrl },
       ],
     },
   ];
 
   return (
-    <div className="adv" style={{ ["--adv-accent" as string]: accent }}>
+    <div className="adv" style={{ ["--adv-accent" as string]: accent ?? site.accent }}>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 

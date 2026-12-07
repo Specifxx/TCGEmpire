@@ -22,5 +22,5 @@ export const metadata: Metadata = {
 };
 
 export default function AdvertisePage() {
-  return <AdvertiseKit site="rift" accent="#16a34a" contactEmail={CONTACT_EMAIL} api="" hub />;
+  return <AdvertiseKit site="rift" contactEmail={CONTACT_EMAIL} api="" hub />;
 }

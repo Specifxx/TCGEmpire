@@ -27285,9 +27285,11 @@ website" in Google's AI overview. He approved the prices the same day ("Approve 
   page views (Vercel, to 7 Dec) at about US$4 to 6.50 per 1,000 for Gold, against what other hobby sites publish
   (US$200 to 500 a month at 85,000 visitors; direct ads US$3 to 5 per 1,000). Changing one is the owner's call;
   `tests/advertise-packages.test.ts` pins them. `ADVERTISE_PACKAGES=off` hides prices and leaves the enquiry form.
-- **Tiers decide placement, never ranking.** Bronze: the featured box. Silver: plus the home page and the desktop side
-  column. Gold: plus product pages and the quick view, first. The feed carries `tier`; a site draws what its placements
-  allow (`tierAtLeast`). An ad never enters a price table, a best price, a deal or an alert, always carries the Ad label,
+- **Tiers decide placement, never ranking.** One box (`components/advertise/SponsorAds.tsx`, mounted once above the
+  footer, drawn in the browser from the feed, no space held while empty, at most three ads, Gold first). Bronze shows
+  on browse pages (sets, categories, lists), Silver also on the home page, Gold also on product pages (`pageKind`,
+  `tierNeeded`). Never on account, cart, admin or the advertise page. The side column and the quick view are not sold
+  yet: the page promises only what the box does. `sponsor_seen` and `sponsor_click` events feed Gold's monthly report. An ad never enters a price table, a best price, a deal or an alert, always carries the Ad label,
   and Premium members see it too.
 - **The page is written to be found.** `/advertise` here is the hub (every site's audience and every scope);
   `components/advertise/AdvertiseKit.tsx` is one self-contained block (own stylesheet, no site component) copied to each
