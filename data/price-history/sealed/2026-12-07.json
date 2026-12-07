@@ -31,7 +31,7 @@
       "US": 22499
     },
     "KDC|K/DA Couture Collection": {
-      "EU": 17500
+      "EU": 17600
     },
     "LGC|Booster Box": {
       "CA": 16995,
@@ -126,14 +126,14 @@
       "CA": 19852,
       "EU": 6497,
       "SG": 20953,
-      "UK": 14500,
+      "UK": 14299,
       "US": 12999
     },
     "OGN|Booster Case": {
-      "AU": 180000,
+      "AU": 299800,
       "CA": 149999,
-      "EU": 57000,
-      "US": 87195
+      "EU": 61990,
+      "US": 85592
     },
     "OGN|Booster Pack": {
       "AU": 1600,
@@ -174,7 +174,7 @@
       "EU": 799,
       "SG": 2500,
       "UK": 1499,
-      "US": 2999
+      "US": 2964
     },
     "OGN|Champion Deck (Lee Sin) Display": {
       "AU": 4000,
@@ -255,7 +255,7 @@
     },
     "RAD|Bundle": {
       "AU": 5500,
-      "CA": 3799,
+      "CA": 3699,
       "EU": 2200,
       "SG": 4371,
       "UK": 2495,
@@ -278,7 +278,7 @@
     },
     "RAD|Pre-Rift Kit": {
       "AU": 5000,
-      "CA": 3354,
+      "CA": 3235,
       "EU": 2500,
       "UK": 2495,
       "US": 1995
@@ -289,7 +289,7 @@
     "RAD|Showdown Decks": {
       "AU": 4200,
       "CA": 2274,
-      "EU": 1000,
+      "EU": 1100,
       "SG": 2378,
       "UK": 1614,
       "US": 1102
@@ -304,7 +304,7 @@
       "US": 740
     },
     "RAD|Sleeved Booster (Art Set)": {
-      "US": 3269
+      "US": 2500
     },
     "RAD|Starter Set": {
       "US": 1500
@@ -343,17 +343,17 @@
       "CA": 7882
     },
     "SFD|Booster Box": {
-      "AU": 25000,
+      "AU": 26900,
       "CA": 21999,
       "EU": 7117,
       "SG": 15733,
       "UK": 9999,
-      "US": 15315
+      "US": 15190
     },
     "SFD|Booster Case": {
       "AU": 174000,
       "CA": 129999,
-      "EU": 59899,
+      "EU": 59000,
       "UK": 71900,
       "US": 89999
     },
@@ -539,7 +539,7 @@
       "EU": 8890,
       "SG": 15000,
       "UK": 7895,
-      "US": 10899
+      "US": 10800
     },
     "VEN|Booster Case": {
       "AU": 125870,
@@ -574,10 +574,10 @@
       "CA": 1500,
       "EU": 850,
       "UK": 400,
-      "US": 524
+      "US": 624
     },
     "VEN|Pre-Rift Event Kit": {
-      "US": 47396
+      "US": 47200
     },
     "VEN|Pre-Rift Kit": {
       "AU": 5495,
@@ -612,7 +612,7 @@
       "US": 16995
     },
     "arcaneboxset": {
-      "EU": 38000
+      "EU": 38500
     },
     "arcaneboxsetriftbound": {
       "CA": 75000
@@ -631,7 +631,7 @@
       "CA": 14999,
       "EU": 10900,
       "UK": 9999,
-      "US": 9999
+      "US": 10995
     },
     "leagueoflegendsriftboundstarterdecks": {
       "CA": 7499,
@@ -759,7 +759,7 @@
       "US": 24999
     },
     "riftboundxkdacouturecollectionsealedprom": {
-      "US": 24994
+      "US": 24450
     },
     "riftboundxt12025worldschampionsignaturee": {
       "EU": 100000
