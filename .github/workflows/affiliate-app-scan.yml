@@ -11,6 +11,9 @@ on:
       limit:
         description: "Scan only the first N hosts (0 = all)"
         default: "0"
+      hosts:
+        description: "Scan only these hosts (comma separated), in place of hosts.json"
+        default: ""
 
 permissions:
   contents: read
@@ -28,6 +31,7 @@ jobs:
       - run: npx tsx scripts/affiliate-app-scan.ts
         env:
           SCAN_LIMIT: ${{ github.event.inputs.limit }}
+          SCAN_HOSTS: ${{ github.event.inputs.hosts }}
       - uses: actions/upload-artifact@v4
         with:
           name: affiliate-scan-results

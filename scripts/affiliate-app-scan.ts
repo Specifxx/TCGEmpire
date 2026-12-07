@@ -57,6 +57,9 @@ const PAGES = ["/pages/affiliate", "/pages/affiliates", "/pages/affiliate-progra
 const UA = "Mozilla/5.0 (compatible; RiftCompare affiliate-programme check; +https://riftcompare.com/stores)";
 const CONCURRENCY = Number(process.env.SCAN_CONCURRENCY || 6);
 const LIMIT = Number(process.env.SCAN_LIMIT || 0);
+// SCAN_HOSTS="a.com,b.com" scans just those hosts in place of hosts.json (2026-12-07: the weekly
+// top unpaid stores, some of them newer than the 6 Nov host list or on a site it never covered).
+const ONLY = (process.env.SCAN_HOSTS || "").split(/[\s,]+/).map((h) => h.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "")).filter((h) => /^[a-z0-9.-]+\.[a-z]{2,}$/.test(h));
 
 async function get(url: string): Promise<{ status: number; text: string } | null> {
   const ctl = new AbortController();
@@ -104,6 +107,7 @@ async function scan(e: HostEntry): Promise<Result> {
 async function main() {
   const dir = resolve(process.cwd(), "data/affiliate-scan");
   let hosts: HostEntry[] = JSON.parse(readFileSync(resolve(dir, "hosts.json"), "utf8"));
+  if (ONLY.length) hosts = [...new Set(ONLY)].map((host) => hosts.find((h) => h.host === host) ?? { host, sites: [] });
   if (LIMIT) hosts = hosts.slice(0, LIMIT);
   const results: Result[] = [];
   let i = 0;
