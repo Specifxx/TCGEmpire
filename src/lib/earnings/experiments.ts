@@ -51,7 +51,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
   { id: "g1", area: "growth", what: 'best-price card button "View deal at <store>" (b) vs today\'s words (a)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["a", "b"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-05", to: "2026-12-18" },
   { id: "t1", area: "retention", what: "weekly price-drops email box on product pages", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["signup", "back", "buy"], from: "2026-12-05", to: "2026-12-18" },
   // The hand-built tests already running, read here too so nothing needs the owner's Chrome.
-  { id: "mkt-order", area: "revenue", what: "non-US Marketplaces block: local eBay + Amazon above TCGplayer", sites: ["dex"], event: "mkt_order", kit: false, arms: ["now", "local"], seen: "seen", goals: ["ebay", "amz", "tcg"], from: "2026-12-03", to: "2026-12-16" },
+  { id: "mkt-order", area: "revenue", what: "non-US product pages: the region's Amazon pinned above TCGplayer (restarted on the pinned rows)", sites: ["dex"], event: "mkt_order", kit: false, arms: ["now", "local"], seen: "seen", goals: ["ebay", "amz", "tcg"], from: "2026-12-08", to: "2026-12-21" },
   { id: "bar-test", area: "revenue", what: "phone buy bar carries the paid link instead of an unpaid store", sites: ["mtg"], event: "bar_test", kit: false, arms: ["store", "paid"], seen: "seen", seenWeight: 10, goals: ["paid", "store"], from: "2026-12-03", to: "2026-12-15" },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
