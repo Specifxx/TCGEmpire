@@ -3,12 +3,14 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import {
   GRADUATE_AT,
+  GRADUATE_SHARE,
   HUB_MAX,
   NEVER_HOSTS,
   RESUBMIT_DAYS,
   TARGETS,
   allowance,
   eligibility,
+  graduated,
   isSitemapIndex,
   locs,
   mergeHistory,
@@ -25,21 +27,30 @@ import type { OpsDeps } from "../src/lib/ops/deps";
 test("never Dex or Compare Empire, and every small site from the plan is a target", () => {
   for (const h of NEVER_HOSTS) assert.ok(!TARGETS.some((t) => t.host === h), h);
   const hosts = TARGETS.map((t) => t.host);
-  for (const h of ["kaeyoung.com", "scentcompare.app", "bandaicompare.com", "sportscardcompare.com", "motorcompare.app", "figurecompare.com", "wargamecompare.com", "gundamcompare.com", "lorcanacompare.com", "ygocompare.com", "cyberpunkcompare.com", "tcgprices.app"]) {
+  for (const h of ["kaeyoung.com", "scentcompare.app", "sportscardcompare.com", "motorcompare.app", "figurecompare.com", "wargamecompare.com", "gundamcompare.com", "lorcanacompare.com", "ygocompare.com", "cyberpunkcompare.com", "tcgprices.app"]) {
     assert.ok(hosts.includes(h), h);
   }
   assert.equal(eligibility("dexcompare.app", true, 0).go, false);
   assert.equal(eligibility("compareempire.com", true, 0).go, false);
+  assert.ok(!hosts.includes("bandaicompare.com"), "merged into TCG Prices: every page is a redirect");
 });
 
-test("a site gets submissions only while verified and under 25 indexed pages", () => {
+test("a site gets submissions only while verified, and until Bing holds most of its sitemap", () => {
   assert.equal(GRADUATE_AT, 25);
+  assert.equal(GRADUATE_SHARE, 0.6);
   assert.equal(eligibility("kaeyoung.com", true, 0).go, true);
-  assert.equal(eligibility("kaeyoung.com", true, 24).go, true);
-  assert.equal(eligibility("kaeyoung.com", true, 25).go, false);
+  assert.equal(eligibility("kaeyoung.com", true, 5000).go, true, "the sitemap decides, not a flat count");
   assert.equal(eligibility("kaeyoung.com", false, 0).go, false, "unverified");
   assert.equal(eligibility("kaeyoung.com", null, 0).go, false, "not in the account");
   assert.equal(eligibility("kaeyoung.com", true, null).go, false, "unknown count");
+  // 6 Dec 2026: these had all "graduated" at 25 pages flat.
+  assert.equal(graduated(39, 566), false, "ScentCompare");
+  assert.equal(graduated(35, 1808), false, "TCG Prices");
+  assert.equal(graduated(171, 932), false, "YGO Compare");
+  assert.equal(graduated(721, 791), true, "Lorcana Compare: Bing has it");
+  assert.equal(graduated(192, 226), true, "Cyberpunk Compare");
+  assert.equal(graduated(20, 30), false, "never under 25 pages");
+  assert.equal(graduated(25, 30), true);
 });
 
 test("ranking: home, then hubs, then products by Google impressions, then sitemap order; off-host and legal pages dropped", () => {
