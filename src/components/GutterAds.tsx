@@ -29,9 +29,10 @@ export function pastBanner<T>(tiles: T[]): T[] {
   return rest.length >= PER_SIDE * 2 ? rest : tiles;
 }
 
-/** Left then right, PER_SIDE each; a side with too few tiles keeps what it has. Pure. */
+/** Left then right, sharing the tiles evenly (the left takes the extra one) up to PER_SIDE each, so a short pool never leaves one side empty. Pure. */
 export function splitSides<T>(tiles: T[]): { left: T[]; right: T[] } {
-  return { left: tiles.slice(0, PER_SIDE), right: tiles.slice(PER_SIDE, PER_SIDE * 2) };
+  const left = Math.min(PER_SIDE, Math.ceil(tiles.length / 2));
+  return { left: tiles.slice(0, left), right: tiles.slice(left, left + PER_SIDE) };
 }
 
 /** ON since 2026-12-06 (owner: side rails on the empty wide-screen sides of every TCG compare site). */
