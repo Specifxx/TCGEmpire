@@ -55,6 +55,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // Wave 2 (owner, 2026-12-07: "a series of more A/B testings").
   { id: "h1", area: "growth", what: 'a "View deals" button on every in-stock product tile (b) vs today\'s tile (a)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["a", "b"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-08", to: "2026-12-21" },
   { id: "s1", area: "revenue", what: '"See recent eBay sales" under the price history (on) vs none (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["on", "off"], seen: "seen", goals: ["paid", "ebay", "buy"], from: "2026-12-08", to: "2026-12-21" },
+  { id: "c1", area: "growth", what: 'Compare Empire\'s "Buy at <store>" button on every card (on, shipped 7 Dec) vs the card without it (off)', sites: ["ce"], event: "xp", kit: true, arms: ["on", "off"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-08", to: "2026-12-21" },
   // The hand-built tests already running, read here too so nothing needs the owner's Chrome.
   { id: "mkt-order", area: "revenue", what: "non-US product pages: the region's Amazon pinned above TCGplayer (restarted on the pinned rows)", sites: ["dex"], event: "mkt_order", kit: false, arms: ["now", "local"], seen: "seen", goals: ["ebay", "amz", "tcg"], from: "2026-12-08", to: "2026-12-21" },
   { id: "bar-test", area: "revenue", what: "phone buy bar carries the paid link instead of an unpaid store", sites: ["mtg"], event: "bar_test", kit: false, arms: ["store", "paid"], seen: "seen", seenWeight: 10, goals: ["paid", "store"], from: "2026-12-08", to: "2026-12-15" },
@@ -89,7 +90,7 @@ const addDays = (d: string, n: number) => new Date(Date.parse(`${d}T00:00:00Z`) 
 export const readUntil = (x: Experiment) => (x.goals.includes("back") ? addDays(x.to, BACK_DAYS) : x.to);
 const pc = (v: number) => `${(v * 100).toFixed(1)}%`;
 const num = (v: number) => Math.round(v).toLocaleString("en-US");
-const SITE_LABEL: Record<string, string> = { dex: "Dex", mtg: "MTG", tcgprices: "TCG Prices" };
+const SITE_LABEL: Record<string, string> = { dex: "Dex", mtg: "MTG", tcgprices: "TCG Prices", ce: "Compare Empire" };
 const AREA_LABEL: Record<Area, string> = { revenue: "Revenue", growth: "Growth", retention: "Retention" };
 
 export type Verdict = { kind: "waiting" | "running" | "stop" | "call" | "no-call"; arm?: string; line: string };

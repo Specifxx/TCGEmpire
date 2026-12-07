@@ -27267,4 +27267,5 @@ DexCompare. `tests/amazon-api.test.ts`.
 The kit's exposures were dropped on page load from 5 to 7 Dec (fixed in each site's boot script; DexCompare and MTG Compare
 DECISIONS.md, same date), so r1, g1 and t1 are read from 8 to 21 Dec (t1's returns to 4 Jan), and the MTG bar test from 8 Dec,
 when the same fix reaches its exposure. Wave 2 joins them on the same dates: h1 (a "View deals" button on every product tile,
-growth, buy clicks) and s1 (the "See recent eBay sales" link held out, revenue, paid clicks), on DexCompare and MTG Compare.
+growth, buy clicks) and s1 (the "See recent eBay sales" link held out, revenue, paid clicks), on DexCompare and MTG Compare, and c1
+(Compare Empire's new "Buy at <store>" card button held out for half the visitors, growth, buy clicks).
