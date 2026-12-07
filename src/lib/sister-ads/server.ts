@@ -5,6 +5,15 @@ import { sendEmail, emailShell, escapeHtml } from "../email";
 import { notifyOwnerBounded } from "../ops/notify-owner";
 import { sisterSite } from "../sister-alerts/sites";
 import { WEEK_MS, WEEK_PRICE_CENTS, amountFor, startFor, type AdInput, type AdRegion, type PublicAd } from "./core";
+import { PACKAGE_WEEKS, TIER_INFO, adSite, packagePrice, scope as scopeOf, scopesCovering, usd, type Enquiry, type ScopeKey, type Tier } from "./packages";
+
+/** A site an ad can be ordered from or drawn on: a sister site, or RiftCompare / OP Compare (packages.ts). */
+function siteOf(key: string): { key: string; name: string; url: string } | null {
+  return sisterSite(key) ?? adSite(key);
+}
+function siteName(key: string): string {
+  return siteOf(key)?.name ?? key;
+}
 
 // PAID FEATURED LISTINGS, the request half (lib/sister-ads/core.ts has the rules).
 // Orders live in SisterAd; the card is only AUTHORISED at Checkout
@@ -14,36 +23,42 @@ import { WEEK_MS, WEEK_PRICE_CENTS, amountFor, startFor, type AdInput, type AdRe
 // oldest first.
 
 /** Make the order and its Checkout Session; the seller is sent to the session's url. */
-export async function createOrder(siteKey: string, ad: AdInput): Promise<{ url: string }> {
-  const site = sisterSite(siteKey);
+export async function createOrder(siteKey: string, ad: AdInput, pkg?: { scope: ScopeKey; tier: Tier }): Promise<{ url: string }> {
+  const site = siteOf(siteKey);
   if (!site) throw new Error("unknown site");
+  // A company package: four weeks at the package's fixed price, for the scope bought.
+  const pkgCents = pkg ? packagePrice(pkg.scope, pkg.tier) : null;
+  if (pkg && pkgCents == null) throw new Error("unknown package");
+  const weeks = pkg ? PACKAGE_WEEKS : ad.weeks;
   const row = await prisma.sisterAd.create({
-    data: { site: site.key, weeks: ad.weeks, amountCents: amountFor(ad.weeks), title: ad.title, blurb: ad.blurb, destUrl: ad.destUrl, imageUrl: ad.imageUrl, priceText: ad.priceText, region: ad.region, email: ad.email },
+    data: { site: site.key, weeks, amountCents: pkgCents ?? amountFor(ad.weeks), tier: pkg?.tier ?? null, scope: pkg?.scope ?? null, title: ad.title, blurb: ad.blurb, destUrl: ad.destUrl, imageUrl: ad.imageUrl, priceText: ad.priceText, region: ad.region, email: ad.email },
     select: { id: true },
   });
+  const what = pkg ? `${TIER_INFO[pkg.tier].name} advertising: ${scopeOf(pkg.scope)!.name}, four weeks` : `Featured listing on ${site.name}, per week`;
   const session = await stripe().checkout.sessions.create({
     mode: "payment",
     customer_email: ad.email,
     line_items: [
       {
-        quantity: ad.weeks,
+        quantity: pkg ? 1 : ad.weeks,
         price_data: {
           currency: "usd",
-          unit_amount: WEEK_PRICE_CENTS,
-          product_data: { name: `Featured listing on ${site.name}, per week`, description: ad.title.slice(0, 120) },
+          unit_amount: pkgCents ?? WEEK_PRICE_CENTS,
+          product_data: { name: what, description: ad.title.slice(0, 120) },
         },
       },
     ],
     payment_intent_data: {
       capture_method: "manual",
-      description: `${site.name} featured listing (${ad.weeks} week${ad.weeks > 1 ? "s" : ""})`,
+      description: pkg ? what : `${site.name} featured listing (${ad.weeks} week${ad.weeks > 1 ? "s" : ""})`,
       metadata: { kind: "sister_ad", adId: row.id, site: site.key },
     },
     metadata: { kind: "sister_ad", adId: row.id, site: site.key },
     custom_text: {
-      submit: { message: "Your card is only held for now. It is charged when we approve your listing (usually within two days), and released if we can't." },
+      submit: { message: "Your card is only held for now. It is charged when we approve your ad (usually within two days), and released if we can't." },
     },
-    success_url: `${site.url}/advertise/thanks`,
+    // A package returns to the page itself (every card site has /advertise; only the weekly listing has a thanks page).
+    success_url: pkg ? `${site.url}/advertise?ordered=1#book` : `${site.url}/advertise/thanks`,
     cancel_url: `${site.url}/advertise?cancelled=1`,
     expires_at: Math.floor(Date.now() / 1000) + 3600,
   });
@@ -62,13 +77,13 @@ export async function adPaid(session: Stripe.Checkout.Session): Promise<void> {
     data: { status: "pending", paymentIntentId: pi, paidAt: new Date() },
   });
   if (r.count === 0) return;
-  const ad = await prisma.sisterAd.findUnique({ where: { id }, select: { site: true, title: true, weeks: true, destUrl: true, email: true } });
+  const ad = await prisma.sisterAd.findUnique({ where: { id }, select: { site: true, title: true, weeks: true, destUrl: true, email: true, tier: true, scope: true, amountCents: true } });
   if (!ad) return;
   await notifyOwnerBounded({
     kind: "sister-ad",
-    headline: `${sisterSite(ad.site)?.name ?? ad.site}: ${ad.title}`,
+    headline: `${siteName(ad.site)}: ${ad.title}`,
     from: ad.email,
-    fields: [["Site", sisterSite(ad.site)?.name ?? ad.site], ["Weeks", String(ad.weeks)], ["Link", ad.destUrl], ["Approve or reject", "riftcompare.com/admin/sister-ads (the card is held, not charged, until you approve)"]],
+    fields: [["Site", siteName(ad.site)], ["Package", ad.tier && ad.scope ? `${ad.tier} · ${scopeOf(ad.scope)?.name ?? ad.scope} · ${usd(ad.amountCents)}` : null], ["Weeks", String(ad.weeks)], ["Link", ad.destUrl], ["Approve or reject", "riftcompare.com/admin/sister-ads (the card is held, not charged, until you approve)"]],
   });
 }
 
@@ -93,11 +108,12 @@ export async function approveAd(id: string): Promise<{ ok: true } | { ok: false;
     return { ok: false, error: `Stripe could not take the payment (the 7-day card hold may have expired): ${(e as Error).message}` };
   }
   const now = Date.now();
-  const live = await prisma.sisterAd.findMany({ where: { site: ad.site, status: "approved", endsAt: { gt: new Date(now) } }, select: { endsAt: true } });
-  const start = startFor(now, live.map((l) => l.endsAt!.getTime()));
+  const live = await prisma.sisterAd.findMany({ where: { site: ad.site, tier: null, status: "approved", endsAt: { gt: new Date(now) } }, select: { endsAt: true } });
+  // A package starts at once (its tier, not a queue, decides where it shows); a single listing waits for one of the site's three slots.
+  const start = ad.tier ? now : startFor(now, live.map((l) => l.endsAt!.getTime()));
   const end = start + ad.weeks * WEEK_MS;
   await prisma.sisterAd.update({ where: { id }, data: { status: "approved", startsAt: new Date(start), endsAt: new Date(end), reason: null } });
-  const site = sisterSite(ad.site);
+  const site = ad.scope ? { name: scopeOf(ad.scope)?.name ?? siteName(ad.site) } : siteOf(ad.site);
   const day = (t: number) => new Date(t).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
   await mail(ad.email, `Your featured listing on ${site?.name ?? ad.site} is approved`, [
     `Your listing "${ad.title}" is approved and your card has been charged US$${(ad.amountCents / 100).toFixed(0)}.`,
@@ -136,13 +152,16 @@ export async function endAd(id: string): Promise<void> {
 export async function liveAds(siteKey: string): Promise<PublicAd[]> {
   const now = new Date();
   const rows = await prisma.sisterAd.findMany({
-    where: { site: siteKey, status: "approved", endsAt: { gt: now }, startsAt: { not: null } },
+    // The site's own single listings, and every package whose scope covers the site.
+    where: { status: "approved", endsAt: { gt: now }, startsAt: { not: null }, OR: [{ site: siteKey, scope: null }, { scope: { in: scopesCovering(siteKey) } }] },
     orderBy: { startsAt: "asc" },
     take: 12,
-    select: { id: true, title: true, blurb: true, destUrl: true, imageUrl: true, priceText: true, region: true, startsAt: true, endsAt: true },
+    select: { id: true, title: true, blurb: true, destUrl: true, imageUrl: true, priceText: true, region: true, startsAt: true, endsAt: true, tier: true },
   });
-  return rows.map((r) => ({
+  const rank = (t: string | null) => (t === "gold" ? 0 : t === "silver" ? 1 : 2);
+  return [...rows].sort((a, b) => rank(a.tier) - rank(b.tier)).map((r) => ({
     id: r.id,
+    tier: r.tier === "gold" || r.tier === "silver" ? r.tier : "bronze",
     title: r.title,
     blurb: r.blurb,
     url: r.destUrl,
@@ -152,4 +171,16 @@ export async function liveAds(siteKey: string): Promise<PublicAd[]> {
     startsAt: r.startsAt!.toISOString(),
     endsAt: r.endsAt!.toISOString(),
   }));
+}
+
+/** A company's enquiry from an /advertise page: nothing is stored, the owner is told (bounded) and replies by email. */
+export async function sendEnquiry(siteKey: string, e: Enquiry): Promise<void> {
+  const price = packagePrice(e.scope, e.tier);
+  await notifyOwnerBounded({
+    kind: "sister-ad",
+    headline: `Advertising enquiry: ${e.company} (${siteName(siteKey)})`,
+    from: `${e.company} <${e.email}>`,
+    fields: [["Asked on", siteName(siteKey)], ["Wants", `${TIER_INFO[e.tier].name} · ${scopeOf(e.scope)?.name ?? e.scope}${price ? ` · ${usd(price)} per four weeks` : ""}`], ["Website", e.website]],
+    body: e.message,
+  });
 }

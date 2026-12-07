@@ -29,7 +29,7 @@ export default async function AdminSisterAdsPage({ searchParams }: { searchParam
     <div className="mx-auto max-w-5xl">
       <h1 className="text-2xl font-extrabold text-white">Paid featured listings</h1>
       <p className="mt-1 text-sm text-slate-400">
-        US$100 a week. The card is only held until you press Approve and charge (then the dates start); Reject releases it. Open each link first: nothing illegal, no
+        Single listings are US$100 a week; company packages (Bronze, Silver, Gold) run four weeks at the price shown. The card is only held until you press Approve and charge (then the dates start); Reject releases it. Open each link first: nothing illegal, no
         scams, counterfeits, adult goods or malware.
       </p>
       <ul className="mt-4 flex flex-col gap-3">
@@ -42,7 +42,7 @@ export default async function AdminSisterAdsPage({ searchParams }: { searchParam
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="chip bg-ink-800 text-slate-300">{r.status}</span>
-                  <span className="text-xs text-slate-400">{sisterSite(r.site)?.name ?? r.site} · {r.region} · {r.weeks} wk · US${r.amountCents / 100}</span>
+                  <span className="text-xs text-slate-400">{sisterSite(r.site)?.name ?? r.site} · {r.tier && r.scope ? `${r.tier} package · ${r.scope} · ` : ""}{r.region} · {r.weeks} wk · US${r.amountCents / 100}</span>
                 </div>
                 <p className="mt-1 font-semibold text-white">{r.title}</p>
                 {r.blurb && <p className="text-slate-300">{r.blurb}</p>}

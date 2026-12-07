@@ -32,6 +32,7 @@ const STATIC_PAGE_DATES: Record<string, string> = {
   "/about": "2026-10-23",
   "/tcg-price-comparison": "2026-10-28",
   "/creators": "2026-09-05",
+  "/advertise": "2026-12-07",
   "/creators/apply": "2026-10-16",
   "/embed": "2026-09-21",
   "/resources": "2026-10-26",

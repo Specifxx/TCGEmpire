@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { sisterSite } from "@/lib/sister-alerts/sites";
 import { liveAds } from "@/lib/sister-ads/server";
+import { adSite } from "@/lib/sister-ads/packages";
 
 export const dynamic = "force-dynamic";
 
@@ -9,7 +10,7 @@ export const dynamic = "force-dynamic";
 // by each ad's own start and end, so an ad comes down on time regardless. Open
 // CORS: it is public data and the sites call it from the browser.
 export async function GET(_req: Request, { params }: { params: { site: string } }) {
-  const site = sisterSite(params.site);
+  const site = sisterSite(params.site) ?? adSite(params.site);
   if (!site) return NextResponse.json({ error: "Unknown site" }, { status: 404 });
   const headers = {
     "Access-Control-Allow-Origin": "*",
