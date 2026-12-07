@@ -14,6 +14,7 @@ import { GROWTH_TARGETS } from "../admin-growth";
 import { paidPer100, type SearchTest } from "../earnings/search-test";
 import { FAMILY_TRENDS, trendMet } from "./trends";
 import type { NetworkCounts } from "../analytics/click-networks";
+import type { UnpaidSite } from "../analytics/unpaid-stores";
 
 export const WEEKLY_SUBJECT_PREFIX = "Empire weekly";
 
@@ -55,6 +56,8 @@ export interface WeeklyInput {
   buyClicks?: ReadonlyMap<string, { visitors: number; clicks: number }> | null;
   /** Per site key, the same week's buy clicks to TCGplayer, eBay, Amazon and joined Awin stores (lib/analytics/click-networks.ts); null when not read. */
   networks?: ReadonlyMap<string, NetworkCounts> | null;
+  /** Per site key, the ten stores its buy clicks went to most that pay us nothing, 7 and 30 days (lib/analytics/unpaid-stores.ts); null when not read. */
+  unpaid?: ReadonlyMap<string, UnpaidSite> | null;
   /** The compare search test (to the 8 Dec gate): stored analytics and ce-search/ce-mcp eBay earnings, AUD cents. */
   search?: { test: SearchTest | null; earned: { d7: number; d30: number } } | null;
   /** The quick view's A/B tests on DexCompare and MTG Compare (lib/earnings/ab-test.ts abTestLines), or empty. */
@@ -114,6 +117,24 @@ export function buyClicksBySite(sites: readonly { key: string; days: readonly { 
   return out;
 }
 
+/** "Cardboard Hero 12 · Foo 4" for one window's top stores, or a dash. Pure. */
+export function unpaidCell(list: readonly { store: string; clicks: number }[] | undefined, total: number | undefined): string {
+  if (!list || !list.length) return "–";
+  const more = total != null && total > list.reduce((s, r) => s + r.clicks, 0) ? ` · ${(total - list.reduce((s, r) => s + r.clicks, 0)).toLocaleString("en-US")} elsewhere` : "";
+  return `${list.map((r) => `${r.store} ${r.clicks.toLocaleString("en-US")}`).join(" · ")}${more}`;
+}
+
+/** The top unpaid stores board, one line per site (HTML cells and text lines share it). Pure. */
+export function unpaidLines(unpaid: ReadonlyMap<string, UnpaidSite> | null | undefined, sites: readonly { key: string; label: string }[]): string[] {
+  if (!unpaid || !unpaid.size) return [];
+  return sites
+    .filter((s) => unpaid.has(s.key))
+    .map((s) => {
+      const u = unpaid.get(s.key)!;
+      return `${s.label}, 7 days: ${unpaidCell(u.top7, u.total7)}. 30 days: ${unpaidCell(u.top30, u.total30)}.`;
+    });
+}
+
 export function buildWeeklyEmail(x: WeeklyInput): { subject: string; html: string; text: string } {
   const { hq } = x;
   const hqUrl = `${x.siteUrl}/admin/hq`;
@@ -163,6 +184,19 @@ export function buildWeeklyEmail(x: WeeklyInput): { subject: string; html: strin
   if (hq.amazon) inner += `<tr><td style="${cell}"><strong style="color:#e6ebf2">Amazon Associates</strong><br/><span style="font-size:11px;color:#6b7585">shared ID, every site</span></td><td style="${num}">–</td><td style="${num}">${esc(money(hq.amazon.earned.last7))}</td>${x.buyClicks ? `<td style="${num}">–</td><td style="${num}">–</td>` : ""}${x.networks ? `<td style="${num}">–</td>` : ""}<td style="${cell}">${esc(amazonLine(hq.amazon))}</td></tr>`;
   inner += `</table></td></tr>`;
   inner += `<tr><td style="padding:4px 32px;font-size:11px;color:#6b7585">Clicks: Google, this week vs last (✓ met the target: sisters +${GROWTH_TARGETS.sisters.pct}%, RiftCompare hold). Earned: eBay and TCGplayer by tag, Stripe and ads on RiftCompare, AUD incl. pending.${x.buyClicks ? " Visitors: daily visitors summed (Vercel Web Analytics). Buy clicks: visitors leaving for a store, eBay, TCGplayer or Amazon (Vercel buy_click events), and per 100 visitors." : ""}${x.networks ? " To who pays: those clicks to TCGplayer, eBay, Amazon and the stores we joined on Awin, and their share; the rest went to stores that pay us nothing." : ""}${hq.costsConnected ? "" : " Vercel cost per site is not connected yet."}</td></tr>`;
+
+  const unpaidBoard = x.unpaid && x.unpaid.size ? x.hq.rows.map((r) => ({ key: r.site.key, label: r.site.label })) : [];
+  const unpaidText = unpaidLines(x.unpaid, unpaidBoard);
+  if (unpaidText.length) {
+    inner += `<tr><td style="${h}">Top 10 unpaid stores per site (buy clicks to stores that pay us nothing)</td></tr>`;
+    inner += `<tr><td style="padding:2px 26px"><table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr><td style="${head}">Site</td><td style="${head}">Last 7 days</td><td style="${head}">Last 30 days</td></tr>`;
+    for (const r of unpaidBoard) {
+      const u = x.unpaid!.get(r.key);
+      if (!u) continue;
+      inner += `<tr><td style="${cell}"><strong style="color:#e6ebf2">${esc(r.label)}</strong></td><td style="${cell}">${esc(unpaidCell(u.top7, u.total7))}</td><td style="${cell}">${esc(unpaidCell(u.top30, u.total30))}</td></tr>`;
+    }
+    inner += `</table></td></tr>`;
+  }
 
   const flagged = x.riftChecks.filter((r) => SEVERITY_RANK[r.severity] > 0 && r.area !== "sites");
   if (flagged.length) {
@@ -221,6 +255,7 @@ export function buildWeeklyEmail(x: WeeklyInput): { subject: string; html: strin
       return `  ${r.site.label}: ${n(r.clicks.last7)} clicks ${pct(r.clicksPct)}${r.met == null ? "" : r.met ? " ✓" : " ✗"} · ${money(r.earned.last7)}${x.buyClicks ? ` · visitors ${visitorsCell(x.buyClicks.get(r.site.key))} · buy clicks ${buyCell(x.buyClicks.get(r.site.key))}` : ""}${x.networks ? ` · to who pays ${paidCell(x.networks.get(r.site.key), x.buyClicks?.get(r.site.key)?.clicks)}` : ""} · [${WORD[r.health.severity]}] ${top ? `${top.name}: ${top.detail}` : r.health.summary}`;
     }),
     ...(hq.amazon ? [`  Amazon Associates (shared ID, every site): ${money(hq.amazon.earned.last7)} · ${amazonLine(hq.amazon)}`] : []),
+    ...(unpaidText.length ? ["", "TOP 10 UNPAID STORES PER SITE", ...unpaidText.map((l) => `  ${l}`)] : []),
     ...(flagged.length ? ["", "RIFTCOMPARE CHECKS FLAGGED", ...flagged.map((r) => `  [${WORD[r.severity]}] ${r.title}: ${r.summary}`)] : []),
     ...(bingLines.length ? ["", "BING, PAGES INDEXED PER SITE", ...bingLines.map((l) => `  ${l}`)] : []),
     ...(submitLines.length ? ["", "BING URL SUBMISSION, SMALL SITES", ...submitLines.map((l) => `  ${l}`)] : []),
