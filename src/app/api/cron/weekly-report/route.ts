@@ -20,6 +20,7 @@ import { buildWeeklyEmail, buyClicksBySite } from "@/lib/hq/weekly-email";
 import { bingLines, bingSubmitLines, loadBing, loadBingSubmit } from "@/lib/hq/bing";
 import { loadBuyClickCounts } from "@/lib/analytics/vercel";
 import { loadNetworkClicks } from "@/lib/analytics/click-networks";
+import { loadUnpaidStores } from "@/lib/analytics/unpaid-stores";
 import { loadReportedClicks, reportedClicksText } from "@/lib/earnings/network-clicks";
 import { loadAmazonClicks } from "@/lib/earnings/amazon-clicks";
 import { loadSisterSignups, signupLines } from "@/lib/sister-alerts/report";
@@ -73,6 +74,8 @@ async function handlePOST(req: Request) {
     within(loadReportedClicks(), 10_000, null),
     within(loadExperiments(), 10_000, null),
   ]);
+  // Top unpaid stores per site, after the network read (its 7-day answers are shared; only the 30-day window is new calls).
+  const unpaid = nets?.status === "ok" ? await within(loadUnpaidStores(nets.unpaidByProject ?? []).then((u) => (u.status === "ok" ? u.sites : null)), 40_000, null) : null;
   const money = sources && costs ? earningsDigest(sources, costs, today, `${origin}/admin/earnings`, reported) : EARNINGS_UNAVAILABLE;
   const vercel = costs?.find((c) => c.key === "vercel");
   const growthDetail = sources
@@ -93,7 +96,7 @@ async function handlePOST(req: Request) {
   const reportedText = sources ? reportedClicksText(sources, reported, trackedAmazon?.sites, today) : null;
   const growthParts = [growthDetail, reportedText, selling].filter(Boolean);
   const growthText = growthDetail ? growthParts.join("\n\n") : growthDetail;
-  const mail = buildWeeklyEmail({ hq, riftChecks: report?.results ?? [], money, growthText, siteUrl: origin, today, buyClicks: buy?.status === "ok" ? buyClicksBySite(buy.sites, weekFrom, weekTo) : null, trends: sources ? { visitors: visitorsWeek(buy?.status === "ok" ? buy.sites : [], today), earnings: earningsTrend(sources, today) } : null, networks: nets?.status === "ok" ? nets.sites : null, search: searchTestInput(searchTest, sources, today), abTests: abTestLines(abTest, today), experiments: experimentLines(xp, today), bing: bingLines(bing), bingSubmit: bingSubmitLines(bingSubmit), signups: signupLines(signups) });
+  const mail = buildWeeklyEmail({ hq, riftChecks: report?.results ?? [], money, growthText, siteUrl: origin, today, buyClicks: buy?.status === "ok" ? buyClicksBySite(buy.sites, weekFrom, weekTo) : null, trends: sources ? { visitors: visitorsWeek(buy?.status === "ok" ? buy.sites : [], today), earnings: earningsTrend(sources, today) } : null, networks: nets?.status === "ok" ? nets.sites : null, unpaid, search: searchTestInput(searchTest, sources, today), abTests: abTestLines(abTest, today), experiments: experimentLines(xp, today), bing: bingLines(bing), bingSubmit: bingSubmitLines(bingSubmit), signups: signupLines(signups) });
 
   const recipients = [...new Set([ownerEmail(), growthReportEmail()])];
   let sent = 0;

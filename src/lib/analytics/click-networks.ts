@@ -1,6 +1,7 @@
 import { siteForProject } from "@/lib/earnings/sites";
 import { scrubSecrets } from "@/lib/earnings/sources";
 import { credentials, get, listProjects, pool } from "./vercel";
+import { bestPerStore, unpaidCountsOf } from "./unpaid-stores";
 
 // BUY CLICKS BY WHO PAYS (2026-11-10, zero-earnings diagnosis, site review X6):
 // most small sites earned ~A$0 because their buy clicks went to stores that pay
@@ -106,6 +107,8 @@ export interface NetworkClicks {
   status: "ok" | "not-configured" | "error";
   detail?: string;
   sites: Map<string, NetworkCounts>;
+  /** The same answers, per project: the unpaid store counts (lib/analytics/unpaid-stores.ts), so that board's 7-day window costs no extra calls. */
+  unpaidByProject?: { project: string; counts: Map<string, number> }[];
 }
 
 const analyticsSite = (project: string) => (/riftboundstocks/i.test(project) ? `project:${project.toLowerCase()}` : siteForProject(project));
@@ -118,21 +121,23 @@ export async function loadNetworkClicks(since: string, until: string): Promise<N
     const [projects, awin] = await Promise.all([listProjects(cred.token, cred.team), loadAwinTerms()]);
     let answered = 0;
     const rows = await pool(projects, 4, async (p) => {
-      const perKey = await Promise.all(
+      const answers = await Promise.all(
         NETWORK_KEYS.map((key) =>
           get("/v1/query/web-analytics/events/aggregate", { teamId: cred.team, projectId: p.id, since, until, by: `eventData/${key}`, limit: "100", filter: "eventName eq 'buy_click'" }, cred.token).then(
             (j) => {
               answered++;
-              return networkCountsOf(j, awin);
+              return j;
             },
-            () => zero(), // Web Analytics off, or the key never sent
+            () => null, // Web Analytics off, or the key never sent
           ),
         ),
       );
-      return { project: p.name, counts: bestPerNetwork(perKey) };
+      const perKey = answers.map((j) => (j ? networkCountsOf(j, awin) : zero()));
+      const unpaid = bestPerStore(answers.map((j) => (j ? unpaidCountsOf(j, awin) : new Map<string, number>())));
+      return { project: p.name, counts: bestPerNetwork(perKey), unpaid };
     });
     if (!answered) return { status: "error", detail: "Vercel answered no analytics request.", sites: new Map() };
-    return { status: "ok", sites: foldNetworks(rows, analyticsSite) };
+    return { status: "ok", sites: foldNetworks(rows, analyticsSite), unpaidByProject: rows.map((r) => ({ project: r.project, counts: r.unpaid })) };
   } catch (e) {
     return { status: "error", detail: e instanceof Error ? scrubSecrets(e.message).slice(0, 200) : "Request failed", sites: new Map() };
   }
