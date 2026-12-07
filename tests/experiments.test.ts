@@ -40,18 +40,18 @@ test("no verdict before the end, only a guardrail stop; then p < 0.05 calls it, 
   assert.equal(readExperiment(r1, big, "2026-12-10").verdict.arm, "on");
   const close = data({ "dex|xp": { "r1:off:seen": 2000, "r1:on:seen": 2000, "r1:off:paid": 400, "r1:on:paid": 460 } });
   assert.equal(readExperiment(r1, close, "2026-12-10").verdict.kind, "running");
-  const ended = readExperiment(r1, close, "2026-12-19").verdict;
+  const ended = readExperiment(r1, close, "2026-12-22").verdict;
   assert.equal(ended.kind, "call");
   assert.equal(ended.arm, "on");
   const flat = data({ "dex|xp": { "r1:off:seen": 2000, "r1:on:seen": 2000, "r1:off:paid": 400, "r1:on:paid": 410 } });
-  assert.equal(readExperiment(r1, flat, "2026-12-19").verdict.kind, "no-call");
-  assert.equal(readExperiment(r1, flat, "2026-12-04").verdict.kind, "waiting");
+  assert.equal(readExperiment(r1, flat, "2026-12-22").verdict.kind, "no-call");
+  assert.equal(readExperiment(r1, flat, "2026-12-07").verdict.kind, "waiting");
 });
 
 test("a return is read on `first`, and a return-first test waits 14 days past its end", () => {
-  assert.equal(readUntil(t1), "2027-01-01");
+  assert.equal(readUntil(t1), "2027-01-04");
   const d = data({ "tcgprices|xp": { "t1:off:seen": 900, "t1:on:seen": 900, "t1:off:first": 600, "t1:on:first": 600, "t1:off:back": 30, "t1:on:back": 60, "t1:off:signup": 1, "t1:on:signup": 25 } });
-  const r = readExperiment(t1, d, "2026-12-19");
+  const r = readExperiment(t1, d, "2026-12-22");
   assert.match(r.parts[1], /^back off 5\.0% \(30\/600\) vs on 10\.0% \(60\/600\)/);
   // t1 decides on sign-ups (its first goal), at the end date
   assert.equal(r.verdict.kind, "call");
@@ -60,7 +60,7 @@ test("a return is read on `first`, and a return-first test waits 14 days past it
 test("the lines name the area, the sites and the rule, and stop a week after the last read", () => {
   const d = data({ "dex|xp": { "g1:a:seen": 300, "g1:b:seen": 300, "g1:a:buy": 60, "g1:b:buy": 70 }, "mtg|xp": { "g1:a:seen": 100, "g1:b:seen": 100, "g1:a:buy": 20, "g1:b:buy": 21 } });
   const lines = experimentLines(d, "2026-12-10");
-  assert.ok(lines.some((l) => l.startsWith("Growth · g1 (Dex + MTG, 2026-12-05 to 2026-12-18)") && l.includes("no verdict before the end")));
+  assert.ok(lines.some((l) => l.startsWith("Growth · g1 (Dex + MTG, 2026-12-08 to 2026-12-21)") && l.includes("no verdict before the end")));
   assert.ok(lines.some((l) => l.startsWith("  Dex: buy a 20.0% (60/300) vs b 23.3% (70/300)")));
   assert.deepEqual(experimentLines(d, "2027-02-01"), []);
   assert.ok(experimentLines(null, "2026-12-10").some((l) => l.includes("not collected yet")));
