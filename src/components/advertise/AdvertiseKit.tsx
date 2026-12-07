@@ -9,7 +9,8 @@ import { AD_SITES, AUDIENCE_AS_OF, SCOPES, TIERS, TIER_INFO, adSite, audience, f
 
 const CSS = `
 .adv{max-width:60rem;margin:0 auto;line-height:1.55}
-.adv h1{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;line-height:1.15;margin:.3rem 0 .6rem}
+/* :where() so a site's own page-title class, where it has one, sets the h1. */
+:where(.adv) h1{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;line-height:1.15;margin:.3rem 0 .6rem}
 .adv h2{font-size:1.35rem;font-weight:800;margin:2.4rem 0 .6rem}
 .adv h3{font-size:1.02rem;font-weight:700;margin:0 0 .25rem}
 .adv p{margin:.5rem 0}
@@ -98,7 +99,7 @@ export function AdvertiseKit({ site: siteKey, accent, contactEmail, api = "https
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
       <p className="adv-kicker">Advertise with us</p>
-      <h1>{hub ? `Advertise on ${site.name} and eight more trading card game sites` : `Advertise on ${site.name}`}</h1>
+      <h1 className="page-title">{hub ? `Advertise on ${site.name} and eight more trading card game sites` : `Advertise on ${site.name}`}</h1>
       <p className="adv-lead">
         Put your shop, product or event in front of people who are comparing {site.game} prices and are ready to buy. {site.name} had about{" "}
         <strong>{roundDown(site.pageViews)} page views</strong> and sent <strong>{roundDown(site.buyClicks)} clicks to stores</strong> in the last 30 days.

@@ -85,7 +85,7 @@ export function SponsorAds({ site, api = "https://riftcompare.com", sealedIsProd
         {ads.map((a) => (
           <a key={a.id} className="sp-ad" href={a.url} target="_blank" rel="sponsored nofollow noopener noreferrer" onClick={() => event("sponsor_click", a)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={a.image} alt="" aria-hidden="true" width={72} height={72} loading="lazy" referrerPolicy="no-referrer" onError={(e) => (e.currentTarget.style.display = "none")} />
+            <img src={a.image} alt={a.title} width={72} height={72} loading="lazy" referrerPolicy="no-referrer" onError={(e) => (e.currentTarget.style.display = "none")} />
             <span>
               <span className="sp-t" style={{ display: "block" }}>{a.title}</span>
               {a.blurb && <span className="sp-s" style={{ display: "block" }}>{a.blurb}</span>}
