@@ -27331,6 +27331,22 @@ website" in Google's AI overview. He approved the prices the same day ("Approve 
   existing ops check `ads:pending` covers a paid package waiting for review.
 - **Refresh the audience numbers** in `AD_SITES` when they move by a quarter; they are dated on the page.
 
+## 2026-12-07: Bing URL submission stops at a share of the sitemap, not at 25 pages
+
+"We need to capture more SEO" (owner, 7 Dec). The fresh read of every engine: Bing sent the network 1,783 clicks in 28 days
+against Google's ~2,800, and for OP Compare (244 against ~110) and Cyberpunk Compare (229 against ~60) Bing is the larger
+engine. The daily Bing submission job had nearly switched itself off: its rule was "stop once Bing indexes 25 pages", so on
+6 Dec eleven of twelve sites were "graduated" and sent nothing, with ScentCompare at 39 pages of a 566-URL sitemap, YGO
+Compare at 171 of 932, KaeYoung at 237 of 434, and TCG Prices (35 of 1,808) due to stop on its next run.
+
+- **A site now stops only when Bing indexes 60% of its sitemap** (`GRADUATE_SHARE`, `graduated()` in
+  `scripts/bing-submit.ts`), and never under 25 pages. Lorcana (721 of 791) and Cyberpunk (192 of 226) stay graduated.
+  Everything else is unchanged: sitemap URLs only, most-searched first, never one sent in the last 30 days, Bing's own
+  allowance (100 a site a day), never Dex or Compare Empire, never Google.
+- **BandaiCompare left the list:** since 26 Nov every one of its pages 301s to TCG Prices, so there is nothing to index.
+- Read the indexed counts in `data/hq/bing-submit.json` on 21 Dec. If a site's count does not move after two weeks of
+  submissions, the problem is Bing's selection (thin pages), not discovery, and more submitting will not fix it.
+
 ## 2026-12-07 — Core update watch: every site against a frozen baseline, daily, and one playbook
 
 Owner: "we need to be well prepared for the next core update". Google pre-announced a December 2026 core update on 24 Nov with

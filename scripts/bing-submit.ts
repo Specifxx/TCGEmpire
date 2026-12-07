@@ -5,7 +5,7 @@
  * under 25 for six more sister sites, while Bing and DuckDuckGo already send Cyberpunk Compare more visitors than
  * Google. Bing's Webmaster API takes URLs directly (SubmitUrlBatch), on a per-site daily allowance
  * (GetUrlSubmissionQuota). Once a day, for every site in TARGETS that the BING_API_KEY account has VERIFIED and that
- * Bing indexes fewer than GRADUATE_AT pages of, this script submits the best URLs it has not sent lately:
+ * Bing indexes less than GRADUATE_SHARE of the sitemap of (and never stops under GRADUATE_AT pages), this script submits the best URLs it has not sent lately:
  *
  *   1. the home page,
  *   2. the hubs (one path segment: /sealed, /sets, /brands…; legal pages left out), at most HUB_MAX,
@@ -34,8 +34,18 @@ const API_BASE = "https://ssl.bing.com/webmaster/api.svc/json";
 export const SUMMARY_PATH = "data/hq/bing-submit.json";
 export const STATE_PATH = ".bing-submit-state.json";
 
-/** A site stops getting submissions once Bing indexes this many of its pages. */
+/** A site never stops below this many indexed pages, whatever its sitemap's size. */
 export const GRADUATE_AT = 25;
+/**
+ * ...and stops only once Bing indexes this share of its sitemap (2026-12-07). The first rule was 25 pages flat, so on
+ * 6 Dec every site but one had "graduated" and got nothing: ScentCompare at 39 pages of 566, YGO Compare at 171 of 932,
+ * and TCG Prices was about to at 35 of 1,808, while Bing sent the network 1,783 clicks in 28 days against Google's ~2,800.
+ */
+export const GRADUATE_SHARE = 0.6;
+/** Has Bing taken enough of the site? `sitemapPages` is the count of the site's own sitemap URLs. Pure. */
+export function graduated(indexed: number, sitemapPages: number): boolean {
+  return indexed >= GRADUATE_AT && indexed >= Math.ceil(sitemapPages * GRADUATE_SHARE);
+}
 /** Our own ceiling per site per day, under Bing's allowance; BING_SUBMIT_MAX may lower or raise it up to HARD_MAX. */
 export const DEFAULT_MAX_PER_SITE = 100;
 export const HARD_MAX = 500;
@@ -46,10 +56,10 @@ export const HUB_MAX = 20;
 export const HISTORY_DAYS = 21;
 
 /** The sites this job works on. Dex and Compare Empire are left out on purpose (owner, 2026-11-10). */
+// BandaiCompare left the list on 2026-12-07: since 26 Nov every one of its pages 301s to TCG Prices.
 export const TARGETS: { host: string; repo: string }[] = [
   { host: "kaeyoung.com", repo: "Specifxx/Kaeyoung" },
   { host: "scentcompare.app", repo: "Specifxx/scentcompare" },
-  { host: "bandaicompare.com", repo: "Specifxx/bandaicompare" },
   { host: "sportscardcompare.com", repo: "Specifxx/waxcompare" },
   { host: "motorcompare.app", repo: "Specifxx/motorcompare" },
   { host: "figurecompare.com", repo: "Specifxx/figurecompare" },
@@ -131,13 +141,12 @@ export function pruneSent(sent: Record<string, string>, today: string): Record<s
   return Object.fromEntries(Object.entries(sent).filter(([, d]) => (t - Date.parse(d)) / 86_400_000 < RESUBMIT_DAYS));
 }
 
-/** Should the site get submissions today? Pure. */
+/** May the site get submissions at all? Whether it has graduated is `graduated`, once its sitemap is read. Pure. */
 export function eligibility(host: string, verified: boolean | null, indexed: number | null): { go: boolean; reason: string } {
   if (NEVER_HOSTS.includes(host)) return { go: false, reason: "never submitted (owner rule)" };
   if (verified === null) return { go: false, reason: "not in this Bing Webmaster account" };
   if (!verified) return { go: false, reason: "not verified in Bing Webmaster" };
   if (indexed === null) return { go: false, reason: "indexed count unreadable" };
-  if (indexed >= GRADUATE_AT) return { go: false, reason: `graduated (${indexed} indexed)` };
   return { go: true, reason: `${indexed} indexed` };
 }
 
@@ -308,6 +317,10 @@ async function main() {
     row.source = demand && Object.keys(demand).length ? "search demand" : "sitemap order";
     const ranked = rankUrls(urls, t.host, demand);
     row.candidates = ranked.length;
+    if (graduated(row.indexed ?? 0, ranked.length)) {
+      row.status = `skipped: graduated (${row.indexed} indexed of ${ranked.length} sitemap pages)`;
+      continue;
+    }
     const sent = pruneSent(state[t.host] ?? {}, today);
     const batch = pickToday(ranked, sent, today, n);
     if (!batch.length) {
