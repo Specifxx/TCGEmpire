@@ -1,0 +1,36 @@
+name: Discord giveaways room
+
+# Keeps the hub's giveaways room current (owner, 2026-12-07; lib/discord/giveaway-room.ts): one board of every open giveaway,
+# edited in place, plus one post per new round, last-day call and winner. Daily, and by hand (dry run prints instead).
+
+on:
+  schedule:
+    - cron: "13 22 * * *"
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "1 prints the posts without sending"
+        required: false
+        default: "0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: discord-giveaways
+  cancel-in-progress: false
+
+jobs:
+  room:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Update the giveaways room
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DRY: ${{ inputs.dry || '0' }}
+        run: npx -y tsx scripts/discord-giveaways.ts

@@ -46,13 +46,13 @@ export async function POST(req: Request) {
   if (!user) return NextResponse.json({ error: "Sign in to enter." }, { status: 401, headers: noStore });
   const rl = rateLimit(`giveaway:${user.id}`, 30, 60 * 60_000);
   if (!rl.ok) return tooManyRequests(rl.retryAfter);
-  const body = (await req.json().catch(() => null)) as { giveaway?: unknown; action?: unknown; showName?: unknown } | null;
+  const body = (await req.json().catch(() => null)) as { giveaway?: unknown; action?: unknown; showName?: unknown; discordCode?: unknown } | null;
   const g = pick(typeof body?.giveaway === "string" ? body.giveaway : null);
   if (!g) return NextResponse.json({ error: "No such giveaway." }, { status: 404, headers: noStore });
   // Older pages posted no action: that was an entry.
   const action = body?.action ?? (typeof body?.showName === "boolean" ? "show-name" : "enter");
   try {
-    const r = await giveawayAction(g, account(user), action, { showName: body?.showName, site: null });
+    const r = await giveawayAction(g, account(user), action, { showName: body?.showName, site: null, discordCode: body?.discordCode });
     if (!r.ok) return NextResponse.json({ error: r.error }, { status: r.status, headers: noStore });
     if (r.first) await milestone(g);
     return NextResponse.json({ ok: true, ...(await myGiveaway(g, account(user), isGiveawayTeamEmail, SITE_URL)) }, { headers: noStore });

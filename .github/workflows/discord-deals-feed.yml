@@ -41,3 +41,9 @@ jobs:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DRY: ${{ inputs.dry || '0' }}
         run: npx -y tsx scripts/discord-hot-deals.ts
+      - name: Hub region rooms
+        if: always()
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DRY: ${{ inputs.dry || '0' }}
+        run: npx -y tsx scripts/discord-hub-regions.ts
