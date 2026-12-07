@@ -38,6 +38,7 @@ export const LEGACY_SEASON_ARTICLES: Article[] = [
       "Three months before release, 12 of the 17 Legacy booster box pre-orders we track are sold out, and the cheapest ones went first. Market by market.",
     author: "RiftCompare",
     date: DAY,
+    updated: "2026-12-07",
     readMins: 8,
     tags: ["legacy", "news", "preorders", "sealed", "prices"],
     hero: HERO,
@@ -76,6 +77,21 @@ export const LEGACY_SEASON_ARTICLES: Article[] = [
       blurb: "Every tracked store in your market, in your currency, refreshed daily until release day.",
     },
     body: `Riftbound: Legacy releases on **29 January 2027**, and no card from it has even been shown yet: the first previews are at Convergence Fest in Las Vegas from 13 December. Stores opened their Legacy pre-orders weeks ago anyway, and many of them have already closed again.
+
+## Update, 6 December 2026: more stores, and most are open again
+
+The picture has changed since October. Our sealed import on **6 December 2026** found **53 stores listing a Legacy booster box**, up from 17, and **32 of them were taking orders**. Item prices before shipping, cheapest open store first:
+
+| Market | Stores listing a box | Open | Cheapest open box | Dearest open box |
+|---|---|---|---|---|
+| United States | 13 | 7 | US$129.99 (Miniature Market, Phantomich) | US$169.99 |
+| Canada | 22 | 13 | C$169.95 (Invasion Inc) | C$199.99 |
+| United Kingdom | 7 | 4 | £90.00 (Mox in the Hole) | £119.75 |
+| Eurozone | 8 | 6 | €119.00 (SpellNexus) | €149.90 |
+| Singapore | 2 | 2 | S$200.00 (Brints Collectibles, TEFUDA) | S$200.00 |
+| Australia | 1 | 0 | sold out | |
+
+Two things follow. A sold-out pre-order in October was not the end of it: stores have reopened and new ones have listed. And the cheapest open US box is now within US$10 of the US$120 MSRP, well under what a marketplace seller asks (TCGplayer's cheapest listing was US$144.13 the same day). The first card previews are at Convergence Fest from **13 December**, and stores sometimes re-price after them, so **[the live Legacy pre-order comparison](/legacy-preorders)** is the table to trust. The rest of this post is the October read, kept for the record.
 
 On **31 October 2026**, the stores RiftCompare tracks had **17 Legacy booster box pre-orders** listed across the US, UK, eurozone, Canada and Singapore. **Twelve were sold out.** The five still open were, almost without exception, the dearer ones.
 
@@ -201,13 +217,14 @@ We will re-run this count as those dates pass. Until then, the **[Legacy spoiler
       "Where to pre-order Riftbound Legacy in the US, UK, Europe, Canada, Singapore and Australia: which stores are open, what each product is, marketplace gaps.",
     author: "RiftCompare",
     date: DAY,
+    updated: "2026-12-07",
     readMins: 9,
     tags: ["legacy", "where to buy", "preorders", "sealed", "prices", "release"],
     hero: HERO,
     summary: [
       "**Pre-order from a game store or online hobby store.** That is where Legacy is on sale today; our **[Legacy pre-order comparison](/legacy-preorders)** lists every tracked store's price in your currency, refreshed daily.",
       "**US distributor MSRP:** US$120 for the 24-pack Booster Display and US$34.99 for the Vault Bundle. No list price outside the US has been announced.",
-      "**Move early.** On 31 October 2026, 12 of the 17 box pre-orders we track were already sold out, including the cheapest in the UK, Canada and the US.",
+      "**Most stores are open again.** On 6 December 2026, 32 of the 53 stores listing a Legacy booster box were taking orders (on 31 October it was 5 of 17). Cheapest open box: US$129.99, C$169.95, £90, €119, S$200.",
       "**Marketplaces cost about double before release:** TCGplayer's cheapest Legacy display was US$234.15 on 31 October.",
       "Legacy releases worldwide on **29 January 2027**, with Pre-Rift events from 22 January.",
     ],
@@ -246,6 +263,21 @@ We will re-run this count as those dates pass. Until then, the **[Legacy spoiler
     body: `Riftbound: Legacy, the sixth Riftbound set, releases worldwide on **29 January 2027**. It is already on pre-order at game stores in most markets we track, and selling fast. This guide covers where Legacy can be bought today, what each product is, which stores were open in each market, and where the marketplaces fit.
 
 The live version of every price here is on **[the Legacy pre-order comparison](/legacy-preorders)**, which lists every tracked store's current price in your currency. The prices quoted below were read by our sealed import on **31 October 2026**, item price before shipping. They are examples of the range, not quotes: stores re-price pre-orders often, and they will again once the first cards are shown in December.
+
+## Update, 6 December 2026: more stores, and most are open again
+
+The picture has changed since October. Our sealed import on **6 December 2026** found **53 stores listing a Legacy booster box**, up from 17, and **32 of them were taking orders**. Item prices before shipping, cheapest open store first:
+
+| Market | Stores listing a box | Open | Cheapest open box | Dearest open box |
+|---|---|---|---|---|
+| United States | 13 | 7 | US$129.99 (Miniature Market, Phantomich) | US$169.99 |
+| Canada | 22 | 13 | C$169.95 (Invasion Inc) | C$199.99 |
+| United Kingdom | 7 | 4 | £90.00 (Mox in the Hole) | £119.75 |
+| Eurozone | 8 | 6 | €119.00 (SpellNexus) | €149.90 |
+| Singapore | 2 | 2 | S$200.00 (Brints Collectibles, TEFUDA) | S$200.00 |
+| Australia | 1 | 0 | sold out | |
+
+Two things follow. A sold-out pre-order in October was not the end of it: stores have reopened and new ones have listed. And the cheapest open US box is now within US$10 of the US$120 MSRP, well under what a marketplace seller asks (TCGplayer's cheapest listing was US$144.13 the same day). The first card previews are at Convergence Fest from **13 December**, and stores sometimes re-price after them, so **[the live Legacy pre-order comparison](/legacy-preorders)** is the table to trust. The rest of this post is the October read, kept for the record.
 
 ## What you are buying
 
