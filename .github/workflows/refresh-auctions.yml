@@ -64,12 +64,12 @@ jobs:
       # instead of dropping a column on a schedule.
       - name: Sync database schema (additive)
         env:
-          DATABASE_URL: ${{ secrets.RM9 || vars.RM9 }}
+          DATABASE_URL: ${{ secrets.RM6 || vars.RM6 }}
           # RM9 is the only operational variable (2026-11-22 cutover — see
           # src/lib/db-chains.ts). Set explicitly because Actions collapses
           # everything into one DATABASE_URL before the job starts, so
           # process.env-based resolution cannot see which secret won.
-          DB_SOURCE_NAME: ${{ (secrets.RM9 || vars.RM9) && 'RM9' || 'UNSET' }}
+          DB_SOURCE_NAME: ${{ (secrets.RM6 || vars.RM6) && 'RM6' || 'UNSET' }}
         run: |
           if [ -z "${DATABASE_URL:-}" ]; then
             echo "::error::No database URL configured — cannot sync schema."
@@ -83,8 +83,8 @@ jobs:
       - name: Sweep auctions
         id: sweep
         env:
-          DATABASE_URL: ${{ secrets.RM9 || vars.RM9 }}
-          DB_SOURCE_NAME: ${{ (secrets.RM9 || vars.RM9) && 'RM9' || 'UNSET' }}
+          DATABASE_URL: ${{ secrets.RM6 || vars.RM6 }}
+          DB_SOURCE_NAME: ${{ (secrets.RM6 || vars.RM6) && 'RM6' || 'UNSET' }}
           # eBay is optional — the sweep exits cleanly if these aren't set.
           EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
           EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
