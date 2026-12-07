@@ -222,7 +222,7 @@ longer lands on its entry.
 - **Advertise with us (companies).** `/advertise` sells Bronze, Silver and Gold packages by the four weeks on the nine card
   sites (fixed owner-approved prices in `lib/sister-ads/packages.ts`; card held, charged on approval in `/admin/sister-ads`;
   no renewal). A tier decides placement only: an ad never enters a price table or changes store order, always carries the Ad
-  label, and Premium members see it. [2026-12-07](../DECISIONS.md#L27273)
+  label, and Premium members see it. [2026-12-07](../DECISIONS.md#L27296)
 
 - **Amazon Associates rules (2026-11-02, owner):** every Amazon link is tagged,
   labelled beside it, and goes to one specific product (never a category search

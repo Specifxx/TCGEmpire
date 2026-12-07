@@ -1733,8 +1733,13 @@ model GiveawayEntry {
   site      String?
   // TCG Prices' launch draw (lib/giveaway.ts APP_POINTS): when the entrant first opened the collection app from the home screen.
   appClaimedAt DateTime?
+  // Joined the Discord hub (lib/giveaway.ts DISCORD_POINTS, 2026-12-07): the Discord id a signed /giveaway code proved, and when.
+  // One Discord account gives its points to one entry a round (the unique key below; nulls never collide).
+  discordId        String?
+  discordClaimedAt DateTime?
 
   @@unique([giveaway, userId])
+  @@unique([giveaway, discordId])
   @@index([giveaway])
 }
 

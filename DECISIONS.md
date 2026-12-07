@@ -27270,6 +27270,29 @@ when the same fix reaches its exposure. Wave 2 joins them on the same dates: h1 
 growth, buy clicks) and s1 (the "See recent eBay sales" link held out, revenue, paid clicks), on DexCompare and MTG Compare, and c1
 (Compare Empire's new "Buy at <store>" card button held out for half the visitors, growth, buy clicks).
 
+## 2026-12-07: Giveaways in the Discord hub, +25 points for members, and region rooms
+
+Owner: "lets make our discord even cooler. Put all our giveaways on the discord - and also give some incentive to join - joining
+the discord server gives you more entries into the giveaway", then "we should also have region specific channels".
+
+- **The bonus is proved by Discord, never claimed.** A member types `/giveaway` in the hub. Discord signs the interaction, so the
+  guild and the member's id are Discord's word (the route already checks `DISCORD_PUBLIC_KEY`). Outside the hub the command only
+  points to the invite. Inside it the bot answers privately with a button per open giveaway; each URL carries a code in its
+  `#fragment` (`lib/discord/giveaway-code.ts`: the Discord id, a 60-minute expiry and an HMAC under `AUTH_SECRET`), so it never
+  reaches a log or a referrer. The giveaway box keeps it through a sign-in and redeems it once the account has entered
+  (`action: "discord"`). One Discord account gives its points to one entry a round (`@@unique([giveaway, discordId])`).
+  `DISCORD_POINTS` is 25, the size of the app and referral bonuses. Joining is free, so the draw stays a free prize draw. It applies
+  to the December rounds too: it only adds a free way to score, and changes no published rule. A member who leaves keeps the
+  points; re-checking membership at the draw would need the bot token in the draw, and was not worth it at 25 points.
+- **The giveaways room** (`lib/discord/giveaway-room.ts`, `discord-giveaways.yml`, daily): one pinned board of every open round,
+  edited in place, plus one post per new round, last-day call (inside 30 hours) and winner, each kept from repeating by a `-# gw:`
+  marker line. Winners show as the public Winners spotlight shows them (chosen name, country, ticket, drand round), read from the
+  public winners route. No pings.
+- **Region rooms** (`lib/discord/hub-regions.ts`, a step of `discord-deals-feed.yml`): US, UK, Canada, Australia and New Zealand
+  (one room), Europe, under "🌍 DEALS BY REGION", made by the bot if missing (never renamed, moved or deleted by it), open to
+  everyone, and fed each day with the same store-checked picks as Deal Planet's forums (`pickFeed`, now with options), each drop
+  once (`-# deal:` marker). Singapore has no room yet: too few deals.
+
 ## 2026-12-07 — Advertise with us: Bronze, Silver and Gold packages on the nine card sites
 
 Owner: "we should also have like an advertise with us page and like tiers for companies ... price it appropriately for

@@ -209,13 +209,13 @@
       "prompt": "tcgcompare/authority/github-pr-awesome-fab.md"
     },
     {
-      "id": "store-programme-signups",
-      "site": "all",
+      "id": "dex-feed-webhook-hub",
+      "site": "dex",
       "kind": "chrome",
-      "title": "Join four store affiliate programmes that need your password or details (10 minutes)",
-      "why": "These four stores took 379 buy clicks in 30 days and pay nothing; each has an open programme (2 to 10%) whose sign-up asks for a password, captcha or date of birth an agent may not enter.",
+      "title": "Point DexCompare's deal feed webhook at the hub's Pokémon room",
+      "why": "The Dex feed posts tagged deals every import but into the old server's #pokemon-deals: 0 clicks 30 Nov to 7 Dec. The hub has members and partner follows.",
       "added": "2026-12-07",
-      "prompt": "affiliate-approvals/store-programme-signups-2026-12-07.md"
+      "prompt": "discord/chrome-prompt-dex-feed-webhook.md"
     }
   ]
 }
