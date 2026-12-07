@@ -87,7 +87,7 @@ export async function POST(req: Request) {
   const g = giveawayFor(key, new Date());
   if (!g) return NextResponse.json({ error: "No giveaway here yet." }, { status: 404, headers });
   const body = (await req.json().catch(() => null)) as
-    | { token?: unknown; action?: unknown; showName?: unknown; ref?: unknown; method?: unknown; email?: unknown; code?: unknown }
+    | { token?: unknown; action?: unknown; showName?: unknown; ref?: unknown; method?: unknown; email?: unknown; code?: unknown; discordCode?: unknown }
     | null;
 
   try {
@@ -113,7 +113,7 @@ export async function POST(req: Request) {
     const user = await accountByEmail(email);
     if (!user) return NextResponse.json({ error: "Sign in again" }, { status: 401, headers });
     if (body?.action !== undefined) {
-      const r = await giveawayAction(g, user, body.action, { showName: body.showName, site: key, ref: body.ref });
+      const r = await giveawayAction(g, user, body.action, { showName: body.showName, site: key, ref: body.ref, discordCode: body.discordCode });
       if (!r.ok) return NextResponse.json({ error: r.error }, { status: r.status, headers });
       if (r.first) await milestone(g);
     }

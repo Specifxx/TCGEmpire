@@ -1,6 +1,7 @@
 import { verifyDiscordSignature } from "@/lib/discord/verify";
 import { handleInteraction, type Interaction } from "@/lib/discord/bot";
 import { getBulkCardSummary } from "@/lib/public-api";
+import { authSecret } from "@/lib/auth-secret";
 
 // The Discord price bot's Interactions Endpoint (DECISIONS.md, "Discord price
 // bot", 2026-10-27; lib/discord/bot.ts). Discord POSTs each slash command here,
@@ -25,6 +26,7 @@ export async function POST(req: Request) {
   const reply = await handleInteraction(interaction, {
     fetch: (url, init) => fetch(url, { ...init, cache: "no-store" }),
     riftbound: (market) => getBulkCardSummary(market).catch(() => null),
+    secret: authSecret,
   });
   return Response.json(reply);
 }

@@ -479,6 +479,8 @@ export const JOBS: { file: string; title: string; staleH: number; scheduledSince
   { file: "discord-commands.yml", title: "Discord bot setup job", staleH: 36, scheduledSince: "2026-11-03T00:49:00Z" },
   // Twice a day (2026-11-23): publishes the Sealed Sniper drops to servers that follow #sealed-sniper.
   { file: "discord-publish.yml", title: "Discord publish job", staleH: 36, scheduledSince: "2026-11-23T00:00:00Z" },
+  // Daily (2026-12-07): the hub's giveaways room board, new rounds, last calls and winners (lib/discord/giveaway-room.ts).
+  { file: "discord-giveaways.yml", title: "Discord giveaways room job", staleH: 36, scheduledSince: "2026-12-08T22:13:00Z" },
   // Monthly (2026-11-26): last month's Top deal hunters in the Discord hub (community plan move 3).
   { file: "discord-top-hunters.yml", title: "Discord top hunters job (monthly)", staleH: 800, scheduledSince: "2026-12-01T09:17:00Z" },
   // Weekly (2026-11-02): every site's store domains checked from outside (docs/store-vetting.md).

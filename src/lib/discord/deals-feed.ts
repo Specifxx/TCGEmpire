@@ -50,6 +50,9 @@ export function storeUrl(store: Store, s: Summary | undefined): string | null {
   }
 }
 
+/** Where the posts go: Deal Planet's forums (the default) or the hub's region rooms (lib/discord/hub-regions.ts). */
+export type FeedOptions = { postedIds?: Set<string>; campaign?: string; footer?: string };
+
 export type FeedPost = { region: string; dropId: string; name: string; content: string; embed: Record<string, unknown>; score: number };
 
 export function threadName(product: Product, cents: number, store: Store): string {
@@ -64,6 +67,7 @@ export function pickFeed(
   summary: Record<string, Summary>,
   posted: Set<string>,
   now = Date.now(),
+  opts: FeedOptions = {},
 ): FeedPost[] {
   const since = now - FEED_WINDOW_H * 3600_000;
   const cands: FeedPost[] = [];
@@ -74,6 +78,7 @@ export function pickFeed(
     const store = stores.get(d.s);
     const product = products.get(d.p);
     if (!store || !product || !(d.c > 0)) continue;
+    if (opts.postedIds?.has(d.id)) continue;
     const region = regionKey(store.market);
     if (!region) continue;
     const sum = summary[String(d.p)];
@@ -94,7 +99,7 @@ export function pickFeed(
     if (posted.has(key) || seen.has(key)) continue;
     seen.add(key);
     const url = storeUrl(store, sum);
-    const compare = `${SITE}/card/${product.slug}?utm_source=discord&utm_medium=social&utm_campaign=deal-planet`;
+    const compare = `${SITE}/card/${product.slug}?utm_source=discord&utm_medium=social&utm_campaign=${opts.campaign ?? "deal-planet"}`;
     const ts = Math.floor(t / 1000);
     const lines = [
       `**${money(d.c, store.market)}** at **${store.name}**${url ? ` · [store page](${url})` : ""}`,
@@ -114,7 +119,7 @@ export function pickFeed(
         url: url ?? compare,
         color: d.kind === "drop" ? 0x3b82f6 : 0x22c55e,
         ...(product.image ? { thumbnail: { url: product.image } } : {}),
-        footer: { text: `Checked by the Deal Planet bot${product.sealedType ? ` · ${product.sealedType}` : ""} · 👍 if it's a deal` },
+        footer: { text: `${opts.footer ?? "Checked by the Deal Planet bot"}${product.sealedType ? ` · ${product.sealedType}` : ""} · 👍 if it's a deal` },
       },
     });
   }

@@ -382,6 +382,15 @@ export const STAR_FRIEND_CHECKINS = 3;
 export const APP_POINTS = 25;
 export const APP_POINTS_CAP = 500;
 export const MAX_REFERRALS = 10;
+/**
+ * Joined the Discord hub (owner, 2026-12-07: "joining the discord server gives you more entries into the giveaway"). Once per entrant
+ * per round, proved by Discord itself: the member runs /giveaway INSIDE the hub, Discord signs that interaction, and the bot answers
+ * with a short-lived signed code (lib/discord/giveaway-code.ts) that the giveaway box redeems. One Discord account gives its points to
+ * one entry per round. Free for anyone (joining costs nothing), so the draw stays a free prize draw. Every open round, the December
+ * ones included: it only adds a free way to score, it changes no published rule.
+ */
+export const DISCORD_POINTS = 25;
+export const DISCORD_HUB_INVITE = "https://discord.gg/cdJEpmuTW2";
 
 export type BonusVia = "premium" | "watch" | "claim";
 /** Kept for the admin page's "why" column: the bonus's source, or "base". */
@@ -405,6 +414,8 @@ export interface PointsInput {
   contributions?: number;
   /** Opened the collection app from the home screen (APP_POINTS, TCG Prices' launch draw only). */
   app?: boolean;
+  /** Redeemed a /giveaway code from the Discord hub this round (DISCORD_POINTS). */
+  discord?: boolean;
 }
 
 export interface Points {
@@ -418,6 +429,8 @@ export interface Points {
   contribution: number;
   /** APP_POINTS, or 0. */
   app: number;
+  /** DISCORD_POINTS, or 0. */
+  discord: number;
   /** Friends counted (after the cap). */
   referralsCounted: number;
   /** Of those, star friends (Premium or active). */
@@ -437,7 +450,8 @@ export function entryPoints(p: PointsInput): Points {
   const referral = starCounted * STAR_REFERRAL_POINTS + (referralsCounted - starCounted) * REFERRAL_POINTS;
   const contribution = Math.max(0, Math.floor(p.contributions ?? 0));
   const app = p.app ? APP_POINTS : 0;
-  return { points: entry + bonus + checkin + referral + contribution + app, entry, bonus, bonusVia, checkin, referral, contribution, app, referralsCounted, starCounted, reason: bonusVia ?? "base" };
+  const discord = p.discord ? DISCORD_POINTS : 0;
+  return { points: entry + bonus + checkin + referral + contribution + app + discord, entry, bonus, bonusVia, checkin, referral, contribution, app, discord, referralsCounted, starCounted, reason: bonusVia ?? "base" };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
