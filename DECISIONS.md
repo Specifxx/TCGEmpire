@@ -27293,6 +27293,13 @@ the discord server gives you more entries into the giveaway", then "we should al
   everyone, and fed each day with the same store-checked picks as Deal Planet's forums (`pickFeed`, now with options), each drop
   once (`-# deal:` marker). Singapore has no room yet: too few deals.
 
+## 2026-12-07: The two Legacy pre-order posts carry a dated 6 December update (refresh, not a new post)
+
+The owner asked for more guides on every site. Rift has about 110 articles and the standing rule is to refresh a stale one rather than
+add another, so the two Legacy posts that still told the 31 October story ("12 of 17 box pre-orders sold out") now open with what the
+6 December sealed export shows: 53 stores listing a Legacy booster box, 32 taking orders, and the cheapest open box in each market.
+The October read stays below it, labelled as such. Both carry `updated: 2026-12-07`. Refresh again after the 13 December previews.
+
 ## 2026-12-07 — Advertise with us: Bronze, Silver and Gold packages on the nine card sites
 
 Owner: "we should also have like an advertise with us page and like tiers for companies ... price it appropriately for
