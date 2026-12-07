@@ -27,7 +27,7 @@ export const telegramPlain = (t: string): string => t.replace(/\*\*/g, "").repla
 
 const mime = (f: string) => (f.endsWith(".mp4") ? "video/mp4" : f.endsWith(".png") ? "image/png" : "image/jpeg");
 
-async function discord(token: string, text: string, files: string[], room: { id: string; pin: boolean }): Promise<void> {
+async function discord(token: string, text: string, files: string[], room: { id: string; pin: boolean }, pin = true): Promise<void> {
   const CHANNEL = room.id;
   const form = new FormData();
   form.append("payload_json", JSON.stringify({ content: text, allowed_mentions: { parse: [] } }));
@@ -37,12 +37,12 @@ async function discord(token: string, text: string, files: string[], room: { id:
   if (!r.ok) throw new Error(`Discord post: HTTP ${r.status} ${(await r.text()).slice(0, 200)}`);
   const m = (await r.json()) as { id: string };
   console.log(`discord: posted https://discord.com/channels/1564578153534591006/${CHANNEL}/${m.id}`);
-  if (!room.pin) return;
+  if (!room.pin || !pin) return;
   const p = await fetch(`https://discord.com/api/v10/channels/${CHANNEL}/pins/${m.id}`, { method: "PUT", headers: h });
   console.log(p.ok ? "discord: pinned" : `discord: pin failed, HTTP ${p.status} (the bot may lack Manage Messages)`);
 }
 
-async function telegram(token: string, text: string, files: string[]): Promise<void> {
+async function telegram(token: string, text: string, files: string[], pin = true): Promise<void> {
   const api = (m: string) => `https://api.telegram.org/bot${token}/${m}`;
   const r = await fetch(api("sendMessage"), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ chat_id: TELEGRAM_CHAT, text: telegramPlain(text), disable_web_page_preview: true }) });
   const j = (await r.json()) as { ok: boolean; result?: { message_id: number }; description?: string };
@@ -56,6 +56,7 @@ async function telegram(token: string, text: string, files: string[]): Promise<v
     const g = (await (await fetch(api("sendMediaGroup"), { method: "POST", body: form })).json()) as { ok: boolean; description?: string };
     console.log(g.ok ? `telegram: ${files.length} attachments sent` : `telegram: attachments failed: ${g.description}`);
   }
+  if (!pin) return;
   const p = (await (await fetch(api("pinChatMessage"), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ chat_id: TELEGRAM_CHAT, message_id: j.result.message_id, disable_notification: true }) })).json()) as { ok: boolean; description?: string };
   console.log(p.ok ? "telegram: pinned" : `telegram: pin failed: ${p.description}`);
 }
@@ -63,14 +64,17 @@ async function telegram(token: string, text: string, files: string[]): Promise<v
 async function main() {
   const id = (process.env.POST ?? "").trim();
   if (!/^[\w-]+$/.test(id)) throw new Error("POST must be a folder name under social/hub-posts/");
-  const { text, files } = readPost(path.join(process.cwd(), "social", "hub-posts", id));
+  const dir = path.join(process.cwd(), "social", "hub-posts", id);
+  const { text, files } = readPost(dir);
+  // A routine post (the Monday Market Week, 2026-12-07) carries an empty `nopin` file: posted, never pinned.
+  const pinIt = !fs.existsSync(path.join(dir, "nopin"));
   const only = (process.env.ONLY ?? "both").trim();
   const room = ROOMS[(process.env.ROOM ?? "").trim() || "announcements"];
   if (!room) throw new Error(`ROOM must be one of ${Object.keys(ROOMS).join(", ")}`);
   const dt = process.env.DISCORD_BOT_TOKEN?.trim();
   const tt = process.env.TELEGRAM_BOT_TOKEN?.trim();
-  if (only !== "telegram") dt ? await discord(dt, text, files, room) : console.log("discord: no bot token, skipped");
-  if (only !== "discord") tt ? await telegram(tt, text, files) : console.log("telegram: no bot token, skipped");
+  if (only !== "telegram") dt ? await discord(dt, text, files, room, pinIt) : console.log("discord: no bot token, skipped");
+  if (only !== "discord") tt ? await telegram(tt, text, files, pinIt) : console.log("telegram: no bot token, skipped");
 }
 
 if (process.argv[1]?.endsWith("hub-announce.ts")) main().catch((e) => {
