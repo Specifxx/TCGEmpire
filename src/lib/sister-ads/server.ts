@@ -162,6 +162,7 @@ export async function liveAds(siteKey: string): Promise<PublicAd[]> {
   return [...rows].sort((a, b) => rank(a.tier) - rank(b.tier)).map((r) => ({
     id: r.id,
     tier: r.tier === "gold" || r.tier === "silver" ? r.tier : "bronze",
+    pkg: r.tier != null,
     title: r.title,
     blurb: r.blurb,
     url: r.destUrl,

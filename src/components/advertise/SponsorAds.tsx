@@ -6,12 +6,13 @@ import { pageKind, tierAtLeast, tierNeeded } from "@/lib/sister-ads/packages";
 
 // THE ADVERTISERS' BOX (owner, 2026-12-07; DECISIONS.md "Advertise with us"). One mount above the
 // footer on every page. It reads the site's approved ads from the shared service in the browser
-// after the page is idle, keeps the ones whose package covers this kind of page (Bronze: browse
+// after the page is idle, keeps the company packages (a single weekly listing belongs to the site's
+// own featured box) whose tier covers this kind of page (Bronze: browse
 // pages, Silver: the home page too, Gold: product pages too, shown first), and draws up to three.
 // Nothing shows and no space is held while there are none. It is an ad and says so; it is never a
 // price row, a best price or a deal. Self-styled, so the same file runs in every card site's repo.
 
-interface Ad { id: string; tier?: string; title: string; blurb: string | null; url: string; image: string; price: string | null; region: string; startsAt: string; endsAt: string }
+interface Ad { id: string; pkg?: boolean; tier?: string; title: string; blurb: string | null; url: string; image: string; price: string | null; region: string; startsAt: string; endsAt: string }
 
 const CSS = `
 .sp-ads{max-width:60rem;margin:2rem auto 1rem;padding:0 1rem}
@@ -65,7 +66,7 @@ export function SponsorAds({ site, api = "https://riftcompare.com", sealedIsProd
   const now = Date.now();
   const ads = need
     ? (all ?? [])
-        .filter((a) => a && typeof a.id === "string" && typeof a.title === "string" && /^https:\/\//.test(a.url ?? "") && /^https:\/\//.test(a.image ?? ""))
+        .filter((a) => a && a.pkg === true && typeof a.id === "string" && typeof a.title === "string" && /^https:\/\//.test(a.url ?? "") && /^https:\/\//.test(a.image ?? ""))
         .filter((a) => Date.parse(a.startsAt) <= now && now < Date.parse(a.endsAt) && tierAtLeast(a.tier, need))
         .slice(0, 3)
     : [];

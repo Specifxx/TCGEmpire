@@ -89,6 +89,8 @@ export interface PublicAd {
   id: string;
   /** Where the site may draw it (packages.ts TIER_INFO). A single weekly listing is "bronze": the featured box only. */
   tier: "bronze" | "silver" | "gold";
+  /** A company package (drawn by the advertisers' box) rather than a single weekly listing (drawn by the site's featured box). */
+  pkg: boolean;
   title: string;
   blurb: string | null;
   url: string;
