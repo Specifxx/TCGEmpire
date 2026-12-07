@@ -1,0 +1,36 @@
+name: Core update watch (every site, daily)
+
+# Daily since 2026-12-07 (owner: "we need to be well prepared for the next core update"; DECISIONS.md).
+# Google pre-announced a December 2026 core update on 24 Nov. scripts/core-update-watch.ts compares every
+# Search Console property's newest three settled days with a FROZEN baseline (21 Nov to 4 Dec) and prints
+# Google's own status entries. A site whose impressions sit under 60% of its baseline on all three days turns
+# the run RED: GitHub emails the owner and the ops monitor shows the failed job. Read-only, counts only.
+# What to do, and what NOT to do, is docs/core-update-playbook.md.
+#   CORE_WATCH_BASELINE   (repository variable) "YYYY-MM-DD..YYYY-MM-DD": a new baseline once an update has settled.
+#   CORE_WATCH_MUTE_UNTIL (repository variable) "YYYY-MM-DD": reds stay in the log but the run is green until that day,
+#                         for a confirmed drop that is already being handled.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 8 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Compare every site with its pre-update baseline
+        env:
+          GSC_SA_KEY: ${{ secrets.GSC_SA_KEY }}
+          CORE_WATCH_BASELINE: ${{ vars.CORE_WATCH_BASELINE }}
+          CORE_WATCH_MUTE_UNTIL: ${{ vars.CORE_WATCH_MUTE_UNTIL }}
+        run: npx tsx scripts/core-update-watch.ts

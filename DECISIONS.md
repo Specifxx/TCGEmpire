@@ -27330,3 +27330,21 @@ website" in Google's AI overview. He approved the prices the same day ("Approve 
   question posts to `/api/sister-ads/enquiry`, which stores nothing and emails the owner (`notifyOwnerBounded`). The
   existing ops check `ads:pending` covers a paid package waiting for review.
 - **Refresh the audience numbers** in `AD_SITES` when they move by a quarter; they are dated on the page.
+
+## 2026-12-07 — Core update watch: every site against a frozen baseline, daily, and one playbook
+
+Owner: "we need to be well prepared for the next core update". Google pre-announced a December 2026 core update on 24 Nov with
+no date. November's update was found eight days late, by hand (18 Nov), and TCG Prices' collapse on 25 Nov five days late.
+
+- **`core-update-watch.yml`** (daily, 08:41 UTC; `scripts/core-update-watch.ts`, judged by the pure `src/lib/seo/core-watch.ts`,
+  `tests/core-update-watch.test.ts`): each Search Console property's newest three SETTLED days against a FROZEN baseline, 21 Nov
+  to 4 Dec 2026 (median impressions and clicks a day, position). Red when all three days sit under 60% of the baseline, or clicks
+  under half on a site with 10+ a day: the run fails, GitHub emails the owner and the job shows in the ops monitor (`JOBS`). A
+  site under 30 impressions a day cannot alert (nothing to lose); its recovery is called out instead. The median, so one spike
+  day does not move the yardstick; a frozen window, so a slow slide cannot move it either. It prints Google's Search Status
+  Dashboard ranking entries. Read-only, counts only, no search terms.
+- **Two repository variables**: `CORE_WATCH_BASELINE` (a new window once an update has settled) and `CORE_WATCH_MUTE_UNTIL`
+  (a confirmed drop being handled keeps the run green until that day, so the owner is told once, not daily).
+- **`docs/core-update-playbook.md`** is the one page for before, during and after: the checklist every site is held to, the
+  thresholds, the first two weeks, what NOT to do (no changes during a rollout, no indexing requests for a quality verdict, no
+  URL changes, no padding), and the ordered recovery kit. `docs/CURRENT-STATE.md` links it.
