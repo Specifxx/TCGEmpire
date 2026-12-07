@@ -19,7 +19,8 @@ const TcgplayerPicksLive = dynamic(() => import("./TcgplayerPicksLive").then((m)
  * daily import (CONTENT_TAG). No cookies, so the pages hosting it stay cached.
  */
 async function loadTcgPicks(setCode: string, limit: number): Promise<TcgPick[]> {
-  const cards = await getChaseCards(limit, DEFAULT_COUNTRY, setCode);
+  // Some chase cards have no price row or image, so ask for three times as many and keep the best `limit` that survive.
+  const cards = await getChaseCards(limit * 3, DEFAULT_COUNTRY, setCode);
   if (cards.length === 0) return [];
   const rows = await prisma.retailerPrice.findMany({
     where: { cardId: { in: cards.map((c) => c.id) }, retailer: { in: [TCGPLAYER_MARKET_RETAILER, "tcgplayer"] }, country: "US" },
@@ -42,7 +43,7 @@ async function loadTcgPicks(setCode: string, limit: number): Promise<TcgPick[]> 
     if (!r || !image) continue;
     out.push({ cardId: c.id, name: c.name, imageUrl: image, priceCents: r.priceCents, url: r.url, market: r.retailer === TCGPLAYER_MARKET_RETAILER });
   }
-  return out.sort((a, b) => b.priceCents - a.priceCents);
+  return out.sort((a, b) => b.priceCents - a.priceCents).slice(0, limit);
 }
 
 function defaultSet(): { code: string; name: string } {
