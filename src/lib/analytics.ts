@@ -82,6 +82,8 @@ const GA4_ONLY_EVENTS = new Set([
   // 2026-10-22 (owner: track each creator's clicks in Vercel). They are outbound
   // clicks on one page, a handful a day, not usage telemetry.
   "creator_apply",
+  // Ad placement impressions (PlacementSeen, 2026-12-06): GA4 only, one per placement mount.
+  "placement_seen",
 ]);
 
 // VERCEL DROPS AN EVENT WITH MORE THAN 16 PROPERTIES, silently and whole (measured 2026-11-20 with probe events: 16

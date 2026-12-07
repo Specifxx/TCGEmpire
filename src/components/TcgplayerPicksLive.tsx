@@ -1,5 +1,6 @@
 "use client";
 
+import { PlacementSeen } from "./PlacementSeen";
 import { OutboundLink } from "./OutboundLink";
 import { AffiliateDisclosure } from "./AffiliateDisclosure";
 import { useCountry } from "./CountryProvider";
@@ -56,6 +57,7 @@ export function TcgplayerPicksLive({
       className={`overflow-hidden rounded-xl border bg-ink-900/60 ${className ?? ""}`}
       style={{ borderColor: `${ACCENT}55`, backgroundImage: `linear-gradient(135deg, ${ACCENT}14, transparent 55%)` }}
     >
+      <PlacementSeen surface="tcg_strip" pageType={pageType} />
       <div className="flex items-center gap-3 px-4 pt-3">
         <span className="shrink-0 text-xl font-black tracking-tight" aria-label="TCGplayer">
           <span className="text-white">TCG</span>
