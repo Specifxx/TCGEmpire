@@ -47,12 +47,17 @@ export const BACK_DAYS = 14;
 
 export const EXPERIMENTS: readonly Experiment[] = [
   // The test kit's first wave (lib/xp.ts, DECISIONS.md "The test kit", 2026-12-03).
-  { id: "r1", area: "revenue", what: '"Also on TCGplayer" (Ad) under the best-price card when the best store pays nothing', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["paid", "tcg", "buy"], from: "2026-12-05", to: "2026-12-18" },
-  { id: "g1", area: "growth", what: 'best-price card button "View deal at <store>" (b) vs today\'s words (a)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["a", "b"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-05", to: "2026-12-18" },
-  { id: "t1", area: "retention", what: "weekly price-drops email box on product pages", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["signup", "back", "buy"], from: "2026-12-05", to: "2026-12-18" },
+  { id: "r1", area: "revenue", what: '"Also on TCGplayer" (Ad) under the best-price card when the best store pays nothing', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["paid", "tcg", "buy"], from: "2026-12-08", to: "2026-12-21" },
+  { id: "g1", area: "growth", what: 'best-price card button "View deal at <store>" (b) vs today\'s words (a)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["a", "b"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-08", to: "2026-12-21" },
+  { id: "t1", area: "retention", what: "weekly price-drops email box on product pages", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["signup", "back", "buy"], from: "2026-12-08", to: "2026-12-21" },
+  // Wave 1 restarted on 8 Dec: from 5 to 7 Dec the exposure (`seen`, sent on load) was dropped before Vercel's queue existed, so only
+  // a few visits were counted against all their clicks (9 seen, 83 buy clicks). Fixed in each site's boot script (DECISIONS.md, 2026-12-07).
+  // Wave 2 (owner, 2026-12-07: "a series of more A/B testings").
+  { id: "h1", area: "growth", what: 'a "View deals" button on every in-stock product tile (b) vs today\'s tile (a)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["a", "b"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-08", to: "2026-12-21" },
+  { id: "s1", area: "revenue", what: '"See recent eBay sales" under the price history (on) vs none (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["on", "off"], seen: "seen", goals: ["paid", "ebay", "buy"], from: "2026-12-08", to: "2026-12-21" },
   // The hand-built tests already running, read here too so nothing needs the owner's Chrome.
   { id: "mkt-order", area: "revenue", what: "non-US product pages: the region's Amazon pinned above TCGplayer (restarted on the pinned rows)", sites: ["dex"], event: "mkt_order", kit: false, arms: ["now", "local"], seen: "seen", goals: ["ebay", "amz", "tcg"], from: "2026-12-08", to: "2026-12-21" },
-  { id: "bar-test", area: "revenue", what: "phone buy bar carries the paid link instead of an unpaid store", sites: ["mtg"], event: "bar_test", kit: false, arms: ["store", "paid"], seen: "seen", seenWeight: 10, goals: ["paid", "store"], from: "2026-12-03", to: "2026-12-15" },
+  { id: "bar-test", area: "revenue", what: "phone buy bar carries the paid link instead of an unpaid store", sites: ["mtg"], event: "bar_test", kit: false, arms: ["store", "paid"], seen: "seen", seenWeight: 10, goals: ["paid", "store"], from: "2026-12-08", to: "2026-12-15" },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 
