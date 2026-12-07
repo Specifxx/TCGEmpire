@@ -248,6 +248,8 @@ async function core(): Promise<SitemapEntry[]> {
     // Every card game the family compares, one page for the generic query (2026-10-28).
     { url: `${SITE_URL}/tcg-price-comparison`, changeFrequency: "monthly", priority: 0.5, lastModified: staticPageDate("/tcg-price-comparison") },
     { url: `${SITE_URL}/creators`, changeFrequency: "monthly", priority: 0.4, lastModified: staticPageDate("/creators") },
+    // Advertise with us (owner, 2026-12-07): the companies' page, meant to be found.
+    { url: `${SITE_URL}/advertise`, changeFrequency: "monthly", priority: 0.5, lastModified: staticPageDate("/advertise") },
     { url: `${SITE_URL}/creators/apply`, changeFrequency: "monthly", priority: 0.4, lastModified: staticPageDate("/creators/apply") },
     // The widget directory. Submitted rather than left to the footer because it
     // is the page partnership outreach links to, and the whole point of that

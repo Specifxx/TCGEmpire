@@ -1,3 +1,4 @@
+import { SponsorAds } from "@/components/advertise/SponsorAds";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import dynamic from "next/dynamic";
@@ -491,6 +492,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </SealedQuickViewProvider>
           </QuickViewProvider>
         </CountryProvider>
+        {/* Advertisers' box (owner, 2026-12-07): approved company ads, drawn in the browser; nothing while there are none. */}
+        <SponsorAds site="rift" api="" sealedIsProduct />
         <footer className="border-t border-ink-800 py-8 text-center text-xs text-slate-500">
         <div className="container-app">
           {/* "Was this page useful?" (owner, 2026-11-18: more feedback). One inline line, never a pop-up. */}
@@ -539,6 +542,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/contact" className="tap-link text-slate-300 hover:text-brand-400">Contact</Link>
             {/* Suggest a store (owner, 2026-12-04: "make sure suggest a store is visible"). */}
             <Link href="/stores/suggest" prefetch={false} className="tap-link text-slate-300 hover:text-brand-400">Suggest a store</Link>
+            {/* Advertise with us (owner, 2026-12-07): the companies' page, one server-rendered link on every page. */}
+            <Link href="/advertise" prefetch={false} className="tap-link text-slate-300 hover:text-brand-400">Advertise</Link>
             <Link href="/feedback" className="tap-link text-slate-300 hover:text-brand-400">Send feedback</Link>
             <FeedbackLink className="tap-link text-slate-300 hover:text-brand-400" />
             <Link href="/privacy" className="tap-link text-slate-300 hover:text-brand-400">Privacy policy</Link>

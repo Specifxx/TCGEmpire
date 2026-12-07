@@ -2514,6 +2514,10 @@ model SisterAd {
   status          String    @default("awaiting_payment")
   weeks           Int
   amountCents     Int
+  /// A company package (lib/sister-ads/packages.ts, 2026-12-07): bronze | silver | gold, and the scope bought
+  /// (dex, mtg, rift, op, small5, all9). Both null for the US$100-a-week single listing.
+  tier            String?
+  scope           String?
   title           String
   blurb           String?
   destUrl         String

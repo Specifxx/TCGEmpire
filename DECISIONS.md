@@ -27299,3 +27299,34 @@ The owner asked for more guides on every site. Rift has about 110 articles and t
 add another, so the two Legacy posts that still told the 31 October story ("12 of 17 box pre-orders sold out") now open with what the
 6 December sealed export shows: 53 stores listing a Legacy booster box, 32 taking orders, and the cheapest open box in each market.
 The October read stays below it, labelled as such. Both carry `updated: 2026-12-07`. Refresh again after the 13 December previews.
+
+## 2026-12-07 — Advertise with us: Bronze, Silver and Gold packages on the nine card sites
+
+Owner: "we should also have like an advertise with us page and like tiers for companies ... price it appropriately for
+pretty much all of our websites ... connected with Stripe", after a rival's promotions page answered "advertise CCG
+website" in Google's AI overview. He approved the prices the same day ("Approve as proposed").
+
+- **A package is the 2026-11-09 featured listing sold by the four weeks.** Same `SisterAd` row (new nullable `tier` and
+  `scope`), same Checkout (card held, captured only on approval in `/admin/sister-ads`), same feed. No subscription and
+  no renewal: a company books again. The US$100-a-week single listing stays as it was.
+- **Scopes and prices (US$ for four weeks; Bronze / Silver / Gold), `lib/sister-ads/packages.ts`:** DexCompare 149 / 299 /
+  499, MTG Compare 99 / 199 / 349, RiftCompare 79 / 149 / 249, OP Compare 49 / 99 / 149, the five smaller games together
+  (TCG Prices, YGO, Lorcana, Gundam, Cyberpunk) 79 / 149 / 249, all nine 349 / 699 / 1,199. Sized to each site's 30-day
+  page views (Vercel, to 7 Dec) at about US$4 to 6.50 per 1,000 for Gold, against what other hobby sites publish
+  (US$200 to 500 a month at 85,000 visitors; direct ads US$3 to 5 per 1,000). Changing one is the owner's call;
+  `tests/advertise-packages.test.ts` pins them. `ADVERTISE_PACKAGES=off` hides prices and leaves the enquiry form.
+- **Tiers decide placement, never ranking.** One box (`components/advertise/SponsorAds.tsx`, mounted once above the
+  footer, drawn in the browser from the feed, no space held while empty, at most three ads, Gold first). Bronze shows
+  on browse pages (sets, categories, lists), Silver also on the home page, Gold also on product pages (`pageKind`,
+  `tierNeeded`). Never on account, cart, admin or the advertise page. The side column and the quick view are not sold
+  yet: the page promises only what the box does. `sponsor_seen` and `sponsor_click` events feed Gold's monthly report. An ad never enters a price table, a best price, a deal or an alert, always carries the Ad label,
+  and Premium members see it too.
+- **The page is written to be found.** `/advertise` here is the hub (every site's audience and every scope);
+  `components/advertise/AdvertiseKit.tsx` is one self-contained block (own stylesheet, no site component) copied to each
+  card site's repo with `lib/sister-ads/packages.ts`. Server-rendered numbers (rounded down, dated), packages, prices,
+  rules and questions, with FAQPage, Service (offers) and BreadcrumbList data, in the sitemap and the footer. It links no
+  other site of ours. MTG's visits are held to Dex's visits-per-page-view rate (a scraper spike on 26 Nov).
+- **Forms.** Booking posts to `/api/sister-ads` (now also from riftcompare.com and opcompare.app, exact origins); a
+  question posts to `/api/sister-ads/enquiry`, which stores nothing and emails the owner (`notifyOwnerBounded`). The
+  existing ops check `ads:pending` covers a paid package waiting for review.
+- **Refresh the audience numbers** in `AD_SITES` when they move by a quarter; they are dated on the page.
