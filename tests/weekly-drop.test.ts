@@ -8,7 +8,7 @@ import {
   PER_SITE,
   WEEKLY_DROP_SITES,
   buildIssue,
-  dealPlanetInvite,
+  hubInvite,
   pickIssue,
   regionOf,
   sentKey,
@@ -123,7 +123,7 @@ test("only card-side sites can fill an issue: the two sides of the network never
   }
 });
 
-test("the email: real links on our own pages with the issue's campaign, a one-click opt-out, the postal address, Deal Planet and no eBay or Amazon", () => {
+test("the email: real links on our own pages with the issue's campaign, a one-click opt-out, the postal address, the Discord hub and no eBay or Amazon", () => {
   const sister = { tcgprices: [drop("a", "Box <A> & Co", 10000, 8000), drop("b", "Box B", 5000, 4000)], dex: [drop("e", "Box E", 20000, 15000)] };
   const issue = pickIssue({ region: "AU", edition: "2026-W49", sister, rift: [] })!;
   const mail = buildIssue(issue, { region: "AU", edition: "2026-W49", unsubUrl: "https://riftcompare.com/announcements/unsubscribe?token=t", oneClickUrl: "https://riftcompare.com/api/announcements/unsubscribe?token=t" });
@@ -136,22 +136,23 @@ test("the email: real links on our own pages with the issue's campaign, a one-cl
   assert.match(mail.html, /https:\/\/tcgprices\.app\/au\/p\/a\?/, "{r} is the recipient's region");
   assert.match(mail.html, /Unsubscribe in one click/);
   assert.match(mail.html, /12 York Rd, Kellyville NSW 2155, Australia/);
-  assert.match(mail.html, /https:\/\/discord\.gg\/MXZBQudnxc/);
+  assert.match(mail.html, /https:\/\/discord\.gg\/cdJEpmuTW2/);
+  assert.doesNotMatch(mail.html + mail.text, /Deal Planet|MXZBQudnxc/, "Deal Planet is folded into the hub (2026-12-08)");
   assert.match(mail.text, /Unsubscribe: https:\/\/riftcompare\.com\/announcements\/unsubscribe\?token=t/);
   assert.doesNotMatch(mail.html + mail.text, /ebay\.|amazon\.|amzn\.|tcgplayer\.com|impact/i, "no tracked store link sits in the email: EPN allows none in email");
   assert.equal(mail.headers["List-Unsubscribe"], "<https://riftcompare.com/api/announcements/unsubscribe?token=t>");
   assert.equal(mail.headers["List-Unsubscribe-Post"], "List-Unsubscribe=One-Click");
   // A marketing send needs the header: the sender's gate accepts this one.
   assert.ok(withListUnsubscribe({ marketing: true, headers: mail.headers }));
-  // Every link in the email is https and one of ours or Deal Planet's.
+  // Every link in the email is https and one of ours or the hub's.
   const hosts = new Set([...mail.html.matchAll(/href="(https?:[^"]+)"/g)].map((m) => new URL(m[1]!.replace(/&amp;/g, "&")).hostname));
   for (const h of hosts) assert.match(h, /^(tcgprices\.app|dexcompare\.io|riftcompare\.com|discord\.gg)$/);
 });
 
-test("the Deal Planet invite can be changed without a deploy, but only to a discord.gg link", () => {
-  assert.equal(dealPlanetInvite({}), "https://discord.gg/MXZBQudnxc");
-  assert.equal(dealPlanetInvite({ DEAL_PLANET_INVITE: "https://discord.gg/abc-123" }), "https://discord.gg/abc-123");
-  assert.equal(dealPlanetInvite({ DEAL_PLANET_INVITE: "https://evil.example/x" }), "https://discord.gg/MXZBQudnxc");
+test("the hub invite can be changed without a deploy, but only to a discord.gg link", () => {
+  assert.equal(hubInvite({}), "https://discord.gg/cdJEpmuTW2");
+  assert.equal(hubInvite({ HUB_INVITE: "https://discord.gg/abc-123" }), "https://discord.gg/abc-123");
+  assert.equal(hubInvite({ HUB_INVITE: "https://evil.example/x" }), "https://discord.gg/cdJEpmuTW2");
 });
 
 test("the route and the job are wired safely: secret-only, owner-chosen test address, dry unless live, one send source", () => {

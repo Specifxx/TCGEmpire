@@ -27396,6 +27396,23 @@ two-line tracking URLs in #announcements, and an announcement naming rooms a lat
   `discord-say` refuses a raw tracked link (`checkText`): it must be a named link, `[words](<url>)`.
 - **Not changed:** the room layout, the region rooms and the giveaway board (owner's asks of 1 and 7 Dec), and the 3-drops-a-day cap.
 
+## 2026-12-08: Deal Planet is folded into the Discord hub
+
+Owner, 8 Dec, on a decision card: "Fold it into the hub" (Deal Planet stops getting bot posts and its welcome points members
+to the TCG hub; all effort goes to one server; nothing is deleted). Five days in, Deal Planet had 6 members, no votes and no
+invite joins, and every bot post in it was a trading-card deal the hub already carries, while the server promised LEGO,
+beauty and tech. Two servers split one small audience.
+
+- **The bot posts nothing in Deal Planet.** `discord-deals-feed.yml` (now "Hub deals feed") lost its "Post the feed" step, and
+  `scripts/discord-hot-deals.ts` skips Deal Planet's #hot-deals while `DEAL_PLANET_FOLDED` is true (`lib/discord/hot-deals.ts`).
+  The hub's "Spotted today" roundup and its region rooms run as before.
+- **Nothing of ours sends people there.** The roundup's Deal Planet line, the alert emails' Deal Planet line
+  (`sister-alerts/email.ts`) and the weekly drop email's Deal Planet box are gone; the weekly email's box now invites to the
+  hub (`HUB_INVITE`, the emails' own invite, overridable by the variable of the same name). The weekly invite read
+  (`discord-deals-invites.yml`) runs by hand only.
+- **Kept:** the server, its rooms, posts and invites, and the code that built and fed it (`deals-layout.ts`, `deals-feed.ts`,
+  the setup workflow), so the fold is one constant and one workflow step to undo. Bringing it back needs real non-card deals
+  to post (BrickCompare, ScentCompare, KaeYoung data), which is why it was folded, not fed.
 ## 2026-12-08: TCGplayer links go straight to Impact again (owner: conversion for real people first)
 
 Owner (2026-12-08): "focus on increasing conversion for real human traffic", "lets not worry about bots for now". Every TCGplayer

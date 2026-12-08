@@ -4,7 +4,7 @@
 // in the footer. Every product name, path and deal comes from the site's own
 // feed; the confirmation carries nothing a form typed but the numbers.
 import { MAILING_ADDRESS, mailingAddressRow } from "../mailing-address";
-import { DEAL_PLANET_EMAIL, discordInvite, telegramChannel } from "./discord";
+import { discordInvite, telegramChannel } from "./discord";
 import { escapeHtml } from "../email";
 import { giveawayFor, giveawayState, sitePath, sydneyDate, type GiveawaySite } from "../giveaway";
 import { SITE_URL } from "../site";
@@ -256,7 +256,7 @@ export function discordLine(siteKey: string): string {
   const tg = telegramChannel(siteKey);
   if (!invite) return "";
   const a = (href: string, label: string) => `<a href="${escapeHtml(href)}" style="color:#4b5563">${label}</a>`;
-  return `Get these first on ${a(invite, "Discord")}${tg ? ` or ${a(tg, "Telegram")}` : ""}<br/>More deals beyond cards, voted up by shoppers: ${a(DEAL_PLANET_EMAIL, "Deal Planet")}<br/>`;
+  return `Get these first on ${a(invite, "Discord")}${tg ? ` or ${a(tg, "Telegram")}` : ""}<br/>`;
 }
 
 /** The same line for the plain-text part, or null. */
@@ -264,5 +264,5 @@ export function discordText(siteKey: string): string | null {
   const invite = discordInvite(siteKey);
   if (!invite) return null;
   const tg = telegramChannel(siteKey);
-  return `Get these first on Discord: ${invite}${tg ? `\nor Telegram: ${tg}` : ""}\nMore deals beyond cards, voted up by shoppers: ${DEAL_PLANET_EMAIL}`;
+  return `Get these first on Discord: ${invite}${tg ? `\nor Telegram: ${tg}` : ""}`;
 }
