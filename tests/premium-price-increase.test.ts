@@ -7,6 +7,8 @@ import {
   PREMIUM_NEXT_PRICE_AMOUNT,
   PREMIUM_ANNUAL_AMOUNT,
   premiumPriceIncreaseAnnounced,
+  PREMIUM_NEXT_ANNUAL_AMOUNT,
+  PREMIUM_RISE_CUTOVER_MS,
   premiumLockInLine,
   premiumLockInHeadline,
   annualSavingPct,
@@ -49,8 +51,10 @@ test("today's decided price is what the site actually announces, with no increas
   // FAKE increase had PREMIUM_NEXT_PRICE_AMOUNT stayed a hand-typed "$9.99".
   assert.equal(PREMIUM_PRICE_AMOUNT, "$4.99", "Premium at $4.99 again from 2026-11-05 ($6.99 from 2026-10-26)");
   assert.equal(PREMIUM_ANNUAL_AMOUNT, "$39.99");
-  assert.equal(PREMIUM_NEXT_PRICE_AMOUNT, "$4.99");
-  assert.equal(premiumPriceIncreaseAnnounced(), false);
+  assert.equal(PREMIUM_NEXT_PRICE_AMOUNT, "$5.99");
+  assert.equal(PREMIUM_NEXT_ANNUAL_AMOUNT, "$49.99");
+  // Decided 2026-12-08: the rise to $5.99 is announced until its 1 Jan 2027 cutover.
+  assert.equal(premiumPriceIncreaseAnnounced(), Date.now() < PREMIUM_RISE_CUTOVER_MS);
 });
 
 test("the next price defaults to TODAY's price, and only a higher one announces anything (2026-09-26)", () => {
@@ -59,7 +63,7 @@ test("the next price defaults to TODAY's price, and only a higher one announces 
   // increase by itself; and the numeric check means a stale "$9.99" left in
   // the Vercel dashboard can't dress a price CUT up as "raising the price".
   const src = read("src/lib/site.ts");
-  assert.match(src, /PREMIUM_NEXT_PRICE_AMOUNT = process\.env\.NEXT_PUBLIC_PREMIUM_NEXT_PRICE_AMOUNT \|\| PREMIUM_PRICE_AMOUNT;/);
+  assert.match(src, /PREMIUM_NEXT_PRICE_AMOUNT = process\.env\.NEXT_PUBLIC_PREMIUM_NEXT_PRICE_AMOUNT \|\| "\$5\.99";/);
   const at = src.indexOf("export function premiumPriceIncreaseAnnounced()");
   const body = src.slice(at, src.indexOf("\n}", at));
   assert.match(body, /premiumMoneyNum\(PREMIUM_NEXT_PRICE_AMOUNT\) > premiumMoneyNum\(PREMIUM_PRICE_AMOUNT\)/);
@@ -73,7 +77,7 @@ test("the announcement is keyed on the two prices actually disagreeing, not a se
   const src = read("src/lib/site.ts");
   const fnAt = src.indexOf("export function premiumPriceIncreaseAnnounced()");
   assert.ok(fnAt >= 0, "expected premiumPriceIncreaseAnnounced to exist");
-  const body = src.slice(fnAt, fnAt + 150);
+  const body = src.slice(fnAt, fnAt + 260);
   assert.match(body, /PREMIUM_NEXT_PRICE_AMOUNT\s*!==\s*PREMIUM_PRICE_AMOUNT/, "must compare the two live constants directly");
 });
 
@@ -99,7 +103,7 @@ test("the lock-in guarantee is unconditional: checkout never migrates an existin
   }
 });
 
-test("with no announcement live, the helpers say only what is true: cancel anytime (2026-09-26)", () => {
+test("with no announcement live, the helpers say only what is true: cancel anytime (2026-09-26)", { skip: premiumPriceIncreaseAnnounced() && "announcement live until the 1 Jan 2027 cutover" }, () => {
   // Live constants are currently equal (see the test above) — no increase is
   // announced right now, so both helpers must return their steady-state copy,
   // not the "raising Premium's price soon" branch.
@@ -143,7 +147,7 @@ test("the announced-increase branch, when it DOES fire, names both the current a
 
 });
 
-test("no surface invents an exact date for an increase that doesn't have one yet", () => {
+test("the announced copy names the decided 1 January 2027 date; the steady state names none", { skip: premiumPriceIncreaseAnnounced() && "steady-state copy only applies after the 1 Jan 2027 cutover" }, () => {
   // The whole reason this shipped as an amount-comparison rather than a
   // countdown: there is no real date to count down to. A hard-coded date
   // literal anywhere in this feature would be exactly the kind of claim
@@ -379,4 +383,11 @@ test("the dialog's Premium lock-in copy shows only while Premium is the plan sel
   const lineAt = src.indexOf("{premiumLockInLine()}");
   assert.match(src.slice(Math.max(0, lineAt - 300), lineAt), /!premium && sellTier === "premium"/);
   assert.match(src, /\{TIER_NAMES\[sellTier\]\}\s*<\/span>/, "the header badge names the plan being sold");
+});
+
+test("the announcement names the decided 1 January 2027 date and the $5.99 / $49.99 prices (2026-12-08)", () => {
+  assert.ok(premiumPriceIncreaseAnnounced(), "announced until the cutover");
+  assert.match(premiumLockInLine(), /1 January 2027/);
+  assert.match(premiumLockInLine(), /\$5\.99\/month or \$49\.99\/year/);
+  assert.match(premiumLockInLine(), /never re-priced/);
 });

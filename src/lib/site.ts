@@ -315,9 +315,17 @@ export function introFromLine(tier: PremiumTierKey = "premium", eligible = true)
 // the Vercel dashboard from the $9.99 era can't dress a price CUT up as a
 // "rise". Same self-retiring shape as release-calendar.ts's countdown: the
 // moment the two amounts match, every surface below retires itself.
-export const PREMIUM_NEXT_PRICE_AMOUNT = process.env.NEXT_PUBLIC_PREMIUM_NEXT_PRICE_AMOUNT || PREMIUM_PRICE_AMOUNT;
+// DECIDED 2026-12-08 (owner, Bill): Premium rises to $5.99/month or $49.99/year
+// for NEW subscribers from 1 January 2027, 00:00 Sydney (AEDT, UTC+11). Existing
+// subscribers keep what they pay; nothing re-prices them. The announcement shows
+// only until that cutover instant; after it, the cutover itself (new Stripe Prices
+// in STRIPE_PREMIUM_PRICE_ID / _ANNUAL_PRICE_ID, then PREMIUM_PRICE_AMOUNT bumped
+// to match) must have happened, or the display and the checkout disagree.
+export const PREMIUM_RISE_CUTOVER_MS = Date.UTC(2026, 11, 31, 13, 0); // 2027-01-01 00:00 AEDT
+export const PREMIUM_NEXT_PRICE_AMOUNT = process.env.NEXT_PUBLIC_PREMIUM_NEXT_PRICE_AMOUNT || "$5.99";
+export const PREMIUM_NEXT_ANNUAL_AMOUNT = process.env.NEXT_PUBLIC_PREMIUM_NEXT_ANNUAL_AMOUNT || "$49.99";
 export function premiumPriceIncreaseAnnounced(): boolean {
-  return PREMIUM_NEXT_PRICE_AMOUNT !== PREMIUM_PRICE_AMOUNT && premiumMoneyNum(PREMIUM_NEXT_PRICE_AMOUNT) > premiumMoneyNum(PREMIUM_PRICE_AMOUNT);
+  return Date.now() < PREMIUM_RISE_CUTOVER_MS && PREMIUM_NEXT_PRICE_AMOUNT !== PREMIUM_PRICE_AMOUNT && premiumMoneyNum(PREMIUM_NEXT_PRICE_AMOUNT) > premiumMoneyNum(PREMIUM_PRICE_AMOUNT);
 }
 
 // ── The price banner's copy, in both states ─────────────────────────────────
@@ -346,7 +354,7 @@ export function premiumPriceIncreaseAnnounced(): boolean {
 // invented future figure (tests/premium-price-increase.test.ts).
 export function premiumLockInLine(): string {
   return premiumPriceIncreaseAnnounced()
-    ? `We're raising Premium's price soon, to ${PREMIUM_NEXT_PRICE_AMOUNT}/${PREMIUM_PRICE_PERIOD}. Subscribe now and keep ${PREMIUM_PRICE_AMOUNT}/${PREMIUM_PRICE_PERIOD} for as long as you stay subscribed — no action needed when the price changes.`
+    ? `Premium's price rises on 1 January 2027, to ${PREMIUM_NEXT_PRICE_AMOUNT}/${PREMIUM_PRICE_PERIOD} or ${PREMIUM_NEXT_ANNUAL_AMOUNT}/year. Subscribe before then to keep ${PREMIUM_PRICE_AMOUNT}/${PREMIUM_PRICE_PERIOD} for as long as you stay subscribed. Existing subscribers are never re-priced.`
     : `No contract: cancel anytime from your account page, in a couple of clicks.`;
 }
 

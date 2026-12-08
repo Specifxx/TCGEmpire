@@ -41,6 +41,7 @@ import {
   PREMIUM_PRICE_PERIOD,
   PREMIUM_ANNUAL_AMOUNT,
   PREMIUM_NEXT_PRICE_AMOUNT,
+  PREMIUM_NEXT_ANNUAL_AMOUNT,
   TIER_NAMES,
   tierMonthlyAmount,
   premiumPriceIncreaseAnnounced,
@@ -394,8 +395,8 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
         <div className="mx-auto mt-4 max-w-2xl rounded-xl border border-gold/40 bg-gold/10 px-5 py-3 text-center">
           <p className="text-sm font-bold text-gold">{premiumLockInHeadline()}</p>
           <p className="mt-1 text-xs text-gold/80 [[data-theme=light]_&]:text-gold">
-            New subscribers will pay {PREMIUM_NEXT_PRICE_AMOUNT}/{PREMIUM_PRICE_PERIOD} once the change takes
-            effect. Subscribe today and keep {PREMIUM_PRICE_AMOUNT}/{PREMIUM_PRICE_PERIOD} for as long as your
+            From 1 January 2027, new subscribers pay {PREMIUM_NEXT_PRICE_AMOUNT}/{PREMIUM_PRICE_PERIOD} (or{" "}
+            {PREMIUM_NEXT_ANNUAL_AMOUNT}/year). Subscribe today and keep {PREMIUM_PRICE_AMOUNT}/{PREMIUM_PRICE_PERIOD} for as long as your
             subscription stays active — no action needed later.
           </p>
         </div>
