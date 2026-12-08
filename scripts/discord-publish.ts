@@ -53,7 +53,8 @@ export function byGameChannel(embeds: readonly Embed[]): Map<string, { games: st
 export function copyMessage(g: { games: string[]; embeds: Embed[] }) {
   const n = g.embeds.length;
   return {
-    content: `**Sealed Sniper:** ${n} ${g.games.join(" / ")} ${n === 1 ? "deal" : "deals"}, each checked at the store just before posting. All games: <#1573082997203275887>`,
+    // "finds", never "deals": a restock is not a discount (hub quality bar, 2026-12-08; tcgcompare lib/sniper.ts dropHead)
+    content: `**Sealed Sniper:** ${n} ${g.games.join(" / ")} ${n === 1 ? "find" : "finds"}, each checked live at the store minutes before posting. All games: <#1573082997203275887>`,
     embeds: g.embeds.slice(0, 10),
     allowed_mentions: { parse: [] as never[] },
   };

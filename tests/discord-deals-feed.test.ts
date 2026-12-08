@@ -17,6 +17,8 @@ test("price drops post, biggest first, capped per region", () => {
   assert.equal(out.length, PER_REGION);
   assert.equal(out[0].dropId, "d5");
   assert.match(out[0].content, /25% lower now/);
+  // the forum list previews the first lines as raw text: no link markup there (hub quality bar, 2026-12-08)
+  assert.doesNotMatch(out[0].content.split("\n").slice(0, 2).join("\n"), /\]\(|https?:/);
   assert.doesNotMatch(out[0].content, /ebay|tcgplayer\.com/i);
 });
 

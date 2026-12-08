@@ -4348,7 +4348,6 @@ jobs:
           P_RM6: ${{ secrets.RM6 || vars.RM6 }}
           P_RM8: ${{ secrets.RM8 || vars.RM8 }}
           P_RM7: ${{ secrets.RM7 || vars.RM7 }}
-          P_RM6: ${{ secrets.RM6 || vars.RM6 }}
           P_RM5: ${{ secrets.RM5 || vars.RM5 }}
           P_RM4: ${{ secrets.RM4 || vars.RM4 }}
           P_RM3: ${{ secrets.RM3 || vars.RM3 }}
