@@ -1,6 +1,7 @@
 // Keeps the hub's 🎁・giveaways room current (lib/discord/giveaway-room.ts plans it): edits the one board message, posts each new
-// round, the last-day call and each winner once. Reads the PUBLIC winners list from riftcompare.com (no database here). Never deletes,
-// never pings. DRY=1 prints instead of posting. Run daily by .github/workflows/discord-giveaways.yml.
+// round, the last-day call and each winner once. Reads the PUBLIC winners list from riftcompare.com (no database here). Never pings.
+// Deletes only by hand: REPOST=1 removes the bot's own round posts that still carry a raw tracked link (8 Dec, owner's yes), so this
+// run posts them again with named links. DRY=1 prints instead of posting. Run daily by .github/workflows/discord-giveaways.yml.
 import { GIVEAWAYS_ROOM, planRoom, type RoomMessage, type WinnerCard } from "../src/lib/discord/giveaway-room";
 
 const API = "https://discord.com/api/v10";
@@ -51,7 +52,16 @@ async function main() {
   const botId = String(me.json?.id ?? "");
   const msgs = await call(token, "GET", `/channels/${room}/messages?limit=100`);
   if (msgs.status !== 200) throw new Error(`can't read the room: HTTP ${msgs.status} ${JSON.stringify(msgs.json).slice(0, 200)}`);
-  const recent: RoomMessage[] = (msgs.json as any[]).map((m) => ({ id: m.id, content: String(m.content ?? ""), authorId: String(m.author?.id ?? "") }));
+  let recent: RoomMessage[] = (msgs.json as any[]).map((m) => ({ id: m.id, content: String(m.content ?? ""), authorId: String(m.author?.id ?? "") }));
+  if (process.env.REPOST === "1" && !dry) {
+    const stale = recent.filter((m) => m.authorId === botId && m.content.includes("-# gw:open:") && /<https?:\/\/[^>]*utm_/.test(m.content));
+    for (const m of stale) {
+      const d = await call(token, "DELETE", `/channels/${room}/messages/${m.id}`);
+      console.log(`${d.status < 300 ? "deleted" : `HTTP ${d.status}`} old post ${m.id}`);
+    }
+    const gone = new Set(stale.map((m) => m.id));
+    recent = recent.filter((m) => !gone.has(m.id));
+  }
   const plan = planRoom(recent, botId, await winners(), new Date());
   console.log(`giveaways room: ${plan.posts.length} to post, board ${plan.board.edit ? "edit" : "new"}`);
   if (dry) {
