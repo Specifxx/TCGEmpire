@@ -17,7 +17,7 @@ import { stripe, stripeEnabled } from "./stripe";
 import { sendTrialEndingEmail, sendTrialEndingNoChargeEmail, sendCheckoutRecoveryEmail } from "./email";
 import { notify } from "./notifications";
 import { formatMoney } from "./format";
-import { PLUS_ON_SALE, PREMIUM_PRICE_AMOUNT, PREMIUM_PRICE_PERIOD, TIER_NAMES, introFromLine, INTRO_MONTHS, introAmountOffCents, introOfferEnabled, type PremiumTierKey } from "./site";
+import { PLUS_ON_SALE, PREMIUM_PRICE_AMOUNT, PREMIUM_PRICE_PERIOD, PREMIUM_RISE_CUTOVER_MS, TIER_NAMES, introFromLine, INTRO_MONTHS, introAmountOffCents, introOfferEnabled, type PremiumTierKey } from "./site";
 
 // The portfolio's price-history read, per (exact card set, market). Read straight
 // from the day files bundled with the release (lib/price-history-store.ts) and
@@ -86,9 +86,18 @@ export function plusAnnualEnabled(): boolean {
 // price if the annual one isn't configured, same fallback checkout already
 // does for Premium. Called after the caller has already confirmed the tier is
 // enabled; an unconfigured tier returns "" (checkout's own gate stops it there).
+// From 1 Jan 2027 00:00 Sydney, NEW subscribers are sold the US$5.99 / US$49.99
+// Prices created on 2026-12-08 (scripts/premium-rise-prices.ts). Hard-coded, not an
+// env var, so the switch happens at the cutover without a Vercel edit. Existing
+// subscribers stay on their own Price; nothing here re-prices a subscription.
+export const PREMIUM_RISE_PRICE_ID = "price_1UkCJFIw3OkCigu5CZS0oouZ";
+export const PREMIUM_RISE_ANNUAL_PRICE_ID = "price_1UkCJFIw3OkCigu51jx25qdX";
 export function priceIdFor(tier: PremiumTier, plan: "monthly" | "annual"): string {
   if (tier === "plus") {
     return plan === "annual" && PLUS_ANNUAL_PRICE_ID ? PLUS_ANNUAL_PRICE_ID : PLUS_PRICE_ID;
+  }
+  if (Date.now() >= PREMIUM_RISE_CUTOVER_MS) {
+    return plan === "annual" ? PREMIUM_RISE_ANNUAL_PRICE_ID : PREMIUM_RISE_PRICE_ID;
   }
   return plan === "annual" && PREMIUM_ANNUAL_PRICE_ID ? PREMIUM_ANNUAL_PRICE_ID : PREMIUM_PRICE_ID;
 }
