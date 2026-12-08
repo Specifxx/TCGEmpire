@@ -1,0 +1,25 @@
+name: Premium rise prices
+
+# Creates the US$5.99 / US$49.99 Premium Prices for the 1 Jan 2027 rise (scripts/premium-rise-prices.ts).
+# Dispatch only. Idempotent; creates Prices, changes no subscription and turns nothing live.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx tsx scripts/premium-rise-prices.ts
+        env:
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
