@@ -1,0 +1,803 @@
+{
+  "day": "2026-12-09",
+  "basis": "Cheapest in-stock price for the sealed product group in each market on this Sydney calendar day, in that market's own currency (cents).",
+  "prices": {
+    "02492025galiofakerriftboundxt12025worlds": {
+      "AU": 509900
+    },
+    "09222025missfortunegumayusiriftboundxt12": {
+      "AU": 209900
+    },
+    "09942025missfortunegumayusiriftboundxt12": {
+      "AU": 209900
+    },
+    "10422025xinzhaoonerriftboundxt12025world": {
+      "AU": 189900
+    },
+    "15762025missfortunegumayusiriftboundxt12": {
+      "AU": 209900
+    },
+    "15842025ambessadoranriftboundxt12025worl": {
+      "AU": 199900
+    },
+    "2025riftboundworldsbundle": {
+      "US": 47900
+    },
+    "KDA|K/DA Couture Collection|EN": {
+      "AU": 44059,
+      "CA": 37325,
+      "EU": 19000,
+      "UK": 15997,
+      "US": 21499
+    },
+    "KDC|K/DA Couture Collection": {
+      "EU": 17600
+    },
+    "LGC|Booster Box": {
+      "AU": 20000,
+      "CA": 16995,
+      "EU": 11900,
+      "SG": 20000,
+      "UK": 9000,
+      "US": 12999
+    },
+    "LGC|Booster Case": {
+      "CA": 119999,
+      "EU": 71400,
+      "US": 83918
+    },
+    "LGC|Booster Pack": {
+      "CA": 899,
+      "EU": 499,
+      "US": 499
+    },
+    "LGC|Bundle": {
+      "AU": 5500,
+      "CA": 4499,
+      "EU": 3390,
+      "SG": 6000,
+      "UK": 3150,
+      "US": 4199
+    },
+    "LGC|Bundle Case": {
+      "US": 79939
+    },
+    "LGC|Champion Deck": {
+      "CA": 1980,
+      "EU": 1990,
+      "UK": 1889,
+      "US": 1999
+    },
+    "LGC|Champion Deck (Ashe)": {
+      "CA": 2495,
+      "EU": 1999,
+      "SG": 3000,
+      "UK": 1995,
+      "US": 1999
+    },
+    "LGC|Champion Deck (Garen)": {
+      "CA": 2495,
+      "EU": 1999,
+      "SG": 3000,
+      "UK": 1995,
+      "US": 1999
+    },
+    "LGC|Champion Deck (Lux)": {
+      "CA": 2495,
+      "EU": 1999,
+      "SG": 3000,
+      "UK": 1995,
+      "US": 1999
+    },
+    "LGC|Champion Deck (Tryndamere)": {
+      "CA": 2495,
+      "EU": 1999,
+      "SG": 3000,
+      "UK": 1995,
+      "US": 1999
+    },
+    "LGC|Champion Deck Display": {
+      "CA": 8995,
+      "SG": 10500
+    },
+    "LGC|Champion Deck Set (4)": {
+      "CA": 8994,
+      "EU": 10000
+    },
+    "LGC|Pre-Rift Event Kit": {
+      "EU": 80500,
+      "US": 112500
+    },
+    "LGC|Pre-Rift Kit": {
+      "CA": 3350,
+      "UK": 2500,
+      "US": 3000
+    },
+    "LGC|Proving Grounds 2nd Edition": {
+      "CA": 4499,
+      "EU": 4000,
+      "UK": 3439,
+      "US": 4999
+    },
+    "LGC|Showdown Decks": {
+      "US": 1999
+    },
+    "OGN|Booster Box": {
+      "AU": 36900,
+      "CA": 17599,
+      "EU": 6497,
+      "SG": 19478,
+      "UK": 14110,
+      "US": 12999
+    },
+    "OGN|Booster Case": {
+      "AU": 299800,
+      "CA": 149999,
+      "EU": 61990,
+      "US": 86800
+    },
+    "OGN|Booster Pack": {
+      "AU": 1900,
+      "CA": 937,
+      "EU": 549,
+      "UK": 599,
+      "US": 500
+    },
+    "OGN|Box Set": {
+      "EU": 47990,
+      "UK": 50650
+    },
+    "OGN|Bulk Runes": {
+      "EU": 750
+    },
+    "OGN|Bundle": {
+      "EU": 39990
+    },
+    "OGN|Champion Deck": {
+      "CA": 1395,
+      "SG": 4233,
+      "US": 2999
+    },
+    "OGN|Champion Deck (Jinx)": {
+      "AU": 1999,
+      "CA": 5500,
+      "EU": 750,
+      "SG": 2822,
+      "US": 1999
+    },
+    "OGN|Champion Deck (Jinx) Display": {
+      "AU": 13500,
+      "US": 9484
+    },
+    "OGN|Champion Deck (Lee Sin)": {
+      "AU": 3000,
+      "CA": 2899,
+      "EU": 799,
+      "SG": 2200,
+      "UK": 1499,
+      "US": 2968
+    },
+    "OGN|Champion Deck (Lee Sin) Display": {
+      "AU": 4000,
+      "US": 12499
+    },
+    "OGN|Champion Deck (Viktor)": {
+      "AU": 4000,
+      "CA": 3999,
+      "EU": 750,
+      "SG": 6965,
+      "US": 5000
+    },
+    "OGN|Nexus Night Pack": {
+      "AU": 4500,
+      "CA": 6000,
+      "SG": 4374,
+      "UK": 1700,
+      "US": 2150
+    },
+    "OGN|Sealed": {
+      "EU": 225000
+    },
+    "OGN|Sleeved Booster": {
+      "CA": 1895,
+      "EU": 999,
+      "US": 1599
+    },
+    "OGN|Sleeved Booster (Art Set)": {
+      "US": 5289
+    },
+    "OGN|Starter Set": {
+      "CA": 6000
+    },
+    "OGN|Trial Deck (Jinx)": {
+      "EU": 3000
+    },
+    "OGN|Trial Deck (Viktor)": {
+      "EU": 2999
+    },
+    "OGN|Trial Deck (Volibear)": {
+      "EU": 4300
+    },
+    "OGN|Trial Deck (Yasuo)": {
+      "EU": 3000
+    },
+    "OGS|Proving Grounds": {
+      "AU": 9995,
+      "CA": 1085,
+      "EU": 2499,
+      "SG": 3527,
+      "UK": 1100,
+      "US": 800
+    },
+    "OGS|Proving Grounds Case": {
+      "US": 35000
+    },
+    "RAD|Booster Box": {
+      "AU": 17495,
+      "CA": 11999,
+      "EU": 8400,
+      "SG": 14000,
+      "UK": 4230,
+      "US": 8800
+    },
+    "RAD|Booster Case": {
+      "AU": 110000,
+      "CA": 95000,
+      "EU": 54900,
+      "UK": 47999,
+      "US": 53200
+    },
+    "RAD|Booster Pack": {
+      "AU": 999,
+      "CA": 599,
+      "EU": 375,
+      "UK": 385,
+      "US": 395
+    },
+    "RAD|Bundle": {
+      "AU": 5500,
+      "CA": 3699,
+      "EU": 2200,
+      "SG": 4371,
+      "UK": 2495,
+      "US": 2599
+    },
+    "RAD|Bundle Case": {
+      "US": 39386
+    },
+    "RAD|Champion Deck": {
+      "EU": 2990
+    },
+    "RAD|Nexus Night Pack": {
+      "EU": 290,
+      "UK": 400,
+      "US": 499
+    },
+    "RAD|Pre-Rift Event Kit": {
+      "EU": 80800,
+      "US": 39499
+    },
+    "RAD|Pre-Rift Kit": {
+      "AU": 5000,
+      "CA": 3164,
+      "EU": 2500,
+      "UK": 2495,
+      "US": 1995
+    },
+    "RAD|Sealed": {
+      "CA": 5499
+    },
+    "RAD|Showdown Decks": {
+      "AU": 4200,
+      "CA": 2274,
+      "EU": 1100,
+      "SG": 3276,
+      "UK": 1499,
+      "US": 1000
+    },
+    "RAD|Showdown Decks Display": {
+      "AU": 4200,
+      "CA": 4499,
+      "US": 4000
+    },
+    "RAD|Sleeved Booster": {
+      "EU": 500,
+      "US": 740
+    },
+    "RAD|Sleeved Booster (Art Set)": {
+      "US": 2500
+    },
+    "RAD|Starter Set": {
+      "US": 1500
+    },
+    "REC|Booster Box": {
+      "CA": 14995,
+      "EU": 11900,
+      "US": 12700
+    },
+    "REC|Booster Case": {
+      "CA": 109999,
+      "EU": 71400
+    },
+    "REC|Booster Pack": {
+      "CA": 899
+    },
+    "REC|Bundle": {
+      "CA": 4499,
+      "US": 4999
+    },
+    "REC|Champion Deck": {
+      "CA": 2499
+    },
+    "REC|Champion Deck (Shyvana)": {
+      "CA": 1999,
+      "US": 1599
+    },
+    "REC|Champion Deck (Shyvana) Display": {
+      "CA": 7882
+    },
+    "REC|Champion Deck (Vayne)": {
+      "CA": 1999,
+      "US": 1599
+    },
+    "REC|Champion Deck (Vayne) Display": {
+      "CA": 7882
+    },
+    "SFD|Booster Box": {
+      "AU": 25000,
+      "CA": 17995,
+      "EU": 7117,
+      "SG": 15733,
+      "UK": 9499,
+      "US": 15189
+    },
+    "SFD|Booster Case": {
+      "AU": 160000,
+      "CA": 129999,
+      "EU": 59000,
+      "UK": 74800,
+      "US": 89999
+    },
+    "SFD|Booster Pack": {
+      "AU": 1699,
+      "CA": 899,
+      "EU": 350,
+      "UK": 449,
+      "US": 600
+    },
+    "SFD|Bulk Runes": {
+      "US": 1120
+    },
+    "SFD|Bulk Runes Case": {
+      "US": 7643
+    },
+    "SFD|Bundle": {
+      "EU": 12300
+    },
+    "SFD|Champion Deck": {
+      "AU": 4000,
+      "CA": 2999,
+      "SG": 4233,
+      "UK": 3000,
+      "US": 2000
+    },
+    "SFD|Champion Deck (Eng)": {
+      "EU": 2999
+    },
+    "SFD|Champion Deck (Fiona)": {
+      "US": 2000
+    },
+    "SFD|Champion Deck (Fiora)": {
+      "AU": 1999,
+      "CA": 2294,
+      "EU": 1200,
+      "SG": 3713,
+      "UK": 1999,
+      "US": 1999
+    },
+    "SFD|Champion Deck (Fiora) Display": {
+      "AU": 4000,
+      "US": 9882
+    },
+    "SFD|Champion Deck (Rumble)": {
+      "AU": 2700,
+      "CA": 1995,
+      "EU": 1100,
+      "SG": 2116,
+      "UK": 1685,
+      "US": 1999
+    },
+    "SFD|Champion Deck (Rumble) Display": {
+      "AU": 4000,
+      "US": 5383
+    },
+    "SFD|Champion Deck Display": {
+      "AU": 15718
+    },
+    "SFD|Nexus Night Pack": {
+      "EU": 299,
+      "SG": 1692,
+      "UK": 600,
+      "US": 773
+    },
+    "SFD|Pre-Rift Event Kit": {
+      "US": 130000
+    },
+    "SFD|Pre-Rift Kit": {
+      "AU": 15000,
+      "CA": 11999,
+      "EU": 7499,
+      "UK": 6898,
+      "US": 5000
+    },
+    "SFD|Sleeved Booster": {
+      "EU": 999,
+      "US": 1143
+    },
+    "SFD|Sleeved Booster (Art Set)": {
+      "US": 3099
+    },
+    "SFD|Starter Set": {
+      "EU": 1995
+    },
+    "T1S|T1 Signature Edition|EN": {
+      "AU": 821070,
+      "CA": 595000,
+      "SG": 21172,
+      "UK": 306670,
+      "US": 400000
+    },
+    "UNL|Booster Box": {
+      "AU": 20000,
+      "CA": 18995,
+      "EU": 9200,
+      "SG": 25000,
+      "UK": 9999,
+      "US": 13999
+    },
+    "UNL|Booster Case": {
+      "AU": 144999,
+      "EU": 59000,
+      "UK": 71800,
+      "US": 92967
+    },
+    "UNL|Booster Pack": {
+      "AU": 1100,
+      "CA": 899,
+      "EU": 400,
+      "UK": 450,
+      "US": 600
+    },
+    "UNL|Bundle": {
+      "EU": 7400,
+      "SG": 9130,
+      "US": 5499
+    },
+    "UNL|Champion Deck": {
+      "CA": 2999,
+      "EU": 1990,
+      "UK": 1999,
+      "US": 1499
+    },
+    "UNL|Champion Deck (Vex)": {
+      "AU": 3895,
+      "CA": 1725,
+      "EU": 1800,
+      "SG": 4581,
+      "UK": 2195,
+      "US": 1999
+    },
+    "UNL|Champion Deck (Vex) Display": {
+      "AU": 4000,
+      "US": 13795
+    },
+    "UNL|Champion Deck (Vi)": {
+      "AU": 1999,
+      "CA": 1499,
+      "EU": 798,
+      "SG": 1410,
+      "UK": 1495,
+      "US": 999
+    },
+    "UNL|Champion Deck (Vi) Display": {
+      "AU": 4000,
+      "CA": 7590,
+      "US": 4200
+    },
+    "UNL|Nexus Night Pack": {
+      "CA": 1200,
+      "EU": 220,
+      "SG": 1270,
+      "UK": 400,
+      "US": 559
+    },
+    "UNL|Pre-Rift Event Kit": {
+      "US": 67000
+    },
+    "UNL|Pre-Rift Kit": {
+      "AU": 6900,
+      "EU": 2999,
+      "UK": 5500,
+      "US": 3499
+    },
+    "UNL|Sleeved Booster": {
+      "EU": 999,
+      "US": 800
+    },
+    "UNL|Sleeved Booster (Art Set)": {
+      "US": 3001
+    },
+    "UNL|Starter Set": {
+      "AU": 4000,
+      "CA": 2299,
+      "EU": 1995,
+      "US": 999
+    },
+    "VEN|Booster Box": {
+      "AU": 17495,
+      "CA": 14500,
+      "EU": 8800,
+      "SG": 15000,
+      "UK": 7895,
+      "US": 10799
+    },
+    "VEN|Booster Case": {
+      "AU": 125870,
+      "CA": 96999,
+      "EU": 58999,
+      "UK": 51670,
+      "US": 65934
+    },
+    "VEN|Booster Pack": {
+      "AU": 1000,
+      "CA": 649,
+      "EU": 450,
+      "SG": 800,
+      "UK": 399,
+      "US": 495
+    },
+    "VEN|Bundle": {
+      "AU": 6499,
+      "CA": 5395,
+      "EU": 2849,
+      "SG": 4581,
+      "UK": 2495,
+      "US": 3499
+    },
+    "VEN|Bundle Case": {
+      "US": 50020
+    },
+    "VEN|Champion Deck Display": {
+      "CA": 5395
+    },
+    "VEN|Nexus Night Pack": {
+      "CA": 1500,
+      "EU": 850,
+      "UK": 400,
+      "US": 600
+    },
+    "VEN|Pre-Rift Event Kit": {
+      "US": 47200
+    },
+    "VEN|Pre-Rift Kit": {
+      "AU": 5495,
+      "CA": 4499,
+      "EU": 3450,
+      "UK": 2500,
+      "US": 2499
+    },
+    "VEN|Showdown Decks": {
+      "AU": 3500,
+      "CA": 1499,
+      "EU": 1500,
+      "SG": 2252,
+      "UK": 1000,
+      "US": 1000
+    },
+    "VEN|Showdown Decks Display": {
+      "AU": 4499,
+      "CA": 4995,
+      "US": 5299
+    },
+    "VEN|Sleeved Booster": {
+      "EU": 3700,
+      "US": 775
+    },
+    "VEN|Sleeved Booster (Art Set)": {
+      "US": 3278
+    },
+    "W26|Worlds 2026 Edition|EN": {
+      "AU": 28500,
+      "CA": 25000,
+      "SG": 23993,
+      "UK": 13589,
+      "US": 16995
+    },
+    "arcaneboxset": {
+      "EU": 38500
+    },
+    "arcaneboxsetriftbound": {
+      "CA": 75000
+    },
+    "arcaneimmersivemusicexperiencebooster": {
+      "EU": 6300
+    },
+    "aspirantsclimbriftboundworldsbundle2025": {
+      "US": 3375
+    },
+    "bandletreeriftboundworldsbundle2025": {
+      "US": 9517
+    },
+    "giftoftheriftbundle": {
+      "AU": 39900,
+      "CA": 15954,
+      "EU": 10995,
+      "UK": 9999,
+      "US": 10899
+    },
+    "leagueoflegendsriftboundstarterdecks": {
+      "CA": 7499,
+      "US": 2990
+    },
+    "legacybooster": {
+      "EU": 490
+    },
+    "legacyboosterbox": {
+      "EU": 11400
+    },
+    "legacyvault": {
+      "EU": 3000
+    },
+    "originsnexusnightpromobooster": {
+      "EU": 1200
+    },
+    "replacementcardbooster": {
+      "EU": 4000
+    },
+    "riftboundarcaneboxset": {
+      "US": 33795
+    },
+    "riftboundbulkrunescase": {
+      "US": 8999
+    },
+    "riftboundchampiondeckbricknopack": {
+      "CA": 1000
+    },
+    "riftboundchampiondeckset3": {
+      "UK": 2000
+    },
+    "riftboundleagueoflegendsarcaneboxset": {
+      "CA": 75000,
+      "US": 33795
+    },
+    "riftboundleagueoflegendsarcaneboxseteng": {
+      "EU": 54499
+    },
+    "riftboundleagueoflegendsarcaneboxsetsixf": {
+      "US": 49999
+    },
+    "riftboundleagueoflegendsboosterbox": {
+      "US": 9900
+    },
+    "riftboundleagueoflegendsstarterdeckfiora": {
+      "US": 4000
+    },
+    "riftboundleagueoflegendsstarterdeckjinx": {
+      "US": 1500
+    },
+    "riftboundleagueoflegendstcg1stanniversar": {
+      "EU": 14999
+    },
+    "riftboundleagueoflegendstcgboosterdispla": {
+      "EU": 27499
+    },
+    "riftboundleagueoflegendstcgcadeauduriftb": {
+      "EU": 11900
+    },
+    "riftboundleagueoflegendstcgchampiondeck": {
+      "US": 2999
+    },
+    "riftboundleagueoflegendsworldsbundle2025": {
+      "US": 79999
+    },
+    "riftboundoriginboosterbox": {
+      "CA": 22500
+    },
+    "riftboundrandianceboosterboxleagueoflege": {
+      "US": 10000
+    },
+    "riftboundrandianceboosterpackleagueofleg": {
+      "US": 595
+    },
+    "riftboundsettwospirtforgedboosterboxleag": {
+      "UK": 10495
+    },
+    "riftboundshowdowndeck": {
+      "US": 1800
+    },
+    "riftboundstarterdeckrumble": {
+      "EU": 1995
+    },
+    "riftboundtcgboosterpack": {
+      "CA": 1199
+    },
+    "riftboundtcgleagueoflegendsarcaneboxset": {
+      "US": 33795
+    },
+    "riftboundtcgleagueoflegendsboosterbox": {
+      "US": 11999
+    },
+    "riftboundtcgleagueoflegendscoffretbundle": {
+      "EU": 12075
+    },
+    "riftboundtcgriftboundxkdacouturecollecti": {
+      "US": 28000
+    },
+    "riftboundtcgriftboundxworlds2026edition": {
+      "US": 24000
+    },
+    "riftboundtcgt1worldschampionplayerbundle": {
+      "US": 32000
+    },
+    "riftboundtcgworlds2025bundle": {
+      "US": 95000
+    },
+    "riftboundworldbundle2025sealedleagueofle": {
+      "CA": 145000
+    },
+    "riftboundworldsbundle2025": {
+      "CA": 149999,
+      "UK": 50000,
+      "US": 17000
+    },
+    "riftboundworldsbundle2025rwb": {
+      "CA": 139999
+    },
+    "riftboundxkdacouturecollection": {
+      "CA": 37325,
+      "US": 24999
+    },
+    "riftboundxkdacouturecollectionsealedprom": {
+      "US": 23700
+    },
+    "riftboundxt12025worldschampionsignaturee": {
+      "EU": 95000
+    },
+    "riftboundxt1worlds2025championplayerbund": {
+      "EU": 22995
+    },
+    "riftboundxworlds2026edition": {
+      "EU": 60000
+    },
+    "secretgardenbox": {
+      "EU": 5400,
+      "US": 28300
+    },
+    "t1worldschampionplayerbundle": {
+      "CA": 26500,
+      "US": 17000
+    },
+    "t1worldschampionsignatureeditionbundle": {
+      "CA": 595000,
+      "US": 600000
+    },
+    "thegrandplazariftboundworldsbundle2025": {
+      "US": 3315
+    },
+    "thereckoningboosterbox": {
+      "EU": 14499
+    },
+    "vaultriftboundarcaneboxsetleagueoflegend": {
+      "EU": 60000
+    },
+    "worlds25commemorativebooster": {
+      "EU": 969
+    },
+    "worldsbundle2025": {
+      "EU": 33000
+    },
+    "worldsbundle2026": {
+      "EU": 11000
+    }
+  }
+}
