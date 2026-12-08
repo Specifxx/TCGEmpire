@@ -133,7 +133,7 @@ function InlineAdsOn({ setCode = "", pageType, className = "", arm = "" }: { set
       />
       <Banner
         brand="TCGplayer"
-        headline="Riftbound cards on TCGplayer · market prices"
+        headline="Riftbound sealed on TCGplayer · TCGplayer prices"
         cta="Browse on TCGplayer"
         ctaHref={affiliateUrl(TCG_SEARCH, `tcg_inline${arm}`, `/${pageType}`)}
         ctaRetailer="tcgplayer_inline"
