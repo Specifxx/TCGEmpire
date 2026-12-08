@@ -102,11 +102,13 @@ export function pickFeed(
     const compare = `${SITE}/card/${product.slug}?utm_source=discord&utm_medium=social&utm_campaign=${opts.campaign ?? "deal-planet"}`;
     const ts = Math.floor(t / 1000);
     const lines = [
-      `**${money(d.c, store.market)}** at **${store.name}**${url ? ` · [store page](${url})` : ""}`,
+      // The first lines are the forum list's preview, which shows markdown raw: no link there (a "[store page](https://…?variant=…)"
+      // filled the preview of every post until 2026-12-08). The links sit together on the last line.
+      `**${money(d.c, store.market)}** at **${store.name}**`,
       why,
       mkt ? `TCGplayer market: ${money(mkt, "US")}` : null,
       `In stock at that price when our bot checked the store <t:${ts}:R>. Stock goes fast; the store's page has the final word.`,
-      `[Compare every store](${compare}) on TCG Prices, our own price site. No paid links in this post.`,
+      `${url ? `[Store page](${url}) · ` : ""}[Compare every store](${compare}) on TCG Prices, our own price site. No paid links in this post.`,
     ].filter(Boolean);
     cands.push({
       region,
