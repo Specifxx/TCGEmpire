@@ -96,9 +96,12 @@ td.num{text-align:right}
 .up{color:#34d17e}.down{color:#ff6b6b}.flat{color:#b9b2a3}
 """
 
+BRAND = "<b>RiftCompare</b> · Riftbound sealed"
+WEEK = "Week to 7 Dec 2026"
+
 def page(body, footer):
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
-            f'<div class="brand"><span><b>RiftCompare</b> · Riftbound sealed</span><span>Week to 7 Dec 2026</span></div>'
+            f'<div class="brand"><span>{BRAND}</span><span>{WEEK}</span></div>'
             f'{body}<div class="foot">{footer}</div></body></html>')
 
 FOOT = ("Source: the cheapest in-stock US store price we track for each product, daily. "
@@ -187,7 +190,77 @@ def build(root, out, sets):
     json.dump(dict(asof=today, slides=len(slides), sets=manifest), open(os.path.join(out, "manifest.json"), "w"), indent=2)
     print(f"wrote {len(slides)} slides for {today} to {out}")
 
+
+# ---- DexCompare (Pokemon) source: CompareEmpire/apps/dexcompare-sealed/data ----
+DEX_SKIP = {"tcgplayer", "ebay", "amazon"}
+
+def build_dex(app, out, n_sets):
+    global BRAND, FOOT
+    BRAND = "<b>DexCompare</b> · Pokémon sealed"
+    FOOT = FOOT.replace("Unofficial fan site, not affiliated with Riot Games.", "Unofficial fan site, not affiliated with the game publisher.")
+    d = lambda f: json.load(open(os.path.join(app, "data/public", f)))
+    prods = {p["id"]: p for p in d("products.json")}
+    ph = d("price-history.json")
+    through = ph["through"]
+    series = ph["series"].get(MARKET, {})
+    demand = json.load(open(os.path.join(app, "data/demand.json")))["clicks"]
+    by = {}
+    for o in d("offers.json"):
+        if o["market"] != MARKET or not o.get("inStock") or o["store"] in DEX_SKIP or o["priceCents"] >= 99999:
+            continue
+        by.setdefault(o["productId"], []).append(o["priceCents"])
+    def at(slug, day):
+        v = None
+        for pt in series.get(slug, []):
+            if pt[0] <= day: v = pt
+            else: break
+        return v
+    rows = []
+    for pid, pr in by.items():
+        p = prods.get(pid)
+        if not p or p["productType"] not in ("Booster Box",) or len(pr) < 2: continue
+        pr.sort()
+        clicks7 = demand.get(p["slug"], [0, 0])[1]
+        now, wk = at(p["slug"], through), at(p["slug"], through - 7)
+        rows.append(dict(name=p["name"], slug=p["slug"], clicks7=clicks7, box=pr[0], stores=len(pr),
+                         chg=pct(now[1] if now else None, wk[1] if wk else None), through=through,
+                         series=[at(p["slug"], through - k) for k in (21, 14, 7, 0)]))
+    rows.sort(key=lambda r: (-r["clicks7"], -r["stores"]))
+    top = rows[:n_sets]
+    ob = lambda r: f"{r['name']}"
+    trs = "".join(
+        f'<tr><td>{html.escape(r["name"])}</td><td class="num">{usd(r["box"])}</td>'
+        f'<td class="num {arrow(r["chg"])[1]}">{bar(r["chg"])}</td>'
+        f'<td class="num">{r["stores"]}</td><td class="num">{r["clicks7"]}</td></tr>' for r in top)
+    body = (f'<h1>Pokémon booster boxes</h1><p class="sub">Hottest boxes this week by buy clicks: cheapest in-stock US store price, '
+            f'7-day change, stores in stock</p>'
+            f'<table><tr><th>Box</th><th class="num">Cheapest</th><th class="num">7 days</th>'
+            f'<th class="num">Stores</th><th class="num">Buy clicks</th></tr>{trs}</table>')
+    slides = [page(body, FOOT)]
+    manifest = []
+    for r in top:
+        a_txt, a_cls = arrow(r["chg"])
+        body = (f'<h1>{html.escape(r["name"])}</h1>'
+                f'<div class="tiles"><div class="tile"><div class="tk">Booster box</div>'
+                f'<div class="price">{usd(r["box"])}</div>'
+                f'<div class="chg {a_cls}">{a_txt}</div>'
+                f'<div class="note">cheapest of {r["stores"]} US stores</div></div>'
+                f'<div class="tile"><div class="tk">Buy clicks, 7 days</div>'
+                f'<div class="price">{r["clicks7"]}</div>'
+                f'<div class="note">our own count, this site, last 7 days</div></div></div>'
+                f'<div class="chart"><h3>Last 4 weeks, cheapest US box</h3>{line_svg([(lbl, x[1] if x else None) for lbl, x in zip(["-21d","-14d","-7d","Today"], r["series"])])}</div>')
+        slides.append(page(body.replace("Riftbound", "Pokémon"), FOOT))
+        manifest.append(dict(name=r["name"], slug=r["slug"], box_cents=r["box"], stores=r["stores"], week_pct=r["chg"], clicks7=r["clicks7"]))
+    os.makedirs(out, exist_ok=True)
+    for i, h in enumerate(slides, 1):
+        open(os.path.join(out, f"slide-{i}.html"), "w").write(h)
+    json.dump(dict(asof=(date(1970,1,1)+timedelta(days=through)).isoformat(), slides=len(slides), products=manifest), open(os.path.join(out, "manifest.json"), "w"), indent=2)
+    print(f"wrote {len(slides)} slides (Dex, {(date(1970,1,1)+timedelta(days=through)).isoformat()}) to {out}")
+
 if __name__ == "__main__":
+    if sys.argv[1] == "--dex":  # --dex <app dir> <out dir> [N]
+        build_dex(sys.argv[2], sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 4)
+        sys.exit(0)
     root, out = sys.argv[1], sys.argv[2]
     sets = None
     if "--sets" in sys.argv:
