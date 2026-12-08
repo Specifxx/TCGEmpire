@@ -22,6 +22,7 @@ test("a drop's posts are copied to each game's channel, other games to #more-tcg
   assert.deepEqual(groups.get(OTHER_GAMES_CHANNEL)?.games, ["Gundam", "Digimon"]);
   assert.equal(groups.size, 3);
   const m = copyMessage(groups.get(OTHER_GAMES_CHANNEL)!);
-  assert.match(m.content, /^\*\*Sealed Sniper:\*\* 2 Gundam \/ Digimon deals/);
+  assert.match(m.content, /^\*\*Sealed Sniper:\*\* 2 Gundam \/ Digimon finds/);
+  assert.doesNotMatch(m.content, /deal/i, "a restock is a find, not a deal (hub quality bar, 2026-12-08)");
   assert.deepEqual(m.allowed_mentions.parse, []);
 });

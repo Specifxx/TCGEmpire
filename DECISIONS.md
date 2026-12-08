@@ -27380,3 +27380,18 @@ no date. November's update was found eight days late, by hand (18 Nov), and TCG 
   `STRIPE_PREMIUM_LEGACY_PRICE_IDS`. Then bump `PREMIUM_PRICE_AMOUNT` and `PREMIUM_ANNUAL_AMOUNT` to match. Until the
   repoint, new subscribers are still charged $4.99, so the announcement is only true once that is done.
 - **Sister sites:** OpCompare keeps its own Premium constants in `src/lib/plans.ts`, which this change does not touch yet.
+
+## 2026-12-08: A quality bar for what the bots post in the Discord hub
+
+Owner, 8 Dec: "How do we ensure quality over quantity and that its super high quality". A read of every hub room found the
+bots' posts were the whole server (no member had written in a game room), and that some of them were not worth a member's
+attention: restocks dearer than TCGplayer's market headed "deals", the same drop copied into three rooms under that word, raw
+two-line tracking URLs in #announcements, and an announcement naming rooms a late scheduled run had not made yet.
+
+- **The bar** (project memory `discord-quality-bar-2026-12-08`): a post is a real saving or a restock at or under market,
+  checked live at the store, in one clearly labelled currency, said once, with no ad riding on it and no ping; an
+  announcement is something a member can act on, at most two a week, and never names a room or feature that is not live.
+- **Here:** the game-room copies say "finds", not "deals" (`copyMessage`), matching TCG Prices' Sniper, whose restock band
+  went to 60-100% of market and whose cap went from 8 to 5 a drop the same day (tcgcompare DECISIONS.md, 2026-12-08).
+  `discord-say` refuses a raw tracked link (`checkText`): it must be a named link, `[words](<url>)`.
+- **Not changed:** the room layout, the region rooms and the giveaway board (owner's asks of 1 and 7 Dec), and the 3-drops-a-day cap.

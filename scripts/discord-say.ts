@@ -19,6 +19,10 @@ export function checkText(raw: string): { ok: true; text: string } | { ok: false
   if (!text) return { ok: false, why: "empty" };
   if (text.length > 1800) return { ok: false, why: "over 1,800 characters" };
   if (/@everyone|@here|<@&?\d+>/.test(text)) return { ok: false, why: "no pings" };
+  // Hub quality bar (owner, 2026-12-08): a tracked link is never shown raw ("https://…?utm_source=discord&utm_medium=…" ran
+  // two lines wide in #announcements). Write it as a named link, [words](<url>); the angle brackets also stop a preview card.
+  const bare = text.replace(/\]\(<?https?:\/\/[^)\s]+>?\)/g, "");
+  if (/https?:\/\/\S*[?&]utm_/.test(bare)) return { ok: false, why: "a tracked link must be a named link: [words](<url>)" };
   return { ok: true, text };
 }
 
