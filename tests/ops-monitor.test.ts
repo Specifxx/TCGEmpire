@@ -332,6 +332,16 @@ test("scheduled jobs: two failures in a row is critical, one is a warning, a mis
   assert.equal(sev["job:production-deploy"], "ok", "a cancelled run is ignored");
 });
 
+test("scheduled jobs: a job whose runs keep failing is stale from its last success, not its last attempt", async () => {
+  // The 8 Dec Rift incident: every import since 7 Dec failed at schema sync, so the clock must read from 40 h ago.
+  const run = (conclusion: string, hoursAgo: number) => ({ status: "completed", conclusion, createdAt: new Date(NOW.getTime() - hoursAgo * 3_600_000) });
+  const runs = async (f: string) => (f === "refresh-prices.yml" ? [run("failure", 2), run("success", 40)] : []);
+  const out = await scheduledJobs(deps({ github: { runs, productionDeploy: async () => null } }));
+  const row = out.find((x) => x.id === "job:refresh-prices")!;
+  assert.equal(row.severity, "crit");
+  assert.match(row.summary, /Has not succeeded for/);
+});
+
 test("scheduled jobs: a newly scheduled job's old manual run is not stale until the schedule has had time", async () => {
   const job = JOBS.find((j) => j.scheduledSince)!;
   const since = new Date(job.scheduledSince!).getTime();
