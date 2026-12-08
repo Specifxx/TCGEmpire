@@ -94,3 +94,9 @@ test("tiles and the quick view link to the page, and the sitemap lists every pro
   assert.match(read("src/components/SealedQuickView.tsx"), /href=\{sealedPath\(group\.groupKey\)\}/);
   assert.match(read("src/lib/sitemap-sections.ts"), /\$\{SITE_URL\}\/sealed\/\$\{r\.slug\}/);
 });
+
+test("the price card says the absolute day its newest listing was read, in the server HTML (AEO, 2026-12-08)", () => {
+  const view = read("src/components/SealedProductView.tsx");
+  assert.match(view, /formatDayUtc\(checkedMs, true\)/, "a fixed UTC day, the same on the server and in every browser");
+  assert.match(view, /Prices checked "\}<span data-checked-date="">\{checkedDay\}<\/span>/);
+});

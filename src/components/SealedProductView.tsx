@@ -2,7 +2,7 @@
 
 import type { SealedGroup } from "@/lib/sealed-import";
 import { COUNTRIES, DEFAULT_COUNTRY, type Country } from "@/lib/country";
-import { formatMoney } from "@/lib/format";
+import { formatDayUtc, formatMoney } from "@/lib/format";
 import { sealedImageAlt } from "@/lib/image-alt";
 import { useCountry } from "./CountryProvider";
 import { CheckedAgo } from "./CheckedAgo";
@@ -51,6 +51,8 @@ export function SealedProductView({
   const lowest = group.lowestPriceCents;
   // The newest time any of this product's listings was read: "Prices checked 3h ago" (2026-11-17).
   const checkedAt = group.listings.reduce<string | null>((nw, l) => (l.lastSeen && (!nw || l.lastSeen > nw) ? l.lastSeen : nw), null);
+  const checkedMs = checkedAt ? Date.parse(checkedAt) : NaN;
+  const checkedDay = Number.isNaN(checkedMs) ? null : formatDayUtc(checkedMs, true);
 
   return (
     <>
@@ -80,7 +82,10 @@ export function SealedProductView({
             {group.storeCount} {group.storeCount === 1 ? "store" : "stores"} in stock
             {checkedAt && (
               <>
-                {" · Prices "}
+                {/* AEO (2026-12-08): the absolute day the newest listing was read, in the server HTML, so a crawler that runs no
+                    script can quote it (CheckedAgo's relative text is drawn only in the browser). formatDayUtc gives the same
+                    words on the server and in every browser, so hydration never differs. */}
+                {checkedDay ? <>{" · Prices checked "}<span data-checked-date="">{checkedDay}</span>{" "}</> : " · Prices "}
                 <CheckedAgo iso={checkedAt} />
               </>
             )}
