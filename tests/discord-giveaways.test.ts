@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { CODE_TTL_MIN, signDiscordCode, verifyDiscordCode } from "../src/lib/discord/giveaway-code";
 import { giveawayLink, giveawayReply, openGiveaways } from "../src/lib/discord/giveaway-bot";
-import { BOARD_MARK, planRoom, type WinnerCard } from "../src/lib/discord/giveaway-room";
+import { BOARD_MARK, boardText, planRoom, type WinnerCard } from "../src/lib/discord/giveaway-room";
 import { HUB_GUILD } from "../src/lib/discord/hub-layout";
 import { BOT_COMMANDS } from "../src/lib/discord/bot";
 import { DISCORD_POINTS, entryPoints, GIVEAWAYS } from "../src/lib/giveaway";
