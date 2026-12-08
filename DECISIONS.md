@@ -27438,6 +27438,17 @@ to know which site that is. (PR 900, the same day, had already turned the raw tr
 The board, the new-round post and the last-day call now lead with the game (`GIVEAWAY_SITES[site].game`) and carry a named
 link, "Enter on <site>". Posts already made are not edited; the board is, on its next daily run.
 
+## 2026-12-08: The sealed buy button test
+
+The owner's earnings review (8 Dec) found the sealed page's only button in the price card is Watch, where DexCompare puts a large
+buy button; RiftCompare earns A$0.55 per paid click, the network's best, but only 24% of its buy clicks reach a partner that pays.
+The sealed page now runs a 50/50 test (`lib/sealed-buy-test.ts`): "watch" is today's card; "buy" adds a large button for the
+market's cheapest open listing that is not an eBay listing and, when that store pays nothing, the cheapest eBay or TCGplayer listing
+that pays, beside it at its real price with "+N%" and a small "Ad" tag, never called the cheapest. The Watch button stays under it.
+An inline boot script picks the arm before paint and CSS shows the block, so nothing moves. Counted by `sealed_buy`
+{k: "<arm>:seen|paid|store"}, independent of the phone bar test. Read 22 Dec 2026: paid and all buy clickers per 100 seen visits.
+OP Compare runs the same test on its sealed page (read 28 Dec, after its weekly release).
+
 ## 2026-12-08: Purge the Data Cache after every production deploy, and watch the live "prices updated" label
 
 Owner, 8 Dec: "riftcompare prices are still stale". The import had recovered (run 47965675998) and the 03:35 UTC release
