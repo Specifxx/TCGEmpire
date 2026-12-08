@@ -2361,6 +2361,15 @@ table tbody tr:hover { background: rgb(var(--c-ink-850) / 0.7); }
   }
 }
 
+/* The sealed buy test (lib/sealed-buy-test.ts, 2026-12-08). Without the boot script's mark (control, no script, before the start)
+   the price card is today's. html[data-sb="buy"] shows the buy buttons above the Watch button. Set before first paint. */
+.sb-buy {
+  display: none;
+}
+html[data-sb="buy"] .sb-buy {
+  display: flex;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gw-flash { animation: none; }
   .gw-prize, .gw-prize:hover { transform: none; transition: none; }

@@ -17,6 +17,7 @@ import { affiliateUrl } from "@/lib/affiliate";
 import { isCheckoutLink } from "@/lib/checkout-link";
 import { buyButtonClass } from "./CardMarketSection";
 import { barTestSeen, type BarArm } from "@/lib/bar-test";
+import { sealedBuySeen, sealedHeroLinks } from "@/lib/sealed-buy-test";
 
 /** Where the sealed page's phone buy bar hides: the board and the price card. */
 const SEALED_BOARD_ID = "sealed-prices";
@@ -39,6 +40,8 @@ export function SealedProductView({
   // The phone buy bar test (lib/bar-test.ts): counted once a visit on a phone sealed page, from 3 Dec; null (no bar) before then.
   const [arm, setArm] = useState<BarArm | null>(null);
   useEffect(() => setArm(barTestSeen()), []);
+  // The sealed buy test (lib/sealed-buy-test.ts): counted once a visit; the arm itself is set before paint.
+  useEffect(() => sealedBuySeen(), []);
   const own = byMarket[country] ?? null;
   const shownMarket: Country | null = own ? country : byMarket[DEFAULT_COUNTRY] ? DEFAULT_COUNTRY : ((Object.keys(byMarket)[0] as Country | undefined) ?? null);
   const group = shownMarket ? byMarket[shownMarket]! : null;
@@ -94,6 +97,7 @@ export function SealedProductView({
             </div>
           )}
         </div>
+        {own && <SealedBuyHero group={own} fmt={fmt} country={shownMarket} />}
         <SealedWatchButton groupKey={group.groupKey} name={group.name} market={shownMarket} className="w-full" />
         <SealedBuyFollowUp groupKey={group.groupKey} name={group.name} market={shownMarket} />
       </div>
@@ -169,6 +173,61 @@ function SealedStickyBuyBar({ group, fmt, country }: { group: SealedGroup; fmt: 
           {checkout ? "Go to checkout" : "Buy →"}
         </OutboundLink>
       </div>
+    </div>
+  );
+}
+
+/**
+ * The sealed buy test's "buy" arm (lib/sealed-buy-test.ts): DexCompare's large buy button for the market's best price and, when that
+ * store pays nothing, the paid option beside it (a real listing at its real price, "+N%", a small "Ad" tag; never called the
+ * cheapest). Always in the HTML; globals.css shows it only under html[data-sb="buy"], set before paint, so nothing moves.
+ */
+function SealedBuyHero({ group, fmt, country }: { group: SealedGroup; fmt: (cents: number) => string; country: Country }) {
+  const hero = sealedHeroLinks(group.listings);
+  if (!hero) return null;
+  const { best, paid } = hero;
+  const bestTcg = best.listing.retailer.startsWith("tcgplayer");
+  const paidName = paid ? (paid.link.listing.retailer.startsWith("ebay") ? "eBay" : "TCGplayer") : "";
+  return (
+    <div className="sb-buy w-full flex-col gap-2">
+      <OutboundLink
+        href={best.href}
+        retailer={best.listing.retailer}
+        country={country}
+        kind="sealed"
+        pageType="sealed"
+        surface="sealed_hero_buy"
+        price={best.listing.priceCents / 100}
+        inStock
+        className={`${bestTcg ? "btn-tcg" : "btn-primary"} w-full justify-between px-4 py-3 text-sm sm:text-base`}
+      >
+        <span className="min-w-0 truncate">
+          Buy {bestTcg ? "on" : "at"} {best.listing.retailerName}
+        </span>
+        <span className="num shrink-0">{fmt(best.listing.priceCents)} ↗</span>
+      </OutboundLink>
+      {paid && (
+        <OutboundLink
+          href={paid.link.href}
+          retailer={paid.link.listing.retailer}
+          country={country}
+          kind="sealed"
+          pageType="sealed"
+          surface="sealed_hero_paid"
+          price={paid.link.listing.priceCents / 100}
+          inStock
+          className={`${paidName === "eBay" ? "btn-ebay" : "btn-tcg"} w-full justify-between px-4 py-2.5 text-sm`}
+        >
+          <span className="min-w-0 truncate">
+            {paidName}
+            {paid.pctMore > 0 ? ` (+${paid.pctMore}%)` : ""}
+          </span>
+          <span className="flex shrink-0 items-center gap-1.5">
+            <span className="num">{fmt(paid.link.listing.priceCents)}</span>
+            <span className="rounded bg-black/20 px-1 text-[10px] font-medium uppercase">Ad</span>
+          </span>
+        </OutboundLink>
+      )}
     </div>
   );
 }
