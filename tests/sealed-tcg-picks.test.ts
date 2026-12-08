@@ -38,3 +38,10 @@ test("/api/mini-picks serves sealed TCGplayer picks, not chase cards", () => {
   assert.match(s, /sealedTcgPicks\(/);
   assert.doesNotMatch(s, /cachedTcgPicks/);
 });
+
+test("strict popularity: a pack with more views leads a dearer box with fewer (owner, 2026-12-08)", async () => {
+  const { sealedTcgPicks } = await import("../src/lib/sealed-tcg-picks");
+  const groups = [group("X|Booster Box", { tcg: 50000, stores: 9 }), group("Y|Pack", { tcg: 500, stores: 1 })];
+  const demand = { views: { "/sealed/x-booster-box": [20, 10] as [number, number], "/sealed/y-pack": [40, 20] as [number, number] } };
+  assert.deepEqual(sealedTcgPicks(groups, demand, 10, () => false, "2026-12-08").map((p) => p.cardId), ["y-pack", "x-booster-box"]);
+});

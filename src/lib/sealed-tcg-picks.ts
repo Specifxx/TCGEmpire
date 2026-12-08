@@ -3,7 +3,7 @@
 // from the sealed import's TCGplayer row), ordered by lib/home-rank.ts: what visitors did with its page (views, buy clicks,
 // data/demand.json) times what a click can earn (stores in stock, price, a new release or pre-order). Pure, client-safe types only.
 import type { TcgPick } from "@/components/TcgplayerPicksLive";
-import { rankItems, type DemandFile, type RankFacts } from "./home-rank";
+import { CLICK_WEIGHT, demandOf, rankItems, type DemandFile, type RankFacts } from "./home-rank";
 import { setByCode } from "./constants";
 import { sealedPath, sealedSlug } from "./sealed-slug";
 
@@ -39,7 +39,16 @@ export function sealedTcgPicks(
   today?: string,
 ): TcgPick[] {
   const ok = groups.filter((g) => g.imageUrl && tcgRow(g));
+  // Strict popularity (owner, 2026-12-08: "most popular first"): page views + buy clicks × CLICK_WEIGHT, highest first; the value
+  // order (price, stock, newness) only breaks ties and orders products nobody has viewed yet. A stable sort keeps it.
+  const pop = (g: SealedPickGroup) => {
+    const [views, clicks] = demandOf(sealedFacts(g, preorder), demand);
+    return views + clicks * CLICK_WEIGHT;
+  };
   return rankItems(ok, (g) => sealedFacts(g, preorder), demand, { today, explore: false })
+    .map((g) => ({ g, p: pop(g) }))
+    .sort((a, b) => b.p - a.p)
+    .map(({ g }) => g)
     .slice(0, limit)
     .map((g) => {
       const r = tcgRow(g)!;
