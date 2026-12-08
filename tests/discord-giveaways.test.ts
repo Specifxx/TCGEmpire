@@ -88,3 +88,11 @@ test("a last-day call goes out inside the last 30 hours", () => {
   assert.ok(posts.some((p) => p.content.includes(`gw:last:${g.key}`)));
   assert.ok(giveawayLink(g, null).startsWith("https://"));
 });
+
+test("the board names each giveaway's game first and carries named links, never a raw tracked URL (quality bar, 2026-12-08)", () => {
+  const b = boardText(new Date("2026-12-08T05:00:00Z"));
+  for (const game of ["Riftbound", "Pokémon TCG", "Magic: The Gathering", "One Piece Card Game", "Yu-Gi-Oh! TCG"]) assert.ok(b.includes(`**${game}**`), game);
+  assert.match(b, /\[Enter on DexCompare\]\(<https:\/\/dexcompare\.io\/giveaway\?[^>]*>\)/);
+  for (const line of b.split("\n")) assert.doesNotMatch(line, /^<?https?:/, "no line is a bare link");
+  assert.doesNotMatch(b.replace(/\]\(<[^>]*>\)/g, ""), /utm_/, "tracking only inside named links");
+});

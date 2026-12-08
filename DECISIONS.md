@@ -27429,3 +27429,11 @@ November (with the hop) and 4.8 a day on 1-14 November (without it); the drop is
 
 Risk accepted by the owner: declared crawlers that follow links now reach Impact as our clicks. If Impact or TCGplayer raise
 click quality, put the hop back (one line in `affiliate.ts`) and add a Vercel Firewall rate limit on `/out/*`.
+
+## 2026-12-08: The giveaways room names the game first
+
+Owner, 8 Dec: "for our discord we have giveaways for pokemon, onepiece, mtg as well". The room's board already listed all six
+open rounds, but under site names ("DexCompare", "OP Compare"), so a member looking for the Pokémon or One Piece giveaway had
+to know which site that is, and every line was a raw two-line tracked URL, which the quality bar of the same day rules out.
+The board, the new-round post and the last-day call now lead with the game (`GIVEAWAY_SITES[site].game`) and carry a named
+link, "Enter on <site>". Posts already made are not edited; the board is, on its next daily run.
