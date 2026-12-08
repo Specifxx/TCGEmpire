@@ -54,7 +54,7 @@ async function main() {
   if (msgs.status !== 200) throw new Error(`can't read the room: HTTP ${msgs.status} ${JSON.stringify(msgs.json).slice(0, 200)}`);
   let recent: RoomMessage[] = (msgs.json as any[]).map((m) => ({ id: m.id, content: String(m.content ?? ""), authorId: String(m.author?.id ?? "") }));
   if (process.env.REPOST === "1" && !dry) {
-    const stale = recent.filter((m) => m.authorId === botId && m.content.includes("-# gw:open:") && /<https?:\/\/[^>]*utm_/.test(m.content));
+    const stale = recent.filter((m) => m.authorId === botId && m.content.includes("-# gw:open:") && /(^|[^(])<https?:\/\/[^>]*utm_/.test(m.content));
     for (const m of stale) {
       const d = await call(token, "DELETE", `/channels/${room}/messages/${m.id}`);
       console.log(`${d.status < 300 ? "deleted" : `HTTP ${d.status}`} old post ${m.id}`);
