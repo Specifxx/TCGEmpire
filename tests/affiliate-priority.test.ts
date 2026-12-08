@@ -256,12 +256,12 @@ test("two placements on the same market are distinguishable", () => {
   assert.notEqual(cardPage.searchParams.get("customid"), browse.searchParams.get("customid"));
 });
 
-test("TCGplayer links go through our /out/tcgplayer (to Impact for a person) AND carry a sub-id", () => {
+test("TCGplayer links go straight to the Impact deep link AND carry a sub-id", () => {
   const out = affiliateUrl("https://www.tcgplayer.com/product/123", "tcgplayer", "https://riftcompare.com/card/x");
-  assert.ok(out.includes("/out/tcgplayer?"), out);
+  assert.ok(out.startsWith("https://partner.tcgplayer.com/"), out);
   assert.ok(out.includes("u=" + encodeURIComponent("https://www.tcgplayer.com/product/123")), out);
   assert.match(out, /[?&]sharedid=/, `no Impact sub-id: ${out}`);
-  assert.ok(isPaidLink(out), "the /out link is still a paid link");
+  assert.ok(isPaidLink(out), "the Impact link is a paid link");
 });
 
 test("an email keeps the direct Impact link (a mail client's click is cross-site)", () => {
@@ -463,7 +463,7 @@ test("the US row IS a real buyable store", () => {
 test("every market's TCGplayer link is affiliate-tagged", () => {
   for (const m of TCG_MARKETS) {
     const out = affiliateUrl("https://www.tcgplayer.com/product/123", m.retailer, "https://riftcompare.com/card/x");
-    assert.ok(out.includes("/out/tcgplayer?"), `${m.country}: not routed through /out/tcgplayer`);
+    assert.ok(out.startsWith("https://partner.tcgplayer.com/"), `${m.country}: not the Impact link`);
     assert.match(out, /[?&]sharedid=/, `${m.country}: no sub-id`);
   }
 });

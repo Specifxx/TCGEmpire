@@ -419,12 +419,11 @@ export function affiliateUrl(
     // the TCGplayer partner reports, so placements are comparable to eBay's.
     if (TCGPLAYER_IMPACT_LINK && /(?:^|\.)tcgplayer\.com$/i.test(u.hostname)) {
       const sid = affiliateSubId(subId, page);
-      // Pages and the public API link to OUR /out/tcgplayer, never straight to Impact: a crawler that follows a link
-      // would otherwise reach the network as our click, with no way for us to see or stop it (2026-11-17, "Bot clicks on
-      // TCGplayer" in DECISIONS.md). The route sends a person on to Impact and a bot to TCGplayer, untagged. An email
-      // keeps the direct link: a mail client's click arrives cross-site, which the route would read as a bot.
-      if (page?.startsWith("email")) return impactUrl(url, sid);
-      return `${SITE_URL}${OUT_TCGPLAYER_PATH}?u=${encodeURIComponent(url)}&sharedid=${encodeURIComponent(sid)}`;
+      // Every link goes straight to the Impact deep link (2026-12-08, owner: "increase conversion for real human
+      // traffic"; "stop worrying about bots for now"). The old hop through /out/tcgplayer added a redirect for every
+      // buyer and sent a few bots to TCGplayer untagged. A person now reaches TCGplayer in one hop, tagged the same way.
+      // /out/tcgplayer stays in place for links already on cached pages (see its route).
+      return impactUrl(url, sid);
     }
     // Cardmarket has no affiliate program we are in (their partnership track is
     // separately "subject to approval" — see lib/cardmarket.ts's header), so
