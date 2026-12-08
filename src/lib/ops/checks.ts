@@ -662,6 +662,30 @@ export async function siteProbe(d: OpsDeps): Promise<CheckResult> {
   return result(d, { id, area: "site", title, severity: "ok", summary: `${pages.length} key pages load with prices (slowest ${(worstMs / 1000).toFixed(1)} s).` });
 }
 
+// The live home page's "Prices updated Xh ago" label (8 Dec 2026). The data:prices check reads the database, which was
+// fresh, while riftcompare.com/ said "1d ago" for hours: the home stats cache (lib/home-stats.ts, unstable_cache) outlived
+// the 03:35 UTC release, because Vercel's Data Cache is shared across deployments and files mode skips the import's purge.
+// This reads what visitors read, the freshnessAt the home page HTML carries, on the same lines as data:prices.
+export async function liveFreshness(d: OpsDeps): Promise<CheckResult> {
+  const id = "site:live-freshness";
+  const title = "Live \"prices updated\" label";
+  const res = await retry(d, () => d.fetch(`${SITE}/`, { headers: { "User-Agent": "RiftCompareOpsMonitor/1.0" } }), 3, 10_000);
+  if (!res.ok) return unknown(d, id, "site", title, `The home page answered HTTP ${res.status}.`);
+  const m = (await res.text()).match(/freshnessAt\\?"\s*:\s*\\?"(\d{4}-\d\d-\d\dT[\d:.]+Z)/);
+  if (!m) return unknown(d, id, "site", title, "The home page carries no freshness time.");
+  const at = new Date(m[1]!);
+  const h = hoursSince(at, d.now);
+  const sev = ageSeverity(h, PRICE_STALE_WARN_H, PRICE_STALE_CRIT_H);
+  return result(d, {
+    id,
+    area: "site",
+    title,
+    severity: sev,
+    summary: `riftcompare.com shows prices updated ${humanAge(h)} ago.`,
+    action: sev === "ok" ? undefined : "If the store prices check is green, the page cache is serving old figures: run maintenance task revalidate-now. Otherwise tell Claude: \"prices have stopped updating\".",
+  });
+}
+
 // ── Partner data ────────────────────────────────────────────────────────────
 
 /**
@@ -1341,6 +1365,7 @@ export async function runChecks(d: OpsDeps): Promise<CheckResult[]> {
   await add("jobs", "site", "Scheduled jobs", () => scheduledJobs(d));
   await add("deploy:production", "site", "Latest production build", () => deployState(d));
   await add("site:live", "site", "Live site", () => siteProbe(d));
+  await add("site:live-freshness", "site", "Live \"prices updated\" label", () => liveFreshness(d));
   await add("site:store-votes", "site", "Store thumbs up / down (every site)", () => storeVotes(d));
   await add("site:pull-rates", "site", "Community pull rates", () => pullRates(d));
   await add("discord:bot", "site", "Discord price bot", () => discordBot(d));

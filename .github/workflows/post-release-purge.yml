@@ -1,0 +1,47 @@
+name: Post-release purge
+
+# After every PRODUCTION deployment, purge the content-tagged Data Cache and the home pages (8 Dec 2026, DECISIONS.md).
+#
+# Why: in PUBLIC_DATA_MODE=files the pages read the snapshot their release bundled, so the import's own purge is skipped
+# (lib/revalidate-content.ts importPurgeIsNoop). But Vercel's Data Cache (unstable_cache) is shared across deployments:
+# lib/home-stats.ts's entry, computed by the PREVIOUS deployment from the previous snapshot, kept being served by the new
+# one. On 8 Dec the 03:35 UTC release carried prices from 02:34 while riftcompare.com/ said "prices updated 1d ago"
+# (data as of 6 Dec 16:46) until maintenance revalidate-now ran at 05:15. A new deployment's page cache is empty anyway,
+# so this purge only recomputes data the new snapshot already holds.
+#
+# Never fatal to anything: it runs on Vercel's deployment_status event and only reads/purges. The ops monitor's
+# site:live-freshness check (src/lib/ops/checks.ts) is what alarms if the live label is old regardless.
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: post-release-purge
+  cancel-in-progress: false
+
+jobs:
+  purge:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CRON_SECRET: ${{ secrets.CRON_SECRET }}
+      SITE_URL: "https://riftcompare.com"
+    steps:
+      - name: Purge content cache on the new deployment
+        run: |
+          if [ -z "$CRON_SECRET" ]; then echo "::warning::No CRON_SECRET secret: cannot purge."; exit 0; fi
+          # Give the domain a minute to point at the new deployment.
+          sleep 60
+          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 60 -X POST \
+            "$SITE_URL/api/revalidate?force=1" -H "Authorization: Bearer $CRON_SECRET" || true)
+          echo "revalidate -> HTTP ${code:-000}"
+          [ "$code" = "200" ] || echo "::warning::Purge did not answer 200; the ops monitor's live freshness check will catch a stale label."
+      - name: Report the live label
+        run: |
+          sleep 20
+          at=$(curl -s --max-time 60 -A "RiftCompareOpsMonitor/1.0" "$SITE_URL/" | grep -oE 'freshnessAt\\?"\s*:\s*\\?"[0-9TZ:.-]+' | head -1 | grep -oE '[0-9]{4}-[0-9-]+T[0-9:.]+Z' || true)
+          echo "Live home freshnessAt: ${at:-unknown}"
+          [ -n "$at" ] && echo "Age: $(( ( $(date +%s) - $(date -d "$at" +%s) ) / 3600 )) h" || true
