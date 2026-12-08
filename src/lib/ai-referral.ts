@@ -4,7 +4,8 @@ const ASSISTANTS: [RegExp, string][] = [
   [/(^|\.)perplexity\.ai$/i, "perplexity"],
   [/(^|\.)claude\.ai$/i, "claude"],
   [/(^|\.)(gemini\.google\.com|bard\.google\.com)$/i, "gemini"],
-  [/(^|\.)(copilot\.microsoft\.com|copilot\.com)$/i, "copilot"],
+  // Microsoft 365 Copilot (work and school accounts) sends copilot.cloud.microsoft or m365.cloud.microsoft (AEO, 2026-12-08).
+  [/(^|\.)(copilot\.microsoft\.com|copilot\.com|copilot\.cloud\.microsoft|m365\.cloud\.microsoft)$/i, "copilot"],
   [/(^|\.)(you\.com|phind\.com|kagi\.com)$/i, "other-ai"],
   [/(^|\.)(grok\.com|x\.ai)$/i, "grok"],
   [/(^|\.)meta\.ai$/i, "meta-ai"],

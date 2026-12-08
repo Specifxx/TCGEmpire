@@ -27463,3 +27463,12 @@ fixed it live.
   A new deployment's page cache is empty, so this costs only the recompute of data the new snapshot already holds.
 - Ops monitor `site:live-freshness`: reads the live home page's `freshnessAt`, amber from 12 h, red from 20 h (the
   `data:prices` lines). `data:prices` reads the database, which was fresh, so it could not see this.
+
+## 2026-12-08: The sealed price card names the day it was checked; Microsoft 365 Copilot counts as an AI referral
+
+AEO plan, NOW list. The sealed page's price card said "Prices as of 3h ago", but `CheckedAgo` draws its text only in the
+browser, so the server HTML (what an answer engine's crawler reads) carried no date at all. It now says "Prices checked
+8 Dec 2026" first, the UTC day of the newest listing's `lastSeen`, from `formatDayUtc` (fixed month names, so the server and
+every browser draw the same words and hydration never differs), then the relative time as before. No URL, title, H1, canonical,
+robots, request read or revalidate changed. `lib/ai-referral.ts` also counts `copilot.cloud.microsoft` and
+`m365.cloud.microsoft` (Microsoft 365 Copilot, work and school accounts) as Copilot.

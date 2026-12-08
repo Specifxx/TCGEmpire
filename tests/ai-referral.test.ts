@@ -11,6 +11,8 @@ test("other assistants are read from the referrer", () => {
   assert.equal(aiSourceOf("https://claude.ai/", null), "claude");
   assert.equal(aiSourceOf("https://gemini.google.com/app", null), "gemini");
   assert.equal(aiSourceOf("https://copilot.microsoft.com/", null), "copilot");
+  assert.equal(aiSourceOf("https://copilot.cloud.microsoft/", null), "copilot");
+  assert.equal(aiSourceOf("https://m365.cloud.microsoft/chat", null), "copilot");
 });
 test("search engines, social and direct are not AI", () => {
   assert.equal(aiSourceOf("https://www.google.com/", null), null);
