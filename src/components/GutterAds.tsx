@@ -1,7 +1,8 @@
 "use client";
 // The side rails (owner, 2026-12-06: "a couple of cards or sealed products in rectangles on the left and right side that kinda blend
 // into the background … the Ad disclosure in extremely small fine print … only where there is empty side space"). Two TCGplayer
-// tiles on the left and two on the right of a wide window, from the same CDN-held picks the banners and the dock read (one request a
+// tiles on the left and two on the right of a wide window: SEALED products on TCGplayer, most popular first at the top of both sides
+// (owner, 2026-12-08; lib/sealed-tcg-picks.ts), from the same CDN-held picks the banners and the dock read (one request a
 // page view, shared).
 //
 //   • Only where it fits: from GUTTER_MIN px wide, sized to the empty space either side of the 1152px page (globals.css `.gutter-ads`),
@@ -19,20 +20,22 @@ import { railTiles, type MiniData, type Tile } from "./PhoneDockAds";
 
 /** The narrowest window with room for a rail either side of the page's 1152px content (about 144px each). */
 export const GUTTER_MIN = 1440;
-const BANNER = 4;
 /** Tiles per side. */
 export const PER_SIDE = 5;
 
-/** The tiles after the banner's four, so a page never shows the same card twice; all of them when too few are left. Pure. */
-export function pastBanner<T>(tiles: T[]): T[] {
-  const rest = tiles.slice(BANNER);
-  return rest.length >= PER_SIDE * 2 ? rest : tiles;
-}
-
-/** Left then right, sharing the tiles evenly (the left takes the extra one) up to PER_SIDE each, so a short pool never leaves one side empty. Pure. */
+/**
+ * Most popular first at the top of BOTH rails (owner, 2026-12-08): the tiles come ranked, and they are dealt alternately, so the
+ * best is top left, the second top right, the third second left, and so on, up to PER_SIDE each. The banners are off, so no tile is
+ * held back for them. Pure.
+ */
 export function splitSides<T>(tiles: T[]): { left: T[]; right: T[] } {
-  const left = Math.min(PER_SIDE, Math.ceil(tiles.length / 2));
-  return { left: tiles.slice(0, left), right: tiles.slice(left, left + PER_SIDE) };
+  const left: T[] = [];
+  const right: T[] = [];
+  tiles.forEach((t, i) => {
+    const side = i % 2 === 0 ? left : right;
+    if (side.length < PER_SIDE) side.push(t);
+  });
+  return { left, right };
 }
 
 /** ON since 2026-12-06 (owner: side rails on the empty wide-screen sides of every TCG compare site). */
@@ -88,7 +91,7 @@ function GutterAdsOn() {
     };
   }, [on]);
   if (!on || !data) return null;
-  const tiles: Tile[] = pastBanner(railTiles(data, country, "gutter").tcg.filter((t) => t.image));
+  const tiles: Tile[] = railTiles(data, country, "gutter").tcg.filter((t) => t.image);
   const { left, right } = splitSides(tiles);
   if (left.length < 1 || right.length < 1) return null;
   const pageType = `gutter-${pathname?.split("/")[1] || "home"}`;

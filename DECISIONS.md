@@ -27472,3 +27472,14 @@ browser, so the server HTML (what an answer engine's crawler reads) carried no d
 every browser draw the same words and hydration never differs), then the relative time as before. No URL, title, H1, canonical,
 robots, request read or revalidate changed. `lib/ai-referral.ts` also counts `copilot.cloud.microsoft` and
 `m365.cloud.microsoft` (Microsoft 365 Copilot, work and school accounts) as Copilot.
+
+## 2026-12-08: TCGplayer side rails show sealed products, most popular first
+
+Owner, 8 Dec: "for the TCGplayer banner ads can we have it all be sealed products instead of cards? And make it most popular first
+at the top for both sides." The live TCGplayer ad is the pair of side rails (`GutterAds.tsx`; the top banners and the phone dock are
+off since 3 Dec). `/api/mini-picks` now answers its `tcg` list with sealed products (`lib/sealed-tcg-picks.ts`): every buyable-today
+group (`getSealedGroups`, so no pre-order) with TCGplayer's own in-stock US row and a photo, ordered by `rankItems` (lib/home-rank.ts:
+views and buy clicks from data/demand.json times what a click can earn), exploration off so the order is plain popularity. The rails
+deal the ranked tiles alternately (`splitSides`): first top left, second top right, and so on, five a side; no tile is held back for
+the switched-off banners any more. Links, tags (`tcg_gutter`, surface `gutter_ads`), the tiny Ad label and the width gate are unchanged.
+The on-page card strips (`TcgplayerPicks`) still show chase cards: they are not ads in the rails.
