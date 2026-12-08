@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-06T17:43:11.176Z",
+ "generatedAt": "2026-12-08T03:34:47.885Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -29,6 +29,18 @@
   }
  },
  "items": [
+  {
+   "kind": "preorder",
+   "cluster": "cards",
+   "region": "AU",
+   "title": "Riftbound Legacy Booster Box",
+   "url": "https://riftcompare.com/legacy-preorders",
+   "cents": 21000,
+   "currency": "AUD",
+   "store": "Hobby Collectors Australia",
+   "image": "https://cdn.shopify.com/s/files/1/0696/5883/7247/files/riftbound-legacy-booster-display-front.jpg?v=1796645114",
+   "releaseDate": "2027-01-29"
+  },
   {
    "kind": "deal",
    "cluster": "cards",
@@ -156,13 +168,13 @@
    "region": "CA",
    "title": "Riftbound Radiance Bundle",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Bundle",
-   "cents": 3799,
+   "cents": 3599,
    "currency": "CAD",
    "store": "Toy Snowman",
    "image": "https://cdn.shopify.com/s/files/1/0536/2801/0658/files/711372.jpg?v=1792770595",
-   "refCents": 5995,
+   "refCents": 5799,
    "refLabel": "median store price",
-   "savingPct": 37
+   "savingPct": 38
   },
   {
    "kind": "deal",
@@ -198,11 +210,11 @@
    "region": "CA",
    "title": "Riftbound Radiance Pre-Rift Kit",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Pre-Rift%20Kit",
-   "cents": 3354,
+   "cents": 3203,
    "currency": "CAD",
    "store": "Kunai Games",
    "image": "https://cdn.shopify.com/s/files/1/0926/6488/9528/files/711370.jpg?v=1795028442",
-   "refCents": 4999,
+   "refCents": 4749,
    "refLabel": "median store price",
    "savingPct": 33
   },
@@ -243,6 +255,20 @@
    "store": "SpellNexus",
    "image": "https://cdn.shopify.com/s/files/1/1048/0061/6789/files/Riftbound_Reckoning_Booster_Box_English.png?v=1795695930",
    "releaseDate": "2027-04-30"
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
+   "title": "Riftbound Radiance Showdown Decks",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Showdown%20Decks",
+   "cents": 1849,
+   "currency": "EUR",
+   "store": "El Duelista",
+   "image": "https://cdn.shopify.com/s/files/1/0865/7387/5531/files/sin-fondo-original-15885628866891.webp?v=1796329191",
+   "refCents": 3158,
+   "refLabel": "median store price",
+   "savingPct": 41
   },
   {
    "kind": "deal",
@@ -304,20 +330,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "EU",
-   "title": "Riftbound Radiance Showdown Decks",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Showdown%20Decks",
-   "cents": 1999,
-   "currency": "EUR",
-   "store": "Cardgazer TCG",
-   "image": "https://cdn.shopify.com/s/files/1/0882/3249/3387/files/riftbound_radiance_showdown_deck.webp?v=1790765183",
-   "refCents": 3179,
-   "refLabel": "median store price",
-   "savingPct": 37
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
    "title": "Riftbound Origins: Proving Grounds",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%3A%20Proving%20Grounds",
    "cents": 2999,
@@ -370,29 +382,29 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "UK",
-   "title": "Riftbound Radiance Showdown Decks",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Showdown%20Decks",
-   "cents": 1800,
-   "currency": "GBP",
-   "store": "Mox in the Hole",
-   "image": "https://cdn.shopify.com/s/files/1/0550/7248/9648/files/897517.png?v=1790512793",
-   "refCents": 2897,
-   "refLabel": "median store price",
-   "savingPct": 38
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
    "title": "Riftbound Vendetta Showdown Decks",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Vendetta%20Showdown%20Decks",
    "cents": 1800,
    "currency": "GBP",
    "store": "Mox in the Hole",
    "image": "https://cdn.shopify.com/s/files/1/0550/7248/9648/files/888360.png?v=1785491167",
-   "refCents": 2599,
+   "refCents": 3149,
    "refLabel": "median store price",
-   "savingPct": 31
+   "savingPct": 43
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "UK",
+   "title": "Riftbound Radiance Showdown Decks",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Showdown%20Decks",
+   "cents": 1800,
+   "currency": "GBP",
+   "store": "Mox in the Hole",
+   "image": "https://cdn.shopify.com/s/files/1/0550/7248/9648/files/897517.png?v=1790512793",
+   "refCents": 2899,
+   "refLabel": "median store price",
+   "savingPct": 38
   },
   {
    "kind": "deal",
@@ -440,13 +452,13 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "UK",
-   "title": "Riftbound Vendetta Booster Box",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Vendetta%20Booster%20Box",
-   "cents": 7999,
+   "title": "Riftbound Radiance Booster Pack",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Booster%20Pack",
+   "cents": 399,
    "currency": "GBP",
-   "store": "Impact League TCG",
-   "image": "https://cdn.shopify.com/s/files/1/0936/9020/0410/files/vendettaboosterdisplay.jpg?v=1787156878",
-   "refCents": 9997,
+   "store": "Monster Card Corner",
+   "image": "https://cdn.shopify.com/s/files/1/0905/8608/7768/files/riftbound-radiance-booster-pack-front.jpg?v=1796668281",
+   "refCents": 499,
    "refLabel": "median store price",
    "savingPct": 20
   },
@@ -468,10 +480,10 @@
    "region": "US",
    "title": "Riftbound The Reckoning Booster Box",
    "url": "https://riftcompare.com/the-reckoning-preorders",
-   "cents": 13499,
+   "cents": 12700,
    "currency": "USD",
-   "store": "Many Realms",
-   "image": "https://cdn.shopify.com/s/files/1/0680/9947/3574/files/reckoning-small_7b2066a7-716a-4393-b521-ca1a4164a9ee.webp?v=1793896059",
+   "store": "Hobbiesville",
+   "image": "https://cdn.shopify.com/s/files/1/0261/9795/0486/files/DISOUNT_InstagramPost_-2026-10-03T170521.853.png?v=1791061526",
    "releaseDate": "2027-04-30"
   },
   {
@@ -484,7 +496,7 @@
    "currency": "USD",
    "store": "Mystic TCG",
    "image": "https://cdn.shopify.com/s/files/1/0578/3247/2765/files/R-CD6.png?v=1779731923",
-   "refCents": 2000,
+   "refCents": 1999,
    "refLabel": "median store price",
    "savingPct": 50
   },
@@ -498,9 +510,9 @@
    "currency": "USD",
    "store": "DK's Cards",
    "image": "https://cdn.shopify.com/s/files/1/1023/1857/1813/files/635366-disc-16e15917-sf8d860ef7d-u1000.jpg?v=1795654455",
-   "refCents": 900,
+   "refCents": 952,
    "refLabel": "median store price",
-   "savingPct": 44
+   "savingPct": 47
   },
   {
    "kind": "deal",
@@ -534,20 +546,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Riftbound Origins Champion Deck (Jinx)",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%20Champion%20Deck%20(Jinx)",
-   "cents": 2000,
-   "currency": "USD",
-   "store": "Hyper Collectibles",
-   "image": "https://cdn.shopify.com/s/files/1/0734/3246/5711/files/s-l1600_16.webp?v=1761586268",
-   "refCents": 3149,
-   "refLabel": "median store price",
-   "savingPct": 36
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
    "title": "Riftbound Radiance Booster Pack",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Booster%20Pack",
    "cents": 395,
@@ -557,6 +555,20 @@
    "refCents": 599,
    "refLabel": "median store price",
    "savingPct": 34
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Riftbound Spirit Forged Booster Pack",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Spirit%20Forged%20Booster%20Pack",
+   "cents": 600,
+   "currency": "USD",
+   "store": "LingSter Games",
+   "image": "https://cdn.shopify.com/s/files/1/0600/0990/6315/files/riftboundspiritforgedboosterpack.webp?v=1791495265",
+   "refCents": 899,
+   "refLabel": "median store price",
+   "savingPct": 33
   }
  ]
 }
