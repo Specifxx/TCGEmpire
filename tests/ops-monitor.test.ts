@@ -23,6 +23,7 @@ import {
   scheduledJobs,
   JOBS,
   siteProbe,
+  liveFreshness,
   dexcompareIndex,
   stripeChecks,
 } from "../src/lib/ops/checks";
@@ -383,6 +384,18 @@ test("live site: healthy pages pass; a page with no prices warns; server errors 
   const down = fakeFetch({ "https://riftcompare.com/": page("boom", 503) });
   const c = await siteProbe(deps({ fetch: down.f }));
   assert.equal(c.severity, "crit");
+});
+
+test("live freshness label: reads the home page's freshnessAt, red when the page cache is a day old", async () => {
+  const at = (h: number) => new Date(NOW.getTime() - h * 3600_000).toISOString();
+  const home = (iso: string) => fakeFetch({ "https://riftcompare.com/": () => new Response(`self.__next_f.push([1,"{\\"freshness\\":\\"1d ago\\",\\"freshnessAt\\":\\"${iso}\\"}"])`) }).f;
+  assert.equal((await liveFreshness(deps({ fetch: home(at(2)) }))).severity, "ok");
+  assert.equal((await liveFreshness(deps({ fetch: home(at(14)) }))).severity, "warn");
+  const red = await liveFreshness(deps({ fetch: home(at(36)) }));
+  assert.equal(red.severity, "crit");
+  assert.match(red.action ?? "", /revalidate-now/);
+  const none = await liveFreshness(deps({ fetch: fakeFetch({ "https://riftcompare.com/": () => new Response("<p>hi</p>") }).f }));
+  assert.equal(none.severity, "unknown");
 });
 
 test("stripe: a rejected key is critical, and a missing webhook is critical", async () => {

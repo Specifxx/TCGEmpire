@@ -27448,3 +27448,18 @@ that pays, beside it at its real price with "+N%" and a small "Ad" tag, never ca
 An inline boot script picks the arm before paint and CSS shows the block, so nothing moves. Counted by `sealed_buy`
 {k: "<arm>:seen|paid|store"}, independent of the phone bar test. Read 22 Dec 2026: paid and all buy clickers per 100 seen visits.
 OP Compare runs the same test on its sealed page (read 28 Dec, after its weekly release).
+
+## 2026-12-08: Purge the Data Cache after every production deploy, and watch the live "prices updated" label
+
+Owner, 8 Dec: "riftcompare prices are still stale". The import had recovered (run 47965675998) and the 03:35 UTC release
+bundled prices seen up to 02:34, card pages served them, and `/uk` (prerendered at build) said so. But `/` and the other region
+homes, regenerated at 03:41 and 04:01, still said "prices updated 1d ago": their `freshnessAt` was 6 Dec 16:46. Cause: Vercel's
+Data Cache is shared across deployments, so `getHomeStats()`'s `unstable_cache` entry (key `home-stats-v1`, six hours), computed
+by the previous deployment from the previous snapshot, was served by the new one, and the page then held it six more hours. In
+files mode the import's purge is skipped on purpose (2026-10-16), so nothing cleared it. `maintenance` `revalidate-now` at 05:15
+fixed it live.
+
+- `post-release-purge.yml`: on every successful Production `deployment_status`, POST `/api/revalidate?force=1` a minute later.
+  A new deployment's page cache is empty, so this costs only the recompute of data the new snapshot already holds.
+- Ops monitor `site:live-freshness`: reads the live home page's `freshnessAt`, amber from 12 h, red from 20 h (the
+  `data:prices` lines). `data:prices` reads the database, which was fresh, so it could not see this.
