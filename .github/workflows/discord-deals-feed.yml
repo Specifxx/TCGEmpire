@@ -1,8 +1,8 @@
-name: Deal Planet feed
+name: Hub deals feed
 
-# Posts the day's store-checked TCG deals into Deal Planet's region forums (growth plan, 2026-12-03;
-# lib/discord/deals-feed.ts). Daily, after TCG Prices' morning import has published its Sealed Sniper log.
-# Creates forum posts only.
+# The hub's "Spotted today" roundup and its region rooms. Daily, after TCG Prices' morning import has published its
+# Sealed Sniper log. Deal Planet is folded into the hub (owner, 2026-12-08): the bot no longer posts there, so the
+# "Post the feed" step (scripts/discord-deals-feed.ts, Deal Planet's region forums) is gone. Nothing there is deleted.
 
 on:
   schedule:
@@ -30,13 +30,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Post the feed
-        env:
-          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
-          DRY: ${{ inputs.dry || '0' }}
-        run: npx -y tsx scripts/discord-deals-feed.ts
-      - name: Hot deals and Spotted today
-        if: always()
+      - name: Spotted today
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DRY: ${{ inputs.dry || '0' }}

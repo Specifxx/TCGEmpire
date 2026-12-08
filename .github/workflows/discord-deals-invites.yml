@@ -3,9 +3,8 @@ name: Deal Planet invites
 # One Deal Planet invite per source, and the members each brought (lib/discord/deals-invites.ts). make creates the
 # missing invites and prints the map to commit; read prints uses by source (also weekly, Mondays).
 
+# No weekly run since Deal Planet was folded into the hub (owner, 2026-12-08); by hand only.
 on:
-  schedule:
-    - cron: "23 22 * * 0"
   workflow_dispatch:
     inputs:
       mode:
