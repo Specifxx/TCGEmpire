@@ -65,13 +65,17 @@ export const SITE_URL = "https://riftcompare.com";
 // STRIPE_PREMIUM_PRICE_ID / _ANNUAL_PRICE_ID at the existing Sep 2026 $4.99 and
 // $39.99 Prices and lists the $6.99/$47.88 ids in STRIPE_PREMIUM_LEGACY_PRICE_IDS;
 // the subscribers on $6.99 move DOWN at renewal, nobody moves up.
-export const PREMIUM_PRICE_AMOUNT = process.env.NEXT_PUBLIC_PREMIUM_PRICE_AMOUNT || "$4.99";
+// From 1 Jan 2027 00:00 Sydney (PREMIUM_RISE_CUTOVER_MS, decided 2026-12-08) the
+// display follows the new price. Built pages pick this up at the next build, so the
+// release that ships the cutover must also run after the cutover instant.
+export const PREMIUM_RISE_CUTOVER_MS = Date.UTC(2026, 11, 31, 13, 0); // 2027-01-01 00:00 AEDT
+export const PREMIUM_PRICE_AMOUNT = process.env.NEXT_PUBLIC_PREMIUM_PRICE_AMOUNT || (Date.now() >= PREMIUM_RISE_CUTOVER_MS ? "$5.99" : "$4.99");
 export const PREMIUM_PRICE_PERIOD = process.env.NEXT_PUBLIC_PREMIUM_PRICE_PERIOD || "month";
 export const PREMIUM_PRICE_LABEL = process.env.NEXT_PUBLIC_PREMIUM_PRICE || `${PREMIUM_PRICE_AMOUNT}/mo`;
 
 // Annual plan (display only; the actual charge comes from the Stripe annual price,
 // enabled via STRIPE_PREMIUM_ANNUAL_PRICE_ID — see lib/premium.ts).
-export const PREMIUM_ANNUAL_AMOUNT = process.env.NEXT_PUBLIC_PREMIUM_ANNUAL_AMOUNT || "$39.99";
+export const PREMIUM_ANNUAL_AMOUNT = process.env.NEXT_PUBLIC_PREMIUM_ANNUAL_AMOUNT || (Date.now() >= PREMIUM_RISE_CUTOVER_MS ? "$49.99" : "$39.99");
 export const PREMIUM_ANNUAL_PERIOD = process.env.NEXT_PUBLIC_PREMIUM_ANNUAL_PERIOD || "year";
 
 // ── Plus: the second, cheaper paid tier (2026-09-11) ────────────────────────
@@ -321,7 +325,6 @@ export function introFromLine(tier: PremiumTierKey = "premium", eligible = true)
 // only until that cutover instant; after it, the cutover itself (new Stripe Prices
 // in STRIPE_PREMIUM_PRICE_ID / _ANNUAL_PRICE_ID, then PREMIUM_PRICE_AMOUNT bumped
 // to match) must have happened, or the display and the checkout disagree.
-export const PREMIUM_RISE_CUTOVER_MS = Date.UTC(2026, 11, 31, 13, 0); // 2027-01-01 00:00 AEDT
 export const PREMIUM_NEXT_PRICE_AMOUNT = process.env.NEXT_PUBLIC_PREMIUM_NEXT_PRICE_AMOUNT || "$5.99";
 export const PREMIUM_NEXT_ANNUAL_AMOUNT = process.env.NEXT_PUBLIC_PREMIUM_NEXT_ANNUAL_AMOUNT || "$49.99";
 export function premiumPriceIncreaseAnnounced(): boolean {

@@ -391,3 +391,12 @@ test("the announcement names the decided 1 January 2027 date and the $5.99 / $49
   assert.match(premiumLockInLine(), /\$5\.99\/month or \$49\.99\/year/);
   assert.match(premiumLockInLine(), /never re-priced/);
 });
+
+test("the 1 Jan 2027 cutover switches new checkouts to the rise Prices by date, not by a Vercel edit (2026-12-08)", async () => {
+  const { PREMIUM_RISE_CUTOVER_MS: cut } = await import("../src/lib/site");
+  assert.equal(cut, Date.UTC(2026, 11, 31, 13, 0), "1 Jan 2027 00:00 Sydney (UTC+11)");
+  const premium = read("src/lib/premium.ts");
+  assert.match(premium, /PREMIUM_RISE_PRICE_ID = "price_[A-Za-z0-9]+"/);
+  assert.match(premium, /PREMIUM_RISE_ANNUAL_PRICE_ID = "price_[A-Za-z0-9]+"/);
+  assert.match(premium, /if \(Date\.now\(\) >= PREMIUM_RISE_CUTOVER_MS\)/);
+});
