@@ -29,8 +29,9 @@ import { SITE_URL } from "./site";
 
 /** The card-side sites whose drops can fill an issue, in the order their sections appear. Never a site from the other side of the network. */
 export const WEEKLY_DROP_SITES = ["tcgprices", "dex", "mtg", "ygo", "lorcana", "gundam", "cyberpunk"] as const;
-/** Deal Planet, the global Discord deals server (community first, built 2026-12-03). Overridable without a deploy: DEAL_PLANET_INVITE. */
-export const DEAL_PLANET_INVITE = "https://discord.gg/MXZBQudnxc";
+/** The Discord hub, TCG Deals & Restocks (the emails' own invite). Deal Planet stood here until it was folded into the hub
+ * (owner, 2026-12-08). Overridable without a deploy: HUB_INVITE. */
+export const HUB_INVITE = "https://discord.gg/cdJEpmuTW2";
 export const MIN_DROPS = 3;
 export const MAX_DROP_PCT = 60;
 export const MAX_ROWS = 12;
@@ -243,9 +244,9 @@ export interface BuiltIssue {
   headers: Record<string, string>;
 }
 
-export function dealPlanetInvite(env: Record<string, string | undefined> = process.env): string {
-  const v = (env.DEAL_PLANET_INVITE ?? "").trim();
-  return /^https:\/\/discord\.gg\/[A-Za-z0-9-]+$/.test(v) ? v : DEAL_PLANET_INVITE;
+export function hubInvite(env: Record<string, string | undefined> = process.env): string {
+  const v = (env.HUB_INVITE ?? "").trim();
+  return /^https:\/\/discord\.gg\/[A-Za-z0-9-]+$/.test(v) ? v : HUB_INVITE;
 }
 
 /** The email itself: light, one column, every row a real drop with its own page link, the opt-out in the headers and the footer. */
@@ -253,7 +254,7 @@ export function buildIssue(issue: Issue, o: { region: SisterRegion; edition: str
   const { top, rows } = issue;
   const subject = `Price drops this week: ${top.name}, down ${top.pct}%`;
   const preheader = `${rows.length} real price drops from ${issue.sites.length} ${issue.sites.length === 1 ? "site" : "sites"}, lowest in-stock store prices.`;
-  const invite = o.invite ?? dealPlanetInvite();
+  const invite = o.invite ?? hubInvite();
   const items = rows
     .map(
       (r) => `<tr><td style="padding:8px 28px 2px">
@@ -267,7 +268,7 @@ export function buildIssue(issue: Issue, o: { region: SisterRegion; edition: str
     .join("");
   const label = REGION_LABEL[o.region];
   const note = `<tr><td style="padding:10px 28px 6px;font-size:12px;line-height:1.6;color:#6b7280">Each price is the lowest in-stock price at ${escapeHtml(label)} stores we compare, this week against last week, before postage. Stores change prices quickly, so check before you buy. These are comparison links to our own pages; where a store pays us a commission it never changes the order.</td></tr>`;
-  const deal = `<tr><td style="padding:12px 28px 4px"><div style="border:1px solid #c7d2fe;background:#eef2ff;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;color:#1f2937"><strong>Deal Planet</strong>, our free Discord for deals: price drops and restocks posted daily, each checked at the store first. <a href="${escapeHtml(invite)}" style="color:#4338ca;font-weight:700;text-decoration:none">Join Deal Planet →</a></div></td></tr>`;
+  const deal = `<tr><td style="padding:12px 28px 4px"><div style="border:1px solid #c7d2fe;background:#eef2ff;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;color:#1f2937"><strong>TCG Deals &amp; Restocks</strong>, our free Discord: sealed price drops and restocks at or under market, each checked at the store minutes before it is posted. <a href="${escapeHtml(invite)}" style="color:#4338ca;font-weight:700;text-decoration:none">Join the Discord →</a></div></td></tr>`;
   const manage = o.manageUrl ?? `${SITE_URL}/profile`;
   const footer = `<tr><td style="padding:14px 28px 6px;border-top:1px solid #e5e7eb;font-size:12px;line-height:1.6;color:#6b7280">You're getting this because you have an account with one of our price-comparison sites or subscribed to our newsletter. <a href="${escapeHtml(o.unsubUrl)}" style="color:#4b5563">Unsubscribe in one click</a> · <a href="${escapeHtml(manage)}" style="color:#4b5563">Manage your emails</a><br/>Sent by RiftCompare on behalf of the card price sites we run.</td></tr>
     <tr><td style="padding:0 28px 22px;font-size:11px;line-height:1.5;color:#6b7280">${escapeHtml(MAILING_ADDRESS)}</td></tr>`;
@@ -289,7 +290,7 @@ export function buildIssue(issue: Issue, o: { region: SisterRegion; edition: str
     "",
     `Lowest in-stock price at ${label} stores, this week against last week, before postage. Check before you buy.`,
     "",
-    `Deal Planet, our free deals Discord: ${invite}`,
+    `TCG Deals & Restocks, our free Discord: ${invite}`,
     "",
     `Unsubscribe: ${o.unsubUrl}`,
     "",

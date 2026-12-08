@@ -21,10 +21,7 @@ export function telegramChannel(siteKey: string): string | null {
   return INVITES[siteKey] ? TELEGRAM_CHANNEL : null;
 }
 
-/** Deal Planet (owner, 2026-12-03: the global deals server, community first), its own "price-email" invite so the
- * Invites list counts what these emails bring (data/discord/deal-planet-invites.json). Card sites' emails only, the
- * same as the hub line. */
-export const DEAL_PLANET_EMAIL = "https://discord.gg/sEcYgXDzNV";
+// Deal Planet's line left these emails when the server was folded into the hub (owner, 2026-12-08).
 
 export function discordInvite(siteKey: string): string | null {
   return INVITES[siteKey] ?? null;

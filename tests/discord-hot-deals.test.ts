@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { hotMessage, pickHot, safeName, spottedRoundup, HOT_MIN, type Thread } from "../src/lib/discord/hot-deals";
+import { hotMessage, pickHot, safeName, spottedRoundup, DEAL_PLANET_FOLDED, HOT_MIN, type Thread } from "../src/lib/discord/hot-deals";
 
 const now = Date.parse("2026-12-03T06:00:00Z");
 const t = (id: string, votes: number, hoursAgo: number, by: string | null = "Sam"): Thread => ({ id, name: `Deal ${id}`, parent_id: "f", owner_id: "u", created: now - hoursAgo * 3600_000, votes, by });
@@ -22,5 +22,6 @@ test("the hub roundup credits members' sightings of the last day only", () => {
   assert.equal(spottedRoundup("g", [t("1", 0, 30), t("2", 0, 1, null)], now), null);
   const r = spottedRoundup("g", [t("1", 1, 2, "Ana")], now)!;
   assert.match(r, /spotted by \*\*Ana\*\*/);
-  assert.match(r, /<https:\/\/discord\.gg\/MRVevS4zWJ>/, "the hub roundup links Deal Planet with its own invite, embed suppressed");
+  assert.doesNotMatch(r, /discord\.gg|Deal Planet/, "Deal Planet is folded into the hub (2026-12-08): the roundup sends nobody there");
+  assert.equal(DEAL_PLANET_FOLDED, true);
 });

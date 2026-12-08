@@ -9,8 +9,9 @@
 export const HOT_WINDOW_H = 48;
 export const HOT_MIN = 2;
 export const HOT_PER_RUN = 5;
-/** The hub's way into Deal Planet: its own "hub-announce" invite (data/discord/deal-planet-invites.json). */
-export const HUB_TO_DEAL_PLANET = "https://discord.gg/MRVevS4zWJ";
+/** Deal Planet is folded into the hub (owner, 2026-12-08): the bot posts nothing there, #hot-deals included, and the
+ * hub's roundup no longer sends members to it. scripts/discord-hot-deals.ts reads this. */
+export const DEAL_PLANET_FOLDED = true;
 
 export type Thread = {
   id: string;
@@ -58,6 +59,5 @@ export function spottedRoundup(guild: string, threads: Thread[], now = Date.now(
     `👀 **Spotted today** by members in #restock-sightings`,
     ...mine.map((t) => `• ${t.name.replace(/[*_~`|]/g, "").slice(0, 90)} — spotted by **${safeName(t.by!) || "a member"}** · ${threadUrl(guild, t.id)}`),
     `Seen a restock? Post it in #restock-sightings and get the credit.`,
-    `More deals beyond cards (LEGO, figures, tech, beauty), voted up by shoppers: <${HUB_TO_DEAL_PLANET}>`,
   ].join("\n");
 }

@@ -4,7 +4,7 @@
 import { DEALS_GUILD } from "../src/lib/discord/deals-feed";
 import { HUB_GUILD } from "../src/lib/discord/hub-layout";
 import { SIGHTINGS_FORUM } from "../src/lib/discord/sightings";
-import { hotMessage, pickHot, spottedRoundup, type Thread } from "../src/lib/discord/hot-deals";
+import { DEAL_PLANET_FOLDED, hotMessage, pickHot, spottedRoundup, type Thread } from "../src/lib/discord/hot-deals";
 
 const API = "https://discord.com/api/v10";
 const HUB_ANNOUNCE = "1564578305166803054";
@@ -63,8 +63,8 @@ async function main() {
   if (!token) return console.log("hot deals: no bot token");
   const dry = process.env.DRY === "1";
 
-  // Deal Planet: #hot-deals from 👍
-  const chans = ((await call(token, "GET", `/guilds/${DEALS_GUILD}/channels`)).json ?? []) as any[];
+  // Deal Planet: #hot-deals from 👍. Off since the server was folded into the hub (owner, 2026-12-08).
+  const chans = DEAL_PLANET_FOLDED ? [] : (((await call(token, "GET", `/guilds/${DEALS_GUILD}/channels`)).json ?? []) as any[]);
   const hot = chans.find((c) => /hot-deals/.test(c.name));
   const forums = new Map<string, string>(chans.filter((c) => c.type === 15 && /deals-|freebies/.test(c.name)).map((c) => [c.id, c.name]));
   if (hot) {
