@@ -85,7 +85,7 @@ export function SealedProductView({
                 {/* AEO (2026-12-08): the absolute day the newest listing was read, in the server HTML, so a crawler that runs no
                     script can quote it (CheckedAgo's relative text is drawn only in the browser). formatDayUtc gives the same
                     words on the server and in every browser, so hydration never differs. */}
-                {checkedDay ? <>{" · Prices checked "}<span data-checked-date="">{checkedDay}</span>{" "}</> : " · Prices "}
+                {checkedDay ? <>{" · Prices checked "}<span data-checked-date="">{checkedDay}</span>{" · "}</> : " · Prices "}
                 <CheckedAgo iso={checkedAt} />
               </>
             )}
