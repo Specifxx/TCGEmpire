@@ -12,6 +12,10 @@ on:
         description: "1 prints the posts without sending"
         required: false
         default: "0"
+      repost:
+        description: "1 deletes the bot's round posts that still show a raw tracked link, then posts them again"
+        required: false
+        default: "0"
 
 permissions:
   contents: read
@@ -33,4 +37,5 @@ jobs:
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DRY: ${{ inputs.dry || '0' }}
+          REPOST: ${{ inputs.repost || '0' }}
         run: npx -y tsx scripts/discord-giveaways.ts
