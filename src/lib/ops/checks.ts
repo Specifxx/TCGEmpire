@@ -525,23 +525,28 @@ export async function scheduledJobs(d: OpsDeps): Promise<CheckResult[]> {
       const done = runs.filter((r) => r.status === "completed" && r.conclusion && !["cancelled", "skipped", "neutral"].includes(r.conclusion));
       const failed = (r?: { conclusion: string | null }) => !!r && r.conclusion !== "success";
       const lastRun = runs[0]!.createdAt;
+      // The staleness clock runs from the last SUCCESSFUL run. A run that fails still has a fresh
+      // createdAt, so measuring from it hid a stopped import: Rift's price import failed every run from
+      // 7 Dec 20:17 UTC (schema sync) and its clock still read as recent (2026-12-08 incident).
+      const lastOk = done.find((r) => r.conclusion === "success")?.createdAt;
+      const basis = lastOk ? new Date(lastOk) : lastRun;
       const since = job.scheduledSince ? new Date(job.scheduledSince) : null;
-      const clockFrom = since && since.getTime() > lastRun.getTime() ? since : lastRun;
+      const clockFrom = since && since.getTime() > basis.getTime() ? since : basis;
       const age = hoursSince(clockFrom, d.now);
       let sev: Severity = "ok";
-      let summary = `Last ran ${humanAge(hoursSince(lastRun, d.now))} ago${done[0] ? ` (${done[0].conclusion})` : ""}${clockFrom !== lastRun ? "; its first scheduled run is due" : ""}.`;
+      let summary = `Last ran ${humanAge(hoursSince(lastRun, d.now))} ago${done[0] ? ` (${done[0].conclusion})` : ""}${clockFrom !== basis ? "; its first scheduled run is due" : ""}.`;
       if (failed(done[0]) && failed(done[1])) {
         sev = "crit";
         summary = `Failed the last two times it ran (latest: ${done[0]!.conclusion}).`;
+      } else if (age >= job.staleH * 2) {
+        sev = "crit";
+        summary = `Has not succeeded for ${humanAge(age)}.`;
       } else if (failed(done[0])) {
         sev = "warn";
         summary = `Its latest run failed (${done[0]!.conclusion}); it will be retried on schedule.`;
-      } else if (age >= job.staleH * 2) {
-        sev = "crit";
-        summary = `Has not run for ${humanAge(age)}.`;
       } else if (age >= job.staleH) {
         sev = "warn";
-        summary = `Has not run for ${humanAge(age)}.`;
+        summary = `Has not succeeded for ${humanAge(age)}.`;
       }
       out.push(
         result(d, {
