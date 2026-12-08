@@ -27395,3 +27395,20 @@ two-line tracking URLs in #announcements, and an announcement naming rooms a lat
   went to 60-100% of market and whose cap went from 8 to 5 a drop the same day (tcgcompare DECISIONS.md, 2026-12-08).
   `discord-say` refuses a raw tracked link (`checkText`): it must be a named link, `[words](<url>)`.
 - **Not changed:** the room layout, the region rooms and the giveaway board (owner's asks of 1 and 7 Dec), and the 3-drops-a-day cap.
+
+## 2026-12-08: TCGplayer links go straight to Impact again (owner: conversion for real people first)
+
+Owner (2026-12-08): "focus on increasing conversion for real human traffic", "lets not worry about bots for now". Every TCGplayer
+link on a page now points at the Impact deep link itself (`partner.tcgplayer.com/c/...?u=<tcgplayer url>&sharedid=<sub id>`), the
+same tag and shared id as before, instead of our own `/out/tcgplayer` first. A buyer now makes one redirect fewer (two before:
+our function, then Impact). `/out/tcgplayer` stays deployed, unchanged, for links already on cached pages and shared posts.
+
+Why the hop went: it was not stopping the flood. Impact counted 45,000 to 88,000 TCGplayer clicks a day from 1 to 7 December
+(about 100 to 2,500 a day before 25 November) while our route was in place, because the bot rules untag only a declared crawler
+or a script's TLS (2026-11-22, "Bot rules never untag a real person"). So the hop cost every person a redirect and bought little.
+It was not the cause of the earnings drop either: Impact orders held at 7.5 a day on 1-6 December against 7.6 a day on 15-24
+November (with the hop) and 4.8 a day on 1-14 November (without it); the drop is the end of TCGplayer's Black Friday sale
+(25-30 November: 75 orders, US$23,600 of sales).
+
+Risk accepted by the owner: declared crawlers that follow links now reach Impact as our clicks. If Impact or TCGplayer raise
+click quality, put the hop back (one line in `affiliate.ts`) and add a Vercel Firewall rate limit on `/out/*`.
