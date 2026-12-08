@@ -111,6 +111,14 @@ def pct(now, then):
 
 MOVE_CAP = 25  # a 7-day move above this is one store's listing, not the market: say so, don't print it
 
+def bar(p):
+    """Signed 7-day change as text plus a bar scaled to MOVE_CAP (over the cap: text only, no bar)."""
+    if p is None or abs(p) > MOVE_CAP: return "n/a"
+    w = min(abs(p) / MOVE_CAP, 1) * 120
+    col = "#34d17e" if p >= 0 else "#ff6b6b"
+    side = f'<span style="display:inline-block;width:120px;height:14px;background:#1a1812;vertical-align:middle;margin-left:12px;position:relative"><span style="position:absolute;top:0;{"left:60px" if p>=0 else "right:60px"};width:{w/2:.0f}px;height:14px;background:{col}"></span></span>'
+    return f'{p:+.1f}%{side}'
+
 def arrow(p):
     if p is None: return "n/a", "flat"
     if abs(p) > MOVE_CAP: return "moved sharply, checking", "flat"
@@ -136,7 +144,7 @@ def build(root, out, sets):
     trs = "".join(
         f'<tr><td>{html.escape(x["name"])} <span style="color:#9a9385;font-size:22px">{x["code"]}</span></td>'
         f'<td class="num">{usd(x["box"])}</td>'
-        f'<td class="num {arrow(x["chg"])[1]}">{("%+.1f%%" % x["chg"]) if x["chg"] is not None and abs(x["chg"]) <= MOVE_CAP else "n/a"}</td>'
+        f'<td class="num {arrow(x["chg"])[1]}">{bar(x["chg"])}</td>'
         f'<td class="num">{x["stores"]}</td></tr>' for x in shown)
     body = (f'<h1>Riftbound booster boxes</h1><p class="sub">Cheapest in-stock US box, change over 7 days, '
             f'and how many US stores have it in stock</p>'
