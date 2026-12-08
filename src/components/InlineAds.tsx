@@ -7,6 +7,8 @@ import { useCountry } from "./CountryProvider";
 import { affiliateUrl, ebaySearchUrl } from "@/lib/affiliate";
 import { inlinePicksUrl } from "@/lib/inline-picks-url";
 import { railTiles, TCG_SEARCH, type MiniData, type Tile } from "./PhoneDockAds";
+/** = GutterAds GUTTER_MIN (kept here, not imported: GutterAds imports this file). tests/phone-tcg-ads.test.ts pins them equal. */
+export const PHONE_TCG_UNTIL = 1440;
 
 // The two big ad banners (owner, 2026-11-14: "separate big ad banners for TCGplayer and eBay", replacing the one mixed block of
 // 2026-11-13): one banner for eBay and one for TCGplayer, side by side from lg and stacked below it, each with its own "Ad" label, a
@@ -91,7 +93,7 @@ function Banner({ brand, headline, cta, ctaHref, ctaRetailer, tiles, retailer, n
 export const INLINE_ADS_ON = false;
 
 export function InlineAds(props: { setCode?: string; pageType: string; className?: string; arm?: string }) {
-  if (!INLINE_ADS_ON) return null;
+  if (!INLINE_ADS_ON) return PHONE_TCG_ON ? <PhoneTcgAds pageType={props.pageType} className={props.className} /> : null;
   return <InlineAdsOn {...props} />;
 }
 
@@ -144,5 +146,85 @@ function InlineAdsOn({ setCode = "", pageType, className = "", arm = "" }: { set
         country={country}
       />
     </div>
+  );
+}
+
+// The phone TCGplayer strip (owner, 2026-12-08: "TCGplayer earnings have dropped … the ads aren't showing on mobile phone"). The side
+// rails (GutterAds) need GUTTER_MIN px, so phones, tablets and small laptops saw no TCGplayer ad at all once the banners and the dock
+// went off on 2026-12-03. Under GUTTER_MIN this renders, in the banners' own mount points (below the page's content, never above it):
+//
+//   • ONE TCGplayer block: SEALED products on TCGplayer, most popular first (the rails' own picks, lib/sealed-tcg-picks.ts, /api/mini-picks
+//     with no set, the same CDN-held answer the rails read), up to PHONE_TCG_MAX, scrolling sideways, and a "Browse on TCGplayer" button.
+//   • Small "Ad" label; rel sponsored through OutboundLink; tagged tcg_phone, retailer tcgplayer_phone, surface phone_tcg_ads, so its
+//     clicks read on their own (read 22 Dec: tcgplayer_phone buy_click per 1,000 narrow visitors).
+//   • Not a pop-up, not fixed, never over the page, no prompt. Its height is reserved in the server HTML (an empty box, no content, no
+//     SEO change) and hidden from GUTTER_MIN up by CSS, so nothing moves (CLS 0). Browser only: nothing is fetched on a wide window.
+//   • TCGplayer only: no eBay, no Amazon. Shown to everyone, Premium members included (owner, 2026-12-02).
+export const PHONE_TCG_ON = true;
+export const PHONE_TCG_MAX = 8;
+/** The block's height: padding 24 + head 40 + gap 10 + tiles 164 + gap 6 + note 14. */
+export const PHONE_TCG_H = 262;
+
+/** The strip's tiles: sealed TCGplayer picks with a photo, most popular first, tagged tcg_phone; none when fewer than two. Pure. */
+export function phoneTcgTiles(data: MiniData, country: string): Tile[] {
+  const tcg = railTiles(data, country, "phone").tcg.filter((t) => t.image);
+  return tcg.length >= 2 ? tcg.slice(0, PHONE_TCG_MAX) : [];
+}
+
+function PhoneTcgAds({ pageType, className = "" }: { pageType: string; className?: string }) {
+  const { country } = useCountry();
+  const [narrow, setNarrow] = useState<boolean | null>(null);
+  const [data, setData] = useState<MiniData | null | undefined>(undefined);
+  useEffect(() => {
+    if (document.documentElement.matches(".capacitor-native")) return setNarrow(false);
+    const mq = window.matchMedia(`(min-width: ${PHONE_TCG_UNTIL}px)`);
+    const update = () => setNarrow(!mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  useEffect(() => {
+    if (!narrow) return;
+    let live = true;
+    load("").then((d) => live && setData(d));
+    return () => {
+      live = false;
+    };
+  }, [narrow]);
+  const tiles = data ? phoneTcgTiles(data, country) : [];
+  if (narrow === false || data === null || (data && tiles.length === 0)) return null;
+  const box = `phone-tcg-ads min-[1440px]:hidden ${className}`;
+  if (!data) return <div className={box} style={{ height: PHONE_TCG_H }} aria-hidden="true" />;
+  const pt = `phone-${pageType}`;
+  return (
+    <aside data-ad="" aria-label="Ad: Riftbound sealed on TCGplayer" className={`${box} card-surface flex min-w-0 flex-col overflow-hidden p-3`} style={{ height: PHONE_TCG_H }}>
+      <div className="flex h-10 shrink-0 items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="flex items-center gap-1.5">
+            <span className="text-[10px] leading-3 text-slate-500">Ad</span>
+            <span className="text-sm font-bold tracking-tight text-white">Popular sealed on TCGplayer</span>
+          </p>
+          <p className="truncate text-[11px] text-slate-400">Most popular first · TCGplayer prices{country !== "US" ? " in US$" : ""}</p>
+        </div>
+        <OutboundLink href={affiliateUrl(TCG_SEARCH, "tcg_phone", `/${pt}`)} retailer="tcgplayer_phone" country={country} pageType={pt} surface="phone_tcg_ads" className="shrink-0 whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-ink-950 hover:bg-slate-200">
+          Browse →
+        </OutboundLink>
+      </div>
+      <ul role="list" className="mt-2.5 flex h-[164px] shrink-0 snap-x gap-3 overflow-x-auto overflow-y-hidden">
+        {tiles.map((t, i) => (
+          <li key={`phone-${t.key}`} className="w-[112px] shrink-0 snap-start">
+            <OutboundLink href={t.href} retailer="tcgplayer_phone" country={country} cardId={t.cardId} cardName={t.name} price={t.cents / 100} pageType={pt} surface="phone_tcg_ads" className="group flex h-full flex-col" aria-label={`${t.name}, ${t.price}, on TCGplayer (sponsored)`}>
+              <span className="relative block h-[104px] w-full overflow-hidden rounded-md bg-white/5">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={t.image!} alt="" aria-hidden="true" width={112} height={104} loading={i < 3 ? "eager" : "lazy"} decoding="async" className="absolute inset-0 h-full w-full object-contain" />
+              </span>
+              <span className="mt-1 line-clamp-2 block h-8 text-[11px] font-semibold leading-4 text-slate-200 group-hover:text-white">{t.name}</span>
+              <span className="num block h-[18px] truncate text-sm font-bold leading-[18px] text-white">{t.price}</span>
+            </OutboundLink>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-auto h-3.5 truncate text-[10px] leading-[14px] text-slate-500">Affiliate links: RiftCompare may earn a commission.</p>
+    </aside>
   );
 }
