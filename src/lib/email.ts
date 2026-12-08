@@ -85,13 +85,14 @@ export interface SendEmailExtras {
 // (/admin/premium-offer). Only that campaign is let through; the newsletter, digests, welcome, release-day,
 // win-back and checkout-recovery mail stay off (DECISIONS.md, 2026-11-22). It keeps its opt-out link,
 // List-Unsubscribe headers and the announcement opt-out list.
-export type MarketingCampaign = "premium-offer" | "watch-recap" | "premium-gift-pass" | "weekly-drop";
+export type MarketingCampaign = "premium-offer" | "watch-recap" | "premium-gift-pass" | "weekly-drop" | "premium-rise";
 // Bill, 2026-11-22 (decision card): "Yes, send it" for the one-off watchlist recap to dormant accounts.
 // Bill, 2026-11-27: "send like batches separately per website to all of these registered users who aren't premium … give them
 // like a 3-day pass" (lib/premium-gift-pass.ts; it stops sending by itself on 1 Dec 2026).
 // Bill, 2026-12-03: "lets do all of this then and implement and deploy" for the weekly price-drop email to the owned list
 // (lib/weekly-drop.ts; accounts and newsletter subscribers who have not opted out).
-export const MARKETING_ALLOWED: ReadonlySet<MarketingCampaign> = new Set(["premium-offer", "watch-recap", "premium-gift-pass", "weekly-drop"]);
+// Bill, 2026-12-08: the one-off "Premium rises on 1 January 2027" note to non-Premium members (lib/premium-rise-email.ts).
+export const MARKETING_ALLOWED: ReadonlySet<MarketingCampaign> = new Set(["premium-offer", "watch-recap", "premium-gift-pass", "weekly-drop", "premium-rise"]);
 
 // Bill, 2026-11-09: email is for accounts, billing and the alerts people asked for. Every promotional,
 // news or announcement send passes `marketing: true` and is refused here, whichever provider carries it.
@@ -2067,6 +2068,50 @@ export function buildPremiumWinbackEmail(opts: PremiumWinbackEmailOpts): { subje
 export async function sendPremiumWinbackEmail(to: string, opts: PremiumWinbackEmailOpts): Promise<boolean> {
   const { subject, html } = buildPremiumWinbackEmail(opts);
   return opts.via === "resend" ? sendEmail(to, subject, html, { marketing: true, unsubUrl: opts.unsubUrl }) : sendEmailBrevo(to, subject, html, { marketing: true, unsubUrl: opts.unsubUrl });
+}
+
+// One-off note to non-Premium members (Bill, 2026-12-08): Premium's price rises on 1 January 2027. Plain facts,
+// no countdown, no pressure beyond the real date. Existing subscribers are never re-priced; the copy says so.
+export interface PremiumRiseEmailOpts {
+  displayName: string;
+  premiumUrl: string;
+  unsubUrl: string;
+}
+
+export function premiumRiseSubject(): string {
+  return "Premium's price rises on 1 January 2027";
+}
+
+export function buildPremiumRiseEmail(opts: PremiumRiseEmailOpts): { subject: string; heading: string; html: string; text: string } {
+  const first = opts.displayName.includes("@") ? "" : (opts.displayName.trim().split(/\s+/)[0] ?? "");
+  const greeting = first ? `Hi ${escapeHtml(first)},` : "Hi there,";
+  const heading = "Premium's price is going up on 1 January 2027";
+  const inner = `
+    <tr><td style="padding:8px 32px 4px;font-size:14px;line-height:1.6;color:#b8c0cc">${greeting}</td></tr>
+    <tr><td style="padding:4px 32px 4px;font-size:14px;line-height:1.6;color:#b8c0cc">
+      From 1 January 2027, RiftCompare Premium is US$5.99 a month or US$49.99 a year for new subscribers. It is US$4.99 a month
+      or US$39.99 a year today.
+    </td></tr>
+    <tr><td style="padding:4px 32px 8px;font-size:14px;line-height:1.6;color:#b8c0cc">
+      If you're thinking about Premium, subscribing before then keeps US$4.99 a month for as long as you stay subscribed.
+      Nothing changes for anyone who already subscribes: existing subscribers are never re-priced. There is no contract, and you can cancel from your account page.
+    </td></tr>
+    <tr><td style="padding:4px 32px 24px"><a href="${opts.premiumUrl}" style="display:inline-block;background:#1ea65c;color:#1e3043;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px">See Premium</a></td></tr>`;
+  const text = [
+    `${first ? `Hi ${first},` : "Hi there,"}`,
+    "",
+    "From 1 January 2027, RiftCompare Premium is US$5.99 a month or US$49.99 a year for new subscribers. It is US$4.99 a month or US$39.99 a year today.",
+    "",
+    "If you're thinking about Premium, subscribing before then keeps US$4.99 a month for as long as you stay subscribed. Existing subscribers are never re-priced. There is no contract, and you can cancel from your account page.",
+    "",
+    opts.premiumUrl,
+  ].join("\n");
+  return { subject: premiumRiseSubject(), heading, html: emailShell(heading, inner, announcementFooter(opts.unsubUrl)), text };
+}
+
+export async function sendPremiumRiseEmail(to: string, opts: PremiumRiseEmailOpts): Promise<boolean> {
+  const { subject, html, text } = buildPremiumRiseEmail(opts);
+  return sendEmailBrevo(to, subject, html, { text, marketing: true, campaign: "premium-rise", unsubUrl: opts.unsubUrl });
 }
 
 // Sent once on first signup so subscribers hear from us immediately (and get the

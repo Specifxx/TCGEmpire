@@ -1,0 +1,46 @@
+name: Premium rise email batch
+
+# Sends ONE batch of the "Premium rises on 1 January 2027" note to non-Premium members
+# (src/lib/premium-rise-email.ts) through the site's own /api/cron/premium-rise-email route.
+# Dispatch only, never scheduled. Dry run by default; each batch is idempotent (a Counter row per
+# user, written after a successful send), so a rerun never emails the same member twice.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Accounts in this batch (at most 300)"
+        type: string
+        default: "90"
+      dry:
+        description: "1 = count only, 0 = send"
+        type: choice
+        options: ["1", "0"]
+        default: "1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: premium-rise-email-send
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Ask the site to send one batch
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          SITE: ${{ vars.SITE_URL || 'https://riftcompare.com' }}
+          LIMIT: ${{ inputs.limit }}
+          DRY: ${{ inputs.dry }}
+        run: |
+          set -u
+          if [ -z "${CRON_SECRET:-}" ]; then echo "CRON_SECRET is not set"; exit 1; fi
+          code=$(curl -sS -o /tmp/rise.json -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "$SITE/api/cron/premium-rise-email?limit=$LIMIT&dry=$DRY")
+          echo "HTTP $code"
+          cat /tmp/rise.json; echo
+          [ "$code" = "200" ]
