@@ -62,7 +62,22 @@ export const COST_CATEGORY = "Creators";
 export const CLIPPER_INTAKE_SHARE = 0.9;
 
 // One line per signed creator. A deal is added only after the creator says yes in writing.
-export const CREATOR_DEALS: readonly CreatorDeal[] = [];
+export const CREATOR_DEALS: readonly CreatorDeal[] = [
+  // Gretta, Instagram, MTG Compare: written yes with PayPal 8 Dec 2026 (IG inbox); link sent 5 Dec.
+  {
+    id: "gretta",
+    handle: "@gather.with.greynzz",
+    platform: "Instagram",
+    sites: ["MTG Compare"],
+    utmCampaign: "gatherwithgreynzz",
+    start: "2026-12-05",
+    rateCents: DEFAULT_RATE_CENTS,
+    trialCapCents: DEFAULT_TRIAL_CAP_CENTS,
+    currency: "AUD",
+    status: "trial",
+    kind: "creator",
+  },
+];
 
 export const markOf = (d: Pick<CreatorDeal, "utmCampaign">): string => creatorMark(d.utmCampaign) ?? "";
 
