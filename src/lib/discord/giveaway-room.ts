@@ -41,7 +41,7 @@ export function boardText(now: Date, list: Giveaway[] = GIVEAWAYS): string {
   const open = openGiveaways(now, list);
   const lines = ["🎁 **Every open giveaway**", ""];
   if (!open.length) lines.push("None open right now. New rounds are announced here.");
-  for (const g of open) lines.push(`**${site(g).name}** · ${g.prizeShort} · closes ${ts(g.closesAt, "R")}\n<${giveawayLink(g, null)}>`);
+  for (const g of open) lines.push(`**${site(g).name}** · ${g.prizeShort} · closes ${ts(g.closesAt, "R")} · [enter](<${giveawayLink(g, null)}>)`);
   lines.push(
     "",
     `💜 **In this server? +${DISCORD_POINTS} points in each one.** Type \`/giveaway\` in any room here and tap the giveaway's button: the points land on your entry. Free, once per giveaway.`,
@@ -57,7 +57,7 @@ function openPost(g: Giveaway): Post {
     content: [
       `🎉 **New giveaway on ${site(g).name}: ${g.prizeShort}**`,
       `${g.prize}. Free to enter until ${ts(g.closesAt)}, drawn ${g.drawOn}.`,
-      `Type \`/giveaway\` here for your +${DISCORD_POINTS} Discord points, then enter: <${giveawayLink(g, null)}>`,
+      `Type \`/giveaway\` here for your +${DISCORD_POINTS} Discord points, then [enter on ${site(g).name}](<${giveawayLink(g, null)}>).`,
     ].join("\n"),
     embed: { title: g.title.slice(0, 250), url: giveawayLink(g, null), color: 0xf59e0b, thumbnail: { url: g.imageUrl }, footer: { text: `${site(g).name} · free to enter, no purchase necessary` } },
   };
@@ -66,7 +66,7 @@ function openPost(g: Giveaway): Post {
 function lastCallPost(g: Giveaway): Post {
   return {
     mark: `-# gw:last:${g.key}`,
-    content: `⏰ **Last day: ${g.prizeShort} on ${site(g).name}** closes ${ts(g.closesAt, "R")}. Check in today, and run \`/giveaway\` here if you haven't added your +${DISCORD_POINTS} Discord points yet: <${giveawayLink(g, null)}>`,
+    content: `⏰ **Last day: ${g.prizeShort} on ${site(g).name}** closes ${ts(g.closesAt, "R")}. Check in today, and run \`/giveaway\` here if you haven't added your +${DISCORD_POINTS} Discord points yet: [enter on ${site(g).name}](<${giveawayLink(g, null)}>).`,
   };
 }
 
