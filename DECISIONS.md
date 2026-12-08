@@ -27364,3 +27364,19 @@ no date. November's update was found eight days late, by hand (18 Nov), and TCG 
 - **`docs/core-update-playbook.md`** is the one page for before, during and after: the checklist every site is held to, the
   thresholds, the first two weeks, what NOT to do (no changes during a rollout, no indexing requests for a quality verdict, no
   URL changes, no padding), and the ordered recovery kit. `docs/CURRENT-STATE.md` links it.
+
+## 2026-12-08 — Premium rises to $5.99 a month or $49.99 a year from 1 January 2027
+
+- **Decision (owner, Bill, 8 Dec, on a decision card):** Premium goes from $4.99/mo or $39.99/yr to **$5.99/mo or $49.99/yr
+  for new subscribers from 1 January 2027, 00:00 Sydney** (`PREMIUM_RISE_CUTOVER_MS`, 2026-12-31 13:00 UTC). Existing
+  subscribers keep what they pay; nothing re-prices them (checkout still creates only new subscriptions).
+- **Why $5.99:** a modest step that stays under Collectr's $7.99 a month and keeps the 14-day card trial that converted
+  when Premium was last at $4.99. The $6.99 and keep-current options were the alternatives on the card.
+- **What the code does now:** `PREMIUM_NEXT_PRICE_AMOUNT` defaults to $5.99 and `PREMIUM_NEXT_ANNUAL_AMOUNT` to $49.99.
+  The existing announcement (/premium banner, Premium dialog, lock-in copy) shows only before the cutover, then retires
+  itself. Copy names the real date, which the earlier "no date" rule did not allow because there was no decided one.
+- **Not in this repo, still to do before 1 January (owner or a Stripe-keyed run):** create the $5.99 and $49.99 recurring
+  Stripe Prices, repoint `STRIPE_PREMIUM_PRICE_ID` and `STRIPE_PREMIUM_ANNUAL_PRICE_ID` at them, and put the $4.99 Prices in
+  `STRIPE_PREMIUM_LEGACY_PRICE_IDS`. Then bump `PREMIUM_PRICE_AMOUNT` and `PREMIUM_ANNUAL_AMOUNT` to match. Until the
+  repoint, new subscribers are still charged $4.99, so the announcement is only true once that is done.
+- **Sister sites:** OpCompare keeps its own Premium constants in `src/lib/plans.ts`, which this change does not touch yet.
