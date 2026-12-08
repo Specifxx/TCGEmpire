@@ -27489,3 +27489,16 @@ The on-page card strips (`TcgplayerPicks`) still show chase cards: they are not 
 Follow-up to the entry above (owner: "most popular first"): the rails' order is now page views + buy clicks × CLICK_WEIGHT from
 data/demand.json, highest first. The home-rank value (price, stock, newness) only breaks ties and orders products nobody has viewed
 yet, so a dear or new product no longer jumps a more viewed one.
+
+## 2026-12-08: A TCGplayer sealed strip on phones
+
+Owner: "TCGPlayer earnings have dropped and I think it's because the ads aren't showing on mobile phone … show more TCGPlayer ads on
+mobile". True for the ad blocks: the side rails (GutterAds) need 1440px, and the in-page banners and the phone dock went off on
+2026-12-03, so under 1440px a visitor saw TCGplayer only in price rows and the quick view. (The 8 Dec Impact read still says most of
+the drop is the end of TCGplayer's Black Friday sale.) Now, while `INLINE_ADS_ON` is false, every InlineAds mount (home, set hub, card,
+sealed, browse, and the layout zone; all below the page's content) renders `PhoneTcgAds` under 1440px: one TCGplayer block of the
+rails' own sealed picks (`/api/mini-picks` with no set, most popular first), up to eight, a small "Ad" label, "Browse →", tagged
+`tcg_phone` / retailer `tcgplayer_phone` / surface `phone_tcg_ads`. Its height is reserved in the server HTML (empty box, hidden from
+1440px by CSS), so CLS stays 0; nothing is fetched on a wide window; no eBay, no Amazon, nothing fixed. Off switch `PHONE_TCG_ON`.
+Read 22 Dec: tcgplayer_phone buy_click per 1,000 narrow visitors against the 3 Dec bar (2 clicks per 100 viewers or A$20 a week);
+switch it off if it misses. `tests/phone-tcg-ads.test.ts`.

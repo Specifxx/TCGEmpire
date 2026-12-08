@@ -198,6 +198,7 @@ export function OutboundLink({
     | "ebay_picks"
     | "tcg_strip"
     | "inline_ads"
+    | "phone_tcg_ads"
     | "gutter_ads"
     | "ad_dock"
     | "ebay_carousel"
