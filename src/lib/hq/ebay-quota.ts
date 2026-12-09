@@ -123,9 +123,9 @@ export const KEYSETS: Keyset[] = [
   },
   {
     id: "cyberpunk",
-    label: "Cyberpunk app (Motor, Bandai, Cyberpunk)",
+    // MotorCompare paused 2026-12-09 (owner: cut the sites that aren't earning): its 3,300 calls are unspent, not moved.
+    label: "Cyberpunk app (Bandai, Cyberpunk)",
     sites: [
-      { key: "motor", label: "MotorCompare", cap: 3300, source: { ...raw("motorcompare", "data/public/meta.json"), parse: parseMeta } },
       { key: "bandai", label: "BandaiCompare", cap: 1000, source: { ...raw("bandaicompare", "data/state/ebay-usage.json"), parse: parseUsage } },
       { key: "cyberpunk", label: "Cyberpunk Compare", cap: 600, source: { ...raw("cyberpunkcompare", "data/state/ebay-usage.json"), parse: parseUsage } },
     ],
@@ -151,10 +151,10 @@ export const KEYSETS: Keyset[] = [
   },
   {
     id: "ce",
-    label: "Compare Empire app (Compare Empire, SportsCardCompare)",
+    // SportsCardCompare paused 2026-12-09 (owner): its 1,400 calls are unspent, not moved.
+    label: "Compare Empire app (Compare Empire)",
     sites: [
       { key: "ce", label: "Compare Empire", cap: 2900, source: { ...raw("compareempiretake2", "data/ebay-status.json"), parse: parseCeStatus } },
-      { key: "wax", label: "SportsCardCompare", cap: 1400, source: null },
     ],
   },
   {

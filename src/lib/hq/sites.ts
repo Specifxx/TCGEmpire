@@ -91,13 +91,6 @@ export const HQ_SITES: HqSite[] = [
   { key: "figure", label: "FigureCompare", url: "https://figurecompare.com", host: "figurecompare.com", repo: "figurecompare", tags: ["figure"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
   { key: "ky", label: "KaeYoung", url: "https://kaeyoung.com", host: "kaeyoung.com", repo: "kaeyoung", tags: ["ky"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
   { key: "sc", label: "ScentCompare", url: "https://scentcompare.app", host: "scentcompare.app", repo: "scentcompare", tags: ["sc"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
-  // Idle since 2026-11-19 (owner): both imports run weekly, on Mondays, so a job is late only after eight days.
-  { key: "wax", label: "SportsCardCompare", url: "https://sportscardcompare.com", host: "sportscardcompare.com", repo: "waxcompare", tags: ["wax"], monitor: null,
-    jobs: [
-      { file: "sealed-import.yml", label: "Sealed price import", maxAgeH: 192 },
-      { file: "ebay-import.yml", label: "eBay import", maxAgeH: 192 },
-    ],
-  },
   {
     key: "cc",
     label: "CamCompare",
@@ -125,7 +118,8 @@ export const HQ_SITES: HqSite[] = [
   { key: "trd", label: "TCG Release Dates", url: "https://tcgreleasedates.com", host: "tcgreleasedates.com", repo: "tcgreleasedates", owner: "compare-empire", tags: ["trd"], monitor: null,
     jobs: [{ file: "sync.yml", label: "Daily prices", maxAgeH: 26 }],
   },
-  { key: "motor", label: "MotorCompare", url: "https://motorcompare.app", host: "motorcompare.app", repo: "motorcompare", tags: ["motor"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
+  // MotorCompare and SportsCardCompare are PAUSED (owner, 2026-12-09: "cut the sites that aren't earning"): their Vercel
+  // projects are paused, domains kept, repos untouched, so HQ no longer watches them. Put a row back to unpause.
   // A private repository: Actions runs cannot be read with RiftCompare's token, so only its home page is probed.
   { key: "ce", label: "Compare Empire", url: "https://compareempire.com", host: "compareempire.com", repo: "compareempiretake2", tags: ["ce"], monitor: null, jobs: [] },
 ];

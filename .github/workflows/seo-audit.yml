@@ -36,8 +36,7 @@ jobs:
           - https://figurecompare.com
           - https://kaeyoung.com
           - https://scentcompare.app
-          - https://sportscardcompare.com
-          - https://motorcompare.app
+          # sportscardcompare.com and motorcompare.app: paused 2026-12-09 (owner), not audited.
           - https://www.camcompare.app
           - https://compareempire.com
           - https://tcgprices.app

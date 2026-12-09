@@ -26,8 +26,7 @@ const SITES: { host: string; canonicalHost: string }[] = [
   { host: "scentcompare.app", canonicalHost: "scentcompare.app" },
   { host: "camcompare.app", canonicalHost: "www.camcompare.app" },
   { host: "compareempire.com", canonicalHost: "compareempire.com" },
-  { host: "sportscardcompare.com", canonicalHost: "sportscardcompare.com" },
-  { host: "motorcompare.app", canonicalHost: "motorcompare.app" },
+  // sportscardcompare.com and motorcompare.app: paused 2026-12-09 (owner), not checked.
 ];
 
 const UA_MOBILE =

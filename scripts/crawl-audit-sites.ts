@@ -37,8 +37,7 @@ const ALL = [
   "https://kaeyoung.com",
   "https://tcgprices.app",
   "https://scentcompare.app",
-  "https://sportscardcompare.com",
-  "https://motorcompare.app",
+  // sportscardcompare.com and motorcompare.app: paused 2026-12-09 (owner).
   "https://cyberpunkcompare.com",
   "https://tcgsinglesdb.com",
   "https://brickcompare.app",

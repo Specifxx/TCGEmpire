@@ -60,8 +60,7 @@ export const HISTORY_DAYS = 21;
 export const TARGETS: { host: string; repo: string }[] = [
   { host: "kaeyoung.com", repo: "Specifxx/Kaeyoung" },
   { host: "scentcompare.app", repo: "Specifxx/scentcompare" },
-  { host: "sportscardcompare.com", repo: "Specifxx/waxcompare" },
-  { host: "motorcompare.app", repo: "Specifxx/motorcompare" },
+  // SportsCardCompare and MotorCompare left on 2026-12-09: both Vercel projects are paused (owner: cut non-earning sites).
   { host: "figurecompare.com", repo: "Specifxx/figurecompare" },
   { host: "wargamecompare.com", repo: "Specifxx/wargamecompare" },
   { host: "gundamcompare.com", repo: "Specifxx/GundamCompare" },
