@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { LINE_MAX } from "@/lib/sister-ads/spotlight";
 
 // /admin/sister-ads: start a Store spotlight (lib/sister-ads/spotlight.ts). "Four free weeks" goes live at once with no card;
 // "Offer a paid four weeks (US$49)" makes the store's pay link, to paste into an email.
@@ -29,7 +30,7 @@ export function SpotlightForm({ adminKey }: { adminKey: string }) {
       <div className="mt-2 grid gap-2 sm:grid-cols-2">
         <input name="name" required maxLength={60} placeholder="Store name (Iconic Trading Cards)" className={input} />
         <input name="storeHost" required placeholder="Web address (iconic-tcg.com)" className={input} />
-        <input name="line" maxLength={90} placeholder="Their one line (optional)" className={input} />
+        <input name="line" maxLength={LINE_MAX} placeholder="Their one line (optional)" className={input} />
         <input name="email" type="email" required placeholder="Store email" className={input} />
         <select name="region" required defaultValue="UK" className={input}>
           {["UK", "US", "CA", "AU", "NZ", "EU", "SG"].map((r) => <option key={r}>{r}</option>)}
