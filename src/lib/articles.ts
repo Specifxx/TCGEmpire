@@ -13002,6 +13002,13 @@ Riot Games has turned one audience into a second hit twice — Teamfight Tactics
 
 That doesn't make top-two by 2028 a sure thing, and it's genuinely possible to be wrong about it for any of the reasons above. But it's a bet grounded in a track record Riot has already delivered on twice, not just optimism about a good license — and it's why we think this is one of the more interesting long-term stories in the entire trading card game market right now.`,
   },
+  // PREVIEW-SEASON NOTE (2026-12-09, DECISIONS "Legacy release push"): Google
+  // sends every Legacy query here, so new reveals go in this post first, newest
+  // on top, under "When and where to watch". The day the FIRST Legacy Legend
+  // card is revealed, write /guides/riftbound-legacy-legends on the pattern of
+  // /guides/riftbound-radiance-legends (lib/content/radiance-tier-guides.ts),
+  // tag it "legacy", and add it to the legacy links in app/sets/[set]/page.tsx;
+  // before that it would only repeat this post and the Champion Decks post.
   {
     slug: "riftbound-legacy-spoilers-set-6",
     category: "blog",
