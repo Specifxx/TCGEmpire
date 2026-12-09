@@ -585,3 +585,24 @@ test("Awin programmes: unknown before the token, ok when read today, warn when s
   assert.equal((await ask({ checkedAt: new Date(now.getTime() - 5 * 86_400_000).toISOString(), joined: [] })).severity, "warn");
   assert.equal((await ask({}, 404)).severity, "unknown");
 });
+
+// Paused sites (owner, 2026-12-09) publish no family feed any more: the check never asks for one, so it cannot stay amber for them.
+test("family feeds check: a paused site's feed is not asked for or reported", async () => {
+  const { familyFeedsCheck, PAUSED_FAMILY_SITES } = await import("../src/lib/ops/checks");
+  const { FAMILY_SITES } = await import("../src/lib/family-network");
+  assert.deepEqual([...PAUSED_FAMILY_SITES], ["wax"]);
+  const asked: string[] = [];
+  const r = await familyFeedsCheck(
+    deps({
+      fetch: (async (url: string) => {
+        asked.push(String(url));
+        return new Response("nope", { status: 404 });
+      }) as unknown as OpsDeps["fetch"],
+    }),
+  );
+  const wax = FAMILY_SITES.find((s) => s.id === "wax")!;
+  assert.ok(asked.length > 0);
+  assert.ok(!asked.includes(wax.feed), "the paused site's feed was fetched");
+  assert.doesNotMatch(r.summary, /SportsCardCompare/);
+  assert.match(r.summary, new RegExp(`0 of ${FAMILY_SITES.length - 1} feeds fresh`));
+});

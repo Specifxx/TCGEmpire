@@ -800,6 +800,9 @@ export async function dexcompareIndex(d: OpsDeps): Promise<CheckResult> {
  * missing or older than FEED_MAX_AGE_DAYS silently empties that site's tiles everywhere, so it is a warn
  * (after the rollout week: before 2026-11-06 a site may not have run its first daily job yet).
  */
+/** Family sites whose Vercel project is paused (DECISIONS.md, 2026-12-09). Take one out to unpause it. */
+export const PAUSED_FAMILY_SITES: readonly string[] = ["wax"];
+
 export async function familyFeedsCheck(d: OpsDeps): Promise<CheckResult> {
   const { FAMILY_SITES, fetchFamilyFeeds } = await import("../family-network");
   const id = "data:family-feeds";
@@ -809,8 +812,10 @@ export async function familyFeedsCheck(d: OpsDeps): Promise<CheckResult> {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     return r.json();
   };
-  const ok = await fetchFamilyFeeds(FAMILY_SITES.map((s) => s.id), fetcher, d.now.getTime());
-  const missing = FAMILY_SITES.filter((s) => !ok.some((f) => f.site === s.id)).map((s) => s.name);
+  // Paused sites (owner, 2026-12-09) publish no feed any more: not asked for, so the check does not stay amber for them.
+  const sites = FAMILY_SITES.filter((s) => !PAUSED_FAMILY_SITES.includes(s.id));
+  const ok = await fetchFamilyFeeds(sites.map((s) => s.id), fetcher, d.now.getTime());
+  const missing = sites.filter((s) => !ok.some((f) => f.site === s.id)).map((s) => s.name);
   if (!missing.length) return result(d, { id, area: "data", title, severity: "ok", summary: `All ${ok.length} sites published a fresh feed.` });
   const grace = d.now.getTime() < Date.parse("2026-11-06T00:00:00Z");
   return result(d, {
@@ -818,7 +823,7 @@ export async function familyFeedsCheck(d: OpsDeps): Promise<CheckResult> {
     area: "data",
     title,
     severity: grace ? "ok" : "warn",
-    summary: `${ok.length} of ${FAMILY_SITES.length} feeds fresh; missing or stale: ${missing.join(", ")}. Their tiles are hidden on the sister sites.`,
+    summary: `${ok.length} of ${sites.length} feeds fresh; missing or stale: ${missing.join(", ")}. Their tiles are hidden on the sister sites.`,
     action: 'Tell Claude: "a sister site\'s family feed is missing or stale; check its daily data job\'s Family feed step" and paste this email.',
   });
 }
