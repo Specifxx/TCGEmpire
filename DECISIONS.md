@@ -27663,3 +27663,13 @@ stayed amber for it from the day its last feed turned four days old; `PAUSED_FAM
 (`tests/ops-monitor.test.ts`). And FigureCompare's and CamCompare's `/our-sites` still linked it, landing on Vercel's error page
 (figurecompare #170, Camcompare #164: a `PAUSED` filter on the page, as Compare Empire's network page has). To unpause, also
 take `"wax"` out of those three lists.
+
+## 2026-12-09: FigureCompare paused too, after its eBay deletion endpoint moved to TCG Prices
+
+Owner, 9 Dec: "maybe we can change it if we pause figurecompare" and "make tcgprices hold the account deletion thing". FigureCompare's
+API4 keyset (second eBay account, shared with WargameCompare) had figurecompare.com/api/ebay/marketplace-deletion registered as its
+Marketplace Account Deletion endpoint; it now points at tcgprices.app/api/ebay/account-deletion (same token, checked by hash, test
+notification sent 9 Dec). Then figurecompare's Vercel project was paused (domains kept) and its scheduled workflows disabled.
+Here, as for Motor and SportsCardCompare above: HQ, the eBay quota board (its 2,500 calls are unspent, not moved), live audits,
+Bing submit, GSC coverage and Bluesky posts no longer read it, and the family-feed check skips it (`PAUSED_FAMILY_SITES`).
+The sister-alert and earnings registries keep it. Unpause = resume the Vercel project, enable its workflows, put these rows back.

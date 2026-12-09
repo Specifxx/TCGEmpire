@@ -159,9 +159,9 @@ export const KEYSETS: Keyset[] = [
   },
   {
     id: "api4",
-    label: "Second account (FigureCompare, WargameCompare)",
+    // FigureCompare paused 2026-12-09 (owner): its 2,500 calls are unspent; the account-deletion endpoint is now TCG Prices'.
+    label: "Second account (WargameCompare)",
     sites: [
-      { key: "figure", label: "FigureCompare", cap: 2500, source: { ...raw("figurecompare", "data/public/meta.json"), parse: parseMeta } },
       { key: "wgc", label: "WargameCompare", cap: 2500, source: { ...raw("wargamecompare", "data/ebay.json"), parse: parseCallsByDay } },
     ],
   },

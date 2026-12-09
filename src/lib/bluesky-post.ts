@@ -21,7 +21,7 @@ export const ROTATION: SitePages[] = [
   { name: "MTG Compare", url: "https://mtgcompare.app", pages: ["/us"], blackFriday: "/us/black-friday", tags: ["MTG", "MagicTheGathering"] },
   { name: "Compare Empire", url: "https://compareempire.com", pages: ["/price-report"], blackFriday: "/black-friday", tags: ["Deals"] },
   { name: "Gundam Compare", url: "https://gundamcompare.com", pages: ["/price-report"], blackFriday: "/black-friday", tags: ["GundamCardGame", "TCG"] },
-  { name: "FigureCompare", url: "https://figurecompare.com", pages: ["/price-report"], blackFriday: "/black-friday", tags: ["AnimeFigures", "Nendoroid"] },
+  // FigureCompare: paused 2026-12-09 (owner); a post would link to an error page.
   { name: "DexCompare", url: "https://dexcompare.io", pages: ["/us"], blackFriday: "/us/black-friday", tags: ["PokemonTCG"] },
   { name: "Lorcana Compare", url: "https://lorcanacompare.com", pages: ["/price-report"], blackFriday: "/black-friday", tags: ["Lorcana", "DisneyLorcana"] },
   { name: "CamCompare", url: "https://www.camcompare.app", pages: ["/price-report"], blackFriday: "/black-friday", tags: ["Photography", "Cameras"] },
