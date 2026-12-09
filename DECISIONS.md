@@ -27604,3 +27604,20 @@ sales, more than what they're paying ... in that case, we can probably switch to
   month with the one before it, and that month's visitors were counted for both. A count that cannot be read leaves the sentence
   out; it is never "0 visitors". The count covers product pages only (the listener lives in the spotlight box's component), so
   quick-view clicks are not in it: the store's own analytics will show a little more than we claim, never less.
+
+## Legacy release push: fold into the pages Google already ranks (2026-12-09)
+
+Owner, 9 Dec: "do what we did for Radiance's release ... capture all the SEO for the legacy release in January". Most of the
+Radiance pattern was already built for Legacy (hub on /sets/legacy, /legacy-preorders, six posts, the reveal counter, the daily
+preview-content routine from 11 Dec). Search Console (28 days to 8 Dec) sends every Legacy query to ONE page,
+/blog/riftbound-legacy-spoilers-set-6 (4,546 impressions, pos 6.6, "riftbound legacy spoilers" pos 3.9); /sets/legacy has none
+yet and /legacy-preorders 207 at pos 11.5. So, ahead of the December core update, no new thin page:
+
+- The spoilers post gets the first reveal's time (Sun 13 Dec, 12:30 PT, from Riftbound's own 3 Dec stream schedule) in six
+  time zones, and the hub FAQ gets the same answer.
+- Legacy's Pre-Rift kit contents are public now (distributor sheet JASRB-06RK01-EN: per player 1 region Pre-Rift pack of six
+  versions, 2 Legends, 5 boosters, 2 stamped promos; event kit 18 player kits + a Booster Display). They replace "Riot has not
+  published their contents" on the hub and /legacy-preorders, and become a Legacy section at the top of the existing
+  /guides/riftbound-pre-rift-rules-explained (already 349 impressions for "pre rift" queries) rather than a new page.
+- A Legacy Legends guide (the Radiance Legends pattern) waits for the first revealed Legacy Legend card: before then it would
+  repeat the spoilers and Champion Deck posts. The December preview routine is told to write it on that day.

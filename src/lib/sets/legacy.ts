@@ -83,7 +83,7 @@ export const LEGACY_PRODUCTS: LegacyProduct[] = [
   },
   {
     name: "Pre-Rift kits",
-    detail: "Stores' event kits for Pre-Rift, 22–28 January 2027. Riot has not published their contents",
+    detail: "For the Pre-Rift events of 22–28 January 2027. Each player kit holds 1 region-themed Pre-Rift pack (six versions), 2 Legends, 5 Legacy booster packs and 2 prerelease-stamped promo cards; a store's event kit is 18 player kits plus a Booster Display for prizes",
   },
   {
     name: "Proving Grounds 2nd Edition",
@@ -102,6 +102,14 @@ export const LEGACY_FAQ: LegacyFaq[] = [
   {
     q: "When does Riftbound Legacy release?",
     a: "29 January 2027 worldwide. The first previews are at Convergence Fest in Las Vegas from 13 December 2026, with more in January, and Pre-Rift events run at stores from 22 to 28 January 2027.",
+  },
+  {
+    q: "When is the first Riftbound Legacy reveal?",
+    a: "Sunday 13 December 2026 at 12:30 PT (20:30 UTC; Monday 7:30 am in Sydney), a slot of about fifteen minutes on the main stage at Convergence Fest in Las Vegas, streamed on Riftbound's Twitch, YouTube and TikTok channels. Riot has not said how much it will show; more previews follow in January.",
+  },
+  {
+    q: "What is in a Legacy Pre-Rift kit?",
+    a: "Per the distributor's product sheet, each player kit holds one region-themed Pre-Rift pack (six versions: Noxus, Ionia, Freljord, Bilgewater, Piltover & Zaun and Demacia), two Legends, five Legacy booster packs and two prerelease-stamped promo cards. Stores run Pre-Rift from 22 to 28 January 2027 and set their own entry fees.",
   },
   {
     q: "How many cards are in Riftbound Legacy?",

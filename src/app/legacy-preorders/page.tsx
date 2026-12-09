@@ -80,7 +80,7 @@ const PRODUCTS: { name: string; msrp?: string; detail: string }[] = [
   },
   {
     name: "Pre-Rift kits",
-    detail: "For the Pre-Rift events of 22–28 January 2027. Riot has not published their contents",
+    detail: "For the Pre-Rift events of 22–28 January 2027. Each player kit: 1 region-themed Pre-Rift pack (six versions), 2 Legends, 5 Legacy booster packs and 2 prerelease-stamped promos (distributor sheet)",
   },
 ];
 
