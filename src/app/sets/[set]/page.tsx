@@ -76,7 +76,7 @@ const PRE_RELEASE_LINKS: Record<string, { href: string; label: string }[]> = {
     { href: "/blog/riftbound-legacy-champion-decks", label: "Champion Decks & Proving Grounds 2" },
     { href: "/blog/riftbound-legacy-pack-changes-and-card-templating", label: "How Legacy packs change" },
     { href: "/release-dates", label: "Countdown & release calendar" },
-    { href: "/guides/riftbound-pre-rift-rules-explained", label: "Pre-Rift event rules" },
+    { href: "/guides/riftbound-pre-rift-rules-explained", label: "Legacy Pre-Rift: kit and rules" },
   ],
   // Coming soon since 2026-11-05, hub since 2026-11-24; every link is a page that exists today.
   "the-reckoning": [
