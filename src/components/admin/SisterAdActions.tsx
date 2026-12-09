@@ -3,11 +3,11 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-export function SisterAdActions({ id, status, adminKey }: { id: string; status: string; adminKey: string }) {
+export function SisterAdActions({ id, status, adminKey, offer = false }: { id: string; status: string; adminKey: string; offer?: boolean }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
-  async function act(action: "approve" | "reject" | "end") {
+  async function act(action: "approve" | "reject" | "end" | "withdraw") {
     let reason = "";
     if (action === "reject") {
       const r = window.prompt("Reason shown to the seller (e.g. not a real listing, not allowed):", "");
@@ -41,6 +41,11 @@ export function SisterAdActions({ id, status, adminKey }: { id: string; status: 
       {status === "approved" && (
         <button type="button" disabled={busy} onClick={() => act("end")} className="text-xs text-rose-400 hover:text-rose-300">
           End now
+        </button>
+      )}
+      {offer && (
+        <button type="button" disabled={busy} onClick={() => act("withdraw")} className="text-xs text-rose-400 hover:text-rose-300">
+          Withdraw offer
         </button>
       )}
       {msg && <span className="text-xs text-rose-400">{msg}</span>}

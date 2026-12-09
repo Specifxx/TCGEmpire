@@ -27520,3 +27520,9 @@ to the first three stores), then a views and clicks report and a Stripe link; no
   link (`/api/sister-ads/spotlight/pay?id=`). Opening it makes a Stripe Checkout with the card HELD, or reuses the one already
   open, so two clicks never make two holds; an abandoned Checkout puts the offer back on offer instead of cancelling it.
   Approval charges it and starts it when the store's current weeks end, never overlapping.
+- Review the same day (a second model read the Stripe paths before the first pay link went out). Three holes closed: two clicks
+  at the same moment both kept a Checkout (the claim is now conditional on the row being as it was read, and the loser is handed
+  the winner's Checkout); a link opened again after paying, before the webhook landed, made a second Checkout (a `complete`
+  session now answers "already paid"); and a second hold that still got through, or one paid as the offer was withdrawn, is
+  released in `adPaid`. An offer can now be withdrawn on the admin page ("Withdraw offer"), and a spotlight whose Checkout is
+  open stays listed there.

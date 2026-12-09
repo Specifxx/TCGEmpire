@@ -77,9 +77,18 @@ export async function adPaid(session: Stripe.Checkout.Session): Promise<void> {
     where: { id, status: "awaiting_payment" },
     data: { status: "pending", paymentIntentId: pi, paidAt: new Date() },
   });
-  if (r.count === 0) return;
-  const ad = await prisma.sisterAd.findUnique({ where: { id }, select: { site: true, title: true, weeks: true, destUrl: true, email: true, tier: true, scope: true, amountCents: true } });
+  if (r.count === 0) {
+    // A Store spotlight's pay link can be opened twice at the same moment and both Checkouts paid, or paid in the moment the
+    // offer is withdrawn. The order keeps the hold it recorded; any other hold is released here, so the store never has two
+    // holds for one month or a hold for a withdrawn offer. (A redelivered event carries the recorded hold and is left alone.)
+    const held = await prisma.sisterAd.findUnique({ where: { id }, select: { tier: true, paymentIntentId: true } });
+    if (pi && held?.tier === SPOTLIGHT && held.paymentIntentId !== pi) await stripe().paymentIntents.cancel(pi).catch((e) => console.error("[sister-ads] second spotlight hold not released", id, e));
+    return;
+  }
+  const ad = await prisma.sisterAd.findUnique({ where: { id }, select: { site: true, title: true, weeks: true, destUrl: true, email: true, tier: true, scope: true, amountCents: true, stripeSessionId: true } });
   if (!ad) return;
+  // Paid through an older Checkout of the same pay link: close the newer one so it cannot be paid as well.
+  if (ad.tier === SPOTLIGHT && ad.stripeSessionId && ad.stripeSessionId !== session.id) await stripe().checkout.sessions.expire(ad.stripeSessionId).catch(() => {});
   await notifyOwnerBounded({
     kind: "sister-ad",
     headline: `${siteName(ad.site)}: ${ad.title}`,
@@ -236,32 +245,48 @@ export async function offerSpotlight(sp: SpotlightInput): Promise<{ id: string; 
  * never make two holds. Null when the offer is gone (paid, withdrawn) and the store should be told so.
  */
 export async function spotlightCheckout(id: string): Promise<string | null> {
-  const ad = await prisma.sisterAd.findUnique({ where: { id } });
-  if (!ad || ad.tier !== SPOTLIGHT || ad.amountCents <= 0) return null;
-  if (ad.status === "awaiting_payment" && ad.stripeSessionId) {
-    const open = await stripe().checkout.sessions.retrieve(ad.stripeSessionId).catch(() => null);
-    if (open?.status === "open" && open.url) return open.url;
-  }
-  if (ad.status !== "offered" && ad.status !== "awaiting_payment") return null;
-  const what = `Store spotlight: DexCompare, MTG Compare and OP Compare, four weeks`;
-  const session = await stripe().checkout.sessions.create({
-    mode: "payment",
-    customer_email: ad.email,
-    line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: ad.amountCents, product_data: { name: what, description: ad.title.slice(0, 120) } } }],
-    payment_intent_data: { capture_method: "manual", description: what, metadata: { kind: "sister_ad", adId: ad.id, site: ad.site } },
-    metadata: { kind: "sister_ad", adId: ad.id, site: ad.site },
-    custom_text: { submit: { message: "Your card is only held for now. It is charged when we confirm your four weeks (usually within a day), and released if we can't." } },
-    success_url: `https://dexcompare.io/advertise?ordered=1`,
-    cancel_url: `https://dexcompare.io/advertise?cancelled=1`,
-    expires_at: Math.floor(Date.now() / 1000) + 3600,
-  });
-  // Claim the offer for this session; if another click won the race, use that one's session instead.
-  const r = await prisma.sisterAd.updateMany({ where: { id, status: { in: ["offered", "awaiting_payment"] } }, data: { status: "awaiting_payment", stripeSessionId: session.id } });
-  if (r.count === 0) {
+  // Twice at most: a second pass only after another click won the race for the offer, to hand back that click's Checkout.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const ad = await prisma.sisterAd.findUnique({ where: { id } });
+    if (!ad || ad.tier !== SPOTLIGHT || ad.amountCents <= 0) return null;
+    if (ad.status !== "offered" && ad.status !== "awaiting_payment") return null;
+    if (ad.status === "awaiting_payment" && ad.stripeSessionId) {
+      // Throws when Stripe cannot be asked: better "try again in a minute" than a second Checkout beside one that may be open.
+      const open = await stripe().checkout.sessions.retrieve(ad.stripeSessionId);
+      if (open.status === "open" && open.url) return open.url;
+      // Paid a moment ago and the webhook has not landed yet: never a second hold.
+      if (open.status === "complete") return null;
+    }
+    const what = `Store spotlight: DexCompare, MTG Compare and OP Compare, four weeks`;
+    const session = await stripe().checkout.sessions.create({
+      mode: "payment",
+      customer_email: ad.email,
+      line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: ad.amountCents, product_data: { name: what, description: ad.title.slice(0, 120) } } }],
+      payment_intent_data: { capture_method: "manual", description: what, metadata: { kind: "sister_ad", adId: ad.id, site: ad.site } },
+      metadata: { kind: "sister_ad", adId: ad.id, site: ad.site },
+      custom_text: { submit: { message: "Your card is only held for now. It is charged when we confirm your four weeks (usually within a day), and released if we can't." } },
+      success_url: `https://dexcompare.io/advertise?ordered=1`,
+      cancel_url: `https://dexcompare.io/advertise?cancelled=1`,
+      expires_at: Math.floor(Date.now() / 1000) + 3600,
+    });
+    // Claim the offer for this session, only if the row is still exactly as it was read (same status, same Checkout). If
+    // another click got there first, close ours and go round again to use that click's Checkout.
+    const r = await prisma.sisterAd.updateMany({ where: { id, status: ad.status, stripeSessionId: ad.stripeSessionId }, data: { status: "awaiting_payment", stripeSessionId: session.id } });
+    if (r.count === 1) return session.url ?? null;
     await stripe().checkout.sessions.expire(session.id).catch(() => {});
-    return null;
   }
-  return session.url ?? null;
+  return null;
+}
+
+/** Admin: take back a paid month that is on offer and not paid for (the pay link then says it is no longer on offer). */
+export async function withdrawSpotlight(id: string): Promise<{ ok: true } | { ok: false; error: string }> {
+  const ad = await prisma.sisterAd.findUnique({ where: { id }, select: { tier: true, status: true, stripeSessionId: true } });
+  if (!ad || ad.tier !== SPOTLIGHT || (ad.status !== "offered" && ad.status !== "awaiting_payment")) return { ok: false, error: "Not on offer." };
+  const r = await prisma.sisterAd.updateMany({ where: { id, tier: SPOTLIGHT, status: ad.status }, data: { status: "cancelled", reason: "Offer withdrawn." } });
+  if (r.count === 0) return { ok: false, error: "It changed just now; reload the page." };
+  // Close the open Checkout too. If it was paid in this very moment, adPaid finds the order cancelled and releases the hold.
+  if (ad.stripeSessionId) await stripe().checkout.sessions.expire(ad.stripeSessionId).catch(() => {});
+  return { ok: true };
 }
 
 /** The spotlights one site may draw now (public: no email, no money). */
