@@ -60,3 +60,13 @@ test("DexCompare and MTG Compare publish their eBay spend to the board (Fable re
   assert.equal(site("dex")!.source!.path, "apps/dexcompare-sealed/data/public/ebay-usage.json");
   assert.deepEqual(parseUsage('{"day":"2026-12-09","calls":3980}\n'), { day: "2026-12-09", calls: 3980 });
 });
+
+test("a hold-day keyset is judged on one day at a time: Tuesday's full day beside Monday's weekly run is not red (Fable review 2026-12-09)", () => {
+  const api4 = KEYSETS.find((k) => k.id === "api4")!;
+  const at = new Date("2026-12-16T06:00:00Z");
+  const read = (tcg: [string, number], wgc: [string, number]) =>
+    judgeKeyset(api4, [{ key: "tcgprices", spend: { day: tcg[0], calls: tcg[1] } }, { key: "wgc", spend: { day: wgc[0], calls: wgc[1] } }], at);
+  assert.equal(read(["2026-12-15", 4600], ["2026-12-14", 2500]).severity, "ok", "different days are not added");
+  assert.equal(read(["2026-12-14", 1900], ["2026-12-14", 2500]).severity, "ok", "the hold day: 4,400 together");
+  assert.equal(read(["2026-12-14", 4600], ["2026-12-14", 2500]).severity, "crit", "both full on ONE day is past the limit");
+});
