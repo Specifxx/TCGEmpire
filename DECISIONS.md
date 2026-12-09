@@ -27688,3 +27688,10 @@ notification sent 9 Dec). Then figurecompare's Vercel project was paused (domain
 Here, as for Motor and SportsCardCompare above: HQ, the eBay quota board (its 2,500 calls are unspent, not moved), live audits,
 Bing submit, GSC coverage and Bluesky posts no longer read it, and the family-feed check skips it (`PAUSED_FAMILY_SITES`).
 The sister-alert and earnings registries keep it. Unpause = resume the Vercel project, enable its workflows, put these rows back.
+
+## 2026-12-09: the eBay quota board reads TCG Prices on the second account
+
+FigureCompare is paused and its calls went to TCG Prices (owner, 9 Dec), which now runs its own eBay pass on the second account's
+keyset beside WargameCompare's weekly Monday run. The board's `api4` row reads TCG Prices' `data/state/ebay-usage.json` (Pacific day).
+TCG Prices' cap is 4,600 but it holds 2,800 for Wargame on a Pacific Monday or Tuesday until Wargame has run (`holdDayCap` 1,900),
+so the caps-add-up test counts the hold-day cap.

@@ -98,6 +98,8 @@ export interface QuotaSite {
   source: { repo: string; ref: string; path: string; parse: Parser | ((raw: string, now: Date) => SiteSpend | null) } | null;
   /** Its spend is already counted by another site's reading of the keyset (DexCompare inside OP's "eBay showed"). */
   seenBy?: string;
+  /** Its cap on a day another site of the keyset still has a weekly run due (TCG Prices holds room for WargameCompare's Monday). */
+  holdDayCap?: number;
 }
 
 export interface Keyset {
@@ -164,9 +166,12 @@ export const KEYSETS: Keyset[] = [
   },
   {
     id: "api4",
-    // FigureCompare paused 2026-12-09 (owner): its 2,500 calls are unspent; the account-deletion endpoint is now TCG Prices'.
-    label: "Second account (WargameCompare)",
+    // FigureCompare paused 2026-12-09 (owner); its calls went to TCG Prices, which holds the keyset's deletion endpoint. TCG Prices
+    // spends up to 4,600 a Pacific day but leaves 2,800 for WargameCompare's weekly run until it has spent (tcgcompare
+    // lib/import/ebay-budget.ts), so the two caps add past 5,000 by design and never meet on one day.
+    label: "Second account (TCG Prices, WargameCompare)",
     sites: [
+      { key: "tcgprices", label: "TCG Prices", cap: 4600, holdDayCap: 1900, source: { ...raw("tcgcompare", "data/state/ebay-usage.json"), parse: parseUsage } },
       { key: "wgc", label: "WargameCompare", cap: 2500, source: { ...raw("wargamecompare", "data/ebay.json"), parse: parseCallsByDay } },
     ],
   },
