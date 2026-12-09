@@ -1118,8 +1118,9 @@ export async function refreshEbayMarkets(
   // 2026-11-10 (owner): CA joined the daily markets as a real EBAY_CA search
   // (it was derived from the US pass, at no cost) and SG dropped to one day in
   // seven, in the rotating slot. A day is now FOUR markets: US, AU, CA and one of
-  // UK/EU/SG. The keyset is shared with MTG Compare (1,500 a day); the budget
-  // test models Rift's day against what is left after that share.
+  // UK/EU/SG. The keyset was shared with MTG Compare (1,500 a day) until MTG moved
+  // to the Cyberpunk app (2026-12-09); the budget test still models Rift's day
+  // against what was left after that share, so the plan has 1,500 of headroom.
   const ALWAYS = EBAY_ALWAYS_MARKETS;
   const ROTATING = EBAY_ROTATING_MARKETS;
   const ALL = [...ALWAYS, ...ROTATING, ...EBAY_WEEKLY_MARKETS];

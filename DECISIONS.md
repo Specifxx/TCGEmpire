@@ -27663,3 +27663,18 @@ stayed amber for it from the day its last feed turned four days old; `PAUSED_FAM
 (`tests/ops-monitor.test.ts`). And FigureCompare's and CamCompare's `/our-sites` still linked it, landing on Vercel's error page
 (figurecompare #170, Camcompare #164: a `PAUSED` filter on the page, as Compare Empire's network page has). To unpause, also
 take `"wax"` out of those three lists.
+## eBay calls freed by the pauses go to DexCompare and MTG Compare, one keyset per site (2026-12-09)
+
+Owner: "can we give dexcompare and mtgcompare these spare calls and have their ebay prices update even more frequently please in
+the best strategic way that maximises the quota?" MotorCompare and SportsCardCompare were paused the same day.
+
+Spare on 8-9 Dec: the Cyberpunk app ~4,400 (Cyberpunk ~500, BandaiCompare 0, Motor gone), the Compare Empire app 2,100 (CE 2,900),
+the second account ~2,500-5,000 once FigureCompare pauses (WargameCompare runs Mondays only; the owner gives it to TCG Prices).
+Dex's app (Dex 4,000 + OP ~1,100) and RiftCompare's (Rift spends to the live remaining, MTG 1,500) were full.
+
+A site never uses two eBay applications: the API Licence Agreement 3.3 says "Attempts to circumvent API call limits may result in
+suspension", and pooling keysets behind one site would read as that. So whole sites move instead: MTG Compare to the Cyberpunk app
+(4,200 a day, BandaiCompare 0), OP Compare to the Compare Empire app (EBAY_MAX_CALLS 1,900), which leaves DexCompare its own app
+alone (4,800) and RiftCompare MTG's 1,500. Dex and MTG spend it on four runs a day with a clicked-first pass: the products visitors
+click to buy, most earning first, re-searched about every six hours. The owner's `set-ebay-quota-moves.ps1` swaps the keys and
+raises the caps in one go; until it runs, every cap stays where it was. The quota board (`lib/hq/ebay-quota.ts`) shows the new map.
