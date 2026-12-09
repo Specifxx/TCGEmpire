@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
-import { approveAd, declineApplied, endAd, grantSpotlight, offerSpotlight, rejectAd, startApplied, withdrawSpotlight } from "@/lib/sister-ads/server";
-import { validateSpotlight } from "@/lib/sister-ads/spotlight";
+import { approveAd, declineApplied, endAd, grantSpotlight, offerSpotlight, recordStoreSales, rejectAd, startApplied, withdrawSpotlight } from "@/lib/sister-ads/server";
+import { validateSpotlight, validateStoreSales } from "@/lib/sister-ads/spotlight";
 
 // Approve, reject or end a sister site's paid featured listing (/admin/sister-ads).
 // Same gate as /api/admin/featured.
@@ -22,6 +22,18 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: true, ...(action === "grant_spotlight" ? await grantSpotlight(v.s) : await offerSpotlight(v.s)) });
     } catch (e) {
       console.error("[admin/sister-ads spotlight]", e);
+      return NextResponse.json({ error: "Could not save it" }, { status: 500 });
+    }
+  }
+  // A store's own figure for one month's orders and sales from our traffic (subscription or commission, /admin/earnings).
+  if (action === "record_sales") {
+    const v = validateStoreSales(body);
+    if (!v.ok) return NextResponse.json({ error: v.error }, { status: 400 });
+    try {
+      await recordStoreSales(v.host, v.month, v.salesCents, v.orders);
+      return NextResponse.json({ ok: true });
+    } catch (e) {
+      console.error("[admin/sister-ads sales]", e);
       return NextResponse.json({ error: "Could not save it" }, { status: 500 });
     }
   }
