@@ -5,6 +5,7 @@ import { prisma } from "@/lib/db";
 import { sisterSite } from "@/lib/sister-alerts/sites";
 import { SisterAdActions } from "@/components/admin/SisterAdActions";
 import { SpotlightForm } from "@/components/admin/SpotlightForm";
+import { spotlightStats } from "@/lib/sister-ads/server";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Paid featured listings", robots: { index: false, follow: false } };
@@ -22,7 +23,8 @@ export default async function AdminSisterAdsPage({ searchParams }: { searchParam
   const rows = await prisma.sisterAd
     .findMany({ where: { OR: [{ status: { not: "awaiting_payment" } }, { tier: "spotlight" }] }, orderBy: { createdAt: "desc" }, take: 100 })
     .catch(() => []);
-  const order = (s: string) => (s === "pending" ? 0 : s === "approved" ? 1 : 2);
+  const stats = await spotlightStats(rows.filter((r) => r.tier === "spotlight" && r.status === "approved").map((r) => r.id)).catch(() => new Map<string, { seen: number; clicks: number }>());
+  const order = (s: string) => (s === "pending" || s === "applied" ? 0 : s === "approved" ? 1 : 2);
   rows.sort((a, b) => order(a.status) - order(b.status) || (a.status === "pending" ? a.createdAt.getTime() - b.createdAt.getTime() : 0));
   const date = (d: Date | null) => (d ? d.toLocaleString("en-AU", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Australia/Sydney" }) : "-");
 
@@ -56,6 +58,12 @@ export default async function AdminSisterAdsPage({ searchParams }: { searchParam
                   {r.email} · paid {date(r.paidAt)} · live {date(r.startsAt)} to {date(r.endsAt)}
                   {r.reason ? ` · ${r.reason}` : ""}
                 </p>
+                {stats.get(r.id) && (
+                  <p className="mt-1 text-xs text-slate-300">
+                    Shown {stats.get(r.id)!.seen.toLocaleString("en-US")} times · clicked {stats.get(r.id)!.clicks.toLocaleString("en-US")} times
+                  </p>
+                )}
+                {r.tier === "spotlight" && r.status === "applied" && r.reason && <p className="mt-1 text-xs text-slate-400">Their note: {r.reason}</p>}
                 {r.tier === "spotlight" && (r.status === "offered" || r.status === "awaiting_payment") && (
                   <p className="mt-1 break-all text-xs text-slate-300">Pay link: https://riftcompare.com/api/sister-ads/spotlight/pay?id={r.id}</p>
                 )}

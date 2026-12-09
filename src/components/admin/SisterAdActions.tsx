@@ -7,9 +7,10 @@ export function SisterAdActions({ id, status, adminKey, offer = false }: { id: s
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
-  async function act(action: "approve" | "reject" | "end" | "withdraw") {
+  async function act(action: "approve" | "reject" | "end" | "withdraw" | "start_applied" | "decline_applied") {
     let reason = "";
-    if (action === "reject") {
+    if (action === "start_applied" && !window.confirm("Start this store's four free weeks now? They are emailed their dates.")) return;
+    if (action === "reject" || action === "decline_applied") {
       const r = window.prompt("Reason shown to the seller (e.g. not a real listing, not allowed):", "");
       if (r === null) return;
       reason = r;
@@ -35,6 +36,16 @@ export function SisterAdActions({ id, status, adminKey, offer = false }: { id: s
           </button>
           <button type="button" disabled={busy} onClick={() => act("reject")} className="text-xs text-rose-400 hover:text-rose-300">
             Reject
+          </button>
+        </>
+      )}
+      {status === "applied" && (
+        <>
+          <button type="button" disabled={busy} onClick={() => act("start_applied")} className="rounded bg-emerald-600 px-3 py-1 text-xs font-bold text-white hover:bg-emerald-500">
+            Start four free weeks
+          </button>
+          <button type="button" disabled={busy} onClick={() => act("decline_applied")} className="text-xs text-rose-400 hover:text-rose-300">
+            Decline
           </button>
         </>
       )}

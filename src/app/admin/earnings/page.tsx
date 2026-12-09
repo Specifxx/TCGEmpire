@@ -39,6 +39,7 @@ import {
 } from "@/lib/earnings/creator-deals";
 import { readStored } from "@/lib/earnings/stored";
 import { ManualEarningsForm } from "@/components/admin/ManualEarningsForm";
+import { AdSalesPanel } from "@/components/admin/AdSalesPanel";
 import { loadAmazonClicks } from "@/lib/earnings/amazon-clicks";
 import { CLICK_NETWORKS, NETWORK_LABEL, lastWeeks, loadReportedClicks, networkWeekLines, siteClickRows, trackedFor, trackedSites } from "@/lib/earnings/network-clicks";
 import { AmazonUploadForm } from "@/components/admin/AmazonUploadForm";
@@ -640,6 +641,8 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
           </div>
         </section>
       )}
+      {/* Ad sales to stores and companies (lib/sister-ads), broken out of the Stripe line */}
+      <AdSalesPanel />
       {/* Costs × every range, then profit */}
       <div className="card-surface mt-4 overflow-x-auto rounded-2xl border border-ink-700">
         <table className="w-full min-w-[640px] text-sm">
