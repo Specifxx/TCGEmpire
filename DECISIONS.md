@@ -27633,3 +27633,5 @@ application email keep US$49. Only the owner adds or removes a rate.
 Review (Fable, same day): the rate is read from the table's own keys only and must be whole cents; `offerSpotlight` returns the
 amount its row will charge and the renewal email names that amount, never a second lookup, so the email and Stripe cannot
 disagree; an open offer nobody has opened yet is repriced to today's rate, one with a Checkout already open keeps its own.
+
+Release, 9 Dec: the owner pressed "Yes, urgent release today" for the store spotlight and, at 07:53Z, "lets proceed with everything". Two manual releases (03:27Z, 03:34Z) were skipped by the 12-hour gap (last production build 21:03Z on 8 Dec), so this release carries `[owner-now]`.
