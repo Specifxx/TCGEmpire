@@ -27527,6 +27527,26 @@ to the first three stores), then a views and clicks report and a Stripe link; no
   released in `adPaid`. An offer can now be withdrawn on the admin page ("Withdraw offer"), and a spotlight whose Checkout is
   open stays listed there.
 
+## Store spotlight: sign-up, renewals and earnings (2026-12-09)
+
+Owner, 9 Dec, after Iconic said yes: "get them all set up and for them to pay ... a nice way for future customers, and a strong
+pipeline and ability for these stores to pay, with feedback acknowledged and all the earnings reflected on the earnings dashboard".
+
+- Sign-up and feedback: the Advertise pages of Dex, MTG and OP post to `/api/sister-ads/spotlight/apply` (exact-origin CORS,
+  4 an hour per visitor, honeypot). An application is a SisterAd row with status "applied" (one open per store host); feedback is a
+  Feedback row. Both email the owner (`notifyOwnerBounded`) and send the store an acknowledgement from noreply@riftcompare.com
+  with Reply-To riftcompare@gmail.com, so their answer lands where the team reads it. On /admin/sister-ads an application has
+  "Start four free weeks" (the row is closed and a free spotlight made, which emails the store its dates) or "Decline" (emailed).
+- Real numbers: views (`/spotlight/seen`, once per tab) and clicks (`/spotlight/go`, 302 only to a URL on the store's own host)
+  are counted in Counter rows `spot:seen:<id>` / `spot:click:<id>` while the spotlight is live. Nothing about the visitor is kept.
+- Renewals: `spotlight-lifecycle.yml` (daily 23:40 UTC) calls `/api/cron/spotlight-lifecycle`. Four days before an approved
+  spotlight ends, with nothing booked after it, it makes the paid offer and emails the store its views, clicks and the pay link
+  (US$49 for the next four weeks); nothing renews by itself. A store that has run before is charged and booked as soon as its
+  card is held (`adPaid` → `approveAd`), so the 7-day hold can never lapse waiting for the owner; a first paid booking still
+  waits for the owner's approval. The job is in the ops monitor's JOBS.
+- Earnings: the Stripe line of /admin/earnings already holds ad sales (net of fees). `AdSalesPanel` splits it by kind (store
+  spotlight, ad packages, featured listings) in gross US$, 30 days and all time, labelled as already counted, so nothing is
+  added twice.
 ## 2026-12-09: MotorCompare and SportsCardCompare paused, off every watch list
 
 **Decided (owner, 2026-12-09: "cut the sites that aren't earning us money and pause our spend on them in vercel").** From the

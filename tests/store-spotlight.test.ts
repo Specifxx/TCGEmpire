@@ -45,7 +45,7 @@ test("the admin form refuses what it can't draw", () => {
   assert.equal(validateSpotlight({ storeHost: "", name: "Iconic", region: "UK", email: "a@b.co" }).ok, false);
   assert.equal(validateSpotlight({ storeHost: "iconic-tcg.com", name: "Iconic", region: "UK", email: "nope" }).ok, false);
   const v = validateSpotlight({ storeHost: "iconic-tcg.com", name: "Iconic <b>", line: "x".repeat(200), region: "UK", email: "A@B.CO" });
-  assert.ok(v.ok && !v.s.name.includes("<") && v.s.line!.length === 90 && v.s.email === "a@b.co");
+  assert.ok(v.ok && !v.s.name.includes("<") && v.s.line!.length === 120 && v.s.email === "a@b.co");
 });
 
 test("a paid month bought during the free month starts when the free month ends, never overlapping", () => {
@@ -86,4 +86,39 @@ test("the pay link: one Checkout per offer, no second hold, and an offer can be 
   const gone = src.slice(src.indexOf("export async function adAbandoned"), src.indexOf("function mail"));
   assert.match(gone, /tier: SPOTLIGHT, stripeSessionId: session\.id \}, data: \{ status: "offered"/);
   assert.match(src, /export async function withdrawSpotlight/);
+});
+
+import { RENEWAL_NOTICE_DAYS, goUrl, renewalsDue, validateApplication } from "../src/lib/sister-ads/spotlight";
+
+test("the first store's own line fits whole", () => {
+  const line = "Authenticated real product from a store that reinvests in inspiring the next generation of players & collectors";
+  const v = validateSpotlight({ storeHost: "iconic-tcg.com", name: "Iconic Trading Cards", line, region: "UK", email: "a@b.co" });
+  assert.ok(v.ok && v.s.line === line);
+});
+
+test("the public form: an application needs a store, an address and a market; feedback needs words; only Dex, MTG and OP", () => {
+  const ok = validateApplication({ kind: "apply", storeName: "Shop", storeHost: "https://www.shop.co.uk/", email: "a@shop.co.uk", region: "uk" }, "dex");
+  assert.ok(ok.ok && ok.a.storeHost === "shop.co.uk" && ok.a.region === "UK");
+  assert.equal(validateApplication({ kind: "apply", storeName: "Shop", storeHost: "", email: "a@shop.co.uk", region: "UK" }, "dex").ok, false);
+  assert.equal(validateApplication({ kind: "apply", storeName: "Shop", storeHost: "shop.co.uk", email: "a@shop.co.uk", region: "ALL" }, "mtg").ok, false);
+  assert.equal(validateApplication({ kind: "apply", storeName: "Shop", storeHost: "shop.co.uk", email: "a@shop.co.uk", region: "UK" }, "rift").ok, false);
+  assert.equal(validateApplication({ kind: "feedback", storeName: "Shop", email: "a@shop.co.uk", message: "" }, "op").ok, false);
+  assert.ok(validateApplication({ kind: "feedback", storeName: "Shop", email: "a@shop.co.uk", message: "Love it" }, "op").ok);
+});
+
+test("renewal offers go out only in the last days, once, and never when something already follows", () => {
+  const now = Date.UTC(2026, 11, 30);
+  const D = 86_400_000;
+  const base = { storeHost: "iconic-tcg.com", status: "approved", startsAt: new Date(now - 25 * D) };
+  const ending = { ...base, id: "a", endsAt: new Date(now + 3 * D) };
+  assert.deepEqual(renewalsDue([ending], now).map((r) => r.id), ["a"]);
+  assert.deepEqual(renewalsDue([{ ...ending, endsAt: new Date(now + (RENEWAL_NOTICE_DAYS + 1) * D) }], now), []);
+  assert.deepEqual(renewalsDue([{ ...ending, endsAt: new Date(now - D) }], now), []);
+  assert.deepEqual(renewalsDue([ending, { id: "b", storeHost: "iconic-tcg.com", status: "offered", startsAt: null, endsAt: null }], now), []);
+  assert.deepEqual(renewalsDue([ending, { id: "c", storeHost: "iconic-tcg.com", status: "approved", startsAt: ending.endsAt, endsAt: new Date(now + 31 * D) }], now), []);
+  assert.deepEqual(renewalsDue([ending, { id: "d", storeHost: "other.com", status: "offered", startsAt: null, endsAt: null }], now).map((r) => r.id), ["a"]);
+});
+
+test("a box's link goes through the click counter to the store's own page", () => {
+  assert.equal(goUrl("https://riftcompare.com", "abc", "https://iconic-tcg.com/p?x=1"), "https://riftcompare.com/api/sister-ads/spotlight/go?id=abc&to=https%3A%2F%2Ficonic-tcg.com%2Fp%3Fx%3D1");
 });
