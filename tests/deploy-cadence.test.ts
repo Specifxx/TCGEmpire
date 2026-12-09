@@ -234,4 +234,6 @@ test("every scheduled import exports and releases, and a stale snapshot heals it
   assert.match(heal, /STALE_H: "14"/);
   assert.match(heal, /gh workflow run export-public-data\.yml --ref main -f release=true/);
   assert.match(heal, /status=\$st/, "never while an import or export is running or queued");
+  assert.match(heal, /run_started_at/, "an import counts as newer only if it STARTED after the snapshot");
+  assert.match(heal, /-lt 6 \]/, "never more than one export every six hours");
 });

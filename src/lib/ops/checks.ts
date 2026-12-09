@@ -179,7 +179,7 @@ export function publicSnapshot(d: OpsDeps): CheckResult {
   const h = hoursSince(at ?? null, d.now);
   // In PUBLIC_DATA_MODE=files this snapshot IS the live prices, not a fallback. It was 36/72 h, so on 9 Dec a
   // 24-hour-old snapshot read green while the live label was red. Every scheduled import exports since 2026-12-09.
-  const sev = ageSeverity(h, 16, 26);
+  const sev = ageSeverity(h, 18, 26);
   return result(d, {
     id,
     area: "databases",

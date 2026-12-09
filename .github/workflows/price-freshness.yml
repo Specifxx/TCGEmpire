@@ -57,11 +57,18 @@ jobs:
             done
           done
           if [ "$busy" -gt 0 ]; then echo "An import or export is running or queued; it will publish. Leaving it."; exit 0; fi
-          # The newest successful import must be newer than the snapshot, or a re-export changes nothing.
-          last_ok=$(gh api "repos/$REPO/actions/workflows/refresh-prices.yml/runs?status=success&per_page=1" -q '.workflow_runs[0].updated_at // empty' || true)
+          # The newest successful import must have STARTED after the snapshot (a run's own export lands mid-run, so its
+          # updated_at is always later than its own snapshot), or a re-export changes nothing.
+          last_ok=$(gh api "repos/$REPO/actions/workflows/refresh-prices.yml/runs?status=success&per_page=1" -q '.workflow_runs[0].run_started_at // empty' || true)
           if [ -z "$last_ok" ] || [ "$(date -d "$last_ok" +%s)" -le "$snap" ]; then
-            echo "No successful import since the snapshot (last: ${last_ok:-none}). The import is what is stale: see the job:refresh-prices check."
+            echo "No successful import started since the snapshot (last: ${last_ok:-none}). The import is what is stale: see the job:refresh-prices check."
             exit 0
           fi
-          echo "Import finished $last_ok, after the snapshot: exporting and releasing."
+          # A failing export is reported by job:export-public-data; never hammer Neon with one every three hours.
+          recent=$(gh api "repos/$REPO/actions/workflows/export-public-data.yml/runs?per_page=1" -q '.workflow_runs[0].created_at // empty' || true)
+          if [ -n "$recent" ] && [ $(( (now - $(date -d "$recent" +%s)) / 3600 )) -lt 6 ]; then
+            echo "An export was dispatched at $recent (under 6 h ago); not trying again yet."
+            exit 0
+          fi
+          echo "Import started $last_ok, after the snapshot: exporting and releasing."
           gh workflow run export-public-data.yml --ref main -f release=true -f reason="price-freshness: live snapshot ${age_h} h old"

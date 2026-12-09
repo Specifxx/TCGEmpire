@@ -24,6 +24,7 @@ import {
   JOBS,
   siteProbe,
   liveFreshness,
+  publicSnapshot,
   dexcompareIndex,
   stripeChecks,
 } from "../src/lib/ops/checks";
@@ -607,4 +608,13 @@ test("family feeds check: a paused site's feed is not asked for or reported", as
     assert.doesNotMatch(r.summary, new RegExp(site.name));
   }
   assert.match(r.summary, new RegExp(`0 of ${FAMILY_SITES.length - PAUSED_FAMILY_SITES.length} feeds fresh`));
+});
+
+test("public snapshot: in files mode it is the live prices, amber at 18 h and red at 26 h (2026-12-09)", () => {
+  const snap = (h: number) => deps({ repo: { newestHistoryDay: () => null, publicSnapshotAt: () => new Date(NOW.getTime() - h * 3_600_000) } });
+  assert.equal(publicSnapshot(snap(12)).severity, "ok");
+  assert.equal(publicSnapshot(snap(19)).severity, "warn");
+  const red = publicSnapshot(snap(25.5 + 1));
+  assert.equal(red.severity, "crit");
+  assert.match(red.action ?? "", /price-freshness\.yml/);
 });
