@@ -14,7 +14,9 @@ const ks: Keyset = {
 };
 
 test("every keyset's caps add up to its daily limit or less", () => {
-  for (const k of KEYSETS) assert.ok(k.sites.reduce((a, s) => a + s.cap, 0) <= KEYSET_LIMIT, k.label);
+  // A site with a hold-day cap (TCG Prices) spends its full cap only on days the keyset's weekly site has already run.
+  for (const k of KEYSETS) assert.ok(k.sites.reduce((a, s) => a + (s.holdDayCap ?? s.cap), 0) <= KEYSET_LIMIT, k.label);
+  for (const k of KEYSETS) for (const s of k.sites) if (s.holdDayCap != null) assert.ok(s.cap <= KEYSET_LIMIT - 400, `${s.label}: its own full day leaves a margin`);
   const keys = KEYSETS.flatMap((k) => k.sites.map((s) => s.key));
   assert.equal(new Set(keys).size, keys.length, "a site is on one keyset");
 });
