@@ -27635,3 +27635,13 @@ amount its row will charge and the renewal email names that amount, never a seco
 disagree; an open offer nobody has opened yet is repriced to today's rate, one with a Checkout already open keeps its own.
 
 Release, 9 Dec: the owner pressed "Yes, urgent release today" for the store spotlight and, at 07:53Z, "lets proceed with everything". Two manual releases (03:27Z, 03:34Z) were skipped by the 12-hour gap (last production build 21:03Z on 8 Dec), so this release carries `[owner-now]`.
+
+## 2026-12-09: paused sites, review follow-up (the family feed check, and two "Our sites" pages)
+
+Review of the pause above (owner's big-change rule: a second thread tests it). Both Vercel projects answer 503 DEPLOYMENT_PAUSED,
+all 21 scheduled workflows in the two repos are disabled, HQ and the health page carry no row for either. Two gaps closed:
+SportsCardCompare is still in `FAMILY_SITES` (the same file in every repo, kept), so the "Sister-site deal feeds" check would have
+stayed amber for it from the day its last feed turned four days old; `PAUSED_FAMILY_SITES` in `ops/checks.ts` leaves it out
+(`tests/ops-monitor.test.ts`). And FigureCompare's and CamCompare's `/our-sites` still linked it, landing on Vercel's error page
+(figurecompare #170, Camcompare #164: a `PAUSED` filter on the page, as Compare Empire's network page has). To unpause, also
+take `"wax"` out of those three lists.
