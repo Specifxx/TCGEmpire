@@ -33,7 +33,7 @@ jobs:
           - https://cyberpunkcompare.com
           - https://bandaicompare.com
           - https://wargamecompare.com
-          - https://figurecompare.com
+          # figurecompare.com: paused 2026-12-09 (owner), not audited.
           - https://kaeyoung.com
           - https://scentcompare.app
           # sportscardcompare.com and motorcompare.app: paused 2026-12-09 (owner), not audited.

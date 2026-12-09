@@ -27678,3 +27678,13 @@ suspension", and pooling keysets behind one site would read as that. So whole si
 alone (4,800) and RiftCompare MTG's 1,500. Dex and MTG spend it on four runs a day with a clicked-first pass: the products visitors
 click to buy, most earning first, re-searched about every six hours. The owner's `set-ebay-quota-moves.ps1` swaps the keys and
 raises the caps in one go; until it runs, every cap stays where it was. The quota board (`lib/hq/ebay-quota.ts`) shows the new map.
+
+## 2026-12-09: FigureCompare paused too, after its eBay deletion endpoint moved to TCG Prices
+
+Owner, 9 Dec: "maybe we can change it if we pause figurecompare" and "make tcgprices hold the account deletion thing". FigureCompare's
+API4 keyset (second eBay account, shared with WargameCompare) had figurecompare.com/api/ebay/marketplace-deletion registered as its
+Marketplace Account Deletion endpoint; it now points at tcgprices.app/api/ebay/account-deletion (same token, checked by hash, test
+notification sent 9 Dec). Then figurecompare's Vercel project was paused (domains kept) and its scheduled workflows disabled.
+Here, as for Motor and SportsCardCompare above: HQ, the eBay quota board (its 2,500 calls are unspent, not moved), live audits,
+Bing submit, GSC coverage and Bluesky posts no longer read it, and the family-feed check skips it (`PAUSED_FAMILY_SITES`).
+The sister-alert and earnings registries keep it. Unpause = resume the Vercel project, enable its workflows, put these rows back.

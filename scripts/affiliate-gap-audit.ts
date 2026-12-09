@@ -30,7 +30,7 @@ const ALL = [
   "https://compareempire.com",
   "https://www.camcompare.app",
   "https://wargamecompare.com",
-  "https://figurecompare.com",
+  // FigureCompare: paused 2026-12-09 (owner), not read.
   "https://kaeyoung.com",
   "https://scentcompare.app",
   // SportsCardCompare and MotorCompare: paused 2026-12-09 (owner), not read.
