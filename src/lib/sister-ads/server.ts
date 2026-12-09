@@ -260,13 +260,23 @@ export async function grantSpotlight(sp: SpotlightInput, notify = true): Promise
 }
 
 /** Admin: a paid four weeks on offer. The store opens the returned link to pay; nothing is charged until the owner approves. */
-export async function offerSpotlight(sp: SpotlightInput): Promise<{ id: string; payUrl: string }> {
+export async function offerSpotlight(sp: SpotlightInput): Promise<{ id: string; payUrl: string; amountCents: number }> {
   // One open offer per store: asking twice (the admin form after the daily job, a double click) hands back the same pay link, so
   // a store can never hold two links and pay for the same four weeks twice.
-  const open = await prisma.sisterAd.findFirst({ where: { tier: SPOTLIGHT, storeHost: sp.storeHost, status: { in: ["offered", "awaiting_payment"] } }, orderBy: { createdAt: "desc" }, select: { id: true } });
-  if (open) return { id: open.id, payUrl: `https://riftcompare.com/api/sister-ads/spotlight/pay?id=${open.id}` };
-  const row = await prisma.sisterAd.create({ data: { ...spotRow(sp), amountCents: spotlightPriceCents(sp.storeHost), status: "offered" }, select: { id: true } });
-  return { id: row.id, payUrl: `https://riftcompare.com/api/sister-ads/spotlight/pay?id=${row.id}` };
+  const price = spotlightPriceCents(sp.storeHost);
+  const open = await prisma.sisterAd.findFirst({ where: { tier: SPOTLIGHT, storeHost: sp.storeHost, status: { in: ["offered", "awaiting_payment"] } }, orderBy: { createdAt: "desc" }, select: { id: true, status: true, amountCents: true } });
+  if (open) {
+    // An offer nobody has opened yet takes today's price (a founding rate added after it was made); one with a Checkout
+    // already open keeps its own. Either way the caller gets the amount the row will charge, so an email never names another.
+    let amountCents = open.amountCents;
+    if (open.status === "offered" && amountCents !== price) {
+      const moved = await prisma.sisterAd.updateMany({ where: { id: open.id, status: "offered" }, data: { amountCents: price } });
+      if (moved.count === 1) amountCents = price;
+    }
+    return { id: open.id, payUrl: `https://riftcompare.com/api/sister-ads/spotlight/pay?id=${open.id}`, amountCents };
+  }
+  const row = await prisma.sisterAd.create({ data: { ...spotRow(sp), amountCents: price, status: "offered" }, select: { id: true } });
+  return { id: row.id, payUrl: `https://riftcompare.com/api/sister-ads/spotlight/pay?id=${row.id}`, amountCents: price };
 }
 
 /**
@@ -535,13 +545,13 @@ export async function runSpotlightLifecycle({ dryRun = false }: { dryRun?: boole
       const stats = (await spotlightStats([r.id])).get(r.id)!;
       // A count we could not read is left out of the email, never sent as "0 visitors".
       const sentTo = await storeClicksSinceTold(r.storeHost!).catch(() => null);
-      const { id: offerId, payUrl } = await offerSpotlight({ storeHost: r.storeHost!, name: r.title, line: r.blurb, region: r.region as SpotlightInput["region"], email: r.email });
+      const { id: offerId, payUrl, amountCents: offerCents } = await offerSpotlight({ storeHost: r.storeHost!, name: r.title, line: r.blurb, region: r.region as SpotlightInput["region"], email: r.email });
       const sent = await spotMail(r.email, `Your Store spotlight: the numbers, and the next four weeks`, [
         `${r.title}'s Store spotlight ends on ${spotDay(r.endsAt!.getTime())}. So far it has been shown ${stats.seen.toLocaleString("en-US")} times and clicked ${stats.clicks.toLocaleString("en-US")} times (each click went straight to your product page, tagged utm_medium=spotlight in your analytics).`,
         ...(sentTo
           ? [`Across all your price rows on the three sites, we sent you ${sentTo.visitors.toLocaleString("en-US")} visitors ${sentTo.first ? "since your spotlight began" : "since our last report"} (tagged utm_source=dexcompare.io, mtgcompare.app or opcompare.app in your analytics). If you can, reply with how many orders and sales they made: it helps us show your store where it sells best.`]
           : []),
-        `If you'd like the next four weeks, it's ${usdText(spotlightPriceCents(r.storeHost))}${spotlightPriceCents(r.storeHost) < SPOTLIGHT_PRICE_CENTS ? " (your founding-store rate)" : ""} for DexCompare, MTG Compare and OP Compare together, starting the moment these weeks end. Book and pay by card here: ${payUrl}`,
+        `If you'd like the next four weeks, it's ${usdText(offerCents)}${offerCents < SPOTLIGHT_PRICE_CENTS ? " (your founding-store rate)" : ""} for DexCompare, MTG Compare and OP Compare together, starting the moment these weeks end. Book and pay by card here: ${payUrl}`,
         `If not, do nothing: it simply ends, nothing renews by itself, and you stay listed in the price comparison as before. Reply to this email with any feedback.`,
       ]);
       if (!sent) {

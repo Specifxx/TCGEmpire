@@ -27613,3 +27613,6 @@ the visitors and sales we send, we may move to an affiliate model. `FOUNDING_RAT
 iconic-tcg.com at US$36.75 per paid four weeks (25% off US$49); `spotlightPriceCents(host)` prices every offer, the renewal email
 and the "your spotlight is live" email from it, naming it the founding-store rate. Every other store, the Advertise pages and the
 application email keep US$49. Only the owner adds or removes a rate.
+Review (Fable, same day): the rate is read from the table's own keys only and must be whole cents; `offerSpotlight` returns the
+amount its row will charge and the renewal email names that amount, never a second lookup, so the email and Stripe cannot
+disagree; an open offer nobody has opened yet is repriced to today's rate, one with a Checkout already open keeps its own.

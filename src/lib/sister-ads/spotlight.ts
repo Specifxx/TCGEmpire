@@ -35,7 +35,9 @@ export const FOUNDING_RATES: Readonly<Record<string, number>> = {
 
 /** What a store pays for four paid weeks, in US cents. */
 export function spotlightPriceCents(storeHost: string | null | undefined): number {
-  return (storeHost && FOUNDING_RATES[storeHost]) || SPOTLIGHT_PRICE_CENTS;
+  // Own keys only: a host can never read a price off the object's prototype ("constructor.name" style surprises).
+  const rate = storeHost && Object.prototype.hasOwnProperty.call(FOUNDING_RATES, storeHost) ? FOUNDING_RATES[storeHost] : 0;
+  return Number.isInteger(rate) && rate > 0 ? rate : SPOTLIGHT_PRICE_CENTS;
 }
 
 /** "US$49" or "US$36.75". */
