@@ -10060,9 +10060,9 @@ The distributor's product sheet for the Legacy Pre-Rift Event Kit (JASRB-06RK01-
 | Legacy booster packs | 5 |
 | Prerelease-stamped promo cards | 2 |
 
-The six regions are **Noxus, Ionia, Freljord, Bilgewater, Piltover & Zaun and Demacia**. A store's event kit holds **18 player kits**, three of each region, plus a **Legacy Booster Display** for prize support. The sheet also tells stores to keep bulk Runes on hand, because the kits do not include a full set of them.
+The six regions are **Noxus, Ionia, Freljord, Bilgewater, Piltover & Zaun and Demacia**. A store's event kit holds **18 player kits**, three of each region, plus a **Legacy Booster Display** for prize support. The sheet also encourages stores to keep bulk Runes on hand for the event.
 
-Two changes from earlier Pre-Rifts stand out. Radiance's kit had one themed pack, five boosters and one promo that stayed out of the deck; Legacy's has **two Legends and two promos**. And because a Legacy booster swaps one Common for a slot that is a Legend or a Battlefield about half the time, five boosters should add a couple more Legend or Battlefield cards on top of the two the kit guarantees. What the region pack itself contains, card by card, has not been published.
+Two changes from earlier Pre-Rifts stand out. Radiance's kit had a 15-card mini-precon, five boosters and a promo; Legacy's has **two Legends and two promos**. And because a Legacy booster swaps one Common for a slot that is a Legend or a Battlefield about half the time, five boosters should add a couple more Legend or Battlefield cards on top of the two the kit guarantees. What the region pack itself contains, card by card, has not been published.
 
 ### What it costs and how it runs
 
