@@ -121,40 +121,41 @@ export const KEYSETS: Keyset[] = [
       { key: "gundam", label: "Gundam Compare", cap: 1150, source: { ...raw("GundamCompare", "data/state/ebay-usage.json"), parse: parseUsage } },
     ],
   },
+  // 2026-12-09 (owner: "give dexcompare and mtgcompare these spare calls ... in the best strategic way that maximises the quota"):
+  // the calls MotorCompare and SportsCardCompare left were moved by re-homing whole sites, one keyset each (never pooled):
+  // MTG Compare to the Cyberpunk app, OP Compare to the Compare Empire app, so DexCompare has its own app alone and RiftCompare
+  // gets MTG's 1,500 back. The owner's set-ebay-quota-moves.ps1 swaps the keys and raises the caps together.
   {
     id: "cyberpunk",
-    // MotorCompare paused 2026-12-09 (owner: cut the sites that aren't earning): its 3,300 calls are unspent, not moved.
-    label: "Cyberpunk app (Bandai, Cyberpunk)",
+    label: "Cyberpunk app (MTG Compare, Cyberpunk; Bandai 0)",
     sites: [
-      { key: "bandai", label: "BandaiCompare", cap: 1000, source: { ...raw("bandaicompare", "data/state/ebay-usage.json"), parse: parseUsage } },
+      { key: "mtg", label: "MTG Compare", cap: 4200, source: null },
       { key: "cyberpunk", label: "Cyberpunk Compare", cap: 600, source: { ...raw("cyberpunkcompare", "data/state/ebay-usage.json"), parse: parseUsage } },
+      { key: "bandai", label: "BandaiCompare", cap: 0, source: { ...raw("bandaicompare", "data/state/ebay-usage.json"), parse: parseUsage } },
     ],
   },
   {
     id: "rift",
-    label: "Rift app (RiftCompare, MTG Compare)",
+    label: "Rift app (RiftCompare)",
     note: "RiftCompare's own check \"eBay daily call allowance\" reads this keyset's live count from eBay",
     // RiftCompare has no fixed cap: it spends down to eBay's live remaining minus 600, and its own "ebay:quota" check
-    // reads that live count. MTG Compare keeps its count in its database only.
-    sites: [
-      { key: "rc", label: "RiftCompare", cap: KEYSET_LIMIT - 600 - 1500, source: null },
-      { key: "mtg", label: "MTG Compare", cap: 1500, source: null },
-    ],
+    // reads that live count.
+    sites: [{ key: "rc", label: "RiftCompare", cap: KEYSET_LIMIT - 600, source: null }],
   },
   {
-    id: "dex-op",
-    label: "Dex app (DexCompare, OP Compare)",
-    sites: [
-      { key: "oc", label: "OP Compare", cap: 2500, source: { ...raw("OpCompare", "status.json", "ops-status"), parse: parseOpStatus } },
-      { key: "dex", label: "DexCompare", cap: 2500, source: null, seenBy: "oc" },
-    ],
+    id: "dex",
+    label: "Dex app (DexCompare)",
+    note: "DexCompare keeps its count in its own database (4,800 a day, four runs)",
+    sites: [{ key: "dex", label: "DexCompare", cap: 4800, source: null }],
   },
   {
     id: "ce",
-    // SportsCardCompare paused 2026-12-09 (owner): its 1,400 calls are unspent, not moved.
-    label: "Compare Empire app (Compare Empire)",
+    // SportsCardCompare paused 2026-12-09 (owner); OP Compare took its place (EBAY_MAX_CALLS 1,900; it sizes each run from eBay's
+    // live remaining count). OP's status line "eBay showed R of L left" now shows Compare Empire's spend: it is not read as anyone's.
+    label: "Compare Empire app (Compare Empire, OP Compare)",
     sites: [
       { key: "ce", label: "Compare Empire", cap: 2900, source: { ...raw("compareempiretake2", "data/ebay-status.json"), parse: parseCeStatus } },
+      { key: "oc", label: "OP Compare", cap: 1900, source: { ...raw("OpCompare", "status.json", "ops-status"), parse: parseOpStatus } },
     ],
   },
   {
