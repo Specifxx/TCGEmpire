@@ -25,7 +25,7 @@ export function SpotlightForm({ adminKey }: { adminKey: string }) {
   const input = "rounded border border-ink-700 bg-ink-900 px-2 py-1 text-sm text-white";
   return (
     <form className="mt-4 rounded-xl border border-ink-700 bg-ink-850 p-3 text-sm" onSubmit={(e) => e.preventDefault()}>
-      <p className="font-semibold text-white">Store spotlight (Dex + MTG + OP, US$49 per four weeks)</p>
+      <p className="font-semibold text-white">Store spotlight (Dex + MTG + OP, US$49 per four weeks; founding stores their own rate, lib/sister-ads/spotlight.ts FOUNDING_RATES)</p>
       <div className="mt-2 grid gap-2 sm:grid-cols-2">
         <input name="name" required maxLength={60} placeholder="Store name (Iconic Trading Cards)" className={input} />
         <input name="storeHost" required placeholder="Web address (iconic-tcg.com)" className={input} />
@@ -37,7 +37,7 @@ export function SpotlightForm({ adminKey }: { adminKey: string }) {
       </div>
       <div className="mt-2 flex flex-wrap gap-3">
         <button type="button" disabled={busy} onClick={(e) => go(e.currentTarget.form!, "grant_spotlight")} className="rounded bg-emerald-600 px-3 py-1 text-xs font-bold text-white">Four free weeks</button>
-        <button type="button" disabled={busy} onClick={(e) => go(e.currentTarget.form!, "offer_spotlight")} className="rounded bg-ink-700 px-3 py-1 text-xs font-bold text-white">Offer a paid four weeks (US$49)</button>
+        <button type="button" disabled={busy} onClick={(e) => go(e.currentTarget.form!, "offer_spotlight")} className="rounded bg-ink-700 px-3 py-1 text-xs font-bold text-white">Offer a paid four weeks</button>
       </div>
       {msg && <p className="mt-2 break-all text-xs text-slate-300">{msg}</p>}
     </form>

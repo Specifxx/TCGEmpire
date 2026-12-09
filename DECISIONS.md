@@ -27604,3 +27604,12 @@ sales, more than what they're paying ... in that case, we can probably switch to
   month with the one before it, and that month's visitors were counted for both. A count that cannot be read leaves the sentence
   out; it is never "0 visitors". The count covers product pages only (the listener lives in the spotlight box's component), so
   quick-view clicks are not in it: the store's own analytics will show a little more than we claim, never less.
+
+## Store spotlight: a founding-store rate for the first store (2026-12-09)
+
+Owner, 9 Dec, about Iconic Trading Cards: "because you're the first person to ... reach out to us, and we're currently
+standardizing a process ... give him 25% off the price for now ... happy to keep it that way", and to tell him that once he sees
+the visitors and sales we send, we may move to an affiliate model. `FOUNDING_RATES` in `lib/sister-ads/spotlight.ts` holds
+iconic-tcg.com at US$36.75 per paid four weeks (25% off US$49); `spotlightPriceCents(host)` prices every offer, the renewal email
+and the "your spotlight is live" email from it, naming it the founding-store rate. Every other store, the Advertise pages and the
+application email keep US$49. Only the owner adds or removes a rate.

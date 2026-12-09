@@ -218,3 +218,14 @@ test("the renewal email counts visitors since the last one, never whole months t
   assert.ok(life.indexOf("await bump(renewalKey(r.id))") < life.indexOf("storeToldKey(r.storeHost!), value: sentTo.total"), "the mark moves only after the email went");
   assert.equal(parseStoreKey("store:told:iconic-tcg.com"), null, "the mark is never read as traffic");
 });
+
+import { FOUNDING_RATES, spotlightPriceCents, usdText } from "../src/lib/sister-ads/spotlight";
+
+test("the first store keeps 25% off as a founding rate; everyone else pays the standard price (owner, 2026-12-09)", () => {
+  assert.equal(spotlightPriceCents("iconic-tcg.com"), 3_675);
+  assert.equal(FOUNDING_RATES["iconic-tcg.com"], Math.round(SPOTLIGHT_PRICE_CENTS * 0.75));
+  assert.equal(spotlightPriceCents("someshop.co.uk"), SPOTLIGHT_PRICE_CENTS);
+  assert.equal(spotlightPriceCents(null), SPOTLIGHT_PRICE_CENTS);
+  assert.equal(usdText(3_675), "US$36.75");
+  assert.equal(usdText(4_900), "US$49");
+});
