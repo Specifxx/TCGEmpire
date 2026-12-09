@@ -27502,3 +27502,21 @@ rails' own sealed picks (`/api/mini-picks` with no set, most popular first), up 
 1440px by CSS), so CLS stays 0; nothing is fetched on a wide window; no eBay, no Amazon, nothing fixed. Off switch `PHONE_TCG_ON`.
 Read 22 Dec: tcgplayer_phone buy_click per 1,000 narrow visitors against the 3 Dec bar (2 clicks per 100 viewers or A$20 a week);
 switch it off if it misses. `tests/phone-tcg-ads.test.ts`.
+
+## Store spotlight: a store's own box beside the price table (2026-12-09)
+
+Owner, 9 Dec, about Iconic Trading Cards (UK) asking the price of the "Store spotlight" we offered on 7 Dec: "give the guy a
+reasonable price ... create that feature on our website and a method for him to pay ... rigorous and profitable and won't break
+and he'll be happy". Quoted: US$49 per four weeks for DexCompare, MTG Compare and OP Compare together (the same as OP Bronze, our
+cheapest package; a UK-only shop with no sales from us yet would not pay Dex's US$149+), first four weeks free (the 30 Nov promise
+to the first three stores), then a views and clicks report and a Stripe link; nothing renews.
+
+- `lib/sister-ads/spotlight.ts` (pure) and SisterAd rows with tier = scope = "spotlight" and the new `storeHost`. The box shows
+  only on a product page in the store's own market where that store has an in-stock row, links to that row, says "Ad", and is
+  never a price row, best price or a change of order.
+- Its own feed, `/api/sister-ads/<site>/spotlights` (Dex, MTG, OP only). Scope "spotlight" is in no package's scopesCovering(),
+  so the old feed never carries one and no box already deployed can draw it by mistake (`tests/store-spotlight.test.ts`).
+- The owner starts it on /admin/sister-ads: "Four free weeks" (no card) or "Offer a paid four weeks", which makes a stable pay
+  link (`/api/sister-ads/spotlight/pay?id=`). Opening it makes a Stripe Checkout with the card HELD, or reuses the one already
+  open, so two clicks never make two holds; an abandoned Checkout puts the offer back on offer instead of cancelling it.
+  Approval charges it and starts it when the store's current weeks end, never overlapping.

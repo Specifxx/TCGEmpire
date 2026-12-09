@@ -2510,7 +2510,8 @@ model SisterAd {
   id              String    @id @default(cuid())
   /// the sister site's key in lib/sister-alerts/sites.ts ("dex")
   site            String
-  /// awaiting_payment | pending | approved | rejected | cancelled
+  /// awaiting_payment | pending | approved | rejected | cancelled, and "offered" for a Store spotlight month made on the
+  /// admin page and waiting for the store to open its pay link
   status          String    @default("awaiting_payment")
   weeks           Int
   amountCents     Int
@@ -2518,6 +2519,9 @@ model SisterAd {
   /// (dex, mtg, rift, op, small5, all9). Both null for the US$100-a-week single listing.
   tier            String?
   scope           String?
+  /// A Store spotlight (lib/sister-ads/spotlight.ts, 2026-12-09; tier = scope = "spotlight"): the store's bare host
+  /// ("iconic-tcg.com"). The box shows only on product pages where that store has an in-stock row. Null for every other ad.
+  storeHost       String?
   title           String
   blurb           String?
   destUrl         String
