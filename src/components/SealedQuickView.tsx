@@ -2,7 +2,7 @@
 
 import { CartAddButton } from "@/components/cart/CartAddButton";
 import { StoreVote } from "./StoreVote";
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { cloneElement, createContext, useCallback, useContext, useEffect, useRef, useState, type ReactElement } from "react";
 import { trackEvent } from "@/lib/analytics";
 import type { SealedGroup } from "@/lib/sealed-import";
 import { OutboundLink } from "./OutboundLink";
@@ -29,6 +29,8 @@ import { AmazonLiveSlot } from "./AmazonLiveSlot";
 import { AmazonCheckRow } from "./AmazonCheckRow";
 import Link from "next/link";
 import { TcgSaleChip } from "@/components/TcgSaleChip";
+import { applyFilter, folds, openRange } from "@/lib/row-filter";
+import { RowFold, RowTools, useAnchor, useRowFilter } from "./RowFilter";
 
 // Quick-view popup for sealed products — the sealed twin of QuickView.tsx (cards).
 // Clicking a SealedTile opens this instead of expanding the whole /sealed page, so
@@ -203,6 +205,8 @@ function SealedQuickViewModal({ group, currency, onClose }: { group: SealedGroup
  */
 export function SealedOffers({ group, currency, amazon = false, source = "sealed-quickview" }: { group: SealedGroup; currency: string; amazon?: boolean; source?: "sealed-quickview" | "sealed-page" }) {
   const { country } = useCountry();
+  const { filter, setFilter, expanded, setExpanded } = useRowFilter();
+  const anchor = useAnchor();
   const fmt = (cents: number) => formatMoney(cents, currency);
   // Open offers first, then unconfirmed, then sold out (lib/sealed-offers.ts) —
   // the same order and the same three states as /radiance-preorders.
@@ -255,6 +259,15 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
   const isMarketplace = (l: (typeof listings)[number]) => l.retailer.startsWith("ebay") || l.retailer.startsWith("tcgplayer");
   const storeRows = listings.filter((l) => !isMarketplace(l));
   const marketRest = listings.filter((l) => isMarketplace(l) && !lead.includes(l) && !shownFallbacks.includes(l));
+  // Long price lists (owner, 2026-12-09; lib/row-filter.ts), on the product page: from FOLD_FROM store rows a tools bar (find a store,
+  // In stock), the cheapest TOP_STORES open stores and "Show all N". eBay, TCGplayer and Amazon above are untouched. Every row stays in
+  // the server HTML; a folded one carries the `hidden` utility, so the page's content and Product markup are unchanged.
+  const view = source === "sealed-page" && folds(storeRows.length)
+    ? applyFilter(storeRows.map((l) => ({ l, name: l.retailerName, host: l.retailer, open: offerStock(l) === "open", ship: null, cents: l.priceCents })), filter, expanded)
+    : null;
+  const visible = view ? new Set(view.shown.map((r) => r.l)) : null;
+  const range = view ? openRange(storeRows.filter((l) => offerStock(l) === "open").map((l) => ({ open: true, cents: l.priceCents, price: fmt(l.priceCents) }))) : null;
+  const foldRow = (el: ReactElement<{ className?: string }>) => cloneElement(el, { className: `${el.props.className ?? ""} hidden` });
   const ebaySearchRow = (
           <li className={`-mx-2 flex items-center gap-3 px-2 py-2.5 ${PIN_OUTLINE.ebay}`}>
             <div className="min-w-0 flex-1">
@@ -433,9 +446,17 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
         {amazonRow}
         {checkRow}
         {marketRest.map((l) => renderRow(l))}
-        {storeRows.map((l) => renderRow(l))}
+        {view && (
+          <li className="-mx-2 list-none p-0">
+            <div ref={anchor}>
+              <RowTools filter={filter} setFilter={setFilter} view={view} total={storeRows.length} preorder={preorder} range={range} />
+            </div>
+          </li>
+        )}
+        {storeRows.map((l) => (visible && !visible.has(l) ? foldRow(renderRow(l) as ReactElement<{ className?: string }>) : renderRow(l)))}
       </ul>
     )}
+    {view && <RowFold view={view} filter={filter} setFilter={setFilter} expanded={expanded} setExpanded={setExpanded} preorder={preorder} anchor={anchor} />}
 
     {listings.length > 0 && (
       <p className="mt-2 border-t border-ink-800 pt-2 text-right text-xs">

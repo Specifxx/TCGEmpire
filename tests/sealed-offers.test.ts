@@ -89,7 +89,7 @@ test("the card board renders the last-known eBay row with its last-checked time 
 test("positioning (owner, 2026-12-02): eBay and TCGplayer are the first rows of the sealed list, before every store row", () => {
   const src = readFileSync(new URL("../src/components/SealedQuickView.tsx", import.meta.url), "utf8");
   const leadAt = src.indexOf("{lead.map((l) => renderRow(l))}");
-  const storesAt = src.indexOf("{storeRows.map((l) => renderRow(l))}");
+  const storesAt = src.indexOf("{storeRows.map((l) => (visible && !visible.has(l) ? foldRow(renderRow(l)");
   assert.ok(leadAt > 0 && storesAt > leadAt, "the marketplace rows render before the store rows");
   assert.doesNotMatch(src, /bestMarketplace/, "no separate promotion: the marketplaces already lead");
   assert.match(src, /const isBest = l === best;/, "Best price stays on the cheapest row, whoever it is");
