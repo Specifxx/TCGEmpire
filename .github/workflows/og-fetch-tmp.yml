@@ -1,0 +1,20 @@
+name: og-fetch-tmp
+on:
+  push:
+    branches: [claude/og-fetch-legacy]
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sudo apt-get install -y -qq imagemagick >/dev/null 2>&1 || true
+          dl(){ curl -sL -A "Mozilla/5.0" "$2" -o "raw-$1" -w "$1 %{http_code} %{content_type} %{size_download}\n"; convert "raw-$1[0]" -resize '900x900>' "$1.png" && identify "$1.png"; echo "B64START $1"; base64 -w0 "$1.png"; echo; echo B64END; }
+          dl box-spell "https://cdn.shopify.com/s/files/1/1048/0061/6789/files/RiftboundLegacyBoosterBoxEnglish.png?v=1795695929"
+          dl vault-spell "https://cdn.shopify.com/s/files/1/1048/0061/6789/files/RiftboundLegacyVaultEnglish.png?v=1795695932"
+          dl ashe-spell "https://cdn.shopify.com/s/files/1/1048/0061/6789/files/RiftboundLegacyChampionDeckAsheEnglish.png?v=1795695934"
+          dl pg2-spell "https://cdn.shopify.com/s/files/1/1048/0061/6789/files/RiftboundLegacyProvingGroundsSecondEditionEnglish.png?v=1795695928"
+          dl box-render "https://cdn.shopify.com/s/files/1/0271/4714/1174/files/lol_riftbound-s6-render-boosterbox-front.jpg?v=1796700998"
+          dl box-hero "https://cdn.shopify.com/s/files/1/0721/9350/7643/files/lol_riftbound-s6-render-boosterbox-hero.jpg?v=1796616505"
+          dl vault-render "https://cdn.shopify.com/s/files/1/0271/4714/1174/files/lol_riftbound-s6-render-vault-front.jpg?v=1796700851"
+          dl prerift-6ix "https://cdn.shopify.com/s/files/1/0735/5252/7448/files/JASRB-06RK01-EN_1-Z.jpg?v=1795642859"
+          dl prerift-lucky "https://cdn.shopify.com/s/files/1/0956/3196/6546/files/riftbound-legacy-pre-rift-kit.jpg?v=1794323203"
