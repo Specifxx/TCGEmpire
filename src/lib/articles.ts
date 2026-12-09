@@ -9995,13 +9995,24 @@ The fastest way to judge any of this is to pick a card you already know the pric
     category: "guide",
     title: "Riftbound Pre-Rift Rules Explained",
     excerpt:
-      "Riftbound Pre-Rift Sealed rules: 25-card minimum, no 3-copy cap, three domains allowed, and why a Legend eats two slots. Deck built before street date.",
+      "Legacy's Pre-Rift (22–28 Jan 2027): what each kit holds, then the Sealed rules: 25-card minimum, no 3-copy cap, three domains, a Legend takes two.",
     author: "RiftCompare",
     date: "2026-07-26",
-    updated: "2026-07-31",
-    readMins: 4,
-    tags: ["rules", "pre-rift", "sealed", "vendetta", "guide"],
+    // 9 Dec 2026: Legacy's Pre-Rift (22–28 January 2027) added on top, from the
+    // distributor's event-kit sheet (JASRB-06RK01-EN) and a store's event listing
+    // on playriftbound.com; the Sealed rules below are unchanged.
+    updated: "2026-12-09",
+    readMins: 6,
+    tags: ["rules", "pre-rift", "sealed", "legacy", "vendetta", "guide"],
     faq: [
+      {
+        q: "When is the Riftbound Legacy Pre-Rift?",
+        a: "22 to 28 January 2027, the week before Legacy's 29 January release. Each store picks its own day, time, entry fee and prizes inside that window, and lists the event on Riot's store locator at playriftbound.com.",
+      },
+      {
+        q: "What is in a Legacy Pre-Rift kit?",
+        a: "Per the distributor's product sheet, each player gets one region-themed Pre-Rift pack (six versions: Noxus, Ionia, Freljord, Bilgewater, Piltover & Zaun and Demacia), two Legends, five Legacy booster packs and two prerelease-stamped promo cards. A store's event kit holds 18 player kits, three per region, plus a Legacy Booster Display for prizes.",
+      },
       {
         q: "What is a Riftbound Pre-Rift event?",
         a: "It's an early, in-store-only Sealed event held the week before a set's street date, so it isn't the official release. You build a deck on the spot from packs the store hands you rather than bringing one from home.",
@@ -10028,11 +10039,46 @@ The fastest way to judge any of this is to pick a card you already know the pric
       },
     ],
     browseCta: {
-      href: "/sets/vendetta",
-      label: "See every Vendetta card's price →",
-      blurb: "All 166 confirmed cards, ranked by the cheapest live price across every store we track.",
+      href: "/legacy-preorders",
+      label: "Compare Legacy pre-order prices →",
+      blurb: "Booster boxes, Vault Bundles and Champion Decks from every tracked store in your market, cheapest first.",
     },
-    body: `Pre-Rift events are your first chance to crack open a brand-new Riftbound set and build a deck with it — before the set is even on shelves. Riftbound: Vendetta's Pre-Rift window ran 24–31 July 2026, the week before the set's 31 July street date. But the deck you build at a Pre-Rift plays by different rules than a normal Constructed deck — here's exactly how.
+    body: `Pre-Rift events are your first chance to crack open a brand-new Riftbound set and build a deck with it, before the set is even on shelves. The next one is **Legacy's, from 22 to 28 January 2027**, the week before the set's 29 January release. The deck you build at a Pre-Rift plays by different rules than a normal Constructed deck. This guide covers what Legacy's Pre-Rift hands you, then the Sealed rules every Pre-Rift uses.
+
+## Legacy's Pre-Rift: 22–28 January 2027
+
+Legacy is Riftbound's sixth set (code LGC, 239 cards), and Riot describes it as the first set it designed for limited play. That makes its Pre-Rift the first one built around the format rather than borrowing a Constructed set for it.
+
+### What is in the kit
+
+The distributor's product sheet for the Legacy Pre-Rift Event Kit (JASRB-06RK01-EN) lists, for **each player**:
+
+| Item | Count |
+| --- | --- |
+| Region-themed Pre-Rift pack | 1 (six versions, one per region) |
+| Legends | 2 |
+| Legacy booster packs | 5 |
+| Prerelease-stamped promo cards | 2 |
+
+The six regions are **Noxus, Ionia, Freljord, Bilgewater, Piltover & Zaun and Demacia**. A store's event kit holds **18 player kits**, three of each region, plus a **Legacy Booster Display** for prize support. The sheet also encourages stores to keep bulk Runes on hand for the event.
+
+Two changes from earlier Pre-Rifts stand out. Radiance's kit had a 15-card mini-precon, five boosters and a promo; Legacy's has **two Legends and two promos**. And because a Legacy booster swaps one Common for a slot that is a Legend or a Battlefield about half the time, five boosters should add a couple more Legend or Battlefield cards on top of the two the kit guarantees. What the region pack itself contains, card by card, has not been published.
+
+### What it costs and how it runs
+
+Riot does not set a price: each store sets its own entry fee, round count and prizes. As one real example, a US store's Legacy Pre-Rift listing on Riot's store locator asks **US$30**, runs **three rounds of Swiss, best of one**, gives **a pack per win**, and caps the event at 16 players. Expect your local store to differ, and check its listing.
+
+To find one, search your town on [Riot's store locator](https://playriftbound.com/en-us/) and look for a Legacy Pre-Rift event. Stores with only 18 kits fill up, so register early.
+
+### Draft after release
+
+Riot's August announcement says Legacy's store **Rune Kits gain a Minion**, a basic unit players can take freely, like Runes, to fill out a draft deck. That is for drafting a Booster Display at home or at a store after 29 January; a Pre-Rift itself is Sealed, built from the kit.
+
+### Should you pre-order before your Pre-Rift?
+
+If you already know you want a box, buying before the event is usually right: Legacy box pre-orders sold out early at many stores in October, then reopened in December, and allocation is what runs short, not price. If you are going for specific cards, Pre-Rift week is when singles are at their most volatile; they usually settle a few weeks after release. [The Legacy pre-order comparison](/legacy-preorders) lists every tracked store's live price in your market, and [the Legacy hub](/sets/legacy) has the set's dates, products and every revealed card.
+
+Riftbound: Vendetta's Pre-Rift ran 24–31 July 2026 and Radiance's 16–22 October 2026, under the same rules as below.
 
 ## Pre-Rift is a Sealed event, not Constructed
 
@@ -10051,7 +10097,7 @@ That single rule changes everything else about deck-building for the event.
 
 Pre-Rift decks reward flexibility over a tuned gameplan — you're building around what you open, not what you planned. Go in with an open mind about domain pairings rather than expecting to force a specific Constructed archetype; the format is designed to make every pod's packs playable, not to reward hoarding one domain.
 
-If you're gearing up for a set's own Pre-Rift week, our **[Vendetta card database](/sets/vendetta)** has live prices on every confirmed card the moment it's buyable.
+If you're gearing up for Legacy's Pre-Rift week, **[the Legacy card list](/sets/legacy)** has live prices on every revealed card the moment it's buyable, and **[how Legacy packs change](/blog/riftbound-legacy-pack-changes-and-card-templating)** explains the new Legend-or-Battlefield slot.
 
 ## Common questions
 
@@ -12956,6 +13002,13 @@ Riot Games has turned one audience into a second hit twice — Teamfight Tactics
 
 That doesn't make top-two by 2028 a sure thing, and it's genuinely possible to be wrong about it for any of the reasons above. But it's a bet grounded in a track record Riot has already delivered on twice, not just optimism about a good license — and it's why we think this is one of the more interesting long-term stories in the entire trading card game market right now.`,
   },
+  // PREVIEW-SEASON NOTE (2026-12-09, DECISIONS "Legacy release push"): Google
+  // sends every Legacy query here, so new reveals go in this post first, newest
+  // on top, under "When and where to watch". The day the FIRST Legacy Legend
+  // card is revealed, write /guides/riftbound-legacy-legends on the pattern of
+  // /guides/riftbound-radiance-legends (lib/content/radiance-tier-guides.ts),
+  // tag it "legacy", and add it to the legacy links in app/sets/[set]/page.tsx;
+  // before that it would only repeat this post and the Champion Decks post.
   {
     slug: "riftbound-legacy-spoilers-set-6",
     category: "blog",
@@ -12964,7 +13017,8 @@ That doesn't make top-two by 2028 a sure thing, and it's genuinely possible to b
       "Legacy lands 29 January 2027 with 239 cards, 93 Showcase and the first pack-composition change Riftbound has made. Our read on the claims.",
     author: "RiftCompare",
     date: "2026-09-12",
-    readMins: 14,
+    updated: "2026-12-09",
+    readMins: 15,
     reveals: "legacy",
     tags: ["legacy", "news", "set", "spoilers", "release", "draft"],
     // Riot's own Legacy key art from the 2027 product announcement, re-hosted
@@ -12976,6 +13030,7 @@ That doesn't make top-two by 2028 a sure thing, and it's genuinely possible to b
     },
     summary: [
       "**Legacy releases 29 January 2027** — 239 cards, 93 of them Showcase, three-letter code **LGC**. Pre-Rift runs 22–28 January; the first previews land at Convergence Fest in Las Vegas, 11–13 December 2026.",
+      "**The first reveal is Sunday 13 December, 12:30 PT (20:30 UTC)**, a fifteen-minute slot on Convergence Fest's main stage, streamed on Riftbound's Twitch, YouTube and TikTok. Every card shown gets its page here the same day.",
       "**It is not Riftbound's biggest set.** Riot's figure is 239 cards including 93 Showcase, a base run of roughly 146, against Origins' 352, Spiritforged's 287 and Unleashed's 280. Some early coverage reported 346; Riot's own announcement says 239. What Legacy does have is the biggest Showcase run so far.",
       "**The pack change is the real story.** One Common slot becomes a Legend-or-Battlefield slot at roughly 50/50, so Legacy packs hold **6 Commons instead of 7** — the first time Riftbound has altered what a booster contains.",
       "**Seven of the eight named Legends already exist in Riftbound** as ordinary units. Vladimir is the only one genuinely new to the game.",
@@ -13042,6 +13097,27 @@ Riftbound's sixth set, **Legacy**, releases on **29 January 2027**. It is a genu
 It has also been described as the biggest Riftbound set ever, and that part does not survive a careful look.
 
 [[reveals]]
+
+## When and where to watch the first Legacy reveal
+
+Riftbound's stream schedule for Convergence Fest, posted on 3 December, gives the first Legacy reveal its own slot: **Sunday 13 December 2026, 12:30 to about 12:45 PT** on the main stage in Las Vegas, between the North American Regional Championship semifinals and the final.
+
+| Where you are | Reveal starts |
+| --- | --- |
+| Los Angeles (PT) | Sunday 13 December, 12:30 pm |
+| New York (ET) | Sunday 13 December, 3:30 pm |
+| London (GMT) | Sunday 13 December, 8:30 pm |
+| Berlin, Paris (CET) | Sunday 13 December, 9:30 pm |
+| Singapore (SGT) | Monday 14 December, 4:30 am |
+| Sydney (AEDT) | Monday 14 December, 7:30 am |
+
+The broadcast itself starts at 11:00 am PT on each of the three days, on Riftbound's channels on **Twitch, YouTube and TikTok**. Stage times at a live event slip, so treat 12:30 as roughly when, not to the minute.
+
+What Riot will show is not announced. Fifteen minutes is room for a handful of cards and perhaps a Legend or two, not a card list; Riot's own August announcement promised "the first previews" at Convergence Fest and more in January. **Four of Legacy's twelve Legends are still unnamed**, so a new name is the most useful thing that could come out of the slot.
+
+Two things happen here the moment anything is shown. The live counter above ticks up as our twice-daily import reads Riot's card gallery, and each new card gets its own price page in [the Legacy card list](/sets/legacy). And this post gets a dated section with what was revealed and what it means for the set, newest first.
+
+If you are deciding whether to pre-order before or after the reveal: a store that priced its boxes before anyone knew the chase cards sometimes re-prices afterwards, in either direction. [The Legacy pre-order comparison](/legacy-preorders) re-reads every tracked store daily, so it shows any move the day after.
 
 ## First, the size claim
 
