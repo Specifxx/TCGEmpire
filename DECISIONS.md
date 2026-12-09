@@ -27633,3 +27633,12 @@ application email keep US$49. Only the owner adds or removes a rate.
 Review (Fable, same day): the rate is read from the table's own keys only and must be whole cents; `offerSpotlight` returns the
 amount its row will charge and the renewal email names that amount, never a second lookup, so the email and Stripe cannot
 disagree; an open offer nobody has opened yet is repriced to today's rate, one with a Checkout already open keeps its own.
+
+## Store spotlight: owner grants started by the daily job (2026-12-09)
+
+- Iconic Trading Cards accepted four free weeks on 9 Dec (riftcompare@ thread), and support promised it live within a day, but a
+  free grant needed an admin session on /admin/sister-ads and nobody with one was at a computer. `OWNER_GRANTS`
+  (`lib/sister-ads/spotlight.ts`) now lists free grants the owner has made; `runSpotlightLifecycle` (daily, and
+  `spotlight-lifecycle.yml` on dispatch) grants each once through `grantSpotlight`, which emails the store its dates. A store
+  that already has any free spotlight row is skipped, so an entry left in the list never grants twice. Only the owner's
+  decision adds an entry; the store's line is copied exactly as they wrote it (`tests/store-spotlight.test.ts`).
