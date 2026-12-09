@@ -17,5 +17,7 @@ jobs:
             echo "IMG $i $img" | tee -a out/status.txt
             [ -n "$img" ] && curl -sL "$img" -o out/og-$i.bin -w "img $i %{http_code} %{content_type} %{size_download}\n" | tee -a out/status.txt
           done
+      - run: |
+          for f in out/og-1.bin out/og-3.bin out/og-4.bin; do echo "B64START $f"; base64 -w0 $f; echo; echo "B64END"; done
       - uses: actions/upload-artifact@v4
         with: { name: og, path: out }
