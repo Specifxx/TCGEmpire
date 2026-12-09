@@ -27547,3 +27547,24 @@ pipeline and ability for these stores to pay, with feedback acknowledged and all
 - Earnings: the Stripe line of /admin/earnings already holds ad sales (net of fees). `AdSalesPanel` splits it by kind (store
   spotlight, ad packages, featured listings) in gross US$, 30 days and all time, labelled as already counted, so nothing is
   added twice.
+
+## Store spotlight pipeline: review fixes (2026-12-09)
+
+The separate review of the sign-up and renewal pipeline (owner's rule, 8 Dec: a big change is reviewed before it counts as done)
+found nothing that could charge a card twice, and changed these:
+
+- The box's link goes STRAIGHT to the store again; the click is told to `/spotlight/go` by a beacon (POST, 204). A redirect
+  through RiftCompare made every paying store's link depend on RiftCompare being up (and on its release landing before the
+  sites'), and was a redirect surface we do not need. The GET redirect stays only so an old link is never dead, and now sends
+  on only to an owner-approved spotlight's own host (it used to accept the host of an application nobody had reviewed).
+- Counts leave out self-declared crawlers and scripts (`looksLikeBot`), so a store is never sent numbers a bot made, and count
+  only between a spotlight's start and end.
+- The public form is bounded in the database, not only by the per-instance rate limit: 40 submissions a UTC day in all
+  (`INTAKE_DAILY_CAP`), two acknowledgements a day to one address (kept as a hash for the day), and an acknowledgement never
+  repeats the typed message or a name that carries a link. The form cannot be used to flood an inbox or to send a stranger
+  somebody else's words from our domain.
+- One renewal notice per spotlight (Counter `spot:renewal:<id>`): withdrawing the offer no longer makes the next day's run
+  offer and email again. A notice that could not be sent takes its offer back, so the next run tries again cleanly.
+- One open offer per store (`offerSpotlight` hands back the open one), so the admin form after the daily job never leaves a
+  store holding two pay links for the same weeks. "Start four free weeks" and "Decline" claim the application first, so two
+  presses never start two runs or send two emails.

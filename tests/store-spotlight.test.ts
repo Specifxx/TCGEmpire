@@ -122,3 +122,43 @@ test("renewal offers go out only in the last days, once, and never when somethin
 test("a box's link goes through the click counter to the store's own page", () => {
   assert.equal(goUrl("https://riftcompare.com", "abc", "https://iconic-tcg.com/p?x=1"), "https://riftcompare.com/api/sister-ads/spotlight/go?id=abc&to=https%3A%2F%2Ficonic-tcg.com%2Fp%3Fx%3D1");
 });
+
+// Fable review, 2026-12-09 (DECISIONS.md "Store spotlight pipeline: review fixes").
+test("the public form cannot flood an inbox or carry a stranger's words, and is capped in the database", () => {
+  const src = readFileSync(new URL("../src/lib/sister-ads/server.ts", import.meta.url), "utf8");
+  const apply = src.slice(src.indexOf("export async function applySpotlight"), src.indexOf("export async function startApplied"));
+  assert.match(apply, /await intakeGate\(a\.email\)/);
+  assert.match(src, /n > INTAKE_DAILY_CAP\) throw/);
+  assert.match(src, /<= ACK_PER_ADDRESS/);
+  // Every acknowledgement is behind the per-address cap, and none repeats the typed message.
+  assert.equal((apply.match(/await spotMail\(/g) ?? []).length, (apply.match(/if \(ack\)\s+await spotMail\(/g) ?? []).length);
+  const mails = apply.split("spotMail(").slice(1).map((m) => m.slice(0, m.indexOf("]);")));
+  for (const m of mails) assert.doesNotMatch(m, /a\.message|a\.line|a\.storeHost/);
+});
+
+test("a click goes straight to the store; the counter never redirects to a store nobody approved", () => {
+  const src = readFileSync(new URL("../src/lib/sister-ads/server.ts", import.meta.url), "utf8");
+  const click = src.slice(src.indexOf("export async function spotlightClick("), src.indexOf("export async function spotlightStats"));
+  assert.match(click, /where: \{ id, tier: SPOTLIGHT, status: "approved" \}/);
+  assert.match(click, /!urlIsStore\(to, ad\.storeHost\)\) return null/);
+  const go = readFileSync(new URL("../src/app/api/sister-ads/spotlight/go/route.ts", import.meta.url), "utf8");
+  assert.match(go, /export async function POST/);
+  assert.match(go, /looksLikeBot/);
+  assert.equal(urlIsStore("https://iconic-tcg.com@evil.com/x", "iconic-tcg.com"), false);
+  assert.equal(urlIsStore("https://evil.com\\@iconic-tcg.com/x", "iconic-tcg.com"), false);
+  assert.equal(urlIsStore("https://eviliconic-tcg.com/x", "iconic-tcg.com"), false);
+  assert.equal(urlIsStore("javascript:alert(1)//iconic-tcg.com", "iconic-tcg.com"), false);
+  assert.equal(urlIsStore("//iconic-tcg.com/x", "iconic-tcg.com"), false);
+});
+
+test("renewals: one notice per spotlight, one open offer per store, one start per application", () => {
+  const src = readFileSync(new URL("../src/lib/sister-ads/server.ts", import.meta.url), "utf8");
+  const life = src.slice(src.indexOf("export async function runSpotlightLifecycle"));
+  assert.match(life, /filter\(\(r\) => !told\.has\(renewalKey\(r\.id\)\)\)/);
+  assert.match(life, /if \(!sent\) \{[\s\S]*?withdrawSpotlight\(offerId\)/);
+  assert.match(life, /await bump\(renewalKey\(r\.id\)\)/);
+  const offer = src.slice(src.indexOf("export async function offerSpotlight"), src.indexOf("export async function spotlightCheckout"));
+  assert.match(offer, /status: \{ in: \["offered", "awaiting_payment"\] \}[\s\S]*if \(open\) return/);
+  const start = src.slice(src.indexOf("export async function startApplied"), src.indexOf("export async function declineApplied"));
+  assert.ok(start.indexOf('updateMany({ where: { id, status: "applied" }') < start.indexOf("grantSpotlight("));
+});
