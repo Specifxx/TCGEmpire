@@ -9995,7 +9995,7 @@ The fastest way to judge any of this is to pick a card you already know the pric
     category: "guide",
     title: "Riftbound Pre-Rift Rules Explained",
     excerpt:
-      "Riftbound Pre-Rift Sealed rules: 25-card minimum, no 3-copy cap, three domains allowed, and why a Legend eats two slots. Deck built before street date.",
+      "Legacy's Pre-Rift (22–28 Jan 2027): what each kit holds, then the Sealed rules: 25-card minimum, no 3-copy cap, three domains, a Legend takes two.",
     author: "RiftCompare",
     date: "2026-07-26",
     // 9 Dec 2026: Legacy's Pre-Rift (22–28 January 2027) added on top, from the
