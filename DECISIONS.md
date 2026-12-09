@@ -27568,3 +27568,19 @@ found nothing that could charge a card twice, and changed these:
 - One open offer per store (`offerSpotlight` hands back the open one), so the admin form after the daily job never leaves a
   store holding two pay links for the same weeks. "Start four free weeks" and "Decline" claim the application first, so two
   presses never start two runs or send two emails.
+## 2026-12-09: MotorCompare and SportsCardCompare paused, off every watch list
+
+**Decided (owner, 2026-12-09: "cut the sites that aren't earning us money and pause our spend on them in vercel").** From the
+Growth report of 9 Dec (four weeks, 11 Nov to 8 Dec, AUD): MotorCompare earned A$0.00 against A$23.69 of Vercel (and has never
+earned: 123 eBay network clicks in 30 days, 0 orders; 33k "visitors" a week were bots); SportsCardCompare earned A$1.80 (one sale,
+week of 11 Nov) against A$3.72. Neither feeds another site, and neither has a twin to redirect to (no car parts or sports cards on
+any earning site), so their Vercel projects are paused rather than redirected. Domains stay registered, repos and `data/` stay
+untouched, and their scheduled workflows are disabled (not deleted), so unpausing is: resume the Vercel project, enable the
+workflows, put the rows back here.
+
+What changed here: HQ no longer watches them (`hq/sites.ts`), their eBay keyset rows are gone (`hq/ebay-quota.ts`: the calls are
+unspent, not moved to another site), and the live audits (affiliate gaps, SEO audit, live health, crawl audit, Bing submission,
+GSC coverage) no longer read them, so a paused site is not reported red. Kept on purpose: their tag prefixes and cost rows on the
+earnings dashboard (so the saving shows), the sister-alert and sister-Premium registries (a paused feed is already handled: the
+alert is left as it was), OAuth and handles. FigureCompare (A$1.04 vs A$5.57) waits: its eBay keyset is shared with
+WargameCompare and the app's one registered deletion endpoint may be figurecompare.com, which a pause would take down.

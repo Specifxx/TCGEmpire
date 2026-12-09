@@ -33,8 +33,7 @@ const ALL = [
   "https://figurecompare.com",
   "https://kaeyoung.com",
   "https://scentcompare.app",
-  "https://sportscardcompare.com",
-  "https://motorcompare.app",
+  // SportsCardCompare and MotorCompare: paused 2026-12-09 (owner), not read.
   // The two newest card sites (click integrity, 2026-11-20): TCG Prices is the flagship and was never read.
   "https://tcgprices.app",
   "https://tcgsinglesdb.com",
