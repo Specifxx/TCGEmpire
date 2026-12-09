@@ -50,6 +50,16 @@ import { FamilyDeals } from "@/components/FamilyDeals";
 export const revalidate = 21600;
 
 const SET_CODE = "LGC";
+// Share image (2026-12-09, owner: "a much better link thumbnail like we did for
+// radiance ... with an actual image of the product"): a static 1200x630 JPEG of the
+// real Legacy booster box, Vault Bundle and Ashe Champion Deck (store listing photos),
+// built once in public/legacy-og/. It replaced the text-only opengraph-image.tsx.
+const LEGACY_OG_IMAGE = {
+  url: `${SITE_URL}/legacy-og/preorders.jpg`,
+  width: 1200,
+  height: 630,
+  alt: "Riftbound Legacy booster box, Vault Bundle and Ashe Champion Deck: pre-order prices at every store",
+};
 const PATH = "/legacy-preorders";
 
 /** Cheapest and dearest OPEN offer for one product, or null when none is open. */
@@ -152,6 +162,7 @@ const PREORDER_METADATA: Metadata = {
     title: "Riftbound Legacy Pre-Order Prices — Every Store, Compared",
     description: "Booster boxes, Vault Bundles and Champion Decks: every tracked store's Legacy pre-order price, side by side.",
     url: PATH,
+    images: [LEGACY_OG_IMAGE],
   }),
 };
 
@@ -164,6 +175,7 @@ const RELEASED_METADATA: Metadata = {
     title: "Riftbound Legacy Booster Box Prices — Every Store",
     description: "Legacy booster boxes, Vault Bundles and Champion Decks compared across every tracked store.",
     url: PATH,
+    images: [LEGACY_OG_IMAGE],
   }),
 };
 
