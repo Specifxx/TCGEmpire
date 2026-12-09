@@ -216,3 +216,22 @@ test("the daily release follows the public data snapshot, with a late fallback (
   assert.match(wf, /cron: "0 22 \* \* \*"/, "the schedule is the late fallback, not a race with the import");
   assert.match(wf, /git log --since='20 hours ago' --format=%s \| grep -ciF -- '\[deploy\]'/, "the fallback skips when a release already landed");
 });
+
+test("every scheduled import exports and releases, and a stale snapshot heals itself (2026-12-09)", () => {
+  // GitHub started the 07:00 import 12-15 hours late (8 Dec 19:09, 9 Dec 21:51) and only that cron exported, so
+  // riftcompare.com served a 25-hour-old snapshot while every import succeeded.
+  const prices = readFileSync(join(process.cwd(), ".github/workflows/refresh-prices.yml"), "utf8");
+  const exportStep = prices.slice(prices.indexOf("- name: Export and publish the public data snapshot"), prices.indexOf("- name: Release the snapshot"));
+  assert.match(exportStep, /github\.event_name == 'schedule'/, "both crons export, not only the 07:00 one");
+  assert.doesNotMatch(exportStep, /github\.event\.schedule == '0 7/, "the export is not tied to one cron string");
+  const exp = readFileSync(join(process.cwd(), ".github/workflows/export-public-data.yml"), "utf8");
+  assert.match(exp, /release:\n\s+description/);
+  assert.match(exp, /if: \$\{\{ inputs\.release \}\}\n[\s\S]*gh workflow run production-deploy\.yml --ref main/);
+  assert.match(exp, /actions: write/);
+  const heal = readFileSync(join(process.cwd(), ".github/workflows/price-freshness.yml"), "utf8");
+  assert.match(heal, /cron: "41 \*\/3 \* \* \*"/);
+  assert.match(heal, /git log -1 --format=%ct -- data\/public/, "judges the snapshot on main, the thing files mode serves");
+  assert.match(heal, /STALE_H: "14"/);
+  assert.match(heal, /gh workflow run export-public-data\.yml --ref main -f release=true/);
+  assert.match(heal, /status=\$st/, "never while an import or export is running or queued");
+});
