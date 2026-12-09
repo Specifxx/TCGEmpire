@@ -27584,3 +27584,18 @@ GSC coverage) no longer read them, so a paused site is not reported red. Kept on
 earnings dashboard (so the saving shows), the sister-alert and sister-Premium registries (a paused feed is already handled: the
 alert is left as it was), OAuth and handles. FigureCompare (A$1.04 vs A$5.57) waits: its eBay keyset is shared with
 WargameCompare and the app's one registered deletion endpoint may be figurecompare.com, which a pause would take down.
+
+## Store spotlight: what we send each store, and subscription or commission (2026-12-09)
+
+Owner, 9 Dec: "track the amount of traffic that we're sending them ... in the future they might actually be generating a lot of
+sales, more than what they're paying ... in that case, we can probably switch to a more affiliate model".
+
+- Dex, MTG and OP send a beacon (`/api/sister-ads/store-click?site=&host=`) when a visitor clicks a spotlight store's own price
+  row or box; Rift counts it only for a store with a spotlight run (approved, offered or waiting on payment), by store, site and
+  month (Counter `store:click:<host>:<site>:<YYYY-MM>`). Bots skipped; nothing about the visitor kept. Those rows also carry
+  utm_source=<our domain>&utm_medium=referral, so the store sees the same traffic, and its orders, in its own analytics.
+- The renewal email tells the store how many visitors we sent it and asks for its orders and sales from them. The owner records
+  each month's figure on /admin/sister-ads (Counter `store:sales:`/`store:orders:`, US$, a month saved again replaces it).
+- /admin/earnings' ad sales panel lists each spotlight store: visitors sent (this month, all time, by site), its reported sales,
+  what it paid us, and what a 5% commission (`COMPARE_COMMISSION_RATE`) on those sales would have paid. "Commission" there is the
+  signal to offer that store an affiliate deal instead; a verdict needs the store's own sales figure, never a guess from clicks.

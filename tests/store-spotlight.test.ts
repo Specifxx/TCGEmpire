@@ -89,6 +89,7 @@ test("the pay link: one Checkout per offer, no second hold, and an offer can be 
 });
 
 import { RENEWAL_NOTICE_DAYS, goUrl, renewalsDue, validateApplication } from "../src/lib/sister-ads/spotlight";
+import { foldStoreTraffic, parseStoreKey, storeClickKey, storeOrdersKey, storeSalesKey, storeValue, validateStoreSales } from "../src/lib/sister-ads/spotlight";
 
 test("the first store's own line fits whole", () => {
   const line = "Authenticated real product from a store that reinvests in inspiring the next generation of players & collectors";
@@ -161,4 +162,49 @@ test("renewals: one notice per spotlight, one open offer per store, one start pe
   assert.match(offer, /status: \{ in: \["offered", "awaiting_payment"\] \}[\s\S]*if \(open\) return/);
   const start = src.slice(src.indexOf("export async function startApplied"), src.indexOf("export async function declineApplied"));
   assert.ok(start.indexOf('updateMany({ where: { id, status: "applied" }') < start.indexOf("grantSpotlight("));
+});
+
+test("store traffic keys round-trip, and only well-formed ones count", () => {
+  assert.equal(storeClickKey("iconic-tcg.com", "dex", "2026-12"), "store:click:iconic-tcg.com:dex:2026-12");
+  assert.deepEqual(parseStoreKey("store:click:iconic-tcg.com:op:2026-12"), { kind: "click", host: "iconic-tcg.com", site: "op", month: "2026-12" });
+  assert.deepEqual(parseStoreKey(storeSalesKey("iconic-tcg.com", "2027-01")), { kind: "sales", host: "iconic-tcg.com", site: null, month: "2027-01" });
+  assert.equal(parseStoreKey("store:click:iconic-tcg.com:2026-12"), null, "a click needs its site");
+  assert.equal(parseStoreKey("store:sales:iconic-tcg.com:dex:2026-12"), null, "sales are per store, not per site");
+  assert.equal(parseStoreKey("spot:click:abc"), null);
+});
+
+test("foldStoreTraffic adds sites and months, and splits this month out", () => {
+  const now = Date.parse("2026-12-20T00:00:00Z");
+  const t = foldStoreTraffic(
+    [
+      { key: "store:click:a.com:dex:2026-12", value: 10 },
+      { key: "store:click:a.com:op:2026-12", value: 3 },
+      { key: "store:click:a.com:dex:2026-11", value: 5 },
+      { key: storeSalesKey("a.com", "2026-12"), value: 40_000 },
+      { key: storeOrdersKey("a.com", "2026-12"), value: 4 },
+      { key: "spot:seen:x", value: 99 },
+    ],
+    now,
+  ).get("a.com")!;
+  assert.deepEqual(t.bySite, { dex: 15, op: 3 });
+  assert.equal(t.clicks, 18);
+  assert.equal(t.clicksThisMonth, 13);
+  assert.equal(t.salesCents, 40_000);
+  assert.equal(t.orders, 4);
+});
+
+test("storeValue says commission only when the store's own sales make it worth more than it paid", () => {
+  assert.deepEqual(storeValue(4_900, 0), { commissionCents: 0, better: null }, "no reported sales, no verdict");
+  assert.equal(storeValue(4_900, 50_000).better, "subscription"); // 5% of US$500 = US$25 < US$49
+  assert.equal(storeValue(4_900, 200_000).better, "commission"); // 5% of US$2,000 = US$100 > US$49
+  assert.equal(storeValue(0, 10_000).better, "commission", "free weeks: any reported sales beat nothing");
+});
+
+test("validateStoreSales takes US$ and whole orders for one YYYY-MM", () => {
+  const v = validateStoreSales({ host: "https://www.iconic-tcg.com/", month: "2026-12", salesUsd: "123.45", orders: 3 });
+  assert.ok(v.ok && v.host === "iconic-tcg.com" && v.salesCents === 12_345 && v.orders === 3);
+  assert.equal(validateStoreSales({ host: "iconic-tcg.com", month: "2026-13", salesUsd: 1 }).ok, false);
+  assert.equal(validateStoreSales({ host: "iconic-tcg.com", month: "2026-12", salesUsd: -1 }).ok, false);
+  assert.equal(validateStoreSales({ host: "iconic-tcg.com", month: "2026-12", salesUsd: 1, orders: 1.5 }).ok, false);
+  assert.equal(validateStoreSales({ host: "", month: "2026-12", salesUsd: 1 }).ok, false);
 });

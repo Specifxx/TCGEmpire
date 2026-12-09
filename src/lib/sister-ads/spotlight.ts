@@ -200,3 +200,88 @@ export function renewalsDue<T extends SpotRow>(rows: readonly T[], now: number):
 export function goUrl(api: string, id: string, rowUrl: string): string {
   return `${api}/api/sister-ads/spotlight/go?id=${encodeURIComponent(id)}&to=${encodeURIComponent(rowUrl)}`;
 }
+
+// ── What we send each store, so we can tell whether it earns more from us than it pays (owner, 2026-12-09) ────────
+//
+// Owner: "track the amount of traffic that we're sending them ... in the future they might actually be generating a lot of
+// sales, more than what they're paying ... in that case, we can probably switch to a more affiliate model". Every click on a
+// spotlight store's own price row (and its box) on Dex, MTG and OP is counted by month and site; the store tells us its
+// orders and sales from that traffic (its analytics show our utm_source), and the owner records them. Nothing about the
+// visitor is kept.
+
+/** The commission rate we compare a store's subscription against (a typical card shop affiliate rate). */
+export const COMPARE_COMMISSION_RATE = 0.05;
+
+/** "2026-12" for a time, in UTC. */
+export function monthKey(t: number): string {
+  return new Date(t).toISOString().slice(0, 7);
+}
+
+/** The Counter keys: visitors sent to a store from one site in one month; the store's reported sales (cents) and orders. */
+export const storeClickKey = (host: string, site: string, month: string) => `store:click:${host}:${site}:${month}`;
+export const storeSalesKey = (host: string, month: string) => `store:sales:${host}:${month}`;
+export const storeOrdersKey = (host: string, month: string) => `store:orders:${host}:${month}`;
+
+/** Parses a store-traffic Counter key back, or null. Hosts never hold a colon. */
+export function parseStoreKey(key: string): { kind: "click" | "sales" | "orders"; host: string; site: string | null; month: string } | null {
+  const m = /^store:(click|sales|orders):([a-z0-9.-]+):(?:(dex|mtg|op):)?(\d{4}-\d{2})$/.exec(key);
+  if (!m) return null;
+  const kind = m[1] as "click" | "sales" | "orders";
+  if ((kind === "click") !== !!m[3]) return null;
+  return { kind, host: m[2], site: m[3] ?? null, month: m[4] };
+}
+
+export interface StoreTraffic {
+  host: string;
+  /** Visitors our price tables sent to the store, by site, all time. */
+  bySite: Record<string, number>;
+  /** All sites, all time, and this calendar month (UTC). */
+  clicks: number;
+  clicksThisMonth: number;
+  /** What the store told us its orders from our traffic were worth (cents), and how many, all time. */
+  salesCents: number;
+  orders: number;
+}
+
+/** Folds Counter rows into one line per store. Rows that are not store-traffic keys are ignored. */
+export function foldStoreTraffic(rows: readonly { key: string; value: number }[], now: number): Map<string, StoreTraffic> {
+  const month = monthKey(now);
+  const out = new Map<string, StoreTraffic>();
+  for (const r of rows) {
+    const k = parseStoreKey(r.key);
+    if (!k) continue;
+    let t = out.get(k.host);
+    if (!t) out.set(k.host, (t = { host: k.host, bySite: {}, clicks: 0, clicksThisMonth: 0, salesCents: 0, orders: 0 }));
+    if (k.kind === "click") {
+      t.bySite[k.site!] = (t.bySite[k.site!] ?? 0) + r.value;
+      t.clicks += r.value;
+      if (k.month === month) t.clicksThisMonth += r.value;
+    } else if (k.kind === "sales") t.salesCents += r.value;
+    else t.orders += r.value;
+  }
+  return out;
+}
+
+/**
+ * Subscription or commission? What a COMPARE_COMMISSION_RATE commission on the store's reported sales would have paid us,
+ * against what it actually paid. "commission" once the commission would be worth more than the subscription; null until the
+ * store has reported any sales (no guessing from clicks).
+ */
+export function storeValue(paidCents: number, salesCents: number, rate = COMPARE_COMMISSION_RATE): { commissionCents: number; better: "commission" | "subscription" | null } {
+  const commissionCents = Math.round(salesCents * rate);
+  if (salesCents <= 0) return { commissionCents: 0, better: null };
+  return { commissionCents, better: commissionCents > paidCents ? "commission" : "subscription" };
+}
+
+/** Admin input for a month of store-reported sales. */
+export function validateStoreSales(body: any): { ok: true; host: string; month: string; salesCents: number; orders: number } | { ok: false; error: string } {
+  const host = cleanStoreHost(body?.host);
+  if (!host) return { ok: false, error: "Which store (its web address)?" };
+  const month = String(body?.month ?? "");
+  if (!/^20\d{2}-(0[1-9]|1[0-2])$/.test(month)) return { ok: false, error: "Month as YYYY-MM." };
+  const usd = Number(body?.salesUsd);
+  const orders = Number(body?.orders ?? 0);
+  if (!Number.isFinite(usd) || usd < 0 || usd > 1_000_000) return { ok: false, error: "Sales in US$, 0 or more." };
+  if (!Number.isInteger(orders) || orders < 0 || orders > 100_000) return { ok: false, error: "Orders as a whole number." };
+  return { ok: true, host, month, salesCents: Math.round(usd * 100), orders };
+}

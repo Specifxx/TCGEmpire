@@ -6,7 +6,7 @@ import { sendEmail, emailShell, escapeHtml } from "../email";
 import { notifyOwnerBounded } from "../ops/notify-owner";
 import { sisterSite } from "../sister-alerts/sites";
 import { WEEK_MS, WEEK_PRICE_CENTS, amountFor, startFor, type AdInput, type AdRegion, type PublicAd } from "./core";
-import { RENEWAL_NOTICE_DAYS, SPOTLIGHT, SPOTLIGHT_PRICE_CENTS, SPOTLIGHT_WEEKS, isSpotlightSite, renewalsDue, spotlightStart, urlIsStore, type SpotlightApplication, type PublicSpotlight, type SpotlightInput } from "./spotlight";
+import { RENEWAL_NOTICE_DAYS, SPOTLIGHT, SPOTLIGHT_PRICE_CENTS, SPOTLIGHT_SITES, SPOTLIGHT_WEEKS, foldStoreTraffic, isSpotlightSite, monthKey, storeClickKey, storeOrdersKey, storeSalesKey, type StoreTraffic, renewalsDue, spotlightStart, urlIsStore, type SpotlightApplication, type PublicSpotlight, type SpotlightInput } from "./spotlight";
 import { PACKAGE_WEEKS, TIER_INFO, adSite, packagePrice, scope as scopeOf, scopesCovering, usd, type Enquiry, type ScopeKey, type Tier } from "./packages";
 
 /** A site an ad can be ordered from or drawn on: a sister site, or RiftCompare / OP Compare (packages.ts). */
@@ -464,6 +464,50 @@ export async function spotlightStats(ids: string[]): Promise<Map<string, { seen:
   return new Map(ids.map((id) => [id, { seen: v.get(seenKey(id)) ?? 0, clicks: v.get(clickKey(id)) ?? 0 }]));
 }
 
+// ── Visitors our price tables send each spotlight store, and what the store says they bought ─────────────────────
+
+const TRAFFIC_STATUSES = ["approved", "offered", "awaiting_payment", "pending"];
+let storeHostsCache: { at: number; hosts: Set<string> } | null = null;
+
+/** The stores we count traffic for: any with a spotlight run, booked or on offer. Read at most every ten minutes per instance. */
+async function spotlightHosts(): Promise<Set<string>> {
+  if (storeHostsCache && Date.now() - storeHostsCache.at < 600_000) return storeHostsCache.hosts;
+  const rows = await prisma.sisterAd.findMany({ where: { tier: SPOTLIGHT, status: { in: TRAFFIC_STATUSES }, storeHost: { not: null } }, select: { storeHost: true }, orderBy: { createdAt: "desc" }, take: 500 });
+  storeHostsCache = { at: Date.now(), hosts: new Set(rows.map((r) => r.storeHost!)) };
+  return storeHostsCache.hosts;
+}
+
+/** A visitor on one of our sites clicked a spotlight store's own price row (or its box). Any other host is ignored. */
+export async function storeClicked(site: string, host: string): Promise<void> {
+  if (!isSpotlightSite(site) || !(await spotlightHosts()).has(host)) return;
+  await bump(storeClickKey(host, site, monthKey(Date.now())));
+}
+
+/** Admin: the store's own figure for one month's orders from our traffic (replaces what was recorded for that month). */
+export async function recordStoreSales(host: string, month: string, salesCents: number, orders: number): Promise<void> {
+  await prisma.$transaction([
+    prisma.counter.upsert({ where: { key: storeSalesKey(host, month) }, create: { key: storeSalesKey(host, month), value: salesCents }, update: { value: salesCents } }),
+    prisma.counter.upsert({ where: { key: storeOrdersKey(host, month) }, create: { key: storeOrdersKey(host, month), value: orders }, update: { value: orders } }),
+  ]);
+}
+
+/** One line per store host: visitors sent (by site, all time and this month) and the sales it reported. */
+export async function storeTraffic(hosts: string[], now = Date.now()): Promise<Map<string, StoreTraffic>> {
+  const list = [...new Set(hosts)].slice(0, 200);
+  if (!list.length) return new Map();
+  const rows = await prisma.counter.findMany({ where: { OR: list.flatMap((h) => [{ key: { startsWith: `store:click:${h}:` } }, { key: { startsWith: `store:sales:${h}:` } }, { key: { startsWith: `store:orders:${h}:` } }]) }, select: { key: true, value: true }, take: 5000 });
+  return foldStoreTraffic(rows, now);
+}
+
+/** Visitors sent to one store between two times, counted by month (whole months that overlap the run). */
+async function storeClicksDuring(host: string, from: number, to: number): Promise<number> {
+  const months = new Set<string>();
+  for (let t = from; t <= to + 86_400_000; t += 86_400_000) months.add(monthKey(Math.min(t, to)));
+  const keys = [...months].flatMap((m) => SPOTLIGHT_SITES.map((s) => storeClickKey(host, s, m)));
+  const rows = await prisma.counter.findMany({ where: { key: { in: keys } }, select: { value: true } });
+  return rows.reduce((n, r) => n + r.value, 0);
+}
+
 // ── The daily job: numbers and an offer of the next four weeks, before a spotlight ends ──────────────────────────
 
 export async function runSpotlightLifecycle({ dryRun = false }: { dryRun?: boolean } = {}): Promise<{ due: number; offered: string[]; failed: string[] }> {
@@ -485,9 +529,11 @@ export async function runSpotlightLifecycle({ dryRun = false }: { dryRun?: boole
     }
     try {
       const stats = (await spotlightStats([r.id])).get(r.id)!;
+      const visitors = await storeClicksDuring(r.storeHost!, r.startsAt?.getTime() ?? now - 28 * 86_400_000, now).catch(() => 0);
       const { id: offerId, payUrl } = await offerSpotlight({ storeHost: r.storeHost!, name: r.title, line: r.blurb, region: r.region as SpotlightInput["region"], email: r.email });
       const sent = await spotMail(r.email, `Your Store spotlight: the numbers, and the next four weeks`, [
         `${r.title}'s Store spotlight ends on ${spotDay(r.endsAt!.getTime())}. So far it has been shown ${stats.seen.toLocaleString("en-US")} times and clicked ${stats.clicks.toLocaleString("en-US")} times (each click went straight to your product page, tagged utm_medium=spotlight in your analytics).`,
+        `Across all your price rows on the three sites, we sent you ${visitors.toLocaleString("en-US")} visitors in these weeks (tagged utm_source=dexcompare.io, mtgcompare.app or opcompare.app in your analytics). If you can, reply with how many orders and sales they made: it helps us show your store where it sells best.`,
         `If you'd like the next four weeks, it's US$${SPOTLIGHT_PRICE_CENTS / 100} for DexCompare, MTG Compare and OP Compare together, starting the moment these weeks end. Book and pay by card here: ${payUrl}`,
         `If not, do nothing: it simply ends, nothing renews by itself, and you stay listed in the price comparison as before. Reply to this email with any feedback.`,
       ]);

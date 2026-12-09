@@ -1,4 +1,6 @@
 import { prisma } from "@/lib/db";
+import { storeTraffic } from "@/lib/sister-ads/server";
+import { COMPARE_COMMISSION_RATE, storeValue } from "@/lib/sister-ads/spotlight";
 
 // /admin/earnings: what companies and stores paid us for ads (lib/sister-ads: weekly featured listings, Bronze/Silver/Gold
 // packages, Store spotlights; owner, 2026-12-09: "all the earnings reflected on the earnings dashboard"). These payments are
@@ -25,6 +27,11 @@ export async function AdSalesPanel() {
   const free = rows.filter((r) => r.tier === "spotlight" && r.amountCents === 0).length;
   const paidSpots = paid.filter((r) => r.tier === "spotlight").length;
   const stores = new Set(rows.filter((r) => r.tier === "spotlight").map((r) => r.storeHost)).size;
+  // Per spotlight store: what our price rows sent it, what it says that bought, what it paid us, and what a commission would have.
+  const hosts = [...new Set(rows.filter((r) => r.tier === "spotlight" && r.storeHost).map((r) => r.storeHost!))];
+  const traffic = await storeTraffic(hosts).catch(() => null);
+  const paidBy = (h: string) => paid.filter((r) => r.tier === "spotlight" && r.storeHost === h).reduce((n, r) => n + r.amountCents, 0);
+  const pct = Math.round(COMPARE_COMMISSION_RATE * 100);
   return (
     <section className="card-surface mt-4 rounded-2xl border border-ink-700 p-4" data-ad-sales>
       <h2 className="text-sm font-extrabold text-white">Ad sales to stores and companies (already in the Stripe line)</h2>
@@ -47,6 +54,48 @@ export async function AdSalesPanel() {
           ))}
         </tbody>
       </table>
+      {traffic && hosts.length > 0 && (
+        <>
+          <h3 className="mt-4 text-xs font-extrabold uppercase tracking-wider text-slate-300">Spotlight stores: what we send them</h3>
+          <table className="mt-2 w-full text-sm" data-store-traffic>
+            <thead>
+              <tr className="text-left text-[11px] uppercase tracking-wider text-slate-400">
+                <th className="py-1.5">Store</th>
+                <th className="py-1.5 text-right">Visitors sent (month / all)</th>
+                <th className="py-1.5 text-right">Their reported sales</th>
+                <th className="py-1.5 text-right">Paid us</th>
+                <th className="py-1.5 text-right">{pct}% commission</th>
+                <th className="py-1.5 text-right">Better as</th>
+              </tr>
+            </thead>
+            <tbody>
+              {hosts.map((h) => {
+                const t = traffic.get(h);
+                const p = paidBy(h);
+                const v = storeValue(p, t?.salesCents ?? 0);
+                const sites = t ? Object.entries(t.bySite).map(([s, n]) => `${s} ${n.toLocaleString("en-US")}`).join(" · ") : "";
+                return (
+                  <tr key={h} className="border-t border-ink-800">
+                    <td className="py-1.5 text-slate-200">
+                      {h}
+                      {sites && <span className="block text-[11px] text-slate-500">{sites}</span>}
+                    </td>
+                    <td className="num py-1.5 text-right text-slate-200">{(t?.clicksThisMonth ?? 0).toLocaleString("en-US")} / {(t?.clicks ?? 0).toLocaleString("en-US")}</td>
+                    <td className="num py-1.5 text-right text-slate-200">{t && t.salesCents > 0 ? `${usd(t.salesCents)} · ${t.orders} orders` : "not reported"}</td>
+                    <td className="num py-1.5 text-right text-white">{usd(p)}</td>
+                    <td className="num py-1.5 text-right text-slate-200">{v.better ? usd(v.commissionCents) : "-"}</td>
+                    <td className="py-1.5 text-right text-slate-200">{v.better === "commission" ? "Commission" : v.better === "subscription" ? "Subscription" : "-"}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          <p className="mt-1 text-xs text-slate-500">
+            Visitors = clicks on the store&apos;s own price rows and box on Dex, MTG and OP while it has a spotlight (bots skipped). Sales are what the store tells us
+            (recorded on /admin/sister-ads). &quot;Commission&quot; means a {pct}% affiliate deal would have earned more than the subscription.
+          </p>
+        </>
+      )}
       <p className="mt-2 text-xs text-slate-400">
         Store spotlight: {stores} store{stores === 1 ? "" : "s"}, {free} free four-week run{free === 1 ? "" : "s"} given, {paidSpots} paid. Details on{" "}
         <a href="/admin/sister-ads" className="underline">

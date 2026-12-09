@@ -5,7 +5,9 @@ import { prisma } from "@/lib/db";
 import { sisterSite } from "@/lib/sister-alerts/sites";
 import { SisterAdActions } from "@/components/admin/SisterAdActions";
 import { SpotlightForm } from "@/components/admin/SpotlightForm";
-import { spotlightStats } from "@/lib/sister-ads/server";
+import { spotlightStats, storeTraffic } from "@/lib/sister-ads/server";
+import type { StoreTraffic } from "@/lib/sister-ads/spotlight";
+import { StoreSalesForm } from "@/components/admin/StoreSalesForm";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Paid featured listings", robots: { index: false, follow: false } };
@@ -24,6 +26,8 @@ export default async function AdminSisterAdsPage({ searchParams }: { searchParam
     .findMany({ where: { OR: [{ status: { not: "awaiting_payment" } }, { tier: "spotlight" }] }, orderBy: { createdAt: "desc" }, take: 100 })
     .catch(() => []);
   const stats = await spotlightStats(rows.filter((r) => r.tier === "spotlight" && r.status === "approved").map((r) => r.id)).catch(() => new Map<string, { seen: number; clicks: number }>());
+  const spotHosts = [...new Set(rows.filter((r) => r.tier === "spotlight" && r.storeHost && r.status !== "applied" && r.status !== "rejected").map((r) => r.storeHost!))];
+  const traffic = await storeTraffic(spotHosts).catch(() => new Map<string, StoreTraffic>());
   const order = (s: string) => (s === "pending" || s === "applied" ? 0 : s === "approved" ? 1 : 2);
   rows.sort((a, b) => order(a.status) - order(b.status) || (a.status === "pending" ? a.createdAt.getTime() - b.createdAt.getTime() : 0));
   const date = (d: Date | null) => (d ? d.toLocaleString("en-AU", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Australia/Sydney" }) : "-");
@@ -36,6 +40,7 @@ export default async function AdminSisterAdsPage({ searchParams }: { searchParam
         scams, counterfeits, adult goods or malware.
       </p>
       <SpotlightForm adminKey={keyOk ? token! : ""} />
+      <StoreSalesForm adminKey={keyOk ? token! : ""} hosts={spotHosts} />
       <ul className="mt-4 flex flex-col gap-3">
         {rows.length === 0 && <li className="text-sm text-slate-500">None yet.</li>}
         {rows.map((r) => (
@@ -61,6 +66,11 @@ export default async function AdminSisterAdsPage({ searchParams }: { searchParam
                 {stats.get(r.id) && (
                   <p className="mt-1 text-xs text-slate-300">
                     Shown {stats.get(r.id)!.seen.toLocaleString("en-US")} times · clicked {stats.get(r.id)!.clicks.toLocaleString("en-US")} times
+                  </p>
+                )}
+                {r.tier === "spotlight" && r.status === "approved" && r.storeHost && traffic.get(r.storeHost) && (
+                  <p className="mt-1 text-xs text-slate-300">
+                    Visitors our price rows sent this store: {traffic.get(r.storeHost)!.clicks.toLocaleString("en-US")} all time, {traffic.get(r.storeHost)!.clicksThisMonth.toLocaleString("en-US")} this month
                   </p>
                 )}
                 {r.tier === "spotlight" && r.status === "applied" && r.reason && <p className="mt-1 text-xs text-slate-400">Their note: {r.reason}</p>}
