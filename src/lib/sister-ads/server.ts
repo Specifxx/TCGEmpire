@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import type Stripe from "stripe";
 import { prisma } from "../db";
 import { stripe } from "../stripe";
@@ -260,6 +261,10 @@ export async function grantSpotlight(sp: SpotlightInput, notify = true): Promise
 
 /** Admin: a paid four weeks on offer. The store opens the returned link to pay; nothing is charged until the owner approves. */
 export async function offerSpotlight(sp: SpotlightInput): Promise<{ id: string; payUrl: string }> {
+  // One open offer per store: asking twice (the admin form after the daily job, a double click) hands back the same pay link, so
+  // a store can never hold two links and pay for the same four weeks twice.
+  const open = await prisma.sisterAd.findFirst({ where: { tier: SPOTLIGHT, storeHost: sp.storeHost, status: { in: ["offered", "awaiting_payment"] } }, orderBy: { createdAt: "desc" }, select: { id: true } });
+  if (open) return { id: open.id, payUrl: `https://riftcompare.com/api/sister-ads/spotlight/pay?id=${open.id}` };
   const row = await prisma.sisterAd.create({ data: { ...spotRow(sp), amountCents: SPOTLIGHT_PRICE_CENTS, status: "offered" }, select: { id: true } });
   return { id: row.id, payUrl: `https://riftcompare.com/api/sister-ads/spotlight/pay?id=${row.id}` };
 }
@@ -334,15 +339,47 @@ function spotLiveMail(to: string, name: string, line: string | null, start: numb
   ]);
 }
 
+/** The most applications and feedback notes the public form takes in one UTC day, whoever sends them. */
+export const INTAKE_DAILY_CAP = 40;
+/** The most acknowledgement emails one address is sent in one UTC day. */
+export const ACK_PER_ADDRESS = 2;
+
+async function bumpTo(key: string): Promise<number> {
+  return (await prisma.counter.upsert({ where: { key }, create: { key, value: 1 }, update: { value: { increment: 1 } }, select: { value: true } })).value;
+}
+
+/**
+ * The public form is open to anyone who can type an address, so it is bounded here, in the database, not only by the route's
+ * per-instance rate limit: a hard cap on what one day takes in, and at most ACK_PER_ADDRESS acknowledgements to one address a
+ * day, so the form can never be used to flood somebody's inbox from our domain. The address is kept only as a hash, for the day.
+ */
+async function intakeGate(email: string): Promise<{ ack: boolean }> {
+  const day = new Date().toISOString().slice(0, 10);
+  const n = await bumpTo(`spot:intake:${day}`);
+  if (n > INTAKE_DAILY_CAP) throw new Error("Store spotlight form: daily cap reached");
+  if (n === 1) await prisma.counter.deleteMany({ where: { key: { startsWith: "spot:ack:" }, NOT: { key: { startsWith: `spot:ack:${day}:` } } } }).catch(() => {});
+  const who = createHash("sha256").update(email).digest("hex").slice(0, 24);
+  return { ack: (await bumpTo(`spot:ack:${day}:${who}`)) <= ACK_PER_ADDRESS };
+}
+
+/** A name we repeat in an email we send to an address a stranger typed: never one that carries a link. */
+export function mailName(name: string): string {
+  return /https?:|www\.|\/|\.[a-z]{2,}\b/i.test(name) ? "" : name;
+}
+
 /** A store's application from a site's /advertise page: kept as an "applied" row for the owner, acknowledged at once. */
 export async function applySpotlight(a: SpotlightApplication): Promise<void> {
+  const { ack } = await intakeGate(a.email);
+  const hi = mailName(a.storeName) ? `Thanks, ${mailName(a.storeName)}.` : "Thanks.";
   if (a.kind === "feedback") {
     await prisma.feedback.create({ data: { message: `[Store spotlight, ${a.site}] ${a.storeName}${a.storeHost ? ` (${a.storeHost})` : ""}: ${a.message}`.slice(0, 2000), email: a.email } });
     await notifyOwnerBounded({ kind: "sister-ad", headline: `Store spotlight feedback: ${a.storeName}`, from: `${a.storeName} <${a.email}>`, fields: [["Site", siteName(a.site)], ["Store", a.storeHost]], body: a.message ?? undefined });
-    await spotMail(a.email, "Thanks for your feedback", [
-      `Thanks, ${a.storeName}. We've got your feedback and a person reads every message. If it needs an answer, we'll reply to this address within two working days.`,
-      `Your note: "${a.message}"`,
-    ]);
+    // The acknowledgement never repeats what was typed: the form must not be a way to send a stranger somebody else's words.
+    if (ack)
+      await spotMail(a.email, "Thanks for your feedback", [
+        `${hi} We've got your feedback about the Store spotlight and a person reads every message. If it needs an answer, we'll reply to this address within two working days.`,
+        `If you didn't send us anything, someone typed your address by mistake and you can ignore this email.`,
+      ]);
     return;
   }
   const dup = await prisma.sisterAd.findFirst({ where: { tier: SPOTLIGHT, storeHost: a.storeHost!, status: "applied" }, select: { id: true } });
@@ -352,28 +389,36 @@ export async function applySpotlight(a: SpotlightApplication): Promise<void> {
     });
   }
   await notifyOwnerBounded({ kind: "sister-ad", headline: `Store spotlight application: ${a.storeName}`, from: `${a.storeName} <${a.email}>`, fields: [["Site", siteName(a.site)], ["Store", a.storeHost], ["Market", a.region], ["Line", a.line], ["Start or decline", "riftcompare.com/admin/sister-ads"]], body: a.message ?? undefined });
-  await spotMail(a.email, "We've got your Store spotlight application", [
-    `Thanks, ${a.storeName}. We've got your application for the Store spotlight on DexCompare, MTG Compare and OP Compare.`,
-    `Next, we check that we list your store in ${a.region} and read its prices cleanly. That usually takes one or two working days. Then we email you the start and end dates. New stores get their first four weeks free, and after that it's US$${SPOTLIGHT_PRICE_CENTS / 100} per four weeks, paid by card through Stripe, with no automatic renewal.`,
-    `If we don't list your store yet, we'll tell you what we need to add it. Questions: reply to this email.`,
-  ]);
+  if (ack)
+    await spotMail(a.email, "We've got your Store spotlight application", [
+      `${hi} We've got your application for the Store spotlight on DexCompare, MTG Compare and OP Compare.`,
+      `Next, we check that we list your store in ${a.region} and read its prices cleanly. That usually takes one or two working days. Then we email you the start and end dates. New stores get their first four weeks free, and after that it's US$${SPOTLIGHT_PRICE_CENTS / 100} per four weeks, paid by card through Stripe, with no automatic renewal.`,
+      `If we don't list your store yet, we'll tell you what we need to add it. Questions: reply to this email. If you didn't apply, someone typed your address by mistake and you can ignore this email.`,
+    ]);
 }
 
-/** Admin: start an applied store's free weeks. */
+/** Admin: start an applied store's free weeks. The application is claimed first, so two presses never start two runs. */
 export async function startApplied(id: string): Promise<{ ok: true } | { ok: false; error: string }> {
   const a = await prisma.sisterAd.findUnique({ where: { id } });
-  if (!a || a.status !== "applied" || !a.storeHost) return { ok: false, error: "Not an open application." };
-  await grantSpotlight({ storeHost: a.storeHost, name: a.title, line: a.blurb, region: a.region as SpotlightInput["region"], email: a.email });
-  await prisma.sisterAd.update({ where: { id }, data: { status: "cancelled", reason: "Application started as free weeks" } });
+  if (!a || a.status !== "applied" || a.tier !== SPOTLIGHT || !a.storeHost) return { ok: false, error: "Not an open application." };
+  const claim = await prisma.sisterAd.updateMany({ where: { id, status: "applied" }, data: { status: "cancelled", reason: "Application started as free weeks" } });
+  if (claim.count === 0) return { ok: false, error: "It changed just now; reload the page." };
+  try {
+    await grantSpotlight({ storeHost: a.storeHost, name: a.title, line: a.blurb, region: a.region as SpotlightInput["region"], email: a.email });
+  } catch (e) {
+    await prisma.sisterAd.updateMany({ where: { id, status: "cancelled" }, data: { status: "applied", reason: a.reason } }).catch(() => {});
+    throw e;
+  }
   return { ok: true };
 }
 
-/** Admin: decline an application, and tell the store why. */
+/** Admin: decline an application, and tell the store why (once). */
 export async function declineApplied(id: string, reason: string): Promise<{ ok: true } | { ok: false; error: string }> {
   const a = await prisma.sisterAd.findUnique({ where: { id } });
   if (!a || a.status !== "applied") return { ok: false, error: "Not an open application." };
-  const why = reason.trim().slice(0, 300) || "we don't list your store yet";
-  await prisma.sisterAd.update({ where: { id }, data: { status: "rejected", reason: why } });
+  const why = (reason.trim().slice(0, 300) || "we don't list your store yet").replace(/[.\s]+$/, "");
+  const claim = await prisma.sisterAd.updateMany({ where: { id, status: "applied" }, data: { status: "rejected", reason: why } });
+  if (claim.count === 0) return { ok: false, error: "It changed just now; reload the page." };
   await spotMail(a.email, "About your Store spotlight application", [`Thanks for applying, ${a.title}. We can't start a spotlight for you right now: ${why}.`, `Nothing was charged. Reply to this email if you'd like to talk it through.`]);
   return { ok: true };
 }
@@ -382,22 +427,33 @@ export async function declineApplied(id: string, reason: string): Promise<{ ok: 
 
 const seenKey = (id: string) => `spot:seen:${id}`;
 const clickKey = (id: string) => `spot:click:${id}`;
+const renewalKey = (id: string) => `spot:renewal:${id}`;
 
 async function bump(key: string): Promise<void> {
   await prisma.counter.upsert({ where: { key }, create: { key, value: 1 }, update: { value: { increment: 1 } } });
 }
 
+const isLive = (id: string) => prisma.sisterAd.count({ where: { id, tier: SPOTLIGHT, status: "approved", startsAt: { lte: new Date() }, endsAt: { gt: new Date() } } });
+
 /** A box was shown (one beacon per visitor tab per spotlight). Only a live spotlight counts. */
 export async function spotlightSeen(id: string): Promise<void> {
-  const live = await prisma.sisterAd.count({ where: { id, tier: SPOTLIGHT, status: "approved", endsAt: { gt: new Date() } } });
-  if (live) await bump(seenKey(id));
+  if (await isLive(id)) await bump(seenKey(id));
 }
 
-/** A click: the store's own row, if `to` is the store's page and the spotlight is live; else null (never an open redirect). */
-export async function spotlightClick(id: string, to: string): Promise<string | null> {
-  const ad = await prisma.sisterAd.findFirst({ where: { id, tier: SPOTLIGHT }, select: { storeHost: true, endsAt: true, status: true } });
+/** A click on a box's link (a beacon from the box; the link itself goes straight to the store). Only a live spotlight counts. */
+export async function spotlightClicked(id: string): Promise<void> {
+  if (await isLive(id)) await bump(clickKey(id));
+}
+
+/**
+ * The redirect form of a click (kept for any page still carrying a /go link): the store's own page, and only for a spotlight the
+ * owner approved, so an application nobody reviewed can never turn this into a redirect to its host. Else null.
+ */
+export async function spotlightClick(id: string, to: string, count = true): Promise<string | null> {
+  const ad = await prisma.sisterAd.findFirst({ where: { id, tier: SPOTLIGHT, status: "approved" }, select: { storeHost: true, startsAt: true, endsAt: true } });
   if (!ad?.storeHost || !urlIsStore(to, ad.storeHost)) return null;
-  if (ad.status === "approved" && ad.endsAt && ad.endsAt.getTime() > Date.now()) await bump(clickKey(id)).catch(() => {});
+  const now = Date.now();
+  if (count && ad.startsAt && ad.endsAt && ad.startsAt.getTime() <= now && ad.endsAt.getTime() > now) await bump(clickKey(id)).catch(() => {});
   return to;
 }
 
@@ -416,7 +472,10 @@ export async function runSpotlightLifecycle({ dryRun = false }: { dryRun?: boole
     where: { tier: SPOTLIGHT, OR: [{ status: { in: ["offered", "awaiting_payment", "pending"] } }, { status: "approved", endsAt: { gt: new Date(now - 86_400_000) } }] },
     select: { id: true, storeHost: true, status: true, startsAt: true, endsAt: true, title: true, blurb: true, region: true, email: true },
   });
-  const due = renewalsDue(rows, now);
+  // Once per spotlight, whatever happens to the offer afterwards (paid, withdrawn by the owner, left to lapse): a marker row.
+  const candidates = renewalsDue(rows, now);
+  const told = new Set((candidates.length ? await prisma.counter.findMany({ where: { key: { in: candidates.map((r) => renewalKey(r.id)) } }, select: { key: true } }) : []).map((c) => c.key));
+  const due = candidates.filter((r) => !told.has(renewalKey(r.id)));
   const offered: string[] = [];
   const failed: string[] = [];
   for (const r of due) {
@@ -426,14 +485,20 @@ export async function runSpotlightLifecycle({ dryRun = false }: { dryRun?: boole
     }
     try {
       const stats = (await spotlightStats([r.id])).get(r.id)!;
-      const { payUrl } = await offerSpotlight({ storeHost: r.storeHost!, name: r.title, line: r.blurb, region: r.region as SpotlightInput["region"], email: r.email });
+      const { id: offerId, payUrl } = await offerSpotlight({ storeHost: r.storeHost!, name: r.title, line: r.blurb, region: r.region as SpotlightInput["region"], email: r.email });
       const sent = await spotMail(r.email, `Your Store spotlight: the numbers, and the next four weeks`, [
         `${r.title}'s Store spotlight ends on ${spotDay(r.endsAt!.getTime())}. So far it has been shown ${stats.seen.toLocaleString("en-US")} times and clicked ${stats.clicks.toLocaleString("en-US")} times (each click went straight to your product page, tagged utm_medium=spotlight in your analytics).`,
         `If you'd like the next four weeks, it's US$${SPOTLIGHT_PRICE_CENTS / 100} for DexCompare, MTG Compare and OP Compare together, starting the moment these weeks end. Book and pay by card here: ${payUrl}`,
         `If not, do nothing: it simply ends, nothing renews by itself, and you stay listed in the price comparison as before. Reply to this email with any feedback.`,
       ]);
-      if (!sent) failed.push(r.storeHost!);
-      else offered.push(r.storeHost!);
+      if (!sent) {
+        // The store never got its link: take the offer back so tomorrow's run starts clean and tries again.
+        await withdrawSpotlight(offerId).catch(() => {});
+        failed.push(r.storeHost!);
+      } else {
+        await bump(renewalKey(r.id));
+        offered.push(r.storeHost!);
+      }
     } catch (e) {
       console.error("[spotlight lifecycle]", r.id, e);
       failed.push(r.storeHost!);
