@@ -56,7 +56,10 @@ longer lands on its entry.
   08:00 cron fired 5 to 9 hours late and beat the snapshot by minutes. The
   schedule is now a 22:00 UTC fallback that skips if any `[deploy]` landed in
   the last 20 hours. "Run workflow" releases at once.
-  [2026-10-15](../DECISIONS.md#L17436)
+  **Since 2026-12-09 both scheduled imports export and release** (GitHub ran the 07:00 cron 12-15 h late
+  and only it exported, so live prices reached 25 h), and `price-freshness.yml` re-exports and releases
+  whenever the snapshot on main is over 14 h old after a newer successful import.
+  [2026-12-09](../DECISIONS.md#L27716) [2026-10-15](../DECISIONS.md#L17436)
   [2026-09-11](../DECISIONS.md#L4871), [2026-09-14](../DECISIONS.md#L6263),
   [2026-10-03](../DECISIONS.md#L16553)
 - **Sessions never add `[deploy]` on their own**; "push to prod" means land

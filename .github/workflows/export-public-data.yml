@@ -7,11 +7,22 @@ name: Export public data to files
 #
 # refresh-prices.yml runs the same export after the morning import, so this is
 # for a first snapshot, a re-run after a failure, or a fresh copy before
-# switching PUBLIC_DATA_MODE. Never a deploy: the snapshot rides the next daily
-# release.
+# switching PUBLIC_DATA_MODE. A plain run never deploys: the snapshot rides the
+# next daily release. With `release` ticked (price-freshness.yml ticks it when the
+# live snapshot is over 14 hours old) it dispatches production-deploy.yml after
+# the commit, exactly as refresh-prices.yml does.
 
 on:
   workflow_dispatch:
+    inputs:
+      release:
+        description: "Also release the new snapshot (dispatch Production deploy)"
+        type: boolean
+        default: false
+      reason:
+        description: "Optional note, passed to the release commit"
+        type: string
+        required: false
 
 concurrency:
   group: public-data-files
@@ -19,6 +30,8 @@ concurrency:
 
 permissions:
   contents: write
+  # Dispatches production-deploy.yml when `release` is ticked.
+  actions: write
 
 jobs:
   export:
@@ -41,3 +54,9 @@ jobs:
         run: npx tsx scripts/export-public-data.ts
       - name: Commit the snapshot to main
         run: bash scripts/publish-public-data.sh "export-public-data.yml (run ${{ github.run_id }})"
+      - name: Release the snapshot
+        if: ${{ inputs.release }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REASON: ${{ inputs.reason || 'export-public-data.yml' }}
+        run: gh workflow run production-deploy.yml --ref main -f reason="$REASON (export run ${{ github.run_id }})"

@@ -284,12 +284,15 @@ jobs:
         id: export
         # data/public/ (src/lib/public-data/): every public table as files, so
         # the site can serve cards and prices without Neon (PUBLIC_DATA_MODE).
-        # MORNING RUN ONLY (and manual runs): the daily release, dispatched by
-        # the next step, bundles this snapshot; an evening export would be
-        # replaced before any release used it, and every export is a full read
-        # of the listings table (~20-30 MB of transfer). After the history
-        # publish, before the alert steps, and never fatal to them.
-        if: ${{ !cancelled() && steps.import.outcome == 'success' && (github.event_name == 'workflow_dispatch' || github.event.schedule == '0 7 * * *') }}
+        # EVERY SCHEDULED RUN (both crons) and manual runs, since 2026-12-09.
+        # Until then only the 07:00 cron exported, and GitHub started that cron
+        # 12 to 15 hours late (8 Dec ran at 19:09, 9 Dec at 21:51), so the
+        # evening import never reached visitors and the live label read 25 hours
+        # (DECISIONS.md, "Every scheduled import releases its prices"). Each
+        # export is a full read of the listings table (~20-30 MB of transfer),
+        # so a push re-import (a matcher change) still waits for the next run.
+        # After the history publish, before the alert steps, never fatal to them.
+        if: ${{ !cancelled() && steps.import.outcome == 'success' && (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') }}
         continue-on-error: true
         env:
           DATABASE_URL: ${{ secrets.RM6 || vars.RM6 }}

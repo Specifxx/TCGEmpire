@@ -27712,3 +27712,21 @@ in-stock rows in one market (most 91) and 57 sealed product-markets (most 83).
   drawn again by the browser. Google's spam update runs 8-22 Dec and the Product markup states the offer count and price range; the
   page's content, markup and titles are unchanged. The HTML is no lighter; the page is shorter.
 - Free shipping is never remembered between pages; In stock is (`rowfilter1`). One `rows_tool` event a visit per tool.
+
+## 2026-12-09: Every scheduled import releases its prices, and a stale snapshot heals itself
+
+Owner, 9 Dec: "why are Riftcompare prices stale again. I thought we fixed it." The live label read 25 hours at 21:02 UTC and the
+ops monitor emailed it (`site:live-freshness`, red). Not the 8 Dec cause (the shared Data Cache, fixed by `post-release-purge.yml`):
+every import succeeded, but in `PUBLIC_DATA_MODE=files` the site serves the `data/public/` snapshot its release bundled, and only the
+`0 7 * * *` cron exported one. GitHub started that cron 12 to 15 hours late (8 Dec at 19:09, 9 Dec at 21:51), the 19:00 cron's
+import (9 Dec 03:59) and the push re-import (08:54) never export, and the two urgent code releases that day (07:59, 08:12) bundled
+the 8 Dec 20:42 snapshot. The 8 Dec guard was an alarm with a cache-purge remedy; it could not make a new snapshot.
+
+- `refresh-prices.yml` exports and releases after EVERY scheduled run (`github.event_name == 'schedule'`), not one cron string. A
+  push re-import still waits for the next run. Each export reads the listings table (~20-30 MB of Neon transfer), so this adds
+  about 0.6-0.9 GB a month; one more production build a day (price releases ignore the deploy gap, owner 2026-12-04).
+- `price-freshness.yml` (every three hours, :41): when the newest `data/public/` commit on main is over 14 hours old, no import or
+  export is running or queued, and a successful import started after that snapshot (and no export ran in the last 6 hours), it runs `export-public-data.yml` with the new
+  `release` input (export, commit, then dispatch `production-deploy.yml`). In `JOBS`.
+- `data:public-snapshot` was amber at 36 h and red at 72 h because it was read as a fallback copy; in files mode it IS the live
+  prices, so it is now 18 h / 26 h, and `site:live-freshness`'s advice names the self-heal before `revalidate-now`.

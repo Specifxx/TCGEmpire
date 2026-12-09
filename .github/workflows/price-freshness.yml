@@ -1,0 +1,74 @@
+name: Price freshness (self-heal)
+
+# Keeps the live prices from going stale when an import's own export or release
+# did not happen (2026-12-09, DECISIONS.md "Every scheduled import releases its
+# prices"). In PUBLIC_DATA_MODE=files riftcompare.com serves the data/public/
+# snapshot its release bundled, so the live "Prices updated" label is as old as
+# the newest data/public/ commit on main that was released. On 9 Dec it read 25
+# hours: GitHub started the 07:00 import 15 hours late, the 19:00 import does not
+# export, and the ops check could only email about it.
+#
+# Every three hours: if the newest snapshot on main is over STALE_H hours old,
+# no import or export is running or queued, and the operational database holds
+# a newer successful import than the snapshot, run export-public-data.yml with
+# `release` ticked (export, commit, then dispatch Production deploy). A price
+# release is never held by a deploy gap (owner, 2026-12-04).
+
+on:
+  schedule:
+    - cron: "41 */3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: price-freshness
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      STALE_H: "14"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 400
+      - name: Re-export and release when the live snapshot is stale
+        run: |
+          set -euo pipefail
+          snap=$(git log -1 --format=%ct -- data/public || true)
+          if [ -z "$snap" ]; then echo "No data/public commit found; nothing to judge."; exit 0; fi
+          now=$(date +%s)
+          age_h=$(( (now - snap) / 3600 ))
+          echo "Newest data/public snapshot on main: $(date -u -d @"$snap" +%FT%TZ) (${age_h} h old)."
+          if [ "$age_h" -lt "$STALE_H" ]; then echo "Fresh enough (under ${STALE_H} h)."; exit 0; fi
+          busy=0
+          for wf in refresh-prices.yml export-public-data.yml; do
+            for st in in_progress queued; do
+              n=$(gh api "repos/$REPO/actions/workflows/$wf/runs?status=$st&per_page=1" -q '.total_count' || echo 0)
+              busy=$(( busy + n ))
+            done
+          done
+          if [ "$busy" -gt 0 ]; then echo "An import or export is running or queued; it will publish. Leaving it."; exit 0; fi
+          # The newest successful import must have STARTED after the snapshot (a run's own export lands mid-run, so its
+          # updated_at is always later than its own snapshot), or a re-export changes nothing.
+          last_ok=$(gh api "repos/$REPO/actions/workflows/refresh-prices.yml/runs?status=success&per_page=1" -q '.workflow_runs[0].run_started_at // empty' || true)
+          if [ -z "$last_ok" ] || [ "$(date -d "$last_ok" +%s)" -le "$snap" ]; then
+            echo "No successful import started since the snapshot (last: ${last_ok:-none}). The import is what is stale: see the job:refresh-prices check."
+            exit 0
+          fi
+          # A failing export is reported by job:export-public-data; never hammer Neon with one every three hours.
+          recent=$(gh api "repos/$REPO/actions/workflows/export-public-data.yml/runs?per_page=1" -q '.workflow_runs[0].created_at // empty' || true)
+          if [ -n "$recent" ] && [ $(( (now - $(date -d "$recent" +%s)) / 3600 )) -lt 6 ]; then
+            echo "An export was dispatched at $recent (under 6 h ago); not trying again yet."
+            exit 0
+          fi
+          echo "Import started $last_ok, after the snapshot: exporting and releasing."
+          gh workflow run export-public-data.yml --ref main -f release=true -f reason="price-freshness: live snapshot ${age_h} h old"

@@ -173,21 +173,23 @@ export async function neonTransfer(d: OpsDeps, which: "operational" | "history")
 
 export function publicSnapshot(d: OpsDeps): CheckResult {
   const id = "data:public-snapshot";
-  const title = "Safety-net copy of prices";
+  const title = "Public price snapshot (what the site serves)";
   const at = d.repo?.publicSnapshotAt();
   if (!d.repo) return unknown(d, id, "databases", title, "Not checked from here.");
   const h = hoursSince(at ?? null, d.now);
-  const sev = ageSeverity(h, 36, 72);
+  // In PUBLIC_DATA_MODE=files this snapshot IS the live prices, not a fallback. It was 36/72 h, so on 9 Dec a
+  // 24-hour-old snapshot read green while the live label was red. Every scheduled import exports since 2026-12-09.
+  const sev = ageSeverity(h, 18, 26);
   return result(d, {
     id,
     area: "databases",
     title,
     severity: sev,
-    summary: at ? `The saved copy the site falls back to is ${humanAge(h)} old.` : "There is no saved copy of the prices.",
+    summary: at ? `The price snapshot the site serves is ${humanAge(h)} old.` : "There is no saved copy of the prices.",
     action:
       sev === "ok"
         ? undefined
-        : "The daily export has stopped, so the fallback is going stale. Tell Claude: \"the public data snapshot has stopped updating\".",
+        : "The export after the price import has not run. price-freshness.yml re-exports and releases on its own every three hours; if this stays, tell Claude: \"the public data snapshot has stopped updating\".",
   });
 }
 
@@ -454,6 +456,8 @@ export const JOBS: { file: string; title: string; staleH: number; scheduledSince
   { file: "sealed-refresh.yml", title: "Sealed refresh job", staleH: 14 },
   { file: "store-health.yml", title: "Store health job", staleH: 36 },
   { file: "production-deploy.yml", title: "Daily release job", staleH: 40 },
+  // Every three hours (2026-12-09): re-exports and releases when the live snapshot is over 14 hours old.
+  { file: "price-freshness.yml", title: "Price freshness self-heal job", staleH: 12, scheduledSince: "2026-12-10T00:00:00Z" },
   // Weekly (2026-10-15): a week and a day before it reads as late.
   { file: "promo-art.yml", title: "Promo art job (weekly)", staleH: 200 },
   // Three times a week (2026-10-26): the longest gap is three days.
@@ -682,7 +686,7 @@ export async function liveFreshness(d: OpsDeps): Promise<CheckResult> {
     title,
     severity: sev,
     summary: `riftcompare.com shows prices updated ${humanAge(h)} ago.`,
-    action: sev === "ok" ? undefined : "If the store prices check is green, the page cache is serving old figures: run maintenance task revalidate-now. Otherwise tell Claude: \"prices have stopped updating\".",
+    action: sev === "ok" ? undefined : "price-freshness.yml re-exports and releases a stale snapshot every three hours on its own. If the snapshot check (data:public-snapshot) is fresh, the page cache is serving old figures: run maintenance task revalidate-now. Otherwise tell Claude: \"prices have stopped updating\".",
   });
 }
 
