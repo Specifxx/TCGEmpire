@@ -27621,3 +27621,15 @@ yet and /legacy-preorders 207 at pos 11.5. So, ahead of the December core update
   /guides/riftbound-pre-rift-rules-explained (already 349 impressions for "pre rift" queries) rather than a new page.
 - A Legacy Legends guide (the Radiance Legends pattern) waits for the first revealed Legacy Legend card: before then it would
   repeat the spoilers and Champion Deck posts. The December preview routine is told to write it on that day.
+
+## Store spotlight: a founding-store rate for the first store (2026-12-09)
+
+Owner, 9 Dec, about Iconic Trading Cards: "because you're the first person to ... reach out to us, and we're currently
+standardizing a process ... give him 25% off the price for now ... happy to keep it that way", and to tell him that once he sees
+the visitors and sales we send, we may move to an affiliate model. `FOUNDING_RATES` in `lib/sister-ads/spotlight.ts` holds
+iconic-tcg.com at US$36.75 per paid four weeks (25% off US$49); `spotlightPriceCents(host)` prices every offer, the renewal email
+and the "your spotlight is live" email from it, naming it the founding-store rate. Every other store, the Advertise pages and the
+application email keep US$49. Only the owner adds or removes a rate.
+Review (Fable, same day): the rate is read from the table's own keys only and must be whole cents; `offerSpotlight` returns the
+amount its row will charge and the renewal email names that amount, never a second lookup, so the email and Stripe cannot
+disagree; an open offer nobody has opened yet is repriced to today's rate, one with a Checkout already open keeps its own.

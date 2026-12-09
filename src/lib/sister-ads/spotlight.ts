@@ -22,6 +22,28 @@ import { AD_REGIONS, cleanText, type AdRegion } from "./core";
 
 export const SPOTLIGHT = "spotlight" as const;
 export const SPOTLIGHT_PRICE_CENTS = 4_900;
+
+/**
+ * Founding-customer rates (owner, 2026-12-09): "because you're the first person to ... reach out to us, and we're currently
+ * standardizing a process ... give him 25% off the price for now ... happy to keep it that way". A store listed here pays this
+ * for every paid four weeks instead of SPOTLIGHT_PRICE_CENTS; every other store sees and pays the standard price. Only the
+ * owner adds or removes a rate.
+ */
+export const FOUNDING_RATES: Readonly<Record<string, number>> = {
+  "iconic-tcg.com": 3_675, // Iconic Trading Cards (UK), the first store: 25% off US$49
+};
+
+/** What a store pays for four paid weeks, in US cents. */
+export function spotlightPriceCents(storeHost: string | null | undefined): number {
+  // Own keys only: a host can never read a price off the object's prototype ("constructor.name" style surprises).
+  const rate = storeHost && Object.prototype.hasOwnProperty.call(FOUNDING_RATES, storeHost) ? FOUNDING_RATES[storeHost] : 0;
+  return Number.isInteger(rate) && rate > 0 ? rate : SPOTLIGHT_PRICE_CENTS;
+}
+
+/** "US$49" or "US$36.75". */
+export function usdText(cents: number): string {
+  return `US$${cents % 100 ? (cents / 100).toFixed(2) : String(cents / 100)}`;
+}
 export const SPOTLIGHT_WEEKS = 4;
 /** The sites one spotlight runs on, all together. Each draws it beside its own product page's price table. */
 export const SPOTLIGHT_SITES = ["dex", "mtg", "op"] as const;

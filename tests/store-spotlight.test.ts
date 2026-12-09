@@ -159,7 +159,7 @@ test("renewals: one notice per spotlight, one open offer per store, one start pe
   assert.match(life, /if \(!sent\) \{[\s\S]*?withdrawSpotlight\(offerId\)/);
   assert.match(life, /await bump\(renewalKey\(r\.id\)\)/);
   const offer = src.slice(src.indexOf("export async function offerSpotlight"), src.indexOf("export async function spotlightCheckout"));
-  assert.match(offer, /status: \{ in: \["offered", "awaiting_payment"\] \}[\s\S]*if \(open\) return/);
+  assert.match(offer, /status: \{ in: \["offered", "awaiting_payment"\] \}[\s\S]*if \(open\) \{[\s\S]*return \{ id: open\.id/);
   const start = src.slice(src.indexOf("export async function startApplied"), src.indexOf("export async function declineApplied"));
   assert.ok(start.indexOf('updateMany({ where: { id, status: "applied" }') < start.indexOf("grantSpotlight("));
 });
@@ -217,4 +217,25 @@ test("the renewal email counts visitors since the last one, never whole months t
   assert.match(life, /\.\.\.\(sentTo\s*\?/, "no visitor line when the count could not be read");
   assert.ok(life.indexOf("await bump(renewalKey(r.id))") < life.indexOf("storeToldKey(r.storeHost!), value: sentTo.total"), "the mark moves only after the email went");
   assert.equal(parseStoreKey("store:told:iconic-tcg.com"), null, "the mark is never read as traffic");
+});
+
+import { FOUNDING_RATES, spotlightPriceCents, usdText } from "../src/lib/sister-ads/spotlight";
+
+test("the first store keeps 25% off as a founding rate; everyone else pays the standard price (owner, 2026-12-09)", () => {
+  assert.equal(spotlightPriceCents("iconic-tcg.com"), 3_675);
+  assert.equal(FOUNDING_RATES["iconic-tcg.com"], Math.round(SPOTLIGHT_PRICE_CENTS * 0.75));
+  assert.equal(spotlightPriceCents("someshop.co.uk"), SPOTLIGHT_PRICE_CENTS);
+  assert.equal(spotlightPriceCents(null), SPOTLIGHT_PRICE_CENTS);
+  assert.equal(usdText(3_675), "US$36.75");
+  assert.equal(usdText(4_900), "US$49");
+  assert.equal(spotlightPriceCents("constructor"), SPOTLIGHT_PRICE_CENTS, "never a value off the prototype");
+  assert.equal(spotlightPriceCents("shop.iconic-tcg.com"), SPOTLIGHT_PRICE_CENTS, "the exact host only");
+  for (const [host, cents] of Object.entries(FOUNDING_RATES)) {
+    assert.ok(Number.isInteger(cents) && cents >= 50 && cents < SPOTLIGHT_PRICE_CENTS, `${host}: whole cents, a discount, above Stripe's minimum`);
+    assert.equal(cleanStoreHost(host), host, `${host} is spelled the way a row's storeHost is`);
+  }
+  const server = readFileSync(new URL("../src/lib/sister-ads/server.ts", import.meta.url), "utf8");
+  assert.match(server, /unit_amount: ad\.amountCents/, "Stripe charges the row's own amount");
+  assert.match(server, /usdText\(offerCents\)/, "the renewal email names the amount the offer row will charge");
+  assert.doesNotMatch(server, /amountCents: SPOTLIGHT_PRICE_CENTS/, "no offer is priced without asking for the store's rate");
 });
