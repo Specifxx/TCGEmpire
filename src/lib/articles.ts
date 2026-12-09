@@ -235,6 +235,9 @@ export interface Article {
   // already allow-listed for next/image in next.config.js). REQUIRED descriptive
   // alt text either way.
   hero?: { src: string; alt: string };
+  /** A share image (1200x630) that replaces the hero as og:image only, e.g. a product-photo
+   *  thumbnail for a Reddit link post (owner, 2026-12-09). The page still shows the hero. */
+  ogImage?: string;
   // Attach the LIVE "most expensive cards right now" table (ArticleTopValue) for
   // one market. Used by the most-expensive-cards listicle instead of typing a
   // top-10 into the body, which would be stale within a week — see that
@@ -9992,6 +9995,7 @@ The fastest way to judge any of this is to pick a card you already know the pric
   },
   {
     slug: "riftbound-pre-rift-rules-explained",
+    ogImage: "/legacy-og/prerift.jpg",
     category: "guide",
     title: "Riftbound Pre-Rift Rules Explained",
     excerpt:
@@ -13011,6 +13015,7 @@ That doesn't make top-two by 2028 a sure thing, and it's genuinely possible to b
   // before that it would only repeat this post and the Champion Decks post.
   {
     slug: "riftbound-legacy-spoilers-set-6",
+    ogImage: "/legacy-og/spoilers.jpg",
     category: "blog",
     title: "Riftbound Legacy Spoilers: Set 6's 239 Cards",
     excerpt:

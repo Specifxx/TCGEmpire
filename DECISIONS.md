@@ -27643,3 +27643,13 @@ Release, 9 Dec: the owner pressed "Yes, urgent release today" for the store spot
   `spotlight-lifecycle.yml` on dispatch) grants each once through `grantSpotlight`, which emails the store its dates. A store
   that already has any free spotlight row is skipped, so an entry left in the list never grants twice. Only the owner's
   decision adds an entry; the store's line is copied exactly as they wrote it (`tests/store-spotlight.test.ts`).
+
+## Legacy share images: real product photos, static JPEGs (2026-12-09)
+
+The owner, before posting the Legacy links on Reddit: "we need a much better link thumbnail like we did for radiance
+please with an actual image of the product". /legacy-preorders' text-only `opengraph-image.tsx` is gone; it, the
+Legacy spoilers post and the Pre-Rift guide now share static 1200x630 JPEGs in `public/legacy-og/` (the real booster
+box, Vault Bundle, Ashe Champion Deck and the six region Pre-Rift kits, from store listing photos), built once by
+hand. An article's new `ogImage` field replaces its hero as og:image only; the page still shows the hero. Shipped as
+an urgent release on the owner's yes ("deploy the thumbnail urgently and I'll post it"). Reddit freezes a post's
+thumbnail, so the image is checked live before the post goes up.

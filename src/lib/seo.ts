@@ -54,7 +54,7 @@ export function pageOpenGraph(opts: {
   description: string;
   url: string;
   type?: "website" | "article";
-  images?: string[];
+  images?: Array<string | { url: string; width?: number; height?: number; alt?: string }>;
   publishedTime?: string;
   modifiedTime?: string;
   authors?: string[];
