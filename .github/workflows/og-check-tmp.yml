@@ -1,0 +1,21 @@
+name: og-check-tmp
+on:
+  push:
+    branches: [claude/og-check-legacy]
+jobs:
+  og:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir out
+          i=0
+          for u in https://riftcompare.com/legacy-preorders https://riftcompare.com/blog/riftbound-legacy-spoilers-set-6 https://riftcompare.com/sets/legacy https://riftcompare.com/guides/riftbound-pre-rift-rules-explained https://riftcompare.com/blog/where-to-buy-riftbound-legacy; do
+            i=$((i+1))
+            curl -sL -A "Mozilla/5.0 (compatible; redditbot/1.0)" "$u" -o page.html -w "$u %{http_code}\n" | tee -a out/status.txt
+            grep -oE '<meta[^>]+(og:|twitter:)[^>]+>' page.html | tee out/meta-$i.txt
+            img=$(grep -oE 'property="og:image" content="[^"]+"' page.html | head -1 | sed 's/.*content="//;s/"$//' | sed 's/&amp;/\&/g')
+            echo "IMG $i $img" | tee -a out/status.txt
+            [ -n "$img" ] && curl -sL "$img" -o out/og-$i.bin -w "img $i %{http_code} %{content_type} %{size_download}\n" | tee -a out/status.txt
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: og, path: out }
