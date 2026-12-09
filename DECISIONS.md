@@ -27635,6 +27635,24 @@ amount its row will charge and the renewal email names that amount, never a seco
 disagree; an open offer nobody has opened yet is repriced to today's rate, one with a Checkout already open keeps its own.
 
 Release, 9 Dec: the owner pressed "Yes, urgent release today" for the store spotlight and, at 07:53Z, "lets proceed with everything". Two manual releases (03:27Z, 03:34Z) were skipped by the 12-hour gap (last production build 21:03Z on 8 Dec), so this release carries `[owner-now]`.
+## Store spotlight: owner grants started by the daily job (2026-12-09)
+
+- Iconic Trading Cards accepted four free weeks on 9 Dec (riftcompare@ thread), and support promised it live within a day, but a
+  free grant needed an admin session on /admin/sister-ads and nobody with one was at a computer. `OWNER_GRANTS`
+  (`lib/sister-ads/spotlight.ts`) now lists free grants the owner has made; `runSpotlightLifecycle` (daily, and
+  `spotlight-lifecycle.yml` on dispatch) grants each once through `grantSpotlight`, which emails the store its dates. A store
+  that already has any free spotlight row is skipped, so an entry left in the list never grants twice. Only the owner's
+  decision adds an entry; the store's line is copied exactly as they wrote it (`tests/store-spotlight.test.ts`).
+
+## Legacy share images: real product photos, static JPEGs (2026-12-09)
+
+The owner, before posting the Legacy links on Reddit: "we need a much better link thumbnail like we did for radiance
+please with an actual image of the product". /legacy-preorders' text-only `opengraph-image.tsx` is gone; it, the
+Legacy spoilers post and the Pre-Rift guide now share static 1200x630 JPEGs in `public/legacy-og/` (the real booster
+box, Vault Bundle, Ashe Champion Deck and the six region Pre-Rift kits, from store listing photos), built once by
+hand. An article's new `ogImage` field replaces its hero as og:image only; the page still shows the hero. Shipped as
+an urgent release on the owner's yes ("deploy the thumbnail urgently and I'll post it"). Reddit freezes a post's
+thumbnail, so the image is checked live before the post goes up.
 
 ## 2026-12-09: paused sites, review follow-up (the family feed check, and two "Our sites" pages)
 
