@@ -5,19 +5,16 @@ on:
 jobs:
   og:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - run: |
-          mkdir out
-          i=0
-          for u in https://riftcompare.com/legacy-preorders https://riftcompare.com/blog/riftbound-legacy-spoilers-set-6 https://riftcompare.com/sets/legacy https://riftcompare.com/guides/riftbound-pre-rift-rules-explained https://riftcompare.com/blog/where-to-buy-riftbound-legacy; do
-            i=$((i+1))
-            curl -sL -A "Mozilla/5.0 (compatible; redditbot/1.0)" "$u" -o page.html -w "$u %{http_code}\n" | tee -a out/status.txt
-            grep -oE '<meta[^>]+(og:|twitter:)[^>]+>' page.html | tee out/meta-$i.txt
-            img=$(grep -oE 'property="og:image" content="[^"]+"' page.html | head -1 | sed 's/.*content="//;s/"$//' | sed 's/&amp;/\&/g')
-            echo "IMG $i $img" | tee -a out/status.txt
-            [ -n "$img" ] && curl -sL "$img" -o out/og-$i.bin -w "img $i %{http_code} %{content_type} %{size_download}\n" | tee -a out/status.txt
+          for n in $(seq 1 35); do
+            if curl -sL -A "Mozilla/5.0 (compatible; redditbot/1.0)" "https://riftcompare.com/legacy-preorders?v=$n" | grep -q 'legacy-og/preorders.jpg'; then echo "LIVE after $n tries"; break; fi
+            echo "not yet $n"; sleep 60
           done
-      - run: |
-          for f in out/og-1.bin out/og-3.bin out/og-4.bin; do echo "B64START $f"; base64 -w0 $f; echo; echo "B64END"; done
-      - uses: actions/upload-artifact@v4
-        with: { name: og, path: out }
+          for u in https://riftcompare.com/legacy-preorders https://riftcompare.com/blog/riftbound-legacy-spoilers-set-6 https://riftcompare.com/guides/riftbound-pre-rift-rules-explained; do
+            curl -sL -A "Mozilla/5.0 (compatible; redditbot/1.0)" "$u" -o page.html -w "$u %{http_code}\n"
+            grep -oE '<meta[^>]+(og:image|twitter:image)[^>]+>' page.html
+            img=$(grep -oE 'property="og:image" content="[^"]+"' page.html | head -1 | sed 's/.*content="//;s/"$//')
+            [ -n "$img" ] && curl -sL "$img" -o /dev/null -w "IMG $img %{http_code} %{content_type} %{size_download}\n"
+          done
