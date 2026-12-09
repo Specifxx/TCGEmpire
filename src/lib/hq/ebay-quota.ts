@@ -122,6 +122,9 @@ export const KEYSETS: Keyset[] = [
     ],
   },
   // 2026-12-09 (owner: "give dexcompare and mtgcompare these spare calls ... in the best strategic way that maximises the quota"):
+  // UNTIL THE OWNER RUNS set-ebay-quota-moves.ps1 the keys have not moved: MTG Compare still calls the Rift app (1,500) and OP Compare
+  // the Dex app, so the rows below show the new map early. That never reads as an overspend: each site's count is held to the old,
+  // lower cap by its own repo variable, and no source is counted on two keysets.
   // the calls MotorCompare and SportsCardCompare left were moved by re-homing whole sites, one keyset each (never pooled):
   // MTG Compare to the Cyberpunk app, OP Compare to the Compare Empire app, so DexCompare has its own app alone and RiftCompare
   // gets MTG's 1,500 back. The owner's set-ebay-quota-moves.ps1 swaps the keys and raises the caps together.
@@ -129,7 +132,8 @@ export const KEYSETS: Keyset[] = [
     id: "cyberpunk",
     label: "Cyberpunk app (MTG Compare, Cyberpunk; Bandai 0)",
     sites: [
-      { key: "mtg", label: "MTG Compare", cap: 4200, source: null },
+      // MTG publishes its newest Pacific quota day in data/public/ebay-usage.json (Fable review 2026-12-09: it was invisible here).
+      { key: "mtg", label: "MTG Compare", cap: 4200, source: { ...raw("mtgcompare", "data/public/ebay-usage.json"), parse: parseUsage } },
       { key: "cyberpunk", label: "Cyberpunk Compare", cap: 600, source: { ...raw("cyberpunkcompare", "data/state/ebay-usage.json"), parse: parseUsage } },
       { key: "bandai", label: "BandaiCompare", cap: 0, source: { ...raw("bandaicompare", "data/state/ebay-usage.json"), parse: parseUsage } },
     ],
@@ -145,8 +149,8 @@ export const KEYSETS: Keyset[] = [
   {
     id: "dex",
     label: "Dex app (DexCompare)",
-    note: "DexCompare keeps its count in its own database (4,800 a day, four runs)",
-    sites: [{ key: "dex", label: "DexCompare", cap: 4800, source: null }],
+    note: "DexCompare publishes its count in apps/dexcompare-sealed/data/public/ebay-usage.json (4,800 a day, four runs)",
+    sites: [{ key: "dex", label: "DexCompare", cap: 4800, source: { ...raw("CompareEmpire", "apps/dexcompare-sealed/data/public/ebay-usage.json"), parse: parseUsage } }],
   },
   {
     id: "ce",
