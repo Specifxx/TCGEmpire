@@ -127,8 +127,9 @@ test("the ops check: ok with counts, warn on a failed submit or an unverified si
   assert.equal((await bingSubmitCheck(deps({ status: "not configured", sites: [] }))).severity, "unknown");
 });
 
-test("the daily job is watched, never deploys and never asks Google", () => {
-  assert.ok(JOBS.some((j) => j.file === "bing-submit.yml" && j.staleH <= 48));
+test("the killed Bing job is no longer watched; its workflow never deploys or asks Google", () => {
+  // Killed by Bill (9 Dec 2026): no Bing job is watched any more, so a disabled run never goes red.
+  assert.ok(!JOBS.some((j) => j.file === "bing-submit.yml"));
   const wf = readFileSync(".github/workflows/bing-submit.yml", "utf8");
   assert.match(wf, /cron: "23 6 \* \* \*"/);
   assert.doesNotMatch(wf.replace(/^\s*#.*$/gm, ""), /\[deploy\]/i);
