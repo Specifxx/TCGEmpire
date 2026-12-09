@@ -71,3 +71,19 @@ test("a product page shows the spotlight only in the store's market, inside its 
   assert.deepEqual(spotlightsFor("junk", "UK", rows, now), []);
   assert.deepEqual(spotlightsFor([null, { id: 1 }], "UK", rows, now), []);
 });
+
+// Fable review, 2026-12-09: the pay link must never leave a store with two card holds for one month.
+test("the pay link: one Checkout per offer, no second hold, and an offer can be withdrawn", () => {
+  const src = readFileSync("src/lib/sister-ads/server.ts", "utf8");
+  const pay = src.slice(src.indexOf("export async function spotlightCheckout"), src.indexOf("export async function withdrawSpotlight"));
+  // The claim is conditional on the row being as it was read, so two clicks at once cannot both keep a Checkout.
+  assert.match(pay, /where: \{ id, status: ad\.status, stripeSessionId: ad\.stripeSessionId \}/);
+  // A Checkout that is already paid (webhook still on its way) never gets a second one beside it.
+  assert.match(pay, /open\.status === "complete"\) return null/);
+  assert.match(pay, /capture_method: "manual"/);
+  const paid = src.slice(src.indexOf("export async function adPaid"), src.indexOf("export async function adAbandoned"));
+  assert.match(paid, /held\.paymentIntentId !== pi\) await stripe\(\)\.paymentIntents\.cancel\(pi\)/);
+  const gone = src.slice(src.indexOf("export async function adAbandoned"), src.indexOf("function mail"));
+  assert.match(gone, /tier: SPOTLIGHT, stripeSessionId: session\.id \}, data: \{ status: "offered"/);
+  assert.match(src, /export async function withdrawSpotlight/);
+});

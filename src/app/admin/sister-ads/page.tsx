@@ -20,7 +20,7 @@ export default async function AdminSisterAdsPage({ searchParams }: { searchParam
   if (!(keyOk || user?.isAdmin)) notFound();
 
   const rows = await prisma.sisterAd
-    .findMany({ where: { status: { not: "awaiting_payment" } }, orderBy: { createdAt: "desc" }, take: 100 })
+    .findMany({ where: { OR: [{ status: { not: "awaiting_payment" } }, { tier: "spotlight" }] }, orderBy: { createdAt: "desc" }, take: 100 })
     .catch(() => []);
   const order = (s: string) => (s === "pending" ? 0 : s === "approved" ? 1 : 2);
   rows.sort((a, b) => order(a.status) - order(b.status) || (a.status === "pending" ? a.createdAt.getTime() - b.createdAt.getTime() : 0));
@@ -60,7 +60,7 @@ export default async function AdminSisterAdsPage({ searchParams }: { searchParam
                   <p className="mt-1 break-all text-xs text-slate-300">Pay link: https://riftcompare.com/api/sister-ads/spotlight/pay?id={r.id}</p>
                 )}
                 <div className="mt-2">
-                  <SisterAdActions id={r.id} status={r.status} adminKey={keyOk ? token! : ""} />
+                  <SisterAdActions id={r.id} status={r.status} adminKey={keyOk ? token! : ""} offer={r.tier === "spotlight" && (r.status === "offered" || r.status === "awaiting_payment")} />
                 </div>
               </div>
             </div>
