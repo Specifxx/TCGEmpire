@@ -6,7 +6,7 @@ import { sendEmail, emailShell, escapeHtml } from "../email";
 import { notifyOwnerBounded } from "../ops/notify-owner";
 import { sisterSite } from "../sister-alerts/sites";
 import { WEEK_MS, WEEK_PRICE_CENTS, amountFor, startFor, type AdInput, type AdRegion, type PublicAd } from "./core";
-import { RENEWAL_NOTICE_DAYS, SPOTLIGHT, SPOTLIGHT_PRICE_CENTS, spotlightPriceCents, usdText, SPOTLIGHT_WEEKS, foldStoreTraffic, isSpotlightSite, monthKey, storeClickKey, storeOrdersKey, storeSalesKey, type StoreTraffic, renewalsDue, spotlightStart, urlIsStore, type SpotlightApplication, type PublicSpotlight, type SpotlightInput } from "./spotlight";
+import { OWNER_GRANTS, RENEWAL_NOTICE_DAYS, SPOTLIGHT, SPOTLIGHT_PRICE_CENTS, spotlightPriceCents, usdText, SPOTLIGHT_WEEKS, foldStoreTraffic, isSpotlightSite, monthKey, storeClickKey, storeOrdersKey, storeSalesKey, type StoreTraffic, renewalsDue, spotlightStart, urlIsStore, type SpotlightApplication, type PublicSpotlight, type SpotlightInput } from "./spotlight";
 import { PACKAGE_WEEKS, TIER_INFO, adSite, packagePrice, scope as scopeOf, scopesCovering, usd, type Enquiry, type ScopeKey, type Tier } from "./packages";
 
 /** A site an ad can be ordered from or drawn on: a sister site, or RiftCompare / OP Compare (packages.ts). */
@@ -524,7 +524,21 @@ async function storeClicksSinceTold(host: string): Promise<{ visitors: number; t
 
 // ── The daily job: numbers and an offer of the next four weeks, before a spotlight ends ──────────────────────────
 
-export async function runSpotlightLifecycle({ dryRun = false }: { dryRun?: boolean } = {}): Promise<{ due: number; offered: string[]; failed: string[] }> {
+export async function runSpotlightLifecycle({ dryRun = false }: { dryRun?: boolean } = {}): Promise<{ due: number; offered: string[]; failed: string[]; granted: string[] }> {
+  // Owner's free-weeks grants (OWNER_GRANTS), once each: a store with any free spotlight row already is never granted again.
+  const granted: string[] = [];
+  const grantFailed: string[] = [];
+  for (const g of OWNER_GRANTS) {
+    try {
+      const had = await prisma.sisterAd.findFirst({ where: { tier: SPOTLIGHT, storeHost: g.storeHost, amountCents: 0 }, select: { id: true } });
+      if (had) continue;
+      if (!dryRun) await grantSpotlight(g);
+      granted.push(g.storeHost);
+    } catch (e) {
+      console.error("[spotlight grant]", g.storeHost, e);
+      grantFailed.push(`grant:${g.storeHost}`);
+    }
+  }
   const now = Date.now();
   const rows = await prisma.sisterAd.findMany({
     where: { tier: SPOTLIGHT, OR: [{ status: { in: ["offered", "awaiting_payment", "pending"] } }, { status: "approved", endsAt: { gt: new Date(now - 86_400_000) } }] },
@@ -569,5 +583,5 @@ export async function runSpotlightLifecycle({ dryRun = false }: { dryRun?: boole
     }
   }
   if (offered.length && !dryRun) await notifyOwnerBounded({ kind: "sister-ad", headline: `Store spotlight: next four weeks offered to ${offered.join(", ")}`, fields: [["Admin", "riftcompare.com/admin/sister-ads"]] });
-  return { due: due.length, offered, failed };
+  return { due: due.length, offered, failed: [...grantFailed, ...failed], granted };
 }

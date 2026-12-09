@@ -33,6 +33,22 @@ export const FOUNDING_RATES: Readonly<Record<string, number>> = {
   "iconic-tcg.com": 3_675, // Iconic Trading Cards (UK), the first store: 25% off US$49
 };
 
+/**
+ * Free four weeks the owner has granted, started by the daily job (runSpotlightLifecycle) because the grant otherwise needs an
+ * admin session on /admin/sister-ads (2026-12-09: Iconic said yes while nobody with that session was at a computer). Each entry is
+ * granted ONCE: the job skips a store that already has any free spotlight row, so leaving an entry here never grants it twice.
+ * The line is the store's own words, exactly as they sent it.
+ */
+export const OWNER_GRANTS: readonly SpotlightInput[] = [
+  {
+    storeHost: "iconic-tcg.com",
+    name: "Iconic Trading Cards",
+    line: "Authenticated real product from a store that reinvests in inspiring the next generation of players & collectors",
+    region: "UK",
+    email: "admin@iconic-tcg.com",
+  },
+];
+
 /** What a store pays for four paid weeks, in US cents. */
 export function spotlightPriceCents(storeHost: string | null | undefined): number {
   // Own keys only: a host can never read a price off the object's prototype ("constructor.name" style surprises).

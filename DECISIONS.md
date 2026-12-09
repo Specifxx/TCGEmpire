@@ -27635,6 +27635,14 @@ amount its row will charge and the renewal email names that amount, never a seco
 disagree; an open offer nobody has opened yet is repriced to today's rate, one with a Checkout already open keeps its own.
 
 Release, 9 Dec: the owner pressed "Yes, urgent release today" for the store spotlight and, at 07:53Z, "lets proceed with everything". Two manual releases (03:27Z, 03:34Z) were skipped by the 12-hour gap (last production build 21:03Z on 8 Dec), so this release carries `[owner-now]`.
+## Store spotlight: owner grants started by the daily job (2026-12-09)
+
+- Iconic Trading Cards accepted four free weeks on 9 Dec (riftcompare@ thread), and support promised it live within a day, but a
+  free grant needed an admin session on /admin/sister-ads and nobody with one was at a computer. `OWNER_GRANTS`
+  (`lib/sister-ads/spotlight.ts`) now lists free grants the owner has made; `runSpotlightLifecycle` (daily, and
+  `spotlight-lifecycle.yml` on dispatch) grants each once through `grantSpotlight`, which emails the store its dates. A store
+  that already has any free spotlight row is skipped, so an entry left in the list never grants twice. Only the owner's
+  decision adds an entry; the store's line is copied exactly as they wrote it (`tests/store-spotlight.test.ts`).
 
 ## Legacy share images: real product photos, static JPEGs (2026-12-09)
 

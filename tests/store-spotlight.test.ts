@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { SPOTLIGHT_PRICE_CENTS, SPOTLIGHT_SITES, SPOTLIGHT_WEEKS, cleanStoreHost, spotlightStart, spotlightsFor, urlIsStore, validateSpotlight } from "../src/lib/sister-ads/spotlight";
+import { SPOTLIGHT_PRICE_CENTS, SPOTLIGHT_SITES, SPOTLIGHT_WEEKS, cleanStoreHost, spotlightStart, spotlightsFor, urlIsStore, validateSpotlight, OWNER_GRANTS } from "../src/lib/sister-ads/spotlight";
 import { SCOPES, scopesCovering } from "../src/lib/sister-ads/packages";
 
 const WEEK = 7 * 86_400_000;
@@ -238,4 +238,18 @@ test("the first store keeps 25% off as a founding rate; everyone else pays the s
   assert.match(server, /unit_amount: ad\.amountCents/, "Stripe charges the row's own amount");
   assert.match(server, /usdText\(offerCents\)/, "the renewal email names the amount the offer row will charge");
   assert.doesNotMatch(server, /amountCents: SPOTLIGHT_PRICE_CENTS/, "no offer is priced without asking for the store's rate");
+});
+
+test("owner grants: each one validates unchanged, one per store, and keeps the store's own line", () => {
+  const hosts = new Set<string>();
+  for (const g of OWNER_GRANTS) {
+    const v = validateSpotlight(g);
+    assert.equal(v.ok, true, g.storeHost);
+    if (v.ok) assert.deepEqual(v.s, g);
+    assert.equal(hosts.has(g.storeHost), false);
+    hosts.add(g.storeHost);
+  }
+  const iconic = OWNER_GRANTS.find((g) => g.storeHost === "iconic-tcg.com");
+  assert.equal(iconic?.line, "Authenticated real product from a store that reinvests in inspiring the next generation of players & collectors");
+  assert.equal(iconic?.region, "UK");
 });
