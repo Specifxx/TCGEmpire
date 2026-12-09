@@ -64,7 +64,7 @@ test("the colour is the only thing that changed: both tables still rank by price
 test("eBay and TCGplayer are the first rows of the card table (owner, 2026-12-02): a listing when there is one, else the search and the market price", () => {
   const src = read(SECTION);
   const lead = src.indexOf('{(pin.ebay || ebay || pin.tcgplayer || tcg || tcgSearchHref) && (');
-  const ranked = src.indexOf("{[...rest.map((p) => ({ price: p.priceCents, node: renderRow(p, false) })), ...fetchItems]");
+  const ranked = src.indexOf("{[...rest.map((p) => ({ price: p.priceCents, node: ");
   assert.ok(ranked > 0 && lead > 0 && lead < ranked, "the marketplaces render before the stores");
   const block = codeOnly(src.slice(lead, ranked));
   assert.match(block, /data-marketplaces/);

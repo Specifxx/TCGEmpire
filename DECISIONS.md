@@ -27663,3 +27663,19 @@ stayed amber for it from the day its last feed turned four days old; `PAUSED_FAM
 (`tests/ops-monitor.test.ts`). And FigureCompare's and CamCompare's `/our-sites` still linked it, landing on Vercel's error page
 (figurecompare #170, Camcompare #164: a `PAUSED` filter on the page, as Compare Empire's network page has). To unpause, also
 take `"wax"` out of those three lists.
+
+## 2026-12-09: Long price lists: the cheapest ten, then the tools (card and sealed pages)
+
+Owner, 9 Dec: "some items have 100+ price rows … optimise and allow users to filter whilst keeping our eBay, Amazon and TCGplayer ones
+visible". Shipped first on DexCompare, MTG, TCG Prices, Lorcana, Cyberpunk and Gundam (same `lib/row-filter.ts` and
+`components/RowFilter.tsx`; DexCompare measured 88% of its buy clicks on products with 50+ store rows). Here 1,648 cards have 13+
+in-stock rows in one market (most 91) and 57 sealed product-markets (most 83).
+
+- Card page (`CardPriceComparison`) and sealed page (`SealedOffers`, `source="sealed-page"` only; the quick view is unchanged): from 13
+  store rows (`FOLD_FROM`) the pinned eBay, TCGplayer and Amazon rows stay as they are, then a tools bar (Find a store; Free shipping
+  where a row's shipping is known to be free; In stock on the sealed page, where sold-out rows share the list; "N in stock · low to
+  high"), the cheapest ten and "Show all N". The cheapest in-stock store is always among the ten (`withCheapest`).
+- **Unlike the sister sites, every row stays in the server HTML**: a folded row carries the `hidden` utility (display: none) and is
+  drawn again by the browser. Google's spam update runs 8-22 Dec and the Product markup states the offer count and price range; the
+  page's content, markup and titles are unchanged. The HTML is no lighter; the page is shorter.
+- Free shipping is never remembered between pages; In stock is (`rowfilter1`). One `rows_tool` event a visit per tool.

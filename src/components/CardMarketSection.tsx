@@ -2,7 +2,7 @@
 
 import { StoreVote } from "./StoreVote";
 import { buyButtonClass } from "@/lib/buy-button-class";
-import { useEffect, useMemo, useState } from "react";
+import { cloneElement, useEffect, useMemo, useState, type ReactElement } from "react";
 import { useCountry } from "./CountryProvider";
 import { OutboundLink } from "./OutboundLink";
 import { CardmarketPrice } from "./CardmarketPrice";
@@ -21,6 +21,8 @@ import { bestTreatment } from "@/lib/best-price";
 import { BestPriceTag, BestPriceNote } from "./BestPriceTag";
 import { playedDiscounts, playedDiscountText } from "@/lib/played-discount";
 import type { FetchRows } from "@/lib/fetchtcg";
+import { applyFilter, folds, openRange } from "@/lib/row-filter";
+import { RowFold, RowTools, useAnchor, useRowFilter } from "./RowFilter";
 import { lastKnownLabel, lastKnownTitle, type LastKnownPrice } from "@/lib/last-known-price";
 
 // The market-dependent half of the card page. The page itself is ISR-cached with
@@ -392,6 +394,18 @@ export function CardPriceComparison({
   const tcgSearchHref = affiliateUrl(`https://www.tcgplayer.com/search/riftbound-league-of-legends-trading-card-game/product?q=${encodeURIComponent(displayName)}`, "tcgplayer", "/card");
   const pin = useMemo(() => pinMarketplaces(prices), [prices]);
   const rest = pin.rest;
+  // Long price lists (owner, 2026-12-09; lib/row-filter.ts): from FOLD_FROM in-stock store rows, the pinned eBay and TCGplayer rows
+  // stay as they are, then a tools bar (find a store, free shipping), the cheapest TOP_STORES rows and "Show all N". Every row stays
+  // in the server HTML; the folded ones carry `hidden`, so the page's content and Product markup are unchanged.
+  const { filter, setFilter, expanded, setExpanded } = useRowFilter();
+  const anchor = useAnchor();
+  const view = folds(rest.length)
+    ? applyFilter(rest.map((p) => ({ p, name: p.retailerName, host: p.retailer, open: true, ship: p.ship != null ? { max: p.ship } : null, cents: p.priceCents })), filter, expanded)
+    : null;
+  const visible = view ? new Set(view.shown.map((r) => r.p)) : null;
+  // A folded row is drawn but not shown: the `hidden` utility (display: none) wins over the row's `flex`, and the row stays in the HTML.
+  const fold = (el: ReactElement<{ className?: string }>) => cloneElement(el, { className: `${el.props.className ?? ""} hidden` });
+  const range = view ? openRange(rest.map((p) => ({ open: true, cents: p.priceCents, price: fmt(p.priceCents) }))) : null;
   // "LP · 22% under the cheapest NM here" on each played in-stock row that has
   // an NM copy of the same finish in this market (lib/played-discount.ts). What
   // was worth keeping from the retired Condition Impact Calculator, from this
@@ -920,11 +934,19 @@ export function CardPriceComparison({
             </p>
           </div>
         ) : (
+          <>
+          {view && (
+            <div ref={anchor} className="border-t border-ink-800">
+              <RowTools filter={filter} setFilter={setFilter} view={view} total={rest.length} preorder={false} range={range} stockChip={false} />
+            </div>
+          )}
           <ul className="divide-y divide-ink-800">
-            {[...rest.map((p) => ({ price: p.priceCents, node: renderRow(p, false) })), ...fetchItems]
+            {[...rest.map((p) => ({ price: p.priceCents, node: visible && !visible.has(p) ? fold(renderRow(p, false) as ReactElement<{ className?: string }>) : renderRow(p, false) })), ...fetchItems]
               .sort((x, y) => x.price - y.price)
               .map((x) => x.node)}
           </ul>
+          {view && <div className="border-t border-ink-800"><RowFold view={view} filter={filter} setFilter={setFilter} expanded={expanded} setExpanded={setExpanded} preorder={false} anchor={anchor} /></div>}
+          </>
         )}
 
 
