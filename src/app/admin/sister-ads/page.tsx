@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { sisterSite } from "@/lib/sister-alerts/sites";
 import { SisterAdActions } from "@/components/admin/SisterAdActions";
+import { SpotlightForm } from "@/components/admin/SpotlightForm";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Paid featured listings", robots: { index: false, follow: false } };
@@ -32,6 +33,7 @@ export default async function AdminSisterAdsPage({ searchParams }: { searchParam
         Single listings are US$100 a week; company packages (Bronze, Silver, Gold) run four weeks at the price shown. The card is only held until you press Approve and charge (then the dates start); Reject releases it. Open each link first: nothing illegal, no
         scams, counterfeits, adult goods or malware.
       </p>
+      <SpotlightForm adminKey={keyOk ? token! : ""} />
       <ul className="mt-4 flex flex-col gap-3">
         {rows.length === 0 && <li className="text-sm text-slate-500">None yet.</li>}
         {rows.map((r) => (
@@ -42,7 +44,7 @@ export default async function AdminSisterAdsPage({ searchParams }: { searchParam
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="chip bg-ink-800 text-slate-300">{r.status}</span>
-                  <span className="text-xs text-slate-400">{sisterSite(r.site)?.name ?? r.site} · {r.tier && r.scope ? `${r.tier} package · ${r.scope} · ` : ""}{r.region} · {r.weeks} wk · US${r.amountCents / 100}</span>
+                  <span className="text-xs text-slate-400">{sisterSite(r.site)?.name ?? r.site} · {r.tier === "spotlight" ? `Store spotlight · ${r.storeHost} · ` : r.tier && r.scope ? `${r.tier} package · ${r.scope} · ` : ""}{r.region} · {r.weeks} wk · US${r.amountCents / 100}</span>
                 </div>
                 <p className="mt-1 font-semibold text-white">{r.title}</p>
                 {r.blurb && <p className="text-slate-300">{r.blurb}</p>}
@@ -54,6 +56,9 @@ export default async function AdminSisterAdsPage({ searchParams }: { searchParam
                   {r.email} · paid {date(r.paidAt)} · live {date(r.startsAt)} to {date(r.endsAt)}
                   {r.reason ? ` · ${r.reason}` : ""}
                 </p>
+                {r.tier === "spotlight" && (r.status === "offered" || r.status === "awaiting_payment") && (
+                  <p className="mt-1 break-all text-xs text-slate-300">Pay link: https://riftcompare.com/api/sister-ads/spotlight/pay?id={r.id}</p>
+                )}
                 <div className="mt-2">
                   <SisterAdActions id={r.id} status={r.status} adminKey={keyOk ? token! : ""} />
                 </div>

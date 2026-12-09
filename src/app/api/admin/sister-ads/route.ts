@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
-import { approveAd, endAd, rejectAd } from "@/lib/sister-ads/server";
+import { approveAd, endAd, grantSpotlight, offerSpotlight, rejectAd } from "@/lib/sister-ads/server";
+import { validateSpotlight } from "@/lib/sister-ads/spotlight";
 
 // Approve, reject or end a sister site's paid featured listing (/admin/sister-ads).
 // Same gate as /api/admin/featured.
@@ -12,8 +13,19 @@ export async function POST(req: Request) {
   const keyOk = !!token && body?.key === token;
   const user = await getCurrentUser();
   if (!(keyOk || user?.isAdmin)) return NextResponse.json({ error: "Not authorised" }, { status: 404 });
-  const id = typeof body?.id === "string" ? body.id : "";
   const action = body?.action;
+  // A Store spotlight: four free weeks now, or a paid four weeks on offer (the reply carries the store's pay link).
+  if (action === "grant_spotlight" || action === "offer_spotlight") {
+    const v = validateSpotlight(body);
+    if (!v.ok) return NextResponse.json({ error: v.error }, { status: 400 });
+    try {
+      return NextResponse.json({ ok: true, ...(action === "grant_spotlight" ? await grantSpotlight(v.s) : await offerSpotlight(v.s)) });
+    } catch (e) {
+      console.error("[admin/sister-ads spotlight]", e);
+      return NextResponse.json({ error: "Could not save it" }, { status: 500 });
+    }
+  }
+  const id = typeof body?.id === "string" ? body.id : "";
   if (!id || !["approve", "reject", "end"].includes(action)) return NextResponse.json({ error: "Missing id or action" }, { status: 400 });
   try {
     if (action === "approve") {

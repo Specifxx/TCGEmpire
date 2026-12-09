@@ -5,6 +5,7 @@ import { sendEmail, emailShell, escapeHtml } from "../email";
 import { notifyOwnerBounded } from "../ops/notify-owner";
 import { sisterSite } from "../sister-alerts/sites";
 import { WEEK_MS, WEEK_PRICE_CENTS, amountFor, startFor, type AdInput, type AdRegion, type PublicAd } from "./core";
+import { SPOTLIGHT, SPOTLIGHT_PRICE_CENTS, SPOTLIGHT_WEEKS, isSpotlightSite, spotlightStart, type PublicSpotlight, type SpotlightInput } from "./spotlight";
 import { PACKAGE_WEEKS, TIER_INFO, adSite, packagePrice, scope as scopeOf, scopesCovering, usd, type Enquiry, type ScopeKey, type Tier } from "./packages";
 
 /** A site an ad can be ordered from or drawn on: a sister site, or RiftCompare / OP Compare (packages.ts). */
@@ -90,7 +91,11 @@ export async function adPaid(session: Stripe.Checkout.Session): Promise<void> {
 /** Webhook: the seller never finished Checkout. */
 export async function adAbandoned(session: Stripe.Checkout.Session): Promise<void> {
   const id = session.metadata?.adId;
-  if (id) await prisma.sisterAd.updateMany({ where: { id, status: "awaiting_payment" }, data: { status: "cancelled", reason: "Checkout was not completed." } });
+  if (!id) return;
+  // A Store spotlight month stays on offer: its pay link must keep working after an abandoned or expired Checkout.
+  await prisma.sisterAd.updateMany({ where: { id, status: "awaiting_payment", tier: SPOTLIGHT, stripeSessionId: session.id }, data: { status: "offered", stripeSessionId: null } });
+  // (A spotlight whose stale session expired after a newer one opened keeps waiting for the newer one.)
+  await prisma.sisterAd.updateMany({ where: { id, status: "awaiting_payment", OR: [{ tier: null }, { tier: { not: SPOTLIGHT } }] }, data: { status: "cancelled", reason: "Checkout was not completed." } });
 }
 
 function mail(to: string, subject: string, lines: string[]) {
@@ -110,11 +115,24 @@ export async function approveAd(id: string): Promise<{ ok: true } | { ok: false;
   const now = Date.now();
   const live = await prisma.sisterAd.findMany({ where: { site: ad.site, tier: null, status: "approved", endsAt: { gt: new Date(now) } }, select: { endsAt: true } });
   // A package starts at once (its tier, not a queue, decides where it shows); a single listing waits for one of the site's three slots.
-  const start = ad.tier ? now : startFor(now, live.map((l) => l.endsAt!.getTime()));
+  // A Store spotlight follows the same store's current one (a month bought during the free month starts when it ends).
+  const sameStore =
+    ad.tier === SPOTLIGHT && ad.storeHost
+      ? await prisma.sisterAd.findMany({ where: { tier: SPOTLIGHT, storeHost: ad.storeHost, status: "approved", endsAt: { gt: new Date(now) }, NOT: { id } }, select: { endsAt: true } })
+      : [];
+  const start = ad.tier === SPOTLIGHT ? spotlightStart(now, sameStore.map((l) => l.endsAt!.getTime())) : ad.tier ? now : startFor(now, live.map((l) => l.endsAt!.getTime()));
   const end = start + ad.weeks * WEEK_MS;
   await prisma.sisterAd.update({ where: { id }, data: { status: "approved", startsAt: new Date(start), endsAt: new Date(end), reason: null } });
-  const site = ad.scope ? { name: scopeOf(ad.scope)?.name ?? siteName(ad.site) } : siteOf(ad.site);
   const day = (t: number) => new Date(t).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  if (ad.tier === SPOTLIGHT) {
+    await mail(ad.email, `Your Store spotlight is confirmed`, [
+      `Thanks. Your card has been charged US$${(ad.amountCents / 100).toFixed(0)} for four weeks of the Store spotlight for ${ad.title} on DexCompare, MTG Compare and OP Compare.`,
+      `It runs from ${day(start)} to ${day(end)} (UTC)${start > now + 3_600_000 ? ", straight after your current weeks" : ""}, and does not renew by itself.`,
+      `Questions: reply to this email.`,
+    ]);
+    return { ok: true };
+  }
+  const site = ad.scope ? { name: scopeOf(ad.scope)?.name ?? siteName(ad.site) } : siteOf(ad.site);
   await mail(ad.email, `Your featured listing on ${site?.name ?? ad.site} is approved`, [
     `Your listing "${ad.title}" is approved and your card has been charged US$${(ad.amountCents / 100).toFixed(0)}.`,
     `It shows on ${site?.name ?? ad.site} from ${day(start)} to ${day(end)} (UTC)${start > now + 3_600_000 ? ", when the next featured slot frees up" : ""}. New ads appear within about six hours of approval and come down on their own at the end date.`,
@@ -184,4 +202,76 @@ export async function sendEnquiry(siteKey: string, e: Enquiry): Promise<void> {
     fields: [["Asked on", siteName(siteKey)], ["Wants", `${TIER_INFO[e.tier].name} · ${scopeOf(e.scope)?.name ?? e.scope}${price ? ` · ${usd(price)} per four weeks` : ""}`], ["Website", e.website]],
     body: e.message,
   });
+}
+
+// ── STORE SPOTLIGHT (lib/sister-ads/spotlight.ts has the rules) ──────────────────────────────────────────────────
+
+const SPOT_IMAGE = "https://riftcompare.com/icon.png";
+
+function spotRow(sp: SpotlightInput) {
+  return { site: "dex", tier: SPOTLIGHT, scope: SPOTLIGHT, storeHost: sp.storeHost, title: sp.name, blurb: sp.line, destUrl: `https://${sp.storeHost}/`, imageUrl: SPOT_IMAGE, priceText: null, region: sp.region, email: sp.email, weeks: SPOTLIGHT_WEEKS };
+}
+
+/** Admin: four free weeks, live at once (or after the store's current weeks). No card, no Stripe. */
+export async function grantSpotlight(sp: SpotlightInput): Promise<{ id: string; startsAt: Date; endsAt: Date }> {
+  const now = Date.now();
+  const same = await prisma.sisterAd.findMany({ where: { tier: SPOTLIGHT, storeHost: sp.storeHost, status: "approved", endsAt: { gt: new Date(now) } }, select: { endsAt: true } });
+  const start = spotlightStart(now, same.map((l) => l.endsAt!.getTime()));
+  const end = start + SPOTLIGHT_WEEKS * WEEK_MS;
+  const row = await prisma.sisterAd.create({
+    data: { ...spotRow(sp), amountCents: 0, status: "approved", reason: "Free weeks (owner's grant)", startsAt: new Date(start), endsAt: new Date(end) },
+    select: { id: true },
+  });
+  return { id: row.id, startsAt: new Date(start), endsAt: new Date(end) };
+}
+
+/** Admin: a paid four weeks on offer. The store opens the returned link to pay; nothing is charged until the owner approves. */
+export async function offerSpotlight(sp: SpotlightInput): Promise<{ id: string; payUrl: string }> {
+  const row = await prisma.sisterAd.create({ data: { ...spotRow(sp), amountCents: SPOTLIGHT_PRICE_CENTS, status: "offered" }, select: { id: true } });
+  return { id: row.id, payUrl: `https://riftcompare.com/api/sister-ads/spotlight/pay?id=${row.id}` };
+}
+
+/**
+ * The store opened its pay link: a fresh Stripe Checkout (card held, like every order), or the one already open, so two clicks
+ * never make two holds. Null when the offer is gone (paid, withdrawn) and the store should be told so.
+ */
+export async function spotlightCheckout(id: string): Promise<string | null> {
+  const ad = await prisma.sisterAd.findUnique({ where: { id } });
+  if (!ad || ad.tier !== SPOTLIGHT || ad.amountCents <= 0) return null;
+  if (ad.status === "awaiting_payment" && ad.stripeSessionId) {
+    const open = await stripe().checkout.sessions.retrieve(ad.stripeSessionId).catch(() => null);
+    if (open?.status === "open" && open.url) return open.url;
+  }
+  if (ad.status !== "offered" && ad.status !== "awaiting_payment") return null;
+  const what = `Store spotlight: DexCompare, MTG Compare and OP Compare, four weeks`;
+  const session = await stripe().checkout.sessions.create({
+    mode: "payment",
+    customer_email: ad.email,
+    line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: ad.amountCents, product_data: { name: what, description: ad.title.slice(0, 120) } } }],
+    payment_intent_data: { capture_method: "manual", description: what, metadata: { kind: "sister_ad", adId: ad.id, site: ad.site } },
+    metadata: { kind: "sister_ad", adId: ad.id, site: ad.site },
+    custom_text: { submit: { message: "Your card is only held for now. It is charged when we confirm your four weeks (usually within a day), and released if we can't." } },
+    success_url: `https://dexcompare.io/advertise?ordered=1`,
+    cancel_url: `https://dexcompare.io/advertise?cancelled=1`,
+    expires_at: Math.floor(Date.now() / 1000) + 3600,
+  });
+  // Claim the offer for this session; if another click won the race, use that one's session instead.
+  const r = await prisma.sisterAd.updateMany({ where: { id, status: { in: ["offered", "awaiting_payment"] } }, data: { status: "awaiting_payment", stripeSessionId: session.id } });
+  if (r.count === 0) {
+    await stripe().checkout.sessions.expire(session.id).catch(() => {});
+    return null;
+  }
+  return session.url ?? null;
+}
+
+/** The spotlights one site may draw now (public: no email, no money). */
+export async function liveSpotlights(siteKey: string): Promise<PublicSpotlight[]> {
+  if (!isSpotlightSite(siteKey)) return [];
+  const rows = await prisma.sisterAd.findMany({
+    where: { tier: SPOTLIGHT, status: "approved", endsAt: { gt: new Date() }, startsAt: { not: null }, storeHost: { not: null } },
+    orderBy: { startsAt: "asc" },
+    take: 40,
+    select: { id: true, storeHost: true, title: true, blurb: true, region: true, startsAt: true, endsAt: true },
+  });
+  return rows.map((r) => ({ id: r.id, store: r.storeHost!, name: r.title, line: r.blurb, region: r.region, startsAt: r.startsAt!.toISOString(), endsAt: r.endsAt!.toISOString() }));
 }
