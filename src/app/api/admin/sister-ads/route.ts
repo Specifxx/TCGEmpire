@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
-import { approveAd, endAd, grantSpotlight, offerSpotlight, rejectAd, withdrawSpotlight } from "@/lib/sister-ads/server";
+import { approveAd, declineApplied, endAd, grantSpotlight, offerSpotlight, rejectAd, startApplied, withdrawSpotlight } from "@/lib/sister-ads/server";
 import { validateSpotlight } from "@/lib/sister-ads/spotlight";
 
 // Approve, reject or end a sister site's paid featured listing (/admin/sister-ads).
@@ -26,7 +26,7 @@ export async function POST(req: Request) {
     }
   }
   const id = typeof body?.id === "string" ? body.id : "";
-  if (!id || !["approve", "reject", "end", "withdraw"].includes(action)) return NextResponse.json({ error: "Missing id or action" }, { status: 400 });
+  if (!id || !["approve", "reject", "end", "withdraw", "start_applied", "decline_applied"].includes(action)) return NextResponse.json({ error: "Missing id or action" }, { status: 400 });
   try {
     if (action === "approve") {
       const r = await approveAd(id);
@@ -34,6 +34,14 @@ export async function POST(req: Request) {
     }
     if (action === "reject") {
       const r = await rejectAd(id, String(body?.reason ?? ""));
+      return NextResponse.json(r, { status: r.ok ? 200 : 409 });
+    }
+    if (action === "start_applied") {
+      const r = await startApplied(id);
+      return NextResponse.json(r, { status: r.ok ? 200 : 409 });
+    }
+    if (action === "decline_applied") {
+      const r = await declineApplied(id, String(body?.reason ?? ""));
       return NextResponse.json(r, { status: r.ok ? 200 : 409 });
     }
     if (action === "withdraw") {

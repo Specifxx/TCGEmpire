@@ -1,0 +1,47 @@
+name: Store spotlight renewals
+
+# Daily (lib/sister-ads/server.ts runSpotlightLifecycle, DECISIONS.md "Store spotlight"): a Store spotlight that ends within four
+# days, with nothing booked after it, is sent its views and clicks and a link to book the next four weeks. Never a charge. The
+# send happens on Vercel (/api/cron/spotlight-lifecycle), where the mail key lives; this job only calls it with CRON_SECRET.
+
+on:
+  schedule:
+    - cron: "40 23 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: decide and count, send and write nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: spotlight-lifecycle
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Run the Store spotlight job on Vercel
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          DRY: ${{ inputs.dry_run && '1' || '0' }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "::error::CRON_SECRET is not set as an Actions secret."
+            exit 1
+          fi
+          code=$(curl -sS --max-time 90 -o response.json -w "%{http_code}" -X POST \
+            "https://riftcompare.com/api/cron/spotlight-lifecycle?dry=$DRY" -H "Authorization: Bearer $CRON_SECRET")
+          echo "HTTP $code"
+          cat response.json
+          echo
+          if [ "$code" = "404" ]; then
+            echo "::warning::The route is not deployed yet; it ships with the next release."
+            exit 0
+          fi
+          [ "$code" = "200" ] || { echo "::error::Store spotlight job failed (HTTP $code)"; exit 1; }

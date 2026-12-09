@@ -26,8 +26,10 @@ export const SPOTLIGHT_WEEKS = 4;
 /** The sites one spotlight runs on, all together. Each draws it beside its own product page's price table. */
 export const SPOTLIGHT_SITES = ["dex", "mtg", "op"] as const;
 export type SpotlightSite = (typeof SPOTLIGHT_SITES)[number];
-/** The line under the store's name: short enough for a phone, long enough for "Fast UK dispatch, pre-orders taken". */
-export const LINE_MAX = 90;
+/** The line under the store's name, in the store's own words (the first store's line is 112 characters; a phone wraps it to two lines). */
+export const LINE_MAX = 120;
+/** Days before a spotlight ends that the store is sent its numbers and an offer of the next four weeks. */
+export const RENEWAL_NOTICE_DAYS = 4;
 
 export function isSpotlightSite(key: string): key is SpotlightSite {
   return (SPOTLIGHT_SITES as readonly string[]).includes(key);
@@ -130,4 +132,71 @@ export function spotlightsFor(
     if (out.length >= 2) break;
   }
   return out;
+}
+
+// ── The public form on each site's /advertise page: apply for a spotlight, or send feedback ─────────────────────────
+
+export interface SpotlightApplication {
+  kind: "apply" | "feedback";
+  /** The site the form was sent from ("dex"). */
+  site: SpotlightSite;
+  storeName: string;
+  storeHost: string | null;
+  email: string;
+  region: Exclude<AdRegion, "ALL"> | null;
+  line: string | null;
+  message: string | null;
+}
+
+export function validateApplication(body: any, site: string): { ok: true; a: SpotlightApplication } | { ok: false; error: string } {
+  if (!isSpotlightSite(site)) return { ok: false, error: "This site does not offer the Store spotlight." };
+  const kind = body?.kind === "feedback" ? "feedback" : "apply";
+  const storeName = cleanText(body?.storeName, 60);
+  if (storeName.length < 2) return { ok: false, error: "Tell us your store's name." };
+  const email = String(body?.email ?? "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 200) return { ok: false, error: "Enter an email address we can reach you on." };
+  const message = cleanText(body?.message, 1500) || null;
+  if (kind === "feedback") {
+    if (!message || message.length < 3) return { ok: false, error: "Write your feedback in the box." };
+    return { ok: true, a: { kind, site, storeName, storeHost: cleanStoreHost(body?.storeHost), email, region: null, line: null, message } };
+  }
+  const storeHost = cleanStoreHost(body?.storeHost);
+  if (!storeHost) return { ok: false, error: "Give your store's web address, like yourstore.co.uk." };
+  const region = String(body?.region ?? "").toUpperCase();
+  if (region === "ALL" || !(AD_REGIONS as readonly string[]).includes(region)) return { ok: false, error: "Choose the market your store sells to." };
+  const line = cleanText(body?.line, LINE_MAX) || null;
+  return { ok: true, a: { kind, site, storeName, storeHost, email, region: region as SpotlightApplication["region"], line, message } };
+}
+
+/** One spotlight as the renewal job sees it. */
+export interface SpotRow {
+  id: string;
+  storeHost: string | null;
+  status: string;
+  startsAt: Date | null;
+  endsAt: Date | null;
+}
+
+/**
+ * The approved spotlights that end within RENEWAL_NOTICE_DAYS and have nothing after them for the same store (no offer, no
+ * order waiting, no later weeks), so the store is sent its numbers and an offer of the next four weeks. Never a charge.
+ */
+export function renewalsDue<T extends SpotRow>(rows: readonly T[], now: number): T[] {
+  const horizon = now + RENEWAL_NOTICE_DAYS * 86_400_000;
+  return rows.filter((r) => {
+    if (r.status !== "approved" || !r.storeHost || !r.endsAt) return false;
+    const end = r.endsAt.getTime();
+    if (end <= now || end > horizon) return false;
+    return !rows.some(
+      (o) =>
+        o.id !== r.id &&
+        o.storeHost === r.storeHost &&
+        (["offered", "awaiting_payment", "pending"].includes(o.status) || (o.status === "approved" && (o.startsAt?.getTime() ?? 0) >= end - 60_000)),
+    );
+  });
+}
+
+/** The store's own row, tagged for its analytics, through our click counter. */
+export function goUrl(api: string, id: string, rowUrl: string): string {
+  return `${api}/api/sister-ads/spotlight/go?id=${encodeURIComponent(id)}&to=${encodeURIComponent(rowUrl)}`;
 }
