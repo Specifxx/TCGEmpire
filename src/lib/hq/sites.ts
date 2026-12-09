@@ -88,7 +88,7 @@ export const HQ_SITES: HqSite[] = [
   { key: "cyberpunk", label: "Cyberpunk Compare", url: "https://cyberpunkcompare.com", host: "cyberpunkcompare.com", repo: "cyberpunkcompare", tags: ["cyberpunk"], monitor: { workflow: "ops-monitor.yml", everyH: 3 }, coverage: { state: "data/state/ebay.json" } },
   { key: "bandai", label: "BandaiCompare", url: "https://bandaicompare.com", host: "bandaicompare.com", repo: "bandaicompare", tags: ["bandai"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
   { key: "wgc", label: "WargameCompare", url: "https://wargamecompare.com", host: "wargamecompare.com", repo: "wargamecompare", tags: ["wgc"], monitor: { workflow: "ops-monitor.yml", everyH: 168 } },
-  { key: "figure", label: "FigureCompare", url: "https://figurecompare.com", host: "figurecompare.com", repo: "figurecompare", tags: ["figure"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
+  // FigureCompare PAUSED 2026-12-09 (owner), after its eBay account-deletion endpoint moved to TCG Prices. Put the row back to unpause.
   { key: "ky", label: "KaeYoung", url: "https://kaeyoung.com", host: "kaeyoung.com", repo: "kaeyoung", tags: ["ky"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
   { key: "sc", label: "ScentCompare", url: "https://scentcompare.app", host: "scentcompare.app", repo: "scentcompare", tags: ["sc"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
   {

@@ -590,7 +590,7 @@ test("Awin programmes: unknown before the token, ok when read today, warn when s
 test("family feeds check: a paused site's feed is not asked for or reported", async () => {
   const { familyFeedsCheck, PAUSED_FAMILY_SITES } = await import("../src/lib/ops/checks");
   const { FAMILY_SITES } = await import("../src/lib/family-network");
-  assert.deepEqual([...PAUSED_FAMILY_SITES], ["wax"]);
+  assert.deepEqual([...PAUSED_FAMILY_SITES], ["wax", "figure"]);
   const asked: string[] = [];
   const r = await familyFeedsCheck(
     deps({
@@ -600,9 +600,11 @@ test("family feeds check: a paused site's feed is not asked for or reported", as
       }) as unknown as OpsDeps["fetch"],
     }),
   );
-  const wax = FAMILY_SITES.find((s) => s.id === "wax")!;
   assert.ok(asked.length > 0);
-  assert.ok(!asked.includes(wax.feed), "the paused site's feed was fetched");
-  assert.doesNotMatch(r.summary, /SportsCardCompare/);
-  assert.match(r.summary, new RegExp(`0 of ${FAMILY_SITES.length - 1} feeds fresh`));
+  for (const id of PAUSED_FAMILY_SITES) {
+    const site = FAMILY_SITES.find((s) => s.id === id)!;
+    assert.ok(!asked.includes(site.feed), `the paused site's feed was fetched: ${id}`);
+    assert.doesNotMatch(r.summary, new RegExp(site.name));
+  }
+  assert.match(r.summary, new RegExp(`0 of ${FAMILY_SITES.length - PAUSED_FAMILY_SITES.length} feeds fresh`));
 });

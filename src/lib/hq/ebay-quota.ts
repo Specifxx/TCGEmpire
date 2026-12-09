@@ -98,6 +98,8 @@ export interface QuotaSite {
   source: { repo: string; ref: string; path: string; parse: Parser | ((raw: string, now: Date) => SiteSpend | null) } | null;
   /** Its spend is already counted by another site's reading of the keyset (DexCompare inside OP's "eBay showed"). */
   seenBy?: string;
+  /** Its cap on a day another site of the keyset still has a weekly run due (TCG Prices holds room for WargameCompare's Monday). */
+  holdDayCap?: number;
 }
 
 export interface Keyset {
@@ -121,47 +123,55 @@ export const KEYSETS: Keyset[] = [
       { key: "gundam", label: "Gundam Compare", cap: 1150, source: { ...raw("GundamCompare", "data/state/ebay-usage.json"), parse: parseUsage } },
     ],
   },
+  // 2026-12-09 (owner: "give dexcompare and mtgcompare these spare calls ... in the best strategic way that maximises the quota"):
+  // UNTIL THE OWNER RUNS set-ebay-quota-moves.ps1 the keys have not moved: MTG Compare still calls the Rift app (1,500) and OP Compare
+  // the Dex app, so the rows below show the new map early. That never reads as an overspend: each site's count is held to the old,
+  // lower cap by its own repo variable, and no source is counted on two keysets.
+  // the calls MotorCompare and SportsCardCompare left were moved by re-homing whole sites, one keyset each (never pooled):
+  // MTG Compare to the Cyberpunk app, OP Compare to the Compare Empire app, so DexCompare has its own app alone and RiftCompare
+  // gets MTG's 1,500 back. The owner's set-ebay-quota-moves.ps1 swaps the keys and raises the caps together.
   {
     id: "cyberpunk",
-    // MotorCompare paused 2026-12-09 (owner: cut the sites that aren't earning): its 3,300 calls are unspent, not moved.
-    label: "Cyberpunk app (Bandai, Cyberpunk)",
+    label: "Cyberpunk app (MTG Compare, Cyberpunk; Bandai 0)",
     sites: [
-      { key: "bandai", label: "BandaiCompare", cap: 1000, source: { ...raw("bandaicompare", "data/state/ebay-usage.json"), parse: parseUsage } },
+      // MTG publishes its newest Pacific quota day in data/public/ebay-usage.json (Fable review 2026-12-09: it was invisible here).
+      { key: "mtg", label: "MTG Compare", cap: 4200, source: { ...raw("mtgcompare", "data/public/ebay-usage.json"), parse: parseUsage } },
       { key: "cyberpunk", label: "Cyberpunk Compare", cap: 600, source: { ...raw("cyberpunkcompare", "data/state/ebay-usage.json"), parse: parseUsage } },
+      { key: "bandai", label: "BandaiCompare", cap: 0, source: { ...raw("bandaicompare", "data/state/ebay-usage.json"), parse: parseUsage } },
     ],
   },
   {
     id: "rift",
-    label: "Rift app (RiftCompare, MTG Compare)",
+    label: "Rift app (RiftCompare)",
     note: "RiftCompare's own check \"eBay daily call allowance\" reads this keyset's live count from eBay",
     // RiftCompare has no fixed cap: it spends down to eBay's live remaining minus 600, and its own "ebay:quota" check
-    // reads that live count. MTG Compare keeps its count in its database only.
-    sites: [
-      { key: "rc", label: "RiftCompare", cap: KEYSET_LIMIT - 600 - 1500, source: null },
-      { key: "mtg", label: "MTG Compare", cap: 1500, source: null },
-    ],
+    // reads that live count.
+    sites: [{ key: "rc", label: "RiftCompare", cap: KEYSET_LIMIT - 600, source: null }],
   },
   {
-    id: "dex-op",
-    label: "Dex app (DexCompare, OP Compare)",
-    sites: [
-      { key: "oc", label: "OP Compare", cap: 2500, source: { ...raw("OpCompare", "status.json", "ops-status"), parse: parseOpStatus } },
-      { key: "dex", label: "DexCompare", cap: 2500, source: null, seenBy: "oc" },
-    ],
+    id: "dex",
+    label: "Dex app (DexCompare)",
+    note: "DexCompare publishes its count in apps/dexcompare-sealed/data/public/ebay-usage.json (4,800 a day, four runs)",
+    sites: [{ key: "dex", label: "DexCompare", cap: 4800, source: { ...raw("CompareEmpire", "apps/dexcompare-sealed/data/public/ebay-usage.json"), parse: parseUsage } }],
   },
   {
     id: "ce",
-    // SportsCardCompare paused 2026-12-09 (owner): its 1,400 calls are unspent, not moved.
-    label: "Compare Empire app (Compare Empire)",
+    // SportsCardCompare paused 2026-12-09 (owner); OP Compare took its place (EBAY_MAX_CALLS 1,900; it sizes each run from eBay's
+    // live remaining count). OP's status line "eBay showed R of L left" now shows Compare Empire's spend: it is not read as anyone's.
+    label: "Compare Empire app (Compare Empire, OP Compare)",
     sites: [
       { key: "ce", label: "Compare Empire", cap: 2900, source: { ...raw("compareempiretake2", "data/ebay-status.json"), parse: parseCeStatus } },
+      { key: "oc", label: "OP Compare", cap: 1900, source: { ...raw("OpCompare", "status.json", "ops-status"), parse: parseOpStatus } },
     ],
   },
   {
     id: "api4",
-    label: "Second account (FigureCompare, WargameCompare)",
+    // FigureCompare paused 2026-12-09 (owner); its calls went to TCG Prices, which holds the keyset's deletion endpoint. TCG Prices
+    // spends up to 4,600 a Pacific day but leaves 2,800 for WargameCompare's weekly run until it has spent (tcgcompare
+    // lib/import/ebay-budget.ts), so the two caps add past 5,000 by design and never meet on one day.
+    label: "Second account (TCG Prices, WargameCompare)",
     sites: [
-      { key: "figure", label: "FigureCompare", cap: 2500, source: { ...raw("figurecompare", "data/public/meta.json"), parse: parseMeta } },
+      { key: "tcgprices", label: "TCG Prices", cap: 4600, holdDayCap: 1900, source: { ...raw("tcgcompare", "data/state/ebay-usage.json"), parse: parseUsage } },
       { key: "wgc", label: "WargameCompare", cap: 2500, source: { ...raw("wargamecompare", "data/ebay.json"), parse: parseCallsByDay } },
     ],
   },
@@ -199,6 +209,7 @@ export function judgeKeyset(ks: Keyset, readings: readonly SiteReading[], now: D
   const unpublished: string[] = [];
   let known = 0;
   let fresh = 0;
+  const perDay = new Map<string, number>();
   for (const s of ks.sites) {
     const sp = by.get(s.key) ?? null;
     if (s.seenBy) {
@@ -220,17 +231,22 @@ export function judgeKeyset(ks: Keyset, readings: readonly SiteReading[], now: D
     }
     fresh++;
     known += sp.calls;
+    perDay.set(sp.day, (perDay.get(sp.day) ?? 0) + sp.calls);
     parts.push(`${s.label} ${sp.calls.toLocaleString("en-US")}/${s.cap.toLocaleString("en-US")}`);
     if (sp.calls > s.cap) over.push(`${s.label} (${sp.calls} > ${s.cap})`);
     if (sp.rateLimited) limited.push(s.label);
   }
+  const peak = ks.sites.some((s) => s.holdDayCap != null) ? Math.max(0, ...perDay.values()) : known;
   let severity: Severity = "ok";
   if (fresh === 0) severity = "unknown";
   // Spending the whole day exactly as planned (every site within its cap, nobody refused with a 429) is the design, not a fault
   // (2026-12-02: the second account's 2,500 + 2,500 mailed the owner as red). Red only when a site overspent, eBay refused a call, or
   // the total passed the limit; the full-plan case is a warn.
-  else if (known > KEYSET_LIMIT || over.length || limited.length) severity = "crit";
-  else if (known >= KEYSET_LIMIT * WARN_SHARE) severity = "warn";
+  // A keyset with a hold-day site (TCG Prices beside WargameCompare's weekly run) is judged on its busiest SINGLE day: the two
+  // sites' newest days differ most of the week, and adding Tuesday's 4,600 to Monday's 2,500 would mail a false red every week.
+  // Both sites key their count by eBay's Pacific day, so one day's numbers are comparable.
+  else if (peak > KEYSET_LIMIT || over.length || limited.length) severity = "crit";
+  else if (peak >= KEYSET_LIMIT * WARN_SHARE) severity = "warn";
   const capSum = ks.sites.reduce((a, s) => a + s.cap, 0);
   const summary = fresh === 0 && ks.note
     ? `${ks.note}; not published here: ${unpublished.join(", ")}.`

@@ -61,7 +61,7 @@ export const TARGETS: { host: string; repo: string }[] = [
   { host: "kaeyoung.com", repo: "Specifxx/Kaeyoung" },
   { host: "scentcompare.app", repo: "Specifxx/scentcompare" },
   // SportsCardCompare and MotorCompare left on 2026-12-09: both Vercel projects are paused (owner: cut non-earning sites).
-  { host: "figurecompare.com", repo: "Specifxx/figurecompare" },
+  // FigureCompare left on 2026-12-09 too: paused once its eBay deletion endpoint moved to TCG Prices.
   { host: "wargamecompare.com", repo: "Specifxx/wargamecompare" },
   { host: "gundamcompare.com", repo: "Specifxx/GundamCompare" },
   { host: "lorcanacompare.com", repo: "Specifxx/lorcanacompare" },
