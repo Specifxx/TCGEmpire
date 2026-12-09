@@ -209,6 +209,7 @@ export function judgeKeyset(ks: Keyset, readings: readonly SiteReading[], now: D
   const unpublished: string[] = [];
   let known = 0;
   let fresh = 0;
+  const perDay = new Map<string, number>();
   for (const s of ks.sites) {
     const sp = by.get(s.key) ?? null;
     if (s.seenBy) {
@@ -230,17 +231,22 @@ export function judgeKeyset(ks: Keyset, readings: readonly SiteReading[], now: D
     }
     fresh++;
     known += sp.calls;
+    perDay.set(sp.day, (perDay.get(sp.day) ?? 0) + sp.calls);
     parts.push(`${s.label} ${sp.calls.toLocaleString("en-US")}/${s.cap.toLocaleString("en-US")}`);
     if (sp.calls > s.cap) over.push(`${s.label} (${sp.calls} > ${s.cap})`);
     if (sp.rateLimited) limited.push(s.label);
   }
+  const peak = ks.sites.some((s) => s.holdDayCap != null) ? Math.max(0, ...perDay.values()) : known;
   let severity: Severity = "ok";
   if (fresh === 0) severity = "unknown";
   // Spending the whole day exactly as planned (every site within its cap, nobody refused with a 429) is the design, not a fault
   // (2026-12-02: the second account's 2,500 + 2,500 mailed the owner as red). Red only when a site overspent, eBay refused a call, or
   // the total passed the limit; the full-plan case is a warn.
-  else if (known > KEYSET_LIMIT || over.length || limited.length) severity = "crit";
-  else if (known >= KEYSET_LIMIT * WARN_SHARE) severity = "warn";
+  // A keyset with a hold-day site (TCG Prices beside WargameCompare's weekly run) is judged on its busiest SINGLE day: the two
+  // sites' newest days differ most of the week, and adding Tuesday's 4,600 to Monday's 2,500 would mail a false red every week.
+  // Both sites key their count by eBay's Pacific day, so one day's numbers are comparable.
+  else if (peak > KEYSET_LIMIT || over.length || limited.length) severity = "crit";
+  else if (peak >= KEYSET_LIMIT * WARN_SHARE) severity = "warn";
   const capSum = ks.sites.reduce((a, s) => a + s.cap, 0);
   const summary = fresh === 0 && ks.note
     ? `${ks.note}; not published here: ${unpublished.join(", ")}.`
