@@ -208,3 +208,13 @@ test("validateStoreSales takes US$ and whole orders for one YYYY-MM", () => {
   assert.equal(validateStoreSales({ host: "iconic-tcg.com", month: "2026-12", salesUsd: 1, orders: 1.5 }).ok, false);
   assert.equal(validateStoreSales({ host: "", month: "2026-12", salesUsd: 1 }).ok, false);
 });
+
+test("the renewal email counts visitors since the last one, never whole months twice, and never says 0 for a failed read", () => {
+  const src = readFileSync(new URL("../src/lib/sister-ads/server.ts", import.meta.url), "utf8");
+  assert.doesNotMatch(src, /storeClicksDuring/, "whole overlapping months counted a shared month for both runs");
+  const life = src.slice(src.indexOf("export async function runSpotlightLifecycle"));
+  assert.match(life, /storeClicksSinceTold\(r\.storeHost!\)\.catch\(\(\) => null\)/);
+  assert.match(life, /\.\.\.\(sentTo\s*\?/, "no visitor line when the count could not be read");
+  assert.ok(life.indexOf("await bump(renewalKey(r.id))") < life.indexOf("storeToldKey(r.storeHost!), value: sentTo.total"), "the mark moves only after the email went");
+  assert.equal(parseStoreKey("store:told:iconic-tcg.com"), null, "the mark is never read as traffic");
+});

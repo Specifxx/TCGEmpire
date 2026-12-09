@@ -27599,3 +27599,8 @@ sales, more than what they're paying ... in that case, we can probably switch to
 - /admin/earnings' ad sales panel lists each spotlight store: visitors sent (this month, all time, by site), its reported sales,
   what it paid us, and what a 5% commission (`COMPARE_COMMISSION_RATE`) on those sales would have paid. "Commission" there is the
   signal to offer that store an affiliate deal instead; a verdict needs the store's own sales figure, never a guess from clicks.
+- Review, same day: the renewal email's visitor count is the all-time total less the total at the store's last renewal email
+  (Counter `store:told:<host>`, moved only after the email went), not the whole months a run overlaps: a renewed run shares a
+  month with the one before it, and that month's visitors were counted for both. A count that cannot be read leaves the sentence
+  out; it is never "0 visitors". The count covers product pages only (the listener lives in the spotlight box's component), so
+  quick-view clicks are not in it: the store's own analytics will show a little more than we claim, never less.

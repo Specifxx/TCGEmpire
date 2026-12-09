@@ -81,7 +81,7 @@ export async function AdSalesPanel() {
                       {sites && <span className="block text-[11px] text-slate-500">{sites}</span>}
                     </td>
                     <td className="num py-1.5 text-right text-slate-200">{(t?.clicksThisMonth ?? 0).toLocaleString("en-US")} / {(t?.clicks ?? 0).toLocaleString("en-US")}</td>
-                    <td className="num py-1.5 text-right text-slate-200">{t && t.salesCents > 0 ? `${usd(t.salesCents)} · ${t.orders} orders` : "not reported"}</td>
+                    <td className="num py-1.5 text-right text-slate-200">{t && t.salesCents > 0 ? `${usd(t.salesCents)}${t.orders > 0 ? ` · ${t.orders} order${t.orders === 1 ? "" : "s"}` : ""}` : "not reported"}</td>
                     <td className="num py-1.5 text-right text-white">{usd(p)}</td>
                     <td className="num py-1.5 text-right text-slate-200">{v.better ? usd(v.commissionCents) : "-"}</td>
                     <td className="py-1.5 text-right text-slate-200">{v.better === "commission" ? "Commission" : v.better === "subscription" ? "Subscription" : "-"}</td>
