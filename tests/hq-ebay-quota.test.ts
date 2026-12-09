@@ -50,3 +50,11 @@ test("stale or missing numbers are unknown, never a false ok", () => {
   assert.equal(judgeKeyset(ks, [], now).severity, "unknown");
   assert.equal(judgeKeyset(ks, [{ key: "a", spend: { day: "2026-11-10", calls: 10 } }], now).severity, "unknown");
 });
+
+test("DexCompare and MTG Compare publish their eBay spend to the board (Fable review 2026-12-09)", async () => {
+  const { KEYSETS, parseUsage } = await import("../src/lib/hq/ebay-quota");
+  const site = (k: string) => KEYSETS.flatMap((ks) => ks.sites).find((s) => s.key === k);
+  for (const k of ["dex", "mtg"]) assert.ok(site(k)?.source, `${k} has a source`);
+  assert.equal(site("dex")!.source!.path, "apps/dexcompare-sealed/data/public/ebay-usage.json");
+  assert.deepEqual(parseUsage('{"day":"2026-12-09","calls":3980}\n'), { day: "2026-12-09", calls: 3980 });
+});
