@@ -6,7 +6,7 @@ import { sendEmail, emailShell, escapeHtml } from "../email";
 import { notifyOwnerBounded } from "../ops/notify-owner";
 import { sisterSite } from "../sister-alerts/sites";
 import { WEEK_MS, WEEK_PRICE_CENTS, amountFor, startFor, type AdInput, type AdRegion, type PublicAd } from "./core";
-import { RENEWAL_NOTICE_DAYS, SPOTLIGHT, SPOTLIGHT_PRICE_CENTS, SPOTLIGHT_SITES, SPOTLIGHT_WEEKS, foldStoreTraffic, isSpotlightSite, monthKey, storeClickKey, storeOrdersKey, storeSalesKey, type StoreTraffic, renewalsDue, spotlightStart, urlIsStore, type SpotlightApplication, type PublicSpotlight, type SpotlightInput } from "./spotlight";
+import { RENEWAL_NOTICE_DAYS, SPOTLIGHT, SPOTLIGHT_PRICE_CENTS, SPOTLIGHT_WEEKS, foldStoreTraffic, isSpotlightSite, monthKey, storeClickKey, storeOrdersKey, storeSalesKey, type StoreTraffic, renewalsDue, spotlightStart, urlIsStore, type SpotlightApplication, type PublicSpotlight, type SpotlightInput } from "./spotlight";
 import { PACKAGE_WEEKS, TIER_INFO, adSite, packagePrice, scope as scopeOf, scopesCovering, usd, type Enquiry, type ScopeKey, type Tier } from "./packages";
 
 /** A site an ad can be ordered from or drawn on: a sister site, or RiftCompare / OP Compare (packages.ts). */
@@ -499,13 +499,17 @@ export async function storeTraffic(hosts: string[], now = Date.now()): Promise<M
   return foldStoreTraffic(rows, now);
 }
 
-/** Visitors sent to one store between two times, counted by month (whole months that overlap the run). */
-async function storeClicksDuring(host: string, from: number, to: number): Promise<number> {
-  const months = new Set<string>();
-  for (let t = from; t <= to + 86_400_000; t += 86_400_000) months.add(monthKey(Math.min(t, to)));
-  const keys = [...months].flatMap((m) => SPOTLIGHT_SITES.map((s) => storeClickKey(host, s, m)));
-  const rows = await prisma.counter.findMany({ where: { key: { in: keys } }, select: { value: true } });
-  return rows.reduce((n, r) => n + r.value, 0);
+const storeToldKey = (host: string) => `store:told:${host}`;
+
+/**
+ * Visitors sent to one store since its last renewal email (all of them, the first time). Counters are by month, so a run is
+ * measured from the all-time total at the last email (Counter `store:told:<host>`), never by adding whole months: two runs that
+ * share a month would count that month's visitors twice. `total` is what to save once this email has gone.
+ */
+async function storeClicksSinceTold(host: string): Promise<{ visitors: number; total: number; first: boolean }> {
+  const total = (await storeTraffic([host])).get(host)?.clicks ?? 0;
+  const told = await prisma.counter.findUnique({ where: { key: storeToldKey(host) }, select: { value: true } });
+  return { visitors: Math.max(0, total - (told?.value ?? 0)), total, first: !told };
 }
 
 // ── The daily job: numbers and an offer of the next four weeks, before a spotlight ends ──────────────────────────
@@ -529,11 +533,14 @@ export async function runSpotlightLifecycle({ dryRun = false }: { dryRun?: boole
     }
     try {
       const stats = (await spotlightStats([r.id])).get(r.id)!;
-      const visitors = await storeClicksDuring(r.storeHost!, r.startsAt?.getTime() ?? now - 28 * 86_400_000, now).catch(() => 0);
+      // A count we could not read is left out of the email, never sent as "0 visitors".
+      const sentTo = await storeClicksSinceTold(r.storeHost!).catch(() => null);
       const { id: offerId, payUrl } = await offerSpotlight({ storeHost: r.storeHost!, name: r.title, line: r.blurb, region: r.region as SpotlightInput["region"], email: r.email });
       const sent = await spotMail(r.email, `Your Store spotlight: the numbers, and the next four weeks`, [
         `${r.title}'s Store spotlight ends on ${spotDay(r.endsAt!.getTime())}. So far it has been shown ${stats.seen.toLocaleString("en-US")} times and clicked ${stats.clicks.toLocaleString("en-US")} times (each click went straight to your product page, tagged utm_medium=spotlight in your analytics).`,
-        `Across all your price rows on the three sites, we sent you ${visitors.toLocaleString("en-US")} visitors in these weeks (tagged utm_source=dexcompare.io, mtgcompare.app or opcompare.app in your analytics). If you can, reply with how many orders and sales they made: it helps us show your store where it sells best.`,
+        ...(sentTo
+          ? [`Across all your price rows on the three sites, we sent you ${sentTo.visitors.toLocaleString("en-US")} visitors ${sentTo.first ? "since your spotlight began" : "since our last report"} (tagged utm_source=dexcompare.io, mtgcompare.app or opcompare.app in your analytics). If you can, reply with how many orders and sales they made: it helps us show your store where it sells best.`]
+          : []),
         `If you'd like the next four weeks, it's US$${SPOTLIGHT_PRICE_CENTS / 100} for DexCompare, MTG Compare and OP Compare together, starting the moment these weeks end. Book and pay by card here: ${payUrl}`,
         `If not, do nothing: it simply ends, nothing renews by itself, and you stay listed in the price comparison as before. Reply to this email with any feedback.`,
       ]);
@@ -543,6 +550,7 @@ export async function runSpotlightLifecycle({ dryRun = false }: { dryRun?: boole
         failed.push(r.storeHost!);
       } else {
         await bump(renewalKey(r.id));
+        if (sentTo) await prisma.counter.upsert({ where: { key: storeToldKey(r.storeHost!) }, create: { key: storeToldKey(r.storeHost!), value: sentTo.total }, update: { value: sentTo.total } }).catch(() => {});
         offered.push(r.storeHost!);
       }
     } catch (e) {
