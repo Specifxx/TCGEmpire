@@ -1450,6 +1450,69 @@
     "variants": [],
     "fingerprint": "59be25fd82882739"
   },
+  "/legacy-og/preorders.jpg": {
+    "src": "/legacy-og/preorders.jpg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 104202,
+    "webp": "/legacy-og/preorders.webp",
+    "webpBytes": 73352,
+    "avif": "/legacy-og/preorders.avif",
+    "avifBytes": 47220,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/legacy-og/preorders-480w.webp"
+      },
+      {
+        "w": 768,
+        "src": "/legacy-og/preorders-768w.webp"
+      }
+    ],
+    "fingerprint": "974311693abb012f"
+  },
+  "/legacy-og/prerift.jpg": {
+    "src": "/legacy-og/prerift.jpg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 80257,
+    "webp": "/legacy-og/prerift.webp",
+    "webpBytes": 53798,
+    "avif": "/legacy-og/prerift.avif",
+    "avifBytes": 34171,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/legacy-og/prerift-480w.webp"
+      },
+      {
+        "w": 768,
+        "src": "/legacy-og/prerift-768w.webp"
+      }
+    ],
+    "fingerprint": "4b3dcad2bcc3c23f"
+  },
+  "/legacy-og/spoilers.jpg": {
+    "src": "/legacy-og/spoilers.jpg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 109701,
+    "webp": "/legacy-og/spoilers.webp",
+    "webpBytes": 93432,
+    "avif": "/legacy-og/spoilers.avif",
+    "avifBytes": 61270,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/legacy-og/spoilers-480w.webp"
+      },
+      {
+        "w": 768,
+        "src": "/legacy-og/spoilers-768w.webp"
+      }
+    ],
+    "fingerprint": "b222d3de955e3577"
+  },
   "/logo-c.png": {
     "src": "/logo-c.png",
     "width": 286,
@@ -3286,6 +3349,43 @@
     "avifBytes": 58607,
     "variants": [],
     "fingerprint": "661664c9278d7d5e"
+  },
+  "/tcgplayer-cyber/320x100.jpg": {
+    "src": "/tcgplayer-cyber/320x100.jpg",
+    "width": 640,
+    "height": 200,
+    "bytes": 27528,
+    "webp": "/tcgplayer-cyber/320x100.webp",
+    "webpBytes": 18396,
+    "avif": "/tcgplayer-cyber/320x100.avif",
+    "avifBytes": 12039,
+    "variants": [],
+    "fingerprint": "3904afe61490c143"
+  },
+  "/tcgplayer-cyber/970x90.jpg": {
+    "src": "/tcgplayer-cyber/970x90.jpg",
+    "width": 1600,
+    "height": 148,
+    "bytes": 52600,
+    "webp": "/tcgplayer-cyber/970x90.webp",
+    "webpBytes": 35720,
+    "avif": "/tcgplayer-cyber/970x90.avif",
+    "avifBytes": 23767,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/tcgplayer-cyber/970x90-480w.webp"
+      },
+      {
+        "w": 768,
+        "src": "/tcgplayer-cyber/970x90-768w.webp"
+      },
+      {
+        "w": 1200,
+        "src": "/tcgplayer-cyber/970x90-1200w.webp"
+      }
+    ],
+    "fingerprint": "31f195cc667152fb"
   },
   "/vendetta-archetypes.png": {
     "src": "/vendetta-archetypes.png",
