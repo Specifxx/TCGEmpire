@@ -1,0 +1,15 @@
+{
+ "v": 1,
+ "at": "2026-12-10T07:27:23Z",
+ "site": "scentcompare",
+ "kind": "suggest-store",
+ "page": "/list-your-store",
+ "product": null,
+ "store": "MAGYX",
+ "storeUrl": "magyx.co",
+ "region": "CA",
+ "shown": null,
+ "actual": null,
+ "issue": "owner",
+ "note": "Store owner request. Platform: shopify."
+}
