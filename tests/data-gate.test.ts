@@ -20,3 +20,21 @@ test("the daily price release commit carries a data-release subject", () => {
   const re = new RegExp(sh.match(/DATA_RELEASE_RE='([^']+)'/)![1]);
   assert.match(m![1], re);
 });
+
+// The stale-price re-release (price-freshness.yml -> export-public-data.yml -> production-deploy.yml) is a price release too:
+// with a "manual production deploy" subject the 12-hour code gap skipped it exactly when prices were already stale.
+test("the stale-price re-release also lands as a data release, a plain manual release does not", () => {
+  const wf = readFileSync(".github/workflows/production-deploy.yml", "utf8");
+  const fresh = readFileSync(".github/workflows/price-freshness.yml", "utf8");
+  const exp = readFileSync(".github/workflows/export-public-data.yml", "utf8");
+  const m = wf.match(/grep -qiE -- "([^"]+)"; then\n[\s\S]*?subject="data: daily prices release \[deploy\]"/);
+  assert.ok(m, "production-deploy.yml picks the data subject from the dispatch reason");
+  const re = new RegExp(m![1], "i");
+  const reason = fresh.match(/-f reason="(price-freshness: [^"]+)"/);
+  assert.ok(reason, "price-freshness.yml names its reason");
+  assert.match(exp, /-f reason="\$REASON \(export run/, "export-public-data.yml passes the reason on, first");
+  assert.match(`${reason![1]} (export run 1)`, re);
+  assert.match("today's public data snapshot (refresh-prices run 1)", re);
+  assert.doesNotMatch("ship the new header", re);
+  assert.doesNotMatch("export-public-data.yml (export run 1)", re);
+});

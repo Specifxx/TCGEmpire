@@ -114,9 +114,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ "$EVENT" = "schedule" ]; then
             subject="release: scheduled production deploy [deploy]"
-          elif printf '%s' "${REASON:-}" | grep -qi -- "public data snapshot"; then
-            # The daily price release (refresh-prices dispatches it with this reason). Its subject must match the build gate's
-            # DATA_RELEASE_RE, or the 12-hour code gap skips it (10 Dec: the 09:51 release was skipped, 10h after the last build).
+          elif printf '%s' "${REASON:-}" | grep -qiE -- "public data snapshot|^price-freshness:"; then
+            # The daily price release (refresh-prices dispatches it with this reason), and the stale-price re-release
+            # (price-freshness.yml, through export-public-data.yml: "price-freshness: live snapshot N h old"). Their subject must
+            # match the build gate's DATA_RELEASE_RE, or the 12-hour code gap skips it (10 Dec: the 09:51 release was skipped,
+            # 10h after the last build). Both reasons are written by workflows only; a person's manual release stays gated.
             subject="data: daily prices release [deploy]"
           else
             subject="release: manual production deploy [deploy]"
