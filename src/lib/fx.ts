@@ -12,6 +12,7 @@
 // computed key).
 
 import { currencyOf, type Country } from "./country";
+import { formatMoney } from "./format";
 
 const rate = (v: string | undefined, fallback: number): number => {
   const n = Number(v);
@@ -63,3 +64,14 @@ export function convertCents(cents: number, from: string, to: string): number {
 export function gbpCentsToEur(gbpCents: number): number {
   return convertCents(gbpCents, "GBP", "EUR");
 }
+
+// A TCGplayer (US$) price on an ad tile, in the visitor's own currency (owner, 2026-12-10: "the TCG banner ad prices are in usd
+// but must change [with the] region switch"). TCGplayer sells in US$, so outside the US the figure is our conversion at the rates
+// above, marked "≈" and never a quote; the tile's note says it is converted. The click event still carries the real US$ price.
+export function adPriceFromUsd(usdCents: number, currency: string): string {
+  if (currency === "USD") return formatMoney(usdCents, "USD");
+  return `≈${formatMoney(convertUsdCents(usdCents, currency), currency)}`;
+}
+
+// The line under an ad block that shows TCGplayer prices: empty in the US.
+export const AD_FX_NOTE = "Prices ≈ converted from TCGplayer's US$ price.";

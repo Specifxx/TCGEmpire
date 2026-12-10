@@ -4,7 +4,8 @@ import { PlacementSeen } from "./PlacementSeen";
 import { OutboundLink } from "./OutboundLink";
 import { AffiliateDisclosure } from "./AffiliateDisclosure";
 import { useCountry } from "./CountryProvider";
-import { formatMoney } from "@/lib/format";
+import { adPriceFromUsd } from "@/lib/fx";
+import { currencyOf } from "@/lib/country";
 import { affiliateUrl } from "@/lib/affiliate";
 
 export interface TcgPick {
@@ -29,8 +30,8 @@ const MIN_TILES = 4;
  * scrolling row of real card art, each with TCGplayer's price on a badge, a
  * "Shop TCGplayer" button and an end tile, the "Ad" label and the disclosure
  * directly under it. Premium members see it too (owner, 2026-12-02: Premium
- * sees all ads). TCGplayer is the US marketplace: prices stay US$, and outside
- * the US the line says so.
+ * sees all ads). TCGplayer is the US marketplace: outside the US its US$ price is shown converted (≈, an estimate; 2026-12-10), and
+ * the line says so.
  */
 export function TcgplayerPicksLive({
   picks,
@@ -49,7 +50,7 @@ export function TcgplayerPicksLive({
   if (picks.length < MIN_TILES) return null;
   const page = PAGE[pageType] ?? "/";
   const searchHref = affiliateUrl(`${SEARCH}?q=${encodeURIComponent(searchName)}&view=grid`, "tcg_strip", page);
-  const tagline = country === "US" ? "Market prices from thousands of US sellers" : "US marketplace · prices in US$";
+  const tagline = country === "US" ? "Market prices from thousands of US sellers" : "US marketplace · prices ≈ converted from US$";
   return (
     <section
       data-ad=""
@@ -97,7 +98,7 @@ export function TcgplayerPicksLive({
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.imageUrl} alt={p.name} loading="lazy" decoding="async" className="h-full w-full object-contain p-1.5 transition group-hover:scale-[1.03]" />
                 <span className="num absolute bottom-1.5 right-1.5 rounded-md bg-[#1f6fe5] px-1.5 py-0.5 text-xs font-black text-white shadow">
-                  {formatMoney(p.priceCents, "USD")}
+                  {adPriceFromUsd(p.priceCents, currencyOf(country))}
                 </span>
               </span>
               <span className="flex flex-1 flex-col gap-0.5 p-2">
