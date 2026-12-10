@@ -13,6 +13,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { OutboundLink } from "./OutboundLink";
+import { AD_FX_NOTE } from "@/lib/fx";
 import { useCountry } from "./CountryProvider";
 import { adBlockAllowed } from "@/lib/ad-routes";
 import { load } from "./InlineAds";
@@ -49,7 +50,7 @@ export function GutterAds() {
 function Rail({ side, tiles, pageType, country }: { side: "left" | "right"; tiles: Tile[]; pageType: string; country: string }) {
   return (
     <div className={`gutter-ads gutter-ads-${side}`} data-ad="">
-      <p className="gutter-ad-label">Ad</p>
+      <p className="gutter-ad-label" title={country !== "US" ? AD_FX_NOTE : undefined}>Ad</p>
       <ul role="list" className="gutter-list">
         {tiles.map((t) => (
           <li key={t.key}>
