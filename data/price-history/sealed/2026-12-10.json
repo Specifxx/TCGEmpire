@@ -250,7 +250,7 @@
       "AU": 999,
       "CA": 599,
       "EU": 375,
-      "UK": 385,
+      "UK": 399,
       "US": 395
     },
     "RAD|Bundle": {
@@ -564,7 +564,7 @@
       "US": 3499
     },
     "VEN|Bundle Case": {
-      "US": 50020
+      "US": 51999
     },
     "VEN|Champion Deck Display": {
       "CA": 5395
@@ -695,6 +695,9 @@
     },
     "riftboundleagueoflegendstcgchampiondeck": {
       "US": 2999
+    },
+    "riftboundleagueoflegendstradingcardgame5": {
+      "EU": 3999
     },
     "riftboundleagueoflegendsworldsbundle2025": {
       "US": 79999
