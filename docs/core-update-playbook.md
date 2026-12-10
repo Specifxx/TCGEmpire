@@ -84,8 +84,9 @@ real chance of recovery for the rest.
 
 Ordered. Each is small, reversible and already scoped.
 
-1. **MTG**: take back the Google release (`ix`) of card pages that earned no impression in 90 days (`gsc-trend` lists them); they
-   stay live and noindex. `INDEX_HOLD_UNTIL` already stops new releases until 15 Jan 2027.
+1. **MTG**: DONE BEFORE THE ROLLOUT (owner, 10 Dec; mtgcompare #432): every card page is out of Google (`CARD_PAGES_IN_GOOGLE =
+   false`, noindex,follow, card sitemaps empty; pages live and linked). After the update settles, decide with the owner whether any
+   card pages go back in; `INDEX_HOLD_UNTIL` (15 Jan 2027) still holds the back-catalogue release.
 2. **Rift**: noindex,follow the thinnest hubs that lost (keyword and champion hubs under 4,500 characters, store pages with no
    offers); card pages stay (10,000 characters).
 3. **Dex**: content is rich; if it drops, the cause is the young .io domain. No template change: guides and outside links only.
