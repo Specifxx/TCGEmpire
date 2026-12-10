@@ -421,6 +421,95 @@ export const MAX_REFERRALS = 10;
 export const DISCORD_POINTS = 25;
 export const DISCORD_HUB_INVITE = "https://discord.gg/cdJEpmuTW2";
 
+// ---------------------------------------------------------------------------------------------------------------
+// SHARING (owner, 2026-12-10: "make the giveaway a channel for backlinks and getting people to post on social media … that gives
+// them more entries"). An entrant pastes the link of their own public post; the server reads it once (giveaway-share.ts) and the
+// points count while the round is open. Every route is free, so the draw stays "no purchase necessary".
+// - A social post (SOCIAL_SHARE_HOSTS): SHARE_POINTS each, up to MAX_SHARES posts on different platforms. It must link our giveaway
+//   or name our site, and say #giveaway (a rewarded post has to say so: FTC / ACCC). Platforms that hide posts from a plain read
+//   are taken on trust and checked by hand on the winner's entry before the prize is sent; a fake one voids the win.
+// - A post on the entrant's own blog, site or forum: LINK_POINTS once. The link to us must be rel="nofollow", "sponsored" or "ugc"
+//   (owner's tap, 2026-12-10): a rewarded link is a paid link to Google, and a followed one breaks its spam policy.
+// - Never Reddit (subreddit rules; we are banned in some), never a purchase, never tagging friends, never a copied post.
+export const SHARE_POINTS = 20;
+export const MAX_SHARES = 3;
+export const LINK_POINTS = 50;
+
+/** Platforms whose posts count as social shares. */
+export const SOCIAL_SHARE_HOSTS = ["x.com", "twitter.com", "instagram.com", "tiktok.com", "threads.net", "threads.com", "bsky.app", "youtube.com", "youtu.be", "facebook.com", "fb.com"] as const;
+/** Hosts we never award (their rules forbid rewarded posts, or a link there is never the entrant's own post). */
+export const REFUSED_SHARE_HOSTS = ["reddit.com", "redd.it", "amazon.com", "ebay.com", "tcgplayer.com", "discord.com", "discord.gg", "bit.ly", "t.co", "tinyurl.com", "linktr.ee"] as const;
+
+const hostIs = (host: string, list: readonly string[]) => list.some((h) => host === h || host.endsWith(`.${h}`));
+
+/** Our own hosts (a post on our own site is never a share). */
+export function ourHosts(): string[] {
+  return Object.values(GIVEAWAY_SITES).map((s) => new URL(s.url).hostname);
+}
+
+export type ShareKind = "social" | "site";
+export type ShareCheck = { ok: true; url: string; host: string; kind: ShareKind } | { ok: false; error: string };
+
+/** Is this pasted link one we can take? Pure: no fetch. */
+export function checkShareUrl(raw: unknown): ShareCheck {
+  if (typeof raw !== "string" || !raw.trim() || raw.length > 500) return { ok: false, error: "Paste the full link to your post." };
+  let u: URL;
+  try {
+    u = new URL(raw.trim());
+  } catch {
+    return { ok: false, error: "That doesn't look like a link. Paste the full address, starting https://" };
+  }
+  if (u.protocol !== "https:") return { ok: false, error: "The link has to start with https://" };
+  if (u.username || u.password || (u.port && u.port !== "443")) return { ok: false, error: "That link can't be checked." };
+  const host = u.hostname.toLowerCase().replace(/^www\.|^m\.|^mobile\./, "");
+  // Never a bare address or an internal name: the server reads the page, so it must be a public site.
+  if (!host.includes(".") || /^[\d.]+$/.test(host) || host.includes(":") || /(^|\.)(local|localhost|internal|lan|home|arpa)$/.test(host))
+    return { ok: false, error: "That link can't be checked." };
+  if (hostIs(host, ourHosts())) return { ok: false, error: "That's our own site. Paste the link to your post about the giveaway." };
+  if (hostIs(host, REFUSED_SHARE_HOSTS)) return { ok: false, error: "Posts there don't earn points (that site's rules don't allow rewarded posts)." };
+  u.hash = "";
+  return { ok: true, url: u.toString(), host, kind: hostIs(host, SOCIAL_SHARE_HOSTS) ? "social" : "site" };
+}
+
+export type ShareVerdict = { status: "ok" | "trust"; note?: string } | { status: "refused"; reason: string };
+
+/**
+ * What a read of the post says. `html` is null when the page couldn't be read (blocked, sign-in wall, timeout): a social post is
+ * then taken on trust (checked by hand on a winner's entry), a site post is refused (a site must be readable to prove its link).
+ */
+export function judgeSharePage(kind: ShareKind, html: string | null): ShareVerdict {
+  const hosts = ourHosts();
+  if (html === null) return kind === "social" ? { status: "trust", note: "This platform hides posts from a quick read: it's checked by hand if you win." } : { status: "refused", reason: "We couldn't read that page. It has to be public." };
+  const text = html.slice(0, 2_000_000);
+  if (kind === "social") {
+    const mentions = hosts.some((h) => text.toLowerCase().includes(h)) || /riftcompare|dexcompare|mtg ?compare|ygo ?compare|op ?compare|tcg ?prices/i.test(text);
+    // Many platforms serve a bare shell to a plain read; only a page that clearly has the post and lacks us is refused.
+    if (mentions) return /#giveaway/i.test(text) ? { status: "ok" } : { status: "refused", reason: "Add #giveaway to the post (a rewarded post has to say so), then paste it again." };
+    return { status: "trust", note: "We couldn't see the post's text: it's checked by hand if you win." };
+  }
+  const links = [...text.matchAll(/<a\b[^>]*>/gi)].map((m) => m[0]).filter((tag) => {
+    const href = /\bhref\s*=\s*["']?([^"'\s>]+)/i.exec(tag)?.[1] ?? "";
+    try {
+      const h = new URL(href).hostname.toLowerCase().replace(/^www\./, "");
+      return hostIs(h, hosts);
+    } catch {
+      return false;
+    }
+  });
+  if (links.length === 0) return { status: "refused", reason: "We couldn't find a link to our site on that page." };
+  const followed = links.filter((tag) => !/\brel\s*=\s*["']?[^"'>]*\b(nofollow|sponsored|ugc)\b/i.test(tag));
+  if (followed.length) return { status: "refused", reason: 'Add rel="nofollow" (or "sponsored") to the link to us, then paste it again. A link someone is rewarded for has to say so.' };
+  return { status: "ok" };
+}
+
+/** Points from shares that count: SHARE_POINTS a social post (different platforms, up to MAX_SHARES) and LINK_POINTS for a site. */
+export function sharePoints(rows: { kind: string; host: string; status: string }[]): number {
+  const counted = rows.filter((r) => r.status === "ok" || r.status === "trust");
+  const platforms = new Set(counted.filter((r) => r.kind === "social").map((r) => (r.host === "twitter.com" ? "x.com" : r.host === "youtu.be" ? "youtube.com" : r.host === "fb.com" ? "facebook.com" : r.host === "threads.com" ? "threads.net" : r.host)));
+  const site = counted.some((r) => r.kind === "site");
+  return Math.min(MAX_SHARES, platforms.size) * SHARE_POINTS + (site ? LINK_POINTS : 0);
+}
+
 export type BonusVia = "premium" | "watch" | "claim";
 /** Kept for the admin page's "why" column: the bonus's source, or "base". */
 export type EntryReason = BonusVia | "base";
@@ -447,6 +536,8 @@ export interface PointsInput {
   discord?: boolean;
   /** The round's bonus (bonusPointsOf); BONUS_POINTS when absent. */
   bonusPoints?: number;
+  /** Points from the entrant's shared posts (sharePoints). */
+  shares?: number;
 }
 
 export interface Points {
@@ -462,6 +553,8 @@ export interface Points {
   app: number;
   /** DISCORD_POINTS, or 0. */
   discord: number;
+  /** Shared posts (sharePoints), or 0. */
+  share: number;
   /** Friends counted (after the cap). */
   referralsCounted: number;
   /** Of those, star friends (Premium or active). */
@@ -482,7 +575,8 @@ export function entryPoints(p: PointsInput): Points {
   const contribution = Math.max(0, Math.floor(p.contributions ?? 0));
   const app = p.app ? APP_POINTS : 0;
   const discord = p.discord ? DISCORD_POINTS : 0;
-  return { points: entry + bonus + checkin + referral + contribution + app + discord, entry, bonus, bonusVia, checkin, referral, contribution, app, discord, referralsCounted, starCounted, reason: bonusVia ?? "base" };
+  const share = Math.max(0, Math.floor(p.shares ?? 0));
+  return { points: entry + bonus + checkin + referral + contribution + app + discord + share, entry, bonus, bonusVia, checkin, referral, contribution, app, discord, share, referralsCounted, starCounted, reason: bonusVia ?? "base" };
 }
 
 // ---------------------------------------------------------------------------------------------------------------

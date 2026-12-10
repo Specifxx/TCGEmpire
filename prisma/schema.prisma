@@ -1743,6 +1743,24 @@ model GiveawayEntry {
   @@index([giveaway])
 }
 
+// A post an entrant shared about a giveaway (lib/giveaway.ts SHARE_POINTS / LINK_POINTS, owner 2026-12-10). kind "social" | "site";
+// status "ok" (read and it links us), "trust" (the platform hid the post: checked by hand on a winner's entry), "refused" (reason
+// says why). Private: the URL is the entrant's own post, never shown to anyone else.
+model GiveawayShare {
+  id        String   @id @default(cuid())
+  giveaway  String
+  userId    String
+  url       String
+  host      String
+  kind      String
+  status    String
+  reason    String?
+  createdAt DateTime @default(now())
+
+  @@unique([giveaway, url])
+  @@index([giveaway, userId])
+}
+
 // One row per Sydney day an entrant checked in (lib/giveaway.ts CHECKIN_POINTS, 2026-11-22). Private.
 model GiveawayCheckin {
   id        String   @id @default(cuid())

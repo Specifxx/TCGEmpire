@@ -1,7 +1,7 @@
 "use client";
 
 import { STREAK_CAP } from "@/lib/streak";
-import { bonusShown } from "@/lib/giveaway";
+import { BONUS_190_FROM, LINK_POINTS, MAX_SHARES, SHARE_POINTS, bonusShown } from "@/lib/giveaway";
 import { useEffect, useState, type ReactNode } from "react";
 
 // The giveaway entry panel (owner, 2026-11-22: "a point system ... as nice and aesthetic and usable and user friendly as possible").
@@ -14,7 +14,9 @@ export type Me = {
   emailVerified?: boolean;
   entered?: boolean;
   points?: number;
-  breakdown?: { entry: number; bonus: number; bonusVia: string | null; checkin: number; referral: number; contribution?: number; discord?: number; referralsCounted: number; starCounted?: number };
+  breakdown?: { entry: number; bonus: number; bonusVia: string | null; checkin: number; referral: number; contribution?: number; discord?: number; share?: number; referralsCounted: number; starCounted?: number };
+  /** The entrant's own shared posts (lib/giveaway.ts SHARE_POINTS); older APIs send none. */
+  shares?: { host: string; kind: string; status: string; reason: string | null }[];
   checkins?: number;
   checkedInToday?: boolean;
   streak?: number;
@@ -34,7 +36,7 @@ export type Me = {
 
 export interface PanelApi {
   load: () => Promise<Me>;
-  act: (action: "enter" | "checkin" | "claim-bonus" | "show-name" | "discord", extra?: Record<string, unknown>) => Promise<Me>;
+  act: (action: "enter" | "checkin" | "claim-bonus" | "show-name" | "discord" | "share", extra?: Record<string, unknown>) => Promise<Me>;
   /** Called once the account has entered (the corner card stands down). */
   onEntered?: () => void;
 }
@@ -88,6 +90,7 @@ export function GiveawayPanel({
   const [me, setMe] = useState<Me | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [shareUrl, setShareUrl] = useState("");
   const [copied, setCopied] = useState(false);
   const [flash, setFlash] = useState<string | null>(null);
 
@@ -107,7 +110,7 @@ export function GiveawayPanel({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  async function run(action: "enter" | "checkin" | "claim-bonus" | "show-name" | "discord", extra: Record<string, unknown> = {}, note?: string) {
+  async function run(action: "enter" | "checkin" | "claim-bonus" | "show-name" | "discord" | "share", extra: Record<string, unknown> = {}, note?: string) {
     setBusy(action);
     setError(null);
     try {
@@ -211,6 +214,7 @@ export function GiveawayPanel({
     { label: "Check-ins", v: b.checkin, cls: "bg-sky-400" },
     { label: "Friends", v: b.referral, cls: "bg-fuchsia-400" },
     { label: "Discord", v: b.discord ?? 0, cls: "bg-[#818cf8]" },
+    { label: "Shares", v: b.share ?? 0, cls: "bg-orange-400" },
     { label: "Community", v: b.contribution ?? 0, cls: "bg-emerald-400" },
   ].filter((p) => p.v > 0);
   const open = me.state === "open";
@@ -325,6 +329,51 @@ export function GiveawayPanel({
             )}
 
           </div>
+
+          {/* Shared posts (owner, 2026-12-10): SHARE_POINTS a social post, LINK_POINTS a nofollow link from the entrant's own site */}
+          {Date.now() >= Date.parse(BONUS_190_FROM) && (
+            <div className="rounded-xl border border-white/10 p-3 sm:col-span-2">
+              <p className="font-semibold">
+                Share it · +{SHARE_POINTS} a post, +{LINK_POINTS} from your site
+              </p>
+              <p className="mt-0.5 text-sm opacity-80">
+                Post about this giveaway on X, Instagram, TikTok, Threads, Bluesky, YouTube or Facebook with a link to it and #giveaway: +{SHARE_POINTS} a
+                platform, up to {MAX_SHARES}. Wrote about it on your own blog, site or forum? Link to us with rel=&quot;nofollow&quot; for +{LINK_POINTS}, once.
+                Paste the link to your public post below. Reddit posts don&apos;t count, and a fake post voids a win.
+              </p>
+              {(me.shares ?? []).length > 0 && (
+                <ul className="mt-2 space-y-1 text-sm">
+                  {(me.shares ?? []).map((x, i) => (
+                    <li key={i}>
+                      {x.status === "refused" ? "✗" : "✓"} {x.host}
+                      {x.status === "refused" ? `: ${x.reason ?? "not counted"}` : x.status === "trust" ? " (counted; checked by hand if you win)" : " (counted)"}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <form
+                className="mt-2 flex gap-2"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!shareUrl.trim()) return;
+                  void run("share", { shareUrl: shareUrl.trim() }).then(() => setShareUrl(""));
+                }}
+              >
+                <input
+                  type="url"
+                  inputMode="url"
+                  value={shareUrl}
+                  onChange={(e) => setShareUrl(e.target.value)}
+                  placeholder="https://… your post"
+                  aria-label="Link to your post about the giveaway"
+                  className="min-w-0 flex-1 rounded-lg border border-white/15 bg-transparent px-3 py-2 text-base"
+                />
+                <button type="submit" disabled={busy === "share"} className="rounded-lg bg-orange-400 px-3 py-2 text-sm font-semibold text-black hover:brightness-110">
+                  {busy === "share" ? "Checking…" : "Add"}
+                </button>
+              </form>
+            </div>
+          )}
 
           {/* Invite friends */}
           <div className="rounded-xl border border-white/10 p-3 sm:col-span-2">
