@@ -10,3 +10,13 @@ test("the build gate keeps the price data-release exemption", () => {
   assert.match(src, /DATA_RELEASE_RE='\^\(data: /);
   assert.match(src, /grep -qE -- "\$DATA_RELEASE_RE"/);
 });
+
+// 10 Dec: the daily release commit's subject was "release: manual production deploy [deploy]", which the gap skipped.
+test("the daily price release commit carries a data-release subject", () => {
+  const wf = readFileSync(".github/workflows/production-deploy.yml", "utf8");
+  const sh = readFileSync("scripts/vercel-ignore-build.sh", "utf8");
+  const m = wf.match(/subject="(data: daily prices release \[deploy\])"/);
+  assert.ok(m, "production-deploy.yml names the daily price release subject");
+  const re = new RegExp(sh.match(/DATA_RELEASE_RE='([^']+)'/)![1]);
+  assert.match(m![1], re);
+});
