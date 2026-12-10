@@ -114,6 +114,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ "$EVENT" = "schedule" ]; then
             subject="release: scheduled production deploy [deploy]"
+          elif printf '%s' "${REASON:-}" | grep -qi -- "public data snapshot"; then
+            # The daily price release (refresh-prices dispatches it with this reason). Its subject must match the build gate's
+            # DATA_RELEASE_RE, or the 12-hour code gap skips it (10 Dec: the 09:51 release was skipped, 10h after the last build).
+            subject="data: daily prices release [deploy]"
           else
             subject="release: manual production deploy [deploy]"
           fi
