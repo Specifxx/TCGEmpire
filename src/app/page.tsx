@@ -7,6 +7,7 @@ import { getCachedTopDeals, topDealsForGrid, type TopDeals } from "@/lib/top-dea
 import { getRecentlyUpdated, getPriceMovers, type PriceMovers } from "@/lib/price-history";
 import { FEATURE_FLOOR_CENTS, featuredMovers } from "@/lib/featured-floor";
 import { getHomeStats } from "@/lib/home-stats";
+import { InlineAds } from "@/components/InlineAds";
 import { CinematicHero } from "@/components/home/CinematicHero";
 import { HomeSections } from "@/components/home/HomeSections";
 import { HomeFeaturedListing } from "@/components/home/HomeFeaturedListing";
@@ -337,6 +338,9 @@ export default async function HomePage() {
 
   return (
     <div className="home-flow flex flex-col gap-10">
+      {/* Phones only: the compact TCGplayer strip at the very top, above the hero (owner, 2026-12-10: "the ad position on mobile phone
+          is still at the very bottom. It needs to be at the top"). Under the hero it sat behind the giveaway card and the bottom menu. */}
+      <InlineAds pageType="homepage" at="top" className="container-app -mb-6 mt-3 w-full" />
       {/* Cinematic full-bleed hero — search-first (see CinematicHero + Task 3). */}
       <CinematicHero
         totalCards={totalCards}

@@ -8,6 +8,7 @@ import { COUNTRIES, COUNTRY_LIST, type Country } from "@/lib/country";
 import { COUNTRY_GUIDE_SLUGS } from "@/lib/seo";
 import { comparePricesPath, type CompareRegion } from "@/lib/compare-prices";
 import { ebayLabel } from "@/lib/affiliate";
+import { InlineAds } from "@/components/InlineAds";
 import { CinematicHero } from "./CinematicHero";
 import { HomeFeaturedListing } from "./HomeFeaturedListing";
 import { HomeSections } from "./HomeSections";
@@ -89,6 +90,9 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
 
   return (
     <div className="flex flex-col gap-10">
+      {/* Phones only: the compact TCGplayer strip at the very top, above the hero (owner, 2026-12-10: "the ad position on mobile phone
+          is still at the very bottom. It needs to be at the top"). Under the hero it sat behind the giveaway card and the bottom menu. */}
+      <InlineAds pageType="homepage" at="top" className="container-app -mb-6 mt-3 w-full" />
       <CinematicHero
         totalCards={totalCards}
         statsByCountry={statsByCountry}

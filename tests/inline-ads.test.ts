@@ -48,9 +48,9 @@ test("the side rails and the small strips are gone; the phone dock stays", () =>
 });
 
 test("one block per page: where it sits, and never on an article, a quick view or beside a price", async () => {
-  for (const f of ["src/app/page.tsx", "src/components/home/RegionHome.tsx"]) assert.doesNotMatch(code(f), /<(EbayPicks|TcgplayerPicks|InlineAds)\b/, `${f}: HomeSections renders it`);
+  for (const f of ["src/app/page.tsx", "src/components/home/RegionHome.tsx"]) assert.doesNotMatch(code(f).replace(/<InlineAds pageType="homepage" at="top"[^>]*\/>/, ""), /<(EbayPicks|TcgplayerPicks|InlineAds)\b/, `${f}: HomeSections renders it (the phone top strip above the hero aside)`);
   // Two mounts since 2026-12-10, one per width: at="top" (phones, md:hidden) and at="bottom" (md up, max-md:hidden).
-  assert.equal(code("src/components/home/HomeSections.tsx").match(/<InlineAds\b/g)?.length, 2, "one block per width on the home pages");
+  assert.equal(code("src/components/home/HomeSections.tsx").match(/<InlineAds\b/g)?.length, 1, "the wide block; the phone strip sits above the hero (2026-12-10)");
   assert.equal(code("src/app/card/[id]/page.tsx").match(/<InlineAds\b/g)?.length, 2);
   assert.doesNotMatch(code("src/app/card/[id]/page.tsx"), /<(MiniPicks|TcgplayerPicks)\b/);
   assert.equal(code("src/app/sealed/[slug]/page.tsx").match(/<InlineAds\b/g)?.length, 2);

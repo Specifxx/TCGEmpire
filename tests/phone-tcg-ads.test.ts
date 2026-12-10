@@ -46,7 +46,7 @@ test("on phones the strip is on the first screen: a compact top mount under the 
   assert.doesNotMatch(top, /amazon|ebay|\bfixed\b|sticky/i);
   assert.match(s, /at === "bottom" \? "max-md:hidden "/);
   // Every page that places a top strip keeps its bottom mount for tablets only.
-  for (const f of ["src/app/card/[id]/page.tsx", "src/app/sealed/[slug]/page.tsx", "src/app/sets/[set]/page.tsx", "src/components/home/HomeSections.tsx", "src/components/browse/BrowseView.tsx", "src/app/sealed/page.tsx"]) {
+  for (const f of ["src/app/card/[id]/page.tsx", "src/app/sealed/[slug]/page.tsx", "src/app/sets/[set]/page.tsx", "src/app/page.tsx", "src/components/home/RegionHome.tsx", "src/components/browse/BrowseView.tsx", "src/app/sealed/page.tsx"]) {
     assert.match(code(f), /<InlineAds [^>]*at="top"/, `${f} has the phone's top strip`);
   }
   for (const f of ["src/app/card/[id]/page.tsx", "src/app/sealed/[slug]/page.tsx", "src/app/sets/[set]/page.tsx", "src/components/home/HomeSections.tsx"]) {
