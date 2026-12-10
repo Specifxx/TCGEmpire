@@ -176,9 +176,8 @@ export function HomeSections({
           instruction — see its comment above); this keeps the slot directly
           behind the two commercial units, and is still the section that sends
           the most visitors into card pages. */}
-      {/* Phones only: the compact TCGplayer strip on the first screen, under the hero (owner, 2026-12-10: "Mobile phone ads … must be
-          near the top … should appear without having to scroll"). The block below then shows only from tablet width. */}
-      {showEbayPicks && <InlineAds pageType="homepage" at="top" className="-mt-2" />}
+      {/* The phone's first-screen TCGplayer strip sits ABOVE the hero now (app/page.tsx, RegionHome.tsx; owner, 2026-12-10: "it
+          needs to be at the top"); the block below shows only from tablet width. */}
 
       <PopularCardsCarousel
         allTime={popularCards}
