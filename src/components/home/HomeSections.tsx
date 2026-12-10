@@ -176,6 +176,10 @@ export function HomeSections({
           instruction — see its comment above); this keeps the slot directly
           behind the two commercial units, and is still the section that sends
           the most visitors into card pages. */}
+      {/* Phones only: the compact TCGplayer strip on the first screen, under the hero (owner, 2026-12-10: "Mobile phone ads … must be
+          near the top … should appear without having to scroll"). The block below then shows only from tablet width. */}
+      {showEbayPicks && <InlineAds pageType="homepage" at="top" className="-mt-2" />}
+
       <PopularCardsCarousel
         allTime={popularCards}
         movers={biggestMovers}
@@ -193,7 +197,7 @@ export function HomeSections({
 
       {/* The two ad banners, below the chase cards and Today's Top Deals for every visitor (owner, 2026-11-19: ads that can hurt
           indexing out, the rest placed lower). The top-vs-low position test ended here; "low" stays in the tags so clicks compare. */}
-      {showEbayPicks && <InlineAds pageType="homepage" arm="low" />}
+      {showEbayPicks && <InlineAds pageType="homepage" arm="low" at="bottom" />}
 
       {/* Real, consented, approved reviews — renders NOTHING when there are
           none (see ReviewsSection); no placeholder or seeded example. Moved up

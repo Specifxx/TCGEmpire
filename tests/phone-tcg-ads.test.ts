@@ -33,3 +33,26 @@ test("it shows only where the rails do not, is TCGplayer only, labelled, sponsor
   assert.doesNotMatch(strip, /amazon|ebay|\bfixed\b|sticky/i);
   assert.match(s, /if \(!INLINE_ADS_ON\) return PHONE_TCG_ON \? <PhoneTcgAds/);
 });
+
+test("on phones the strip is on the first screen: a compact top mount under the title, and never two strips at one width", async () => {
+  const { PHONE_TOP_UNTIL } = await import("../src/components/InlineAds");
+  assert.equal(PHONE_TOP_UNTIL, 768, "md: the top strip's md:hidden and the bottom's max-md:hidden meet here");
+  const s = code("src/components/InlineAds.tsx");
+  const top = s.slice(s.indexOf("function PhoneTopStrip"));
+  assert.match(top, /md:hidden/);
+  assert.match(top, />Ad<\/span>/);
+  assert.match(top, /height: PHONE_TOP_H/, "height reserved (CLS 0)");
+  assert.match(top, /phone-top-/, "its clicks read on their own");
+  assert.doesNotMatch(top, /amazon|ebay|\bfixed\b|sticky/i);
+  assert.match(s, /at === "bottom" \? "max-md:hidden "/);
+  // Every page that places a top strip keeps its bottom mount for tablets only.
+  for (const f of ["src/app/card/[id]/page.tsx", "src/app/sealed/[slug]/page.tsx", "src/app/sets/[set]/page.tsx", "src/components/home/HomeSections.tsx", "src/components/browse/BrowseView.tsx", "src/app/sealed/page.tsx"]) {
+    assert.match(code(f), /<InlineAds [^>]*at="top"/, `${f} has the phone's top strip`);
+  }
+  for (const f of ["src/app/card/[id]/page.tsx", "src/app/sealed/[slug]/page.tsx", "src/app/sets/[set]/page.tsx", "src/components/home/HomeSections.tsx"]) {
+    assert.match(code(f), /at="bottom"/, `${f}'s lower block skips phones`);
+  }
+  const { phoneTopPlaced } = await import("../src/lib/ad-routes");
+  assert.equal(phoneTopPlaced("/sealed"), true);
+  assert.equal(phoneTopPlaced("/guides/x"), false);
+});

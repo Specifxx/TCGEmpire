@@ -30,9 +30,11 @@ test("the in-page ad block (2026-11-13) renders once per home, from HomeSections
   const sections = code("src/components/home/HomeSections.tsx");
   assert.match(sections, /showEbayPicks = true,/);
   // 2026-11-19 (core-update quality pass): the position test ended; the pair follows the deals for every visitor, below the content.
-  assert.equal(sections.match(/<InlineAds\b/g)?.length, 1);
-  assert.match(sections, /\{showEbayPicks && <InlineAds pageType="homepage" arm="low" \/>\}/);
-  assert.ok(sections.indexOf("<InlineAds") > sections.indexOf("<TodaysTopDeals"), "the banners follow the deals, never under the hero");
+  // 2026-12-10 (owner: phone ads "should appear without having to scroll"): a compact phone-only strip under the hero, the block below for wider screens.
+  assert.equal(sections.match(/<InlineAds\b/g)?.length, 2);
+  assert.match(sections, /\{showEbayPicks && <InlineAds pageType="homepage" at="top"/);
+  assert.match(sections, /\{showEbayPicks && <InlineAds pageType="homepage" arm="low" at="bottom" \/>\}/);
+  assert.ok(sections.indexOf('arm="low" at="bottom"') > sections.indexOf("<TodaysTopDeals"), "the wide block follows the deals");
 });
 
 test("Cheapest on eBay left Today's Top Deals for Deal Finder (2026-09-30)", () => {

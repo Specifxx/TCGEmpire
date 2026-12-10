@@ -99,6 +99,9 @@ export default async function SealedProductPage({ params }: { params: { slug: st
         </p>
       </header>
 
+      {/* Phones only: the compact TCGplayer strip on the first screen (owner, 2026-12-10: ads "should appear without having to scroll"). */}
+      <InlineAds at="top" pageType="sealed_page" className="mt-4" />
+
       {/* The sealed buy test (lib/sealed-buy-test.ts): picks the arm before the price card paints. */}
       <script dangerouslySetInnerHTML={{ __html: SEALED_BUY_BOOT }} />
       <SealedProductView byMarket={byMarket} bf={bfStripByMarket(byMarket, g.setCode)} />
@@ -136,8 +139,8 @@ export default async function SealedProductPage({ params }: { params: { slug: st
           </Link>
         )}
       </nav>
-      {/* Ads sit below the page's own content, never above it (2026-11-19, core-update quality pass). */}
-      <InlineAds setCode={g.setCode ?? ""} pageType="sealed_page" className="mt-8" />
+      {/* Below the page's own content from tablet width up (2026-11-19); on phones the strip is at the top instead (2026-12-10). */}
+      <InlineAds setCode={g.setCode ?? ""} pageType="sealed_page" className="mt-8" at="bottom" />
     </div>
   );
 }

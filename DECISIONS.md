@@ -27730,3 +27730,20 @@ the 8 Dec 20:42 snapshot. The 8 Dec guard was an alarm with a cache-purge remedy
   `release` input (export, commit, then dispatch `production-deploy.yml`). In `JOBS`.
 - `data:public-snapshot` was amber at 36 h and red at 72 h because it was read as a fallback copy; in files mode it IS the live
   prices, so it is now 18 h / 26 h, and `site:live-freshness`'s advice names the self-heal before `revalidate-now`.
+
+## 2026-12-10: Phone ads on the first screen
+
+Owner, 10 Dec: "Mobile phone ads for our websites must be near the top thanks not near the bottom … should appear without having to
+scroll … the TCGplayer ads … are at the bottom of riftcompare". Measured at 390×844 before: the phone TCGplayer strip (2026-12-08)
+started 1,777px down a sealed page, 2,336px down the home page, 11,511px down a card page and 32,503px down /sealed.
+
+- Pages that place their own block now place it twice, one per width: `at="top"` is a compact strip (162px: Ad label, the rails'
+  sealed picks, most popular first, 84px tiles, "Browse →") on the phone's first screen, phones only (`md:hidden`, under
+  `PHONE_TOP_UNTIL` 768); `at="bottom"` is the old block in the old spot, now `max-md:hidden`, so tablets and small laptops keep it and
+  no width draws two. After: home 550px (under the hero's chips), card 256px (beside the 104px card art, in space that was empty, so the
+  best price moved 24px), sealed 544px (under the header), set 483px (under the title), /browse 482px (under the H1; a search keeps
+  its block after the results), /sealed 494px (under the hero; the layout's block skips phones there, `phoneTopPlaced`).
+- Same picks, tags and rules as the strip: TCGplayer only, `rel` sponsored, not fixed, no prompt, height reserved in the server HTML
+  (CLS 0). Its clicks carry pageType `phone-top-<page>` (tag `tcg_phone`), so they read apart from the strip's old position.
+- Layout-only pages (guides, movers, deals…) keep the block below their content: no title slot to place it under without a template
+  change. This reverses "below the content, never above it" (2026-11-19) for phones only, on the owner's word.

@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { InlineAds } from "./InlineAds";
-import { adBlockAllowed, inlineAdsAllowed } from "@/lib/ad-routes";
+import { adBlockAllowed, inlineAdsAllowed, phoneTopPlaced } from "@/lib/ad-routes";
 
 // The two ad banners, at the end of main (below the page's content since 2026-11-19), on pages that do not place them themselves (owner, 2026-11-13: one subtle block per page; the footer leaderboard pair
 // is gone). InlineAds carries its own "Ad" label and affiliate line, so nothing else renders here. Policy, trust, arcade and plans
@@ -13,7 +13,7 @@ export function InlineAdsZone() {
   if (!adBlockAllowed(pathname) || !inlineAdsAllowed(pathname)) return null;
   return (
     <div id="rc-ad-zone" data-ad="" className="pt-8">
-      <InlineAds pageType={`footer-${pathname?.split("/")[1] || "home"}`} className="w-full" />
+      <InlineAds pageType={`footer-${pathname?.split("/")[1] || "home"}`} className="w-full" at={phoneTopPlaced(pathname) ? "bottom" : undefined} />
     </div>
   );
 }

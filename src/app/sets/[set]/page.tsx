@@ -505,6 +505,8 @@ export default async function SetPage({
             Riftbound {set.name} card list &amp; prices
           </h1>
           <ShareButton className="mt-3" name={`Riftbound ${set.name} card list & prices`} medium="set" />
+          {/* Phones only: the compact TCGplayer strip on the first screen (owner, 2026-12-10: ads "should appear without having to scroll"). */}
+          <InlineAds at="top" pageType="set_hub" className="mt-3" />
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-400">
             {!live ? (
               <>
@@ -742,7 +744,7 @@ export default async function SetPage({
       )}
 
       {/* Ads sit below the page's own content, never above it (2026-11-19, core-update quality pass). */}
-      <InlineAds pageType="set_hub" setCode={set.code} className="mt-8" />
+      <InlineAds pageType="set_hub" setCode={set.code} className="mt-8" at="bottom" />
       {/* One block per page (DECISIONS.md "Sites that grow each other"): the next set's page shows other games' pre-orders. */}
       <FamilyDeals kind={set.comingSoon ? "preorder" : "deal"} country={country} allMarkets className="" />
     </div>

@@ -92,8 +92,13 @@ function Banner({ brand, headline, cta, ctaHref, ctaRetailer, tiles, retailer, n
 /** OFF since 2026-12-03 (owner: "remove any of the other ads that aren't getting clicks"): 18 clicking visitors in 14 days out of 6,473, under the bar (2 clicks per 100 viewers, or A$20 a week outside a sale). DECISIONS.md, 2026-12-03. */
 export const INLINE_ADS_ON = false;
 
-export function InlineAds(props: { setCode?: string; pageType: string; className?: string; arm?: string }) {
-  if (!INLINE_ADS_ON) return PHONE_TCG_ON ? <PhoneTcgAds pageType={props.pageType} className={props.className} /> : null;
+/** Where a mount sits: "top" = the phone's first screen (under the page's title, phones only), "bottom" = the old spot below the
+ * content (tablets and small laptops only once a page has a top mount); none = every width under the rails (pages with one mount). */
+export type AdSpot = "top" | "bottom";
+
+export function InlineAds(props: { setCode?: string; pageType: string; className?: string; arm?: string; at?: AdSpot }) {
+  if (!INLINE_ADS_ON) return PHONE_TCG_ON ? <PhoneTcgAds pageType={props.pageType} className={props.className} at={props.at} /> : null;
+  if (props.at === "top") return null;
   return <InlineAdsOn {...props} />;
 }
 
@@ -171,18 +176,37 @@ export function phoneTcgTiles(data: MiniData, country: string): Tile[] {
   return tcg.length >= 2 ? tcg.slice(0, PHONE_TCG_MAX) : [];
 }
 
-function PhoneTcgAds({ pageType, className = "" }: { pageType: string; className?: string }) {
-  const { country } = useCountry();
-  const [narrow, setNarrow] = useState<boolean | null>(null);
-  const [data, setData] = useState<MiniData | null | undefined>(undefined);
+// ABOVE THE FOLD ON PHONES (owner, 2026-12-10: "Mobile phone ads for our websites must be near the top … should appear without having to
+// scroll"; the strip sat 11,000px down a card page). Pages that place their own block now place it twice: `at="top"` in the phone's first
+// screen (under the title, beside the card art on a card page) and `at="bottom"` in the old spot. The top one is the compact strip,
+// phones only (under PHONE_TOP_UNTIL); the bottom one then shows only from PHONE_TOP_UNTIL to the rails' width, so a page never draws two.
+// Same picks, same Ad label, height reserved in the server HTML (CLS 0); its clicks carry pageType `phone-top-<page>` to read on their own.
+export const PHONE_TOP_UNTIL = 768;
+/** The compact strip's height: padding 16 + head 20 + gap 6 + tiles 120. Also the card page's art box height on a phone (104px wide). */
+export const PHONE_TOP_H = 162;
+
+function useBand(at: AdSpot | undefined): boolean | null {
+  const [inBand, setInBand] = useState<boolean | null>(null);
   useEffect(() => {
-    if (document.documentElement.matches(".capacitor-native")) return setNarrow(false);
-    const mq = window.matchMedia(`(min-width: ${PHONE_TCG_UNTIL}px)`);
-    const update = () => setNarrow(!mq.matches);
+    if (document.documentElement.matches(".capacitor-native")) return setInBand(false);
+    const wide = window.matchMedia(`(min-width: ${PHONE_TCG_UNTIL}px)`);
+    const tab = window.matchMedia(`(min-width: ${PHONE_TOP_UNTIL}px)`);
+    const update = () => setInBand(at === "top" ? !tab.matches : at === "bottom" ? tab.matches && !wide.matches : !wide.matches);
     update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
+    wide.addEventListener("change", update);
+    tab.addEventListener("change", update);
+    return () => {
+      wide.removeEventListener("change", update);
+      tab.removeEventListener("change", update);
+    };
+  }, [at]);
+  return inBand;
+}
+
+function PhoneTcgAds({ pageType, className = "", at }: { pageType: string; className?: string; at?: AdSpot }) {
+  const { country } = useCountry();
+  const narrow = useBand(at);
+  const [data, setData] = useState<MiniData | null | undefined>(undefined);
   useEffect(() => {
     if (!narrow) return;
     let live = true;
@@ -193,7 +217,8 @@ function PhoneTcgAds({ pageType, className = "" }: { pageType: string; className
   }, [narrow]);
   const tiles = data ? phoneTcgTiles(data, country) : [];
   if (narrow === false || data === null || (data && tiles.length === 0)) return null;
-  const box = `phone-tcg-ads min-[1440px]:hidden ${className}`;
+  if (at === "top") return <PhoneTopStrip tiles={data ? tiles : null} pageType={pageType} className={className} country={country} />;
+  const box = `phone-tcg-ads ${at === "bottom" ? "max-md:hidden " : ""}min-[1440px]:hidden ${className}`;
   if (!data) return <div className={box} style={{ height: PHONE_TCG_H }} aria-hidden="true" />;
   const pt = `phone-${pageType}`;
   return (
@@ -225,6 +250,40 @@ function PhoneTcgAds({ pageType, className = "" }: { pageType: string; className
         ))}
       </ul>
       <p className="mt-auto h-3.5 truncate text-[10px] leading-[14px] text-slate-500">Affiliate links: RiftCompare may earn a commission.</p>
+    </aside>
+  );
+}
+
+/** The phone's first-screen strip: compact, one row of small sealed tiles scrolling sideways, Ad label, Browse button. Phones only (md:hidden). */
+function PhoneTopStrip({ tiles, pageType, className, country }: { tiles: Tile[] | null; pageType: string; className: string; country: ReturnType<typeof useCountry>["country"] }) {
+  const box = `phone-tcg-ads phone-tcg-top md:hidden ${className}`;
+  if (!tiles) return <div className={box} style={{ height: PHONE_TOP_H }} aria-hidden="true" />;
+  const pt = `phone-top-${pageType}`;
+  return (
+    <aside data-ad="" aria-label="Ad: Riftbound sealed on TCGplayer" className={`${box} card-surface flex min-w-0 flex-col overflow-hidden p-2`} style={{ height: PHONE_TOP_H }}>
+      <div className="flex h-5 shrink-0 items-center justify-between gap-2">
+        <p className="flex min-w-0 items-center gap-1.5">
+          <span className="text-[10px] leading-3 text-slate-500">Ad</span>
+          <span className="truncate text-xs font-bold tracking-tight text-white">Top sealed · TCGplayer{country !== "US" ? " · US$" : ""}</span>
+        </p>
+        <OutboundLink href={affiliateUrl(TCG_SEARCH, "tcg_phone", `/${pt}`)} retailer="tcgplayer_phone" country={country} pageType={pt} surface="phone_tcg_ads" className="shrink-0 whitespace-nowrap text-[11px] font-semibold text-slate-300 hover:text-white">
+          Browse →
+        </OutboundLink>
+      </div>
+      <ul role="list" className="mt-1.5 flex h-[120px] shrink-0 snap-x gap-2 overflow-x-auto overflow-y-hidden">
+        {tiles.map((t, i) => (
+          <li key={`top-${t.key}`} className="w-[84px] shrink-0 snap-start">
+            <OutboundLink href={t.href} retailer="tcgplayer_phone" country={country} cardId={t.cardId} cardName={t.name} price={t.cents / 100} pageType={pt} surface="phone_tcg_ads" className="group flex h-full flex-col" aria-label={`${t.name}, ${t.price}, on TCGplayer (sponsored)`}>
+              <span className="relative block h-[78px] w-full overflow-hidden rounded-md bg-white/5">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={t.image!} alt="" aria-hidden="true" width={84} height={78} loading={i < 3 ? "eager" : "lazy"} decoding="async" className="absolute inset-0 h-full w-full object-contain" />
+              </span>
+              <span className="mt-1 block h-[14px] truncate text-[10px] font-semibold leading-[14px] text-slate-200 group-hover:text-white">{t.name}</span>
+              <span className="num block h-4 truncate text-xs font-bold leading-4 text-white">{t.price}</span>
+            </OutboundLink>
+          </li>
+        ))}
+      </ul>
     </aside>
   );
 }
