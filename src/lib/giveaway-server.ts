@@ -10,6 +10,11 @@ import {
   checkinOutlook,
   checkinPointsFor,
   bonusPointsOf,
+  BONUS_190_FROM,
+  checkShareUrl,
+  judgeSharePage,
+  sharePoints,
+  MAX_SHARES,
   checkinRuleOf,
   giveawayByKey,
   entryPoints,
@@ -24,6 +29,7 @@ import {
   type GiveawaySite,
   type Points,
 } from "@/lib/giveaway";
+import { readSharedPage } from "@/lib/giveaway-share";
 
 // Server-side half of the giveaways (lib/giveaway.ts is pure). Per request, uncached, select-limited, called only from
 // /api/giveaway, /api/sister-giveaway, /api/giveaway/leaderboard, /api/admin/giveaway, /admin/giveaway and the draw:
@@ -73,7 +79,7 @@ export async function liveWeights(
   const ids = users.map((u) => u.id);
   const emails = users.map((u) => u.email.toLowerCase());
   const window = { gte: new Date(g.opensAt), lte: new Date(g.closesAt) };
-  const [byUser, byEmail, sealed, refs, checkins, claims, contrib, apps, discords] = await Promise.all([
+  const [byUser, byEmail, sealed, refs, checkins, claims, contrib, apps, discords, shares] = await Promise.all([
     prisma.priceAlert.groupBy({ by: ["userId"], where: { userId: { in: ids } }, _count: { _all: true } }).catch(() => []),
     prisma.priceAlert.groupBy({ by: ["email"], where: { email: { in: emails } }, _count: { _all: true } }).catch(() => []),
     prisma.sealedWatch.groupBy({ by: ["userId"], where: { userId: { in: ids } }, _count: { _all: true } }).catch(() => []),
@@ -92,6 +98,9 @@ export async function liveWeights(
       .catch(() => []),
     prisma.giveawayEntry
       .findMany({ where: { giveaway: g.key, userId: { in: ids }, discordClaimedAt: window }, select: { userId: true } })
+      .catch(() => []),
+    prisma.giveawayShare
+      .findMany({ where: { giveaway: g.key, userId: { in: ids }, createdAt: window, status: { in: ["ok", "trust"] } }, select: { userId: true, kind: true, host: true, status: true } })
       .catch(() => []),
   ]);
   // A referral counts once the friend's account has a confirmed email, and never for the inviter's own account. A star friend
@@ -134,6 +143,8 @@ export async function liveWeights(
   const claimed = new Set(claims.map((c) => c.userId));
   const appOpened = new Set(apps.map((a) => a.userId));
   const inDiscord = new Set(discords.map((a) => a.userId));
+  const sharesOf = new Map<string, { kind: string; host: string; status: string }[]>();
+  for (const r of shares) sharesOf.set(r.userId, [...(sharesOf.get(r.userId) ?? []), r]);
   const now = Date.now();
   for (const u of users) {
     const premium = !!u.premiumUntil && u.premiumUntil.getTime() > now;
@@ -141,7 +152,7 @@ export async function liveWeights(
     const held = (watches.get(u.id) ?? 0) + (emailCount.get(u.email.toLowerCase()) ?? 0);
     const days = checkinDays.get(u.id) ?? [];
     const c = new Set(days).size;
-    const p = entryPoints({ premium, watches: held, bonusClaimed: claimed.has(u.id), checkins: c, checkinPoints: checkinPointsFor(rule, days), referrals, starReferrals: starCount.get(u.id) ?? 0, contributions: contrib.get(u.id) ?? 0, app: appOpened.has(u.id), discord: inDiscord.has(u.id), bonusPoints: bonusPointsOf(giveawayByKey(g.key) ?? {}) });
+    const p = entryPoints({ premium, watches: held, bonusClaimed: claimed.has(u.id), checkins: c, checkinPoints: checkinPointsFor(rule, days), referrals, starReferrals: starCount.get(u.id) ?? 0, contributions: contrib.get(u.id) ?? 0, app: appOpened.has(u.id), discord: inDiscord.has(u.id), shares: sharePoints(sharesOf.get(u.id) ?? []), bonusPoints: bonusPointsOf(giveawayByKey(g.key) ?? {}) });
     out.set(u.id, { ...p, weight: p.points, referrals, watches: held, checkins: c, admin: u.isAdmin || isAdminEmail(u.email) });
   }
   return out;
@@ -228,7 +239,9 @@ export interface MyGiveaway {
   emailVerified: boolean;
   entered: boolean;
   points: number;
-  breakdown: { entry: number; bonus: number; bonusVia: string | null; checkin: number; referral: number; contribution: number; app: number; discord: number; referralsCounted: number; starCounted: number };
+  breakdown: { entry: number; bonus: number; bonusVia: string | null; checkin: number; referral: number; contribution: number; app: number; discord: number; share: number; referralsCounted: number; starCounted: number };
+  /** The entrant's own shared posts this round (never anyone else's). */
+  shares: { host: string; kind: string; status: string; reason: string | null }[];
   /** TCG Prices' launch draw: whether this entrant has the home-screen points, and how many of the APP_POINTS_CAP are left. */
   app: { claimed: boolean; left: number } | null;
   checkins: number;
@@ -259,10 +272,13 @@ export async function accountByEmail(email: string): Promise<Account | null> {
 
 export async function myGiveaway(g: Giveaway, user: Account, isAdminEmail: (e: string) => boolean, inviteBase: string): Promise<MyGiveaway> {
   const now = new Date();
-  const [entry, w, days] = await Promise.all([
+  const [entry, w, days, myShares] = await Promise.all([
     prisma.giveawayEntry.findUnique({ where: { giveaway_userId: { giveaway: g.key, userId: user.id } }, select: { showName: true } }),
     liveWeights(g, [user], isAdminEmail).then((m) => m.get(user.id)),
     prisma.giveawayCheckin.findMany({ where: { giveaway: g.key, userId: user.id }, select: { day: true }, orderBy: { day: "desc" }, take: 120 }),
+    prisma.giveawayShare
+      .findMany({ where: { giveaway: g.key, userId: user.id }, select: { host: true, kind: true, status: true, reason: true }, orderBy: { createdAt: "asc" }, take: 20 })
+      .catch(() => []),
   ]);
   const today = checkinDay(now);
   const dayList = days.map((d) => d.day);
@@ -282,7 +298,8 @@ export async function myGiveaway(g: Giveaway, user: Account, isAdminEmail: (e: s
     emailVerified: !!user.emailVerified,
     entered: !!entry,
     points: entry ? p.points : 0,
-    breakdown: { entry: p.entry, bonus: p.bonus, bonusVia: p.bonusVia, checkin: p.checkin, referral: p.referral, contribution: p.contribution, app: p.app, discord: p.discord, referralsCounted: p.referralsCounted, starCounted: p.starCounted },
+    breakdown: { entry: p.entry, bonus: p.bonus, bonusVia: p.bonusVia, checkin: p.checkin, referral: p.referral, contribution: p.contribution, app: p.app, discord: p.discord, share: p.share, referralsCounted: p.referralsCounted, starCounted: p.starCounted },
+    shares: myShares,
     app: g.site === "tcgprices" ? { claimed: p.app > 0, left: await appPointsLeft(g) } : null,
     checkins: w?.checkins ?? 0,
     checkedInToday: dayList.includes(today),
@@ -302,12 +319,12 @@ export async function myGiveaway(g: Giveaway, user: Account, isAdminEmail: (e: s
 
 export type ActionResult = { ok: true } | { ok: false; status: number; error: string };
 
-/** enter | checkin | claim-bonus | app | discord | show-name. Entering also checks in for today. */
+/** enter | checkin | claim-bonus | app | discord | share | show-name. Entering also checks in for today. */
 export async function giveawayAction(
   g: Giveaway,
   user: Account,
   action: unknown,
-  opts: { showName?: unknown; site?: string | null; ref?: unknown; discordCode?: unknown } = {},
+  opts: { showName?: unknown; site?: string | null; ref?: unknown; discordCode?: unknown; shareUrl?: unknown } = {},
 ): Promise<ActionResult & { first?: boolean }> {
   const state = giveawayState(g, new Date());
   if (state !== "open") return { ok: false, status: 409, error: state === "upcoming" ? "Entries aren't open yet." : "Entries have closed." };
@@ -361,6 +378,30 @@ export async function giveawayAction(
       throw e;
     }
     return { ok: true };
+  }
+  // A post the entrant shared (lib/giveaway.ts SHARE_POINTS / LINK_POINTS): read once now, and its verdict kept.
+  if (action === "share") {
+    // A new way to earn points never starts mid-round: sharing begins with the rounds that open from 15 Dec 2026 (Sydney).
+    if (Date.parse(g.opensAt) < Date.parse(BONUS_190_FROM)) return { ok: false, status: 409, error: "Sharing points start with the next giveaway." };
+    const c = checkShareUrl(opts.shareUrl);
+    if (!c.ok) return { ok: false, status: 400, error: c.error };
+    const mine = await prisma.giveawayShare.findMany({ where: { giveaway: g.key, userId: user.id }, select: { kind: true, status: true } });
+    const live = mine.filter((r) => r.status !== "refused");
+    if (c.kind === "social" && live.filter((r) => r.kind === "social").length >= MAX_SHARES + 2)
+      return { ok: false, status: 409, error: `Social posts count on up to ${MAX_SHARES} platforms; you've added plenty.` };
+    if (c.kind === "site" && live.some((r) => r.kind === "site")) return { ok: false, status: 409, error: "Your site post already counts. One per giveaway." };
+    if (mine.length >= 20) return { ok: false, status: 429, error: "That's a lot of links for one giveaway. Try again next round." };
+    const v = judgeSharePage(c.kind, await readSharedPage(c.url));
+    try {
+      await prisma.giveawayShare.create({
+        data: { giveaway: g.key, userId: user.id, url: c.url, host: c.host, kind: c.kind, status: v.status, reason: v.status === "refused" ? v.reason : (v.note ?? null) },
+        select: { id: true },
+      });
+    } catch (e) {
+      if ((e as { code?: string })?.code === "P2002") return { ok: false, status: 409, error: "That post has already been added to this giveaway." };
+      throw e;
+    }
+    return v.status === "refused" ? { ok: false, status: 422, error: v.reason } : { ok: true };
   }
   if (action === "show-name" && typeof opts.showName === "boolean") {
     await prisma.giveawayEntry.update({ where: key, data: { showName: opts.showName }, select: { id: true } });

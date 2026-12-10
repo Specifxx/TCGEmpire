@@ -37,13 +37,19 @@ export default async function GiveawayAdminPage() {
       const rows = await giveawayEntrants(g, isGiveawayTeamEmail).catch(() => null);
       const draws = await prisma.giveawayDraw.findMany({ where: { giveaway: g.key }, orderBy: { attempt: "asc" } }).catch(() => []);
       const claim = await prisma.giveawayClaim.findFirst({ where: { giveaway: g.key }, orderBy: { createdAt: "desc" } }).catch(() => null);
-      return { g, state: giveawayState(g, now), rows, draws, claim };
+      // The winners' shared posts (lib/giveaway.ts SHARE_POINTS): any taken on trust is checked by hand before the prize is posted.
+      const shares = draws.length
+        ? await prisma.giveawayShare
+            .findMany({ where: { giveaway: g.key, userId: { in: draws.map((d) => d.winnerId) }, status: { in: ["ok", "trust"] } }, select: { userId: true, url: true, status: true } })
+            .catch(() => [])
+        : [];
+      return { g, state: giveawayState(g, now), rows, draws, claim, shares };
     }),
   );
   return (
     <main className="mx-auto max-w-5xl px-4 py-6 sm:py-8">
       <h1 className="text-2xl font-bold">Giveaways</h1>
-      {sections.map(({ g, state, rows, draws, claim }) => {
+      {sections.map(({ g, state, rows, draws, claim, shares }) => {
         const valid = rows?.filter((r) => !r.admin) ?? [];
         const entries = valid.reduce((s, r) => s + r.weight, 0);
         const perDay = new Map<string, number>();
@@ -171,6 +177,12 @@ export default async function GiveawayAdminPage() {
                         {d.status === "pending" ? ` · claim by ${when(d.claimBy)}` : ""}
                         {d.shippedAt ? ` · posted ${when(d.shippedAt)}` : ""}
                         <span className="block opacity-60">drand round {d.drandRound}, drawn {when(d.drawnAt)}</span>
+                        {shares.filter((x) => x.userId === d.winnerId).map((x) => (
+                          <span key={x.url} className="block">
+                            Shared post ({x.status === "trust" ? "check by hand before posting the prize: a fake one voids the win" : "read and linked us"}):{" "}
+                            <a href={x.url} rel="noopener noreferrer nofollow" target="_blank" className="underline">{x.url}</a>
+                          </span>
+                        ))}
                       </li>
                     ))}
                   </ul>

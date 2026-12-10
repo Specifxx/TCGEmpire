@@ -27756,3 +27756,16 @@ Premium starts on 200 (10 for entering + 190). The no-purchase-necessary rule st
 190 by watching a price or pressing "Claim the free bonus", so paying never buys a better chance than a free account can have.
 The December 2026 rounds keep the 40 they were published with (`bonusPoints: 40` on each, scored through `bonusPointsOf`); copy
 switches by date (`bonusShown`, `BONUS_190_FROM`, the moment the next rounds open). The sister sites' copy follows the same helper.
+
+## 2026-12-10: Giveaway points for sharing, and only nofollow links from sites
+
+The owner: "make the giveaway a channel for backlinks and getting people to post on social media … that gives them more entries".
+From the rounds that open 15 Dec 2026 (never mid-round), an entrant pastes the link to their own public post: `SHARE_POINTS` (20) a
+social platform, up to `MAX_SHARES` (3), and `LINK_POINTS` (50) once for a post on their own site, blog or forum
+(`lib/giveaway.ts` checkShareUrl / judgeSharePage / sharePoints, `GiveawayShare`). The server reads the post once when it is pasted
+(`lib/giveaway-share.ts`: https only, public names only, no private or link-local address on any redirect hop, 8 s, 1.5 MB, an
+honest User-Agent). A social post must say #giveaway (a rewarded post has to say so); a platform that hides posts from a plain read
+is taken on trust and the winner's posts are checked by hand on /admin/giveaway before the prize is posted (a fake voids the win).
+A site's link to us must be rel="nofollow", "sponsored" or "ugc": the owner tapped "Links tagged nofollow (safe)" because a
+rewarded followed link is a paid link under Google's spam policy. Reddit, purchases, tagging friends and copied posts earn nothing.
+Every way stays free, so the draw remains no purchase necessary.
