@@ -111,3 +111,28 @@ export function parseBaseline(v: string | undefined): { start: string; end: stri
 export function muted(v: string | undefined, now: number): boolean {
   return /^\d{4}-\d{2}-\d{2}$/.test((v ?? "").trim()) && ymd(now) <= (v as string).trim();
 }
+
+/** One ranking entry of Google's Search Status Dashboard (`incidents.json`), the fields the watch reads. */
+export type Incident = { begin?: string; end?: string | null; external_desc?: string; service_name?: string; most_recent_update?: { text?: string; when?: string } };
+/** Days the run turns red once a core update starts rolling out: the Day-0 freeze signal (docs/core-update-playbook.md). */
+export const ROLLOUT_ALARM_DAYS = 2;
+const PREANNOUNCED = /pre-?announc|will (be )?(released|roll)|scheduled to|coming (weeks|days)/i;
+
+/**
+ * Is a core update rolling out now? An OPEN core-update entry whose newest note is not the preannouncement.
+ * `alarm` is true for the first ROLLOUT_ALARM_DAYS after that note, so the run fails (GitHub emails the owner)
+ * on the day the freeze starts, and never again for the same rollout.
+ */
+export function coreRollout(incidents: Incident[], now: number): { open: boolean; alarm: boolean; name: string; since: string } {
+  const none = { open: false, alarm: false, name: "", since: "" };
+  const live = incidents
+    .filter((i) => !i.end && /core update/i.test(`${i.external_desc ?? ""} ${i.most_recent_update?.text ?? ""}`))
+    .filter((i) => !PREANNOUNCED.test(`${i.most_recent_update?.text ?? ""}`))
+    .sort((a, b) => (b.most_recent_update?.when ?? b.begin ?? "").localeCompare(a.most_recent_update?.when ?? a.begin ?? ""));
+  const i = live[0];
+  if (!i) return none;
+  const since = i.most_recent_update?.when ?? i.begin ?? "";
+  const t = Date.parse(since);
+  const alarm = Number.isFinite(t) && now - t >= 0 && now - t < ROLLOUT_ALARM_DAYS * 86_400_000;
+  return { open: true, alarm, name: (i.external_desc ?? "core update").replace(/\s+/g, " ").slice(0, 90), since: since.slice(0, 16) };
+}

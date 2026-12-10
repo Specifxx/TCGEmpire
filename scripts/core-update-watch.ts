@@ -14,7 +14,7 @@
  */
 import { createSign } from "node:crypto";
 import { appendFileSync } from "node:fs";
-import { dedupeProperties, judge, muted, parseBaseline, recentWindow, type Day, type Verdict } from "../src/lib/seo/core-watch";
+import { coreRollout, dedupeProperties, judge, muted, parseBaseline, recentWindow, type Day, type Incident, type Verdict } from "../src/lib/seo/core-watch";
 
 async function token(): Promise<string> {
   const sa = JSON.parse(process.env.GSC_SA_KEY ?? "") as { client_email: string; private_key: string };
@@ -35,19 +35,19 @@ async function token(): Promise<string> {
 }
 
 /** Google's Search Status Dashboard: the ranking entries since November 2026. Never fatal. */
-async function googleStatus(): Promise<string[]> {
+async function googleStatus(): Promise<{ lines: string[]; incidents: Incident[] }> {
   try {
     const r = await fetch("https://status.search.google.com/incidents.json", { signal: AbortSignal.timeout(15_000) });
-    if (!r.ok) return [`Search Status Dashboard unreadable (${r.status})`];
-    const all = (await r.json()) as { begin?: string; end?: string | null; external_desc?: string; service_name?: string; most_recent_update?: { text?: string; when?: string } }[];
+    if (!r.ok) return { lines: [`Search Status Dashboard unreadable (${r.status})`], incidents: [] };
+    const all = (await r.json()) as Incident[];
     const rows = all
       .filter((i) => (i.begin ?? "") >= "2026-11-01" && /rank|core|spam/i.test(`${i.service_name ?? ""} ${i.external_desc ?? ""}`))
       .sort((a, b) => (b.begin ?? "").localeCompare(a.begin ?? ""))
       .slice(0, 5);
-    if (!rows.length) return ["Search Status Dashboard: no ranking entry since 1 Nov 2026"];
-    return rows.map((i) => `${(i.external_desc ?? "").replace(/\s+/g, " ").slice(0, 90)} | begin ${(i.begin ?? "?").slice(0, 16)} | end ${i.end ? i.end.slice(0, 16) : "OPEN"} | ${(i.most_recent_update?.text ?? "").replace(/\s+/g, " ").slice(0, 160)}`);
+    if (!rows.length) return { lines: ["Search Status Dashboard: no ranking entry since 1 Nov 2026"], incidents: [] };
+    return { incidents: rows, lines: rows.map((i) => `${(i.external_desc ?? "").replace(/\s+/g, " ").slice(0, 90)} | begin ${(i.begin ?? "?").slice(0, 16)} | end ${i.end ? i.end.slice(0, 16) : "OPEN"} | ${(i.most_recent_update?.text ?? "").replace(/\s+/g, " ").slice(0, 160)}`) };
   } catch (e) {
-    return [`Search Status Dashboard unreadable (${(e as Error).message})`];
+    return { lines: [`Search Status Dashboard unreadable (${(e as Error).message})`], incidents: [] };
   }
 }
 
@@ -66,7 +66,10 @@ async function main() {
   };
   say(`### Core update watch: baseline ${baseline.start}..${baseline.end}, judged on ${win.start}..${win.end}`);
   say("");
-  for (const s of await googleStatus()) say(`- ${s}`);
+  const status = await googleStatus();
+  for (const s of status.lines) say(`- ${s}`);
+  const rollout = coreRollout(status.incidents, now);
+  if (rollout.open) say(`ROLLOUT OPEN since ${rollout.since}: ${rollout.name}. FREEZE on every site (docs/core-update-playbook.md, Day 0): no template, URL, title-pattern, sitemap-rule, robots or internal-link change until Google marks it complete.`);
   say("");
   say("| site | state | impressions a day (baseline -> now) | share | clicks a day | position | why |");
   say("|---|---|---|---|---|---|---|");
@@ -95,6 +98,10 @@ async function main() {
   if (reds.length) say(`RED: ${reds.join(", ")}. Follow docs/core-update-playbook.md: confirm with gsc-diagnose, change NOTHING on a red site while the update rolls out, ship the recovery kit only after it ends.`);
   else say("No site is red.");
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+  if (rollout.alarm) {
+    console.log("A core update started rolling out: the run fails for its first two days so the owner is emailed that the freeze is on.");
+    process.exit(1);
+  }
   if (reds.length && muted(process.env.CORE_WATCH_MUTE_UNTIL, now)) return console.log(`Muted until ${process.env.CORE_WATCH_MUTE_UNTIL}: the run stays green.`);
   if (reds.length) process.exit(1);
 }

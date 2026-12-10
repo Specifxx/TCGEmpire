@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { BASELINE, dedupeProperties, fill, judge, median, muted, parseBaseline, recentWindow, type Day } from "../src/lib/seo/core-watch";
+import { BASELINE, coreRollout, ROLLOUT_ALARM_DAYS, dedupeProperties, fill, judge, median, muted, parseBaseline, recentWindow, type Day } from "../src/lib/seo/core-watch";
 import { JOBS } from "../src/lib/ops/checks";
 
 // The core update watch (owner, 2026-12-07; docs/core-update-playbook.md): a frozen baseline against
@@ -83,4 +83,20 @@ test("the workflow is daily, read-only, and the ops monitor knows it", () => {
   const script = readFileSync("scripts/core-update-watch.ts", "utf8");
   assert.doesNotMatch(script, /dimensions: \[[^\]]*"query"/, "counts only, never search terms");
   assert.ok(readFileSync("docs/core-update-playbook.md", "utf8").includes("What NOT to do"));
+});
+
+test("the preannounced December update is not a rollout; the day it starts rolling out the run fails, then only logs", () => {
+  const pre = { begin: "2026-11-24T15:02:00Z", end: null, external_desc: "December 2026 core update", most_recent_update: { when: "2026-11-24T15:02:00Z", text: "Preannounced the December 2026 core update, which focuses on multiple improvements to how our systems understand and rank relevant content" } };
+  const done = { begin: "2026-11-10T18:06:00Z", end: "2026-11-24T14:03:00Z", external_desc: "November 2026 core update", most_recent_update: { when: "2026-11-24T14:03:00Z", text: "The rollout was complete as of November 24, 2026." } };
+  const spam = { begin: "2026-12-08T08:29:00Z", end: null, external_desc: "December 2026 spam update", most_recent_update: { when: "2026-12-08T08:29:00Z", text: "Released the December 2026 spam update." } };
+  assert.deepEqual(coreRollout([pre, done, spam], NOW), { open: false, alarm: false, name: "", since: "" });
+  const started = { ...pre, most_recent_update: { when: "2026-12-14T17:00:00Z", text: "The December 2026 core update started rolling out. The rollout may take up to 2 weeks to complete." } };
+  const d0 = coreRollout([started, done], NOW);
+  assert.equal(d0.open, true);
+  assert.equal(d0.alarm, true);
+  assert.equal(d0.since, "2026-12-14T17:00");
+  const later = coreRollout([started, done], NOW + ROLLOUT_ALARM_DAYS * 86_400_000);
+  assert.equal(later.open, true);
+  assert.equal(later.alarm, false);
+  assert.equal(coreRollout([{ ...started, end: "2026-12-28T10:00:00Z" }], NOW).open, false);
 });

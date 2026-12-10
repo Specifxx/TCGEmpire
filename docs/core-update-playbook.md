@@ -47,6 +47,9 @@ real chance of recovery for the rest.
 - **WATCH** (in the log only): three-day mean under 80%.
 - **QUIET**: a site under 30 impressions a day in the baseline has nothing to lose; the watch calls out its recovery ("UP") instead.
 - It prints Google's Search Status Dashboard ranking entries, so the log says whether an update is open.
+- **Day-0 alarm** (10 Dec): the first two days after an open core-update entry stops reading as the preannouncement
+  (`coreRollout`), the log says `ROLLOUT OPEN ... FREEZE` and the run fails, so GitHub emails the owner that the freeze is on.
+  Every later run only logs `ROLLOUT OPEN` until Google marks the update complete.
 - `CORE_WATCH_MUTE_UNTIL` keeps the run green for a confirmed drop that is being handled.
 
 ## When the rollout starts: the first two weeks
