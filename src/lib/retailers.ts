@@ -2306,16 +2306,6 @@ export const RETAILERS: Record<string, RetailerInfo> = {
     shippingNote: "est. C$2.99 · free over C$75",
     country: "CA",
   }, // registry sweep 2026-09-09: 306 in-stock singles, cur=CAD
-  boutiqueartefact: {
-    key: "boutiqueartefact",
-    name: "Boutique L'Artefact",
-    base: "https://boutiqueartefact.com",
-    collections: ["riftbound-seal", "alpha-0-001-riftbound-seal"],
-    shippingFlatCents: 299,
-    freeOverCents: 7500,
-    shippingNote: "est. C$2.99 · free over C$75",
-    country: "CA",
-  }, // registry sweep 2026-09-09: 303 in-stock singles, cur=CAD
   blackrosehobbies: {
     key: "blackrosehobbies",
     name: "Black Rose Hobbies",
@@ -3714,7 +3704,7 @@ const STORES_WITH_POLICY = new Set([
   "fusiongamingonline", "boutiquelapioche", "game3", "wanderingadventures", "gametime",
   "northernwartable", "itsgametime", "merchantsinventory", "everythinggames",
   "vulcancollectibles", "boutiquelechevalier", "legendarycollectables", "carddynasty",
-  "cartessportivesrivesud", "boutiqueartefact", "blackrosehobbies", "hpwcards",
+  "cartessportivesrivesud", "blackrosehobbies", "hpwcards",
   "6ixtcgsmarkham", "eacollectibles", "silvergoblin", "heavenscollectibles",
   // 2026-09-23 US registry sweep — each serves /policies/shipping-policy.
   "thewarpgate", "gatorscardden", "wulfgaming", "larrysgamestore",
