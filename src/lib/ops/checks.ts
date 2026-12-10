@@ -505,6 +505,9 @@ export const JOBS: { file: string; title: string; staleH: number; scheduledSince
   // Daily (2026-12-07): every site's impressions against its frozen pre-update baseline (scripts/core-update-watch.ts).
   // A red site fails the run, so a core update hit shows here; docs/core-update-playbook.md says what to do.
   { file: "core-update-watch.yml", title: "Core update watch (daily)", staleH: 36, scheduledSince: "2026-12-08T08:41:00Z" },
+  // Every two hours (2026-12-10): Google's dashboard, and the `core-update-rollout` issue the day a core update starts
+  // (scripts/core-update-rollout.ts). Red here means the dashboard could not be read, so a rollout could pass unseen.
+  { file: "core-update-rollout.yml", title: "Core update rollout switch", staleH: 8, scheduledSince: "2026-12-11T00:23:00Z" },
   // Every six hours (2026-11-22): the five sites' giveaway draws, winner emails and redraws (lib/giveaway-run.ts).
   { file: "giveaway-draw.yml", title: "Giveaway draw job", staleH: 18, scheduledSince: "2026-11-23T00:41:00Z" },
   // Hourly (2026-11-26): the QA guard walks every live site's core journeys after each release (scripts/qa-guard/).

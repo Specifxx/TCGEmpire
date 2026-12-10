@@ -49,6 +49,15 @@ real chance of recovery for the rest.
 - It prints Google's Search Status Dashboard ranking entries, so the log says whether an update is open.
 - `CORE_WATCH_MUTE_UNTIL` keeps the run green for a confirmed drop that is being handled.
 
+## The switch (2026-12-10)
+
+`core-update-rollout.yml` runs every two hours (`scripts/core-update-rollout.ts`, judged by `src/lib/seo/core-rollout.ts`). The
+December 2026 update was pre-announced as an OPEN dashboard entry, so "open" is not "rolling": the switch flips only when Google
+adds the release line (or a second update, or a new entry for the release). It then opens ONE issue labelled
+`core-update-rollout` (GitHub emails the owner) and, when the dashboard shows the update finished, comments the first judgement
+day and closes it. **The freeze below is in force exactly while that issue is open.** The project's scheduled core-update
+session reads the label every day and runs the steps below; the owner is brought only spend or sign-ins.
+
 ## When the rollout starts: the first two weeks
 
 **Day 0 (Google's dashboard shows the update open)**

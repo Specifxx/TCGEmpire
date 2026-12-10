@@ -38,7 +38,9 @@ longer lands on its entry.
 - **Core updates have one playbook and a daily watch (2026-12-07):** `core-update-watch.yml` judges every site's newest three
   settled days against a frozen baseline and fails (emailing the owner) when a site sits under 60% of it;
   [`docs/core-update-playbook.md`](core-update-playbook.md) is the checklist, the first two weeks and what not to do. Nothing
-  structural ships on any site while Google's dashboard shows an update rolling out.
+  structural ships on any site while Google's dashboard shows an update rolling out. Since 2026-12-10 `core-update-rollout.yml`
+  (every two hours) opens one `core-update-rollout` issue the day a rollout starts and closes it when it ends; the freeze is
+  in force exactly while that issue is open.
 - **The after-deploy check reads the public site (2026-11-13):** `seo-preview-gate.yml` checks a
   Production deployment at `https://riftcompare.com`, never at the deployment's own address, which
   is behind Vercel's sign-in (the gate had been reading the login page, and passing). An address

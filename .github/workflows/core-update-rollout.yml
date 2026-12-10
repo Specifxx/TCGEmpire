@@ -1,0 +1,32 @@
+name: Core update rollout switch (every two hours)
+
+# Owner, 2026-12-10: "when it happens we need to do whatever is req". scripts/core-update-rollout.ts reads Google's Search
+# Status Dashboard; the first run after a core update starts rolling out opens ONE issue labelled `core-update-rollout`
+# (GitHub emails the owner; the project's scheduled core-update session acts on it: docs/core-update-playbook.md), and the
+# run after it finishes comments the first judgement day and closes it. Status and dates only (public repository).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 */2 * * *"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: core-update-rollout
+  cancel-in-progress: false
+
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Read Google's dashboard and flip the switch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npx --yes tsx@4 scripts/core-update-rollout.ts

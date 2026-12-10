@@ -27747,3 +27747,22 @@ started 1,777px down a sealed page, 2,336px down the home page, 11,511px down a 
   (CLS 0). Its clicks carry pageType `phone-top-<page>` (tag `tcg_phone`), so they read apart from the strip's old position.
 - Layout-only pages (guides, movers, deals…) keep the block below their content: no title slot to place it under without a template
   change. This reverses "below the content, never above it" (2026-11-19) for phones only, on the owner's word.
+
+## 2026-12-10: The core update rollout switch
+
+Owner, 10 Dec: "core update is coming soon so we need to be well prepped … when it happens we need to do whatever is req". The
+7 Dec watch printed Google's dashboard but acted on nothing, and the December update sits on the dashboard as an OPEN incident
+since its pre-announcement on 24 Nov, so "open" could not mean "rolling" (the watch's log already shows `end OPEN`).
+
+- `core-update-rollout.yml` (every two hours, :23; `issues: write` only, no secrets) reads `incidents.json`. A core update entry is
+  pre-announced while each of its lines is a promise ("scheduled to be released", "will update this page"); rolling once a line
+  says it was released or is rolling out, once it holds a second line, or when Google opens a new entry for the release; finished
+  once it has an end (`src/lib/seo/core-rollout.ts`, `tests/core-update-rollout.test.ts`). Spam updates never flip it.
+- Rolling: ONE issue labelled `core-update-rollout` (marker per incident, never two), naming the day-0 freeze. Finished: a comment
+  with the first judgement day (end + 8 calendar days, i.e. seven full days) and the issue closes. Status and dates only: the
+  repository is public.
+- The freeze in the playbook is in force exactly while that issue is open, so any session can check it with one API call. A
+  project scheduled task reads the label daily and runs the playbook (freeze notice, daily watch, `gsc-diagnose` on a red site,
+  the recovery kit after the judgement day).
+- In `JOBS` (8 h stale): two failed reads in a row fail the run, because an unreadable dashboard is how a rollout would pass
+  unseen.
