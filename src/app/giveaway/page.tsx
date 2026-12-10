@@ -4,7 +4,7 @@ import Link from "next/link";
 import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
 import { pageAlternates, pageOpenGraph } from "@/lib/seo";
 import {
-  BONUS_POINTS,
+  bonusShown,
   CHECKIN_POINTS,
   checkinRuleOf,
   CLAIM_REMINDER_DAYS,
@@ -19,7 +19,7 @@ import {
   winnerTimeline,
   ENTRY_POINTS,
   MAX_REFERRALS,
-  PREMIUM_START_POINTS,
+  startShown,
   REFERRAL_POINTS,
   STAR_FRIEND_CHECKINS,
   STAR_REFERRAL_POINTS,
@@ -53,7 +53,7 @@ export function generateMetadata(): Metadata {
 
 const ways = (STREAK: boolean) => [
   { pts: `+${ENTRY_POINTS}`, title: "Enter", text: "Sign in free and press Enter. That's your first 10 tickets.", tone: "text-brand-400" },
-  { pts: `+${BONUS_POINTS}`, title: "Free bonus", text: "Watch any card's price, or just claim it. Premium members get it automatically.", tone: "text-gold" },
+  { pts: `+${bonusShown()}`, title: "Free bonus", text: "Watch any card's price, or just claim it. Premium members get it automatically.", tone: "text-gold" },
   STREAK
     ? { pts: `+1 to +${STREAK_CAP}`, title: "Check in daily", text: `Day one is 1 point, each day in a row one more, up to ${STREAK_CAP} a day.`, tone: "text-sky-400" }
     : { pts: `+${CHECKIN_POINTS}`, title: "Check in daily", text: "One tap a day while the giveaway is open. It adds up fast.", tone: "text-sky-400" },
@@ -144,7 +144,7 @@ export default function GiveawayPage() {
           ))}
         </div>
         <p className="mt-3 text-sm opacity-75">
-          Premium members start on {PREMIUM_START_POINTS} points, and every free account can reach exactly the same {PREMIUM_START_POINTS}: paying never
+          Premium members start on {startShown()} points, and every free account can reach exactly the same {startShown()}: paying never
           buys more chances than free.
         </p>
       </section>
@@ -202,8 +202,8 @@ export default function GiveawayPage() {
             .
           </li>
           <li>
-            <strong>No purchase necessary.</strong> Entry is free. Premium members receive a {BONUS_POINTS}-point bonus automatically; every free account
-            can receive the same {BONUS_POINTS} points, free, by watching the price of any card or sealed product or by pressing &quot;Claim the free
+            <strong>No purchase necessary.</strong> Entry is free. Premium members receive a {bonusShown()}-point bonus automatically; every free account
+            can receive the same {bonusShown()} points, free, by watching the price of any card or sealed product or by pressing &quot;Claim the free
             bonus&quot;. Buying anything, by you or a friend you invite, never gives more points than free activity can.
           </li>
           <li>
@@ -213,7 +213,7 @@ export default function GiveawayPage() {
           </li>
           <li>
             <strong>How to enter.</strong> Between now and {closesText}, sign in to a free {SITE_NAME} account with a confirmed email address and press
-            &quot;Enter the giveaway&quot; on this page. One account per person. Each account earns {ENTRY_POINTS} points for entering, a {BONUS_POINTS}
+            &quot;Enter the giveaway&quot; on this page. One account per person. Each account earns {ENTRY_POINTS} points for entering, a {bonusShown()}
             -point bonus (rule 2), {STREAK ? (
               <>
                 1 point on the first day it checks in on this site while the giveaway is open (on this page or its Member rewards card), one

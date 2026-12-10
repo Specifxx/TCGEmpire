@@ -27747,3 +27747,12 @@ started 1,777px down a sealed page, 2,336px down the home page, 11,511px down a 
   (CLS 0). Its clicks carry pageType `phone-top-<page>` (tag `tcg_phone`), so they read apart from the strip's old position.
 - Layout-only pages (guides, movers, deals…) keep the block below their content: no title slot to place it under without a template
   change. This reverses "below the content, never above it" (2026-11-19) for phones only, on the owner's word.
+
+## 2026-12-10: Premium members start the next giveaways on 200 points, and so can every free account
+
+The owner: "lets make it so premium members get 200 entries" (after first asking for Premium-only entry, which was dropped: a
+draw you must pay to enter is a lottery in the US, and the prizes ship worldwide). `BONUS_POINTS` goes from 40 to 190, so
+Premium starts on 200 (10 for entering + 190). The no-purchase-necessary rule stands: every free account still gets the same
+190 by watching a price or pressing "Claim the free bonus", so paying never buys a better chance than a free account can have.
+The December 2026 rounds keep the 40 they were published with (`bonusPoints: 40` on each, scored through `bonusPointsOf`); copy
+switches by date (`bonusShown`, `BONUS_190_FROM`, the moment the next rounds open). The sister sites' copy follows the same helper.
