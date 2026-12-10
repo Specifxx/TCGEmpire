@@ -9,6 +9,7 @@ import {
   checkinDay,
   checkinOutlook,
   checkinPointsFor,
+  bonusPointsOf,
   checkinRuleOf,
   giveawayByKey,
   entryPoints,
@@ -140,7 +141,7 @@ export async function liveWeights(
     const held = (watches.get(u.id) ?? 0) + (emailCount.get(u.email.toLowerCase()) ?? 0);
     const days = checkinDays.get(u.id) ?? [];
     const c = new Set(days).size;
-    const p = entryPoints({ premium, watches: held, bonusClaimed: claimed.has(u.id), checkins: c, checkinPoints: checkinPointsFor(rule, days), referrals, starReferrals: starCount.get(u.id) ?? 0, contributions: contrib.get(u.id) ?? 0, app: appOpened.has(u.id), discord: inDiscord.has(u.id) });
+    const p = entryPoints({ premium, watches: held, bonusClaimed: claimed.has(u.id), checkins: c, checkinPoints: checkinPointsFor(rule, days), referrals, starReferrals: starCount.get(u.id) ?? 0, contributions: contrib.get(u.id) ?? 0, app: appOpened.has(u.id), discord: inDiscord.has(u.id), bonusPoints: bonusPointsOf(giveawayByKey(g.key) ?? {}) });
     out.set(u.id, { ...p, weight: p.points, referrals, watches: held, checkins: c, admin: u.isAdmin || isAdminEmail(u.email) });
   }
   return out;

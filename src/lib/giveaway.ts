@@ -68,9 +68,16 @@ export interface Giveaway {
    * 2026-11-26): 1 on the first day of a streak, 2 on the second ... up to STREAK_CAP a day; a missed day starts again at 1.
    */
   checkinRule?: CheckinRule;
+  /** The free / Premium bonus this round scores (BONUS_POINTS when absent; the December 2026 rounds keep DEC_BONUS_POINTS). */
+  bonusPoints?: number;
 }
 
 export type CheckinRule = "flat" | "streak";
+
+/** A round's bonus: its own published number, else BONUS_POINTS. */
+export function bonusPointsOf(g: Pick<Giveaway, "bonusPoints">): number {
+  return g.bonusPoints ?? BONUS_POINTS;
+}
 
 /** A round's check-in rule: "streak" unless the round says "flat". */
 export function checkinRuleOf(g: Pick<Giveaway, "checkinRule">): CheckinRule {
@@ -118,6 +125,7 @@ export const GIVEAWAYS: Giveaway[] = [
     drawOn: "15 December 2026",
     claimDays: 14,
     checkinRule: "flat",
+    bonusPoints: 40,
   },
   {
     key: "dex-delta-reign-2026-12",
@@ -133,6 +141,7 @@ export const GIVEAWAYS: Giveaway[] = [
     drawOn: "15 December 2026",
     claimDays: 14,
     checkinRule: "flat",
+    bonusPoints: 40,
   },
   {
     key: "mtg-star-trek-2026-12",
@@ -148,6 +157,7 @@ export const GIVEAWAYS: Giveaway[] = [
     drawOn: "15 December 2026",
     claimDays: 14,
     checkinRule: "flat",
+    bonusPoints: 40,
   },
   {
     key: "ygo-beyond-the-brave-2026-12",
@@ -163,6 +173,7 @@ export const GIVEAWAYS: Giveaway[] = [
     drawOn: "15 December 2026",
     claimDays: 14,
     checkinRule: "flat",
+    bonusPoints: 40,
   },
   {
     key: "op-op18-2026-12",
@@ -178,6 +189,7 @@ export const GIVEAWAYS: Giveaway[] = [
     drawOn: "15 December 2026",
     claimDays: 14,
     checkinRule: "flat",
+    bonusPoints: 40,
   },
   // TCG Prices' launch draw for its collection app (owner's tap, 2026-11-26: "Yes, one pack, closes 14 Dec"). Same rules and
   // points as the others, plus APP_POINTS for the first APP_POINTS_CAP entrants who open the collection from their home screen.
@@ -196,6 +208,7 @@ export const GIVEAWAYS: Giveaway[] = [
     drawOn: "15 December 2026",
     claimDays: 14,
     checkinRule: "flat",
+    bonusPoints: 40,
   },
   // ---- The next rounds (owner, 2026-12-03: "the next giveaway should start as soon as possible"). Each opens the moment the
   // December round closes (15 Dec 2026, 00:00 Sydney) and runs two months, so a site always has a giveaway open and the
@@ -362,8 +375,24 @@ export function notifyOnCount(count: number): boolean {
 // POINTS (owner, 2026-11-22: "if you're just a user, you get 10 points. And if you check in every day, you get 5 points. And if
 // you're a premium user, you get 50 points ... If you refer people, you get like 25 points each"). Every point is one ticket.
 export const ENTRY_POINTS = 10;
-/** Premium's extra, which a free account gets too by watching a price or claiming it (no purchase necessary). */
-export const BONUS_POINTS = 40;
+/**
+ * Premium's extra, which a free account gets too by watching a price or claiming it (no purchase necessary). Owner, 2026-12-10:
+ * "premium members get 200 entries", from the rounds that open 15 Dec 2026 (Sydney): 190 + the 10 for entering = 200, and every
+ * free account can still reach the same 200 free. The December 2026 rounds keep their published 40 to their close.
+ */
+export const BONUS_POINTS = 190;
+/** The bonus the December 2026 rounds opened with (a published rule is never changed mid-round). */
+export const DEC_BONUS_POINTS = 40;
+/** When the 190 bonus starts: the moment the December rounds close and the next ones open (15 Dec 2026, 00:00 Sydney). */
+export const BONUS_190_FROM = "2026-12-14T13:00:00Z";
+/** The bonus to show in copy today: 40 while the December rounds run, 190 after. */
+export function bonusShown(now: Date = new Date()): number {
+  return now.getTime() < Date.parse(BONUS_190_FROM) ? DEC_BONUS_POINTS : BONUS_POINTS;
+}
+/** Entering plus the bonus, as shown today: 50 in December, 200 after (what Premium starts on, and every free account can reach). */
+export function startShown(now: Date = new Date()): number {
+  return ENTRY_POINTS + bonusShown(now);
+}
 /** What a Premium member starts on: 50. */
 export const PREMIUM_START_POINTS = ENTRY_POINTS + BONUS_POINTS;
 export const CHECKIN_POINTS = 5;
@@ -416,6 +445,8 @@ export interface PointsInput {
   app?: boolean;
   /** Redeemed a /giveaway code from the Discord hub this round (DISCORD_POINTS). */
   discord?: boolean;
+  /** The round's bonus (bonusPointsOf); BONUS_POINTS when absent. */
+  bonusPoints?: number;
 }
 
 export interface Points {
@@ -443,7 +474,7 @@ export function entryPoints(p: PointsInput): Points {
   const referralsCounted = Math.max(0, Math.min(MAX_REFERRALS, Math.floor(p.referrals ?? 0)));
   const checkins = Math.max(0, Math.floor(p.checkins));
   const entry = ENTRY_POINTS;
-  const bonus = bonusVia ? BONUS_POINTS : 0;
+  const bonus = bonusVia ? (p.bonusPoints ?? BONUS_POINTS) : 0;
   const checkin = p.checkinPoints !== undefined ? Math.max(0, Math.floor(p.checkinPoints)) : checkins * CHECKIN_POINTS;
   // Star friends count first, so the cap of ten keeps the best ones.
   const starCounted = Math.max(0, Math.min(referralsCounted, Math.floor(p.starReferrals ?? 0)));

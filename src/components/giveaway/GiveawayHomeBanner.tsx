@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { currentGiveaway, giveawayState, sydneyDate } from "@/lib/giveaway";
+import { currentGiveaway, giveawayState, sydneyDate, startShown } from "@/lib/giveaway";
 
 // The home page's giveaway banner, right under the hero (owner, 2026-11-22; lib/giveaway-prompt.ts). Server-rendered from
 // the render's date, so a cached home page can show it for up to a day after the close; the /giveaway page itself says
@@ -39,7 +39,7 @@ export function GiveawayHomeBanner({ now = new Date() }: { now?: Date }) {
             Free giveaway · worldwide · closes {sydneyDate(G.closesAt).replace(/ 20\d\d$/, "")}
           </span>
           <span className="mt-0.5 block text-lg font-bold leading-snug sm:text-xl">{G.title}</span>
-          <span className="mt-0.5 block text-sm opacity-80">Free with a RiftCompare account. 50 points free, +5 every day you check in, +25 for each friend you invite.</span>
+          <span className="mt-0.5 block text-sm opacity-80">Free with a RiftCompare account. {startShown()} points free, +5 every day you check in, +25 for each friend you invite.</span>
         </span>
         <span className="hidden flex-none rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-black sm:inline">Enter free →</span>
       </Link>

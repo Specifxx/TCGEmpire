@@ -47,6 +47,10 @@ import {
   GIVEAWAYS,
   ENTRY_POINTS,
   BONUS_POINTS,
+  BONUS_190_FROM,
+  bonusPointsOf,
+  bonusShown,
+  startShown,
   CHECKIN_POINTS,
   REFERRAL_POINTS,
   MAX_REFERRALS,
@@ -60,17 +64,30 @@ import { winningTicket, drawSeed } from "../src/lib/giveaway-draw";
 
 const none = { premium: false, watches: 0, bonusClaimed: false, checkins: 0 };
 
-test("points: 10 to enter, 50 for Premium, and a free account reaches the same 50 (no purchase necessary)", () => {
+test("points: 10 to enter, 200 for Premium, and a free account reaches the same 200 (no purchase necessary)", () => {
+  // Owner, 2026-12-10: "premium members get 200 entries", from the rounds that open 15 Dec 2026.
   assert.equal(ENTRY_POINTS, 10);
-  assert.equal(PREMIUM_START_POINTS, 50);
+  assert.equal(PREMIUM_START_POINTS, 200);
   assert.equal(entryPoints(none).points, 10);
-  assert.equal(entryPoints({ ...none, premium: true }).points, 50);
-  assert.equal(entryPoints({ ...none, watches: 1 }).points, 50);
-  assert.equal(entryPoints({ ...none, bonusClaimed: true }).points, 50);
+  assert.equal(entryPoints({ ...none, premium: true }).points, 200);
+  assert.equal(entryPoints({ ...none, watches: 1 }).points, 200);
+  assert.equal(entryPoints({ ...none, bonusClaimed: true }).points, 200);
   // Premium and a free bonus never stack.
   assert.equal(entryPoints({ ...none, premium: true, watches: 3, bonusClaimed: true }).points, ENTRY_POINTS + BONUS_POINTS);
   assert.equal(entryPoints({ ...none, premium: true }).bonusVia, "premium");
   assert.equal(entryPoints({ ...none, bonusClaimed: true }).bonusVia, "claim");
+});
+
+test("the December 2026 rounds keep their published 40-point bonus to their close; later rounds score 190", () => {
+  for (const g of GIVEAWAYS) {
+    const dec = Date.parse(g.opensAt) < Date.parse(BONUS_190_FROM);
+    assert.equal(bonusPointsOf(g), dec ? 40 : 190, g.key);
+  }
+  assert.equal(entryPoints({ ...none, premium: true, bonusPoints: 40 }).points, 50);
+  assert.equal(entryPoints({ ...none, bonusClaimed: true, bonusPoints: 40 }).points, 50, "free still matches Premium in December");
+  assert.equal(bonusShown(new Date("2026-12-14T12:59:59Z")), 40);
+  assert.equal(bonusShown(new Date("2026-12-14T13:00:00Z")), 190);
+  assert.equal(startShown(new Date("2026-12-20T00:00:00Z")), 200);
 });
 
 test("points: 5 a check-in day, 25 a confirmed friend, friends capped", () => {

@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { armNudge, countSessionView } from "@/lib/nudge-runtime";
 import { PRICING_NUDGE_SESSION_KEY, RATE_SESSION_KEY } from "@/lib/rate-prompt";
-import { currentGiveaway, sydneyDate } from "@/lib/giveaway";
+import { currentGiveaway, sydneyDate, startShown } from "@/lib/giveaway";
 import {
   GIVEAWAY_PROMPT_DELAY_MS,
   GIVEAWAY_PROMPT_SESSION_KEY,
@@ -105,7 +105,7 @@ export function GiveawayPrompt() {
         <div className="min-w-0 pr-4">
           <p className="text-xs font-semibold uppercase tracking-wide text-gold">Free giveaway · closes {sydneyDate(G.closesAt).replace(/ 20\d\d$/, "")}</p>
           <p className="mt-0.5 font-bold leading-snug">{G.title}</p>
-          <p className="mt-1 text-sm opacity-80">Free to enter, worldwide. 50 points free, +5 for every daily check-in.</p>
+          <p className="mt-1 text-sm opacity-80">Free to enter, worldwide. {startShown()} points free, +5 for every daily check-in.</p>
         </div>
       </div>
       <div className="mt-3 flex items-center gap-3">
