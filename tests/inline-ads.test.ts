@@ -49,11 +49,12 @@ test("the side rails and the small strips are gone; the phone dock stays", () =>
 
 test("one block per page: where it sits, and never on an article, a quick view or beside a price", async () => {
   for (const f of ["src/app/page.tsx", "src/components/home/RegionHome.tsx"]) assert.doesNotMatch(code(f), /<(EbayPicks|TcgplayerPicks|InlineAds)\b/, `${f}: HomeSections renders it`);
-  assert.equal(code("src/components/home/HomeSections.tsx").match(/<InlineAds\b/g)?.length, 1, "one block on the home pages (the position test ended 2026-11-19)");
-  assert.equal(code("src/app/card/[id]/page.tsx").match(/<InlineAds\b/g)?.length, 1);
+  // Two mounts since 2026-12-10, one per width: at="top" (phones, md:hidden) and at="bottom" (md up, max-md:hidden).
+  assert.equal(code("src/components/home/HomeSections.tsx").match(/<InlineAds\b/g)?.length, 2, "one block per width on the home pages");
+  assert.equal(code("src/app/card/[id]/page.tsx").match(/<InlineAds\b/g)?.length, 2);
   assert.doesNotMatch(code("src/app/card/[id]/page.tsx"), /<(MiniPicks|TcgplayerPicks)\b/);
-  assert.equal(code("src/app/sealed/[slug]/page.tsx").match(/<InlineAds\b/g)?.length, 1);
-  assert.equal(code("src/app/sets/[set]/page.tsx").match(/<InlineAds\b/g)?.length, 1);
+  assert.equal(code("src/app/sealed/[slug]/page.tsx").match(/<InlineAds\b/g)?.length, 2);
+  assert.equal(code("src/app/sets/[set]/page.tsx").match(/<InlineAds\b/g)?.length, 2);
   assert.doesNotMatch(code("src/app/sets/[set]/page.tsx"), /<(EbayPicks|TcgplayerPicks)\b/);
   assert.match(code("src/components/browse/BrowseView.tsx"), /<InlineAds\b/);
   for (const f of ["src/components/QuickView.tsx", "src/components/SealedQuickView.tsx", "src/components/ArticleView.tsx"]) assert.doesNotMatch(code(f), /<InlineAds\b/, `${f}: no block here`);
@@ -65,12 +66,17 @@ test("one block per page: where it sits, and never on an article, a quick view o
 
 test("the card page's banners sit below the content, never above the price table or beside a buy button (2026-11-19)", () => {
   const s = read("src/app/card/[id]/page.tsx");
-  assert.ok(s.indexOf("<InlineAds") > s.indexOf("<EbayCardPanel"), "the banners follow the price table (owner, 2026-11-19)");
-  assert.ok(s.indexOf("<InlineAds") > s.indexOf("<PriceDropAlertCta"), "and the alert and price tiles");
+  // From tablet width up (at="bottom"). On phones the compact strip sits on the first screen instead (owner, 2026-12-10), beside the
+  // card art, under the sealed header, under the set title: never inside the price table or beside a buy button.
+  const B = 'at="bottom"';
+  assert.ok(s.indexOf(B) > s.indexOf("<EbayCardPanel"), "the banners follow the price table (owner, 2026-11-19)");
+  assert.ok(s.indexOf(B) > s.indexOf("<PriceDropAlertCta"), "and the alert and price tiles");
+  assert.ok(s.indexOf('at="top"') < s.indexOf("<EbayCardPanel") && s.indexOf('at="top"') < s.indexOf("<h1"), "the phone strip sits beside the art, before the title and prices");
   const sealed = code("src/app/sealed/[slug]/page.tsx");
-  assert.ok(sealed.indexOf("<InlineAds") > sealed.indexOf("<header"), "the sealed page's block follows its own header and prices");
+  assert.ok(sealed.indexOf(B) > sealed.indexOf("<header"), "the sealed page's block follows its own header and prices");
+  assert.ok(sealed.indexOf('at="top"') > sealed.indexOf("</header>") && sealed.indexOf('at="top"') < sealed.indexOf("<SealedProductView"), "the phone strip follows the header");
   const set = code("src/app/sets/[set]/page.tsx");
-  assert.ok(set.indexOf("<InlineAds") > set.indexOf("<SetMarketBoard"), "the set page's block follows its price board");
+  assert.ok(set.indexOf(B) > set.indexOf("<SetMarketBoard"), "the set page's block follows its price board");
   const layout = read("src/app/layout.tsx");
   assert.ok(layout.indexOf("<InlineAdsZone />") > layout.indexOf("{children}"), "the layout's zone follows the page");
 });

@@ -1044,8 +1044,13 @@ export default async function CardPage({ params }: { params: { id: string } }) {
             "US$19.65" again. The sticky top is 36 below xl for the same taller
             header, 20 under the one-row header from xl. */}
         <div className="lg:sticky lg:top-36 lg:self-start xl:top-20">
-          <div className="card-surface mx-auto max-w-[104px] p-2 sm:max-w-[220px] sm:p-4 lg:max-w-[160px] xl:max-w-[320px]">
-            <CardImage card={card} full priority className="aspect-[5/7] w-full" />
+          {/* Phones (owner, 2026-12-10: ads "should appear without having to scroll"): the compact TCGplayer strip sits in the empty
+              space beside the small card art, so it is on the first screen without pushing the price down. md:block undoes it. */}
+          <div className="flex items-start gap-3 md:block">
+            <div className="card-surface mx-auto w-[104px] max-w-[104px] shrink-0 p-2 sm:w-[220px] sm:max-w-[220px] sm:p-4 md:w-auto lg:max-w-[160px] xl:max-w-[320px]">
+              <CardImage card={card} full priority className="aspect-[5/7] w-full" />
+            </div>
+            <InlineAds at="top" pageType="card_detail" className="min-w-0 flex-1" />
           </div>
         </div>
 
@@ -1761,7 +1766,7 @@ export default async function CardPage({ params }: { params: { id: string } }) {
         </a>
       </p>
       {/* Ads sit below the page's own content, never above it (2026-11-19, core-update quality pass). */}
-      <InlineAds setCode={card.setCode} pageType="card_detail" className="mt-8" />
+      <InlineAds setCode={card.setCode} pageType="card_detail" className="mt-8" at="bottom" />
     </div>
   );
 }

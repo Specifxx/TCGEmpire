@@ -140,6 +140,8 @@ export function BrowseView({
                 </p>
               </div>
             </details>
+            {/* Phones only: the compact TCGplayer strip on the first screen (owner, 2026-12-10). A search has no top strip: its results lead. */}
+            <InlineAds at="top" pageType="browse" className="mt-2" />
             {/* Popular-champion cross-links — /browse had no path into the
                 per-champion hub pages at all (card pages already link to
                 them; this was the other half the brief asked for). Only
@@ -181,7 +183,7 @@ export function BrowseView({
           query={browseQuery(searchParams)}
           pinned={pinned}
           marketParam={searchParams.market || undefined}
-          picks={<InlineAds className="mt-6" pageType="browse" />}
+          picks={<InlineAds className="mt-6" pageType="browse" at={q ? undefined : "bottom"} />}
           guides={<RelatedGuides guides={guidesForTool("/browse")} />}
         />
 

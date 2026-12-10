@@ -41,6 +41,12 @@ export const SALES_ROUTES = [] as readonly string[];
 // (/blog and /guides: no new block there, never next to a Mediavine unit), and pages that are not for shopping. Every other page gets
 // the one block above the banners (owner, 2026-11-13: one horizontal native block, replacing the side rails and the small strips).
 const OWN_BLOCK = [/^\/$/, /^\/(au|uk|ca|eu|sg)\/?$/, /^\/sets\/[^/]+\/?$/, /^\/card\//, /^\/sealed\/[^/]+/, /^\/browse(\/|$)/, /^\/(blog|guides)(\/|$)/, /^\/admin(\/|$)/];
+/** Layout-block pages that place the phone's top strip themselves (owner, 2026-12-10): the layout's block skips phones there. */
+const PHONE_TOP_ROUTES = [/^\/sealed\/?$/];
+export function phoneTopPlaced(pathname: string | null): boolean {
+  return !!pathname && PHONE_TOP_ROUTES.some((r) => r.test(pathname));
+}
+
 export function inlineAdsAllowed(pathname: string | null): boolean {
   return !!pathname && !OWN_BLOCK.some((r) => r.test(pathname));
 }

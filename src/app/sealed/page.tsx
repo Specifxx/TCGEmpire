@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { COUNTRIES, DEFAULT_COUNTRY } from "@/lib/country";
@@ -167,6 +168,10 @@ export default async function SealedPage({ searchParams }: { searchParams: Seale
           )}
         </div>
       </section>
+
+      {/* Phones only: the compact TCGplayer strip on the first screen (owner, 2026-12-10). The layout's block then shows only from tablet
+          width (PHONE_TOP_ROUTES in lib/ad-routes.ts). */}
+      <InlineAds at="top" pageType="sealed_list" className="mb-5" />
 
       {/* Newest-set callout — only on the default (unfiltered) view. "Newest
           set", not "NEW": newestReleasedSet() is the newest set however long
