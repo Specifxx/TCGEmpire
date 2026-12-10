@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-09T23:33:17.100Z",
+ "generatedAt": "2026-12-10T09:51:17.125Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -210,7 +210,7 @@
    "region": "CA",
    "title": "Riftbound Radiance Pre-Rift Kit",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Pre-Rift%20Kit",
-   "cents": 3171,
+   "cents": 3177,
    "currency": "CAD",
    "store": "Kunai Games",
    "image": "https://cdn.shopify.com/s/files/1/0926/6488/9528/files/711370.jpg?v=1795028442",
@@ -228,9 +228,9 @@
    "currency": "CAD",
    "store": "La Boutique Mythique | Lévis",
    "image": "https://cdn.shopify.com/s/files/1/0360/6895/0061/files/booster_pack.png?v=1744224270",
-   "refCents": 1297,
+   "refCents": 1272,
    "refLabel": "median store price",
-   "savingPct": 31
+   "savingPct": 29
   },
   {
    "kind": "preorder",
@@ -454,27 +454,27 @@
    "region": "UK",
    "title": "Riftbound Radiance Booster Pack",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Booster%20Pack",
-   "cents": 399,
+   "cents": 385,
    "currency": "GBP",
-   "store": "Monster Card Corner",
-   "image": "https://cdn.shopify.com/s/files/1/0905/8608/7768/files/riftbound-radiance-booster-pack-front.jpg?v=1796668281",
-   "refCents": 500,
+   "store": "Zatu Games",
+   "image": "https://cdn.shopify.com/s/files/1/0916/9970/8282/files/ZBLI-UVSRB05BD01EN-SP.jpg?v=1784796641",
+   "refCents": 499,
    "refLabel": "median store price",
-   "savingPct": 20
+   "savingPct": 23
   },
   {
    "kind": "deal",
    "cluster": "cards",
    "region": "UK",
-   "title": "Riftbound Vendetta Booster Pack",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Vendetta%20Booster%20Pack",
-   "cents": 399,
+   "title": "Riftbound Origins Booster Pack",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%20Booster%20Pack",
+   "cents": 499,
    "currency": "GBP",
-   "store": "Monster Card Corner",
-   "image": "https://cdn.shopify.com/s/files/1/0905/8608/7768/files/riftbound-vendetta-booster-pack-front.jpg?v=1796668279",
-   "refCents": 499,
+   "store": "Zatu Games",
+   "image": "https://cdn.shopify.com/s/files/1/0916/9970/8282/files/ZBG-JASRB01BD01EN-SP.jpg?v=1768563982",
+   "refCents": 650,
    "refLabel": "median store price",
-   "savingPct": 20
+   "savingPct": 23
   },
   {
    "kind": "preorder",
