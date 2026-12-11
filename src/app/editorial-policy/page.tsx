@@ -307,7 +307,10 @@ export default function EditorialPolicyPage() {
             <Link href="/stores/partners" className="text-brand-400 hover:underline">store partners</Link>: they give our
             visitors an exclusive discount code, shown as a label beside their price, and may pay us a commission on
             the orders we send. The price we show is before the code, and a partner ranks exactly where its price puts
-            it. Outbound links that earn us a commission are
+            it. A store we already list can also buy the{" "}
+            <Link href="/advertise#store-spotlight" className="text-brand-400 hover:underline">Store spotlight</Link>: a box
+            labelled Ad under the price table on pages where it has the item in stock. It never changes the order of the
+            stores, is never called the cheapest, and no store pays to be listed. Outbound links that earn us a commission are
             marked <code className="rounded bg-ink-800 px-1 text-xs">rel=&quot;sponsored&quot;</code> and
             disclosed in plain language next to the link.
           </p>
@@ -344,7 +347,7 @@ export default function EditorialPolicyPage() {
           <h2 className="text-lg font-bold text-white">Independence</h2>
           <p>
             We are not affiliated with, endorsed by, or sponsored by Riot Games. No retailer we
-            compare owns any part of {SITE_NAME}, and beyond the affiliate programmes described above we have no commercial arrangement with one. We do not accept
+            compare owns any part of {SITE_NAME}, and beyond the affiliate programmes, partner codes, Stores plan and Store spotlight described above we have no commercial arrangement with one. We do not accept
             payment for editorial coverage, and we do not publish sponsored posts.
           </p>
           <p>

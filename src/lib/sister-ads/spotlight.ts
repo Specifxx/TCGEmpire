@@ -2,7 +2,8 @@
 // method for him to pay ... rigorous and profitable and won't break and he'll be happy"). DECISIONS.md, "Store spotlight".
 //
 // A store we already list buys a labelled box beside the price table on the product pages where THAT store has the product in
-// stock, in its own market, on DexCompare, MTG Compare and OP Compare together. The box names the store, carries one line in the
+// stock, in its own market, on every card price site together (DexCompare, MTG Compare and OP Compare from 2026-12-09;
+// RiftCompare, TCG Prices, Lorcana, Gundam and Cyberpunk Compare from 2026-12-11, owner: "free listing + paid Spotlight"). The box names the store, carries one line in the
 // store's own words and links to the store's own row for that product. It is an ad: it is never a price row, never the best
 // price, never changes the order of stores (which is by price for everyone), and says "Ad".
 //
@@ -62,7 +63,10 @@ export function usdText(cents: number): string {
 }
 export const SPOTLIGHT_WEEKS = 4;
 /** The sites one spotlight runs on, all together. Each draws it beside its own product page's price table. */
-export const SPOTLIGHT_SITES = ["dex", "mtg", "op"] as const;
+export const SPOTLIGHT_SITES = ["dex", "mtg", "op", "rift", "tcgprices", "lorcana", "gundam", "cyberpunk"] as const;
+/** The sites in words, for emails and pages. */
+export const SPOTLIGHT_SITE_NAMES =
+  "DexCompare, MTG Compare, RiftCompare, OP Compare, TCG Prices, Lorcana Compare, Gundam Compare and Cyberpunk Compare";
 export type SpotlightSite = (typeof SPOTLIGHT_SITES)[number];
 /** The line under the store's name, in the store's own words (the first store's line is 112 characters; a phone wraps it to two lines). */
 export const LINE_MAX = 120;
@@ -243,7 +247,7 @@ export function goUrl(api: string, id: string, rowUrl: string): string {
 //
 // Owner: "track the amount of traffic that we're sending them ... in the future they might actually be generating a lot of
 // sales, more than what they're paying ... in that case, we can probably switch to a more affiliate model". Every click on a
-// spotlight store's own price row (and its box) on Dex, MTG and OP is counted by month and site; the store tells us its
+// spotlight store's own price row (and its box) on every spotlight site is counted by month and site; the store tells us its
 // orders and sales from that traffic (its analytics show our utm_source), and the owner records them. Nothing about the
 // visitor is kept.
 
@@ -262,7 +266,7 @@ export const storeOrdersKey = (host: string, month: string) => `store:orders:${h
 
 /** Parses a store-traffic Counter key back, or null. Hosts never hold a colon. */
 export function parseStoreKey(key: string): { kind: "click" | "sales" | "orders"; host: string; site: string | null; month: string } | null {
-  const m = /^store:(click|sales|orders):([a-z0-9.-]+):(?:(dex|mtg|op):)?(\d{4}-\d{2})$/.exec(key);
+  const m = /^store:(click|sales|orders):([a-z0-9.-]+):(?:(dex|mtg|op|rift|tcgprices|lorcana|gundam|cyberpunk):)?(\d{4}-\d{2})$/.exec(key);
   if (!m) return null;
   const kind = m[1] as "click" | "sales" | "orders";
   if ((kind === "click") !== !!m[3]) return null;

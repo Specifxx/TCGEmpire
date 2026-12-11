@@ -83,6 +83,8 @@ export const SITES: { key: string; label: string; project: RegExp }[] = [
   { key: "tcgsdb", label: "TCG Singles DB", project: /tcgsinglesdb|tcgsdb/ },
   // tcgreleasedates.com (owner, 2026-12-04): the SEO proof of concept, release calendar and pre-order prices; tags trd-….
   { key: "trd", label: "TCG Release Dates", project: /tcgreleasedates|releasedates/ },
+  // ripthebox.com (owner, 2026-12-11): Rip the Box, a pack opener with real TCGplayer prices; tags rtb-….
+  { key: "rtb", label: "Rip the Box", project: /ripthebox/ },
 ];
 export const SHARED = "shared";
 

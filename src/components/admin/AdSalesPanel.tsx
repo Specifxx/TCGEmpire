@@ -91,7 +91,7 @@ export async function AdSalesPanel() {
             </tbody>
           </table>
           <p className="mt-1 text-xs text-slate-500">
-            Visitors = clicks on the store&apos;s own price rows and box on Dex, MTG and OP while it has a spotlight (bots skipped). Sales are what the store tells us
+            Visitors = clicks on the store&apos;s own price rows and box on the eight spotlight sites while it has a spotlight (bots skipped). Sales are what the store tells us
             (recorded on /admin/sister-ads). &quot;Commission&quot; means a {pct}% affiliate deal would have earned more than the subscription.
           </p>
         </>
