@@ -109,6 +109,8 @@ const PREMIUM_STANDALONE_DESCRIPTION =
 // "6 Sep 2026" — same convention admin/premium/page.tsx already uses for this
 // exact field, so a user's own account page and the admin's view of the same
 // account never disagree on how a date reads.
+// The price-rise note's box, at the top of the plan card (gold, slim; the light theme reads it in solid gold).
+const RISE_BOX = "mb-4 rounded-md border border-gold/40 bg-gold/10 px-3 py-2 text-[11px] leading-snug text-gold/80 [[data-theme=light]_&]:text-gold";
 const fmtDate = (d: Date) => d.toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" });
 
 // The comparison's headline rows (PremiumTicks names; every other row sits
@@ -215,6 +217,15 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
   const passOffers = !checkoutLive ? [] : passUser ? await passOffersForUser(passUser).catch(() => []) : publicPassOffers();
   const passSource = already && passUser && !user?.isAdmin ? await premiumSourceFor(passUser).catch(() => null) : null;
   const onPass = passSource === "pass" || passSource === "lifetime";
+  // THE LOCK-IN NOTE, AT THE TOP OF THE PLAN CARD (owner, 2026-12-11: "noones gonna scroll down and see it"): announced-only,
+  // never to a member (DECISIONS.md, 2026-09-26 and 2026-12-08). The landing puts it inside the plan card; the Plus page
+  // shows it above the cards. One slim block: the headline, then the full sentence with the date and both new prices.
+  const riseNote = !already && premiumPriceIncreaseAnnounced() && (
+    <div className={RISE_BOX} data-rise>
+      <p className="text-sm font-bold text-gold">{premiumLockInHeadline()}</p>
+      <p className="mt-0.5">{premiumLockInLine()}</p>
+    </div>
+  );
   const landingCta = { checkoutLive, signedIn: !!user, trialEligible, trialAvailable, trialDays: PREMIUM_TRIAL_DAYS, trialFeeCents: PREMIUM_TRIAL_FEE_CENTS };
 
   return (
@@ -308,7 +319,14 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
         <>
           <PremiumPageView signedIn={!!user} />
           <CtaZone location="pricing">
-            <ProLanding prices={landingPrices} cta={landingCta} rating={rating} proof={pabActive() ? <PremiumDealProof deal={proofDeal} /> : null} />
+            <ProLanding
+              prices={landingPrices}
+              cta={landingCta}
+              rating={rating}
+              proof={pabActive() ? <PremiumDealProof deal={proofDeal} /> : null}
+              passes={passOffers}
+              riseNote={riseNote}
+            />
           </CtaZone>
           <p className="mx-auto mt-6 max-w-2xl text-center text-xs font-semibold text-slate-400" data-premium-terms>
             Cancel anytime in two clicks · Secure payment by Stripe · Prices in US dollars
@@ -344,6 +362,7 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
           <PremiumPageView signedIn={!!user} />
           {/* /dashboard and MoversToolsCta link to #top-pricing. */}
           <section id="top-pricing" aria-label="Premium plans" className="scroll-mt-header mt-8">
+            {riseNote && <div className="mx-auto max-w-2xl">{riseNote}</div>}
             <CtaZone location="pricing">
               {plusLive ? (
                 <PremiumPricingCards
@@ -399,23 +418,8 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
       </>
       )}
 
-      {!already && <PremiumPasses offers={passOffers} signedIn={!!user} />}
-
-      {/* THE LOCK-IN BANNER: announced-only, below the cards, never to a
-          member (DECISIONS.md, 2026-09-26). */}
-      {!already && premiumPriceIncreaseAnnounced() && (
-        <div className="mx-auto mt-4 max-w-2xl rounded-xl border border-gold/40 bg-gold/10 px-5 py-3 text-center">
-          <p className="text-sm font-bold text-gold">{premiumLockInHeadline()}</p>
-          <p className="mt-1 text-xs text-gold/80 [[data-theme=light]_&]:text-gold">
-            From 1 January 2027, new subscribers pay {PREMIUM_NEXT_PRICE_AMOUNT}/{PREMIUM_PRICE_PERIOD} (or{" "}
-            {PREMIUM_NEXT_ANNUAL_AMOUNT}/year). Subscribe today and keep {PREMIUM_PRICE_AMOUNT}/{PREMIUM_PRICE_PERIOD} for as long as your
-            subscription stays active — no action needed later.
-          </p>
-        </div>
-      )}
-      {!already && premiumPriceIncreaseAnnounced() && (
-        <p className="mx-auto mt-1 max-w-2xl text-center text-[11px] font-medium text-gold/80 [[data-theme=light]_&]:text-gold">{premiumLockInLine()}</p>
-      )}
+      {/* The Plus page (landing off) keeps the passes as their own section under the plans; the landing has them in the card. */}
+      {!already && !landing && <PremiumPasses offers={passOffers} signedIn={!!user} />}
 
       {/* Your subscription — real account detail, not just "you're Premium".
           Three honest states, never blurred into one another:

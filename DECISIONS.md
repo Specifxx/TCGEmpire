@@ -27969,3 +27969,19 @@ shared account and the profile card on Rift, Dex, MTG and TCG Prices (`lib/profi
   `/api/community/profile`; the game and type show as chips under the name.
 - **"Your profile is N% done"** with the next thing to add and a "Finish my profile" button, until all five parts are set; then
   the new "Profile complete" badge. Nothing opens by itself.
+
+## 2026-12-11: The Premium page's prices, passes and price-rise note are on the first screen
+
+- **Owner, 11 Dec:** "this needs to be closer to the top for all sites - like noones gonna scroll down and see it"; "could be
+  another tab here that says one off passes, and also have the note that premium is increasing soon there"; "the actual
+  prices and plan and note that premium is increasing is at the very top so people can see it without scrolling".
+- **Here:** the plan card (`ProLanding`) now holds, top to bottom, the price-rise note (announced-only, never to a member,
+  `premiumLockInHeadline()` + `premiumLockInLine()`), the tabs **Monthly / Annual / One-off pass**, the price and the one
+  button, then "Rather not subscribe? One-off passes from US$0.99" which opens the third tab. The passes are stacked rows
+  (`PassRows`: name and length left, a button carrying the price right), so nothing collides at phone width. `?tab=passes`
+  opens the tab (the way back from signing in to buy one). The separate passes section and the gold banner under the page
+  are gone for a visitor; a pass holder keeps "Add more time" below their card, and the Plus page (landing off) keeps the
+  passes section and puts the note above its cards.
+- **Phones:** the eyebrow chip is hidden and the sentence moves under the card, so at 390px the note, tabs, price and button
+  sit between ~340 and ~770px, above the bottom bar. Every sister Premium page gets the same card (one PR each).
+- **Unchanged:** no trials, passes never renew, Premium keeps ads, the cheapest price is never paywalled.
