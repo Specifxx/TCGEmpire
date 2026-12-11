@@ -6,6 +6,7 @@
 // (lib/offer-calendar.ts) when the site passes `evergreen`: the season or the site's own event, our own page, and the
 // partner's standing offer (labelled Ad). Without `evergreen` it falls back to the ordinary line (`children`), as before.
 import { useEffect, useState, type ReactNode } from "react";
+import { CORE_QUIET } from "@/lib/core-quiet";
 import { BF_MODE, BF_PHASE_LABEL, bfHref, bfModeOn, bfPhase, lastChanceOn, type BfPhase } from "@/lib/bf-mode";
 import {
   OFFER_PHASE_LABEL,
@@ -123,10 +124,12 @@ export function BfModeBar({
   const words = offer ? offer.event?.title ?? evergreen!.title : title;
   const sub = offer ? (offer.event ? undefined : evergreen!.line) : line;
   const button = offer ? evergreen!.cta ?? "See the deals" : cta;
-  const paid = offer ? (offerBarPaid(offer.phase, Boolean(offer.event), Boolean(evergreen!.tcgplayer), clock) ? evergreen!.ad : null) : ad;
+  // Core update quiet mode (lib/core-quiet.ts): no paid link rides the bar under the header, and the Christmas ad bar is not drawn.
+  const paid = CORE_QUIET ? null : offer ? (offerBarPaid(offer.phase, Boolean(offer.event), Boolean(evergreen!.tcgplayer), clock) ? evergreen!.ad : null) : ad;
   // Christmas on a TCGplayer site (owner, 2026-12-06: "get rid of all the texts … Christmas deals, the free shipping ad and
   // Offer ends 11 Dec … half the size"): while TCGplayer's order-by date is ahead, one slim line, no chip, no button, no note.
   if (offer && evergreen?.tcgplayer && !offer.event && tcgOrderByNote(offer.phase, clock) !== null) {
+    if (CORE_QUIET) return null;
     return (
       <div data-offer-bar={offer.phase} data-xmas-bar="" className="relative" style={{ background: "#eef8ff", color: "#14532d", borderBottom: "1px solid #bfe3f7" }}>
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-2 px-4 py-1 pr-10 text-center text-xs">
