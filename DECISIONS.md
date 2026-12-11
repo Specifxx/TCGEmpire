@@ -27911,6 +27911,40 @@ ops check `neon:operational` (it prints GB a day) two days after merge.
 
 **Roll back.** Set `EXPORT_FULL_LISTINGS=1` in the export steps; revert `getDemandVelocityOrThrow` to the findMany.
 
+## 2026-12-11: Ad test watch (MTG, Dex, OP against Rift)
+
+Owner, 11 Dec: three ad tests start today (MTG Compare an intrusive eBay pop-up, DexCompare an intrusive TCGplayer
+pop-up, OP Compare subtler formats) with RiftCompare left untouched as the control, and "the analytics, we want to
+look after this". A daily scheduled agent task builds one scoreboard page from three reads: Vercel Web Analytics
+(visitors, page views, bounce, buy clickers, pop-up events) in the browser, once a day within the 400 calls an hour
+the team shares; and the new admin-only `GET /api/admin/earnings/ad-test-watch` (`lib/earnings/ad-watch.ts`), which
+reshapes what /admin/earnings and the `growth:gsc` snapshot already hold into tagged eBay, TCGplayer and Amazon
+earnings and orders per Sydney day for the four sites, plus Search Console clicks and impressions. No new source and
+no new network call. Amounts stay private (admin session or ADMIN_TOKEN, `no-store`). Rift is not a perfect control
+(a different game and audience, the Legacy release), so every test site is also read against its own 4-10 Dec
+baseline. Alerts (a test site's visitors or Google clicks 20% under baseline, or earnings per visitor down) go to the
+coordinator, which can switch a test off; never to the owner directly.
+
+## 2026-12-11: Review of the RM6 transfer fix: the auction gate counted its own skipped runs as sweeps
+
+**Why.** Independent review of the entry above (owner's rule: a big change is built by one thread and reviewed by another). The
+listings diff and the demand read both checked out on a local Postgres 16 seeded from the live snapshot: the diff export wrote
+the same bytes as a full export after a simulated import (price and stock changes, deletes, whole cards emptied, nulls turned
+into empty values, odd titles, swapped rows, repeated rows), from a two-day-old snapshot, from a tampered one, from none, and
+chained on its own output; the one-row-a-card velocity matched the old read for every card at 1, 7, 21 and 30 days. One real bug:
+the auction gate read "the newest successful run" as the last sweep, but a CI tick the gate turns down also ends "success" (its
+sweep job is skipped). With a dozen CI ticks a day each quiet tick reset the 3.5-hour clock, so after the first one no CI tick
+would ever sweep again and the board was back on GitHub's dropped cron starts.
+
+**What.**
+- The gate walks the newest successful runs and takes the first REAL sweep: a cron or button run, or a CI tick whose `sweep`
+  job itself succeeded. `tests/listing-diff.test.ts` pins it.
+- The listings diff gives up before fetching when over half the rows are new against the snapshot (a foreign or very old
+  snapshot): every batch scans the table once and a full read costs no more transfer.
+
+**Not changed, on purpose.** Two rows of one card with the same store, condition, foil and URL (possible only with no condition;
+none exist today) can come out in either order between the two export modes: same rows, same prices.
+
 ## 2026-12-11: The A/B reader reads OP's sealed buy test from 15 Dec
 
 The independent review of OP Compare's smart ad test (OpCompare DECISIONS.md, 2026-12-11) found that `sealed_buy`'s "seen" was
