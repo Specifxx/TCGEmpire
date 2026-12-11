@@ -1,6 +1,7 @@
 # Core rollout check (owner, 2026-12-11: "switch it off only for the core update"). Every two hours, read Google's Search Status
-# Dashboard and print one line: ROLLOUT_OPEN or NOT_ROLLING for the newest core update. Read-only, never fails on what it finds, emails
-# nobody. A scheduled Claude task reads this run's log and flips CORE_QUIET (src/lib/core-quiet.ts in 11 repos) when it says
+# Dashboard and print a VERDICT line: ROLLOUT_OPEN, NOT_ROLLING, COMPLETE or UNCLEAR for the newest core update
+# (scripts/core-rollout-check.mjs, tests/core-rollout-check.test.ts). Read-only, never fails on what it finds, emails nobody.
+# A scheduled Claude task reads this run's log and flips CORE_QUIET (src/lib/core-quiet.ts in 11 repos) when it says
 # ROLLOUT_OPEN, and back after it ends + 2 days. The daily core-update-watch.yml stays the alarm of record.
 name: Core rollout check
 on:
@@ -14,18 +15,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/core-rollout-check.mjs
+          sparse-checkout-cone-mode: false
       - name: Read the Search Status Dashboard
-        run: |
-          node -e '
-          (async () => {
-            const r = await fetch("https://status.search.google.com/incidents.json", { signal: AbortSignal.timeout(20000) });
-            if (!r.ok) return console.log(`DASHBOARD_UNREADABLE ${r.status}`);
-            const all = await r.json();
-            const core = all.filter((i) => /core update/i.test(i.external_desc || "")).sort((a, b) => (b.begin || "").localeCompare(a.begin || ""));
-            for (const i of core.slice(0, 2)) {
-              const upd = (i.updates || []).map((u) => u.text || "").join(" ");
-              const rolling = !i.end && /(began|begun|started|is rolling|rolling out|has begun)/i.test(upd) && !/preannounc|pre-announc|will (begin|start|roll)/i.test((i.most_recent_update || {}).text || "");
-              const state = i.end ? "COMPLETE" : rolling ? "ROLLOUT_OPEN" : "NOT_ROLLING";
-              console.log(`${state} | ${i.external_desc} | begin ${i.begin} | end ${i.end || "open"} | latest: ${((i.most_recent_update || {}).text || "").replace(/\s+/g, " ").slice(0, 200)}`);
-            }
-          })().catch((e) => console.log(`DASHBOARD_UNREADABLE ${e.message}`));'
+        run: node scripts/core-rollout-check.mjs
