@@ -146,6 +146,9 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
   const clickLines = networkWeekLines(reported, sources, clickWeeks, display);
   const clickSites = siteClickRows(reported, tracked, today).filter((r) => r.clicks30 > 0).slice(0, 20);
   const clickDays = Array.from({ length: 14 }, (_, i) => addDays(today, -13 + i));
+  // eBay Partner Network and Impact count a day in US Pacific time and their reports run up to 48 hours behind, so the newest two
+  // days are still filling: 11 Dec 2026, yesterday's "175 eBay clicks" read as one of the worst days and became ~220+ once filled.
+  const clickFilling = (d: string) => d >= addDays(today, -2);
   const wow = (a: number[]) => (a.length > 1 && a[a.length - 2] > 0 ? `${a[a.length - 1] >= a[a.length - 2] ? "+" : ""}${Math.round(((a[a.length - 1] - a[a.length - 2]) / a[a.length - 2]) * 100)}%` : "–");
   // Amazon's shared tracking IDs, split by each site's 30-day Amazon clicks (COO, 2026-11-25). An ESTIMATE from clicks,
   // shown only here: never added to a site's own earnings, the by-site table or any total. Amazon reports subtags
@@ -817,6 +820,8 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
             </table>
             <p className="mt-2 text-xs text-slate-500">
               Weeks are whole 7-day weeks ending yesterday, oldest first (W4 is the latest). The reconciliation scales our 30 days to the same 28.
+              {" "}W4 holds the two newest days, which eBay and Impact are still filling (they report up to 48 hours late), so W4 and
+              &ldquo;vs last week&rdquo; read low until they settle.
               {reported?.reads.filter((r) => r.status !== "ok").map((r) => ` ${NETWORK_LABEL[r.network]}: ${r.status === "error" ? "could not be read" : "not connected"}${r.detail ? ` (${r.detail})` : ""}.`)}
               {reported && !reported.reads.some((r) => r.network === "amazon") ? " Amazon: no clicks typed in yet; the daily Chrome read adds them." : ""}
             </p>
@@ -831,8 +836,8 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
               </thead>
               <tbody>
                 {[...clickDays].reverse().map((d) => (
-                  <tr key={d} className="border-t border-slate-800">
-                    <td className="py-0.5 pr-3">{d}</td>
+                  <tr key={d} className={`border-t border-slate-800 ${clickFilling(d) ? "text-slate-500" : ""}`}>
+                    <td className="py-0.5 pr-3">{d}{clickFilling(d) ? " · still filling" : ""}</td>
                     {CLICK_NETWORKS.map((n) => {
                       const row = reported?.days.find((x) => x.day === d && x.network === n);
                       return <td key={n} className="py-0.5 pr-3 text-right tabular-nums">{row ? row.clicks : "–"}</td>;
