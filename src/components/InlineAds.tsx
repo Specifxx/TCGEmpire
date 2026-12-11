@@ -8,6 +8,7 @@ import { affiliateUrl, ebaySearchUrl } from "@/lib/affiliate";
 import { inlinePicksUrl } from "@/lib/inline-picks-url";
 import { AD_FX_NOTE } from "@/lib/fx";
 import { railTiles, TCG_SEARCH, type MiniData, type Tile } from "./PhoneDockAds";
+import { CORE_QUIET } from "@/lib/core-quiet";
 /** = GutterAds GUTTER_MIN (kept here, not imported: GutterAds imports this file). tests/phone-tcg-ads.test.ts pins them equal. */
 export const PHONE_TCG_UNTIL = 1440;
 
@@ -192,7 +193,8 @@ function useBand(at: AdSpot | undefined): boolean | null {
     if (document.documentElement.matches(".capacitor-native")) return setInBand(false);
     const wide = window.matchMedia(`(min-width: ${PHONE_TCG_UNTIL}px)`);
     const tab = window.matchMedia(`(min-width: ${PHONE_TOP_UNTIL}px)`);
-    const update = () => setInBand(at === "top" ? !tab.matches : at === "bottom" ? tab.matches && !wide.matches : !wide.matches);
+    // Core update quiet mode (lib/core-quiet.ts): no top strip; the bottom one covers phones again (the 2026-12-08 placement).
+    const update = () => setInBand(at === "top" ? !CORE_QUIET && !tab.matches : at === "bottom" ? (CORE_QUIET || tab.matches) && !wide.matches : !wide.matches);
     update();
     wide.addEventListener("change", update);
     tab.addEventListener("change", update);
@@ -217,9 +219,9 @@ function PhoneTcgAds({ pageType, className = "", at }: { pageType: string; class
     };
   }, [narrow]);
   const tiles = data ? phoneTcgTiles(data, country) : [];
-  if (narrow === false || data === null || (data && tiles.length === 0)) return null;
+  if (narrow === false || data === null || (data && tiles.length === 0) || (CORE_QUIET && at === "top")) return null;
   if (at === "top") return <PhoneTopStrip tiles={data ? tiles : null} pageType={pageType} className={className} country={country} />;
-  const box = `phone-tcg-ads ${at === "bottom" ? "max-md:hidden " : ""}min-[1440px]:hidden ${className}`;
+  const box = `phone-tcg-ads ${at === "bottom" && !CORE_QUIET ? "max-md:hidden " : ""}min-[1440px]:hidden ${className}`;
   if (!data) return <div className={box} style={{ height: PHONE_TCG_H }} aria-hidden="true" />;
   const pt = `phone-${pageType}`;
   return (
