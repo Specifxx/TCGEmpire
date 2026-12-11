@@ -27883,3 +27883,17 @@ cancel" shown with no Manage billing button while Stripe renewed it, and a secon
 stamps the account: the webhook's `stampPremium` and the daily reconcile. From then the time left reads as a subscription's. The
 paid pass time is kept (`premiumUntil` never moves back). If that plan is cancelled the account keeps reading as a subscriber
 until `premiumUntil` passes, then is offered passes again. `tests/premium-pass.test.ts`.
+
+## 2026-12-11: Ad test watch (MTG, Dex, OP against Rift)
+
+Owner, 11 Dec: three ad tests start today (MTG Compare an intrusive eBay pop-up, DexCompare an intrusive TCGplayer
+pop-up, OP Compare subtler formats) with RiftCompare left untouched as the control, and "the analytics, we want to
+look after this". A daily scheduled agent task builds one scoreboard page from three reads: Vercel Web Analytics
+(visitors, page views, bounce, buy clickers, pop-up events) in the browser, once a day within the 400 calls an hour
+the team shares; and the new admin-only `GET /api/admin/earnings/ad-test-watch` (`lib/earnings/ad-watch.ts`), which
+reshapes what /admin/earnings and the `growth:gsc` snapshot already hold into tagged eBay, TCGplayer and Amazon
+earnings and orders per Sydney day for the four sites, plus Search Console clicks and impressions. No new source and
+no new network call. Amounts stay private (admin session or ADMIN_TOKEN, `no-store`). Rift is not a perfect control
+(a different game and audience, the Legacy release), so every test site is also read against its own 4-10 Dec
+baseline. Alerts (a test site's visitors or Google clicks 20% under baseline, or earnings per visitor down) go to the
+coordinator, which can switch a test off; never to the owner directly.
