@@ -10763,7 +10763,7 @@ Every set gets a page on RiftCompare the moment its cards are catalogued, with l
 
 ---
 
-Each set on this calendar gets its own tracker as Riot shows it: **[the Radiance spoiler tracker](/blog/riftbound-radiance-spoilers)** for Set 5, and **[Legacy spoilers: Set 6](/blog/riftbound-legacy-spoilers-set-6)** for the 346-card January set.
+Each set on this calendar gets its own tracker as Riot shows it: **[the Radiance spoiler tracker](/blog/riftbound-radiance-spoilers)** for Set 5, and **[Legacy spoilers: Set 6](/blog/riftbound-legacy-spoilers-set-6)** for the 239-card January set.
 
 *Source: Riot Games' official announcements of 4 August 2026 — [Products and Sets into 2027](https://playriftbound.com/en-us/news/announcements/products-and-sets-into-2027/) and the [August 2026 State of the Game](https://playriftbound.com/en-us/news/announcements/august-2026-state-of-the-game/). Set names, dates and card counts are Riot's; the analysis and price commentary are ours. Release dates announced this far ahead are subject to change — check the official post for the current schedule.*`,
   },
@@ -10843,7 +10843,7 @@ Guaranteeing one per pack does three things:
 
 **It raises the floor on sealed play.** This is the change that makes draft viable, which is presumably the point.
 
-**It changes relative scarcity.** More Legends and Battlefields per box means the base printings of those card types should be cheaper, all else equal. Commons become slightly scarcer per pack, though with roughly 346 cards in Legacy there will be far more distinct commons chasing those six slots — so we would still expect Legacy commons to be cheap in absolute terms. [How rarity and printings work](/guides/understanding-riftbound-card-rarity) covers the tiers this sits on top of.
+**It changes relative scarcity.** More Legends and Battlefields per box means the base printings of those card types should be cheaper, all else equal. Commons become slightly scarcer per pack, though with roughly 239 cards in Legacy there will be far more distinct commons chasing those six slots — so we would still expect Legacy commons to be cheap in absolute terms. [How rarity and printings work](/guides/understanding-riftbound-card-rarity) covers the tiers this sits on top of.
 
 ## Legacy is built for draft
 
@@ -13198,7 +13198,7 @@ Legacy brings three visual and wording changes to cards:
 - A **new arrow symbol** separating a triggered ability's condition from its effect — everything left of the arrow is the trigger, everything right is what happens.
 - **Word cleanup**: token creation becomes "Create" rather than "Play", and "When you play me" becomes **"When I enter."**
 
-**Our read:** these are the changes of a game settling into its second phase. Riot's own framing — that every TCG goes through a refinement pass after launch, from what designers imagined to what the game actually needs — is an unusually candid thing to put in a product announcement, and it reads as accurate. "Play" carrying four distinct meanings was a real wart. Fixing it in a 346-card set, rather than a small one, means the new templating arrives with enough cards to become the norm immediately instead of being a minority dialect for a year.
+**Our read:** these are the changes of a game settling into its second phase. Riot's own framing — that every TCG goes through a refinement pass after launch, from what designers imagined to what the game actually needs — is an unusually candid thing to put in a product announcement, and it reads as accurate. "Play" carrying four distinct meanings was a real wart. Fixing it in a 239-card set, rather than a small one, means the new templating arrives with enough cards to become the norm immediately instead of being a minority dialect for a year.
 
 For anyone tracking Riftbound rules, our [keywords glossary](/keywords) covers the current terms; expect it to change shape around Legacy.
 
@@ -14090,7 +14090,7 @@ That is a good moment for opinions. Here are nine. Some are popular, some will a
 
 ## 1. Five sets in twelve months is too many
 
-Origins (31 October 2025), Spiritforged (13 February 2026), Unleashed (8 May 2026), Vendetta (31 July 2026) and Radiance (23 October 2026). That is a new set roughly every **twelve weeks**, and the 2027 schedule doesn't slow down: **[Legacy](/blog/riftbound-legacy-spoilers-set-6)** on 29 January 2027 at a reported 346 cards, The Reckoning on 30 April, and two more sets later in the year.
+Origins (31 October 2025), Spiritforged (13 February 2026), Unleashed (8 May 2026), Vendetta (31 July 2026) and Radiance (23 October 2026). That is a new set roughly every **twelve weeks**, and the 2027 schedule doesn't slow down: **[Legacy](/blog/riftbound-legacy-spoilers-set-6)** on 29 January 2027 at 239 cards, The Reckoning on 30 April, and two more sets later in the year.
 
 For a competitive player that is fine: new sets are new puzzles. For the casual player who bought a starter deck at PAX last year, it is a treadmill. Each set brings new keywords (Radiance alone brings Deploy, Show Off and Disarm), a new Pre-Rift, a new chase layer and a new pile of cards their friends now play. The game is easy to learn, but keeping up with it is getting hard.
 
