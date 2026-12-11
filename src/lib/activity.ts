@@ -84,7 +84,7 @@ export function activityUpdate(
 export function touchActivity(row: ActivityRow, now = new Date()): void {
   const data = activityUpdate(row, now);
   if (!data) return;
-  void prisma.user.update({ where: { id: row.id }, data }).catch(() => {
+  void prisma.user.update({ where: { id: row.id }, data, select: { id: true } }).catch(() => {
     /* bookkeeping only — a dropped stamp must never surface to the visitor */
   });
 }

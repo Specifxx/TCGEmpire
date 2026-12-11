@@ -51,3 +51,10 @@ test("the shared account keeps the photo only for its member, and the session ne
   assert.doesNotMatch(readFileSync("src/lib/auth.ts", "utf8"), /avatarImage/);
   assert.doesNotMatch(readFileSync("src/app/api/me/route.ts", "utf8"), /avatarImage/);
 });
+
+test("the name sits under the cover from sm up, and sign-out forgets the photo in this browser", () => {
+  const card = readFileSync("src/components/account/ProfileCard.tsx", "utf8");
+  assert.match(card, /pb-1 sm:mt-11">\s*<h1 id="profile-h"/); // a light cover made the top half of the name unreadable
+  assert.match(card, /catch \{[^}]*That photo couldn't be read/s); // never the browser's own canvas error
+  assert.match(readFileSync("src/components/UserMenu.tsx", "utf8"), /logout[\s\S]{0,120}writeUploadCache\("", null\)/);
+});

@@ -8,7 +8,7 @@ import { useMe } from "@/lib/use-me";
 import { useDismiss } from "@/lib/use-dismiss";
 import { markSignupSource } from "@/lib/signup-source";
 import { trackSignupCta } from "@/lib/growth-events";
-import { AVATAR_PRESETS, Avatar, readUploadCache, type AvatarPreset } from "@/components/account/avatars";
+import { AVATAR_PRESETS, Avatar, readUploadCache, writeUploadCache, type AvatarPreset } from "@/components/account/avatars";
 
 // Auth routes we never want to "return to" after sign-in (would loop).
 const AUTH_PATHS = ["/login", "/verify"];
@@ -129,6 +129,7 @@ export function UserMenu({ user }: { user: MenuUser | null }) {
   async function signOut() {
     setOpen(false);
     await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+    writeUploadCache("", null); // their own photo does not stay in this browser after they sign out
     // Hard navigation so the server re-renders signed-out with the cleared cookie,
     // instead of the App Router client cache keeping the logged-in navbar.
     window.location.assign("/");

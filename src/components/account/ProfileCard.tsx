@@ -51,8 +51,13 @@ async function shrinkPhoto(file: File): Promise<string> {
     ctx.fillRect(0, 0, UPLOAD_PX, UPLOAD_PX);
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, UPLOAD_PX, UPLOAD_PX);
-    const webp = c.toDataURL("image/webp", 0.82);
-    return webp.startsWith("data:image/webp") ? webp : c.toDataURL("image/jpeg", 0.85);
+    try {
+      const webp = c.toDataURL("image/webp", 0.82);
+      return webp.startsWith("data:image/webp") ? webp : c.toDataURL("image/jpeg", 0.85);
+    } catch {
+      // A drawing the browser won't let a canvas export (an SVG with embedded content): say so in our words, not the browser's.
+      throw new Error("That photo couldn't be read. Try another one.");
+    }
   } finally {
     URL.revokeObjectURL(url);
   }
@@ -212,7 +217,7 @@ export function ProfileCard({ displayName, email, premium: member, photoFallback
   return (
     <section id="profile" className="card-surface scroll-mt-24 overflow-hidden" aria-labelledby="profile-h">
       <div className={`h-20 sm:h-24 ${shownCover ? "" : "bg-gradient-to-r from-brand-600 to-brand-400"}`} style={shownCover ? { background: shownCover } : undefined} />
-      <div className="-mt-9 flex flex-col items-start gap-3 px-5 sm:-mt-10 sm:flex-row sm:items-end sm:gap-4 sm:px-6">
+      <div className="-mt-9 flex flex-col items-start gap-3 px-5 sm:-mt-10 sm:flex-row sm:items-start sm:gap-4 sm:px-6">
         <button
           type="button"
           onClick={() => setEditing(true)}
@@ -222,7 +227,7 @@ export function ProfileCard({ displayName, email, premium: member, photoFallback
           <Avatar pick={shownPick} photo={p ? p.photo : photoFallback} upload={shownUpload} who={p?.handle || displayName} size={80} />
           <span aria-hidden className="absolute -bottom-1 -right-1 grid h-7 w-7 place-items-center rounded-full border-2 border-ink-900 bg-brand-500 text-xs text-white transition group-hover:scale-110">✎</span>
         </button>
-        <div className="w-full min-w-0 flex-1 pb-1">
+        <div className="w-full min-w-0 flex-1 pb-1 sm:mt-11">
           <h1 id="profile-h" className="truncate text-2xl font-extrabold text-white sm:text-3xl">{name}</h1>
           <p className="text-sm text-slate-400">
             {email}
@@ -235,7 +240,7 @@ export function ProfileCard({ displayName, email, premium: member, photoFallback
             </p>
           )}
         </div>
-        <div className="flex flex-wrap gap-2 pb-1">
+        <div className="flex flex-wrap gap-2 pb-1 sm:mt-12">
           {member ? (
             <span className="chip bg-gold/15 text-gold">★ Premium</span>
           ) : (
