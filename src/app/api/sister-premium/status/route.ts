@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { prisma } from "@/lib/db";
-import { PASS_USER_SELECT, holdsPass, passOffersForUser } from "@/lib/premium-pass-server";
+import { PASS_USER_SELECT, passOffersForUser, premiumSourceFor } from "@/lib/premium-pass-server";
 import { maskEmail, premiumCors, premiumSiteForOrigin, premiumStatusFor, verifyPremiumSession } from "@/lib/sister-premium";
 
 export const dynamic = "force-dynamic";
@@ -29,10 +29,12 @@ export async function POST(req: Request) {
     if (!s) return NextResponse.json({ error: "Sign in again" }, { status: 401, headers });
     // The community handle (lib/handles.ts), so the sister's profile can show and edit it.
     const handle = await prisma.user.findUnique({ where: { email }, select: { handle: true } }).then((u) => u?.handle ?? null).catch(() => null);
-    // The price ladder test (lib/premium-pass.ts, 7-21 Dec 2026): the passes this account may buy now, else [].
+    // The one-off passes (lib/premium-pass.ts): the ones this account may buy now (none for a subscriber), and where its
+    // Premium comes from, so the sister shows a pass's end with no "Manage billing" ("pass": it just ends) or a lifetime.
     const passUser = await prisma.user.findUnique({ where: { email }, select: PASS_USER_SELECT }).catch(() => null);
-    const passes = passUser && !(await holdsPass(passUser.id).catch(() => true)) ? await passOffersForUser(passUser).catch(() => []) : [];
-    return NextResponse.json({ ok: true, premium: s.premium, until: s.until, who: maskEmail(email), handle, passes }, { headers });
+    const passes = passUser ? await passOffersForUser(passUser).catch(() => []) : [];
+    const source = passUser && s.premium ? await premiumSourceFor(passUser).catch(() => null) : null;
+    return NextResponse.json({ ok: true, premium: s.premium, until: s.until, source, who: maskEmail(email), handle, passes }, { headers });
   } catch (e) {
     console.warn("[sister-premium] status failed:", e);
     return NextResponse.json({ error: "Couldn't check your membership. Try again." }, { status: 503, headers });

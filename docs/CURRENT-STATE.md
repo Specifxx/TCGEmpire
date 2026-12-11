@@ -324,10 +324,11 @@ longer lands on its entry.
   under 1.5x on day 21 is cut. [2026-11-20](../DECISIONS.md#L24883) Since 2026-11-26 it is open to any clipper
   on the same terms; the ledger credits owed oldest first up to A$300 a month and pauses new clippers at 90%.
   [2026-11-26](../DECISIONS.md#L26163)
-- **Week Pass US$2.99 and Founder Lifetime US$99 (100 seats), as a test on sister /premium pages, 7 to 21 Dec 2026
-  only (owner, 2026-11-26):** arm by account id (`lib/premium-pass.ts`), one-off Checkout with inline prices, no saved
-  customer, webhook `premium_pass`, extend-only, hard constants; read 4 Jan 2027
-  ([2026-11-26](../DECISIONS.md#2026-11-26--a-week-pass-and-a-founder-lifetime-as-a-test-on-the-sister-sites-premium-pages)).
+- **One-off Premium passes for every non-subscriber, on RiftCompare and every shared-Premium sister (owner, 2026-12-11):**
+  Day US$0.99, Week US$2.99, Month US$6.99, charged once, never renew, stack extend-only, a pass's end and countdown shown, no
+  billing button (`lib/premium-pass.ts`); Founder Lifetime US$99 (100 seats) stays the arm-b test, 7 to 21 Dec 2026, read 4 Jan
+  2027 ([2026-12-11](../DECISIONS.md#2026-12-11-one-off-premium-passes-for-everyone-and-no-trials-anywhere);
+  [2026-11-26](../DECISIONS.md#2026-11-26--a-week-pass-and-a-founder-lifetime-as-a-test-on-the-sister-sites-premium-pages)).
 - **A free Premium week for half of new accounts, as a test, 2 to 16 Dec 2026 only (owner, 2026-11-26):** arm by account
   id (`lib/premium-free-week.ts`), 7 days extend-only at creation (OAuth, emailed link, sister sign-in), hard-coded dates,
   no env; a free-week member may start the 14-day card trial early; read on /admin/premium, 6 Jan 2027. Outside the

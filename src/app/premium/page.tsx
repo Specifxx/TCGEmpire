@@ -69,6 +69,9 @@ import { AppPremiumNotice } from "@/components/AppPremiumNotice";
 import { PremiumDealProof } from "@/components/premium/PremiumDealProof";
 import { PAB1, pabActive } from "@/lib/premium-ab";
 import { freeWeekMayCheckout } from "@/lib/premium-free-week-server";
+import { PremiumPasses, PassTimeLeft, PassReturn } from "@/components/PremiumPasses";
+import { publicPassOffers } from "@/lib/premium-pass";
+import { PASS_USER_SELECT, passOffersForUser, premiumSourceFor } from "@/lib/premium-pass-server";
 import { premiumStartHref } from "@/lib/premium-start";
 import { loadPremiumProofDeal } from "@/lib/premium-proof";
 
@@ -206,6 +209,12 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
     save: annualSavingPct("premium"),
     annualLive,
   };
+  // One-off passes (lib/premium-pass.ts, 2026-12-11): what this account may buy (none for a subscriber), or the open list
+  // for a signed-out visitor; and where a member's Premium comes from, so a pass shows its end and no billing button.
+  const passUser = user ? await prisma.user.findUnique({ where: { id: user.id }, select: PASS_USER_SELECT }).catch(() => null) : null;
+  const passOffers = !checkoutLive ? [] : passUser ? await passOffersForUser(passUser).catch(() => []) : publicPassOffers();
+  const passSource = already && passUser && !user?.isAdmin ? await premiumSourceFor(passUser).catch(() => null) : null;
+  const onPass = passSource === "pass" || passSource === "lifetime";
   const landingCta = { checkoutLive, signedIn: !!user, trialEligible, trialAvailable, trialDays: PREMIUM_TRIAL_DAYS, trialFeeCents: PREMIUM_TRIAL_FEE_CENTS };
 
   return (
@@ -213,6 +222,7 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
       <PremiumRecoveryBeacon />
       <AppPremiumNotice />
       <Breadcrumbs trail={[{ name: "Premium", href: "/premium" }]} />
+      <PassReturn />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -389,6 +399,8 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
       </>
       )}
 
+      {!already && <PremiumPasses offers={passOffers} signedIn={!!user} />}
+
       {/* THE LOCK-IN BANNER: announced-only, below the cards, never to a
           member (DECISIONS.md, 2026-09-26). */}
       {!already && premiumPriceIncreaseAnnounced() && (
@@ -479,6 +491,18 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
                 highlightKeep={searchParams?.keep === "1"}
               />
             </div>
+          ) : user.premiumUntil && passSource === "lifetime" ? (
+            <p className="mt-2 text-sm text-slate-300" data-pass-lifetime>Founder Lifetime · Premium for good, nothing renews or to cancel.</p>
+          ) : user.premiumUntil && passSource === "pass" ? (
+            // A one-off pass (lib/premium-pass.ts): it simply ends. The exact end, the time left, and more time to add.
+            <div className="mt-2 space-y-1 text-sm text-slate-300" data-pass-member>
+              <p className="font-semibold text-white">Premium pass · doesn&apos;t renew</p>
+              <p>
+                Ends {user.premiumUntil.toLocaleString("en-AU", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZoneName: "short" })} ·{" "}
+                <PassTimeLeft until={user.premiumUntil.toISOString()} />
+              </p>
+              <p className="text-xs text-slate-400">Nothing to cancel. Buy another pass to add time, or subscribe to keep Premium going.</p>
+            </div>
           ) : user.premiumUntil ? (
             // A comp grant — no Stripe subscription behind it, so there is no
             // plan or renewal to describe, only the date it runs to. It DOES
@@ -515,9 +539,11 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
           {currentTier !== "plus" && <Link href="/tools/demand" className="btn-ghost">Demand Finder</Link>}
           <Link href="/portfolio" className="btn-ghost">Portfolio</Link>
           <Link href="/portfolio/sets" className="btn-ghost">Set checklist</Link>
-          {checkoutLive && <ManageSubscriptionButton />}
+          {checkoutLive && !onPass && <ManageSubscriptionButton />}
         </div>
       )}
+
+      {already && passSource === "pass" && <PremiumPasses offers={passOffers} signedIn heading="Add more time" />}
 
       {/* A Plus member sees what Premium adds, as the same ticks. */}
       {already && currentTier === "plus" && (

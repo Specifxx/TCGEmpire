@@ -1,12 +1,26 @@
-// The price ladder test's database and Stripe half (rules in lib/premium-pass.ts).
+// The one-off passes' database and Stripe half (rules in lib/premium-pass.ts).
 import type Stripe from "stripe";
 import { prisma } from "./db";
 import { isPremium } from "./premium";
 import { freeWeekMayCheckout } from "./premium-free-week-server";
 import { notifyOwnerBounded } from "./ops/notify-owner";
-import { FOUNDER_SEATS, FOUNDER_SOLD_KEY, PASSES, parsePassKind, passHolderKey, passOffersFor, passUntil, type PassKind, type PassOffer } from "./premium-pass";
+import {
+  FOUNDER_SEATS,
+  FOUNDER_SOLD_KEY,
+  PASSES,
+  parsePassKind,
+  passEndKey,
+  passHolderKey,
+  passOffersFor,
+  passSoldKey,
+  passUntil,
+  premiumSource,
+  type PassKind,
+  type PassOffer,
+  type PremiumSource,
+} from "./premium-pass";
 
-export const WEEK_SOLD_KEY = "pass:week:sold";
+export const WEEK_SOLD_KEY = passSoldKey("week");
 
 export async function founderSold(): Promise<number> {
   const row = await prisma.counter.findUnique({ where: { key: FOUNDER_SOLD_KEY }, select: { value: true } });
@@ -34,15 +48,29 @@ export const PASS_USER_SELECT = {
   isAdmin: true,
 } as const;
 
-/** Premium held by a subscription or an earlier pass. A free week (lib/premium-free-week.ts) does not count. */
-async function entitledByPayment(u: PassUser): Promise<boolean> {
+/** The end (ms) of the Premium the account's latest day/week/month pass gave, or null. */
+export async function passEnd(userId: string): Promise<number | null> {
+  const row = await prisma.counter.findUnique({ where: { key: passEndKey(userId) }, select: { value: true } }).catch(() => null);
+  return row ? row.value * 1000 : null;
+}
+
+/** Where this account's Premium comes from right now (lib/premium-pass.ts premiumSource). */
+export async function premiumSourceFor(u: { id: string; premiumUntil: Date | null }, now: number = Date.now()): Promise<PremiumSource> {
+  return premiumSource({ premiumUntil: u.premiumUntil ? u.premiumUntil.getTime() : null, passEnd: await passEnd(u.id), now });
+}
+
+/**
+ * Is a renewing plan holding this account's Premium? A Stripe customer with active time that is not a pass's and not a
+ * free week's. Admins count (they need nothing). A free week, an emailed gift or a pass does not: those members may buy.
+ */
+async function onSubscription(u: PassUser, source: PremiumSource): Promise<boolean> {
   if (u.isAdmin) return true;
-  // Any paid tier counts, Plus included (a grandfathered Plus subscriber is never sold a pass on top).
-  if (!isPremium(u)) return false;
+  if (source !== "subscription" || !isPremium(u)) return false;
+  if (!u.stripeCustomerId) return false;
   return !(await freeWeekMayCheckout(u).catch(() => false));
 }
 
-/** Did this account buy a pass? (Then it is paying, whatever else it holds.) */
+/** Did this account ever buy a pass? */
 export async function holdsPass(userId: string): Promise<boolean> {
   return !!(await prisma.counter.findUnique({ where: { key: passHolderKey(userId) }, select: { key: true } }));
 }
@@ -63,10 +91,12 @@ export async function releaseFounderSeat(): Promise<void> {
 }
 
 export async function passOffersForUser(u: PassUser, now: number = Date.now()): Promise<PassOffer[]> {
+  const source = await premiumSourceFor(u, now);
   return passOffersFor({
     userId: u.id,
     createdAt: u.createdAt.getTime(),
-    entitledByPayment: await entitledByPayment(u),
+    onSubscription: await onSubscription(u, source),
+    lifetime: source === "lifetime",
     founderSold: await founderSold().catch(() => FOUNDER_SEATS),
     now,
   });
@@ -74,8 +104,8 @@ export async function passOffersForUser(u: PassUser, now: number = Date.now()): 
 
 /**
  * The one-off Checkout for a pass. Inline price_data (no Stripe Price to create), mode "payment", no saved customer:
- * buying a pass must never mark the account "ever paid" and cost it the 14-day card trial later. `kind: "premium_pass"`
- * in the metadata is what the webhook reads.
+ * a pass is never tied to a subscription, so nothing can ever renew it. `kind: "premium_pass"` in the metadata is what
+ * the webhook reads.
  */
 export function passSessionParams(o: {
   kind: PassKind;
@@ -99,12 +129,12 @@ export function passSessionParams(o: {
           unit_amount: p.cents,
           product_data: {
             name: p.name,
-            description: o.kind === "week" ? "Every Premium feature for 7 days. Charged once, never renews." : "Premium for good. Charged once, never renews.",
+            description: p.line,
           },
         },
       },
     ],
-    metadata: { kind: "premium_pass", pass: o.kind, userId: o.userId, surface: `sister-${o.siteKey}` },
+    metadata: { kind: "premium_pass", pass: o.kind, userId: o.userId, surface: o.siteKey === "rift" ? "premium-page" : `sister-${o.siteKey}` },
     payment_intent_data: { metadata: { kind: "premium_pass", pass: o.kind, userId: o.userId } },
     custom_text: { submit: { message: `${o.billedBy} One payment, no subscription.` } },
     success_url: o.successUrl,
@@ -151,14 +181,20 @@ async function grantPass(sessionId: string, kind: PassKind, userId: string, now:
     return "ignored";
   }
   const current = u.premiumUntil ? u.premiumUntil.getTime() : null;
-  // One transaction: the grant, the holder marker and the Week Pass tally land together or not at all. The Founder seat
-  // was already taken when the checkout opened (reserveFounderSeat).
+  const until = passUntil(kind, now, current);
+  const endSec = Math.floor(until / 1000);
+  // One transaction: the grant, the holder marker, the pass's end and the tally land together or not at all. The Founder
+  // seat was already taken when the checkout opened (reserveFounderSeat), so Founder has no tally here.
   await prisma.$transaction([
-    prisma.user.update({ where: { id: userId }, data: { premiumUntil: new Date(passUntil(kind, now, current)), premiumTier: "premium" } }),
+    prisma.user.update({ where: { id: userId }, data: { premiumUntil: new Date(until), premiumTier: "premium" } }),
     prisma.counter.upsert({ where: { key: passHolderKey(userId) }, create: { key: passHolderKey(userId), value: Math.floor(now / 1000) }, update: {} }),
-    ...(kind === "week"
-      ? [prisma.counter.upsert({ where: { key: WEEK_SOLD_KEY }, create: { key: WEEK_SOLD_KEY, value: 1 }, update: { value: { increment: 1 } } })]
-      : []),
+    ...(kind === "founder"
+      ? []
+      : [
+          // The end this pass gave: while premiumUntil is no later, the account's Premium is a pass's (it ends, nothing renews).
+          prisma.counter.upsert({ where: { key: passEndKey(userId) }, create: { key: passEndKey(userId), value: endSec }, update: { value: endSec } }),
+          prisma.counter.upsert({ where: { key: passSoldKey(kind) }, create: { key: passSoldKey(kind), value: 1 }, update: { value: { increment: 1 } } }),
+        ]),
   ]);
   return "granted";
 }

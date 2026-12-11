@@ -27793,3 +27793,35 @@ check, the box is labelled Ad, sits under the price table, never changes the ord
 List your store page now says so (free listing, three months of trading, a shop we can read, link back within 14 days, the
 Spotlight and its form), and the how-we-make-money copy names the Spotlight. RiftCompare's shared service
 (`lib/sister-ads/spotlight.ts` `SPOTLIGHT_SITES`) holds the list; every site's box is the same `StoreSpotlight.tsx`.
+
+## 2026-12-11: One-off Premium passes for everyone, and no trials anywhere
+
+**Why.** The owner (11 Dec): "allow like once-off premium access, like one day premium access for like $1 … 1 day access, 1 week
+access, like one time, one off, like gym memberships … on all of our compare websites … None of our subscriptions are going to
+offer trials anymore." The Week Pass had been a half-of-members test since 7 Dec; the subscription is unchanged.
+
+**What.** `lib/premium-pass.ts`: every signed-in member who is not on a subscription may buy, as often as they like, a **Day Pass
+US$0.99** (24 hours), a **Week Pass US$2.99** (7 days) or a **Month Pass US$6.99** (30 days). Each is a one-off Stripe Checkout
+(`mode: "payment"`, inline `price_data`, no Price object, no owner step), never renews and has nothing to cancel. Per day each costs
+more than the plan on purpose (a Day Pass is about 6x the monthly plan's day rate; a Month Pass is US$2 more than a month of the
+subscription). Buying again adds the time to the end (extend-only). Prices are US dollars, like the subscription: there is no
+local-currency Premium price to reuse. The Founder Lifetime keeps its 7-21 Dec arm-b test unchanged; the Week Pass left that test,
+so the 4 Jan read is Founder only.
+
+- **Expiry.** The time is `premiumUntil`; `isPremium` compares it with the clock on every request, so access stops at the exact
+  moment with nothing to run. The webhook also writes `pass:end:<id>` (the end the pass gave). While `premiumUntil` is no later,
+  the account's Premium "is a pass" (`premiumSource`): /premium and every sister's Premium card show the end, a live countdown and
+  "doesn't renew", and no Manage billing button. Sister browsers drop a cached "member" once its `until` has passed.
+- **Subscribing after a pass** is allowed while the pass is the only Premium (`freeWeekMayCheckout`, same rule as the emailed
+  gift); the subscription's extend-only stamp keeps the later end. A subscriber is never offered a pass.
+- **Where.** RiftCompare /premium (`PremiumPasses`, `/api/premium/pass`, signed in only) and a line in the upgrade dialog; the
+  sisters through `/api/sister-premium/status` (their offers and `source`), `/api/sister-premium/pass`, and the public catalogue
+  `/api/sister-premium/passes` for signed-out visitors. The sisters draw the title, price and line this service sends, so a price
+  changes here only. OP Compare has its own copy on its own Stripe (its DECISIONS.md).
+- **Trials.** RiftCompare's and OP Compare's checkouts have had no trial since 3 Dec (`PREMIUM_TRIAL_DAYS` 0). The sister sites
+  still printed "after your 14 free days" and Compare Empire's button said "Start 14-day free trial": that copy is gone. Trials
+  already running live on their Stripe subscriptions and run out by themselves (the last started 3 Dec, so all end by 17 Dec);
+  the code that shows and emails about a running trial stays until then.
+- The ops check `money:premium-passes` now counts Day, Week and Month Passes sold beside the Founder seats.
+
+**Roll back.** Empty `OPEN_PASSES` in `lib/premium-pass.ts`: every page stops offering passes, and passes already bought run out.

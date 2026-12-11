@@ -31,6 +31,8 @@ export type InlineSignupSurface = (typeof INLINE_SIGNUP_SURFACES)[number];
 
 export const SIGNUP_SOURCES = new Set<string>([
   "navbar",
+  // A one-off Premium pass's "Sign in to buy" on /premium (2026-12-11, lib/premium-pass.ts).
+  "premium_pass",
   // The card scanner's sign-in card on /scan (2026-11-19).
   "scan",
   // The Stores plan (2026-10-23): the subscribe form on /stores and the
