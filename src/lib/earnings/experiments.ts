@@ -68,7 +68,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
   { id: "op-picks", area: "revenue", what: 'OP "Picked for you" row from the sets the visitor looked at vs nothing new', sites: ["oc"], event: "op_ads", kit: false, arms: ["hold", "picks"], seen: "seen", goals: ["paid", "buy", "ad"], from: "2026-12-14", to: "2027-01-10" },
   { id: "op-bar", area: "revenue", what: "OP one-a-visit deal bar after the prices were read and passed vs nothing new", sites: ["oc"], event: "op_ads", kit: false, arms: ["hold", "bar"], seen: "seen", goals: ["paid", "buy", "ad"], from: "2026-12-14", to: "2027-01-10" },
   // OP Compare's sealed buy test (OpCompare #377, 2026-12-08): a large buy button vs Watch as the main action on sealed pages.
-  { id: "op-sealed-buy", area: "growth", what: "OP sealed page: a large buy button (buy) vs Watch as the main action (watch)", sites: ["oc"], event: "sealed_buy", kit: false, arms: ["watch", "buy"], seen: "seen", goals: ["paid", "store"], from: "2026-12-08", to: "2026-12-27" },
+  // Read from 15 Dec, not 8 Dec: until OP's 14 Dec release its "seen" was sent before Vercel Analytics existed and mostly dropped,
+  // while the clicks were counted, so the first week's rates are not rates (OpCompare DECISIONS.md, 2026-12-11).
+  { id: "op-sealed-buy", area: "growth", what: "OP sealed page: a large buy button (buy) vs Watch as the main action (watch)", sites: ["oc"], event: "sealed_buy", kit: false, arms: ["watch", "buy"], seen: "seen", goals: ["paid", "store"], from: "2026-12-15", to: "2026-12-27" },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 

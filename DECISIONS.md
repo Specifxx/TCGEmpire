@@ -27910,3 +27910,11 @@ day).
 ops check `neon:operational` (it prints GB a day) two days after merge.
 
 **Roll back.** Set `EXPORT_FULL_LISTINGS=1` in the export steps; revert `getDemandVelocityOrThrow` to the findMany.
+
+## 2026-12-11: The A/B reader reads OP's sealed buy test from 15 Dec
+
+The independent review of OP Compare's smart ad test (OpCompare DECISIONS.md, 2026-12-11) found that `sealed_buy`'s "seen" was
+sent before Vercel Analytics existed until OP's 14 Dec release, so it was mostly dropped while the test's clicks were counted:
+8 to 14 Dec gives clicks over almost no exposure. `op-sealed-buy` in `lib/earnings/experiments.ts` now starts on 2026-12-15 (to
+27 Dec as before: 13 whole days), so the pooled rates are rates. The three smart ad lines (op-fit, op-picks, op-bar) are right as
+written; what four weeks can show is in OP's entry (a lift of about +33% to +47% in paid clickers, larger with three comparisons).
