@@ -62,6 +62,13 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // The hand-built tests already running, read here too so nothing needs the owner's Chrome.
   { id: "mkt-order", area: "revenue", what: "non-US product pages: the region's Amazon pinned above TCGplayer (restarted on the pinned rows)", sites: ["dex"], event: "mkt_order", kit: false, arms: ["now", "local"], seen: "seen", goals: ["ebay", "amz", "tcg"], from: "2026-12-08", to: "2026-12-10" },
   { id: "bar-test", area: "revenue", what: "phone buy bar carries the paid link instead of an unpaid store", sites: ["mtg"], event: "bar_test", kit: false, arms: ["store", "paid"], seen: "seen", seenWeight: 10, goals: ["paid", "store"], from: "2026-12-08", to: "2026-12-15" },
+  // OP Compare's smart ad test (owner, 2026-12-11; OpCompare lib/smart-ads.ts): four sticky arms, one event `op_ads` k = "<arm>:<stage>",
+  // read as three lines, each format against the same holdout. Four weeks because OP has ~2,300 visits a week.
+  { id: "op-fit", area: "revenue", what: 'OP "Goes with this" row under the prices (set box, chase cards, eBay) vs nothing new', sites: ["oc"], event: "op_ads", kit: false, arms: ["hold", "fit"], seen: "seen", goals: ["paid", "buy", "ad"], from: "2026-12-14", to: "2027-01-10" },
+  { id: "op-picks", area: "revenue", what: 'OP "Picked for you" row from the sets the visitor looked at vs nothing new', sites: ["oc"], event: "op_ads", kit: false, arms: ["hold", "picks"], seen: "seen", goals: ["paid", "buy", "ad"], from: "2026-12-14", to: "2027-01-10" },
+  { id: "op-bar", area: "revenue", what: "OP one-a-visit deal bar after the prices were read and passed vs nothing new", sites: ["oc"], event: "op_ads", kit: false, arms: ["hold", "bar"], seen: "seen", goals: ["paid", "buy", "ad"], from: "2026-12-14", to: "2027-01-10" },
+  // OP Compare's sealed buy test (OpCompare #377, 2026-12-08): a large buy button vs Watch as the main action on sealed pages.
+  { id: "op-sealed-buy", area: "growth", what: "OP sealed page: a large buy button (buy) vs Watch as the main action (watch)", sites: ["oc"], event: "sealed_buy", kit: false, arms: ["watch", "buy"], seen: "seen", goals: ["paid", "store"], from: "2026-12-08", to: "2026-12-27" },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 
@@ -93,7 +100,7 @@ const addDays = (d: string, n: number) => new Date(Date.parse(`${d}T00:00:00Z`) 
 export const readUntil = (x: Experiment) => (x.goals.includes("back") ? addDays(x.to, BACK_DAYS) : x.to);
 const pc = (v: number) => `${(v * 100).toFixed(1)}%`;
 const num = (v: number) => Math.round(v).toLocaleString("en-US");
-const SITE_LABEL: Record<string, string> = { dex: "Dex", mtg: "MTG", tcgprices: "TCG Prices", ce: "Compare Empire" };
+const SITE_LABEL: Record<string, string> = { dex: "Dex", mtg: "MTG", tcgprices: "TCG Prices", ce: "Compare Empire", oc: "OP" };
 const AREA_LABEL: Record<Area, string> = { revenue: "Revenue", growth: "Growth", retention: "Retention" };
 
 export type Verdict = { kind: "waiting" | "running" | "stop" | "call" | "no-call"; arm?: string; line: string };
