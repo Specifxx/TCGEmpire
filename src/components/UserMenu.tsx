@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { PremiumNavLink } from "./PremiumNavLink";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useMe } from "@/lib/use-me";
 import { useDismiss } from "@/lib/use-dismiss";
 import { markSignupSource } from "@/lib/signup-source";
 import { trackSignupCta } from "@/lib/growth-events";
-import { AVATAR_PRESETS, Avatar, type AvatarPreset } from "@/components/account/avatars";
+import { AVATAR_PRESETS, Avatar, readUploadCache, writeUploadCache, type AvatarPreset } from "@/components/account/avatars";
 
 // Auth routes we never want to "return to" after sign-in (would loop).
 const AUTH_PATHS = ["/login", "/verify"];
@@ -38,6 +38,16 @@ export function UserMenu({ user }: { user: MenuUser | null }) {
   const ref = useRef<HTMLDivElement>(null);
   const { premium, tier } = useMe();
   const pathname = usePathname();
+  // The member's own uploaded photo (avatarPick "upload"), from this browser: the profile card keeps it there (avatars.tsx).
+  const [upload, setUpload] = useState<string | null>(null);
+  const email = user?.email ?? null;
+  useEffect(() => {
+    if (!email) return setUpload(null);
+    const read = () => setUpload(readUploadCache(email));
+    read();
+    window.addEventListener("acct-avatar", read);
+    return () => window.removeEventListener("acct-avatar", read);
+  }, [email]);
   // Carry the current page as ?next= so signing in returns the user here (not always
   // /profile). Skip auth pages to avoid a redirect loop.
   //
@@ -119,6 +129,7 @@ export function UserMenu({ user }: { user: MenuUser | null }) {
   async function signOut() {
     setOpen(false);
     await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+    writeUploadCache("", null); // their own photo does not stay in this browser after they sign out
     // Hard navigation so the server re-renders signed-out with the cleared cookie,
     // instead of the App Router client cache keeping the logged-in navbar.
     window.location.assign("/");
@@ -145,7 +156,10 @@ export function UserMenu({ user }: { user: MenuUser | null }) {
         <span className="relative grid h-8 w-8 place-items-center sm:h-9 sm:w-9">
           <span className="grid h-full w-full place-items-center overflow-hidden rounded-full border border-ink-600 bg-ink-800 text-xs font-bold text-white hover:border-brand-500">
             {/* The member's chosen picture (lib/avatars.ts, chosen on /profile): one of our drawings, else their photo. */}
-            {user.avatarPick && user.avatarPick !== "photo" && (AVATAR_PRESETS as readonly string[]).includes(user.avatarPick) ? (
+            {user.avatarPick === "upload" && upload ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={upload} alt="" aria-hidden="true" className="h-full w-full object-cover" />
+            ) : user.avatarPick && user.avatarPick !== "photo" && (AVATAR_PRESETS as readonly string[]).includes(user.avatarPick) ? (
               <Avatar pick={user.avatarPick as AvatarPreset} who={user.displayName} fluid className="!rounded-full" />
             ) : user.avatarUrl ? (
               // eslint-disable-next-line @next/next/no-img-element

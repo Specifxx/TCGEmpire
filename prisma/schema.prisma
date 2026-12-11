@@ -160,6 +160,15 @@ model User {
   // (the photo when there is one, else the initial). We never take an upload. Additive and nullable.
   avatarPick String?
 
+  // ── Profile extras (2026-12-11, owner: "make accounts and profiles more appealing … the option to choose a photo";
+  // lib/profile-extras.ts). avatarImage = the member's own photo, a ≤60k-char WebP/JPEG data URL cropped to 192 px in their browser,
+  // used when avatarPick = "upload" and shown ONLY to them (never on anything another member sees); cleared when they pick anything
+  // else. Never selected by the session (lib/auth.ts) so it adds nothing to every request. The other three are ids from fixed lists.
+  avatarImage    String?
+  profileCover   String?
+  favGame        String?
+  collectorStyle String?
+
   // ── Saved default shipping address (marketplace checkout) ─────────────────────
   // Prefills the checkout address step; a fresh snapshot is copied onto each Order
   // at purchase time (see Order.ship* below) so editing this later never rewrites

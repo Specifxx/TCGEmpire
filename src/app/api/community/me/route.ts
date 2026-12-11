@@ -29,11 +29,15 @@ export async function POST(req: Request) {
     const [mine, all, u] = await Promise.all([
       myContributions(member.id),
       myContributionKinds(member.id),
-      prisma.user.findUnique({ where: { id: member.id }, select: { avatarUrl: true, avatarPick: true, createdAt: true, activeDays: true } }),
+      prisma.user.findUnique({ where: { id: member.id }, select: { avatarUrl: true, avatarPick: true, avatarImage: true, profileCover: true, favGame: true, collectorStyle: true, createdAt: true, activeDays: true } }),
     ]);
     const profile = {
       photo: safePhoto(u?.avatarUrl),
-      avatarPick: u?.avatarPick ?? null,
+      avatarPick: u?.avatarPick === "upload" && !u.avatarImage ? null : u?.avatarPick ?? null,
+      upload: u?.avatarPick === "upload" ? u.avatarImage ?? null : null,
+      cover: u?.profileCover ?? null,
+      game: u?.favGame ?? null,
+      style: u?.collectorStyle ?? null,
       memberSince: u?.createdAt ? u.createdAt.toISOString() : null,
       activeDays: u?.activeDays ?? 0,
       kinds: all.kinds,

@@ -27952,3 +27952,20 @@ sent before Vercel Analytics existed until OP's 14 Dec release, so it was mostly
 8 to 14 Dec gives clicks over almost no exposure. `op-sealed-buy` in `lib/earnings/experiments.ts` now starts on 2026-12-15 (to
 27 Dec as before: 13 whole days), so the pooled rates are rates. The three smart ad lines (op-fit, op-picks, op-bar) are right as
 written; what four weeks can show is in OP's entry (a lift of about +33% to +47% in paid clickers, larger with three comparisons).
+
+## 2026-12-11: Profiles get your own photo, a cover, a favourite game and a completeness bar
+
+Owner, 23:01 UTC: "I think we should make accounts and profiles more appealing on the websites - like the option to choose a photo
+etc." Drawn avatars and self-ticking first steps already existed (2026-11-30), but 77% of accounts set up nothing. Added to the
+shared account and the profile card on Rift, Dex, MTG and TCG Prices (`lib/profile-extras.ts`, the same file everywhere):
+
+- **Your own photo.** The browser crops it to a 192 px square and encodes WebP (JPEG where it can't), usually 3-15 KB, and sends a
+  data URL to `/api/community/avatar` with `pick: "upload"`. The server takes only a base64 WebP or JPEG whose bytes really are that
+  format, under 60k characters (`checkAvatarUpload`), and keeps it in `User.avatarImage`. It is shown ONLY to the member (their
+  profile and their header, which read it from localStorage), so it needs no moderation. Picking anything else deletes it. The
+  session (`lib/auth.ts`, `/api/me`) never selects it, so it adds nothing to every request. If a page ever shows one member's
+  picture to another, an uploaded photo must not appear there without review.
+- **Cover, favourite game, "I'm a…".** Picks from fixed lists (8 covers, 13 games, 8 collector types), never free text, through
+  `/api/community/profile`; the game and type show as chips under the name.
+- **"Your profile is N% done"** with the next thing to add and a "Finish my profile" button, until all five parts are set; then
+  the new "Profile complete" badge. Nothing opens by itself.
