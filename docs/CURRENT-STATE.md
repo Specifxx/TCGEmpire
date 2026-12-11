@@ -226,6 +226,9 @@ longer lands on its entry.
 
 ## Premium & monetisation
 
+- **Traffic first (owner, 2026-12-11):** growth work goes to DexCompare, MTG Compare and RiftCompare (hooks: Rip the Box,
+  TCG Prices); every other site is on autopilot (imports and fixes only) until 18 Jan 2027; Premium price and features frozen
+  until May 2027; at most one bold A/B test per focus site at a time. [2026-12-11](../DECISIONS.md#L27798)
 - **Advertise with us (companies).** `/advertise` sells Bronze, Silver and Gold packages by the four weeks on the nine card
   sites (fixed owner-approved prices in `lib/sister-ads/packages.ts`; card held, charged on approval in `/admin/sister-ads`;
   no renewal). A tier decides placement only: an ad never enters a price table or changes store order, always carries the Ad
