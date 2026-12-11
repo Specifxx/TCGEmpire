@@ -70,6 +70,18 @@ async function onSubscription(u: PassUser, source: PremiumSource): Promise<boole
   return !(await freeWeekMayCheckout(u).catch(() => false));
 }
 
+/**
+ * A renewing plan now holds this account's Premium: forget the pass's end, so the account reads as a subscriber from here on
+ * (no pass offered, "Manage billing" shown, no second subscription). Without this, a member whose pass time ran past the
+ * plan's first period (two Month Passes, then a monthly plan) kept premiumUntil at the pass's end and still read as a pass
+ * holder while Stripe renewed them. Called wherever a subscription stamps entitlement (the webhook, the daily reconcile),
+ * only for a subscription that is entitled now. Best effort: it never fails the stamp.
+ */
+export async function passSupersededBySubscription(userId: string, entitledUntil: Date, now: number = Date.now()): Promise<void> {
+  if (entitledUntil.getTime() <= now) return;
+  await prisma.counter.deleteMany({ where: { key: passEndKey(userId) } }).catch(() => {});
+}
+
 /** Did this account ever buy a pass? */
 export async function holdsPass(userId: string): Promise<boolean> {
   return !!(await prisma.counter.findUnique({ where: { key: passHolderKey(userId) }, select: { key: true } }));

@@ -104,3 +104,17 @@ test("Founder seats are reserved atomically at checkout and given back when it e
   assert.match(fw, /pass:u:\$\{user\.id\}/);
   assert.match(fw, /pass:end:\$\{user\.id\}/);
 });
+
+test("a plan that starts while pass time is left takes the account over: the pass's end is forgotten wherever a subscription stamps", () => {
+  // Two Month Passes (60 days) then a monthly plan: the plan's period ends inside the pass, premiumUntil does not move, and
+  // without this the member read as a pass holder (passes offered, no Manage billing, a second subscription allowed).
+  const server = readFileSync("src/lib/premium-pass-server.ts", "utf8");
+  assert.match(server, /export async function passSupersededBySubscription[\s\S]{0,260}deleteMany\(\{ where: \{ key: passEndKey\(userId\) \} \}\)/);
+  assert.match(readFileSync("src/app/api/marketplace/stripe/webhook/route.ts", "utf8"), /await passSupersededBySubscription\(userId, until\);\s+const next = extendedPremiumUntil/);
+  assert.match(readFileSync("src/lib/stripe-reconcile.ts", "utf8"), /await passSupersededBySubscription\(user\.id, until\);\s+const next = extendedPremiumUntil/);
+  // With the end forgotten the time left reads as a subscription's, and the pass holder's checkout fence closes.
+  const end = mid + 60 * DAY;
+  assert.equal(premiumSource({ premiumUntil: end, passEnd: end, now: mid }), "pass");
+  assert.equal(premiumSource({ premiumUntil: end, passEnd: null, now: mid }), "subscription");
+  assert.match(readFileSync("src/lib/premium-free-week-server.ts", "utf8"), /return !!end && !!u\?\.premiumUntil/);
+});

@@ -27871,3 +27871,15 @@ so the 4 Jan read is Founder only.
 - The ops check `money:premium-passes` now counts Day, Week and Month Passes sold beside the Founder seats.
 
 **Roll back.** Empty `OPEN_PASSES` in `lib/premium-pass.ts`: every page stops offering passes, and passes already bought run out.
+
+## 2026-12-11: A plan that starts while pass time is left takes the account over
+
+**Why.** Review of the one-off passes (same day). A pass holder may subscribe, and the plan's extend-only stamp keeps whichever
+end is later. When the pass time left was longer than the plan's first period (two Month Passes, then a monthly plan),
+`premiumUntil` stayed at the pass's end, so the account still read as a pass holder: passes offered, "doesn't renew, nothing to
+cancel" shown with no Manage billing button while Stripe renewed it, and a second subscription allowed.
+
+**What.** `passSupersededBySubscription` (`lib/premium-pass-server.ts`) forgets `pass:end:<id>` wherever an entitled subscription
+stamps the account: the webhook's `stampPremium` and the daily reconcile. From then the time left reads as a subscription's. The
+paid pass time is kept (`premiumUntil` never moves back). If that plan is cancelled the account keeps reading as a subscriber
+until `premiumUntil` passes, then is offered passes again. `tests/premium-pass.test.ts`.
