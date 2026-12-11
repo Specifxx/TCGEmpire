@@ -98,6 +98,12 @@ async function readListingsByDiff(dir: string): Promise<Record<string, unknown>[
     SELECT left(md5(${content}), 16) AS "h", floor(extract(epoch FROM "lastSeen") / 60)::int AS "m"
     FROM "RetailerPrice"`;
   const plan = planListingDiff(hashed, previous);
+  // Mostly new hashes (a first run on a foreign or very old snapshot): each batch below scans the table once, and
+  // the full read costs no more transfer than fetching nearly every row this way.
+  if (plan.fetch.length > hashed.length / 2) {
+    console.log(`  RetailerPrice: ${plan.fetch.length} of ${hashed.length} rows are new against the snapshot; reading in full.`);
+    return null;
+  }
   const fresh: Record<string, unknown>[] = [];
   const fields = modelInfo("RetailerPrice").scalarFields.map((f) => f.name).filter((n) => n !== "id");
   const cols = Prisma.raw(fields.map((n) => `"${n}"`).join(", "));

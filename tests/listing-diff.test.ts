@@ -73,3 +73,18 @@ test("the exporter checks the rebuilt rows and falls back to a full read", () =>
   assert.match(src, /\(model === "RetailerPrice" \? await readListingsByDiff\(dir\) : null\) \?\? \(await readAll\(model\)\)/);
   assert.match(src, /EXPORT_FULL_LISTINGS/);
 });
+
+test("the diff gives up for a full read when most rows are new", () => {
+  const src = readFileSync(join(process.cwd(), "scripts/export-public-data.ts"), "utf8");
+  assert.match(src, /if \(plan\.fetch\.length > hashed\.length \/ 2\) \{[\s\S]*?return null;/);
+});
+
+test("the auction gate measures from the last REAL sweep, not from a tick it turned down", () => {
+  // A CI tick whose sweep job is skipped still ends "success": reading the newest successful run as the
+  // last sweep let every quiet tick reset the 3.5-hour clock (review, 2026-12-11).
+  const wf = readFileSync(join(process.cwd(), ".github/workflows/refresh-auctions.yml"), "utf8");
+  assert.doesNotMatch(wf, /status=success&per_page=1"/);
+  assert.match(wf, /if \[ "\$event" != "workflow_run" \]; then last="\$at"; break; fi/);
+  assert.match(wf, /select\(\.name == "sweep" and \.conclusion == "success"\)/);
+  assert.match(wf, /\n  sweep:\n    needs: gate\n    if: needs\.gate\.outputs\.go == 'true'/);
+});
