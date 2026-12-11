@@ -179,6 +179,7 @@ longer lands on its entry.
 - **The weekly watched-cards email on Rift (2026-11-18):** opt-in only, offered on `/watching` to half the accounts (`watchDigestArm`), the other half the control; `lib/watch-digest.ts`, `WatchDigestSub`, sent after the 07:00 alert run through Brevo, no affiliate links ([entry](../DECISIONS.md#2026-11-18-the-weekly-your-watched-cards-email-opt-in-tested-by-arm-retention-lever-3)).
 - **A member's sister-site collection follows them, with an opt-in weekly value email (2026-11-26):** `SisterStash` via `/api/sister-premium/stash` (premium-session token, compare-and-set on `rev`, `STASH_SITES`: TCG Prices), valued weekly from the site's feed, names and links from the feed only, inside the digest's 20 of 30 daily mails; stopping the email never deletes the list ([entry](../DECISIONS.md#2026-11-26--a-signed-in-members-collection-follows-them-and-a-weekly-stash-email)).
 - **The weekly price-drop email, "TCG Price Drops" (2026-12-03):** the fourth campaign in `MARKETING_ALLOWED`; accounts and newsletter subscribers who have not opted out (never alert-only addresses), real drops only from the card sites and Rift movers, links to our own pages tagged `utm_source=weekly-drop` (no eBay or Amazon link in email), one-click opt-out, at most 240 a day, sends only while repository variable `WEEKLY_DROP_LIVE` is `on` ([entry](../DECISIONS.md#2026-12-03-the-weekly-price-drop-email-tcg-price-drops-to-the-owned-list)).
+- **"Pick one to watch" (2026-12-11):** the sixth campaign in `MARKETING_ALLOWED`; ONE email per account that watches nothing on any site, three most-clicked products of its own site with signed one-tap Watch links (GET shows a button, POST adds the watch), one-click opt-out, no eBay or Amazon link, dispatch only through `watch-starter-send.yml`, at most 200 a batch ([entry](../DECISIONS.md#2026-12-11-pick-one-to-watch-one-email-to-accounts-that-set-up-nothing)).
 - **A weekly biggest-drops email for the sister sites (2026-11-08):** opt-in only (an unticked box on their alert form,
   a button on the manage page, or since 2026-11-12 the sites' own "weekly price drops" box, `kind: "weekly"`), double opt-in, one edition a week per site from its feed (8–60% drops, three or
   more), links only to the site (no eBay or Amazon), inside 20 of the service's 30 daily mails. `SisterDigest`, `SisterDigestEdition`.
@@ -226,6 +227,9 @@ longer lands on its entry.
 
 ## Premium & monetisation
 
+- **Traffic first (owner, 2026-12-11):** growth work goes to DexCompare, MTG Compare and RiftCompare (hooks: Rip the Box,
+  TCG Prices); every other site is on autopilot (imports and fixes only) until 18 Jan 2027; Premium price and features frozen
+  until May 2027; at most one bold A/B test per focus site at a time. [2026-12-11](../DECISIONS.md#L27827)
 - **Advertise with us (companies).** `/advertise` sells Bronze, Silver and Gold packages by the four weeks on the nine card
   sites (fixed owner-approved prices in `lib/sister-ads/packages.ts`; card held, charged on approval in `/admin/sister-ads`;
   no renewal). A tier decides placement only: an ad never enters a price table or changes store order, always carries the Ad
@@ -324,10 +328,11 @@ longer lands on its entry.
   under 1.5x on day 21 is cut. [2026-11-20](../DECISIONS.md#L24883) Since 2026-11-26 it is open to any clipper
   on the same terms; the ledger credits owed oldest first up to A$300 a month and pauses new clippers at 90%.
   [2026-11-26](../DECISIONS.md#L26163)
-- **Week Pass US$2.99 and Founder Lifetime US$99 (100 seats), as a test on sister /premium pages, 7 to 21 Dec 2026
-  only (owner, 2026-11-26):** arm by account id (`lib/premium-pass.ts`), one-off Checkout with inline prices, no saved
-  customer, webhook `premium_pass`, extend-only, hard constants; read 4 Jan 2027
-  ([2026-11-26](../DECISIONS.md#2026-11-26--a-week-pass-and-a-founder-lifetime-as-a-test-on-the-sister-sites-premium-pages)).
+- **One-off Premium passes for every non-subscriber, on RiftCompare and every shared-Premium sister (owner, 2026-12-11):**
+  Day US$0.99, Week US$2.99, Month US$6.99, charged once, never renew, stack extend-only, a pass's end and countdown shown, no
+  billing button (`lib/premium-pass.ts`); Founder Lifetime US$99 (100 seats) stays the arm-b test, 7 to 21 Dec 2026, read 4 Jan
+  2027 ([2026-12-11](../DECISIONS.md#2026-12-11-one-off-premium-passes-for-everyone-and-no-trials-anywhere);
+  [2026-11-26](../DECISIONS.md#2026-11-26--a-week-pass-and-a-founder-lifetime-as-a-test-on-the-sister-sites-premium-pages)).
 - **A free Premium week for half of new accounts, as a test, 2 to 16 Dec 2026 only (owner, 2026-11-26):** arm by account
   id (`lib/premium-free-week.ts`), 7 days extend-only at creation (OAuth, emailed link, sister sign-in), hard-coded dates,
   no env; a free-week member may start the 14-day card trial early; read on /admin/premium, 6 Jan 2027. Outside the

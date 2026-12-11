@@ -1,5 +1,6 @@
 "use client";
 
+import { PASSES } from "@/lib/premium-pass";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -477,6 +478,14 @@ function PremiumDialog({ onClose, initialTier }: { onClose: () => void; initialT
               button's own "· cancel anytime" caption. */}
           {!premium && sellTier === "premium" && premiumPriceIncreaseAnnounced() && (
             <p className="mt-3 text-center text-[11px] font-medium text-gold/80 [[data-theme=light]_&]:text-gold">{premiumLockInLine()}</p>
+          )}
+          {/* One-off passes (lib/premium-pass.ts, 2026-12-11): the cheapest way in, one line, on /premium. */}
+          {!premium && (
+            <p className="mt-3 text-center text-xs text-slate-400" data-pass-link>
+              <Link href="/premium#passes" onClick={onClose} className="font-semibold text-gold hover:underline">
+                Or a one-off pass from {PASSES.day.label}, no subscription →
+              </Link>
+            </p>
           )}
           <p className="mt-3 text-center text-xs text-slate-600">
             <Link href="/premium" onClick={onClose} className="transition hover:text-slate-400 hover:underline">

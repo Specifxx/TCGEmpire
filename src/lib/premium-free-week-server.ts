@@ -41,8 +41,17 @@ export async function freeWeekEnd(userId: string): Promise<Date | null> {
  */
 export async function freeWeekMayCheckout(user: { id: string; stripeCustomerId: string | null; isAdmin?: boolean }): Promise<boolean> {
   if (user.isAdmin) return false;
-  // A member who bought a pass (lib/premium-pass.ts) is paying: never a second checkout on top.
-  if (await prisma.counter.findUnique({ where: { key: `pass:u:${user.id}` }, select: { key: true } }).catch(() => null)) return false;
+  // A one-off pass (lib/premium-pass.ts, 2026-12-11) is like the gift below: while the pass is the ONLY Premium on the account
+  // (premiumUntil no later than the end the latest pass gave), its holder may subscribe; the subscription's extend-only stamp
+  // keeps whichever end is later. A Founder (lifetime) never checks out again, and a subscription started since moves
+  // premiumUntil past the pass, so the fence closes again.
+  if (await prisma.counter.findUnique({ where: { key: `pass:u:${user.id}` }, select: { key: true } }).catch(() => null)) {
+    const [end, u] = await Promise.all([
+      prisma.counter.findUnique({ where: { key: `pass:end:${user.id}` }, select: { value: true } }).catch(() => null),
+      prisma.user.findUnique({ where: { id: user.id }, select: { premiumUntil: true } }).catch(() => null),
+    ]);
+    return !!end && !!u?.premiumUntil && u.premiumUntil.getTime() <= end.value * 1000 + 60_000;
+  }
   // The emailed 3-day pass (lib/premium-gift-pass.ts, 2026-11-27) is a gift: its holder may subscribe while the pass is the ONLY
   // Premium on the account (premiumUntil no later than the pass's end), lapsed subscribers with a Stripe customer included. A
   // subscription started since moves premiumUntil past the pass, and the fence closes again.

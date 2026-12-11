@@ -33,9 +33,12 @@ const opsDb = (): NonNullable<OpsDeps["db"]> => ({
   inbox: getInboxCounts,
   // Two Counter rows by key (lib/premium-pass-server.ts).
   premiumPasses: async () => {
-    const rows = await prisma.counter.findMany({ where: { key: { in: ["pass:founder:sold", "pass:week:sold"] } }, select: { key: true, value: true } });
+    const rows = await prisma.counter.findMany({
+      where: { key: { in: ["pass:founder:sold", "pass:day:sold", "pass:week:sold", "pass:month:sold"] } },
+      select: { key: true, value: true },
+    });
     const v = (k: string) => rows.find((r) => r.key === k)?.value ?? 0;
-    return { founderSeats: v("pass:founder:sold"), weekSold: v("pass:week:sold") };
+    return { founderSeats: v("pass:founder:sold"), daySold: v("pass:day:sold"), weekSold: v("pass:week:sold"), monthSold: v("pass:month:sold") };
   },
   // Two small reads on a table of a few rows: a count, and the unlinked ones (capped).
   storePlans: async () => {

@@ -6,14 +6,14 @@ import { premiumCheckoutEnabled } from "@/lib/premium";
 import { premiumCors, premiumSiteForOrigin, verifyPremiumSession } from "@/lib/sister-premium";
 import { billedByLine, brandFromSurface } from "@/lib/premium-brand";
 import { parsePassKind } from "@/lib/premium-pass";
-import { PASS_USER_SELECT, holdsPass, passOffersForUser, passSessionParams, releaseFounderSeat, reserveFounderSeat } from "@/lib/premium-pass-server";
+import { PASS_USER_SELECT, passOffersForUser, passSessionParams, releaseFounderSeat, reserveFounderSeat } from "@/lib/premium-pass-server";
 
 export const dynamic = "force-dynamic";
 
-// A Week Pass or Founder Lifetime bought ON a sister site's /premium page (the price ladder test, lib/premium-pass.ts,
-// 7-21 Dec 2026). The sister's browser sends its premium-session token and the pass; we open a one-off Stripe Checkout
-// only when the account is offered that pass right now (arm, window, not already paying, Founder seats and account age),
-// and return { url }. Entitlement is written by the webhook, never here.
+// A one-off pass (Day, Week or Month; Founder Lifetime in its test) bought ON a sister site's /premium page
+// (lib/premium-pass.ts). The sister's browser sends its premium-session token and the pass; we open a one-off Stripe
+// Checkout only when the account is offered that pass right now (not on a subscription; Founder: arm, window, seats and
+// account age), and return { url }. Entitlement is written by the webhook, never here.
 export function OPTIONS(req: Request) {
   const origin = req.headers.get("origin");
   return new NextResponse(null, { status: premiumSiteForOrigin(origin) ? 204 : 403, headers: premiumCors(origin) });
@@ -34,9 +34,9 @@ export async function POST(req: Request) {
   try {
     const user = await prisma.user.findUnique({ where: { email }, select: PASS_USER_SELECT });
     if (!user) return NextResponse.json({ error: "Sign in again" }, { status: 401, headers });
-    const offers = (await holdsPass(user.id)) ? [] : await passOffersForUser(user);
+    const offers = await passOffersForUser(user);
     if (!offers.some((o) => o.kind === kind)) {
-      return NextResponse.json({ error: kind === "founder" ? "Founder places aren't open to this account." : "This pass isn't available right now." }, { status: 409, headers });
+      return NextResponse.json({ error: kind === "founder" ? "Founder places aren't open to this account." : "Your subscription already includes everything a pass gives." }, { status: 409, headers });
     }
     const brand = brandFromSurface(`sister-${site.key}`);
     prisma.premiumClick.create({ data: { userId: user.id, source: "checkout", surface: `sister-${site.key}:pass-${kind}`, tier: "premium" } }).catch(() => {});

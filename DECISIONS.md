@@ -27794,6 +27794,96 @@ List your store page now says so (free listing, three months of trading, a shop 
 Spotlight and its form), and the how-we-make-money copy names the Spotlight. RiftCompare's shared service
 (`lib/sister-ads/spotlight.ts` `SPOTLIGHT_SITES`) holds the list; every site's box is the same `StoreSpotlight.tsx`.
 
+## 2026-12-11: "Pick one to watch": one email to accounts that set up nothing
+
+**Why.** Owner, 11 Dec: "what can we do about all these users." The retention census that day: 1,102 accounts; of the 806 aged
+8 to 120 days, 621 had set up nothing, and those come back after their first week 20% of the time, against 58% for an account
+with one watch or alert and 56% with a collection. Sister-site sign-ups come back 0 to 6%. The cheapest move is to get each of
+them to one watch. The owner okayed emailing users without asking on 5 Dec; this is a sixth campaign in `MARKETING_ALLOWED`.
+
+**What.** `lib/watch-starter.ts` (pure), `lib/watch-starter-server.ts` (data and send), `lib/watch-starter-pages.ts` (the link).
+ONE email per account, ever (Counter `wst:<userId>`): verified accounts at least three days old, not admins or seed personas,
+not opted out of announcements, watching NOTHING on any site (card alert, sealed, deck or graded watch, collection, sister alert
+or stash). Its site is the one it signed up on (`signupSource`), RiftCompare otherwise; an account from a paused or merged site,
+or OP Compare (its own accounts), is left alone. The email shows the three products that site's visitors clicked most this week
+(the earnings report's click counts; Rift's own page views, with the pre-order page's views counting for that set's boxes), each
+with today's lowest store price and a Watch button. Nothing is sold, no eBay or Amazon link, a one-click unsubscribe header and
+footer link (the announcements opt-out). A sister email is branded as that site and its button goes through the site's own
+`/account-service/alerts/confirm` rewrite (the confirm route hands `ws1.` tokens to the starter pages before its address lookup);
+the unsubscribe link is the shared announcements one, as the weekly price-drop email's is.
+
+**The link.** HMAC over account, site, product, region, the price shown and a 45-day expiry, key derived from `AUTH_SECRET` with
+its own label. A GET shows one button and writes nothing (mail scanners open links); the POST adds the watch: on RiftCompare a
+sealed watch through `createSealedWatch` (the account's own limits, so a free account that already watches something gets the
+site's own answer), on a sister site a price alert at 10% under the price shown plus a restock follow, the address counted as
+confirmed (the account proved it).
+
+**Sending.** `watch-starter-send.yml`, dispatch only, dry by default; `test` sends one to an admin's own address; `send` sends
+at most 200 a batch (Brevo's free 300 a day is shared with alerts). An account whose site has no picks today is skipped without
+using up the batch.
+
+**Roll back.** Stop dispatching; take `watch-starter` out of `MARKETING_ALLOWED` and every send is refused.
+
+## 2026-12-11 — Traffic first: focus sites, autopilot for the rest, Premium frozen (owner)
+
+The owner asked "what is the biggest thing we're doing wrong" and approved the answer on 11 Dec ("execute fully and
+immediately"): effort was spread over many sites, tests and features while traffic is the limit. Numbers that day (Empire HQ,
+/admin/earnings): A$1,142 earned in 7 days, 30,687 visitors (−12%), 560 Google clicks (−35%), Vercel A$89 a week against a
+A$6-a-day cap; DexCompare, MTG Compare and RiftCompare earned 71% of the 30 days' site-attributable money.
+Plan of record: project files strategy/traffic-first-plan-2026-12-11/index.html.
+
+- **Focus (growth work):** DexCompare, MTG Compare, RiftCompare. **Hooks that feed them:** Rip the Box and TCG Prices
+  (the @tcgprices.app Instagram). **Autopilot until 18 Jan 2027:** every other site runs its imports, fixes and alarms only:
+  no new features, redesigns or growth work. Scent and KaeYoung moved to weekly releases.
+- **Tests:** g1 stopped (arm b lost 55%), h1 shipped ("View deals" on every tile), c1, a1 and mkt-order ended unread
+  (too few visits). From 22 Dec at most one bold test per focus site at a time; two weeks only shows a ~25% change.
+- **Premium frozen until May 2027:** no repricing and no new Premium features (12 paying, US$54.56 a month on 11 Dec, against
+  ~A$1,140 a week from affiliate links). The ~A$10k-a-month goal is unchanged.
+
+## 2026-12-11: One-off Premium passes for everyone, and no trials anywhere
+
+**Why.** The owner (11 Dec): "allow like once-off premium access, like one day premium access for like $1 … 1 day access, 1 week
+access, like one time, one off, like gym memberships … on all of our compare websites … None of our subscriptions are going to
+offer trials anymore." The Week Pass had been a half-of-members test since 7 Dec; the subscription is unchanged.
+
+**What.** `lib/premium-pass.ts`: every signed-in member who is not on a subscription may buy, as often as they like, a **Day Pass
+US$0.99** (24 hours), a **Week Pass US$2.99** (7 days) or a **Month Pass US$6.99** (30 days). Each is a one-off Stripe Checkout
+(`mode: "payment"`, inline `price_data`, no Price object, no owner step), never renews and has nothing to cancel. Per day each costs
+more than the plan on purpose (a Day Pass is about 6x the monthly plan's day rate; a Month Pass is US$2 more than a month of the
+subscription). Buying again adds the time to the end (extend-only). Prices are US dollars, like the subscription: there is no
+local-currency Premium price to reuse. The Founder Lifetime keeps its 7-21 Dec arm-b test unchanged; the Week Pass left that test,
+so the 4 Jan read is Founder only.
+
+- **Expiry.** The time is `premiumUntil`; `isPremium` compares it with the clock on every request, so access stops at the exact
+  moment with nothing to run. The webhook also writes `pass:end:<id>` (the end the pass gave). While `premiumUntil` is no later,
+  the account's Premium "is a pass" (`premiumSource`): /premium and every sister's Premium card show the end, a live countdown and
+  "doesn't renew", and no Manage billing button. Sister browsers drop a cached "member" once its `until` has passed.
+- **Subscribing after a pass** is allowed while the pass is the only Premium (`freeWeekMayCheckout`, same rule as the emailed
+  gift); the subscription's extend-only stamp keeps the later end. A subscriber is never offered a pass.
+- **Where.** RiftCompare /premium (`PremiumPasses`, `/api/premium/pass`, signed in only) and a line in the upgrade dialog; the
+  sisters through `/api/sister-premium/status` (their offers and `source`), `/api/sister-premium/pass`, and the public catalogue
+  `/api/sister-premium/passes` for signed-out visitors. The sisters draw the title, price and line this service sends, so a price
+  changes here only. OP Compare has its own copy on its own Stripe (its DECISIONS.md).
+- **Trials.** RiftCompare's and OP Compare's checkouts have had no trial since 3 Dec (`PREMIUM_TRIAL_DAYS` 0). The sister sites
+  still printed "after your 14 free days" and Compare Empire's button said "Start 14-day free trial": that copy is gone. Trials
+  already running live on their Stripe subscriptions and run out by themselves (the last started 3 Dec, so all end by 17 Dec);
+  the code that shows and emails about a running trial stays until then.
+- The ops check `money:premium-passes` now counts Day, Week and Month Passes sold beside the Founder seats.
+
+**Roll back.** Empty `OPEN_PASSES` in `lib/premium-pass.ts`: every page stops offering passes, and passes already bought run out.
+
+## 2026-12-11: A plan that starts while pass time is left takes the account over
+
+**Why.** Review of the one-off passes (same day). A pass holder may subscribe, and the plan's extend-only stamp keeps whichever
+end is later. When the pass time left was longer than the plan's first period (two Month Passes, then a monthly plan),
+`premiumUntil` stayed at the pass's end, so the account still read as a pass holder: passes offered, "doesn't renew, nothing to
+cancel" shown with no Manage billing button while Stripe renewed it, and a second subscription allowed.
+
+**What.** `passSupersededBySubscription` (`lib/premium-pass-server.ts`) forgets `pass:end:<id>` wherever an entitled subscription
+stamps the account: the webhook's `stampPremium` and the daily reconcile. From then the time left reads as a subscription's. The
+paid pass time is kept (`premiumUntil` never moves back). If that plan is cancelled the account keeps reading as a subscriber
+until `premiumUntil` passes, then is offered passes again. `tests/premium-pass.test.ts`.
+
 ## 2026-12-11: RM6's transfer: the listings export reads only what changed, and Rising Cards' demand read is one row a card
 
 **Why.** RM6 (live since 7 Dec) read 1.49 of its 5 GB by 11 Dec 03:33 UTC, about 0.5 GB a day and climbing (0.58 after both

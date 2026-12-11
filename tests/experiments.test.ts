@@ -58,10 +58,10 @@ test("a return is read on `first`, and a return-first test waits 14 days past it
 });
 
 test("the lines name the area, the sites and the rule, and stop a week after the last read", () => {
-  const d = data({ "dex|xp": { "g1:a:seen": 300, "g1:b:seen": 300, "g1:a:buy": 60, "g1:b:buy": 70 }, "mtg|xp": { "g1:a:seen": 100, "g1:b:seen": 100, "g1:a:buy": 20, "g1:b:buy": 21 } });
+  const d = data({ "dex|xp": { "r1:off:seen": 300, "r1:on:seen": 300, "r1:off:paid": 60, "r1:on:paid": 70 }, "mtg|xp": { "r1:off:seen": 100, "r1:on:seen": 100, "r1:off:paid": 20, "r1:on:paid": 21 } });
   const lines = experimentLines(d, "2026-12-10");
-  assert.ok(lines.some((l) => l.startsWith("Growth · g1 (Dex + MTG, 2026-12-08 to 2026-12-21)") && l.includes("no verdict before the end")));
-  assert.ok(lines.some((l) => l.startsWith("  Dex: buy a 20.0% (60/300) vs b 23.3% (70/300)")));
+  assert.ok(lines.some((l) => l.startsWith("Revenue · r1 (Dex + MTG, 2026-12-08 to 2026-12-21)") && l.includes("no verdict before the end")));
+  assert.ok(lines.some((l) => l.startsWith("  Dex: paid off 20.0% (60/300) vs on 23.3% (70/300)")));
   assert.deepEqual(experimentLines(d, "2027-02-01"), []);
   assert.ok(experimentLines(null, "2026-12-10").some((l) => l.includes("not collected yet")));
 });
