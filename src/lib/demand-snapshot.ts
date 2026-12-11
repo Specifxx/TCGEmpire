@@ -64,22 +64,64 @@ export async function getDemandVelocityOrThrow(cardIds: string[], days = 21): Pr
   const out = new Map<string, DemandVelocity>();
   if (!cardIds.length) return out;
   const cutoff = sydneyDay(new Date(Date.now() - days * 86400_000));
-  const rows = await prisma.demandSnapshot.findMany({
-    where: { cardId: { in: cardIds }, day: { gte: cutoff } },
-    orderBy: { day: "asc" },
-    select: { cardId: true, day: true, searchCount: true, viewCount: true },
-  });
-  const byCard = new Map<string, { t: number; s: number; v: number }[]>();
-  for (const r of rows) {
-    (byCard.get(r.cardId) ?? byCard.set(r.cardId, []).get(r.cardId)!).push({
-      t: r.day.getTime(),
-      s: r.searchCount,
-      v: r.viewCount,
-    });
+  const all = await velocityForAllCards(cutoff);
+  for (const id of cardIds) {
+    const v = all.get(id);
+    if (v) out.set(id, v);
   }
-  for (const [cardId, pts] of byCard) {
-    const v = velocityBetween(pts[0], pts[pts.length - 1], pts.length);
-    if (v) out.set(cardId, v);
+  return out;
+}
+
+// NEON TRANSFER (2026-12-11). This used to be a findMany of every snapshot row
+// in the window for the asked cards (~21 rows a card, with the row id Prisma
+// adds): ~8,700 rows a call, and Rising Cards' seven scopes asked it ~230 times
+// a day, the largest single line of RM6's transfer (6.3M rows in three days,
+// with the daily export). Now the database returns ONE row per card (first and
+// last snapshot in the window and how many, exactly what velocityBetween uses,
+// as getDemandAsOfOrThrow does), for the whole catalogue at once, and the
+// process keeps that answer for VELOCITY_MEMO_MS so the seven scopes share one
+// read. The numbers are identical: snapshots are daily, so a 30-minute memo
+// can only miss a same-day re-snapshot by the import, which the cache above
+// (CONTENT_TAG, day key) already tolerates. A failed read is never kept.
+const VELOCITY_MEMO_MS = 30 * 60_000;
+const velocityMemo = new Map<string, { at: number; value: Promise<Map<string, DemandVelocity>> }>();
+
+function velocityForAllCards(cutoff: Date): Promise<Map<string, DemandVelocity>> {
+  const key = cutoff.toISOString().slice(0, 10);
+  const hit = velocityMemo.get(key);
+  if (hit && Date.now() - hit.at < VELOCITY_MEMO_MS) return hit.value;
+  const value = readVelocityForAllCards(cutoff);
+  velocityMemo.set(key, { at: Date.now(), value });
+  // A rejected read must not be served to the next caller.
+  value.then(undefined, () => {
+    if (velocityMemo.get(key)?.value === value) velocityMemo.delete(key);
+  });
+  return value;
+}
+
+async function readVelocityForAllCards(cutoff: Date): Promise<Map<string, DemandVelocity>> {
+  const rows = await prisma.$queryRaw<
+    { cardId: string; points: bigint; firstDay: Date; lastDay: Date; firstS: number; firstV: number; lastS: number; lastV: number }[]
+  >`
+    SELECT "cardId",
+           COUNT(*) AS "points",
+           MIN("day") AS "firstDay",
+           MAX("day") AS "lastDay",
+           (ARRAY_AGG("searchCount" ORDER BY "day" ASC))[1] AS "firstS",
+           (ARRAY_AGG("viewCount" ORDER BY "day" ASC))[1] AS "firstV",
+           (ARRAY_AGG("searchCount" ORDER BY "day" DESC))[1] AS "lastS",
+           (ARRAY_AGG("viewCount" ORDER BY "day" DESC))[1] AS "lastV"
+    FROM "DemandSnapshot"
+    WHERE "day" >= ${cutoff}::date
+    GROUP BY "cardId"
+    HAVING COUNT(*) >= 2
+  `;
+  const out = new Map<string, DemandVelocity>();
+  for (const r of rows) {
+    const first = { t: new Date(r.firstDay).getTime(), s: r.firstS, v: r.firstV };
+    const last = { t: new Date(r.lastDay).getTime(), s: r.lastS, v: r.lastV };
+    const v = velocityBetween(first, last, Number(r.points));
+    if (v) out.set(r.cardId, v);
   }
   return out;
 }
