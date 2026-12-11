@@ -27794,6 +27794,35 @@ List your store page now says so (free listing, three months of trading, a shop 
 Spotlight and its form), and the how-we-make-money copy names the Spotlight. RiftCompare's shared service
 (`lib/sister-ads/spotlight.ts` `SPOTLIGHT_SITES`) holds the list; every site's box is the same `StoreSpotlight.tsx`.
 
+## 2026-12-11: "Pick one to watch": one email to accounts that set up nothing
+
+**Why.** Owner, 11 Dec: "what can we do about all these users." The retention census that day: 1,102 accounts; of the 806 aged
+8 to 120 days, 621 had set up nothing, and those come back after their first week 20% of the time, against 58% for an account
+with one watch or alert and 56% with a collection. Sister-site sign-ups come back 0 to 6%. The cheapest move is to get each of
+them to one watch. The owner okayed emailing users without asking on 5 Dec; this is a sixth campaign in `MARKETING_ALLOWED`.
+
+**What.** `lib/watch-starter.ts` (pure), `lib/watch-starter-server.ts` (data and send), `lib/watch-starter-pages.ts` (the link).
+ONE email per account, ever (Counter `wst:<userId>`): verified accounts at least three days old, not admins or seed personas,
+not opted out of announcements, watching NOTHING on any site (card alert, sealed, deck or graded watch, collection, sister alert
+or stash). Its site is the one it signed up on (`signupSource`), RiftCompare otherwise; an account from a paused or merged site,
+or OP Compare (its own accounts), is left alone. The email shows the three products that site's visitors clicked most this week
+(the earnings report's click counts; Rift's own page views, with the pre-order page's views counting for that set's boxes), each
+with today's lowest store price and a Watch button. Nothing is sold, no eBay or Amazon link, a one-click unsubscribe header and
+footer link (the announcements opt-out). A sister email is branded as that site and its button goes through the site's own
+`/account-service/alerts/confirm` rewrite (the confirm route hands `ws1.` tokens to the starter pages before its address lookup);
+the unsubscribe link is the shared announcements one, as the weekly price-drop email's is.
+
+**The link.** HMAC over account, site, product, region, the price shown and a 45-day expiry, key derived from `AUTH_SECRET` with
+its own label. A GET shows one button and writes nothing (mail scanners open links); the POST adds the watch: on RiftCompare a
+sealed watch through `createSealedWatch` (the account's own limits, so a free account that already watches something gets the
+site's own answer), on a sister site a price alert at 10% under the price shown plus a restock follow, the address counted as
+confirmed (the account proved it).
+
+**Sending.** `watch-starter-send.yml`, dispatch only, dry by default; `test` sends one to an admin's own address; `send` sends
+at most 200 a batch (Brevo's free 300 a day is shared with alerts). An account whose site has no picks today is skipped without
+using up the batch.
+
+**Roll back.** Stop dispatching; take `watch-starter` out of `MARKETING_ALLOWED` and every send is refused.
 
 ## 2026-12-11 — Traffic first: focus sites, autopilot for the rest, Premium frozen (owner)
 

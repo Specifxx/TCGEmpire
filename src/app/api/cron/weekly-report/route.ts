@@ -17,6 +17,7 @@ import { getLatestReport } from "@/lib/ops/snapshot";
 import { loadHq } from "@/lib/hq/load";
 import { earningsTrend, visitorsWeek } from "@/lib/hq/trends";
 import { buildWeeklyEmail, buyClicksBySite } from "@/lib/hq/weekly-email";
+import { buildScoreboard, focusGoogleClicks } from "@/lib/hq/scoreboard";
 import { bingLines, bingSubmitLines, loadBing, loadBingSubmit } from "@/lib/hq/bing";
 import { loadBuyClickCounts } from "@/lib/analytics/vercel";
 import { loadNetworkClicks } from "@/lib/analytics/click-networks";
@@ -96,7 +97,11 @@ async function handlePOST(req: Request) {
   const reportedText = sources ? reportedClicksText(sources, reported, trackedAmazon?.sites, today) : null;
   const growthParts = [growthDetail, reportedText, selling].filter(Boolean);
   const growthText = growthDetail ? growthParts.join("\n\n") : growthDetail;
-  const mail = buildWeeklyEmail({ hq, riftChecks: report?.results ?? [], money, growthText, siteUrl: origin, today, buyClicks: buy?.status === "ok" ? buyClicksBySite(buy.sites, weekFrom, weekTo) : null, trends: sources ? { visitors: visitorsWeek(buy?.status === "ok" ? buy.sites : [], today), earnings: earningsTrend(sources, today) } : null, networks: nets?.status === "ok" ? nets.sites : null, unpaid, search: searchTestInput(searchTest, sources, today), abTests: abTestLines(abTest, today), experiments: experimentLines(xp, today), bing: bingLines(bing), bingSubmit: bingSubmitLines(bingSubmit), signups: signupLines(signups) });
+  // The Monday traffic scoreboard (lib/hq/scoreboard.ts): this week's real visitors and focus-site Google clicks
+  // against the traffic-first plan's checkpoint. Reddit and Instagram have no source wired yet, so they say so.
+  const weekVisitors = buy?.status === "ok" ? visitorsWeek(buy.sites, today).last7 : null;
+  const scoreboard = buildScoreboard({ today, visitors: weekVisitors, googleClicks: focusGoogleClicks(hq.rows) });
+  const mail = buildWeeklyEmail({ scoreboard, hq, riftChecks: report?.results ?? [], money, growthText, siteUrl: origin, today, buyClicks: buy?.status === "ok" ? buyClicksBySite(buy.sites, weekFrom, weekTo) : null, trends: sources ? { visitors: visitorsWeek(buy?.status === "ok" ? buy.sites : [], today), earnings: earningsTrend(sources, today) } : null, networks: nets?.status === "ok" ? nets.sites : null, unpaid, search: searchTestInput(searchTest, sources, today), abTests: abTestLines(abTest, today), experiments: experimentLines(xp, today), bing: bingLines(bing), bingSubmit: bingSubmitLines(bingSubmit), signups: signupLines(signups) });
 
   const recipients = [...new Set([ownerEmail(), growthReportEmail()])];
   let sent = 0;

@@ -4,6 +4,8 @@ import { badLink, hidden, page } from "@/lib/sister-alerts/pages";
 import { escapeHtml } from "@/lib/email";
 import { sisterSite } from "@/lib/sister-alerts/sites";
 import { resolvePath } from "@/lib/sister-alerts/feed";
+import { STARTER_TOKEN_PREFIX } from "@/lib/watch-starter";
+import { starterGet, starterPost } from "@/lib/watch-starter-pages";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +20,8 @@ async function lookup(token: string) {
 
 export async function GET(req: Request) {
   const token = new URL(req.url).searchParams.get("t") ?? "";
+  // The "Pick one to watch" email's sister buttons (lib/watch-starter.ts) arrive here through each site's own rewrite.
+  if (token.startsWith(STARTER_TOKEN_PREFIX)) return starterGet(req);
   const a = await lookup(token);
   if (!a) return badLink();
   if (a.confirmedAt) return page("Price alerts confirmed", `<h1>You're already confirmed</h1><p>Your price alerts are on. We check prices once a day and email you when one hits your price.</p>`);
@@ -32,6 +36,7 @@ export async function POST(req: Request) {
   if (!rl.ok) return tooManyRequests(rl.retryAfter);
   const form = await req.formData().catch(() => null);
   const token = String(form?.get("t") ?? "");
+  if (token.startsWith(STARTER_TOKEN_PREFIX)) return starterPost(req, "sister", token);
   const a = await lookup(token);
   if (!a) return badLink();
   if (!a.confirmedAt) await prisma.sisterAlertAddress.update({ where: { token }, data: { confirmedAt: new Date() } });
