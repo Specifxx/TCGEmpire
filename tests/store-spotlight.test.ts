@@ -2,14 +2,21 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { SPOTLIGHT_PRICE_CENTS, SPOTLIGHT_SITES, SPOTLIGHT_WEEKS, cleanStoreHost, spotlightStart, spotlightsFor, urlIsStore, validateSpotlight, OWNER_GRANTS } from "../src/lib/sister-ads/spotlight";
-import { SCOPES, scopesCovering } from "../src/lib/sister-ads/packages";
+import { AD_SITES, SCOPES, scopesCovering } from "../src/lib/sister-ads/packages";
 
 const WEEK = 7 * 86_400_000;
 
-test("the price quoted to the first store (2026-12-09): US$49 for four weeks on Dex, MTG and OP together", () => {
+test("the price quoted to the first store (2026-12-09): US$49 for four weeks, now on all eight card sites together (2026-12-11)", () => {
   assert.equal(SPOTLIGHT_PRICE_CENTS, 4_900);
   assert.equal(SPOTLIGHT_WEEKS, 4);
-  assert.deepEqual([...SPOTLIGHT_SITES], ["dex", "mtg", "op"]);
+  assert.deepEqual([...SPOTLIGHT_SITES], ["dex", "mtg", "op", "rift", "tcgprices", "lorcana", "gundam", "cyberpunk"]);
+  // Every spotlight site is an ad site, so its /advertise form passes the exact-origin check on /spotlight/apply.
+  for (const k of SPOTLIGHT_SITES) assert.ok(AD_SITES.some((s) => s.key === k), k);
+  // The store-click beacon accepts every site key (it once allowed only 8 letters: "tcgprices" and "cyberpunk" are 9).
+  const click = readFileSync(new URL("../src/app/api/sister-ads/store-click/route.ts", import.meta.url), "utf8");
+  assert.match(click, /\/\^\[a-z\]\{2,12\}\$\/\.test\(site\)/);
+  for (const k of SPOTLIGHT_SITES) assert.ok(/^[a-z]{2,12}$/.test(k), k);
+  for (const k of SPOTLIGHT_SITES) assert.deepEqual(parseStoreKey(`store:click:iconic-tcg.com:${k}:2026-12`)?.site, k);
   // Never above our cheapest package, so it stays the small-store entry product.
   assert.ok(SPOTLIGHT_PRICE_CENTS <= Math.min(...SCOPES.map((s) => s.price.bronze)));
 });
@@ -97,12 +104,13 @@ test("the first store's own line fits whole", () => {
   assert.ok(v.ok && v.s.line === line);
 });
 
-test("the public form: an application needs a store, an address and a market; feedback needs words; only Dex, MTG and OP", () => {
+test("the public form: an application needs a store, an address and a market; feedback needs words; only the eight spotlight sites (never YGO, folded into TCG Prices)", () => {
   const ok = validateApplication({ kind: "apply", storeName: "Shop", storeHost: "https://www.shop.co.uk/", email: "a@shop.co.uk", region: "uk" }, "dex");
   assert.ok(ok.ok && ok.a.storeHost === "shop.co.uk" && ok.a.region === "UK");
   assert.equal(validateApplication({ kind: "apply", storeName: "Shop", storeHost: "", email: "a@shop.co.uk", region: "UK" }, "dex").ok, false);
   assert.equal(validateApplication({ kind: "apply", storeName: "Shop", storeHost: "shop.co.uk", email: "a@shop.co.uk", region: "ALL" }, "mtg").ok, false);
-  assert.equal(validateApplication({ kind: "apply", storeName: "Shop", storeHost: "shop.co.uk", email: "a@shop.co.uk", region: "UK" }, "rift").ok, false);
+  assert.equal(validateApplication({ kind: "apply", storeName: "Shop", storeHost: "shop.co.uk", email: "a@shop.co.uk", region: "UK" }, "ygo").ok, false);
+  assert.equal(validateApplication({ kind: "apply", storeName: "Shop", storeHost: "shop.co.uk", email: "a@shop.co.uk", region: "UK" }, "rift").ok, true);
   assert.equal(validateApplication({ kind: "feedback", storeName: "Shop", email: "a@shop.co.uk", message: "" }, "op").ok, false);
   assert.ok(validateApplication({ kind: "feedback", storeName: "Shop", email: "a@shop.co.uk", message: "Love it" }, "op").ok);
 });

@@ -62,6 +62,18 @@ export default function SuggestStorePage() {
         </Perk>
       </div>
 
+      {/* Free listing, paid Spotlight (owner, 2026-12-11): what a store owner needs to know, in one place. Listing is never paid
+          for and paying never skips a check; the Store spotlight is the one paid extra, labelled Ad, and never changes the order. */}
+      <section className="mt-6 rounded-xl border border-ink-700 bg-ink-850 p-5 text-sm leading-relaxed text-slate-300" aria-labelledby="store-owners-h">
+        <h2 id="store-owners-h" className="text-base font-bold text-white">Run the store? What happens next</h2>
+        <ul className="mt-2 list-disc space-y-1.5 pl-5">
+          <li><strong className="text-white">Listing is free and stays free.</strong> No contract, no fee, and no store pays to rank: every table is sorted by price.</li>
+          <li><strong className="text-white">We check every store first</strong>: a business name, contact details, your own shipping and refund policies, at least three months of trading, and a shop we can read (Shopify, WooCommerce or a product feed). Paying us never skips a check. <Link href="/how-we-pick-stores" className="text-brand-400 hover:underline">How we pick stores</Link></li>
+          <li><strong className="text-white">Link back to us.</strong> Once you are listed, please add a small link to RiftCompare in your footer within 14 days. We keep listings for the shops that link to us.</li>
+          <li><strong className="text-white">Want to stand out?</strong> The Store spotlight adds a box labelled Ad under the price table, with your name, one line in your own words and a link, on every product page you have in stock, on all eight of our card price sites. Your first four weeks are free, then US$49 per four weeks; nothing renews by itself, and it never changes where you rank. <Link href="/advertise#store-spotlight" className="text-brand-400 hover:underline">Apply for the Store spotlight</Link></li>
+        </ul>
+      </section>
+
       <p className="mt-5 text-center text-xs text-slate-500">
         Prefer email? <Link href="/contact" className="text-brand-400 hover:underline">Contact us →</Link> · See who we
         already compare on the <Link href="/stores/tracked" className="text-brand-400 hover:underline">tracked stores</Link> page.

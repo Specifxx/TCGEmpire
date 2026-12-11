@@ -6,7 +6,7 @@ import { applySpotlight } from "@/lib/sister-ads/server";
 
 export const dynamic = "force-dynamic";
 
-// THE STORE SPOTLIGHT FORM on DexCompare, MTG Compare and OP Compare's /advertise pages (owner, 2026-12-09: "a nice way for
+// THE STORE SPOTLIGHT FORM on every card price site's /advertise page (owner, 2026-12-09: "a nice way for
 // future customers ... feedback acknowledged"). kind "apply" keeps an "applied" row for the owner (/admin/sister-ads, one
 // button starts the free weeks); kind "feedback" is a Feedback row. Both notify the owner (bounded) and send the store an
 // acknowledgement at once. Exact origins only, rate limited, a honeypot.

@@ -7,6 +7,7 @@ import { sealedImageAlt } from "@/lib/image-alt";
 import { useCountry } from "./CountryProvider";
 import { CheckedAgo } from "./CheckedAgo";
 import { SealedOffers } from "./SealedQuickView";
+import { StoreSpotlight } from "./advertise/StoreSpotlight";
 import { SealedWatchButton } from "./SealedWatchButton";
 import { SealedBuyFollowUp } from "./SealedBuyFollowUp";
 import { BlackFridayStrip, type BlackFridayStripData } from "./BlackFridayStrip";
@@ -113,6 +114,11 @@ export function SealedProductView({
           </p>
         )}
         <SealedOffers key={`${group.groupKey}-${shownMarket}`} group={group} currency={currency} amazon source="sealed-page" />
+        {/* A store's paid spotlight (owner, 2026-12-09; on Rift from 2026-12-11): under the table, never in it; only for a
+            visitor in the store's own market, where that store has this in stock. Same-origin feed, CDN-held six hours. */}
+        {own && (
+          <StoreSpotlight site="rift" api="" market={country} rows={own.listings.filter((l) => !l.retailer.startsWith("ebay")).map((l) => ({ url: l.url, inStock: l.inStock }))} />
+        )}
         {/* Fiverr usability review, 2026-11-25: "is this looking at all the pricing, or only the sites you get a commission from?" */}
         <p className="mt-3 text-xs text-slate-400">
           Every store we track is listed, whether it pays us or not, in price order. <a href="/methodology" className="underline underline-offset-2 hover:text-slate-100">How we compare</a>

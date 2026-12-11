@@ -1,5 +1,6 @@
 import { metalKindOf } from "@/lib/metal-cards";
 import { InlineAds } from "@/components/InlineAds";
+import { CardSpotlight } from "@/components/CardSpotlight";
 import { publicRead, routeRaw } from "@/lib/public-data/route";
 import { BanNotice } from "@/components/BanNotice";
 import type { Metadata } from "next";
@@ -1328,6 +1329,8 @@ export default async function CardPage({ params }: { params: { id: string } }) {
               }
             />
 
+            {/* A store's paid spotlight (2026-12-11): under the comparison, never in it (components/CardSpotlight.tsx). */}
+            <CardSpotlight rows={rows} />
             <p className="mt-4 text-xs text-slate-500 sm:hidden">
               {HOW_WE_COMPARE}{" "}
               <Link href="/methodology#ordering" className="tap-link text-brand-400 hover:underline">How we compare prices →</Link>

@@ -6,7 +6,7 @@ import { sendEmail, emailShell, escapeHtml } from "../email";
 import { notifyOwnerBounded } from "../ops/notify-owner";
 import { sisterSite } from "../sister-alerts/sites";
 import { WEEK_MS, WEEK_PRICE_CENTS, amountFor, startFor, type AdInput, type AdRegion, type PublicAd } from "./core";
-import { OWNER_GRANTS, RENEWAL_NOTICE_DAYS, SPOTLIGHT, SPOTLIGHT_PRICE_CENTS, spotlightPriceCents, usdText, SPOTLIGHT_WEEKS, foldStoreTraffic, isSpotlightSite, monthKey, storeClickKey, storeOrdersKey, storeSalesKey, type StoreTraffic, renewalsDue, spotlightStart, urlIsStore, type SpotlightApplication, type PublicSpotlight, type SpotlightInput } from "./spotlight";
+import { OWNER_GRANTS, RENEWAL_NOTICE_DAYS, SPOTLIGHT, SPOTLIGHT_SITE_NAMES, SPOTLIGHT_PRICE_CENTS, spotlightPriceCents, usdText, SPOTLIGHT_WEEKS, foldStoreTraffic, isSpotlightSite, monthKey, storeClickKey, storeOrdersKey, storeSalesKey, type StoreTraffic, renewalsDue, spotlightStart, urlIsStore, type SpotlightApplication, type PublicSpotlight, type SpotlightInput } from "./spotlight";
 import { PACKAGE_WEEKS, TIER_INFO, adSite, packagePrice, scope as scopeOf, scopesCovering, usd, type Enquiry, type ScopeKey, type Tier } from "./packages";
 
 /** A site an ad can be ordered from or drawn on: a sister site, or RiftCompare / OP Compare (packages.ts). */
@@ -128,7 +128,7 @@ function mail(to: string, subject: string, lines: string[]) {
 export const SPOT_REPLY_TO = "riftcompare@gmail.com";
 function spotMail(to: string, subject: string, lines: string[]) {
   const inner = lines.map((l) => `<tr><td style="padding:6px 32px;font-size:14px;color:#b8c0cc">${escapeHtml(l)}</td></tr>`).join("");
-  return sendEmail(to, subject, emailShell(subject, inner, "Compare Empire · Store spotlight on DexCompare, MTG Compare and OP Compare"), {
+  return sendEmail(to, subject, emailShell(subject, inner, `Compare Empire · Store spotlight on our card price sites`), {
     text: lines.join("\n\n"),
     from: "Compare Empire <noreply@riftcompare.com>",
     headers: { "Reply-To": SPOT_REPLY_TO },
@@ -159,7 +159,7 @@ export async function approveAd(id: string): Promise<{ ok: true } | { ok: false;
   const day = (t: number) => new Date(t).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
   if (ad.tier === SPOTLIGHT) {
     await mail(ad.email, `Your Store spotlight is confirmed`, [
-      `Thanks. Your card has been charged ${usdText(ad.amountCents)} for four weeks of the Store spotlight for ${ad.title} on DexCompare, MTG Compare and OP Compare.`,
+      `Thanks. Your card has been charged ${usdText(ad.amountCents)} for four weeks of the Store spotlight for ${ad.title} on ${SPOTLIGHT_SITE_NAMES}.`,
       `It runs from ${day(start)} to ${day(end)} (UTC)${start > now + 3_600_000 ? ", straight after your current weeks" : ""}, and does not renew by itself.`,
       `Questions: reply to this email.`,
     ]);
@@ -296,7 +296,7 @@ export async function spotlightCheckout(id: string): Promise<string | null> {
       // Paid a moment ago and the webhook has not landed yet: never a second hold.
       if (open.status === "complete") return null;
     }
-    const what = `Store spotlight: DexCompare, MTG Compare and OP Compare, four weeks`;
+    const what = "Store spotlight: all eight card price sites, four weeks";
     const session = await stripe().checkout.sessions.create({
       mode: "payment",
       customer_email: ad.email,
@@ -342,9 +342,9 @@ export async function liveSpotlights(siteKey: string): Promise<PublicSpotlight[]
 
 function spotLiveMail(to: string, name: string, line: string | null, start: number, end: number, free: boolean, priceCents = SPOTLIGHT_PRICE_CENTS) {
   return spotMail(to, `Your Store spotlight is ${start > Date.now() + 3_600_000 ? "booked" : "live"}`, [
-    `${name}'s Store spotlight runs from ${spotDay(start)} to ${spotDay(end)} on DexCompare, MTG Compare and OP Compare.${free ? " These four weeks are free." : ""}`,
+    `${name}'s Store spotlight runs from ${spotDay(start)} to ${spotDay(end)} on ${SPOTLIGHT_SITE_NAMES}.${free ? " These four weeks are free." : ""}`,
     `It shows as a labelled box under the price table on product pages where you have the item in stock, for shoppers in your market${line ? `, with your line: "${line}"` : ""}. It never changes the price order.`,
-    `It can take up to six hours to appear. Clicks reach your product pages tagged utm_source=dexcompare.io (or mtgcompare.app, opcompare.app) and utm_medium=spotlight (referral for your price rows), so you can see them in your own analytics.`,
+    `It can take up to six hours to appear. Clicks reach your product pages tagged utm_source=<the site's domain> (dexcompare.io, mtgcompare.app, riftcompare.com and so on) and utm_medium=spotlight (referral for your price rows), so you can see them in your own analytics.`,
     `${RENEWAL_NOTICE_DAYS} days before the end we'll email you its views and clicks, and a link to book the next four weeks for ${usdText(priceCents)}${priceCents < SPOTLIGHT_PRICE_CENTS ? ` (your founding-store rate; the standard price is ${usdText(SPOTLIGHT_PRICE_CENTS)})` : ""} if you want them. Nothing renews by itself. To change your line or share feedback, just reply to this email.`,
   ]);
 }
@@ -401,7 +401,7 @@ export async function applySpotlight(a: SpotlightApplication): Promise<void> {
   await notifyOwnerBounded({ kind: "sister-ad", headline: `Store spotlight application: ${a.storeName}`, from: `${a.storeName} <${a.email}>`, fields: [["Site", siteName(a.site)], ["Store", a.storeHost], ["Market", a.region], ["Line", a.line], ["Start or decline", "riftcompare.com/admin/sister-ads"]], body: a.message ?? undefined });
   if (ack)
     await spotMail(a.email, "We've got your Store spotlight application", [
-      `${hi} We've got your application for the Store spotlight on DexCompare, MTG Compare and OP Compare.`,
+      `${hi} We've got your application for the Store spotlight on ${SPOTLIGHT_SITE_NAMES}.`,
       `Next, we check that we list your store in ${a.region} and read its prices cleanly. That usually takes one or two working days. Then we email you the start and end dates. New stores get their first four weeks free, and after that it's US$${SPOTLIGHT_PRICE_CENTS / 100} per four weeks, paid by card through Stripe, with no automatic renewal.`,
       `If we don't list your store yet, we'll tell you what we need to add it. Questions: reply to this email. If you didn't apply, someone typed your address by mistake and you can ignore this email.`,
     ]);
@@ -565,7 +565,7 @@ export async function runSpotlightLifecycle({ dryRun = false }: { dryRun?: boole
         ...(sentTo
           ? [`Across all your price rows on the three sites, we sent you ${sentTo.visitors.toLocaleString("en-US")} visitors ${sentTo.first ? "since your spotlight began" : "since our last report"} (tagged utm_source=dexcompare.io, mtgcompare.app or opcompare.app in your analytics). If you can, reply with how many orders and sales they made: it helps us show your store where it sells best.`]
           : []),
-        `If you'd like the next four weeks, it's ${usdText(offerCents)}${offerCents < SPOTLIGHT_PRICE_CENTS ? " (your founding-store rate)" : ""} for DexCompare, MTG Compare and OP Compare together, starting the moment these weeks end. Book and pay by card here: ${payUrl}`,
+        `If you'd like the next four weeks, it's ${usdText(offerCents)}${offerCents < SPOTLIGHT_PRICE_CENTS ? " (your founding-store rate)" : ""} for ${SPOTLIGHT_SITE_NAMES} together, starting the moment these weeks end. Book and pay by card here: ${payUrl}`,
         `If not, do nothing: it simply ends, nothing renews by itself, and you stay listed in the price comparison as before. Reply to this email with any feedback.`,
       ]);
       if (!sent) {

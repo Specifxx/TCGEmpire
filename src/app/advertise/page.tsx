@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { AdvertiseKit } from "@/components/advertise/AdvertiseKit";
+import { SpotlightSignup } from "@/components/advertise/SpotlightSignup";
+import { adSite } from "@/lib/sister-ads/packages";
 import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
 import { pageAlternates } from "@/lib/seo";
 
@@ -22,5 +24,13 @@ export const metadata: Metadata = {
 };
 
 export default function AdvertisePage() {
-  return <AdvertiseKit site="rift" contactEmail={CONTACT_EMAIL} api="" hub />;
+  return (
+    <>
+      <AdvertiseKit site="rift" contactEmail={CONTACT_EMAIL} api="" hub />
+      {/* The Store spotlight for card shops we list (owner, 2026-12-11: free listing + paid Spotlight). */}
+      <div className="adv" style={{ ["--adv-accent" as string]: adSite("rift")?.accent }}>
+        <SpotlightSignup contactEmail={CONTACT_EMAIL} api="" />
+      </div>
+    </>
+  );
 }
