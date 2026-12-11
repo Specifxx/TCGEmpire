@@ -15,6 +15,7 @@ import { paidPer100, type SearchTest } from "../earnings/search-test";
 import { FAMILY_TRENDS, trendMet } from "./trends";
 import type { NetworkCounts } from "../analytics/click-networks";
 import type { UnpaidSite } from "../analytics/unpaid-stores";
+import { scoreboardLines, type Scoreboard } from "./scoreboard";
 
 export const WEEKLY_SUBJECT_PREFIX = "Empire weekly";
 
@@ -70,6 +71,8 @@ export interface WeeklyInput {
   bingSubmit?: readonly string[];
   /** Sister-site price alerts and weekly-email sign-ups per site (lib/sister-alerts/report.ts signupLines), or empty. */
   signups?: readonly string[];
+  /** The Monday traffic scoreboard against the plan's checkpoint (lib/hq/scoreboard.ts), or absent. */
+  scoreboard?: Scoreboard | null;
 }
 
 /** The compare search test's lines, plain text (the HTML part escapes them). Pure. */
@@ -165,6 +168,18 @@ export function buildWeeklyEmail(x: WeeklyInput): { subject: string; html: strin
     .map((t) => `<div><span style="color:${t.met == null ? "#6b7585" : t.met ? "#34d17e" : "#ef4444"}">${t.met == null ? "•" : t.met ? "✓" : "✗"}</span> ${esc(t.text)}</div>`)
     .join("")}</td></tr>`;
 
+  if (x.scoreboard) {
+    const sb = x.scoreboard;
+    inner += `<tr><td style="${h}">Monday traffic scoreboard, against the plan's checkpoint ${esc(sb.checkpointDate)}</td></tr>`;
+    inner += `<tr><td style="padding:2px 26px"><table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr><td style="${head}">Measure</td><td style="${head};text-align:right">This week</td><td style="${head};text-align:right">Target</td><td style="${head};text-align:right">Met</td></tr>`;
+    for (const r of sb.rows) {
+      const mark = r.met == null ? `<span style="color:#6b7585">–</span>` : r.met ? `<span style="color:#34d17e">✓</span>` : `<span style="color:#ef4444">✗</span>`;
+      const tgt = r.target == null ? "–" : `${n(r.target)}${r.hold ? ` <span style="color:#6b7585">(hold ${n(r.hold)})</span>` : ""}`;
+      inner += `<tr><td style="${cell}"><strong style="color:#e6ebf2">${esc(r.label)}</strong><br/><span style="font-size:11px;color:#6b7585">${esc(r.note)}</span></td><td style="${num}">${esc(n(r.actual))}</td><td style="${num}">${tgt}</td><td style="${num}">${mark}</td></tr>`;
+    }
+    inner += `</table></td></tr>`;
+  }
+
   // Needs you: open steps first, they are the one thing only the owner can do.
   inner += `<tr><td style="${h}">Needs you this week</td></tr>`;
   inner += open.length
@@ -246,6 +261,7 @@ export function buildWeeklyEmail(x: WeeklyInput): { subject: string; html: strin
   const text = [
     ...targets.map((t) => `${t.met == null ? "•" : t.met ? "✓" : "✗"} ${t.text}`),
     "",
+    ...(x.scoreboard ? ["MONDAY TRAFFIC SCOREBOARD (CHECKPOINT " + x.scoreboard.checkpointDate + ")", ...scoreboardLines(x.scoreboard).map((l) => `  ${l}`), ""] : []),
     "NEEDS YOU THIS WEEK",
     ...(open.length ? open.map((s) => `  [ ] ${s.title}${s.why ? ` — ${s.why}` : ""}${s.prompt ? `\n      Chrome prompt: project files > ${s.prompt}` : ""}`) : ["  Nothing."]),
     "",
