@@ -73,3 +73,13 @@ test("the refresh, Empire HQ and the Monday report read it; every grouped query 
   assert.match(readFileSync(new URL("../src/app/admin/hq/page.tsx", import.meta.url), "utf8"), /experimentLines\(xp, /);
   assert.match(readFileSync(new URL("../src/app/api/cron/weekly-report/route.ts", import.meta.url), "utf8"), /experiments: experimentLines\(xp, today\)/);
 });
+
+test("OP's smart ad test reads each format against the one holdout from the same op_ads counts", () => {
+  const d = data({ "oc|op_ads": { "hold:seen": 1000, "fit:seen": 1000, "picks:seen": 1000, "bar:seen": 1000, "hold:paid": 50, "fit:paid": 80, "picks:paid": 55, "bar:paid": 40, "fit:ad": 30 } });
+  const by = (id: string) => EXPERIMENTS.find((x) => x.id === id)!;
+  assert.deepEqual(armCounts(by("op-fit"), d, ["oc"]), { hold: { seen: 1000, paid: 50 }, fit: { seen: 1000, paid: 80, ad: 30 } });
+  assert.deepEqual(armCounts(by("op-bar"), d, ["oc"]).bar, { seen: 1000, paid: 40 });
+  assert.equal(readExperiment(by("op-fit"), d, "2026-12-20").verdict.kind, "running");
+  assert.equal(readExperiment(by("op-fit"), d, "2027-01-11").verdict.kind, "call");
+  assert.ok(experimentLines(d, "2026-12-20").some((l) => l.startsWith("Revenue · op-picks (OP, 2026-12-14 to 2027-01-10)")));
+});
