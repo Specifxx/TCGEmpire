@@ -11,9 +11,9 @@ import type { GscDay } from "@/lib/ops/gsc-daily";
 /** The watched sites: tag-group keys (lib/earnings/core.ts tagGroup) and Search Console hosts. */
 export const WATCH_SITES = [
   { key: "rift", label: "RiftCompare (control)", tags: ["rc", "pkmn"], host: "riftcompare.com" },
-  { key: "mtg", label: "MTG Compare (eBay takeover)", tags: ["mtg"], host: "mtgcompare.com" },
+  { key: "mtg", label: "MTG Compare (eBay takeover)", tags: ["mtg"], host: "mtgcompare.app" },
   { key: "dex", label: "DexCompare (TCGplayer takeover)", tags: ["dex"], host: "dexcompare.io" },
-  { key: "op", label: "OP Compare (subtle formats)", tags: ["oc", "op"], host: "opcompare.com" },
+  { key: "op", label: "OP Compare (subtle formats)", tags: ["oc", "op"], host: "opcompare.app" },
 ] as const;
 
 export const WATCH_NETWORKS = ["ebay", "tcgplayer", "amazon"] as const;

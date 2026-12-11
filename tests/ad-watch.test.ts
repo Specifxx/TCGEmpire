@@ -17,7 +17,7 @@ test("ad watch splits tagged sales by watched site, day and network; GSC by host
     ] },
     { key: "stripe" as const, tags: [{ day: "2026-12-10", tag: "rc-x", currency: "AUD", cents: 5000, pendingCents: 0, sales: 1 }] },
   ];
-  const gsc = { "mtgcompare.com": { days: [{ d: "2026-12-10", clicks: 12, impr: 900, pos: 9 }] } };
+  const gsc = { "mtgcompare.app": { days: [{ d: "2026-12-10", clicks: 12, impr: 900, pos: 9 }] } };
   const r = adWatchRows(sources, gsc, "2026-12-10", "2026-12-11");
   assert.equal(r.mtg.length, 2);
   assert.equal(r.mtg[0].cents.ebay, 500);
