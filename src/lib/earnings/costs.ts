@@ -75,6 +75,18 @@ const SEEDS: { seedKey: string; label: string; category: string; amountCents: nu
     note: "US$12.03 + US$1.20 estimated tax on Vercel. Auto-renew off; expires 2027-12-04.",
   },
   {
+    // Bought on Vercel 2026-12-11 with the owner's written yes (card: "ripthebox.com", US$11.90 plus tax, auto-renew off):
+    // Rip the Box, the pack opener with real prices.
+    seedKey: "domain-ripthebox-com-2026",
+    label: "Domain ripthebox.com (purchase)",
+    category: "Hosting",
+    amountCents: 1309,
+    currency: "USD",
+    startDay: "2026-12-11",
+    recurrence: "once",
+    note: "US$11.90 + US$1.19 estimated tax on Vercel. Auto-renew off; expires 2027-12-11.",
+  },
+  {
     // The owner's own card, kept for a RiftCompare giveaway prize (owner, 2026-11-30: giveaway cards and shipping are
     // marketing costs, at the cost paid, never the market value). Ledger: /mnt/project-files/finance/data/giveaways.csv.
     seedKey: "giveaway-lee-sin-centered-2026",
