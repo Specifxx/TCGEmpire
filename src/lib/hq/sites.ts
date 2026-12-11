@@ -118,6 +118,11 @@ export const HQ_SITES: HqSite[] = [
   { key: "trd", label: "TCG Release Dates", url: "https://tcgreleasedates.com", host: "tcgreleasedates.com", repo: "tcgreleasedates", owner: "compare-empire", tags: ["trd"], monitor: null,
     jobs: [{ file: "sync.yml", label: "Daily prices", maxAgeH: 26 }],
   },
+  // Rip the Box (owner, 2026-12-11): pack opener with real TCGplayer prices. Public like TCG Release Dates; HQ watches its
+  // daily sync, whose data commit is the one [deploy] release a day.
+  { key: "rtb", label: "Rip the Box", url: "https://ripthebox.com", host: "ripthebox.com", repo: "ripthebox", owner: "compare-empire", tags: ["rtb"], monitor: null,
+    jobs: [{ file: "sync.yml", label: "Daily prices", maxAgeH: 26 }],
+  },
   // MotorCompare and SportsCardCompare are PAUSED (owner, 2026-12-09: "cut the sites that aren't earning"): their Vercel
   // projects are paused, domains kept, repos untouched, so HQ no longer watches them. Put a row back to unpause.
   // A private repository: Actions runs cannot be read with RiftCompare's token, so only its home page is probed.
