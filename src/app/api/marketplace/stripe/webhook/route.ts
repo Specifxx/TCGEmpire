@@ -21,7 +21,7 @@ import { STORE_PLAN_PRICE_ID, isStorePlanSubscription, subscriptionIdOf, validat
 import { extendStorePlan, recordStorePlanStart } from "@/lib/store-plan-db";
 import { adAbandoned, adPaid } from "@/lib/sister-ads/server";
 import { notifyOwnerBounded } from "@/lib/ops/notify-owner";
-import { passExpired, passPaid } from "@/lib/premium-pass-server";
+import { passExpired, passPaid, passSupersededBySubscription } from "@/lib/premium-pass-server";
 
 export const dynamic = "force-dynamic";
 // Stripe needs the raw, unparsed body to verify the signature.
@@ -397,6 +397,8 @@ async function stampPremium(userId: string, until: Date, customerId: string | nu
     console.error(`stripe webhook: ${source} names unknown user ${userId}`);
     return;
   }
+  // A plan is paying for this account now, so its Premium is no longer a one-off pass's (lib/premium-pass-server.ts).
+  await passSupersededBySubscription(userId, until);
   const next = extendedPremiumUntil(u.premiumUntil, until);
   const linkCustomer = customerId && !u.stripeCustomerId;
   const tierChange = normalizeTier(u.premiumTier) !== tier;

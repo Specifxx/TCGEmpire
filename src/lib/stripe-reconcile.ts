@@ -14,6 +14,7 @@ import {
 } from "./stripe-entitlement";
 import { STORE_PLAN_PRICE_ID, isStorePlanSubscription } from "./store-plan";
 import { extendStorePlan } from "./store-plan-db";
+import { passSupersededBySubscription } from "./premium-pass-server";
 
 // Stripe ↔ premiumUntil reconciliation — the safety net under the webhook, and
 // the self-healing half of the Naron incident fix (Aug 2026).
@@ -142,6 +143,8 @@ export async function runStripeReconcile({ notify = true }: { notify?: boolean }
           continue;
         }
 
+        // An entitled plan holds this account: its Premium is no longer a one-off pass's (lib/premium-pass-server.ts).
+        await passSupersededBySubscription(user.id, until);
         const next = extendedPremiumUntil(user.premiumUntil, until);
         const link = customerId && !user.stripeCustomerId;
         // Same rule as the webhook's stampPremium: resolve the tier from the
