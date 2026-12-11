@@ -18,6 +18,8 @@ import { paidPair, pctMore, topArm, type TopArm } from "@/lib/top-pair";
 // started ~780px down, below the first screen. Below lg:
 //   • CardTopBuy puts the cheapest in-stock listing IN THE VISITOR'S MARKET and
 //     its Buy button directly under the card name;
+//     from 2026-12-11 desktop shows the same block too: at 1440 the comparison's #1 row sat
+//     below the fold under the alert box, so a desktop visitor saw no price to act on;
 //   • CardStickyBuyBar pins "US$X at {store} → Buy" + the watch heart to the
 //     bottom of the screen once that block has scrolled away, and hides again
 //     whenever the price comparison itself is on screen.
@@ -62,7 +64,7 @@ export function CardTopBuy({ rows, displayName }: { rows: MarketRow[]; displayNa
   // Owner, 2026-11-18: a plain store's cheapest price is drawn neutrally (the paid alternative line below is its hint).
   const plain = bestTreatment(true, { ebay: best.retailer.startsWith("ebay"), source: best.retailer, paid: isPaidLink(best.buyHref) }) === "plain";
   return (
-    <div {...{ [TOP_BUY_ATTR]: "" }} data-best={plain ? "plain" : "loud"} className={`mt-3 rounded-lg border p-3 lg:hidden ${plain ? "border-ink-700 bg-ink-900/60" : "border-brand-500/30 bg-brand-500/[0.06]"}`}>
+    <div {...{ [TOP_BUY_ATTR]: "" }} data-best={plain ? "plain" : "loud"} className={`mt-3 rounded-lg border p-3 ${plain ? "border-ink-700 bg-ink-900/60" : "border-brand-500/30 bg-brand-500/[0.06]"}`}>
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">{plain ? "Best price" : "Cheapest"}</div>

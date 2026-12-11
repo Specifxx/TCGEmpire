@@ -611,7 +611,12 @@ export function CardPriceComparison({
                   </div>
                   {pinned && i > 0 && prices[0].priceCents > 0 && (
                     <div className="num text-[11px] text-slate-500">
-                      +{Math.round(((p.priceCents - prices[0].priceCents) / prices[0].priceCents) * 100)}% vs cheapest
+                      {/* Under 1% the rounded figure read "+0%" on a dearer row (2026-12-11), so a small gap shows the money. */}
+                      {Math.round(((p.priceCents - prices[0].priceCents) / prices[0].priceCents) * 100) >= 1
+                        ? `+${Math.round(((p.priceCents - prices[0].priceCents) / prices[0].priceCents) * 100)}% vs cheapest`
+                        : p.priceCents > prices[0].priceCents
+                          ? `+${fmt(p.priceCents - prices[0].priceCents)} vs cheapest`
+                          : "same as cheapest"}
                     </div>
                   )}
                   {secondaryFmt(p.priceCents) && (

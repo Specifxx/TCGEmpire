@@ -1105,8 +1105,9 @@ export default async function CardPage({ params }: { params: { id: string } }) {
               </div>
             </div>
 
-            {/* Phones: the cheapest listing in the visitor's market and its Buy
-                button directly under the name (2026-09-26) — see CardMobileBuy. */}
+            {/* The cheapest listing in the visitor's market and its Buy button
+                directly under the name: phones from 2026-09-26, desktop too from
+                2026-12-11 — see CardMobileBuy. */}
             <CardTopBuy rows={rows} displayName={displayName} />
             {/* After a buy click on this card: watch it or add it to the collection (inline, 2026-11-22). */}
             <BuyFollowUp cardId={card.id} cardName={displayName} />

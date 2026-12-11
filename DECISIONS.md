@@ -27770,6 +27770,19 @@ A site's link to us must be rel="nofollow", "sponsored" or "ugc": the owner tapp
 rewarded followed link is a paid link under Google's spam policy. Reddit, purchases, tagging friends and copied posts earn nothing.
 Every way stays free, so the draw remains no purchase necessary.
 
+## 2026-12-11: The card page's cheapest price and Buy button on desktop too
+
+**Why.** The owner asked to make the sites' design better. On desktop (1440×900) a card page showed the title, the metrics and the
+price-drop alert box above the fold, and no Buy action: the comparison's #1 row started below the fold, against the card page's own
+above-the-fold rule. On phones `CardTopBuy` already put the cheapest listing and its Buy button under the name.
+
+**What.** `CardTopBuy` drops `lg:hidden`, so desktop gets the same block (same `computeMarket` row, same `card_top_buy` surface, the
+paid-alternative line under it). `CardStickyBuyBar` stays phone-only. The top-pair test is closed (`topArm()` is "line"), so the extra
+desktop `top_seen` events change no read. In the comparison, a pinned row under 1% dearer than the cheapest said "+0% vs cheapest"; it
+now shows the money gap ("+US$0.13 vs cheapest"), or "same as cheapest" at an equal price.
+
+**Roll back.** Put `lg:hidden` back on CardTopBuy's wrapper.
+
 ## 2026-12-11: Free listing, paid Store spotlight on all eight card sites
 
 Owner (card, 11 Dec): stores that ask to be listed are listed free (after the usual checks) and asked for a link back; the one
