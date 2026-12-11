@@ -27883,3 +27883,30 @@ cancel" shown with no Manage billing button while Stripe renewed it, and a secon
 stamps the account: the webhook's `stampPremium` and the daily reconcile. From then the time left reads as a subscription's. The
 paid pass time is kept (`premiumUntil` never moves back). If that plan is cancelled the account keeps reading as a subscriber
 until `premiumUntil` passes, then is offered passes again. `tests/premium-pass.test.ts`.
+
+## 2026-12-11: RM6's transfer: the listings export reads only what changed, and Rising Cards' demand read is one row a card
+
+**Why.** RM6 (live since 7 Dec) read 1.49 of its 5 GB by 11 Dec 03:33 UTC, about 0.5 GB a day and climbing (0.58 after both
+daily imports started exporting on 9 Dec): it would have run out around 17 Dec with the month resetting on 1 Jan. A 30-minute
+egress audit of live traffic measured visitors at about 0.01 GB a day. The cumulative audit (pg_stat_statements since RM6 started)
+put nearly all of it on two jobs: `getDemandVelocityOrThrow` (Rising Cards' seven scopes, ~230 calls a day, ~8,700 snapshot rows
+a call with the row id: 6.3M rows in three days) and the export's full read of `RetailerPrice` (245,588 rows, ~110 MB, twice a
+day).
+
+**What.**
+- `getDemandVelocityOrThrow` asks the database for one row per card (first and last snapshot in the window and how many, the
+  only things `velocityBetween` uses), for the whole catalogue at once, and the process keeps it 30 minutes so the scopes share
+  one read. Same numbers: checked against the old read on a local Postgres.
+- `scripts/export-public-data.ts` reads the listings as a diff against the snapshot on disk (`lib/public-data/listing-diff.ts`):
+  the database returns a 64-bit content hash and the lastSeen minute per row (~10 MB), the exporter rebuilds unchanged rows from
+  the previous files, reads only rows with a new hash in full (~15% of rows, ~6 MB), then one checksum row (count + md5 over every
+  row's full content md5) must match the rebuilt set, or it reads the table in full as before. On a local copy of the live
+  snapshot with a simulated import (new stamps, price and stock changes, deletes, new rows, a store with mixed lastSeen) the diff
+  export wrote byte-identical files to the full one. `EXPORT_FULL_LISTINGS=1` forces the full read.
+- `refresh-auctions.yml` and `price-freshness.yml` also start when CI finishes on main: GitHub ran one of six auction sweeps on
+  10 Dec (board 19 h stale) and one freshness check. A gate job sweeps auctions from a CI tick only 3.5 h after the last success.
+
+**Expected.** ~0.17 GB a day off the demand read and ~0.13 off the exports: RM6 from ~0.5 to ~0.2 GB a day. Measure with the
+ops check `neon:operational` (it prints GB a day) two days after merge.
+
+**Roll back.** Set `EXPORT_FULL_LISTINGS=1` in the export steps; revert `getDemandVelocityOrThrow` to the findMany.

@@ -14,9 +14,11 @@
 // and a sample of cards' cheapest prices are compared with what was read from
 // the database. Any mismatch fails the run, and a failed run publishes nothing.
 //
-// COST. One paged read of each public table: the listings table is the bulk
-// (~140k narrow rows, roughly 20-30 MB of transfer). It runs once a day, so it
-// replaces the site's own reads of the same rows rather than adding to them.
+// COST. One paged read of each public table, except the listings table (the
+// bulk: ~245k rows, ~110 MB a full read), which since 2026-12-11 is read as a
+// diff against the snapshot already on disk: a hash per row, the changed rows
+// in full, one checksum (lib/public-data/listing-diff.ts; ~15 MB). Any doubt
+// and it reads the table in full; EXPORT_FULL_LISTINGS=1 forces that.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -25,10 +27,12 @@ process.env.PUBLIC_DATA_MODE = "db";
 
 import { prisma, OPERATIONAL_URL_SOURCE } from "../src/lib/db";
 import { buildPublicFiles, type Tables } from "../src/lib/public-data/export";
-import { FILES, snapshotDir } from "../src/lib/public-data/format";
+import { FILES, PUBLIC_DATA_FORMAT, snapshotDir } from "../src/lib/public-data/format";
 import { modelInfo, PUBLIC_MODELS, type ModelName } from "../src/lib/public-data/models";
 import { publicDataSource, resetPublicDataSource } from "../src/lib/public-data/store";
 import { runPublicQuery } from "../src/lib/public-data/engine";
+import { CONTENT_SQL, contentDigest, planListingDiff, type HashedRow } from "../src/lib/public-data/listing-diff";
+import { Prisma } from "@prisma/client";
 
 const PAGE = 20_000;
 
@@ -57,6 +61,64 @@ async function readAll(model: ModelName): Promise<Record<string, unknown>[]> {
     if (page.length < PAGE) break;
   }
   return out;
+}
+
+/** The previous snapshot's listings, cardId restored from the file name. Null when there is none to trust. */
+function previousListings(dir: string): Record<string, unknown>[] | null {
+  try {
+    const meta = JSON.parse(fs.readFileSync(path.join(dir, FILES.meta), "utf8")) as { format?: number };
+    if (meta.format !== PUBLIC_DATA_FORMAT) return null;
+    const listingsDir = path.join(dir, FILES.listingsDir);
+    const out: Record<string, unknown>[] = [];
+    for (const f of fs.readdirSync(listingsDir)) {
+      if (!f.endsWith(".json")) continue;
+      const cardId = f.slice(0, -".json".length);
+      for (const r of JSON.parse(fs.readFileSync(path.join(listingsDir, f), "utf8")) as Record<string, unknown>[]) out.push({ ...r, cardId });
+    }
+    return out.length ? out : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * RetailerPrice without re-reading unchanged rows (lib/public-data/listing-diff.ts):
+ * hashes + lastSeen minutes, then only the rows with a new hash in full, then one
+ * checksum row. Null (and the caller reads the table in full) on any doubt.
+ */
+async function readListingsByDiff(dir: string): Promise<Record<string, unknown>[] | null> {
+  if (process.env.EXPORT_FULL_LISTINGS === "1") return null;
+  const previous = previousListings(dir);
+  if (!previous) {
+    console.log("  RetailerPrice: no previous snapshot to diff against; reading in full.");
+    return null;
+  }
+  const content = Prisma.raw(CONTENT_SQL);
+  const hashed = await prisma.$queryRaw<HashedRow[]>`
+    SELECT left(md5(${content}), 16) AS "h", floor(extract(epoch FROM "lastSeen") / 60)::int AS "m"
+    FROM "RetailerPrice"`;
+  const plan = planListingDiff(hashed, previous);
+  const fresh: Record<string, unknown>[] = [];
+  const fields = modelInfo("RetailerPrice").scalarFields.map((f) => f.name).filter((n) => n !== "id");
+  const cols = Prisma.raw(fields.map((n) => `"${n}"`).join(", "));
+  for (let i = 0; i < plan.fetch.length; i += 5_000) {
+    const batch = plan.fetch.slice(i, i + 5_000);
+    fresh.push(
+      ...(await prisma.$queryRaw<Record<string, unknown>[]>`
+        SELECT ${cols} FROM "RetailerPrice" WHERE left(md5(${content}), 16) = ANY(${batch}::text[])`),
+    );
+  }
+  const rows = [...plan.reused, ...fresh];
+  const [check] = await prisma.$queryRaw<{ n: number; digest: string | null }[]>`
+    SELECT count(*)::int AS "n", md5(string_agg(md5(${content}), '' ORDER BY md5(${content}))) AS "digest"
+    FROM "RetailerPrice"`;
+  const digest = contentDigest(rows);
+  if (check.n !== rows.length || check.digest !== digest) {
+    console.warn(`::warning::RetailerPrice diff did not check out (database ${check.n} rows, rebuilt ${rows.length}; digests ${check.n === rows.length ? "differ" : "not compared"}); reading in full.`);
+    return null;
+  }
+  console.log(`  RetailerPrice: ${plan.reused.length} rows unchanged (hash only), ${fresh.length} read in full; checksum matches.`);
+  return rows;
 }
 
 function writeTree(dir: string, files: Map<string, string>): { written: number; removed: number; bytes: number } {
@@ -122,7 +184,7 @@ async function main() {
   const tables: Tables = {};
   for (const model of PUBLIC_MODELS) {
     const t = Date.now();
-    tables[model] = await readAll(model);
+    tables[model] = (model === "RetailerPrice" ? await readListingsByDiff(dir) : null) ?? (await readAll(model));
     console.log(`  ${model.padEnd(22)} ${String(tables[model]!.length).padStart(7)} rows  (${Date.now() - t} ms)`);
   }
   if (!tables.Card?.length) throw new Error("The database returned no cards; refusing to publish an empty catalogue.");
