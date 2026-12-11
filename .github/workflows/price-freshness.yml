@@ -17,6 +17,14 @@ name: Price freshness (self-heal)
 on:
   schedule:
     - cron: "41 */3 * * *"
+  # GitHub drops most of these starts (10 Dec: one in 24 hours, and the ops
+  # check "has not succeeded for 13 hours"). CI finishing on main (every push,
+  # a dozen or more a day) is a second, reliable tick. The check reads only git
+  # and the Actions API, never the database, and re-exports only when stale.
+  workflow_run:
+    workflows: ["CI"]
+    branches: [main]
+    types: [completed]
   workflow_dispatch:
 
 concurrency:

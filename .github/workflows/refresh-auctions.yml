@@ -35,6 +35,14 @@ on:
     # 28-31 Oct saw three sweeps a day, not six, so one empty sweep left the board
     # 16 hours stale. A quiet minute is GitHub's own advice for scheduled jobs.
     - cron: "23 */4 * * *"
+  # GitHub also drops most of the minute-23 starts now (10 Dec: ONE sweep in 24
+  # hours, and the board 19 hours stale). Every push to main runs CI, a dozen or
+  # more times a day, so CI finishing is a second, reliable tick; the gate below
+  # turns it into a sweep only when the last good one is 3.5 hours old or more.
+  workflow_run:
+    workflows: ["CI"]
+    branches: [main]
+    types: [completed]
   workflow_dispatch: # manual "Run workflow" button
 
 # Never run two sweeps at once — they upsert the same rows.
@@ -42,8 +50,36 @@ concurrency:
   group: refresh-auctions
   cancel-in-progress: false
 
+permissions:
+  contents: read
+  actions: read
+
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      go: ${{ steps.due.outputs.go }}
+    steps:
+      - name: Is a sweep due?
+        id: due
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          # The cron and the button always sweep; a CI tick only when the last
+          # successful sweep is at least 3.5 hours old.
+          if [ "$EVENT" != "workflow_run" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          last=$(gh api "repos/$REPO/actions/workflows/refresh-auctions.yml/runs?status=success&per_page=1" -q '.workflow_runs[0].updated_at // empty' || true)
+          if [ -z "$last" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          age=$(( $(date +%s) - $(date -d "$last" +%s) ))
+          echo "Last successful sweep: $last ($(( age / 60 )) min ago)."
+          if [ "$age" -ge 12600 ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "go=false" >> "$GITHUB_OUTPUT"; fi
+
   sweep:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
     # Generous for a job that makes ~12 HTTP calls and a few hundred upserts, but
     # an eBay backoff or a cold Neon connection can add minutes, and a killed run

@@ -161,7 +161,8 @@ test("minting and the live pages use the rebuilt week-ago ranking, never a snaps
   assert.doesNotMatch(read("src/lib/rising-movement.ts"), /risingSnapshot|prisma/, "movement reads no snapshot");
   const demand = read("src/lib/demand-snapshot.ts");
   assert.match(demand, /GROUP BY "cardId"/, "aggregated in the database: one row per card");
-  assert.match(demand, /const v = velocityBetween\(pts\[0\], pts\[pts\.length - 1\], pts\.length\);/, "today's velocity uses the same arithmetic");
+  // Today's velocity is aggregated the same way since 2026-12-11 (Neon transfer) and goes through the same arithmetic.
+  assert.match(demand, /async function readVelocityForAllCards[\s\S]*?const v = velocityBetween\(first, last, Number\(r\.points\)\);/, "today's velocity uses the same arithmetic");
   const route = read("src/app/api/admin/rising-snapshot/route.ts");
   assert.match(route, /getRisingWeekAgo\(scope\),\s*cheapestOnEbayByPick\(analysis\.picks\),\s*getPriceMovers\(dropsMarket, 5\)/);
   assert.match(route, /toSnapshotData\(analysis, scope, now, weekAgo, ebay, drops\)/);
