@@ -27824,6 +27824,22 @@ using up the batch.
 
 **Roll back.** Stop dispatching; take `watch-starter` out of `MARKETING_ALLOWED` and every send is refused.
 
+## 2026-12-11 — Traffic first: focus sites, autopilot for the rest, Premium frozen (owner)
+
+The owner asked "what is the biggest thing we're doing wrong" and approved the answer on 11 Dec ("execute fully and
+immediately"): effort was spread over many sites, tests and features while traffic is the limit. Numbers that day (Empire HQ,
+/admin/earnings): A$1,142 earned in 7 days, 30,687 visitors (−12%), 560 Google clicks (−35%), Vercel A$89 a week against a
+A$6-a-day cap; DexCompare, MTG Compare and RiftCompare earned 71% of the 30 days' site-attributable money.
+Plan of record: project files strategy/traffic-first-plan-2026-12-11/index.html.
+
+- **Focus (growth work):** DexCompare, MTG Compare, RiftCompare. **Hooks that feed them:** Rip the Box and TCG Prices
+  (the @tcgprices.app Instagram). **Autopilot until 18 Jan 2027:** every other site runs its imports, fixes and alarms only:
+  no new features, redesigns or growth work. Scent and KaeYoung moved to weekly releases.
+- **Tests:** g1 stopped (arm b lost 55%), h1 shipped ("View deals" on every tile), c1, a1 and mkt-order ended unread
+  (too few visits). From 22 Dec at most one bold test per focus site at a time; two weeks only shows a ~25% change.
+- **Premium frozen until May 2027:** no repricing and no new Premium features (12 paying, US$54.56 a month on 11 Dec, against
+  ~A$1,140 a week from affiliate links). The ~A$10k-a-month goal is unchanged.
+
 ## 2026-12-11: One-off Premium passes for everyone, and no trials anywhere
 
 **Why.** The owner (11 Dec): "allow like once-off premium access, like one day premium access for like $1 … 1 day access, 1 week
