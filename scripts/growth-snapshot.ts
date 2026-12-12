@@ -51,7 +51,7 @@ async function main() {
     console.log(`${host}: ok (${got.length} of ${props.length} properties)`);
   }
   const json = { updatedAt: new Date().toISOString(), sites };
-  await prisma.opsSnapshot.upsert({ where: { key: "growth:gsc" }, create: { key: "growth:gsc", json }, update: { json } });
+  await prisma.opsSnapshot.upsert({ where: { key: "growth:gsc" }, create: { key: "growth:gsc", json }, update: { json }, select: { key: true } });
   console.log("Stored growth:gsc.");
 }
 

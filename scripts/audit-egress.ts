@@ -292,6 +292,55 @@ async function snapshot(): Promise<Snapshot> {
   };
 }
 
+// --grouped (2026-12-13). The ranked report above keys on queryid, and Prisma
+// gives every IN (...) arity its own id, so a read spread over hundreds of
+// arities never reaches the top 60, and a shape called 100,000 times with one
+// row each ranks nowhere although every answer carries its column header. This
+// mode folds the parameter lists server-side ($1, $2, $3 -> $N), groups by the
+// folded text, and prints one tab-separated line per group, by rows and then
+// by calls. It keeps no baseline: run it twice and subtract for a rate. The
+// read is a few hundred short lines.
+const GROUPED = process.argv.includes("--grouped");
+async function groupedReport(): Promise<void> {
+  const rows = await db.$queryRaw<{ shape: string; shapes: bigint; calls: bigint; rows: bigint }[]>`
+    SELECT regexp_replace(regexp_replace(left(query, 600), '\\$\\d+(\\s*,\\s*\\$\\d+)*', '$N', 'g'), '\\s+', ' ', 'g') AS shape,
+           COUNT(*)::bigint AS shapes, SUM(calls)::bigint AS calls, SUM(rows)::bigint AS rows
+    FROM pg_stat_statements
+    WHERE dbid = (SELECT oid FROM pg_database WHERE datname = current_database())
+    GROUP BY 1
+  `;
+  const app = rows.filter((r) => !isPlatformNoise(r.shape));
+  const line = (r: (typeof rows)[number]) => `GROUPED\t${r.rows}\t${r.calls}\t${r.shapes}\t${r.shape.slice(0, 420)}`;
+  console.log(`Database under audit: ${DB_LABEL}`);
+  console.log(`Wall clock: ${new Date().toISOString()}`);
+  console.log(`${rows.length} folded shapes (${app.length} the application's). Columns: rows, calls, arities, statement.`);
+  console.log("\n━━━ By rows returned ━━━");
+  for (const r of [...app].sort((a, b) => Number(b.rows - a.rows)).slice(0, 90)) console.log(line(r));
+  console.log("\n━━━ By calls ━━━");
+  for (const r of [...app].sort((a, b) => Number(b.calls - a.calls)).slice(0, 60)) console.log(line(r));
+  // Row counts hide wide rows: a JSON or text column lives in TOAST, which the per-table "row B" above leaves out.
+  const wide = await db.$queryRaw<{ relname: string; live: bigint; heap: bigint; toast: bigint }[]>`
+    SELECT c.relname, s.n_live_tup::bigint AS live, pg_relation_size(c.oid)::bigint AS heap,
+           COALESCE(pg_total_relation_size(NULLIF(c.reltoastrelid, 0)), 0)::bigint AS toast
+    FROM pg_class c JOIN pg_stat_user_tables s ON s.relid = c.oid
+    WHERE c.relkind = 'r' ORDER BY 4 DESC LIMIT 12
+  `;
+  console.log("\n━━━ Tables by TOAST (wide values the row counts hide) ━━━");
+  for (const w of wide) console.log(`WIDE\t${w.relname}\t${w.live} rows\theap ${(Number(w.heap) / 1e6).toFixed(1)} MB\ttoast ${(Number(w.toast) / 1e6).toFixed(1)} MB`);
+  try {
+    const snaps = await db.$queryRaw<{ key: string; bytes: number; updatedAt: Date }[]>`
+      SELECT "key", length("json"::text)::int AS bytes, "updatedAt" FROM "OpsSnapshot" ORDER BY 2 DESC LIMIT 30
+    `;
+    console.log("\n━━━ OpsSnapshot values ━━━");
+    for (const r of snaps) console.log(`SNAP\t${r.bytes}\t${r.key}\t${new Date(r.updatedAt).toISOString()}`);
+  } catch (e) {
+    console.log(`  (OpsSnapshot not read: ${e instanceof Error ? e.message.split("\n")[0] : e})`);
+  }
+  const totalCalls = app.reduce((n, r) => n + Number(r.calls), 0);
+  const totalRows = app.reduce((n, r) => n + Number(r.rows), 0);
+  console.log(`\nGROUPED-TOTAL\t${totalRows}\t${totalCalls}`);
+}
+
 async function main() {
   await wakeDb();
 
@@ -306,6 +355,11 @@ async function main() {
     await db.$executeRawUnsafe("CREATE EXTENSION IF NOT EXISTS pg_stat_statements");
   } catch (e) {
     pgssError = e instanceof Error ? e.message.split("\n")[0] : String(e);
+  }
+
+  if (GROUPED) {
+    await groupedReport();
+    return;
   }
 
   const first = await snapshot();

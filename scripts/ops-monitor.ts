@@ -167,7 +167,7 @@ async function main() {
   if (!DRY_RUN) {
     try {
       const json = report as unknown as Prisma.InputJsonValue;
-      await prisma.opsSnapshot.upsert({ where: { key: "latest" }, create: { key: "latest", json }, update: { json } });
+      await prisma.opsSnapshot.upsert({ where: { key: "latest" }, create: { key: "latest", json }, update: { json }, select: { key: true } });
     } catch (e) {
       console.warn(`(snapshot not stored for /admin/health: ${e instanceof Error ? e.message.split("\n").pop() : e})`);
     }
@@ -176,7 +176,7 @@ async function main() {
   if (!DRY_RUN && sisters.length) {
     try {
       const json = { v: 1, at: now.toISOString(), sites: sisters } satisfies HqSnapshot as unknown as Prisma.InputJsonValue;
-      await prisma.opsSnapshot.upsert({ where: { key: HQ_SNAPSHOT_KEY }, create: { key: HQ_SNAPSHOT_KEY, json }, update: { json } });
+      await prisma.opsSnapshot.upsert({ where: { key: HQ_SNAPSHOT_KEY }, create: { key: HQ_SNAPSHOT_KEY, json }, update: { json }, select: { key: true } });
     } catch (e) {
       console.warn(`(Empire HQ snapshot not stored: ${e instanceof Error ? e.message.split("\n").pop() : e})`);
     }

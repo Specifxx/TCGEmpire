@@ -24,7 +24,7 @@ async function handlePOST(req: Request) {
   if (body?.done === false) delete done[id];
   else done[id] = new Date().toISOString().slice(0, 10);
   const json = { done } as unknown as Prisma.InputJsonValue;
-  await prisma.opsSnapshot.upsert({ where: { key: STEPS_DONE_KEY }, create: { key: STEPS_DONE_KEY, json }, update: { json } });
+  await prisma.opsSnapshot.upsert({ where: { key: STEPS_DONE_KEY }, create: { key: STEPS_DONE_KEY, json }, update: { json }, select: { key: true } });
   return NextResponse.json({ ok: true });
 }
 
