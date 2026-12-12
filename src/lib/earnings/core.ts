@@ -1019,7 +1019,12 @@ export const TAG_NAMES: Record<string, string> = {
 // MTG Compare's old singles site (before 2026-10-21) tagged its links `mc-…`;
 // late TCGplayer sales from those clicks are MTG Compare's money, not a site
 // called "MC" (2026-11-03, thread "Turn around underperforming sites").
-export const TAG_ALIASES: Record<string, string> = { tcgplayer: "rc", mc: "mtg" };
+// RiftCompare's TCGplayer AD placements start `tcg_` (`tcg_phone-…` phone strip, `tcg_strip-…` picks strip,
+// `tcg_inline…` inline block, `tcg_<where>…` phone dock; lib/affiliate.ts callers), so they formed a "TCG"
+// site of their own: the growth report's "tcg · TCGplayer" row was Rift money, and the ad test watch's Rift
+// control missed it (2026-12-13, thread "Check Rift TCGplayer earnings drop"). No sister sends `tcg-`/`tcg_`
+// (TCG Prices is `tcgprices-`, TCG Singles DB `tcgsdb-`).
+export const TAG_ALIASES: Record<string, string> = { tcgplayer: "rc", tcg: "rc", mc: "mtg" };
 
 export function tagGroup(tag: string): { key: string; label: string } {
   const t = tag.trim().toLowerCase();
