@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-12T01:40:25.242Z",
+ "generatedAt": "2026-12-12T11:34:08.207Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -443,7 +443,7 @@
    "currency": "GBP",
    "store": "Topaz Cards",
    "image": "https://static1.squarespace.com/static/68dadc42bea8106d8005c8d1/68dadf39d876c342feea6c5c/69a18cf9b370b6702be66c94/1793889923262/",
-   "refCents": 1995,
+   "refCents": 1997,
    "refLabel": "median store price",
    "savingPct": 25
   },
@@ -523,7 +523,7 @@
    "currency": "USD",
    "store": "DK's Cards",
    "image": "https://cdn.shopify.com/s/files/1/1023/1857/1813/files/635366-disc-16e15917-sf8d860ef7d-u1000.jpg?v=1795654455",
-   "refCents": 899,
+   "refCents": 897,
    "refLabel": "median store price",
    "savingPct": 44
   },
