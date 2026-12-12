@@ -92,3 +92,15 @@ test("the offer bar shows only while something dated is true, and its paid butto
     assert.equal(offerBarDue(p, false, false, ms("2027-01-03T12:00:00Z")), false, p);
   assert.match(readFileSync("src/components/BfModeBar.tsx", "utf8"), /offerBarDue\(/);
 });
+
+test("in the browser the named days start at the visitor's own midnight (owner, 2026-12-13: Boxing Day)", () => {
+  // Sydney (+11 in summer): Boxing Day from its own midnight, 16 hours before New York's.
+  assert.equal(offerPhase(Date.parse("2026-12-25T13:00:00Z"), 660), "boxingDay");
+  assert.equal(offerPhase(Date.parse("2026-12-25T13:00:00Z")), "lastOrders");
+  assert.equal(offerPhase(Date.parse("2026-12-26T12:59:00Z"), 660), "boxingDay");
+  assert.equal(offerPhase(Date.parse("2026-12-26T13:00:00Z"), 660), "afterChristmas");
+  // London (0): its own Boxing Day; Toronto (-300) is New York's calendar.
+  assert.equal(offerPhase(Date.parse("2026-12-26T00:00:00Z"), 0), "boxingDay");
+  assert.equal(offerPhase(Date.parse("2026-12-26T04:59:00Z"), -300), "lastOrders");
+  assert.equal(offerPhase(Date.parse("2026-12-31T13:00:00Z"), 660), "newYear");
+});

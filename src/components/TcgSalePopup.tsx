@@ -15,7 +15,7 @@
 // It is still once a visit, never while typing, and its ✕ keeps it away for OFFER_CLOSE_DAYS.
 import { useEffect, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import { BF_MODE, BF_PHASE_LABEL, bfHref, bfPhase, formatCountdown, lastChanceOn, type BfPhase } from "@/lib/bf-mode";
-import { OFFER_CLOSE_DAYS, OFFER_PHASE_SHORT, offerCalendarOn, tcgOfferCopy, offerPhase, type OfferPhase } from "@/lib/offer-calendar";
+import { OFFER_CLOSE_DAYS, OFFER_PHASE_SHORT, offerCalendarOn, tcgOfferCopy, offerPhase, visitorOffset, type OfferPhase } from "@/lib/offer-calendar";
 import { tcgSaleOn } from "@/components/TcgSaleChip";
 import { MIN_TILES, loadPopupEbay, popupArm, popupClick, popupShown, usePopupMarket, type PopupTile } from "@/lib/popup-ab";
 
@@ -133,7 +133,7 @@ export function TcgSalePopup({
       setArm(use ? "ebay" : "tcg");
       setTiles(use ? ebay!.slice(0, 4) : []);
       if (!isLast) popupShown(shown, market);
-      setOffer(sale ? null : offerPhase(now));
+      setOffer(sale ? null : offerPhase(now, visitorOffset()));
       setPhase(bfPhase(now));
       setLast(isLast);
       setLeft(BF_MODE.end - now);
