@@ -1553,7 +1553,7 @@ export function noteUnknownSet(acc: Map<string, UnknownSet>, setName: string | u
 async function recordUnknownSets(acc: Map<string, UnknownSet>): Promise<void> {
   const json = { checkedAt: new Date().toISOString(), sets: [...acc.values()] };
   try {
-    await prisma.opsSnapshot.upsert({ where: { key: UNKNOWN_SETS_KEY }, create: { key: UNKNOWN_SETS_KEY, json }, update: { json } });
+    await prisma.opsSnapshot.upsert({ where: { key: UNKNOWN_SETS_KEY }, create: { key: UNKNOWN_SETS_KEY, json }, update: { json }, select: { key: true } });
     if (json.sets.length) console.warn(`TCGplayer lists ${json.sets.length} Riftbound set(s) SETS does not know: ${json.sets.map((s) => s.setName).join(", ")}`);
   } catch (e) {
     console.warn("Could not record unknown TCGplayer sets (continuing):", (e as Error).message);

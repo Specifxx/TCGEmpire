@@ -27996,3 +27996,26 @@ not be set from an agent session (GitHub Actions variables are refused through t
   variable was never set. Accounts with a reason to come back return far more often (58% vs 20% after day 7).
 - **Brevo cap:** scheduled batches are 120 a day through 16 Dec while the watch-starter batches (150 a day) finish, then 240.
 - **Stop:** set `WEEKLY_DROP_LIVE=off`. The 1%-unsubscribe stop rule from 2026-12-03 still applies.
+
+## 2026-12-13: RM6's transfer, second cut: the stored earnings rows are kept gzipped, and no snapshot write asks for its value back
+
+**Why.** After the 11 Dec cuts RM6 read about 0.24 GB a day (1.49 GB on 11 Dec 03:31 UTC, 1.80 on 12 Dec 11:08), down from 0.58
+but still out around 25 Dec: 3.2 GB left needs 0.16 a day or less to reach the 1 Jan reset. The egress audit's ranked report
+showed nothing big left, because it ranks by rows returned times the table's heap row width, and the largest reader left returns
+few rows: `OpsSnapshot`'s `earnings:*` values live in TOAST (13 Dec: product clicks 633 KB, network clicks 518 KB, eBay 439 KB,
+1.9 MB across the 23 rows). They were read about 350 times a day (`readStored`: the earnings dashboard and its APIs, HQ, the
+reports, the three-hourly refresh), and every one of the ~160 writes a day sent its value back as well, because Prisma's upsert
+returns the row. Roughly 0.1 GB a day.
+
+**What.**
+- `lib/earnings/stored.ts`: a value over 2 KB is stored as `{ __gz: "<base64 of its gzipped JSON>" }` (about 14 times smaller
+  in a local Postgres test) and unpacked on read; a row written before this, or a small one, is read as it is; an unreadable
+  row counts as missing, so the next refresh rewrites it. Only Vercel reads and writes these rows, so the format changes with
+  the release that carries this code.
+- Every `opsSnapshot.upsert` (earnings, ops monitor, HQ, growth, sealed import) selects the key only.
+- `scripts/audit-egress.ts --grouped` (and the workflow's `grouped` box): statements with their IN-lists folded, by rows and by
+  calls, the tables by TOAST size and each OpsSnapshot value's size. The ranked report could not see this reader.
+
+**Expected.** About 0.24 to about 0.14 GB a day from the release that carries it. Read `neon:operational` two days later.
+
+**Roll back.** Revert `stored.ts`; packed rows then read as missing and the three-hourly refresh rewrites them plain.
