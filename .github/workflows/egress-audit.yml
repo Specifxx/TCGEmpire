@@ -57,6 +57,10 @@ on:
         type: choice
         default: both
         options: [both, operational, history]
+      grouped:
+        description: "Operational only: statements grouped with IN-lists folded, by rows and by calls (no sample)"
+        type: boolean
+        default: false
 
 concurrency:
   group: egress-audit
@@ -115,8 +119,20 @@ jobs:
       - run: npm ci
       - run: npx prisma generate
 
+      - name: Grouped statement report (operational)
+        if: inputs.grouped
+        run: |
+          set -o pipefail
+          npx tsx scripts/audit-egress.ts --grouped | tee grouped.txt
+          {
+            echo "## Operational project (RM6), statements grouped"
+            echo '```'
+            cut -c1-300 grouped.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Audit the OPERATIONAL project
-        if: env.WHICH != 'history'
+        if: env.WHICH != 'history' && !inputs.grouped
         run: |
           set -o pipefail
           if [ -z "${DATABASE_URL:-}" ]; then
@@ -136,7 +152,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Audit the HISTORY project
-        if: env.WHICH != 'operational'
+        if: env.WHICH != 'operational' && !inputs.grouped
         run: |
           set -o pipefail
           if [ -z "${HISTORY_DATABASE_URL:-}" ] && [ -z "${RH10:-}" ]; then
