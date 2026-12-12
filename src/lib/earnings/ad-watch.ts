@@ -14,6 +14,8 @@ export const WATCH_SITES = [
   { key: "mtg", label: "MTG Compare (eBay takeover)", tags: ["mtg"], host: "mtgcompare.app" },
   { key: "dex", label: "DexCompare (TCGplayer takeover)", tags: ["dex"], host: "dexcompare.io" },
   { key: "op", label: "OP Compare (subtle formats)", tags: ["oc", "op"], host: "opcompare.app" },
+  // TCG Prices joined 12 Dec 2026 (owner: the takeover test with eBay and TCGplayer, 12-17 Dec; tcgcompare PR 373).
+  { key: "tcgp", label: "TCG Prices (eBay + TCGplayer takeover)", tags: ["tcgprices"], host: "tcgprices.app" },
 ] as const;
 
 export const WATCH_NETWORKS = ["ebay", "tcgplayer", "amazon"] as const;
