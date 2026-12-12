@@ -318,6 +318,24 @@ async function groupedReport(): Promise<void> {
   for (const r of [...app].sort((a, b) => Number(b.rows - a.rows)).slice(0, 90)) console.log(line(r));
   console.log("\n━━━ By calls ━━━");
   for (const r of [...app].sort((a, b) => Number(b.calls - a.calls)).slice(0, 60)) console.log(line(r));
+  // Row counts hide wide rows: a JSON or text column lives in TOAST, which the per-table "row B" above leaves out.
+  const wide = await db.$queryRaw<{ relname: string; live: bigint; heap: bigint; toast: bigint }[]>`
+    SELECT c.relname, s.n_live_tup::bigint AS live, pg_relation_size(c.oid)::bigint AS heap,
+           COALESCE(pg_total_relation_size(NULLIF(c.reltoastrelid, 0)), 0)::bigint AS toast
+    FROM pg_class c JOIN pg_stat_user_tables s ON s.relid = c.oid
+    WHERE c.relkind = 'r' ORDER BY 4 DESC LIMIT 12
+  `;
+  console.log("\n━━━ Tables by TOAST (wide values the row counts hide) ━━━");
+  for (const w of wide) console.log(`WIDE\t${w.relname}\t${w.live} rows\theap ${(Number(w.heap) / 1e6).toFixed(1)} MB\ttoast ${(Number(w.toast) / 1e6).toFixed(1)} MB`);
+  try {
+    const snaps = await db.$queryRaw<{ key: string; bytes: number; updatedAt: Date }[]>`
+      SELECT "key", length("json"::text)::int AS bytes, "updatedAt" FROM "OpsSnapshot" ORDER BY 2 DESC LIMIT 30
+    `;
+    console.log("\n━━━ OpsSnapshot values ━━━");
+    for (const r of snaps) console.log(`SNAP\t${r.bytes}\t${r.key}\t${new Date(r.updatedAt).toISOString()}`);
+  } catch (e) {
+    console.log(`  (OpsSnapshot not read: ${e instanceof Error ? e.message.split("\n")[0] : e})`);
+  }
   const totalCalls = app.reduce((n, r) => n + Number(r.calls), 0);
   const totalRows = app.reduce((n, r) => n + Number(r.rows), 0);
   console.log(`\nGROUPED-TOTAL\t${totalRows}\t${totalCalls}`);
