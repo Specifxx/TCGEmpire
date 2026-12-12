@@ -68,8 +68,27 @@ function nthWeekday(year: number, month: number, weekday: number, n: number): nu
   return 1 + ((weekday - first + 7) % 7) + (n - 1) * 7;
 }
 
+/** New York's offset from UTC in winter, in minutes: the server's calendar (TCGplayer's own clock). */
+export const NY_OFFSET_MINUTES = -300;
+
 /**
- * The season, every year, read in New York time (TCGplayer's own clock; UTC-5 in winter). Only shopping days everyone
+ * The visitor's own offset from UTC in minutes, east positive (Sydney +660 in summer), read in the browser; New York's on the
+ * server or when the browser will not say. Boxing Day starts at the visitor's own midnight (owner, 2026-12-13: "geared up for
+ * Boxing Day sales"): read in New York time, Australia's Boxing Day bar only arrived at 4pm on the 26th.
+ */
+export function visitorOffset(): number {
+  try {
+    if (typeof window === "undefined") return NY_OFFSET_MINUTES;
+    const o = -new Date().getTimezoneOffset();
+    return Number.isFinite(o) && Math.abs(o) <= 14 * 60 ? o : NY_OFFSET_MINUTES;
+  } catch {
+    return NY_OFFSET_MINUTES;
+  }
+}
+
+/**
+ * The season, every year, read in New York time (TCGplayer's own clock; UTC-5 in winter) on the server, and in the visitor's
+ * own time zone in the browser (pass visitorOffset()), so a named day starts at the visitor's own midnight. Only shopping days everyone
  * knows by name, each with a fixed rule, so nothing here needs a date to be announced first:
  * - Black Friday (the day after US Thanksgiving, the fourth Thursday of November) through the weekend, then Cyber Monday;
  *   in a year TCGplayer runs its own sale, BF_MODE has the slot first and this is only the fallback.
@@ -80,8 +99,8 @@ function nthWeekday(year: number, month: number, weekday: number, n: number): nu
  * A sale whose dates its organiser announces each year (Prime Day, Click Frenzy, EOFY, a partner's own sale) is never
  * guessed here: it goes in as a site's OfferEvent, or BF_MODE, once the organiser has published it.
  */
-export function offerPhase(now: number): OfferPhase {
-  const ny = new Date(now - 5 * 3600 * 1000);
+export function offerPhase(now: number, offsetMinutes: number = NY_OFFSET_MINUTES): OfferPhase {
+  const ny = new Date(now + offsetMinutes * 60_000);
   const y = ny.getUTCFullYear();
   const m = ny.getUTCMonth() + 1;
   const d = ny.getUTCDate();

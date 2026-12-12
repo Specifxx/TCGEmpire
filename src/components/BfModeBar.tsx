@@ -16,6 +16,7 @@ import {
   offerBarDue,
   offerBarPaid,
   offerPhase,
+  visitorOffset,
   tcgOrderByNote,
   type OfferEvent,
   type OfferPhase,
@@ -42,11 +43,11 @@ export type EvergreenBar = {
 
 type Shown = { kind: "bf"; phase: BfPhase } | { kind: "offer"; phase: OfferPhase; event: OfferEvent | null } | { kind: "none" };
 
-function read(now: number, evergreen: EvergreenBar | undefined): Shown {
+function read(now: number, evergreen: EvergreenBar | undefined, offset?: number): Shown {
   if (bfModeOn(now)) return { kind: "bf", phase: bfPhase(now) };
   if (evergreen && offerCalendarOn(now)) {
     // Only while something dated is true (offerBarDue, owner 2026-12-04); any other day, no bar.
-    const phase = offerPhase(now);
+    const phase = offerPhase(now, offset);
     const event = activeEvent(evergreen.events, now);
     return offerBarDue(phase, Boolean(event), Boolean(evergreen.tcgplayer), now) ? { kind: "offer", phase, event } : { kind: "none" };
   }
@@ -100,7 +101,7 @@ export function BfModeBar({
     const edge = [BF_MODE.lastChance, BF_MODE.end].find((t) => t > now);
     const edgeTimer = edge && edge - now < 2 ** 31 - 1 ? window.setTimeout(() => setLastChance(Boolean(ad) && lastChanceOn(Date.now())), edge - now + 50) : 0;
     setClock(now);
-    const s = read(now, evergreen);
+    const s = read(now, evergreen, visitorOffset());
     setShown(s);
     setNote(s.kind === "offer" && evergreen?.tcgplayer ? tcgOrderByNote(s.phase, now) : null);
     try {
