@@ -27985,3 +27985,14 @@ shared account and the profile card on Rift, Dex, MTG and TCG Prices (`lib/profi
 - **Phones:** the eyebrow chip is hidden and the sentence moves under the card, so at 390px the note, tabs, price and button
   sit between ~340 and ~770px, above the bottom bar. Every sister Premium page gets the same card (one PR each).
 - **Unchanged:** no trials, passes never renew, Premium keeps ads, the cheapest price is never paywalled.
+
+## 2026-12-12: The weekly price-drop email goes live
+
+**Decision (owner, 12 Dec: "Go ahead I'll take your recommendations", on the what-works audit):** the scheduled weekly-drop runs now
+send unless the repository variable `WEEKLY_DROP_LIVE` is set to something other than `on` (unset counts as `on`). The variable could
+not be set from an agent session (GitHub Actions variables are refused through the proxy), so the default moved into the workflow.
+
+- **Why:** the one pilot issue (W49) reached 1,022 inboxes with 196 opens, 31 clickers and 0 unsubscribes, then stalled because the
+  variable was never set. Accounts with a reason to come back return far more often (58% vs 20% after day 7).
+- **Brevo cap:** scheduled batches are 120 a day through 16 Dec while the watch-starter batches (150 a day) finish, then 240.
+- **Stop:** set `WEEKLY_DROP_LIVE=off`. The 1%-unsubscribe stop rule from 2026-12-03 still applies.
