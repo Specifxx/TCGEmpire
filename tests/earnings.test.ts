@@ -209,6 +209,10 @@ test("eBay by tag: grouped by the tag's site prefix, then each full tag, within 
   assert.equal(tagGroup("lorcana").key, "lor", "no separator: the first three characters");
   assert.equal(tagGroup("pkmn-kindhub").key, "pkmn");
   assert.equal(tagGroup("tcgplayer-preorders-radiance").key, "rc", "RiftCompare's TCGplayer sub-ids count to RiftCompare");
+  assert.equal(tagGroup("tcg_phone-home").key, "rc", "RiftCompare's TCGplayer ad placements count to RiftCompare");
+  assert.equal(tagGroup("tcg_strip-card").key, "rc");
+  assert.equal(tagGroup("tcgprices-us-card").key, "tcgprices");
+  assert.equal(tagGroup("tcgsdb-x").key, "tcgsdb");
   assert.equal(tagGroup("mc-us-card").key, "mtg", "the old MTG singles site's mc- tags count to MTG Compare");
   assert.equal(tagGroup("").label, "No tag");
   assert.deepEqual(tagGroup("zz-thing"), { key: "zz", label: "ZZ" });
