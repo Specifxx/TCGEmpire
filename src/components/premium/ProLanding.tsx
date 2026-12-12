@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ProPricePicker, type ProCtaProps, type ProPriceFigures } from "./ProPricePicker";
 import { type SiteRating } from "@/lib/site-rating";
+import type { PassOffer } from "@/lib/premium-pass";
 import { SiteRatingBadge } from "@/components/SiteRatingBadge";
 import { ReviewsSection } from "@/components/ReviewsSection";
 import { FREE_HISTORY_DAYS } from "@/lib/history-access";
@@ -177,7 +178,21 @@ function trialOn(cta: ProCtaProps): boolean {
   return cta.trialAvailable && cta.trialDays > 0 && cta.trialFeeCents === 0;
 }
 
-export function ProLanding({ prices, cta, rating, proof }: { prices: ProPriceFigures; cta: ProCtaProps; rating: SiteRating | null; proof?: ReactNode }) {
+export function ProLanding({
+  prices,
+  cta,
+  rating,
+  proof,
+  passes = [],
+  riseNote = null,
+}: {
+  prices: ProPriceFigures;
+  cta: ProCtaProps;
+  rating: SiteRating | null;
+  proof?: ReactNode;
+  passes?: PassOffer[];
+  riseNote?: ReactNode;
+}) {
   const scan = scannerOn();
   const features = scan
     ? [
@@ -191,17 +206,18 @@ export function ProLanding({ prices, cta, rating, proof }: { prices: ProPriceFig
     : COMPARISON;
   return (
     <div data-pro-landing>
-      {/* On a phone the plan card comes straight after the headline, before
-          the ticks, so the price and the button are on the first screens. */}
-      <section className="grid items-start gap-x-12 gap-y-8 pt-2 md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] md:grid-rows-[auto_1fr] md:gap-y-6 md:pt-6">
+      {/* EVERYTHING THAT IS FOR SALE IS ON THE FIRST SCREEN (owner, 2026-12-11: "the actual prices and plan and note that
+          premium is increasing is at the very top so people can see it without scrolling"). On a phone the plan card comes
+          straight after the one-line headline (the sentence, ticks and rating follow it); from md it sits beside them. The
+          card holds the price-rise note, the Monthly / Annual / One-off pass tabs and the button. */}
+      <section className="grid items-start gap-x-12 gap-y-5 pt-1 md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] md:grid-rows-[auto_1fr] md:gap-y-6 md:pt-6">
         <div className="md:col-start-1 md:row-start-1 md:pt-4">
-          <span className="chip bg-brand-500/15 text-[11px] font-bold uppercase tracking-wider text-brand-400">RiftCompare Premium</span>
-          <h1 className="mt-4 text-3xl leading-tight text-white sm:text-4xl">Buy Riftbound for less, and let us watch the prices.</h1>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-300">
+          <span className="chip hidden bg-brand-500/15 text-[11px] font-bold uppercase tracking-wider text-brand-400 sm:inline-flex">RiftCompare Premium</span>
+          <h1 className="text-2xl leading-tight text-white sm:mt-4 sm:text-4xl">Buy Riftbound for less, and let us watch the prices.</h1>
+          <p className="mt-3 hidden max-w-xl text-base leading-relaxed text-slate-300 md:block">
             Premium plans the cheapest delivered order for any deck or list, emails you when a card or box hits your price, and keeps every
             day of price history. Comparing prices stays free.
           </p>
-          {proof}
           {trialOn(cta) && (
             <p className="mt-3 text-base font-semibold text-emerald-300">
               Try everything free for {cta.trialDays} days. Cancel before it ends and you pay nothing.
@@ -209,7 +225,8 @@ export function ProLanding({ prices, cta, rating, proof }: { prices: ProPriceFig
           )}
         </div>
 
-        <div id="pro-plan" className="card-surface scroll-mt-header p-6 md:col-start-2 md:row-span-2 md:row-start-1">
+        <div id="pro-plan" className="card-surface scroll-mt-header p-5 sm:p-6 md:col-start-2 md:row-span-2 md:row-start-1">
+          {riseNote}
           <div className="flex items-center justify-between">
             <h2 className="flex items-center gap-2 text-lg text-white">
               Premium
@@ -222,7 +239,7 @@ export function ProLanding({ prices, cta, rating, proof }: { prices: ProPriceFig
             </a>
           </div>
           <div className="mt-4">
-            <ProPricePicker prices={prices} cta={cta} />
+            <ProPricePicker prices={prices} cta={cta} passes={passes} />
           </div>
           <p className="mt-4 border-t border-ink-800 pt-4 text-center text-xs text-slate-400">
             {trialOn(cta) ? `${cta.trialDays} days free · ` : ""}Cancel anytime ·{" "}
@@ -233,6 +250,11 @@ export function ProLanding({ prices, cta, rating, proof }: { prices: ProPriceFig
         </div>
 
         <div className="md:col-start-1 md:row-start-2">
+          <p className="mb-4 text-base leading-relaxed text-slate-300 md:hidden">
+            Premium plans the cheapest delivered order for any deck or list, emails you when a card or box hits your price, and keeps every
+            day of price history. Comparing prices stays free.
+          </p>
+          {proof && <div className="mb-4 empty:hidden">{proof}</div>}
           <ul className="grid gap-2.5 sm:grid-cols-2">
             {HERO_TICKS.map((t) => (
               <li key={t} className="flex items-start gap-2.5 text-sm font-medium text-slate-200">
