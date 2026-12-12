@@ -5,8 +5,8 @@ name: Weekly price-drop email
 # lives; this job only calls it with CRON_SECRET.
 #
 # Schedule: Wednesday to Sunday 22:17 UTC, one batch of at most 240 a day (Brevo's free plan is 300 a day and alerts share it),
-# each address once per ISO week. The scheduled runs SEND only while the repository variable WEEKLY_DROP_LIVE is "on"; until then
-# they are dry runs (counts only). Pilot: dispatch mode "test" (one copy to the owner), then "send" with a small limit (the first
+# each address once per ISO week. The scheduled runs SEND unless the repository variable WEEKLY_DROP_LIVE is set to something other
+# than "on" (unset = on since 2026-12-12, owner); set it to "off" to make them dry runs (counts only). Pilot: dispatch mode "test" (one copy to the owner), then "send" with a small limit (the first
 # addresses in the fixed order are the test group), read mode "report", then set WEEKLY_DROP_LIVE=on.
 on:
   schedule:
@@ -47,7 +47,7 @@ jobs:
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
           SITE: ${{ vars.SITE_URL || 'https://riftcompare.com' }}
-          LIVE: ${{ vars.WEEKLY_DROP_LIVE }}
+          LIVE: ${{ vars.WEEKLY_DROP_LIVE || 'on' }}
           EVENT: ${{ github.event_name }}
           IN_MODE: ${{ inputs.mode }}
           IN_LIMIT: ${{ inputs.limit }}
@@ -56,7 +56,8 @@ jobs:
         run: |
           if [ -z "$CRON_SECRET" ]; then echo "::error::CRON_SECRET is not set"; exit 1; fi
           if [ "$EVENT" = "schedule" ]; then
-            if [ "$LIVE" = "on" ]; then MODE=send; LIMIT=240; else MODE=dry; LIMIT=0; fi
+            # Brevo's free plan is 300 a day, shared with alerts and the watch-starter batches (150 a day to about 16 Dec).
+            if [ "$LIVE" = "on" ]; then MODE=send; LIMIT=240; [ "$(date -u +%Y%m%d)" -le 20261216 ] && LIMIT=120; else MODE=dry; LIMIT=0; fi
             REGION=US; EDITION=
           else
             MODE="$IN_MODE"; LIMIT="$IN_LIMIT"; REGION="$IN_REGION"; EDITION="$IN_EDITION"
