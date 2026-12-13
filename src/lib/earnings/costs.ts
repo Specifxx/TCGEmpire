@@ -179,18 +179,8 @@ export const VERCEL_DAYS = 120;
 // (owner, 2026-12-04: "add my vercel costs to the dashboard"). VERCEL_EXTRA_TEAMS names each extra team as
 // `slug=team_…`, comma-separated; it is read with VERCEL_EXTRA_BILLING_TOKEN, else the main token (a token
 // scoped to one team gets a 403 on another: that team is then reported and its hand entries keep counting).
-export function extraVercelTeams(env: string | undefined): { slug: string; id: string }[] {
-  return (env ?? "")
-    .split(",")
-    .map((x) => x.trim())
-    .filter(Boolean)
-    .map((x) => {
-      const [a, b] = x.includes("=") ? x.split("=") : ["", x];
-      const id = (b ?? "").trim();
-      return { slug: (a || id).trim().toLowerCase(), id };
-    })
-    .filter((t) => /^team_[A-Za-z0-9]+$/.test(t.id));
-}
+export { extraVercelTeams } from "./vercel-teams";
+import { extraVercelTeams } from "./vercel-teams";
 
 async function teamCharges(team: string, token: string, from: string, today: string): Promise<ProjectCharge[]> {
   const perWindow = await mapLimit(windows(from, today, 31), 4, async ([a, b]) => {
