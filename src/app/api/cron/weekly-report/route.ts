@@ -20,6 +20,7 @@ import { buildWeeklyEmail, buyClicksBySite } from "@/lib/hq/weekly-email";
 import { buildScoreboard, focusGoogleClicks } from "@/lib/hq/scoreboard";
 import { bingLines, bingSubmitLines, loadBing, loadBingSubmit } from "@/lib/hq/bing";
 import { loadBuyClickCounts } from "@/lib/analytics/vercel";
+import { aiReferralLines, loadAiReferrals } from "@/lib/analytics/ai-referrals";
 import { loadNetworkClicks } from "@/lib/analytics/click-networks";
 import { loadUnpaidStores } from "@/lib/analytics/unpaid-stores";
 import { loadReportedClicks, reportedClicksText } from "@/lib/earnings/network-clicks";
@@ -59,7 +60,7 @@ async function handlePOST(req: Request) {
   const today = dayIn(Date.now());
   const weekFrom = addDays(today, -7);
   const weekTo = addDays(today, -1);
-  const [hq, report, sources, costs, clicks, buy, nets, searchTest, bing, bingSubmit, signups, abTest, reported, xp] = await Promise.all([
+  const [hq, report, sources, costs, clicks, buy, nets, searchTest, bing, bingSubmit, signups, abTest, reported, xp, ai] = await Promise.all([
     loadHq(true),
     getLatestReport(),
     within(loadEarnings(false), 25_000, null),
@@ -74,6 +75,7 @@ async function handlePOST(req: Request) {
     within(loadAbTest(), 10_000, null),
     within(loadReportedClicks(), 10_000, null),
     within(loadExperiments(), 10_000, null),
+    within(loadAiReferrals(), 30_000, null),
   ]);
   // Top unpaid stores per site, after the network read (its 7-day answers are shared; only the 30-day window is new calls).
   const unpaid = nets?.status === "ok" ? await within(loadUnpaidStores(nets.unpaidByProject ?? []).then((u) => (u.status === "ok" ? u.sites : null)), 40_000, null) : null;
@@ -101,7 +103,7 @@ async function handlePOST(req: Request) {
   // against the traffic-first plan's checkpoint. Reddit and Instagram have no source wired yet, so they say so.
   const weekVisitors = buy?.status === "ok" ? visitorsWeek(buy.sites, today).last7 : null;
   const scoreboard = buildScoreboard({ today, visitors: weekVisitors, googleClicks: focusGoogleClicks(hq.rows) });
-  const mail = buildWeeklyEmail({ scoreboard, hq, riftChecks: report?.results ?? [], money, growthText, siteUrl: origin, today, buyClicks: buy?.status === "ok" ? buyClicksBySite(buy.sites, weekFrom, weekTo) : null, trends: sources ? { visitors: visitorsWeek(buy?.status === "ok" ? buy.sites : [], today), earnings: earningsTrend(sources, today) } : null, networks: nets?.status === "ok" ? nets.sites : null, unpaid, search: searchTestInput(searchTest, sources, today), abTests: abTestLines(abTest, today), experiments: experimentLines(xp, today), bing: bingLines(bing), bingSubmit: bingSubmitLines(bingSubmit), signups: signupLines(signups) });
+  const mail = buildWeeklyEmail({ scoreboard, hq, riftChecks: report?.results ?? [], money, growthText, siteUrl: origin, today, buyClicks: buy?.status === "ok" ? buyClicksBySite(buy.sites, weekFrom, weekTo) : null, trends: sources ? { visitors: visitorsWeek(buy?.status === "ok" ? buy.sites : [], today), earnings: earningsTrend(sources, today) } : null, networks: nets?.status === "ok" ? nets.sites : null, unpaid, search: searchTestInput(searchTest, sources, today), abTests: abTestLines(abTest, today), experiments: experimentLines(xp, today), ai: ai?.status === "ok" ? aiReferralLines(ai.sites) : [], bing: bingLines(bing), bingSubmit: bingSubmitLines(bingSubmit), signups: signupLines(signups) });
 
   const recipients = [...new Set([ownerEmail(), growthReportEmail()])];
   let sent = 0;

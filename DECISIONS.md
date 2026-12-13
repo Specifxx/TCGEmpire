@@ -28039,6 +28039,16 @@ the main token. Every reader keeps passing `teamId: cred.team` and needs no chan
 logged and the main team's projects still count. The team parser moved to `earnings/vercel-teams.ts` so the analytics
 code still touches no database.
 
+## 2026-12-13: The Monday report counts visitors from AI answers per site
+
+Owner, 13 Dec: getting our prices cited in AI answers is "a huge priority". Crawl access, llms.txt, price JSON-LD and the free price
+files were already in place (2026-11-09, 2026-11-17, 2026-12-08), and the `ai_referral` event existed on three sites, but no report
+read it. Vercel's own referrer grouping already counts every site's AI visits, so `lib/analytics/ai-referrals.ts` reads it for this
+week and the week before (the same undocumented referrer dimension names as `traffic-audit.ts`), keeps the hosts `aiSourceOf`
+reads as an assistant, and the weekly email gets one section: all sites, then one line per site with its week-on-week change and the
+split by assistant. Baseline, 7-13 Dec (visitors): ChatGPT sent DexCompare 184, ScentCompare 115, MTG Compare 58, TCG Prices 51,
+Compare Empire 36, OP Compare 29, RiftCompare 21 (Google sent Rift 281: Rift is under-cited for its size). `aiSourceOf` also reads
+`*.chatgpt.site` (sites people build inside ChatGPT) as `chatgpt-app`. Read 3 Jan 2027. `tests/ai-referrals.test.ts`.
 ## Christmas send-by dates on the gift guide (owner, 2026-12-14)
 
 Owner: "position our sites with a good draw in strategy for last minute christmas gifts". The gift guide (the one post
