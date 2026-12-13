@@ -13,8 +13,16 @@ const ASSISTANTS: [RegExp, string][] = [
   [/(^|\.)meta\.ai$/i, "meta-ai"],
   [/(^|\.)(deepseek\.com|chat\.deepseek\.com)$/i, "deepseek"],
   [/(^|\.)mistral\.ai$/i, "mistral"],
+  // More assistants (owner, 2026-12-13: "gemini, claude, muse, grok, etc."): Meta's Muse answers on meta.ai (above), DuckDuckGo's
+  // Duck.ai, Poe, Moonshot's Kimi, Alibaba's Qwen, ByteDance's Doubao, Brave's Leo answers, Manus.
+  [/(^|\.)duck\.ai$/i, "duck-ai"],
+  [/(^|\.)poe\.com$/i, "poe"],
+  [/(^|\.)(kimi\.com|kimi\.ai|moonshot\.cn)$/i, "kimi"],
+  [/(^|\.)(qwen\.ai|tongyi\.aliyun\.com|qianwen\.com)$/i, "qwen"],
+  [/(^|\.)doubao\.com$/i, "doubao"],
+  [/(^|\.)manus\.im$/i, "manus"],
 ];
-const UTM: Record<string, string> = { "chatgpt.com": "chatgpt", chatgpt: "chatgpt", perplexity: "perplexity", "perplexity.ai": "perplexity", claude: "claude", gemini: "gemini", copilot: "copilot" };
+const UTM: Record<string, string> = { "chatgpt.com": "chatgpt", chatgpt: "chatgpt", perplexity: "perplexity", "perplexity.ai": "perplexity", claude: "claude", "claude.ai": "claude", gemini: "gemini", copilot: "copilot", grok: "grok", "grok.com": "grok", "meta.ai": "meta-ai" };
 
 export function aiSourceOf(referrer: string, utmSource: string | null): string | null {
   const u = (utmSource ?? "").toLowerCase();
