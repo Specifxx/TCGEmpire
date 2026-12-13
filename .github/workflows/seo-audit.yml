@@ -27,11 +27,11 @@ jobs:
           - https://dexcompare.io
           - https://opcompare.app
           - https://mtgcompare.app
-          - https://ygocompare.com
+          # ygocompare.com: merged into tcgprices.app 2026-12-09 (owner); every page 301s to its twin, audited there.
           - https://lorcanacompare.com
           - https://gundamcompare.com
           - https://cyberpunkcompare.com
-          - https://bandaicompare.com
+          # bandaicompare.com: merged into tcgprices.app 2026-11-26 (owner); every page 301s to its twin, audited there.
           - https://wargamecompare.com
           # figurecompare.com: paused 2026-12-09 (owner), not audited.
           - https://kaeyoung.com
@@ -40,7 +40,7 @@ jobs:
           - https://www.camcompare.app
           - https://compareempire.com
           - https://tcgprices.app
-          - https://bargle.app
+          # bargle.app: shut down 2026-11-21 (owner); no deployment any more.
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

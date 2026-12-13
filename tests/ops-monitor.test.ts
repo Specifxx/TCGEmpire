@@ -618,3 +618,28 @@ test("public snapshot: in files mode it is the live prices, amber at 18 h and re
   assert.equal(red.severity, "crit");
   assert.match(red.action ?? "", /price-freshness\.yml/);
 });
+
+// WargameCompare imports weekly (idle since 2026-11-19): its feed may be up to 8 days old before the check calls it stale (2026-12-13).
+test("family feeds check: a weekly site's feed passes at 6 days and is stale at 9", async () => {
+  const { familyFeedsCheck, WEEKLY_FAMILY_SITES } = await import("../src/lib/ops/checks");
+  const { FAMILY_SITES } = await import("../src/lib/family-network");
+  assert.deepEqual([...WEEKLY_FAMILY_SITES], ["wargame"]);
+  const wargame = FAMILY_SITES.find((s) => s.id === "wargame")!;
+  const daily = FAMILY_SITES.find((s) => s.id === "mtg")!;
+  const run = (wargameDays: number, dailyDays: number) =>
+    familyFeedsCheck(
+      deps({
+        fetch: (async (url: string) => {
+          const days = url === wargame.feed ? wargameDays : dailyDays;
+          const site = FAMILY_SITES.find((s) => s.feed === url)!.id;
+          return new Response(JSON.stringify({ v: 1, site, generatedAt: new Date(NOW.getTime() - days * 86_400_000).toISOString(), items: [] }), { status: 200 });
+        }) as unknown as OpsDeps["fetch"],
+      }),
+    );
+  const six = await run(6, 1);
+  assert.doesNotMatch(six.summary, /WargameCompare/);
+  assert.equal(six.severity, "ok");
+  assert.match((await run(9, 1)).summary, /missing or stale: WargameCompare\./);
+  // A daily site still goes stale at 5 days.
+  assert.match((await run(1, 5)).summary, new RegExp(daily.name));
+});

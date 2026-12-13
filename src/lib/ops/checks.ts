@@ -804,9 +804,15 @@ export async function dexcompareIndex(d: OpsDeps): Promise<CheckResult> {
  */
 /** Family sites whose Vercel project is paused (DECISIONS.md, 2026-12-09). Take one out to unpause it. */
 export const PAUSED_FAMILY_SITES: readonly string[] = ["wax", "figure"];
+/**
+ * Family sites that are idle and import WEEKLY (WargameCompare, Mondays, owner 2026-11-19): their feed is
+ * 4-7 days old for half of every week by design, so this check passes their feed up to 2 × FEED_MAX_AGE_DAYS (8 days) old
+ * (13 Dec: the HQ showed WargameCompare stale every Friday to Monday). The tiles still follow the shared rule.
+ */
+export const WEEKLY_FAMILY_SITES: readonly string[] = ["wargame"];
 
 export async function familyFeedsCheck(d: OpsDeps): Promise<CheckResult> {
-  const { FAMILY_SITES, fetchFamilyFeeds } = await import("../family-network");
+  const { FAMILY_SITES, FEED_MAX_AGE_DAYS, fetchFamilyFeeds } = await import("../family-network");
   const id = "data:family-feeds";
   const title = "Sister-site deal feeds";
   const fetcher = async (url: string) => {
@@ -816,7 +822,13 @@ export async function familyFeedsCheck(d: OpsDeps): Promise<CheckResult> {
   };
   // Paused sites (owner, 2026-12-09) publish no feed any more: not asked for, so the check does not stay amber for them.
   const sites = FAMILY_SITES.filter((s) => !PAUSED_FAMILY_SITES.includes(s.id));
-  const ok = await fetchFamilyFeeds(sites.map((s) => s.id), fetcher, d.now.getTime());
+  const now = d.now.getTime();
+  const weekly = sites.filter((s) => WEEKLY_FAMILY_SITES.includes(s.id)).map((s) => s.id);
+  const ok = await fetchFamilyFeeds(sites.map((s) => s.id), fetcher, now);
+  // A weekly site's feed read again as of FEED_MAX_AGE_DAYS ago: the two windows together pass a feed up to
+  // twice that old (8 days), and a feed newer than that second "now" was already passed by the first read.
+  const late = weekly.filter((id) => !ok.some((f) => f.site === id));
+  if (late.length) ok.push(...(await fetchFamilyFeeds(late, fetcher, now - FEED_MAX_AGE_DAYS * 86_400_000)));
   const missing = sites.filter((s) => !ok.some((f) => f.site === s.id)).map((s) => s.name);
   if (!missing.length) return result(d, { id, area: "data", title, severity: "ok", summary: `All ${ok.length} sites published a fresh feed.` });
   const grace = d.now.getTime() < Date.parse("2026-11-06T00:00:00Z");
