@@ -48,9 +48,22 @@ async function sightings(token: string): Promise<string[]> {
 async function main() {
   const lines: string[] = [];
   const pub = await get(`https://discord.com/api/v10/invites/${HUB_INVITE}?with_counts=true`).catch(() => ({ status: 0, body: null }));
-  const b = pub.body as { approximate_member_count?: number; approximate_presence_count?: number } | null;
+  const b = pub.body as { approximate_member_count?: number; approximate_presence_count?: number; channel?: { id?: string } } | null;
   lines.push(b ? `Members: ${b.approximate_member_count} (${b.approximate_presence_count} online)` : `Members: unknown (HTTP ${pub.status})`);
   const token = process.env.DISCORD_BOT_TOKEN?.trim();
+  // MAKE_INVITE=<label>: one new never-expiring invite on the hub invite's own channel, so a source gets its own count
+  // (2026-12-14: the giveaway panel's Discord bonus shared the emails' code). Prints the code to add to INVITE_SOURCES.
+  const label = process.env.MAKE_INVITE?.trim();
+  if (token && label && b?.channel?.id) {
+    const r = await fetch(`https://discord.com/api/v10/channels/${b.channel.id}/invites`, {
+      method: "POST",
+      headers: { authorization: `Bot ${token}`, "content-type": "application/json", "x-audit-log-reason": `Invite for ${label.slice(0, 60)}` },
+      body: JSON.stringify({ max_age: 0, max_uses: 0, unique: true }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    const j = (await r.json().catch(() => null)) as { code?: string } | null;
+    lines.push(r.ok && j?.code ? `New invite for ${label}: ${j.code}` : `New invite for ${label}: failed (HTTP ${r.status})`);
+  }
   if (!token) lines.push("Invite uses: no bot token.");
   else {
     const inv = await get(`https://discord.com/api/v10/guilds/${GUILD}/invites`, token).catch(() => ({ status: 0, body: null }));

@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: "13 20 * * *"
   workflow_dispatch:
+    inputs:
+      make_invite:
+        description: "Label for one new tracked invite (leave empty to only read)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -23,4 +28,5 @@ jobs:
       - name: Hub stats
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          MAKE_INVITE: ${{ inputs.make_invite }}
         run: npx -y tsx scripts/discord-hub-stats.ts
