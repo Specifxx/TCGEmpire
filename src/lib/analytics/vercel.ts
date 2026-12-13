@@ -1,5 +1,6 @@
 import { SITES, siteForProject } from "@/lib/earnings/sites";
 import { scrubSecrets } from "@/lib/earnings/sources";
+import { extraVercelTeams } from "@/lib/earnings/vercel-teams";
 import { addDays, dedupeRows, joinPoints, parseTimeRows, queryWindows, type Point, type SiteSeries } from "./series";
 
 // The admin analytics page's data (2026-11-01): every Vercel project's visits and
@@ -68,7 +69,25 @@ class ApiError extends Error {
   }
 }
 
-export async function get(path: string, q: Record<string, string>, token: string): Promise<unknown> {
+// Projects that live on an extra team (VERCEL_EXTRA_TEAMS: On Devil holds CamCompare): their id → that team and
+// the token that reads it. listProjects fills it; get() swaps the team and token for a query naming such a project,
+// so every reader (they all pass `teamId: cred.team`) reads Cam without a change of its own (owner, 2026-12-13:
+// Cam's clicks were in no report, only its bill).
+const extraProjectTeam = new Map<string, { team: string; token: string }>();
+
+/** The token for an extra team: VERCEL_EXTRA_ANALYTICS_TOKEN, else VERCEL_EXTRA_BILLING_TOKEN, else the main one. */
+export function extraToken(main: string): string {
+  return process.env.VERCEL_EXTRA_ANALYTICS_TOKEN?.trim() || process.env.VERCEL_EXTRA_BILLING_TOKEN?.trim() || main;
+}
+
+/** The team and token a query should use: an extra team's when it names one of its projects. Pure, for the tests. */
+export function routeQuery(q: Record<string, string>, token: string, map: ReadonlyMap<string, { team: string; token: string }> = extraProjectTeam): { q: Record<string, string>; token: string } {
+  const hit = q.projectId ? map.get(q.projectId) : undefined;
+  return hit ? { q: { ...q, teamId: hit.team }, token: hit.token } : { q, token };
+}
+
+export async function get(path: string, query: Record<string, string>, mainToken: string): Promise<unknown> {
+  const { q, token } = routeQuery(query, mainToken);
   const r = await fetch(`${API}${path}?${new URLSearchParams(q)}`, {
     headers: { Authorization: `Bearer ${token}` },
     cache: "no-store",
@@ -80,6 +99,28 @@ export async function get(path: string, q: Record<string, string>, token: string
 }
 
 export async function listProjects(token: string, team: string): Promise<{ id: string; name: string }[]> {
+  const out = await listTeamProjects(token, team);
+  const seen = new Set(out.map((p) => p.id));
+  for (const extra of extraVercelTeams(process.env.VERCEL_EXTRA_TEAMS)) {
+    if (extra.id === team) continue;
+    const t = extraToken(token);
+    try {
+      for (const p of await listTeamProjects(t, extra.id)) {
+        // Only our sites (On Devil also holds unrelated projects): CamCompare today.
+        if (seen.has(p.id) || siteForProject(p.name).startsWith("project:")) continue;
+        seen.add(p.id);
+        extraProjectTeam.set(p.id, { team: extra.id, token: t });
+        out.push(p);
+      }
+    } catch (e) {
+      // A token scoped to the main team gets a 403 here: the main team's projects still count.
+      console.error(`[analytics] vercel team ${extra.slug} not read:`, e instanceof Error ? scrubSecrets(e.message).slice(0, 120) : e);
+    }
+  }
+  return out;
+}
+
+async function listTeamProjects(token: string, team: string): Promise<{ id: string; name: string }[]> {
   const out: { id: string; name: string }[] = [];
   let until: string | null = null;
   for (let i = 0; i < 5; i++) {

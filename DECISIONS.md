@@ -28027,3 +28027,14 @@ granted Premium) never get a pop-up ad. `NoPopupsForPremium` wraps every pop-up 
 pop-up card, the deals pop-up, the floating phone dock) and renders it only once the browser knows the visitor is signed out or
 free. Price rows (eBay, Amazon, partners) and the in-content ad block still show to everyone: the 2026-12-02 "Premium sees all
 ads" rule now excludes pop-ups. /premium lists "No pop-up ads". Ad test reads (takeovers, pop-up arms) now exclude members.
+
+## 2026-12-13: Web Analytics readers read the extra Vercel teams too (CamCompare)
+
+Owner, 2026-12-13 ("keep camcompare … better tracking ids"): CamCompare's Vercel project is on the On Devil team, so the
+cost line read its bill (VERCEL_EXTRA_TEAMS, 2026-12-04) but no Web Analytics reader saw its visits or buy clicks: the
+growth report showed network clicks for Cam against 0 tracked buy clicks. `listProjects` (analytics/vercel.ts) now also
+lists each extra team's projects that map to one of our sites (On Devil's unrelated projects are skipped), and `get()`
+sends any query naming such a project to that team with VERCEL_EXTRA_ANALYTICS_TOKEN, else VERCEL_EXTRA_BILLING_TOKEN, else
+the main token. Every reader keeps passing `teamId: cred.team` and needs no change. A token that cannot read the team is
+logged and the main team's projects still count. The team parser moved to `earnings/vercel-teams.ts` so the analytics
+code still touches no database.
