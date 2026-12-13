@@ -38,7 +38,7 @@ const CITATION_BOTS = [
 // ignores robots.txt needs the Vercel Firewall instead (DECISIONS.md, "The
 // import stops purging pages the files serve").
 const BLOCKED_BOTS = [
-  "Bytespider", "meta-externalagent", "Meta-ExternalAgent",
+  "Bytespider",
   "MJ12bot", "DotBot", "PetalBot", "DataForSeoBot", "BLEXBot", "Barkrowler", "serpstatbot", "SeekportBot", "ImagesiftBot", "Timpibot",
 ];
 
@@ -66,6 +66,13 @@ const PAGINATION_ALLOWS = ["/browse?page=", "/sets/*?page="];
 const LOGIN_ALLOWS = ["/login?"];
 const QUERY_ALLOWS = ["/_next/", "/*opengraph-image", "/*twitter-image", "/icon", "/apple-icon", "/*utm_source=share", ...PAGINATION_ALLOWS, ...LOGIN_ALLOWS];
 
+// META AI IS ALLOWED (owner, 2026-12-13: "we need to get visitors from gemini, claude, muse, grok, etc. as well"). Meta's crawler
+// (meta-externalagent) feeds Meta AI and its Muse agent, which already send visitors (l.meta.ai in Vercel's referrers) while it was
+// blocked here since 2026-10. It is a heavy crawler, so it keeps off the long tail of card pages (/card/, each fetch a billed render)
+// and reads everything else; meta-externalfetcher (a page fetched because a person asked Meta AI) is not named, so it reads every
+// page under "*".
+export const META_BOTS = ["meta-externalagent", "Meta-ExternalAgent"];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
@@ -91,6 +98,12 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: CITATION_BOTS,
         allow: ["/", "/api/v1/", "/llms.txt", "/llms-full.txt", ...QUERY_ALLOWS],
         disallow: ["/api/", "/out/", QUERY_DISALLOW],
+      },
+      {
+        // Meta AI's crawler: as the citation bots, minus the card long tail (note above META_BOTS).
+        userAgent: META_BOTS,
+        allow: ["/", "/api/v1/", "/llms.txt", "/llms-full.txt", ...QUERY_ALLOWS],
+        disallow: ["/api/", "/out/", QUERY_DISALLOW, "/card/"],
       },
       {
         // Non-citing bulk scrapers: no crawl.
