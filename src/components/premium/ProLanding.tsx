@@ -121,6 +121,7 @@ function Check({ className = "" }: { className?: string }) {
 }
 
 const FEATURES: { icon: keyof typeof ICONS; title: string; body: string }[] = [
+  { icon: "shield", title: "No pop-up ads", body: "No pop-up or full-screen ads while you browse." }, // owner, 2026-12-13: NoPopupsForPremium
   { icon: "basket", title: "Best Basket plans", body: "The cheapest way to buy a whole deck or list, store by store, postage included. As many plans as you like." },
   { icon: "chart", title: "Full price history", body: `Every day we have recorded, for every card, with a CSV download. Free accounts see ${FREE_HISTORY_DAYS} days.` },
   { icon: "bell", title: "Target-price alerts", body: "Set your price on any card and we email you when a store hits it." },
@@ -134,6 +135,7 @@ const FEATURES: { icon: keyof typeof ICONS; title: string; body: string }[] = [
 // Free beside Premium. `true` is a tick, `false` a dash, a string the real limit.
 const COMPARISON: { feature: string; free: string | boolean; pro: string | boolean }[] = [
   { feature: "Compare prices across every store", free: true, pro: true },
+  { feature: "No pop-up ads", free: false, pro: true },
   { feature: "Watchlist and new-low emails", free: "Unlimited", pro: "Unlimited" },
   { feature: "Portfolio and set checklist", free: "Unlimited", pro: "Unlimited" },
   { feature: "Price history", free: `${FREE_HISTORY_DAYS} days`, pro: "Every day, with CSV" },
