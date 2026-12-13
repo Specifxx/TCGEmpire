@@ -46,7 +46,7 @@ const fmt = (n: number) => n.toLocaleString("en-AU");
 // Joining our Discord hub is worth DISCORD_POINTS (RiftCompare lib/giveaway.ts, 2026-12-07). The member runs /giveaway in the hub;
 // the bot's button opens this page with a signed code in the #fragment. It is kept in this browser (it outlives a sign-in round trip)
 // and redeemed once the account has entered. The code proves the hub membership: nothing here can claim the points without it.
-export const DISCORD_HUB = "https://discord.gg/cdJEpmuTW2";
+export const DISCORD_HUB = "https://discord.gg/G2xbDSmD75";
 export const DISCORD_POINTS = 25;
 const DISCORD_KEY = "gw-discord-code";
 function keptDiscordCode(): string | null {
