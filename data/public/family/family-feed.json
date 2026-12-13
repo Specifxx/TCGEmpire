@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-12T11:34:08.207Z",
+ "generatedAt": "2026-12-13T01:13:06.551Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -152,20 +152,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "Riftbound Vendetta Bundle",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Vendetta%20Bundle",
-   "cents": 3245,
-   "currency": "CAD",
-   "store": "L'Atelier TCG",
-   "image": "https://ateliertcg.com/img/13729-df649f3d/l.webp",
-   "refCents": 6499,
-   "refLabel": "median store price",
-   "savingPct": 50
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
    "title": "Riftbound Unleashed Champion Deck (Vi)",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Unleashed%20Champion%20Deck%20(Vi)",
    "cents": 1499,
@@ -194,20 +180,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "Riftbound Radiance Bundle",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Bundle",
-   "cents": 3899,
-   "currency": "CAD",
-   "store": "Toy Snowman",
-   "image": "https://cdn.shopify.com/s/files/1/0536/2801/0658/files/711372.jpg?v=1792770595",
-   "refCents": 5995,
-   "refLabel": "median store price",
-   "savingPct": 35
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
    "title": "Riftbound Spirit Forged Champion Deck (Rumble)",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Spirit%20Forged%20Champion%20Deck%20(Rumble)",
    "cents": 1995,
@@ -215,6 +187,20 @@
    "store": "Invasion Inc",
    "image": "https://cdn.shopify.com/s/files/1/0688/0863/8776/files/Riftbound-LeagueofLegendsTCG-SpiritforgedChampionDeck-Rumble_394x_a3f9dba5-70d5-4dd9-a6d5-b4370afbb46e.webp?v=1759752736",
    "refCents": 2999,
+   "refLabel": "median store price",
+   "savingPct": 33
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
+   "title": "Riftbound Radiance Bundle",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Bundle",
+   "cents": 3995,
+   "currency": "CAD",
+   "store": "401 Games",
+   "image": "https://cdn.shopify.com/s/files/1/1704/1809/files/RadianceVault.png?v=1780582915",
+   "refCents": 5995,
    "refLabel": "median store price",
    "savingPct": 33
   },
@@ -230,6 +216,20 @@
    "refCents": 1099,
    "refLabel": "median store price",
    "savingPct": 28
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
+   "title": "Riftbound Origins Booster Pack",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%20Booster%20Pack",
+   "cents": 899,
+   "currency": "CAD",
+   "store": "La Boutique Mythique | Lévis",
+   "image": "https://cdn.shopify.com/s/files/1/0360/6895/0061/files/booster_pack.png?v=1744224270",
+   "refCents": 1224,
+   "refLabel": "median store price",
+   "savingPct": 27
   },
   {
    "kind": "preorder",
@@ -273,20 +273,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "EU",
-   "title": "Riftbound Radiance Showdown Decks",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Showdown%20Decks",
-   "cents": 1849,
-   "currency": "EUR",
-   "store": "El Duelista",
-   "image": "https://cdn.shopify.com/s/files/1/0865/7387/5531/files/sin-fondo-original-15885628866891.webp?v=1796329191",
-   "refCents": 3079,
-   "refLabel": "median store price",
-   "savingPct": 40
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
    "title": "Riftbound Spirit Forged Champion Deck (Fiora)",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Spirit%20Forged%20Champion%20Deck%20(Fiora)",
    "cents": 2500,
@@ -324,6 +310,20 @@
    "refCents": 3024,
    "refLabel": "median store price",
    "savingPct": 38
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
+   "title": "Riftbound Radiance Showdown Decks",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Showdown%20Decks",
+   "cents": 1999,
+   "currency": "EUR",
+   "store": "Cardgazer TCG",
+   "image": "https://cdn.shopify.com/s/files/1/0882/3249/3387/files/riftbound_radiance_showdown_deck.webp?v=1790765183",
+   "refCents": 3158,
+   "refLabel": "median store price",
+   "savingPct": 37
   },
   {
    "kind": "deal",
@@ -523,7 +523,7 @@
    "currency": "USD",
    "store": "DK's Cards",
    "image": "https://cdn.shopify.com/s/files/1/1023/1857/1813/files/635366-disc-16e15917-sf8d860ef7d-u1000.jpg?v=1795654455",
-   "refCents": 897,
+   "refCents": 889,
    "refLabel": "median store price",
    "savingPct": 44
   },
@@ -537,9 +537,9 @@
    "currency": "USD",
    "store": "Gator's Card Den",
    "image": "https://cdn.shopify.com/s/files/1/0714/4774/0450/files/SpiritforgedFioraDeck.png?v=1770924232",
-   "refCents": 3499,
+   "refCents": 3467,
    "refLabel": "median store price",
-   "savingPct": 43
+   "savingPct": 42
   },
   {
    "kind": "deal",
