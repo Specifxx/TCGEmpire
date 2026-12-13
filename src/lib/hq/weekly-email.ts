@@ -65,6 +65,8 @@ export interface WeeklyInput {
   abTests?: readonly string[];
   /** The A/B programme (lib/earnings/experiments.ts experimentLines), or empty. */
   experiments?: readonly string[];
+  /** Visitors from AI assistants per site, this week vs last (lib/analytics/ai-referrals.ts aiReferralLines), or empty. */
+  ai?: readonly string[];
   /** Bing, every site (lib/hq/bing.ts bingLines), or empty. */
   bing?: readonly string[];
   /** Bing URL submission for the small sites (lib/hq/bing.ts bingSubmitLines), or empty. */
@@ -217,6 +219,11 @@ export function buildWeeklyEmail(x: WeeklyInput): { subject: string; html: strin
   if (flagged.length) {
     inner += `<tr><td style="${h}">RiftCompare checks flagged</td></tr>`;
     inner += `<tr><td style="padding:2px 32px;font-size:13px;line-height:1.5;color:#b8c0cc">${flagged.map((r) => `<div style="margin:3px 0"><span style="color:${COLOR[r.severity]}">●</span> <strong style="color:#e6ebf2">${esc(r.title)}</strong> — ${esc(r.summary)}</div>`).join("")}</td></tr>`;
+  }
+  const aiLines = x.ai ?? [];
+  if (aiLines.length) {
+    inner += `<tr><td style="${h}">AI answers (ChatGPT, Perplexity, Gemini…), visitors per site this week</td></tr>`;
+    inner += `<tr><td style="padding:2px 32px;font-size:13px;line-height:1.55;color:#b8c0cc">${aiLines.map((l) => `<div style="margin:3px 0">${esc(l)}</div>`).join("")}</td></tr>`;
   }
   const bingLines = x.bing ?? [];
   if (bingLines.length) {
