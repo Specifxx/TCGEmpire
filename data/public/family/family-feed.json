@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-13T09:25:56.555Z",
+ "generatedAt": "2026-12-13T23:54:46.451Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -40,20 +40,6 @@
    "store": "Team Card Titan",
    "image": "https://cdn.shopify.com/s/files/1/0271/4714/1174/files/lol_riftbound-s6-render-boosterbox-front.jpg?v=1796700998",
    "releaseDate": "2027-01-29"
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "AU",
-   "title": "Riftbound Origins Champion Deck (Jinx)",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%20Champion%20Deck%20(Jinx)",
-   "cents": 1999,
-   "currency": "AUD",
-   "store": "Fluke & Box",
-   "image": "https://cdn.shopify.com/s/files/1/0745/6977/7468/files/RiftboundJinx.png?v=1755503843",
-   "refCents": 3999,
-   "refLabel": "median store price",
-   "savingPct": 50
   },
   {
    "kind": "deal",
@@ -123,6 +109,20 @@
    "refCents": 23999,
    "refLabel": "median store price",
    "savingPct": 27
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "AU",
+   "title": "Riftbound Spirit Forged Champion Deck (Fiora)",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Spirit%20Forged%20Champion%20Deck%20(Fiora)",
+   "cents": 2795,
+   "currency": "AUD",
+   "store": "Hobby Collectors Australia",
+   "image": "https://cdn.shopify.com/s/files/1/0696/5883/7247/files/RiftboundLeagueofLegendsTCGSpiritforgedChampionDeckFiora.png?v=1768982083",
+   "refCents": 3800,
+   "refLabel": "median store price",
+   "savingPct": 26
   },
   {
    "kind": "preorder",
@@ -227,9 +227,9 @@
    "currency": "CAD",
    "store": "La Boutique Mythique | Lévis",
    "image": "https://cdn.shopify.com/s/files/1/0360/6895/0061/files/booster_pack.png?v=1744224270",
-   "refCents": 1224,
+   "refCents": 1249,
    "refLabel": "median store price",
-   "savingPct": 27
+   "savingPct": 28
   },
   {
    "kind": "preorder",
@@ -483,8 +483,8 @@
    "url": "https://riftcompare.com/legacy-preorders",
    "cents": 12999,
    "currency": "USD",
-   "store": "Miniature Market",
-   "image": "https://www.miniaturemarket.com/media/64/a2/c2/1792085882/UVSRB06BD01-BOX.webp?ts=1792086371",
+   "store": "The Castle Games",
+   "image": "https://cdn.shopify.com/s/files/1/0535/3481/8457/files/1000014019.jpg?v=1792875571",
    "releaseDate": "2027-01-29"
   },
   {
@@ -537,9 +537,9 @@
    "currency": "USD",
    "store": "Gator's Card Den",
    "image": "https://cdn.shopify.com/s/files/1/0714/4774/0450/files/SpiritforgedFioraDeck.png?v=1770924232",
-   "refCents": 3499,
+   "refCents": 3467,
    "refLabel": "median store price",
-   "savingPct": 43
+   "savingPct": 42
   },
   {
    "kind": "deal",
@@ -565,7 +565,7 @@
    "currency": "USD",
    "store": "Triad Cards and Gaming",
    "image": "https://cdn.shopify.com/s/files/1/0713/8007/4695/files/653154_in_1000x1000_aa30a575-6cf8-4a9b-8e9d-09e83a951f2b.jpg?v=1782501582",
-   "refCents": 4999,
+   "refCents": 4997,
    "refLabel": "median store price",
    "savingPct": 40
   },
@@ -573,15 +573,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Riftbound Radiance Booster Pack",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Booster%20Pack",
-   "cents": 395,
+   "title": "Riftbound Unleashed Champion Deck (Vex)",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Unleashed%20Champion%20Deck%20(Vex)",
+   "cents": 1999,
    "currency": "USD",
-   "store": "Galactic Toys & Collectibles",
-   "image": "https://cdn.shopify.com/s/files/1/0878/5254/files/810155276195_1.jpg?v=1793072711",
-   "refCents": 599,
+   "store": "JWW Sports Cards & Gaming",
+   "image": "https://cdn.shopify.com/s/files/1/0711/3811/5887/files/678155_in_1000x1000_dbeb2b99-ae06-4969-91cc-0f14f9915107.jpg?v=1776089236",
+   "refCents": 3099,
    "refLabel": "median store price",
-   "savingPct": 34
+   "savingPct": 35
   }
  ]
 }
