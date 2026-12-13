@@ -23,6 +23,7 @@ import { ARTICLE_PROCESS, authorByName, authorJsonLd } from "@/lib/content/autho
 import { TOOL_GUIDES, toolsForArticle, type ToolRoute } from "@/lib/content/tool-guides";
 import { SITE_URL } from "@/lib/site";
 import { extractToc } from "@/lib/toc";
+import { XmasOrderBy } from "@/components/XmasOrderBy";
 import { AnswerBox } from "./AnswerBox";
 import { ArticleToc } from "./ArticleToc";
 import { ArticleFaq } from "./ArticleFaq";
@@ -581,6 +582,9 @@ export async function ArticleView({ article }: { article: Article }) {
       {article.summary && article.summary.length > 0 && (
         <AnswerBox heading="The short version" points={article.summary} className="mt-5" />
       )}
+
+      {/* Christmas posts: the carriers' last send dates, 1-24 December (lib/xmas-delivery.ts). */}
+      {article.tags?.includes("christmas") && <XmasOrderBy />}
 
       <ArticleToc entries={toc} />
 

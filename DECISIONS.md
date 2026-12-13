@@ -28038,3 +28038,15 @@ sends any query naming such a project to that team with VERCEL_EXTRA_ANALYTICS_T
 the main token. Every reader keeps passing `teamId: cred.team` and needs no change. A token that cannot read the team is
 logged and the main team's projects still count. The team parser moved to `earnings/vercel-teams.ts` so the analytics
 code still touches no database.
+
+## Christmas send-by dates on the gift guide (owner, 2026-12-14)
+
+Owner: "position our sites with a good draw in strategy for last minute christmas gifts". The gift guide (the one post
+tagged `christmas`) gets a box under its summary from 1 to 24 December (`XmasOrderBy`, `lib/xmas-delivery.ts`, the same
+file on Dex, MTG, OP and TCG Prices): the national carriers' own last recommended send dates (USPS, Canada Post, Royal
+Mail, Australia Post, NZ Post, read 13-14 Dec 2026, each linked), the advice to order two working days earlier and check
+the store's own cut-off, and two honest fallbacks: a store in your own country (ask about collecting in person) or
+TCGplayer's emailed gift card, which can be scheduled for Christmas morning (help.tcgplayer.com). They are carriers'
+posting dates, never a promise that a store delivers in time; Europe and Singapore get the plain advice (no single
+national date). From 14 December the home page's gift pill reads "Last-minute gifts and send-by dates". No new URL, no
+new ad: the core update is pending. Set the dates again each year only from the carriers' pages.
