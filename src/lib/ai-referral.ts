@@ -1,6 +1,8 @@
 // Which AI assistant sent this visit? (DECISIONS.md, 2026-11-17.) Pure, so the tracker and its test share it.
 const ASSISTANTS: [RegExp, string][] = [
   [/(^|\.)(chatgpt\.com|chat\.openai\.com|openai\.com)$/i, "chatgpt"],
+  // Sites people build inside ChatGPT (<name>.chatgpt.site) that link to us: seen in Vercel's referrers, 13 Dec 2026.
+  [/\.chatgpt\.site$/i, "chatgpt-app"],
   [/(^|\.)perplexity\.ai$/i, "perplexity"],
   [/(^|\.)claude\.ai$/i, "claude"],
   [/(^|\.)(gemini\.google\.com|bard\.google\.com)$/i, "gemini"],
