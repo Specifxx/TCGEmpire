@@ -17,7 +17,7 @@ import { AdDock, DockGate, DockTile, DOCK_LINK, type DockSide } from "./AdDock";
 //
 // The dock: eBay's cheapest live listing in the visitor's market and TCGplayer's market price, from /api/mini-picks, in one bar along
 // the foot of a screen under MIN_WIDTH, asked for only once the visitor scrolls (AdDock.tsx has the rules). Shown to everyone,
-// Premium members included (owner, 2026-12-02: Premium sees all ads).
+// Never for Premium members (owner, 2026-12-13: no pop-up ads for Premium; AdDock is gated by NoPopupsForPremium).
 
 export const MIN_WIDTH = 1280;
 export const MAX_TILES = 10;
@@ -85,7 +85,7 @@ function PhoneDockAdsOn() {
  * AdDock.tsx has the rules: it yields to every ad unit ([data-ad]) and the rating card ([data-rate-prompt], the visit's
  * one prompt), never shows on a card page (its buy bar, .buybar); the corner buttons lift above it
  * (globals.css, html[data-ad-dock]). Tagged dock_<market> / tcg_dock, surface ad_dock. Shown to everyone, Premium
- * members included (owner, 2026-12-02: Premium sees all ads).
+ * members excluded (owner, 2026-12-13: no pop-up ads for Premium).
  */
 function PhoneDock() {
   const { country } = useCountry();

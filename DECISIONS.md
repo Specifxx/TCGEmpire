@@ -28019,3 +28019,11 @@ returns the row. Roughly 0.1 GB a day.
 **Expected.** About 0.24 to about 0.14 GB a day from the release that carries it. Read `neon:operational` two days later.
 
 **Roll back.** Revert `stored.ts`; packed rows then read as missing and the three-hourly refresh rewrites them plain.
+
+## No pop-up ads for Premium members (owner, 2026-12-13)
+
+A paying member wrote in, angry that a TCGplayer pop-up kept coming back. Owner: Premium members (plans, passes, lifetime and
+granted Premium) never get a pop-up ad. `NoPopupsForPremium` wraps every pop-up surface (the takeover tests, the sale / eBay
+pop-up card, the deals pop-up, the floating phone dock) and renders it only once the browser knows the visitor is signed out or
+free. Price rows (eBay, Amazon, partners) and the in-content ad block still show to everyone: the 2026-12-02 "Premium sees all
+ads" rule now excludes pop-ups. /premium lists "No pop-up ads". Ad test reads (takeovers, pop-up arms) now exclude members.
