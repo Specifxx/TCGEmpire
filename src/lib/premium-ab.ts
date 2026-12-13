@@ -16,7 +16,7 @@
 // TCGplayer market). Metric: premium_checkout_started with pk per pab_seen
 // visitor. Call on 7 Dec at p < 0.10 with 150+ visitors an arm.
 //
-// pab2 (P2, re-aimed 3 Dec): the upgrade DIALOG, not /premium. The 3 Dec read
+// pab2 (P2, re-aimed 3 Dec; second week to 21 Dec, the playbook maximum): the upgrade DIALOG, not /premium. The 3 Dec read
 // found /premium reaches a handful of signed-out visitors a week while the
 // dialog opens for hundreds, and most checkouts start there; /premium could
 // never reach 150 a side. A is today's dialog (Monthly selected first); B opens
@@ -40,7 +40,7 @@ export const PAB1: PabTest = {
 export const PAB2: PabTest = {
   key: "pab2",
   start: Date.UTC(2026, 11, 7), // Mon 7 Dec 2026 00:00 UTC
-  end: Date.UTC(2026, 11, 14), // Mon 14 Dec 2026 00:00 UTC
+  end: Date.UTC(2026, 11, 21), // Mon 21 Dec 2026 00:00 UTC (second week, 13 Dec: the read waits on a browser)
 };
 
 /** Every /premium test, in order. Windows never overlap (tests/premium-ab.test.ts). */

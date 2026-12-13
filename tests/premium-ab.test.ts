@@ -43,9 +43,9 @@ test("every checkout start carries the arm", () => {
   }
 });
 
-test("P2 runs Monday 7 Dec to Monday 14 Dec 2026, right after P1, and no two windows overlap", () => {
+test("P2 runs Monday 7 Dec to Monday 21 Dec 2026 (two weeks), right after P1, and no two windows overlap", () => {
   assert.equal(new Date(PAB2.start).toISOString(), "2026-12-07T00:00:00.000Z");
-  assert.equal(new Date(PAB2.end).toISOString(), "2026-12-14T00:00:00.000Z");
+  assert.equal(new Date(PAB2.end).toISOString(), "2026-12-21T00:00:00.000Z");
   assert.equal(pabCurrent(PAB1.end - 1)?.key, "pab1");
   assert.equal(pabCurrent(PAB2.start)?.key, "pab2");
   assert.equal(pabCurrent(PAB2.end), null);
