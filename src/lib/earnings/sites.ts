@@ -59,7 +59,11 @@ export const projectDays = (rows: readonly ProjectCharge[]): DayAmount[] => merg
 
 /** Every site, keyed by its affiliate-tag prefix, with how its Vercel project may be named. */
 export const SITES: { key: string; label: string; project: RegExp }[] = [
-  { key: "rc", label: "RiftCompare", project: /rift|tcgempire/ },
+  // riftboundstocks.com is its own site, not RiftCompare: its Vercel project (about US$3.61 a 28 days) was counted in
+  // RiftCompare's row until 2026-12-13 (owner: "riftboundstocks should be added to the earnings report"). Matched first,
+  // and RiftCompare's regex skips the name.
+  { key: "rbs", label: "RiftboundStocks", project: /riftboundstocks/ },
+  { key: "rc", label: "RiftCompare", project: /rift(?!boundstocks)|tcgempire/ },
   { key: "oc", label: "OP Compare", project: /^op|onepiece|one-piece/ },
   { key: "dex", label: "DexCompare", project: /dex|pokemon/ },
   { key: "mtg", label: "MTG Compare", project: /mtg|magic/ },

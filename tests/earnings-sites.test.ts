@@ -29,6 +29,7 @@ test("every Vercel project name maps to its site's tag prefix", () => {
   const cases: [string, string][] = [
     ["riftcompare", "rc"],
     ["tcgempire", "rc"],
+    ["riftboundstocks", "rbs"],
     ["opcompare", "oc"],
     ["dexcompare-sealed", "dex"],
     ["mtgcompare", "mtg"],
