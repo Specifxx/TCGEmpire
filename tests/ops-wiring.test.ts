@@ -174,6 +174,9 @@ test("the monitor workflow runs on the live database, every few hours, and diges
   assert.match(wf, /DB_SOURCE_NAME: \$\{\{ \(secrets\.RM6 \|\| vars\.RM6\) && 'RM6' \|\| 'UNSET' \}\}/);
   // Asked hourly, run about every three hours: GitHub drops many scheduled runs (2026-11-02, 10-hour gap).
   assert.match(wf, /cron: "17 \* \* \* \*"/);
+  // Even hourly got one or two runs a day (13 Dec, 9 hours silent): chained jobs that run all day knock too, through the same gate.
+  assert.match(wf, /workflow_run:\s*\n\s*workflows: \["Discord publish", "Refresh auctions"\]/);
+  assert.match(wf, /if \[ "\$EVENT" = "workflow_dispatch" \] \|\| \[ "\$SCHEDULE" = "0 21 \* \* 0" \]/, "only a manual run and the Sunday report skip the gate");
   assert.match(wf, /actions\/caches\?key=ops-state-&sort=created_at&direction=desc/, "the gate reads when the last real check saved its memory");
   assert.match(wf, /if \[ "\$age" -lt 150 \]/);
   assert.match(wf, /if: \$\{\{ needs\.gate\.outputs\.run == '1' \}\}/);

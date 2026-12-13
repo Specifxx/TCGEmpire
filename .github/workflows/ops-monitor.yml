@@ -27,9 +27,17 @@ name: Ops monitor
 # real check is 150+ minutes old: the cadence (and the database reads) stay about every three hours,
 # with three chances per slot instead of one. A manual run and the Sunday report always go through.
 
+#
+# Even the hourly ask got only one or two runs a day by Dec 2026 (13 Dec: HQ showed "the monitor has not
+# reported for 9 hours"). So the end of two jobs that DO run many times a day (Discord publish, Refresh
+# auctions, both chained by workflow_run, which GitHub does not drop) also knocks; the same gate decides.
+
 on:
   schedule:
     - cron: "17 * * * *"
+  workflow_run:
+    workflows: ["Discord publish", "Refresh auctions"]
+    types: [completed]
     - cron: "0 21 * * 0" # Sunday 21:00 UTC = Monday morning in Sydney: the one Monday report
   workflow_dispatch:
     inputs:
@@ -66,7 +74,8 @@ jobs:
         run: |
           # The monitor's memory is saved to the Actions cache after every real check, so the newest
           # ops-state- cache is when the last check ran. Fail open: no answer means run.
-          if [ "$EVENT" != "schedule" ] || [ "$SCHEDULE" = "0 21 * * 0" ]; then echo "run=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # A manual run and the Sunday report always go through; an hourly ask or a knock from a chained job is gated.
+          if [ "$EVENT" = "workflow_dispatch" ] || [ "$SCHEDULE" = "0 21 * * 0" ]; then echo "run=1" >> "$GITHUB_OUTPUT"; exit 0; fi
           last=$(gh api "repos/${{ github.repository }}/actions/caches?key=ops-state-&sort=created_at&direction=desc&per_page=1" -q '.actions_caches[0].created_at // empty' 2>/dev/null || true)
           if [ -n "$last" ]; then
             age=$(( ($(date +%s) - $(date -d "$last" +%s)) / 60 ))
