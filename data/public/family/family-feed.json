@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-13T01:13:06.551Z",
+ "generatedAt": "2026-12-13T09:25:56.555Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -493,10 +493,10 @@
    "region": "US",
    "title": "Riftbound The Reckoning Booster Box",
    "url": "https://riftcompare.com/the-reckoning-preorders",
-   "cents": 12600,
+   "cents": 13499,
    "currency": "USD",
-   "store": "Hobbiesville",
-   "image": "https://cdn.shopify.com/s/files/1/0261/9795/0486/files/DISOUNT_InstagramPost_-2026-10-03T170521.853.png?v=1791061526",
+   "store": "Many Realms",
+   "image": "https://cdn.shopify.com/s/files/1/0680/9947/3574/files/reckoning-small_7b2066a7-716a-4393-b521-ca1a4164a9ee.webp?v=1793896059",
    "releaseDate": "2027-04-30"
   },
   {
@@ -537,9 +537,9 @@
    "currency": "USD",
    "store": "Gator's Card Den",
    "image": "https://cdn.shopify.com/s/files/1/0714/4774/0450/files/SpiritforgedFioraDeck.png?v=1770924232",
-   "refCents": 3467,
+   "refCents": 3499,
    "refLabel": "median store price",
-   "savingPct": 42
+   "savingPct": 43
   },
   {
    "kind": "deal",
