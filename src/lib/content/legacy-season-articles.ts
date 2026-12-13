@@ -38,7 +38,7 @@ export const LEGACY_SEASON_ARTICLES: Article[] = [
       "Three months before release, 12 of the 17 Legacy booster box pre-orders we track are sold out, and the cheapest ones went first. Market by market.",
     author: "RiftCompare",
     date: DAY,
-    updated: "2026-12-07",
+    updated: "2026-12-13",
     readMins: 8,
     tags: ["legacy", "news", "preorders", "sealed", "prices"],
     hero: HERO,
@@ -76,7 +76,22 @@ export const LEGACY_SEASON_ARTICLES: Article[] = [
       label: "Compare Legacy pre-order prices →",
       blurb: "Every tracked store in your market, in your currency, refreshed daily until release day.",
     },
-    body: `Riftbound: Legacy releases on **29 January 2027**, and no card from it has even been shown yet: the first previews are at Convergence Fest in Las Vegas from 13 December. Stores opened their Legacy pre-orders weeks ago anyway, and many of them have already closed again.
+    body: `Riftbound: Legacy releases on **29 January 2027**, and only two of its cards have been seen, text taped over on the Convergence Fest floor; Riot's first stage reveal is on 13 December. Stores opened their Legacy pre-orders weeks ago anyway, and many of them have already closed again.
+
+## Update, 13 December 2026: 73 box pre-orders, 48 open, on reveal day
+
+Our import on the morning of **13 December 2026**, hours before Riot's first Legacy stage reveal at Convergence Fest, found **73 store pre-orders for a Legacy booster box**, up from 53 a week earlier, and **48 of them open**. Item prices before shipping, cheapest open store first:
+
+| Market | Stores listing a box | Open | Cheapest open box | Dearest open box |
+|---|---|---|---|---|
+| United States | 16 | 8 | US$129.99 (Miniature Market, Phantomich) | US$169.99 |
+| Canada | 24 | 14 | C$169.95 (Invasion Inc) | C$254.95 |
+| United Kingdom | 7 | 3 | £104.95 (Roll N Play) | £119.75 |
+| Eurozone | 11 | 10 | €119.00 (SpellNexus) | €149.90 |
+| Singapore | 3 | 3 | S$200.00 (Brints Collectibles, TEFUDA) | S$303.72 |
+| Australia | 12 | 10 | A$200.00 (Team Card Titan) | A$240.00 |
+
+Three moves since the 6 December read. **Australia went from one sold-out listing to ten open ones**, mostly at A$200 to A$240, so Australian buyers now have a real comparison. **The UK tightened**: Mox in the Hole's £90 box has gone, the cheapest open box is now £104.95, and only three of seven UK stores are taking orders. **The US and eurozone floors did not move** (US$129.99 and €119.00), while TCGplayer's cheapest US listing was US$142.76 the same morning. Stores sometimes re-price in the days after a reveal, so **[the live Legacy pre-order comparison](/legacy-preorders)** stays the table to trust.
 
 ## Update, 6 December 2026: more stores, and most are open again
 
@@ -217,7 +232,7 @@ We will re-run this count as those dates pass. Until then, the **[Legacy spoiler
       "Where to pre-order Riftbound Legacy in the US, UK, Europe, Canada, Singapore and Australia: which stores are open, what each product is, marketplace gaps.",
     author: "RiftCompare",
     date: DAY,
-    updated: "2026-12-07",
+    updated: "2026-12-13",
     readMins: 9,
     tags: ["legacy", "where to buy", "preorders", "sealed", "prices", "release"],
     hero: HERO,
@@ -402,7 +417,7 @@ For buying Riftbound in general rather than Legacy, **[where to buy Riftbound ca
       "**Proving Grounds 2nd Edition (PG2), US$40 on 19 February 2027, adds four more:** Heimerdinger, Karma, Vladimir and Illaoi, with oversized Battlefields, playmats and score trackers. Riot says every card in it is also in boosters.",
       "**Store pre-orders on 31 October 2026:** Champion Decks about £19–22 in the UK, €20 in the eurozone, C$24.95 in Canada and S$30 in Singapore; PG2 from US$35 and C$47.95.",
       "**Seven of the eight champions already have Riftbound cards,** most of them a few dollars on TCGplayer. Vladimir is the only one new to the game.",
-      "Riot has not published any of the eight decklists yet. They are expected in the preview season from 13 December.",
+      "Riot has not published any of the eight decklists yet. Nothing from the decks was on the Convergence Fest floor by 13 December, and Riot has pointed to more previews in January.",
     ],
     faq: [
       {
@@ -435,7 +450,7 @@ For buying Riftbound in general rather than Legacy, **[where to buy Riftbound ca
 
 This guide covers what is in each box, what stores were asking on 31 October 2026, and what each champion's existing Riftbound cards cost today. Current prices for every deck in your market are on **[the Legacy pre-order comparison](/legacy-preorders)**.
 
-One thing up front: **Riot has not published any of the eight decklists**, or how many cards each deck holds, and we will not guess. They usually surface during the preview season, which starts at **Convergence Fest on 13 December 2026**; the **[Legacy spoilers post](/blog/riftbound-legacy-spoilers-set-6)** will carry them.
+One thing up front: **Riot has not published any of the eight decklists**, or how many cards each deck holds, and we will not guess. They usually surface during the preview season. Convergence Fest (11–13 December 2026) showed two taped-over Legacy cards and none of the deck contents; Riot has said more previews come in January, and the **[Legacy spoilers post](/blog/riftbound-legacy-spoilers-set-6)** will carry the lists when they appear.
 
 ## Legacy's four Champion Decks
 

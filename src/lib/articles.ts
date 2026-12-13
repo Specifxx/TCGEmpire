@@ -13022,7 +13022,7 @@ That doesn't make top-two by 2028 a sure thing, and it's genuinely possible to b
       "Legacy lands 29 January 2027 with 239 cards, 93 Showcase and the first pack-composition change Riftbound has made. Our read on the claims.",
     author: "RiftCompare",
     date: "2026-09-12",
-    updated: "2026-12-09",
+    updated: "2026-12-13",
     readMins: 15,
     reveals: "legacy",
     tags: ["legacy", "news", "set", "spoilers", "release", "draft"],
@@ -13035,7 +13035,7 @@ That doesn't make top-two by 2028 a sure thing, and it's genuinely possible to b
     },
     summary: [
       "**Legacy releases 29 January 2027** — 239 cards, 93 of them Showcase, three-letter code **LGC**. Pre-Rift runs 22–28 January; the first previews land at Convergence Fest in Las Vegas, 11–13 December 2026.",
-      "**The first reveal is Sunday 13 December, 12:30 PT (20:30 UTC)**, a fifteen-minute slot on Convergence Fest's main stage, streamed on Riftbound's Twitch, YouTube and TikTok. Every card shown gets its page here the same day.",
+      "**Two Legacy cards were on the Convergence Fest floor on 11 December, text taped over:** Lux's Legend, *Light of Demacia* (LGC-223, Mind and Order), and the two-energy Epic spell *Journey to the Freljord* (LGC-135, Body). The stage reveal is Sunday 13 December, 12:30 PT (20:30 UTC), streamed on Riftbound's Twitch, YouTube and TikTok.",
       "**It is not Riftbound's biggest set.** Riot's figure is 239 cards including 93 Showcase, a base run of roughly 146, against Origins' 352, Spiritforged's 287 and Unleashed's 280. Some early coverage reported 346; Riot's own announcement says 239. What Legacy does have is the biggest Showcase run so far.",
       "**The pack change is the real story.** One Common slot becomes a Legend-or-Battlefield slot at roughly 50/50, so Legacy packs hold **6 Commons instead of 7** — the first time Riftbound has altered what a booster contains.",
       "**Seven of the eight named Legends already exist in Riftbound** as ordinary units. Vladimir is the only one genuinely new to the game.",
@@ -13103,6 +13103,19 @@ It has also been described as the biggest Riftbound set ever, and that part does
 
 [[reveals]]
 
+## Revealed so far (updated 13 December 2026)
+
+Four Legacy cards are public, two of them only half so.
+
+| Card | Number | Type | Rarity | Domains | Shown |
+| --- | --- | --- | --- | --- | --- |
+| **Light of Demacia** (Lux) | LGC-223/239 | Legend | Rare | Mind, Order | Convergence Fest floor, 11 December, rules text taped over |
+| **Journey to the Freljord** | LGC-135/239 | Spell, 2 energy | Epic | Body | Convergence Fest floor, 11 December, rules text taped over ("from your collection" shows) |
+| **Scaled Snapper** | LGC-041/239 | Unit | Common | Calm (Ionia) | Riot's August announcement, as the example of the new wording |
+| **Minion** | RFB-001 | Unit | Common | — | Riot's August announcement; the Rune Kit card, outside the 239 |
+
+Two things are worth noting before tonight's stage slot. **Lux's Legend is the first Legacy Legend anyone has seen**, and it is Mind and Order, the pairing her Origins Legend already used, so Riot is keeping the champion's identity rather than recasting her. And *Journey to the Freljord* says "from your collection", wording Riftbound has not printed before; with the text taped we will not guess what it does, but a spell that reaches outside the deck would be new for the game. Neither card's text is known, and nothing here is a card list: these are two display cards photographed on a show floor. **None of the four unnamed Legends has been named.**
+
 ## When and where to watch the first Legacy reveal
 
 Riftbound's stream schedule for Convergence Fest, posted on 3 December, gives the first Legacy reveal its own slot: **Sunday 13 December 2026, 12:30 to about 12:45 PT** on the main stage in Las Vegas, between the North American Regional Championship semifinals and the final.
@@ -13118,7 +13131,7 @@ Riftbound's stream schedule for Convergence Fest, posted on 3 December, gives th
 
 The broadcast itself starts at 11:00 am PT on each of the three days, on Riftbound's channels on **Twitch, YouTube and TikTok**. Stage times at a live event slip, so treat 12:30 as roughly when, not to the minute.
 
-What Riot will show is not announced. Fifteen minutes is room for a handful of cards and perhaps a Legend or two, not a card list; Riot's own August announcement promised "the first previews" at Convergence Fest and more in January. **Four of Legacy's twelve Legends are still unnamed**, so a new name is the most useful thing that could come out of the slot.
+What Riot will show is not announced. Fifteen minutes is room for a handful of cards and perhaps a Legend or two, not a card list; Riot's own August announcement promised "the first previews" at Convergence Fest and more in January. **Four of Legacy's twelve Legends are still unnamed**, so a new name is the most useful thing that could come out of the slot; the two taped cards above are the obvious candidates for a full reading.
 
 Two things happen here the moment anything is shown. The live counter above ticks up as our twice-daily import reads Riot's card gallery, and each new card gets its own price page in [the Legacy card list](/sets/legacy). And this post gets a dated section with what was revealed and what it means for the set, newest first.
 
