@@ -233,6 +233,7 @@ export async function LegacyHub({ country }: { country: Country }) {
         <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400">Read before you buy</h3>
         <ul className="mt-2 grid gap-1.5 text-sm sm:grid-cols-2">
           <li><Link href="/blog/riftbound-legacy-spoilers-set-6" className="text-brand-400 hover:underline">Legacy spoilers: what Riot has shown →</Link></li>
+          <li><Link href="/blog/riftbound-singed-legend-mad-chemist" className="text-brand-400 hover:underline">Singed&apos;s new Legend, Mad Chemist →</Link></li>
           <li><Link href="/blog/where-to-buy-riftbound-legacy" className="text-brand-400 hover:underline">Where to buy Legacy, by country →</Link></li>
           <li><Link href="/blog/riftbound-legacy-preorders-selling-out" className="text-brand-400 hover:underline">Which Legacy pre-orders are already sold out →</Link></li>
           <li><Link href="/blog/riftbound-legacy-champion-decks" className="text-brand-400 hover:underline">Champion Decks and Proving Grounds 2nd Edition →</Link></li>
