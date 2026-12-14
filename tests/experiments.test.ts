@@ -83,3 +83,31 @@ test("OP's smart ad test reads each format against the one holdout from the same
   assert.equal(readExperiment(by("op-fit"), d, "2027-01-11").verdict.kind, "call");
   assert.ok(experimentLines(d, "2026-12-20").some((l) => l.startsWith("Revenue · op-picks (OP, 2026-12-14 to 2027-01-10)")));
 });
+
+test("a sequential test (q1) calls early from its 3rd full day only at p < 0.005 with 100+ hits; at the end p < 0.04", () => {
+  const q1 = EXPERIMENTS.find((x) => x.id === "q1")!;
+  assert.equal(q1.sequential, true);
+  // a big lift: early call from 18 Dec, not before
+  const big = data({ "mtg|xp": { "q1:off:seen": 1500, "q1:on:seen": 1500, "q1:off:paid": 145, "q1:on:paid": 200 } });
+  assert.equal(readExperiment(q1, big, "2026-12-17").verdict.kind, "running");
+  const early = readExperiment(q1, big, "2026-12-18").verdict;
+  assert.equal(early.kind, "call");
+  assert.equal(early.arm, "on");
+  assert.match(early.line, /^EARLY CALL/);
+  // the holdout winning early says the control stays
+  const worse = data({ "mtg|xp": { "q1:off:seen": 1500, "q1:on:seen": 1500, "q1:off:paid": 200, "q1:on:paid": 145 } });
+  const w = readExperiment(q1, worse, "2026-12-19").verdict;
+  assert.equal(w.arm, "off");
+  assert.match(w.line, /control stays/);
+  // under 100 hits: no early call however small p is
+  const thin = data({ "mtg|xp": { "q1:off:seen": 400, "q1:on:seen": 400, "q1:off:paid": 10, "q1:on:paid": 40 } });
+  assert.equal(readExperiment(q1, thin, "2026-12-20").verdict.kind, "running");
+  // p between 0.005 and 0.04: running before the end, a call after it
+  const mid = data({ "mtg|xp": { "q1:off:seen": 2000, "q1:on:seen": 2000, "q1:off:paid": 200, "q1:on:paid": 245 } });
+  assert.equal(readExperiment(q1, mid, "2026-12-24").verdict.kind, "running");
+  assert.equal(readExperiment(q1, mid, "2026-12-29").verdict.kind, "call");
+  // a non-sequential test still never calls early
+  const r1 = EXPERIMENTS.find((x) => x.id === "r1")!;
+  const r1big = data({ "dex|xp": { "r1:off:seen": 1500, "r1:on:seen": 1500, "r1:off:paid": 145, "r1:on:paid": 200 } });
+  assert.equal(readExperiment(r1, r1big, "2026-12-15").verdict.kind, "running");
+});
