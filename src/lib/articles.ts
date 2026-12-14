@@ -13121,7 +13121,7 @@ Riot's Convergence Fest stage slot on Sunday 13 December showed the first real b
 | **Scaled Snapper** | LGC-041/239 | Unit | 5 (4 Might) | Calm · Ionia | Riot's August example of the new "When I enter" wording |
 | **Scrap** | token | Token Gear | — | — | Reaction, kill this: add 1 (made by Upgrade!!!) |
 
-Riot also showed the art of an over-numbered Vladimir Legend, a set of six alternate-art runes, and the Minion unit from the new store Rune Kit (RFB-001, outside the 239). Costs, Might and rules text above are read from the card images Riot showed on stream and reposted by riftbound.gg and the Riftbound community wiki; numbers are the ones printed on the cards.
+Riot also showed the art of an over-numbered Vladimir Legend, an unnamed card's art (a hooded figure with a lantern on a dark harbour), and a full set of six alternate-art runes in a stained-glass style (Fury, Mind, Chaos, Calm, Body and Order Rune), matching the regional stained-glass panels of Legacy's key art. Earlier in the year Riot also showed the Minion unit from the new store Rune Kit (RFB-001, outside the 239). Costs, Might and rules text above are read from the card images Riot showed on stream and reposted by riftbound.gg and community streamers; numbers are the ones printed on the cards.
 
 ### What the stage reveal tells us
 
