@@ -191,27 +191,6 @@ export const SEALED_ONLY_SHOPIFY: ShopifySealedStore[] = [
     currency: "AUD",
   },
   {
-    // Laval QC; asked to be listed by email, 2026-10-29. Not Shopify: its own
-    // platform serves Shopify's feed format for its WHOLE catalogue at
-    // /products.json (1,716 products of every game, CAD, a `url` linking its
-    // own product page), so the collection is WHOLE_CATALOGUE ("*", read by
-    // fetchProducts in sealed-import.ts) and every title must name Riftbound.
-    // 22 Riftbound products that day (booster displays, vaults, champion and
-    // showdown decks, accessories). Its second storefront, ccctcg.ca, is a copy
-    // of the same stock at the same prices and is left out (DECISIONS.md).
-    key: "ateliertcg",
-    name: "L'Atelier TCG",
-    base: "https://ateliertcg.com",
-    collections: ["*"],
-    maxPages: 12,
-    strictTitles: true,
-    shippingFlatCents: 0,
-    freeOverCents: 0,
-    shippingNote: "shipping at checkout",
-    country: "CA",
-    currency: "CAD",
-  },
-  {
     // TokyoToys, Birmingham (UK mainland only, GBP storefront), added 2026-11-09 on Bill's ask. Its
     // riftbound-league-of-legends-tcg collection holds 14 products on 2026-11-09 (Radiance Booster Box
     // £120, Booster Pack £5, Vendetta Box £120, Origins Box £160, showdown decks), all with tracked

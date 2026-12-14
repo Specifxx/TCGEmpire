@@ -111,7 +111,7 @@ export function awinProgrammeFor(url: string, joined: AwinProgramme[] = JOINED):
  * Store referral programmes run by the store itself (GoAffPro and the like), for stores that approved us directly:
  * a link to the store's own domain gains our referral parameter, and goes to the same page. An Awin or Impact
  * programme for the same store wins. Never a re-rank: this decides the href, not the order.
- * Cardboard Hero (GoAffPro, approved "Compare Empire" 2026-11-13).
+ * Cardboard Hero (GoAffPro, approved "Compare Empire" 2026-11-13) and Cardboard Hero Fredericton (2026-11-24).
  */
 export interface DirectReferral {
   name: string;
@@ -120,7 +120,11 @@ export interface DirectReferral {
   code: string;
 }
 
-export const DIRECT_REFERRALS: DirectReferral[] = [{ name: "Cardboard Hero", domains: ["cardboardhero.com"], param: "ref", code: "apthvqnu" }];
+export const DIRECT_REFERRALS: DirectReferral[] = [
+  { name: "Cardboard Hero", domains: ["cardboardhero.com"], param: "ref", code: "apthvqnu" },
+  // Cardboard Hero Fredericton: the same owner's second shop, separate stock (GoAffPro, approved "CompareEmpire" 2026-11-24).
+  { name: "Cardboard Hero Fredericton", domains: ["cardboardherofredericton.com"], param: "ref", code: "COMPAREEMPIRE" },
+];
 
 /** The link with the store's referral code added, or null when no direct programme covers its host. */
 export function directReferralUrl(url: string, list: DirectReferral[] = DIRECT_REFERRALS): string | null {
