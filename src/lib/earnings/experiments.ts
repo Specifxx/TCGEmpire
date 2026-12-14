@@ -87,6 +87,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // q1 (owner, 2026-12-14: "paid links in the most subtle of areas"; mtgcompare lib/xp.ts, components/QuietLinks.tsx): quiet paid text
   // links on MTG product pages (jump-link chip, Quick facts line, About sentence) vs the holdout. The first sequential test.
   { id: "q1", area: "revenue", what: "quiet paid text links on product pages (jump links, Quick facts, About) vs none", sites: ["mtg"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["paid", "buy", "tcg", "ebay"], from: "2026-12-15", to: "2026-12-28", sequential: true },
+  // d1 (owner, 2026-12-14: untapped-demand research item 6; CompareEmpire dexcompare-sealed lib/xp.ts, /us/missed-the-drawing): the
+  // drawing products' rows open the quick view (compare) vs a large "Buy at <store> · $X" button straight to the cheapest offer (direct).
+  { id: "d1", area: "growth", what: '/us/missed-the-drawing rows: quick view (compare) vs a direct "Buy at <store>" button (direct)', sites: ["dex"], event: "xp", kit: true, arms: ["compare", "direct"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-15", to: "2026-12-28", sequential: true },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 
