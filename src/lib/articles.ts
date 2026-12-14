@@ -13019,7 +13019,7 @@ That doesn't make top-two by 2028 a sure thing, and it's genuinely possible to b
     category: "blog",
     title: "Riftbound Legacy Spoilers: Set 6's 239 Cards",
     excerpt:
-      "Every Legacy card revealed so far, with text: the Convergence Fest stage reveal brought a new Singed Legend, Lux, Tryndamere and Wanderer's Seal. Out 29 January 2027.",
+      "Every Legacy card revealed so far, with text: the Convergence Fest stage reveal brought a new Singed Legend, Lux and Tryndamere. Out 29 January 2027.",
     author: "RiftCompare",
     date: "2026-09-12",
     updated: "2026-12-14",
@@ -13131,7 +13131,7 @@ Riot also showed the art of an over-numbered Vladimir Legend, an unnamed card's 
 
 **Journey to the Freljord was the "from your collection" card.** Its text is now public: it reveals a Mighty unit from your collection, not your deck, and puts it into your hand. Riftbound has not printed a card that reaches outside the game before; how organised play handles "your collection" is a question Riot has not answered yet, and we will not guess.
 
-**Two of the four unnamed Legends are still unnamed.** Riot said previews continue in January. Pre-Rift is 22 to 28 January and the set releases 29 January 2027.
+**Three of the four unnamed Legends are still unnamed.** Riot said previews continue in January. Pre-Rift is 22 to 28 January and the set releases 29 January 2027.
 
 Prices: no Legacy single has a store price yet; stores price singles when product lands. Sealed boxes are already on pre-order, and the reveal is the kind of moment stores re-price, in either direction. [The Legacy pre-order comparison](/legacy-preorders) re-reads every tracked store daily.
 

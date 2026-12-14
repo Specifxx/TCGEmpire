@@ -118,8 +118,8 @@ export async function LegacyHub({ country }: { country: Country }) {
           {LEGACY_LEGENDS_UNREVEALED > 0 ? "Confirmed Legends" : "Legends"}
         </h3>
         {/* Each chip opens the champion's hub (/champions/<slug>): every card of
-            theirs across the sets already out, for seven of the eight. Vladimir
-            has none yet, so his chip searches instead. */}
+            theirs across the sets already out. Vladimir and Singed have none yet,
+            so their chips search instead. */}
         <div className="mt-2 flex flex-wrap gap-2">
           {LEGACY_LEGENDS_CONFIRMED.map((legend) => (
             <Link
@@ -137,7 +137,7 @@ export async function LegacyHub({ country }: { country: Country }) {
           )}
         </div>
         <p className="mt-2 text-xs text-slate-500">
-          Seven of the eight already have Riftbound cards; tap one to see what they cost today. Vladimir is new to the game.
+          Seven of the nine already have Riftbound cards; tap one to see what they cost today. Vladimir and Singed are new to the game.
         </p>
       </div>
 
