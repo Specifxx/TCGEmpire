@@ -15,6 +15,7 @@ import {
   snapshotOf,
   DIGEST_MAIL_CEILING,
   EDITION_EVERY_MS,
+  inWeekendWindow,
   MAX_DROPS,
 } from "../src/lib/sister-alerts/digest";
 import { SISTER_DAILY_MAIL_CAP } from "../src/lib/sister-alerts/mail-cap";
@@ -61,11 +62,21 @@ test("the stored snapshot keeps prices of 5.00 or more and reads back safely", (
   assert.deepEqual(readDrops({ US: [{ id: "a", n: "A", u: "/a", was: 1000, now: 900 }, { id: "b", n: "B", u: "/b", was: 900, now: 1000 }], ZZ: [] }), { US: [{ id: "a", n: "A", u: "/a", was: 1000, now: 900 }] });
 });
 
-test("an edition is due about once a week", () => {
+test("an edition is due once a week, on the US Friday morning (weekend editions, 2026-12-14)", () => {
+  const at = (iso: string) => new Date(iso);
   assert.ok(editionDue(null, now));
-  assert.ok(!editionDue(new Date(now.getTime() - 6 * DAY), now));
-  assert.ok(editionDue(new Date(now.getTime() - EDITION_EVERY_MS), now));
-  assert.ok(editionDue(new Date(now.getTime() - 7 * DAY + 60_000), now), "the cron's fixed hour still lands on day seven");
+  // The Monday 14:20 UTC run no longer builds a week-old edition: it waits for Friday.
+  assert.ok(!editionDue(new Date(now.getTime() - EDITION_EVERY_MS), now));
+  assert.ok(!editionDue(at("2026-12-07T14:20:00Z"), at("2026-12-14T14:20:00Z")));
+  assert.ok(!editionDue(at("2026-12-07T14:20:00Z"), at("2026-12-18T02:20:00Z")), "not the Thursday-evening (New York) run");
+  assert.ok(editionDue(at("2026-12-07T14:20:00Z"), at("2026-12-18T14:20:00Z")), "Friday 9:20 in New York");
+  assert.ok(editionDue(at("2026-12-17T14:20:00Z"), at("2026-12-19T02:20:00Z")) === false, "two days old: too soon");
+  assert.ok(!editionDue(at("2026-12-18T14:20:00Z"), at("2026-12-19T02:20:00Z")), "once a week");
+  assert.ok(editionDue(at("2026-12-11T14:20:00Z"), at("2026-12-19T02:20:00Z")), "Saturday catches a missed Friday");
+  assert.ok(!editionDue(at("2026-12-18T14:20:00Z"), at("2026-12-25T02:20:00Z")), "not on a Friday early-morning UTC run");
+  assert.ok(editionDue(at("2026-12-18T14:20:00Z"), at("2026-12-25T14:20:00Z")));
+  assert.ok(editionDue(at("2026-12-01T14:20:00Z"), at("2026-12-15T14:20:00Z")), "the 14-day safety net on any day");
+  assert.ok(inWeekendWindow(at("2026-12-18T12:00:00Z")) && inWeekendWindow(at("2026-12-19T23:00:00Z")) && !inWeekendWindow(at("2026-12-20T00:00:00Z")));
 });
 
 test("the weekly email links only to the site, escapes names, and stops with one click", () => {
@@ -141,8 +152,8 @@ test("the first week only stores the baseline; a week later each confirmed subsc
   assert.equal(sent.length, 0, "no email without a week to compare against");
   assert.equal(s1.subscribers, 1, "an unconfirmed address is never emailed");
 
-  // Seven days on: a week-old edition with last week's prices.
-  const later = new Date(now.getTime() + 7 * DAY);
+  // The Friday after (weekend editions, 2026-12-14): an edition with last week's prices.
+  const later = new Date(now.getTime() + 4 * DAY);
   const g = fakeDb({
     subs: [sub("a@x.com"), sub("unconfirmed@x.com")],
     addresses: [{ email: "a@x.com", token: "t1", confirmed: true }],
@@ -152,11 +163,11 @@ test("the first week only stores the baseline; a week later each confirmed subsc
   assert.equal(s2.sites.mtg!.edition, "built");
   assert.equal(s2.emailed, 1);
   assert.deepEqual(sent, ["a@x.com"]);
-  assert.equal(g.subUpdates[0]!.lastEdition, "2026-11-23");
+  assert.equal(g.subUpdates[0]!.lastEdition, "2026-11-20");
   assert.ok(!digestHasSiteFailure(s2));
 
   // The next day: the edition is current, the subscriber already has it, and the big blob is not read.
-  const h = fakeDb({ subs: [sub("a@x.com", { lastEdition: "2026-11-23" })], addresses: [{ email: "a@x.com", token: "t1", confirmed: true }], edition: g.edition! });
+  const h = fakeDb({ subs: [sub("a@x.com", { lastEdition: "2026-11-20" })], addresses: [{ email: "a@x.com", token: "t1", confirmed: true }], edition: g.edition! });
   const s3 = await runSisterDigest({ db: h.db as never, now: new Date(later.getTime() + DAY), fetchFeed: async () => { throw new Error("must not fetch"); }, send });
   assert.equal(s3.sites.mtg!.edition, "current");
   assert.equal(s3.emailed, 0);
@@ -204,10 +215,10 @@ test("Cyber Weekend 2026: editions land on Black Friday and Cyber Monday morning
   // …which builds even though the last edition is only two days old…
   assert.ok(editionDue(at("2026-11-25T14:20:00Z"), at("2026-11-27T14:20:00Z")));
   assert.ok(!editionDue(at("2026-11-27T14:20:00Z"), at("2026-11-27T20:00:00Z")), "once a day");
-  // …then Cyber Monday, three days later; then the weekly rhythm again from Monday.
+  // …then Cyber Monday, three days later; then the weekly rhythm again (on Fridays since 2026-12-14).
   assert.ok(editionDue(at("2026-11-27T14:20:00Z"), at("2026-11-30T14:20:00Z")));
-  assert.ok(!editionDue(at("2026-11-30T14:20:00Z"), at("2026-12-04T14:20:00Z")));
-  assert.ok(editionDue(at("2026-11-30T14:20:00Z"), at("2026-12-07T14:20:00Z")));
+  assert.ok(!editionDue(at("2026-11-30T14:20:00Z"), at("2026-12-03T14:20:00Z")));
+  assert.ok(editionDue(at("2026-11-30T14:20:00Z"), at("2026-12-04T14:20:00Z")), "the Friday after Cyber Monday");
   assert.equal(editionOccasion(at("2026-11-27T14:20:00Z")), "Black Friday");
   assert.equal(editionOccasion(at("2026-11-30T14:20:00Z")), "Cyber Monday");
   assert.equal(editionOccasion(at("2026-12-07T14:20:00Z")), null);

@@ -4,13 +4,14 @@ name: Weekly price-drop email
 # (lib/weekly-drop.ts, DECISIONS.md 2026-12-03). The send happens ON VERCEL (/api/cron/weekly-drop), where the Brevo key
 # lives; this job only calls it with CRON_SECRET.
 #
-# Schedule: Wednesday to Sunday 22:17 UTC, one batch of at most 240 a day (Brevo's free plan is 300 a day and alerts share it),
+# Schedule: Wednesday to Sunday 13:17 UTC (8:17 in New York; owner 2026-12-14, weekend timing: a weekend click earns about 65%
+# more, so every batch lands on a US morning and Thursday to Sunday carry most of the week; was 22:17 UTC), one batch of at most 240 a day (Brevo's free plan is 300 a day and alerts share it),
 # each address once per ISO week. The scheduled runs SEND unless the repository variable WEEKLY_DROP_LIVE is set to something other
 # than "on" (unset = on since 2026-12-12, owner); set it to "off" to make them dry runs (counts only). Pilot: dispatch mode "test" (one copy to the owner), then "send" with a small limit (the first
 # addresses in the fixed order are the test group), read mode "report", then set WEEKLY_DROP_LIVE=on.
 on:
   schedule:
-    - cron: "17 22 * * 0,3,4,5,6"
+    - cron: "17 13 * * 0,3,4,5,6"
   workflow_dispatch:
     inputs:
       mode:

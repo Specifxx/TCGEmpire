@@ -28069,3 +28069,21 @@ Grok none. Every site had blocked Meta's crawler (meta-externalagent) for cost s
 (Sept 2026), was already sending visitors. It now reads what the citation bots read except the card long tail (`/card/`, each fetch a billed render); meta-externalfetcher reads every page. `lib/ai-referral.ts` (the event and the Monday report's AI section) also counts Duck.ai, Poe, Kimi, Qwen, Doubao and Manus. `tests/robots-ai.test.ts`.
 Grok fetches with ordinary browser strings, so robots.txt neither helps nor blocks it; Claude's search reads Brave's index; Gemini
 and AI Overviews read Google's; Copilot reads Bing's. Those are worked on through search, not robots.txt. Bytespider stays blocked.
+
+## 2026-12-14: Weekly emails land on the US Friday and weekend (weekend timing)
+
+Owner, 14 Dec: "we earn a lot more money on weekends ... time our marketing". Measured on /admin/earnings (Sydney days, all
+networks) and Vercel buy_click clickers per hour on Rift, Dex, MTG, OP and TCG Prices, 16 Nov-13 Dec with Black Friday week
+(26 Nov-2 Dec) left out: buy clickers are nearly flat across the week (Saturday +6%), but a Sydney Saturday or Sunday earned
+A$51 per 100 clickers against A$31 Monday to Thursday. Sydney Saturday and Sunday are the US Friday evening to Sunday; TCGplayer
+carries the Saturday-Sunday lift, eBay the Friday-Saturday one. Over 9 weeks Saturday and Sunday averaged A$161 a day against
+A$116 Monday to Thursday. The lever is the value of a click, not the number, so owned pushes move to just before and during it:
+
+- The sister sites' weekly biggest-drops email (`lib/sister-alerts/digest.ts` `editionDue`) builds on the US Friday morning (the
+  14:20 UTC run, 9:20 in New York), Saturday catching a missed Friday, instead of every seven days from the last build (which had
+  settled on Mondays after Cyber Monday). Its 4-day send window then covers the weekend. A pinned edition still wins, the next
+  Friday edition needs 3 days' gap, and a 14-day safety net builds on any day.
+- "TCG Price Drops" (`weekly-drop.yml`) sends its daily batches at 13:17 UTC (8:17 in New York) instead of 22:17 UTC (17:17), so
+  the Sunday batch lands on a Sunday morning rather than after the weekend. Brevo's 300-a-day cap keeps the Wednesday-to-Sunday spread.
+- Alerts are not moved: a price alert goes out when the price moves. The rest of the rhythm (Reddit, Instagram, Discord,
+  giveaways, test and release timing) is in /mnt/project-files/strategy/weekend-rhythm-2026-12-14.md and project memory.
