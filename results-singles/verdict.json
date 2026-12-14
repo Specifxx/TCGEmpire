@@ -1,39 +1,39 @@
 {
- "at": "2026-12-13T09:26:58.400Z",
+ "at": "2026-12-14T11:52:53.246Z",
  "model": "claude-haiku-5-5",
  "passFound": 0.95,
  "passWrong": 0.01,
  "games": {
   "pokemon": {
    "pass": false,
-   "images": 730,
-   "cards": 146,
-   "skippedNoImage": 5,
+   "images": 740,
+   "cards": 148,
+   "skippedNoImage": 3,
    "errors": 0,
-   "found": 0.8863,
-   "wrongMatch": 0,
-   "top": 0.6068,
-   "matchShare": 0.4685,
-   "pickMedian": 8,
+   "found": 0.9297,
+   "wrongMatch": 0.0122,
+   "top": 0.6378,
+   "matchShare": 0.4757,
+   "pickMedian": 9,
    "medianMs": 1139,
-   "costUsd": 0.1872,
+   "costUsd": 0.1897,
    "coverage": {
-    "cards": 28876,
-    "priced": 17079,
-    "withNumber": 28273,
+    "cards": 28847,
+    "priced": 17057,
+    "withNumber": 28245,
     "usd1": {
      "checked": 700,
-     "real": 691,
+     "real": 684,
      "placeholder": 0,
-     "missing": 9,
-     "share": 0.9871428571428571
+     "missing": 16,
+     "share": 0.9771428571428571
     },
     "any": {
      "checked": 300,
-     "real": 293,
+     "real": 294,
      "placeholder": 0,
-     "missing": 7,
-     "share": 0.9766666666666667
+     "missing": 6,
+     "share": 0.98
     },
     "placeholders": 0
    }
@@ -44,30 +44,30 @@
    "cards": 148,
    "skippedNoImage": 3,
    "errors": 0,
-   "found": 0.9608,
-   "wrongMatch": 0,
-   "top": 0.577,
-   "matchShare": 0.2662,
-   "pickMedian": 5,
-   "medianMs": 1205,
-   "costUsd": 0.1922,
+   "found": 0.973,
+   "wrongMatch": 0.0014,
+   "top": 0.6446,
+   "matchShare": 0.2824,
+   "pickMedian": 6,
+   "medianMs": 1201,
+   "costUsd": 0.1921,
    "coverage": {
-    "cards": 46701,
-    "priced": 13967,
-    "withNumber": 46685,
+    "cards": 46804,
+    "priced": 14018,
+    "withNumber": 46788,
     "usd1": {
      "checked": 700,
-     "real": 685,
+     "real": 689,
      "placeholder": 0,
-     "missing": 15,
-     "share": 0.9785714285714285
+     "missing": 11,
+     "share": 0.9842857142857143
     },
     "any": {
      "checked": 300,
-     "real": 298,
+     "real": 297,
      "placeholder": 0,
-     "missing": 2,
-     "share": 0.9933333333333333
+     "missing": 3,
+     "share": 0.99
     },
     "placeholders": 0
    }
@@ -78,32 +78,32 @@
    "cards": 151,
    "skippedNoImage": 0,
    "errors": 0,
-   "found": 0.9669,
+   "found": 0.9603,
    "wrongMatch": 0,
-   "top": 0.604,
-   "matchShare": 0.4119,
-   "pickMedian": 3,
-   "medianMs": 1132,
+   "top": 0.5735,
+   "matchShare": 0.3828,
+   "pickMedian": 4,
+   "medianMs": 1144,
    "costUsd": 0.1949,
    "coverage": {
-    "cards": 7519,
-    "priced": 3294,
-    "withNumber": 7278,
+    "cards": 7601,
+    "priced": 3315,
+    "withNumber": 7354,
     "usd1": {
      "checked": 700,
-     "real": 686,
+     "real": 689,
      "placeholder": 0,
-     "missing": 14,
-     "share": 0.98
+     "missing": 11,
+     "share": 0.9842857142857143
     },
     "any": {
      "checked": 300,
-     "real": 295,
-     "placeholder": 0,
-     "missing": 5,
-     "share": 0.9833333333333333
+     "real": 294,
+     "placeholder": 3,
+     "missing": 3,
+     "share": 0.98
     },
-    "placeholders": 0
+    "placeholders": 1
    }
   }
  }
