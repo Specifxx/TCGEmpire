@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Specifxx/tcgsinglesdb
-          ref: claude/project-thread-vu08t7
+          ref: claude/project-thread-0oe73e
           path: tcgsinglesdb
           sparse-checkout: |
             src/lib/scan

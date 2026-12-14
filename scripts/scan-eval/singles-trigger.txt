@@ -1,1 +1,2 @@
 run 2: matcher fixes + prompt (no guessed codes, Black Star promo numbers)
+2026-12-14 Pokémon re-run: name-only pick list 36, promo set code as number (tcgsinglesdb claude/project-thread-0oe73e)
