@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-13T23:54:46.451Z",
+ "generatedAt": "2026-12-14T10:18:05.824Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -208,26 +208,26 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "Riftbound Origins Booster Pack",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%20Booster%20Pack",
+   "cents": 900,
+   "currency": "CAD",
+   "store": "Infinity Cards & Collectibles",
+   "image": "https://cdn.shopify.com/s/files/1/0451/6161/1427/files/rn-image_picker_lib_temp_491aa3e0-0b22-4f78-ae73-920bbccd3e28.jpg?v=1778994303",
+   "refCents": 1272,
+   "refLabel": "median store price",
+   "savingPct": 29
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "Riftbound Spirit Forged Booster Pack",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Spirit%20Forged%20Booster%20Pack",
    "cents": 795,
    "currency": "CAD",
    "store": "The CG Realm",
    "refCents": 1099,
-   "refLabel": "median store price",
-   "savingPct": 28
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "Riftbound Origins Booster Pack",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%20Booster%20Pack",
-   "cents": 899,
-   "currency": "CAD",
-   "store": "La Boutique Mythique | Lévis",
-   "image": "https://cdn.shopify.com/s/files/1/0360/6895/0061/files/booster_pack.png?v=1744224270",
-   "refCents": 1249,
    "refLabel": "median store price",
    "savingPct": 28
   },
@@ -523,7 +523,7 @@
    "currency": "USD",
    "store": "DK's Cards",
    "image": "https://cdn.shopify.com/s/files/1/1023/1857/1813/files/635366-disc-16e15917-sf8d860ef7d-u1000.jpg?v=1795654455",
-   "refCents": 889,
+   "refCents": 887,
    "refLabel": "median store price",
    "savingPct": 44
   },
@@ -537,9 +537,9 @@
    "currency": "USD",
    "store": "Gator's Card Den",
    "image": "https://cdn.shopify.com/s/files/1/0714/4774/0450/files/SpiritforgedFioraDeck.png?v=1770924232",
-   "refCents": 3467,
+   "refCents": 3499,
    "refLabel": "median store price",
-   "savingPct": 42
+   "savingPct": 43
   },
   {
    "kind": "deal",
