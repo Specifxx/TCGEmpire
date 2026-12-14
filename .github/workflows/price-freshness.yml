@@ -42,7 +42,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
-      STALE_H: "14"
+      STALE_H: "10"
     steps:
       - uses: actions/checkout@v4
         with:
