@@ -384,6 +384,21 @@ const fetchMediavine: Fetcher = async () => {
   return { status: "ok", days: mergeDays(rows.map((r) => ({ day: r.day, currency: r.currency, cents: r.amountCents }))), detail: "Entered by hand." };
 };
 
+// ── Fetch TCG referrals (no API; owner, 2026-12-14): entries typed in on the dashboard ──
+// Code BCOMPARE: 50% of Fetch's fees on each new customer for 6 months. Fetch's affiliate portal
+// (fetchtcg.com/affiliates/portal) shows the sign-ups and earnings; Fetch pays each month by the 15th, by Wise, on
+// request. Copy the month's figure here when it is paid (or from the portal) and it joins the totals.
+const fetchFetchtcg: Fetcher = async () => {
+  const rows = await prisma.manualEarning.findMany({
+    where: { source: "fetchtcg" },
+    select: { day: true, currency: true, amountCents: true },
+    orderBy: { day: "asc" },
+    take: 5000,
+  });
+  if (!rows.length) return notConfigured("Fetch TCG has no reporting API: add its referral earnings below from fetchtcg.com/affiliates/portal (code BCOMPARE).");
+  return { status: "ok", days: mergeDays(rows.map((r) => ({ day: r.day, currency: r.currency, cents: r.amountCents }))), detail: "Entered by hand from Fetch's affiliate portal." };
+};
+
 // ── Amazon Associates (no API for an account our size): uploaded reports ────
 // lib/earnings/amazon.ts says why; the upload route is /api/admin/earnings/amazon.
 // Uploads are on demand, whenever the owner feels like it (owner, 2026-11-03:
@@ -456,6 +471,7 @@ const FETCHERS: Record<EarningsSourceKey, Fetcher> = {
   adsense: fetchAdsense,
   mediavine: fetchMediavine,
   goaffpro: fetchGoaffpro,
+  fetchtcg: fetchFetchtcg,
 };
 
 export const SOURCE_KEYS = Object.keys(FETCHERS) as EarningsSourceKey[];

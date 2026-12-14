@@ -6,10 +6,10 @@ import { liveRoute } from "@/lib/public-data/live-route";
 
 export const dynamic = "force-dynamic";
 
-// Earnings typed in on /admin/earnings for a source with no API (Mediavine).
+// Earnings typed in on /admin/earnings for a source with no API (Mediavine, Fetch TCG referrals).
 // POST { day, amount, currency?, note? } adds one entry; DELETE { id } removes one.
 // Same dual gate as every other admin mutation: a signed-in admin, or ADMIN_TOKEN.
-const SOURCES = new Set(["mediavine"]);
+const SOURCES = new Set(["mediavine", "fetchtcg"]);
 const CURRENCIES = new Set(["USD", "AUD", "GBP", "EUR", "CAD", "SGD"]);
 
 async function allowed(body: { key?: unknown } | null): Promise<boolean> {
@@ -34,7 +34,7 @@ async function handlePOST(req: Request) {
     data: { source, day, amountCents: Math.round(amount * 100), currency, note },
     select: { id: true },
   });
-  forgetEarnings("mediavine");
+  forgetEarnings(source as "mediavine" | "fetchtcg");
   return NextResponse.json({ ok: true, id: row.id });
 }
 
@@ -43,8 +43,8 @@ async function handleDELETE(req: Request) {
   if (!(await allowed(body))) return NextResponse.json({ error: "Not allowed" }, { status: 403 });
   const id = String(body?.id ?? "");
   if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 });
-  await prisma.manualEarning.delete({ where: { id } }).catch(() => null);
-  forgetEarnings("mediavine");
+  const gone = await prisma.manualEarning.delete({ where: { id }, select: { source: true } }).catch(() => null);
+  forgetEarnings(gone?.source === "fetchtcg" ? "fetchtcg" : "mediavine");
   return NextResponse.json({ ok: true });
 }
 

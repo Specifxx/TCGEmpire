@@ -81,6 +81,7 @@ const COLORS: Record<EarningsSourceKey, string> = {
   adsense: "#fbbc04",
   mediavine: "#34d17e",
   goaffpro: "#c2410c",
+  fetchtcg: "#7c3aed",
 };
 const DISPLAY = ["AUD", "USD"] as const;
 const TAG_TITLE: Partial<Record<EarningsSourceKey, string>> = { ebay: "eBay", tcgplayer: "TCGplayer", amazon: "Amazon" };
@@ -132,6 +133,9 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
   const profit = (r: RangeKey) => combined(r).cents - costTotal(r);
   const manual = await prisma.manualEarning
     .findMany({ where: { source: "mediavine" }, orderBy: { day: "desc" }, take: 50, select: { id: true, source: true, day: true, amountCents: true, currency: true, note: true } })
+    .catch(() => []);
+  const fetchManual = await prisma.manualEarning
+    .findMany({ where: { source: "fetchtcg" }, orderBy: { day: "desc" }, take: 50, select: { id: true, source: true, day: true, amountCents: true, currency: true, note: true } })
     .catch(() => []);
   // How far each Amazon store's uploads reach (the coverage marker is its newest row).
   const amazonRows = await prisma.manualEarning
@@ -926,6 +930,14 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
           Mediavine has no reporting API. Copy each day&apos;s (or month&apos;s) earnings from the Mediavine dashboard here and they join the totals above.
         </p>
         <ManualEarningsForm entries={manual} adminKey={keyOk && !me?.isAdmin ? token! : null} />
+      </section>
+
+      <section className="mt-8" data-fetchtcg-earnings>
+        <h2 className="text-lg font-extrabold text-white">Fetch TCG referrals (entered by hand)</h2>
+        <p className="mt-1 text-sm text-slate-400">
+          Code BCOMPARE, on every site&apos;s Fetch row in Australia: 50% of Fetch&apos;s fees on each new customer for 6 months. Fetch has no reporting API: copy the month&apos;s earnings from fetchtcg.com/affiliates/portal (or Fetch&apos;s payment, by the 15th of the next month, on request) here and they join the totals above. Clicks per site are the buy clicks with retailer &quot;fetchtcg&quot;.
+        </p>
+        <ManualEarningsForm source="fetchtcg" label="Fetch TCG" defaultCurrency="AUD" entries={fetchManual} adminKey={keyOk && !me?.isAdmin ? token! : null} />
       </section>
     </div>
   );

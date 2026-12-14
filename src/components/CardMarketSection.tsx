@@ -363,7 +363,7 @@ export function CardPriceComparison({
    *  says nothing ships before release instead of implying copies are out
    *  there now. Computed by the ISR page, which re-renders daily. */
   preRelease?: boolean;
-  /** Fetch TCG's own price of this printing in Australia (lib/fetchtcg.ts), a labelled marketplace row after eBay's:
+  /** Fetch TCG's own price of this printing in Australia (lib/fetchtcg.ts), a paid row (Ad tag) closing the pinned block since 2026-12-14:
    *  AU only, never a store, never ranked, never the cheapest. */
   fetchRows?: FetchRows | null;
 }) {
@@ -463,14 +463,19 @@ export function CardPriceComparison({
     if (!row) return null;
     return { priceCents: row.priceCents, href: row.buyHref, isEu: country === "EU" };
   }, [rows, country]);
-  // Fetch TCG is an ordinary store row (owner, 2026-11-12: "we are not getting paid, it is just another usual store"):
-  // no pin, no Ad tag, ranked among the stores by price and never the cheapest badge.
-  const renderFetchRow = (r: NonNullable<typeof fetchRows>["rows"][number]) => (
+  // Fetch TCG pays us now (owner, 2026-12-14: "because we can now make money from fetch we should move it higher"; referral
+  // code BCOMPARE, lib/affiliate.ts fetchAffiliateUrl): in Australia its rows close the pinned paid block (under eBay and
+  // TCGplayer), with the small Ad tag, outside the price order and never the cheapest badge; "+N% vs cheapest" when dearer.
+  const renderFetchRow = (r: NonNullable<typeof fetchRows>["rows"][number]) => {
+    const href = affiliateUrl(r.url, "fetchtcg", "/card");
+    const cheapestCents = prices[0]?.priceCents ?? 0;
+    return (
                 <li key={`fetchtcg-${r.finish}`} className={`flex flex-wrap items-center gap-x-3 gap-y-2 p-3 sm:flex-nowrap sm:p-4`}>
                   <div className="w-5 shrink-0 sm:w-6" />
                   <div className="min-w-0 flex-1">
                     <div className="flex min-w-0 items-center gap-2">
                       <span className="min-w-0 truncate font-semibold text-white">Fetch TCG</span>
+                      <span className="chip shrink-0 bg-ink-800 text-[10px] text-slate-400">Ad</span>
                     </div>
                     <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
                       {r.finish === "Foil" && <span className="chip bg-gold/15 font-semibold text-gold">✦ Foil</span>}
@@ -482,10 +487,13 @@ export function CardPriceComparison({
                   </div>
                   <div className="shrink-0 text-right">
                     <div className="num text-lg font-bold text-white">{fmt(r.priceCents)}</div>
+                    {cheapestCents > 0 && r.priceCents > cheapestCents && (
+                      <div className="num text-[11px] text-slate-500">+{Math.max(1, Math.round(((r.priceCents - cheapestCents) / cheapestCents) * 100))}% vs cheapest</div>
+                    )}
                   </div>
                   <div className="order-last flex w-full basis-full items-stretch gap-2 sm:order-none sm:w-auto sm:basis-auto">
                   <CartAddButton
-                    href={r.url}
+                    href={href}
                     productUrl={r.url}
                     storeName="Fetch TCG"
                     title={displayName}
@@ -496,7 +504,7 @@ export function CardPriceComparison({
                     className="text-slate-300"
                   />
                   <OutboundLink
-                    href={r.url}
+                    href={href}
                     retailer="fetchtcg"
                     country={country}
                     cardId={cardId}
@@ -506,14 +514,15 @@ export function CardPriceComparison({
                     inStock
                     variant={r.finish === "Foil" ? "foil" : "nonfoil"}
                     condition={r.condition}
-                    surface="table"
+                    surface="table_pinned"
                     className="btn-buy flex-1 justify-center sm:flex-none xl:min-w-[11.25rem]"
                   >
                     View on Fetch TCG →
                   </OutboundLink>
                   </div>
                 </li>
-  );
+    );
+  };
   const fetchItems = country === "AU" && fetchRows ? fetchRows.rows.map((r) => ({ price: r.priceCents, node: renderFetchRow(r) })) : [];
 
   // eBay and TCGplayer lead the list (owner, 2026-10-27; see pinMarketplaces in
@@ -906,12 +915,14 @@ export function CardPriceComparison({
                     )}
                   </li>
                 )}
+            {fetchItems.map((x) => x.node)}
           </ul>
         )}
+        {!(pin.ebay || ebay || pin.tcgplayer || tcg || tcgSearchHref) && fetchItems.length > 0 && (
+          <ul className="divide-y divide-ink-800" data-fetch-pinned>{fetchItems.map((x) => x.node)}</ul>
+        )}
 
-        {prices.length === 0 && fetchItems.length > 0 ? (
-          <ul className="divide-y divide-ink-800">{fetchItems.map((x) => x.node)}</ul>
-        ) : prices.length === 0 && outOfStock.length === 0 && emptyState ? (
+        {prices.length === 0 && fetchItems.length > 0 ? null : prices.length === 0 && outOfStock.length === 0 && emptyState ? (
           <div className="p-3 sm:p-4">{emptyState}</div>
         ) : prices.length === 0 && outOfStock.length === 0 ? (
           <div className="p-8 text-center text-sm text-slate-400">
@@ -946,9 +957,7 @@ export function CardPriceComparison({
             </div>
           )}
           <ul className="divide-y divide-ink-800">
-            {[...rest.map((p) => ({ price: p.priceCents, node: visible && !visible.has(p) ? fold(renderRow(p, false) as ReactElement<{ className?: string }>) : renderRow(p, false) })), ...fetchItems]
-              .sort((x, y) => x.price - y.price)
-              .map((x) => x.node)}
+            {rest.map((p) => (visible && !visible.has(p) ? fold(renderRow(p, false) as ReactElement<{ className?: string }>) : renderRow(p, false)))}
           </ul>
           {view && <div className="border-t border-ink-800"><RowFold view={view} filter={filter} setFilter={setFilter} expanded={expanded} setExpanded={setExpanded} preorder={false} anchor={anchor} /></div>}
           </>

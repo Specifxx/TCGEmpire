@@ -375,6 +375,27 @@ export function withStoreUtm(u: URL, page = "home"): string {
   return u.toString();
 }
 
+// Fetch TCG's referral programme (owner, 2026-12-14; Dhanish Semar's written terms the same day): one code for every site
+// of ours, BCOMPARE, on the end of any Fetch page (`?invitedBy=BCOMPARE`). 50% of Fetch's fees on each new customer who
+// signs up through it, for 6 months, capped at $250 a person; the portal (fetchtcg.com/affiliates/portal) counts sign-ups
+// by code only, so the site and placement ride along in utm_source / utm_campaign, and our click events (retailer
+// "fetchtcg") split the clicks by site.
+export const FETCH_INVITE_CODE = "BCOMPARE";
+
+/** A Fetch TCG page with our referral code and this site's own tag. */
+export function fetchAffiliateUrl(url: string, sub?: string): string {
+  try {
+    const u = new URL(url);
+    u.searchParams.set("invitedBy", FETCH_INVITE_CODE);
+    u.searchParams.set("utm_source", "riftcompare.com");
+    u.searchParams.set("utm_medium", "referral");
+    if (sub) u.searchParams.set("utm_campaign", sub);
+    return u.toString();
+  } catch {
+    return url;
+  }
+}
+
 // Append our affiliate identifier to an outbound product link.
 //   Priority: eBay EPN → Amazon Associates → TCGplayer (Impact) → per-store DIRECT
 //   program → plain link.
@@ -425,6 +446,7 @@ export function affiliateUrl(
       // /out/tcgplayer stays in place for links already on cached pages (see its route).
       return impactUrl(url, sid);
     }
+    if (/(?:^|\.)fetchtcg\.com$/i.test(u.hostname)) return fetchAffiliateUrl(url, affiliateSubId(subId, page));
     // Cardmarket has no affiliate program we are in (their partnership track is
     // separately "subject to approval" — see lib/cardmarket.ts's header), so
     // nothing is appended. What DOES happen here is a repair: every Cardmarket
@@ -487,6 +509,7 @@ export function isPaidLink(href: string | null | undefined): boolean {
     if (u.pathname === OUT_TCGPLAYER_PATH) return true;
     if (/(?:^|\.)ebay\./i.test(u.hostname)) return true;
     if (/(?:^|\.)amazon\./i.test(u.hostname)) return true;
+    if (/(?:^|\.)fetchtcg\.com$/i.test(u.hostname) && u.searchParams.get("invitedBy") === FETCH_INVITE_CODE) return true;
     if (TCGPLAYER_IMPACT_LINK && /(?:^|\.)tcgplayer\.com$/i.test(u.hostname)) return true;
     if (/(?:^|\.)awin1\.com$/i.test(u.hostname) || awinProgrammeFor(href)) return true;
     return directProgramUrl(u) != null;

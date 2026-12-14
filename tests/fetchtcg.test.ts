@@ -45,3 +45,15 @@ test("the feed is never committed and never read by a page except the card page"
   assert.match(readFileSync(".gitignore", "utf8"), /^\/data\/fetch-live\/$/m);
   assert.match(readFileSync("package.json", "utf8"), /fetch-fetchtcg\.ts/);
 });
+
+test("a Fetch link carries our referral code BCOMPARE and counts as a paid link (owner, 2026-12-14)", async () => {
+  const { affiliateUrl, fetchAffiliateUrl, isPaidLink } = await import("../src/lib/affiliate");
+  const href = affiliateUrl("https://www.fetchtcg.com/cards/x?utm_source=a", "fetchtcg", "/card");
+  const u = new URL(href);
+  assert.equal(u.searchParams.get("invitedBy"), "BCOMPARE");
+  assert.equal(u.searchParams.get("utm_source"), "riftcompare.com");
+  assert.equal(u.pathname, "/cards/x");
+  assert.equal(isPaidLink(href), true);
+  assert.equal(isPaidLink("https://www.fetchtcg.com/cards/x"), false);
+  assert.equal(fetchAffiliateUrl("not a url"), "not a url");
+});

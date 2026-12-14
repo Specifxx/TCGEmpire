@@ -1,5 +1,5 @@
 // Owner, 2026-11-12: "we just want eBay and TCGplayer as the paid links at the top". A pinned paid row is eBay or TCGplayer
-// only; Fetch TCG is an ordinary store row (we are not paid for it); Amazon shows only with a real price, never as a
+// only, then Fetch TCG in Australia since it pays us (2026-12-14); Amazon shows only with a real price, never as a
 // search-link row. These source guards fail the build if any of that comes back.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -17,14 +17,20 @@ function walk(d: string, out: string[] = []): string[] {
 }
 const files = walk(root).map((p) => ({ p, s: readFileSync(p, "utf8") }));
 
-test("no component pins Fetch TCG or tags it as paid", () => {
-  for (const { p, s } of files) {
-    assert.doesNotMatch(s, /PIN_OUTLINE\.fetch/, p);
-    for (const m of s.matchAll(/retailer="fetchtcg"[\s\S]{0,400}/g)) {
-      assert.doesNotMatch(m[0], /table_pinned|surface="[^"]*pinned/, `${p}: Fetch must not be a pinned row`);
-    }
-    assert.doesNotMatch(s, /Fetch TCG<\/span>\s*<span[^>]*>Marketplace/, `${p}: Fetch is just a store`);
-  }
+test("Fetch TCG is a paid row now (owner, 2026-12-14): pinned with the marketplaces, Ad tag, referral link, never Cheapest", () => {
+  const card = files.find((f) => f.p.endsWith("components/CardMarketSection.tsx"))!.s;
+  const fn = card.slice(card.indexOf("const renderFetchRow"), card.indexOf("const fetchItems"));
+  assert.match(fn, />Ad</);
+  assert.match(fn, /affiliateUrl\(r\.url, "fetchtcg"/);
+  assert.match(fn, /surface="table_pinned"/);
+  assert.doesNotMatch(fn, /BestPriceTag|>\s*Cheapest\s*</);
+  // Inside the marketplaces block, never sorted among the stores.
+  assert.match(card, /\{fetchItems\.map\(\(x\) => x\.node\)\}\n\s*<\/ul>/);
+  assert.doesNotMatch(card, /\.\.\.fetchItems\]/);
+  const qv = files.find((f) => f.p.endsWith("components/QuickView.tsx"))!.s;
+  assert.match(qv, /\{ fetch: true as const \}/);
+  assert.match(qv, /affiliateUrl\(r\.url, "fetchtcg"/);
+  for (const { p, s } of files) assert.doesNotMatch(s, /Fetch TCG<\/span>\s*<span[^>]*>Marketplace/, `${p}: Fetch wears the Ad tag`);
 });
 
 test("Amazon has no search-link row: the slot draws nothing without a real price", () => {

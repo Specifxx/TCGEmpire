@@ -297,10 +297,55 @@ function QuickViewModal({
     })
     .sort((a, b) => a.priceCents - b.priceCents || a.delivered - b.delivered);
 
-  // Fetch TCG (AU only), an ordinary store row exactly as on the card page (CardMarketSection); the full page lists it
+  // Fetch TCG (AU only), a paid row (Ad tag) under the pinned eBay and TCGplayer rows, exactly as on the card page (CardMarketSection); the full page lists it
   // even when no other store has stock, so this popup must too (owner, 2026-11-16: Defy in Australia said "nothing in
   // stock" beside a page that showed Fetch).
   const fetchHere = country === "AU" && fetchRows ? fetchRows.rows : [];
+  const fetchLis = fetchHere.map((r) => { const fhref = affiliateUrl(r.url, "fetchtcg", href); return (
+                    <li key={`fetchtcg-${r.finish}`} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2 md:flex-nowrap">
+                      <div className="min-w-0 flex-1">
+                        <span className="flex min-w-0 items-center gap-1.5"><span className="min-w-0 truncate text-sm font-semibold text-white">Fetch TCG</span><span className="chip shrink-0 bg-ink-800 text-[9px] text-slate-400">Ad</span></span>
+                        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-500">
+                          {r.finish === "Foil" && <span className="font-semibold text-gold">✦ Foil</span>}
+                          <span>{normaliseCondition(r.condition) ? CONDITIONS[normaliseCondition(r.condition)!].label : r.condition}</span>
+                          <span className="text-up">● In stock</span>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-sm font-bold text-white">{fmt(r.priceCents)}</div>
+                        <div className="text-[10px] text-slate-500">+ postage</div>
+                      </div>
+                      <div className="order-last flex w-full basis-full items-stretch gap-2 md:order-none md:w-auto md:basis-auto">
+                        <CartAddButton
+                          href={fhref}
+                          productUrl={r.url}
+                          storeName="Fetch TCG"
+                          title={cardDisplayName(card.name, card)}
+                          detail={[r.condition, r.finish === "Foil" ? "Foil" : null].filter(Boolean).join(" · ") || null}
+                          priceCents={r.priceCents}
+                          currency="AUD"
+                          image={cardImageSrc(card)}
+                          className="text-slate-300"
+                        />
+                        <OutboundLink
+                          href={fhref}
+                          retailer="fetchtcg"
+                          country={country}
+                          cardId={card.id}
+                          cardName={cardDisplayName(card.name, card)}
+                          price={r.priceCents / 100}
+                          pageType="card_detail"
+                          inStock
+                          variant={r.finish === "Foil" ? "foil" : "nonfoil"}
+                          condition={r.condition}
+                          surface="modal"
+                          className="btn-buy flex-1 justify-center px-3 py-1.5 text-xs md:flex-none"
+                        >
+                          View on Fetch TCG →
+                        </OutboundLink>
+                      </div>
+                    </li>
+                  ); });
 
   // One entry per STORE for the report picker — in-stock and out-of-stock alike,
   // since "you list it as available and it isn't" is one of the issue types and
@@ -668,58 +713,16 @@ function QuickViewModal({
                 </div>
               ) : (
                 <ul className="divide-y divide-ink-800">
-                  {fetchHere.map((r) => (
-                    <li key={`fetchtcg-${r.finish}`} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2 md:flex-nowrap">
-                      <div className="min-w-0 flex-1">
-                        <span className="min-w-0 truncate text-sm font-semibold text-white">Fetch TCG</span>
-                        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-500">
-                          {r.finish === "Foil" && <span className="font-semibold text-gold">✦ Foil</span>}
-                          <span>{normaliseCondition(r.condition) ? CONDITIONS[normaliseCondition(r.condition)!].label : r.condition}</span>
-                          <span className="text-up">● In stock</span>
-                        </div>
-                      </div>
-                      <div className="text-right">
-                        <div className="text-sm font-bold text-white">{fmt(r.priceCents)}</div>
-                        <div className="text-[10px] text-slate-500">+ postage</div>
-                      </div>
-                      <div className="order-last flex w-full basis-full items-stretch gap-2 md:order-none md:w-auto md:basis-auto">
-                        <CartAddButton
-                          href={r.url}
-                          productUrl={r.url}
-                          storeName="Fetch TCG"
-                          title={cardDisplayName(card.name, card)}
-                          detail={[r.condition, r.finish === "Foil" ? "Foil" : null].filter(Boolean).join(" · ") || null}
-                          priceCents={r.priceCents}
-                          currency="AUD"
-                          image={cardImageSrc(card)}
-                          className="text-slate-300"
-                        />
-                        <OutboundLink
-                          href={r.url}
-                          retailer="fetchtcg"
-                          country={country}
-                          cardId={card.id}
-                          cardName={cardDisplayName(card.name, card)}
-                          price={r.priceCents / 100}
-                          pageType="card_detail"
-                          inStock
-                          variant={r.finish === "Foil" ? "foil" : "nonfoil"}
-                          condition={r.condition}
-                          surface="modal"
-                          className="btn-buy flex-1 justify-center px-3 py-1.5 text-xs md:flex-none"
-                        >
-                          View on Fetch TCG →
-                        </OutboundLink>
-                      </div>
-                    </li>
-                  ))}
                   {/* eBay and TCGplayer first, the cheaper on top (pinMarketplaces, owner 2026-10-27); `i`
                       stays the PRICE rank, so "Cheapest" stays on the cheapest. */}
                   {(() => {
                     const pin = pinMarketplaces(inStock);
                     const lead = (pin.tcgFirst ? [pin.tcgplayer, pin.ebay] : [pin.ebay, pin.tcgplayer]).filter((p): p is (typeof inStock)[number] => p != null);
-                    return [...lead.map((p) => ({ p, pinned: true })), ...pin.rest.map((p) => ({ p, pinned: false }))].slice(0, 6);
-                  })().map(({ p, pinned }) => {
+                    // Fetch TCG pays us now (owner, 2026-12-14): its AU rows close the pinned block, under eBay and TCGplayer, as on the card page.
+                    return [...lead.map((p) => ({ p, pinned: true })), { fetch: true as const }, ...pin.rest.map((p) => ({ p, pinned: false }))].slice(0, 7);
+                  })().map((x) => {
+                    if ("fetch" in x) return fetchLis;
+                    const { p, pinned } = x;
                     const i = inStock.indexOf(p);
                     // Owner, 2026-11-18: loud only on a paid cheapest row; a plain store gets a neutral tag and a note.
                     const bt = bestTreatment(i === 0 && inStock.length > 1, { ebay: p.retailer.startsWith("ebay"), source: p.retailer, paid: isPaidLink(p.buyHref) });

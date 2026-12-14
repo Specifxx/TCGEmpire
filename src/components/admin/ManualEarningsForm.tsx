@@ -4,19 +4,25 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { formatMoney } from "@/lib/format";
 
-// /admin/earnings: add or remove a hand-entered earning (Mediavine has no API).
+// /admin/earnings: add or remove a hand-entered earning (Mediavine and Fetch TCG have no API).
 // Posts to /api/admin/earnings/manual, then re-renders the page so the totals move.
 export function ManualEarningsForm({
   entries,
   adminKey,
+  source = "mediavine",
+  label = "Mediavine",
+  defaultCurrency = "USD",
 }: {
+  source?: "mediavine" | "fetchtcg";
+  label?: string;
+  defaultCurrency?: string;
   entries: { id: string; source: string; day: string; amountCents: number; currency: string; note: string | null }[];
   adminKey: string | null;
 }) {
   const router = useRouter();
   const [day, setDay] = useState(() => new Date().toISOString().slice(0, 10));
   const [amount, setAmount] = useState("");
-  const [currency, setCurrency] = useState("USD");
+  const [currency, setCurrency] = useState(defaultCurrency);
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -51,7 +57,7 @@ export function ManualEarningsForm({
         className="card-surface flex flex-wrap items-end gap-2 rounded-xl border border-ink-700 p-3 text-sm"
         onSubmit={async (e) => {
           e.preventDefault();
-          if (await call("POST", { source: "mediavine", day, amount, currency, note })) {
+          if (await call("POST", { source, day, amount, currency, note })) {
             setAmount("");
             setNote("");
           }
@@ -86,7 +92,7 @@ export function ManualEarningsForm({
           <input value={note} onChange={(e) => setNote(e.target.value)} maxLength={200} className="rounded-lg border border-ink-700 bg-ink-900 px-2 py-1.5 text-sm text-white" />
         </label>
         <button type="submit" disabled={busy} className="btn-primary min-h-10 px-4 text-sm disabled:opacity-60">
-          {busy ? "Saving…" : "Add Mediavine earnings"}
+          {busy ? "Saving…" : `Add ${label} earnings`}
         </button>
       </form>
       {error && <p role="alert" className="text-sm text-rose-400">{error}</p>}
