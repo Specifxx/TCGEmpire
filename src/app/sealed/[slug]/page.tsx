@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { getSealedProductBySlug, setLessSlugRedirect, setCatchAllRedirect, championDeckSlugRedirect, showdownDeckSlugRedirect, severalChampionDeckRedirect } from "@/lib/sealed-import";
-import { DEFAULT_COUNTRY, type Country } from "@/lib/country";
+import { getSealedProductBySlug, getSealedSlugRedirect, setLessSlugRedirect, setCatchAllRedirect, championDeckSlugRedirect, showdownDeckSlugRedirect, severalChampionDeckRedirect } from "@/lib/sealed-import";
+import { COUNTRIES, DEFAULT_COUNTRY, type Country } from "@/lib/country";
 import { isPreorderSetCode, SETS } from "@/lib/constants";
 import { pageAlternates } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -17,6 +17,9 @@ import { BoxEvCard } from "@/components/BoxEvCard";
 import { getBoxEvSummaries } from "@/lib/box-ev-summary";
 import { headlineOffer } from "@/lib/sealed-offers";
 import { AmazonAccessories } from "@/components/AmazonAccessories";
+import { sealedPageIndexable } from "@/lib/sealed-fold";
+import { sealedAnswer } from "@/lib/sealed-answer";
+import { SITE_URL } from "@/lib/site";
 
 // A sealed product's own page (2026-11-03, owner: Amazon "up there with eBay and TCGplayer" on RiftCompare too, which
 // had no sealed page to put it on; DECISIONS.md "Sealed products get their own pages"). The /sealed tiles and the quick
@@ -40,6 +43,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     title: `${g.name} Price${preorder ? " (Pre-order)" : ""} — Compare Riftbound Stores`,
     description: `Compare ${g.name} prices across the Riftbound stores we track${markets > 1 ? ` in ${markets} markets` : ""}, plus eBay and TCGplayer. Cheapest in-stock price first, with an MSRP check. Updated twice a day.`,
     alternates: pageAlternates(`/sealed/${params.slug}`),
+    // A page made from one store's title (lib/sealed-fold.ts) stays live but out of the index and the sitemap.
+    ...(sealedPageIndexable(g.groupKey) ? {} : { robots: { index: false, follow: true } }),
   };
 }
 
@@ -47,6 +52,9 @@ export default async function SealedProductPage({ params }: { params: { slug: st
   const byMarket = await getSealedProductBySlug(params.slug);
   const g = pick(byMarket);
   if (!g) {
+    // A store-title page folded into its product's page (2026-12-14, lib/sealed-fold.ts): one 308 there.
+    const folded = await getSealedSlugRedirect(params.slug);
+    if (folded) permanentRedirect(`/sealed/${folded}`);
     // A set-less product's old title-derived slugs (SET_LESS_GROUPS): one 301 to its one page, never a 404.
     const moved = setLessSlugRedirect(params.slug);
     if (moved) permanentRedirect(`/sealed/${moved}`);
@@ -79,8 +87,32 @@ export default async function SealedProductPage({ params }: { params: { slug: st
     }
   }
 
+  // The answer line, the plain table and the Product JSON-LD (lib/sealed-answer.ts): store rows only, never eBay or Amazon.
+  const answer = sealedAnswer(byMarket, { preorder });
+  const answerPlace = answer ? COUNTRIES[answer.market].place : "";
+  const productLd = answer?.aggregate
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        name: g.name,
+        category: "Trading Card Game Sealed Product",
+        brand: { "@type": "Brand", name: "Riftbound" },
+        ...(g.imageUrl ? { image: g.imageUrl.startsWith("http") ? g.imageUrl : `${SITE_URL}${g.imageUrl}` } : {}),
+        url: `${SITE_URL}/sealed/${params.slug}`,
+        offers: {
+          "@type": "AggregateOffer",
+          priceCurrency: answer.currency,
+          lowPrice: (answer.aggregate.lowCents / 100).toFixed(2),
+          highPrice: (answer.aggregate.highCents / 100).toFixed(2),
+          offerCount: answer.aggregate.count,
+          availability: preorder ? "https://schema.org/PreOrder" : "https://schema.org/InStock",
+        },
+      }
+    : null;
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:py-8">
+      {productLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd).replace(/</g, "\\u003c") }} />}
       <Breadcrumbs
         trail={[
           { name: "Sealed", href: "/sealed" },
@@ -94,10 +126,43 @@ export default async function SealedProductPage({ params }: { params: { slug: st
           {preorder && <span className="chip bg-amber-500/15 font-semibold text-amber-300">Pre-order</span>}
         </div>
         <h1 className="mt-2 text-2xl font-extrabold leading-tight text-white sm:text-3xl">{g.name} prices</h1>
+        {/* The answer first (2026-12-14, AEO): one plain sentence in the server HTML, the baseline market's cheapest open
+            store offer with the day it was read. The price card below follows the visitor's own market. */}
+        {answer && (
+          <p data-sealed-answer="" className="mt-2 max-w-3xl text-[15px] font-medium leading-snug text-slate-100">
+            {answer.sentence}
+          </p>
+        )}
         <p className="mt-1 max-w-2xl text-sm text-slate-400">
           Every store we track that lists the {g.name}, cheapest in-stock first, with eBay and TCGplayer
           {listedIn > 1 ? `, in your market (we track it in ${listedIn} markets).` : "."}
         </p>
+        {answer && answer.rows.length > 0 && (
+          <details className="mt-2 max-w-xl text-sm">
+            <summary className="cursor-pointer text-slate-300 hover:text-white">
+              Price table: {answer.rows.length === 1 ? "the store" : `${answer.rows.length} cheapest stores`} in {answerPlace}
+            </summary>
+            <table className="mt-2 w-full text-left text-sm">
+              <caption className="sr-only">{g.name}: in-stock store prices in {answerPlace}, cheapest first</caption>
+              <thead>
+                <tr className="text-xs uppercase tracking-wide text-slate-500">
+                  <th scope="col" className="py-1 pr-3 font-semibold">Store</th>
+                  <th scope="col" className="py-1 pr-3 font-semibold">Price ({answer.currency})</th>
+                  <th scope="col" className="py-1 font-semibold">Stock</th>
+                </tr>
+              </thead>
+              <tbody>
+                {answer.rows.map((r) => (
+                  <tr key={r.store} className="border-t border-ink-800">
+                    <td className="py-1 pr-3 text-slate-200">{r.store}</td>
+                    <td className="num py-1 pr-3 text-slate-100">{r.price}</td>
+                    <td className="py-1 text-slate-400">{preorder ? "Pre-order" : "In stock"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </details>
+        )}
       </header>
 
       {/* Phones only: the compact TCGplayer strip on the first screen (owner, 2026-12-10: ads "should appear without having to scroll"). */}

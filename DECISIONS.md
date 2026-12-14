@@ -28142,3 +28142,24 @@ hits and p < 0.005; otherwise p < 0.04 decides at the end. Simulated with 13 dai
 false calls when nothing differs (one look at 0.05 is 5%); a 30% lift is called in about 6 days, a 50% lift in about 4. Running tests
 keep the old rule (a rule is never changed mid-test). The first sequential test is MTG Compare's q1 (15-28 Dec, mtgcompare
 `lib/xp.ts`): quiet paid text links on product pages against a holdout, goal paid clicks per visit, buy as the guard.
+
+## 2026-12-14: store-title sealed pages fold into the real product; sealed pages answer in one sentence
+
+Owner, 14 Dec (Bing report, "fix anything that needs to be fixed"); AEO research the same day: ChatGPT read /sealed/unl-booster-box
+and quoted only its MSRP, and took the cheapest store from a rival whose first line under the heading was "Lowest in-stock price
+today: $83.00 at Trinity Hobby". 98 of the 218 sealed groups were pages made from one store's title (seven of the Arcane Box Set,
+seven of the Worlds 2025 Bundle, six of the K/DA Couture Collection, "…Booster Display Box IN HAND", a "Randiance" typo), all
+self-canonical and in the sitemap.
+- Fold (`lib/sealed-fold.ts`, `foldTitleGroups` in `lib/sealed-import.ts`): on read, a store-title group moves into the product's
+  own page when EVERY store title in it names one page: a set-less family (Arcane Box Set, Worlds 2025 Bundle, T1 Player Bundle,
+  T1 Signature Edition EN, K/DA, Worlds 2026, Bulk Runes Case) or its set's page of the type the title classifies as, only when
+  that page exists. eBay rows of a folded group are dropped, never moved (the product page has its own vetted eBay search), and
+  the cleanup deletes them. Unsure means no fold. On the 14 Dec export 50 groups fold.
+- The old URL 308s to the page it folded into (`aliases`, then `foldSlugTarget` once its rows are gone), never a 404.
+- What is left of the title pages (39 on the export) is live but noindex and out of the sitemap (`sealedPageIndexable`).
+- Set words as stores misspell them name the set on import too: "Randiance", "Spirtforged", "Spiritforge", "Origin".
+- `/sealed/<slug>` says the baseline market's cheapest OPEN store offer in one sentence under the h1, with the day it was read and
+  how many stores have it, and the MSRP; a plain table of the ten cheapest open stores (in a closed `<details>`); Product +
+  AggregateOffer JSON-LD from the same rows (`lib/sealed-answer.ts`). eBay and Amazon rows never count. No open offer: no price,
+  no Product node. The price card and its rows (the ad-test control until 17 Dec) are unchanged.
+- `riftcompare.vercel.app` 308s to riftcompare.com (the same rule on eight sister sites); deployment URLs and /api/* are left alone.

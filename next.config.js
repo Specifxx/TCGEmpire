@@ -227,6 +227,11 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // The Vercel project alias riftcompare.vercel.app 308s to https://riftcompare.com (2026-12-14, AEO research: Google listed mtgcompare.vercel.app beside
+      // mtgcompare.app). Only the project's own alias: deployment URLs keep serving for the deploy probes, and /api/* is left
+      // alone so a webhook or eBay POST is never sent through a redirect.
+      { source: "/", has: [{ type: "host", value: "riftcompare.vercel.app" }], destination: "https://riftcompare.com/", permanent: true },
+      { source: "/:path((?!api/).+)", has: [{ type: "host", value: "riftcompare.vercel.app" }], destination: "https://riftcompare.com/:path", permanent: true },
       // /pricing → /premium (2026-10-22, owner: "Redirect /pricing to /premium
       // (301)"). statusCode, not `permanent`, which would answer 308.
       { source: "/pricing", destination: "/premium", statusCode: 301 },
