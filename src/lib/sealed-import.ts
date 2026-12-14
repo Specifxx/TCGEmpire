@@ -25,6 +25,7 @@ import { isPreorderSetCode, EBAY_CA_RETAILER, SETS } from "./constants";
 import { convertCents } from "./fx";
 import { joinOverlapping, typeLabel } from "./price-report";
 import { RIOT_DRAWINGS } from "./riot-drawings";
+import { foldFamily, foldName, foldSlugTarget, isTitleGroupKey, looseSetCode, sealedPageIndexable } from "./sealed-fold";
 
 interface ShopifyImg { src?: string }
 interface ShopifyVar { id?: number; price: string; available: boolean }
@@ -53,14 +54,16 @@ export const PROVING_GROUNDS_2ND = /proving\s*grounds[\s\S]*\b(?:2nd|second)\s*e
 const SET_FROM_TITLE: [RegExp, string][] = [
   [PROVING_GROUNDS_2ND, "LGC"],
   [/proving\s*grounds|\bOGS\b/i, "OGS"],
-  [/spirit\s*forged|\bSFD\b/i, "SFD"],
+  // Stores' spellings too (2026-12-14): "Spiritforge Case", "Set Two : Spirtforged Booster Box".
+  [/spiri?t\s*forged?|\bSFD\b/i, "SFD"],
   [/unleashed|\bUNL\b/i, "UNL"],
   [/vendetta|\bVEN\b/i, "VEN"],
   // MUST stay ahead of Origins: Radiance products are titled e.g. "Riftbound:
   // League of Legends - Radiance Booster Box (Pre-Order)", which contains no
   // other set word, but ordering it late costs nothing and guards against a
   // future title carrying both.
-  [/\bradiance\b|\bRAD\b/i, "RAD"],
+  // "Randiance" (2026-12-14: a US store's box and pack had their own page under that typo).
+  [/\bra?n?diance\b|\bRAD\b/i, "RAD"],
   // Legacy (2026-10-25). "legacy" is an ordinary English word and another
   // game's format name (MTG's Legacy, "Legacy of …" Yu-Gi-Oh sets), so the word
   // alone is not enough: it names the set only in a title that ALSO says
@@ -70,7 +73,8 @@ const SET_FROM_TITLE: [RegExp, string][] = [
   // of Origins for the same reason as Radiance.
   [LEGACY_TITLE, "LGC"],
   [RECKONING_TITLE, "REC"],
-  [/origins|\bOGN\b/i, "OGN"],
+  // "Riftbound : Origin Booster Box" (2026-12-14), singular.
+  [/origins?\b|\bOGN\b/i, "OGN"],
 ];
 export const SET_NAMES: Record<string, string> = {
   OGN: "Origins", OGS: "Proving Grounds", SFD: "Spiritforged", UNL: "Unleashed", VEN: "Vendetta",
@@ -694,6 +698,57 @@ export function severalChampionDeckRedirect(slug: string): string | null {
 /** A title-derived group key: a SET_LESS_GROUPS key when one fits, else the title's first 40 letters and digits. */
 export function titleGroupKey(title: string): string {
   return setLessGroupKey(title) ?? title.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 40);
+}
+
+/** Where a store-title group folds (lib/sealed-fold.ts): the product's own page, its set and its type. */
+export interface FoldTarget { groupKey: string; setCode: string | null; productType: string }
+interface FoldRow { groupKey: string; title: string; productType: string; setCode: string | null; retailer: string }
+
+/** The page ONE title names: a set-less family's, else its set's page of the type the title classifies as, when that
+ *  page exists in `existing`. Null when unsure: another language, no set, or no such page. Pure. */
+function foldTargetFor(r: FoldRow, existing: ReadonlySet<string>): FoldTarget | null {
+  const fam = foldFamily(r.title);
+  if (fam) return { groupKey: fam.groupKey, setCode: null, productType: fam.productType };
+  if (isForeignLanguageTitle(r.title)) return null;
+  const raw = classifySealed(r.title);
+  const set = detectSet(r.title) ?? looseSetCode(r.title, r.retailer) ?? championDeckSet(r.title, raw);
+  if (!set) return null;
+  const type = LEGACY_SEALED_TYPE[raw] ?? raw;
+  const key = `${set}|${type}`;
+  return existing.has(key) ? { groupKey: key, setCode: set, productType: type } : null;
+}
+
+/**
+ * Which store-title groups of one market fold into a real product page, and where (2026-12-14, DECISIONS.md
+ * "Store-title sealed pages fold into the real product"). A group folds only when EVERY store title in it names the
+ * same page (an eBay-only group: every eBay title); one title that names nothing or another page keeps the group as it
+ * is. Family pages and TCGplayer's own set-less pages are targets, never folded. Pure: rows are the market's stored
+ * rows after canonicalSealedRow, `existing` every group key among them.
+ */
+export function foldTitleGroups(rows: readonly FoldRow[], existing: ReadonlySet<string>): Map<string, FoldTarget> {
+  const byGroup = new Map<string, FoldRow[]>();
+  for (const r of rows) {
+    if (r.setCode != null || !isTitleGroupKey(r.groupKey) || sealedPageIndexable(r.groupKey)) continue;
+    const list = byGroup.get(r.groupKey) ?? [];
+    list.push(r);
+    byGroup.set(r.groupKey, list);
+  }
+  const out = new Map<string, FoldTarget>();
+  for (const [key, list] of byGroup) {
+    const stores = list.filter((r) => !r.retailer.startsWith("ebay"));
+    const voters = stores.length ? stores : list;
+    let target: FoldTarget | null = null;
+    let ok = true;
+    for (const r of voters) {
+      const t = foldTargetFor(r, existing);
+      if (!t || (target && (t.groupKey !== target.groupKey || t.productType !== target.productType))) { ok = false; break; }
+      target = t;
+    }
+    // An eBay-only group's rows are dropped, not moved, so it folds only into a page that is there to receive the visit.
+    if (ok && target && !stores.length && !existing.has(target.groupKey)) ok = false;
+    if (ok && target && target.groupKey !== key) out.set(key, target);
+  }
+  return out;
 }
 
 /** Where a set's old catch-all page ("<SET>|Sealed", slug "rad-sealed") goes once it is empty, or null. Until
@@ -1574,8 +1629,17 @@ export async function cleanupStaleSealed(): Promise<number> {
     const cur = trusted.get(k);
     if (cur == null || r.priceCents < cur) trusted.set(k, r.priceCents);
   }
+  // An eBay row in a store-title group that folds into a product page (foldTitleGroups, 2026-12-14): the read side
+  // already leaves it out, and the eBay pass searches the product page instead, so the stored row only takes space.
+  const foldedEbay = new Set<string>();
+  for (const c of COUNTRY_LIST) {
+    const mine = rows.filter((r) => r.country === c.code).map((r) => ({ ...canonicalSealedRow(r), id: r.id }));
+    const fold = foldTitleGroups(mine, new Set(mine.map((r) => r.groupKey)));
+    for (const r of mine) if (r.retailer.startsWith("ebay") && fold.has(r.groupKey)) foldedEbay.add(r.id);
+  }
   const ids = rows
     .filter((r) => {
+      if (foldedEbay.has(r.id)) return true;
       // Title filters — TCGplayer's official catalogue is trusted, never title-filter it.
       const titleOk = LANGUAGE_GROUP.test(r.groupKey) ? looksSealedAnyLanguage(r.title) : looksSealed(r.title);
       if (r.retailer !== "tcgplayer" && (!titleOk || !isRiftboundSealed(r.title))) return true;
@@ -1619,6 +1683,8 @@ export interface SealedGroup {
   // group this table's own writer (recordSealedFirstSeen) hasn't caught up to yet,
   // which self-heals on the next import run. Powers /sealed's "Recently Added" sort.
   firstSeenAt: Date | null;
+  /** Old /sealed slugs of store-title pages folded into this one (foldTitleGroups): each 308s here. */
+  aliases?: string[];
   listings: {
     retailer: string;
     retailerName: string;
@@ -1819,7 +1885,7 @@ const RIOT_DRAWING_NAME: Record<string, string> = Object.fromEntries(RIOT_DRAWIN
 async function getAllSealedGroups(country: Country = DEFAULT_COUNTRY): Promise<SealedGroup[]> {
   const hit = sealedMemo.get(country);
   if (hit && Date.now() - hit.at < SEALED_MEMO_TTL_MS) return hit.data;
-  const cached = await cachedOrDirect(() => computeAllSealedGroups(country), ["sealed-groups-v2", country], {
+  const cached = await cachedOrDirect(() => computeAllSealedGroups(country), ["sealed-groups-v3", country], {
     revalidate: 172800,
     tags: [CONTENT_TAG],
   });
@@ -1845,8 +1911,22 @@ async function computeAllSealedGroups(country: Country): Promise<SealedGroup[]> 
   const firstSeen = await getSealedFirstSeen();
   const groups = new Map<string, SealedGroup>();
   const imgRank = new Map<string, number>(); // groupKey -> source rank of the chosen image
-  for (const stored of rows) {
-    const r = canonicalSealedRow(stored);
+  // Store-title pages fold into the product's own page (lib/sealed-fold.ts): their store rows move there, their eBay
+  // rows are dropped (the product page has its own eBay search, vetted against its own reference), and the old slug is
+  // kept as an alias that 308s.
+  const canon = rows.map(canonicalSealedRow);
+  const fold = foldTitleGroups(canon, new Set(canon.map((r) => r.groupKey)));
+  const aliases = new Map<string, Set<string>>();
+  for (const c of canon) {
+    let r = c;
+    const to = fold.get(r.groupKey);
+    if (to) {
+      const set = aliases.get(to.groupKey) ?? new Set<string>();
+      set.add(sealedSlug(r.groupKey));
+      aliases.set(to.groupKey, set);
+      if (r.retailer.startsWith("ebay")) continue;
+      r = { ...r, groupKey: to.groupKey, setCode: to.setCode, productType: to.productType };
+    }
     // Currency guard (lib/offer-currency.ts): a store that charges in another
     // currency never renders in this market, whatever market its rows claim.
     if (!offerCurrencyOk(r.retailer, country)) continue;
@@ -1941,6 +2021,11 @@ async function computeAllSealedGroups(country: Country): Promise<SealedGroup[]> 
   // ("Riftbound T1 Sig Ed CHINESE NEW SEALED Ships Fast!!") instead of a name
   // consistent with every other tile on the page.
   for (const g of groups.values()) {
+    const folded = aliases.get(g.groupKey);
+    if (folded) g.aliases = [...folded].filter((a) => a !== sealedSlug(g.groupKey)).sort();
+    // A family page's fixed name (lib/sealed-fold.ts), not its cheapest store's title.
+    const familyName = foldName(g.groupKey);
+    if (familyName) g.name = familyName;
     const img = T1_GROUP_IMAGE[g.groupKey];
     if (img) {
       g.imageUrl = img;
@@ -2126,14 +2211,26 @@ export async function getSealedProductBySlug(slug: string): Promise<Partial<Reco
   return out;
 }
 
-/** Every sealed product page that exists (a group listed in at least one market), for the sitemap. */
-export async function getSealedProductSlugs(): Promise<{ slug: string; name: string }[]> {
-  const seen = new Map<string, string>();
+/** Every sealed product page that exists (a group listed in at least one market), for the sitemap. `indexable` is
+ *  false for a page made from one store's title (lib/sealed-fold.ts sealedPageIndexable): live, but not in a sitemap. */
+export async function getSealedProductSlugs(): Promise<{ slug: string; name: string; indexable: boolean }[]> {
+  const seen = new Map<string, { name: string; indexable: boolean }>();
   for (const c of COUNTRY_LIST) {
     for (const g of await getAllSealedGroups(c.code)) {
       const s = sealedSlug(g.groupKey);
-      if (s && !seen.has(s)) seen.set(s, g.name);
+      if (s && !seen.has(s)) seen.set(s, { name: g.name, indexable: sealedPageIndexable(g.groupKey) });
     }
   }
-  return [...seen].map(([slug, name]) => ({ slug, name }));
+  return [...seen].map(([slug, v]) => ({ slug, ...v }));
+}
+
+/** Where an old store-title slug lives now (2026-12-14): the page its rows folded into (an alias in any market), else
+ *  the family page its words name (foldSlugTarget), else null. Only called when the slug has no page of its own. */
+export async function getSealedSlugRedirect(slug: string): Promise<string | null> {
+  for (const c of COUNTRY_LIST) {
+    const g = (await getAllSealedGroups(c.code)).find((x) => x.aliases?.includes(slug));
+    if (g) return sealedSlug(g.groupKey);
+  }
+  const fam = foldSlugTarget(slug);
+  return fam && sealedSlug(fam) !== slug ? sealedSlug(fam) : null;
 }

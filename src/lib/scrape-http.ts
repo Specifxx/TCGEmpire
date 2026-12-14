@@ -87,7 +87,7 @@ export function isRateLimited(res: Response): boolean {
 // ("Chino", "coreano", "chinois") are here for the same reason: a Spanish-titled
 // eBay listing "Jumbo Booster Box 12 (Chino)" carried none of the English ones.
 export const FOREIGN_LANG =
-  /[\u3400-\u9fff\u3040-\u30ff\uac00-\ud7af]|\b(cn|chn|chs|cht|jp|jpn|kr|kor|chinese|japanese|korean|asia|asian|simplified|traditional|mandarin|cantonese|chino|chinos|coreano|japon[eé]s|chinois|cor[eé]en|japonais|french|fran[cç]ais|fran[cç]aise|vf|fr|origines|d[eé]cha[iî]n[eé]s?|d[eé]cha[iî]nement|premiers\s+pas)\b/i;
+  /[\u3400-\u9fff\u3040-\u30ff\uac00-\ud7af]|\b(cn|chn|chs|cht|jp|jpn|kr|kor|chinese|japanese|korean|asia|asian|simplified|traditional|mandarin|cantonese|chino|chinos|coreano|japon[eé]s|chinois|cor[eé]en|japonais|french|fran[cç]ais|fran[cç]aise|vf|fr|origines|d[eé]cha[iî]n[eé]s?|d[eé]cha[iî]nement|premiers\s+pas|chinesisch\w*|japanisch\w*|koreanisch\w*|deutsch\w*|franz[oö]sisch\w*|spanisch\w*|italienisch\w*|japonais\w*)\b/i;
 
 // A title indicating a non-English printing — see FOREIGN_LANG above.
 export function isForeignLanguageTitle(title: string | null | undefined): boolean {
