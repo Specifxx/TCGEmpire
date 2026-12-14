@@ -4345,7 +4345,9 @@ jobs:
           P_RM12: ${{ secrets.RM12 || vars.RM12 }}
           P_RM11: ${{ secrets.RM11 || vars.RM11 }}
           P_RM10: ${{ secrets.RM10 || vars.RM10 }}
+          P_RM9: ${{ secrets.RM9 || vars.RM9 }}
           P_RM6: ${{ secrets.RM6 || vars.RM6 }}
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
           P_RM8: ${{ secrets.RM8 || vars.RM8 }}
           P_RM7: ${{ secrets.RM7 || vars.RM7 }}
           P_RM5: ${{ secrets.RM5 || vars.RM5 }}
@@ -4444,7 +4446,7 @@ jobs:
           probe "RM12"                 "${P_RM12:-}" || true
           probe "RM11"                 "${P_RM11:-}" || true
           probe "RM10"                 "${P_RM10:-}" || true
-          probe "RM6"                  "${P_RM6:-}" || true
+          probe "RM9"                  "${P_RM9:-}" || true
           probe "RM8"                  "${P_RM8:-}" || true
           probe "RM7"                  "${P_RM7:-}" || true
           probe "DATABASE_URL_2"       "${P_DATABASE_URL_2:-}" || true
@@ -4467,6 +4469,9 @@ jobs:
           echo "counts and restore from it with the restore-accounts-into-rm5 task."
           # A survey must never fail the job on the strength of one dead
           # candidate — a dead candidate IS the finding.
+          echo ""
+          echo "===== NEON USAGE THIS MONTH (control-plane API; no database touched) ====="
+          npx tsx scripts/neon-usage-all.ts || true
           exit 0
 
       - name: "[LEGACY] Migrate main (operational) database to RM5 (the 2026-08-era task)"
