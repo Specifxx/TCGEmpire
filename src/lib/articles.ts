@@ -13013,13 +13013,157 @@ That doesn't make top-two by 2028 a sure thing, and it's genuinely possible to b
   // /guides/riftbound-radiance-legends (lib/content/radiance-tier-guides.ts),
   // tag it "legacy", and add it to the legacy links in app/sets/[set]/page.tsx;
   // before that it would only repeat this post and the Champion Decks post.
+  // 14 Dec 2026: Legacy's first new champion, read off the Convergence Fest stage
+  // reveal images (13 Dec). Same pattern as the K'Sante and Seraphine Radiance
+  // spoiler posts. No hero: we do not re-host Riot's card art before its gallery
+  // lists the card. Domain claims only where the card's gems are legible.
+  {
+    slug: "riftbound-singed-legend-mad-chemist",
+    category: "blog",
+    title: "Riftbound Singed Spoiler: Mad Chemist Legend",
+    excerpt:
+      "Singed's first Riftbound card is a Legacy Legend, Mad Chemist, that wants a friendly token to die every turn. What it does and which cards feed it.",
+    author: "RiftCompare",
+    date: "2026-12-14",
+    readMins: 6,
+    tags: ["legacy", "news", "spoilers", "singed", "deckbuilding"],
+    shop: [
+      { label: "Legacy booster box pre-orders", query: "riftbound legacy booster box" },
+      { label: "Riftbound singles", query: "Riftbound TCG singles" },
+    ],
+    embeds: [
+      {
+        title: "Token cards you can already buy in Singed's domains",
+        note: "Fury and Mind cards from Radiance and Vendetta that make tokens or kill your own. Prices are live and move daily. Mad Chemist itself is not in our list until Riot's gallery adds it.",
+        slugs: [
+          "amateur-demolitionist-rad-001-167",
+          "ziggs-short-fused-rad-023-167",
+          "hexplosive-minefield-rad-142-167",
+          "whirling-twirligig-rad-022-167",
+          "resource-extractor-rad-052-167",
+          "rally-for-war-rad-007-167",
+          "encore-rad-152-167",
+          "death-mark-ven-144",
+        ],
+      },
+    ],
+    summary: [
+      "**Singed's first Riftbound card is a Legend, *Mad Chemist* (LGC-205/239),** shown on the Convergence Fest stage on 13 December 2026. He is the first of the \"four more friends\" Riot promised for Legacy, and like Vladimir he has never had a Riftbound card of any kind.",
+      "**What it does:** at the end of each turn, if a friendly token died that turn, put a +1 Might counter on a friendly unit. One counter a turn, every turn, as long as something of yours that is a token dies.",
+      "**Its domains are Fury and Mind**, read off the two gems on the card. A Singed deck is built from those two.",
+      "**The same reveal showed what could feed it:** Heimerdinger's *Upgrade!!!* makes two Scrap gear tokens that kill themselves for a resource, and *Conflicted Conscript* can make a 1-Might Ionian unit token.",
+      "**Nothing is buyable yet.** Legacy releases 29 January 2027; box pre-orders are compared daily on [our Legacy pre-order page](/legacy-preorders).",
+    ],
+    faq: [
+      {
+        q: "Does Singed have a Riftbound card?",
+        a: "Yes, from Legacy. His Legend, Mad Chemist (LGC-205/239), was shown during Riot's Convergence Fest stage reveal on 13 December 2026. Before that Singed had no Riftbound card in any set. Legacy releases on 29 January 2027, so it is not legal or buyable until then.",
+      },
+      {
+        q: "What does Mad Chemist do in Riftbound?",
+        a: "At the end of each turn, if a friendly token died during that turn, you put a +1 Might counter on a friendly unit. It checks once per turn, so it rewards making and spending tokens steadily rather than in one burst.",
+      },
+      {
+        q: "What domains is Singed in Riftbound?",
+        a: "Fury and Mind: the card shows the red Fury gem above the blue Mind gem.",
+      },
+      {
+        q: "Is there an alternate-art Mad Chemist?",
+        a: "Yes. Riot showed two printings on stage: the standard card and a second printing with different art. Its number was not legible on stream, so we have not listed it; it will be on the Legacy card list when Riot's gallery adds it.",
+      },
+    ],
+    body: `Singed is the surprise of the Legacy stage reveal. Riot had named seven new Legends in August (Ashe, Garen, Heimerdinger, Illaoi, Karma, Tryndamere and Vladimir) and promised "four more friends". On 13 December, at Convergence Fest in Las Vegas, the first of those turned out to be **Singed**, with a Legend called *Mad Chemist*, which is his title in League of Legends too.
+
+Everything below is read from the card images Riot showed on the stream. [The full list of revealed Legacy cards](/blog/riftbound-legacy-spoilers-set-6) is in our spoilers post.
+
+## The card
+
+| | |
+| --- | --- |
+| Name | **Mad Chemist** (Singed) |
+| Type | Legend |
+| Number | LGC-205/239 |
+| Domains | Fury, Mind |
+| Text | At the end of each turn, if a friendly token died this turn, put a +1 Might counter on a friendly unit. |
+
+Two printings were on screen: the standard card and an alternate-art one. We list only what was legible.
+
+## What it actually asks of a deck
+
+The trigger is narrow and steady. It does not care how many tokens died, only that at least one did, and it fires at the end of **each** turn, yours and your opponent's. A deck that can lose one token on its own turn and one on the opponent's gets two counters a round.
+
+That makes the best partners cards that make tokens **and** let you get rid of them on your own terms. Waiting for the opponent to kill a token works, but it puts the timing in their hands.
+
+## What the same reveal showed that could feed it
+
+Riot did not frame these as Singed cards, and we have not been able to read every card's domains off the stream, so treat this as what fits the text, not a decklist.
+
+- **Scrap (token gear), made by Heimerdinger's *Upgrade!!!***. *Upgrade!!!* creates two Scrap gear tokens, and each Scrap reads "Reaction, kill this: add 1". Killing your own Scrap for a resource is exactly "a friendly token died this turn", and as a Reaction it can be done on the opponent's turn too.
+- ***Conflicted Conscript*** (LGC-171, Noxus unit) can create a 1-Might Ionian unit token when it enters. A small unit token is the classic thing that dies in combat.
+- ***Piltovan Demolisher*** (LGC-095, Piltover gear unit) grows by two counters for every friendly gear that died this turn, and Scrap is gear. Killing Scrap feeds both cards at once, if a deck can play both.
+
+Riftbound deckbuilding ties your cards to your Legend's domains, so a Singed deck is Fury and Mind. Whether Heimerdinger's signature spell can ever sit in a Singed deck depends on signature rules and domains we will confirm when Riot's gallery lists the cards.
+
+## Token cards you can already own in Fury and Mind
+
+Singed does not arrive into an empty pool. Radiance and Vendetta already printed a run of Fury and Mind cards that make tokens, and several that let you kill your own. These are the ones in our database whose text fits Mad Chemist's trigger. They are legal today and priced in the gallery above.
+
+**Bombs (Fury).** [Amateur Demolitionist](/card/amateur-demolitionist-rad-001-167) and [Ziggs, Short-Fused](/card/ziggs-short-fused-rad-023-167) each play a Bomb gear token to a battlefield when they enter. A Bomb has Deploy, and when it dies it deals 2 to an enemy there and kills your other Bombs there. That last clause matters for Singed: one Bomb dying takes the rest with it, which is a lot of tokens dying in one turn but only one Mad Chemist counter. [Hexplosive Minefield](/card/hexplosive-minefield-rad-142-167), an Epic Fury Action, kills any number of your Bomb tokens and plays that many back at end of turn. Read with Singed, that is a token death on demand that refills itself.
+
+**Gold (Fury and Mind).** [Resource Extractor](/card/resource-extractor-rad-052-167), a one-cost Mind gear with Deploy, plays a Gold gear token at the end of your turn if you control its battlefield. A Gold token reads "Reaction, kill this, exhaust: add" a resource, the same shape as Legacy's Scrap. [Whirling Twirligig](/card/whirling-twirligig-rad-022-167), a Fury gear, makes Gold tokens and can kill a friendly gear to make a Recruit, or kill a friendly unit to make a Mech. Every one of those kills is a friendly token dying if the thing it kills is a token.
+
+**Unit tokens (Fury and Mind).** [Rally for War](/card/rally-for-war-rad-007-167) plays three 1-Might Recruit tokens onto an occupied enemy battlefield, where they are likely to die in the fight. [Encore](/card/encore-rad-152-167) can make two Recruits as one of its choices. In Vendetta, [Death Mark](/card/death-mark-ven-144) plays a 0-Might Shadow Clone token, a unit that exists to be traded away.
+
+One card from that list cannot join him: Ziggs's own Legend, *Hexplosives Expert*, makes Bombs too, but a deck has one Legend, and in a Singed deck that slot is Mad Chemist.
+
+## How many counters is that, really?
+
+The trigger is capped at one counter per turn, so the useful number is how many turns you can make it fire, not how many tokens you can make.
+
+| Token deaths you can arrange | Counters per round | Over 6 rounds |
+| --- | --- | --- |
+| Only on your own turns | 1 | 6 |
+| On your turn and your opponent's | 2 | 12 |
+| Only when the opponent kills one | 0 to 1 | up to 6 |
+
+Two things follow. First, Reaction-speed sacrifices are worth more here than they look: a Gold token or a Scrap killed on the opponent's turn is the second counter of the round. Second, cards that kill many tokens at once, such as a Bomb taking the others with it, are no better for Mad Chemist than killing one; they are good for their own reasons, not for his.
+
+The counters are +1 Might on a friendly unit, and you choose the unit each time. Stacking them on one unit makes a threat the opponent has to answer; spreading them keeps small units alive in fights. Which is right will depend on the rest of Legacy, which nobody has seen yet. Counters stay on a unit after the turn ends, so the growth is permanent unless that unit leaves play.
+
+## How it compares with the other Legacy Legend shown
+
+Lux's Legend, *Light of Demacia* (LGC-223, Mind and Order), was the other Legend with full text at the reveal. During a showdown where you or an ally is United, your spells and abilities get Repeat 2: pay the extra cost to repeat the effect if the showdown began with two or more friendly units. Both Legends reward going wide, Lux by having several units in a showdown, Singed by having small things to lose. They share Mind, so Mind cards that make cheap units may end up serving both.
+
+## Why Singed matters for the set
+
+
+Legacy is mostly familiar faces: seven of the eight champions Riot named in August already had Riftbound cards. Singed and Vladimir are the two who are new to the game, which is why both will draw attention once boxes open. A new champion's Legend tends to be one of the first singles people look up.
+
+His design also points somewhere the game has been heading. Radiance gave Fury and Mind a pile of tokens that are meant to be spent, Bombs that explode, Gold that turns into a resource, Recruits that are thrown into fights, and Legacy adds Scrap on top. Until now nothing paid you simply for a token dying. Mad Chemist does, once a turn, every turn, which is why the cards above that were filler in their own sets may get a second look once Legacy decks are built.
+
+## What we do not know yet
+
+Three things the stream did not settle, and we will not guess at:
+
+- **The alternate-art number.** The second Mad Chemist printing was on screen too briefly to read. Legacy's 93 Showcase cards sit inside the 239, so it could be an in-set Showcase or a higher chase number; we will list it when Riot's gallery does.
+- **Rarity.** The rarity mark on a stream capture is too small to read reliably, so we have left it out rather than guess.
+- **Singed's other cards.** Other Legacy champions showed more than their Legend at the reveal: Heimerdinger has a signature spell, *Upgrade!!!*, and Tryndamere a champion unit, *Tryndamere, Wrathful*. None of Singed's other cards were shown. Riot says the next previews come in January, ahead of Pre-Rift on 22 to 28 January.
+
+When any of those land, this post gets a dated update at the top, and the card gets its own price page in [the Legacy card list](/sets/legacy).
+
+## Buying now
+
+There is no Legacy single to buy yet, and no honest price for one. What you can do now is compare box pre-orders, which [our Legacy pre-order page](/legacy-preorders) re-reads daily from every tracked store, and follow [the Legacy card list](/sets/legacy), where each card gets a price page as Riot's gallery adds it.
+
+[[shop]]`,
+  },
   {
     slug: "riftbound-legacy-spoilers-set-6",
     ogImage: "/legacy-og/spoilers.jpg",
     category: "blog",
     title: "Riftbound Legacy Spoilers: Set 6's 239 Cards",
     excerpt:
-      "Every Legacy card revealed so far, with text: the Convergence Fest stage reveal brought a new Singed Legend, Lux, Tryndamere and Wanderer's Seal. Out 29 January 2027.",
+      "Every Legacy card revealed so far, with text: a new Singed Legend, Lux, Tryndamere and Wanderer's Seal from the stage reveal. Out 29 January 2027.",
     author: "RiftCompare",
     date: "2026-09-12",
     updated: "2026-12-14",
@@ -13125,7 +13269,7 @@ Riot also showed the art of an over-numbered Vladimir Legend, an unnamed card's 
 
 ### What the stage reveal tells us
 
-**Singed is a Legend, and he is new to Riftbound.** *Mad Chemist* is the first of Legacy's "four more friends" to be named, and Singed has never had a Riftbound card in any form. That makes two champions genuinely new to the game, Vladimir and Singed. His Legend wants tokens dying every turn, which lines up with the Scrap gear tokens Heimerdinger's *Upgrade!!!* makes and the Ionian token from *Conflicted Conscript*.
+**Singed is a Legend, and he is new to Riftbound** ([what Mad Chemist does](/blog/riftbound-singed-legend-mad-chemist)). *Mad Chemist* is the first of Legacy's "four more friends" to be named, and Singed has never had a Riftbound card in any form. That makes two champions genuinely new to the game, Vladimir and Singed. His Legend wants tokens dying every turn, which lines up with the Scrap gear tokens Heimerdinger's *Upgrade!!!* makes and the Ionian token from *Conflicted Conscript*.
 
 **Gear is a real theme.** Three of the cards are gear or care about gear: *Upgrade!!!* turns your gear into units for a turn, *Piltovan Demolisher* grows for every friendly gear that died, and the Scrap tokens kill themselves to add a resource. *Wanderer's Seal* is the cheap end of it: a one-cost gear that adds a resource at Reaction speed, carrying the same reminder line as Scrap, "Abilities that add resources can't be reacted to." It is numbered 239 of 239, the last card in the set.
 

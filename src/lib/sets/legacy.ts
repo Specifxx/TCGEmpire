@@ -22,11 +22,13 @@ export interface LegacyLegend {
   name: string;
   /** URL-safe id for the chip's anchor. */
   slug: string;
-  /** True for the one Legend with no earlier Riftbound card (Vladimir). */
+  /** True for a Legend with no earlier Riftbound card (Vladimir, Singed). */
   newToGame?: boolean;
+  /** Where the chip links when the champion has no hub yet (a spoiler post). */
+  href?: string;
 }
 
-// Riot's eight, in Riot's order. "And four more friends!" — twelve in all.
+// Riot's eight, in Riot's order, then each of the "four more friends" as it is revealed — twelve in all.
 export const LEGACY_LEGENDS_CONFIRMED: LegacyLegend[] = [
   { name: "Ashe", slug: "ashe" },
   { name: "Garen", slug: "garen" },
@@ -36,6 +38,8 @@ export const LEGACY_LEGENDS_CONFIRMED: LegacyLegend[] = [
   { name: "Lux", slug: "lux" },
   { name: "Tryndamere", slug: "tryndamere" },
   { name: "Vladimir", slug: "vladimir", newToGame: true },
+  // The first of the "four more friends": Legend "Mad Chemist", Convergence Fest stage reveal, 13 Dec 2026.
+  { name: "Singed", slug: "singed", newToGame: true, href: "/blog/riftbound-singed-legend-mad-chemist" },
 ];
 export const LEGACY_LEGENDS_TOTAL = 12;
 export const LEGACY_LEGENDS_UNREVEALED = LEGACY_LEGENDS_TOTAL - LEGACY_LEGENDS_CONFIRMED.length;
@@ -117,7 +121,7 @@ export const LEGACY_FAQ: LegacyFaq[] = [
   },
   {
     q: "Which Legends are in Riftbound Legacy?",
-    a: "Riot has named eight of twelve: Ashe, Garen, Heimerdinger, Illaoi, Karma, Lux, Tryndamere and Vladimir. Four more are still to be revealed. Vladimir is the only one with no earlier Riftbound card.",
+    a: "Nine of twelve are named: Ashe, Garen, Heimerdinger, Illaoi, Karma, Lux, Tryndamere and Vladimir from Riot's announcement, and Singed (Legend: Mad Chemist), shown at Convergence Fest on 13 December 2026. Three more are still to be revealed. Vladimir and Singed are the two with no earlier Riftbound card.",
   },
   {
     q: "What is different about Legacy booster packs?",

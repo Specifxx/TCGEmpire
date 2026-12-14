@@ -118,14 +118,14 @@ export async function LegacyHub({ country }: { country: Country }) {
           {LEGACY_LEGENDS_UNREVEALED > 0 ? "Confirmed Legends" : "Legends"}
         </h3>
         {/* Each chip opens the champion's hub (/champions/<slug>): every card of
-            theirs across the sets already out, for seven of the eight. Vladimir
-            has none yet, so his chip searches instead. */}
+            theirs across the sets already out, for seven of the nine. Vladimir
+            has none yet, so his chip searches instead; Singed's opens his spoiler post. */}
         <div className="mt-2 flex flex-wrap gap-2">
           {LEGACY_LEGENDS_CONFIRMED.map((legend) => (
             <Link
               key={legend.slug}
               id={legend.slug}
-              href={championBySlug(legend.slug) ? `/champions/${legend.slug}` : `/browse?q=${encodeURIComponent(legend.name)}`}
+              href={championBySlug(legend.slug) ? `/champions/${legend.slug}` : legend.href ?? `/browse?q=${encodeURIComponent(legend.name)}`}
               className="chip scroll-mt-header border border-gold/30 bg-gold/10 px-3 py-1.5 text-sm font-semibold text-gold transition-colors hover:border-gold hover:bg-gold/20"
             >
               {legend.name}
@@ -137,7 +137,7 @@ export async function LegacyHub({ country }: { country: Country }) {
           )}
         </div>
         <p className="mt-2 text-xs text-slate-500">
-          Seven of the eight already have Riftbound cards; tap one to see what they cost today. Vladimir is new to the game.
+          Seven of the nine already have Riftbound cards; tap one to see what they cost today. Vladimir and Singed are new to the game.
         </p>
       </div>
 
@@ -233,6 +233,7 @@ export async function LegacyHub({ country }: { country: Country }) {
         <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400">Read before you buy</h3>
         <ul className="mt-2 grid gap-1.5 text-sm sm:grid-cols-2">
           <li><Link href="/blog/riftbound-legacy-spoilers-set-6" className="text-brand-400 hover:underline">Legacy spoilers: what Riot has shown →</Link></li>
+          <li><Link href="/blog/riftbound-singed-legend-mad-chemist" className="text-brand-400 hover:underline">Singed&apos;s new Legend, Mad Chemist →</Link></li>
           <li><Link href="/blog/where-to-buy-riftbound-legacy" className="text-brand-400 hover:underline">Where to buy Legacy, by country →</Link></li>
           <li><Link href="/blog/riftbound-legacy-preorders-selling-out" className="text-brand-400 hover:underline">Which Legacy pre-orders are already sold out →</Link></li>
           <li><Link href="/blog/riftbound-legacy-champion-decks" className="text-brand-400 hover:underline">Champion Decks and Proving Grounds 2nd Edition →</Link></li>
