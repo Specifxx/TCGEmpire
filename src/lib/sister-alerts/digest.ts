@@ -25,8 +25,24 @@ import { button, tcgplayerSaleLine, discordLine, discordText, sisterGiveawayLine
 import { SISTER_ALERT_SITES, SISTER_REGIONS, sisterSite, type SisterAlertSite, type SisterRegion } from "./sites";
 import { claimMailSlot, mailLane, SISTER_DAILY_MAIL_CAP } from "./mail-cap";
 
-/** An edition is rebuilt this long after the last one (a little under a week: the cron runs at a fixed hour). */
+/** An edition is rebuilt this long after the last one (a little under a week: the cron runs at a fixed hour). Since 2026-12-14
+ *  it is the gap the WEEKEND rule below waits for at least, unless a pinned edition came in between (EDITION_MIN_GAP_MS). */
 export const EDITION_EVERY_MS = 7 * 24 * 60 * 60 * 1000 - 2 * 60 * 60 * 1000;
+/** After a pinned edition (Black Friday, Cyber Monday) the next Friday edition still builds if it is at least this old. */
+export const EDITION_MIN_GAP_MS = 3 * 24 * 60 * 60 * 1000;
+/** A safety net: an edition this old is rebuilt on any day (a missed Friday and Saturday never skip a whole fortnight). */
+export const EDITION_MAX_GAP_MS = 14 * 24 * 60 * 60 * 1000;
+
+/**
+ * WEEKEND EDITIONS (owner, 2026-12-14: "we earn a lot more money on weekends ... time our marketing"). Measured 16 Nov-13 Dec
+ * (Black Friday week left out): buy clickers are flat across the week, but a click on a Sydney Saturday or Sunday (the US
+ * Friday evening to Sunday) earned A$51 per 100 against A$31 on weekdays. So the weekly email lands on the US Friday morning
+ * (the 14:20 UTC run, 9:20 in New York), with Saturday as the catch-up day, and its 4-day send window runs over the weekend.
+ */
+export function inWeekendWindow(now: Date): boolean {
+  const d = now.getUTCDay();
+  return (d === 5 && now.getUTCHours() >= 12) || d === 6;
+}
 /** An edition not yet sent to someone this long after it was built waits for the next one. */
 export const EDITION_SEND_WINDOW_MS = 4 * 24 * 60 * 60 * 1000;
 /** Products under this (in their region's cents) are not stored: a drop on them is never news. */
@@ -145,7 +161,9 @@ export function editionDue(builtAt: Date | null, now: Date): boolean {
   if (PINNED_EDITIONS[utcDay(now)]) return utcDay(builtAt) !== utcDay(now);
   const nextPin = Object.keys(PINNED_EDITIONS).map((d) => Date.parse(`${d}T00:00:00Z`)).find((t) => t > now.getTime() && t - now.getTime() <= PIN_HOLD_MS);
   if (nextPin != null) return false;
-  return now.getTime() - builtAt.getTime() >= EDITION_EVERY_MS;
+  const age = now.getTime() - builtAt.getTime();
+  if (age >= EDITION_MAX_GAP_MS) return true;
+  return inWeekendWindow(now) && age >= EDITION_MIN_GAP_MS;
 }
 
 const pctOff = (d: Drop) => Math.round(((d.was - d.now) / d.was) * 100);
