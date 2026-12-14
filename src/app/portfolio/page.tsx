@@ -23,6 +23,7 @@ import { PortfolioQuickAdd } from "@/components/PortfolioQuickAdd";
 import { NavIcon } from "@/components/NavIcon";
 import { CheckupOffer } from "@/components/CheckupOffer";
 import { CHECKUP_MIN_ITEMS } from "@/lib/checkup";
+import { wrappedPhase, WRAPPED_YEAR } from "@/lib/wrapped-card";
 
 export const dynamic = "force-dynamic";
 
@@ -198,6 +199,23 @@ export default async function PortfolioPage() {
         )}
         </div>
       </div>
+
+      {/* Collector 2026 Wrapped (owner, 2026-12-14; lib/wrapped-card.ts): only while it runs, 18 Dec to 5 Jan, and only with
+          cards in the binder to make it from. */}
+      {portfolio.holdings.length > 0 && wrappedPhase(Date.now(), user.isAdmin) === "open" && (
+        <Link
+          href="/portfolio/wrapped"
+          prefetch={false}
+          data-wrapped-entry
+          className="card-surface flex items-center justify-between gap-3 border border-brand-500/40 bg-gradient-to-r from-brand-600/25 to-gold/10 p-4 hover:border-brand-400"
+        >
+          <span>
+            <span className="block font-display text-lg font-extrabold text-white">Your {WRAPPED_YEAR} Wrapped is ready</span>
+            <span className="block text-sm text-slate-300">Your collector year in one picture, made for your story.</span>
+          </span>
+          <span className="btn-primary shrink-0 text-sm">See it</span>
+        </Link>
+      )}
 
       {/* Headline value — always shown, even before the first card is added,
           so a brand-new free account has a reason to come back. */}
