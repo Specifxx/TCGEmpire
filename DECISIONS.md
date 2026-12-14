@@ -28163,3 +28163,16 @@ self-canonical and in the sitemap.
   AggregateOffer JSON-LD from the same rows (`lib/sealed-answer.ts`). eBay and Amazon rows never count. No open offer: no price,
   no Product node. The price card and its rows (the ad-test control until 17 Dec) are unchanged.
 - `riftcompare.vercel.app` 308s to riftcompare.com (the same rule on eight sister sites); deployment URLs and /api/* are left alone.
+## 2026-12-14: Collector 2026 Wrapped (a member's own year, drawn in their browser)
+
+Owner, 14 Dec ("ok lets do it", untapped-demand research, test 7): a "2026 Wrapped" share card for collectors, live 18 Dec to 5 Jan,
+built to be posted to an Instagram story, Discord or Reddit. `/portfolio/wrapped` (noindex, dynamic) reads ONLY the signed-in
+member's binder and pull logs (`lib/wrapped-server.ts`, per request, uncached, select-limited) and `lib/wrapped-card.ts` draws a
+1080×1920 story in the browser, like the brag cards: no server image, no Vercel image cost, nothing about the member stored or sent;
+it leaves the phone only when they share or save it. A persona ("The Pack Ripper", "The Chase Hunter"…) is picked from their own
+numbers in a fixed order, in collector words, never trading-desk words (the binder's 2026-09-16 rule). A stat with no data is left
+out. Signed out, the page is the landing a shared card links to (`/login?src=wrapped`). Window: 18 Dec 00:00 Sydney to the end of
+5 Jan Pacific (`wrappedPhase`); admins see it early (no `?preview` param: the binder's loading.tsx forbids searchParams); outside it the page says so and never 404s. The binder shows a
+"Your 2026 Wrapped is ready" link only inside the window. Events: wrapped_view {state, from}, wrapped_share, wrapped_save,
+wrapped_cta, and brag_share {kind: "wrapped"}; links carry utm_campaign=wrapped-2026. TCG Prices has the same card on its own
+collection (`/collection/wrapped`). Read 6 Jan: shares, and views with from=share (people who came from someone's card).

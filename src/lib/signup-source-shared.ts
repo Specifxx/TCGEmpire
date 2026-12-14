@@ -31,6 +31,8 @@ export type InlineSignupSurface = (typeof INLINE_SIGNUP_SURFACES)[number];
 
 export const SIGNUP_SOURCES = new Set<string>([
   "navbar",
+  // The Collector 2026 Wrapped landing page, where a shared Wrapped sends people (2026-12-14, app/portfolio/wrapped).
+  "wrapped",
   // A one-off Premium pass's "Sign in to buy" on /premium (2026-12-11, lib/premium-pass.ts).
   "premium_pass",
   // The card scanner's sign-in card on /scan (2026-11-19).
