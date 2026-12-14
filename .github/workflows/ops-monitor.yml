@@ -35,10 +35,10 @@ name: Ops monitor
 on:
   schedule:
     - cron: "17 * * * *"
+    - cron: "0 21 * * 0" # Sunday 21:00 UTC = Monday morning in Sydney: the one Monday report
   workflow_run:
     workflows: ["Discord publish", "Refresh auctions"]
     types: [completed]
-    - cron: "0 21 * * 0" # Sunday 21:00 UTC = Monday morning in Sydney: the one Monday report
   workflow_dispatch:
     inputs:
       digest:
