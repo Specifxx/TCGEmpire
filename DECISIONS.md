@@ -28118,3 +28118,18 @@ Wise on request, by the 15th of the next month. This reverses the 2026-11-12 "or
 - Earnings: Fetch has no reporting API, so `fetchtcg` is a hand-entered source like Mediavine (`/admin/earnings`, "Fetch TCG
   referrals", AUD by default, shared across sites). Enter each month's figure from the portal or Fetch's payment.
 - The same row change shipped on OP Compare, Gundam, Lorcana and Cyberpunk Compare the same day.
+
+## 2026-12-14: Amazon card-care picks under the card and sealed price lists
+
+Owner: "we need more amazon clicks pls - they terrible rn". In the 14 days to 13 Dec RiftCompare sent 33 Amazon clicks (all from
+the sealed page's Amazon row) out of ~2,550 buy clicks; the card pages, where most visitors buy, had no Amazon link at all
+(singles searches find the wrong card, 2026-11-03). An Associates click pays on the whole basket for 24 hours, and someone
+buying a single or a box needs toploaders, sleeves and a binder, so six exact-name card-care picks now sit under the card
+comparison and the sealed price list (`lib/amazon-accessories.ts`, `components/AmazonAccessories.tsx`):
+
+- US, UK and Canada only (Amazon AU converted 2.7% and DE 1% for us); the visitor's own market from CountryProvider, so the
+  card page stays one CDN copy per card. Never a pre-order, a quick view, a pop-up or the dock; no price; "Paid link" and the
+  Associates statement; sub-tag `rc-<market>-amazon-accessory`, surface `amazon_accessory`.
+- Starts 16 Dec 02:00 UTC, after the MTG and Dex takeover tests that read RiftCompare as their control end. Worded as stocking
+  stuffers until 26 Dec. The same picks moved above the price table on DexCompare and MTG Compare the same day.
+- Read 30 Dec: remove if under 20 clicks a week.

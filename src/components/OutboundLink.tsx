@@ -224,6 +224,7 @@ export function OutboundLink({
     | "ebay_pinned"
     | "amazon_search"
     | "amazon_also"
+    | "amazon_accessory" // card-care picks under a card's or sealed product's price list (components/AmazonAccessories.tsx, 2026-12-14)
     | "bf_drops"
     | "bf_list" // the Black Friday / Cyber Monday pages' one deal list (components/SaleDeals.tsx, owner's review 2026-11-24)
     | "bf_strip"
