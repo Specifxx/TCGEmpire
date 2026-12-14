@@ -456,7 +456,7 @@ async function sets(): Promise<SitemapEntry[]> {
   // Every sealed product's own page (2026-11-03, DECISIONS.md "Sealed products get their own pages"): the groups /sealed
   // already reads from its cache, so no new query. Fails open to none: a cache miss that errors must not drop the sets.
   const sealedEntries = await getSealedProductSlugs()
-    .then((rows) => rows.map((r) => ({ url: `${SITE_URL}/sealed/${r.slug}`, changeFrequency: "daily" as const, priority: 0.7, lastModified: day })))
+    .then((rows) => rows.filter((r) => r.indexable).map((r) => ({ url: `${SITE_URL}/sealed/${r.slug}`, changeFrequency: "daily" as const, priority: 0.7, lastModified: day })))
     .catch(() => []);
   return [...setEntries, ...sealedEntries];
 }
