@@ -45,10 +45,15 @@ async function main() {
       seen.add(p.id);
       let names = "-";
       let det: any = {};
+      let sizes = "";
       try {
         const eps = await get(`/projects/${p.id}/endpoints`);
         const n = (eps.endpoints ?? []).flatMap((e: any) => byEndpoint.get(e.id) ?? []);
         if (n.length) names = n.join("/");
+        sizes = (eps.endpoints ?? [])
+          .filter((e: any) => e.type === "read_write")
+          .map((e: any) => `size ${e.autoscaling_limit_min_cu}-${e.autoscaling_limit_max_cu} CU, sleeps after ${e.suspend_timeout_seconds}s, ${e.current_state}`)
+          .join("; ");
         det = (await get(`/projects/${p.id}`)).project ?? {};
       } catch (e) {
         names += ` (${(e as Error).message})`;
@@ -64,6 +69,7 @@ async function main() {
           `period ${String(det.consumption_period_start ?? "?").slice(0, 10)}..${String(det.consumption_period_end ?? "?").slice(0, 10)}`,
           `org ${org ?? "personal"}`,
           det.owner?.subscription_type ? `plan ${det.owner.subscription_type}` : "",
+          sizes,
         ].join(" | "),
       );
     }
