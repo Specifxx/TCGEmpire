@@ -14,10 +14,10 @@ test("P0 1: every self-opening prompt waits out typing through armNudge, never a
   }
 });
 
-test("P0 2: price freshness is amber past 12 hours and red past 20", async () => {
+test("P0 2: price freshness is amber at 10 hours and red at 14", async () => {
   const { PRICE_STALE_WARN_H, PRICE_STALE_CRIT_H } = await import("../src/lib/ops/checks");
-  assert.equal(PRICE_STALE_WARN_H, 12);
-  assert.ok(PRICE_STALE_CRIT_H <= 24);
+  assert.equal(PRICE_STALE_WARN_H, 10);
+  assert.equal(PRICE_STALE_CRIT_H, 14);
   assert.match(code("src/components/CheckedAgo.tsx"), /may have changed/);
 });
 

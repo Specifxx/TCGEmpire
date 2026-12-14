@@ -39,9 +39,10 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   if (!g) return { title: "Sealed product not found", robots: { index: false, follow: true } };
   const preorder = isPreorderSetCode(g.setCode);
   const markets = Object.keys(byMarket).length;
+  const answer = sealedAnswer(byMarket, { preorder });
   return {
     title: `${g.name} Price${preorder ? " (Pre-order)" : ""} — Compare Riftbound Stores`,
-    description: `Compare ${g.name} prices across the Riftbound stores we track${markets > 1 ? ` in ${markets} markets` : ""}, plus eBay and TCGplayer. Cheapest in-stock price first, with an MSRP check. Updated twice a day.`,
+    description: answer?.aggregate ? answer.sentence : `Compare ${g.name} prices across the Riftbound stores we track${markets > 1 ? ` in ${markets} markets` : ""}, plus eBay and TCGplayer. Check availability and compare store listings.`,
     alternates: pageAlternates(`/sealed/${params.slug}`),
     // A page made from one store's title (lib/sealed-fold.ts) stays live but out of the index and the sitemap.
     ...(sealedPageIndexable(g.groupKey) ? {} : { robots: { index: false, follow: true } }),

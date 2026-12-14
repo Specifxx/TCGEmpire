@@ -2370,6 +2370,16 @@ html[data-sb="buy"] .sb-buy {
   display: flex;
 }
 
+/* On phones the event title is already a complete link. Keep the separate
+   paid placement and dismissal button intact. */
+@media (max-width: 639px) {
+  [data-offer-bar="event"] > div > a:first-child > span { display: none; }
+  [data-offer-bar="event"] > div > a:first-child > b {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gw-flash { animation: none; }
   .gw-prize, .gw-prize:hover { transform: none; transition: none; }
