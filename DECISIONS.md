@@ -28152,7 +28152,7 @@ member's binder and pull logs (`lib/wrapped-server.ts`, per request, uncached, s
 it leaves the phone only when they share or save it. A persona ("The Pack Ripper", "The Chase Hunter"…) is picked from their own
 numbers in a fixed order, in collector words, never trading-desk words (the binder's 2026-09-16 rule). A stat with no data is left
 out. Signed out, the page is the landing a shared card links to (`/login?src=wrapped`). Window: 18 Dec 00:00 Sydney to the end of
-5 Jan Pacific (`wrappedPhase`); admins preview with `?preview=1`; outside it the page says so and never 404s. The binder shows a
+5 Jan Pacific (`wrappedPhase`); admins see it early (no `?preview` param: the binder's loading.tsx forbids searchParams); outside it the page says so and never 404s. The binder shows a
 "Your 2026 Wrapped is ready" link only inside the window. Events: wrapped_view {state, from}, wrapped_share, wrapped_save,
 wrapped_cta, and brag_share {kind: "wrapped"}; links carry utm_campaign=wrapped-2026. TCG Prices has the same card on its own
 collection (`/collection/wrapped`). Read 6 Jan: shares, and views with from=share (people who came from someone's card).

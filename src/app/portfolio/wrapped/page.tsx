@@ -22,9 +22,11 @@ export const metadata: Metadata = {
 const PATH = "/portfolio/wrapped";
 const ACCENT = "#34d17e";
 
-export default async function WrappedPage({ searchParams }: { searchParams?: { preview?: string } }) {
+export default async function WrappedPage() {
   const user = await getCurrentUser();
-  const phase = wrappedPhase(Date.now(), !!user?.isAdmin && searchParams?.preview === "1");
+  // Admins see it early, to check it before 18 Dec (no ?preview param: a page that reads its query string under the binder's
+  // loading.tsx fails the AdSense soft-404 fence).
+  const phase = wrappedPhase(Date.now(), !!user?.isAdmin);
   let state: WrappedState = phase === "soon" ? "soon" : phase === "closed" ? "closed" : user ? "ready" : "guest";
   let model: WrappedModel | null = null;
   if (state === "ready" && user) {
