@@ -182,6 +182,16 @@ export default async function ChampionPage({ params }: { params: { slug: string 
   const sets = Array.from(new Set(cards.map((c) => c.setName)));
   const legends = cards.filter((c) => c.type === "Legend");
 
+  // Keep the collector grid intact. A player can jump straight to an affordable
+  // printing of either type using the same market and prices as the stats.
+  const entryPrices = (["Legend", "Unit"] as const).flatMap((type) => {
+    const candidates = cards.flatMap((card) => {
+      const cents = (card as unknown as Record<string, number | null>)[field];
+      return card.type === type && cents != null && cents > 0 ? [{ card, cents, type }] : [];
+    });
+    return candidates.sort((a, b) => a.cents - b.cents).slice(0, 1);
+  });
+
   // Real per-champion domain distribution, straight from the rendered card set —
   // not a synergy claim we can't back, just an honest tally of which domain(s)
   // this champion's printings actually belong to. Gives every champion page
@@ -242,6 +252,18 @@ export default async function ChampionPage({ params }: { params: { slug: string 
         <h1 className="text-2xl font-extrabold text-white sm:text-3xl">
           {champ.name} Riftbound cards — all printings &amp; live prices
         </h1>
+        {entryPrices.length > 0 && (
+          <section aria-label="Lowest prices by card type" className="mt-3 max-w-3xl text-sm">
+            <p className="text-slate-400">Lowest listed prices in {COUNTRIES[country].place} before postage</p>
+            {entryPrices.map(({ card, cents, type }) => (
+              <Link key={type} href={`/card/${card.slug ?? card.id}`} prefetch={false}
+                className="flex min-h-11 items-center justify-between gap-3 border-b border-ink-700 py-2 text-brand-400 hover:underline">
+                <span>{type} · {card.name} ({card.setCode} {card.collectorNumber})</span>
+                <strong className="shrink-0 text-white">{formatMoney(cents, currency)} →</strong>
+              </Link>
+            ))}
+          </section>
+        )}
         <div className="mt-3 max-w-3xl space-y-2.5 text-sm leading-relaxed text-slate-400">
           <p>
             Every Riftbound card featuring <strong className="text-slate-200">{champ.name}</strong> —{" "}
@@ -281,7 +303,7 @@ export default async function ChampionPage({ params }: { params: { slug: string 
           <Stat label="Cheapest printing" value={formatMoney(cheapest, currency)} accent />
           <Stat label="Most valuable" value={formatMoney(dearest, currency)} />
           {buildCost != null && (
-            <Stat label="One of each" value={formatMoney(buildCost, currency)} />
+            <Stat label={priced.length === cards.length ? "One of each" : "Priced printings only"} value={formatMoney(buildCost, currency)} />
           )}
         </div>
       )}

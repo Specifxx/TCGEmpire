@@ -231,7 +231,7 @@ test("every scheduled import exports and releases, and a stale snapshot heals it
   const heal = readFileSync(join(process.cwd(), ".github/workflows/price-freshness.yml"), "utf8");
   assert.match(heal, /cron: "41 \*\/3 \* \* \*"/);
   assert.match(heal, /git log -1 --format=%ct -- data\/public/, "judges the snapshot on main, the thing files mode serves");
-  assert.match(heal, /STALE_H: "14"/);
+  assert.match(heal, /STALE_H: "10"/);
   assert.match(heal, /gh workflow run export-public-data\.yml --ref main -f release=true/);
   assert.match(heal, /status=\$st/, "never while an import or export is running or queued");
   assert.match(heal, /run_started_at/, "an import counts as newer only if it STARTED after the snapshot");
