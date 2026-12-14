@@ -1815,12 +1815,12 @@ For every Radiance card as it is shown, the [live spoiler tracker](/blog/riftbou
     slug: "riftbound-radiance-signature-cards",
     category: "blog",
     title: "Every Riftbound Radiance Signature Card (16)",
-    seoTitle: "Radiance Signature Cards: All 16 Signed Prints + Prices",
+    seoTitle: "Riftbound Radiance Signature Cards (16) – Prices & Signers",
     excerpt:
-      "Radiance signature cards: all 16 signed prints, 168* to 183*/167 plus 174a*, who signed each and release-day prices, cheapest first. Updated daily.",
+      "Identify all 16 Riftbound Radiance Signature cards by number and signer. Compare store listings and see how prices changed from October to November 2026.",
     author: "RiftCompare",
     date: "2026-10-17",
-    updated: "2026-11-12",
+    updated: "2026-12-15",
     readMins: 12,
     tags: ["radiance", "signature", "chase cards", "collecting", "heartsteel", "price guide"],
     hero: {
@@ -1889,8 +1889,8 @@ For every Radiance card as it is shown, the [live spoiler tracker](/blog/riftbou
     },
     summary: [
       "**Riftbound: Radiance has 16 Signature cards:** the nine overnumbered Legends signed by their artists (168\\* to 176\\*/167), the six HEARTSTEEL Champion Units signed with the band members' names (178\\* to 183\\*/167), and a Chinese-exclusive Seraphine, 174a\\*.",
-      "**The asterisk is the Signature.** 174/167 is Seraphine's overnumbered Legend; 174\\*/167 is the same card with the signature in foil. Riot's card gallery and TCGplayer list none of them, which is why this list exists.",
-      "**Prices on 12 November:** every Signature is down from its first listing, by a median of 67%. The dearest are **Evelynn 175\\*** and **Riven 173\\*** at US$900, **Seraphine 174\\*** is US$747 and the cheapest, **K'Sante 178\\***, is US$221. Thirteen were US$1,000 or more on 20 October; none are now. [Every card, three dates](/blog/riftbound-radiance-signature-prices-now).",
+      "**The asterisk is the Signature.** 174/167 is Seraphine's overnumbered Legend; 174\\*/167 is the same card with the signature in foil. Compare [Seraphine 174, unsigned](/card/seraphine-starry-eyed-songstress-rad-174-167), [174 star, signed](/card/seraphine-starry-eyed-songstress-rad-174s-167) and [174a star, Chinese exclusive](/card/seraphine-starry-eyed-songstress-rad-174as-167) for current store prices.",
+      "**Prices on 12 November:** every Signature was down from its first listing, by a median of 67%. The dearest were **Evelynn 175\\*** and **Riven 173\\*** at US$900, **Seraphine 174\\*** was US$747 and the cheapest, **K'Sante 178\\***, was US$221. Thirteen were US$1,000 or more on 20 October; none were on 12 November. [Every card, three dates](/blog/riftbound-radiance-signature-prices-now).",
       "**Opening prices, 17 October,** are kept below for the record: **Ziggs 169\\*** at US$5,000, **Seraphine 174\\*** at US$3,606.53, **Evelynn 175\\*** at US$2,778.40 and **Ezreal 180\\*** at US$2,500.",
       "**The chase is Seraphine 174\\*.** She is Radiance's headline champion; the [Seraphine Signature post](/blog/riftbound-radiance-seraphine-signature) explains why.",
       "**The 17 October table is a week before release** (23 October 2026), when a handful of sellers set the asking prices.",
@@ -1944,9 +1944,9 @@ Radiance's base run stops at 167, the number printed after the slash on every ca
 
 Radiance's Signatures come in two kinds. The nine **Legend Signatures** are signed by the artist who painted the card: Anna Nikonova's name is on Seraphine, Kindlejack's on Ziggs. The six **HEARTSTEEL Signatures** are signed in character, with the band member's name scrawled across the art the way a K-pop photocard is.
 
-## Current Radiance Signature prices (12 November)
+## Radiance Signature price history, 20 October to 12 November 2026
 
-Three weeks after release, every Signature is below its first listing. Cheapest in-stock listing across the AU, US, UK and Singapore stores we track, in US dollars, sorted by today's price:
+On 12 November, every Signature was below its first listing. The table shows the lowest in-stock prices we recorded across Australia, the US, the UK and Singapore, converted to US dollars and sorted by the November price. Select a card for current offers.
 
 | Card | Signature | 20 Oct | 12 Nov |
 |---|---|---|---|
@@ -2270,7 +2270,7 @@ The HEARTSTEEL Signatures are signed in character: Aphelios, Kayn and Yone each 
       "All five Riftbound K/DA specials, SP1 to SP5: Ahri, Akali, Evelynn, Kai'Sa and Seraphine. What each does, and what they cost a month after release.",
     author: "RiftCompare",
     date: "2026-10-15",
-    updated: "2026-11-25", // one month of prices after release (freshness sweep); 21 Oct linked the Couture Collection post
+    updated: "2026-12-15", // one month of prices after release (freshness sweep); 21 Oct linked the Couture Collection post
     readMins: 6,
     tags: ["radiance", "k/da", "alt art", "collecting", "chase cards"],
     hero: {
@@ -2287,7 +2287,7 @@ The HEARTSTEEL Signatures are signed in character: Aphelios, Kayn and Yone each 
       blurb: "The whole Radiance card list, with live prices from release day.",
     },
     summary: [
-      "**Riftbound: Radiance has five K/DA cards**, one for each member of Riot's virtual pop group: **Ahri, Akali, Evelynn, Kai'Sa and Seraphine**, numbered **SP1 to SP5 of 005**.",
+      "**Riftbound: Radiance has five K/DA cards**, one for each member of Riot's virtual pop group. Select a printing to compare store prices for [Ahri SP1](/card/ahri-confident-rad-sp1-005), [Akali SP2](/card/akali-brash-rad-sp2-005), [Evelynn SP3](/card/evelynn-in-control-rad-sp3-005), [Kai'Sa SP4](/card/kai-sa-rebel-rad-sp4-005) or [Seraphine SP5](/card/seraphine-not-alone-rad-sp5-005).",
       "**Each is a K/DA art printing of a Radiance Champion Unit.** The same card also has a regular print in the main set, so the K/DA version changes nothing about how it plays.",
       "**It is the first time all five members are in the game.** Ahri and Kai'Sa came in Origins and Akali in Vendetta; Evelynn and Seraphine debut in Radiance.",
       "**They are not rarer than an alt art**, according to riftbound.gg's reporting: about the same rate as a regular alternate art, never guaranteed in a pack or box. Riot publishes no pull rates.",
@@ -2364,7 +2364,7 @@ The HEARTSTEEL Signatures are signed in character: Aphelios, Kayn and Yone each 
     ],
     body: `**Update, 21 October:** Riot has announced the **Riftbound x K/DA Couture Collection**, a $150 bundle with four new K/DA Legend cards, sold by drawing from 27 October. **[Our Couture Collection guide](/blog/riftbound-kda-couture-collection)** has the dates, the contents and how the drawing works.
 
-**Update, 25 November:** a month after release, the five K/DA specials have settled at $8 to $23 each on TCGplayer's US market price, down from first listings of $100 to $380. The numbers, card by card, are in **What they cost now**, below.
+**Update, 25 November:** a month after release, the five K/DA specials have settled at $8 to $23 each on TCGplayer's US market price, down from first listings of $100 to $380. The numbers, card by card, are in **October and November prices**, below.
 
 Riftbound: Radiance is a music set, and it was always going to need K/DA. Riot's virtual pop group gets **five special cards**, one for each member, numbered **SP1 to SP5 of 005**. Here is every card, what it does, how it compares with the cards you can already buy, and what Vendetta's Crystal Rose specials say about prices after release.
 
@@ -2426,9 +2426,9 @@ For a collector chasing the group, that makes Seraphine the deepest K/DA member 
 
 For every K/DA printing in one live gallery, the Couture Collection's five cards included, see [our K/DA card guide](/guides/riftbound-kda-collection).
 
-## What they cost now
+## October and November prices
 
-Radiance has been out since 23 October, so the K/DA cards now have a month of real prices. The first column is the cheapest in-stock listing we tracked on 16 October, the first day of Pre-Rift events (across our US, UK, Australian and Singapore stores, converted to US dollars); the next two are from 25 November 2026.
+This snapshot compares pre-release listings with prices a month after the 23 October release. The first column is the cheapest in-stock listing we tracked on 16 October, the first day of Pre-Rift events (across our US, UK, Australian and Singapore stores, converted to US dollars); the next two are from 25 November 2026.
 
 | Card | Cheapest listing, 16 Oct | TCGplayer US market, 25 Nov | Cheapest US store, 25 Nov |
 | --- | --- | --- | --- |
