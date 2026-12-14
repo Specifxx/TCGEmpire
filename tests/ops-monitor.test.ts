@@ -391,8 +391,8 @@ test("live freshness label: reads the home page's freshnessAt, red when the page
   const at = (h: number) => new Date(NOW.getTime() - h * 3600_000).toISOString();
   const home = (iso: string) => fakeFetch({ "https://riftcompare.com/": () => new Response(`self.__next_f.push([1,"{\\"freshness\\":\\"1d ago\\",\\"freshnessAt\\":\\"${iso}\\"}"])`) }).f;
   assert.equal((await liveFreshness(deps({ fetch: home(at(2)) }))).severity, "ok");
-  assert.equal((await liveFreshness(deps({ fetch: home(at(14)) }))).severity, "warn");
-  const red = await liveFreshness(deps({ fetch: home(at(36)) }));
+  assert.equal((await liveFreshness(deps({ fetch: home(at(10)) }))).severity, "warn");
+  const red = await liveFreshness(deps({ fetch: home(at(14)) }));
   assert.equal(red.severity, "crit");
   assert.match(red.action ?? "", /revalidate-now/);
   const none = await liveFreshness(deps({ fetch: fakeFetch({ "https://riftcompare.com/": () => new Response("<p>hi</p>") }).f }));
@@ -507,9 +507,9 @@ test("store prices: only the live markets count; a retired market's old rows nev
   const missing = (await priceFreshness(mk(six.filter((m) => m.country !== "CA"))))[0]!;
   assert.equal(missing.severity, "crit");
   assert.match(missing.summary, /CA no prices/);
-  // Owner's UX review (2026-11-24, P0 2): amber past 12 hours (one run missed), red past 20.
+  // Owner's UX review (2026-11-24, P0 2): amber at 10 hours and red at 14.
   const stale = (await priceFreshness(mk(six.map((m) => (m.country === "UK" ? { ...m, newest: new Date(NOW.getTime() - 14 * 3_600_000) } : m)))))[0]!;
-  assert.equal(stale.severity, "warn");
+  assert.equal(stale.severity, "crit");
   assert.match(stale.summary, /UK 14 hours/);
   const dead = (await priceFreshness(mk(six.map((m) => (m.country === "UK" ? { ...m, newest: new Date(NOW.getTime() - 30 * 3_600_000) } : m)))))[0]!;
   assert.equal(dead.severity, "crit", "a page saying \"checked 30 hours ago\" is red");
@@ -610,11 +610,12 @@ test("family feeds check: a paused site's feed is not asked for or reported", as
   assert.match(r.summary, new RegExp(`0 of ${FAMILY_SITES.length - PAUSED_FAMILY_SITES.length} feeds fresh`));
 });
 
-test("public snapshot: in files mode it is the live prices, amber at 18 h and red at 26 h (2026-12-09)", () => {
+test("public snapshot: in files mode it is the live prices, amber at 10 h and red at 14 h", () => {
   const snap = (h: number) => deps({ repo: { newestHistoryDay: () => null, publicSnapshotAt: () => new Date(NOW.getTime() - h * 3_600_000) } });
-  assert.equal(publicSnapshot(snap(12)).severity, "ok");
-  assert.equal(publicSnapshot(snap(19)).severity, "warn");
-  const red = publicSnapshot(snap(25.5 + 1));
+  assert.equal(publicSnapshot(snap(9.99)).severity, "ok");
+  assert.equal(publicSnapshot(snap(10)).severity, "warn");
+  assert.equal(publicSnapshot(snap(13.99)).severity, "warn");
+  const red = publicSnapshot(snap(14));
   assert.equal(red.severity, "crit");
   assert.match(red.action ?? "", /price-freshness\.yml/);
 });

@@ -179,7 +179,7 @@ export function publicSnapshot(d: OpsDeps): CheckResult {
   const h = hoursSince(at ?? null, d.now);
   // In PUBLIC_DATA_MODE=files this snapshot IS the live prices, not a fallback. It was 36/72 h, so on 9 Dec a
   // 24-hour-old snapshot read green while the live label was red. Every scheduled import exports since 2026-12-09.
-  const sev = ageSeverity(h, 18, 26);
+  const sev = ageSeverity(h, PRICE_STALE_WARN_H, PRICE_STALE_CRIT_H);
   return result(d, {
     id,
     area: "databases",
@@ -357,12 +357,10 @@ export async function ebayData(d: OpsDeps): Promise<CheckResult[]> {
 
 // ── Prices and scheduled jobs ───────────────────────────────────────────────
 
-// Price freshness lines (owner's UX review, 2026-11-24, P0 2: "add a pipeline alert when data is over 12 hours old"). Both imports
-// run twice a day, so 12 hours means a run was missed: amber on /admin/health and Empire HQ from 12 hours, red (the owner's
-// email) from 20, which allows for GitHub starting a cron several hours late without crying wolf. They were 30/56 (cards) and
-// 36/72 (sealed): a page could say "checked 30 hours ago" with no alarm at all.
-export const PRICE_STALE_WARN_H = 12;
-export const PRICE_STALE_CRIT_H = 20;
+// Use the same thresholds for the database, live pages and exported prices.
+// The recovery workflow can retry at 10h. Critical results enter the ops email at 14h.
+export const PRICE_STALE_WARN_H = 10;
+export const PRICE_STALE_CRIT_H = 14;
 
 export async function priceFreshness(d: OpsDeps): Promise<CheckResult[]> {
   if (!d.db) return [];
@@ -456,7 +454,7 @@ export const JOBS: { file: string; title: string; staleH: number; scheduledSince
   { file: "sealed-refresh.yml", title: "Sealed refresh job", staleH: 14 },
   { file: "store-health.yml", title: "Store health job", staleH: 36 },
   { file: "production-deploy.yml", title: "Daily release job", staleH: 40 },
-  // Every three hours (2026-12-09): re-exports and releases when the live snapshot is over 14 hours old.
+  // Every three hours (2026-12-09): re-exports and releases when the live snapshot is at least 10 hours old.
   { file: "price-freshness.yml", title: "Price freshness self-heal job", staleH: 12, scheduledSince: "2026-12-10T00:00:00Z" },
   // Weekly (2026-10-15): a week and a day before it reads as late.
   { file: "promo-art.yml", title: "Promo art job (weekly)", staleH: 200 },
