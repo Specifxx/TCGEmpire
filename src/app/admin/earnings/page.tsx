@@ -26,6 +26,9 @@ import {
 import { EARNINGS_SINCE, loadEarnings } from "@/lib/earnings/sources";
 import { loadCosts } from "@/lib/earnings/costs";
 import { siteLedger } from "@/lib/earnings/sites";
+import { clickerRatios, fmtPer100 } from "@/lib/earnings/clickers";
+import { loadBuyClickCounts } from "@/lib/analytics/vercel";
+import { buyClicksBySite } from "@/lib/hq/weekly-email";
 import { AD_STATS_KEY, ATTRIBUTION_DAYS, adTestRows, type AdStats } from "@/lib/earnings/ad-tests";
 import {
   CREATOR_STATS_KEY,
@@ -208,6 +211,12 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
   const vercelCost = costs.find((c) => c.key === "vercel");
   const otherCostDays = costs.filter((c) => c.key !== "vercel").flatMap((c) => c.days);
   const ledger = siteLedger(sources, vercelCost?.projects ?? [], otherCostDays, spanFrom, today, display);
+  // Buy clicks per 100 visitors and earned per 100 buy clicks (Action A12, 14 Dec): the same window as the ledger.
+  const buyCounts = await loadBuyClickCounts(spanFrom, today).catch(() => null);
+  const buyBySite = buyCounts?.status === "ok" ? buyClicksBySite(buyCounts.sites, spanFrom, today) : null;
+  const visitorsAll = buyBySite ? [...buyBySite.values()].reduce((n, v) => n + v.visitors, 0) : 0;
+  const clicksAll = buyBySite ? [...buyBySite.values()].reduce((n, v) => n + v.clicks, 0) : 0;
+  const earnedAll = ledger.reduce((n, r) => n + r.earned, 0);
   // All-time profit or loss per site (2026-11-03, owner: "total profit or loss for
   // each site … not just 30 days"): the same ledger since EARNINGS_SINCE, shown
   // beside the range's columns whatever range is picked. Vercel's API covers the
@@ -583,6 +592,8 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
                 <th className="px-3 py-2 text-right font-semibold">Earned</th>
                 <th className="px-3 py-2 text-right font-semibold">Vercel</th>
                 <th className="px-3 py-2 text-right font-semibold">Net</th>
+                <th className="px-3 py-2 text-right font-semibold" title="Vercel buy_click events per 100 visitors in this range">Buy clicks per 100 visitors</th>
+                <th className="px-3 py-2 text-right font-semibold" title="Earned in this range per 100 buy clicks, in the display currency">Earned per 100 buy clicks</th>
                 <th className="border-l border-ink-700 px-3 py-2 text-right font-semibold">All-time earned</th>
                 <th className="px-3 py-2 text-right font-semibold">All-time net</th>
               </tr>
@@ -599,6 +610,16 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
                       {r.other ? <span className="ml-1 text-xs text-slate-500">+ {money(r.other)} other</span> : null}
                     </td>
                     <td className={`num px-3 py-2 text-right font-bold ${r.net < 0 ? "text-rose-400" : "text-white"}`}>{money(r.net)}</td>
+                    {(() => {
+                      const b = buyBySite?.get(r.key);
+                      const k = clickerRatios(r.earned, b?.visitors ?? 0, b?.clicks ?? 0);
+                      return (
+                        <>
+                          <td className="num px-3 py-2 text-right text-slate-200" data-per-100-visitors>{fmtPer100(k.clicksPer100Visitors)}</td>
+                          <td className="num px-3 py-2 text-right text-slate-200" data-earned-per-100>{k.earnedPer100Clicks == null ? "–" : money(Math.round(k.earnedPer100Clicks))}</td>
+                        </>
+                      );
+                    })()}
                     <td className="num border-l border-ink-700 px-3 py-2 text-right text-slate-200">{money(allEarnedOf(r.key))}</td>
                     <td className={`num px-3 py-2 text-right font-bold ${allNetOf(r.key) < 0 ? "text-rose-400" : "text-white"}`} data-all-time-net>
                       {money(allNetOf(r.key))}
@@ -612,6 +633,15 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
                 <td className="px-3 py-2" />
                 <td className="px-3 py-2" />
                 <td className={`num px-3 py-2 text-right font-bold ${rangeTotal < 0 ? "text-rose-400" : "text-white"}`}>{money(rangeTotal)}</td>
+                {(() => {
+                  const k = clickerRatios(earnedAll, visitorsAll, clicksAll);
+                  return (
+                    <>
+                      <td className="num px-3 py-2 text-right font-bold text-white" data-all-per-100-visitors>{fmtPer100(k.clicksPer100Visitors)}</td>
+                      <td className="num px-3 py-2 text-right font-bold text-white" data-all-earned-per-100>{k.earnedPer100Clicks == null ? "–" : money(Math.round(k.earnedPer100Clicks))}</td>
+                    </>
+                  );
+                })()}
                 <td className="border-l border-ink-700 px-3 py-2" />
                 <td className={`num px-3 py-2 text-right font-bold ${allTotal < 0 ? "text-rose-400" : "text-white"}`} data-all-time-total>
                   {money(allTotal)}

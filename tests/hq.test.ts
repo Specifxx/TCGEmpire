@@ -158,7 +158,7 @@ test("visitors and clicks to who pays on each site's line (zero-earnings diagnos
   const rows = buildHqRows({ gsc: { hosts: new Map() }, ledgerLast: [], ledgerPrev: [], costsConnected: false, health: [], steps: [] });
   const hq = { rows, totals: familyTotals(rows), steps: [], gscEnd: null, collectedAt: null, earningsDays: ["2026-11-02", "2026-11-08"] as [string, string], costsConnected: false, errors: [] };
   const mail = buildWeeklyEmail({ hq, riftChecks: [], money: { html: "", text: "" }, growthText: null, siteUrl: "https://riftcompare.com", today: "2026-11-16", buyClicks: by, networks });
-  assert.match(mail.text, /KaeYoung: .* · visitors 262 · buy clicks 20 · 7\.6\/100 · to who pays TCG 0 · eBay 3 · Amz 1 · Awin 2 \(30%\) ·/);
+  assert.match(mail.text, /KaeYoung: .* · visitors 262 · buy clicks 20 · 7\.6\/100 · A\$[\d.,]+\/100 clicks · to who pays TCG 0 · eBay 3 · Amz 1 · Awin 2 \(30%\) ·/);
   assert.ok(mail.html.includes("Visitors") && mail.html.includes("To who pays"));
   const route = fs.readFileSync("src/app/api/cron/weekly-report/route.ts", "utf8");
   assert.match(route, /loadNetworkClicks\(weekFrom, weekTo\)/);

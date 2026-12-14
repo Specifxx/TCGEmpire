@@ -28088,6 +28088,19 @@ A$116 Monday to Thursday. The lever is the value of a click, not the number, so 
 - Alerts are not moved: a price alert goes out when the price moves. The rest of the rhythm (Reddit, Instagram, Discord,
   giveaways, test and release timing) is in /mnt/project-files/strategy/weekend-rhythm-2026-12-14.md and project memory.
 
+## 2026-12-14: buy clicks per 100 visitors and earned per 100 buy clicks, on the earnings page and the weekly report (Action A12)
+
+The Revenue and Affiliates SteerCo (14 Dec, owner seat Ruth) asked for two measures per site and overall, read in the same window as
+the earnings ledger: buy clicks per 100 visitors, and A$ earned per 100 buy clicks. `lib/earnings/clickers.ts` holds the ratios; `/admin/earnings`
+(the By site table, columns for the range) and the weekly report's per-site rows and a new All sites row both use them. Visitors and buy
+clicks are Vercel Web Analytics, read by `loadBuyClickCounts` (the same numbers as the weekly report's existing "per 100" cell).
+
+- The click count is Vercel's `buy_click` event count, not a count of unique people. A visitor who clicks twice counts twice, so this is
+  "buy clicks per 100 visitors", not "clickers". Say so wherever the figure is quoted.
+- No visitors or no clicks gives a dash, never a zero, so a site Vercel did not read is not shown as converting at nothing.
+- "All sites" earned is the sum of the site rows; a site with buy clicks but no earnings row (none today) is counted in the clicks only.
+- Weekend-versus-weekday comparisons are read from these figures, not from a separate calculation (see the entry above).
+
 ## Fetch TCG is a paid row on every site that lists it, and a Fetch TCG line on the earnings page (2026-12-14, owner)
 
 Owner: "Because we can now make money from fetch we should move it higher on the price rows." Fetch TCG opened its referral

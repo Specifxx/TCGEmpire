@@ -93,10 +93,13 @@ export function searchTestLines(search: WeeklyInput["search"]): string[] {
   return lines;
 }
 
-/** "84 · 3.1/100" — buy clicks, and per 100 visitors (site review X6, 2026-11-10). */
-export function buyCell(b: { visitors: number; clicks: number } | undefined): string {
+/** "84 · 3.1/100 · A$0.42/100 clicks" — buy clicks, per 100 visitors (site review X6, 2026-11-10), and, when the week's earned
+ *  (AUD cents) is passed, earned per 100 buy clicks (Action A12, 14 Dec). */
+export function buyCell(b: { visitors: number; clicks: number } | undefined, earnedCents?: number | null): string {
   if (!b || (!b.visitors && !b.clicks)) return "–";
-  return b.visitors ? `${b.clicks.toLocaleString("en-US")} · ${((b.clicks / b.visitors) * 100).toFixed(1)}/100` : b.clicks.toLocaleString("en-US");
+  const base = b.visitors ? `${b.clicks.toLocaleString("en-US")} · ${((b.clicks / b.visitors) * 100).toFixed(1)}/100` : b.clicks.toLocaleString("en-US");
+  const per = earnedCents != null && b.clicks > 0 ? ` · ${formatMoney(Math.round((earnedCents / b.clicks) * 100), "AUD")}/100 clicks` : "";
+  return base + per;
 }
 
 /** "TCG 12 · eBay 30 · Amz 4 · Awin 0 (46%)": buy clicks to the networks that pay, and their share of all buy clicks (2026-11-10). */
@@ -196,7 +199,15 @@ export function buildWeeklyEmail(x: WeeklyInput): { subject: string; html: strin
   for (const r of hq.rows) {
     const mark = r.met == null ? "" : r.met ? ` <span style="color:#34d17e">✓</span>` : ` <span style="color:#ef4444">✗</span>`;
     const top = r.health.problems[0];
-    inner += `<tr><td style="${cell}"><strong style="color:#e6ebf2">${esc(r.site.label)}</strong></td><td style="${num}">${n(r.clicks.last7)} <span style="color:#6b7585">${esc(pct(r.clicksPct))}</span>${mark}</td><td style="${num}">${esc(money(r.earned.last7))}</td>${x.buyClicks ? `<td style="${num}">${esc(visitorsCell(x.buyClicks.get(r.site.key)))}</td><td style="${num}">${esc(buyCell(x.buyClicks.get(r.site.key)))}</td>` : ""}${x.networks ? `<td style="${num}">${esc(paidCell(x.networks.get(r.site.key), x.buyClicks?.get(r.site.key)?.clicks))}</td>` : ""}<td style="${cell}"><span style="color:${COLOR[r.health.severity]}">●</span> ${esc(top ? `${top.name}: ${top.detail}` : r.health.summary)}</td></tr>`;
+    inner += `<tr><td style="${cell}"><strong style="color:#e6ebf2">${esc(r.site.label)}</strong></td><td style="${num}">${n(r.clicks.last7)} <span style="color:#6b7585">${esc(pct(r.clicksPct))}</span>${mark}</td><td style="${num}">${esc(money(r.earned.last7))}</td>${x.buyClicks ? `<td style="${num}">${esc(visitorsCell(x.buyClicks.get(r.site.key)))}</td><td style="${num}">${esc(buyCell(x.buyClicks.get(r.site.key), r.earned.last7))}</td>` : ""}${x.networks ? `<td style="${num}">${esc(paidCell(x.networks.get(r.site.key), x.buyClicks?.get(r.site.key)?.clicks))}</td>` : ""}<td style="${cell}"><span style="color:${COLOR[r.health.severity]}">●</span> ${esc(top ? `${top.name}: ${top.detail}` : r.health.summary)}</td></tr>`;
+  }
+  if (x.buyClicks && hq.rows.length) {
+    // All sites together (Action A12, 14 Dec): every site's visitors and buy clicks, and the earned of the rows above.
+    let v = 0;
+    let c = 0;
+    for (const b of x.buyClicks.values()) (v += b.visitors), (c += b.clicks);
+    const e = hq.rows.reduce((n, r) => n + (r.earned.last7 ?? 0), 0);
+    inner += `<tr><td style="${cell}"><strong style="color:#e6ebf2">All sites</strong></td><td style="${num}">–</td><td style="${num}">${esc(money(e))}</td><td style="${num}">${esc(visitorsCell({ visitors: v }))}</td><td style="${num}">${esc(buyCell({ visitors: v, clicks: c }, e))}</td>${x.networks ? `<td style="${num}">–</td>` : ""}<td style="${cell}"></td></tr>`;
   }
   if (hq.amazon) inner += `<tr><td style="${cell}"><strong style="color:#e6ebf2">Amazon Associates</strong><br/><span style="font-size:11px;color:#6b7585">shared ID, every site</span></td><td style="${num}">–</td><td style="${num}">${esc(money(hq.amazon.earned.last7))}</td>${x.buyClicks ? `<td style="${num}">–</td><td style="${num}">–</td>` : ""}${x.networks ? `<td style="${num}">–</td>` : ""}<td style="${cell}">${esc(amazonLine(hq.amazon))}</td></tr>`;
   inner += `</table></td></tr>`;
@@ -275,7 +286,7 @@ export function buildWeeklyEmail(x: WeeklyInput): { subject: string; html: strin
     `EVERY SITE, LAST 7 DAYS${hq.gscEnd ? ` (Google to ${hq.gscEnd})` : ""}`,
     ...hq.rows.map((r) => {
       const top = r.health.problems[0];
-      return `  ${r.site.label}: ${n(r.clicks.last7)} clicks ${pct(r.clicksPct)}${r.met == null ? "" : r.met ? " ✓" : " ✗"} · ${money(r.earned.last7)}${x.buyClicks ? ` · visitors ${visitorsCell(x.buyClicks.get(r.site.key))} · buy clicks ${buyCell(x.buyClicks.get(r.site.key))}` : ""}${x.networks ? ` · to who pays ${paidCell(x.networks.get(r.site.key), x.buyClicks?.get(r.site.key)?.clicks)}` : ""} · [${WORD[r.health.severity]}] ${top ? `${top.name}: ${top.detail}` : r.health.summary}`;
+      return `  ${r.site.label}: ${n(r.clicks.last7)} clicks ${pct(r.clicksPct)}${r.met == null ? "" : r.met ? " ✓" : " ✗"} · ${money(r.earned.last7)}${x.buyClicks ? ` · visitors ${visitorsCell(x.buyClicks.get(r.site.key))} · buy clicks ${buyCell(x.buyClicks.get(r.site.key), r.earned.last7)}` : ""}${x.networks ? ` · to who pays ${paidCell(x.networks.get(r.site.key), x.buyClicks?.get(r.site.key)?.clicks)}` : ""} · [${WORD[r.health.severity]}] ${top ? `${top.name}: ${top.detail}` : r.health.summary}`;
     }),
     ...(hq.amazon ? [`  Amazon Associates (shared ID, every site): ${money(hq.amazon.earned.last7)} · ${amazonLine(hq.amazon)}`] : []),
     ...(unpaidText.length ? ["", "TOP 10 UNPAID STORES PER SITE", ...unpaidText.map((l) => `  ${l}`)] : []),
