@@ -28176,3 +28176,16 @@ out. Signed out, the page is the landing a shared card links to (`/login?src=wra
 "Your 2026 Wrapped is ready" link only inside the window. Events: wrapped_view {state, from}, wrapped_share, wrapped_save,
 wrapped_cta, and brag_share {kind: "wrapped"}; links carry utm_campaign=wrapped-2026. TCG Prices has the same card on its own
 collection (`/collection/wrapped`). Read 6 Jan: shares, and views with from=share (people who came from someone's card).
+
+## 2026-12-15: RM6 to RM12: the free compute hours, not transfer, are what runs out now
+
+Owner, 14 Dec: "Rm6 is almost at limit so we might need to migrate". Transfer was not the limit (2.22 of 5 GB, about 0.15 GB a day
+after the 11 and 13 Dec cuts). Compute was: the Neon API on 14 Dec 22:27 UTC showed RM6 at 80.1 of the free plan's 100 compute
+hours a month, awake all 167 hours since it went live on 7 Dec (about 11.5 compute hours a day), so it would have stopped about
+16 Dec 16:00 UTC. RM9 went the same way (82.1 hours when it was left on 7 Dec). The ops monitor only watched transfer, which is why
+this arrived as a surprise twice. RM12 is the target: 0 GB and 0 compute hours this month, last live 16 to 23 Nov, behind RM6 on
+every table (`probe-databases`, which prints every project's transfer, compute hours and size settings again). The flip is
+`OPERATIONAL_VARS = ["RM12"]`, `scripts/build-db-push.sh`, every workflow's database default, the CI build variable, the preview
+gate in `package.json` and `tests/ops-wiring.test.ts`. RM6 is the rollback. At 11.5 hours a day any free project lasts under nine
+days, so RM12 runs to about 24 Dec: either the next rested project then, or a smaller fixed compute size, or the paid plan (owner's
+call). Never read "transfer is fine" as "the database is fine": check both numbers.
