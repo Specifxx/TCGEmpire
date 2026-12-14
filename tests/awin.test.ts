@@ -42,4 +42,6 @@ test("Cardboard Hero (GoAffPro): a link to its own site gains our referral code,
   assert.equal(directReferralUrl("https://cardboardhero.com/?ref=other"), "https://cardboardhero.com/?ref=other");
   assert.equal(awinUrl("https://notcardboardhero.com/products/box", "ref1"), null);
   assert.equal(directReferralUrl("https://cardboardhero.com.evil.example/x"), null);
+  assert.equal(directReferralUrl("https://www.cardboardherofredericton.com/products/box"), "https://www.cardboardherofredericton.com/products/box?ref=COMPAREEMPIRE");
+  assert.equal(directReferralUrl("https://cardboardhero.com/products/box"), "https://cardboardhero.com/products/box?ref=apthvqnu");
 });
