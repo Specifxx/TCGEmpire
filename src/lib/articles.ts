@@ -13022,7 +13022,7 @@ That doesn't make top-two by 2028 a sure thing, and it's genuinely possible to b
       "Legacy lands 29 January 2027 with 239 cards, 93 Showcase and the first pack-composition change Riftbound has made. Our read on the claims.",
     author: "RiftCompare",
     date: "2026-09-12",
-    updated: "2026-12-13",
+    updated: "2026-12-14",
     readMins: 15,
     reveals: "legacy",
     tags: ["legacy", "news", "set", "spoilers", "release", "draft"],
@@ -13035,7 +13035,7 @@ That doesn't make top-two by 2028 a sure thing, and it's genuinely possible to b
     },
     summary: [
       "**Legacy releases 29 January 2027** — 239 cards, 93 of them Showcase, three-letter code **LGC**. Pre-Rift runs 22–28 January; the first previews land at Convergence Fest in Las Vegas, 11–13 December 2026.",
-      "**Two Legacy cards were on the Convergence Fest floor on 11 December, text taped over:** Lux's Legend, *Light of Demacia* (LGC-223, Mind and Order), and the two-energy Epic spell *Journey to the Freljord* (LGC-135, Body). The stage reveal is Sunday 13 December, 12:30 PT (20:30 UTC), streamed on Riftbound's Twitch, YouTube and TikTok.",
+      "**The first Legacy cards are out (stage reveal, 13 December):** Lux's Legend *Light of Demacia*, a new **Singed Legend, *Mad Chemist*** (Singed is new to Riftbound), *Tryndamere, Wrathful*, Heimerdinger's *Upgrade!!!*, the one-cost gear *Wanderer's Seal* (LGC-239/239) and five more, with full text. The table below has every card.",
       "**It is not Riftbound's biggest set.** Riot's figure is 239 cards including 93 Showcase, a base run of roughly 146, against Origins' 352, Spiritforged's 287 and Unleashed's 280. Some early coverage reported 346; Riot's own announcement says 239. What Legacy does have is the biggest Showcase run so far.",
       "**The pack change is the real story.** One Common slot becomes a Legend-or-Battlefield slot at roughly 50/50, so Legacy packs hold **6 Commons instead of 7** — the first time Riftbound has altered what a booster contains.",
       "**Seven of the eight named Legends already exist in Riftbound** as ordinary units. Vladimir is the only one genuinely new to the game.",
@@ -13080,7 +13080,7 @@ That doesn't make top-two by 2028 a sure thing, and it's genuinely possible to b
       },
       {
         q: "Which champions are in Riftbound Legacy?",
-        a: "Riot has named Ashe, Garen, Heimerdinger, Illaoi, Karma, Tryndamere and Vladimir as new Legends, plus \"four more friends\" still unannounced. Lux also appears as one of the four Champion Decks alongside Tryndamere, Ashe and Garen.",
+        a: "Riot has named Ashe, Garen, Heimerdinger, Illaoi, Karma, Tryndamere and Vladimir as new Legends, plus \"four more friends\"; the first of those, Singed (Legend: Mad Chemist), was shown at Convergence Fest on 13 December, so three are still unannounced. Lux also appears as one of the four Champion Decks alongside Tryndamere, Ashe and Garen.",
       },
       {
         q: "What is changing about Riftbound booster packs in Legacy?",
@@ -13103,39 +13103,37 @@ It has also been described as the biggest Riftbound set ever, and that part does
 
 [[reveals]]
 
-## Revealed so far (updated 13 December 2026)
+## Revealed so far (updated 14 December 2026)
 
-Four Legacy cards are public, two of them only half so.
+Riot's Convergence Fest stage slot on Sunday 13 December showed the first real batch of Legacy cards, with full rules text. Eleven cards in the 239 are now public, plus a token and Vladimir's Legend art.
 
-| Card | Number | Type | Rarity | Domains | Shown |
+| Card | Number | Type | Cost | Domains / tags | What it does |
 | --- | --- | --- | --- | --- | --- |
-| **Light of Demacia** (Lux) | LGC-223/239 | Legend | Rare | Mind, Order | Convergence Fest floor, 11 December, rules text taped over |
-| **Journey to the Freljord** | LGC-135/239 | Spell, 2 energy | Epic | Body | Convergence Fest floor, 11 December, rules text taped over ("from your collection" shows) |
-| **Scaled Snapper** | LGC-041/239 | Unit | Common | Calm (Ionia) | Riot's August announcement, as the example of the new wording |
-| **Minion** | RFB-001 | Unit | Common | — | Riot's August announcement; the Rune Kit card, outside the 239 |
+| **Light of Demacia** (Lux) | LGC-223/239 | Legend | — | Mind, Order | In a showdown where you or an ally is United, your spells and abilities get Repeat 2 |
+| **Mad Chemist** (Singed) | LGC-205/239 | Legend | — | Fury, Mind | End of each turn, if a friendly token died this turn, put a +1 counter on a friendly unit |
+| **Tryndamere, Wrathful** | LGC-029/239 | Champion Unit | 7 (8 Might) | Fury · Freljord | Ganking; grows when he survives damage at a battlefield, and a point on the third time in a turn |
+| **Wanderer's Seal** | LGC-239/239 | Gear | 1 | — | Reaction, exhaust: add a resource. Abilities that add resources can't be reacted to |
+| **Upgrade!!!** | LGC-214/239 | Signature Spell (Heimerdinger) | 6 | — | Two ready Scrap gear tokens, then any number of your gear become 3-Might units this turn |
+| **Piltovan Demolisher** | LGC-095/239 | Gear Unit | 13 (13 Might) | Piltover | Play to any battlefield; two +1 counters per friendly gear that died this turn; Deflect 3 |
+| **Journey to the Freljord** | LGC-135/239 | Spell | 2 | Body | Reveal a Mighty unit from your collection within your Domains and put it into your hand |
+| **Backwoods Ascetic** | LGC-056/239 | Unit | 4 (3 Might) | Calm · Ionia | When it enters, return a Chaos or Order card from your trash to your hand |
+| **Conflicted Conscript** | LGC-171/239 | Unit | 3 (2 Might) | Noxus | When it enters, a +1 counter on itself or a 1-Might Ionian unit token |
+| **Scaled Snapper** | LGC-041/239 | Unit | 5 (4 Might) | Calm · Ionia | Riot's August example of the new "When I enter" wording |
+| **Scrap** | token | Token Gear | — | — | Reaction, kill this: add 1 (made by Upgrade!!!) |
 
-Two things are worth noting before tonight's stage slot. **Lux's Legend is the first Legacy Legend anyone has seen**, and it is Mind and Order, the pairing her Origins Legend already used, so Riot is keeping the champion's identity rather than recasting her. And *Journey to the Freljord* says "from your collection", wording Riftbound has not printed before; with the text taped we will not guess what it does, but a spell that reaches outside the deck would be new for the game. Neither card's text is known, and nothing here is a card list: these are two display cards photographed on a show floor. **None of the four unnamed Legends has been named.**
+Riot also showed the art of an over-numbered Vladimir Legend, an unnamed card's art (a hooded figure with a lantern on a dark harbour), and a full set of six alternate-art runes in a stained-glass style (Fury, Mind, Chaos, Calm, Body and Order Rune), matching the regional stained-glass panels of Legacy's key art. Earlier in the year Riot also showed the Minion unit from the new store Rune Kit (RFB-001, outside the 239). Costs, Might and rules text above are read from the card images Riot showed on stream and reposted by riftbound.gg and community streamers; numbers are the ones printed on the cards.
 
-## When and where to watch the first Legacy reveal
+### What the stage reveal tells us
 
-Riftbound's stream schedule for Convergence Fest, posted on 3 December, gives the first Legacy reveal its own slot: **Sunday 13 December 2026, 12:30 to about 12:45 PT** on the main stage in Las Vegas, between the North American Regional Championship semifinals and the final.
+**Singed is a Legend, and he is new to Riftbound.** *Mad Chemist* is the first of Legacy's "four more friends" to be named, and Singed has never had a Riftbound card in any form. That makes two champions genuinely new to the game, Vladimir and Singed. His Legend wants tokens dying every turn, which lines up with the Scrap gear tokens Heimerdinger's *Upgrade!!!* makes and the Ionian token from *Conflicted Conscript*.
 
-| Where you are | Reveal starts |
-| --- | --- |
-| Los Angeles (PT) | Sunday 13 December, 12:30 pm |
-| New York (ET) | Sunday 13 December, 3:30 pm |
-| London (GMT) | Sunday 13 December, 8:30 pm |
-| Berlin, Paris (CET) | Sunday 13 December, 9:30 pm |
-| Singapore (SGT) | Monday 14 December, 4:30 am |
-| Sydney (AEDT) | Monday 14 December, 7:30 am |
+**Gear is a real theme.** Three of the cards are gear or care about gear: *Upgrade!!!* turns your gear into units for a turn, *Piltovan Demolisher* grows for every friendly gear that died, and the Scrap tokens kill themselves to add a resource. *Wanderer's Seal* is the cheap end of it: a one-cost gear that adds a resource at Reaction speed, carrying the same reminder line as Scrap, "Abilities that add resources can't be reacted to." It is numbered 239 of 239, the last card in the set.
 
-The broadcast itself starts at 11:00 am PT on each of the three days, on Riftbound's channels on **Twitch, YouTube and TikTok**. Stage times at a live event slip, so treat 12:30 as roughly when, not to the minute.
+**Journey to the Freljord was the "from your collection" card.** Its text is now public: it reveals a Mighty unit from your collection, not your deck, and puts it into your hand. Riftbound has not printed a card that reaches outside the game before; how organised play handles "your collection" is a question Riot has not answered yet, and we will not guess.
 
-What Riot will show is not announced. Fifteen minutes is room for a handful of cards and perhaps a Legend or two, not a card list; Riot's own August announcement promised "the first previews" at Convergence Fest and more in January. **Four of Legacy's twelve Legends are still unnamed**, so a new name is the most useful thing that could come out of the slot; the two taped cards above are the obvious candidates for a full reading.
+**Two of the four unnamed Legends are still unnamed.** Riot said previews continue in January. Pre-Rift is 22 to 28 January and the set releases 29 January 2027.
 
-Two things happen here the moment anything is shown. The live counter above ticks up as our twice-daily import reads Riot's card gallery, and each new card gets its own price page in [the Legacy card list](/sets/legacy). And this post gets a dated section with what was revealed and what it means for the set, newest first.
-
-If you are deciding whether to pre-order before or after the reveal: a store that priced its boxes before anyone knew the chase cards sometimes re-prices afterwards, in either direction. [The Legacy pre-order comparison](/legacy-preorders) re-reads every tracked store daily, so it shows any move the day after.
+Prices: no Legacy single has a store price yet; stores price singles when product lands. Sealed boxes are already on pre-order, and the reveal is the kind of moment stores re-price, in either direction. [The Legacy pre-order comparison](/legacy-preorders) re-reads every tracked store daily.
 
 ## First, the size claim
 
@@ -13169,7 +13167,7 @@ Here is the part worth pausing on. We checked all eight named champions against 
 
 [[embed:0]]
 
-Only **Vladimir** has never appeared in Riftbound in any form.
+Only **Vladimir** has never appeared in Riftbound in any form. (Update, 14 December: the first of the "four more friends" is **Singed**, Legend *Mad Chemist*, and he is new to Riftbound too.)
 
 That tells you something about what Legacy is doing. This is not a set introducing twelve strangers — it is a set going back and giving Legend cards to champions the game has already been using as ordinary units for a year. Which fits the stated theme exactly: Legacy is about **regional identity**, and you cannot represent Demacia without Garen and Lux, or Freljord without Ashe and Tryndamere, or Bilgewater without Illaoi.
 
