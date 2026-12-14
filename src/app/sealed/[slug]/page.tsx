@@ -16,6 +16,7 @@ import { affiliateUrl } from "@/lib/affiliate";
 import { BoxEvCard } from "@/components/BoxEvCard";
 import { getBoxEvSummaries } from "@/lib/box-ev-summary";
 import { headlineOffer } from "@/lib/sealed-offers";
+import { AmazonAccessories } from "@/components/AmazonAccessories";
 
 // A sealed product's own page (2026-11-03, owner: Amazon "up there with eBay and TCGplayer" on RiftCompare too, which
 // had no sealed page to put it on; DECISIONS.md "Sealed products get their own pages"). The /sealed tiles and the quick
@@ -105,6 +106,8 @@ export default async function SealedProductPage({ params }: { params: { slug: st
       {/* The sealed buy test (lib/sealed-buy-test.ts): picks the arm before the price card paints. */}
       <script dangerouslySetInnerHTML={{ __html: SEALED_BUY_BOOT }} />
       <SealedProductView byMarket={byMarket} bf={bfStripByMarket(byMarket, g.setCode)} />
+      {/* Amazon card-care picks (2026-12-14, lib/amazon-accessories.ts): under the price list, US/UK/CA, from 16 Dec, never a pre-order. */}
+      {!preorder && <AmazonAccessories pageType="sealed" kind="sealed" className="mt-6" />}
 
       {ev && g.setCode && (
         <BoxEvCard setCode={g.setCode} setName={set?.name ?? g.setCode} evBoxUsdCents={ev.evBoxUsdCents} isCase={g.productType === "Booster Case"} boxPrices={boxPrices} />

@@ -1,6 +1,7 @@
 import { metalKindOf } from "@/lib/metal-cards";
 import { InlineAds } from "@/components/InlineAds";
 import { CardSpotlight } from "@/components/CardSpotlight";
+import { AmazonAccessories } from "@/components/AmazonAccessories";
 import { publicRead, routeRaw } from "@/lib/public-data/route";
 import { BanNotice } from "@/components/BanNotice";
 import type { Metadata } from "next";
@@ -1332,6 +1333,8 @@ export default async function CardPage({ params }: { params: { id: string } }) {
 
             {/* A store's paid spotlight (2026-12-11): under the comparison, never in it (components/CardSpotlight.tsx). */}
             <CardSpotlight rows={rows} />
+            {/* Amazon card-care picks (2026-12-14, lib/amazon-accessories.ts): under the comparison, US/UK/CA, from 16 Dec. */}
+            <AmazonAccessories pageType="card_detail" className="mt-4" />
             <p className="mt-4 text-xs text-slate-500 sm:hidden">
               {HOW_WE_COMPARE}{" "}
               <Link href="/methodology#ordering" className="tap-link text-brand-400 hover:underline">How we compare prices →</Link>
