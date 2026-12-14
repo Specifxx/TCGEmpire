@@ -13019,7 +13019,7 @@ That doesn't make top-two by 2028 a sure thing, and it's genuinely possible to b
     category: "blog",
     title: "Riftbound Legacy Spoilers: Set 6's 239 Cards",
     excerpt:
-      "Legacy lands 29 January 2027 with 239 cards, 93 Showcase and the first pack-composition change Riftbound has made. Our read on the claims.",
+      "Every Legacy card revealed so far, with text: the Convergence Fest stage reveal brought a new Singed Legend, Lux, Tryndamere and Wanderer's Seal. Out 29 January 2027.",
     author: "RiftCompare",
     date: "2026-09-12",
     updated: "2026-12-14",
