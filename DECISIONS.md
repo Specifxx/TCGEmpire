@@ -28087,3 +28087,21 @@ A$116 Monday to Thursday. The lever is the value of a click, not the number, so 
   the Sunday batch lands on a Sunday morning rather than after the weekend. Brevo's 300-a-day cap keeps the Wednesday-to-Sunday spread.
 - Alerts are not moved: a price alert goes out when the price moves. The rest of the rhythm (Reddit, Instagram, Discord,
   giveaways, test and release timing) is in /mnt/project-files/strategy/weekend-rhythm-2026-12-14.md and project memory.
+
+## Fetch TCG is a paid row on every site that lists it, and a Fetch TCG line on the earnings page (2026-12-14, owner)
+
+Owner: "Because we can now make money from fetch we should move it higher on the price rows." Fetch TCG opened its referral
+programme to us (Dhanish Semar, written terms 14 Dec, riftcompare@ thread): one code for all our sites, BCOMPARE, added to any
+Fetch page as `?invitedBy=BCOMPARE` (or fetchtcg.com/c/BCOMPARE); 50% of Fetch's fees on each new customer who signs up through
+it, for 6 months, capped at $250 a person; sign-ups and earnings in the portal at fetchtcg.com/affiliates/portal; paid monthly by
+Wise on request, by the 15th of the next month. This reverses the 2026-11-12 "ordinary store row, we are not getting paid" rule.
+
+- Card page (`CardMarketSection`) and quick view: in Australia the Fetch rows close the pinned marketplace block (under eBay and
+  TCGplayer), with the small Ad tag, outside the price order, never Cheapest, "+N% vs cheapest" when dearer. Surface
+  `table_pinned` on the card page.
+- Links: `affiliateUrl` sends any fetchtcg.com link through `fetchAffiliateUrl` (code, `utm_source=riftcompare.com`,
+  `utm_campaign=<sub id>`); `isPaidLink` counts a Fetch link carrying our code. Fetch counts sign-ups by code, not by site, so our
+  buy clicks (retailer `fetchtcg`) are the per-site split.
+- Earnings: Fetch has no reporting API, so `fetchtcg` is a hand-entered source like Mediavine (`/admin/earnings`, "Fetch TCG
+  referrals", AUD by default, shared across sites). Enter each month's figure from the portal or Fetch's payment.
+- The same row change shipped on OP Compare, Gundam, Lorcana and Cyberpunk Compare the same day.

@@ -113,7 +113,7 @@ export function siteForProject(project: string): string {
 }
 
 // Earnings that carry no tag but belong to one site: RiftCompare's Premium plan and Stores (Stripe), its ads.
-const SOURCE_SITE: Partial<Record<SourceResult["key"], string>> = { stripe: "rc", adsense: "rc", mediavine: "rc", goaffpro: "" };
+const SOURCE_SITE: Partial<Record<SourceResult["key"], string>> = { stripe: "rc", adsense: "rc", mediavine: "rc", goaffpro: "", fetchtcg: "" };
 
 export interface SiteRow {
   key: string;

@@ -14,7 +14,7 @@ import { convertCents } from "../fx";
 // source's API response live here too, for the same reason; the fetching is in
 // lib/earnings/sources.ts.
 
-export type EarningsSourceKey = "stripe" | "tcgplayer" | "ebay" | "amazon" | "adsense" | "mediavine" | "goaffpro";
+export type EarningsSourceKey = "stripe" | "tcgplayer" | "ebay" | "amazon" | "adsense" | "mediavine" | "goaffpro" | "fetchtcg";
 
 export const SOURCE_LABELS: Record<EarningsSourceKey, string> = {
   stripe: "Stripe (Premium + Stores)",
@@ -24,6 +24,7 @@ export const SOURCE_LABELS: Record<EarningsSourceKey, string> = {
   adsense: "Google AdSense",
   mediavine: "Mediavine",
   goaffpro: "Cardboard Hero (GoAffPro)",
+  fetchtcg: "Fetch TCG (referrals)",
 };
 
 /** Money one source earned on one calendar day, in one currency. */
