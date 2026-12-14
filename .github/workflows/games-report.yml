@@ -50,7 +50,7 @@ jobs:
           JS
       - name: Saved scores per game
         env:
-          DATABASE_URL: ${{ secrets.RM6 || vars.RM6 }}
+          DATABASE_URL: ${{ secrets.RM12 || vars.RM12 }}
         run: |
           cat > /tmp/games.ts <<'TS'
           import { PrismaClient } from "@prisma/client";
