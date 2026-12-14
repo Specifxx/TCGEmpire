@@ -2370,11 +2370,6 @@ html[data-sb="buy"] .sb-buy {
   display: flex;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .gw-flash { animation: none; }
-  .gw-prize, .gw-prize:hover { transform: none; transition: none; }
-}
-
 /* On phones the event title is already a complete link. Keep the separate
    paid placement and dismissal button intact. */
 @media (max-width: 639px) {
@@ -2383,4 +2378,9 @@ html[data-sb="buy"] .sb-buy {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gw-flash { animation: none; }
+  .gw-prize, .gw-prize:hover { transform: none; transition: none; }
 }
