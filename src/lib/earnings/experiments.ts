@@ -87,6 +87,13 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // q1 (owner, 2026-12-14: "paid links in the most subtle of areas"; mtgcompare lib/xp.ts, components/QuietLinks.tsx): quiet paid text
   // links on MTG product pages (jump-link chip, Quick facts line, About sentence) vs the holdout. The first sequential test.
   { id: "q1", area: "revenue", what: "quiet paid text links on product pages (jump links, Quick facts, About) vs none", sites: ["mtg"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["paid", "buy", "tcg", "ebay"], from: "2026-12-15", to: "2026-12-28", sequential: true },
+  // Bold new formats (owner, 2026-12-14: "be bold and try new things, new formats, new concepts, new ideas"), both sequential:
+  // p1 (mtgcompare lib/xp.ts, components/box-worth/PackOpener.tsx): "Open a virtual pack" on Play/Collector booster product pages of the
+  // sets with Wizards' published odds (TRK, ECL, EOE) vs the holdout. Does playing with the product make more people buy it?
+  { id: "p1", area: "growth", what: '"Open a virtual pack" (real odds, TCGplayer prices) on booster product pages vs none', sites: ["mtg"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-15", to: "2026-12-28", sequential: true },
+  // d1 (CompareEmpire apps/dexcompare-sealed lib/xp.ts, components/DuelTeaser.tsx): the daily Price Duel's card (today's first pair,
+  // "Which one costs more?") on the home and product pages vs the holdout. A hook: does a daily game bring people back?
+  { id: "d1", area: "retention", what: "daily Price Duel card (today's pair) on home + product pages vs none", sites: ["dex"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["back", "buy"], from: "2026-12-15", to: "2026-12-28", sequential: true },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 
