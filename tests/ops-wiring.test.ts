@@ -219,3 +219,9 @@ test("contact messages can be deleted from the inbox, by an admin only", () => {
   assert.match(page, /<MessageActions/);
   assert.match(code("src/components/admin/MessageActions.tsx"), /confirm\("Delete this message permanently\?"\)/);
 });
+
+test("an anonymous inbox item still sets Reply-To to the site inbox, never the noreply sender (8 Dec bounce)", () => {
+  assert.equal(replyAddress("anonymous"), null);
+  const src = readFileSync(new URL("../src/lib/ops/notify-owner.ts", import.meta.url), "utf8");
+  assert.match(src, /replyAddress\(item\.from\) \?\? inboxEmail\(\)/);
+});

@@ -122,8 +122,10 @@ export async function notifyOwnerOfInboxItem(item: InboxItem, now = new Date()):
     const m = buildInboxEmail(item);
     // To the site's own inbox (riftcompare@gmail.com), with Reply-To set to the visitor
     // so answering is one click.
-    const reply = replyAddress(item.from);
-    return await sendEmail(inboxEmail(), m.subject, m.html, { text: m.text, ...(reply ? { headers: { "Reply-To": reply } } : {}) });
+    // No clean visitor address (anonymous reports): Reply-To the site's own inbox, never the
+    // noreply sender. A reply sent to noreply@ bounces (8 Dec 2026, Progress CCG report).
+    const reply = replyAddress(item.from) ?? inboxEmail();
+    return await sendEmail(inboxEmail(), m.subject, m.html, { text: m.text, headers: { "Reply-To": reply } });
   } catch {
     return false;
   }
