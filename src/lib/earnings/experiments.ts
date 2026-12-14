@@ -94,6 +94,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // d1 (CompareEmpire apps/dexcompare-sealed lib/xp.ts, components/DuelTeaser.tsx): the daily Price Duel's card (today's first pair,
   // "Which one costs more?") on the home and product pages vs the holdout. A hook: does a daily game bring people back?
   { id: "d1", area: "retention", what: "daily Price Duel card (today's pair) on home + product pages vs none", sites: ["dex"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["back", "buy"], from: "2026-12-15", to: "2026-12-28", sequential: true },
+  // w1 (owner, 2026-12-14: untapped-demand research item 6; CompareEmpire dexcompare-sealed lib/xp.ts, /us/missed-the-drawing): the
+  // drawing products' rows open the quick view (compare) vs a large "Buy at <store> · $X" button straight to the cheapest offer (direct).
+  { id: "w1", area: "growth", what: '/us/missed-the-drawing rows: quick view (compare) vs a direct "Buy at <store>" button (direct)', sites: ["dex"], event: "xp", kit: true, arms: ["compare", "direct"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-15", to: "2026-12-28", sequential: true },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 
