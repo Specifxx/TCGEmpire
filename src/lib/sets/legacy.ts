@@ -7,7 +7,7 @@
 // SOURCED 2026-11-01 against Riot's own "Products and Sets into 2027"
 // (playriftbound.com, 4 Aug 2026, re-read today) and riftbound.gg/legacy/.
 // Product contents and the US MSRPs are the US distributor sheet (PHD Games,
-// 11 Aug 2026), as on /legacy-preorders. Nothing here is guessed: the four
+// 11 Aug 2026), as on /legacy-preorders. Nothing here is guessed: the
 // unnamed Legends stay unnamed, and no price outside the US is given because
 // none has been announced.
 //
@@ -24,11 +24,11 @@ export interface LegacyLegend {
   slug: string;
   /** True for a Legend with no earlier Riftbound card (Vladimir, Singed). */
   newToGame?: boolean;
-  /** Where the chip links when the champion has no hub yet (a spoiler post). */
-  href?: string;
 }
 
-// Riot's eight, in Riot's order, then each of the "four more friends" as it is revealed — twelve in all.
+// Riot's eight, in Riot's order, then the first of the "four more friends":
+// Singed (Legend "Mad Chemist", Fury/Mind), shown on the Convergence Fest stage
+// on 13 Dec 2026. Twelve in all.
 export const LEGACY_LEGENDS_CONFIRMED: LegacyLegend[] = [
   { name: "Ashe", slug: "ashe" },
   { name: "Garen", slug: "garen" },
@@ -38,8 +38,7 @@ export const LEGACY_LEGENDS_CONFIRMED: LegacyLegend[] = [
   { name: "Lux", slug: "lux" },
   { name: "Tryndamere", slug: "tryndamere" },
   { name: "Vladimir", slug: "vladimir", newToGame: true },
-  // The first of the "four more friends": Legend "Mad Chemist", Convergence Fest stage reveal, 13 Dec 2026.
-  { name: "Singed", slug: "singed", newToGame: true, href: "/blog/riftbound-singed-legend-mad-chemist" },
+  { name: "Singed", slug: "singed", newToGame: true },
 ];
 export const LEGACY_LEGENDS_TOTAL = 12;
 export const LEGACY_LEGENDS_UNREVEALED = LEGACY_LEGENDS_TOTAL - LEGACY_LEGENDS_CONFIRMED.length;
@@ -121,7 +120,7 @@ export const LEGACY_FAQ: LegacyFaq[] = [
   },
   {
     q: "Which Legends are in Riftbound Legacy?",
-    a: "Nine of twelve are named: Ashe, Garen, Heimerdinger, Illaoi, Karma, Lux, Tryndamere and Vladimir from Riot's announcement, and Singed (Legend: Mad Chemist), shown at Convergence Fest on 13 December 2026. Three more are still to be revealed. Vladimir and Singed are the two with no earlier Riftbound card.",
+    a: "Riot has named nine of twelve: Ashe, Garen, Heimerdinger, Illaoi, Karma, Lux, Tryndamere, Vladimir and, since the Convergence Fest stage reveal on 13 December 2026, Singed (Legend: Mad Chemist). Three more are still to be revealed. Vladimir and Singed are the two with no earlier Riftbound card.",
   },
   {
     q: "What is different about Legacy booster packs?",

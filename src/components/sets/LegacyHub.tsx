@@ -118,14 +118,14 @@ export async function LegacyHub({ country }: { country: Country }) {
           {LEGACY_LEGENDS_UNREVEALED > 0 ? "Confirmed Legends" : "Legends"}
         </h3>
         {/* Each chip opens the champion's hub (/champions/<slug>): every card of
-            theirs across the sets already out, for seven of the nine. Vladimir
-            has none yet, so his chip searches instead; Singed's opens his spoiler post. */}
+            theirs across the sets already out. Vladimir and Singed have none yet,
+            so their chips search instead. */}
         <div className="mt-2 flex flex-wrap gap-2">
           {LEGACY_LEGENDS_CONFIRMED.map((legend) => (
             <Link
               key={legend.slug}
               id={legend.slug}
-              href={championBySlug(legend.slug) ? `/champions/${legend.slug}` : legend.href ?? `/browse?q=${encodeURIComponent(legend.name)}`}
+              href={championBySlug(legend.slug) ? `/champions/${legend.slug}` : `/browse?q=${encodeURIComponent(legend.name)}`}
               className="chip scroll-mt-header border border-gold/30 bg-gold/10 px-3 py-1.5 text-sm font-semibold text-gold transition-colors hover:border-gold hover:bg-gold/20"
             >
               {legend.name}
