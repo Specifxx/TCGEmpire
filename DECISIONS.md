@@ -28133,3 +28133,12 @@ comparison and the sealed price list (`lib/amazon-accessories.ts`, `components/A
 - Starts 16 Dec 02:00 UTC, after the MTG and Dex takeover tests that read RiftCompare as their control end. Worded as stocking
   stuffers until 26 Dec. The same picks moved above the price table on DexCompare and MTG Compare the same day.
 - Read 30 Dec: remove if under 20 clicks a week.
+
+## 2026-12-14: sequential A/B reads, and q1 (quiet paid links on MTG Compare)
+
+Owner, 14 Dec: "we can perhaps reduce our conversion time for these tests too". A test can now be marked `sequential` in
+`lib/earnings/experiments.ts` before it starts: from its 3rd full day the daily read calls it early when the deciding goal has 100+
+hits and p < 0.005; otherwise p < 0.04 decides at the end. Simulated with 13 daily looks (300 exposures an arm a day, 10% rate): 5.3%
+false calls when nothing differs (one look at 0.05 is 5%); a 30% lift is called in about 6 days, a 50% lift in about 4. Running tests
+keep the old rule (a rule is never changed mid-test). The first sequential test is MTG Compare's q1 (15-28 Dec, mtgcompare
+`lib/xp.ts`): quiet paid text links on product pages against a holdout, goal paid clicks per visit, buy as the guard.

@@ -17,6 +17,12 @@ import { valueCounts } from "./search-test";
 // decides: two-sided two-proportion test, p < 0.05 → the better arm ships to everyone; otherwise the control (arms[0]) stays. A goal
 // read on `first` (a return, `back`) is read XP_BACK_DAYS after the end. Guardrail only, while running: an arm with 300+ hits in the
 // deciding goal (both arms), 30%+ under the other at p < 0.01 → "STOP: switch it off" (protects money; it is not a win).
+//
+// SEQUENTIAL TESTS (owner, 2026-12-14: "we can perhaps reduce our conversion time for these tests"): a test marked `sequential`, fixed
+// before it starts, is looked at every day from its 3rd full day: 100+ hits in the deciding goal and p < SEQ_EARLY_P (0.005) calls it
+// early; otherwise at the end p < SEQ_FINAL_P (0.04) decides. Simulated (13 daily looks, 300 exposures an arm a day, 10% rate): 5.3%
+// false calls under no difference, the same as one look at 0.05; a 30% lift is called in about 6 days, a 50% lift in about 4.
+// Never switch a running test to sequential: the rule is the test's from its first day.
 
 export const EXPERIMENTS_KEY = "experiments";
 export type Area = "revenue" | "growth" | "retention";
@@ -41,7 +47,14 @@ export interface Experiment {
   /** First and last whole day (UTC) the test runs. */
   from: string;
   to: string;
+  /** Read every day from the 3rd full day with the early-call bound (SEQUENTIAL TESTS above); set before the test starts, never after. */
+  sequential?: boolean;
 }
+
+export const SEQ_EARLY_P = 0.005;
+export const SEQ_FINAL_P = 0.04;
+export const SEQ_FIRST_LOOK_DAYS = 3;
+export const SEQ_MIN_HITS = 100;
 
 export const BACK_DAYS = 14;
 
@@ -71,6 +84,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // Read from 15 Dec, not 8 Dec: until OP's 14 Dec release its "seen" was sent before Vercel Analytics existed and mostly dropped,
   // while the clicks were counted, so the first week's rates are not rates (OpCompare DECISIONS.md, 2026-12-11).
   { id: "op-sealed-buy", area: "growth", what: "OP sealed page: a large buy button (buy) vs Watch as the main action (watch)", sites: ["oc"], event: "sealed_buy", kit: false, arms: ["watch", "buy"], seen: "seen", goals: ["paid", "store"], from: "2026-12-15", to: "2026-12-27" },
+  // q1 (owner, 2026-12-14: "paid links in the most subtle of areas"; mtgcompare lib/xp.ts, components/QuietLinks.tsx): quiet paid text
+  // links on MTG product pages (jump-link chip, Quick facts line, About sentence) vs the holdout. The first sequential test.
+  { id: "q1", area: "revenue", what: "quiet paid text links on product pages (jump links, Quick facts, About) vs none", sites: ["mtg"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["paid", "buy", "tcg", "ebay"], from: "2026-12-15", to: "2026-12-28", sequential: true },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 
@@ -132,14 +148,16 @@ export function readExperiment(x: Experiment, data: ExperimentsData | null, toda
   const d = decide as ReturnType<typeof compare>;
   const ended = today > (x.goals[0] === "back" ? readUntil(x) : x.to);
   if (!d) return { parts, verdict: { kind: ended ? "no-call" : "running", line: ended ? `ended with no exposure in both arms: ${a} (control) stays` : "no exposure in both arms yet" } };
+  const win = d.rateB > d.rateA ? b : a;
+  if (!ended && x.sequential && today >= addDays(x.from, SEQ_FIRST_LOOK_DAYS) && decideHits >= SEQ_MIN_HITS && d.p < SEQ_EARLY_P)
+    return { parts, verdict: { kind: "call", arm: win, line: `EARLY CALL: ${win} wins on ${x.goals[0]} (p ${d.p.toFixed(4)} under the sequential bound ${SEQ_EARLY_P}); ${win === a ? "the control stays" : "ship it to everyone"}` } };
   if (!ended) {
     const low = d.rateA < d.rateB ? a : b;
     const ratio = Math.min(d.rateA, d.rateB) / Math.max(d.rateA, d.rateB || 1e-9);
     if (decideHits >= 300 && d.p < 0.01 && ratio <= 0.7) return { parts, verdict: { kind: "stop", arm: low, line: `STOP: arm ${low} is ${Math.round((1 - ratio) * 100)}% under at p ${d.p.toFixed(3)}; switch it off (guardrail, not a win)` } };
-    return { parts, verdict: { kind: "running", line: `running to ${x.to}; no verdict before the end` } };
+    return { parts, verdict: { kind: "running", line: x.sequential ? `running to ${x.to}; read daily from day ${SEQ_FIRST_LOOK_DAYS}, early call at p < ${SEQ_EARLY_P}` : `running to ${x.to}; no verdict before the end` } };
   }
-  if (d.p < 0.05) {
-    const win = d.rateB > d.rateA ? b : a;
+  if (d.p < (x.sequential ? SEQ_FINAL_P : 0.05)) {
     return { parts, verdict: { kind: "call", arm: win, line: `CALL: ${win} wins on ${x.goals[0]} (p ${d.p.toFixed(3)}); ship it to everyone` } };
   }
   return { parts, verdict: { kind: "no-call", line: `no difference on ${x.goals[0]} (p ${d.p.toFixed(3)}): ${a} (the control) stays` } };
