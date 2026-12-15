@@ -28228,3 +28228,15 @@ read that needed no browser (`scripts/premium-origins.ts`, `premium-origins.yml`
   back as its own allowed campaign (`checkout-recovery`): one email per account ever, 20-72 hours after an unpaid
   checkout, RiftCompare checkouts only (a sister member never visits riftcompare.com), now naming the Day and Week passes
   as the step down because no plan has a trial. Daily job `premium-checkout-recovery.yml`, watched by the ops monitor.
+
+## 2026-12-16 — One "last week to order for Christmas" email to registered accounts
+
+Bill asked on 14 Dec for a strong last-minute Christmas push, okayed emailing users without asking on 5 Dec, and the coordinator
+relayed the go-ahead for this send on 13 Dec. `src/lib/xmas-last-week-email.ts` sends ONE email per account through Brevo
+(campaign `xmas-last-week`, added to `MARKETING_ALLOWED`, the announcement footer and opt-out), run by
+`xmas-last-week-email.yml` (one batch of 280 a day, 16-21 Dec, under Brevo's 300 a day; the route refuses to send from 22 Dec).
+Content is dated, not live: the carriers' last send dates from `lib/xmas-delivery.ts` (worded as the carrier's dates, never a
+delivery promise) and five gifts with the cheapest in-stock independent store per market, read from TCG Prices' public store
+data on 15 Dec 16:50 UTC, plus the gift guides. Audience: registered accounts minus admins, seed personas, announcement and
+digest opt-outs; US first, then UK, AU and CA (nearest carrier deadline first); SG and EU accounts are skipped because there
+are no carrier dates or store read for them. A Counter row `xmaslw:<userId>` after each successful send makes reruns safe.
