@@ -1,0 +1,35 @@
+name: Premium origins
+
+# Read-only: where Premium payers came from and where the funnel loses people
+# (scripts/premium-origins.ts, Premium growth plan A20, 2026-12-15). Counts only:
+# no email, name, user id or customer id. Dispatch it for a fresh read; the counts are
+# also packed into the run's annotations, readable through the check-runs API.
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Look-back for checkout sessions and clicks"
+        default: "60"
+
+permissions:
+  contents: read
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - name: Read
+        env:
+          DATABASE_URL: ${{ secrets.RM12 || vars.RM12 }}
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          DAYS: ${{ inputs.days || '60' }}
+        run: npx tsx scripts/premium-origins.ts | tee -a "$GITHUB_STEP_SUMMARY"

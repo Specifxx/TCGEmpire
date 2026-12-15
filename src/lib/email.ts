@@ -85,7 +85,7 @@ export interface SendEmailExtras {
 // (/admin/premium-offer). Only that campaign is let through; the newsletter, digests, welcome, release-day,
 // win-back and checkout-recovery mail stay off (DECISIONS.md, 2026-11-22). It keeps its opt-out link,
 // List-Unsubscribe headers and the announcement opt-out list.
-export type MarketingCampaign = "premium-offer" | "watch-recap" | "premium-gift-pass" | "weekly-drop" | "premium-rise" | "watch-starter";
+export type MarketingCampaign = "premium-offer" | "watch-recap" | "premium-gift-pass" | "weekly-drop" | "premium-rise" | "watch-starter" | "checkout-recovery";
 // Bill, 2026-11-22 (decision card): "Yes, send it" for the one-off watchlist recap to dormant accounts.
 // Bill, 2026-11-27: "send like batches separately per website to all of these registered users who aren't premium … give them
 // like a 3-day pass" (lib/premium-gift-pass.ts; it stops sending by itself on 1 Dec 2026).
@@ -94,7 +94,9 @@ export type MarketingCampaign = "premium-offer" | "watch-recap" | "premium-gift-
 // Bill, 2026-12-08: the one-off "Premium rises on 1 January 2027" note to non-Premium members (lib/premium-rise-email.ts).
 // Bill, 2026-12-05: okays emailing users without asking; 2026-12-11 "what can we do about all these users": the one-off
 // "Pick one to watch" email to accounts that set up nothing (lib/watch-starter.ts, one per account, ever).
-export const MARKETING_ALLOWED: ReadonlySet<MarketingCampaign> = new Set(["premium-offer", "watch-recap", "premium-gift-pass", "weekly-drop", "premium-rise", "watch-starter"]);
+// 2026-12-15 (Premium growth plan, action A20; Bill's 2026-12-05 okay to email users): the one-time "your checkout is still
+// waiting" note to a signed-in RiftCompare member who opened Stripe checkout and left (12 of 23 checkouts in 60 days expired).
+export const MARKETING_ALLOWED: ReadonlySet<MarketingCampaign> = new Set(["premium-offer", "watch-recap", "premium-gift-pass", "weekly-drop", "premium-rise", "watch-starter", "checkout-recovery"]);
 
 // Bill, 2026-11-09: email is for accounts, billing and the alerts people asked for. Every promotional,
 // news or announcement send passes `marketing: true` and is refused here, whichever provider carries it.
@@ -1406,6 +1408,9 @@ const CHECKOUT_RECOVERY_TOOLS = [
   "Premium: Demand Finder, the cards players are searching for and opening most",
 ];
 
+/** The one-off passes (Bill, 2026-12-11): the low-commitment step now that no plan has a trial. Never renews. */
+export const RECOVERY_PASS_LINE = "A one-off Day Pass is US$0.99 (a Week Pass US$2.99), and it never renews.";
+
 function checkoutRecoveryFooter(name: string): string {
   return `<tr><td style="padding:16px 32px 26px;border-top:1px solid #233047;font-size:12px;color:#6b7585">
     You're getting this once because you started RiftCompare ${name} checkout. We won't send it again.<br/>
@@ -1453,7 +1458,10 @@ export function buildCheckoutRecoveryEmail(
     <tr><td style="padding:4px 32px 8px;font-size:14px;line-height:1.6;color:#b8c0cc">
       <ul style="margin:8px 0;padding-left:20px;color:#e6ebf2">${toolList}</ul>
     </td></tr>
-    <tr><td style="padding:4px 32px 24px"><a href="${SITE_URL}/premium?src=recovery" style="display:inline-block;background:#1ea65c;color:#1e3043;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px">Finish setting up ${name}</a></td></tr>`;
+    <tr><td style="padding:4px 32px 8px"><a href="${SITE_URL}/premium?src=recovery" style="display:inline-block;background:#1ea65c;color:#1e3043;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px">Finish setting up ${name}</a></td></tr>
+    <tr><td style="padding:4px 32px 24px;font-size:13px;line-height:1.6;color:#9aa4b2">
+      Not ready for a plan? ${RECOVERY_PASS_LINE} <a href="${SITE_URL}/premium?tab=passes&src=recovery" style="color:#9aa4b2;text-decoration:underline">See the passes</a>.
+    </td></tr>`;
   return {
     subject:
       trialDays > 0
@@ -1474,7 +1482,7 @@ export async function sendCheckoutRecoveryEmail(
   trialFeeCents = 0,
 ): Promise<boolean> {
   const { subject, html } = buildCheckoutRecoveryEmail(trialDays, fromLine, tier, trialFeeCents);
-  return sendEmail(to, subject, html, { marketing: true, unsubUrl: `${SITE_URL}/profile#email` });
+  return sendEmail(to, subject, html, { marketing: true, campaign: "checkout-recovery", unsubUrl: `${SITE_URL}/profile#email` });
 }
 
 // ─── Welcome email to a new account (one-time) ────────────────────────────────
