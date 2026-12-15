@@ -59,7 +59,8 @@ export async function POST(req: Request) {
       country: a.country,
       phone: a.phone ?? undefined,
       note: a.note ?? undefined,
-    }, { spotlightName: spotlightName ?? undefined, spotlightHidden: b?.hideName === true, contactEmail: contactEmail ?? undefined });
+    }, { spotlightName: spotlightName ?? undefined, // Shown only when the winner ticks "Yes, show my first name" (owner, 2026-12-15); an older form's "hide" box still hides.
+      spotlightHidden: b?.hideName === true || b?.showName !== true, contactEmail: contactEmail ?? undefined });
     if (!r.ok) return NextResponse.json({ error: r.error }, { status: r.status, headers: noStore });
     return NextResponse.json({ ok: true, prize: g.prize }, { headers: noStore });
   } catch (e) {

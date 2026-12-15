@@ -2132,13 +2132,8 @@ html[data-pab1="b"] .pab1-b { display: block; }
     padding: 0.375rem 0.875rem;
     white-space: nowrap;
   }
-  /* The popular cards come before the giveaway: the same blocks, the phone's order only (the page is already a flex column). */
-  .home-flow > .home-give {
-    order: 1;
-  }
-  .home-flow > .home-shelf ~ * {
-    order: 2;
-  }
+  /* The open giveaway stays right under the hero on phones too (owner, 2026-12-15: "I didn't see it on the homepage anymore"); it
+     used to drop below the popular cards here. The rest keep their order. */
 }
 
 /* empire-v2:start — "Ledger", the Empire design language v2 (2026-11-27; the project's design-system/README.md).

@@ -1,3 +1,4 @@
+import { GiveawayHomeBanner } from "@/components/giveaway/GiveawayHomeBanner";
 import Link from "next/link";
 import { getPopularCards } from "@/lib/cheapest-cards";
 import { getHomeStats } from "@/lib/home-stats";
@@ -101,6 +102,10 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
         freshnessAt={freshnessAt}
         region={{ code: region, adjective: info.adjective }}
       />
+
+      {/* The giveaway, right under the hero as on "/" (owner, 2026-12-15): Australian, UK, Canadian, EU and Singapore visitors land on
+          their region's home, which never had it, so the owner could not see it on his phone or computer. */}
+      <GiveawayHomeBanner />
 
       {/* A featured eBay listing, until it ends, as on "/" (owner, 2026-11-07). */}
       <HomeFeaturedListing />

@@ -40,7 +40,7 @@ export default async function GiveawayAdminPage() {
       // The winners' shared posts (lib/giveaway.ts SHARE_POINTS): any taken on trust is checked by hand before the prize is posted.
       const shares = draws.length
         ? await prisma.giveawayShare
-            .findMany({ where: { giveaway: g.key, userId: { in: draws.map((d) => d.winnerId) }, status: { in: ["ok", "trust"] } }, select: { userId: true, url: true, status: true } })
+            .findMany({ where: { giveaway: g.key, userId: { in: draws.map((d) => d.winnerId) }, status: { in: ["ok", "trust"] } }, select: { userId: true, url: true, status: true, kind: true } })
             .catch(() => [])
         : [];
       return { g, state: giveawayState(g, now), rows, draws, claim, shares };
@@ -179,7 +179,9 @@ export default async function GiveawayAdminPage() {
                         <span className="block opacity-60">drand round {d.drandRound}, drawn {when(d.drawnAt)}</span>
                         {shares.filter((x) => x.userId === d.winnerId).map((x) => (
                           <span key={x.url} className="block">
-                            Shared post ({x.status === "trust" ? "check by hand before posting the prize: a fake one voids the win" : "read and linked us"}):{" "}
+                            {x.kind === "follow"
+                              ? "Says they follow @tcgprices.app (check this account is in the follower list before posting the prize; not following = redraw): "
+                              : `Shared post (${x.status === "trust" ? "check by hand before posting the prize: a fake one voids the win" : "read and linked us"}): `}
                             <a href={x.url} rel="noopener noreferrer nofollow" target="_blank" className="underline">{x.url}</a>
                           </span>
                         ))}

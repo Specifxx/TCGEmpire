@@ -28189,3 +28189,28 @@ every table (`probe-databases`, which prints every project's transfer, compute h
 gate in `package.json` and `tests/ops-wiring.test.ts`. RM6 is the rollback. At 11.5 hours a day any free project lasts under nine
 days, so RM12 runs to about 24 Dec: either the next rested project then, or a smaller fixed compute size, or the paid plan (owner's
 call). Never read "transfer is fine" as "the database is fine": check both numbers.
+
+## 2026-12-15 — Giveaways: ticket multipliers, the giveaway back on every home, a network winners hub
+
+Owner (15 Dec): the giveaway was gone from the homepage on phone and computer; the next one (Lee Sin, Centered) must be on the front page;
+"being a member only gives you a minimum amount of tickets ... daily check-in ... referring a friend 5 times the value ... premium 20
+times ... following us on Instagram 2 times ... joining our Discord 3 times ... sharing our page on your Instagram 6 times"; and one
+central place with all our winners, linking every site's giveaway, with winners sharing on social.
+
+- **Why it vanished:** visitors in Australia, the UK, Canada, the EU and Singapore are sent to their region home (`/au` …), and
+  `RegionHome` never had `GiveawayHomeBanner`; on phones a CSS `order` rule also pushed it below the popular cards on `/`. Both fixed;
+  the banner is bigger and lists the multipliers.
+- **Weights** (`ROUND_WEIGHTS`, `weightsOf`): base = being a member (10). Check-in stays the published streak (1 to 10 a day, so at most
+  1x a day). Instagram follow 20, Discord 30, friend 50 (star friend still 100), Instagram post or reel 60 (other platforms 20, three
+  platforms at most), Premium 200 in all. December's rounds keep `DEC_WEIGHTS`, so their draws re-check exactly. Every number went up or
+  is new, none went down, so changing the Feb rounds 11 hours after they opened takes nothing from anyone (the rules say so).
+- **No purchase necessary stays:** Premium's 20x is the same 190 bonus every free account gets by watching a price or claiming it.
+  A paid-only 20x would make the draw a lottery (10 Dec note).
+- **Verification, honestly:** Discord is proved by the hub's signed /giveaway code (unchanged). Instagram gives no way to read followers
+  or most posts, so the follow is the entrant's word (their handle, one handle to one entry a round, a `GiveawayShare` row of kind
+  `follow`) and an Instagram share is a post or reel link taken on trust; both are checked by hand on the winner in /admin/giveaway
+  before the prize is posted, and a false one voids the win. Stories are refused: they vanish in a day.
+- **Winners hub:** `/giveaway/winners` (new, additive) shows every site's winners and every open giveaway, from `/api/giveaway/winners`
+  (now with `siteName`, `giveawayUrl` and `open`). A winner is named only after they claim and tick "Yes, show my first name"; before,
+  "Winner drawn · prize on its way" with the prize and site. The owner asked for links to all the sites: they sit on this one page only,
+  `rel="nofollow"`, never a block on every page (the network one-footer-link rule).

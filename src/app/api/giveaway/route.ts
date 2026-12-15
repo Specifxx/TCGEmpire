@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 // RiftCompare's own giveaway entry box (lib/giveaway.ts, lib/giveaway-server.ts). Per user, uncached, select-limited: the static
 // /giveaway page asks this after mount, so the page itself never reads a cookie. GET is the account's points; POST
-// { action: enter | checkin | claim-bonus | show-name } acts and answers the same. Sister sites use /api/sister-giveaway.
+// { action: enter | checkin | claim-bonus | show-name | discord | share | ig-follow } acts and answers the same. Sister sites use /api/sister-giveaway.
 const noStore = { "Cache-Control": "no-store" };
 
 function pick(key: string | null | undefined): Giveaway | null {
@@ -46,13 +46,13 @@ export async function POST(req: Request) {
   if (!user) return NextResponse.json({ error: "Sign in to enter." }, { status: 401, headers: noStore });
   const rl = rateLimit(`giveaway:${user.id}`, 30, 60 * 60_000);
   if (!rl.ok) return tooManyRequests(rl.retryAfter);
-  const body = (await req.json().catch(() => null)) as { giveaway?: unknown; action?: unknown; showName?: unknown; discordCode?: unknown; shareUrl?: unknown } | null;
+  const body = (await req.json().catch(() => null)) as { giveaway?: unknown; action?: unknown; showName?: unknown; discordCode?: unknown; shareUrl?: unknown; igHandle?: unknown } | null;
   const g = pick(typeof body?.giveaway === "string" ? body.giveaway : null);
   if (!g) return NextResponse.json({ error: "No such giveaway." }, { status: 404, headers: noStore });
   // Older pages posted no action: that was an entry.
   const action = body?.action ?? (typeof body?.showName === "boolean" ? "show-name" : "enter");
   try {
-    const r = await giveawayAction(g, account(user), action, { showName: body?.showName, site: null, discordCode: body?.discordCode, shareUrl: body?.shareUrl });
+    const r = await giveawayAction(g, account(user), action, { showName: body?.showName, site: null, discordCode: body?.discordCode, shareUrl: body?.shareUrl, igHandle: body?.igHandle });
     if (!r.ok) return NextResponse.json({ error: r.error }, { status: r.status, headers: noStore });
     if (r.first) await milestone(g);
     return NextResponse.json({ ok: true, ...(await myGiveaway(g, account(user), isGiveawayTeamEmail, SITE_URL)) }, { headers: noStore });
