@@ -1,3 +1,4 @@
+import { ShareButton } from "@/components/ShareButton";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -138,6 +139,7 @@ export default async function SealedProductPage({ params }: { params: { slug: st
           Every store we track that lists the {g.name}, cheapest in-stock first, with eBay and TCGplayer
           {listedIn > 1 ? `, in your market (we track it in ${listedIn} markets).` : "."}
         </p>
+        <ShareButton className="mt-2" name={g.name} medium="sealed" />
         {answer && answer.rows.length > 0 && (
           <details className="mt-2 max-w-xl text-sm">
             <summary className="cursor-pointer text-slate-300 hover:text-white">

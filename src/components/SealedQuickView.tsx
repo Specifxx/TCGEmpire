@@ -263,7 +263,7 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
   // In stock), the cheapest TOP_STORES open stores and "Show all N". eBay, TCGplayer and Amazon above are untouched. Every row stays in
   // the server HTML; a folded one carries the `hidden` utility, so the page's content and Product markup are unchanged.
   const view = source === "sealed-page" && folds(storeRows.length)
-    ? applyFilter(storeRows.map((l) => ({ l, name: l.retailerName, host: l.retailer, open: offerStock(l) === "open", ship: null, cents: l.priceCents })), filter, expanded)
+    ? applyFilter(storeRows.map((l) => ({ l, name: l.retailerName, host: l.retailer, open: offerStock(l) === "open", ship: null, cents: l.priceCents, price: fmt(l.priceCents) })), filter, expanded)
     : null;
   const visible = view ? new Set(view.shown.map((r) => r.l)) : null;
   const range = view ? openRange(storeRows.filter((l) => offerStock(l) === "open").map((l) => ({ open: true, cents: l.priceCents, price: fmt(l.priceCents) }))) : null;

@@ -31,7 +31,7 @@ export function useRowFilter(): { filter: RowFilter; setFilter: (f: RowFilter) =
 }
 
 /** Once a visit per tool. */
-export function rowsTool(a: "all" | "find" | "stock" | "free" | "closed"): void {
+export function rowsTool(a: "all" | "find" | "stock" | "free" | "ceiling" | "closed"): void {
   try {
     const key = `rows_tool:${a}`;
     if (window.sessionStorage.getItem(key)) return;
@@ -45,6 +45,14 @@ export function rowsTool(a: "all" | "find" | "stock" | "free" | "closed"): void 
 /** The bar above the store rows: find a store, In stock, Free shipping, and the count. Same height in every state (no layout shift). */
 export function RowTools({ filter, setFilter, view, total, preorder, range, stockChip = true }: { filter: RowFilter; setFilter: (f: RowFilter) => void; view: Shown<unknown>; total: number; preorder: boolean; range: OpenRange | null; /** false where every row is in stock already (the card page lists sold-out stores apart) */ stockChip?: boolean }) {
   const id = useId();
+  const steps = view.steps ?? [];
+  const ceiling = view.applied.maxCents;
+  const index = ceiling ? steps.findIndex(s => s.cents === ceiling) : steps.length - 1;
+  const [editing, setEditing] = useState(false);
+  function choose(i: number) {
+    setFilter({ ...filter, maxCents: i === steps.length - 1 ? undefined : steps[i].cents });
+    rowsTool("ceiling");
+  }
   const chip = (on: boolean, label: string, onClick: () => void, disabled = false) => (
     <button type="button" aria-pressed={on} disabled={disabled} onClick={onClick} className={`inline-flex min-h-9 items-center gap-1 whitespace-nowrap rounded-full border px-3 text-xs font-semibold disabled:opacity-50 ${on ? "border-brand-400 bg-brand-400/15 text-white" : "border-ink-700 text-slate-400 hover:border-brand-400/60 hover:text-white"}`}>
       {on && (
@@ -91,9 +99,28 @@ export function RowTools({ filter, setFilter, view, total, preorder, range, stoc
             rowsTool("free");
           })}
       </div>
+      {steps.length > 1 && (
+        <button type="button" className="ce-limit" aria-expanded={editing} aria-controls={id + "-limit"}
+          onClick={() => setEditing(!editing)} data-active={!!ceiling}>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+            <path d="M2 6h4m4 0h8M2 14h8m4 0h4"/><circle cx="8" cy="6" r="2"/><circle cx="12" cy="14" r="2"/>
+          </svg>
+          {ceiling ? "Up to " + steps[index].price : "Max price"}
+        </button>
+      )}
       <p className="tabular w-full text-xs text-slate-400 sm:ml-auto sm:w-auto" aria-live="polite">
         {countLabel(view, preorder, range)}
       </p>
+      {steps.length > 1 && <div className="ce-price-control" id={id + "-limit"} hidden={!editing}>
+        <div className="ce-control-title">
+          <label htmlFor={id + "-range"}>Item price before shipping</label>
+          <button type="button" onClick={() => choose(steps.length - 1)} disabled={!ceiling}>Reset</button>
+        </div>
+        <input id={id + "-range"} type="range" min={0} max={steps.length - 1} value={index}
+          aria-valuetext={ceiling ? "Up to " + steps[index].price : "All prices"}
+          onChange={e => choose(Number(e.currentTarget.value))}/>
+        <div className="ce-ticks"><span>{steps[0].price}</span><span>{steps[steps.length - 1].price}</span></div>
+      </div>}
     </div>
   );
 }
@@ -122,7 +149,7 @@ export function RowFold({
     lines.push(
       <p key="none" className="text-sm text-slate-400">
         No store matches{filter.q.trim() ? <> &ldquo;{filter.q.trim()}&rdquo;</> : null}.{" "}
-        <button type="button" className="font-semibold text-white underline underline-offset-2" onClick={() => setFilter({ ...filter, q: "", free: false })}>
+        <button type="button" className="font-semibold text-white underline underline-offset-2" onClick={() => setFilter({ ...filter, q: "", free: false, maxCents: undefined })}>
           Clear
         </button>
       </p>,
@@ -144,7 +171,7 @@ export function RowFold({
         <Chev />
       </button>,
     );
-  } else if (expanded && view.matches > 0) {
+  } else if (expanded && !view.applied.maxCents && !filter.q && !view.applied.free && view.matches > 0) {
     lines.push(
       <button
         key="fewer"

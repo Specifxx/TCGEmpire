@@ -26,6 +26,7 @@ export interface RowFilter {
   stock: boolean;
   /** Free shipping only (measured by the store's own checkout). */
   free: boolean;
+  maxCents?: number;
 }
 
 export const DEFAULT_FILTER: RowFilter = { q: "", stock: true, free: false };
@@ -38,6 +39,8 @@ export interface FilterableRow {
   ship?: { max: number } | null;
   /** The item price, to keep the cheapest open store in a folded list (review, 2026-12-09). */
   cents?: number;
+  price?: string;
+  currency?: string;
 }
 
 export const folds = (stores: number): boolean => stores >= FOLD_FROM;
@@ -53,7 +56,24 @@ export function norm(s: string): string {
 
 const freeShip = (r: FilterableRow): boolean => r.ship != null && r.ship.max === 0;
 
+export interface PriceStep { cents: number; price: string; count: number }
+
+// Snap to real in-stock prices. Only compare like currencies, never delivery estimates.
+export function priceSteps(rows: readonly FilterableRow[]): PriceStep[] {
+  const live = rows.filter(r => r.open && r.cents && r.cents > 0);
+  if (live.length < 3 || new Set(live.map(r => r.currency)).size > 1) return [];
+  const steps = new Map<number, PriceStep>();
+  for (const r of live) {
+    if (!r.price || !r.cents) return [];
+    const step = steps.get(r.cents) ?? { cents: r.cents, price: r.price, count: 0 };
+    step.count++;
+    steps.set(r.cents, step);
+  }
+  return steps.size > 1 ? [...steps.values()].sort((a,b) => a.cents - b.cents) : [];
+}
+
 export interface Shown<T> {
+  steps?: PriceStep[];
   /** The store rows drawn, in the given (ranked) order. */
   shown: T[];
   /** Matching rows behind "Show all" (0 when unfolded or nothing hidden). */
@@ -88,14 +108,16 @@ export function applyFilter<T extends FilterableRow>(rows: readonly T[], f: RowF
   const open = rows.filter((r) => r.open).length;
   const anyFree = rows.some(freeShip);
   const applied: RowFilter = { q: f.q, stock: f.stock && open > 0, free: f.free && anyFree };
+  const steps = priceSteps(rows);
+  if (steps.some(s => s.cents === f.maxCents)) applied.maxCents = f.maxCents;
   const q = norm(applied.q);
-  const matching = rows.filter((r) => (!applied.stock || r.open) && (!applied.free || freeShip(r)) && (!q || norm(r.name).includes(q) || norm(r.host).includes(q)));
+  const matching = rows.filter((r) => (!applied.maxCents || (r.cents != null && r.cents > 0 && r.cents <= applied.maxCents)) && (!applied.stock || r.open) && (!applied.free || freeShip(r)) && (!q || norm(r.name).includes(q) || norm(r.host).includes(q)));
   const closedHidden = applied.stock ? rows.length - open : 0;
   // A search or a free-shipping filter shows every match; the plain list folds at TOP_STORES.
-  const narrowed = q !== "" || applied.free;
+  const narrowed = q !== "" || applied.free || !!applied.maxCents;
   const fold = folds(rows.length) && !expanded && !narrowed;
   const shown = fold ? withCheapest(matching, TOP_STORES) : matching;
-  return { shown, hidden: matching.length - shown.length, matches: matching.length, open, closedHidden, anyFree, applied };
+  return { ...(steps.length ? { steps } : {}), shown, hidden: matching.length - shown.length, matches: matching.length, open, closedHidden, anyFree, applied };
 }
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
@@ -116,7 +138,7 @@ export function closedLabel(n: number): string {
  * the dearer rows are folded); "12 matches" while a search or filter narrows the list.
  */
 export function countLabel(s: Pick<Shown<unknown>, "matches" | "applied">, preorder: boolean, range: OpenRange | null): string {
-  if (norm(s.applied.q) || s.applied.free) return `${plural(s.matches, "match", "matches")}`;
+  if (norm(s.applied.q) || s.applied.free || s.applied.maxCents) return `${plural(s.matches, "match", "matches")}`;
   if (!range) return preorder ? "None available now" : "None in stock now";
   return `${range.n} ${preorder ? "available" : "in stock"} · ${range.n === 1 ? range.low : `${range.low} to ${range.high}`}`;
 }

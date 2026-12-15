@@ -400,7 +400,7 @@ export function CardPriceComparison({
   const { filter, setFilter, expanded, setExpanded } = useRowFilter();
   const anchor = useAnchor();
   const view = folds(rest.length)
-    ? applyFilter(rest.map((p) => ({ p, name: p.retailerName, host: p.retailer, open: true, ship: p.ship != null ? { max: p.ship } : null, cents: p.priceCents })), filter, expanded)
+    ? applyFilter(rest.map((p) => ({ p, name: p.retailerName, host: p.retailer, open: true, ship: p.ship != null ? { max: p.ship } : null, cents: p.priceCents, price: fmt(p.priceCents) })), filter, expanded)
     : null;
   const visible = view ? new Set(view.shown.map((r) => r.p)) : null;
   // A folded row is drawn but not shown: the `hidden` utility (display: none) wins over the row's `flex`, and the row stays in the HTML.
