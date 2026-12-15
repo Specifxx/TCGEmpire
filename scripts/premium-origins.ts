@@ -25,10 +25,25 @@ const DAY = 86_400_000;
 const now = Date.now();
 const since = now - DAYS * DAY;
 
+const lines: string[] = [];
 function out(line: string) {
   console.log(line);
-  // Annotations survive where a run's log cannot be read; keep each one short.
-  console.log(`::notice title=premium-origins::${line.replace(/\n/g, " ")}`);
+  lines.push(line.replace(/\n/g, " "));
+}
+// Annotations survive where a run's log cannot be read. GitHub keeps 10 a step, so
+// the lines are packed into at most 9 notices of about 3,500 characters each.
+function flushNotices() {
+  const packs: string[] = [];
+  let cur = "";
+  for (const l of lines) {
+    if (cur && cur.length + l.length > 3500) {
+      packs.push(cur);
+      cur = "";
+    }
+    cur += (cur ? " || " : "") + l;
+  }
+  if (cur) packs.push(cur);
+  packs.slice(0, 9).forEach((p, i) => console.log(`::notice title=premium-origins ${i + 1}::${p}`));
 }
 
 function bump(m: Map<string, number>, k: string, by = 1) {
@@ -203,6 +218,7 @@ async function payers(paying: Stripe.Subscription[]) {
 async function main() {
   if (!stripeEnabled()) {
     out("STRIPE_SECRET_KEY not set");
+    flushNotices();
     return;
   }
   const paying = await subscriptions();
@@ -214,6 +230,7 @@ async function main() {
     out(`DB read failed: ${(e as Error).message.slice(0, 120)}`);
   }
   await prisma.$disconnect();
+  flushNotices();
 }
 
 main().catch((e) => {
