@@ -112,3 +112,11 @@ test("back in stock is free for everyone (owner, 2026-11-18): no Premium gate on
   assert.match(m.text, /back in stock/);
   assert.doesNotMatch(m.text, /or less/);
 });
+
+test("backing out restores the chosen plan on the same sister site", () => {
+  const sub = read("src/app/api/sister-premium/checkout/route.ts");
+  const pass = read("src/app/api/sister-premium/pass/route.ts");
+  assert.ok(sub.includes('cancel: `${site.url}/premium?plan=${plan}`'));
+  assert.ok(pass.includes('cancelUrl: `${site.url}/premium?plan=passes`'));
+  for (const source of [sub, pass]) assert.ok(source.includes('`${site.url}/premium?welcome=1`'));
+});

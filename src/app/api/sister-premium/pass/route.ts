@@ -54,7 +54,7 @@ export async function POST(req: Request) {
         siteKey: site.key,
         billedBy: billedByLine(brand),
         successUrl: `${site.url}/premium?welcome=1`,
-        cancelUrl: `${site.url}/premium`,
+        cancelUrl: `${site.url}/premium?plan=passes`,
       }),
     )
       .catch(async (e: unknown) => {

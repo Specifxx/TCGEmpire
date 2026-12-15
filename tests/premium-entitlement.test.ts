@@ -26,7 +26,7 @@ import {
 // at source level, DB-free.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
+const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8").replace(/\r\n/g, "\n");
 // Source-text assertions are about EMITTED CODE, not prose: the webhook's own
 // comments name the removed Stripe fields to explain the hazard, and those
 // comments must not trip the very check that enforces avoiding the fields —

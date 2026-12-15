@@ -60,7 +60,7 @@ export async function POST(req: Request) {
           return { name: b.name, sister: b.sister, billedBy: billedByLine(b) };
         })(),
         adaptivePricing,
-        returnUrls: { success: `${site.url}/premium?welcome=1`, cancel: `${site.url}/premium` },
+        returnUrls: { success: `${site.url}/premium?welcome=1`, cancel: `${site.url}/premium?plan=${plan}` },
       });
     let session: Stripe.Checkout.Session;
     try {
