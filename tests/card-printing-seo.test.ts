@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-import { cardTitle, cardMetaDescription, titleFits, TITLE_MAX } from "../src/lib/card-seo";
+import { singleCardTotal, cardTitle, cardMetaDescription, titleFits, TITLE_MAX } from "../src/lib/card-seo";
 import { shortCardName, cardDisplayName } from "../src/lib/card-name";
 import {
   buildCardNarrative,
@@ -422,4 +422,19 @@ test("cardDisplayName is untouched — the H1, Product name and eBay query ride 
     cardDisplayName("Shen, Eye of Twilight", { rarity: "Showcase", collectorNumber: "193*/166" }),
     "Shen, Eye of Twilight (Showcase, Signature)"
   );
+});
+
+test("low-price snippets quote one copy only when postage dominates and all tied low listings agree", () => {
+  const row = (shippingCents: number | null, priceCents = 17) => ({ priceCents, shippingCents });
+  assert.equal(singleCardTotal(17, [row(149), row(149), row(null, 18)]), 166);
+  for (const offers of [[], [row(null)], [row(0)], [row(17)], [row(149), row(null)], [row(149), row(99)], [row(149), row(0, 15)], [row(149, 18)]]) {
+    assert.equal(singleCardTotal(17, offers), null);
+  }
+  assert.equal(singleCardTotal(100, [row(149, 100)]), null);
+  const lead = { from: "US$0.17", stores: 33, facts: "Chaos Uncommon spell" };
+  const input = { ...DESC, displayName: "Stacked Deck", identCode: "OGN 183/298", kind: "base" as const, textBit: null };
+  const d = cardMetaDescription({ ...input, priceLead: { ...lead, withPostage: "US$1.66" } });
+  assert.ok(d.includes("OGN 183/298") && d.includes("US$0.17, or US$1.66 with postage for one copy"));
+  assert.ok(d.includes("33 US stores") && d.length <= 155);
+  assert.ok(!cardMetaDescription({ ...input, priceLead: lead }).includes("postage"));
 });

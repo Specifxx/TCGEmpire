@@ -239,7 +239,18 @@ export interface CardDescriptionInput {
   /** Priced cards (2026-10-23 CTR pass): lead with the price instead of the
    *  rules text. `from` is the formatted baseline low, `facts` the "Calm Epic
    *  gear" stat line. */
-  priceLead?: { from: string; stores: number; facts: string };
+  priceLead?: { from: string; stores: number; facts: string; withPostage?: string };
+}
+
+/** One card, before tax. Omit the total if the baseline is stale or if
+ * tied lows disagree about shipping, including an unknown charge. */
+export function singleCardTotal(low: number, listings: { priceCents: number; shippingCents: number | null }[]): number | null {
+  if (!Number.isSafeInteger(low) || low <= 0 || low >= 100) return null;
+  if (listings.some((row) => row.priceCents < low)) return null;
+  const lowest = listings.filter((row) => row.priceCents === low);
+  const postage = lowest[0]?.shippingCents;
+  if (postage == null || !Number.isSafeInteger(postage) || postage <= low) return null;
+  return lowest.every((row) => row.shippingCents === postage) ? low + postage : null;
 }
 
 /**
@@ -273,7 +284,9 @@ export function cardMetaDescription(input: CardDescriptionInput): string {
   if (input.priceLead) {
     const { from, stores, facts } = input.priceLead;
     const printing = special ? `, the ${PRINTING_PROSE[kind]} printing` : "";
-    description = `${displayName} price: from ${from} at ${stores} ${stores === 1 ? "store" : "stores"}, cheapest first, in six markets. ${facts}${printing}, Riftbound ${identCode}. Updated daily.`;
+    description = input.priceLead.withPostage
+      ? `${displayName} (Riftbound ${identCode}) from ${from}, or ${input.priceLead.withPostage} with postage for one copy. In stock at ${stores} US ${stores === 1 ? "store" : "stores"}. ${facts}${printing}.`
+      : `${displayName} price: from ${from} at ${stores} ${stores === 1 ? "store" : "stores"}, cheapest first, in six markets. ${facts}${printing}, Riftbound ${identCode}. Updated daily.`;
   } else if (textBit) {
     description = special
       ? `${displayName} — ${statBit}, the ${PRINTING_PROSE[kind]} printing (Riftbound ${identCode}). ${textBit} ${priceBit}`

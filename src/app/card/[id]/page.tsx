@@ -24,7 +24,7 @@ import { clampText, formatMoney, normalizeSearch } from "@/lib/format";
 import { effectiveShippingCents, shippingPolicyUrl } from "@/lib/retailers";
 import { affiliateUrl, ebayLabel, ebaySearchUrl, riftboundEbayQuery } from "@/lib/affiliate";
 import { cardCredentials, cardDisplayName, cardSearchName, shortCardName } from "@/lib/card-name";
-import { cardTitle, cardMetaDescription } from "@/lib/card-seo";
+import { singleCardTotal, cardTitle, cardMetaDescription } from "@/lib/card-seo";
 import { aliasesForSlug } from "@/lib/content/card-aliases";
 import { CardTile } from "@/components/CardTile";
 import { cardTileSelect, trimTileArtFallback } from "@/lib/cards";
@@ -136,7 +136,7 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
       // snippet is the CTR lever this vertical runs on. Rows are unique per
       // [retailer, condition, isFoil], so count DISTINCT retailers or one store's
       // NM + foil listings would read as "2 stores".
-      retailerPrices: { where: { country: DEFAULT_COUNTRY, inStock: true }, select: { retailer: true } },
+      retailerPrices: { where: { country: DEFAULT_COUNTRY, inStock: true }, select: { retailer: true, priceCents: true, shippingCents: true } },
     } as Record<string, unknown>,
   }) as (Record<string, unknown> & {
     id: string;
@@ -144,7 +144,7 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
     variant: string | null; isPromo: boolean; rarity: string; type: string; domain: string;
     description: string | null;
     tags: string | null;
-    retailerPrices: { retailer: string }[];
+    retailerPrices: { retailer: string; priceCents: number; shippingCents: number | null }[];
   }) | null;
   if (!card) return notFoundMetadata("Card");
 
@@ -263,6 +263,11 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   // was handed the raw `card`, whose metadata query selects nothing that
   // Signature/Overnumbered/Crystal Rose are derived from, so it answered "base"
   // for all three. printingFieldsFrom() is now the single derivation.
+  // Use only real, in-stock US offers already selected above. No extra query.
+  const total = hasPrice && DEFAULT_COUNTRY === "US" && lowestCents! < 100
+    ? singleCardTotal(lowestCents!, card.retailerPrices.filter((r) => !isFallbackRetailer(r.retailer))
+        .map((r) => ({ priceCents: r.priceCents, shippingCents: effectiveShippingCents(r.shippingCents) })))
+    : null;
   const description = cardMetaDescription({
     displayName,
     identCode,
@@ -274,7 +279,7 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
     priceBit,
     aliases,
     ...(hasPrice
-      ? { priceLead: { from: fmtBaselineMoney(lowestCents!), stores, facts: `${card.domain} ${card.rarity} ${card.type.toLowerCase()}` } }
+      ? { priceLead: { from: fmtBaselineMoney(lowestCents!), ...(total != null ? { withPostage: fmtBaselineMoney(total) } : {}), stores, facts: `${card.domain} ${card.rarity} ${card.type.toLowerCase()}` } }
       : {}),
   });
 
