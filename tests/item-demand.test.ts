@@ -36,3 +36,19 @@ test("buy_click fallback: clicks keyed by the page's slug, every region summed",
   const m = slugCounts(new Map([["/us/p/star-trek-play-booster-box", 85], ["/ca/p/star-trek-play-booster-box", 5], ["/us/p/x/extra", 9], ["/us/sealed", 4], ["/us/p/", 2]]), "/p/");
   assert.deepEqual([...m], [["star-trek-play-booster-box", 90]]);
 });
+
+test("tech clicks combine regional product paths without counting categories or brands", async () => {
+  const { techClicks } = await import("../src/lib/analytics/item-demand");
+  assert.deepEqual([...techClicks(new Map([
+    ["/graphics-cards/card-a", 3], ["/uk/graphics-cards/card-a/", 2], ["/us/graphics-cards", 99],
+    ["/ca/brands/apple", 4], ["/phones/a/reviews", 8], ["/sg/phones/b", 1],
+  ]))], [["card-a", 5], ["b", 1]]);
+});
+
+test("Rift and Wargame product routes yield their homepage keys", async () => {
+  const { slugCounts, routeFragments } = await import("../src/lib/analytics/item-demand");
+  const rows = new Map([["/us/p/42", 1], ["/card/name-id", 3], ["/sealed/legacy", 4], ["/browse", 9]]);
+  const keys = (site: string) => routeFragments(DEMAND_ROUTES[site]).flatMap(f => [...slugCounts(rows, f)]);
+  assert.deepEqual(keys("rc"), [["name-id", 3], ["legacy", 4]]);
+  assert.deepEqual(keys("wgc"), [["42", 1]]);
+});

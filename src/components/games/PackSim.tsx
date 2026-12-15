@@ -197,6 +197,16 @@ export function PackSim({ sets }: { sets: { code: string; name: string }[] }) {
                 source. Curious whether opening actually beats buying?{" "}
                 <Link href="/tools/box-ev" className="text-brand-400 hover:underline">Run the Box EV calculator →</Link>
               </p>
+              {pack[0]?.setCode && (
+                <Link
+                  href={`/sealed?set=${encodeURIComponent(pack[0].setCode)}`}
+                  prefetch={false}
+                  onClick={() => trackEvent("pack_sim_sealed_compare", { set_id: pack[0].setCode })}
+                  className="btn-ghost mt-4 flex min-h-11 w-full justify-center text-center text-sm"
+                >
+                  Compare {setName || pack[0].setCode} sealed prices →
+                </Link>
+              )}
               <RunRecap cards={recapCards} currency={currency} title="🛒 The cards you pulled" />
             </div>
           )}

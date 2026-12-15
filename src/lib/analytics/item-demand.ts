@@ -51,8 +51,19 @@ export const DEMAND_ROUTES: Record<string, string[]> = {
   ce: ["/[category]/[slug]", "/us/[category]/[slug]", "/uk/[category]/[slug]", "/ca/[category]/[slug]", "/sg/[category]/[slug]"],
 };
 
-/** Sites whose home ranking keys clicks by something other than the page slug (WargameCompare: the product id). */
-const NO_CLICK_FALLBACK = new Set(["wgc", "rc"]);
+// CompareEmpire's category segment is dynamic. A region alone would match category
+// landings and miss the actual product. Keep aligned with its CategoryId catalogue.
+const techCategories = new Set("phones tablets smartwatches laptops desktops monitors printers routers graphics-cards cpus ssds ram motherboards tvs soundbars headphones speakers consoles cameras drones robot-vacuums vacuums air-fryers coffee-machines fridges washing-machines dishwashers lego hair-care small-kitchen bbqs coffee-gear".split(" "));
+
+export function techClicks(paths: Map<string, number>): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const [path, count] of paths) {
+    const match = /^\/(?:(?:us|uk|ca|sg)\/)?([a-z-]+)\/([^/?#]+)\/?$/.exec(path);
+    if (!match || !techCategories.has(match[1])) continue;
+    out.set(match[2], (out.get(match[2]) ?? 0) + count);
+  }
+  return out;
+}
 
 /** The static part of each product route, for a contains() filter: "/[region]/p/[slug]" → "/p/". Routes with no static
  *  segment are left out, and a fragment two routes share is asked once (so a click is never counted twice). Pure. */
@@ -144,9 +155,14 @@ export async function loadItemDemand(site: string): Promise<ItemDemand> {
         // No buy_product (every site but DexCompare): its buy_click events by the product page they came from, keyed by the
         // page's slug (the quick view moves the URL to the product page, so its clicks count too). Clicks, unlike page views,
         // are not inflated by the scraper bots that hit MTG's and other sites' product pages (2026-11-28, live stats read).
-        if (!named.size && !NO_CLICK_FALLBACK.has(site))
+        // Wargame uses the product id in /p/, Rift uses the card or sealed slug.
+        if (named.size) continue;
+        if (site === "ce") {
+          merge(clicks, techClicks(await ask(EVENTS, { projectId: p.id, since, by: "requestPath", filter: "eventName eq 'buy_click'" }, "requestPath", "count")));
+        } else {
           for (const frag of routeFragments(routes))
             merge(clicks, slugCounts(await ask(EVENTS, { projectId: p.id, since, by: "requestPath", filter: `eventName eq 'buy_click' and contains(requestPath,'${frag}')` }, "requestPath", "count"), frag));
+        }
       }
       return { views, clicks };
     };

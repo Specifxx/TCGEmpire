@@ -147,7 +147,7 @@ export function generateMetadata(): Metadata {
 const PREORDER_METADATA: Metadata = {
   // No price in the title (the page renders in the visitor's currency) and no
   // store count (tests/no-store-count-in-titles), like /radiance-preorders.
-  title: { absolute: "Riftbound Legacy Pre-Order Prices" },
+  title: { absolute: "Riftbound Legacy Pre-Order Prices | Booster Box & Vault Bundle" },
   description:
     "Legacy booster box, Vault Bundle and Champion Deck pre-order prices from every tracked store, in your currency, refreshed daily. Out 29 January 2027.",
   keywords: [
