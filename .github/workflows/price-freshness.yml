@@ -3,10 +3,9 @@ name: Price freshness (self-heal)
 # Keeps the live prices from going stale when an import's own export or release
 # did not happen (2026-12-09, DECISIONS.md "Every scheduled import releases its
 # prices"). In PUBLIC_DATA_MODE=files riftcompare.com serves the data/public/
-# snapshot its release bundled, so the live "Prices updated" label is as old as
-# the newest data/public/ commit on main that was released. On 9 Dec it read 25
-# hours: GitHub started the 07:00 import 15 hours late, the 19:00 import does not
-# export, and the ops check could only email about it.
+# snapshot bundled with the release. Exporting old listings does not make
+# them fresh. Use the newest store import minute in the snapshot for the
+# age check, keeping the commit timestamp for the duplicate-export guard.
 #
 # Every three hours: if the newest snapshot on main is over STALE_H hours old,
 # no import or export is running or queued, and the operational database holds
@@ -54,8 +53,9 @@ jobs:
           snap=$(git log -1 --format=%ct -- data/public || true)
           if [ -z "$snap" ]; then echo "No data/public commit found; nothing to judge."; exit 0; fi
           now=$(date +%s)
-          age_h=$(( (now - snap) / 3600 ))
-          echo "Newest data/public snapshot on main: $(date -u -d @"$snap" +%FT%TZ) (${age_h} h old)."
+          seen=$(node scripts/price-snapshot-time.mjs "$snap")
+          age_h=$(( (now - seen) / 3600 ))
+          echo "Newest store import in snapshot (commit $snap): $(date -u -d @"$seen" +%FT%TZ) (${age_h} h old)."
           if [ "$age_h" -lt "$STALE_H" ]; then echo "Fresh enough (under ${STALE_H} h)."; exit 0; fi
           busy=0
           for wf in refresh-prices.yml export-public-data.yml; do

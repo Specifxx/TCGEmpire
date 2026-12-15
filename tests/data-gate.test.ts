@@ -38,3 +38,24 @@ test("the stale-price re-release also lands as a data release, a plain manual re
   assert.doesNotMatch("ship the new header", re);
   assert.doesNotMatch("export-public-data.yml (export run 1)", re);
 });
+
+test("a fresh export of old prices does not reset the freshness clock", async (t) => {
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import("node:fs");
+  const { execFileSync } = await import("node:child_process");
+  const { join, resolve } = await import("node:path");
+  const { tmpdir } = await import("node:os");
+  const cwd = mkdtempSync(join(tmpdir(), "price-snapshot-"));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  mkdirSync(join(cwd, "data/public"), { recursive: true });
+  const commit = Date.parse("2026-12-14T22:28:29Z") / 1000;
+  const read = (RetailerPrice: Record<string, string>) => {
+    writeFileSync(join(cwd, "data/public/meta.json"), JSON.stringify({ seen: { RetailerPrice } }));
+    return Number(execFileSync(process.execPath, [resolve("scripts/price-snapshot-time.mjs"), String(commit)], { cwd }));
+  };
+  assert.equal(read({ a: "2026-12-14T12:29:00Z", b: "2026-12-14T11:00:00Z", c: "2027-01-01T00:00:00Z" }), Date.parse("2026-12-14T12:29:00Z") / 1000);
+  assert.equal(read({ a: "unknown" }), commit);
+  const workflow = readFileSync(".github/workflows/price-freshness.yml", "utf8");
+  assert.ok(workflow.includes('node scripts/price-snapshot-time.mjs "$snap"'));
+  assert.ok(workflow.includes("now - seen"));
+  assert.ok(workflow.includes('-le "$snap"'));
+});
