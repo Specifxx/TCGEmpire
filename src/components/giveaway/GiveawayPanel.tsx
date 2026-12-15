@@ -1,7 +1,7 @@
 "use client";
 
 import { STREAK_CAP } from "@/lib/streak";
-import { BONUS_190_FROM, LINK_POINTS, MAX_SHARES, SHARE_POINTS, bonusShown } from "@/lib/giveaway";
+import { BONUS_190_FROM, bonusShown } from "@/lib/giveaway";
 import { useEffect, useState, type ReactNode } from "react";
 
 // The giveaway entry panel (owner, 2026-11-22: "a point system ... as nice and aesthetic and usable and user friendly as possible").
@@ -14,7 +14,11 @@ export type Me = {
   emailVerified?: boolean;
   entered?: boolean;
   points?: number;
-  breakdown?: { entry: number; bonus: number; bonusVia: string | null; checkin: number; referral: number; contribution?: number; discord?: number; share?: number; referralsCounted: number; starCounted?: number };
+  breakdown?: { entry: number; bonus: number; bonusVia: string | null; checkin: number; referral: number; contribution?: number; discord?: number; share?: number; igFollow?: number; referralsCounted: number; starCounted?: number };
+  /** What each way of earning is worth this round (RiftCompare lib/giveaway.ts weightsOf); older APIs send none: WEIGHTS below. */
+  weights?: Weights;
+  /** The Instagram handle the entrant said follows us this round. */
+  igFollow?: { handle: string } | null;
   /** The entrant's own shared posts (lib/giveaway.ts SHARE_POINTS); older APIs send none. */
   shares?: { host: string; kind: string; status: string; reason: string | null }[];
   checkins?: number;
@@ -36,18 +40,40 @@ export type Me = {
 
 export interface PanelApi {
   load: () => Promise<Me>;
-  act: (action: "enter" | "checkin" | "claim-bonus" | "show-name" | "discord" | "share", extra?: Record<string, unknown>) => Promise<Me>;
+  act: (action: Action, extra?: Record<string, unknown>) => Promise<Me>;
   /** Called once the account has entered (the corner card stands down). */
   onEntered?: () => void;
 }
 
+type Action = "enter" | "checkin" | "claim-bonus" | "show-name" | "discord" | "share" | "ig-follow";
+
+export type Weights = {
+  entry: number;
+  checkinMax: number;
+  igFollow: number;
+  discord: number;
+  referral: number;
+  starReferral: number;
+  igShare: number;
+  social: number;
+  maxShares: number;
+  siteLink: number;
+  bonus: number;
+};
+// The owner's ladder (2026-12-15), as multiples of being a member: check-in 1x a day, Instagram follow 2x, Discord 3x, friend 5x,
+// Instagram share 6x, Premium 20x. The API sends the round's own numbers; these are only the fallback.
+export const WEIGHTS: Weights = { entry: 10, checkinMax: 10, igFollow: 20, discord: 30, referral: 50, starReferral: 100, igShare: 60, social: 20, maxShares: 3, siteLink: 50, bonus: 190 };
+export const OUR_INSTAGRAM = "tcgprices.app";
+const IG_URL = `https://www.instagram.com/${OUR_INSTAGRAM}/`;
+
 const fmt = (n: number) => n.toLocaleString("en-AU");
+const times = (pts: number, w: Weights) => `×${Math.round((pts / w.entry) * 10) / 10}`;
 
 // Joining our Discord hub is worth DISCORD_POINTS (RiftCompare lib/giveaway.ts, 2026-12-07). The member runs /giveaway in the hub;
 // the bot's button opens this page with a signed code in the #fragment. It is kept in this browser (it outlives a sign-in round trip)
 // and redeemed once the account has entered. The code proves the hub membership: nothing here can claim the points without it.
 export const DISCORD_HUB = "https://discord.gg/G2xbDSmD75";
-export const DISCORD_POINTS = 25;
+export const DISCORD_POINTS = 30;
 const DISCORD_KEY = "gw-discord-code";
 function keptDiscordCode(): string | null {
   try {
@@ -91,6 +117,7 @@ export function GiveawayPanel({
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [shareUrl, setShareUrl] = useState("");
+  const [ig, setIg] = useState("");
   const [copied, setCopied] = useState(false);
   const [flash, setFlash] = useState<string | null>(null);
 
@@ -110,7 +137,7 @@ export function GiveawayPanel({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  async function run(action: "enter" | "checkin" | "claim-bonus" | "show-name" | "discord" | "share", extra: Record<string, unknown> = {}, note?: string) {
+  async function run(action: Action, extra: Record<string, unknown> = {}, note?: string) {
     setBusy(action);
     setError(null);
     try {
@@ -144,7 +171,7 @@ export function GiveawayPanel({
     if (!code) return;
     if ((me.breakdown?.discord ?? 0) > 0) return dropDiscordCode();
     dropDiscordCode();
-    void run("discord", { discordCode: code }, `+${DISCORD_POINTS} points for joining our Discord`);
+    void run("discord", { discordCode: code }, `+${me.weights?.discord ?? DISCORD_POINTS} points for joining our Discord`);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [me?.entered, me?.state]);
 
@@ -193,7 +220,13 @@ export function GiveawayPanel({
       <div className={shell}>
         <p className="text-lg font-semibold">You&apos;re one tap away</p>
         <p className="mt-1 text-sm opacity-80">
-          Entering gives you <b>10 points</b>{me.premium ? <>, and as a Premium member you get <b>50</b> straight away</> : null}. Every point is a ticket in the draw.
+          Entering gives you <b>{(me.weights ?? WEIGHTS).entry} points</b>
+          {me.premium ? (
+            <>
+              , and as a Premium member you get <b>{fmt((me.weights ?? WEIGHTS).entry + bonusShown())}</b> straight away (×{Math.round(((me.weights ?? WEIGHTS).entry + bonusShown()) / (me.weights ?? WEIGHTS).entry)})
+            </>
+          ) : null}
+          . Every point is a ticket in the draw, and then you can multiply them.
         </p>
         <button type="button" onClick={() => run("enter", {}, "You're in!")} disabled={!!busy} className="btn-primary mt-4 w-full sm:w-auto">
           {busy ? "Entering…" : "Enter the giveaway"}
@@ -213,11 +246,27 @@ export function GiveawayPanel({
     { label: b.bonusVia === "premium" ? "Premium" : "Bonus", v: b.bonus, cls: "bg-gold" },
     { label: "Check-ins", v: b.checkin, cls: "bg-sky-400" },
     { label: "Friends", v: b.referral, cls: "bg-fuchsia-400" },
+    { label: "Instagram", v: b.igFollow ?? 0, cls: "bg-pink-400" },
     { label: "Discord", v: b.discord ?? 0, cls: "bg-[#818cf8]" },
     { label: "Shares", v: b.share ?? 0, cls: "bg-orange-400" },
     { label: "Community", v: b.contribution ?? 0, cls: "bg-emerald-400" },
   ].filter((p) => p.v > 0);
   const open = me.state === "open";
+  const w = me.weights ?? WEIGHTS;
+  const sharesNow = me.shares ?? [];
+  const igShared = sharesNow.some((x) => x.host === "instagram.com" && x.status !== "refused");
+  const sharing = Date.now() >= Date.parse(BONUS_190_FROM);
+  const go = (id: string) => () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "center" });
+  // The ladder (owner, 2026-12-15: "show members clearly how to earn each multiplier and what they have now").
+  const ladder = [
+    { id: "", label: "Be a member", x: times(w.entry, w), pts: `+${w.entry}`, done: true, have: "✓ You're in" },
+    { id: "gw-checkin", label: "Daily check-in", x: `up to ${times(w.checkinMax, w)} a day`, pts: `+${ciToday} today`, done: !!me.checkedInToday, have: me.checkedInToday ? "✓ Done today" : "Check in" },
+    ...(w.igFollow > 0 ? [{ id: "gw-ig", label: "Follow us on Instagram", x: times(w.igFollow, w), pts: `+${w.igFollow}`, done: !!me.igFollow, have: me.igFollow ? `✓ @${me.igFollow.handle}` : "Add" }] : []),
+    { id: "gw-discord", label: "Join our Discord", x: times(w.discord, w), pts: `+${w.discord}`, done: (b.discord ?? 0) > 0, have: (b.discord ?? 0) > 0 ? "✓ Yours" : "Join" },
+    { id: "invite", label: "Invite a friend", x: `${times(w.referral, w)} each`, pts: `+${w.referral} each`, done: b.referralsCounted > 0, have: b.referralsCounted > 0 ? `✓ ${b.referralsCounted} so far` : "Copy link" },
+    ...(sharing ? [{ id: "gw-share", label: "Share it on your Instagram", x: times(w.igShare, w), pts: `+${w.igShare}`, done: igShared, have: igShared ? "✓ Counted" : "Add post" }] : []),
+    { id: "gw-bonus", label: "Premium", x: times(w.entry + w.bonus, w), pts: `+${w.bonus}`, done: b.bonus > 0, have: b.bonus > 0 ? (b.bonusVia === "premium" ? "✓ Premium" : "✓ Free bonus") : "Get it" },
+  ];
 
   return (
     <div className={shell} role="status">
@@ -259,9 +308,36 @@ export function GiveawayPanel({
       </ul>
 
       {open && (
+        <div className="mt-4 rounded-xl border border-gold/30 p-3">
+          <p className="text-sm font-semibold">Multiply your tickets</p>
+          <ol className="mt-2 divide-y divide-white/10 text-sm">
+            {ladder.map((r) => (
+              <li key={r.label} className="flex items-center gap-2 py-1.5">
+                <span className={`w-16 flex-none font-extrabold tabular-nums ${r.label === "Premium" ? "text-gold text-base" : ""}`}>{r.x.replace(/^up to /, "")}</span>
+                <span className="min-w-0 flex-1">
+                  {r.label}
+                  <span className="opacity-60"> · {r.pts}</span>
+                </span>
+                {r.done || !r.id ? (
+                  <span className="flex-none text-xs opacity-80">{r.have}</span>
+                ) : (
+                  <button type="button" onClick={go(r.id)} className="flex-none rounded-md border border-white/20 px-2 py-0.5 text-xs font-semibold hover:bg-white/10">
+                    {r.have}
+                  </button>
+                )}
+              </li>
+            ))}
+          </ol>
+          <p className="mt-2 text-xs opacity-70">
+            ×1 is what being a member earns ({w.entry} tickets). Premium&apos;s ×{Math.round((w.entry + w.bonus) / w.entry)} is free too: watch any price or claim the free bonus below.
+          </p>
+        </div>
+      )}
+
+      {open && (
         <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-[repeat(2,minmax(0,1fr))]">
           {/* Daily check-in */}
-          <div className="rounded-xl border border-white/10 p-3">
+          <div id="gw-checkin" className="scroll-mt-24 rounded-xl border border-white/10 p-3">
             <p className="font-semibold">Daily check-in · +{ciToday}</p>
             <p className="mt-0.5 text-sm opacity-80">
               {me.checkedInToday ? `Done for today. Come back tomorrow for ${ciTomorrow} more.` : streakRule ? `Each day in a row is worth one more point, up to ${STREAK_CAP} a day. Miss a day and it starts again at 1.` : "Tap once a day while the giveaway is open."}
@@ -278,8 +354,10 @@ export function GiveawayPanel({
           </div>
 
           {/* The bonus: Premium automatically, free by a watch or a claim */}
-          <div className="rounded-xl border border-white/10 p-3">
-            <p className="font-semibold">Bonus · +{bonusShown()}</p>
+          <div id="gw-bonus" className="scroll-mt-24 rounded-xl border border-white/10 p-3">
+            <p className="font-semibold">
+              Premium bonus · +{bonusShown()} <span className="text-gold">({times(w.entry + bonusShown(), w)})</span>
+            </p>
             {b.bonus > 0 ? (
               <p className="mt-0.5 text-sm opacity-80">
                 ✓ Yours{b.bonusVia === "premium" ? " as a Premium member" : b.bonusVia === "watch" ? " for watching a price" : ""}.
@@ -296,54 +374,84 @@ export function GiveawayPanel({
             )}
           </div>
 
-          {/* Joined our Discord hub: +DISCORD_POINTS, proved by the hub's /giveaway command */}
+          {/* Follows us on Instagram: the entrant's own word, checked by hand on the winner (Instagram can't list followers) */}
+          {w.igFollow > 0 && (
+            <div id="gw-ig" className="scroll-mt-24 rounded-xl border border-white/10 p-3">
+              <p className="font-semibold">
+                Follow us on Instagram · +{w.igFollow} <span className="opacity-70">({times(w.igFollow, w)})</span>
+              </p>
+              {me.igFollow ? (
+                <p className="mt-0.5 text-sm opacity-80">✓ @{me.igFollow.handle}. We check the winner follows before the prize is posted.</p>
+              ) : (
+                <>
+                  <p className="mt-0.5 text-sm opacity-80">
+                    Follow{" "}
+                    <a href={IG_URL} target="_blank" rel="noopener" className="underline">
+                      @{OUR_INSTAGRAM}
+                    </a>
+                    , then type your username. Instagram doesn&apos;t let us see followers automatically, so we check the winner&apos;s by hand; not following voids a win.
+                  </p>
+                  <form
+                    className="mt-2 flex gap-2"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      if (!ig.trim()) return;
+                      void run("ig-follow", { igHandle: ig.trim() }, `+${w.igFollow} points for following us`).then(() => setIg(""));
+                    }}
+                  >
+                    <input
+                      value={ig}
+                      onChange={(e) => setIg(e.target.value)}
+                      placeholder="@yourname"
+                      autoCapitalize="none"
+                      autoCorrect="off"
+                      aria-label="Your Instagram username"
+                      className="min-w-0 flex-1 rounded-lg border border-white/15 bg-transparent px-3 py-2 text-base"
+                    />
+                    <button type="submit" disabled={busy === "ig-follow"} className="rounded-lg bg-pink-400 px-3 py-2 text-sm font-semibold text-black hover:brightness-110">
+                      {busy === "ig-follow" ? "Adding…" : "Add"}
+                    </button>
+                  </form>
+                </>
+              )}
+            </div>
+          )}
 
-          <div className="rounded-xl border border-white/10 p-3 sm:col-span-2">
-
-            <p className="font-semibold">Join our Discord · +{DISCORD_POINTS}</p>
-
+          {/* Joined our Discord hub: proved by the hub's /giveaway command */}
+          <div id="gw-discord" className={`scroll-mt-24 rounded-xl border border-white/10 p-3 ${w.igFollow > 0 ? "" : "sm:col-span-2"}`}>
+            <p className="font-semibold">
+              Join our Discord · +{w.discord} <span className="opacity-70">({times(w.discord, w)})</span>
+            </p>
             {(b.discord ?? 0) > 0 ? (
-
               <p className="mt-0.5 text-sm opacity-80">✓ Yours, thanks for being in the server.</p>
-
             ) : (
-
               <>
-
                 <p className="mt-0.5 text-sm opacity-80">
-
-                  Join TCG Deals &amp; Restocks, our free Discord for restocks and price drops, then type <code>/giveaway</code> in any room there and tap
-
-                  this giveaway&apos;s button. Your {DISCORD_POINTS} points land here. Free, once per giveaway.
-
+                  Join TCG Deals &amp; Restocks, our free Discord, then type <code>/giveaway</code> in any room there and tap this giveaway&apos;s button. Your {w.discord}{" "}
+                  points land here. Once per giveaway.
                 </p>
-
                 <a href={DISCORD_HUB} target="_blank" rel="noopener" className="mt-2 block w-full rounded-lg bg-[#818cf8] px-3 py-2 text-center text-sm font-semibold text-black hover:brightness-110">
-
                   {busy === "discord" ? "Adding your points…" : "Join the Discord"}
-
                 </a>
-
               </>
-
             )}
-
           </div>
 
           {/* Shared posts (owner, 2026-12-10): SHARE_POINTS a social post, LINK_POINTS a nofollow link from the entrant's own site */}
-          {Date.now() >= Date.parse(BONUS_190_FROM) && (
-            <div className="rounded-xl border border-white/10 p-3 sm:col-span-2">
+          {sharing && (
+            <div id="gw-share" className="scroll-mt-24 rounded-xl border border-white/10 p-3 sm:col-span-2">
               <p className="font-semibold">
-                Share it · +{SHARE_POINTS} a post, +{LINK_POINTS} from your site
+                Share it · <span className="text-pink-400">+{w.igShare} on your Instagram ({times(w.igShare, w)})</span>, +{w.social} elsewhere
               </p>
               <p className="mt-0.5 text-sm opacity-80">
-                Post about this giveaway on X, Instagram, TikTok, Threads, Bluesky, YouTube or Facebook with a link to it and #giveaway: +{SHARE_POINTS} a
-                platform, up to {MAX_SHARES}. Wrote about it on your own blog, site or forum? Link to us with rel=&quot;nofollow&quot; for +{LINK_POINTS}, once.
-                Paste the link to your public post below. Reddit posts don&apos;t count, and a fake post voids a win.
+                Post this giveaway on your own Instagram (a post or reel, tag @{OUR_INSTAGRAM} and say #giveaway): +{w.igShare}. On X, TikTok, Threads, Bluesky,
+                YouTube or Facebook with a link and #giveaway: +{w.social} a platform. Up to {w.maxShares} platforms. Wrote about it on your own blog or forum? A
+                rel=&quot;nofollow&quot; link to us is +{w.siteLink}, once. Paste the link to your public post below. Reddit posts don&apos;t count, and a fake post
+                voids a win.
               </p>
-              {(me.shares ?? []).length > 0 && (
+              {sharesNow.length > 0 && (
                 <ul className="mt-2 space-y-1 text-sm">
-                  {(me.shares ?? []).map((x, i) => (
+                  {sharesNow.map((x, i) => (
                     <li key={i}>
                       {x.status === "refused" ? "✗" : "✓"} {x.host}
                       {x.status === "refused" ? `: ${x.reason ?? "not counted"}` : x.status === "trust" ? " (counted; checked by hand if you win)" : " (counted)"}
@@ -375,13 +483,14 @@ export function GiveawayPanel({
             </div>
           )}
 
-          {/* Invite friends */}
-          <div className="rounded-xl border border-white/10 p-3 sm:col-span-2">
+          {/* Invite friends (#invite: the ladder and the strips link here) */}
+          <div id="invite" className="scroll-mt-24 rounded-xl border border-white/10 p-3 sm:col-span-2">
             <p className="font-semibold">
-              Invite friends · +{me.referralPoints ?? 25} each, <span className="text-fuchsia-400">+{me.starReferralPoints ?? 100}</span> for a star friend
+              Invite friends · +{me.referralPoints ?? w.referral} each <span className="opacity-70">({times(me.referralPoints ?? w.referral, w)})</span>,{" "}
+              <span className="text-fuchsia-400">+{me.starReferralPoints ?? 100}</span> for a star friend
             </p>
             <p className="mt-0.5 text-sm opacity-80">
-              +{me.referralPoints ?? 25} for each friend who makes a free account with your link and confirms their email (up to 10). They become a
+              +{me.referralPoints ?? w.referral} for each friend who makes a free account with your link and confirms their email (up to 10). They become a
               star friend, worth {me.starReferralPoints ?? 100}, when they take Premium or check in on {me.starFriendCheckins ?? 3} days. So far:{" "}
               {b.referralsCounted} {b.referralsCounted === 1 ? "friend" : "friends"}
               {(b.starCounted ?? 0) > 0 && <>, {b.starCounted} ⭐</>}.

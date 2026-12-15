@@ -14,16 +14,20 @@ import {
   checkShareUrl,
   judgeSharePage,
   sharePoints,
+  followed,
+  igHandle,
+  weightsOf,
+  type RoundWeights,
   MAX_SHARES,
   checkinRuleOf,
   giveawayByKey,
+  GIVEAWAY_SITES,
+  sitePath,
   entryPoints,
   GIVEAWAYS,
   giveawayState,
   publicName,
-  REFERRAL_POINTS,
   STAR_FRIEND_CHECKINS,
-  STAR_REFERRAL_POINTS,
   type EntryReason,
   type Giveaway,
   type GiveawaySite,
@@ -140,6 +144,7 @@ export async function liveWeights(
   for (const r of checkins) checkinDays.set(r.userId, [...(checkinDays.get(r.userId) ?? []), r.day]);
   // The registry is the source of truth for a round's rule; an object passed in without one falls back to it.
   const rule = checkinRuleOf(giveawayByKey(g.key) ?? g);
+  const weights = weightsOf(giveawayByKey(g.key) ?? g);
   const claimed = new Set(claims.map((c) => c.userId));
   const appOpened = new Set(apps.map((a) => a.userId));
   const inDiscord = new Set(discords.map((a) => a.userId));
@@ -152,7 +157,7 @@ export async function liveWeights(
     const held = (watches.get(u.id) ?? 0) + (emailCount.get(u.email.toLowerCase()) ?? 0);
     const days = checkinDays.get(u.id) ?? [];
     const c = new Set(days).size;
-    const p = entryPoints({ premium, watches: held, bonusClaimed: claimed.has(u.id), checkins: c, checkinPoints: checkinPointsFor(rule, days), referrals, starReferrals: starCount.get(u.id) ?? 0, contributions: contrib.get(u.id) ?? 0, app: appOpened.has(u.id), discord: inDiscord.has(u.id), shares: sharePoints(sharesOf.get(u.id) ?? []), bonusPoints: bonusPointsOf(giveawayByKey(g.key) ?? {}) });
+    const p = entryPoints({ premium, watches: held, bonusClaimed: claimed.has(u.id), checkins: c, checkinPoints: checkinPointsFor(rule, days), referrals, starReferrals: starCount.get(u.id) ?? 0, contributions: contrib.get(u.id) ?? 0, app: appOpened.has(u.id), discord: inDiscord.has(u.id), shares: sharePoints(sharesOf.get(u.id) ?? [], weights), igFollow: followed(sharesOf.get(u.id) ?? []), weights, bonusPoints: bonusPointsOf(giveawayByKey(g.key) ?? {}) });
     out.set(u.id, { ...p, weight: p.points, referrals, watches: held, checkins: c, admin: u.isAdmin || isAdminEmail(u.email) });
   }
   return out;
@@ -239,9 +244,13 @@ export interface MyGiveaway {
   emailVerified: boolean;
   entered: boolean;
   points: number;
-  breakdown: { entry: number; bonus: number; bonusVia: string | null; checkin: number; referral: number; contribution: number; app: number; discord: number; share: number; referralsCounted: number; starCounted: number };
-  /** The entrant's own shared posts this round (never anyone else's). */
+  breakdown: { entry: number; bonus: number; bonusVia: string | null; checkin: number; referral: number; contribution: number; app: number; discord: number; share: number; igFollow: number; referralsCounted: number; starCounted: number };
+  /** The entrant's own shared posts this round (never anyone else's; the Instagram follow is igFollow). */
   shares: { host: string; kind: string; status: string; reason: string | null }[];
+  /** What each way of earning is worth this round (lib/giveaway.ts weightsOf): the panel's "how to earn" ladder reads it. */
+  weights: RoundWeights;
+  /** The Instagram handle the entrant said follows us this round, or null. */
+  igFollow: { handle: string } | null;
   /** TCG Prices' launch draw: whether this entrant has the home-screen points, and how many of the APP_POINTS_CAP are left. */
   app: { claimed: boolean; left: number } | null;
   checkins: number;
@@ -277,7 +286,7 @@ export async function myGiveaway(g: Giveaway, user: Account, isAdminEmail: (e: s
     liveWeights(g, [user], isAdminEmail).then((m) => m.get(user.id)),
     prisma.giveawayCheckin.findMany({ where: { giveaway: g.key, userId: user.id }, select: { day: true }, orderBy: { day: "desc" }, take: 120 }),
     prisma.giveawayShare
-      .findMany({ where: { giveaway: g.key, userId: user.id }, select: { host: true, kind: true, status: true, reason: true }, orderBy: { createdAt: "asc" }, take: 20 })
+      .findMany({ where: { giveaway: g.key, userId: user.id }, select: { host: true, kind: true, status: true, reason: true, url: true }, orderBy: { createdAt: "asc" }, take: 20 })
       .catch(() => []),
   ]);
   const today = checkinDay(now);
@@ -289,7 +298,9 @@ export async function myGiveaway(g: Giveaway, user: Account, isAdminEmail: (e: s
     const mine = runs.find((r) => r.userId === user.id);
     if (mine) tickets = { from: mine.from, to: mine.to, total };
   }
-  const p = w ?? entryPoints({ premium: false, watches: 0, bonusClaimed: false, checkins: 0, referrals: 0 });
+  const weights = weightsOf(g);
+  const p = w ?? entryPoints({ premium: false, watches: 0, bonusClaimed: false, checkins: 0, referrals: 0, weights });
+  const follow = myShares.find((r) => r.kind === "follow" && r.status !== "refused");
   const rule = checkinRuleOf(g);
   const outlook = checkinOutlook(rule, dayList, today);
   return {
@@ -298,8 +309,10 @@ export async function myGiveaway(g: Giveaway, user: Account, isAdminEmail: (e: s
     emailVerified: !!user.emailVerified,
     entered: !!entry,
     points: entry ? p.points : 0,
-    breakdown: { entry: p.entry, bonus: p.bonus, bonusVia: p.bonusVia, checkin: p.checkin, referral: p.referral, contribution: p.contribution, app: p.app, discord: p.discord, share: p.share, referralsCounted: p.referralsCounted, starCounted: p.starCounted },
-    shares: myShares,
+    breakdown: { entry: p.entry, bonus: p.bonus, bonusVia: p.bonusVia, checkin: p.checkin, referral: p.referral, contribution: p.contribution, app: p.app, discord: p.discord, share: p.share, igFollow: p.igFollow, referralsCounted: p.referralsCounted, starCounted: p.starCounted },
+    shares: myShares.filter((r) => r.kind !== "follow").map(({ host, kind, status, reason }) => ({ host, kind, status, reason })),
+    weights,
+    igFollow: follow ? { handle: follow.url.replace(/^https:\/\/www\.instagram\.com\/|\/$/g, "") } : null,
     app: g.site === "tcgprices" ? { claimed: p.app > 0, left: await appPointsLeft(g) } : null,
     checkins: w?.checkins ?? 0,
     checkedInToday: dayList.includes(today),
@@ -311,8 +324,8 @@ export async function myGiveaway(g: Giveaway, user: Account, isAdminEmail: (e: s
     showName: entry?.showName ?? true,
     tickets,
     inviteUrl: `${inviteBase}/giveaway?ref=${encodeURIComponent(user.id)}`,
-    referralPoints: REFERRAL_POINTS,
-    starReferralPoints: STAR_REFERRAL_POINTS,
+    referralPoints: weights.referral,
+    starReferralPoints: weights.starReferral,
     starFriendCheckins: STAR_FRIEND_CHECKINS,
   };
 }
@@ -324,7 +337,7 @@ export async function giveawayAction(
   g: Giveaway,
   user: Account,
   action: unknown,
-  opts: { showName?: unknown; site?: string | null; ref?: unknown; discordCode?: unknown; shareUrl?: unknown } = {},
+  opts: { showName?: unknown; site?: string | null; ref?: unknown; discordCode?: unknown; shareUrl?: unknown; igHandle?: unknown } = {},
 ): Promise<ActionResult & { first?: boolean }> {
   const state = giveawayState(g, new Date());
   if (state !== "open") return { ok: false, status: 409, error: state === "upcoming" ? "Entries aren't open yet." : "Entries have closed." };
@@ -403,6 +416,25 @@ export async function giveawayAction(
     }
     return v.status === "refused" ? { ok: false, status: 422, error: v.reason } : { ok: true };
   }
+  // Follows @tcgprices.app on Instagram (lib/giveaway.ts IG_FOLLOW_POINTS): the entrant's own word, one handle to one entry a round, and
+  // the winner's handle checked by hand in the follower list before the prize is posted (Instagram gives no way to read followers).
+  if (action === "ig-follow") {
+    if (weightsOf(g).igFollow <= 0) return { ok: false, status: 409, error: "Instagram points start with the next giveaway." };
+    const handle = igHandle(opts.igHandle);
+    if (!handle) return { ok: false, status: 400, error: "Type your Instagram username, like @yourname." };
+    const had = await prisma.giveawayShare.findFirst({ where: { giveaway: g.key, userId: user.id, kind: "follow" }, select: { id: true } });
+    if (had) return { ok: true };
+    try {
+      await prisma.giveawayShare.create({
+        data: { giveaway: g.key, userId: user.id, url: `https://www.instagram.com/${handle}/`, host: "instagram.com", kind: "follow", status: "trust", reason: "checked by hand if you win" },
+        select: { id: true },
+      });
+    } catch (e) {
+      if ((e as { code?: string })?.code === "P2002") return { ok: false, status: 409, error: "That Instagram account has already been added to another entry in this giveaway." };
+      throw e;
+    }
+    return { ok: true };
+  }
   if (action === "show-name" && typeof opts.showName === "boolean") {
     await prisma.giveawayEntry.update({ where: key, data: { showName: opts.showName }, select: { id: true } });
     return { ok: true };
@@ -460,7 +492,12 @@ export interface PublicWinner {
 
 type DrawLike = { giveaway: string; publicName: string };
 
-/** How a winner shows in public: the nickname they chose on the claim form, "Anonymous winner" if they hid it, else the draw's name. */
+/**
+ * How a winner shows in public, only by their own choice (owner, 2026-12-15: winners shown only if they agree): once they claim, the
+ * nickname they chose or their first name and initial, or "Anonymous winner" if they did not opt in. Before they claim: no name at
+ * all, so a winner who never answers is never named.
+ */
+export const UNNAMED_WINNER = "Winner drawn";
 async function spotlightNames(draws: (DrawLike & { winnerId: string })[]): Promise<Map<string, string>> {
   const out = new Map<string, string>();
   if (draws.length === 0) return out;
@@ -472,7 +509,7 @@ async function spotlightNames(draws: (DrawLike & { winnerId: string })[]): Promi
     .catch(() => []);
   for (const d of draws) {
     const c = claims.find((x) => x.giveaway === d.giveaway && x.userId === d.winnerId);
-    out.set(d.giveaway, c?.spotlightHidden ? "Anonymous winner" : c?.spotlightName?.trim() || d.publicName);
+    out.set(d.giveaway, !c ? UNNAMED_WINNER : c.spotlightHidden ? "Anonymous winner" : c.spotlightName?.trim() || d.publicName);
   }
   return out;
 }
@@ -485,8 +522,8 @@ export async function latestWinner(giveaway: string): Promise<PublicWinner | nul
   if (!d) return null;
   const names = await spotlightNames([d]);
   return {
-    name: names.get(d.giveaway) ?? d.publicName,
-    country: d.country,
+    name: names.get(d.giveaway) ?? UNNAMED_WINNER,
+    country: names.get(d.giveaway) === UNNAMED_WINNER || names.get(d.giveaway) === "Anonymous winner" ? null : d.country,
     ticket: d.ticket,
     totalTickets: d.totalTickets,
     entrants: d.entrants,
@@ -501,6 +538,9 @@ export async function latestWinner(giveaway: string): Promise<PublicWinner | nul
 export interface WinnerCard extends PublicWinner {
   giveaway: string;
   site: GiveawaySite;
+  /** The site's name and its giveaway page, for the network winners hub (owner, 2026-12-15). */
+  siteName: string;
+  giveawayUrl: string;
   title: string;
   prizeShort: string;
   imageUrl: string;
@@ -511,6 +551,8 @@ export interface WinnerCard extends PublicWinner {
 export interface PendingDraw {
   giveaway: string;
   site: GiveawaySite;
+  siteName: string;
+  giveawayUrl: string;
   title: string;
   prizeShort: string;
   imageUrl: string;
@@ -536,7 +578,7 @@ export async function publicWinners(site: GiveawaySite | null, now: Date = new D
   for (const g of closed.sort((a, b) => Date.parse(b.closesAt) - Date.parse(a.closesAt))) {
     const d = latest.get(g.key);
     if (!d) {
-      pending.push({ giveaway: g.key, site: g.site, title: g.title, prizeShort: g.prizeShort, imageUrl: g.imageUrl, closesAt: g.closesAt, drawOn: g.drawOn });
+      pending.push({ giveaway: g.key, site: g.site, siteName: GIVEAWAY_SITES[g.site].name, giveawayUrl: sitePath(g), title: g.title, prizeShort: g.prizeShort, imageUrl: g.imageUrl, closesAt: g.closesAt, drawOn: g.drawOn });
       continue;
     }
     // An expired final draw has no winner to show: the page says the prize was not awarded.
@@ -544,12 +586,15 @@ export async function publicWinners(site: GiveawaySite | null, now: Date = new D
     winners.push({
       giveaway: g.key,
       site: g.site,
+      siteName: GIVEAWAY_SITES[g.site].name,
+      giveawayUrl: sitePath(g),
       title: g.title,
       prizeShort: g.prizeShort,
       imageUrl: g.imageUrl,
       closesAt: g.closesAt,
-      name: names.get(g.key) ?? d.publicName,
-      country: d.country,
+      name: names.get(g.key) ?? UNNAMED_WINNER,
+      // A country only beside a name the winner chose to show.
+      country: (names.get(g.key) ?? UNNAMED_WINNER) === UNNAMED_WINNER || names.get(g.key) === "Anonymous winner" ? null : d.country,
       ticket: d.ticket,
       totalTickets: d.totalTickets,
       entrants: d.entrants,
@@ -562,6 +607,32 @@ export async function publicWinners(site: GiveawaySite | null, now: Date = new D
     });
   }
   return { winners, pending };
+}
+
+export interface OpenRound {
+  giveaway: string;
+  site: GiveawaySite;
+  siteName: string;
+  game: string;
+  giveawayUrl: string;
+  title: string;
+  prizeShort: string;
+  imageUrl: string;
+  closesAt: string;
+}
+/** Every round open now, on every site: the winners hub links each one (owner, 2026-12-15: "links to all the other websites"). */
+export function openRounds(now: Date = new Date()): OpenRound[] {
+  return GIVEAWAYS.filter((g) => giveawayState(g, now) === "open").map((g) => ({
+    giveaway: g.key,
+    site: g.site,
+    siteName: GIVEAWAY_SITES[g.site].name,
+    game: GIVEAWAY_SITES[g.site].game,
+    giveawayUrl: sitePath(g),
+    title: g.title,
+    prizeShort: g.prizeShort,
+    imageUrl: g.imageUrl,
+    closesAt: g.closesAt,
+  }));
 }
 
 export async function publicBoard(g: Giveaway, isAdminEmail: (e: string) => boolean) {

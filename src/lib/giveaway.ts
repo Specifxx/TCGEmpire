@@ -396,7 +396,12 @@ export function startShown(now: Date = new Date()): number {
 /** What a Premium member starts on: 50. */
 export const PREMIUM_START_POINTS = ENTRY_POINTS + BONUS_POINTS;
 export const CHECKIN_POINTS = 5;
-export const REFERRAL_POINTS = 25;
+/**
+ * A friend who joins with the entrant's link and confirms their email. Owner, 2026-12-15: "referring a friend gives you 5 times the
+ * value" of being a member (ENTRY_POINTS = 10, the base): 50, from the rounds that opened 15 Dec 2026. The December 2026 rounds keep
+ * their published 25 (DEC_WEIGHTS), so their draws can always be re-checked.
+ */
+export const REFERRAL_POINTS = 50;
 /**
  * A "star" friend (owner, 2026-11-22: "if you refer someone and they sign up to premium, then you will get 100 points"): a referred
  * friend who takes Premium, OR who checks in on STAR_FRIEND_CHECKINS days of the same giveaway. The free route is what keeps the
@@ -418,7 +423,7 @@ export const MAX_REFERRALS = 10;
  * one entry per round. Free for anyone (joining costs nothing), so the draw stays a free prize draw. Every open round, the December
  * ones included: it only adds a free way to score, it changes no published rule.
  */
-export const DISCORD_POINTS = 25;
+export const DISCORD_POINTS = 30;
 export const DISCORD_HUB_INVITE = "https://discord.gg/cdJEpmuTW2";
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -434,6 +439,82 @@ export const DISCORD_HUB_INVITE = "https://discord.gg/cdJEpmuTW2";
 export const SHARE_POINTS = 20;
 export const MAX_SHARES = 3;
 export const LINK_POINTS = 50;
+/**
+ * A post or reel on the entrant's own Instagram about the giveaway (owner, 2026-12-15: "sharing our page on your Instagram ... 6 times
+ * the value"): 60 instead of SHARE_POINTS. Instagram hides posts from a plain read, so it is taken on trust and the winner's post is
+ * checked by hand before the prize is posted (as every unreadable social post already was). Only a post or reel link counts: a story
+ * is gone in a day, so nobody could ever check it.
+ */
+export const IG_SHARE_POINTS = 60;
+/**
+ * Following @tcgprices.app on Instagram (owner, 2026-12-15: "following us on Instagram gives you 2 times the value"): 20, once a round.
+ * Instagram gives no way to read who follows an account, so this is honest self-attestation: the entrant types their handle, one handle
+ * gives its points to one entry a round, and the winner's handle is checked by hand in the account's follower list before the prize is
+ * posted (not following = the win is redrawn). Stored as a GiveawayShare row of kind "follow" (no new table).
+ */
+export const IG_FOLLOW_POINTS = 20;
+export const OUR_INSTAGRAM = "tcgprices.app";
+export const OUR_INSTAGRAM_URL = `https://www.instagram.com/${OUR_INSTAGRAM}/`;
+
+/**
+ * What each way of earning is worth in a round (owner, 2026-12-15, as multiples of the base ENTRY_POINTS = 10): member 1x, daily check-in
+ * up to 1x a day, Instagram follow 2x, Discord 3x, friend 5x, Instagram share 6x, Premium 20x (200 in all; every free account can still
+ * reach the same 200 by watching a price or claiming the free bonus, so the draw stays "no purchase necessary"). Rounds that opened
+ * before 15 Dec 2026 keep the numbers they were published with (DEC_WEIGHTS): a draw must always re-check from its own rules.
+ */
+export interface RoundWeights {
+  entry: number;
+  /** The most one day's check-in is worth (5 flat in December; up to STREAK_CAP on a streak). */
+  checkinMax: number;
+  igFollow: number;
+  discord: number;
+  referral: number;
+  starReferral: number;
+  igShare: number;
+  social: number;
+  maxShares: number;
+  siteLink: number;
+  bonus: number;
+}
+export const DEC_WEIGHTS: RoundWeights = { entry: 10, checkinMax: 5, igFollow: 0, discord: 25, referral: 25, starReferral: 100, igShare: 20, social: 20, maxShares: 3, siteLink: 50, bonus: 40 };
+export const ROUND_WEIGHTS: RoundWeights = {
+  entry: ENTRY_POINTS,
+  checkinMax: 10,
+  igFollow: IG_FOLLOW_POINTS,
+  discord: DISCORD_POINTS,
+  referral: REFERRAL_POINTS,
+  starReferral: STAR_REFERRAL_POINTS,
+  igShare: IG_SHARE_POINTS,
+  social: SHARE_POINTS,
+  maxShares: MAX_SHARES,
+  siteLink: LINK_POINTS,
+  bonus: BONUS_POINTS,
+};
+/** A round's weights: December 2026's for the rounds that opened before 15 Dec 2026 (Sydney), the current ones after. */
+export function weightsOf(g: Pick<Giveaway, "opensAt" | "bonusPoints">): RoundWeights {
+  const w = Date.parse(g.opensAt) < Date.parse(BONUS_190_FROM) ? DEC_WEIGHTS : ROUND_WEIGHTS;
+  return { ...w, bonus: g.bonusPoints ?? w.bonus };
+}
+/** The multiple of the base a weight is ("×5"), for the "how to earn" ladder. */
+export function multiple(points: number, w: Pick<RoundWeights, "entry"> = ROUND_WEIGHTS): number {
+  return Math.round((points / w.entry) * 10) / 10;
+}
+
+/** An Instagram handle as typed ("@Some.Name", a profile link): the bare handle, or null if it can't be one. */
+export function igHandle(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  let h = raw.trim();
+  const m = /instagram\.com\/([A-Za-z0-9._]+)/i.exec(h);
+  if (m) h = m[1];
+  h = h.replace(/^@/, "").toLowerCase();
+  if (!/^[a-z0-9._]{1,30}$/.test(h) || h === OUR_INSTAGRAM || /^\.|\.$|\.\./.test(h)) return null;
+  return h;
+}
+
+/** Instagram links that can be checked later: a post or a reel (never a story or a profile). */
+export function isInstagramPostPath(pathname: string): boolean {
+  return /^\/(?:[a-z0-9._]+\/)?(?:p|reel|reels|tv)\/[A-Za-z0-9_-]+/i.test(pathname);
+}
 
 /** Platforms whose posts count as social shares. */
 export const SOCIAL_SHARE_HOSTS = ["x.com", "twitter.com", "instagram.com", "tiktok.com", "threads.net", "threads.com", "bsky.app", "youtube.com", "youtu.be", "facebook.com", "fb.com"] as const;
@@ -467,6 +548,8 @@ export function checkShareUrl(raw: unknown): ShareCheck {
     return { ok: false, error: "That link can't be checked." };
   if (hostIs(host, ourHosts())) return { ok: false, error: "That's our own site. Paste the link to your post about the giveaway." };
   if (hostIs(host, REFUSED_SHARE_HOSTS)) return { ok: false, error: "Posts there don't earn points (that site's rules don't allow rewarded posts)." };
+  if (host === "instagram.com" && !isInstagramPostPath(u.pathname))
+    return { ok: false, error: "Paste the link to your Instagram post or reel (Share, then Copy link). Stories disappear after a day, so they can't be checked." };
   u.hash = "";
   return { ok: true, url: u.toString(), host, kind: hostIs(host, SOCIAL_SHARE_HOSTS) ? "social" : "site" };
 }
@@ -503,11 +586,19 @@ export function judgeSharePage(kind: ShareKind, html: string | null): ShareVerdi
 }
 
 /** Points from shares that count: SHARE_POINTS a social post (different platforms, up to MAX_SHARES) and LINK_POINTS for a site. */
-export function sharePoints(rows: { kind: string; host: string; status: string }[]): number {
+export function sharePoints(rows: { kind: string; host: string; status: string }[], w: Pick<RoundWeights, "social" | "igShare" | "maxShares" | "siteLink"> = DEC_WEIGHTS): number {
   const counted = rows.filter((r) => r.status === "ok" || r.status === "trust");
-  const platforms = new Set(counted.filter((r) => r.kind === "social").map((r) => (r.host === "twitter.com" ? "x.com" : r.host === "youtu.be" ? "youtube.com" : r.host === "fb.com" ? "facebook.com" : r.host === "threads.com" ? "threads.net" : r.host)));
+  const platforms = [...new Set(counted.filter((r) => r.kind === "social").map((r) => (r.host === "twitter.com" ? "x.com" : r.host === "youtu.be" ? "youtube.com" : r.host === "fb.com" ? "facebook.com" : r.host === "threads.com" ? "threads.net" : r.host)))];
+  // Instagram first, so the cap keeps the post worth the most.
+  platforms.sort((a, b) => (b === "instagram.com" ? 1 : 0) - (a === "instagram.com" ? 1 : 0));
+  const social = platforms.slice(0, w.maxShares).reduce((sum, h) => sum + (h === "instagram.com" ? w.igShare : w.social), 0);
   const site = counted.some((r) => r.kind === "site");
-  return Math.min(MAX_SHARES, platforms.size) * SHARE_POINTS + (site ? LINK_POINTS : 0);
+  return social + (site ? w.siteLink : 0);
+}
+
+/** Has this entrant told us their Instagram handle (a "follow" row that still counts)? */
+export function followed(rows: { kind: string; status: string }[]): boolean {
+  return rows.some((r) => r.kind === "follow" && (r.status === "ok" || r.status === "trust"));
 }
 
 export type BonusVia = "premium" | "watch" | "claim";
@@ -538,6 +629,10 @@ export interface PointsInput {
   bonusPoints?: number;
   /** Points from the entrant's shared posts (sharePoints). */
   shares?: number;
+  /** Said they follow us on Instagram this round (IG_FOLLOW_POINTS). */
+  igFollow?: boolean;
+  /** The round's weights (weightsOf); the current ones when absent. */
+  weights?: RoundWeights;
 }
 
 export interface Points {
@@ -555,6 +650,8 @@ export interface Points {
   discord: number;
   /** Shared posts (sharePoints), or 0. */
   share: number;
+  /** Instagram follow (IG_FOLLOW_POINTS), or 0. */
+  igFollow: number;
   /** Friends counted (after the cap). */
   referralsCounted: number;
   /** Of those, star friends (Premium or active). */
@@ -566,17 +663,19 @@ export function entryPoints(p: PointsInput): Points {
   const bonusVia: BonusVia | null = p.premium ? "premium" : p.watches > 0 ? "watch" : p.bonusClaimed ? "claim" : null;
   const referralsCounted = Math.max(0, Math.min(MAX_REFERRALS, Math.floor(p.referrals ?? 0)));
   const checkins = Math.max(0, Math.floor(p.checkins));
-  const entry = ENTRY_POINTS;
-  const bonus = bonusVia ? (p.bonusPoints ?? BONUS_POINTS) : 0;
+  const w = p.weights ?? ROUND_WEIGHTS;
+  const entry = w.entry;
+  const bonus = bonusVia ? (p.bonusPoints ?? w.bonus) : 0;
   const checkin = p.checkinPoints !== undefined ? Math.max(0, Math.floor(p.checkinPoints)) : checkins * CHECKIN_POINTS;
   // Star friends count first, so the cap of ten keeps the best ones.
   const starCounted = Math.max(0, Math.min(referralsCounted, Math.floor(p.starReferrals ?? 0)));
-  const referral = starCounted * STAR_REFERRAL_POINTS + (referralsCounted - starCounted) * REFERRAL_POINTS;
+  const referral = starCounted * w.starReferral + (referralsCounted - starCounted) * w.referral;
   const contribution = Math.max(0, Math.floor(p.contributions ?? 0));
   const app = p.app ? APP_POINTS : 0;
-  const discord = p.discord ? DISCORD_POINTS : 0;
+  const discord = p.discord ? w.discord : 0;
   const share = Math.max(0, Math.floor(p.shares ?? 0));
-  return { points: entry + bonus + checkin + referral + contribution + app + discord + share, entry, bonus, bonusVia, checkin, referral, contribution, app, discord, share, referralsCounted, starCounted, reason: bonusVia ?? "base" };
+  const igFollow = p.igFollow ? w.igFollow : 0;
+  return { points: entry + bonus + checkin + referral + contribution + app + discord + share + igFollow, entry, bonus, bonusVia, checkin, referral, contribution, app, discord, share, igFollow, referralsCounted, starCounted, reason: bonusVia ?? "base" };
 }
 
 // ---------------------------------------------------------------------------------------------------------------

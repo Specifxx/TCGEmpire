@@ -38,7 +38,7 @@ export function GiveawayClaimForm() {
     const fd = new FormData(e.currentTarget);
     const data: Record<string, unknown> = Object.fromEntries(fd.entries());
     data.confirmEmail = fd.get("confirmEmail") === "on";
-    data.hideName = fd.get("hideName") === "on";
+    data.showName = fd.get("showName") === "on";
     try {
       const r = await fetch("/api/giveaway/claim", {
         method: "POST",
@@ -105,16 +105,18 @@ export function GiveawayClaimForm() {
         <fieldset className="space-y-2 rounded-xl border border-white/10 p-3">
           <legend className="px-1 text-xs font-semibold uppercase tracking-wide opacity-70">2 · Your name in the Winners spotlight</legend>
           <p className="text-sm opacity-80">
-            We&apos;ll announce the win publicly as <b>{info.publicName ?? "the winner"}</b>. Pick a nickname instead, or hide it. Never your address or email.
+            Happy for us to say you won? We&apos;d show <b>{info.publicName ?? "your first name and initial"}</b> (or a nickname you pick) with the prize on our
+            winners page and in our winners post on Instagram. Never your address or email. Leave it unticked and you&apos;re &quot;Anonymous winner&quot;.
           </p>
+          <label className="flex items-start gap-2 text-sm">
+            <input type="checkbox" name="showName" className="mt-1" />
+            <span>Yes, show my first name (or nickname) as a winner</span>
+          </label>
           <label className="block text-sm">
-            <span className="opacity-85">Nickname (optional, up to 40 characters)</span>
+            <span className="opacity-85">Nickname instead (optional, up to 40 characters)</span>
             <input name="spotlightName" maxLength={40} className="mt-1 w-full rounded-lg border border-white/15 bg-black/20 px-3 py-2" />
           </label>
-          <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" name="hideName" />
-            <span>Announce me as &quot;Anonymous winner&quot;</span>
-          </label>
+          <p className="text-xs opacity-70">When it arrives, a photo on your socials tagging @tcgprices.app makes our day (never required).</p>
         </fieldset>
         <p className="pt-1 text-xs font-semibold uppercase tracking-wide opacity-70">3 · Where to post it</p>
         {FIELDS.map((f) => (

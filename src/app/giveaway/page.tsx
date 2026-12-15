@@ -20,13 +20,12 @@ import {
   ENTRY_POINTS,
   MAX_REFERRALS,
   startShown,
-  REFERRAL_POINTS,
   STAR_FRIEND_CHECKINS,
-  STAR_REFERRAL_POINTS,
   BONUS_190_FROM,
-  LINK_POINTS,
-  MAX_SHARES,
-  SHARE_POINTS,
+  weightsOf,
+  OUR_INSTAGRAM,
+  OUR_INSTAGRAM_URL,
+  type RoundWeights,
 } from "@/lib/giveaway";
 import { GiveawayEnter } from "@/components/giveaway/GiveawayEnter";
 import { CONTRIBUTION_POINTS, DAILY_CONTRIBUTION_CAP } from "@/lib/contributions";
@@ -55,24 +54,34 @@ export function generateMetadata(): Metadata {
   };
 }
 
-const ways = (STREAK: boolean) => [
-  { pts: `+${ENTRY_POINTS}`, title: "Enter", text: "Sign in free and press Enter. That's your first 10 tickets.", tone: "text-brand-400" },
-  { pts: `+${bonusShown()}`, title: "Free bonus", text: "Watch any card's price, or just claim it. Premium members get it automatically.", tone: "text-gold" },
-  STREAK
-    ? { pts: `+1 to +${STREAK_CAP}`, title: "Check in daily", text: `Day one is 1 point, each day in a row one more, up to ${STREAK_CAP} a day.`, tone: "text-sky-400" }
-    : { pts: `+${CHECKIN_POINTS}`, title: "Check in daily", text: "One tap a day while the giveaway is open. It adds up fast.", tone: "text-sky-400" },
-  { pts: `+${CONTRIBUTION_POINTS.hot}`, title: "Help the community", text: `Each deal you vote hot or cold or flag as gone, each collector pulse answer (+${CONTRIBUTION_POINTS.pull} for a pull log), signed in on any of our card sites. Up to ${DAILY_CONTRIBUTION_CAP} a day.`, tone: "text-emerald-400" },
-  ...(Date.now() >= Date.parse(BONUS_190_FROM)
-    ? [{ pts: `+${SHARE_POINTS}`, title: "Share it", text: `A public post about the giveaway with a link to it and #giveaway: +${SHARE_POINTS} a platform, up to ${MAX_SHARES}. A nofollow link from your own site or blog: +${LINK_POINTS}.`, tone: "text-orange-400" }]
-    : []),
-  { pts: `+${REFERRAL_POINTS}`, title: "Invite friends", text: `Each friend who joins with your link and confirms their email, up to ${MAX_REFERRALS}. ${STAR_REFERRAL_POINTS} for a friend who takes Premium or checks in on ${STAR_FRIEND_CHECKINS} days.`, tone: "text-fuchsia-400" },
-];
+// How to earn, as the owner's ladder (2026-12-15): multiples of being a member. December's rounds keep their published numbers.
+const ways = (STREAK: boolean, w: RoundWeights) => {
+  const x = (n: number) => `×${Math.round((n / w.entry) * 10) / 10}`;
+  const sharing = Date.now() >= Date.parse(BONUS_190_FROM);
+  return [
+    { pts: x(w.entry), sub: `+${w.entry}`, title: "Be a member", text: `Sign in free and press Enter: your first ${w.entry} tickets.`, tone: "text-brand-400" },
+    STREAK
+      ? { pts: `up to ${x(STREAK_CAP)}`, sub: `+1 to +${STREAK_CAP} a day`, title: "Check in daily", text: `Day one is 1 point, each day in a row one more, up to ${STREAK_CAP} a day.`, tone: "text-sky-400" }
+      : { pts: x(CHECKIN_POINTS), sub: `+${CHECKIN_POINTS} a day`, title: "Check in daily", text: "One tap a day while the giveaway is open. It adds up fast.", tone: "text-sky-400" },
+    ...(w.igFollow > 0
+      ? [{ pts: x(w.igFollow), sub: `+${w.igFollow}`, title: "Follow us on Instagram", text: `Follow @${OUR_INSTAGRAM} and add your username. We check the winner follows.`, tone: "text-pink-400" }]
+      : []),
+    { pts: x(w.discord), sub: `+${w.discord}`, title: "Join our Discord", text: "Join TCG Deals & Restocks and type /giveaway there. Once per giveaway.", tone: "text-indigo-400" },
+    { pts: `${x(w.referral)} each`, sub: `+${w.referral} a friend`, title: "Invite friends", text: `Each friend who joins with your link and confirms their email, up to ${MAX_REFERRALS}. ${w.starReferral} for a friend who takes Premium or checks in on ${STAR_FRIEND_CHECKINS} days.`, tone: "text-fuchsia-400" },
+    ...(sharing
+      ? [{ pts: x(w.igShare), sub: `+${w.igShare}`, title: "Share it on your Instagram", text: `A post or reel on your own Instagram, tagging @${OUR_INSTAGRAM} with #giveaway. Other platforms +${w.social} each, up to ${w.maxShares}; a nofollow link from your own site +${w.siteLink}.`, tone: "text-orange-400" }]
+      : []),
+    { pts: x(w.entry + w.bonus), sub: `${w.entry + w.bonus} tickets`, title: "Premium", text: `Premium members get the +${w.bonus} bonus automatically. Free accounts get exactly the same by watching any price or claiming it.`, tone: "text-gold" },
+    { pts: `+${CONTRIBUTION_POINTS.hot}`, sub: `up to ${DAILY_CONTRIBUTION_CAP} a day`, title: "Help the community", text: `Each deal you vote hot or cold or flag as gone, each collector pulse answer (+${CONTRIBUTION_POINTS.pull} for a pull log), signed in on any of our card sites.`, tone: "text-emerald-400" },
+  ];
+};
 
 export default function GiveawayPage() {
   const now = new Date();
   const G = currentGiveaway(now);
   const STREAK = checkinRuleOf(G) === "streak";
-  const WAYS = ways(STREAK);
+  const W = weightsOf(G);
+  const WAYS = ways(STREAK, W);
   const open = giveawayState(G, now) === "open";
   const closesText = `${sydneyDateTime(G.closesAt)} Sydney time (${sydneyZone(G.closesAt)})`;
   const closesShort = sydneyDate(G.closesAt);
@@ -124,6 +133,11 @@ export default function GiveawayPage() {
         </h2>
         <p className="mt-1 text-sm opacity-80">Every winner is drawn from a public random number and announced here by the name they chose.</p>
         <GiveawayWinners url="/api/giveaway/winners?site=rift" className="mt-3" />
+        <p className="mt-3 text-sm">
+          <Link href="/giveaway/winners" prefetch={false} className="font-semibold underline">
+            Every winner from all our card sites, and their giveaways open now →
+          </Link>
+        </p>
       </section>
 
       {(next || teaser) && (
@@ -140,11 +154,13 @@ export default function GiveawayPage() {
       )}
 
       <section className="mt-10">
-        <h2 className="text-xl font-semibold">How to earn points</h2>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <h2 className="text-xl font-semibold">How to multiply your tickets</h2>
+        <p className="mt-1 text-sm opacity-80">×1 is what being a member earns ({W.entry} tickets). Everything else multiplies it.</p>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {WAYS.map((w) => (
-            <div key={w.title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+            <div key={w.title} className={`rounded-2xl border p-4 ${w.title === "Premium" ? "border-gold/50 bg-gold/10" : "border-white/10 bg-white/[0.03]"}`}>
               <p className={`text-2xl font-extrabold ${w.tone}`}>{w.pts}</p>
+              <p className="text-xs opacity-70">{w.sub}</p>
               <p className="mt-1 font-semibold">{w.title}</p>
               <p className="mt-1 text-sm opacity-80">{w.text}</p>
             </div>
@@ -216,8 +232,9 @@ export default function GiveawayPage() {
           {Date.now() >= Date.parse(BONUS_190_FROM) && (
             <li>
               <strong>Sharing.</strong> An entrant who posts about this giveaway can paste the link to their public post on this page. A post on X,
-              Instagram, TikTok, Threads, Bluesky, YouTube or Facebook that links to the giveaway or names our site and says #giveaway earns {SHARE_POINTS}{" "}
-              points, once a platform, up to {MAX_SHARES}; a post on the entrant&apos;s own blog, site or forum earns {LINK_POINTS} points once if its link to us
+              TikTok, Threads, Bluesky, YouTube or Facebook that links to the giveaway or names our site and says #giveaway earns {W.social} points, and a
+              post or reel on Instagram that tags @{OUR_INSTAGRAM} or names our site and says #giveaway earns {W.igShare}; once a platform, up to {W.maxShares}{" "}
+              platforms. A post on the entrant&apos;s own blog, site or forum earns {W.siteLink} points once if its link to us
               is marked rel=&quot;nofollow&quot;, &quot;sponsored&quot; or &quot;ugc&quot;. We read each post once when it is pasted. A post we cannot read
               counts on trust and is checked by hand if it belongs to the winner: a fake, private or deleted post voids the win and the prize is redrawn.
               Reddit posts, purchases, tagging other people and copied posts earn nothing. Sharing is free, like every other way to earn points.
@@ -240,8 +257,19 @@ export default function GiveawayPage() {
             ) : (
               <>{CHECKIN_POINTS} points for each day it checks in on this page while the giveaway is open (one a day, by Sydney date),</>
             )}
-            and {REFERRAL_POINTS} points for each friend who creates a new account with its invite link during the giveaway and confirms their email, up
-            to {MAX_REFERRALS} friends. A friend counts {STAR_REFERRAL_POINTS} points instead of {REFERRAL_POINTS} once they also have Premium or have checked in on {STAR_FRIEND_CHECKINS} days of this giveaway, so a friend&apos;s free activity counts exactly as much as a friend&apos;s purchase. While the giveaway is open, an account signed in on any of
+            {W.discord} points once for joining our Discord server (shown by running /giveaway inside it),{" "}
+            {W.igFollow > 0 ? (
+              <>
+                {W.igFollow} points once for following{" "}
+                <a className="underline" href={OUR_INSTAGRAM_URL} rel="noopener">
+                  @{OUR_INSTAGRAM}
+                </a>{" "}
+                on Instagram (the entrant gives their username; one username per entry; we check the winner&apos;s account follows us before the prize is
+                posted, and a winner who does not is redrawn),{" "}
+              </>
+            ) : null}
+            and {W.referral} points for each friend who creates a new account with its invite link during the giveaway and confirms their email, up
+            to {MAX_REFERRALS} friends. A friend counts {W.starReferral} points instead of {W.referral} once they also have Premium or have checked in on {STAR_FRIEND_CHECKINS} days of this giveaway, so a friend&apos;s free activity counts exactly as much as a friend&apos;s purchase. While the giveaway is open, an account signed in on any of
             our card sites also earns community points: {CONTRIBUTION_POINTS.hot} for each deal it votes hot or cold or flags as gone, {CONTRIBUTION_POINTS.pulse} for
             each collector pulse answer and {CONTRIBUTION_POINTS.pull} for each pull log, each counted once, at most {DAILY_CONTRIBUTION_CAP} a day (Sydney date). Points made with more than one account by the same person, invites to your own or fake accounts, and points made
             by automated means are void, and we may remove them.
@@ -280,6 +308,13 @@ export default function GiveawayPage() {
           </li>
           <li>
             <strong>Changes.</strong> If something outside our control stops the draw running fairly, we may change or cancel it and say so on this page.
+            {W.igFollow > 0 && (
+              <>
+                {" "}
+                On 15 December 2026 we added points for following us on Instagram and raised the points for friends, Discord and Instagram posts. Nothing went
+                down, and they count for everyone who entered, from the start of this giveaway.
+              </>
+            )}
           </li>
         </ol>
       </section>
