@@ -2,7 +2,8 @@ name: Premium origins
 
 # Read-only: where Premium payers came from and where the funnel loses people
 # (scripts/premium-origins.ts, Premium growth plan A20, 2026-12-15). Counts only:
-# no email, name, user id or customer id. Dispatch it for a fresh read.
+# no email, name, user id or customer id. Dispatch it for a fresh read; the counts are
+# also packed into the run's annotations, readable through the check-runs API.
 
 on:
   workflow_dispatch:
@@ -10,9 +11,6 @@ on:
       days:
         description: "Look-back for checkout sessions and clicks"
         default: "60"
-  push:
-    branches: ["claude/project-thread-924yuc"]
-    paths: ["scripts/premium-origins.ts", ".github/workflows/premium-origins.yml"]
 
 permissions:
   contents: read

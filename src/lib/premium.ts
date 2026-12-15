@@ -519,7 +519,14 @@ export async function runCheckoutRecovery(): Promise<number> {
   // row from before the tier column (null) reads as Premium, as it did then.
   const clicks = await prisma.premiumClick.groupBy({
     by: ["userId", "tier"],
-    where: { source: "checkout", userId: { not: null }, createdAt: { gte: windowStart, lte: windowEnd } },
+    // A checkout started on a sister site (surface "sister-<site>…") is left out: this email is RiftCompare's and links
+    // riftcompare.com, where a sister member never goes (lib/premium-brand.ts). Null surfaces stay in (old or direct).
+    where: {
+      source: "checkout",
+      userId: { not: null },
+      createdAt: { gte: windowStart, lte: windowEnd },
+      OR: [{ surface: null }, { NOT: { surface: { startsWith: "sister-" } } }],
+    },
     _max: { createdAt: true },
   });
   const latestTier = new Map<string, { tier: PremiumTierKey; at: number }>();

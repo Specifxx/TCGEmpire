@@ -33,7 +33,8 @@ test("no marketing workflow or Vercel cron is scheduled", () => {
 test("the Premium email, the watch recap (Bill, 2026-11-22), the 3-day pass (Bill, 2026-11-27) and the weekly price-drop email (Bill, 2026-12-03) are the only campaigns let through; everything else stays refused", async () => {
   // 2026-12-08: the one-off Premium price-rise note joins the list (Bill: "let people know now").
   // 2026-12-11: the one-off "Pick one to watch" email to accounts that set up nothing (lib/watch-starter.ts).
-  assert.deepEqual([...MARKETING_ALLOWED], ["premium-offer", "watch-recap", "premium-gift-pass", "weekly-drop", "premium-rise", "watch-starter"]);
+  // 2026-12-15: the one-time checkout-recovery note (Premium growth plan A20, Bill's 2026-12-05 okay to email users).
+  assert.deepEqual([...MARKETING_ALLOWED], ["premium-offer", "watch-recap", "premium-gift-pass", "weekly-drop", "premium-rise", "watch-starter", "checkout-recovery"]);
   const src = readFileSync("src/lib/email.ts", "utf8");
   // Only sendPremiumOfferEmail names the campaign.
   assert.equal(src.match(/campaign: "premium-offer"/g)?.length, 1);

@@ -28214,3 +28214,17 @@ central place with all our winners, linking every site's giveaway, with winners 
   (now with `siteName`, `giveawayUrl` and `open`). A winner is named only after they claim and tick "Yes, show my first name"; before,
   "Winner drawn · prize on its way" with the prize and site. The owner asked for links to all the sites: they sit on this one page only,
   `rel="nofollow"`, never a block on every page (the network one-footer-link rule).
+
+## Premium growth plan: checkout recovery back on, and a read that needs no browser (2026-12-15)
+
+Action A20 (Product and Premium SteerCo, 15 Dec): Premium had 13 paying against a target of 30 by 21 Dec. The first
+read that needed no browser (`scripts/premium-origins.ts`, `premium-origins.yml`, counts only) said:
+
+- 35 subscriptions ever; 13 pay now. 11 of the 13 came through a trial, and 9 of the 13 subscribed on the day they made
+  their account. None of the 13 had a free grant first. Trials stopped on 3 Dec, so the path most payers took is gone.
+- Last 60 days: 481 Premium clicks (328 from the navbar link, 228 of them signed out), 23 checkouts started, 10 completed,
+  12 expired unpaid. One-off passes (live since the 14 Dec release): no checkout started yet.
+- The checkout-recovery email had been off since the 9 Nov email policy. Bill okayed emailing users on 5 Dec, so it is
+  back as its own allowed campaign (`checkout-recovery`): one email per account ever, 20-72 hours after an unpaid
+  checkout, RiftCompare checkouts only (a sister member never visits riftcompare.com), now naming the Day and Week passes
+  as the step down because no plan has a trial. Daily job `premium-checkout-recovery.yml`, watched by the ops monitor.
