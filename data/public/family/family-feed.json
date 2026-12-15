@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-15T04:28:17.839Z",
+ "generatedAt": "2026-12-15T16:29:47.356Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -316,6 +316,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "EU",
+   "title": "Riftbound Unleashed Champion Deck (Vex)",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Unleashed%20Champion%20Deck%20(Vex)",
+   "cents": 1890,
+   "currency": "EUR",
+   "store": "La Gilda di Busto",
+   "image": "https://cdn.shopify.com/s/files/1/0663/5736/2928/files/riftbound-unleashed-champion-deck-vi-eng.png?v=1773859081",
+   "refCents": 2999,
+   "refLabel": "median store price",
+   "savingPct": 37
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
    "title": "Riftbound Radiance Showdown Decks",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Showdown%20Decks",
    "cents": 1999,
@@ -325,20 +339,6 @@
    "refCents": 3158,
    "refLabel": "median store price",
    "savingPct": 37
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
-   "title": "Riftbound Origins: Proving Grounds",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%3A%20Proving%20Grounds",
-   "cents": 2999,
-   "currency": "EUR",
-   "store": "Moon-Shadow Store",
-   "image": "https://cdn.shopify.com/s/files/1/1042/8026/0945/files/Download_2.webp?v=1783115416",
-   "refCents": 4390,
-   "refLabel": "median store price",
-   "savingPct": 32
   },
   {
    "kind": "preorder",
