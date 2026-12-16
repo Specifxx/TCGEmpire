@@ -135,7 +135,9 @@ export default async function SealedProductPage({ params }: { params: { slug: st
             {answer.sentence}
           </p>
         )}
-        <p className="mt-1 max-w-2xl text-sm text-slate-400">
+        {/* Phones skip this line (design pass 2026-12-16): the price table's own heading says the same, and it held the table
+            84px lower on a 390px phone. It stays in the server HTML. */}
+        <p className="mt-1 hidden max-w-2xl text-sm text-slate-400 sm:block">
           Every store we track that lists the {g.name}, cheapest in-stock first, with eBay and TCGplayer
           {listedIn > 1 ? `, in your market (we track it in ${listedIn} markets).` : "."}
         </p>
