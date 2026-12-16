@@ -29,6 +29,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v4
+
       - name: Read Vercel billing and check the cap
         env:
           VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
