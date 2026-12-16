@@ -30,6 +30,7 @@ import {
   type ItemSale,
   type SkuLine,
   mergeDays,
+  invoiceBonusDays,
   stripeDays,
   windows,
   type DayAmount,
@@ -64,7 +65,7 @@ const TIMEOUT_MS = 25_000;
 /** How far back "all time" reaches. RiftCompare's earning history starts in 2026. */
 export const EARNINGS_SINCE = /^\d{4}-\d{2}-\d{2}$/.test(process.env.EARNINGS_SINCE ?? "") ? process.env.EARNINGS_SINCE! : "2026-01-01";
 
-type Fetcher = () => Promise<Omit<SourceResult, "key" | "fetchedAt">>;
+type Fetcher = (previous?: SourceResult) => Promise<Omit<SourceResult, "key" | "fetchedAt">>;
 const memo: Map<string, SourceResult> = ((globalThis as { __rcEarnings?: Map<string, SourceResult> }).__rcEarnings ??= new Map());
 
 const notConfigured = (detail: string) => ({ status: "not-configured" as const, detail, days: [] as DayAmount[] });
@@ -158,7 +159,7 @@ async function impactSkuReport(sid: string, headers: Record<string, string>): Pr
   throw lastError;
 }
 
-const fetchImpact: Fetcher = async () => {
+const fetchImpact: Fetcher = async (previous) => {
   const sid = process.env.IMPACT_ACCOUNT_SID;
   const token = process.env.IMPACT_AUTH_TOKEN;
   if (!sid || !token) return notConfigured("Set IMPACT_ACCOUNT_SID and IMPACT_AUTH_TOKEN (Impact → Settings → API).");
@@ -193,7 +194,8 @@ const fetchImpact: Fetcher = async () => {
     console.error("[earnings] impact invoices (bonuses) failed:", e);
     bonusNote = " Bonus invoices could not be read this time.";
   }
-  const bonusDays = impactBonusDays(bonuses);
+  const bonusDays = invoiceBonusDays(bonusNote ? null : impactBonusDays(bonuses), previous);
+  if (bonusNote && bonusDays.length) bonusNote += " Showing previously reported bonuses.";
   // The items of each order. A failed read never sinks the commissions either.
   let items: ItemSale[] | undefined;
   let itemNote = "";
@@ -214,7 +216,7 @@ const fetchImpact: Fetcher = async () => {
       { label: `Approved (${count("APPROVED")} actions)`, counted: true, days: impactActionDays(actions, ["APPROVED"]) },
       { label: `Pending (${actions.length - count("APPROVED") - count("REVERSED")} actions)`, counted: true, days: impactActionDays(actions, ["PENDING"]) },
       { label: `Reversed (${count("REVERSED")} actions, not counted)`, counted: false, days: impactActionDays(actions, ["REVERSED"]) },
-      { label: `Performance bonus (${new Set(bonuses.map((b) => b.key)).size} invoice lines)`, counted: true, days: bonusDays },
+      { label: bonusNote ? (bonusDays.length ? "Performance bonus (last known)" : "Performance bonus (unavailable)") : `Performance bonus (${new Set(bonuses.map((b) => b.key)).size} invoice lines)`, counted: true, days: bonusDays },
     ],
     detail: `${actions.length} actions, fetched ${how}, plus performance bonuses from Impact invoices (dated to the month they reward). Payouts in each action's own currency.${bonusNote}${itemNote}`,
   };
@@ -484,7 +486,7 @@ const isStored = (key: EarningsSourceKey) => STORED_SOURCES.includes(key);
 async function fetchLive(key: EarningsSourceKey, prev: SourceResult | undefined): Promise<SourceResult> {
   let res: SourceResult;
   try {
-    res = { key, fetchedAt: Date.now(), ...(await FETCHERS[key]()) };
+    res = { key, fetchedAt: Date.now(), ...(await FETCHERS[key](prev)) };
   } catch (e) {
     console.error(`[earnings] ${key} failed:`, e);
     // An error message from the API, never the credentials (they are only ever in headers).

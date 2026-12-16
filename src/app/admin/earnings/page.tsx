@@ -5,6 +5,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { formatMoney } from "@/lib/format";
 import {
+  weeklyComparison,
   RANGES,
   SOURCE_LABELS,
   addDays,
@@ -121,8 +122,9 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
   const series = seriesFor(live, range, today, display);
   const peak = Math.max(1, ...series.map((b) => Math.max(0, b.cents)));
   const lineSeries = lineMode === "total" ? runningTotal(series) : series;
-  // Today is still filling in (eBay reports a day or two late), so the trend stops at yesterday.
-  const trendSeries = range !== "all" && lineSeries.at(-1)?.label === today ? lineSeries.slice(0, -1) : lineSeries;
+  const week = weeklyComparison(live, today, display);
+  const failed = sources.filter(s => s.status === "error");
+  const trendSeries = range === "all" ? lineSeries.slice(0, -1) : lineSeries.filter(b => b.label <= week.end);
   const trend = linearTrend(trendSeries.map((b) => b.cents));
   // Forecast (2026-10-28): every range sees the same projection, fitted on all days.
   const forecast = forecastQuarters(live, today, display);
@@ -290,6 +292,23 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
             <span className={`num text-lg font-extrabold ${profit(range) >= 0 ? "text-up" : "text-rose-400"}`}>{money(profit(range))}</span>
           </div>
         </div>
+        <section className="card-surface rounded-2xl border border-ink-700 p-4 sm:col-span-2">
+          <h2 className="font-bold">Weekly earnings change · {money(week.change)}</h2>
+          <p className="my-2 text-xs text-slate-400">Seven days ending on each date, including pending amounts. Excludes today and the two previous days for reporting delays. Manual uploads may lag further.</p>
+          {failed.map(s => <p key={s.key} className="text-sm text-amber-300">{SOURCE_LABELS[s.key]} failed to refresh. {s.days.length ? "Showing saved figures." : "Figures unavailable."}</p>)}
+          {live.some(s => s.key === "tcgplayer" && s.detail?.includes("Bonus invoices could not be read")) && <p className="text-sm text-amber-300">Impact bonus invoices failed to refresh. See Connections for details.</p>}
+          <div className="overflow-x-auto">
+            <table className="w-full whitespace-nowrap text-right text-sm num">
+              <thead><tr><th className="text-left">Source</th><th>{week.previousEnd}</th><th>{week.end}</th><th>Change</th></tr></thead>
+              <tbody>{week.rows.map(row => <tr key={row.key}>
+                <th className="py-1 pr-4 text-left font-normal">{SOURCE_LABELS[row.key]}</th>
+                <td>{money(row.previous)}</td><td>{money(row.current)}</td>
+                <td className={row.change < 0 ? "text-rose-400" : row.change > 0 ? "text-up" : ""}>{money(row.change)}</td>
+              </tr>)}</tbody>
+              <tfoot><tr className="border-t border-ink-700 font-bold"><th className="text-left">Combined</th><td>{money(week.previous)}</td><td>{money(week.current)}</td><td>{money(week.change)}</td></tr></tfoot>
+            </table>
+          </div>
+        </section>
         <div className="card-surface rounded-2xl border border-ink-700 p-4 sm:col-span-2">
           <div className="text-[11px] font-bold uppercase tracking-widest text-slate-400">{range === "all" ? "By month" : "By day"}</div>
           {series.length ? (
@@ -339,7 +358,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
             {trend && lineMode === "day" && (
               <p className="mt-1 text-xs text-slate-400">
                 Trend: {money(Math.round(Math.max(0, trend.start)))} → {money(Math.round(Math.max(0, trend.end)))} a {range === "all" ? "month" : "day"} across this range
-                {range !== "all" ? " (today left out while it fills in)" : ""}.
+                {range === "all" ? " (current month excluded)" : " (today and the two prior days excluded for reporting delays)"}.
               </p>
             )}
           </>
@@ -973,7 +992,7 @@ function SourceRow({
         const latest = r.key === "1d" ? latestDayFigure(s, today, display) : null;
         if (latest)
           return (
-            <td key={r.key} className="num px-3 py-2.5 text-right text-slate-400" data-latest-day={latest.day} title="eBay has nothing dated today yet; this is its latest day with earnings.">
+            <td key={r.key} className="num px-3 py-2.5 text-right text-slate-400" data-latest-day={latest.day} title="Latest day with earnings for this source.">
               {money(latest.total.cents)}
               <div className="text-[10px] text-slate-500">{shortDay(latest.day)} · latest</div>
             </td>

@@ -1226,3 +1226,23 @@ export function uniqueGoaffpro(sales: readonly GoaffproSale[]): GoaffproSale[] {
   for (const s of sales) m.set(String(s.order_id ?? `${s.order_date}|${s.affiliate_commission}`), s);
   return [...m.values()];
 }
+
+// Allow two full days for late network transactions, in addition to today.
+export function weeklyComparison(sources: readonly Pick<SourceResult, "key" | "days">[], today: string, display: string) {
+  const end = addDays(today, -3);
+  const previousEnd = addDays(end, -7);
+  const rows = sources.map(({ key, days }) => {
+    const current = totalFor(days, "7d", end, display).cents;
+    const previous = totalFor(days, "7d", previousEnd, display).cents;
+    return { key, current, previous, change: current - previous };
+  }).sort((a, b) => a.change - b.change);
+  const current = rows.reduce((sum, row) => sum + row.current, 0);
+  const previous = rows.reduce((sum, row) => sum + row.previous, 0);
+  return { rows, end, previousEnd, current, previous, change: current - previous };
+}
+
+// A successful empty invoice response supersedes old bonuses. Only a failed
+// read can reuse the bonus component, never old action commissions.
+export function invoiceBonusDays(fresh: DayAmount[] | null, previous?: SourceResult): DayAmount[] {
+  return fresh ?? previous?.checks?.find(c => c.counted && c.label.startsWith("Performance bonus ("))?.days ?? [];
+}
