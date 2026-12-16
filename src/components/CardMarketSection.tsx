@@ -16,7 +16,7 @@ import { StoreCodeChip } from "./StoreCodeChip";
 import { COUNTRIES, COUNTRY_LIST, DEFAULT_COUNTRY } from "@/lib/country";
 import { normaliseCondition, CONDITIONS, cardmarketRetailerFor } from "@/lib/constants";
 import { tcgReferenceRows } from "@/lib/tcg-reference";
-import { affiliateUrl, isPaidLink } from "@/lib/affiliate";
+import { FETCH_PINNED, affiliateUrl, isPaidLink } from "@/lib/affiliate";
 import { bestTreatment } from "@/lib/best-price";
 import { BestPriceTag, BestPriceNote } from "./BestPriceTag";
 import { playedDiscounts, playedDiscountText } from "@/lib/played-discount";
@@ -514,7 +514,7 @@ export function CardPriceComparison({
                     inStock
                     variant={r.finish === "Foil" ? "foil" : "nonfoil"}
                     condition={r.condition}
-                    surface="table_pinned"
+                    surface={FETCH_PINNED ? "table_pinned" : "table"}
                     className="btn-buy flex-1 justify-center sm:flex-none xl:min-w-[11.25rem]"
                   >
                     View on Fetch TCG →
@@ -915,10 +915,10 @@ export function CardPriceComparison({
                     )}
                   </li>
                 )}
-            {fetchItems.map((x) => x.node)}
+            {FETCH_PINNED && fetchItems.map((x) => x.node)}
           </ul>
         )}
-        {!(pin.ebay || ebay || pin.tcgplayer || tcg || tcgSearchHref) && fetchItems.length > 0 && (
+        {(FETCH_PINNED ? !(pin.ebay || ebay || pin.tcgplayer || tcg || tcgSearchHref) : prices.length === 0) && fetchItems.length > 0 && (
           <ul className="divide-y divide-ink-800" data-fetch-pinned>{fetchItems.map((x) => x.node)}</ul>
         )}
 
@@ -957,7 +957,12 @@ export function CardPriceComparison({
             </div>
           )}
           <ul className="divide-y divide-ink-800">
-            {rest.map((p) => (visible && !visible.has(p) ? fold(renderRow(p, false) as ReactElement<{ className?: string }>) : renderRow(p, false)))}
+            {rest.flatMap((p) => [
+              // Unpinned Fetch rows (FETCH_PINNED false, owner 2026-12-16): before the first store that costs more.
+              ...(FETCH_PINNED ? [] : fetchItems.filter((f) => rest.find((r) => r.priceCents > f.price) === p).map((f) => f.node)),
+              visible && !visible.has(p) ? fold(renderRow(p, false) as ReactElement<{ className?: string }>) : renderRow(p, false),
+            ])}
+            {!FETCH_PINNED && fetchItems.filter((f) => !rest.some((r) => r.priceCents > f.price)).map((f) => f.node)}
           </ul>
           {view && <div className="border-t border-ink-800"><RowFold view={view} filter={filter} setFilter={setFilter} expanded={expanded} setExpanded={setExpanded} preorder={false} anchor={anchor} /></div>}
           </>
