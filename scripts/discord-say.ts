@@ -5,6 +5,7 @@
 export const ROOMS: Record<string, { id: string; publish: boolean }> = {
   announcements: { id: "1564578305166803054", publish: false },
   giveaways: { id: "1573095082104590346", publish: false },
+  general: { id: "1564578154453147700", publish: false },
   pokemon: { id: "1573095127163998399", publish: true },
   "one-piece": { id: "1573095173410390159", publish: true },
   riftbound: { id: "1573095221007487037", publish: true },
