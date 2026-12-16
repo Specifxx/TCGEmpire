@@ -28325,3 +28325,20 @@ Three marketing sends were scheduled on the same days: the Christmas email (280 
 (54, 16 Dec) and price alerts. Brevo's free plan sends 300 a day, so the later sends of each day would have failed. The weekly drop's
 scheduled run is now a dry run from 16 to 26 Dec (W51 and W52's weekday batches skipped; it sends again on Sunday 27 Dec), and the
 Christmas email's 16 Dec batch is 220 so the watch-starter batch fits. Manual dispatches are unchanged.
+
+## 2026-12-16: the A/B reader takes A/B/C tests, and asks for each kit test in its own window
+
+Owner, 16 Dec: "use fable to research and implement more revenue boosting A/B tests" and "A/B/C tests could work as well with C
+being a control". The test kit on DexCompare and MTG Compare now draws three arms; the reader stays a two-proportion test, so a
+three-arm test is ONE LINE PER VARIANT against the same control (`kitId` names the XP_TESTS id inside k, `compares` the number of
+variants). Every p bound of such a line is divided by `compares` (Bonferroni: early call 0.0025, final 0.02 for two variants), so
+the chance of one false call over the whole test stays what a two-arm test has. First use, k1 (18 to 31 Dec, Dex + MTG pooled,
+sequential): the quick view's "Cheapest price" box as it is (off), with a "View deal at <store>" button (`k1-go`, decides on buy),
+or with the button plus TCGplayer and eBay under it, marked Ad (`k1-duo`, decides on paid, buy is its guard: a duo that wins paid
+and loses buy is looked at before it ships). If both win, the one with the higher paid rate ships.
+
+The fetch changed with it: all the kit's tests on a site share one event (`xp`) and Vercel answers at most 100 values of k, so one
+window from 8 Dec for eight tests of up to eight stages an arm could drop the small counts (back, signup, a new test's first
+days). Each kit test is now asked in its own window (tests with the same window share the query) and only its own keys are kept.
+A few more queries per refresh (six on Dex instead of one); the older hand-built tests are asked as before. That the API orders by
+count and cuts at 100 is read from its behaviour on 26 Nov ("The A/B programme's reader"), not from documentation.

@@ -30,6 +30,12 @@ export type Area = "revenue" | "growth" | "retention";
 export interface Experiment {
   /** The test's id: for the kit, its XP_TESTS id; else a name. */
   id: string;
+  /** A kit test with three arms (A/B/C) is read as one line per variant against the same control: the line's own id ("k1-go"), and
+   *  here the XP_TESTS id inside k ("k1"). */
+  kitId?: string;
+  /** How many variants of the same test are compared with its control (A/B/C: 2). Every p bound is divided by it (Bonferroni), so
+   *  the chance of one false call over the whole test stays what a two-arm test has. */
+  compares?: number;
   area: Area;
   what: string;
   /** Earnings site keys (lib/earnings/sites.ts) the test runs on; their numbers are also pooled when there are several. */
@@ -97,6 +103,14 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // w1 (owner, 2026-12-14: untapped-demand research item 6; CompareEmpire dexcompare-sealed lib/xp.ts, /us/missed-the-drawing): the
   // drawing products' rows open the quick view (compare) vs a large "Buy at <store> · $X" button straight to the cheapest offer (direct).
   { id: "w1", area: "growth", what: '/us/missed-the-drawing rows: quick view (compare) vs a direct "Buy at <store>" button (direct)', sites: ["dex"], event: "xp", kit: true, arms: ["compare", "direct"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-15", to: "2026-12-28", sequential: true },
+  // k1, THE FIRST A/B/C TEST (owner, 2026-12-16: "use fable to research and implement more revenue boosting A/B tests ... A/B/C tests
+  // could work as well with C being a control"; DexCompare and MTG Compare lib/xp.ts k1, components/QuickView.tsx): the quick view's
+  // "Cheapest price" box as it is (off, the control), with one large "View deal at <store>" button (go), or with that button and
+  // TCGplayer and eBay under it, marked Ad (duo). A third of visitors each; exposure = a quick view that drew the box. Two lines, each
+  // variant against the same control, at half the p bounds: go decides on buy clicks, duo on paid clicks (buy is its guard: a duo that
+  // wins paid but loses buy is not shipped without a look). If both win, the one with the higher paid rate ships.
+  { id: "k1-go", kitId: "k1", compares: 2, area: "growth", what: 'quick view "Cheapest price" box with a "View deal at <store>" button (go) vs today\'s box (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "go"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-18", to: "2026-12-31", sequential: true },
+  { id: "k1-duo", kitId: "k1", compares: 2, area: "revenue", what: "quick view box with the button plus TCGplayer and eBay under it, marked Ad (duo) vs today's box (off)", sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "duo"], seen: "seen", goals: ["paid", "buy", "tcg", "ebay"], from: "2026-12-18", to: "2026-12-31", sequential: true },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 
@@ -114,7 +128,7 @@ export function armCounts(x: Experiment, data: ExperimentsData, sites: string[])
   for (const site of sites) {
     for (const [k, n] of Object.entries(data.counts[`${site}|${x.event}`] ?? {})) {
       const parts = k.split(":");
-      const [arm, stage] = x.kit ? (parts[0] === x.id && parts.length === 3 ? [parts[1], parts[2]] : [null, null]) : parts.length === 2 ? [parts[0], parts[1]] : [null, null];
+      const [arm, stage] = x.kit ? (parts[0] === (x.kitId ?? x.id) && parts.length === 3 ? [parts[1], parts[2]] : [null, null]) : parts.length === 2 ? [parts[0], parts[1]] : [null, null];
       if (!arm || !stage || !(arm in out)) continue;
       const w = stage === x.seen ? (x.seenWeight ?? 1) : 1;
       out[arm][stage] = (out[arm][stage] ?? 0) + n * w;
@@ -159,15 +173,19 @@ export function readExperiment(x: Experiment, data: ExperimentsData | null, toda
   const ended = today > (x.goals[0] === "back" ? readUntil(x) : x.to);
   if (!d) return { parts, verdict: { kind: ended ? "no-call" : "running", line: ended ? `ended with no exposure in both arms: ${a} (control) stays` : "no exposure in both arms yet" } };
   const win = d.rateB > d.rateA ? b : a;
-  if (!ended && x.sequential && today >= addDays(x.from, SEQ_FIRST_LOOK_DAYS) && decideHits >= SEQ_MIN_HITS && d.p < SEQ_EARLY_P)
-    return { parts, verdict: { kind: "call", arm: win, line: `EARLY CALL: ${win} wins on ${x.goals[0]} (p ${d.p.toFixed(4)} under the sequential bound ${SEQ_EARLY_P}); ${win === a ? "the control stays" : "ship it to everyone"}` } };
+  // A/B/C: each variant's line has its bounds divided by the number of comparisons.
+  const n = Math.max(1, x.compares ?? 1);
+  const earlyP = SEQ_EARLY_P / n;
+  const finalP = (x.sequential ? SEQ_FINAL_P : 0.05) / n;
+  if (!ended && x.sequential && today >= addDays(x.from, SEQ_FIRST_LOOK_DAYS) && decideHits >= SEQ_MIN_HITS && d.p < earlyP)
+    return { parts, verdict: { kind: "call", arm: win, line: `EARLY CALL: ${win} wins on ${x.goals[0]} (p ${d.p.toFixed(4)} under the sequential bound ${earlyP}); ${win === a ? "the control stays" : "ship it to everyone"}` } };
   if (!ended) {
     const low = d.rateA < d.rateB ? a : b;
     const ratio = Math.min(d.rateA, d.rateB) / Math.max(d.rateA, d.rateB || 1e-9);
     if (decideHits >= 300 && d.p < 0.01 && ratio <= 0.7) return { parts, verdict: { kind: "stop", arm: low, line: `STOP: arm ${low} is ${Math.round((1 - ratio) * 100)}% under at p ${d.p.toFixed(3)}; switch it off (guardrail, not a win)` } };
-    return { parts, verdict: { kind: "running", line: x.sequential ? `running to ${x.to}; read daily from day ${SEQ_FIRST_LOOK_DAYS}, early call at p < ${SEQ_EARLY_P}` : `running to ${x.to}; no verdict before the end` } };
+    return { parts, verdict: { kind: "running", line: x.sequential ? `running to ${x.to}; read daily from day ${SEQ_FIRST_LOOK_DAYS}, early call at p < ${earlyP}` : `running to ${x.to}; no verdict before the end` } };
   }
-  if (d.p < (x.sequential ? SEQ_FINAL_P : 0.05)) {
+  if (d.p < finalP) {
     return { parts, verdict: { kind: "call", arm: win, line: `CALL: ${win} wins on ${x.goals[0]} (p ${d.p.toFixed(3)}); ship it to everyone` } };
   }
   return { parts, verdict: { kind: "no-call", line: `no difference on ${x.goals[0]} (p ${d.p.toFixed(3)}): ${a} (the control) stays` } };
@@ -199,26 +217,40 @@ export async function refreshExperiments(today: string): Promise<ExperimentsData
   if (!cred) return { ...base, status: "not-configured", detail: "VERCEL_ANALYTICS_TOKEN or VERCEL_BILLING_TOKEN and VERCEL_TEAM_ID are not set." };
   const live = EXPERIMENTS.filter((x) => today >= x.from && today <= addDays(readUntil(x), 7));
   if (!live.length) return base;
-  // One window per (site, event): the earliest start to the latest read of the tests that share it.
-  const want = new Map<string, { site: string; event: string; since: string; until: string }>();
+  // The older tests: one window per (site, event), the earliest start to the latest read of the tests that share it.
+  // The kit's tests (since 2026-12-16): one query per (site, event, window), and from each answer only the keys of the tests with
+  // exactly that window. All the kit's tests on a site share ONE event and the API answers at most 100 values of k, largest first:
+  // with eight tests of up to eight stages an arm in one window since 8 Dec, the small counts (back, signup, a new test's first
+  // days) could fall off the end. A test's own window holds fewer keys and no day before its start.
+  const want = new Map<string, { site: string; event: string; since: string; until: string; ids: Set<string> | null }>();
   for (const x of live)
     for (const site of x.sites) {
+      const until = readUntil(x) < today ? readUntil(x) : today;
+      if (x.kit) {
+        const key = `${site}|${x.event}|${x.from}|${until}`;
+        const w = want.get(key) ?? { site, event: x.event, since: x.from, until, ids: new Set<string>() };
+        w.ids!.add(x.kitId ?? x.id);
+        want.set(key, w);
+        continue;
+      }
       const key = `${site}|${x.event}`;
       const w = want.get(key);
-      const until = readUntil(x) < today ? readUntil(x) : today;
-      want.set(key, w ? { ...w, since: x.from < w.since ? x.from : w.since, until: until > w.until ? until : w.until } : { site, event: x.event, since: x.from, until });
+      want.set(key, w ? { ...w, since: x.from < w.since ? x.from : w.since, until: until > w.until ? until : w.until } : { site, event: x.event, since: x.from, until, ids: null });
     }
   try {
     const projects = (await listProjects(cred.token, cred.team)).map((p) => ({ ...p, site: siteForProject(p.name) }));
     await Promise.all(
-      [...want.entries()].map(async ([key, w]) => {
-        const into: Record<string, number> = (base.counts[key] = {});
+      [...want.values()].map(async (w) => {
+        const found: Record<string, number> = {};
         for (const p of projects.filter((q) => q.site === w.site)) {
           const m = valueCounts(
             await get("/v1/query/web-analytics/events/aggregate", { teamId: cred.team, projectId: p.id, since: w.since, until: w.until, by: "eventData/k", limit: "100", filter: `eventName eq '${w.event}'` }, cred.token),
           );
-          for (const [k, v] of m) if (k) into[k] = (into[k] ?? 0) + v;
+          for (const [k, v] of m) if (k && (!w.ids || w.ids.has(k.split(":")[0]))) found[k] = (found[k] ?? 0) + v;
         }
+        // Written after the await, in one step: several windows of one (site, event) fill the same map, each with its own tests' keys.
+        const into = (base.counts[`${w.site}|${w.event}`] ??= {});
+        for (const [k, v] of Object.entries(found)) into[k] = (into[k] ?? 0) + v;
       }),
     );
     return base;
