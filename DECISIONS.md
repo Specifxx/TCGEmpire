@@ -28325,3 +28325,11 @@ Three marketing sends were scheduled on the same days: the Christmas email (280 
 (54, 16 Dec) and price alerts. Brevo's free plan sends 300 a day, so the later sends of each day would have failed. The weekly drop's
 scheduled run is now a dry run from 16 to 26 Dec (W51 and W52's weekday batches skipped; it sends again on Sunday 27 Dec), and the
 Christmas email's 16 Dec batch is 220 so the watch-starter batch fits. Manual dispatches are unchanged.
+
+## 2026-12-16: Confirming a price alert offers a free account
+
+A visitor who sets a price alert on a sister site without an account confirms it from an email. On the FIRST confirmation of an
+address that has no RiftCompare account, the confirmed page (`/api/sister-alerts/confirm`, POST only) now offers "Create my free
+account": the site's ordinary email sign-in link (`signEmailLinkCode`, 20 minutes, `emailLinkUrl`), since the person has just proved
+the address. Nothing is created until they press it; never for an address with an account or on a later confirmation (the
+confirm token is long-lived and sits in every alert email). Alerts are kept by address, so the new account shows them at once.
