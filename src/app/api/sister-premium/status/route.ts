@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { touchActivity } from "@/lib/activity";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { prisma } from "@/lib/db";
 import { PASS_USER_SELECT, passOffersForUser, premiumSourceFor } from "@/lib/premium-pass-server";
@@ -28,7 +29,14 @@ export async function POST(req: Request) {
     const s = await premiumStatusFor(email);
     if (!s) return NextResponse.json({ error: "Sign in again" }, { status: 401, headers });
     // The community handle (lib/handles.ts), so the sister's profile can show and edit it.
-    const handle = await prisma.user.findUnique({ where: { email }, select: { handle: true } }).then((u) => u?.handle ?? null).catch(() => null);
+    // The same read also carries lastActiveAt/activeDays: a member using a sister site (Dex, MTG, TCG Prices...) is USING our sites,
+    // so it counts as activity exactly like a Rift page view (lib/activity.ts, throttled, fire-and-forget). Before 16 Dec 2026 only
+    // Rift renders stamped it, so weekly-active undercounted every sister-site member (weekly usage thread, 16 Dec 2026).
+    const row = await prisma.user
+      .findUnique({ where: { email }, select: { id: true, handle: true, lastActiveAt: true, activeDays: true } })
+      .catch(() => null);
+    if (row) touchActivity(row);
+    const handle = row?.handle ?? null;
     // The one-off passes (lib/premium-pass.ts): the ones this account may buy now (none for a subscriber), and where its
     // Premium comes from, so the sister shows a pass's end with no "Manage billing" ("pass": it just ends) or a lifetime.
     const passUser = await prisma.user.findUnique({ where: { email }, select: PASS_USER_SELECT }).catch(() => null);

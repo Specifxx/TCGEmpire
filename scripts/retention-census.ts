@@ -30,6 +30,26 @@ async function main() {
   out["accounts.new30d"] = await u({ createdAt: { gte: ago(30) } });
   out["accounts.active7d"] = await u({ lastActiveAt: { gte: ago(7) } });
   out["accounts.active30d"] = await u({ lastActiveAt: { gte: ago(30) } });
+  // THE WEEKLY USAGE METRIC (Bill 16 Dec 2026: "95% weekly usage"): accounts that used any of our sites in the last 7 days,
+  // as a share of all accounts. Sister-site visits count since the 16 Dec status-route stamp (api/sister-premium/status).
+  out["weeklyUsage.pct"] = Math.round((1000 * (out["accounts.active7d"] as number)) / Math.max(1, out["accounts.total"] as number)) / 10;
+  const act7 = await safe("act7", async () => {
+    const rows = await prisma.user.findMany({
+      where: { AND: [real, { lastActiveAt: { gte: ago(7) } }] },
+      select: { id: true, signupSource: true },
+    });
+    const ids = rows.map((r) => r.id);
+    const [pa, cc] = await Promise.all([
+      prisma.priceAlert.groupBy({ by: ["userId"], where: { userId: { in: ids } } }),
+      prisma.collectionCard.groupBy({ by: ["userId"], where: { userId: { in: ids } } }),
+    ]);
+    const hooked = new Set([...pa.map((r) => r.userId), ...cc.map((r) => r.userId)]);
+    return {
+      sister: rows.filter((r) => (r.signupSource ?? "").startsWith("sister:")).length,
+      withWatchOrCollection: rows.filter((r) => hooked.has(r.id)).length,
+    };
+  });
+  out["weeklyUsage.active7d.split"] = act7;
   out["accounts.activeDays>=2"] = await u({ activeDays: { gte: 2 } });
   out["accounts.activeDays>=5"] = await u({ activeDays: { gte: 5 } });
   // Of accounts created 8-37 days ago: how many were active again 7+ days after sign-up.
