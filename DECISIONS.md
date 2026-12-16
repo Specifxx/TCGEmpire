@@ -28342,3 +28342,10 @@ The ai_referral event (assistant, landing page) has fired on Rift, OP, TCG Price
 page, so AEO work could not tell which pages ChatGPT and the rest actually cite. Now `/api/demand/<site>?audit=1` carries
 `aiPages` (path → sessions, top 20, 7 and 28 days, by=eventData/page) and the Monday email's "AI answers" lines end with
 "lands on <top 5 pages>". Public URLs and counts only, the same rule and cache as the rest of the audit.
+## 2026-12-16: Confirming a price alert offers a free account
+
+A visitor who sets a price alert on a sister site without an account confirms it from an email. On the FIRST confirmation of an
+address that has no RiftCompare account, the confirmed page (`/api/sister-alerts/confirm`, POST only) now offers "Create my free
+account": the site's ordinary email sign-in link (`signEmailLinkCode`, 20 minutes, `emailLinkUrl`), since the person has just proved
+the address. Nothing is created until they press it; never for an address with an account or on a later confirmation (the
+confirm token is long-lived and sits in every alert email). Alerts are kept by address, so the new account shows them at once.
