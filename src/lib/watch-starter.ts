@@ -30,6 +30,9 @@ import { SITE_URL } from "./site";
 export const STARTER_CAMPAIGN = "watch-starter-2026-12";
 export const STARTER_COUNTER_PREFIX = "wst:";
 export const starterCounterKey = (userId: string) => `${STARTER_COUNTER_PREFIX}${userId}`;
+/** One row per account that set a watch from this email's button (value = unix seconds of the first tap). */
+export const STARTER_TAP_PREFIX = "wsw:";
+export const starterTapKey = (userId: string) => `${STARTER_TAP_PREFIX}${userId}`;
 export const MIN_AGE_DAYS = 3;
 export const PICKS = 3;
 export const DEFAULT_BATCH = 90;

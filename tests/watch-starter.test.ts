@@ -12,6 +12,8 @@ import {
   signStarter,
   starterAudience,
   starterCounterKey,
+  starterTapKey,
+  STARTER_COUNTER_PREFIX,
   starterLink,
   starterRegionOf,
   starterSiteOf,
@@ -164,4 +166,16 @@ test("the sister confirm route hands ws1 tokens to the starter pages before its 
   // A GET never writes: only starterPost touches the database.
   const getBody = pages.slice(pages.indexOf("export function starterGet"), pages.indexOf("export async function starterPost"));
   assert.ok(!/prisma\./.test(getBody));
+});
+
+test("a Watch tap is counted once per account under its own prefix, never mistaken for a sent row", () => {
+  assert.equal(starterTapKey("u1"), "wsw:u1");
+  assert.ok(!starterTapKey("u1").startsWith(STARTER_COUNTER_PREFIX));
+  const pages = readFileSync(join(__dirname, "../src/lib/watch-starter-pages.ts"), "utf8");
+  // both the Rift and the sister success paths count the tap, after the watch is set
+  assert.equal((pages.match(/await countTap\(user\.id\)/g) ?? []).length, 2);
+  assert.match(pages, /update: \{\}/);
+  const server = readFileSync(join(__dirname, "../src/lib/watch-starter-server.ts"), "utf8");
+  assert.match(server, /tapped,/);
+  assert.match(server, /sentNowWatching,/);
 });
