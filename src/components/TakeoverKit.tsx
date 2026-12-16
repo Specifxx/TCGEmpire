@@ -96,6 +96,8 @@ export function TakeoverKit({ cfg, load }: { cfg: KitConfig; load: (store: KitSt
   const reopenTimer = useRef(0);
   const reopens = useRef(0);
   const open = tiles !== null;
+  const loadRef = useRef(load);
+  loadRef.current = load;
   const tag = (s: KitArm) => `${s}:${isPhone() ? "phone" : "desktop"}:${KIT.VERSION}`;
 
   useEffect(() => {
@@ -112,30 +114,36 @@ export function TakeoverKit({ cfg, load }: { cfg: KitConfig; load: (store: KitSt
     reopens.current = 0;
     const view = countKitView();
     if (!kitDue(view, kitShown())) return;
-    void load(arm, path).then((got) => {
+    // The tiles are asked for when it is due to open, through the latest `load`: the site's market or region provider often settles
+    // in an effect after this one (a first render says "US"), and the first page must still get the visitor's own market.
+    const fetchAndOpen = () => {
       if (dead) return;
-      const list = got.filter((t) => t.href && t.name).slice(0, KIT.SHOW);
-      if (list.length < KIT.MIN_TILES) return void send("empty", tag(arm));
-      const tryOpen = () => {
-        if (dead || !kitLive(Date.now(), cfg.on, cfg.quiet, process.env.NEXT_PUBLIC_TAKEOVER)) return;
-        if (document.visibilityState !== "visible" || busy() || otherDialogOpen()) {
-          timer = window.setTimeout(tryOpen, 1500);
-          return;
-        }
-        noteKitShown();
-        openedAt.current = Date.now();
-        clicked.current = false;
-        returnTo.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-        setStore(arm);
-        setLeft(KIT.CLOSE_LOCK_S);
-        setTiles(list);
-        send("shown", `${tag(arm)}:v${Math.min(view, 9)}`);
-      };
-      again.current = () => {
-        if (!dead && kitShown() < KIT.MAX_PER_VISIT) tryOpen();
-      };
-      timer = window.setTimeout(tryOpen, view <= 1 ? KIT.FIRST_PAGE_MS : KIT.LATER_PAGE_MS);
-    });
+      void loadRef.current(arm, path).then((got) => {
+        if (dead) return;
+        const list = got.filter((t) => t.href && t.name).slice(0, KIT.SHOW);
+        if (list.length < KIT.MIN_TILES) return void send("empty", tag(arm));
+        const tryOpen = () => {
+          if (dead || !kitLive(Date.now(), cfg.on, cfg.quiet, process.env.NEXT_PUBLIC_TAKEOVER)) return;
+          if (document.visibilityState !== "visible" || busy() || otherDialogOpen()) {
+            timer = window.setTimeout(tryOpen, 1500);
+            return;
+          }
+          noteKitShown();
+          openedAt.current = Date.now();
+          clicked.current = false;
+          returnTo.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+          setStore(arm);
+          setLeft(KIT.CLOSE_LOCK_S);
+          setTiles(list);
+          send("shown", `${tag(arm)}:v${Math.min(view, 9)}`);
+        };
+        tryOpen();
+      });
+    };
+    again.current = () => {
+      if (!dead && kitShown() < KIT.MAX_PER_VISIT) fetchAndOpen();
+    };
+    timer = window.setTimeout(fetchAndOpen, view <= 1 ? KIT.FIRST_PAGE_MS : KIT.LATER_PAGE_MS);
     return () => {
       dead = true;
       window.clearTimeout(timer);
