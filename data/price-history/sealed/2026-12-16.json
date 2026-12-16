@@ -45,11 +45,11 @@
       "CA": 119999,
       "EU": 71400,
       "UK": 71999,
-      "US": 83889
+      "US": 83886
     },
     "LGC|Booster Pack": {
       "AU": 999,
-      "CA": 899,
+      "CA": 799,
       "US": 499
     },
     "LGC|Bundle": {
@@ -61,7 +61,7 @@
       "US": 3999
     },
     "LGC|Bundle Case": {
-      "US": 79891
+      "US": 79881
     },
     "LGC|Champion Deck": {
       "AU": 3600,
@@ -115,7 +115,7 @@
       "US": 3000
     },
     "LGC|Proving Grounds 2nd Edition": {
-      "CA": 4599,
+      "CA": 4499,
       "EU": 4000,
       "UK": 3439,
       "US": 4999
@@ -246,7 +246,7 @@
       "CA": 89999,
       "EU": 50099,
       "UK": 46499,
-      "US": 54696
+      "US": 54499
     },
     "RAD|Booster Pack": {
       "AU": 999,
@@ -316,12 +316,12 @@
       "US": 13499
     },
     "REC|Booster Case": {
-      "CA": 109999,
+      "CA": 99999,
       "EU": 71400,
       "UK": 62995
     },
     "REC|Booster Pack": {
-      "CA": 899
+      "CA": 799
     },
     "REC|Bundle": {
       "CA": 4995,
@@ -351,7 +351,7 @@
     },
     "SFD|Booster Case": {
       "AU": 160000,
-      "CA": 129999,
+      "CA": 124999,
       "EU": 59790,
       "UK": 73500,
       "US": 94995
@@ -364,7 +364,7 @@
       "US": 600
     },
     "SFD|Bulk Runes": {
-      "US": 1619
+      "US": 1620
     },
     "SFD|Bulk Runes Case": {
       "US": 7399
@@ -456,7 +456,7 @@
       "AU": 144999,
       "EU": 59499,
       "UK": 67100,
-      "US": 84945
+      "US": 88825
     },
     "UNL|Booster Pack": {
       "AU": 1100,
@@ -515,7 +515,7 @@
       "AU": 6900,
       "EU": 2999,
       "UK": 5500,
-      "US": 3499
+      "US": 2901
     },
     "UNL|Sleeved Booster": {
       "EU": 1300,
@@ -757,7 +757,7 @@
     },
     "riftboundxkdacouturecollectionsealedprom": {
       "CA": 35999,
-      "US": 23535
+      "US": 23600
     },
     "riftboundxt12025worldschampionsignaturee": {
       "EU": 20000
