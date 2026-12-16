@@ -2375,11 +2375,6 @@ html[data-sb="buy"] .sb-buy {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .gw-flash { animation: none; }
-  .gw-prize, .gw-prize:hover { transform: none; transition: none; }
-}
-
 /* Shopping refresh: no extra requests or entrance delay. */
 :root { --ce-highlight: rgb(var(--c-brand-400)); }
 :is(#rc-hero .rb-hero-band) {
@@ -2459,4 +2454,10 @@ html[data-sb="buy"] .sb-buy {
 @media (prefers-reduced-motion:no-preference) {
   .ce-price-control:not([hidden]) { animation: ce-reveal .17s ease-out; }
   @keyframes ce-reveal { from { opacity:.7; translate:0 3px; } to { opacity:1; translate:0 0; } }
+}
+
+/* Keep this block last: anything animated above must be stilled here (tests/design-system.test.ts). */
+@media (prefers-reduced-motion: reduce) {
+  .gw-flash { animation: none; }
+  .gw-prize, .gw-prize:hover { transform: none; transition: none; }
 }
