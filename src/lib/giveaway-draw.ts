@@ -63,3 +63,28 @@ export async function verifyClaimToken(token: unknown): Promise<{ giveaway: stri
     return null;
   }
 }
+
+// The proof link's token (lib/giveaway-proof.ts, 2026-12-16): names the giveaway (aud) and the winning account (sub). Signed under
+// `use: "giveaway-proof"`, so no other token (claim included) works here, and valid a year: a winner can come back to it later.
+export async function signProofToken(giveaway: string, userId: string): Promise<string> {
+  return new SignJWT({ use: "giveaway-proof" })
+    .setProtectedHeader({ alg: "EdDSA", kid: "sister-sign-in-1" })
+    .setIssuer(SISTER_SIGN_IN_ISSUER)
+    .setAudience(`giveaway-proof:${giveaway}`)
+    .setSubject(userId)
+    .setIssuedAt()
+    .setExpirationTime("365d")
+    .sign(sisterKeyPair().privateKey);
+}
+
+export async function verifyProofToken(token: unknown): Promise<{ giveaway: string; userId: string } | null> {
+  if (typeof token !== "string" || token.length < 20 || token.length > 4096) return null;
+  try {
+    const { payload } = await jwtVerify(token, sisterKeyPair().publicKey, { issuer: SISTER_SIGN_IN_ISSUER, algorithms: ["EdDSA"] });
+    const aud = Array.isArray(payload.aud) ? payload.aud[0] : payload.aud;
+    if (payload.use !== "giveaway-proof" || typeof payload.sub !== "string" || typeof aud !== "string" || !aud.startsWith("giveaway-proof:")) return null;
+    return { giveaway: aud.slice("giveaway-proof:".length), userId: payload.sub };
+  } catch {
+    return null;
+  }
+}
