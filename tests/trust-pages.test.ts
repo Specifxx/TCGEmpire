@@ -333,7 +333,7 @@ test("/terms covers published decks and the snapshot basis, numbered in order", 
   assert.match(terms, /we may hide a deck that breaches these Terms/);
   assert.match(read("src/app/api/admin/decks/route.ts"), /"hidden"/);
   assert.match(terms, /07:00 and 19:00 UTC/);
-  assert.match(terms, /Subscription fees already paid are non-refundable/);
+  assert.match(terms, /[Ss]ubscription fees already paid are non-refundable/);
   const numbers = [...terms.matchAll(/text-lg font-bold text-white">(\d+)\. /g)].map((m) => Number(m[1]));
   assert.deepEqual(numbers, numbers.map((_, i) => i + 1), "sections must be numbered 1..n in order");
 });

@@ -28399,3 +28399,18 @@ never Amazon), 16 Dec to 16 Jan 2027. Each browser is dealt TCGplayer or eBay 50
 new `tko_arm` property reads the pop-up's NET effect. Tags: Impact `rc-<page>-tcg_takeover`, EPN `takeover_<market>`. Event `takeover`
 {k: arm|shown|click|close|leave|empty, v: "<arm>:<device>:k1…"}. CORE_QUIET still stops it but stays off (owner: the core update
 is not important). Off: `SITE_TAKEOVER_ON = false`.
+## 2026-12-16: 30-day money-back guarantee instead of a trial
+
+Owner said yes (16 Dec, Premium x Pricempire thread) to the recommendation: MTGGoldfish sells Premium with a 30-day money-back
+guarantee and no trial, and we have no trials since 2026-12-11 while 11 of our 13 payers came in through one. The guarantee
+gives back that low-risk first step without giving Premium away.
+- **What it covers.** The first payment of a monthly or yearly subscription, refunded in full on request by email
+  (CONTACT_EMAIL) within 30 days, once per account. One-off passes are not covered. Refunds are made by hand in Stripe; there is
+  no self-serve button.
+- **Where it shows.** One constant, `MONEY_BACK_LINE` (lib/premium-plan-copy.ts): the two trust lines on /premium, the upgrade
+  dialog's price caption, and /terms section 8 (which said fees were non-refundable; the standing legal clause stays for every
+  other payment). The eBay test that bans "money back" on pages now ignores the constant's name only, so no eBay guarantee can
+  slip in.
+- **Not yet on the sister Premium pages** (Dex, MTG, TCG Prices and the rest) or the checkout-recovery email; ported next.
+- **Read.** Refund requests in the inbox and checkout-to-paid rate on 25 Jan 2027 (Premium growth checkpoint). If refunds pass a
+  quarter of new payers, bring it back to the owner.
