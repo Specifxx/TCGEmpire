@@ -35,6 +35,7 @@ import { CheapestOnEbay } from "@/components/CheapestOnEbay";
 import { cheapestEbayDeal } from "@/lib/top-deals";
 import { PremiumButton } from "@/components/PremiumButton";
 import { RegionToggle } from "@/components/RegionToggle";
+import { DealAlertBox } from "@/components/DealAlertBox";
 import { ArbitrageFilters } from "@/components/ArbitrageFilters";
 import { CardQuickLink } from "@/components/CardQuickLink";
 import type { CardTileData } from "@/components/CardTile";
@@ -350,6 +351,11 @@ export default async function DealFinderPage({ searchParams }: { searchParams: D
               </p>
             </>
           )}
+          {/* Premium deal alerts (owner, 2026-12-16; lib/deal-alerts.ts): under the list, never above a price.
+              The box reads its own state from /api/deal-alert after mount, so this page stays the same for everyone. */}
+          <div className="mt-6">
+            <DealAlertBox market={country} currency={info.currency} />
+          </div>
         </section>
       )}
 

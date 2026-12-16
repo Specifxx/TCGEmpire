@@ -67,6 +67,7 @@ export const SIGNUP_SOURCES = new Set<string>([
   // and a cookie set just before the deploy must still parse rather than fall
   // back to null and silently mis-attribute a signup.
   "gate",
+  "deal_alert", // the Deal Finder's "Email me new deals" box (components/DealAlertBox.tsx, 2026-12-16)
   "referral",
   // The daily search allowance's "Sign up free" (2026-10-09, lib/search-quota.ts),
   // on the typeahead dropdown and /browse. Separate from the retired "gate".

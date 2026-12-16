@@ -2746,3 +2746,23 @@ model LoyaltyReferral {
 
   @@index([referrerId])
 }
+
+// A Premium member's saved Deal Finder filter (owner, 2026-12-16: "boost our subscription model … copy some of
+// what Pricempire does"; DECISIONS.md "Deal alerts"). One row per member: the market, the smallest gap under
+// TCGplayer's market price, and an optional price ceiling. lib/deal-alerts-run.ts emails at most one digest a day
+// of NEW matches (cards not in sentIds) after each price import. A lapsed member's row is kept but never mailed.
+// PRIVATE: never exported to data/public, never in PUBLIC_MODELS. Additive table.
+model DealAlert {
+  id          String    @id @default(cuid())
+  userId      String    @unique
+  market      String    @default("US")
+  minPct      Int       @default(20)
+  maxCents    Int?
+  active      Boolean   @default(true)
+  // Comma-separated Card ids already emailed (newest last, capped), so a deal is sent once.
+  sentIds     String    @default("")
+  lastSentAt  DateTime?
+  unsubToken  String    @unique
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
