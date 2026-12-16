@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-15T16:29:47.356Z",
+ "generatedAt": "2026-12-16T04:27:46.527Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -180,6 +180,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "Riftbound Radiance Showdown Decks",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Showdown%20Decks",
+   "cents": 2500,
+   "currency": "CAD",
+   "store": "Infinity Cards & Collectibles",
+   "image": "https://cdn.shopify.com/s/files/1/0451/6161/1427/files/RadianceShowdownDeck_1905x_2956ede1-78cd-40b3-bdab-c514d485f591.webp?v=1791062846",
+   "refCents": 3899,
+   "refLabel": "median store price",
+   "savingPct": 36
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "Riftbound Origins Champion Deck (Lee Sin)",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%20Champion%20Deck%20(Lee%20Sin)",
    "cents": 2899,
@@ -201,20 +215,6 @@
    "store": "Invasion Inc",
    "image": "https://cdn.shopify.com/s/files/1/0688/0863/8776/files/Riftbound-LeagueofLegendsTCG-SpiritforgedChampionDeck-Rumble_394x_a3f9dba5-70d5-4dd9-a6d5-b4370afbb46e.webp?v=1759752736",
    "refCents": 2999,
-   "refLabel": "median store price",
-   "savingPct": 33
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "Riftbound Radiance Showdown Decks",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Showdown%20Decks",
-   "cents": 2621,
-   "currency": "CAD",
-   "store": "KanZenGames Sports & Collectibles",
-   "image": "https://cdn.shopify.com/s/files/1/0483/6543/7089/files/raw_123f9bbf-daa7-40ec-8748-0d58850cc745.png?v=1791753303",
-   "refCents": 3899,
    "refLabel": "median store price",
    "savingPct": 33
   },
@@ -470,7 +470,7 @@
    "currency": "GBP",
    "store": "Topaz Cards",
    "image": "https://static1.squarespace.com/static/68dadc42bea8106d8005c8d1/68dadf39d876c342feea6c5c/69a18cf9b370b6702be66c94/1793889923262/",
-   "refCents": 1997,
+   "refCents": 1999,
    "refLabel": "median store price",
    "savingPct": 25
   },
@@ -536,9 +536,9 @@
    "currency": "USD",
    "store": "DK's Cards",
    "image": "https://cdn.shopify.com/s/files/1/1023/1857/1813/files/635366-disc-16e15917-sf8d860ef7d-u1000.jpg?v=1795654455",
-   "refCents": 897,
+   "refCents": 881,
    "refLabel": "median store price",
-   "savingPct": 44
+   "savingPct": 43
   },
   {
    "kind": "deal",
