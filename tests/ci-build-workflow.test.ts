@@ -91,7 +91,7 @@ test("ci-build.yml references no secrets, so it can never reach a production dat
 });
 
 test("ci-build.yml builds against a postgres service, not an external database", () => {
-  assert.match(live, /^\s+services:\s*\n\s+postgres:\s*\n\s+image:\s*postgres:\d+/m, "a postgres service container is the job's only database");
+  assert.match(live, /^\s+services:\s*\n\s+postgres:\s*\n(?:\s+#.*\n)*\s+image:\s*(?:public\.ecr\.aws\/docker\/library\/)?postgres:\d+/m, "a postgres service container is the job's only database");
   assert.match(live, /--health-cmd/, "the service needs a health check, or the schema push races the container's startup");
   // The schema and the synthetic seed are what give the build real pages to
   // prerender; without them every DB-backed page renders its error state.
