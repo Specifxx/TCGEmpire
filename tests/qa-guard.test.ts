@@ -41,7 +41,9 @@ test("qa guard: every live site has a search, a product pattern and a fix reposi
     assert.ok(!keys.has(s.key), `${s.key} is listed once`);
     keys.add(s.key);
     assert.ok(s.searches.length, `${s.key} has a search`);
-    assert.match(s.url, /^https:\/\/[^/]+$/, `${s.key} url is an origin`);
+    // An origin, or an origin and one base path for a site served under another's (the singles at tcgprices.app/singles): every
+    // journey appends its own path to it.
+    assert.match(s.url, /^https:\/\/[^/]+(\/[a-z0-9-]+)?$/, `${s.key} url is an origin, or an origin and a base path`);
     assert.match(s.repo, /^[A-Za-z0-9-]+\/[A-Za-z0-9-]+$/);
     if (s.sealedProduct) assert.ok(s.searches.some((q) => q.kind === "sealed"));
   }

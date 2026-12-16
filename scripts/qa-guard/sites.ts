@@ -159,10 +159,13 @@ export const SITES: Site[] = [
   {
     key: "singles",
     name: "TCG Singles DB",
-    url: "https://tcgsinglesdb.com",
-    repo: "specifxx/tcgsinglesdb",
+    // Since 2026-12-08 the singles live at tcgprices.app/singles and tcgsinglesdb.com 301s there (tcgcompare's next.config.js).
+    // Checking the old host found 0 product links on every search: the results' links are tcgprices.app's, another host, and
+    // their paths carry /singles. Same journeys, the new home.
+    url: "https://tcgprices.app/singles",
+    repo: "specifxx/tcgcompare",
     searches: [{ kind: "single", q: "Charizard" }],
-    product: /^\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+\/?$/,
+    product: /^\/singles\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+\/?$/,
     searchPage: "/search?q={q}",
   },
   {
