@@ -550,6 +550,13 @@ const nextConfig = {
       { source: "/register", destination: "/login", permanent: true },
       { source: "/forgot", destination: "/login", permanent: true },
       { source: "/reset", destination: "/login", permanent: true },
+      // The sign-in and account addresses people guess (design pass 2026-12-16: they 404ed); the sister sites' sign-in sends to
+      // /login too.
+      { source: "/signin", destination: "/login", permanent: true },
+      { source: "/sign-in", destination: "/login", permanent: true },
+      { source: "/signup", destination: "/login", permanent: true },
+      { source: "/sign-up", destination: "/login", permanent: true },
+      { source: "/account", destination: "/dashboard", permanent: false },
       // AI-AGENT ".md" CONVENTION. llms.txt and llms-full.txt tell agents that a
       // card page's markdown version is reachable by appending ".md" to its URL —
       // but /card/<slug> is a real page route, not a markdown one, so
