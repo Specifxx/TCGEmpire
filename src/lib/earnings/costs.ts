@@ -110,6 +110,18 @@ const SEEDS: { seedKey: string; label: string; category: string; amountCents: nu
     recurrence: "once",
     note: "Australia Post tax invoice AP551385786, 3 Standard international shipments, A$74.50 (no GST). Tracking LK295033174AU, LK295028262AU, LK295034625AU. Jade's domestic parcel is not in this entry.",
   },
+  {
+    // Ten Australia Post DOM TRACK MAIL ENV SMALL DL (item 19690) for giveaway prizes and comms: receipt 0271306, Kellyville LPO,
+    // 16 Dec 2026, paid by card. Total A$57.50 includes GST A$5.23 (bulk saving A$1 applied). Ledger: /mnt/project-files/finance/data/giveaways.csv.
+    seedKey: "giveaway-envelopes-auspost-0271306-2026-12",
+    label: "Giveaway and comms envelopes: 10 x Australia Post tracked DL (receipt 0271306)",
+    category: "Giveaways",
+    amountCents: 5750,
+    currency: "AUD",
+    startDay: "2026-12-16",
+    recurrence: "once",
+    note: "Australia Post receipt 0271306, Kellyville LPO, 10 x DOM TRACK MAIL ENV SMALL DL MA (19690) at A$58.50 less A$1.00 bulk saving = A$57.50 incl. GST A$5.23. Not GST-registered: full amount is the cost. Receipt photo in receipts/giveaways/2026-12-prizes/.",
+  },
 ];
 
 let seeded = false;
