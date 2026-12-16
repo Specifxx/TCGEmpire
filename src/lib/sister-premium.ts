@@ -12,7 +12,7 @@
 // sign-in link never has, so one can never stand in for the other. It names
 // ONE site (aud) and an address (sub); it grants nothing by itself.
 import { grantFreeWeekIfNew } from "./premium-free-week-server";
-import { SignJWT, createRemoteJWKSet, jwtVerify } from "jose";
+import { SignJWT, createRemoteJWKSet, decodeJwt, jwtVerify } from "jose";
 import { sisterKeyPair, SISTER_SIGN_IN_ISSUER } from "./sister-sign-in";
 import { isPremium } from "./premium";
 import { prisma } from "./db";
@@ -67,6 +67,23 @@ export function signInMailBrand(site: PremiumSite): SisterAlertSite | null {
 }
 
 export const PREMIUM_SESSION_DAYS = 60;
+/**
+ * A sister session slides (weekly usage thread, 16 Dec 2026): when the status check sees a VERIFIED token older than this, it hands
+ * back a fresh 60-day one, and the sister keeps it. Before, a member using Dex or MTG every day was still signed out silently on day 60
+ * (the sisters drop a token the status check refuses), and a signed-out member stops counting, stops getting the one-tap watch and
+ * rarely signs in again. Only the status route renews, only for its own site and address, and only an already-valid token.
+ */
+export const PREMIUM_RENEW_AFTER_DAYS = 7;
+
+/** Whether a (verified) session token was issued more than PREMIUM_RENEW_AFTER_DAYS ago. Unreadable or no iat: false. */
+export function sessionNeedsRenewal(token: string, now = Date.now()): boolean {
+  try {
+    const iat = decodeJwt(token).iat;
+    return typeof iat === "number" && now - iat * 1000 > PREMIUM_RENEW_AFTER_DAYS * 86_400_000;
+  } catch {
+    return false;
+  }
+}
 const KID = "sister-sign-in-1";
 
 export function premiumSite(key: unknown): PremiumSite | null {
