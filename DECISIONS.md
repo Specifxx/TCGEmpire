@@ -28386,3 +28386,14 @@ count and cuts at 100 is read from its behaviour on 26 Nov ("The A/B programme's
 
 Also listed: v1 (TCG Prices, 18 to 31 Dec, sequential, tcgcompare lib/xp.ts): the h1 winner, a "View deals" button on every
 buyable tile, against today's bare tile; decides on buy.
+
+## 2026-12-16: Packages placed by hand (Pullstar), and Princess Poro signed
+
+Pullstar (ANSWER AI LAB, an iPhone collection app) asked for a featured placement and wanted to pay by invoice or PayPal,
+not a card checkout. Bill: "the partnership with pullstar sounds awesome", "happy to go with their form of payment", and
+include DexCompare. Offered: Bronze on DexCompare + the TCG Prices group (scopes dex + small5), US only, four free weeks,
+then US$171 per four weeks (founding 25% off the US$228 list). An app is not a store, so the Store spotlight (which shows
+only where the store has stock) does not fit; the package sponsor box does. The admin route gains `grant_package`
+(`validatePackageGrant`, `grantPackage`): an approved package row with no Stripe call and no email, `amountCents` 0 for
+free weeks or the invoiced amount once paid. Two scopes are two rows. Princess Poro (TikTok, RiftCompare) said yes with
+PayPal on 14 Dec: CREATOR_DEALS [princessporo] from 16 Dec, default terms.

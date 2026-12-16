@@ -40,3 +40,22 @@ test("an approved ad starts at once while a slot is free, else when the earliest
   assert.equal(startFor(now, full), now + WEEK_MS);
   assert.equal(startFor(now, [...full, now - 5]), now + WEEK_MS); // ended ads never count
 });
+
+test("an owner's package grant: a known scope and tier, clean text and links, whole cents, 0 for free weeks", async () => {
+  const { validatePackageGrant } = await import("../src/lib/sister-ads/packages");
+  const g = { scope: "dex", tier: "bronze", title: "Pullstar: your collection, by chat", blurb: "Log cards and what you paid.", destUrl: "https://pullstar.app/?utm_source=dexcompare", imageUrl: "https://pullstar.app/icon.png", region: "US", email: "Growth@Example.com" };
+  const ok = validatePackageGrant(g);
+  assert.ok(ok.ok);
+  if (ok.ok) {
+    assert.equal(ok.g.amountCents, 0);
+    assert.equal(ok.g.email, "growth@example.com");
+  }
+  assert.equal(validatePackageGrant({ ...g, scope: "rift-and-dex" }).ok, false);
+  assert.equal(validatePackageGrant({ ...g, tier: "platinum" }).ok, false);
+  assert.equal(validatePackageGrant({ ...g, destUrl: "http://pullstar.app" }).ok, false);
+  assert.equal(validatePackageGrant({ ...g, region: "MARS" }).ok, false);
+  assert.equal(validatePackageGrant({ ...g, amountCents: -1 }).ok, false);
+  assert.equal(validatePackageGrant({ ...g, amountCents: 12.5 }).ok, false);
+  const paid = validatePackageGrant({ ...g, scope: "small5", amountCents: 7_900 });
+  assert.ok(paid.ok && paid.g.amountCents === 7_900 && paid.g.scope === "small5");
+});

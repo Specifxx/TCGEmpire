@@ -7,7 +7,7 @@ import { notifyOwnerBounded } from "../ops/notify-owner";
 import { sisterSite } from "../sister-alerts/sites";
 import { WEEK_MS, WEEK_PRICE_CENTS, amountFor, startFor, type AdInput, type AdRegion, type PublicAd } from "./core";
 import { OWNER_GRANTS, RENEWAL_NOTICE_DAYS, SPOTLIGHT, SPOTLIGHT_SITE_NAMES, SPOTLIGHT_PRICE_CENTS, spotlightPriceCents, usdText, SPOTLIGHT_WEEKS, foldStoreTraffic, isSpotlightSite, monthKey, storeClickKey, storeOrdersKey, storeSalesKey, type StoreTraffic, renewalsDue, spotlightStart, urlIsStore, type SpotlightApplication, type PublicSpotlight, type SpotlightInput } from "./spotlight";
-import { PACKAGE_WEEKS, TIER_INFO, adSite, packagePrice, scope as scopeOf, scopesCovering, usd, type Enquiry, type ScopeKey, type Tier } from "./packages";
+import { PACKAGE_WEEKS, TIER_INFO, adSite, packagePrice, scope as scopeOf, scopesCovering, usd, type Enquiry, type PackageGrant, type ScopeKey, type Tier } from "./packages";
 
 /** A site an ad can be ordered from or drawn on: a sister site, or RiftCompare / OP Compare (packages.ts). */
 function siteOf(key: string): { key: string; name: string; url: string } | null {
@@ -235,6 +235,35 @@ export async function sendEnquiry(siteKey: string, e: Enquiry): Promise<void> {
     fields: [["Asked on", siteName(siteKey)], ["Wants", `${TIER_INFO[e.tier].name} · ${scopeOf(e.scope)?.name ?? e.scope}${price ? ` · ${usd(price)} per four weeks` : ""}`], ["Website", e.website]],
     body: e.message,
   });
+}
+
+/** Admin: a package placed by hand (free weeks, or four weeks paid by invoice). Live at once; no Stripe, no email. */
+export async function grantPackage(g: PackageGrant): Promise<{ id: string; startsAt: Date; endsAt: Date }> {
+  const now = Date.now();
+  const end = now + PACKAGE_WEEKS * WEEK_MS;
+  const row = await prisma.sisterAd.create({
+    data: {
+      site: scopeOf(g.scope)?.sites[0] ?? g.scope,
+      tier: g.tier,
+      scope: g.scope,
+      title: g.title,
+      blurb: g.blurb,
+      destUrl: g.destUrl,
+      imageUrl: g.imageUrl,
+      priceText: null,
+      region: g.region,
+      email: g.email,
+      weeks: PACKAGE_WEEKS,
+      amountCents: g.amountCents,
+      status: "approved",
+      reason: g.amountCents > 0 ? "Paid by invoice (owner's grant)" : "Free weeks (owner's grant)",
+      startsAt: new Date(now),
+      endsAt: new Date(end),
+      paidAt: g.amountCents > 0 ? new Date(now) : null,
+    },
+    select: { id: true },
+  });
+  return { id: row.id, startsAt: new Date(now), endsAt: new Date(end) };
 }
 
 // ── STORE SPOTLIGHT (lib/sister-ads/spotlight.ts has the rules) ──────────────────────────────────────────────────

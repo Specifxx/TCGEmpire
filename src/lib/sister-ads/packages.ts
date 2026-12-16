@@ -14,7 +14,7 @@
 //
 // PURE: no prisma, no stripe, no next imports (tests/advertise-packages.test.ts).
 
-import { cleanText, cleanUrl } from "./core";
+import { AD_REGIONS, cleanText, cleanUrl, type AdRegion } from "./core";
 
 export const TIERS = ["bronze", "silver", "gold"] as const;
 export type Tier = (typeof TIERS)[number];
@@ -233,6 +233,45 @@ export function validateEnquiry(body: any): { ok: true; enquiry: Enquiry } | { o
   if (!(TIERS as readonly string[]).includes(tier)) return { ok: false, error: "Choose Bronze, Silver or Gold." };
   const message = cleanText(body?.message, 1000) || null;
   return { ok: true, enquiry: { company, email, website, scope: s.key, tier: tier as Tier, message } };
+}
+
+// ── An owner's grant (2026-12-16, Pullstar) ────────────────────────────────────
+// A package placed by hand from /admin/sister-ads: four free weeks for a new partner, or four weeks paid outside Stripe
+// Checkout (a manual invoice or PayPal, when the advertiser can't use a card checkout). No card hold, no Stripe call; the
+// row is approved and live at once, like an approved paid package. `amountCents` is what was invoiced (0 for free weeks),
+// so the earnings panel and the row agree; a paid grant is recorded only after the money has arrived.
+
+export interface PackageGrant {
+  scope: ScopeKey;
+  tier: Tier;
+  title: string;
+  blurb: string | null;
+  destUrl: string;
+  imageUrl: string;
+  region: AdRegion;
+  email: string;
+  amountCents: number;
+}
+
+export function validatePackageGrant(body: any): { ok: true; g: PackageGrant } | { ok: false; error: string } {
+  const s = scope(String(body?.scope ?? ""));
+  if (!s) return { ok: false, error: "Choose a scope (dex, mtg, rift, op, small5, all9)." };
+  const tier = String(body?.tier ?? "");
+  if (!(TIERS as readonly string[]).includes(tier)) return { ok: false, error: "Choose Bronze, Silver or Gold." };
+  const title = cleanText(body?.title, 80);
+  if (title.length < 6) return { ok: false, error: "Give the ad a title of at least a few words." };
+  const destUrl = cleanUrl(body?.destUrl);
+  if (!destUrl) return { ok: false, error: "The link must be a full https:// address." };
+  const imageUrl = cleanUrl(body?.imageUrl);
+  if (!imageUrl) return { ok: false, error: "The image link must be a full https:// address." };
+  const region = String(body?.region ?? "");
+  if (!(AD_REGIONS as readonly string[]).includes(region)) return { ok: false, error: "Choose where it should show." };
+  const email = String(body?.email ?? "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 200) return { ok: false, error: "Enter the advertiser's email." };
+  const amountCents = Number(body?.amountCents ?? 0);
+  if (!Number.isInteger(amountCents) || amountCents < 0 || amountCents > 500_000) return { ok: false, error: "Amount must be whole US cents, 0 for free weeks." };
+  const blurb = cleanText(body?.blurb, 140) || null;
+  return { ok: true, g: { scope: s.key, tier: tier as Tier, title, blurb, destUrl, imageUrl, region: region as AdRegion, email, amountCents } };
 }
 
 // ── The questions the page answers (also its FAQPage structured data) ───────
