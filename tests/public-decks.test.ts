@@ -8,6 +8,8 @@ import {
   deckSlug,
   deckTotals,
   inPriceBand,
+  cheapestPriced,
+  priceBands,
   legendSlugFrom,
   massEntry,
 } from "../src/lib/published-decks";
@@ -108,4 +110,16 @@ test("/deck opens on the tool: the published-deck list and builder come before t
 test("nothing is seeded: no deck data file ships with the repo", () => {
   const seed = readFileSync("prisma/seed.ts", "utf8");
   assert.doesNotMatch(seed, /publishedDeck/);
+});
+
+test("the middle price band covers 100 up to but excluding 200 in display currency", () => {
+  assert.deepEqual([9999, 10000, 19999, 20000, null].map(v => inPriceBand(v, "middle")), [false, true, true, false, false]);
+  assert.equal(priceBands("EUR").find(b => b.value === "middle")?.label, "100 to under 200 EUR");
+});
+
+test("lowest complete deck ignores missing and zero totals and stays local", () => {
+  const decks = [{ totals: { US: null, UK: 5000 } }, { totals: { US: 3000, UK: 9000 } }, { totals: { US: 0 } }];
+  assert.equal(cheapestPriced(decks, "US")?.deck, decks[1]);
+  assert.equal(cheapestPriced(decks, "UK")?.deck, decks[0]);
+  assert.equal(cheapestPriced(decks, "AU"), null);
 });

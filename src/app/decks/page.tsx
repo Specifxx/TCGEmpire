@@ -30,7 +30,9 @@ const loadDecks = cache(() => liveDecksOrNull());
 export async function generateMetadata(): Promise<Metadata> {
   const decks = await loadDecks();
   return {
-    title: "Riftbound Decks — Player Decklists Priced Across Stores",
+    title: decks && decks.length > 1
+      ? `Riftbound Decks — ${decks.length} Decklists by Legend & Budget`
+      : "Riftbound Decks — Player Decklists Priced Across Stores",
     description:
       "Riftbound decks published by players, each priced card by card at the cheapest store in your market. Filter by legend, domain and budget.",
     alternates: pageAlternates("/decks"),

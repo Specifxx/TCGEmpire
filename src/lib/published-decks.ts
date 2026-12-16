@@ -54,13 +54,25 @@ export function deckTotals(lines: { qty: number; card: PricedCard | null | undef
   return out;
 }
 
-export type PriceBand = "all" | "u50" | "u100" | "200plus";
-export const PRICE_BANDS: { value: PriceBand; label: string }[] = [
-  { value: "all", label: "Any price" },
-  { value: "u50", label: "Under $50" },
-  { value: "u100", label: "Under $100" },
-  { value: "200plus", label: "$200+" },
-];
+export type PriceBand = "all" | "u50" | "u100" | "middle" | "200plus";
+export function priceBands(currency: string): { value: PriceBand; label: string }[] {
+  return [
+    { value: "all", label: "Any price" },
+    { value: "u50", label: `Under 50 ${currency}` },
+    { value: "u100", label: `Under 100 ${currency}` },
+    { value: "middle", label: `100 to under 200 ${currency}` },
+    { value: "200plus", label: `200+ ${currency}` },
+  ];
+}
+
+export function cheapestPriced<T extends { totals: MarketTotals }>(rows: readonly T[], country: Country) {
+  let best: { deck: T; cents: number } | null = null;
+  for (const deck of rows) {
+    const cents = totalFor(deck.totals, country);
+    if (cents != null && cents > 0 && (!best || cents < best.cents)) best = { deck, cents };
+  }
+  return best;
+}
 
 /** Whether a total (minor units of the viewer's currency) falls in a band. Unpriced decks only match "all". */
 export function inPriceBand(totalCents: number | null | undefined, band: PriceBand): boolean {
@@ -68,6 +80,7 @@ export function inPriceBand(totalCents: number | null | undefined, band: PriceBa
   if (totalCents == null) return false;
   if (band === "u50") return totalCents < 5000;
   if (band === "u100") return totalCents < 10000;
+  if (band === "middle") return totalCents >= 10000 && totalCents < 20000;
   return totalCents >= 20000;
 }
 

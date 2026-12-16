@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useCountry } from "../CountryProvider";
-import { PRICE_BANDS, inPriceBand, totalFor, type MarketTotals, type PriceBand } from "@/lib/published-decks";
+import { gbpCentsToEur } from "@/lib/fx";
+import { trackEvent } from "@/lib/analytics";
+import { cheapestPriced, priceBands, inPriceBand, totalFor, type MarketTotals, type PriceBand } from "@/lib/published-decks";
 
 export interface LibraryDeck {
   slug: string;
@@ -21,7 +23,7 @@ export interface LibraryDeck {
 // the page stays one cached render per hour however it is filtered. Each tile's
 // cost is the deck's CURRENT total in the viewer's market.
 export function DeckLibrary({ decks, legends, domains }: { decks: LibraryDeck[]; legends: { slug: string; name: string }[]; domains: string[] }) {
-  const { country, fmt } = useCountry();
+  const { country, currency, isEurDisplay, fmt } = useCountry();
   const [legend, setLegend] = useState("");
   const [domain, setDomain] = useState("");
   const [band, setBand] = useState<PriceBand>("all");
@@ -29,16 +31,19 @@ export function DeckLibrary({ decks, legends, domains }: { decks: LibraryDeck[];
 
   const shown = useMemo(() => {
     const rows = decks.filter(
-      (d) =>
-        (!legend || d.legendSlug === legend) &&
+      (d) => {
+        const cents = totalFor(d.totals, country);
+        return (!legend || d.legendSlug === legend) &&
         (!domain || d.domains.includes(domain)) &&
-        inPriceBand(totalFor(d.totals, country), band),
+        inPriceBand(cents != null && isEurDisplay ? gbpCentsToEur(cents) : cents, band);
+      },
     );
     if (sort === "cheapest") {
       rows.sort((a, b) => (totalFor(a.totals, country) ?? Infinity) - (totalFor(b.totals, country) ?? Infinity));
     }
     return rows;
-  }, [decks, legend, domain, band, sort, country]);
+  }, [decks, legend, domain, band, sort, country, isEurDisplay]);
+  const best = cheapestPriced(shown, country);
 
   const select = "input w-full cursor-pointer sm:w-auto";
   return (
@@ -63,7 +68,7 @@ export function DeckLibrary({ decks, legends, domains }: { decks: LibraryDeck[];
           ))}
         </select>
         <select aria-label="Price" value={band} onChange={(e) => setBand(e.target.value as PriceBand)} className={select}>
-          {PRICE_BANDS.map((b) => (
+          {priceBands(currency).map((b) => (
             <option key={b.value} value={b.value}>
               {b.label}
             </option>
@@ -75,6 +80,27 @@ export function DeckLibrary({ decks, legends, domains }: { decks: LibraryDeck[];
         </select>
       </div>
 
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+        <span className="text-slate-400" role="status">{shown.length} of {decks.length} decks</span>
+        {(legend || domain || band !== "all") && (
+          <button className="min-h-11 font-semibold text-brand-300 underline" type="button"
+            onClick={() => { setLegend(""); setDomain(""); setBand("all"); }}>Clear filters</button>
+        )}
+      </div>
+      {best && shown.length > 1 && (
+        <Link href={`/decks/${best.deck.slug}`} prefetch={false}
+          onClick={() => trackEvent("deck_lowest_open", { country, band })}
+          className="card-surface mt-2 flex flex-wrap items-center justify-between gap-3 border-brand-500/40 p-4 hover:border-brand-400">
+          <span className="min-w-0 flex-1 basis-48">
+            <span className="block text-xs text-slate-400">Lowest complete price in these results · before shipping</span>
+            <span className="break-words font-semibold text-white">{best.deck.title}</span>
+          </span>
+          <span className="text-right">
+            <span className="num block font-bold text-accent">{fmt(best.cents)}</span>
+            <span className="text-sm text-brand-300">Compare card prices →</span>
+          </span>
+        </Link>
+      )}
       {shown.length === 0 ? (
         <p className="card-surface mt-4 p-6 text-center text-sm text-slate-400">
           No published deck matches those filters.{" "}
