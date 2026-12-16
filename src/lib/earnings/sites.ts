@@ -42,7 +42,8 @@ export function vercelCharges(jsonl: string): ProjectCharge[] {
     if (/domain/i.test(service)) continue;
     const day = String(r.ChargePeriodStart ?? "").slice(0, 10);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
-    const cents = Math.round(Number(r.BilledCost ?? 0) * 100);
+    // EffectiveCost includes the plan credit; BilledCost reads about $0 since the cycle reset on 10 Nov (2026-12-16).
+    const cents = Math.round(Number(r.EffectiveCost ?? r.BilledCost ?? 0) * 100);
     if (!Number.isFinite(cents) || !cents) continue;
     const tags = (r.Tags && typeof r.Tags === "object" ? r.Tags : {}) as Record<string, unknown>;
     const project = String(tags.ProjectName ?? tags.ProjectId ?? "").trim();
