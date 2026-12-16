@@ -28317,3 +28317,14 @@ The `tcge_session` cookie was a fixed 30 days (`createSession`), so a member vis
 `/api/me` (route handler, `no-store`, called by the chrome after every page mount) now calls `renewSessionIfOld(user.id)`
 (lib/auth.ts): it verifies the cookie and, when it was issued over 7 days ago, issues a fresh 30-day one for the same user. Pages
 still never read or set the session during render (ISR). Same reasoning as the sister sliding session above.
+
+## 2026-12-16: Card pages answer in one sentence
+
+AI assistants quote the first plain sentence that states a price, a place, a store and a date. Sealed pages got one on 14 Dec
+("Sealed pages answer in one sentence"); card pages still carried those facts only in tiles, buttons and the FAQ near the bottom,
+and Rift is the least-cited site of the family (ChatGPT sent Rift 20 visitors in the week to 16 Dec, Dex 188, Scent 114, MTG 61).
+Now `/card/[id]` renders `cardAnswer()` (lib/card-answer.ts) under the h1 in the server HTML: "Cheapest in-stock price for <card>
+(<set> <number>) in <place> (checked <day>): <price> at <store>. N stores we track have it in stock." for the baseline market the
+cached page renders (DEFAULT_COUNTRY), or the last store price seen when nothing is in stock, or nothing at all. Store rows only:
+eBay and Amazon rows are never named (owner's standing rule). Title, meta description, h1 and URL are unchanged.
+`tests/card-answer.test.ts`.
