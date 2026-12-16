@@ -14,6 +14,8 @@ import { trackEvent } from "./analytics";
 
 export const BAR_TEST_KEY = "bar-test";
 export const BAR_TEST_START = Date.parse("2026-12-03T00:00:00Z");
+/** Read 16 Dec: no arm won (p > 0.05), so the control stays for everyone from here. */
+export const BAR_TEST_END = Date.parse("2026-12-17T00:00:00Z");
 const SEEN = "bar-test-seen";
 
 export type BarArm = "none" | "bar";
@@ -21,7 +23,7 @@ export type BarArm = "none" | "bar";
 /** This visitor's arm, tossing the coin on first sight. Null: before the start, on a desktop, no storage, or not in a browser. */
 export function barArm(now: number = Date.now()): BarArm | null {
   try {
-    if (typeof window === "undefined" || now < BAR_TEST_START) return null;
+    if (typeof window === "undefined" || now < BAR_TEST_START || now >= BAR_TEST_END) return null;
     if (window.matchMedia?.("(min-width: 1024px)").matches) return null;
     let arm = window.localStorage.getItem(BAR_TEST_KEY);
     if (arm !== "none" && arm !== "bar") {
