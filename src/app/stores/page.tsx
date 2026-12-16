@@ -16,9 +16,8 @@ import { StorePlanSignup } from "@/components/stores/StorePlanSignup";
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: "RiftCompare for Stores — The Stores Plan for Riftbound Retailers",
-  description:
-    "Sell Riftbound? The Stores plan gives you a live repricing report against every competitor we track, what buyers are searching for in your market, a Verified store mark on your store page, and Premium. Paying never changes your place in any comparison.",
+  title: "Riftbound Stores – Retailer Pricing Plan",
+  description: "Find Riftbound stores by country or compare sealed prices. Retailers can check competitor prices, see buyer demand and get a verified store profile.",
   alternates: pageAlternates("/stores"),
 };
 
@@ -45,6 +44,11 @@ export default async function StoresPage() {
   return (
     <div className="mx-auto max-w-3xl">
       <Breadcrumbs trail={[{ name: "Stores", href: "/stores" }]} />
+      <nav aria-label="Shopping for Riftbound" className="mb-4 flex flex-wrap items-center gap-x-4 text-sm">
+        <span className="text-slate-300">Shopping for cards?</span>
+        <Link prefetch={false} href="/stores/tracked" className="inline-flex min-h-11 items-center font-semibold text-brand-300 hover:underline">Find stores by country →</Link>
+        <Link prefetch={false} href="/stores/cheapest" className="inline-flex min-h-11 items-center font-semibold text-brand-300 hover:underline">Sealed price rankings →</Link>
+      </nav>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

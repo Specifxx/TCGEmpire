@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  addCard, autoRunes, copiesOf, deckToText, emptyDeck, listHash, makeShareCode, moveCard, normaliseShareCode,
+  addCard, autoRunes, copiesOf, deckPrice, deckToText, emptyDeck, listHash, makeShareCode, moveCard, normaliseShareCode,
   recommend, SHARE_CODE_RE, textToDeck, validateDeck, zoneCount, type BuilderCard,
 } from "../src/lib/deck-builder";
 
@@ -129,4 +129,11 @@ test("import reads the common list shapes from other sites", () => {
   assert.equal(r.deck.main["4"], 3);
   assert.equal(r.deck.main["3"], 2);
   assert.equal(r.deck.main["5"], 2);
+});
+
+test("a partial deck quote keeps the missing copy count separate from the subtotal", () => {
+  const deck = emptyDeck();
+  deck.main = { [spell.id]: 2, missing: 3 };
+  assert.deepEqual(deckPrice(deck, byId, "US"), { cents: 200, missing: 3 });
+  assert.deepEqual(deckPrice(deck, byId, "UK"), { cents: 0, missing: 5 });
 });

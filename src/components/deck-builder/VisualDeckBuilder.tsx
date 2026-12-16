@@ -530,12 +530,22 @@ export function VisualDeckBuilder({ initialList, initialTitle, sharedCode }: { i
                   </span>
                 ))}
                 <span className="ml-auto text-right">
-                  <span className="num font-extrabold text-white">{fmt(price.cents)}</span>
-                  <span className="block text-[10px] text-slate-500">
-                    cheapest copies{price.missing ? ` · ${price.missing} not in stock` : ""}
+                  <span className="num font-extrabold text-white">{!deckText || !price.cents ? "—" : fmt(price.cents)}</span>
+                  <span className="block text-[11px] text-slate-400">
+                    {!deckText ? "Add cards to see prices" : price.missing ? `${price.cents ? "Subtotal · " : ""}${price.missing} unpriced` : "Before shipping"}
                   </span>
                 </span>
               </div>
+              {deckText && (
+                <Link
+                  prefetch={false}
+                  href={`/tools/best-basket?list=${encodeURIComponent(b64(deckText))}`}
+                  onClick={() => trackEvent("deck_builder_buy")}
+                  className="btn-ghost mt-2 flex min-h-11 w-full items-center justify-center text-center text-sm"
+                >
+                  Compare stores for this deck →
+                </Link>
+              )}
             </div>
 
             {/* Zones */}
@@ -608,13 +618,6 @@ export function VisualDeckBuilder({ initialList, initialTitle, sharedCode }: { i
               <button onClick={doShare} className="btn-primary">🔗 Share code</button>
               <button onClick={() => { setImportText(deckText); setImportOpen(true); }} className="btn-ghost">⇄ Import / export</button>
               <button onClick={copyText} className="btn-ghost">📋 Copy list</button>
-              <Link
-                href={`/tools/best-basket?list=${encodeURIComponent(b64(deckText))}`}
-                onClick={() => trackEvent("deck_builder_buy")}
-                className="btn-ghost col-span-2 text-center"
-              >
-                🛒 Find the cheapest way to buy it
-              </Link>
               <button
                 onClick={() => {
                   if (confirm("Clear the whole deck?")) commit(emptyDeck());

@@ -11,8 +11,8 @@ import { COPY_LIMIT, MAIN_DECK_TOTAL, SIDE_MAX } from "@/lib/deck-builder";
 // refreshed daily like every other card page.
 export const revalidate = 86400;
 
-const TITLE = "Riftbound Deck Builder — build, check and share decks free";
-const DESCRIPTION = `A free visual Riftbound deck builder: drag and drop every card, hover to preview, live rules checks (${MAIN_DECK_TOTAL}-card main deck, ${COPY_LIMIT}-copy limit, ${SIDE_MAX}-card side deck), energy curve, deck price in your currency, and a 6-character share code.`;
+const TITLE = "Free Riftbound Deck Builder & Price Checker";
+const DESCRIPTION = "Build a Riftbound deck, check legality and compare card prices by store. Import a list or start from scratch. Share with a code. No sign-up to build.";
 
 export const metadata: Metadata = {
   title: TITLE,
