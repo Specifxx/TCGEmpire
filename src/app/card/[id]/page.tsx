@@ -31,6 +31,7 @@ import { cardTileSelect, trimTileArtFallback } from "@/lib/cards";
 import { cardImageSrc } from "@/lib/card-image-url";
 import { AdSlot } from "@/components/AdSlot";
 import { COUNTRIES, COUNTRY_LIST, DEFAULT_COUNTRY, priceField, type Country } from "@/lib/country";
+import { cardAnswer } from "@/lib/card-answer";
 import { setByCode, hasSetHub, isPreorderSetCode } from "@/lib/constants";
 import { preordersHrefForSet, releaseDateLabel, spoilersHrefForSet } from "@/lib/release-calendar";
 import { domainSlug } from "@/lib/domains";
@@ -427,6 +428,8 @@ export default async function CardPage({ params }: { params: { id: string } }) {
   const baseline = computeMarket(rows, DEFAULT_COUNTRY);
   const baselinePlace = COUNTRIES[baseline.market].place;
   const fmtBaseline = (cents: number) => formatMoney(cents, baseline.currency);
+  // The answer line under the h1 (lib/card-answer.ts): store rows only, never eBay or Amazon, with the day it was read.
+  const answerLine = cardAnswer(baseline, { name: `${displayName} (${card.setCode} ${card.collectorNumber})`, place: baselinePlace });
 
   // Every market's cheapest local price, on one scale. `rows` already carries all
   // six markets (no country filter server-side), so this is free — the same
@@ -1094,6 +1097,7 @@ export default async function CardPage({ params }: { params: { id: string } }) {
                   {thisPrintingKind !== "base" ? `${PRINTING_DISPLAY[thisPrintingKind]} printing · ` : ""}
                   {card.setName} ({card.setCode}) · {card.collectorNumber}
                 </p>
+                {answerLine && <p data-answer className="mt-2 text-sm text-slate-300">{answerLine}</p>}
                 <BanNotice name={card.name} />
                 {cardAliases.length > 0 && (
                   <p className="mt-1 text-xs text-slate-400">Also known as: {cardAliases.join(", ")}</p>
