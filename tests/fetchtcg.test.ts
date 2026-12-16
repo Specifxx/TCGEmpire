@@ -60,7 +60,7 @@ test("a Fetch link carries our referral code BCOMPARE and counts as a paid link 
 
 test("the Fetch row is not pinned until it earns (owner, 2026-12-16), but keeps its Ad tag and referral link", async () => {
   const { FETCH_PINNED, fetchAffiliateUrl } = await import("../src/lib/affiliate");
-  assert.equal(FETCH_PINNED, true);
+  assert.equal(FETCH_PINNED, false);
   const u = new URL(fetchAffiliateUrl("https://www.fetchtcg.com/cards/x"));
   assert.equal(u.searchParams.get("invitedBy"), "BCOMPARE");
 });
