@@ -133,3 +133,11 @@ test("a sister session slides: a verified token over a week old is renewed by th
   assert.ok(s.indexOf("verifyPremiumSession(body?.token, site)") < s.indexOf("sessionNeedsRenewal("));
   assert.match(s, /signPremiumSession\(site, email\)/);
 });
+
+test("confirming an alert offers a free account only on the first confirm of an address with no account", () => {
+  const s = read("src/app/api/sister-alerts/confirm/route.ts");
+  assert.match(s, /const firstConfirm = !a\.confirmedAt;/);
+  assert.match(s, /firstConfirm && psite && !hasAccount/);
+  assert.match(s, /signEmailLinkCode\(psite, a\.email\.toLowerCase\(\)\)/, "the link is the ordinary 20-minute sign-in code");
+  assert.ok(s.indexOf("<form method=\"post\">") < s.indexOf("signEmailLinkCode("), "the GET (mail scanners) never makes a sign-in link");
+});

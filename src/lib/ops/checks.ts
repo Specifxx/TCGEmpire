@@ -1138,6 +1138,25 @@ export async function premiumPasses(d: OpsDeps): Promise<CheckResult> {
   }
 }
 
+/**
+ * Premium deal alerts (lib/deal-alerts-run.ts, 2026-12-16): the daily run after each price import stamps a Counter.
+ * Ok with the count; warn when members have alerts and the run has not stamped for 36 hours. Never crit.
+ */
+export async function dealAlerts(d: OpsDeps): Promise<CheckResult> {
+  const id = "money:deal-alerts";
+  const title = "Premium deal alerts";
+  if (!d.db?.dealAlerts) return unknown(d, id, "money", title, "No database connection from here.");
+  try {
+    const { active, lastRun } = await d.db.dealAlerts();
+    const summary = `${active} active deal alert${active === 1 ? "" : "s"}; last run ${lastRun ? lastRun.toISOString().slice(0, 16).replace("T", " ") + " UTC" : "never"}.`;
+    const stale = !lastRun || d.now.getTime() - lastRun.getTime() > 36 * 3600_000;
+    if (active > 0 && stale) return result(d, { id, area: "money", title, severity: "warn", summary: `${summary} The daily run has not run for 36 hours.`, action: "Check the Refresh prices workflow's deal-alerts step; tell Claude if it keeps failing." });
+    return result(d, { id, area: "money", title, severity: "ok", summary });
+  } catch (e) {
+    return unknown(d, id, "money", title, `Could not read it (${msg(e)}).`);
+  }
+}
+
 export async function storePlansUnlinked(d: OpsDeps): Promise<CheckResult> {
   const id = "stores:unlinked";
   const title = "Stores plan: stores waiting for their report";
@@ -1400,6 +1419,7 @@ export async function runChecks(d: OpsDeps): Promise<CheckResult[]> {
   await add("stripe", "money", "Stripe", () => stripeChecks(d));
   await add("stores:unlinked", "money", "Stores plan: stores waiting for their report", () => storePlansUnlinked(d));
   await add("money:premium-passes", "money", "Premium passes (Day, Week, Month) and Founder Lifetime", () => premiumPasses(d));
+  await add("money:deal-alerts", "money", "Premium deal alerts", () => dealAlerts(d));
   await add("stores:codes", "money", "Store partner codes", async () => storeCodesRecheck(d));
   await add("amazon:prices", "money", "Amazon prices (Creators API)", () => amazonPrices(d));
   await add("fetchtcg:row", "money", "Fetch TCG row (card pages)", () => fetchtcgRow(d));

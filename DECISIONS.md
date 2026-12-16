@@ -28342,6 +28342,31 @@ The ai_referral event (assistant, landing page) has fired on Rift, OP, TCG Price
 page, so AEO work could not tell which pages ChatGPT and the rest actually cite. Now `/api/demand/<site>?audit=1` carries
 `aiPages` (path → sessions, top 20, 7 and 28 days, by=eventData/page) and the Monday email's "AI answers" lines end with
 "lands on <top 5 pages>". Public URLs and counts only, the same rule and cache as the rest of the audit.
+## 2026-12-16: Confirming a price alert offers a free account
+
+A visitor who sets a price alert on a sister site without an account confirms it from an email. On the FIRST confirmation of an
+address that has no RiftCompare account, the confirmed page (`/api/sister-alerts/confirm`, POST only) now offers "Create my free
+account": the site's ordinary email sign-in link (`signEmailLinkCode`, 20 minutes, `emailLinkUrl`), since the person has just proved
+the address. Nothing is created until they press it; never for an address with an account or on a later confirmation (the
+confirm token is long-lived and sits in every alert email). Alerts are kept by address, so the new account shows them at once.
+## 2026-12-16: Deal alerts, Pricempire's "smart alerts" as a Premium feature
+
+Owner: "boost our subscription model and MRR … research pricempire.com and copy some of what they do to make money". Pricempire
+(read 16 Dec, public pages) made its consumer plan free and earns from a paid data API, featured marketplaces placed above cheaper
+ones, and affiliate redirects. We copy none of those three: an API breaks the no-data-resale rule and partner terms, and a paid
+row above the cheapest price breaks price order. What fits is its live deals feed with saved filters, as a Premium reason to pay.
+- **What.** Under the Deal Finder's TCGplayer view, a member saves one filter (market, 10/20/30/40%+ under TCGplayer market,
+  optional price ceiling). After each price import, `/api/cron/deal-alerts` (lib/deal-alerts-run.ts) emails each Premium member
+  at most one digest a day of up to 10 NEW matches (already-sent card ids kept, capped at 400), from the same self-cached
+  `getArbitrageVsTcgplayer` loader the page reads. A free account's Save opens the upgrade dialog (surface `gate:deal-alert`);
+  signed out goes to `/login?src=deal_alert`. The free top 3 and every price on the page are unchanged.
+- **Private.** `DealAlert` (one row per user, additive) is never in `PUBLIC_MODELS`. The email is transactional (the member asked
+  for it), has a one-click stop link (`/alerts/deals/stop`, POST only) and List-Unsubscribe, and respects AlertMute.
+- **Sends start 27 Dec 2026.** Brevo's free 300 a day is full with the Christmas and giveaway emails to 26 Dec; until then every
+  run is dry (counts only). Ops check "Premium deal alerts" warns when members have alerts and the run has not stamped for 36 h.
+- **Freeze.** This changes the 2026-12-11 freeze on Premium features (new feature; prices unchanged), by the owner's ask above.
+- **Read.** Checkouts by surface `gate:deal-alert` and active alert count, 10 Jan 2027. No A/B split: Deal Finder traffic is too
+  small to split, so it is a plain launch read against the 60-day baseline (481 Premium clicks, 23 checkouts, 10 paid).
 ## 2026-12-16: the A/B reader takes A/B/C tests, and asks for each kit test in its own window
 
 Owner, 16 Dec: "use fable to research and implement more revenue boosting A/B tests" and "A/B/C tests could work as well with C
