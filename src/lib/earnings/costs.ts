@@ -98,6 +98,18 @@ const SEEDS: { seedKey: string; label: string; category: string; amountCents: nu
     recurrence: "once",
     note: "Elemental Arcade order #LMNT-3120-2: A$72.70 card + A$2.95 shipping. Receipt to come from the owner. Posting it to the winner is a separate entry when it happens.",
   },
+  {
+    // Postage for the December 2026 giveaway prizes to three international winners: Australia Post tax invoice AP551385786
+    // (16 Dec 2026, paid by card, GST nil). Ledger: /mnt/project-files/finance/data/giveaways.csv.
+    seedKey: "giveaway-postage-dec-2026-ap551385786",
+    label: "Giveaway postage: 3 international prize parcels (Australia Post AP551385786)",
+    category: "Giveaways",
+    amountCents: 7450,
+    currency: "AUD",
+    startDay: "2026-12-16",
+    recurrence: "once",
+    note: "Australia Post tax invoice AP551385786, 3 Standard international shipments, A$74.50 (no GST). Tracking LK295033174AU, LK295028262AU, LK295034625AU. Jade's domestic parcel is not in this entry.",
+  },
 ];
 
 let seeded = false;
