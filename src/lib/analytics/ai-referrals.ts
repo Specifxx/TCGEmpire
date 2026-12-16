@@ -1,5 +1,6 @@
 import { credentials, get, listProjects, pool } from "@/lib/analytics/vercel";
-import { REFERRER_NAMES, auditRows } from "@/lib/analytics/traffic-audit";
+import { REFERRER_NAMES, auditRows, topPages } from "@/lib/analytics/traffic-audit";
+export { topPages };
 import { aiSourceOf } from "@/lib/ai-referral";
 import { SITES, siteForProject } from "@/lib/earnings/sites";
 import { scrubSecrets } from "@/lib/earnings/sources";
@@ -17,6 +18,9 @@ export interface AiSiteWeek {
   now: number;
   prev: number;
   by: Record<string, number>;
+  /** This week's AI landing pages (the ai_referral event's `page`), path → sessions, busiest first; empty where the site
+   *  sends no such event. Public URLs only. */
+  pages?: Record<string, number>;
 }
 
 export interface AiReferrals {
@@ -48,7 +52,8 @@ export function aiReferralLines(sites: readonly AiSiteWeek[]): string[] {
     `All sites: ${total} visitors from AI assistants this week (${delta(total, totalPrev)} on ${totalPrev})`,
     ...rows.map((s) => {
       const split = Object.entries(s.by).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(", ");
-      return `${s.label}: ${s.now} (${delta(s.now, s.prev)} on ${s.prev})${split ? ` · ${split}` : ""}`;
+      const pages = Object.entries(s.pages ?? {}).map(([k, v]) => `${k} ${v}`).join(", ");
+      return `${s.label}: ${s.now} (${delta(s.now, s.prev)} on ${s.prev})${split ? ` · ${split}` : ""}${pages ? ` · lands on ${pages}` : ""}`;
     }),
   ];
 }
@@ -65,7 +70,7 @@ export async function loadAiReferrals(now = Date.now()): Promise<AiReferrals> {
       { key: "prev" as const, since: day(-14, now), until: day(-8, now) },
     ];
     const per = await pool(projects, 4, async (p) => {
-      const out = { site: siteForProject(p.name), now: {} as Record<string, number>, prev: {} as Record<string, number> };
+      const out = { site: siteForProject(p.name), now: {} as Record<string, number>, prev: {} as Record<string, number>, pages: {} as Record<string, number> };
       for (const w of windows) {
         // The referrer dimension's name is undocumented (traffic-audit.ts): try each until one answers.
         for (const name of REFERRER_NAMES) {
@@ -75,6 +80,9 @@ export async function loadAiReferrals(now = Date.now()): Promise<AiReferrals> {
           break;
         }
       }
+      // Where they land: the ai_referral event's page (components/AiReferralTracker.tsx), this week only.
+      const ev = await get("/v1/query/web-analytics/events/aggregate", { teamId: cred.team, projectId: p.id, since: windows[0].since, until: windows[0].until, by: "eventData/page", limit: "100", filter: "eventName eq 'ai_referral'" }, cred.token).catch(() => null);
+      out.pages = topPages(ev, 20);
       return out;
     });
     const bySite = new Map<string, AiSiteWeek>();
@@ -83,6 +91,9 @@ export async function loadAiReferrals(now = Date.now()): Promise<AiReferrals> {
       s.now += sum(r.now);
       s.prev += sum(r.prev);
       for (const [k, v] of Object.entries(r.now)) s.by[k] = (s.by[k] ?? 0) + v;
+      const merged = { ...(s.pages ?? {}) };
+      for (const [k, v] of Object.entries(r.pages)) merged[k] = (merged[k] ?? 0) + v;
+      s.pages = Object.fromEntries(Object.entries(merged).sort((a, b) => b[1] - a[1]).slice(0, 5));
       bySite.set(r.site, s);
     }
     return { status: "ok", sites: [...bySite.values()] };

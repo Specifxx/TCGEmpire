@@ -19,3 +19,17 @@ test("the report lists sites busiest first with the week-on-week change", () => 
   assert.equal(lines.length, 3);
   assert.deepEqual(aiReferralLines([]), []);
 });
+
+test("AI landing pages: the ai_referral event's page, busiest first, paths only", async () => {
+  const { topPages, aiReferralLines } = await import("../src/lib/analytics/ai-referrals");
+  const json = { data: [
+    { "eventData/page": "/sealed/rad-booster-box", count: 4 },
+    { "eventData/page": "/card/x", count: 9 },
+    { "eventData/page": "https://evil.example/", count: 50 },
+    { "eventData/page": "/sealed/rad-booster-box", count: 2 },
+  ] };
+  assert.deepEqual(topPages(json), { "/card/x": 9, "/sealed/rad-booster-box": 6 });
+  assert.deepEqual(topPages(null), {});
+  const [, line] = aiReferralLines([{ key: "rc", label: "Rift", now: 3, prev: 1, by: { ChatGPT: 3 }, pages: { "/card/x": 2 } }]);
+  assert.match(line, /lands on \/card\/x 2$/);
+});
