@@ -53,6 +53,8 @@ if (!res.ok) {
 // One row per day; EffectiveCost includes the plan credit, BilledCost is the invoice line.
 const byDay = new Map();
 const byProject = new Map();
+const byLine = new Map(); // project | line item, last 4 days of the window
+const lineFrom = addDays(to, -3);
 for (const line of text.split("\n")) {
   const s = line.trim();
   if (!s) continue;
@@ -71,6 +73,14 @@ for (const line of text.split("\n")) {
   const project = String((r.Tags && r.Tags.ProjectName) || "(unassigned)");
   byDay.set(day, (byDay.get(day) ?? 0) + cost);
   byProject.set(project, (byProject.get(project) ?? 0) + cost);
+  if (day >= lineFrom) {
+    const k = `${project} | ${r.ServiceName ?? ""} | ${r.ChargeDescription ?? r.SkuId ?? ""}`;
+    const v = byLine.get(k) ?? { c: 0, q: 0, u: "" };
+    v.c += cost;
+    v.q += Number(r.ConsumedQuantity ?? 0) || 0;
+    v.u = String(r.ConsumedUnit ?? v.u);
+    byLine.set(k, v);
+  }
 }
 
 const rows = [];
@@ -86,6 +96,12 @@ for (const [d, c] of rows) lines.push(`| ${d} | ${c > 0 ? c.toFixed(2) : "no dat
 lines.push("");
 const topProjects = [...byProject.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
 lines.push("Top projects in this window: " + topProjects.map(([p, c]) => `${p} $${c.toFixed(2)}`).join(", "));
+
+lines.push("");
+lines.push(`Top cost lines, ${lineFrom} to ${to} (project | service | description):`);
+for (const [k, v] of [...byLine.entries()].sort((a, b) => b[1].c - a[1].c).slice(0, 40)) {
+  lines.push(`- $${v.c.toFixed(2)} ${k} (${Math.round(v.q)} ${v.u})`);
+}
 
 let failed = false;
 if (billed.length === 0) {
