@@ -443,6 +443,10 @@ jobs:
           # store prices; until then the run is two cheap reads.
           curl -s --max-time 120 "$SITE_URL/api/cron/release-alerts?set=LGC" -H "Authorization: Bearer $CRON_SECRET" || true
           echo
+          # Premium deal alerts (lib/deal-alerts.ts, 2026-12-16): one digest a day of new Deal Finder matches per
+          # member. Dry (counts only) until 27 Dec 2026, after the Christmas email window.
+          curl -s --max-time 120 "$SITE_URL/api/cron/deal-alerts" -H "Authorization: Bearer $CRON_SECRET" || true
+          echo
 
       - name: Alert baselines after a push re-import (no email)
         # A push re-import follows a matcher change, so the price moves it

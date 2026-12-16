@@ -41,6 +41,8 @@ export interface OpsDeps {
     /** Stores plans (lib/store-plan.ts): how many exist, and the paid ones not yet linked to a tracked store. */
     /** The one-off Premium passes' tallies (lib/premium-pass.ts): Founder seats taken and Day, Week and Month Passes sold. */
     premiumPasses?: () => Promise<{ founderSeats: number; daySold: number; weekSold: number; monthSold: number }>;
+    /** Premium deal alerts (lib/deal-alerts-run.ts): active alerts and the run's last stamp. */
+    dealAlerts?: () => Promise<{ active: number; lastRun: Date | null }>;
     storePlans?(): Promise<{ total: number; unlinked: { storeName: string; createdAt: Date; activeUntil: Date | null }[] }>;
     /** TCGplayer Riftbound sets the sealed import could not map to SETS (lib/sealed-import.ts, recordUnknownSets); null before the first import wrote the row. */
     unknownSets?(): Promise<{ checkedAt: Date | null; sets: { setName: string; sample: string }[] } | null>;

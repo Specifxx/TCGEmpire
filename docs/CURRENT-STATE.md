@@ -230,6 +230,9 @@ longer lands on its entry.
 - **Traffic first (owner, 2026-12-11):** growth work goes to DexCompare, MTG Compare and RiftCompare (hooks: Rip the Box,
   TCG Prices); every other site is on autopilot (imports and fixes only) until 18 Jan 2027; Premium price and features frozen
   until May 2027; at most one bold A/B test per focus site at a time. [2026-12-11](../DECISIONS.md#L27827)
+- **Deal alerts are Premium (owner, 2026-12-16):** one saved Deal Finder filter per member, a daily digest of new matches by email
+  for Premium only, sends from 27 Dec 2026; the free top 3 and every price stay. The one change to the Premium feature freeze.
+  [2026-12-16](../DECISIONS.md#2026-12-16-deal-alerts-pricempires-smart-alerts-as-a-premium-feature)
 - **Advertise with us (companies).** `/advertise` sells Bronze, Silver and Gold packages by the four weeks on the nine card
   sites (fixed owner-approved prices in `lib/sister-ads/packages.ts`; card held, charged on approval in `/admin/sister-ads`;
   no renewal). A tier decides placement only: an ad never enters a price table or changes store order, always carries the Ad

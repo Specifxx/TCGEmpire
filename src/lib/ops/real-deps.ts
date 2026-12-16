@@ -40,6 +40,14 @@ const opsDb = (): NonNullable<OpsDeps["db"]> => ({
     const v = (k: string) => rows.find((r) => r.key === k)?.value ?? 0;
     return { founderSeats: v("pass:founder:sold"), daySold: v("pass:day:sold"), weekSold: v("pass:week:sold"), monthSold: v("pass:month:sold") };
   },
+  // One count and one Counter row (lib/deal-alerts-run.ts stamps deal-alerts:last-run in unix seconds).
+  dealAlerts: async () => {
+    const [active, stamp] = await Promise.all([
+      prisma.dealAlert.count({ where: { active: true } }),
+      prisma.counter.findUnique({ where: { key: "deal-alerts:last-run" }, select: { value: true } }),
+    ]);
+    return { active, lastRun: stamp ? new Date(stamp.value * 1000) : null };
+  },
   // Two small reads on a table of a few rows: a count, and the unlinked ones (capped).
   storePlans: async () => {
     const [total, unlinked] = await Promise.all([
