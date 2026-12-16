@@ -20,6 +20,7 @@ test("the email names the three open prizes, says no purchase is needed, names n
   assert.match(c.text, /Birds of Paradise/);
   assert.match(c.text, /you never need it/);
   assert.match(c.text, /public random number/);
+  assert.match(c.text, /every winner who has claimed/);
   assert.match(c.inner, /utm_campaign=giveaway-open/);
   assert.doesNotMatch(c.text, /guarantee|you will win|Jade|Xiangyu|Amian|Magnus/i);
   assert.match(buildGiveawayEmail("a@b.com").text, /^Hi there,/);

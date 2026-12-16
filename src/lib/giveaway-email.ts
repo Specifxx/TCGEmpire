@@ -65,7 +65,7 @@ export function buildGiveawayEmail(displayName: string): GiveawayEmailContent {
   const p = (html: string, pad = "4px 32px 8px") => `<tr><td style="padding:${pad};font-size:14px;line-height:1.6;color:#b8c0cc">${html}</td></tr>`;
   const heading = "Three card giveaways are open";
   const proof =
-    "In December we drew six giveaways (Riftbound, Pokémon, Magic, Yu-Gi-Oh!, One Piece and TCG Prices) from a public random number anyone can check, and the winners' prizes went in the post at our cost. Their names stay private unless they chose to show them.";
+    "In December we drew six giveaways (Riftbound, Pokémon, Magic, Yu-Gi-Oh!, One Piece and TCG Prices) from a public random number anyone can check, and every winner who has claimed has had their prize posted at our cost. Names stay private unless the winner chose to show theirs.";
   const ladder = "Everyone starts with a free ticket. Check in each day, follow us on Instagram, join our Discord, invite a friend or share the giveaway to earn more. Premium multiplies your tickets, but you never need it: a free claim reaches the same number.";
   const inner = [
     p(escapeHtml(greeting), "8px 32px 4px"),
