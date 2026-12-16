@@ -1,0 +1,131 @@
+// THE TAKEOVER POP-UP, ON EVERY SITE (owner, 2026-12-16: "Since the pop up ads were a great success … apply the optimal
+// recommendation to all our other sites too … Riftcompare now gets pop ups too", "deploy these urgently. All sites should have
+// popups", "Depending on what they have access to - e.g. opcompare has TCGPlayer and eBay whilst compareempire only has eBay").
+// The same file in every repo that runs it (DexCompare's and MTG Compare's 11-16 Dec tests are the model: Dex tagged earnings
+// A$37/day vs 19 before, Google flat; results /mnt/project-files/ads/tcg-takeover-dex-2026-12-11/results-2026-12-16.html).
+//
+//   • Who: every visitor, phone and desktop, from KIT.start to KIT.end; never Premium (the layout wraps it in NoPopupsForPremium
+//     where the site has members), never while typing, never over another open dialog, never in a background tab, never on the
+//     pages where a visitor pays us, signs in or writes to us (kitPathAllowed).
+//   • When: KIT.FIRST_PAGE_MS into the visit's first page, then every page view (KIT.REPEAT_EVERY), once more KIT.REOPEN_AFTER_MS
+//     after a close on the same page, at most KIT.MAX_PER_VISIT a visit (DexCompare's "h3" settings).
+//   • Escape: the ✕ is locked KIT.CLOSE_LOCK_S seconds (countdown), then ✕, Escape and "No thanks" close it; a tile click unlocks it.
+//   • Arms: each browser is dealt one of the site's programmes at random and keeps it (localStorage `tko-arm`): TCGplayer and eBay
+//     50/50 on card sites until one wins, eBay alone where the site has no TCGplayer programme. A site with `holdout` deals that
+//     share "hold" (never sees it) so net earnings stay measurable (a pop-up took about a third of other buy clicks on Dex).
+//   • Never Amazon. Every tile is a tagged paid link (rel sponsored), labelled Ad. TCGplayer prices are US$, shown ≈ in the
+//     visitor's currency where the site converts. No user-agent check: Googlebot gets what a visitor gets (no cloaking).
+//   • Off: `on: false` in the site's SiteTakeover config, the core-update quiet switch (CORE_QUIET), or the clock.
+//   • Read: Vercel event `takeover` {k: arm|shown|click|close|leave|empty, v: "<arm>:<device>:k1…"}; earnings by the per-site tags
+//     the tiles carry (EPN customid / Impact sub id ending "takeover").
+// Pure apart from the small storage helpers.
+
+export type KitStore = "tcgplayer" | "ebay";
+export type KitArm = KitStore | "hold";
+
+export const KIT = {
+  start: Date.parse("2026-12-16T00:00:00Z"),
+  end: Date.parse("2027-01-16T00:00:00Z"),
+  FIRST_PAGE_MS: 2500,
+  LATER_PAGE_MS: 1500,
+  CLOSE_LOCK_S: 5,
+  REPEAT_EVERY: 1,
+  MAX_PER_VISIT: 12,
+  REOPEN_AFTER_MS: 45_000,
+  REOPENS_PER_PAGE: 1,
+  SHOW: 8,
+  MIN_TILES: 4,
+  /** On every event, so a later change of settings reads apart. */
+  VERSION: "k1",
+} as const;
+
+export function kitLive(now: number, on: boolean, quiet: boolean, env?: string): boolean {
+  if (!on || quiet || (env ?? "").trim().toLowerCase() === "off") return false;
+  return now >= KIT.start && now < KIT.end;
+}
+
+/** One draw: `holdout` (0..1) of browsers get "hold", the rest split evenly between the site's stores. Pure. */
+export function drawArm(stores: readonly KitStore[], holdout: number, r: number): KitArm {
+  if (!stores.length) return "hold";
+  const h = Math.min(Math.max(holdout, 0), 0.9);
+  if (r < h) return "hold";
+  const i = Math.min(stores.length - 1, Math.floor(((r - h) / (1 - h)) * stores.length));
+  return stores[i];
+}
+
+const ARM_KEY = "tko-arm";
+/** This browser's arm, kept in localStorage; a kept arm the site no longer offers is drawn again. */
+export function kitArm(stores: readonly KitStore[], holdout: number, rand: () => number = Math.random): KitArm {
+  try {
+    const kept = localStorage.getItem(ARM_KEY);
+    if (kept === "hold" && holdout > 0) return "hold";
+    if ((kept === "tcgplayer" || kept === "ebay") && stores.includes(kept)) return kept;
+  } catch {
+    /* storage refused */
+  }
+  const arm = drawArm(stores, holdout, rand());
+  try {
+    localStorage.setItem(ARM_KEY, arm);
+  } catch {
+    /* storage refused */
+  }
+  return arm;
+}
+
+/** Whether the visit's `view`-th page (1 = landing) opens it, given how many it already showed. */
+export function kitDue(view: number, shown: number): boolean {
+  if (view < 1 || shown >= KIT.MAX_PER_VISIT) return false;
+  return (view - 1) % KIT.REPEAT_EVERY === 0;
+}
+
+/** Pages it never opens on: paying us, signing in, writing to us, the cart, admin, embeds, redirects and APIs. */
+const NEVER =
+  /^\/(?:[a-z]{2}\/)?(?:premium|pricing|account|login|sign-?in|signup|auth|cart|basket|checkout|advertise|list-your-store|contact|feedback|report|watches|watching|collection|portfolio|vault|profile|dashboard|giveaway|admin|embed|go|out|api|alerts?\/action)(?:\/|$)/;
+export function kitPathAllowed(path: string): boolean {
+  return !NEVER.test((path || "/").split("?")[0]);
+}
+
+/** Seconds open before it was closed, in buckets. */
+export function closeBucket(ms: number): string {
+  const s = ms / 1000;
+  if (s < 6) return "5s";
+  if (s < 10) return "6-9s";
+  if (s < 20) return "10-19s";
+  if (s < 60) return "20-59s";
+  return "60s+";
+}
+
+function readN(key: string): number {
+  try {
+    return Number(sessionStorage.getItem(key)) || 0;
+  } catch {
+    return 0;
+  }
+}
+function writeN(key: string, n: number): void {
+  try {
+    sessionStorage.setItem(key, String(n));
+  } catch {
+    /* storage refused */
+  }
+}
+/** Counts this page view in the visit; returns its number (1 = landing). */
+export function countKitView(): number {
+  const n = readN("tko-views") + 1;
+  writeN("tko-views", n);
+  return n;
+}
+export const kitShown = () => readN("tko-shown");
+export const noteKitShown = () => writeN("tko-shown", readN("tko-shown") + 1);
+/** The once-a-visit `arm` event (so visits per arm, holdout included, can be counted). */
+export function firstInVisit(): boolean {
+  if (readN("tko-armsent")) return false;
+  writeN("tko-armsent", 1);
+  return true;
+}
+
+/** This browser's arm once dealt ("tcgplayer", "ebay", "hold"), else "": for a buy_click property, so the holdout reads net. */
+export function tkoArmNow(): string {
+  if (typeof document === "undefined") return "";
+  return document.documentElement.dataset.tko ?? "";
+}
