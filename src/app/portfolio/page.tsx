@@ -24,6 +24,7 @@ import { NavIcon } from "@/components/NavIcon";
 import { CheckupOffer } from "@/components/CheckupOffer";
 import { CHECKUP_MIN_ITEMS } from "@/lib/checkup";
 import { wrappedPhase, WRAPPED_YEAR } from "@/lib/wrapped-card";
+import { portfolioMovers, type Mover } from "@/lib/portfolio-movers";
 
 export const dynamic = "force-dynamic";
 
@@ -54,6 +55,33 @@ function Delta({ label, pct }: { label: string; pct: number | null }) {
       <div className="text-[10px] uppercase tracking-wide text-slate-500">{label}</div>
       <div className={`text-sm font-extrabold ${pct === 0 ? "text-slate-300" : up ? "text-brand-400" : "text-rose-400"}`}>
         {pct === 0 ? "—" : `${up ? "▲" : "▼"} ${Math.abs(pct)}%`}
+      </div>
+    </div>
+  );
+}
+
+// "Movers in your binder" (Premium, backlog #8): the member's own cards that moved most this week. The whole-binder
+// 7/30-day chips and the value chart stay free; a free account sees one line saying what this adds, linked to /premium.
+function BinderMovers({ up, down, currency }: { up: Mover[]; down: Mover[]; currency: string }) {
+  const row = (m: Mover) => (
+    <li key={`${m.holding.cardId}-${m.holding.condition}-${m.holding.isFoil}`} className="flex items-center justify-between gap-2 py-1.5 text-sm">
+      <span className="min-w-0 truncate text-slate-200" title={m.holding.name}>
+        {m.holding.name} <span className="text-[11px] text-slate-500">{m.holding.setCode} · {m.holding.collectorNumber}</span>
+      </span>
+      <span className={`num shrink-0 font-bold ${m.pct > 0 ? "text-brand-400" : "text-rose-400"}`}>
+        {m.pct > 0 ? "▲" : "▼"} {Math.abs(m.pct)}% · {m.moveCents >= 0 ? "+" : "−"}{formatMoney(Math.abs(m.moveCents), currency)}
+      </span>
+    </li>
+  );
+  return (
+    <div className="grid gap-4 sm:grid-cols-2">
+      <div>
+        <div className="text-[11px] font-bold uppercase tracking-wide text-slate-500">Up most</div>
+        {up.length ? <ul className="divide-y divide-ink-800">{up.map(row)}</ul> : <p className="py-1.5 text-sm text-slate-500">Nothing rose this week.</p>}
+      </div>
+      <div>
+        <div className="text-[11px] font-bold uppercase tracking-wide text-slate-500">Down most</div>
+        {down.length ? <ul className="divide-y divide-ink-800">{down.map(row)}</ul> : <p className="py-1.5 text-sm text-slate-500">Nothing fell this week.</p>}
       </div>
     </div>
   );
@@ -154,6 +182,8 @@ export default async function PortfolioPage() {
       ? await getPremiumNudge(user.id, country).catch(() => null)
       : null;
   const canScan = scanAccess(scanConfig(), { isAdmin: user.isAdmin, premium }).ok;
+  const movers = portfolioMovers(portfolio.holdings, 3);
+  const hasMovers = movers.up.length + movers.down.length > 0;
   const ownedNudge = nudge ? nudgeCopy(nudge, "owned", premium ? "member" : "free") : null;
 
   return (
@@ -339,6 +369,28 @@ export default async function PortfolioPage() {
                   (h.costBasisCents != null ? `, paid ${formatMoney(h.costBasisCents, info.currency)}` : ""),
               )}
             />
+          )}
+
+          {hasMovers && (
+            <section className="card-surface p-5" data-binder-movers>
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <h2 className="flex items-center gap-1.5 text-lg font-extrabold text-white">
+                  <NavIcon name="chart" className="h-5 w-5 text-brand-400" />
+                  Movers in your binder
+                </h2>
+                <span className="text-xs text-slate-500">last 7 days</span>
+              </div>
+              {premium ? (
+                <BinderMovers up={movers.up} down={movers.down} currency={info.currency} />
+              ) : (
+                <p className="text-sm text-slate-400">
+                  {movers.up.length + movers.down.length} of your cards moved this week. Premium shows which ones rose and fell most, and by how much.{" "}
+                  <Link href="/premium" prefetch={false} data-premium-cta="portfolio-movers" className="font-semibold text-brand-300 hover:underline">
+                    See Premium →
+                  </Link>
+                </p>
+              )}
+            </section>
           )}
 
           {/* Your cards — a visual showcase, dearest first. */}
