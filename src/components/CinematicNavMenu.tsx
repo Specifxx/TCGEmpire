@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ThemeToggle } from "./ThemeToggle";
+import { InstallApp } from "./InstallApp";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useMegaMenu } from "./MegaMenuProvider";
@@ -415,6 +416,10 @@ export function CinematicNavMenu() {
                   once would be one too many. */}
               <div className="mt-3 lg:hidden">
                 <ThemeToggle variant="row" />
+              </div>
+              {/* "Add to home screen" (UI pass 2026-12-16, as on Dex and MTG): an entry, never a pop-up. Phones and tablets only. */}
+              <div className="mt-2 lg:hidden">
+                <InstallApp name="RiftCompare" />
               </div>
             </div>
 
