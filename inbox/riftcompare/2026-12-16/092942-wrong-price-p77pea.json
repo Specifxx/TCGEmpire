@@ -1,0 +1,15 @@
+{
+ "v": 1,
+ "at": "2026-12-16T09:29:42Z",
+ "site": "riftcompare",
+ "kind": "wrong-price",
+ "page": "/card/ziggs-hexplosives-expert-rad-169s-167",
+ "product": "Ziggs, Hexplosives Expert RAD 169*/167",
+ "store": "eBay",
+ "storeUrl": null,
+ "region": "AU",
+ "shown": "A$159.70",
+ "actual": null,
+ "issue": "WRONG_ITEM",
+ "note": "This price is for a non-signature version"
+}
