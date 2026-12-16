@@ -28452,3 +28452,12 @@ amount and a pay link `riftcompare.com/api/sister-ads/pay?id=<row>`, which opens
 (`offerCheckout`; card held, charged on Approve; one open offer per buyer and scope; a second hold is released). A package paid
 while the same buyer's weeks on that scope still run starts when they end. `withdraw` works on offered packages too. Free weeks
 still go through `grant_package`; invoices and PayPal are no longer offered.
+
+## 2026-12-16 — Watch starter: count the Watch taps
+
+The "Pick one to watch" email went to 807 idle accounts (11-16 Dec, 8 unsubscribes) with no way to tell whether anyone
+set a watch from it. The Watch button's POST (Rift and sister routes) now writes one Counter row `wsw:<userId>` per
+account after the watch is set (upsert, never fails the page), and every watch-starter run reports `tapped` (those rows)
+and `sentNowWatching` (accounts already emailed that now watch, alert or collect anything, any route), which also
+measures the batches sent before this change. Read it with a dry run of `watch-starter-send.yml`. The win-back email
+to dormant accounts waits for this number.

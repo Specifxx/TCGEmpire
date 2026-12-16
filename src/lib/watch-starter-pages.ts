@@ -16,7 +16,7 @@ import { createSealedWatch } from "./sealed-watch";
 import { sealedPath } from "./sealed-slug";
 import { normalizeCountry } from "./country";
 import { SITE_URL } from "./site";
-import { STARTER_UTM, verifyStarter, type StarterClaims } from "./watch-starter";
+import { STARTER_UTM, starterTapKey, verifyStarter, type StarterClaims } from "./watch-starter";
 import { randomBytes } from "node:crypto";
 
 const MAX_SISTER_ALERTS = 25;
@@ -27,6 +27,13 @@ function ask(token: string, claims: StarterClaims): Response {
     "Start watching",
     `<h1>Watch this product?</h1><p>We'll check ${escapeHtml(where)} prices every day and email you when it drops. Every alert email has a link to stop it.</p><form method="post">${hidden("t", token)}<button type="submit">Yes, watch it</button></form>`,
   );
+}
+
+/** Counts the account once as having watched from the email (the measure of whether the email works). Never fails the page. */
+async function countTap(userId: string): Promise<void> {
+  await prisma.counter
+    .upsert({ where: { key: starterTapKey(userId) }, create: { key: starterTapKey(userId), value: Math.floor(Date.now() / 1000) }, update: {} })
+    .catch(() => {});
 }
 
 const withUtm = (url: string) => `${url}${url.includes("?") ? "&" : "?"}${STARTER_UTM}`;
@@ -64,6 +71,7 @@ export async function starterPost(req: Request, route: "rift" | "sister", token?
       return page("Watch list full", `<h1>Your watch list is full</h1><p>${escapeHtml(msg)}</p><p><a href="${escapeHtml(withUtm(`${SITE_URL}/watching`))}">See what you watch</a> · <a href="${escapeHtml(link)}">Open the product</a></p>`);
     }
     if (res.status >= 400) return badLink();
+    await countTap(user.id);
     return page("Watching", `<h1>You're watching it</h1><p>We'll email you when the price drops. Every email has a link to stop it.</p><p><a href="${escapeHtml(link)}">Open the product on RiftCompare</a></p>`);
   }
 
@@ -83,5 +91,6 @@ export async function starterPost(req: Request, route: "rift" | "sister", token?
     }
     await prisma.sisterAlert.create({ data: { email, site: site.key, productId, region, targetCents, alsoRestock: true } });
   }
+  await countTap(user.id);
   return page("Watching", `<h1>You're watching it</h1><p>We'll check prices once a day and email you when it drops under your price, or comes back in stock. Every email has a link to stop it.</p><p><a href="${escapeHtml(home)}">Back to ${escapeHtml(site.name)}</a></p>`);
 }

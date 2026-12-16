@@ -19,6 +19,7 @@ import {
   MAX_BATCH,
   STARTER_CAMPAIGN,
   STARTER_COUNTER_PREFIX,
+  STARTER_TAP_PREFIX,
   brandOf,
   buildStarterEmail,
   pickProducts,
@@ -41,6 +42,10 @@ export interface StarterResult {
   optedOut?: number;
   alreadySent?: number;
   watching?: number;
+  /** Accounts that set a watch from the email's own button (Counter wsw:). */
+  tapped?: number;
+  /** Accounts already emailed that now watch, alert or collect anything (any route, email or site). */
+  sentNowWatching?: number;
   unsupported?: number;
   pending?: number;
   bySite?: Record<string, number>;
@@ -128,12 +133,16 @@ export async function runWatchStarter(opts: { mode: "dry" | "send" | "test"; lim
   const limit = opts.limit && opts.limit > 0 ? Math.min(opts.limit, MAX_BATCH) : DEFAULT_BATCH;
   if (mode !== "dry" && !isBrevoEnabled()) return { ok: false, mode, error: "BREVO_API_KEY is not set in this environment, so nothing would send" };
   const now = new Date();
-  const [users, sentRows, opted, watching] = await Promise.all([
+  const [users, sentRows, opted, watching, tapped] = await Promise.all([
     prisma.user.findMany({ select: { id: true, email: true, displayName: true, isAdmin: true, emailVerified: true, signupSource: true, preferredCountry: true, createdAt: true } }),
     prisma.counter.findMany({ where: { key: { startsWith: STARTER_COUNTER_PREFIX } }, select: { key: true } }),
     prisma.announcementOptOut.findMany({ where: { optedOutAt: { not: null } }, select: { email: true } }),
     watchingSets(),
+    prisma.counter.count({ where: { key: { startsWith: STARTER_TAP_PREFIX } } }),
   ]);
+  const sentIds = new Set(sentRows.map((r) => r.key.slice(STARTER_COUNTER_PREFIX.length)));
+  let sentNowWatching = 0;
+  for (const id of sentIds) if (watching.ids.has(id)) sentNowWatching++;
   const a = starterAudience(users, {
     sent: new Set(sentRows.map((r) => r.key)),
     optedOut: new Set(opted.map((o) => o.email.trim().toLowerCase())),
@@ -172,6 +181,8 @@ export async function runWatchStarter(opts: { mode: "dry" | "send" | "test"; lim
     optedOut: a.optedOut,
     alreadySent: a.alreadySent,
     watching: a.watching,
+    tapped,
+    sentNowWatching,
     unsupported: a.unsupported,
     pending: pending.length,
     bySite: a.bySite,
