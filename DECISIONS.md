@@ -28325,6 +28325,16 @@ Three marketing sends were scheduled on the same days: the Christmas email (280 
 (54, 16 Dec) and price alerts. Brevo's free plan sends 300 a day, so the later sends of each day would have failed. The weekly drop's
 scheduled run is now a dry run from 16 to 26 Dec (W51 and W52's weekday batches skipped; it sends again on Sunday 27 Dec), and the
 Christmas email's 16 Dec batch is 220 so the watch-starter batch fits. Manual dispatches are unchanged.
+## 2026-12-16: Card pages answer in one sentence
+
+AI assistants quote the first plain sentence that states a price, a place, a store and a date. Sealed pages got one on 14 Dec
+("Sealed pages answer in one sentence"); card pages still carried those facts only in tiles, buttons and the FAQ near the bottom,
+and Rift is the least-cited site of the family (ChatGPT sent Rift 20 visitors in the week to 16 Dec, Dex 188, Scent 114, MTG 61).
+Now `/card/[id]` renders `cardAnswer()` (lib/card-answer.ts) under the h1 in the server HTML: "Cheapest in-stock price for <card>
+(<set> <number>) in <place> (checked <day>): <price> at <store>. N stores we track have it in stock." for the baseline market the
+cached page renders (DEFAULT_COUNTRY), or the last store price seen when nothing is in stock, or nothing at all. Store rows only:
+eBay and Amazon rows are never named (owner's standing rule). Title, meta description, h1 and URL are unchanged.
+`tests/card-answer.test.ts`.
 
 ## 2026-12-16: the A/B reader takes A/B/C tests, and asks for each kit test in its own window
 
