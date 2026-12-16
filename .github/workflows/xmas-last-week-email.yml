@@ -42,6 +42,8 @@ jobs:
           set -u
           if [ -z "${CRON_SECRET:-}" ]; then echo "CRON_SECRET is not set"; exit 1; fi
           if [ "$(date -u +%Y%m%d)" -ge 20261222 ]; then echo "Send window closed (22 Dec 2026)"; exit 0; fi
+          # 16 Dec: the last watch-starter batch (54) also sends today, so this day's batch is 220 to stay under Brevo's 300.
+          if [ "$(date -u +%Y%m%d)" = "20261216" ] && [ "${{ github.event_name }}" = "schedule" ]; then LIMIT=220; fi
           code=$(curl -sS -o /tmp/xmas.json -w '%{http_code}' -X POST \
             -H "Authorization: Bearer $CRON_SECRET" \
             "$SITE/api/cron/xmas-last-week-email?limit=$LIMIT&dry=$DRY")

@@ -165,7 +165,9 @@ test("the route and the job are wired safely: secret-only, owner-chosen test add
   assert.doesNotMatch(server, /searchParams|req\./, "no address ever comes from a request");
   const wf = readFileSync(".github/workflows/weekly-drop.yml", "utf8");
   assert.match(wf, /WEEKLY_DROP_LIVE/);
-  assert.match(wf, /if \[ "\$LIVE" = "on" \]; then MODE=send; LIMIT=240;.*else MODE=dry/);
+  assert.match(wf, /if \[ "\$LIVE" = "on" \] && .*; then MODE=send; LIMIT=240; else MODE=dry/);
+  // 16-26 Dec 2026: the Christmas and giveaway emails take Brevo's 300 a day, so no scheduled weekly-drop batch then.
+  assert.match(wf, /\[ "\$D" -lt 20261216 \] \|\| \[ "\$D" -gt 20261226 \]/);
   // Owner 2026-12-12: live unless the variable says otherwise; "off" still stops it.
   assert.match(wf, /LIVE: \$\{\{ vars\.WEEKLY_DROP_LIVE \|\| 'on' \}\}/);
   assert.doesNotMatch(wf, /schedule:[\s\S]*\*\/\d/, "a schedule, never a tight loop");

@@ -58,7 +58,11 @@ jobs:
           if [ -z "$CRON_SECRET" ]; then echo "::error::CRON_SECRET is not set"; exit 1; fi
           if [ "$EVENT" = "schedule" ]; then
             # Brevo's free plan is 300 a day, shared with alerts and the watch-starter batches (150 a day to about 16 Dec).
-            if [ "$LIVE" = "on" ]; then MODE=send; LIMIT=240; [ "$(date -u +%Y%m%d)" -le 20261216 ] && LIMIT=120; else MODE=dry; LIMIT=0; fi
+            # 16-26 Dec 2026: no scheduled issue. The Christmas email (280 a day, 16-21 Dec) and the giveaway email (280 a day,
+            # 22-26 Dec) take Brevo's 300; a weekly-drop batch on top would fail past the cap. W51 and W52 are skipped; W52 still
+            # sends on Sunday 27 Dec, then the normal Wednesday-to-Sunday schedule (DECISIONS.md 2026-12-16).
+            D="$(date -u +%Y%m%d)"
+            if [ "$LIVE" = "on" ] && { [ "$D" -lt 20261216 ] || [ "$D" -gt 20261226 ]; }; then MODE=send; LIMIT=240; else MODE=dry; LIMIT=0; fi
             REGION=US; EDITION=
           else
             MODE="$IN_MODE"; LIMIT="$IN_LIMIT"; REGION="$IN_REGION"; EDITION="$IN_EDITION"

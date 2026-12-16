@@ -28317,3 +28317,11 @@ The `tcge_session` cookie was a fixed 30 days (`createSession`), so a member vis
 `/api/me` (route handler, `no-store`, called by the chrome after every page mount) now calls `renewSessionIfOld(user.id)`
 (lib/auth.ts): it verifies the cookie and, when it was issued over 7 days ago, issues a fresh 30-day one for the same user. Pages
 still never read or set the session during render (ISR). Same reasoning as the sister sliding session above.
+
+## 2026-12-16: Brevo's 300 a day: the weekly drop pauses 16-26 Dec
+
+Three marketing sends were scheduled on the same days: the Christmas email (280 a day at 09:17 UTC, 16-21 Dec), the giveaway email
+(280 a day, 22-26 Dec) and the weekly price drop (240 a day at 13:17 UTC, Wednesday to Sunday), plus the last watch-starter batch
+(54, 16 Dec) and price alerts. Brevo's free plan sends 300 a day, so the later sends of each day would have failed. The weekly drop's
+scheduled run is now a dry run from 16 to 26 Dec (W51 and W52's weekday batches skipped; it sends again on Sunday 27 Dec), and the
+Christmas email's 16 Dec batch is 220 so the watch-starter batch fits. Manual dispatches are unchanged.
