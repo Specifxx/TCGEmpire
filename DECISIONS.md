@@ -28335,3 +28335,10 @@ Now `/card/[id]` renders `cardAnswer()` (lib/card-answer.ts) under the h1 in the
 cached page renders (DEFAULT_COUNTRY), or the last store price seen when nothing is in stock, or nothing at all. Store rows only:
 eBay and Amazon rows are never named (owner's standing rule). Title, meta description, h1 and URL are unchanged.
 `tests/card-answer.test.ts`.
+
+## 2026-12-16: Where AI assistants send visitors
+
+The ai_referral event (assistant, landing page) has fired on Rift, OP, TCG Prices, Dex and MTG since 13 Dec, but nothing read its
+page, so AEO work could not tell which pages ChatGPT and the rest actually cite. Now `/api/demand/<site>?audit=1` carries
+`aiPages` (path → sessions, top 20, 7 and 28 days, by=eventData/page) and the Monday email's "AI answers" lines end with
+"lands on <top 5 pages>". Public URLs and counts only, the same rule and cache as the rest of the audit.
