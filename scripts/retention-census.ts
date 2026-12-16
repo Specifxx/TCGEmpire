@@ -39,14 +39,16 @@ async function main() {
   const act7 = await safe("act7", async () => {
     const rows = await prisma.user.findMany({
       where: { AND: [real, { lastActiveAt: { gte: ago(7) } }] },
-      select: { id: true, signupSource: true },
+      select: { id: true, signupSource: true, email: true },
     });
     const ids = rows.map((r) => r.id);
-    const [pa, cc] = await Promise.all([
+    const [pa, cc, sa] = await Promise.all([
       prisma.priceAlert.groupBy({ by: ["userId"], where: { userId: { in: ids } } }),
       prisma.collectionCard.groupBy({ by: ["userId"], where: { userId: { in: ids } } }),
+      prisma.sisterAlert.groupBy({ by: ["email"], where: { email: { in: rows.map((r) => r.email) } } }),
     ]);
-    const hooked = new Set([...pa.map((r) => r.userId), ...cc.map((r) => r.userId)]);
+    const sisterEmails = new Set(sa.map((r) => r.email.toLowerCase()));
+    const hooked = new Set([...pa.map((r) => r.userId), ...cc.map((r) => r.userId), ...rows.filter((r) => sisterEmails.has(r.email.toLowerCase())).map((r) => r.id)]);
     return {
       sister: rows.filter((r) => (r.signupSource ?? "").startsWith("sister:")).length,
       withWatchOrCollection: rows.filter((r) => hooked.has(r.id)).length,
