@@ -98,7 +98,7 @@ export default function GiveawayPage() {
             alt={G.prize}
             width={230}
             height={321}
-            className="gw-prize mx-auto rounded-xl shadow-2xl"
+            className="gw-prize mx-auto h-auto w-[150px] rounded-xl shadow-2xl sm:w-[230px]"
             loading="eager"
           />
           <div className="min-w-0">
