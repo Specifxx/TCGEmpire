@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
-import { approveAd, declineApplied, endAd, grantPackage, grantSpotlight, offerSpotlight, recordStoreSales, rejectAd, startApplied, withdrawSpotlight } from "@/lib/sister-ads/server";
+import { approveAd, declineApplied, endAd, grantPackage, offerPackage, grantSpotlight, offerSpotlight, recordStoreSales, rejectAd, startApplied, withdrawSpotlight } from "@/lib/sister-ads/server";
 import { validateSpotlight, validateStoreSales } from "@/lib/sister-ads/spotlight";
 import { validatePackageGrant } from "@/lib/sister-ads/packages";
 
@@ -34,6 +34,18 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: true, ...(await grantPackage(v.g)) });
     } catch (e) {
       console.error("[admin/sister-ads package]", e);
+      return NextResponse.json({ error: "Could not save it" }, { status: 500 });
+    }
+  }
+  // A package offered by Stripe pay link at an agreed amount (owner, 2026-12-16): card held at Checkout, charged on Approve.
+  if (action === "offer_package") {
+    const v = validatePackageGrant(body);
+    if (!v.ok) return NextResponse.json({ error: v.error }, { status: 400 });
+    if (v.g.amountCents <= 0) return NextResponse.json({ error: "A pay link needs an amount; use grant_package for free weeks." }, { status: 400 });
+    try {
+      return NextResponse.json({ ok: true, ...(await offerPackage(v.g)) });
+    } catch (e) {
+      console.error("[admin/sister-ads offer package]", e);
       return NextResponse.json({ error: "Could not save it" }, { status: 500 });
     }
   }
