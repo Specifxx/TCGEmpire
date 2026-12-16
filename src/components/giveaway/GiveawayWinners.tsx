@@ -28,7 +28,9 @@ type WinnerCard = {
 };
 type Pending = { giveaway: string; title: string; prizeShort: string; imageUrl: string; closesAt: string; drawOn: string; siteName?: string; giveawayUrl?: string };
 type Open = { giveaway: string; siteName: string; game: string; giveawayUrl: string; title: string; prizeShort: string; imageUrl: string; closesAt: string };
-type Data = { winners: WinnerCard[]; pending: Pending[]; open?: Open[] };
+/** An approved winner proof (lib/giveaway-proof.ts, 2026-12-16): checked by hand; the name only when the winner chose it. */
+type Proof = { giveaway: string; site: string; siteName: string; giveawayUrl?: string; prizeShort: string; photo: string | null; review: string | null; rating: number | null; name: string | null };
+type Data = { winners: WinnerCard[]; pending: Pending[]; open?: Open[]; proofs?: Proof[] };
 /** The draw's placeholder name until the winner claims and says they may be shown (RiftCompare lib/giveaway-server.ts UNNAMED_WINNER). */
 const UNNAMED = "Winner drawn";
 
@@ -152,6 +154,34 @@ export function GiveawayWinners({ url, className = "", network = false, here = "
           </details>
         </article>
       ))}
+      {(d.proofs ?? []).length > 0 && (
+        <section aria-labelledby="proofs-h" className="pt-2">
+          <p id="proofs-h" className="text-sm font-semibold uppercase tracking-wide opacity-70">
+            What winners say
+          </p>
+          <ul className="mt-2 grid gap-3 sm:grid-cols-2">
+            {(d.proofs ?? []).map((p) => (
+              <li key={p.giveaway} className="rounded-2xl border border-white/10 p-3">
+                {p.photo && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={p.photo} alt={`A winner's photo of ${p.prizeShort}`} loading="lazy" className="max-h-56 w-full rounded-lg object-contain" />
+                )}
+                {p.rating ? (
+                  <p className="mt-2 text-lg leading-none" aria-label={`${p.rating} out of 5`}>
+                    <span aria-hidden="true">{"★".repeat(p.rating)}</span>
+                    <span aria-hidden="true" className="opacity-30">{"★".repeat(5 - p.rating)}</span>
+                  </p>
+                ) : null}
+                {p.review && <blockquote className="mt-2 text-sm">&ldquo;{p.review}&rdquo;</blockquote>}
+                <p className="mt-2 text-xs opacity-75">
+                  {p.name ? `${p.name} · ` : ""}won {p.prizeShort}
+                  {network && p.siteName ? ` · ${p.siteName}` : ""}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

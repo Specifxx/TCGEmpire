@@ -28240,3 +28240,16 @@ delivery promise) and five gifts with the cheapest in-stock independent store pe
 data on 15 Dec 16:50 UTC, plus the gift guides. Audience: registered accounts minus admins, seed personas, announcement and
 digest opt-outs; US first, then UK, AU and CA (nearest carrier deadline first); SG and EU accounts are skipped because there
 are no carrier dates or store read for them. A Counter row `xmaslw:<userId>` after each successful send makes reruns safe.
+
+## 2026-12-16: Winner proof: an optional photo and honest review, checked by hand
+
+Bill: "so people feel that this giveaway is real … post a picture of it and leave a good review, stuff like that, if it's okay with them." Built as an OPTIONAL, private link, not a campaign.
+
+- **The link.** Once a prize is claimed or posted (`GiveawayDraw` status claimed or shipped), the winner gets a signed token (`signProofToken`, `use: giveaway-proof`, valid 365 days) to `/giveaway/proof#t=…`. Only the winning account can use it. The posted email (sent by the admin's "Mark as posted", `lib/giveaway-proof.ts` `sendProofEmail` kind `posted`) carries it, next to the prize news. The admin's "Send the optional invite" button sends it on its own, for the existing winners, one at a time, by hand.
+- **Never a condition, never rewarded.** Nothing about the prize, the draw, the tickets or any entry depends on it. The email and the page say so. Ratings are optional and rewarded with nothing.
+- **Moderated by hand.** Every save goes back to `pending`. Only an approved proof is public (`GiveawayProof.status`). The rule for the team: approve honest reviews whatever the rating, and hide only for a real problem (a personal detail, a link, a photo of something else). Never hide a critical review.
+- **Photo.** The winner's own photo, resized in their browser to under 90k characters (JPEG/PNG/WebP), stored as a data URL (the profile-photo pattern, `avatarImage`). No new storage service. Shown only when approved.
+- **Name.** A first name shows only when the winner ticks the proof's own box AND chose to be named at the claim. Otherwise "anonymous". No address, phone or email is ever in a proof or on a public page.
+- **Where it shows.** `/api/giveaway/winners` (CDN 6 h) carries the approved proofs, and `GiveawayWinners` renders "What winners say" on each giveaway page and the winners hub. Sister repos carry their own copy of that component, so they show proofs only after the same change lands there.
+- **No external review link.** The site has no Trustpilot or Google business profile, so none is linked. The honest review is kept on RiftCompare, checked by hand.
+- **Schema.** `GiveawayProof` is additive, pushed by `prisma db push` on the next deploy.
