@@ -77,7 +77,7 @@ export function buildAlertEmail(plan: AlertPlan): BuiltOpsEmail {
   if (plan.recoveries.length) {
     inner += `<tr><td style="padding:12px 32px 4px;font-size:13px;color:#b8c0cc"><strong style="color:#34d17e">Back to normal:</strong> ${plan.recoveries.map((r) => escapeHtml(r.title)).join(", ")}</td></tr>`;
   }
-  inner += `<tr><td style="padding:12px 32px 22px"><a href="${HEALTH_URL}" style="display:inline-block;background:#1ea65c;color:#1e3043;font-weight:700;text-decoration:none;padding:11px 20px;border-radius:10px">Open the health dashboard →</a></td></tr>`;
+  inner += `<tr><td style="padding:12px 32px 22px"><a href="${HEALTH_URL}" style="display:inline-block;background:#1ea65c;color:#0b0e14;font-weight:700;text-decoration:none;padding:11px 20px;border-radius:10px">Open the health dashboard →</a></td></tr>`;
 
   const text = [
     urgent.length ? `${plural(urgent.length, "thing")} to look at.` : "Everything flagged earlier is healthy again.",
@@ -133,7 +133,7 @@ export function buildDigestEmail(report: OpsReport): BuiltOpsEmail {
   // The money section: the site fills it in on the way out (lib/earnings/digest.ts), so no amount passes through here.
   inner += EARNINGS_MARKER;
   inner += `<tr><td style="padding:14px 32px 4px;font-size:13px;color:#b8c0cc"><strong style="color:#e6ebf2">Inbox:</strong> ${escapeHtml(inboxLine(report.inbox))} <a href="${INBOX_URL}" style="color:#34d17e">Open</a></td></tr>`;
-  inner += `<tr><td style="padding:12px 32px 22px"><a href="${HEALTH_URL}" style="display:inline-block;background:#1ea65c;color:#1e3043;font-weight:700;text-decoration:none;padding:11px 20px;border-radius:10px">Open the health dashboard →</a></td></tr>`;
+  inner += `<tr><td style="padding:12px 32px 22px"><a href="${HEALTH_URL}" style="display:inline-block;background:#1ea65c;color:#0b0e14;font-weight:700;text-decoration:none;padding:11px 20px;border-radius:10px">Open the health dashboard →</a></td></tr>`;
 
   const text = [
     problems.length ? `${plural(problems.length, "check")} flagged, ${counts.ok} healthy.` : `All ${counts.ok} checks are healthy.`,

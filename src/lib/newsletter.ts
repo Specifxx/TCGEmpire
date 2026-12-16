@@ -354,7 +354,7 @@ export function buildDigest(movers: PriceMovers, market: Country, reveals: Revea
     ${extras.popular ? popularSection(extras.popular, currency, market) : ""}
     ${extras.articles ? articlesSection(extras.articles) : ""}
     ${extras.releases ? releasesSection(extras.releases) : ""}
-    <tr><td style="padding:18px 32px 24px"><a href="${utm("/movers")}" style="display:inline-block;background:#1ea65c;color:#1e3043;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px">See all movers + price charts</a></td></tr>`;
+    <tr><td style="padding:18px 32px 24px"><a href="${utm("/movers")}" style="display:inline-block;background:#1ea65c;color:#0b0e14;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px">See all movers + price charts</a></td></tr>`;
 
   return { subject, heading: "This week on the Riftbound market", inner };
 }

@@ -272,7 +272,7 @@ export function buildWeeklyEmail(x: WeeklyInput): { subject: string; html: strin
     inner += `<tr><td style="padding:2px 32px"><pre style="margin:0;font:11px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;color:#b8c0cc">${esc(x.growthText)}</pre></td></tr>`;
   }
   if (hq.errors.length) inner += `<tr><td style="padding:10px 32px 2px;font-size:11px;color:#6b7585">${hq.errors.map(esc).join(" ")}</td></tr>`;
-  inner += `<tr><td style="padding:14px 32px 22px"><a href="${esc(hqUrl)}" style="display:inline-block;background:#1ea65c;color:#1e3043;font-weight:700;text-decoration:none;padding:11px 20px;border-radius:10px">Open Empire HQ →</a></td></tr>`;
+  inner += `<tr><td style="padding:14px 32px 22px"><a href="${esc(hqUrl)}" style="display:inline-block;background:#1ea65c;color:#0b0e14;font-weight:700;text-decoration:none;padding:11px 20px;border-radius:10px">Open Empire HQ →</a></td></tr>`;
 
   const footer = `<tr><td style="padding:16px 32px 26px;border-top:1px solid #233047;font-size:12px;line-height:1.6;color:#6b7585">The one Monday report for every Compare Empire site. Red problems are still emailed the moment they happen; everything else waits for this. If it ever does not arrive on a Monday, the monitor has stopped.</td></tr>`;
 
