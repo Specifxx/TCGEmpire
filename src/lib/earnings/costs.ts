@@ -110,6 +110,18 @@ const SEEDS: { seedKey: string; label: string; category: string; amountCents: nu
     recurrence: "once",
     note: "Australia Post tax invoice AP551385786, 3 Standard international shipments, A$74.50 (no GST). Tracking LK295033174AU, LK295028262AU, LK295034625AU. Jade's domestic parcel is not in this entry.",
   },
+  {
+    // Envelopes for giveaway prize parcels and comms: Australia Post till receipt 0271306 (16 Dec 2026, Kellyville LPO,
+    // Mastercard). A$57.50 total, GST A$5.23 included (not registered, no credit). Ledger: /mnt/project-files/finance/data/giveaways.csv.
+    seedKey: "giveaway-envelopes-dec-2026-aupost-0271306",
+    label: "Giveaway and comms envelopes: 10 tracked mail envelopes (Australia Post receipt 0271306)",
+    category: "Giveaways",
+    amountCents: 5750,
+    currency: "AUD",
+    startDay: "2026-12-16",
+    recurrence: "once",
+    note: "Australia Post till receipt 0271306, 10 x DOM TRACK MAIL ENV SMALL DL MA (19690) less A$1.00 bulk saving, A$57.50 incl. GST A$5.23. Photo is the only record (no digital receipt).",
+  },
 ];
 
 let seeded = false;
