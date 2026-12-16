@@ -140,6 +140,18 @@ export async function liveWeights(
   for (const r of byUser) add(r.userId, r._count._all);
   for (const r of sealed) add(r.userId, r._count._all);
   const emailCount = new Map(byEmail.map((r) => [r.email, r._count._all] as const));
+  // A price alert set on a sister site (SisterAlert: Dex, MTG, TCG Prices...) is a watch too: the sister giveaway pages promise the
+  // free bonus for watching a price, and before 16 Dec 2026 only RiftCompare's own alerts counted, so 2 of 113 Dex and 1 of 73 MTG
+  // entrants "had a watch". Rounds opening from BONUS_190_FROM only: a closed December round's weights never change.
+  if (Date.parse(g.opensAt) >= Date.parse(BONUS_190_FROM)) {
+    const sister = await prisma.sisterAlert
+      .groupBy({ by: ["email"], where: { email: { in: emails } }, _count: { _all: true } })
+      .catch(() => [] as { email: string; _count: { _all: number } }[]);
+    for (const r of sister) {
+      const k = r.email.toLowerCase();
+      emailCount.set(k, (emailCount.get(k) ?? 0) + r._count._all);
+    }
+  }
   const checkinDays = new Map<string, string[]>();
   for (const r of checkins) checkinDays.set(r.userId, [...(checkinDays.get(r.userId) ?? []), r.day]);
   // The registry is the source of truth for a round's rule; an object passed in without one falls back to it.

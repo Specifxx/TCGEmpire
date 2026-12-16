@@ -8,6 +8,9 @@
  */
 import { prisma } from "../src/lib/db";
 import { NOT_SEED_WHERE } from "../src/lib/premium";
+import { GIVEAWAYS } from "../src/lib/giveaway";
+import { giveawayEntrants } from "../src/lib/giveaway-server";
+import { isAdminEmail } from "../src/lib/admin-emails";
 
 const DAY = 86_400_000;
 const ago = (d: number) => new Date(Date.now() - d * DAY);
@@ -30,6 +33,40 @@ async function main() {
   out["accounts.new30d"] = await u({ createdAt: { gte: ago(30) } });
   out["accounts.active7d"] = await u({ lastActiveAt: { gte: ago(7) } });
   out["accounts.active30d"] = await u({ lastActiveAt: { gte: ago(30) } });
+  // THE WEEKLY USAGE METRIC (Bill 16 Dec 2026: "95% weekly usage"): accounts that used any of our sites in the last 7 days,
+  // as a share of all accounts. Sister-site visits count since the 16 Dec status-route stamp (api/sister-premium/status).
+  out["weeklyUsage.pct"] = Math.round((1000 * (out["accounts.active7d"] as number)) / Math.max(1, out["accounts.total"] as number)) / 10;
+  const act7 = await safe("act7", async () => {
+    const rows = await prisma.user.findMany({
+      where: { AND: [real, { lastActiveAt: { gte: ago(7) } }] },
+      select: { id: true, signupSource: true, email: true },
+    });
+    const ids = rows.map((r) => r.id);
+    const [pa, cc, sa] = await Promise.all([
+      prisma.priceAlert.groupBy({ by: ["userId"], where: { userId: { in: ids } } }),
+      prisma.collectionCard.groupBy({ by: ["userId"], where: { userId: { in: ids } } }),
+      prisma.sisterAlert.groupBy({ by: ["email"], where: { email: { in: rows.map((r) => r.email) } } }),
+    ]);
+    const sisterEmails = new Set(sa.map((r) => r.email.toLowerCase()));
+    const hooked = new Set([...pa.map((r) => r.userId), ...cc.map((r) => r.userId), ...rows.filter((r) => sisterEmails.has(r.email.toLowerCase())).map((r) => r.id)]);
+    return {
+      sister: rows.filter((r) => (r.signupSource ?? "").startsWith("sister:")).length,
+      withWatchOrCollection: rows.filter((r) => hooked.has(r.id)).length,
+    };
+  });
+  out["weeklyUsage.active7d.split"] = act7;
+  // Giveaway entrants (the biggest sign-up source): does a watch keep them using the sites after they enter? Per round that has
+  // opened: entrants, entrants holding a watch/alert, and how many of each group used a site in the last 7 days.
+  for (const g of GIVEAWAYS.filter((x) => Date.parse(x.opensAt) <= Date.now())) {
+    const r = await safe(`gw:${g.key}`, async () => {
+      const all = (await giveawayEntrants(g, isAdminEmail)).filter((e) => !e.admin);
+      const act = (e: (typeof all)[number]) => !!e.lastActiveAt && e.lastActiveAt.getTime() >= ago(7).getTime();
+      const w = all.filter((e) => e.watches > 0);
+      const nw = all.filter((e) => e.watches === 0);
+      return { entrants: all.length, withWatch: w.length, active7dWithWatch: w.filter(act).length, active7dNoWatch: nw.filter(act).length };
+    });
+    out[`giveaway.${g.key}`] = r;
+  }
   out["accounts.activeDays>=2"] = await u({ activeDays: { gte: 2 } });
   out["accounts.activeDays>=5"] = await u({ activeDays: { gte: 5 } });
   // Of accounts created 8-37 days ago: how many were active again 7+ days after sign-up.

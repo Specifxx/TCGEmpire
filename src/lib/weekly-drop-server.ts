@@ -22,6 +22,9 @@ import {
   WEEKLY_DROP_SITES,
   buildIssue,
   pickIssue,
+  leadArm,
+  leadFirst,
+  LEAD_TEST,
   regionOf,
   sentKey,
   sentPrefix,
@@ -115,7 +118,7 @@ async function loadAudience(edition: string): Promise<AudienceResult> {
   const [users, subscribers, ann, dig, weekly, sent] = await Promise.all([
     prisma.user.findMany({
       where: { AND: [{ emailVerified: { not: null } }, { isAdmin: false }, { NOT: { OR: [{ email: { endsWith: "@tcgempire.au" } }, { email: "test@test.com" }] } }] },
-      select: { email: true, preferredCountry: true, isAdmin: true },
+      select: { email: true, preferredCountry: true, isAdmin: true, signupSource: true },
       take: 50_000,
     }),
     prisma.newsletterSubscriber.findMany({ select: { email: true, market: true }, take: 50_000 }),
@@ -141,7 +144,7 @@ function fromAddress(): string {
   return `TCG Price Drops <${addr}>`;
 }
 
-async function sendOne(to: string, region: SisterRegion, issue: Issue, edition: string, token: string, tag: string): Promise<boolean> {
+async function sendOne(to: string, region: SisterRegion, issue: Issue, edition: string, token: string, tags: string[]): Promise<boolean> {
   const urls = announcementUnsubUrls(token);
   const mail = buildIssue(issue, { region, edition, unsubUrl: urls.unsubUrl, oneClickUrl: urls.oneClickUrl });
   return sendEmailBrevo(to, mail.subject, mail.html, {
@@ -151,7 +154,7 @@ async function sendOne(to: string, region: SisterRegion, issue: Issue, edition: 
     marketing: true,
     campaign: "weekly-drop",
     unsubUrl: urls.oneClickUrl,
-    tags: [tag],
+    tags,
   });
 }
 
@@ -192,7 +195,7 @@ export async function runWeeklyDrop(opts: { mode: WeeklyDropMode; limit?: number
     const to = ownerEmail();
     const token = await tokenFor(to.toLowerCase());
     if (!token) return { ok: false, ...base, error: "opt-out row could not be written" };
-    const ok = await sendOne(to, region, issue, edition, token, `${weeklyDropCampaign(edition)}-test`).catch(() => false);
+    const ok = await sendOne(to, region, issue, edition, token, [`${weeklyDropCampaign(edition)}-test`]).catch(() => false);
     return ok ? { ok: true, ...base, sent: 1, sitesUsed: sister.used } : { ok: false, ...base, error: getLastEmailError() ?? "the mail provider refused the test" };
   }
 
@@ -241,7 +244,11 @@ export async function runWeeklyDrop(opts: { mode: WeeklyDropMode; limit?: number
     if (!claimed) continue;
     const token = await tokenFor(r.email);
     let ok = false;
-    if (token) ok = await sendOne(r.email, r.region, issue, edition, token, tag).catch(() => false);
+    // Test lf1 ("your game first"): the lead arm gets the same rows with its own site first; both arms carry the issue tag (the
+    // whole issue's report) and their arm tag (the test's read).
+    const arm = leadArm(r.email);
+    const mine = arm === "lead" ? leadFirst(issue, r.lead) : issue;
+    if (token) ok = await sendOne(r.email, r.region, mine, edition, token, [tag, `${tag}-${LEAD_TEST}-${arm}`]).catch(() => false);
     if (ok) sent++;
     else {
       failed++;
@@ -286,6 +293,18 @@ export async function weeklyDropReport(edition: string): Promise<Record<string, 
   } catch (e) {
     out.brevo = `could not read Brevo statistics: ${(e as Error).message}`;
   }
+  // Test lf1 ("your game first", lib/weekly-drop.ts): delivered, unique opens and unique clicks per arm.
+  const arms: Record<string, unknown> = {};
+  for (const arm of ["lead", "mix"]) {
+    const t = `${tag}-${LEAD_TEST}-${arm}`;
+    try {
+      const a = await get(`aggregatedReport?tag=${encodeURIComponent(t)}&startDate=${day(start)}&endDate=${day(new Date())}`);
+      arms[arm] = { delivered: a.delivered, uniqueOpens: a.uniqueOpens, uniqueClicks: a.uniqueClicks, unsubscribed: a.unsubscribed };
+    } catch (e) {
+      arms[arm] = `unreadable: ${(e as Error).message}`;
+    }
+  }
+  out[LEAD_TEST] = arms;
   try {
     const ev = await get(`events?event=clicks&tags=${encodeURIComponent(tag)}&startDate=${day(start)}&endDate=${day(new Date())}&limit=2500`);
     const byHost: Record<string, number> = {};
