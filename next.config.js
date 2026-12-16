@@ -500,6 +500,9 @@ const nextConfig = {
       // exist so the short URL a reader types, or an inbound link uses, still
       // lands somewhere correct.
       { source: "/deals", destination: "/tools/deal-finder", permanent: true },
+      // /search is the address people and browsers guess for site search (design pass 2026-12-16: it 404ed). The query
+      // string rides the redirect to /browse, the WebSite SearchAction target.
+      { source: "/search", destination: "/browse", permanent: true },
       { source: "/guides/us", destination: "/blog/buy-riftbound-cards-us", permanent: true },
       { source: "/guides/uk", destination: "/blog/buy-riftbound-cards-uk", permanent: true },
       { source: "/guides/au", destination: "/blog/buy-riftbound-cards-australia", permanent: true },
