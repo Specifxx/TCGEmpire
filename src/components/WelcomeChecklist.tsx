@@ -11,6 +11,7 @@ import { PremiumButton } from "./PremiumButton";
 import Link from "next/link";
 
 import { isSignupSession } from "@/lib/signup-session";
+import type { WelcomePick } from "@/lib/welcome-picks";
 import { trialOfferLead, PLUS_ON_SALE } from "@/lib/site";
 
 const DISMISS_KEY = "rc_welcome_dismissed";
@@ -36,7 +37,7 @@ const ELIGIBLE_MS = 7 * 24 * 60 * 60 * 1000;
 // configured. When the three core steps are done the checklist used to vanish,
 // which meant anyone quick never saw the step at all; it now collapses to one
 // short "you're set up" card carrying it, until dismissed or the week is up.
-export function WelcomeChecklist() {
+export function WelcomeChecklist({ picks = [] }: { picks?: WelcomePick[] } = {}) {
   const { user, loaded, premium, premiumCheckout, trialEligible, trialDays, trialFeeCents } = useMe();
   const { country, setCountry } = useCountry();
   const { watched, watch } = useWatchlist();
@@ -206,6 +207,31 @@ export function WelcomeChecklist() {
             {!watchDone && (
               <div className="mt-2 max-w-sm">
                 <CardSearch placeholder="Search a card to watch…" onPick={(c: SearchCard) => void watch(c.id, country)} />
+                {picks.length > 0 && (
+                  <div className="mt-2">
+                    <p className="text-xs text-slate-500">Or one tap: the most searched cards this week</p>
+                    <ul className="mt-1 flex flex-wrap gap-2">
+                      {picks.map((p) => (
+                        <li key={p.id}>
+                          <button
+                            type="button"
+                            className="btn-ghost flex items-center gap-2 text-xs"
+                            onClick={() => {
+                              trackEvent("welcome_pick_watch", { card_id: p.id });
+                              void watch(p.id, country);
+                            }}
+                          >
+                            {p.image ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img src={p.image} alt="" width={20} height={28} loading="lazy" className="h-7 w-5 rounded-sm object-cover" />
+                            ) : null}
+                            <span>Watch {p.name}</span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             )}
           </div>

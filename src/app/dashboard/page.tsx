@@ -15,6 +15,7 @@ import { NavIcon } from "@/components/NavIcon";
 import { PremiumNavLink } from "@/components/PremiumNavLink";
 import { WatchlistSnapshot } from "@/components/WatchlistSnapshot";
 import { WelcomeChecklist } from "@/components/WelcomeChecklist";
+import { getWelcomePicks } from "@/lib/welcome-picks";
 
 export const dynamic = "force-dynamic";
 
@@ -96,7 +97,7 @@ export default async function DashboardPage() {
           (2026-09-29). It renders nothing outside its 7-day window, once
           dismissed, or once done — see its own comment; before this it lived
           only on /profile and at the foot of the homepage. */}
-      <WelcomeChecklist />
+      <WelcomeChecklist picks={await getWelcomePicks()} />
 
       {/* Portfolio + watchlist snapshots */}
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
