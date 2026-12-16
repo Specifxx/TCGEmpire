@@ -28325,3 +28325,10 @@ Three marketing sends were scheduled on the same days: the Christmas email (280 
 (54, 16 Dec) and price alerts. Brevo's free plan sends 300 a day, so the later sends of each day would have failed. The weekly drop's
 scheduled run is now a dry run from 16 to 26 Dec (W51 and W52's weekday batches skipped; it sends again on Sunday 27 Dec), and the
 Christmas email's 16 Dec batch is 220 so the watch-starter batch fits. Manual dispatches are unchanged.
+
+## 2026-12-16: Where AI assistants send visitors
+
+The ai_referral event (assistant, landing page) has fired on Rift, OP, TCG Prices, Dex and MTG since 13 Dec, but nothing read its
+page, so AEO work could not tell which pages ChatGPT and the rest actually cite. Now `/api/demand/<site>?audit=1` carries
+`aiPages` (path → sessions, top 20, 7 and 28 days, by=eventData/page) and the Monday email's "AI answers" lines end with
+"lands on <top 5 pages>". Public URLs and counts only, the same rule and cache as the rest of the audit.

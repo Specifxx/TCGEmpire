@@ -27,6 +27,8 @@ export interface TrafficAudit {
   buyClicks: { d28: [number, number]; d7: [number, number] };
   /** Dimension → value → [visitors, pageviews], last 28 days and last 7. */
   by: Partial<Record<Dim, { d28: Record<string, [number, number]>; d7: Record<string, [number, number]> }>>;
+  /** AI assistants' landing pages (the ai_referral event's `page`, AEO 2026-12-16), path → sessions, top 20. Public URLs only. */
+  aiPages: { d28: Record<string, number>; d7: Record<string, number> };
   errors: string[];
 }
 
@@ -47,6 +49,18 @@ export function auditRows(json: unknown, dim: string): Record<string, [number, n
   return out;
 }
 
+/** Path → count from a `by=eventData/page` answer, busiest first, at most `n`. Pure. */
+export function topPages(json: unknown, n = 5): Record<string, number> {
+  const rows = (json as { data?: Record<string, unknown>[] } | null)?.data;
+  const acc = new Map<string, number>();
+  for (const r of Array.isArray(rows) ? rows : []) {
+    const path = Object.entries(r).find(([k]) => k.toLowerCase().startsWith("eventdata"))?.[1];
+    if (typeof path !== "string" || !path.startsWith("/")) continue;
+    acc.set(path, (acc.get(path) ?? 0) + (Number(r.count ?? r.visitors) || 0));
+  }
+  return Object.fromEntries([...acc].sort((a, b) => b[1] - a[1]).slice(0, n));
+}
+
 /** Sums every row of an ungrouped or grouped answer as [visitors, pageviews or count]. Pure. */
 export function auditTotal(json: unknown): [number, number] {
   const rows = (json as { data?: Record<string, unknown>[] | Record<string, unknown> } | null)?.data;
@@ -58,7 +72,7 @@ export async function loadTrafficAudit(site: string): Promise<TrafficAudit> {
   const to = day(0);
   const base: TrafficAudit = {
     site, status: "ok", fetchedAt: new Date().toISOString(), from28: day(-27), from7: day(-6), to,
-    total: { d28: [0, 0], d7: [0, 0] }, buyClicks: { d28: [0, 0], d7: [0, 0] }, by: {}, errors: [],
+    total: { d28: [0, 0], d7: [0, 0] }, buyClicks: { d28: [0, 0], d7: [0, 0] }, by: {}, aiPages: { d28: {}, d7: {} }, errors: [],
   };
   if (!isDemandSite(site)) return { ...base, status: "error", detail: "Unknown site" };
   const cred = credentials();
@@ -84,6 +98,9 @@ export async function loadTrafficAudit(site: string): Promise<TrafficAudit> {
         // Every query needs a `by` (2026-11-19 run: "missing required property `by`"). Visitors are counted once each by
         // deviceType (summing days would count a visitor once per day), so the total is that dimension's sum; buy_click by day.
         out.buyClicks[key] = add(out.buyClicks[key], auditTotal(await ask(EVENTS, { projectId: p.id, since, by: "day", filter: "eventName eq 'buy_click'" })));
+        for (const [path, n] of Object.entries(topPages(await ask(EVENTS, { projectId: p.id, since, by: "eventData/page", filter: "eventName eq 'ai_referral'" }), 20))) {
+          out.aiPages[key][path] = (out.aiPages[key][path] ?? 0) + n;
+        }
         for (const dim of AUDIT_DIMS) {
           let json: unknown = null;
           for (const name of dim === "referrer" ? REFERRER_NAMES : [dim]) {
