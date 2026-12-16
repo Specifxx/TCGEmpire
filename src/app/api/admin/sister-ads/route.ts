@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
-import { approveAd, declineApplied, endAd, grantSpotlight, offerSpotlight, recordStoreSales, rejectAd, startApplied, withdrawSpotlight } from "@/lib/sister-ads/server";
+import { approveAd, declineApplied, endAd, grantPackage, grantSpotlight, offerSpotlight, recordStoreSales, rejectAd, startApplied, withdrawSpotlight } from "@/lib/sister-ads/server";
 import { validateSpotlight, validateStoreSales } from "@/lib/sister-ads/spotlight";
+import { validatePackageGrant } from "@/lib/sister-ads/packages";
 
 // Approve, reject or end a sister site's paid featured listing (/admin/sister-ads).
 // Same gate as /api/admin/featured.
@@ -22,6 +23,17 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: true, ...(action === "grant_spotlight" ? await grantSpotlight(v.s) : await offerSpotlight(v.s)) });
     } catch (e) {
       console.error("[admin/sister-ads spotlight]", e);
+      return NextResponse.json({ error: "Could not save it" }, { status: 500 });
+    }
+  }
+  // A company package placed by hand: four free weeks, or four weeks paid by invoice/PayPal (amountCents, after it arrived).
+  if (action === "grant_package") {
+    const v = validatePackageGrant(body);
+    if (!v.ok) return NextResponse.json({ error: v.error }, { status: 400 });
+    try {
+      return NextResponse.json({ ok: true, ...(await grantPackage(v.g)) });
+    } catch (e) {
+      console.error("[admin/sister-ads package]", e);
       return NextResponse.json({ error: "Could not save it" }, { status: 500 });
     }
   }

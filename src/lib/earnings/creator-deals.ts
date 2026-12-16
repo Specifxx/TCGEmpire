@@ -77,6 +77,20 @@ export const CREATOR_DEALS: readonly CreatorDeal[] = [
     status: "trial",
     kind: "creator",
   },
+  // Princess Poro, TikTok, RiftCompare: written yes with PayPal 14 Dec 2026 (email); link sent 16 Dec.
+  {
+    id: "princessporo",
+    handle: "Princess Poro",
+    platform: "TikTok",
+    sites: ["RiftCompare"],
+    utmCampaign: "princessporo",
+    start: "2026-12-16",
+    rateCents: DEFAULT_RATE_CENTS,
+    trialCapCents: DEFAULT_TRIAL_CAP_CENTS,
+    currency: "AUD",
+    status: "trial",
+    kind: "creator",
+  },
 ];
 
 export const markOf = (d: Pick<CreatorDeal, "utmCampaign">): string => creatorMark(d.utmCampaign) ?? "";
