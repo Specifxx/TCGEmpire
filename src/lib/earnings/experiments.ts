@@ -97,6 +97,10 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // w1 (owner, 2026-12-14: untapped-demand research item 6; CompareEmpire dexcompare-sealed lib/xp.ts, /us/missed-the-drawing): the
   // drawing products' rows open the quick view (compare) vs a large "Buy at <store> · $X" button straight to the cheapest offer (direct).
   { id: "w1", area: "growth", what: '/us/missed-the-drawing rows: quick view (compare) vs a direct "Buy at <store>" button (direct)', sites: ["dex"], event: "xp", kit: true, arms: ["compare", "direct"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-15", to: "2026-12-28", sequential: true },
+  // x1 (owner, 2026-12-16: "recommend our compare sites to a friend"; CompareEmpire 602, mtgcompare 492): "Split this with friends"
+  // (group size, each share of the cheapest store price, packs each, send the plan) under the price table of 6+ pack products vs none.
+  // Buy is the guard; the word-of-mouth result is the `split` {k: share|arrive} and share_visit {medium: split} events.
+  { id: "x1", area: "growth", what: '"Split this with friends" card (send the plan to a group chat) on 6+ pack product pages vs none', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-17", to: "2026-12-30", sequential: true },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 
