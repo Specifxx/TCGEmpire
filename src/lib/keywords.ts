@@ -942,6 +942,17 @@ export function keywordPageTitle(kw: { slug: string; name: string; guideSlug: st
     : `What Does ${kw.name} Do in Riftbound? Rules + Every Card`;
 }
 
+// Short versions of the corresponding FAQ answers. Keep the condition and
+// timing intact when there isn't room for the whole explanation in search.
+export const ruleSummary: Readonly<Partial<Record<string, string>>> = {
+  shield: "Shield gives a unit +X Might only while it defends in combat.",
+  assault: "Assault gives a unit +X Might only while it attacks in combat.",
+  tank: "Assign lethal combat damage to your units with Tank before assigning damage to your other units.",
+  ambush: "Ambush lets you play a unit with Reaction at a battlefield where you already control units.",
+  weaponmaster: "When you play a Weaponmaster unit, you may attach Gear you control to it at a reduced Equip cost.",
+  equip: "Pay the Equip cost on a Gear card to attach it to a unit you control.",
+};
+
 function clip(text: string, max: number): string {
   const t = text.replace(/\s+/g, " ").trim();
   if (t.length <= max) return t;
@@ -955,6 +966,8 @@ export function keywordPageDescription(kw: {
   directAnswer: string;
   faqs?: { q: string; a: string }[];
 }): string {
+  const rule = ruleSummary[kw.slug];
+  if (rule) return `${rule} See ${kw.name} cards and compare Riftbound prices.`;
   // Own-guide keywords keep the reference description (the guide owns the question).
   if (hasOwnGuide(kw) || !kw.faqs?.[0]?.a) {
     return `${clip(kw.directAnswer, 96)} Plus every card printed with ${kw.name}, live-priced.`;

@@ -146,6 +146,11 @@ export default async function KeywordPage({ params }: { params: { slug: string }
             explainer (how it works, why it's strong, how to build around it) lives
             on the guide linked right below. */}
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-200">{kw.directAnswer}</p>
+        {cards.length > 0 && (
+          <a href="#keyword-cards" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-brand-300 hover:underline">
+            See {kw.name} cards &amp; compare prices ↓
+          </a>
+        )}
       </div>
 
       {explain &&
@@ -190,7 +195,7 @@ export default async function KeywordPage({ params }: { params: { slug: string }
       )}
 
       {cards.length > 0 && (
-        <section>
+        <section id="keyword-cards" className="scroll-mt-24">
           <div className="mb-4 flex items-end justify-between gap-3">
             <h2 className="text-xl font-extrabold text-white">
               Every {kw.name} card
