@@ -28240,3 +28240,9 @@ delivery promise) and five gifts with the cheapest in-stock independent store pe
 data on 15 Dec 16:50 UTC, plus the gift guides. Audience: registered accounts minus admins, seed personas, announcement and
 digest opt-outs; US first, then UK, AU and CA (nearest carrier deadline first); SG and EU accounts are skipped because there
 are no carrier dates or store read for them. A Counter row `xmaslw:<userId>` after each successful send makes reruns safe.
+
+## 2026-12-16 — Giveaways: no redraws, a two-month claim window
+
+Bill, 16 Dec: if a drawn winner never replies, we do not draw a new winner. A new winner shown on the site could make visitors think the giveaway is a scam, and not posting a prize that nobody claims saves postage. The winner gets two months from the draw to claim (`claimDeadline`, `CLAIM_MONTHS`). After that the prize expires. We may still send it, at our discretion and with no guarantee, because we may not keep the stock that long. The rules say so.
+
+What changed: `lib/giveaway-run.ts` no longer redraws. A pending draw past its deadline is marked expired, the winner is told, and the owner gets one email (no redraw). `MAX_ATTEMPTS`, `MAX_REDRAWS` and the 14-day `claimDays` are gone; `winnerTimeline` shows one claim deadline. A window drawn under the old 14-day rule (the 15 Dec winners Gangao Sun on Rift and Eduardo Camacho on YGO) moves to two months from its draw once, with a fresh claim link emailed to the winner. The 3 Jan redraw is cancelled. The rules, terms, claim form, admin page, Discord and winners copy on every giveaway site say the same thing. The draw still runs every six hours from `giveaway-draw.yml`.

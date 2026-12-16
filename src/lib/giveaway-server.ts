@@ -562,7 +562,7 @@ export interface PendingDraw {
 
 /**
  * The Winners spotlight (owner, 2026-12-03): every closed round's winner, newest first, with the rounds still waiting for their
- * draw. Public name, country, ticket and the drand round only: no email, id or address. A redrawn winner replaces the earlier one.
+ * draw. Public name, country, ticket and the drand round only: no email, id or address. There is one winner per round: no redraws.
  */
 export async function publicWinners(site: GiveawaySite | null, now: Date = new Date()): Promise<{ winners: WinnerCard[]; pending: PendingDraw[] }> {
   const closed = GIVEAWAYS.filter((g) => (!site || g.site === site) && giveawayState(g, now) === "closed");

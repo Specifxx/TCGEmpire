@@ -263,12 +263,12 @@ export default function TermsPage() {
               The draw runs the day after entries close.
             </li>
             <li>
-              The winner is emailed at their account&apos;s address with a private claim link. They have 14 days from that email to confirm their email, choose how their name
+              The winner is emailed at their account&apos;s address with a private claim link. They have two months from the draw to confirm their email, choose how their name
               shows publicly (a nickname, their handle, or &quot;Anonymous winner&quot;) and give a postal address. We send reminders 7 and 2 days before the deadline.
             </li>
             <li>
-              If the winner doesn&apos;t claim in time, or can&apos;t accept, we draw again automatically the same public way, up to two redraws, each with its own 14-day
-              window, and tell the earlier winner the prize has moved on. If the last winner doesn&apos;t claim, the prize is not awarded.
+              If the winner doesn&apos;t claim in time, or can&apos;t accept, the prize expires and we do not draw another winner. We may still send the prize after
+              that at our discretion, with no guarantee. No purchase is necessary to enter or to win: every entrant can earn points for free.
             </li>
             <li>We announce only the winner&apos;s chosen name, country and winning ticket. The postal address is used only to post the prize, kept private and never published. Postage is paid by us; any import duty or tax is the winner&apos;s.</li>
             <li>There is no cash alternative and the prize can&apos;t be transferred. We may change or cancel a giveaway that can&apos;t run fairly, and say so on its page. Giveaways are not sponsored or endorsed by any game publisher, Reddit, Instagram or Meta.</li>

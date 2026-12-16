@@ -85,8 +85,8 @@ export function GiveawayClaimForm() {
       </div>
       {info.claimByText && (
         <p className="mt-3 rounded-lg border border-gold/40 bg-gold/10 px-3 py-2 text-sm">
-          <b>Please claim by {info.claimByText} Sydney time.</b> If we haven&apos;t heard from you by then, the prize passes to a new winner, drawn the same public
-          way. We&apos;ll email a reminder first.
+          <b>Please claim by {info.claimByText} Sydney time.</b> If we haven&apos;t heard from you by then, the prize expires, and we don&apos;t draw another winner.
+          We&apos;ll email a reminder first.
         </p>
       )}
       <p className="mt-3 text-sm opacity-85">Three quick steps: confirm your email, choose how your name shows, and tell us where to post it. Postage is on us.</p>
