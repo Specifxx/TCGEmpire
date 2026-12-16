@@ -6,6 +6,7 @@ import { prisma } from "@/lib/db";
 import { currentGiveaway, giveawayByKey, giveawayState } from "@/lib/giveaway";
 import { giveawayEntrants } from "@/lib/giveaway-server";
 import { runGiveawayDraws } from "@/lib/giveaway-run";
+import { sendProofEmail, setProofStatus } from "@/lib/giveaway-proof";
 
 export const dynamic = "force-dynamic";
 
@@ -47,7 +48,8 @@ export async function GET(req: Request) {
 // POST { giveaway, action }: admin only, same origin.
 //   draw:    run the published drand draw for that giveaway now (lib/giveaway-run.ts; the same thing the six-hourly cron does,
 //            so it never draws twice: a pending winner inside the claim window is left alone).
-//   shipped: mark the claimed prize as posted (the public trophy then says so).
+//   shipped: mark the claimed prize as posted (the public trophy then says so) and email the winner the optional proof link.
+//   proof-approve / proof-hide / proof-invite: a winner's proof, checked by hand (lib/giveaway-proof.ts), with a userId.
 export async function POST(req: Request) {
   const origin = req.headers.get("origin");
   if (origin && origin !== SITE_URL) return NextResponse.json({ error: "Not allowed" }, { status: 403, headers: noStore });
@@ -66,8 +68,26 @@ export async function POST(req: Request) {
     const draw = await prisma.giveawayDraw.findFirst({ where: { giveaway: g.key, status: "claimed" }, orderBy: { attempt: "desc" } });
     if (!draw) return NextResponse.json({ error: "No claimed prize to mark." }, { status: 409, headers: noStore });
     await prisma.giveawayDraw.update({ where: { id: draw.id }, data: { status: "shipped", shippedAt: new Date() } });
-    console.info(`[giveaway] ${g.key} marked shipped by ${user.id}`);
-    return NextResponse.json({ ok: true, did: "shipped" }, { headers: noStore });
+    // The winner hears it is posted, with the optional proof link (lib/giveaway-proof.ts). A failed email never undoes the mark.
+    const emailed = await sendProofEmail(g, draw.winnerId, "posted").catch((e) => {
+      console.error("[giveaway] posted email failed:", e);
+      return false;
+    });
+    console.info(`[giveaway] ${g.key} marked shipped by ${user.id}, posted email ${emailed ? "sent" : "not sent"}`);
+    return NextResponse.json({ ok: true, did: "shipped", emailed }, { headers: noStore });
+  }
+  // Proof of a posted prize (lib/giveaway-proof.ts): approve or hide one, or send the optional invite again by hand.
+  if (body?.action === "proof-approve" || body?.action === "proof-hide" || body?.action === "proof-invite") {
+    const userId = typeof (body as { userId?: unknown }).userId === "string" ? (body as { userId: string }).userId : "";
+    if (!userId) return NextResponse.json({ error: "No winner given." }, { status: 400, headers: noStore });
+    if (body.action === "proof-invite") {
+      const sent = await sendProofEmail(g, userId, "invite").catch(() => false);
+      return NextResponse.json({ ok: sent, did: sent ? "invited" : "not sent" }, { status: sent ? 200 : 409, headers: noStore });
+    }
+    const ok = await setProofStatus(g, userId, body.action === "proof-approve" ? "approved" : "hidden");
+    if (!ok) return NextResponse.json({ error: "No proof to review yet." }, { status: 409, headers: noStore });
+    console.info(`[giveaway] ${g.key} proof ${body.action} by ${user.id}`);
+    return NextResponse.json({ ok: true, did: body.action === "proof-approve" ? "approved" : "hidden" }, { headers: noStore });
   }
   return NextResponse.json({ error: "Unknown action" }, { status: 400, headers: noStore });
 }

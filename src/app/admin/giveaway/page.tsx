@@ -6,6 +6,8 @@ import { prisma } from "@/lib/db";
 import { GIVEAWAYS, GIVEAWAY_SITES, giveawayState, giveawayFunnel, sydneyDay, sitePath, MAX_REFERRALS } from "@/lib/giveaway";
 import { giveawayEntrants, type Entrant } from "@/lib/giveaway-server";
 import { GiveawayAdminAction } from "@/components/giveaway/GiveawayAdminAction";
+import { GiveawayProofAction } from "@/components/giveaway/GiveawayProofAction";
+import { adminWinnerRows } from "@/lib/giveaway-proof";
 
 export const dynamic = "force-dynamic";
 
@@ -49,6 +51,7 @@ export default async function GiveawayAdminPage() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-6 sm:py-8">
       <h1 className="text-2xl font-bold">Giveaways</h1>
+      <WinnerProofs rows={await adminWinnerRows().catch(() => [])} />
       {sections.map(({ g, state, rows, draws, claim, shares }) => {
         const valid = rows?.filter((r) => !r.admin) ?? [];
         const entries = valid.reduce((s, r) => s + r.weight, 0);
@@ -222,5 +225,53 @@ function Stat({ label, value }: { label: string; value: number }) {
       <div className="text-2xl font-bold">{value.toLocaleString("en-AU")}</div>
       <div className="text-xs opacity-70">{label}</div>
     </div>
+  );
+}
+
+// Winner proof (lib/giveaway-proof.ts, 2026-12-16): a photo and an honest review a winner chose to send after their prize was posted.
+// Checked by hand before anything shows. Approve or hide each one; hiding is for a real problem only (a personal detail, a link, a
+// photo of something else), never because a review is critical. The invite is optional and only sent by hand.
+function WinnerProofs({ rows }: { rows: Awaited<ReturnType<typeof adminWinnerRows>> }) {
+  return (
+    <section className="mt-6 rounded-xl border border-white/10 p-4" aria-labelledby="proof-h">
+      <h2 id="proof-h" className="font-semibold">
+        Winner proof
+      </h2>
+      <p className="mt-1 text-sm opacity-80">
+        Optional for each winner. Approve a photo only if it shows the prize with no address, label or other personal detail. Approve honest reviews whatever
+        the rating: never hide one just because it is critical. Hidden stays hidden. The public sees an approved one within six hours.
+      </p>
+      {rows.length === 0 && <p className="mt-3 text-sm opacity-70">No winner of a claimed or posted prize yet.</p>}
+      <ul className="mt-3 space-y-4">
+        {rows.map((r) => (
+          <li key={`${r.giveaway}:${r.userId}`} className="rounded-lg border border-white/10 p-3 text-sm">
+            <p className="font-semibold">
+              {r.site} · {r.prize} {r.posted ? "· posted" : "· claimed, not posted yet"}
+            </p>
+            {r.proof ? (
+              <div className="mt-2 space-y-2">
+                <p className="opacity-80">
+                  Status: <b>{r.proof.status}</b>
+                  {r.proof.rating ? ` · ${r.proof.rating} of 5` : ""}
+                  {r.proof.showName ? " · wants first name shown" : " · no name"}
+                </p>
+                {r.proof.photo && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={r.proof.photo} alt="The winner's photo of the prize" className="max-h-64 rounded-md border border-white/10" />
+                )}
+                {r.proof.review && <blockquote className="border-l-2 border-white/20 pl-3 opacity-90">{r.proof.review}</blockquote>}
+              </div>
+            ) : (
+              <p className="mt-2 opacity-70">No proof sent yet.</p>
+            )}
+            <div className="mt-3 flex flex-wrap gap-2">
+              {r.proof && r.proof.status !== "approved" && <GiveawayProofAction giveaway={r.giveaway} userId={r.userId} action="proof-approve" label="Approve" />}
+              {r.proof && r.proof.status !== "hidden" && <GiveawayProofAction giveaway={r.giveaway} userId={r.userId} action="proof-hide" label="Hide" />}
+              <GiveawayProofAction giveaway={r.giveaway} userId={r.userId} action="proof-invite" label="Send the optional invite" />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

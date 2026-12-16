@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { GIVEAWAY_SITES, type GiveawaySite } from "@/lib/giveaway";
 import { openRounds, publicWinners } from "@/lib/giveaway-server";
+import { publicProofs } from "@/lib/giveaway-proof";
 
 // The Winners spotlight's data (owner, 2026-12-03; the network hub 2026-12-15): ?site=rift|dex|mtg|ygo|op|tcgprices, or no site for
 // every round plus the rounds open now on every site. Each closed round's winner by the name they chose once they claimed (nickname,
@@ -16,9 +17,11 @@ export async function GET(req: Request) {
   const site = (SITES as string[]).includes(q ?? "") ? (q as GiveawaySite) : null;
   const headers = { "Cache-Control": "public, s-maxage=21600, stale-while-revalidate=43200", "Access-Control-Allow-Origin": "*" };
   try {
-    return NextResponse.json({ ...(await publicWinners(site)), open: site ? [] : openRounds(), at: new Date().toISOString() }, { headers });
+    // Approved winner proofs (lib/giveaway-proof.ts): checked by hand, shown only once approved; a failure leaves the list empty.
+    const [w, proofs] = await Promise.all([publicWinners(site), publicProofs(site).catch(() => [])]);
+    return NextResponse.json({ ...w, proofs, open: site ? [] : openRounds(), at: new Date().toISOString() }, { headers });
   } catch (e) {
     console.error("[giveaway] winners failed:", e);
-    return NextResponse.json({ winners: [], pending: [] }, { headers: { ...headers, "Cache-Control": "public, s-maxage=300" } });
+    return NextResponse.json({ winners: [], pending: [], proofs: [] }, { headers: { ...headers, "Cache-Control": "public, s-maxage=300" } });
   }
 }

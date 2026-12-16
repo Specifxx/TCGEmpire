@@ -1782,6 +1782,30 @@ model GiveawayCheckin {
   @@index([giveaway, userId])
 }
 
+// A winner's optional proof (lib/giveaway-proof.ts, 2026-12-16): a photo of the prize, an honest review of the site, an optional
+// 1-5 rating. Sent through a private link the winner gets after the prize is posted; it is never a condition of the prize or of any
+// entry, and it is never rewarded. Shown on the giveaway pages only once an owner approves it by hand (status approved), and the
+// winner's name only with the spotlight opt-in. Private until approved (the winner id is never public).
+model GiveawayProof {
+  id         String   @id @default(cuid())
+  giveaway   String
+  userId     String
+  // A JPEG, WebP or PNG data URL, resized in the winner's browser to under ~90k characters. Shown ONLY when approved.
+  photoImage String?
+  review     String?
+  rating     Int?
+  // The winner ticked "show my first name" (also needs the claim's spotlight opt-in to show anything).
+  showName   Boolean  @default(false)
+  // pending (new or edited, waiting for a hand check), approved (shown), hidden (kept, never shown)
+  status     String   @default("pending")
+  reviewedAt DateTime?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([giveaway, userId])
+  @@index([status])
+}
+
 // Each draw of a giveaway (lib/giveaway-run.ts): attempt 0 is the first, a redraw after an unclaimed prize is 1, 2. The ticket
 // comes from the public drand round (randomness). publicName is what the winner banner shows. Private (the winner id).
 model GiveawayDraw {
