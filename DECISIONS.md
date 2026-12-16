@@ -28280,3 +28280,16 @@ visitor for that one product, the case the owner accepted for the Amazon row on 
 (o), products closely associated with the page); uninvited pop-ups, strips and the phone dock still never carry Amazon. The quick
 view has its own placement and sub-tag so its clicks read apart from the product page's. Read the placement's clicks 23 Dec and
 30 Dec; remove it if under 20 clicks a week.
+
+## 2026-12-16: Weekly usage: sister-site visits count as activity, and test lf1 "your game first" in the weekly email
+
+Bill, 2026-12-16: "work iteratively to improve the website until we are at 95% weekly usage". Metric: shared accounts with
+`lastActiveAt` in the last 7 days over all accounts (`retention-census` prints `weeklyUsage.pct`). Baseline 16 Dec: 113 of 1,170 (9.7%).
+- **Sister visits count.** `lastActiveAt` was stamped only by Rift renders (`lib/activity.ts` via `getCurrentUser`), so members using Dex,
+  MTG, TCG Prices or another sister never counted. `/api/sister-premium/status`, which each sister header calls at most hourly per
+  signed-in browser, now calls the same throttled, unawaited `touchActivity` from the row it already reads. No new query.
+- **Test lf1.** The weekly price-drop email was one mix per region. Half the readers (fixed by a hash of the address) get the same rows
+  with the site they signed up on first (`leadSiteOf(User.signupSource)`: `sister:<site>` for a card site, `rift` for an account made
+  here, else the mix) and the subject on that site's biggest drop. Rows are only reordered, never added, removed or reworded. Both arms
+  keep the issue tag; each also carries `weekly-drop-<issue>-lf1-lead|mix`, and `weeklyDropReport` prints delivered, opens and clicks per
+  arm. Read after two full issues (W52 and W53): ship lead to everyone if its unique click rate is clearly higher, else remove the code.

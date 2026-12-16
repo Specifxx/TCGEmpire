@@ -172,3 +172,32 @@ test("the route and the job are wired safely: secret-only, owner-chosen test add
   const checks = readFileSync("src/lib/ops/checks.ts", "utf8");
   assert.match(checks, /file: "weekly-drop\.yml"/, "the ops monitor watches the job");
 });
+
+// ── Test lf1: "your game first" (weekly usage thread, 16 Dec 2026) ──
+import { leadArm as lf1Arm, leadFirst as lf1First, leadSiteOf as lf1Site } from "../src/lib/weekly-drop";
+
+test("lf1: the lead site comes from where the account was made", () => {
+  assert.equal(lf1Site("sister:dex:giveaway"), "dex");
+  assert.equal(lf1Site("sister:mtg"), "mtg");
+  assert.equal(lf1Site("sister:scent"), null); // not a card site: the mix
+  assert.equal(lf1Site("giveaway"), "rift");
+  assert.equal(lf1Site(null), null);
+});
+
+test("lf1: leadFirst only reorders, and the subject row is the lead site's biggest drop", () => {
+  const row = (site: string, pct: number) => ({ site, siteName: site, name: `${site}-${pct}`, now: "$1", was: "$2", pct, href: "https://x" });
+  const issue = { rows: [row("tcgprices", 40), row("dex", 10), row("dex", 20), row("mtg", 30)], top: row("tcgprices", 40), sites: ["tcgprices", "dex", "mtg"] };
+  const out = lf1First(issue, "dex");
+  assert.deepEqual(out.rows.map((r) => r.name), ["dex-10", "dex-20", "tcgprices-40", "mtg-30"]);
+  assert.equal(out.top.name, "dex-20");
+  assert.equal(out.rows.length, issue.rows.length);
+  assert.equal(lf1First(issue, "lorcana"), issue); // no rows of its own: unchanged
+  assert.equal(lf1First(issue, null), issue);
+});
+
+test("lf1: arms are fixed per address and roughly half and half", () => {
+  assert.equal(lf1Arm("A@b.com "), lf1Arm("a@b.com"));
+  let lead = 0;
+  for (let i = 0; i < 2000; i++) if (lf1Arm(`p${i}@example.com`) === "lead") lead++;
+  assert.ok(lead > 900 && lead < 1100, `lead ${lead}`);
+});

@@ -67,6 +67,8 @@ export interface AudienceUser {
   email: string;
   preferredCountry: string | null;
   isAdmin: boolean;
+  /** Where the account was made (User.signupSource): "sister:<site>[:<surface>]" or a Rift surface. Picks the lead site. */
+  signupSource?: string | null;
 }
 export interface AudienceSubscriber {
   email: string;
@@ -75,6 +77,8 @@ export interface AudienceSubscriber {
 export interface Recipient {
   email: string;
   region: SisterRegion;
+  /** The site whose drops lead this reader's issue (leadSiteOf), or null for the mixed issue. */
+  lead: string | null;
 }
 export interface AudienceResult {
   /** Distinct addresses that may be written to this week (before the sent check). */
@@ -110,10 +114,12 @@ export function weeklyDropAudience(input: {
 }): AudienceResult {
   const norm = (e: string) => e.trim().toLowerCase();
   const seen = new Map<string, SisterRegion>();
+  const leads = new Map<string, string | null>();
   for (const u of input.users) {
     const e = norm(u.email);
     if (!e || u.isAdmin || SEED(e) || seen.has(e)) continue;
     seen.set(e, regionOf(u.preferredCountry));
+    leads.set(e, leadSiteOf(u.signupSource ?? null));
   }
   for (const s of input.subscribers) {
     const e = norm(s.email);
@@ -138,7 +144,7 @@ export function weeklyDropAudience(input: {
       alreadySent++;
       continue;
     }
-    pending.push({ email, region });
+    pending.push({ email, region, lead: leads.get(email) ?? null });
     byRegion[region] = (byRegion[region] ?? 0) + 1;
   }
   pending.sort((a, b) => sha(a.email).localeCompare(sha(b.email)));
@@ -235,6 +241,39 @@ export function pickIssue(input: {
   const kept = rows.slice(0, MAX_ROWS);
   const top = [...kept].sort((a, b) => b.pct - a.pct)[0]!;
   return { rows: kept, top, sites: [...new Set(kept.map((r) => r.siteName))] };
+}
+
+// ── "Your game first" (weekly usage thread, 16 Dec 2026) ─────────────────────
+// Bill asked for weekly usage. The issue was one mix per region for everyone, so a Pokémon collector who signed up on Dex opened
+// an email led by Magic or Lorcana. Test lf1: half the readers (by a hash of the address, fixed for the whole test) get the same
+// real rows reordered so the site they signed up on leads, and the subject names its biggest drop; the other half keep the mix.
+// Only the ORDER changes: never a row added, removed or reworded. Read by Brevo clicks per arm tag (weekly-drop-<issue>-lf1-<arm>).
+export const LEAD_TEST = "lf1";
+export type LeadArm = "lead" | "mix";
+
+/** The site whose drops should lead: a sister sign-up's own card site, "rift" for an account made on RiftCompare, else null. */
+export function leadSiteOf(source: string | null): string | null {
+  if (!source) return null;
+  if (source.startsWith("sister:")) {
+    const site = source.split(":")[1] ?? "";
+    return (WEEKLY_DROP_SITES as readonly string[]).includes(site) ? site : null;
+  }
+  return "rift";
+}
+
+/** Half the addresses, fixed by a hash (a different slice of it from the send order, so the arms are not the first batches). */
+export function leadArm(email: string): LeadArm {
+  return parseInt(sha(`lf1:${email.trim().toLowerCase()}`).slice(0, 2), 16) < 128 ? "lead" : "mix";
+}
+
+/** The issue with `lead`'s rows first (each site keeps its own order) and the subject on its biggest drop. Same rows, same count. */
+export function leadFirst(issue: Issue, lead: string | null): Issue {
+  if (!lead) return issue;
+  const mine = issue.rows.filter((r) => r.site === lead);
+  if (!mine.length) return issue;
+  const rows = [...mine, ...issue.rows.filter((r) => r.site !== lead)];
+  const top = [...mine].sort((a, b) => b.pct - a.pct)[0]!;
+  return { rows, top, sites: [...new Set(rows.map((r) => r.siteName))] };
 }
 
 export interface BuiltIssue {
