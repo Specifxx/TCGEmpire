@@ -20,7 +20,7 @@ import { cardDisplayName, cardSearchName } from "@/lib/card-name";
 import { effectiveShippingCents, shippingPolicyUrl } from "@/lib/retailers";
 import { bestTreatment } from "@/lib/best-price";
 import { BestPriceTag, BestPriceNote } from "./BestPriceTag";
-import { affiliateUrl, ebayLabel, ebaySearchUrl as buildEbaySearchUrl, isPaidLink, riftboundEbayQuery } from "@/lib/affiliate";
+import { FETCH_PINNED, affiliateUrl, ebayLabel, ebaySearchUrl as buildEbaySearchUrl, isPaidLink, riftboundEbayQuery } from "@/lib/affiliate";
 import { OutboundLink } from "./OutboundLink";
 import { CartAddButton } from "@/components/cart/CartAddButton";
 import type { FetchRows } from "@/lib/fetchtcg";
@@ -719,9 +719,20 @@ function QuickViewModal({
                     const pin = pinMarketplaces(inStock);
                     const lead = (pin.tcgFirst ? [pin.tcgplayer, pin.ebay] : [pin.ebay, pin.tcgplayer]).filter((p): p is (typeof inStock)[number] => p != null);
                     // Fetch TCG pays us now (owner, 2026-12-14): its AU rows close the pinned block, under eBay and TCGplayer, as on the card page.
+                    // Unpinned since 2026-12-16 (FETCH_PINNED false, owner: not until it earns): each Fetch row goes before the first store that costs more.
+                    if (!FETCH_PINNED) {
+                      const rowsOut: ({ p: (typeof inStock)[number]; pinned: boolean } | { fetch: number })[] = lead.map((p) => ({ p, pinned: true }));
+                      const placed = new Set<number>();
+                      for (const p of pin.rest) {
+                        fetchHere.forEach((f, k) => { if (!placed.has(k) && p.priceCents > f.priceCents) { placed.add(k); rowsOut.push({ fetch: k }); } });
+                        rowsOut.push({ p, pinned: false });
+                      }
+                      fetchHere.forEach((_, k) => { if (!placed.has(k)) rowsOut.push({ fetch: k }); });
+                      return rowsOut.slice(0, 7);
+                    }
                     return [...lead.map((p) => ({ p, pinned: true })), { fetch: true as const }, ...pin.rest.map((p) => ({ p, pinned: false }))].slice(0, 7);
                   })().map((x) => {
-                    if ("fetch" in x) return fetchLis;
+                    if ("fetch" in x) return typeof x.fetch === "number" ? fetchLis[x.fetch] : fetchLis;
                     const { p, pinned } = x;
                     const i = inStock.indexOf(p);
                     // Owner, 2026-11-18: loud only on a paid cheapest row; a plain store gets a neutral tag and a note.
