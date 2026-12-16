@@ -93,7 +93,7 @@ test("the champion title opens with the search it gets: '<champion> Riftbound'",
   for (const r of rungs) assert.ok(r.startsWith("Riftbound Cards"), `rung does not open with the query: ${r}`);
   // The Legend rung is only offered when this champion's own rows hold one.
   assert.match(block, /hasLegend \?/);
-  assert.match(SRC, /select: \{ domain: true, setCode: true, type: true \}/);
+  assert.match(SRC, /select: \{ domain: true, setCode: true, type: true, lowestPriceCentsUs: true \}/);
   for (const c of CHAMPIONS) {
     const rendered = rungs.map((r) => `${c.name} ${r} | RiftCompare`);
     assert.ok(rendered.some((t) => t.length <= 60), `${c.name} has no title rung under 60 characters`);

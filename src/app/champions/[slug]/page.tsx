@@ -1,3 +1,4 @@
+import { championPrices } from "@/lib/champion-prices";
 import type { Metadata } from "next";
 import { notFoundMetadata } from "@/lib/not-found-metadata";
 import Link from "next/link";
@@ -43,10 +44,10 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   // count query that throws returns -1 and leaves the page indexable.
   // Rows, not a bare count: the description below needs this champion's own
   // domain and set spread, and both come from the same tiny query. Scoped to one
-  // champion (a few dozen rows of three scalar fields), so this is well inside
+  // champion (a few dozen rows of four scalar fields), so this is well inside
   // the per-request budget in lib/db.ts.
   const rows = await prisma.card
-    .findMany({ where: championCardWhere(champ), select: { domain: true, setCode: true, type: true } })
+    .findMany({ where: championCardWhere(champ), select: { domain: true, setCode: true, type: true, lowestPriceCentsUs: true } })
     .catch(() => null);
   const cardCount = rows?.length ?? -1;
 
@@ -104,7 +105,13 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   // close, which is the only part that asks for the click, was the half being
   // cut. The rungs drop the set list first, then the whole fact clause, then the
   // close; the champion's name and "live prices" survive to the last rung.
+  // Only quote the market shown on the page and only when the complete
+  // set fits in the grid. The original copy remains available on feed failure.
+  const quotes = rows && rows.length <= 60 && DEFAULT_COUNTRY === "US"
+    ? championPrices(rows, c => c.lowestPriceCentsUs).map(x => `${x.type} from ${formatMoney(x.cents, "USD")}`)
+    : [];
   const descCandidates = [
+    ...(quotes.length ? [`${champ.name} Riftbound cards. ${quotes.join(", ")} before postage. Compare ${cardCount} printings by set and check US store prices.`] : []),
     `Every Riftbound ${champ.name} card, priced. ${factBit}Compare live prices across stores to find the cheapest way to build ${champ.name}.`,
     `Every Riftbound ${champ.name} card, priced. ${shortFactBit}Compare live prices across stores to find the cheapest way to build ${champ.name}.`,
     `Every Riftbound ${champ.name} card, priced. ${shortFactBit}Compare live prices across every store we track.`,
@@ -126,7 +133,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       `${champ.name} riftbound deck`,
       `${champ.name} riftbound price`,
     ],
-    openGraph: pageOpenGraph({ title, description: `Every Riftbound ${champ.name} card with live prices.`, url: `/champions/${champ.slug}` }),
+    openGraph: pageOpenGraph({ title, description, url: `/champions/${champ.slug}` }),
   };
 }
 
@@ -184,13 +191,7 @@ export default async function ChampionPage({ params }: { params: { slug: string 
 
   // Keep the collector grid intact. A player can jump straight to an affordable
   // printing of either type using the same market and prices as the stats.
-  const entryPrices = (["Legend", "Unit"] as const).flatMap((type) => {
-    const candidates = cards.flatMap((card) => {
-      const cents = (card as unknown as Record<string, number | null>)[field];
-      return card.type === type && cents != null && cents > 0 ? [{ card, cents, type }] : [];
-    });
-    return candidates.sort((a, b) => a.cents - b.cents).slice(0, 1);
-  });
+  const entryPrices = championPrices(cards, card => (card as unknown as Record<string, number | null>)[field]);
 
   // Real per-champion domain distribution, straight from the rendered card set —
   // not a synergy claim we can't back, just an honest tally of which domain(s)
