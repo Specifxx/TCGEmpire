@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, renewSessionIfOld } from "@/lib/auth";
 import { analyticsUserId } from "@/lib/ga-user-id";
 import { enabledProviders } from "@/lib/oauth";
 import { isPremium, premiumCheckoutEnabled, trialOfferedTo, premiumAnnualEnabled, premiumPlusEnabled, plusAnnualEnabled, premiumTierOf, PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS, introEligibleFor } from "@/lib/premium";
@@ -18,6 +18,8 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   const user = await getCurrentUser();
+  // Sliding session: a cookie over a week old is re-issued for 30 more days (lib/auth.ts renewSessionIfOld).
+  if (user) await renewSessionIfOld(user.id).catch(() => false);
   // Trial / billing interval of a PLUS viewer's own subscription — one
   // memoised, time-boxed Stripe read per customer (lib/billing-state.ts). Only
   // the Plus → Premium upgrade offers read these, so Premium, free and

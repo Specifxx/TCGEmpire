@@ -94,6 +94,29 @@ export async function createSession(userId: string): Promise<void> {
   });
 }
 
+/** A session cookie older than this is re-issued for another 30 days by /api/me (the chrome calls it after every page mount). */
+export const SESSION_RENEW_AFTER_MS = 7 * 86_400_000;
+
+/**
+ * Sliding session (weekly usage thread, 16 Dec 2026): the cookie used to be a fixed 30 days, so a member visiting every day was
+ * signed out on day 30 anyway, and a signed-out member stops counting as active and rarely signs back in. Called only from a route
+ * handler (cookies can be set there, never in a page render): verifies the current cookie and, when it was issued over
+ * SESSION_RENEW_AFTER_MS ago, issues a fresh one for the same user. Returns whether it renewed. Never signs anyone in.
+ */
+export async function renewSessionIfOld(userId: string, now = Date.now()): Promise<boolean> {
+  const token = cookies().get(SESSION_COOKIE)?.value;
+  if (!token) return false;
+  try {
+    const { payload } = await jwtVerify(token, getSecret());
+    if (payload.sub !== userId || typeof payload.iat !== "number") return false;
+    if (now - payload.iat * 1000 <= SESSION_RENEW_AFTER_MS) return false;
+    await createSession(userId);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function destroySession(): void {
   cookies().set(SESSION_COOKIE, "", { path: "/", maxAge: 0 });
 }

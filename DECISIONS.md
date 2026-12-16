@@ -28310,3 +28310,10 @@ active (weekly usage thread) and loses one-tap watches. Now `/api/sister-premium
 site and address, returns a fresh 60-day `token` when the stored one is over `PREMIUM_RENEW_AFTER_DAYS` (7) old
 (`sessionNeedsRenewal`, lib/sister-premium.ts). Dex, MTG and TCG Prices keep it (their `refreshPremium`); the other sisters ignore
 the field and keep today's behaviour until they are ported. Nothing else renews a session.
+
+## 2026-12-16: RiftCompare's session cookie slides too
+
+The `tcge_session` cookie was a fixed 30 days (`createSession`), so a member visiting every day was signed out on day 30 regardless.
+`/api/me` (route handler, `no-store`, called by the chrome after every page mount) now calls `renewSessionIfOld(user.id)`
+(lib/auth.ts): it verifies the cookie and, when it was issued over 7 days ago, issues a fresh 30-day one for the same user. Pages
+still never read or set the session during render (ISR). Same reasoning as the sister sliding session above.
