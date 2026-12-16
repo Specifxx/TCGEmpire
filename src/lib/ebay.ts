@@ -490,12 +490,66 @@ function nameMatches(title: string, name: string): boolean {
   return tokens.every((w) => t.includes(` ${w} `));
 }
 
+// A seller saying the card is NOT the signature print ("non-signature",
+// "not signature", "no signature", "unsigned", "non sig"). Without this, the bare
+// word "signature" inside the negation read as a signature listing: a plain
+// overnumbered copy was offered as the signature's price, and the real plain
+// overnumbered lost the listing. Stripped before the keyword test below.
+const NEGATED_SIGNATURE = /\b(?:non|not|no|without)[\s-]*(?:a\s+|the\s+)?(?:signature|signed|sig)\b|\bunsigned\b/gi;
+
 // Is this listing a Signature print? ("223*" or signature/signed keywords)
-function titleIsSignature(title: string, n: number): boolean {
+export function titleIsSignature(title: string, n: number): boolean {
+  const said = title.replace(NEGATED_SIGNATURE, " ");
   return (
-    /\bsignature\b|\bsigned\b|\bautograph|\bsig\b/i.test(title) ||
-    new RegExp(`\\b0*${n}\\s*\\*`).test(title)
+    /\bsignature\b|\bsigned\b|\bautograph|\bsig\b/i.test(said) ||
+    new RegExp(`\\b0*${n}\\s*\\*`).test(said)
   );
+}
+
+/**
+ * LOW-PRICE GUARD against the card's own reference value (2026-12-16).
+ *
+ * Reported via the inbox: Ziggs, Hexplosives Expert (RAD 169*\/167, Signature)
+ * showed eBay AU at A$159.70 while every AU store and TCGplayer sat at A$900+.
+ * The listing's title said "169*\/167 Overnumbered Signature" word for word, so
+ * no title rule could see it; the seller was selling a different printing.
+ * pruneCheapOutliers needs four listings and AU had two, and the only reference
+ * guard rejected prices ABOVE the store value, never below.
+ *
+ * `referenceCents` is the cheapest in-stock non-eBay price in the same market
+ * (stores plus TCGplayer's own row there), so it is already the low end of the
+ * real market. A listing far under it is a different printing (the plain
+ * overnumbered, a store display card, a "Signature Gear" card, a foreign print),
+ * not a bargain. Measured on the 16 Dec export: 1,481 eBay rows with a reference,
+ * the guard drops about 25, and every legitimate cheap listing sits well above
+ * the line.
+ *
+ * Thresholds: 35% of the reference for any card, 50% for a chase printing
+ * (signature, overnumbered, a lettered alt), where a lookalike is worth a
+ * fraction of the real card. Never applied under a reference of 1,000 cents
+ * (cheap cards trade at a few cents and stores' minimums say little about them).
+ * Only ever drops a listing: a card with no reference is not judged.
+ */
+export const LOW_GUARD_MIN_REF_CENTS = 1000;
+export const LOW_GUARD_RATIO = 0.35;
+export const LOW_GUARD_RATIO_CHASE = 0.5;
+
+/** Signature, overnumbered (number above the set total) or a lettered alt print. */
+export function isChasePrinting(card: { number: string; total: string; isSignature: boolean }): boolean {
+  if (card.isSignature) return true;
+  const m = card.number.match(/^([a-z]*)0*(\d+)([a-z]?)$/i);
+  // Prefixed numbers (SP3, the rune cycle R01A/R01B, NN1) are their own series:
+  // a rune's A/B letter is an ordinary art pair, not a chase print.
+  if (!m || m[1]) return false;
+  if (m[3]) return true;
+  const total = parseInt(card.total, 10);
+  return Number.isFinite(total) && total > 0 && parseInt(m[2], 10) > total;
+}
+
+/** True when a listing's delivered price is too far under the reference to be this card. */
+export function tooCheapForReference(deliveredCents: number, referenceCents: number | null | undefined, chase: boolean): boolean {
+  if (!referenceCents || referenceCents < LOW_GUARD_MIN_REF_CENTS) return false;
+  return deliveredCents < referenceCents * (chase ? LOW_GUARD_RATIO_CHASE : LOW_GUARD_RATIO);
 }
 
 // Does this listing name the Crystal Rose treatment? The VEN SP1–SP6 alt-arts are
@@ -1026,6 +1080,12 @@ export async function searchEbayLowest(
       const price = delivered(it);
       return !(price > ref * 8 && price > 4000);
     }),
+    cur,
+  );
+  const chase = isChasePrinting(card);
+  cur = drop(
+    `not far below store value (${Math.round((chase ? LOW_GUARD_RATIO_CHASE : LOW_GUARD_RATIO) * 100)}% floor)`,
+    cur.filter((it) => !tooCheapForReference(Math.round(delivered(it) * 100), card.referenceCents, chase)),
     cur,
   );
   const valid = cur.sort((a, b) => delivered(a) - delivered(b));

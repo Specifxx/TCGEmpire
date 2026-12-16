@@ -28414,3 +28414,19 @@ gives back that low-risk first step without giving Premium away.
 - **Not yet on the sister Premium pages** (Dex, MTG, TCG Prices and the rest) or the checkout-recovery email; ported next.
 - **Read.** Refund requests in the inbox and checkout-to-paid rate on 25 Jan 2027 (Premium growth checkpoint). If refunds pass a
   quarter of new payers, bring it back to the owner.
+## 2026-12-16: eBay singles get a low-price guard against the card's own reference
+
+Reported through the inbox: Ziggs, Hexplosives Expert (RAD 169*/167, Signature) showed eBay AU at A$159.70 while every AU store
+and TCGplayer's AU row were A$900+. The listing title read "169*/167 Overnumbered Signature", so no title rule could refuse it;
+the seller had the plain card. pruneCheapOutliers needs four listings (AU had two) and the only reference check refused prices
+ABOVE the store value.
+- **Rule.** `tooCheapForReference` (lib/ebay.ts), a named funnel stage in `searchEbayLowest` before the sort, so the price row,
+  the ad carousel and the outlier pass never see the listing: a delivered price under 35% of the market's reference is dropped,
+  under 50% for a chase printing (`isChasePrinting`: signature, overnumbered, a lettered alt; prefixed numbers such as runes are
+  not). The reference is the cheapest in-stock non-eBay price in that market (stores plus TCGplayer's own row there), so already
+  the low end. Not applied under a reference of 1,000 cents or with none; it only ever refuses.
+- **Measured on the 16 Dec export:** 25 of 1,481 eBay rows with a reference would drop (10 on chase prints). All 25 were other
+  printings: Top 8 promos sitting on the Champion promo with the same number, store "Extended Art Display" cards, a "Signature
+  Gear" card, Korean/Chinese signatures, an ACE-graded slab, and Ziggs.
+- **Also:** `titleIsSignature` now ignores negations ("non-signature", "not the signature", "unsigned"), which read as a
+  signature listing before.
