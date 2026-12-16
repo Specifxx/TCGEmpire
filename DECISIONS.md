@@ -28270,3 +28270,13 @@ Bill, 2026-12-16: "let's do some giveaway marketing, with the old giveaway winne
 - Sends 22 to 26 Dec at 280 a day, because Brevo's free 300 a day is used by the Christmas batches until 21 Dec; Counter `gwopen:<userId>`
   makes a rerun harmless; the window closes 8 Jan 2027.
 - The open-round home banner carries one line linking to the winners and proof page (honest: only "drawn from a public random number").
+
+## 2026-12-16: Amazon card-care picks in the quick view
+
+Owner, 16 Dec: "we need some more amazon links on riftcompare quickviews and our other sites". The card-care picks (sleeves,
+toploaders, holders, binder, deck box: exact product-name searches, the market's own tag, an Ad label, the Associates statement,
+no price, US/UK/CA only) now also sit in the quick view, under the price rows, never on a pre-order. A quick view is opened by the
+visitor for that one product, the case the owner accepted for the Amazon row on 2026-11-06 (Associates Participation Requirements
+(o), products closely associated with the page); uninvited pop-ups, strips and the phone dock still never carry Amazon. The quick
+view has its own placement and sub-tag so its clicks read apart from the product page's. Read the placement's clicks 23 Dec and
+30 Dec; remove it if under 20 clicks a week.

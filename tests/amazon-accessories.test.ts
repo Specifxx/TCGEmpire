@@ -1,6 +1,6 @@
 // Amazon card-care picks under the card and sealed price lists (owner, 2026-12-14: "we need more amazon clicks"). Exact
 // product-name searches, the market's own tag and sub-tag, a Paid link label, the Associates statement, no price, US/UK/CA
-// only, from 16 Dec 02:00 UTC, never in a quick view, pop-up or dock.
+// only, from 16 Dec 02:00 UTC, in the quick views with their own sub-tag (owner, 2026-12-16), never in a pop-up or dock.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -51,14 +51,27 @@ test("the strip: Paid link, statement, sponsored links, no price, Christmas word
   assert.equal(renderToStaticMarkup(createElement(AmazonAccessories, { pageType: "card_detail", country: "US", now: ACCESSORY_FROM - 1 })), "");
 });
 
-test("placed under the card comparison and the sealed list (never a pre-order), never in a quick view, pop-up or dock", () => {
+test("placed under the card comparison and the sealed list (never a pre-order), never in a pop-up or dock", () => {
   assert.match(src("app/card/[id]/page.tsx"), /<CardSpotlight rows=\{rows\} \/>\s*\{\/\*[^]*?\*\/\}\s*<AmazonAccessories pageType="card_detail"/);
   assert.match(src("app/sealed/[slug]/page.tsx"), /\{!preorder && <AmazonAccessories pageType="sealed"/);
-  for (const f of ["components/QuickView.tsx", "components/AdDock.tsx", "components/TcgSalePopup.tsx"]) {
+  for (const f of ["components/AdDock.tsx", "components/TcgSalePopup.tsx"]) {
     try {
       assert.doesNotMatch(src(f), /AmazonAccessories/, f);
     } catch (e) {
       if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e;
     }
   }
+});
+
+test("quick views (owner, 2026-12-16): card and sealed, own sub-tag and surface, sealed never on a pre-order", () => {
+  assert.match(src("components/QuickView.tsx"), /<AmazonAccessories pageType="quickview" placement="quickview"/);
+  assert.match(src("components/SealedQuickView.tsx"), /\{!isPreorderSetCode\(group\.setCode\) && <AmazonAccessories pageType="quickview" kind="sealed" placement="quickview"/);
+  for (const c of ["US", "UK", "CA"] as const) {
+    const u = new URL(accessoryUrl(c, ACCESSORY_PICKS[0], ON, "quickview")!);
+    assert.equal(u.searchParams.get("ascsubtag"), `rc-${c.toLowerCase()}-amazon-accessory-qv`);
+  }
+  const html = renderToStaticMarkup(createElement(AmazonAccessories, { pageType: "quickview", placement: "quickview", country: "US", now: ON }));
+  assert.match(html, /data-amazon-accessories="quickview"/);
+  assert.match(html, /ascsubtag=rc-us-amazon-accessory-qv/);
+  assert.match(html, /Paid link/);
 });
