@@ -1,3 +1,7 @@
+import { cache } from "react";
+import { OutboundLink } from "@/components/OutboundLink";
+import { affiliateUrl } from "@/lib/affiliate";
+import { storeProduct } from "@/lib/store-product";
 import type { Metadata } from "next";
 import { notFoundMetadata } from "@/lib/not-found-metadata";
 import Link from "next/link";
@@ -29,7 +33,7 @@ export async function generateStaticParams() {
 
 // Live inventory for one store. Scoped to a single retailer and capped — never a
 // whole-table read (see the egress rules in lib/db.ts).
-async function storeStats(key: string) {
+const storeStats = cache(async (key: string) => {
   try {
     const [count, agg, cheapest] = await Promise.all([
       prisma.retailerPrice.count({ where: { retailer: key, inStock: true } }),
@@ -43,6 +47,7 @@ async function storeStats(key: string) {
         orderBy: { priceCents: "asc" },
         take: 24,
         select: {
+          url: true, country: true, currency: true, derived: true,
           priceCents: true,
           isFoil: true,
           condition: true,
@@ -59,7 +64,7 @@ async function storeStats(key: string) {
     console.error(`stores/${key}: inventory query failed:`, e);
     return { count: -1, min: null, max: null, cheapest: [] as never[] };
   }
-}
+});
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const store = storeBySlug(params.slug);
@@ -223,36 +228,48 @@ export default async function StorePage({ params }: { params: { slug: string } }
             <div>
               <h2 className="text-xl font-extrabold text-white">Cheapest Riftbound singles at {store.name}</h2>
               <p className="mt-0.5 text-xs text-slate-500">
-                Open any card to compare this store&apos;s price against every other store.
+                Select a card to compare prices or Shop to view the listing at {store.name}. Check stock and postage there.
               </p>
             </div>
           </div>
           <div className="card-surface overflow-x-auto">
-            <table className="w-full min-w-[30rem] text-sm">
+            <table className="w-full table-auto text-sm">
               <thead>
                 <tr className="border-b border-ink-800 text-left text-xs uppercase tracking-wide text-slate-500">
                   <th scope="col" className="px-4 py-3 font-semibold">Card</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Set</th>
+                  <th scope="col" className="hidden px-4 py-3 font-semibold sm:table-cell">Set</th>
                   <th scope="col" className="px-4 py-3 text-right font-semibold">Price</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-ink-800">
                 {cheapest.map((r, i) => (
                   <tr key={`${r.card.id}-${i}`} className="transition-colors hover:bg-ink-850">
-                    <th scope="row" className="px-4 py-2.5 text-left font-medium">
-                      <Link href={cardHref(r.card)} className="text-white hover:text-brand-300">
+                    <th scope="row" className="px-3 py-2 text-left font-medium [overflow-wrap:anywhere]">
+                      <Link prefetch={false} href={cardHref(r.card)} className="inline-flex min-h-11 items-center text-white hover:text-brand-300">
                         {r.card.name}
                       </Link>
                       {r.isFoil && <span className="ml-1.5 text-[10px] uppercase text-gold">Foil</span>}
                       {r.condition && r.condition !== "NM" && (
                         <span className="ml-1.5 text-[10px] uppercase text-slate-500">{r.condition}</span>
                       )}
+                      <span className="block text-xs text-slate-400 sm:hidden">{r.card.setCode} · {r.card.collectorNumber}</span>
                     </th>
-                    <td className="px-4 py-2.5 text-xs text-slate-500">
+                    <td className="hidden px-4 py-2.5 text-xs text-slate-400 sm:table-cell">
                       {r.card.setCode} · {r.card.collectorNumber}
                     </td>
-                    <td className="num px-4 py-2.5 text-right text-accent">
-                      {formatMoney(r.priceCents, info.currency)}
+                    <td className="num px-3 py-2 text-right text-accent">
+                      {!r.derived && r.country === country && r.currency === info.currency && storeProduct(r.url, store.base, r.priceCents) ? (
+                        <OutboundLink
+                          href={affiliateUrl(r.url, store.key, `/stores/${store.slug}`, { checkout: false })}
+                          retailer={store.key} country={country} pageType="store" surface="store_listing"
+                          cardId={String(r.card.id)} cardName={r.card.name} price={r.priceCents / 100}
+                          variant={r.isFoil ? "foil" : "nonfoil"} condition={r.condition} inStock positionInList={i + 1}
+                          aria-label={`Shop ${r.card.name} ${r.card.setCode} ${r.card.collectorNumber} ${r.isFoil ? "foil" : ""} ${r.condition ?? ""} at ${store.name} for ${formatMoney(r.priceCents, info.currency)}`}
+                          className="inline-flex min-h-11 flex-col items-end justify-center whitespace-nowrap rounded-lg bg-brand-400/10 px-3 font-semibold text-brand-300 hover:bg-brand-400/20 focus-visible:ring-2 focus-visible:ring-inset sm:flex-row sm:items-center sm:gap-2"
+                        >
+                          {formatMoney(r.priceCents, info.currency)} <span className="text-xs">Shop ↗</span>
+                        </OutboundLink>
+                      ) : formatMoney(r.priceCents, r.currency)}
                     </td>
                   </tr>
                 ))}

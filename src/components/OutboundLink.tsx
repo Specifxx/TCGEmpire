@@ -181,6 +181,7 @@ export function OutboundLink({
    *  - `amazon_live`: the same row with Amazon's own price from the Creators
    *    API and a link to its item page (lib/amazon-live.ts, 2026-11-05). */
   surface?:
+    | "store_listing"
     | "deck_cart"
     | "amazon_live"
     | "table"
