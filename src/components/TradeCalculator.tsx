@@ -1,6 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { cardHref } from "@/lib/card-url";
+import { COUNTRIES, type Country } from "@/lib/country";
+import { trackEvent } from "@/lib/analytics";
+import { restoreTradeValues, setTradeValue, tradeCents, type TradeValues, type Values } from "@/lib/trade-values";
 import { useCountry } from "./CountryProvider";
 import { cardDisplayName } from "@/lib/card-name";
 import { cardImageAlt } from "@/lib/image-alt";
@@ -9,6 +14,7 @@ import { cardThumbProps } from "@/lib/card-image-url";
 // A card added to one side of a trade. We store the full set of market prices so
 // the totals re-compute live when the visitor switches country/currency.
 interface TradeCard {
+  slug?: string | null;
   id: string;
   name: string;
   setCode: string;
@@ -35,7 +41,7 @@ const STORAGE_KEY = "rc_trade";
 type SearchResult = Omit<TradeCard, "qty">;
 
 export function TradeCalculator() {
-  const { fmt, price, country, currency } = useCountry();
+  const { fmt, price, country } = useCountry();
   const [yours, setYours] = useState<TradeCard[]>([]);
   const [theirs, setTheirs] = useState<TradeCard[]>([]);
   // Each side has its OWN value % — so each player can discount their cards (e.g. value
@@ -45,7 +51,9 @@ export function TradeCalculator() {
   const [theirsPct, setTheirsPct] = useState(100);
   // Per-card value override (cents), keyed by card id — set by typing a value or by
   // picking a specific store's price.
-  const [overrides, setOverrides] = useState<Record<string, number>>({});
+  const [byMarket, setByMarket] = useState<TradeValues>({});
+  const [legacy, setLegacy] = useState<Values>({});
+  const overrides = byMarket[country] ?? {};
   const [loaded, setLoaded] = useState(false);
 
   // Restore an in-progress trade (handy at locals — survives a refresh).
@@ -56,7 +64,8 @@ export function TradeCalculator() {
         const data = JSON.parse(raw);
         if (Array.isArray(data.yours)) setYours(data.yours);
         if (Array.isArray(data.theirs)) setTheirs(data.theirs);
-        if (data.overrides && typeof data.overrides === "object") setOverrides(data.overrides);
+        if (data.overrides && typeof data.overrides === "object") setLegacy(data.overrides);
+        if (data.byMarket && typeof data.byMarket === "object") setByMarket(data.byMarket);
         if (typeof data.yoursPct === "number") setYoursPct(data.yoursPct);
         if (typeof data.theirsPct === "number") setTheirsPct(data.theirsPct);
       }
@@ -69,11 +78,11 @@ export function TradeCalculator() {
   useEffect(() => {
     if (!loaded) return;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ yours, theirs, overrides, yoursPct, theirsPct }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ yours, theirs, byMarket, overrides: legacy, yoursPct, theirsPct }));
     } catch {
       /* quota/private mode — fine */
     }
-  }, [yours, theirs, overrides, yoursPct, theirsPct, loaded]);
+  }, [yours, theirs, byMarket, legacy, yoursPct, theirsPct, loaded]);
 
   const setter = (side: Side) => (side === "yours" ? setYours : setTheirs);
 
@@ -113,7 +122,7 @@ export function TradeCalculator() {
 
   // Effective per-unit value: a manual/selected override if set, else the live price.
   const effUnit = (c: TradeCard) => overrides[c.id] ?? price(c);
-  const onOverride = (id: string, cents: number) => setOverrides((o) => ({ ...o, [id]: cents }));
+  const onOverride = (id: string, cents: number | null) => setByMarket(o => setTradeValue(o, country, id, cents));
 
   const sideTotal = (list: TradeCard[]) => list.reduce((sum, c) => sum + (effUnit(c) ?? 0) * c.qty, 0);
   const sideUnpriced = (list: TradeCard[]) => list.filter((c) => effUnit(c) == null).length;
@@ -128,6 +137,18 @@ export function TradeCalculator() {
 
   return (
     <div>
+      {Object.keys(legacy).length > 0 && (
+        <div className="card-surface mb-4 p-4 text-sm">
+          <p>Your saved custom prices have no currency label. Market prices apply until you restore them.</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button type="button" className="btn-ghost min-h-11" onClick={() => {
+              setByMarket(o => restoreTradeValues(o, country, legacy));
+              setLegacy({});
+            }}>Restore as {COUNTRIES[country].currency}</button>
+            <button type="button" className="min-h-11 px-2 underline" onClick={() => setLegacy({})}>Discard old custom prices</button>
+          </div>
+        </div>
+      )}
       {/* grid-cols-1 below md, not the implicit `auto` track: that sized itself to
           the min-content of the longest truncated card name, so /trade with Jinx
           and Ahri added laid out 603px wide on a 390px phone (2026-09-23).
@@ -260,16 +281,17 @@ function TradeColumn({
   adjusted: number;
   pct: number;
   onPct: (pct: number) => void;
-  country: string;
+  country: Country;
   fmt: (c: number) => string;
   price: (c: TradeCard) => number | null;
   overrides: Record<string, number>;
-  onOverride: (id: string, cents: number) => void;
+  onOverride: (id: string, cents: number | null) => void;
   onAdd: (r: SearchResult) => void;
   onQty: (id: string, delta: number) => void;
   onRemove: (id: string) => void;
   onClear: () => void;
 }) {
+  const [draft, setDraft] = useState<{ id: string; country: Country; text: string } | null>(null);
   const ring = accent === "rose" ? "border-t-rose-500/50" : "border-t-emerald-500/50";
   const count = list.reduce((n, c) => n + c.qty, 0);
   return (
@@ -295,6 +317,7 @@ function TradeColumn({
           {list.map((c) => {
             const base = price(c);
             const ov = overrides[c.id];
+            const editing = draft?.id === c.id && draft.country === country ? draft.text : null;
             const unit = ov ?? base; // override beats market price
             return (
               <li key={c.id} className="flex items-start gap-3 py-2.5">
@@ -309,7 +332,7 @@ function TradeColumn({
                   <div className="flex items-center gap-1 text-xs text-slate-500">
                     <span className="truncate">{c.setCode} {c.collectorNumber}</span>
                     <span>·</span>
-                    <span>$</span>
+                    <span>{COUNTRIES[country].currency}</span>
                     {/* 16px below sm so iOS doesn't zoom the page on focus (it was
                         11px), and w-[5.5rem] so "15300.00" still shows at that
                         size (w-20 clipped it to "15300.0"). The narrow w-16 is for
@@ -320,25 +343,41 @@ function TradeColumn({
                         that sm:text-[11px] alone would keep, making the ≥sm input
                         30px tall instead of 22. */}
                     <input
-                      type="number"
-                      min={0}
-                      step="0.01"
-                      value={((ov ?? base ?? 0) / 100).toFixed(2)}
+                      type="text"
+                      inputMode="decimal"
+                      value={editing ?? (unit == null ? "" : (unit / 100).toFixed(2))}
+                      placeholder="—"
+                      aria-invalid={editing != null && editing !== "" && tradeCents(editing) == null}
                       onChange={(e) => {
-                        const v = parseFloat(e.target.value);
-                        onOverride(c.id, Number.isFinite(v) && v >= 0 ? Math.round(v * 100) : 0);
+                        const text = e.target.value;
+                        setDraft({ id: c.id, country, text });
+                        const cents = tradeCents(text);
+                        if (cents != null || text === "") onOverride(c.id, cents);
                       }}
+                      onBlur={() => setDraft(null)}
                       onFocus={(e) => e.target.select()}
                       className={`w-[5.5rem] rounded border bg-ink-900 px-1 py-0.5 text-right text-base outline-none focus:border-brand-500 focus-visible:ring-1 focus-visible:ring-brand-500/40 sm:[@media(pointer:fine)]:w-16 sm:text-[11px] sm:leading-4 ${
                         ov != null ? "border-brand-500/60 text-brand-300" : "border-ink-700 text-slate-300"
                       }`}
-                      aria-label="Card value"
+                      aria-label={`Card value in ${COUNTRIES[country].currency}`}
                       title={ov != null ? "Custom value — edit, or pick a store price below" : "Market value — type to override"}
                     />
                     <span>ea</span>
                   </div>
                   {/* Pick a specific store's price in case the cheapest is wrong. */}
-                  <StorePrices cardId={c.id} country={country} fmt={fmt} onPick={(cents) => onOverride(c.id, cents)} />
+                  <StorePrices key={country} cardId={c.id} country={country} fmt={fmt} onPick={(cents) => onOverride(c.id, cents)} />
+                  <div className="flex flex-wrap items-center gap-x-4 text-xs">
+                    <Link prefetch={false} href={cardHref({ id: c.id, slug: c.slug ?? null })}
+                      aria-label={`Compare store prices for ${cardDisplayName(c.name, c)} ${c.setCode} ${c.collectorNumber}`}
+                      onClick={() => trackEvent("trade_compare_open", { country })}
+                      className="inline-flex min-h-11 items-center font-semibold text-brand-300 hover:underline">
+                      Compare stores →
+                    </Link>
+                    {ov != null && (
+                      <button type="button" className="min-h-11 text-slate-300 underline"
+                        onClick={() => onOverride(c.id, null)}>Reset value</button>
+                    )}
+                  </div>
                   {/* Stepper and line total sit in the info column, not in fixed side columns:
                       a w-16 total couldn't hold "US$1,266.68" and ran 20px under the ✕,
                       and the side columns squeezed the name to 83px on a 390px phone
@@ -417,7 +456,7 @@ function StorePrices({
   onPick,
 }: {
   cardId: string;
-  country: string;
+  country: Country;
   fmt: (c: number) => string;
   onPick: (cents: number) => void;
 }) {
