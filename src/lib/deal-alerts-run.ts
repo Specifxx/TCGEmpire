@@ -98,7 +98,7 @@ export async function runDealAlerts(opts: { dryRun?: boolean; now?: number } = {
             `<tr><td style="padding:6px 32px;font-size:15px;line-height:1.5;color:#d6dbe3"><a href="${escapeHtml(SITE_URL + cardHref(p.card))}" style="color:#ffffff;font-weight:700;text-decoration:none">${escapeHtml(p.card.name)}</a><br>${escapeHtml(money(p.buyCents))} at ${escapeHtml(p.buyStoreName)} · ${p.belowPct}% under ${escapeHtml(money(p.marketCents))} market</td></tr>`,
         )
         .join("") +
-      `<tr><td style="padding:14px 32px 8px"><a href="${SITE_URL}/tools/deal-finder" style="display:inline-block;background:#1ea65c;color:#1e3043;font-size:15px;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:10px">Open the Deal Finder</a></td></tr>`;
+      `<tr><td style="padding:14px 32px 8px"><a href="${SITE_URL}/tools/deal-finder" style="display:inline-block;background:#1ea65c;color:#0b0e14;font-size:15px;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:10px">Open the Deal Finder</a></td></tr>`;
     const footer = `<tr><td style="padding:18px 32px 26px;font-size:12px;line-height:1.5;color:#7d8796">You saved this Premium deal alert on RiftCompare. At most one email a day. Prices are from today's import; check the store before you buy. <a href="${escapeHtml(stopUrl)}" style="color:#9aa4b2">Stop deal alerts</a></td></tr>`;
     const text = [
       heading,

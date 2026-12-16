@@ -263,7 +263,7 @@ function layout(heading: string, body: string, cta: { label: string; url: string
       <tr><td style="padding:28px 32px 6px"><a href="${BRAND_HOME}" style="font-size:22px;font-weight:800;color:#fff;text-decoration:none">Rift<span style="color:#1ea65c">Compare</span></a></td></tr>
       <tr><td style="padding:6px 32px 4px"><h1 style="margin:0;font-size:20px;color:#fff">${heading}</h1></td></tr>
       <tr><td style="padding:8px 32px 16px;font-size:14px;line-height:1.6;color:#b8c0cc">${body}</td></tr>
-      <tr><td style="padding:4px 32px 26px"><a href="${cta.url}" style="display:inline-block;background:#1ea65c;color:#1e3043;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px">${cta.label}</a></td></tr>
+      <tr><td style="padding:4px 32px 26px"><a href="${cta.url}" style="display:inline-block;background:#1ea65c;color:#0b0e14;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px">${cta.label}</a></td></tr>
       <tr><td style="padding:16px 32px 26px;border-top:1px solid #233047;font-size:12px;color:#6b7585">RiftCompare · Riftbound card price comparison.<br/>If you didn't request this, you can safely ignore this email.</td></tr>
     </table></td></tr></table></body></html>`;
 }
@@ -632,7 +632,7 @@ function storeBlock(store: AlertStore, currency: string): string {
   return `
       <div style="margin-top:6px;padding:8px 10px;background:#0f1622;border:1px solid #233047;border-radius:10px">
         <div style="display:inline-block;vertical-align:middle;max-width:100%;margin:2px 8px 2px 0;font-size:13px;line-height:1.5;color:#b8c0cc"><strong style="color:#fff">${escapeHtml(store.name)}</strong> · ${escapeHtml(storePriceText(store, currency))}</div>
-        <a href="${escapeHtml(plainEbayUrl(store.url))}" style="display:inline-block;vertical-align:middle;margin:2px 0;background:#1ea65c;color:#1e3043;font-size:13px;font-weight:700;text-decoration:none;padding:6px 14px;border-radius:8px">Buy</a>
+        <a href="${escapeHtml(plainEbayUrl(store.url))}" style="display:inline-block;vertical-align:middle;margin:2px 0;background:#1ea65c;color:#0b0e14;font-size:13px;font-weight:700;text-decoration:none;padding:6px 14px;border-radius:8px">Buy</a>
       </div>`;
 }
 
@@ -811,7 +811,7 @@ function alertFooterText(links: Pick<AlertAddressLinks, "pause" | "deleteAll">):
 }
 
 const button = (href: string, label: string) =>
-  `<a href="${escapeHtml(href)}" style="display:inline-block;background:#1ea65c;color:#1e3043;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px">${label}</a>`;
+  `<a href="${escapeHtml(href)}" style="display:inline-block;background:#1ea65c;color:#0b0e14;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px">${label}</a>`;
 /** The green button, for the watch emails in lib/watch-emails.ts. */
 export const emailButton = button;
 
@@ -1170,7 +1170,7 @@ export async function sendReleaseDayEmail(
     <tr><td style="padding:0 32px 4px">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#132a1e;border:1px solid #2f6b4a;border-radius:12px">
         <tr><td style="padding:16px 18px">
-          <div style="display:inline-block;background:#1ea65c;color:#1e3043;font-size:11px;font-weight:800;letter-spacing:.6px;padding:3px 8px;border-radius:5px">OUT NOW</div>
+          <div style="display:inline-block;background:#1ea65c;color:#0b0e14;font-size:11px;font-weight:800;letter-spacing:.6px;padding:3px 8px;border-radius:5px">OUT NOW</div>
           <div style="font-size:17px;font-weight:700;color:#fff;margin-top:10px;line-height:1.4">
             ${setName} has landed — and every card is already priced.
           </div>
@@ -1206,7 +1206,7 @@ export async function sendReleaseDayEmail(
 
     <!-- Primary CTA -->
     <tr><td align="center" style="padding:14px 32px 6px">
-      <a href="${setUrl}" style="display:inline-block;background:#1ea65c;color:#1e3043;font-weight:800;font-size:15px;text-decoration:none;padding:14px 30px;border-radius:10px">See every ${setName} price →</a>
+      <a href="${setUrl}" style="display:inline-block;background:#1ea65c;color:#0b0e14;font-weight:800;font-size:15px;text-decoration:none;padding:14px 30px;border-radius:10px">See every ${setName} price →</a>
     </td></tr>
     <tr><td align="center" style="padding:0 32px 24px;font-size:12px;color:#6b7585">
       or <a href="${browseUrl}" style="color:#9aa4b2;text-decoration:underline">browse the whole database</a>
@@ -1316,7 +1316,7 @@ export function buildTrialEndingEmail(opts: {
       Your ${escapeHtml(brandName)} ${planName} trial ends on <strong style="color:#e6ebf2">${dateLabel}</strong>.${paid} Unless you cancel
       before then, the card on file will be charged ${charge} and your subscription continues automatically.
     </td></tr>
-    <tr><td style="padding:4px 32px 24px"><a href="${base}/premium" style="display:inline-block;background:#1ea65c;color:#1e3043;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px">Manage subscription</a></td></tr>`;
+    <tr><td style="padding:4px 32px 24px"><a href="${base}/premium" style="display:inline-block;background:#1ea65c;color:#0b0e14;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px">Manage subscription</a></td></tr>`;
   const heading = "Your trial is ending soon";
   return {
     subject: `Your ${brandName} ${planName} trial ends ${dateLabel}`,
@@ -1363,7 +1363,7 @@ export function buildTrialEndingNoChargeEmail(opts: {
     <tr><td style="padding:0 32px 16px;font-size:14px;line-height:1.6;color:#b8c0cc">
       If you'd like to keep it${keepLine ? `, it's ${keepLine}` : ""} — one click on your account page. Otherwise there's nothing to do.
     </td></tr>
-    <tr><td style="padding:4px 32px 24px"><a href="${base}/premium?keep=1#keep" style="display:inline-block;background:#1ea65c;color:#1e3043;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px">Keep ${planName}</a></td></tr>`;
+    <tr><td style="padding:4px 32px 24px"><a href="${base}/premium?keep=1#keep" style="display:inline-block;background:#1ea65c;color:#0b0e14;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px">Keep ${planName}</a></td></tr>`;
   const heading = "Your trial ends soon";
   return {
     subject: `Your ${brandName} ${planName} trial ends ${dateLabel} — no further charge`,
@@ -1462,7 +1462,7 @@ export function buildCheckoutRecoveryEmail(
     <tr><td style="padding:4px 32px 8px;font-size:14px;line-height:1.6;color:#b8c0cc">
       <ul style="margin:8px 0;padding-left:20px;color:#e6ebf2">${toolList}</ul>
     </td></tr>
-    <tr><td style="padding:4px 32px 8px"><a href="${SITE_URL}/premium?src=recovery" style="display:inline-block;background:#1ea65c;color:#1e3043;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px">Finish setting up ${name}</a></td></tr>
+    <tr><td style="padding:4px 32px 8px"><a href="${SITE_URL}/premium?src=recovery" style="display:inline-block;background:#1ea65c;color:#0b0e14;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px">Finish setting up ${name}</a></td></tr>
     <tr><td style="padding:4px 32px 24px;font-size:13px;line-height:1.6;color:#9aa4b2">
       Not ready for a plan? ${RECOVERY_PASS_LINE} <a href="${SITE_URL}/premium?tab=passes&src=recovery" style="color:#9aa4b2;text-decoration:underline">See the passes</a>.
     </td></tr>`;
@@ -2074,7 +2074,7 @@ export function buildPremiumWinbackEmail(opts: PremiumWinbackEmailOpts): { subje
       Click below once to switch it on for your account. The link works once, and it's live for the next
       ${opts.claimWindowDays} days.
     </td></tr>
-    <tr><td style="padding:4px 32px 24px"><a href="${opts.claimUrl}" style="display:inline-block;background:#1ea65c;color:#1e3043;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px">Claim my ${opts.days} free days</a></td></tr>`;
+    <tr><td style="padding:4px 32px 24px"><a href="${opts.claimUrl}" style="display:inline-block;background:#1ea65c;color:#0b0e14;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px">Claim my ${opts.days} free days</a></td></tr>`;
 
   return { subject: premiumWinbackSubject(opts.days), heading, html: emailShell(heading, inner, announcementFooter(opts.unsubUrl)) };
 }
@@ -2110,7 +2110,7 @@ export function buildPremiumRiseEmail(opts: PremiumRiseEmailOpts): { subject: st
       If you're thinking about Premium, subscribing before then keeps US$4.99 a month for as long as you stay subscribed.
       Nothing changes for anyone who already subscribes: existing subscribers are never re-priced. There is no contract, and you can cancel from your account page.
     </td></tr>
-    <tr><td style="padding:4px 32px 24px"><a href="${opts.premiumUrl}" style="display:inline-block;background:#1ea65c;color:#1e3043;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px">See Premium</a></td></tr>`;
+    <tr><td style="padding:4px 32px 24px"><a href="${opts.premiumUrl}" style="display:inline-block;background:#1ea65c;color:#0b0e14;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px">See Premium</a></td></tr>`;
   const text = [
     `${first ? `Hi ${first},` : "Hi there,"}`,
     "",
@@ -2162,7 +2162,7 @@ export async function sendNewsletterWelcomeEmail(to: string, unsubUrl: string, s
       the cards that dropped, and where the best value is across AU, US, UK, SG, CA and EU stores.
       The next edition lands this Saturday morning (Sydney time).
     </td></tr>
-    <tr><td style="padding:4px 32px 24px"><a href="${SITE_URL}/movers?utm_source=newsletter&utm_medium=email&utm_campaign=welcome" style="display:inline-block;background:#1ea65c;color:#1e3043;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px">See this week's movers</a></td></tr>`;
+    <tr><td style="padding:4px 32px 24px"><a href="${SITE_URL}/movers?utm_source=newsletter&utm_medium=email&utm_campaign=welcome" style="display:inline-block;background:#1ea65c;color:#0b0e14;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px">See this week's movers</a></td></tr>`;
   return sendEmail(to, `You're on the ${SITE_NAME} weekly Index summary`, emailShell("Welcome aboard", inner, newsletterFooter(unsubUrl)), { marketing: true, unsubUrl });
 }
 
@@ -2218,7 +2218,7 @@ export async function sendPriceReportFixedEmail(to: string, opts: PriceReportFix
       Thanks — the ${escapeHtml(what)} you reported for <strong style="color:#fff">${item}</strong> has been fixed.
       It can take up to a day to show everywhere on the site.
     </td></tr>
-    <tr><td style="padding:4px 32px 24px"><a href="${escapeHtml(opts.url)}" style="display:inline-block;background:#1ea65c;color:#1e3043;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px">See it on ${SITE_NAME}</a></td></tr>`;
+    <tr><td style="padding:4px 32px 24px"><a href="${escapeHtml(opts.url)}" style="display:inline-block;background:#1ea65c;color:#0b0e14;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px">See it on ${SITE_NAME}</a></td></tr>`;
   return sendEmail(
     to,
     `Fixed: the ${what} you reported for ${opts.itemName}`,
