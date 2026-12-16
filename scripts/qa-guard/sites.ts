@@ -122,16 +122,8 @@ export const SITES: Site[] = [
     filters: { path: "/sealed", q: "booster" },
     basket: "/tools/best-basket",
   },
-  {
-    key: "ygo",
-    name: "YGO Compare",
-    url: "https://ygocompare.com",
-    repo: "specifxx/ygocompare",
-    searches: [{ kind: "sealed", q: "booster box", expect: SEALED_WORDS }],
-    product: /^\/(card|sealed)\/[^/]+\/?$/,
-    filters: { path: "/sealed", q: "tin" },
-    basket: "/tools/best-basket",
-  },
+  // YGO Compare: merged into TCG Prices on 2026-12-09 (ygocompare.com 301s every page to its twin there), so its journeys are
+  // TCG Prices' own, checked under "tcgprices". Guarding the old host failed on the redirect (issue 934), not on a real fault.
   {
     key: "cyberpunk",
     name: "Cyberpunk Compare",
@@ -159,10 +151,13 @@ export const SITES: Site[] = [
   {
     key: "singles",
     name: "TCG Singles DB",
-    url: "https://tcgsinglesdb.com",
-    repo: "specifxx/tcgsinglesdb",
+    // Since 2026-12-08 the singles live at tcgprices.app/singles and tcgsinglesdb.com 301s there (tcgcompare's next.config.js).
+    // Checking the old host found 0 product links on every search: the results' links are tcgprices.app's, another host, and
+    // their paths carry /singles. Same journeys, the new home.
+    url: "https://tcgprices.app/singles",
+    repo: "specifxx/tcgcompare",
     searches: [{ kind: "single", q: "Charizard" }],
-    product: /^\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+\/?$/,
+    product: /^\/singles\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+\/?$/,
     searchPage: "/search?q={q}",
   },
   {
