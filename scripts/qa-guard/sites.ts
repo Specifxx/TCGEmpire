@@ -122,16 +122,8 @@ export const SITES: Site[] = [
     filters: { path: "/sealed", q: "booster" },
     basket: "/tools/best-basket",
   },
-  {
-    key: "ygo",
-    name: "YGO Compare",
-    url: "https://ygocompare.com",
-    repo: "specifxx/ygocompare",
-    searches: [{ kind: "sealed", q: "booster box", expect: SEALED_WORDS }],
-    product: /^\/(card|sealed)\/[^/]+\/?$/,
-    filters: { path: "/sealed", q: "tin" },
-    basket: "/tools/best-basket",
-  },
+  // YGO Compare: merged into TCG Prices on 2026-12-09 (ygocompare.com 301s every page to its twin there), so its journeys are
+  // TCG Prices' own, checked under "tcgprices". Guarding the old host failed on the redirect (issue 934), not on a real fault.
   {
     key: "cyberpunk",
     name: "Cyberpunk Compare",
