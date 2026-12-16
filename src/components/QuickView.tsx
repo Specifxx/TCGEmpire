@@ -32,6 +32,7 @@ import { EbayAdCarouselLive, type AdListing } from "./EbayAdCarouselLive";
 import { EbayTabs, type EbayTab } from "./EbayTabs";
 import { EbayGradedLive, type GradedRow } from "./EbayGradedLive";
 import { AffiliateDisclosure, PaidLinkTag } from "./AffiliateDisclosure";
+import { AmazonAccessories } from "./AmazonAccessories";
 import { timeAgo } from "@/lib/format";
 import { buyButtonClass, buyButtonLabel } from "./CardMarketSection";
 import { useCountry } from "./CountryProvider";
@@ -936,6 +937,10 @@ function QuickViewModal({
               </div>
             )}
             {ebaySearchUrl && ebayMkt && <AffiliateDisclosure partner="ebay" tight />}
+
+            {/* Card-care picks on Amazon (owner, 2026-12-16: "more amazon links on riftcompare quickviews"): under every buy
+                path, above the history, so the comparison stays first. Own sub-tag and surface (amazon_accessory_qv). */}
+            <AmazonAccessories pageType="quickview" placement="quickview" className="mt-4" />
 
             {/* Price history — free for everyone, right in the preview (viewer's
                 market). With <2 points (new markets still accumulating) PriceChart

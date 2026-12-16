@@ -8,8 +8,11 @@
 // Rules (lib/amazon.ts, memory "amazon-associates-rules"): each link is an exact product-name search on the market's own
 // Amazon (never a category or a bare keyword), the market's hard-coded tag, ascsubtag rc-<market>-amazon-accessory; rel
 // sponsored; a "Paid link" label and the Associates statement; NO price, rating or stock (we have no API price for these).
-// Only where Amazon converts for us (US, UK, Canada; Amazon AU converted 2.7% and DE 1% in the 30 days to 9 Dec). Never in a
-// pop-up, a quick view, a strip or the phone dock. Shown from 16 Dec 02:00 UTC, after the MTG and Dex takeover tests that read
+// Only where Amazon converts for us (US, UK, Canada; Amazon AU converted 2.7% and DE 1% in the 30 days to 9 Dec). Never in an
+// uninvited pop-up, a strip or the phone dock. Quick views carry it since 16 Dec (owner: "we need some more amazon links on
+// riftcompare quickviews"): a quick view is opened by the visitor for that product, the case Bill accepted for the Amazon row
+// on 2026-11-06 (Participation Requirements (o), products closely associated with the page). It has its own sub-tag
+// (rc-<market>-amazon-accessory-qv) and surface (amazon_accessory_qv), so its clicks read apart from the page's. Shown from 16 Dec 02:00 UTC, after the MTG and Dex takeover tests that read
 // RiftCompare as their control end. Worded as stocking stuffers until 26 Dec. Pure: tests/amazon-accessories.test.ts.
 import { amazonFor } from "./amazon";
 import type { Country } from "./country";
@@ -40,13 +43,15 @@ export const showsAccessories = (country: Country | null | undefined, now: numbe
   !!country && now >= ACCESSORY_FROM && ACCESSORY_MARKETS.has(country) && amazonFor(country) != null;
 export const accessoryXmas = (now: number = Date.now()): boolean => now < ACCESSORY_XMAS_UNTIL;
 
+export type AccessoryPlacement = "page" | "quickview";
+
 /** The tagged exact-name search for a pick on the market's Amazon, or null where the picks are not shown. */
-export function accessoryUrl(country: Country, pick: AccessoryPick, now: number = Date.now()): string | null {
+export function accessoryUrl(country: Country, pick: AccessoryPick, now: number = Date.now(), placement: AccessoryPlacement = "page"): string | null {
   const a = amazonFor(country);
   if (!a || !showsAccessories(country, now)) return null;
   const u = new URL(`https://${a.host}/s`);
   u.searchParams.set("k", pick.query);
   u.searchParams.set("tag", a.tag);
-  u.searchParams.set("ascsubtag", `rc-${country.toLowerCase()}-amazon-accessory`);
+  u.searchParams.set("ascsubtag", `rc-${country.toLowerCase()}-amazon-accessory${placement === "quickview" ? "-qv" : ""}`);
   return u.toString();
 }

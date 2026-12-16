@@ -6,24 +6,24 @@
 import { useCountryMaybe } from "./CountryProvider";
 import { OutboundLink } from "./OutboundLink";
 import { PaidLinkTag } from "./AffiliateDisclosure";
-import { ACCESSORY_PICKS, accessoryUrl, accessoryXmas, showsAccessories } from "@/lib/amazon-accessories";
+import { ACCESSORY_PICKS, accessoryUrl, accessoryXmas, showsAccessories, type AccessoryPlacement } from "@/lib/amazon-accessories";
 import { AMAZON_STATEMENT, amazonFor } from "@/lib/amazon";
 import type { Country } from "@/lib/country";
 
-export function AmazonAccessories({ pageType, kind = "single", className = "", country: fixed, now }: { pageType: "card_detail" | "sealed"; kind?: "single" | "sealed"; className?: string; country?: Country; now?: number }) {
+export function AmazonAccessories({ pageType, kind = "single", className = "", country: fixed, now, placement = "page" }: { pageType: "card_detail" | "sealed" | "quickview"; kind?: "single" | "sealed"; className?: string; country?: Country; now?: number; placement?: AccessoryPlacement }) {
   const ctx = useCountryMaybe();
   const country = fixed ?? ctx?.country ?? null;
   const at = now ?? Date.now();
   if (!country || !showsAccessories(country, at)) return null;
   const a = amazonFor(country);
   const picks = ACCESSORY_PICKS.flatMap((p) => {
-    const href = accessoryUrl(country, p, at);
+    const href = accessoryUrl(country, p, at, placement);
     return href ? [{ p, href }] : [];
   });
   if (!a || !picks.length) return null;
   const xmas = accessoryXmas(at);
   return (
-    <aside aria-label={xmas ? "Stocking stuffers for collectors" : "Protect your pulls"} className={`card-surface px-4 py-3 ${className}`} data-amazon-accessories="">
+    <aside aria-label={xmas ? "Stocking stuffers for collectors" : "Protect your pulls"} className={`card-surface px-4 py-3 ${className}`} data-amazon-accessories={placement}>
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <p className="text-sm font-semibold text-white">{xmas ? "Stocking stuffers for collectors" : kind === "single" ? "Protect this card" : "Opening it? Protect your pulls"}</p>
         <p className="text-xs text-slate-400">Sleeves, holders and binders on {a.label}</p>
@@ -38,7 +38,7 @@ export function AmazonAccessories({ pageType, kind = "single", className = "", c
               country={country}
               kind={kind}
               pageType={pageType}
-              surface="amazon_accessory"
+              surface={placement === "quickview" ? "amazon_accessory_qv" : "amazon_accessory"}
               cardId={`accessory:${p.key}`}
               className="chip min-h-10 whitespace-nowrap border border-dashed border-ink-600 text-sm text-slate-200 hover:border-brand-500 hover:bg-ink-800"
             >

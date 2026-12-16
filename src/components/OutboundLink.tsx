@@ -225,6 +225,7 @@ export function OutboundLink({
     | "amazon_search"
     | "amazon_also"
     | "amazon_accessory" // card-care picks under a card's or sealed product's price list (components/AmazonAccessories.tsx, 2026-12-14)
+    | "amazon_accessory_qv" // the same picks in the card and sealed quick views (owner, 2026-12-16)
     | "bf_drops"
     | "bf_list" // the Black Friday / Cyber Monday pages' one deal list (components/SaleDeals.tsx, owner's review 2026-11-24)
     | "bf_strip"

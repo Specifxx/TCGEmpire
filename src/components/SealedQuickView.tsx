@@ -27,6 +27,7 @@ import { amazonFor, amazonSearchUrl, amazonSellsSealed } from "@/lib/amazon";
 import { sealedPath, sealedSlug } from "@/lib/sealed-slug";
 import { AmazonLiveSlot } from "./AmazonLiveSlot";
 import { AmazonCheckRow } from "./AmazonCheckRow";
+import { AmazonAccessories } from "./AmazonAccessories";
 import Link from "next/link";
 import { TcgSaleChip } from "@/components/TcgSaleChip";
 import { applyFilter, folds, openRange } from "@/lib/row-filter";
@@ -180,6 +181,8 @@ function SealedQuickViewModal({ group, currency, onClose }: { group: SealedGroup
           {/* Price comparison — every tracked store, cheapest in-stock first */}
           <div className="p-4">
             <SealedOffers group={group} currency={currency} amazon />
+            {/* Card-care picks on Amazon, under the comparison (owner, 2026-12-16), as on the sealed page: never a pre-order. */}
+            {!isPreorderSetCode(group.setCode) && <AmazonAccessories pageType="quickview" kind="sealed" placement="quickview" className="mt-4" />}
           </div>
         </div>
     </div>
