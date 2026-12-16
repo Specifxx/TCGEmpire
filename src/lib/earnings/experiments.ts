@@ -118,6 +118,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // v1 (tcgcompare lib/xp.ts, components/ProductTile.tsx): TCG Prices' bare tile (a) vs the tile with a visible "View deals" button (b),
   // the h1 winner on DexCompare and MTG Compare (11 Dec), asked here as a test. Exposure: a page that drew a buyable tile.
   { id: "v1", area: "growth", what: 'a "View deals" button on every buyable product tile (b) vs today\'s tile (a)', sites: ["tcgprices"], event: "xp", kit: true, arms: ["a", "b"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-18", to: "2026-12-31", sequential: true },
+  // m1 (Dex/MTG lib/xp.ts, components/CompareTwo.tsx; UI pass 16 Dec): a "Compare with another product" button in the quick view (on)
+  // vs none (off). Exposure: a quick view whose prices loaded, both arms. Runs beside k1 (independent coin, same quick view).
+  { id: "m1", area: "growth", what: 'quick view "Compare with another product" side-by-side (on) vs none (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-17", to: "2026-12-30", sequential: true },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 
