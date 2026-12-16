@@ -3,6 +3,8 @@
 // "Picked for you" sheet of up to eight tagged TCGplayer or eBay tiles whose ✕ unlocks after a 5-second countdown. Mounted once in
 // the root layout through the site's own SiteTakeover (its tiles, tags and name); browser only, nothing in the server HTML, so it
 // never shifts the page's own layout. Labelled Ad, every link rel sponsored. Never Amazon.
+// Colours are literal hex (bg-[#ffffff]) on purpose: RiftCompare and OP Compare theme `white` through a CSS variable, so bg-white turns
+// dark in their light theme.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { track } from "@vercel/analytics";
@@ -217,8 +219,8 @@ export function TakeoverKit({ cfg, load }: { cfg: KitConfig; load: (store: KitSt
   return (
     <div className="fixed inset-0 z-[90] flex items-stretch justify-center text-neutral-900 sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={EBAY ? "Picked for you on eBay (ad)" : "Picked for you on TCGplayer (ad)"} data-takeover>
       <div className="absolute inset-0 bg-black/85 backdrop-blur-[4px]" aria-hidden />
-      <div ref={sheet} tabIndex={-1} className="relative flex max-h-[100dvh] w-full max-w-5xl flex-col overflow-y-auto border-t-[6px] border-t-[#1f6fe5] bg-white p-4 shadow-2xl outline-none focus-visible:ring-2 focus-visible:ring-[#1f6fe5] sm:max-h-[92vh] sm:rounded-2xl sm:p-6">
-        <div className="sticky -top-4 z-10 -mx-4 -mt-4 flex items-start gap-3 bg-white px-4 pb-2 pt-4 sm:-top-6 sm:-mx-6 sm:-mt-6 sm:px-6 sm:pt-6">
+      <div ref={sheet} tabIndex={-1} className="relative flex max-h-[100dvh] w-full max-w-5xl flex-col overflow-y-auto border-t-[6px] border-t-[#1f6fe5] bg-[#ffffff] p-4 shadow-2xl outline-none focus-visible:ring-2 focus-visible:ring-[#1f6fe5] sm:max-h-[92vh] sm:rounded-2xl sm:p-6">
+        <div className="sticky -top-4 z-10 -mx-4 -mt-4 flex items-start gap-3 bg-[#ffffff] px-4 pb-2 pt-4 sm:-top-6 sm:-mx-6 sm:-mt-6 sm:px-6 sm:pt-6">
           <div className="min-w-0 flex-1">
             <p className="flex items-center gap-2">
               <span className="rounded border border-neutral-300 px-1 text-[10px] font-semibold uppercase leading-4 tracking-wide text-neutral-500">Ad</span>
@@ -270,9 +272,9 @@ export function TakeoverKit({ cfg, load }: { cfg: KitConfig; load: (store: KitSt
               onClick={() => onPick(i)}
               onAuxClick={() => onPick(i)}
               title={t.price ? `${t.name} · ${t.price}` : t.name}
-              className="group flex h-full flex-col rounded-xl border border-neutral-200 bg-white p-2 text-neutral-900 no-underline transition-colors hover:border-[#1f6fe5]"
+              className="group flex h-full flex-col rounded-xl border border-neutral-200 bg-[#ffffff] p-2 text-neutral-900 no-underline transition-colors hover:border-[#1f6fe5]"
             >
-              <span className="relative block aspect-square w-full overflow-hidden rounded-lg bg-white">
+              <span className="relative block aspect-square w-full overflow-hidden rounded-lg bg-[#ffffff]">
                 {t.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={t.image} alt={t.name} loading={i < 4 ? "eager" : "lazy"} decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-contain p-1" />
@@ -280,12 +282,12 @@ export function TakeoverKit({ cfg, load }: { cfg: KitConfig; load: (store: KitSt
               </span>
               <span className="mt-1.5 line-clamp-2 h-8 text-xs font-semibold leading-4">{t.name}</span>
               {t.price && !EBAY ? <span className="mt-1 text-lg font-black tabular-nums">{t.price}</span> : null}
-              <span className={`${btn} mt-1.5 flex justify-center rounded-lg px-2 py-2 text-sm font-bold text-white`}>{EBAY ? "See deals on eBay" : "View on TCGplayer"}</span>
+              <span className={`${btn} mt-1.5 flex justify-center rounded-lg px-2 py-2 text-sm font-bold text-[#ffffff]`}>{EBAY ? "See deals on eBay" : "View on TCGplayer"}</span>
             </a>
           ))}
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <a href={cfg.allHref(store)} target="_blank" rel={rel} onClick={() => onPick(-1)} onAuxClick={() => onPick(-1)} className={`${btn} rounded-lg px-5 py-2.5 text-base font-bold text-white no-underline`}>
+          <a href={cfg.allHref(store)} target="_blank" rel={rel} onClick={() => onPick(-1)} onAuxClick={() => onPick(-1)} className={`${btn} rounded-lg px-5 py-2.5 text-base font-bold text-[#ffffff] no-underline`}>
             {EBAY ? `Shop all ${cfg.what} on eBay →` : `Shop all ${cfg.what} on TCGplayer →`}
           </a>
           <button type="button" onClick={() => close("no-thanks")} disabled={locked} className="text-sm font-semibold text-neutral-600 underline-offset-2 enabled:hover:text-neutral-900 enabled:hover:underline disabled:cursor-wait">
