@@ -28414,6 +28414,17 @@ gives back that low-risk first step without giving Premium away.
 - **Not yet on the sister Premium pages** (Dex, MTG, TCG Prices and the rest) or the checkout-recovery email; ported next.
 - **Read.** Refund requests in the inbox and checkout-to-paid rate on 25 Jan 2027 (Premium growth checkpoint). If refunds pass a
   quarter of new payers, bring it back to the owner.
+
+## 2026-12-16: Packages placed by hand (Pullstar), and Princess Poro signed
+
+Pullstar (ANSWER AI LAB, an iPhone collection app) asked for a featured placement and wanted to pay by invoice or PayPal,
+not a card checkout. Bill: "the partnership with pullstar sounds awesome", "happy to go with their form of payment", and
+include DexCompare. Offered: Bronze on DexCompare + the TCG Prices group (scopes dex + small5), US only, four free weeks,
+then US$171 per four weeks (founding 25% off the US$228 list). An app is not a store, so the Store spotlight (which shows
+only where the store has stock) does not fit; the package sponsor box does. The admin route gains `grant_package`
+(`validatePackageGrant`, `grantPackage`): an approved package row with no Stripe call and no email, `amountCents` 0 for
+free weeks or the invoiced amount once paid. Two scopes are two rows. Princess Poro (TikTok, RiftCompare) said yes with
+PayPal on 14 Dec: CREATOR_DEALS [princessporo] from 16 Dec, default terms.
 ## 2026-12-16: eBay singles get a low-price guard against the card's own reference
 
 Reported through the inbox: Ziggs, Hexplosives Expert (RAD 169*/167, Signature) showed eBay AU at A$159.70 while every AU store
