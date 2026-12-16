@@ -18,7 +18,7 @@ export function GiveawayAdminAction({ giveaway, action, label }: { giveaway: str
       const j = (await r.json().catch(() => ({}))) as { error?: string; did?: string; ticket?: number; winner?: string };
       if (!r.ok) setMsg(j.error ?? "Failed.");
       else {
-        setMsg(j.did === "drawn" || j.did === "redrawn" ? `Drawn: ticket #${j.ticket}. Reloading…` : `Done: ${j.did}. Reloading…`);
+        setMsg(j.did === "drawn" ? `Drawn: ticket #${j.ticket}. Reloading…` : `Done: ${j.did}. Reloading…`);
         setTimeout(() => window.location.reload(), 1200);
       }
     } catch {

@@ -61,7 +61,6 @@ export interface Giveaway {
   opensAt: string; // ISO
   closesAt: string; // ISO
   drawOn: string; // human date
-  claimDays: number;
   /**
    * How check-ins score (lib/streak.ts). "flat": CHECKIN_POINTS a day, the rule the December 2026 rounds opened with and keep
    * to their close (a published rule is never changed mid-round). "streak" (the default for every later round, owner
@@ -123,7 +122,6 @@ export const GIVEAWAYS: Giveaway[] = [
     opensAt: "2026-11-18T00:00:00Z",
     closesAt: DEC_CLOSE,
     drawOn: "15 December 2026",
-    claimDays: 14,
     checkinRule: "flat",
     bonusPoints: 40,
   },
@@ -139,7 +137,6 @@ export const GIVEAWAYS: Giveaway[] = [
     opensAt: DEC_OPEN_SISTERS,
     closesAt: DEC_CLOSE,
     drawOn: "15 December 2026",
-    claimDays: 14,
     checkinRule: "flat",
     bonusPoints: 40,
   },
@@ -155,7 +152,6 @@ export const GIVEAWAYS: Giveaway[] = [
     opensAt: DEC_OPEN_SISTERS,
     closesAt: DEC_CLOSE,
     drawOn: "15 December 2026",
-    claimDays: 14,
     checkinRule: "flat",
     bonusPoints: 40,
   },
@@ -171,7 +167,6 @@ export const GIVEAWAYS: Giveaway[] = [
     opensAt: DEC_OPEN_SISTERS,
     closesAt: DEC_CLOSE,
     drawOn: "15 December 2026",
-    claimDays: 14,
     checkinRule: "flat",
     bonusPoints: 40,
   },
@@ -187,7 +182,6 @@ export const GIVEAWAYS: Giveaway[] = [
     opensAt: DEC_OPEN_SISTERS,
     closesAt: DEC_CLOSE,
     drawOn: "15 December 2026",
-    claimDays: 14,
     checkinRule: "flat",
     bonusPoints: 40,
   },
@@ -206,7 +200,6 @@ export const GIVEAWAYS: Giveaway[] = [
     opensAt: "2026-11-26T00:00:00Z",
     closesAt: DEC_CLOSE,
     drawOn: "15 December 2026",
-    claimDays: 14,
     checkinRule: "flat",
     bonusPoints: 40,
   },
@@ -229,7 +222,6 @@ export const GIVEAWAYS: Giveaway[] = [
     opensAt: NEXT_OPEN,
     closesAt: NEXT_CLOSE,
     drawOn: "15 February 2027",
-    claimDays: 14,
   },
   {
     key: "dex-charizard-ex-2027-02",
@@ -243,7 +235,6 @@ export const GIVEAWAYS: Giveaway[] = [
     opensAt: NEXT_OPEN,
     closesAt: NEXT_CLOSE,
     drawOn: "15 February 2027",
-    claimDays: 14,
   },
   {
     key: "mtg-birds-of-paradise-2027-02",
@@ -257,7 +248,6 @@ export const GIVEAWAYS: Giveaway[] = [
     opensAt: NEXT_OPEN,
     closesAt: NEXT_CLOSE,
     drawOn: "15 February 2027",
-    claimDays: 14,
   },
   // Next rounds only for Dex Compare and MTG Compare (owner, 2026-12-03). TCG Prices, YGO Compare and OP Compare run no next round; their current round still draws and shows its winner.
 ];
@@ -302,36 +292,38 @@ export function sydneyDate(iso: string | number | Date): string {
   return new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", day: "numeric", month: "long", year: "numeric" }).format(new Date(iso));
 }
 
-/** How many redraws the rules promise after the first draw: a prize nobody claims moves to the next winner, twice at most. */
-export const MAX_REDRAWS = 2;
 /** Days before the claim deadline when the winner gets a reminder email (the second is the last call). */
 export const CLAIM_REMINDER_DAYS = [7, 2] as const;
+/**
+ * The claim window is two months from the draw (owner, 2026-12-16). A winner who has not claimed by then loses the window and the
+ * prize expires. We never draw a new winner: a new winner could look like a scam to visitors, and a prize nobody collects saves
+ * postage. After the window we may still send the prize, at our discretion and with no guarantee (the rules say so).
+ */
+export const CLAIM_MONTHS = 2;
+
+/** When a claim window closes for a draw made at `drawnAt`: two calendar months later (UTC). */
+export function claimDeadline(drawnAt: Date | number | string): Date {
+  const d = new Date(drawnAt);
+  d.setUTCMonth(d.getUTCMonth() + CLAIM_MONTHS);
+  return d;
+}
 
 /**
  * The winner timeline the rules page and the terms show, in order, built from the round's own dates so it never goes stale.
- * Draw day is the day after the close (the draw runs every six hours and waits for drand's round at the close); each claim window
- * is `claimDays` from the email, so the dates are "about": the email carries the exact deadline.
+ * Draw day is the day after the close (the draw runs every six hours and waits for drand's round at the close); the claim
+ * window is two months from the draw, so the dates are "about": the winner's email carries the exact deadline.
  */
-export function winnerTimeline(g: Pick<Giveaway, "closesAt" | "claimDays" | "drawOn">): { when: string; what: string }[] {
-  const closes = Date.parse(g.closesAt);
-  const drawDay = closes + 86_400_000; // the 15th, the day after the 14th at 23:59 Sydney
-  const win = g.claimDays * 86_400_000;
-  const out = [
+export function winnerTimeline(g: Pick<Giveaway, "closesAt" | "drawOn">): { when: string; what: string }[] {
+  const drawDay = new Date(Date.parse(g.closesAt) + 86_400_000); // the 15th, the day after the 14th at 23:59 Sydney
+  return [
     { when: sydneyDateTime(g.closesAt), what: "Entries close. Points stop counting." },
     { when: `${g.drawOn}`, what: "The draw runs from drand's public random number and the winner is announced in the Winners spotlight (public name and ticket only)." },
     { when: "Within hours of the draw", what: "We email the winner a private claim link. They confirm their email, choose how their name shows, and send a postal address." },
+    {
+      when: `About ${sydneyDate(claimDeadline(drawDay))}`,
+      what: `Claim deadline, two months after the draw. We remind the winner ${CLAIM_REMINDER_DAYS.map((d) => `${d} days`).join(" and ")} before. No claim by then and the prize expires. We do not draw another winner.`,
+    },
   ];
-  for (let i = 0; i <= MAX_REDRAWS; i++) {
-    const by = drawDay + win * (i + 1);
-    out.push({
-      when: `About ${sydneyDate(by)}`,
-      what:
-        i < MAX_REDRAWS
-          ? `${i === 0 ? "Claim deadline" : `Redraw ${i} deadline`}. We remind the winner ${CLAIM_REMINDER_DAYS.map((d) => `${d} days`).join(" and ")} before. No reply by then and the prize passes to a new winner, drawn the same public way and emailed straight away.`
-          : "Final deadline. If the last winner has not claimed, the prize is not awarded and we say so on the giveaway page.",
-    });
-  }
-  return out;
 }
 
 /** How often a new round opens (owner, 2026-11-22). */
@@ -450,7 +442,7 @@ export const IG_SHARE_POINTS = 60;
  * Following @tcgprices.app on Instagram (owner, 2026-12-15: "following us on Instagram gives you 2 times the value"): 20, once a round.
  * Instagram gives no way to read who follows an account, so this is honest self-attestation: the entrant types their handle, one handle
  * gives its points to one entry a round, and the winner's handle is checked by hand in the account's follower list before the prize is
- * posted (not following = the win is redrawn). Stored as a GiveawayShare row of kind "follow" (no new table).
+ * posted (not following = the win is not awarded). Stored as a GiveawayShare row of kind "follow" (no new table).
  */
 export const IG_FOLLOW_POINTS = 20;
 export const OUR_INSTAGRAM = "tcgprices.app";

@@ -2,7 +2,7 @@
 // scripts/discord-giveaways.ts reads the room and the public winners list and does what this plans, once a day:
 //
 //   - one board message that lists every open giveaway, kept up to date by editing it (never a new post a day)
-//   - one announcement when a round opens, one last-day call, one winner post per draw (a redraw gets its own)
+//   - one announcement when a round opens, one last-day call, one winner post per draw (there are no redraws)
 //
 // Each post ends with an invisible-ish marker line (-# gw:<what>:<key>) so a post is never made twice, whatever the schedule.
 // Winners are shown exactly as the public Winners spotlight shows them (their chosen name, country, ticket, drand round): never an

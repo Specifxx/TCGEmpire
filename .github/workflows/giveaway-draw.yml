@@ -1,7 +1,7 @@
 name: Giveaway draws
 
 # Every six hours: draws each closed giveaway once drand's round for its close is out, emails the winner a claim link and the
-# owner who won, and redraws a prize left unclaimed past its claim date (lib/giveaway-run.ts, DECISIONS.md 2026-11-22). The work
+# owner who won, and expires a prize left unclaimed past its two-month claim window (no redraws) (lib/giveaway-run.ts, DECISIONS.md 2026-11-22). The work
 # runs ON VERCEL (/api/cron/giveaway-draw), where the mail key and database live; this job only calls it with CRON_SECRET.
 
 on:

@@ -213,8 +213,7 @@ test("a star friend (Premium, or the same free check-ins) is worth 100, never mo
 });
 
 // ---- Next rounds, winners spotlight, winner timeline (owner, 2026-12-03) ----
-import { currentGiveaway, nextGiveawayFor, lastClosedGiveawayFor, NEXT_TEASERS, winnerTimeline, sydneyDateTime, MAX_REDRAWS, CLAIM_REMINDER_DAYS } from "../src/lib/giveaway";
-import { MAX_ATTEMPTS } from "../src/lib/giveaway-run";
+import { currentGiveaway, nextGiveawayFor, lastClosedGiveawayFor, NEXT_TEASERS, winnerTimeline, sydneyDateTime, CLAIM_REMINDER_DAYS, claimDeadline } from "../src/lib/giveaway";
 
 test("the next round opens the moment December closes, and no site has two open at once", () => {
   const dec = new Date("2026-12-10T00:00:00Z");
@@ -256,11 +255,11 @@ test("winner timeline names real dates and the fallback", () => {
   const t = winnerTimeline(GIVEAWAYS[0]);
   assert.equal(t[0].when, "14 December 2026, 11:59 pm");
   assert.match(t[1].what, /drand/);
-  assert.equal(t.length, 3 + MAX_REDRAWS + 1);
-  assert.match(t[3].when, /29 December 2026/);
-  assert.match(t[4].what, /passes to a new winner/);
-  assert.match(t[t.length - 1].what, /not awarded/);
-  assert.equal(MAX_ATTEMPTS, MAX_REDRAWS + 1, "the rules' redraw count matches the draw runner");
+  assert.equal(t.length, 4);
+  assert.match(t[3].when, /15 February 2027/);
+  assert.match(t[3].what, /prize expires/);
+  assert.match(t[3].what, /do not draw another winner/);
+  assert.equal(claimDeadline(new Date("2026-12-15T00:30:00Z")).toISOString(), "2027-02-15T00:30:00.000Z");
   assert.deepEqual([...CLAIM_REMINDER_DAYS], [7, 2]);
   assert.equal(sydneyDateTime("2027-02-14T12:59:59Z"), "14 February 2027, 11:59 pm");
 });
@@ -269,11 +268,12 @@ test("the rules page and terms state the deadline, the reminder and the fallback
   const page = readFileSync("src/app/giveaway/page.tsx", "utf8");
   assert.match(page, /Winners spotlight/);
   assert.match(page, /What happens when it closes/);
-  assert.match(page, /passes to a new winner|draw again automatically/);
+  assert.match(page, /the prize expires/);
+  assert.doesNotMatch(page, /redraw/i);
   const terms = readFileSync("src/app/terms/page.tsx", "utf8");
   assert.match(terms, /Prize giveaways/);
-  assert.match(terms, /14 days from that email/);
-  assert.match(terms, /redraws/);
+  assert.match(terms, /two months from the draw/);
+  assert.doesNotMatch(terms, /redraw/i);
 });
 
 test("the public winners data never carries an email, id or address", () => {
