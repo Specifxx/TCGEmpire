@@ -66,7 +66,9 @@ jobs:
 
     services:
       postgres:
-        image: postgres:16
+        # The same official image from AWS's public mirror: Docker Hub refused the anonymous pull on
+        # 16 Dec 2026 (429, then an auth error) and failed every CI build at "Initialize containers".
+        image: public.ecr.aws/docker/library/postgres:16
         env:
           # Not a secret: a throwaway container that lives for this job only
           # and is reachable only from this runner.
