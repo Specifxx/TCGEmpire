@@ -16,6 +16,7 @@ import {
   type PremiumTierKey,
 } from "./site";
 import { premiumStartHref } from "./premium-start";
+import { MONEY_BACK_DAYS, MONEY_BACK_LINE } from "./premium-plan-copy";
 import { PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS } from "./trial-config";
 import { DECK_WATCH_LIMIT, PLUS_TARGET_ALERT_LIMIT, SEALED_CHECK_CADENCE, SEALED_WATCH_LIMIT_PLUS } from "./alert-limits";
 
@@ -1411,6 +1412,9 @@ const CHECKOUT_RECOVERY_TOOLS = [
 /** The one-off passes (Bill, 2026-12-11): the low-commitment step now that no plan has a trial. Never renews. */
 export const RECOVERY_PASS_LINE = "A one-off Day Pass is US$0.99 (a Week Pass US$2.99), and it never renews.";
 
+/** Bill, 2026-12-16 (TCGEmpire PR 1037): the first monthly or yearly payment is refundable for 30 days, once per account; passes are not. */
+export const RECOVERY_MONEY_BACK = `Your first monthly or yearly payment comes with a ${MONEY_BACK_LINE}: email us within ${MONEY_BACK_DAYS} days for a full refund.`;
+
 function checkoutRecoveryFooter(name: string): string {
   return `<tr><td style="padding:16px 32px 26px;border-top:1px solid #233047;font-size:12px;color:#6b7585">
     You're getting this once because you started RiftCompare ${name} checkout. We won't send it again.<br/>
@@ -1453,7 +1457,7 @@ export function buildCheckoutRecoveryEmail(
       : "Premium shows every deal and works out the cheapest way to buy a whole want-list or decklist, postage included.";
   const inner = `
     <tr><td style="padding:8px 32px 4px;font-size:14px;line-height:1.6;color:#b8c0cc">
-      You started signing up for RiftCompare ${name} but didn't finish checkout. ${trialLine} ${bothPitch} ${otherPlan}
+      You started signing up for RiftCompare ${name} but didn't finish checkout. ${trialLine} ${RECOVERY_MONEY_BACK} ${bothPitch} ${otherPlan}
     </td></tr>
     <tr><td style="padding:4px 32px 8px;font-size:14px;line-height:1.6;color:#b8c0cc">
       <ul style="margin:8px 0;padding-left:20px;color:#e6ebf2">${toolList}</ul>

@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildCheckoutRecoveryEmail, MARKETING_ALLOWED, RECOVERY_PASS_LINE } from "../src/lib/email";
+import { buildCheckoutRecoveryEmail, MARKETING_ALLOWED, RECOVERY_MONEY_BACK, RECOVERY_PASS_LINE } from "../src/lib/email";
 
 const read = (p: string) => readFileSync(p, "utf8");
 
@@ -36,4 +36,12 @@ test("the daily job exists, fails closed without its secret, and the ops monitor
   assert.match(wf, /api\/cron\/premium-checkout-recovery/);
   assert.match(wf, /CRON_SECRET is not set/);
   assert.match(read("src/lib/ops/checks.ts"), /premium-checkout-recovery\.yml/);
+});
+
+test("the email states the 30-day money-back guarantee on the plan, not the passes (Bill, 2026-12-16)", () => {
+  const e = buildCheckoutRecoveryEmail(0, "US$4.99/month", "premium", 0);
+  assert.ok(e.html.includes(RECOVERY_MONEY_BACK));
+  assert.match(RECOVERY_MONEY_BACK, /30-day money-back guarantee/);
+  assert.match(RECOVERY_MONEY_BACK, /first monthly or yearly payment/);
+  assert.doesNotMatch(RECOVERY_PASS_LINE, /money-back|refund/);
 });
