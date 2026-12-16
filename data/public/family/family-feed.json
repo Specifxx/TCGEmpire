@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-16T10:43:35.629Z",
+ "generatedAt": "2026-12-16T19:19:24.242Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -65,7 +65,7 @@
    "currency": "AUD",
    "store": "Groovy Collectables",
    "image": "https://cdn.shopify.com/s/files/1/0727/7553/2770/files/697971.jpg?v=1784773667",
-   "refCents": 5497,
+   "refCents": 5495,
    "refLabel": "median store price",
    "savingPct": 36
   },
@@ -158,9 +158,9 @@
    "currency": "CAD",
    "store": "Let's Play! Cards and Games",
    "image": "https://cdn.shopify.com/s/files/1/0327/1016/4618/files/raw_6d171276-5129-4dca-8c31-f68a469fb880.png?v=1770835313",
-   "refCents": 4130,
+   "refCents": 4139,
    "refLabel": "median store price",
-   "savingPct": 44
+   "savingPct": 45
   },
   {
    "kind": "deal",
@@ -336,9 +336,9 @@
    "currency": "EUR",
    "store": "Cardgazer TCG",
    "image": "https://cdn.shopify.com/s/files/1/0882/3249/3387/files/riftbound_radiance_showdown_deck.webp?v=1790765183",
-   "refCents": 3158,
+   "refCents": 3104,
    "refLabel": "median store price",
-   "savingPct": 37
+   "savingPct": 36
   },
   {
    "kind": "preorder",
