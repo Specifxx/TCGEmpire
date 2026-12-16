@@ -8,6 +8,9 @@
  */
 import { prisma } from "../src/lib/db";
 import { NOT_SEED_WHERE } from "../src/lib/premium";
+import { GIVEAWAYS } from "../src/lib/giveaway";
+import { giveawayEntrants } from "../src/lib/giveaway-server";
+import { isAdminEmail } from "../src/lib/admin-emails";
 
 const DAY = 86_400_000;
 const ago = (d: number) => new Date(Date.now() - d * DAY);
@@ -50,6 +53,18 @@ async function main() {
     };
   });
   out["weeklyUsage.active7d.split"] = act7;
+  // Giveaway entrants (the biggest sign-up source): does a watch keep them using the sites after they enter? Per round that has
+  // opened: entrants, entrants holding a watch/alert, and how many of each group used a site in the last 7 days.
+  for (const g of GIVEAWAYS.filter((x) => Date.parse(x.opensAt) <= Date.now())) {
+    const r = await safe(`gw:${g.key}`, async () => {
+      const all = (await giveawayEntrants(g, isAdminEmail)).filter((e) => !e.admin);
+      const act = (e: (typeof all)[number]) => !!e.lastActiveAt && e.lastActiveAt.getTime() >= ago(7).getTime();
+      const w = all.filter((e) => e.watches > 0);
+      const nw = all.filter((e) => e.watches === 0);
+      return { entrants: all.length, withWatch: w.length, active7dWithWatch: w.filter(act).length, active7dNoWatch: nw.filter(act).length };
+    });
+    out[`giveaway.${g.key}`] = r;
+  }
   out["accounts.activeDays>=2"] = await u({ activeDays: { gte: 2 } });
   out["accounts.activeDays>=5"] = await u({ activeDays: { gte: 5 } });
   // Of accounts created 8-37 days ago: how many were active again 7+ days after sign-up.
