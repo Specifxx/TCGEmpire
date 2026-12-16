@@ -13,4 +13,5 @@ test("discord-say: text only, no pings, short, game rooms published", () => {
   assert.equal(checkText("x".repeat(1801)).ok, false);
   assert.equal(ROOMS.riftbound.publish, true);
   assert.equal(ROOMS.announcements.publish, false);
+  assert.equal(ROOMS.giveaways.publish, false);
 });

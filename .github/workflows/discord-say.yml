@@ -10,7 +10,7 @@ on:
         description: "Hub room"
         required: true
         type: choice
-        options: [riftbound, announcements, pokemon, one-piece, magic, lorcana, yugioh, more-tcgs]
+        options: [riftbound, announcements, giveaways, pokemon, one-piece, magic, lorcana, yugioh, more-tcgs]
       text:
         description: "The post (\\n for a new line; no pings)"
         required: true
