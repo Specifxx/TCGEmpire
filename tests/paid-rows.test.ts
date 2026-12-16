@@ -17,15 +17,15 @@ function walk(d: string, out: string[] = []): string[] {
 }
 const files = walk(root).map((p) => ({ p, s: readFileSync(p, "utf8") }));
 
-test("Fetch TCG is a paid row now (owner, 2026-12-14): pinned with the marketplaces, Ad tag, referral link, never Cheapest", () => {
+test("Fetch TCG is a paid row (owner, 2026-12-14), unpinned until it earns (2026-12-16, FETCH_PINNED): when pinned it sits with the marketplaces; Ad tag, referral link, never Cheapest", () => {
   const card = files.find((f) => f.p.endsWith("components/CardMarketSection.tsx"))!.s;
   const fn = card.slice(card.indexOf("const renderFetchRow"), card.indexOf("const fetchItems"));
   assert.match(fn, />Ad</);
   assert.match(fn, /affiliateUrl\(r\.url, "fetchtcg"/);
-  assert.match(fn, /surface="table_pinned"/);
+  assert.match(fn, /FETCH_PINNED \? "table_pinned" : "table"/);
   assert.doesNotMatch(fn, /BestPriceTag|>\s*Cheapest\s*</);
   // Inside the marketplaces block, never sorted among the stores.
-  assert.match(card, /\{fetchItems\.map\(\(x\) => x\.node\)\}\n\s*<\/ul>/);
+  assert.match(card, /\{FETCH_PINNED && fetchItems\.map\(\(x\) => x\.node\)\}\n\s*<\/ul>/);
   assert.doesNotMatch(card, /\.\.\.fetchItems\]/);
   const qv = files.find((f) => f.p.endsWith("components/QuickView.tsx"))!.s;
   assert.match(qv, /\{ fetch: true as const \}/);
