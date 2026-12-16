@@ -28293,3 +28293,11 @@ Bill, 2026-12-16: "work iteratively to improve the website until we are at 95% w
   here, else the mix) and the subject on that site's biggest drop. Rows are only reordered, never added, removed or reworded. Both arms
   keep the issue tag; each also carries `weekly-drop-<issue>-lf1-lead|mix`, and `weeklyDropReport` prints delivered, opens and clicks per
   arm. Read after two full issues (W52 and W53): ship lead to everyone if its unique click rate is clearly higher, else remove the code.
+
+## 2026-12-16: "Pick one to watch" goes to each week's new accounts automatically
+
+Weekly usage thread. The watch-starter email (2026-12-11) was dispatch-only: 750 went out 11-16 Dec to the backlog and 10 of the first
+600 set up a watch within days. About 100 accounts sign up a week and most set up nothing, so `watch-starter-send.yml` now also runs
+every Monday 12:05 UTC, mode send, at most 80, from 28 Dec 2026 (Brevo's free 300 a day is used by the Christmas and giveaway emails
+until 26 Dec; Monday is free of the weekly price-drop email). Same audience rules: 3+ days old, watching nothing, never sent it. Ops
+check "Watch starter email (weekly)" goes red after 8 days without a run.

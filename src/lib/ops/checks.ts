@@ -513,6 +513,8 @@ export const JOBS: { file: string; title: string; staleH: number; scheduledSince
   // Wednesday to Sunday (2026-12-03): the weekly price-drop email (lib/weekly-drop.ts). Live since 2026-12-12 unless WEEKLY_DROP_LIVE is set to "off".
   // Idle Monday and Tuesday, so the longest gap is Sunday 22:17 to Wednesday 22:17 (72 hours).
   { file: "weekly-drop.yml", title: "Weekly price-drop email job", staleH: 80, scheduledSince: "2026-12-04T00:00:00Z" },
+  // Mondays 12:05 UTC (2026-12-16, weekly usage): "Pick one to watch" for the week's new accounts (lib/watch-starter.ts).
+  { file: "watch-starter-send.yml", title: "Watch starter email (weekly)", staleH: 8 * 24, scheduledSince: "2026-12-21T12:05:00Z" },
 ];
 
 export async function scheduledJobs(d: OpsDeps): Promise<CheckResult[]> {
