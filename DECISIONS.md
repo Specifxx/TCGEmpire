@@ -28301,3 +28301,12 @@ Weekly usage thread. The watch-starter email (2026-12-11) was dispatch-only: 750
 every Monday 12:05 UTC, mode send, at most 80, from 28 Dec 2026 (Brevo's free 300 a day is used by the Christmas and giveaway emails
 until 26 Dec; Monday is free of the weekly price-drop email). Same audience rules: 3+ days old, watching nothing, never sent it. Ops
 check "Watch starter email (weekly)" goes red after 8 days without a run.
+
+## 2026-12-16: Sister sign-ins slide instead of expiring on day 60
+
+A sister session token (Dex, MTG, TCG Prices and the rest) was fixed at 60 days with no renewal, so a member using a sister site
+every day was signed out silently on day 60: the sister drops a token the status check refuses, and the member stops counting as
+active (weekly usage thread) and loses one-tap watches. Now `/api/sister-premium/status`, after verifying the token for its own
+site and address, returns a fresh 60-day `token` when the stored one is over `PREMIUM_RENEW_AFTER_DAYS` (7) old
+(`sessionNeedsRenewal`, lib/sister-premium.ts). Dex, MTG and TCG Prices keep it (their `refreshPremium`); the other sisters ignore
+the field and keep today's behaviour until they are ported. Nothing else renews a session.

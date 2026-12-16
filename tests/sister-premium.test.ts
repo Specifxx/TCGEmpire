@@ -120,3 +120,16 @@ test("backing out restores the chosen plan on the same sister site", () => {
   assert.ok(pass.includes('cancelUrl: `${site.url}/premium?plan=passes`'));
   for (const source of [sub, pass]) assert.ok(source.includes('`${site.url}/premium?welcome=1`'));
 });
+
+test("a sister session slides: a verified token over a week old is renewed by the status route, a fresh one is not", async () => {
+  const { sessionNeedsRenewal, PREMIUM_RENEW_AFTER_DAYS } = await import("../src/lib/sister-premium");
+  const dex = premiumSite("dex")!;
+  const token = await signPremiumSession(dex, "a@b.co");
+  assert.equal(sessionNeedsRenewal(token), false);
+  assert.equal(sessionNeedsRenewal(token, Date.now() + (PREMIUM_RENEW_AFTER_DAYS + 1) * 86_400_000), true);
+  assert.equal(sessionNeedsRenewal("not.a.token"), false);
+  const s = read("src/app/api/sister-premium/status/route.ts");
+  // Renewal happens only after verifyPremiumSession accepted the token, for the same site and address.
+  assert.ok(s.indexOf("verifyPremiumSession(body?.token, site)") < s.indexOf("sessionNeedsRenewal("));
+  assert.match(s, /signPremiumSession\(site, email\)/);
+});
