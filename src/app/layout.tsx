@@ -10,6 +10,7 @@ import "@/components/cart/cart-drawer.css";
 import { Navbar } from "@/components/Navbar";
 import { PhoneDockAds } from "@/components/PhoneDockAds";
 import { GutterAds } from "@/components/GutterAds";
+import { SiteTakeover } from "@/components/SiteTakeover";
 import { BottomNav } from "@/components/BottomNav";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme-shared";
 import { CHRISTMAS_FESTIVE_LAYER, SEASON_BOOT_SCRIPT } from "@/lib/season";
@@ -458,6 +459,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   {/* The gutter column (owner, 2026-11-25): a labelled TCGplayer column in the empty right side of a wide window (1440px+). */}
                   <GutterAds />
                 </div>
+                {/* The takeover pop-up (owner, 2026-12-16): browser only, never Premium (SiteTakeover.tsx, lib/takeover-kit.ts). */}
+                <SiteTakeover />
                 <PriceAlertModal providers={enabledProviders()} />
                 {/* No uninvited Premium or sign-up prompt anywhere (owner, 2026-11-03:
                     "get rid of all the sliders regarding the premium and the
