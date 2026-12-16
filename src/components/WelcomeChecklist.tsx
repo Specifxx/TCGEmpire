@@ -223,7 +223,7 @@ export function WelcomeChecklist({ picks = [] }: { picks?: WelcomePick[] } = {})
                           >
                             {p.image ? (
                               // eslint-disable-next-line @next/next/no-img-element
-                              <img src={p.image} alt="" width={20} height={28} loading="lazy" className="h-7 w-5 rounded-sm object-cover" />
+                              <img src={p.image} alt="" aria-hidden="true" width={20} height={28} loading="lazy" className="h-7 w-5 rounded-sm object-cover" />
                             ) : null}
                             <span>Watch {p.name}</span>
                           </button>
