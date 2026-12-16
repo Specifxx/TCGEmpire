@@ -28461,3 +28461,10 @@ account after the watch is set (upsert, never fails the page), and every watch-s
 and `sentNowWatching` (accounts already emailed that now watch, alert or collect anything, any route), which also
 measures the batches sent before this change. Read it with a dry run of `watch-starter-send.yml`. The win-back email
 to dormant accounts waits for this number.
+
+## 2026-12-17 — US buy row dropped
+
+The "Cheapest in the US now" row (2026-11-30, "US buy row, 50/50 from 3 Dec") ran 3–16 Dec on the home page, blog posts and
+Hot 40 snapshots. US visitors exposed: row 779, off 766. Visitors with any outbound click: row 28 (3.6%), off 36 (4.7%); z = −1.1,
+p ≈ 0.27. No sign the row helps, and the point estimate is worse, so per the test's own note it is dropped: the component, its
+picker and its `us_row` surface are deleted. The set pages' US buyer's read (same date) is a separate change and stays.
