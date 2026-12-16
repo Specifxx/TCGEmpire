@@ -59,3 +59,18 @@ test("an owner's package grant: a known scope and tier, clean text and links, wh
   const paid = validatePackageGrant({ ...g, scope: "small5", amountCents: 7_900 });
   assert.ok(paid.ok && paid.g.amountCents === 7_900 && paid.g.scope === "small5");
 });
+
+test("packages can be offered by Stripe pay link (owner, 2026-12-16)", async () => {
+  const { readFileSync } = await import("node:fs");
+  const route = readFileSync("src/app/api/admin/sister-ads/route.ts", "utf8");
+  assert.match(route, /action === "offer_package"/);
+  assert.match(route, /amountCents <= 0\) return NextResponse\.json\(\{ error: "A pay link needs an amount/);
+  const pay = readFileSync("src/app/api/sister-ads/pay/route.ts", "utf8");
+  assert.match(pay, /offerCheckout/);
+  assert.match(pay, /no-store/);
+  const server = readFileSync("src/lib/sister-ads/server.ts", "utf8");
+  // The card is only held at Checkout; one open offer per buyer and scope; paid weeks follow the free ones.
+  assert.match(server, /capture_method: "manual"/);
+  assert.match(server, /status: \{ in: \["offered", "awaiting_payment"\] \} \}, orderBy/);
+  assert.match(server, /sameBuyer/);
+});

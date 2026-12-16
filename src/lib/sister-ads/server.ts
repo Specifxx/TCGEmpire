@@ -7,7 +7,7 @@ import { notifyOwnerBounded } from "../ops/notify-owner";
 import { sisterSite } from "../sister-alerts/sites";
 import { WEEK_MS, WEEK_PRICE_CENTS, amountFor, startFor, type AdInput, type AdRegion, type PublicAd } from "./core";
 import { OWNER_GRANTS, RENEWAL_NOTICE_DAYS, SPOTLIGHT, SPOTLIGHT_SITE_NAMES, SPOTLIGHT_PRICE_CENTS, spotlightPriceCents, usdText, SPOTLIGHT_WEEKS, foldStoreTraffic, isSpotlightSite, monthKey, storeClickKey, storeOrdersKey, storeSalesKey, type StoreTraffic, renewalsDue, spotlightStart, urlIsStore, type SpotlightApplication, type PublicSpotlight, type SpotlightInput } from "./spotlight";
-import { PACKAGE_WEEKS, TIER_INFO, adSite, packagePrice, scope as scopeOf, scopesCovering, usd, type Enquiry, type PackageGrant, type ScopeKey, type Tier } from "./packages";
+import { PACKAGE_WEEKS, TIERS, TIER_INFO, adSite, packagePrice, scope as scopeOf, scopesCovering, usd, type Enquiry, type PackageGrant, type ScopeKey, type Tier } from "./packages";
 
 /** A site an ad can be ordered from or drawn on: a sister site, or RiftCompare / OP Compare (packages.ts). */
 function siteOf(key: string): { key: string; name: string; url: string } | null {
@@ -82,14 +82,14 @@ export async function adPaid(session: Stripe.Checkout.Session): Promise<void> {
     // A Store spotlight's pay link can be opened twice at the same moment and both Checkouts paid, or paid in the moment the
     // offer is withdrawn. The order keeps the hold it recorded; any other hold is released here, so the store never has two
     // holds for one month or a hold for a withdrawn offer. (A redelivered event carries the recorded hold and is left alone.)
-    const held = await prisma.sisterAd.findUnique({ where: { id }, select: { tier: true, paymentIntentId: true } });
-    if (pi && held?.tier === SPOTLIGHT && held.paymentIntentId !== pi) await stripe().paymentIntents.cancel(pi).catch((e) => console.error("[sister-ads] second spotlight hold not released", id, e));
+    const held = await prisma.sisterAd.findUnique({ where: { id }, select: { tier: true, scope: true, paymentIntentId: true } });
+    if (pi && held && isPayLinkRow(held) && held.paymentIntentId !== pi) await stripe().paymentIntents.cancel(pi).catch((e) => console.error("[sister-ads] second spotlight hold not released", id, e));
     return;
   }
   const ad = await prisma.sisterAd.findUnique({ where: { id }, select: { site: true, title: true, weeks: true, destUrl: true, email: true, tier: true, scope: true, amountCents: true, stripeSessionId: true } });
   if (!ad) return;
   // Paid through an older Checkout of the same pay link: close the newer one so it cannot be paid as well.
-  if (ad.tier === SPOTLIGHT && ad.stripeSessionId && ad.stripeSessionId !== session.id) await stripe().checkout.sessions.expire(ad.stripeSessionId).catch(() => {});
+  if (isPayLinkRow(ad) && ad.stripeSessionId && ad.stripeSessionId !== session.id) await stripe().checkout.sessions.expire(ad.stripeSessionId).catch(() => {});
   // A store that has already run a spotlight was reviewed then: its next four weeks are charged and booked at once (owner,
   // 2026-12-09: "a strong pipeline and ability for these stores to pay"), so a renewal never waits on the owner or lets the
   // 7-day card hold lapse. A first-time store still waits for the owner's Approve.
@@ -153,7 +153,12 @@ export async function approveAd(id: string): Promise<{ ok: true } | { ok: false;
     ad.tier === SPOTLIGHT && ad.storeHost
       ? await prisma.sisterAd.findMany({ where: { tier: SPOTLIGHT, storeHost: ad.storeHost, status: "approved", endsAt: { gt: new Date(now) }, NOT: { id } }, select: { endsAt: true } })
       : [];
-  const start = ad.tier === SPOTLIGHT ? spotlightStart(now, sameStore.map((l) => l.endsAt!.getTime())) : ad.tier ? now : startFor(now, live.map((l) => l.endsAt!.getTime()));
+  // A package bought while the same buyer's weeks on that scope still run (Pullstar's free weeks) starts when they end.
+  const sameBuyer =
+    ad.tier && ad.tier !== SPOTLIGHT && ad.scope
+      ? await prisma.sisterAd.findMany({ where: { tier: { not: SPOTLIGHT }, scope: ad.scope, email: ad.email, status: "approved", endsAt: { gt: new Date(now) }, NOT: { id } }, select: { endsAt: true } })
+      : [];
+  const start = ad.tier === SPOTLIGHT ? spotlightStart(now, sameStore.map((l) => l.endsAt!.getTime())) : ad.tier ? spotlightStart(now, sameBuyer.map((l) => l.endsAt!.getTime())) : startFor(now, live.map((l) => l.endsAt!.getTime()));
   const end = start + ad.weeks * WEEK_MS;
   await prisma.sisterAd.update({ where: { id }, data: { status: "approved", startsAt: new Date(start), endsAt: new Date(end), reason: null } });
   const day = (t: number) => new Date(t).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
@@ -266,6 +271,42 @@ export async function grantPackage(g: PackageGrant): Promise<{ id: string; start
   return { id: row.id, startsAt: new Date(now), endsAt: new Date(end) };
 }
 
+/**
+ * Admin: offer a package by Stripe pay link (owner, 2026-12-16: "its better to pay by stripe"), for a deal agreed by email such
+ * as Pullstar's. Same as a booking from /advertise (card held at Checkout, charged on Approve) but at the amount agreed. One open
+ * offer per buyer and scope: asking twice hands back the same link, so nobody can pay for the same four weeks twice.
+ */
+export async function offerPackage(g: PackageGrant): Promise<{ id: string; payUrl: string; amountCents: number }> {
+  const open = await prisma.sisterAd.findFirst({ where: { tier: g.tier, scope: g.scope, email: g.email, status: { in: ["offered", "awaiting_payment"] } }, orderBy: { createdAt: "desc" }, select: { id: true, amountCents: true } });
+  if (open) return { id: open.id, payUrl: payLink(open.id), amountCents: open.amountCents };
+  const row = await prisma.sisterAd.create({
+    data: {
+      site: scopeOf(g.scope)?.sites[0] ?? g.scope,
+      tier: g.tier,
+      scope: g.scope,
+      title: g.title,
+      blurb: g.blurb,
+      destUrl: g.destUrl,
+      imageUrl: g.imageUrl,
+      priceText: null,
+      region: g.region,
+      email: g.email,
+      weeks: PACKAGE_WEEKS,
+      amountCents: g.amountCents,
+      status: "offered",
+      reason: "Offered by pay link (owner's deal)",
+    },
+    select: { id: true },
+  });
+  return { id: row.id, payUrl: payLink(row.id), amountCents: g.amountCents };
+}
+
+const payLink = (id: string) => `https://riftcompare.com/api/sister-ads/pay?id=${id}`;
+
+/** A row sold by pay link: a Store spotlight, or a package with a tier and scope. */
+const isPayLinkRow = (ad: { tier: string | null; scope: string | null }) =>
+  ad.tier === SPOTLIGHT || (!!ad.scope && (TIERS as readonly string[]).includes(ad.tier ?? ""));
+
 // ── STORE SPOTLIGHT (lib/sister-ads/spotlight.ts has the rules) ──────────────────────────────────────────────────
 
 const SPOT_IMAGE = "https://riftcompare.com/icon.png";
@@ -313,10 +354,15 @@ export async function offerSpotlight(sp: SpotlightInput): Promise<{ id: string; 
  * never make two holds. Null when the offer is gone (paid, withdrawn) and the store should be told so.
  */
 export async function spotlightCheckout(id: string): Promise<string | null> {
+  return offerCheckout(id);
+}
+
+/** A pay link was opened (a Store spotlight or an offered package): see spotlightCheckout. */
+export async function offerCheckout(id: string): Promise<string | null> {
   // Twice at most: a second pass only after another click won the race for the offer, to hand back that click's Checkout.
   for (let attempt = 0; attempt < 2; attempt++) {
     const ad = await prisma.sisterAd.findUnique({ where: { id } });
-    if (!ad || ad.tier !== SPOTLIGHT || ad.amountCents <= 0) return null;
+    if (!ad || !isPayLinkRow(ad) || ad.amountCents <= 0) return null;
     if (ad.status !== "offered" && ad.status !== "awaiting_payment") return null;
     if (ad.status === "awaiting_payment" && ad.stripeSessionId) {
       // Throws when Stripe cannot be asked: better "try again in a minute" than a second Checkout beside one that may be open.
@@ -325,7 +371,10 @@ export async function spotlightCheckout(id: string): Promise<string | null> {
       // Paid a moment ago and the webhook has not landed yet: never a second hold.
       if (open.status === "complete") return null;
     }
-    const what = "Store spotlight: all eight card price sites, four weeks";
+    const what =
+      ad.tier === SPOTLIGHT
+        ? "Store spotlight: all eight card price sites, four weeks"
+        : `${TIER_INFO[ad.tier as Tier]?.name ?? "Featured"} package: ${scopeOf(ad.scope as ScopeKey)?.name ?? ad.scope}, four weeks`;
     const session = await stripe().checkout.sessions.create({
       mode: "payment",
       customer_email: ad.email,
@@ -348,9 +397,9 @@ export async function spotlightCheckout(id: string): Promise<string | null> {
 
 /** Admin: take back a paid month that is on offer and not paid for (the pay link then says it is no longer on offer). */
 export async function withdrawSpotlight(id: string): Promise<{ ok: true } | { ok: false; error: string }> {
-  const ad = await prisma.sisterAd.findUnique({ where: { id }, select: { tier: true, status: true, stripeSessionId: true } });
-  if (!ad || ad.tier !== SPOTLIGHT || (ad.status !== "offered" && ad.status !== "awaiting_payment")) return { ok: false, error: "Not on offer." };
-  const r = await prisma.sisterAd.updateMany({ where: { id, tier: SPOTLIGHT, status: ad.status }, data: { status: "cancelled", reason: "Offer withdrawn." } });
+  const ad = await prisma.sisterAd.findUnique({ where: { id }, select: { tier: true, scope: true, status: true, stripeSessionId: true } });
+  if (!ad || !isPayLinkRow(ad) || (ad.status !== "offered" && ad.status !== "awaiting_payment")) return { ok: false, error: "Not on offer." };
+  const r = await prisma.sisterAd.updateMany({ where: { id, tier: ad.tier, status: ad.status }, data: { status: "cancelled", reason: "Offer withdrawn." } });
   if (r.count === 0) return { ok: false, error: "It changed just now; reload the page." };
   // Close the open Checkout too. If it was paid in this very moment, adPaid finds the order cancelled and releases the hold.
   if (ad.stripeSessionId) await stripe().checkout.sessions.expire(ad.stripeSessionId).catch(() => {});

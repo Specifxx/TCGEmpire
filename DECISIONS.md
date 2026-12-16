@@ -28441,3 +28441,14 @@ ABOVE the store value.
   Gear" card, Korean/Chinese signatures, an ACE-graded slab, and Ziggs.
 - **Also:** `titleIsSignature` now ignores negations ("non-signature", "not the signature", "unsigned"), which read as a
   signature listing before.
+
+## 2026-12-16: Packages can be offered by Stripe pay link (Pullstar Gold)
+
+Owner, 16 Dec: "pullstar might want their ad on the top - its better to pay by stripe", then picked Gold at the founding 25% off
+(card). Gold is the top spot we sell: shown first, on every page including product pages; a banner above a page's content is not
+built and stays out (no ad above a price; core-update quiet mode). Pullstar: Gold on `dex` (US$374.25) and `small5` (US$186.75),
+US$561 per four weeks after the free weeks. The admin route gains `offer_package` (`offerPackage`): an "offered" row at the agreed
+amount and a pay link `riftcompare.com/api/sister-ads/pay?id=<row>`, which opens Stripe Checkout through the Spotlight code
+(`offerCheckout`; card held, charged on Approve; one open offer per buyer and scope; a second hold is released). A package paid
+while the same buyer's weeks on that scope still run starts when they end. `withdraw` works on offered packages too. Free weeks
+still go through `grant_package`; invoices and PayPal are no longer offered.
