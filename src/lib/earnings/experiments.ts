@@ -111,6 +111,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // wins paid but loses buy is not shipped without a look). If both win, the one with the higher paid rate ships.
   { id: "k1-go", kitId: "k1", compares: 2, area: "growth", what: 'quick view "Cheapest price" box with a "View deal at <store>" button (go) vs today\'s box (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "go"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-18", to: "2026-12-31", sequential: true },
   { id: "k1-duo", kitId: "k1", compares: 2, area: "revenue", what: "quick view box with the button plus TCGplayer and eBay under it, marked Ad (duo) vs today's box (off)", sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "duo"], seen: "seen", goals: ["paid", "buy", "tcg", "ebay"], from: "2026-12-18", to: "2026-12-31", sequential: true },
+  // v1 (tcgcompare lib/xp.ts, components/ProductTile.tsx): TCG Prices' bare tile (a) vs the tile with a visible "View deals" button (b),
+  // the h1 winner on DexCompare and MTG Compare (11 Dec), asked here as a test. Exposure: a page that drew a buyable tile.
+  { id: "v1", area: "growth", what: 'a "View deals" button on every buyable product tile (b) vs today\'s tile (a)', sites: ["tcgprices"], event: "xp", kit: true, arms: ["a", "b"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-18", to: "2026-12-31", sequential: true },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 

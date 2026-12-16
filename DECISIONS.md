@@ -28342,3 +28342,6 @@ window from 8 Dec for eight tests of up to eight stages an arm could drop the sm
 days). Each kit test is now asked in its own window (tests with the same window share the query) and only its own keys are kept.
 A few more queries per refresh (six on Dex instead of one); the older hand-built tests are asked as before. That the API orders by
 count and cuts at 100 is read from its behaviour on 26 Nov ("The A/B programme's reader"), not from documentation.
+
+Also listed: v1 (TCG Prices, 18 to 31 Dec, sequential, tcgcompare lib/xp.ts): the h1 winner, a "View deals" button on every
+buyable tile, against today's bare tile; decides on buy.
