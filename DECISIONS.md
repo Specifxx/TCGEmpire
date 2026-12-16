@@ -28259,3 +28259,14 @@ Bill: "so people feel that this giveaway is real … post a picture of it and le
 - **Where it shows.** `/api/giveaway/winners` (CDN 6 h) carries the approved proofs, and `GiveawayWinners` renders "What winners say" on each giveaway page and the winners hub. Sister repos carry their own copy of that component, so they show proofs only after the same change lands there.
 - **No external review link.** The site has no Trustpilot or Google business profile, so none is linked. The honest review is kept on RiftCompare, checked by hand.
 - **Schema.** `GiveawayProof` is additive, pushed by `prisma db push` on the next deploy.
+
+## 2026-12-16: Giveaway marketing, the "three giveaways are open" email and a proof line on the home banner
+
+Bill, 2026-12-16: "let's do some giveaway marketing, with the old giveaway winners and the new high ticket item giveaways."
+- One-off email to registered accounts (`lib/giveaway-email.ts`, `/api/cron/giveaway-open-email`, `giveaway-open-email.yml`), campaign
+  `giveaway-open` added to `MARKETING_ALLOWED` (Bill okayed emailing users 2026-12-05). It names the three open prizes (read from
+  `GIVEAWAYS`, never typed), says entry is free and Premium is never required, and cites the six December draws by their public drand
+  round. No winner is ever named in it: names live only on `/giveaway/winners`, where the winner ticked "show my name".
+- Sends 22 to 26 Dec at 280 a day, because Brevo's free 300 a day is used by the Christmas batches until 21 Dec; Counter `gwopen:<userId>`
+  makes a rerun harmless; the window closes 8 Jan 2027.
+- The open-round home banner carries one line linking to the winners and proof page (honest: only "drawn from a public random number").

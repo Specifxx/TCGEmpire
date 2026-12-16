@@ -64,6 +64,13 @@ export function GiveawayHomeBanner({ now = new Date() }: { now?: Date }) {
       <Link href="/giveaway" prefetch={false} className="mt-2 block rounded-lg bg-gold px-4 py-2.5 text-center text-sm font-semibold text-black sm:hidden">
         Enter free →
       </Link>
+      {/* Proof the giveaways are real (owner, 2026-12-16): the six December draws, each with its public drand round. Same site, no nofollow needed. */}
+      <p className="mt-2 text-center text-xs opacity-80 sm:text-left">
+        December&apos;s six giveaways were all drawn from a public random number.{" "}
+        <Link href="/giveaway/winners" prefetch={false} className="underline">
+          See the winners and the proof
+        </Link>
+      </p>
     </section>
   );
 }

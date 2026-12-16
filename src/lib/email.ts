@@ -85,7 +85,7 @@ export interface SendEmailExtras {
 // (/admin/premium-offer). Only that campaign is let through; the newsletter, digests, welcome, release-day,
 // win-back and checkout-recovery mail stay off (DECISIONS.md, 2026-11-22). It keeps its opt-out link,
 // List-Unsubscribe headers and the announcement opt-out list.
-export type MarketingCampaign = "premium-offer" | "watch-recap" | "premium-gift-pass" | "weekly-drop" | "premium-rise" | "watch-starter" | "checkout-recovery" | "xmas-last-week";
+export type MarketingCampaign = "premium-offer" | "watch-recap" | "premium-gift-pass" | "weekly-drop" | "premium-rise" | "watch-starter" | "checkout-recovery" | "xmas-last-week" | "giveaway-open";
 // Bill, 2026-11-22 (decision card): "Yes, send it" for the one-off watchlist recap to dormant accounts.
 // Bill, 2026-11-27: "send like batches separately per website to all of these registered users who aren't premium … give them
 // like a 3-day pass" (lib/premium-gift-pass.ts; it stops sending by itself on 1 Dec 2026).
@@ -96,7 +96,7 @@ export type MarketingCampaign = "premium-offer" | "watch-recap" | "premium-gift-
 // "Pick one to watch" email to accounts that set up nothing (lib/watch-starter.ts, one per account, ever).
 // 2026-12-15 (Premium growth plan, action A20; Bill's 2026-12-05 okay to email users): the one-time "your checkout is still
 // waiting" note to a signed-in RiftCompare member who opened Stripe checkout and left (12 of 23 checkouts in 60 days expired).
-export const MARKETING_ALLOWED: ReadonlySet<MarketingCampaign> = new Set(["premium-offer", "watch-recap", "premium-gift-pass", "weekly-drop", "premium-rise", "watch-starter", "checkout-recovery", "xmas-last-week"]);
+export const MARKETING_ALLOWED: ReadonlySet<MarketingCampaign> = new Set(["premium-offer", "watch-recap", "premium-gift-pass", "weekly-drop", "premium-rise", "watch-starter", "checkout-recovery", "xmas-last-week", "giveaway-open"]);
 
 // Bill, 2026-11-09: email is for accounts, billing and the alerts people asked for. Every promotional,
 // news or announcement send passes `marketing: true` and is refused here, whichever provider carries it.
@@ -2123,6 +2123,12 @@ export function buildPremiumRiseEmail(opts: PremiumRiseEmailOpts): { subject: st
 // users on 2026-12-05, the coordinator relayed the go-ahead 2026-12-13). Announcement footer and opt-out, like the rise note.
 export async function sendXmasLastWeekEmail(to: string, subject: string, heading: string, inner: string, text: string, unsubUrl: string): Promise<boolean> {
   return sendEmailBrevo(to, subject, emailShell(heading, inner, announcementFooter(unsubUrl)), { text, marketing: true, campaign: "xmas-last-week", unsubUrl });
+}
+
+// One-off "three giveaways are open, and the last six were real" note (lib/giveaway-email.ts builds the content; Bill okayed
+// emailing users on 2026-12-05 and asked for giveaway marketing with the winners on 2026-12-16). Announcement footer and opt-out.
+export async function sendGiveawayOpenEmail(to: string, subject: string, heading: string, inner: string, text: string, unsubUrl: string): Promise<boolean> {
+  return sendEmailBrevo(to, subject, emailShell(heading, inner, announcementFooter(unsubUrl)), { text, marketing: true, campaign: "giveaway-open", unsubUrl });
 }
 
 export async function sendPremiumRiseEmail(to: string, opts: PremiumRiseEmailOpts): Promise<boolean> {
