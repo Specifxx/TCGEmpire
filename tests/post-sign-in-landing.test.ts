@@ -29,7 +29,7 @@ test("a brand-new account is greeted as new, with the setup checklist first on t
   const dash = code("src/app/dashboard/page.tsx");
   assert.match(dash, /const isNewAccount = Date\.now\(\) - user\.createdAt\.getTime\(\) < NEW_ACCOUNT_MS;/);
   assert.match(dash, /\{isNewAccount \? "Welcome" : "Welcome back"\}, \{user\.displayName\}/);
-  const checklist = dash.indexOf("<WelcomeChecklist />");
+  const checklist = dash.indexOf("<WelcomeChecklist ");
   assert.ok(checklist > 0 && checklist < dash.indexOf("<WatchlistSnapshot"), "the checklist comes before the snapshots");
   assert.match(code("src/lib/auth.ts"), /lastActiveAt: true, activeDays: true, createdAt: true,/, "read from the row getCurrentUser already loads");
   // It shows on the very landing, however its effect is ordered against SignupWelcome's.
