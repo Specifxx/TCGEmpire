@@ -28387,6 +28387,34 @@ count and cuts at 100 is read from its behaviour on 26 Nov ("The A/B programme's
 Also listed: v1 (TCG Prices, 18 to 31 Dec, sequential, tcgcompare lib/xp.ts): the h1 winner, a "View deals" button on every
 buyable tile, against today's bare tile; decides on buy.
 
+## 2026-12-16: RiftCompare gets the takeover pop-up (the control ends)
+
+Owner, 16 Dec: "Since the pop up ads were a great success … apply the optimal recommendation to all our other sites too … Riftcompare
+now gets pop ups too", "deploy these urgently. All sites should have popups", "Turn them on - the core update is not important".
+Rift was the no-pop-up control of the 11-16 Dec takeover tests (Dex tagged earnings A$37/day vs 19 before, Google flat; the TCGplayer
+pop-up also took about a third of the page's other buy clicks). Now it runs the shared kit (`lib/takeover-kit.ts`,
+`components/TakeoverKit.tsx`, the same files in every site that runs it) through `components/SiteTakeover.tsx`: Dex's "h3" rules
+(every page, 5 s close lock, once more 45 s after a close on the same page, at most 12 a visit, never while typing, never Premium,
+never Amazon), 16 Dec to 16 Jan 2027. Each browser is dealt TCGplayer or eBay 50/50, and 10% "hold" never sees it, so buy_click's
+new `tko_arm` property reads the pop-up's NET effect. Tags: Impact `rc-<page>-tcg_takeover`, EPN `takeover_<market>`. Event `takeover`
+{k: arm|shown|click|close|leave|empty, v: "<arm>:<device>:k1…"}. CORE_QUIET still stops it but stays off (owner: the core update
+is not important). Off: `SITE_TAKEOVER_ON = false`.
+## 2026-12-16: 30-day money-back guarantee instead of a trial
+
+Owner said yes (16 Dec, Premium x Pricempire thread) to the recommendation: MTGGoldfish sells Premium with a 30-day money-back
+guarantee and no trial, and we have no trials since 2026-12-11 while 11 of our 13 payers came in through one. The guarantee
+gives back that low-risk first step without giving Premium away.
+- **What it covers.** The first payment of a monthly or yearly subscription, refunded in full on request by email
+  (CONTACT_EMAIL) within 30 days, once per account. One-off passes are not covered. Refunds are made by hand in Stripe; there is
+  no self-serve button.
+- **Where it shows.** One constant, `MONEY_BACK_LINE` (lib/premium-plan-copy.ts): the two trust lines on /premium, the upgrade
+  dialog's price caption, and /terms section 8 (which said fees were non-refundable; the standing legal clause stays for every
+  other payment). The eBay test that bans "money back" on pages now ignores the constant's name only, so no eBay guarantee can
+  slip in.
+- **Not yet on the sister Premium pages** (Dex, MTG, TCG Prices and the rest) or the checkout-recovery email; ported next.
+- **Read.** Refund requests in the inbox and checkout-to-paid rate on 25 Jan 2027 (Premium growth checkpoint). If refunds pass a
+  quarter of new payers, bring it back to the owner.
+
 ## 2026-12-16: Packages placed by hand (Pullstar), and Princess Poro signed
 
 Pullstar (ANSWER AI LAB, an iPhone collection app) asked for a featured placement and wanted to pay by invoice or PayPal,

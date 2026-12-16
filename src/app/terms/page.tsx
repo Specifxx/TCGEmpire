@@ -5,6 +5,7 @@ import { CONTACT_EMAIL, SITE_NAME, SITE_URL, TIER_NAMES, INTRO_MONTHS, introOffe
 import { PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS } from "@/lib/premium";
 import { STATIC_PAGE_DATES, staticPageDateLabel } from "@/lib/static-page-dates";
 import { pageAlternates } from "@/lib/seo";
+import { MONEY_BACK_DAYS, MONEY_BACK_LINE } from "@/lib/premium-plan-copy";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -243,7 +244,11 @@ export default function TermsPage() {
             trial, until the trial ends). Once a subscription is paid, moving from {TIER_NAMES.plus} to{" "}
             {TIER_NAMES.premium} bills the prorated difference straight away, and moving down credits the unused
             part of the period against your next invoice; plan changes are not available during a trial.
-            Subscription fees already paid are non-refundable except where required by law.
+            <strong className="text-white">{MONEY_BACK_LINE}.</strong> If {TIER_NAMES.premium} is not for you, email{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-gold hover:underline">{CONTACT_EMAIL}</a> within{" "}
+            {MONEY_BACK_DAYS} days of your subscription&rsquo;s first payment (monthly or yearly) and we refund that payment in
+            full, once per account; one-off passes are not covered. Other subscription fees already paid are
+            non-refundable except where required by law.
           </p>
         </section>
 

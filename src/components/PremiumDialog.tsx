@@ -16,7 +16,7 @@ import { Spinner } from "./ui/Skeleton";
 import { TrialPriceBlock } from "./TrialPriceBlock";
 import { TierComparisonTable } from "./TierComparisonTable";
 import { planSwitchPriceLabel } from "@/lib/plan-switch-price";
-import { PREMIUM_PROMISE } from "@/lib/premium-plan-copy";
+import { MONEY_BACK_LINE, PREMIUM_PROMISE } from "@/lib/premium-plan-copy";
 import { PAB2, pabCurrent, pabEnsureArm, pabKey } from "@/lib/premium-ab";
 import {
   PREMIUM_PRICE_LABEL,
@@ -464,7 +464,7 @@ function PremiumDialog({ onClose, initialTier }: { onClose: () => void; initialT
                     return trialEligible ? (
                       <>Card required to start · cancel before day {trialDays} and the plan price is never charged.</>
                     ) : (
-                      <>{priceAfter} · cancel anytime.</>
+                      <>{priceAfter} · cancel anytime · {MONEY_BACK_LINE}.</>
                     );
                   })()}
                 </p>

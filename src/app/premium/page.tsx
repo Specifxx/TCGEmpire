@@ -20,7 +20,7 @@ import {
   PREMIUM_TRIAL_FEE_CENTS,
 } from "@/lib/premium";
 import { getCountry } from "@/lib/get-country";
-import { premiumHeroLine, PREMIUM_HERO_HEADLINE, PREMIUM_HERO_SUBLINE } from "@/lib/premium-plan-copy";
+import { premiumHeroLine, PREMIUM_HERO_HEADLINE, PREMIUM_HERO_SUBLINE, MONEY_BACK_LINE } from "@/lib/premium-plan-copy";
 import { CtaZone, PremiumPageView } from "@/components/premium/PremiumPageClient";
 import { FREE_PLANS_PER_MONTH } from "@/lib/basket-meter";
 import { PremiumPricingCards } from "@/components/PremiumPricingCards";
@@ -329,7 +329,7 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
             />
           </CtaZone>
           <p className="mx-auto mt-6 max-w-2xl text-center text-xs font-semibold text-slate-400" data-premium-terms>
-            Cancel anytime in two clicks · Secure payment by Stripe · Prices in US dollars
+            {MONEY_BACK_LINE} · Cancel anytime in two clicks · Secure payment by Stripe · Prices in US dollars
           </p>
           <details className="mx-auto mt-3 max-w-md" open={!!creator || !!searchParams?.code}>
             <summary className="mx-auto w-fit cursor-pointer text-xs font-semibold text-slate-400 hover:text-slate-200">Have a creator code?</summary>
@@ -399,7 +399,7 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
             </p>
             {/* The terms, said once: what happens today, the way out, who takes the money. */}
             <p className="mx-auto mt-4 max-w-2xl text-center text-xs font-semibold text-slate-400" data-premium-terms>
-              Cancel anytime in two clicks · Secure payment by Stripe · Prices in US dollars
+              {MONEY_BACK_LINE} · Cancel anytime in two clicks · Secure payment by Stripe · Prices in US dollars
             </p>
             {/* Creator codes (2026-10-16): 20% off at checkout. Open when a code is remembered. */}
             <details className="mx-auto mt-3 max-w-md" open={!!creator || !!searchParams?.code}>
