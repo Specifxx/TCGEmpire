@@ -9,7 +9,7 @@ import { emailShell, escapeHtml as esc } from "../email";
 import { formatMoney } from "../format";
 import { SEVERITY_RANK, type CheckResult, type Severity } from "../ops/types";
 import type { Hq } from "./load";
-import { pctChange, type Week } from "./view";
+import { fetchtcgLine, pctChange, type Week } from "./view";
 import { GROWTH_TARGETS } from "../admin-growth";
 import { paidPer100, type SearchTest } from "../earnings/search-test";
 import { FAMILY_TRENDS, trendMet } from "./trends";
@@ -210,6 +210,7 @@ export function buildWeeklyEmail(x: WeeklyInput): { subject: string; html: strin
     inner += `<tr><td style="${cell}"><strong style="color:#e6ebf2">All sites</strong></td><td style="${num}">–</td><td style="${num}">${esc(money(e))}</td><td style="${num}">${esc(visitorsCell({ visitors: v }))}</td><td style="${num}">${esc(buyCell({ visitors: v, clicks: c }, e))}</td>${x.networks ? `<td style="${num}">–</td>` : ""}<td style="${cell}"></td></tr>`;
   }
   if (hq.amazon) inner += `<tr><td style="${cell}"><strong style="color:#e6ebf2">Amazon Associates</strong><br/><span style="font-size:11px;color:#6b7585">shared ID, every site</span></td><td style="${num}">–</td><td style="${num}">${esc(money(hq.amazon.earned.last7))}</td>${x.buyClicks ? `<td style="${num}">–</td><td style="${num}">–</td>` : ""}${x.networks ? `<td style="${num}">–</td>` : ""}<td style="${cell}">${esc(amazonLine(hq.amazon))}</td></tr>`;
+  if (hq.fetchtcg) inner += `<tr><td style="${cell}"><strong style="color:#e6ebf2">Fetch TCG referrals</strong><br/><span style="font-size:11px;color:#6b7585">code BCOMPARE, every site</span></td><td style="${num}">–</td><td style="${num}">${esc(money(hq.fetchtcg.earned.last7))}</td>${x.buyClicks ? `<td style="${num}">–</td><td style="${num}">–</td>` : ""}${x.networks ? `<td style="${num}">–</td>` : ""}<td style="${cell}">${esc(fetchtcgLine(hq.fetchtcg, formatMoney))}</td></tr>`;
   inner += `</table></td></tr>`;
   inner += `<tr><td style="padding:4px 32px;font-size:11px;color:#6b7585">Clicks: Google, this week vs last (✓ met the target: sisters +${GROWTH_TARGETS.sisters.pct}%, RiftCompare hold). Earned: eBay and TCGplayer by tag, Stripe and ads on RiftCompare, AUD incl. pending.${x.buyClicks ? " Visitors: daily visitors summed (Vercel Web Analytics). Buy clicks: visitors leaving for a store, eBay, TCGplayer or Amazon (Vercel buy_click events), and per 100 visitors." : ""}${x.networks ? " To who pays: those clicks to TCGplayer, eBay, Amazon and the stores we joined on Awin, and their share; the rest went to stores that pay us nothing." : ""}${hq.costsConnected ? "" : " Vercel cost per site is not connected yet."}</td></tr>`;
 
@@ -289,6 +290,7 @@ export function buildWeeklyEmail(x: WeeklyInput): { subject: string; html: strin
       return `  ${r.site.label}: ${n(r.clicks.last7)} clicks ${pct(r.clicksPct)}${r.met == null ? "" : r.met ? " ✓" : " ✗"} · ${money(r.earned.last7)}${x.buyClicks ? ` · visitors ${visitorsCell(x.buyClicks.get(r.site.key))} · buy clicks ${buyCell(x.buyClicks.get(r.site.key), r.earned.last7)}` : ""}${x.networks ? ` · to who pays ${paidCell(x.networks.get(r.site.key), x.buyClicks?.get(r.site.key)?.clicks)}` : ""} · [${WORD[r.health.severity]}] ${top ? `${top.name}: ${top.detail}` : r.health.summary}`;
     }),
     ...(hq.amazon ? [`  Amazon Associates (shared ID, every site): ${money(hq.amazon.earned.last7)} · ${amazonLine(hq.amazon)}`] : []),
+    ...(hq.fetchtcg ? [`  Fetch TCG referrals (code BCOMPARE, every site): ${money(hq.fetchtcg.earned.last7)} · ${fetchtcgLine(hq.fetchtcg, formatMoney)}`] : []),
     ...(unpaidText.length ? ["", "TOP 10 UNPAID STORES PER SITE", ...unpaidText.map((l) => `  ${l}`)] : []),
     ...(flagged.length ? ["", "RIFTCOMPARE CHECKS FLAGGED", ...flagged.map((r) => `  [${WORD[r.severity]}] ${r.title}: ${r.summary}`)] : []),
     ...(bingLines.length ? ["", "BING, PAGES INDEXED PER SITE", ...bingLines.map((l) => `  ${l}`)] : []),

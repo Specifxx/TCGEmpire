@@ -44,6 +44,8 @@ import {
 } from "./core";
 import { AMAZON_STORES, amazonDays, amazonTagDays } from "./amazon";
 import { STORED_OVERDUE_MS, readStored, writeStored } from "./stored";
+import { PORTAL_TAG, portalView } from "./fetchtcg-portal";
+import { formatMoney } from "@/lib/format";
 
 // The earnings dashboard's fetchers (/admin/earnings; DECISIONS.md "One
 // earnings dashboard"). Each source is read from its own reporting API with
@@ -393,12 +395,22 @@ const fetchMediavine: Fetcher = async () => {
 const fetchFetchtcg: Fetcher = async () => {
   const rows = await prisma.manualEarning.findMany({
     where: { source: "fetchtcg" },
-    select: { day: true, currency: true, amountCents: true },
+    select: { day: true, currency: true, amountCents: true, tag: true, units: true, note: true },
     orderBy: { day: "asc" },
     take: 5000,
   });
-  if (!rows.length) return notConfigured("Fetch TCG has no reporting API: add its referral earnings below from fetchtcg.com/affiliates/portal (code BCOMPARE).");
-  return { status: "ok", days: mergeDays(rows.map((r) => ({ day: r.day, currency: r.currency, cents: r.amountCents }))), detail: "Entered by hand from Fetch's affiliate portal." };
+  // Portal-read markers (lib/earnings/fetchtcg-portal.ts) carry the read, never earnings.
+  const earned = rows.filter((r) => r.tag !== PORTAL_TAG);
+  const portal = portalView(rows.filter((r) => r.tag === PORTAL_TAG));
+  if (!earned.length && !portal) return notConfigured("Fetch TCG has no reporting API: the daily portal read (or an entry below) fills it from fetchtcg.com/affiliates/portal (code BCOMPARE).");
+  const read = portal
+    ? `Portal read ${portal.readDay}: ${portal.referrals} referrals, ${formatMoney(portal.earnedCents ?? 0, portal.currency)} earned, ${formatMoney(portal.unpaidCents, portal.currency)} not paid yet. `
+    : "";
+  return {
+    status: "ok",
+    days: mergeDays(earned.map((r) => ({ day: r.day, currency: r.currency, cents: r.amountCents }))),
+    detail: `${read}Read daily from Fetch's affiliate portal (totals only: each day's growth is booked on the read's day), plus any entry below.`,
+  };
 };
 
 // ── Amazon Associates (no API for an account our size): uploaded reports ────
