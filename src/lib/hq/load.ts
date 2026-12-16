@@ -11,7 +11,8 @@ import { addDays, dayIn } from "../earnings/core";
 import { siteLedger, span } from "../earnings/sites";
 import { healthFromReport, parseHqSnapshot, type SiteHealth } from "./status";
 import { loadSteps, parseDone, stepViews, STEPS_DONE_KEY, type StepView } from "./owner-steps";
-import { amazonWeek, buildHqRows, familyTotals, gscWeeks, type AmazonWeek, type GscSnapshot, type HqRow } from "./view";
+import { amazonWeek, buildHqRows, familyTotals, fetchtcgWeek, gscWeeks, type AmazonWeek, type FetchWeek, type GscSnapshot, type HqRow } from "./view";
+import { PORTAL_TAG, portalView } from "../earnings/fetchtcg-portal";
 
 export const HQ_SNAPSHOT_KEY = "hq:sites";
 
@@ -26,6 +27,8 @@ export interface Hq {
   costsConnected: boolean;
   /** Amazon Associates' shared tracking ID, its own row (not in any site's Earned); null without figures. */
   amazon?: AmazonWeek | null;
+  /** Fetch TCG referrals (code BCOMPARE, every site), its own row; null before any figure. */
+  fetchtcg?: FetchWeek | null;
   errors: string[];
 }
 
@@ -54,10 +57,13 @@ export async function loadHq(fresh = false): Promise<Hq> {
   const gsc = gscWeeks(get("growth:gsc") as GscSnapshot | null, today);
   if (!gsc.end) errors.push("Google clicks: no Search Console snapshot yet.");
 
-  const [sources, costs, steps] = await Promise.all([
+  const [sources, costs, steps, fetchMarkers] = await Promise.all([
     withTimeout(loadEarnings(fresh).catch(() => null), 20_000, null),
     withTimeout(loadCosts(fresh).catch(() => null), 20_000, null),
     loadSteps(),
+    prisma.manualEarning
+      .findMany({ where: { source: "fetchtcg", tag: PORTAL_TAG }, orderBy: { day: "desc" }, take: 1, select: { day: true, amountCents: true, units: true, currency: true, note: true } })
+      .catch(() => []),
   ]);
   if (!sources) errors.push("Earnings: the sources did not answer in time.");
   const vercel = costs?.find((c) => c.key === "vercel");
@@ -68,5 +74,5 @@ export async function loadHq(fresh = false): Promise<Hq> {
 
   const views = stepViews(steps, parseDone(get(STEPS_DONE_KEY)));
   const hqRows = buildHqRows({ gsc, ledgerLast, ledgerPrev, costsConnected, health, steps: views });
-  return { rows: hqRows, totals: familyTotals(hqRows), steps: views, gscEnd: gsc.end, collectedAt: snap?.at ?? null, earningsDays: [from, to], costsConnected, amazon: amazonWeek(sources, [from, to], [pFrom, pTo]), errors };
+  return { rows: hqRows, totals: familyTotals(hqRows), steps: views, gscEnd: gsc.end, collectedAt: snap?.at ?? null, earningsDays: [from, to], costsConnected, amazon: amazonWeek(sources, [from, to], [pFrom, pTo]), fetchtcg: fetchtcgWeek(sources, portalView(fetchMarkers), [from, to], [pFrom, pTo]), errors };
 }

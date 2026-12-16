@@ -7,7 +7,7 @@ import { humanAge } from "@/lib/ops/thresholds";
 import type { Severity } from "@/lib/ops/types";
 import { loadHq } from "@/lib/hq/load";
 import type { Week } from "@/lib/hq/view";
-import { pctChange } from "@/lib/hq/view";
+import { fetchtcgLine, pctChange } from "@/lib/hq/view";
 import { GROWTH_TARGETS } from "@/lib/admin-growth";
 import { FAMILY_TRENDS, earningsTrend, trendMet, visitorsWeek } from "@/lib/hq/trends";
 import { loadBuyClickCounts } from "@/lib/analytics/vercel";
@@ -202,6 +202,20 @@ export default async function HqPage({ searchParams }: { searchParams: { key?: s
                   {amazonStores(hq.amazon.stores) || "No sales in these 7 days."}
                   {hq.amazon.through && <div className="mt-0.5 text-[11px] text-slate-500">Reports read to {hq.amazon.through}; Amazon shows a day once its items ship.</div>}
                 </td>
+              </tr>
+            )}
+            {hq.fetchtcg && (
+              <tr className="border-t border-ink-800 align-top" data-hq-fetchtcg>
+                <td className="py-2 pr-3">
+                  <a href="/admin/earnings" className="font-semibold text-slate-100 hover:underline">Fetch TCG referrals</a>
+                  <div className="text-[11px] text-slate-500">code BCOMPARE, every site</div>
+                </td>
+                <td className="py-2 pr-3 text-right text-slate-500">–</td>
+                <td className="py-2 pr-3" />
+                <td className="py-2 pr-3 text-right text-slate-200">{money(hq.fetchtcg.earned.last7)}</td>
+                <td className="py-2 pr-3 text-right text-slate-400">{money(hq.fetchtcg.earned.prev7)}</td>
+                {hq.costsConnected && <td className="py-2 pr-3 text-right text-slate-500">–</td>}
+                <td className="py-2 text-xs text-slate-400">{fetchtcgLine(hq.fetchtcg, formatMoney)}</td>
               </tr>
             )}
           </tbody>

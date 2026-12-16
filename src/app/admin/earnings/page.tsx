@@ -55,6 +55,7 @@ import { WhatsSelling } from "@/components/admin/WhatsSelling";
 import { AMAZON_PRODUCT_KEYS, allItems, itemCoverage, topClickedOverall, topProducts, topSets } from "@/lib/earnings/top-items";
 import { loadTopClicks } from "@/lib/earnings/top-clicks";
 import type { AmazonStoredProducts } from "@/lib/earnings/amazon";
+import { PORTAL_TAG, portalView } from "@/lib/earnings/fetchtcg-portal";
 
 export const dynamic = "force-dynamic";
 // Visits read the stored copy (lib/earnings/stored.ts) in one query; only Refresh
@@ -137,8 +138,14 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
     .findMany({ where: { source: "mediavine" }, orderBy: { day: "desc" }, take: 50, select: { id: true, source: true, day: true, amountCents: true, currency: true, note: true } })
     .catch(() => []);
   const fetchManual = await prisma.manualEarning
-    .findMany({ where: { source: "fetchtcg" }, orderBy: { day: "desc" }, take: 50, select: { id: true, source: true, day: true, amountCents: true, currency: true, note: true } })
+    .findMany({ where: { source: "fetchtcg", OR: [{ tag: null }, { tag: { not: PORTAL_TAG } }] }, orderBy: { day: "desc" }, take: 50, select: { id: true, source: true, day: true, amountCents: true, currency: true, note: true } })
     .catch(() => []);
+  // The newest read of Fetch's portal (lib/earnings/fetchtcg-portal.ts).
+  const fetchPortal = portalView(
+    await prisma.manualEarning
+      .findMany({ where: { source: "fetchtcg", tag: PORTAL_TAG }, orderBy: { day: "desc" }, take: 1, select: { day: true, amountCents: true, units: true, currency: true, note: true } })
+      .catch(() => []),
+  );
   // How far each Amazon store's uploads reach (the coverage marker is its newest row).
   const amazonRows = await prisma.manualEarning
     .groupBy({ by: ["currency"], where: { source: "amazon" }, _max: { day: true }, _min: { day: true } })
@@ -952,9 +959,16 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
       </section>
 
       <section className="mt-8" data-fetchtcg-earnings>
-        <h2 className="text-lg font-extrabold text-white">Fetch TCG referrals (entered by hand)</h2>
+        <h2 className="text-lg font-extrabold text-white">Fetch TCG referrals</h2>
+        {fetchPortal ? (
+          <p className="mt-2 text-sm text-slate-200" data-fetchtcg-portal>
+            <strong>{fetchPortal.referrals} referrals</strong> · {fetchPortal.earnedCents == null ? "–" : formatMoney(fetchPortal.earnedCents, fetchPortal.currency)} earned ·{" "}
+            {formatMoney(fetchPortal.unpaidCents, fetchPortal.currency)} not paid yet{" "}
+            <span className="text-xs text-slate-500">(portal read {fetchPortal.readDay})</span>
+          </p>
+        ) : null}
         <p className="mt-1 text-sm text-slate-400">
-          Code BCOMPARE, on every site&apos;s Fetch row in Australia: 50% of Fetch&apos;s fees on each new customer for 6 months. Fetch has no reporting API: copy the month&apos;s earnings from fetchtcg.com/affiliates/portal (or Fetch&apos;s payment, by the 15th of the next month, on request) here and they join the totals above. Clicks per site are the buy clicks with retailer &quot;fetchtcg&quot;.
+          Code BCOMPARE, on every site&apos;s Fetch row in Australia: 50% of Fetch&apos;s fees on each new customer for 6 months. Fetch has no reporting API, so a daily scheduled read of fetchtcg.com/affiliates/portal books each day&apos;s growth in its total here, and it joins the totals above. Fetch pays by the 15th of the next month, on request. An entry typed below also counts, and is never counted twice. Clicks per site are the buy clicks with retailer &quot;fetchtcg&quot;.
         </p>
         <ManualEarningsForm source="fetchtcg" label="Fetch TCG" defaultCurrency="AUD" entries={fetchManual} adminKey={keyOk && !me?.isAdmin ? token! : null} />
       </section>

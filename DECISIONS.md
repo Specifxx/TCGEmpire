@@ -28461,3 +28461,15 @@ account after the watch is set (upsert, never fails the page), and every watch-s
 and `sentNowWatching` (accounts already emailed that now watch, alert or collect anything, any route), which also
 measures the batches sent before this change. Read it with a dry run of `watch-starter-send.yml`. The win-back email
 to dormant accounts waits for this number.
+
+## Fetch TCG earnings read daily from its portal (2026-12-17)
+
+Owner: Fetch TCG paid its first referral money (24 referrals, A$30.87 earned, not paid yet) and "I want this on our earnings
+dashboard". Fetch has no reporting API (Dhanish, 14 Dec) and its portal shows running totals only, so a daily scheduled read
+in the owner's signed-in Chrome posts the portal text to `/api/admin/earnings/fetchtcg` (admin session or ADMIN_TOKEN).
+The route books the growth in the lifetime total since everything already booked (hand entries included, so nothing is
+counted twice) as one `ManualEarning` on the read's Sydney day, and keeps the read as a marker row (`tag: "portal"`,
+`amountCents` = not paid yet, `units` = referrals, note `earned:<cents>`). Markers are never earnings
+(`lib/earnings/fetchtcg-portal.ts`, `tests/fetchtcg-portal.test.ts`). /admin/earnings shows the read; Empire HQ and the
+Monday report get a "Fetch TCG referrals" row like Amazon's (one code for every site, never a site's Earned).
+Runbook: /mnt/project-files/fetchtcg/auto-earnings/runbook.md.

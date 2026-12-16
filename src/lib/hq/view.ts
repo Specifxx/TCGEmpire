@@ -8,6 +8,7 @@ import { GROWTH_TARGETS } from "../admin-growth";
 import { HQ_SITES, normaliseHost, siteForTag, type HqSite } from "./sites";
 import type { SiteHealth } from "./status";
 import type { StepView } from "./owner-steps";
+import type { FetchPortalView } from "../earnings/fetchtcg-portal";
 
 export interface Week {
   last7: number | null;
@@ -152,3 +153,29 @@ export function amazonWeek(sources: readonly SourceResult[] | null, last: [strin
   const first = amz.days.reduce<string | null>((m, d) => (!m || d.day < m ? d.day : m), null);
   return { earned: { last7: sum(last), prev7: first && first <= prev[0] ? sum(prev) : null }, stores, through };
 }
+
+export interface FetchWeek {
+  /** Display cents (AUD), last 7 full days and the 7 before (each day's growth in Fetch's portal total). */
+  earned: Week;
+  /** The newest portal read: referrals, earned all time and not paid yet, in Fetch's own currency. */
+  portal: FetchPortalView | null;
+}
+
+/**
+ * Fetch TCG referrals for HQ (owner, 2026-12-17: "I want this on our earnings dashboard"). One code (BCOMPARE)
+ * serves every site, so like Amazon it is its own row, never a site's Earned. Figures are only what the daily
+ * portal read saved (lib/earnings/fetchtcg-portal.ts).
+ */
+export function fetchtcgWeek(sources: readonly SourceResult[] | null, portal: FetchPortalView | null, last: [string, string], prev: [string, string], display = "AUD"): FetchWeek | null {
+  const src = sources?.find((s) => s.key === "fetchtcg");
+  const days = src?.status === "ok" ? src.days : [];
+  if (!days.length && !portal) return null;
+  const sum = ([from, to]: [string, string]) => days.filter((d) => d.day >= from && d.day <= to).reduce((n, d) => n + toDisplay(d.cents, d.currency, display), 0);
+  return { earned: { last7: sum(last), prev7: sum(prev) }, portal };
+}
+
+/** One line for HQ and the Monday report. */
+export const fetchtcgLine = (f: FetchWeek, fmt: (cents: number, currency: string) => string) =>
+  f.portal
+    ? `${f.portal.referrals} referrals · ${f.portal.earnedCents == null ? "–" : fmt(f.portal.earnedCents, f.portal.currency)} earned · ${fmt(f.portal.unpaidCents, f.portal.currency)} not paid yet (portal read ${f.portal.readDay})`
+    : "no portal read yet";
