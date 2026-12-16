@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-16T04:27:46.527Z",
+ "generatedAt": "2026-12-16T10:43:35.629Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -65,7 +65,7 @@
    "currency": "AUD",
    "store": "Groovy Collectables",
    "image": "https://cdn.shopify.com/s/files/1/0727/7553/2770/files/697971.jpg?v=1784773667",
-   "refCents": 5495,
+   "refCents": 5497,
    "refLabel": "median store price",
    "savingPct": 36
   },
@@ -536,7 +536,7 @@
    "currency": "USD",
    "store": "DK's Cards",
    "image": "https://cdn.shopify.com/s/files/1/1023/1857/1813/files/635366-disc-16e15917-sf8d860ef7d-u1000.jpg?v=1795654455",
-   "refCents": 881,
+   "refCents": 873,
    "refLabel": "median store price",
    "savingPct": 43
   },
