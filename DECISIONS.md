@@ -28367,3 +28367,22 @@ row above the cheapest price breaks price order. What fits is its live deals fee
 - **Freeze.** This changes the 2026-12-11 freeze on Premium features (new feature; prices unchanged), by the owner's ask above.
 - **Read.** Checkouts by surface `gate:deal-alert` and active alert count, 10 Jan 2027. No A/B split: Deal Finder traffic is too
   small to split, so it is a plain launch read against the 60-day baseline (481 Premium clicks, 23 checkouts, 10 paid).
+## 2026-12-16: the A/B reader takes A/B/C tests, and asks for each kit test in its own window
+
+Owner, 16 Dec: "use fable to research and implement more revenue boosting A/B tests" and "A/B/C tests could work as well with C
+being a control". The test kit on DexCompare and MTG Compare now draws three arms; the reader stays a two-proportion test, so a
+three-arm test is ONE LINE PER VARIANT against the same control (`kitId` names the XP_TESTS id inside k, `compares` the number of
+variants). Every p bound of such a line is divided by `compares` (Bonferroni: early call 0.0025, final 0.02 for two variants), so
+the chance of one false call over the whole test stays what a two-arm test has. First use, k1 (18 to 31 Dec, Dex + MTG pooled,
+sequential): the quick view's "Cheapest price" box as it is (off), with a "View deal at <store>" button (`k1-go`, decides on buy),
+or with the button plus TCGplayer and eBay under it, marked Ad (`k1-duo`, decides on paid, buy is its guard: a duo that wins paid
+and loses buy is looked at before it ships). If both win, the one with the higher paid rate ships.
+
+The fetch changed with it: all the kit's tests on a site share one event (`xp`) and Vercel answers at most 100 values of k, so one
+window from 8 Dec for eight tests of up to eight stages an arm could drop the small counts (back, signup, a new test's first
+days). Each kit test is now asked in its own window (tests with the same window share the query) and only its own keys are kept.
+A few more queries per refresh (six on Dex instead of one); the older hand-built tests are asked as before. That the API orders by
+count and cuts at 100 is read from its behaviour on 26 Nov ("The A/B programme's reader"), not from documentation.
+
+Also listed: v1 (TCG Prices, 18 to 31 Dec, sequential, tcgcompare lib/xp.ts): the h1 winner, a "View deals" button on every
+buyable tile, against today's bare tile; decides on buy.

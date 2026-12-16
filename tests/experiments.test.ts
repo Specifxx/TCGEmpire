@@ -111,3 +111,44 @@ test("a sequential test (q1) calls early from its 3rd full day only at p < 0.005
   const r1big = data({ "dex|xp": { "r1:off:seen": 1500, "r1:on:seen": 1500, "r1:off:paid": 145, "r1:on:paid": 200 } });
   assert.equal(readExperiment(r1, r1big, "2026-12-15").verdict.kind, "running");
 });
+
+test("an A/B/C test (k1) is two lines against the same control, each reading only its own arms, at half the p bounds", () => {
+  const go = EXPERIMENTS.find((x) => x.id === "k1-go")!;
+  const duo = EXPERIMENTS.find((x) => x.id === "k1-duo")!;
+  for (const x of [go, duo]) {
+    assert.equal(x.kitId, "k1");
+    assert.equal(x.compares, 2);
+    assert.equal(x.arms[0], "off");
+    assert.equal(x.sequential, true);
+    assert.deepEqual(x.sites, ["dex", "mtg"]);
+  }
+  assert.equal(go.goals[0], "buy");
+  assert.equal(duo.goals[0], "paid");
+  const d = data({
+    "dex|xp": { "k1:off:seen": 1000, "k1:go:seen": 1000, "k1:duo:seen": 1000, "k1:off:buy": 250, "k1:go:buy": 330, "k1:duo:buy": 320, "k1:off:paid": 100, "k1:go:paid": 105, "k1:duo:paid": 150, "r1:on:seen": 999 },
+    "mtg|xp": { "k1:off:seen": 500, "k1:go:seen": 500, "k1:duo:seen": 500, "k1:off:buy": 120, "k1:go:buy": 160, "k1:duo:buy": 150, "k1:off:paid": 50, "k1:go:paid": 52, "k1:duo:paid": 75 },
+  });
+  assert.deepEqual(armCounts(go, d, go.sites), { off: { seen: 1500, buy: 370, paid: 150 }, go: { seen: 1500, buy: 490, paid: 157 } });
+  assert.deepEqual(armCounts(duo, d, duo.sites).duo, { seen: 1500, buy: 470, paid: 225 });
+  // before the 3rd full day: running; from it, an early call names the variant
+  assert.equal(readExperiment(go, d, "2026-12-20").verdict.kind, "running");
+  const g = readExperiment(go, d, "2026-12-21").verdict;
+  assert.equal(g.kind, "call");
+  assert.equal(g.arm, "go");
+  assert.match(g.line, /0\.0025/);
+  assert.equal(readExperiment(duo, d, "2026-12-21").verdict.arm, "duo");
+  // p between the halved early bound (0.0025) and the two-arm one (0.005): a two-arm test would call, an A/B/C line does not yet
+  const near = data({ "dex|xp": { "k1:off:seen": 2000, "k1:go:seen": 2000, "k1:off:buy": 500, "k1:go:buy": 584 } });
+  const r = readExperiment(go, near, "2026-12-24");
+  assert.match(r.parts[0], /p 0\.00[34]/);
+  assert.equal(r.verdict.kind, "running");
+  // at the end the bound is 0.02, not 0.04
+  const mid = data({ "dex|xp": { "k1:off:seen": 2000, "k1:go:seen": 2000, "k1:off:buy": 500, "k1:go:buy": 560 } });
+  const e = readExperiment(go, mid, "2027-01-01");
+  assert.match(e.parts[0], /p 0\.03/);
+  assert.equal(e.verdict.kind, "no-call");
+  // both lines are printed, with a line per site
+  const lines = experimentLines(d, "2026-12-22").join("\n");
+  assert.match(lines, /k1-go \(Dex \+ MTG/);
+  assert.match(lines, /k1-duo \(Dex \+ MTG/);
+});
