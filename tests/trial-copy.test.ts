@@ -187,9 +187,11 @@ test("terms section 8 states the $1 trial factually and invents no refund policy
   assert.match(s8, /Unless you cancel before day \{PREMIUM_TRIAL_DAYS\}, the plan&apos;s price for the period you chose/, "the plan price starts on day 30 unless cancelled");
   assert.match(s8, /We email you a day or two before day/, "the reminder");
   assert.match(s8, /limited to one per account and one per card/);
-  // The ONLY refund statements: the standing clause, and the reused-card refund the webhook really gives.
+  // The ONLY refund statements: the standing clause, the reused-card refund the webhook really gives, and the 30-day
+  // money-back guarantee on a subscription's first payment (owner, 2026-12-16).
   const refunds = s8.match(/[^.]*\brefund[^.]*\./gi) ?? [];
-  assert.equal(refunds.length, 2, `unexpected refund wording: ${refunds.join(" | ")}`);
+  assert.equal(refunds.length, 3, `unexpected refund wording: ${refunds.join(" | ")}`);
+  assert.match(refunds.join(" "), /we refund that payment in\s+full, once per account; one-off passes are not covered/);
   assert.match(refunds.join(" "), /non-refundable except where required by law/);
   assert.match(refunds.join(" "), /breaks the one-per-card limit/);
 });

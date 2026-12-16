@@ -450,13 +450,15 @@ test("policy copy: the promise is the ORDER of a ranked comparison, and the eBay
 
 // ── Repo-wide: no guarantee claims about eBay's programmes ───────────────────
 
+// Premium's own 30-day money-back guarantee (owner, 2026-12-16) is ONE constant in lib/premium-plan-copy.ts, used by name;
+// no page writes "money back" itself, so an eBay guarantee still cannot slip in.
 test("no page or component claims an eBay guarantee or buyer protection", () => {
   const offenders: string[] = [];
   const walk = (dir: string) => {
     for (const name of readdirSync(dir)) {
       const p = join(dir, name);
       if (statSync(p).isDirectory()) walk(p);
-      else if (/\.tsx?$/.test(name) && /money.?back|buyer protection/i.test(readFileSync(p, "utf8"))) offenders.push(p);
+      else if (/\.tsx?$/.test(name) && /money.?back|buyer protection/i.test(readFileSync(p, "utf8").replace(/MONEY_BACK_(LINE|DAYS)/g, ""))) offenders.push(p);
     }
   };
   walk(join(process.cwd(), "src/components"));

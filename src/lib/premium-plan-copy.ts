@@ -72,3 +72,9 @@ export function premiumHeroLine(market: string | null | undefined, plusLive: boo
   }
   return `Comparing prices is free. Premium works out the cheapest delivered order for your list, store by store with each store's real postage counted. A free account gets ${FREE_PLANS_PER_MONTH} of those plans a month.`;
 }
+
+// 30-day money-back guarantee (owner, 2026-12-16, Pricempire/MTGGoldfish research; DECISIONS.md "30-day money-back
+// guarantee instead of a trial"). The first payment of a monthly or yearly subscription, refunded in full on request by
+// email within 30 days. Passes (one-off, a few days) are not covered. One line, used on /premium, the upgrade dialog and /terms.
+export const MONEY_BACK_DAYS = 30;
+export const MONEY_BACK_LINE = `${MONEY_BACK_DAYS}-day money-back guarantee`;
