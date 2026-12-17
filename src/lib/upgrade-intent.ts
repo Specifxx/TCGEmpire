@@ -33,6 +33,7 @@ export const UPGRADE_FEATURES = [
   "auction_filters",
   "saved_views",
   "advanced_sort",
+  "market_insights",
   "other",
 ] as const;
 export type UpgradeFeature = (typeof UPGRADE_FEATURES)[number];
@@ -67,6 +68,7 @@ const BY_SURFACE: Record<string, UpgradeFeature> = {
   "gate:auction-discount-sort": "auction_filters",
   "gate:saved-views": "saved_views",
   "gate:under-market-sort": "advanced_sort",
+  "gate:market-insights": "market_insights",
 };
 
 /** The feature a surface sells, "other" for anything else (nav links, the slide-in…). */

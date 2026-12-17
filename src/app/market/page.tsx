@@ -213,6 +213,11 @@ export default async function IndexPage({ searchParams }: { searchParams: { mark
             You&apos;re viewing the <strong className="text-slate-200">{COUNTRIES[market].place}</strong> market: a basket of
             its {index?.constituents.length ?? INDEX_SIZE} most-searched priced cards, in {currency}. Switch markets with the
             selector above.
+           New:{" "}
+            <Link href={`/market/insights?market=${market}`} prefetch={false} className="font-semibold text-amber-300 hover:underline">
+              Market Insights
+            </Link>
+            : back-tested price signals from store prices.
           </p>
           {/* The Index is today's number; records are the same data asked the
               other way round ("what is the most this has ever been?"). Linked
