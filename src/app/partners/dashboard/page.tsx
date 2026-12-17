@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { partnerByToken, summaryFor } from "@/lib/partners/server";
 import { HOLD_DAYS, MIN_PAYOUT_CENTS, PARTNER_SITES, SHOPPER_RATE_CENTS, addDaysIso, formatAud, rowCents, type PartnerSiteKey } from "@/lib/partners/rules";
 import { DetailsForm, LinkMaker, PayoutButton } from "@/components/partners/PartnerTools";
@@ -10,6 +11,11 @@ import { PartnerLostLink } from "@/components/partners/PartnerSignup";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Partner dashboard", robots: { index: false, follow: false } };
 
+const TOKEN_COOKIE = "rc_partner";
+/** Runs while the page is parsed, before any analytics script reads the address. */
+const hideToken = (token: string) =>
+  `try{document.cookie=${JSON.stringify(`${TOKEN_COOKIE}=${token}; Path=/partners; Max-Age=31536000; SameSite=Lax; Secure`)};history.replaceState(null,"","/partners/dashboard")}catch(e){}`;
+
 const siteName = (k: string) => PARTNER_SITES.find((s) => s.key === k)?.name ?? k;
 const Card = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <section className="mt-6 rounded-xl border border-ink-700 p-4">
@@ -19,7 +25,11 @@ const Card = ({ title, children }: { title: string; children: React.ReactNode })
 );
 
 export default async function PartnerDashboard({ searchParams }: { searchParams: { t?: string } }) {
-  const token = searchParams.t ?? "";
+  // The token arrives in the emailed link's ?t=. Left in the address it would be copied into every analytics page view (GA4's
+  // page_location, Vercel Analytics' URL), and the token alone can change where a payout goes. So the page takes it out of the
+  // address at once and keeps it in a cookie only this folder receives (Fable audit, 2026-12-17).
+  const fromLink = searchParams.t ?? "";
+  const token = fromLink || cookies().get(TOKEN_COOKIE)?.value || "";
   const p = await partnerByToken(token);
   if (!p)
     return (
@@ -42,10 +52,11 @@ export default async function PartnerDashboard({ searchParams }: { searchParams:
   const pending = Math.max(0, balance.earnedCents - balance.clearedCents);
   return (
     <main className="mx-auto max-w-4xl px-4 py-10">
+      {fromLink && /^[A-Za-z0-9_-]+$/.test(fromLink) && <script dangerouslySetInnerHTML={{ __html: hideToken(fromLink) }} />}
       <p className="text-sm font-bold uppercase tracking-wide text-brand-300">Partner dashboard</p>
       <h1 className="mt-1 text-3xl font-extrabold text-white">Hi {p.name}</h1>
       <p className="mt-1 text-sm text-slate-400">
-        Your code is <code className="rounded bg-ink-800 px-1 text-brand-200">{p.code}</code>. Bookmark this page: it is your login.
+        Your code is <code className="rounded bg-ink-800 px-1 text-brand-200">{p.code}</code>. Bookmark this page: this browser stays signed in, and the link in your welcome email opens it anywhere else.
         {p.status !== "active" && <span className="ml-2 text-amber-300">Your account is being checked; counting continues and we&apos;ll email you.</span>}
       </p>
 

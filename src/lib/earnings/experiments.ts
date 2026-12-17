@@ -1,5 +1,5 @@
 import { credentials, get, listProjects } from "@/lib/analytics/vercel";
-import { compare } from "./ab-test";
+import { compare, normalCdf } from "./ab-test";
 import { scrubSecrets } from "./sources";
 import { siteForProject } from "./sites";
 import { readStored, writeStored } from "./stored";
@@ -50,6 +50,8 @@ export interface Experiment {
   seenWeight?: number;
   /** Goal stages, the FIRST decides. `back` is divided by `first`, every other goal by the exposure. */
   goals: string[];
+  /** A goal the variant must not lose (GUARD below). Set before the test starts. */
+  guard?: string;
   /** First and last whole day (UTC) the test runs. */
   from: string;
   to: string;
@@ -114,7 +116,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // variant against the same control, at half the p bounds: go decides on buy clicks, duo on paid clicks (buy is its guard: a duo that
   // wins paid but loses buy is not shipped without a look). If both win, the one with the higher paid rate ships.
   { id: "k1-go", kitId: "k1", compares: 2, area: "growth", what: 'quick view "Cheapest price" box with a "View deal at <store>" button (go) vs today\'s box (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "go"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-18", to: "2026-12-31", sequential: true },
-  { id: "k1-duo", kitId: "k1", compares: 2, area: "revenue", what: "quick view box with the button plus TCGplayer and eBay under it, marked Ad (duo) vs today's box (off)", sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "duo"], seen: "seen", goals: ["paid", "buy", "tcg", "ebay"], from: "2026-12-18", to: "2026-12-31", sequential: true },
+  { id: "k1-duo", kitId: "k1", compares: 2, area: "revenue", what: "quick view box with the button plus TCGplayer and eBay under it, marked Ad (duo) vs today's box (off)", sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "duo"], seen: "seen", goals: ["paid", "buy", "tcg", "ebay"], guard: "buy", from: "2026-12-18", to: "2026-12-31", sequential: true },
   // v1 (tcgcompare lib/xp.ts, components/ProductTile.tsx): TCG Prices' bare tile (a) vs the tile with a visible "View deals" button (b),
   // the h1 winner on DexCompare and MTG Compare (11 Dec), asked here as a test. Exposure: a page that drew a buyable tile.
   { id: "v1", area: "growth", what: 'a "View deals" button on every buyable product tile (b) vs today\'s tile (a)', sites: ["tcgprices"], event: "xp", kit: true, arms: ["a", "b"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-18", to: "2026-12-31", sequential: true },
@@ -128,15 +130,19 @@ export const EXPERIMENTS: readonly Experiment[] = [
   { id: "wt1", area: "growth", what: "winter look site-wide: ice/midnight-blue surfaces, light snowfall, Penny in winter gear (on) vs today's look (off)", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["buy", "deep", "signup", "back"], from: "2026-12-18", to: "2026-12-31", sequential: true },
   // f1 (Dex/MTG lib/xp.ts, components/EbayStrip.tsx; owner 17 Dec: ~80% of buy clicks to eBay/TCGplayer/Amazon): every price list shows
   // the paid rows, the cheapest store, then "Compare N more stores" (fold) vs today's list (off). Paid clicks are the money; buy guards.
-  { id: "f1", area: "revenue", what: 'price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy", "tcg", "ebay"], from: "2026-12-18", to: "2026-12-31", sequential: true },
+  { id: "f1", area: "revenue", what: 'price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy", "tcg", "ebay"], guard: "buy", from: "2026-12-18", to: "2026-12-31", sequential: true },
   // OP Compare's twin of f1 (OpCompare #435, lib/fold-test.ts): its own coin `f1-arm`, one event `op_f1` k = "<arm>:<stage>". OP
   // releases weekly, so it goes live Mon 21 Dec.
-  { id: "op-f1", area: "revenue", what: 'OP price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["oc"], event: "op_f1", kit: false, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy"], from: "2026-12-21", to: "2026-12-31", sequential: true },
+  { id: "op-f1", area: "revenue", what: 'OP price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["oc"], event: "op_f1", kit: false, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy"], guard: "buy", from: "2026-12-21", to: "2026-12-31", sequential: true },
   // hb1, the box-first home (owner, 2026-12-17; lib/home-box-boot.ts): RiftCompare's home with a shelf of booster boxes and cases
   // (pre-orders, then newest sets first) under the hero vs today's home. Coin `hb1-arm`, one event `home_box` k = "<arm>:<stage>";
   // seen = a visit that drew the home, buy/paid = that visit's first buy and paid click anywhere, nav = it went on to another page.
   { id: "hb1", area: "growth", what: "Rift home: booster boxes and cases shelf under the hero (box) vs today's home (off)", sites: ["rc"], event: "home_box", kit: false, arms: ["off", "box"], seen: "seen", goals: ["buy", "paid", "nav"], from: "2026-12-18", to: "2026-12-31", sequential: true },
   { id: "op-hb1", area: "growth", what: "OP home: booster boxes and cases under the hero (box) vs today's home (off)", sites: ["oc"], event: "op_hb1", kit: false, arms: ["off", "box"], seen: "seen", goals: ["buy", "paid", "nav"], from: "2026-12-18", to: "2026-12-31", sequential: true },
+  // RiftCompare's f1 (TCGEmpire #1061, lib/fold-test.ts) had no line here and no countable events until the 17 Dec audit: one event
+  // `rift_f1` k = "<arm>:<stage>", seen once a visit, then the visit's first buy and first paid click. Counted from the release that
+  // carries it (18 Dec).
+  { id: "rc-f1", area: "revenue", what: 'Rift price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["rc"], event: "rift_f1", kit: false, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy"], guard: "buy", from: "2026-12-18", to: "2026-12-31", sequential: true },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 
@@ -168,9 +174,28 @@ const addDays = (d: string, n: number) => new Date(Date.parse(`${d}T00:00:00Z`) 
 export const readUntil = (x: Experiment) => (x.goals.includes("back") ? addDays(x.to, BACK_DAYS) : x.to);
 const pc = (v: number) => `${(v * 100).toFixed(1)}%`;
 const num = (v: number) => Math.round(v).toLocaleString("en-US");
-const SITE_LABEL: Record<string, string> = { dex: "Dex", mtg: "MTG", tcgprices: "TCG Prices", ce: "Compare Empire", oc: "OP" };
+const SITE_LABEL: Record<string, string> = { dex: "Dex", mtg: "MTG", tcgprices: "TCG Prices", ce: "Compare Empire", oc: "OP", rc: "Rift" };
 const AREA_LABEL: Record<Area, string> = { revenue: "Revenue", growth: "Growth", retention: "Retention" };
 
+// GUARD (Fable audit, 2026-12-17). A test whose first goal is paid clicks can "win" by moving clicks from unpaid stores to paid rows
+// while fewer visitors click through at all (f1: the stores are folded away). With `guard` set, a variant that wins the first goal
+// while its guard rate is lower at p < GUARD_P is NOT shipped by the rule: the line says so and the owner decides.
+// UNEVEN ARMS. Every coin here is 50/50 (an A/B/C line compares two arms of equal odds), so the two exposure counts must be close.
+// When they differ at p < SRM_P with SRM_MIN_SEEN+ exposures, the assignment or an event is broken and no rate can be trusted: the
+// line leads with CHECK and nobody acts on it until the cause is found. Skipped for a sampled exposure (seenWeight).
+export const GUARD_P = 0.05;
+export const SRM_P = 0.001;
+export const SRM_MIN_SEEN = 400;
+
+/** The exposure counts of two 50/50 arms differ more than chance allows. Pure. */
+export function unevenArms(seenA: number, seenB: number): { p: number } | null {
+  const n = seenA + seenB;
+  if (n < SRM_MIN_SEEN) return null;
+  // One-sample test of seenA/n against 0.5: z = (a - n/2) / sqrt(n/4).
+  const z = Math.abs(seenA - n / 2) / Math.sqrt(n / 4);
+  const p = 2 * (1 - normalCdf(z));
+  return p < SRM_P ? { p } : null;
+}
 export type Verdict = { kind: "waiting" | "running" | "stop" | "call" | "no-call"; arm?: string; line: string };
 
 /**
@@ -178,18 +203,30 @@ export type Verdict = { kind: "waiting" | "running" | "stop" | "call" | "no-call
  * The first goal decides; for `back`, the verdict waits BACK_DAYS past the end.
  */
 export function readExperiment(x: Experiment, data: ExperimentsData | null, today: string, sites: string[] = x.sites): { parts: string[]; verdict: Verdict } {
+  const r = readByRule(x, data, today, sites);
+  if (!data || data.status !== "ok" || today < x.from || x.seenWeight) return r;
+  const c = armCounts(x, data, sites);
+  const [sa, sb] = [c[x.arms[0]][x.seen] ?? 0, c[x.arms[1]][x.seen] ?? 0];
+  const uneven = unevenArms(sa, sb);
+  if (!uneven) return r;
+  return { parts: r.parts, verdict: { ...r.verdict, line: `CHECK FIRST: the arms are uneven (${num(sa)} ${x.arms[0]} vs ${num(sb)} ${x.arms[1]} seen, p ${uneven.p.toExponential(1)} for a 50/50 coin), so the counting may be broken; do not act on this until the cause is known. ${r.verdict.line}` } };
+}
+
+function readByRule(x: Experiment, data: ExperimentsData | null, today: string, sites: string[]): { parts: string[]; verdict: Verdict } {
   if (today < x.from) return { parts: [], verdict: { kind: "waiting", line: `starts ${x.from}` } };
   if (!data || data.status !== "ok") return { parts: [], verdict: { kind: "waiting", line: data ? `not read: ${data.detail ?? data.status}` : "not collected yet" } };
   const c = armCounts(x, data, sites);
   const [a, b] = x.arms;
   const parts: string[] = [];
   let decide: ReturnType<typeof compare> = null;
+  let guard: ReturnType<typeof compare> = null;
   let decideHits = 0;
   x.goals.forEach((g, i) => {
     const base = g === "back" ? "first" : x.seen;
     const r = compare({ hits: c[a][g] ?? 0, n: c[a][base] ?? 0 }, { hits: c[b][g] ?? 0, n: c[b][base] ?? 0 });
     if (!r) return;
     parts.push(`${g} ${a} ${pc(r.rateA)} (${num(c[a][g] ?? 0)}/${num(c[a][base] ?? 0)}) vs ${b} ${pc(r.rateB)} (${num(c[b][g] ?? 0)}/${num(c[b][base] ?? 0)})${r.lift == null ? "" : `, ${r.lift >= 0 ? "+" : ""}${Math.round(r.lift * 100)}%`}, p ${r.p.toFixed(3)}`);
+    if (g === x.guard && i > 0) guard = r;
     if (i === 0) {
       decide = r;
       decideHits = (c[a][g] ?? 0) + (c[b][g] ?? 0);
@@ -199,12 +236,16 @@ export function readExperiment(x: Experiment, data: ExperimentsData | null, toda
   const ended = today > (x.goals[0] === "back" ? readUntil(x) : x.to);
   if (!d) return { parts, verdict: { kind: ended ? "no-call" : "running", line: ended ? `ended with no exposure in both arms: ${a} (control) stays` : "no exposure in both arms yet" } };
   const win = d.rateB > d.rateA ? b : a;
+  // The variant wins the first goal but loses its guard: the rule does not ship it.
+  const gr = guard as ReturnType<typeof compare>;
+  const guardLost = win === b && gr && gr.rateB < gr.rateA && gr.p < GUARD_P;
+  const ship = guardLost ? `but ${x.guard} is ${Math.round((1 - gr.rateB / gr.rateA) * 100)}% lower (p ${gr.p.toFixed(3)}): NOT shipped by the rule, the owner decides` : win === a ? "the control stays" : "ship it to everyone";
   // A/B/C: each variant's line has its bounds divided by the number of comparisons.
   const n = Math.max(1, x.compares ?? 1);
   const earlyP = SEQ_EARLY_P / n;
   const finalP = (x.sequential ? SEQ_FINAL_P : 0.05) / n;
   if (!ended && x.sequential && today >= addDays(x.from, SEQ_FIRST_LOOK_DAYS) && decideHits >= SEQ_MIN_HITS && d.p < earlyP)
-    return { parts, verdict: { kind: "call", arm: win, line: `EARLY CALL: ${win} wins on ${x.goals[0]} (p ${d.p.toFixed(4)} under the sequential bound ${earlyP}); ${win === a ? "the control stays" : "ship it to everyone"}` } };
+    return { parts, verdict: { kind: "call", arm: win, line: `EARLY CALL: ${win} wins on ${x.goals[0]} (p ${d.p.toFixed(4)} under the sequential bound ${earlyP}); ${ship}` } };
   if (!ended) {
     const low = d.rateA < d.rateB ? a : b;
     const ratio = Math.min(d.rateA, d.rateB) / Math.max(d.rateA, d.rateB || 1e-9);
@@ -212,7 +253,7 @@ export function readExperiment(x: Experiment, data: ExperimentsData | null, toda
     return { parts, verdict: { kind: "running", line: x.sequential ? `running to ${x.to}; read daily from day ${SEQ_FIRST_LOOK_DAYS}, early call at p < ${earlyP}` : `running to ${x.to}; no verdict before the end` } };
   }
   if (d.p < finalP) {
-    return { parts, verdict: { kind: "call", arm: win, line: `CALL: ${win} wins on ${x.goals[0]} (p ${d.p.toFixed(3)}); ship it to everyone` } };
+    return { parts, verdict: { kind: "call", arm: win, line: `CALL: ${win} wins on ${x.goals[0]} (p ${d.p.toFixed(3)}); ${ship}` } };
   }
   return { parts, verdict: { kind: "no-call", line: `no difference on ${x.goals[0]} (p ${d.p.toFixed(3)}): ${a} (the control) stays` } };
 }
