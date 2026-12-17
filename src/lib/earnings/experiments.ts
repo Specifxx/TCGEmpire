@@ -139,6 +139,10 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // seen = a visit that drew the home, buy/paid = that visit's first buy and paid click anywhere, nav = it went on to another page.
   { id: "hb1", area: "growth", what: "Rift home: booster boxes and cases shelf under the hero (box) vs today's home (off)", sites: ["rc"], event: "home_box", kit: false, arms: ["off", "box"], seen: "seen", goals: ["buy", "paid", "nav"], from: "2026-12-18", to: "2026-12-31", sequential: true },
   { id: "op-hb1", area: "growth", what: "OP home: booster boxes and cases under the hero (box) vs today's home (off)", sites: ["oc"], event: "op_hb1", kit: false, arms: ["off", "box"], seen: "seen", goals: ["buy", "paid", "nav"], from: "2026-12-18", to: "2026-12-31", sequential: true },
+  // cb1, "open the set" on card pages (owner, 2026-12-17: TCGplayer earnings; lib/card-box-boot.ts): under a card's price
+  // comparison, its set's booster box with the paid row (TCGplayer, else eBay) as the button vs today's card page. Coin `cb1-arm`,
+  // one event `card_box` k = "<arm>:<stage>"; seen = a visit that drew a card page whose set has an open box in its market.
+  { id: "cb1", area: "revenue", what: "Rift card pages: the set's booster box under the price comparison, paid row first (box) vs today (off)", sites: ["rc"], event: "card_box", kit: false, arms: ["off", "box"], seen: "seen", goals: ["paid", "buy"], guard: "buy", from: "2026-12-18", to: "2027-01-01", sequential: true },
   // RiftCompare's f1 (TCGEmpire #1061, lib/fold-test.ts) had no line here and no countable events until the 17 Dec audit: one event
   // `rift_f1` k = "<arm>:<stage>", seen once a visit, then the visit's first buy and first paid click. Counted from the release that
   // carries it (18 Dec).
