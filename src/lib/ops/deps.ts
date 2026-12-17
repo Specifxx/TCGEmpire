@@ -43,6 +43,8 @@ export interface OpsDeps {
     premiumPasses?: () => Promise<{ founderSeats: number; daySold: number; weekSold: number; monthSold: number }>;
     /** Premium deal alerts (lib/deal-alerts-run.ts): active alerts and the run's last stamp. */
     dealAlerts?: () => Promise<{ active: number; lastRun: Date | null }>;
+    /** The partner programme (lib/partners): partners, visits counted in 7 days, and payout requests waiting. */
+    partners?: () => Promise<{ active: number; visits7d: number; shoppers7d: number; openPayouts: { code: string; amountCents: number; requestedAt: Date }[] }>;
     storePlans?(): Promise<{ total: number; unlinked: { storeName: string; createdAt: Date; activeUntil: Date | null }[] }>;
     /** TCGplayer Riftbound sets the sealed import could not map to SETS (lib/sealed-import.ts, recordUnknownSets); null before the first import wrote the row. */
     unknownSets?(): Promise<{ checkedAt: Date | null; sets: { setName: string; sample: string }[] } | null>;
