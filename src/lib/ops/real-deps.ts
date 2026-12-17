@@ -48,6 +48,21 @@ const opsDb = (): NonNullable<OpsDeps["db"]> => ({
     ]);
     return { active, lastRun: stamp ? new Date(stamp.value * 1000) : null };
   },
+  // Partner programme: a count, one bounded sum over 7 days of daily rows, and the open payout requests (capped).
+  partners: async () => {
+    const since = new Date(Date.now() - 7 * 86400_000).toISOString().slice(0, 10);
+    const [active, sums, open] = await Promise.all([
+      prisma.partner.count({ where: { status: "active" } }),
+      prisma.partnerDailyStat.aggregate({ where: { day: { gte: since } }, _sum: { visits: true, shoppers: true } }),
+      prisma.partnerPayout.findMany({ where: { status: "requested" }, select: { amountCents: true, requestedAt: true, partner: { select: { code: true } } }, orderBy: { requestedAt: "asc" }, take: 20 }),
+    ]);
+    return {
+      active,
+      visits7d: sums._sum.visits ?? 0,
+      shoppers7d: sums._sum.shoppers ?? 0,
+      openPayouts: open.map((p) => ({ code: p.partner.code, amountCents: p.amountCents, requestedAt: p.requestedAt })),
+    };
+  },
   // Two small reads on a table of a few rows: a count, and the unlinked ones (capped).
   storePlans: async () => {
     const [total, unlinked] = await Promise.all([

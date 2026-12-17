@@ -294,6 +294,8 @@ export const NAV_GROUPS: NavGroup[] = [
       // people, this one lists the three widgets and the HTML to paste. The
       // widgets themselves have been live for months with no public page
       // describing them.
+      // The partner programme (2026-12-17): guide writers and creators paid per shopper they send.
+      { href: "/partners", label: "Partner programme", keywords: ["affiliate", "affiliate program", "affiliate programme", "partner", "partners", "earn", "referral", "get paid", "blog", "guide writer", "monetise", "monetize"] },
       { href: "/embed", label: "Widgets for your site", keywords: ["embed", "embed widget", "widget", "iframe", "badge", "price badge", "countdown widget", "add to my site", "api"] },
       { href: "/resources", label: "Community sites & tools", keywords: ["resources", "community", "fan sites", "deck builder", "tier list", "riftbound sites", "links"] },
       // The header's own Discord icon is desktop-only (Navbar.tsx, lg:grid) —

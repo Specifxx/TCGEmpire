@@ -19,7 +19,7 @@ import { inboxEmail } from "./owner";
 export const MAX_PER_HOUR = 8;
 export const MAX_PER_DAY = 25;
 
-export type InboxKind = "contact" | "feedback" | "store-suggestion" | "price-report" | "support" | "affiliate" | "creator-profile" | "store-plan" | "sister-alert" | "sister-ad" | "giveaway" | "giveaway-winner" | "checkup" | "pull-log";
+export type InboxKind = "contact" | "feedback" | "store-suggestion" | "price-report" | "support" | "affiliate" | "creator-profile" | "store-plan" | "sister-alert" | "sister-ad" | "giveaway" | "giveaway-winner" | "checkup" | "pull-log" | "partner";
 
 export interface InboxItem {
   kind: InboxKind;
@@ -53,11 +53,13 @@ const LABEL: Record<InboxKind, string> = {
   checkup: "Collection check-up request",
   // Community pull rates (lib/pull-rates.ts, 2026-11-26): the first log and every 50th, never one a log.
   "pull-log": "Community pull logs",
+  // The partner programme (lib/partners, 2026-12-17): a new partner, or a payout request.
+  partner: "Partner programme",
 };
 
 /** Where the email's button goes: creator applications are reviewed in /admin/affiliates, Stores plans linked in /admin/store-partners. */
 const inboxHref = (kind: InboxKind) =>
-  `${SITE_URL}${kind === "affiliate" ? "/admin/affiliates" : kind === "creator-profile" ? "/admin/creators" : kind === "store-plan" ? "/admin/store-partners" : kind === "giveaway-winner" ? "/admin/giveaway" : "/admin/messages"}`;
+  `${SITE_URL}${kind === "affiliate" ? "/admin/affiliates" : kind === "creator-profile" ? "/admin/creators" : kind === "store-plan" ? "/admin/store-partners" : kind === "giveaway-winner" ? "/admin/giveaway" : kind === "partner" ? "/admin/partners" : "/admin/messages"}`;
 
 const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n)}…` : s);
 const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();

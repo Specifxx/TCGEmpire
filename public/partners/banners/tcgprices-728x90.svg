@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="728" height="90" viewBox="0 0 728 90" role="img" aria-label="TCG Prices: Compare every TCG prices across every store">
+<rect width="728" height="90" rx="12" fill="#0f1623"/>
+<rect x="0" y="0" width="6" height="90" fill="#2457e0"/>
+<text x="24" y="38" font-family="Inter,Arial,Helvetica,sans-serif" font-size="22" font-weight="800" fill="#fff">TCG Prices</text>
+<text x="24" y="66" font-family="Inter,Arial,Helvetica,sans-serif" font-size="16" fill="#c9d1dc">Compare every TCG prices across every store</text>
+<rect x="540" y="25" width="164" height="40" rx="10" fill="#2457e0"/>
+<text x="622" y="51" font-family="Inter,Arial,Helvetica,sans-serif" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">Find the cheapest →</text>
+</svg>

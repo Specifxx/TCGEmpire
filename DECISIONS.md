@@ -28553,3 +28553,32 @@ leaked file or datamine.
 
 **No new URL.** The gallery lives on the two pages that already rank (/sets/legacy, the spoilers post) and on each
 card's own page, so the core update sees more substance on existing pages rather than a new thin one. No `[deploy]`.
+
+## 2026-12-17 — Partner programme: guide writers paid per shopper, not a share of commission
+
+Owner (17 Dec): the guides and blog posts that rank #1 for Riftbound, Pokémon, MTG and One Piece should send readers to our
+sites "through a tracked link" and be paid "a little bit based on the amount of revenue". `/partners` (signup, rates, FAQ),
+`/partners/terms`, `/partners/kit` (links, banners, the embed card) and a token dashboard `/partners/dashboard?t=` on
+riftcompare.com serve all five sites (Rift, DexCompare, MTG Compare, OP Compare, TCG Prices); `/admin/partners` approves
+payouts. Code in `src/lib/partners/` (pure rules in `rules.ts`), the browser side in `src/lib/partner-ref.ts` (the same file
+in all five repos), tests in `tests/partners.test.ts`.
+
+- **Why per shopper, not a percentage.** Amazon Associates bars paying anyone for clicks on our links (Participation
+  Requirements 6(g), and 12: making it happen counts as doing it); eBay Partner Network calls a paid referrer an "Agent" that
+  needs eBay's written approval (Network Agreement III.C); TCGplayer/Impact contract terms are private. So the pay is a fixed
+  A$ rate per **shopper** (a visitor who came from the partner's `?via=<code>` link in the last 30 days and opened any store,
+  eBay, TCGplayer or Amazon link that day), paid from our own revenue, never computed from or conditional on a network's sale.
+  Rates are about 30% of what a shopper earned us in Nov-Dec 2026 (A$ per buy click: Rift ~0.19, Dex ~0.17, MTG ~0.10, OP and
+  TCG Prices ~0.03; ~1.5 clicks a shopper): Rift 8c, Dex 7c, MTG 4c, OP 2c, TCG Prices 2c (`SHOPPER_RATE_CENTS`). Change a rate
+  only with the earnings behind it; it is printed on /partners.
+- **Counting.** Each partner's visitors carry `pt` + six letters in every affiliate sub-id (so the networks' own reports show
+  what they really earn); a visitor is counted once a day per partner by a salted HMAC of the IP (`PartnerSeen`, deleted after
+  35 days, never the IP), a shopper only when that visitor's visit was counted, bots by user agent, 60 events an hour per IP,
+  exact-origin CORS for the five sites. `?ref=` stays the member invite link; partners use `?via=`.
+- **Money.** 30-day hold, A$25 minimum, paid on request by PayPal or Wise, normally within 7 days; new partners capped A$100 a month for
+  60 days, then A$500. A month is held for a manual look when over 70% of 100+ visits shop, or 1,000+ visits bring under 1%.
+  A paid payout is booked as a `ManualCost` ("Creators"). Every signup and payout request notifies the owner.
+- All four tables (`Partner`, `PartnerDailyStat`, `PartnerSeen`, `PartnerPayout`) are private: never in `PUBLIC_MODELS`.
+- Ops check `money:partners` warns when a payout request has waited 10 days.
+- Not used: Fetch TCG (owner, 17 Dec: no email to Fetch for now). Later, with EPN's Special Business Models approval or
+  TCGplayer's written OK, a true revenue share could be offered; not asked yet.
