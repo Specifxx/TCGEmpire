@@ -368,6 +368,15 @@ export const HEADER_MENUS: HeaderMenu[] = [
       { title: "Opening product", links: pick("/tools/box-ev", "/tools/pull-tracker/radiance") },
     ],
   },
+  // Guides and the blog back in the top bar (owner, 2026-12-17; they left it on 2026-11-13). One more dropdown, from 1440px.
+  {
+    label: "Guides",
+    href: "/guides",
+    columns: [
+      { title: "Read", links: pick("/guides", "/blog") },
+      { title: "Learn", links: pick("/learn", "/guides/riftbound-banlist-explained", "/keywords") },
+    ],
+  },
   {
     label: "Deals & market",
     href: "/tools/deal-finder",

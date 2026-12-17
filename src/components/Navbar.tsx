@@ -93,6 +93,13 @@ export function Navbar() {
             <Link href="/sealed" className="hidden rounded-lg px-2 py-2 text-sm font-medium text-slate-200 hover:bg-ink-800 hover:text-white lg:block lg:px-2.5 min-[1440px]:hidden [@media(pointer:coarse)]:py-3.5">
               Sealed
             </Link>
+            {/* Guides and Blog (owner, 2026-12-17): Guides from lg and Blog from 1180px (the signed-out Log in / Sign up needs the room at 1024), the Guides dropdown carries both from 1440px. */}
+            <Link href="/guides" prefetch={false} className="hidden rounded-lg px-2 py-2 text-sm font-medium text-slate-200 hover:bg-ink-800 hover:text-white lg:block lg:px-2.5 min-[1440px]:hidden [@media(pointer:coarse)]:py-3.5">
+              Guides
+            </Link>
+            <Link href="/blog" prefetch={false} className="hidden rounded-lg px-2 py-2 text-sm font-medium text-slate-200 hover:bg-ink-800 hover:text-white min-[1180px]:block min-[1180px]:px-2.5 min-[1440px]:hidden [@media(pointer:coarse)]:py-3.5">
+              Blog
+            </Link>
             {/* Collection, and Scan once the scanner is open to this viewer (owner, 2026-11-19), from lg. */}
             <HeaderCollectionLinks />
             <GetPremiumLink

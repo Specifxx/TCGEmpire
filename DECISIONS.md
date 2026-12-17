@@ -28768,3 +28768,11 @@ Details table (never the customer's name or email beside them) and POSTs them to
 them by order number into the stored row `earnings:goaffpro-portal`. `fetchGoaffpro` uses that row first (an order counts when
 placed: the portal shows no shipping status), turns the source red when the read is over 9 days old (owner, same day: "make it a weekly task", Saturdays), and falls back to the
 token only when no portal read exists.
+
+## 2026-12-17: Guides and Blog are back in the header
+
+Owner, 17 Dec: "guides and blog in the top navigation bar". They had left the row on 2026-11-13 (the menu and footer carried
+them). Now a "Guides" dropdown (Guides, Blog, Learn, Ban list, Keywords) joins the three mega menus from 1440px, plain Guides
+and Blog links stand in from lg to 1439px (measured at 1200px, no overflow), and below lg the full-screen menu opens with
+Guides and Blog buttons (the phone header row has no room). Pricing and the account control are untouched.
+`tests/header-menus.test.ts`, `tests/one-navigation.test.ts`.

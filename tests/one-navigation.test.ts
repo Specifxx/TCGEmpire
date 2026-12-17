@@ -57,7 +57,7 @@ test("the header's menu button is at every width, and it is the only control tha
   assert.match(button, /setOpen\(true\)/);
 });
 
-test("the header row is the calm one: brand, Database, the one search, three menus, Pricing, theme, market, account, cart, menu", () => {
+test("the header row is the calm one: brand, Database, the one search, four menus, Pricing, theme, market, account, cart, menu", () => {
   const nav = codeOnly(read("src/components/Navbar.tsx"));
   // The brand is in the header at every width (the rail owned it from lg until 2026-11-13); the word waits for xl.
   assert.match(nav, /className="tap-link min-w-11 shrink-0 gap-2" aria-label="RiftCompare home"/);
@@ -69,10 +69,12 @@ test("the header row is the calm one: brand, Database, the one search, three men
   assert.match(nav, /<div className="flex items-center gap-1 pb-3 lg:hidden">[\s\S]{0,120}?<HeaderSearchSlot mobile>/);
   // The three mega menus from 1440px; the plain Sealed link stands in from lg to 1439px.
   assert.match(nav, /<HeaderMegaMenu menus=\{HEADER_MENUS\} className="hidden min-\[1440px\]:flex" \/>/);
-  assert.deepEqual(HEADER_MENUS.map((m) => m.label), ["Singles", "Sealed", "Deals & market"]);
+  assert.deepEqual(HEADER_MENUS.map((m) => m.label), ["Singles", "Sealed", "Guides", "Deals & market"]);
   assert.match(nav, /<Link href="\/sealed" className="hidden [^"]*lg:block[^"]*min-\[1440px\]:hidden/);
-  // What left the row on 2026-11-13: Blog, Tools and the Discord icon (the menu and the footer row carry them).
-  assert.doesNotMatch(nav, /<Link href="\/blog"|<Link href="\/tools"/, "Blog and Tools are in the menu and the footer, not the row");
+  // Guides and Blog came back to the row on 2026-12-17 (owner): plain links lg to 1439px, the Guides dropdown from 1440px.
+  assert.match(nav, /href="\/guides"[\s\S]*href="\/blog"/);
+  // Tools and the Discord icon left the row on 2026-11-13 (the menu and the footer row carry them).
+  assert.doesNotMatch(nav, /<Link href="\/tools"/, "Tools is in the menu and the footer, not the row");
   assert.doesNotMatch(nav, /DISCORD_URL|Join our Discord/, "the Discord icon is in the footer row, not the header");
   // Still here: Pricing (twice: the phone slot and the lg row), theme, market, account, cart, the watchlist once used.
   assert.equal((nav.match(/<GetPremiumLink\b/g) ?? []).length, 2);

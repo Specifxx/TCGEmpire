@@ -419,6 +419,11 @@ export function CinematicNavMenu() {
                 <ThemeToggle variant="row" />
               </div>
               {/* "Add to home screen" (UI pass 2026-12-16, as on Dex and MTG): an entry, never a pop-up. Phones and tablets only. */}
+              {/* Guides and Blog first on a phone, where the header row has no room for them (owner, 2026-12-17). */}
+              <div className="mt-3 flex gap-2 lg:hidden">
+                <Link href="/guides" prefetch={false} onClick={close} className="flex min-h-11 flex-1 items-center justify-center rounded-lg border border-ink-700 bg-ink-850 text-sm font-semibold text-slate-100">Guides</Link>
+                <Link href="/blog" prefetch={false} onClick={close} className="flex min-h-11 flex-1 items-center justify-center rounded-lg border border-ink-700 bg-ink-850 text-sm font-semibold text-slate-100">Blog</Link>
+              </div>
               <div className="mt-2 lg:hidden">
                 <InstallApp name="RiftCompare" />
               </div>
