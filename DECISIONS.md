@@ -28497,6 +28497,19 @@ the live Stripe account and the sisters' Ed25519 key (`lib/data-api/`).
   API calls are Vercel Analytics events on tcgprices.app (`data_api_call`, `data_api_refused`, `data_export`,
   `data_checkout_start`, `data_purchase_claimed`). Go/no-go read 17 Jan 2027.
 
+## 2026-12-17 — f1: paid rows first, the cheapest store, then "Compare N more stores" (A/B)
+
+The owner (17 Dec): about 80% of buy clicks should go to eBay, TCGplayer and Amazon; "we're giving the other ones too much room".
+Vercel buy_click 3-16 Dec: 34% of RiftCompare's reached a paying row (809 of 2,387). The store rows under the paid rows took the
+rest: the sealed list (`sealed_row`, 659) and the card quick view's stores (`modal`, 551 unpaid). Test `f1` (`lib/fold-test.ts`,
+`lib/fold-test-boot.ts`; 18 Dec to 1 Jan, 50/50 by browser, localStorage `f1-arm`): arm `fold` shows the paid rows, then only the
+first store you can buy from (the cheapest, its price, badge and button untouched), then "Compare N more in-stock stores", which
+opens the rest (and the tools bar) in place. Nothing is re-ranked or renamed, so the cheapest price is always in view. A boot script
+marks `<html data-f1>` before the first paint and `globals.css` folds `.f1-rest`, so the server HTML and the CDN copy are the same
+for everyone and nothing shifts. buy_click carries `f1_arm`; `f1_seen` {f1_arm} is the exposure (once a visit, a list with stores to
+fold); `f1_open` counts the fold opened. Read: paid clickers per exposed visitor by arm (buy clickers as the guard), first look
+21 Dec. Dex and MTG run the same test in their kit (xp `f1`, reader line here). The winner ships as an ordinary change.
+
 ## Legacy spoiler gallery: captured reveals become cards, badged and credited — 2026-12-17
 
 **Why.** The owner: "for Radiance we had a card gallery, and it was better than the actual card gallery because all

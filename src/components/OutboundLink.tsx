@@ -19,6 +19,7 @@ import { ebayPopNow } from "@/lib/ebay-pop";
 import { isNativeApp, openExternal } from "@/lib/native";
 import { announceBuyClick } from "@/lib/buy-click-event";
 import { tkoArmNow } from "@/lib/takeover-kit";
+import { f1ArmNow } from "@/lib/fold-test";
 
 // An outbound "buy" link. It fires a click beacon to /api/click, which adds one
 // to a per-day, per-network Counter row (2026-10-27, "Click counts by day" in
@@ -251,7 +252,7 @@ export function OutboundLink({
     const checkout = isCheckoutLink(href);
     barTestClick(e.currentTarget, isPaidLink(href));
     sealedBuyClick(e.currentTarget, isPaidLink(href));
-    trackEvent("buy_click", { tko_arm: tkoArmNow() || undefined, dock_arm: dockArmNow(), ad_look: adLookNow(), cart_arm: cartArmNow(), top_arm: topArmNow(), ebay_btn: ebayBtnNow(), ebay_pop: ebayPopNow(),
+    trackEvent("buy_click", { tko_arm: tkoArmNow() || undefined, f1_arm: f1ArmNow() || undefined, dock_arm: dockArmNow(), ad_look: adLookNow(), cart_arm: cartArmNow(), top_arm: topArmNow(), ebay_btn: ebayBtnNow(), ebay_pop: ebayPopNow(),
       link_type: checkout ? "checkout" : "product",
       retailer,
       country,
