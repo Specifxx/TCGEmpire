@@ -123,7 +123,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
   { id: "m1", area: "growth", what: 'quick view "Compare with another product" side-by-side (on) vs none (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-17", to: "2026-12-30", sequential: true },
   // f1 (Dex/MTG lib/xp.ts, components/EbayStrip.tsx; owner 17 Dec: ~80% of buy clicks to eBay/TCGplayer/Amazon): every price list shows
   // the paid rows, the cheapest store, then "Compare N more stores" (fold) vs today's list (off). Paid clicks are the money; buy guards.
-  { id: "f1", area: "revenue", what: 'price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy", "tcg", "ebay"], from: "2026-12-18", to: "2026-12-31", sequential: true },
+  { id: "f1", area: "revenue", what: 'price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy", "tcg", "ebay"], from: "2026-12-18", to: "2026-12-31", sequential: true },
   // OP Compare's twin of f1 (OpCompare #435, lib/fold-test.ts): its own coin `f1-arm`, one event `op_f1` k = "<arm>:<stage>". OP
   // releases weekly, so it goes live Mon 21 Dec.
   { id: "op-f1", area: "revenue", what: 'OP price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["oc"], event: "op_f1", kit: false, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy"], from: "2026-12-21", to: "2026-12-31", sequential: true },
