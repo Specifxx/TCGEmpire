@@ -238,6 +238,10 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
   const allEarnedOf = (key: string) => ledgerAll.find((r) => r.key === key)?.earned ?? 0;
   const allTotal = ledgerAll.reduce((n, r) => n + r.net, 0);
   const rangeTotal = ledger.reduce((n, r) => n + r.net, 0);
+  // Connection status in one line (2026-12-17): the section opens itself only when a source is in error.
+  const connectionList = [...sources.map((s) => s.status), ...costs.filter((c) => !c.entry).map((c) => c.status)];
+  const connectionsOk = connectionList.filter((st) => st === "ok").length;
+  const connectionsDown = connectionList.filter((st) => st === "error").length;
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
@@ -270,6 +274,16 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
         </div>
       </div>
 
+      {/* Key numbers first (2026-12-17): today, 7 and 30 days, all from the same combined totals as the tabs below. */}
+      <div className="mt-5 grid grid-cols-3 gap-2" data-earnings-headline>
+        {(["1d", "7d", "30d"] as const).map((k) => (
+          <Link key={k} href={href({ range: k })} className={`card-surface rounded-xl border p-3 ${k === range ? "border-ink-500" : "border-ink-700"}`}>
+            <div className="text-[10px] font-bold uppercase tracking-widest text-slate-400">{RANGES.find((r) => r.key === k)!.label}</div>
+            <div className="num mt-0.5 text-lg font-extrabold text-white sm:text-2xl">{money(combined(k).cents)}</div>
+          </Link>
+        ))}
+      </div>
+
       {/* Range tabs */}
       <div role="tablist" aria-label="Range" className="mt-5 flex flex-wrap gap-1 rounded-xl border border-ink-700 bg-ink-900/70 p-1">
         {RANGES.map((r) => (
@@ -286,7 +300,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
       </div>
 
       {/* Combined headline for the picked range */}
-      <div className="mt-4 grid gap-3 sm:grid-cols-3 [&>*]:min-w-0">
+      <div className="mt-4 grid items-start gap-3 sm:grid-cols-3 [&>*]:min-w-0">
         <div className="card-surface space-y-3 rounded-2xl border border-ink-700 p-4 sm:col-span-1">
           <div>
             <div className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Earnings · {RANGES.find((r) => r.key === range)!.label}</div>
@@ -302,8 +316,8 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
             <span className={`num text-lg font-extrabold ${profit(range) >= 0 ? "text-up" : "text-rose-400"}`}>{money(profit(range))}</span>
           </div>
         </div>
-        <section className="card-surface rounded-2xl border border-ink-700 p-4 sm:col-span-2">
-          <h2 className="font-bold">Weekly earnings change · {money(week.change)}</h2>
+        <details className="card-surface rounded-2xl border border-ink-700 p-4 sm:col-span-2 group">
+          <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 [&::-webkit-details-marker]:hidden font-bold">Weekly earnings change · {money(week.change)}<span className="ml-auto shrink-0 text-xs font-bold text-slate-400 group-open:hidden">Show ▾</span><span className="ml-auto hidden shrink-0 text-xs font-bold text-slate-400 group-open:inline">Hide ▴</span></summary>
           <p className="my-2 text-xs text-slate-400">Seven days ending on each date, including pending amounts. Excludes today and the two previous days for reporting delays. Manual uploads may lag further.</p>
           {failed.map(s => <p key={s.key} className="text-sm text-amber-300">{SOURCE_LABELS[s.key]} failed to refresh. {s.days.length ? "Showing saved figures." : "Figures unavailable."}</p>)}
           {live.some(s => s.key === "tcgplayer" && /Bonus invoices could not be read|refuses invoice reads/.test(s.detail ?? "")) && <p className="text-sm text-amber-300">Impact bonus invoices can&apos;t be read automatically. See &quot;TCGplayer bonuses (Impact)&quot; below.</p>}
@@ -318,8 +332,8 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
               <tfoot><tr className="border-t border-ink-700 font-bold"><th className="text-left">Combined</th><td>{money(week.previous)}</td><td>{money(week.current)}</td><td>{money(week.change)}</td></tr></tfoot>
             </table>
           </div>
-        </section>
-        <div className="card-surface rounded-2xl border border-ink-700 p-4 sm:col-span-2">
+        </details>
+        <div className="card-surface rounded-2xl border border-ink-700 p-4 sm:col-span-3">
           <div className="text-[11px] font-bold uppercase tracking-widest text-slate-400">{range === "all" ? "By month" : "By day"}</div>
           {series.length ? (
             <div className="mt-2 flex h-28 items-end gap-px" aria-label="Combined earnings chart">
@@ -378,8 +392,8 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
       </section>
 
       {/* Where we're heading: this quarter and the next four, projected */}
-      <section className="card-surface mt-4 rounded-2xl border border-ink-700 p-4" data-earnings-forecast>
-        <div className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Forecast · projected earnings by quarter</div>
+      <details className="card-surface mt-4 rounded-2xl border border-ink-700 p-4 group" data-earnings-forecast>
+        <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 [&::-webkit-details-marker]:hidden text-[11px] font-bold uppercase tracking-widest text-slate-400">Forecast · projected earnings by quarter<span className="ml-auto shrink-0 text-xs font-bold text-slate-400 group-open:hidden">Show ▾</span><span className="ml-auto hidden shrink-0 text-xs font-bold text-slate-400 group-open:inline">Hide ▴</span></summary>
         {forecast ? (
           <div className="mt-2">
             <EarningsForecast forecast={forecast} money={money} shortDay={shortDay} />
@@ -387,7 +401,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
         ) : (
           <p className="mt-2 text-sm text-slate-500">Needs at least 30 days of earnings to project.</p>
         )}
-      </section>
+      </details>
 
       {/* Every source × every range, and the combined row */}
       <div className="card-surface mt-4 overflow-x-auto rounded-2xl border border-ink-700">
@@ -485,9 +499,9 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
       ))}
       {/* Every site: what it earned, what its Vercel project cost, and the difference */}
       {/* Ad tests (2026-11-14): did each paid ad earn back what it cost? lib/earnings/ad-tests.ts */}
-      <section className="card-surface mt-4 rounded-2xl border border-ink-700 p-4" data-ad-tests>
+      <details className="card-surface mt-4 rounded-2xl border border-ink-700 p-4 group" data-ad-tests>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-sm font-extrabold text-white">Ad tests: spend vs what their visitors earned</h2>
+          <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 [&::-webkit-details-marker]:hidden text-sm font-extrabold text-white">Ad tests: spend vs what their visitors earned<span className="ml-auto shrink-0 text-xs font-bold text-slate-400 group-open:hidden">Show ▾</span><span className="ml-auto hidden shrink-0 text-xs font-bold text-slate-400 group-open:inline">Hide ▴</span></summary>
           <span className="text-xs text-slate-400">
             Earned = real TCGplayer, eBay and Amazon sales from ad visitors (their links carry the tag &ldquo;fbad&rdquo;), up to {ATTRIBUTION_DAYS} days after the ad ends. Spend, clicks and visits are read from Meta and Vercel each day.
           </span>
@@ -539,13 +553,13 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
             </tbody>
           </table>
         </div>
-      </section>
+      </details>
       {/* Paid creator deals (2026-11-20): did each creator earn back 1.5x what they were paid? lib/earnings/creator-deals.ts */}
-      <section className="card-surface mt-4 rounded-2xl border border-ink-700 p-4" data-creator-deals>
+      <details className="card-surface mt-4 rounded-2xl border border-ink-700 p-4 group" data-creator-deals>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-sm font-extrabold text-white">
+          <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 [&::-webkit-details-marker]:hidden text-sm font-extrabold text-white">
             Paid creators: {money(creatorMonthSpent)} of {money(toDisplay(PROGRAMME_MONTHLY_CAP_CENTS, "AUD", display))} this month
-          </h2>
+          <span className="ml-auto shrink-0 text-xs font-bold text-slate-400 group-open:hidden">Show ▾</span><span className="ml-auto hidden shrink-0 text-xs font-bold text-slate-400 group-open:inline">Hide ▴</span></summary>
           <span className="text-xs text-slate-400" data-clipper-intake={creatorHeadroom.newClippersOpen ? "open" : "paused"}>
             {money(creatorHeadroom.committed)} paid or owed, {money(creatorHeadroom.remaining)} left.{" "}
             {creatorHeadroom.newClippersOpen ? "New clippers: open." : "New clippers: PAUSED until next month (90% of the cap is committed)."}{" "}
@@ -603,10 +617,10 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
         ) : (
           <p className="mt-2 text-sm text-slate-500">No paid creator has signed yet.</p>
         )}
-      </section>
-      <section className="card-surface mt-4 rounded-2xl border border-ink-700 p-4" data-site-ledger>
+      </details>
+      <details className="card-surface mt-4 rounded-2xl border border-ink-700 p-4 group" data-site-ledger>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-sm font-extrabold text-white">By site: earned vs Vercel cost · {RANGES.find((r) => r.key === range)!.label}, and all time</h2>
+          <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 [&::-webkit-details-marker]:hidden text-sm font-extrabold text-white">By site: earned vs Vercel cost · {RANGES.find((r) => r.key === range)!.label}, and all time<span className="ml-auto shrink-0 text-xs font-bold text-slate-400 group-open:hidden">Show ▾</span><span className="ml-auto hidden shrink-0 text-xs font-bold text-slate-400 group-open:inline">Hide ▴</span></summary>
           <span className="text-xs text-slate-400">
             {vercelCost?.status === "ok"
               ? `Vercel per project from its billing API (last 120 days; earlier invoices count on the shared row). All time = since ${EARNINGS_SINCE}.`
@@ -679,11 +693,11 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
             </tfoot>
           </table>
         </div>
-      </section>
+      </details>
       {/* Each network's pieces, to match against its own dashboard */}
       {checked.length > 0 && (
-        <section className="card-surface mt-4 rounded-2xl border border-ink-700 p-4" data-earnings-checks>
-          <h2 className="text-sm font-extrabold text-white">Check against each network&apos;s dashboard</h2>
+        <details className="card-surface mt-4 rounded-2xl border border-ink-700 p-4 group" data-earnings-checks>
+          <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 [&::-webkit-details-marker]:hidden text-sm font-extrabold text-white">Check against each network&apos;s dashboard<span className="ml-auto shrink-0 text-xs font-bold text-slate-400 group-open:hidden">Show ▾</span><span className="ml-auto hidden shrink-0 text-xs font-bold text-slate-400 group-open:inline">Hide ▴</span></summary>
           <p className="mt-1 text-xs text-slate-400">
             {RANGES.find((r) => r.key === range)!.label} = {spanFrom} to {today} (Sydney days; eBay and AdSense dates are in their own time zone). Set the same dates on the network&apos;s dashboard. Amounts are in the network&apos;s own currency, unconverted.
           </p>
@@ -705,7 +719,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
               </div>
             ))}
           </div>
-        </section>
+        </details>
       )}
       {/* Ad sales to stores and companies (lib/sister-ads), broken out of the Stripe line */}
       <AdSalesPanel />
@@ -766,8 +780,8 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
       </p>
 
       {/* Setup and status, per source */}
-      <section className="mt-8">
-        <h2 className="text-lg font-extrabold text-white">Connections</h2>
+      <details open={sources.some((s) => s.status === "error") || costs.some((c) => !c.entry && c.status === "error")} className="mt-8 group">
+        <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 [&::-webkit-details-marker]:hidden text-lg font-extrabold text-white">Connections <span className="text-xs font-normal text-slate-400">· {connectionsOk} of {connectionList.length} connected{connectionsDown ? ` · ${connectionsDown} with errors` : ""}</span><span className="ml-auto shrink-0 text-xs font-bold text-slate-400 group-open:hidden">Show ▾</span><span className="ml-auto hidden shrink-0 text-xs font-bold text-slate-400 group-open:inline">Hide ▴</span></summary>
         <ul className="mt-2 space-y-2">
           {sources.map((s) => (
             <li key={s.key} className="card-surface flex flex-wrap items-start justify-between gap-2 rounded-xl border border-ink-700 px-4 py-3 text-sm">
@@ -790,10 +804,10 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
               </li>
             ))}
         </ul>
-      </section>
+      </details>
 
-      <section className="mt-8">
-        <h2 className="text-lg font-extrabold text-white">Costs</h2>
+      <details className="mt-8 group">
+        <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 [&::-webkit-details-marker]:hidden text-lg font-extrabold text-white">Costs<span className="ml-auto shrink-0 text-xs font-bold text-slate-400 group-open:hidden">Show ▾</span><span className="ml-auto hidden shrink-0 text-xs font-bold text-slate-400 group-open:inline">Hide ▴</span></summary>
         <p className="mt-1 text-sm text-slate-400">
           One-off costs (ads, a domain) and repeating ones (Vercel Premium, your Claude plan). Changed plan? Stop the old entry and add the new one, so past months keep the old price.
         </p>
@@ -802,10 +816,10 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
           adminKey={keyOk && !me?.isAdmin ? token! : null}
           today={today}
         />
-      </section>
+      </details>
 
-      <section className="mt-8" data-amazon-clicks>
-        <h2 className="text-lg font-extrabold text-white">Amazon clicks per site (automatic)</h2>
+      <details className="mt-8 group" data-amazon-clicks>
+        <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 [&::-webkit-details-marker]:hidden text-lg font-extrabold text-white">Amazon clicks per site (automatic)<span className="ml-auto shrink-0 text-xs font-bold text-slate-400 group-open:hidden">Show ▾</span><span className="ml-auto hidden shrink-0 text-xs font-bold text-slate-400 group-open:inline">Hide ▴</span></summary>
         <p className="mt-1 text-sm text-slate-400">
           Counted from each site&apos;s Amazon link clicks in Vercel Web Analytics and refreshed every three hours, with nothing for you to do. Visitors who decline analytics are not counted, so treat it as a floor. Amazon earnings themselves are not available automatically; the optional figures box below is for actuals. The last column splits the shared tracking IDs&apos; 30-day earnings by each site&apos;s share of these clicks: an estimate from clicks, never counted in a site&apos;s own earnings or any total.
         </p>
@@ -839,10 +853,10 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
         ) : (
           <p className="mt-3 text-sm text-slate-500">No counts yet. They appear after the next three-hourly refresh.</p>
         )}
-      </section>
+      </details>
 
-      <section className="mt-8" data-network-clicks>
-        <h2 className="text-lg font-extrabold text-white">Clicks the networks counted</h2>
+      <details className="mt-8 group" data-network-clicks>
+        <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 [&::-webkit-details-marker]:hidden text-lg font-extrabold text-white">Clicks the networks counted<span className="ml-auto shrink-0 text-xs font-bold text-slate-400 group-open:hidden">Show ▾</span><span className="ml-auto hidden shrink-0 text-xs font-bold text-slate-400 group-open:inline">Hide ▴</span></summary>
         <p className="mt-1 text-sm text-slate-400">
           Each affiliate network&apos;s own click count (eBay Partner Network and TCGplayer on Impact are read from their reporting APIs every three hours; Amazon comes from the daily Chrome read of the Reports page), beside the earnings they led to. Conversion is the network&apos;s orders divided by its clicks (Amazon: ordered items); earnings per click is earnings including pending. Reconciliation compares the network&apos;s clicks with our own tracked buy clicks (Vercel Web Analytics, a floor because visitors can decline analytics): a ratio far under 1 means clicks are being lost before they reach the network.
         </p>
@@ -943,18 +957,18 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
             {reported ? `Nothing counted in the last four weeks. ${reported.detail ?? ""}` : "No counts yet. eBay and TCGplayer appear after the next three-hourly refresh; Amazon after the next daily Chrome read."}
           </p>
         )}
-      </section>
+      </details>
 
-      <section className="mt-8" data-amazon-upload>
-        <h2 className="text-lg font-extrabold text-white">Amazon Associates figures (optional, entered by hand)</h2>
+      <details className="mt-8 group" data-amazon-upload>
+        <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 [&::-webkit-details-marker]:hidden text-lg font-extrabold text-white">Amazon Associates figures (optional, entered by hand)<span className="ml-auto shrink-0 text-xs font-bold text-slate-400 group-open:hidden">Show ▾</span><span className="ml-auto hidden shrink-0 text-xs font-bold text-slate-400 group-open:inline">Hide ▴</span></summary>
         <p className="mt-1 text-sm text-slate-400">
           Amazon gives accounts our size no reporting API, so Claude in Chrome reads each store&apos;s Reports page and types the figures in here. Whenever you like, copy the Chrome prompt below (it already carries each store&apos;s dates, from the day after the last figures to today) and run it. Each save replaces that store&apos;s days in its range, so overlap never double counts; per-tracking-ID totals are spread over the days in proportion to the days&apos; totals.
         </p>
         <AmazonUploadForm stores={amazonCoverage} prompt={amazonChromePrompt(amazonCoverage, today)} adminKey={keyOk && !me?.isAdmin ? token! : null} />
-      </section>
+      </details>
 
-      <section className="mt-8" data-impact-bonuses>
-        <h2 className="text-lg font-extrabold text-white">TCGplayer bonuses (Impact)</h2>
+      <details className="mt-8 group" data-impact-bonuses>
+        <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 [&::-webkit-details-marker]:hidden text-lg font-extrabold text-white">TCGplayer bonuses (Impact)<span className="ml-auto shrink-0 text-xs font-bold text-slate-400 group-open:hidden">Show ▾</span><span className="ml-auto hidden shrink-0 text-xs font-bold text-slate-400 group-open:inline">Hide ▴</span></summary>
         <p className="mt-2 text-sm text-slate-200" data-impact-bonus-status>
           {(() => {
             const tcg = live.find((s) => s.key === "tcgplayer");
@@ -967,18 +981,18 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
           Impact pays TCGplayer&apos;s tier bonus as an &quot;Other Earning&quot;, not as a sale. Each refresh reads it from Impact&apos;s Other Earnings report, dated to the last day of the month it rewards, and counts it inside TCGplayer above. Nothing needs typing. Use this box only if that report stops answering: a month the report already shows is never counted twice.
         </p>
         <ManualEarningsForm source="impactbonus" label="Impact bonus" defaultCurrency="USD" entries={impactBonusManual} adminKey={keyOk && !me?.isAdmin ? token! : null} />
-      </section>
+      </details>
 
-      <section className="mt-8">
-        <h2 className="text-lg font-extrabold text-white">Mediavine (entered by hand)</h2>
+      <details className="mt-8 group">
+        <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 [&::-webkit-details-marker]:hidden text-lg font-extrabold text-white">Mediavine (entered by hand)<span className="ml-auto shrink-0 text-xs font-bold text-slate-400 group-open:hidden">Show ▾</span><span className="ml-auto hidden shrink-0 text-xs font-bold text-slate-400 group-open:inline">Hide ▴</span></summary>
         <p className="mt-1 text-sm text-slate-400">
           Mediavine has no reporting API. Copy each day&apos;s (or month&apos;s) earnings from the Mediavine dashboard here and they join the totals above.
         </p>
         <ManualEarningsForm entries={manual} adminKey={keyOk && !me?.isAdmin ? token! : null} />
-      </section>
+      </details>
 
-      <section className="mt-8" data-fetchtcg-earnings>
-        <h2 className="text-lg font-extrabold text-white">Fetch TCG referrals</h2>
+      <details className="mt-8 group" data-fetchtcg-earnings>
+        <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 [&::-webkit-details-marker]:hidden text-lg font-extrabold text-white">Fetch TCG referrals<span className="ml-auto shrink-0 text-xs font-bold text-slate-400 group-open:hidden">Show ▾</span><span className="ml-auto hidden shrink-0 text-xs font-bold text-slate-400 group-open:inline">Hide ▴</span></summary>
         {fetchPortal ? (
           <p className="mt-2 text-sm text-slate-200" data-fetchtcg-portal>
             <strong>{fetchPortal.referrals} referrals</strong> · {fetchPortal.earnedCents == null ? "–" : formatMoney(fetchPortal.earnedCents, fetchPortal.currency)} earned ·{" "}
@@ -990,7 +1004,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
           Code BCOMPARE, on every site&apos;s Fetch row in Australia: 50% of Fetch&apos;s fees on each new customer for 6 months. Fetch has no reporting API, so a daily scheduled read of fetchtcg.com/affiliates/portal books each day&apos;s growth in its total here, and it joins the totals above. Fetch pays by the 15th of the next month, on request. An entry typed below also counts, and is never counted twice. Clicks per site are the buy clicks with retailer &quot;fetchtcg&quot;.
         </p>
         <ManualEarningsForm source="fetchtcg" label="Fetch TCG" defaultCurrency="AUD" entries={fetchManual} adminKey={keyOk && !me?.isAdmin ? token! : null} />
-      </section>
+      </details>
     </div>
   );
 }
