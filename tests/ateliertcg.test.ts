@@ -3,8 +3,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { classifySealed, detectSet, fetchProducts, isTrackableSealedTitle, WHOLE_CATALOGUE } from "../src/lib/sealed-import";
 import { sealedFloorCents } from "../src/lib/ebay";
-import { DECOMMISSIONED_RETAILERS, RETAILERS } from "../src/lib/retailers";
+import { RETAILERS } from "../src/lib/retailers";
 import { SEALED_ONLY_SHOPIFY } from "../src/lib/sealed-stores";
+import { offerCurrencyOk } from "../src/lib/offer-currency";
 
 // L'Atelier TCG (Laval, QC; asked by email 2026-10-29) runs its own platform, not
 // Shopify, but serves Shopify's feed format for its whole catalogue at
@@ -14,11 +15,18 @@ import { SEALED_ONLY_SHOPIFY } from "../src/lib/sealed-stores";
 const FIXTURE = readFileSync(new URL("./fixtures/ateliertcg-products-2026-10-29.json", import.meta.url), "utf8");
 const STRICT = /riftbound|league\s*of\s*legends/i;
 
-test("L'Atelier TCG is no longer listed (no link back by 14 Dec), and its rows are purged", () => {
-  assert.equal(SEALED_ONLY_SHOPIFY.some((x) => x.key === "ateliertcg" || x.base.includes("ateliertcg")), false);
-  assert.ok(!RETAILERS.ateliertcg);
-  assert.ok(DECOMMISSIONED_RETAILERS.includes("ateliertcg"));
-  // Its second storefront was never listed either.
+test("L'Atelier TCG is a sealed-only CA store reading its whole catalogue strictly", () => {
+  const s = SEALED_ONLY_SHOPIFY.find((x) => x.key === "ateliertcg");
+  assert.ok(s, "registered in lib/sealed-stores.ts");
+  assert.equal(s.base, "https://ateliertcg.com");
+  assert.equal(s.country, "CA");
+  assert.equal(s.currency, "CAD");
+  assert.deepEqual(s.collections, [WHOLE_CATALOGUE]);
+  assert.ok((s.maxPages ?? 0) * 250 >= 2500, "1,716 products on 2026-10-29, with headroom");
+  assert.equal(s.strictTitles, true, "the catalogue holds every game");
+  assert.ok(!RETAILERS.ateliertcg, "no Riftbound singles: in RETAILERS it would read as a broken store");
+  assert.equal(offerCurrencyOk("ateliertcg", "CA"), true);
+  // Its second storefront sells the same stock at the same prices (284 of 284 products): one stock, one store.
   assert.ok(!SEALED_ONLY_SHOPIFY.some((x) => x.base.includes("ccctcg")) && !Object.values(RETAILERS).some((r) => r.base.includes("ccctcg")));
 });
 
