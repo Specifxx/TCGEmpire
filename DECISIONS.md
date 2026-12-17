@@ -28627,3 +28627,12 @@ The page reads only those files, plus the cached sealed loader for product names
 - **Ran up** rose more often than average (17% against 6% in the US) and fell more often too.
 
 The page says which signals the back-test supports and which it doesn't, per market. "Not financial advice" stays on the page.
+
+## 2026-12-17: The eBay sealed search reads 200 results, not 50 (owner: "I want ebay clicks to double")
+
+Rift's published sealed data of 17 Dec had a US eBay row on only 54 of 112 in-stock products, and none on the Radiance booster
+box that 75 US stores sell, though eBay US had over 100 real boxes from US sellers at US$100 to 150. The search asks for listings
+at or above the floor (half the cheapest store price, US$42.48 here) sorted cheapest first, and the 50 cheapest were all packs,
+singles and accessories the filters rightly refuse. `searchEbaySealed` now asks for Browse's ceiling, 200 (`EBAY_MAX_LIMIT`), in
+the same single call: no extra quota, no filter loosened (tests/ebay-sealed-floor.test.ts). Read the US/EU eBay row count in
+data/public/sealed-listings.json after the next import (before: US 54/112, EU 30/108 groups).
