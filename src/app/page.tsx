@@ -15,6 +15,8 @@ import { HomeFeaturedListing } from "@/components/home/HomeFeaturedListing";
 import { GiveawayHomeBanner } from "@/components/giveaway/GiveawayHomeBanner";
 import { UsCheapestRow } from "@/components/UsCheapestRow";
 import { getUsRowPick } from "@/lib/us-row-pick";
+import { HomeBoxShelf } from "@/components/home/HomeBoxShelf";
+import { getHomeShelves } from "@/lib/home-box-load";
 import { RIOT_DRAWINGS } from "@/lib/riot-drawings";
 import { EditorialHub } from "@/components/home/EditorialHub";
 import { HomePremiumBand } from "@/components/home/HomePremiumBand";
@@ -329,6 +331,8 @@ export default async function HomePage() {
   const rating = await getSiteRating();
   // The US buy-row A/B (lib/us-row.ts): its product, read from the self-caching US sealed groups.
   const usRowPick = await getUsRowPick();
+  // The box-first home A/B (hb1, lib/home-box-boot.ts): every market's shelf, from the self-caching sealed groups.
+  const homeShelves = await getHomeShelves();
   const storeCount = statsByCountry[country].stores;
   const storeWord = storeCount === 1 ? "store" : "stores";
   // Per-market Top Deals/movers, so HomeSections' sections can localise
@@ -353,6 +357,10 @@ export default async function HomePage() {
       />
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/home/FlagshipSisters.tsx). */}
       <FlagshipSisters className="-mt-6" />
+
+      {/* hb1, the box-first home A/B (owner, 2026-12-17; lib/home-box-boot.ts): booster boxes and cases right under the hero in
+          the "box" arm; nothing in the "off" arm. Browser only, its height reserved before the first paint. */}
+      <HomeBoxShelf shelves={homeShelves} />
 
       {/* "Cheapest in the US now" (US buy-row A/B from 3 Dec, lib/us-row.ts): US visitors only, browser only, half of them. */}
       <UsCheapestRow pick={usRowPick} page="home" />

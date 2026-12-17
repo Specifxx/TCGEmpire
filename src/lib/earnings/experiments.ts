@@ -132,6 +132,10 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // OP Compare's twin of f1 (OpCompare #435, lib/fold-test.ts): its own coin `f1-arm`, one event `op_f1` k = "<arm>:<stage>". OP
   // releases weekly, so it goes live Mon 21 Dec.
   { id: "op-f1", area: "revenue", what: 'OP price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["oc"], event: "op_f1", kit: false, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy"], from: "2026-12-21", to: "2026-12-31", sequential: true },
+  // hb1, the box-first home (owner, 2026-12-17; lib/home-box-boot.ts): RiftCompare's home with a shelf of booster boxes and cases
+  // (pre-orders, then newest sets first) under the hero vs today's home. Coin `hb1-arm`, one event `home_box` k = "<arm>:<stage>";
+  // seen = a visit that drew the home, buy/paid = that visit's first buy and paid click anywhere, nav = it went on to another page.
+  { id: "hb1", area: "growth", what: "Rift home: booster boxes and cases shelf under the hero (box) vs today's home (off)", sites: ["rc"], event: "home_box", kit: false, arms: ["off", "box"], seen: "seen", goals: ["buy", "paid", "nav"], from: "2026-12-18", to: "2026-12-31", sequential: true },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 

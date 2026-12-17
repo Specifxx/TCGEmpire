@@ -28669,3 +28669,18 @@ every Performance Bonus with its date, brand, amount and expected payment date (
 bonus dated in the first three days of a month rewards the month before and is dated to its last day; paid once its payment date
 has passed. Invoices stay as the fallback, then the hand-entry box (only for months neither shows). `IMPACT_BONUS_REPORT`
 overrides the handle. The detail line records the report's columns so a renamed column shows up.
+
+## 2026-12-17 — hb1: a box-first home, tested against today's
+
+Owner, 17 Dec: "redesign the front page ... change it to sealed products ... and focus on booster boxes, because booster packs aren't
+going to make us much money", and "we need to encourage people to buy cases". The read that day (30 days, earnings dashboard by tag
+and eBay item, Vercel buy clicks): about 91% of TCGplayer commission came from sealed pages; a RiftCompare sealed order earned A$7.70
+against A$3.50 for a singles order; packs were 5% of buy clicks or less on every site. The home page itself carried only about 5% of
+Rift's buy clicks (MTG under 1%, Dex 2%), and the 3 Dec US buy row (one box line on the home) showed no lift (29 of 798 clickers in
+"row" against 36 of 779 in "off"), so this is tested, not shipped: arm "box" puts a shelf of booster boxes and cases right under the
+hero (the next set's pre-orders first, then released sets newest first; only the newest set adds its bundles; never packs or decks;
+each tile its cheapest open price in the visitor's market and the cheapest open paid row beside it, marked Ad; "Browse every card"
+under it). Arm "off" is today's home. `lib/home-box-boot.ts` (coin `hb1-arm`, set before the first paint on the home only),
+`lib/home-box.ts` (event `home_box`, k = arm:seen/buy/paid/nav), `lib/home-box-pick.ts`, `components/home/HomeBoxShelf.tsx`; the
+shelf draws in the browser in a height globals.css reserves, so nothing moves. Reader line hb1 (sequential), 18 to 31 Dec. It crosses
+f1 evenly (separate coin). `tests/home-box.test.ts`.
