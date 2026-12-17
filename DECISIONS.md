@@ -28670,7 +28670,7 @@ bonus dated in the first three days of a month rewards the month before and is d
 has passed. Invoices stay as the fallback, then the hand-entry box (only for months neither shows). `IMPACT_BONUS_REPORT`
 overrides the handle. The detail line records the report's columns so a renamed column shows up.
 
-## 2026-12-17 — hb1: a box-first home, tested against today's
+## 2026-12-17: hb1, a box-first home tested against today's
 
 Owner, 17 Dec: "redesign the front page ... change it to sealed products ... and focus on booster boxes, because booster packs aren't
 going to make us much money", and "we need to encourage people to buy cases". The read that day (30 days, earnings dashboard by tag
