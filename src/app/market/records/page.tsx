@@ -19,6 +19,7 @@ import { cardThumbProps } from "@/lib/card-image-url";
 import { HubIntro } from "@/components/HubIntro";
 import { RelatedGuides } from "@/components/RelatedGuides";
 import { guidesForTool } from "@/lib/content/tool-guides";
+import { DealFinderName } from "@/components/DealFinderName";
 
 // searchParams-driven (?market=), so dynamic for exactly the reason the /market
 // page documents at length: an ISR window on a route that reads searchParams,
@@ -261,7 +262,7 @@ function GapsBoard({
         Informational: shipping internationally, customs and whether an overseas store ships to you are not included, and can
         easily exceed the gap. For cards selling below TCGplayer market at stores in your own market, see{" "}
         <Link href="/tools/deal-finder" className="text-brand-400 hover:underline">
-          Deal Finder
+          <DealFinderName />
         </Link>
         .
       </p>
@@ -461,7 +462,7 @@ export default async function MarketRecordsPage({ searchParams }: { searchParams
           This week&apos;s movers →
         </Link>
         <Link href="/tools/deal-finder" className="chip border border-ink-700 px-3 py-1.5 hover:border-brand-500">
-          Deal Finder →
+          <DealFinderName /> →
         </Link>
       </nav>
     </div>

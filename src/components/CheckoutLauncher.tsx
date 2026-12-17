@@ -8,6 +8,7 @@ import { pabKey } from "@/lib/premium-ab";
 import { PREMIUM_COPY_VERSION, TIER_NAMES, type PremiumTierKey } from "@/lib/site";
 import type { StartSrc } from "@/lib/premium-start";
 import { isPremiumSurface, recallPremiumSurface } from "@/lib/premium-surface";
+import { dfn1Checkout } from "@/lib/deal-finder-name";
 
 // The last step of /premium/start for a SIGNED-IN visitor: open Stripe.
 //
@@ -48,6 +49,7 @@ export function CheckoutLauncher({
     // Fired BEFORE the fetch, same order as PremiumCta/PremiumDialog (and pinned
     // there). `source` stays the surface the visitor actually came from so the
     // existing GA4 series keeps its meaning; `via` separates this new path.
+    dfn1Checkout();
     trackEvent("premium_checkout_started", {
       plan,
       tier,

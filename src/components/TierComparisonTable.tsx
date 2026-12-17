@@ -95,6 +95,7 @@ import { SET_GAP_CHUNK } from "../lib/set-gap";
 import { FREE_HISTORY_DAYS } from "../lib/history-access";
 import { FREE_PLANS_PER_MONTH } from "../lib/basket-meter";
 import { DECK_LINE_CAP, FREE_BULK_LINES } from "../lib/deck";
+import { withDealFinderName } from "./DealFinderName";
 
 // Best Basket, Buy this list and Finish this set share one plan output and one
 // monthly allowance below Premium (lib/basket-meter.ts, 2026-10-22).
@@ -324,7 +325,7 @@ export function TierComparisonTable({
         <tbody>
           {rows.map((r) => (
             <tr key={r.feature} className="border-b border-ink-800 last:border-0">
-              <th scope="row" className={`${featureCell} text-left font-normal text-slate-200`}>{r.feature}</th>
+              <th scope="row" className={`${featureCell} text-left font-normal text-slate-200`}>{withDealFinderName(r.feature)}</th>
               <td className={`${tierData} text-center`}><TierCell v={r.account} dialog={compact} /></td>
               {showPlus && <td className={`${tierData} ${plusWash} text-center`}><TierCell v={r.plus} dialog={compact} /></td>}
               <td className={`${tierData} ${premiumWash} text-center`}><TierCell v={r.premium} dialog={compact} /></td>

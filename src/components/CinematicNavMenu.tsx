@@ -13,6 +13,7 @@ import { CountrySwitcher } from "./CountrySwitcher";
 import { BrandLogo } from "./BrandLogo";
 import { NavIcon } from "./NavIcon";
 import { useScrollLock, useModalFlag, useEscapeLayer } from "./ui/Dialog";
+import { withDealFinderName } from "./DealFinderName";
 
 // How many database matches the overlay shows before deferring to /browse.
 // Small on purpose: this is a phone menu, and the feature grid it sits above
@@ -58,13 +59,13 @@ function FeatureLink({ l, pathname, onClick }: { l: NavGroupLink; pathname: stri
   if (l.external) {
     return (
       <a href={l.href} target="_blank" rel="noopener noreferrer" onClick={onClick} className={className}>
-        <span className="font-medium leading-tight">{l.label}</span>
+        <span className="font-medium leading-tight">{withDealFinderName(l.label)}</span>
       </a>
     );
   }
   return (
     <Link href={l.href} onClick={onClick} aria-current={active ? "page" : undefined} className={className}>
-      <span className="font-medium leading-tight">{l.label}</span>
+      <span className="font-medium leading-tight">{withDealFinderName(l.label)}</span>
     </Link>
   );
 }

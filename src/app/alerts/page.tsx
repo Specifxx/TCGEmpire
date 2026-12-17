@@ -9,6 +9,7 @@ import { guidesForTool } from "@/lib/content/tool-guides";
 import { faqPage, ldJson, webPage } from "@/lib/jsonld";
 import { pageAlternates, pageOpenGraph } from "@/lib/seo";
 import { FREE_TARGET_ALERT_LIMIT, PLUS_TARGET_ALERT_LIMIT } from "@/lib/alert-limits";
+import { DealFinderName } from "@/components/DealFinderName";
 
 // Watchlists & price alerts had no page of their own. The FEATURE shipped long
 // ago — PriceWatchButton on every card tile, PriceAlertModal on the card page,
@@ -204,7 +205,7 @@ export default function AlertsPage() {
         <p className="mt-2">
           Members also hear when a watched card drops below TCGplayer market at a store we track — the same list{" "}
           <Link href="/tools/deal-finder" className="text-brand-400 underline">
-            Deal Finder
+            <DealFinderName />
           </Link>{" "}
           ranks — at a new low, at least 15% under market, with no target to set. Either paid alert carries any other new lows on your watchlist
           along in the same email, so you never wait a week behind an email that is going out anyway.

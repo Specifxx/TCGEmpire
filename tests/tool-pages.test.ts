@@ -64,7 +64,7 @@ const LAYOUT: Record<string, { data: string; before?: string }> = {
   "/tools/rising": { data: "<RisingRow", before: "How Rising Cards works" },
   "/tools/demand": { data: "<DemandRow", before: "How Demand Finder works" },
   "/tools/selling-fees": { data: "<FeeCalculator", before: "<AdSlot" },
-  "/tools/deal-finder": { data: "<BuyerTable items", before: "How Deal Finder works" },
+  "/tools/deal-finder": { data: "<BuyerTable items", before: "How <DealFinderName /> works" },
   "/tools/best-basket": { data: "<BestBasket", before: "<HubFaq" },
   "/auctions": { data: "<AuctionsBoard", before: "<AdSlot" },
   "/decks": { data: "<DeckLibrary" },

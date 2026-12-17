@@ -118,7 +118,7 @@ export const NAV_GROUPS: NavGroup[] = [
     title: "Deals & value",
     icon: "deals",
     links: [
-      { href: "/tools/deal-finder", label: "Deal Finder", keywords: ["deals", "bargains", "cheapest", "savings", "arbitrage", "underpriced", "undervalued", "best value"] },
+      { href: "/tools/deal-finder", label: "Deal Finder", keywords: ["deals", "bargains", "cheapest", "savings", "arbitrage", "flip", "flipping", "resale", "underpriced", "undervalued", "best value"] },
       { href: "/tools/rising", label: "Rising Cards", keywords: ["rising", "hot", "momentum", "spiking", "going up"] },
       { href: "/tools/best-basket", label: "Best Basket", keywords: ["basket", "cart", "multi card", "cheapest combination", "one order", "shipping"] },
       // Premium (2026-09-25). "most searched" and "popular cards" stay /movers'

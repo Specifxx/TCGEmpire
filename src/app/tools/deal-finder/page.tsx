@@ -48,6 +48,7 @@ import { cardHref } from "@/lib/card-url";
 import { pageAlternates } from "@/lib/seo";
 import { EBAY_FEED_PATH, ebayFeedUrl } from "@/lib/ebay-deals-feed";
 import { cardThumbProps } from "@/lib/card-image-url";
+import { DealFinderName } from "@/components/DealFinderName";
 
 export const dynamic = "force-dynamic";
 
@@ -285,10 +286,10 @@ export default async function DealFinderPage({ searchParams }: { searchParams: D
         <nav className="mb-3 flex items-center gap-1.5 text-xs text-slate-500" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-slate-300">Home</Link>
           <span>/</span>
-          <span className="text-slate-300">Deal Finder</span>
+          <span className="text-slate-300"><DealFinderName /></span>
         </nav>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="font-display text-2xl font-extrabold text-white sm:text-3xl">Deal Finder</h1>
+          <h1 className="font-display text-2xl font-extrabold text-white sm:text-3xl"><DealFinderName /></h1>
           <RegionToggle />
         </div>
         {/* Under the heading row, not inside it (2026-09-26): as a flex item
@@ -479,7 +480,7 @@ export default async function DealFinderPage({ searchParams }: { searchParams: D
       <RelatedGuides guides={guidesForTool("/tools/deal-finder")} className="card-surface mt-8 p-5" />
 
       <section className="mt-10">
-        <h2 className="mb-3 text-xl font-extrabold text-white">How Deal Finder works</h2>
+        <h2 className="mb-3 text-xl font-extrabold text-white">How <DealFinderName /> works</h2>
         <div className="card-surface divide-y divide-ink-800">
           {DEAL_FAQS.map((f) => (
             <div key={f.q} className="px-5 py-4">

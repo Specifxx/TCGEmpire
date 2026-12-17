@@ -10,6 +10,7 @@ import { premiumStartHref } from "@/lib/premium-start";
 import { PREMIUM_COPY_VERSION, TIER_NAMES, trialButtonLabel, trialDisclosure, type PremiumTierKey } from "@/lib/site";
 import { recallPremiumSurface } from "@/lib/premium-surface";
 import { useIsNativeApp } from "@/lib/native";
+import { dfn1Checkout } from "@/lib/deal-finder-name";
 
 // GREEN, NOT GOLD, AND BIG — on this page only (2026-09-10, owner brief: "it
 // should just be a big green button... I'm just gonna click that shit without
@@ -99,6 +100,7 @@ export function PremiumCta({
     // Fired BEFORE the fetch — a low-volume conversion-funnel step, so it goes
     // to both GA4 and Vercel (not added to GA4_ONLY_EVENTS), unlike the
     // high-volume impression events elsewhere in the Premium funnel.
+    dfn1Checkout();
     trackEvent("premium_checkout_started", { plan, tier, trial_eligible: trialEligible, source: "premium-page", copy: PREMIUM_COPY_VERSION, pk: pabKey() });
     trackUpgradeCta(premiumPageContext(true), tier, plan);
     try {

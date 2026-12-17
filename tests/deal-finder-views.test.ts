@@ -426,7 +426,7 @@ test("gating per view: vs-ebay is locked / top 3 / full like the TCGplayer list;
   );
   // The TCGplayer list is queried only on its own view.
   assert.match(src, /const data =\s*view !== "tcg"\s*\?\s*null\s*:\s*access === "full"/);
-  const vs = between(src, '{view === "vs-ebay" && (', "How Deal Finder works");
+  const vs = between(src, '{view === "vs-ebay" && (', "How <DealFinderName /> works");
   assert.match(vs, /\{vsEbay === null \? \(\s*<>\s*<LockedPreview \/>/, "signed out: the prop-less lock");
   assert.match(vs, /access === "full" \? \(\s*<Pager total=\{vsEbay\.total\}/, "members page");
   assert.match(vs, /<MorePremium more=\{vsEbay\.total - vsEbay\.items\.length\} unit="cards" \/>/, "a free account gets a count, never rows");
@@ -445,7 +445,7 @@ test("markets with no eBay feed get an honest empty state on both eBay views", (
   const src = code(PAGE);
   const eb = between(src, '{view === "ebay" && cheapestEbay && (', '{view === "vs-ebay" && (');
   assert.match(eb, /!cheapestEbay\.available \? \(\s*<Empty>\s*<NoEbayComparison /);
-  const vs = between(src, '{view === "vs-ebay" && (', "How Deal Finder works");
+  const vs = between(src, '{view === "vs-ebay" && (', "How <DealFinderName /> works");
   assert.match(vs, /!vsEbay\.available \? \(\s*<Empty>\s*<NoEbayComparison /);
   const msg = between(src, "function NoEbayComparison(", "\n}\n");
   assert.doesNotMatch(msg, /country === "CA"/, "Canada has eBay Canada listings since 2026-11-10");
@@ -454,7 +454,7 @@ test("markets with no eBay feed get an honest empty state on both eBay views", (
 
 test("the eBay mirror's copy is honest: an asking price, item prices postage extra, % of the eBay price", () => {
   const src = read(PAGE);
-  const vs = between(src, '{view === "vs-ebay" && (', "How Deal Finder works");
+  const vs = between(src, '{view === "vs-ebay" && (', "How <DealFinderName /> works");
   assert.match(vs, /asking\s+price, not a sale/);
   assert.match(vs, /postage is added at checkout, so the real gap is smaller/);
   assert.match(vs, /% below is a share of the eBay price|%\s+below is a share of the eBay price/);
