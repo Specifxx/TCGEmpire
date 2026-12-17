@@ -20,6 +20,7 @@ import { isNativeApp, openExternal } from "@/lib/native";
 import { announceBuyClick } from "@/lib/buy-click-event";
 import { tkoArmNow } from "@/lib/takeover-kit";
 import { f1ArmNow, f1Click } from "@/lib/fold-test";
+import { hb1Click } from "@/lib/home-box";
 
 // An outbound "buy" link. It fires a click beacon to /api/click, which adds one
 // to a per-day, per-network Counter row (2026-10-27, "Click counts by day" in
@@ -236,6 +237,8 @@ export function OutboundLink({
     | "gift_popup" // TcgSalePopup, the Christmas gift ideas (owner, 2026-12-01)
     | "bf_page"
     | "cyber_banner"
+    | "home_box" // the box-first home's shelf (hb1, components/home/HomeBoxShelf.tsx, 2026-12-17)
+    | "home_box_paid"
     | "us_row"; // "Cheapest in the US now", the US buy-row A/B (components/UsCheapestRow.tsx, lib/us-row.ts)
 }) {
   // Record that a buy link exists on this page (lib/buy-intent.ts). Built so
@@ -253,6 +256,7 @@ export function OutboundLink({
     barTestClick(e.currentTarget, isPaidLink(href));
     sealedBuyClick(e.currentTarget, isPaidLink(href));
     f1Click(isPaidLink(href));
+    hb1Click(isPaidLink(href));
     trackEvent("buy_click", { tko_arm: tkoArmNow() || undefined, f1_arm: f1ArmNow() || undefined, dock_arm: dockArmNow(), ad_look: adLookNow(), cart_arm: cartArmNow(), top_arm: topArmNow(), ebay_btn: ebayBtnNow(), ebay_pop: ebayPopNow(),
       link_type: checkout ? "checkout" : "product",
       retailer,

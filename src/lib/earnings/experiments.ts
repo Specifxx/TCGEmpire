@@ -134,6 +134,11 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // OP Compare's twin of f1 (OpCompare #435, lib/fold-test.ts): its own coin `f1-arm`, one event `op_f1` k = "<arm>:<stage>". OP
   // releases weekly, so it goes live Mon 21 Dec.
   { id: "op-f1", area: "revenue", what: 'OP price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["oc"], event: "op_f1", kit: false, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy"], guard: "buy", from: "2026-12-21", to: "2026-12-31", sequential: true },
+  // hb1, the box-first home (owner, 2026-12-17; lib/home-box-boot.ts): RiftCompare's home with a shelf of booster boxes and cases
+  // (pre-orders, then newest sets first) under the hero vs today's home. Coin `hb1-arm`, one event `home_box` k = "<arm>:<stage>";
+  // seen = a visit that drew the home, buy/paid = that visit's first buy and paid click anywhere, nav = it went on to another page.
+  { id: "hb1", area: "growth", what: "Rift home: booster boxes and cases shelf under the hero (box) vs today's home (off)", sites: ["rc"], event: "home_box", kit: false, arms: ["off", "box"], seen: "seen", goals: ["buy", "paid", "nav"], from: "2026-12-18", to: "2026-12-31", sequential: true },
+  { id: "op-hb1", area: "growth", what: "OP home: booster boxes and cases under the hero (box) vs today's home (off)", sites: ["oc"], event: "op_hb1", kit: false, arms: ["off", "box"], seen: "seen", goals: ["buy", "paid", "nav"], from: "2026-12-18", to: "2026-12-31", sequential: true },
   // RiftCompare's f1 (TCGEmpire #1061, lib/fold-test.ts) had no line here and no countable events until the 17 Dec audit: one event
   // `rift_f1` k = "<arm>:<stage>", seen once a visit, then the visit's first buy and first paid click. Counted from the release that
   // carries it (18 Dec).
