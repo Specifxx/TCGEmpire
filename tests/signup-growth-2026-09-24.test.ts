@@ -64,10 +64,12 @@ test("articles: an intro CTA and an end CTA, Radiance-led until release, and the
   assert.match(v, /<ArticleSignupCta placement="article_intro"/);
   assert.match(v, /<ArticleSignupCta placement="article_end"/);
   const c = read("src/components/ArticleSignupCta.tsx");
-  assert.match(c, /"Get Radiance spoilers \+ price moves by email"/);
-  // The email really carries the spoilers while the heading says so.
+  assert.match(c, /`Get \$\{season\} spoilers \+ price moves by email`/);
+  assert.match(c, /radianceSeason \? "Radiance" : legacySeason \? "Legacy" : null/);
+  // The email really carries the spoilers while the heading says so (Legacy since 2026-12-17).
   const nl = read("src/lib/newsletter.ts");
-  assert.match(nl, /if \(!isBeforeRadianceRelease\(now\)\) return \[\];/);
+  assert.match(nl, /isBeforeRadianceRelease\(now\) \? "RAD" : isBeforeLegacyRelease\(now\) \? "LGC" : null/);
+  assert.match(read("src/components/ArticleView.tsx"), /article\.tags\.includes\("legacy"\) && isBeforeLegacyRelease\(\)/);
   assert.match(nl, /\$\{revealsSection\(reveals\)\}/);
   assert.match(read("src/lib/user-digest.ts"), /buildDigest\(movers, r\.market, reveals(, extras)?\)/);
 });
