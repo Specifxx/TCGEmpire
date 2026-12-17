@@ -8,6 +8,7 @@ import { cardHref } from "./card-url";
 import { SITE_URL } from "./site";
 import { ebaySearchUrl } from "./affiliate";
 import { isBeforeRadianceRelease } from "./sets/radiance";
+import { isBeforeLegacyRelease } from "./sets/legacy";
 import { getMarketIndex } from "./market-index";
 import { getHomeStats } from "./home-stats";
 import { getAllTimeRecords } from "./market-records";
@@ -33,9 +34,19 @@ export interface RevealRow {
 // card our database imported in the last 7 days — official reveals only, the
 // same rows the spoiler tracker's gallery shows — and links the tracker.
 // Switches itself off on release day (isBeforeRadianceRelease).
+// Since 2026-12-17 the same section carries Legacy's reveals (hand-captured
+// stream and event spoilers included: they are Card rows too) until its street date.
+const REVEAL_SETS: Record<string, { name: string; href: string }> = {
+  RAD: { name: "Radiance", href: "/blog/riftbound-radiance-spoilers" },
+  LGC: { name: "Legacy", href: "/sets/legacy#legacy-reveals" },
+};
+export function revealSetName(reveals: RevealRow[]): string {
+  return REVEAL_SETS[reveals[0]?.setCode ?? ""]?.name ?? "Riftbound";
+}
 function revealsSection(reveals: RevealRow[]): string {
   if (!reveals.length) return "";
-  return `<tr><td style="padding:14px 32px 0;font-size:13px;font-weight:700;color:#34d17e">✨ New Radiance reveals this week</td></tr>
+  const set = REVEAL_SETS[reveals[0].setCode] ?? { name: "Riftbound", href: "/sets" };
+  return `<tr><td style="padding:14px 32px 0;font-size:13px;font-weight:700;color:#34d17e">✨ New ${set.name} reveals this week</td></tr>
     <tr><td style="padding:0 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${reveals
       .map(
         (c) => `<tr><td style="padding:8px 0;border-bottom:1px solid #233047">
@@ -43,15 +54,16 @@ function revealsSection(reveals: RevealRow[]): string {
       <div style="font-size:12px;color:#6b7585;margin-top:2px">${c.setCode} · ${c.collectorNumber}</div></td></tr>`,
       )
       .join("")}</table></td></tr>
-    <tr><td style="padding:8px 32px 0;font-size:13px"><a href="${utm("/blog/riftbound-radiance-spoilers")}" style="color:#34d17e;font-weight:700;text-decoration:none">Every Radiance card revealed so far →</a></td></tr>`;
+    <tr><td style="padding:8px 32px 0;font-size:13px"><a href="${utm(set.href)}" style="color:#34d17e;font-weight:700;text-decoration:none">Every ${set.name} card revealed so far →</a></td></tr>`;
 }
 
-/** Radiance cards imported in the last 7 days, while the set is unreleased. */
+/** The previewing set's cards imported in the last 7 days (Radiance until 23 Oct 2026, Legacy until 29 Jan 2027). */
 export async function recentRadianceReveals(now = new Date()): Promise<RevealRow[]> {
-  if (!isBeforeRadianceRelease(now)) return [];
+  const setCode = isBeforeRadianceRelease(now) ? "RAD" : isBeforeLegacyRelease(now) ? "LGC" : null;
+  if (!setCode) return [];
   return prisma.card
     .findMany({
-      where: { setCode: "RAD", isPromo: false, createdAt: { gte: new Date(now.getTime() - 7 * 86400_000) } },
+      where: { setCode, isPromo: false, createdAt: { gte: new Date(now.getTime() - 7 * 86400_000) } },
       orderBy: { createdAt: "desc" },
       take: 12,
       select: { id: true, slug: true, name: true, setCode: true, collectorNumber: true },
@@ -335,7 +347,7 @@ export function buildDigest(movers: PriceMovers, market: Country, reveals: Revea
   const subject = bits.length
     ? `📊 Riftbound this week: ${bits.join(", ")}`
     : reveals.length
-      ? `✨ ${reveals.length} new Radiance ${reveals.length === 1 ? "reveal" : "reveals"} this week`
+      ? `✨ ${reveals.length} new ${revealSetName(reveals)} ${reveals.length === 1 ? "reveal" : "reveals"} this week`
       : "📊 Your weekly Riftbound Index summary";
 
   const inner = `

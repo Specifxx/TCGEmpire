@@ -3568,10 +3568,6 @@ export const RETAILER_LIST = Object.values(RETAILERS);
 //            Four of the 109 ghosts are back in the registry and are not here:
 //            fireanddice (EU), onecollectiblestcg, manapro and sccollection (SG).
 export const DECOMMISSIONED_RETAILERS: readonly string[] = [
-  // L'Atelier TCG (ateliertcg.com, CA, sealed only) removed 2026-12-14: it asked to be listed and
-  // agreed to link back; no link by the 14 Dec deadline and no reply to two reminders (link-or-leave
-  // rule, owner 2026-11-28). Its sealed rows go with it. It never had a store page (sealed-only).
-  "ateliertcg",
   // HBT Collectables (hbtcollectables.com, AU) asked not to be linked (2026-11-04,
   // legal notice to the owner). Removed from every site; see DECISIONS.md.
   "hbtcollectables",
