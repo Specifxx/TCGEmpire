@@ -177,7 +177,7 @@ test("switch-to-annual and the new upgrade route guard on price id, not interval
   // would let a same-interval TIER switch (Plus monthly → Premium monthly)
   // slip past undetected — the guard has to be able to tell tiers apart, which
   // only the price id can do.
-  const switchSrc = read("src/app/api/premium/switch-to-annual/route.ts");
+  const switchSrc = read("src/app/api/premium/switch-to-annual/route.ts") + read("src/lib/premium-switch-annual.ts");
   assert.match(switchSrc, /price\.id === targetPriceId/, "switch-to-annual's idempotency guard must be price-based");
   assert.doesNotMatch(switchSrc, /price\?\.recurring\?\.interval === "year"\)/, "the old interval-only guard must be gone");
 

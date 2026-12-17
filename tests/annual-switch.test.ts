@@ -17,7 +17,8 @@ const NUDGE = "src/components/AnnualSwitchNudge.tsx";
 // ─────────────────────────────────────────────────────────────────────────────
 
 test("the switch endpoint charges once, upfront, and never double-bills an annual sub", () => {
-  const code = codeOnly(read(SWITCH));
+  // The Stripe step moved to lib/premium-switch-annual.ts (2026-12-17, shared with the sister plan card): read both.
+  const code = codeOnly(read(SWITCH) + read("src/lib/premium-switch-annual.ts"));
   assert.match(code, /premiumAnnualEnabled\(\)/, "must refuse when Premium annual billing isn't configured");
   assert.match(code, /plusAnnualEnabled\(\)/, "must also know about Plus's own annual billing");
   assert.match(code, /priceIdFor\(tier,\s*"annual"\)/, "must switch onto the target tier's annual price");

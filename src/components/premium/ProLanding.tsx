@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ProPricePicker, type ProCtaProps, type ProPriceFigures } from "./ProPricePicker";
+import { ProPricePicker, type MemberPlan, type ProCtaProps, type ProPriceFigures } from "./ProPricePicker";
 import { type SiteRating } from "@/lib/site-rating";
 import type { PassOffer } from "@/lib/premium-pass";
 import { SiteRatingBadge } from "@/components/SiteRatingBadge";
@@ -187,6 +187,8 @@ export function ProLanding({
   proof,
   passes = [],
   riseNote = null,
+  member = null,
+  passPrices = [],
 }: {
   prices: ProPriceFigures;
   cta: ProCtaProps;
@@ -194,7 +196,11 @@ export function ProLanding({
   proof?: ReactNode;
   passes?: PassOffer[];
   riseNote?: ReactNode;
+  /** Set for a member: the page already has its h1 ("You're Premium"), and the card never sells them a second plan. */
+  member?: MemberPlan | null;
+  passPrices?: PassOffer[];
 }) {
+  const Heading = member ? "h2" : "h1";
   const scan = scannerOn();
   const features = scan
     ? [
@@ -215,7 +221,9 @@ export function ProLanding({
       <section className="grid items-start gap-x-12 gap-y-5 pt-1 md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] md:grid-rows-[auto_1fr] md:gap-y-6 md:pt-6">
         <div className="md:col-start-1 md:row-start-1 md:pt-4">
           <span className="chip hidden bg-brand-500/15 text-[11px] font-bold uppercase tracking-wider text-brand-400 sm:inline-flex">RiftCompare Premium</span>
-          <h1 className="text-2xl leading-tight text-white sm:mt-4 sm:text-4xl">Buy Riftbound for less, and let us watch the prices.</h1>
+          <Heading className="text-2xl leading-tight text-white sm:mt-4 sm:text-4xl">
+            {member ? "Your plan and Premium prices" : "Buy Riftbound for less, and let us watch the prices."}
+          </Heading>
           <p className="mt-3 hidden max-w-xl text-base leading-relaxed text-slate-300 md:block">
             Premium plans the cheapest delivered order for any deck or list, emails you when a card or box hits your price, and keeps every
             day of price history. Comparing prices stays free.
@@ -241,7 +249,7 @@ export function ProLanding({
             </a>
           </div>
           <div className="mt-4">
-            <ProPricePicker prices={prices} cta={cta} passes={passes} />
+            <ProPricePicker prices={prices} cta={cta} passes={passes} member={member} passPrices={passPrices} />
           </div>
           <p className="mt-4 border-t border-ink-800 pt-4 text-center text-xs text-slate-400">
             {trialOn(cta) ? `${cta.trialDays} days free · ` : ""}Cancel anytime ·{" "}
@@ -347,7 +355,7 @@ export function ProLanding({
               <tr className="border-t border-ink-800">
                 <td className="px-4 py-4 sm:px-6" />
                 <td className="px-2 py-4 text-center sm:px-4">
-                  {cta.signedIn ? (
+                  {member ? null : cta.signedIn ? (
                     <span className="text-xs font-semibold text-slate-400">Your plan</span>
                   ) : (
                     <Link href="/login?next=/portfolio&src=pro_free" rel="nofollow" className="btn-ghost w-full px-2 text-xs">
@@ -356,9 +364,13 @@ export function ProLanding({
                   )}
                 </td>
                 <td className="bg-brand-500/[0.06] px-2 py-4 text-center sm:px-4">
+                  {member ? (
+                    <span className="text-xs font-semibold text-brand-400">Your plan</span>
+                  ) : (
                   <a href="#pro-plan" className="btn-primary w-full px-2 text-xs">
                     {trialOn(cta) ? "Try Premium free" : "Get Premium"}
                   </a>
+                  )}
                 </td>
               </tr>
             </tfoot>

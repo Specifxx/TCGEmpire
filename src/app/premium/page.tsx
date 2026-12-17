@@ -227,9 +227,37 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
     </div>
   );
   const landingCta = { checkoutLive, signedIn: !!user, trialEligible, trialAvailable, trialDays: PREMIUM_TRIAL_DAYS, trialFeeCents: PREMIUM_TRIAL_FEE_CENTS };
+  // A MEMBER STILL SEES THE PLANS (owner, 2026-12-17: "we should still have the prices and page home despite saying you're
+  // premium so people have the option to change plans"). Under the account card, the same plan card and page a visitor sees,
+  // in member mode (ProPricePicker's MemberPlan): their own plan marked, monthly to annual in place, the rest through Stripe's
+  // portal, and a checkout button only where checkout itself would take them (a pass holder or free-week member). Never a
+  // second subscription. Plus-era pages (plusLive) keep SubscriptionActions alone.
+  const memberPlan =
+    already && user && !plusLive
+      ? {
+          canCheckout: freeWeekKeep,
+          current: subDetails ? (subDetails.interval === "year" ? ("annual" as const) : subDetails.interval === "month" ? ("monthly" as const) : null) : null,
+          canSwitchAnnual:
+            !!subDetails &&
+            annualLive &&
+            subDetails.interval === "month" &&
+            subDetails.status !== "trialing" &&
+            !subDetails.cancelAtPeriodEnd &&
+            subDetails.tier === "premium" &&
+            (currentTier ?? "premium") === "premium",
+          canManage: checkoutLive && !!subDetails,
+        }
+      : null;
+  // A member who may check out again (pass holder, free week) still sees the price-rise note; nobody already paying is re-priced.
+  const memberRiseNote = memberPlan?.canCheckout && premiumPriceIncreaseAnnounced() && (
+    <div className={RISE_BOX} data-rise>
+      <p className="text-sm font-bold text-gold">{premiumLockInHeadline()}</p>
+      <p className="mt-0.5">{premiumLockInLine()}</p>
+    </div>
+  );
 
   return (
-    <div className={`mx-auto ${landing ? "max-w-5xl" : "max-w-4xl"}`}>
+    <div className={`mx-auto ${landing || memberPlan ? "max-w-5xl" : "max-w-4xl"}`}>
       <PremiumRecoveryBeacon />
       <AppPremiumNotice />
       <Breadcrumbs trail={[{ name: "Premium", href: "/premium" }]} />
@@ -547,7 +575,21 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
         </div>
       )}
 
-      {already && passSource === "pass" && <PremiumPasses offers={passOffers} signedIn heading="Add more time" />}
+      {already && passSource === "pass" && !memberPlan && <PremiumPasses offers={passOffers} signedIn heading="Add more time" />}
+
+      {memberPlan && (
+        <section className="mt-12 border-t border-ink-800 pt-4" aria-label="Plans and prices" data-member-plans>
+          <ProLanding
+            prices={landingPrices}
+            cta={landingCta}
+            rating={null}
+            passes={passOffers}
+            riseNote={memberRiseNote || null}
+            member={memberPlan}
+            passPrices={publicPassOffers()}
+          />
+        </section>
+      )}
 
       {/* A Plus member sees what Premium adds, as the same ticks. */}
       {already && currentTier === "plus" && (

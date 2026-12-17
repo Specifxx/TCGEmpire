@@ -150,7 +150,7 @@ test("a price change mid-intro swaps the coupon for the renewals left, and annua
   const lib = read("src/lib/premium.ts");
   assert.match(lib, /if \(price\.recurring\?\.interval !== "month"\) return "";/, "annual target clears the intro");
   for (const [route, tier] of [["upgrade", '"premium"'], ["downgrade", '"plus"'], ["switch-to-annual", "tier"]]) {
-    const src = read(`src/app/api/premium/${route}/route.ts`);
+    const src = read(`src/app/api/premium/${route}/route.ts`) + (route === "switch-to-annual" ? read("src/lib/premium-switch-annual.ts") : "");
     assert.match(src, new RegExp(`const introDiscounts = await introDiscountsForPriceChange\\(sub, ${tier}, targetPriceId\\);`), route);
     assert.match(src, /\.\.\.\(introDiscounts !== undefined \? \{ discounts: introDiscounts \} : \{\}\)/, `${route}: in the same update call`);
   }
