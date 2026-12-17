@@ -15,15 +15,16 @@ import {
   suggestCode,
   type DayStat,
   type PartnerSiteKey,
+  visitorNet,
 } from "./rules";
 
 export const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
 export const newToken = () => randomBytes(24).toString("base64url");
 export const utcDay = (d = new Date()) => d.toISOString().slice(0, 10);
 
-/** HMAC of the visitor's IP with the server secret and the partner's code: the IP itself is never stored. */
+/** HMAC of the visitor's network with the server secret and the partner's code: the IP itself is never stored. */
 export function visitorHash(ip: string, code: string): string {
-  return createHmac("sha256", Buffer.from(authSecret())).update(`partner:${code}:${ip}`).digest("hex").slice(0, 24);
+  return createHmac("sha256", Buffer.from(authSecret())).update(`partner:${code}:${visitorNet(ip)}`).digest("hex").slice(0, 24);
 }
 
 export interface SignupInput {
@@ -159,7 +160,13 @@ export async function summaryFor(p: { id: string; code: string; status: string; 
 export async function requestPayout(p: { id: string; code: string; status: string; createdAt: Date }): Promise<{ ok: true; amountCents: number } | { ok: false; error: string }> {
   const { balance } = await summaryFor(p);
   if (!balance.canRequest) return { ok: false, error: balance.requestedCents > 0 ? "A payout is already on its way." : "Your cleared balance is under the minimum." };
-  await prisma.partnerPayout.create({ data: { partnerId: p.id, amountCents: balance.availableCents } });
+  const mine = await prisma.partnerPayout.create({ data: { partnerId: p.id, amountCents: balance.availableCents }, select: { id: true } });
+  // Two presses at once both pass the balance check: only the oldest open request stands.
+  const open = await prisma.partnerPayout.findMany({ where: { partnerId: p.id, status: "requested" }, orderBy: [{ requestedAt: "asc" }, { id: "asc" }], select: { id: true } });
+  if (open.length > 1 && open[0].id !== mine.id) {
+    await prisma.partnerPayout.delete({ where: { id: mine.id } });
+    return { ok: false, error: "A payout is already on its way." };
+  }
   return { ok: true, amountCents: balance.availableCents };
 }
 

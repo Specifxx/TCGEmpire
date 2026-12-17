@@ -39,7 +39,10 @@ function PageViewTracker() {
     // analytics (they'd otherwise inflate page_view counts and leak internal
     // paths into GA reports). Covers /admin and every /admin/* sub-route.
     if (pathname === "/admin" || pathname.startsWith("/admin/")) return;
-    const query = searchParams.toString();
+    // A partner's dashboard link carries their private token (?t=): the page is counted, the token never leaves the browser.
+    const params = new URLSearchParams(searchParams.toString());
+    if (pathname.startsWith("/partners/")) params.delete("t");
+    const query = params.toString();
     const path = query ? `${pathname}?${query}` : pathname;
     const location = `${window.location.origin}${path}`;
 

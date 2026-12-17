@@ -28669,3 +28669,24 @@ every Performance Bonus with its date, brand, amount and expected payment date (
 bonus dated in the first three days of a month rewards the month before and is dated to its last day; paid once its payment date
 has passed. Invoices stay as the fallback, then the hand-entry box (only for months neither shows). `IMPACT_BONUS_REPORT`
 overrides the handle. The detail line records the report's columns so a renamed column shows up.
+
+## 2026-12-17: The f1 fold test is counted on Rift, a paid win cannot ship over a buy loss, and partner links are safer
+
+An independent audit of the 16-17 Dec launches (owner: "use Fable in some way that Fable is the best at"). Four findings fixed here.
+- **Rift's f1 could not be read.** `f1_seen` was once a visit, but the arm rode on every `buy_click` of every visit, seen or not,
+  so no "clickers out of visits that saw" could be formed, and the reader had no Rift line at all. Now one event `rift_f1`
+  k = "<arm>:<seen|buy|paid>" (lib/fold-test.ts `f1Click`, once a visit each, only after seen, like OP's `op_f1`), read by the new
+  line `rc-f1`. Counted from the release that carries it; the older events stay for the record.
+- **The reader shipped on the first goal alone.** f1's goal is paid clicks and its guard is buy clicks, but nothing enforced the
+  guard: folding the stores can lift paid clicks while fewer visitors click through at all. `Experiment.guard` (set on f1, op-f1,
+  rc-f1): a variant that wins while its guard is lower at p < 0.05 is "NOT shipped by the rule, the owner decides". A final call
+  the control wins no longer says "ship it to everyone".
+- **Uneven arms.** Every coin is 50/50, so the two exposure counts must be close; when they differ at p < 0.001 with 400+
+  exposures the line leads with "CHECK FIRST" (a broken event or assignment makes every rate wrong). A warning, not a verdict.
+- **Partner programme.** The dashboard token rode in `?t=` and so in every analytics page view, and the token alone can change the
+  payout address: the page now moves it to a cookie scoped to /partners and cleans the address before analytics reads it, and the
+  GA page view drops `t` under /partners. A visitor is now one IPv6 /64 (`visitorNet`), since one home changes the rest of its
+  address at will and each address was a new paid shopper. Two payout presses at once leave one open request.
+Left as is, by design and bounded by the monthly caps, the 30-day hold and the owner paying by hand: the beacon can be forged by
+anyone who can send a request (it is a browser beacon), and a partner's own visit earns one shopper a day. Look at a partner's
+visits-to-shoppers pattern and referrers before the first payout.

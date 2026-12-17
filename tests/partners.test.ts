@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import {
   normalisePartnerCode, partnerMarker, suggestCode, partnerLink, siteForOrigin, looksLikeBot,
   qualityFor, capFor, monthLines, balanceFor, rowCents, MIN_PAYOUT_CENTS, NEW_PARTNER_MONTHLY_CAP_CENTS,
-  PARTNER_MONTHLY_CAP_CENTS, SHOPPER_RATE_CENTS, isReservedCode,
+  PARTNER_MONTHLY_CAP_CENTS, SHOPPER_RATE_CENTS, isReservedCode, visitorNet,
 } from "../src/lib/partners/rules";
 import { partnerCodeFrom, partnerMarkOf, isShopHref, markHref } from "../src/lib/partner-ref";
 import { PUBLIC_MODELS } from "../src/lib/public-data/models";
@@ -120,4 +120,20 @@ test("ops check: ok with counts, warns on a payout request older than 10 days", 
   const warn = await partnerProgramme(mk([{ code: "nerdsnack", amountCents: 3000, requestedAt: new Date("2026-12-10T00:00:00Z") }]));
   assert.equal(warn.severity, "warn");
   assert.match(warn.summary, /nerdsnack A\$30\.00/);
+});
+
+test("one IPv6 home is one visitor: the address is cut to its /64, IPv4 kept whole (Fable audit, 17 Dec)", () => {
+  assert.equal(visitorNet("203.0.113.7"), "203.0.113.7");
+  assert.equal(visitorNet("2001:db8:12:34:aaaa:bbbb:cccc:dddd"), visitorNet("2001:0db8:0012:0034::1"));
+  assert.notEqual(visitorNet("2001:db8:12:34::1"), visitorNet("2001:db8:12:35::1"));
+  assert.equal(visitorNet("2001:db8::1"), "2001:db8:0:0::/64");
+  assert.equal(visitorNet("::ffff:203.0.113.7"), "203.0.113.7");
+});
+
+test("the dashboard token leaves the address before analytics reads it, and one open payout request stands", () => {
+  const page = readFileSync("src/app/partners/dashboard/page.tsx", "utf8");
+  assert.match(page, /history\.replaceState\(null,"","\/partners\/dashboard"\)/);
+  assert.match(page, /Path=\/partners; Max-Age=31536000; SameSite=Lax; Secure/);
+  assert.match(readFileSync("src/components/GAPageViewTracker.tsx", "utf8"), /pathname\.startsWith\("\/partners\/"\)\) params\.delete\("t"\)/);
+  assert.match(readFileSync("src/lib/partners/server.ts", "utf8"), /only the oldest open request stands/);
 });
