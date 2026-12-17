@@ -132,7 +132,11 @@ export function coreRollout(incidents: Incident[], now: number): { open: boolean
   const i = live[0];
   if (!i) return none;
   const since = i.most_recent_update?.when ?? i.begin ?? "";
-  const t = Date.parse(since);
+  // Google re-stamps `when` on every edit of the note (16 Dec re-fired the alarm for a rollout released 2 Dec), so the
+  // rollout's own date, "Released the ... core update on December 2, 2026", wins when the text states it.
+  const stated = /\b(?:released|began|started)\b[^.]*?\bon (\w+ \d{1,2}, \d{4})/i.exec(i.most_recent_update?.text ?? "")?.[1];
+  const statedT = stated ? Date.parse(`${stated} 00:00 UTC`) : NaN;
+  const t = Number.isFinite(statedT) && statedT <= Date.parse(since) ? statedT : Date.parse(since);
   const alarm = Number.isFinite(t) && now - t >= 0 && now - t < ROLLOUT_ALARM_DAYS * 86_400_000;
   return { open: true, alarm, name: (i.external_desc ?? "core update").replace(/\s+/g, " ").slice(0, 90), since: since.slice(0, 16) };
 }
