@@ -2766,3 +2766,76 @@ model DealAlert {
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 }
+
+// ── Partner programme (2026-12-17, owner: "create some sort of affiliate program ourselves" so the
+// guide writers and creators who rank for Riftbound/Pokémon/MTG/One Piece send their readers to us).
+// lib/partners/rules.ts has the rules; DECISIONS.md "Partner programme". Every table here is PRIVATE:
+// never add one to PUBLIC_MODELS or the export.
+
+// One partner: a guide writer, blogger or creator with a ?via=<code> link.
+model Partner {
+  id             String    @id @default(cuid())
+  // Lower case letters, digits and hyphens (normalisePartnerCode); the link is ?via=<code>.
+  code           String    @unique
+  // "pt" + the code's first six letters/digits: added to affiliate sub-ids of their visitors.
+  marker         String    @unique
+  name           String
+  email          String
+  // Their site or channel (the page they will link from).
+  siteUrl        String
+  platform       String
+  games          String?
+  payoutMethod   String    @default("paypal") // paypal | wise
+  payoutEmail    String
+  // sha256 of the private dashboard token (the token itself is only ever in their email).
+  tokenHash      String    @unique
+  status         String    @default("active") // active | review | suspended
+  note           String?
+  createdAt      DateTime  @default(now())
+  payouts        PartnerPayout[]
+
+  @@index([email])
+}
+
+// One row per partner per site per UTC day: verified visits and shoppers their link sent.
+model PartnerDailyStat {
+  code      String
+  day       String // YYYY-MM-DD, UTC
+  site      String // rift | dex | mtg | op | tcgprices
+  visits    Int    @default(0)
+  // Visits whose referrer was the partner's own site (a quality signal, not a requirement).
+  fromSite  Int    @default(0)
+  shoppers  Int    @default(0)
+
+  @@id([code, day, site])
+  @@index([day])
+}
+
+// Dedupe: one visit and one shopper per browser fingerprint per partner per day. `hash` is an
+// HMAC of the visitor's IP with the server secret, never the IP. Rows older than 35 days are deleted.
+model PartnerSeen {
+  code      String
+  day       String
+  kind      String // visit | shopper
+  hash      String
+  createdAt DateTime @default(now())
+
+  @@id([code, day, kind, hash])
+  @@index([code, hash, kind])
+  @@index([createdAt])
+}
+
+// A payout the partner asked for (or the owner recorded). Paid by hand by PayPal or Wise.
+model PartnerPayout {
+  id          String    @id @default(cuid())
+  partnerId   String
+  amountCents Int
+  currency    String    @default("AUD")
+  status      String    @default("requested") // requested | paid | rejected
+  reference   String?
+  requestedAt DateTime  @default(now())
+  paidAt      DateTime?
+  partner     Partner   @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+
+  @@index([partnerId, status])
+}

@@ -235,6 +235,9 @@ longer lands on its entry.
   [2026-12-16](../DECISIONS.md#2026-12-16-deal-alerts-pricempires-smart-alerts-as-a-premium-feature)
 - **30-day money-back guarantee on Premium subscriptions (owner, 2026-12-16):** first monthly or yearly payment, by email, once
   per account, passes excluded; one constant `MONEY_BACK_LINE`. [2026-12-16](../DECISIONS.md#2026-12-16-30-day-money-back-guarantee-instead-of-a-trial)
+- **Partner programme (owner, 2026-12-17):** guide writers and creators send readers to Rift, Dex, MTG, OP and TCG Prices
+  with `?via=<code>` and are paid a fixed A$ rate per shopper from our own revenue (never a share of Amazon or eBay
+  commission), 30-day hold, A$25 minimum, payouts on request. [2026-12-17](../DECISIONS.md#2026-12-17-partner-programme-guide-writers-paid-per-shopper-not-a-share-of-commission)
 - **Advertise with us (companies).** `/advertise` sells Bronze, Silver and Gold packages by the four weeks on the nine card
   sites (fixed owner-approved prices in `lib/sister-ads/packages.ts`; card held, charged on approval in `/admin/sister-ads`;
   no renewal). A tier decides placement only: an ad never enters a price table or changes store order, always carries the Ad

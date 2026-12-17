@@ -1,3 +1,4 @@
+import { normalisePartnerCode } from "@/lib/partners/rules";
 import { prisma } from "@/lib/db";
 import { normalizeCountry, pickPrice, currencyOf, COUNTRIES, type Country } from "@/lib/country";
 import { formatMoney } from "@/lib/format";
@@ -31,6 +32,8 @@ const esc = (s: string) =>
 export async function GET(req: Request, { params }: { params: { id: string } }) {
   const url = new URL(req.url);
   const market: Country = normalizeCountry(url.searchParams.get("market"));
+  // A partner's price card (2026-12-17, the partner programme): ?via=<code> rides on the card's link.
+  const via = normalisePartnerCode(url.searchParams.get("via"));
 
   const card = await prisma.card
     .findFirst({
@@ -53,7 +56,7 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
   // iframe renders the body of a 404 response exactly the same as a 200, so the
   // friendly fallback is kept; only the status line changes. Misses also get a
   // much shorter cache so a card that gets imported later goes live promptly.
-  const body = card ? renderCard(card, market) : renderMissing();
+  const body = card ? renderCard(card, market, via) : renderMissing();
   return new Response(body, {
     status: card ? 200 : 404,
     headers: {
@@ -77,11 +80,11 @@ type EmbedCard = {
   retailerPrices: { id: string }[];
 };
 
-function renderCard(card: EmbedCard, market: Country): string {
+function renderCard(card: EmbedCard, market: Country, via: string | null = null): string {
   const price = pickPrice(card, market);
   const currency = currencyOf(market);
   const flag = COUNTRIES[market].flag;
-  const href = `${SITE_URL}/card/${card.slug ?? card.id}?utm_source=embed&utm_medium=widget&utm_campaign=price-badge`;
+  const href = `${SITE_URL}/card/${card.slug ?? card.id}?utm_source=embed&utm_medium=widget&utm_campaign=price-badge${via ? `&via=${via}` : ""}`;
   const storeCount = card.retailerPrices.length;
   const priceLabel = price != null ? `${formatMoney(price, currency)}` : "—";
   const sub = price != null
