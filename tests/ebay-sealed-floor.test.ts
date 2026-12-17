@@ -46,3 +46,14 @@ test("searchEbaySealed asks eBay for listings at or above the floor", () => {
   assert.ok(fn.indexOf("const floor = sealedFloorCents") < fn.indexOf("new URLSearchParams"));
   assert.match(fn, />= floor\)/);
 });
+
+test("searchEbaySealed reads Browse's full 200-result window in its one call (2026-12-17)", () => {
+  // With 50, a cheap product's halo of packs, singles and accessories above the floor filled the whole window and the real
+  // product on the next pages never got a row (Radiance's box on eBay US). Same call, same filters, more of eBay's answer.
+  const src = readFileSync(join(process.cwd(), "src/lib/ebay.ts"), "utf8");
+  const start = src.indexOf("export async function searchEbaySealed");
+  const fn = src.slice(start, src.indexOf("const best = pruneCheapOutliers(valid)", start));
+  assert.match(fn, /limit: String\(EBAY_MAX_LIMIT\)/);
+  assert.doesNotMatch(fn, /limit: "50"/);
+  assert.equal((fn.match(/await fetch\(/g) ?? []).length, 1, "still one Browse call per search");
+});

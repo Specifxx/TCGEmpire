@@ -1390,7 +1390,7 @@ export async function searchEbaySealed(
 
   // THE FLOOR GOES INTO THE QUERY (2026-11-01, owner: "eBay should have a price
   // row here, there are tons of Origins boxes on eBay"). The search is sorted
-  // cheapest first and reads 50 results, and the floor below was applied only
+  // cheapest first and reads 50 results (200 since 2026-12-17), and the floor below was applied only
   // AFTER them: for a product with a big cheap halo (Origins: packs, singles and
   // accessories that all say "Origins Booster Box") the 50 cheapest were all under
   // the floor, so no market ever got an Origins box row while dozens of real boxes
@@ -1406,7 +1406,12 @@ export async function searchEbaySealed(
       ...(currency && floor > 0 ? [`price:[${(floor / 100).toFixed(2)}]`, `priceCurrency:${currency}`] : []),
     ].join(","),
     sort: "price",
-    limit: "50",
+    // 200 results, Browse's ceiling, not 50 (2026-12-17, "double eBay clicks"): still ONE call. Radiance's US reference is
+    // US$84.95, so the floor is US$42.48, and the 50 cheapest US listings above it were all packs, singles and accessories
+    // that the filters below rightly refuse: no US eBay row on a box 75 US stores sell, while 100+ real US-seller boxes sat
+    // at US$100-150 on the next pages (same for Legacy's box and other cheap-halo products). A wider window changes no
+    // filter: every listing still has to pass every check below.
+    limit: String(EBAY_MAX_LIMIT),
   });
   const headers: Record<string, string> = {
     Authorization: `Bearer ${token}`,
