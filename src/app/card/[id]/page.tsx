@@ -1,6 +1,8 @@
 import { metalKindOf } from "@/lib/metal-cards";
 import { InlineAds } from "@/components/InlineAds";
 import { CardSpotlight } from "@/components/CardSpotlight";
+import { CardSetBox } from "@/components/card/CardSetBox";
+import { getSetBoxes } from "@/lib/card-box-load";
 import { AmazonAccessories } from "@/components/AmazonAccessories";
 import { publicRead, routeRaw } from "@/lib/public-data/route";
 import { BanNotice } from "@/components/BanNotice";
@@ -647,6 +649,9 @@ export default async function CardPage({ params }: { params: { id: string } }) {
   const spoilersHref = spoilersHrefForSet(card.setCode);
   const revealEntry = legacyRevealFor(card.setCode, card.collectorNumber);
   const preordersHref = preordersHrefForSet(card.setCode);
+  // cb1, "open the set" (lib/card-box-boot.ts, 2026-12-17): the card's set's booster box in every market, from the self-caching
+  // sealed groups (no new query, no cookie or header).
+  const setBoxes = await getSetBoxes(card.setCode);
   const breadcrumbLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -1370,6 +1375,9 @@ export default async function CardPage({ params }: { params: { id: string } }) {
 
             {/* A store's paid spotlight (2026-12-11): under the comparison, never in it (components/CardSpotlight.tsx). */}
             <CardSpotlight rows={rows} />
+            {/* cb1 (owner, 2026-12-17: TCGplayer earnings; lib/card-box-boot.ts): the card's set's booster box, paid row first, in the
+                "box" arm; nothing in the "off" arm. Browser only, its height reserved before the first paint. */}
+            <CardSetBox boxes={setBoxes} setName={card.setName} />
             {/* Amazon card-care picks (2026-12-14, lib/amazon-accessories.ts): under the comparison, US/UK/CA, from 16 Dec. */}
             <AmazonAccessories pageType="card_detail" className="mt-4" />
             <p className="mt-4 text-xs text-slate-500 sm:hidden">

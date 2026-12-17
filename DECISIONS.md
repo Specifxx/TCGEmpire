@@ -28705,3 +28705,20 @@ under it). Arm "off" is today's home. `lib/home-box-boot.ts` (coin `hb1-arm`, se
 `lib/home-box.ts` (event `home_box`, k = arm:seen/buy/paid/nav), `lib/home-box-pick.ts`, `components/home/HomeBoxShelf.tsx`; the
 shelf draws in the browser in a height globals.css reserves, so nothing moves. Reader line hb1 (sequential), 18 to 31 Dec. It crosses
 f1 evenly (separate coin). `tests/home-box.test.ts`.
+
+## 2026-12-17: cb1, a card page offers its set's booster box (tested)
+
+Owner, 17 Dec: "We really need to get our TCGplayer earnings up since it's earnt us the most money all time". The read that day:
+TCGplayer is listed on 97% or more of the clicked boxes, ETBs and bundles on DexCompare, MTG Compare, RiftCompare and TCG Prices
+(every Rift set's booster box and case, Legacy's pre-order box included), so coverage is not the gap. The route is: 55% of Rift's
+buy clicks are on singles, a singles order earns A$3.50 against A$7.70 for a sealed one, and a card page offered its set's sealed
+product only as one chip near the bottom ("Sealed <set> products"). Arm "box" draws, right under the card's price comparison, the
+card's own set's booster box in the visitor's market: the cheapest open PAID row (TCGplayer, else eBay or Amazon) as the button,
+marked Ad (owner's rule: paid rows first), the cheapest store named beside it whenever it is cheaper (the block never hides a lower
+price), "compare N stores" to the box's page, and the set's case as one line when one is open. A pre-order set reads the pre-order
+side. Arm "off" is today's page. `lib/card-box-boot.ts` (coin `cb1-arm`, tossed before the first paint on a card page only),
+`lib/card-box.ts` (event `card_box`, k = arm:seen/buy/paid; seen only when the visitor's market has an open box, both arms),
+`lib/card-box-pick.ts`, `lib/card-box-load.ts` (the self-caching sealed groups: no new query, no cookie or header, so the page stays
+one CDN copy), `components/card/CardSetBox.tsx`, buy surface `card_box`. The block draws in a height globals.css reserves. Reader
+line cb1 (sequential, goal paid, guard buy), 18 Dec to 1 Jan. It crosses f1, hb1 and the sticky bar test evenly (separate coins).
+`tests/card-box.test.ts`.

@@ -392,6 +392,21 @@ html[data-hb="box"] [data-us-row] {
   display: none;
 }
 
+/* cb1, "open the set" on card pages (lib/card-box-boot.ts): <html data-cb> is set before the first paint on a card page. The block
+   (components/card/CardSetBox.tsx) draws in the browser, so its height is reserved here in the box arm; in the off arm, outside
+   the test, and in a market with no open box (data-cb-empty), the slot takes no room. */
+.cb-slot {
+  display: none;
+}
+html[data-cb="box"] .cb-slot {
+  display: block;
+  height: 6.5rem;
+  overflow: hidden;
+}
+html[data-cb="box"][data-cb-empty] .cb-slot {
+  display: none;
+}
+
 @layer components {
   /* THE CONTENT COLUMN: 1200px, centred (owner, 2026-11-13, DECISIONS.md "Minimal redesign"). It was 1400px beside a
      17rem rail; with the rail gone a narrower column keeps lines readable and leaves air at the sides. */
