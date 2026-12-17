@@ -54,7 +54,7 @@
     },
     "LGC|Bundle": {
       "AU": 5500,
-      "CA": 4995,
+      "CA": 4499,
       "EU": 3390,
       "SG": 6000,
       "UK": 3395,
@@ -65,7 +65,7 @@
     },
     "LGC|Champion Deck": {
       "AU": 3600,
-      "CA": 2495,
+      "CA": 1980,
       "EU": 1990,
       "UK": 1889,
       "US": 1999
@@ -129,7 +129,7 @@
       "EU": 6497,
       "SG": 21000,
       "UK": 14318,
-      "US": 14188
+      "US": 14000
     },
     "OGN|Booster Case": {
       "AU": 258000,
@@ -324,7 +324,7 @@
       "CA": 799
     },
     "REC|Bundle": {
-      "CA": 4995,
+      "CA": 4499,
       "UK": 3495,
       "US": 4999
     },
@@ -336,14 +336,20 @@
       "UK": 2095,
       "US": 1599
     },
+    "REC|Champion Deck (Shyvana) Display": {
+      "CA": 7882
+    },
     "REC|Champion Deck (Vayne)": {
       "CA": 1999,
       "UK": 2095,
       "US": 1599
     },
+    "REC|Champion Deck (Vayne) Display": {
+      "CA": 7882
+    },
     "SFD|Booster Box": {
       "AU": 26900,
-      "CA": 19995,
+      "CA": 18180,
       "EU": 8990,
       "SG": 15612,
       "UK": 9430,
@@ -475,7 +481,7 @@
       "CA": 2499,
       "EU": 1990,
       "UK": 1999,
-      "US": 1499
+      "US": 1399
     },
     "UNL|Champion Deck (Vex)": {
       "AU": 3895,
@@ -487,6 +493,7 @@
     },
     "UNL|Champion Deck (Vex) Display": {
       "AU": 4000,
+      "CA": 7590,
       "US": 13785
     },
     "UNL|Champion Deck (Vi)": {
@@ -499,6 +506,7 @@
     },
     "UNL|Champion Deck (Vi) Display": {
       "AU": 4000,
+      "CA": 7590,
       "US": 4200
     },
     "UNL|Nexus Night Pack": {
@@ -532,7 +540,7 @@
     },
     "VEN|Booster Box": {
       "AU": 17495,
-      "CA": 14500,
+      "CA": 13900,
       "EU": 8800,
       "SG": 15000,
       "UK": 7999,
@@ -547,7 +555,7 @@
     },
     "VEN|Booster Pack": {
       "AU": 1000,
-      "CA": 649,
+      "CA": 637,
       "EU": 450,
       "SG": 800,
       "UK": 399,
@@ -555,7 +563,7 @@
     },
     "VEN|Bundle": {
       "AU": 6499,
-      "CA": 5395,
+      "CA": 3245,
       "EU": 2900,
       "SG": 4242,
       "UK": 2495,
@@ -626,7 +634,7 @@
     },
     "giftoftheriftbundle": {
       "AU": 24999,
-      "CA": 13995,
+      "CA": 13970,
       "EU": 10990,
       "SG": 20000,
       "UK": 11000,
