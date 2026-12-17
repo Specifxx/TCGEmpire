@@ -283,7 +283,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
       </div>
 
       {/* Combined headline for the picked range */}
-      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+      <div className="mt-4 grid gap-3 sm:grid-cols-3 [&>*]:min-w-0">
         <div className="card-surface space-y-3 rounded-2xl border border-ink-700 p-4 sm:col-span-1">
           <div>
             <div className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Earnings · {RANGES.find((r) => r.key === range)!.label}</div>
@@ -450,24 +450,24 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
                 <details key={g.key || "none"} className="group">
                   <summary className="flex cursor-pointer list-none items-center gap-3 px-3 py-2.5 hover:bg-ink-800/40 [&::-webkit-details-marker]:hidden">
                     <span aria-hidden className="text-slate-500 transition-transform group-open:rotate-90">›</span>
-                    <span className="flex-1">
+                    <span className="min-w-0 flex-1 break-words">
                       <span className="font-semibold text-white">{g.label}</span>
-                      <span className="ml-2 font-mono text-[11px] text-slate-500">{g.key ? `${g.key}…` : "(none)"}</span>
+                      <span className="ml-2 break-all font-mono text-[11px] text-slate-500">{g.key ? `${g.key}…` : "(none)"}</span>
                     </span>
-                    <span className="text-xs text-slate-400">
+                    <span className="shrink-0 text-xs text-slate-400">
                       {g.sales} {g.sales === 1 ? "sale" : "sales"}
                     </span>
-                    <span className="w-12 text-right text-xs text-slate-400">{total ? Math.round((g.cents / total) * 100) : 0}%</span>
-                    <span className="num w-28 text-right font-bold text-white">{money(g.cents)}</span>
+                    <span className="w-10 shrink-0 text-right text-xs text-slate-400">{total ? Math.round((g.cents / total) * 100) : 0}%</span>
+                    <span className="num shrink-0 text-right font-bold text-white sm:w-28">{money(g.cents)}</span>
                   </summary>
                   <ul className="border-t border-ink-800 bg-ink-900/60 px-3 py-2">
                     {g.tags.map((t) => (
                       <li key={t.tag || "none"} className="flex items-center gap-3 py-1 pl-6 text-xs">
-                        <span className="flex-1 font-mono text-slate-300">{t.tag || "(no tag)"}</span>
-                        <span className="text-slate-500">{t.sales}</span>
-                        <span className="num w-28 text-right text-slate-200">
+                        <span className="min-w-0 flex-1 break-all font-mono text-slate-300">{t.tag || "(no tag)"}</span>
+                        <span className="shrink-0 text-slate-500">{t.sales}</span>
+                        <span className="num shrink-0 text-right text-slate-200 sm:w-28">
                           {money(t.cents)}
-                          {t.pendingCents > 0 ? <span className="ml-1 text-slate-500">({money(t.pendingCents)} pending)</span> : null}
+                          {t.pendingCents > 0 ? <span className="block text-slate-500 sm:ml-1 sm:inline">({money(t.pendingCents)} pending)</span> : null}
                         </span>
                       </li>
                     ))}
@@ -684,7 +684,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
           <p className="mt-1 text-xs text-slate-400">
             {RANGES.find((r) => r.key === range)!.label} = {spanFrom} to {today} (Sydney days; eBay and AdSense dates are in their own time zone). Set the same dates on the network&apos;s dashboard. Amounts are in the network&apos;s own currency, unconverted.
           </p>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <div className="mt-3 grid gap-3 sm:grid-cols-2 [&>*]:min-w-0">
             {checked.map((s) => (
               <div key={s.key} className="rounded-xl border border-ink-700 p-3 text-sm">
                 <div className="flex justify-between gap-2 font-semibold text-white">
