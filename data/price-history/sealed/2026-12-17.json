@@ -35,17 +35,17 @@
     },
     "LGC|Booster Box": {
       "AU": 20000,
-      "CA": 16995,
+      "CA": 15569,
       "EU": 11900,
       "SG": 20000,
       "UK": 10495,
-      "US": 12998
+      "US": 12999
     },
     "LGC|Booster Case": {
       "CA": 119999,
       "EU": 71400,
       "UK": 71999,
-      "US": 83868
+      "US": 81995
     },
     "LGC|Booster Pack": {
       "AU": 999,
@@ -101,7 +101,7 @@
     "LGC|Champion Deck Display": {
       "CA": 8995,
       "SG": 10500,
-      "US": 14997
+      "US": 14996
     },
     "LGC|Champion Deck Set (4)": {
       "CA": 8994
@@ -129,7 +129,7 @@
       "EU": 6497,
       "SG": 21000,
       "UK": 14318,
-      "US": 13999
+      "US": 14188
     },
     "OGN|Booster Case": {
       "AU": 258000,
@@ -292,7 +292,7 @@
     "RAD|Showdown Decks": {
       "AU": 4200,
       "CA": 2274,
-      "EU": 1100,
+      "EU": 1099,
       "SG": 2425,
       "UK": 1600,
       "US": 1299
@@ -343,7 +343,7 @@
     },
     "SFD|Booster Box": {
       "AU": 26900,
-      "CA": 17995,
+      "CA": 19995,
       "EU": 8990,
       "SG": 15612,
       "UK": 9430,
@@ -354,17 +354,17 @@
       "CA": 124999,
       "EU": 59790,
       "UK": 69999,
-      "US": 94995
+      "US": 92400
     },
     "SFD|Booster Pack": {
       "AU": 1699,
       "CA": 795,
-      "EU": 390,
+      "EU": 400,
       "UK": 449,
       "US": 600
     },
     "SFD|Bulk Runes": {
-      "US": 1619
+      "US": 1620
     },
     "SFD|Bulk Runes Case": {
       "US": 7399
@@ -447,7 +447,7 @@
     "UNL|Booster Box": {
       "AU": 23900,
       "CA": 18995,
-      "EU": 8500,
+      "EU": 9200,
       "SG": 25000,
       "UK": 9999,
       "US": 13999
@@ -556,7 +556,7 @@
     "VEN|Bundle": {
       "AU": 6499,
       "CA": 5395,
-      "EU": 2799,
+      "EU": 2900,
       "SG": 4242,
       "UK": 2495,
       "US": 3399
@@ -569,9 +569,9 @@
     },
     "VEN|Nexus Night Pack": {
       "CA": 1500,
-      "EU": 200,
+      "EU": 850,
       "UK": 400,
-      "US": 585
+      "US": 575
     },
     "VEN|Pre-Rift Event Kit": {
       "US": 42999
@@ -581,7 +581,7 @@
       "CA": 4999,
       "EU": 3450,
       "UK": 2500,
-      "US": 2499
+      "US": 1793
     },
     "VEN|Showdown Decks": {
       "AU": 3500,
@@ -601,7 +601,7 @@
       "US": 749
     },
     "VEN|Sleeved Booster (Art Set)": {
-      "US": 2383
+      "US": 3278
     },
     "W26|Worlds 2026 Edition|EN": {
       "AU": 26000,
@@ -625,8 +625,8 @@
       "EU": 1890
     },
     "giftoftheriftbundle": {
-      "AU": 30000,
-      "CA": 15999,
+      "AU": 24999,
+      "CA": 13995,
       "EU": 10990,
       "SG": 20000,
       "UK": 11000,
@@ -756,10 +756,10 @@
     },
     "riftboundxkdacouturecollectionsealedprom": {
       "CA": 35999,
-      "US": 23600
+      "US": 23000
     },
     "riftboundxt12025worldschampionsignaturee": {
-      "EU": 20000
+      "EU": 17000
     },
     "riftboundxt1worlds2025championplayerbund": {
       "EU": 9000
