@@ -100,3 +100,11 @@ test("the preannounced December update is not a rollout; the day it starts rolli
   assert.equal(later.alarm, false);
   assert.equal(coreRollout([{ ...started, end: "2026-12-28T10:00:00Z" }], NOW).open, false);
 });
+
+test("a re-stamped note does not re-fire the alarm: the rollout's own stated date counts (Dec 2 release, note edited 16 Dec)", () => {
+  const edited = { begin: "2026-11-24T15:02:00Z", end: null, external_desc: "December 2026 core update", most_recent_update: { when: "2026-12-16T16:35:00Z", text: "Released the December 2026 core update on December 2, 2026. This core update applies to all locations and languages." } };
+  const r = coreRollout([edited], Date.parse("2026-12-17T01:19:00Z"));
+  assert.equal(r.open, true);
+  assert.equal(r.alarm, false);
+  assert.equal(coreRollout([edited], Date.parse("2026-12-02T20:00:00Z")).alarm, true);
+});
