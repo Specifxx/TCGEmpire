@@ -9,6 +9,8 @@ import {
   impactActions,
   impactBonuses,
   impactBonusDays,
+  manualBonusDays,
+  invoiceFailureNote,
   type ImpactBonus,
   latestReportDay,
   mapLimit,
@@ -194,10 +196,15 @@ const fetchImpact: Fetcher = async (previous) => {
     bonuses = perWindow.flat().filter((b) => b.day >= EARNINGS_SINCE);
   } catch (e) {
     console.error("[earnings] impact invoices (bonuses) failed:", e);
-    bonusNote = " Bonus invoices could not be read this time.";
+    bonusNote = invoiceFailureNote(e instanceof Error ? scrubSecrets(e.message) : "failed");
   }
   const bonusDays = invoiceBonusDays(bonusNote ? null : impactBonusDays(bonuses), previous);
   if (bonusNote && bonusDays.length) bonusNote += " Showing previously reported bonuses.";
+  // Bonuses typed in from Impact's Finance pages (core.ts, manualBonusDays): only months the invoices don't show.
+  const typed = await prisma.manualEarning
+    .findMany({ where: { source: "impactbonus" }, select: { day: true, currency: true, amountCents: true }, orderBy: { day: "asc" }, take: 500 })
+    .catch(() => []);
+  const handDays = manualBonusDays(typed.map((r) => ({ day: r.day, currency: r.currency, cents: r.amountCents })), bonusDays);
   // The items of each order. A failed read never sinks the commissions either.
   let items: ItemSale[] | undefined;
   let itemNote = "";
@@ -211,7 +218,7 @@ const fetchImpact: Fetcher = async (previous) => {
   }
   return {
     status: "ok",
-    days: mergeDays([...impactActionDays(actions), ...bonusDays]),
+    days: mergeDays([...impactActionDays(actions), ...bonusDays, ...handDays]),
     tags: impactTagDays(actions),
     items,
     checks: [
@@ -219,8 +226,9 @@ const fetchImpact: Fetcher = async (previous) => {
       { label: `Pending (${actions.length - count("APPROVED") - count("REVERSED")} actions)`, counted: true, days: impactActionDays(actions, ["PENDING"]) },
       { label: `Reversed (${count("REVERSED")} actions, not counted)`, counted: false, days: impactActionDays(actions, ["REVERSED"]) },
       { label: bonusNote ? (bonusDays.length ? "Performance bonus (last known)" : "Performance bonus (unavailable)") : `Performance bonus (${new Set(bonuses.map((b) => b.key)).size} invoice lines)`, counted: true, days: bonusDays },
+      { label: `Impact bonuses entered by hand (${typed.length} entries)`, counted: true, days: handDays },
     ],
-    detail: `${actions.length} actions, fetched ${how}, plus performance bonuses from Impact invoices (dated to the month they reward). Payouts in each action's own currency.${bonusNote}${itemNote}`,
+    detail: `${actions.length} actions, fetched ${how}, plus performance bonuses from Impact invoices (dated to the month they reward) and any typed in below. Payouts in each action's own currency.${bonusNote}${itemNote}`,
   };
 };
 

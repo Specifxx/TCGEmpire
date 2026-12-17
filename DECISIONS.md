@@ -28648,3 +28648,14 @@ TCG Prices; OP → Rift, Dex, TCG Prices; TCG Prices → Dex, MTG, Rift, OP. Why
 page is the sitewide mesh Google reads as a link network; one block on five home pages, with anchors that say what each site is,
 is a recommendation. Card side only (two-sides rule), plain followed links to each site's own home, the same for Premium members,
 no new URL. A click sends `cross_site_click` {from, to}; read clicks per site pair on 31 Dec 2026 and drop a pair that earns no clicks.
+
+## 2026-12-17: Impact refuses our invoice reads, so TCGplayer bonuses can be typed in
+
+The owner asked whether TCGplayer's bonus earnings are on the earnings dashboard. They never were: the invoice reader of
+2026-11-23 has been refused on every refresh (`403 {"title":"Access Denied"}` in the Vercel logs for `/admin/earnings`), because
+the API key we hold can read Actions and Reports but not `/Mediapartners/{SID}/Invoices`. The dashboard now says so in words
+(`invoiceFailureNote`) instead of "could not be read this time", and a "TCGplayer bonuses (Impact)" section on /admin/earnings
+takes each month's bonus by hand (manual source `impactbonus`, counted inside TCGplayer as its own check row). A month the
+invoices show a bonus for keeps the invoice's figure and drops the hand entry (`manualBonusDays`), so the day a key with invoice
+access is set nothing counts twice. `monthEndOf` also reads Impact's documented `EventMonthYear` form, month then year with no
+separator ("42021").

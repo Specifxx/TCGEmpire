@@ -6,10 +6,13 @@ import { liveRoute } from "@/lib/public-data/live-route";
 
 export const dynamic = "force-dynamic";
 
-// Earnings typed in on /admin/earnings for a source with no API (Mediavine, Fetch TCG referrals).
+// Earnings typed in on /admin/earnings for a source with no API (Mediavine, Fetch TCG referrals) and Impact bonuses
+// (counted inside TCGplayer; the API key cannot read invoices).
 // POST { day, amount, currency?, note? } adds one entry; DELETE { id } removes one.
 // Same dual gate as every other admin mutation: a signed-in admin, or ADMIN_TOKEN.
-const SOURCES = new Set(["mediavine", "fetchtcg"]);
+const SOURCES = new Set(["mediavine", "fetchtcg", "impactbonus"]);
+// Which dashboard source a hand entry belongs to: an Impact bonus is part of TCGplayer.
+const OWNER = (source: string) => (source === "impactbonus" ? "tcgplayer" : source === "fetchtcg" ? "fetchtcg" : "mediavine");
 const CURRENCIES = new Set(["USD", "AUD", "GBP", "EUR", "CAD", "SGD"]);
 
 async function allowed(body: { key?: unknown } | null): Promise<boolean> {
@@ -34,7 +37,7 @@ async function handlePOST(req: Request) {
     data: { source, day, amountCents: Math.round(amount * 100), currency, note },
     select: { id: true },
   });
-  forgetEarnings(source as "mediavine" | "fetchtcg");
+  forgetEarnings(OWNER(source));
   return NextResponse.json({ ok: true, id: row.id });
 }
 
@@ -44,7 +47,7 @@ async function handleDELETE(req: Request) {
   const id = String(body?.id ?? "");
   if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 });
   const gone = await prisma.manualEarning.delete({ where: { id }, select: { source: true } }).catch(() => null);
-  forgetEarnings(gone?.source === "fetchtcg" ? "fetchtcg" : "mediavine");
+  forgetEarnings(OWNER(gone?.source ?? ""));
   return NextResponse.json({ ok: true });
 }
 
