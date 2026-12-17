@@ -73,7 +73,7 @@ test("the reader takes the pack only when it is complete and matches the committ
 test("next.config.js bundles the pack instead of data/public/ when it exists, and the build writes it first", () => {
   const src = readFileSync("next.config.js", "utf8");
   assert.match(src, /PUBLIC_DATA_PACKED \? \["\.\/\.public-data-pack\/\*\*\/\*"\] : \["\.\/data\/public\/\*\*\/\*\.json"\]/);
-  assert.match(src, /outputFileTracingExcludes: PUBLIC_DATA_PACKED \? \{ "\/\*\*": \["\.\/data\/public\/\*\*"\] \}/);
+  assert.match(src, /\.\.\.\(PUBLIC_DATA_PACKED \? \["\.\/data\/public\/\*\*"\] : \[\]\)/);
   const build = (JSON.parse(readFileSync("package.json", "utf8")) as { scripts: { build: string } }).scripts.build;
   assert.match(build, /tsx scripts\/pack-public-data\.ts && next build"?$/);
   assert.match(readFileSync(".gitignore", "utf8"), /^\/\.public-data-pack\/$/m, "the pack is never committed");
