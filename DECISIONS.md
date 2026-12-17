@@ -28474,6 +28474,29 @@ counted twice) as one `ManualEarning` on the read's Sydney day, and keeps the re
 Monday report get a "Fetch TCG referrals" row like Amazon's (one code for every site, never a site's Earned).
 Runbook: /mnt/project-files/fetchtcg/auto-earnings/runbook.md.
 
+## 2026-12-17: TCG Prices Data: this site takes the money and signs the keys (one-month test)
+
+Owner, 17 Dec: sell our price data (a paid API, exports, market reports) as a one-month test, Pricempire-style; if nobody
+buys by 17 Jan 2027, shut it. Prices are the owner's card of the same day: Free / Analyst US$19 a month / Pro US$79 a month /
+reports US$15. The product lives on tcgprices.app (Specifxx/tcgcompare, `lib/data-product/`); this site only does what needs
+the live Stripe account and the sisters' Ed25519 key (`lib/data-api/`).
+- **Only data that is ours.** Stores-only prices we read from stores' public catalogues and what we derive from them. Never
+  eBay, TCGplayer, Amazon, Cardmarket or partner-feed figures (their API and affiliate terms), and never anything about a
+  member: selling accounts or emails would break the AU Privacy Act, GDPR and our own privacy policy. This site's own
+  `data/price-history/cards` and `sealed` are NOT sold: their daily minimum can be a TCGplayer US or eBay row, unlabelled.
+  Audit: /mnt/project-files/data-product/licensing-audit-2026-12-17.md.
+- **No table.** Checkout uses inline `price_data` (no Price ids to create), metadata `kind: data_api` (subscription) or
+  `data_report` (one payment). `/api/data-api/claim` swaps a paid Checkout Session id (under 30 days old) for an EdDSA key
+  (`use: "data-api"`, tier, hash of the subscription; no expiry) or a 90-day report pass. `/api/data-api/active` lists live
+  plans as hash -> tier, six hours in the CDN (the TTL floor); tcgprices.app lets a key under eight hours old through
+  before it appears there, and never locks a payer out when the list can't be read.
+- **Premium never sees these plans.** The webhook's `stampFromSubscription`, the daily reconcile and the subscription
+  metrics skip `kind: data_api` (`isDataSubscription`, `tests/data-api.test.ts`), so a data plan is never Premium, never an
+  "unmapped paying subscription" alarm and never in Premium MRR.
+- **Scoreboard:** `/admin/data-api` (Stripe: paying customers, MRR, reports sold, checkouts paid/started since 17 Dec).
+  API calls are Vercel Analytics events on tcgprices.app (`data_api_call`, `data_api_refused`, `data_export`,
+  `data_checkout_start`, `data_purchase_claimed`). Go/no-go read 17 Jan 2027.
+
 ## Legacy spoiler gallery: captured reveals become cards, badged and credited — 2026-12-17
 
 **Why.** The owner: "for Radiance we had a card gallery, and it was better than the actual card gallery because all
