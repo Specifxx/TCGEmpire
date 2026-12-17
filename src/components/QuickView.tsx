@@ -21,6 +21,7 @@ import { effectiveShippingCents, shippingPolicyUrl } from "@/lib/retailers";
 import { bestTreatment } from "@/lib/best-price";
 import { BestPriceTag, BestPriceNote } from "./BestPriceTag";
 import { FETCH_PINNED, affiliateUrl, ebayLabel, ebaySearchUrl as buildEbaySearchUrl, isPaidLink, riftboundEbayQuery } from "@/lib/affiliate";
+import { F1FoldRows } from "./F1Fold";
 import { OutboundLink } from "./OutboundLink";
 import { CartAddButton } from "@/components/cart/CartAddButton";
 import type { FetchRows } from "@/lib/fetchtcg";
@@ -715,8 +716,10 @@ function QuickViewModal({
               ) : (
                 <ul className="divide-y divide-ink-800">
                   {/* eBay and TCGplayer first, the cheaper on top (pinMarketplaces, owner 2026-10-27); `i`
-                      stays the PRICE rank, so "Cheapest" stays on the cheapest. */}
+                      stays the PRICE rank, so "Cheapest" stays on the cheapest. f1 (lib/fold-test.ts): the pinned
+                      rows and the first store after them always show; the rest folds in the test's "fold" arm. */}
                   {(() => {
+                  const qvList = (() => {
                     const pin = pinMarketplaces(inStock);
                     const lead = (pin.tcgFirst ? [pin.tcgplayer, pin.ebay] : [pin.ebay, pin.tcgplayer]).filter((p): p is (typeof inStock)[number] => p != null);
                     // Fetch TCG pays us now (owner, 2026-12-14): its AU rows close the pinned block, under eBay and TCGplayer, as on the card page.
@@ -732,7 +735,11 @@ function QuickViewModal({
                       return rowsOut.slice(0, 7);
                     }
                     return [...lead.map((p) => ({ p, pinned: true })), { fetch: true as const }, ...pin.rest.map((p) => ({ p, pinned: false }))].slice(0, 7);
-                  })().map((x) => {
+                  })();
+                  const qvFirstStore = qvList.findIndex((x) => "fetch" in x || !x.pinned);
+                  const qvKeep = qvFirstStore < 0 ? qvList.length : qvFirstStore + 1;
+                  const qvStores = inStock.length - inStock.filter((p) => p.retailer.startsWith("ebay") || p.retailer.startsWith("tcgplayer")).length + fetchHere.length;
+                  const qvNodes = qvList.map((x) => {
                     if ("fetch" in x) return typeof x.fetch === "number" ? fetchLis[x.fetch] : fetchLis;
                     const { p, pinned } = x;
                     const i = inStock.indexOf(p);
@@ -830,7 +837,9 @@ function QuickViewModal({
                       </div>
                     </li>
                     );
-                  })}
+                  });
+                  return <F1FoldRows rows={qvNodes} keep={qvKeep} others={Math.max(0, qvStores - 1)} total={qvList.length} />;
+                  })()}
                 </ul>
               )}
               {prices && inStock.length > 6 && (
