@@ -85,6 +85,12 @@ const TOOLS: Tool[] = [
     desc: "MRR, churn, LTV, plan mix and cohort retention — the revenue read, straight from Stripe.",
   },
   {
+    href: "/admin/data-api",
+    title: "TCG Prices Data",
+    icon: "🗄️",
+    desc: "The paid data product test (17 Dec to 17 Jan): paying customers, MRR, reports sold and checkout conversion, from Stripe.",
+  },
+  {
     href: "/admin/affiliates",
     title: "Creator codes",
     icon: "🎟️",

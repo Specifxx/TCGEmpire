@@ -28474,6 +28474,86 @@ counted twice) as one `ManualEarning` on the read's Sydney day, and keeps the re
 Monday report get a "Fetch TCG referrals" row like Amazon's (one code for every site, never a site's Earned).
 Runbook: /mnt/project-files/fetchtcg/auto-earnings/runbook.md.
 
+## 2026-12-17: TCG Prices Data: this site takes the money and signs the keys (one-month test)
+
+Owner, 17 Dec: sell our price data (a paid API, exports, market reports) as a one-month test, Pricempire-style; if nobody
+buys by 17 Jan 2027, shut it. Prices are the owner's card of the same day: Free / Analyst US$19 a month / Pro US$79 a month /
+reports US$15. The product lives on tcgprices.app (Specifxx/tcgcompare, `lib/data-product/`); this site only does what needs
+the live Stripe account and the sisters' Ed25519 key (`lib/data-api/`).
+- **Only data that is ours.** Stores-only prices we read from stores' public catalogues and what we derive from them. Never
+  eBay, TCGplayer, Amazon, Cardmarket or partner-feed figures (their API and affiliate terms), and never anything about a
+  member: selling accounts or emails would break the AU Privacy Act, GDPR and our own privacy policy. This site's own
+  `data/price-history/cards` and `sealed` are NOT sold: their daily minimum can be a TCGplayer US or eBay row, unlabelled.
+  Audit: /mnt/project-files/data-product/licensing-audit-2026-12-17.md.
+- **No table.** Checkout uses inline `price_data` (no Price ids to create), metadata `kind: data_api` (subscription) or
+  `data_report` (one payment). `/api/data-api/claim` swaps a paid Checkout Session id (under 30 days old) for an EdDSA key
+  (`use: "data-api"`, tier, hash of the subscription; no expiry) or a 90-day report pass. `/api/data-api/active` lists live
+  plans as hash -> tier, six hours in the CDN (the TTL floor); tcgprices.app lets a key under eight hours old through
+  before it appears there, and never locks a payer out when the list can't be read.
+- **Premium never sees these plans.** The webhook's `stampFromSubscription`, the daily reconcile and the subscription
+  metrics skip `kind: data_api` (`isDataSubscription`, `tests/data-api.test.ts`), so a data plan is never Premium, never an
+  "unmapped paying subscription" alarm and never in Premium MRR.
+- **Scoreboard:** `/admin/data-api` (Stripe: paying customers, MRR, reports sold, checkouts paid/started since 17 Dec).
+  API calls are Vercel Analytics events on tcgprices.app (`data_api_call`, `data_api_refused`, `data_export`,
+  `data_checkout_start`, `data_purchase_claimed`). Go/no-go read 17 Jan 2027.
+
+## 2026-12-17 — f1: paid rows first, the cheapest store, then "Compare N more stores" (A/B)
+
+The owner (17 Dec): about 80% of buy clicks should go to eBay, TCGplayer and Amazon; "we're giving the other ones too much room".
+Vercel buy_click 3-16 Dec: 34% of RiftCompare's reached a paying row (809 of 2,387). The store rows under the paid rows took the
+rest: the sealed list (`sealed_row`, 659) and the card quick view's stores (`modal`, 551 unpaid). Test `f1` (`lib/fold-test.ts`,
+`lib/fold-test-boot.ts`; 18 Dec to 1 Jan, 50/50 by browser, localStorage `f1-arm`): arm `fold` shows the paid rows, then only the
+first store you can buy from (the cheapest, its price, badge and button untouched), then "Compare N more in-stock stores", which
+opens the rest (and the tools bar) in place. Nothing is re-ranked or renamed, so the cheapest price is always in view. A boot script
+marks `<html data-f1>` before the first paint and `globals.css` folds `.f1-rest`, so the server HTML and the CDN copy are the same
+for everyone and nothing shifts. buy_click carries `f1_arm`; `f1_seen` {f1_arm} is the exposure (once a visit, a list with stores to
+fold); `f1_open` counts the fold opened. Read: paid clickers per exposed visitor by arm (buy clickers as the guard), first look
+21 Dec. Dex and MTG run the same test in their kit (xp `f1`, reader line here). The winner ships as an ordinary change.
+
+## Link-or-leave retired; L'Atelier TCG back in sealed stores (2026-12-17)
+
+Owner, 17 Dec: "take your recommendation ... fix it based on what actually works now". The 28 Nov rule that a store listed on
+request must link back or be removed is over. A read of Search Console and Vercel referrers found only two stores ever linked,
+all store links together sent about 21 visitors in 30 days, and a link required in exchange for a listing is a link scheme in
+Google's spam policies. #1005 is reverted: L'Atelier TCG is a sealed store again and leaves DECOMMISSIONED_RETAILERS, so the
+next import reads it. Stores are now asked for an affiliate code, a shopper discount code, a post to their followers and
+Spotlight; a link is welcome, never a condition.
+
+## Legacy spoiler gallery: captured reveals become cards, badged and credited — 2026-12-17
+
+**Why.** The owner: "for Radiance we had a card gallery, and it was better than the actual card gallery because all
+the spoilers from the streams … we were screenshotting it and adding it to our gallery." On 17 Dec Legacy had 20
+public cards (13 Dec Convergence Fest stage reveal, plus Riot's August example) and none of them was in our card
+database: Riot's gallery lists no LGC card, so set-reveals.yml imported nothing, /sets/legacy showed "no card has
+been revealed yet" and the spoilers post's strip was empty. riftbound.org and riftbound.gg each showed 18 to 20.
+
+**What.**
+- 17 printings catalogued in `prisma/manual-cards.json` (`spoiler-lgc-*`): 10 base cards, Singed's over-numbered
+  252, six stained-glass runes. Fields read off the card renders. The two Scrap tokens and the Rune Kit Minion
+  (RFB-001) are not catalogued: tokens and kit cards are not collectible pages here.
+- `src/lib/reveals/legacy-reveals.json` (+ `lib/reveals/legacy.ts`): the reveal log, one entry per printing with
+  when, who, the public source link, whose image we host (`imageVia`) and `kind`: official, partner, stream or
+  event. Visitors see "Official", "Official preview", "Stream capture" or "Event photo".
+- `LegacyRevealGallery` replaces the Legacy `SetRevealsStrip` on /sets/legacy and in the spoilers post (compact:
+  the two newest days): every revealed card, newest day first, badged, with the day's credits under it. A logged
+  card not yet in the database still shows its image; a database card with no log entry (Riot's gallery import)
+  is badged Official. Card pages of a logged card carry the same source line.
+- `/feeds/legacy-reveals.xml`: static RSS of the log, for Discord and readers.
+- The weekly digest's reveals section and the article CTA ("Get Legacy spoilers + price moves by email") now cover
+  Legacy until its street date.
+- `.github/workflows/reveal-images.yml` + `scripts/fetch-reveal-images.py`: the cloud container cannot reach card
+  image hosts, so a push of the log on a `claude/*` branch fetches every missing image (600 px JPEG, ≤150 KB) and
+  commits it back. Never overwrites.
+- Runbook `docs/legacy-reveal-capture.md`; test `tests/legacy-reveals.test.ts` (log ↔ rows ↔ images, no private
+  sources).
+
+**Copyright.** Card art and text are Riot's, used for news and reference under its fan content terms; every card
+links the public post or stream it came from and credits whoever made the capture we host. Never a private Discord,
+leaked file or datamine.
+
+**No new URL.** The gallery lives on the two pages that already rank (/sets/legacy, the spoilers post) and on each
+card's own page, so the core update sees more substance on existing pages rather than a new thin one. No `[deploy]`.
+
 ## 2026-12-17 — Partner programme: guide writers paid per shopper, not a share of commission
 
 Owner (17 Dec): the guides and blog posts that rank #1 for Riftbound, Pokémon, MTG and One Piece should send readers to our

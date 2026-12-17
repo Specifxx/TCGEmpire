@@ -17,6 +17,7 @@ import {
   userIdFromSubscription,
 } from "@/lib/stripe-entitlement";
 import { recordAffiliateCheckout, recordAffiliateCommission } from "@/lib/creator-affiliate";
+import { isDataSubscription } from "@/lib/data-api/plans";
 import { STORE_PLAN_PRICE_ID, isStorePlanSubscription, subscriptionIdOf, validateStoreName, validateStoreUrl } from "@/lib/store-plan";
 import { extendStorePlan, recordStorePlanStart } from "@/lib/store-plan-db";
 import { adAbandoned, adPaid } from "@/lib/sister-ads/server";
@@ -359,6 +360,8 @@ async function premiumSubscriptionChanged(sub: unknown, eventId: string) {
  * makes a tier switch self-correcting here with no extra code at the switch
  * site itself. */
 async function stampFromSubscription(sub: unknown, eventId: string, fallbackCustomerId: string | null) {
+  // A TCG Prices Data plan (lib/data-api/) is not Premium and has no account: Stripe is its whole record.
+  if (isDataSubscription(sub)) return;
   const until = entitledUntilFromSubscription(sub);
   if (!until) return; // canceled/incomplete — earns nothing new, keeps paid time
 
