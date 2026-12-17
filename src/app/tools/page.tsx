@@ -5,6 +5,7 @@ import { premiumPlusEnabled } from "@/lib/premium";
 import { SITE_URL } from "@/lib/site";
 
 import { DECK_WATCH_LIMIT, SEALED_CHECK_CADENCE, SEALED_WATCH_LIMIT_PLUS } from "@/lib/alert-limits";
+import { withDealFinderName } from "@/components/DealFinderName";
 
 // The badge on the two "full list" tools (Deal Finder, Rising Cards) — Plus
 // once it's configured; dark (Plus unconfigured), they read exactly as they
@@ -249,7 +250,7 @@ export default function ToolsHubPage() {
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <h3 className="font-bold text-white group-hover:text-brand-300">{t.title}</h3>
+                    <h3 className="font-bold text-white group-hover:text-brand-300">{withDealFinderName(t.title)}</h3>
                     {t.badge && (
                       <span
                         className={`chip text-[10px] font-semibold ${

@@ -147,6 +147,12 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // `rift_f1` k = "<arm>:<stage>", seen once a visit, then the visit's first buy and first paid click. Counted from the release that
   // carries it (18 Dec).
   { id: "rc-f1", area: "revenue", what: 'Rift price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["rc"], event: "rift_f1", kit: false, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy"], guard: "buy", from: "2026-12-18", to: "2026-12-31", sequential: true },
+  // dfn1, the Deal Finder name (owner, 2026-12-17: "A/B testing on the wording of deal finder with arbitrage and flip finder etc.";
+  // TCGEmpire lib/deal-finder-name-boot.ts, OpCompare the same): the Premium tool drawn as "Flip Finder" or "Arbitrage Finder" in the
+  // menus, Premium page, upsells and the tool's own heading, vs "Deal Finder" (today). Server HTML and SEO unchanged. Coin `dfn1-arm`,
+  // a third each, one event `dfn` k = "<arm>:<stage>" on Rift and OP (pooled; OP from its 21 Dec release). A/B/C: one line per variant.
+  { id: "dfn1-flip", compares: 2, area: "revenue", what: 'Premium tool named "Flip Finder" (flip) vs "Deal Finder" (deal)', sites: ["rc", "oc"], event: "dfn", kit: false, arms: ["deal", "flip"], seen: "seen", goals: ["open", "prem", "checkout", "buy"], guard: "buy", from: "2026-12-19", to: "2027-01-01", sequential: true },
+  { id: "dfn1-arb", compares: 2, area: "revenue", what: 'Premium tool named "Arbitrage Finder" (arb) vs "Deal Finder" (deal)', sites: ["rc", "oc"], event: "dfn", kit: false, arms: ["deal", "arb"], seen: "seen", goals: ["open", "prem", "checkout", "buy"], guard: "buy", from: "2026-12-19", to: "2027-01-01", sequential: true },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 

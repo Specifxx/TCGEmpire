@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMe } from "@/lib/use-me";
 import { firePremiumClickBeacon } from "@/lib/analytics";
 import { PREMIUM_ANNUAL_AMOUNT, PREMIUM_PRICE_AMOUNT } from "@/lib/site";
+import { DealFinderName } from "../DealFinderName";
 
 // ONE Premium band on the homepage (owner's Premium prompt, 2 Dec 2026, item 3). The homepage had only a Pricing link.
 // Real figures only: the price and trial length are the same constants /premium and checkout read. The card-required
@@ -28,7 +29,7 @@ export function HomePremiumBand({ trialDays, trialFeeCents }: { trialDays: numbe
           </p>
           <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-300">
             <li>Unlimited price alerts, checked after every price update</li>
-            <li>The full Deal Finder and Rising Cards lists, not just the top 3</li>
+            <li>The full <DealFinderName /> and Rising Cards lists, not just the top 3</li>
             <li>Unlimited sealed-product watches: restock, at-RRP and price alerts</li>
           </ul>
         </div>

@@ -18,6 +18,7 @@ import { TierComparisonTable } from "./TierComparisonTable";
 import { planSwitchPriceLabel } from "@/lib/plan-switch-price";
 import { MONEY_BACK_LINE, PREMIUM_PROMISE } from "@/lib/premium-plan-copy";
 import { PAB2, pabCurrent, pabEnsureArm, pabKey } from "@/lib/premium-ab";
+import { dfn1Checkout } from "@/lib/deal-finder-name";
 import {
   PREMIUM_PRICE_LABEL,
   PREMIUM_PRICE_AMOUNT,
@@ -148,6 +149,7 @@ function PremiumDialog({ onClose, initialTier }: { onClose: () => void; initialT
     setError(null);
     // Fired BEFORE the fetch — dual-destination (see PremiumCta.tsx's own
     // comment on why this event isn't in GA4_ONLY_EVENTS).
+    dfn1Checkout();
     trackEvent("premium_checkout_started", { plan: selected, tier: sellTier, trial_eligible: trialEligible, source: "dialog", copy: PREMIUM_COPY_VERSION, pk: pabKey() });
     trackUpgradeCta(clickContext(!!user), sellTier, selected);
     try {

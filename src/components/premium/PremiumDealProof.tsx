@@ -1,5 +1,6 @@
 import { PAB_BOOT } from "@/lib/premium-ab";
 import { PabSeen } from "./PabSeen";
+import { DealFinderName } from "../DealFinderName";
 
 // P1's B block (lib/premium-ab.ts): one line under /premium's headline with the
 // biggest real gap the Deal Finder shows today. Rendered for every visitor and
@@ -22,7 +23,7 @@ export function PremiumDealProof({ deal }: { deal: PremiumProofDeal | null }) {
       <PabSeen />
       {deal && (
         <p className="pab1-b mt-3 hidden max-w-xl rounded-lg border border-ink-800 bg-ink-850 px-3 py-2 text-sm leading-relaxed text-slate-300" data-pab1-proof>
-          <span className="font-semibold text-emerald-300">Found by Deal Finder today:</span>{" "}
+          <span className="font-semibold text-emerald-300">Found by <DealFinderName /> today:</span>{" "}
           <a href={deal.href} className="font-semibold text-white hover:underline" data-no-cta-track>
             {deal.name}
           </a>{" "}

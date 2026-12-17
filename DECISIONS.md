@@ -28722,3 +28722,21 @@ side. Arm "off" is today's page. `lib/card-box-boot.ts` (coin `cb1-arm`, tossed 
 one CDN copy), `components/card/CardSetBox.tsx`, buy surface `card_box`. The block draws in a height globals.css reserves. Reader
 line cb1 (sequential, goal paid, guard buy), 18 Dec to 1 Jan. It crosses f1, hb1 and the sticky bar test evenly (separate coins).
 `tests/card-box.test.ts`.
+
+## 2026-12-17 — dfn1: the Deal Finder's name, A/B/C (Deal Finder vs Flip Finder vs Arbitrage Finder)
+
+Owner: "can we do some A/B testing on the wording of deal finder with arbitrage and flip finder etc." The Premium tool at
+`/tools/deal-finder` is drawn under one of three names wherever the app shows it: the header mega menu, the phone menu, the footer,
+the Premium page's feature rows, comparison tables and button, the upsells (Movers box, home Premium band, share unlock, deal proof,
+market records, alerts) and the tool's own breadcrumb, h1 and "How it works" heading. Arms: `deal` "Deal Finder" (control, today),
+`flip` "Flip Finder", `arb` "Arbitrage Finder". Three arms, not five: Rift's Deal Finder traffic is small, and every extra arm cuts
+each arm's count; Resale/Profit Finder can be a second wave against the winner.
+
+SEO is untouched on purpose: the server HTML still says "Deal Finder" everywhere (URL, titles, meta, JSON-LD, FAQ, methodology,
+llms.txt, the h1's text). `components/DealFinderName.tsx` wraps the words in `.dfn`, and in the flip/arb arms globals.css hides them
+and draws the arm's name with `::before`, set by `<html data-dfn>` from the head script before the first paint: no layout move, one
+CDN copy per page, crawlers get no coin. Coin `dfn1-arm` (a third each, independent of every other test), event `dfn` k =
+arm:seen (once a visit, any page), then open (reached the Deal Finder), prem (reached /premium), checkout (premium_checkout_started)
+and buy (any buy click, the guard). OP Compare runs the same test on the same event; the reader pools both (lines dfn1-flip and
+dfn1-arb, compares 2, sequential, goal open, guard buy), 19 Dec to 1 Jan. Checkout starts are too rare to decide a 2-week test; they
+are reported beside the call. The winner ships as an ordinary copy change. `tests/deal-finder-name.test.ts`.

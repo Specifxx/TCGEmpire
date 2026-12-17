@@ -2545,8 +2545,23 @@ html[data-sb="buy"] .sb-buy {
 }
 
 
+/* dfn1, the Deal Finder name A/B (lib/deal-finder-name-boot.ts): <html data-dfn> is set before the first paint. The HTML always
+   says "Deal Finder"; the flip and arb arms hide it and draw their own name in its place. */
+html[data-dfn="flip"] .dfn > span,
+html[data-dfn="arb"] .dfn > span {
+  display: none;
+}
+html[data-dfn="flip"] .dfn::before {
+  content: "Flip Finder";
+}
+html[data-dfn="arb"] .dfn::before {
+  content: "Arbitrage Finder";
+}
+
+
 /* Keep this block last: anything animated above must be stilled here (tests/design-system.test.ts). */
 @media (prefers-reduced-motion: reduce) {
   .gw-flash { animation: none; }
   .gw-prize, .gw-prize:hover { transform: none; transition: none; }
 }
+

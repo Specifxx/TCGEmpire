@@ -10,6 +10,7 @@ import { FREE_PLANS_PER_MONTH } from "@/lib/basket-meter";
 import { DECK_LINE_CAP, FREE_BULK_LINES } from "@/lib/deck";
 import { DECK_WATCH_LIMIT } from "@/lib/alert-limits";
 import { scanConfig } from "@/lib/scan/caps";
+import { withDealFinderName } from "../DealFinderName";
 
 // /premium FOR A VISITOR WHO HAS NOT BOUGHT.
 //
@@ -294,7 +295,7 @@ export function ProLanding({
                 </span>
                 <h3 className="font-sans text-base font-semibold text-white">{f.title}</h3>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-slate-400">{f.body}</p>
+              <p className="mt-3 text-sm leading-relaxed text-slate-400">{withDealFinderName(f.body)}</p>
             </div>
           ))}
         </div>
@@ -332,7 +333,7 @@ export function ProLanding({
               {comparison.map((r) => (
                 <tr key={r.feature} className="border-b border-ink-800 last:border-0">
                   <th scope="row" className="px-4 py-3 font-normal text-slate-200 sm:px-6">
-                    {r.feature}
+                    {withDealFinderName(r.feature)}
                   </th>
                   <td className="px-2 py-3 text-center sm:px-4">
                     <Cell value={r.free} />

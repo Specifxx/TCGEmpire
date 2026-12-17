@@ -6,6 +6,7 @@ import { pabKey } from "@/lib/premium-ab";
 import { recallPremiumSurface } from "@/lib/premium-surface";
 import { PREMIUM_COPY_VERSION, type PremiumTierKey } from "@/lib/site";
 import { useIsNativeApp } from "@/lib/native";
+import { dfn1Checkout } from "@/lib/deal-finder-name";
 
 // Straight to Stripe without an account (2026-10-20, lib/guest-checkout.ts):
 // Stripe collects the email, the webhook ties the subscription to that email's
@@ -32,6 +33,7 @@ export function GuestCheckoutButton({
   async function go() {
     setBusy(true);
     setError(null);
+    dfn1Checkout();
     trackEvent("premium_checkout_started", { plan, tier, guest: true, source, copy: PREMIUM_COPY_VERSION, pk: pabKey() });
     try {
       const res = await fetch("/api/premium/checkout", {
