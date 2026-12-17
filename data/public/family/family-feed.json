@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-16T19:19:24.242Z",
+ "generatedAt": "2026-12-17T02:05:09.240Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -130,10 +130,10 @@
    "region": "CA",
    "title": "Riftbound Legacy Booster Box",
    "url": "https://riftcompare.com/legacy-preorders",
-   "cents": 16995,
+   "cents": 15569,
    "currency": "CAD",
-   "store": "Invasion Inc",
-   "image": "https://cdn.shopify.com/s/files/1/0688/0863/8776/files/raw_394x_0e183261-8bd8-4fb6-8a06-f465138a6c4c.webp?v=1786898898",
+   "store": "Collect-Edition",
+   "image": "https://cdn.shopify.com/s/files/1/0750/4356/9729/files/hjcvczgmeoeb7sxflb6w.jpg?v=1797451767",
    "releaseDate": "2027-01-29"
   },
   {
