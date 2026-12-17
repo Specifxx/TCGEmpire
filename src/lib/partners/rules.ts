@@ -232,3 +232,19 @@ export function balanceFor(lines: readonly MonthLine[], payouts: readonly Payout
 export function formatAud(cents: number): string {
   return `A$${(cents / 100).toFixed(2)}`;
 }
+
+/**
+ * One home or phone on IPv6 holds a whole /64 and changes the rest of its address at will, so each new address would count as a new
+ * visitor and a new paid shopper (Fable audit, 2026-12-17). An IPv6 address is cut to its first four groups; IPv4 is kept whole.
+ */
+export function visitorNet(ip: string): string {
+  const v = ip.trim().toLowerCase().replace(/^\[|\]$/g, "").replace(/%.*$/, "");
+  if (!v.includes(":")) return v;
+  const mapped = /^(?:0*:)*:?ffff:(\d+\.\d+\.\d+\.\d+)$/.exec(v);
+  if (mapped) return mapped[1];
+  const [head, tail] = v.split("::");
+  const h = head ? head.split(":") : [];
+  const t = tail ? tail.split(":") : [];
+  const groups = v.includes("::") ? [...h, ...Array(Math.max(0, 8 - h.length - t.length)).fill("0"), ...t] : h;
+  return groups.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, "")).join(":") + "::/64";
+}

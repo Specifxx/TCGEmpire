@@ -24,6 +24,27 @@ export function f1Seen(): void {
     return;
   }
   trackEvent("f1_seen", { f1_arm: arm });
+  trackEvent("rift_f1", { k: `${arm}:seen` });
+}
+
+/**
+ * A buy click (OutboundLink): the visit's first click of any kind ("buy") and its first paid one ("paid"), only on a visit that was
+ * counted as seen. `f1_arm` on buy_click cannot be read as a rate (every click of every visit carries it, seen or not), so the reader
+ * (lib/earnings/experiments.ts, "rc-f1") counts these: visits that clicked out of visits that saw, like OP Compare's op_f1.
+ */
+export function f1Click(paid: boolean): void {
+  const arm = f1ArmNow();
+  if (!arm) return;
+  try {
+    if (!sessionStorage.getItem("f1-seen")) return;
+    for (const kind of paid ? ["buy", "paid"] : ["buy"]) {
+      if (sessionStorage.getItem(`f1-${kind}`)) continue;
+      sessionStorage.setItem(`f1-${kind}`, "1");
+      trackEvent("rift_f1", { k: `${arm}:${kind}` });
+    }
+  } catch {
+    return;
+  }
 }
 
 export function f1Opened(): void {

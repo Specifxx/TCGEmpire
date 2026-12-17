@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { EXPERIMENTS, armCounts, experimentLines, readExperiment, readUntil, type ExperimentsData } from "../src/lib/earnings/experiments";
+import { EXPERIMENTS, armCounts, experimentLines, readExperiment, readUntil, unevenArms, type ExperimentsData } from "../src/lib/earnings/experiments";
 
 // The A/B programme's reader (lib/earnings/experiments.ts, DECISIONS.md 2026-12-03): one query per site and event, the kit's
 // "<test>:<arm>:<stage>" and the older "<arm>:<stage>" keys, the rule fixed before the data.
@@ -151,4 +151,37 @@ test("an A/B/C test (k1) is two lines against the same control, each reading onl
   const lines = experimentLines(d, "2026-12-22").join("\n");
   assert.match(lines, /k1-go \(Dex \+ MTG/);
   assert.match(lines, /k1-duo \(Dex \+ MTG/);
+});
+
+test("a guard goal stops a paid win from shipping when buy clicks fall; uneven arms lead the line with CHECK (Fable audit, 17 Dec)", () => {
+  const f1 = EXPERIMENTS.find((x) => x.id === "f1")!;
+  assert.equal(f1.guard, "buy");
+  for (const id of ["op-f1", "rc-f1"]) assert.equal(EXPERIMENTS.find((x) => x.id === id)!.guard, "buy", id);
+  const rc = EXPERIMENTS.find((x) => x.id === "rc-f1")!;
+  assert.deepEqual([rc.sites, rc.event, rc.kit], [["rc"], "rift_f1", false]);
+  const mk = (k: Record<string, number>): ExperimentsData => ({ status: "ok", fetchedAt: 0, counts: { "dex|xp": k } });
+  // Paid up 40%, buy down 20%: a win on the first goal that the rule must not ship.
+  const lost = readExperiment(f1, mk({ "f1:off:seen": 10000, "f1:fold:seen": 10000, "f1:off:paid": 500, "f1:fold:paid": 700, "f1:off:buy": 2000, "f1:fold:buy": 1600 }), "2027-01-01", ["dex"]);
+  assert.equal(lost.verdict.kind, "call");
+  assert.match(lost.verdict.line, /fold wins on paid.*but buy is 20% lower.*NOT shipped by the rule, the owner decides/);
+  // Paid up, buy flat: ships.
+  const ok = readExperiment(f1, mk({ "f1:off:seen": 10000, "f1:fold:seen": 10000, "f1:off:paid": 500, "f1:fold:paid": 700, "f1:off:buy": 2000, "f1:fold:buy": 1990 }), "2027-01-01", ["dex"]);
+  assert.match(ok.verdict.line, /fold wins on paid.*ship it to everyone/);
+  assert.doesNotMatch(ok.verdict.line, /CHECK/);
+  // The control wins: the line no longer says "ship it".
+  const ctl = readExperiment(f1, mk({ "f1:off:seen": 10000, "f1:fold:seen": 10000, "f1:off:paid": 700, "f1:fold:paid": 500 }), "2027-01-01", ["dex"]);
+  assert.match(ctl.verdict.line, /off wins on paid.*the control stays/);
+  // 10,000 against 9,000 exposures from a 50/50 coin is not chance.
+  assert.equal(unevenArms(10000, 9900), null);
+  assert.ok(unevenArms(10000, 9000));
+  assert.equal(unevenArms(150, 100), null);
+  const skew = readExperiment(f1, mk({ "f1:off:seen": 10000, "f1:fold:seen": 9000, "f1:off:paid": 500, "f1:fold:paid": 700 }), "2027-01-01", ["dex"]);
+  assert.match(skew.verdict.line, /^CHECK FIRST: the arms are uneven \(10,000 off vs 9,000 fold seen/);
+});
+
+test("Rift's f1 counts visits: seen once, then the visit's first buy and first paid click, never before seen", () => {
+  const src = readFileSync("src/lib/fold-test.ts", "utf8");
+  assert.match(src, /trackEvent\("rift_f1", \{ k: `\$\{arm\}:seen` \}\)/);
+  assert.match(src, /if \(!sessionStorage\.getItem\("f1-seen"\)\) return;/);
+  assert.match(readFileSync("src/components/OutboundLink.tsx", "utf8"), /f1Click\(isPaidLink\(href\)\)/);
 });
