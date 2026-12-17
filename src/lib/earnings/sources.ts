@@ -33,6 +33,7 @@ import {
   type SkuLine,
   mergeDays,
   invoiceBonusDays,
+  otherEarningsBonuses,
   stripeDays,
   windows,
   type DayAmount,
@@ -163,6 +164,43 @@ async function impactSkuReport(sid: string, headers: Record<string, string>): Pr
   throw lastError;
 }
 
+// Performance bonuses (core.ts otherEarningsBonuses): Impact's "Other Earnings" report, Finance category.
+// IMPACT_BONUS_REPORT overrides the handle if Impact renames it.
+const IMPACT_BONUS_REPORTS = [
+  ...(/^[a-z0-9_]+$/.test(process.env.IMPACT_BONUS_REPORT ?? "") ? [process.env.IMPACT_BONUS_REPORT!] : []),
+  "other_earnings",
+];
+async function impactOtherEarnings(sid: string, headers: Record<string, string>, today: string): Promise<{ bonuses: ImpactBonus[]; report: string; rows: number; columns: string[] }> {
+  let lastError: unknown = new Error("no bonus report answered");
+  for (const report of IMPACT_BONUS_REPORTS) {
+    try {
+      let rows = 0;
+      let columns: string[] = [];
+      const perWindow = await mapLimit(windows(EARNINGS_SINCE, today, 90), WINDOW_CONCURRENCY, async ([from, to]) => {
+        const out: ImpactBonus[] = [];
+        let url: string | null = `https://api.impact.com/Mediapartners/${encodeURIComponent(sid)}/Reports/${report}.json?timeRange=CUSTOM&START_DATE=${from}&END_DATE=${to}&PageSize=1000`;
+        for (let page = 0; url && page < 20; page++) {
+          const json = (await getJson(url, { headers })) as { "@nextpageuri"?: string } | null;
+          const shape = reportShape(json);
+          rows += shape.rows;
+          if (!columns.length) columns = shape.columns;
+          out.push(...otherEarningsBonuses(json, today));
+          const next: string | undefined = json?.["@nextpageuri"];
+          url = next ? `https://api.impact.com${next}` : null;
+        }
+        return out;
+      });
+      // A bonus on a window's edge could come back twice: one per key.
+      const seen = new Set<string>();
+      const bonuses = perWindow.flat().filter((b) => (seen.has(b.key) ? false : (seen.add(b.key), true)));
+      return { bonuses, report, rows, columns };
+    } catch (e) {
+      lastError = e;
+    }
+  }
+  throw lastError;
+}
+
 const fetchImpact: Fetcher = async (previous) => {
   const sid = process.env.IMPACT_ACCOUNT_SID;
   const token = process.env.IMPACT_AUTH_TOKEN;
@@ -182,21 +220,31 @@ const fetchImpact: Fetcher = async (previous) => {
   }
   actions = actions.filter((a) => a.day >= EARNINGS_SINCE);
   const count = (st: string) => actions.filter((a) => a.state === st).length;
-  // Performance bonuses live on invoices, not in Actions (core.ts, impactBonuses).
-  // A failed invoice read never sinks the commissions: it shows in the detail.
+  // Performance bonuses are not Actions. Impact's "Other Earnings" report (handle other_earnings, Finance) lists
+  // each one and is read through the same Reports API as the SKU report (core.ts, otherEarningsBonuses). The
+  // invoices are the fallback: this API key is refused there (403). A failed read never sinks the commissions.
   let bonuses: ImpactBonus[] = [];
   let bonusNote = "";
+  let bonusFrom = "";
+  const today = dayIn(Date.now());
   try {
-    const today = dayIn(Date.now());
-    const perWindow = await mapLimit(windows(EARNINGS_SINCE, today, 44), WINDOW_CONCURRENCY, async ([from, to]) => {
-      const end = Math.min(Date.parse(`${to}T00:00:00Z`) + 86_400_000, Date.now());
-      const url = `https://api.impact.com/Mediapartners/${encodeURIComponent(sid)}/Invoices?StartDate=${isoSec(Date.parse(`${from}T00:00:00Z`) - 1000)}&EndDate=${isoSec(end)}`;
-      return impactBonuses(await getJson(url, { headers }), today);
-    });
-    bonuses = perWindow.flat().filter((b) => b.day >= EARNINGS_SINCE);
+    const oe = await impactOtherEarnings(sid, headers, today);
+    bonuses = oe.bonuses.filter((b) => b.day >= EARNINGS_SINCE);
+    bonusFrom = `the ${oe.report} report (${oe.rows} rows; columns ${oe.columns.join(", ").slice(0, 200) || "none"})`;
   } catch (e) {
-    console.error("[earnings] impact invoices (bonuses) failed:", e);
-    bonusNote = invoiceFailureNote(e instanceof Error ? scrubSecrets(e.message) : "failed");
+    console.error("[earnings] impact other earnings report failed, trying invoices:", e);
+    try {
+      const perWindow = await mapLimit(windows(EARNINGS_SINCE, today, 44), WINDOW_CONCURRENCY, async ([from, to]) => {
+        const end = Math.min(Date.parse(`${to}T00:00:00Z`) + 86_400_000, Date.now());
+        const url = `https://api.impact.com/Mediapartners/${encodeURIComponent(sid)}/Invoices?StartDate=${isoSec(Date.parse(`${from}T00:00:00Z`) - 1000)}&EndDate=${isoSec(end)}`;
+        return impactBonuses(await getJson(url, { headers }), today);
+      });
+      bonuses = perWindow.flat().filter((b) => b.day >= EARNINGS_SINCE);
+      bonusFrom = "Impact invoices";
+    } catch (e2) {
+      console.error("[earnings] impact invoices (bonuses) failed:", e2);
+      bonusNote = invoiceFailureNote(e2 instanceof Error ? scrubSecrets(e2.message) : "failed");
+    }
   }
   const bonusDays = invoiceBonusDays(bonusNote ? null : impactBonusDays(bonuses), previous);
   if (bonusNote && bonusDays.length) bonusNote += " Showing previously reported bonuses.";
@@ -225,10 +273,10 @@ const fetchImpact: Fetcher = async (previous) => {
       { label: `Approved (${count("APPROVED")} actions)`, counted: true, days: impactActionDays(actions, ["APPROVED"]) },
       { label: `Pending (${actions.length - count("APPROVED") - count("REVERSED")} actions)`, counted: true, days: impactActionDays(actions, ["PENDING"]) },
       { label: `Reversed (${count("REVERSED")} actions, not counted)`, counted: false, days: impactActionDays(actions, ["REVERSED"]) },
-      { label: bonusNote ? (bonusDays.length ? "Performance bonus (last known)" : "Performance bonus (unavailable)") : `Performance bonus (${new Set(bonuses.map((b) => b.key)).size} invoice lines)`, counted: true, days: bonusDays },
+      { label: bonusNote ? (bonusDays.length ? "Performance bonus (last known)" : "Performance bonus (unavailable)") : `Performance bonus (${new Set(bonuses.map((b) => b.key)).size} from ${bonusFrom.startsWith("the ") ? "Other Earnings" : "invoices"})`, counted: true, days: bonusDays },
       { label: `Impact bonuses entered by hand (${typed.length} entries)`, counted: true, days: handDays },
     ],
-    detail: `${actions.length} actions, fetched ${how}, plus performance bonuses from Impact invoices (dated to the month they reward) and any typed in below. Payouts in each action's own currency.${bonusNote}${itemNote}`,
+    detail: `${actions.length} actions, fetched ${how}, plus performance bonuses${bonusFrom ? ` from ${bonusFrom}` : ""} (dated to the month they reward) and any typed in below. Payouts in each action's own currency.${bonusNote}${itemNote}`,
   };
 };
 

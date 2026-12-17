@@ -632,6 +632,37 @@ export function impactBonusDays(bonuses: readonly ImpactBonus[]): DayAmount[] {
   return mergeDays([...once.values()].map((b) => ({ day: b.day, currency: b.currency, cents: b.cents, pendingCents: b.paid ? 0 : b.cents })));
 }
 
+// Impact's "Other Earnings" report (handle other_earnings; owner, 2026-12-17: "is there a way for our api to get the figures"):
+// "a list of Other Earnings such as Partner Funds Transfer, Performance Bonus given by the brands". Our API key reads
+// Reports (the SKU report proves it) but is refused on /Invoices, so this report is how bonuses arrive automatically.
+// One row per bonus, dated the first of the month AFTER the month it rewards (TCGplayer's October bonus US$125.72 is
+// dated 2026-11-01, November's US$319.55 2026-12-01, seen in the portal 17 Dec), with an expected payment date. Each
+// bonus is dated to the last day of the month it rewards, pending until that payment date has passed. Only rows whose
+// type says "bonus" count (a funds transfer is not earnings); column names are matched loosely (pick()).
+export function otherEarningsBonuses(json: unknown, today: string, fallbackCurrency = "USD"): ImpactBonus[] {
+  const out: ImpactBonus[] = [];
+  for (const r of recordsOf(json)) {
+    const type = String(pick(r, "Type", "Other_Earning_Type", "OtherEarningType", "Earning_Type", "Description") ?? "");
+    if (!/bonus/i.test(type)) continue;
+    const cents = toCents(pick(r, "Amount", "Earnings", "Payout", "Other_Earnings", "Total"));
+    if (!cents) continue;
+    const dated = reportDay(pick(r, "Date", "Event_Date", "Created_Date", "Earning_Date", "Action_Date"));
+    if (!dated) continue;
+    const rewarded = dated.slice(8) <= "03" ? addDays(`${dated.slice(0, 8)}01`, -1) : dated;
+    const pay = reportDay(pick(r, "Expected_Payment_Date", "Payment_Date", "Expected_Pay_Date", "Paid_Date"));
+    const brand = String(pick(r, "Brand", "Brand_Name", "Campaign", "Campaign_Name", "Program") ?? "");
+    out.push({
+      key: `oe|${dated}|${brand}|${cents}`,
+      day: rewarded > today ? today : rewarded,
+      currency: String(pick(r, "Currency", "CurrencyCode") ?? fallbackCurrency).trim().toUpperCase() || fallbackCurrency,
+      cents,
+      paid: !!pay && pay < today,
+      campaign: brand,
+    });
+  }
+  return out;
+}
+
 // Impact bonuses typed in by hand (owner, 2026-12-17: "are our bonus earnings from impact on our earnings dashboard?").
 // The API key Impact gave us is refused on /Invoices (403 Access Denied), so a bonus read off Impact's Finance pages
 // can be entered on /admin/earnings. A month the invoices already show a bonus for keeps the invoice's figure and
