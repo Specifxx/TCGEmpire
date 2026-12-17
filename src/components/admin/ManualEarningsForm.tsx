@@ -13,7 +13,7 @@ export function ManualEarningsForm({
   label = "Mediavine",
   defaultCurrency = "USD",
 }: {
-  source?: "mediavine" | "fetchtcg";
+  source?: "mediavine" | "fetchtcg" | "impactbonus";
   label?: string;
   defaultCurrency?: string;
   entries: { id: string; source: string; day: string; amountCents: number; currency: string; note: string | null }[];

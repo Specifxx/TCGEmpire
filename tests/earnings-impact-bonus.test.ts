@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { impactBonuses, impactBonusDays, monthEndOf } from "../src/lib/earnings/core";
+import { impactBonuses, impactBonusDays, monthEndOf, manualBonusDays, invoiceFailureNote } from "../src/lib/earnings/core";
 
 // Impact performance bonuses come from invoice lines whose Description is "BONUS"
 // (owner, 2026-11-23), never from Actions; MEDIA_PAYOUT lines are the commissions
@@ -57,4 +57,24 @@ test("month formats", () => {
   assert.equal(monthEndOf("2026-11-01T00:00:00Z"), "2026-11-30");
   assert.equal(monthEndOf("November 2026"), "2026-11-30");
   assert.equal(monthEndOf("garbage"), null);
+});
+
+test("Impact's own EventMonthYear example (month then year, no separator)", () => {
+  assert.equal(monthEndOf("42021"), "2021-04-30");
+  assert.equal(monthEndOf("112026"), "2026-11-30");
+});
+
+test("hand-entered bonuses count only for months the invoices don't show", () => {
+  const invoice = [{ day: "2026-11-30", currency: "USD", cents: 12345, pendingCents: 12345 }];
+  const typed = [
+    { day: "2026-10-31", currency: "USD", cents: 5000 },
+    { day: "2026-11-30", currency: "USD", cents: 99999 },
+  ];
+  assert.deepEqual(manualBonusDays(typed, invoice).map((d) => [d.day, d.cents]), [["2026-10-31", 5000]]);
+  assert.equal(manualBonusDays(typed, []).reduce((n, d) => n + d.cents, 0), 104999);
+});
+
+test("a refused invoice read says why, without the key", () => {
+  assert.match(invoiceFailureNote('403 {"status":403,"title":"Access Denied"}'), /refuses invoice reads.*403/);
+  assert.match(invoiceFailureNote("500 oops"), /could not be read this time \(500 oops\)/);
 });

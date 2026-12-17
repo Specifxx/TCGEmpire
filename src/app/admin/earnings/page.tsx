@@ -140,6 +140,9 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
   const fetchManual = await prisma.manualEarning
     .findMany({ where: { source: "fetchtcg", OR: [{ tag: null }, { tag: { not: PORTAL_TAG } }] }, orderBy: { day: "desc" }, take: 50, select: { id: true, source: true, day: true, amountCents: true, currency: true, note: true } })
     .catch(() => []);
+  const impactBonusManual = await prisma.manualEarning
+    .findMany({ where: { source: "impactbonus" }, orderBy: { day: "desc" }, take: 50, select: { id: true, source: true, day: true, amountCents: true, currency: true, note: true } })
+    .catch(() => []);
   // The newest read of Fetch's portal (lib/earnings/fetchtcg-portal.ts).
   const fetchPortal = portalView(
     await prisma.manualEarning
@@ -303,7 +306,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
           <h2 className="font-bold">Weekly earnings change · {money(week.change)}</h2>
           <p className="my-2 text-xs text-slate-400">Seven days ending on each date, including pending amounts. Excludes today and the two previous days for reporting delays. Manual uploads may lag further.</p>
           {failed.map(s => <p key={s.key} className="text-sm text-amber-300">{SOURCE_LABELS[s.key]} failed to refresh. {s.days.length ? "Showing saved figures." : "Figures unavailable."}</p>)}
-          {live.some(s => s.key === "tcgplayer" && s.detail?.includes("Bonus invoices could not be read")) && <p className="text-sm text-amber-300">Impact bonus invoices failed to refresh. See Connections for details.</p>}
+          {live.some(s => s.key === "tcgplayer" && /Bonus invoices could not be read|refuses invoice reads/.test(s.detail ?? "")) && <p className="text-sm text-amber-300">Impact bonus invoices can&apos;t be read automatically. See &quot;TCGplayer bonuses (Impact)&quot; below.</p>}
           <div className="overflow-x-auto">
             <table className="w-full whitespace-nowrap text-right text-sm num">
               <thead><tr><th className="text-left">Source</th><th>{week.previousEnd}</th><th>{week.end}</th><th>Change</th></tr></thead>
@@ -948,6 +951,22 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
           Amazon gives accounts our size no reporting API, so Claude in Chrome reads each store&apos;s Reports page and types the figures in here. Whenever you like, copy the Chrome prompt below (it already carries each store&apos;s dates, from the day after the last figures to today) and run it. Each save replaces that store&apos;s days in its range, so overlap never double counts; per-tracking-ID totals are spread over the days in proportion to the days&apos; totals.
         </p>
         <AmazonUploadForm stores={amazonCoverage} prompt={amazonChromePrompt(amazonCoverage, today)} adminKey={keyOk && !me?.isAdmin ? token! : null} />
+      </section>
+
+      <section className="mt-8" data-impact-bonuses>
+        <h2 className="text-lg font-extrabold text-white">TCGplayer bonuses (Impact)</h2>
+        <p className="mt-2 text-sm text-slate-200" data-impact-bonus-status>
+          {(() => {
+            const tcg = live.find((s) => s.key === "tcgplayer");
+            const rows = (tcg?.checks ?? []).filter((c) => /bonus/i.test(c.label));
+            const sum = rows.reduce((n, c) => n + totalFor(c.days, "all", today, display).cents, 0);
+            return <>Counted so far, all time: <strong>{money(sum)}</strong>{rows.map((c) => ` · ${c.label}`).join("")}</>;
+          })()}
+        </p>
+        <p className="mt-1 text-sm text-slate-400">
+          Impact pays TCGplayer&apos;s tier bonus on its invoices, not as sales, and our Impact API key is refused on invoices (403 Access Denied). Until a key with invoice access is set, type each month&apos;s bonus from Impact (Finance, the invoice&apos;s BONUS line) here, dated to the last day of the month it rewards, in the invoice&apos;s currency. It counts inside TCGplayer above. A month the invoices already show is never counted twice.
+        </p>
+        <ManualEarningsForm source="impactbonus" label="Impact bonus" defaultCurrency="USD" entries={impactBonusManual} adminKey={keyOk && !me?.isAdmin ? token! : null} />
       </section>
 
       <section className="mt-8">

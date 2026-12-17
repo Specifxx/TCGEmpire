@@ -595,6 +595,8 @@ export function monthEndOf(v: unknown): string | null {
   if ((r = s.match(/^(\d{4})[-/](\d{1,2})(?:[-/]\d{1,2})?(?:T.*)?$/))) [y, m] = [+r[1], +r[2]];
   else if ((r = s.match(/^(\d{1,2})[-/](\d{4})$/))) [y, m] = [+r[2], +r[1]];
   else if ((r = s.match(/^([A-Za-z]{3})[a-z]*\.?,?\s+(\d{4})$/))) [y, m] = [+r[2], MONTHS.indexOf(r[1].toLowerCase()) + 1];
+  // Impact's own example is "42021" (month then year, no separator): April 2021.
+  else if ((r = s.match(/^(\d{1,2})(\d{4})$/))) [y, m] = [+r[2], +r[1]];
   if (!y || m < 1 || m > 12) return null;
   return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
 }
@@ -628,6 +630,22 @@ export function impactBonuses(json: unknown, today: string): ImpactBonus[] {
 export function impactBonusDays(bonuses: readonly ImpactBonus[]): DayAmount[] {
   const once = new Map(bonuses.map((b) => [b.key, b]));
   return mergeDays([...once.values()].map((b) => ({ day: b.day, currency: b.currency, cents: b.cents, pendingCents: b.paid ? 0 : b.cents })));
+}
+
+// Impact bonuses typed in by hand (owner, 2026-12-17: "are our bonus earnings from impact on our earnings dashboard?").
+// The API key Impact gave us is refused on /Invoices (403 Access Denied), so a bonus read off Impact's Finance pages
+// can be entered on /admin/earnings. A month the invoices already show a bonus for keeps the invoice's figure and
+// the hand entry for that month is left out, so a bonus is never counted twice.
+export function manualBonusDays(manual: readonly DayAmount[], invoiceDays: readonly DayAmount[]): DayAmount[] {
+  const covered = new Set(invoiceDays.filter((d) => d.cents).map((d) => d.day.slice(0, 7)));
+  return mergeDays(manual.filter((d) => !covered.has(d.day.slice(0, 7))).map((d) => ({ day: d.day, currency: d.currency, cents: d.cents })));
+}
+
+/** Why the invoice read failed, in words for the dashboard (never the key). */
+export function invoiceFailureNote(message: string): string {
+  if (/^40[13]\b/.test(message))
+    return " Impact refuses invoice reads for this API key (" + message.slice(0, 3) + " Access Denied), so bonuses can't be read automatically: type each month's TCGplayer bonus from Impact's Finance pages into \"TCGplayer bonuses (Impact)\" below.";
+  return ` Bonus invoices could not be read this time (${message.slice(0, 80)}).`;
 }
 
 // ── eBay Partner Network: the Performance by Day report ─────────────────────
