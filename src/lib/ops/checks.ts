@@ -1157,6 +1157,29 @@ export async function dealAlerts(d: OpsDeps): Promise<CheckResult> {
   }
 }
 
+/**
+ * Partner programme (lib/partners, 2026-12-17): partners and their counted visits and shoppers this week.
+ * Warn when a payout request has waited more than 10 days (the terms say payment normally within 7). Never crit.
+ */
+export async function partnerProgramme(d: OpsDeps): Promise<CheckResult> {
+  const id = "money:partners";
+  const title = "Partner programme (guide writers and creators)";
+  if (!d.db?.partners) return unknown(d, id, "money", title, "No database connection from here.");
+  try {
+    const { active, visits7d, shoppers7d, openPayouts } = await d.db.partners();
+    const summary = `${active} active partner${active === 1 ? "" : "s"}; last 7 days ${visits7d} visit${visits7d === 1 ? "" : "s"} and ${shoppers7d} shopper${shoppers7d === 1 ? "" : "s"} from their links.`;
+    const late = openPayouts.filter((p) => d.now.getTime() - p.requestedAt.getTime() > 10 * 86400_000);
+    if (late.length) {
+      const list = late.slice(0, 5).map((p) => `${p.code} A$${(p.amountCents / 100).toFixed(2)}`).join(", ");
+      return result(d, { id, area: "money", title, severity: "warn", summary: `${summary} Payout requests waiting over 10 days: ${list}.`, action: "Pay them by PayPal or Wise, then mark each paid with its reference on /admin/partners. Or tell Claude: 'a partner payout is waiting'." });
+    }
+    if (openPayouts.length) return result(d, { id, area: "money", title, severity: "ok", summary: `${summary} ${openPayouts.length} payout request${openPayouts.length === 1 ? "" : "s"} waiting (under 10 days).` });
+    return result(d, { id, area: "money", title, severity: "ok", summary });
+  } catch (e) {
+    return unknown(d, id, "money", title, `Could not read it (${msg(e)}).`);
+  }
+}
+
 export async function storePlansUnlinked(d: OpsDeps): Promise<CheckResult> {
   const id = "stores:unlinked";
   const title = "Stores plan: stores waiting for their report";
@@ -1420,6 +1443,7 @@ export async function runChecks(d: OpsDeps): Promise<CheckResult[]> {
   await add("stores:unlinked", "money", "Stores plan: stores waiting for their report", () => storePlansUnlinked(d));
   await add("money:premium-passes", "money", "Premium passes (Day, Week, Month) and Founder Lifetime", () => premiumPasses(d));
   await add("money:deal-alerts", "money", "Premium deal alerts", () => dealAlerts(d));
+  await add("money:partners", "money", "Partner programme (guide writers and creators)", () => partnerProgramme(d));
   await add("stores:codes", "money", "Store partner codes", async () => storeCodesRecheck(d));
   await add("amazon:prices", "money", "Amazon prices (Creators API)", () => amazonPrices(d));
   await add("fetchtcg:row", "money", "Fetch TCG row (card pages)", () => fetchtcgRow(d));

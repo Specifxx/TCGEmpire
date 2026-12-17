@@ -68,3 +68,28 @@ async function getSetReveals(setCode: string, country: Country, ttl = 900): Prom
     return null;
   }
 }
+
+// Every Legacy printing in the database (2026-12-17, the Legacy spoiler gallery):
+// the official-gallery imports and the hand-captured spoiler rows alike, joined to
+// the reveal log (lib/reveals/legacy.ts) by LegacyRevealGallery. 239 cards plus
+// Showcase and runes stays well under the 400 cap; one read, cached like the strip.
+export type RevealTile = CardTileData & { createdAt?: Date | string };
+
+export async function getLegacyRevealTiles(country: Country, ttl = 900): Promise<RevealTile[] | null> {
+  if (!isBeforeLegacyRelease()) return null;
+  try {
+    return await unstable_cache(
+      async (): Promise<RevealTile[]> =>
+        (await prisma.card.findMany({
+          where: { setCode: LEGACY_SET_CODE, isPromo: false },
+          orderBy: { collectorNumber: "asc" },
+          take: 400,
+          select: { ...cardTileSelect(country), createdAt: true },
+        })) as unknown as RevealTile[],
+      [`legacy-reveal-tiles-v1-${ttl}`, country],
+      { revalidate: ttl, tags: [CONTENT_TAG] },
+    )();
+  } catch {
+    return null;
+  }
+}

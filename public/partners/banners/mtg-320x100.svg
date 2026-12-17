@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="100" viewBox="0 0 320 100" role="img" aria-label="MTG Compare: Compare Magic prices across every store">
+<rect width="320" height="100" rx="12" fill="#0f1623"/>
+<rect x="0" y="0" width="6" height="100" fill="#7c3aed"/>
+<text x="16" y="36" font-family="Inter,Arial,Helvetica,sans-serif" font-size="20" font-weight="800" fill="#fff">MTG Compare</text>
+<text x="16" y="60" font-family="Inter,Arial,Helvetica,sans-serif" font-size="13" fill="#c9d1dc">Compare Magic prices across every store</text>
+<text x="16" y="84" font-family="Inter,Arial,Helvetica,sans-serif" font-size="13" font-weight="800" fill="#7c3aed">Find the cheapest →</text>
+</svg>

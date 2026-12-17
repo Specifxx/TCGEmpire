@@ -19,14 +19,18 @@ import { trackSignupCta } from "@/lib/growth-events";
 export function ArticleSignupCta({
   placement,
   radianceSeason,
+  legacySeason = false,
 }: {
   placement: "article_intro" | "article_end";
   radianceSeason: boolean;
+  /** A legacy-tagged post before 29 Jan 2027: the digest carries Legacy's reveals (2026-12-17). */
+  legacySeason?: boolean;
 }) {
   const { user, loaded } = useMe();
   const pathname = usePathname();
-  const heading = radianceSeason
-    ? "Get Radiance spoilers + price moves by email"
+  const season = radianceSeason ? "Radiance" : legacySeason ? "Legacy" : null;
+  const heading = season
+    ? `Get ${season} spoilers + price moves by email`
     : "Get the week's Riftbound price moves by email";
   const next = pathname ? `/login?next=${encodeURIComponent(pathname)}` : "/login";
 
@@ -38,7 +42,7 @@ export function ArticleSignupCta({
         source={placement}
         heading={heading}
         cta="Email me"
-        done={radianceSeason ? "✓ You're on the list — new reveals and price moves every week." : undefined}
+        done={season ? "✓ You're on the list — new reveals and price moves every week." : undefined}
         button="primary"
       />
       {/* Signed-in readers already have an account; the newsletter alone is the offer. */}

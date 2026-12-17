@@ -126,6 +126,12 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // in the top band and Penny in winter gear, site-wide (on) vs today's look (off). Exposure: every page. `deep` = a second page in
   // the visit (the opposite of a bounce). Ends with the year.
   { id: "wt1", area: "growth", what: "winter look site-wide: ice/midnight-blue surfaces, light snowfall, Penny in winter gear (on) vs today's look (off)", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["buy", "deep", "signup", "back"], from: "2026-12-18", to: "2026-12-31", sequential: true },
+  // f1 (Dex/MTG lib/xp.ts, components/EbayStrip.tsx; owner 17 Dec: ~80% of buy clicks to eBay/TCGplayer/Amazon): every price list shows
+  // the paid rows, the cheapest store, then "Compare N more stores" (fold) vs today's list (off). Paid clicks are the money; buy guards.
+  { id: "f1", area: "revenue", what: 'price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy", "tcg", "ebay"], from: "2026-12-18", to: "2026-12-31", sequential: true },
+  // OP Compare's twin of f1 (OpCompare #435, lib/fold-test.ts): its own coin `f1-arm`, one event `op_f1` k = "<arm>:<stage>". OP
+  // releases weekly, so it goes live Mon 21 Dec.
+  { id: "op-f1", area: "revenue", what: 'OP price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["oc"], event: "op_f1", kit: false, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy"], from: "2026-12-21", to: "2026-12-31", sequential: true },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 
