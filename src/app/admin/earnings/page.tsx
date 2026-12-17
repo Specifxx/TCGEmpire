@@ -807,7 +807,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
           Counted from each site&apos;s Amazon link clicks in Vercel Web Analytics and refreshed every three hours, with nothing for you to do. Visitors who decline analytics are not counted, so treat it as a floor. Amazon earnings themselves are not available automatically; the optional figures box below is for actuals. The last column splits the shared tracking IDs&apos; 30-day earnings by each site&apos;s share of these clicks: an estimate from clicks, never counted in a site&apos;s own earnings or any total.
         </p>
         {amazonClicks && amazonClicks.sites.length > 0 ? (
-          <table className="mt-3 w-full max-w-2xl text-sm text-slate-200">
+          <div className="mt-3 overflow-x-auto"><table className="w-full max-w-2xl text-sm text-slate-200">
             <thead>
               <tr className="text-left text-slate-400">
                 <th className="py-1 pr-4 font-semibold">Site</th>
@@ -832,7 +832,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
                 <td className="py-1 pl-4 text-right tabular-nums">{money(amazonShared30)}</td>
               </tr>
             </tbody>
-          </table>
+          </table></div>
         ) : (
           <p className="mt-3 text-sm text-slate-500">No counts yet. They appear after the next three-hourly refresh.</p>
         )}
@@ -845,7 +845,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
         </p>
         {clickLines.length ? (
           <>
-            <table className="mt-3 w-full max-w-4xl text-sm text-slate-200">
+            <div className="mt-3 overflow-x-auto"><table className="w-full max-w-4xl text-sm text-slate-200">
               <thead>
                 <tr className="text-left text-slate-400">
                   <th className="py-1 pr-4 font-semibold">Network</th>
@@ -877,7 +877,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
                   );
                 })}
               </tbody>
-            </table>
+            </table></div>
             <p className="mt-2 text-xs text-slate-500">
               Weeks are whole 7-day weeks ending yesterday, oldest first (W4 is the latest). The reconciliation scales our 30 days to the same 28.
               {" "}W4 holds the two newest days, which eBay and Impact are still filling (they report up to 48 hours late), so W4 and
@@ -885,7 +885,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
               {reported?.reads.filter((r) => r.status !== "ok").map((r) => ` ${NETWORK_LABEL[r.network]}: ${r.status === "error" ? "could not be read" : "not connected"}${r.detail ? ` (${r.detail})` : ""}.`)}
               {reported && !reported.reads.some((r) => r.network === "amazon") ? " Amazon: no clicks typed in yet; the daily Chrome read adds them." : ""}
             </p>
-            <table className="mt-4 w-full max-w-4xl text-xs text-slate-300">
+            <div className="mt-4 overflow-x-auto"><table className="w-full max-w-4xl text-xs text-slate-300">
               <thead>
                 <tr className="text-left text-slate-400">
                   <th className="py-1 pr-3 font-semibold">Day</th>
@@ -905,11 +905,11 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
             {clickSites.length > 0 && (
               <>
                 <h3 className="mt-4 text-sm font-bold text-white">By site, 30 days</h3>
-                <table className="mt-2 w-full max-w-3xl text-sm text-slate-200">
+                <div className="mt-2 overflow-x-auto"><table className="w-full max-w-3xl text-sm text-slate-200">
                   <thead>
                     <tr className="text-left text-slate-400">
                       <th className="py-1 pr-4 font-semibold">Site · network</th>
@@ -930,7 +930,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </table></div>
                 <p className="mt-2 text-xs text-slate-500">Per site comes from the tag on each click (eBay customid, Impact sharedid or sub id). Amazon has one shared tracking ID, so it has no per-site clicks.</p>
               </>
             )}
