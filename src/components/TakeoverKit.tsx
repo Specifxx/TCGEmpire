@@ -22,6 +22,7 @@ import {
   type KitArm,
   type KitStore,
 } from "@/lib/takeover-kit";
+import { POPUP_UPSELL_TEXT, notePopupUpsellClick } from "@/lib/popup-upsell";
 
 export interface KitTile {
   key: string;
@@ -51,6 +52,12 @@ export interface KitConfig {
   allHref: (store: KitStore) => string;
   /** Extra pages this site keeps it off (on top of kitPathAllowed). */
   pathAllowed?: (path: string) => boolean;
+  /**
+   * The small Premium line at the foot (owner, 2026-12-17; lib/popup-upsell.ts): `href` is the site's own /premium, `text` replaces
+   * the network wording where this site's Premium covers only itself, `onClick` is the site's own Premium beacon. None where the
+   * site has no Premium.
+   */
+  premium?: { href: string; text?: string; onClick?: () => void };
 }
 
 function send(k: string, v: string): void {
@@ -294,7 +301,29 @@ export function TakeoverKit({ cfg, load }: { cfg: KitConfig; load: (store: KitSt
             {locked ? `Continue to ${cfg.siteName} in ${left}…` : `No thanks, continue to ${cfg.siteName}`}
           </button>
         </div>
-        <p className="mt-3 text-[11px] leading-tight text-neutral-500">
+        {cfg.premium ? (
+          <p className="mt-3 text-xs leading-snug text-neutral-600">
+            <a
+              href={cfg.premium.href}
+              onClick={() => {
+                notePopupUpsellClick(store);
+                try {
+                  cfg.premium?.onClick?.();
+                } catch {
+                  /* a beacon never blocks the link */
+                }
+              }}
+              data-popup-upsell
+              className="font-semibold text-neutral-700 underline decoration-neutral-300 underline-offset-2 hover:text-neutral-900 hover:decoration-neutral-500"
+            >
+              <span aria-hidden className="text-[#b7791f]">
+                ★{" "}
+              </span>
+              {cfg.premium.text ?? POPUP_UPSELL_TEXT}
+            </a>
+          </p>
+        ) : null}
+        <p className={`${cfg.premium ? "mt-2" : "mt-3"} text-[11px] leading-tight text-neutral-500`}>
           Paid links: {cfg.siteName} may earn a commission from {EBAY ? "eBay" : "TCGplayer"} purchases, at no cost to you.
         </p>
       </div>

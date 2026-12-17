@@ -20,6 +20,8 @@ import { selectPicks, type PickListing } from "./EbayPicksLive";
 import type { TcgPick } from "./TcgplayerPicksLive";
 import { TCG_SEARCH } from "./PhoneDockAds";
 import type { KitStore } from "@/lib/takeover-kit";
+import { firePremiumClickBeacon } from "@/lib/analytics";
+import { POPUP_UPSELL_SURFACE } from "@/lib/popup-upsell";
 
 export const SITE_TAKEOVER_ON = true;
 /** 10% never see it: the measuring stick for net earnings (owner's coordinator note, 2026-12-16). */
@@ -63,6 +65,8 @@ function RiftTakeover() {
       s === "ebay"
         ? ebaySearchUrl(country, "Riftbound", `takeover_${country.toLowerCase()}`)
         : impactUrl(TCG_SEARCH, "rc-takeover-tcg_all"),
+    // One Premium covers RiftCompare and every sister site (owner, 2026-12-17); the surface rides into checkout and Stripe.
+    premium: { href: "/premium", onClick: () => firePremiumClickBeacon(POPUP_UPSELL_SURFACE) },
   };
   return <TakeoverKit cfg={cfg} load={(s, path) => loadPicks().then((d) => riftTakeoverTiles(d, s, country, path))} />;
 }
