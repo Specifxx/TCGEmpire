@@ -28509,3 +28509,22 @@ marks `<html data-f1>` before the first paint and `globals.css` folds `.f1-rest`
 for everyone and nothing shifts. buy_click carries `f1_arm`; `f1_seen` {f1_arm} is the exposure (once a visit, a list with stores to
 fold); `f1_open` counts the fold opened. Read: paid clickers per exposed visitor by arm (buy clickers as the guard), first look
 21 Dec. Dex and MTG run the same test in their kit (xp `f1`, reader line here). The winner ships as an ordinary change.
+
+## 2026-12-17 — Store-only price history for Market Insights and the data product
+
+**Decision.** New day files `data/price-history/store-cards/` and `store-sealed/` (`src/lib/store-history.ts`): per card or sealed
+group and market, the cheapest in-stock price at independent stores and how many independent stores had it in stock, in that
+market's own currency, never converted. TCGplayer (all its rows, including the US marketplace that counts as a store for the live
+"from" price), eBay, Amazon, Cardmarket and CardTrader are left out, and so are converted (`derived`) rows, rows in another
+currency than their market's and sealed rows under `sealedFloorCents`. Written by `scripts/record-store-history.ts` from the
+public snapshot right after each export in `refresh-prices.yml` and committed with `publish-price-history.sh`; rebuilt for
+9 Oct to 17 Dec 2026 from the snapshot's git history (`scripts/backfill-store-history.ts`).
+
+**Why.** The existing card and sealed series mix in TCGplayer and eBay rows, unlabelled. eBay's API Licence forbids using its
+data "to suggest or model prices" (9.5) and TCGplayer's API terms forbid derivative and commercial use, so neither may feed a
+projection (Market Insights, owner 17 Dec: "projections") or be sold (the data product, owner 17 Dec). The data-product thread
+and Market Insights both read this series. Raw daily minima: readers smooth (Insights: 7-day median) or flag spikes (data
+product: under 60% or over 167% of the 15-day median).
+
+**Cost.** About 170 KB a day for cards, 10 KB for sealed. No page reads it yet, so `next.config.js` excludes both directories
+from every function bundle; a page that reads it includes it for its own route only.

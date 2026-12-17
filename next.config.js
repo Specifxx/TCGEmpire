@@ -194,7 +194,11 @@ const nextConfig = {
     },
     // With the pack bundled, data/public/ never is, even if the tracer follows
     // the reader's path.join(process.cwd(), "data", "public") on its own.
-    outputFileTracingExcludes: PUBLIC_DATA_PACKED ? { "/**": ["./data/public/**"] } : {},
+    // The store-only series (lib/store-history.ts, ~170 KB a day) is read by scripts, never by a page yet: keep it out of
+    // every function bundle until a page needs it, and then include it for that route alone.
+    outputFileTracingExcludes: {
+      "/**": [...(PUBLIC_DATA_PACKED ? ["./data/public/**"] : []), "./data/price-history/store-cards/**", "./data/price-history/store-sealed/**"],
+    },
   },
   images: {
     // Lets next/image re-encode (AVIF/WebP) and downsize these hotlinked CDNs

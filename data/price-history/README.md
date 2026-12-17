@@ -51,3 +51,10 @@ and only ever rewritten by a later run on the same day.
 Graded slabs, from 2026-10-09. Only cards worth searching on eBay are covered,
 and the UK, Singapore and EU markets are searched every third day.
 
+
+## `store-cards/YYYY-MM-DD.json` and `store-sealed/YYYY-MM-DD.json`
+
+Independent stores only (`src/lib/store-history.ts`): per card id (or sealed group key) and market, `[cents, stores]`, the
+cheapest in-stock price at independent stores in that market's own currency and how many independent stores had it in stock.
+TCGplayer, eBay, Amazon, Cardmarket and CardTrader rows are left out. Daily from 2026-10-09 (rebuilt from the git history of
+`data/public/`); raw daily minima, so smooth or flag one-day glitches when reading.
