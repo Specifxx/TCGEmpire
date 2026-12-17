@@ -22,6 +22,7 @@ import { tkoArmNow } from "@/lib/takeover-kit";
 import { f1ArmNow, f1Click } from "@/lib/fold-test";
 import { hb1Click } from "@/lib/home-box";
 import { cb1Click } from "@/lib/card-box";
+import { dfn1Buy } from "@/lib/deal-finder-name";
 
 // An outbound "buy" link. It fires a click beacon to /api/click, which adds one
 // to a per-day, per-network Counter row (2026-10-27, "Click counts by day" in
@@ -260,6 +261,7 @@ export function OutboundLink({
     f1Click(isPaidLink(href));
     hb1Click(isPaidLink(href));
     cb1Click(isPaidLink(href));
+    dfn1Buy();
     trackEvent("buy_click", { tko_arm: tkoArmNow() || undefined, f1_arm: f1ArmNow() || undefined, dock_arm: dockArmNow(), ad_look: adLookNow(), cart_arm: cartArmNow(), top_arm: topArmNow(), ebay_btn: ebayBtnNow(), ebay_pop: ebayPopNow(),
       link_type: checkout ? "checkout" : "product",
       retailer,

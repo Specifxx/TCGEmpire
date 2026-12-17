@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FOOTER_GROUPS, type NavGroupLink } from "./nav-groups";
 import { FooterSiteMapDetails } from "./HomeFooterToggle";
+import { withDealFinderName } from "./DealFinderName";
 
 // A link that leaves the site (currently just Discord) can't go through
 // next/link's client-side router the way an internal path can — it needs a
@@ -11,13 +12,13 @@ function FooterLink({ l, className }: { l: NavGroupLink; className: string }) {
   if (l.external) {
     return (
       <a href={l.href} target="_blank" rel={l.rel ?? "noopener noreferrer"} className={className}>
-        {l.label}
+        {withDealFinderName(l.label)}
       </a>
     );
   }
   return (
     <Link href={l.href} className={className}>
-      {l.label}
+      {withDealFinderName(l.label)}
     </Link>
   );
 }

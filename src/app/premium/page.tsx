@@ -74,6 +74,7 @@ import { publicPassOffers } from "@/lib/premium-pass";
 import { PASS_USER_SELECT, passOffersForUser, premiumSourceFor } from "@/lib/premium-pass-server";
 import { premiumStartHref } from "@/lib/premium-start";
 import { loadPremiumProofDeal } from "@/lib/premium-proof";
+import { DealFinderName } from "@/components/DealFinderName";
 
 export const dynamic = "force-dynamic";
 
@@ -564,7 +565,7 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
       {already && (
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-sm">
           <Link href="/dashboard" className="btn-primary">◆ Your dashboard</Link>
-          <Link href="/tools/deal-finder" className="btn-ghost">Deal Finder</Link>
+          <Link href="/tools/deal-finder" className="btn-ghost"><DealFinderName /></Link>
           <Link href="/tools/rising" className="btn-ghost">Rising Cards</Link>
           <Link href="/watching" className="btn-ghost">Watchlist &amp; target alerts</Link>
           <Link href="/tools/best-basket" className="btn-ghost">Best Basket</Link>

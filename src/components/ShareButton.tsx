@@ -9,6 +9,7 @@ import { computeMarket, type MarketRow } from "@/lib/market-rows";
 import { useMe } from "@/lib/use-me";
 import { INVITE } from "@/lib/loyalty";
 import { pickShareArm, priceGap, SHARE_ARM_KEY, shareText, shareUrl, withInvite, type GapRow, type ShareArm, type ShareMedium } from "@/lib/share-link";
+import { DealFinderName } from "./DealFinderName";
 
 // Share (2026-11-02, word of mouth; a copy-the-link button since 2026-09): the
 // phone's own share sheet where there is one, else the link copied. No pop-up.
@@ -145,7 +146,7 @@ export function ShareButton({
         </span>
         <span className="text-slate-400">Today’s Riftbound cards selling below TCGplayer market, and the ones cheapest on eBay, checked every day.</span>
         <span className="text-xs text-slate-400">{inviteCode ? `Your link carries your invite: a friend who joins earns you ${INVITE.points} member points.` : `Sign in before sharing and a friend who joins earns you ${INVITE.points} member points.`}</span>
-        <Link href="/tools/deal-finder?utm_source=share&utm_medium=unlock" prefetch={false} className="text-xs font-semibold text-brand-400 underline">Open Deal Finder →</Link>
+        <Link href="/tools/deal-finder?utm_source=share&utm_medium=unlock" prefetch={false} className="text-xs font-semibold text-brand-400 underline">Open <DealFinderName /> →</Link>
       </span>
     )}
     </span>

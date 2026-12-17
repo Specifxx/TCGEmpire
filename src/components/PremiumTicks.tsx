@@ -1,4 +1,5 @@
 import { TIER_COMPARISON, type TierRow } from "./TierComparisonTable";
+import { withDealFinderName } from "./DealFinderName";
 
 // THE /premium COMPARISON — REAL LIMITS, FROM THE BLOG'S OWN LIST (2026-10-22,
 // owner: "make the comparison table honest and specific … show actual limits
@@ -131,7 +132,7 @@ export function PremiumTicks({
           {rows.map((r) => (
             <tr key={r.name} className="border-b border-ink-800 last:border-0">
               <th scope="row" className={`${dense ? "px-2.5 py-1 text-[12px]" : "px-3 py-2.5 text-[13px] sm:text-sm"} text-left font-semibold leading-snug text-slate-200`}>
-                {dense ? (r.short ?? r.name) : r.name}
+                {withDealFinderName(dense ? (r.short ?? r.name) : r.name)}
               </th>
               {cols.map((c) => (
                 <td key={c.key} className={`px-1 ${cellY} text-center transition-colors ${lit(c.key)}`}>
