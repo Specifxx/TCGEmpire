@@ -12,6 +12,7 @@ import { RADIANCE_PRICE_ARTICLES } from "./content/radiance-price-articles";
 import { RIOT_DRAWINGS_ARTICLES } from "./content/riot-drawings-articles";
 import { COLLECTION_ARTICLES } from "./content/collection-articles";
 import { TREND_ARTICLES } from "./content/trend-articles";
+import { BOX_CHOICE_ARTICLES } from "./content/box-choice-articles";
 import { monthYear } from "./content/month-year";
 import { REACTION_REMINDERS } from "./keywords";
 import { DECK_WATCH_LIMIT, SEALED_CHECK_CADENCE } from "./alert-limits";
@@ -5894,6 +5895,7 @@ Head to the **[sealed products page](/sealed)** to see live prices for booster b
 
 - **If you want specific cards** (to finish a deck or grab a chase card), **[buying singles](/browse) is almost always cheaper** than ripping boxes hoping to pull them.
 - **If you want the opening experience, to draft, or to collect/invest**, a sealed box is the way — just buy it at the best price.
+- **Choosing between sets?** [Radiance vs Vendetta booster box](/guides/riftbound-radiance-vs-vendetta-booster-box) compares the two current boxes market by market, and [Vault Bundle vs booster box vs packs](/guides/riftbound-radiance-vault-bundle-vs-booster-box) works out the cheapest way to open Radiance.
 
 ## Tips before you buy a box
 
@@ -13442,6 +13444,7 @@ We will update this page as previews land from Convergence Fest onward. Until th
   ...RIOT_DRAWINGS_ARTICLES,
   ...COLLECTION_ARTICLES,
   ...TREND_ARTICLES,
+  ...BOX_CHOICE_ARTICLES,
   {
     slug: "riftbound-gift-of-the-rift-bundle",
     category: "blog",
