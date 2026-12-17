@@ -10,6 +10,7 @@
 // account.
 
 import type Stripe from "stripe";
+import { isDataSubscription } from "./data-api/plans";
 import { stripe } from "./stripe";
 import { tierFromPriceId, isLegacyPriceId } from "./premium";
 
@@ -283,7 +284,8 @@ export async function fetchAllSubscriptions(maxPages = 20): Promise<{ rows: SubR
       expand: ["data.items.data.price"],
       ...(startingAfter ? { starting_after: startingAfter } : {}),
     });
-    for (const sub of page.data) rows.push(toSubRow(sub));
+    // TCG Prices Data plans have their own read (/admin/data-api); Premium MRR never counts them.
+    for (const sub of page.data) if (!isDataSubscription(sub)) rows.push(toSubRow(sub));
     if (!page.has_more || page.data.length === 0) return { rows, capped };
     startingAfter = page.data[page.data.length - 1].id;
     if (i === maxPages - 1) capped = true;
