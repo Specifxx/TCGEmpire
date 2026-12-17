@@ -11,6 +11,7 @@ import { comparePricesPath, type CompareRegion } from "@/lib/compare-prices";
 import { ebayLabel } from "@/lib/affiliate";
 import { InlineAds } from "@/components/InlineAds";
 import { CinematicHero } from "./CinematicHero";
+import { FlagshipSisters } from "./FlagshipSisters";
 import { HomeFeaturedListing } from "./HomeFeaturedListing";
 import { HomeSections } from "./HomeSections";
 import { EditorialHub } from "./EditorialHub";
@@ -102,6 +103,8 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
         freshnessAt={freshnessAt}
         region={{ code: region, adjective: info.adjective }}
       />
+      {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/home/FlagshipSisters.tsx). */}
+      <FlagshipSisters className="-mt-6" />
 
       {/* The giveaway, right under the hero as on "/" (owner, 2026-12-15): Australian, UK, Canadian, EU and Singapore visitors land on
           their region's home, which never had it, so the owner could not see it on his phone or computer. */}
