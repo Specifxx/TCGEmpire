@@ -138,6 +138,7 @@ const IMPACT_SKU_REPORTS = [
 async function impactSkuReport(sid: string, headers: Record<string, string>): Promise<{ lines: SkuLine[]; report: string; rows: number; columns: string[] }> {
   const today = dayIn(Date.now());
   let lastError: unknown = new Error("no SKU report answered");
+  let lastEmpty: { lines: SkuLine[]; report: string; rows: number; columns: string[] } | null = null;
   for (const report of IMPACT_SKU_REPORTS) {
     try {
       let rows = 0;
@@ -156,11 +157,19 @@ async function impactSkuReport(sid: string, headers: Record<string, string>): Pr
         }
         return out;
       });
-      return { lines: perWindow.flat(), report, rows, columns };
+      const lines = perWindow.flat();
+      // A report that answers without any item column (17 Dec: mp_action_listing_sku_fast had 467 rows and no SKU or
+      // product name) gives no items: try the next handle, and keep this answer only if none does better.
+      if (!lines.length && rows && report !== IMPACT_SKU_REPORTS[IMPACT_SKU_REPORTS.length - 1]) {
+        lastEmpty ??= { lines, report, rows, columns };
+        continue;
+      }
+      return lines.length || !lastEmpty ? { lines, report, rows, columns } : lastEmpty;
     } catch (e) {
       lastError = e;
     }
   }
+  if (lastEmpty) return lastEmpty;
   throw lastError;
 }
 
@@ -512,7 +521,13 @@ const fetchGoaffpro: Fetcher = async () => {
   const all: GoaffproSale[] = [];
   let total = 0;
   for (let page = 0; page < 20; page++) {
-    const json = (await getJson(`https://api.goaffpro.com/partner/sales?limit=100&offset=${page * 100}`, { headers })) as { data?: GoaffproSale[]; total?: number } | null;
+    // The portal token is a sign-in session after all (17 Dec 2026: 403 "Session has expired"), so say what renews it.
+    const json = (await getJson(`https://api.goaffpro.com/partner/sales?limit=100&offset=${page * 100}`, { headers }).catch((e: unknown) => {
+      const msg = e instanceof Error ? e.message : String(e);
+      if (/^40[13]\b/.test(msg) && /expired|sign in|unauthori[sz]ed/i.test(msg))
+        throw new Error(`${msg.slice(0, 3)}: the Cardboard Hero portal sign-in has expired. Sign in at cardboardhero.goaffpro.com, then run set-goaffpro-token.ps1 again.`);
+      throw e;
+    })) as { data?: GoaffproSale[]; total?: number } | null;
     const rows = Array.isArray(json?.data) ? json!.data : [];
     total = Number(json?.total) || total;
     const before = uniqueGoaffpro(all).length;
