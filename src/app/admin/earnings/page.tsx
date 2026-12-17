@@ -283,7 +283,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
       </div>
 
       {/* Combined headline for the picked range */}
-      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+      <div className="mt-4 grid gap-3 sm:grid-cols-3 [&>*]:min-w-0">
         <div className="card-surface space-y-3 rounded-2xl border border-ink-700 p-4 sm:col-span-1">
           <div>
             <div className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Earnings · {RANGES.find((r) => r.key === range)!.label}</div>
@@ -450,24 +450,24 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
                 <details key={g.key || "none"} className="group">
                   <summary className="flex cursor-pointer list-none items-center gap-3 px-3 py-2.5 hover:bg-ink-800/40 [&::-webkit-details-marker]:hidden">
                     <span aria-hidden className="text-slate-500 transition-transform group-open:rotate-90">›</span>
-                    <span className="flex-1">
+                    <span className="min-w-0 flex-1 break-words">
                       <span className="font-semibold text-white">{g.label}</span>
-                      <span className="ml-2 font-mono text-[11px] text-slate-500">{g.key ? `${g.key}…` : "(none)"}</span>
+                      <span className="ml-2 break-all font-mono text-[11px] text-slate-500">{g.key ? `${g.key}…` : "(none)"}</span>
                     </span>
-                    <span className="text-xs text-slate-400">
+                    <span className="shrink-0 text-xs text-slate-400">
                       {g.sales} {g.sales === 1 ? "sale" : "sales"}
                     </span>
-                    <span className="w-12 text-right text-xs text-slate-400">{total ? Math.round((g.cents / total) * 100) : 0}%</span>
-                    <span className="num w-28 text-right font-bold text-white">{money(g.cents)}</span>
+                    <span className="w-10 shrink-0 text-right text-xs text-slate-400">{total ? Math.round((g.cents / total) * 100) : 0}%</span>
+                    <span className="num shrink-0 text-right font-bold text-white sm:w-28">{money(g.cents)}</span>
                   </summary>
                   <ul className="border-t border-ink-800 bg-ink-900/60 px-3 py-2">
                     {g.tags.map((t) => (
                       <li key={t.tag || "none"} className="flex items-center gap-3 py-1 pl-6 text-xs">
-                        <span className="flex-1 font-mono text-slate-300">{t.tag || "(no tag)"}</span>
-                        <span className="text-slate-500">{t.sales}</span>
-                        <span className="num w-28 text-right text-slate-200">
+                        <span className="min-w-0 flex-1 break-all font-mono text-slate-300">{t.tag || "(no tag)"}</span>
+                        <span className="shrink-0 text-slate-500">{t.sales}</span>
+                        <span className="num shrink-0 text-right text-slate-200 sm:w-28">
                           {money(t.cents)}
-                          {t.pendingCents > 0 ? <span className="ml-1 text-slate-500">({money(t.pendingCents)} pending)</span> : null}
+                          {t.pendingCents > 0 ? <span className="block text-slate-500 sm:ml-1 sm:inline">({money(t.pendingCents)} pending)</span> : null}
                         </span>
                       </li>
                     ))}
@@ -684,7 +684,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
           <p className="mt-1 text-xs text-slate-400">
             {RANGES.find((r) => r.key === range)!.label} = {spanFrom} to {today} (Sydney days; eBay and AdSense dates are in their own time zone). Set the same dates on the network&apos;s dashboard. Amounts are in the network&apos;s own currency, unconverted.
           </p>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <div className="mt-3 grid gap-3 sm:grid-cols-2 [&>*]:min-w-0">
             {checked.map((s) => (
               <div key={s.key} className="rounded-xl border border-ink-700 p-3 text-sm">
                 <div className="flex justify-between gap-2 font-semibold text-white">
@@ -807,7 +807,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
           Counted from each site&apos;s Amazon link clicks in Vercel Web Analytics and refreshed every three hours, with nothing for you to do. Visitors who decline analytics are not counted, so treat it as a floor. Amazon earnings themselves are not available automatically; the optional figures box below is for actuals. The last column splits the shared tracking IDs&apos; 30-day earnings by each site&apos;s share of these clicks: an estimate from clicks, never counted in a site&apos;s own earnings or any total.
         </p>
         {amazonClicks && amazonClicks.sites.length > 0 ? (
-          <table className="mt-3 w-full max-w-2xl text-sm text-slate-200">
+          <div className="mt-3 overflow-x-auto"><table className="w-full max-w-2xl text-sm text-slate-200">
             <thead>
               <tr className="text-left text-slate-400">
                 <th className="py-1 pr-4 font-semibold">Site</th>
@@ -832,7 +832,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
                 <td className="py-1 pl-4 text-right tabular-nums">{money(amazonShared30)}</td>
               </tr>
             </tbody>
-          </table>
+          </table></div>
         ) : (
           <p className="mt-3 text-sm text-slate-500">No counts yet. They appear after the next three-hourly refresh.</p>
         )}
@@ -845,7 +845,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
         </p>
         {clickLines.length ? (
           <>
-            <table className="mt-3 w-full max-w-4xl text-sm text-slate-200">
+            <div className="mt-3 overflow-x-auto"><table className="w-full max-w-4xl text-sm text-slate-200">
               <thead>
                 <tr className="text-left text-slate-400">
                   <th className="py-1 pr-4 font-semibold">Network</th>
@@ -877,7 +877,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
                   );
                 })}
               </tbody>
-            </table>
+            </table></div>
             <p className="mt-2 text-xs text-slate-500">
               Weeks are whole 7-day weeks ending yesterday, oldest first (W4 is the latest). The reconciliation scales our 30 days to the same 28.
               {" "}W4 holds the two newest days, which eBay and Impact are still filling (they report up to 48 hours late), so W4 and
@@ -885,7 +885,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
               {reported?.reads.filter((r) => r.status !== "ok").map((r) => ` ${NETWORK_LABEL[r.network]}: ${r.status === "error" ? "could not be read" : "not connected"}${r.detail ? ` (${r.detail})` : ""}.`)}
               {reported && !reported.reads.some((r) => r.network === "amazon") ? " Amazon: no clicks typed in yet; the daily Chrome read adds them." : ""}
             </p>
-            <table className="mt-4 w-full max-w-4xl text-xs text-slate-300">
+            <div className="mt-4 overflow-x-auto"><table className="w-full max-w-4xl text-xs text-slate-300">
               <thead>
                 <tr className="text-left text-slate-400">
                   <th className="py-1 pr-3 font-semibold">Day</th>
@@ -905,11 +905,11 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
             {clickSites.length > 0 && (
               <>
                 <h3 className="mt-4 text-sm font-bold text-white">By site, 30 days</h3>
-                <table className="mt-2 w-full max-w-3xl text-sm text-slate-200">
+                <div className="mt-2 overflow-x-auto"><table className="w-full max-w-3xl text-sm text-slate-200">
                   <thead>
                     <tr className="text-left text-slate-400">
                       <th className="py-1 pr-4 font-semibold">Site · network</th>
@@ -930,7 +930,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </table></div>
                 <p className="mt-2 text-xs text-slate-500">Per site comes from the tag on each click (eBay customid, Impact sharedid or sub id). Amazon has one shared tracking ID, so it has no per-site clicks.</p>
               </>
             )}

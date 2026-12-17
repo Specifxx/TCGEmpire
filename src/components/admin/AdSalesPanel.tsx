@@ -36,7 +36,7 @@ export async function AdSalesPanel() {
     <section className="card-surface mt-4 rounded-2xl border border-ink-700 p-4" data-ad-sales>
       <h2 className="text-sm font-extrabold text-white">Ad sales to stores and companies (already in the Stripe line)</h2>
       <p className="mt-1 text-xs text-slate-400">Gross US$, counted when the card is charged on approval. The Stripe line above is the same money net of fees.</p>
-      <table className="mt-3 w-full text-sm">
+      <div className="mt-3 overflow-x-auto"><table className="w-full text-sm">
         <thead>
           <tr className="text-left text-[11px] uppercase tracking-wider text-slate-400">
             <th className="py-1.5">Kind</th>
@@ -53,11 +53,11 @@ export async function AdSalesPanel() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
       {traffic && hosts.length > 0 && (
         <>
           <h3 className="mt-4 text-xs font-extrabold uppercase tracking-wider text-slate-300">Spotlight stores: what we send them</h3>
-          <table className="mt-2 w-full text-sm" data-store-traffic>
+          <div className="mt-2 overflow-x-auto"><table className="w-full text-sm" data-store-traffic>
             <thead>
               <tr className="text-left text-[11px] uppercase tracking-wider text-slate-400">
                 <th className="py-1.5">Store</th>
@@ -89,7 +89,7 @@ export async function AdSalesPanel() {
                 );
               })}
             </tbody>
-          </table>
+          </table></div>
           <p className="mt-1 text-xs text-slate-500">
             Visitors = clicks on the store&apos;s own price rows and box on the eight spotlight sites while it has a spotlight (bots skipped). Sales are what the store tells us
             (recorded on /admin/sister-ads). &quot;Commission&quot; means a {pct}% affiliate deal would have earned more than the subscription.

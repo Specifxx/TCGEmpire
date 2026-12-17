@@ -127,7 +127,7 @@ function Targets({ rows }: { rows: TargetRow[] }) {
     <section className="mt-6 rounded-xl border border-ink-700 bg-ink-850 p-4">
       <h2 className="font-semibold text-white">This week against the target</h2>
       <p className="mt-1 text-xs text-slate-500">Google clicks, the last 7 settled days against the 7 before. Sister sites +15% a week (doubles in five weeks), RiftCompare holds until the Legacy previews, every site together +5%.</p>
-      <table className="mt-3 w-full text-left text-sm">
+      <div className="mt-3 overflow-x-auto"><table className="w-full text-left text-sm">
         <thead className="text-xs uppercase text-slate-500">
           <tr><th className="py-1 pr-3">Signal</th><th className="py-1 pr-3 text-right">Last 7 days</th><th className="py-1 pr-3 text-right">Week before</th><th className="py-1 pr-3 text-right">Change</th><th className="py-1 pr-3 text-right">Target</th><th className="py-1 text-right">On track</th></tr>
         </thead>
@@ -146,7 +146,7 @@ function Targets({ rows }: { rows: TargetRow[] }) {
             );
           })}
         </tbody>
-      </table>
+      </table></div>
     </section>
   );
 }
