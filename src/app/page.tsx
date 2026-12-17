@@ -9,6 +9,7 @@ import { FEATURE_FLOOR_CENTS, featuredMovers } from "@/lib/featured-floor";
 import { getHomeStats } from "@/lib/home-stats";
 import { InlineAds } from "@/components/InlineAds";
 import { CinematicHero } from "@/components/home/CinematicHero";
+import { FlagshipSisters } from "@/components/home/FlagshipSisters";
 import { HomeSections } from "@/components/home/HomeSections";
 import { HomeFeaturedListing } from "@/components/home/HomeFeaturedListing";
 import { GiveawayHomeBanner } from "@/components/giveaway/GiveawayHomeBanner";
@@ -350,6 +351,8 @@ export default async function HomePage() {
         freshnessAt={freshnessAt}
         rating={rating}
       />
+      {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/home/FlagshipSisters.tsx). */}
+      <FlagshipSisters className="-mt-6" />
 
       {/* "Cheapest in the US now" (US buy-row A/B from 3 Dec, lib/us-row.ts): US visitors only, browser only, half of them. */}
       <UsCheapestRow pick={usRowPick} page="home" />
