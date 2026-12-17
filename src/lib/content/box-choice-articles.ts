@@ -26,8 +26,9 @@ export const BOX_CHOICE_ARTICLES: Article[] = [
     readMins: 8,
     tags: ["radiance", "vendetta", "booster box", "sealed", "buying guide", "prices"],
     hero: {
-      src: "/blog/riftbound-radiance-vs-vendetta-booster-box.jpg",
-      alt: "Radiance vs Vendetta booster box prices at US stores on 17 December 2026: Radiance from US$84.95 (US$3.54 a pack), Vendetta from US$102.99",
+      // Real Radiance card art (owner, 2026-12-17: thumbnails show the actual cards); the price card stays the og:image.
+      src: "/blog/riftbound-radiance-seraphine-signature.jpg",
+      alt: "Radiance cards: Seraphine's Starry-Eyed Songstress Signature Legend with Kayn, Yone and Aphelios, from the Riftbound set whose booster box now costs less than Vendetta's",
     },
     ogImage: "/blog/riftbound-radiance-vs-vendetta-booster-box.jpg",
     shop: [
@@ -161,8 +162,8 @@ Prices change every day. Open the [Radiance](/sealed/rad-booster-box) or [Vendet
     readMins: 8,
     tags: ["radiance", "vault bundle", "booster box", "showdown decks", "sealed", "buying guide", "prices"],
     hero: {
-      src: "/blog/riftbound-radiance-vault-bundle-vs-booster-box.jpg",
-      alt: "Radiance price per pack at US stores on 17 December 2026: booster box US$3.54, single pack US$3.95, Vault Bundle US$4.33, and Showdown Decks from US$12.99",
+      src: "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8cec0480427b3646cb48cb2e3fe3a02b629f7aeb-744x1039.png?accountingTag=RB",
+      alt: "Riven, The Exile — the over-numbered Showcase Legend from the Riftbound Radiance set, whose Vault Bundle, booster box and packs this guide compares",
     },
     ogImage: "/blog/riftbound-radiance-vault-bundle-vs-booster-box.jpg",
     shop: [
