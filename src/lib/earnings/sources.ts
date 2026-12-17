@@ -519,10 +519,10 @@ export interface GoaffproPortalStored {
   earnings: number | null;
   sales: GoaffproSale[];
 }
-const PORTAL_STALE_MS = 3 * 86_400_000;
+const PORTAL_STALE_MS = 9 * 86_400_000; // weekly read (owner, 18 Dec: "make it a weekly task")
 
 const fetchGoaffpro: Fetcher = async () => {
-  // Since 18 Dec 2026 (owner) the portal read is the source: the API token expires and cannot be renewed unattended.
+  // Since 18 Dec 2026 (owner) the weekly portal read is the source: the API token expires and cannot be renewed unattended.
   const portal = (await readStored<GoaffproPortalStored>([GOAFFPRO_PORTAL_KEY])).get(GOAFFPRO_PORTAL_KEY);
   if (portal?.sales?.length) {
     const sales = portal.sales.filter((s) => String(s.order_date ?? "").slice(0, 10) >= EARNINGS_SINCE);
@@ -531,7 +531,7 @@ const fetchGoaffpro: Fetcher = async () => {
     const days = goaffproDays(sales);
     const summary = `${sales.length} referral orders from the Cardboard Hero portal, read in Chrome at ${when} UTC${portal.earnings != null ? ` (portal total CA$${portal.earnings.toFixed(2)} from ${portal.orders ?? "?"} orders)` : ""}. 2% commission in CA$, counted when the order is placed (the portal shows no shipping status). One referral code serves every site, so there is no per-site split.`;
     if (age > PORTAL_STALE_MS)
-      return { status: "error", days, detail: `The daily Cardboard Hero portal read is ${Math.floor(age / 86_400_000)} days old: Chrome may be signed out of cardboardhero.goaffpro.com. ${summary}` };
+      return { status: "error", days, detail: `The weekly Cardboard Hero portal read is ${Math.floor(age / 86_400_000)} days old: Chrome may be signed out of cardboardhero.goaffpro.com. ${summary}` };
     return { status: "ok", days, checks: [{ label: `Orders read from the portal (${sales.length})`, counted: true, days }], detail: summary };
   }
   const token = (process.env.GOAFFPRO_ACCESS_TOKEN ?? "").trim();

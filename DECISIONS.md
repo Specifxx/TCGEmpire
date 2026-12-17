@@ -28758,7 +28758,7 @@ have the option to change plans etc". A signed-in member saw only "You're Premiu
   stays off (2026-09-25 decision), so the portal button says card, invoices and cancel.
 - The Plus-era page (`plusLive`) keeps `SubscriptionActions` alone. `tests/premium-member-plans.test.ts` pins it.
 
-## 2026-12-18: Cardboard Hero (GoAffPro) is read daily from its portal in the owner's Chrome
+## 2026-12-18: Cardboard Hero (GoAffPro) is read weekly from its portal in the owner's Chrome
 
 The GoAffPro "access token" of 2026-11-23 turned out to be a sign-in session: on 17 Dec the API answered 403 "Session has
 expired". The owner wants nothing to renew ("we need a permanent token"), but GoAffPro gives affiliates no API key, the account
@@ -28766,5 +28766,5 @@ signs in with Google only and the email login asks for a captcha, so the dashboa
 a daily Claude in Chrome read, like Fetch TCG. The read takes each order's number, time and commission from the portal's
 Details table (never the customer's name or email beside them) and POSTs them to `/api/admin/earnings/goaffpro`, which merges
 them by order number into the stored row `earnings:goaffpro-portal`. `fetchGoaffpro` uses that row first (an order counts when
-placed: the portal shows no shipping status), turns the source red when the read is over 3 days old, and falls back to the
+placed: the portal shows no shipping status), turns the source red when the read is over 9 days old (owner, same day: "make it a weekly task", Saturdays), and falls back to the
 token only when no portal read exists.
