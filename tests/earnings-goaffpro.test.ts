@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { goaffproDays, goaffproState, uniqueGoaffpro, SOURCE_LABELS } from "../src/lib/earnings/core";
+import { goaffproDays, goaffproState, uniqueGoaffpro, goaffproPortalSales, SOURCE_LABELS } from "../src/lib/earnings/core";
 import { siteLedger } from "../src/lib/earnings/sites";
 
 // Cardboard Hero via GoAffPro on the earnings dashboard (owner, 2026-11-23).
@@ -30,4 +30,18 @@ test("it is a stored source with no per-site split", () => {
   assert.match(fs.readFileSync("src/lib/earnings/sources.ts", "utf8"), /"x-shop": shop/);
   const rows = siteLedger([{ key: "goaffpro", status: "ok", fetchedAt: 0, days: [{ day: "2026-11-22", currency: "AUD", cents: 500 }] }], [], [], "2026-11-01", "2026-11-30", "AUD");
   assert.equal(rows.find((r) => r.key === "")!.earned, 500);
+});
+
+test("goaffproPortalSales: portal rows become counted CA$ sales, bad rows dropped, one per order", () => {
+  const sales = goaffproPortalSales([
+    { order: "#33865", at: "2026-12-17T06:45:00.000Z", commission: 0.42 },
+    { order: "33801", at: "2026-12-15T04:19:00.000Z", commission: "8.47" },
+    { order: "33801", at: "2026-12-15T04:19:00.000Z", commission: 8.47 },
+    { order: "x", at: "2026-12-15T04:19:00.000Z", commission: 1 },
+    { order: "1", at: "not a date", commission: 1 },
+    { order: "2", at: "2026-12-15T04:19:00.000Z", commission: -1 },
+  ]);
+  assert.deepEqual(sales.map((s) => [s.order_id, s.affiliate_commission, s.order_currency]), [["33865", "0.42", "CAD"], ["33801", "8.47", "CAD"]]);
+  const days = goaffproDays(sales);
+  assert.deepEqual(days.map((d) => [d.day, d.cents, d.pendingCents]), [["2026-12-15", 847, 0], ["2026-12-17", 42, 0]]);
 });

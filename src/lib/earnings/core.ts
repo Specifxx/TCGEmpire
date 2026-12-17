@@ -649,8 +649,8 @@ export function otherEarningsBonuses(json: unknown, today: string, fallbackCurre
     const dated = reportDay(pick(r, "Date", "Event_Date", "Created_Date", "Earning_Date", "Action_Date"));
     if (!dated) continue;
     const rewarded = dated.slice(8) <= "03" ? addDays(`${dated.slice(0, 8)}01`, -1) : dated;
-    const pay = reportDay(pick(r, "Expected_Payment_Date", "Payment_Date", "Expected_Pay_Date", "Paid_Date"));
-    const brand = String(pick(r, "Brand", "Brand_Name", "Campaign", "Campaign_Name", "Program") ?? "");
+    const pay = reportDay(pick(r, "Expected_Payment_Date", "Scheduled_Clearing_Date", "Payment_Date", "Expected_Pay_Date", "Paid_Date"));
+    const brand = String(pick(r, "Brand", "Advertiser", "Brand_Name", "Campaign", "Campaign_Name", "Program") ?? "");
     out.push({
       key: `oe|${dated}|${brand}|${cents}`,
       day: rewarded > today ? today : rewarded,
@@ -1270,6 +1270,30 @@ export function goaffproDays(sales: readonly GoaffproSale[], only?: GoaffproStat
 }
 
 /** One sale per order id (pages may overlap). */
+// Cardboard Hero's portal, read once a day in the owner's Chrome (owner, 2026-12-18: the API token is a sign-in session that
+// expires, and the account signs in with Google only, so the dashboard cannot sign in itself). The scheduled read sends only
+// each order's number, time and commission: never the customer's name or email, which the portal shows beside them.
+export interface GoaffproPortalRow {
+  order: string;
+  /** ISO time of the order (the browser converts the portal's local time). */
+  at: string;
+  commission: number;
+}
+
+/** Portal rows as sales: counted when placed (the portal shows no shipping status). Bad rows are dropped. */
+export function goaffproPortalSales(rows: readonly unknown[]): GoaffproSale[] {
+  const out: GoaffproSale[] = [];
+  for (const r of rows.slice(0, 2000)) {
+    const o = (r ?? {}) as Record<string, unknown>;
+    const order = String(o.order ?? "").replace(/^#/, "").trim();
+    const at = String(o.at ?? "");
+    const commission = Number(o.commission);
+    if (!/^\d{1,12}$/.test(order) || !Number.isFinite(Date.parse(at)) || !Number.isFinite(commission) || commission < 0 || commission > 10_000) continue;
+    out.push({ order_id: order, order_date: new Date(Date.parse(at)).toISOString(), affiliate_commission: commission.toFixed(2), order_currency: "CAD", status: "approved", fulfillment_status: "fulfilled" });
+  }
+  return uniqueGoaffpro(out);
+}
+
 export function uniqueGoaffpro(sales: readonly GoaffproSale[]): GoaffproSale[] {
   const m = new Map<string, GoaffproSale>();
   for (const s of sales) m.set(String(s.order_id ?? `${s.order_date}|${s.affiliate_commission}`), s);
