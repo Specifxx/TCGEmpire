@@ -37,13 +37,13 @@ test("the sitewide Radiance banner is gone (owner, 2026-11-07: \"get rid of the 
   assert.doesNotMatch(read("src/components/home/CinematicHero.tsx"), /RadianceSeasonBanner/);
 });
 
-test("Legacy's reveal strip: set page and spoilers post, a day's cache on the ISR post (2026-11-27)", () => {
+test("Legacy's reveal gallery: set page and spoilers post, a day's cache on the ISR post (2026-11-27; gallery 2026-12-17)", () => {
   const src = read("src/lib/radiance-reveals.ts");
-  assert.match(src, /isBeforeLegacyRelease\(\) \? getSetReveals\(LEGACY_SET_CODE, country, ttl\) : null/);
+  assert.match(src, /if \(!isBeforeLegacyRelease\(\)\) return null;/);
   assert.match(src, /\{ revalidate: ttl, tags: \[CONTENT_TAG\] \}/);
   // The blog post is ISR for a day: a shorter loader TTL would drag it down (db.ts rule 5).
-  assert.match(read("src/components/ArticleView.tsx"), /getLegacyReveals\(DEFAULT_COUNTRY, 86400\)/);
-  assert.match(read("src/app/sets/[set]/page.tsx"), /set\.slug === "legacy" \? await getLegacyReveals\(country\)/);
+  assert.match(read("src/components/ArticleView.tsx"), /getLegacyRevealTiles\(DEFAULT_COUNTRY, 86400\)/);
+  assert.match(read("src/app/sets/[set]/page.tsx"), /set\.slug === "legacy" \? await getLegacyRevealTiles\(country\)/);
   const post = ARTICLES.find((a) => a.slug === "riftbound-legacy-spoilers-set-6");
   assert.equal(post?.reveals, "legacy");
   assert.match(post!.body, /^\[\[reveals\]\]$/m);

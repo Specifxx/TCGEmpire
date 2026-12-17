@@ -1,7 +1,6 @@
 import { Fragment } from "react";
-import { SetRevealsStrip } from "@/components/sets/RadianceReveals";
-import { getLegacyReveals } from "@/lib/radiance-reveals";
-import { LEGACY_TOTAL_CARDS } from "@/lib/sets/legacy";
+import { LegacyRevealGallery } from "@/components/sets/LegacyRevealGallery";
+import { getLegacyRevealTiles } from "@/lib/radiance-reveals";
 import { TcgplayerPicks } from "@/components/TcgplayerPicks";
 import Link from "next/link";
 import { PageTrail } from "@/components/PageTrail";
@@ -38,7 +37,7 @@ import { ArticleSignupCta } from "./ArticleSignupCta";
 import { carriesRadiancePreorderCta, isBeforeRadianceRelease, RADIANCE_CALLOUT_SLUGS } from "@/lib/sets/radiance";
 import { RadiancePreorderCta } from "./RadiancePreorderCta";
 import { LegacyPreorderCta } from "./LegacyPreorderCta";
-import { carriesLegacyPreorderCta } from "@/lib/sets/legacy";
+import { carriesLegacyPreorderCta, isBeforeLegacyRelease } from "@/lib/sets/legacy";
 import { BanListTable } from "./BanListTable";
 import { BANLIST_SLUG } from "@/lib/banlist";
 import { EbayCardSearchRow, EbayCountryLink } from "./EbayCountryLink";
@@ -337,6 +336,7 @@ const RADIANCE_RELEASED_CTA = {
 export async function ArticleView({ article }: { article: Article }) {
   const related = relatedArticles(article);
   const radianceSeason = isBeforeRadianceRelease();
+  const legacySeason = article.tags.includes("legacy") && isBeforeLegacyRelease();
   // `authoredCta` is what the post asked for; `cta` is what renders. The
   // "Buying Radiance?" block below still keys on the authored one, so a post
   // whose own CTA was the pre-order page never gets both.
@@ -351,7 +351,7 @@ export async function ArticleView({ article }: { article: Article }) {
   // Never both: a post tagged for both sets keeps Radiance's block.
   const legacyCta = !preorderCta && carriesLegacyPreorderCta(article);
   // A spoilers post's live reveal strip, placed with [[reveals]] (2026-11-27).
-  const reveals = article.reveals === "legacy" ? await getLegacyReveals(DEFAULT_COUNTRY, 86400) : null;
+  const reveals = article.reveals === "legacy" ? await getLegacyRevealTiles(DEFAULT_COUNTRY, 86400) : null;
   const radianceAlertOpen = !!setByCode(RADIANCE_SET_CODE)?.comingSoon;
   // Radiance posts lead with "Follow the chase cards" instead of the email box
   // (2026-10-16 growth pass, components/ChaseWatchCta.tsx): their readers came
@@ -615,7 +615,7 @@ export async function ArticleView({ article }: { article: Article }) {
                 {chaseCards.length ? (
                   <ChaseWatchCta cards={chaseCards} released={!radianceSeason} className="my-6" />
                 ) : (
-                  <ArticleSignupCta placement="article_intro" radianceSeason={radianceSeason} />
+                  <ArticleSignupCta placement="article_intro" radianceSeason={radianceSeason} legacySeason={legacySeason} />
                 )}
                 {firstSection.trim() ? <Markdown content={firstSection} cards={cards} /> : null}
                 {preorderCta && <RadiancePreorderCta placement="section" withSignup />}
@@ -630,14 +630,7 @@ export async function ArticleView({ article }: { article: Article }) {
           if (part === "reveals") {
             return reveals ? (
               <div key={i} className="my-6">
-                <SetRevealsStrip
-                  data={reveals}
-                  setName="Legacy"
-                  total={LEGACY_TOTAL_CARDS}
-                  logHref="/sets/legacy"
-                  logLabel="Every revealed Legacy card on the set page →"
-                  emptyNote="No Legacy card has been revealed yet. Previews start at Convergence Fest on 13 December 2026; this list fills the day Riot shows each card."
-                />
+                <LegacyRevealGallery tiles={reveals} headingId="legacy-reveals-article-h" compact />
               </div>
             ) : null;
           }
@@ -802,7 +795,7 @@ export async function ArticleView({ article }: { article: Article }) {
           before release already ends on the release-day capture just below,
           so it gets that one instead of two stacked email forms. */}
       {!(article.tags.includes("radiance") && radianceSeason) && (
-        <ArticleSignupCta placement="article_end" radianceSeason={radianceSeason} />
+        <ArticleSignupCta placement="article_end" radianceSeason={radianceSeason} legacySeason={legacySeason} />
       )}
 
       {/* Skipped on the pre-order CTA pages: their mid-article CTA already

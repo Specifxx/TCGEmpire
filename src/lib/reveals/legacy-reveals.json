@@ -1,0 +1,341 @@
+{
+  "_note": "Legacy (LGC) reveal log: one entry per revealed printing, newest reveals appended at the end. Card facts live in prisma/manual-cards.json (externalId must match); this file holds WHEN it was revealed, WHO showed it, WHERE we captured it and HOW (kind). kind: official = Riot's own page, gallery or social post; partner = a Riot preview partner's official reveal; stream = captured from a Riot or partner livestream/stage; event = photographed at a public event. Never a private Discord, a leaked file or anything posted against its owner's wishes. imageFrom is fetched by .github/workflows/reveal-images.yml (the cloud container cannot reach card-image hosts) into public/legacy-spoilers/. Runbook: docs/legacy-reveal-capture.md.",
+  "entries": [
+    {
+      "externalId": "spoiler-lgc-041-scaled-snapper",
+      "setCode": "LGC",
+      "collectorNumber": "041/239",
+      "name": "Scaled Snapper",
+      "revealedAt": "2026-08-03T16:00:00Z",
+      "kind": "official",
+      "shownBy": "Riot Games, Products and Sets into 2027 announcement",
+      "source": {
+        "name": "playriftbound.com",
+        "url": "https://playriftbound.com/en-us/news/announcements/products-and-sets-into-2027/"
+      },
+      "imageVia": {
+        "name": "riftbound.org",
+        "url": "https://riftbound.org/cards/lgc-legacy/lgc-041-239/scaled-snapper"
+      },
+      "image": "/legacy-spoilers/lgc-041-scaled-snapper.jpg",
+      "imageFrom": "https://riftbound.org/storage/cards/lgc/lgc-041-239.webp",
+      "note": "Riot's example of the new \"When I enter\" card wording."
+    },
+    {
+      "externalId": "spoiler-lgc-029-tryndamere-wrathful",
+      "setCode": "LGC",
+      "collectorNumber": "029/239",
+      "name": "Tryndamere, Wrathful",
+      "revealedAt": "2026-12-13T20:30:00Z",
+      "kind": "stream",
+      "shownBy": "Riot Games, on the Convergence Fest stage",
+      "source": {
+        "name": "Riot Games, Convergence Fest stage (Las Vegas)",
+        "url": "https://riftbound.gg/riftbound-legacy-sneak-peek-all-card-spoilers-from-convergence-fest/"
+      },
+      "imageVia": {
+        "name": "riftbound.gg",
+        "url": "https://riftbound.gg/spoilers/"
+      },
+      "image": "/legacy-spoilers/lgc-029-tryndamere-wrathful.jpg",
+      "imageFrom": "https://static.dotgg.gg/riftbound/cards/LGC-029.webp"
+    },
+    {
+      "externalId": "spoiler-lgc-056-backwoods-ascetic",
+      "setCode": "LGC",
+      "collectorNumber": "056/239",
+      "name": "Backwoods Ascetic",
+      "revealedAt": "2026-12-13T20:30:00Z",
+      "kind": "stream",
+      "shownBy": "Riot Games, on the Convergence Fest stage",
+      "source": {
+        "name": "Riot Games, Convergence Fest stage (Las Vegas)",
+        "url": "https://riftbound.gg/riftbound-legacy-sneak-peek-all-card-spoilers-from-convergence-fest/"
+      },
+      "imageVia": {
+        "name": "riftbound.gg",
+        "url": "https://riftbound.gg/spoilers/"
+      },
+      "image": "/legacy-spoilers/lgc-056-backwoods-ascetic.jpg",
+      "imageFrom": "https://static.dotgg.gg/riftbound/cards/LGC-056.webp"
+    },
+    {
+      "externalId": "spoiler-lgc-095-piltovan-demolisher",
+      "setCode": "LGC",
+      "collectorNumber": "095/239",
+      "name": "Piltovan Demolisher",
+      "revealedAt": "2026-12-13T20:30:00Z",
+      "kind": "stream",
+      "shownBy": "Riot Games, on the Convergence Fest stage",
+      "source": {
+        "name": "Riot Games, Convergence Fest stage (Las Vegas)",
+        "url": "https://riftbound.gg/riftbound-legacy-sneak-peek-all-card-spoilers-from-convergence-fest/"
+      },
+      "imageVia": {
+        "name": "riftbound.gg",
+        "url": "https://riftbound.gg/spoilers/"
+      },
+      "image": "/legacy-spoilers/lgc-095-piltovan-demolisher.jpg",
+      "imageFrom": "https://static.dotgg.gg/riftbound/cards/LGC-095.webp"
+    },
+    {
+      "externalId": "spoiler-lgc-135-journey-to-the-freljord",
+      "setCode": "LGC",
+      "collectorNumber": "135/239",
+      "name": "Journey to the Freljord",
+      "revealedAt": "2026-12-13T20:30:00Z",
+      "kind": "stream",
+      "shownBy": "Riot Games, on the Convergence Fest stage",
+      "source": {
+        "name": "Riot Games, Convergence Fest stage (Las Vegas)",
+        "url": "https://riftbound.gg/riftbound-legacy-sneak-peek-all-card-spoilers-from-convergence-fest/"
+      },
+      "imageVia": {
+        "name": "riftbound.gg",
+        "url": "https://riftbound.gg/spoilers/"
+      },
+      "image": "/legacy-spoilers/lgc-135-journey-to-the-freljord.jpg",
+      "imageFrom": "https://static.dotgg.gg/riftbound/cards/LGC-135.webp",
+      "note": "First seen on the show floor on 11 Dec with its rules text taped over; full text on stage 13 Dec."
+    },
+    {
+      "externalId": "spoiler-lgc-171-conflicted-conscript",
+      "setCode": "LGC",
+      "collectorNumber": "171/239",
+      "name": "Conflicted Conscript",
+      "revealedAt": "2026-12-13T20:30:00Z",
+      "kind": "stream",
+      "shownBy": "Riot Games, on the Convergence Fest stage",
+      "source": {
+        "name": "Riot Games, Convergence Fest stage (Las Vegas)",
+        "url": "https://riftbound.gg/riftbound-legacy-sneak-peek-all-card-spoilers-from-convergence-fest/"
+      },
+      "imageVia": {
+        "name": "riftbound.gg",
+        "url": "https://riftbound.gg/spoilers/"
+      },
+      "image": "/legacy-spoilers/lgc-171-conflicted-conscript.jpg",
+      "imageFrom": "https://static.dotgg.gg/riftbound/cards/LGC-171.webp"
+    },
+    {
+      "externalId": "spoiler-lgc-205-singed-mad-chemist",
+      "setCode": "LGC",
+      "collectorNumber": "205/239",
+      "name": "Singed, Mad Chemist",
+      "revealedAt": "2026-12-13T20:30:00Z",
+      "kind": "stream",
+      "shownBy": "Riot Games, on the Convergence Fest stage",
+      "source": {
+        "name": "Riot Games, Convergence Fest stage (Las Vegas)",
+        "url": "https://riftbound.gg/riftbound-legacy-sneak-peek-all-card-spoilers-from-convergence-fest/"
+      },
+      "imageVia": {
+        "name": "riftbound.gg",
+        "url": "https://riftbound.gg/spoilers/"
+      },
+      "image": "/legacy-spoilers/lgc-205-singed-mad-chemist.jpg",
+      "imageFrom": "https://static.dotgg.gg/riftbound/cards/LGC-205.webp",
+      "note": "Singed's first Riftbound card."
+    },
+    {
+      "externalId": "spoiler-lgc-214-upgrade",
+      "setCode": "LGC",
+      "collectorNumber": "214/239",
+      "name": "Upgrade!!!",
+      "revealedAt": "2026-12-13T20:30:00Z",
+      "kind": "stream",
+      "shownBy": "Riot Games, on the Convergence Fest stage",
+      "source": {
+        "name": "Riot Games, Convergence Fest stage (Las Vegas)",
+        "url": "https://riftbound.gg/riftbound-legacy-sneak-peek-all-card-spoilers-from-convergence-fest/"
+      },
+      "imageVia": {
+        "name": "riftbound.gg",
+        "url": "https://riftbound.gg/spoilers/"
+      },
+      "image": "/legacy-spoilers/lgc-214-upgrade.jpg",
+      "imageFrom": "https://static.dotgg.gg/riftbound/cards/LGC-214.webp",
+      "note": "Heimerdinger's signature spell."
+    },
+    {
+      "externalId": "spoiler-lgc-223-lux-light-of-demacia",
+      "setCode": "LGC",
+      "collectorNumber": "223/239",
+      "name": "Lux, Light of Demacia",
+      "revealedAt": "2026-12-13T20:30:00Z",
+      "kind": "stream",
+      "shownBy": "Riot Games, on the Convergence Fest stage",
+      "source": {
+        "name": "Riot Games, Convergence Fest stage (Las Vegas)",
+        "url": "https://riftbound.gg/riftbound-legacy-sneak-peek-all-card-spoilers-from-convergence-fest/"
+      },
+      "imageVia": {
+        "name": "riftbound.gg",
+        "url": "https://riftbound.gg/spoilers/"
+      },
+      "image": "/legacy-spoilers/lgc-223-lux-light-of-demacia.jpg",
+      "imageFrom": "https://static.dotgg.gg/riftbound/cards/LGC-223.webp",
+      "note": "First seen on the show floor on 11 Dec with its rules text taped over; full text on stage 13 Dec."
+    },
+    {
+      "externalId": "spoiler-lgc-239-wanderers-seal",
+      "setCode": "LGC",
+      "collectorNumber": "239/239",
+      "name": "Wanderer's Seal",
+      "revealedAt": "2026-12-13T20:30:00Z",
+      "kind": "stream",
+      "shownBy": "Riot Games, on the Convergence Fest stage",
+      "source": {
+        "name": "Riot Games, Convergence Fest stage (Las Vegas)",
+        "url": "https://riftbound.gg/riftbound-legacy-sneak-peek-all-card-spoilers-from-convergence-fest/"
+      },
+      "imageVia": {
+        "name": "riftbound.gg",
+        "url": "https://riftbound.gg/spoilers/"
+      },
+      "image": "/legacy-spoilers/lgc-239-wanderers-seal.jpg",
+      "imageFrom": "https://static.dotgg.gg/riftbound/cards/LGC-239.webp",
+      "note": "The last number in the set."
+    },
+    {
+      "externalId": "spoiler-lgc-252-singed-mad-chemist",
+      "setCode": "LGC",
+      "collectorNumber": "252/239",
+      "name": "Singed, Mad Chemist",
+      "revealedAt": "2026-12-13T20:30:00Z",
+      "kind": "stream",
+      "shownBy": "Riot Games, on the Convergence Fest stage",
+      "source": {
+        "name": "Riot Games, Convergence Fest stage (Las Vegas)",
+        "url": "https://riftbound.gg/riftbound-legacy-sneak-peek-all-card-spoilers-from-convergence-fest/"
+      },
+      "imageVia": {
+        "name": "riftbound.gg",
+        "url": "https://riftbound.gg/spoilers/"
+      },
+      "image": "/legacy-spoilers/lgc-252-singed-mad-chemist.jpg",
+      "imageFrom": "https://static.dotgg.gg/riftbound/cards/LGC-252.webp",
+      "note": "Over-numbered Showcase printing of Mad Chemist."
+    },
+    {
+      "externalId": "spoiler-lgc-r01a-fury-rune",
+      "setCode": "LGC",
+      "collectorNumber": "R01A",
+      "name": "Fury Rune",
+      "revealedAt": "2026-12-13T20:30:00Z",
+      "kind": "stream",
+      "shownBy": "Riot Games, on the Convergence Fest stage",
+      "source": {
+        "name": "Riot Games, Convergence Fest stage (Las Vegas)",
+        "url": "https://riftbound.gg/riftbound-legacy-sneak-peek-all-card-spoilers-from-convergence-fest/"
+      },
+      "imageVia": {
+        "name": "riftbound.gg",
+        "url": "https://riftbound.gg/spoilers/"
+      },
+      "image": "/legacy-spoilers/lgc-r01a-fury-rune.jpg",
+      "imageFrom": "https://static.dotgg.gg/riftbound/cards/LGC-R01A.webp",
+      "note": "Stained-glass alternate-art rune (Showcase)."
+    },
+    {
+      "externalId": "spoiler-lgc-r02a-calm-rune",
+      "setCode": "LGC",
+      "collectorNumber": "R02A",
+      "name": "Calm Rune",
+      "revealedAt": "2026-12-13T20:30:00Z",
+      "kind": "stream",
+      "shownBy": "Riot Games, on the Convergence Fest stage",
+      "source": {
+        "name": "Riot Games, Convergence Fest stage (Las Vegas)",
+        "url": "https://riftbound.gg/riftbound-legacy-sneak-peek-all-card-spoilers-from-convergence-fest/"
+      },
+      "imageVia": {
+        "name": "riftbound.gg",
+        "url": "https://riftbound.gg/spoilers/"
+      },
+      "image": "/legacy-spoilers/lgc-r02a-calm-rune.jpg",
+      "imageFrom": "https://static.dotgg.gg/riftbound/cards/LGC-R02A.webp",
+      "note": "Stained-glass alternate-art rune (Showcase)."
+    },
+    {
+      "externalId": "spoiler-lgc-r03a-mind-rune",
+      "setCode": "LGC",
+      "collectorNumber": "R03A",
+      "name": "Mind Rune",
+      "revealedAt": "2026-12-13T20:30:00Z",
+      "kind": "stream",
+      "shownBy": "Riot Games, on the Convergence Fest stage",
+      "source": {
+        "name": "Riot Games, Convergence Fest stage (Las Vegas)",
+        "url": "https://riftbound.gg/riftbound-legacy-sneak-peek-all-card-spoilers-from-convergence-fest/"
+      },
+      "imageVia": {
+        "name": "riftbound.gg",
+        "url": "https://riftbound.gg/spoilers/"
+      },
+      "image": "/legacy-spoilers/lgc-r03a-mind-rune.jpg",
+      "imageFrom": "https://static.dotgg.gg/riftbound/cards/LGC-R03A.webp",
+      "note": "Stained-glass alternate-art rune (Showcase)."
+    },
+    {
+      "externalId": "spoiler-lgc-r04a-body-rune",
+      "setCode": "LGC",
+      "collectorNumber": "R04A",
+      "name": "Body Rune",
+      "revealedAt": "2026-12-13T20:30:00Z",
+      "kind": "stream",
+      "shownBy": "Riot Games, on the Convergence Fest stage",
+      "source": {
+        "name": "Riot Games, Convergence Fest stage (Las Vegas)",
+        "url": "https://riftbound.gg/riftbound-legacy-sneak-peek-all-card-spoilers-from-convergence-fest/"
+      },
+      "imageVia": {
+        "name": "riftbound.gg",
+        "url": "https://riftbound.gg/spoilers/"
+      },
+      "image": "/legacy-spoilers/lgc-r04a-body-rune.jpg",
+      "imageFrom": "https://static.dotgg.gg/riftbound/cards/LGC-R04A.webp",
+      "note": "Stained-glass alternate-art rune (Showcase)."
+    },
+    {
+      "externalId": "spoiler-lgc-r05a-chaos-rune",
+      "setCode": "LGC",
+      "collectorNumber": "R05A",
+      "name": "Chaos Rune",
+      "revealedAt": "2026-12-13T20:30:00Z",
+      "kind": "stream",
+      "shownBy": "Riot Games, on the Convergence Fest stage",
+      "source": {
+        "name": "Riot Games, Convergence Fest stage (Las Vegas)",
+        "url": "https://riftbound.gg/riftbound-legacy-sneak-peek-all-card-spoilers-from-convergence-fest/"
+      },
+      "imageVia": {
+        "name": "riftbound.gg",
+        "url": "https://riftbound.gg/spoilers/"
+      },
+      "image": "/legacy-spoilers/lgc-r05a-chaos-rune.jpg",
+      "imageFrom": "https://static.dotgg.gg/riftbound/cards/LGC-R05A.webp",
+      "note": "Stained-glass alternate-art rune (Showcase)."
+    },
+    {
+      "externalId": "spoiler-lgc-r06a-order-rune",
+      "setCode": "LGC",
+      "collectorNumber": "R06A",
+      "name": "Order Rune",
+      "revealedAt": "2026-12-13T20:30:00Z",
+      "kind": "stream",
+      "shownBy": "Riot Games, on the Convergence Fest stage",
+      "source": {
+        "name": "Riot Games, Convergence Fest stage (Las Vegas)",
+        "url": "https://riftbound.gg/riftbound-legacy-sneak-peek-all-card-spoilers-from-convergence-fest/"
+      },
+      "imageVia": {
+        "name": "riftbound.gg",
+        "url": "https://riftbound.gg/spoilers/"
+      },
+      "image": "/legacy-spoilers/lgc-r06a-order-rune.jpg",
+      "imageFrom": "https://static.dotgg.gg/riftbound/cards/LGC-R06A.webp",
+      "note": "Stained-glass alternate-art rune (Showcase)."
+    }
+  ]
+}

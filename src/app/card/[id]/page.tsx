@@ -34,6 +34,7 @@ import { COUNTRIES, COUNTRY_LIST, DEFAULT_COUNTRY, priceField, type Country } fr
 import { cardAnswer } from "@/lib/card-answer";
 import { setByCode, hasSetHub, isPreorderSetCode } from "@/lib/constants";
 import { preordersHrefForSet, releaseDateLabel, spoilersHrefForSet } from "@/lib/release-calendar";
+import { REVEAL_KIND_LABEL, isOfficialKind, legacyRevealFor, revealDayLabel } from "@/lib/reveals/legacy";
 import { domainSlug } from "@/lib/domains";
 import { SITE_URL } from "@/lib/site";
 import { PriceHistoryChart } from "@/components/PriceHistoryChart";
@@ -644,6 +645,7 @@ export default async function CardPage({ params }: { params: { id: string } }) {
   // here names a set, and a released set's page renders exactly as before.
   const preview = isPreorderSetCode(card.setCode);
   const spoilersHref = spoilersHrefForSet(card.setCode);
+  const revealEntry = legacyRevealFor(card.setCode, card.collectorNumber);
   const preordersHref = preordersHrefForSet(card.setCode);
   const breadcrumbLd = {
     "@context": "https://schema.org",
@@ -1143,6 +1145,32 @@ export default async function CardPage({ params }: { params: { id: string } }) {
                 yet; what its visitor came for is the rest of the reveal
                 season. The tracker owns "<set> spoilers" and no card page
                 linked to it (2026-09-25 growth pass). */}
+            {/* Where this spoiler came from (2026-12-17, Legacy spoiler gallery): the day it was
+                shown, who showed it, Official vs a stream/event capture, and the source link. */}
+            {preview && revealEntry && (
+              <p className="mt-3 text-xs text-slate-400">
+                <span
+                  className={`mr-1.5 inline-block rounded px-1.5 py-0.5 font-semibold ${
+                    isOfficialKind(revealEntry.kind) ? "bg-emerald-500/15 text-emerald-300" : "bg-amber-500/15 text-amber-300"
+                  }`}
+                >
+                  {REVEAL_KIND_LABEL[revealEntry.kind]}
+                </span>
+                Revealed {revealDayLabel(revealEntry.revealedAt.slice(0, 10))} by {revealEntry.shownBy} (
+                <a href={revealEntry.source.url} rel="nofollow noopener" target="_blank" className="underline-offset-2 hover:underline">
+                  {revealEntry.source.name}
+                </a>
+                ){revealEntry.imageVia && (
+                  <>
+                    ; image via{" "}
+                    <a href={revealEntry.imageVia.url} rel="nofollow noopener" target="_blank" className="underline-offset-2 hover:underline">
+                      {revealEntry.imageVia.name}
+                    </a>
+                  </>
+                )}
+                . {isOfficialKind(revealEntry.kind) ? "" : "Text and art can change before Riot lists it."}
+              </p>
+            )}
             {preview && (spoilersHref || hasSetPage || preordersHref) && (
               <div className="mt-3 flex flex-wrap gap-2">
                 {spoilersHref && (

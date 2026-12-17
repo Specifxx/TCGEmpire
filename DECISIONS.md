@@ -28518,3 +28518,38 @@ all store links together sent about 21 visitors in 30 days, and a link required 
 Google's spam policies. #1005 is reverted: L'Atelier TCG is a sealed store again and leaves DECOMMISSIONED_RETAILERS, so the
 next import reads it. Stores are now asked for an affiliate code, a shopper discount code, a post to their followers and
 Spotlight; a link is welcome, never a condition.
+
+## Legacy spoiler gallery: captured reveals become cards, badged and credited — 2026-12-17
+
+**Why.** The owner: "for Radiance we had a card gallery, and it was better than the actual card gallery because all
+the spoilers from the streams … we were screenshotting it and adding it to our gallery." On 17 Dec Legacy had 20
+public cards (13 Dec Convergence Fest stage reveal, plus Riot's August example) and none of them was in our card
+database: Riot's gallery lists no LGC card, so set-reveals.yml imported nothing, /sets/legacy showed "no card has
+been revealed yet" and the spoilers post's strip was empty. riftbound.org and riftbound.gg each showed 18 to 20.
+
+**What.**
+- 17 printings catalogued in `prisma/manual-cards.json` (`spoiler-lgc-*`): 10 base cards, Singed's over-numbered
+  252, six stained-glass runes. Fields read off the card renders. The two Scrap tokens and the Rune Kit Minion
+  (RFB-001) are not catalogued: tokens and kit cards are not collectible pages here.
+- `src/lib/reveals/legacy-reveals.json` (+ `lib/reveals/legacy.ts`): the reveal log, one entry per printing with
+  when, who, the public source link, whose image we host (`imageVia`) and `kind`: official, partner, stream or
+  event. Visitors see "Official", "Official preview", "Stream capture" or "Event photo".
+- `LegacyRevealGallery` replaces the Legacy `SetRevealsStrip` on /sets/legacy and in the spoilers post (compact:
+  the two newest days): every revealed card, newest day first, badged, with the day's credits under it. A logged
+  card not yet in the database still shows its image; a database card with no log entry (Riot's gallery import)
+  is badged Official. Card pages of a logged card carry the same source line.
+- `/feeds/legacy-reveals.xml`: static RSS of the log, for Discord and readers.
+- The weekly digest's reveals section and the article CTA ("Get Legacy spoilers + price moves by email") now cover
+  Legacy until its street date.
+- `.github/workflows/reveal-images.yml` + `scripts/fetch-reveal-images.py`: the cloud container cannot reach card
+  image hosts, so a push of the log on a `claude/*` branch fetches every missing image (600 px JPEG, ≤150 KB) and
+  commits it back. Never overwrites.
+- Runbook `docs/legacy-reveal-capture.md`; test `tests/legacy-reveals.test.ts` (log ↔ rows ↔ images, no private
+  sources).
+
+**Copyright.** Card art and text are Riot's, used for news and reference under its fan content terms; every card
+links the public post or stream it came from and credits whoever made the capture we host. Never a private Discord,
+leaked file or datamine.
+
+**No new URL.** The gallery lives on the two pages that already rank (/sets/legacy, the spoilers post) and on each
+card's own page, so the core update sees more substance on existing pages rather than a new thin one. No `[deploy]`.
