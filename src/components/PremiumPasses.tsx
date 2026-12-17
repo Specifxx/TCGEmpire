@@ -43,7 +43,7 @@ export function passSpan(p: Pick<PassOffer, "kind" | "days">): string {
  * The passes as stacked rows inside the plan card's "One-off passes" tab (owner, 2026-12-11: "another tab here that says
  * one off passes"): name and length on the left, one button carrying the price on the right, so nothing collides at phone width.
  */
-export function PassRows({ offers, signedIn }: { offers: PassOffer[]; signedIn: boolean }) {
+export function PassRows({ offers, signedIn, readOnly = false }: { offers: PassOffer[]; signedIn: boolean; readOnly?: boolean }) {
   const { busy, note, buy } = usePassBuy(signedIn, "/premium?tab=passes#pro-plan");
   return (
     <div data-pass-rows>
@@ -57,6 +57,9 @@ export function PassRows({ offers, signedIn }: { offers: PassOffer[]; signedIn: 
                 {p.kind === "founder" && p.left !== null ? ` · ${p.left} of 100 left` : ""}
               </p>
             </div>
+            {readOnly ? (
+              <span className="shrink-0 text-sm font-semibold tabular-nums text-white">{p.label}</span>
+            ) : (
             <button
               type="button"
               className="btn-primary shrink-0 px-4 py-2 text-sm tabular-nums"
@@ -66,6 +69,7 @@ export function PassRows({ offers, signedIn }: { offers: PassOffer[]; signedIn: 
             >
               {busy === p.kind ? "Opening…" : p.label}
             </button>
+            )}
           </li>
         ))}
       </ul>

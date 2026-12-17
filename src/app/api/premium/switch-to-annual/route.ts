@@ -1,9 +1,8 @@
 import { NextResponse } from "next/server";
-import type Stripe from "stripe";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
-import { stripe } from "@/lib/stripe";
-import { premiumAnnualEnabled, plusAnnualEnabled, tierFromPriceId, priceIdFor, introDiscountsForPriceChange } from "@/lib/premium";
+import { premiumAnnualEnabled, plusAnnualEnabled } from "@/lib/premium";
+import { switchCustomerToAnnual } from "@/lib/premium-switch-annual";
 import { APP_NO_PURCHASE, isAppUserAgent } from "@/lib/app-auth";
 
 export const dynamic = "force-dynamic";
@@ -35,60 +34,7 @@ export async function POST(req: Request) {
   if (!dbUser?.stripeCustomerId) {
     return NextResponse.json({ error: "No subscription found on this account" }, { status: 400 });
   }
-
-  try {
-    const subs = await stripe().subscriptions.list({
-      customer: dbUser.stripeCustomerId,
-      status: "active",
-      limit: 1,
-      expand: ["data.items.data.price"],
-    });
-    const sub = subs.data[0];
-    if (!sub) return NextResponse.json({ error: "No active subscription to switch" }, { status: 400 });
-
-    const item = sub.items.data[0];
-    const price = item?.price as Stripe.Price | undefined;
-    if (!item || !price) return NextResponse.json({ error: "Subscription has no line item to update" }, { status: 400 });
-
-    const tier = tierFromPriceId(price.id);
-    const annualEnabled = tier === "plus" ? plusAnnualEnabled() : premiumAnnualEnabled();
-    if (!annualEnabled) {
-      return NextResponse.json({ error: "Annual billing isn't configured for this plan" }, { status: 503 });
-    }
-    const targetPriceId = priceIdFor(tier, "annual");
-
-    // Idempotency guard is on the PRICE, not the interval — an interval-only
-    // check would let a Plus-monthly → Premium-monthly upgrade slip through
-    // (same interval, different tier) and double-charge nothing while also
-    // never actually switching them to annual.
-    //
-    // Also "already" on ANY yearly price (2026-09-26): after the price cut an
-    // annual subscriber can still be on a RETIRED yearly Price, which is not
-    // targetPriceId — without this a replayed or hand-made request would
-    // re-bill them onto the new annual Price with always_invoice proration.
-    // Moving them is the owner's job at their renewal, not this route's.
-    if (price.id === targetPriceId || price.recurring?.interval === "year") {
-      // Already annual on this tier — nothing to do, and definitely don't double-charge.
-      return NextResponse.json({ ok: true, already: true });
-    }
-
-    const introDiscounts = await introDiscountsForPriceChange(sub, tier, targetPriceId);
-    await stripe().subscriptions.update(sub.id, {
-      items: [{ id: item.id, price: targetPriceId }],
-      // Annual has no intro price: clear a half-price coupon so it cannot
-      // take $5 off the yearly charge (lib/premium.ts introDiscountsForPriceChange).
-      ...(introDiscounts !== undefined ? { discounts: introDiscounts } : {}),
-      // Bill the annual now (crediting the unused part of the current month) and
-      // start the yearly term today, rather than deferring the charge.
-      proration_behavior: "always_invoice",
-    });
-
-    return NextResponse.json({ ok: true });
-  } catch (e) {
-    console.error("switch-to-annual failed:", e);
-    return NextResponse.json(
-      { error: "Couldn't switch your plan — you can also change it from the billing portal, or contact us." },
-      { status: 500 },
-    );
-  }
+  // The Stripe step lives in lib/premium-switch-annual.ts, shared with the sister sites' plan card (2026-12-17).
+  const r = await switchCustomerToAnnual(dbUser.stripeCustomerId);
+  return NextResponse.json(r.body, { status: r.status });
 }

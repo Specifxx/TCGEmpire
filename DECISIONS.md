@@ -28740,3 +28740,20 @@ arm:seen (once a visit, any page), then open (reached the Deal Finder), prem (re
 and buy (any buy click, the guard). OP Compare runs the same test on the same event; the reader pools both (lines dfn1-flip and
 dfn1-arb, compares 2, sequential, goal open, guard buy), 19 Dec to 1 Jan. Checkout starts are too rare to decide a 2-week test; they
 are reported beside the call. The winner ships as an ordinary copy change. `tests/deal-finder-name.test.ts`.
+## 2026-12-17 — A member still sees the plans on /premium
+
+**Owner, 17 Dec:** "for all our sites we should still have the prices and page home despite saying you're premium so people
+have the option to change plans etc". A signed-in member saw only "You're Premium", their account card and the tool links.
+
+- Under the account card, a member now gets the same plan card and page a visitor sees (`ProLanding` in member mode,
+  `MemberPlan` in `ProPricePicker.tsx`): Monthly / Annual / One-off pass with today's prices, their own plan marked "Yours",
+  the features and the Free/Premium table.
+- **Never a second subscription.** A member checkout would refuse (409) never sees a checkout button: their own plan reads
+  "Your current plan"; a paid monthly Premium plan gets "Switch to annual", the existing in-place Stripe update
+  (`lib/premium-switch-annual.ts`, now shared); anything else opens Stripe's billing portal. Only accounts checkout already
+  accepts (a pass holder, a free-week member) keep the ordinary buttons and the price-rise note; nobody already paying is
+  re-priced, so they do not see it. Passes a member cannot buy show as prices only.
+- **Sister sites** ask `POST /api/sister-premium/plan` (token-verified, exact-origin CORS) for the member's interval, and the
+  same route with `action: "switch-annual"` moves a monthly plan to annual in place. The Stripe portal's own plan switching
+  stays off (2026-09-25 decision), so the portal button says card, invoices and cancel.
+- The Plus-era page (`plusLive`) keeps `SubscriptionActions` alone. `tests/premium-member-plans.test.ts` pins it.

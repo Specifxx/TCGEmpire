@@ -48,7 +48,7 @@ test("plan changes target the NEW prices, whatever old price the subscriber is o
   assert.equal(m.priceIdFor("premium", "annual"), "price_premium_new_year");
   // A legacy annual subscriber is "already annual" — never re-billed onto the
   // new yearly Price by switch-to-annual's always_invoice update.
-  const route = read("src/app/api/premium/switch-to-annual/route.ts");
+  const route = read("src/app/api/premium/switch-to-annual/route.ts") + read("src/lib/premium-switch-annual.ts");
   assert.match(route, /if \(price\.id === targetPriceId \|\| price\.recurring\?\.interval === "year"\) \{/);
 });
 
