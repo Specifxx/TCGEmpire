@@ -1,4 +1,5 @@
 import type Stripe from "stripe";
+import { isDataSubscription } from "./data-api/plans";
 import { prisma } from "./db";
 import { stripe, stripeEnabled } from "./stripe";
 import { sendEmail, emailShell } from "./email";
@@ -97,6 +98,8 @@ export async function runStripeReconcile({ notify = true }: { notify?: boolean }
       // Premium's whole base fits in well under one page today; the pagination
       // is so this never silently truncates once it doesn't.
       for await (const sub of stripe().subscriptions.list({ status, limit: 100 })) {
+        // TCG Prices Data plans (lib/data-api/) hold no account and grant no Premium.
+        if (isDataSubscription(sub)) continue;
         checked++;
         const until = entitledUntilFromSubscription(sub);
         if (!until) continue;
