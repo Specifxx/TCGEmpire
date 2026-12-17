@@ -511,7 +511,29 @@ const fetchAmazon: Fetcher = async () => {
 // affiliate's access token as a Bearer, which does not expire. The token lives
 // only in Vercel (GOAFFPRO_ACCESS_TOKEN), set by the owner's script. Paged 100 at
 // a time, folded by order id, at most 20 pages.
+/** The daily portal read in the owner's Chrome (POST /api/admin/earnings/goaffpro; core.ts goaffproPortalSales). */
+export const GOAFFPRO_PORTAL_KEY = "goaffpro-portal";
+export interface GoaffproPortalStored {
+  readAt: number;
+  orders: number | null;
+  earnings: number | null;
+  sales: GoaffproSale[];
+}
+const PORTAL_STALE_MS = 3 * 86_400_000;
+
 const fetchGoaffpro: Fetcher = async () => {
+  // Since 18 Dec 2026 (owner) the portal read is the source: the API token expires and cannot be renewed unattended.
+  const portal = (await readStored<GoaffproPortalStored>([GOAFFPRO_PORTAL_KEY])).get(GOAFFPRO_PORTAL_KEY);
+  if (portal?.sales?.length) {
+    const sales = portal.sales.filter((s) => String(s.order_date ?? "").slice(0, 10) >= EARNINGS_SINCE);
+    const age = Date.now() - portal.readAt;
+    const when = new Date(portal.readAt).toISOString().slice(0, 16).replace("T", " ");
+    const days = goaffproDays(sales);
+    const summary = `${sales.length} referral orders from the Cardboard Hero portal, read in Chrome at ${when} UTC${portal.earnings != null ? ` (portal total CA$${portal.earnings.toFixed(2)} from ${portal.orders ?? "?"} orders)` : ""}. 2% commission in CA$, counted when the order is placed (the portal shows no shipping status). One referral code serves every site, so there is no per-site split.`;
+    if (age > PORTAL_STALE_MS)
+      return { status: "error", days, detail: `The daily Cardboard Hero portal read is ${Math.floor(age / 86_400_000)} days old: Chrome may be signed out of cardboardhero.goaffpro.com. ${summary}` };
+    return { status: "ok", days, checks: [{ label: `Orders read from the portal (${sales.length})`, counted: true, days }], detail: summary };
+  }
   const token = (process.env.GOAFFPRO_ACCESS_TOKEN ?? "").trim();
   if (!token) return notConfigured("Set GOAFFPRO_ACCESS_TOKEN (the Cardboard Hero partner portal's access token) with the owner's set-goaffpro.ps1.");
   // GoAffPro finds the store by the portal's host: the portal sends it as `x-shop`,
