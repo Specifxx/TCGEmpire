@@ -39,7 +39,7 @@
       "EU": 11900,
       "SG": 20000,
       "UK": 10495,
-      "US": 12999
+      "US": 12998
     },
     "LGC|Booster Case": {
       "CA": 119999,
@@ -129,7 +129,7 @@
       "EU": 6497,
       "SG": 21000,
       "UK": 14318,
-      "US": 14000
+      "US": 14689
     },
     "OGN|Booster Case": {
       "AU": 258000,
@@ -360,7 +360,7 @@
       "CA": 124999,
       "EU": 59790,
       "UK": 69999,
-      "US": 92400
+      "US": 94995
     },
     "SFD|Booster Pack": {
       "AU": 1699,
@@ -544,7 +544,7 @@
       "EU": 8800,
       "SG": 15000,
       "UK": 7999,
-      "US": 10299
+      "US": 10399
     },
     "VEN|Booster Case": {
       "AU": 125870,
@@ -638,7 +638,7 @@
       "EU": 10990,
       "SG": 20000,
       "UK": 11000,
-      "US": 9899
+      "US": 9995
     },
     "leagueoflegendsriftboundstarterdecks": {
       "CA": 7499,
@@ -757,7 +757,7 @@
       "CA": 139999
     },
     "riftboundworldsbundle2026": {
-      "US": 22500
+      "US": 21001
     },
     "riftboundxkdacouturecollection": {
       "CA": 39899
