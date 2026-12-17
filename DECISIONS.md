@@ -28601,3 +28601,29 @@ in all five repos), tests in `tests/partners.test.ts`.
 - Ops check `money:partners` warns when a payout request has waited 10 days.
 - Not used: Fetch TCG (owner, 17 Dec: no email to Fetch for now). Later, with EPN's Special Business Models approval or
   TCGplayer's written OK, a true revenue share could be offered; not asked yet.
+
+## 2026-12-17 — Market Insights on Rift: /market/insights, from the store-only history
+
+**Decision.** Market Insights, MTG Compare's Premium projections tool (its PR 514), is ported to RiftCompare at `/market/insights`
+(noindex, `?market=` like `/market`). It covers singles and sealed, and each section shows three signals beside their own back-tests on
+that market:
+- **Under its 28-day level.**
+- **Stock thinning.**
+- **Ran up in 28 days.**
+
+It also shows the typical 28-day move and a scoreboard of every call. The rules are MTG's, unchanged, in `lib/insights.ts`. `toHistory()` turns the store-only day files (`lib/store-history.ts`) into the same change points. The floors are US$5 for cards and US$10 for sealed, in each market's own currency.
+
+**Prepared once per import, read small.** `scripts/build-insights.ts` runs in `refresh-prices.yml` after `record-store-history.ts`. It writes:
+- `data/price-history/insights/cards.json` and `sealed.json`, about 130 KB together: per market, up to 24 rows a signal, the back-test, the index and the scored calls.
+- The public call logs `calls-cards.json` and `calls-sealed.json`. Each call is written on the day it is made, never edited, and scored 7 days later.
+
+The page reads only those files, plus the cached sealed loader for product names. It never reads the day files, which stay out of every bundle.
+
+**Gate.** Free visitors see the top 3 rows of each list. Premium members (not Plus) see every row and a set or product-type screen. The gate is `useFeatureGate("gate:market-insights")`, feature `market_insights` in `lib/upgrade-intent.ts`, and events go out as `market_insights {k: row|lock|screen}`. The cheapest price is never gated.
+
+**Evidence on 17 Dec (7-day horizon, 5 weekly periods).** Rift singles are falling broadly (a typical move of -14% in the US over 28 days).
+- **Stock thinning** beat the baseline in 5 of 6 markets. In the US, 16% of calls rose 10%+ against 6%.
+- **Under its 28-day level** did not beat the baseline on singles; this signal rose no more often than average. It did beat the baseline on sealed in the US and AU.
+- **Ran up** rose more often than average (17% against 6% in the US) and fell more often too.
+
+The page says which signals the back-test supports and which it doesn't, per market. "Not financial advice" stays on the page.

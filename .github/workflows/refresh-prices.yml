@@ -305,6 +305,8 @@ jobs:
           npx tsx scripts/store-wins.ts || true
           # Store-only price history (lib/store-history.ts: Market Insights, the data product), from the same files; never fatal.
           npx tsx scripts/record-store-history.ts || true
+          # Market Insights' prepared files (lib/insights-file.ts) and call logs from that history; never fatal.
+          npx tsx scripts/build-insights.ts || true
           bash scripts/publish-price-history.sh "refresh-prices.yml store history (${{ github.event_name }}, run ${{ github.run_id }})" || true
           bash scripts/publish-public-data.sh "refresh-prices.yml (${{ github.event_name }}, run ${{ github.run_id }})"
 
