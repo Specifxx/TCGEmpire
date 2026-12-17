@@ -26,7 +26,7 @@ Months: [December 2026](#december-2026) · [November 2026](#november-2026) · [O
 
 | Date | Entry | Line |
 | --- | --- | ---: |
-| 2026-12-18 | [2026-12-18: Cardboard Hero (GoAffPro) is read daily from its portal in the owner's Chrome](../DECISIONS.md#L28761) | 28761 |
+| 2026-12-18 | [2026-12-18: Cardboard Hero (GoAffPro) is read weekly from its portal in the owner's Chrome](../DECISIONS.md#L28761) | 28761 |
 | 2026-12-17 | [2026-12-17 — A member still sees the plans on /premium](../DECISIONS.md#L28743) | 28743 |
 | 2026-12-17 | [2026-12-17 — dfn1: the Deal Finder's name, A/B/C (Deal Finder vs Flip Finder vs Arbitrage Finder)](../DECISIONS.md#L28726) | 28726 |
 | 2026-12-17 | [2026-12-17: cb1, a card page offers its set's booster box (tested)](../DECISIONS.md#L28709) | 28709 |
