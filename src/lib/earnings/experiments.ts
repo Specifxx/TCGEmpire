@@ -121,6 +121,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // m1 (Dex/MTG lib/xp.ts, components/CompareTwo.tsx; UI pass 16 Dec): a "Compare with another product" button in the quick view (on)
   // vs none (off). Exposure: a quick view whose prices loaded, both arms. Runs beside k1 (independent coin, same quick view).
   { id: "m1", area: "growth", what: 'quick view "Compare with another product" side-by-side (on) vs none (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-17", to: "2026-12-30", sequential: true },
+  // f1 (Dex/MTG lib/xp.ts, components/EbayStrip.tsx; owner 17 Dec: ~80% of buy clicks to eBay/TCGplayer/Amazon): every price list shows
+  // the paid rows, the cheapest store, then "Compare N more stores" (fold) vs today's list (off). Paid clicks are the money; buy guards.
+  { id: "f1", area: "revenue", what: 'price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy", "tcg", "ebay"], from: "2026-12-18", to: "2026-12-31", sequential: true },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 

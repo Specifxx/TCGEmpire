@@ -4,6 +4,7 @@ import { CartAddButton } from "@/components/cart/CartAddButton";
 import { StoreVote } from "./StoreVote";
 import { cloneElement, createContext, useCallback, useContext, useEffect, useRef, useState, type ReactElement } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { f1Opened, f1Seen } from "@/lib/fold-test";
 import type { SealedGroup } from "@/lib/sealed-import";
 import { OutboundLink } from "./OutboundLink";
 import { StoreCodeChip } from "./StoreCodeChip";
@@ -271,6 +272,31 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
   const visible = view ? new Set(view.shown.map((r) => r.l)) : null;
   const range = view ? openRange(storeRows.filter((l) => offerStock(l) === "open").map((l) => ({ open: true, cents: l.priceCents, price: fmt(l.priceCents) }))) : null;
   const foldRow = (el: ReactElement<{ className?: string }>) => cloneElement(el, { className: `${el.props.className ?? ""} hidden` });
+  // f1, the store fold A/B (lib/fold-test.ts, 18 Dec 2026 to 1 Jan 2027): the lead store is the first you can buy from (the
+  // cheapest); in the "fold" arm every store under it waits behind one button. CSS does the hiding, so both arms are one tree.
+  const f1LeadAt = storeRows.findIndex((l) => offerStock(l) === "open");
+  const f1LeadEnd = f1LeadAt >= 0 ? f1LeadAt + 1 : Math.min(1, storeRows.length);
+  const f1Others = storeRows.filter((l) => offerStock(l) === "open").length - (f1LeadAt >= 0 ? 1 : 0);
+  const f1Foldable = storeRows.length > f1LeadEnd;
+  const [f1Open, setF1Open] = useState(false);
+  useEffect(() => {
+    if (f1Foldable) f1Seen();
+  }, [f1Foldable]);
+  const f1MoreRow = (
+    <li key="f1-more" className="f1-more list-none py-1.5">
+      <button
+        type="button"
+        aria-expanded={false}
+        className="btn-ghost min-h-11 w-full justify-center rounded-lg border border-ink-700 text-sm font-semibold text-slate-200"
+        onClick={() => {
+          setF1Open(true);
+          f1Opened();
+        }}
+      >
+        {f1Others > 0 ? `Compare ${f1Others} more ${preorder ? "" : "in-stock "}${f1Others === 1 ? "store" : "stores"}` : `Show ${storeRows.length - f1LeadEnd} more ${storeRows.length - f1LeadEnd === 1 ? "store" : "stores"}`} ▾
+      </button>
+    </li>
+  );
   const ebaySearchRow = (
           <li className={`-mx-2 flex items-center gap-3 px-2 py-2.5 ${PIN_OUTLINE.ebay}`}>
             <div className="min-w-0 flex-1">
@@ -450,16 +476,26 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
         {checkRow}
         {marketRest.map((l) => renderRow(l))}
         {view && (
-          <li className="-mx-2 list-none p-0">
+          <li className="f1-rest -mx-2 list-none p-0" data-open={f1Open || undefined}>
             <div ref={anchor}>
               <RowTools filter={filter} setFilter={setFilter} view={view} total={storeRows.length} preorder={preorder} range={range} />
             </div>
           </li>
         )}
-        {storeRows.map((l) => (visible && !visible.has(l) ? foldRow(renderRow(l) as ReactElement<{ className?: string }>) : renderRow(l)))}
+        {storeRows.map((l, i) => {
+          const row = (visible && !visible.has(l) ? foldRow(renderRow(l) as ReactElement<{ className?: string }>) : renderRow(l)) as ReactElement<{ className?: string; "data-open"?: true }>;
+          // f1 (lib/fold-test.ts): the lead store (the first you can buy from, the cheapest) always shows; the rest fold in its arm.
+          if (i < f1LeadEnd) return row;
+          const folded = cloneElement(row, { className: `${row.props.className ?? ""} f1-rest`, "data-open": f1Open || undefined });
+          return i === f1LeadEnd && f1Foldable && !f1Open ? [f1MoreRow, folded] : folded;
+        })}
       </ul>
     )}
-    {view && <RowFold view={view} filter={filter} setFilter={setFilter} expanded={expanded} setExpanded={setExpanded} preorder={preorder} anchor={anchor} />}
+    {view && (
+      <div className="f1-rest" data-open={f1Open || undefined}>
+        <RowFold view={view} filter={filter} setFilter={setFilter} expanded={expanded} setExpanded={setExpanded} preorder={preorder} anchor={anchor} />
+      </div>
+    )}
 
     {listings.length > 0 && (
       <p className="mt-2 border-t border-ink-800 pt-2 text-right text-xs">

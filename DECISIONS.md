@@ -28473,3 +28473,16 @@ counted twice) as one `ManualEarning` on the read's Sydney day, and keeps the re
 (`lib/earnings/fetchtcg-portal.ts`, `tests/fetchtcg-portal.test.ts`). /admin/earnings shows the read; Empire HQ and the
 Monday report get a "Fetch TCG referrals" row like Amazon's (one code for every site, never a site's Earned).
 Runbook: /mnt/project-files/fetchtcg/auto-earnings/runbook.md.
+
+## 2026-12-17 — f1: paid rows first, the cheapest store, then "Compare N more stores" (A/B)
+
+The owner (17 Dec): about 80% of buy clicks should go to eBay, TCGplayer and Amazon; "we're giving the other ones too much room".
+Vercel buy_click 3-16 Dec: 34% of RiftCompare's reached a paying row (809 of 2,387). The store rows under the paid rows took the
+rest: the sealed list (`sealed_row`, 659) and the card quick view's stores (`modal`, 551 unpaid). Test `f1` (`lib/fold-test.ts`,
+`lib/fold-test-boot.ts`; 18 Dec to 1 Jan, 50/50 by browser, localStorage `f1-arm`): arm `fold` shows the paid rows, then only the
+first store you can buy from (the cheapest, its price, badge and button untouched), then "Compare N more in-stock stores", which
+opens the rest (and the tools bar) in place. Nothing is re-ranked or renamed, so the cheapest price is always in view. A boot script
+marks `<html data-f1>` before the first paint and `globals.css` folds `.f1-rest`, so the server HTML and the CDN copy are the same
+for everyone and nothing shifts. buy_click carries `f1_arm`; `f1_seen` {f1_arm} is the exposure (once a visit, a list with stores to
+fold); `f1_open` counts the fold opened. Read: paid clickers per exposed visitor by arm (buy clickers as the guard), first look
+21 Dec. Dex and MTG run the same test in their kit (xp `f1`, reader line here). The winner ships as an ordinary change.
