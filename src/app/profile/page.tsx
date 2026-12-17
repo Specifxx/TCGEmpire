@@ -5,6 +5,7 @@ import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { LogoutButton, ResendVerifyButton } from "@/components/ProfileActions";
 import { WelcomeChecklist } from "@/components/WelcomeChecklist";
+import { HeardAboutUs } from "@/components/HeardAboutUs";
 import { getWelcomePicks } from "@/lib/welcome-picks";
 import { MyCollection } from "@/components/MyCollection";
 import { ReferralLinkCard } from "@/components/ReferralLinkCard";
@@ -47,6 +48,7 @@ export default async function ProfilePage() {
       {/* Renders nothing once dismissed, no longer eligible, or all three
           steps are done — see its own comment. */}
       <WelcomeChecklist picks={await getWelcomePicks()} />
+      <HeardAboutUs />
 
       {/* Member rewards (lib/loyalty.ts): points, the daily streak, the level and the rewards. */}
       <MemberRewardsCard />

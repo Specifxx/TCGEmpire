@@ -14,6 +14,7 @@ import { SiteTakeover } from "@/components/SiteTakeover";
 import { BottomNav } from "@/components/BottomNav";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme-shared";
 import { CHRISTMAS_FESTIVE_LAYER, SEASON_BOOT_SCRIPT } from "@/lib/season";
+import { F1_BOOT_SCRIPT } from "@/lib/fold-test-boot";
 import { IMG_FALLBACK_SCRIPT } from "@/lib/img-fallback";
 import { AD_FREE_BOOT_SCRIPT, MOBILE_AD_INTENTS_SCRIPT, MOBILE_NO_VIGNETTE_SCRIPT } from "@/lib/ad-free-boot";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
@@ -385,6 +386,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Seasonal theme (Halloween until 31 October): data-season on <html>
             from the visitor's own date, before first paint. lib/season.ts. */}
         <script dangerouslySetInnerHTML={{ __html: SEASON_BOOT_SCRIPT }} />
+        {/* f1, the store fold A/B (lib/fold-test.ts, 18 Dec 2026 to 1 Jan 2027): data-f1 on <html> before first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: F1_BOOT_SCRIPT }} />
         {/* A broken image retries once, then shows the site mark (lib/img-fallback.ts, UX review 2026-11-24). */}
         <script dangerouslySetInnerHTML={{ __html: IMG_FALLBACK_SCRIPT }} />
       </head>
