@@ -101,6 +101,21 @@ const GROUPS: { title: string; items: Resource[] }[] = [
     ],
   },
   {
+    title: "Player tools",
+    items: [
+      {
+        name: "Riftmap",
+        url: "https://riftmap.org/",
+        what: "Elo ratings for Riftbound players built from public tournament results, with head-to-head records and a page for each store that hosts events.",
+      },
+      {
+        name: "Riftbound Token Maker",
+        url: "https://riftboundtokenmaker.com/",
+        what: "Make custom Riftbound tokens and cards with your own art, free to design, with optional printing.",
+      },
+    ],
+  },
+  {
     title: "Shop finders",
     items: [
       {
