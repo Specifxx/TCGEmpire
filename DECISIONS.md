@@ -28659,3 +28659,13 @@ takes each month's bonus by hand (manual source `impactbonus`, counted inside TC
 invoices show a bonus for keeps the invoice's figure and drops the hand entry (`manualBonusDays`), so the day a key with invoice
 access is set nothing counts twice. `monthEndOf` also reads Impact's documented `EventMonthYear` form, month then year with no
 separator ("42021").
+
+## 2026-12-17: TCGplayer bonuses are read from Impact's Other Earnings report
+
+Owner, 17 Dec: "is there a way for our api to get the figures so i dont have to manually update". Impact refuses our key on
+`/Invoices` (403), but the same key reads Reports, and Impact's Finance report "Other Earnings" (handle `other_earnings`) lists
+every Performance Bonus with its date, brand, amount and expected payment date (portal, 17 Dec: 1 Nov US$125.72 for October, paid
+15 Dec; 1 Dec US$319.55 for November, due 15 Jan). `fetchImpact` now reads that report first (`otherEarningsBonuses`, core.ts): a
+bonus dated in the first three days of a month rewards the month before and is dated to its last day; paid once its payment date
+has passed. Invoices stay as the fallback, then the hand-entry box (only for months neither shows). `IMPACT_BONUS_REPORT`
+overrides the handle. The detail line records the report's columns so a renamed column shows up.

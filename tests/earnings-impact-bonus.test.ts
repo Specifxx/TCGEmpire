@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { impactBonuses, impactBonusDays, monthEndOf, manualBonusDays, invoiceFailureNote } from "../src/lib/earnings/core";
+import { impactBonuses, impactBonusDays, monthEndOf, manualBonusDays, invoiceFailureNote, otherEarningsBonuses } from "../src/lib/earnings/core";
 
 // Impact performance bonuses come from invoice lines whose Description is "BONUS"
 // (owner, 2026-11-23), never from Actions; MEDIA_PAYOUT lines are the commissions
@@ -77,4 +77,29 @@ test("hand-entered bonuses count only for months the invoices don't show", () =>
 test("a refused invoice read says why, without the key", () => {
   assert.match(invoiceFailureNote('403 {"status":403,"title":"Access Denied"}'), /refuses invoice reads.*403/);
   assert.match(invoiceFailureNote("500 oops"), /could not be read this time \(500 oops\)/);
+});
+
+test("otherEarningsBonuses reads Impact's Other Earnings report (portal rows, 17 Dec 2026)", () => {
+  const json = {
+    Records: [
+      { Date: "2026-12-01 19:00:00", Brand: "TCGplayer", Type: "Performance Bonus", Amount: "319.55", Expected_Payment_Date: "2027-01-15" },
+      { Date: "2026-11-01 18:00:00", Brand: "TCGplayer", Type: "Performance Bonus", Amount: "125.72", Expected_Payment_Date: "2026-12-15" },
+      { Date: "2026-11-20 10:00:00", Brand: "TCGplayer", Type: "Adjustment", Amount: "5.00" },
+    ],
+  };
+  const out = otherEarningsBonuses(json, "2026-12-17");
+  assert.deepEqual(
+    out.map((b) => [b.day, b.cents, b.currency, b.paid]),
+    [
+      ["2026-11-30", 31955, "USD", false],
+      ["2026-10-31", 12572, "USD", true],
+    ],
+  );
+  assert.equal(new Set(out.map((b) => b.key)).size, 2);
+});
+
+test("otherEarningsBonuses tolerates spaced column names and empty reports", () => {
+  assert.deepEqual(otherEarningsBonuses({ Records: [] }, "2026-12-17"), []);
+  const out = otherEarningsBonuses([{ "Event Date": "2026-10-15", "Earning Type": "Bonus", Earnings: "10", Currency: "aud" }], "2026-12-17");
+  assert.deepEqual(out.map((b) => [b.day, b.cents, b.currency]), [["2026-10-15", 1000, "AUD"]]);
 });

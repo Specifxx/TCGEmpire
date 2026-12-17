@@ -964,7 +964,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
           })()}
         </p>
         <p className="mt-1 text-sm text-slate-400">
-          Impact pays TCGplayer&apos;s tier bonus on its invoices, not as sales, and our Impact API key is refused on invoices (403 Access Denied). Until a key with invoice access is set, type each month&apos;s bonus from Impact (Finance, the invoice&apos;s BONUS line) here, dated to the last day of the month it rewards, in the invoice&apos;s currency. It counts inside TCGplayer above. A month the invoices already show is never counted twice.
+          Impact pays TCGplayer&apos;s tier bonus as an &quot;Other Earning&quot;, not as a sale. Each refresh reads it from Impact&apos;s Other Earnings report, dated to the last day of the month it rewards, and counts it inside TCGplayer above. Nothing needs typing. Use this box only if that report stops answering: a month the report already shows is never counted twice.
         </p>
         <ManualEarningsForm source="impactbonus" label="Impact bonus" defaultCurrency="USD" entries={impactBonusManual} adminKey={keyOk && !me?.isAdmin ? token! : null} />
       </section>
