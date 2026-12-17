@@ -28510,6 +28510,15 @@ for everyone and nothing shifts. buy_click carries `f1_arm`; `f1_seen` {f1_arm} 
 fold); `f1_open` counts the fold opened. Read: paid clickers per exposed visitor by arm (buy clickers as the guard), first look
 21 Dec. Dex and MTG run the same test in their kit (xp `f1`, reader line here). The winner ships as an ordinary change.
 
+## Link-or-leave retired; L'Atelier TCG back in sealed stores (2026-12-17)
+
+Owner, 17 Dec: "take your recommendation ... fix it based on what actually works now". The 28 Nov rule that a store listed on
+request must link back or be removed is over. A read of Search Console and Vercel referrers found only two stores ever linked,
+all store links together sent about 21 visitors in 30 days, and a link required in exchange for a listing is a link scheme in
+Google's spam policies. #1005 is reverted: L'Atelier TCG is a sealed store again and leaves DECOMMISSIONED_RETAILERS, so the
+next import reads it. Stores are now asked for an affiliate code, a shopper discount code, a post to their followers and
+Spotlight; a link is welcome, never a condition.
+
 ## Legacy spoiler gallery: captured reveals become cards, badged and credited — 2026-12-17
 
 **Why.** The owner: "for Radiance we had a card gallery, and it was better than the actual card gallery because all
