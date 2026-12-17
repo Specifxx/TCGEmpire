@@ -21,6 +21,8 @@ import { AmazonAccessories } from "@/components/AmazonAccessories";
 import { sealedPageIndexable } from "@/lib/sealed-fold";
 import { sealedAnswer } from "@/lib/sealed-answer";
 import { SITE_URL } from "@/lib/site";
+import { caseKeyFor } from "@/lib/case-link";
+import { sealedSlug } from "@/lib/sealed-slug";
 
 // A sealed product's own page (2026-11-03, owner: Amazon "up there with eBay and TCGplayer" on RiftCompare too, which
 // had no sealed page to put it on; DECISIONS.md "Sealed products get their own pages"). The /sealed tiles and the quick
@@ -76,6 +78,11 @@ export default async function SealedProductPage({ params }: { params: { slug: st
   const set = g.setCode ? SETS.find((s) => s.code === g.setCode) ?? null : null;
   const preorder = isPreorderSetCode(g.setCode);
   const listedIn = (Object.keys(byMarket) as Country[]).length;
+  // The same set's case page (lib/case-link.ts, 2026-12-17): a Booster Box or Bundle page links it when any market lists it.
+  const caseKey = caseKeyFor(g);
+  const caseSlug = caseKey ? sealedSlug(caseKey) : null;
+  const caseByMarket = caseSlug ? await getSealedProductBySlug(caseSlug) : {};
+  const caseGroup = Object.values(caseByMarket).find((x) => x && (x.lowestPriceCents ?? 0) > 0) ?? null;
   // "Is this box worth it?" (components/BoxEvCard.tsx): Booster Box and Booster Case pages of a released set whose
   // cards are priced well enough; the summary is one small cached entry (lib/box-ev-summary.ts), read at the top level.
   const isBox = g.productType === "Booster Box" || g.productType === "Booster Case";
@@ -195,6 +202,16 @@ export default async function SealedProductPage({ params }: { params: { slug: st
         name={g.name}
         className="mt-6"
       />
+      {caseGroup && caseSlug && (
+        <Link href={`/sealed/${caseSlug}`} prefetch={false} data-case-link=""
+          className="mt-6 flex min-h-12 flex-wrap items-center justify-between gap-2 rounded-xl border border-ink-700 px-4 py-3 text-sm hover:border-brand-500 hover:bg-ink-800">
+          <span className="min-w-0 flex-1 basis-48">
+            <span className="block text-xs text-slate-400">Buying several? Compare the sealed case</span>
+            <span className="font-semibold text-white underline underline-offset-2">{caseGroup.name}</span>
+          </span>
+          <span className="text-slate-200">Compare case prices →</span>
+        </Link>
+      )}
       <DiscordCta className="mt-6" />
 
       <nav className="mt-8 flex flex-wrap gap-2 text-sm" aria-label="More sealed">
