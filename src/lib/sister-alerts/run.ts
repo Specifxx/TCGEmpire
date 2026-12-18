@@ -143,7 +143,11 @@ export async function runSisterAlerts(deps: RunDeps): Promise<RunSummary> {
     if (v.kind === "fire" && item) {
       const key = `${a.email}\u0000${a.site}`;
       const list = fired.get(key) ?? [];
-      list.push({ id: a.id, site: a.site, name: item.n, path: item.u, region, priceCents: v.priceCents, targetCents: a.targetCents, restock: isRestockTarget(a.targetCents) || v.restock === true });
+      // Boxes and cases (owner, 2026-12-18): a box whose case is in the same feed with an in-stock price in this region gets one line.
+      const kaseItem = item.c ? feed.items[item.c] : undefined;
+      const kaseCents = kaseItem?.p[region];
+      const kase = kaseItem && kaseCents ? { name: kaseItem.n, path: kaseItem.u, priceCents: kaseCents } : undefined;
+      list.push({ id: a.id, site: a.site, name: item.n, path: item.u, region, priceCents: v.priceCents, targetCents: a.targetCents, restock: isRestockTarget(a.targetCents) || v.restock === true, ...(kase ? { kase } : {}) });
       fired.set(key, list);
       // A follow's restock keeps missingSince until its email has left (step 6), so a deferred one fires next run.
       updates.push({ id: a.id, data: { ...meta, lastPriceCents: v.priceCents, lastCheckedAt: now, ...(v.restock ? {} : { missingSince: null }) } });

@@ -247,6 +247,7 @@ export function OutboundLink({
     | "browse_box" // "open the set" under the card list's header (bb1, components/browse/BrowseSetBox.tsx, 2026-12-18)
     | "card_box" // "open the set" under a card's price comparison (cb1, components/card/CardSetBox.tsx, 2026-12-17)
     | "guide_box" // "open the set" after a set guide's first section (boxes and cases W6, components/GuideSetBox.tsx, 2026-12-18)
+    | "featured_tile" // a sponsor's Featured tile, top of the left rail (boxes and cases W11, lib/featured-tile.ts; off while empty)
     | "us_row"; // "Cheapest in the US now", the US buy-row A/B (components/UsCheapestRow.tsx, lib/us-row.ts)
 }) {
   // Record that a buy link exists on this page (lib/buy-intent.ts). Built so
