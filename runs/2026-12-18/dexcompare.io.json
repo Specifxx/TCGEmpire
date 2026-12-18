@@ -1,6 +1,6 @@
 {
   "origin": "https://dexcompare.io",
-  "at": "2026-12-18T13:43:25.266Z",
+  "at": "2026-12-18T14:05:58.138Z",
   "home": {
     "status": 200,
     "final": "https://dexcompare.io/",
@@ -37,6 +37,11 @@
   "entity": {
     "about": 200,
     "contact": 200
+  },
+  "geoSite": {
+    "methodology": 200,
+    "pricesJson": 200,
+    "vsPages": 28
   },
   "sitemap": {
     "urls": 1849,
@@ -123,7 +128,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://dexcompare.io/au/p/chaos-rising-booster-box",
@@ -156,7 +172,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 6,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://dexcompare.io/us/p/surging-sparks-booster-pack",
@@ -189,7 +216,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 6,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://dexcompare.io/uk/p/mega-dream-ex-m2a-japanese-booster-pack",
@@ -221,7 +259,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 4,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://dexcompare.io/us/sets",
@@ -250,7 +299,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://dexcompare.io/us/sets/furious-fists",
@@ -283,7 +343,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://dexcompare.io/nz/sets/perfect-order",
@@ -316,7 +387,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
     },
     {
       "url": "https://dexcompare.io/us/guides",
@@ -346,7 +428,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 5,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://dexcompare.io/au/guides/how-to-avoid-resealed-pokemon-products",
@@ -379,7 +472,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 5,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://dexcompare.io/uk/guides/pitch-black-chase-cards",
@@ -412,7 +516,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 10,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://dexcompare.io/au/pokemon",
@@ -441,7 +556,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://dexcompare.io/us/pokemon/mewtwo",
@@ -474,7 +600,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://dexcompare.io/uk/pokemon/meowscarada",
@@ -507,7 +644,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://dexcompare.io/au/type/booster-boxes",
@@ -540,7 +688,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://dexcompare.io/uk/type/booster-boxes",
@@ -573,7 +732,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://dexcompare.io/nz/type/elite-trainer-boxes",
@@ -606,7 +776,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://dexcompare.io/au/merch",
@@ -639,7 +820,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://dexcompare.io/us/merch/card-accessories",
@@ -672,7 +864,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 2,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://dexcompare.io/ca/merch/lego",
@@ -705,7 +908,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 2,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://dexcompare.io/us/tools",
@@ -735,7 +949,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://dexcompare.io/us/tools/trade-calculator",
@@ -769,7 +994,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://dexcompare.io/us/tools/deck-builder",
@@ -803,7 +1039,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://dexcompare.io/us/sealed",
@@ -832,7 +1079,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://dexcompare.io/uk/sealed",
@@ -861,7 +1119,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://dexcompare.io/nz/sealed",
@@ -890,7 +1159,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     }
   ],
   "dupTitles": [],
@@ -912,5 +1192,10 @@
     "5 of 24 pages carry no Product/ItemList/Article/FAQ schema",
     "3 of 3 product pages lack a dated price sentence under the h1",
     "3 pages show an answer date older than 3 days"
+  ],
+  "geoScore": 80,
+  "geoNotes": [
+    "3 of 3 product pages have no FAQPage",
+    "3 of 3 product answer lines don't name the store (\"$X at Store\")"
   ]
 }

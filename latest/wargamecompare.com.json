@@ -1,6 +1,6 @@
 {
   "origin": "https://wargamecompare.com",
-  "at": "2026-12-18T13:45:11.104Z",
+  "at": "2026-12-18T14:08:19.740Z",
   "home": {
     "status": 200,
     "final": "https://wargamecompare.com/",
@@ -42,6 +42,11 @@
   "entity": {
     "about": 200,
     "contact": 200
+  },
+  "geoSite": {
+    "methodology": 200,
+    "pricesJson": 404,
+    "vsPages": 4
   },
   "sitemap": {
     "urls": 2431,
@@ -134,7 +139,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://wargamecompare.com/us/p/adepta-sororitas-battle-sisters-squad",
@@ -163,7 +179,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://wargamecompare.com/uk/p/citadel-shade-poxwalker",
@@ -192,7 +219,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://wargamecompare.com/au/p/chaos-black-spray",
@@ -221,7 +259,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://wargamecompare.com/us/faction/blood-angels",
@@ -247,7 +296,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://wargamecompare.com/uk/faction/leagues-of-votann",
@@ -273,7 +333,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://wargamecompare.com/ca/faction/black-templars",
@@ -299,7 +370,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://wargamecompare.com/us/stores",
@@ -323,7 +405,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://wargamecompare.com/us/stores/wulfgaming",
@@ -349,7 +442,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://wargamecompare.com/au/stores/vaultgames",
@@ -375,7 +479,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://wargamecompare.com/us/game/kill-team",
@@ -401,7 +516,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://wargamecompare.com/uk/game/underworlds",
@@ -427,7 +553,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://wargamecompare.com/au/game/citadel",
@@ -453,7 +590,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://wargamecompare.com/us/type/starter-sets",
@@ -479,7 +627,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://wargamecompare.com/uk/type/tools",
@@ -505,7 +664,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://wargamecompare.com/ca/type/combat-patrols",
@@ -531,7 +701,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://wargamecompare.com/us/guides",
@@ -555,7 +736,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://wargamecompare.com/uk/guides/cheapest-way-to-start",
@@ -582,7 +774,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://wargamecompare.com/au/guides/warhammer-prices-where-they-are-heading",
@@ -609,7 +812,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://wargamecompare.com/us/deals",
@@ -633,7 +847,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://wargamecompare.com/uk/deals",
@@ -657,7 +882,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://wargamecompare.com/au/deals",
@@ -681,7 +917,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://wargamecompare.com/us/new-releases",
@@ -705,7 +952,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://wargamecompare.com/uk/new-releases",
@@ -729,7 +987,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://wargamecompare.com/au/new-releases",
@@ -753,7 +1022,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     }
   ],
   "dupTitles": [],
@@ -775,5 +1055,13 @@
     "19 of 24 pages carry no Product/ItemList/Article/FAQ schema",
     "3 of 3 product pages lack a dated price sentence under the h1",
     "2 pages show an answer date older than 3 days"
+  ],
+  "geoScore": 53,
+  "geoNotes": [
+    "24 of 24 pages have no question heading or FAQ to quote",
+    "3 of 3 product pages have no FAQPage",
+    "3 of 3 product answer lines don't name the store (\"$X at Store\")",
+    "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)",
+    "no open data (/prices.json or Dataset schema)"
   ]
 }

@@ -1,6 +1,6 @@
 {
   "origin": "https://swucompare.com",
-  "at": "2026-12-18T13:45:00.677Z",
+  "at": "2026-12-18T14:08:05.357Z",
   "home": {
     "status": 0,
     "final": "https://swucompare.com/",
@@ -10,5 +10,9 @@
   "score": 0,
   "notes": [
     "home returned 0"
+  ],
+  "geoScore": 0,
+  "geoNotes": [
+    "site down"
   ]
 }

@@ -1,6 +1,6 @@
 {
   "origin": "https://www.camcompare.app",
-  "at": "2026-12-18T13:46:24.525Z",
+  "at": "2026-12-18T14:09:55.883Z",
   "home": {
     "status": 200,
     "final": "https://www.camcompare.app/",
@@ -43,16 +43,21 @@
     "about": 200,
     "contact": 200
   },
+  "geoSite": {
+    "methodology": 200,
+    "pricesJson": 404,
+    "vsPages": 592
+  },
   "sitemap": {
-    "urls": 2818,
+    "urls": 2835,
     "files": 1,
     "status": {},
     "groups": {
-      "/compare": 585,
+      "/compare": 589,
       "/lenses": 528,
-      "/*/lenses": 504,
-      "/cameras": 363,
-      "/*/cameras": 306,
+      "/*/lenses": 506,
+      "/cameras": 365,
+      "/*/cameras": 315,
       "/*/accessories": 117,
       "/*/brands": 100,
       "/*/mounts": 60,
@@ -110,35 +115,7 @@
       "/collection": 1
     }
   },
-  "robotsBlocked": {
-    "meta-externalagent": [
-      "/",
-      "/compare/fujifilm-x-t6-vs-nikon-z70",
-      "/compare/insta360-one-rs-1-inch-360-vs-ricoh-theta-x",
-      "/compare/sigma-15mm-f1-4-dc-contemporary-vs-sony-e-15mm-f1-4-g",
-      "/lenses",
-      "/lenses/sigma-16-28mm-f2-8-dg-dn-contemporary",
-      "/lenses/samyang-af-24mm-f2-8-fe",
-      "/uk/lenses",
-      "/au/lenses/fujifilm-xf-400mm-f4-5-r-lm-ois-wr",
-      "/au/lenses/panasonic-leica-dg-vario-summilux-25-50mm-f1-7-asph",
-      "/cameras",
-      "/cameras/canon-powershot-v10",
-      "/cameras/sony-hx99",
-      "/uk/cameras",
-      "/eu/cameras/sensor/aps-c",
-      "/au/cameras/sony-a7cr",
-      "/uk/accessories",
-      "/au/accessories",
-      "/au/accessories/bags",
-      "/uk/brands",
-      "/eu/brands/laowa",
-      "/au/brands/samyang",
-      "/uk/mounts",
-      "/eu/mounts/nikon-z",
-      "/au/mounts/micro-four-thirds"
-    ]
-  },
+  "robotsBlocked": {},
   "pages": [
     {
       "url": "https://www.camcompare.app/",
@@ -150,9 +127,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Camera & lens prices, compared. Best deals first.",
-      "kb": 598,
+      "kb": 584,
       "mainStartsAtKb": 41,
-      "textChars": 11279,
+      "textChars": 11225,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -165,7 +142,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": "CamCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://www.camcompare.app/compare/fujifilm-x-t6-vs-nikon-z70",
@@ -177,7 +165,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Fujifilm X-T6 vs Nikon Z70",
-      "kb": 138,
+      "kb": 139,
       "mainStartsAtKb": 39,
       "textChars": 3617,
       "priceInHtml": true,
@@ -189,21 +177,32 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 2,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
-      "url": "https://www.camcompare.app/compare/insta360-one-rs-1-inch-360-vs-ricoh-theta-x",
-      "final": "https://www.camcompare.app/compare/insta360-one-rs-1-inch-360-vs-ricoh-theta-x",
-      "title": "Insta360 ONE RS 1-Inch 360 Edition vs Ricoh Theta X: specs and prices compared | CamCompare",
-      "description": "Insta360 ONE RS 1-Inch 360 Edition (21 MP 1\") or Ricoh Theta X (60 MP 1/2\")? Which to buy, the key differences, every spec side by side and today's lowest new and used prices.",
-      "canonical": "https://www.camcompare.app/compare/insta360-one-rs-1-inch-360-vs-ricoh-theta-x",
+      "url": "https://www.camcompare.app/compare/nikon-z30-vs-sony-zv-e10",
+      "final": "https://www.camcompare.app/compare/nikon-z30-vs-sony-zv-e10",
+      "title": "Nikon Z30 vs Sony ZV-E10: specs and prices compared | CamCompare",
+      "description": "Nikon Z30 (20.9 MP APS-C) or Sony ZV-E10 (24.2 MP APS-C)? Which to buy, the key differences, every spec side by side and today's lowest new and used prices.",
+      "canonical": "https://www.camcompare.app/compare/nikon-z30-vs-sony-zv-e10",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Insta360 ONE RS 1-Inch 360 Edition vs Ricoh Theta X",
-      "kb": 145,
+      "h1Text": "Nikon Z30 vs Sony ZV-E10",
+      "kb": 143,
       "mainStartsAtKb": 39,
-      "textChars": 3785,
+      "textChars": 3533,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -213,21 +212,32 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 2,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
-      "url": "https://www.camcompare.app/compare/sigma-15mm-f1-4-dc-contemporary-vs-sony-e-15mm-f1-4-g",
-      "final": "https://www.camcompare.app/compare/sigma-15mm-f1-4-dc-contemporary-vs-sony-e-15mm-f1-4-g",
-      "title": "Sigma 15mm F1.4 DC | Contemporary vs Sony E 15mm F1.4 G: specs and prices compared | CamCompare",
-      "description": "Sigma 15mm F1.4 DC | Contemporary (15mm f/1.4) or Sony E 15mm F1.4 G (15mm f/1.4)? Which to buy, the key differences, every spec side by side and today's lowest new and used prices.",
-      "canonical": "https://www.camcompare.app/compare/sigma-15mm-f1-4-dc-contemporary-vs-sony-e-15mm-f1-4-g",
+      "url": "https://www.camcompare.app/compare/leica-apo-summicron-sl-35-f2-asph-vs-panasonic-lumix-s-40mm-f2",
+      "final": "https://www.camcompare.app/compare/leica-apo-summicron-sl-35-f2-asph-vs-panasonic-lumix-s-40mm-f2",
+      "title": "Leica APO-Summicron-SL 35 f/2 ASPH. vs Panasonic Lumix S 40mm F2: specs and prices compared | CamCompare",
+      "description": "Leica APO-Summicron-SL 35 f/2 ASPH. (35mm f/2) or Panasonic Lumix S 40mm F2 (40mm f/2)? Which to buy, the key differences, every spec side by side and today's lowest new and used prices.",
+      "canonical": "https://www.camcompare.app/compare/leica-apo-summicron-sl-35-f2-asph-vs-panasonic-lumix-s-40mm-f2",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Sigma 15mm F1.4 DC | Contemporary vs Sony E 15mm F1.4 G",
-      "kb": 119,
+      "h1Text": "Leica APO-Summicron-SL 35 f/2 ASPH. vs Panasonic Lumix S 40mm F2",
+      "kb": 120,
       "mainStartsAtKb": 39,
-      "textChars": 2092,
+      "textChars": 2024,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -237,7 +247,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 2,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://www.camcompare.app/lenses",
@@ -249,9 +270,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Lenses",
-      "kb": 1188,
+      "kb": 1189,
       "mainStartsAtKb": 41,
-      "textChars": 51496,
+      "textChars": 51530,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -261,7 +282,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://www.camcompare.app/lenses/sigma-16-28mm-f2-8-dg-dn-contemporary",
@@ -273,9 +305,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Sigma 16-28mm F2.8 DG DN | Contemporary",
-      "kb": 377,
+      "kb": 378,
       "mainStartsAtKb": 39,
-      "textChars": 10009,
+      "textChars": 10006,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -291,7 +323,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": "thirdwavediscounts",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://www.camcompare.app/lenses/samyang-af-24mm-f2-8-fe",
@@ -305,7 +348,7 @@
       "h1Text": "Samyang AF 24mm F2.8 FE",
       "kb": 290,
       "mainStartsAtKb": 39,
-      "textChars": 7377,
+      "textChars": 7374,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -315,7 +358,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://www.camcompare.app/uk/lenses",
@@ -327,9 +381,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Lenses",
-      "kb": 1169,
+      "kb": 1170,
       "mainStartsAtKb": 41,
-      "textChars": 45756,
+      "textChars": 45791,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -339,53 +393,34 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
-      "url": "https://www.camcompare.app/au/lenses/fujifilm-xf-400mm-f4-5-r-lm-ois-wr",
-      "final": "https://www.camcompare.app/au/lenses/fujifilm-xf-400mm-f4-5-r-lm-ois-wr",
-      "title": "Fujifilm XF 400mm F4.5 R LM OIS WR price AU | CamCompare",
-      "description": "Fujifilm XF 400mm F4.5 R LM OIS WR price in Australia: new from A$3,741.44 at 4 stores. 400mm f/4.5 aps-c lens for Fujifilm X. Specs and price history.",
-      "canonical": "https://www.camcompare.app/au/lenses/fujifilm-xf-400mm-f4-5-r-lm-ois-wr",
+      "url": "https://www.camcompare.app/au/lenses/sigma-85mm-f1-2-dg-art",
+      "final": "https://www.camcompare.app/au/lenses/sigma-85mm-f1-2-dg-art",
+      "title": "Sigma 85mm F1.2 DG | Art price AU | CamCompare",
+      "description": "Sigma 85mm F1.2 DG | Art price in Australia: new from A$2,279.08 at 5 stores. 85mm f/1.2 full frame lens for Sony E-mount, L-Mount. Specs and price history.",
+      "canonical": "https://www.camcompare.app/au/lenses/sigma-85mm-f1-2-dg-art",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Fujifilm XF 400mm F4.5 R LM OIS WR",
-      "kb": 298,
+      "h1Text": "Sigma 85mm F1.2 DG | Art",
+      "kb": 331,
       "mainStartsAtKb": 40,
-      "textChars": 7926,
+      "textChars": 8844,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
-      "ldTypes": [
-        "Product",
-        "Brand",
-        "AggregateOffer",
-        "Offer",
-        "Organization",
-        "WebSite",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false
-    },
-    {
-      "url": "https://www.camcompare.app/au/lenses/panasonic-leica-dg-vario-summilux-25-50mm-f1-7-asph",
-      "final": "https://www.camcompare.app/au/lenses/panasonic-leica-dg-vario-summilux-25-50mm-f1-7-asph",
-      "title": "Panasonic Leica DG Vario-Summilux 25-50mm F1.7 ASPH. price AU | CamCompare",
-      "description": "Panasonic Leica DG Vario-Summilux 25-50mm F1.7 ASPH. price in Australia: new from A$2,188 at 3 stores. Specs, compatible cameras and price history.",
-      "canonical": "https://www.camcompare.app/au/lenses/panasonic-leica-dg-vario-summilux-25-50mm-f1-7-asph",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Panasonic Leica DG Vario-Summilux 25-50mm F1.7 ASPH.",
-      "kb": 294,
-      "mainStartsAtKb": 40,
-      "textChars": 8230,
-      "priceInHtml": true,
-      "answer": " New A$2,188 as of 2026-12-18 06:36 UTC Buy on Amazon → at Amazon.com.au Paid link Digidirect Best price i New ",
+      "answer": " New A$3,103.26 as of 2026-12-18 13:51 UTC Buy on Amazon → at Amazon.com.au Paid link Digidirect Best price i New ",
       "answerAge": 1,
       "ldTypes": [
         "Product",
@@ -399,7 +434,59 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": "Digidirect",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/au/lenses/panasonic-lumix-s-24mm-f1-8",
+      "final": "https://www.camcompare.app/au/lenses/panasonic-lumix-s-24mm-f1-8",
+      "title": "Panasonic Lumix S 24mm F1.8 price AU | CamCompare",
+      "description": "Panasonic Lumix S 24mm F1.8 price in Australia: new from A$1,499 at 2 stores. 24mm f/1.8 full frame lens for L-Mount. Specs and price history.",
+      "canonical": "https://www.camcompare.app/au/lenses/panasonic-lumix-s-24mm-f1-8",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Panasonic Lumix S 24mm F1.8",
+      "kb": 306,
+      "mainStartsAtKb": 40,
+      "textChars": 8180,
+      "priceInHtml": true,
+      "answer": " New A$1,063 as of 2026-12-18 13:51 UTC Buy on Amazon → at Amazon.com.au Paid link Camera House Best price i New ",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "Offer",
+        "Organization",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": "Camera House",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://www.camcompare.app/cameras",
@@ -411,9 +498,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Cameras",
-      "kb": 968,
+      "kb": 970,
       "mainStartsAtKb": 41,
-      "textChars": 37577,
+      "textChars": 37559,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -423,21 +510,32 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
-      "url": "https://www.camcompare.app/cameras/canon-powershot-v10",
-      "final": "https://www.camcompare.app/cameras/canon-powershot-v10",
-      "title": "Canon PowerShot V10 price 2026: from $299.99 | CamCompare",
-      "description": "Canon PowerShot V10 price in the US: new from $299.99 at 4 stores, used from $349.95. 15.2 MP 1\" compact (fixed lens), announced 2023. Specs and price history.",
-      "canonical": "https://www.camcompare.app/cameras/canon-powershot-v10",
+      "url": "https://www.camcompare.app/cameras/fujifilm-x-s20",
+      "final": "https://www.camcompare.app/cameras/fujifilm-x-s20",
+      "title": "Fujifilm X-S20 price 2026: from $1,399 | CamCompare",
+      "description": "Fujifilm X-S20 price in the US: new from $1,399 at 3 stores. 26.1 MP aps-c mirrorless, announced 2023. Full specs, price history and side-by-side comparisons.",
+      "canonical": "https://www.camcompare.app/cameras/fujifilm-x-s20",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Canon PowerShot V10",
-      "kb": 389,
+      "h1Text": "Fujifilm X-S20",
+      "kb": 478,
       "mainStartsAtKb": 39,
-      "textChars": 10406,
+      "textChars": 15021,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -453,21 +551,32 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": "Pictureline",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
-      "url": "https://www.camcompare.app/cameras/sony-hx99",
-      "final": "https://www.camcompare.app/cameras/sony-hx99",
-      "title": "Sony Cyber-shot HX99 price: used from $484.60 | CamCompare",
-      "description": "Sony Cyber-shot HX99 price in the US: used from $484.60. 18.2 MP 1/2.3\" compact (fixed lens), announced 2018. Specs and price history.",
-      "canonical": "https://www.camcompare.app/cameras/sony-hx99",
+      "url": "https://www.camcompare.app/cameras/fujifilm-x-t3",
+      "final": "https://www.camcompare.app/cameras/fujifilm-x-t3",
+      "title": "Fujifilm X-T3 price 2026: used from $714.99 | CamCompare",
+      "description": "Fujifilm X-T3 price in the US: used from $714.99 at 2 stores. 26.1 MP aps-c mirrorless, announced 2018. Full specs, price history and side-by-side comparisons.",
+      "canonical": "https://www.camcompare.app/cameras/fujifilm-x-t3",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Sony Cyber-shot HX99",
-      "kb": 297,
-      "mainStartsAtKb": 38,
-      "textChars": 8452,
+      "h1Text": "Fujifilm X-T3",
+      "kb": 449,
+      "mainStartsAtKb": 39,
+      "textChars": 14014,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -483,7 +592,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": "paymore_westhempstead",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://www.camcompare.app/uk/cameras",
@@ -495,9 +615,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Cameras",
-      "kb": 948,
+      "kb": 951,
       "mainStartsAtKb": 41,
-      "textChars": 32096,
+      "textChars": 32196,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -507,21 +627,32 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://www.camcompare.app/eu/cameras/sensor/aps-c",
       "final": "https://www.camcompare.app/eu/cameras/sensor/aps-c",
-      "title": "APS-C cameras: 25 models from €566.98 (EU prices) | CamCompare",
-      "description": "25 APS-C cameras with today's new and used prices at the stores we track in Europe, cheapest first. Cameras with a sensor about 1.5 times smaller across than full frame: smaller, lighter and cheaper lenses.",
+      "title": "APS-C cameras: 26 models from €566.98 (EU prices) | CamCompare",
+      "description": "26 APS-C cameras with today's new and used prices at the stores we track in Europe, cheapest first. Cameras with a sensor about 1.5 times smaller across than full frame: smaller, lighter and cheaper lenses.",
       "canonical": "https://www.camcompare.app/eu/cameras/sensor/aps-c",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "APS-C cameras : prices at Europe stores",
-      "kb": 206,
+      "kb": 212,
       "mainStartsAtKb": 42,
-      "textChars": 2760,
+      "textChars": 2866,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -531,7 +662,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://www.camcompare.app/au/cameras/sony-a7cr",
@@ -543,11 +685,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Sony α7CR",
-      "kb": 462,
+      "kb": 463,
       "mainStartsAtKb": 39,
-      "textChars": 14449,
+      "textChars": 14471,
       "priceInHtml": true,
-      "answer": " New A$3,206 as of 2026-12-18 06:36 UTC Buy on Amazon → at Amazon.com.au Paid link Camera Electronic Best price i New ",
+      "answer": " New A$3,206 as of 2026-12-18 13:51 UTC Buy on Amazon → at Amazon.com.au Paid link Camera Electronic Best price i New ",
       "answerAge": 1,
       "ldTypes": [
         "Product",
@@ -561,7 +703,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": "ja154292",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://www.camcompare.app/uk/accessories",
@@ -582,7 +735,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://www.camcompare.app/au/accessories",
@@ -603,7 +767,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://www.camcompare.app/au/accessories/bags",
@@ -615,9 +790,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Bags & cases in Australia",
-      "kb": 565,
+      "kb": 566,
       "mainStartsAtKb": 40,
-      "textChars": 16388,
+      "textChars": 16400,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -627,7 +802,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://www.camcompare.app/uk/brands",
@@ -639,7 +825,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Brands",
-      "kb": 108,
+      "kb": 109,
       "mainStartsAtKb": 40,
       "textChars": 562,
       "priceInHtml": false,
@@ -648,7 +834,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://www.camcompare.app/eu/brands/laowa",
@@ -660,8 +857,8 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Laowa",
-      "kb": 415,
-      "mainStartsAtKb": 41,
+      "kb": 416,
+      "mainStartsAtKb": 42,
       "textChars": 8571,
       "priceInHtml": true,
       "answer": null,
@@ -672,7 +869,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://www.camcompare.app/au/brands/samyang",
@@ -684,7 +892,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Samyang",
-      "kb": 142,
+      "kb": 143,
       "mainStartsAtKb": 41,
       "textChars": 1429,
       "priceInHtml": true,
@@ -696,7 +904,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://www.camcompare.app/uk/mounts",
@@ -708,7 +927,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Camera systems",
-      "kb": 103,
+      "kb": 104,
       "mainStartsAtKb": 40,
       "textChars": 816,
       "priceInHtml": false,
@@ -717,7 +936,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://www.camcompare.app/eu/mounts/nikon-z",
@@ -729,8 +959,8 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Nikon Z",
-      "kb": 552,
-      "mainStartsAtKb": 41,
+      "kb": 554,
+      "mainStartsAtKb": 42,
       "textChars": 12663,
       "priceInHtml": true,
       "answer": null,
@@ -741,7 +971,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://www.camcompare.app/au/mounts/micro-four-thirds",
@@ -753,9 +994,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Micro Four Thirds",
-      "kb": 532,
+      "kb": 534,
       "mainStartsAtKb": 42,
-      "textChars": 13622,
+      "textChars": 13721,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -765,7 +1006,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     }
   ],
   "dupTitles": [],
@@ -779,11 +1031,18 @@
     ],
     "sameAs": false
   },
-  "score": 66,
+  "score": 80,
   "notes": [
-    "robots blocks sampled pages for meta-externalagent (25)",
     "home schema has no sameAs",
     "14 of 24 pages carry no Product/ItemList/Article/FAQ schema",
-    "4 of 6 product pages lack a dated price sentence under the h1"
+    "3 of 6 product pages lack a dated price sentence under the h1"
+  ],
+  "geoScore": 53,
+  "geoNotes": [
+    "21 of 24 pages have no question heading or FAQ to quote",
+    "6 of 6 product pages have no FAQPage",
+    "6 of 6 product answer lines don't name the store (\"$X at Store\")",
+    "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)",
+    "no open data (/prices.json or Dataset schema)"
   ]
 }
