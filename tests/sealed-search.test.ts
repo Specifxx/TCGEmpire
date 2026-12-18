@@ -88,7 +88,7 @@ test("a market with no sealed rows falls back to the default market, and says wh
 
 test("/api/search uses the shared matcher and sends the whole group, in a stated currency", () => {
   const route = code("src/app/api/search/route.ts");
-  assert.match(route, /matchSealedGroups\(sealedRead\.groups, q\)\.slice\(0, 4\)/);
+  assert.match(route, /boxFirst\(matchSealedGroups\(sealedRead\.groups, q\)\.slice\(0, 12\), q\)/);
   assert.match(route, /loadSealedForSearch\(country, getSealedGroups\)/);
   assert.match(route, /sealedCurrency/);
   // Not the old substring filter and not a trimmed projection: the quick view

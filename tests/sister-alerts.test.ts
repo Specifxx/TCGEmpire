@@ -275,7 +275,10 @@ test("the routes keep their safety rails", () => {
     const get = src.slice(src.indexOf("export async function GET"), src.indexOf("export async function POST"));
     assert.ok(!/\.(update|delete|deleteMany|create)\(/.test(get), `${p}: a GET never changes anything`);
   }
-  assert.equal(SISTER_ALERT_SITES.length, 14);
+  assert.equal(SISTER_ALERT_SITES.length, 16);
+  assert.equal(allowedOrigin("https://fabcompare.app")?.key, "fab");
+  assert.equal(allowedOrigin("https://swucompare.com")?.key, "swu");
+  assert.equal(allowedOrigin("https://fabcompare.app.evil.com"), null);
   assert.equal(allowedOrigin("https://brickcompare.app")?.key, "brick");
   assert.equal(allowedOrigin("https://brickcompare.vercel.app")?.key, "brick");
   assert.equal(allowedOrigin("https://brickcompare.app.evil.com"), null);

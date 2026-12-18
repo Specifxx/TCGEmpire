@@ -124,6 +124,14 @@ export const HQ_SITES: HqSite[] = [
   { key: "rtb", label: "Rip the Box", url: "https://ripthebox.com", host: "ripthebox.com", repo: "ripthebox", owner: "compare-empire", tags: ["rtb"], monitor: null,
     jobs: [{ file: "sync.yml", label: "Daily prices", maxAgeH: 26 }],
   },
+  // FabCompare and SWUCompare (owner, 2026-12-18): Flesh and Blood and Star Wars: Unlimited, sealed first, data synced daily from
+  // TCG Prices by TCGplayer id; HQ watches each daily sync, whose data commit is the one [deploy] release a day.
+  { key: "fab", label: "FabCompare", url: "https://fabcompare.app", host: "fabcompare.app", repo: "fabcompare", tags: ["fab"], monitor: null,
+    jobs: [{ file: "sync.yml", label: "Daily prices", maxAgeH: 26 }],
+  },
+  { key: "swu", label: "SWUCompare", url: "https://swucompare.com", host: "swucompare.com", repo: "swucompare", tags: ["swu"], monitor: null,
+    jobs: [{ file: "sync.yml", label: "Daily prices", maxAgeH: 26 }],
+  },
   // MotorCompare and SportsCardCompare are PAUSED (owner, 2026-12-09: "cut the sites that aren't earning"): their Vercel
   // projects are paused, domains kept, repos untouched, so HQ no longer watches them. Put a row back to unpause.
   // A private repository: Actions runs cannot be read with RiftCompare's token, so only its home page is probed.

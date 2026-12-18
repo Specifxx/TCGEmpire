@@ -374,6 +374,12 @@ html[data-f1="fold"] .f1-rest:not([data-open]) {
   display: none !important;
 }
 
+/* The boxes and cases programme's holdout (lib/bx-boot.ts, 2026-12-18): a programme placement (.bx-only) shows only in the "on"
+   arm, from the start date; the server HTML is the same for both arms. Keep in step with BX_CSS. */
+html:not([data-bx="on"]) .bx-only {
+  display: none !important;
+}
+
 /* hb1, the box-first home A/B (lib/home-box-boot.ts): <html data-hb> is set before the first paint on the home page. The shelf
    (components/home/HomeBoxShelf.tsx) draws in the browser, so its height is reserved here in the box arm and nothing moves; in
    the off arm, and outside the test, the slot takes no room at all. The US buy-row test steps aside in the box arm. */

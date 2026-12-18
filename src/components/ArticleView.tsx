@@ -28,6 +28,10 @@ import { ArticleToc } from "./ArticleToc";
 import { ArticleFaq } from "./ArticleFaq";
 import { ArticleShare } from "./ArticleShare";
 import { ArticleTopValue } from "./ArticleTopValue";
+import { GuideSetBox } from "./GuideSetBox";
+import { getSetBoxes } from "@/lib/card-box-load";
+import { setOfQuery } from "@/lib/search-box-first";
+import { SETS } from "@/lib/constants";
 import { UsCheapestRow } from "./UsCheapestRow";
 import { getUsRowPick } from "@/lib/us-row-pick";
 import { Picture } from "./Picture";
@@ -343,6 +347,10 @@ export async function ArticleView({ article }: { article: Article }) {
   const authoredCta = article.browseCta ?? DEFAULT_BROWSE_CTA;
   const cta = !radianceSeason && authoredCta.href === "/radiance-preorders" ? RADIANCE_RELEASED_CTA : authoredCta;
   const tools = articleTools(article.slug, cta.href);
+  // Boxes and cases W6: the set the guide is about (its own eBay picks set, else the first set its title names).
+  const guideSet = (typeof article.ebayPicks === "object" && article.ebayPicks.setCode) || setOfQuery(`${article.title} ${article.slug.replace(/-/g, " ")}`);
+  const guideBoxes = guideSet ? await getSetBoxes(guideSet).catch(() => ({})) : {};
+  const guideSetName = SETS.find((s) => s.code === guideSet)?.name ?? "";
   // Every Radiance news post (lib/sets/radiance.ts carriesRadiancePreorderCta).
   // The block itself switches to "see Radiance prices" on release day, so the
   // rule does not expire.
@@ -618,6 +626,7 @@ export async function ArticleView({ article }: { article: Article }) {
                   <ArticleSignupCta placement="article_intro" radianceSeason={radianceSeason} legacySeason={legacySeason} />
                 )}
                 {firstSection.trim() ? <Markdown content={firstSection} cards={cards} /> : null}
+                {guideSetName && Object.keys(guideBoxes).length ? <GuideSetBox boxes={guideBoxes} setName={guideSetName} /> : null}
                 {preorderCta && <RadiancePreorderCta placement="section" withSignup />}
                 {legacyCta && <LegacyPreorderCta placement="section" />}
                 {afterFirst.trim() ? <Markdown content={afterFirst} cards={cards} /> : null}
