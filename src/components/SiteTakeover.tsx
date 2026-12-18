@@ -65,7 +65,10 @@ function RiftTakeover() {
   const cfg: KitConfig = {
     on: SITE_TAKEOVER_ON,
     quiet: CORE_QUIET,
-    stores: ["tcgplayer", "ebay"],
+    // TCGplayer only from 19 Dec 2026 (owner, 18 Dec: "the pop-up ads should be more focused around TCG player"). The 16-18 Dec split
+    // here: TCGplayer tiles clicked by 20 of 570 browsers shown, eBay by 7 of 513, with paid clickers per arm level (17 vs 21); across
+    // the network's takeover tags 12-18 Dec TCGplayer A$191.56 against eBay A$29.98. A browser that kept "ebay" is dealt again.
+    stores: ["tcgplayer"],
     holdout: TAKEOVER_HOLDOUT,
     siteName: "RiftCompare",
     what: "Riftbound",
