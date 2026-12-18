@@ -28798,6 +28798,19 @@ taken) and `swu` (swucompare.com) are added to `SISTER_ALERT_SITES` (group "card
 rewrite in its first release) and the own-domain list of `affiliate-gaps.ts`. Their `*.vercel.app` hosts are accepted as
 origins until the domains point at Vercel. HQ watches each repo's daily `sync.yml`. Email-link sign-in only until each has
 its own Google client. The domain costs get their seeds once bought.
+## Shared links: /wrap in the hub bot and "Shared links" on /admin/earnings (2026-12-18)
+
+Owner: "our websites shouldn't be our only channels for getting TCGplayer clicks … when people share a TCGplayer link it's wrapped into
+our affiliate." The wrapper lives on TCG Prices (tcgcompare `lib/link-wrap.ts`, `/tools/share-link`, `/l/<tcgplayer id>`): a short
+link to OUR product page (or our search), never a tagged marketplace link, because eBay's Network Agreement needs written approval
+before others spread our tracking links (3.C), bans masking redirects (Exhibit A 3.4) and rewards for clicks (Exhibit A 2.1), and
+TCGplayer bars unintended use. Direct tagged links stay only in posts we make (`/price`, drops).
+- `/wrap link:<url>` (`lib/discord/wrap-bot.ts`): private reply, no mentions, the #ad line; the member chooses to share it. The bot
+  never reads or rewrites anyone's messages (it has no gateway connection, and rewriting others' links is what the terms forbid).
+- Orders by surface: a buy click from a shared visit ends its sub id with `w<surface>` (`tcgprices-us-card-123-wdiscord`);
+  `lib/earnings/shared-links.ts` groups Impact, EPN and Amazon tags by it, and `loadWrapCounts` reads TCG Prices' `wrap_visit` /
+  `wrap_copy` events. Giveaway points for shares count visits/sign-ups on our pages only, never a marketplace click.
+
 The region homes (/au, /uk, /ca, /eu, /sg) get the same shelf where the popular-card tabs were, cards below it (owner, 18 Dec,
 from the AU home: "I need boxes and cases to show up here instead pls - and shift the cards down . Deploy this one urgently").
 The manual release at 00:45 UTC was skipped by the 12-hour code gap (the daily price release built at 00:06), so this release
