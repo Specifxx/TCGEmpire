@@ -13,6 +13,15 @@ const HEAVY = {
   opcompare: "^/(card/|api/|_next/image)",
   mtgcompare: "^/(card-prices/[^/]+/[^/]+|api/|_next/image)",
   dexcompare: "^/(api/|_next/image)",
+  // Owner's second card 18 Dec ("Allow it, card pages excluded", cmsg_011AYd2hoQtZFjimJcnW7myJMmkkz3MtKsUg8CMGtcpbo4): the smaller
+  // sites (sealed only or static; on the sealed sites /card/<slug> IS the sealed product page, so only /api/ and images are denied) let Meta's crawler in too; /api/ and image optimisation stay denied.
+  "lorcana-compare": "^/(api/|_next/image)",
+  cyberpunkcompare: "^/(api/|_next/image)",
+  "gundam-compare": "^/(api/|_next/image)",
+  ygocompare: "^/(api/|_next/image)",
+  wargamecompare: "^/(api/|_next/image)",
+  kaeyoung: "^/(api/|_next/image)",
+  compareempiretake2: "^/(api/|_next/image)",
 };
 const api = async (method, path, body) => {
   const r = await fetch(`https://api.vercel.com${path}${path.includes("?") ? "&" : "?"}${team ? `teamId=${team}` : ""}`, {
