@@ -1,0 +1,43 @@
+name: AEO audit (every live site, as AI crawlers read it)
+
+# Read-only scoreboard (AEO thread, 18 Dec 2026): robots.txt per AI crawler, server reach per user agent,
+# llms.txt, vercel.app alias redirects, and a sample of every sitemap path group read with JavaScript off
+# (canonical, noindex, h1, JSON-LD validity, a dated price sentence under the h1). Never fails on a finding.
+# Weekly (Monday 04:41 UTC, after the weekend releases); the weekly AI-citation re-test reads the artifact.
+on:
+  schedule:
+    - cron: "41 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      sites:
+        description: "Comma-separated host fragments (blank = every site)"
+        required: false
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/aeo-audit.yml", "scripts/aeo-audit.ts"]
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Audit
+        env:
+          SITES: ${{ inputs.sites }}
+        run: npx --yes tsx@4 scripts/aeo-audit.ts
+      - name: Summary
+        if: always()
+        run: cat aeo-report/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aeo-report
+          path: aeo-report/
+          retention-days: 90
