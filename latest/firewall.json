@@ -1,6 +1,50 @@
 [
   {
     "domains": [
+      "www.opcompare.app->opcompare.app",
+      "opcompare.app",
+      "opcompare.vercel.app"
+    ],
+    "lastProd": "2026-12-17T13:37:55.321Z d48e370 Release box-first home tests [owner-now] [deploy] [urgent]",
+    "project": "opcompare",
+    "id": "prj_baPAg7GC8zmeNQdEMJ2QvIBd4Vd0",
+    "firewallStatus": 200,
+    "enabled": true,
+    "aiBots": "-",
+    "botProtection": "-",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": [
+      {
+        "name": "AI crawlers: heavy paths only",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(card/|api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(card/|api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"u"
+      },
+      {
+        "name": "Block scrapers",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
+      }
+    ]
+  },
+  {
+    "domains": [
+      "applynofurther.com",
+      "www.applynofurther.com->applynofurther.com",
+      "applynofurther.vercel.app"
+    ],
+    "lastProd": "2026-12-18T13:39:21.329Z 122293f Simple view: three pages, one Start button, quiet runs (ext ",
+    "project": "applynofurther",
+    "id": "prj_ETjiKpoHmYYu0ctuOXM7sFXkwfTw",
+    "firewallStatus": 404,
+    "aiBots": "-",
+    "botProtection": "-",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": []
+  },
+  {
+    "domains": [
       "tcgsinglesdb.com",
       "tcgprices.app",
       "tcgprices-sand.vercel.app"
@@ -284,34 +328,6 @@
   },
   {
     "domains": [
-      "www.opcompare.app->opcompare.app",
-      "opcompare.app",
-      "opcompare.vercel.app"
-    ],
-    "lastProd": "2026-12-17T13:37:55.321Z d48e370 Release box-first home tests [owner-now] [deploy] [urgent]",
-    "project": "opcompare",
-    "id": "prj_baPAg7GC8zmeNQdEMJ2QvIBd4Vd0",
-    "firewallStatus": 200,
-    "enabled": true,
-    "aiBots": "-",
-    "botProtection": "-",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": [
-      {
-        "name": "AI crawlers: heavy paths only",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(card/|api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(card/|api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"u"
-      },
-      {
-        "name": "Block scrapers",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
-      }
-    ]
-  },
-  {
-    "domains": [
       "riftcompare.com",
       "tcg-empire.vercel.app->riftcompare.com"
     ],
@@ -487,22 +503,6 @@
     "lastProd": "2026-12-14T19:14:40.841Z 3e9cbd5 data: daily prices 2026-12-14 [deploy]",
     "project": "bandaicompare",
     "id": "prj_DilNIkZi56V0yM5fvnTkeBPRNCpH",
-    "firewallStatus": 404,
-    "aiBots": "-",
-    "botProtection": "-",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": []
-  },
-  {
-    "domains": [
-      "applynofurther.com",
-      "www.applynofurther.com->applynofurther.com",
-      "applynofurther.vercel.app"
-    ],
-    "lastProd": "2026-12-18T00:40:09.169Z ee7762e Reward feedback: bonus applications for every note, a month ",
-    "project": "applynofurther",
-    "id": "prj_ETjiKpoHmYYu0ctuOXM7sFXkwfTw",
     "firewallStatus": 404,
     "aiBots": "-",
     "botProtection": "-",

@@ -1,6 +1,6 @@
 {
   "origin": "https://ripthebox.com",
-  "at": "2026-12-18T13:38:49.988Z",
+  "at": "2026-12-18T13:44:53.740Z",
   "home": {
     "status": 200,
     "final": "https://ripthebox.com/",
@@ -42,6 +42,11 @@
   "entity": {
     "about": 200,
     "contact": 404
+  },
+  "geoSite": {
+    "methodology": 200,
+    "pricesJson": 404,
+    "vsPages": 1
   },
   "sitemap": {
     "urls": 18,
@@ -87,7 +92,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Rip the Box",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://ripthebox.com/guides",
@@ -108,7 +124,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Rip the Box",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://ripthebox.com/guides/which-booster-box-is-worth-opening",
@@ -136,7 +163,18 @@
       "schemaProblems": [
         "Article without author"
       ],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Rip the Box",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://ripthebox.com/guides/pokemon-booster-box-vs-booster-bundle",
@@ -164,7 +202,18 @@
       "schemaProblems": [
         "Article without author"
       ],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Rip the Box",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://ripthebox.com/about",
@@ -185,7 +234,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Rip the Box",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://ripthebox.com/pokemon-delta-reign",
@@ -206,7 +266,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 1,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Rip the Box",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://ripthebox.com/riftbound-radiance",
@@ -227,7 +298,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 1,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Rip the Box",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://ripthebox.com/lorcana-hyperia-city",
@@ -248,7 +330,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 1,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Rip the Box",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://ripthebox.com/pokemon-30th-celebration",
@@ -269,7 +362,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 1,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Rip the Box",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://ripthebox.com/magic-the-hobbit",
@@ -290,7 +394,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 1,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Rip the Box",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     }
   ],
   "dupTitles": [],
@@ -305,5 +420,13 @@
     "home schema has no sameAs",
     "7 of 9 pages carry no Product/ItemList/Article/FAQ schema",
     "schema problems: Article without author"
+  ],
+  "geoScore": 69,
+  "geoNotes": [
+    "home Organization has no logo + url",
+    "brand name differs: og:site_name \"Rip the Box\" vs Organization \"-\"",
+    "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)",
+    "no open data (/prices.json or Dataset schema)",
+    "about/contact missing"
   ]
 }

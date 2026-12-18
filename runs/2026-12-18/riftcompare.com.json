@@ -1,6 +1,6 @@
 {
   "origin": "https://riftcompare.com",
-  "at": "2026-12-18T13:36:23.492Z",
+  "at": "2026-12-18T13:42:21.126Z",
   "home": {
     "status": 200,
     "final": "https://riftcompare.com/",
@@ -52,6 +52,11 @@
   "entity": {
     "about": 200,
     "contact": 200
+  },
+  "geoSite": {
+    "methodology": 200,
+    "pricesJson": 404,
+    "vsPages": 4
   },
   "sitemap": {
     "urls": 2586,
@@ -162,7 +167,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 8,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "RiftCompare",
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://riftcompare.com/card/galio-indefatigable-t1s-003s-005-promo",
@@ -201,7 +217,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "RiftCompare",
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
     },
     {
       "url": "https://riftcompare.com/card/flash-ogs-011-024-promo",
@@ -213,7 +240,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Flash (Promo)",
-      "kb": 474,
+      "kb": 473,
       "mainStartsAtKb": 35,
       "textChars": 8493,
       "priceInHtml": true,
@@ -240,7 +267,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "RiftCompare",
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
     },
     {
       "url": "https://riftcompare.com/card/star-spring-unl-215-219",
@@ -279,7 +317,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "RiftCompare",
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
     },
     {
       "url": "https://riftcompare.com/stores/tracked",
@@ -313,7 +362,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 1,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "RiftCompare",
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://riftcompare.com/stores/quicktcg",
@@ -344,7 +404,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 1,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "RiftCompare",
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://riftcompare.com/stores/3mana",
@@ -375,7 +446,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 1,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "RiftCompare",
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://riftcompare.com/sealed",
@@ -409,7 +491,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "RiftCompare",
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://riftcompare.com/sealed/rad-showdown-decks",
@@ -443,7 +536,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "RiftCompare",
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://riftcompare.com/sealed/rad-sleeved-booster",
@@ -477,7 +581,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "RiftCompare",
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://riftcompare.com/blog",
@@ -510,7 +625,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 4,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "RiftCompare",
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://riftcompare.com/blog/where-to-buy-riftbound-radiance",
@@ -545,7 +671,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 9,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "RiftCompare",
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://riftcompare.com/blog/how-to-choose-a-riftbound-marketplace",
@@ -580,7 +717,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "RiftCompare",
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://riftcompare.com/champions",
@@ -615,7 +763,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "RiftCompare",
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://riftcompare.com/champions/jax",
@@ -647,7 +806,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "RiftCompare",
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://riftcompare.com/champions/ornn",
@@ -679,7 +849,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "RiftCompare",
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://riftcompare.com/guides",
@@ -711,7 +892,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 9,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "RiftCompare",
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://riftcompare.com/guides/one-piece-tcg-to-riftbound",
@@ -746,7 +938,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 8,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "RiftCompare",
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://riftcompare.com/guides/riftbound-pre-rift-rules-explained",
@@ -781,7 +984,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 10,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "RiftCompare",
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://riftcompare.com/decks",
@@ -813,7 +1027,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "RiftCompare",
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://riftcompare.com/decks/legend/rengar",
@@ -826,7 +1051,7 @@
       "h1": 1,
       "h1Text": "Rengar decks",
       "kb": 256,
-      "mainStartsAtKb": 34,
+      "mainStartsAtKb": 35,
       "textChars": 596,
       "priceInHtml": true,
       "answer": null,
@@ -844,7 +1069,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "RiftCompare",
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://riftcompare.com/decks/mel-soul-s-reflection-tier-3-89cc0a",
@@ -878,7 +1114,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://riftcompare.com/cards",
@@ -909,7 +1156,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 1,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://riftcompare.com/cards/type/rune",
@@ -941,7 +1199,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "RiftCompare",
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://riftcompare.com/cards/rarity/epic",
@@ -973,7 +1242,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true
+      "sameAs": true,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "RiftCompare",
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     }
   ],
   "dupTitles": [],
@@ -1002,5 +1282,12 @@
     "robots blocks sampled pages for meta-externalagent (3)",
     "3 of 6 product pages lack a dated price sentence under the h1",
     "6 pages show an answer date older than 3 days"
+  ],
+  "geoScore": 57,
+  "geoNotes": [
+    "10 of 24 pages have no question heading or FAQ to quote",
+    "3 of 6 product pages have no FAQPage",
+    "3 of 6 product answer lines don't name the store (\"$X at Store\")",
+    "no open data (/prices.json or Dataset schema)"
   ]
 }
