@@ -16,3 +16,12 @@ test("the audit is counts only: no path or query-string dimension", () => {
   const route = readFileSync("src/app/api/demand/[site]/route.ts", "utf8");
   assert.ok(route.includes(`get("audit") === "1"`));
 });
+
+test("loyalty shares: no-referrer and return_visit visitors over all visitors", async () => {
+  const { loyaltyShares, LOYALTY_EVENTS, UTM_SOURCE_NAMES } = await import("../src/lib/analytics/traffic-audit");
+  assert.deepEqual(loyaltyShares([1000, 3000], { "(none)": [250, 600], "google.com": [500, 900] }, { return_visit: [140, 120] }), { direct: 0.25, returning: 0.12 });
+  assert.deepEqual(loyaltyShares([0, 0], undefined, {}), { direct: 0, returning: 0 });
+  assert.deepEqual(loyaltyShares([10, 10], { "(none)": [40, 40] }, {}), { direct: 1, returning: 0 }, "never above 1");
+  assert.ok(LOYALTY_EVENTS.includes("return_visit") && LOYALTY_EVENTS.includes("alert_created"));
+  assert.ok(UTM_SOURCE_NAMES.length >= 2);
+});
