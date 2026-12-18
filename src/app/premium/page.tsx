@@ -51,6 +51,7 @@ import {
   trialDaysPhrase,
   premiumEffectiveMonthly,
   annualSavingPct,
+  annualMonthsFreeLabel,
   introOfferEnabled,
   introAmountOffCents,
 } from "@/lib/site";
@@ -210,6 +211,7 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
     annual: PREMIUM_ANNUAL_AMOUNT,
     perMonth: premiumEffectiveMonthly("premium"),
     save: annualSavingPct("premium"),
+    monthsFree: annualMonthsFreeLabel("premium"),
     annualLive,
   };
   // One-off passes (lib/premium-pass.ts, 2026-12-11): what this account may buy (none for a subscriber), or the open list

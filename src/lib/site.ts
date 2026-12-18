@@ -164,6 +164,21 @@ export function annualSavingPct(tier: PremiumTierKey = "premium"): number {
   return Math.max(0, Math.round((1 - annual / (monthly * 12)) * 100));
 }
 
+// Whole months free on annual against twelve monthly payments, for the "4 months free" label
+// (A20/A27, 2026-12-18). Rounded DOWN, with a 5-cent-of-a-month tolerance so US$39.99 vs 12 x 4.99
+// (3.99 months) reads 4 and the risen US$49.99 vs 12 x 5.99 (3.65 months) reads 3, never more
+// than the real saving. 0 when either price can't be read.
+export function annualMonthsFree(tier: PremiumTierKey = "premium"): number {
+  const monthly = premiumMoneyNum(monthlyAmountFor(tier));
+  const annual = premiumMoneyNum(annualAmountFor(tier));
+  if (!monthly || !annual) return 0;
+  return Math.max(0, Math.floor((monthly * 12 - annual) / monthly + 0.05));
+}
+export function annualMonthsFreeLabel(tier: PremiumTierKey = "premium"): string {
+  const n = annualMonthsFree(tier);
+  return n >= 1 ? `${n} month${n === 1 ? "" : "s"} free` : "";
+}
+
 // The annual price's per-month equivalent ("$39.99" -> "$3.33"), for the
 // "from $3.33/mo billed yearly" framing used across the slide-in, dialog and
 // /premium page. "" when there's no annual price configured, so callers can
