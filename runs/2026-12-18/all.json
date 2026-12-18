@@ -1,7 +1,7 @@
 [
   {
     "origin": "https://riftcompare.com",
-    "at": "2026-12-18T11:32:28.495Z",
+    "at": "2026-12-18T11:38:35.056Z",
     "home": {
       "status": 200,
       "final": "https://riftcompare.com/",
@@ -1007,7 +1007,7 @@
   },
   {
     "origin": "https://dexcompare.io",
-    "at": "2026-12-18T11:32:42.668Z",
+    "at": "2026-12-18T11:38:48.864Z",
     "home": {
       "status": 200,
       "final": "https://dexcompare.io/",
@@ -1923,7 +1923,7 @@
   },
   {
     "origin": "https://mtgcompare.app",
-    "at": "2026-12-18T11:32:58.625Z",
+    "at": "2026-12-18T11:39:02.715Z",
     "home": {
       "status": 200,
       "final": "https://mtgcompare.app/",
@@ -2829,7 +2829,7 @@
   },
   {
     "origin": "https://opcompare.app",
-    "at": "2026-12-18T11:33:14.070Z",
+    "at": "2026-12-18T11:39:16.658Z",
     "home": {
       "status": 200,
       "final": "https://opcompare.app/",
@@ -3788,7 +3788,7 @@
   },
   {
     "origin": "https://tcgprices.app",
-    "at": "2026-12-18T11:33:28.621Z",
+    "at": "2026-12-18T11:39:31.489Z",
     "home": {
       "status": 200,
       "final": "https://tcgprices.app/",
@@ -4536,7 +4536,7 @@
   },
   {
     "origin": "https://lorcanacompare.com",
-    "at": "2026-12-18T11:34:04.762Z",
+    "at": "2026-12-18T11:39:45.703Z",
     "home": {
       "status": 200,
       "final": "https://lorcanacompare.com/",
@@ -5230,7 +5230,7 @@
   },
   {
     "origin": "https://gundamcompare.com",
-    "at": "2026-12-18T11:34:15.449Z",
+    "at": "2026-12-18T11:39:57.047Z",
     "home": {
       "status": 200,
       "final": "https://gundamcompare.com/",
@@ -5988,7 +5988,7 @@
   },
   {
     "origin": "https://cyberpunkcompare.com",
-    "at": "2026-12-18T11:34:28.562Z",
+    "at": "2026-12-18T11:40:09.814Z",
     "home": {
       "status": 200,
       "final": "https://cyberpunkcompare.com/",
@@ -6097,7 +6097,7 @@
         "h1Text": "Cyberpunk TCG Booster Box Prices",
         "kb": 204,
         "mainStartsAtKb": 21,
-        "textChars": 5248,
+        "textChars": 5242,
         "priceInHtml": true,
         "answer": null,
         "answerAge": null,
@@ -6552,7 +6552,7 @@
         "h1Text": "Cyberpunk TCG Booster Box Prices",
         "kb": 204,
         "mainStartsAtKb": 21,
-        "textChars": 5248,
+        "textChars": 5242,
         "priceInHtml": true,
         "answer": null,
         "answerAge": null,
@@ -6620,7 +6620,7 @@
   },
   {
     "origin": "https://ygocompare.com",
-    "at": "2026-12-18T11:34:38.647Z",
+    "at": "2026-12-18T11:40:20.454Z",
     "home": {
       "status": 200,
       "final": "https://ygocompare.com/",
@@ -7276,7 +7276,7 @@
   },
   {
     "origin": "https://swucompare.com",
-    "at": "2026-12-18T11:34:50.107Z",
+    "at": "2026-12-18T11:40:31.535Z",
     "home": {
       "status": 0,
       "final": "https://swucompare.com/",
@@ -7290,7 +7290,7 @@
   },
   {
     "origin": "https://fabcompare.app",
-    "at": "2026-12-18T11:34:51.050Z",
+    "at": "2026-12-18T11:40:32.212Z",
     "home": {
       "status": 0,
       "final": "https://fabcompare.app/",
@@ -7304,7 +7304,7 @@
   },
   {
     "origin": "https://wargamecompare.com",
-    "at": "2026-12-18T11:34:52.008Z",
+    "at": "2026-12-18T11:40:33.265Z",
     "home": {
       "status": 200,
       "final": "https://wargamecompare.com/",
@@ -8083,7 +8083,7 @@
   },
   {
     "origin": "https://brickcompare.app",
-    "at": "2026-12-18T11:35:05.861Z",
+    "at": "2026-12-18T11:40:46.082Z",
     "home": {
       "status": 200,
       "final": "https://brickcompare.app/",
@@ -8758,7 +8758,7 @@
   },
   {
     "origin": "https://ripthebox.com",
-    "at": "2026-12-18T11:35:19.806Z",
+    "at": "2026-12-18T11:40:58.525Z",
     "home": {
       "status": 200,
       "final": "https://ripthebox.com/",
@@ -9067,7 +9067,7 @@
   },
   {
     "origin": "https://tcgreleasedates.com",
-    "at": "2026-12-18T11:35:26.033Z",
+    "at": "2026-12-18T11:41:05.334Z",
     "home": {
       "status": 200,
       "final": "https://tcgreleasedates.com/",
@@ -9783,7 +9783,7 @@
   },
   {
     "origin": "https://compareempire.com",
-    "at": "2026-12-18T11:35:38.165Z",
+    "at": "2026-12-18T11:41:17.832Z",
     "home": {
       "status": 200,
       "final": "https://compareempire.com/",
@@ -10738,7 +10738,7 @@
   },
   {
     "origin": "https://kaeyoung.com",
-    "at": "2026-12-18T11:35:51.419Z",
+    "at": "2026-12-18T11:41:31.253Z",
     "home": {
       "status": 200,
       "final": "https://kaeyoung.com/",
@@ -11388,7 +11388,7 @@
   },
   {
     "origin": "https://scentcompare.app",
-    "at": "2026-12-18T11:36:03.880Z",
+    "at": "2026-12-18T11:41:44.757Z",
     "home": {
       "status": 200,
       "final": "https://scentcompare.app/",
@@ -12033,7 +12033,7 @@
   },
   {
     "origin": "https://www.camcompare.app",
-    "at": "2026-12-18T11:36:15.203Z",
+    "at": "2026-12-18T11:41:56.270Z",
     "home": {
       "status": 200,
       "final": "https://www.camcompare.app/",
