@@ -28805,3 +28805,11 @@ the member's own account or a team account, ties go to whoever got there first (
 giveaways room's pinned board (`/api/giveaway/sharers`, CDN six hours); `/admin/giveaway` lists the top ten with ids for
 this and last month. The rules ban spam sharing (Reddit threads, other servers, strangers' DMs); members gained that way
 do not count. The interactions route stays database-free. `tests/giveaway-sharers.test.ts`.
+
+
+## 2026-12-18: Address-bar search (OpenSearch)
+
+Bill asked how to get people to check us instead of Google. `/opensearch.xml` (lib/opensearch.ts, one static file) and a
+`<link rel="search">` in the root layout let Chrome, Edge and Firefox add the site as a search engine (type the address,
+press Tab, search). The template is the page the site's own search box opens, tagged `utm_source=browser-search` so these
+searches are counted (Vercel query params). No suggestions endpoint: it would be a function per keystroke.
