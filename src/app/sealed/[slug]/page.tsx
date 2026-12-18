@@ -24,6 +24,7 @@ import { SITE_URL } from "@/lib/site";
 import { caseKeyFor } from "@/lib/case-link";
 import { sealedSlug } from "@/lib/sealed-slug";
 import { CaseLine } from "@/components/CaseLine";
+import { RememberSealed } from "@/components/ReturnCard";
 
 // A sealed product's own page (2026-11-03, owner: Amazon "up there with eBay and TCGplayer" on RiftCompare too, which
 // had no sealed page to put it on; DECISIONS.md "Sealed products get their own pages"). The /sealed tiles and the quick
@@ -127,6 +128,8 @@ export default async function SealedProductPage({ params }: { params: { slug: st
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:py-8">
+      {/* Boxes and cases W4 step 2: remembered in this browser for the return card on /sealed (lib/bx-last.ts). */}
+      <RememberSealed slug={params.slug} name={g.name} href={`/sealed/${params.slug}`} img={g.imageUrl ?? null} />
       {productLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd).replace(/</g, "\\u003c") }} />}
       <Breadcrumbs
         trail={[

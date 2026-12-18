@@ -28946,3 +28946,14 @@ beside it when the edition has one, biggest fall first. Stored with the edition'
 skips non-region keys). It rides an email that already goes out (MIN_DROPS still decides whether one is sent): no new send, so the
 Brevo ceiling of 16-26 Dec is untouched. Links go to the site's own case page (no eBay link in email), utm `email-case`. Box count
 and price a box only from the case's own name. Remove (plan W9): block under 1% click rate over 4 sends.
+## 2026-12-18: "Still looking at …?" return card (boxes and cases programme, W4 step 2)
+
+Bill's idea in the plan: remember what a visitor looked at and show it again. From 2 Jan 2027, for the programme's "on" arm only
+(`bx-only`), a sealed product page remembers itself in the browser (`lib/bx-last.ts`, localStorage `bx-last`, the last 5, product
+slug, name, own-page link and photo; no cookie, nothing sent anywhere). On a later visit (the newest entry 30 minutes old or more)
+/sealed shows ONE inline card above the grid (not the home page: hb1 owns it to 15 Jan): "Still looking at <product>?" linking its own page.
+No price is claimed (a stored price can be days old; today's is one click away). Inline, never a pop-up, so it is outside the
+one-prompt rule. An inline boot marks `<html data-bxl="1">` before paint so CSS reserves the card's height (CLS 0). Placement
+`return-card` (ad_seen), event `return_card` on click. Remove (plan W4): under 20 clicks a week network-wide after 14 days.
+The rail's last-viewed first tile (the other half of W4 step 2) is not built here: the rails draw TCGplayer's own tiles, and a
+product the visitor viewed is often not among them.
