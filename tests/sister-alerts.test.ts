@@ -277,6 +277,7 @@ test("the routes keep their safety rails", () => {
   }
   assert.equal(SISTER_ALERT_SITES.length, 16);
   assert.equal(allowedOrigin("https://fabcompare.app")?.key, "fab");
+  assert.equal(allowedOrigin("https://www.fabcompare.app")?.key, "fab");
   assert.equal(allowedOrigin("https://swucompare.com")?.key, "swu");
   assert.equal(allowedOrigin("https://fabcompare.app.evil.com"), null);
   assert.equal(allowedOrigin("https://brickcompare.app")?.key, "brick");
