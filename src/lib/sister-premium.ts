@@ -55,7 +55,7 @@ export const SISTER_PREMIUM_SITES: PremiumSite[] = [
   { key: "brick", name: "BrickCompare", url: "https://brickcompare.app", oldHosts: ["brickcompare.vercel.app"] },
   // FabCompare and SWUCompare (2026-12-18, owner: new Flesh and Blood and Star Wars: Unlimited sites): sign-in, watch list and Premium
   // as on TCG Prices, whose engine they copy. Email link only until each has its own Google client.
-  { key: "fab", name: "FabCompare", url: "https://fabcompare.app", oldHosts: ["fabcompare.vercel.app"] },
+  { key: "fab", name: "FabCompare", url: "https://fabcompare.app", oldHosts: ["fabcompare.vercel.app", "www.fabcompare.app"] },
   { key: "swu", name: "SWUCompare", url: "https://swucompare.com", oldHosts: ["swucompare.vercel.app", "www.swucompare.com"] },
 ];
 

@@ -53,7 +53,7 @@ export const SISTER_ALERT_SITES: SisterAlertSite[] = [
   { key: "brick", name: "BrickCompare", url: "https://brickcompare.app", group: "brick", color: "#d9480f", quiet: true, oldHosts: ["brickcompare.vercel.app"] },
   // FabCompare (Flesh and Blood) and SWUCompare (Star Wars: Unlimited), owner 2026-12-18: two new sealed-first card sites on the TCG Prices
   // engine. The *.vercel.app hosts are accepted so sign-in and alerts can be tried before each domain points at Vercel.
-  { key: "fab", name: "FabCompare", url: "https://fabcompare.app", group: "cards", color: "#9e2235", oldHosts: ["fabcompare.vercel.app"] },
+  { key: "fab", name: "FabCompare", url: "https://fabcompare.app", group: "cards", color: "#9e2235", oldHosts: ["fabcompare.vercel.app", "www.fabcompare.app"] },
   { key: "swu", name: "SWUCompare", url: "https://swucompare.com", group: "cards", color: "#c8372d", oldHosts: ["swucompare.vercel.app", "www.swucompare.com"] },
 ];
 
