@@ -14,6 +14,7 @@ import { matchGuides, type GuideHit } from "@/lib/search-words";
 import { getArticles } from "@/lib/articles";
 import { meterAndStore, quotaContext } from "@/lib/search-quota-server";
 import { sealedPath } from "@/lib/sealed-slug";
+import { boxFirst } from "@/lib/search-box-first";
 
 // Typeahead search for the navbar dropdown. Returns full tile data so a result can
 // open the same instant quick-view modal as the browse grid, plus any matching
@@ -101,7 +102,10 @@ export async function GET(req: Request) {
   // Every word of the query, in any order, against the name, type, set code and
   // the set's own name (lib/sealed-search.ts): "origins" finds the Origins boxes
   // and "booster box origins" does too. The browse results use the same matcher.
-  const sealed = matchSealedGroups(sealedRead.groups, q).slice(0, 4);
+  // A set or sealed-type query leads with the set's case and box (lib/search-box-first.ts, boxes and cases plan W3, from 22 Dec).
+  const boxed = boxFirst(matchSealedGroups(sealedRead.groups, q).slice(0, 12), q);
+  const sealed = boxed.sealed.slice(0, 4);
+  const sealedLead = boxed.lead;
   const sealedCurrency = COUNTRIES[sealedRead.priceCountry].currency;
 
   // Nothing at all: offer near-miss names ("Did you mean?", 2026-10-02) from
@@ -129,7 +133,7 @@ export async function GET(req: Request) {
       : [];
 
   return NextResponse.json(
-    { results: ranked, sealed, sealedCurrency, ...(suggest.length ? { suggest } : {}), ...(guides.length ? { guides } : {}), ...(popular.length ? { popular } : {}), ...(quota ? { quota } : {}) },
+    { results: ranked, sealed, sealedCurrency, ...(sealedLead ? { sealedLead } : {}), ...(suggest.length ? { suggest } : {}), ...(guides.length ? { guides } : {}), ...(popular.length ? { popular } : {}), ...(quota ? { quota } : {}) },
     { headers: { "Cache-Control": "private, no-store" } },
   );
 }

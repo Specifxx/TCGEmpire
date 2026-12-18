@@ -8,6 +8,7 @@ import { cardDisplayName } from "@/lib/card-name";
 import { trackEvent } from "@/lib/analytics";
 import { sendCardView, type CardViewKind } from "@/lib/card-views";
 import { useQuickView } from "./QuickView";
+import { bxArmNow } from "@/lib/bx";
 import { useSealedQuickView } from "./SealedQuickView";
 import type { SealedGroup } from "@/lib/sealed-import";
 import { formatMoney } from "@/lib/format";
@@ -185,6 +186,8 @@ export function SearchBar({
   const [value, setValue] = useState("");
   const [results, setResults] = useState<Result[]>([]);
   const [sealed, setSealed] = useState<SealedResult[]>([]);
+  // How many of `sealed` lead the dropdown as "Boxes and cases" (a set or sealed-type query; lib/search-box-first.ts, 2026-12-18).
+  const [sealedLead, setSealedLead] = useState(0);
   // The currency the sealed prices are in: the visitor's market, or the default
   // market's when theirs has no sealed rows of its own (/api/search).
   const [sealedCurrency, setSealedCurrency] = useState<string | null>(null);
@@ -344,6 +347,7 @@ export function SearchBar({
     if (q.length < 2) {
       setResults([]);
       setSealed([]);
+      setSealedLead(0);
       setSuggest([]);
       setPopular([]);
       setLimited(null);
@@ -363,6 +367,7 @@ export function SearchBar({
           setLimited((data.tier as SearchTier) ?? "anon");
           setResults([]);
           setSealed([]);
+          setSealedLead(0);
           setSuggest([]);
           setPopular([]);
           setGuides([]);
@@ -374,6 +379,8 @@ export function SearchBar({
         const nextSealed: SealedResult[] = data.sealed ?? [];
         setResults(nextResults);
         setSealed(nextSealed);
+        // The programme's holdout (lib/bx-boot.ts) keeps today's order.
+        setSealedLead(typeof data.sealedLead === "number" && bxArmNow() !== "hold" ? Math.min(2, data.sealedLead) : 0);
         setSealedCurrency(typeof data.sealedCurrency === "string" ? data.sealedCurrency : null);
         setSuggest(Array.isArray(data.suggest) ? data.suggest : []);
         setPopular(Array.isArray(data.popular) ? data.popular : []);
@@ -511,6 +518,7 @@ export function SearchBar({
   // a modifier on keyboard Enter does it here, since Enter has no href-click.
   function activateSealed(s: SealedResult, rank: number, newTab: boolean) {
     trackEvent("search_suggestion_selected", { suggestion_rank: rank, result_type: "sealed", query: value.trim(), variant });
+    if (leadSealed.includes(s)) trackEvent("search_sealed", { k: "click" });
     if (newTab) {
       window.open(`/sealed?q=${encodeURIComponent(s.name)}`, "_blank", "noopener");
       return;
@@ -563,12 +571,17 @@ export function SearchBar({
   // cap the row COUNT per breakpoint rather than capping the panel's height
   // and letting it scroll. Cards/trending come first (the higher-intent
   // signal), sealed/recent fill whatever budget is left.
-  const visibleResults = useMemo(() => results.slice(0, suggestionCap), [results, suggestionCap]);
-  const visibleSealed = useMemo(() => sealed.slice(0, Math.max(0, suggestionCap - visibleResults.length)), [sealed, suggestionCap, visibleResults.length]);
+  // A set or sealed-type query: the set's case and box lead, above the cards (boxes and cases plan W3).
+  const leadSealed = useMemo(() => sealed.slice(0, sealedLead), [sealed, sealedLead]);
+  const visibleResults = useMemo(() => results.slice(0, Math.max(0, suggestionCap - leadSealed.length)), [results, suggestionCap, leadSealed.length]);
+  const visibleSealed = useMemo(() => sealed.slice(leadSealed.length, leadSealed.length + Math.max(0, suggestionCap - leadSealed.length - visibleResults.length)), [sealed, leadSealed.length, suggestionCap, visibleResults.length]);
+  useEffect(() => {
+    if (leadSealed.length) trackEvent("search_sealed", { k: "seen" });
+  }, [leadSealed]);
   const visibleTrending = useMemo(() => (trendingCards ?? []).slice(0, suggestionCap), [trendingCards, suggestionCap]);
   const visibleRecent = useMemo(() => recentSearches.slice(0, Math.max(0, suggestionCap - visibleTrending.length)), [recentSearches, suggestionCap, visibleTrending.length]);
 
-  const suggestionCount = isZeroState ? visibleTrending.length + visibleRecent.length : visibleResults.length + visibleSealed.length;
+  const suggestionCount = isZeroState ? visibleTrending.length + visibleRecent.length : leadSealed.length + visibleResults.length + visibleSealed.length;
   // Zero-state only opens when there's actually something to show (trending
   // and/or recent) — an empty dropdown flashing open on focus with nothing in
   // it would be worse than not opening at all. Query-state always opens once
@@ -587,11 +600,60 @@ export function SearchBar({
       if (ri < visibleRecent.length) return { kind: "recent" as const, term: visibleRecent[ri], rank: activeIndex + 1 };
       return null;
     }
-    if (activeIndex < visibleResults.length) return { kind: "card" as const, card: visibleResults[activeIndex], rank: activeIndex + 1 };
-    const si = activeIndex - visibleResults.length;
+    if (activeIndex < leadSealed.length) return { kind: "sealed" as const, sealed: leadSealed[activeIndex], rank: activeIndex + 1 };
+    const ci = activeIndex - leadSealed.length;
+    if (ci < visibleResults.length) return { kind: "card" as const, card: visibleResults[ci], rank: activeIndex + 1 };
+    const si = ci - visibleResults.length;
     if (si < visibleSealed.length) return { kind: "sealed" as const, sealed: visibleSealed[si], rank: activeIndex + 1 };
     return null;
-  }, [activeIndex, isZeroState, visibleTrending, visibleRecent, visibleResults, visibleSealed]);
+  }, [activeIndex, isZeroState, visibleTrending, visibleRecent, leadSealed, visibleResults, visibleSealed]);
+
+  // One sealed suggestion row (the lead "Boxes and cases" block and the "Sealed products" block share it).
+  function renderSealedRow(s: SealedResult, idx: number) {
+    const active = activeIndex === idx;
+    return (
+                      <li key={s.groupKey} role="presentation" data-place={idx < leadSealed.length ? "search-sealed" : undefined}>
+                        <Link
+                          id={optionId(idx)}
+                          role="option"
+                          aria-selected={active}
+                          tabIndex={-1}
+                          href={`/sealed?q=${encodeURIComponent(s.name)}`}
+                          onClick={(e) => {
+                            // Continues the card list's rank rather than restarting
+                            // at 1 — see the comment on the card suggestions above.
+                            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                              trackEvent("search_suggestion_selected", { suggestion_rank: idx + 1, result_type: "sealed", query: trimmed, variant });
+                              return;
+                            }
+                            e.preventDefault();
+                            activateSealed(s, idx + 1, false);
+                          }}
+                          className={rowCls(active)}
+                        >
+                          <div className="grid h-12 w-9 shrink-0 place-items-center overflow-hidden rounded bg-ink-900">
+                            {s.imageUrl ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img src={s.imageUrl} alt={s.name} aria-hidden="true" className="h-full w-full object-contain" loading="lazy" decoding="async" />
+                            ) : (
+                              <span className="text-[8px] font-semibold text-slate-600">SEALED</span>
+                            )}
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="truncate text-sm font-semibold text-white">
+                              <HighlightedLabel label={s.name} query={trimmed} />
+                            </div>
+                            <div className="text-xs text-slate-500">
+                              {s.productType}{s.setCode ? ` · ${s.setCode}` : ""}
+                            </div>
+                          </div>
+                          <div className="shrink-0 text-sm font-bold text-accent">
+                            {s.lowestPriceCents != null ? formatMoney(s.lowestPriceCents, sealedCurrency ?? countryCurrency) : "—"}
+                          </div>
+                        </Link>
+                      </li>
+                    );
+  }
 
   // The arrowed-to suggestion's plain text copies into the field so the
   // visitor can keep editing from it — the underlying `value` (what's
@@ -996,7 +1058,14 @@ export function SearchBar({
               className="overflow-y-auto overscroll-contain py-1"
               style={{ maxHeight: dropdownMaxHeight }}
             >
-              {visibleResults.map((r, i) => {
+              {leadSealed.length > 0 && (
+                <li className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500" role="presentation">
+                  Boxes and cases
+                </li>
+              )}
+              {leadSealed.map((s, idx) => renderSealedRow(s, idx))}
+              {visibleResults.map((r, j) => {
+                const i = leadSealed.length + j;
                 const active = activeIndex === i;
                 return (
                   <li key={r.id} role="presentation">
@@ -1046,52 +1115,7 @@ export function SearchBar({
                   <li className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500" role="presentation">
                     Sealed products
                   </li>
-                  {visibleSealed.map((s, i) => {
-                    const idx = visibleResults.length + i;
-                    const active = activeIndex === idx;
-                    return (
-                      <li key={s.groupKey} role="presentation">
-                        <Link
-                          id={optionId(idx)}
-                          role="option"
-                          aria-selected={active}
-                          tabIndex={-1}
-                          href={`/sealed?q=${encodeURIComponent(s.name)}`}
-                          onClick={(e) => {
-                            // Continues the card list's rank rather than restarting
-                            // at 1 — see the comment on the card suggestions above.
-                            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
-                              trackEvent("search_suggestion_selected", { suggestion_rank: idx + 1, result_type: "sealed", query: trimmed, variant });
-                              return;
-                            }
-                            e.preventDefault();
-                            activateSealed(s, idx + 1, false);
-                          }}
-                          className={rowCls(active)}
-                        >
-                          <div className="grid h-12 w-9 shrink-0 place-items-center overflow-hidden rounded bg-ink-900">
-                            {s.imageUrl ? (
-                              // eslint-disable-next-line @next/next/no-img-element
-                              <img src={s.imageUrl} alt={s.name} aria-hidden="true" className="h-full w-full object-contain" loading="lazy" decoding="async" />
-                            ) : (
-                              <span className="text-[8px] font-semibold text-slate-600">SEALED</span>
-                            )}
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <div className="truncate text-sm font-semibold text-white">
-                              <HighlightedLabel label={s.name} query={trimmed} />
-                            </div>
-                            <div className="text-xs text-slate-500">
-                              {s.productType}{s.setCode ? ` · ${s.setCode}` : ""}
-                            </div>
-                          </div>
-                          <div className="shrink-0 text-sm font-bold text-accent">
-                            {s.lowestPriceCents != null ? formatMoney(s.lowestPriceCents, sealedCurrency ?? countryCurrency) : "—"}
-                          </div>
-                        </Link>
-                      </li>
-                    );
-                  })}
+                  {visibleSealed.map((s, i) => renderSealedRow(s, leadSealed.length + visibleResults.length + i))}
                 </>
               )}
 

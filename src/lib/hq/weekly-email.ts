@@ -65,6 +65,8 @@ export interface WeeklyInput {
   abTests?: readonly string[];
   /** The A/B programme (lib/earnings/experiments.ts experimentLines), or empty. */
   experiments?: readonly string[];
+  /** Ad placements: views, buy clicks, click rate, the remove rule (lib/earnings/placements.ts placementLines), or empty. */
+  placements?: readonly string[];
   /** Visitors from AI assistants per site, this week vs last (lib/analytics/ai-referrals.ts aiReferralLines), or empty. */
   ai?: readonly string[];
   /** Bing, every site (lib/hq/bing.ts bingLines), or empty. */
@@ -261,6 +263,11 @@ export function buildWeeklyEmail(x: WeeklyInput): { subject: string; html: strin
   if (xpLines.length) {
     inner += `<tr><td style="${h}">A/B programme: revenue, growth, retention</td></tr>`;
     inner += `<tr><td style="padding:2px 32px;font-size:13px;line-height:1.55;color:#b8c0cc">${xpLines.map((l) => `<div style="margin:3px 0${l.startsWith("  ") ? ";padding-left:14px;color:#8d97a8" : ""}">${esc(l.trim())}</div>`).join("")}</td></tr>`;
+  }
+  const placeLines = x.placements ?? [];
+  if (placeLines.length) {
+    inner += `<tr><td style="${h}">Placements: views, buy clicks, click rate</td></tr>`;
+    inner += `<tr><td style="padding:2px 32px;font-size:13px;line-height:1.55;color:#b8c0cc">${placeLines.map((l) => `<div style="margin:3px 0${l.startsWith("  ") ? ";padding-left:14px;color:#8d97a8" : l.startsWith("RED ") ? ";color:#f87171" : ""}">${esc(l.trim())}</div>`).join("")}</td></tr>`;
   }
   const abLines = x.abTests ?? [];
   if (abLines.length) {

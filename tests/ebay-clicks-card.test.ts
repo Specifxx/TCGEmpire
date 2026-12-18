@@ -105,7 +105,7 @@ test("the one block is still an ad: labelled, and shown to Premium members too",
   assert.match(inline, /if \(data === null\) return null;/);
   assert.doesNotMatch(inline, /adFree/, "Premium sees all ads (owner, 2026-12-02): no ad-free gate here");
   assert.match(inline, />Ad<\/span>/, "keeps its Ad label");
-  assert.match(inline, /data-ad=""/);
+  assert.match(inline, /data-ad="[a-z-]*"/);
   const zone = read("src/components/InlineAdsZone.tsx");
   assert.match(zone, /if \(!adBlockAllowed\(pathname\) \|\| !inlineAdsAllowed\(pathname\)\) return null;/);
   assert.doesNotMatch(zone, /adFree/, "Premium sees all ads (owner, 2026-12-02): no ad-free gate here");
