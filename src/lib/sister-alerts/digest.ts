@@ -24,6 +24,7 @@ import { fetchFeed as realFetchFeed, feedIsFresh, type AlertFeed } from "./feed"
 import { button, tcgplayerSaleLine, discordLine, discordText, sisterGiveawayLine, feedbackAsk, fromFor, money, REGION_LABEL, serviceUrl, shell, senderOf, siteLink, type BuiltMail } from "./email";
 import { SISTER_ALERT_SITES, SISTER_REGIONS, sisterSite, type SisterAlertSite, type SisterRegion } from "./sites";
 import { claimMailSlot, mailLane, SISTER_DAILY_MAIL_CAP } from "./mail-cap";
+import { caseCount } from "../sealed-rank";
 
 /** An edition is rebuilt this long after the last one (a little under a week: the cron runs at a fixed hour). Since 2026-12-14
  *  it is the gap the WEEKEND rule below waits for at least, unless a pinned edition came in between (EDITION_MIN_GAP_MS). */
@@ -139,6 +140,74 @@ export function computeDrops(previous: PriceSnapshot, feed: Pick<AlertFeed, "ite
   return out;
 }
 
+/**
+ * BOXES AND CASES THIS WEEK (owner, 2026-12-18: "boxes and cases everywhere"; plan W9). Up to three sealed cases per region, each
+ * a feed item that a box names as its case (`c`), priced in the region this week, with last week's price beside it when the
+ * edition has one. Biggest fall first, then the dearest. Stored with the edition's drops under CASES_KEY (readDrops skips any key
+ * that is not a region), so no new column and no new send: the block rides an email that already goes out. Links go to the site's
+ * own case page (no eBay link in email), utm placement `email-case`. The box count, and so the price a box, only from the case's
+ * own name (caseCount), never guessed.
+ */
+export const CASES_KEY = "_cases";
+export const MAX_CASES = 3;
+export interface CaseRow {
+  id: string;
+  n: string;
+  u: string;
+  now: number;
+  was: number | null;
+}
+export type CasesByRegion = Partial<Record<SisterRegion, CaseRow[]>>;
+
+export function computeCases(previous: PriceSnapshot | null, feed: Pick<AlertFeed, "items">): CasesByRegion {
+  const caseIds = new Set<string>();
+  for (const it of Object.values(feed.items)) if (it.c && feed.items[it.c]) caseIds.add(it.c);
+  const out: CasesByRegion = {};
+  for (const region of SISTER_REGIONS) {
+    const list: (CaseRow & { fall: number })[] = [];
+    for (const id of caseIds) {
+      const it = feed.items[id]!;
+      const now = it.p[region];
+      if (now == null || now < MIN_PRICE_CENTS) continue;
+      const was = previous?.[id]?.[region] ?? null;
+      list.push({ id, n: it.n, u: it.u, now, was, fall: was ? (was - now) / was : 0 });
+    }
+    list.sort((a, b) => b.fall - a.fall || b.now - a.now || a.id.localeCompare(b.id));
+    if (list.length) out[region] = list.slice(0, MAX_CASES).map(({ fall: _fall, ...c }) => c);
+  }
+  return out;
+}
+
+export function readCases(raw: unknown, region: SisterRegion): CaseRow[] {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return [];
+  const all = (raw as Record<string, unknown>)[CASES_KEY];
+  if (!all || typeof all !== "object" || Array.isArray(all)) return [];
+  const list = (all as Record<string, unknown>)[region];
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter((c): c is CaseRow => !!c && typeof c === "object" && typeof c.id === "string" && typeof c.n === "string" && typeof c.u === "string" && c.u.startsWith("/") && isCents(c.now) && (c.was === null || isCents(c.was)))
+    .slice(0, MAX_CASES);
+}
+
+function caseFacts(c: CaseRow, region: SisterRegion): string {
+  const count = caseCount(c.n);
+  const per = count ? ` (≈ ${money(Math.floor(c.now / count), region)} a box, ${count} boxes)` : "";
+  const pct = c.was ? Math.round(((c.now - c.was) / c.was) * 100) : null;
+  const week = pct == null || pct === 0 ? "" : pct < 0 ? ` · down ${-pct}% this week` : ` · up ${pct}% this week`;
+  return `${money(c.now, region)}${per}${week}`;
+}
+
+export function casesBlock(siteKey: string, region: SisterRegion, cases: CaseRow[]): { html: string; text: string } {
+  const site = sisterSite(siteKey);
+  if (!site || !cases.length) return { html: "", text: "" };
+  const rows = cases
+    .map((c) => `<div style="margin-top:6px"><a href="${escapeHtml(siteLink(site, c.u, "email-case", region))}" style="color:#111827;font-weight:700;text-decoration:none">${escapeHtml(c.n)}</a><br/><span style="color:#374151">${escapeHtml(caseFacts(c, region))}</span></div>`)
+    .join("");
+  const html = `<tr><td style="padding:8px 28px 2px"><div style="border:1px solid #e5e7eb;border-radius:10px;padding:11px 14px;font-size:14px;line-height:1.5"><div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6b7280">Boxes and cases this week</div>${rows}</div></td></tr>`;
+  const text = ["Boxes and cases this week:", ...cases.map((c) => `${c.n}: ${caseFacts(c, region)}\n${siteLink(site, c.u, "email-case", region)}`)].join("\n");
+  return { html, text };
+}
+
 export const editionId = (now: Date) => now.toISOString().slice(0, 10);
 
 /**
@@ -169,7 +238,7 @@ export function editionDue(builtAt: Date | null, now: Date): boolean {
 const pctOff = (d: Drop) => Math.round(((d.was - d.now) / d.was) * 100);
 
 /** One subscriber's weekly email: the site's biggest drops in their region, each linking to the site's own page. */
-export function buildDigestEmail(siteKey: string, region: SisterRegion, drops: Drop[], token: string, occasion: string | null = null, now: Date = new Date()): BuiltMail {
+export function buildDigestEmail(siteKey: string, region: SisterRegion, drops: Drop[], token: string, occasion: string | null = null, now: Date = new Date(), cases: CaseRow[] = []): BuiltMail {
   const site = sisterSite(siteKey)!;
   const rows = drops.slice(0, MAX_DROPS);
   const top = rows[0]!;
@@ -192,6 +261,7 @@ export function buildDigestEmail(siteKey: string, region: SisterRegion, drops: D
   const saleHtml = sale
     ? `<tr><td style="padding:8px 28px 2px"><div style="border:1px solid #e5e7eb;border-radius:10px;padding:11px 14px;font-size:14px;line-height:1.5;color:#374151">${sale.html.replace(/<br\/>$/, "")}</div></td></tr>`
     : "";
+  const kases = casesBlock(site.key, region, cases);
   const note = `<tr><td style="padding:10px 28px 16px;font-size:12px;line-height:1.6;color:#6b7280">Each price is the lowest in-stock price at ${REGION_LABEL[region]} stores we compare, this week against last week, before postage. Stores change prices quickly, so check before you buy.<br/>${feedbackAsk(site, "weekly-drops")}</td></tr>`;
   const stop = `${serviceUrl("manage", token, site)}&stop=${encodeURIComponent(`digest:${site.key}`)}`;
   const footer = `<tr><td style="padding:14px 28px 22px;border-top:1px solid #e5e7eb;font-size:12px;line-height:1.6;color:#6b7280">You're getting this because you asked ${escapeHtml(site.name)} for its weekly biggest price drops. <a href="${escapeHtml(stop)}" style="color:#4b5563">Stop the weekly email</a> · <a href="${escapeHtml(serviceUrl("manage", token, site))}" style="color:#4b5563">Manage your emails</a><br/>${sisterGiveawayLine(site.key)?.html ?? ""}${discordLine(site.key)}Sent by ${senderOf(site)}.</td></tr>`;
@@ -201,6 +271,7 @@ export function buildDigestEmail(siteKey: string, region: SisterRegion, drops: D
     ...rows.map((d) => `${d.n}: ${money(d.now, region)} (was ${money(d.was, region)}, down ${pctOff(d)}%)\n${siteLink(site, d.u, "weekly-drops", region)}`),
     "",
     ...(sale ? [sale.text, ""] : []),
+    ...(kases.text ? [kases.text, ""] : []),
     `Lowest in-stock price at ${REGION_LABEL[region]} stores, this week against last week, before postage.`,
     `What would make ${site.name} better? Tell us in a sentence: ${siteLink(site, "/feedback", "weekly-drops", region)}`,
     `Stop the weekly email: ${stop}`,
@@ -210,7 +281,7 @@ export function buildDigestEmail(siteKey: string, region: SisterRegion, drops: D
     MAILING_ADDRESS,
   ].join("\n");
   const heading = `${rows.length} biggest price drops this week`;
-  return { subject, html: shell(site, heading, items + cta + saleHtml + note, footer, `${top.n}: ${money(top.now, region)}, down ${pctOff(top)}%`), text };
+  return { subject, html: shell(site, heading, items + cta + saleHtml + kases.html + note, footer, `${top.n}: ${money(top.now, region)}, down ${pctOff(top)}%`), text };
 }
 
 /** RFC 8058 one-click unsubscribe for the weekly email: stops that site's digest only. */
@@ -278,7 +349,8 @@ export async function runSisterDigest(deps: DigestDeps): Promise<DigestSummary> 
       if (!feedIsFresh(feed, now)) throw new Error(`feed generated ${feed.generatedAt}`);
       const prev = ed ? readSnapshot((await db.sisterDigestEdition.findUnique({ where: { site: site.key }, select: { prices: true } }))?.prices) : null;
       const drops = prev ? computeDrops(prev, feed) : {};
-      const row = { edition: editionId(now), builtAt: now, prices: snapshotOf(feed) as PrismaNS.InputJsonObject, drops: drops as PrismaNS.InputJsonObject };
+      const stored = { ...drops, [CASES_KEY]: computeCases(prev, feed) };
+      const row = { edition: editionId(now), builtAt: now, prices: snapshotOf(feed) as PrismaNS.InputJsonObject, drops: stored as unknown as PrismaNS.InputJsonObject };
       if (!dryRun) await db.sisterDigestEdition.upsert({ where: { site: site.key }, create: { site: site.key, ...row }, update: row });
       edOf.set(site.key, { site: site.key, edition: row.edition, builtAt: now });
       summary.sites[site.key] = { subscribers: count, edition: prev ? "built" : "first", drops: Object.values(drops).reduce((n, l) => n + (l?.length ?? 0), 0) };
@@ -289,6 +361,7 @@ export async function runSisterDigest(deps: DigestDeps): Promise<DigestSummary> 
 
   // 3. Send each fresh edition once per subscriber, inside the digest's share of the daily cap.
   const dropsCache = new Map<string, DropsByRegion>();
+  const casesRaw = new Map<string, unknown>();
   // Per lane (mail-cap.ts): DexCompare's own counter running out never stops the shared one, or the reverse.
   const capped = new Set<string>();
   for (const s of live) {
@@ -297,6 +370,7 @@ export async function runSisterDigest(deps: DigestDeps): Promise<DigestSummary> 
     if (!dropsCache.has(s.site)) {
       const row = await db.sisterDigestEdition.findUnique({ where: { site: s.site }, select: { drops: true } });
       dropsCache.set(s.site, readDrops(row?.drops));
+      casesRaw.set(s.site, row?.drops);
     }
     const drops = dropsCache.get(s.site)![s.region as SisterRegion] ?? [];
     if (drops.length < MIN_DROPS) {
@@ -318,7 +392,7 @@ export async function runSisterDigest(deps: DigestDeps): Promise<DigestSummary> 
     }
     const site = sisterSite(s.site)!;
     const token = tokenOf.get(s.email)!;
-    const mail = buildDigestEmail(site.key, s.region as SisterRegion, drops, token, editionOccasion(ed.builtAt));
+    const mail = buildDigestEmail(site.key, s.region as SisterRegion, drops, token, editionOccasion(ed.builtAt), now, readCases(casesRaw.get(s.site), s.region as SisterRegion));
     const ok = await send(s.email, mail.subject, mail.html, { text: mail.text, headers: digestUnsubscribeHeaders(token, site.key), from: fromFor(site) }, site.key);
     if (ok) {
       summary.emailed += 1;
