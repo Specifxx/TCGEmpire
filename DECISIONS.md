@@ -28917,3 +28917,13 @@ of the side rails as a "Featured · <sponsor>" tile for a store's or brand's own
 its dates, links https only, never Amazon, never changes price order and never claims "cheapest"; it takes one TCGplayer tile's place.
 Its price is the owner's call (one decision card on 18 Dec; recommendation: free inside Gold for the 11 companies pitched, US$99 per
 site per four weeks alone). Rift's rails first; the Dex, MTG and TCG Prices rails get the same entry when the first sponsor is placed.
+
+## 2026-12-18: The case line under a booster box's prices (boxes and cases programme, W2)
+
+Owner, 18 Dec: "boxes and cases everywhere". A booster box page whose set's case has a US TCGplayer row gets ONE quiet line under
+the price list from 2 Jan 2027 (`components/CaseLine.tsx`): "Case of N: US$X at TCGplayer (≈ US$Y a box) · Ad", or the case's
+name when its title states no count (`caseCount`, never guessed). US$ because TCGplayer sells in US$ only, so the server HTML is
+the same for every market. It is `bx-only`: the programme's 20% holdout never sees it and the 16 Jan read (`bx-rc`) measures it;
+no separate A/B (the same line is the cm1 A/B on Dex and MTG). OutboundLink surface `case_line`, placement `case-line`, tier
+`case`; never the cheapest, never JSON-LD, an alert or a feed. Remove (plan section 10): paid clicks per visitor not up in the on
+arm, or buy clicks down, by 16 Jan.
