@@ -2,10 +2,12 @@
 // round, the last-day call and each winner once. Reads the PUBLIC winners list from riftcompare.com (no database here). Never pings.
 // Deletes only by hand: REPOST=1 removes the bot's own round posts that still carry a raw tracked link (8 Dec, owner's yes), so this
 // run posts them again with named links. DRY=1 prints instead of posting. Run daily by .github/workflows/discord-giveaways.yml.
-import { GIVEAWAYS_ROOM, planRoom, type RoomMessage, type WinnerCard } from "../src/lib/discord/giveaway-room";
+import { GIVEAWAYS_ROOM, planRoom, type RoomMessage, type SharerBoard, type WinnerCard } from "../src/lib/discord/giveaway-room";
+import { GIVEAWAYS } from "../src/lib/giveaway";
 
 const API = "https://discord.com/api/v10";
 const WINNERS = "https://riftcompare.com/api/giveaway/winners";
+const SHARERS = "https://riftcompare.com/api/giveaway/sharers";
 
 async function call(token: string, method: string, p: string, body?: unknown): Promise<{ status: number; json: any }> {
   for (let tries = 0; tries < 5; tries++) {
@@ -43,6 +45,17 @@ async function winners(): Promise<WinnerCard[]> {
   }
 }
 
+async function sharers(): Promise<SharerBoard | null> {
+  try {
+    const r = await fetch(SHARERS, { signal: AbortSignal.timeout(30_000), headers: { "user-agent": "CompareEmpireBot/1.0 (+https://riftcompare.com)" } });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return (await r.json()) as SharerBoard;
+  } catch (e) {
+    console.log(`giveaways room: top sharers unreadable (${String(e)}), board shows none`);
+    return null;
+  }
+}
+
 async function main() {
   const token = process.env.DISCORD_BOT_TOKEN?.trim();
   const dry = process.env.DRY === "1";
@@ -62,7 +75,7 @@ async function main() {
     const gone = new Set(stale.map((m) => m.id));
     recent = recent.filter((m) => !gone.has(m.id));
   }
-  const plan = planRoom(recent, botId, await winners(), new Date());
+  const plan = planRoom(recent, botId, await winners(), new Date(), GIVEAWAYS, await sharers());
   console.log(`giveaways room: ${plan.posts.length} to post, board ${plan.board.edit ? "edit" : "new"}`);
   if (dry) {
     console.log(`[board]\n${plan.board.content}\n`);

@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { isGiveawayTeamEmail } from "@/lib/admin-emails";
 import { prisma } from "@/lib/db";
-import { GIVEAWAYS, GIVEAWAY_SITES, giveawayState, giveawayFunnel, sydneyDay, sitePath, MAX_REFERRALS } from "@/lib/giveaway";
-import { giveawayEntrants, type Entrant } from "@/lib/giveaway-server";
+import { GIVEAWAYS, GIVEAWAY_SITES, giveawayState, giveawayFunnel, sydneyDay, sydneyMonth, sitePath, MAX_REFERRALS } from "@/lib/giveaway";
+import { giveawayEntrants, topSharers, type Entrant } from "@/lib/giveaway-server";
 import { GiveawayAdminAction } from "@/components/giveaway/GiveawayAdminAction";
 import { GiveawayProofAction } from "@/components/giveaway/GiveawayProofAction";
 import { adminWinnerRows } from "@/lib/giveaway-proof";
@@ -52,6 +52,7 @@ export default async function GiveawayAdminPage() {
     <main className="mx-auto max-w-5xl px-4 py-6 sm:py-8">
       <h1 className="text-2xl font-bold">Giveaways</h1>
       <WinnerProofs rows={await adminWinnerRows().catch(() => [])} />
+      <TopSharers now={now} />
       {sections.map(({ g, state, rows, draws, claim, shares }) => {
         const valid = rows?.filter((r) => !r.admin) ?? [];
         const entries = valid.reduce((s, r) => s + r.weight, 0);
@@ -272,6 +273,35 @@ function WinnerProofs({ rows }: { rows: Awaited<ReturnType<typeof adminWinnerRow
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+// Top sharer of the month (lib/giveaway.ts SHARER_PRIZE): this month and last month, top 10 with account ids, so the team can email
+// last month's winner within 7 days and post the pack. Check the winner's friends look real before posting.
+async function TopSharers({ now }: { now: Date }) {
+  const last = new Date(sydneyMonth(now).start.getTime() - 86_400_000);
+  const months = await Promise.all([now, last].map((d) => topSharers(isGiveawayTeamEmail, d, { limit: 10, withIds: true }).catch(() => null)));
+  return (
+    <section className="mt-6 rounded-xl border border-white/10 p-4 text-sm">
+      <h2 className="font-semibold">Top sharer of the month</h2>
+      {months.map((m, k) =>
+        m ? (
+          <div key={k} className="mt-2">
+            <p className="opacity-80">
+              {m.month} {k === 0 ? "(so far)" : "(email the winner within 7 days of the month's end)"}
+              {!m.started && " · not started"}
+            </p>
+            <ol className="ml-5 list-decimal">
+              {m.top.map((t) => (
+                <li key={t.userId}>
+                  {t.name} · {t.friends} new member{t.friends === 1 ? "" : "s"} · <code>{t.userId}</code>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ) : null,
+      )}
     </section>
   );
 }
