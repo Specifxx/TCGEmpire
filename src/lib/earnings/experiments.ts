@@ -60,6 +60,10 @@ export interface Experiment {
   /** No holdout (owner, 2026-12-18: "can we not do half and half?"): every visitor gets arms[1]; the line prints that arm's rates per
    *  goal and this baseline note, and no rule calls a winner: the before/after read is made by hand against the baseline. */
   beforeAfter?: string;
+  /** A Premium test (lib/premium-ab.ts) that sends each stage as its OWN event with one property, pk = "<prefix>-<arm>" (pab_seen,
+   *  premium_checkout_started), instead of one event with k. The reader asks each stage's event by eventData/pk and files the
+   *  counts under `event` as "<arm>:<stage>", so the rule below reads it like any other test (Premium plan A27, 2026-12-18). */
+  pkEvents?: { prefix: string; stages: Record<string, string> };
 }
 
 export const SEQ_EARLY_P = 0.005;
@@ -70,6 +74,11 @@ export const SEQ_MIN_HITS = 100;
 export const BACK_DAYS = 14;
 
 export const EXPERIMENTS: readonly Experiment[] = [
+  // P2 (Premium team): the upgrade pop-up opens on Annual (b) or Monthly (a), 7 to 20 Dec (lib/premium-ab.ts PAB2). Its read had
+  // waited on a browser since 3 Dec; this line reads it from Vercel's API like every other test (action A27, call 21 Dec).
+  // P4 (Premium team, action A27): a new account's welcome toast offers the Day Pass (b) or today's setup link (a), 21 to 27 Dec.
+  { id: "pab3", area: "revenue", what: "Rift welcome toast offers the US$0.99 Day Pass (b) vs the setup link (a)", sites: ["rc"], event: "pab3", kit: false, arms: ["a", "b"], seen: "seen", goals: ["checkout"], from: "2026-12-21", to: "2026-12-27", pkEvents: { prefix: "pab3", stages: { seen: "pab_seen", checkout: "premium_checkout_started" } } },
+  { id: "pab2", area: "revenue", what: "Rift upgrade pop-up opens on Annual (b) vs Monthly (a)", sites: ["rc"], event: "pab2", kit: false, arms: ["a", "b"], seen: "seen", goals: ["checkout"], from: "2026-12-07", to: "2026-12-20", pkEvents: { prefix: "pab2", stages: { seen: "pab_seen", checkout: "premium_checkout_started" } } },
   // The test kit's first wave (lib/xp.ts, DECISIONS.md "The test kit", 2026-12-03).
   { id: "r1", area: "revenue", what: '"Also on TCGplayer" (Ad) under the best-price card when the best store pays nothing', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["paid", "tcg", "buy"], from: "2026-12-08", to: "2026-12-21" },
   // g1, h1, c1, a1, mkt-order ended 10 Dec 2026 (owner, focus plan 11 Dec): g1 and h1 past their guardrails, the rest unreadable.
@@ -338,6 +347,7 @@ export async function refreshExperiments(today: string): Promise<ExperimentsData
   const want = new Map<string, { site: string; event: string; since: string; until: string; ids: Set<string> | null }>();
   for (const x of live)
     for (const site of x.sites) {
+      if (x.pkEvents) continue; // asked below, one query per stage event
       const until = readUntil(x) < today ? readUntil(x) : today;
       if (x.kit) {
         const key = `${site}|${x.event}|${x.from}|${until}`;
@@ -366,10 +376,34 @@ export async function refreshExperiments(today: string): Promise<ExperimentsData
         for (const [k, v] of Object.entries(found)) into[k] = (into[k] ?? 0) + v;
       }),
     );
+    // The Premium tests' separate stage events (pkEvents above).
+    for (const x of live.filter((t) => t.pkEvents)) {
+      const until = readUntil(x) < today ? readUntil(x) : today;
+      for (const site of x.sites) {
+        const into = (base.counts[`${site}|${x.event}`] ??= {});
+        for (const [stage, event] of Object.entries(x.pkEvents!.stages)) {
+          for (const p of projects.filter((q) => q.site === site)) {
+            const m = valueCounts(
+              await get("/v1/query/web-analytics/events/aggregate", { teamId: cred.team, projectId: p.id, since: x.from, until, by: "eventData/pk", limit: "100", filter: `eventName eq '${event}'` }, cred.token),
+            );
+            for (const [k, v] of m) {
+              const arm = pkArm(k, x.pkEvents!.prefix);
+              if (arm) into[`${arm}:${stage}`] = (into[`${arm}:${stage}`] ?? 0) + v;
+            }
+          }
+        }
+      }
+    }
     return base;
   } catch (e) {
     return { ...base, status: "error", detail: e instanceof Error ? scrubSecrets(e.message).slice(0, 200) : "Request failed" };
   }
+}
+
+/** "pab2-b" with prefix "pab2" → "b"; anything else → null. Pure. */
+export function pkArm(value: string, prefix: string): string | null {
+  const m = new RegExp(`^${prefix}-([a-z])$`).exec(value ?? "");
+  return m ? m[1] : null;
 }
 
 const todayUtc = () => new Date().toISOString().slice(0, 10);

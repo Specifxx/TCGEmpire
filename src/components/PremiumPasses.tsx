@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import type { PassOffer } from "@/lib/premium-pass";
+import { trackEvent } from "@/lib/analytics";
+import { pabKey } from "@/lib/premium-ab";
 
 // The one-off passes on /premium (owner, 2026-12-11; lib/premium-pass.ts): Day, Week and Month, charged once, never renewed.
 // The server decides what is offered (none for a subscriber) and passes it in; a signed-out visitor signs in first and
@@ -17,6 +19,8 @@ function usePassBuy(signedIn: boolean, back: string) {
     }
     setBusy(kind);
     setNote("");
+    // A pass checkout is a Premium checkout start too (2026-12-18): it sent no event before, so the funnel never saw it.
+    trackEvent("premium_checkout_started", { plan: `pass-${kind}`, source: "pass", pk: pabKey() });
     try {
       const r = await fetch("/api/premium/pass", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pass: kind }) });
       const j = (await r.json().catch(() => ({}))) as { url?: string; error?: string };

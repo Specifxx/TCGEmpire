@@ -12,6 +12,7 @@ import type { Country } from "@/lib/country";
 import { PENDING_WATCH_KEY } from "@/lib/signup-source-shared";
 import { markSignupSession } from "@/lib/signup-session";
 import { Toast } from "./ui/Toast";
+import { PAB3, pabCurrent, pabEnsureArm, pabKey } from "@/lib/premium-ab";
 
 // Fires the sign_up analytics event for a BRAND-NEW account.
 //
@@ -31,6 +32,9 @@ import { Toast } from "./ui/Toast";
 // in the app router — callers just mount <SignupWelcome />.
 const WELCOME_FREE = "Your free account is ready.";
 const WELCOME_FREE_WEEK = "Your account is ready, with 7 days of Premium free.";
+// P4 arm B (lib/premium-ab.ts PAB3, 21-28 Dec 2026): the one-off Day Pass in place of the setup link. Never a trial.
+export const WELCOME_PASS = "Your free account is ready. Want every tool for a day? A Day Pass is US$0.99 and never renews.";
+export const WELCOME_PASS_HREF = "/premium?tab=passes&src=welcome";
 
 function SignupWelcomeInner() {
   const searchParams = useSearchParams();
@@ -65,11 +69,19 @@ function SignupWelcomeInner() {
     // what they were doing. On /dashboard the page itself says it.
     if (pathname !== "/dashboard") {
       welcomed.current = true;
-      setToast(WELCOME_FREE);
-      setToastAction({ href: "/dashboard", label: "Get set up →" });
+      // P4 (PAB3): both arms send the exposure when the toast shows; B offers the Day Pass.
+      const p4 = pabCurrent()?.key === PAB3.key ? pabEnsureArm() : null;
+      if (p4) trackEvent("pab_seen", { pk: pabKey() });
+      if (p4 === "b") {
+        setToast(WELCOME_PASS);
+        setToastAction({ href: WELCOME_PASS_HREF, label: "See passes →" });
+      } else {
+        setToast(WELCOME_FREE);
+        setToastAction({ href: "/dashboard", label: "Get set up →" });
+      }
       setTimeout(() => {
-        setToast((t) => (t === WELCOME_FREE || t === WELCOME_FREE_WEEK ? null : t));
-      }, 8000);
+        setToast((t) => (t === WELCOME_FREE || t === WELCOME_FREE_WEEK || t === WELCOME_PASS ? null : t));
+      }, p4 === "b" ? 12000 : 8000);
     }
     // ?welcome= is set by the OAuth callback for a NEW account only, so this
     // is first-login-only by construction.

@@ -25,8 +25,14 @@
 // with pk per pab_seen visitor (pab_seen fires when the dialog opens to sell),
 // second read: plan mix and cash, since Annual is paid up front.
 
+//
+// pab3 (P4, 21-28 Dec; action A27): the welcome toast a NEW account sees when it lands back on its page. A is today's toast
+// ("Your free account is ready" + "Get set up"); B offers the one-off Day Pass instead (US$0.99, never renews; no trial, Bill's
+// 11 Dec rule). 9 of the 13 paying members on 15 Dec subscribed on the day they made their account. Exposure: pab_seen {pk} when
+// the toast shows (SignupWelcome). Goal: premium_checkout_started with pk, which a pass checkout now sends too (PremiumPasses).
+
 export interface PabTest {
-  key: "pab1" | "pab2";
+  key: "pab1" | "pab2" | "pab3";
   start: number;
   end: number;
 }
@@ -43,8 +49,14 @@ export const PAB2: PabTest = {
   end: Date.UTC(2026, 11, 21), // Mon 21 Dec 2026 00:00 UTC (second week, 13 Dec: the read waits on a browser)
 };
 
+export const PAB3: PabTest = {
+  key: "pab3",
+  start: Date.UTC(2026, 11, 21), // Mon 21 Dec 2026 00:00 UTC
+  end: Date.UTC(2026, 11, 28), // Mon 28 Dec 2026 00:00 UTC
+};
+
 /** Every /premium test, in order. Windows never overlap (tests/premium-ab.test.ts). */
-export const PAB_TESTS: readonly PabTest[] = [PAB1, PAB2];
+export const PAB_TESTS: readonly PabTest[] = [PAB1, PAB2, PAB3];
 
 export type PabArm = "a" | "b";
 
