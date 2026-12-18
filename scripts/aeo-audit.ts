@@ -234,9 +234,10 @@ function readPage(html: string, url: string, final: string) {
   const afterH1 = h1Text && text.includes(h1Text) ? text.slice(text.indexOf(h1Text) + h1Text.length) : text;
   const top = afterH1.slice(0, 1500);
   let answer: string | null = null;
+  let answerFull = "";
   let answerAge: number | null = null;
   for (const sentence of top.split(/(?<=[.!?])\s+|\s{2,}|·/)) {
-    if (PRICE.test(sentence) && DATE.test(sentence)) { answer = sentence.slice(0, 220); break; }
+    if (PRICE.test(sentence) && DATE.test(sentence)) { answer = sentence.slice(0, 220); answerFull = sentence; break; }
   }
   const dated = DATE.exec(top)?.[0] ?? null;
   if (!answer && dated && PRICE.test(top)) answer = `(price and date near the top, not in one sentence) ${dated}`;
@@ -245,7 +246,7 @@ function readPage(html: string, url: string, final: string) {
     if (d) answerAge = Math.round((Date.now() - d.getTime()) / 86_400_000);
   }
   const t = ld.flatMap(types);
-  const qHeads = [...bodyHtml.matchAll(/<h[23]\b[^>]*>([\s\S]*?)<\/h[23]>/gi)].map((m) => decode(m[1].replace(/<[^>]+>/g, " "))).filter((h) => /\?\s*$/.test(h));
+  const qHeads = [...bodyHtml.matchAll(/<(h[23]|summary|dt)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map((m) => decode(m[2].replace(/<[^>]+>/g, " "))).filter((h) => /\?\s*$/.test(h));
   const siteName = /<meta[^>]+property="og:site_name"[^>]*content="([^"]*)"/i.exec(head)?.[1] ?? null;
   const org = ld.find((n) => types(n).includes("Organization"));
   const fresh = ld.some((n) => n.dateModified || n.priceValidUntil || (n.offers && JSON.stringify(n.offers).includes("priceValidUntil")));
@@ -259,7 +260,7 @@ function readPage(html: string, url: string, final: string) {
     geo: {
       qHeads: qHeads.length, faq: t.includes("FAQPage"), freshLd: fresh, metaDesc: !!description && description.length >= 50,
       siteName: siteName ? decode(siteName) : null, orgName: org?.name ? String(org.name) : null, orgLogo: !!(org?.logo && org?.url),
-      dataset: t.includes("Dataset"), answerNamesStore: !!answer && /\bat\s+[A-Z0-9]/.test(answer),
+      dataset: t.includes("Dataset"), answerNamesStore: !!answerFull && /\d\s+(?:at|from)\s+[A-Za-z0-9]/.test(answerFull),
     },
   };
 }
