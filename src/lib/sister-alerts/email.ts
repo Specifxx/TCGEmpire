@@ -47,6 +47,9 @@ export const ON_SITE_ALERT_LINKS: ReadonlySet<string> = new Set<string>([
   "scent",
   "kaeyoung",
   "brick",
+  // FabCompare and SWUCompare (2026-12-18) ship the /account-service rewrite in their first release, so their mail links start on-site.
+  "fab",
+  "swu",
 ]);
 
 export const serviceUrl = (path: string, token: string, site?: Pick<SisterAlertSite, "key" | "url">) =>
@@ -220,7 +223,7 @@ export function fromFor(site: SisterAlertSite, env: Record<string, string | unde
 // TCGplayer's Cyber Weekend sale (owner, 2026-11-27: "capture this opportunity with TCG Player"), one labelled line in the alert and
 // weekly emails of the sites TCGplayer sells, only while the sale is on (lib/tcgplayer-cyber.ts: 9AM New York 27 Nov to 11PM 30 Nov).
 // Inside the emails people already asked for: no extra send. Never in a wargame, sports, figure, scent or K-beauty email.
-const TCGPLAYER_SISTERS = new Set(["dex", "mtg", "gundam", "lorcana", "ygo", "cyberpunk", "bandai", "tcgprices"]);
+const TCGPLAYER_SISTERS = new Set(["dex", "mtg", "gundam", "lorcana", "ygo", "cyberpunk", "bandai", "tcgprices", "fab", "swu"]);
 
 export function tcgplayerSaleLine(siteKey: string, now: Date = new Date()): { html: string; text: string; url: string } | null {
   if (!TCGPLAYER_SISTERS.has(siteKey) || cyberBannerState(now.getTime()) !== "on") return null;
