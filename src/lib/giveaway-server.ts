@@ -17,6 +17,8 @@ import {
   followed,
   igHandle,
   weightsOf,
+  CROWD_FROM,
+  crowdBonus,
   type RoundWeights,
   MAX_SHARES,
   checkinRuleOf,
@@ -167,13 +169,15 @@ export async function liveWeights(
   const sharesOf = new Map<string, { kind: string; host: string; status: string }[]>();
   for (const r of shares) sharesOf.set(r.userId, [...(sharesOf.get(r.userId) ?? []), r]);
   const now = Date.now();
+  // Crowd unlock: every entrant gets the same extra tickets once the round has enough entrants (rounds opening from CROWD_FROM).
+  const crowd = Date.parse(g.opensAt) >= Date.parse(CROWD_FROM) ? crowdBonus(users.length) : 0;
   for (const u of users) {
     const premium = !!u.premiumUntil && u.premiumUntil.getTime() > now;
     const referrals = refCount.get(u.id) ?? 0;
     const held = (watches.get(u.id) ?? 0) + (emailCount.get(u.email.toLowerCase()) ?? 0);
     const days = checkinDays.get(u.id) ?? [];
     const c = new Set(days).size;
-    const p = entryPoints({ premium, watches: held, bonusClaimed: claimed.has(u.id), checkins: c, checkinPoints: checkinPointsFor(rule, days), referrals, starReferrals: starCount.get(u.id) ?? 0, contributions: contrib.get(u.id) ?? 0, app: appOpened.has(u.id), discord: inDiscord.has(u.id), shares: sharePoints(sharesOf.get(u.id) ?? [], weights), igFollow: followed(sharesOf.get(u.id) ?? []), weights, bonusPoints: bonusPointsOf(giveawayByKey(g.key) ?? {}) });
+    const p = entryPoints({ premium, watches: held, bonusClaimed: claimed.has(u.id), checkins: c, checkinPoints: checkinPointsFor(rule, days), referrals, starReferrals: starCount.get(u.id) ?? 0, contributions: contrib.get(u.id) ?? 0, app: appOpened.has(u.id), discord: inDiscord.has(u.id), shares: sharePoints(sharesOf.get(u.id) ?? [], weights), igFollow: followed(sharesOf.get(u.id) ?? []), weights, crowd, bonusPoints: bonusPointsOf(giveawayByKey(g.key) ?? {}) });
     out.set(u.id, { ...p, weight: p.points, referrals, watches: held, checkins: c, admin: u.isAdmin || isAdminEmail(u.email) });
   }
   return out;

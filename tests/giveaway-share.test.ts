@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { checkShareUrl, entryPoints, judgeSharePage, sharePoints, LINK_POINTS, MAX_SHARES, SHARE_POINTS } from "../src/lib/giveaway";
+import { checkShareUrl, entryPoints, judgeSharePage, sharePoints,
+  ROUND_WEIGHTS, LINK_POINTS, MAX_SHARES, SHARE_POINTS } from "../src/lib/giveaway";
 import { privateAddress } from "../src/lib/giveaway-share";
 import { readFileSync } from "node:fs";
 
@@ -33,10 +34,10 @@ test("a social post: read and #giveaway = ok, read without #giveaway = refused, 
 
 test("share points: one per platform up to the cap, the site link once, refused never", () => {
   const s = (host: string, kind = "social", status = "ok") => ({ host, kind, status });
-  assert.equal(sharePoints([s("x.com"), s("twitter.com")]), SHARE_POINTS, "X and Twitter are one platform");
-  assert.equal(sharePoints([s("x.com"), s("instagram.com"), s("tiktok.com"), s("bsky.app")]), MAX_SHARES * SHARE_POINTS);
-  assert.equal(sharePoints([s("x.com", "social", "trust"), s("blog.org", "site"), s("other.org", "site")]), SHARE_POINTS + LINK_POINTS);
-  assert.equal(sharePoints([s("x.com", "social", "refused")]), 0);
+  assert.equal(sharePoints([s("x.com"), s("twitter.com")], ROUND_WEIGHTS), SHARE_POINTS, "X and Twitter are one platform");
+  assert.equal(sharePoints([s("x.com"), s("instagram.com"), s("tiktok.com"), s("bsky.app")], ROUND_WEIGHTS), ROUND_WEIGHTS.igShare + (MAX_SHARES - 1) * SHARE_POINTS, "Instagram is kept first");
+  assert.equal(sharePoints([s("x.com", "social", "trust"), s("blog.org", "site"), s("other.org", "site")], ROUND_WEIGHTS), SHARE_POINTS + LINK_POINTS);
+  assert.equal(sharePoints([s("x.com", "social", "refused")], ROUND_WEIGHTS), 0);
   assert.equal(entryPoints({ premium: false, watches: 0, bonusClaimed: false, checkins: 0, shares: 70 }).points, 80);
 });
 

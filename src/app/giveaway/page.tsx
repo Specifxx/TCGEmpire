@@ -18,7 +18,8 @@ import {
   sydneyZone,
   winnerTimeline,
   ENTRY_POINTS,
-  MAX_REFERRALS,
+  CROWD_STEPS,
+  CROWD_FROM,
   startShown,
   STAR_FRIEND_CHECKINS,
   BONUS_190_FROM,
@@ -67,7 +68,7 @@ const ways = (STREAK: boolean, w: RoundWeights) => {
       ? [{ pts: x(w.igFollow), sub: `+${w.igFollow}`, title: "Follow us on Instagram", text: `Follow @${OUR_INSTAGRAM} and add your username. We check the winner follows.`, tone: "text-pink-400" }]
       : []),
     { pts: x(w.discord), sub: `+${w.discord}`, title: "Join our Discord", text: "Join TCG Deals & Restocks and type /giveaway there. Once per giveaway.", tone: "text-indigo-400" },
-    { pts: `${x(w.referral)} each`, sub: `+${w.referral} a friend`, title: "Invite friends", text: `Each friend who joins with your link and confirms their email, up to ${MAX_REFERRALS}. ${w.starReferral} for a friend who takes Premium or checks in on ${STAR_FRIEND_CHECKINS} days.`, tone: "text-fuchsia-400" },
+    { pts: `${x(w.referral)} each`, sub: `+${w.referral} a friend`, title: "Invite friends", text: `Each friend who joins with your link and confirms their email, up to ${w.maxReferrals}. ${w.starReferral} for a friend who takes Premium or checks in on ${STAR_FRIEND_CHECKINS} days.`, tone: "text-fuchsia-400" },
     ...(sharing
       ? [{ pts: x(w.igShare), sub: `+${w.igShare}`, title: "Share it on your Instagram", text: `A post or reel on your own Instagram, tagging @${OUR_INSTAGRAM} with #giveaway. Other platforms +${w.social} each, up to ${w.maxShares}; a nofollow link from your own site +${w.siteLink}.`, tone: "text-orange-400" }]
       : []),
@@ -278,10 +279,17 @@ export default function GiveawayPage() {
               </>
             ) : null}
             and {W.referral} points for each friend who creates a new account with its invite link during the giveaway and confirms their email, up
-            to {MAX_REFERRALS} friends. A friend counts {W.starReferral} points instead of {W.referral} once they also have Premium or have checked in on {STAR_FRIEND_CHECKINS} days of this giveaway, so a friend&apos;s free activity counts exactly as much as a friend&apos;s purchase. While the giveaway is open, an account signed in on any of
+            to {W.maxReferrals} friends. A friend counts {W.starReferral} points instead of {W.referral} once they also have Premium or have checked in on {STAR_FRIEND_CHECKINS} days of this giveaway, so a friend&apos;s free activity counts exactly as much as a friend&apos;s purchase. While the giveaway is open, an account signed in on any of
             our card sites also earns community points: {CONTRIBUTION_POINTS.hot} for each deal it votes hot or cold or flags as gone, {CONTRIBUTION_POINTS.pulse} for
             each collector pulse answer and {CONTRIBUTION_POINTS.pull} for each pull log, each counted once, at most {DAILY_CONTRIBUTION_CAP} a day (Sydney date). Points made with more than one account by the same person, invites to your own or fake accounts, and points made
             by automated means are void, and we may remove them.
+            {Date.parse(G.opensAt) >= Date.parse(CROWD_FROM) ? (
+              <>
+                {" "}
+                Crowd unlocks: once this giveaway has {CROWD_STEPS.map((c) => `${c.entrants} entrants (+${c.tickets} points for every entrant)`).join(", ")}, each unlock adding to the last, so every
+                friend an entrant brings makes everyone&apos;s entry bigger. They are counted when the giveaway closes.
+              </>
+            ) : null}
           </li>
           <li>
             <strong>Prize.</strong> One {G.prize}. {G.prizeDetail} Approximate value: {G.approxValue}. No cash alternative. The prize is not

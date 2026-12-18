@@ -24,7 +24,7 @@ const when = (d: Date) =>
 function why(e: Entrant): string {
   const bits = [WHY[e.reason]];
   if (e.checkins > 0) bits.push(`${e.checkins} check-in${e.checkins === 1 ? "" : "s"}`);
-  if (e.referrals > 0) bits.push(`${e.referrals} friend${e.referrals === 1 ? "" : "s"}${e.referrals > MAX_REFERRALS ? ` (cap ${MAX_REFERRALS})` : ""}`);
+  if (e.referrals > 0) bits.push(`${e.referrals} friend${e.referrals === 1 ? "" : "s"}${e.referrals > MAX_REFERRALS ? ` (cap ${MAX_REFERRALS}; 10 before 18 Dec)` : ""}`);
   if (e.site && e.site !== "rift") bits.push(`via ${e.site}`);
   if (!e.showName) bits.push("name hidden");
   return bits.join(" · ");

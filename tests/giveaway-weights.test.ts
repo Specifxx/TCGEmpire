@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   checkShareUrl,
+  crowdBonus,
   DEC_WEIGHTS,
   entryPoints,
   followed,
@@ -19,14 +20,14 @@ import {
 
 const none = { premium: false, watches: 0, bonusClaimed: false, checkins: 0 };
 
-test("the ladder: 1x, 2x, 3x, 5x, 6x, 20x of the member's 10", () => {
+test("the ladder: 1x, 2x, 3x, 10x, 10x, 20x of the member's 10", () => {
   const w = ROUND_WEIGHTS;
   assert.equal(w.entry, 10);
   assert.equal(w.checkinMax / w.entry, 1);
   assert.equal(w.igFollow / w.entry, 2);
   assert.equal(w.discord / w.entry, 3);
-  assert.equal(w.referral / w.entry, 5);
-  assert.equal(w.igShare / w.entry, 6);
+  assert.equal(w.referral / w.entry, 10);
+  assert.equal(w.igShare / w.entry, 10);
   assert.equal((w.entry + w.bonus) / w.entry, 20);
 });
 
@@ -39,7 +40,7 @@ test("points add up with the round's weights; Premium never beats the free bonus
   assert.equal(entryPoints({ ...none, bonusClaimed: true, weights: w }).points, 200);
   assert.equal(entryPoints({ ...none, igFollow: true, weights: w }).points, 30);
   assert.equal(entryPoints({ ...none, discord: true, weights: w }).points, 40);
-  assert.equal(entryPoints({ ...none, referrals: 2, weights: w }).points, 110);
+  assert.equal(entryPoints({ ...none, referrals: 2, weights: w }).points, 210);
 });
 
 test("December's rounds keep the numbers they were drawn with", () => {
@@ -54,10 +55,10 @@ test("December's rounds keep the numbers they were drawn with", () => {
   assert.equal(DEC_WEIGHTS.igShare, 20);
 });
 
-test("an Instagram post is worth 60, other platforms 20, three platforms at most, Instagram kept first", () => {
+test("an Instagram post is worth 100, other platforms 30, three platforms at most, Instagram kept first", () => {
   const s = (host: string, kind = "social", status = "trust") => ({ host, kind, status });
-  assert.equal(sharePoints([s("instagram.com")], ROUND_WEIGHTS), 60);
-  assert.equal(sharePoints([s("x.com"), s("tiktok.com"), s("bsky.app"), s("instagram.com")], ROUND_WEIGHTS), 60 + 20 + 20);
+  assert.equal(sharePoints([s("instagram.com")], ROUND_WEIGHTS), 100);
+  assert.equal(sharePoints([s("x.com"), s("tiktok.com"), s("bsky.app"), s("instagram.com")], ROUND_WEIGHTS), 100 + 30 + 30);
   assert.equal(sharePoints([s("instagram.com")], DEC_WEIGHTS), 20);
   assert.equal(sharePoints([s("instagram.com", "follow")], ROUND_WEIGHTS), 0, "a follow is not a share");
   assert.equal(followed([s("instagram.com", "follow")]), true);
@@ -86,4 +87,14 @@ test("winners are named only once they claim and say yes", () => {
   const server = readFileSync("src/lib/giveaway-server.ts", "utf8");
   assert.match(server, /!c \? UNNAMED_WINNER/);
   assert.match(readFileSync("src/app/api/giveaway/claim/route.ts", "utf8"), /b\?\.showName !== true/);
+});
+
+test("crowd unlocks: every entrant gets the steps reached, December rounds keep their own caps", () => {
+  assert.equal(crowdBonus(99), 0);
+  assert.equal(crowdBonus(100), 20);
+  assert.equal(crowdBonus(250), 50);
+  assert.equal(crowdBonus(1000), 200);
+  assert.equal(entryPoints({ ...none, crowd: 20, weights: ROUND_WEIGHTS }).points, 30);
+  assert.equal(entryPoints({ ...none, referrals: 15, weights: ROUND_WEIGHTS }).points, 10 + 15 * 100);
+  assert.equal(entryPoints({ ...none, referrals: 15, weights: DEC_WEIGHTS }).points, 10 + 10 * 25);
 });
