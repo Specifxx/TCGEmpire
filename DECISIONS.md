@@ -29033,3 +29033,12 @@ in any eBay figure above, so an eBay click is worth more than its tags say.
   k = arm:seen|buy|paid|tcg; reader lines `tg1` (Dex, MTG, TCG Prices, xp kit) and `rc-tg1`. Goal TCGplayer clicks per visit, guard
   paid; 19 Dec to 2 Jan, sequential. Ship if TCGplayer clicks rise and paid and buy clicks do not fall; remove otherwise.
   `tests/tcg-glow.test.ts`.
+
+## 2026-12-19: +5 giveaway points once a day for a store-link click
+
+Owner: "clicking on a buy link also earns +5 points once a day". Built as a contribution kind `buy` (lib/contributions.ts), recorded by the
+click beacon (`/api/click`) for a signed-in member, once per Sydney day across sites (site "all", ref = the day), outside the daily
+contribution cap and never counted in Top deal hunters or the member's contribution totals. Only a click on an independent store's own,
+unpaid link earns it: never eBay, Amazon or TCGplayer and never a link marked paid, because Amazon's Operating Agreement (no incentives
+for Amazon links), EPN and TCGplayer's Impact programme forbid rewarding clicks, and a ban costs far more than the clicks earn. RiftCompare
+only for now: sister sites' beacons carry no session. Open for the owner: rewarding eBay, Amazon or TCGplayer clicks (not recommended).

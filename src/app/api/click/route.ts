@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { clickGroup, countClick, countStoreClick } from "@/lib/click-counter";
 import { countClickMix } from "@/lib/click-mix";
 import { RETAILERS } from "@/lib/retailers";
+import { getCurrentUser } from "@/lib/auth";
+import { recordBuyClick } from "@/lib/contributions-server";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +28,13 @@ export async function POST(req: Request) {
   // Per-store monthly count for the partner pitch, known stores only.
   if (group === "store" && Object.prototype.hasOwnProperty.call(RETAILERS, retailer)) {
     await countStoreClick(retailer).catch(() => {});
+  }
+  // Giveaway points (owner, 2026-12-19): a signed-in member's click on an independent store's own, unpaid link earns +5 once a Sydney
+  // day. Never eBay, Amazon or TCGplayer, never a link marked paid (those programmes forbid rewarding clicks). Reads the session only
+  // here, in the beacon; no page does.
+  if (group === "store" && q.get("paid") !== "1" && Object.prototype.hasOwnProperty.call(RETAILERS, retailer)) {
+    const user = await getCurrentUser().catch(() => null);
+    if (user) await recordBuyClick(user.id).catch(() => {});
   }
   return new NextResponse(null, { status: 204, headers: { "Cache-Control": "no-store" } });
 }
