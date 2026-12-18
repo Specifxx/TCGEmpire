@@ -14,6 +14,31 @@ export const AUDIT_DIMS = ["referrer", "country", "deviceType", "osName", "brows
 export const REFERRER_NAMES = ["referrerHostname", "referrer_hostname", "referrerHost", "referrerUrl", "referrer"] as const;
 type Dim = (typeof AUDIT_DIMS)[number];
 
+/** LOYALTY ("first place people check" pass, owner 2026-12-18): the browser events that show a visitor coming back or asking to
+ *  be brought back. return_visit (lib/return-visit.ts, one per returning visitor a day), the sister sites' alert, restock, watch
+ *  and weekly-email sign-ups, and the phone menu's add-to-home-screen taps. Counts only. */
+export const LOYALTY_EVENTS = ["return_visit", "alert_created", "restock_signup", "watch_signup", "weekly_signup", "giveaway_watch", "a2hs"] as const;
+/** Visits that arrived through the address-bar search engine (lib/opensearch.ts tags them utm_source=browser-search). The API's
+ *  name for the UTM source dimension is not documented, so these are tried in order, as REFERRER_NAMES are. */
+export const UTM_SOURCE_NAMES = ["utmSource", "utm_source", "utmsource"] as const;
+
+export interface Loyalty {
+  /** Event → [count, visitors], last 28 days and last 7. */
+  events: { d28: Record<string, [number, number]>; d7: Record<string, [number, number]> };
+  /** utm_source → [visitors, pageviews]; browser-search is the address-bar search. */
+  utmSource: { d28: Record<string, [number, number]>; d7: Record<string, [number, number]> };
+  /** Shares of all visitors, 0-1, rounded to 3 places: no referrer (typed, bookmarked, installed app) and return_visit visitors. */
+  share: { d28: { direct: number; returning: number }; d7: { direct: number; returning: number } };
+}
+
+/** Direct and returning shares from an audit's referrer rows and loyalty events. Pure. */
+export function loyaltyShares(total: [number, number], referrer: Record<string, [number, number]> | undefined, events: Record<string, [number, number]>): { direct: number; returning: number } {
+  const v = total[0];
+  if (!v) return { direct: 0, returning: 0 };
+  const r3 = (x: number) => Math.round(Math.min(1, x / v) * 1000) / 1000;
+  return { direct: r3(referrer?.["(none)"]?.[0] ?? 0), returning: r3(events.return_visit?.[1] ?? 0) };
+}
+
 export interface TrafficAudit {
   site: string;
   status: "ok" | "partial" | "not-configured" | "error";
@@ -29,6 +54,7 @@ export interface TrafficAudit {
   by: Partial<Record<Dim, { d28: Record<string, [number, number]>; d7: Record<string, [number, number]> }>>;
   /** AI assistants' landing pages (the ai_referral event's `page`, AEO 2026-12-16), path → sessions, top 20. Public URLs only. */
   aiPages: { d28: Record<string, number>; d7: Record<string, number> };
+  loyalty: Loyalty;
   errors: string[];
 }
 
@@ -72,7 +98,9 @@ export async function loadTrafficAudit(site: string): Promise<TrafficAudit> {
   const to = day(0);
   const base: TrafficAudit = {
     site, status: "ok", fetchedAt: new Date().toISOString(), from28: day(-27), from7: day(-6), to,
-    total: { d28: [0, 0], d7: [0, 0] }, buyClicks: { d28: [0, 0], d7: [0, 0] }, by: {}, aiPages: { d28: {}, d7: {} }, errors: [],
+    total: { d28: [0, 0], d7: [0, 0] }, buyClicks: { d28: [0, 0], d7: [0, 0] }, by: {}, aiPages: { d28: {}, d7: {} },
+    loyalty: { events: { d28: {}, d7: {} }, utmSource: { d28: {}, d7: {} }, share: { d28: { direct: 0, returning: 0 }, d7: { direct: 0, returning: 0 } } },
+    errors: [],
   };
   if (!isDemandSite(site)) return { ...base, status: "error", detail: "Unknown site" };
   const cred = credentials();
@@ -101,6 +129,21 @@ export async function loadTrafficAudit(site: string): Promise<TrafficAudit> {
         for (const [path, n] of Object.entries(topPages(await ask(EVENTS, { projectId: p.id, since, by: "eventData/page", filter: "eventName eq 'ai_referral'" }), 20))) {
           out.aiPages[key][path] = (out.aiPages[key][path] ?? 0) + n;
         }
+        for (const name of LOYALTY_EVENTS) {
+          // By deviceType, so each visitor counts once in the window (by day would count a returning visitor once a day).
+          const t = auditTotal(await ask(EVENTS, { projectId: p.id, since, by: "deviceType", filter: `eventName eq '${name}'` }));
+          // auditTotal gives [visitors, count]; kept here as [count, visitors].
+          if (t[0] || t[1]) { const prev = out.loyalty.events[key][name] ?? [0, 0]; out.loyalty.events[key][name] = [prev[0] + t[1], prev[1] + t[0]]; }
+        }
+        // A refused dimension name is not a failure while another name answers: its error is dropped once one does.
+        const before = errors.length;
+        for (const name of UTM_SOURCE_NAMES) {
+          const json = await ask(VISITS, { projectId: p.id, since, by: name });
+          if (!json) continue;
+          errors.length = before;
+          for (const [k, v] of Object.entries(auditRows(json, name))) out.loyalty.utmSource[key][k] = add(out.loyalty.utmSource[key][k] ?? [0, 0], v);
+          break;
+        }
         for (const dim of AUDIT_DIMS) {
           let json: unknown = null;
           for (const name of dim === "referrer" ? REFERRER_NAMES : [dim]) {
@@ -114,6 +157,7 @@ export async function loadTrafficAudit(site: string): Promise<TrafficAudit> {
         }
       }
     }
+    for (const key of ["d28", "d7"] as const) out.loyalty.share[key] = loyaltyShares(out.total[key], out.by.referrer?.[key], out.loyalty.events[key]);
     return { ...out, status: errors.length ? "partial" : "ok", errors };
   } catch (e) {
     return { ...base, status: "error", detail: e instanceof Error ? scrubSecrets(e.message).slice(0, 200) : "Request failed" };
