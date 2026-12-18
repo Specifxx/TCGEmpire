@@ -512,6 +512,18 @@ export function nextCrowdStep(entrants: number): { entrants: number; tickets: nu
   return CROWD_STEPS.find((s) => entrants < s.entrants) ?? null;
 }
 
+/**
+ * ONE-TIME TASKS (owner, 2026-12-19: "more channels to give people giveaway points", only things that need nobody's help): a finished
+ * profile (all five profile-extras parts) and a collection of at least TASK_COLLECTION_MIN different cards are each worth TASK_POINTS,
+ * once per round, read from the account as it stands at the draw (like a price watch). Rounds opening from BONUS_190_FROM only. They are
+ * counted in the "community" points. A price alert already gives the free bonus, so it is not a task.
+ */
+export const TASK_POINTS = 20;
+export const TASK_COLLECTION_MIN = 5;
+export function taskPoints(t: { profileDone: boolean; collectionCards: number }): number {
+  return (t.profileDone ? TASK_POINTS : 0) + (t.collectionCards >= TASK_COLLECTION_MIN ? TASK_POINTS : 0);
+}
+
 /** The multiple of the base a weight is ("×5"), for the "how to earn" ladder. */
 export function multiple(points: number, w: Pick<RoundWeights, "entry"> = ROUND_WEIGHTS): number {
   return Math.round((points / w.entry) * 10) / 10;

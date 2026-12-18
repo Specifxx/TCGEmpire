@@ -1,5 +1,5 @@
 import { STREAK_CAP } from "@/lib/streak";
-import { SHARER_FROM, SHARER_PRIZE } from "@/lib/giveaway";
+import { SHARER_FROM, SHARER_PRIZE, TASK_COLLECTION_MIN, TASK_POINTS } from "@/lib/giveaway";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
@@ -75,6 +75,8 @@ const ways = (STREAK: boolean, w: RoundWeights) => {
     { pts: x(w.entry + w.bonus), sub: `${w.entry + w.bonus} tickets`, title: "Premium", text: `Premium members get the +${w.bonus} bonus automatically. Free accounts get exactly the same by watching any price or claiming it.`, tone: "text-gold" },
     { pts: `+${CONTRIBUTION_POINTS.hot}`, sub: `up to ${DAILY_CONTRIBUTION_CAP} a day`, title: "Help the community", text: `Each deal you vote hot or cold or flag as gone, each collector pulse answer (+${CONTRIBUTION_POINTS.pull} for a pull log), signed in on any of our card sites.`, tone: "text-emerald-400" },
     { pts: `+${BUY_CLICK_POINTS}`, sub: "once a day", title: "Visit a store", text: "Signed in on RiftCompare, open an independent store's link from a price table. Once a day. Links to eBay, Amazon and TCGplayer never earn it.", tone: "text-sky-400" },
+    { pts: `+${TASK_POINTS}`, sub: "once", title: "Finish your profile", text: "Pick a community name, picture, favourite game, collector type and cover on your profile. Once per giveaway.", tone: "text-violet-400" },
+    { pts: `+${TASK_POINTS}`, sub: "once", title: "Start a collection", text: `Add ${TASK_COLLECTION_MIN} different cards to your collection. Once per giveaway.`, tone: "text-teal-400" },
   ];
 };
 
