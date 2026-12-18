@@ -12,6 +12,8 @@ import { ebayLabel } from "@/lib/affiliate";
 import { InlineAds } from "@/components/InlineAds";
 import { CinematicHero } from "./CinematicHero";
 import { FlagshipSisters } from "./FlagshipSisters";
+import { HomeBoxShelf } from "./HomeBoxShelf";
+import { getHomeShelves } from "@/lib/home-box-load";
 import { HomeFeaturedListing } from "./HomeFeaturedListing";
 import { HomeSections } from "./HomeSections";
 import { EditorialHub } from "./EditorialHub";
@@ -55,12 +57,15 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
     topDealsArr,
     recentlyUpdated,
     moversArr,
+    homeShelves,
   ] = await Promise.all([
     getHomeStats(),
     getPopularCards(12, region, undefined, FEATURE_FLOOR_CENTS[region].card),
     Promise.all(COUNTRY_CODES.map((c) => getCachedTopDeals(c))),
     getRecentlyUpdated(region, 24),
     Promise.all(COUNTRY_CODES.map((c) => getPriceMovers(c, 30).then((m) => featuredMovers(m, c, 6)))),
+    // The box shelf (hb1, lib/home-box-boot.ts), from the self-caching sealed groups.
+    getHomeShelves(),
   ]);
   const trendingCards = popularCards.slice(0, 6);
   const stat = statsByCountry[region];
@@ -105,6 +110,10 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
       />
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/home/FlagshipSisters.tsx). */}
       <FlagshipSisters className="-mt-6" />
+
+      {/* Cases and booster boxes under the hero on every region home too (owner, 2026-12-18: the AU, UK, CA, EU and SG homes never had
+          the shelf, so Australian visitors, the owner among them, never saw it). This region's own shelf and currency. */}
+      <HomeBoxShelf shelves={homeShelves} market={region} />
 
       {/* The giveaway, right under the hero as on "/" (owner, 2026-12-15): Australian, UK, Canadian, EU and Singapore visitors land on
           their region's home, which never had it, so the owner could not see it on his phone or computer. */}
