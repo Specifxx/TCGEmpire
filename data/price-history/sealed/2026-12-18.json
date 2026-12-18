@@ -46,7 +46,7 @@
       "CA": 119999,
       "EU": 71400,
       "UK": 71999,
-      "US": 81995
+      "US": 83491
     },
     "LGC|Booster Pack": {
       "AU": 999,
@@ -102,7 +102,7 @@
     "LGC|Champion Deck Display": {
       "CA": 8995,
       "SG": 10500,
-      "US": 14996
+      "US": 14995
     },
     "LGC|Champion Deck Set (4)": {
       "CA": 8994
@@ -130,13 +130,13 @@
       "EU": 6497,
       "SG": 21000,
       "UK": 14299,
-      "US": 14648
+      "US": 13500
     },
     "OGN|Booster Case": {
       "AU": 258000,
       "CA": 134999,
       "EU": 59500,
-      "US": 97500
+      "US": 97195
     },
     "OGN|Booster Pack": {
       "AU": 1500,
@@ -170,7 +170,7 @@
     },
     "OGN|Champion Deck (Jinx) Display": {
       "AU": 13500,
-      "US": 9478
+      "US": 9477
     },
     "OGN|Champion Deck (Lee Sin)": {
       "AU": 2500,
@@ -196,7 +196,7 @@
       "CA": 6000,
       "SG": 3410,
       "UK": 1700,
-      "US": 2149
+      "US": 2401
     },
     "OGN|Sealed": {
       "EU": 180000
@@ -247,7 +247,7 @@
       "CA": 89999,
       "EU": 50099,
       "UK": 44999,
-      "US": 54695
+      "US": 54691
     },
     "RAD|Booster Pack": {
       "AU": 999,
@@ -278,7 +278,7 @@
     },
     "RAD|Pre-Rift Event Kit": {
       "EU": 80800,
-      "US": 37501
+      "US": 37400
     },
     "RAD|Pre-Rift Kit": {
       "AU": 5000,
@@ -354,7 +354,7 @@
       "EU": 8990,
       "SG": 15562,
       "UK": 9430,
-      "US": 14850
+      "US": 14000
     },
     "SFD|Booster Case": {
       "AU": 160000,
@@ -496,7 +496,7 @@
     "UNL|Champion Deck (Vex) Display": {
       "AU": 4000,
       "CA": 7590,
-      "US": 13785
+      "US": 12499
     },
     "UNL|Champion Deck (Vi)": {
       "AU": 1999,
@@ -509,7 +509,7 @@
     "UNL|Champion Deck (Vi) Display": {
       "AU": 4000,
       "CA": 7590,
-      "US": 4200
+      "US": 4199
     },
     "UNL|Nexus Night Pack": {
       "CA": 1200,
@@ -546,7 +546,7 @@
       "EU": 8800,
       "SG": 12087,
       "UK": 7999,
-      "US": 10400
+      "US": 9999
     },
     "VEN|Booster Case": {
       "AU": 125870,
@@ -581,7 +581,7 @@
       "CA": 1500,
       "EU": 850,
       "UK": 400,
-      "US": 575
+      "US": 574
     },
     "VEN|Pre-Rift Event Kit": {
       "US": 42999
@@ -636,7 +636,7 @@
       "EU": 1890
     },
     "giftoftheriftbundle": {
-      "AU": 24999,
+      "AU": 30000,
       "CA": 13995,
       "EU": 10990,
       "SG": 15634,
@@ -760,7 +760,7 @@
       "CA": 139999
     },
     "riftboundworldsbundle2026": {
-      "US": 35000
+      "US": 24900
     },
     "riftboundxkdacouturecollection": {
       "CA": 39899
