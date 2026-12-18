@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/db";
 import { contributionPoints } from "@/lib/contributions-server";
+import { profileCompleteness } from "@/lib/profile-extras";
 import { recordLoyaltyDay } from "@/lib/loyalty-server";
 import { authSecret } from "@/lib/auth-secret";
 import { verifyDiscordCode } from "@/lib/discord/giveaway-code";
@@ -18,6 +19,7 @@ import {
   igHandle,
   weightsOf,
   CROWD_FROM,
+  taskPoints,
   crowdBonus,
   type RoundWeights,
   MAX_SHARES,
@@ -158,6 +160,22 @@ export async function liveWeights(
       emailCount.set(k, (emailCount.get(k) ?? 0) + r._count._all);
     }
   }
+  // One-time tasks (lib/giveaway.ts taskPoints), rounds opening from BONUS_190_FROM only: a finished profile and a 5-card collection.
+  const taskOf = new Map<string, number>();
+  if (Date.parse(g.opensAt) >= Date.parse(BONUS_190_FROM)) {
+    const [profiles, cards] = await Promise.all([
+      prisma.user
+        .findMany({ where: { id: { in: ids } }, select: { id: true, handle: true, avatarPick: true, avatarImage: true, profileCover: true, favGame: true, collectorStyle: true } })
+        .catch(() => []),
+      prisma.collectionCard.groupBy({ by: ["userId"], where: { userId: { in: ids } }, _count: { _all: true } }).catch(() => []),
+    ]);
+    const cardCount = new Map(cards.map((r) => [r.userId, r._count._all] as const));
+    for (const u of profiles) {
+      const hasPicture = !!u.avatarPick || !!u.avatarImage;
+      const profileDone = profileCompleteness({ handle: u.handle, hasPicture, profileCover: u.profileCover, favGame: u.favGame, collectorStyle: u.collectorStyle }).pct === 100;
+      taskOf.set(u.id, taskPoints({ profileDone, collectionCards: cardCount.get(u.id) ?? 0 }));
+    }
+  }
   const checkinDays = new Map<string, string[]>();
   for (const r of checkins) checkinDays.set(r.userId, [...(checkinDays.get(r.userId) ?? []), r.day]);
   // The registry is the source of truth for a round's rule; an object passed in without one falls back to it.
@@ -177,7 +195,7 @@ export async function liveWeights(
     const held = (watches.get(u.id) ?? 0) + (emailCount.get(u.email.toLowerCase()) ?? 0);
     const days = checkinDays.get(u.id) ?? [];
     const c = new Set(days).size;
-    const p = entryPoints({ premium, watches: held, bonusClaimed: claimed.has(u.id), checkins: c, checkinPoints: checkinPointsFor(rule, days), referrals, starReferrals: starCount.get(u.id) ?? 0, contributions: contrib.get(u.id) ?? 0, app: appOpened.has(u.id), discord: inDiscord.has(u.id), shares: sharePoints(sharesOf.get(u.id) ?? [], weights), igFollow: followed(sharesOf.get(u.id) ?? []), weights, crowd, bonusPoints: bonusPointsOf(giveawayByKey(g.key) ?? {}) });
+    const p = entryPoints({ premium, watches: held, bonusClaimed: claimed.has(u.id), checkins: c, checkinPoints: checkinPointsFor(rule, days), referrals, starReferrals: starCount.get(u.id) ?? 0, contributions: (contrib.get(u.id) ?? 0) + (taskOf.get(u.id) ?? 0), app: appOpened.has(u.id), discord: inDiscord.has(u.id), shares: sharePoints(sharesOf.get(u.id) ?? [], weights), igFollow: followed(sharesOf.get(u.id) ?? []), weights, crowd, bonusPoints: bonusPointsOf(giveawayByKey(g.key) ?? {}) });
     out.set(u.id, { ...p, weight: p.points, referrals, watches: held, checkins: c, admin: u.isAdmin || isAdminEmail(u.email) });
   }
   return out;

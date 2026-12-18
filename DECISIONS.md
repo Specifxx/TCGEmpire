@@ -29042,3 +29042,11 @@ contribution cap and never counted in Top deal hunters or the member's contribut
 unpaid link earns it: never eBay, Amazon or TCGplayer and never a link marked paid, because Amazon's Operating Agreement (no incentives
 for Amazon links), EPN and TCGplayer's Impact programme forbid rewarding clicks, and a ban costs far more than the clicks earn. RiftCompare
 only for now: sister sites' beacons carry no session. Open for the owner: rewarding eBay, Amazon or TCGplayer clicks (not recommended).
+
+## 2026-12-19: two one-time giveaway tasks (finished profile, 5-card collection)
+
+Owner: "more channels to give people giveaway points", only things that need nobody's help. `taskPoints` (lib/giveaway.ts): a finished profile
+(all five profile-extras parts) and at least 5 different collection cards are each +20, once per round, read from the account at the draw
+(liveWeights) and added to the community points; rounds opening from BONUS_190_FROM only, so a closed round never changes. A price alert is
+not a task: it already gives the free bonus. Purchases through eBay or TCGplayer are NOT rewarded: our links carry no account, and the
+programmes' rules (Amazon's explicitly) forbid incentivised purchases.

@@ -12,6 +12,8 @@ import {
   igHandle,
   ROUND_WEIGHTS,
   sharePoints,
+  taskPoints,
+  TASK_POINTS,
   weightsOf,
 } from "../src/lib/giveaway";
 
@@ -97,4 +99,10 @@ test("crowd unlocks: every entrant gets the steps reached, December rounds keep 
   assert.equal(entryPoints({ ...none, crowd: 20, weights: ROUND_WEIGHTS }).points, 30);
   assert.equal(entryPoints({ ...none, referrals: 15, weights: ROUND_WEIGHTS }).points, 10 + 15 * 100);
   assert.equal(entryPoints({ ...none, referrals: 15, weights: DEC_WEIGHTS }).points, 10 + 10 * 25);
+});
+
+test("one-time tasks: a finished profile and a 5-card collection are 20 each", () => {
+  assert.equal(taskPoints({ profileDone: false, collectionCards: 4 }), 0);
+  assert.equal(taskPoints({ profileDone: true, collectionCards: 4 }), TASK_POINTS);
+  assert.equal(taskPoints({ profileDone: true, collectionCards: 5 }), TASK_POINTS * 2);
 });
