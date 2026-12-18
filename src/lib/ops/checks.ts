@@ -805,7 +805,7 @@ export async function dexcompareIndex(d: OpsDeps): Promise<CheckResult> {
  * (after the rollout week: before 2026-11-06 a site may not have run its first daily job yet).
  */
 /** Family sites whose Vercel project is paused (DECISIONS.md, 2026-12-09). Take one out to unpause it. */
-export const PAUSED_FAMILY_SITES: readonly string[] = ["wax", "figure"];
+export const PAUSED_FAMILY_SITES: readonly string[] = ["wax"];
 /**
  * Family sites that are idle and import WEEKLY (WargameCompare, Mondays, owner 2026-11-19): their feed is
  * 4-7 days old for half of every week by design, so this check passes their feed up to 2 × FEED_MAX_AGE_DAYS (8 days) old
