@@ -21,6 +21,7 @@ import { SET_GAP_CHUNK } from "./set-gap";
 import { TIER_COMPARISON } from "../components/TierComparisonTable";
 import { FREE_PLANS_PER_MONTH } from "./basket-meter";
 import { RETAILER_LIST, retailerCountry } from "./retailers";
+import { withRealPhoto } from "./article-photo";
 
 // The Premium explainer's prices, read from lib/site.ts rather than typed into
 // the prose (2026-09-26 price cut: every hand-typed $9.99/$79.99 here had to be
@@ -228,16 +229,17 @@ export interface Article {
   summary?: string[];
   // Featured image, shown at the top of the article (ArticleView) and beside the
   // lead news item in the homepage's editorial band (EditorialHub, from md up) —
-  // NOT the OG/social image, which is
-  // always a generated branded card regardless of this field (opengraph-image.tsx).
+  // Since 2026-12-18 it must be a REAL card or product photo: a drawn cover here is
+  // replaced by the article's photo from src/content/article-photos.ts (lib/article-photo.ts),
+  // and the share image (opengraph-image.tsx) draws that photo beside the title.
   // Either a site-relative path into public/ (so the build-time optimiser has a
   // manifest entry for it) or a full URL already used for card art elsewhere in
   // the app (riftcompare.com/... re-hosted specials, or cdn.riftscribe.gg — both
   // already allow-listed for next/image in next.config.js). REQUIRED descriptive
   // alt text either way.
   hero?: { src: string; alt: string };
-  /** A share image (1200x630) that replaces the hero as og:image only, e.g. a product-photo
-   *  thumbnail for a Reddit link post (owner, 2026-12-09). The page still shows the hero. */
+  /** No longer read (2026-12-18): the share image is opengraph-image.tsx with the article's real photo.
+   *  Kept so older entries still type-check. */
   ogImage?: string;
   // Attach the LIVE "most expensive cards right now" table (ArticleTopValue) for
   // one market. Used by the most-expensive-cards listicle instead of typing a
@@ -281,7 +283,7 @@ const PREMIUM_TRIAL_ARTICLE_BILLING = premiumTrialEnabled()
     : `Premium runs through Stripe. A first-time subscriber gets ${trialDaysPhrase(PREMIUM_TRIAL_DAYS)} free, and the price in the table starts after that unless you cancel; there is no other introductory price.`
   : "Premium runs through Stripe and is charged when you subscribe — no free trial, no introductory price, just the price in the table.";
 
-export const ARTICLES: Article[] = [
+export const RAW_ARTICLES: Article[] = [
   {
     slug: "riftbound-gift-guide-2026",
     category: "blog",
@@ -14481,6 +14483,10 @@ The Regional Championships end Riftbound's first competitive season. **Legacy** 
 One thing we're confident about: a strong result at a Regional Championship moves prices. When a Legend wins a big event, its key cards tend to rise in the following days. Set a **[price alert](/alerts)** on any card you're planning to buy before the weekend of 6 November.`,
   },
 ];
+
+// Every article's hero is a REAL photo (owner, 2026-12-18): its own when it is one, else the
+// card or product photo in src/content/article-photos.ts (lib/article-photo.ts).
+export const ARTICLES: Article[] = RAW_ARTICLES.map(withRealPhoto);
 
 // PUBLISHED articles only. Every public surface goes through here — the indexes,
 // both feeds, the sitemap, the authors pages, the /llm mirrors — so filtering
