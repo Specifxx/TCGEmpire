@@ -40,7 +40,7 @@ jobs:
       - name: Summary
         if: always()
         run: cat aeo-report/summary.md >> "$GITHUB_STEP_SUMMARY" || true
-      - name: Publish to the aeo-report branch (never deployed: vercel.json "**": false)
+      - name: Publish to the aeo-report branch, never deployed
         if: always()
         run: |
           set -e
@@ -62,5 +62,5 @@ jobs:
         if: always()
         with:
           name: aeo-report
-          path: aeo-report/
+          path: /tmp/aeo-report/
           retention-days: 90
