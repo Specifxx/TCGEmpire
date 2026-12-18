@@ -1,7 +1,6 @@
 {
   "origin": "https://mtgcompare.app",
-  "at": "2026-12-18T00:57:16.788Z",
-  "spoofRefused": 403,
+  "at": "2026-12-18T01:10:26.825Z",
   "home": {
     "status": 200,
     "final": "https://mtgcompare.app/",
@@ -15,7 +14,7 @@
   },
   "reach": {
     "browser": 200,
-    "GPTBot": 403,
+    "GPTBot": 200,
     "OAI-SearchBot": 200,
     "ChatGPT-User": 200,
     "ClaudeBot": 200,
@@ -25,7 +24,7 @@
     "Googlebot": 200,
     "bingbot": 200,
     "Applebot-Extended": 200,
-    "meta-externalagent": 403,
+    "meta-externalagent": 200,
     "DuckAssistBot": 200
   },
   "llms": {
@@ -386,7 +385,7 @@
       "mainStartsAtKb": 41,
       "textChars": 4533,
       "priceInHtml": true,
-      "answer": " Released 29 Apr 2022 17 in stock Cheapest way in: Draft Booster Box at C$4.72 a pack Prices and stock in Canada , checked 53 min ago .",
+      "answer": " Released 29 Apr 2022 17 in stock Cheapest way in: Draft Booster Box at C$4.72 a pack Prices and stock in Canada , checked 1 hour ago .",
       "answerAge": 1694,
       "ldTypes": [
         "BreadcrumbList",
@@ -896,9 +895,8 @@
     ],
     "sameAs": true
   },
-  "score": 65,
+  "score": 75,
   "notes": [
-    "server refuses (UA sent from a runner; a firewall may only refuse impersonators) GPTBot=403, meta-externalagent=403",
     "5 of 24 pages carry no Product/ItemList/Article/FAQ schema",
     "3 of 6 product pages lack a dated price sentence under the h1",
     "6 pages show an answer date older than 3 days",

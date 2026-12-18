@@ -1,6 +1,6 @@
 {
   "origin": "https://lorcanacompare.com",
-  "at": "2026-12-18T00:57:59.282Z",
+  "at": "2026-12-18T01:11:28.849Z",
   "home": {
     "status": 200,
     "final": "https://lorcanacompare.com/",
@@ -35,8 +35,8 @@
   },
   "llmsFull": 404,
   "alias": {
-    "host": "lorcanacompare.vercel.app",
-    "status": 404,
+    "host": "lorcana-compare.vercel.app",
+    "status": 200,
     "location": null
   },
   "entity": {
@@ -685,7 +685,7 @@
   "notes": [
     "robots blocks sampled pages for meta-externalagent (22)",
     "server refuses (UA sent from a runner; a firewall may only refuse impersonators) meta-externalagent=403",
-    "lorcanacompare.vercel.app answers 404 (no redirect)",
+    "lorcana-compare.vercel.app answers 200 (no redirect)",
     "home schema has no sameAs",
     "7 of 21 pages carry no Product/ItemList/Article/FAQ schema",
     "duplicate titles: Lorcana Card Prices — Compare 600 Stores | Lorcana Compare"

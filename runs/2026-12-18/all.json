@@ -1,8 +1,7 @@
 [
   {
     "origin": "https://riftcompare.com",
-    "at": "2026-12-18T00:56:21.181Z",
-    "spoofRefused": 403,
+    "at": "2026-12-18T01:09:37.986Z",
     "home": {
       "status": 200,
       "final": "https://riftcompare.com/",
@@ -26,7 +25,7 @@
     },
     "reach": {
       "browser": 200,
-      "GPTBot": 403,
+      "GPTBot": 200,
       "OAI-SearchBot": 200,
       "ChatGPT-User": 200,
       "ClaudeBot": 200,
@@ -36,7 +35,7 @@
       "Googlebot": 200,
       "bingbot": 200,
       "Applebot-Extended": 200,
-      "meta-externalagent": 403,
+      "meta-externalagent": 200,
       "DuckAssistBot": 200
     },
     "llms": {
@@ -47,9 +46,9 @@
     },
     "llmsFull": 200,
     "alias": {
-      "host": "riftcompare.vercel.app",
-      "status": 404,
-      "location": null
+      "host": "tcg-empire.vercel.app",
+      "status": 307,
+      "location": "https://riftcompare.com/"
     },
     "entity": {
       "about": 200,
@@ -168,119 +167,65 @@
       {
         "url": "https://riftcompare.com/card/galio-indefatigable-t1s-003s-005-promo",
         "final": "https://riftcompare.com/card/galio-indefatigable-t1s-003s-005-promo",
-        "title": "Galio Signature Price — Riftbound T1S 003*/005",
-        "description": "Galio, Indefatigable (Showcase, Signature, Promo) price: from US$14,000.00 at 1 store, cheapest first, in six markets. Order Showcase unit, the Signature printing, Riftbound T1S 003*/005. Updated daily.",
-        "canonical": "https://riftcompare.com/card/galio-indefatigable-t1s-003s-005-promo",
-        "selfCanonical": true,
+        "title": "HTTP 403",
+        "description": null,
+        "canonical": null,
+        "selfCanonical": false,
         "noindex": false,
-        "h1": 1,
-        "h1Text": "Galio, Indefatigable (Showcase, Signature, Promo)",
-        "kb": 434,
-        "mainStartsAtKb": 35,
-        "textChars": 9317,
-        "priceInHtml": true,
-        "answer": " 003*/005 Cheapest in-stock price for Galio, Indefatigable (Showcase, Signature, Promo) (T1S 003*/005) in the United States (checked 17 Dec 2026): US$14,000.00 at TCGplayer.",
-        "answerAge": 1,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "Product",
-          "Brand",
-          "CreativeWorkSeries",
-          "PropertyValue",
-          "AggregateOffer",
-          "FAQPage",
-          "Question",
-          "Answer",
-          "BreadcrumbList",
-          "ListItem"
-        ],
+        "h1": 0,
+        "h1Text": "",
+        "kb": 0,
+        "mainStartsAtKb": null,
+        "textChars": 0,
+        "priceInHtml": false,
+        "answer": null,
+        "answerAge": null,
+        "ldTypes": [],
         "ldErrors": 0,
         "schemaProblems": [],
-        "sameAs": true
+        "sameAs": false
       },
       {
         "url": "https://riftcompare.com/card/flash-ogs-011-024-promo",
         "final": "https://riftcompare.com/card/flash-ogs-011-024-promo",
-        "title": "Flash (Promo) Price — Riftbound OGS 011/024",
-        "description": "Flash (Promo) (Riftbound OGS 011/024) from US$0.90, or US$2.39 with postage for one copy. In stock at 6 US stores. Chaos Common spell, the promo printing.",
-        "canonical": "https://riftcompare.com/card/flash-ogs-011-024-promo",
-        "selfCanonical": true,
+        "title": "HTTP 403",
+        "description": null,
+        "canonical": null,
+        "selfCanonical": false,
         "noindex": false,
-        "h1": 1,
-        "h1Text": "Flash (Promo)",
-        "kb": 473,
-        "mainStartsAtKb": 35,
-        "textChars": 8493,
-        "priceInHtml": true,
-        "answer": " 011/024 Cheapest in-stock price for Flash (Promo) (OGS 011/024) in the United States (checked 17 Dec 2026): US$0.90 at TCGplayer.",
-        "answerAge": 1,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "Product",
-          "Brand",
-          "CreativeWorkSeries",
-          "PropertyValue",
-          "AggregateOffer",
-          "FAQPage",
-          "Question",
-          "Answer",
-          "BreadcrumbList",
-          "ListItem"
-        ],
+        "h1": 0,
+        "h1Text": "",
+        "kb": 0,
+        "mainStartsAtKb": null,
+        "textChars": 0,
+        "priceInHtml": false,
+        "answer": null,
+        "answerAge": null,
+        "ldTypes": [],
         "ldErrors": 0,
         "schemaProblems": [],
-        "sameAs": true
+        "sameAs": false
       },
       {
         "url": "https://riftcompare.com/card/star-spring-unl-215-219",
         "final": "https://riftcompare.com/card/star-spring-unl-215-219",
-        "title": "Star Spring Price — Riftbound UNL 215/219",
-        "description": "Star Spring (Riftbound UNL 215/219) from US$0.07, or US$1.56 with postage for one copy. In stock at 23 US stores. Colorless Uncommon battlefield.",
-        "canonical": "https://riftcompare.com/card/star-spring-unl-215-219",
-        "selfCanonical": true,
+        "title": "HTTP 403",
+        "description": null,
+        "canonical": null,
+        "selfCanonical": false,
         "noindex": false,
-        "h1": 1,
-        "h1Text": "Star Spring",
-        "kb": 680,
-        "mainStartsAtKb": 34,
-        "textChars": 9789,
-        "priceInHtml": true,
-        "answer": " 215/219 Cheapest in-stock price for Star Spring (UNL 215/219) in the United States (checked 17 Dec 2026): US$0.07 at TCGplayer.",
-        "answerAge": 1,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "Product",
-          "Brand",
-          "CreativeWorkSeries",
-          "PropertyValue",
-          "AggregateOffer",
-          "FAQPage",
-          "Question",
-          "Answer",
-          "BreadcrumbList",
-          "ListItem"
-        ],
+        "h1": 0,
+        "h1Text": "",
+        "kb": 0,
+        "mainStartsAtKb": null,
+        "textChars": 0,
+        "priceInHtml": false,
+        "answer": null,
+        "answerAge": null,
+        "ldTypes": [],
         "ldErrors": 0,
         "schemaProblems": [],
-        "sameAs": true
+        "sameAs": false
       },
       {
         "url": "https://riftcompare.com/stores/tracked",
@@ -358,7 +303,7 @@
         "h1": 1,
         "h1Text": "3 Mana — Riftbound singles, live prices & stock",
         "kb": 342,
-        "mainStartsAtKb": 34,
+        "mainStartsAtKb": 33,
         "textChars": 4460,
         "priceInHtml": true,
         "answer": null,
@@ -389,7 +334,7 @@
         "h1": 1,
         "h1Text": "Sealed Products",
         "kb": 999,
-        "mainStartsAtKb": 35,
+        "mainStartsAtKb": 34,
         "textChars": 13004,
         "priceInHtml": true,
         "answer": null,
@@ -594,7 +539,7 @@
         "h1": 1,
         "h1Text": "Riftbound champions",
         "kb": 425,
-        "mainStartsAtKb": 34,
+        "mainStartsAtKb": 33,
         "textChars": 6373,
         "priceInHtml": true,
         "answer": null,
@@ -977,7 +922,9 @@
         "sameAs": true
       }
     ],
-    "dupTitles": [],
+    "dupTitles": [
+      "HTTP 403"
+    ],
     "homeSchema": {
       "types": [
         "Organization",
@@ -1001,16 +948,16 @@
     "score": 59,
     "notes": [
       "robots blocks sampled pages for meta-externalagent (3)",
-      "server refuses (UA sent from a runner; a firewall may only refuse impersonators) GPTBot=403, meta-externalagent=403",
-      "riftcompare.vercel.app answers 404 (no redirect)",
-      "3 of 6 product pages lack a dated price sentence under the h1",
-      "6 pages show an answer date older than 3 days"
+      "tcg-empire.vercel.app answers 307 (no redirect)",
+      "3 sampled sitemap URLs not 200",
+      "3 of 3 product pages lack a dated price sentence under the h1",
+      "6 pages show an answer date older than 3 days",
+      "duplicate titles: HTTP 403"
     ]
   },
   {
     "origin": "https://dexcompare.io",
-    "at": "2026-12-18T00:56:55.455Z",
-    "spoofRefused": 403,
+    "at": "2026-12-18T01:10:04.555Z",
     "home": {
       "status": 200,
       "final": "https://dexcompare.io/",
@@ -1024,7 +971,7 @@
     },
     "reach": {
       "browser": 200,
-      "GPTBot": 403,
+      "GPTBot": 200,
       "OAI-SearchBot": 200,
       "ChatGPT-User": 200,
       "ClaudeBot": 200,
@@ -1034,7 +981,7 @@
       "Googlebot": 200,
       "bingbot": 200,
       "Applebot-Extended": 200,
-      "meta-externalagent": 403,
+      "meta-externalagent": 200,
       "DuckAssistBot": 200
     },
     "llms": {
@@ -1916,9 +1863,8 @@
       ],
       "sameAs": true
     },
-    "score": 66,
+    "score": 76,
     "notes": [
-      "server refuses (UA sent from a runner; a firewall may only refuse impersonators) GPTBot=403, meta-externalagent=403",
       "5 of 24 pages carry no Product/ItemList/Article/FAQ schema",
       "3 of 3 product pages lack a dated price sentence under the h1",
       "3 pages show an answer date older than 3 days"
@@ -1926,8 +1872,7 @@
   },
   {
     "origin": "https://mtgcompare.app",
-    "at": "2026-12-18T00:57:16.788Z",
-    "spoofRefused": 403,
+    "at": "2026-12-18T01:10:26.825Z",
     "home": {
       "status": 200,
       "final": "https://mtgcompare.app/",
@@ -1941,7 +1886,7 @@
     },
     "reach": {
       "browser": 200,
-      "GPTBot": 403,
+      "GPTBot": 200,
       "OAI-SearchBot": 200,
       "ChatGPT-User": 200,
       "ClaudeBot": 200,
@@ -1951,7 +1896,7 @@
       "Googlebot": 200,
       "bingbot": 200,
       "Applebot-Extended": 200,
-      "meta-externalagent": 403,
+      "meta-externalagent": 200,
       "DuckAssistBot": 200
     },
     "llms": {
@@ -2312,7 +2257,7 @@
         "mainStartsAtKb": 41,
         "textChars": 4533,
         "priceInHtml": true,
-        "answer": " Released 29 Apr 2022 17 in stock Cheapest way in: Draft Booster Box at C$4.72 a pack Prices and stock in Canada , checked 53 min ago .",
+        "answer": " Released 29 Apr 2022 17 in stock Cheapest way in: Draft Booster Box at C$4.72 a pack Prices and stock in Canada , checked 1 hour ago .",
         "answerAge": 1694,
         "ldTypes": [
           "BreadcrumbList",
@@ -2822,9 +2767,8 @@
       ],
       "sameAs": true
     },
-    "score": 65,
+    "score": 75,
     "notes": [
-      "server refuses (UA sent from a runner; a firewall may only refuse impersonators) GPTBot=403, meta-externalagent=403",
       "5 of 24 pages carry no Product/ItemList/Article/FAQ schema",
       "3 of 6 product pages lack a dated price sentence under the h1",
       "6 pages show an answer date older than 3 days",
@@ -2833,8 +2777,7 @@
   },
   {
     "origin": "https://opcompare.app",
-    "at": "2026-12-18T00:57:29.001Z",
-    "spoofRefused": 403,
+    "at": "2026-12-18T01:10:48.411Z",
     "home": {
       "status": 200,
       "final": "https://opcompare.app/",
@@ -2849,7 +2792,7 @@
     },
     "reach": {
       "browser": 200,
-      "GPTBot": 403,
+      "GPTBot": 200,
       "OAI-SearchBot": 200,
       "ChatGPT-User": 200,
       "ClaudeBot": 200,
@@ -2859,7 +2802,7 @@
       "Googlebot": 200,
       "bingbot": 200,
       "Applebot-Extended": 200,
-      "meta-externalagent": 403,
+      "meta-externalagent": 200,
       "DuckAssistBot": 200
     },
     "llms": {
@@ -3070,118 +3013,65 @@
       {
         "url": "https://opcompare.app/card/mamaragan-op15-078",
         "final": "https://opcompare.app/card/mamaragan-op15-078",
-        "title": "Mamaragan OP15-078 Price — OP15-EB04 | OP Compare",
-        "description": "Mamaragan OP15-078: Purple Event Super Rare (OP15-078, OP15-EB04: Adventure on Kami's Island). [Main] DON!! 2: Draw 1 card. Then, rest up to 1 of your opponent's Characters with 5000 power or less. TCGplayer market price US$31.02, cheapest US listing US$18.00. Live prices compared across stores in the US, Australia, th",
-        "canonical": "https://opcompare.app/card/mamaragan-op15-078",
-        "selfCanonical": true,
+        "title": "HTTP 403",
+        "description": null,
+        "canonical": null,
+        "selfCanonical": false,
         "noindex": false,
-        "h1": 1,
-        "h1Text": "Mamaragan",
-        "kb": 575,
-        "mainStartsAtKb": 29,
-        "textChars": 14456,
-        "priceInHtml": true,
-        "answer": " OP15-078 Cheapest in-stock price for Mamaragan OP15-078 in the United States (checked 17 Dec 2026): US$27.99 at Gacha Boba.",
-        "answerAge": 1,
-        "ldTypes": [
-          "Organization",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "Product",
-          "Brand",
-          "AggregateOffer",
-          "Offer",
-          "OfferShippingDetails",
-          "MonetaryAmount",
-          "DefinedRegion",
-          "FAQPage",
-          "Question",
-          "Answer",
-          "BreadcrumbList",
-          "ListItem"
-        ],
+        "h1": 0,
+        "h1Text": "",
+        "kb": 0,
+        "mainStartsAtKb": null,
+        "textChars": 0,
+        "priceInHtml": false,
+        "answer": null,
+        "answerAge": null,
+        "ldTypes": [],
         "ldErrors": 0,
         "schemaProblems": [],
-        "sameAs": true
+        "sameAs": false
       },
       {
         "url": "https://opcompare.app/card/shanks-op09-004-sp-gold",
         "final": "https://opcompare.app/card/shanks-op09-004-sp-gold",
-        "title": "Shanks (SP · Gold) OP09-004 Price — OP13 | OP Compare",
-        "description": "Shanks (SP · Gold) OP09-004: the SP printing of a red character super rare (OP09-004, Carrying On His Will). Give all of your opponent's Characters 1000 power. TCGplayer market price US$1,147, cheapest US listing US$910.03. Live prices compared across stores in the US, Australia, the UK, Singapore, Canada and the EU.",
-        "canonical": "https://opcompare.app/card/shanks-op09-004-sp-gold",
-        "selfCanonical": true,
+        "title": "HTTP 403",
+        "description": null,
+        "canonical": null,
+        "selfCanonical": false,
         "noindex": false,
-        "h1": 1,
-        "h1Text": "Shanks SP · Gold",
-        "kb": 474,
-        "mainStartsAtKb": 29,
-        "textChars": 12236,
-        "priceInHtml": true,
-        "answer": " Gold) OP09-004 in the United States (checked 17 Dec 2026): US$910.03 at TCGplayer.",
-        "answerAge": 1,
-        "ldTypes": [
-          "Organization",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "Product",
-          "Brand",
-          "AggregateOffer",
-          "Offer",
-          "OfferShippingDetails",
-          "MonetaryAmount",
-          "DefinedRegion",
-          "FAQPage",
-          "Question",
-          "Answer",
-          "BreadcrumbList",
-          "ListItem"
-        ],
+        "h1": 0,
+        "h1Text": "",
+        "kb": 0,
+        "mainStartsAtKb": null,
+        "textChars": 0,
+        "priceInHtml": false,
+        "answer": null,
+        "answerAge": null,
+        "ldTypes": [],
         "ldErrors": 0,
         "schemaProblems": [],
-        "sameAs": true
+        "sameAs": false
       },
       {
         "url": "https://opcompare.app/card/roronoa-zoro-op12-020-official-playmat-limited-edition-vol-4",
         "final": "https://opcompare.app/card/roronoa-zoro-op12-020-official-playmat-limited-edition-vol-4",
-        "title": "Roronoa Zoro Edition Vol.4 OP12-020 Price | OP Compare",
-        "description": "Roronoa Zoro (Official Playmat Limited Edition Vol.4) OP12-020: the promo printing of a green leader leader (OP12-020, One Piece Promotion Cards). [DON!! x3] [Activate: Main] [Once Per Turn] If this Leader battles your opponent's Character during this turn, TCGplayer market price US$357.53, cheapest US listing US$348.5",
-        "canonical": "https://opcompare.app/card/roronoa-zoro-op12-020-official-playmat-limited-edition-vol-4",
-        "selfCanonical": true,
+        "title": "HTTP 403",
+        "description": null,
+        "canonical": null,
+        "selfCanonical": false,
         "noindex": false,
-        "h1": 1,
-        "h1Text": "Roronoa Zoro Official Playmat Limited Edition Vol.4",
-        "kb": 365,
-        "mainStartsAtKb": 30,
-        "textChars": 9914,
-        "priceInHtml": true,
-        "answer": " OP12-020 Cheapest in-stock price for Roronoa Zoro (Official Playmat Limited Edition Vol.4) OP12-020 in the United States (checked 17 Dec 2026): US$348.51 at TCGplayer.",
-        "answerAge": 1,
-        "ldTypes": [
-          "Organization",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "Product",
-          "Brand",
-          "AggregateOffer",
-          "FAQPage",
-          "Question",
-          "Answer",
-          "BreadcrumbList",
-          "ListItem"
-        ],
+        "h1": 0,
+        "h1Text": "",
+        "kb": 0,
+        "mainStartsAtKb": null,
+        "textChars": 0,
+        "priceInHtml": false,
+        "answer": null,
+        "answerAge": null,
+        "ldTypes": [],
         "ldErrors": 0,
         "schemaProblems": [],
-        "sameAs": true
+        "sameAs": false
       },
       {
         "url": "https://opcompare.app/sealed",
@@ -3745,7 +3635,7 @@
         "noindex": false,
         "h1": 1,
         "h1Text": "One Piece promo cards",
-        "kb": 312,
+        "kb": 311,
         "mainStartsAtKb": 29,
         "textChars": 4613,
         "priceInHtml": true,
@@ -3766,7 +3656,9 @@
         "sameAs": true
       }
     ],
-    "dupTitles": [],
+    "dupTitles": [
+      "HTTP 403"
+    ],
     "homeSchema": {
       "types": [
         "Organization",
@@ -3786,18 +3678,20 @@
       ],
       "sameAs": true
     },
-    "score": 54,
+    "score": 44,
     "notes": [
       "robots blocks sampled pages for meta-externalagent (3)",
-      "server refuses (UA sent from a runner; a firewall may only refuse impersonators) GPTBot=403, meta-externalagent=403",
-      "11 of 24 pages carry no Product/ItemList/Article/FAQ schema",
+      "3 sampled sitemap URLs not 200",
+      "11 of 21 pages carry no Product/ItemList/Article/FAQ schema",
       "schema problems: Product without image",
-      "9 pages show an answer date older than 3 days"
+      "1 of 3 product pages lack a dated price sentence under the h1",
+      "9 pages show an answer date older than 3 days",
+      "duplicate titles: HTTP 403"
     ]
   },
   {
     "origin": "https://tcgprices.app",
-    "at": "2026-12-18T00:57:47.125Z",
+    "at": "2026-12-18T01:11:05.270Z",
     "home": {
       "status": 200,
       "final": "https://tcgprices.app/",
@@ -3834,7 +3728,7 @@
     },
     "llmsFull": 404,
     "alias": {
-      "host": "tcgprices.vercel.app",
+      "host": "tcgprices-sand.vercel.app",
       "status": 200,
       "location": null
     },
@@ -4538,14 +4432,14 @@
     "score": 69,
     "notes": [
       "robots blocks sampled pages for meta-externalagent (2)",
-      "tcgprices.vercel.app answers 200 (no redirect)",
+      "tcgprices-sand.vercel.app answers 200 (no redirect)",
       "9 of 24 pages carry no Product/ItemList/Article/FAQ schema",
       "3 pages show an answer date older than 3 days"
     ]
   },
   {
     "origin": "https://lorcanacompare.com",
-    "at": "2026-12-18T00:57:59.282Z",
+    "at": "2026-12-18T01:11:28.849Z",
     "home": {
       "status": 200,
       "final": "https://lorcanacompare.com/",
@@ -4580,8 +4474,8 @@
     },
     "llmsFull": 404,
     "alias": {
-      "host": "lorcanacompare.vercel.app",
-      "status": 404,
+      "host": "lorcana-compare.vercel.app",
+      "status": 200,
       "location": null
     },
     "entity": {
@@ -5230,7 +5124,7 @@
     "notes": [
       "robots blocks sampled pages for meta-externalagent (22)",
       "server refuses (UA sent from a runner; a firewall may only refuse impersonators) meta-externalagent=403",
-      "lorcanacompare.vercel.app answers 404 (no redirect)",
+      "lorcana-compare.vercel.app answers 200 (no redirect)",
       "home schema has no sameAs",
       "7 of 21 pages carry no Product/ItemList/Article/FAQ schema",
       "duplicate titles: Lorcana Card Prices — Compare 600 Stores | Lorcana Compare"
@@ -5238,7 +5132,7 @@
   },
   {
     "origin": "https://gundamcompare.com",
-    "at": "2026-12-18T00:58:09.362Z",
+    "at": "2026-12-18T01:11:44.399Z",
     "home": {
       "status": 200,
       "final": "https://gundamcompare.com/",
@@ -5273,8 +5167,8 @@
     },
     "llmsFull": 404,
     "alias": {
-      "host": "gundamcompare.vercel.app",
-      "status": 200,
+      "host": "gundam-compare.vercel.app",
+      "status": 500,
       "location": null
     },
     "entity": {
@@ -5341,13 +5235,13 @@
     "notes": [
       "robots blocks sampled pages for meta-externalagent (1)",
       "server refuses (UA sent from a runner; a firewall may only refuse impersonators) meta-externalagent=403",
-      "gundamcompare.vercel.app answers 200 (no redirect)",
+      "gundam-compare.vercel.app answers 500 (no redirect)",
       "home schema has no sameAs"
     ]
   },
   {
     "origin": "https://cyberpunkcompare.com",
-    "at": "2026-12-18T00:58:12.683Z",
+    "at": "2026-12-18T01:11:50.762Z",
     "home": {
       "status": 200,
       "final": "https://cyberpunkcompare.com/",
@@ -6040,7 +5934,7 @@
   },
   {
     "origin": "https://ygocompare.com",
-    "at": "2026-12-18T00:58:22.457Z",
+    "at": "2026-12-18T01:12:05.618Z",
     "home": {
       "status": 200,
       "final": "https://tcgprices.app/games/yugioh",
@@ -6076,6 +5970,11 @@
       "links": 90
     },
     "llmsFull": 301,
+    "alias": {
+      "host": "ygocompare.vercel.app",
+      "status": 301,
+      "location": "https://tcgprices.app/games/yugioh"
+    },
     "entity": {
       "about": 200,
       "contact": 200
@@ -6685,7 +6584,7 @@
       ],
       "sameAs": false
     },
-    "score": 46,
+    "score": 48,
     "notes": [
       "robots blocks sampled pages for meta-externalagent (21)",
       "server refuses (UA sent from a runner; a firewall may only refuse impersonators) GPTBot=301, OAI-SearchBot=301, ChatGPT-User=301, ClaudeBot=301, Claude-SearchBot=301, PerplexityBot=301, Perplexity-User=301, Googlebot=301, bingbot=301, Applebot-Extended=301, meta-externalagent=403, DuckAssistBot=301",
@@ -6699,7 +6598,7 @@
   },
   {
     "origin": "https://swucompare.com",
-    "at": "2026-12-18T00:58:32.726Z",
+    "at": "2026-12-18T01:12:21.277Z",
     "home": {
       "status": 0,
       "final": "https://swucompare.com/",
@@ -6713,7 +6612,7 @@
   },
   {
     "origin": "https://fabcompare.app",
-    "at": "2026-12-18T00:58:32.757Z",
+    "at": "2026-12-18T01:12:21.379Z",
     "home": {
       "status": 0,
       "final": "https://fabcompare.app/",
@@ -6727,7 +6626,7 @@
   },
   {
     "origin": "https://wargamecompare.com",
-    "at": "2026-12-18T00:58:32.797Z",
+    "at": "2026-12-18T01:12:21.476Z",
     "home": {
       "status": 200,
       "final": "https://wargamecompare.com/",
@@ -7505,7 +7404,7 @@
   },
   {
     "origin": "https://brickcompare.app",
-    "at": "2026-12-18T00:58:44.132Z",
+    "at": "2026-12-18T01:12:41.135Z",
     "home": {
       "status": 200,
       "final": "https://brickcompare.app/",
@@ -8180,7 +8079,7 @@
   },
   {
     "origin": "https://ripthebox.com",
-    "at": "2026-12-18T00:58:55.347Z",
+    "at": "2026-12-18T01:12:58.338Z",
     "home": {
       "status": 200,
       "final": "https://ripthebox.com/",
@@ -8432,7 +8331,7 @@
   },
   {
     "origin": "https://tcgreleasedates.com",
-    "at": "2026-12-18T00:59:00.508Z",
+    "at": "2026-12-18T01:13:05.740Z",
     "home": {
       "status": 200,
       "final": "https://tcgreleasedates.com/",
@@ -9147,7 +9046,7 @@
   },
   {
     "origin": "https://compareempire.com",
-    "at": "2026-12-18T00:59:11.259Z",
+    "at": "2026-12-18T01:13:21.408Z",
     "home": {
       "status": 200,
       "final": "https://compareempire.com/",
@@ -10101,7 +10000,7 @@
   },
   {
     "origin": "https://kaeyoung.com",
-    "at": "2026-12-18T00:59:22.573Z",
+    "at": "2026-12-18T01:13:40.499Z",
     "home": {
       "status": 200,
       "final": "https://kaeyoung.com/",
@@ -10750,7 +10649,7 @@
   },
   {
     "origin": "https://scentcompare.app",
-    "at": "2026-12-18T00:59:34.549Z",
+    "at": "2026-12-18T01:13:56.664Z",
     "home": {
       "status": 200,
       "final": "https://scentcompare.app/",
@@ -10785,7 +10684,7 @@
     },
     "llmsFull": 404,
     "alias": {
-      "host": "scentcompare.vercel.app",
+      "host": "scentcompare-pi.vercel.app",
       "status": 200,
       "location": null
     },
@@ -11385,7 +11284,7 @@
     },
     "score": 72,
     "notes": [
-      "scentcompare.vercel.app answers 200 (no redirect)",
+      "scentcompare-pi.vercel.app answers 200 (no redirect)",
       "home schema has no sameAs",
       "18 of 21 pages carry no Product/ItemList/Article/FAQ schema",
       "3 of 3 product pages lack a dated price sentence under the h1",
@@ -11394,7 +11293,7 @@
   },
   {
     "origin": "https://www.camcompare.app",
-    "at": "2026-12-18T00:59:45.793Z",
+    "at": "2026-12-18T01:14:10.811Z",
     "home": {
       "status": 200,
       "final": "https://www.camcompare.app/",

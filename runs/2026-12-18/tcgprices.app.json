@@ -1,6 +1,6 @@
 {
   "origin": "https://tcgprices.app",
-  "at": "2026-12-18T00:57:47.125Z",
+  "at": "2026-12-18T01:11:05.270Z",
   "home": {
     "status": 200,
     "final": "https://tcgprices.app/",
@@ -37,7 +37,7 @@
   },
   "llmsFull": 404,
   "alias": {
-    "host": "tcgprices.vercel.app",
+    "host": "tcgprices-sand.vercel.app",
     "status": 200,
     "location": null
   },
@@ -741,7 +741,7 @@
   "score": 69,
   "notes": [
     "robots blocks sampled pages for meta-externalagent (2)",
-    "tcgprices.vercel.app answers 200 (no redirect)",
+    "tcgprices-sand.vercel.app answers 200 (no redirect)",
     "9 of 24 pages carry no Product/ItemList/Article/FAQ schema",
     "3 pages show an answer date older than 3 days"
   ]

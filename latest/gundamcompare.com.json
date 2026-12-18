@@ -1,6 +1,6 @@
 {
   "origin": "https://gundamcompare.com",
-  "at": "2026-12-18T00:58:09.362Z",
+  "at": "2026-12-18T01:11:44.399Z",
   "home": {
     "status": 200,
     "final": "https://gundamcompare.com/",
@@ -35,8 +35,8 @@
   },
   "llmsFull": 404,
   "alias": {
-    "host": "gundamcompare.vercel.app",
-    "status": 200,
+    "host": "gundam-compare.vercel.app",
+    "status": 500,
     "location": null
   },
   "entity": {
@@ -103,7 +103,7 @@
   "notes": [
     "robots blocks sampled pages for meta-externalagent (1)",
     "server refuses (UA sent from a runner; a firewall may only refuse impersonators) meta-externalagent=403",
-    "gundamcompare.vercel.app answers 200 (no redirect)",
+    "gundam-compare.vercel.app answers 500 (no redirect)",
     "home schema has no sameAs"
   ]
 }
