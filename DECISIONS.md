@@ -28927,3 +28927,12 @@ the same for every market. It is `bx-only`: the programme's 20% holdout never se
 no separate A/B (the same line is the cm1 A/B on Dex and MTG). OutboundLink surface `case_line`, placement `case-line`, tier
 `case`; never the cheapest, never JSON-LD, an alert or a feed. Remove (plan section 10): paid clicks per visitor not up in the on
 arm, or buy clicks down, by 16 Jan.
+
+## 2026-12-18: "Case available" on Booster Box tiles in /sealed (boxes and cases programme, W7)
+
+From 2 Jan 2027 a Booster Box tile on /sealed whose set's case has a price in the market shown carries a small "Case available"
+chip on its photo's bottom corner, `bx-only`, linking the case's own page. The view builder computes the pairs from every group,
+not just the filtered ones (`lib/sealed-view.ts` `caseKeys`, `lib/case-link.ts` `caseKeyFor`/`caseChipOn`); before 2 Jan the view's
+payload is unchanged. The chip is a real link, a SIBLING of the tile's link like the watch heart (a link inside a link is invalid
+HTML), placement `case-chip`, tier `case`. /browse's tiles are left alone (bb1 runs there to 1 Jan). Remove (plan W7): under 10
+chip clicks a week after 14 days.

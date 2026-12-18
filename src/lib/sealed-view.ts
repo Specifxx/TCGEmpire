@@ -9,6 +9,7 @@
 //
 // Server-only: it reads the sealed loader. The result is JSON-safe (firstSeenAt is an
 // ISO string or null) because the API route sends it over fetch.
+import { caseKeyFor, caseChipOn } from "@/lib/case-link";
 import { getSealedGroups, type SealedGroup } from "./sealed-import";
 import { soldOutEverywhere } from "./sealed-offers";
 import { matchSealedGroups } from "./sealed-search";
@@ -55,6 +56,9 @@ export interface SealedView {
   groups: SealedViewGroup[];
   /** groupKeys of products every store we track says are sold out. */
   soldOutKeys: string[];
+  /** Boxes and cases W7 ("Case available" chip, from 2 Jan): a Booster Box's groupKey -> its set's case groupKey, when that case
+   *  has a price in this market (lib/case-link.ts caseKeyFor). Built from every group, not only the filtered ones. */
+  caseKeys?: Record<string, string>;
   typeOptions: string[];
   setOptions: { code: string; name: string }[];
   isFiltered: boolean;
@@ -146,6 +150,17 @@ export async function buildSealedView(country: Country, searchParams: SealedPara
   // nested in another cache (egress rule 6), and it needs no price history.
   const soldOutKeys = [...new Set(all.filter((g) => soldOutEverywhere(g.listings)).map((g) => g.groupKey))];
 
+  // "Case available" (boxes and cases W7): only from 2 Jan 2027 (caseChipOn), so the view's payload is unchanged before then.
+  const caseKeys: Record<string, string> = {};
+  if (caseChipOn()) {
+    const live = new Set(all.filter((g) => (g.lowestPriceCents ?? 0) > 0).map((g) => g.groupKey));
+    for (const g of all) {
+      if (g.productType !== "Booster Box") continue;
+      const k = caseKeyFor(g);
+      if (k && live.has(k)) caseKeys[g.groupKey] = k;
+    }
+  }
+
   // The newest-set callout shows only on the unfiltered view, and only when
   // that set's sealed actually exists in the feed.
   const featuredSetCode = !isFiltered && newest && all.some((g) => g.setCode === newest.code) ? newest.code : null;
@@ -156,6 +171,7 @@ export async function buildSealedView(country: Country, searchParams: SealedPara
     usingFallback,
     groups: groups.map((g) => ({ ...g, firstSeenAt: g.firstSeenAt ? g.firstSeenAt.toISOString() : null })),
     soldOutKeys,
+    caseKeys,
     typeOptions,
     setOptions,
     isFiltered,
