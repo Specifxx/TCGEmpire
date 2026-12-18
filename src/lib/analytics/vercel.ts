@@ -304,6 +304,36 @@ export async function loadShareCounts(since: string, until: string): Promise<Sha
   }
 }
 
+// SHARED LINKS (2026-12-18, earnings/shared-links.ts): TCG Prices' /l short links send `wrap_visit` for each human visit a shared
+// link brings, and its share-link tool `wrap_copy` for each link copied. Totals over the range, every project (only TCG Prices
+// sends them today). Two requests a project; a project without them is zero.
+export interface WrapCounts {
+  status: AnalyticsStatus;
+  detail?: string;
+  visits: number;
+  copies: number;
+}
+
+export async function loadWrapCounts(since: string, until: string): Promise<WrapCounts> {
+  const cred = credentials();
+  if (!cred) return { status: "not-configured", visits: 0, copies: 0 };
+  try {
+    const projects = await listProjects(cred.token, cred.team);
+    const per = await pool(projects, 4, async (p) => {
+      const q = (name: string) => ({ teamId: cred.team, projectId: p.id, since, until, by: "day", limit: "100", filter: `eventName eq '${name}'` });
+      const [v, c] = await Promise.all([
+        get("/v1/query/web-analytics/events/aggregate", q("wrap_visit"), cred.token).catch(() => null),
+        get("/v1/query/web-analytics/events/aggregate", q("wrap_copy"), cred.token).catch(() => null),
+      ]);
+      const sum = (rows: { count: number }[]) => rows.reduce((n, x) => n + x.count, 0);
+      return { visits: sum(parseTimeRows(v)), copies: sum(parseTimeRows(c)) };
+    });
+    return { status: "ok", visits: per.reduce((n, x) => n + x.visits, 0), copies: per.reduce((n, x) => n + x.copies, 0) };
+  } catch (e) {
+    return { status: "error", detail: e instanceof Error ? scrubSecrets(e.message).slice(0, 200) : "Request failed", visits: 0, copies: 0 };
+  }
+}
+
 // BUY CLICKS PER VISITOR (2026-11-10, site review X6): every site sends a `buy_click`
 // event when a visitor leaves for a store, eBay, TCGplayer or Amazon. The Monday
 // report shows, per site and week, daily visitors summed and buy clicks, so a layout
