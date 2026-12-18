@@ -18,7 +18,8 @@ test("the price quoted to the first store (2026-12-09): US$49 for four weeks, no
   for (const k of SPOTLIGHT_SITES) assert.ok(/^[a-z]{2,12}$/.test(k), k);
   for (const k of SPOTLIGHT_SITES) assert.deepEqual(parseStoreKey(`store:click:iconic-tcg.com:${k}:2026-12`)?.site, k);
   // Never above our cheapest package, so it stays the small-store entry product.
-  assert.ok(SPOTLIGHT_PRICE_CENTS <= Math.min(...SCOPES.map((s) => s.price.bronze)));
+  // Since 2026-12-18 (rate rule) a one-site Bronze can cost less; the spotlight runs on every card site, so it stays under all nine.
+  assert.ok(SPOTLIGHT_PRICE_CENTS <= SCOPES.find((s) => s.key === "all9")!.price.bronze);
 });
 
 test("a spotlight never rides the old feed, so no deployed featured box or advertisers' box can draw one", () => {
