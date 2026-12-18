@@ -199,3 +199,18 @@ test("hb1 and op-hb1 have no holdout since 18 Dec: one arm's rates and the befor
   assert.equal(end.verdict.kind, "no-call");
   assert.match(end.verdict.line, /before\/after/);
 });
+
+// Premium plan A27 (2026-12-18): P2 sends pab_seen and premium_checkout_started with pk = "pab2-<arm>".
+test("pab2 is read from its two stage events by pk and judged like any test", async () => {
+  const m = await import("../src/lib/earnings/experiments");
+  assert.equal(m.pkArm("pab2-b", "pab2"), "b");
+  assert.equal(m.pkArm("pab1-a", "pab2"), null);
+  assert.equal(m.pkArm("pab2-", "pab2"), null);
+  const x = m.EXPERIMENTS.find((e) => e.id === "pab2")!;
+  assert.ok(x.pkEvents);
+  assert.deepEqual(x.pkEvents!.stages, { seen: "pab_seen", checkout: "premium_checkout_started" });
+  const data = { status: "ok" as const, fetchedAt: 0, counts: { "rc|pab2": { "a:seen": 400, "a:checkout": 4, "b:seen": 410, "b:checkout": 9 } } };
+  const r = m.readExperiment(x, data, "2026-12-21");
+  assert.match(r.parts[0], /checkout a 1\.0% \(4\/400\) vs b 2\.2% \(9\/410\)/);
+  assert.equal(r.verdict.kind, "no-call");
+});

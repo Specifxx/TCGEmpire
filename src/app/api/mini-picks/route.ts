@@ -19,7 +19,8 @@ export async function GET(req: Request) {
   const [ebay, tcg] = await Promise.all([
     cachedEbayPicks(code, LIMIT).catch(() => []),
     getSealedGroups("US")
-      .then((groups) => sealedTcgPicks(groups, HOME_DEMAND, LIMIT))
+      // An asked set is the page's own: its case and box lead the TCGplayer tiles (boxes and cases plan W4, 2026-12-18).
+      .then((groups) => sealedTcgPicks(groups, HOME_DEMAND, LIMIT, undefined, undefined, asked && setByCode(asked) ? asked : null))
       .catch(() => []),
   ]);
   return Response.json(

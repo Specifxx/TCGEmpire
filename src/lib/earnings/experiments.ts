@@ -60,6 +60,10 @@ export interface Experiment {
   /** No holdout (owner, 2026-12-18: "can we not do half and half?"): every visitor gets arms[1]; the line prints that arm's rates per
    *  goal and this baseline note, and no rule calls a winner: the before/after read is made by hand against the baseline. */
   beforeAfter?: string;
+  /** A Premium test (lib/premium-ab.ts) that sends each stage as its OWN event with one property, pk = "<prefix>-<arm>" (pab_seen,
+   *  premium_checkout_started), instead of one event with k. The reader asks each stage's event by eventData/pk and files the
+   *  counts under `event` as "<arm>:<stage>", so the rule below reads it like any other test (Premium plan A27, 2026-12-18). */
+  pkEvents?: { prefix: string; stages: Record<string, string> };
 }
 
 export const SEQ_EARLY_P = 0.005;
@@ -70,6 +74,11 @@ export const SEQ_MIN_HITS = 100;
 export const BACK_DAYS = 14;
 
 export const EXPERIMENTS: readonly Experiment[] = [
+  // P2 (Premium team): the upgrade pop-up opens on Annual (b) or Monthly (a), 7 to 20 Dec (lib/premium-ab.ts PAB2). Its read had
+  // waited on a browser since 3 Dec; this line reads it from Vercel's API like every other test (action A27, call 21 Dec).
+  // P4 (Premium team, action A27): a new account's welcome toast offers the Day Pass (b) or today's setup link (a), 21 to 27 Dec.
+  { id: "pab3", area: "revenue", what: "Rift welcome toast offers the US$0.99 Day Pass (b) vs the setup link (a)", sites: ["rc"], event: "pab3", kit: false, arms: ["a", "b"], seen: "seen", goals: ["checkout"], from: "2026-12-21", to: "2026-12-27", pkEvents: { prefix: "pab3", stages: { seen: "pab_seen", checkout: "premium_checkout_started" } } },
+  { id: "pab2", area: "revenue", what: "Rift upgrade pop-up opens on Annual (b) vs Monthly (a)", sites: ["rc"], event: "pab2", kit: false, arms: ["a", "b"], seen: "seen", goals: ["checkout"], from: "2026-12-07", to: "2026-12-20", pkEvents: { prefix: "pab2", stages: { seen: "pab_seen", checkout: "premium_checkout_started" } } },
   // The test kit's first wave (lib/xp.ts, DECISIONS.md "The test kit", 2026-12-03).
   { id: "r1", area: "revenue", what: '"Also on TCGplayer" (Ad) under the best-price card when the best store pays nothing', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["paid", "tcg", "buy"], from: "2026-12-08", to: "2026-12-21" },
   // g1, h1, c1, a1, mkt-order ended 10 Dec 2026 (owner, focus plan 11 Dec): g1 and h1 past their guardrails, the rest unreadable.
@@ -165,6 +174,20 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // a third each, one event `dfn` k = "<arm>:<stage>" on Rift and OP (pooled; OP from its 21 Dec release). A/B/C: one line per variant.
   { id: "dfn1-flip", compares: 2, area: "revenue", what: 'Premium tool named "Flip Finder" (flip) vs "Deal Finder" (deal)', sites: ["rc", "oc"], event: "dfn", kit: false, arms: ["deal", "flip"], seen: "seen", goals: ["open", "prem", "checkout", "buy"], guard: "buy", from: "2026-12-19", to: "2027-01-01", sequential: true },
   { id: "dfn1-arb", compares: 2, area: "revenue", what: 'Premium tool named "Arbitrage Finder" (arb) vs "Deal Finder" (deal)', sites: ["rc", "oc"], event: "dfn", kit: false, arms: ["deal", "arb"], seen: "seen", goals: ["open", "prem", "checkout", "buy"], guard: "buy", from: "2026-12-19", to: "2027-01-01", sequential: true },
+  // THE BOXES AND CASES PROGRAMME (owner, 2026-12-18: "we need boxes and cases everywhere"; lib/bx-boot.ts, plan
+  // strategy/boxes-cases-plan-2026-12-18.md): ONE 20% holdout (`bx-arm`) hides every always-on placement of the programme (search
+  // sealed row, guide "Open the set" box, case line, case chip, last-viewed tile, return card) instead of a test each. One event `bx`
+  // k = "<arm>:<stage>"; sealed = the visit's first paid click on a sealed product (the deciding goal), case = its first case click,
+  // buy guards. Starts Tue 22 Dec (weekend rhythm), final read 16 Jan 2027; then the holdout drops to 5% as a standing control. A site
+  // joins bx-all when it carries the boot script (Rift, Dex, MTG on 18 Dec; the sites moving onto the Dex engine when swept).
+  { id: "bx-all", area: "revenue", what: "boxes and cases programme, every placement (on, 80%) vs the 20% holdout (hold), pooled", sites: ["rc", "dex", "mtg"], event: "bx", kit: false, arms: ["hold", "on"], seen: "seen", goals: ["sealed", "paid", "buy", "case"], guard: "buy", from: "2026-12-22", to: "2027-01-15", sequential: true },
+  { id: "bx-rc", area: "revenue", what: "boxes and cases programme on Rift (on vs hold)", sites: ["rc"], event: "bx", kit: false, arms: ["hold", "on"], seen: "seen", goals: ["sealed", "paid", "buy", "case"], guard: "buy", from: "2026-12-22", to: "2027-01-15", sequential: true },
+  { id: "bx-dex", area: "revenue", what: "boxes and cases programme on Dex (on vs hold)", sites: ["dex"], event: "bx", kit: false, arms: ["hold", "on"], seen: "seen", goals: ["sealed", "paid", "buy", "case"], guard: "buy", from: "2026-12-22", to: "2027-01-15", sequential: true },
+  { id: "bx-mtg", area: "revenue", what: "boxes and cases programme on MTG (on vs hold)", sites: ["mtg"], event: "bx", kit: false, arms: ["hold", "on"], seen: "seen", goals: ["sealed", "paid", "buy", "case"], guard: "buy", from: "2026-12-22", to: "2027-01-15", sequential: true },
+  // cm1, the case step-up (Dex/MTG lib/xp.ts cm1, components/CaseLine.tsx): on a booster box's price list and quick view, one line under
+  // the paid rows, "Case of 6: $X at TCGplayer (≈ $Y a box)" with its buy button (line) vs today (off, the 17 Dec case link stays).
+  // Starts 2 Jan, after f1 and k1 end on 31 Dec. Paid clicks decide, buy guards, case clicks are the second metric.
+  { id: "cm1", area: "revenue", what: 'box price lists + quick views: "Case of N: $X at TCGplayer (≈ $Y a box)" line under the paid rows (line) vs today (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "line"], seen: "seen", goals: ["paid", "buy", "tcg"], guard: "buy", from: "2027-01-02", to: "2027-01-15", sequential: true },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 
@@ -324,6 +347,7 @@ export async function refreshExperiments(today: string): Promise<ExperimentsData
   const want = new Map<string, { site: string; event: string; since: string; until: string; ids: Set<string> | null }>();
   for (const x of live)
     for (const site of x.sites) {
+      if (x.pkEvents) continue; // asked below, one query per stage event
       const until = readUntil(x) < today ? readUntil(x) : today;
       if (x.kit) {
         const key = `${site}|${x.event}|${x.from}|${until}`;
@@ -352,10 +376,34 @@ export async function refreshExperiments(today: string): Promise<ExperimentsData
         for (const [k, v] of Object.entries(found)) into[k] = (into[k] ?? 0) + v;
       }),
     );
+    // The Premium tests' separate stage events (pkEvents above).
+    for (const x of live.filter((t) => t.pkEvents)) {
+      const until = readUntil(x) < today ? readUntil(x) : today;
+      for (const site of x.sites) {
+        const into = (base.counts[`${site}|${x.event}`] ??= {});
+        for (const [stage, event] of Object.entries(x.pkEvents!.stages)) {
+          for (const p of projects.filter((q) => q.site === site)) {
+            const m = valueCounts(
+              await get("/v1/query/web-analytics/events/aggregate", { teamId: cred.team, projectId: p.id, since: x.from, until, by: "eventData/pk", limit: "100", filter: `eventName eq '${event}'` }, cred.token),
+            );
+            for (const [k, v] of m) {
+              const arm = pkArm(k, x.pkEvents!.prefix);
+              if (arm) into[`${arm}:${stage}`] = (into[`${arm}:${stage}`] ?? 0) + v;
+            }
+          }
+        }
+      }
+    }
     return base;
   } catch (e) {
     return { ...base, status: "error", detail: e instanceof Error ? scrubSecrets(e.message).slice(0, 200) : "Request failed" };
   }
+}
+
+/** "pab2-b" with prefix "pab2" → "b"; anything else → null. Pure. */
+export function pkArm(value: string, prefix: string): string | null {
+  const m = new RegExp(`^${prefix}-([a-z])$`).exec(value ?? "");
+  return m ? m[1] : null;
 }
 
 const todayUtc = () => new Date().toISOString().slice(0, 10);

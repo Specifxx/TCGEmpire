@@ -40,7 +40,9 @@ test("a new account returned to its page gets one quiet 'account ready' toast po
   const w = code("src/components/SignupWelcome.tsx");
   assert.match(w, /markSignupSession\(\);/);
   assert.match(w, /const WELCOME_FREE = "Your free account is ready\.";/);
-  assert.match(w, /if \(pathname !== "\/dashboard"\) \{\s*welcomed\.current = true;\s*setToast\(WELCOME_FREE\);\s*setToastAction\(\{ href: "\/dashboard", label: "Get set up →" \}\);/);
+  assert.match(w, /if \(pathname !== "\/dashboard"\) \{\s*welcomed\.current = true;/);
+  // P4 (PAB3, 21-28 Dec 2026): arm B's one toast offers the Day Pass; every other visitor gets today's toast.
+  assert.match(w, /if \(p4 === "b"\) \{\s*setToast\(WELCOME_PASS\);\s*setToastAction\(\{ href: WELCOME_PASS_HREF, label: "See passes →" \}\);\s*\} else \{\s*setToast\(WELCOME_FREE\);\s*setToastAction\(\{ href: "\/dashboard", label: "Get set up →" \}\);/);
   // A free-week account (lib/premium-free-week.ts) gets the same ONE toast, reworded in place, never a second one.
   assert.match(w, /setToast\(\(t\) => \(t === WELCOME_FREE \? WELCOME_FREE_WEEK : t\)\);/);
   // A completed pending watch is more specific, so its toast takes over and drops

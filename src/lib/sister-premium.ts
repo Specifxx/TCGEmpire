@@ -53,6 +53,10 @@ export const SISTER_PREMIUM_SITES: PremiumSite[] = [
   // BrickCompare (2026-11-28, owner: sealed LEGO; the collection tracker and alerts on the same account). Email link only until it has
   // its own Google client. brickcompare.vercel.app is accepted while the domain is not bought (lib/sister-alerts/sites.ts).
   { key: "brick", name: "BrickCompare", url: "https://brickcompare.app", oldHosts: ["brickcompare.vercel.app"] },
+  // FabCompare and SWUCompare (2026-12-18, owner: new Flesh and Blood and Star Wars: Unlimited sites): sign-in, watch list and Premium
+  // as on TCG Prices, whose engine they copy. Email link only until each has its own Google client.
+  { key: "fab", name: "FabCompare", url: "https://fabcompare.app", oldHosts: ["fabcompare.vercel.app"] },
+  { key: "swu", name: "SWUCompare", url: "https://swucompare.com", oldHosts: ["swucompare.vercel.app", "www.swucompare.com"] },
 ];
 
 /**

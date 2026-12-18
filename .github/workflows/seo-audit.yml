@@ -33,7 +33,7 @@ jobs:
           - https://cyberpunkcompare.com
           # bandaicompare.com: merged into tcgprices.app 2026-11-26 (owner); every page 301s to its twin, audited there.
           - https://wargamecompare.com
-          # figurecompare.com: paused 2026-12-09 (owner), not audited.
+          - https://figurecompare.com
           - https://kaeyoung.com
           - https://scentcompare.app
           # sportscardcompare.com and motorcompare.app: paused 2026-12-09 (owner), not audited.

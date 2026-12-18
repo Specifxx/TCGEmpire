@@ -23,7 +23,7 @@ export function AmazonAccessories({ pageType, kind = "single", className = "", c
   if (!a || !picks.length) return null;
   const xmas = accessoryXmas(at);
   return (
-    <aside aria-label={xmas ? "Stocking stuffers for collectors" : "Protect your pulls"} className={`card-surface px-4 py-3 ${className}`} data-amazon-accessories={placement}>
+    <aside aria-label={xmas ? "Stocking stuffers for collectors" : "Protect your pulls"} className={`card-surface px-4 py-3 ${className}`} data-amazon-accessories={placement} data-place={placement}>
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <p className="text-sm font-semibold text-white">{xmas ? "Stocking stuffers for collectors" : kind === "single" ? "Protect this card" : "Opening it? Protect your pulls"}</p>
         <p className="text-xs text-slate-400">Sleeves, holders and binders on {a.label}</p>

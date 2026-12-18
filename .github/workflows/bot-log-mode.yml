@@ -1,0 +1,27 @@
+name: Bot protection, log mode only (Dex, MTG, TCG Prices)
+
+# Log only: blocks nothing (scripts/bot-log-mode.mjs). Runs on push of its own files to a claude/ branch, or by hand.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/bot-log-mode.yml", "scripts/bot-log-mode.mjs"]
+
+permissions:
+  contents: read
+
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Apply (log mode)
+        env:
+          VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+          APPLY: "1"
+        run: node scripts/bot-log-mode.mjs

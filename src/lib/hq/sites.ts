@@ -88,7 +88,8 @@ export const HQ_SITES: HqSite[] = [
   { key: "cyberpunk", label: "Cyberpunk Compare", url: "https://cyberpunkcompare.com", host: "cyberpunkcompare.com", repo: "cyberpunkcompare", tags: ["cyberpunk"], monitor: { workflow: "ops-monitor.yml", everyH: 3 }, coverage: { state: "data/state/ebay.json" } },
   { key: "bandai", label: "BandaiCompare", url: "https://bandaicompare.com", host: "bandaicompare.com", repo: "bandaicompare", tags: ["bandai"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
   { key: "wgc", label: "WargameCompare", url: "https://wargamecompare.com", host: "wargamecompare.com", repo: "wargamecompare", tags: ["wgc"], monitor: { workflow: "ops-monitor.yml", everyH: 168 } },
-  // FigureCompare PAUSED 2026-12-09 (owner), after its eBay account-deletion endpoint moved to TCG Prices. Put the row back to unpause.
+  // FigureCompare: paused 2026-12-09, back on 2026-12-18 for a 4-week trial (owner; go/no-go 15 Jan 2027). No eBay share (API4 is TCG Prices').
+  { key: "figure", label: "FigureCompare", url: "https://figurecompare.com", host: "figurecompare.com", repo: "figurecompare", tags: ["figure"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
   { key: "ky", label: "KaeYoung", url: "https://kaeyoung.com", host: "kaeyoung.com", repo: "kaeyoung", tags: ["ky"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
   { key: "sc", label: "ScentCompare", url: "https://scentcompare.app", host: "scentcompare.app", repo: "scentcompare", tags: ["sc"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
   {
@@ -121,6 +122,14 @@ export const HQ_SITES: HqSite[] = [
   // Rip the Box (owner, 2026-12-11): pack opener with real TCGplayer prices. Public like TCG Release Dates; HQ watches its
   // daily sync, whose data commit is the one [deploy] release a day.
   { key: "rtb", label: "Rip the Box", url: "https://ripthebox.com", host: "ripthebox.com", repo: "ripthebox", owner: "compare-empire", tags: ["rtb"], monitor: null,
+    jobs: [{ file: "sync.yml", label: "Daily prices", maxAgeH: 26 }],
+  },
+  // FabCompare and SWUCompare (owner, 2026-12-18): Flesh and Blood and Star Wars: Unlimited, sealed first, data synced daily from
+  // TCG Prices by TCGplayer id; HQ watches each daily sync, whose data commit is the one [deploy] release a day.
+  { key: "fab", label: "FabCompare", url: "https://fabcompare.app", host: "fabcompare.app", repo: "fabcompare", tags: ["fab"], monitor: null,
+    jobs: [{ file: "sync.yml", label: "Daily prices", maxAgeH: 26 }],
+  },
+  { key: "swu", label: "SWUCompare", url: "https://swucompare.com", host: "swucompare.com", repo: "swucompare", tags: ["swu"], monitor: null,
     jobs: [{ file: "sync.yml", label: "Daily prices", maxAgeH: 26 }],
   },
   // MotorCompare and SportsCardCompare are PAUSED (owner, 2026-12-09: "cut the sites that aren't earning"): their Vercel
