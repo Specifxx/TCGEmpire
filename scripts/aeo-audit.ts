@@ -26,15 +26,15 @@ import { mkdirSync, writeFileSync } from "node:fs";
 
 type SiteDef = { origin: string; alias?: string; game?: string };
 const ALL: SiteDef[] = [
-  { origin: "https://riftcompare.com", alias: "riftcompare.vercel.app" },
+  { origin: "https://riftcompare.com", alias: "tcg-empire.vercel.app" },
   { origin: "https://dexcompare.io" },
   { origin: "https://mtgcompare.app", alias: "mtgcompare.vercel.app" },
   { origin: "https://opcompare.app", alias: "opcompare.vercel.app" },
-  { origin: "https://tcgprices.app", alias: "tcgprices.vercel.app" },
-  { origin: "https://lorcanacompare.com", alias: "lorcanacompare.vercel.app" },
-  { origin: "https://gundamcompare.com", alias: "gundamcompare.vercel.app" },
+  { origin: "https://tcgprices.app", alias: "tcgprices-sand.vercel.app" },
+  { origin: "https://lorcanacompare.com", alias: "lorcana-compare.vercel.app" },
+  { origin: "https://gundamcompare.com", alias: "gundam-compare.vercel.app" },
   { origin: "https://cyberpunkcompare.com", alias: "cyberpunkcompare.vercel.app" },
-  { origin: "https://ygocompare.com" },
+  { origin: "https://ygocompare.com", alias: "ygocompare.vercel.app" },
   { origin: "https://swucompare.com" },
   { origin: "https://fabcompare.app" },
   { origin: "https://wargamecompare.com", alias: "wargamecompare.vercel.app" },
@@ -43,7 +43,7 @@ const ALL: SiteDef[] = [
   { origin: "https://tcgreleasedates.com", alias: "tcgreleasedates.vercel.app" },
   { origin: "https://compareempire.com", alias: "compareempiretake2.vercel.app" },
   { origin: "https://kaeyoung.com", alias: "kaeyoung.vercel.app" },
-  { origin: "https://scentcompare.app", alias: "scentcompare.vercel.app" },
+  { origin: "https://scentcompare.app", alias: "scentcompare-pi.vercel.app" },
   { origin: "https://www.camcompare.app", alias: "camcompare.vercel.app" },
 ];
 const pick = (process.env.SITES ?? "").split(",").map((s) => s.trim()).filter(Boolean);
