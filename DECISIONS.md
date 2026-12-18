@@ -28908,3 +28908,12 @@ and its case has an in-stock store price in the alert's region, the email adds o
 <region> stores today", linking the case page with `utm_campaign=email-case`. The price is the feed's own store price (never eBay,
 never a conversion); no box count is claimed. It rides emails that already go out: no new send, inside the shared alert cap.
 Feeds that carry `c` from 18 Dec: MTG Compare, DexCompare, TCG Prices. Remove the line if its click rate is under 1% over 4 sends.
+
+## 2026-12-18: The sponsor "Featured" tile, built switched off
+
+Owner, 2026-12-18: "boxes and cases everywhere" (plan W11). The 17 Dec sponsor pitch needed a concrete thing to buy: the top left tile
+of the side rails as a "Featured · <sponsor>" tile for a store's or brand's own box or case (`src/lib/featured-tile.ts`,
+`GutterAds.tsx`, surface `featured_tile`). `FEATURED_TILES` is empty, so nothing shows. An entry runs only in its markets and between
+its dates, links https only, never Amazon, never changes price order and never claims "cheapest"; it takes one TCGplayer tile's place.
+Its price is the owner's call (one decision card on 18 Dec; recommendation: free inside Gold for the 11 companies pitched, US$99 per
+site per four weeks alone). Rift's rails first; the Dex, MTG and TCG Prices rails get the same entry when the first sponsor is placed.

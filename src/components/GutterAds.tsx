@@ -19,6 +19,7 @@ import { adBlockAllowed } from "@/lib/ad-routes";
 import { load } from "./InlineAds";
 import { setOfPath } from "@/lib/path-set";
 import { railTiles, type MiniData, type Tile } from "./PhoneDockAds";
+import { activeFeatured, type FeaturedTile } from "@/lib/featured-tile";
 
 /** The narrowest window with room for a rail either side of the page's 1152px content (about 144px each). */
 export const GUTTER_MIN = 1440;
@@ -48,11 +49,23 @@ export function GutterAds() {
   return <GutterAdsOn />;
 }
 
-function Rail({ side, tiles, pageType, country }: { side: "left" | "right"; tiles: Tile[]; pageType: string; country: string }) {
+function Rail({ side, tiles, pageType, country, featured }: { side: "left" | "right"; tiles: Tile[]; pageType: string; country: string; featured?: FeaturedTile | null }) {
   return (
     <div className={`gutter-ads gutter-ads-${side}`} data-ad="rail">
       <p className="gutter-ad-label" title={country !== "US" ? AD_FX_NOTE : undefined}>Ad</p>
       <ul role="list" className="gutter-list">
+        {featured && (
+          <li key="featured" data-place="featured-tile">
+            <OutboundLink href={featured.href} retailer="featured_tile" country={country} cardName={featured.name} pageType={pageType} surface="featured_tile" className="group block" aria-label={`${featured.name} at ${featured.sponsor} (featured, sponsored)`}>
+              <span className="relative block aspect-[3/4] w-full overflow-hidden rounded-md">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={featured.image} alt="" aria-hidden="true" width={160} height={213} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain opacity-90 transition-opacity group-hover:opacity-100" />
+              </span>
+              <span className="mt-1 line-clamp-1 block text-[11px] leading-4 opacity-70">{featured.name}</span>
+              <span className="block text-[10px] leading-4 opacity-60">Featured · {featured.sponsor}</span>
+            </OutboundLink>
+          </li>
+        )}
         {tiles.map((t) => (
           <li key={t.key}>
             <OutboundLink href={t.href} retailer="tcgplayer_gutter" country={country} cardId={t.cardId} cardName={t.name} price={t.cents / 100} pageType={pageType} surface="gutter_ads" className="group block" aria-label={`${t.name}, ${t.price}, on TCGplayer (sponsored)`}>
@@ -95,12 +108,15 @@ function GutterAdsOn() {
   }, [on, pathname]);
   if (!on || !data) return null;
   const tiles: Tile[] = railTiles(data, country, "gutter").tcg.filter((t) => t.image);
-  const { left, right } = splitSides(tiles);
+  // The sponsor's Featured tile (lib/featured-tile.ts; off while the list is empty) takes the top left slot, one TCGplayer tile fewer.
+  const featured = activeFeatured(country);
+  const { left: left0, right } = splitSides(tiles);
+  const left = featured ? left0.slice(0, PER_SIDE - 1) : left0;
   if (left.length < 1 || right.length < 1) return null;
   const pageType = `gutter-${pathname?.split("/")[1] || "home"}`;
   return (
     <>
-      <Rail side="left" tiles={left} pageType={pageType} country={country} />
+      <Rail side="left" tiles={left} pageType={pageType} country={country} featured={featured} />
       <Rail side="right" tiles={right} pageType={pageType} country={country} />
     </>
   );
