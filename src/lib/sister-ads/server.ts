@@ -6,7 +6,7 @@ import { sendEmail, emailShell, escapeHtml } from "../email";
 import { notifyOwnerBounded } from "../ops/notify-owner";
 import { sisterSite } from "../sister-alerts/sites";
 import { WEEK_MS, WEEK_PRICE_CENTS, amountFor, startFor, type AdInput, type AdRegion, type PublicAd } from "./core";
-import { OWNER_GRANTS, RENEWAL_NOTICE_DAYS, SPOTLIGHT, SPOTLIGHT_SITE_NAMES, SPOTLIGHT_PRICE_CENTS, spotlightPriceCents, usdText, SPOTLIGHT_WEEKS, foldStoreTraffic, isSpotlightSite, monthKey, storeClickKey, storeOrdersKey, storeSalesKey, type StoreTraffic, renewalsDue, spotlightStart, urlIsStore, type SpotlightApplication, type PublicSpotlight, type SpotlightInput } from "./spotlight";
+import { OWNER_GRANTS, RENEWAL_NOTICE_DAYS, SPOTLIGHT, SPOTLIGHT_SITE_NAMES, SPOTLIGHT_SITES, SPOTLIGHT_PRICE_CENTS, spotlightPriceCents, usdText, SPOTLIGHT_WEEKS, foldStoreTraffic, isSpotlightSite, monthKey, storeClickKey, storeOrdersKey, storeSalesKey, type StoreTraffic, renewalsDue, spotlightStart, urlIsStore, type SpotlightApplication, type PublicSpotlight, type SpotlightInput } from "./spotlight";
 import { PACKAGE_WEEKS, TIERS, TIER_INFO, adSite, packagePrice, scope as scopeOf, scopesCovering, usd, type Enquiry, type PackageGrant, type ScopeKey, type Tier } from "./packages";
 
 /** A site an ad can be ordered from or drawn on: a sister site, or RiftCompare / OP Compare (packages.ts). */
@@ -373,7 +373,7 @@ export async function offerCheckout(id: string): Promise<string | null> {
     }
     const what =
       ad.tier === SPOTLIGHT
-        ? "Store spotlight: all eight card price sites, four weeks"
+        ? `Store spotlight: all ${SPOTLIGHT_SITES.length} card price sites, four weeks`
         : `${TIER_INFO[ad.tier as Tier]?.name ?? "Featured"} package: ${scopeOf(ad.scope as ScopeKey)?.name ?? ad.scope}, four weeks`;
     const session = await stripe().checkout.sessions.create({
       mode: "payment",

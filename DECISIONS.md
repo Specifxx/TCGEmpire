@@ -29001,3 +29001,17 @@ items into singles products: the title must name Riftbound and, with `feedProduc
 with it ("Singles"). The title matcher decides every printing (the feed has no ids; its titles carry "Radiance 075/167",
 which resolveCardId reads). Singles only for now: the sealed importer skips googlefeed. Postage A$2.50 from the feed's
 g:shipping, unmeasured in the shipping snapshot. `tests/googlefeed-store.test.ts`, `tests/cardhive.test.ts`.
+
+## SWUCompare and FabCompare join the store spotlight and the ad packages (2026-12-18)
+
+Every SWUCompare product page asked `/api/sister-ads/swu/spotlights` and got a 404: the two sites launched on 18 Dec with TCG
+Prices' spotlight box, but `SPOTLIGHT_SITES` and `AdSiteKey` here did not know `swu` or `fab`. Both are now in
+`SPOTLIGHT_SITES` (one spotlight still runs on every card site, still US$49 for four weeks: the new sites add reach, not price)
+and in `AD_SITES`. The store-traffic key parser (`parseStoreKey`) was a hand-written list of the eight sites, so clicks from
+the new sites would have been dropped silently; it is now built from `SPOTLIGHT_SITES`. Packages: both join the smaller-games
+group (`small5`, now seven games, US$29/59/89 for Bronze/Silver/Gold, unchanged because the rate rule prices the group on its
+combined visits) and every-site package (`all9`, now eleven sites, US$99/199/299). No one-site package for them: with no
+audience the rule would floor them at US$19, cheaper than the group they belong to. Their visits are 0 in `AD_SITES` until a
+month of Vercel Web Analytics exists, so no page claims visitors they have not had. The keys `small5` and `all9` stay as they
+were because stored orders carry them. `adSiteForOrigin` now drops `www.` on both sides, so FabCompare's www origin is
+accepted. `tests/advertise-packages.test.ts`, `tests/store-spotlight.test.ts`.

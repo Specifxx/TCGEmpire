@@ -14,7 +14,7 @@ export const revalidate = 86400;
 
 const TITLE = "Advertise on a Trading Card Game Price Comparison Site | RiftCompare";
 const DESCRIPTION =
-  "Reach trading card game buyers on RiftCompare and eight more TCG price comparison sites: about 290,000 page views a month, Bronze, Silver and Gold ad packages at fixed prices, paid by card through Stripe.";
+  "Reach trading card game buyers on RiftCompare and ten more TCG price comparison sites: about 290,000 page views a month, Bronze, Silver and Gold ad packages at fixed prices, paid by card through Stripe.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
