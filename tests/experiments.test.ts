@@ -185,3 +185,17 @@ test("Rift's f1 counts visits: seen once, then the visit's first buy and first p
   assert.match(src, /if \(!sessionStorage\.getItem\("f1-seen"\)\) return;/);
   assert.match(readFileSync("src/components/OutboundLink.tsx", "utf8"), /f1Click\(isPaidLink\(href\)\)/);
 });
+
+test("hb1 and op-hb1 have no holdout since 18 Dec: one arm's rates and the before/after note, never a rule call", () => {
+  const hb1 = EXPERIMENTS.find((x) => x.id === "hb1")!;
+  assert.ok(hb1.beforeAfter);
+  assert.ok(EXPERIMENTS.find((x) => x.id === "op-hb1")!.beforeAfter);
+  const data = { status: "ok" as const, fetchedAt: 0, counts: { "rc|home_box": { "all:seen": 400, "all:buy": 40, "all:paid": 10, "box:seen": 90, "off:seen": 100, "off:buy": 50 } } };
+  const run = readExperiment(hb1, data, "2026-12-21");
+  assert.equal(run.verdict.kind, "running");
+  assert.match(run.parts[0], /^buy 10\.0% \(40\/400\)$/);
+  assert.ok(!/CHECK/.test(run.verdict.line));
+  const end = readExperiment(hb1, data, "2026-12-26");
+  assert.equal(end.verdict.kind, "no-call");
+  assert.match(end.verdict.line, /before\/after/);
+});

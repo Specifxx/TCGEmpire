@@ -9,7 +9,7 @@ export function hb1ArmNow(now: number = Date.now()): Hb1Arm | null {
   if (now < Date.parse(HB1_START) || now >= Date.parse(HB1_END)) return null;
   try {
     const v = localStorage.getItem(HB1_KEY);
-    return v === "off" || v === "box" ? v : null;
+    return v === "off" || v === "box" || v === "all" ? v : null;
   } catch {
     return null;
   }

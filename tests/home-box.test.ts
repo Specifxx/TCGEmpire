@@ -21,15 +21,15 @@ function boot(now: number, path: string, stored: string | null = null) {
 
 const during = Date.parse(HB1_START) + 3600_000;
 
-test("hb1 boot: tosses a coin only on the home page, inside the dates", () => {
-  const home = boot(during, "/");
-  assert.ok(home.arm === "off" || home.arm === "box");
-  assert.equal(home.attr, home.arm);
+test("hb1 boot: no coin since 18 Dec, every home visitor gets the shelf (arm all), inside the dates", () => {
+  for (let i = 0; i < 20; i++) assert.deepEqual(boot(during, "/"), { arm: "all", attr: "box" });
   assert.deepEqual(boot(during, "/card/x"), { arm: null, attr: null });
   assert.deepEqual(boot(Date.parse(HB1_START) - 1, "/"), { arm: null, attr: null });
-  assert.deepEqual(boot(Date.parse(HB1_END), "/", "box"), { arm: "box", attr: null });
-  // A browser that already has an arm keeps it on every page.
-  assert.deepEqual(boot(during, "/card/x", "box"), { arm: "box", attr: "box" });
+  assert.deepEqual(boot(Date.parse(HB1_END), "/", "all"), { arm: "all", attr: null });
+  // A browser from the 50/50 days moves to "all" on any page, the "off" ones too.
+  assert.deepEqual(boot(during, "/card/x", "off"), { arm: "all", attr: "box" });
+  assert.deepEqual(boot(during, "/", "box"), { arm: "all", attr: "box" });
+  assert.ok(!/Math\.random/.test(HB1_BOOT_SCRIPT));
 });
 
 const fresh = new Date(Date.now() - 3600_000).toISOString();
@@ -44,7 +44,7 @@ const g = (setCode: string, productType: string, listings = [row("shop", 10000)]
 });
 const paid = (r: string) => r === "tcgplayer";
 
-test("shelf: pre-orders first, then newest set first; boxes and cases, never packs", () => {
+test("shelf: pre-orders first, then newest set first; a set's case before its box; never packs", () => {
   const released = [
     g("OGN", "Booster Box"),
     g("OGN", "Booster Case"),
@@ -59,7 +59,7 @@ test("shelf: pre-orders first, then newest set first; boxes and cases, never pac
   const tiles = pickShelf(released, pre, ["OGN", "VEN", "RAD", "LGC"], "LGC", "RAD", paid);
   assert.deepEqual(
     tiles.map((t) => `${t.slug}${t.preorder ? "*" : ""}`),
-    ["lgc-booster-box*", "rad-booster-box", "rad-bundle", "ven-booster-box", "ogn-booster-box", "ogn-booster-case"],
+    ["lgc-booster-box*", "rad-booster-box", "rad-bundle", "ven-booster-box", "ogn-booster-case", "ogn-booster-box"],
   );
   assert.ok(tiles.every((t) => !/pack/i.test(t.kind)));
 });

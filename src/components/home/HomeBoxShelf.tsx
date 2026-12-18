@@ -14,7 +14,7 @@ import type { ShelfTile } from "@/lib/home-box-pick";
 /**
  * The box-first home's shelf (hb1, lib/home-box-boot.ts): booster boxes and cases, the next set's pre-orders first, then
  * released sets newest first, in the visitor's own market. Mounted for every home visitor: it counts the visit and the
- * visitor's first move to another page in both arms, and draws the shelf only in the "box" arm. Browser only; its height is
+ * visitor's first move to another page, and draws the shelf for every visitor since 2026-12-18 (arm "all", no coin). Browser only; its height is
  * reserved by globals.css (`html[data-hb="box"] .hb-slot`), so nothing on the page moves when it draws.
  */
 export function HomeBoxShelf({ shelves }: { shelves: Partial<Record<Country, ShelfTile[]>> }) {
@@ -23,7 +23,7 @@ export function HomeBoxShelf({ shelves }: { shelves: Partial<Record<Country, She
 
   useEffect(() => {
     const arm = hb1Seen();
-    setBox(arm === "box" && document.documentElement.getAttribute("data-hb") === "box");
+    setBox((arm === "all" || arm === "box") && document.documentElement.getAttribute("data-hb") === "box");
     if (!arm) return;
     const onClick = (e: MouseEvent) => {
       const link = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
@@ -47,11 +47,11 @@ export function HomeBoxShelf({ shelves }: { shelves: Partial<Record<Country, She
     else document.documentElement.setAttribute("data-hb-empty", "1");
   }, [box, tiles.length]);
   return (
-    <section className="hb-slot container-app" aria-label="Booster boxes and cases">
+    <section className="hb-slot container-app" aria-label="Cases and booster boxes">
       {box && tiles.length > 0 && (
         <div className="card-surface h-full px-4 py-4">
           <div className="mb-3 flex items-baseline justify-between gap-3">
-            <h2 className="text-lg font-bold text-white">Booster boxes and cases, newest first</h2>
+            <h2 className="text-lg font-bold text-white">Cases and booster boxes, newest first</h2>
             <Link href="/sealed" prefetch={false} className="shrink-0 text-sm font-semibold text-brand-400 hover:underline">
               All sealed →
             </Link>

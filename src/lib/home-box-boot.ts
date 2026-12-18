@@ -13,9 +13,16 @@
 // `home_box` {k}: "<arm>:seen" once a visit when the home is drawn, then that visit's first "<arm>:buy" (any buy click, any
 // page), "<arm>:paid" (a paid link) and "<arm>:nav" (left the home for another page of ours: not a bounce). Read sequentially
 // (lib/earnings/experiments.ts, hb1) from 21 Dec, end 31 Dec. The winner ships as an ordinary change.
+//
+// NO COIN SINCE 2026-12-18 (owner: "can we not do half and half? Lets just change it to boxes for now and see how it performs in
+// 7 days"; and "cases are important"). Every home visitor gets the shelf: the boot script writes arm "all" (a new label, so its
+// counts start clean from this release and never mix with the 50/50 days) over any earlier "off"/"box", on the home page and on
+// every page of a browser that already had an arm, and marks <html data-hb="box"> so the CSS reserves the shelf. Read as a
+// before/after against the home's 10-17 Dec baseline (experiments.ts, hb1, `beforeAfter`), first on 25 Dec. The shelf keeps
+// showing until HB1_END so the home does not change back on its own before that read decides.
 export const HB1_KEY = "hb1-arm";
 export const HB1_START = "2026-12-18T00:00:00Z";
-export const HB1_END = "2027-01-01T00:00:00Z";
-export type Hb1Arm = "off" | "box";
+export const HB1_END = "2027-01-15T00:00:00Z";
+export type Hb1Arm = "off" | "box" | "all";
 
-export const HB1_BOOT_SCRIPT = `(function(){try{var n=Date.now();if(n<${Date.parse(HB1_START)}||n>=${Date.parse(HB1_END)})return;var v=localStorage.getItem("${HB1_KEY}");if(v!=="off"&&v!=="box"){if(location.pathname!=="/")return;v=Math.random()<0.5?"off":"box";localStorage.setItem("${HB1_KEY}",v);}document.documentElement.setAttribute("data-hb",v);}catch(e){}})();`;
+export const HB1_BOOT_SCRIPT = `(function(){try{var n=Date.now();if(n<${Date.parse(HB1_START)}||n>=${Date.parse(HB1_END)})return;var v=localStorage.getItem("${HB1_KEY}");if(!v&&location.pathname!=="/")return;localStorage.setItem("${HB1_KEY}","all");document.documentElement.setAttribute("data-hb","box");}catch(e){}})();`;
