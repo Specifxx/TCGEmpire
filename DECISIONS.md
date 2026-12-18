@@ -28788,6 +28788,16 @@ prints the one arm's rates and no rule calls a winner: the read on 25 Dec compar
 days after the release against 10-17 Dec. A before/after read is weaker than an A/B (Christmas week traffic differs), and the
 owner chose it knowingly.
 
+## 2026-12-18: FabCompare and SWUCompare join the shared alerts, Premium, earnings and HQ
+
+Owner, 18 Dec: "make a new website for fleshandblood and call it fabcompare" and "lets create a swucompare as well". Both are
+copies of TCG Prices' engine, sealed first, with their data synced daily from TCG Prices' public files by TCGplayer id. They
+have no database or mail key, so they use this site's shared services like TCG Prices does: `fab` (fabcompare.app; the .com was
+taken) and `swu` (swucompare.com) are added to `SISTER_ALERT_SITES` (group "cards"), `SISTER_PREMIUM_SITES`, earnings `SITES`
+(tags `fab-…` and `swu-…`), the TCGplayer sisters of the alert email, `ON_SITE_ALERT_LINKS` (each ships its /account-service
+rewrite in its first release) and the own-domain list of `affiliate-gaps.ts`. Their `*.vercel.app` hosts are accepted as
+origins until the domains point at Vercel. HQ watches each repo's daily `sync.yml`. Email-link sign-in only until each has
+its own Google client. The domain costs get their seeds once bought.
 ## Shared links: /wrap in the hub bot and "Shared links" on /admin/earnings (2026-12-18)
 
 Owner: "our websites shouldn't be our only channels for getting TCGplayer clicks … when people share a TCGplayer link it's wrapped into
