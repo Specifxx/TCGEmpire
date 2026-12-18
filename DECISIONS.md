@@ -28798,3 +28798,20 @@ taken) and `swu` (swucompare.com) are added to `SISTER_ALERT_SITES` (group "card
 rewrite in its first release) and the own-domain list of `affiliate-gaps.ts`. Their `*.vercel.app` hosts are accepted as
 origins until the domains point at Vercel. HQ watches each repo's daily `sync.yml`. Email-link sign-in only until each has
 its own Google client. The domain costs get their seeds once bought.
+The region homes (/au, /uk, /ca, /eu, /sg) get the same shelf where the popular-card tabs were, cards below it (owner, 18 Dec,
+from the AU home: "I need boxes and cases to show up here instead pls - and shift the cards down . Deploy this one urgently").
+The manual release at 00:45 UTC was skipped by the 12-hour code gap (the daily price release built at 00:06), so this release
+carries `[owner-now]` on the owner's own "urgently".
+
+## 2026-12-18: Share-to-earn in the Discord hub, and a monthly top-sharer prize
+
+Owner, 18 Dec: "the giveaways should be our biggest leverage for spreading the site - give them entries", through the
+Discord hub. A hub-only `/share` command replies privately with each open giveaway's own link and what sharing earns: the
+existing referral points (`?ref=<userId>`, up to 10 friends a round), paid ONLY for a friend who creates a new account and
+confirms the email. Clicks and visits never earn anything (click fraud, and eBay's partner rules forbid rewarding clicks
+that lead to eBay). From 1 Jan 2027 (Sydney) whoever brings the most confirmed new members in a Sydney calendar month wins
+a sealed pack worth about A$20 (owner's card, 18 Dec: one A$20 pack a month, not weekly). Each friend counts once, never
+the member's own account or a team account, ties go to whoever got there first (`rankSharers`). The top five show on the
+giveaways room's pinned board (`/api/giveaway/sharers`, CDN six hours); `/admin/giveaway` lists the top ten with ids for
+this and last month. The rules ban spam sharing (Reddit threads, other servers, strangers' DMs); members gained that way
+do not count. The interactions route stays database-free. `tests/giveaway-sharers.test.ts`.

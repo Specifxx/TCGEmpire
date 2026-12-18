@@ -12,6 +12,8 @@ import { ebayLabel } from "@/lib/affiliate";
 import { InlineAds } from "@/components/InlineAds";
 import { CinematicHero } from "./CinematicHero";
 import { FlagshipSisters } from "./FlagshipSisters";
+import { HomeBoxShelf } from "./HomeBoxShelf";
+import { getHomeShelves } from "@/lib/home-box-load";
 import { HomeFeaturedListing } from "./HomeFeaturedListing";
 import { HomeSections } from "./HomeSections";
 import { EditorialHub } from "./EditorialHub";
@@ -55,12 +57,15 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
     topDealsArr,
     recentlyUpdated,
     moversArr,
+    homeShelves,
   ] = await Promise.all([
     getHomeStats(),
     getPopularCards(12, region, undefined, FEATURE_FLOOR_CENTS[region].card),
     Promise.all(COUNTRY_CODES.map((c) => getCachedTopDeals(c))),
     getRecentlyUpdated(region, 24),
     Promise.all(COUNTRY_CODES.map((c) => getPriceMovers(c, 30).then((m) => featuredMovers(m, c, 6)))),
+    // The box shelf (hb1, lib/home-box-boot.ts), from the self-caching sealed groups.
+    getHomeShelves(),
   ]);
   const trendingCards = popularCards.slice(0, 6);
   const stat = statsByCountry[region];
@@ -123,6 +128,11 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
       {/* The full "/" feature set — Top Deals, eBay Picks, popular cards, How
           It Works, Explore, reviews, partners — see HomeSections.tsx and this
           file's own header comment for why this exists here now. */}
+      {/* Cases and booster boxes where the popular cards were, the cards pushed down below them (owner, 2026-12-18, on /au: "I need
+          boxes and cases to show up here instead pls - and shift the cards down"). The region homes never had the shelf before.
+          This region's own shelf and currency. */}
+      <HomeBoxShelf shelves={homeShelves} market={region} />
+
       <HomeSections
         country={region}
         totalCards={totalCards}

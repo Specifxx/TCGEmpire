@@ -19,10 +19,11 @@
 // counts start clean from this release and never mix with the 50/50 days) over any earlier "off"/"box", on the home page and on
 // every page of a browser that already had an arm, and marks <html data-hb="box"> so the CSS reserves the shelf. Read as a
 // before/after against the home's 10-17 Dec baseline (experiments.ts, hb1, `beforeAfter`), first on 25 Dec. The shelf keeps
-// showing until HB1_END so the home does not change back on its own before that read decides.
+// showing until HB1_END so the home does not change back on its own before that read decides. The home is "/" and every region
+// home (/au, /uk, /ca, /eu, /sg), which carry the shelf too (2026-12-18: the owner, in Australia, lands on /au).
 export const HB1_KEY = "hb1-arm";
 export const HB1_START = "2026-12-18T00:00:00Z";
 export const HB1_END = "2027-01-15T00:00:00Z";
 export type Hb1Arm = "off" | "box" | "all";
 
-export const HB1_BOOT_SCRIPT = `(function(){try{var n=Date.now();if(n<${Date.parse(HB1_START)}||n>=${Date.parse(HB1_END)})return;var v=localStorage.getItem("${HB1_KEY}");if(!v&&location.pathname!=="/")return;localStorage.setItem("${HB1_KEY}","all");document.documentElement.setAttribute("data-hb","box");}catch(e){}})();`;
+export const HB1_BOOT_SCRIPT = `(function(){try{var n=Date.now();if(n<${Date.parse(HB1_START)}||n>=${Date.parse(HB1_END)})return;var v=localStorage.getItem("${HB1_KEY}");if(!v&&!/^\\/(au|uk|ca|eu|sg)?\\/?$/.test(location.pathname))return;localStorage.setItem("${HB1_KEY}","all");document.documentElement.setAttribute("data-hb","box");}catch(e){}})();`;
