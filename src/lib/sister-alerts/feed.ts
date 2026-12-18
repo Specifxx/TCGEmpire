@@ -11,7 +11,8 @@
 //         "n": "Foundations Play Booster Box",
 //         "u": "/{r}/p/foundations-play-booster-box",  // path on the site;
 //                                         // "{r}" = the alert's region, lowercase
-//         "p": { "US": 13999, "UK": 11999 }  // lowest IN-STOCK STORE price per
+//         "p": { "US": 13999, "UK": 11999 }, // lowest IN-STOCK STORE price per
+//         "c": "<productId>"                 // optional: this box's case, an item of the same feed
 //       }                                    // region, in that region's own
 //     },                                     // currency's cents (never eBay,
 //     "deals": [                             // Amazon or a conversion)
@@ -28,6 +29,8 @@ export interface FeedItem {
   n: string;
   u: string;
   p: Partial<Record<SisterRegion, number>>;
+  /** Boxes and cases (owner, 2026-12-18): the id of this box's case, itself an item of the same feed. */
+  c?: string;
 }
 export interface FeedDeal {
   n: string;
@@ -79,7 +82,8 @@ export function parseFeed(raw: unknown, site: Pick<SisterAlertSite, "key">): Ale
     if (!isName(it.n) || !isPath(it.u) || !it.p || typeof it.p !== "object") continue;
     const p: Partial<Record<SisterRegion, number>> = {};
     for (const [reg, c] of Object.entries(it.p as Record<string, unknown>)) if (REGIONS.has(reg) && isCents(c)) p[reg as SisterRegion] = c;
-    items[id] = { n: it.n.trim(), u: it.u, p };
+    const c = typeof it.c === "string" && /^[\w-]{1,80}$/.test(it.c) && it.c !== id ? it.c : null;
+    items[id] = { n: it.n.trim(), u: it.u, p, ...(c ? { c } : {}) };
   }
   const deals: FeedDeal[] = [];
   for (const v of Array.isArray(r.deals) ? r.deals : []) {

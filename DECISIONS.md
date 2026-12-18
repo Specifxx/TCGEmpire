@@ -28881,3 +28881,12 @@ headless browser (Rift's `lib/bot-click.ts` list, Cubot taken out). It ONLY deci
 click, redirect or page changes, nothing is challenged, and every in-app, privacy and old-phone browser still counts
 (`tests/automated-browser.test.ts`). Expect visitor, buy_click and A/B "seen" counts to drop slightly from the first release that
 carries it: the drop is bots that were never people; compare tests within one side of that date.
+
+## 2026-12-18: Boxes and cases: the case line in sister price alert emails
+
+Owner, 2026-12-18: "yes we need boxes and cases everywhere please" (plan W9). A sister site's alert feed item may carry `c`, the id of
+that box's case, itself an item of the same feed (validated: a word id, never itself; a bad one is dropped). When a box alert fires
+and its case has an in-stock store price in the alert's region, the email adds one line: "Buying more than one? <case> is <price> at
+<region> stores today", linking the case page with `utm_campaign=email-case`. The price is the feed's own store price (never eBay,
+never a conversion); no box count is claimed. It rides emails that already go out: no new send, inside the shared alert cap.
+Feeds that carry `c` from 18 Dec: MTG Compare, DexCompare, TCG Prices. Remove the line if its click rate is under 1% over 4 sends.
