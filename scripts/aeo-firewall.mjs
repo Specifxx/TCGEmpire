@@ -25,7 +25,12 @@ for (const p of projects) {
   const m = fw.body.managedRules ?? {};
   const uaRules = (fw.body.rules ?? []).filter((r) => JSON.stringify(r.conditionGroup ?? []).includes("user_agent") && r.active !== false)
     .map((r) => ({ name: r.name, action: r.action?.mitigate?.action, conditions: JSON.stringify(r.conditionGroup).slice(0, 300) }));
+  const doms = await api(`/v9/projects/${p.id}/domains?limit=50`);
+  const dep = await api(`/v6/deployments?projectId=${p.id}&target=production&limit=1&state=READY`);
+  const d0 = dep.body.deployments?.[0];
   const row = {
+    domains: (doms.body.domains ?? []).map((d) => `${d.name}${d.redirect ? `->${d.redirect}` : ""}`),
+    lastProd: d0 ? `${new Date(d0.created).toISOString()} ${d0.meta?.githubCommitSha?.slice(0, 7) ?? ""} ${d0.meta?.githubCommitMessage?.split("\n")[0]?.slice(0, 60) ?? ""}` : null,
     project: p.name, id: p.id, firewallStatus: fw.status, enabled: fw.body.firewallEnabled,
     aiBots: m.ai_bots ? `${m.ai_bots.active ? "on" : "off"}:${m.ai_bots.action ?? ""}` : "-",
     botProtection: m.bot_protection ? `${m.bot_protection.active ? "on" : "off"}:${m.bot_protection.action ?? ""}` : "-",
@@ -33,6 +38,6 @@ for (const p of projects) {
     attackMode: p.security?.attackModeEnabled ?? false, uaRules,
   };
   out.push(row);
-  console.log(`${row.project}: fw=${row.firewallStatus} aiBots=${row.aiBots} botProtection=${row.botProtection} botFilter=${row.botFilter} attack=${row.attackMode} uaRules=${JSON.stringify(uaRules)}`);
+  console.log(`${row.project}: fw=${row.firewallStatus} aiBots=${row.aiBots} botProtection=${row.botProtection} botFilter=${row.botFilter} attack=${row.attackMode} domains=${row.domains.join(",")} lastProd=${row.lastProd} uaRules=${uaRules.map((r) => r.name).join("|")}`);
 }
 writeFileSync("aeo-report/firewall.json", JSON.stringify(out, null, 2));
