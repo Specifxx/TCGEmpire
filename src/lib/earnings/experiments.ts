@@ -48,7 +48,7 @@ export interface Experiment {
   /** The exposure stage, and its sampling weight (bar_test's `seen` is sent by 1 in 10 visitors with w: 10). */
   seen: string;
   seenWeight?: number;
-  /** Goal stages, the FIRST decides. `back` is divided by `first`, every other goal by the exposure. */
+  /** Goal stages, the FIRST decides. `back` and `switch` (th1, once a browser) are divided by `first`, every other goal by the exposure. */
   goals: string[];
   /** A goal the variant must not lose (GUARD below). Set before the test starts. */
   guard?: string;
@@ -168,6 +168,14 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // `rift_f1` k = "<arm>:<stage>", seen once a visit, then the visit's first buy and first paid click. Counted from the release that
   // carries it (18 Dec).
   { id: "rc-f1", area: "revenue", what: 'Rift price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["rc"], event: "rift_f1", kit: false, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy"], guard: "buy", from: "2026-12-18", to: "2026-12-31", sequential: true },
+  // th1, the default theme (owner, 2026-12-18: "the default theme for … our compare sites except for TCG prices should be dark theme.
+  // Actually, we should do some A/B testing on the theme … see which themes are better for users"; DexCompare, MTG Compare and TCG Prices
+  // lib/xp.ts th1, lib/theme.ts). Only browsers with no saved theme of their own when they first met the test are drawn and counted;
+  // a saved choice always wins. DexCompare and MTG Compare open dark (control) or light; TCG Prices, reversed, light (control) or dark.
+  // `switch` = flipped the toggle away from the drawn theme, once a browser, read on `first` like `back`. The two lines are also
+  // pooled by hand at the read as dark vs light (the arms carry the theme's name on every site).
+  { id: "th1", area: "growth", what: "default theme for a browser with no saved choice: light (light) vs today's dark (dark)", sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["dark", "light"], seen: "seen", goals: ["buy", "paid", "deep", "switch", "back"], guard: "paid", from: "2026-12-19", to: "2027-01-01", sequential: true },
+  { id: "th1-tcgp", kitId: "th1", area: "growth", what: "TCG Prices default theme for a browser with no saved choice: dark (dark) vs today's light (light)", sites: ["tcgprices"], event: "xp", kit: true, arms: ["light", "dark"], seen: "seen", goals: ["buy", "paid", "deep", "switch", "back"], guard: "paid", from: "2026-12-19", to: "2027-01-01", sequential: true },
   // dfn1, the Deal Finder name (owner, 2026-12-17: "A/B testing on the wording of deal finder with arbitrage and flip finder etc.";
   // TCGEmpire lib/deal-finder-name-boot.ts, OpCompare the same): the Premium tool drawn as "Flip Finder" or "Arbitrage Finder" in the
   // menus, Premium page, upsells and the tool's own heading, vs "Deal Finder" (today). Server HTML and SEO unchanged. Coin `dfn1-arm`,
@@ -267,7 +275,7 @@ function readByRule(x: Experiment, data: ExperimentsData | null, today: string, 
     // One arm, no holdout: its rates per goal, and the baseline it is read against by hand.
     const seen = c[b][x.seen] ?? 0;
     for (const g of x.goals) {
-      const base = g === "back" ? (c[b].first ?? 0) : seen;
+      const base = g === "back" || g === "switch" ? (c[b].first ?? 0) : seen;
       if (base > 0) parts.push(`${g} ${pc((c[b][g] ?? 0) / base)} (${num(c[b][g] ?? 0)}/${num(base)})`);
     }
     const ended = today > x.to;
@@ -277,7 +285,7 @@ function readByRule(x: Experiment, data: ExperimentsData | null, today: string, 
   let guard: ReturnType<typeof compare> = null;
   let decideHits = 0;
   x.goals.forEach((g, i) => {
-    const base = g === "back" ? "first" : x.seen;
+    const base = g === "back" || g === "switch" ? "first" : x.seen;
     const r = compare({ hits: c[a][g] ?? 0, n: c[a][base] ?? 0 }, { hits: c[b][g] ?? 0, n: c[b][base] ?? 0 });
     if (!r) return;
     parts.push(`${g} ${a} ${pc(r.rateA)} (${num(c[a][g] ?? 0)}/${num(c[a][base] ?? 0)}) vs ${b} ${pc(r.rateB)} (${num(c[b][g] ?? 0)}/${num(c[b][base] ?? 0)})${r.lift == null ? "" : `, ${r.lift >= 0 ? "+" : ""}${Math.round(r.lift * 100)}%`}, p ${r.p.toFixed(3)}`);
