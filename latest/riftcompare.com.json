@@ -1,6 +1,6 @@
 {
   "origin": "https://riftcompare.com",
-  "at": "2026-12-18T01:40:17.284Z",
+  "at": "2026-12-18T01:42:34.256Z",
   "home": {
     "status": 200,
     "final": "https://riftcompare.com/",
@@ -388,7 +388,7 @@
       "h1": 1,
       "h1Text": "Sealed Products",
       "kb": 999,
-      "mainStartsAtKb": 34,
+      "mainStartsAtKb": 35,
       "textChars": 13004,
       "priceInHtml": true,
       "answer": null,

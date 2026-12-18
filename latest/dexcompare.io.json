@@ -1,6 +1,6 @@
 {
   "origin": "https://dexcompare.io",
-  "at": "2026-12-18T01:40:32.489Z",
+  "at": "2026-12-18T01:42:51.389Z",
   "home": {
     "status": 200,
     "final": "https://dexcompare.io/",
@@ -817,7 +817,7 @@
       "h1Text": "Compare Pokémon sealed prices in the US",
       "kb": 329,
       "mainStartsAtKb": 43,
-      "textChars": 6520,
+      "textChars": 6519,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -846,7 +846,7 @@
       "h1Text": "Compare Pokémon sealed prices in the UK",
       "kb": 315,
       "mainStartsAtKb": 42,
-      "textChars": 5945,
+      "textChars": 5944,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
