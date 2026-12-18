@@ -1,6 +1,6 @@
 {
   "origin": "https://opcompare.app",
-  "at": "2026-12-18T13:43:03.932Z",
+  "at": "2026-12-18T13:43:50.478Z",
   "home": {
     "status": 200,
     "final": "https://opcompare.app/",
@@ -43,11 +43,6 @@
   "entity": {
     "about": 200,
     "contact": 200
-  },
-  "geoSite": {
-    "methodology": 200,
-    "pricesJson": 200,
-    "vsPages": 2
   },
   "sitemap": {
     "urls": 1255,
@@ -145,18 +140,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 8,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://opcompare.app/stores",
@@ -186,18 +170,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://opcompare.app/stores/progressccg",
@@ -228,18 +201,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://opcompare.app/stores/championcitygames",
@@ -270,18 +232,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://opcompare.app/card/mamaragan-op15-078",
@@ -293,12 +244,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Mamaragan",
-      "kb": 579,
+      "kb": 575,
       "mainStartsAtKb": 29,
-      "textChars": 14763,
+      "textChars": 14669,
       "priceInHtml": true,
-      "answer": " OP15-078 Cheapest in-stock price for Mamaragan OP15-078 in the United States (checked 18 Dec 2026): US$28.00 at NP Collectibles.",
-      "answerAge": 1,
+      "answer": " OP15-078 Cheapest in-stock price for Mamaragan OP15-078 in the United States (checked 17 Dec 2026): US$28.55 at Gator's Card Den.",
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "Country",
@@ -321,18 +272,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 5,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": true
-      }
+      "sameAs": true
     },
     {
       "url": "https://opcompare.app/card/shanks-op09-004-sp-gold",
@@ -344,12 +284,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Shanks SP · Gold",
-      "kb": 470,
+      "kb": 474,
       "mainStartsAtKb": 29,
-      "textChars": 12171,
+      "textChars": 12254,
       "priceInHtml": true,
-      "answer": " Gold) OP09-004 in the United States (checked 18 Dec 2026): US$910.03 at TCGplayer.",
-      "answerAge": 1,
+      "answer": " Gold) OP09-004 in the United States (checked 17 Dec 2026): US$910.03 at TCGplayer.",
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "Country",
@@ -372,18 +312,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 6,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": true
-      }
+      "sameAs": true
     },
     {
       "url": "https://opcompare.app/card/roronoa-zoro-op12-020-official-playmat-limited-edition-vol-4",
@@ -399,8 +328,8 @@
       "mainStartsAtKb": 30,
       "textChars": 9916,
       "priceInHtml": true,
-      "answer": " OP12-020 Cheapest in-stock price for Roronoa Zoro (Official Playmat Limited Edition Vol.4) OP12-020 in the United States (checked 18 Dec 2026): US$348.51 at TCGplayer.",
-      "answerAge": 1,
+      "answer": " OP12-020 Cheapest in-stock price for Roronoa Zoro (Official Playmat Limited Edition Vol.4) OP12-020 in the United States (checked 17 Dec 2026): US$348.51 at TCGplayer.",
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "Country",
@@ -419,18 +348,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 5,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": true
-      }
+      "sameAs": true
     },
     {
       "url": "https://opcompare.app/sealed",
@@ -465,18 +383,7 @@
       "schemaProblems": [
         "Product without image"
       ],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://opcompare.app/sealed/a-fist-of-divine-speed-sleeved-booster-pack",
@@ -513,18 +420,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": true
-      }
+      "sameAs": true
     },
     {
       "url": "https://opcompare.app/sealed/carrying-on-his-will-booster-box-case",
@@ -557,18 +453,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 1,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": true
-      }
+      "sameAs": true
     },
     {
       "url": "https://opcompare.app/leaders",
@@ -598,18 +483,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://opcompare.app/leaders/uta-st11-001",
@@ -639,18 +513,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://opcompare.app/leaders/roronoa-zoro-op12-020",
@@ -680,18 +543,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://opcompare.app/sets",
@@ -721,18 +573,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://opcompare.app/sets/prb-02-premium-booster-the-best-vol-2",
@@ -763,18 +604,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://opcompare.app/sets/eb-01-extra-booster-memorial-collection",
@@ -788,7 +618,7 @@
       "h1Text": "Extra Booster Memorial Collection card list & prices",
       "kb": 549,
       "mainStartsAtKb": 29,
-      "textChars": 14503,
+      "textChars": 14505,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 3 May 2024",
       "answerAge": 960,
@@ -805,18 +635,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://opcompare.app/blog",
@@ -846,18 +665,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 2,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://opcompare.app/blog/op09-most-valuable-cards",
@@ -892,18 +700,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 5,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://opcompare.app/blog/op17-most-valuable-cards",
@@ -917,7 +714,7 @@
       "h1Text": "OP17 Most Valuable Cards: Top 20 by Price",
       "kb": 343,
       "mainStartsAtKb": 30,
-      "textChars": 6912,
+      "textChars": 6913,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 24 October 2026",
       "answerAge": 56,
@@ -938,18 +735,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 4,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://opcompare.app/guides/op18-vs-op17-vs-op16-booster-box",
@@ -984,18 +770,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 5,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://opcompare.app/guides/op18-booster-box-price",
@@ -1030,18 +805,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 2,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://opcompare.app/guides/one-piece-booster-pack-price",
@@ -1076,18 +840,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 2,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://opcompare.app/cards",
@@ -1117,18 +870,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://opcompare.app/cards/rarity/uncommon",
@@ -1158,18 +900,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://opcompare.app/cards/rarity/promo",
@@ -1199,18 +930,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     }
   ],
   "dupTitles": [],
@@ -1239,11 +959,5 @@
     "11 of 24 pages carry no Product/ItemList/Article/FAQ schema",
     "schema problems: Product without image",
     "9 pages show an answer date older than 3 days"
-  ],
-  "geoScore": 65,
-  "geoNotes": [
-    "14 of 24 pages have no question heading or FAQ to quote",
-    "3 of 6 product pages have no FAQPage",
-    "2 of 6 product pages carry no fresh date (schema dateModified/priceValidUntil or a visible date within 3 days)"
   ]
 }

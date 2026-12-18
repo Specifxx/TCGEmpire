@@ -1,6 +1,6 @@
 {
   "origin": "https://compareempire.com",
-  "at": "2026-12-18T13:45:10.638Z",
+  "at": "2026-12-18T13:45:50.639Z",
   "home": {
     "status": 200,
     "final": "https://compareempire.com/",
@@ -42,11 +42,6 @@
   "entity": {
     "about": 200,
     "contact": 200
-  },
-  "geoSite": {
-    "methodology": 200,
-    "pricesJson": 404,
-    "vsPages": 88
   },
   "sitemap": {
     "urls": 1892,
@@ -191,18 +186,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 1,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": "Compare Empire",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://compareempire.com/us/cameras",
@@ -232,18 +216,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 2,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": "Compare Empire",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://compareempire.com/us/cameras/sony-a7c-ii-mirrorless-camera",
@@ -276,18 +249,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 4,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": "Compare Empire",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://compareempire.com/us/cameras/nikon-z-7ii-mirrorless-digital-camera-body-only",
@@ -320,18 +282,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 3,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": "Compare Empire",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": true
-      }
+      "sameAs": false
     },
     {
       "url": "https://compareempire.com/us/tvs",
@@ -361,18 +312,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 3,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": "Compare Empire",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://compareempire.com/us/tvs/samsung-r95h-micro-rgb-4k-smart-tv-85-2026",
@@ -405,18 +345,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 3,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": "Compare Empire",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": true
-      }
+      "sameAs": false
     },
     {
       "url": "https://compareempire.com/uk/tvs/tcl-85a400m-uk-85-qd-mini-led-tv",
@@ -449,18 +378,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 3,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": "Compare Empire",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": true
-      }
+      "sameAs": false
     },
     {
       "url": "https://compareempire.com/graphics-cards",
@@ -490,18 +408,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 2,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": "Compare Empire",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://compareempire.com/graphics-cards/gigabyte-geforce-rtx-5060-ti-eagle-oc-ice-16g-graphics-card",
@@ -534,18 +441,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 4,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": "Compare Empire",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": true
-      }
+      "sameAs": false
     },
     {
       "url": "https://compareempire.com/graphics-cards/pny-geforce-rtx-5070-ti-oc-16g-graphics-card",
@@ -578,18 +474,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 4,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": "Compare Empire",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": true
-      }
+      "sameAs": false
     },
     {
       "url": "https://compareempire.com/compare",
@@ -614,18 +499,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "Compare Empire",
-        "orgName": "Compare Empire",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://compareempire.com/compare/apple-iphone-17-vs-motorola-signature",
@@ -650,18 +524,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "Compare Empire",
-        "orgName": "Compare Empire",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://compareempire.com/compare/google-pixel-10a-vs-google-pixel-11",
@@ -686,18 +549,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "Compare Empire",
-        "orgName": "Compare Empire",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://compareempire.com/tvs",
@@ -727,18 +579,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 3,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": "Compare Empire",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://compareempire.com/tvs/samsung-65-micro-rgb-r85h-4k-smart-ai-tv-2026",
@@ -771,18 +612,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 4,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": "Compare Empire",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": true
-      }
+      "sameAs": false
     },
     {
       "url": "https://compareempire.com/tvs/hisense-85-u7sau-4k-uled-miniled-165hz-tv-2026",
@@ -815,18 +645,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 3,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": "Compare Empire",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": true
-      }
+      "sameAs": false
     },
     {
       "url": "https://compareempire.com/lego",
@@ -856,18 +675,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 3,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": "Compare Empire",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://compareempire.com/lego/lego-10458",
@@ -900,18 +708,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 4,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": "Compare Empire",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://compareempire.com/lego/lego-76457",
@@ -944,18 +741,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 3,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": "Compare Empire",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": true
-      }
+      "sameAs": false
     },
     {
       "url": "https://compareempire.com/us/laptops",
@@ -985,18 +771,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 3,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": "Compare Empire",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://compareempire.com/us/laptops/apple-macbook-air-13-m5-32gb-ram-4tb",
@@ -1029,18 +804,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 3,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": "Compare Empire",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": true
-      }
+      "sameAs": false
     },
     {
       "url": "https://compareempire.com/uk/laptops/apple-macbook-pro-14-m5-max-36gb-ram-2tb",
@@ -1073,18 +837,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 3,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": "Compare Empire",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": true
-      }
+      "sameAs": false
     },
     {
       "url": "https://compareempire.com/laptops",
@@ -1114,18 +867,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 3,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": "Compare Empire",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://compareempire.com/laptops/msi-prestige-n16-flip-ai-plus-c1xmt-16in-uhd-plus-oled-touch-120hz-rtx-spark-n1x-1tb-ssd-64gb-ram-w11p-laptop",
@@ -1158,18 +900,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 3,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": "Compare Empire",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://compareempire.com/laptops/hp-elitebook-8-g1i-16in-wuxga-ai-ultra-7-256v-512gb-ssd-16gb-ram-w11p-laptop",
@@ -1202,18 +933,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 3,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": "Compare Empire",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     }
   ],
   "dupTitles": [],
@@ -1230,12 +950,5 @@
     "robots blocks sampled pages for meta-externalagent (25)",
     "home schema has no sameAs",
     "4 of 14 product pages lack a dated price sentence under the h1"
-  ],
-  "geoScore": 72,
-  "geoNotes": [
-    "4 of 14 product answer lines don't name the store (\"$X at Store\")",
-    "brand name differs: og:site_name \"-\" vs Organization \"Compare Empire\"",
-    "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)",
-    "no open data (/prices.json or Dataset schema)"
   ]
 }

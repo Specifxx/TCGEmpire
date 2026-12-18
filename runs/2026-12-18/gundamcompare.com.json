@@ -1,6 +1,6 @@
 {
   "origin": "https://gundamcompare.com",
-  "at": "2026-12-18T13:43:46.018Z",
+  "at": "2026-12-18T13:44:29.310Z",
   "home": {
     "status": 200,
     "final": "https://gundamcompare.com/",
@@ -36,17 +36,12 @@
   "llmsFull": 404,
   "alias": {
     "host": "gundam-compare.vercel.app",
-    "status": 500,
+    "status": 200,
     "location": null
   },
   "entity": {
     "about": 200,
     "contact": 200
-  },
-  "geoSite": {
-    "methodology": 200,
-    "pricesJson": 200,
-    "vsPages": 2
   },
   "sitemap": {
     "urls": 1911,
@@ -139,18 +134,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 4,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "Gundam Compare",
-        "orgName": "Gundam Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://gundamcompare.com/kit/1-1-zakupla-kun-dx-set",
@@ -177,18 +161,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 1,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "Gundam Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://gundamcompare.com/kit/hg-1-144-gundam-heavyarms-custom",
@@ -215,18 +188,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 1,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "Gundam Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://gundamcompare.com/kit/mg-fxa-05d-rx-178-super-gundam",
@@ -253,18 +215,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 1,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "Gundam Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://gundamcompare.com/card/blazing-fist-booster-pack",
@@ -288,18 +239,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 1,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "Gundam Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://gundamcompare.com/card/saviour-gundam-lr",
@@ -326,18 +266,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 1,
-        "faq": false,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "Gundam Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://gundamcompare.com/card/starter-deck-03-zeons-rush",
@@ -364,18 +293,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 1,
-        "faq": false,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "Gundam Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://gundamcompare.com/cards",
@@ -396,18 +314,7 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "Gundam Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://gundamcompare.com/cards/type",
@@ -432,18 +339,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "Gundam Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://gundamcompare.com/cards/trait/operation-meteor",
@@ -467,18 +363,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "Gundam Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://gundamcompare.com/sets",
@@ -502,18 +387,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "Gundam Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://gundamcompare.com/sets/eternal-nexus",
@@ -538,18 +412,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "Gundam Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://gundamcompare.com/sets/starter-deck-05-iron-bloom",
@@ -574,18 +437,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "Gundam Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://gundamcompare.com/blog",
@@ -606,18 +458,7 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "Gundam Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://gundamcompare.com/blog/gundam-card-game-market-six-sets-in",
@@ -647,18 +488,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 3,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "Gundam Compare",
-        "orgName": "Gundam Compare",
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://gundamcompare.com/blog/dual-impact-most-valuable-cards",
@@ -688,18 +518,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 4,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "Gundam Compare",
-        "orgName": "Gundam Compare",
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://gundamcompare.com/kits",
@@ -723,18 +542,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "Gundam Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://gundamcompare.com/kits/grade/pg",
@@ -758,18 +566,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "Gundam Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://gundamcompare.com/kits/grade/mega-size",
@@ -793,18 +590,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "Gundam Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://gundamcompare.com/sealed",
@@ -825,18 +611,7 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "Gundam Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://gundamcompare.com/sealed/case",
@@ -861,18 +636,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "Gundam Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://gundamcompare.com/sealed/sleeved-pack",
@@ -897,18 +661,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "Gundam Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://gundamcompare.com/tools",
@@ -929,18 +682,7 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "Gundam Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://gundamcompare.com/tools/is-this-a-good-price",
@@ -965,18 +707,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 5,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "Gundam Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://gundamcompare.com/tools/demand",
@@ -997,18 +728,7 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "Gundam Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     }
   ],
   "dupTitles": [],
@@ -1028,17 +748,10 @@
   "score": 60,
   "notes": [
     "robots blocks sampled pages for meta-externalagent (25)",
-    "gundam-compare.vercel.app answers 500 (no redirect)",
+    "gundam-compare.vercel.app answers 200 (no redirect)",
     "home schema has no sameAs",
     "10 of 24 pages carry no Product/ItemList/Article/FAQ schema",
     "3 of 5 product pages lack a dated price sentence under the h1",
     "1 pages show an answer date older than 3 days"
-  ],
-  "geoScore": 61,
-  "geoNotes": [
-    "15 of 24 pages have no question heading or FAQ to quote",
-    "5 of 5 product pages have no FAQPage",
-    "5 of 5 product answer lines don't name the store (\"$X at Store\")",
-    "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)"
   ]
 }
