@@ -24,6 +24,7 @@ export function SealedTile({
   currency,
   soldOutEverywhere = false,
   quickView = true,
+  caseKey,
 }: {
   group: SealedGroup;
   currency: string;
@@ -31,6 +32,8 @@ export function SealedTile({
   /** false: the tile is a plain link to the product's page. The homepage shelf passes its groups
    *  without listings (site review X2, 2026-11-10), so it has nothing to show in a quick view. */
   quickView?: boolean;
+  /** Boxes and cases W7: the set's case groupKey when this Booster Box has a live case (lib/sealed-view.ts caseKeys, from 2 Jan). */
+  caseKey?: string;
 }) {
   const g = group;
   const soldOut = g.lowestPriceCents == null;
@@ -44,6 +47,14 @@ export function SealedTile({
   return (
     <div className="relative">
     <SealedWatchButton groupKey={g.groupKey} name={g.name} compact className="absolute right-2 top-2 z-10" />
+    {/* "Case available" (boxes and cases W7): a sibling of the tile's link like the heart, on the photo's bottom corner, bx-only. */}
+    {caseKey && (
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 aspect-square">
+        <a href={sealedPath(caseKey)} data-ad="case-chip" data-tier="case" className="bx-only chip pointer-events-auto absolute bottom-2 left-2 bg-ink-950/80 text-[10px] font-semibold text-slate-200 hover:text-white">
+          Case available
+        </a>
+      </div>
+    )}
     <a
       href={sealedPath(g.groupKey)}
       onClick={(e) => {

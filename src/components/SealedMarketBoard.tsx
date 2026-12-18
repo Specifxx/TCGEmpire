@@ -78,6 +78,7 @@ export function SealedMarketBoard({ baseline, query }: { baseline: SealedView; q
     [view, showEur],
   );
   const soldOut = useMemo(() => new Set(view.soldOutKeys), [view]);
+  const caseKeys = view.caseKeys ?? {};
   // Over JSON (and from the baseline, which is built the same way) firstSeenAt is
   // an ISO string or null; nothing the tile or the quick view reads depends on
   // it, the same understanding SearchBar's sealed rows rely on.
@@ -143,7 +144,7 @@ export function SealedMarketBoard({ baseline, query }: { baseline: SealedView; q
                   </h2>
                   <Reveal stagger className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
                     {run.groups.map((g) => (
-                      <SealedTile key={g.groupKey} group={asGroup(g)} currency={displayCurrency} soldOutEverywhere={soldOut.has(g.groupKey)} />
+                      <SealedTile key={g.groupKey} group={asGroup(g)} currency={displayCurrency} soldOutEverywhere={soldOut.has(g.groupKey)} caseKey={caseKeys[g.groupKey]} />
                     ))}
                   </Reveal>
                 </section>
@@ -157,6 +158,7 @@ export function SealedMarketBoard({ baseline, query }: { baseline: SealedView; q
                   group={asGroup(g)}
                   currency={displayCurrency}
                   soldOutEverywhere={soldOut.has(g.groupKey)}
+                  caseKey={caseKeys[g.groupKey]}
                 />
               ))}
             </Reveal>
