@@ -28805,3 +28805,22 @@ the member's own account or a team account, ties go to whoever got there first (
 giveaways room's pinned board (`/api/giveaway/sharers`, CDN six hours); `/admin/giveaway` lists the top ten with ids for
 this and last month. The rules ban spam sharing (Reddit threads, other servers, strangers' DMs); members gained that way
 do not count. The interactions route stays database-free. `tests/giveaway-sharers.test.ts`.
+
+## 2026-12-18: Every guide and blog post shows a real card or product photo
+
+Owner, 18 Dec: "make sure all the guides we output have an image thumbnail of an actual product or card or item - we can get
+from our website or from google please. Add this as a requirement for any guide or blog we write in the future". About 80 of the
+135 articles had a drawn text cover (`public/blog/*.png`) or no hero at all, and every guide's and post's link preview was the
+text-only `opengraph-image.tsx`, whatever the article's hero was.
+
+Now an article keeps its hero only when it is a photo of a card or product (`isRealPhoto` in `lib/article-photo.ts`: card art on
+riftscribe, Riot's card CDN or our own card folders, TCGplayer or store product photos, and the 13 `public/blog/` files that are
+photos); otherwise the first entry of `src/content/article-photos.ts` replaces it inside `ARTICLES`, so the guide and blog cards,
+the page's header picture, the homepage editorial band and the JSON-LD all show it. That file is written by
+`scripts/article-photos.ts` from our own data: TCGplayer's product photo of the set's box or bundle (from the TCGplayer rows in
+`sealed-listings.json`) leads on buying and price articles and on articles that name no card; otherwise the cards the article
+names (galleries first, then the most-mentioned), then the product. The link preview (`lib/og/article-og.tsx`) draws the first
+JPG/PNG photo beside the title (satori cannot decode WebP) and falls back to the text card only when no photo can be read; the
+pages no longer set their own og:image (the 17 Dec `ogImage` covers were drawings). `tests/article-photos.test.ts` fails an
+article without a real photo: run the script after adding one. The three Pokémon section posts are drafts; they need the same
+before they are published.

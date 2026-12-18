@@ -138,6 +138,14 @@ variables only; `tests/amazon-api.test.ts` and the ops monitor's `amazon:prices`
   event `cross_site_click` {from, to}. Never on product, set, browse or guide pages.
   A contextual link from a guide to another game is allowed when it is natural; a block repeated on every page is not.
 
+## Guide and blog thumbnails: a real product photo, always (owner, 2026-12-18)
+
+"Make sure all the guides we output have an image thumbnail of an actual product or card or item ... a requirement for any guide
+or blog we write in the future." Every article (`src/lib/articles.ts`) shows a real card or product photo: its own photo `hero`,
+or its entry in `src/content/article-photos.ts`, written by `npx tsx scripts/article-photos.ts` (run it after adding an article).
+That photo is its card thumbnail, its header picture and its link preview (`lib/og/article-og.tsx`). Never a drawn text-only
+cover, a generic illustration or AI art as the picture. `tests/article-photos.test.ts` fails an article without one.
+
 ## Checks
 
 ```

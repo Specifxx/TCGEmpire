@@ -1073,6 +1073,10 @@ longer lands on its entry.
 
 ## Content & SEO
 
+- **Every guide and blog post shows a real card or product photo (owner, 2026-12-18):** its hero is its own photo hero or the
+  first entry of `src/content/article-photos.ts` (`scripts/article-photos.ts`; `lib/article-photo.ts`), and the link preview draws
+  it beside the title. Never a drawn text cover, generic illustration or AI art. `tests/article-photos.test.ts`.
+  [2026-12-18](../DECISIONS.md#2026-12-18-every-guide-and-blog-post-shows-a-real-card-or-product-photo)
 - **Bing URL submission for the small sites:** `bing-submit.yml` sends each sister site Bing
   indexes under 60% of the sitemap of (2026-12-07; it was 25 pages flat, which had switched the job off for every
   site) its home, hubs and top sitemap URLs (by Google impressions) daily, within Bing's allowance and at most 100 a site; never Dex or Compare Empire, never
