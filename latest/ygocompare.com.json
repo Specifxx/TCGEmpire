@@ -1,6 +1,6 @@
 {
   "origin": "https://ygocompare.com",
-  "at": "2026-12-18T13:22:36.684Z",
+  "at": "2026-12-18T13:29:17.324Z",
   "home": {
     "status": 200,
     "final": "https://ygocompare.com/",
@@ -130,7 +130,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 5,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -748,7 +748,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 5,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -820,7 +820,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 5,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,

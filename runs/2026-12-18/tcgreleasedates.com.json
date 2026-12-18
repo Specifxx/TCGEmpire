@@ -1,6 +1,6 @@
 {
   "origin": "https://tcgreleasedates.com",
-  "at": "2026-12-18T13:23:38.085Z",
+  "at": "2026-12-18T13:30:25.673Z",
   "home": {
     "status": 200,
     "final": "https://tcgreleasedates.com/",
@@ -507,7 +507,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 3,
         "faq": false,
         "freshLd": false,
         "metaDesc": true,
@@ -542,7 +542,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 3,
         "faq": false,
         "freshLd": false,
         "metaDesc": true,
@@ -612,7 +612,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 3,
         "faq": false,
         "freshLd": false,
         "metaDesc": true,
@@ -756,7 +756,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 3,
         "faq": false,
         "freshLd": false,
         "metaDesc": true,
@@ -826,7 +826,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 3,
         "faq": false,
         "freshLd": false,
         "metaDesc": true,
@@ -861,7 +861,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 3,
         "faq": false,
         "freshLd": false,
         "metaDesc": true,
@@ -931,7 +931,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 3,
         "faq": false,
         "freshLd": false,
         "metaDesc": true,
@@ -966,7 +966,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 3,
         "faq": false,
         "freshLd": false,
         "metaDesc": true,
@@ -995,7 +995,7 @@
   ],
   "geoScore": 22,
   "geoNotes": [
-    "24 of 24 pages have no question heading or FAQ to quote",
+    "16 of 24 pages have no question heading or FAQ to quote",
     "8 of 8 product pages have no FAQPage",
     "7 of 8 product pages carry no fresh date (schema dateModified/priceValidUntil or a visible date within 3 days)",
     "8 of 8 product answer lines don't name the store (\"$X at Store\")",

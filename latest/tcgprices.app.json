@@ -1,6 +1,6 @@
 {
   "origin": "https://tcgprices.app",
-  "at": "2026-12-18T13:21:30.225Z",
+  "at": "2026-12-18T13:28:13.348Z",
   "home": {
     "status": 200,
     "final": "https://tcgprices.app/",
@@ -118,7 +118,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 5,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,

@@ -1,6 +1,20 @@
 [
   {
     "domains": [
+      "swucompare.vercel.app"
+    ],
+    "lastProd": null,
+    "project": "swucompare",
+    "id": "prj_Kr9ywHXurkgz9ynoS2ra3KHyyiU7",
+    "firewallStatus": 404,
+    "aiBots": "-",
+    "botProtection": "-",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": []
+  },
+  {
+    "domains": [
       "compareempire.com",
       "www.compareempire.com->compareempire.com",
       "compareempiretake2.vercel.app"
@@ -306,6 +320,8 @@
   },
   {
     "domains": [
+      "fabcompare.app->www.fabcompare.app",
+      "www.fabcompare.app",
       "fabcompare.vercel.app"
     ],
     "lastProd": "2026-12-18T13:16:46.200Z 6238793 Launch FabCompare on fabcompare.app [deploy]",

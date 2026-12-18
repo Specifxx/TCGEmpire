@@ -1,6 +1,6 @@
 {
   "origin": "https://mtgcompare.app",
-  "at": "2026-12-18T13:20:50.836Z",
+  "at": "2026-12-18T13:27:31.725Z",
   "home": {
     "status": 200,
     "final": "https://mtgcompare.app/",
@@ -174,7 +174,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 4,
         "faq": false,
         "freshLd": true,
         "metaDesc": true,
@@ -218,7 +218,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 4,
         "faq": false,
         "freshLd": true,
         "metaDesc": true,
@@ -262,7 +262,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 4,
         "faq": false,
         "freshLd": true,
         "metaDesc": true,
@@ -514,7 +514,7 @@
         "orgName": "MTG Compare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -636,7 +636,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 1,
+        "qHeads": 5,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -845,7 +845,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 5,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -1055,7 +1055,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 6,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -1102,7 +1102,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 6,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -1149,7 +1149,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 6,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -1185,7 +1185,7 @@
   ],
   "geoScore": 65,
   "geoNotes": [
-    "17 of 24 pages have no question heading or FAQ to quote",
+    "14 of 24 pages have no question heading or FAQ to quote",
     "3 of 6 product pages have no FAQPage",
     "6 of 6 product answer lines don't name the store (\"$X at Store\")"
   ]

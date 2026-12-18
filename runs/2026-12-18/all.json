@@ -1,7 +1,7 @@
 [
   {
     "origin": "https://riftcompare.com",
-    "at": "2026-12-18T13:20:09.853Z",
+    "at": "2026-12-18T13:26:57.228Z",
     "home": {
       "status": 200,
       "final": "https://riftcompare.com/",
@@ -220,7 +220,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 6,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -241,7 +241,7 @@
         "noindex": false,
         "h1": 1,
         "h1Text": "Flash (Promo)",
-        "kb": 474,
+        "kb": 473,
         "mainStartsAtKb": 35,
         "textChars": 8493,
         "priceInHtml": true,
@@ -270,7 +270,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 6,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -320,7 +320,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 4,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -674,7 +674,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 3,
+          "qHeads": 9,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -720,7 +720,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 2,
+          "qHeads": 6,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -766,7 +766,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 1,
+          "qHeads": 5,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -941,7 +941,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 2,
+          "qHeads": 8,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -987,7 +987,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 2,
+          "qHeads": 10,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -1294,7 +1294,7 @@
   },
   {
     "origin": "https://dexcompare.io",
-    "at": "2026-12-18T13:20:26.399Z",
+    "at": "2026-12-18T13:27:13.572Z",
     "home": {
       "status": 200,
       "final": "https://dexcompare.io/",
@@ -1424,7 +1424,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 6,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -1468,7 +1468,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 6,
           "faq": false,
           "freshLd": true,
           "metaDesc": true,
@@ -1512,7 +1512,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 6,
           "faq": false,
           "freshLd": true,
           "metaDesc": true,
@@ -1555,7 +1555,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 4,
           "faq": false,
           "freshLd": true,
           "metaDesc": true,
@@ -1639,7 +1639,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 6,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -1683,7 +1683,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 6,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -1896,7 +1896,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 5,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -1940,7 +1940,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 3,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -1984,7 +1984,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 6,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -2028,7 +2028,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 6,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -2072,7 +2072,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 6,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -2116,7 +2116,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 3,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -2160,7 +2160,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 2,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -2204,7 +2204,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 2,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -2290,7 +2290,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 4,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -2335,7 +2335,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 4,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -2495,7 +2495,7 @@
   },
   {
     "origin": "https://mtgcompare.app",
-    "at": "2026-12-18T13:20:50.836Z",
+    "at": "2026-12-18T13:27:31.725Z",
     "home": {
       "status": 200,
       "final": "https://mtgcompare.app/",
@@ -2669,7 +2669,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 4,
           "faq": false,
           "freshLd": true,
           "metaDesc": true,
@@ -2713,7 +2713,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 4,
           "faq": false,
           "freshLd": true,
           "metaDesc": true,
@@ -2757,7 +2757,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 4,
           "faq": false,
           "freshLd": true,
           "metaDesc": true,
@@ -3009,7 +3009,7 @@
           "orgName": "MTG Compare",
           "orgLogo": true,
           "dataset": false,
-          "answerNamesStore": true
+          "answerNamesStore": false
         }
       },
       {
@@ -3131,7 +3131,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 1,
+          "qHeads": 5,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -3340,7 +3340,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 5,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -3550,7 +3550,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 6,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -3597,7 +3597,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 6,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -3644,7 +3644,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 6,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -3680,14 +3680,14 @@
     ],
     "geoScore": 65,
     "geoNotes": [
-      "17 of 24 pages have no question heading or FAQ to quote",
+      "14 of 24 pages have no question heading or FAQ to quote",
       "3 of 6 product pages have no FAQPage",
       "6 of 6 product answer lines don't name the store (\"$X at Store\")"
     ]
   },
   {
     "origin": "https://opcompare.app",
-    "at": "2026-12-18T13:21:11.547Z",
+    "at": "2026-12-18T13:27:55.606Z",
     "home": {
       "status": 200,
       "final": "https://opcompare.app/",
@@ -4010,7 +4010,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 5,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -4061,7 +4061,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 6,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -4108,7 +4108,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 5,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -4577,7 +4577,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 1,
+          "qHeads": 5,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -4623,7 +4623,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 1,
+          "qHeads": 4,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -4669,7 +4669,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 2,
+          "qHeads": 5,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -4715,7 +4715,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 2,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -4761,7 +4761,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 1,
+          "qHeads": 2,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -4932,7 +4932,7 @@
   },
   {
     "origin": "https://tcgprices.app",
-    "at": "2026-12-18T13:21:30.225Z",
+    "at": "2026-12-18T13:28:13.348Z",
     "home": {
       "status": 200,
       "final": "https://tcgprices.app/",
@@ -5050,7 +5050,7 @@
         "schemaProblems": [],
         "sameAs": true,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 5,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -5965,7 +5965,7 @@
   },
   {
     "origin": "https://lorcanacompare.com",
-    "at": "2026-12-18T13:21:51.767Z",
+    "at": "2026-12-18T13:28:36.145Z",
     "home": {
       "status": 200,
       "final": "https://lorcanacompare.com/",
@@ -6098,7 +6098,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 4,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -6641,7 +6641,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 5,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -6757,7 +6757,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 4,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -6835,7 +6835,7 @@
   },
   {
     "origin": "https://gundamcompare.com",
-    "at": "2026-12-18T13:22:05.525Z",
+    "at": "2026-12-18T13:28:49.215Z",
     "home": {
       "status": 200,
       "final": "https://gundamcompare.com/",
@@ -6976,7 +6976,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 4,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -7802,7 +7802,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 5,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -7879,7 +7879,7 @@
   },
   {
     "origin": "https://cyberpunkcompare.com",
-    "at": "2026-12-18T13:22:22.963Z",
+    "at": "2026-12-18T13:29:04.525Z",
     "home": {
       "status": 200,
       "final": "https://cyberpunkcompare.com/",
@@ -8011,7 +8011,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 4,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -8548,7 +8548,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 5,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -8664,7 +8664,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 4,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -8742,7 +8742,7 @@
   },
   {
     "origin": "https://ygocompare.com",
-    "at": "2026-12-18T13:22:36.684Z",
+    "at": "2026-12-18T13:29:17.324Z",
     "home": {
       "status": 200,
       "final": "https://ygocompare.com/",
@@ -8872,7 +8872,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 5,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -9490,7 +9490,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 5,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -9562,7 +9562,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 5,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -9639,7 +9639,7 @@
   },
   {
     "origin": "https://swucompare.com",
-    "at": "2026-12-18T13:22:52.300Z",
+    "at": "2026-12-18T13:29:31.617Z",
     "home": {
       "status": 0,
       "final": "https://swucompare.com/",
@@ -9657,25 +9657,816 @@
   },
   {
     "origin": "https://fabcompare.app",
-    "at": "2026-12-18T13:22:53.479Z",
+    "at": "2026-12-18T13:29:32.810Z",
     "home": {
-      "status": 0,
-      "final": "https://fabcompare.app/",
-      "chain": []
+      "status": 200,
+      "final": "https://www.fabcompare.app/",
+      "chain": [
+        "308 https://fabcompare.app/"
+      ]
     },
-    "down": true,
-    "score": 0,
-    "notes": [
-      "home returned 0"
+    "robots": {
+      "status": 200,
+      "sitemaps": [
+        "https://fabcompare.app/sitemap.xml"
+      ]
+    },
+    "reach": {
+      "browser": 308,
+      "GPTBot": 308,
+      "OAI-SearchBot": 308,
+      "ChatGPT-User": 308,
+      "ClaudeBot": 308,
+      "Claude-SearchBot": 308,
+      "PerplexityBot": 308,
+      "Perplexity-User": 308,
+      "Googlebot": 308,
+      "bingbot": 308,
+      "Applebot-Extended": 308,
+      "meta-externalagent": 308,
+      "DuckAssistBot": 308
+    },
+    "llms": {
+      "status": 200,
+      "type": "text/plain; charset=utf-8",
+      "kb": 7,
+      "links": 57
+    },
+    "llmsFull": 308,
+    "entity": {
+      "about": 200,
+      "contact": 200
+    },
+    "geoSite": {
+      "methodology": 0,
+      "pricesJson": 308,
+      "vsPages": 3
+    },
+    "sitemap": {
+      "urls": 163,
+      "files": 1,
+      "status": {},
+      "groups": {
+        "/card": 115,
+        "/sets": 24,
+        "/sealed": 9,
+        "/preorders": 5,
+        "/blog": 4,
+        "/": 1,
+        "/stores": 1,
+        "/about": 1,
+        "/methodology": 1,
+        "/tools": 1,
+        "/list-your-store": 1
+      }
+    },
+    "robotsBlocked": {},
+    "pages": [
+      {
+        "url": "https://fabcompare.app/",
+        "final": "https://www.fabcompare.app/",
+        "title": "Flesh and Blood Booster Box Prices — 280 Stores | FabCompare",
+        "description": "Compare booster box, case, pack, deck and pre-order prices for every trading card game across TCGplayer, eBay and 280 online stores. Cheapest in-stock first, in your currency.",
+        "canonical": "https://fabcompare.app",
+        "selfCanonical": false,
+        "noindex": false,
+        "h1": 1,
+        "h1Text": "Flesh and Blood Booster Box Prices",
+        "kb": 248,
+        "mainStartsAtKb": 24,
+        "textChars": 6112,
+        "priceInHtml": true,
+        "answer": null,
+        "answerAge": null,
+        "ldTypes": [
+          "Organization",
+          "WebSite",
+          "ItemList",
+          "ListItem",
+          "FAQPage",
+          "Question",
+          "Answer"
+        ],
+        "ldErrors": 0,
+        "schemaProblems": [],
+        "sameAs": true,
+        "geo": {
+          "qHeads": 5,
+          "faq": true,
+          "freshLd": false,
+          "metaDesc": true,
+          "siteName": "FabCompare",
+          "orgName": "FabCompare",
+          "orgLogo": true,
+          "dataset": false,
+          "answerNamesStore": false
+        }
+      },
+      {
+        "url": "https://fabcompare.app/card/usurp-the-shadow-throne-booster-box",
+        "final": "https://www.fabcompare.app/card/usurp-the-shadow-throne-booster-box",
+        "title": "Flesh and Blood Usurp the Shadow Throne Booster Box Price",
+        "description": "Flesh and Blood Usurp the Shadow Throne Booster Box. In stock from US$74.99 at Minted TCG. TCGplayer market US$84.68.",
+        "canonical": "https://fabcompare.app/card/usurp-the-shadow-throne-booster-box",
+        "selfCanonical": false,
+        "noindex": false,
+        "h1": 1,
+        "h1Text": "Usurp the Shadow Throne Booster Box price",
+        "kb": 316,
+        "mainStartsAtKb": 24,
+        "textChars": 5224,
+        "priceInHtml": true,
+        "answer": " lowest price Now $74.99 Low $74.99 High $79.95 ▼ 6.2 % 7D 30D All Cheapest US listing TCGplayer market Product facts Set Usurp the Shadow Throne TCGplayer ID 705070 Type Booster Box Where to buy it now: 96 stores in sto",
+        "answerAge": 2,
+        "ldTypes": [
+          "Product",
+          "Brand",
+          "AggregateOffer",
+          "BreadcrumbList",
+          "ListItem",
+          "FAQPage",
+          "Question",
+          "Answer"
+        ],
+        "ldErrors": 0,
+        "schemaProblems": [],
+        "sameAs": false,
+        "geo": {
+          "qHeads": 2,
+          "faq": true,
+          "freshLd": true,
+          "metaDesc": true,
+          "siteName": "FabCompare",
+          "orgName": null,
+          "orgLogo": false,
+          "dataset": false,
+          "answerNamesStore": false
+        }
+      },
+      {
+        "url": "https://fabcompare.app/card/rosetta-blitz-deck-collection-box",
+        "final": "https://www.fabcompare.app/card/rosetta-blitz-deck-collection-box",
+        "title": "Flesh and Blood Rosetta Blitz Deck Collection Box Price",
+        "description": "Flesh and Blood Rosetta Blitz Deck Collection Box. In stock from US$40.00 at Swords and Spoons. TCGplayer market US$55.77.",
+        "canonical": "https://fabcompare.app/card/rosetta-blitz-deck-collection-box",
+        "selfCanonical": false,
+        "noindex": false,
+        "h1": 1,
+        "h1Text": "Rosetta Blitz Deck Collection Box price",
+        "kb": 256,
+        "mainStartsAtKb": 24,
+        "textChars": 4242,
+        "priceInHtml": true,
+        "answer": " lowest price Now $40.00 Low $40.00 High $45.99 ▼ 13.0 % 7D 30D All Cheapest US listing TCGplayer market Product facts Set Rosetta TCGplayer ID 555708 Type Starter Deck Where to buy it now: 24 stores in stock Prices chec",
+        "answerAge": 2,
+        "ldTypes": [
+          "Product",
+          "Brand",
+          "AggregateOffer",
+          "BreadcrumbList",
+          "ListItem",
+          "FAQPage",
+          "Question",
+          "Answer"
+        ],
+        "ldErrors": 0,
+        "schemaProblems": [],
+        "sameAs": false,
+        "geo": {
+          "qHeads": 2,
+          "faq": true,
+          "freshLd": true,
+          "metaDesc": true,
+          "siteName": "FabCompare",
+          "orgName": null,
+          "orgLogo": false,
+          "dataset": false,
+          "answerNamesStore": false
+        }
+      },
+      {
+        "url": "https://fabcompare.app/card/heavy-hitters-blitz-deck-rhinar",
+        "final": "https://www.fabcompare.app/card/heavy-hitters-blitz-deck-rhinar",
+        "title": "Flesh and Blood Heavy Hitters Blitz Deck - Rhinar Price",
+        "description": "Flesh and Blood Heavy Hitters Blitz Deck - Rhinar (Blitz Deck: Heavy Hitters - Rhinar). In stock from US$7.99 at Lazarus Games. TCGplayer market US$7.95.",
+        "canonical": "https://fabcompare.app/card/heavy-hitters-blitz-deck-rhinar",
+        "selfCanonical": false,
+        "noindex": false,
+        "h1": 1,
+        "h1Text": "Heavy Hitters Blitz Deck - Rhinar price",
+        "kb": 223,
+        "mainStartsAtKb": 24,
+        "textChars": 3188,
+        "priceInHtml": true,
+        "answer": " lowest price Now $7.99 Low $7.99 High $7.99 7D 30D All Cheapest US listing TCGplayer market Product facts Set Blitz Deck: Heavy Hitters - Rhinar TCGplayer ID 532118 Type Starter Deck Where to buy it now: 11 stores in st",
+        "answerAge": 2,
+        "ldTypes": [
+          "Product",
+          "Brand",
+          "AggregateOffer",
+          "BreadcrumbList",
+          "ListItem",
+          "FAQPage",
+          "Question",
+          "Answer"
+        ],
+        "ldErrors": 0,
+        "schemaProblems": [],
+        "sameAs": false,
+        "geo": {
+          "qHeads": 2,
+          "faq": true,
+          "freshLd": true,
+          "metaDesc": true,
+          "siteName": "FabCompare",
+          "orgName": null,
+          "orgLogo": false,
+          "dataset": false,
+          "answerNamesStore": false
+        }
+      },
+      {
+        "url": "https://fabcompare.app/sets",
+        "final": "https://www.fabcompare.app/sets",
+        "title": "Flesh and Blood Sets in Order — Booster Box & Sealed Prices",
+        "description": "Every Flesh and Blood set with sealed product, in release order, newest first: each set's booster boxes, packs, tins and decks compared across stores.",
+        "canonical": "https://fabcompare.app/sets",
+        "selfCanonical": false,
+        "noindex": false,
+        "h1": 1,
+        "h1Text": "Flesh and Blood sets in order",
+        "kb": 202,
+        "mainStartsAtKb": 24,
+        "textChars": 4127,
+        "priceInHtml": false,
+        "answer": null,
+        "answerAge": -55,
+        "ldTypes": [
+          "ItemList",
+          "ListItem"
+        ],
+        "ldErrors": 0,
+        "schemaProblems": [],
+        "sameAs": false,
+        "geo": {
+          "qHeads": 0,
+          "faq": false,
+          "freshLd": false,
+          "metaDesc": true,
+          "siteName": "FabCompare",
+          "orgName": null,
+          "orgLogo": false,
+          "dataset": false,
+          "answerNamesStore": false
+        }
+      },
+      {
+        "url": "https://fabcompare.app/sets/silver-age-chapter-1",
+        "final": "https://www.fabcompare.app/sets/silver-age-chapter-1",
+        "title": "Flesh and Blood Silver Age Chapter 1 Booster Box Prices",
+        "description": "Flesh and Blood Silver Age Chapter 1 booster box, pack and sealed prices. Compare 6 sealed products by store and country, with TCGplayer market prices and availability.",
+        "canonical": "https://fabcompare.app/sets/silver-age-chapter-1",
+        "selfCanonical": false,
+        "noindex": false,
+        "h1": 1,
+        "h1Text": "Flesh and Blood Silver Age Chapter 1 booster box & sealed prices",
+        "kb": 186,
+        "mainStartsAtKb": 23,
+        "textChars": 2694,
+        "priceInHtml": true,
+        "answer": " change market at the top Silver Age Chapter 1 Deck Display $119.99 at Geekery Games Compare 3 stores Buy now ↗ Silver Age Chapter 1 Deck - Bravo, Flattering Showman (Guardian) $19.90 at ichooseyou TCGs Compare 20 stores",
+        "answerAge": 309,
+        "ldTypes": [
+          "ItemList",
+          "ListItem",
+          "BreadcrumbList"
+        ],
+        "ldErrors": 0,
+        "schemaProblems": [],
+        "sameAs": false,
+        "geo": {
+          "qHeads": 0,
+          "faq": false,
+          "freshLd": false,
+          "metaDesc": true,
+          "siteName": "FabCompare",
+          "orgName": null,
+          "orgLogo": false,
+          "dataset": false,
+          "answerNamesStore": true
+        }
+      },
+      {
+        "url": "https://fabcompare.app/sets/heavy-hitters",
+        "final": "https://www.fabcompare.app/sets/heavy-hitters",
+        "title": "Flesh and Blood Heavy Hitters Booster Box & Sealed Prices",
+        "description": "Flesh and Blood Heavy Hitters booster box, pack and sealed prices. Compare 4 sealed products by store and country, with TCGplayer market prices and availability.",
+        "canonical": "https://fabcompare.app/sets/heavy-hitters",
+        "selfCanonical": false,
+        "noindex": false,
+        "h1": 1,
+        "h1Text": "Flesh and Blood Heavy Hitters booster box & sealed prices",
+        "kb": 172,
+        "mainStartsAtKb": 23,
+        "textChars": 2302,
+        "priceInHtml": true,
+        "answer": " compare pack prices Buy now ↗ Heavy Hitters Booster Box Case $260.00 at TCGplayer Price history Buy now ↗ Heavy Hitters Booster Pack $3.95 at Lazarus Games Compare 28 stores Buy now ↗ Heavy Hitters Blitz Deck Display $3",
+        "answerAge": 1051,
+        "ldTypes": [
+          "ItemList",
+          "ListItem",
+          "BreadcrumbList"
+        ],
+        "ldErrors": 0,
+        "schemaProblems": [],
+        "sameAs": false,
+        "geo": {
+          "qHeads": 0,
+          "faq": false,
+          "freshLd": false,
+          "metaDesc": true,
+          "siteName": "FabCompare",
+          "orgName": null,
+          "orgLogo": false,
+          "dataset": false,
+          "answerNamesStore": true
+        }
+      },
+      {
+        "url": "https://fabcompare.app/sealed",
+        "final": "https://www.fabcompare.app/sealed",
+        "title": "Flesh and Blood Sealed Product & Pre-orders | FabCompare",
+        "description": "Newest box in stock in the US: Mastery Pack Assassin Booster Box from $49.99 at Dio's Treasures (TCGplayer market $52.66). Compare 149 sealed Flesh and Blood products across 280 stores and TCGplayer: booster boxes, cases, decks and pre-orders.",
+        "canonical": "https://fabcompare.app/sealed",
+        "selfCanonical": false,
+        "noindex": false,
+        "h1": 1,
+        "h1Text": "Flesh and Blood booster box and sealed prices",
+        "kb": 313,
+        "mainStartsAtKb": 24,
+        "textChars": 5683,
+        "priceInHtml": true,
+        "answer": null,
+        "answerAge": null,
+        "ldTypes": [],
+        "ldErrors": 0,
+        "schemaProblems": [],
+        "sameAs": false,
+        "geo": {
+          "qHeads": 0,
+          "faq": false,
+          "freshLd": false,
+          "metaDesc": true,
+          "siteName": "FabCompare",
+          "orgName": null,
+          "orgLogo": false,
+          "dataset": false,
+          "answerNamesStore": false
+        }
+      },
+      {
+        "url": "https://fabcompare.app/sealed/booster-pack",
+        "final": "https://www.fabcompare.app/sealed/booster-pack",
+        "title": "Flesh and Blood booster packs by set and price | FabCompare",
+        "description": "Compare prices for 21 Flesh and Blood booster packs. Search by name, filter by stock or budget and sort by price to find a store.",
+        "canonical": "https://fabcompare.app/sealed/booster-pack",
+        "selfCanonical": false,
+        "noindex": false,
+        "h1": 1,
+        "h1Text": "Flesh and Blood booster packs",
+        "kb": 201,
+        "mainStartsAtKb": 23,
+        "textChars": 2247,
+        "priceInHtml": true,
+        "answer": null,
+        "answerAge": null,
+        "ldTypes": [
+          "BreadcrumbList",
+          "ListItem",
+          "ItemList"
+        ],
+        "ldErrors": 0,
+        "schemaProblems": [],
+        "sameAs": false,
+        "geo": {
+          "qHeads": 0,
+          "faq": false,
+          "freshLd": false,
+          "metaDesc": true,
+          "siteName": "FabCompare",
+          "orgName": null,
+          "orgLogo": false,
+          "dataset": false,
+          "answerNamesStore": false
+        }
+      },
+      {
+        "url": "https://fabcompare.app/sealed/collection",
+        "final": "https://www.fabcompare.app/sealed/collection",
+        "title": "Flesh and Blood collections and gift sets by set and price | FabCompare",
+        "description": "Compare prices for 5 Flesh and Blood collections and gift sets. Search by name, filter by stock or budget and sort by price to find a store.",
+        "canonical": "https://fabcompare.app/sealed/collection",
+        "selfCanonical": false,
+        "noindex": false,
+        "h1": 1,
+        "h1Text": "Flesh and Blood collections and gift sets",
+        "kb": 151,
+        "mainStartsAtKb": 23,
+        "textChars": 400,
+        "priceInHtml": true,
+        "answer": null,
+        "answerAge": null,
+        "ldTypes": [
+          "BreadcrumbList",
+          "ListItem",
+          "ItemList"
+        ],
+        "ldErrors": 0,
+        "schemaProblems": [],
+        "sameAs": false,
+        "geo": {
+          "qHeads": 0,
+          "faq": false,
+          "freshLd": false,
+          "metaDesc": true,
+          "siteName": "FabCompare",
+          "orgName": null,
+          "orgLogo": false,
+          "dataset": false,
+          "answerNamesStore": false
+        }
+      },
+      {
+        "url": "https://fabcompare.app/preorders",
+        "final": "https://www.fabcompare.app/preorders",
+        "title": "Flesh and Blood Pre-Orders: Every Upcoming Release Compared",
+        "description": "Every upcoming Flesh and Blood release with its release date and a page comparing every store's booster box and sealed pre-order prices, cheapest first. Updated daily.",
+        "canonical": "https://fabcompare.app/preorders",
+        "selfCanonical": false,
+        "noindex": false,
+        "h1": 1,
+        "h1Text": "Flesh and Blood pre-orders",
+        "kb": 138,
+        "mainStartsAtKb": 24,
+        "textChars": 1225,
+        "priceInHtml": true,
+        "answer": " Armory Deck: Min $84.98 on TCGplayer Compare every store → Out 5 February 2027 ",
+        "answerAge": -48,
+        "ldTypes": [
+          "FAQPage",
+          "Question",
+          "Answer"
+        ],
+        "ldErrors": 0,
+        "schemaProblems": [],
+        "sameAs": false,
+        "geo": {
+          "qHeads": 3,
+          "faq": true,
+          "freshLd": false,
+          "metaDesc": true,
+          "siteName": "FabCompare",
+          "orgName": null,
+          "orgLogo": false,
+          "dataset": false,
+          "answerNamesStore": false
+        }
+      },
+      {
+        "url": "https://fabcompare.app/preorders/armory-deck-min",
+        "final": "https://www.fabcompare.app/preorders/armory-deck-min",
+        "title": "Armory Deck: Min Booster Box Pre-Order Prices | FabCompare",
+        "description": "Armory Deck: Min pre-order prices: booster boxes, packs and sealed from every Flesh and Blood store we track, cheapest first, in your currency. Out 5 February 2027.",
+        "canonical": "https://fabcompare.app/preorders/armory-deck-min",
+        "selfCanonical": false,
+        "noindex": false,
+        "h1": 1,
+        "h1Text": "Armory Deck: Min pre-order prices",
+        "kb": 161,
+        "mainStartsAtKb": 23,
+        "textChars": 1340,
+        "priceInHtml": true,
+        "answer": "(price and date near the top, not in one sentence) 5 February 2027",
+        "answerAge": -48,
+        "ldTypes": [
+          "FAQPage",
+          "Question",
+          "Answer",
+          "ItemList",
+          "ListItem",
+          "BreadcrumbList"
+        ],
+        "ldErrors": 0,
+        "schemaProblems": [],
+        "sameAs": false,
+        "geo": {
+          "qHeads": 3,
+          "faq": true,
+          "freshLd": false,
+          "metaDesc": true,
+          "siteName": "FabCompare",
+          "orgName": null,
+          "orgLogo": false,
+          "dataset": false,
+          "answerNamesStore": false
+        }
+      },
+      {
+        "url": "https://fabcompare.app/preorders/silver-age-outbreak",
+        "final": "https://www.fabcompare.app/preorders/silver-age-outbreak",
+        "title": "Silver Age: Outbreak Booster Box Pre-Order Prices",
+        "description": "Silver Age: Outbreak pre-order prices: booster boxes, packs and sealed from every Flesh and Blood store we track, cheapest first, in your currency. Out 5 February 2027.",
+        "canonical": "https://fabcompare.app/preorders/silver-age-outbreak",
+        "selfCanonical": false,
+        "noindex": false,
+        "h1": 1,
+        "h1Text": "Silver Age: Outbreak pre-order prices",
+        "kb": 158,
+        "mainStartsAtKb": 23,
+        "textChars": 1464,
+        "priceInHtml": true,
+        "answer": "(price and date near the top, not in one sentence) 5 February 2027",
+        "answerAge": -48,
+        "ldTypes": [
+          "FAQPage",
+          "Question",
+          "Answer",
+          "ItemList",
+          "ListItem",
+          "BreadcrumbList"
+        ],
+        "ldErrors": 0,
+        "schemaProblems": [],
+        "sameAs": false,
+        "geo": {
+          "qHeads": 3,
+          "faq": true,
+          "freshLd": false,
+          "metaDesc": true,
+          "siteName": "FabCompare",
+          "orgName": null,
+          "orgLogo": false,
+          "dataset": false,
+          "answerNamesStore": false
+        }
+      },
+      {
+        "url": "https://fabcompare.app/blog",
+        "final": "https://www.fabcompare.app/blog",
+        "title": "Flesh and Blood guides and price analysis | FabCompare",
+        "description": "Guides to buying Flesh and Blood cards: set price guides, most valuable cards, where to buy and pre-order advice.",
+        "canonical": "https://fabcompare.app/blog",
+        "selfCanonical": false,
+        "noindex": false,
+        "h1": 1,
+        "h1Text": "Flesh and Blood guides",
+        "kb": 134,
+        "mainStartsAtKb": 23,
+        "textChars": 802,
+        "priceInHtml": false,
+        "answer": null,
+        "answerAge": -55,
+        "ldTypes": [],
+        "ldErrors": 0,
+        "schemaProblems": [],
+        "sameAs": false,
+        "geo": {
+          "qHeads": 0,
+          "faq": false,
+          "freshLd": false,
+          "metaDesc": true,
+          "siteName": "FabCompare",
+          "orgName": null,
+          "orgLogo": false,
+          "dataset": false,
+          "answerNamesStore": false
+        }
+      },
+      {
+        "url": "https://fabcompare.app/blog/flesh-and-blood-outbreak-booster-box-preorder-price",
+        "final": "https://www.fabcompare.app/blog/flesh-and-blood-outbreak-booster-box-preorder-price",
+        "title": "Flesh and Blood Outbreak Booster Box: Pre-order Price, Release Date and What's Inside | FabCompare",
+        "description": "Outbreak releases on 12 February 2027. What a booster box and a case hold, the MSRP, the pre-release kit, and where Outbreak pre-orders cost least today.",
+        "canonical": "https://fabcompare.app/blog/flesh-and-blood-outbreak-booster-box-preorder-price",
+        "selfCanonical": false,
+        "noindex": false,
+        "h1": 1,
+        "h1Text": "Flesh and Blood Outbreak Booster Box: Pre-order Price, Release Date and What's Inside",
+        "kb": 150,
+        "mainStartsAtKb": 24,
+        "textChars": 3405,
+        "priceInHtml": true,
+        "answer": "(price and date near the top, not in one sentence) 12 February 2027",
+        "answerAge": -55,
+        "ldTypes": [
+          "Article",
+          "Organization",
+          "ImageObject",
+          "FAQPage",
+          "Question",
+          "Answer",
+          "BreadcrumbList",
+          "ListItem"
+        ],
+        "ldErrors": 0,
+        "schemaProblems": [],
+        "sameAs": false,
+        "geo": {
+          "qHeads": 4,
+          "faq": true,
+          "freshLd": true,
+          "metaDesc": true,
+          "siteName": "FabCompare",
+          "orgName": "FabCompare",
+          "orgLogo": false,
+          "dataset": false,
+          "answerNamesStore": false
+        }
+      },
+      {
+        "url": "https://fabcompare.app/blog/flesh-and-blood-booster-box-vs-case",
+        "final": "https://www.fabcompare.app/blog/flesh-and-blood-booster-box-vs-case",
+        "title": "Flesh and Blood Booster Box vs Case: Is the Case Cheaper per Box? | FabCompare",
+        "description": "A Flesh and Blood booster case is four boxes. We compare today's case prices with four single boxes for each recent set, so you can see when the case saves money and when it costs more.",
+        "canonical": "https://fabcompare.app/blog/flesh-and-blood-booster-box-vs-case",
+        "selfCanonical": false,
+        "noindex": false,
+        "h1": 1,
+        "h1Text": "Flesh and Blood Booster Box vs Case: Is the Case Cheaper per Box?",
+        "kb": 153,
+        "mainStartsAtKb": 24,
+        "textChars": 3647,
+        "priceInHtml": true,
+        "answer": null,
+        "answerAge": null,
+        "ldTypes": [
+          "Article",
+          "Organization",
+          "ImageObject",
+          "FAQPage",
+          "Question",
+          "Answer",
+          "BreadcrumbList",
+          "ListItem"
+        ],
+        "ldErrors": 0,
+        "schemaProblems": [],
+        "sameAs": false,
+        "geo": {
+          "qHeads": 2,
+          "faq": true,
+          "freshLd": true,
+          "metaDesc": true,
+          "siteName": "FabCompare",
+          "orgName": "FabCompare",
+          "orgLogo": false,
+          "dataset": false,
+          "answerNamesStore": false
+        }
+      },
+      {
+        "url": "https://fabcompare.app",
+        "final": "https://www.fabcompare.app/",
+        "title": "Flesh and Blood Booster Box Prices — 280 Stores | FabCompare",
+        "description": "Compare booster box, case, pack, deck and pre-order prices for every trading card game across TCGplayer, eBay and 280 online stores. Cheapest in-stock first, in your currency.",
+        "canonical": "https://fabcompare.app",
+        "selfCanonical": false,
+        "noindex": false,
+        "h1": 1,
+        "h1Text": "Flesh and Blood Booster Box Prices",
+        "kb": 248,
+        "mainStartsAtKb": 24,
+        "textChars": 6112,
+        "priceInHtml": true,
+        "answer": null,
+        "answerAge": null,
+        "ldTypes": [
+          "Organization",
+          "WebSite",
+          "ItemList",
+          "ListItem",
+          "FAQPage",
+          "Question",
+          "Answer"
+        ],
+        "ldErrors": 0,
+        "schemaProblems": [],
+        "sameAs": true,
+        "geo": {
+          "qHeads": 5,
+          "faq": true,
+          "freshLd": false,
+          "metaDesc": true,
+          "siteName": "FabCompare",
+          "orgName": "FabCompare",
+          "orgLogo": true,
+          "dataset": false,
+          "answerNamesStore": false
+        }
+      },
+      {
+        "url": "https://fabcompare.app/stores",
+        "final": "https://www.fabcompare.app/stores",
+        "title": "Flesh and Blood stores we compare | FabCompare",
+        "description": "Every online Flesh and Blood store FabCompare compares, by country.",
+        "canonical": "https://fabcompare.app/stores",
+        "selfCanonical": false,
+        "noindex": false,
+        "h1": 1,
+        "h1Text": "Flesh and Blood stores we compare",
+        "kb": 325,
+        "mainStartsAtKb": 23,
+        "textChars": 11842,
+        "priceInHtml": false,
+        "answer": null,
+        "answerAge": null,
+        "ldTypes": [],
+        "ldErrors": 0,
+        "schemaProblems": [],
+        "sameAs": false,
+        "geo": {
+          "qHeads": 0,
+          "faq": false,
+          "freshLd": false,
+          "metaDesc": true,
+          "siteName": "FabCompare",
+          "orgName": null,
+          "orgLogo": false,
+          "dataset": false,
+          "answerNamesStore": false
+        }
+      },
+      {
+        "url": "https://fabcompare.app/about",
+        "final": "https://www.fabcompare.app/about",
+        "title": "About FabCompare: who runs it and how | FabCompare",
+        "description": "FabCompare is run by Bill and George. How we compare sealed trading card game prices across stores, how the site earns and what it costs to run each month.",
+        "canonical": "https://fabcompare.app/about",
+        "selfCanonical": false,
+        "noindex": false,
+        "h1": 1,
+        "h1Text": "About FabCompare: who runs it and how",
+        "kb": 132,
+        "mainStartsAtKb": 23,
+        "textChars": 2232,
+        "priceInHtml": true,
+        "answer": null,
+        "answerAge": null,
+        "ldTypes": [
+          "AboutPage",
+          "Organization",
+          "Person"
+        ],
+        "ldErrors": 0,
+        "schemaProblems": [],
+        "sameAs": true,
+        "geo": {
+          "qHeads": 0,
+          "faq": false,
+          "freshLd": false,
+          "metaDesc": true,
+          "siteName": "FabCompare",
+          "orgName": "FabCompare",
+          "orgLogo": true,
+          "dataset": false,
+          "answerNamesStore": false
+        }
+      }
     ],
-    "geoScore": 0,
+    "dupTitles": [
+      "Flesh and Blood Booster Box Prices — 280 Stores | FabCompare"
+    ],
+    "homeSchema": {
+      "types": [
+        "Organization",
+        "WebSite",
+        "ItemList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "sameAs": true
+    },
+    "score": 70,
+    "notes": [
+      "server refuses (UA sent from a runner; a firewall may only refuse impersonators) GPTBot=308, OAI-SearchBot=308, ChatGPT-User=308, ClaudeBot=308, Claude-SearchBot=308, PerplexityBot=308, Perplexity-User=308, Googlebot=308, bingbot=308, Applebot-Extended=308, meta-externalagent=308, DuckAssistBot=308",
+      "18 indexable pages not self-canonical",
+      "4 of 18 pages carry no Product/ItemList/Article/FAQ schema",
+      "2 pages show an answer date older than 3 days",
+      "duplicate titles: Flesh and Blood Booster Box Prices — 280 Stores | FabCompare"
+    ],
+    "geoScore": 59,
     "geoNotes": [
-      "site down"
+      "9 of 18 pages have no question heading or FAQ to quote",
+      "3 of 3 product answer lines don't name the store (\"$X at Store\")",
+      "no methodology page (/methodology or /how-it-works)",
+      "no open data (/prices.json or Dataset schema)"
     ]
   },
   {
     "origin": "https://wargamecompare.com",
-    "at": "2026-12-18T13:22:54.387Z",
+    "at": "2026-12-18T13:29:44.992Z",
     "home": {
       "status": 200,
       "final": "https://wargamecompare.com/",
@@ -10743,7 +11534,7 @@
   },
   {
     "origin": "https://brickcompare.app",
-    "at": "2026-12-18T13:23:13.071Z",
+    "at": "2026-12-18T13:30:02.763Z",
     "home": {
       "status": 200,
       "final": "https://brickcompare.app/",
@@ -10888,7 +11679,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 5,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -10929,7 +11720,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 5,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -10970,7 +11761,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 5,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -11011,7 +11802,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 5,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -11052,7 +11843,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 5,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -11093,7 +11884,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 5,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -11707,7 +12498,7 @@
   },
   {
     "origin": "https://ripthebox.com",
-    "at": "2026-12-18T13:23:29.815Z",
+    "at": "2026-12-18T13:30:18.269Z",
     "home": {
       "status": 200,
       "final": "https://ripthebox.com/",
@@ -12140,7 +12931,7 @@
   },
   {
     "origin": "https://tcgreleasedates.com",
-    "at": "2026-12-18T13:23:38.085Z",
+    "at": "2026-12-18T13:30:25.673Z",
     "home": {
       "status": 200,
       "final": "https://tcgreleasedates.com/",
@@ -12647,7 +13438,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 3,
           "faq": false,
           "freshLd": false,
           "metaDesc": true,
@@ -12682,7 +13473,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 3,
           "faq": false,
           "freshLd": false,
           "metaDesc": true,
@@ -12752,7 +13543,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 3,
           "faq": false,
           "freshLd": false,
           "metaDesc": true,
@@ -12896,7 +13687,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 3,
           "faq": false,
           "freshLd": false,
           "metaDesc": true,
@@ -12966,7 +13757,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 3,
           "faq": false,
           "freshLd": false,
           "metaDesc": true,
@@ -13001,7 +13792,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 3,
           "faq": false,
           "freshLd": false,
           "metaDesc": true,
@@ -13071,7 +13862,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 3,
           "faq": false,
           "freshLd": false,
           "metaDesc": true,
@@ -13106,7 +13897,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 3,
           "faq": false,
           "freshLd": false,
           "metaDesc": true,
@@ -13135,7 +13926,7 @@
     ],
     "geoScore": 22,
     "geoNotes": [
-      "24 of 24 pages have no question heading or FAQ to quote",
+      "16 of 24 pages have no question heading or FAQ to quote",
       "8 of 8 product pages have no FAQPage",
       "7 of 8 product pages carry no fresh date (schema dateModified/priceValidUntil or a visible date within 3 days)",
       "8 of 8 product answer lines don't name the store (\"$X at Store\")",
@@ -13148,7 +13939,7 @@
   },
   {
     "origin": "https://compareempire.com",
-    "at": "2026-12-18T13:23:53.315Z",
+    "at": "2026-12-18T13:30:39.644Z",
     "home": {
       "status": 200,
       "final": "https://compareempire.com/",
@@ -13382,7 +14173,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 2,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -13426,7 +14217,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 4,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -13470,7 +14261,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 3,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -13511,7 +14302,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 3,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -13555,7 +14346,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 3,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -13599,7 +14390,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 3,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -13640,7 +14431,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 2,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -13684,7 +14475,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 4,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -13728,7 +14519,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 4,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -13877,7 +14668,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 3,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -13921,7 +14712,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 4,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -13965,7 +14756,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 3,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -14006,7 +14797,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 3,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -14050,7 +14841,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 4,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -14094,7 +14885,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 3,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -14135,7 +14926,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 3,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -14179,7 +14970,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 3,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -14223,7 +15014,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 3,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -14264,7 +15055,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 3,
           "faq": true,
           "freshLd": false,
           "metaDesc": true,
@@ -14308,7 +15099,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 3,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -14352,7 +15143,7 @@
         "schemaProblems": [],
         "sameAs": false,
         "geo": {
-          "qHeads": 0,
+          "qHeads": 3,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -14390,7 +15181,7 @@
   },
   {
     "origin": "https://kaeyoung.com",
-    "at": "2026-12-18T13:24:09.890Z",
+    "at": "2026-12-18T13:30:57.067Z",
     "home": {
       "status": 200,
       "final": "https://kaeyoung.com/",
@@ -15283,7 +16074,7 @@
   },
   {
     "origin": "https://scentcompare.app",
-    "at": "2026-12-18T13:24:26.981Z",
+    "at": "2026-12-18T13:31:12.767Z",
     "home": {
       "status": 200,
       "final": "https://scentcompare.app/",
@@ -16183,7 +16974,7 @@
   },
   {
     "origin": "https://www.camcompare.app",
-    "at": "2026-12-18T13:24:41.362Z",
+    "at": "2026-12-18T13:31:25.826Z",
     "home": {
       "status": 200,
       "final": "https://www.camcompare.app/",
@@ -16696,7 +17487,7 @@
           "orgName": "Digidirect",
           "orgLogo": false,
           "dataset": false,
-          "answerNamesStore": true
+          "answerNamesStore": false
         }
       },
       {
@@ -16924,7 +17715,7 @@
           "orgName": "ja154292",
           "orgLogo": false,
           "dataset": false,
-          "answerNamesStore": true
+          "answerNamesStore": false
         }
       },
       {
@@ -17253,7 +18044,7 @@
     "geoNotes": [
       "21 of 24 pages have no question heading or FAQ to quote",
       "6 of 6 product pages have no FAQPage",
-      "4 of 6 product answer lines don't name the store (\"$X at Store\")",
+      "6 of 6 product answer lines don't name the store (\"$X at Store\")",
       "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)",
       "no methodology page (/methodology or /how-it-works)",
       "no open data (/prices.json or Dataset schema)"

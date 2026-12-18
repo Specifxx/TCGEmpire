@@ -1,6 +1,6 @@
 {
   "origin": "https://opcompare.app",
-  "at": "2026-12-18T13:21:11.547Z",
+  "at": "2026-12-18T13:27:55.606Z",
   "home": {
     "status": 200,
     "final": "https://opcompare.app/",
@@ -323,7 +323,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 5,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -374,7 +374,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 6,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -421,7 +421,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 5,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -890,7 +890,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 1,
+        "qHeads": 5,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -936,7 +936,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 1,
+        "qHeads": 4,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -982,7 +982,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 2,
+        "qHeads": 5,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -1028,7 +1028,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 2,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -1074,7 +1074,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 1,
+        "qHeads": 2,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,

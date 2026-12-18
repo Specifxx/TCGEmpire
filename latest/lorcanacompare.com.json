@@ -1,6 +1,6 @@
 {
   "origin": "https://lorcanacompare.com",
-  "at": "2026-12-18T13:21:51.767Z",
+  "at": "2026-12-18T13:28:36.145Z",
   "home": {
     "status": 200,
     "final": "https://lorcanacompare.com/",
@@ -133,7 +133,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 4,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -676,7 +676,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 5,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -792,7 +792,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 4,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,

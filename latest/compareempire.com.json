@@ -1,6 +1,6 @@
 {
   "origin": "https://compareempire.com",
-  "at": "2026-12-18T13:23:53.315Z",
+  "at": "2026-12-18T13:30:39.644Z",
   "home": {
     "status": 200,
     "final": "https://compareempire.com/",
@@ -234,7 +234,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 2,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -278,7 +278,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 4,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -322,7 +322,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 3,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -363,7 +363,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 3,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -407,7 +407,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 3,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -451,7 +451,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 3,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -492,7 +492,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 2,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -536,7 +536,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 4,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -580,7 +580,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 4,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -729,7 +729,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 3,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -773,7 +773,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 4,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -817,7 +817,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 3,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -858,7 +858,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 3,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -902,7 +902,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 4,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -946,7 +946,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 3,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -987,7 +987,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 3,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -1031,7 +1031,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 3,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -1075,7 +1075,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 3,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -1116,7 +1116,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 3,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -1160,7 +1160,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 3,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -1204,7 +1204,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 3,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,

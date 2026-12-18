@@ -1,6 +1,6 @@
 {
   "origin": "https://www.camcompare.app",
-  "at": "2026-12-18T13:24:41.362Z",
+  "at": "2026-12-18T13:31:25.826Z",
   "home": {
     "status": 200,
     "final": "https://www.camcompare.app/",
@@ -513,7 +513,7 @@
         "orgName": "Digidirect",
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -741,7 +741,7 @@
         "orgName": "ja154292",
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -1070,7 +1070,7 @@
   "geoNotes": [
     "21 of 24 pages have no question heading or FAQ to quote",
     "6 of 6 product pages have no FAQPage",
-    "4 of 6 product answer lines don't name the store (\"$X at Store\")",
+    "6 of 6 product answer lines don't name the store (\"$X at Store\")",
     "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)",
     "no methodology page (/methodology or /how-it-works)",
     "no open data (/prices.json or Dataset schema)"

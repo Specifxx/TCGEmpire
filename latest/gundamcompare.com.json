@@ -1,6 +1,6 @@
 {
   "origin": "https://gundamcompare.com",
-  "at": "2026-12-18T13:22:05.525Z",
+  "at": "2026-12-18T13:28:49.215Z",
   "home": {
     "status": 200,
     "final": "https://gundamcompare.com/",
@@ -141,7 +141,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 4,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -967,7 +967,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 5,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,

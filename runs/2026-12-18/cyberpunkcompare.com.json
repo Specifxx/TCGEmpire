@@ -1,6 +1,6 @@
 {
   "origin": "https://cyberpunkcompare.com",
-  "at": "2026-12-18T13:22:22.963Z",
+  "at": "2026-12-18T13:29:04.525Z",
   "home": {
     "status": 200,
     "final": "https://cyberpunkcompare.com/",
@@ -132,7 +132,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 4,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -669,7 +669,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 5,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -785,7 +785,7 @@
       "schemaProblems": [],
       "sameAs": false,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 4,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,

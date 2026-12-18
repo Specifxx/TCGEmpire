@@ -1,6 +1,6 @@
 {
   "origin": "https://dexcompare.io",
-  "at": "2026-12-18T13:20:26.399Z",
+  "at": "2026-12-18T13:27:13.572Z",
   "home": {
     "status": 200,
     "final": "https://dexcompare.io/",
@@ -130,7 +130,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 6,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -174,7 +174,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 6,
         "faq": false,
         "freshLd": true,
         "metaDesc": true,
@@ -218,7 +218,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 6,
         "faq": false,
         "freshLd": true,
         "metaDesc": true,
@@ -261,7 +261,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 4,
         "faq": false,
         "freshLd": true,
         "metaDesc": true,
@@ -345,7 +345,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 6,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -389,7 +389,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 6,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -602,7 +602,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 5,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -646,7 +646,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 3,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -690,7 +690,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 6,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -734,7 +734,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 6,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -778,7 +778,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 6,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -822,7 +822,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 3,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -866,7 +866,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 2,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -910,7 +910,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 2,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -996,7 +996,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 4,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -1041,7 +1041,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 4,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,

@@ -1,6 +1,6 @@
 {
   "origin": "https://riftcompare.com",
-  "at": "2026-12-18T13:20:09.853Z",
+  "at": "2026-12-18T13:26:57.228Z",
   "home": {
     "status": 200,
     "final": "https://riftcompare.com/",
@@ -219,7 +219,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 6,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -240,7 +240,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Flash (Promo)",
-      "kb": 474,
+      "kb": 473,
       "mainStartsAtKb": 35,
       "textChars": 8493,
       "priceInHtml": true,
@@ -269,7 +269,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 6,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -319,7 +319,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 0,
+        "qHeads": 4,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -673,7 +673,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 3,
+        "qHeads": 9,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -719,7 +719,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 2,
+        "qHeads": 6,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -765,7 +765,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 1,
+        "qHeads": 5,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -940,7 +940,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 2,
+        "qHeads": 8,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -986,7 +986,7 @@
       "schemaProblems": [],
       "sameAs": true,
       "geo": {
-        "qHeads": 2,
+        "qHeads": 10,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
