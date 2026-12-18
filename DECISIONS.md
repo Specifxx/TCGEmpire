@@ -28801,6 +28801,11 @@ TCGplayer bars unintended use. Direct tagged links stay only in posts we make (`
   `lib/earnings/shared-links.ts` groups Impact, EPN and Amazon tags by it, and `loadWrapCounts` reads TCG Prices' `wrap_visit` /
   `wrap_copy` events. Giveaway points for shares count visits/sign-ups on our pages only, never a marketplace click.
 
+The region homes (/au, /uk, /ca, /eu, /sg) get the same shelf where the popular-card tabs were, cards below it (owner, 18 Dec,
+from the AU home: "I need boxes and cases to show up here instead pls - and shift the cards down . Deploy this one urgently").
+The manual release at 00:45 UTC was skipped by the 12-hour code gap (the daily price release built at 00:06), so this release
+carries `[owner-now]` on the owner's own "urgently".
+
 ## 2026-12-18: Share-to-earn in the Discord hub, and a monthly top-sharer prize
 
 Owner, 18 Dec: "the giveaways should be our biggest leverage for spreading the site - give them entries", through the
