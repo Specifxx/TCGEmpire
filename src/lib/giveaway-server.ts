@@ -170,7 +170,7 @@ export async function liveWeights(
   for (const r of shares) sharesOf.set(r.userId, [...(sharesOf.get(r.userId) ?? []), r]);
   const now = Date.now();
   // Crowd unlock: every entrant gets the same extra tickets once the round has enough entrants (rounds opening from CROWD_FROM).
-  const crowd = Date.parse(g.opensAt) >= Date.parse(CROWD_FROM) ? crowdBonus(users.length) : 0;
+  const crowd = Date.parse(g.closesAt) > Date.parse(CROWD_FROM) ? crowdBonus(users.length) : 0;
   for (const u of users) {
     const premium = !!u.premiumUntil && u.premiumUntil.getTime() > now;
     const referrals = refCount.get(u.id) ?? 0;

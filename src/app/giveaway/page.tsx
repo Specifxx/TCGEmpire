@@ -283,7 +283,7 @@ export default function GiveawayPage() {
             our card sites also earns community points: {CONTRIBUTION_POINTS.hot} for each deal it votes hot or cold or flags as gone, {CONTRIBUTION_POINTS.pulse} for
             each collector pulse answer and {CONTRIBUTION_POINTS.pull} for each pull log, each counted once, at most {DAILY_CONTRIBUTION_CAP} a day (Sydney date). Points made with more than one account by the same person, invites to your own or fake accounts, and points made
             by automated means are void, and we may remove them.
-            {Date.parse(G.opensAt) >= Date.parse(CROWD_FROM) ? (
+            {Date.parse(G.closesAt) > Date.parse(CROWD_FROM) ? (
               <>
                 {" "}
                 Crowd unlocks: once this giveaway has {CROWD_STEPS.map((c) => `${c.entrants} entrants (+${c.tickets} points for every entrant)`).join(", ")}, each unlock adding to the last, so every

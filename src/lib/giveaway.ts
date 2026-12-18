@@ -495,7 +495,7 @@ export function weightsOf(g: Pick<Giveaway, "opensAt" | "bonusPoints">): RoundWe
 /**
  * CROWD UNLOCKS (owner, 2026-12-18: "reward people even more for sharing it, and have more rewards"): once a round has this many
  * entrants, EVERY entrant gets the listed tickets on top, so each friend an entrant brings makes the whole room richer. Tickets
- * are free (no prize is added, so no spend). Cumulative; rounds opening from CROWD_FROM only, a drawn round never changes.
+ * are free (no prize is added, so no spend). Cumulative; rounds still open at CROWD_FROM (the Feb 2027 ones), a drawn round never changes.
  */
 export const CROWD_FROM = "2026-12-18T00:00:00Z";
 export const CROWD_STEPS: { entrants: number; tickets: number }[] = [
