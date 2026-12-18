@@ -591,7 +591,7 @@ test("Awin programmes: unknown before the token, ok when read today, warn when s
 test("family feeds check: a paused site's feed is not asked for or reported", async () => {
   const { familyFeedsCheck, PAUSED_FAMILY_SITES } = await import("../src/lib/ops/checks");
   const { FAMILY_SITES } = await import("../src/lib/family-network");
-  assert.deepEqual([...PAUSED_FAMILY_SITES], ["wax", "figure"]);
+  assert.deepEqual([...PAUSED_FAMILY_SITES], ["wax"]);
   const asked: string[] = [];
   const r = await familyFeedsCheck(
     deps({
