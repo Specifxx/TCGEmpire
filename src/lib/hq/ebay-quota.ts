@@ -179,7 +179,7 @@ export const KEYSETS: Keyset[] = [
     id: "ky-cam",
     label: "KaeYoung app (KaeYoung, CamCompare)",
     sites: [
-      { key: "ky", label: "KaeYoung", cap: 2500, source: { ...raw("kaeyoung", "data/public/meta.json"), parse: parseMeta } },
+      // KaeYoung paused 2026-12-18 (owner): its 2,500 calls a day are unspent. Put the row back to unpause.
       { key: "cam", label: "CamCompare", cap: 1104, source: null },
     ],
   },

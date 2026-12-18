@@ -90,7 +90,9 @@ export const HQ_SITES: HqSite[] = [
   { key: "wgc", label: "WargameCompare", url: "https://wargamecompare.com", host: "wargamecompare.com", repo: "wargamecompare", tags: ["wgc"], monitor: { workflow: "ops-monitor.yml", everyH: 168 } },
   // FigureCompare: paused 2026-12-09, back on 2026-12-18 for a 4-week trial (owner; go/no-go 15 Jan 2027). No eBay share (API4 is TCG Prices').
   { key: "figure", label: "FigureCompare", url: "https://figurecompare.com", host: "figurecompare.com", repo: "figurecompare", tags: ["figure"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
-  { key: "ky", label: "KaeYoung", url: "https://kaeyoung.com", host: "kaeyoung.com", repo: "kaeyoung", tags: ["ky"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
+  // KaeYoung is PAUSED (owner, 2026-12-18, Vercel cost cut: A$1.43 earned in 4 weeks): Vercel project paused, domain kept,
+  // scheduled workflows disabled. Put this row back to unpause:
+  // { key: "ky", label: "KaeYoung", url: "https://kaeyoung.com", host: "kaeyoung.com", repo: "kaeyoung", tags: ["ky"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
   { key: "sc", label: "ScentCompare", url: "https://scentcompare.app", host: "scentcompare.app", repo: "scentcompare", tags: ["sc"], monitor: { workflow: "ops-monitor.yml", everyH: 3 } },
   {
     key: "cc",

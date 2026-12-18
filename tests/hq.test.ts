@@ -122,7 +122,7 @@ test("rows and the Monday email: one row per site, targets, escaped, no secrets"
   assert.equal(rc.earned.last7, 51000, "Pokémon on RiftCompare counts to RiftCompare");
   assert.equal(rc.met, true);
   assert.equal(rows.find((r) => r.site.key === "gundam")!.met, false, "+15% a week for a sister");
-  assert.equal(rows.find((r) => r.site.key === "ky")!.met, null);
+  assert.equal(rows.find((r) => r.site.key === "sc")!.met, null);
   const totals = familyTotals(rows);
   assert.equal(totals.all.last7, 1322);
   const hq = { rows, totals, steps, gscEnd: "2026-11-06", collectedAt: null, earningsDays: ["2026-11-02", "2026-11-08"] as [string, string], costsConnected: false, errors: [] };
@@ -150,15 +150,15 @@ test("buy clicks per visitor on each site's line (site review X6, 2026-11-10)", 
 });
 
 test("visitors and clicks to who pays on each site's line (zero-earnings diagnosis, 2026-11-10)", () => {
-  const by = new Map([["ky", { visitors: 262, clicks: 20 }]]);
-  const networks = new Map([["ky", { tcgplayer: 0, ebay: 3, amazon: 1, awin: 2 }]]);
-  assert.equal(paidCell(networks.get("ky"), 20), "TCG 0 · eBay 3 · Amz 1 · Awin 2 (30%)");
+  const by = new Map([["sc", { visitors: 262, clicks: 20 }]]);
+  const networks = new Map([["sc", { tcgplayer: 0, ebay: 3, amazon: 1, awin: 2 }]]);
+  assert.equal(paidCell(networks.get("sc"), 20), "TCG 0 · eBay 3 · Amz 1 · Awin 2 (30%)");
   assert.equal(paidCell(undefined, 20), "–");
   assert.equal(paidCell({ tcgplayer: 0, ebay: 0, amazon: 0, awin: 0 }, 0), "–");
   const rows = buildHqRows({ gsc: { hosts: new Map() }, ledgerLast: [], ledgerPrev: [], costsConnected: false, health: [], steps: [] });
   const hq = { rows, totals: familyTotals(rows), steps: [], gscEnd: null, collectedAt: null, earningsDays: ["2026-11-02", "2026-11-08"] as [string, string], costsConnected: false, errors: [] };
   const mail = buildWeeklyEmail({ hq, riftChecks: [], money: { html: "", text: "" }, growthText: null, siteUrl: "https://riftcompare.com", today: "2026-11-16", buyClicks: by, networks });
-  assert.match(mail.text, /KaeYoung: .* · visitors 262 · buy clicks 20 · 7\.6\/100 · A\$[\d.,]+\/100 clicks · to who pays TCG 0 · eBay 3 · Amz 1 · Awin 2 \(30%\) ·/);
+  assert.match(mail.text, /ScentCompare: .* · visitors 262 · buy clicks 20 · 7\.6\/100 · A\$[\d.,]+\/100 clicks · to who pays TCG 0 · eBay 3 · Amz 1 · Awin 2 \(30%\) ·/);
   assert.ok(mail.html.includes("Visitors") && mail.html.includes("To who pays"));
   const route = fs.readFileSync("src/app/api/cron/weekly-report/route.ts", "utf8");
   assert.match(route, /loadNetworkClicks\(weekFrom, weekTo\)/);
