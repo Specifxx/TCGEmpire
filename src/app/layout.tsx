@@ -336,6 +336,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
+        {/* Address-bar search: lets a browser add this site as a search engine (lib/opensearch.ts). */}
+        <link rel="search" type="application/opensearchdescription+xml" title="RiftCompare" href="/opensearch.xml" />
         {/* Google Consent Mode v2 defaults — MUST be the first thing that runs, so
             the ad/measurement tags below never fire against an unset state. */}
         <ConsentDefaults />
