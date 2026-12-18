@@ -1,0 +1,109 @@
+{
+  "origin": "https://gundamcompare.com",
+  "at": "2026-12-18T00:51:39.964Z",
+  "home": {
+    "status": 200,
+    "final": "https://gundamcompare.com/",
+    "chain": []
+  },
+  "robots": {
+    "status": 200,
+    "sitemaps": [
+      "https://gundamcompare.com/sitemap.xml"
+    ]
+  },
+  "reach": {
+    "browser": 200,
+    "GPTBot": 200,
+    "OAI-SearchBot": 200,
+    "ChatGPT-User": 200,
+    "ClaudeBot": 200,
+    "Claude-SearchBot": 200,
+    "PerplexityBot": 200,
+    "Perplexity-User": 200,
+    "Googlebot": 200,
+    "bingbot": 200,
+    "Applebot-Extended": 200,
+    "meta-externalagent": 403,
+    "DuckAssistBot": 200
+  },
+  "llms": {
+    "status": 200,
+    "type": "text/plain; charset=utf-8",
+    "kb": 11,
+    "links": 65
+  },
+  "llmsFull": 404,
+  "alias": {
+    "host": "gundamcompare.vercel.app",
+    "status": 200,
+    "location": null
+  },
+  "entity": {
+    "about": 200,
+    "contact": 200
+  },
+  "sitemap": {
+    "urls": 0,
+    "files": 1,
+    "groups": {}
+  },
+  "robotsBlocked": {
+    "meta-externalagent": [
+      "/"
+    ]
+  },
+  "pages": [
+    {
+      "url": "https://gundamcompare.com/",
+      "final": "https://gundamcompare.com/",
+      "title": "Gundam Card Prices — Compare 384 Stores | Gundam Compare",
+      "description": "Compare Gundam Card Game card and booster box prices across TCGplayer, eBay and 384 online stores. Cheapest in-stock first, in your currency, updated daily.",
+      "canonical": "https://gundamcompare.com",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Gundam Card Prices",
+      "kb": 335,
+      "mainStartsAtKb": 26,
+      "textChars": 6672,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "WebSite",
+        "SearchAction",
+        "ItemList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false
+    }
+  ],
+  "dupTitles": [],
+  "homeSchema": {
+    "types": [
+      "Organization",
+      "WebSite",
+      "SearchAction",
+      "ItemList",
+      "ListItem",
+      "FAQPage",
+      "Question",
+      "Answer"
+    ],
+    "sameAs": false
+  },
+  "score": 67,
+  "notes": [
+    "robots blocks sampled pages for meta-externalagent (1)",
+    "server refuses (UA sent from a runner; a firewall may only refuse impersonators) meta-externalagent=403",
+    "gundamcompare.vercel.app answers 200 (no redirect)",
+    "home schema has no sameAs"
+  ]
+}

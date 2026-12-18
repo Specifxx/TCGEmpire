@@ -1,0 +1,14 @@
+{
+  "origin": "https://fabcompare.app",
+  "at": "2026-12-18T00:52:12.068Z",
+  "home": {
+    "status": 0,
+    "final": "https://fabcompare.app/",
+    "chain": []
+  },
+  "down": true,
+  "score": 0,
+  "notes": [
+    "home returned 0"
+  ]
+}
