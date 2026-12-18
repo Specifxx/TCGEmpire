@@ -22,6 +22,7 @@ export interface ProPriceFigures {
   annual: string; // "$47.88"
   perMonth: string; // "$3.99"
   save: number; // 43
+  monthsFree?: string; // "4 months free" (A27, 2026-12-18); shown in place of the percentage when set
   annualLive: boolean;
 }
 
@@ -98,7 +99,7 @@ export function ProPricePicker({
             <button type="button" role="radio" aria-checked={annual} onClick={() => setMode("annual")} className={opt(annual)}>
               Annual
               {member ? yours("annual") : (
-                <span className="rounded bg-buy/15 px-1 py-px text-[10px] font-bold uppercase tracking-wide text-emerald-300">−{prices.save}%</span>
+                <span className="rounded bg-buy/15 px-1 py-px text-[10px] font-bold uppercase tracking-wide text-emerald-300">{prices.monthsFree || `−${prices.save}%`}</span>
               )}
             </button>
           )}
@@ -123,7 +124,7 @@ export function ProPricePicker({
             {annual && <span className="ml-auto text-sm tabular-nums text-slate-500 line-through">{prices.monthly}</span>}
           </div>
           <p className="mt-1 text-sm text-slate-400">
-            {annual ? `${prices.annual} billed once a year` : prices.annualLive ? `Billed monthly · save ${prices.save}% with annual` : "Billed monthly"}
+            {annual ? `${prices.annual} billed once a year` : prices.annualLive ? (prices.monthsFree ? `Billed monthly · ${prices.monthsFree} with annual` : `Billed monthly · save ${prices.save}% with annual`) : "Billed monthly"}
           </p>
           <div className="mt-5">
             {member && !member.canCheckout ? (

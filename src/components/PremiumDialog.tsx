@@ -27,6 +27,7 @@ import {
   PREMIUM_COPY_VERSION,
   TIER_NAMES,
   annualSavingPct,
+  annualMonthsFreeLabel,
   premiumPriceIncreaseAnnounced,
   premiumLockInLine,
   premiumLockInHeadline,
@@ -113,6 +114,8 @@ function PremiumDialog({ onClose, initialTier }: { onClose: () => void; initialT
     if (loaded && !premiumPlus) setSellTier("premium");
   }, [loaded, premiumPlus]);
   const savePct = annualSavingPct(sellTier);
+  // After P2 (the dialog's Annual-first test) ends on 21 Dec, the Annual tab names its saving in months (A27).
+  const freeLabel = Date.now() >= PAB2.end ? annualMonthsFreeLabel(sellTier) : "";
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // Monthly is the default even when annual is offered. Annual is the better
@@ -240,7 +243,7 @@ function PremiumDialog({ onClose, initialTier }: { onClose: () => void; initialT
                     aria-pressed={activePlan === "annual"}
                     className={`flex-1 rounded-md px-3 py-1.5 text-xs font-bold transition-colors ${activePlan === "annual" ? "bg-ink-800 text-white" : "text-slate-400 hover:text-white"}`}
                   >
-                    Annual{savePct > 0 && <span className="ml-1 text-[10px] font-extrabold text-brand-300">−{savePct}%</span>}
+                    Annual{freeLabel ? <span className="ml-1 text-[10px] font-extrabold text-brand-300">· {freeLabel}</span> : savePct > 0 && <span className="ml-1 text-[10px] font-extrabold text-brand-300">−{savePct}%</span>}
                   </button>
                 </div>
               )}

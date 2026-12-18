@@ -95,3 +95,13 @@ test("P4 (pab3) runs 21 to 28 Dec after P2, offers the Day Pass (never a trial) 
   const xp = await import("../src/lib/earnings/experiments");
   assert.ok(xp.EXPERIMENTS.find((e) => e.id === "pab3")?.pkEvents);
 });
+
+test("Annual names its saving in whole months, never more than the real saving, and only after P2 in the dialog (A27)", async () => {
+  const { annualMonthsFree } = await import("../src/lib/site");
+  const n = annualMonthsFree("premium");
+  assert.ok(n === 4 || n === 3, `US$39.99 vs 12 x 4.99 reads 4, the risen 49.99 vs 12 x 5.99 reads 3 (got ${n})`);
+  const dlg = readFileSync(join(__dirname, "../src/components/PremiumDialog.tsx"), "utf8");
+  assert.ok(/const freeLabel = Date\.now\(\) >= PAB2\.end \? annualMonthsFreeLabel\(sellTier\) : "";/.test(dlg), "P2's arms stay as they were until it ends");
+  const page = readFileSync(join(__dirname, "../src/app/premium/page.tsx"), "utf8");
+  assert.ok(page.includes('monthsFree: annualMonthsFreeLabel("premium")'));
+});
