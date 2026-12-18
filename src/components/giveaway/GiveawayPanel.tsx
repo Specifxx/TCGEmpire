@@ -60,9 +60,9 @@ export type Weights = {
   siteLink: number;
   bonus: number;
 };
-// The owner's ladder (2026-12-15), as multiples of being a member: check-in 1x a day, Instagram follow 2x, Discord 3x, friend 5x,
-// Instagram share 6x, Premium 20x. The API sends the round's own numbers; these are only the fallback.
-export const WEIGHTS: Weights = { entry: 10, checkinMax: 10, igFollow: 20, discord: 30, referral: 50, starReferral: 100, igShare: 60, social: 20, maxShares: 3, siteLink: 50, bonus: 190 };
+// The owner's ladder (2026-12-15), as multiples of being a member: check-in 1x a day, Instagram follow 2x, Discord 3x, friend 10x,
+// Instagram share 10x (both raised 18 Dec), Premium 20x. The API sends the round's own numbers; these are only the fallback.
+export const WEIGHTS: Weights = { entry: 10, checkinMax: 10, igFollow: 20, discord: 30, referral: 100, starReferral: 200, igShare: 100, social: 30, maxShares: 3, siteLink: 100, bonus: 190 };
 export const OUR_INSTAGRAM = "tcgprices.app";
 const IG_URL = `https://www.instagram.com/${OUR_INSTAGRAM}/`;
 
