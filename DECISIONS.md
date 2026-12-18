@@ -28966,6 +28966,26 @@ FAQPage on product pages, a fresh date, an answer line that names the store, met
 og:site_name and Organization, Organization logo, a methodology page, open data, llms.txt links, comparison pages, about and
 contact. The sealed page gets `sealedFaq` (lib/sealed-answer.ts): two or three questions built only from the answer line's
 store rows (never eBay or Amazon as the cheapest), shown as plain `<details>` and sent as FAQPage. `tests/sealed-faq.test.ts`.
+## 2026-12-18: Advertising and store prices cut to a rate rule anchored at about US$50 a month
+
+**Why.** The owner, 18 Dec: "we're charging way too expensive right now for stores. We need to make it a lot cheaper ... and
+then go up from there ... around $50 ... per month ... we can make things dynamic as well." The 7 Dec packages ran to US$499
+(Dex Gold) and US$1,199 (all nine) for four weeks and the single listing was US$100 a week; in eleven days only one store paid
+(Iconic, Spotlight at US$36.75) and every company enquiry stalled at the quote.
+
+**What.**
+- **The rate rule** (`rulePrice` in `lib/sister-ads/packages.ts`): Bronze is US$1.50 per 1,000 monthly visits to the site,
+  rounded to the nearest price ending in 9, never under US$19; Silver 2 x Bronze + 1, Gold 3 x Bronze + 2; a group is priced
+  on its combined visits and all nine take 40% off. The SCOPES table must equal the rule (`tests/advertise-packages.test.ts`),
+  so a refresh of `AD_SITES` (when a site's visits move by a quarter) re-derives prices: they rise with traffic.
+- **Today's table (US$ per four weeks, Bronze/Silver/Gold):** Dex 49/99/149, MTG 49/99/149, Rift 19/39/59, OP 19/39/59, the
+  five smaller games 29/59/89, all nine 99/199/299.
+- **Store spotlight unchanged at US$49** (all eight card sites, the store's market, four weeks free): it was already the anchor.
+- **Single featured listing US$19 a week** (was US$100), `WEEK_PRICE_CENTS`.
+- **Pay on results**: a listed shop may run its spotlight on commission through its own affiliate programme instead of the fee,
+  arranged by hand (free-weeks grant + the shop's tagged link). FAQ line on every advertise page.
+- Copies updated byte-for-byte in the nine sister repos (`src/lib/advertise/packages.ts`, `core.ts`, `AdvertiseKit.tsx`;
+  Dex `featured-ads.ts`). Rows already sold keep their price; open offers are re-quoted by email at the new rate.
 
 ## The Card Hive's sealed, and Card Critter through its Google Merchant feed (2026-12-18)
 

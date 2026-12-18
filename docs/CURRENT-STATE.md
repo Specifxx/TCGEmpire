@@ -243,9 +243,11 @@ longer lands on its entry.
   with `?via=<code>` and are paid a fixed A$ rate per shopper from our own revenue (never a share of Amazon or eBay
   commission), 30-day hold, A$25 minimum, payouts on request. [2026-12-17](../DECISIONS.md#2026-12-17-partner-programme-guide-writers-paid-per-shopper-not-a-share-of-commission)
 - **Advertise with us (companies).** `/advertise` sells Bronze, Silver and Gold packages by the four weeks on the nine card
-  sites (fixed owner-approved prices in `lib/sister-ads/packages.ts`; card held, charged on approval in `/admin/sister-ads`;
-  no renewal). A tier decides placement only: an ad never enters a price table or changes store order, always carries the Ad
-  label, and Premium members see it. [2026-12-07](../DECISIONS.md#L27296)
+  sites (prices from the rate rule in `lib/sister-ads/packages.ts`: Bronze US$1.50 per 1,000 monthly visits, ending in 9, min
+  US$19, so Dex Bronze US$49 and all nine US$99-299; single listing US$19 a week; Store spotlight US$49; shops may pay on results
+  through their own affiliate programme; card held, charged on approval in `/admin/sister-ads`; no renewal). A tier decides
+  placement only: an ad never enters a price table or changes store order, always carries the Ad label, and Premium members see
+  it. [2026-12-07](../DECISIONS.md#L27296), cut [2026-12-18](../DECISIONS.md#2026-12-18-advertising-and-store-prices-cut-to-a-rate-rule-anchored-at-about-us50-a-month)
 
 - **Amazon Associates rules (2026-11-02, owner):** every Amazon link is tagged,
   labelled beside it, and goes to one specific product (never a category search

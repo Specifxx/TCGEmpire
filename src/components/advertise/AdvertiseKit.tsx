@@ -166,7 +166,7 @@ export function AdvertiseKit({ site: siteKey, accent, contactEmail, api = "https
               </tbody>
             </table>
           </div>
-          <p className="adv-muted">Want one listing for a week instead? A single featured listing is US$100 a week. Ask below.</p>
+          <p className="adv-muted">Want one listing for a week instead? A single featured listing is US$19 a week. Ask below.</p>
         </>
       ) : (
         <p>Each package is a fixed price for four weeks, set by how many people use each site. Send the form below and we reply with the rate card within two working days.</p>

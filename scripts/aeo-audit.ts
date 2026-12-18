@@ -42,7 +42,7 @@ const ALL: SiteDef[] = [
   { origin: "https://cyberpunkcompare.com", alias: "cyberpunkcompare.vercel.app" },
   { origin: "https://ygocompare.com", alias: "ygocompare.vercel.app" },
   { origin: "https://swucompare.com" },
-  { origin: "https://fabcompare.app" },
+  { origin: "https://www.fabcompare.app", alias: "fabcompare.app" },
   { origin: "https://wargamecompare.com", alias: "wargamecompare.vercel.app" },
   { origin: "https://brickcompare.app", alias: "brickcompare.vercel.app" },
   { origin: "https://ripthebox.com", alias: "ripthebox.vercel.app" },
