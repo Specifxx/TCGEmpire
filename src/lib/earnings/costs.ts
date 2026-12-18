@@ -87,6 +87,18 @@ const SEEDS: { seedKey: string; label: string; category: string; amountCents: nu
     note: "US$11.90 + US$1.19 estimated tax on Vercel. Auto-renew off; expires 2027-12-11.",
   },
   {
+    // Bought on Vercel 2026-12-18 (owner: "make a new website for fleshandblood and call it fabcompare"; he pressed Buy
+    // after the Link code; US$9.99 plus tax, auto-renew off): FabCompare, Flesh and Blood sealed prices.
+    seedKey: "domain-fabcompare-app-2026",
+    label: "Domain fabcompare.app (purchase)",
+    category: "Hosting",
+    amountCents: 1099,
+    currency: "USD",
+    startDay: "2026-12-18",
+    recurrence: "once",
+    note: "US$9.99 + US$1.00 estimated tax on Vercel. Auto-renew off; expires 2027-12-18.",
+  },
+  {
     // The owner's own card, kept for a RiftCompare giveaway prize (owner, 2026-11-30: giveaway cards and shipping are
     // marketing costs, at the cost paid, never the market value). Ledger: /mnt/project-files/finance/data/giveaways.csv.
     seedKey: "giveaway-lee-sin-centered-2026",
