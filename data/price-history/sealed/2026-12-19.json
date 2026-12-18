@@ -130,7 +130,7 @@
       "EU": 6497,
       "SG": 21000,
       "UK": 14299,
-      "US": 14299
+      "US": 13900
     },
     "OGN|Booster Case": {
       "AU": 258000,
@@ -142,7 +142,7 @@
       "AU": 1500,
       "CA": 999,
       "EU": 549,
-      "UK": 599,
+      "UK": 499,
       "US": 500
     },
     "OGN|Box Set": {
@@ -640,7 +640,7 @@
       "CA": 13969,
       "EU": 10990,
       "SG": 15604,
-      "UK": 10681,
+      "UK": 10000,
       "US": 9499
     },
     "leagueoflegendsriftboundstarterdecks": {
@@ -760,7 +760,7 @@
       "CA": 139999
     },
     "riftboundworldsbundle2026": {
-      "US": 24200
+      "US": 22499
     },
     "riftboundxkdacouturecollection": {
       "CA": 39899
