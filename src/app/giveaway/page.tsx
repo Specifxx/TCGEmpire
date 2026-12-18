@@ -29,7 +29,7 @@ import {
   type RoundWeights,
 } from "@/lib/giveaway";
 import { GiveawayEnter } from "@/components/giveaway/GiveawayEnter";
-import { CONTRIBUTION_POINTS, DAILY_CONTRIBUTION_CAP } from "@/lib/contributions";
+import { BUY_CLICK_POINTS, CONTRIBUTION_POINTS, DAILY_CONTRIBUTION_CAP } from "@/lib/contributions";
 import { GiveawayCountdown } from "@/components/giveaway/GiveawayCountdown";
 import { GiveawayBoard } from "@/components/giveaway/GiveawayBoard";
 import { GiveawayWinners } from "@/components/giveaway/GiveawayWinners";
@@ -74,6 +74,7 @@ const ways = (STREAK: boolean, w: RoundWeights) => {
       : []),
     { pts: x(w.entry + w.bonus), sub: `${w.entry + w.bonus} tickets`, title: "Premium", text: `Premium members get the +${w.bonus} bonus automatically. Free accounts get exactly the same by watching any price or claiming it.`, tone: "text-gold" },
     { pts: `+${CONTRIBUTION_POINTS.hot}`, sub: `up to ${DAILY_CONTRIBUTION_CAP} a day`, title: "Help the community", text: `Each deal you vote hot or cold or flag as gone, each collector pulse answer (+${CONTRIBUTION_POINTS.pull} for a pull log), signed in on any of our card sites.`, tone: "text-emerald-400" },
+    { pts: `+${BUY_CLICK_POINTS}`, sub: "once a day", title: "Visit a store", text: "Signed in on RiftCompare, open an independent store's link from a price table. Once a day. Links to eBay, Amazon and TCGplayer never earn it.", tone: "text-sky-400" },
   ];
 };
 

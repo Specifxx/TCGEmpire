@@ -11,10 +11,17 @@
 //   They are free activity, so paying still never buys a better chance than a free account can have.
 // - Only a chosen handle is ever shown (lib/handles.ts); an account without one is counted and never named.
 
-export const CONTRIBUTION_KINDS = ["hot", "cold", "flag", "pulse", "pull"] as const;
+export const CONTRIBUTION_KINDS = ["hot", "cold", "flag", "pulse", "pull", "buy"] as const;
 export type ContributionKind = (typeof CONTRIBUTION_KINDS)[number];
 
-export const CONTRIBUTION_POINTS: Record<ContributionKind, number> = { hot: 1, cold: 1, flag: 1, pulse: 1, pull: 3 };
+export const CONTRIBUTION_POINTS: Record<ContributionKind, number> = { hot: 1, cold: 1, flag: 1, pulse: 1, pull: 3, buy: 5 };
+/**
+ * A BUY-LINK CLICK (owner, 2026-12-19: "clicking on a buy link also earns +5 points once a day"): worth BUY_CLICK_POINTS once a Sydney day, outside
+ * the daily cap above (it has its own once-a-day rule) and never counted in the Top deal hunters or the member's contribution totals. Only a
+ * click on an independent store's own link earns it: never an eBay, Amazon or TCGplayer link, nor any link marked paid, because those
+ * programmes forbid rewarding clicks (DECISIONS.md 2026-12-19).
+ */
+export const BUY_CLICK_POINTS = CONTRIBUTION_POINTS.buy;
 /** Most points contributions can earn in one Sydney day: the same as one check-in. */
 export const DAILY_CONTRIBUTION_CAP = 5;
 /** How many names the monthly list shows. */
@@ -22,6 +29,7 @@ export const TOP_HUNTERS = 10;
 
 /** Points a new contribution earns, given what the account already earned today. */
 export function pointsFor(kind: ContributionKind, earnedToday: number): number {
+  if (kind === "buy") return CONTRIBUTION_POINTS.buy;
   const room = Math.max(0, DAILY_CONTRIBUTION_CAP - Math.max(0, earnedToday));
   return Math.min(CONTRIBUTION_POINTS[kind], room);
 }

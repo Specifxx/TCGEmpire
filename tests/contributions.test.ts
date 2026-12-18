@@ -76,3 +76,9 @@ test("a vote earns once per drop: hot and cold are one contribution, and a delet
 test("a RiftCompare session never counts from another site's request", () => {
   assert.match(readFileSync("src/lib/community-member.ts", "utf8"), /never a cookie sent along by another site's request/);
 });
+
+test("a buy-link click is worth 5, once a day, outside the daily cap", () => {
+  assert.equal(CONTRIBUTION_POINTS.buy, 5);
+  assert.equal(pointsFor("buy", 0), 5);
+  assert.equal(pointsFor("buy", DAILY_CONTRIBUTION_CAP), 5);
+});
