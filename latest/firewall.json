@@ -1,5 +1,10 @@
 [
   {
+    "domains": [
+      "riftcompare.com",
+      "tcg-empire.vercel.app->riftcompare.com"
+    ],
+    "lastProd": "2026-12-18T00:48:12.974Z 080ef1e release: box shelf on the region homes, owner urgent [deploy",
     "project": "riftcompare",
     "id": "prj_NMS9kruWolaGmFVwhwgBhJu6cBO6",
     "firewallStatus": 200,
@@ -22,6 +27,13 @@
     ]
   },
   {
+    "domains": [
+      "www.dexcompare.io->dexcompare.io",
+      "dexcompare.io",
+      "dexcompare.app",
+      "www.dexcompare.app->dexcompare.app"
+    ],
+    "lastProd": "2026-12-18T00:46:46.563Z 6452774 DexCompare data: 2026-12-18T00:46Z (dexcompare-sealed-import",
     "project": "dexcompare",
     "id": "prj_xvK64IKlsjEZQuzGGNqgs3E3Rqad",
     "firewallStatus": 200,
@@ -44,6 +56,12 @@
     ]
   },
   {
+    "domains": [
+      "www.opcompare.app->opcompare.app",
+      "opcompare.app",
+      "opcompare.vercel.app"
+    ],
+    "lastProd": "2026-12-17T13:37:55.321Z d48e370 Release box-first home tests [owner-now] [deploy] [urgent]",
     "project": "opcompare",
     "id": "prj_baPAg7GC8zmeNQdEMJ2QvIBd4Vd0",
     "firewallStatus": 200,
@@ -66,6 +84,11 @@
     ]
   },
   {
+    "domains": [
+      "ygocompare.com",
+      "ygocompare.vercel.app"
+    ],
+    "lastProd": "2026-12-17T22:22:03.891Z 7f3a3e1 data: daily prices 2026-12-17 [deploy]",
     "project": "ygocompare",
     "id": "prj_Rc4pNHwfbnQ38cU2Az6WD9QbrT1X",
     "firewallStatus": 200,
@@ -83,6 +106,12 @@
     ]
   },
   {
+    "domains": [
+      "applynofurther.com",
+      "www.applynofurther.com->applynofurther.com",
+      "applynofurther.vercel.app"
+    ],
+    "lastProd": "2026-12-18T00:40:09.169Z ee7762e Reward feedback: bonus applications for every note, a month ",
     "project": "applynofurther",
     "id": "prj_ETjiKpoHmYYu0ctuOXM7sFXkwfTw",
     "firewallStatus": 404,
@@ -93,6 +122,12 @@
     "uaRules": []
   },
   {
+    "domains": [
+      "gundamcompare.com",
+      "www.gundamcompare.com->gundamcompare.com",
+      "gundam-compare.vercel.app"
+    ],
+    "lastProd": "2026-12-17T22:12:05.952Z 5dc3a53 data: daily prices 2026-12-17 [deploy]",
     "project": "gundam-compare",
     "id": "prj_0MtlaaCE7EU68JDITKkoe99HJdQK",
     "firewallStatus": 200,
@@ -110,6 +145,12 @@
     ]
   },
   {
+    "domains": [
+      "tcgsinglesdb.com",
+      "tcgprices.app",
+      "tcgprices-sand.vercel.app"
+    ],
+    "lastProd": "2026-12-17T21:15:30.436Z 143c928 data: daily prices 2026-12-17 [deploy]",
     "project": "tcgprices",
     "id": "prj_auZ6GypWLqLj34JaTVHbSDNtgyfo",
     "firewallStatus": 404,
@@ -120,6 +161,12 @@
     "uaRules": []
   },
   {
+    "domains": [
+      "www.mtgcompare.app->mtgcompare.app",
+      "mtgcompare.app",
+      "mtgcompare.vercel.app"
+    ],
+    "lastProd": "2026-12-18T00:13:56.153Z 38d0f90 MTG Compare data: 2026-12-18T00:13Z (sealed-import.yml run 5",
     "project": "mtgcompare",
     "id": "prj_fay7eVljU76NB9TAUVEKR0guKOn3",
     "firewallStatus": 200,
@@ -142,6 +189,11 @@
     ]
   },
   {
+    "domains": [
+      "wargamecompare.com",
+      "wargamecompare.vercel.app"
+    ],
+    "lastProd": "2026-12-18T00:30:53.670Z 192ac6b WargameCompare release [deploy]",
     "project": "wargamecompare",
     "id": "prj_4a9I2gWukjVxBpxhC8zNLLOQfHR0",
     "firewallStatus": 200,
@@ -159,6 +211,11 @@
     ]
   },
   {
+    "domains": [
+      "cyberpunkcompare.com",
+      "cyberpunkcompare.vercel.app"
+    ],
+    "lastProd": "2026-12-17T07:04:27.952Z 58bc656 [owner-now] [deploy] [urgent] Release: Bill's urgent deploy ",
     "project": "cyberpunkcompare",
     "id": "prj_t5kTsnsNX4Lq9c88ZA6zZBSVmZiD",
     "firewallStatus": 200,
@@ -176,6 +233,12 @@
     ]
   },
   {
+    "domains": [
+      "lorcanacompare.com",
+      "www.lorcanacompare.com->lorcanacompare.com",
+      "lorcana-compare.vercel.app"
+    ],
+    "lastProd": "2026-12-17T13:16:27.653Z 2a13867 data: daily prices 2026-12-17 [deploy]",
     "project": "lorcana-compare",
     "id": "prj_jvUbQHAQbN8v9S2WP2kknCpGwZQu",
     "firewallStatus": 200,
@@ -193,6 +256,12 @@
     ]
   },
   {
+    "domains": [
+      "compareempire.com",
+      "www.compareempire.com->compareempire.com",
+      "compareempiretake2.vercel.app"
+    ],
+    "lastProd": "2026-12-17T23:47:32.955Z 33f969e data: daily prices 2026-12-18 [deploy]",
     "project": "compareempiretake2",
     "id": "prj_AqAX5KSEjOYrAtuXeB4Gzm7WTu9O",
     "firewallStatus": 200,
@@ -210,6 +279,12 @@
     ]
   },
   {
+    "domains": [
+      "www.ripthebox.com->ripthebox.com",
+      "ripthebox.com",
+      "ripthebox.vercel.app"
+    ],
+    "lastProd": "2026-12-17T03:29:58.667Z 0973d7b data: daily prices [deploy]",
     "project": "ripthebox",
     "id": "prj_1iXGPP8HKpA5iliy9X8RFykUdZZz",
     "firewallStatus": 404,
@@ -220,6 +295,11 @@
     "uaRules": []
   },
   {
+    "domains": [
+      "brickcompare.app",
+      "brickcompare.vercel.app"
+    ],
+    "lastProd": "2026-12-17T20:45:16.647Z d5c326b data: prices 2026-12-17T20:45Z [deploy]",
     "project": "brickcompare",
     "id": "prj_WtpIKSlpqz0yNoeiNF9ykpYqkpQ1",
     "firewallStatus": 404,
@@ -230,6 +310,11 @@
     "uaRules": []
   },
   {
+    "domains": [
+      "scentcompare.app",
+      "scentcompare-pi.vercel.app"
+    ],
+    "lastProd": "2026-12-17T07:05:24.785Z d0313f2 [owner-now] [deploy] [urgent] Release: Bill's urgent deploy ",
     "project": "scentcompare",
     "id": "prj_pJUOv9hKHtvdzpA5ARyGUrgPe0nX",
     "firewallStatus": 404,
@@ -240,6 +325,12 @@
     "uaRules": []
   },
   {
+    "domains": [
+      "www.kaeyoung.com->kaeyoung.com",
+      "kaeyoung.com",
+      "kaeyoung.vercel.app"
+    ],
+    "lastProd": "2026-12-17T07:04:43.799Z f151459 [owner-now] [deploy] [urgent] Release: Bill's urgent deploy ",
     "project": "kaeyoung",
     "id": "prj_BRQzmSCYUtl9dmVce1ATcDuqbRj5",
     "firewallStatus": 200,
@@ -257,6 +348,12 @@
     ]
   },
   {
+    "domains": [
+      "riftboundstocks.com",
+      "www.riftboundstocks.com->riftboundstocks.com",
+      "riftboundstocks.vercel.app"
+    ],
+    "lastProd": "2026-12-17T12:58:17.249Z d1740ed chore(prices): snapshot 2026-12-17",
     "project": "riftboundstocks",
     "id": "prj_kwiBGzSL4ZxMVcagckldAmNVBtxC",
     "firewallStatus": 200,
@@ -274,6 +371,10 @@
     ]
   },
   {
+    "domains": [
+      "comp-strength.vercel.app"
+    ],
+    "lastProd": "2026-12-17T11:04:15.423Z 03717b3 chore: refresh champion ratings and model data [skip ci]",
     "project": "comp-strength",
     "id": "prj_2vo47ezBTJfnl94bJSUSiHfS4toS",
     "firewallStatus": 200,
@@ -291,6 +392,11 @@
     ]
   },
   {
+    "domains": [
+      "bandaicompare.com",
+      "bandaicompare.vercel.app"
+    ],
+    "lastProd": "2026-12-14T19:14:40.841Z 3e9cbd5 data: daily prices 2026-12-14 [deploy]",
     "project": "bandaicompare",
     "id": "prj_DilNIkZi56V0yM5fvnTkeBPRNCpH",
     "firewallStatus": 404,
@@ -301,6 +407,11 @@
     "uaRules": []
   },
   {
+    "domains": [
+      "tcgreleasedates.com",
+      "tcgreleasedates.vercel.app"
+    ],
+    "lastProd": "2026-12-17T03:22:32.113Z e18e2a1 data: daily prices [deploy]",
     "project": "tcgreleasedates",
     "id": "prj_bls9AiTKhqljgxxh6wDHtAp5tDae",
     "firewallStatus": 404,
@@ -311,6 +422,12 @@
     "uaRules": []
   },
   {
+    "domains": [
+      "figurecompare.com",
+      "www.figurecompare.com->figurecompare.com",
+      "figurecompare-three.vercel.app"
+    ],
+    "lastProd": "2026-12-07T21:09:22.286Z b283e71 data: weekly prices 2026-12-07 [deploy]",
     "project": "figurecompare",
     "id": "prj_hPm0pmjpClNGV7GjwS9pC856md30",
     "firewallStatus": 200,
@@ -328,6 +445,12 @@
     ]
   },
   {
+    "domains": [
+      "www.sportscardcompare.com->sportscardcompare.com",
+      "sportscardcompare.com",
+      "waxcompare.vercel.app"
+    ],
+    "lastProd": "2026-12-05T05:43:04.249Z 8551425 SportsCardCompare release [deploy]",
     "project": "waxcompare",
     "id": "prj_57D1iIseIqPHdJYMuuI5i3L6sUGW",
     "firewallStatus": 404,
@@ -338,6 +461,11 @@
     "uaRules": []
   },
   {
+    "domains": [
+      "motorcompare.app",
+      "motorcompare.vercel.app"
+    ],
+    "lastProd": "2026-12-07T23:10:49.602Z 7e640a4 Price data releases ignore the deploy gap (motorcompare) (#1",
     "project": "motorcompare",
     "id": "prj_0UPg1Z0wM20ZkUMVSCMi6z5zrvvk",
     "firewallStatus": 404,
@@ -348,6 +476,10 @@
     "uaRules": []
   },
   {
+    "domains": [
+      "tcgsinglesdb.vercel.app"
+    ],
+    "lastProd": "2026-12-08T07:59:03.363Z 707a8eb Card prices: 2026-12-08T07:58Z (run 48008053871) [deploy]",
     "project": "tcgsinglesdb",
     "id": "prj_FuX6sChVIKj2KZ9kcTxRr3WMhibt",
     "firewallStatus": 404,
@@ -358,6 +490,10 @@
     "uaRules": []
   },
   {
+    "domains": [
+      "narutomythoscards.vercel.app"
+    ],
+    "lastProd": "2026-10-15T01:06:19.325Z 9afd102 Cards: TCGplayer and eBay affiliate links with disclosures, ",
     "project": "narutomythoscards",
     "id": "prj_XxyNTjD70xQYswjc50WfZLNVaJz3",
     "firewallStatus": 200,
@@ -375,6 +511,10 @@
     ]
   },
   {
+    "domains": [
+      "playmythos.vercel.app"
+    ],
+    "lastProd": "2026-10-15T20:52:32.012Z 5412ce2 Redesign playmat as a 16:9 dashboard with drag-to-zone play;",
     "project": "playmythos",
     "id": "prj_HPRXcj2ZCJJRtgMacKL6Uulrg8eC",
     "firewallStatus": 200,
@@ -392,6 +532,12 @@
     ]
   },
   {
+    "domains": [
+      "learnnarutomythos.app->www.learnnarutomythos.app",
+      "www.learnnarutomythos.app",
+      "learnnarutomythos.vercel.app"
+    ],
+    "lastProd": "2026-10-15T00:30:15.406Z bb71bd4 Add Cards app: card database, spoiler center, set checklists",
     "project": "learnnarutomythos",
     "id": "prj_kzk8PlWfwTI8Gq7Kc8PNFP4XVIb6",
     "firewallStatus": 200,
@@ -409,6 +555,11 @@
     ]
   },
   {
+    "domains": [
+      "scanmyemails.com->www.scanmyemails.com",
+      "www.scanmyemails.com"
+    ],
+    "lastProd": "2026-08-14T06:54:51.617Z 25356a5 Merge sitemap work and point everything at scanmyemails.com",
     "project": "emailscanner",
     "id": "prj_iH209ayIzumK0IF456RSzJMFAqyg",
     "firewallStatus": 200,
@@ -426,6 +577,10 @@
     ]
   },
   {
+    "domains": [
+      "janestreetmaxxing.vercel.app"
+    ],
+    "lastProd": "2026-06-23T05:49:15.485Z 941fd87 Fix INSUFFICIENT_FUNDS: margin-aware sizing + clearer diagno",
     "project": "janestreetmaxxing",
     "id": "prj_1J7R6WmKqtj3jDoKef3PbIrrkNdx",
     "firewallStatus": 200,
@@ -443,6 +598,10 @@
     ]
   },
   {
+    "domains": [
+      "sydneydeals.vercel.app"
+    ],
+    "lastProd": "2026-08-10T11:48:41.753Z 3b7f325 Make deploys provision the database themselves",
     "project": "sydneydeals",
     "id": "prj_LMwgFew90Ow0ZXo1PWMwkHff2fjn",
     "firewallStatus": 200,

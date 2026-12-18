@@ -1,6 +1,6 @@
 {
   "origin": "https://opcompare.app",
-  "at": "2026-12-18T00:50:42.118Z",
+  "at": "2026-12-18T00:57:29.001Z",
   "spoofRefused": 403,
   "home": {
     "status": 200,
@@ -912,7 +912,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "One Piece promo cards",
-      "kb": 311,
+      "kb": 312,
       "mainStartsAtKb": 29,
       "textChars": 4613,
       "priceInHtml": true,
