@@ -8,7 +8,7 @@
 // that decide WHERE the ad may be drawn. It rides the same order row, the same Stripe
 // Checkout (card held, charged only on the owner's approval) and the same admin page.
 //
-// PRICES ARE THE OWNER'S (approved 2026-12-07, "Approve as proposed"): change one only
+// PRICES ARE THE OWNER'S (approved 2026-12-07, cut 2026-12-18 to the rate rule below): change one only
 // on his word. `packagesOn()` is the one off switch (ADVERTISE_PACKAGES=off): the pages
 // then show the tiers without a price and take an enquiry instead.
 //
@@ -128,15 +128,35 @@ export interface Scope {
   price: Record<Tier, number>;
 }
 
+// THE RATE RULE (owner, 2026-12-18: "we're charging way too expensive right now for stores ... around $50 ... per month
+// ... we can make things dynamic"). Bronze is US$1.50 per 1,000 monthly visits to the site (AD_SITES), rounded to the
+// nearest price ending in 9, never under US$19; Silver is 2 x Bronze + 1 and Gold 3 x Bronze + 2. A group of sites is the
+// rule on its combined visits; all nine take 40% off. So the table follows the audience: refresh AD_SITES when a site's
+// visits move by a quarter and re-derive (rulePrice, tests/advertise-packages.test.ts). Stores also have a pay-on-results
+// route (their own affiliate programme instead of a fee), arranged by hand.
+export const RATE_PER_1000_VISITS_CENTS = 150;
+export const MIN_BRONZE_CENTS = 1_900;
+export const ALL9_DISCOUNT = 0.4;
+/** Nearest whole price ending in 9 dollars (48.8 -> 49, 18.4 -> 19), floored at US$19. */
+export function endIn9(cents: number): number {
+  const d = Math.max(MIN_BRONZE_CENTS / 100, 10 * Math.round((cents / 100 + 1) / 10) - 1);
+  return d * 100;
+}
+/** The three tier prices the rule gives a monthly audience. */
+export function rulePrice(visits: number, discount = 0): Record<Tier, number> {
+  const bronze = endIn9((visits / 1000) * RATE_PER_1000_VISITS_CENTS * (1 - discount));
+  return { bronze, silver: 2 * bronze + 100, gold: 3 * bronze + 200 };
+}
+
 const SMALL5: AdSiteKey[] = ["tcgprices", "ygo", "lorcana", "gundam", "cyberpunk"];
 
 export const SCOPES: Scope[] = [
-  { key: "dex", name: "DexCompare", sites: ["dex"], price: { bronze: 14_900, silver: 29_900, gold: 49_900 } },
-  { key: "mtg", name: "MTG Compare", sites: ["mtg"], price: { bronze: 9_900, silver: 19_900, gold: 34_900 } },
-  { key: "rift", name: "RiftCompare", sites: ["rift"], price: { bronze: 7_900, silver: 14_900, gold: 24_900 } },
-  { key: "op", name: "OP Compare", sites: ["op"], price: { bronze: 4_900, silver: 9_900, gold: 14_900 } },
-  { key: "small5", name: "Five more games (TCG Prices, YGO, Lorcana, Gundam, Cyberpunk)", sites: SMALL5, price: { bronze: 7_900, silver: 14_900, gold: 24_900 } },
-  { key: "all9", name: "All nine card sites", sites: AD_SITES.map((s) => s.key), price: { bronze: 34_900, silver: 69_900, gold: 119_900 } },
+  { key: "dex", name: "DexCompare", sites: ["dex"], price: { bronze: 4_900, silver: 9_900, gold: 14_900 } },
+  { key: "mtg", name: "MTG Compare", sites: ["mtg"], price: { bronze: 4_900, silver: 9_900, gold: 14_900 } },
+  { key: "rift", name: "RiftCompare", sites: ["rift"], price: { bronze: 1_900, silver: 3_900, gold: 5_900 } },
+  { key: "op", name: "OP Compare", sites: ["op"], price: { bronze: 1_900, silver: 3_900, gold: 5_900 } },
+  { key: "small5", name: "Five more games (TCG Prices, YGO, Lorcana, Gundam, Cyberpunk)", sites: SMALL5, price: { bronze: 2_900, silver: 5_900, gold: 8_900 } },
+  { key: "all9", name: "All nine card sites", sites: AD_SITES.map((s) => s.key), price: { bronze: 9_900, silver: 19_900, gold: 29_900 } },
 ];
 
 export function scope(key: string): Scope | null {
@@ -289,8 +309,12 @@ export function faq(siteName: string, priced: boolean): { q: string; a: string }
     {
       q: "How much does it cost?",
       a: priced
-        ? "Each package is a fixed price for four weeks, shown in the table on this page, set by how many people use each site. There is no auction, no minimum spend beyond the package and no automatic renewal. A single featured listing is US$100 a week."
-        : "Each package is a fixed price for four weeks, set by how many people use each site, with no auction and no automatic renewal. Send the form and we reply with the rate card within two working days. A single featured listing is US$100 a week.",
+        ? "Each package is a fixed price for four weeks, shown in the table on this page, set by how many people use each site (US$1.50 per 1,000 monthly visits for Bronze), so a small site costs less and the price follows the audience. There is no auction, no minimum spend beyond the package and no automatic renewal. A single featured listing is US$19 a week."
+        : "Each package is a fixed price for four weeks, set by how many people use each site, with no auction and no automatic renewal. Send the form and we reply with the rate card within two working days. A single featured listing is US$19 a week.",
+    },
+    {
+      q: "Can a card shop pay on results instead?",
+      a: "Yes. A shop we list can run its Store spotlight on commission through its own affiliate programme instead of a fee: you only pay when our visitors buy. Mention it in the form or reply to any of our emails and we set it up by hand. Shops can also take a flat Store spotlight at US$49 for four weeks, the first four weeks free.",
     },
     {
       q: "Can an ad change the price comparison?",

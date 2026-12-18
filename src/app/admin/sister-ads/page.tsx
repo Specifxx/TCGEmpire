@@ -36,7 +36,7 @@ export default async function AdminSisterAdsPage({ searchParams }: { searchParam
     <div className="mx-auto max-w-5xl">
       <h1 className="text-2xl font-extrabold text-white">Paid featured listings</h1>
       <p className="mt-1 text-sm text-slate-400">
-        Single listings are US$100 a week; company packages (Bronze, Silver, Gold) run four weeks at the price shown. The card is only held until you press Approve and charge (then the dates start); Reject releases it. Open each link first: nothing illegal, no
+        Single listings are US$19 a week; company packages (Bronze, Silver, Gold) run four weeks at the price shown. The card is only held until you press Approve and charge (then the dates start); Reject releases it. Open each link first: nothing illegal, no
         scams, counterfeits, adult goods or malware.
       </p>
       <SpotlightForm adminKey={keyOk ? token! : ""} />
