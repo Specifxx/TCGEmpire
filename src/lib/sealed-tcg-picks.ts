@@ -6,11 +6,14 @@ import type { TcgPick } from "@/components/TcgplayerPicksLive";
 import { CLICK_WEIGHT, demandOf, rankItems, type DemandFile, type RankFacts } from "./home-rank";
 import { setByCode } from "./constants";
 import { sealedPath, sealedSlug } from "./sealed-slug";
+import { orderSealed, pinContext } from "./sealed-rank";
 
 export interface SealedPickGroup {
   groupKey: string;
   name: string;
   setCode: string | null;
+  /** "Booster Box", "Booster Case"… (the sealed import's type), when the caller has it. */
+  productType?: string;
   imageUrl: string | null;
   storeCount: number;
   listings: { retailer: string; priceCents: number; url: string; inStock: boolean }[];
@@ -37,6 +40,8 @@ export function sealedTcgPicks(
   limit: number,
   preorder: (code: string | null) => boolean = () => false,
   today?: string,
+  /** The page's own set (boxes and cases plan W4): its case and box lead, the rest keep the order. */
+  ctx?: string | null,
 ): TcgPick[] {
   const ok = groups.filter((g) => g.imageUrl && tcgRow(g));
   // Strict popularity (owner, 2026-12-08: "most popular first"): page views + buy clicks × CLICK_WEIGHT, highest first; the value
@@ -45,10 +50,14 @@ export function sealedTcgPicks(
     const [views, clicks] = demandOf(sealedFacts(g, preorder), demand);
     return views + clicks * CLICK_WEIGHT;
   };
-  return rankItems(ok, (g) => sealedFacts(g, preorder), demand, { today, explore: false })
+  const byPop = rankItems(ok, (g) => sealedFacts(g, preorder), demand, { today, explore: false })
     .map((g) => ({ g, p: pop(g) }))
     .sort((a, b) => b.p - a.p)
-    .map(({ g }) => g)
+    .map(({ g }) => g);
+  // "Popular set first, then case, box, bundle" (owner, 2026-12-18: "boxes and cases everywhere"; lib/sealed-rank.ts), packs only to
+  // fill the rails; then the page's own set's case and box first.
+  const s0 = orderSealed(byPop, (g) => ({ set: g.setCode, type: g.productType ?? g.name, pop: pop(g), live: true }), { limit: limit * 2, min: limit });
+  return pinContext(s0, (g) => ({ set: g.setCode, type: g.productType ?? g.name }), { set: ctx ?? null })
     .slice(0, limit)
     .map((g) => {
       const r = tcgRow(g)!;

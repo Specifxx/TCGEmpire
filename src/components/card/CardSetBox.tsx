@@ -37,7 +37,7 @@ export function CardSetBox({ boxes, setName }: { boxes: Partial<Record<Country, 
   const paid = b ? isPaidLink(affiliateUrl(b.button.url, b.button.retailer, "/")) : false;
   const cheaperElsewhere = b && b.cheapest.priceCents < b.button.priceCents;
   return (
-    <section className="cb-slot mt-4" aria-label={`${setName} booster box`}>
+    <section data-place="card-box" className="cb-slot mt-4" aria-label={`${setName} booster box`}>
       {box && b && (
         <div className="card-surface flex h-full items-center gap-3 px-4 py-3">
           {b.imageUrl ? (

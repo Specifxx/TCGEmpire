@@ -28828,3 +28828,33 @@ the member's own account or a team account, ties go to whoever got there first (
 giveaways room's pinned board (`/api/giveaway/sharers`, CDN six hours); `/admin/giveaway` lists the top ten with ids for
 this and last month. The rules ban spam sharing (Reddit threads, other servers, strangers' DMs); members gained that way
 do not count. The interactions route stays database-free. `tests/giveaway-sharers.test.ts`.
+## 2026-12-18: Boxes and cases everywhere: one ranking file, one 80/20 programme holdout, placements counted
+
+Owner, 18 Dec: "boxes and cases everywhere", planned by Fable and built in one pass
+(`/mnt/project-files/strategy/boxes-cases-plan-2026-12-18.md` in the project). Rift holds the shared parts and the reader:
+
+- **One ranking rule** (`lib/sealed-rank.ts`, copied byte for byte to the card sites): the popular SET first, then case, box,
+  bundle inside it; only products with a live paid row (a case nobody can buy is skipped); a page's own set moves to the front
+  (`pinContext`). A case's box count is read ONLY from its own title ("Case of 12", "(6 Boxes)", "6 Box Case"); a set code like
+  OP-13 is never a count, and no count means no per-box price (`caseMaths`).
+- **One programme holdout instead of many tests** (`lib/bx-boot.ts`, `lib/bx.ts`): `bx-arm` in localStorage, `on` 80% / `hold`
+  20%, from Tue 22 Dec (not 19 Dec: no new tests Fri-Mon) to 16 Jan, then the hold shrinks to 5%. New box and case surfaces carry
+  `bx-only` and the holdout never sees them. Event `bx` (`<arm>:seen|sealed|buy|paid|case`, once a visit); reader lines `bx-all`,
+  `bx-rc`, `bx-dex`, `bx-mtg`, sequential; final read 16 Jan. The running tests' surfaces (hb1 home shelf, cb1 card box, bb1
+  browse box, tt1 tile line) are NOT `bx-only`: the holdout must not change them before their reads.
+- **Placements are counted.** Every ad unit names itself (`data-ad="rail|inline|phone-tcg|…"`, which the phone dock already
+  yields to) or `data-place` (box blocks the dock must not yield to). `ad_seen` {k, w:5} fires once per placement per page view
+  in one view of five (`lib/ad-seen.ts`); `buy_click` now carries `sealed_tier` (case/box/bundle/other/single) and `placement`
+  first, so Vercel's 16-property cut never drops them. `lib/earnings/placements.ts` stores a 14-day table (views ×5, buy clicks,
+  rate, tiers) for the earnings page and a "Placements" section in the Monday email; a placement with views and no buy clicks
+  over a full window is RED (zero-earner rule).
+- **Search leads to the box** (`lib/search-box-first.ts`): from 22 Dec a query naming a set or a sealed type puts up to two live
+  case/box rows of that set above the cards, under "Boxes and cases" (`sealedLead`; hidden for the holdout in the browser).
+- **Side rails** keep their popularity pick but are re-ordered by the ranking rule, the page's own set first (`ctx` on
+  `/api/mini-picks`, `lib/path-set.ts`).
+- **Guides** about one set get "Open the set" after the first section (`GuideSetBox`, `bx-only`, surface `guide_box`): the case
+  line first, then the box with its paid button, from the same loader as cb1 (no new read). The post's own ad stays. A pre-order
+  set's guide drops from 24 h to 6 h ISR through the pre-order live-stock fetch, which is the floor for pages buyers act on.
+- **cm1** (Dex + MTG, 2-15 Jan, xp kit): the case line under box price lists, goals paid/buy/tcg (the kit has no case stage).
+- Gated to 2 Jan (after f1/k1/q1 and the 22 Dec reads): the case line, last-viewed first rail tile, return-visit card, "Case
+  available" chip. Never in the tt1 slot under View deals, never a pop-up, never Amazon in a pop-up.
