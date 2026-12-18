@@ -14,6 +14,7 @@ import { RelatedGuides } from "@/components/RelatedGuides";
 import { guidesForTool } from "@/lib/content/tool-guides";
 import { SITE_URL } from "@/lib/site";
 import { pageAlternates } from "@/lib/seo";
+import { ReturnCard } from "@/components/ReturnCard";
 
 // ONE CDN COPY PER URL, KEPT SIX HOURS (2026-11-05, DECISIONS.md "The sealed page
 // becomes one CDN copy per URL"). The page reads searchParams (q/type/set/min/max/
@@ -194,6 +195,8 @@ export default async function SealedPage({ searchParams }: { searchParams: Seale
 
       {/* The filters, count, sort and grid for the visitor's market; the HTML
           carries the baseline market's (see the island). */}
+      {/* Boxes and cases W4 step 2: "Still looking at …?" for a returning visitor, from 2 Jan, bx-only (components/ReturnCard.tsx). */}
+      <ReturnCard className="mt-4" />
       <SealedMarketBoard baseline={view} query={sealedQuery(searchParams)} />
 
       {/* Riot's drawing-only boxes: facts and imagery are Riot's, prices are the board's search (owner, 2026-11-16). */}
