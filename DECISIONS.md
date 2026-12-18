@@ -28818,3 +28818,11 @@ the member's own account or a team account, ties go to whoever got there first (
 giveaways room's pinned board (`/api/giveaway/sharers`, CDN six hours); `/admin/giveaway` lists the top ten with ids for
 this and last month. The rules ban spam sharing (Reddit threads, other servers, strangers' DMs); members gained that way
 do not count. The interactions route stays database-free. `tests/giveaway-sharers.test.ts`.
+
+## 2026-12-18: FigureCompare back on, for a four-week trial
+
+Owner, 18 Dec: "move figure compare … to the dex engine too", then on the card "Port it and unpause for 4 weeks" (paused again if it
+earns under A$5 by 15 Jan 2027). The rows the 2026-12-09 pause removed come back: HQ (`hq/sites.ts`), the live, SEO, crawl, GSC
+and affiliate-gap audits, Bluesky posts, and the family-feed check (`PAUSED_FAMILY_SITES` is `["wax"]` again). Two stay as they are:
+the eBay quota board (the API4 keyset's calls are TCG Prices' and WargameCompare's now, FigureCompare's import spends none unless
+its `FIGURE_EBAY` variable is on) and Bing submit (Bing work stopped, 2026-12-09). figurecompare PR 176 has the site's side.
