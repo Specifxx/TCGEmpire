@@ -32,6 +32,10 @@ import {
   type Giveaway,
   type GiveawaySite,
   type Points,
+  rankSharers,
+  sydneyMonth,
+  SHARER_BOARD,
+  SHARER_FROM,
 } from "@/lib/giveaway";
 import { readSharedPage } from "@/lib/giveaway-share";
 
@@ -655,4 +659,45 @@ export async function publicBoard(g: Giveaway, isAdminEmail: (e: string) => bool
     .slice(0, 100)
     .map((e) => ({ name: publicName(e.name, e.showName), points: e.weight }));
   return { entrants: all.length, points, top };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Top sharer of the month (lib/giveaway.ts SHARER_PRIZE): the month's referral rows, the friends with a confirmed email, the team
+// left out, then the public short name (hidden when the sharer hid their name on any entry). No email, no id leaves this function
+// except through the admin view (`withIds`).
+export interface PublicSharer {
+  name: string;
+  friends: number;
+}
+export async function topSharers(
+  isAdminEmail: (e: string) => boolean,
+  now: Date = new Date(),
+  opts: { limit?: number; withIds?: boolean } = {},
+): Promise<{ month: string; from: string; to: string; started: boolean; top: (PublicSharer & { userId?: string })[] }> {
+  const m = sydneyMonth(now);
+  const started = now.getTime() >= Date.parse(SHARER_FROM);
+  const out = { month: m.key, from: m.start.toISOString(), to: m.end.toISOString(), started, top: [] as (PublicSharer & { userId?: string })[] };
+  if (!started) return out;
+  const rows = await prisma.giveawayReferral.findMany({
+    where: { createdAt: { gte: m.start, lt: m.end } },
+    select: { referrerId: true, referredId: true, createdAt: true },
+    take: 20_000,
+  });
+  if (!rows.length) return out;
+  const ids = [...new Set(rows.flatMap((r) => [r.referrerId, r.referredId]))];
+  const users = await prisma.user.findMany({ where: { id: { in: ids } }, select: { id: true, email: true, isAdmin: true, emailVerified: true, displayName: true } });
+  const confirmed = new Set(users.filter((u) => u.emailVerified).map((u) => u.id));
+  const excluded = new Set(users.filter((u) => u.isAdmin || isAdminEmail(u.email)).map((u) => u.id));
+  const ranked = rankSharers(rows, confirmed, excluded).slice(0, opts.limit ?? SHARER_BOARD);
+  if (!ranked.length) return out;
+  const hidden = new Set(
+    (await prisma.giveawayEntry.findMany({ where: { userId: { in: ranked.map((r) => r.referrerId) }, showName: false }, select: { userId: true } })).map((e) => e.userId),
+  );
+  const nameOf = new Map(users.map((u) => [u.id, u.displayName]));
+  out.top = ranked.map((r) => ({
+    name: publicName(nameOf.get(r.referrerId), !hidden.has(r.referrerId)),
+    friends: r.friends,
+    ...(opts.withIds ? { userId: r.referrerId } : {}),
+  }));
+  return out;
 }

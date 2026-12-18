@@ -17,8 +17,10 @@ import type { ShelfTile } from "@/lib/home-box-pick";
  * visitor's first move to another page, and draws the shelf for every visitor since 2026-12-18 (arm "all", no coin). Browser only; its height is
  * reserved by globals.css (`html[data-hb="box"] .hb-slot`), so nothing on the page moves when it draws.
  */
-export function HomeBoxShelf({ shelves }: { shelves: Partial<Record<Country, ShelfTile[]>> }) {
-  const { country } = useCountry();
+export function HomeBoxShelf({ shelves, market }: { shelves: Partial<Record<Country, ShelfTile[]>>; market?: Country }) {
+  // A region home (/au, /uk...) shows its own market; "/" follows the visitor's.
+  const visitor = useCountry().country;
+  const country = market ?? visitor;
   const [box, setBox] = useState(false);
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export function HomeBoxShelf({ shelves }: { shelves: Partial<Record<Country, She
       if (!link) return;
       try {
         const u = new URL(link.href, location.href);
-        if (u.host === location.host && u.pathname !== "/") hb1Nav();
+        if (u.host === location.host && u.pathname !== location.pathname) hb1Nav();
       } catch {
         return;
       }

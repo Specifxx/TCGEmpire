@@ -24,6 +24,9 @@ const during = Date.parse(HB1_START) + 3600_000;
 test("hb1 boot: no coin since 18 Dec, every home visitor gets the shelf (arm all), inside the dates", () => {
   for (let i = 0; i < 20; i++) assert.deepEqual(boot(during, "/"), { arm: "all", attr: "box" });
   assert.deepEqual(boot(during, "/card/x"), { arm: null, attr: null });
+  // Every region home too (owner, 2026-12-18: the AU home never had it).
+  for (const r of ["/au", "/uk", "/ca", "/eu", "/sg", "/au/"]) assert.deepEqual(boot(during, r), { arm: "all", attr: "box" }, r);
+  assert.deepEqual(boot(during, "/aus"), { arm: null, attr: null });
   assert.deepEqual(boot(Date.parse(HB1_START) - 1, "/"), { arm: null, attr: null });
   assert.deepEqual(boot(Date.parse(HB1_END), "/", "all"), { arm: "all", attr: null });
   // A browser from the 50/50 days moves to "all" on any page, the "off" ones too.
@@ -86,6 +89,7 @@ test("shelf: the paid row is shown beside a cheaper store, never instead of it",
 
 test("hb1: the home mounts the shelf, the layout carries the boot script, the reader knows the test", () => {
   assert.match(readFileSync("src/app/page.tsx", "utf8"), /<HomeBoxShelf shelves=\{homeShelves\} \/>/);
+  assert.match(readFileSync("src/components/home/RegionHome.tsx", "utf8"), /<HomeBoxShelf shelves=\{homeShelves\} market=\{region\} \/>/);
   assert.match(readFileSync("src/app/layout.tsx", "utf8"), /HB1_BOOT_SCRIPT/);
   assert.match(readFileSync("src/lib/earnings/experiments.ts", "utf8"), /id: "hb1"/);
   assert.match(readFileSync("src/components/OutboundLink.tsx", "utf8"), /hb1Click\(isPaidLink\(href\)\)/);

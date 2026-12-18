@@ -15,7 +15,7 @@
 import { COUNTRIES, type Country } from "../country";
 import { BOT_GAMES, botGame, botMarket, ebayLink, parseDeckList, siteLink, tcgplayerCartLink, tcgplayerSearchLink, type BotGame } from "./games";
 import { lookupCards, type LookupDeps } from "./lookup";
-import { GIVEAWAY_COMMAND, giveawayReply } from "./giveaway-bot";
+import { GIVEAWAY_COMMAND, giveawayReply, SHARE_COMMAND, shareReply } from "./giveaway-bot";
 
 // Discord's numeric enums, named.
 const T = { PING: 1, COMMAND: 2, MODAL_SUBMIT: 5 } as const;
@@ -56,6 +56,7 @@ export const BOT_COMMANDS = [
   },
   { name: "pricebot", description: "What this bot does and how it is paid for", ...EVERYWHERE },
   GIVEAWAY_COMMAND,
+  SHARE_COMMAND,
 ];
 
 type Option = { name: string; value?: string | number };
@@ -173,6 +174,7 @@ export function helpReply() {
       "`/deck` takes a pasted deck list and gives you a one-tap TCGplayer cart.",
       "`/daily` posts today's card price game for the channel to play together.",
       "`/giveaway` (in TCG Deals & Restocks) lists every open giveaway, with bonus points for members.",
+      "`/share` (in TCG Deals & Restocks) gives you your own invite link: friends who join with it add tickets to your entry.",
       `Games: ${BOT_GAMES.map((g) => g.label).join(", ")}.`,
       "Prices come from RiftCompare and its sister sites. The eBay and TCGplayer links are paid links: we may earn a commission, and the price is the same for you.",
     ].join("\n"),
@@ -189,6 +191,7 @@ export async function handleInteraction(i: Interaction, deps: LookupDeps & { sec
     if (i.data?.name === "deck") return deckModal(g, marketFor(g, market));
     if (i.data?.name === "daily") return dailyReply(g);
     if (i.data?.name === "giveaway") return giveawayReply(i, deps.secret ?? (() => { throw new Error("no secret"); }));
+    if (i.data?.name === "share") return shareReply(i);
     return helpReply();
   }
   if (i.type === T.MODAL_SUBMIT && i.data?.custom_id?.startsWith("deck:")) {
