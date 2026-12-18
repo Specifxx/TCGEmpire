@@ -17,6 +17,7 @@ import { AD_FX_NOTE } from "@/lib/fx";
 import { useCountry } from "./CountryProvider";
 import { adBlockAllowed } from "@/lib/ad-routes";
 import { load } from "./InlineAds";
+import { setOfPath } from "@/lib/path-set";
 import { railTiles, type MiniData, type Tile } from "./PhoneDockAds";
 
 /** The narrowest window with room for a rail either side of the page's 1152px content (about 144px each). */
@@ -49,7 +50,7 @@ export function GutterAds() {
 
 function Rail({ side, tiles, pageType, country }: { side: "left" | "right"; tiles: Tile[]; pageType: string; country: string }) {
   return (
-    <div className={`gutter-ads gutter-ads-${side}`} data-ad="">
+    <div className={`gutter-ads gutter-ads-${side}`} data-ad="rail">
       <p className="gutter-ad-label" title={country !== "US" ? AD_FX_NOTE : undefined}>Ad</p>
       <ul role="list" className="gutter-list">
         {tiles.map((t) => (
@@ -86,11 +87,12 @@ function GutterAdsOn() {
   useEffect(() => {
     if (!on) return;
     let live = true;
-    load("").then((d) => live && setData(d));
+    // The page's own set (boxes and cases plan W4): its case and box lead the rails.
+    load(setOfPath(pathname)).then((d) => live && setData(d));
     return () => {
       live = false;
     };
-  }, [on]);
+  }, [on, pathname]);
   if (!on || !data) return null;
   const tiles: Tile[] = railTiles(data, country, "gutter").tcg.filter((t) => t.image);
   const { left, right } = splitSides(tiles);

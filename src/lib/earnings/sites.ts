@@ -90,6 +90,9 @@ export const SITES: { key: string; label: string; project: RegExp }[] = [
   { key: "trd", label: "TCG Release Dates", project: /tcgreleasedates|releasedates/ },
   // ripthebox.com (owner, 2026-12-11): Rip the Box, a pack opener with real TCGplayer prices; tags rtb-….
   { key: "rtb", label: "Rip the Box", project: /ripthebox/ },
+  // fabcompare.app and swucompare.com (owner, 2026-12-18): Flesh and Blood and Star Wars: Unlimited sealed sites; tags fab-… and swu-….
+  { key: "fab", label: "FabCompare", project: /fabcompare/ },
+  { key: "swu", label: "SWUCompare", project: /swucompare/ },
 ];
 export const SHARED = "shared";
 

@@ -39,9 +39,15 @@ test("/api/mini-picks serves sealed TCGplayer picks, not chase cards", () => {
   assert.doesNotMatch(s, /cachedTcgPicks/);
 });
 
-test("strict popularity: a pack with more views leads a dearer box with fewer (owner, 2026-12-08)", async () => {
+test("boxes and cases first (owner, 2026-12-18, replaces strict popularity of 2026-12-08): a box leads a pack with more views; sets by popularity", async () => {
   const { sealedTcgPicks } = await import("../src/lib/sealed-tcg-picks");
-  const groups = [group("X|Booster Box", { tcg: 50000, stores: 9 }), group("Y|Pack", { tcg: 500, stores: 1 })];
-  const demand = { views: { "/sealed/x-booster-box": [20, 10] as [number, number], "/sealed/y-pack": [40, 20] as [number, number] } };
-  assert.deepEqual(sealedTcgPicks(groups, demand, 10, () => false, "2026-12-08").map((p) => p.cardId), ["y-pack", "x-booster-box"]);
+  const groups = [group("X|Booster Box", { tcg: 50000, stores: 9 }), group("Y|Pack", { tcg: 500, stores: 1 }), group("Y|Booster Box", { tcg: 40000, stores: 3 })];
+  const demand = {
+    views: {
+      "/sealed/x-booster-box": [20, 10] as [number, number],
+      "/sealed/y-pack": [40, 20] as [number, number],
+      "/sealed/y-booster-box": [30, 10] as [number, number],
+    },
+  };
+  assert.deepEqual(sealedTcgPicks(groups, demand, 10, () => false, "2026-12-08").map((p) => p.cardId), ["y-booster-box", "x-booster-box", "y-pack"]);
 });

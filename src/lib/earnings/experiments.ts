@@ -165,6 +165,20 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // a third each, one event `dfn` k = "<arm>:<stage>" on Rift and OP (pooled; OP from its 21 Dec release). A/B/C: one line per variant.
   { id: "dfn1-flip", compares: 2, area: "revenue", what: 'Premium tool named "Flip Finder" (flip) vs "Deal Finder" (deal)', sites: ["rc", "oc"], event: "dfn", kit: false, arms: ["deal", "flip"], seen: "seen", goals: ["open", "prem", "checkout", "buy"], guard: "buy", from: "2026-12-19", to: "2027-01-01", sequential: true },
   { id: "dfn1-arb", compares: 2, area: "revenue", what: 'Premium tool named "Arbitrage Finder" (arb) vs "Deal Finder" (deal)', sites: ["rc", "oc"], event: "dfn", kit: false, arms: ["deal", "arb"], seen: "seen", goals: ["open", "prem", "checkout", "buy"], guard: "buy", from: "2026-12-19", to: "2027-01-01", sequential: true },
+  // THE BOXES AND CASES PROGRAMME (owner, 2026-12-18: "we need boxes and cases everywhere"; lib/bx-boot.ts, plan
+  // strategy/boxes-cases-plan-2026-12-18.md): ONE 20% holdout (`bx-arm`) hides every always-on placement of the programme (search
+  // sealed row, guide "Open the set" box, case line, case chip, last-viewed tile, return card) instead of a test each. One event `bx`
+  // k = "<arm>:<stage>"; sealed = the visit's first paid click on a sealed product (the deciding goal), case = its first case click,
+  // buy guards. Starts Tue 22 Dec (weekend rhythm), final read 16 Jan 2027; then the holdout drops to 5% as a standing control. A site
+  // joins bx-all when it carries the boot script (Rift, Dex, MTG on 18 Dec; the sites moving onto the Dex engine when swept).
+  { id: "bx-all", area: "revenue", what: "boxes and cases programme, every placement (on, 80%) vs the 20% holdout (hold), pooled", sites: ["rc", "dex", "mtg"], event: "bx", kit: false, arms: ["hold", "on"], seen: "seen", goals: ["sealed", "paid", "buy", "case"], guard: "buy", from: "2026-12-22", to: "2027-01-15", sequential: true },
+  { id: "bx-rc", area: "revenue", what: "boxes and cases programme on Rift (on vs hold)", sites: ["rc"], event: "bx", kit: false, arms: ["hold", "on"], seen: "seen", goals: ["sealed", "paid", "buy", "case"], guard: "buy", from: "2026-12-22", to: "2027-01-15", sequential: true },
+  { id: "bx-dex", area: "revenue", what: "boxes and cases programme on Dex (on vs hold)", sites: ["dex"], event: "bx", kit: false, arms: ["hold", "on"], seen: "seen", goals: ["sealed", "paid", "buy", "case"], guard: "buy", from: "2026-12-22", to: "2027-01-15", sequential: true },
+  { id: "bx-mtg", area: "revenue", what: "boxes and cases programme on MTG (on vs hold)", sites: ["mtg"], event: "bx", kit: false, arms: ["hold", "on"], seen: "seen", goals: ["sealed", "paid", "buy", "case"], guard: "buy", from: "2026-12-22", to: "2027-01-15", sequential: true },
+  // cm1, the case step-up (Dex/MTG lib/xp.ts cm1, components/CaseLine.tsx): on a booster box's price list and quick view, one line under
+  // the paid rows, "Case of 6: $X at TCGplayer (≈ $Y a box)" with its buy button (line) vs today (off, the 17 Dec case link stays).
+  // Starts 2 Jan, after f1 and k1 end on 31 Dec. Paid clicks decide, buy guards, case clicks are the second metric.
+  { id: "cm1", area: "revenue", what: 'box price lists + quick views: "Case of N: $X at TCGplayer (≈ $Y a box)" line under the paid rows (line) vs today (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "line"], seen: "seen", goals: ["paid", "buy", "tcg"], guard: "buy", from: "2027-01-02", to: "2027-01-15", sequential: true },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 

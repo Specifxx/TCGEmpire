@@ -53,7 +53,7 @@ export function TcgplayerPicksLive({
   const tagline = country === "US" ? "Market prices from thousands of US sellers" : "US marketplace · prices ≈ converted from US$";
   return (
     <section
-      data-ad=""
+      data-ad="tcg-picks"
       aria-label={heading}
       className={`overflow-hidden rounded-xl border bg-ink-900/60 ${className ?? ""}`}
       style={{ borderColor: `${ACCENT}55`, backgroundImage: `linear-gradient(135deg, ${ACCENT}14, transparent 55%)` }}

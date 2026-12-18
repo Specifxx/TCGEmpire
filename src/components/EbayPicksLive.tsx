@@ -106,7 +106,7 @@ export function EbayPicksLive({
   }
 
   return (
-    <section data-ad="" className={className} aria-label={heading}>
+    <section data-ad="ebay-picks" className={className} aria-label={heading}>
       <PlacementSeen surface="ebay_picks" pageType={pageType} />
       <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1">
         <EbayMark className="text-sm" />

@@ -5,6 +5,7 @@ import { storeAmazonClicks } from "@/lib/earnings/amazon-clicks";
 import { storeSearchTest } from "@/lib/earnings/search-test";
 import { storeAbTest } from "@/lib/earnings/ab-test";
 import { storeExperiments } from "@/lib/earnings/experiments";
+import { storePlacements } from "@/lib/earnings/placements";
 import { storeReportedClicks } from "@/lib/earnings/network-clicks";
 import { storeTopClicks } from "@/lib/earnings/top-clicks";
 import { storeProductClicks } from "@/lib/earnings/product-clicks";
@@ -30,7 +31,7 @@ async function handleGET(req: Request) {
   // storeTopClicks: every site's most-clicked items for the dashboard's "What's selling" (lib/earnings/top-clicks.ts), at most once in 20 hours.
   // storeProductClicks: DexCompare's and MTG Compare's buy clicks by product page and network for /admin/earnings/products (lib/earnings/product-clicks.ts), at most once in 20 hours.
   // storeReportedClicks: the networks' own click counts, eBay and Impact (lib/earnings/network-clicks.ts).
-  const [sources, costs, clicks, search, ab, topClicks, productClicks, netClicks, xp] = await Promise.all([
+  const [sources, costs, clicks, search, ab, topClicks, productClicks, netClicks, xp, place] = await Promise.all([
     loadEarnings(true),
     loadCosts(true),
     storeAmazonClicks(),
@@ -40,8 +41,10 @@ async function handleGET(req: Request) {
     storeProductClicks().catch(() => ({ status: "error" as const })),
     storeReportedClicks().catch(() => ({ status: "error" as const })),
     storeExperiments().catch(() => ({ status: "error" as const })),
+    // The placement table (lib/earnings/placements.ts, boxes and cases plan W1): at most once in 20 hours.
+    storePlacements().catch(() => ({ status: "error" as const })),
   ]);
-  const status = [...sources.map((s) => ({ key: s.key, status: s.status })), ...costs.filter((c) => !c.entry).map((c) => ({ key: c.key, status: c.status })), { key: "amazon-clicks", status: clicks.status }, { key: "search-test", status: search.status }, { key: "ab-test", status: ab.status }, { key: "top-clicks", status: topClicks.status }, { key: "product-clicks", status: productClicks.status }, { key: "network-clicks", status: netClicks.status }, { key: "experiments", status: xp.status }];
+  const status = [...sources.map((s) => ({ key: s.key, status: s.status })), ...costs.filter((c) => !c.entry).map((c) => ({ key: c.key, status: c.status })), { key: "amazon-clicks", status: clicks.status }, { key: "search-test", status: search.status }, { key: "ab-test", status: ab.status }, { key: "top-clicks", status: topClicks.status }, { key: "product-clicks", status: productClicks.status }, { key: "network-clicks", status: netClicks.status }, { key: "experiments", status: xp.status }, { key: "placements", status: place.status }];
   return NextResponse.json({ ok: status.every((s) => s.status !== "error"), seconds: Math.round((Date.now() - started) / 1000), status });
 }
 

@@ -203,7 +203,7 @@ test("no site ad placement can be hidden for a paying member: no hiding rule, no
     // code(): comments stripped — the comments still record that the marker was removed.
     const src = code(`src/components/${f}.tsx`);
     assert.doesNotMatch(src, /data-ad-placement/, `${f} carries no hiding marker`);
-    assert.match(src, /data-ad=""/, `${f} still carries the neutral dock-yield marker`);
+    assert.match(src, /data-ad="[a-z-]*"/, `${f} still carries the neutral dock-yield marker`);
   }
 });
 

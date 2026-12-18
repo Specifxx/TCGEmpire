@@ -20,6 +20,8 @@ import { CB1_BOOT_SCRIPT } from "@/lib/card-box-boot";
 import { BB1_BOOT_SCRIPT } from "@/lib/browse-box-boot";
 import { DFN1_BOOT_SCRIPT } from "@/lib/deal-finder-name-boot";
 import { DealFinderNameTracker } from "@/components/DealFinderNameTracker";
+import { BxTracker } from "@/components/BxTracker";
+import { BX_BOOT_SCRIPT } from "@/lib/bx-boot";
 import { IMG_FALLBACK_SCRIPT } from "@/lib/img-fallback";
 import { AD_FREE_BOOT_SCRIPT, MOBILE_AD_INTENTS_SCRIPT, MOBILE_NO_VIGNETTE_SCRIPT } from "@/lib/ad-free-boot";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
@@ -398,6 +400,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: BB1_BOOT_SCRIPT }} />
         {/* dfn1, the Deal Finder name A/B (lib/deal-finder-name-boot.ts, 19 Dec 2026 to 1 Jan 2027): data-dfn on <html>. */}
         <script dangerouslySetInnerHTML={{ __html: DFN1_BOOT_SCRIPT }} />
+        {/* The boxes and cases programme's one holdout (lib/bx-boot.ts, 2026-12-18): <html data-bx> before the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: BX_BOOT_SCRIPT }} />
         {/* A broken image retries once, then shows the site mark (lib/img-fallback.ts, UX review 2026-11-24). */}
         <script dangerouslySetInnerHTML={{ __html: IMG_FALLBACK_SCRIPT }} />
       </head>
@@ -685,6 +689,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </PremiumProvider>
         <ReturnBeacon />
         <DealFinderNameTracker />
+        <BxTracker />
       </body>
     </html>
   );
