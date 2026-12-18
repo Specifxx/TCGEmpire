@@ -28787,3 +28787,16 @@ before the read decides. With no holdout, the reader line (`beforeAfter` in `lib
 prints the one arm's rates and no rule calls a winner: the read on 25 Dec compares buy and paid clicks per home visitor for the 7
 days after the release against 10-17 Dec. A before/after read is weaker than an A/B (Christmas week traffic differs), and the
 owner chose it knowingly.
+
+## 2026-12-18: Share-to-earn in the Discord hub, and a monthly top-sharer prize
+
+Owner, 18 Dec: "the giveaways should be our biggest leverage for spreading the site - give them entries", through the
+Discord hub. A hub-only `/share` command replies privately with each open giveaway's own link and what sharing earns: the
+existing referral points (`?ref=<userId>`, up to 10 friends a round), paid ONLY for a friend who creates a new account and
+confirms the email. Clicks and visits never earn anything (click fraud, and eBay's partner rules forbid rewarding clicks
+that lead to eBay). From 1 Jan 2027 (Sydney) whoever brings the most confirmed new members in a Sydney calendar month wins
+a sealed pack worth about A$20 (owner's card, 18 Dec: one A$20 pack a month, not weekly). Each friend counts once, never
+the member's own account or a team account, ties go to whoever got there first (`rankSharers`). The top five show on the
+giveaways room's pinned board (`/api/giveaway/sharers`, CDN six hours); `/admin/giveaway` lists the top ten with ids for
+this and last month. The rules ban spam sharing (Reddit threads, other servers, strangers' DMs); members gained that way
+do not count. The interactions route stays database-free. `tests/giveaway-sharers.test.ts`.

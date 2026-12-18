@@ -1,4 +1,5 @@
 import { STREAK_CAP } from "@/lib/streak";
+import { SHARER_FROM, SHARER_PRIZE } from "@/lib/giveaway";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
@@ -239,6 +240,15 @@ export default function GiveawayPage() {
               Reddit posts, purchases, tagging other people and copied posts earn nothing. Sharing is free, like every other way to earn points.
             </li>
           )}
+          <li>
+            <strong>Top sharer of the month.</strong> From {sydneyDate(SHARER_FROM)}, the entrant who brings the most new members to our sites in a
+            calendar month (Sydney time) wins {SHARER_PRIZE}. A new member counts when they create a new account through the entrant&apos;s own invite
+            link and confirm their email; each new member counts once, however many giveaways they join, and never for their own account. Visits and
+            clicks do not count. A tie goes to whoever reached the tied number first. The winner is told by email within 7 days of the month&apos;s end
+            and has 14 days to claim, or the prize goes to the next entrant on the list. Inviting is free. Please share only with people who would
+            want it: posting the link as spam (in Reddit threads, other communities&apos; channels or messages to strangers) is not allowed, and
+            accounts or members gained that way do not count.
+          </li>
           <li>
             <strong>Who can enter.</strong> Anyone aged 18 or over (or the age of majority where they live, if that is higher), anywhere in the world,
             except where this draw is prohibited or restricted by law, where it is void. Not open to anyone involved in running {SITE_NAME}, or their

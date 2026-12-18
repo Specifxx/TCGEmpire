@@ -811,3 +811,58 @@ export function giveawayFunnel(rows: FunnelRow[], g: Pick<Giveaway, "closesAt">)
   }
   return f;
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// TOP SHARER OF THE MONTH (owner, 2026-12-18: "the giveaways should be our biggest leverage for spreading the site"; his card the
+// same day: "One A$20 pack a month"). The entrant who brings the most NEW members in a Sydney calendar month wins SHARER_PRIZE.
+// A member counts only when they joined through the entrant's own invite link (a GiveawayReferral row, which needs a brand-new
+// account) AND confirmed their email: clicks and visits never count, so a self-click or a bot earns nothing. A friend counts once
+// however many giveaways they joined. Ties go to whoever reached the tied number first. Months from January 2027 (Sydney).
+// Free (inviting costs nothing), so it stays no purchase necessary. The Discord giveaways board shows the month's top five.
+export const SHARER_PRIZE = "a sealed booster pack from one of our games, worth about A$20";
+export const SHARER_FROM = "2026-12-31T13:00:00Z"; // 1 Jan 2027, 00:00 Sydney
+export const SHARER_BOARD = 5;
+
+/** The Sydney calendar month `now` falls in, as [start, end) instants. */
+export function sydneyMonth(now: Date): { key: string; start: Date; end: Date } {
+  const key = sydneyDay(now).slice(0, 7);
+  const first = (ym: string) => {
+    for (const off of ["+11:00", "+10:00"]) {
+      const t = new Date(`${ym}-01T00:00:00${off}`);
+      if (sydneyDay(t) === `${ym}-01` && sydneyDay(new Date(t.getTime() - 1)) !== `${ym}-01`) return t;
+    }
+    return new Date(`${ym}-01T00:00:00+10:00`);
+  };
+  const [y, m] = key.split("-").map(Number);
+  const next = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, "0")}`;
+  return { key, start: first(key), end: first(next) };
+}
+
+export interface SharerRow {
+  referrerId: string;
+  referredId: string;
+  createdAt: Date;
+}
+export interface Sharer {
+  referrerId: string;
+  friends: number;
+  /** When the sharer reached `friends` (the tie-break: earlier wins). */
+  reachedAt: number;
+}
+
+/** The month's ranking: confirmed new members per sharer, each friend once, the sharer's own account and the team left out. */
+export function rankSharers(rows: SharerRow[], confirmed: Set<string>, excluded: Set<string> = new Set()): Sharer[] {
+  const firstSeen = new Map<string, SharerRow>(); // one sharer per friend: the earliest referral row wins
+  for (const r of [...rows].sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())) {
+    if (r.referrerId === r.referredId || !confirmed.has(r.referredId) || excluded.has(r.referrerId) || excluded.has(r.referredId)) continue;
+    if (!firstSeen.has(r.referredId)) firstSeen.set(r.referredId, r);
+  }
+  const by = new Map<string, Sharer>();
+  for (const r of [...firstSeen.values()].sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())) {
+    const s = by.get(r.referrerId) ?? { referrerId: r.referrerId, friends: 0, reachedAt: 0 };
+    s.friends++;
+    s.reachedAt = r.createdAt.getTime();
+    by.set(r.referrerId, s);
+  }
+  return [...by.values()].sort((a, b) => b.friends - a.friends || a.reachedAt - b.reachedAt);
+}
