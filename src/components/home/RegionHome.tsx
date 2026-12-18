@@ -111,10 +111,6 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/home/FlagshipSisters.tsx). */}
       <FlagshipSisters className="-mt-6" />
 
-      {/* Cases and booster boxes under the hero on every region home too (owner, 2026-12-18: the AU, UK, CA, EU and SG homes never had
-          the shelf, so Australian visitors, the owner among them, never saw it). This region's own shelf and currency. */}
-      <HomeBoxShelf shelves={homeShelves} market={region} />
-
       {/* The giveaway, right under the hero as on "/" (owner, 2026-12-15): Australian, UK, Canadian, EU and Singapore visitors land on
           their region's home, which never had it, so the owner could not see it on his phone or computer. */}
       <GiveawayHomeBanner />
@@ -132,6 +128,11 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
       {/* The full "/" feature set — Top Deals, eBay Picks, popular cards, How
           It Works, Explore, reviews, partners — see HomeSections.tsx and this
           file's own header comment for why this exists here now. */}
+      {/* Cases and booster boxes where the popular cards were, the cards pushed down below them (owner, 2026-12-18, on /au: "I need
+          boxes and cases to show up here instead pls - and shift the cards down"). The region homes never had the shelf before.
+          This region's own shelf and currency. */}
+      <HomeBoxShelf shelves={homeShelves} market={region} />
+
       <HomeSections
         country={region}
         totalCards={totalCards}
