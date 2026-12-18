@@ -19,7 +19,7 @@ import { getBoxEvSummaries } from "@/lib/box-ev-summary";
 import { headlineOffer } from "@/lib/sealed-offers";
 import { AmazonAccessories } from "@/components/AmazonAccessories";
 import { sealedPageIndexable } from "@/lib/sealed-fold";
-import { sealedAnswer } from "@/lib/sealed-answer";
+import { sealedAnswer, sealedFaq } from "@/lib/sealed-answer";
 import { SITE_URL } from "@/lib/site";
 import { caseKeyFor } from "@/lib/case-link";
 import { sealedSlug } from "@/lib/sealed-slug";
@@ -106,6 +106,7 @@ export default async function SealedProductPage({ params }: { params: { slug: st
   // The answer line, the plain table and the Product JSON-LD (lib/sealed-answer.ts): store rows only, never eBay or Amazon.
   const answer = sealedAnswer(byMarket, { preorder });
   const answerPlace = answer ? COUNTRIES[answer.market].place : "";
+  const faq = sealedFaq(g.name, answer, { preorder });
   const productLd = answer?.aggregate
     ? {
         "@context": "https://schema.org",
@@ -225,6 +226,31 @@ export default async function SealedProductPage({ params }: { params: { slug: st
         </Link>
       )}
       <DiscordCta className="mt-6" />
+
+      {/* GEO (Bill, 18 Dec 2026): the page's questions, answered from the same store rows as the answer line, and FAQPage. */}
+      {faq.length > 0 && (
+        <section aria-labelledby="sealed-faq" className="mt-8 max-w-3xl">
+          <h2 id="sealed-faq" className="text-lg font-bold text-white">Questions</h2>
+          <div className="mt-2 divide-y divide-ink-800 rounded-lg border border-ink-800">
+            {faq.map((f) => (
+              <details key={f.q} className="px-4 py-3">
+                <summary className="cursor-pointer font-semibold text-slate-100">{f.q}</summary>
+                <p className="mt-1 text-sm leading-relaxed text-slate-300">{f.a}</p>
+              </details>
+            ))}
+          </div>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+              }).replace(/</g, "\\u003c"),
+            }}
+          />
+        </section>
+      )}
 
       <nav className="mt-8 flex flex-wrap gap-2 text-sm" aria-label="More sealed">
         {g.setCode && (
