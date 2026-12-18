@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-17T15:48:48.720Z",
+ "generatedAt": "2026-12-18T00:05:16.943Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -158,9 +158,9 @@
    "currency": "CAD",
    "store": "L'Atelier TCG",
    "image": "https://ateliertcg.com/img/13729-df649f3d/l.webp",
-   "refCents": 6499,
+   "refCents": 5999,
    "refLabel": "median store price",
-   "savingPct": 50
+   "savingPct": 46
   },
   {
    "kind": "deal",
@@ -288,6 +288,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "EU",
+   "title": "Riftbound Origins Booster Box",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%20Booster%20Box",
+   "cents": 14990,
+   "currency": "EUR",
+   "store": "La Gilda di Busto",
+   "image": "https://cdn.shopify.com/s/files/1/0663/5736/2928/files/booster_display_24x_cd443aa4-5b6b-4fff-8ac0-9b548566178f.png?v=1744471069",
+   "refCents": 24995,
+   "refLabel": "median store price",
+   "savingPct": 40
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
    "title": "Riftbound Unleashed Champion Deck (Vi)",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Unleashed%20Champion%20Deck%20(Vi)",
    "cents": 1400,
@@ -325,20 +339,6 @@
    "refCents": 2999,
    "refLabel": "median store price",
    "savingPct": 37
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
-   "title": "Riftbound Radiance Showdown Decks",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Showdown%20Decks",
-   "cents": 1999,
-   "currency": "EUR",
-   "store": "Cardgazer TCG",
-   "image": "https://cdn.shopify.com/s/files/1/0882/3249/3387/files/riftbound_radiance_showdown_deck.webp?v=1790765183",
-   "refCents": 3104,
-   "refLabel": "median store price",
-   "savingPct": 36
   },
   {
    "kind": "preorder",
@@ -606,9 +606,9 @@
    "currency": "USD",
    "store": "JWW Sports Cards & Gaming",
    "image": "https://cdn.shopify.com/s/files/1/0711/3811/5887/files/678155_in_1000x1000_dbeb2b99-ae06-4969-91cc-0f14f9915107.jpg?v=1776089236",
-   "refCents": 3100,
+   "refCents": 3099,
    "refLabel": "median store price",
-   "savingPct": 36
+   "savingPct": 35
   }
  ]
 }
