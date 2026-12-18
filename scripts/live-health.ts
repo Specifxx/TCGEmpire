@@ -22,11 +22,10 @@ const SITES: { host: string; canonicalHost: string }[] = [
   { host: "bandaicompare.com", canonicalHost: "bandaicompare.com" },
   { host: "wargamecompare.com", canonicalHost: "wargamecompare.com" },
   { host: "figurecompare.com", canonicalHost: "figurecompare.com" },
-  { host: "kaeyoung.com", canonicalHost: "kaeyoung.com" },
   { host: "scentcompare.app", canonicalHost: "scentcompare.app" },
   { host: "camcompare.app", canonicalHost: "www.camcompare.app" },
   { host: "compareempire.com", canonicalHost: "compareempire.com" },
-  // sportscardcompare.com and motorcompare.app: paused 2026-12-09 (owner), not checked.
+  // sportscardcompare.com and motorcompare.app: paused 2026-12-09 (owner), kaeyoung.com 2026-12-18; not checked.
 ];
 
 const UA_MOBILE =
