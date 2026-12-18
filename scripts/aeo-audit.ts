@@ -67,7 +67,8 @@ const BOTS: Record<string, string> = {
   "meta-externalagent": "meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)",
   DuckAssistBot: "DuckAssistBot/1.2; (+http://duckduckgo.com/duckassistbot.html)",
 };
-const FETCH_BOT = "GPTBot";
+// The answer-engine fetcher that cites pages (ChatGPT search). GPTBot (training) is denied heavy paths such as /card/ on purpose (owner, 18 Dec).
+const FETCH_BOT = "OAI-SearchBot";
 const BROWSER = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 // A crawler's user agent sent from a GitHub runner is an impersonator to a firewall that verifies bots by IP
 // (Vercel's bot protection does). When the bot UA is refused but a browser is served, pages are read as a
@@ -261,18 +262,20 @@ async function sitemapUrls(origin: string, robotsSitemaps: string[]) {
   const seeds = robotsSitemaps.length ? robotsSitemaps : [`${origin}/sitemap.xml`];
   const urls: string[] = [];
   const seen = new Set<string>();
+  const status: Record<string, number> = {};
   const queue = [...seeds];
   while (queue.length && seen.size < 40 && urls.length < 200_000) {
     const sm = queue.shift()!;
     if (seen.has(sm)) continue;
     seen.add(sm);
     const r = await follow(sm, BOTS.Googlebot);
+    status[sm] = r.status;
     if (r.status !== 200) continue;
     const l = locs(r.body);
     if (/<sitemapindex/i.test(r.body)) queue.push(...l);
     else urls.push(...l);
   }
-  return { urls: [...new Set(urls)], sitemaps: [...seen] };
+  return { urls: [...new Set(urls)], sitemaps: [...seen], status };
 }
 
 async function audit(site: SiteDef) {
@@ -323,7 +326,7 @@ async function audit(site: SiteDef) {
     byGroup.get(g)!.push(u);
   }
   const groups = [...byGroup.entries()].sort((a, b) => b[1].length - a[1].length);
-  out.sitemap = { urls: sm.urls.length, files: sm.sitemaps.length, groups: Object.fromEntries(groups.map(([g, l]) => [g, l.length])) };
+  out.sitemap = { urls: sm.urls.length, files: sm.sitemaps.length, status: Object.fromEntries(Object.entries(sm.status).filter(([, v]) => v !== 200).slice(0, 5)), groups: Object.fromEntries(groups.map(([g, l]) => [g, l.length])) };
 
   const sample: string[] = [`${origin}/`];
   for (const [, list] of groups.slice(0, GROUPS)) {
@@ -363,7 +366,8 @@ function score(r: Record<string, any>) {
   const unreachable = Object.entries(r.reach ?? {}).filter(([b, s]) => b !== "browser" && s !== 200);
   add(!unreachable.length, 10, `server refuses (UA sent from a runner; a firewall may only refuse impersonators) ${unreachable.map(([b, s]) => `${b}=${s}`).join(", ")}`);
   add(r.llms?.status === 200 && /text\/(plain|markdown)/.test(r.llms.type), 5, `llms.txt ${r.llms?.status} ${r.llms?.type}`);
-  if (r.alias) add(r.alias.status === 308 || r.alias.status === 301, 3, `${r.alias.host} answers ${r.alias.status} (no redirect)`);
+  if (r.alias) add([301, 307, 308].includes(r.alias.status as number), 3, `${r.alias.host} answers ${r.alias.status} (no redirect)`);
+  add((r.sitemap?.urls ?? 0) > 0, 8, `sitemap lists 0 URLs ${JSON.stringify(r.sitemap?.status ?? {})}`);
   add(r.entity?.about === 200, 2, "no /about");
   add(r.entity?.contact === 200, 2, "no /contact");
   add((r.homeSchema?.types ?? []).some((t: string) => t === "Organization" || t === "WebSite"), 4, "home has no Organization/WebSite schema");
