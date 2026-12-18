@@ -3,6 +3,9 @@ import { DEFAULT_COUNTRY, normalizeCountry, type Country } from "@/lib/country";
 import { browseMetadata } from "@/lib/browse-seo";
 import { browseQuery, buildBrowseView, type BrowseParams } from "@/lib/browse-view";
 import { BrowseView } from "@/components/browse/BrowseView";
+import { BrowseSetBox } from "@/components/browse/BrowseSetBox";
+import { getSetBoxes } from "@/lib/card-box-load";
+import { featuredSet, setByCode } from "@/lib/constants";
 
 // ONE CDN COPY PER URL, KEPT SIX HOURS (2026-11-05, DECISIONS.md "The card list
 // becomes one CDN copy per URL"). The page reads searchParams (filters, sort,
@@ -40,6 +43,10 @@ export default async function BrowsePage({ searchParams }: { searchParams: Brows
   // `q` is dropped on purpose: the rewrite above means it is never here, and a
   // search answered from this tree would be the allowance's back door.
   const { q: _q, ...rest } = searchParams;
-  const view = await buildBrowseView(country, browseQuery(rest));
-  return <BrowseView searchParams={rest} view={view} pinned={!!searchParams.market} />;
+  // bb1 (lib/browse-box-boot.ts, 2026-12-18): the booster box of the set the list is filtered to, else the featured set, in every
+  // market, from the self-caching sealed groups (no new query, no cookie or header: the page stays one CDN copy per URL).
+  const boxSet = (rest.set && setByCode(rest.set.toUpperCase())) || featuredSet();
+  const [view, setBoxes] = await Promise.all([buildBrowseView(country, browseQuery(rest)), getSetBoxes(boxSet?.code).catch(() => ({}))]);
+  const setBox = boxSet ? <BrowseSetBox boxes={setBoxes} setName={boxSet.name} /> : null;
+  return <BrowseView searchParams={rest} view={view} pinned={!!searchParams.market} setBox={setBox} />;
 }

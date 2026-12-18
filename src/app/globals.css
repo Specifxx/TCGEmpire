@@ -406,6 +406,18 @@ html[data-cb="box"] .cb-slot {
 html[data-cb="box"][data-cb-empty] .cb-slot {
   display: none;
 }
+/* bb1, the same block under /browse's header (lib/browse-box-boot.ts, <html data-bb>). */
+.bb-slot {
+  display: none;
+}
+html[data-bb="box"] .bb-slot {
+  display: block;
+  height: 6.5rem;
+  overflow: hidden;
+}
+html[data-bb="box"][data-bb-empty] .bb-slot {
+  display: none;
+}
 
 @layer components {
   /* THE CONTENT COLUMN: 1200px, centred (owner, 2026-11-13, DECISIONS.md "Minimal redesign"). It was 1400px beside a

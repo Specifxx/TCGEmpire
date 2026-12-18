@@ -143,6 +143,13 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // comparison, its set's booster box with the paid row (TCGplayer, else eBay) as the button vs today's card page. Coin `cb1-arm`,
   // one event `card_box` k = "<arm>:<stage>"; seen = a visit that drew a card page whose set has an open box in its market.
   { id: "cb1", area: "revenue", what: "Rift card pages: the set's booster box under the price comparison, paid row first (box) vs today (off)", sites: ["rc"], event: "card_box", kit: false, arms: ["off", "box"], seen: "seen", goals: ["paid", "buy"], guard: "buy", from: "2026-12-18", to: "2027-01-01", sequential: true },
+  // tt1 (Dex/MTG lib/xp.ts, components/TileTcg.tsx; owner 18 Dec: "how do we boost our tcgplayer revenue … A/B tests starting
+  // immediately"): a US product tile TCGplayer has in stock carries "or TCGplayer $… ↗ · Ad" under its View deals button (on) vs today's
+  // tile (off). Exposure: a US tile with TCGplayer in stock was drawn. Paid clicks are the money; buy guards.
+  { id: "tt1", area: "revenue", what: 'product tiles: "or TCGplayer $… ↗ · Ad" line under View deals (on) vs today\'s tile (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["paid", "buy", "tcg"], guard: "buy", from: "2026-12-18", to: "2026-12-31", sequential: true },
+  // bb1, "open the set" on the card list (owner 18 Dec, same ask; lib/browse-box-boot.ts): under /browse's header, the booster box of
+  // the filtered (else featured) set, paid row first (box) vs today's list (off). Coin `bb1-arm`, one event `browse_box` k = "<arm>:<stage>".
+  { id: "bb1", area: "revenue", what: "Rift card list (/browse): the set's booster box under the header, paid row first (box) vs today (off)", sites: ["rc"], event: "browse_box", kit: false, arms: ["off", "box"], seen: "seen", goals: ["paid", "buy"], guard: "buy", from: "2026-12-18", to: "2027-01-01", sequential: true },
   // RiftCompare's f1 (TCGEmpire #1061, lib/fold-test.ts) had no line here and no countable events until the 17 Dec audit: one event
   // `rift_f1` k = "<arm>:<stage>", seen once a visit, then the visit's first buy and first paid click. Counted from the release that
   // carries it (18 Dec).

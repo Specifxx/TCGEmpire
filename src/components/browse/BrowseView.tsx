@@ -27,6 +27,7 @@ export function BrowseView({
   view,
   pinned,
   before,
+  setBox,
 }: {
   searchParams: BrowseParams;
   view: View;
@@ -34,6 +35,8 @@ export function BrowseView({
   pinned: boolean;
   /** The search route's quota tick, drawn first in the results column. */
   before?: React.ReactNode;
+  /** bb1 (lib/browse-box-boot.ts): the set's booster box block, drawn above the results on /browse only. */
+  setBox?: React.ReactNode;
 }) {
   const { country, q, page, totalPages, cards } = view;
   const breadcrumbLd = {
@@ -178,6 +181,7 @@ export function BrowseView({
             matches, grid and pager for the visitor's market; the HTML carries
             the baseline market's (see the island). EbayPicks never gets the
             visitor's query: it sells the newest set's chase cards. */}
+        {setBox}
         <BrowseMarketBoard
           baseline={view}
           query={browseQuery(searchParams)}
