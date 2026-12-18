@@ -9,7 +9,7 @@ const WEEK = 7 * 86_400_000;
 test("the price quoted to the first store (2026-12-09): US$49 for four weeks, now on all eight card sites together (2026-12-11)", () => {
   assert.equal(SPOTLIGHT_PRICE_CENTS, 4_900);
   assert.equal(SPOTLIGHT_WEEKS, 4);
-  assert.deepEqual([...SPOTLIGHT_SITES], ["dex", "mtg", "op", "rift", "tcgprices", "lorcana", "gundam", "cyberpunk"]);
+  assert.deepEqual([...SPOTLIGHT_SITES], ["dex", "mtg", "op", "rift", "tcgprices", "lorcana", "gundam", "cyberpunk", "swu", "fab"]);
   // Every spotlight site is an ad site, so its /advertise form passes the exact-origin check on /spotlight/apply.
   for (const k of SPOTLIGHT_SITES) assert.ok(AD_SITES.some((s) => s.key === k), k);
   // The store-click beacon accepts every site key (it once allowed only 8 letters: "tcgprices" and "cyberpunk" are 9).
@@ -112,6 +112,7 @@ test("the public form: an application needs a store, an address and a market; fe
   assert.equal(validateApplication({ kind: "apply", storeName: "Shop", storeHost: "shop.co.uk", email: "a@shop.co.uk", region: "ALL" }, "mtg").ok, false);
   assert.equal(validateApplication({ kind: "apply", storeName: "Shop", storeHost: "shop.co.uk", email: "a@shop.co.uk", region: "UK" }, "ygo").ok, false);
   assert.equal(validateApplication({ kind: "apply", storeName: "Shop", storeHost: "shop.co.uk", email: "a@shop.co.uk", region: "UK" }, "rift").ok, true);
+  for (const k of ["swu", "fab"]) assert.equal(validateApplication({ kind: "apply", storeName: "Shop", storeHost: "shop.co.uk", email: "a@shop.co.uk", region: "US" }, k).ok, true, k);
   assert.equal(validateApplication({ kind: "feedback", storeName: "Shop", email: "a@shop.co.uk", message: "" }, "op").ok, false);
   assert.ok(validateApplication({ kind: "feedback", storeName: "Shop", email: "a@shop.co.uk", message: "Love it" }, "op").ok);
 });

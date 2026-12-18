@@ -30,6 +30,12 @@ test("all nine costs less than buying each part, and covers every site exactly o
 test("a site draws its own scope's ads and the all-nine ads, never another site's", () => {
   assert.deepEqual(scopesCovering("dex"), ["dex", "all9"]);
   assert.deepEqual(scopesCovering("ygo"), ["small5", "all9"]);
+  // SWUCompare and FabCompare (2026-12-18): the smaller-games group at its US$29/59/89, never a cheaper one-site price.
+  for (const k of ["swu", "fab"] as const) {
+    assert.deepEqual(scopesCovering(k), ["small5", "all9"], k);
+    assert.deepEqual(scopesFor(k).map((s) => s.key), ["small5", "all9"], k);
+  }
+  assert.deepEqual(SCOPES.find((s) => s.key === "small5")!.price, { bronze: 2_900, silver: 5_900, gold: 8_900 });
   assert.deepEqual(scopesCovering("scent"), []);
   assert.deepEqual(scopesFor("lorcana").map((s) => s.key), ["small5", "all9"]);
   assert.deepEqual(scopesFor("rift").map((s) => s.key), ["rift", "all9"]);
@@ -54,6 +60,9 @@ test("audience figures are rounded down, never up", () => {
 test("forms are accepted only from the nine card sites' exact https origins", () => {
   assert.equal(adSiteForOrigin("https://riftcompare.com")?.key, "rift");
   assert.equal(adSiteForOrigin("https://www.opcompare.app")?.key, "op");
+  assert.equal(adSiteForOrigin("https://swucompare.com")?.key, "swu");
+  assert.equal(adSiteForOrigin("https://www.fabcompare.app")?.key, "fab");
+  assert.equal(adSiteForOrigin("https://fabcompare.app")?.key, "fab");
   for (const bad of [null, "http://riftcompare.com", "https://riftcompare.com.evil.example", "https://riftcompare.com:8443", "https://scentcompare.app", "null"]) {
     assert.equal(adSiteForOrigin(bad), null, String(bad));
     assert.equal(adCorsHeaders(bad)["Access-Control-Allow-Origin"], undefined);

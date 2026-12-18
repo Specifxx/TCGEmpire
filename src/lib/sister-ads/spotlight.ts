@@ -63,10 +63,11 @@ export function usdText(cents: number): string {
 }
 export const SPOTLIGHT_WEEKS = 4;
 /** The sites one spotlight runs on, all together. Each draws it beside its own product page's price table. */
-export const SPOTLIGHT_SITES = ["dex", "mtg", "op", "rift", "tcgprices", "lorcana", "gundam", "cyberpunk"] as const;
+// SWUCompare and FabCompare joined 2026-12-18 at launch (same price: the spotlight is one run on every card site).
+export const SPOTLIGHT_SITES = ["dex", "mtg", "op", "rift", "tcgprices", "lorcana", "gundam", "cyberpunk", "swu", "fab"] as const;
 /** The sites in words, for emails and pages. */
 export const SPOTLIGHT_SITE_NAMES =
-  "DexCompare, MTG Compare, RiftCompare, OP Compare, TCG Prices, Lorcana Compare, Gundam Compare and Cyberpunk Compare";
+  "DexCompare, MTG Compare, RiftCompare, OP Compare, TCG Prices, Lorcana Compare, Gundam Compare, Cyberpunk Compare, SWUCompare and FabCompare";
 export type SpotlightSite = (typeof SPOTLIGHT_SITES)[number];
 /** The line under the store's name, in the store's own words (the first store's line is 112 characters; a phone wraps it to two lines). */
 export const LINE_MAX = 120;
@@ -265,8 +266,10 @@ export const storeSalesKey = (host: string, month: string) => `store:sales:${hos
 export const storeOrdersKey = (host: string, month: string) => `store:orders:${host}:${month}`;
 
 /** Parses a store-traffic Counter key back, or null. Hosts never hold a colon. */
+// Built from SPOTLIGHT_SITES, so a site added there is counted here too (SWU and FaB, 2026-12-18, were not).
+const STORE_KEY = new RegExp(`^store:(click|sales|orders):([a-z0-9.-]+):(?:(${SPOTLIGHT_SITES.join("|")}):)?(\\d{4}-\\d{2})$`);
 export function parseStoreKey(key: string): { kind: "click" | "sales" | "orders"; host: string; site: string | null; month: string } | null {
-  const m = /^store:(click|sales|orders):([a-z0-9.-]+):(?:(dex|mtg|op|rift|tcgprices|lorcana|gundam|cyberpunk):)?(\d{4}-\d{2})$/.exec(key);
+  const m = STORE_KEY.exec(key);
   if (!m) return null;
   const kind = m[1] as "click" | "sales" | "orders";
   if ((kind === "click") !== !!m[3]) return null;
