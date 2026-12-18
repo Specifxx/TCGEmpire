@@ -68,6 +68,11 @@ const BOTS: Record<string, string> = {
   DuckAssistBot: "DuckAssistBot/1.2; (+http://duckduckgo.com/duckassistbot.html)",
 };
 const FETCH_BOT = "GPTBot";
+const BROWSER = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+// A crawler's user agent sent from a GitHub runner is an impersonator to a firewall that verifies bots by IP
+// (Vercel's bot protection does). When the bot UA is refused but a browser is served, pages are read as a
+// browser and the refusal is reported apart ("spoofRefused"), with the firewall config from aeo-firewall.mjs.
+let pageUA = BOTS[FETCH_BOT];
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const decode = (t: string) =>
@@ -85,7 +90,7 @@ async function get(url: string, ua: string, timeout = 20_000) {
   }
 }
 
-async function follow(url: string, ua = BOTS[FETCH_BOT]) {
+async function follow(url: string, ua = pageUA) {
   let cur = url;
   const chain: string[] = [];
   for (let hops = 0; hops < 6; hops++) {
@@ -273,7 +278,12 @@ async function sitemapUrls(origin: string, robotsSitemaps: string[]) {
 async function audit(site: SiteDef) {
   const { origin } = site;
   const out: Record<string, unknown> = { origin, at: new Date().toISOString() };
-  const home = await follow(`${origin}/`);
+  pageUA = BOTS[FETCH_BOT];
+  let home = await follow(`${origin}/`);
+  if (home.status !== 200) {
+    const asBrowser = await follow(`${origin}/`, BROWSER);
+    if (asBrowser.status === 200) { out.spoofRefused = home.status; pageUA = BROWSER; home = asBrowser; }
+  }
   out.home = { status: home.status, final: home.final, chain: home.chain };
   if (home.status !== 200) { out.down = true; return out; }
 
@@ -282,7 +292,7 @@ async function audit(site: SiteDef) {
   out.robots = { status: robotsRes.status, sitemaps: robots.sitemaps };
 
   // Reach: the server answers each bot's UA (WAF / bot protection)
-  const reach: Record<string, number> = {};
+  const reach: Record<string, number> = { browser: (await get(`${origin}/`, BROWSER)).status };
   for (const [bot, ua] of Object.entries(BOTS)) {
     if (bot === "Google-Extended") continue;
     reach[bot] = (await get(`${origin}/`, ua)).status;
@@ -292,7 +302,7 @@ async function audit(site: SiteDef) {
 
   const llms = await follow(`${origin}/llms.txt`);
   out.llms = { status: llms.status, type: llms.type, kb: Math.round(llms.body.length / 1024), links: (llms.body.match(/\]\(https?:\/\//g) ?? []).length };
-  const llmsFull = await get(`${origin}/llms-full.txt`, BOTS[FETCH_BOT]);
+  const llmsFull = await get(`${origin}/llms-full.txt`, pageUA);
   out.llmsFull = llmsFull.status;
 
   if (site.alias) {
@@ -350,8 +360,8 @@ function score(r: Record<string, any>) {
   const aiBots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "meta-externalagent", "DuckAssistBot"];
   const blockedBots = aiBots.filter((b) => (r.robotsBlocked?.[b] ?? []).length);
   add(!blockedBots.length, 15, `robots blocks sampled pages for ${blockedBots.map((b) => `${b} (${r.robotsBlocked[b].length})`).join(", ")}`);
-  const unreachable = Object.entries(r.reach ?? {}).filter(([, s]) => s !== 200);
-  add(!unreachable.length, 10, `server refuses ${unreachable.map(([b, s]) => `${b}=${s}`).join(", ")}`);
+  const unreachable = Object.entries(r.reach ?? {}).filter(([b, s]) => b !== "browser" && s !== 200);
+  add(!unreachable.length, 10, `server refuses (UA sent from a runner; a firewall may only refuse impersonators) ${unreachable.map(([b, s]) => `${b}=${s}`).join(", ")}`);
   add(r.llms?.status === 200 && /text\/(plain|markdown)/.test(r.llms.type), 5, `llms.txt ${r.llms?.status} ${r.llms?.type}`);
   if (r.alias) add(r.alias.status === 308 || r.alias.status === 301, 3, `${r.alias.host} answers ${r.alias.status} (no redirect)`);
   add(r.entity?.about === 200, 2, "no /about");
@@ -399,6 +409,10 @@ async function main() {
     rows.push(`| ${new URL(s.origin).host} | ${sc.score} | ${r.sitemap?.urls ?? "-"} | ${r.llms?.status ?? "-"} | ${t} | ${sc.notes.join("<br>") || "clean"} |`);
   }
   writeFileSync(`${OUT}/all.json`, JSON.stringify(all, null, 2));
+  for (const r of all as any[]) {
+    console.log(`\n## ${r.origin} reach ${JSON.stringify(r.reach)} spoofRefused=${r.spoofRefused ?? "-"} alias=${JSON.stringify(r.alias)} entity=${JSON.stringify(r.entity)} sitemapGroups=${JSON.stringify(r.sitemap?.groups)}`);
+    for (const p of (r.pages ?? []) as any[]) console.log(`  ${p.url} | ${p.title} | h1=${p.h1} noindex=${p.noindex} canon=${p.selfCanonical} kb=${p.kb} main@${p.mainStartsAtKb} ld=[${p.ldTypes}] probs=[${p.schemaProblems}] answer=${p.answer ?? "-"} age=${p.answerAge ?? "-"}`);
+  }
   const md = `# AEO audit ${new Date().toISOString().slice(0, 10)}\n\n${rows.join("\n")}\n`;
   writeFileSync(`${OUT}/summary.md`, md);
   console.log(md);

@@ -14,10 +14,10 @@ on:
         required: false
   push:
     branches: ["claude/**"]
-    paths: [".github/workflows/aeo-audit.yml", "scripts/aeo-audit.ts"]
+    paths: [".github/workflows/aeo-audit.yml", "scripts/aeo-audit.ts", "scripts/aeo-firewall.mjs"]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   audit:
@@ -28,6 +28,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Firewall (Vercel)
+        env:
+          VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+        run: node scripts/aeo-firewall.mjs || true
       - name: Audit
         env:
           SITES: ${{ inputs.sites }}
@@ -35,6 +40,24 @@ jobs:
       - name: Summary
         if: always()
         run: cat aeo-report/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Publish to the aeo-report branch (never deployed: vercel.json "**": false)
+        if: always()
+        run: |
+          set -e
+          cp -r aeo-report /tmp/aeo-report
+          git config user.name "aeo-audit"; git config user.email "actions@users.noreply.github.com"
+          rm -rf aeo-report
+          if git fetch -q origin aeo-report:aeo-report 2>/dev/null; then
+            git checkout -q aeo-report
+          else
+            git checkout -q --orphan aeo-report
+            git rm -rqf . >/dev/null 2>&1 || true
+            find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          fi
+          D=$(date -u +%Y-%m-%d)
+          mkdir -p "runs/$D" latest
+          cp -r /tmp/aeo-report/. "runs/$D/"; cp -r /tmp/aeo-report/. latest/
+          git add -A && git commit -qm "AEO audit $D (${GITHUB_REF_NAME})" && git push -q origin aeo-report
       - uses: actions/upload-artifact@v4
         if: always()
         with:
