@@ -28776,3 +28776,14 @@ them). Now a "Guides" dropdown (Guides, Blog, Learn, Ban list, Keywords) joins t
 and Blog links stand in from lg to 1439px (measured at 1200px, no overflow), and below lg the full-screen menu opens with
 Guides and Blog buttons (the phone header row has no room). Pricing and the account control are untouched.
 `tests/header-menus.test.ts`, `tests/one-navigation.test.ts`.
+
+## 2026-12-18: The box-first home goes to every visitor, no holdout, cases first
+
+Owner, 18 Dec, a day into hb1: "can we not do half and half? Lets just change it to boxes for now and see how it performs in 7
+days", then "and cases - cases are important". The coin is gone: `HB1_BOOT_SCRIPT` writes arm `all` over any earlier `off`/`box`
+(so the counts of the 50/50 day never mix with the new ones) and every home visitor gets the shelf. On the shelf a set's booster
+case now comes before its booster box (`home-box-pick.ts`). The shelf shows until 15 Jan so the home cannot change back on its own
+before the read decides. With no holdout, the reader line (`beforeAfter` in `lib/earnings/experiments.ts`, hb1 and OP's op-hb1)
+prints the one arm's rates and no rule calls a winner: the read on 25 Dec compares buy and paid clicks per home visitor for the 7
+days after the release against 10-17 Dec. A before/after read is weaker than an A/B (Christmas week traffic differs), and the
+owner chose it knowingly.

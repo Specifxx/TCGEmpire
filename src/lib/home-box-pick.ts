@@ -5,14 +5,14 @@ import { sealedSlug } from "./sealed-slug";
 // loader (lib/home-box-load.ts) hands in each market's groups.
 //
 // HYPE FIRST (owner, 2026-12-07; 2026-12-17: "we should have the most recent ones first because that's the most popular"):
-//   1. the next set's pre-orders (its box, then its case), while a store takes them;
-//   2. then each released set, newest first: its booster box, then its booster case; the newest released set also its bundle
-//      and bundle case.
+//   1. the next set's pre-orders (its case, then its box), while a store takes them;
+//   2. then each released set, newest first: its booster case, then its booster box; the newest released set also its bundle
+//      and bundle case. Cases first (owner, 2026-12-18: "and cases - cases are important").
 // Booster packs, decks and kits are never on the shelf (packs were 5% of buy clicks or less on every site, 17 Dec). A tile needs
 // an OPEN offer in the market (headlineOffer: never a sold-out or stale row). At most SHELF_MAX tiles.
 
 export const SHELF_MAX = 8;
-const TYPE_ORDER = ["Booster Box", "Booster Case", "Bundle", "Bundle Case"] as const;
+const TYPE_ORDER = ["Booster Case", "Booster Box", "Bundle", "Bundle Case"] as const;
 /** Only the newest released set shows its bundles; older sets show box and case. */
 const OLDER_TYPES = new Set<string>(["Booster Box", "Booster Case"]);
 

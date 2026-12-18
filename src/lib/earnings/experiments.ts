@@ -57,6 +57,9 @@ export interface Experiment {
   to: string;
   /** Read every day from the 3rd full day with the early-call bound (SEQUENTIAL TESTS above); set before the test starts, never after. */
   sequential?: boolean;
+  /** No holdout (owner, 2026-12-18: "can we not do half and half?"): every visitor gets arms[1]; the line prints that arm's rates per
+   *  goal and this baseline note, and no rule calls a winner: the before/after read is made by hand against the baseline. */
+  beforeAfter?: string;
 }
 
 export const SEQ_EARLY_P = 0.005;
@@ -137,8 +140,10 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // hb1, the box-first home (owner, 2026-12-17; lib/home-box-boot.ts): RiftCompare's home with a shelf of booster boxes and cases
   // (pre-orders, then newest sets first) under the hero vs today's home. Coin `hb1-arm`, one event `home_box` k = "<arm>:<stage>";
   // seen = a visit that drew the home, buy/paid = that visit's first buy and paid click anywhere, nav = it went on to another page.
-  { id: "hb1", area: "growth", what: "Rift home: booster boxes and cases shelf under the hero (box) vs today's home (off)", sites: ["rc"], event: "home_box", kit: false, arms: ["off", "box"], seen: "seen", goals: ["buy", "paid", "nav"], from: "2026-12-18", to: "2026-12-31", sequential: true },
-  { id: "op-hb1", area: "growth", what: "OP home: booster boxes and cases under the hero (box) vs today's home (off)", sites: ["oc"], event: "op_hb1", kit: false, arms: ["off", "box"], seen: "seen", goals: ["buy", "paid", "nav"], from: "2026-12-18", to: "2026-12-31", sequential: true },
+  // NO HOLDOUT since 2026-12-18 (owner: "can we not do half and half? Lets just change it to boxes for now and see how it performs in
+  // 7 days"): every home visitor gets the shelf, counted as arm "all" from the release that carries it. Read as before/after.
+  { id: "hb1", area: "growth", what: "Rift home: cases and booster boxes shelf under the hero for every visitor (no holdout)", sites: ["rc"], event: "home_box", kit: false, arms: ["off", "all"], seen: "seen", goals: ["buy", "paid", "nav"], from: "2026-12-18", to: "2026-12-25", beforeAfter: "compare with 10-17 Dec: Vercel buy_click on the home paths per home visitor, and paid clicks per home visitor (ops/home-box-read)" },
+  { id: "op-hb1", area: "growth", what: "OP home: cases and booster boxes under the hero for every visitor (no holdout)", sites: ["oc"], event: "op_hb1", kit: false, arms: ["off", "all"], seen: "seen", goals: ["buy", "paid", "nav"], from: "2026-12-18", to: "2026-12-25", beforeAfter: "compare with 10-17 Dec: Vercel buy_click on the home paths per home visitor, and paid clicks per home visitor (ops/home-box-read)" },
   // cb1, "open the set" on card pages (owner, 2026-12-17: TCGplayer earnings; lib/card-box-boot.ts): under a card's price
   // comparison, its set's booster box with the paid row (TCGplayer, else eBay) as the button vs today's card page. Coin `cb1-arm`,
   // one event `card_box` k = "<arm>:<stage>"; seen = a visit that drew a card page whose set has an open box in its market.
@@ -214,7 +219,7 @@ export type Verdict = { kind: "waiting" | "running" | "stop" | "call" | "no-call
  */
 export function readExperiment(x: Experiment, data: ExperimentsData | null, today: string, sites: string[] = x.sites): { parts: string[]; verdict: Verdict } {
   const r = readByRule(x, data, today, sites);
-  if (!data || data.status !== "ok" || today < x.from || x.seenWeight) return r;
+  if (!data || data.status !== "ok" || today < x.from || x.seenWeight || x.beforeAfter) return r;
   const c = armCounts(x, data, sites);
   const [sa, sb] = [c[x.arms[0]][x.seen] ?? 0, c[x.arms[1]][x.seen] ?? 0];
   const uneven = unevenArms(sa, sb);
@@ -228,6 +233,16 @@ function readByRule(x: Experiment, data: ExperimentsData | null, today: string, 
   const c = armCounts(x, data, sites);
   const [a, b] = x.arms;
   const parts: string[] = [];
+  if (x.beforeAfter) {
+    // One arm, no holdout: its rates per goal, and the baseline it is read against by hand.
+    const seen = c[b][x.seen] ?? 0;
+    for (const g of x.goals) {
+      const base = g === "back" ? (c[b].first ?? 0) : seen;
+      if (base > 0) parts.push(`${g} ${pc((c[b][g] ?? 0) / base)} (${num(c[b][g] ?? 0)}/${num(base)})`);
+    }
+    const ended = today > x.to;
+    return { parts, verdict: { kind: ended ? "no-call" : "running", line: ended ? `ended: before/after read due (no holdout; ${x.beforeAfter})` : `every visitor, no holdout, to ${x.to}; then ${x.beforeAfter}` } };
+  }
   let decide: ReturnType<typeof compare> = null;
   let guard: ReturnType<typeof compare> = null;
   let decideHits = 0;
