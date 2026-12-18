@@ -28788,6 +28788,11 @@ prints the one arm's rates and no rule calls a winner: the read on 25 Dec compar
 days after the release against 10-17 Dec. A before/after read is weaker than an A/B (Christmas week traffic differs), and the
 owner chose it knowingly.
 
+The region homes (/au, /uk, /ca, /eu, /sg) get the same shelf where the popular-card tabs were, cards below it (owner, 18 Dec,
+from the AU home: "I need boxes and cases to show up here instead pls - and shift the cards down . Deploy this one urgently").
+The manual release at 00:45 UTC was skipped by the 12-hour code gap (the daily price release built at 00:06), so this release
+carries `[owner-now]` on the owner's own "urgently".
+
 ## 2026-12-18: Share-to-earn in the Discord hub, and a monthly top-sharer prize
 
 Owner, 18 Dec: "the giveaways should be our biggest leverage for spreading the site - give them entries", through the
