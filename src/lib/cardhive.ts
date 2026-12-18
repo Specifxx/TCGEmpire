@@ -173,6 +173,40 @@ export function hiveProducts(items: HiveItem[], codes: Map<string, string>, card
   return out;
 }
 
+/**
+ * The shop's Riftbound SEALED stock (owner's yes 2026-12-18, after the shop
+ * asked for its boxes to be listed) in the sealed importer's product shape.
+ * Every non-single `riftbound` document. The shop sells nothing but Riftbound,
+ * so a name that does not say so ("Vendetta Booster Box") gets "Riftbound " in
+ * front: the sealed importer's own gates (isRiftboundSealed, looksSealed,
+ * classifySealed, sealedSetCode) then decide exactly as they do for any store's
+ * title, and may still refuse it.
+ */
+export interface HiveSealedProduct {
+  title: string;
+  handle: string;
+  url: string;
+  variants: { price: string; available: boolean }[];
+  images: { src: string }[];
+}
+
+export function hiveSealedProducts(items: HiveItem[], base: string): HiveSealedProduct[] {
+  const out: HiveSealedProduct[] = [];
+  for (const it of items) {
+    if (it.game !== "riftbound" || !it.category || it.category === "Single") continue;
+    if (!(it.price > 0) || !it.name) continue;
+    const name = it.name.replace(/\s+/g, " ").trim();
+    out.push({
+      title: /\briftbound\b/i.test(name) ? name : `Riftbound ${name}`,
+      handle: it.id,
+      url: `${base}/shop?item=${encodeURIComponent(it.id)}`,
+      variants: [{ price: it.price.toFixed(2), available: it.stock > 0 }],
+      images: it.image ? [{ src: it.image }] : [],
+    });
+  }
+  return out;
+}
+
 async function getJson(url: string): Promise<any | null> {
   try {
     const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(30000) });
@@ -227,4 +261,17 @@ export async function fetchCardHiveProducts(base: string, cards: CardLite[]): Pr
     return [];
   }
   return hiveProducts(items, codes, cards, base);
+}
+
+/**
+ * The sealed importer's entry point. [] when the shop list cannot be read: the
+ * sealed importer then counts the store as not read and keeps its rows.
+ */
+export async function fetchCardHiveSealedProducts(base: string): Promise<HiveSealedProduct[]> {
+  const items = await fetchHiveItems();
+  if (!items) {
+    console.warn("  ⚠ The Card Hive (sealed): could not read its shop list — keeping this store's existing rows for this run.");
+    return [];
+  }
+  return hiveSealedProducts(items, base);
 }

@@ -5,6 +5,7 @@ import {
   galleryCodesByHash,
   hiveItemFromDoc,
   hiveProducts,
+  hiveSealedProducts,
   matchHiveItem,
   riotImageHash,
   splitPublicCode,
@@ -13,6 +14,7 @@ import {
 import { RETAILERS } from "../src/lib/retailers";
 import { offerCurrencyOk } from "../src/lib/offer-currency";
 import type { CardLite } from "../src/lib/price-import";
+import { classifySealed, isTrackableSealedTitle, sealedSetCode } from "../src/lib/sealed-import";
 
 // The Card Hive (thecardhive.co.uk), suggested 2026-10-30: a Firebase shop whose
 // stock is the public Firestore `shop` list. Rows below are real documents as
@@ -151,4 +153,41 @@ test("singles become importer products with their printing decided; sealed is le
   assert.equal(ps[2].title, "Sprite Fountain - UNL-078/219 Foil");
   assert.equal(ps[2].variants[0].price, "0.94");
   assert.equal(ps[3].cardId, null, "unmatched rows are counted, never handed to the title matcher");
+});
+
+// Sealed (2026-12-18, the shop asked): its non-single documents, as read that day.
+test("its sealed stock reaches the sealed importer's own gates, with Riftbound named", () => {
+  const FB = "https://firebasestorage.googleapis.com/v0/b/cardhive-c9eed.firebasestorage.app/o/merch%2Fx.webp";
+  const items = [
+    item({ id: "vbox", name: "Vendetta Booster Box", category: "Booster Box", condition: null, price: 109, stock: 5, image: FB }),
+    item({ id: "rbox", name: "Radiance booster box ", category: "Booster Box", condition: null, price: 109, stock: 3 }),
+    item({ id: "upack", name: "Unleashed Booster Pack", category: "Booster Pack", condition: null, price: 5, stock: 0 }),
+    item({ id: "pg", name: "The Riftbound: League of Legends TCG Proving Grounds box set", category: "Starter Deck", condition: null, price: 50, stock: 2 }),
+    item({ id: "zs", name: "Riftbound - Showdown Deck - Zed vs Shen", category: "Starter Deck", condition: null, price: 30, stock: 2 }),
+    item({ id: "single", name: "Sprite Fountain", price: 4.5, image: img(H.sprite) }),
+    item({ id: "free", name: "Origins Booster Box", category: "Booster Box", price: 0 }),
+    item({ id: "other", name: "Some Booster Box", category: "Booster Box", game: "pokemon", price: 100 }),
+  ];
+  const ps = hiveSealedProducts(items, "https://thecardhive.co.uk");
+  assert.deepEqual(ps.map((p) => p.handle), ["vbox", "rbox", "upack", "pg", "zs"]);
+  assert.deepEqual(ps[0], {
+    title: "Riftbound Vendetta Booster Box",
+    handle: "vbox",
+    url: "https://thecardhive.co.uk/shop?item=vbox",
+    variants: [{ price: "109.00", available: true }],
+    images: [{ src: FB }],
+  });
+  assert.equal(ps[1].title, "Riftbound Radiance booster box");
+  assert.equal(ps[2].variants[0].available, false);
+  const read = ps.map((p) => {
+    const type = classifySealed(p.title);
+    return [isTrackableSealedTitle(p.title), type, sealedSetCode(p.title, type)];
+  });
+  assert.deepEqual(read, [
+    [true, "Booster Box", "VEN"],
+    [true, "Booster Box", "RAD"],
+    [true, "Booster Pack", "UNL"],
+    [true, "Proving Grounds", "OGS"],
+    [true, "Showdown Decks", "VEN"],
+  ]);
 });

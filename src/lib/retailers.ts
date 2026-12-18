@@ -53,7 +53,7 @@ export interface RetailerInfo {
   //
   // "cardhive" is ONE store's own Firebase shop (The Card Hive), read from its
   // public Firestore `shop` list and matched by Riot's card picture — see
-  // lib/cardhive.ts. Singles only: the sealed importer skips it.
+  // lib/cardhive.ts. Singles and (since 2026-12-18) its sealed stock.
   //
   // "bigcommerce" and "shopware" read the store's server-rendered category
   // pages (lib/storefront-html.ts, 2026-11-04): `collections` are then the
@@ -66,7 +66,12 @@ export interface RetailerInfo {
   // 2026-11-27), which Squarespace's default robots.txt disallows: it is read
   // ONLY with the owner's written yes recorded in `squarespaceConsent`.
   // `sealedCollections` are then the shop paths ("/shop/other-tcgs/riftbound").
-  platform?: "shopify" | "woocommerce" | "cardhive" | "bigcommerce" | "shopware" | "squarespace";
+  platform?: "shopify" | "woocommerce" | "cardhive" | "bigcommerce" | "shopware" | "squarespace" | "googlefeed";
+  // "googlefeed" (2026-12-18) reads the shop's Google Merchant feed at `feed` (lib/googlefeed-store.ts,
+  // lib/google-shopping-feed.ts), singles only: the sealed importer skips it. `feedProductType` keeps only items whose
+  // own product_type starts with it ("Singles"). The title matcher decides every printing.
+  feed?: string;
+  feedProductType?: string;
   // Squarespace only: who said yes to reading ?format=json, when and how
   // ("2026-11-27, Mike (owner), email to riftcompare@"). Without it the
   // adapter refuses the store.
@@ -462,6 +467,22 @@ export const RETAILERS: Record<string, RetailerInfo> = {
     shippingFlatCents: 800,
     freeOverCents: 0,
     shippingNote: "est. $8.00",
+  },
+  // Card Critter (cardcritter.com.au), asked to be listed by email 2026-12; vetting passed 18 Dec (trading since Sept
+  // 2026, ACN 661 621 290). A custom shop with no public product JSON: read from the Google Merchant feed it publishes
+  // (platform "googlefeed"), Riftbound singles only, matched by title. One feed item per copy ("?copy=85"); the
+  // importer keeps the best one per card. Postage A$2.50 from the feed's own g:shipping.
+  cardcritter: {
+    key: "cardcritter",
+    name: "Card Critter",
+    base: "https://cardcritter.com.au",
+    collections: [],
+    platform: "googlefeed",
+    feed: "https://cardcritter.com.au/feeds/google-merchant.xml",
+    feedProductType: "Singles",
+    shippingFlatCents: 250,
+    freeOverCents: 0,
+    shippingNote: "est. $2.50",
   },
 
   // ---- United States stores (country: "US"; prices in USD; uses eBay US) --------

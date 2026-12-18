@@ -27,6 +27,7 @@ import { USD_TO, convertCents } from "./fx";
 import { implausiblyCheap } from "./price-sanity";
 import { SCRAPE_HEADERS as UA, sleep, REQUEST_DELAY_MS, isRateLimited, robotsAllows, isForeignLanguageTitle } from "./scrape-http";
 import { fetchCardHiveProducts } from "./cardhive";
+import { fetchGoogleFeedStoreProducts } from "./googlefeed-store";
 import { CONVENTIONAL_SINGLES_HANDLES, decodeEntities, discoverWooRiftboundCategories, fetchWooCategory, productUrl, wooVariants } from "./woocommerce";
 import { fetchHtmlStoreProducts } from "./storefront-html";
 import { isShopify, withShopifyVariant, withoutShopifyVariant } from "./checkout-link";
@@ -1935,6 +1936,8 @@ export async function importPrices(): Promise<ImportSummary> {
         ? await fetchWooStoreProducts(store)
         : store.platform === "cardhive"
           ? await fetchCardHiveProducts(store.base, allCardRows)
+          : store.platform === "googlefeed"
+            ? await fetchGoogleFeedStoreProducts(store)
           : store.platform === "squarespace"
             ? [] // sealed only (lib/squarespace.ts); never the Shopify path, which would read nothing
           : store.platform === "bigcommerce" || store.platform === "shopware"

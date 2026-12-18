@@ -28986,3 +28986,18 @@ then go up from there ... around $50 ... per month ... we can make things dynami
   arranged by hand (free-weeks grant + the shop's tagged link). FAQ line on every advertise page.
 - Copies updated byte-for-byte in the nine sister repos (`src/lib/advertise/packages.ts`, `core.ts`, `AdvertiseKit.tsx`;
   Dex `featured-ads.ts`). Rows already sold keep their price; open offers are re-quoted by email at the new rate.
+
+## The Card Hive's sealed, and Card Critter through its Google Merchant feed (2026-12-18)
+
+Both shops asked to be listed (replies from riftcompare@ on 18 Dec). **The Card Hive** (UK) was read for singles only; the
+sealed importer now reads the same public Firestore `shop` list for its non-single Riftbound documents
+(`hiveSealedProducts`, lib/cardhive.ts: 13 on 18 Dec, boxes, packs, Proving Grounds, a Showdown Deck, Gift of the Rift).
+The shop sells only Riftbound, so a name without the word gets "Riftbound " in front; the sealed gates (isRiftboundSealed,
+looksSealed, classifySealed, sealedSetCode) still decide and may refuse. A failed read keeps yesterday's rows.
+**Card Critter** (AU, vetting passed: trading since Sept 2026, ACN 661 621 290) has no public product JSON, so Rift gets
+platform `googlefeed`: lib/google-shopping-feed.ts is the Dex/MTG reader copied byte for byte (robots of the feed host, one
+request, 401/403/429 stops, currency checked, new items only, links on the shop's host), and lib/googlefeed-store.ts turns
+items into singles products: the title must name Riftbound and, with `feedProductType`, the shop's product_type must start
+with it ("Singles"). The title matcher decides every printing (the feed has no ids; its titles carry "Radiance 075/167",
+which resolveCardId reads). Singles only for now: the sealed importer skips googlefeed. Postage A$2.50 from the feed's
+g:shipping, unmeasured in the shipping snapshot. `tests/googlefeed-store.test.ts`, `tests/cardhive.test.ts`.
