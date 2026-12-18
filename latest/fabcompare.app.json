@@ -1,6 +1,6 @@
 {
   "origin": "https://fabcompare.app",
-  "at": "2026-12-18T12:58:23.897Z",
+  "at": "2026-12-18T13:22:53.479Z",
   "home": {
     "status": 0,
     "final": "https://fabcompare.app/",
@@ -10,5 +10,9 @@
   "score": 0,
   "notes": [
     "home returned 0"
+  ],
+  "geoScore": 0,
+  "geoNotes": [
+    "site down"
   ]
 }

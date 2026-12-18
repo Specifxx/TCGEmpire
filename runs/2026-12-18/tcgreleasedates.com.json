@@ -1,6 +1,6 @@
 {
   "origin": "https://tcgreleasedates.com",
-  "at": "2026-12-18T12:59:02.121Z",
+  "at": "2026-12-18T13:23:38.085Z",
   "home": {
     "status": 200,
     "final": "https://tcgreleasedates.com/",
@@ -42,6 +42,11 @@
   "entity": {
     "about": 200,
     "contact": 404
+  },
+  "geoSite": {
+    "methodology": 0,
+    "pricesJson": 404,
+    "vsPages": 3
   },
   "sitemap": {
     "urls": 218,
@@ -103,7 +108,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": "TCG Release Dates",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://tcgreleasedates.com/magic-the-gathering",
@@ -127,7 +143,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://tcgreleasedates.com/magic-the-gathering/star-trek/star-trek-play-booster-display",
@@ -153,7 +180,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://tcgreleasedates.com/magic-the-gathering/nauctis-the-sunken-realm/nauctis-the-sunken-realm-secret-lair-bundle",
@@ -179,7 +217,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://tcgreleasedates.com/riftbound",
@@ -203,7 +252,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://tcgreleasedates.com/riftbound/radiance/radiance-vault-bundle",
@@ -229,7 +289,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://tcgreleasedates.com/riftbound/gift-of-the-rift-bundle/gift-of-the-rift-bundle",
@@ -255,7 +326,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://tcgreleasedates.com/pokemon",
@@ -279,7 +361,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://tcgreleasedates.com/pokemon/me06-delta-reign/delta-reign-booster-bundle",
@@ -305,7 +398,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://tcgreleasedates.com/pokemon/me06-delta-reign/delta-reign-pokemon-center-elite-trainer-box-exclusive",
@@ -331,7 +435,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://tcgreleasedates.com/one-piece",
@@ -355,7 +470,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://tcgreleasedates.com/one-piece/op18-the-dominance-of-god",
@@ -379,7 +505,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://tcgreleasedates.com/one-piece/st-37-starter-deck-37-the-desert-princess-and-the-pirates",
@@ -403,7 +540,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://tcgreleasedates.com/hololive",
@@ -427,7 +575,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://tcgreleasedates.com/hololive/sd17-live-start-deck-hoshimachi-suisei",
@@ -451,7 +610,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://tcgreleasedates.com/hololive/diva-fever/diva-fever-booster-box",
@@ -477,7 +647,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://tcgreleasedates.com/yugioh",
@@ -501,7 +682,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://tcgreleasedates.com/yugioh/magnificent-maestros/magnificent-maestros-display",
@@ -527,7 +719,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://tcgreleasedates.com/yugioh/immortal-phoenix",
@@ -551,7 +754,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://tcgreleasedates.com/weiss-schwarz",
@@ -575,7 +789,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://tcgreleasedates.com/weiss-schwarz/umamusume-pretty-derby-beginning-of-a-new-era",
@@ -599,7 +824,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://tcgreleasedates.com/weiss-schwarz/forbidden-door",
@@ -623,7 +859,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://tcgreleasedates.com/union-arena",
@@ -647,7 +894,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://tcgreleasedates.com/union-arena/ue10dc-bleach-thousand-year-blood-war-advanced-deck",
@@ -671,7 +929,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://tcgreleasedates.com/union-arena/ue25bt-my-hero-academia-special-booster",
@@ -695,7 +964,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     }
   ],
   "dupTitles": [],
@@ -712,5 +992,17 @@
     "home schema has no sameAs",
     "16 of 24 pages carry no Product/ItemList/Article/FAQ schema",
     "13 pages show an answer date older than 3 days"
+  ],
+  "geoScore": 22,
+  "geoNotes": [
+    "24 of 24 pages have no question heading or FAQ to quote",
+    "8 of 8 product pages have no FAQPage",
+    "7 of 8 product pages carry no fresh date (schema dateModified/priceValidUntil or a visible date within 3 days)",
+    "8 of 8 product answer lines don't name the store (\"$X at Store\")",
+    "home Organization has no logo + url",
+    "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)",
+    "no methodology page (/methodology or /how-it-works)",
+    "no open data (/prices.json or Dataset schema)",
+    "about/contact missing"
   ]
 }

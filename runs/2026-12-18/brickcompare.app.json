@@ -1,6 +1,6 @@
 {
   "origin": "https://brickcompare.app",
-  "at": "2026-12-18T12:58:41.320Z",
+  "at": "2026-12-18T13:23:13.071Z",
   "home": {
     "status": 200,
     "final": "https://brickcompare.app/",
@@ -42,6 +42,11 @@
   "entity": {
     "about": 200,
     "contact": 404
+  },
+  "geoSite": {
+    "methodology": 200,
+    "pricesJson": 404,
+    "vsPages": 95
   },
   "sitemap": {
     "urls": 3173,
@@ -97,7 +102,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://brickcompare.app/au/set/10281-bonsai-tree",
@@ -127,7 +143,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
     },
     {
       "url": "https://brickcompare.app/uk/set/11508-daisies",
@@ -157,7 +184,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
     },
     {
       "url": "https://brickcompare.app/ca/set/72537-derpy-tiger-and-sussie-bird",
@@ -187,7 +225,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
     },
     {
       "url": "https://brickcompare.app/set/10280-flower-bouquet",
@@ -217,7 +266,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
     },
     {
       "url": "https://brickcompare.app/set/40807-birthday-numbers",
@@ -247,7 +307,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
     },
     {
       "url": "https://brickcompare.app/set/72165-umbreon-vs-garchomp-championship-battle",
@@ -277,7 +348,18 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
     },
     {
       "url": "https://brickcompare.app/au/themes",
@@ -298,7 +380,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://brickcompare.app/uk/themes/duplo",
@@ -319,7 +412,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://brickcompare.app/ca/themes/editions",
@@ -340,7 +444,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://brickcompare.app/themes",
@@ -361,7 +476,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://brickcompare.app/themes/minecraft",
@@ -382,7 +508,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://brickcompare.app/themes/pokemon",
@@ -403,7 +540,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://brickcompare.app/au/years/2026",
@@ -424,7 +572,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://brickcompare.app/uk/years/2024",
@@ -445,7 +604,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://brickcompare.app/ca/years/2021",
@@ -466,7 +636,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://brickcompare.app/au/price/under-25",
@@ -487,7 +668,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://brickcompare.app/uk/price/25-to-50",
@@ -508,7 +700,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://brickcompare.app/ca/price/50-to-100",
@@ -529,7 +732,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://brickcompare.app/years/2026",
@@ -550,7 +764,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://brickcompare.app/years/2024",
@@ -571,7 +796,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://brickcompare.app/years/2022",
@@ -592,7 +828,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://brickcompare.app/price/under-25",
@@ -613,7 +860,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://brickcompare.app/price/25-to-50",
@@ -634,7 +892,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     },
     {
       "url": "https://brickcompare.app/price/50-to-100",
@@ -655,7 +924,18 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false
+      "sameAs": false,
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     }
   ],
   "dupTitles": [],
@@ -671,5 +951,14 @@
     "no /contact",
     "home schema has no sameAs",
     "18 of 24 pages carry no Product/ItemList/Article/FAQ schema"
+  ],
+  "geoScore": 54,
+  "geoNotes": [
+    "18 of 24 pages have no question heading or FAQ to quote",
+    "home Organization has no logo + url",
+    "brand name differs: og:site_name \"BrickCompare\" vs Organization \"-\"",
+    "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)",
+    "no open data (/prices.json or Dataset schema)",
+    "about/contact missing"
   ]
 }
