@@ -28787,3 +28787,16 @@ before the read decides. With no holdout, the reader line (`beforeAfter` in `lib
 prints the one arm's rates and no rule calls a winner: the read on 25 Dec compares buy and paid clicks per home visitor for the 7
 days after the release against 10-17 Dec. A before/after read is weaker than an A/B (Christmas week traffic differs), and the
 owner chose it knowingly.
+
+## Shared links: /wrap in the hub bot and "Shared links" on /admin/earnings (2026-12-18)
+
+Owner: "our websites shouldn't be our only channels for getting TCGplayer clicks … when people share a TCGplayer link it's wrapped into
+our affiliate." The wrapper lives on TCG Prices (tcgcompare `lib/link-wrap.ts`, `/tools/share-link`, `/l/<tcgplayer id>`): a short
+link to OUR product page (or our search), never a tagged marketplace link, because eBay's Network Agreement needs written approval
+before others spread our tracking links (3.C), bans masking redirects (Exhibit A 3.4) and rewards for clicks (Exhibit A 2.1), and
+TCGplayer bars unintended use. Direct tagged links stay only in posts we make (`/price`, drops).
+- `/wrap link:<url>` (`lib/discord/wrap-bot.ts`): private reply, no mentions, the #ad line; the member chooses to share it. The bot
+  never reads or rewrites anyone's messages (it has no gateway connection, and rewriting others' links is what the terms forbid).
+- Orders by surface: a buy click from a shared visit ends its sub id with `w<surface>` (`tcgprices-us-card-123-wdiscord`);
+  `lib/earnings/shared-links.ts` groups Impact, EPN and Amazon tags by it, and `loadWrapCounts` reads TCG Prices' `wrap_visit` /
+  `wrap_copy` events. Giveaway points for shares count visits/sign-ups on our pages only, never a marketplace click.
