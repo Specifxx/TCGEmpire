@@ -1,6 +1,6 @@
 {
   "origin": "https://opcompare.app",
-  "at": "2026-12-18T11:39:16.658Z",
+  "at": "2026-12-18T12:57:00.460Z",
   "home": {
     "status": 200,
     "final": "https://opcompare.app/",
@@ -249,7 +249,7 @@
       "textChars": 14669,
       "priceInHtml": true,
       "answer": " OP15-078 Cheapest in-stock price for Mamaragan OP15-078 in the United States (checked 17 Dec 2026): US$28.55 at Gator's Card Den.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "Country",
@@ -289,7 +289,7 @@
       "textChars": 12254,
       "priceInHtml": true,
       "answer": " Gold) OP09-004 in the United States (checked 17 Dec 2026): US$910.03 at TCGplayer.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "Country",
@@ -329,7 +329,7 @@
       "textChars": 9916,
       "priceInHtml": true,
       "answer": " OP12-020 Cheapest in-stock price for Roronoa Zoro (Official Playmat Limited Edition Vol.4) OP12-020 in the United States (checked 17 Dec 2026): US$348.51 at TCGplayer.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "Country",
@@ -365,7 +365,7 @@
       "textChars": 11684,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 29 January 2027",
-      "answerAge": -42,
+      "answerAge": -41,
       "ldTypes": [
         "Organization",
         "Country",
@@ -400,7 +400,7 @@
       "textChars": 7326,
       "priceInHtml": true,
       "answer": " released 15 March 2024 As of 17 December 2026 : the cheapest OP06 Wings of the Captain - Booster Box (OP-06 Wings of the Captain) in the United States is US$367.00 at Hobbiesville , in stock at 4 stores we track.",
-      "answerAge": 1008,
+      "answerAge": 1009,
       "ldTypes": [
         "Organization",
         "Country",
@@ -433,7 +433,7 @@
       "textChars": 9017,
       "priceInHtml": true,
       "answer": " released 12 June 2026 As of 17 December 2026 : the cheapest OP16 The Time of Battle Booster Box (OP-16 The Time of Battle) in the United States is US$179.99 at Double Infinity Gaming , in stock at 17 stores we track.",
-      "answerAge": 189,
+      "answerAge": 190,
       "ldTypes": [
         "Organization",
         "Country",
@@ -556,7 +556,7 @@
       "textChars": 11541,
       "priceInHtml": true,
       "answer": "EB06 Extra Booster East Blue 29 January 2027 OP19 Come In, World 5 March 2027 Booster sets OP18 163 cards The Dominance of God Released 20 Nov 2026 Top card: Saint Gunko US$2,619 163 with a US listing OP17 179 cards The ",
-      "answerAge": -42,
+      "answerAge": -41,
       "ldTypes": [
         "Organization",
         "Country",
@@ -586,7 +586,7 @@
       "textChars": 29387,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 3 October 2025",
-      "answerAge": 441,
+      "answerAge": 442,
       "ldTypes": [
         "Organization",
         "Country",
@@ -617,7 +617,7 @@
       "textChars": 14503,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 3 May 2024",
-      "answerAge": 959,
+      "answerAge": 960,
       "ldTypes": [
         "Organization",
         "Country",
@@ -648,7 +648,7 @@
       "textChars": 8347,
       "priceInHtml": true,
       "answer": null,
-      "answerAge": 4,
+      "answerAge": 5,
       "ldTypes": [
         "Organization",
         "Country",
@@ -678,7 +678,7 @@
       "textChars": 10669,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 29 October 2026",
-      "answerAge": 50,
+      "answerAge": 51,
       "ldTypes": [
         "Organization",
         "Country",
@@ -713,7 +713,7 @@
       "textChars": 6912,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 24 October 2026",
-      "answerAge": 55,
+      "answerAge": 56,
       "ldTypes": [
         "Organization",
         "Country",
@@ -748,7 +748,7 @@
       "textChars": 8184,
       "priceInHtml": true,
       "answer": "Box Released Market (US$) Cheapest in US Per pack Stores in stock OP18 The Dominance of God 2026-11-20 US$168.22 US$156.99 US$6.54 21 OP17 The World's Strongest Warriors 2026-08-28 US$248.80 US$233.00 US$9.71 21 OP16 The",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "Country",
@@ -783,7 +783,7 @@
       "textChars": 6226,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 13 November 2026",
-      "answerAge": 35,
+      "answerAge": 36,
       "ldTypes": [
         "Organization",
         "Country",
@@ -818,7 +818,7 @@
       "textChars": 6742,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 23 October 2026",
-      "answerAge": 56,
+      "answerAge": 57,
       "ldTypes": [
         "Organization",
         "Country",

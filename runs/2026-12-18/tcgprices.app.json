@@ -1,6 +1,6 @@
 {
   "origin": "https://tcgprices.app",
-  "at": "2026-12-18T11:39:31.489Z",
+  "at": "2026-12-18T12:57:15.864Z",
   "home": {
     "status": 200,
     "final": "https://tcgprices.app/",
@@ -125,10 +125,10 @@
       "h1Text": "Stardust Trails Booster Box price",
       "kb": 389,
       "mainStartsAtKb": 28,
-      "textChars": 6268,
+      "textChars": 6172,
       "priceInHtml": true,
       "answer": " lowest price Now $74.99 Low $74.99 High $105.99 ▼ 28.6 % 7D 30D All Cheapest US listing TCGplayer market Product facts Set Stardust Trails TCGplayer ID 710652 Type Booster Box Where to buy it now: 122 stores in stock Pr",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -155,10 +155,10 @@
       "h1Text": "Chaos Origins Booster Pack [1st Edition] price",
       "kb": 258,
       "mainStartsAtKb": 28,
-      "textChars": 3524,
+      "textChars": 3500,
       "priceInHtml": true,
       "answer": " lowest price Now $4.99 Low $3.97 High $5.53 ▼ 9.8 % 7D 30D All Cheapest US listing TCGplayer market Product facts Set Chaos Origins UPC barcode 083717872177 TCGplayer ID 691168 Type Booster Pack Where to buy it now: 11 ",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -185,10 +185,10 @@
       "h1Text": "Critical Role: Heroes of Exandria Starter Deck- Percy price",
       "kb": 249,
       "mainStartsAtKb": 28,
-      "textChars": 3832,
+      "textChars": 3808,
       "priceInHtml": true,
       "answer": " lowest price Now $11.25 Low $11.25 High $11.25 7D All Cheapest US listing TCGplayer market Product facts Set Critical Role: Heroes of Exandria TCGplayer ID 616526 Type Starter Deck Where to buy it now: 4 stores in stock",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -287,7 +287,7 @@
       "textChars": 78783,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": -112,
+      "answerAge": -111,
       "ldTypes": [
         "ItemList",
         "ListItem"
@@ -311,7 +311,7 @@
       "textChars": 2398,
       "priceInHtml": true,
       "answer": " 2 stores $18.73 market View deals Phantom Revenge prices at a glance Phantom Revenge came out on 19 Dec 2025, 12 months ago.",
-      "answerAge": 364,
+      "answerAge": 365,
       "ldTypes": [
         "ItemList",
         "ListItem",
@@ -336,7 +336,7 @@
       "textChars": 2389,
       "priceInHtml": true,
       "answer": " compare pack prices Buy now ↗ Heavy Hitters Booster Box Case $260.00 at TCGplayer Price history Buy now ↗ Heavy Hitters Booster Pack $3.95 at Lazarus Games Compare 28 stores Buy now ↗ Heavy Hitters Blitz Deck Display $3",
-      "answerAge": 1050,
+      "answerAge": 1051,
       "ldTypes": [
         "ItemList",
         "ListItem",
@@ -451,7 +451,7 @@
       "textChars": 1342,
       "priceInHtml": true,
       "answer": "The newest, THE CHRONICLES DECK: Spirit Charmers (All-Foil Edition) Deck, released 23 January 2026, is $9.93 on TCGplayer's market and from $7.99 at Collectors Emporium NY.",
-      "answerAge": 329,
+      "answerAge": 330,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -507,7 +507,7 @@
       "textChars": 9263,
       "priceInHtml": true,
       "answer": " Story Booster 02 Booster Box $227.78 on TCGplayer Compare every store → Out 22 January 2027 ",
-      "answerAge": -28,
+      "answerAge": -27,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -532,7 +532,7 @@
       "textChars": 3883,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 15 January 2027",
-      "answerAge": -28,
+      "answerAge": -27,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -588,7 +588,7 @@
       "textChars": 7934,
       "priceInHtml": true,
       "answer": null,
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -609,7 +609,7 @@
       "textChars": 3398,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 6 February 2027",
-      "answerAge": -50,
+      "answerAge": -49,
       "ldTypes": [
         "Article",
         "Organization",
@@ -639,7 +639,7 @@
       "textChars": 5403,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 6 November 2026",
-      "answerAge": 42,
+      "answerAge": 43,
       "ldTypes": [
         "Article",
         "Organization",

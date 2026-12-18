@@ -1,6 +1,6 @@
 {
   "origin": "https://www.camcompare.app",
-  "at": "2026-12-18T11:41:56.270Z",
+  "at": "2026-12-18T12:59:56.565Z",
   "home": {
     "status": 200,
     "final": "https://www.camcompare.app/",
@@ -386,7 +386,7 @@
       "textChars": 8230,
       "priceInHtml": true,
       "answer": " New A$2,188 as of 2026-12-18 06:36 UTC Buy on Amazon → at Amazon.com.au Paid link Digidirect Best price i New ",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -548,7 +548,7 @@
       "textChars": 14449,
       "priceInHtml": true,
       "answer": " New A$3,206 as of 2026-12-18 06:36 UTC Buy on Amazon → at Amazon.com.au Paid link Camera Electronic Best price i New ",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -578,7 +578,7 @@
       "textChars": 2763,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 18 Dec 2026",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -599,7 +599,7 @@
       "textChars": 2982,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 18 Dec 2026",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],

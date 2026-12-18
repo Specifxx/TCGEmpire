@@ -1,6 +1,6 @@
 {
   "origin": "https://mtgcompare.app",
-  "at": "2026-12-18T11:39:02.715Z",
+  "at": "2026-12-18T12:56:44.386Z",
   "home": {
     "status": 200,
     "final": "https://mtgcompare.app/",
@@ -141,7 +141,7 @@
       "textChars": 8895,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 18 Dec 2026",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -173,7 +173,7 @@
       "textChars": 12126,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 18 Dec 2026",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -206,7 +206,7 @@
       "textChars": 11932,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 18 Dec 2026",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -239,7 +239,7 @@
       "textChars": 16954,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 17 Dec 2026",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -268,7 +268,7 @@
       "textChars": 2885,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 18 Nov 2022",
-      "answerAge": 1491,
+      "answerAge": 1492,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -298,7 +298,7 @@
       "textChars": 8169,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 7 Feb 2014",
-      "answerAge": 4697,
+      "answerAge": 4698,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -328,7 +328,7 @@
       "textChars": 5747,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": -49,
+      "answerAge": -48,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -357,7 +357,7 @@
       "textChars": 2008,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 23 Aug 2019",
-      "answerAge": 2674,
+      "answerAge": 2675,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -386,8 +386,8 @@
       "mainStartsAtKb": 42,
       "textChars": 3686,
       "priceInHtml": true,
-      "answer": " Released 10 Jun 2022 6 in stock Cheapest way in: Draft Booster Pack at C$24.99 a pack Prices and stock in Canada , checked 3 hours ago .",
-      "answerAge": 1652,
+      "answer": " Released 10 Jun 2022 6 in stock Cheapest way in: Draft Booster Pack at C$24.99 a pack Prices and stock in Canada , checked 4 hours ago .",
+      "answerAge": 1653,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -417,7 +417,7 @@
       "textChars": 11938,
       "priceInHtml": true,
       "answer": null,
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -447,7 +447,7 @@
       "textChars": 14791,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 13 November 2026",
-      "answerAge": 35,
+      "answerAge": 36,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -479,7 +479,7 @@
       "textChars": 16974,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 21 November 2025",
-      "answerAge": 392,
+      "answerAge": 393,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -787,7 +787,7 @@
       "textChars": 76836,
       "priceInHtml": true,
       "answer": "MTG Nauctis: The Sunken Realm release date Release date (English) 5 February 2027 In 49 days Cheapest store pre-order per product Product Cheapest store Per pack Stores Nauctis: The Sunken Realm Play Booster Box $114.95 ",
-      "answerAge": -49,
+      "answerAge": -48,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -823,7 +823,7 @@
       "textChars": 48237,
       "priceInHtml": true,
       "answer": "MTG Nauctis: The Sunken Realm release date Release date (English) 5 February 2027 In 49 days Cheapest store pre-order per product Product Cheapest store Per pack Stores Nauctis: The Sunken Realm Play Booster Box £119.95 ",
-      "answerAge": -49,
+      "answerAge": -48,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -859,7 +859,7 @@
       "textChars": 18677,
       "priceInHtml": true,
       "answer": "MTG Nauctis: The Sunken Realm release date Release date (English) 5 February 2027 In 49 days Cheapest store pre-order per product Product Cheapest store Per pack Stores Nauctis: The Sunken Realm Bundle NZ$109.99 NZ$12.22",
-      "answerAge": -49,
+      "answerAge": -48,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",

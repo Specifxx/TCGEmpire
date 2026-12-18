@@ -1,6 +1,6 @@
 {
   "origin": "https://cyberpunkcompare.com",
-  "at": "2026-12-18T11:40:09.814Z",
+  "at": "2026-12-18T12:57:58.898Z",
   "home": {
     "status": 200,
     "final": "https://cyberpunkcompare.com/",
@@ -24,7 +24,7 @@
     "Googlebot": 200,
     "bingbot": 200,
     "Applebot-Extended": 200,
-    "meta-externalagent": 403,
+    "meta-externalagent": 200,
     "DuckAssistBot": 200
   },
   "llms": {
@@ -142,7 +142,7 @@
       "textChars": 2977,
       "priceInHtml": true,
       "answer": "2026-12-07 Cyberpunk TCG starter decks: The Heist vs Embracing Power, and what each costs Both Retail starter decks have an MSRP of US$29.99.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -163,7 +163,7 @@
       "textChars": 3140,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 6 November 2026",
-      "answerAge": 42,
+      "answerAge": 43,
       "ldTypes": [
         "Article",
         "Organization",
@@ -193,7 +193,7 @@
       "textChars": 1842,
       "priceInHtml": true,
       "answer": " Share The Retail Welcome to Night City booster box launched on 6 November 2026 at US$119.90 MSRP.",
-      "answerAge": 42,
+      "answerAge": 43,
       "ldTypes": [
         "Article",
         "Organization",
@@ -223,7 +223,7 @@
       "textChars": 4221,
       "priceInHtml": true,
       "answer": "shipping US UK CA AU EU SG Store Details Price Buy eBay In stock as of 2026-12-18 Ad + $0.00 shipping $25.99 $25.99 item ",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -250,7 +250,7 @@
       "textChars": 4914,
       "priceInHtml": true,
       "answer": "shipping US UK CA AU EU SG Store Details Price Buy eBay In stock as of 2026-12-18 Ad + $0.00 shipping $104.49 $104.49 item ",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -277,7 +277,7 @@
       "textChars": 4032,
       "priceInHtml": true,
       "answer": "shipping US UK CA AU EU SG Store Details Price Buy eBay In stock as of 2026-12-18 Ad + $0.00 shipping $29.95 $29.95 item ",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -304,7 +304,7 @@
       "textChars": 447,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": 42,
+      "answerAge": 43,
       "ldTypes": [
         "ItemList",
         "ListItem"
@@ -328,7 +328,7 @@
       "textChars": 1262,
       "priceInHtml": true,
       "answer": " 75 store s $28.05 +0.8% Compare 147 price s → The Heist - Retail Starter Deck prices at a glance The Heist - Retail Starter Deck came out on 6 Nov 2026, 6 weeks ago.",
-      "answerAge": 42,
+      "answerAge": 43,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -352,7 +352,7 @@
       "textChars": 1355,
       "priceInHtml": true,
       "answer": " 47 store s $25.01 +7.7% Compare 97 price s → Embracing Power - Beta Starter Deck prices at a glance Embracing Power - Beta Starter Deck came out on 10 Sept 2026, 3 months ago.",
-      "answerAge": 99,
+      "answerAge": 100,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -620,10 +620,9 @@
     ],
     "sameAs": false
   },
-  "score": 61,
+  "score": 70,
   "notes": [
     "robots blocks sampled pages for meta-externalagent (20)",
-    "server refuses (UA sent from a runner; a firewall may only refuse impersonators) meta-externalagent=403",
     "home schema has no sameAs",
     "7 of 19 pages carry no Product/ItemList/Article/FAQ schema",
     "5 pages show an answer date older than 3 days",

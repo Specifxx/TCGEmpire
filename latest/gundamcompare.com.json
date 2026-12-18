@@ -1,6 +1,6 @@
 {
   "origin": "https://gundamcompare.com",
-  "at": "2026-12-18T11:39:57.047Z",
+  "at": "2026-12-18T12:57:45.398Z",
   "home": {
     "status": 200,
     "final": "https://gundamcompare.com/",
@@ -24,7 +24,7 @@
     "Googlebot": 200,
     "bingbot": 200,
     "Applebot-Extended": 200,
-    "meta-externalagent": 403,
+    "meta-externalagent": 200,
     "DuckAssistBot": 200
   },
   "llms": {
@@ -151,7 +151,7 @@
       "textChars": 2940,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 2026-12-17",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Product",
         "Brand",
@@ -178,7 +178,7 @@
       "textChars": 3354,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 2026-12-17",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Product",
         "Brand",
@@ -205,7 +205,7 @@
       "textChars": 2334,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 2026-12-17",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Product",
         "Brand",
@@ -232,7 +232,7 @@
       "textChars": 1797,
       "priceInHtml": true,
       "answer": null,
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -256,7 +256,7 @@
       "textChars": 3551,
       "priceInHtml": true,
       "answer": "shipping US UK CA AU EU SG Store Details Price Buy TCGplayer In stock as of 2026-12-17 Best price Lowest listing $11.00 $11.00 ",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Product",
         "Brand",
@@ -283,7 +283,7 @@
       "textChars": 4055,
       "priceInHtml": true,
       "answer": "shipping US UK CA AU EU SG Store Details Price Buy eBay In stock as of 2026-12-17 Ad + $15.00 shipping ",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Product",
         "Brand",
@@ -380,7 +380,7 @@
       "textChars": 1453,
       "priceInHtml": true,
       "answer": "Set Released Cards Set value (1 of each) Blazing Fist Upcoming 2027-01-29 0 — Stardust Trails 2026-10-30 189 $2,034 Starter Deck 11: Aquatic Assault 2026-09-25 33 $118.33 Starter Deck 12: Raging Onslaught 2026-09-25 32 $",
-      "answerAge": -42,
+      "answerAge": -41,
       "ldTypes": [
         "ItemList",
         "ListItem"
@@ -454,7 +454,7 @@
       "textChars": 4958,
       "priceInHtml": true,
       "answer": null,
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -475,7 +475,7 @@
       "textChars": 6122,
       "priceInHtml": true,
       "answer": "Stardust Trails (GD06) , 30 October 2026: Stardust Trails Booster Box at $77.77.",
-      "answerAge": 44,
+      "answerAge": 45,
       "ldTypes": [
         "Article",
         "Organization",
@@ -745,10 +745,9 @@
     ],
     "sameAs": false
   },
-  "score": 51,
+  "score": 60,
   "notes": [
     "robots blocks sampled pages for meta-externalagent (25)",
-    "server refuses (UA sent from a runner; a firewall may only refuse impersonators) meta-externalagent=403",
     "gundam-compare.vercel.app answers 500 (no redirect)",
     "home schema has no sameAs",
     "10 of 24 pages carry no Product/ItemList/Article/FAQ schema",

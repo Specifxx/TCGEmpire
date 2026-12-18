@@ -1,6 +1,6 @@
 {
   "origin": "https://scentcompare.app",
-  "at": "2026-12-18T11:41:44.757Z",
+  "at": "2026-12-18T12:59:44.502Z",
   "home": {
     "status": 200,
     "final": "https://scentcompare.app/",
@@ -310,7 +310,7 @@
       "textChars": 5304,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 16 December 2026",
-      "answerAge": 2,
+      "answerAge": 3,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -334,7 +334,7 @@
       "textChars": 3213,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 16 December 2026",
-      "answerAge": 2,
+      "answerAge": 3,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -430,7 +430,7 @@
       "textChars": 4143,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": 11,
+      "answerAge": 12,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -613,7 +613,7 @@
       "textChars": 1693,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": 2,
+      "answerAge": 3,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"

@@ -1,6 +1,6 @@
 {
   "origin": "https://brickcompare.app",
-  "at": "2026-12-18T11:40:46.082Z",
+  "at": "2026-12-18T12:58:41.320Z",
   "home": {
     "status": 200,
     "final": "https://brickcompare.app/",
@@ -90,7 +90,7 @@
       "textChars": 13506,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 2026-12-18",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "WebSite",
         "SearchAction"
@@ -114,7 +114,7 @@
       "textChars": 3535,
       "priceInHtml": true,
       "answer": " A$85.00 at Toys R Us 15 % under RRP Ad Check on eBay Check on Amazon See all 5 store prices ↓ Set number 10281 Theme Botanicals Released 2021 Pieces 878 Minifigures — RRP ( AU ) A$99.99 Per 100 pieces A$9.68 Retirement ",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Product",
         "Brand",
@@ -144,7 +144,7 @@
       "textChars": 3746,
       "priceInHtml": true,
       "answer": " £10.39 at Zatu Games 20 % under RRP Ad Check on eBay Check on Amazon See all 10 store prices ↓ Set number 11508 Theme Botanicals Released 2026 Pieces 133 Minifigures — RRP ( UK ) £12.99 Per 100 pieces £7.81 Retirement N",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -174,7 +174,7 @@
       "textChars": 2880,
       "priceInHtml": true,
       "answer": " C$99.95 at Hobbiesville Ad Check on eBay Check on Amazon See all 6 store prices ↓ Set number 72537 Theme KPop Demon Hunters Released 2026 Pieces 825 Minifigures — RRP ( CA ) C$99.99 Per 100 pieces C$12.12 Retirement Not",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -204,7 +204,7 @@
       "textChars": 3886,
       "priceInHtml": true,
       "answer": " US$54.99 at Dx Games & More 8 % under RRP Retiring soon Ad Check on eBay Check on Amazon See all 8 store prices ↓ Set number 10280 Theme Botanicals Released 2021 Pieces 756 Minifigures — RRP ( US ) US$59.99 Per 100 piec",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -234,7 +234,7 @@
       "textChars": 3532,
       "priceInHtml": true,
       "answer": " US$19.99 at Boscov's Ad Check on eBay Check on Amazon See all 5 store prices ↓ Set number 40807 Theme Seasonal Released 2025 Pieces 281 Minifigures — RRP ( US ) — Per 100 pieces US$7.11 Retirement Not announced + I own ",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -264,7 +264,7 @@
       "textChars": 3596,
       "priceInHtml": true,
       "answer": " US$79.99 at Cosmic Destroyer’s Collectibles Ad Check on eBay Check on Amazon See all 2 store prices ↓ Set number 72165 Theme Pokémon Released 2026 Pieces 831 Minifigures — RRP ( US ) US$79.99 Per 100 pieces US$9.63 Reti",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",

@@ -1,6 +1,6 @@
 {
   "origin": "https://wargamecompare.com",
-  "at": "2026-12-18T11:40:33.265Z",
+  "at": "2026-12-18T12:58:24.940Z",
   "home": {
     "status": 200,
     "final": "https://wargamecompare.com/",
@@ -24,7 +24,7 @@
     "Googlebot": 200,
     "bingbot": 200,
     "Applebot-Extended": 200,
-    "meta-externalagent": 403,
+    "meta-externalagent": 200,
     "DuckAssistBot": 200
   },
   "llms": {
@@ -340,7 +340,7 @@
       "textChars": 6160,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 15 Dec 2026",
-      "answerAge": 3,
+      "answerAge": 4,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -366,7 +366,7 @@
       "textChars": 1641,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 15 Dec 2026",
-      "answerAge": 3,
+      "answerAge": 4,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -698,7 +698,7 @@
       "textChars": 11396,
       "priceInHtml": true,
       "answer": " 7 stores taking pre-orders from US$204.00 Kill Team: Exodite Dragon Masters Out 19 December 2026 ",
-      "answerAge": -1,
+      "answerAge": 0,
       "ldTypes": [
         "WebSite",
         "Organization"
@@ -722,7 +722,7 @@
       "textChars": 11193,
       "priceInHtml": true,
       "answer": " 1 store from £39.60 X-Factor - Many lives of Madrox - Paperback First seen 15 December 2026 ",
-      "answerAge": -1,
+      "answerAge": 0,
       "ldTypes": [
         "WebSite",
         "Organization"
@@ -746,7 +746,7 @@
       "textChars": 7820,
       "priceInHtml": true,
       "answer": " 3 stores taking pre-orders from A$45.00 Kill Team: Armageddon Out 19 December 2026 ",
-      "answerAge": -1,
+      "answerAge": 0,
       "ldTypes": [
         "WebSite",
         "Organization"
@@ -767,13 +767,13 @@
     ],
     "sameAs": false
   },
-  "score": 54,
+  "score": 60,
   "notes": [
     "robots blocks sampled pages for meta-externalagent (25)",
-    "server refuses (UA sent from a runner; a firewall may only refuse impersonators) meta-externalagent=403",
     "wargamecompare.vercel.app answers 200 (no redirect)",
     "home schema has no sameAs",
     "19 of 24 pages carry no Product/ItemList/Article/FAQ schema",
-    "3 of 3 product pages lack a dated price sentence under the h1"
+    "3 of 3 product pages lack a dated price sentence under the h1",
+    "2 pages show an answer date older than 3 days"
   ]
 }

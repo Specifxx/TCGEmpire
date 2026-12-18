@@ -1,6 +1,6 @@
 {
   "origin": "https://compareempire.com",
-  "at": "2026-12-18T11:41:17.832Z",
+  "at": "2026-12-18T12:59:15.344Z",
   "home": {
     "status": 200,
     "final": "https://compareempire.com/",
@@ -24,7 +24,7 @@
     "Googlebot": 200,
     "bingbot": 200,
     "Applebot-Extended": 200,
-    "meta-externalagent": 403,
+    "meta-externalagent": 200,
     "DuckAssistBot": 200
   },
   "llms": {
@@ -266,7 +266,7 @@
       "textChars": 5739,
       "priceInHtml": true,
       "answer": "$1,696.95 at Focus Camera, the lowest in-stock price across the 3 US stores we checked on December 17, 2026.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -329,7 +329,7 @@
       "textChars": 5744,
       "priceInHtml": true,
       "answer": "$4,997.99 at Abt, the lowest in-stock price across the 3 US stores we checked on December 17, 2026.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -362,7 +362,7 @@
       "textChars": 5847,
       "priceInHtml": true,
       "answer": "£1,399 at Atlantic Electrics, the lowest in-stock price across the 5 UK stores we checked on 17 December 2026.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -425,7 +425,7 @@
       "textChars": 5750,
       "priceInHtml": true,
       "answer": "$1,299 at MSY, the lowest in-stock price across the 4 Australian stores we checked on 18 December 2026.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -458,7 +458,7 @@
       "textChars": 5362,
       "priceInHtml": true,
       "answer": "$2,199 at MSY, the lowest in-stock price across the 3 Australian stores we checked on 18 December 2026.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -596,7 +596,7 @@
       "textChars": 6452,
       "priceInHtml": true,
       "answer": "$1,987 at JB Hi-Fi, the lowest in-stock price across the 5 Australian stores we checked on 18 December 2026.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -629,7 +629,7 @@
       "textChars": 5877,
       "priceInHtml": true,
       "answer": "$1,988 at JB Hi-Fi, the lowest in-stock price across the 4 Australian stores we checked on 18 December 2026.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -725,7 +725,7 @@
       "textChars": 5617,
       "priceInHtml": true,
       "answer": "$599 at Brick Builder, the lowest in-stock price across the 4 Australian stores we checked on 18 December 2026.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -788,7 +788,7 @@
       "textChars": 5723,
       "priceInHtml": true,
       "answer": "$3,329 at Expercom, the lowest in-stock price across the 3 US stores we checked on December 17, 2026.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -821,7 +821,7 @@
       "textChars": 6064,
       "priceInHtml": true,
       "answer": "£3,579.97 at Laptops Direct, the lowest in-stock price across the 4 UK stores we checked on 17 December 2026.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -945,10 +945,9 @@
     ],
     "sameAs": false
   },
-  "score": 66,
+  "score": 75,
   "notes": [
     "robots blocks sampled pages for meta-externalagent (25)",
-    "server refuses (UA sent from a runner; a firewall may only refuse impersonators) meta-externalagent=403",
     "home schema has no sameAs",
     "4 of 14 product pages lack a dated price sentence under the h1"
   ]

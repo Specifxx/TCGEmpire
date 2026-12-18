@@ -1,6 +1,6 @@
 {
   "origin": "https://riftcompare.com",
-  "at": "2026-12-18T11:38:35.056Z",
+  "at": "2026-12-18T12:56:12.280Z",
   "home": {
     "status": 200,
     "final": "https://riftcompare.com/",
@@ -179,7 +179,7 @@
       "textChars": 9317,
       "priceInHtml": true,
       "answer": " 003*/005 Cheapest in-stock price for Galio, Indefatigable (Showcase, Signature, Promo) (T1S 003*/005) in the United States (checked 17 Dec 2026): US$14,000.00 at TCGplayer.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "Person",
@@ -218,7 +218,7 @@
       "textChars": 8493,
       "priceInHtml": true,
       "answer": " 011/024 Cheapest in-stock price for Flash (Promo) (OGS 011/024) in the United States (checked 17 Dec 2026): US$0.90 at TCGplayer.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "Person",
@@ -257,7 +257,7 @@
       "textChars": 9789,
       "priceInHtml": true,
       "answer": " 215/219 Cheapest in-stock price for Star Spring (UNL 215/219) in the United States (checked 17 Dec 2026): US$0.07 at TCGplayer.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "Person",
@@ -296,7 +296,7 @@
       "textChars": 45467,
       "priceInHtml": true,
       "answer": " free from US$100.00 — measured 16 Oct 2026 See live prices & stock → ATOMILI COLLECTABLES No postage: Has no shipping zone at all (Shopify lists no ship-to countries): local pickup in Houston only See live prices & stoc",
-      "answerAge": 63,
+      "answerAge": 64,
       "ldTypes": [
         "Organization",
         "Person",
@@ -426,7 +426,7 @@
       "textChars": 3860,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 18 Dec 2026",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "Person",
@@ -460,7 +460,7 @@
       "textChars": 831,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 18 Dec 2026",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "Person",
@@ -494,7 +494,7 @@
       "textChars": 17561,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 14 Dec 2026",
-      "answerAge": 4,
+      "answerAge": 5,
       "ldTypes": [
         "Organization",
         "Person",
@@ -527,7 +527,7 @@
       "textChars": 15636,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 24 Sept 2026",
-      "answerAge": 85,
+      "answerAge": 86,
       "ldTypes": [
         "Organization",
         "Person",
@@ -562,7 +562,7 @@
       "textChars": 6954,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 3 Aug 2026",
-      "answerAge": 137,
+      "answerAge": 138,
       "ldTypes": [
         "Organization",
         "Person",
@@ -728,7 +728,7 @@
       "textChars": 10198,
       "priceInHtml": true,
       "answer": null,
-      "answerAge": 107,
+      "answerAge": 108,
       "ldTypes": [
         "Organization",
         "Person",
@@ -763,7 +763,7 @@
       "textChars": 8649,
       "priceInHtml": true,
       "answer": null,
-      "answerAge": 145,
+      "answerAge": 146,
       "ldTypes": [
         "Organization",
         "Person",
