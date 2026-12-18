@@ -28936,3 +28936,13 @@ not just the filtered ones (`lib/sealed-view.ts` `caseKeys`, `lib/case-link.ts` 
 payload is unchanged. The chip is a real link, a SIBLING of the tile's link like the watch heart (a link inside a link is invalid
 HTML), placement `case-chip`, tier `case`. /browse's tiles are left alone (bb1 runs there to 1 Jan). Remove (plan W7): under 10
 chip clicks a week after 14 days.
+
+## 2026-12-18: "Boxes and cases this week" in the sister sites' weekly email (boxes and cases programme, W9)
+
+Owner, 18 Dec: "boxes and cases everywhere"; he okayed emailing users without asking (5 Dec). The weekly biggest-drops email
+(`lib/sister-alerts/digest.ts`, DexCompare, MTG Compare, TCG Prices and the other sister sites) gains one block under the drops:
+up to three cases that a box in the site's feed names as its case (`c`), priced in the reader's region, with last week's price
+beside it when the edition has one, biggest fall first. Stored with the edition's drops under `_cases` (no new column; `readDrops`
+skips non-region keys). It rides an email that already goes out (MIN_DROPS still decides whether one is sent): no new send, so the
+Brevo ceiling of 16-26 Dec is untouched. Links go to the site's own case page (no eBay link in email), utm `email-case`. Box count
+and price a box only from the case's own name. Remove (plan W9): block under 1% click rate over 4 sends.
