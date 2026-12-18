@@ -47,9 +47,8 @@ test("qa guard: every live site has a search, a product pattern and a fix reposi
     assert.match(s.repo, /^[A-Za-z0-9-]+\/[A-Za-z0-9-]+$/);
     if (s.sealedProduct) assert.ok(s.searches.some((q) => q.kind === "sealed"));
   }
-  // YGO Compare merged into TCG Prices (2026-12-09): guarded as "tcgprices".
-  assert.ok(!keys.has("ygo"));
-  for (const k of ["rift", "op", "dex", "mtg", "gundam", "lorcana", "cyberpunk", "tcgprices", "singles", "ce", "ky", "scent"]) assert.ok(keys.has(k), `${k} is guarded`);
+  // YGO Compare: merged into TCG Prices 9-18 Dec 2026, its own site again since (owner, 2026-12-18).
+  for (const k of ["rift", "op", "dex", "mtg", "gundam", "lorcana", "ygo", "cyberpunk", "tcgprices", "singles", "ce", "ky", "scent"]) assert.ok(keys.has(k), `${k} is guarded`);
 });
 
 test("qa guard: the Collector pulse box must fit a phone and keep clear of the buy rows", async () => {
