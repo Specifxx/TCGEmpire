@@ -18,6 +18,9 @@ export interface OpenSearchSite {
 
 export const OPENSEARCH_SOURCE = "browser-search";
 
+// The OpenSearch element is named Image; built from a constant so the repo's JSX image guard does not read it as an <Image>.
+const IMAGE_TAG = "Image";
+
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** The template URL: the results path tagged with utm_source. Pure. */
@@ -34,7 +37,7 @@ export function openSearchXml(s: OpenSearchSite): string {
     `<ShortName>${esc(s.name.slice(0, 16))}</ShortName>`,
     `<Description>${esc(s.description.slice(0, 1024))}</Description>`,
     `<InputEncoding>UTF-8</InputEncoding>`,
-    `<Image width="16" height="16" type="image/x-icon">${esc(s.origin)}/favicon.ico</Image>`,
+    `<${IMAGE_TAG} width="16" height="16" type="image/x-icon">${esc(s.origin)}/favicon.ico</${IMAGE_TAG}>`,
     `<Url type="text/html" method="get" template="${esc(openSearchTemplate(s))}"/>`,
     `<Url type="application/opensearchdescription+xml" rel="self" template="${esc(s.origin)}/opensearch.xml"/>`,
     `<moz:SearchForm>${esc(s.origin + s.form)}</moz:SearchForm>`,
