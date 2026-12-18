@@ -1,6 +1,6 @@
 {
   "origin": "https://tcgprices.app",
-  "at": "2026-12-18T13:28:13.348Z",
+  "at": "2026-12-18T13:37:17.696Z",
   "home": {
     "status": 200,
     "final": "https://tcgprices.app/",
@@ -44,11 +44,6 @@
   "entity": {
     "about": 200,
     "contact": 200
-  },
-  "geoSite": {
-    "methodology": 200,
-    "pricesJson": 200,
-    "vsPages": 8
   },
   "sitemap": {
     "urls": 2385,
@@ -116,18 +111,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 5,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": "TCG Prices",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://tcgprices.app/card/stardust-trails-booster-box",
@@ -157,18 +141,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 2,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://tcgprices.app/card/chaos-origins-booster-pack-1st-edition",
@@ -198,18 +171,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 2,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://tcgprices.app/card/critical-role-heroes-of-exandria-starter-deck-percy",
@@ -239,18 +201,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 2,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://tcgprices.app/singles",
@@ -271,18 +222,7 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://tcgprices.app/singles/pokemon/stormfront",
@@ -306,18 +246,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://tcgprices.app/singles/pokemon-japan/s8-fusion-arts",
@@ -341,18 +270,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://tcgprices.app/sets",
@@ -376,18 +294,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://tcgprices.app/sets/phantom-revenge",
@@ -412,18 +319,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://tcgprices.app/sets/heavy-hitters",
@@ -448,18 +344,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": true
-      }
+      "sameAs": false
     },
     {
       "url": "https://tcgprices.app/stores",
@@ -480,18 +365,7 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://tcgprices.app/stores/everythinggames",
@@ -515,18 +389,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://tcgprices.app/stores/moxboardinghouse",
@@ -550,18 +413,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://tcgprices.app/games",
@@ -582,18 +434,7 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://tcgprices.app/games/yugioh/deck",
@@ -621,18 +462,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 1,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": true
-      }
+      "sameAs": false
     },
     {
       "url": "https://tcgprices.app/games/weiss-schwarz/starter-deck",
@@ -660,18 +490,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 1,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://tcgprices.app/preorders",
@@ -696,18 +515,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 3,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://tcgprices.app/preorders/silver-age-outbreak",
@@ -735,18 +543,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 3,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://tcgprices.app/preorders/forbidden-door",
@@ -774,18 +571,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 3,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://tcgprices.app/blog",
@@ -806,18 +592,7 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://tcgprices.app/blog/pokemon-flowing-fists-preorder-prices",
@@ -847,18 +622,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 4,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": "TCG Prices",
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://tcgprices.app/blog/pokemon-delta-reign-sealed-prices",
@@ -888,18 +652,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 4,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": "TCG Prices",
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://tcgprices.app/sealed",
@@ -920,18 +673,7 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://tcgprices.app/sealed/booster-pack",
@@ -956,18 +698,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://tcgprices.app/sealed/special-edition",
@@ -992,18 +723,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     }
   ],
   "dupTitles": [],
@@ -1024,10 +744,5 @@
     "robots blocks sampled pages for meta-externalagent (2)",
     "9 of 24 pages carry no Product/ItemList/Article/FAQ schema",
     "4 pages show an answer date older than 3 days"
-  ],
-  "geoScore": 75,
-  "geoNotes": [
-    "14 of 24 pages have no question heading or FAQ to quote",
-    "3 of 3 product answer lines don't name the store (\"$X at Store\")"
   ]
 }

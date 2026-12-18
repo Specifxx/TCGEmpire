@@ -1,6 +1,6 @@
 {
   "origin": "https://mtgcompare.app",
-  "at": "2026-12-18T13:27:31.725Z",
+  "at": "2026-12-18T13:36:48.774Z",
   "home": {
     "status": 200,
     "final": "https://mtgcompare.app/",
@@ -42,11 +42,6 @@
   "entity": {
     "about": 200,
     "contact": 200
-  },
-  "geoSite": {
-    "methodology": 200,
-    "pricesJson": 200,
-    "vsPages": 14
   },
   "sitemap": {
     "urls": 3255,
@@ -129,18 +124,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "MTG Compare",
-        "orgName": "MTG Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://mtgcompare.app/au/p/secret-lair-ultimate-edition-box",
@@ -172,18 +156,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 4,
-        "faq": false,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "MTG Compare",
-        "orgName": "MTG Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://mtgcompare.app/us/p/bloomburrow-commander-deck-family-matters",
@@ -216,18 +189,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 4,
-        "faq": false,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "MTG Compare",
-        "orgName": "MTG Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://mtgcompare.app/uk/p/marvel-super-heroes-commander-deck-the-fantastic-four",
@@ -260,18 +222,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 4,
-        "faq": false,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "MTG Compare",
-        "orgName": "MTG Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://mtgcompare.app/card-prices",
@@ -300,18 +251,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "MTG Compare",
-        "orgName": "MTG Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://mtgcompare.app/card-prices/universes-beyond-transformers",
@@ -341,18 +281,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "MTG Compare",
-        "orgName": "MTG Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://mtgcompare.app/card-prices/born-of-the-gods",
@@ -382,18 +311,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "MTG Compare",
-        "orgName": "MTG Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://mtgcompare.app/us/sets",
@@ -422,18 +340,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "MTG Compare",
-        "orgName": "MTG Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://mtgcompare.app/us/sets/commander-2019",
@@ -463,18 +370,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "MTG Compare",
-        "orgName": "MTG Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://mtgcompare.app/ca/sets/commander-legends-battle-for-baldurs-gate",
@@ -504,18 +400,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "MTG Compare",
-        "orgName": "MTG Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://mtgcompare.app/us/guides",
@@ -545,18 +430,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 2,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "MTG Compare",
-        "orgName": "MTG Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://mtgcompare.app/au/guides/how-to-preorder-magic-sets",
@@ -588,18 +462,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 1,
-        "faq": false,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "MTG Compare",
-        "orgName": "MTG Compare",
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://mtgcompare.app/uk/guides/avatar-last-airbender-mtg-sealed-prices",
@@ -634,18 +497,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 5,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "MTG Compare",
-        "orgName": "MTG Compare",
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://mtgcompare.app/au/type/play-booster-boxes",
@@ -675,18 +527,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "MTG Compare",
-        "orgName": "MTG Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://mtgcompare.app/uk/type/collector-booster-boxes",
@@ -716,18 +557,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "MTG Compare",
-        "orgName": "MTG Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://mtgcompare.app/nz/type/gift-bundles",
@@ -757,18 +587,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "MTG Compare",
-        "orgName": "MTG Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://mtgcompare.app/us/tools",
@@ -798,18 +617,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "MTG Compare",
-        "orgName": "MTG Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://mtgcompare.app/au/tools/value-checker",
@@ -843,18 +651,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 5,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "MTG Compare",
-        "orgName": "MTG Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://mtgcompare.app/ca/tools",
@@ -884,18 +681,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "MTG Compare",
-        "orgName": "MTG Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://mtgcompare.app/us/box-value",
@@ -924,18 +710,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "MTG Compare",
-        "orgName": "MTG Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://mtgcompare.app/au/box-value/star-trek",
@@ -965,18 +740,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "MTG Compare",
-        "orgName": "MTG Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://mtgcompare.app/uk/box-value/lorwyn-eclipsed",
@@ -1006,18 +770,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "MTG Compare",
-        "orgName": "MTG Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://mtgcompare.app/us/preorders/nauctis-the-sunken-realm",
@@ -1053,18 +806,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 6,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "MTG Compare",
-        "orgName": "MTG Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://mtgcompare.app/uk/preorders/nauctis-the-sunken-realm",
@@ -1100,18 +842,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 6,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "MTG Compare",
-        "orgName": "MTG Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     },
     {
       "url": "https://mtgcompare.app/nz/preorders/nauctis-the-sunken-realm",
@@ -1147,18 +878,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": true,
-      "geo": {
-        "qHeads": 6,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "MTG Compare",
-        "orgName": "MTG Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": true
     }
   ],
   "dupTitles": [
@@ -1182,11 +902,5 @@
     "3 of 6 product pages lack a dated price sentence under the h1",
     "6 pages show an answer date older than 3 days",
     "duplicate titles: MTG tools: good price checker, value checker, eBay fees | MTG Compare"
-  ],
-  "geoScore": 65,
-  "geoNotes": [
-    "14 of 24 pages have no question heading or FAQ to quote",
-    "3 of 6 product pages have no FAQPage",
-    "6 of 6 product answer lines don't name the store (\"$X at Store\")"
   ]
 }

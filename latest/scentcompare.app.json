@@ -1,6 +1,6 @@
 {
   "origin": "https://scentcompare.app",
-  "at": "2026-12-18T13:31:12.767Z",
+  "at": "2026-12-18T13:39:31.183Z",
   "home": {
     "status": 200,
     "final": "https://scentcompare.app/",
@@ -42,11 +42,6 @@
   "entity": {
     "about": 200,
     "contact": 200
-  },
-  "geoSite": {
-    "methodology": 0,
-    "pricesJson": 404,
-    "vsPages": 3
   },
   "sitemap": {
     "urls": 593,
@@ -115,18 +110,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 5,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "ScentCompare",
-        "orgName": "ScentCompare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://scentcompare.app/product/creed-aventus-50ml",
@@ -156,18 +140,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://scentcompare.app/product/giorgio-armani-acqua-di-gio-edt-100ml-refillable",
@@ -197,18 +170,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://scentcompare.app/product/lattafa-yara-roll-on-perfume-oil-by-lattafa-10-ml-0-34-oz",
@@ -238,18 +200,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://scentcompare.app/notes",
@@ -273,18 +224,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "ScentCompare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://scentcompare.app/notes/cashmere-wood",
@@ -308,18 +248,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "ScentCompare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://scentcompare.app/notes/tea",
@@ -343,18 +272,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "ScentCompare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://scentcompare.app/brands",
@@ -375,18 +293,7 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "ScentCompare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://scentcompare.app/brands/initio",
@@ -410,18 +317,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "ScentCompare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://scentcompare.app/brands/nasomatto",
@@ -445,18 +341,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "ScentCompare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://scentcompare.app/smells-like",
@@ -480,18 +365,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "ScentCompare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://scentcompare.app/smells-like/yves-saint-laurent-y-eau-de-parfum",
@@ -515,18 +389,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "ScentCompare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://scentcompare.app/smells-like/azzaro-the-most-wanted-parfum",
@@ -550,18 +413,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "ScentCompare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://scentcompare.app/blog",
@@ -582,18 +434,7 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 1,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "ScentCompare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://scentcompare.app/blog/body-mists-vs-perfume",
@@ -617,18 +458,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://scentcompare.app/blog/eau-de-parfum-vs-eau-de-toilette",
@@ -652,18 +482,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://scentcompare.app/guides",
@@ -684,18 +503,7 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "ScentCompare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://scentcompare.app/guides/cheapest-sets",
@@ -719,18 +527,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "ScentCompare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://scentcompare.app/guides/buy-perfume-uk",
@@ -754,18 +551,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "ScentCompare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://scentcompare.app/codes",
@@ -786,18 +572,7 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "ScentCompare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://scentcompare.app/codes/hottperfume",
@@ -821,18 +596,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "ScentCompare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://scentcompare.app/codes/fragrance-click",
@@ -856,18 +620,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "ScentCompare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     }
   ],
   "dupTitles": [],
@@ -888,13 +641,5 @@
     "18 of 21 pages carry no Product/ItemList/Article/FAQ schema",
     "3 of 3 product pages lack a dated price sentence under the h1",
     "1 pages show an answer date older than 3 days"
-  ],
-  "geoScore": 55,
-  "geoNotes": [
-    "17 of 21 pages have no question heading or FAQ to quote",
-    "3 of 3 product answer lines don't name the store (\"$X at Store\")",
-    "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)",
-    "no methodology page (/methodology or /how-it-works)",
-    "no open data (/prices.json or Dataset schema)"
   ]
 }

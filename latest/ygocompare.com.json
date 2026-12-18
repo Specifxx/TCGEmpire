@@ -1,6 +1,6 @@
 {
   "origin": "https://ygocompare.com",
-  "at": "2026-12-18T13:29:17.324Z",
+  "at": "2026-12-18T13:38:02.513Z",
   "home": {
     "status": 200,
     "final": "https://ygocompare.com/",
@@ -42,11 +42,6 @@
   "entity": {
     "about": 200,
     "contact": 200
-  },
-  "geoSite": {
-    "methodology": 200,
-    "pricesJson": 200,
-    "vsPages": 1
   },
   "sitemap": {
     "urls": 941,
@@ -128,18 +123,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 5,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "YGO Compare",
-        "orgName": "YGO Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://ygocompare.com/card/maze-of-machines-booster-box-1st-edition",
@@ -163,18 +147,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 1,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "YGO Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://ygocompare.com/card/lightning-overdrive-booster-pack-1st-edition",
@@ -201,18 +174,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 1,
-        "faq": false,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "YGO Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://ygocompare.com/card/crossed-souls-booster-box",
@@ -239,18 +201,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 1,
-        "faq": false,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "YGO Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://ygocompare.com/sets",
@@ -274,18 +225,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "YGO Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://ygocompare.com/sets/structure-deck-albaz-strike",
@@ -310,18 +250,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "YGO Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://ygocompare.com/sets/raging-tempest",
@@ -346,18 +275,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "YGO Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://ygocompare.com/blog",
@@ -378,18 +296,7 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "YGO Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://ygocompare.com/blog/yugioh-black-friday-2026",
@@ -419,18 +326,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 3,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "YGO Compare",
-        "orgName": "YGO Compare",
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://ygocompare.com/blog/yu-gi-oh-rarities-explained",
@@ -460,18 +356,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 2,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "YGO Compare",
-        "orgName": "YGO Compare",
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://ygocompare.com/sealed",
@@ -492,18 +377,7 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "YGO Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://ygocompare.com/sealed/booster-pack",
@@ -528,18 +402,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "YGO Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://ygocompare.com/sealed/tin",
@@ -564,18 +427,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "YGO Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://ygocompare.com/preorders",
@@ -600,18 +452,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 3,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "YGO Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://ygocompare.com/preorders/structure-deck-hero-force-all-foil-edition",
@@ -639,18 +480,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 3,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "YGO Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://ygocompare.com/preorders/glorious-victors",
@@ -678,18 +508,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 5,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "YGO Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://ygocompare.com/tools/deal-finder",
@@ -710,18 +529,7 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "YGO Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://ygocompare.com/tools/is-this-a-good-price",
@@ -746,18 +554,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 5,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "YGO Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://ygocompare.com/tools",
@@ -778,18 +575,7 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "YGO Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://ygocompare.com",
@@ -818,18 +604,7 @@
       ],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 5,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "YGO Compare",
-        "orgName": "YGO Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     },
     {
       "url": "https://ygocompare.com/movers",
@@ -850,18 +625,7 @@
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
-      "sameAs": false,
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "YGO Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
+      "sameAs": false
     }
   ],
   "dupTitles": [
@@ -886,12 +650,5 @@
     "6 of 20 pages carry no Product/ItemList/Article/FAQ schema",
     "4 pages show an answer date older than 3 days",
     "duplicate titles: Yu-Gi-Oh! Booster Box Prices — 599 Stores | YGO Compare"
-  ],
-  "geoScore": 61,
-  "geoNotes": [
-    "10 of 20 pages have no question heading or FAQ to quote",
-    "2 of 2 product pages have no FAQPage",
-    "2 of 2 product answer lines don't name the store (\"$X at Store\")",
-    "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)"
   ]
 }
