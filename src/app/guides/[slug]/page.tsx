@@ -65,11 +65,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       publishedTime: a.date,
       modifiedTime: a.updated ?? a.date,
       authors: [a.author],
-      ...(a.ogImage
-        ? { images: [{ url: `${SITE_URL}${a.ogImage}`, width: 1200, height: 630, alt: a.title }] }
-        : a.hero
-          ? { images: [a.hero.src.startsWith("http") ? a.hero.src : `${SITE_URL}${a.hero.src}`] }
-          : {}),
+      // og:image is the sibling opengraph-image.tsx: a real card or product photo beside the title (2026-12-18).
     }),
   };
 }
