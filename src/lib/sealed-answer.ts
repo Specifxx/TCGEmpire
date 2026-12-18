@@ -76,3 +76,28 @@ export function sealedAnswer(
       : null,
   };
 }
+
+/**
+ * The questions a sealed page answers under its price list (GEO, Bill 18 Dec 2026: "set up for GEO properly"), shown as
+ * plain <details> and sent as FAQPage JSON-LD. Built only from the answer above: same store rows, same rules (never eBay
+ * or Amazon as the cheapest), and a question with no data behind it is left out. Pure.
+ */
+export function sealedFaq(name: string, a: SealedAnswer | null, opts: { preorder: boolean }): { q: string; a: string }[] {
+  if (!a) return [];
+  const place = COUNTRIES[a.market].place;
+  const fmt = (c: number) => formatMoney(c, a.currency);
+  const out: { q: string; a: string }[] = [
+    { q: `Where is the ${name} cheapest right now?`, a: a.sentence },
+  ];
+  if (a.aggregate && a.aggregate.count > 1) {
+    out.push({
+      q: `How much do stores charge for the ${name}?`,
+      a: `From ${fmt(a.aggregate.lowCents)} to ${fmt(a.aggregate.highCents)} across ${a.aggregate.count} ${opts.preorder ? "pre-order" : "in-stock"} offers at the stores we track in ${place}.`,
+    });
+  }
+  out.push({
+    q: "Do these prices include shipping?",
+    a: `No. Each price is the store's own item price in ${a.currency}; postage is added at the store's checkout. eBay and Amazon rows are labelled ads and are never counted as the cheapest.`,
+  });
+  return out;
+}

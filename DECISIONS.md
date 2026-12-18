@@ -28957,3 +28957,12 @@ one-prompt rule. An inline boot marks `<html data-bxl="1">` before paint so CSS 
 `return-card` (ad_seen), event `return_card` on click. Remove (plan W4): under 20 clicks a week network-wide after 14 days.
 The rail's last-viewed first tile (the other half of W4 step 2) is not built here: the rails draw TCGplayer's own tiles, and a
 product the visitor viewed is often not among them.
+
+## GEO: sealed pages answer questions, and the audit scores citability (2026-12-18)
+
+Bill, 18 Dec: "we need to make sure we are set up for GEO properly". Being readable by AI crawlers (the AEO audit) is not the
+same as being worth quoting. `scripts/aeo-audit.ts` now scores GEO apart (`geoScore`): question headings or FAQ on pages,
+FAQPage on product pages, a fresh date, an answer line that names the store, meta descriptions, one brand name in
+og:site_name and Organization, Organization logo, a methodology page, open data, llms.txt links, comparison pages, about and
+contact. The sealed page gets `sealedFaq` (lib/sealed-answer.ts): two or three questions built only from the answer line's
+store rows (never eBay or Amazon as the cheapest), shown as plain `<details>` and sent as FAQPage. `tests/sealed-faq.test.ts`.

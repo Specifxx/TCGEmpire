@@ -16,6 +16,12 @@
  *              "answer line": a price and a date in the first 1,500 characters of the page text.
  *   entity     Organization/WebSite schema with sameAs on the home page, /about and /contact live.
  *   dupes      sampled pages that share a title.
+ *   GEO        (Bill 18 Dec: "set up for GEO properly") what makes a page worth CITING once it is read:
+ *              question-shaped headings with an answer under them (or FAQPage), a freshness date in the
+ *              schema (dateModified/priceValidUntil) or visible, a meta description, og:site_name equal to
+ *              the Organization's name, Organization logo + url, a methodology page, open data (Dataset
+ *              schema or /prices.json), llms.txt with real links, comparison ("vs") pages, and an answer
+ *              sentence that names the store (a citable fact, not just a number). Scored apart as geoScore.
  *
  * Writes aeo-report/<host>.json and aeo-report/summary.md (the job summary). Never fails the job
  * for a finding: it is a scoreboard, not an alarm (AEO thread, 18 Dec 2026).
@@ -228,9 +234,10 @@ function readPage(html: string, url: string, final: string) {
   const afterH1 = h1Text && text.includes(h1Text) ? text.slice(text.indexOf(h1Text) + h1Text.length) : text;
   const top = afterH1.slice(0, 1500);
   let answer: string | null = null;
+  let answerFull = "";
   let answerAge: number | null = null;
   for (const sentence of top.split(/(?<=[.!?])\s+|\s{2,}|·/)) {
-    if (PRICE.test(sentence) && DATE.test(sentence)) { answer = sentence.slice(0, 220); break; }
+    if (PRICE.test(sentence) && DATE.test(sentence)) { answer = sentence.slice(0, 220); answerFull = sentence; break; }
   }
   const dated = DATE.exec(top)?.[0] ?? null;
   if (!answer && dated && PRICE.test(top)) answer = `(price and date near the top, not in one sentence) ${dated}`;
@@ -239,6 +246,10 @@ function readPage(html: string, url: string, final: string) {
     if (d) answerAge = Math.round((Date.now() - d.getTime()) / 86_400_000);
   }
   const t = ld.flatMap(types);
+  const qHeads = [...bodyHtml.matchAll(/<(h[23]|summary|dt)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map((m) => decode(m[2].replace(/<[^>]+>/g, " "))).filter((h) => /\?\s*$/.test(h));
+  const siteName = /<meta[^>]+property="og:site_name"[^>]*content="([^"]*)"/i.exec(head)?.[1] ?? null;
+  const org = ld.find((n) => types(n).includes("Organization"));
+  const fresh = ld.some((n) => n.dateModified || n.priceValidUntil || (n.offers && JSON.stringify(n.offers).includes("priceValidUntil")));
   return {
     url, final, title, description: description ? decode(description) : null, canonical,
     selfCanonical: canonical ? stripSlash(new URL(canonical, final).toString()) === stripSlash(final) : false,
@@ -246,6 +257,11 @@ function readPage(html: string, url: string, final: string) {
     mainStartsAtKb: mainAt > 0 ? Math.round(mainAt / 1024) : null, textChars: text.length,
     priceInHtml: PRICE.test(text), answer, answerAge, ldTypes: [...new Set(t)], ldErrors, schemaProblems: checkSchema(ld),
     sameAs: ld.some((n) => Array.isArray(n.sameAs) && (n.sameAs as unknown[]).length > 0),
+    geo: {
+      qHeads: qHeads.length, faq: t.includes("FAQPage"), freshLd: fresh, metaDesc: !!description && description.length >= 50,
+      siteName: siteName ? decode(siteName) : null, orgName: org?.name ? String(org.name) : null, orgLogo: !!(org?.logo && org?.url),
+      dataset: t.includes("Dataset"), answerNamesStore: !!answerFull && /\d\s+(?:at|from)\s+[A-Za-z0-9]/.test(answerFull),
+    },
   };
 }
 const stripSlash = (u: string) => u.replace(/\/+$/, "");
@@ -316,6 +332,16 @@ async function audit(site: SiteDef) {
   const about = await follow(`${origin}/about`);
   const contact = await follow(`${origin}/contact`);
   out.entity = { about: about.status, contact: contact.status };
+  let methodology = 0;
+  for (const p of ["/methodology", "/how-it-works", "/how-we-compare", "/how-we-pick-stores", "/about/methodology"]) {
+    const m = await get(`${origin}${p}`, pageUA);
+    if (m.status === 200) { methodology = 200; break; }
+    if (m.status >= 300 && m.status < 400 && m.location && new URL(m.location, origin).host === new URL(origin).host) { methodology = (await follow(`${origin}${p}`)).status; if (methodology === 200) break; }
+  }
+  // A site whose /about IS its method page ("How Rip the Box works", where the rates and prices come from) counts too.
+  if (methodology !== 200 && about.status === 200 && /<h1[^>]*>[^<]*how[^<]*works|methodology|where the [a-z ]+ come from|how we (compare|price|pick|check)/i.test(about.body)) methodology = 200;
+  const openData = await get(`${origin}/prices.json`, pageUA);
+  out.geoSite = { methodology, pricesJson: openData.status === 200 && /json/.test(openData.type) ? 200 : openData.status };
 
   const sm = await sitemapUrls(origin, robots.sitemaps);
   const byGroup = new Map<string, string[]>();
@@ -352,6 +378,7 @@ async function audit(site: SiteDef) {
   out.dupTitles = [...titles.entries()].filter(([, n]) => n > 1).map(([t]) => t);
   const homePage = pages[0];
   out.homeSchema = homePage ? { types: homePage.ldTypes, sameAs: homePage.sameAs } : null;
+  (out.geoSite as Record<string, unknown>).vsPages = sm.urls.filter((u) => /-vs-/.test(u)).length;
   return out;
 }
 
@@ -396,9 +423,37 @@ function score(r: Record<string, any>) {
   return { score: Math.round((pts / max) * 100), notes };
 }
 
+// GEO: is what the crawler reads worth quoting? Scored apart from AEO (reachability) so the two don't blur.
+function geoScore(r: Record<string, any>) {
+  if (r.down) return { score: 0, notes: ["site down"] };
+  const notes: string[] = [];
+  let pts = 0, max = 0;
+  const add = (ok: boolean, w: number, note: string) => { max += w; if (ok) pts += w; else notes.push(note); };
+  const pages = ((r.pages ?? []) as any[]).filter((p) => !String(p.title).startsWith("HTTP ") && !p.noindex && p.geo);
+  const home = pages[0];
+  const inner = pages.slice(1);
+  const products = inner.filter((p) => p.ldTypes.includes("Product"));
+  const share = (xs: any[], f: (p: any) => boolean) => (xs.length ? xs.filter(f).length / xs.length : 1);
+  add(share(inner, (p) => p.geo.qHeads > 0 || p.geo.faq) >= 0.6, 15, `${inner.filter((p) => !(p.geo.qHeads > 0 || p.geo.faq)).length} of ${inner.length} pages have no question heading or FAQ to quote`);
+  add(share(products, (p) => p.geo.faq) >= 0.8, 10, `${products.filter((p) => !p.geo.faq).length} of ${products.length} product pages have no FAQPage`);
+  add(share(products, (p) => p.geo.freshLd || (p.answerAge != null && p.answerAge <= 3)) >= 0.8, 10, `${products.filter((p) => !(p.geo.freshLd || (p.answerAge != null && p.answerAge <= 3))).length} of ${products.length} product pages carry no fresh date (schema dateModified/priceValidUntil or a visible date within 3 days)`);
+  add(share(products, (p) => p.geo.answerNamesStore) >= 0.8, 10, `${products.filter((p) => !p.geo.answerNamesStore).length} of ${products.length} product answer lines don't name the store ("$X at Store")`);
+  add(share(inner, (p) => p.geo.metaDesc) >= 0.9, 5, `${inner.filter((p) => !p.geo.metaDesc).length} pages with no meta description of 50+ characters`);
+  add(!!home?.geo.orgLogo, 8, "home Organization has no logo + url");
+  add(!!home?.geo.siteName && !!home?.geo.orgName && home.geo.siteName.toLowerCase() === home.geo.orgName.toLowerCase(), 6, `brand name differs: og:site_name "${home?.geo.siteName ?? "-"}" vs Organization "${home?.geo.orgName ?? "-"}"`);
+  add(!!home?.sameAs, 4, "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)");
+  add(r.geoSite?.methodology === 200, 8, "no methodology page (/methodology or /how-it-works)");
+  add(r.geoSite?.pricesJson === 200 || pages.some((p) => p.geo.dataset), 8, "no open data (/prices.json or Dataset schema)");
+  add(r.llms?.status === 200 && (r.llms?.links ?? 0) >= 10, 6, `llms.txt has ${r.llms?.links ?? 0} links (want 10+)`);
+  add((r.geoSite?.vsPages ?? 0) > 0, 5, "no comparison ('-vs-') pages in the sitemap");
+  add(r.entity?.about === 200 && r.entity?.contact === 200, 5, "about/contact missing");
+  return { score: Math.round((pts / max) * 100), notes };
+}
+
 async function main() {
   mkdirSync(OUT, { recursive: true });
   const rows: string[] = ["| Site | AEO score | Sitemap URLs | llms.txt | Schema types (sample) | Findings |", "|---|---|---|---|---|---|"];
+  const geoRows: string[] = ["| Site | GEO score | GEO findings |", "|---|---|---|"];
   const all: Record<string, unknown>[] = [];
   for (const s of SITES) {
     process.stdout.write(`auditing ${s.origin}\n`);
@@ -407,6 +462,10 @@ async function main() {
     const sc = score(r);
     r.score = sc.score;
     r.notes = sc.notes;
+    const g = geoScore(r);
+    r.geoScore = g.score;
+    r.geoNotes = g.notes;
+    geoRows.push(`| ${new URL(s.origin).host} | ${g.score} | ${g.notes.join("<br>") || "clean"} |`);
     all.push(r);
     writeFileSync(`${OUT}/${new URL(s.origin).host}.json`, JSON.stringify(r, null, 2));
     const t = [...new Set(((r.pages ?? []) as any[]).flatMap((p) => p.ldTypes))].slice(0, 8).join(", ");
@@ -417,7 +476,7 @@ async function main() {
     console.log(`\n## ${r.origin} reach ${JSON.stringify(r.reach)} spoofRefused=${r.spoofRefused ?? "-"} alias=${JSON.stringify(r.alias)} entity=${JSON.stringify(r.entity)} sitemapGroups=${JSON.stringify(r.sitemap?.groups)}`);
     for (const p of (r.pages ?? []) as any[]) console.log(`  ${p.url} | ${p.title} | h1=${p.h1} noindex=${p.noindex} canon=${p.selfCanonical} kb=${p.kb} main@${p.mainStartsAtKb} ld=[${p.ldTypes}] probs=[${p.schemaProblems}] answer=${p.answer ?? "-"} age=${p.answerAge ?? "-"}`);
   }
-  const md = `# AEO audit ${new Date().toISOString().slice(0, 10)}\n\n${rows.join("\n")}\n`;
+  const md = `# AEO audit ${new Date().toISOString().slice(0, 10)}\n\n${rows.join("\n")}\n\n## GEO (worth citing once read)\n\n${geoRows.join("\n")}\n`;
   writeFileSync(`${OUT}/summary.md`, md);
   console.log(md);
 }
