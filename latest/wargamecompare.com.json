@@ -1,6 +1,6 @@
 {
   "origin": "https://wargamecompare.com",
-  "at": "2026-12-18T01:22:43.681Z",
+  "at": "2026-12-18T01:42:30.064Z",
   "home": {
     "status": 200,
     "final": "https://wargamecompare.com/",
@@ -148,7 +148,7 @@
       "h1Text": "Adepta Sororitas: Battle Sisters Squad",
       "kb": 466,
       "mainStartsAtKb": 27,
-      "textChars": 14368,
+      "textChars": 14366,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,

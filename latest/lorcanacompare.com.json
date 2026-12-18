@@ -1,6 +1,6 @@
 {
   "origin": "https://lorcanacompare.com",
-  "at": "2026-12-18T01:21:58.393Z",
+  "at": "2026-12-18T01:41:45.811Z",
   "home": {
     "status": 200,
     "final": "https://lorcanacompare.com/",
@@ -113,7 +113,7 @@
       "h1Text": "Lorcana Card Prices",
       "kb": 241,
       "mainStartsAtKb": 28,
-      "textChars": 5930,
+      "textChars": 5931,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -647,7 +647,7 @@
       "h1Text": "Lorcana Card Prices",
       "kb": 241,
       "mainStartsAtKb": 28,
-      "textChars": 5930,
+      "textChars": 5931,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
