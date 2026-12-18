@@ -333,11 +333,13 @@ async function audit(site: SiteDef) {
   const contact = await follow(`${origin}/contact`);
   out.entity = { about: about.status, contact: contact.status };
   let methodology = 0;
-  for (const p of ["/methodology", "/how-it-works", "/how-we-compare", "/about/methodology"]) {
+  for (const p of ["/methodology", "/how-it-works", "/how-we-compare", "/how-we-pick-stores", "/about/methodology"]) {
     const m = await get(`${origin}${p}`, pageUA);
     if (m.status === 200) { methodology = 200; break; }
     if (m.status >= 300 && m.status < 400 && m.location && new URL(m.location, origin).host === new URL(origin).host) { methodology = (await follow(`${origin}${p}`)).status; if (methodology === 200) break; }
   }
+  // A site whose /about IS its method page ("How Rip the Box works", where the rates and prices come from) counts too.
+  if (methodology !== 200 && about.status === 200 && /<h1[^>]*>[^<]*how[^<]*works|methodology|where the [a-z ]+ come from|how we (compare|price|pick|check)/i.test(about.body)) methodology = 200;
   const openData = await get(`${origin}/prices.json`, pageUA);
   out.geoSite = { methodology, pricesJson: openData.status === 200 && /json/.test(openData.type) ? 200 : openData.status };
 
