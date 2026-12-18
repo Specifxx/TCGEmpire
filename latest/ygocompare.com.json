@@ -1,6 +1,6 @@
 {
   "origin": "https://ygocompare.com",
-  "at": "2026-12-18T01:12:05.618Z",
+  "at": "2026-12-18T01:22:32.042Z",
   "home": {
     "status": 200,
     "final": "https://tcgprices.app/games/yugioh",
@@ -48,6 +48,7 @@
   "sitemap": {
     "urls": 941,
     "files": 1,
+    "status": {},
     "groups": {
       "/card": 665,
       "/sets": 230,
@@ -650,7 +651,7 @@
     ],
     "sameAs": false
   },
-  "score": 48,
+  "score": 52,
   "notes": [
     "robots blocks sampled pages for meta-externalagent (21)",
     "server refuses (UA sent from a runner; a firewall may only refuse impersonators) GPTBot=301, OAI-SearchBot=301, ChatGPT-User=301, ClaudeBot=301, Claude-SearchBot=301, PerplexityBot=301, Perplexity-User=301, Googlebot=301, bingbot=301, Applebot-Extended=301, meta-externalagent=403, DuckAssistBot=301",

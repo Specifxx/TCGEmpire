@@ -1,6 +1,6 @@
 {
   "origin": "https://scentcompare.app",
-  "at": "2026-12-18T01:13:56.664Z",
+  "at": "2026-12-18T01:23:43.456Z",
   "home": {
     "status": 200,
     "final": "https://scentcompare.app/",
@@ -46,6 +46,7 @@
   "sitemap": {
     "urls": 593,
     "files": 3,
+    "status": {},
     "groups": {
       "/product": 300,
       "/notes": 119,
@@ -633,7 +634,7 @@
     ],
     "sameAs": false
   },
-  "score": 72,
+  "score": 74,
   "notes": [
     "scentcompare-pi.vercel.app answers 200 (no redirect)",
     "home schema has no sameAs",

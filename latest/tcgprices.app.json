@@ -1,6 +1,6 @@
 {
   "origin": "https://tcgprices.app",
-  "at": "2026-12-18T01:11:05.270Z",
+  "at": "2026-12-18T01:21:47.576Z",
   "home": {
     "status": 200,
     "final": "https://tcgprices.app/",
@@ -48,6 +48,7 @@
   "sitemap": {
     "urls": 2403,
     "files": 34,
+    "status": {},
     "groups": {
       "/card": 1184,
       "/singles": 374,
@@ -738,7 +739,7 @@
     ],
     "sameAs": true
   },
-  "score": 69,
+  "score": 71,
   "notes": [
     "robots blocks sampled pages for meta-externalagent (2)",
     "tcgprices-sand.vercel.app answers 200 (no redirect)",

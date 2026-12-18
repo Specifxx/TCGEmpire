@@ -1,6 +1,6 @@
 {
   "origin": "https://compareempire.com",
-  "at": "2026-12-18T01:13:21.408Z",
+  "at": "2026-12-18T01:23:20.758Z",
   "home": {
     "status": 200,
     "final": "https://compareempire.com/",
@@ -46,6 +46,7 @@
   "sitemap": {
     "urls": 1892,
     "files": 15,
+    "status": {},
     "groups": {
       "/*/cameras": 171,
       "/*/tvs": 162,
@@ -944,7 +945,7 @@
     ],
     "sameAs": false
   },
-  "score": 63,
+  "score": 66,
   "notes": [
     "robots blocks sampled pages for meta-externalagent (25)",
     "server refuses (UA sent from a runner; a firewall may only refuse impersonators) meta-externalagent=403",

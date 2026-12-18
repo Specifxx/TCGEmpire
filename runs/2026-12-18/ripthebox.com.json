@@ -1,6 +1,6 @@
 {
   "origin": "https://ripthebox.com",
-  "at": "2026-12-18T01:12:58.338Z",
+  "at": "2026-12-18T01:23:05.547Z",
   "home": {
     "status": 200,
     "final": "https://ripthebox.com/",
@@ -46,6 +46,7 @@
   "sitemap": {
     "urls": 15,
     "files": 1,
+    "status": {},
     "groups": {
       "/": 1,
       "/about": 1,
@@ -240,7 +241,7 @@
     "types": [],
     "sameAs": false
   },
-  "score": 71,
+  "score": 73,
   "notes": [
     "llms.txt 404 text/html; charset=utf-8",
     "ripthebox.vercel.app answers 200 (no redirect)",

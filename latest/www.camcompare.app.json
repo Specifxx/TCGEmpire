@@ -1,6 +1,6 @@
 {
   "origin": "https://www.camcompare.app",
-  "at": "2026-12-18T01:14:10.811Z",
+  "at": "2026-12-18T01:23:52.889Z",
   "home": {
     "status": 200,
     "final": "https://www.camcompare.app/",
@@ -46,6 +46,7 @@
   "sitemap": {
     "urls": 2806,
     "files": 1,
+    "status": {},
     "groups": {
       "/compare": 583,
       "/lenses": 526,
@@ -778,7 +779,7 @@
     ],
     "sameAs": false
   },
-  "score": 63,
+  "score": 66,
   "notes": [
     "robots blocks sampled pages for meta-externalagent (25)",
     "home schema has no sameAs",

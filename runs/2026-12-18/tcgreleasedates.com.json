@@ -1,6 +1,6 @@
 {
   "origin": "https://tcgreleasedates.com",
-  "at": "2026-12-18T01:13:05.740Z",
+  "at": "2026-12-18T01:23:10.414Z",
   "home": {
     "status": 200,
     "final": "https://tcgreleasedates.com/",
@@ -46,6 +46,7 @@
   "sitemap": {
     "urls": 214,
     "files": 1,
+    "status": {},
     "groups": {
       "/magic-the-gathering": 27,
       "/riftbound": 17,
@@ -703,7 +704,7 @@
     ],
     "sameAs": false
   },
-  "score": 75,
+  "score": 77,
   "notes": [
     "llms.txt 404 text/html; charset=utf-8",
     "tcgreleasedates.vercel.app answers 200 (no redirect)",

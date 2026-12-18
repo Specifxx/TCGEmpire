@@ -1,6 +1,6 @@
 {
   "origin": "https://brickcompare.app",
-  "at": "2026-12-18T01:12:41.135Z",
+  "at": "2026-12-18T01:22:54.766Z",
   "home": {
     "status": 200,
     "final": "https://brickcompare.app/",
@@ -46,6 +46,7 @@
   "sitemap": {
     "urls": 3180,
     "files": 1,
+    "status": {},
     "groups": {
       "/*/set": 2378,
       "/set": 534,
@@ -665,7 +666,7 @@
     ],
     "sameAs": false
   },
-  "score": 81,
+  "score": 82,
   "notes": [
     "llms.txt 404 text/html; charset=utf-8",
     "no /contact",

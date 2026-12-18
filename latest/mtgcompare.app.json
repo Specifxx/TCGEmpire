@@ -1,6 +1,6 @@
 {
   "origin": "https://mtgcompare.app",
-  "at": "2026-12-18T01:10:26.825Z",
+  "at": "2026-12-18T01:21:17.874Z",
   "home": {
     "status": 200,
     "final": "https://mtgcompare.app/",
@@ -46,6 +46,7 @@
   "sitemap": {
     "urls": 3253,
     "files": 10,
+    "status": {},
     "groups": {
       "/*/p": 2061,
       "/card-prices": 354,
@@ -895,7 +896,7 @@
     ],
     "sameAs": true
   },
-  "score": 75,
+  "score": 77,
   "notes": [
     "5 of 24 pages carry no Product/ItemList/Article/FAQ schema",
     "3 of 6 product pages lack a dated price sentence under the h1",

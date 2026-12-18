@@ -1,6 +1,6 @@
 {
   "origin": "https://wargamecompare.com",
-  "at": "2026-12-18T01:12:21.476Z",
+  "at": "2026-12-18T01:22:43.681Z",
   "home": {
     "status": 200,
     "final": "https://wargamecompare.com/",
@@ -46,6 +46,7 @@
   "sitemap": {
     "urls": 2431,
     "files": 7,
+    "status": {},
     "groups": {
       "/*/p": 1800,
       "/*/faction": 232,
@@ -766,7 +767,7 @@
     ],
     "sameAs": false
   },
-  "score": 50,
+  "score": 54,
   "notes": [
     "robots blocks sampled pages for meta-externalagent (25)",
     "server refuses (UA sent from a runner; a firewall may only refuse impersonators) meta-externalagent=403",

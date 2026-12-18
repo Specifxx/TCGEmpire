@@ -1,6 +1,6 @@
 {
   "origin": "https://dexcompare.io",
-  "at": "2026-12-18T01:10:04.555Z",
+  "at": "2026-12-18T01:21:05.849Z",
   "home": {
     "status": 200,
     "final": "https://dexcompare.io/",
@@ -41,6 +41,7 @@
   "sitemap": {
     "urls": 1851,
     "files": 10,
+    "status": {},
     "groups": {
       "/*/p": 850,
       "/*/sets": 377,
@@ -906,7 +907,7 @@
     ],
     "sameAs": true
   },
-  "score": 76,
+  "score": 78,
   "notes": [
     "5 of 24 pages carry no Product/ItemList/Article/FAQ schema",
     "3 of 3 product pages lack a dated price sentence under the h1",

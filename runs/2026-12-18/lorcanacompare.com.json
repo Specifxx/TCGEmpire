@@ -1,6 +1,6 @@
 {
   "origin": "https://lorcanacompare.com",
-  "at": "2026-12-18T01:11:28.849Z",
+  "at": "2026-12-18T01:21:58.393Z",
   "home": {
     "status": 200,
     "final": "https://lorcanacompare.com/",
@@ -46,6 +46,7 @@
   "sitemap": {
     "urls": 806,
     "files": 1,
+    "status": {},
     "groups": {
       "/card": 642,
       "/cards": 76,
@@ -681,7 +682,7 @@
     ],
     "sameAs": false
   },
-  "score": 58,
+  "score": 61,
   "notes": [
     "robots blocks sampled pages for meta-externalagent (22)",
     "server refuses (UA sent from a runner; a firewall may only refuse impersonators) meta-externalagent=403",

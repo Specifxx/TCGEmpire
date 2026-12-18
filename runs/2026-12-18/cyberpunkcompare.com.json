@@ -1,6 +1,6 @@
 {
   "origin": "https://cyberpunkcompare.com",
-  "at": "2026-12-18T01:11:50.762Z",
+  "at": "2026-12-18T01:22:22.724Z",
   "home": {
     "status": 200,
     "final": "https://cyberpunkcompare.com/",
@@ -46,6 +46,7 @@
   "sitemap": {
     "urls": 231,
     "files": 1,
+    "status": {},
     "groups": {
       "/card": 147,
       "/cards": 20,
@@ -680,7 +681,7 @@
     ],
     "sameAs": false
   },
-  "score": 55,
+  "score": 58,
   "notes": [
     "robots blocks sampled pages for meta-externalagent (22)",
     "server refuses (UA sent from a runner; a firewall may only refuse impersonators) meta-externalagent=403",

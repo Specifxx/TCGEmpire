@@ -1,6 +1,6 @@
 {
   "origin": "https://kaeyoung.com",
-  "at": "2026-12-18T01:13:40.499Z",
+  "at": "2026-12-18T01:23:31.861Z",
   "home": {
     "status": 200,
     "final": "https://kaeyoung.com/",
@@ -46,6 +46,7 @@
   "sitemap": {
     "urls": 458,
     "files": 3,
+    "status": {},
     "groups": {
       "/product": 300,
       "/brands": 49,
@@ -637,7 +638,7 @@
     ],
     "sameAs": false
   },
-  "score": 50,
+  "score": 54,
   "notes": [
     "robots blocks sampled pages for meta-externalagent (21)",
     "server refuses (UA sent from a runner; a firewall may only refuse impersonators) meta-externalagent=403",
