@@ -29015,3 +29015,21 @@ audience the rule would floor them at US$19, cheaper than the group they belong 
 month of Vercel Web Analytics exists, so no page claims visitors they have not had. The keys `small5` and `all9` stay as they
 were because stored orders carry them. `adSiteForOrigin` now drops `www.` on both sides, so FabCompare's www origin is
 accepted. `tests/advertise-packages.test.ts`, `tests/store-spotlight.test.ts`.
+
+## TCGplayer leads: the takeover is TCGplayer only, and tg1 makes the TCGplayer row glow (2026-12-18)
+
+Owner, 18 Dec: "TCG player is our biggest lever … the pop-up ads should be more focused around TCG player … the price rows should be
+more focused on TCG player. Maybe TCG player can have a bit of a glow." The numbers (this site's /admin/earnings tags against Vercel
+buy_click, 1-17 Dec, Rift + Dex + MTG + OP + TCG Prices): TCGplayer A$968 from 3,457 clicks (A$0.28 a click, A$7.20 an order) against
+eBay A$340 from 2,072 (A$0.16, A$2.90). Rift alone is the exception, A$0.32 against A$0.38. Takeover tiles 12-18 Dec, network: TCGplayer
+A$191.56 (14 orders) against eBay A$29.98 (4); on Rift 16-18 Dec, TCGplayer tiles were clicked by 20 of 570 browsers shown, eBay's by 7
+of 513, with paid clickers per arm level (17 against 21). eBay's untagged phone-app sales (about A$40 a day, the "No tag" row) are not
+in any eBay figure above, so an eBay click is worth more than its tags say.
+- The takeover (`SiteTakeover.tsx`) offers TCGplayer only; the 10% holdout stays, so `tko_arm` still reads the pop-up's net effect. A
+  browser that had kept "ebay" is dealt again (`kitArm`).
+- tg1 (`lib/tcg-glow-boot.ts`, `lib/tcg-glow.ts`): one coin `tg1-arm`, `<html data-tg1>` before the first paint. In "glow" a TCGplayer
+  link in a price-list row (`TG1_SURFACES`: table, table_pinned, sealed_row, sealed_pinned, modal, us_row) carries `data-tg1`; CSS rings
+  the button and washes its row (globals.css). Colour only, nothing moves, the Ad tag stays, no "cheapest" claim. Event `rift_tg1`
+  k = arm:seen|buy|paid|tcg; reader lines `tg1` (Dex, MTG, TCG Prices, xp kit) and `rc-tg1`. Goal TCGplayer clicks per visit, guard
+  paid; 19 Dec to 2 Jan, sequential. Ship if TCGplayer clicks rise and paid and buy clicks do not fall; remove otherwise.
+  `tests/tcg-glow.test.ts`.

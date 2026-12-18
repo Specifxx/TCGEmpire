@@ -164,6 +164,12 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // bb1, "open the set" on the card list (owner 18 Dec, same ask; lib/browse-box-boot.ts): under /browse's header, the booster box of
   // the filtered (else featured) set, paid row first (box) vs today's list (off). Coin `bb1-arm`, one event `browse_box` k = "<arm>:<stage>".
   { id: "bb1", area: "revenue", what: "Rift card list (/browse): the set's booster box under the header, paid row first (box) vs today (off)", sites: ["rc"], event: "browse_box", kit: false, arms: ["off", "box"], seen: "seen", goals: ["paid", "buy"], guard: "buy", from: "2026-12-18", to: "2027-01-01", sequential: true },
+  // tg1, the TCGplayer row glow (owner, 2026-12-18: "TCG player is our biggest lever … maybe TCG player can have a bit of a glow").
+  // Dex/MTG/TCG Prices lib/xp.ts: the TCGplayer row of a price list gets a soft blue wash, a left edge and a ring on its button (glow)
+  // vs today (off). TCGplayer clicks decide; paid clicks guard, because eBay's untagged app sales make an eBay click worth more than
+  // its tags say. RiftCompare's twin is rc-tg1 (lib/tcg-glow.ts), its own coin `tg1-arm`, event `rift_tg1` k = "<arm>:<stage>".
+  { id: "tg1", area: "revenue", what: "price lists: the TCGplayer row glows (soft blue wash, left edge, ring on its button) vs today (off)", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["off", "glow"], seen: "seen", goals: ["tcg", "paid", "buy", "ebay"], guard: "paid", from: "2026-12-19", to: "2027-01-01", sequential: true },
+  { id: "rc-tg1", area: "revenue", what: "Rift price lists: the TCGplayer row glows vs today (off)", sites: ["rc"], event: "rift_tg1", kit: false, arms: ["off", "glow"], seen: "seen", goals: ["tcg", "paid", "buy"], guard: "paid", from: "2026-12-19", to: "2027-01-01", sequential: true },
   // RiftCompare's f1 (TCGEmpire #1061, lib/fold-test.ts) had no line here and no countable events until the 17 Dec audit: one event
   // `rift_f1` k = "<arm>:<stage>", seen once a visit, then the visit's first buy and first paid click. Counted from the release that
   // carries it (18 Dec).

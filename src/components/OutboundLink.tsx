@@ -20,6 +20,7 @@ import { isNativeApp, openExternal } from "@/lib/native";
 import { announceBuyClick } from "@/lib/buy-click-event";
 import { tkoArmNow } from "@/lib/takeover-kit";
 import { f1ArmNow, f1Click } from "@/lib/fold-test";
+import { isTcgHref, isTg1Row, tg1Click, tg1Seen } from "@/lib/tcg-glow";
 import { hb1Click } from "@/lib/home-box";
 import { cb1Click } from "@/lib/card-box";
 import { bb1Click } from "@/lib/browse-box";
@@ -256,6 +257,11 @@ export function OutboundLink({
   // general infrastructure. Registering here rather than listing "pages with
   // buy links" somewhere means a new buy surface is covered automatically.
   useEffect(() => registerBuyLink(), []);
+  // tg1 (lib/tcg-glow.ts): a TCGplayer row of a price list. The glow is CSS on <html data-tg1="glow"> (globals.css).
+  const tg1 = isTg1Row(href, surface);
+  useEffect(() => {
+    if (tg1) tg1Seen();
+  }, [tg1]);
 
   function onClick(e: React.MouseEvent<HTMLAnchorElement>) {
     // Before the event, so a consumer reading the flag cannot race the beacon.
@@ -266,6 +272,7 @@ export function OutboundLink({
     barTestClick(e.currentTarget, isPaidLink(href));
     sealedBuyClick(e.currentTarget, isPaidLink(href));
     f1Click(isPaidLink(href));
+    tg1Click(isPaidLink(href), isTcgHref(href));
     hb1Click(isPaidLink(href));
     cb1Click(isPaidLink(href));
     bb1Click(isPaidLink(href));
@@ -334,6 +341,7 @@ export function OutboundLink({
       className={className}
       aria-label={ariaLabel}
       data-ebay={retailer.startsWith("ebay") ? "" : undefined}
+      data-tg1={tg1 ? "" : undefined}
       onClick={onClick}
     >
       {children}

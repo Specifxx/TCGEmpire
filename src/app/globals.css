@@ -374,6 +374,23 @@ html[data-f1="fold"] .f1-rest:not([data-open]) {
   display: none !important;
 }
 
+/* tg1, the TCGplayer row glow A/B (lib/tcg-glow-boot.ts, 19 Dec 2026 to 2 Jan 2027; owner 18 Dec: "maybe TCG player can have a bit
+   of a glow"): in the "glow" arm a TCGplayer buy link in a price list (a[data-tg1]) gets a ring, and its row (<tr> or <li>) a soft blue
+   wash and a blue left edge. Colour and shadow only: nothing moves, the Ad tag stays, no row is called the cheapest. */
+html[data-tg1="glow"] tr:has(a[data-tg1]) > td {
+  background-color: rgba(37, 99, 235, 0.1);
+}
+html[data-tg1="glow"] tr:has(a[data-tg1]) > td:first-child {
+  box-shadow: inset 3px 0 0 rgb(37, 99, 235);
+}
+html[data-tg1="glow"] li:has(> * a[data-tg1], > a[data-tg1]) {
+  background-color: rgba(37, 99, 235, 0.1);
+  box-shadow: inset 3px 0 0 rgb(37, 99, 235);
+}
+html[data-tg1="glow"] a[data-tg1] {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3), 0 0 14px rgba(37, 99, 235, 0.45);
+}
+
 /* The boxes and cases programme's holdout (lib/bx-boot.ts, 2026-12-18): a programme placement (.bx-only) shows only in the "on"
    arm, from the start date; the server HTML is the same for both arms. Keep in step with BX_CSS. */
 html:not([data-bx="on"]) .bx-only {
