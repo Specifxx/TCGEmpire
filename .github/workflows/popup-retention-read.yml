@@ -13,7 +13,7 @@ permissions:
 jobs:
   read:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,6 +23,6 @@ jobs:
         env:
           VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
           VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
-          MODE: probe
-          SITES: dexcompare
+          MODE: full
+          SITES: riftcompare,mtgcompare,dexcompare,opcompare,tcgprices,lorcana-compare,gundam-compare,cyberpunkcompare,kaeyoung,scentcompare,compareempiretake2,brickcompare,ripthebox,tcgreleasedates
         run: node scripts/popup-retention-read.mjs
