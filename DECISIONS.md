@@ -29096,3 +29096,7 @@ DexCompare, MTG Compare, OP Compare and TCG Prices.
 - Cards worth at least `FEATURE_FLOOR_CENTS.US.card` on either day, moves of 10% or more, rises over +300% and falls past -80%
   left out as data errors; top 10 each way. An edition with fewer than 6 moves either way is `noindex` and out of the sitemap.
   The copy never calls it daily or today's (`tests/movers-most-searched.test.ts`). URLs are frozen once live.
+- The two weekly emails carry it (same day, no new sends, inside the Brevo and service caps): the sister digest adds one
+  "This week's winners & losers" line under the drops for DexCompare and MTG Compare (`/<region>/winners-losers`) and TCG Prices
+  (`/hot-100`, its weekly post) (`winnersBlock`); TCG Price Drops adds one line of links, RiftCompare's post always plus each of
+  those flagships whose drops are in the issue (`winnersLinks`). Own pages only, utm tagged. `tests/winners-email.test.ts`.
