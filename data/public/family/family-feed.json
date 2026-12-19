@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-18T15:22:22.366Z",
+ "generatedAt": "2026-12-19T00:04:43.298Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -442,9 +442,9 @@
    "currency": "GBP",
    "store": "Mox in the Hole",
    "image": "https://cdn.shopify.com/s/files/1/0550/7248/9648/files/888360.png?v=1785491167",
-   "refCents": 2799,
+   "refCents": 2900,
    "refLabel": "median store price",
-   "savingPct": 36
+   "savingPct": 38
   },
   {
    "kind": "deal",
@@ -484,9 +484,9 @@
    "currency": "GBP",
    "store": "Roll N Play",
    "image": "https://cdn.shopify.com/s/files/1/0909/8297/3773/files/lol_riftbound-s5-render-boosterbox-front.png?v=1790750195",
-   "refCents": 10250,
+   "refCents": 10500,
    "refLabel": "median store price",
-   "savingPct": 27
+   "savingPct": 29
   },
   {
    "kind": "deal",
@@ -508,10 +508,10 @@
    "region": "US",
    "title": "Riftbound Legacy Booster Box",
    "url": "https://riftcompare.com/legacy-preorders",
-   "cents": 12999,
+   "cents": 11999,
    "currency": "USD",
-   "store": "The Castle Games",
-   "image": "https://cdn.shopify.com/s/files/1/0535/3481/8457/files/1000014019.jpg?v=1792875571",
+   "store": "VGMX",
+   "image": "https://cdn.shopify.com/s/files/1/0730/0163/2058/files/RB06BD01.jpg?v=1795820434",
    "releaseDate": "2027-01-29"
   },
   {
