@@ -60,7 +60,8 @@ const MERGED: Array<[string, string]> = [
 ];
 
 const pick = (process.env.SITES ?? "").split(",").map((s) => s.trim()).filter(Boolean);
-const SITES = pick.length ? ALL.filter((o) => pick.some((p) => o.includes(p))) : ALL;
+const ORIGINS = (process.env.ORIGINS ?? "").split(",").map((s) => s.trim()).filter(Boolean); // a local test server
+const SITES = ORIGINS.length ? ORIGINS : pick.length ? ALL.filter((o) => pick.some((p) => o.includes(p))) : ALL;
 const PAGES = Number(process.env.PAGES ?? 18);
 const PARALLEL = Number(process.env.PARALLEL ?? 3);
 const CLICKS_PER_PAGE = Number(process.env.CLICKS ?? 4);
@@ -134,31 +135,32 @@ const INIT = `
 `;
 
 /** Every anchor on the page now, with where it sits (dialog, aside, fixed bar) so a leak can be found again. */
-async function anchors(page: Page): Promise<Array<{ href: string; where: string; text: string }>> {
-  return page.evaluate(() => {
-    const out: Array<{ href: string; where: string; text: string }> = [];
-    const where = (el: Element): string => {
-      const d = el.closest("dialog,[role=dialog],[aria-modal=true]");
-      if (d) return "dialog";
-      const a = el.closest("aside");
-      if (a) return "aside";
-      let n: Element | null = el;
-      while (n && n !== document.body) {
-        const pos = getComputedStyle(n).position;
-        if (pos === "fixed" || pos === "sticky") return "fixed";
-        n = n.parentElement;
-      }
-      return el.closest("footer") ? "footer" : el.closest("header,nav") ? "header" : "main";
-    };
-    for (const a of Array.from(document.querySelectorAll("a[href]"))) {
-      const href = (a as HTMLAnchorElement).href;
-      if (!href || href.startsWith("javascript:")) continue;
-      out.push({ href, where: where(a), text: (a.textContent ?? "").trim().replace(/\s+/g, " ").slice(0, 60) });
+// A string, not a function: tsx keeps function names with a __name helper the page does not have.
+const ANCHORS_JS = `(() => {
+  const out = [];
+  const where = (el) => {
+    if (el.closest("dialog,[role=dialog],[aria-modal=true]")) return "dialog";
+    if (el.closest("aside")) return "aside";
+    let n = el;
+    while (n && n !== document.body) {
+      const pos = getComputedStyle(n).position;
+      if (pos === "fixed" || pos === "sticky") return "fixed";
+      n = n.parentElement;
     }
-    const opened = (window as unknown as { __opened?: string[] }).__opened ?? [];
-    for (const u of opened) out.push({ href: new URL(u, location.href).toString(), where: "window.open", text: "" });
-    return out;
-  });
+    return el.closest("footer") ? "footer" : el.closest("header,nav") ? "header" : "main";
+  };
+  for (const a of Array.from(document.querySelectorAll("a[href]"))) {
+    const href = a.href;
+    if (!href || href.startsWith("javascript:")) continue;
+    out.push({ href, where: where(a), text: (a.textContent || "").trim().replace(/\\s+/g, " ").slice(0, 60) });
+  }
+  for (const u of (window.__opened || [])) out.push({ href: new URL(u, location.href).toString(), where: "window.open", text: "" });
+  return out;
+})()`;
+
+/** Every anchor on the page now, with where it sits (dialog, aside, fixed bar) so a leak can be found again. */
+async function anchors(page: Page): Promise<Array<{ href: string; where: string; text: string }>> {
+  return (await page.evaluate(ANCHORS_JS)) as Array<{ href: string; where: string; text: string }>;
 }
 
 async function settle(page: Page) {
@@ -217,7 +219,7 @@ async function clickTest(page: Page, origin: URL, res: SiteResult, url: string) 
     if (r.isNavigationRequest() && r.frame() === page.mainFrame()) return route.abort();
     return route.continue();
   });
-  await page.evaluate(() => { (window as unknown as { __audit: boolean }).__audit = true; });
+  await page.evaluate("window.__audit = true");
   for (const h of candidates) {
     const href = await h.evaluate((a) => (a as HTMLAnchorElement).href).catch(() => "");
     const seen: string[] = [];
@@ -237,7 +239,7 @@ async function clickTest(page: Page, origin: URL, res: SiteResult, url: string) 
       for (const n of seen) res.clicks.events[n] = (res.clicks.events[n] ?? 0) + 1;
     } else if (res.clicks.untracked.length < 15) res.clicks.untracked.push({ href: href.slice(0, 160), page: url });
   }
-  await page.evaluate(() => { (window as unknown as { __audit: boolean }).__audit = false; }).catch(() => {});
+  await page.evaluate("window.__audit = false").catch(() => {});
   await page.unroute("**/*").catch(() => {});
 }
 
@@ -467,7 +469,7 @@ function summary(results: SiteResult[], merged: string[]): string {
 }
 
 async function main() {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
   const results: SiteResult[] = new Array(SITES.length);
   let next = 0;
   await Promise.all(
@@ -482,7 +484,7 @@ async function main() {
     }),
   );
   await browser.close();
-  const merged = await mergedCheck();
+  const merged = ORIGINS.length ? [] : await mergedCheck();
   const md = summary(results, merged);
   console.log(`\n${md}`);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${md}\n`);
