@@ -202,6 +202,18 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // the paid rows, "Case of 6: $X at TCGplayer (≈ $Y a box)" with its buy button (line) vs today (off, the 17 Dec case link stays).
   // Starts 2 Jan, after f1 and k1 end on 31 Dec. Paid clicks decide, buy guards, case clicks are the second metric.
   { id: "cm1", area: "revenue", what: 'box price lists + quick views: "Case of N: $X at TCGplayer (≈ $Y a box)" line under the paid rows (line) vs today (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "line"], seen: "seen", goals: ["paid", "buy", "tcg"], guard: "buy", from: "2027-01-02", to: "2027-01-15", sequential: true },
+  // pb1, the deals bubble against the pop-up on PHONES (owner, 2026-12-19: "a little bubble in the bottom left ... TCG player deals ...
+  // the three dots and then dismiss ... it's either the pop-up ads or that ... do it on our flagship websites"; lib/deals-bubble.ts,
+  // the same file on all four sites). A phone the takeover's holdout did not take is dealt "popup" (the toned-down k3 takeover, the
+  // control) or "bubble" (no pop-up; a bottom-left "TCGplayer deals" pill from the visit's 2nd page that opens a sheet of TCGplayer's
+  // sealed deals, ⋮ to hide it). Exposure: the visit's 2nd page on a phone (the first page either format may use). Paid clicks decide
+  // (the money), buy guards (the pop-up took about a third of other buy clicks on Dex), deep (a 3rd page) and back (a later day within
+  // 14 days, read 16 Jan) are the retention answer: a bubble that holds paid clicks level and raises back or deep is the "less
+  // intrusive and still works" result the owner asked about, called by hand from these numbers even when paid alone is a tie. Kit
+  // sites pooled (Dex, MTG, TCG Prices: xp pb1); RiftCompare's twin event `rift_pb1` (lib/pb1.ts). How the bubble is used: event
+  // `bubble` {k: shown|open|click|close|dismiss}.
+  { id: "pb1", area: "revenue", what: "phones: deals bubble bottom-left (bubble) vs the toned-down pop-up (popup)", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["popup", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-20", to: "2027-01-02", sequential: true },
+  { id: "rc-pb1", area: "revenue", what: "Rift phones: deals bubble bottom-left (bubble) vs the toned-down pop-up (popup)", sites: ["rc"], event: "rift_pb1", kit: false, arms: ["popup", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-20", to: "2027-01-02", sequential: true },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 
