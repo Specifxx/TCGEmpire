@@ -60,6 +60,9 @@ export const SISTER_PREMIUM_SITES: PremiumSite[] = [
   // TCG Release Dates and Rip the Box (2026-12-19, owner: "integrate our new websites into the premium and account ecosystem"): sign-in and
   // Premium (no pop-ups for members) on the one shared account. They keep no alerts or watches of their own, so like Compare Empire they
   // are sign-in-only sites (SIGN_IN_ONLY_BRANDS, quiet emails).
+  // FigureCompare (2026-12-19, owner: Premium and accounts on the new and smaller sites): sign-in and Premium (no pop-ups for members). Its
+  // alerts stay in the shared alert service as before; the sign-in email is quiet (never names RiftCompare), from its alert-site entry.
+  { key: "figure", name: "FigureCompare", url: "https://figurecompare.com", oldHosts: ["www.figurecompare.com"] },
   { key: "trd", name: "TCG Release Dates", url: "https://tcgreleasedates.com", oldHosts: ["www.tcgreleasedates.com"] },
   { key: "rtb", name: "Rip the Box", url: "https://ripthebox.com", oldHosts: ["www.ripthebox.com"] },
 ];
