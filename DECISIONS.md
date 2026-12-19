@@ -29105,3 +29105,23 @@ websites ... make sure like it's pretty beautiful."
   (Rift, own coin `pb1-arm`, event `rift_pb1`). Bubble events: `bubble` {k: shown|open|close|click|dismiss|empty, v}.
 - **Ship rule.** Bubble wins if paid clicks per exposed visitor hold or rise and buy, deep and back do not fall: then the bubble
   replaces the pop-up on phones. Otherwise the pop-up stays and the bubble is removed.
+
+## 2026-12-19: AI shopping agents get our page or our tagged links, never a bare store link (owner)
+
+Owner, 19 Dec: "people are going to start getting AI to do their shopping for them ... if they use AI to do shopping for them, it
+goes to Rift Compare and they still have a tracked link."
+
+- **How agents shop now (web research, 19 Dec).** ChatGPT, Claude, Perplexity and Gemini read our server HTML (search fetchers run
+  no JavaScript) and our machine files, then hand the person a link. OpenAI retired Instant Checkout in March 2026 and ChatGPT
+  stopped adding UTM tags to cited links in October; Google's UCP checks out inside Gemini/AI Mode for Merchant Center merchants
+  only; eBay's user agreement bans unapproved buy-for-me agents from 20 Feb 2026. So for a comparison site the click still goes
+  through a link the agent read on our page, and that link must be our tagged one or our own page.
+- **The leak, fixed.** `/api/v1/sealed.json` handed out each store's own URL (untagged). Every listing `url` and the group's new
+  `page` are now our product page (`lib/public-sealed.ts`). A tagged store link is never put in a machine feed: links others pass
+  on open our page (the 18 Dec shared-link rule, EPN Network Agreement 3.C). `/api/v1/card/<id>/listings.json` already returned
+  tagged `buyHref`s before this; left as is and raised with the owner.
+- **llms.txt** has a "For AI shopping agents" section: send the buyer to the product page or a buy link on it, keep links
+  unchanged, the commission is disclosed. The same section is on DexCompare, MTG Compare, TCG Prices and OP Compare.
+- **Measured weekly.** `scripts/aeo-audit.ts` counts, per sampled page, the eBay/TCGplayer/Amazon buy links an agent reading the
+  HTML sees and how many carry our tag (`scripts/agent-links.ts`); `aeo-report/latest/summary.md` gains a "Buy links an AI
+  shopping agent would hand out" table. It is not part of the AEO score. `tests/agent-links.test.ts`.
