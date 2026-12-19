@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-19T14:31:48.193Z",
+ "generatedAt": "2026-12-19T23:09:54.481Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -280,7 +280,7 @@
    "currency": "EUR",
    "store": "SpellNexus",
    "image": "https://cdn.shopify.com/s/files/1/1048/0061/6789/files/RiftboundUnleashedChampionDeckViEnglish.png?v=1795695922",
-   "refCents": 2295,
+   "refCents": 2299,
    "refLabel": "median store price",
    "savingPct": 39
   },
@@ -478,20 +478,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "UK",
-   "title": "Riftbound Radiance Booster Box",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Booster%20Box",
-   "cents": 7500,
-   "currency": "GBP",
-   "store": "Roll N Play",
-   "image": "https://cdn.shopify.com/s/files/1/0909/8297/3773/files/lol_riftbound-s5-render-boosterbox-front.png?v=1790750195",
-   "refCents": 10250,
-   "refLabel": "median store price",
-   "savingPct": 27
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
    "title": "Riftbound Unleashed Champion Deck (Vi)",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Unleashed%20Champion%20Deck%20(Vi)",
    "cents": 1495,
@@ -503,6 +489,20 @@
    "savingPct": 25
   },
   {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "UK",
+   "title": "Riftbound Radiance Booster Box",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Booster%20Box",
+   "cents": 7500,
+   "currency": "GBP",
+   "store": "Roll N Play",
+   "image": "https://cdn.shopify.com/s/files/1/0909/8297/3773/files/lol_riftbound-s5-render-boosterbox-front.png?v=1790750195",
+   "refCents": 9999,
+   "refLabel": "median store price",
+   "savingPct": 25
+  },
+  {
    "kind": "preorder",
    "cluster": "cards",
    "region": "US",
@@ -510,8 +510,8 @@
    "url": "https://riftcompare.com/legacy-preorders",
    "cents": 11999,
    "currency": "USD",
-   "store": "VGMX",
-   "image": "https://cdn.shopify.com/s/files/1/0730/0163/2058/files/RB06BD01.jpg?v=1795820434",
+   "store": "Blue Mist",
+   "image": "https://cdn.shopify.com/s/files/1/0624/1782/9948/files/RiftboundLeagueofLegendsTCGLegacy_BoosterBox_Front.webp?v=1786509781",
    "releaseDate": "2027-01-29"
   },
   {
