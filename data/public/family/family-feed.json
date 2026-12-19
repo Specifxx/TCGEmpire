@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-19T00:04:43.298Z",
+ "generatedAt": "2026-12-19T14:31:48.193Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -158,7 +158,7 @@
    "currency": "CAD",
    "store": "Let's Play! Cards and Games",
    "image": "https://cdn.shopify.com/s/files/1/0327/1016/4618/files/raw_6d171276-5129-4dca-8c31-f68a469fb880.png?v=1770835313",
-   "refCents": 4149,
+   "refCents": 4153,
    "refLabel": "median store price",
    "savingPct": 45
   },
@@ -266,7 +266,7 @@
    "currency": "EUR",
    "store": "La Gilda di Busto",
    "image": "https://cdn.shopify.com/s/files/1/0663/5736/2928/files/booster_display_24x_cd443aa4-5b6b-4fff-8ac0-9b548566178f.png?v=1744471069",
-   "refCents": 24995,
+   "refCents": 24997,
    "refLabel": "median store price",
    "savingPct": 40
   },
@@ -346,7 +346,7 @@
    "region": "SG",
    "title": "Riftbound Legacy Booster Box",
    "url": "https://riftcompare.com/legacy-preorders",
-   "cents": 20000,
+   "cents": 18000,
    "currency": "SGD",
    "store": "Brints Collectibles",
    "image": "https://cdn.shopify.com/s/files/1/0795/3648/8727/files/riftbound-legacy-booster-display.webp?v=1793017491",
@@ -438,11 +438,11 @@
    "region": "UK",
    "title": "Riftbound Vendetta Showdown Decks",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Vendetta%20Showdown%20Decks",
-   "cents": 1800,
+   "cents": 1999,
    "currency": "GBP",
-   "store": "Mox in the Hole",
-   "image": "https://cdn.shopify.com/s/files/1/0550/7248/9648/files/888360.png?v=1785491167",
-   "refCents": 2900,
+   "store": "Topaz Cards",
+   "image": "https://static1.squarespace.com/static/68dadc42bea8106d8005c8d1/68dadf39d876c342feea6c5c/69bfc85857b74522852cc5f8/1793889822673/",
+   "refCents": 3250,
    "refLabel": "median store price",
    "savingPct": 38
   },
@@ -484,9 +484,9 @@
    "currency": "GBP",
    "store": "Roll N Play",
    "image": "https://cdn.shopify.com/s/files/1/0909/8297/3773/files/lol_riftbound-s5-render-boosterbox-front.png?v=1790750195",
-   "refCents": 10500,
+   "refCents": 10250,
    "refLabel": "median store price",
-   "savingPct": 29
+   "savingPct": 27
   },
   {
    "kind": "deal",
