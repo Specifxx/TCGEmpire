@@ -1,0 +1,23 @@
+name: New sites analytics read (read-only, counts only)
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/project-thread-q45dfu"]
+    paths: [".github/workflows/new-sites-read.yml", "scripts/new-sites-read.mjs"]
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Read
+        env:
+          VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+          SITES: swucompare,fabcompare,tcgreleasedates,ripthebox
+        run: node scripts/new-sites-read.mjs
