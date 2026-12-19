@@ -1,6 +1,6 @@
 {
   "origin": "https://www.camcompare.app",
-  "at": "2026-12-19T00:44:41.819Z",
+  "at": "2026-12-19T07:26:52.274Z",
   "home": {
     "status": 200,
     "final": "https://www.camcompare.app/",
@@ -49,13 +49,13 @@
     "vsPages": 592
   },
   "sitemap": {
-    "urls": 2839,
+    "urls": 2853,
     "files": 1,
     "status": {},
     "groups": {
       "/compare": 589,
       "/lenses": 529,
-      "/*/lenses": 506,
+      "/*/lenses": 520,
       "/cameras": 365,
       "/*/cameras": 318,
       "/*/accessories": 117,
@@ -127,9 +127,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Camera & lens prices, compared. Best deals first.",
-      "kb": 582,
+      "kb": 587,
       "mainStartsAtKb": 41,
-      "textChars": 11170,
+      "textChars": 11196,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -143,6 +143,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 13,
+        "tagged": 13,
+        "ebay": [
+          13,
+          13
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 4,
         "faq": true,
@@ -178,6 +195,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 2,
         "faq": false,
@@ -213,6 +247,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 2,
         "faq": false,
@@ -248,6 +299,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 2,
         "faq": false,
@@ -270,9 +338,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Lenses",
-      "kb": 1191,
+      "kb": 1192,
       "mainStartsAtKb": 41,
-      "textChars": 51611,
+      "textChars": 51834,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -283,6 +351,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -324,6 +409,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 10,
+        "tagged": 10,
+        "ebay": [
+          10,
+          10
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -359,6 +461,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          5,
+          5
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -381,9 +500,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Lenses",
-      "kb": 1171,
+      "kb": 1172,
       "mainStartsAtKb": 41,
-      "textChars": 45864,
+      "textChars": 46037,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -394,6 +513,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -435,6 +571,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 8,
+        "tagged": 8,
+        "ebay": [
+          8,
+          8
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -448,21 +601,21 @@
       }
     },
     {
-      "url": "https://www.camcompare.app/au/lenses/panasonic-lumix-s-24mm-f1-8",
-      "final": "https://www.camcompare.app/au/lenses/panasonic-lumix-s-24mm-f1-8",
-      "title": "Panasonic Lumix S 24mm F1.8 price AU | CamCompare",
-      "description": "Panasonic Lumix S 24mm F1.8 price in Australia: new from A$1,499 at 2 stores. 24mm f/1.8 full frame lens for L-Mount. Specs and price history.",
-      "canonical": "https://www.camcompare.app/au/lenses/panasonic-lumix-s-24mm-f1-8",
+      "url": "https://www.camcompare.app/au/lenses/canon-rf-14-35mm-f4l-is-usm",
+      "final": "https://www.camcompare.app/au/lenses/canon-rf-14-35mm-f4l-is-usm",
+      "title": "Canon RF 14-35mm F4L IS USM price AU | CamCompare",
+      "description": "Canon RF 14-35mm F4L IS USM price in Australia: new from A$1,945 at 4 stores. 14–35mm f/4 full frame lens for Canon RF. Specs and price history.",
+      "canonical": "https://www.camcompare.app/au/lenses/canon-rf-14-35mm-f4l-is-usm",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Panasonic Lumix S 24mm F1.8",
-      "kb": 306,
+      "h1Text": "Canon RF 14-35mm F4L IS USM",
+      "kb": 318,
       "mainStartsAtKb": 40,
-      "textChars": 8180,
+      "textChars": 8273,
       "priceInHtml": true,
-      "answer": " New A$1,063 as of 2026-12-18 20:56 UTC Buy on Amazon → at Amazon.com.au Paid link Camera House Best price i New ",
-      "answerAge": 1,
+      "answer": " New A$1,910.90 as of 2026-12-19 01:39 UTC Buy on Amazon → at Amazon.com.au Paid link All 5 New 4 Used & second-hand 1 Camera Electronic Best price i New ",
+      "answerAge": 0,
       "ldTypes": [
         "Product",
         "Brand",
@@ -476,13 +629,30 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 10,
+        "tagged": 10,
+        "ebay": [
+          9,
+          9
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
         "freshLd": true,
         "metaDesc": true,
         "siteName": "CamCompare",
-        "orgName": "Camera House",
+        "orgName": "Camera Electronic",
         "orgLogo": false,
         "dataset": false,
         "answerNamesStore": false
@@ -498,9 +668,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Cameras",
-      "kb": 970,
+      "kb": 971,
       "mainStartsAtKb": 41,
-      "textChars": 37603,
+      "textChars": 37733,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -511,6 +681,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -535,7 +722,7 @@
       "h1Text": "Fujifilm X-S20",
       "kb": 477,
       "mainStartsAtKb": 39,
-      "textChars": 14956,
+      "textChars": 14977,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -552,6 +739,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 10,
+        "tagged": 10,
+        "ebay": [
+          10,
+          10
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -576,7 +780,7 @@
       "h1Text": "Fujifilm X-T3",
       "kb": 449,
       "mainStartsAtKb": 39,
-      "textChars": 13952,
+      "textChars": 13970,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -593,6 +797,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 11,
+        "tagged": 11,
+        "ebay": [
+          11,
+          11
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -617,7 +838,7 @@
       "h1Text": "Cameras",
       "kb": 951,
       "mainStartsAtKb": 41,
-      "textChars": 32312,
+      "textChars": 32345,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -628,6 +849,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -643,16 +881,16 @@
     {
       "url": "https://www.camcompare.app/eu/cameras/sensor/micro-four-thirds",
       "final": "https://www.camcompare.app/eu/cameras/sensor/micro-four-thirds",
-      "title": "Micro Four Thirds cameras: 13 models from €905.19 (EU prices) | CamCompare",
-      "description": "13 Micro Four Thirds cameras with today's new and used prices at the stores we track in Europe, cheapest first. Cameras with a 17.3 × 13 mm sensor: compact bodies and lenses, strong stabilisation.",
+      "title": "Micro Four Thirds cameras: 14 models from €905.19 (EU prices) | CamCompare",
+      "description": "14 Micro Four Thirds cameras with today's new and used prices at the stores we track in Europe, cheapest first. Cameras with a 17.3 × 13 mm sensor: compact bodies and lenses, strong stabilisation.",
       "canonical": "https://www.camcompare.app/eu/cameras/sensor/micro-four-thirds",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Micro Four Thirds cameras : prices at Europe stores",
-      "kb": 159,
+      "kb": 163,
       "mainStartsAtKb": 43,
-      "textChars": 1745,
+      "textChars": 1876,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -663,6 +901,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -685,12 +940,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Sony α6700",
-      "kb": 480,
+      "kb": 481,
       "mainStartsAtKb": 40,
-      "textChars": 14707,
+      "textChars": 14771,
       "priceInHtml": true,
-      "answer": " New A$1,953 as of 2026-12-18 20:56 UTC Buy on Amazon → at Amazon.com.au Paid link All 9 New 8 Used & second-hand 1 Kits 2 Camera Electronic Best price i New ",
-      "answerAge": 1,
+      "answer": " New A$1,955 as of 2026-12-19 01:39 UTC Buy on Amazon → at Amazon.com.au Paid link All 9 New 8 Used & second-hand 1 Kits 2 Camera Electronic Best price i New ",
+      "answerAge": 0,
       "ldTypes": [
         "Product",
         "Brand",
@@ -704,6 +959,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 8,
+        "tagged": 8,
+        "ebay": [
+          7,
+          7
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -730,12 +1002,29 @@
       "mainStartsAtKb": 39,
       "textChars": 2763,
       "priceInHtml": true,
-      "answer": "(price and date near the top, not in one sentence) 18 Dec 2026",
-      "answerAge": 1,
+      "answer": "(price and date near the top, not in one sentence) 19 Dec 2026",
+      "answerAge": 0,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -760,14 +1049,31 @@
       "h1Text": "Camera accessories in Australia",
       "kb": 129,
       "mainStartsAtKb": 40,
-      "textChars": 2979,
+      "textChars": 2982,
       "priceInHtml": true,
-      "answer": "(price and date near the top, not in one sentence) 18 Dec 2026",
-      "answerAge": 1,
+      "answer": "(price and date near the top, not in one sentence) 19 Dec 2026",
+      "answerAge": 0,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -784,15 +1090,15 @@
       "url": "https://www.camcompare.app/au/accessories/bags",
       "final": "https://www.camcompare.app/au/accessories/bags",
       "title": "Bag price comparison Australia | CamCompare",
-      "description": "433 bags & cases listings at camera shops in Australia, cheapest first. Filter by brand and the camera it fits.",
+      "description": "435 bags & cases listings at camera shops in Australia, cheapest first. Filter by brand and the camera it fits.",
       "canonical": "https://www.camcompare.app/au/accessories/bags",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Bags & cases in Australia",
-      "kb": 567,
+      "kb": 568,
       "mainStartsAtKb": 40,
-      "textChars": 16403,
+      "textChars": 16270,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -803,6 +1109,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -835,6 +1158,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -870,6 +1210,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -905,6 +1262,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -937,6 +1311,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -959,9 +1350,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Nikon Z",
-      "kb": 554,
+      "kb": 555,
       "mainStartsAtKb": 42,
-      "textChars": 12699,
+      "textChars": 12736,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -972,6 +1363,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -996,7 +1404,7 @@
       "h1Text": "Micro Four Thirds",
       "kb": 535,
       "mainStartsAtKb": 42,
-      "textChars": 13757,
+      "textChars": 13771,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1007,6 +1415,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -1044,5 +1469,10 @@
     "6 of 6 product answer lines don't name the store (\"$X at Store\")",
     "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)",
     "no open data (/prices.json or Dataset schema)"
-  ]
+  ],
+  "agentLinks": {
+    "total": 76,
+    "tagged": 76,
+    "pct": 100
+  }
 }

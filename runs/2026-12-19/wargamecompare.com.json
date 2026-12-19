@@ -1,6 +1,6 @@
 {
   "origin": "https://wargamecompare.com",
-  "at": "2026-12-19T00:43:22.156Z",
+  "at": "2026-12-19T07:25:42.488Z",
   "home": {
     "status": 200,
     "final": "https://wargamecompare.com/",
@@ -140,6 +140,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 5,
         "faq": true,
@@ -162,7 +179,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Adepta Sororitas: Battle Sisters Squad",
-      "kb": 460,
+      "kb": 461,
       "mainStartsAtKb": 27,
       "textChars": 13969,
       "priceInHtml": true,
@@ -180,6 +197,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 4,
+        "tagged": 4,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -220,6 +254,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 3,
+        "tagged": 3,
+        "ebay": [
+          3,
+          3
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -242,7 +293,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Chaos Black Spray",
-      "kb": 274,
+      "kb": 275,
       "mainStartsAtKb": 27,
       "textChars": 6444,
       "priceInHtml": true,
@@ -260,6 +311,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 3,
+        "tagged": 3,
+        "ebay": [
+          3,
+          3
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -297,6 +365,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -334,6 +419,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -356,7 +458,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Black Templars prices in Canada",
-      "kb": 204,
+      "kb": 205,
       "mainStartsAtKb": 28,
       "textChars": 2170,
       "priceInHtml": true,
@@ -371,6 +473,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -406,6 +525,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -443,6 +579,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -480,6 +633,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -517,6 +687,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -554,6 +741,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -591,6 +795,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -613,7 +834,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Starter sets: prices in the US",
-      "kb": 193,
+      "kb": 194,
       "mainStartsAtKb": 28,
       "textChars": 2007,
       "priceInHtml": true,
@@ -628,6 +849,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -665,6 +903,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -687,7 +942,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Combat Patrols & Spearheads: prices in Canada",
-      "kb": 520,
+      "kb": 521,
       "mainStartsAtKb": 28,
       "textChars": 14239,
       "priceInHtml": true,
@@ -702,6 +957,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -737,6 +1009,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -775,6 +1064,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -813,6 +1119,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -848,6 +1171,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -883,6 +1223,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -918,6 +1275,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -953,6 +1327,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -988,6 +1379,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -1023,6 +1431,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -1063,5 +1488,10 @@
     "3 of 3 product answer lines don't name the store (\"$X at Store\")",
     "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)",
     "no open data (/prices.json or Dataset schema)"
-  ]
+  ],
+  "agentLinks": {
+    "total": 32,
+    "tagged": 32,
+    "pct": 100
+  }
 }

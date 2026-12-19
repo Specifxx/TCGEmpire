@@ -1,6 +1,6 @@
 {
   "origin": "https://ygocompare.com",
-  "at": "2026-12-19T00:42:48.305Z",
+  "at": "2026-12-19T07:25:11.753Z",
   "home": {
     "status": 200,
     "final": "https://ygocompare.com/",
@@ -80,8 +80,8 @@
     {
       "url": "https://ygocompare.com/",
       "final": "https://ygocompare.com/",
-      "title": "Yu-Gi-Oh! Booster Box Prices — 599 Stores | YGO Compare",
-      "description": "YGOCompare: compare Yu-Gi-Oh! booster box, tin and structure deck prices across TCGplayer, eBay, Amazon and 599 stores. Cheapest in stock first, updated daily.",
+      "title": "Yu-Gi-Oh! Booster Box Prices — 611 Stores | YGO Compare",
+      "description": "YGOCompare: compare Yu-Gi-Oh! booster box, tin and structure deck prices across TCGplayer, eBay, Amazon and 611 stores. Cheapest in stock first, updated daily.",
       "canonical": "https://ygocompare.com",
       "selfCanonical": true,
       "noindex": false,
@@ -89,7 +89,7 @@
       "h1Text": "Yu-Gi-Oh! Booster Box Prices",
       "kb": 278,
       "mainStartsAtKb": 22,
-      "textChars": 7528,
+      "textChars": 7532,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -105,6 +105,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 5,
         "faq": true,
@@ -132,7 +149,7 @@
       "textChars": 1554,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": 1,
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -140,6 +157,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 1,
         "faq": false,
@@ -166,8 +200,8 @@
       "mainStartsAtKb": 22,
       "textChars": 2650,
       "priceInHtml": true,
-      "answer": "Set Lightning Overdrive UPC barcode 083717852759 TCGplayer ID 231514 Type Booster Pack Compare prices Prices checked 2026-12-18 e b a y Cheapest Buy It Now : $4.95 + $7.00 shipping Buy on eBay All eBay listings → Prices ",
-      "answerAge": 1,
+      "answer": "Set Lightning Overdrive UPC barcode 083717852759 TCGplayer ID 231514 Type Booster Pack Compare prices Prices checked 2026-12-19 e b a y Cheapest Buy It Now : $4.95 + $7.00 shipping Buy on eBay All eBay listings → Prices ",
+      "answerAge": 0,
       "ldTypes": [
         "Product",
         "Brand",
@@ -178,6 +212,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 1,
         "faq": false,
@@ -204,8 +255,8 @@
       "mainStartsAtKb": 22,
       "textChars": 1592,
       "priceInHtml": true,
-      "answer": "Set Crossed Souls TCGplayer ID 98382 Type Booster Box Compare prices Prices checked 2026-12-18 e b a y Cheapest Buy It Now : $89.99 ",
-      "answerAge": 1,
+      "answer": "Set Crossed Souls TCGplayer ID 98382 Type Booster Box Compare prices Prices checked 2026-12-19 e b a y Cheapest Buy It Now : $89.99 ",
+      "answerAge": 0,
       "ldTypes": [
         "Product",
         "Brand",
@@ -216,6 +267,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 1,
         "faq": false,
@@ -251,6 +319,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -287,6 +372,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -323,6 +425,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -355,6 +474,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -379,7 +515,7 @@
       "h1Text": "Yu-Gi-Oh! Black Friday 2026: the prices to beat",
       "kb": 170,
       "mainStartsAtKb": 22,
-      "textChars": 4282,
+      "textChars": 4279,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 27 November 2026",
       "answerAge": 22,
@@ -396,6 +532,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 3,
         "faq": true,
@@ -437,6 +590,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 2,
         "faq": true,
@@ -453,7 +623,7 @@
       "url": "https://ygocompare.com/sealed",
       "final": "https://ygocompare.com/sealed",
       "title": "Yu-Gi-Oh! booster box prices — cheapest sealed product | YGO Compare",
-      "description": "Compare Yu-Gi-Oh! TCG booster box, booster pack, starter deck and sealed product prices across TCGplayer, eBay and 599 stores.",
+      "description": "Compare Yu-Gi-Oh! TCG booster box, booster pack, starter deck and sealed product prices across TCGplayer, eBay and 611 stores.",
       "canonical": "https://ygocompare.com/sealed",
       "selfCanonical": true,
       "noindex": false,
@@ -461,7 +631,7 @@
       "h1Text": "Yu-Gi-Oh! booster box and sealed prices",
       "kb": 382,
       "mainStartsAtKb": 22,
-      "textChars": 7517,
+      "textChars": 7511,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -469,6 +639,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -485,7 +672,7 @@
       "url": "https://ygocompare.com/sealed/booster-pack",
       "final": "https://ygocompare.com/sealed/booster-pack",
       "title": "Yu-Gi-Oh! booster packs — prices for every set | YGO Compare",
-      "description": "Compare prices for all 416 Yu-Gi-Oh! TCG booster packs across TCGplayer, eBay and 599 stores, most popular first.",
+      "description": "Compare prices for all 416 Yu-Gi-Oh! TCG booster packs across TCGplayer, eBay and 611 stores, most popular first.",
       "canonical": "https://ygocompare.com/sealed/booster-pack",
       "selfCanonical": true,
       "noindex": false,
@@ -505,6 +692,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -521,7 +725,7 @@
       "url": "https://ygocompare.com/sealed/tin",
       "final": "https://ygocompare.com/sealed/tin",
       "title": "Yu-Gi-Oh! tins — prices for every set | YGO Compare",
-      "description": "Compare prices for all 109 Yu-Gi-Oh! TCG tins across TCGplayer, eBay and 599 stores, most popular first.",
+      "description": "Compare prices for all 109 Yu-Gi-Oh! TCG tins across TCGplayer, eBay and 611 stores, most popular first.",
       "canonical": "https://ygocompare.com/sealed/tin",
       "selfCanonical": true,
       "noindex": false,
@@ -541,6 +745,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -563,7 +784,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Yu-Gi-Oh! pre-orders",
-      "kb": 156,
+      "kb": 157,
       "mainStartsAtKb": 22,
       "textChars": 1385,
       "priceInHtml": true,
@@ -577,6 +798,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 3,
         "faq": true,
@@ -616,6 +854,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 3,
         "faq": true,
@@ -655,6 +910,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 5,
         "faq": true,
@@ -677,7 +949,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Yu-Gi-Oh! Deal Finder",
-      "kb": 339,
+      "kb": 340,
       "mainStartsAtKb": 22,
       "textChars": 8392,
       "priceInHtml": true,
@@ -687,6 +959,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -723,6 +1012,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 5,
         "faq": true,
@@ -755,6 +1061,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -770,8 +1093,8 @@
     {
       "url": "https://ygocompare.com",
       "final": "https://ygocompare.com",
-      "title": "Yu-Gi-Oh! Booster Box Prices — 599 Stores | YGO Compare",
-      "description": "YGOCompare: compare Yu-Gi-Oh! booster box, tin and structure deck prices across TCGplayer, eBay, Amazon and 599 stores. Cheapest in stock first, updated daily.",
+      "title": "Yu-Gi-Oh! Booster Box Prices — 611 Stores | YGO Compare",
+      "description": "YGOCompare: compare Yu-Gi-Oh! booster box, tin and structure deck prices across TCGplayer, eBay, Amazon and 611 stores. Cheapest in stock first, updated daily.",
       "canonical": "https://ygocompare.com",
       "selfCanonical": true,
       "noindex": false,
@@ -779,7 +1102,7 @@
       "h1Text": "Yu-Gi-Oh! Booster Box Prices",
       "kb": 278,
       "mainStartsAtKb": 22,
-      "textChars": 7528,
+      "textChars": 7532,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -795,6 +1118,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 5,
         "faq": true,
@@ -817,9 +1157,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Yu-Gi-Oh! price movers",
-      "kb": 317,
+      "kb": 318,
       "mainStartsAtKb": 22,
-      "textChars": 12520,
+      "textChars": 12600,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -827,6 +1167,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -841,7 +1198,7 @@
     }
   ],
   "dupTitles": [
-    "Yu-Gi-Oh! Booster Box Prices — 599 Stores | YGO Compare"
+    "Yu-Gi-Oh! Booster Box Prices — 611 Stores | YGO Compare"
   ],
   "homeSchema": {
     "types": [
@@ -860,7 +1217,7 @@
     "home schema has no sameAs",
     "6 of 20 pages carry no Product/ItemList/Article/FAQ schema",
     "4 pages show an answer date older than 3 days",
-    "duplicate titles: Yu-Gi-Oh! Booster Box Prices — 599 Stores | YGO Compare"
+    "duplicate titles: Yu-Gi-Oh! Booster Box Prices — 611 Stores | YGO Compare"
   ],
   "geoScore": 61,
   "geoNotes": [
@@ -868,5 +1225,10 @@
     "2 of 2 product pages have no FAQPage",
     "2 of 2 product answer lines don't name the store (\"$X at Store\")",
     "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)"
-  ]
+  ],
+  "agentLinks": {
+    "total": 0,
+    "tagged": 0,
+    "pct": null
+  }
 }

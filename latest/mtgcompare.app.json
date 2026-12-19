@@ -1,6 +1,6 @@
 {
   "origin": "https://mtgcompare.app",
-  "at": "2026-12-19T00:41:23.388Z",
+  "at": "2026-12-19T07:23:55.747Z",
   "home": {
     "status": 200,
     "final": "https://mtgcompare.app/",
@@ -130,6 +130,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -154,7 +171,7 @@
       "h1Text": "MTG Secret Lair: Ultimate Edition Box",
       "kb": 405,
       "mainStartsAtKb": 40,
-      "textChars": 9048,
+      "textChars": 9056,
       "priceInHtml": true,
       "answer": " Cheapest in-stock price for MTG Secret Lair: Ultimate Edition Box in Australia (checked 18 Dec 2026 ): A$490 at Pro Gamers , 3 of 3 Australian stores in stock .",
       "answerAge": 1,
@@ -176,6 +193,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 10,
+        "tagged": 10,
+        "ebay": [
+          6,
+          6
+        ],
+        "tcgplayer": [
+          4,
+          4
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 4,
         "faq": true,
@@ -200,7 +234,7 @@
       "h1Text": "MTG Bloomburrow Commander Deck - Squirreled Away",
       "kb": 482,
       "mainStartsAtKb": 41,
-      "textChars": 11421,
+      "textChars": 11431,
       "priceInHtml": true,
       "answer": " Cheapest in-stock price for MTG Bloomburrow Commander Deck - Squirreled Away in the US (checked 18 Dec 2026 ): $89.99 at Phantomich , 5 of 38 US stores in stock .",
       "answerAge": 1,
@@ -223,6 +257,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 18,
+        "tagged": 18,
+        "ebay": [
+          6,
+          6
+        ],
+        "tcgplayer": [
+          5,
+          5
+        ],
+        "amazon": [
+          7,
+          7
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 4,
         "faq": true,
@@ -247,7 +298,7 @@
       "h1Text": "MTG The Hobbit Collector Booster Pack",
       "kb": 461,
       "mainStartsAtKb": 41,
-      "textChars": 11268,
+      "textChars": 11276,
       "priceInHtml": true,
       "answer": " Cheapest in-stock price for MTG The Hobbit Collector Booster Pack in the UK (checked 18 Dec 2026 ): £49.95 at TCG Dragon , 3 of 17 UK stores in stock .",
       "answerAge": 1,
@@ -270,6 +321,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 17,
+        "tagged": 17,
+        "ebay": [
+          6,
+          6
+        ],
+        "tcgplayer": [
+          4,
+          4
+        ],
+        "amazon": [
+          7,
+          7
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 6,
         "faq": true,
@@ -310,6 +378,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -351,6 +436,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -392,6 +494,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -432,6 +551,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -456,7 +592,7 @@
       "h1Text": "MTG Core Set 2020",
       "kb": 336,
       "mainStartsAtKb": 42,
-      "textChars": 2792,
+      "textChars": 2793,
       "priceInHtml": true,
       "answer": " Released 12 Jul 2019 6 in stock Cheapest way in: Draft Booster Box at $4.50 a pack Shop Core Set 2020 on TCGplayer ↗ Affiliate link — we may earn a commission.",
       "answerAge": 2717,
@@ -473,6 +609,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 2,
+        "tagged": 2,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          1,
+          1
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -497,9 +650,9 @@
       "h1Text": "MTG Streets of New Capenna",
       "kb": 387,
       "mainStartsAtKb": 42,
-      "textChars": 4533,
+      "textChars": 4534,
       "priceInHtml": true,
-      "answer": " Released 29 Apr 2022 17 in stock Cheapest way in: Draft Booster Box at C$4.72 a pack Prices and stock in Canada , checked 43 min ago .",
+      "answer": " Released 29 Apr 2022 17 in stock Cheapest way in: Draft Booster Box at C$4.72 a pack Prices and stock in Canada , checked 7 hours ago .",
       "answerAge": 1695,
       "ldTypes": [
         "BreadcrumbList",
@@ -514,6 +667,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -555,6 +725,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 2,
         "faq": false,
@@ -579,7 +766,7 @@
       "h1Text": "How to pre-order Magic: The Gathering sets",
       "kb": 534,
       "mainStartsAtKb": 40,
-      "textChars": 14790,
+      "textChars": 14791,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 13 November 2026",
       "answerAge": 36,
@@ -598,6 +785,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 1,
         "faq": false,
@@ -622,7 +826,7 @@
       "h1Text": "Avatar MTG sealed prices in the UK",
       "kb": 579,
       "mainStartsAtKb": 40,
-      "textChars": 16970,
+      "textChars": 16974,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 21 November 2025",
       "answerAge": 393,
@@ -644,6 +848,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 5,
         "faq": true,
@@ -668,7 +889,7 @@
       "h1Text": "MTG Play Booster Boxes in Australia",
       "kb": 381,
       "mainStartsAtKb": 42,
-      "textChars": 4737,
+      "textChars": 4738,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -685,6 +906,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -709,7 +947,7 @@
       "h1Text": "MTG Collector Booster Boxes in the UK",
       "kb": 423,
       "mainStartsAtKb": 42,
-      "textChars": 5122,
+      "textChars": 5123,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -726,6 +964,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -750,7 +1005,7 @@
       "h1Text": "MTG Gift Bundles in New Zealand",
       "kb": 295,
       "mainStartsAtKb": 41,
-      "textChars": 1647,
+      "textChars": 1648,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -767,6 +1022,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -808,6 +1080,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -853,6 +1142,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 5,
         "faq": true,
@@ -894,6 +1200,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -934,6 +1257,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -975,6 +1315,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -1016,6 +1373,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -1040,7 +1414,7 @@
       "h1Text": "MTG Nauctis: The Sunken Realm pre-order prices in United States",
       "kb": 1317,
       "mainStartsAtKb": 41,
-      "textChars": 76721,
+      "textChars": 76953,
       "priceInHtml": true,
       "answer": "MTG Nauctis: The Sunken Realm release date Release date (English) 5 February 2027 In 48 days Cheapest store pre-order per product Product Cheapest store Per pack Stores Nauctis: The Sunken Realm Play Booster Box $114.95 ",
       "answerAge": -48,
@@ -1063,6 +1437,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 50,
+        "tagged": 50,
+        "ebay": [
+          25,
+          25
+        ],
+        "tcgplayer": [
+          25,
+          25
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 6,
         "faq": true,
@@ -1087,7 +1478,7 @@
       "h1Text": "MTG Nauctis: The Sunken Realm pre-order prices in United Kingdom",
       "kb": 888,
       "mainStartsAtKb": 41,
-      "textChars": 48072,
+      "textChars": 48202,
       "priceInHtml": true,
       "answer": "MTG Nauctis: The Sunken Realm release date Release date (English) 5 February 2027 In 48 days Cheapest store pre-order per product Product Cheapest store Per pack Stores Nauctis: The Sunken Realm Play Booster Box £119.95 ",
       "answerAge": -48,
@@ -1110,6 +1501,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 34,
+        "tagged": 34,
+        "ebay": [
+          17,
+          17
+        ],
+        "tcgplayer": [
+          17,
+          17
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 6,
         "faq": true,
@@ -1134,7 +1542,7 @@
       "h1Text": "MTG Nauctis: The Sunken Realm pre-order prices in New Zealand",
       "kb": 427,
       "mainStartsAtKb": 41,
-      "textChars": 18667,
+      "textChars": 18677,
       "priceInHtml": true,
       "answer": "MTG Nauctis: The Sunken Realm release date Release date (English) 5 February 2027 In 48 days Cheapest store pre-order per product Product Cheapest store Per pack Stores Nauctis: The Sunken Realm Bundle NZ$109.99 NZ$12.22",
       "answerAge": -48,
@@ -1157,6 +1565,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 16,
+        "tagged": 16,
+        "ebay": [
+          8,
+          8
+        ],
+        "tcgplayer": [
+          8,
+          8
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 6,
         "faq": true,
@@ -1195,5 +1620,10 @@
   "geoNotes": [
     "14 of 24 pages have no question heading or FAQ to quote",
     "3 of 6 product answer lines don't name the store (\"$X at Store\")"
-  ]
+  ],
+  "agentLinks": {
+    "total": 153,
+    "tagged": 153,
+    "pct": 100
+  }
 }

@@ -1,6 +1,6 @@
 {
   "origin": "https://cyberpunkcompare.com",
-  "at": "2026-12-19T00:42:37.349Z",
+  "at": "2026-12-19T07:25:01.367Z",
   "home": {
     "status": 200,
     "final": "https://cyberpunkcompare.com/",
@@ -77,44 +77,21 @@
       "/advertise": 1
     }
   },
-  "robotsBlocked": {
-    "meta-externalagent": [
-      "/",
-      "/blog",
-      "/blog/cyberpunk-tcg-retail-booster-box-price-now",
-      "/blog/cyberpunk-tcg-retail-booster-box-price-launch-week",
-      "/card/starter-deck-embracing-power-retail",
-      "/card/welcome-to-night-city-retail-booster-box",
-      "/card/starter-deck-embracing-power-beta",
-      "/sets",
-      "/sets/the-heist-retail-starter-deck",
-      "/sets/embracing-power-beta-starter-deck",
-      "/sealed",
-      "/sealed/case",
-      "/sealed/starter-deck",
-      "/tools",
-      "/tools/deal-finder",
-      "/tools/is-this-a-good-price",
-      "/preorders",
-      "/preorders/welcome-to-night-city-retail",
-      "/",
-      "/movers"
-    ]
-  },
+  "robotsBlocked": {},
   "pages": [
     {
       "url": "https://cyberpunkcompare.com/",
       "final": "https://cyberpunkcompare.com/",
       "title": "Cyberpunk TCG Booster Box Prices | Cyberpunk Compare",
-      "description": "Compare Cyberpunk TCG booster box, case and deck prices across TCGplayer, eBay and 255 online stores. Cheapest in-stock first, in your currency, updated daily.",
+      "description": "Compare Cyberpunk TCG booster box, case and deck prices across TCGplayer, eBay and 260 online stores. Cheapest in-stock first, in your currency, updated daily.",
       "canonical": "https://cyberpunkcompare.com",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Cyberpunk TCG Booster Box Prices",
-      "kb": 204,
+      "kb": 202,
       "mainStartsAtKb": 21,
-      "textChars": 5243,
+      "textChars": 5164,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -131,6 +108,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 4,
         "faq": true,
@@ -153,7 +147,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Cyberpunk TCG guides",
-      "kb": 134,
+      "kb": 132,
       "mainStartsAtKb": 21,
       "textChars": 2977,
       "priceInHtml": true,
@@ -163,6 +157,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -185,9 +196,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Cyberpunk TCG Retail booster box: is now a good time to buy?",
-      "kb": 113,
+      "kb": 112,
       "mainStartsAtKb": 21,
-      "textChars": 3140,
+      "textChars": 3138,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 6 November 2026",
       "answerAge": 43,
@@ -204,6 +215,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 5,
         "faq": true,
@@ -226,7 +254,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Cyberpunk TCG Retail booster box price in launch week: is it under MSRP?",
-      "kb": 107,
+      "kb": 105,
       "mainStartsAtKb": 21,
       "textChars": 1842,
       "priceInHtml": true,
@@ -245,6 +273,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 3,
         "faq": true,
@@ -260,32 +305,52 @@
     {
       "url": "https://cyberpunkcompare.com/card/starter-deck-embracing-power-retail",
       "final": "https://cyberpunkcompare.com/card/starter-deck-embracing-power-retail",
-      "title": "Starter Deck: Embracing Power - Retail Price: $23.26",
-      "description": "Starter Deck: Embracing Power - Retail from $20.00 in the US, in stock at 24 stores; TCGplayer market $23.26.",
+      "title": "Starter Deck: Embracing Power - Retail Price: $24.22",
+      "description": "Starter Deck: Embracing Power - Retail from $20.00 in the US, in stock at 24 stores; TCGplayer market $24.22.",
       "canonical": "https://cyberpunkcompare.com/card/starter-deck-embracing-power-retail",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Starter Deck: Embracing Power - Retail price",
-      "kb": 300,
+      "kb": 306,
       "mainStartsAtKb": 21,
-      "textChars": 4221,
+      "textChars": 4758,
       "priceInHtml": true,
-      "answer": "shipping US UK CA AU EU SG Store Details Price Buy eBay In stock as of 2026-12-18 Ad + $0.00 shipping $25.99 $25.99 item ",
-      "answerAge": 1,
+      "answer": "shipping US UK CA AU EU SG Store Details Price Buy eBay In stock as of 2026-12-19 Ad + $0.00 shipping $24.95 $24.95 item ",
+      "answerAge": 0,
       "ldTypes": [
         "Product",
         "Brand",
         "AggregateOffer",
         "BreadcrumbList",
-        "ListItem"
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
       ],
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
-        "qHeads": 1,
-        "faq": false,
+        "qHeads": 4,
+        "faq": true,
         "freshLd": true,
         "metaDesc": true,
         "siteName": "Cyberpunk Compare",
@@ -298,32 +363,52 @@
     {
       "url": "https://cyberpunkcompare.com/card/welcome-to-night-city-retail-booster-box",
       "final": "https://cyberpunkcompare.com/card/welcome-to-night-city-retail-booster-box",
-      "title": "Welcome to Night City - Retail Booster Box Price: $103.54",
-      "description": "Welcome to Night City - Retail Booster Box from $94.99 in the US, in stock at 23 stores; TCGplayer market $103.54.",
+      "title": "Welcome to Night City - Retail Booster Box Price: $103.36",
+      "description": "Welcome to Night City - Retail Booster Box from $96.00 in the US, in stock at 22 stores; TCGplayer market $103.36.",
       "canonical": "https://cyberpunkcompare.com/card/welcome-to-night-city-retail-booster-box",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Welcome to Night City - Retail Booster Box price",
-      "kb": 283,
+      "kb": 287,
       "mainStartsAtKb": 21,
-      "textChars": 4914,
+      "textChars": 5419,
       "priceInHtml": true,
-      "answer": "shipping US UK CA AU EU SG Store Details Price Buy eBay In stock as of 2026-12-18 Ad + $0.00 shipping $104.49 $104.49 item ",
-      "answerAge": 1,
+      "answer": "shipping US UK CA AU EU SG Store Details Price Buy eBay In stock as of 2026-12-19 Ad + $0.00 shipping $104.88 $104.88 item ",
+      "answerAge": 0,
       "ldTypes": [
         "Product",
         "Brand",
         "AggregateOffer",
         "BreadcrumbList",
-        "ListItem"
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
       ],
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
-        "qHeads": 1,
-        "faq": false,
+        "qHeads": 4,
+        "faq": true,
         "freshLd": true,
         "metaDesc": true,
         "siteName": "Cyberpunk Compare",
@@ -336,32 +421,52 @@
     {
       "url": "https://cyberpunkcompare.com/card/starter-deck-embracing-power-beta",
       "final": "https://cyberpunkcompare.com/card/starter-deck-embracing-power-beta",
-      "title": "Starter Deck: Embracing Power - Beta Price: $25.01",
-      "description": "Starter Deck: Embracing Power - Beta from $24.99 in the US, in stock at 17 stores; TCGplayer market $25.01.",
+      "title": "Starter Deck: Embracing Power - Beta Price: $24.28",
+      "description": "Starter Deck: Embracing Power - Beta from $24.99 in the US, in stock at 16 stores; TCGplayer market $24.28.",
       "canonical": "https://cyberpunkcompare.com/card/starter-deck-embracing-power-beta",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Starter Deck: Embracing Power - Beta price",
-      "kb": 256,
+      "kb": 262,
       "mainStartsAtKb": 21,
-      "textChars": 4032,
+      "textChars": 4602,
       "priceInHtml": true,
-      "answer": "shipping US UK CA AU EU SG Store Details Price Buy eBay In stock as of 2026-12-18 Ad + $0.00 shipping $29.95 $29.95 item ",
-      "answerAge": 1,
+      "answer": "shipping US UK CA AU EU SG Store Details Price Buy eBay In stock as of 2026-12-19 Ad + $0.00 shipping $29.95 $29.95 item ",
+      "answerAge": 0,
       "ldTypes": [
         "Product",
         "Brand",
         "AggregateOffer",
         "BreadcrumbList",
-        "ListItem"
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
       ],
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
-        "qHeads": 1,
-        "faq": false,
+        "qHeads": 4,
+        "faq": true,
         "freshLd": true,
         "metaDesc": true,
         "siteName": "Cyberpunk Compare",
@@ -381,7 +486,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Cyberpunk TCG sets in order",
-      "kb": 94,
+      "kb": 93,
       "mainStartsAtKb": 21,
       "textChars": 447,
       "priceInHtml": false,
@@ -394,6 +499,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -416,11 +538,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "The Heist - Retail Starter Deck booster box & sealed prices",
-      "kb": 110,
+      "kb": 108,
       "mainStartsAtKb": 20,
       "textChars": 1262,
       "priceInHtml": true,
-      "answer": " 75 store s $28.05 +0.8% Compare 147 price s → The Heist - Retail Starter Deck prices at a glance The Heist - Retail Starter Deck came out on 6 Nov 2026, 6 weeks ago.",
+      "answer": " 75 store s $28.13 +1.4% Compare 150 price s → The Heist - Retail Starter Deck prices at a glance The Heist - Retail Starter Deck came out on 6 Nov 2026, 6 weeks ago.",
       "answerAge": 43,
       "ldTypes": [
         "BreadcrumbList",
@@ -429,6 +551,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -451,11 +590,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Embracing Power - Beta Starter Deck booster box & sealed prices",
-      "kb": 110,
+      "kb": 109,
       "mainStartsAtKb": 20,
-      "textChars": 1355,
+      "textChars": 1353,
       "priceInHtml": true,
-      "answer": " 47 store s $25.01 +7.7% Compare 97 price s → Embracing Power - Beta Starter Deck prices at a glance Embracing Power - Beta Starter Deck came out on 10 Sept 2026, 3 months ago.",
+      "answer": " 45 store s $24.28 +5.7% Compare 98 price s → Embracing Power - Beta Starter Deck prices at a glance Embracing Power - Beta Starter Deck came out on 10 Sept 2026, 3 months ago.",
       "answerAge": 100,
       "ldTypes": [
         "BreadcrumbList",
@@ -464,6 +603,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -480,15 +636,15 @@
       "url": "https://cyberpunkcompare.com/sealed",
       "final": "https://cyberpunkcompare.com/sealed",
       "title": "Cyberpunk TCG booster box prices — cheapest sealed product | Cyberpunk Compare",
-      "description": "Compare Cyberpunk TCG booster box, booster pack, starter deck and sealed product prices across TCGplayer, eBay and 255 stores.",
+      "description": "Compare Cyberpunk TCG booster box, booster pack, starter deck and sealed product prices across TCGplayer, eBay and 260 stores.",
       "canonical": "https://cyberpunkcompare.com/sealed",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Cyberpunk TCG booster box and sealed prices",
-      "kb": 144,
+      "kb": 143,
       "mainStartsAtKb": 20,
-      "textChars": 1707,
+      "textChars": 1706,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -496,6 +652,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -512,7 +685,7 @@
       "url": "https://cyberpunkcompare.com/sealed/case",
       "final": "https://cyberpunkcompare.com/sealed/case",
       "title": "Cyberpunk TCG cases — prices for every set | Cyberpunk Compare",
-      "description": "Compare prices for all 3 Cyberpunk TCG cases across TCGplayer, eBay and 255 stores, newest set first. Prices updated daily, in your currency.",
+      "description": "Compare prices for all 3 Cyberpunk TCG cases across TCGplayer, eBay and 260 stores, newest set first. Prices updated daily, in your currency.",
       "canonical": "https://cyberpunkcompare.com/sealed/case",
       "selfCanonical": true,
       "noindex": false,
@@ -532,6 +705,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -548,7 +738,7 @@
       "url": "https://cyberpunkcompare.com/sealed/starter-deck",
       "final": "https://cyberpunkcompare.com/sealed/starter-deck",
       "title": "Cyberpunk TCG starter decks — prices for every set | Cyberpunk Compare",
-      "description": "Compare prices for all 4 Cyberpunk TCG starter decks across TCGplayer, eBay and 255 stores, newest set first. Prices updated daily, in your currency.",
+      "description": "Compare prices for all 4 Cyberpunk TCG starter decks across TCGplayer, eBay and 260 stores, newest set first. Prices updated daily, in your currency.",
       "canonical": "https://cyberpunkcompare.com/sealed/starter-deck",
       "selfCanonical": true,
       "noindex": false,
@@ -556,7 +746,7 @@
       "h1Text": "Cyberpunk TCG starter decks",
       "kb": 109,
       "mainStartsAtKb": 20,
-      "textChars": 575,
+      "textChars": 574,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -568,6 +758,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -590,7 +797,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Free Cyberpunk TCG price tools",
-      "kb": 87,
+      "kb": 86,
       "mainStartsAtKb": 20,
       "textChars": 521,
       "priceInHtml": false,
@@ -600,6 +807,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -622,7 +846,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Cyberpunk TCG Deal Finder",
-      "kb": 106,
+      "kb": 103,
       "mainStartsAtKb": 21,
       "textChars": 1148,
       "priceInHtml": true,
@@ -632,6 +856,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -654,7 +895,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Is this a good price?",
-      "kb": 96,
+      "kb": 94,
       "mainStartsAtKb": 21,
       "textChars": 1784,
       "priceInHtml": false,
@@ -668,6 +909,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 5,
         "faq": true,
@@ -690,7 +948,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Cyberpunk TCG pre-orders",
-      "kb": 92,
+      "kb": 91,
       "mainStartsAtKb": 21,
       "textChars": 768,
       "priceInHtml": true,
@@ -704,6 +962,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 3,
         "faq": true,
@@ -726,9 +1001,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Welcome to Night City - Retail booster box prices",
-      "kb": 251,
+      "kb": 250,
       "mainStartsAtKb": 20,
-      "textChars": 3350,
+      "textChars": 3334,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -743,6 +1018,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 5,
         "faq": true,
@@ -759,15 +1051,15 @@
       "url": "https://cyberpunkcompare.com",
       "final": "https://cyberpunkcompare.com",
       "title": "Cyberpunk TCG Booster Box Prices | Cyberpunk Compare",
-      "description": "Compare Cyberpunk TCG booster box, case and deck prices across TCGplayer, eBay and 255 online stores. Cheapest in-stock first, in your currency, updated daily.",
+      "description": "Compare Cyberpunk TCG booster box, case and deck prices across TCGplayer, eBay and 260 online stores. Cheapest in-stock first, in your currency, updated daily.",
       "canonical": "https://cyberpunkcompare.com",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Cyberpunk TCG Booster Box Prices",
-      "kb": 204,
+      "kb": 202,
       "mainStartsAtKb": 21,
-      "textChars": 5243,
+      "textChars": 5164,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -784,6 +1076,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 4,
         "faq": true,
@@ -806,9 +1115,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Cyberpunk TCG price movers",
-      "kb": 131,
+      "kb": 129,
       "mainStartsAtKb": 21,
-      "textChars": 3091,
+      "textChars": 3089,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -816,6 +1125,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -845,19 +1171,22 @@
     ],
     "sameAs": false
   },
-  "score": 70,
+  "score": 84,
   "notes": [
-    "robots blocks sampled pages for meta-externalagent (20)",
     "home schema has no sameAs",
     "7 of 19 pages carry no Product/ItemList/Article/FAQ schema",
     "5 pages show an answer date older than 3 days",
     "duplicate titles: Cyberpunk TCG Booster Box Prices | Cyberpunk Compare"
   ],
-  "geoScore": 61,
+  "geoScore": 71,
   "geoNotes": [
     "10 of 19 pages have no question heading or FAQ to quote",
-    "3 of 3 product pages have no FAQPage",
     "3 of 3 product answer lines don't name the store (\"$X at Store\")",
     "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)"
-  ]
+  ],
+  "agentLinks": {
+    "total": 0,
+    "tagged": 0,
+    "pct": null
+  }
 }

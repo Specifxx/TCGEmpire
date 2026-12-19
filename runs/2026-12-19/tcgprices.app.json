@@ -1,6 +1,6 @@
 {
   "origin": "https://tcgprices.app",
-  "at": "2026-12-19T00:41:59.216Z",
+  "at": "2026-12-19T07:24:25.628Z",
   "home": {
     "status": 200,
     "final": "https://tcgprices.app/",
@@ -51,14 +51,14 @@
     "vsPages": 8
   },
   "sitemap": {
-    "urls": 2388,
+    "urls": 2398,
     "files": 34,
     "status": {},
     "groups": {
-      "/card": 1185,
-      "/singles": 366,
-      "/sets": 327,
-      "/stores": 209,
+      "/card": 1184,
+      "/singles": 377,
+      "/sets": 326,
+      "/stores": 210,
       "/games": 185,
       "/preorders": 54,
       "/blog": 26,
@@ -84,16 +84,16 @@
   },
   "robotsBlocked": {
     "meta-externalagent": [
-      "/singles/pokemon/stormfront",
-      "/singles/pokemon-japan/s8-fusion-arts"
+      "/singles/pokemon/majestic-dawn",
+      "/singles/pokemon-japan/s10p-space-juggler"
     ]
   },
   "pages": [
     {
       "url": "https://tcgprices.app/",
       "final": "https://tcgprices.app/",
-      "title": "TCG Booster Box Prices — Compare 1364 Stores | TCG Prices",
-      "description": "Compare booster box, case, pack, deck and pre-order prices for Magic, Pokémon, One Piece and 27 more across TCGplayer, eBay and 1364 online stores. Cheapest in-stock first, in your currency.",
+      "title": "TCG Booster Box Prices — Compare 1366 Stores | TCG Prices",
+      "description": "Compare booster box, case, pack, deck and pre-order prices for Magic, Pokémon, One Piece and 27 more across TCGplayer, eBay and 1366 online stores. Cheapest in-stock first, in your currency.",
       "canonical": "https://tcgprices.app",
       "selfCanonical": true,
       "noindex": false,
@@ -101,7 +101,7 @@
       "h1Text": "TCG Booster Box Prices",
       "kb": 343,
       "mainStartsAtKb": 29,
-      "textChars": 9818,
+      "textChars": 9816,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -117,6 +117,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 5,
         "faq": true,
@@ -143,8 +160,8 @@
       "mainStartsAtKb": 28,
       "textChars": 6170,
       "priceInHtml": true,
-      "answer": " lowest price Now $74.99 Low $74.99 High $105.99 ▼ 28.6 % 7D 30D All Cheapest US listing TCGplayer market Product facts Set Stardust Trails TCGplayer ID 710652 Type Booster Box Where to buy it now: 123 stores in stock Pr",
-      "answerAge": 1,
+      "answer": " lowest price Now $74.99 Low $74.99 High $105.99 ▼ 28.6 % 7D 30D All Cheapest US listing TCGplayer market Product facts Set Stardust Trails TCGplayer ID 710652 Type Booster Box Where to buy it now: 124 stores in stock Pr",
+      "answerAge": 0,
       "ldTypes": [
         "Product",
         "Brand",
@@ -158,6 +175,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 2,
         "faq": true,
@@ -171,21 +205,21 @@
       }
     },
     {
-      "url": "https://tcgprices.app/card/code-geass-lelouch-of-the-rebellion-vol-2-booster-box",
-      "final": "https://tcgprices.app/card/code-geass-lelouch-of-the-rebellion-vol-2-booster-box",
-      "title": "CODE GEASS: Lelouch of the Rebellion Vol.2 - Booster Box",
-      "description": "Union Arena CODE GEASS: Lelouch of the Rebellion Vol.2 - Booster Box (UEX03BT). In stock from US$54.99 at GuuBuu Hobby. TCGplayer market US$64.91.",
-      "canonical": "https://tcgprices.app/card/code-geass-lelouch-of-the-rebellion-vol-2-booster-box",
+      "url": "https://tcgprices.app/card/chaos-origins-booster-pack-1st-edition",
+      "final": "https://tcgprices.app/card/chaos-origins-booster-pack-1st-edition",
+      "title": "Yu-Gi-Oh! Chaos Origins Booster Pack [1st Edition] Price",
+      "description": "Yu-Gi-Oh! Chaos Origins Booster Pack [1st Edition] (CORI). In stock from US$4.99 at Cash Cards Unlimited. TCGplayer market US$4.72.",
+      "canonical": "https://tcgprices.app/card/chaos-origins-booster-pack-1st-edition",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "CODE GEASS: Lelouch of the Rebellion Vol.2 - Booster Box price",
-      "kb": 273,
+      "h1Text": "Chaos Origins Booster Pack [1st Edition] price",
+      "kb": 260,
       "mainStartsAtKb": 28,
-      "textChars": 4483,
+      "textChars": 3398,
       "priceInHtml": true,
-      "answer": " lowest price Now $54.99 Low $54.99 High $54.99 7D 30D All Cheapest US listing TCGplayer market Product facts Set UEX03BT: CODE GEASS: Lelouch of the Rebellion Vol.2 TCGplayer ID 646794 Type Booster Box Where to buy it n",
-      "answerAge": 1,
+      "answer": " lowest price Now $4.99 Low $3.97 High $5.53 ▼ 9.8 % 7D 30D All Cheapest US listing TCGplayer market Product facts Set Chaos Origins UPC barcode 083717872177 TCGplayer ID 691168 Type Booster Pack Where to buy it now: 11 ",
+      "answerAge": 0,
       "ldTypes": [
         "Product",
         "Brand",
@@ -199,6 +233,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 2,
         "faq": true,
@@ -212,21 +263,21 @@
       }
     },
     {
-      "url": "https://tcgprices.app/card/stand-up-deckset-gramgrace",
-      "final": "https://tcgprices.app/card/stand-up-deckset-gramgrace",
-      "title": "Vanguard Stand Up Deckset \"Gramgrace\" (D-SS06) Price",
-      "description": "Vanguard Stand Up Deckset \"Gramgrace\" (D-SS06). In stock from US$54.99 at Sweets and Geeks. TCGplayer market US$46.86.",
-      "canonical": "https://tcgprices.app/card/stand-up-deckset-gramgrace",
+      "url": "https://tcgprices.app/card/omens-eternal-booster-box",
+      "final": "https://tcgprices.app/card/omens-eternal-booster-box",
+      "title": "Shadowverse Evolve Omens Eternal Booster Box (BP05) Price",
+      "description": "Shadowverse Evolve Omens Eternal Booster Box (BP05). In stock from US$58.69 at Tabletop Cards and Games. TCGplayer market US$52.24.",
+      "canonical": "https://tcgprices.app/card/omens-eternal-booster-box",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Stand Up Deckset \"Gramgrace\" price",
-      "kb": 239,
+      "h1Text": "Omens Eternal Booster Box price",
+      "kb": 243,
       "mainStartsAtKb": 28,
-      "textChars": 2972,
+      "textChars": 3310,
       "priceInHtml": true,
-      "answer": " lowest price Now $54.99 Low $54.99 High $54.99 7D 30D All Cheapest US listing TCGplayer market Product facts Set D-SS06: Stand Up Deckset \"Gramgrace\" EAN barcode 8885009408826 TCGplayer ID 504539 Type Deck Where to buy ",
-      "answerAge": 1,
+      "answer": " lowest price Now $58.69 Low $58.69 High $58.69 7D 30D All Cheapest US listing TCGplayer market Product facts Set BP05: Omens Eternal TCGplayer ID 536253 Type Booster Box Where to buy it now: 4 stores in stock Prices che",
+      "answerAge": 0,
       "ldTypes": [
         "Product",
         "Brand",
@@ -240,6 +291,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 2,
         "faq": true,
@@ -262,9 +330,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Single card prices for every game",
-      "kb": 214,
+      "kb": 215,
       "mainStartsAtKb": 28,
-      "textChars": 2610,
+      "textChars": 2654,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -272,6 +340,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -285,18 +370,18 @@
       }
     },
     {
-      "url": "https://tcgprices.app/singles/pokemon/stormfront",
-      "final": "https://tcgprices.app/singles/pokemon/stormfront",
-      "title": "Stormfront Card Prices (Pokémon) | TCG Prices",
-      "description": "Prices for all 106 cards in Pokémon Stormfront, from Charizard at US$527.91. TCGplayer market prices, updated daily.",
-      "canonical": "https://tcgprices.app/singles/pokemon/stormfront",
+      "url": "https://tcgprices.app/singles/pokemon/majestic-dawn",
+      "final": "https://tcgprices.app/singles/pokemon/majestic-dawn",
+      "title": "Majestic Dawn Card Prices (Pokémon) | TCG Prices",
+      "description": "Prices for all 100 cards in Pokémon Majestic Dawn, from Glaceon LV.X at US$537.50. TCGplayer market prices, updated daily.",
+      "canonical": "https://tcgprices.app/singles/pokemon/majestic-dawn",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Stormfront card prices",
-      "kb": 383,
+      "h1Text": "Majestic Dawn card prices",
+      "kb": 374,
       "mainStartsAtKb": 28,
-      "textChars": 5292,
+      "textChars": 5362,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -307,6 +392,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -320,18 +422,18 @@
       }
     },
     {
-      "url": "https://tcgprices.app/singles/pokemon-japan/s8-fusion-arts",
-      "final": "https://tcgprices.app/singles/pokemon-japan/s8-fusion-arts",
-      "title": "S8: Fusion Arts Card Prices (Pokémon Japan) | TCG Prices",
-      "description": "Prices for all 129 cards in Pokémon Japan S8: Fusion Arts, from Mew VMAX at US$60.08. TCGplayer market prices, updated daily.",
-      "canonical": "https://tcgprices.app/singles/pokemon-japan/s8-fusion-arts",
+      "url": "https://tcgprices.app/singles/pokemon-japan/s10p-space-juggler",
+      "final": "https://tcgprices.app/singles/pokemon-japan/s10p-space-juggler",
+      "title": "S10P: Space Juggler Card Prices (Pokémon Japan) | TCG Prices",
+      "description": "Prices for all 88 cards in Pokémon Japan S10P: Space Juggler, from Origin Forme Palkia V at US$86.98. TCGplayer market prices, updated daily.",
+      "canonical": "https://tcgprices.app/singles/pokemon-japan/s10p-space-juggler",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "S8: Fusion Arts card prices",
-      "kb": 423,
+      "h1Text": "S10P: Space Juggler card prices",
+      "kb": 366,
       "mainStartsAtKb": 28,
-      "textChars": 6666,
+      "textChars": 5763,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -342,6 +444,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -377,6 +496,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -390,21 +526,21 @@
       }
     },
     {
-      "url": "https://tcgprices.app/sets/fearsome-rivals",
-      "final": "https://tcgprices.app/sets/fearsome-rivals",
-      "title": "Dragon Ball Super Fearsome Rivals (BT29) Booster Box Prices",
-      "description": "Dragon Ball Super Fearsome Rivals (BT29) booster box, pack and sealed prices. Compare 3 sealed products by store and country, with TCGplayer market prices and availability.",
-      "canonical": "https://tcgprices.app/sets/fearsome-rivals",
+      "url": "https://tcgprices.app/sets/girls-band-cry-premium-booster",
+      "final": "https://tcgprices.app/sets/girls-band-cry-premium-booster",
+      "title": "Girls Band Cry Premium Booster Booster Box Prices",
+      "description": "Weiss Schwarz Girls Band Cry Premium Booster booster box, pack and sealed prices. Compare 5 sealed products by store and country, with TCGplayer market prices and availability.",
+      "canonical": "https://tcgprices.app/sets/girls-band-cry-premium-booster",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Dragon Ball Super Fearsome Rivals booster box & sealed prices",
-      "kb": 191,
+      "h1Text": "Weiss Schwarz Girls Band Cry Premium Booster booster box & sealed prices",
+      "kb": 202,
       "mainStartsAtKb": 28,
-      "textChars": 1815,
+      "textChars": 2621,
       "priceInHtml": true,
-      "answer": " compare pack prices Buy now ↗ Fearsome Rivals Booster Box Case $2,550 at TCGplayer Price history Buy now ↗ Fearsome Rivals Booster Pack $5.00 at TCGplayer Compare 6 stores Buy now ↗ Dragon Ball Super Fearsome Rivals (BT",
-      "answerAge": 351,
+      "answer": " compare pack prices Buy now ↗ Girls Band Cry Premium Booster Box Case $999.00 at TCGplayer Price history Buy now ↗ Girls Band Cry Premium Booster Pack $9.97 at Larry's Game Store Compare 2 stores Buy now ↗ Girls Band Cr",
+      "answerAge": 330,
       "ldTypes": [
         "ItemList",
         "ListItem",
@@ -413,6 +549,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -426,21 +579,21 @@
       }
     },
     {
-      "url": "https://tcgprices.app/sets/heavy-hitters",
-      "final": "https://tcgprices.app/sets/heavy-hitters",
-      "title": "Flesh and Blood Heavy Hitters Booster Box & Sealed Prices",
-      "description": "Flesh and Blood Heavy Hitters booster box, pack and sealed prices. Compare 4 sealed products by store and country, with TCGplayer market prices and availability.",
-      "canonical": "https://tcgprices.app/sets/heavy-hitters",
+      "url": "https://tcgprices.app/sets/phantom-nightmare",
+      "final": "https://tcgprices.app/sets/phantom-nightmare",
+      "title": "Yu-Gi-Oh! Phantom Nightmare (PHNI) Booster Box Prices",
+      "description": "Yu-Gi-Oh! Phantom Nightmare (PHNI) booster box, pack and sealed prices. Compare 2 sealed products by store and country, with TCGplayer market prices and availability.",
+      "canonical": "https://tcgprices.app/sets/phantom-nightmare",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Flesh and Blood Heavy Hitters booster box & sealed prices",
-      "kb": 201,
+      "h1Text": "Yu-Gi-Oh! Phantom Nightmare booster box & sealed prices",
+      "kb": 186,
       "mainStartsAtKb": 28,
-      "textChars": 2389,
+      "textChars": 1936,
       "priceInHtml": true,
-      "answer": " compare pack prices Buy now ↗ Heavy Hitters Booster Box Case $260.00 at TCGplayer Price history Buy now ↗ Heavy Hitters Booster Pack $3.95 at Lazarus Games Compare 28 stores Buy now ↗ Heavy Hitters Blitz Deck Display $3",
-      "answerAge": 1051,
+      "answer": " 5 stores $2.86 market View deals Phantom Nightmare prices at a glance Phantom Nightmare came out on 9 Feb 2024, 2.9 years ago.",
+      "answerAge": 1044,
       "ldTypes": [
         "ItemList",
         "ListItem",
@@ -449,6 +602,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -458,7 +628,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -471,9 +641,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "TCG stores we compare",
-      "kb": 994,
+      "kb": 996,
       "mainStartsAtKb": 28,
-      "textChars": 51381,
+      "textChars": 51456,
       "priceInHtml": false,
       "answer": null,
       "answerAge": null,
@@ -481,6 +651,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -494,18 +681,18 @@
       }
     },
     {
-      "url": "https://tcgprices.app/stores/everythinggames",
-      "final": "https://tcgprices.app/stores/everythinggames",
-      "title": "Everything Games prices compared (Canada) | TCG Prices | TCG Prices",
-      "description": "Everything Games has 155 sealed products in stock on TCG Prices today (Magic, Pokémon, Flesh and Blood), and the lowest Canada store price on 5 of them. Compare every store.",
-      "canonical": "https://tcgprices.app/stores/everythinggames",
+      "url": "https://tcgprices.app/stores/exorgames",
+      "final": "https://tcgprices.app/stores/exorgames",
+      "title": "Exor Games prices compared (Canada) | TCG Prices | TCG Prices",
+      "description": "Exor Games has 151 sealed products in stock on TCG Prices today (Magic, Flesh and Blood, Pokémon), and the lowest Canada store price on 6 of them. Compare every store.",
+      "canonical": "https://tcgprices.app/stores/exorgames",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Everything Games",
-      "kb": 161,
+      "h1Text": "Exor Games",
+      "kb": 163,
       "mainStartsAtKb": 28,
-      "textChars": 1071,
+      "textChars": 1144,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -516,6 +703,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -529,19 +733,19 @@
       }
     },
     {
-      "url": "https://tcgprices.app/stores/moxboardinghouse",
-      "final": "https://tcgprices.app/stores/moxboardinghouse",
-      "title": "Mox Boarding House prices compared (United States) | TCG Prices | TCG Prices",
-      "description": "Mox Boarding House has 158 sealed products in stock on TCG Prices today (Magic, Pokémon), and the lowest United States store price on 12 of them. Compare every store.",
-      "canonical": "https://tcgprices.app/stores/moxboardinghouse",
+      "url": "https://tcgprices.app/stores/mythicstore",
+      "final": "https://tcgprices.app/stores/mythicstore",
+      "title": "The Mythic Store prices compared (Canada) | TCG Prices | TCG Prices",
+      "description": "The Mythic Store has 229 sealed products in stock on TCG Prices today (Magic, Pokémon, Lorcana), and the lowest Canada store price on 0 of them. Compare every store.",
+      "canonical": "https://tcgprices.app/stores/mythicstore",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Mox Boarding House",
-      "kb": 165,
+      "h1Text": "The Mythic Store",
+      "kb": 158,
       "mainStartsAtKb": 28,
-      "textChars": 1435,
-      "priceInHtml": true,
+      "textChars": 799,
+      "priceInHtml": false,
       "answer": null,
       "answerAge": null,
       "ldTypes": [
@@ -551,6 +755,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -583,6 +804,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -599,7 +837,7 @@
       "url": "https://tcgprices.app/games/yugioh/deck",
       "final": "https://tcgprices.app/games/yugioh/deck",
       "title": "Yu-Gi-Oh! Deck Prices: All 6 Compared | TCG Prices",
-      "description": "Newest in stock in the US: THE CHRONICLES DECK: Spirit Charmers (All-Foil Edition) Deck from $7.99 at Collectors Emporium NY (TCGplayer market $9.93). Prices for all 6 Yu-Gi-Oh! decks across 1,364 stores, TCGplayer and eBay, newest set first.",
+      "description": "Newest in stock in the US: THE CHRONICLES DECK: Spirit Charmers (All-Foil Edition) Deck from $7.99 at Collectors Emporium NY (TCGplayer market $9.93). Prices for all 6 Yu-Gi-Oh! decks across 1,366 stores, TCGplayer and eBay, newest set first.",
       "canonical": "https://tcgprices.app/games/yugioh/deck",
       "selfCanonical": true,
       "noindex": false,
@@ -622,6 +860,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 1,
         "faq": true,
@@ -638,7 +893,7 @@
       "url": "https://tcgprices.app/games/weiss-schwarz/starter-deck",
       "final": "https://tcgprices.app/games/weiss-schwarz/starter-deck",
       "title": "Weiß Schwarz Starter Deck Prices: All 46 Compared",
-      "description": "Newest in stock in the US: Forbidden Door 2: NJPW Trial Deck from $19.99 at LegendsSportsGames (TCGplayer market $24.99). Prices for all 46 Weiss Schwarz starter decks across 1,364 stores, TCGplayer and eBay, newest set first.",
+      "description": "Newest in stock in the US: Forbidden Door 2: NJPW Trial Deck from $19.99 at LegendsSportsGames (TCGplayer market $24.99). Prices for all 46 Weiss Schwarz starter decks across 1,366 stores, TCGplayer and eBay, newest set first.",
       "canonical": "https://tcgprices.app/games/weiss-schwarz/starter-deck",
       "selfCanonical": true,
       "noindex": false,
@@ -661,6 +916,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 1,
         "faq": true,
@@ -697,6 +969,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 3,
         "faq": true,
@@ -736,6 +1025,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 3,
         "faq": true,
@@ -758,9 +1064,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Forbidden Door booster box prices",
-      "kb": 277,
+      "kb": 274,
       "mainStartsAtKb": 28,
-      "textChars": 5076,
+      "textChars": 5033,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -775,6 +1081,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 3,
         "faq": true,
@@ -807,6 +1130,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -848,6 +1188,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 4,
         "faq": true,
@@ -872,7 +1229,7 @@
       "h1Text": "Pokémon Delta Reign Sealed Prices: Booster Box, ETB, Bundle",
       "kb": 186,
       "mainStartsAtKb": 29,
-      "textChars": 5390,
+      "textChars": 5389,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 6 November 2026",
       "answerAge": 43,
@@ -889,6 +1246,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 4,
         "faq": true,
@@ -905,7 +1279,7 @@
       "url": "https://tcgprices.app/sealed",
       "final": "https://tcgprices.app/sealed",
       "title": "Sealed TCG Prices & Pre-orders: 30 Card Games | TCG Prices",
-      "description": "Newest box in stock in the US: Reach the God Booster Box from $185.99 at Apollo's Vault (TCGplayer market $169.64). Compare 5,074 sealed products from 30 card games across 1,364 stores and TCGplayer: booster boxes, cases, ETBs, decks and pre-orders.",
+      "description": "Newest box in stock in the US: Reach the God Booster Box from $185.99 at Apollo's Vault (TCGplayer market $169.64). Compare 5,077 sealed products from 30 card games across 1,366 stores and TCGplayer: booster boxes, cases, ETBs, decks and pre-orders.",
       "canonical": "https://tcgprices.app/sealed",
       "selfCanonical": true,
       "noindex": false,
@@ -913,7 +1287,7 @@
       "h1Text": "TCG booster box and sealed prices",
       "kb": 488,
       "mainStartsAtKb": 29,
-      "textChars": 10904,
+      "textChars": 10922,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -921,6 +1295,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -957,6 +1348,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -993,6 +1401,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -1029,5 +1454,10 @@
   "geoNotes": [
     "14 of 24 pages have no question heading or FAQ to quote",
     "3 of 3 product answer lines don't name the store (\"$X at Store\")"
-  ]
+  ],
+  "agentLinks": {
+    "total": 0,
+    "tagged": 0,
+    "pct": null
+  }
 }

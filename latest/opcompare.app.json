@@ -1,6 +1,6 @@
 {
   "origin": "https://opcompare.app",
-  "at": "2026-12-19T00:41:41.240Z",
+  "at": "2026-12-19T07:24:10.448Z",
   "home": {
     "status": 200,
     "final": "https://opcompare.app/",
@@ -146,6 +146,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 2,
+        "tagged": 2,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          1,
+          1
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 8,
         "faq": true,
@@ -187,6 +204,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -229,6 +263,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -271,6 +322,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -295,7 +363,7 @@
       "h1Text": "Mamaragan",
       "kb": 579,
       "mainStartsAtKb": 29,
-      "textChars": 14758,
+      "textChars": 14759,
       "priceInHtml": true,
       "answer": " OP15-078 Cheapest in-stock price for Mamaragan OP15-078 in the United States (checked 18 Dec 2026): US$28.00 at NP Collectibles.",
       "answerAge": 1,
@@ -322,6 +390,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 14,
+        "tagged": 14,
+        "ebay": [
+          13,
+          13
+        ],
+        "tcgplayer": [
+          1,
+          1
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 5,
         "faq": true,
@@ -346,7 +431,7 @@
       "h1Text": "Shanks SP · Gold",
       "kb": 470,
       "mainStartsAtKb": 29,
-      "textChars": 12152,
+      "textChars": 12154,
       "priceInHtml": true,
       "answer": " Gold) OP09-004 in the United States (checked 18 Dec 2026): US$910.03 at TCGplayer.",
       "answerAge": 1,
@@ -373,6 +458,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 7,
+        "tagged": 7,
+        "ebay": [
+          6,
+          6
+        ],
+        "tcgplayer": [
+          1,
+          1
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 6,
         "faq": true,
@@ -420,6 +522,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 6,
+        "tagged": 6,
+        "ebay": [
+          5,
+          5
+        ],
+        "tcgplayer": [
+          1,
+          1
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 5,
         "faq": true,
@@ -444,7 +563,7 @@
       "h1Text": "One Piece Leader cards",
       "kb": 494,
       "mainStartsAtKb": 29,
-      "textChars": 9998,
+      "textChars": 10002,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -461,6 +580,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -502,6 +638,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -543,6 +696,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -589,6 +759,23 @@
         "Product without image"
       ],
       "sameAs": true,
+      "buyLinks": {
+        "total": 4,
+        "tagged": 4,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -613,7 +800,7 @@
       "h1Text": "OP04 Kingdoms of Intrigue - Booster Box",
       "kb": 364,
       "mainStartsAtKb": 29,
-      "textChars": 7132,
+      "textChars": 7134,
       "priceInHtml": true,
       "answer": " released 22 September 2023 As of 18 December 2026 : the cheapest OP04 Kingdoms of Intrigue - Booster Box (OP-04 Kingdoms of Intrigue) in the United States is US$484.99 at Zulus Games , in stock at 1 store we track.",
       "answerAge": 1184,
@@ -637,6 +824,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 11,
+        "tagged": 11,
+        "ebay": [
+          10,
+          10
+        ],
+        "tcgplayer": [
+          1,
+          1
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 1,
         "faq": false,
@@ -681,6 +885,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 3,
+        "tagged": 3,
+        "ebay": [
+          2,
+          2
+        ],
+        "tcgplayer": [
+          1,
+          1
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 1,
         "faq": false,
@@ -705,7 +926,7 @@
       "h1Text": "One Piece sets — card lists & prices",
       "kb": 345,
       "mainStartsAtKb": 29,
-      "textChars": 11610,
+      "textChars": 11612,
       "priceInHtml": true,
       "answer": "EB06 Extra Booster East Blue 29 January 2027 OP19 Come In, World 5 March 2027 Booster sets OP18 163 cards The Dominance of God Released 20 Nov 2026 Top card: Saint Gunko US$2,619 163 with a US listing OP17 179 cards The ",
       "answerAge": -41,
@@ -722,6 +943,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -764,6 +1002,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 6,
+        "tagged": 6,
+        "ebay": [
+          6,
+          6
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -786,9 +1041,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Extra Booster Memorial Collection card list & prices",
-      "kb": 549,
+      "kb": 551,
       "mainStartsAtKb": 29,
-      "textChars": 14507,
+      "textChars": 14792,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 3 May 2024",
       "answerAge": 960,
@@ -806,6 +1061,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 6,
+        "tagged": 6,
+        "ebay": [
+          6,
+          6
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -847,6 +1119,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 2,
         "faq": false,
@@ -893,6 +1182,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 32,
+        "tagged": 32,
+        "ebay": [
+          19,
+          19
+        ],
+        "tcgplayer": [
+          13,
+          13
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 5,
         "faq": true,
@@ -939,6 +1245,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 32,
+        "tagged": 32,
+        "ebay": [
+          19,
+          19
+        ],
+        "tcgplayer": [
+          13,
+          13
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 4,
         "faq": true,
@@ -985,6 +1308,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 30,
+        "tagged": 30,
+        "ebay": [
+          17,
+          17
+        ],
+        "tcgplayer": [
+          13,
+          13
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 5,
         "faq": true,
@@ -1031,6 +1371,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 32,
+        "tagged": 32,
+        "ebay": [
+          19,
+          19
+        ],
+        "tcgplayer": [
+          13,
+          13
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 2,
         "faq": true,
@@ -1077,6 +1434,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 30,
+        "tagged": 30,
+        "ebay": [
+          17,
+          17
+        ],
+        "tcgplayer": [
+          13,
+          13
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 2,
         "faq": true,
@@ -1118,6 +1492,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -1159,6 +1550,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -1200,6 +1608,23 @@
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
       "geo": {
         "qHeads": 0,
         "faq": false,
@@ -1245,5 +1670,10 @@
     "13 of 24 pages have no question heading or FAQ to quote",
     "3 of 6 product pages have no FAQPage",
     "2 of 6 product pages carry no fresh date (schema dateModified/priceValidUntil or a visible date within 3 days)"
-  ]
+  ],
+  "agentLinks": {
+    "total": 215,
+    "tagged": 215,
+    "pct": 100
+  }
 }

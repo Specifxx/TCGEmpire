@@ -1,6 +1,6 @@
 {
   "origin": "https://kaeyoung.com",
-  "at": "2026-12-19T00:44:28.876Z",
+  "at": "2026-12-19T07:26:41.248Z",
   "home": {
     "status": 503,
     "final": "https://kaeyoung.com/",
@@ -14,5 +14,10 @@
   "geoScore": 0,
   "geoNotes": [
     "site down"
-  ]
+  ],
+  "agentLinks": {
+    "total": 0,
+    "tagged": 0,
+    "pct": null
+  }
 }
