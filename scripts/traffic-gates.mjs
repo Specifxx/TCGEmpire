@@ -86,7 +86,9 @@ async function dailyVisitors(projectId, n) {
   const val = (r) => Number(r.visitors ?? r.devices ?? 0) || 0;
   const key = (r) => String(r.day ?? r.date ?? r.timestamp ?? "").slice(0, 10);
   for (const r of all.data ?? []) if (out.has(key(r))) out.set(key(r), out.get(key(r)) + val(r));
-  for (const r of cn.data ?? []) if (out.has(key(r))) out.set(key(r), Math.max(0, out.get(key(r)) - val(r)));
+  const cnDays = [];
+  for (const r of cn.data ?? []) if (out.has(key(r))) { cnDays.push(val(r)); out.set(key(r), Math.max(0, out.get(key(r)) - val(r))); }
+  if (process.env.DEBUG) console.log(`  days ${JSON.stringify([...out.values()])} cn ${JSON.stringify(cnDays)} raw ${JSON.stringify((all.data ?? []).slice(-3))}`);
   return [...out.values()];
 }
 
@@ -97,6 +99,7 @@ async function main() {
   }
   const prev = PREV && existsSync(PREV) ? JSON.parse(readFileSync(PREV, "utf8")) : { sites: {} };
   const projects = (await get("/v9/projects?limit=100")).projects ?? [];
+  if (process.env.DEBUG) console.log("projects " + projects.map((p) => p.name).join(" "));
   const today = new Date().toISOString().slice(0, 10);
   const sites = {};
   let failed = 0;

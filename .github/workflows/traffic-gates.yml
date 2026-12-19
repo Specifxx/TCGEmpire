@@ -36,6 +36,7 @@ jobs:
           VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
           PREV: /tmp/prev.json
           OUT: /tmp/traffic-gates.json
+          DEBUG: ${{ github.event_name == 'push' && '1' || '' }}
         run: node scripts/traffic-gates.mjs
       - name: Publish
         # A push to a claude/ branch is a dry run: it reads and prints, never publishes.
