@@ -63,6 +63,10 @@ export const SISTER_PREMIUM_SITES: PremiumSite[] = [
   // FigureCompare (2026-12-19, owner: Premium and accounts on the new and smaller sites): sign-in and Premium (no pop-ups for members). Its
   // alerts stay in the shared alert service as before; the sign-in email is quiet (never names RiftCompare), from its alert-site entry.
   { key: "figure", name: "FigureCompare", url: "https://figurecompare.com", oldHosts: ["www.figurecompare.com"] },
+  // CamCompare (2026-12-19, owner: "connect it as well"): Premium on the shared account next to its own community sign-in (magic links, its
+  // own database), which is unchanged. Apex url with the www host as an old host: the canonical host is www.camcompare.app, and an origin's
+  // www is dropped before matching. Sign-in only and quiet (SIGN_IN_ONLY_BRANDS).
+  { key: "cam", name: "CamCompare", url: "https://camcompare.app", oldHosts: ["www.camcompare.app"] },
   { key: "trd", name: "TCG Release Dates", url: "https://tcgreleasedates.com", oldHosts: ["www.tcgreleasedates.com"] },
   { key: "rtb", name: "Rip the Box", url: "https://ripthebox.com", oldHosts: ["www.ripthebox.com"] },
 ];
@@ -71,7 +75,7 @@ export const SISTER_PREMIUM_SITES: PremiumSite[] = [
  * The sign-in email's look for a premium site that keeps its own alerts and so is not a shared-alert site (Compare Empire, 2026-11-28:
  * its alert table is its own, and it must never accept a shared alert, tests/sister-alerts.test.ts). Quiet: the email names only it.
  */
-const SIGN_IN_ONLY_BRANDS: Record<string, { color: string }> = { ce: { color: "#5B3DF5" }, trd: { color: "#2457e0" }, rtb: { color: "#d9480f" } };
+const SIGN_IN_ONLY_BRANDS: Record<string, { color: string }> = { ce: { color: "#5B3DF5" }, trd: { color: "#2457e0" }, rtb: { color: "#d9480f" }, cam: { color: "#2563eb" } };
 
 export function signInMailBrand(site: PremiumSite): SisterAlertSite | null {
   const b = SIGN_IN_ONLY_BRANDS[site.key];
