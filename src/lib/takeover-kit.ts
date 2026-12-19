@@ -7,9 +7,12 @@
 //   • Who: every visitor, phone and desktop, from KIT.start to KIT.end; never Premium (the layout wraps it in NoPopupsForPremium
 //     where the site has members), never while typing, never over another open dialog, never in a background tab, never on the
 //     pages where a visitor pays us, signs in or writes to us (kitPathAllowed).
-//   • When: KIT.FIRST_PAGE_MS into the visit's first page, then every page view (KIT.REPEAT_EVERY), once more KIT.REOPEN_AFTER_MS
-//     after a close on the same page, at most KIT.MAX_PER_VISIT a visit (DexCompare's "h3" settings).
+//   • When: KIT.FIRST_PAGE_MS into the visit's first page, then every KIT.REPEAT_EVERY-th page view, at most KIT.MAX_PER_VISIT a
+//     visit; a close is never undone on the same page (KIT.REOPENS_PER_PAGE 0).
 //   • Escape: the ✕ is locked KIT.CLOSE_LOCK_S seconds (countdown), then ✕, Escape and "No thanks" close it; a tile click unlocks it.
+//   • CALMER "k2" from 19 Dec 2026 (owner, after a visitor wrote "a really annoying site with mandatory pop up ads, with countdown
+//     timers … avoid it": "make the pop-ups less mandatory … like 3 seconds"): lock 5 s -> 3 s, every page -> every second page,
+//     the same-page reopen after 45 s is gone, at most 6 a visit (was 12). "k1" events are the old settings; read the two apart.
 //   • Arms: each browser is dealt one of the site's programmes at random and keeps it (localStorage `tko-arm`): TCGplayer and eBay
 //     50/50 on card sites until one wins, eBay alone where the site has no TCGplayer programme. A site with `holdout` deals that
 //     share "hold" (never sees it) so net earnings stay measurable (a pop-up took about a third of other buy clicks on Dex).
@@ -28,15 +31,15 @@ export const KIT = {
   end: Date.parse("2027-01-16T00:00:00Z"),
   FIRST_PAGE_MS: 2500,
   LATER_PAGE_MS: 1500,
-  CLOSE_LOCK_S: 5,
-  REPEAT_EVERY: 1,
-  MAX_PER_VISIT: 12,
+  CLOSE_LOCK_S: 3,
+  REPEAT_EVERY: 2,
+  MAX_PER_VISIT: 6,
   REOPEN_AFTER_MS: 45_000,
-  REOPENS_PER_PAGE: 1,
+  REOPENS_PER_PAGE: 0,
   SHOW: 8,
   MIN_TILES: 4,
   /** On every event, so a later change of settings reads apart. */
-  VERSION: "k1",
+  VERSION: "k2",
 } as const;
 
 export function kitLive(now: number, on: boolean, quiet: boolean, env?: string): boolean {
