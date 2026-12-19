@@ -29050,3 +29050,11 @@ Owner: "more channels to give people giveaway points", only things that need nob
 (liveWeights) and added to the community points; rounds opening from BONUS_190_FROM only, so a closed round never changes. A price alert is
 not a task: it already gives the free bonus. Purchases through eBay or TCGplayer are NOT rewarded: our links carry no account, and the
 programmes' rules (Amazon's explicitly) forbid incentivised purchases.
+
+## 2026-12-19: calmer pop-ups (owner)
+
+A visitor wrote that a site of ours was "really annoying … mandatory pop up ads, with countdown timers … avoid it". The owner: "make
+the pop-ups less mandatory … like 3 seconds". The takeover pop-up now locks its close button for 3 s (was 5), shows at most every
+second page, never comes back on a page after it was closed (the 45-60 s same-page repeat is gone), and shows at most 6 times a visit
+(was 8-12). Holdouts, Premium exclusion and the window are unchanged. Events carry a new settings version so the old and new periods
+read apart.
