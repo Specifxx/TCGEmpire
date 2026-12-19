@@ -1,0 +1,50 @@
+name: Traffic gates (ads and pop-ups on growing sites)
+
+# Owner, 19 Dec 2026: growing sites show ordinary ads only once they have consistently 100 visitors a day, and pop-ups only
+# at consistently 200. This reads Vercel Web Analytics once a day and force-pushes ONE public file (on/off per site, no
+# counts) to the `traffic-gates` branch; each growing site reads it at build. See scripts/traffic-gates.mjs.
+on:
+  schedule:
+    - cron: "40 2 * * *"
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/traffic-gates.yml", "scripts/traffic-gates.mjs"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: traffic-gates
+  cancel-in-progress: false
+
+jobs:
+  gates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Previous gates
+        run: |
+          git fetch --depth=1 origin traffic-gates 2>/dev/null && git show FETCH_HEAD:traffic-gates.json > /tmp/prev.json || echo '{"sites":{}}' > /tmp/prev.json
+      - name: Decide
+        env:
+          VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+          PREV: /tmp/prev.json
+          OUT: /tmp/traffic-gates.json
+        run: node scripts/traffic-gates.mjs
+      - name: Publish
+        # A push to a claude/ branch is a dry run: it reads and prints, never publishes.
+        if: github.event_name != 'push'
+        run: |
+          test -s /tmp/traffic-gates.json || { echo "nothing to publish"; exit 0; }
+          cd "$(mktemp -d)"
+          git init -q -b traffic-gates
+          cp /tmp/traffic-gates.json .
+          git -c user.name="traffic-gates" -c user.email="actions@users.noreply.github.com" add traffic-gates.json
+          git -c user.name="traffic-gates" -c user.email="actions@users.noreply.github.com" commit -qm "traffic gates $(date -u +%F)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" traffic-gates

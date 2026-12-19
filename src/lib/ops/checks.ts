@@ -456,6 +456,8 @@ export const JOBS: { file: string; title: string; staleH: number; scheduledSince
   { file: "production-deploy.yml", title: "Daily release job", staleH: 40 },
   // Every three hours (2026-12-09): re-exports and releases when the live snapshot is at least 10 hours old.
   { file: "price-freshness.yml", title: "Price freshness self-heal job", staleH: 12, scheduledSince: "2026-12-10T00:00:00Z" },
+  // Daily (2026-12-19, owner): decides ads / pop-ups on the growing sites from their visitors (traffic-gates branch).
+  { file: "traffic-gates.yml", title: "Traffic gates job (ads and pop-ups by visitors)", staleH: 36, scheduledSince: "2026-12-19T00:00:00Z" },
   // Weekly (2026-10-15): a week and a day before it reads as late.
   { file: "promo-art.yml", title: "Promo art job (weekly)", staleH: 200 },
   // Three times a week (2026-10-26): the longest gap is three days.
