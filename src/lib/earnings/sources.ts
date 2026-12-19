@@ -33,6 +33,8 @@ import {
   type SkuLine,
   mergeDays,
   invoiceBonusDays,
+  keepBonusMonths,
+  KNOWN_IMPACT_BONUSES,
   otherEarningsBonuses,
   stripeDays,
   windows,
@@ -210,6 +212,9 @@ async function impactOtherEarnings(sid: string, headers: Record<string, string>,
   throw lastError;
 }
 
+/** Every Impact bonus month ever seen (core.ts keepBonusMonths). */
+const IMPACT_BONUS_LEDGER = "impact-bonus-ledger";
+
 const fetchImpact: Fetcher = async (previous) => {
   const sid = process.env.IMPACT_ACCOUNT_SID;
   const token = process.env.IMPACT_AUTH_TOKEN;
@@ -255,8 +260,15 @@ const fetchImpact: Fetcher = async (previous) => {
       bonusNote = invoiceFailureNote(e2 instanceof Error ? scrubSecrets(e2.message) : "failed");
     }
   }
-  const bonusDays = invoiceBonusDays(bonusNote ? null : impactBonusDays(bonuses), previous);
-  if (bonusNote && bonusDays.length) bonusNote += " Showing previously reported bonuses.";
+  // Every bonus month ever seen stays (core.ts keepBonusMonths): the ledger row, the last result's bonus check and
+  // the two bonuses read off the portal on 17 Dec. A read that misses a month never takes it off the dashboard.
+  const ledger = (await readStored<DayAmount[]>([IMPACT_BONUS_LEDGER])).get(IMPACT_BONUS_LEDGER) ?? [];
+  const known = keepBonusMonths(keepBonusMonths(ledger, invoiceBonusDays(null, previous)), KNOWN_IMPACT_BONUSES);
+  const freshDays = bonusNote ? [] : impactBonusDays(bonuses);
+  const bonusDays = keepBonusMonths(freshDays, known);
+  const keptMonths = bonusDays.length - freshDays.filter((d) => d.cents).length;
+  if (keptMonths > 0) bonusNote += ` ${keptMonths} earlier bonus month${keptMonths === 1 ? "" : "s"} kept from previous reads (the latest read did not show ${keptMonths === 1 ? "it" : "them"}).`;
+  await writeStored(IMPACT_BONUS_LEDGER, bonusDays);
   // Bonuses typed in from Impact's Finance pages (core.ts, manualBonusDays): only months the invoices don't show.
   const typed = await prisma.manualEarning
     .findMany({ where: { source: "impactbonus" }, select: { day: true, currency: true, amountCents: true }, orderBy: { day: "asc" }, take: 500 })
@@ -282,7 +294,7 @@ const fetchImpact: Fetcher = async (previous) => {
       { label: `Approved (${count("APPROVED")} actions)`, counted: true, days: impactActionDays(actions, ["APPROVED"]) },
       { label: `Pending (${actions.length - count("APPROVED") - count("REVERSED")} actions)`, counted: true, days: impactActionDays(actions, ["PENDING"]) },
       { label: `Reversed (${count("REVERSED")} actions, not counted)`, counted: false, days: impactActionDays(actions, ["REVERSED"]) },
-      { label: bonusNote ? (bonusDays.length ? "Performance bonus (last known)" : "Performance bonus (unavailable)") : `Performance bonus (${new Set(bonuses.map((b) => b.key)).size} from ${bonusFrom.startsWith("the ") ? "Other Earnings" : "invoices"})`, counted: true, days: bonusDays },
+      { label: bonusNote && !freshDays.length ? (bonusDays.length ? "Performance bonus (last known)" : "Performance bonus (unavailable)") : `Performance bonus (${new Set(bonuses.map((b) => b.key)).size} from ${bonusFrom.startsWith("the ") ? "Other Earnings" : "invoices"})`, counted: true, days: bonusDays },
       { label: `Impact bonuses entered by hand (${typed.length} entries)`, counted: true, days: handDays },
     ],
     detail: `${actions.length} actions, fetched ${how}, plus performance bonuses${bonusFrom ? ` from ${bonusFrom}` : ""} (dated to the month they reward) and any typed in below. Payouts in each action's own currency.${bonusNote}${itemNote}`,

@@ -29058,3 +29058,12 @@ the pop-ups less mandatory … like 3 seconds". The takeover pop-up now locks it
 second page, never comes back on a page after it was closed (the 45-60 s same-page repeat is gone), and shows at most 6 times a visit
 (was 8-12). Holdouts, Premium exclusion and the window are unchanged. Events carry a new settings version so the old and new periods
 read apart.
+
+## 2026-12-19: Impact bonuses never drop off the dashboard
+
+Owner, 19 Dec: "why did the performance bonus earnings disappear from the dashboard? ... It shouldn't be disappearing." The bonus
+line came only from the latest read of Impact's Other Earnings report, so any read that did not list a month (a report that
+answers without the row, a bonus that leaves the report once paid, a failed read with no earlier result) took it off. Now every
+bonus month ever seen is kept in the stored row `earnings:impact-bonus-ledger` (`keepBonusMonths`, core.ts): a month the latest
+read shows takes its figure, a month it doesn't keeps its last one. The ledger is seeded with the two bonuses read off the portal
+on 17 Dec (`KNOWN_IMPACT_BONUSES`: Oct US$125.72, Nov US$319.55), and the detail line says when months were kept from earlier reads.

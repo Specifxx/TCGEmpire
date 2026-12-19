@@ -632,6 +632,21 @@ export function impactBonusDays(bonuses: readonly ImpactBonus[]): DayAmount[] {
   return mergeDays([...once.values()].map((b) => ({ day: b.day, currency: b.currency, cents: b.cents, pendingCents: b.paid ? 0 : b.cents })));
 }
 
+// Bonuses never drop off (owner, 2026-12-19: "why did the performance bonus earnings disappear ... it shouldn't be
+// disappearing"). A bonus is one fact per month, so every month ever seen is kept in a ledger: a month the latest read
+// shows takes that read's figure (it can move from pending to paid), and a month it no longer shows keeps its last figure.
+// KNOWN_IMPACT_BONUSES seeds the ledger with the two bonuses read off Impact's Finance > Other Earnings on 17 Dec 2026.
+export const KNOWN_IMPACT_BONUSES: readonly DayAmount[] = [
+  { day: "2026-10-31", currency: "USD", cents: 12572, pendingCents: 0 },
+  { day: "2026-11-30", currency: "USD", cents: 31955, pendingCents: 31955 },
+];
+
+export function keepBonusMonths(fresh: readonly DayAmount[], known: readonly DayAmount[]): DayAmount[] {
+  const freshMonths = new Set(fresh.filter((d) => d.cents).map((d) => `${d.day.slice(0, 7)}|${d.currency}`));
+  const kept = known.filter((d) => d.cents && !freshMonths.has(`${d.day.slice(0, 7)}|${d.currency}`));
+  return mergeDays([...fresh, ...kept].map((d) => ({ day: d.day, currency: d.currency, cents: d.cents, pendingCents: d.pendingCents ?? 0 })));
+}
+
 // Impact's "Other Earnings" report (handle other_earnings; owner, 2026-12-17: "is there a way for our api to get the figures"):
 // "a list of Other Earnings such as Partner Funds Transfer, Performance Bonus given by the brands". Our API key reads
 // Reports (the SKU report proves it) but is refused on /Invoices, so this report is how bonuses arrive automatically.
