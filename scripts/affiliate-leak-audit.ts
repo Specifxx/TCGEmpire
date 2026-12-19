@@ -41,6 +41,7 @@ const ALL = [
   "https://gundamcompare.com",
   "https://lorcanacompare.com",
   "https://cyberpunkcompare.com",
+  "https://ygocompare.com", // its own site again since 2026-12-11 (ygocompare #374 undid the fold)
   "https://swucompare.com",
   "https://fabcompare.app",
   "https://tcgreleasedates.com",
@@ -54,7 +55,6 @@ const ALL = [
 ];
 /** Folded into TCG Prices: every page must 301 there (a 200 here would be a site with nobody minding its links). */
 const MERGED: Array<[string, string]> = [
-  ["https://ygocompare.com/", "tcgprices.app"],
   ["https://bandaicompare.com/", "tcgprices.app"],
   ["https://tcgsinglesdb.com/", "tcgprices.app"],
 ];
@@ -91,7 +91,25 @@ interface SiteResult {
   clicks: { tested: number; tracked: number; events: Record<string, number>; untracked: Array<{ href: string; page: string }> };
   machine: { files: string[]; links: number; leaks: Leak[]; directPaid: number };
   stores: number;
+  vanity: Record<string, string>;
   error?: string;
+}
+
+/** Where an Impact vanity link lands: Impact answers with a redirect that names the account (…/c/<account>/…, irclickid). */
+async function impactVanity(url: string): Promise<string | null> {
+  let cur = url;
+  for (let hop = 0; hop < 3; hop++) {
+    try {
+      const r = await fetch(cur, { redirect: "manual", headers: { "user-agent": UA, "sec-fetch-mode": "navigate", accept: "text/html" }, signal: AbortSignal.timeout(15_000) });
+      const loc = r.headers.get("location");
+      if (!loc) return hop ? cur : null;
+      cur = new URL(loc, cur).toString();
+      if (/\/c\/\d+\//.test(cur) || /irclickid|irgwc|im_rewards|sharedid/i.test(cur) && !/partner\.tcgplayer\.com/.test(cur)) return cur;
+    } catch {
+      return null;
+    }
+  }
+  return cur;
 }
 
 const local = (u: URL, origin: URL) => u.hostname.replace(/^www\./, "") === origin.hostname.replace(/^www\./, "");
@@ -127,6 +145,8 @@ async function resolveGo(href: string, origin: URL, market: Market): Promise<{ u
 }
 
 const INIT = `
+  // Vercel Web Analytics sends nothing from an automated browser; the audit must see the event a person's click sends.
+  try { Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }); } catch (e) {}
   window.__opened = [];
   window.__audit = false;
   window.open = function (u) { try { window.__opened.push(String(u)); } catch (e) {} return null; };
@@ -324,7 +344,7 @@ async function auditSite(browser: Browser, entry: string): Promise<SiteResult> {
   const basePath = origin.pathname.replace(/\/$/, "");
   const res: SiteResult = {
     site: origin.host + basePath, pages: [], marketsRead: [], occurrences: 0, unique: 0, paid: {}, leaks: [], goUnresolved: [],
-    clicks: { tested: 0, tracked: 0, events: {}, untracked: [] }, machine: { files: [], links: 0, leaks: [], directPaid: 0 }, stores: 0,
+    clicks: { tested: 0, tracked: 0, events: {}, untracked: [] }, machine: { files: [], links: 0, leaks: [], directPaid: 0 }, stores: 0, vanity: {},
   };
   const found: Found[] = [];
   const contexts: BrowserContext[] = [];
@@ -386,6 +406,7 @@ async function auditSite(browser: Browser, entry: string): Promise<SiteResult> {
 
     // Resolve and judge every outbound link.
     const resolved = new Map<string, { url?: string; why?: string }>();
+    const vanity = new Map<string, string | null>();
     const uniq = new Set<string>();
     for (const f of found) {
       let u: URL;
@@ -405,7 +426,15 @@ async function auditSite(browser: Browser, entry: string): Promise<SiteResult> {
         }
         dest = r.url;
       }
-      const kind = classifyLink(dest);
+      let kind = classifyLink(dest);
+      // Impact vanity links (partner.tcgplayer.com/<code>, set per site in Vercel): read where they point before judging.
+      if (kind === "tcgplayer-wrong-account" && /^\/[A-Za-z0-9]{4,10}\/?$/.test(new URL(dest).pathname)) {
+        const code = new URL(dest).pathname;
+        if (!vanity.has(code)) vanity.set(code, await impactVanity(dest));
+        const v = vanity.get(code)!;
+        res.vanity[code] = v ?? "unresolved";
+        if (v) kind = /\/c\/7385758\//.test(v) || /[?&]irgwc=1/.test(v) && /7385758/.test(v) ? "tcgplayer" : "tcgplayer-wrong-account";
+      }
       if (kind === "ignore" || kind === "family") continue;
       res.occurrences++;
       const uniqKey = dest.split("#")[0]!;
@@ -464,6 +493,8 @@ function summary(results: SiteResult[], merged: string[]): string {
   const go = results.flatMap((r) => r.goUnresolved.map((g) => `- **${r.site}** ${g.href}: ${g.why}`));
   if (go.length) lines.push("", "### Our redirects that did not reach a store", "", ...go.slice(0, 40));
   if (merged.length) lines.push("", "### Merged sites not redirecting", "", ...merged.map((m) => `- ${m}`));
+  const v = results.filter((r) => Object.keys(r.vanity).length).map((r) => `- **${r.site}** ${Object.entries(r.vanity).map(([c, d]) => `${c} → ${d.slice(0, 140)}`).join("; ")}`);
+  if (v.length) lines.push("", "### Impact vanity links and where they land", "", ...v);
   lines.push("", "Events seen on click: " + results.map((r) => `${r.site} ${JSON.stringify(r.clicks.events)}`).join("; "));
   return lines.join("\n");
 }
