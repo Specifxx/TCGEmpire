@@ -59,10 +59,10 @@
       "EU": 3390,
       "SG": 6000,
       "UK": 3150,
-      "US": 3999
+      "US": 3499
     },
     "LGC|Bundle Case": {
-      "US": 79857
+      "US": 79855
     },
     "LGC|Champion Deck": {
       "AU": 3600,
@@ -122,7 +122,7 @@
       "US": 4999
     },
     "LGC|Showdown Decks": {
-      "US": 1999
+      "US": 2279
     },
     "OGN|Booster Box": {
       "AU": 33000,
@@ -130,19 +130,19 @@
       "EU": 6497,
       "SG": 21000,
       "UK": 14299,
-      "US": 13999
+      "US": 13949
     },
     "OGN|Booster Case": {
       "AU": 258000,
       "CA": 117174,
       "EU": 58999,
-      "US": 95000
+      "US": 92500
     },
     "OGN|Booster Pack": {
       "AU": 1500,
       "CA": 999,
       "EU": 549,
-      "UK": 499,
+      "UK": 599,
       "US": 500
     },
     "OGN|Box Set": {
@@ -196,7 +196,7 @@
       "CA": 6000,
       "SG": 3405,
       "UK": 1700,
-      "US": 2449
+      "US": 2000
     },
     "OGN|Sealed": {
       "EU": 170000
@@ -472,7 +472,7 @@
       "CA": 899,
       "EU": 350,
       "UK": 450,
-      "US": 600
+      "US": 599
     },
     "UNL|Bundle": {
       "CA": 5132,
@@ -509,7 +509,7 @@
     "UNL|Champion Deck (Vi) Display": {
       "AU": 4000,
       "CA": 7590,
-      "US": 4199
+      "US": 5490
     },
     "UNL|Nexus Night Pack": {
       "CA": 1200,
@@ -582,7 +582,7 @@
       "CA": 1500,
       "EU": 200,
       "UK": 400,
-      "US": 449
+      "US": 574
     },
     "VEN|Pre-Rift Event Kit": {
       "US": 42498
@@ -642,7 +642,7 @@
       "EU": 10900,
       "SG": 18443,
       "UK": 10000,
-      "US": 9499
+      "US": 8999
     },
     "leagueoflegendsriftboundstarterdecks": {
       "CA": 7499,
@@ -675,9 +675,6 @@
     "riftboundbulkrunescase": {
       "US": 8999
     },
-    "riftboundchampiondeckbricknopack": {
-      "CA": 1000
-    },
     "riftboundchampiondeckset3": {
       "UK": 2000
     },
@@ -702,7 +699,7 @@
       "US": 1500
     },
     "riftboundleagueoflegendstcgboosterdispla": {
-      "EU": 22999
+      "EU": 27599
     },
     "riftboundleagueoflegendstcgbulkrunesseal": {
       "US": 2999
@@ -758,14 +755,14 @@
       "CA": 139999
     },
     "riftboundworldsbundle2026": {
-      "US": 18000
+      "US": 17500
     },
     "riftboundxkdacouturecollection": {
       "CA": 39899
     },
     "riftboundxkdacouturecollectionsealedprom": {
       "CA": 35999,
-      "US": 23000
+      "US": 24000
     },
     "riftboundxt12025worldschampionplayerbund": {
       "EU": 14999
