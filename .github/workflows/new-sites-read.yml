@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["claude/project-thread-q45dfu"]
-    paths: [".github/workflows/new-sites-read.yml", "scripts/new-sites-read.mjs"]
+    paths: ["scripts/new-sites-enable.mjs", ".github/workflows/new-sites-read.yml", "scripts/new-sites-read.mjs"]
 permissions:
   contents: read
 jobs:
@@ -20,4 +20,4 @@ jobs:
           VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
           VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
           SITES: swucompare,fabcompare,tcgreleasedates,ripthebox
-        run: node scripts/new-sites-read.mjs
+        run: node scripts/new-sites-read.mjs && node scripts/new-sites-enable.mjs
