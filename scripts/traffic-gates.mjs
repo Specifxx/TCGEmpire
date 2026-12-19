@@ -62,27 +62,27 @@ export function decide(days, line, wasOn) {
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-async function get(path, tries = 4) {
-  const u = `https://api.vercel.com${path}${path.includes("?") ? "&" : "?"}teamId=${team}`;
+async function get(path, tries = 4, teamId = team) {
+  const u = `https://api.vercel.com${path}${path.includes("?") ? "&" : "?"}teamId=${teamId}`;
   const r = await fetch(u, { headers: { authorization: `Bearer ${token}` } });
   if ((r.status === 429 || r.status >= 500) && tries > 0) {
     await sleep(15000);
-    return get(path, tries - 1);
+    return get(path, tries - 1, teamId);
   }
   if (!r.ok) throw new Error(`${r.status} ${(await r.text()).slice(0, 160)}`);
   return r.json();
 }
 
 /** Daily visitors (UTC days) for the last `n` full days, CN left out. */
-async function dailyVisitors(projectId, n) {
+async function dailyVisitors(projectId, n, teamId) {
   const end = new Date(new Date().toISOString().slice(0, 10) + "T00:00:00.000Z");
   const start = new Date(end.getTime() - n * 86400e3);
   const out = new Map();
   for (let i = 0; i < n; i++) out.set(new Date(start.getTime() + i * 86400e3).toISOString().slice(0, 10), 0);
   const q = (extra) =>
     `/v1/query/web-analytics/visits/aggregate?projectId=${projectId}&environment=production&since=${start.toISOString()}&until=${end.toISOString()}&by=day&limit=100${extra}`;
-  const all = await get(q(""));
-  const cn = await get(q(`&filter=${encodeURIComponent("country eq 'CN'")}`)).catch(() => ({ data: [] }));
+  const all = await get(q(""), 4, teamId);
+  const cn = await get(q(`&filter=${encodeURIComponent("country eq 'CN'")}`), 4, teamId).catch(() => ({ data: [] }));
   const val = (r) => Number(r.visitors ?? r.devices ?? 0) || 0;
   const key = (r) => String(r.day ?? r.date ?? r.timestamp ?? "").slice(0, 10);
   for (const r of all.data ?? []) if (out.has(key(r))) out.set(key(r), out.get(key(r)) + val(r));
@@ -98,7 +98,20 @@ async function main() {
     return;
   }
   const prev = PREV && existsSync(PREV) ? JSON.parse(readFileSync(PREV, "utf8")) : { sites: {} };
-  const projects = (await get("/v9/projects?limit=100")).projects ?? [];
+  // Every team the token reaches (CamCompare lives in a second team, On Devil), the main team first.
+  const teams = [team];
+  try {
+    const t = await fetch("https://api.vercel.com/v2/teams?limit=50", { headers: { authorization: `Bearer ${token}` } }).then((r) => r.json());
+    for (const x of t.teams ?? []) if (x.id && !teams.includes(x.id)) teams.push(x.id);
+  } catch {}
+  const projects = [];
+  for (const id of teams) {
+    try {
+      for (const p of (await get("/v9/projects?limit=100", 4, id)).projects ?? []) projects.push({ ...p, teamId: id });
+    } catch (e) {
+      console.log(`team ${teams.indexOf(id)}: projects not readable (${String(e.message).slice(0, 60)})`);
+    }
+  }
   if (process.env.DEBUG) console.log("projects " + projects.map((p) => p.name).join(" "));
   const today = new Date().toISOString().slice(0, 10);
   const sites = {};
@@ -112,7 +125,7 @@ async function main() {
       continue;
     }
     try {
-      const days = await dailyVisitors(p.id, 14);
+      const days = await dailyVisitors(p.id, 14, p.teamId);
       const ads = decide(days, ADS_LINE, was?.ads);
       const popups = ads && decide(days, POPUP_LINE, was?.popups);
       const changed = !was || was.ads !== ads || was.popups !== popups;
