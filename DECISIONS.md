@@ -29067,3 +29067,18 @@ answers without the row, a bonus that leaves the report once paid, a failed read
 bonus month ever seen is kept in the stored row `earnings:impact-bonus-ledger` (`keepBonusMonths`, core.ts): a month the latest
 read shows takes its figure, a month it doesn't keeps its last one. The ledger is seeded with the two bonuses read off the portal
 on 17 Dec (`KNOWN_IMPACT_BONUSES`: Oct US$125.72, Nov US$319.55), and the detail line says when months were kept from earlier reads.
+
+## 2026-12-19: traffic gates: growing sites earn their ads (owner)
+
+Owner, 19 Dec: tone down pop-ups and ads in general on growing sites until they have consistently 100 visitors a day (ordinary
+ads) and 200 (pop-ups); flagships keep their pop-ups. `traffic-gates.yml` (daily 02:40 UTC, `scripts/traffic-gates.mjs`) reads
+each growing site's Vercel Web Analytics visitors per UTC day, China left out (Gundam's 18 Dec "871 visitors" were 682 from CN),
+and force-pushes ONE public file to the `traffic-gates` branch: per site `ads`, `popups` and the date it last changed, never a
+count. "Consistently" = 7-day median at or above the line; once on, it stays on until the 14-day median is under 80% of the
+line. Growing sites: OP, Gundam, Lorcana, Cyberpunk, Fab, SWU, TCG Release Dates, Rip the Box, Scent, KaeYoung, Brick, Cam,
+Figure, Wargame, Compare Empire. Flagships (Rift, Dex, MTG, TCG Prices) are not in it. Each growing repo reads it at build
+(`traffic-gate.cjs` in next.config) and falls back to its committed `src/lib/traffic-gate.json`; the gate only turns ads off,
+paid price rows are never gated. First read (7-day medians, CN out): OP 244, CE 314, Scent 303, Brick 112, Wargame 79,
+Lorcana 50, Cyberpunk 49, KaeYoung 39, Gundam 32, TRD 8, RTB 2, Figure/Fab 0 (new or just unpaused), SWU no analytics. Cam
+lives in the On Devil team, which the token does not list: it stays on its committed fallback (off) until VERCEL_EXTRA_TEAMS
+or a token for that team reaches it. Ops check: JOBS "Traffic gates job".
