@@ -276,6 +276,21 @@ export function leadFirst(issue: Issue, lead: string | null): Issue {
   return { rows, top, sites: [...new Set(rows.map((r) => r.siteName))] };
 }
 
+/**
+ * The weekly winners & losers posts (owner, 2026-12-19: MTGStocks' habit loop, "Hubs + weekly movers + Reddit"): one line of links
+ * under the drops, to the post on each flagship whose drops are in the issue, RiftCompare's always. Our own pages only.
+ */
+export const WINNERS_POSTS: Partial<Record<string, string>> = { rift: "/winners-losers", dex: "/{r}/winners-losers", mtg: "/{r}/winners-losers", tcgprices: "/hot-100" };
+export function winnersLinks(issue: Issue, region: SisterRegion, edition: string): { name: string; href: string }[] {
+  const keys = ["rift", ...new Set(issue.rows.map((r) => r.site))].filter((k, i, a) => a.indexOf(k) === i && WINNERS_POSTS[k]);
+  return keys.map((k) => {
+    const path = resolvePath(WINNERS_POSTS[k]!, region);
+    if (k === "rift") return { name: "RiftCompare", href: tagged(SITE_URL, path, edition, "winners-rift") };
+    const site = sisterSite(k)!;
+    return { name: site.name, href: tagged(site.url, path, edition, `winners-${k}`) };
+  });
+}
+
 export interface BuiltIssue {
   subject: string;
   html: string;
@@ -308,6 +323,10 @@ export function buildIssue(issue: Issue, o: { region: SisterRegion; edition: str
   const label = REGION_LABEL[o.region];
   const note = `<tr><td style="padding:10px 28px 6px;font-size:12px;line-height:1.6;color:#6b7280">Each price is the lowest in-stock price at ${escapeHtml(label)} stores we compare, this week against last week, before postage. Stores change prices quickly, so check before you buy. These are comparison links to our own pages; where a store pays us a commission it never changes the order.</td></tr>`;
   const deal = `<tr><td style="padding:12px 28px 4px"><div style="border:1px solid #c7d2fe;background:#eef2ff;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;color:#1f2937"><strong>TCG Deals &amp; Restocks</strong>, our free Discord: sealed price drops and restocks at or under market, each checked at the store minutes before it is posted. <a href="${escapeHtml(invite)}" style="color:#4338ca;font-weight:700;text-decoration:none">Join the Discord →</a></div></td></tr>`;
+  const wl = winnersLinks(issue, o.region, o.edition);
+  const winners = wl.length
+    ? `<tr><td style="padding:8px 28px 2px"><div style="border:1px solid #e5e7eb;border-radius:10px;padding:11px 14px;font-size:14px;line-height:1.6;color:#374151"><strong>This week's winners &amp; losers</strong>, the products that rose and fell most: ${wl.map((w) => `<a href="${escapeHtml(w.href)}" style="color:#2457d6;font-weight:700;text-decoration:none">${escapeHtml(w.name)}</a>`).join(" · ")}</div></td></tr>`
+    : "";
   const manage = o.manageUrl ?? `${SITE_URL}/profile`;
   const footer = `<tr><td style="padding:14px 28px 6px;border-top:1px solid #e5e7eb;font-size:12px;line-height:1.6;color:#6b7280">You're getting this because you have an account with one of our price-comparison sites or subscribed to our newsletter. <a href="${escapeHtml(o.unsubUrl)}" style="color:#4b5563">Unsubscribe in one click</a> · <a href="${escapeHtml(manage)}" style="color:#4b5563">Manage your emails</a><br/>Sent by RiftCompare on behalf of the card price sites we run.</td></tr>
     <tr><td style="padding:0 28px 22px;font-size:11px;line-height:1.5;color:#6b7280">${escapeHtml(MAILING_ADDRESS)}</td></tr>`;
@@ -318,6 +337,7 @@ export function buildIssue(issue: Issue, o: { region: SisterRegion; edition: str
       <tr><td style="padding:24px 28px 4px;font-size:20px;font-weight:800;color:#2457d6">TCG Price Drops</td></tr>
       <tr><td style="padding:6px 28px 4px"><h1 style="margin:0;font-size:19px;line-height:1.3;color:#111827">${rows.length} real price drops this week</h1></td></tr>
       ${items}
+      ${winners}
       ${note}
       ${deal}
       ${footer}
@@ -329,6 +349,7 @@ export function buildIssue(issue: Issue, o: { region: SisterRegion; edition: str
     "",
     `Lowest in-stock price at ${label} stores, this week against last week, before postage. Check before you buy.`,
     "",
+    ...(wl.length ? [`This week's winners & losers: ${wl.map((w) => `${w.name} ${w.href}`).join(" · ")}`, ""] : []),
     `TCG Deals & Restocks, our free Discord: ${invite}`,
     "",
     `Unsubscribe: ${o.unsubUrl}`,

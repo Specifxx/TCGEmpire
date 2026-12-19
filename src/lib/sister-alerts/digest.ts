@@ -235,6 +235,22 @@ export function editionDue(builtAt: Date | null, now: Date): boolean {
   return inWeekendWindow(now) && age >= EDITION_MIN_GAP_MS;
 }
 
+/**
+ * The site's weekly winners & losers post (owner, 2026-12-19: MTGStocks' habit loop, "Hubs + weekly movers + Reddit"): one line
+ * under the drops, linking the site's own page. Only sites that have such a post; {r} is the subscriber's region.
+ */
+export const WINNERS_PATH: Partial<Record<string, string>> = { dex: "/{r}/winners-losers", mtg: "/{r}/winners-losers", tcgprices: "/hot-100" };
+export function winnersBlock(siteKey: string, region: SisterRegion): { html: string; text: string } {
+  const site = sisterSite(siteKey);
+  const path = WINNERS_PATH[siteKey];
+  if (!site || !path) return { html: "", text: "" };
+  const link = siteLink(site, path, "weekly-winners", region);
+  return {
+    html: `<tr><td style="padding:8px 28px 2px"><div style="border:1px solid #e5e7eb;border-radius:10px;padding:11px 14px;font-size:14px;line-height:1.5;color:#374151"><a href="${escapeHtml(link)}" style="color:#111827;font-weight:700;text-decoration:none">This week's winners &amp; losers →</a><br/>The products that rose and fell most on ${escapeHtml(site.name)} this week.</div></td></tr>`,
+    text: `This week's winners & losers on ${site.name}: ${link}`,
+  };
+}
+
 const pctOff = (d: Drop) => Math.round(((d.was - d.now) / d.was) * 100);
 
 /** One subscriber's weekly email: the site's biggest drops in their region, each linking to the site's own page. */
@@ -262,6 +278,7 @@ export function buildDigestEmail(siteKey: string, region: SisterRegion, drops: D
     ? `<tr><td style="padding:8px 28px 2px"><div style="border:1px solid #e5e7eb;border-radius:10px;padding:11px 14px;font-size:14px;line-height:1.5;color:#374151">${sale.html.replace(/<br\/>$/, "")}</div></td></tr>`
     : "";
   const kases = casesBlock(site.key, region, cases);
+  const winners = winnersBlock(site.key, region);
   const note = `<tr><td style="padding:10px 28px 16px;font-size:12px;line-height:1.6;color:#6b7280">Each price is the lowest in-stock price at ${REGION_LABEL[region]} stores we compare, this week against last week, before postage. Stores change prices quickly, so check before you buy.<br/>${feedbackAsk(site, "weekly-drops")}</td></tr>`;
   const stop = `${serviceUrl("manage", token, site)}&stop=${encodeURIComponent(`digest:${site.key}`)}`;
   const footer = `<tr><td style="padding:14px 28px 22px;border-top:1px solid #e5e7eb;font-size:12px;line-height:1.6;color:#6b7280">You're getting this because you asked ${escapeHtml(site.name)} for its weekly biggest price drops. <a href="${escapeHtml(stop)}" style="color:#4b5563">Stop the weekly email</a> · <a href="${escapeHtml(serviceUrl("manage", token, site))}" style="color:#4b5563">Manage your emails</a><br/>${sisterGiveawayLine(site.key)?.html ?? ""}${discordLine(site.key)}Sent by ${senderOf(site)}.</td></tr>`;
@@ -272,6 +289,7 @@ export function buildDigestEmail(siteKey: string, region: SisterRegion, drops: D
     "",
     ...(sale ? [sale.text, ""] : []),
     ...(kases.text ? [kases.text, ""] : []),
+    ...(winners.text ? [winners.text, ""] : []),
     `Lowest in-stock price at ${REGION_LABEL[region]} stores, this week against last week, before postage.`,
     `What would make ${site.name} better? Tell us in a sentence: ${siteLink(site, "/feedback", "weekly-drops", region)}`,
     `Stop the weekly email: ${stop}`,
@@ -281,7 +299,7 @@ export function buildDigestEmail(siteKey: string, region: SisterRegion, drops: D
     MAILING_ADDRESS,
   ].join("\n");
   const heading = `${rows.length} biggest price drops this week`;
-  return { subject, html: shell(site, heading, items + cta + saleHtml + kases.html + note, footer, `${top.n}: ${money(top.now, region)}, down ${pctOff(top)}%`), text };
+  return { subject, html: shell(site, heading, items + winners.html + cta + saleHtml + kases.html + note, footer, `${top.n}: ${money(top.now, region)}, down ${pctOff(top)}%`), text };
 }
 
 /** RFC 8058 one-click unsubscribe for the weekly email: stops that site's digest only. */

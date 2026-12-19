@@ -29082,3 +29082,21 @@ paid price rows are never gated. First read (7-day medians, CN out): OP 244, CE 
 Lorcana 50, Cyberpunk 49, KaeYoung 39, Gundam 32, TRD 8, RTB 2, Figure/Fab 0 (new or just unpaused), SWU no analytics. Cam
 lives in the On Devil team, which the token does not list: it stays on its committed fallback (off) until VERCEL_EXTRA_TEAMS
 or a token for that team reaches it. Ops check: JOBS "Traffic gates job".
+
+## 2026-12-19 — A weekly winners & losers post
+
+Owner, 19 Dec (picked "Hubs + weekly movers + Reddit" after the "have we peaked?" read): copy MTGStocks' habit loop, a named weekly
+post people come back to. The home page already shows daily movers, so RiftCompare gets only the weekly post, with the same post on
+DexCompare, MTG Compare, OP Compare and TCG Prices.
+
+- `/winners-losers/<YYYY-MM-DD>` (an edition, always a THURSDAY, so Friday's digest email and the Discord roundup carry it) and
+  `/winners-losers` (the list). It compares each card's global USD price in `data/price-history/cards/<day>.json` on the edition
+  day with seven days before (`lib/winners.ts`; card tiles from one `cardTileSelect("US")` query, cached per edition and history
+  version under `HISTORY_TAG`, pages revalidate 86400).
+- Cards worth at least `FEATURE_FLOOR_CENTS.US.card` on either day, moves of 10% or more, rises over +300% and falls past -80%
+  left out as data errors; top 10 each way. An edition with fewer than 6 moves either way is `noindex` and out of the sitemap.
+  The copy never calls it daily or today's (`tests/movers-most-searched.test.ts`). URLs are frozen once live.
+- The two weekly emails carry it (same day, no new sends, inside the Brevo and service caps): the sister digest adds one
+  "This week's winners & losers" line under the drops for DexCompare and MTG Compare (`/<region>/winners-losers`) and TCG Prices
+  (`/hot-100`, its weekly post) (`winnersBlock`); TCG Price Drops adds one line of links, RiftCompare's post always plus each of
+  those flagships whose drops are in the issue (`winnersLinks`). Own pages only, utm tagged. `tests/winners-email.test.ts`.
