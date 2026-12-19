@@ -57,13 +57,18 @@ export const SISTER_PREMIUM_SITES: PremiumSite[] = [
   // as on TCG Prices, whose engine they copy. Email link only until each has its own Google client.
   { key: "fab", name: "FabCompare", url: "https://fabcompare.app", oldHosts: ["fabcompare.vercel.app", "www.fabcompare.app"] },
   { key: "swu", name: "SWUCompare", url: "https://swucompare.com", oldHosts: ["swucompare.vercel.app", "www.swucompare.com"] },
+  // TCG Release Dates and Rip the Box (2026-12-19, owner: "integrate our new websites into the premium and account ecosystem"): sign-in and
+  // Premium (no pop-ups for members) on the one shared account. They keep no alerts or watches of their own, so like Compare Empire they
+  // are sign-in-only sites (SIGN_IN_ONLY_BRANDS, quiet emails).
+  { key: "trd", name: "TCG Release Dates", url: "https://tcgreleasedates.com", oldHosts: ["www.tcgreleasedates.com"] },
+  { key: "rtb", name: "Rip the Box", url: "https://ripthebox.com", oldHosts: ["www.ripthebox.com"] },
 ];
 
 /**
  * The sign-in email's look for a premium site that keeps its own alerts and so is not a shared-alert site (Compare Empire, 2026-11-28:
  * its alert table is its own, and it must never accept a shared alert, tests/sister-alerts.test.ts). Quiet: the email names only it.
  */
-const SIGN_IN_ONLY_BRANDS: Record<string, { color: string }> = { ce: { color: "#5B3DF5" } };
+const SIGN_IN_ONLY_BRANDS: Record<string, { color: string }> = { ce: { color: "#5B3DF5" }, trd: { color: "#2457e0" }, rtb: { color: "#d9480f" } };
 
 export function signInMailBrand(site: PremiumSite): SisterAlertSite | null {
   const b = SIGN_IN_ONLY_BRANDS[site.key];
