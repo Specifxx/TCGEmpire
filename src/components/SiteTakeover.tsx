@@ -19,8 +19,14 @@ import { formatMoney } from "@/lib/format";
 import { TCG_SEARCH } from "./PhoneDockAds";
 import type { KitStore } from "@/lib/takeover-kit";
 import type { SealedTile } from "@/lib/takeover-sealed";
-import { firePremiumClickBeacon } from "@/lib/analytics";
+import { firePremiumClickBeacon, trackEvent } from "@/lib/analytics";
 import { POPUP_UPSELL_SURFACE } from "@/lib/popup-upsell";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { DealsBubble, type BubbleTile } from "./DealsBubble";
+import { bubblePathAllowed, isPhoneWidth, countBubbleView, pb1Live } from "@/lib/deals-bubble";
+import { kitArm, kitLive } from "@/lib/takeover-kit";
+import { pb1Arm, pb1Click, pb1Page, pb1Return } from "@/lib/pb1";
 
 export const SITE_TAKEOVER_ON = true;
 /** 20% never see it (10% until 19 Dec 2026; raised with the k3 tone-down so the net effect on buy clicks and return visits
@@ -61,8 +67,77 @@ export function riftTakeoverTiles(d: Picks, store: KitStore, country: string, pa
     }));
 }
 
+/** The bubble's rows: TCGplayer's listing of each sealed product, tagged `tcg_bubble` (the pop-up's are `tcg_takeover`). */
+function bubbleTiles(d: Picks, country: string, path: string): BubbleTile[] {
+  return d.tcg
+    .filter((p) => p.url && p.imageUrl && p.priceCents)
+    .map((p) => ({ key: p.key, href: affiliateUrl(p.url, "tcg_bubble", path), image: p.imageUrl, name: p.name, price: adPriceFromUsd(p.priceCents!, currencyOf(country as Country)) }));
+}
+
+/**
+ * pb1 (lib/deals-bubble.ts, lib/pb1.ts; owner, 2026-12-19): on a phone the holdout did not take, half the browsers get the deals bubble
+ * INSTEAD of the pop-up. Desktop, the holdout and the other half are exactly as before. Counts the visit's pages for both arms (the
+ * exposure is the 2nd page) and the pop-up's tile clicks (plain tagged links, not OutboundLink) as the visit's paid TCGplayer clicks.
+ */
 function RiftTakeover() {
   const country = useCountryMaybe()?.country ?? "US";
+  const path = usePathname() || "/";
+  const [mode, setMode] = useState<"kit" | "bubble" | null>(null);
+  const [view, setView] = useState(0);
+
+  useEffect(() => {
+    pb1Return();
+    const now = Date.now();
+    if (!kitLive(now, SITE_TAKEOVER_ON, CORE_QUIET, process.env.NEXT_PUBLIC_TAKEOVER) || !pb1Live(now) || !isPhoneWidth(window.innerWidth) || document.documentElement.matches(".capacitor-native")) {
+      setMode("kit");
+      return;
+    }
+    if (kitArm(["tcgplayer"], TAKEOVER_HOLDOUT) === "hold") return setMode("kit");
+    const arm = pb1Arm(now);
+    if (arm === "bubble") document.documentElement.dataset.tko = "bubble";
+    setMode(arm === "bubble" ? "bubble" : "kit");
+    // The pop-up's tiles: a paid TCGplayer click for the test (the kit's links are plain <a>, outside OutboundLink).
+    const tileClick = (e: Event) => {
+      if ((e.target as Element | null)?.closest?.("[data-takeover] a[href]")) pb1Click(true, true);
+    };
+    document.addEventListener("click", tileClick, true);
+    document.addEventListener("auxclick", tileClick, true);
+    return () => {
+      document.removeEventListener("click", tileClick, true);
+      document.removeEventListener("auxclick", tileClick, true);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (mode === null) return;
+    if (!kitLive(Date.now(), SITE_TAKEOVER_ON, CORE_QUIET, process.env.NEXT_PUBLIC_TAKEOVER) || !pb1Live(Date.now()) || !isPhoneWidth(window.innerWidth)) return;
+    const v = countBubbleView();
+    pb1Page(v);
+    setView(v);
+  }, [mode, path]);
+
+  if (mode === null) return null;
+  if (mode === "bubble") {
+    if (!bubblePathAllowed(path) || !view) return null;
+    return (
+      <DealsBubble
+        key={path}
+        site="rc"
+        siteName="RiftCompare"
+        what="sealed Riftbound"
+        converted={country !== "US"}
+        allHref={impactUrl(TCG_SEARCH, "rc-bubble-tcg_all")}
+        view={view}
+        load={() => loadPicks(country).then((d) => bubbleTiles(d, country, path))}
+        onEvent={(k, v) => trackEvent("bubble", { k, v })}
+        onPick={() => pb1Click(true, true)}
+      />
+    );
+  }
+  return <RiftKit country={country} />;
+}
+
+function RiftKit({ country }: { country: string }) {
   const cfg: KitConfig = {
     on: SITE_TAKEOVER_ON,
     quiet: CORE_QUIET,
