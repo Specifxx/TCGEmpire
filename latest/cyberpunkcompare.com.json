@@ -1,6 +1,6 @@
 {
   "origin": "https://cyberpunkcompare.com",
-  "at": "2026-12-18T14:26:52.884Z",
+  "at": "2026-12-19T00:42:37.349Z",
   "home": {
     "status": 200,
     "final": "https://cyberpunkcompare.com/",
@@ -114,7 +114,7 @@
       "h1Text": "Cyberpunk TCG Booster Box Prices",
       "kb": 204,
       "mainStartsAtKb": 21,
-      "textChars": 5242,
+      "textChars": 5243,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -767,7 +767,7 @@
       "h1Text": "Cyberpunk TCG Booster Box Prices",
       "kb": 204,
       "mainStartsAtKb": 21,
-      "textChars": 5242,
+      "textChars": 5243,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,

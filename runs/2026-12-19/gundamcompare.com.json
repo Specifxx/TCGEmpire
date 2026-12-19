@@ -1,0 +1,127 @@
+{
+  "origin": "https://gundamcompare.com",
+  "at": "2026-12-19T00:42:33.365Z",
+  "home": {
+    "status": 200,
+    "final": "https://gundamcompare.com/",
+    "chain": []
+  },
+  "robots": {
+    "status": 200,
+    "sitemaps": [
+      "https://gundamcompare.com/sitemap.xml"
+    ]
+  },
+  "reach": {
+    "browser": 200,
+    "GPTBot": 200,
+    "OAI-SearchBot": 200,
+    "ChatGPT-User": 200,
+    "ClaudeBot": 200,
+    "Claude-SearchBot": 200,
+    "PerplexityBot": 200,
+    "Perplexity-User": 200,
+    "Googlebot": 200,
+    "bingbot": 200,
+    "Applebot-Extended": 200,
+    "meta-externalagent": 200,
+    "DuckAssistBot": 200
+  },
+  "llms": {
+    "status": 200,
+    "type": "text/plain; charset=utf-8",
+    "kb": 8,
+    "links": 48
+  },
+  "llmsFull": 404,
+  "alias": {
+    "host": "gundam-compare.vercel.app",
+    "status": 308,
+    "location": "https://gundamcompare.com/"
+  },
+  "entity": {
+    "about": 200,
+    "contact": 200
+  },
+  "geoSite": {
+    "methodology": 200,
+    "pricesJson": 200,
+    "vsPages": 0
+  },
+  "sitemap": {
+    "urls": 0,
+    "files": 1,
+    "status": {
+      "https://gundamcompare.com/sitemap.xml": 500
+    },
+    "groups": {}
+  },
+  "robotsBlocked": {},
+  "pages": [
+    {
+      "url": "https://gundamcompare.com/",
+      "final": "https://gundamcompare.com/",
+      "title": "Gundam Booster Box Prices — 384 Stores | Gundam Compare",
+      "description": "Compare Gundam Card Game booster box, case and deck and Gunpla prices across TCGplayer, eBay and 384 online stores. Cheapest in-stock first, in your currency, updated daily.",
+      "canonical": "https://gundamcompare.com",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Gundam Booster Box Prices",
+      "kb": 331,
+      "mainStartsAtKb": 24,
+      "textChars": 6472,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "WebSite",
+        "SearchAction",
+        "ItemList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Gundam Compare",
+        "orgName": "Gundam Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    }
+  ],
+  "dupTitles": [],
+  "homeSchema": {
+    "types": [
+      "Organization",
+      "WebSite",
+      "SearchAction",
+      "ItemList",
+      "ListItem",
+      "FAQPage",
+      "Question",
+      "Answer"
+    ],
+    "sameAs": false
+  },
+  "score": 90,
+  "notes": [
+    "sitemap lists 0 URLs {\"https://gundamcompare.com/sitemap.xml\":500}",
+    "home schema has no sameAs"
+  ],
+  "geoScore": 91,
+  "geoNotes": [
+    "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)",
+    "no comparison ('-vs-') pages in the sitemap"
+  ]
+}
