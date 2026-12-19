@@ -29125,3 +29125,13 @@ goes to Rift Compare and they still have a tracked link."
 - **Measured weekly.** `scripts/aeo-audit.ts` counts, per sampled page, the eBay/TCGplayer/Amazon buy links an agent reading the
   HTML sees and how many carry our tag (`scripts/agent-links.ts`); `aeo-report/latest/summary.md` gains a "Buy links an AI
   shopping agent would hand out" table. It is not part of the AEO score. `tests/agent-links.test.ts`.
+
+## 2026-12-19: the A/B reader asks each kit test by its own key prefix
+
+- **What went wrong.** Day 1 of k1 (18 Dec): Vercel answers at most 100 values of `k` per query, largest first. Even a test's own
+  window (the 16 Dec fix) still held 100+ values on Dex and MTG, because eleven kit tests share the `xp` event. k1's small counts
+  (paid, tcg, ebay, back: 12 of its 21 keys) fell off the end, so `k1-duo`'s paid goal would have read near zero.
+- **Fix.** `refreshExperiments` makes one query per kit test and window with `startswith(eventData/k,'<id>:')`. Checked against
+  the live API on 19 Dec: the prefix query returned all 21 k1 keys where the window query returned 9 to 11.
+- **Day-1 counts (18 Dec to 19 Dec 07:40 UTC, visitors).** k1 seen off/go/duo: Dex 41/27/26, MTG 21/41/26. v1 seen a/b on
+  TCG Prices: 29/27. Every arm sends events; `qv_hero` fires on both sites.

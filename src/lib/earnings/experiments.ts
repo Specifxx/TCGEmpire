@@ -392,10 +392,15 @@ export async function refreshExperiments(today: string): Promise<ExperimentsData
       [...want.values()].map(async (w) => {
         const found: Record<string, number> = {};
         for (const p of projects.filter((q) => q.site === w.site)) {
-          const m = valueCounts(
-            await get("/v1/query/web-analytics/events/aggregate", { teamId: cred.team, projectId: p.id, since: w.since, until: w.until, by: "eventData/k", limit: "100", filter: `eventName eq '${w.event}'` }, cred.token),
-          );
-          for (const [k, v] of m) if (k && (!w.ids || w.ids.has(k.split(":")[0]))) found[k] = (found[k] ?? 0) + v;
+          // A kit test is asked by its own key prefix (2026-12-19: on day 1 of k1 the window alone still held 100+ values of k,
+          // and k1's paid, tcg and ebay counts fell off the end of the answer). startswith() is answered exactly.
+          for (const id of w.ids ?? [null]) {
+            const filter = id ? `eventName eq '${w.event}' and startswith(eventData/k,'${id}:')` : `eventName eq '${w.event}'`;
+            const m = valueCounts(
+              await get("/v1/query/web-analytics/events/aggregate", { teamId: cred.team, projectId: p.id, since: w.since, until: w.until, by: "eventData/k", limit: "100", filter }, cred.token),
+            );
+            for (const [k, v] of m) if (k && (!id || k.split(":")[0] === id)) found[k] = (found[k] ?? 0) + v;
+          }
         }
         // Written after the await, in one step: several windows of one (site, event) fill the same map, each with its own tests' keys.
         const into = (base.counts[`${w.site}|${w.event}`] ??= {});
