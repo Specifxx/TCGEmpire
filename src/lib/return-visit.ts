@@ -122,4 +122,5 @@ export const ARM_KEYS: Record<string, string> = {
   cart: "cart-arm",
   watch: "watch-arm",
   since: "since-arm",
+  tko: "tko-arm",
 };

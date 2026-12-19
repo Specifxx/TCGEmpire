@@ -13,6 +13,10 @@
 //   • CALMER "k2" from 19 Dec 2026 (owner, after a visitor wrote "a really annoying site with mandatory pop up ads, with countdown
 //     timers … avoid it": "make the pop-ups less mandatory … like 3 seconds"): lock 5 s -> 3 s, every page -> every second page,
 //     the same-page reopen after 45 s is gone, at most 6 a visit (was 12). "k1" events are the old settings; read the two apart.
+//   • TONED DOWN "k3" from 19 Dec 2026 (owner, after the pop-up retention read: pages per phone visit fell 19-57% on card sites,
+//     a quarter to two thirds of shows ended with the tab hidden; "Tone it down then please. And also reduce the time - make it
+//     less than 5 seconds"): never on the visit's first (landing) page, only on its 2nd and 4th page, at most 2 a visit, lock 2 s.
+//     Card sites with weak tile clicks (OP, Lorcana) and every eBay-only site switched it off (`on: false` in SiteTakeover).
 //   • Arms: each browser is dealt one of the site's programmes at random and keeps it (localStorage `tko-arm`): TCGplayer and eBay
 //     50/50 on card sites until one wins, eBay alone where the site has no TCGplayer programme. A site with `holdout` deals that
 //     share "hold" (never sees it) so net earnings stay measurable (a pop-up took about a third of other buy clicks on Dex).
@@ -31,15 +35,15 @@ export const KIT = {
   end: Date.parse("2027-01-16T00:00:00Z"),
   FIRST_PAGE_MS: 2500,
   LATER_PAGE_MS: 1500,
-  CLOSE_LOCK_S: 3,
+  CLOSE_LOCK_S: 2,
   REPEAT_EVERY: 2,
-  MAX_PER_VISIT: 6,
+  MAX_PER_VISIT: 2,
   REOPEN_AFTER_MS: 45_000,
   REOPENS_PER_PAGE: 0,
   SHOW: 8,
   MIN_TILES: 4,
   /** On every event, so a later change of settings reads apart. */
-  VERSION: "k2",
+  VERSION: "k3",
 } as const;
 
 export function kitLive(now: number, on: boolean, quiet: boolean, env?: string): boolean {
@@ -75,10 +79,10 @@ export function kitArm(stores: readonly KitStore[], holdout: number, rand: () =>
   return arm;
 }
 
-/** Whether the visit's `view`-th page (1 = landing) opens it, given how many it already showed. */
+/** Whether the visit's `view`-th page (1 = landing) opens it, given how many it already showed. Never the landing page (k3). */
 export function kitDue(view: number, shown: number): boolean {
-  if (view < 1 || shown >= KIT.MAX_PER_VISIT) return false;
-  return (view - 1) % KIT.REPEAT_EVERY === 0;
+  if (view < 2 || shown >= KIT.MAX_PER_VISIT) return false;
+  return view % KIT.REPEAT_EVERY === 0;
 }
 
 /** Pages it never opens on: paying us, signing in, writing to us, the cart, admin, embeds, redirects and APIs. */

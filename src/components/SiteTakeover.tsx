@@ -23,8 +23,9 @@ import { firePremiumClickBeacon } from "@/lib/analytics";
 import { POPUP_UPSELL_SURFACE } from "@/lib/popup-upsell";
 
 export const SITE_TAKEOVER_ON = true;
-/** 10% never see it: the measuring stick for net earnings (owner's coordinator note, 2026-12-16). */
-export const TAKEOVER_HOLDOUT = 0.1;
+/** 20% never see it (10% until 19 Dec 2026; raised with the k3 tone-down so the net effect on buy clicks and return visits
+ *  reads sooner): the measuring stick for net earnings (owner's coordinator note, 2026-12-16). */
+export const TAKEOVER_HOLDOUT = 0.2;
 
 type Picks = { tcg: SealedTile[]; ebay: SealedTile[] };
 const picks = new Map<string, Promise<Picks>>();
