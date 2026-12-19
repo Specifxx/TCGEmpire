@@ -36,6 +36,7 @@ import { COMPARE_REGIONS, comparePricesPath } from "./compare-prices";
 import { pokemonSectionIndexed, pokemonSectionOn } from "./pokemon/flag";
 import { pokemonSitemapEntries } from "./pokemon/sitemap";
 import { withoutOffSeasonSales } from "@/lib/sale-seasons";
+import { editionIndexable, editionPath, editions, rawEdition } from "./winners";
 
 export interface SitemapEntry {
   url: string;
@@ -97,6 +98,23 @@ async function auctionSweepDay(): Promise<Date | undefined> {
   }
 }
 
+/** The winners & losers index and its indexable weeks (lib/winners.ts), from the card history alone (no database read). */
+function winnersEntries(day: Date | undefined): SitemapEntry[] {
+  try {
+    const weeks = editions().filter((d) => {
+      const m = rawEdition(d);
+      return !!m && editionIndexable(m);
+    });
+    if (!weeks.length) return [];
+    return [
+      { url: `${SITE_URL}/winners-losers`, changeFrequency: "weekly", priority: 0.7, lastModified: day },
+      ...weeks.map((d) => ({ url: `${SITE_URL}${editionPath(d)}`, changeFrequency: "monthly" as const, priority: 0.6, lastModified: new Date(`${d}T22:00:00Z`) })),
+    ];
+  } catch {
+    return [];
+  }
+}
+
 async function core(): Promise<SitemapEntry[]> {
   const day = await priceDay();
   const auctionDay = await auctionSweepDay();
@@ -134,6 +152,8 @@ async function core(): Promise<SitemapEntry[]> {
     { url: `${SITE_URL}/price-guide`, changeFrequency: "daily", priority: 0.8, lastModified: day },
     { url: `${SITE_URL}/singles`, changeFrequency: "daily", priority: 0.9, lastModified: day },
     { url: `${SITE_URL}/movers`, changeFrequency: "daily", priority: 0.8, lastModified: day },
+    // Winners & losers (owner, 2026-12-19; lib/winners.ts): the index and the weeks with enough moves to be worth a page.
+    ...winnersEntries(day),
     // Hourly, genuinely: the board is swept every 4 hours and its lots expire on
     // a clock, so this is one of the few pages on the site where "hourly" is a
     // description rather than a wish.

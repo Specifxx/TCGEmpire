@@ -1079,6 +1079,9 @@ longer lands on its entry.
 
 ## Content & SEO
 
+- **Weekly winners & losers post (owner, 2026-12-19):** `/winners-losers/<Thursday>` compares card prices with seven days before
+  (`lib/winners.ts`, history day files, 10%+ moves, outliers out, top 10 each way); thin editions are noindex and out of the sitemap.
+  [2026-12-19](../DECISIONS.md#2026-12-19--a-weekly-winners--losers-post)
 - **Every guide and blog post shows a real card or product photo (owner, 2026-12-18):** its hero is its own photo hero or the
   first entry of `src/content/article-photos.ts` (`scripts/article-photos.ts`; `lib/article-photo.ts`), and the link preview draws
   it beside the title. Never a drawn text cover, generic illustration or AI art. `tests/article-photos.test.ts`.
