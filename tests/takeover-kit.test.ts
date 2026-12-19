@@ -9,7 +9,7 @@ test("takeover kit: live only in its window, and every off switch stops it", () 
   assert.equal(kitLive(mid, true, true), false, "CORE_QUIET stops it");
   assert.equal(kitLive(mid, true, false, "off"), false);
   assert.equal(kitLive(KIT.end, true, false), false, "ends by itself");
-  assert.equal(KIT.CLOSE_LOCK_S, 5);
+  assert.equal(KIT.CLOSE_LOCK_S, 3);
 });
 
 test("takeover kit: arms split evenly, holdout first, eBay alone where the site has only eBay", () => {

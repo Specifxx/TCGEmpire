@@ -28,7 +28,7 @@ export const KIT = {
   end: Date.parse("2027-01-16T00:00:00Z"),
   FIRST_PAGE_MS: 2500,
   LATER_PAGE_MS: 1500,
-  CLOSE_LOCK_S: 5,
+  CLOSE_LOCK_S: 3, // owner 2026-12-19: 3 s (a visitor left over the 5 s countdown)
   REPEAT_EVERY: 1,
   MAX_PER_VISIT: 12,
   REOPEN_AFTER_MS: 45_000,
