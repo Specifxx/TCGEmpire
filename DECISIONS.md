@@ -29135,3 +29135,23 @@ goes to Rift Compare and they still have a tracked link."
   the live API on 19 Dec: the prefix query returned all 21 k1 keys where the window query returned 9 to 11.
 - **Day-1 counts (18 Dec to 19 Dec 07:40 UTC, visitors).** k1 seen off/go/duo: Dex 41/27/26, MTG 21/41/26. v1 seen a/b on
   TCG Prices: 29/27. Every arm sends events; `qv_hero` fires on both sites.
+
+## 2026-12-19: Affiliate leak audit in a real browser; email eBay buttons open our page
+
+Owner, 19 Dec: "make sure all of our websites … have the affiliate links wrapped inside of it … I don't want any leakage."
+
+- **Why a second audit.** `affiliate-gap-audit` reads server HTML only, home plus six products, and had never read the five
+  newest sites. Links drawn in the browser (Amazon rows, region switches, pop-ups, deals bubbles, quick views, rails) were
+  invisible to it.
+- **`scripts/affiliate-leak-audit.ts` (`affiliate-leak-audit.yml`, Sundays 19:47 UTC):** every live site in Chromium, about 19
+  pages each picked from the home page and sitemap so every page type is read, in US/UK/AU/CA/DE; our `/go` redirects followed
+  hop by hop with a person's headers; llms.txt and the feeds it lists read; a sample of paid links clicked with navigation held
+  back to check a tracking request leaves. Red on any eBay link without campaign 5339155912 or a customid, an Amazon link
+  without OUR tag for that Amazon store (`AMAZON_TAGS`, `amazon-wrong-tag`), a TCGplayer link outside Impact account 7385758
+  (`tcgplayer-wrong-account`; the three Vercel vanity codes of Gundam, Lorcana and YGO are allow-listed after a live read showed
+  an Impact click), or an unread site. Ops job row added.
+- **First reads (19 Dec):** 20 sites, about 8,700 unique outbound links, 0 untagged or wrongly tagged programme links, 0 of our
+  redirects that failed to reach a store, every sampled paid click sent `buy_click`.
+- **Email leak fixed.** Alert, graded-watch and auction emails linked eBay listings with our tracking stripped (EPN treats email
+  as messaging, approved in advance, 2026-10-27), so every such click earned nothing. `emailBuyUrl` now opens our card page,
+  whose eBay row carries our tag and is the visitor's own click on our site (the 18 Dec rule: links outside our pages open our page).

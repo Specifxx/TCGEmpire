@@ -95,6 +95,12 @@ interface SiteResult {
   error?: string;
 }
 
+/**
+ * Impact vanity links set as TCGPLAYER_IMPACT_LINK in the Vercel projects of the former card-engine sites (Gundam, Lorcana,
+ * YGO). Read live 2026-12-19: each lands on tcgplayer.com with an Impact irclickid and keeps the site's subId1/sharedid.
+ */
+const KNOWN_VANITY = ["/0G7gk3", "/zz3A6m", "/dygnMj"];
+
 /** Where an Impact vanity link lands: Impact answers with a redirect that names the account (…/c/<account>/…, irclickid). */
 async function impactVanity(url: string): Promise<string | null> {
   let cur = url;
@@ -433,7 +439,8 @@ async function auditSite(browser: Browser, entry: string): Promise<SiteResult> {
         if (!vanity.has(code)) vanity.set(code, await impactVanity(dest));
         const v = vanity.get(code)!;
         res.vanity[code] = v ?? "unresolved";
-        if (v) kind = /\/c\/7385758\//.test(v) || /[?&]irgwc=1/.test(v) && /7385758/.test(v) ? "tcgplayer" : "tcgplayer-wrong-account";
+        // An Impact click (irclickid) on a code we set ourselves counts; a new code fails until someone checks it is ours.
+        if (v) kind = /\/c\/7385758\//.test(v) || (/[?&]irclickid=/.test(v) && KNOWN_VANITY.includes(code.replace(/\/$/, ""))) ? "tcgplayer" : "tcgplayer-wrong-account";
       }
       if (kind === "ignore" || kind === "family") continue;
       res.occurrences++;

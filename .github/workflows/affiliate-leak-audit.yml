@@ -7,8 +7,6 @@ name: Affiliate leak audit
 # so the Monday report reads a fresh table.
 
 on:
-  push:
-    branches: [claude/project-thread-oeslgn]  # TEMP: first run before merge
   schedule:
     - cron: "47 19 * * 0"
   workflow_dispatch:
@@ -40,7 +38,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npx tsx scripts/affiliate-leak-audit.ts
         env:
-          SITES: ${{ github.event.inputs.sites || (github.event_name == 'push' && 'gundam,lorcana,ygocompare,dexcompare,tcgprices.app,swucompare,ripthebox') || '' }}  # TEMP push subset
+          SITES: ${{ github.event.inputs.sites }}
           PAGES: ${{ github.event.inputs.pages || '18' }}
       - if: always()
         uses: actions/upload-artifact@v4
