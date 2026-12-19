@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { ebayAffiliateUrl, plainEbayUrl } from "../src/lib/affiliate";
+import { ebayAffiliateUrl, emailBuyUrl, plainEbayUrl } from "../src/lib/affiliate";
 import { buildGradedWatchEmail, buildAuctionAlertEmail } from "../src/lib/watch-emails";
 import { buildEbayDealsFeed, ebayFeedUrl } from "../src/lib/ebay-deals-feed";
 import type { CheapestOnEbayItem } from "../src/lib/arbitrage";
@@ -37,13 +37,24 @@ test("graded-watch and auction emails carry no EPN campaign", () => {
   });
   assert.doesNotMatch(g.html, /campid/);
   assert.doesNotMatch(g.text, /campid/);
-  assert.match(g.html, /ebay\.com\/itm\/987654/);
+  // 2026-12-19 (no leakage): the button opens our card page, whose eBay row is tagged, instead of a plain eBay link.
+  assert.doesNotMatch(g.html, /ebay\.com\/itm\/987654/);
+  assert.match(g.html, /riftcompare\.com\/card\/jinx\?utm_source=email/);
   const a = buildAuctionAlertEmail(
     [{ cardName: "Jinx", cardUrl: "https://riftcompare.com/card/jinx", market: "US", currency: "USD", currentBidCents: 500, bidCount: 2, endsAt: new Date(Date.now() + 3_600_000), title: "Jinx", url }],
     { stop: "https://riftcompare.com/s", snooze: "https://riftcompare.com/z" } as never,
   );
   assert.doesNotMatch(a.html, /campid/);
   assert.doesNotMatch(a.text, /campid/);
+  assert.doesNotMatch(a.html, /ebay\.com\/itm\/987654/);
+  assert.match(a.html, /riftcompare\.com\/card\/jinx/);
+});
+
+test("emailBuyUrl sends eBay to our page and keeps other stores' wrapped links", () => {
+  const ours = "https://riftcompare.com/card/jinx?utm_source=email";
+  assert.equal(emailBuyUrl("https://www.ebay.co.uk/itm/1?campid=5339155912", ours), ours);
+  assert.equal(emailBuyUrl("https://partner.tcgplayer.com/c/7385758/1780961/21018?u=x", ours), "https://partner.tcgplayer.com/c/7385758/1780961/21018?u=x");
+  assert.equal(emailBuyUrl("not a url", ours), ours);
 });
 
 const item = (over: Partial<CheapestOnEbayItem> = {}): CheapestOnEbayItem => ({

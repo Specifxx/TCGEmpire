@@ -21,7 +21,7 @@ import { PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS } from "./trial-config";
 import { DECK_WATCH_LIMIT, PLUS_TARGET_ALERT_LIMIT, SEALED_CHECK_CADENCE, SEALED_WATCH_LIMIT_PLUS } from "./alert-limits";
 
 import { formatMoney } from "./format";
-import { impactUrl, plainEbayUrl } from "./affiliate";
+import { emailBuyUrl, impactUrl } from "./affiliate";
 import { cyberBannerState, cyberBannerText } from "./tcgplayer-cyber";
 import { currencyOf, type Country } from "./country";
 import { issueNoun } from "./price-report";
@@ -628,11 +628,11 @@ function actionItems(item: PriceDropItem): { label: string; url: string }[] {
 
 // One store, with its Buy button. Inline-blocks, so the button drops under the
 // line on a narrow screen instead of pushing the email wider.
-function storeBlock(store: AlertStore, currency: string): string {
+function storeBlock(store: AlertStore, currency: string, ourPage: string): string {
   return `
       <div style="margin-top:6px;padding:8px 10px;background:#0f1622;border:1px solid #233047;border-radius:10px">
         <div style="display:inline-block;vertical-align:middle;max-width:100%;margin:2px 8px 2px 0;font-size:13px;line-height:1.5;color:#b8c0cc"><strong style="color:#fff">${escapeHtml(store.name)}</strong> · ${escapeHtml(storePriceText(store, currency))}</div>
-        <a href="${escapeHtml(plainEbayUrl(store.url))}" style="display:inline-block;vertical-align:middle;margin:2px 0;background:#1ea65c;color:#0b0e14;font-size:13px;font-weight:700;text-decoration:none;padding:6px 14px;border-radius:8px">Buy</a>
+        <a href="${escapeHtml(emailBuyUrl(store.url, ourPage))}" style="display:inline-block;vertical-align:middle;margin:2px 0;background:#1ea65c;color:#0b0e14;font-size:13px;font-weight:700;text-decoration:none;padding:6px 14px;border-radius:8px">Buy</a>
       </div>`;
 }
 
@@ -640,7 +640,7 @@ function storeBlock(store: AlertStore, currency: string): string {
 export function dropRow(item: PriceDropItem, campaign: string = alertCampaign(item.kind)): string {
   const cur = item.currency;
   const head = alertHeadline(item);
-  const stores = item.stores.slice(0, 3).map((s) => storeBlock(s, cur)).join("");
+  const stores = item.stores.slice(0, 3).map((s) => storeBlock(s, cur, marketCardLink(item, campaign))).join("");
   const actions = actionItems(item)
     .map((x) => `<a href="${escapeHtml(x.url)}" style="color:#9aa4b2;text-decoration:underline">${escapeHtml(x.label)}</a>`)
     .join(" &nbsp;·&nbsp; ");
@@ -668,7 +668,7 @@ export function alertRowText(item: PriceDropItem, campaign: string = alertCampai
     `  ${alertHeadline(item).text}`,
     `  ${watchingSinceText(item)}`,
   ];
-  for (const s of item.stores.slice(0, 3)) lines.push(`  - ${s.name}: ${storePriceText(s, item.currency)}`, `    Buy: ${plainEbayUrl(s.url)}`);
+  for (const s of item.stores.slice(0, 3)) lines.push(`  - ${s.name}: ${storePriceText(s, item.currency)}`, `    Buy: ${emailBuyUrl(s.url, marketCardLink(item, campaign))}`);
   lines.push(`  Checked ${checkedLabel(item.checkedAt, item.market)}. Prices move, so confirm at the store.`);
   lines.push(`  Compare every store: ${marketCardLink(item, campaign)}`);
   for (const a of actionItems(item)) lines.push(`  ${a.label}: ${a.url}`);
