@@ -9,7 +9,8 @@ test("takeover kit: live only in its window, and every off switch stops it", () 
   assert.equal(kitLive(mid, true, true), false, "CORE_QUIET stops it");
   assert.equal(kitLive(mid, true, false, "off"), false);
   assert.equal(kitLive(KIT.end, true, false), false, "ends by itself");
-  assert.equal(KIT.CLOSE_LOCK_S, 5);
+  assert.equal(KIT.CLOSE_LOCK_S, 3);
+  assert.equal(KIT.REOPENS_PER_PAGE, 0, "a closed pop-up never comes back on the same page");
 });
 
 test("takeover kit: arms split evenly, holdout first, eBay alone where the site has only eBay", () => {
@@ -25,11 +26,12 @@ test("takeover kit: arms split evenly, holdout first, eBay alone where the site 
   assert.equal(hold, 100);
 });
 
-test("takeover kit: due every page up to the visit's ceiling; never on paying, sign-in or contact pages", () => {
+test("takeover kit: due on pages 1/4/7/10 up to the visit's ceiling; never on paying, sign-in or contact pages", () => {
   assert.equal(kitDue(1, 0), true);
-  assert.equal(kitDue(2, 1), true);
+  assert.equal(kitDue(2, 1), false, "not on the very next page");
+  assert.equal(kitDue(4, 1), true);
   assert.equal(kitDue(3, KIT.MAX_PER_VISIT), false);
   for (const p of ["/premium", "/account/x", "/au/premium", "/cart", "/contact", "/api/x", "/go/abc", "/admin"]) assert.equal(kitPathAllowed(p), false, p);
   for (const p of ["/", "/card/luffy", "/sealed", "/au/p/x", "/sets/op01"]) assert.equal(kitPathAllowed(p), true, p);
-  assert.equal(closeBucket(5200), "5s");
+  assert.equal(closeBucket(3200), "3s");
 });

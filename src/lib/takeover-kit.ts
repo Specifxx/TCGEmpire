@@ -7,8 +7,11 @@
 //   • Who: every visitor, phone and desktop, from KIT.start to KIT.end; never Premium (the layout wraps it in NoPopupsForPremium
 //     where the site has members), never while typing, never over another open dialog, never in a background tab, never on the
 //     pages where a visitor pays us, signs in or writes to us (kitPathAllowed).
-//   • When: KIT.FIRST_PAGE_MS into the visit's first page, then every page view (KIT.REPEAT_EVERY), once more KIT.REOPEN_AFTER_MS
-//     after a close on the same page, at most KIT.MAX_PER_VISIT a visit (DexCompare's "h3" settings).
+//   • When: KIT.FIRST_PAGE_MS into the visit's first page, then every KIT.REPEAT_EVERY-th page view, at most KIT.MAX_PER_VISIT a
+//     visit; a closed pop-up never comes back on the same page (KIT.REOPENS_PER_PAGE 0).
+//   • SOFTER "k2" (owner, 2026-12-19, after a visitor called a site "really annoying with mandatory pop up ads, with countdown
+//     timers … Avoid it": "make the pop-ups less mandatory … like 3 seconds"): the lock went 5 s -> 3 s, every page -> pages
+//     1/4/7/10, 12 -> 4 a visit, and the same-page re-open 45 s after a close is gone. Events carry k2, so k1 reads apart.
 //   • Escape: the ✕ is locked KIT.CLOSE_LOCK_S seconds (countdown), then ✕, Escape and "No thanks" close it; a tile click unlocks it.
 //   • Arms: each browser is dealt one of the site's programmes at random and keeps it (localStorage `tko-arm`): TCGplayer and eBay
 //     50/50 on card sites until one wins, eBay alone where the site has no TCGplayer programme. A site with `holdout` deals that
@@ -16,7 +19,7 @@
 //   • Never Amazon. Every tile is a tagged paid link (rel sponsored), labelled Ad. TCGplayer prices are US$, shown ≈ in the
 //     visitor's currency where the site converts. No user-agent check: Googlebot gets what a visitor gets (no cloaking).
 //   • Off: `on: false` in the site's SiteTakeover config, the core-update quiet switch (CORE_QUIET), or the clock.
-//   • Read: Vercel event `takeover` {k: arm|shown|click|close|leave|empty, v: "<arm>:<device>:k1…"}; earnings by the per-site tags
+//   • Read: Vercel event `takeover` {k: arm|shown|click|close|leave|empty, v: "<arm>:<device>:k1|k2…"}; earnings by the per-site tags
 //     the tiles carry (EPN customid / Impact sub id ending "takeover").
 // Pure apart from the small storage helpers.
 
@@ -28,15 +31,15 @@ export const KIT = {
   end: Date.parse("2027-01-16T00:00:00Z"),
   FIRST_PAGE_MS: 2500,
   LATER_PAGE_MS: 1500,
-  CLOSE_LOCK_S: 5,
-  REPEAT_EVERY: 1,
-  MAX_PER_VISIT: 12,
+  CLOSE_LOCK_S: 3,
+  REPEAT_EVERY: 3,
+  MAX_PER_VISIT: 4,
   REOPEN_AFTER_MS: 45_000,
-  REOPENS_PER_PAGE: 1,
+  REOPENS_PER_PAGE: 0,
   SHOW: 8,
   MIN_TILES: 4,
   /** On every event, so a later change of settings reads apart. */
-  VERSION: "k1",
+  VERSION: "k2",
 } as const;
 
 export function kitLive(now: number, on: boolean, quiet: boolean, env?: string): boolean {
@@ -88,8 +91,8 @@ export function kitPathAllowed(path: string): boolean {
 /** Seconds open before it was closed, in buckets. */
 export function closeBucket(ms: number): string {
   const s = ms / 1000;
-  if (s < 6) return "5s";
-  if (s < 10) return "6-9s";
+  if (s < 4) return "3s";
+  if (s < 10) return "4-9s";
   if (s < 20) return "10-19s";
   if (s < 60) return "20-59s";
   return "60s+";
