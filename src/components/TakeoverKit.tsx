@@ -1,6 +1,7 @@
 "use client";
 // The takeover pop-up (lib/takeover-kit.ts has the rules and why; the same file in every repo that runs it). A full-screen
-// "Picked for you" sheet of up to eight tagged TCGplayer or eBay tiles whose ✕ unlocks after a 5-second countdown. Mounted once in
+// "Picked for you" sheet of up to eight tagged TCGplayer or eBay tiles; no countdown since k4 (✕, Escape, "No thanks" or a tap
+// on the dim around it close it at once). Mounted once in
 // the root layout through the site's own SiteTakeover (its tiles, tags and name); browser only, nothing in the server HTML, so it
 // never shifts the page's own layout. Labelled Ad, every link rel sponsored. Never Amazon.
 // Colours are literal hex (bg-[#ffffff]) on purpose: RiftCompare and OP Compare theme `white` through a CSS variable, so bg-white turns
@@ -225,7 +226,7 @@ export function TakeoverKit({ cfg, load }: { cfg: KitConfig; load: (store: KitSt
   const btn = EBAY ? "bg-[#0064d2] hover:bg-[#0053ad]" : "bg-[#1f6fe5] hover:bg-[#1859bd]";
   return (
     <div className="fixed inset-0 z-[90] flex items-stretch justify-center text-neutral-900 sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={EBAY ? "Picked for you on eBay (ad)" : "Picked for you on TCGplayer (ad)"} data-takeover>
-      <div className="absolute inset-0 bg-black/85 backdrop-blur-[4px]" aria-hidden />
+      <div className="absolute inset-0 bg-black/50" aria-hidden onClick={() => close("backdrop")} />
       <div ref={sheet} tabIndex={-1} className="relative flex max-h-[100dvh] w-full max-w-5xl flex-col overflow-y-auto border-t-[6px] border-t-[#1f6fe5] bg-[#ffffff] p-4 shadow-2xl outline-none focus-visible:ring-2 focus-visible:ring-[#1f6fe5] sm:max-h-[92vh] sm:rounded-2xl sm:p-6">
         <div className="sticky -top-4 z-10 -mx-4 -mt-4 flex items-start gap-3 bg-[#ffffff] px-4 pb-2 pt-4 sm:-top-6 sm:-mx-6 sm:-mt-6 sm:px-6 sm:pt-6">
           <div className="min-w-0 flex-1">

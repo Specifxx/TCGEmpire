@@ -17,6 +17,9 @@
 //     a quarter to two thirds of shows ended with the tab hidden; "Tone it down then please. And also reduce the time - make it
 //     less than 5 seconds"): never on the visit's first (landing) page, only on its 2nd and 4th page, at most 2 a visit, lock 2 s.
 //     Card sites with weak tile clicks (OP, Lorcana) and every eBay-only site switched it off (`on: false` in SiteTakeover).
+//   • NO TIMER "k4" from 20 Dec 2026 (owner: "I think it's scaring a lot of people away … make it more subtle … maybe we even just get
+//     rid of the timer altogether"): no countdown at all (CLOSE_LOCK_S 0), so ✕, Escape, "No thanks" and a tap on the dimmed page
+//     around it close it at once; the dim is lighter and unblurred. Timing (pages 2 and 4, at most 2) is k3's. Read k4 apart.
 //   • Arms: each browser is dealt one of the site's programmes at random and keeps it (localStorage `tko-arm`): TCGplayer and eBay
 //     50/50 on card sites until one wins, eBay alone where the site has no TCGplayer programme. A site with `holdout` deals that
 //     share "hold" (never sees it) so net earnings stay measurable (a pop-up took about a third of other buy clicks on Dex).
@@ -35,7 +38,8 @@ export const KIT = {
   end: Date.parse("2027-01-16T00:00:00Z"),
   FIRST_PAGE_MS: 2500,
   LATER_PAGE_MS: 1500,
-  CLOSE_LOCK_S: 2,
+  /** No countdown since k4 (owner, 20 Dec 2026). Never raise it again without the owner. */
+  CLOSE_LOCK_S: 0,
   REPEAT_EVERY: 2,
   MAX_PER_VISIT: 2,
   REOPEN_AFTER_MS: 45_000,
@@ -43,7 +47,7 @@ export const KIT = {
   SHOW: 8,
   MIN_TILES: 4,
   /** On every event, so a later change of settings reads apart. */
-  VERSION: "k3",
+  VERSION: "k4",
 } as const;
 
 export function kitLive(now: number, on: boolean, quiet: boolean, env?: string): boolean {
