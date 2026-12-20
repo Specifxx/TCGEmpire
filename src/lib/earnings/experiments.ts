@@ -214,8 +214,8 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // intrusive and still works" result the owner asked about, called by hand from these numbers even when paid alone is a tie. Kit
   // sites pooled (Dex, MTG, TCG Prices: xp pb1); RiftCompare's twin event `rift_pb1` (lib/pb1.ts). How the bubble is used: event
   // `bubble` {k: shown|open|click|close|dismiss}.
-  { id: "pb1", area: "revenue", what: "phones: deals bubble bottom-left (bubble) vs the toned-down pop-up (popup)", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["popup", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-20", to: "2027-01-02", sequential: true },
-  { id: "rc-pb1", area: "revenue", what: "Rift phones: deals bubble bottom-left (bubble) vs the toned-down pop-up (popup)", sites: ["rc"], event: "rift_pb1", kit: false, arms: ["popup", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-20", to: "2027-01-02", sequential: true },
+  { id: "pb1", area: "revenue", what: "phones: deals bubble bottom-left (bubble) vs the toned-down pop-up (popup)", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["popup", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-20", to: "2026-12-20", sequential: true }, // ended 20 Dec (owner: pop-ups off, no control arm)
+  { id: "rc-pb1", area: "revenue", what: "Rift phones: deals bubble bottom-left (bubble) vs the toned-down pop-up (popup)", sites: ["rc"], event: "rift_pb1", kit: false, arms: ["popup", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-20", to: "2026-12-20", sequential: true }, // ended 20 Dec (owner: pop-ups off, no control arm)
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 
