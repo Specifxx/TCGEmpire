@@ -28,17 +28,17 @@ jobs:
           VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
           VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
           READ_PUBKEY: |
-          -----BEGIN PUBLIC KEY-----
-          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAwoU7n0zGrjURLt1Z3tv6
-          E20CLVuNChv5o72Ocq9gjib2KWAkpeRv3scnx7DMB+fMLX+vO0r2krOMWqQL3zw+
-          U+2xTtD5BveWls+SW1l4Q0dKJiCY4kNVssvTawbj/bZGQR6uGhba7TyaFr2KGN1O
-          RjlKcMibGmsvrlu6XK0p81XU/gP5viM2MSLbzQsY+ACgYWYZh/EZ0s0fDTsglp0a
-          CP9cXJMEPU/Ds7fO9wB86tyEjyDdy77Tu3OjkjL5rZN3TDKIvvI89yNnFhTSgHp2
-          Ug3sE2AgP6QKogyhGijRbOZBNbgYJWEesBhBeg0Xf37SPceORBsdZES0N7v3u0t3
-          0c4Me8msPVyAeC0UtnebzKpogEB8/Bm7KZVlBkH0iRvXpcvgYlhd0LpUmLbn4/YN
-          mJbFahTnLeER+x7Pv0oi1TvsTarZbWRFEkCLaEnmiXRW2EgyqSv1JYAHc+QwsNaw
-          /GFUMAtKN+V6yzAJ91r4dspilAgZ776EKbo4+mwp7r9zAgMBAAE=
-          -----END PUBLIC KEY-----
+            -----BEGIN PUBLIC KEY-----
+            MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAwoU7n0zGrjURLt1Z3tv6
+            E20CLVuNChv5o72Ocq9gjib2KWAkpeRv3scnx7DMB+fMLX+vO0r2krOMWqQL3zw+
+            U+2xTtD5BveWls+SW1l4Q0dKJiCY4kNVssvTawbj/bZGQR6uGhba7TyaFr2KGN1O
+            RjlKcMibGmsvrlu6XK0p81XU/gP5viM2MSLbzQsY+ACgYWYZh/EZ0s0fDTsglp0a
+            CP9cXJMEPU/Ds7fO9wB86tyEjyDdy77Tu3OjkjL5rZN3TDKIvvI89yNnFhTSgHp2
+            Ug3sE2AgP6QKogyhGijRbOZBNbgYJWEesBhBeg0Xf37SPceORBsdZES0N7v3u0t3
+            0c4Me8msPVyAeC0UtnebzKpogEB8/Bm7KZVlBkH0iRvXpcvgYlhd0LpUmLbn4/YN
+            mJbFahTnLeER+x7Pv0oi1TvsTarZbWRFEkCLaEnmiXRW2EgyqSv1JYAHc+QwsNaw
+            /GFUMAtKN+V6yzAJ91r4dspilAgZ776EKbo4+mwp7r9zAgMBAAE=
+            -----END PUBLIC KEY-----
         run: npx tsx scripts/ad-earnings-read.ts
       - uses: actions/upload-artifact@v4
         with:
