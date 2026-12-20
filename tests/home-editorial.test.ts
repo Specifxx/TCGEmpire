@@ -38,6 +38,18 @@ test("every home has one structure: hero, Top Deals, HomeSections, then the edit
   assert.match(code("src/components/home/RegionHome.tsx"), /<EditorialHub freshness=\{freshness\} freshnessAt=\{freshnessAt\} market=\{region\} \/>/);
 });
 
+test("the newest guides and posts sit high on every home, under the box shelf and before HomeSections (owner, 2026-12-20)", () => {
+  for (const f of ["src/app/page.tsx", "src/components/home/RegionHome.tsx"]) {
+    const src = code(f);
+    const order = ["<CinematicHero", "<HomeBoxShelf", "<HomeReads", "<HomeSections", "<EditorialHub"].map((t) => src.indexOf(t));
+    assert.ok(order.every((v, i) => v >= 0 && (i === 0 || v > order[i - 1])), `${f}: ${order}`);
+  }
+  const reads = code("src/components/home/HomeReads.tsx");
+  assert.match(reads, /articlePhotos\(a\)/, "a real product or card photo, never a drawn cover");
+  assert.match(reads, /absolute inset-0/, "the photo is out of flow in its aspect box");
+  assert.match(reads, /prefetch=\{false\}/);
+});
+
 test("the band replaces the old teaser rows rather than repeating them", () => {
   const home = code("src/components/home/HomeSections.tsx");
   assert.doesNotMatch(home, /<LatestPosts|getArticles\(/, "HomeSections must not render a second list of posts");
