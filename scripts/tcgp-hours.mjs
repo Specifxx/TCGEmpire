@@ -21,7 +21,7 @@ for (const p of projects.filter((x) => /^(dexcompare|riftcompare|tcg-empire|mtgc
   const row = [];
   for (const [i, b] of back.entries()) {
     const since = new Date(day0 - b * 86400e3).toISOString(), until = new Date(day0 - b * 86400e3 + hrs * 3600e3).toISOString();
-    const j = await get(`/v1/query/web-analytics/events/aggregate?projectId=${p.id}&environment=production&since=${since}&until=${until}&by=${encodeURIComponent("eventData/retailer")}&limit=250&filter=${encodeURIComponent("eventName eq 'buy_click'")}`, p.teamId).catch((e) => ({ data: [] }));
+    const j = await get(`/v1/query/web-analytics/events/aggregate?projectId=${p.id}&environment=production&since=${since}&until=${until}&by=${encodeURIComponent("eventData/retailer")}&limit=100&filter=${encodeURIComponent("eventName eq 'buy_click'")}`, p.teamId).catch((e) => { console.log("ERR", e.message); return { data: [] }; });
     let n = 0; for (const r of j.data ?? []) { const v = String(Object.entries(r).find(([k]) => !["count", "devices", "visitors"].includes(k))?.[1] ?? ""); if (/tcgplayer/i.test(v)) n += Number(r.count) || 0; }
     row.push(n); tot[i] += n; await sleep(100);
   }
