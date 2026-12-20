@@ -87,3 +87,4 @@ for (const u of (process.env.CHECK_URLS || "").split(",").filter(Boolean)) {
   const hm = (process.env.HTML_MARKERS || "").split(",").filter(Boolean).map((m) => `${m}=${r.b.includes(m) ? "yes" : "no"}`).join(" ");
   console.log(`url ${u} -> ${r.s} ${r.u === u ? "" : "final=" + r.u} ${r.b.length}B ${noindex ? "NOINDEX " : ""}canonical=${canon} ${hm} ${r.e ?? ""}`);
 }
+// rerun 0610
