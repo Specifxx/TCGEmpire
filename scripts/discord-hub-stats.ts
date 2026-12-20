@@ -16,6 +16,7 @@ export const INVITE_SOURCES: Record<string, string> = {
   SRrMNdKbDp: "Lorcana Compare",
   cdJEpmuTW2: "Singles DB / emails / other",
   G2xbDSmD75: "Giveaway panel (Discord bonus)",
+  CJXwV4xqaw: "Giveaway email (from 22 Dec)",
   Rj4zzzay2V: "Cyberpunk Compare (old, #general)",
   gvRKMSq2Ym: "Cyberpunk Compare (#more-tcgs)",
   cmN2J9hCRQ: "Gundam Compare",
