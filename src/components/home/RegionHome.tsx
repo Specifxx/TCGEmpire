@@ -17,6 +17,7 @@ import { getHomeShelves } from "@/lib/home-box-load";
 import { HomeFeaturedListing } from "./HomeFeaturedListing";
 import { HomeSections } from "./HomeSections";
 import { EditorialHub } from "./EditorialHub";
+import { HomeReads } from "./HomeReads";
 import { webPage, faqPage, breadcrumb, ldJson } from "@/lib/jsonld";
 
 // Every market, so the cross-market strips on a region page show them all.
@@ -132,6 +133,9 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
           boxes and cases to show up here instead pls - and shift the cards down"). The region homes never had the shelf before.
           This region's own shelf and currency. */}
       <HomeBoxShelf shelves={homeShelves} market={region} />
+
+      {/* The newest guides and posts with their photos (owner, 2026-12-20). */}
+      <HomeReads />
 
       <HomeSections
         country={region}

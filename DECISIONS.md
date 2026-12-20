@@ -29155,3 +29155,14 @@ Owner, 19 Dec: "make sure all of our websites … have the affiliate links wrapp
 - **Email leak fixed.** Alert, graded-watch and auction emails linked eBay listings with our tracking stripped (EPN treats email
   as messaging, approved in advance, 2026-10-27), so every such click earned nothing. `emailBuyUrl` now opens our card page,
   whose eBay row carries our tag and is the visitor's own click on our site (the 18 Dec rule: links outside our pages open our page).
+
+## 2026-12-20: The newest guides and posts, high on every home again (owner)
+
+Owner, 20 Dec: "blogs and guides are our biggest lever to get visitors … I see a lot of sites putting it on the homepage … very easily
+accessible … They were the enabler for … a really big rift compare boom … now we're kind of putting less priority on it. I don't
+like it." The record agrees: in the six weeks to 9 Nov, /guides/* and /blog/* (about 130 of ~1,900 indexed URLs) brought ~80 of
+~150 Google clicks a day; the editorial band sat directly under the hero from 28 Sep to 19 Oct, the weeks clicks peaked, then moved to
+the very bottom (text-first, images only from md). `HomeReads` (components/home/HomeReads.tsx) puts the six newest published articles,
+each with its real product or card photo (lib/article-photo.ts), in one sideways row under the box shelf on "/" and every region
+home, before HomeSections. The products keep the first screen; EditorialHub stays at the bottom with the curated lists and the trust
+line. In-memory articles, no DB read; plain links; photos out of flow (tests/hero-image-fit.test.ts's invariant).
