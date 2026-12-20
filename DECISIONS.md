@@ -29201,3 +29201,12 @@ Why the re-deal: `kitArm` keeps a browser's arm forever, and every browser seen 
 would reach only new browsers. `redealOnce` (`lib/takeover-redeal.ts`, once per browser, key `tko-redeal`) deals a kept "tcgplayer"
 again between the two stores, never into the holdout, so the holdout cohort is the one it was. pb1 now counts an eBay tile as a paid
 click, not a TCGplayer one. Read it on the per-site takeover tags: EPN customid `takeover_<market>`, Impact `rc-*-tcg_takeover`.
+
+## 2026-12-20: The takeover pop-up has no timer at all (owner)
+
+Bill, 20 Dec: "I think it's scaring a lot of people away from our websites … maybe make it more subtle … maybe we even just get rid of
+the timer altogether." The kit's close lock goes from 2 s to 0 (`KIT.CLOSE_LOCK_S`, settings "k4"): the ✕, Escape and "No thanks"
+work the moment it opens, and a tap on the dim around the sheet closes it too. The dim is lighter (black 50%, no blur, was 85% with a
+blur). When it opens is k3's (never the landing page, the visit's 2nd and 4th page, at most 2), and so are the arms and the 20% holdout.
+The quieter format Bill means by "like YouTube" is the deals bubble, already in test against the pop-up on phones (pb1, 20 Dec to
+3 Jan): if it wins, it replaces the pop-up. Never put a countdown back without the owner.
