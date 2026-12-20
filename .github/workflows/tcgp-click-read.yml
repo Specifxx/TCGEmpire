@@ -6,13 +6,14 @@ on:
   workflow_dispatch:
   push:
     branches: ["claude/**"]
-    paths: [".github/workflows/tcgp-click-read.yml", "scripts/tcgp-click-read.ts", "scripts/click-audit-days.mjs"]
+    paths: [".github/workflows/tcgp-click-read.yml", "scripts/tcgp-click-read.ts", "scripts/click-audit-days.mjs", "scripts/tcgp-tag-check.mjs"]
 
 permissions:
   contents: read
 
 jobs:
   impact:
+    if: ${{ vars.TCGP_READ_ALL == '1' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -28,6 +29,7 @@ jobs:
           DATABASE_URL: ${{ secrets.RM12 || vars.RM12 }}
         run: npx tsx scripts/tcgp-click-read.ts
   vercel:
+    if: ${{ vars.TCGP_READ_ALL == '1' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -45,3 +47,12 @@ jobs:
           DAYS: "12"
           ONLY: "^(dexcompare|riftcompare|mtgcompare|tcgprices|opcompare|tcgcompare|compareempire)$"
         run: node scripts/click-audit-days.mjs
+  tags:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/tcgp-tag-check.mjs
