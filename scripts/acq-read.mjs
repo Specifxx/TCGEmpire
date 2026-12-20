@@ -1,12 +1,12 @@
 // ACQUISITION READ (read-only, 20 Dec 2026, owner's recovery brief): visitors by referrer, country and path, and buy_click visitors
 // by path, for the 7 complete UTC days ending yesterday against the 7 before. Prints tables only; writes nothing.
 const token = process.env.VERCEL_API_TOKEN, team = process.env.VERCEL_TEAM_ID;
-const ONLY = new RegExp(process.env.ONLY || "^(brickcompare|tcgprices|mtgcompare|opcompare)$");
+const ONLY = new RegExp(process.env.ONLY || "^(brickcompare|tcgprices|mtgcompare)$");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function get(path, teamId, tries = 4) {
   const r = await fetch(`https://api.vercel.com${path}&teamId=${teamId}`, { headers: { authorization: `Bearer ${token}` } });
   if ((r.status === 429 || r.status >= 500) && tries > 0) { const ra = Number(r.headers.get("retry-after")) || 15; await sleep(Math.min(ra, 30) * 1000); return get(path, teamId, tries - 1); }
-  if (!r.ok) throw new Error(`${r.status} ${(await r.text()).slice(0, 160)}`);
+  if (!r.ok) throw new Error(`${r.status} ${(await r.text()).slice(0, 700)}`);
   return r.json();
 }
 const today = new Date(new Date().toISOString().slice(0, 10) + "T00:00:00Z").getTime();
@@ -27,15 +27,12 @@ async function table(p, label, kind, dim, filter, field) {
     const keys = [...new Set([...a.keys(), ...b.keys()])].sort((x, y) => Math.max(a.get(y) ?? 0, b.get(y) ?? 0) - Math.max(a.get(x) ?? 0, b.get(x) ?? 0)).slice(0, 14);
     console.log(`-- ${label} (wk-2 -> wk-1)`);
     for (const k of keys) console.log(`  ${String(k || "(none)").slice(0, 60).padEnd(60)} ${String(a.get(k) ?? 0).padStart(7)} -> ${String(b.get(k) ?? 0).padStart(7)}`);
-  } catch (e) { console.log(`-- ${label}: failed ${String(e.message).slice(0, 140)}`); }
+  } catch (e) { console.log(`-- ${label}: failed ${String(e.message).slice(0, 700)}`); }
   await sleep(250);
 }
 for (const p of projects.filter((x) => ONLY.test(x.name))) {
   console.log(`\n######## ${p.name}  ${W[0][0].slice(0, 10)}..${W[1][1].slice(0, 10)}`);
-  await table(p, "visitors by referrer", "visits", "referrer", "", "visitors");
-  await table(p, "phone visitors by referrer", "visits", "referrer", "deviceType eq 'mobile'", "visitors");
-  await table(p, "visitors by country", "visits", "country", "", "visitors");
-  await table(p, "visitors by path", "visits", "requestPath", "", "visitors");
-  await table(p, "buy_click visitors by path", "events", "requestPath", "eventName eq 'buy_click'", "visitors");
-  await table(p, "buy_click visitors by device", "events", "deviceType", "eventName eq 'buy_click'", "visitors");
+  await table(p, "visitors by referrer host", "visits", "referrerHostname", "", "visitors");
+  await table(p, "phone visitors by referrer host", "visits", "referrerHostname", "deviceType eq 'mobile'", "visitors");
+  await table(p, "phone visitors by path", "visits", "requestPath", "deviceType eq 'mobile'", "visitors");
 }
