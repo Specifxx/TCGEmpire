@@ -23,8 +23,9 @@ jobs:
         env:
           VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
           VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
-          EVENT: takeover
-          KEYS: "k,v"
+          EVENT: buy_click
+          KEYS: "retailer,placement,source"
           NONAMES: "1"
-          ONLY: "^(dexcompare|scentcompare|riftcompare|mtgcompare|tcgprices|opcompare)$"
+          DAYS: "10"
+          ONLY: "^(dexcompare|dexcompare-sealed|scentcompare|riftcompare|tcgempire|mtgcompare|tcgprices|tcgcompare|opcompare|brickcompare|compareempire.*)$"
         run: node scripts/click-audit-days.mjs
