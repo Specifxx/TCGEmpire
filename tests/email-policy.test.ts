@@ -35,7 +35,8 @@ test("the Premium email, the watch recap (Bill, 2026-11-22), the 3-day pass (Bil
   // 2026-12-11: the one-off "Pick one to watch" email to accounts that set up nothing (lib/watch-starter.ts).
   // 2026-12-15: the one-time checkout-recovery note (Premium growth plan A20, Bill's 2026-12-05 okay to email users).
   // 2026-12-16: the one-off giveaways-open email (lib/giveaway-email.ts; Bill: "do some giveaway marketing", emailing users okayed 2026-12-05).
-  assert.deepEqual([...MARKETING_ALLOWED], ["premium-offer", "watch-recap", "premium-gift-pass", "weekly-drop", "premium-rise", "watch-starter", "checkout-recovery", "xmas-last-week", "giveaway-open"]);
+  // 2026-12-20: the one-off pop-ups-off note (lib/popups-off-email.ts; Bill: "email all of our users ... pop-ups are being switched off").
+  assert.deepEqual([...MARKETING_ALLOWED], ["premium-offer", "watch-recap", "premium-gift-pass", "weekly-drop", "premium-rise", "watch-starter", "checkout-recovery", "xmas-last-week", "giveaway-open", "popups-off"]);
   const src = readFileSync("src/lib/email.ts", "utf8");
   // Only sendPremiumOfferEmail names the campaign.
   assert.equal(src.match(/campaign: "premium-offer"/g)?.length, 1);
