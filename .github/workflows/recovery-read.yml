@@ -1,0 +1,30 @@
+name: Recovery read (read-only)
+
+# Read-only (20 Dec 2026, owner's recovery brief): daily visitors and buy clicks, all and phone, per site, from Vercel Web
+# Analytics. Prints to the job log; writes nothing.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/recovery-read.yml", "scripts/recovery-read.mjs"]
+
+permissions:
+  contents: read
+
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Read
+        env:
+          VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+          DAYS: "28"
+          KEYS: "placement,surface,page_type"
+          ONLY: "^(riftcompare|mtgcompare|brickcompare|tcgprices|opcompare)$"
+        run: node scripts/recovery-read.mjs
