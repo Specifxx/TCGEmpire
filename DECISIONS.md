@@ -29256,3 +29256,9 @@ Now (`lib/analytics/vercel-budget.ts`, `lib/analytics/vercel.ts`):
 - The ops monitor's "Vercel analytics API budget" check is RED for six hours after any 429 and amber past 80% of the hour.
 - Read-only scripts on branches must not query Web Analytics in a loop or retry 429s; read the stored copies, or ask for a
   reader here. `tests/analytics-budget.test.ts` fails a file under src/ that calls the API outside `get()`.
+
+## 2026-12-20: Released now with [owner-now]: the analytics budget (#1164) and pop-ups off (#1163)
+
+Bill, 20 Dec 23:07 UTC: "Let's deploy all of this to production urgently as well, please." The last production build was the
+14:56 UTC data release, inside both the 12-hour code gap and the 8-hour `[urgent]` floor, so this release carries `[owner-now]`.
+One build ships both merges. No change to the gate.
