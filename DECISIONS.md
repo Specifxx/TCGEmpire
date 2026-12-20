@@ -29208,6 +29208,7 @@ click, not a TCGplayer one. Read it on the per-site takeover tags: EPN customid 
 both: the last production build was the 23:10 UTC data release, inside the 8-hour `[urgent]` floor. The owner's 04:35 UTC message
 ("Deploy anything urgently this is important") is the owner saying the release cannot wait, which is what `[owner-now]` is for. One
 release carries both, so the network still builds once for them. No change to the gate itself.
+
 ## 2026-12-20: The takeover pop-up has no timer at all (owner)
 
 Bill, 20 Dec: "I think it's scaring a lot of people away from our websites … maybe make it more subtle … maybe we even just get rid of
