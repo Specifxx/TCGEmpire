@@ -1251,6 +1251,18 @@ export interface SiteSelfReport {
   missingEnv: string[];
   /** The earnings dashboard's sources (/admin/earnings): status only, never a value. Absent on an older site. */
   earnings?: { key: string; status: "ok" | "not-configured" | "error"; detail?: string }[];
+  /** Vercel Web Analytics API budget (lib/analytics/vercel-budget.ts): this hour's queries and the last 429. Absent on an older site. */
+  analytics?: { used: number; budget: number; blockedUntil: string | null; last429At: string | null };
+}
+
+/** A 429 in the last six hours is RED (the dashboards go blank); this hour past 80% of the budget is a warning. Pure, for the tests. */
+export function analyticsBudgetSeverity(a: NonNullable<SiteSelfReport["analytics"]>, now: number): { severity: "ok" | "warn" | "crit"; summary: string } {
+  const recent429 = a.last429At && now - Date.parse(a.last429At) < 6 * 3600_000;
+  if (a.blockedUntil || recent429) {
+    return { severity: "crit", summary: `Vercel answered 429 (rate limited) at ${a.last429At?.slice(11, 16) ?? "?"} UTC${a.blockedUntil ? `; analytics reads paused until ${a.blockedUntil.slice(11, 16)} UTC` : ""}. ${a.used}/${a.budget} queries this hour.` };
+  }
+  if (a.used > a.budget * 0.8) return { severity: "warn", summary: `${a.used} of ${a.budget} Web Analytics queries used this hour.` };
+  return { severity: "ok", summary: `${a.used} of ${a.budget} Web Analytics queries used this hour; no 429 in six hours.` };
 }
 
 export async function siteSelfChecks(d: OpsDeps): Promise<CheckResult[]> {
@@ -1311,6 +1323,22 @@ export async function siteSelfChecks(d: OpsDeps): Promise<CheckResult[]> {
       action: rep.missingEnv.length ? `Add ${rep.missingEnv.join(", ")} to Vercel → Settings → Environment Variables (Production), then redeploy. Or tell Claude what is missing.` : undefined,
     }),
   );
+  if (rep.analytics) {
+    const a = analyticsBudgetSeverity(rep.analytics, Date.now());
+    out.push(
+      result(d, {
+        id: "analytics:vercel-budget",
+        area: "site",
+        title: "Vercel analytics API budget",
+        severity: a.severity,
+        summary: a.summary,
+        action:
+          a.severity === "crit"
+            ? "Something read Vercel Web Analytics past its hourly limit. Look for a workflow or reader calling Vercel's Web Analytics API outside lib/analytics/vercel.ts (a branch read-only script, say) and stop it; the dashboards show their stored copies meanwhile. Or tell Claude: \"analytics is rate limited again\"."
+            : undefined,
+      }),
+    );
+  }
   // The earnings dashboard's reporting APIs (2026-10-24): a source that is set up
   // but failing is a warning; one not set up yet is only noted.
   if (rep.earnings) {

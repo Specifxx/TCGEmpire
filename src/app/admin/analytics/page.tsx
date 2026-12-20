@@ -38,10 +38,12 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: { 
         </div>
         {data.status === "ok" && (
           <Link href={`/admin/analytics?fresh=1${suffix ? `&${suffix}` : ""}`} className="text-xs text-slate-500 hover:text-white">
-            Read {new Date(data.fetchedAt).toLocaleString("en-AU", { timeZone: "Australia/Sydney", dateStyle: "medium", timeStyle: "short" })} · Refresh
+            As of {new Date(data.fetchedAt).toLocaleString("en-AU", { timeZone: "Australia/Sydney", dateStyle: "medium", timeStyle: "short" })} · Refresh
           </Link>
         )}
       </div>
+
+      {data.status === "ok" && data.detail && /wait|budget|30 minutes|429/i.test(data.detail) && <p className="mt-3 text-xs text-slate-500">{data.detail.replace(/^Vercel Web Analytics API, read with \S+\. ?/, "")}</p>}
 
       {data.status === "not-configured" && (
         <div className="mt-6 rounded-xl border border-gold/40 bg-gold/5 p-4 text-sm text-slate-300">

@@ -102,6 +102,10 @@ broke. **When you add a scheduled job, an external API or anything with a limit,
 for it** in `src/lib/ops/checks.ts` (see `docs/ops-monitor.md`). Every new public form
 must call `notifyOwnerBounded` after saving. The owner is not watching.
 
+**Vercel Web Analytics has ONE hourly budget (2026-12-20):** Vercel allows ~400 queries an hour per token and then blanks
+every dashboard for an hour. Query it only through `get()` in `src/lib/analytics/vercel.ts` (counted, 300 an hour, 429
+breaker); never from a branch script in a loop, never retrying a 429. Read the stored copies instead. DECISIONS.md, 2026-12-20.
+
 ## The sister sites' price alerts live here
 
 The other Compare Empire sites (DexCompare, MTG, Gundam, Lorcana, YGO, Cyberpunk, Wargame, Figure)
