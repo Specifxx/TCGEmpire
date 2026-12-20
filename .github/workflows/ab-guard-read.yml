@@ -1,0 +1,30 @@
+name: A/B cut-rule read (read-only, counts only)
+
+# Read-only: every running A/B test's counts per arm from Vercel Web Analytics, and the cut rule's verdicts. Changes nothing.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/ab-guard-read.yml", "scripts/ab-guard-read.ts"]
+
+permissions:
+  contents: read
+
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx prisma generate
+      - name: Read
+        env:
+          VERCEL_ANALYTICS_TOKEN: ${{ secrets.VERCEL_ANALYTICS_TOKEN || secrets.VERCEL_API_TOKEN }}
+          VERCEL_BILLING_TOKEN: ${{ secrets.VERCEL_BILLING_TOKEN }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+        run: npx tsx scripts/ab-guard-read.ts

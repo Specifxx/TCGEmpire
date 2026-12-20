@@ -23,6 +23,16 @@ import { valueCounts } from "./search-test";
 // early; otherwise at the end p < SEQ_FINAL_P (0.04) decides. Simulated (13 daily looks, 300 exposures an arm a day, 10% rate): 5.3%
 // false calls under no difference, the same as one look at 0.05; a 30% lift is called in about 6 days, a 50% lift in about 4.
 // Never switch a running test to sequential: the rule is the test's from its first day.
+//
+// CUT A LOSING ARM EARLY (owner, 2026-12-20: "if they're significantly underperforming, we need to cut them early. They might be
+// causing really big issues ... the one that fucked everything up is not the answer"). Replaces the old 300-hit, 30%, first-goal-only
+// STOP. Every running test (old rule or sequential), every read from its 2nd day: on each MONEY metric it counts (its first goal,
+// its guard, paid, buy; never a return or a theme switch), when the variant is HARM_DROP (20%)+ under the control, at p < HARM_P
+// (0.01), with HARM_MIN_HITS+ control hits on that metric, the line says CUT and the variant is switched off the same day: everyone
+// gets the control, which is the answer. Simulated (14 daily looks, three nested money metrics, 50 to 400 exposures an arm a day):
+// 2-5% of tests with no real difference are cut by chance (a lost test, never lost money), a 30% drop is cut in 2-7 days, a 15% drop
+// about half the time. Per-arm EARNINGS are not in the counts (no network reports per arm): paid clicks stand in for them.
+// The ops monitor turns a CUT red (email to the owner) through /api/cron/ops-notify (`abCuts`), at most three hours after the read.
 
 export const EXPERIMENTS_KEY = "experiments";
 export type Area = "revenue" | "growth" | "retention";
@@ -72,6 +82,12 @@ export const SEQ_FIRST_LOOK_DAYS = 3;
 export const SEQ_MIN_HITS = 100;
 
 export const BACK_DAYS = 14;
+
+export const HARM_P = 0.01;
+export const HARM_DROP = 0.2;
+export const HARM_MIN_HITS = 40;
+/** The metrics the cut rule watches: money only (a lower return or theme-switch rate is read at the end, never cut on). */
+export const HARM_METRICS = ["paid", "buy"];
 
 export const EXPERIMENTS: readonly Experiment[] = [
   // P2 (Premium team): the upgrade pop-up opens on Annual (b) or Monthly (a), 7 to 20 Dec (lib/premium-ab.ts PAB2). Its read had
@@ -285,6 +301,41 @@ export function readExperiment(x: Experiment, data: ExperimentsData | null, toda
   return { parts: r.parts, verdict: { ...r.verdict, line: `CHECK FIRST: the arms are uneven (${num(sa)} ${x.arms[0]} vs ${num(sb)} ${x.arms[1]} seen, p ${uneven.p.toExponential(1)} for a 50/50 coin), so the counting may be broken; do not act on this until the cause is known. ${r.verdict.line}` } };
 }
 
+/** The money metrics a test counts, the cut rule's list: its first goal, its guard, paid, buy (only those it sends). Pure. */
+export function harmMetrics(x: Experiment): string[] {
+  const want = [x.goals[0], x.guard, ...HARM_METRICS].filter((g): g is string => !!g && g !== "back" && g !== "switch" && x.goals.includes(g));
+  return [...new Set(want)];
+}
+
+/** The variant (arms[1]) is significantly losing a money metric while the test runs (CUT A LOSING ARM EARLY above). Pure. */
+export function harmOf(x: Experiment, c: Record<string, Record<string, number>>, today: string): { metric: string; drop: number; p: number } | null {
+  if (x.beforeAfter || today < addDays(x.from, 1) || today > x.to) return null;
+  const [a, b] = x.arms;
+  const na = c[a]?.[x.seen] ?? 0;
+  const nb = c[b]?.[x.seen] ?? 0;
+  let worst: { metric: string; drop: number; p: number } | null = null;
+  for (const g of harmMetrics(x)) {
+    const ha = c[a]?.[g] ?? 0;
+    if (ha < HARM_MIN_HITS) continue;
+    const r = compare({ hits: ha, n: na }, { hits: c[b]?.[g] ?? 0, n: nb });
+    if (!r || !(r.rateA > 0) || r.rateB > r.rateA * (1 - HARM_DROP) || !(r.p < HARM_P)) continue;
+    const drop = Math.round((1 - r.rateB / r.rateA) * 100);
+    if (!worst || drop > worst.drop) worst = { metric: g, drop, p: r.p };
+  }
+  return worst;
+}
+
+/** Every running test whose variant the cut rule says to switch off today, for the ops monitor's alert (ids and percentages only). Pure. */
+export function experimentCuts(data: ExperimentsData | null, today: string): string[] {
+  if (!data || data.status !== "ok") return [];
+  const out: string[] = [];
+  for (const x of EXPERIMENTS) {
+    const v = readExperiment(x, data, today).verdict;
+    if (v.kind === "stop") out.push(`${x.id} (${x.sites.map((s) => SITE_LABEL[s] ?? s).join(" + ")}): ${v.line}`);
+  }
+  return out;
+}
+
 function readByRule(x: Experiment, data: ExperimentsData | null, today: string, sites: string[]): { parts: string[]; verdict: Verdict } {
   if (today < x.from) return { parts: [], verdict: { kind: "waiting", line: `starts ${x.from}` } };
   if (!data || data.status !== "ok") return { parts: [], verdict: { kind: "waiting", line: data ? `not read: ${data.detail ?? data.status}` : "not collected yet" } };
@@ -327,12 +378,14 @@ function readByRule(x: Experiment, data: ExperimentsData | null, today: string, 
   const n = Math.max(1, x.compares ?? 1);
   const earlyP = SEQ_EARLY_P / n;
   const finalP = (x.sequential ? SEQ_FINAL_P : 0.05) / n;
+  // A losing variant is cut before any early call: a paid "win" that costs buy clicks is not the answer (owner, 20 Dec).
+  if (!ended) {
+    const harm = harmOf(x, c, today);
+    if (harm) return { parts, verdict: { kind: "stop", arm: b, line: `CUT NOW: ${b} is ${harm.drop}% under ${a} on ${harm.metric} (p ${harm.p.toFixed(4)}); switch ${b} off today so everyone gets ${a} (the answer), never wait for ${x.to}` } };
+  }
   if (!ended && x.sequential && today >= addDays(x.from, SEQ_FIRST_LOOK_DAYS) && decideHits >= SEQ_MIN_HITS && d.p < earlyP)
     return { parts, verdict: { kind: "call", arm: win, line: `EARLY CALL: ${win} wins on ${x.goals[0]} (p ${d.p.toFixed(4)} under the sequential bound ${earlyP}); ${ship}` } };
   if (!ended) {
-    const low = d.rateA < d.rateB ? a : b;
-    const ratio = Math.min(d.rateA, d.rateB) / Math.max(d.rateA, d.rateB || 1e-9);
-    if (decideHits >= 300 && d.p < 0.01 && ratio <= 0.7) return { parts, verdict: { kind: "stop", arm: low, line: `STOP: arm ${low} is ${Math.round((1 - ratio) * 100)}% under at p ${d.p.toFixed(3)}; switch it off (guardrail, not a win)` } };
     return { parts, verdict: { kind: "running", line: x.sequential ? `running to ${x.to}; read daily from day ${SEQ_FIRST_LOOK_DAYS}, early call at p < ${earlyP}` : `running to ${x.to}; no verdict before the end` } };
   }
   if (d.p < finalP) {
