@@ -8,6 +8,7 @@ import { earningsHealth, loadEarnings } from "@/lib/earnings/sources";
 import { costsHealth, loadCosts } from "@/lib/earnings/costs";
 import { loadReportedClicks, networkClicksHealth } from "@/lib/earnings/network-clicks";
 import { dayIn } from "@/lib/earnings/core";
+import { analyticsBudgetState } from "@/lib/analytics/vercel-budget";
 import { EARNINGS_MARKER, EARNINGS_UNAVAILABLE, earningsDigest, fillEarnings } from "@/lib/earnings/digest";
 
 export const dynamic = "force-dynamic";
@@ -48,7 +49,9 @@ async function handleGET(req: Request) {
       .catch(() => undefined),
     new Promise<undefined>((r) => setTimeout(() => r(undefined), 20_000)),
   ]);
-  return NextResponse.json({ ...(await siteSelfReport(process.env, { storePlanSubscriptions })), earnings });
+  // The Web Analytics budget (lib/analytics/vercel-budget.ts): counts and times only.
+  const analytics = await analyticsBudgetState().catch(() => undefined);
+  return NextResponse.json({ ...(await siteSelfReport(process.env, { storePlanSubscriptions })), earnings, analytics });
 }
 
 const MAX_BODY = 300_000;

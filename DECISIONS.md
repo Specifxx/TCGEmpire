@@ -29229,3 +29229,30 @@ sets the attribute, so every visitor sees every store row. Dex's store-row click
 view's "View deal at <store>" button (#1154) is not a fold: it names the cheapest in-stock store of any kind and the full list
 stays under it. Never hide store rows behind a click to raise the paid share again; win paid clicks with paid rows that sit
 alongside the stores.
+
+## 2026-12-20: Web Analytics API: one hourly budget, stored copies, and a breaker (owner: "I can't even see any of our analytics")
+
+/admin/analytics showed "34 Vercel projects read, 32 without data": every project answered 429 `api-web-analytics-aggregate`, "try
+again in 60 minutes (more than 400". Only CamCompare read, because it sits on the On Devil team with its own token. Vercel lets a
+token make about 400 Web Analytics queries an hour, and we were spending far more: the analytics page read every project live (ten
+queries each, ~340 a visit, memoised only in one server instance), /admin/earnings and HQ read buy clicks and shared-link counts live
+(~70 queries each per visit), the 3-hourly earnings cron's Amazon-clicks read was ~340 on its own (every project, five keys, two
+windows) plus the A/B reader (~55) and the search test, and read-only workflows on claude/* branches (the 20 Dec click audit: ~11
+queries a project, retrying each 429 every 20 s) shared the same token. Any two of these in one hour blanked every dashboard.
+
+Now (`lib/analytics/vercel-budget.ts`, `lib/analytics/vercel.ts`):
+- Every Web Analytics query goes through `get()`, which counts it in the Counter row `vercel-wa:<YYYYMMDDHH>` and refuses it past
+  `VERCEL_WA_HOURLY_BUDGET` (default 300, leaving room for one-off reads). A 429 opens a breaker until the time Vercel names
+  (Retry-After, x-ratelimit-reset or the message, else an hour), shared through `earnings:vercel-wa-state`: nothing is sent while
+  it is open, because retrying keeps Vercel's window full.
+- /admin/analytics draws a stored copy (`earnings:web-analytics`) with its "as of" time. A refresh (cron every 6 hours, the
+  Refresh link at most every 30 minutes) re-reads only the last 60 days by day and 24 weeks by week (4 queries a project), the full
+  range once a week per project, stalest first, stopping at the budget; a project not read yet says so and waits for the next one.
+  A project with Web Analytics off costs one query, not ten. Readers other than this page ask only for projects that are our sites.
+- The pages' buy-click, shared-link and share counts are kept six hours (`earnings:wa-<name>-<days>`); a read that would not fit
+  the budget, or fails, shows the last copy with its time instead of zeros.
+- The earnings cron runs the Web Analytics readers one after another, each only when due: analytics 6 h, A/B programme 6 h,
+  Amazon clicks 12 h, search test 12 h (`earnings:wa-cron-last`).
+- The ops monitor's "Vercel analytics API budget" check is RED for six hours after any 429 and amber past 80% of the hour.
+- Read-only scripts on branches must not query Web Analytics in a loop or retry 429s; read the stored copies, or ask for a
+  reader here. `tests/analytics-budget.test.ts` fails a file under src/ that calls the API outside `get()`.

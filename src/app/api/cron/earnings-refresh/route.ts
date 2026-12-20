@@ -10,6 +10,15 @@ import { storeReportedClicks } from "@/lib/earnings/network-clicks";
 import { storeTopClicks } from "@/lib/earnings/top-clicks";
 import { storeProductClicks } from "@/lib/earnings/product-clicks";
 import { liveRoute } from "@/lib/public-data/live-route";
+import { storeAnalytics } from "@/lib/analytics/vercel";
+import { readStored, writeStored } from "@/lib/earnings/stored";
+
+// VERCEL'S WEB ANALYTICS LIMIT (2026-12-20; lib/analytics/vercel-budget.ts). The Amazon-clicks read alone was about 340
+// queries every three hours (every project, five keys, two windows), the A/B reader about 55, the search test more: with
+// the dashboards they spent Vercel's ~400 an hour and every page showed 429s. The readers that query Web Analytics now run
+// only when their interval has passed (`earnings:wa-cron-last`), in this order, and each stops at the shared hourly budget.
+const WA_EVERY_H: Record<string, number> = { analytics: 6, amazonClicks: 12, searchTest: 12, experiments: 6 };
+const LAST_KEY = "wa-cron-last";
 
 // Refreshes the earnings dashboard's stored copy (lib/earnings/stored.ts; DECISIONS.md
 // "The earnings dashboard reads a stored copy", 2026-11-06): every reporting API is
@@ -31,20 +40,31 @@ async function handleGET(req: Request) {
   // storeTopClicks: every site's most-clicked items for the dashboard's "What's selling" (lib/earnings/top-clicks.ts), at most once in 20 hours.
   // storeProductClicks: DexCompare's and MTG Compare's buy clicks by product page and network for /admin/earnings/products (lib/earnings/product-clicks.ts), at most once in 20 hours.
   // storeReportedClicks: the networks' own click counts, eBay and Impact (lib/earnings/network-clicks.ts).
-  const [sources, costs, clicks, search, ab, topClicks, productClicks, netClicks, xp, place] = await Promise.all([
-    loadEarnings(true),
-    loadCosts(true),
-    storeAmazonClicks(),
-    storeSearchTest(),
+  const last = (await readStored<Record<string, number>>([LAST_KEY])).get(LAST_KEY) ?? {};
+  const due = (k: string) => Date.now() - (last[k] ?? 0) >= WA_EVERY_H[k] * 3600_000 - 10 * 60_000;
+  const idle = { status: "idle" as const };
+  const ran = (k: string, r: { status: string }) => {
+    if (r.status === "ok") last[k] = Date.now();
+    return r;
+  };
+  // The API-key readers (Stripe, Impact, EPN…) in parallel as before; the Web Analytics readers one after another so
+  // the hourly budget is shared out in order (the owner's analytics page first) instead of raced for.
+  const apis = Promise.all([loadEarnings(true), loadCosts(true)]);
+  const analyticsRun = due("analytics") ? ran("analytics", await storeAnalytics().catch(() => ({ status: "error" as const }))) : idle;
+  const clicks = due("amazonClicks") ? ran("amazonClicks", await storeAmazonClicks()) : idle;
+  const search = due("searchTest") ? ran("searchTest", await storeSearchTest()) : idle;
+  const xpRun = due("experiments") ? ran("experiments", await storeExperiments().catch(() => ({ status: "error" as const }))) : idle;
+  await writeStored(LAST_KEY, last);
+  const [[sources, costs], ab, topClicks, productClicks, netClicks, place] = await Promise.all([
+    apis,
     storeAbTest(),
     storeTopClicks().catch(() => ({ status: "error" as const })),
     storeProductClicks().catch(() => ({ status: "error" as const })),
     storeReportedClicks().catch(() => ({ status: "error" as const })),
-    storeExperiments().catch(() => ({ status: "error" as const })),
     // The placement table (lib/earnings/placements.ts, boxes and cases plan W1): at most once in 20 hours.
     storePlacements().catch(() => ({ status: "error" as const })),
   ]);
-  const status = [...sources.map((s) => ({ key: s.key, status: s.status })), ...costs.filter((c) => !c.entry).map((c) => ({ key: c.key, status: c.status })), { key: "amazon-clicks", status: clicks.status }, { key: "search-test", status: search.status }, { key: "ab-test", status: ab.status }, { key: "top-clicks", status: topClicks.status }, { key: "product-clicks", status: productClicks.status }, { key: "network-clicks", status: netClicks.status }, { key: "experiments", status: xp.status }, { key: "placements", status: place.status }];
+  const status = [...sources.map((s) => ({ key: s.key, status: s.status })), ...costs.filter((c) => !c.entry).map((c) => ({ key: c.key, status: c.status })), { key: "amazon-clicks", status: clicks.status }, { key: "search-test", status: search.status }, { key: "ab-test", status: ab.status }, { key: "top-clicks", status: topClicks.status }, { key: "product-clicks", status: productClicks.status }, { key: "network-clicks", status: netClicks.status }, { key: "experiments", status: xpRun.status }, { key: "web-analytics", status: analyticsRun.status }, { key: "placements", status: place.status }];
   return NextResponse.json({ ok: status.every((s) => s.status !== "error"), seconds: Math.round((Date.now() - started) / 1000), status });
 }
 
