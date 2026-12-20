@@ -14,20 +14,21 @@ const PROFILES = {
 };
 const tagged = (loc) => /partner\.tcgplayer\.com\/c\/\d+|irclickid=|irgwc=1/.test(loc);
 const isTcgp = (h) => /tcgplayer/i.test(h);
-async function html(url) { const r = await fetch(url, { headers: PROFILES.chrome, redirect: "follow" }); return r.ok ? r.text() : ""; }
+async function html(url) { const r = await fetch(url, { headers: PROFILES.chrome, redirect: "follow" }); const t = await r.text(); if (!r.ok) console.log(`  page ${url} -> ${r.status} ${r.url}`); return r.ok ? t : ""; }
 for (const site of SITES) {
   console.log(`\n######## ${site}`);
   const home = await html(site).catch(() => "");
-  const internal = [...new Set([...home.matchAll(/href="(\/[^"#?]*(?:product|sealed|card|set)[^"#]*)"/g)].map((m) => m[1]))].slice(0, 6);
+  const internal = [...new Set([...home.matchAll(/href="(\/[^"#?]*(?:product|sealed|card|set|booster|box)[^"#]*)"/g)].map((m) => m[1]))].slice(0, 6);
   const pages = [site + "/", ...internal.map((p) => site + p)];
   const links = new Map();
   for (const p of pages) {
     const h = p === site + "/" ? home : await html(p).catch(() => "");
     for (const m of h.matchAll(/href="([^"]+)"/g)) {
       const raw = m[1].replace(/&amp;/g, "&");
-      if (!isTcgp(raw) && !/^\/(go|out)\b/.test(raw)) continue;
-      if (/^\/(go|out)\b/.test(raw) && !isTcgp(decodeURIComponent(raw))) continue;
-      const kind = raw.startsWith("/") ? raw.split("?")[0] : new URL(raw).hostname;
+      const hop = /^\/(go|out|singles\/out)(\/|\?|$)/.test(raw);
+      if (!hop && !/partner\.tcgplayer\.com|\/\/(www\.)?tcgplayer\.com/.test(raw)) continue;
+      const kind = raw.startsWith("/") ? raw.split("?")[0] + "#" + (links.size) : new URL(raw).hostname;
+      if (raw.startsWith("/") && [...links.keys()].filter((k) => k.includes("#")).length >= 4) continue;
       if (!links.has(kind)) links.set(kind, raw.startsWith("/") ? site + raw : raw);
     }
   }
@@ -37,6 +38,7 @@ for (const site of SITES) {
     for (const [name, headers] of Object.entries(PROFILES)) {
       const r = await fetch(url, { headers: { ...headers, referer: site + "/" }, redirect: "manual" }).catch((e) => ({ status: "ERR " + e.message, headers: new Headers() }));
       const loc = r.headers.get("location") ?? "";
+      if (name === "chrome" && !isTcgp(loc)) { console.log(`  hop ${kind} not TCGplayer: ${r.status} ${loc.slice(0, 70)}`); break; }
       console.log(`  hop ${kind} [${name}] ${r.status} ${tagged(loc) ? "TAGGED" : "UNTAGGED"} ${loc.slice(0, 90)}`);
     }
   }
