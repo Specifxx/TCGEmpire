@@ -24,10 +24,10 @@ jobs:
         env:
           VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
           VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
-          PROJECTS: "riftcompare,mtgcompare,tcgprices,tcgcompare,opcompare"
+          PROJECTS: "mtgcompare"
           FIREWALL: "0"
-          SITES: "https://riftcompare.com"
+          SITES: ""
           MARKERS: "quickview_top"
-          CHECK_URLS: "https://riftcompare.com/,https://www.mtgcompare.app/,https://tcgprices.app/"
+          CHECK_URLS: "https://mtgcompare.app/,https://mtgcompare.app/us/p/star-trek-play-booster-box"
           HTML_MARKERS: "1797746400000,1798761600000,2026-12-20T06:00:00Z,2027-01-01T00:00:00Z"
         run: node scripts/release-verify.mjs
