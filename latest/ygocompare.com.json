@@ -1,6 +1,6 @@
 {
   "origin": "https://ygocompare.com",
-  "at": "2026-12-19T07:37:32.376Z",
+  "at": "2026-12-20T02:06:19.637Z",
   "home": {
     "status": 200,
     "final": "https://ygocompare.com/",
@@ -49,12 +49,12 @@
     "vsPages": 1
   },
   "sitemap": {
-    "urls": 941,
+    "urls": 939,
     "files": 1,
     "status": {},
     "groups": {
-      "/card": 665,
-      "/sets": 230,
+      "/card": 664,
+      "/sets": 229,
       "/blog": 12,
       "/sealed": 10,
       "/preorders": 6,
@@ -149,7 +149,7 @@
       "textChars": 1554,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -201,7 +201,7 @@
       "textChars": 2650,
       "priceInHtml": true,
       "answer": "Set Lightning Overdrive UPC barcode 083717852759 TCGplayer ID 231514 Type Booster Pack Compare prices Prices checked 2026-12-19 e b a y Cheapest Buy It Now : $4.95 + $7.00 shipping Buy on eBay All eBay listings → Prices ",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -256,7 +256,7 @@
       "textChars": 1592,
       "priceInHtml": true,
       "answer": "Set Crossed Souls TCGplayer ID 98382 Type Booster Box Compare prices Prices checked 2026-12-19 e b a y Cheapest Buy It Now : $89.99 ",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -311,7 +311,7 @@
       "textChars": 26197,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": -90,
+      "answerAge": -89,
       "ldTypes": [
         "ItemList",
         "ListItem"
@@ -363,7 +363,7 @@
       "textChars": 1368,
       "priceInHtml": true,
       "answer": " 11 stores $9.38 market Structure Deck: Albaz Strike prices at a glance Structure Deck: Albaz Strike came out on 15 Apr 2022, 4.7 years ago.",
-      "answerAge": 1709,
+      "answerAge": 1710,
       "ldTypes": [
         "ItemList",
         "ListItem",
@@ -416,7 +416,7 @@
       "textChars": 1636,
       "priceInHtml": true,
       "answer": " 3 stores $3.47 market Raging Tempest prices at a glance Raging Tempest came out on 10 Feb 2017, 10 years ago.",
-      "answerAge": 3599,
+      "answerAge": 3600,
       "ldTypes": [
         "ItemList",
         "ListItem",
@@ -469,7 +469,7 @@
       "textChars": 2675,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 7 Dec 2026",
-      "answerAge": 12,
+      "answerAge": 13,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -515,10 +515,10 @@
       "h1Text": "Yu-Gi-Oh! Black Friday 2026: the prices to beat",
       "kb": 170,
       "mainStartsAtKb": 22,
-      "textChars": 4279,
+      "textChars": 4277,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 27 November 2026",
-      "answerAge": 22,
+      "answerAge": 23,
       "ldTypes": [
         "Article",
         "Organization",
@@ -631,7 +631,7 @@
       "h1Text": "Yu-Gi-Oh! booster box and sealed prices",
       "kb": 382,
       "mainStartsAtKb": 22,
-      "textChars": 7511,
+      "textChars": 7500,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -680,7 +680,7 @@
       "h1Text": "Yu-Gi-Oh! booster packs",
       "kb": 1147,
       "mainStartsAtKb": 22,
-      "textChars": 40072,
+      "textChars": 40064,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -733,7 +733,7 @@
       "h1Text": "Yu-Gi-Oh! tins",
       "kb": 422,
       "mainStartsAtKb": 22,
-      "textChars": 9154,
+      "textChars": 9159,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -842,7 +842,7 @@
       "textChars": 1743,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 29 January 2027",
-      "answerAge": -41,
+      "answerAge": -40,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -898,7 +898,7 @@
       "textChars": 2618,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 29 January 2027",
-      "answerAge": -41,
+      "answerAge": -40,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -949,7 +949,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Yu-Gi-Oh! Deal Finder",
-      "kb": 340,
+      "kb": 339,
       "mainStartsAtKb": 22,
       "textChars": 8392,
       "priceInHtml": true,
@@ -1157,9 +1157,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Yu-Gi-Oh! price movers",
-      "kb": 318,
+      "kb": 317,
       "mainStartsAtKb": 22,
-      "textChars": 12600,
+      "textChars": 12612,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,

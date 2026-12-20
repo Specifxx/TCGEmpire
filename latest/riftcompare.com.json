@@ -1,6 +1,6 @@
 {
   "origin": "https://riftcompare.com",
-  "at": "2026-12-19T07:35:24.912Z",
+  "at": "2026-12-20T02:03:41.285Z",
   "home": {
     "status": 200,
     "final": "https://riftcompare.com/",
@@ -40,8 +40,8 @@
   "llms": {
     "status": 200,
     "type": "text/markdown; charset=utf-8",
-    "kb": 12,
-    "links": 81
+    "kb": 13,
+    "links": 82
   },
   "llmsFull": 200,
   "alias": {
@@ -128,7 +128,7 @@
     "meta-externalagent": [
       "/card/galio-indefatigable-t1s-003s-005-promo",
       "/card/jinx-rebel-ogn-202-298",
-      "/card/renekton-brute-ven-092"
+      "/card/atakhan-unl-170-219"
     ]
   },
   "pages": [
@@ -142,9 +142,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Riftbound Card Prices",
-      "kb": 644,
+      "kb": 642,
       "mainStartsAtKb": 37,
-      "textChars": 11723,
+      "textChars": 11592,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -209,9 +209,9 @@
       "h1Text": "Galio, Indefatigable (Showcase, Signature, Promo)",
       "kb": 439,
       "mainStartsAtKb": 36,
-      "textChars": 9317,
+      "textChars": 9343,
       "priceInHtml": true,
-      "answer": " 003*/005 Cheapest in-stock price for Galio, Indefatigable (Showcase, Signature, Promo) (T1S 003*/005) in the United States (checked 18 Dec 2026): US$14,000.00 at TCGplayer.",
+      "answer": " 003*/005 Cheapest in-stock price for Galio, Indefatigable (Showcase, Signature, Promo) (T1S 003*/005) in the United States (checked 19 Dec 2026): US$14,000.00 at TCGplayer.",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -274,11 +274,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Jinx, Rebel",
-      "kb": 672,
+      "kb": 671,
       "mainStartsAtKb": 35,
-      "textChars": 10305,
+      "textChars": 10289,
       "priceInHtml": true,
-      "answer": " 202/298 Cheapest in-stock price for Jinx, Rebel (OGN 202/298) in the United States (checked 18 Dec 2026): US$0.90 at TCGplayer.",
+      "answer": " 202/298 Cheapest in-stock price for Jinx, Rebel (OGN 202/298) in the United States (checked 19 Dec 2026): US$0.90 at TCGplayer.",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -332,20 +332,20 @@
       }
     },
     {
-      "url": "https://riftcompare.com/card/renekton-brute-ven-092",
-      "final": "https://riftcompare.com/card/renekton-brute-ven-092",
-      "title": "Renekton, Brute Price — Riftbound VEN 092/166",
-      "description": "Renekton, Brute (Riftbound VEN 092/166) from US$0.07, or US$1.56 with postage for one copy. In stock at 18 US stores. Body Epic unit.",
-      "canonical": "https://riftcompare.com/card/renekton-brute-ven-092",
+      "url": "https://riftcompare.com/card/atakhan-unl-170-219",
+      "final": "https://riftcompare.com/card/atakhan-unl-170-219",
+      "title": "Atakhan Price — Riftbound UNL 170/219",
+      "description": "Atakhan (Riftbound UNL 170/219) from US$0.07, or US$1.56 with postage for one copy. In stock at 33 US stores. Order Rare unit.",
+      "canonical": "https://riftcompare.com/card/atakhan-unl-170-219",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Renekton, Brute",
-      "kb": 687,
+      "h1Text": "Atakhan",
+      "kb": 746,
       "mainStartsAtKb": 35,
-      "textChars": 11019,
+      "textChars": 10533,
       "priceInHtml": true,
-      "answer": " 092/166 Cheapest in-stock price for Renekton, Brute (VEN 092/166) in the United States (checked 18 Dec 2026): US$0.07 at TCGplayer.",
+      "answer": " 170/219 Cheapest in-stock price for Atakhan (UNL 170/219) in the United States (checked 19 Dec 2026): US$0.07 at TCGplayer.",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -387,7 +387,7 @@
         "untaggedSample": []
       },
       "geo": {
-        "qHeads": 5,
+        "qHeads": 4,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -413,7 +413,7 @@
       "textChars": 45556,
       "priceInHtml": true,
       "answer": " free from US$100.00 — measured 16 Oct 2026 See live prices & stock → ATOMILI COLLECTABLES No postage: Has no shipping zone at all (Shopify lists no ship-to countries): local pickup in Houston only See live prices & stoc",
-      "answerAge": 64,
+      "answerAge": 65,
       "ldTypes": [
         "Organization",
         "Person",
@@ -523,7 +523,7 @@
       "url": "https://riftcompare.com/stores/clawmebaby",
       "final": "https://riftcompare.com/stores/clawmebaby",
       "title": "Claw Me Baby Riftbound Singles — Live Prices | RiftCompare",
-      "description": "Compare live Riftbound singles prices at Claw Me Baby — 867 cards in stock, from Armed Assailant at C$0.03. See how this Canadian store compares to every other store we track.",
+      "description": "Compare live Riftbound singles prices at Claw Me Baby — 865 cards in stock, from Armed Assailant at C$0.03. See how this Canadian store compares to every other store we track.",
       "canonical": "https://riftcompare.com/stores/clawmebaby",
       "selfCanonical": true,
       "noindex": false,
@@ -588,9 +588,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Sealed Products",
-      "kb": 1004,
+      "kb": 1005,
       "mainStartsAtKb": 35,
-      "textChars": 12890,
+      "textChars": 12911,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -650,12 +650,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Radiance Showdown Decks prices",
-      "kb": 527,
+      "kb": 528,
       "mainStartsAtKb": 35,
       "textChars": 4465,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 19 Dec 2026",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "Person",
@@ -720,7 +720,7 @@
       "textChars": 1684,
       "priceInHtml": true,
       "answer": "Cheapest in-stock price for the Vendetta Sleeved Booster in the United States (checked 19 Dec 2026): US$7.75 at Common Lands.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "Person",
@@ -785,7 +785,7 @@
       "textChars": 17566,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 14 Dec 2026",
-      "answerAge": 5,
+      "answerAge": 6,
       "ldTypes": [
         "Organization",
         "Person",
@@ -846,7 +846,7 @@
       "textChars": 15746,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 24 Sept 2026",
-      "answerAge": 86,
+      "answerAge": 87,
       "ldTypes": [
         "Organization",
         "Person",
@@ -909,7 +909,7 @@
       "textChars": 6954,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 3 Aug 2026",
-      "answerAge": 138,
+      "answerAge": 139,
       "ldTypes": [
         "Organization",
         "Person",
@@ -1215,7 +1215,7 @@
       "textChars": 10198,
       "priceInHtml": true,
       "answer": null,
-      "answerAge": 108,
+      "answerAge": 109,
       "ldTypes": [
         "Organization",
         "Person",
@@ -1278,7 +1278,7 @@
       "textChars": 8649,
       "priceInHtml": true,
       "answer": null,
-      "answerAge": 146,
+      "answerAge": 147,
       "ldTypes": [
         "Organization",
         "Person",
@@ -1336,8 +1336,8 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Riftbound decks",
-      "kb": 298,
-      "mainStartsAtKb": 35,
+      "kb": 299,
+      "mainStartsAtKb": 36,
       "textChars": 3804,
       "priceInHtml": true,
       "answer": null,
@@ -1448,8 +1448,8 @@
     {
       "url": "https://riftcompare.com/decks/mel-soul-s-reflection-tier-3-89cc0a",
       "final": "https://riftcompare.com/decks/mel-soul-s-reflection-tier-3-89cc0a",
-      "title": "Mel deck — US$109.03 to build | RiftCompare",
-      "description": "Mel, Soul's Reflection — Tier 3: a 56-card Mel, Soul's Reflection deck by Joshua Vallejo, priced card by card at the cheapest store in your market — US$109.03 in the US today.",
+      "title": "Mel deck — US$110.03 to build | RiftCompare",
+      "description": "Mel, Soul's Reflection — Tier 3: a 56-card Mel, Soul's Reflection deck by Joshua Vallejo, priced card by card at the cheapest store in your market — US$110.03 in the US today.",
       "canonical": "https://riftcompare.com/decks/mel-soul-s-reflection-tier-3-89cc0a",
       "selfCanonical": true,
       "noindex": false,
@@ -1457,7 +1457,7 @@
       "h1Text": "Mel, Soul's Reflection — Tier 3",
       "kb": 362,
       "mainStartsAtKb": 35,
-      "textChars": 2160,
+      "textChars": 2161,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1578,7 +1578,7 @@
       "h1Text": "Riftbound Rune cards — prices & full list",
       "kb": 508,
       "mainStartsAtKb": 34,
-      "textChars": 6346,
+      "textChars": 6349,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1638,7 +1638,7 @@
       "h1Text": "Riftbound Epic cards — prices & full list",
       "kb": 478,
       "mainStartsAtKb": 34,
-      "textChars": 6111,
+      "textChars": 6113,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,

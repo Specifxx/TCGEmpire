@@ -1,0 +1,1199 @@
+{
+  "origin": "https://lorcanacompare.com",
+  "at": "2026-12-20T02:05:39.607Z",
+  "home": {
+    "status": 200,
+    "final": "https://lorcanacompare.com/",
+    "chain": []
+  },
+  "robots": {
+    "status": 200,
+    "sitemaps": [
+      "https://lorcanacompare.com/sitemap.xml"
+    ]
+  },
+  "reach": {
+    "browser": 200,
+    "GPTBot": 200,
+    "OAI-SearchBot": 200,
+    "ChatGPT-User": 200,
+    "ClaudeBot": 200,
+    "Claude-SearchBot": 200,
+    "PerplexityBot": 200,
+    "Perplexity-User": 200,
+    "Googlebot": 200,
+    "bingbot": 200,
+    "Applebot-Extended": 200,
+    "meta-externalagent": 200,
+    "DuckAssistBot": 200
+  },
+  "llms": {
+    "status": 200,
+    "type": "text/plain; charset=utf-8",
+    "kb": 7,
+    "links": 41
+  },
+  "llmsFull": 404,
+  "alias": {
+    "host": "lorcana-compare.vercel.app",
+    "status": 308,
+    "location": "https://lorcanacompare.com/"
+  },
+  "entity": {
+    "about": 200,
+    "contact": 200
+  },
+  "geoSite": {
+    "methodology": 200,
+    "pricesJson": 200,
+    "vsPages": 2
+  },
+  "sitemap": {
+    "urls": 234,
+    "files": 1,
+    "status": {},
+    "groups": {
+      "/card": 170,
+      "/sets": 21,
+      "/blog": 11,
+      "/sealed": 9,
+      "/tools": 4,
+      "/preorders": 2,
+      "/": 1,
+      "/movers": 1,
+      "/hot-100": 1,
+      "/price-report": 1,
+      "/black-friday": 1,
+      "/cyber-monday": 1,
+      "/boxing-day": 1,
+      "/january-sales": 1,
+      "/embed": 1,
+      "/daily": 1,
+      "/about": 1,
+      "/methodology": 1,
+      "/stores": 1,
+      "/how-we-pick-stores": 1,
+      "/list-your-store": 1,
+      "/advertise": 1,
+      "/creators": 1
+    }
+  },
+  "robotsBlocked": {},
+  "pages": [
+    {
+      "url": "https://lorcanacompare.com/",
+      "final": "https://lorcanacompare.com/",
+      "title": "Lorcana Booster Box Prices — 615 Stores | Lorcana Compare",
+      "description": "Compare Disney Lorcana booster box, case and deck prices across TCGplayer, eBay and 615 online stores. Cheapest in-stock first, in your currency, updated daily.",
+      "canonical": "https://lorcanacompare.com",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Lorcana Booster Box Prices",
+      "kb": 264,
+      "mainStartsAtKb": 21,
+      "textChars": 6221,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "WebSite",
+        "SearchAction",
+        "ItemList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Lorcana Compare",
+        "orgName": "Lorcana Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://lorcanacompare.com/card/disney-lorcana-into-the-inkdark-collector-booster-display",
+      "final": "https://lorcanacompare.com/card/disney-lorcana-into-the-inkdark-collector-booster-display",
+      "title": "Into the Inkdark Collector Booster Display Price: $1,287",
+      "description": "Into the Inkdark Collector Booster Display price: TCGplayer market $1,287. Sold out at the 7 stores we track; eBay listings and price history below.",
+      "canonical": "https://lorcanacompare.com/card/disney-lorcana-into-the-inkdark-collector-booster-display",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Into the Inkdark Collector Booster Display price",
+      "kb": 177,
+      "mainStartsAtKb": 22,
+      "textChars": 2906,
+      "priceInHtml": true,
+      "answer": "shipping US UK CA AU EU SG Store Details Price Buy TCGplayer In stock as of 2026-12-19 Best price Lowest listing $1,220 $1,220 ",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "Lorcana Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://lorcanacompare.com/card/whispers-in-the-well-case-file-cards-18-of-18",
+      "final": "https://lorcanacompare.com/card/whispers-in-the-well-case-file-cards-18-of-18",
+      "title": "Whispers in the Well Case File Cards (18 of 18) Price: $0.25",
+      "description": "Whispers in the Well Case File Cards (18 of 18) from S$0.50 in Singapore, in stock at 1 store; TCGplayer market $0.25.",
+      "canonical": "https://lorcanacompare.com/card/whispers-in-the-well-case-file-cards-18-of-18",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Whispers in the Well Case File Cards (18 of 18) price",
+      "kb": 200,
+      "mainStartsAtKb": 21,
+      "textChars": 3064,
+      "priceInHtml": true,
+      "answer": "shipping US UK CA AU EU SG Store Details Price Buy TCGplayer In stock as of 2026-12-19 Best price Lowest listing $0.11 $0.11 ",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "Lorcana Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://lorcanacompare.com/card/disney-lorcana-shimmering-skies-starter-deck-display",
+      "final": "https://lorcanacompare.com/card/disney-lorcana-shimmering-skies-starter-deck-display",
+      "title": "Lorcana Shimmering Skies Starter Deck Display Price: $65.21",
+      "description": "Shimmering Skies Starter Deck Display from $64.98 in the US, in stock at 2 stores; TCGplayer market $65.21.",
+      "canonical": "https://lorcanacompare.com/card/disney-lorcana-shimmering-skies-starter-deck-display",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Shimmering Skies Starter Deck Display price",
+      "kb": 192,
+      "mainStartsAtKb": 21,
+      "textChars": 3656,
+      "priceInHtml": true,
+      "answer": "shipping US UK CA AU EU SG Store Details Price Buy eBay In stock as of 2026-12-19 Ad Best price + $0.00 shipping $49.99 $49.99 item ",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "Lorcana Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://lorcanacompare.com/sets",
+      "final": "https://lorcanacompare.com/sets",
+      "title": "Lorcana Sets in Order — Card Lists & Prices",
+      "description": "Every Disney Lorcana set in release order, newest first, with each set's card list, card prices, the most valuable cards and the set's total value.",
+      "canonical": "https://lorcanacompare.com/sets",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Lorcana sets in order",
+      "kb": 109,
+      "mainStartsAtKb": 21,
+      "textChars": 819,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": -47,
+      "ldTypes": [
+        "ItemList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Lorcana Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://lorcanacompare.com/sets/whispers-in-the-well",
+      "final": "https://lorcanacompare.com/sets/whispers-in-the-well",
+      "title": "Lorcana Whispers in the Well Booster Box & Sealed Prices",
+      "description": "Whispers in the Well booster box, case and sealed prices at every store we track: 30 sealed products, the cheapest in-stock price in each market, beside…",
+      "canonical": "https://lorcanacompare.com/sets/whispers-in-the-well",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Whispers in the Well booster box & sealed prices",
+      "kb": 167,
+      "mainStartsAtKb": 21,
+      "textChars": 3892,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Lorcana Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://lorcanacompare.com/sets/illumineers-quest-deep-trouble",
+      "final": "https://lorcanacompare.com/sets/illumineers-quest-deep-trouble",
+      "title": "Illumineer's Quest: Deep Trouble Booster Box & Sealed Prices",
+      "description": "Illumineer's Quest: Deep Trouble booster box, case and sealed prices at every store we track: 4 sealed products, the cheapest in-stock price in each market…",
+      "canonical": "https://lorcanacompare.com/sets/illumineers-quest-deep-trouble",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Illumineer's Quest: Deep Trouble booster box & sealed prices",
+      "kb": 128,
+      "mainStartsAtKb": 21,
+      "textChars": 2200,
+      "priceInHtml": true,
+      "answer": " 1 store $0.37 0.0% Compare 11 price s → Illumineer's Quest: Deep Trouble prices at a glance Illumineer's Quest: Deep Trouble came out on 17 May 2024, 2.6 years ago.",
+      "answerAge": 947,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 1,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Lorcana Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://lorcanacompare.com/blog",
+      "final": "https://lorcanacompare.com/blog",
+      "title": "Disney Lorcana Guides: Booster Boxes, Pre-orders & Where to Buy",
+      "description": "10 Disney Lorcana buying guides with today's prices: booster box or singles, one box against another, pre-order prices, gifts and where to buy cheapest.",
+      "canonical": "https://lorcanacompare.com/blog",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Lorcana guides",
+      "kb": 124,
+      "mainStartsAtKb": 21,
+      "textChars": 2391,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": 3,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Lorcana Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://lorcanacompare.com/blog/into-the-inkdark-pre-order-prices",
+      "final": "https://lorcanacompare.com/blog/into-the-inkdark-pre-order-prices",
+      "title": "Into the Inkdark pre-order prices: booster box, Collector display or Trove? | Lorcana Compare",
+      "description": "What the Into the Inkdark booster box, Collector Booster display and Illumineer's Trove cost to pre-order today, the cheapest store for each, and which to pick.",
+      "canonical": "https://lorcanacompare.com/blog/into-the-inkdark-pre-order-prices",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Into the Inkdark pre-order prices: booster box, Collector display or Trove?",
+      "kb": 116,
+      "mainStartsAtKb": 21,
+      "textChars": 3607,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 5 February 2027",
+      "answerAge": -47,
+      "ldTypes": [
+        "Article",
+        "Organization",
+        "ImageObject",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "Lorcana Compare",
+        "orgName": "Lorcana Compare",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://lorcanacompare.com/blog/how-to-spot-fake-lorcana-cards",
+      "final": "https://lorcanacompare.com/blog/how-to-spot-fake-lorcana-cards",
+      "title": "How to spot fake Lorcana cards: a seven-point check before you buy | Lorcana Compare",
+      "description": "Counterfeit Disney Lorcana cards are sold as whole Enchanted sets on marketplaces. Seven checks that catch nearly all of them: the number, the rarity symbol…",
+      "canonical": "https://lorcanacompare.com/blog/how-to-spot-fake-lorcana-cards",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "How to spot fake Lorcana cards: a seven-point check before you buy",
+      "kb": 118,
+      "mainStartsAtKb": 21,
+      "textChars": 5924,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Article",
+        "Organization",
+        "ImageObject",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "Lorcana Compare",
+        "orgName": "Lorcana Compare",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://lorcanacompare.com/sealed",
+      "final": "https://lorcanacompare.com/sealed",
+      "title": "Lorcana booster box prices — cheapest sealed product | Lorcana Compare",
+      "description": "Compare Disney Lorcana booster box, booster pack, starter deck and sealed product prices across TCGplayer, eBay and 615 stores.",
+      "canonical": "https://lorcanacompare.com/sealed",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Lorcana booster box and sealed prices",
+      "kb": 728,
+      "mainStartsAtKb": 21,
+      "textChars": 17223,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Lorcana Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://lorcanacompare.com/sealed/illumineers-trove",
+      "final": "https://lorcanacompare.com/sealed/illumineers-trove",
+      "title": "Lorcana illumineer's troves — prices for every set | Lorcana Compare",
+      "description": "Compare prices for all 15 Disney Lorcana illumineer's troves across TCGplayer, eBay and 615 stores, newest set first. Prices updated daily, in your currency.",
+      "canonical": "https://lorcanacompare.com/sealed/illumineers-trove",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Lorcana illumineer's troves",
+      "kb": 178,
+      "mainStartsAtKb": 21,
+      "textChars": 3479,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Lorcana Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://lorcanacompare.com/sealed/starter-deck",
+      "final": "https://lorcanacompare.com/sealed/starter-deck",
+      "title": "Lorcana starter decks — prices for every set | Lorcana Compare",
+      "description": "Compare prices for all 47 Disney Lorcana starter decks across TCGplayer, eBay and 615 stores, newest set first. Prices updated daily, in your currency.",
+      "canonical": "https://lorcanacompare.com/sealed/starter-deck",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Lorcana starter decks",
+      "kb": 350,
+      "mainStartsAtKb": 21,
+      "textChars": 10521,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Lorcana Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://lorcanacompare.com/tools",
+      "final": "https://lorcanacompare.com/tools",
+      "title": "Free Lorcana price tools | Lorcana Compare",
+      "description": "Free Disney Lorcana tools: Deal Finder, Rising Cards, Demand Finder, Best Basket, a trade calculator and a selling-fee calculator. No account needed.",
+      "canonical": "https://lorcanacompare.com/tools",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Free Lorcana price tools",
+      "kb": 89,
+      "mainStartsAtKb": 21,
+      "textChars": 515,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Lorcana Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://lorcanacompare.com/tools/deal-finder",
+      "final": "https://lorcanacompare.com/tools/deal-finder",
+      "title": "Lorcana Deal Finder — cards selling below market | Lorcana Compare",
+      "description": "Every in-stock Disney Lorcana card and sealed product listed below its TCGplayer market price at stores and on eBay, in the US, UK, Canada, Australia and…",
+      "canonical": "https://lorcanacompare.com/tools/deal-finder",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Lorcana Deal Finder",
+      "kb": 246,
+      "mainStartsAtKb": 21,
+      "textChars": 5740,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Lorcana Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://lorcanacompare.com/tools/is-this-a-good-price",
+      "final": "https://lorcanacompare.com/tools/is-this-a-good-price",
+      "title": "Is this a good price? Lorcana price checker | Lorcana Compare",
+      "description": "Paste a store's link to a Disney Lorcana booster box, tin or deck and see if it's a good price against every store Lorcana Compare compares. Free, no account.",
+      "canonical": "https://lorcanacompare.com/tools/is-this-a-good-price",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Is this a good price?",
+      "kb": 97,
+      "mainStartsAtKb": 21,
+      "textChars": 1783,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Lorcana Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://lorcanacompare.com/preorders",
+      "final": "https://lorcanacompare.com/preorders",
+      "title": "Lorcana Pre-Orders: Every Upcoming Release Compared",
+      "description": "Every upcoming Disney Lorcana release with its release date and a page comparing every store's booster box and sealed pre-order prices, cheapest first.",
+      "canonical": "https://lorcanacompare.com/preorders",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Lorcana pre-orders",
+      "kb": 94,
+      "mainStartsAtKb": 21,
+      "textChars": 854,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Lorcana Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://lorcanacompare.com/preorders/into-the-inkdark",
+      "final": "https://lorcanacompare.com/preorders/into-the-inkdark",
+      "title": "Lorcana Into the Inkdark Booster Box Pre-Order Prices",
+      "description": "Into the Inkdark pre-order prices: booster boxes, packs and sealed from every Lorcana store we track, cheapest first, in your currency. Out 5 February 2027.",
+      "canonical": "https://lorcanacompare.com/preorders/into-the-inkdark",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Into the Inkdark pre-order prices",
+      "kb": 250,
+      "mainStartsAtKb": 21,
+      "textChars": 5001,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": -47,
+      "ldTypes": [
+        "FAQPage",
+        "Question",
+        "Answer",
+        "ItemList",
+        "ListItem",
+        "BreadcrumbList"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Lorcana Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://lorcanacompare.com",
+      "final": "https://lorcanacompare.com",
+      "title": "Lorcana Booster Box Prices — 615 Stores | Lorcana Compare",
+      "description": "Compare Disney Lorcana booster box, case and deck prices across TCGplayer, eBay and 615 online stores. Cheapest in-stock first, in your currency, updated daily.",
+      "canonical": "https://lorcanacompare.com",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Lorcana Booster Box Prices",
+      "kb": 264,
+      "mainStartsAtKb": 21,
+      "textChars": 6221,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "WebSite",
+        "SearchAction",
+        "ItemList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Lorcana Compare",
+        "orgName": "Lorcana Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://lorcanacompare.com/movers",
+      "final": "https://lorcanacompare.com/movers",
+      "title": "Lorcana price movers — biggest risers and fallers | Lorcana Compare",
+      "description": "The Disney Lorcana cards whose prices moved most this week and this month, from daily TCGplayer market prices. Compare 615 Lorcana stores, TCGplayer and eBay.",
+      "canonical": "https://lorcanacompare.com/movers",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Lorcana price movers",
+      "kb": 260,
+      "mainStartsAtKb": 21,
+      "textChars": 11292,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Lorcana Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    }
+  ],
+  "dupTitles": [
+    "Lorcana Booster Box Prices — 615 Stores | Lorcana Compare"
+  ],
+  "homeSchema": {
+    "types": [
+      "Organization",
+      "WebSite",
+      "SearchAction",
+      "ItemList",
+      "ListItem",
+      "FAQPage",
+      "Question",
+      "Answer"
+    ],
+    "sameAs": false
+  },
+  "score": 84,
+  "notes": [
+    "home schema has no sameAs",
+    "5 of 19 pages carry no Product/ItemList/Article/FAQ schema",
+    "1 pages show an answer date older than 3 days",
+    "duplicate titles: Lorcana Booster Box Prices — 615 Stores | Lorcana Compare"
+  ],
+  "geoScore": 71,
+  "geoNotes": [
+    "8 of 19 pages have no question heading or FAQ to quote",
+    "3 of 3 product answer lines don't name the store (\"$X at Store\")",
+    "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)"
+  ],
+  "agentLinks": {
+    "total": 0,
+    "tagged": 0,
+    "pct": null
+  }
+}

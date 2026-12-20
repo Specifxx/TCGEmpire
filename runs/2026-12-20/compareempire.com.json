@@ -1,0 +1,1639 @@
+{
+  "origin": "https://compareempire.com",
+  "at": "2026-12-20T02:07:55.388Z",
+  "home": {
+    "status": 200,
+    "final": "https://compareempire.com/",
+    "chain": []
+  },
+  "robots": {
+    "status": 200,
+    "sitemaps": [
+      "https://compareempire.com/sitemap.xml"
+    ]
+  },
+  "reach": {
+    "browser": 200,
+    "GPTBot": 200,
+    "OAI-SearchBot": 200,
+    "ChatGPT-User": 200,
+    "ClaudeBot": 200,
+    "Claude-SearchBot": 200,
+    "PerplexityBot": 200,
+    "Perplexity-User": 200,
+    "Googlebot": 200,
+    "bingbot": 200,
+    "Applebot-Extended": 200,
+    "meta-externalagent": 200,
+    "DuckAssistBot": 200
+  },
+  "llms": {
+    "status": 200,
+    "type": "text/plain; charset=utf-8",
+    "kb": 7,
+    "links": 43
+  },
+  "llmsFull": 404,
+  "alias": {
+    "host": "compareempiretake2.vercel.app",
+    "status": 308,
+    "location": "https://compareempire.com/"
+  },
+  "entity": {
+    "about": 200,
+    "contact": 200
+  },
+  "geoSite": {
+    "methodology": 200,
+    "pricesJson": 404,
+    "vsPages": 101
+  },
+  "sitemap": {
+    "urls": 1905,
+    "files": 15,
+    "status": {},
+    "groups": {
+      "/*/cameras": 170,
+      "/*/tvs": 165,
+      "/compare": 101,
+      "/graphics-cards": 90,
+      "/tvs": 88,
+      "/lego": 84,
+      "/*/laptops": 72,
+      "/*/monitors": 68,
+      "/laptops": 67,
+      "/*/headphones": 67,
+      "/*/lego": 66,
+      "/monitors": 65,
+      "/brands": 63,
+      "/phones": 57,
+      "/*/coffee-machines": 44,
+      "/*/cpus": 42,
+      "/coffee-machines": 40,
+      "/cameras": 38,
+      "/*/browse": 38,
+      "/headphones": 34,
+      "/*/soundbars": 32,
+      "/routers": 30,
+      "/tablets": 25,
+      "/drones": 25,
+      "/cpus": 24,
+      "/*/vacuums": 24,
+      "/deals": 21,
+      "/browse": 21,
+      "/soundbars": 21,
+      "/vacuums": 19,
+      "/*/speakers": 19,
+      "/smartwatches": 18,
+      "/speakers": 17,
+      "/guides": 14,
+      "/*/tablets": 12,
+      "/*/smartwatches": 11,
+      "/desktops": 10,
+      "/robot-vacuums": 10,
+      "/*/drones": 10,
+      "/*/phones": 7,
+      "/*/graphics-cards": 6,
+      "/*/deals": 4,
+      "/*/launches": 4,
+      "/*/black-friday": 4,
+      "/*/cyber-monday": 4,
+      "/*/boxing-day": 4,
+      "/*/january-sales": 4,
+      "/*/stores": 4,
+      "/*/desktops": 3,
+      "/consoles": 2,
+      "/*/gta-6": 2,
+      "/*/lego-pokemon": 2,
+      "/*/hot-toys": 2,
+      "/*/robot-vacuums": 2,
+      "/au": 1,
+      "/launches": 1,
+      "/gta-6": 1,
+      "/lego-pokemon": 1,
+      "/hot-toys": 1,
+      "/black-friday": 1,
+      "/cyber-monday": 1,
+      "/boxing-day": 1,
+      "/january-sales": 1,
+      "/embed": 1,
+      "/price-report": 1,
+      "/is-this-a-good-price": 1,
+      "/categories": 1,
+      "/compare-prices": 1,
+      "/about": 1,
+      "/creators": 1,
+      "/network": 1,
+      "/contact": 1,
+      "/how-we-pick-stores": 1,
+      "/stores": 1,
+      "/list-your-store": 1,
+      "/reviews": 1,
+      "/disclosure": 1,
+      "/affiliate-disclosure": 1,
+      "/privacy": 1,
+      "/": 1,
+      "/uk": 1,
+      "/ca": 1,
+      "/sg": 1
+    }
+  },
+  "robotsBlocked": {},
+  "pages": [
+    {
+      "url": "https://compareempire.com/",
+      "final": "https://compareempire.com/",
+      "title": "Tech Price Comparison: Phones, Laptops, TVs | Compare Empire",
+      "description": "Phones, laptops, TVs, headphones and more: every price at 98 US stores, checked daily, cheapest in-stock first in the US.",
+      "canonical": "https://compareempire.com",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Compare US tech prices: phones, laptops, TVs and more",
+      "kb": 409,
+      "mainStartsAtKb": 25,
+      "textChars": 8057,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 1,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Compare Empire",
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/us/cameras",
+      "final": "https://compareempire.com/us/cameras",
+      "title": "Cameras Price Comparison US (Dec 2026): 17 Stores",
+      "description": "Compare 604 cameras from Sony, Canon, Nikon and more across 17 US stores, from $409 today. See the cheapest store for each model, with prices checked daily and full price history.",
+      "canonical": "https://compareempire.com/us/cameras",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Cameras price comparison",
+      "kb": 375,
+      "mainStartsAtKb": 25,
+      "textChars": 11275,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/us/cameras/fujifilm-gfx-100s-ii-medium-format-mirrorless-camera",
+      "final": "https://compareempire.com/us/cameras/fujifilm-gfx-100s-ii-medium-format-mirrorless-camera",
+      "title": "Fujifilm GFX 100S II Medium Format Mirrorless Camera price in the US",
+      "description": "Fujifilm GFX 100S II Medium Format Mirrorless Camera from $5,199 at Art's Cameras Plus. Also at Pictureline and Glazer's Camera: compare 3 US stores.",
+      "canonical": "https://compareempire.com/us/cameras/fujifilm-gfx-100s-ii-medium-format-mirrorless-camera",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "GFX 100S II Medium Format Mirrorless Camera",
+      "kb": 202,
+      "mainStartsAtKb": 23,
+      "textChars": 6432,
+      "priceInHtml": true,
+      "answer": "$5,199 at Art's Cameras Plus, the lowest in-stock price across the 5 US stores we checked on December 19, 2026.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://compareempire.com/us/cameras/nikon-z-7ii-mirrorless-digital-camera-body-only",
+      "final": "https://compareempire.com/us/cameras/nikon-z-7ii-mirrorless-digital-camera-body-only",
+      "title": "Nikon Z 7II Mirrorless Digital Camera (Body Only) price in the US",
+      "description": "Nikon Z 7II Mirrorless Digital Camera (Body Only) from $1,696.95 at Focus Camera. Also at B&C Camera: compare 2 US stores. With price history.",
+      "canonical": "https://compareempire.com/us/cameras/nikon-z-7ii-mirrorless-digital-camera-body-only",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Z 7II Mirrorless Digital Camera (Body Only)",
+      "kb": 192,
+      "mainStartsAtKb": 22,
+      "textChars": 5736,
+      "priceInHtml": true,
+      "answer": "$1,696.95 at Focus Camera, the lowest in-stock price across the 3 US stores we checked on December 19, 2026.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://compareempire.com/us/tvs",
+      "final": "https://compareempire.com/us/tvs",
+      "title": "TVs Price Comparison US (Dec 2026): 11 Stores",
+      "description": "Compare 235 tvs from Samsung, Sony, LG and more across 11 US stores, from $847.99 today. See the cheapest store for each model, with prices checked daily and full price history.",
+      "canonical": "https://compareempire.com/us/tvs",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "TVs price comparison",
+      "kb": 338,
+      "mainStartsAtKb": 25,
+      "textChars": 9943,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/us/tvs/lg-oled77c4pua-c4-oled-evo-smart-4k-uhd-tv-with-hdr-77",
+      "final": "https://compareempire.com/us/tvs/lg-oled77c4pua-c4-oled-evo-smart-4k-uhd-tv-with-hdr-77",
+      "title": "LG OLED77C4PUA C4 OLED Evo Smart 4K UHD TV with HDR 77\" price in the US",
+      "description": "LG OLED77C4PUA C4 OLED Evo Smart 4K UHD TV with HDR 77\" from $3,699 at ProjectorScreen.com. Compare 1 US store. With price history.",
+      "canonical": "https://compareempire.com/us/tvs/lg-oled77c4pua-c4-oled-evo-smart-4k-uhd-tv-with-hdr-77",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "OLED77C4PUA C4 OLED Evo Smart 4K UHD TV with HDR 77\"",
+      "kb": 184,
+      "mainStartsAtKb": 22,
+      "textChars": 5386,
+      "priceInHtml": true,
+      "answer": "$3,699 at ProjectorScreen.com, the lowest in-stock price across the 3 US stores we checked on December 19, 2026.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://compareempire.com/uk/tvs/samsung-s95h-48-4k-ultra-hd-oled-hdr-smart-tv",
+      "final": "https://compareempire.com/uk/tvs/samsung-s95h-48-4k-ultra-hd-oled-hdr-smart-tv",
+      "title": "Samsung S95H 48\" 4K Ultra HD OLED HDR Smart TV price in the UK",
+      "description": "Samsung S95H 48\" 4K Ultra HD OLED HDR Smart TV from £1,298 at Ask Direct. Also at Crampton & Moore, Hughes and Laptops Direct: compare 5 UK stores.",
+      "canonical": "https://compareempire.com/uk/tvs/samsung-s95h-48-4k-ultra-hd-oled-hdr-smart-tv",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "S95H 48\" 4K Ultra HD OLED HDR Smart TV",
+      "kb": 200,
+      "mainStartsAtKb": 22,
+      "textChars": 6487,
+      "priceInHtml": true,
+      "answer": "£1,298 at Ask Direct, the lowest in-stock price across the 5 UK stores we checked on 19 December 2026.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://compareempire.com/compare",
+      "final": "https://compareempire.com/compare",
+      "title": "Compare products side by side · Compare Empire",
+      "description": "Put up to four phones, TVs, laptops, monitors or graphics cards side by side: prices at every Australian retailer and the specs that matter.",
+      "canonical": "https://compareempire.com/compare",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Compare",
+      "kb": 87,
+      "mainStartsAtKb": 27,
+      "textChars": 82,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Compare Empire",
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/compare/apple-iphone-air-vs-samsung-galaxy-s26-ultra",
+      "final": "https://compareempire.com/compare/apple-iphone-air-vs-samsung-galaxy-s26-ultra",
+      "title": "Apple iPhone Air vs Samsung Galaxy S26 Ultra: price & specs in Australia · Compare Empire",
+      "description": "Apple iPhone Air (from $1,799) vs Samsung Galaxy S26 Ultra (from $1,897): today's prices at every Australian store, storage, screen, camera and battery side by side.",
+      "canonical": "https://compareempire.com/compare/apple-iphone-air-vs-samsung-galaxy-s26-ultra",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Apple iPhone Air vs Samsung Galaxy S26 Ultra",
+      "kb": 117,
+      "mainStartsAtKb": 28,
+      "textChars": 1262,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Compare Empire",
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/compare/oppo-reno16-f-vs-samsung-galaxy-a36",
+      "final": "https://compareempire.com/compare/oppo-reno16-f-vs-samsung-galaxy-a36",
+      "title": "OPPO Reno16 F vs Samsung Galaxy A36: price & specs in Australia · Compare Empire",
+      "description": "OPPO Reno16 F (from $797) vs Samsung Galaxy A36 (from $544): today's prices at every Australian store, storage, screen, camera and battery side by side.",
+      "canonical": "https://compareempire.com/compare/oppo-reno16-f-vs-samsung-galaxy-a36",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "OPPO Reno16 F vs Samsung Galaxy A36",
+      "kb": 108,
+      "mainStartsAtKb": 28,
+      "textChars": 889,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Compare Empire",
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/graphics-cards",
+      "final": "https://compareempire.com/graphics-cards",
+      "title": "Graphics Cards Price Comparison Australia: 7 Stores Compared",
+      "description": "Compare 153 graphics cards from Gigabyte, ASUS, MSI and more across 7 Australian stores, from $618 today. See the cheapest store for each model, with prices checked daily and full price history.",
+      "canonical": "https://compareempire.com/graphics-cards",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Graphics Cards price comparison",
+      "kb": 358,
+      "mainStartsAtKb": 30,
+      "textChars": 11180,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/graphics-cards/gigabyte-geforce-rtx-5060-ti-eagle-oc-ice-16g-graphics-card",
+      "final": "https://compareempire.com/graphics-cards/gigabyte-geforce-rtx-5060-ti-eagle-oc-ice-16g-graphics-card",
+      "title": "Gigabyte GeForce RTX 5060 Ti Eagle OC Ice 16G Graphics Card price in Australia",
+      "description": "Gigabyte GeForce RTX 5060 Ti Eagle OC Ice 16G Graphics Card from $1,299 at MSY. Also at Umart, Mwave and JB Hi-Fi: compare 4 Australian stores.",
+      "canonical": "https://compareempire.com/graphics-cards/gigabyte-geforce-rtx-5060-ti-eagle-oc-ice-16g-graphics-card",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "GeForce RTX 5060 Ti Eagle OC Ice 16G Graphics Card",
+      "kb": 201,
+      "mainStartsAtKb": 28,
+      "textChars": 5732,
+      "priceInHtml": true,
+      "answer": "$1,299 at MSY, the lowest in-stock price across the 4 Australian stores we checked on 20 December 2026.",
+      "answerAge": 0,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://compareempire.com/graphics-cards/asus-tuf-gaming-geforce-rtx-5070-12g-oc-graphics-card",
+      "final": "https://compareempire.com/graphics-cards/asus-tuf-gaming-geforce-rtx-5070-12g-oc-graphics-card",
+      "title": "ASUS TUF Gaming GeForce RTX 5070 12G OC Graphics Card price in Australia",
+      "description": "ASUS TUF Gaming GeForce RTX 5070 12G OC Graphics Card from $1,759 at MSY. Also at Umart: compare 2 Australian stores. With price history.",
+      "canonical": "https://compareempire.com/graphics-cards/asus-tuf-gaming-geforce-rtx-5070-12g-oc-graphics-card",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "TUF Gaming GeForce RTX 5070 12G OC Graphics Card",
+      "kb": 195,
+      "mainStartsAtKb": 28,
+      "textChars": 5262,
+      "priceInHtml": true,
+      "answer": "$1,759 at MSY, the lowest in-stock price across the 3 Australian stores we checked on 20 December 2026.",
+      "answerAge": 0,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://compareempire.com/tvs",
+      "final": "https://compareempire.com/tvs",
+      "title": "TVs Price Comparison Australia (Dec 2026): 11 Stores",
+      "description": "Compare 130 tvs from Samsung, LG, Hisense and more across 11 Australian stores, from $1,212 today. See the cheapest store for each model, with prices checked daily and full price history.",
+      "canonical": "https://compareempire.com/tvs",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "TVs price comparison",
+      "kb": 356,
+      "mainStartsAtKb": 30,
+      "textChars": 11376,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/tvs/samsung-65-micro-rgb-r85h-4k-smart-ai-tv-2026",
+      "final": "https://compareempire.com/tvs/samsung-65-micro-rgb-r85h-4k-smart-ai-tv-2026",
+      "title": "Samsung 65\" MICRO RGB R85H 4K Smart AI TV 2026 price in Australia",
+      "description": "Samsung 65\" MICRO RGB R85H 4K Smart AI TV 2026 from $1,987 at JB Hi-Fi. Also at The Good Guys, Betta and Billy Guyatts: compare 5 Australian stores.",
+      "canonical": "https://compareempire.com/tvs/samsung-65-micro-rgb-r85h-4k-smart-ai-tv-2026",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "65\" MICRO RGB R85H 4K Smart AI TV 2026",
+      "kb": 209,
+      "mainStartsAtKb": 28,
+      "textChars": 6443,
+      "priceInHtml": true,
+      "answer": "$1,987 at JB Hi-Fi, the lowest in-stock price across the 5 Australian stores we checked on 20 December 2026.",
+      "answerAge": 0,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://compareempire.com/tvs/tcl-65-c8l-smart-4k-premium-sqd-mini-led-uhd-google-tv-2026",
+      "final": "https://compareempire.com/tvs/tcl-65-c8l-smart-4k-premium-sqd-mini-led-uhd-google-tv-2026",
+      "title": "TCL 65\" C8L Smart 4K Premium SQD-Mini LED UHD Google TV (2026) price in Australia",
+      "description": "TCL 65\" C8L Smart 4K Premium SQD-Mini LED UHD Google TV (2026) from $1,966 at Betta. Also at Billy Guyatts and JB Hi-Fi: compare 4 Australian stores.",
+      "canonical": "https://compareempire.com/tvs/tcl-65-c8l-smart-4k-premium-sqd-mini-led-uhd-google-tv-2026",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "65\" C8L Smart 4K Premium SQD-Mini LED UHD Google TV (2026)",
+      "kb": 204,
+      "mainStartsAtKb": 28,
+      "textChars": 6149,
+      "priceInHtml": true,
+      "answer": "$1,966 at Betta, the lowest in-stock price across the 4 Australian stores we checked on 20 December 2026.",
+      "answerAge": 0,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://compareempire.com/lego",
+      "final": "https://compareempire.com/lego",
+      "title": "LEGO Price Comparison Australia (Dec 2026): 15 Stores",
+      "description": "Compare 136 lego from LEGO and more across 15 Australian stores, from $24 today. See the cheapest store for each model, with prices checked daily and full price history.",
+      "canonical": "https://compareempire.com/lego",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO price comparison",
+      "kb": 320,
+      "mainStartsAtKb": 30,
+      "textChars": 9308,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/lego/lego-11201",
+      "final": "https://compareempire.com/lego/lego-11201",
+      "title": "LEGO Bluey Playground Fun with Bluey and Chloe 11201 price in Australia",
+      "description": "LEGO Bluey Playground Fun with Bluey and Chloe 11201 from $29.99 at Discount Toy Co. Also at Toy Bricks, Toys R Us and Toyworld: compare 4 Australian stores.",
+      "canonical": "https://compareempire.com/lego/lego-11201",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Bluey Playground Fun with Bluey and Chloe 11201",
+      "kb": 218,
+      "mainStartsAtKb": 28,
+      "textChars": 6322,
+      "priceInHtml": true,
+      "answer": "$29.99 at Discount Toy Co, the lowest in-stock price across the 9 Australian stores we checked on 20 December 2026.",
+      "answerAge": 0,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://compareempire.com/lego/lego-75409",
+      "final": "https://compareempire.com/lego/lego-75409",
+      "title": "LEGO SW FIRESPRAY-CLASS STARSHIP 75409 price in Australia",
+      "description": "LEGO SW FIRESPRAY-CLASS STARSHIP 75409 from $499.99 at Toyworld. Compare 1 Australian store. Price history and whether today's price is a good one.",
+      "canonical": "https://compareempire.com/lego/lego-75409",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "SW FIRESPRAY-CLASS STARSHIP 75409",
+      "kb": 190,
+      "mainStartsAtKb": 28,
+      "textChars": 5071,
+      "priceInHtml": true,
+      "answer": "$499.99 at Toyworld, the lowest in-stock price across the 4 Australian stores we checked on 20 December 2026.",
+      "answerAge": 0,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://compareempire.com/us/laptops",
+      "final": "https://compareempire.com/us/laptops",
+      "title": "Laptops Price Comparison US (Dec 2026): 12 Stores",
+      "description": "Compare 330 laptops from Apple, Microsoft, Dell and more across 12 US stores, from $809.99 today. See the cheapest store for each model, with prices checked daily and full price history.",
+      "canonical": "https://compareempire.com/us/laptops",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Laptops price comparison",
+      "kb": 296,
+      "mainStartsAtKb": 25,
+      "textChars": 8254,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/us/laptops/apple-macbook-pro-14-m5-pro-48gb-ram-2tb",
+      "final": "https://compareempire.com/us/laptops/apple-macbook-pro-14-m5-pro-48gb-ram-2tb",
+      "title": "Apple MacBook Pro 14\" (M5 Pro) 48GB RAM · 2TB price in the US",
+      "description": "Apple MacBook Pro 14\" (M5 Pro) 48GB RAM · 2TB from $3,429 at Expercom. Also at Small Dog Electronics: compare 2 US stores. With price history.",
+      "canonical": "https://compareempire.com/us/laptops/apple-macbook-pro-14-m5-pro-48gb-ram-2tb",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "MacBook Pro 14\" (M5 Pro) 48GB RAM · 2TB",
+      "kb": 214,
+      "mainStartsAtKb": 22,
+      "textChars": 5658,
+      "priceInHtml": true,
+      "answer": "$3,429 at Expercom, the lowest in-stock price across the 3 US stores we checked on December 19, 2026.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://compareempire.com/us/laptops/apple-macbook-air-15-m5-16gb-ram-512gb",
+      "final": "https://compareempire.com/us/laptops/apple-macbook-air-15-m5-16gb-ram-512gb",
+      "title": "Apple MacBook Air 15\" (M5) 16GB RAM · 512GB price in the US",
+      "description": "Apple MacBook Air 15\" (M5) 16GB RAM · 512GB from $1,429 at Expercom. Also at Apple and Small Dog Electronics: compare 3 US stores. With price history.",
+      "canonical": "https://compareempire.com/us/laptops/apple-macbook-air-15-m5-16gb-ram-512gb",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "MacBook Air 15\" (M5) 16GB RAM · 512GB",
+      "kb": 207,
+      "mainStartsAtKb": 23,
+      "textChars": 6057,
+      "priceInHtml": true,
+      "answer": "$1,429 at Expercom, the lowest in-stock price across the 3 US stores we checked on December 19, 2026.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://compareempire.com/us/monitors",
+      "final": "https://compareempire.com/us/monitors",
+      "title": "Monitors Price Comparison US (Dec 2026): 8 Stores",
+      "description": "Compare 102 monitors from Samsung, LG, ASUS and more across 8 US stores, from $309.99 today. See the cheapest store for each model, with prices checked daily and full price history.",
+      "canonical": "https://compareempire.com/us/monitors",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Monitors price comparison",
+      "kb": 305,
+      "mainStartsAtKb": 26,
+      "textChars": 8758,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/uk/monitors/benq-zowie-xl2540x-plus-computer-monitor-61-2-cm-24-1-1920-x-1080-pixels-full-hd-led-black",
+      "final": "https://compareempire.com/uk/monitors/benq-zowie-xl2540x-plus-computer-monitor-61-2-cm-24-1-1920-x-1080-pixels-full-hd-led-black",
+      "title": "BenQ ZOWIE XL2540X+ computer monitor 61.2 cm (24.1\") 1920 x 1080 pixels Full HD LED Black price in the UK",
+      "description": "BenQ ZOWIE XL2540X+ computer monitor 61.2 cm (24.1\") 1920 x 1080 pixels Full HD LED Black from £284.98 at Laptops Direct. Compare 3 UK stores.",
+      "canonical": "https://compareempire.com/uk/monitors/benq-zowie-xl2540x-plus-computer-monitor-61-2-cm-24-1-1920-x-1080-pixels-full-hd-led-black",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "ZOWIE XL2540X+ computer monitor 61.2 cm (24.1\") 1920 x 1080 pixels Full HD LED Black",
+      "kb": 194,
+      "mainStartsAtKb": 23,
+      "textChars": 6268,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/uk/monitors/msi-mpg-271qr-qd-oled-x50-computer-monitor-67-3-cm-26-5-2560-x-1440-pixels-wide-quad-hd-black",
+      "final": "https://compareempire.com/uk/monitors/msi-mpg-271qr-qd-oled-x50-computer-monitor-67-3-cm-26-5-2560-x-1440-pixels-wide-quad-hd-black",
+      "title": "MSI MPG 271QR QD-OLED X50 computer monitor 67.3 cm (26.5\") 2560 x 1440 pixels Wide Quad HD Black price in the UK",
+      "description": "MSI MPG 271QR QD-OLED X50 computer monitor 67.3 cm (26.5\") 2560 x 1440 pixels Wide Quad HD Black from £598.97 at Laptops Direct. Compare 2 UK stores.",
+      "canonical": "https://compareempire.com/uk/monitors/msi-mpg-271qr-qd-oled-x50-computer-monitor-67-3-cm-26-5-2560-x-1440-pixels-wide-quad-hd-black",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "MPG 271QR QD-OLED X50 computer monitor 67.3 cm (26.5\") 2560 x 1440 pixels Wide Quad HD Black",
+      "kb": 196,
+      "mainStartsAtKb": 22,
+      "textChars": 6357,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    }
+  ],
+  "dupTitles": [],
+  "homeSchema": {
+    "types": [
+      "Organization",
+      "ContactPoint",
+      "WebSite"
+    ],
+    "sameAs": false
+  },
+  "score": 98,
+  "notes": [
+    "home schema has no sameAs"
+  ],
+  "geoScore": 88,
+  "geoNotes": [
+    "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)",
+    "no open data (/prices.json or Dataset schema)"
+  ],
+  "agentLinks": {
+    "total": 70,
+    "tagged": 70,
+    "pct": 100
+  }
+}

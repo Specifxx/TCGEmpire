@@ -1,6 +1,6 @@
 {
   "origin": "https://scentcompare.app",
-  "at": "2026-12-19T07:39:23.731Z",
+  "at": "2026-12-20T02:08:13.467Z",
   "home": {
     "status": 200,
     "final": "https://scentcompare.app/",
@@ -539,7 +539,7 @@
       "textChars": 5304,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 16 December 2026",
-      "answerAge": 3,
+      "answerAge": 4,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -591,7 +591,7 @@
       "textChars": 3213,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 16 December 2026",
-      "answerAge": 3,
+      "answerAge": 4,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -799,7 +799,7 @@
       "textChars": 4143,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": 12,
+      "answerAge": 13,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -1206,7 +1206,7 @@
       "textChars": 1693,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": 3,
+      "answerAge": 4,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -1261,7 +1261,7 @@
     "home schema has no sameAs",
     "18 of 21 pages carry no Product/ItemList/Article/FAQ schema",
     "3 of 3 product pages lack a dated price sentence under the h1",
-    "1 pages show an answer date older than 3 days"
+    "4 pages show an answer date older than 3 days"
   ],
   "geoScore": 63,
   "geoNotes": [
