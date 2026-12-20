@@ -29201,3 +29201,10 @@ Why the re-deal: `kitArm` keeps a browser's arm forever, and every browser seen 
 would reach only new browsers. `redealOnce` (`lib/takeover-redeal.ts`, once per browser, key `tko-redeal`) deals a kept "tcgplayer"
 again between the two stores, never into the holdout, so the holdout cohort is the one it was. pb1 now counts an eBay tile as a paid
 click, not a TCGplayer one. Read it on the per-site takeover tags: EPN customid `takeover_<market>`, Impact `rc-*-tcg_takeover`.
+
+## 2026-12-20: Rift's two recovery fixes ship with [owner-now] (owner: "Deploy anything urgently this is important")
+
+#1154 (quick view buy button, honest price failure) and #1155 (pop-up 50/50) each carried `[deploy] [urgent]`, and the gate skipped
+both: the last production build was the 23:10 UTC data release, inside the 8-hour `[urgent]` floor. The owner's 04:35 UTC message
+("Deploy anything urgently this is important") is the owner saying the release cannot wait, which is what `[owner-now]` is for. One
+release carries both, so the network still builds once for them. No change to the gate itself.
