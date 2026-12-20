@@ -29268,3 +29268,8 @@ offers no discount. Brevo's free tier is 300 a day and the Christmas (16-21 Dec)
 `popups-off-email.yml` sends 280 a day from 27 Dec (200 on Monday 28 Dec, beside the 80 watch-starter batch) until everyone has it;
 the route refuses to send before 27 Dec or from 8 Jan 2027. OpCompare keeps its own account table and is not in this list.
 
+## 2026-12-20: Released now with [owner-now]: the analytics budget (#1164) and pop-ups off (#1163)
+
+Bill, 20 Dec 23:07 UTC: "Let's deploy all of this to production urgently as well, please." The last production build was the
+14:56 UTC data release, inside both the 12-hour code gap and the 8-hour `[urgent]` floor, so this release carries `[owner-now]`.
+One build ships both merges. No change to the gate.
