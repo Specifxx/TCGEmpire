@@ -29257,6 +29257,17 @@ Now (`lib/analytics/vercel-budget.ts`, `lib/analytics/vercel.ts`):
 - Read-only scripts on branches must not query Web Analytics in a loop or retry 429s; read the stored copies, or ask for a
   reader here. `tests/analytics-budget.test.ts` fails a file under src/ that calls the API outside `get()`.
 
+## 2026-12-20: Tell members the pop-ups are off (owner: "email all of our users ... explain honestly")
+
+The takeover pop-ups ran on the card sites from 16 Dec, were toned down on 19 Dec and switched off on 20 Dec because they moved
+affiliate money from the price rows rather than adding to it and some visitors found them annoying. The owner asked for an honest
+one-off note to every member, in daily batches. `lib/popups-off-email.ts` (campaign `popups-off`, allowed in `MARKETING_ALLOWED`)
+sends it to the shared account list: every market, deduped by lowercased address, not admins or seed accounts, not opted out of
+announcements or the account digest, one per account through the Counter row `popoff:<userId>`. It is short, sells nothing and
+offers no discount. Brevo's free tier is 300 a day and the Christmas (16-21 Dec) and giveaway (22-26 Dec) batches fill it, so
+`popups-off-email.yml` sends 280 a day from 27 Dec (200 on Monday 28 Dec, beside the 80 watch-starter batch) until everyone has it;
+the route refuses to send before 27 Dec or from 8 Jan 2027. OpCompare keeps its own account table and is not in this list.
+
 ## 2026-12-20: Released now with [owner-now]: the analytics budget (#1164) and pop-ups off (#1163)
 
 Bill, 20 Dec 23:07 UTC: "Let's deploy all of this to production urgently as well, please." The last production build was the
