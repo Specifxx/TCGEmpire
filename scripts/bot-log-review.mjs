@@ -15,7 +15,7 @@ const day = (d) => d.toISOString().slice(0, 10);
 const now = new Date();
 const from = "2026-12-13";
 const to = day(new Date(now.getTime() + 86400000));
-const WATCH = ["dexcompare", "mtgcompare", "tcgprices", "riftcompare", "opcompare"];
+const WATCH = ["dexcompare", "mtgcompare", "tcgprices", "riftcompare", "opcompare", "brickcompare", "compareempiretake2"];
 const b = await get(`/v1/billing/charges?from=${from}T00:00:00Z&to=${to}T00:00:00Z`);
 console.log(`billing ${b.status}`);
 const cells = new Map();
@@ -57,7 +57,7 @@ const days = [...totals.keys()].sort();
 }
 console.log(`team total by day: ${days.map((d) => `${d} $${totals.get(d).toFixed(2)}`).join(" | ")}`);
 for (const k of [...cells.keys()].sort()) {
-  if (!/CPU|Invocations|Analytics|Origin Transfer|Edge Requests|Firewall|Bot/i.test(k)) continue;
+  if (!/CPU|Invocations|Analytics|Origin Transfer|CDN Requests$|Edge Requests|Firewall|Bot/i.test(k)) continue;
   const m = cells.get(k);
   const row = days.map((d) => {
     const v = m.get(d);
