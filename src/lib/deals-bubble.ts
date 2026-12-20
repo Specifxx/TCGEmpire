@@ -24,7 +24,7 @@ export const PB1 = {
   id: "pb1",
   arms: ["popup", "bubble"] as const,
   start: "2026-12-20T00:00:00Z",
-  end: "2027-01-03T00:00:00Z",
+  end: "2026-12-20T23:00:00Z", // ended early (owner, 2026-12-20: pop-ups off, so the test has no control arm)
 };
 export type Pb1Arm = (typeof PB1.arms)[number];
 
