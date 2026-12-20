@@ -7,7 +7,7 @@ on:
     paths: [".github/workflows/ad-earnings-read.yml", "scripts/ad-earnings-read.ts"]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   read:
@@ -25,8 +25,7 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.RM12 || vars.RM12 }}
           DB_SOURCE_NAME: ${{ (secrets.RM12 || vars.RM12) && 'RM12' || 'UNSET' }}
-          VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
-          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+          SKIP_VERCEL: "1"
           READ_PUBKEY: |
             -----BEGIN PUBLIC KEY-----
             MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAwoU7n0zGrjURLt1Z3tv6
@@ -40,8 +39,11 @@ jobs:
             /GFUMAtKN+V6yzAJ91r4dspilAgZ776EKbo4+mwp7r9zAgMBAAE=
             -----END PUBLIC KEY-----
         run: npx tsx scripts/ad-earnings-read.ts
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ad-read
-          path: ad-read.enc.json
-          retention-days: 2
+      - name: Keep the encrypted copy on this branch (ciphertext only)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p reads && mv ad-read.enc.json reads/ad-read.enc.json
+          git add reads/ad-read.enc.json
+          git commit -m "read-only: encrypted ad read output"
+          git push origin HEAD:claude/project-thread-uledz9

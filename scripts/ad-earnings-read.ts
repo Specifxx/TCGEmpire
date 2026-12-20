@@ -51,7 +51,7 @@ async function main() {
     const r = await prisma.opsSnapshot.findUnique({ where: { key: k }, select: { json: true, updatedAt: true } });
     if (r) data[k] = { updatedAt: r.updatedAt, value: unpackStored(r.json) };
   }
-  data.vercel = await vercel();
+  data.vercel = process.env.SKIP_VERCEL ? { skipped: true } : await vercel();
   const plain = Buffer.from(JSON.stringify(data));
   const key = randomBytes(32), iv = randomBytes(12);
   const c = createCipheriv("aes-256-gcm", key, iv);
