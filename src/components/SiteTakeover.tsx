@@ -30,7 +30,7 @@ import { pb1Arm, pb1Click, pb1Page, pb1Return } from "@/lib/pb1";
 import { isTcgHref } from "@/lib/tcg-glow";
 import { redealOnce } from "@/lib/takeover-redeal";
 
-export const SITE_TAKEOVER_ON = true;
+export const SITE_TAKEOVER_ON = false; // OFF (owner, 2026-12-20: pop-ups hurt the sites; reversible)
 /** 20% never see it (10% until 19 Dec 2026; raised with the k3 tone-down so the net effect on buy clicks and return visits
  *  reads sooner): the measuring stick for net earnings (owner's coordinator note, 2026-12-16). */
 export const TAKEOVER_HOLDOUT = 0.2;
