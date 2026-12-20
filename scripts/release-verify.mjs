@@ -51,7 +51,7 @@ async function http(url, opts = {}) {
     return { s: r.status, u: r.url, b: body, ms: Date.now() - t0, h: r.headers };
   } catch (e) { return { s: 0, u: url, b: "", ms: Date.now() - t0, e: String(e.message).slice(0, 80) }; }
 }
-for (const base of (process.env.SITES || "https://riftcompare.com").split(",")) {
+for (const base of (process.env.SITES ?? "https://riftcompare.com").split(",").filter(Boolean)) {
   console.log(`\n######## HTTP ${base}`);
   const home = await http(base + "/");
   console.log(`home ${home.s} ${home.ms}ms ${home.b.length}B x-vercel-id=${home.h?.get("x-vercel-id") ?? ""} age=${home.h?.get("age") ?? ""} ${home.e ?? ""}`);
@@ -78,4 +78,11 @@ for (const base of (process.env.SITES || "https://riftcompare.com").split(",")) 
     for (const c of chunks) { const r = await http(base + c, { accept: "*/*" }); for (const m of markers) if (r.b.includes(m)) found[m]++; }
     console.log(`js chunks read ${chunks.length}; markers ${JSON.stringify(found)}`);
   }
+}
+// Extra URLs (CHECK_URLS, comma-separated): status, final URL after redirects, size, robots noindex, canonical.
+for (const u of (process.env.CHECK_URLS || "").split(",").filter(Boolean)) {
+  const r = await http(u);
+  const canon = (r.b.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/) ?? [])[1] ?? "";
+  const noindex = /<meta[^>]+name="robots"[^>]+noindex/i.test(r.b);
+  console.log(`url ${u} -> ${r.s} ${r.u === u ? "" : "final=" + r.u} ${r.b.length}B ${noindex ? "NOINDEX " : ""}canonical=${canon} ${r.e ?? ""}`);
 }

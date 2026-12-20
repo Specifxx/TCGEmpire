@@ -26,6 +26,7 @@ jobs:
           VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
           PROJECTS: "riftcompare"
           FIREWALL: "0"
-          SITES: "https://riftcompare.com"
+          SITES: ""
           MARKERS: "quickview_top,tko-redeal,View deal at"
+          CHECK_URLS: "https://brickcompare.app/uk/deals,https://brickcompare.app/uk,https://brickcompare.app/uk/set/21330-home-alone,https://brickcompare.app/,https://tcgprices.app/sealed,https://tcgprices.app/,https://tcgprices.app/games/yugioh,https://www.mtgcompare.app/us/p/star-trek-play-booster-box,https://mtgcompare.app/us/p/star-trek-play-booster-box,https://opcompare.com/login,https://opcompare.com/"
         run: node scripts/release-verify.mjs
