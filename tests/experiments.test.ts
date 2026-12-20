@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { EXPERIMENTS, armCounts, experimentLines, readExperiment, readUntil, unevenArms, type ExperimentsData } from "../src/lib/earnings/experiments";
+import { EXPERIMENTS, HARM_P, armCounts, experimentCuts, experimentLines, harmMetrics, readExperiment, readUntil, unevenArms, type ExperimentsData } from "../src/lib/earnings/experiments";
 
 // The A/B programme's reader (lib/earnings/experiments.ts, DECISIONS.md 2026-12-03): one query per site and event, the kit's
 // "<test>:<arm>:<stage>" and the older "<arm>:<stage>" keys, the rule fixed before the data.
@@ -34,7 +34,7 @@ test("counts split by arm and stage, only the test's own keys, pooled over sites
   assert.deepEqual(armCounts(bar, d, ["mtg"]), { store: { seen: 310 }, paid: { seen: 300, paid: 40 } });
 });
 
-test("no verdict before the end, only a guardrail stop; then p < 0.05 calls it, else the control stays", () => {
+test("no verdict before the end, only a cut of a losing variant; then p < 0.05 calls it, else the control stays", () => {
   const big = data({ "dex|xp": { "r1:off:seen": 2000, "r1:on:seen": 2000, "r1:off:paid": 400, "r1:on:paid": 200 } });
   assert.equal(readExperiment(r1, big, "2026-12-10").verdict.kind, "stop");
   assert.equal(readExperiment(r1, big, "2026-12-10").verdict.arm, "on");
@@ -94,11 +94,12 @@ test("a sequential test (q1) calls early from its 3rd full day only at p < 0.005
   assert.equal(early.kind, "call");
   assert.equal(early.arm, "on");
   assert.match(early.line, /^EARLY CALL/);
-  // the holdout winning early says the control stays
+  // the variant losing by 27% is cut (since 20 Dec): switch "on" off, everyone gets the control
   const worse = data({ "mtg|xp": { "q1:off:seen": 1500, "q1:on:seen": 1500, "q1:off:paid": 200, "q1:on:paid": 145 } });
   const w = readExperiment(q1, worse, "2026-12-19").verdict;
-  assert.equal(w.arm, "off");
-  assert.match(w.line, /control stays/);
+  assert.equal(w.kind, "stop");
+  assert.equal(w.arm, "on");
+  assert.match(w.line, /^CUT NOW: on is 28% under off on paid.*everyone gets off/);
   // under 100 hits: no early call however small p is
   const thin = data({ "mtg|xp": { "q1:off:seen": 400, "q1:on:seen": 400, "q1:off:paid": 10, "q1:on:paid": 40 } });
   assert.equal(readExperiment(q1, thin, "2026-12-20").verdict.kind, "running");
@@ -213,4 +214,38 @@ test("pab2 is read from its two stage events by pk and judged like any test", as
   const r = m.readExperiment(x, data, "2026-12-21");
   assert.match(r.parts[0], /checkout a 1\.0% \(4\/400\) vs b 2\.2% \(9\/410\)/);
   assert.equal(r.verdict.kind, "no-call");
+});
+
+test("a variant significantly losing a money metric is CUT from its 2nd day, before any early call (owner, 20 Dec)", () => {
+  assert.equal(HARM_P, 0.01);
+  const tt1 = EXPERIMENTS.find((x) => x.id === "tt1")!;
+  assert.deepEqual(harmMetrics(tt1), ["paid", "buy"]);
+  const th1 = EXPERIMENTS.find((x) => x.id === "th1")!;
+  assert.deepEqual(harmMetrics(th1), ["buy", "paid"]); // never deep, switch or back
+  const mk = (k: Record<string, number>): ExperimentsData => ({ status: "ok", fetchedAt: 0, counts: { "dex|xp": k } });
+  // Paid up (an early "win") but buy down 25%: cut, not called.
+  const lose = mk({ "tt1:off:seen": 1200, "tt1:on:seen": 1200, "tt1:off:paid": 100, "tt1:on:paid": 160, "tt1:off:buy": 400, "tt1:on:buy": 300 });
+  const v = readExperiment(tt1, lose, "2026-12-22", ["dex"]).verdict;
+  assert.equal(v.kind, "stop");
+  assert.equal(v.arm, "on");
+  assert.match(v.line, /^CUT NOW: on is 25% under off on buy/);
+  assert.equal(experimentCuts(lose, "2026-12-22").filter((l) => l.startsWith("tt1 ")).length, 1);
+  // Not on day 1, and never after the end (the end-date rule reads it then).
+  assert.notEqual(readExperiment(tt1, lose, "2026-12-18", ["dex"]).verdict.kind, "stop");
+  assert.notEqual(readExperiment(tt1, lose, "2027-01-02", ["dex"]).verdict.kind, "stop");
+  // A 10% dip, or too few control hits, is not a cut.
+  const dip = mk({ "tt1:off:seen": 5000, "tt1:on:seen": 5000, "tt1:off:paid": 500, "tt1:on:paid": 450, "tt1:off:buy": 1600, "tt1:on:buy": 1440 });
+  assert.equal(readExperiment(tt1, dip, "2026-12-22", ["dex"]).verdict.kind, "running");
+  const thin = mk({ "tt1:off:seen": 100, "tt1:on:seen": 100, "tt1:off:paid": 30, "tt1:on:paid": 5, "tt1:off:buy": 35, "tt1:on:buy": 8 });
+  assert.equal(readExperiment(tt1, thin, "2026-12-22", ["dex"]).verdict.kind, "running");
+  // The control losing is not a cut (that is the early-call or end-date rule's question).
+  const ctl = mk({ "tt1:off:seen": 1200, "tt1:on:seen": 1200, "tt1:off:paid": 100, "tt1:on:paid": 100, "tt1:off:buy": 300, "tt1:on:buy": 400 });
+  assert.notEqual(readExperiment(tt1, ctl, "2026-12-22", ["dex"]).verdict.kind, "stop");
+});
+
+test("the ops monitor reads the cuts from the site's self-report and turns them red", () => {
+  assert.match(readFileSync("src/app/api/cron/ops-notify/route.ts", "utf8"), /experimentCuts\(/);
+  const checks = readFileSync("src/lib/ops/checks.ts", "utf8");
+  assert.match(checks, /id: "ab:cuts"/);
+  assert.match(checks, /severity: cuts\.length \? "crit" : "ok"/);
 });
