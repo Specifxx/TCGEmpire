@@ -29190,3 +29190,14 @@ the modal is where to act, though the two populations differ and the drop also o
 Measure (full UTC weeks after the release, equivalent weekdays): phone visitors with any `buy_click` / phone visitors on Rift, beside
 `buy_click` with placement `quickview_top`, so moved clicks are not counted as new ones. tests/quick-offer.test.ts (mocked fetch and
 timers, server rendering).
+
+## 2026-12-20: Rift's pop-up is TCGplayer and eBay 50/50 again, and browsers kept on TCGplayer are dealt once more (owner's card)
+
+The owner picked "Yes, 50/50 eBay and TCGplayer" on the card asking to bring eBay back into the Dex and Rift pop-ups: Rift's tracked
+eBay clicks fell from 10-17 a day to 1-2 under the TCGplayer-only pop-up of 19 Dec (#1131). `RIFT_STORES` (`SiteTakeover.tsx`) is
+both stores again, used by the kit and by pb1's holdout check alike (a check on a narrower list re-deals and stores a different arm).
+Timing (k3: 2nd and 4th page, 2 s lock) and the sealed-only tiles are unchanged, and so is the 20% holdout.
+Why the re-deal: `kitArm` keeps a browser's arm forever, and every browser seen 19-20 Dec kept "tcgplayer", so adding "ebay" alone
+would reach only new browsers. `redealOnce` (`lib/takeover-redeal.ts`, once per browser, key `tko-redeal`) deals a kept "tcgplayer"
+again between the two stores, never into the holdout, so the holdout cohort is the one it was. pb1 now counts an eBay tile as a paid
+click, not a TCGplayer one. Read it on the per-site takeover tags: EPN customid `takeover_<market>`, Impact `rc-*-tcg_takeover`.

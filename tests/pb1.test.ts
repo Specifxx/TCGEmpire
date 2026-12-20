@@ -15,7 +15,8 @@ test("pb1 (Rift): half and half, and a return within 14 days counts once", () =>
 
 test("pb1 (Rift): bubble replaces the pop-up only on an eligible phone; never Premium; buy clicks counted", () => {
   const site = readFileSync(new URL("../src/components/SiteTakeover.tsx", import.meta.url), "utf8");
-  assert.match(site, /kitArm\(\["tcgplayer"\], TAKEOVER_HOLDOUT\) === "hold"/, "the holdout keeps neither");
+  assert.match(site, /kitArm\(RIFT_STORES, TAKEOVER_HOLDOUT\) === "hold"/, "the holdout keeps neither, same stores as the kit");
+  assert.match(site, /stores: RIFT_STORES,/);
   assert.match(site, /isPhoneWidth\(window\.innerWidth\)/);
   assert.match(site, /<NoPopupsForPremium>/);
   const out = readFileSync(new URL("../src/components/OutboundLink.tsx", import.meta.url), "utf8");

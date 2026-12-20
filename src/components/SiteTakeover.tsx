@@ -27,11 +27,17 @@ import { DealsBubble, type BubbleTile } from "./DealsBubble";
 import { bubblePathAllowed, isPhoneWidth, countBubbleView, pb1Live } from "@/lib/deals-bubble";
 import { kitArm, kitLive } from "@/lib/takeover-kit";
 import { pb1Arm, pb1Click, pb1Page, pb1Return } from "@/lib/pb1";
+import { isTcgHref } from "@/lib/tcg-glow";
+import { redealOnce } from "@/lib/takeover-redeal";
 
 export const SITE_TAKEOVER_ON = true;
 /** 20% never see it (10% until 19 Dec 2026; raised with the k3 tone-down so the net effect on buy clicks and return visits
  *  reads sooner): the measuring stick for net earnings (owner's coordinator note, 2026-12-16). */
 export const TAKEOVER_HOLDOUT = 0.2;
+
+/** TCGplayer and eBay 50/50 AGAIN from 20 Dec 2026 (owner's card, 20 Dec: "Yes, 50/50 eBay and TCGplayer", after Rift's eBay clicks fell
+ *  to 1-2 a day under the TCGplayer-only pop-up of 19 Dec). Timing (k3) and the sealed-only tiles are unchanged. */
+export const RIFT_STORES: readonly KitStore[] = ["tcgplayer", "ebay"];
 
 type Picks = { tcg: SealedTile[]; ebay: SealedTile[] };
 const picks = new Map<string, Promise<Picks>>();
@@ -86,19 +92,25 @@ function RiftTakeover() {
   const [view, setView] = useState(0);
 
   useEffect(() => {
+    try {
+      redealOnce(localStorage);
+    } catch {
+      /* storage refused */
+    }
     pb1Return();
     const now = Date.now();
     if (!kitLive(now, SITE_TAKEOVER_ON, CORE_QUIET, process.env.NEXT_PUBLIC_TAKEOVER) || !pb1Live(now) || !isPhoneWidth(window.innerWidth) || document.documentElement.matches(".capacitor-native")) {
       setMode("kit");
       return;
     }
-    if (kitArm(["tcgplayer"], TAKEOVER_HOLDOUT) === "hold") return setMode("kit");
+    if (kitArm(RIFT_STORES, TAKEOVER_HOLDOUT) === "hold") return setMode("kit");
     const arm = pb1Arm(now);
     if (arm === "bubble") document.documentElement.dataset.tko = "bubble";
     setMode(arm === "bubble" ? "bubble" : "kit");
-    // The pop-up's tiles: a paid TCGplayer click for the test (the kit's links are plain <a>, outside OutboundLink).
+    // The pop-up's tiles: a paid click for the test, TCGplayer only when the tile is (the kit's links are plain <a>, outside OutboundLink).
     const tileClick = (e: Event) => {
-      if ((e.target as Element | null)?.closest?.("[data-takeover] a[href]")) pb1Click(true, true);
+      const a = (e.target as Element | null)?.closest?.("[data-takeover] a[href]");
+      if (a) pb1Click(true, isTcgHref(a.getAttribute("href")));
     };
     document.addEventListener("click", tileClick, true);
     document.addEventListener("auxclick", tileClick, true);
@@ -141,10 +153,10 @@ function RiftKit({ country }: { country: string }) {
   const cfg: KitConfig = {
     on: SITE_TAKEOVER_ON,
     quiet: CORE_QUIET,
-    // TCGplayer only from 19 Dec 2026 (owner, 18 Dec: "the pop-up ads should be more focused around TCG player"). The 16-18 Dec split
-    // here: TCGplayer tiles clicked by 20 of 570 browsers shown, eBay by 7 of 513, with paid clickers per arm level (17 vs 21); across
-    // the network's takeover tags 12-18 Dec TCGplayer A$191.56 against eBay A$29.98. A browser that kept "ebay" is dealt again.
-    stores: ["tcgplayer"],
+    // TCGplayer only 19-20 Dec 2026 (owner, 18 Dec: "the pop-up ads should be more focused around TCG player"); 50/50 again from
+    // 20 Dec (owner's card), RIFT_STORES above. The 16-18 Dec split here: TCGplayer tiles clicked by 20 of 570 browsers shown, eBay by
+    // 7 of 513, paid clickers per arm level (17 vs 21); network takeover tags 12-18 Dec TCGplayer A$191.56, eBay A$29.98.
+    stores: RIFT_STORES,
     holdout: TAKEOVER_HOLDOUT,
     siteName: "RiftCompare",
     what: "Riftbound",
