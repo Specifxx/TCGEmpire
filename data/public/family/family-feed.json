@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-19T23:09:54.481Z",
+ "generatedAt": "2026-12-20T14:56:06.645Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -158,7 +158,7 @@
    "currency": "CAD",
    "store": "Let's Play! Cards and Games",
    "image": "https://cdn.shopify.com/s/files/1/0327/1016/4618/files/raw_6d171276-5129-4dca-8c31-f68a469fb880.png?v=1770835313",
-   "refCents": 4153,
+   "refCents": 4180,
    "refLabel": "median store price",
    "savingPct": 45
   },
@@ -456,7 +456,7 @@
    "currency": "GBP",
    "store": "Living Realms",
    "image": "https://cdn.shopify.com/s/files/1/0949/0907/1697/files/CopyofProductshot1080x1080-2026-08-26T143454.159.png?v=1787750895",
-   "refCents": 3000,
+   "refCents": 2974,
    "refLabel": "median store price",
    "savingPct": 33
   },
@@ -508,10 +508,10 @@
    "region": "US",
    "title": "Riftbound Legacy Booster Box",
    "url": "https://riftcompare.com/legacy-preorders",
-   "cents": 11999,
+   "cents": 12999,
    "currency": "USD",
-   "store": "Blue Mist",
-   "image": "https://cdn.shopify.com/s/files/1/0624/1782/9948/files/RiftboundLeagueofLegendsTCGLegacy_BoosterBox_Front.webp?v=1786509781",
+   "store": "The Castle Games",
+   "image": "https://cdn.shopify.com/s/files/1/0535/3481/8457/files/1000014019.jpg?v=1792875571",
    "releaseDate": "2027-01-29"
   },
   {
