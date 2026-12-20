@@ -18,11 +18,11 @@ const projects = [];
 for (const id of teams) { try { for (const p of (await get("/v9/projects?limit=100", id)).projects ?? []) projects.push({ ...p, teamId: id }); } catch {} }
 for (const p of projects.filter((x) => ONLY.test(x.name))) {
   console.log(`\n######## ${p.name}`);
-  for (const by of ["eventName", ...KEYS.map((k) => `eventData/${k}`)]) {
+  for (const by of [...(process.env.NONAMES ? [] : ["eventName"]), ...KEYS.map((k) => `eventData/${k}`)]) {
     const table = new Map();
     for (const d of days) {
       const since = d.toISOString(), until = new Date(d.getTime() + 86400e3).toISOString();
-      const filter = by === "eventName" ? "" : `&filter=${encodeURIComponent("eventName eq 'buy_click'")}`;
+      const filter = by === "eventName" ? "" : `&filter=${encodeURIComponent(`eventName eq '${process.env.EVENT || "buy_click"}'`)}`;
       const j = await get(`/v1/query/web-analytics/events/aggregate?projectId=${p.id}&environment=production&since=${since}&until=${until}&by=${encodeURIComponent(by)}&limit=100${filter}`, p.teamId).catch((e) => ({ data: [], err: e.message }));
       for (const r of j.data ?? []) {
         const v = String(Object.entries(r).find(([k]) => k !== "count" && k !== "devices" && k !== "visitors")?.[1] ?? "?");
