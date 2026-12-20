@@ -36,6 +36,25 @@ for (const line of b.text.split("\n")) {
   m.set(d, { c: prev.c + c, q: prev.q + Number(r.ConsumedQuantity ?? 0) });
 }
 const days = [...totals.keys()].sort();
+{
+  const byProj = new Map();
+  for (const line of b.text.split("\n")) {
+    let r; try { r = JSON.parse(line); } catch { continue; }
+    const p = String(r.Tags?.ProjectName ?? "(unassigned)");
+    const d = String(r.ChargePeriodStart ?? "").slice(0, 10);
+    const k = `${p}|${r.ServiceName}`;
+    if (!byProj.has(k)) byProj.set(k, new Map());
+    byProj.get(k).set(d, (byProj.get(k).get(d) ?? 0) + Number(r.EffectiveCost ?? r.BilledCost ?? 0));
+  }
+  const rows = [...byProj.entries()].map(([k, m]) => {
+    const before = ["2026-12-15", "2026-12-16", "2026-12-17"].reduce((a, d) => a + (m.get(d) ?? 0), 0) / 3;
+    const after = ["2026-12-18", "2026-12-19"].reduce((a, d) => a + (m.get(d) ?? 0), 0) / 2;
+    return { k, before, after, delta: after - before };
+  }).sort((a, b) => b.delta - a.delta);
+  console.log("biggest rises, avg 15-17 Dec -> avg 18-19 Dec (project|service):");
+  for (const r of rows.slice(0, 25)) console.log(`  RISE ${r.k}: $${r.before.toFixed(2)} -> $${r.after.toFixed(2)} (${r.delta >= 0 ? "+" : ""}${r.delta.toFixed(2)})`);
+  for (const r of rows.slice(-8)) console.log(`  FALL ${r.k}: $${r.before.toFixed(2)} -> $${r.after.toFixed(2)} (${r.delta.toFixed(2)})`);
+}
 console.log(`team total by day: ${days.map((d) => `${d} $${totals.get(d).toFixed(2)}`).join(" | ")}`);
 for (const k of [...cells.keys()].sort()) {
   if (!/CPU|Invocations|Analytics|Origin Transfer|Edge Requests|Firewall|Bot/i.test(k)) continue;
