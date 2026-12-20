@@ -29166,3 +29166,27 @@ the very bottom (text-first, images only from md). `HomeReads` (components/home/
 each with its real product or card photo (lib/article-photo.ts), in one sideways row under the box shelf on "/" and every region
 home, before HomeSections. The products keep the first screen; EditorialHub stays at the bottom with the curated lists and the trust
 line. In-memory articles, no DB read; plain links; photos out of flow (tests/hero-image-fit.test.ts's invariant).
+
+## 2026-12-20: The quick view's headline price gets its own buy button, and a failed price read says so (owner's recovery brief)
+
+Owner, 20 Dec (recovery brief run in a thread, no browser): in the week to 19 Dec Rift's phone visitors rose 1,335 → 1,413 while
+phone visitors clicking Buy fell 286 → 225 (21.4% → 15.9%; Vercel, production). Phone quick view opens were flat (817 → 842), so
+the modal is where to act, though the two populations differ and the drop also overlaps the 16-19 Dec takeover pop-up (toned down
+19 Dec, #1140). Two defects in the card quick view (components/QuickView.tsx):
+- **The "Cheapest price" box named a price with nothing to tap.** It now shows the one offer behind the lowest item price in this
+  market (lib/quick-offer.ts: the modal's own in-stock, non-converted rows plus Fetch TCG in Australia; item price first, then known
+  postage, unknown postage never read as free; positive finite price and an absolute http(s) destination only) with the store, price,
+  postage in words, Foil only when the listing says foil (never "Non-foil", a plain row's finish is not always known), condition,
+  the Paid-link tag when paid, and "View deal at <store>" through the same OutboundLink and affiliate URL as its row
+  (components/QuickOfferBox.tsx). One `buy_click`, placement `quickview_top` (data-place), surface `modal`, page_type `quickview`.
+  The full comparison under it is unchanged; nothing is re-ranked. Loading keeps the tile's price without a button; nothing in stock
+  keeps the last-known box. Same idea as k1 (Dex + MTG, 18-31 Dec), shipped outright here on the owner's brief.
+- **Any failed price read became "No in-stock listings" and an in-stock alert.** `setPrices([])` turned a 404, 429, 500, a body that
+  was not JSON or a dropped connection into a false sold-out. lib/quick-prices.ts names each outcome, cuts a hung request at 12 s,
+  aborts a superseded one, and the modal shows "Couldn't load store prices" with Retry and the full card page, no alert. The listing
+  request no longer repeats on a market switch while intl is on (the route returns every market); with intl off the market is part of
+  its key. Fetch-only AU stock now counts as stock for the alert's wording.
+- Phone art in the modal 190 → 132 px wide (desktop unchanged) so the headline sits higher.
+Measure (full UTC weeks after the release, equivalent weekdays): phone visitors with any `buy_click` / phone visitors on Rift, beside
+`buy_click` with placement `quickview_top`, so moved clicks are not counted as new ones. tests/quick-offer.test.ts (mocked fetch and
+timers, server rendering).
