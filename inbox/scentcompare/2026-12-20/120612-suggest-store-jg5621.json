@@ -1,0 +1,15 @@
+{
+ "v": 1,
+ "at": "2026-12-20T12:06:12Z",
+ "site": "scentcompare",
+ "kind": "suggest-store",
+ "page": "/list-your-store",
+ "product": null,
+ "store": "Perfume Aqua",
+ "storeUrl": "perfumeaqua.com",
+ "region": "US",
+ "shown": null,
+ "actual": null,
+ "issue": "owner",
+ "note": "Store owner request. Platform: woocommerce."
+}
