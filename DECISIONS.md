@@ -29217,3 +29217,15 @@ work the moment it opens, and a tap on the dim around the sheet closes it too. T
 blur). When it opens is k3's (never the landing page, the visit's 2nd and 4th page, at most 2), and so are the arms and the 20% holdout.
 The quieter format Bill means by "like YouTube" is the deals bubble, already in test against the pop-up on phones (pb1, 20 Dec to
 3 Jan): if it wins, it replaces the pop-up. Never put a countdown back without the owner.
+
+## The store fold test (f1) ended on every site: a comparison site shows every store (owner, 2026-12-20)
+
+The owner, 20 Dec: "If people look at our website and they think there's only eBay and TCG Player websites, then it's not actually
+useful at all... other people should be able to click the other store prices as well... I think it should all be there." f1's
+"fold" arm (17 Dec, aiming at an 80% paid share) showed the paid rows, the cheapest store, then hid every other store behind
+"Compare N more stores", for half of visitors. It ended at 2026-12-20T06:00:00Z on Rift (`lib/fold-test-boot.ts`), Dex (CompareEmpire
+#671), MTG Compare and TCG Prices (`lib/xp.ts`) and OP Compare (`lib/fold-test.ts`, before its 21 Dec start): past its end no boot
+sets the attribute, so every visitor sees every store row. Dex's store-row clicks halved from 18 Dec, the day f1 started. The quick
+view's "View deal at <store>" button (#1154) is not a fold: it names the cheapest in-stock store of any kind and the full list
+stays under it. Never hide store rows behind a click to raise the paid share again; win paid clicks with paid rows that sit
+alongside the stores.

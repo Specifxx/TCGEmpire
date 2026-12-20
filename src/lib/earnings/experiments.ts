@@ -142,10 +142,12 @@ export const EXPERIMENTS: readonly Experiment[] = [
   { id: "wt1", area: "growth", what: "winter look site-wide: ice/midnight-blue surfaces, light snowfall, Penny in winter gear (on) vs today's look (off)", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["buy", "deep", "signup", "back"], from: "2026-12-18", to: "2026-12-31", sequential: true },
   // f1 (Dex/MTG lib/xp.ts, components/EbayStrip.tsx; owner 17 Dec: ~80% of buy clicks to eBay/TCGplayer/Amazon): every price list shows
   // the paid rows, the cheapest store, then "Compare N more stores" (fold) vs today's list (off). Paid clicks are the money; buy guards.
-  { id: "f1", area: "revenue", what: 'price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy", "tcg", "ebay"], guard: "buy", from: "2026-12-18", to: "2026-12-31", sequential: true },
+  { id: "f1", area: "revenue", what: 'price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy", "tcg", "ebay"], guard: "buy", from: "2026-12-18", to: "2026-12-20", sequential: true },
   // OP Compare's twin of f1 (OpCompare #435, lib/fold-test.ts): its own coin `f1-arm`, one event `op_f1` k = "<arm>:<stage>". OP
   // releases weekly, so it goes live Mon 21 Dec.
-  { id: "op-f1", area: "revenue", what: 'OP price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["oc"], event: "op_f1", kit: false, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy"], guard: "buy", from: "2026-12-21", to: "2026-12-31", sequential: true },
+  // f1, op-f1 and rc-f1 ENDED 20 Dec 06:00Z (owner: a comparison site must show every store, not only eBay and TCGplayer;
+  // the fold hid all but the cheapest store). op-f1 never started; its boot ends before its start.
+  { id: "op-f1", area: "revenue", what: 'OP price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["oc"], event: "op_f1", kit: false, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy"], guard: "buy", from: "2026-12-21", to: "2026-12-21", sequential: true },
   // hb1, the box-first home (owner, 2026-12-17; lib/home-box-boot.ts): RiftCompare's home with a shelf of booster boxes and cases
   // (pre-orders, then newest sets first) under the hero vs today's home. Coin `hb1-arm`, one event `home_box` k = "<arm>:<stage>";
   // seen = a visit that drew the home, buy/paid = that visit's first buy and paid click anywhere, nav = it went on to another page.
@@ -173,7 +175,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // RiftCompare's f1 (TCGEmpire #1061, lib/fold-test.ts) had no line here and no countable events until the 17 Dec audit: one event
   // `rift_f1` k = "<arm>:<stage>", seen once a visit, then the visit's first buy and first paid click. Counted from the release that
   // carries it (18 Dec).
-  { id: "rc-f1", area: "revenue", what: 'Rift price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["rc"], event: "rift_f1", kit: false, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy"], guard: "buy", from: "2026-12-18", to: "2026-12-31", sequential: true },
+  { id: "rc-f1", area: "revenue", what: 'Rift price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["rc"], event: "rift_f1", kit: false, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy"], guard: "buy", from: "2026-12-18", to: "2026-12-20", sequential: true },
   // th1, the default theme (owner, 2026-12-18: "the default theme for … our compare sites except for TCG prices should be dark theme.
   // Actually, we should do some A/B testing on the theme … see which themes are better for users"; DexCompare, MTG Compare and TCG Prices
   // lib/xp.ts th1, lib/theme.ts). Only browsers with no saved theme of their own when they first met the test are drawn and counted;
