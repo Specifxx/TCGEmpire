@@ -13170,7 +13170,7 @@ There is no Legacy single to buy yet, and no honest price for one. What you can 
       "Every Legacy card revealed so far, with text: the Convergence Fest stage reveal brought a new Singed Legend, Lux and Tryndamere. Out 29 January 2027.",
     author: "RiftCompare",
     date: "2026-09-12",
-    updated: "2026-12-14",
+    updated: "2026-12-20",
     readMins: 15,
     reveals: "legacy",
     tags: ["legacy", "news", "set", "spoilers", "release", "draft"],
@@ -13250,6 +13250,10 @@ Riftbound's sixth set, **Legacy**, releases on **29 January 2027**. It is a genu
 It has also been described as the biggest Riftbound set ever, and that part does not survive a careful look.
 
 [[reveals]]
+
+## Preview schedule (Riot, 18 December 2026)
+
+Riot's [Legacy Preview Season announcement](https://playriftbound.com/en-us/news/announcements/legacy-preview-season) of 18 December sets the dates: previews began at Convergence Fest on 13 December and ramp up on **4 January 2027** with an overview article and a dev drop. Daily preview lists then run from **5 to 16 January**, each naming the creators and outlets showing cards that day. Riot's Card Gallery updates daily at 5pm PT with the previous day's reveals (not on weekends), and every reveal is tagged #RBLegacy. We capture each card the day it is shown, with credit, in the gallery above. No new cards were public between 13 December and this update.
 
 ## Revealed so far (updated 14 December 2026)
 
