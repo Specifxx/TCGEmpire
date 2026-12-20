@@ -46,7 +46,7 @@
       "CA": 119999,
       "EU": 71400,
       "UK": 71999,
-      "US": 83397
+      "US": 83395
     },
     "LGC|Booster Pack": {
       "AU": 999,
@@ -62,7 +62,7 @@
       "US": 3499
     },
     "LGC|Bundle Case": {
-      "US": 79845
+      "US": 79843
     },
     "LGC|Champion Deck": {
       "AU": 3600,
@@ -128,17 +128,17 @@
       "EU": 6497,
       "SG": 21000,
       "UK": 13999,
-      "US": 13988
+      "US": 13999
     },
     "OGN|Booster Case": {
       "AU": 258000,
-      "CA": 134999,
+      "CA": 119999,
       "EU": 58500,
-      "US": 89995
+      "US": 92485
     },
     "OGN|Booster Pack": {
       "AU": 1900,
-      "CA": 999,
+      "CA": 1066,
       "EU": 549,
       "UK": 599,
       "US": 500
@@ -246,7 +246,7 @@
       "CA": 89999,
       "EU": 53500,
       "UK": 44999,
-      "US": 53999
+      "US": 53599
     },
     "RAD|Booster Pack": {
       "AU": 999,
@@ -313,7 +313,7 @@
       "CA": 14995,
       "EU": 11900,
       "UK": 11995,
-      "US": 13499
+      "US": 12500
     },
     "REC|Booster Case": {
       "CA": 99999,
@@ -486,7 +486,7 @@
     },
     "UNL|Champion Deck (Vex)": {
       "AU": 3895,
-      "CA": 1725,
+      "CA": 3995,
       "EU": 1890,
       "SG": 4530,
       "UK": 2999,
@@ -494,6 +494,7 @@
     },
     "UNL|Champion Deck (Vex) Display": {
       "AU": 4000,
+      "CA": 6900,
       "US": 12499
     },
     "UNL|Champion Deck (Vi)": {
@@ -524,7 +525,7 @@
       "CA": 5999,
       "EU": 2999,
       "UK": 4500,
-      "US": 3499
+      "US": 3919
     },
     "UNL|Sleeved Booster": {
       "EU": 1300,
@@ -571,7 +572,7 @@
       "US": 3499
     },
     "VEN|Bundle Case": {
-      "US": 50020
+      "US": 50019
     },
     "VEN|Champion Deck Display": {
       "CA": 5395
@@ -640,7 +641,7 @@
       "EU": 10700,
       "SG": 17029,
       "UK": 10000,
-      "US": 8999
+      "US": 9499
     },
     "leagueoflegendsriftboundstarterdecks": {
       "CA": 7499,
@@ -757,7 +758,7 @@
     },
     "riftboundxkdacouturecollectionsealedprom": {
       "CA": 35999,
-      "US": 22999
+      "US": 24000
     },
     "riftboundxt12025worldschampionsignaturee": {
       "EU": 85000
