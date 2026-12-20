@@ -1,6 +1,6 @@
 {
   "origin": "https://compareempire.com",
-  "at": "2026-12-20T02:07:55.388Z",
+  "at": "2026-12-20T22:38:52.142Z",
   "home": {
     "status": 200,
     "final": "https://compareempire.com/",
@@ -266,7 +266,7 @@
       "textChars": 6432,
       "priceInHtml": true,
       "answer": "$5,199 at Art's Cameras Plus, the lowest in-stock price across the 5 US stores we checked on December 19, 2026.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -327,7 +327,7 @@
       "textChars": 5736,
       "priceInHtml": true,
       "answer": "$1,696.95 at Focus Camera, the lowest in-stock price across the 3 US stores we checked on December 19, 2026.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -446,7 +446,7 @@
       "textChars": 5386,
       "priceInHtml": true,
       "answer": "$3,699 at ProjectorScreen.com, the lowest in-stock price across the 3 US stores we checked on December 19, 2026.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -507,7 +507,7 @@
       "textChars": 6487,
       "priceInHtml": true,
       "answer": "£1,298 at Ask Direct, the lowest in-stock price across the 5 UK stores we checked on 19 December 2026.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -785,7 +785,7 @@
       "textChars": 5732,
       "priceInHtml": true,
       "answer": "$1,299 at MSY, the lowest in-stock price across the 4 Australian stores we checked on 20 December 2026.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -846,7 +846,7 @@
       "textChars": 5262,
       "priceInHtml": true,
       "answer": "$1,759 at MSY, the lowest in-stock price across the 3 Australian stores we checked on 20 December 2026.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -965,7 +965,7 @@
       "textChars": 6443,
       "priceInHtml": true,
       "answer": "$1,987 at JB Hi-Fi, the lowest in-stock price across the 5 Australian stores we checked on 20 December 2026.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -1026,7 +1026,7 @@
       "textChars": 6149,
       "priceInHtml": true,
       "answer": "$1,966 at Betta, the lowest in-stock price across the 4 Australian stores we checked on 20 December 2026.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -1145,7 +1145,7 @@
       "textChars": 6322,
       "priceInHtml": true,
       "answer": "$29.99 at Discount Toy Co, the lowest in-stock price across the 9 Australian stores we checked on 20 December 2026.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -1206,7 +1206,7 @@
       "textChars": 5071,
       "priceInHtml": true,
       "answer": "$499.99 at Toyworld, the lowest in-stock price across the 4 Australian stores we checked on 20 December 2026.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -1325,7 +1325,7 @@
       "textChars": 5658,
       "priceInHtml": true,
       "answer": "$3,429 at Expercom, the lowest in-stock price across the 3 US stores we checked on December 19, 2026.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -1386,7 +1386,7 @@
       "textChars": 6057,
       "priceInHtml": true,
       "answer": "$1,429 at Expercom, the lowest in-stock price across the 3 US stores we checked on December 19, 2026.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "ContactPoint",

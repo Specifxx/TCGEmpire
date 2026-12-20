@@ -1,6 +1,6 @@
 {
   "origin": "https://wargamecompare.com",
-  "at": "2026-12-20T02:06:56.940Z",
+  "at": "2026-12-20T22:37:57.460Z",
   "home": {
     "status": 200,
     "final": "https://wargamecompare.com/",
@@ -152,12 +152,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Adepta Sororitas: Battle Sisters Squad",
-      "kb": 470,
+      "kb": 471,
       "mainStartsAtKb": 28,
-      "textChars": 14709,
+      "textChars": 14800,
       "priceInHtml": true,
       "answer": " Warhammer 40,000 Adepta Sororitas Miniatures Box code 52-20 Cheapest in-stock price for Adepta Sororitas: Battle Sisters Squad in the US (checked 19 December 2026) : US$46.00 at Envy Cards , in stock at 90 of 112 stores",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -211,10 +211,10 @@
       "h1Text": "Citadel Technical: Blood For The Blood God",
       "kb": 298,
       "mainStartsAtKb": 28,
-      "textChars": 7387,
+      "textChars": 7412,
       "priceInHtml": true,
       "answer": " Citadel paints and tools Paints Box code 27-5 Cheapest in-stock price for Citadel Technical: Blood For The Blood God in the UK (checked 19 December 2026) : £2.42 at Access Models , in stock at 25 of 28 stores (RRP £2.85",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -268,10 +268,10 @@
       "h1Text": "Kill Team: Inquisitorial Agents",
       "kb": 290,
       "mainStartsAtKb": 27,
-      "textChars": 7204,
+      "textChars": 7220,
       "priceInHtml": true,
       "answer": " Kill Team Imperial Agents Miniatures Box code 103-38 Cheapest in-stock price for Kill Team: Inquisitorial Agents in Australia (checked 19 December 2026) : A$78.00 at Mperor.cc , in stock at 16 of 23 stores (RRP A$105.00",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -542,7 +542,7 @@
       "textChars": 1538,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 19 Dec 2026",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -596,7 +596,7 @@
       "textChars": 1518,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 19 Dec 2026",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",

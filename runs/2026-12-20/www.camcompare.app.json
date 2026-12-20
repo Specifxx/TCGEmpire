@@ -1,6 +1,6 @@
 {
   "origin": "https://www.camcompare.app",
-  "at": "2026-12-20T02:08:26.248Z",
+  "at": "2026-12-20T22:39:21.799Z",
   "home": {
     "status": 200,
     "final": "https://www.camcompare.app/",
@@ -46,26 +46,26 @@
   "geoSite": {
     "methodology": 200,
     "pricesJson": 404,
-    "vsPages": 592
+    "vsPages": 596
   },
   "sitemap": {
-    "urls": 2866,
+    "urls": 2885,
     "files": 1,
     "status": {},
     "groups": {
-      "/compare": 589,
-      "/lenses": 529,
-      "/*/lenses": 527,
+      "/compare": 593,
+      "/*/lenses": 546,
+      "/lenses": 532,
       "/cameras": 365,
-      "/*/cameras": 324,
+      "/*/cameras": 312,
       "/*/accessories": 117,
-      "/*/brands": 100,
+      "/*/brands": 104,
       "/*/mounts": 60,
       "/accessories": 40,
       "/*/cameras-for": 28,
+      "/brands": 26,
       "/guides": 26,
       "/world": 26,
-      "/brands": 25,
       "/mounts": 15,
       "/cameras-for": 7,
       "/community": 6,
@@ -127,9 +127,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Camera & lens prices, compared. Best deals first.",
-      "kb": 590,
+      "kb": 587,
       "mainStartsAtKb": 41,
-      "textChars": 11307,
+      "textChars": 11328,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -144,11 +144,11 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 16,
-        "tagged": 16,
+        "total": 17,
+        "tagged": 17,
         "ebay": [
-          16,
-          16
+          17,
+          17
         ],
         "tcgplayer": [
           0,
@@ -225,18 +225,18 @@
       }
     },
     {
-      "url": "https://www.camcompare.app/compare/nikon-z30-vs-sony-zv-e10",
-      "final": "https://www.camcompare.app/compare/nikon-z30-vs-sony-zv-e10",
-      "title": "Nikon Z30 vs Sony ZV-E10: specs and prices compared | CamCompare",
-      "description": "Nikon Z30 (20.9 MP APS-C) or Sony ZV-E10 (24.2 MP APS-C)? Which to buy, the key differences, every spec side by side and today's lowest new and used prices.",
-      "canonical": "https://www.camcompare.app/compare/nikon-z30-vs-sony-zv-e10",
+      "url": "https://www.camcompare.app/compare/nikon-z30-vs-panasonic-lumix-g100",
+      "final": "https://www.camcompare.app/compare/nikon-z30-vs-panasonic-lumix-g100",
+      "title": "Nikon Z30 vs Panasonic Lumix G100: specs and prices compared | CamCompare",
+      "description": "Nikon Z30 (20.9 MP APS-C) or Panasonic Lumix G100 (20.3 MP Micro Four Thirds)? Which to buy, the key differences, every spec side by side and today's lowest new and used prices.",
+      "canonical": "https://www.camcompare.app/compare/nikon-z30-vs-panasonic-lumix-g100",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Nikon Z30 vs Sony ZV-E10",
-      "kb": 144,
-      "mainStartsAtKb": 39,
-      "textChars": 3526,
+      "h1Text": "Nikon Z30 vs Panasonic Lumix G100",
+      "kb": 147,
+      "mainStartsAtKb": 40,
+      "textChars": 3795,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -277,18 +277,18 @@
       }
     },
     {
-      "url": "https://www.camcompare.app/compare/leica-apo-summicron-sl-35-f2-asph-vs-panasonic-lumix-s-40mm-f2",
-      "final": "https://www.camcompare.app/compare/leica-apo-summicron-sl-35-f2-asph-vs-panasonic-lumix-s-40mm-f2",
-      "title": "Leica APO-Summicron-SL 35 f/2 ASPH. vs Panasonic Lumix S 40mm F2: specs and prices compared | CamCompare",
-      "description": "Leica APO-Summicron-SL 35 f/2 ASPH. (35mm f/2) or Panasonic Lumix S 40mm F2 (40mm f/2)? Which to buy, the key differences, every spec side by side and today's lowest new and used prices.",
-      "canonical": "https://www.camcompare.app/compare/leica-apo-summicron-sl-35-f2-asph-vs-panasonic-lumix-s-40mm-f2",
+      "url": "https://www.camcompare.app/compare/leica-summicron-sl-35-f2-asph-vs-panasonic-lumix-s-40mm-f2",
+      "final": "https://www.camcompare.app/compare/leica-summicron-sl-35-f2-asph-vs-panasonic-lumix-s-40mm-f2",
+      "title": "Leica Summicron-SL 35 f/2 ASPH. vs Panasonic Lumix S 40mm F2: specs and prices compared | CamCompare",
+      "description": "Leica Summicron-SL 35 f/2 ASPH. (35mm f/2) or Panasonic Lumix S 40mm F2 (40mm f/2)? Which to buy, the key differences, every spec side by side and today's lowest new and used prices.",
+      "canonical": "https://www.camcompare.app/compare/leica-summicron-sl-35-f2-asph-vs-panasonic-lumix-s-40mm-f2",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Leica APO-Summicron-SL 35 f/2 ASPH. vs Panasonic Lumix S 40mm F2",
-      "kb": 121,
+      "h1Text": "Leica Summicron-SL 35 f/2 ASPH. vs Panasonic Lumix S 40mm F2",
+      "kb": 122,
       "mainStartsAtKb": 40,
-      "textChars": 2024,
+      "textChars": 2025,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -323,6 +323,174 @@
         "metaDesc": true,
         "siteName": "CamCompare",
         "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/uk/lenses",
+      "final": "https://www.camcompare.app/uk/lenses",
+      "title": "All lenses: filter by mount, focal length and aperture (UK prices) | CamCompare",
+      "description": "Lenses for every major mount, from the makers and from Sigma, Tamron, Samyang, Viltrox and more, with prices in United Kingdom.",
+      "canonical": "https://www.camcompare.app/uk/lenses",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Lenses",
+      "kb": 1177,
+      "mainStartsAtKb": 41,
+      "textChars": 46033,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "ItemList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/au/lenses/sigma-50-120mm-f2-8-dc-os-contemporary",
+      "final": "https://www.camcompare.app/au/lenses/sigma-50-120mm-f2-8-dc-os-contemporary",
+      "title": "Sigma 50-120mm F2.8 DC OS | Contemporary price AU | CamCompare",
+      "description": "Sigma 50-120mm F2.8 DC OS | Contemporary price in Australia: new from A$934.15 at 2 stores. 50–120mm f/2.8 aps-c lens for Sony E-mount, Fujifilm X, Canon RF.",
+      "canonical": "https://www.camcompare.app/au/lenses/sigma-50-120mm-f2-8-dc-os-contemporary",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Sigma 50-120mm F2.8 DC OS | Contemporary",
+      "kb": 309,
+      "mainStartsAtKb": 40,
+      "textChars": 8495,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "Offer",
+        "Organization",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          5,
+          5
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": "Georges Cameras",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/au/lenses/panasonic-leica-dg-vario-summilux-25-50mm-f1-7-asph",
+      "final": "https://www.camcompare.app/au/lenses/panasonic-leica-dg-vario-summilux-25-50mm-f1-7-asph",
+      "title": "Panasonic Leica DG Vario-Summilux 25-50mm F1.7 ASPH. price AU | CamCompare",
+      "description": "Panasonic Leica DG Vario-Summilux 25-50mm F1.7 ASPH. price in Australia: new from A$2,188 at 4 stores. Specs, compatible cameras and price history.",
+      "canonical": "https://www.camcompare.app/au/lenses/panasonic-leica-dg-vario-summilux-25-50mm-f1-7-asph",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Panasonic Leica DG Vario-Summilux 25-50mm F1.7 ASPH.",
+      "kb": 311,
+      "mainStartsAtKb": 40,
+      "textChars": 8586,
+      "priceInHtml": true,
+      "answer": " New A$2,188 as of 2026-12-20 20:28 UTC Buy on Amazon → at Amazon.com.au Paid link All 6 New 5 Used & second-hand 1 Digidirect Best price i New ",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "Offer",
+        "Organization",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 6,
+        "tagged": 6,
+        "ebay": [
+          5,
+          5
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": "Digidirect",
         "orgLogo": false,
         "dataset": false,
         "answerNamesStore": false
@@ -338,9 +506,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Lenses",
-      "kb": 1191,
+      "kb": 1197,
       "mainStartsAtKb": 42,
-      "textChars": 51581,
+      "textChars": 51930,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -390,9 +558,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Sigma 16-28mm F2.8 DG DN | Contemporary",
-      "kb": 382,
-      "mainStartsAtKb": 39,
-      "textChars": 10034,
+      "kb": 383,
+      "mainStartsAtKb": 40,
+      "textChars": 10048,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -439,189 +607,21 @@
       }
     },
     {
-      "url": "https://www.camcompare.app/lenses/samyang-af-24mm-f2-8-fe",
-      "final": "https://www.camcompare.app/lenses/samyang-af-24mm-f2-8-fe",
-      "title": "Samyang AF 24mm F2.8 FE price 2026 & specs | CamCompare",
-      "description": "Samyang AF 24mm F2.8 FE price in the US: used from $153.95. 24mm f/2.8 full frame lens for Sony E-mount. Specs, compatible cameras and price history.",
-      "canonical": "https://www.camcompare.app/lenses/samyang-af-24mm-f2-8-fe",
+      "url": "https://www.camcompare.app/lenses/sony-fe-400mm-f2-8-gm-oss",
+      "final": "https://www.camcompare.app/lenses/sony-fe-400mm-f2-8-gm-oss",
+      "title": "Sony FE 400mm F2.8 GM OSS price: from $12,998 | CamCompare",
+      "description": "Sony FE 400mm F2.8 GM OSS price in the US: new from $12,998 at 5 stores, used from $8,489.41. 400mm f/2.8 full frame lens for Sony E-mount.",
+      "canonical": "https://www.camcompare.app/lenses/sony-fe-400mm-f2-8-gm-oss",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Samyang AF 24mm F2.8 FE",
-      "kb": 299,
+      "h1Text": "Sony FE 400mm F2.8 GM OSS",
+      "kb": 331,
       "mainStartsAtKb": 39,
-      "textChars": 7490,
+      "textChars": 8330,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
-      "ldTypes": [
-        "Product",
-        "Brand",
-        "AggregateOffer",
-        "Offer",
-        "Organization",
-        "WebSite",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 6,
-        "tagged": 6,
-        "ebay": [
-          6,
-          6
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "CamCompare",
-        "orgName": "pasadena-ca-91101",
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://www.camcompare.app/uk/lenses",
-      "final": "https://www.camcompare.app/uk/lenses",
-      "title": "All lenses: filter by mount, focal length and aperture (UK prices) | CamCompare",
-      "description": "Lenses for every major mount, from the makers and from Sigma, Tamron, Samyang, Viltrox and more, with prices in United Kingdom.",
-      "canonical": "https://www.camcompare.app/uk/lenses",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Lenses",
-      "kb": 1174,
-      "mainStartsAtKb": 41,
-      "textChars": 46165,
-      "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
-      "ldTypes": [
-        "ItemList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 0,
-        "tagged": 0,
-        "ebay": [
-          0,
-          0
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "CamCompare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://www.camcompare.app/au/lenses/om-system-m-zuiko-digital-14-42mm-f3-5-5-6-iii",
-      "final": "https://www.camcompare.app/au/lenses/om-system-m-zuiko-digital-14-42mm-f3-5-5-6-iii",
-      "title": "OM System M.Zuiko Digital 14-42mm F3.5-5.6 III price AU | CamCompare",
-      "description": "OM System M.Zuiko Digital 14-42mm F3.5-5.6 III price in Australia: new from A$382.46 at 6 stores. Specs, compatible cameras and price history.",
-      "canonical": "https://www.camcompare.app/au/lenses/om-system-m-zuiko-digital-14-42mm-f3-5-5-6-iii",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "OM System M.Zuiko Digital 14-42mm F3.5-5.6 III",
-      "kb": 334,
-      "mainStartsAtKb": 40,
-      "textChars": 9313,
-      "priceInHtml": true,
-      "answer": " New A$382.46 as of 2026-12-20 01:07 UTC Buy on Amazon → at Amazon.com.au Paid link Ted's Cameras Best price i New ",
-      "answerAge": 0,
-      "ldTypes": [
-        "Product",
-        "Brand",
-        "AggregateOffer",
-        "Offer",
-        "Organization",
-        "WebSite",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 8,
-        "tagged": 8,
-        "ebay": [
-          6,
-          6
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          2,
-          2
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "CamCompare",
-        "orgName": "Ted's Cameras",
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://www.camcompare.app/au/lenses/tamron-18-300mm-f3-5-6-3-di-iii-a-vc-vxd",
-      "final": "https://www.camcompare.app/au/lenses/tamron-18-300mm-f3-5-6-3-di-iii-a-vc-vxd",
-      "title": "Tamron 18-300mm F/3.5-6.3 Di III-A VC VXD price AU | CamCompare",
-      "description": "Tamron 18-300mm F/3.5-6.3 Di III-A VC VXD price in Australia: new from A$898.97 at 5 stores, used from A$711. Specs, compatible cameras and price history.",
-      "canonical": "https://www.camcompare.app/au/lenses/tamron-18-300mm-f3-5-6-3-di-iii-a-vc-vxd",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Tamron 18-300mm F/3.5-6.3 Di III-A VC VXD",
-      "kb": 330,
-      "mainStartsAtKb": 40,
-      "textChars": 8904,
-      "priceInHtml": true,
-      "answer": " New A$797.82 as of 2026-12-20 01:07 UTC Buy on Amazon → at Amazon.com.au Paid link Amazon.com.au Best price New ",
-      "answerAge": 0,
       "ldTypes": [
         "Product",
         "Brand",
@@ -639,16 +639,16 @@
         "total": 10,
         "tagged": 10,
         "ebay": [
-          8,
-          8
+          10,
+          10
         ],
         "tcgplayer": [
           0,
           0
         ],
         "amazon": [
-          2,
-          2
+          0,
+          0
         ],
         "untaggedSample": []
       },
@@ -658,7 +658,7 @@
         "freshLd": true,
         "metaDesc": true,
         "siteName": "CamCompare",
-        "orgName": "jindo_176",
+        "orgName": "robertscamera",
         "orgLogo": false,
         "dataset": false,
         "answerNamesStore": false
@@ -674,9 +674,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Cameras",
-      "kb": 971,
+      "kb": 972,
       "mainStartsAtKb": 42,
-      "textChars": 37678,
+      "textChars": 37778,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -719,16 +719,16 @@
     {
       "url": "https://www.camcompare.app/cameras/fujifilm-x-s20",
       "final": "https://www.camcompare.app/cameras/fujifilm-x-s20",
-      "title": "Fujifilm X-S20 price 2026: from $1,399 | CamCompare",
-      "description": "Fujifilm X-S20 price in the US: new from $1,399 at 3 stores. 26.1 MP aps-c mirrorless, announced 2023. Full specs, price history and side-by-side comparisons.",
+      "title": "Fujifilm X-S20 price 2026: from $975, 4 stores | CamCompare",
+      "description": "Fujifilm X-S20 price in the US: new from $975 at 4 stores. 26.1 MP aps-c mirrorless, announced 2023. Full specs, price history and side-by-side comparisons.",
       "canonical": "https://www.camcompare.app/cameras/fujifilm-x-s20",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Fujifilm X-S20",
-      "kb": 479,
+      "kb": 486,
       "mainStartsAtKb": 39,
-      "textChars": 14927,
+      "textChars": 15104,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -768,7 +768,7 @@
         "freshLd": true,
         "metaDesc": true,
         "siteName": "CamCompare",
-        "orgName": "Pictureline",
+        "orgName": "Camera West",
         "orgLogo": false,
         "dataset": false,
         "answerNamesStore": false
@@ -786,7 +786,7 @@
       "h1Text": "Fujifilm X-T3",
       "kb": 461,
       "mainStartsAtKb": 39,
-      "textChars": 14178,
+      "textChars": 14193,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -842,9 +842,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Cameras",
-      "kb": 953,
+      "kb": 954,
       "mainStartsAtKb": 41,
-      "textChars": 32448,
+      "textChars": 32583,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -885,18 +885,18 @@
       }
     },
     {
-      "url": "https://www.camcompare.app/eu/cameras/type/cinema",
-      "final": "https://www.camcompare.app/eu/cameras/type/cinema",
-      "title": "Cinema cameras: 8 models from €2,088.21 (EU prices) | CamCompare",
-      "description": "8 cinema cameras with today's new and used prices at the stores we track in Europe, cheapest first. Video-first cameras with pro codecs, connectivity and rigging points.",
-      "canonical": "https://www.camcompare.app/eu/cameras/type/cinema",
+      "url": "https://www.camcompare.app/eu/cameras/type/medium-format",
+      "final": "https://www.camcompare.app/eu/cameras/type/medium-format",
+      "title": "Medium-format cameras: 5 models from €6,899 (EU prices) | CamCompare",
+      "description": "5 medium-format cameras with today's new and used prices at the stores we track in Europe, cheapest first. Cameras with a sensor larger than full frame, for studio, landscape and high-resolution work.",
+      "canonical": "https://www.camcompare.app/eu/cameras/type/medium-format",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Cinema cameras : prices at Europe stores",
-      "kb": 136,
-      "mainStartsAtKb": 42,
-      "textChars": 981,
+      "h1Text": "Medium-format cameras : prices at Europe stores",
+      "kb": 126,
+      "mainStartsAtKb": 43,
+      "textChars": 661,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -937,21 +937,21 @@
       }
     },
     {
-      "url": "https://www.camcompare.app/au/cameras/dji-osmo-action-4",
-      "final": "https://www.camcompare.app/au/cameras/dji-osmo-action-4",
-      "title": "DJI Osmo Action 4 price AU 2026: from A$297.97 | CamCompare",
-      "description": "DJI Osmo Action 4 price in Australia: new from A$297.97 at 4 stores, used from A$299. 10 MP 1/1.3\" action camera, announced 2023. Specs and price history.",
-      "canonical": "https://www.camcompare.app/au/cameras/dji-osmo-action-4",
+      "url": "https://www.camcompare.app/au/cameras/blackmagic-cinema-camera-6k",
+      "final": "https://www.camcompare.app/au/cameras/blackmagic-cinema-camera-6k",
+      "title": "Blackmagic Cinema Camera 6K price AU | CamCompare",
+      "description": "Blackmagic Cinema Camera 6K price in Australia: new from A$2,485 at 2 stores. 24.4 MP full frame cinema camera, announced 2023. Specs and price history.",
+      "canonical": "https://www.camcompare.app/au/cameras/blackmagic-cinema-camera-6k",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "DJI Osmo Action 4",
-      "kb": 352,
+      "h1Text": "Blackmagic Cinema Camera 6K",
+      "kb": 411,
       "mainStartsAtKb": 40,
-      "textChars": 9628,
+      "textChars": 11954,
       "priceInHtml": true,
-      "answer": " Used A$264.10 as of 2026-12-20 01:07 UTC Buy on Amazon → at Amazon.com.au Paid link All 10 New 8 Used & second-hand 2 Kits 4 Amazon.com.au Lowest used Used ",
-      "answerAge": 0,
+      "answer": null,
+      "answerAge": null,
       "ldTypes": [
         "Product",
         "Brand",
@@ -966,19 +966,19 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 8,
-        "tagged": 8,
+        "total": 7,
+        "tagged": 7,
         "ebay": [
-          6,
-          6
+          7,
+          7
         ],
         "tcgplayer": [
           0,
           0
         ],
         "amazon": [
-          2,
-          2
+          0,
+          0
         ],
         "untaggedSample": []
       },
@@ -1008,7 +1008,7 @@
       "mainStartsAtKb": 39,
       "textChars": 2763,
       "priceInHtml": true,
-      "answer": "(price and date near the top, not in one sentence) 19 Dec 2026",
+      "answer": "(price and date near the top, not in one sentence) 20 Dec 2026",
       "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
@@ -1054,10 +1054,10 @@
       "h1": 1,
       "h1Text": "Camera accessories in Australia",
       "kb": 130,
-      "mainStartsAtKb": 40,
-      "textChars": 2982,
+      "mainStartsAtKb": 41,
+      "textChars": 2980,
       "priceInHtml": true,
-      "answer": "(price and date near the top, not in one sentence) 19 Dec 2026",
+      "answer": "(price and date near the top, not in one sentence) 20 Dec 2026",
       "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
@@ -1102,9 +1102,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Bags & cases in Australia",
-      "kb": 569,
+      "kb": 568,
       "mainStartsAtKb": 40,
-      "textChars": 16310,
+      "textChars": 16095,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1154,9 +1154,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Brands",
-      "kb": 110,
+      "kb": 111,
       "mainStartsAtKb": 40,
-      "textChars": 562,
+      "textChars": 581,
       "priceInHtml": false,
       "answer": null,
       "answerAge": null,
@@ -1307,7 +1307,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Camera systems",
-      "kb": 105,
+      "kb": 106,
       "mainStartsAtKb": 40,
       "textChars": 816,
       "priceInHtml": false,
@@ -1356,9 +1356,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Nikon Z",
-      "kb": 558,
+      "kb": 561,
       "mainStartsAtKb": 42,
-      "textChars": 12830,
+      "textChars": 12868,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1408,9 +1408,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Micro Four Thirds",
-      "kb": 536,
+      "kb": 535,
       "mainStartsAtKb": 42,
-      "textChars": 13737,
+      "textChars": 13698,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1466,7 +1466,7 @@
   "notes": [
     "home schema has no sameAs",
     "13 of 24 pages carry no Product/ItemList/Article/FAQ schema",
-    "4 of 7 product pages lack a dated price sentence under the h1"
+    "6 of 7 product pages lack a dated price sentence under the h1"
   ],
   "geoScore": 53,
   "geoNotes": [
@@ -1477,8 +1477,8 @@
     "no open data (/prices.json or Dataset schema)"
   ],
   "agentLinks": {
-    "total": 79,
-    "tagged": 79,
+    "total": 76,
+    "tagged": 76,
     "pct": 100
   }
 }

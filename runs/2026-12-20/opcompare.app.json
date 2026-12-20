@@ -1,6 +1,6 @@
 {
   "origin": "https://opcompare.app",
-  "at": "2026-12-20T02:04:43.538Z",
+  "at": "2026-12-20T22:36:03.229Z",
   "home": {
     "status": 200,
     "final": "https://opcompare.app/",
@@ -50,12 +50,12 @@
     "vsPages": 2
   },
   "sitemap": {
-    "urls": 1254,
+    "urls": 1255,
     "files": 2,
     "status": {},
     "groups": {
       "/stores": 415,
-      "/card": 300,
+      "/card": 301,
       "/leaders": 154,
       "/sealed": 152,
       "/sets": 93,
@@ -106,8 +106,8 @@
   "robotsBlocked": {
     "meta-externalagent": [
       "/card/mamaragan-op15-078",
-      "/card/shanks-op09-004-sp-gold",
-      "/card/st-ethanbaron-v-nusjuro-op13-080-parallel"
+      "/card/shanks-op17-022-manga",
+      "/card/st-topman-warcury-op13-089-parallel"
     ]
   },
   "pages": [
@@ -121,9 +121,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "One Piece Card Prices",
-      "kb": 548,
+      "kb": 465,
       "mainStartsAtKb": 31,
-      "textChars": 17998,
+      "textChars": 15945,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -296,7 +296,7 @@
       "url": "https://opcompare.app/stores/championcitygames",
       "final": "https://opcompare.app/stores/championcitygames",
       "title": "Champion City Games — One Piece Prices (CA) | OP Compare",
-      "description": "Compare 1,069 One Piece listings at Champion City Games in Canada, including Boa Hancock (Judge). 89 at the lowest tracked price before postage.",
+      "description": "Compare 1,075 One Piece listings at Champion City Games in Canada, including Boa Hancock (Judge). 75 at the lowest tracked price before postage.",
       "canonical": "https://opcompare.app/stores/championcitygames",
       "selfCanonical": true,
       "noindex": false,
@@ -304,7 +304,7 @@
       "h1Text": "Champion City Games",
       "kb": 366,
       "mainStartsAtKb": 29,
-      "textChars": 4390,
+      "textChars": 4392,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -361,11 +361,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Mamaragan",
-      "kb": 567,
+      "kb": 564,
       "mainStartsAtKb": 29,
-      "textChars": 14483,
+      "textChars": 14407,
       "priceInHtml": true,
-      "answer": " OP15-078 Cheapest in-stock price for Mamaragan OP15-078 in the United States (checked 19 Dec 2026): US$28.00 at NP Collectibles.",
+      "answer": " OP15-078 Cheapest in-stock price for Mamaragan OP15-078 in the United States (checked 20 Dec 2026): US$28.00 at NP Collectibles.",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -420,20 +420,20 @@
       }
     },
     {
-      "url": "https://opcompare.app/card/shanks-op09-004-sp-gold",
-      "final": "https://opcompare.app/card/shanks-op09-004-sp-gold",
-      "title": "Shanks (SP · Gold) OP09-004 Price — OP13 | OP Compare",
-      "description": "Shanks (SP · Gold) OP09-004: the SP printing of a red character super rare (OP09-004, Carrying On His Will). Give all of your opponent's Characters 1000 power. TCGplayer market price US$1,147, cheapest US listing US$910.03. Live prices compared across stores in the US, Australia, the UK, Singapore, Canada and the EU.",
-      "canonical": "https://opcompare.app/card/shanks-op09-004-sp-gold",
+      "url": "https://opcompare.app/card/shanks-op17-022-manga",
+      "final": "https://opcompare.app/card/shanks-op17-022-manga",
+      "title": "Shanks (Manga) OP17-022 Price — OP17 | OP Compare",
+      "description": "Shanks (Manga) OP17-022: the Manga printing of a green character super rare (OP17-022, The World's Strongest Warriors). [Rush] (This card can attack on the turn in which it is played.) TCGplayer market price US$1,177, cheapest US listing US$900.00. Live prices compared across stores in the US, Australia, the UK, Singap",
+      "canonical": "https://opcompare.app/card/shanks-op17-022-manga",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Shanks SP · Gold",
-      "kb": 469,
+      "h1Text": "Shanks Manga",
+      "kb": 467,
       "mainStartsAtKb": 29,
-      "textChars": 12084,
+      "textChars": 11894,
       "priceInHtml": true,
-      "answer": " Gold) OP09-004 in the United States (checked 19 Dec 2026): US$910.03 at TCGplayer.",
+      "answer": " OP17-022 Cheapest in-stock price for Shanks (Manga) OP17-022 in the United States (checked 20 Dec 2026): US$900.00 at TCGplayer.",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -459,11 +459,11 @@
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 7,
-        "tagged": 7,
+        "total": 9,
+        "tagged": 9,
         "ebay": [
-          6,
-          6
+          8,
+          8
         ],
         "tcgplayer": [
           1,
@@ -488,20 +488,20 @@
       }
     },
     {
-      "url": "https://opcompare.app/card/st-ethanbaron-v-nusjuro-op13-080-parallel",
-      "final": "https://opcompare.app/card/st-ethanbaron-v-nusjuro-op13-080-parallel",
-      "title": "St. Ethanbaron V. Nusjuro Parallel OP13-080 | OP Compare",
-      "description": "St. Ethanbaron V. Nusjuro (Parallel) OP13-080: the Parallel (alternate-art) printing of a black character rare (OP13-080, Carrying On His Will). If you have 7 or more cards in your trash, this Character cannot be removed from the field by your opponent's TCGplayer market price US$350.63, cheapest US listing US$250.00.",
-      "canonical": "https://opcompare.app/card/st-ethanbaron-v-nusjuro-op13-080-parallel",
+      "url": "https://opcompare.app/card/st-topman-warcury-op13-089-parallel",
+      "final": "https://opcompare.app/card/st-topman-warcury-op13-089-parallel",
+      "title": "St. Topman Warcury (Parallel) OP13-089 Price | OP Compare",
+      "description": "St. Topman Warcury (Parallel) OP13-089: the Parallel (alternate-art) printing of a black character rare (OP13-089, Carrying On His Will). If you have 7 or more cards in your trash, this Character cannot be removed from the field by your opponent's TCGplayer market price US$351.82, cheapest US listing US$323.00. Live pr",
+      "canonical": "https://opcompare.app/card/st-topman-warcury-op13-089-parallel",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "St. Ethanbaron V. Nusjuro Parallel",
-      "kb": 357,
+      "h1Text": "St. Topman Warcury Parallel",
+      "kb": 355,
       "mainStartsAtKb": 30,
-      "textChars": 9583,
+      "textChars": 9096,
       "priceInHtml": true,
-      "answer": "Nusjuro (Parallel) OP13-080 in the United States (checked 19 Dec 2026): US$250.00 at TCGplayer.",
+      "answer": "Topman Warcury (Parallel) OP13-089 in the United States (checked 20 Dec 2026): US$323.00 at TCGplayer.",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -740,7 +740,7 @@
       "textChars": 11662,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 29 January 2027",
-      "answerAge": -40,
+      "answerAge": -39,
       "ldTypes": [
         "Organization",
         "Country",
@@ -789,21 +789,21 @@
       }
     },
     {
-      "url": "https://opcompare.app/sealed/starter-deck-14-3d2y",
-      "final": "https://opcompare.app/sealed/starter-deck-14-3d2y",
-      "title": "ST14 Starter Deck 14: 3D2Y Price & Where to Buy",
-      "description": "One Piece ST-14 Starter Deck 14: 3D2Y: from US$15.99 at Atlantis Games & Comics Norfolk, in stock, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$18.85.",
-      "canonical": "https://opcompare.app/sealed/starter-deck-14-3d2y",
+      "url": "https://opcompare.app/sealed/extra-booster-one-piece-heroines-edition-vol-2-sleeved-booster-pack",
+      "final": "https://opcompare.app/sealed/extra-booster-one-piece-heroines-edition-vol-2-sleeved-booster-pack",
+      "title": "EB05 Extra Booster: One Piece Heroines Edition Vol.2 - Price",
+      "description": "One Piece EB-05 Extra Booster: One Piece Heroines Edition Vol.2 - Sleeved Booster Pack: from US$13.99 at Sweets and Geeks, in stock, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$13.58.",
+      "canonical": "https://opcompare.app/sealed/extra-booster-one-piece-heroines-edition-vol-2-sleeved-booster-pack",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "ST14 Starter Deck 14: 3D2Y",
-      "kb": 359,
+      "h1Text": "EB05 Extra Booster: One Piece Heroines Edition Vol.2 - Sleeved Booster Pack",
+      "kb": 328,
       "mainStartsAtKb": 29,
-      "textChars": 6053,
+      "textChars": 5741,
       "priceInHtml": true,
-      "answer": " released 16 August 2024 As of 19 December 2026 : the cheapest ST14 Starter Deck 14: 3D2Y (ST-14 Starter Deck 14: 3D2Y) in the United States is US$15.99 at Atlantis Games & Comics Norfolk , in stock at 5 stores we track.",
-      "answerAge": 856,
+      "answer": " US 4 stores Per pack — TCGplayer market US$13.58 Prices checked 20 Dec 2026 Price comparison ( 4 ) ",
+      "answerAge": 52,
       "ldTypes": [
         "Organization",
         "Country",
@@ -821,15 +821,15 @@
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 4,
-        "tagged": 4,
+        "total": 3,
+        "tagged": 3,
         "ebay": [
           2,
           2
         ],
         "tcgplayer": [
-          2,
-          2
+          1,
+          1
         ],
         "amazon": [
           0,
@@ -846,25 +846,25 @@
         "orgName": "OP Compare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
-      "url": "https://opcompare.app/sealed/a-fist-of-divine-speed-booster-box",
-      "final": "https://opcompare.app/sealed/a-fist-of-divine-speed-booster-box",
-      "title": "OP11 A Fist of Divine Speed Booster Box Price & Where to Buy",
-      "description": "One Piece OP-11 A Fist of Divine Speed Booster Box: from US$439.99 at Collector Store, in stock, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$499.35.",
-      "canonical": "https://opcompare.app/sealed/a-fist-of-divine-speed-booster-box",
+      "url": "https://opcompare.app/sealed/starter-deck-37-the-desert-princess-and-the-pirates",
+      "final": "https://opcompare.app/sealed/starter-deck-37-the-desert-princess-and-the-pirates",
+      "title": "ST37 Starter Deck 37: The Desert Princess and the Pira Price",
+      "description": "One Piece ST-37 Starter Deck 37: The Desert Princess and the Pirates: from US$16.99 at Columbus Card Shop, in stock, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$20.27.",
+      "canonical": "https://opcompare.app/sealed/starter-deck-37-the-desert-princess-and-the-pirates",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "OP11 A Fist of Divine Speed Booster Box",
-      "kb": 403,
+      "h1Text": "ST37 Starter Deck 37: The Desert Princess and the Pirates",
+      "kb": 461,
       "mainStartsAtKb": 29,
-      "textChars": 7710,
+      "textChars": 7674,
       "priceInHtml": true,
-      "answer": " released 6 June 2025 As of 19 December 2026 : the cheapest OP11 A Fist of Divine Speed Booster Box (OP-11 A Fist of Divine Speed) in the United States is US$439.99 at Collector Store , in stock at 6 stores we track.",
-      "answerAge": 562,
+      "answer": " released 18 December 2026 As of 20 December 2026 : the cheapest ST37 Starter Deck 37: The Desert Princess and the Pirates (ST-37 Starter Deck 37: The Desert Princess and the Pirates) in the United States is US$16.99 at ",
+      "answerAge": 3,
       "ldTypes": [
         "Organization",
         "Country",
@@ -886,11 +886,11 @@
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 11,
-        "tagged": 11,
+        "total": 9,
+        "tagged": 9,
         "ebay": [
-          10,
-          10
+          8,
+          8
         ],
         "tcgplayer": [
           1,
@@ -903,7 +903,7 @@
         "untaggedSample": []
       },
       "geo": {
-        "qHeads": 1,
+        "qHeads": 0,
         "faq": false,
         "freshLd": false,
         "metaDesc": true,
@@ -929,7 +929,7 @@
       "textChars": 11619,
       "priceInHtml": true,
       "answer": "EB06 Extra Booster East Blue 29 January 2027 OP19 Come In, World 5 March 2027 Booster sets OP18 163 cards The Dominance of God Released 20 Nov 2026 Top card: Saint Gunko US$2,619 163 with a US listing OP17 179 cards The ",
-      "answerAge": -40,
+      "answerAge": -39,
       "ldTypes": [
         "Organization",
         "Country",
@@ -984,10 +984,10 @@
       "h1Text": "Premium Booster -The Best- Vol. 2 card list & prices",
       "kb": 899,
       "mainStartsAtKb": 29,
-      "textChars": 29388,
+      "textChars": 29387,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 3 October 2025",
-      "answerAge": 443,
+      "answerAge": 444,
       "ldTypes": [
         "Organization",
         "Country",
@@ -1046,7 +1046,7 @@
       "textChars": 14785,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 3 May 2024",
-      "answerAge": 961,
+      "answerAge": 962,
       "ldTypes": [
         "Organization",
         "Country",
@@ -1105,7 +1105,7 @@
       "textChars": 8347,
       "priceInHtml": true,
       "answer": null,
-      "answerAge": 6,
+      "answerAge": 7,
       "ldTypes": [
         "Organization",
         "Country",
@@ -1158,12 +1158,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "OP09 Most Valuable Cards: Top 20 One Piece Cards by Price",
-      "kb": 399,
+      "kb": 401,
       "mainStartsAtKb": 30,
-      "textChars": 10633,
+      "textChars": 10700,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 29 October 2026",
-      "answerAge": 52,
+      "answerAge": 53,
       "ldTypes": [
         "Organization",
         "Country",
@@ -1221,12 +1221,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "OP17 Most Valuable Cards: Top 20 by Price",
-      "kb": 342,
+      "kb": 344,
       "mainStartsAtKb": 30,
-      "textChars": 6877,
+      "textChars": 6944,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 24 October 2026",
-      "answerAge": 57,
+      "answerAge": 58,
       "ldTypes": [
         "Organization",
         "Country",
@@ -1284,12 +1284,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "OP-18 vs OP-17 vs OP-16 Booster Box: Which One Piece Box to Buy (December 2026)",
-      "kb": 300,
+      "kb": 302,
       "mainStartsAtKb": 30,
-      "textChars": 8147,
+      "textChars": 8214,
       "priceInHtml": true,
-      "answer": "Box Released Market (US$) Cheapest in US Per pack Stores in stock OP18 The Dominance of God 2026-11-20 US$167.11 US$149.99 US$6.25 22 OP17 The World's Strongest Warriors 2026-08-28 US$234.48 US$214.99 US$8.96 23 OP16 The",
-      "answerAge": 3,
+      "answer": "Box Released Market (US$) Cheapest in US Per pack Stores in stock OP18 The Dominance of God 2026-11-20 US$163.24 US$149.99 US$6.25 21 OP17 The World's Strongest Warriors 2026-08-28 US$232.71 US$211.68 US$8.82 20 OP16 The",
+      "answerAge": 4,
       "ldTypes": [
         "Organization",
         "Country",
@@ -1347,12 +1347,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "OP18 Booster Box Price Today (December 2026)",
-      "kb": 299,
+      "kb": 301,
       "mainStartsAtKb": 30,
-      "textChars": 6191,
+      "textChars": 6258,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 13 November 2026",
-      "answerAge": 37,
+      "answerAge": 38,
       "ldTypes": [
         "Organization",
         "Country",
@@ -1410,12 +1410,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "One Piece Booster Pack Price by Set (December 2026)",
-      "kb": 303,
+      "kb": 305,
       "mainStartsAtKb": 30,
-      "textChars": 6705,
+      "textChars": 6772,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 23 October 2026",
-      "answerAge": 58,
+      "answerAge": 59,
       "ldTypes": [
         "Organization",
         "Country",
@@ -1589,9 +1589,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "One Piece promo cards",
-      "kb": 312,
+      "kb": 311,
       "mainStartsAtKb": 29,
-      "textChars": 4619,
+      "textChars": 4618,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1667,13 +1667,13 @@
   ],
   "geoScore": 65,
   "geoNotes": [
-    "14 of 24 pages have no question heading or FAQ to quote",
+    "15 of 24 pages have no question heading or FAQ to quote",
     "3 of 6 product pages have no FAQPage",
-    "2 of 6 product pages carry no fresh date (schema dateModified/priceValidUntil or a visible date within 3 days)"
+    "2 of 6 product answer lines don't name the store (\"$X at Store\")"
   ],
   "agentLinks": {
-    "total": 216,
-    "tagged": 216,
+    "total": 215,
+    "tagged": 215,
     "pct": 100
   }
 }
