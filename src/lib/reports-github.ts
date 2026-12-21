@@ -56,6 +56,14 @@ export interface Report {
   note: string | null;
   /** kind "feedback": the one-tap answer to "Was this page useful?" */
   vote?: "up" | "down" | null;
+  /**
+   * The same problem, however it was typed (reportKey): kind, store (its host when given), product and region, lower-cased. The daily
+   * triage folds reports with one key into one line, so ten visitors reporting one sold-out box are one job (Reddit feedback, 2026-12-21:
+   * "deduplicate by shop and product").
+   */
+  key?: string | null;
+  /** The short reference the visitor is shown on the thanks line (also the file name's random part). */
+  ref?: string | null;
 }
 
 export const LIMITS = { note: 1000, field: 160, page: 300 } as const;
@@ -133,6 +141,22 @@ export function cleanHost(raw: unknown): string | null {
 
 export type Cleaned = { ok: true; report: Report } | { ok: false; error: string };
 
+const keyPart = (s: string | null | undefined) =>
+  String(s ?? "")
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9.]+/g, " ")
+    .trim();
+
+/** The dedupe key of a report (Report.key): kind | store or its host | product or page | region. Pure. */
+export function reportKey(r: Pick<Report, "kind" | "store" | "storeUrl" | "product" | "page" | "region" | "issue">): string {
+  const store = r.storeUrl ? r.storeUrl.replace(/^www\./, "") : keyPart(r.store);
+  // A store suggestion is the same whichever product page it came from; a price report is per product.
+  const what = r.kind === "suggest-store" ? "" : keyPart(r.product) || keyPart(r.page);
+  return [r.kind, store, what, keyPart(r.region)].join("|");
+}
+
 /** Validate a form body into a Report. Pure. */
 export function cleanReport(body: unknown, site: string, now = new Date()): Cleaned {
   const b = (body && typeof body === "object" ? body : {}) as Record<string, unknown>;
@@ -153,6 +177,7 @@ export function cleanReport(body: unknown, site: string, now = new Date()): Clea
     issue: text(b.issue, 40),
     note: text(b.note, LIMITS.note, true),
   };
+  report.key = kind === "feedback" ? null : reportKey(report);
   if (kind === "feedback") {
     report.vote = b.vote === "up" || b.vote === "down" ? b.vote : null;
     if (!report.vote && !report.note) return { ok: false, error: "Tell us a little more." };
@@ -171,7 +196,7 @@ export function cleanReport(body: unknown, site: string, now = new Date()): Clea
 }
 
 /** inbox/<site>/<day>/<HHMMSS>-<kind>-<random>.json (a bare vote: votes/<site>/...) */
-export function reportPath(r: Report, rand = Math.random().toString(36).slice(2, 8)): string {
+export function reportPath(r: Report, rand = r.ref?.toLowerCase() || Math.random().toString(36).slice(2, 8)): string {
   const day = r.at.slice(0, 10);
   const time = r.at.slice(11, 19).replace(/:/g, "");
   const site = r.site.replace(/[^a-z0-9-]/gi, "").toLowerCase() || "site";
@@ -268,8 +293,10 @@ export async function handleReportPost(req: Request, site: string, opts: HandleO
   if (overLimit(visitorOf(req))) return json({ error: "That's a lot of reports in a short time. Please try again in an hour." }, 429);
   const c = cleanReport(body, site);
   if (!c.ok) return json({ error: c.error }, 400);
+  // The visitor's reference, shown on the thanks line and kept as the file name's random part, so a reply can find the report.
+  c.report.ref = Math.random().toString(36).slice(2, 8).toUpperCase();
   const [saved, also] = await Promise.all([saveReport(c.report), opts.also ? opts.also(c.report).catch(() => false) : Promise.resolve(false)]);
-  if (saved === "saved" || also) return json({ ok: true });
+  if (saved === "saved" || also) return json({ ok: true, ref: c.report.ref });
   const mail = opts.email ? ` Please email ${opts.email} instead.` : "";
   return saved === "off"
     ? json({ error: `Reports aren't switched on yet.${mail}` }, 503)

@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
-import { cleanReport, cleanHost, cleanPage, redact, reportPath, saveReport, handleReportPost, overLimit, PER_VISITOR_PER_HOUR } from "../src/lib/reports-github";
+import { cleanReport, reportKey, cleanHost, cleanPage, redact, reportPath, saveReport, handleReportPost, overLimit, PER_VISITOR_PER_HOUR } from "../src/lib/reports-github";
 
 const now = new Date("2026-10-31T03:04:05.678Z");
 
@@ -135,4 +135,23 @@ test("a feedback note goes to the inbox like a report, redacted, with its topic"
 test("feedback with neither a vote nor a note is refused; an unknown vote counts as none", () => {
   assert.equal(cleanReport({ kind: "feedback" }, "t").ok, false);
   assert.equal(cleanReport({ kind: "feedback", vote: "maybe" }, "t").ok, false);
+});
+
+test("one problem, however it is typed, has one dedupe key; the visitor gets a reference back", async () => {
+  const a = cleanReport({ kind: "wrong-price", product: "Star Trek Play Booster Box", store: "Galactic Toys", issue: "out-of-stock", region: "US" }, "t", now);
+  const b = cleanReport({ kind: "wrong-price", product: "  star trek play booster BOX ", store: "galactic toys", issue: "wrong-price", region: "us" }, "t", now);
+  assert.ok(a.ok && b.ok);
+  assert.equal(a.report.key, b.report.key);
+  assert.equal(a.report.key, "wrong-price|galactic toys|star trek play booster box|us");
+  // A store suggestion is one job whichever page it came from, and its website beats its typed name.
+  const s1 = cleanReport({ kind: "suggest-store", store: "Shop A", storeUrl: "https://www.shopa.example/x", product: "Box 1" }, "t", now);
+  const s2 = cleanReport({ kind: "suggest-store", store: "shop a!", storeUrl: "shopa.example", product: "Box 2" }, "t", now);
+  assert.ok(s1.ok && s2.ok);
+  assert.equal(s1.report.key, s2.report.key);
+  assert.equal(reportKey({ kind: "suggest-store", store: "Shop A", storeUrl: null, product: null, page: null, region: "AU", issue: null }), "suggest-store|shop a||au");
+  const req = new Request("https://site.test/api/report", { method: "POST", headers: { host: "site.test", "x-forwarded-for": "198.51.100.250" }, body: JSON.stringify({ kind: "other", note: "hello" }) });
+  const res = await handleReportPost(req, "t", { also: async () => true });
+  const j = await res.json();
+  assert.equal(j.ok, true);
+  assert.match(j.ref, /^[A-Z0-9]{4,10}$/);
 });
