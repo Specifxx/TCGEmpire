@@ -6,21 +6,21 @@
 | dexcompare.io | 88 | 1852 | 200 | FAQPage, Question, Answer, Organization, ContactPoint, WebSite, SearchAction, EntryPoint | 5 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>3 pages show an answer date older than 3 days |
 | mtgcompare.app | 86 | 3244 | 200 | BreadcrumbList, ListItem, Organization, ContactPoint, WebSite, SearchAction, EntryPoint, Product | 5 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>7 pages show an answer date older than 3 days<br>duplicate titles: MTG tools: good price checker, value checker, eBay fees | MTG Compare |
 | opcompare.app | 67 | 1256 | 200 | Organization, Country, ContactPoint, WebSite, SearchAction, EntryPoint, ItemList, ListItem | robots blocks sampled pages for meta-externalagent (3)<br>11 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>schema problems: Product without image<br>10 pages show an answer date older than 3 days |
-| tcgprices.app | 74 | 2396 | 200 | Organization, WebSite, ItemList, ListItem, FAQPage, Question, Answer, Product | robots blocks sampled pages for meta-externalagent (2)<br>9 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>6 pages show an answer date older than 3 days |
+| tcgprices.app | 74 | 2600 | 200 | Organization, WebSite, ItemList, ListItem, FAQPage, Question, Answer, Product | robots blocks sampled pages for meta-externalagent (2)<br>9 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>6 pages show an answer date older than 3 days |
 | lorcanacompare.com | 84 | 234 | 200 | Organization, WebSite, SearchAction, ItemList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>5 of 19 pages carry no Product/ItemList/Article/FAQ schema<br>2 pages show an answer date older than 3 days<br>duplicate titles: Lorcana Booster Box Prices — 615 Stores | Lorcana Compare |
 | gundamcompare.com | 90 | 0 | 200 | Organization, WebSite, SearchAction, ItemList, ListItem, FAQPage, Question, Answer | sitemap lists 0 URLs {"https://gundamcompare.com/sitemap.xml":500}<br>home schema has no sameAs |
 | cyberpunkcompare.com | 84 | 60 | 200 | Organization, WebSite, SearchAction, ItemList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>7 of 19 pages carry no Product/ItemList/Article/FAQ schema<br>6 pages show an answer date older than 3 days<br>duplicate titles: Cyberpunk TCG Booster Box Prices | Cyberpunk Compare |
 | ygocompare.com | 84 | 939 | 200 | Organization, WebSite, ItemList, ListItem, FAQPage, Question, Answer, BreadcrumbList | home schema has no sameAs<br>6 of 20 pages carry no Product/ItemList/Article/FAQ schema<br>4 pages show an answer date older than 3 days<br>duplicate titles: Yu-Gi-Oh! Booster Box Prices — 611 Stores | YGO Compare |
 | swucompare.com | 86 | 100 | 200 | Organization, WebSite, ItemList, ListItem, FAQPage, Question, Answer, Product | 4 of 17 pages carry no Product/ItemList/Article/FAQ schema<br>6 pages show an answer date older than 3 days<br>duplicate titles: Star Wars Unlimited Booster Box Prices | SWUCompare |
-| www.fabcompare.app | 86 | 163 | 200 | Organization, WebSite, ItemList, ListItem, FAQPage, Question, Answer, Product | 4 of 18 pages carry no Product/ItemList/Article/FAQ schema<br>2 pages show an answer date older than 3 days<br>duplicate titles: Flesh and Blood Booster Box Prices — 279 Stores | FabCompare |
+| www.fabcompare.app | 86 | 162 | 200 | Organization, WebSite, ItemList, ListItem, FAQPage, Question, Answer, Product | 4 of 18 pages carry no Product/ItemList/Article/FAQ schema<br>2 pages show an answer date older than 3 days<br>duplicate titles: Flesh and Blood Booster Box Prices — 281 Stores | FabCompare |
 | wargamecompare.com | 89 | 2439 | 200 | FAQPage, Question, Answer, WebSite, Organization, BreadcrumbList, ListItem, Product | home schema has no sameAs<br>19 of 24 pages carry no Product/ItemList/Article/FAQ schema |
 | brickcompare.app | 89 | 3151 | 200 | Organization, ContactPoint, WebSite, SearchAction, Product, Brand, AggregateOffer, FAQPage | home schema has no sameAs<br>18 of 24 pages carry no Product/ItemList/Article/FAQ schema |
 | ripthebox.com | 88 | 19 | 200 | Organization, ContactPoint, WebSite, Article, FAQPage, Question, Answer | home schema has no sameAs<br>7 of 9 pages carry no Product/ItemList/Article/FAQ schema |
-| tcgreleasedates.com | 86 | 220 | 200 | WebSite, Organization, BreadcrumbList, ListItem, Product, AggregateOffer, FAQPage, Question | home schema has no sameAs<br>14 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>4 pages show an answer date older than 3 days |
+| tcgreleasedates.com | 86 | 222 | 200 | WebSite, Organization, BreadcrumbList, ListItem, Product, AggregateOffer, FAQPage, Question | home schema has no sameAs<br>14 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>4 pages show an answer date older than 3 days |
 | compareempire.com | 89 | 1889 | 200 | Organization, ContactPoint, WebSite, BreadcrumbList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>3 of 14 product pages lack a dated price sentence under the h1 |
 | kaeyoung.com | 0 | - | - |  | home returned 503 |
 | scentcompare.app | 86 | 566 | 200 | Organization, WebSite, FAQPage, Question, Answer, Product, Brand, AggregateOffer | home schema has no sameAs<br>18 of 21 pages carry no Product/ItemList/Article/FAQ schema<br>1 pages show an answer date older than 3 days |
-| www.camcompare.app | 80 | 2885 | 200 | Organization, WebSite, FAQPage, Question, Answer, BreadcrumbList, ListItem, ItemList | home schema has no sameAs<br>13 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>6 of 7 product pages lack a dated price sentence under the h1 |
+| www.camcompare.app | 80 | 2892 | 200 | Organization, WebSite, FAQPage, Question, Answer, BreadcrumbList, ListItem, ItemList | home schema has no sameAs<br>13 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>5 of 6 product pages lack a dated price sentence under the h1 |
 
 ## GEO (worth citing once read)
 
@@ -30,7 +30,7 @@
 | dexcompare.io | 100 | clean |
 | mtgcompare.app | 75 | 14 of 24 pages have no question heading or FAQ to quote<br>3 of 6 product answer lines don't name the store ("$X at Store") |
 | opcompare.app | 55 | 15 of 24 pages have no question heading or FAQ to quote<br>3 of 6 product pages have no FAQPage<br>2 of 6 product pages carry no fresh date (schema dateModified/priceValidUntil or a visible date within 3 days)<br>2 of 6 product answer lines don't name the store ("$X at Store") |
-| tcgprices.app | 75 | 14 of 24 pages have no question heading or FAQ to quote<br>3 of 3 product answer lines don't name the store ("$X at Store") |
+| tcgprices.app | 75 | 12 of 24 pages have no question heading or FAQ to quote<br>3 of 3 product answer lines don't name the store ("$X at Store") |
 | lorcanacompare.com | 71 | 8 of 19 pages have no question heading or FAQ to quote<br>3 of 3 product answer lines don't name the store ("$X at Store")<br>home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord) |
 | gundamcompare.com | 91 | home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)<br>no comparison ('-vs-') pages in the sitemap |
 | cyberpunkcompare.com | 71 | 10 of 19 pages have no question heading or FAQ to quote<br>3 of 3 product answer lines don't name the store ("$X at Store")<br>home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord) |
@@ -44,7 +44,7 @@
 | compareempire.com | 78 | 3 of 14 product answer lines don't name the store ("$X at Store")<br>home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)<br>no open data (/prices.json or Dataset schema) |
 | kaeyoung.com | 0 | site down |
 | scentcompare.app | 73 | 17 of 21 pages have no question heading or FAQ to quote<br>home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)<br>no open data (/prices.json or Dataset schema) |
-| www.camcompare.app | 53 | 21 of 24 pages have no question heading or FAQ to quote<br>7 of 7 product pages have no FAQPage<br>7 of 7 product answer lines don't name the store ("$X at Store")<br>home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)<br>no open data (/prices.json or Dataset schema) |
+| www.camcompare.app | 53 | 21 of 24 pages have no question heading or FAQ to quote<br>6 of 6 product pages have no FAQPage<br>6 of 6 product answer lines don't name the store ("$X at Store")<br>home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)<br>no open data (/prices.json or Dataset schema) |
 
 ## Buy links an AI shopping agent would hand out (sampled pages)
 
@@ -64,8 +64,8 @@
 | wargamecompare.com | 34 | 100% | 32/32 | - | 2/2 |  |
 | brickcompare.app | 24 | 100% | 12/12 | - | 12/12 |  |
 | ripthebox.com | 64 | 100% | 8/8 | 56/56 | - |  |
-| tcgreleasedates.com | 139 | 100% | 112/112 | 27/27 | - |  |
+| tcgreleasedates.com | 140 | 100% | 112/112 | 28/28 | - |  |
 | compareempire.com | 70 | 99% | 56/56 | - | 13/14 | `https://www.amazon.com.au/s?k=LEGO%20Bluey%20Bluey&#x27;s%20Beach%20%26%20Family%20Car%20T` |
 | kaeyoung.com | 0 | - | - | - | - |  |
 | scentcompare.app | 43 | 100% | 28/28 | - | 15/15 |  |
-| www.camcompare.app | 76 | 100% | 75/75 | - | 1/1 |  |
+| www.camcompare.app | 73 | 100% | 71/71 | - | 2/2 |  |

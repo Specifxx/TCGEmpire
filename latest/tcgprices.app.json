@@ -1,6 +1,6 @@
 {
   "origin": "https://tcgprices.app",
-  "at": "2026-12-21T01:36:11.504Z",
+  "at": "2026-12-21T09:04:36.855Z",
   "home": {
     "status": 200,
     "final": "https://tcgprices.app/",
@@ -48,22 +48,22 @@
   "geoSite": {
     "methodology": 200,
     "pricesJson": 200,
-    "vsPages": 8
+    "vsPages": 9
   },
   "sitemap": {
-    "urls": 2396,
+    "urls": 2600,
     "files": 34,
     "status": {},
     "groups": {
-      "/card": 1184,
-      "/singles": 375,
+      "/card": 1183,
+      "/singles": 379,
       "/sets": 327,
-      "/stores": 208,
+      "/stores": 209,
+      "/tools": 204,
       "/games": 186,
       "/preorders": 54,
       "/blog": 26,
       "/sealed": 12,
-      "/tools": 4,
       "/data": 4,
       "/the-spread": 2,
       "/": 1,
@@ -85,7 +85,7 @@
   "robotsBlocked": {
     "meta-externalagent": [
       "/singles/pokemon/great-encounters",
-      "/singles/pokemon-japan/s9a-battle-region"
+      "/singles/pokemon-japan/s10d-time-gazer"
     ]
   },
   "pages": [
@@ -99,9 +99,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "TCG Booster Box Prices",
-      "kb": 347,
+      "kb": 349,
       "mainStartsAtKb": 29,
-      "textChars": 9443,
+      "textChars": 9424,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -156,12 +156,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Stardust Trails Booster Box price",
-      "kb": 397,
-      "mainStartsAtKb": 28,
-      "textChars": 6188,
+      "kb": 399,
+      "mainStartsAtKb": 29,
+      "textChars": 6284,
       "priceInHtml": true,
-      "answer": " lowest price Now $74.99 Low $74.99 High $105.99 ▼ 28.6 % 7D 30D All Cheapest US listing TCGplayer market Product facts Set Stardust Trails TCGplayer ID 710652 Type Booster Box Where to buy it now: 128 stores in stock Pr",
-      "answerAge": 1,
+      "answer": " lowest price Now $74.99 Low $74.99 High $105.99 ▼ 28.6 % 7D 30D All Cheapest US listing TCGplayer market Product facts Set Stardust Trails TCGplayer ID 710652 Type Booster Box Where to buy it now: 130 stores in stock Pr",
+      "answerAge": 0,
       "ldTypes": [
         "Product",
         "Brand",
@@ -205,21 +205,21 @@
       }
     },
     {
-      "url": "https://tcgprices.app/card/teenage-mutant-ninja-turtles-booster-box",
-      "final": "https://tcgprices.app/card/teenage-mutant-ninja-turtles-booster-box",
-      "title": "UniVersus Teenage Mutant Ninja Turtles Booster Box Price",
-      "description": "UniVersus Teenage Mutant Ninja Turtles Booster Box. In stock from US$49.95 at ChampionTCG. TCGplayer market US$54.20.",
-      "canonical": "https://tcgprices.app/card/teenage-mutant-ninja-turtles-booster-box",
+      "url": "https://tcgprices.app/card/code-geass-lelouch-of-the-rebellion-vol-2-booster-box",
+      "final": "https://tcgprices.app/card/code-geass-lelouch-of-the-rebellion-vol-2-booster-box",
+      "title": "CODE GEASS: Lelouch of the Rebellion Vol.2 - Booster Box",
+      "description": "Union Arena CODE GEASS: Lelouch of the Rebellion Vol.2 - Booster Box (UEX03BT). In stock from US$54.99 at GuuBuu Hobby. TCGplayer market US$64.91.",
+      "canonical": "https://tcgprices.app/card/code-geass-lelouch-of-the-rebellion-vol-2-booster-box",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Teenage Mutant Ninja Turtles Booster Box price",
-      "kb": 277,
-      "mainStartsAtKb": 28,
-      "textChars": 4624,
+      "h1Text": "CODE GEASS: Lelouch of the Rebellion Vol.2 - Booster Box price",
+      "kb": 275,
+      "mainStartsAtKb": 29,
+      "textChars": 4535,
       "priceInHtml": true,
-      "answer": " lowest price Now $49.95 Low $49.95 High $89.95 ▼ 44.5 % 7D 30D All Cheapest US listing TCGplayer market Product facts Set Teenage Mutant Ninja Turtles TCGplayer ID 636327 Type Booster Box Where to buy it now: 11 stores ",
-      "answerAge": 1,
+      "answer": " lowest price Now $54.99 Low $54.99 High $54.99 7D 30D All Cheapest US listing TCGplayer market Product facts Set UEX03BT: CODE GEASS: Lelouch of the Rebellion Vol.2 TCGplayer ID 646794 Type Booster Box Where to buy it n",
+      "answerAge": 0,
       "ldTypes": [
         "Product",
         "Brand",
@@ -272,12 +272,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Start Up Trial Deck \"Brandt Gate\" - Trial Deck price",
-      "kb": 241,
-      "mainStartsAtKb": 28,
-      "textChars": 2809,
+      "kb": 242,
+      "mainStartsAtKb": 29,
+      "textChars": 2861,
       "priceInHtml": true,
       "answer": " lowest price Now $19.99 Low $19.99 High $19.99 7D 30D All Cheapest US listing TCGplayer market Product facts Set DZ-TD03: Start Up Trial Deck \"Brandt Gate\" EAN barcode 8885009409489 TCGplayer ID 532049 Type Starter Deck",
-      "answerAge": 1,
+      "answerAge": 0,
       "ldTypes": [
         "Product",
         "Brand",
@@ -330,9 +330,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Single card prices for every game",
-      "kb": 215,
+      "kb": 216,
       "mainStartsAtKb": 28,
-      "textChars": 2654,
+      "textChars": 2717,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -380,7 +380,7 @@
       "h1": 1,
       "h1Text": "Great Encounters card prices",
       "kb": 389,
-      "mainStartsAtKb": 28,
+      "mainStartsAtKb": 29,
       "textChars": 5845,
       "priceInHtml": true,
       "answer": null,
@@ -422,18 +422,18 @@
       }
     },
     {
-      "url": "https://tcgprices.app/singles/pokemon-japan/s9a-battle-region",
-      "final": "https://tcgprices.app/singles/pokemon-japan/s9a-battle-region",
-      "title": "S9a: Battle Region Card Prices (Pokémon Japan) | TCG Prices",
-      "description": "Prices for all 138 cards in Pokémon Japan S9a: Battle Region, from Starmie V at US$113.49. TCGplayer market prices, updated daily.",
-      "canonical": "https://tcgprices.app/singles/pokemon-japan/s9a-battle-region",
+      "url": "https://tcgprices.app/singles/pokemon-japan/s10d-time-gazer",
+      "final": "https://tcgprices.app/singles/pokemon-japan/s10d-time-gazer",
+      "title": "S10D: Time Gazer Card Prices (Pokémon Japan) | TCG Prices",
+      "description": "Prices for all 88 cards in Pokémon Japan S10D: Time Gazer, from Machamp V at US$98.95. TCGplayer market prices, updated daily.",
+      "canonical": "https://tcgprices.app/singles/pokemon-japan/s10d-time-gazer",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "S9a: Battle Region card prices",
-      "kb": 441,
-      "mainStartsAtKb": 28,
-      "textChars": 8196,
+      "h1Text": "S10D: Time Gazer card prices",
+      "kb": 364,
+      "mainStartsAtKb": 29,
+      "textChars": 5529,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -483,9 +483,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "TCG sets in order",
-      "kb": 1509,
-      "mainStartsAtKb": 28,
-      "textChars": 78636,
+      "kb": 1510,
+      "mainStartsAtKb": 29,
+      "textChars": 78693,
       "priceInHtml": false,
       "answer": null,
       "answerAge": -109,
@@ -535,7 +535,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Dragon Ball Super Fearsome Rivals booster box & sealed prices",
-      "kb": 192,
+      "kb": 193,
       "mainStartsAtKb": 28,
       "textChars": 1845,
       "priceInHtml": true,
@@ -588,9 +588,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Flesh and Blood Heavy Hitters booster box & sealed prices",
-      "kb": 201,
+      "kb": 202,
       "mainStartsAtKb": 28,
-      "textChars": 2389,
+      "textChars": 2398,
       "priceInHtml": true,
       "answer": " compare pack prices Buy now ↗ Heavy Hitters Booster Box Case $260.00 at TCGplayer Price history Buy now ↗ Heavy Hitters Booster Pack $3.95 at Lazarus Games Compare 26 stores Buy now ↗ Heavy Hitters Blitz Deck Display $3",
       "answerAge": 1053,
@@ -641,9 +641,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "TCG stores we compare",
-      "kb": 1000,
+      "kb": 1001,
       "mainStartsAtKb": 28,
-      "textChars": 51722,
+      "textChars": 51723,
       "priceInHtml": false,
       "answer": null,
       "answerAge": null,
@@ -681,18 +681,18 @@
       }
     },
     {
-      "url": "https://tcgprices.app/stores/exorgames",
-      "final": "https://tcgprices.app/stores/exorgames",
-      "title": "Exor Games prices compared (Canada) | TCG Prices | TCG Prices",
-      "description": "Exor Games has 145 sealed products in stock on TCG Prices today (Magic, Flesh and Blood, Pokémon), and the lowest Canada store price on 6 of them. Compare every store.",
-      "canonical": "https://tcgprices.app/stores/exorgames",
+      "url": "https://tcgprices.app/stores/evolvecardshop",
+      "final": "https://tcgprices.app/stores/evolvecardshop",
+      "title": "Evolve Card Shop prices compared (United States) | TCG Prices | TCG Prices",
+      "description": "Evolve Card Shop has 228 sealed products in stock on TCG Prices today (Pokémon, Magic, Riftbound), and the lowest United States store price on 7 of them. Compare every store.",
+      "canonical": "https://tcgprices.app/stores/evolvecardshop",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Exor Games",
+      "h1Text": "Evolve Card Shop",
       "kb": 164,
       "mainStartsAtKb": 28,
-      "textChars": 1151,
+      "textChars": 1144,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -736,7 +736,7 @@
       "url": "https://tcgprices.app/stores/moxboardinghouse",
       "final": "https://tcgprices.app/stores/moxboardinghouse",
       "title": "Mox Boarding House prices compared (United States) | TCG Prices | TCG Prices",
-      "description": "Mox Boarding House has 161 sealed products in stock on TCG Prices today (Magic, Pokémon), and the lowest United States store price on 12 of them. Compare every store.",
+      "description": "Mox Boarding House has 159 sealed products in stock on TCG Prices today (Magic, Pokémon), and the lowest United States store price on 12 of them. Compare every store.",
       "canonical": "https://tcgprices.app/stores/moxboardinghouse",
       "selfCanonical": true,
       "noindex": false,
@@ -785,6 +785,165 @@
       }
     },
     {
+      "url": "https://tcgprices.app/tools/deal-finder",
+      "final": "https://tcgprices.app/tools/deal-finder",
+      "title": "TCG Deal Finder — cards selling below market | TCG Prices",
+      "description": "Every in-stock trading card game card and sealed product listed below its TCGplayer market price at stores and on eBay, in the US, UK, Canada, Australia and Europe. Free, updated daily.",
+      "canonical": "https://tcgprices.app/tools/deal-finder",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "TCG Deal Finder",
+      "kb": 1018,
+      "mainStartsAtKb": 29,
+      "textChars": 34242,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/tools/is-this-a-good-price/my-hero-academia-special-booster-booster-box",
+      "final": "https://tcgprices.app/tools/is-this-a-good-price/my-hero-academia-special-booster-booster-box",
+      "title": "My Hero Academia Special Booster - Booster Box price check",
+      "description": "A good price for My Hero Academia Special Booster - Booster Box in the United States today is $69.99 or less, the cheapest of 9 stores with it in stock. Type any price to check it.",
+      "canonical": "https://tcgprices.app/tools/is-this-a-good-price/my-hero-academia-special-booster-booster-box",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Is this a good price for My Hero Academia Special Booster - Booster Box ?",
+      "kb": 238,
+      "mainStartsAtKb": 28,
+      "textChars": 4101,
+      "priceInHtml": true,
+      "answer": " UE25BT: My Hero Academia Special Booster A good price for My Hero Academia Special Booster - Booster Box in the United States today is $69.99 or less (checked December 21, 2026) : the cheapest of the 9 stores we read wi",
+      "answerAge": 0,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/tools/is-this-a-good-price/homeworlds-spotlight-deck-chewbacca",
+      "final": "https://tcgprices.app/tools/is-this-a-good-price/homeworlds-spotlight-deck-chewbacca",
+      "title": "Homeworlds - Spotlight Deck: Chewbacca: is it a good price?",
+      "description": "A good price for Homeworlds - Spotlight Deck: Chewbacca in the United States today is $14.99 or less, the cheapest of 12 stores with it in stock. Type any price to check it.",
+      "canonical": "https://tcgprices.app/tools/is-this-a-good-price/homeworlds-spotlight-deck-chewbacca",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Is this a good price for Homeworlds - Spotlight Deck: Chewbacca ?",
+      "kb": 260,
+      "mainStartsAtKb": 28,
+      "textChars": 4810,
+      "priceInHtml": true,
+      "answer": " Homeworlds A good price for Homeworlds - Spotlight Deck: Chewbacca in the United States today is $14.99 or less (checked December 21, 2026) : the cheapest of the 12 stores we read with it in stock , at Gaming Giant .",
+      "answerAge": 0,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
       "url": "https://tcgprices.app/games",
       "final": "https://tcgprices.app/games",
       "title": "Card Games We Compare — 30 Trading Card Games | TCG Prices",
@@ -794,8 +953,8 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "The card games we compare",
-      "kb": 242,
-      "mainStartsAtKb": 28,
+      "kb": 243,
+      "mainStartsAtKb": 29,
       "textChars": 4642,
       "priceInHtml": false,
       "answer": null,
@@ -844,7 +1003,7 @@
       "h1": 1,
       "h1Text": "Riftbound booster boxes",
       "kb": 179,
-      "mainStartsAtKb": 28,
+      "mainStartsAtKb": 29,
       "textChars": 1032,
       "priceInHtml": true,
       "answer": "The newest, Radiance - Booster Display, released 23 October 2026, is $90.98 on TCGplayer's market and from $84.95 at Galactic Toys & Collectibles.",
@@ -955,8 +1114,8 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "TCG pre-orders",
-      "kb": 241,
-      "mainStartsAtKb": 28,
+      "kb": 242,
+      "mainStartsAtKb": 29,
       "textChars": 9274,
       "priceInHtml": true,
       "answer": " Persona 30th Anniversary Booster Box $60.59 on TCGplayer Compare every store → Out 15 January 2027 ",
@@ -1008,7 +1167,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Armory Deck: Min pre-order prices",
-      "kb": 209,
+      "kb": 210,
       "mainStartsAtKb": 28,
       "textChars": 3754,
       "priceInHtml": true,
@@ -1120,7 +1279,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "TCG guides",
-      "kb": 260,
+      "kb": 261,
       "mainStartsAtKb": 28,
       "textChars": 7934,
       "priceInHtml": true,
@@ -1169,9 +1328,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Pokémon Flowing Fists Pre-order Prices: Booster Box, ETB, Bundle",
-      "kb": 178,
+      "kb": 179,
       "mainStartsAtKb": 29,
-      "textChars": 3398,
+      "textChars": 3388,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 6 February 2027",
       "answerAge": -47,
@@ -1227,9 +1386,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Pokémon Delta Reign Sealed Prices: Booster Box, ETB, Bundle",
-      "kb": 186,
+      "kb": 187,
       "mainStartsAtKb": 29,
-      "textChars": 5390,
+      "textChars": 5388,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 6 November 2026",
       "answerAge": 45,
@@ -1274,161 +1433,6 @@
         "dataset": false,
         "answerNamesStore": false
       }
-    },
-    {
-      "url": "https://tcgprices.app/sealed",
-      "final": "https://tcgprices.app/sealed",
-      "title": "Sealed TCG Prices & Pre-orders: 30 Card Games | TCG Prices",
-      "description": "Newest box in stock in the US: Overlord Zero Booster Box from $54.99 at Fabricator's Forge (TCGplayer market $66.72). Compare 5,072 sealed products from 30 card games across 1,373 stores and TCGplayer: booster boxes, cases, ETBs, decks and pre-orders.",
-      "canonical": "https://tcgprices.app/sealed",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "TCG booster box and sealed prices",
-      "kb": 488,
-      "mainStartsAtKb": 29,
-      "textChars": 10917,
-      "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
-      "ldTypes": [],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 0,
-        "tagged": 0,
-        "ebay": [
-          0,
-          0
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://tcgprices.app/sealed/booster-pack",
-      "final": "https://tcgprices.app/sealed/booster-pack",
-      "title": "TCG booster packs by set and price | TCG Prices",
-      "description": "Compare prices for 974 trading card game booster packs. Search by name, filter by stock or budget and sort by price to find a store.",
-      "canonical": "https://tcgprices.app/sealed/booster-pack",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "TCG booster packs",
-      "kb": 2808,
-      "mainStartsAtKb": 28,
-      "textChars": 103363,
-      "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
-      "ldTypes": [
-        "BreadcrumbList",
-        "ListItem",
-        "ItemList"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 0,
-        "tagged": 0,
-        "ebay": [
-          0,
-          0
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://tcgprices.app/sealed/special-edition",
-      "final": "https://tcgprices.app/sealed/special-edition",
-      "title": "TCG special editions by set and price | TCG Prices",
-      "description": "Compare prices for 4 trading card game special editions. Search by name, filter by stock or budget and sort by price to find a store.",
-      "canonical": "https://tcgprices.app/sealed/special-edition",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "TCG special editions",
-      "kb": 179,
-      "mainStartsAtKb": 28,
-      "textChars": 331,
-      "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
-      "ldTypes": [
-        "BreadcrumbList",
-        "ListItem",
-        "ItemList"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 0,
-        "tagged": 0,
-        "ebay": [
-          0,
-          0
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Prices",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
     }
   ],
   "dupTitles": [],
@@ -1452,7 +1456,7 @@
   ],
   "geoScore": 75,
   "geoNotes": [
-    "14 of 24 pages have no question heading or FAQ to quote",
+    "12 of 24 pages have no question heading or FAQ to quote",
     "3 of 3 product answer lines don't name the store (\"$X at Store\")"
   ],
   "agentLinks": {
