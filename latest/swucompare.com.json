@@ -1,6 +1,6 @@
 {
   "origin": "https://swucompare.com",
-  "at": "2026-12-21T12:19:15.651Z",
+  "at": "2026-12-21T22:09:38.633Z",
   "home": {
     "status": 200,
     "final": "https://swucompare.com/",
@@ -75,7 +75,7 @@
       "h1Text": "Star Wars Unlimited Booster Box Prices",
       "kb": 238,
       "mainStartsAtKb": 24,
-      "textChars": 5290,
+      "textChars": 5291,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -893,7 +893,7 @@
       "h1Text": "Star Wars Unlimited Booster Box Prices",
       "kb": 238,
       "mainStartsAtKb": 24,
-      "textChars": 5290,
+      "textChars": 5291,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
