@@ -13,6 +13,9 @@ async function main() {
       if (v.kind === "stop") console.log(`SITE-CUT ${x.id} ${s}: ${v.line}`);
     }
   for (const c of experimentCuts(data, today)) console.log(`CUT ${c}`);
+  // Raw counts for the uneven-arm check (s1, wt1, and a balanced reference), per site.
+  for (const [key, m] of Object.entries(data?.counts ?? {}))
+    for (const [k, n] of Object.entries(m)) if (/^(s1|wt1|gw1|x1|k1|h1|r1|g1|t1):/.test(k)) console.log(`RAW ${key} ${k} ${n}`);
   process.exit(0);
 }
 main().catch((e) => {
