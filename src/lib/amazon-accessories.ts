@@ -39,8 +39,12 @@ export const ACCESSORY_MARKETS: ReadonlySet<Country> = new Set<Country>(["US", "
 export const ACCESSORY_FROM = Date.UTC(2026, 11, 16, 2);
 export const ACCESSORY_XMAS_UNTIL = Date.UTC(2026, 11, 26, 13);
 
-export const showsAccessories = (country: Country | null | undefined, now: number = Date.now()): boolean =>
+export const accessoryEligible = (country: Country | null | undefined, now: number = Date.now()): boolean =>
   !!country && now >= ACCESSORY_FROM && ACCESSORY_MARKETS.has(country) && amazonFor(country) != null;
+// SWITCHED OFF (owner, 2026-12-21: "get rid of" what performs badly, it "repels people"): the card-care picks drew ~0
+// recorded clicks in the 6-20 Dec read (/ops/non-row-ads-2026-12-20). Set true to restore; nothing else was removed.
+export const AMAZON_PICKS_ON: boolean = false;
+export const showsAccessories = (country: Country | null | undefined, now: number = Date.now()): boolean => AMAZON_PICKS_ON && accessoryEligible(country, now);
 export const accessoryXmas = (now: number = Date.now()): boolean => now < ACCESSORY_XMAS_UNTIL;
 
 export type AccessoryPlacement = "page" | "quickview";

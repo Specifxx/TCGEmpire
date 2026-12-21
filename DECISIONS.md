@@ -29360,3 +29360,11 @@ its first goal ships only when the estimated A$ per visit is higher and buy clic
 (`NET_BUY_P`); otherwise the verdict says "moved, not added" and the control stays. Home changes without a holdout keep the
 whole-home before/after read (hb1, op-hb1, TCG Prices `home_layout`). Rule also in ops/ab-daily/RULES.md (3b).
 tests/experiments.test.ts.
+
+
+## 2026-12-21: Amazon card-care picks switched off (owner: get rid of what performs badly, it "repels people")
+
+The accessory picks (strip above the price table, quick-view row, the older card under the rows) drew about 0 recorded clicks
+in the 6-20 Dec non-row ads read, while every pick took space beside the prices. `AMAZON_PICKS_ON = false` in
+`lib/amazon-accessories.ts` turns every one off through `showsAccessories`; `accessoryEligible` keeps the old market rule and
+the render tests skip while it is off. Set it true to restore. Amazon rows in the price table are unchanged.

@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import * as React from "react";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ACCESSORY_FROM, ACCESSORY_PICKS, ACCESSORY_XMAS_UNTIL, accessoryUrl, showsAccessories } from "../src/lib/amazon-accessories";
+import { AMAZON_PICKS_ON, accessoryEligible, ACCESSORY_FROM, ACCESSORY_PICKS, ACCESSORY_XMAS_UNTIL, accessoryUrl, showsAccessories } from "../src/lib/amazon-accessories";
 import { AMAZON_STATEMENT, amazonFor } from "../src/lib/amazon";
 import { AmazonAccessories } from "../src/components/AmazonAccessories";
 
@@ -16,11 +16,13 @@ const src = (p: string) => readFileSync(new URL(`../src/${p}`, import.meta.url),
 const ON = ACCESSORY_FROM + 1000;
 
 test("only the US, the UK and Canada, and only from 16 Dec 02:00 UTC", () => {
-  for (const c of ["AU", "US", "UK", "SG", "CA", "EU"] as const) assert.equal(showsAccessories(c, ON), ["US", "UK", "CA"].includes(c), c);
+  for (const c of ["AU", "US", "UK", "SG", "CA", "EU"] as const) assert.equal(accessoryEligible(c, ON), ["US", "UK", "CA"].includes(c), c);
+  assert.equal(AMAZON_PICKS_ON, false, "picks switched off 21 Dec");
+  assert.equal(showsAccessories("US", ON), false);
   assert.equal(showsAccessories("US", ACCESSORY_FROM - 1), false);
 });
 
-test("each link: exact product-name search on the market's Amazon, its tag, the accessory sub-tag", () => {
+test("each link: exact product-name search on the market's Amazon, its tag, the accessory sub-tag", { skip: AMAZON_PICKS_ON ? false : "picks switched off (owner, 2026-12-21)" }, () => {
   for (const c of ["US", "UK", "CA"] as const) {
     const a = amazonFor(c)!;
     for (const p of ACCESSORY_PICKS) {
@@ -35,7 +37,7 @@ test("each link: exact product-name search on the market's Amazon, its tag, the 
   assert.equal(accessoryUrl("AU", ACCESSORY_PICKS[0], ON), null);
 });
 
-test("the strip: Paid link, statement, sponsored links, no price, Christmas wording until 26 Dec; nothing outside US/UK/CA", () => {
+test("the strip: Paid link, statement, sponsored links, no price, Christmas wording until 26 Dec; nothing outside US/UK/CA", { skip: AMAZON_PICKS_ON ? false : "picks switched off (owner, 2026-12-21)" }, () => {
   const html = renderToStaticMarkup(createElement(AmazonAccessories, { pageType: "card_detail", country: "US", now: ON }));
   assert.match(html, /Paid link/);
   assert.match(html, /Stocking stuffers/);
@@ -63,7 +65,7 @@ test("placed under the card comparison and the sealed list (never a pre-order), 
   }
 });
 
-test("quick views (owner, 2026-12-16): card and sealed, own sub-tag and surface, sealed never on a pre-order", () => {
+test("quick views (owner, 2026-12-16): card and sealed, own sub-tag and surface, sealed never on a pre-order", { skip: AMAZON_PICKS_ON ? false : "picks switched off (owner, 2026-12-21)" }, () => {
   assert.match(src("components/QuickView.tsx"), /<AmazonAccessories pageType="quickview" placement="quickview"/);
   assert.match(src("components/SealedQuickView.tsx"), /\{!isPreorderSetCode\(group\.setCode\) && <AmazonAccessories pageType="quickview" kind="sealed" placement="quickview"/);
   for (const c of ["US", "UK", "CA"] as const) {
