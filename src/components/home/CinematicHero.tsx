@@ -113,7 +113,9 @@ export function CinematicHero({
 
       <div className="rb-hero-content container-app relative z-10 w-full py-8 text-center sm:py-14 lg:py-16">
         {/* The one eyebrow, in season only: each of these renders nothing outside its own season. */}
-        <div className="rb-rise hero-gift" style={riseAt(0)}>
+        {/* Phones show only the title, the start-here row and the products (owner, 2026-12-21: a visitor's phone had "a search bar and
+            21 things I could click" before any product), so the eyebrow, Penny and the rating line are md and up. */}
+        <div className="rb-rise hero-gift max-md:hidden" style={riseAt(0)}>
           <NocturneComing />
           <ChristmasGifts />
         </div>
@@ -137,7 +139,9 @@ export function CinematicHero({
           </Suspense>
         </div>
         {/* Penny suggests a first search (owner, 2026-11-27: "a little mascot saying, hey, search this term here"). */}
-        <MascotGuide examples={["Jinx", "Kai'Sa", "Booster Box"]} fallbackHref="/browse?q=" compact />
+        <div className="max-md:hidden">
+          <MascotGuide examples={["Jinx", "Kai'Sa", "Booster Box"]} fallbackHref="/browse?q=" compact />
+        </div>
 
         <div className="rb-rise hero-markets" style={riseAt(3)}>
           <CountryHeroToggle />
@@ -153,7 +157,7 @@ export function CinematicHero({
         </nav>
 
         <div className="rb-rise" style={riseAt(5)}>
-          <SiteRatingBadge rating={rating} className="mt-5" />
+          <SiteRatingBadge rating={rating} className="mt-5 max-md:hidden" />
           <HeroStats totalCards={totalCards} statsByCountry={statsByCountry} freshness={freshness} freshnessAt={freshnessAt} lockCountry={region?.code} />
         </div>
       </div>
