@@ -177,7 +177,20 @@ test("a guard goal stops a paid win from shipping when buy clicks fall; uneven a
   assert.ok(unevenArms(10000, 9000));
   assert.equal(unevenArms(150, 100), null);
   const skew = readExperiment(f1, mk({ "f1:off:seen": 10000, "f1:fold:seen": 9000, "f1:off:paid": 500, "f1:fold:paid": 700 }), "2027-01-01", ["dex"]);
-  assert.match(skew.verdict.line, /^CHECK FIRST: the arms are uneven \(10,000 off vs 9,000 fold seen/);
+  assert.match(skew.verdict.line, /^ARMS UNEVEN \(10,000 off vs 9,000 fold seen/);
+});
+
+test("uneven arms are read on goal counts at the even split: extra no-buy views in one arm never make a cut (s1, 21 Dec)", () => {
+  const s1 = EXPERIMENTS.find((x) => x.id === "s1")!;
+  const mk = (k: Record<string, number>): ExperimentsData => ({ status: "ok", fetchedAt: 0, counts: { "dex|xp": k } });
+  // Dex + MTG s1 as stored on 21 Dec: on 6,651 vs off 9,558 seen, paid 530 vs 495, buy 939 vs 981.
+  const r = readExperiment(s1, mk({ "s1:on:seen": 6651, "s1:off:seen": 9558, "s1:on:paid": 530, "s1:off:paid": 495, "s1:on:ebay": 135, "s1:off:ebay": 126, "s1:on:buy": 939, "s1:off:buy": 981 }), "2026-12-21", ["dex"]);
+  assert.notEqual(r.verdict.kind, "stop");
+  assert.match(r.verdict.line, /^ARMS UNEVEN/);
+  assert.equal(experimentCuts(mk({ "s1:on:seen": 6651, "s1:off:seen": 9558, "s1:on:paid": 530, "s1:off:paid": 495, "s1:on:buy": 939, "s1:off:buy": 981 }), "2026-12-21").filter((l) => l.startsWith("s1 ")).length, 0);
+  // A real loss still cuts: the same views, paid halved in the variant.
+  const real = readExperiment(s1, mk({ "s1:on:seen": 6651, "s1:off:seen": 9558, "s1:on:paid": 530, "s1:off:paid": 260, "s1:on:buy": 939, "s1:off:buy": 981 }), "2026-12-21", ["dex"]);
+  assert.equal(real.verdict.kind, "stop");
 });
 
 test("Rift's f1 counts visits: seen once, then the visit's first buy and first paid click, never before seen", () => {
