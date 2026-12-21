@@ -232,6 +232,9 @@ longer lands on its entry.
 - **Traffic first (owner, 2026-12-11):** growth work goes to DexCompare, MTG Compare and RiftCompare (hooks: Rip the Box,
   TCG Prices); every other site is on autopilot (imports and fixes only) until 18 Jan 2027; Premium price and features frozen
   until May 2027; at most one bold A/B test per focus site at a time. [2026-12-11](../DECISIONS.md#L27827)
+- **A/B tests: cut a losing arm early (owner, 2026-12-20):** every running test, from its 2nd day: a variant 20%+ under the control on a
+  money metric (first goal, guard, paid, buy) at p < 0.01 with 40+ control hits is switched off that day; the control is the answer;
+  ops check `ab:cuts` emails the owner. [2026-12-20](../DECISIONS.md#2026-12-20-ab-tests-a-losing-arm-is-cut-early-every-test-every-read-owner)
 - **Boxes and cases everywhere (owner, 2026-12-18):** `lib/sealed-rank.ts` orders sealed ads by popular set, then case, box,
   bundle (live paid rows only; replaces strict popularity on the rails); one 80/20 `bx` holdout 22 Dec-16 Jan (then 5%); every ad
   unit names its placement, `ad_seen` sampled 1 in 5, `buy_click` carries `sealed_tier`; Monday email "Placements" section.

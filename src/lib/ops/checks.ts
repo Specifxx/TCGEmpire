@@ -1253,6 +1253,8 @@ export interface SiteSelfReport {
   missingEnv: string[];
   /** The earnings dashboard's sources (/admin/earnings): status only, never a value. Absent on an older site. */
   earnings?: { key: string; status: "ok" | "not-configured" | "error"; detail?: string }[];
+  /** A/B tests whose variant the cut rule says to switch off now (lib/earnings/experiments.ts): ids and percentages. Absent on an older site. */
+  abCuts?: string[];
   /** Vercel Web Analytics API budget (lib/analytics/vercel-budget.ts): this hour's queries and the last 429. Absent on an older site. */
   analytics?: { used: number; budget: number; blockedUntil: string | null; last429At: string | null };
 }
@@ -1356,6 +1358,21 @@ export async function siteSelfChecks(d: OpsDeps): Promise<CheckResult[]> {
           ? `Failing: ${broken.map((e) => `${e.key} (${e.detail ?? "error"})`).join("; ")}.`
           : `All connected sources answer.${off.length ? ` Not set up: ${off.join(", ")}.` : ""}`,
         action: broken.length ? "Open /admin/earnings to see the error, and check that source's API keys in Vercel. Or tell Claude: \"the earnings dashboard has an error\"." : undefined,
+      }),
+    );
+  }
+  // The A/B programme's cut rule (owner, 2026-12-20: "if they're significantly underperforming, we need to cut them early"):
+  // red while any running test's variant is losing a money metric, so the owner hears of it within three hours of the read.
+  if (rep.abCuts) {
+    const cuts = rep.abCuts;
+    out.push(
+      result(d, {
+        id: "ab:cuts",
+        area: "money",
+        title: "A/B tests: losing arms to cut",
+        severity: cuts.length ? "crit" : "ok",
+        summary: cuts.length ? cuts.join(" | ") : "No running test has a variant significantly losing paid or buy clicks.",
+        action: cuts.length ? "Switch the losing arm off today so everyone gets the control (end the test in that site's lib/xp.ts or its test file, and its `to` in lib/earnings/experiments.ts). Or tell Claude: \"cut the losing A/B arm\"." : undefined,
       }),
     );
   }

@@ -29230,6 +29230,27 @@ view's "View deal at <store>" button (#1154) is not a fold: it names the cheapes
 stays under it. Never hide store rows behind a click to raise the paid share again; win paid clicks with paid rows that sit
 alongside the stores.
 
+## 2026-12-20: A/B tests: a losing arm is cut early, every test, every read (owner)
+
+Owner, 20 Dec: "For A/B tests, if they're significantly underperforming, we need to cut them early. They might be causing really
+big issues. And then you have your answer, which A or B, right? Obviously, the one that fucked everything up is not the answer."
+The store fold (f1, entry above) is why: Dex's store-row clicks halved from its first day, 18 Dec, and the old guardrail (300 hits
+in the FIRST goal, 30% down, p < 0.01) could not see it, because f1's first goal was paid clicks, which rose while buy clicks fell.
+
+The rule (`harmOf` in `lib/earnings/experiments.ts`), for every running test, old rule or sequential, from its 2nd day: on each
+money metric it counts (its first goal, its guard, paid, buy; never `back`, `switch` or `deep`), when the variant (arms[1]) is
+20%+ under the control at p < 0.01 with 40+ control hits, the line reads CUT NOW and the variant is switched off that day; the
+control is the answer. It is checked before the sequential early call, so a paid "win" that costs a fifth of buy clicks is cut,
+not shipped. Simulated (14 daily looks, three nested money metrics, 50-400 exposures an arm a day): 2-5% of no-difference tests
+are cut by chance, which costs a test and never money; a 30% drop is cut in 2-7 days, a 15% drop about half the time. A control
+that loses is not cut: that is the early-call and end-date rules' question. No network reports earnings per arm, so paid clicks
+stand in for earnings per visitor.
+
+Alert: `/api/cron/ops-notify` adds `abCuts` (test ids, arms, percentages; `experimentCuts` over the stored read, refreshed every
+three hours) and the ops monitor's `ab:cuts` check is crit while one is due, so the owner is emailed within hours, not in the
+Monday report. Cutting a test = its end in that site's `lib/xp.ts` (or its own test file) set to now and `to` here; it rides that
+site's next daily price release. `tests/experiments.test.ts` pins the rule and the wiring.
+
 ## 2026-12-20: Web Analytics API: one hourly budget, stored copies, and a breaker (owner: "I can't even see any of our analytics")
 
 /admin/analytics showed "34 Vercel projects read, 32 without data": every project answered 429 `api-web-analytics-aggregate`, "try
