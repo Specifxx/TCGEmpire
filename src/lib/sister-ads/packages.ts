@@ -8,7 +8,7 @@
 // that decide WHERE the ad may be drawn. It rides the same order row, the same Stripe
 // Checkout (card held, charged only on the owner's approval) and the same admin page.
 //
-// PRICES ARE THE OWNER'S (approved 2026-12-07, "Approve as proposed"): change one only
+// PRICES ARE THE OWNER'S (approved 2026-12-07, cut 2026-12-18 to the rate rule below): change one only
 // on his word. `packagesOn()` is the one off switch (ADVERTISE_PACKAGES=off): the pages
 // then show the tiers without a price and take an enquiry instead.
 //
@@ -58,7 +58,7 @@ export const TIER_INFO: Record<Tier, TierInfo> = {
 };
 
 /** The sites an ad can be bought for. Keys match lib/sister-alerts/sites.ts where the site is a sister. */
-export type AdSiteKey = "dex" | "mtg" | "rift" | "op" | "tcgprices" | "ygo" | "lorcana" | "gundam" | "cyberpunk";
+export type AdSiteKey = "dex" | "mtg" | "rift" | "op" | "tcgprices" | "ygo" | "lorcana" | "gundam" | "cyberpunk" | "swu" | "fab";
 
 export interface AdSite {
   key: AdSiteKey;
@@ -86,6 +86,10 @@ export const AD_SITES: AdSite[] = [
   { key: "lorcana", name: "Lorcana Compare", url: "https://lorcanacompare.com", game: "Disney Lorcana", accent: "#6d28d9", visits: 3_975, pageViews: 8_900, buyClicks: 651 },
   { key: "gundam", name: "Gundam Compare", url: "https://gundamcompare.com", game: "Gundam Card Game and Gunpla", accent: "#1d4ed8", visits: 2_776, pageViews: 4_717, buyClicks: 209 },
   { key: "cyberpunk", name: "Cyberpunk Compare", url: "https://cyberpunkcompare.com", game: "Cyberpunk TCG", accent: "#0891b2", visits: 2_649, pageViews: 9_082, buyClicks: 510 },
+  // Launched 2026-12-18 with no audience yet: 0 until a month of Vercel Web Analytics exists, so no page or price ever claims
+  // visitors they have not had. They sit in the smaller-games group, whose price the rule sets on the group's visits.
+  { key: "swu", name: "SWUCompare", url: "https://swucompare.com", game: "Star Wars: Unlimited sealed", accent: "#c8372d", visits: 0, pageViews: 0, buyClicks: 0 },
+  { key: "fab", name: "FabCompare", url: "https://www.fabcompare.app", game: "Flesh and Blood sealed", accent: "#9e2235", visits: 0, pageViews: 0, buyClicks: 0 },
 ];
 
 export function adSite(key: string): AdSite | null {
@@ -99,7 +103,7 @@ export function adSiteForOrigin(origin: string | null): AdSite | null {
     const u = new URL(origin);
     if (u.protocol !== "https:" || u.port) return null;
     const bare = u.hostname.toLowerCase().replace(/^www\./, "");
-    return AD_SITES.find((s) => new URL(s.url).hostname === bare) ?? null;
+    return AD_SITES.find((s) => new URL(s.url).hostname.replace(/^www\./, "") === bare) ?? null;
   } catch {
     return null;
   }
@@ -117,7 +121,8 @@ export function adCorsHeaders(origin: string | null): Record<string, string> {
   };
 }
 
-/** What a company buys: one site, the five smaller games together, or all nine. */
+/** What a company buys: one site, the smaller games together, or every card site. The keys "small5" and "all9" are kept from
+ * when there were five and nine (stored orders carry them); the groups grew to seven and eleven on 2026-12-18 (SWU, FaB). */
 export type ScopeKey = "dex" | "mtg" | "rift" | "op" | "small5" | "all9";
 
 export interface Scope {
@@ -128,22 +133,42 @@ export interface Scope {
   price: Record<Tier, number>;
 }
 
-const SMALL5: AdSiteKey[] = ["tcgprices", "ygo", "lorcana", "gundam", "cyberpunk"];
+// THE RATE RULE (owner, 2026-12-18: "we're charging way too expensive right now for stores ... around $50 ... per month
+// ... we can make things dynamic"). Bronze is US$1.50 per 1,000 monthly visits to the site (AD_SITES), rounded to the
+// nearest price ending in 9, never under US$19; Silver is 2 x Bronze + 1 and Gold 3 x Bronze + 2. A group of sites is the
+// rule on its combined visits; all nine take 40% off. So the table follows the audience: refresh AD_SITES when a site's
+// visits move by a quarter and re-derive (rulePrice, tests/advertise-packages.test.ts). Stores also have a pay-on-results
+// route (their own affiliate programme instead of a fee), arranged by hand.
+export const RATE_PER_1000_VISITS_CENTS = 150;
+export const MIN_BRONZE_CENTS = 1_900;
+export const ALL9_DISCOUNT = 0.4;
+/** Nearest whole price ending in 9 dollars (48.8 -> 49, 18.4 -> 19), floored at US$19. */
+export function endIn9(cents: number): number {
+  const d = Math.max(MIN_BRONZE_CENTS / 100, 10 * Math.round((cents / 100 + 1) / 10) - 1);
+  return d * 100;
+}
+/** The three tier prices the rule gives a monthly audience. */
+export function rulePrice(visits: number, discount = 0): Record<Tier, number> {
+  const bronze = endIn9((visits / 1000) * RATE_PER_1000_VISITS_CENTS * (1 - discount));
+  return { bronze, silver: 2 * bronze + 100, gold: 3 * bronze + 200 };
+}
+
+const SMALL5: AdSiteKey[] = ["tcgprices", "ygo", "lorcana", "gundam", "cyberpunk", "swu", "fab"];
 
 export const SCOPES: Scope[] = [
-  { key: "dex", name: "DexCompare", sites: ["dex"], price: { bronze: 14_900, silver: 29_900, gold: 49_900 } },
-  { key: "mtg", name: "MTG Compare", sites: ["mtg"], price: { bronze: 9_900, silver: 19_900, gold: 34_900 } },
-  { key: "rift", name: "RiftCompare", sites: ["rift"], price: { bronze: 7_900, silver: 14_900, gold: 24_900 } },
-  { key: "op", name: "OP Compare", sites: ["op"], price: { bronze: 4_900, silver: 9_900, gold: 14_900 } },
-  { key: "small5", name: "Five more games (TCG Prices, YGO, Lorcana, Gundam, Cyberpunk)", sites: SMALL5, price: { bronze: 7_900, silver: 14_900, gold: 24_900 } },
-  { key: "all9", name: "All nine card sites", sites: AD_SITES.map((s) => s.key), price: { bronze: 34_900, silver: 69_900, gold: 119_900 } },
+  { key: "dex", name: "DexCompare", sites: ["dex"], price: { bronze: 4_900, silver: 9_900, gold: 14_900 } },
+  { key: "mtg", name: "MTG Compare", sites: ["mtg"], price: { bronze: 4_900, silver: 9_900, gold: 14_900 } },
+  { key: "rift", name: "RiftCompare", sites: ["rift"], price: { bronze: 1_900, silver: 3_900, gold: 5_900 } },
+  { key: "op", name: "OP Compare", sites: ["op"], price: { bronze: 1_900, silver: 3_900, gold: 5_900 } },
+  { key: "small5", name: "Seven smaller games (TCG Prices, YGO, Lorcana, Gundam, Cyberpunk, Star Wars: Unlimited, Flesh and Blood)", sites: SMALL5, price: { bronze: 2_900, silver: 5_900, gold: 8_900 } },
+  { key: "all9", name: "All eleven card sites", sites: AD_SITES.map((s) => s.key), price: { bronze: 9_900, silver: 19_900, gold: 29_900 } },
 ];
 
 export function scope(key: string): Scope | null {
   return SCOPES.find((s) => s.key === key) ?? null;
 }
 
-/** The scopes a company on `site` can buy: that site's own (or the five-game group it belongs to), then all nine. */
+/** The scopes a company on `site` can buy: that site's own (or the smaller-games group it belongs to), then every card site. */
 export function scopesFor(site: AdSiteKey): Scope[] {
   return SCOPES.filter((s) => s.key !== "all9" && s.sites.includes(site)).concat(SCOPES.filter((s) => s.key === "all9"));
 }
@@ -289,8 +314,12 @@ export function faq(siteName: string, priced: boolean): { q: string; a: string }
     {
       q: "How much does it cost?",
       a: priced
-        ? "Each package is a fixed price for four weeks, shown in the table on this page, set by how many people use each site. There is no auction, no minimum spend beyond the package and no automatic renewal. A single featured listing is US$100 a week."
-        : "Each package is a fixed price for four weeks, set by how many people use each site, with no auction and no automatic renewal. Send the form and we reply with the rate card within two working days. A single featured listing is US$100 a week.",
+        ? "Each package is a fixed price for four weeks, shown in the table on this page, set by how many people use each site (US$1.50 per 1,000 monthly visits for Bronze), so a small site costs less and the price follows the audience. There is no auction, no minimum spend beyond the package and no automatic renewal. A single featured listing is US$19 a week."
+        : "Each package is a fixed price for four weeks, set by how many people use each site, with no auction and no automatic renewal. Send the form and we reply with the rate card within two working days. A single featured listing is US$19 a week.",
+    },
+    {
+      q: "Can a card shop pay on results instead?",
+      a: "Yes. A shop we list can run its Store spotlight on commission through its own affiliate programme instead of a fee: you only pay when our visitors buy. Mention it in the form or reply to any of our emails and we set it up by hand. Shops can also take a flat Store spotlight at US$49 for four weeks, the first four weeks free.",
     },
     {
       q: "Can an ad change the price comparison?",

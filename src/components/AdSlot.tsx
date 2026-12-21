@@ -179,7 +179,7 @@ export function AdSlot({
   const showRealUnit = canServeUnit && near;
 
   return (
-    <div ref={ref} data-ad="" className={`relative overflow-hidden ${className ?? ""}`} style={{ height }}>
+    <div ref={ref} data-ad="adsense" className={`relative overflow-hidden ${className ?? ""}`} style={{ height }}>
       {showRealUnit ? (
         <>
           {/* Google requires ad units to be distinguishable from content. */}

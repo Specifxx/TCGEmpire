@@ -23,6 +23,11 @@ export const GIVEAWAY_EMAIL_DEFAULT_BATCH = 280;
 export const GIVEAWAY_EMAIL_STARTS = Date.UTC(2026, 11, 22);
 export const GIVEAWAY_EMAIL_ENDS = Date.UTC(2027, 0, 8);
 
+// The hub link carries its own invite (made 20 Dec by discord-hub-stats.yml make_invite), so the Discord agent's weekly read
+// counts joins from this email apart from the giveaway panel's and the other emails'.
+export const GIVEAWAY_EMAIL_DISCORD = "https://discord.gg/CJXwV4xqaw";
+const DISCORD_LINE = "Join our Discord deal hub, TCG Deals & Restocks, and type /giveaway there for your Discord bonus:";
+
 const UTM = `utm_source=email&utm_medium=email&utm_campaign=${GIVEAWAY_EMAIL_CAMPAIGN}`;
 
 interface OpenRow {
@@ -66,13 +71,14 @@ export function buildGiveawayEmail(displayName: string): GiveawayEmailContent {
   const heading = "Three card giveaways are open";
   const proof =
     "In December we drew six giveaways (Riftbound, Pokémon, Magic, Yu-Gi-Oh!, One Piece and TCG Prices) from a public random number anyone can check, and every winner who has claimed has had their prize posted at our cost. Names stay private unless the winner chose to show theirs.";
-  const ladder = "Everyone starts with a free ticket. Check in each day, follow us on Instagram, join our Discord, invite a friend or share the giveaway to earn more. Premium multiplies your tickets, but you never need it: a free claim reaches the same number.";
+  const ladder = "Everyone starts with a free ticket. Check in each day, follow us on Instagram, join our Discord, invite a friend (100 tickets each) or share the giveaway on Instagram (100) to earn more. When enough people enter, everyone gets bonus tickets: +20 at 100 entrants, up to +200 at 1,000. Premium multiplies your tickets, but you never need it: a free claim reaches the same number.";
   const inner = [
     p(escapeHtml(greeting), "8px 32px 4px"),
     p(escapeHtml(proof)),
     p("<strong>Open now, free to enter, closing " + escapeHtml(closes) + "</strong>:"),
     p(`<ul style="margin:0;padding-left:18px">${rows.map((r) => `<li>${escapeHtml(r.game)}: <a href="${r.url}" style="color:#5fd393">${escapeHtml(r.prize)}</a>${r.value ? ` (${escapeHtml(r.value)})` : ""}</li>`).join("")}</ul>`),
     p(escapeHtml(ladder)),
+    p(`${escapeHtml(DISCORD_LINE)} <a href="${GIVEAWAY_EMAIL_DISCORD}" style="color:#5fd393">join the Discord</a>`),
     p(`<a href="${winnersUrl}" style="color:#5fd393">See the December draws and their public proof</a>`, "4px 32px 24px"),
   ].join("\n");
   const text = [
@@ -84,6 +90,8 @@ export function buildGiveawayEmail(displayName: string): GiveawayEmailContent {
     ...rows.map((r) => `- ${r.game}: ${r.prize}${r.value ? ` (${r.value})` : ""} ${r.url}`),
     "",
     ladder,
+    "",
+    `${DISCORD_LINE} ${GIVEAWAY_EMAIL_DISCORD}`,
     "",
     `The December draws and their public proof: ${winnersUrl}`,
   ].join("\n");

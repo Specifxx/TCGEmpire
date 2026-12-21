@@ -8,6 +8,8 @@ import { earningsHealth, loadEarnings } from "@/lib/earnings/sources";
 import { costsHealth, loadCosts } from "@/lib/earnings/costs";
 import { loadReportedClicks, networkClicksHealth } from "@/lib/earnings/network-clicks";
 import { dayIn } from "@/lib/earnings/core";
+import { experimentCuts, loadExperiments } from "@/lib/earnings/experiments";
+import { analyticsBudgetState } from "@/lib/analytics/vercel-budget";
 import { EARNINGS_MARKER, EARNINGS_UNAVAILABLE, earningsDigest, fillEarnings } from "@/lib/earnings/digest";
 
 export const dynamic = "force-dynamic";
@@ -48,7 +50,14 @@ async function handleGET(req: Request) {
       .catch(() => undefined),
     new Promise<undefined>((r) => setTimeout(() => r(undefined), 20_000)),
   ]);
-  return NextResponse.json({ ...(await siteSelfReport(process.env, { storePlanSubscriptions })), earnings });
+  // The A/B programme's cut rule (owner, 2026-12-20; lib/earnings/experiments.ts): every running test whose variant is
+  // significantly losing a money metric on the last stored read (refreshed every three hours). Test ids and percentages only.
+  const abCuts = await loadExperiments()
+    .then((d) => experimentCuts(d, new Date().toISOString().slice(0, 10)))
+    .catch(() => undefined);
+  // The Web Analytics budget (lib/analytics/vercel-budget.ts): counts and times only.
+  const analytics = await analyticsBudgetState().catch(() => undefined);
+  return NextResponse.json({ ...(await siteSelfReport(process.env, { storePlanSubscriptions })), earnings, analytics, abCuts });
 }
 
 const MAX_BODY = 300_000;

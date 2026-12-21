@@ -123,6 +123,8 @@ export const SHIPPING_OVERRIDES: Record<string, ShippingOverride> = {
   // The Card Hive (added 2026-10-30) is a Firebase shop the Shopify cart probe
   // cannot read. Its page bundle's own checkout rules: Royal Mail Tracked 48,
   // £2.90 as a large letter up to 10 singles, UK addresses only.
+  // Card Critter (added 2026-12-18) is read from its Google Merchant feed; its storefront is not Shopify, so no cart probe.
+  cardcritter: { status: "unmeasured", note: "Not cart-probed (read from its Google Merchant feed, not Shopify); the feed states A$2.50 postage in Australia" },
   thecardhive: { status: "unmeasured", note: "Not cart-probed (a Firebase shop, not Shopify); its checkout charges Royal Mail Tracked 48 from £2.90, UK addresses only" },
   // ── Stores that do not post (at all, or to this market) ──
   // Each re-probed 2026-09-25 (every cart empty at New York, San Francisco,

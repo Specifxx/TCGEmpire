@@ -21,7 +21,7 @@ import { PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS } from "./trial-config";
 import { DECK_WATCH_LIMIT, PLUS_TARGET_ALERT_LIMIT, SEALED_CHECK_CADENCE, SEALED_WATCH_LIMIT_PLUS } from "./alert-limits";
 
 import { formatMoney } from "./format";
-import { impactUrl, plainEbayUrl } from "./affiliate";
+import { emailBuyUrl, impactUrl } from "./affiliate";
 import { cyberBannerState, cyberBannerText } from "./tcgplayer-cyber";
 import { currencyOf, type Country } from "./country";
 import { issueNoun } from "./price-report";
@@ -86,7 +86,7 @@ export interface SendEmailExtras {
 // (/admin/premium-offer). Only that campaign is let through; the newsletter, digests, welcome, release-day,
 // win-back and checkout-recovery mail stay off (DECISIONS.md, 2026-11-22). It keeps its opt-out link,
 // List-Unsubscribe headers and the announcement opt-out list.
-export type MarketingCampaign = "premium-offer" | "watch-recap" | "premium-gift-pass" | "weekly-drop" | "premium-rise" | "watch-starter" | "checkout-recovery" | "xmas-last-week" | "giveaway-open";
+export type MarketingCampaign = "premium-offer" | "watch-recap" | "premium-gift-pass" | "weekly-drop" | "premium-rise" | "watch-starter" | "checkout-recovery" | "xmas-last-week" | "giveaway-open" | "popups-off";
 // Bill, 2026-11-22 (decision card): "Yes, send it" for the one-off watchlist recap to dormant accounts.
 // Bill, 2026-11-27: "send like batches separately per website to all of these registered users who aren't premium … give them
 // like a 3-day pass" (lib/premium-gift-pass.ts; it stops sending by itself on 1 Dec 2026).
@@ -97,7 +97,7 @@ export type MarketingCampaign = "premium-offer" | "watch-recap" | "premium-gift-
 // "Pick one to watch" email to accounts that set up nothing (lib/watch-starter.ts, one per account, ever).
 // 2026-12-15 (Premium growth plan, action A20; Bill's 2026-12-05 okay to email users): the one-time "your checkout is still
 // waiting" note to a signed-in RiftCompare member who opened Stripe checkout and left (12 of 23 checkouts in 60 days expired).
-export const MARKETING_ALLOWED: ReadonlySet<MarketingCampaign> = new Set(["premium-offer", "watch-recap", "premium-gift-pass", "weekly-drop", "premium-rise", "watch-starter", "checkout-recovery", "xmas-last-week", "giveaway-open"]);
+export const MARKETING_ALLOWED: ReadonlySet<MarketingCampaign> = new Set(["premium-offer", "watch-recap", "premium-gift-pass", "weekly-drop", "premium-rise", "watch-starter", "checkout-recovery", "xmas-last-week", "giveaway-open", "popups-off"]);
 
 // Bill, 2026-11-09: email is for accounts, billing and the alerts people asked for. Every promotional,
 // news or announcement send passes `marketing: true` and is refused here, whichever provider carries it.
@@ -628,11 +628,11 @@ function actionItems(item: PriceDropItem): { label: string; url: string }[] {
 
 // One store, with its Buy button. Inline-blocks, so the button drops under the
 // line on a narrow screen instead of pushing the email wider.
-function storeBlock(store: AlertStore, currency: string): string {
+function storeBlock(store: AlertStore, currency: string, ourPage: string): string {
   return `
       <div style="margin-top:6px;padding:8px 10px;background:#0f1622;border:1px solid #233047;border-radius:10px">
         <div style="display:inline-block;vertical-align:middle;max-width:100%;margin:2px 8px 2px 0;font-size:13px;line-height:1.5;color:#b8c0cc"><strong style="color:#fff">${escapeHtml(store.name)}</strong> · ${escapeHtml(storePriceText(store, currency))}</div>
-        <a href="${escapeHtml(plainEbayUrl(store.url))}" style="display:inline-block;vertical-align:middle;margin:2px 0;background:#1ea65c;color:#0b0e14;font-size:13px;font-weight:700;text-decoration:none;padding:6px 14px;border-radius:8px">Buy</a>
+        <a href="${escapeHtml(emailBuyUrl(store.url, ourPage))}" style="display:inline-block;vertical-align:middle;margin:2px 0;background:#1ea65c;color:#0b0e14;font-size:13px;font-weight:700;text-decoration:none;padding:6px 14px;border-radius:8px">Buy</a>
       </div>`;
 }
 
@@ -640,7 +640,7 @@ function storeBlock(store: AlertStore, currency: string): string {
 export function dropRow(item: PriceDropItem, campaign: string = alertCampaign(item.kind)): string {
   const cur = item.currency;
   const head = alertHeadline(item);
-  const stores = item.stores.slice(0, 3).map((s) => storeBlock(s, cur)).join("");
+  const stores = item.stores.slice(0, 3).map((s) => storeBlock(s, cur, marketCardLink(item, campaign))).join("");
   const actions = actionItems(item)
     .map((x) => `<a href="${escapeHtml(x.url)}" style="color:#9aa4b2;text-decoration:underline">${escapeHtml(x.label)}</a>`)
     .join(" &nbsp;·&nbsp; ");
@@ -668,7 +668,7 @@ export function alertRowText(item: PriceDropItem, campaign: string = alertCampai
     `  ${alertHeadline(item).text}`,
     `  ${watchingSinceText(item)}`,
   ];
-  for (const s of item.stores.slice(0, 3)) lines.push(`  - ${s.name}: ${storePriceText(s, item.currency)}`, `    Buy: ${plainEbayUrl(s.url)}`);
+  for (const s of item.stores.slice(0, 3)) lines.push(`  - ${s.name}: ${storePriceText(s, item.currency)}`, `    Buy: ${emailBuyUrl(s.url, marketCardLink(item, campaign))}`);
   lines.push(`  Checked ${checkedLabel(item.checkedAt, item.market)}. Prices move, so confirm at the store.`);
   lines.push(`  Compare every store: ${marketCardLink(item, campaign)}`);
   for (const a of actionItems(item)) lines.push(`  ${a.label}: ${a.url}`);
@@ -2133,6 +2133,12 @@ export async function sendXmasLastWeekEmail(to: string, subject: string, heading
 // emailing users on 2026-12-05 and asked for giveaway marketing with the winners on 2026-12-16). Announcement footer and opt-out.
 export async function sendGiveawayOpenEmail(to: string, subject: string, heading: string, inner: string, text: string, unsubUrl: string): Promise<boolean> {
   return sendEmailBrevo(to, subject, emailShell(heading, inner, announcementFooter(unsubUrl)), { text, marketing: true, campaign: "giveaway-open", unsubUrl });
+}
+
+// One-off "we tried pop-up ads and switched them off" note (lib/popups-off-email.ts builds the content; Bill, 2026-12-20; emailing
+// users okayed 2026-12-05). Announcement footer and opt-out, like the other one-offs.
+export async function sendPopupsOffEmail(to: string, subject: string, heading: string, inner: string, text: string, unsubUrl: string): Promise<boolean> {
+  return sendEmailBrevo(to, subject, emailShell(heading, inner, announcementFooter(unsubUrl)), { text, marketing: true, campaign: "popups-off", unsubUrl });
 }
 
 export async function sendPremiumRiseEmail(to: string, opts: PremiumRiseEmailOpts): Promise<boolean> {

@@ -393,13 +393,13 @@ export const CHECKIN_POINTS = 5;
  * value" of being a member (ENTRY_POINTS = 10, the base): 50, from the rounds that opened 15 Dec 2026. The December 2026 rounds keep
  * their published 25 (DEC_WEIGHTS), so their draws can always be re-checked.
  */
-export const REFERRAL_POINTS = 50;
+export const REFERRAL_POINTS = 100;
 /**
  * A "star" friend (owner, 2026-11-22: "if you refer someone and they sign up to premium, then you will get 100 points"): a referred
  * friend who takes Premium, OR who checks in on STAR_FRIEND_CHECKINS days of the same giveaway. The free route is what keeps the
  * draw "no purchase necessary": a friend's purchase never earns more than a friend's free activity can.
  */
-export const STAR_REFERRAL_POINTS = 100;
+export const STAR_REFERRAL_POINTS = 200;
 export const STAR_FRIEND_CHECKINS = 3;
 /**
  * TCG Prices' launch (2026-11-26): points for opening the collection app from the home screen, once per entrant, for the first
@@ -407,7 +407,9 @@ export const STAR_FRIEND_CHECKINS = 3;
  */
 export const APP_POINTS = 25;
 export const APP_POINTS_CAP = 500;
-export const MAX_REFERRALS = 10;
+export const MAX_REFERRALS = 20;
+/** The 15 Dec 2026 rounds were published with a cap of ten friends; the 18 Dec boost (owner: "reward people even more for sharing") lifts it to MAX_REFERRALS for open rounds only. */
+export const DEC_MAX_REFERRALS = 10;
 /**
  * Joined the Discord hub (owner, 2026-12-07: "joining the discord server gives you more entries into the giveaway"). Once per entrant
  * per round, proved by Discord itself: the member runs /giveaway INSIDE the hub, Discord signs that interaction, and the bot answers
@@ -428,16 +430,16 @@ export const DISCORD_HUB_INVITE = "https://discord.gg/cdJEpmuTW2";
 // - A post on the entrant's own blog, site or forum: LINK_POINTS once. The link to us must be rel="nofollow", "sponsored" or "ugc"
 //   (owner's tap, 2026-12-10): a rewarded link is a paid link to Google, and a followed one breaks its spam policy.
 // - Never Reddit (subreddit rules; we are banned in some), never a purchase, never tagging friends, never a copied post.
-export const SHARE_POINTS = 20;
+export const SHARE_POINTS = 30;
 export const MAX_SHARES = 3;
-export const LINK_POINTS = 50;
+export const LINK_POINTS = 100;
 /**
  * A post or reel on the entrant's own Instagram about the giveaway (owner, 2026-12-15: "sharing our page on your Instagram ... 6 times
  * the value"): 60 instead of SHARE_POINTS. Instagram hides posts from a plain read, so it is taken on trust and the winner's post is
  * checked by hand before the prize is posted (as every unreadable social post already was). Only a post or reel link counts: a story
  * is gone in a day, so nobody could ever check it.
  */
-export const IG_SHARE_POINTS = 60;
+export const IG_SHARE_POINTS = 100;
 /**
  * Following @tcgprices.app on Instagram (owner, 2026-12-15: "following us on Instagram gives you 2 times the value"): 20, once a round.
  * Instagram gives no way to read who follows an account, so this is honest self-attestation: the entrant types their handle, one handle
@@ -467,8 +469,10 @@ export interface RoundWeights {
   maxShares: number;
   siteLink: number;
   bonus: number;
+  /** Most friends that score. */
+  maxReferrals: number;
 }
-export const DEC_WEIGHTS: RoundWeights = { entry: 10, checkinMax: 5, igFollow: 0, discord: 25, referral: 25, starReferral: 100, igShare: 20, social: 20, maxShares: 3, siteLink: 50, bonus: 40 };
+export const DEC_WEIGHTS: RoundWeights = { entry: 10, checkinMax: 5, igFollow: 0, discord: 25, referral: 25, starReferral: 100, igShare: 20, social: 20, maxShares: 3, siteLink: 50, bonus: 40, maxReferrals: DEC_MAX_REFERRALS };
 export const ROUND_WEIGHTS: RoundWeights = {
   entry: ENTRY_POINTS,
   checkinMax: 10,
@@ -481,12 +485,45 @@ export const ROUND_WEIGHTS: RoundWeights = {
   maxShares: MAX_SHARES,
   siteLink: LINK_POINTS,
   bonus: BONUS_POINTS,
+  maxReferrals: MAX_REFERRALS,
 };
 /** A round's weights: December 2026's for the rounds that opened before 15 Dec 2026 (Sydney), the current ones after. */
 export function weightsOf(g: Pick<Giveaway, "opensAt" | "bonusPoints">): RoundWeights {
   const w = Date.parse(g.opensAt) < Date.parse(BONUS_190_FROM) ? DEC_WEIGHTS : ROUND_WEIGHTS;
   return { ...w, bonus: g.bonusPoints ?? w.bonus };
 }
+/**
+ * CROWD UNLOCKS (owner, 2026-12-18: "reward people even more for sharing it, and have more rewards"): once a round has this many
+ * entrants, EVERY entrant gets the listed tickets on top, so each friend an entrant brings makes the whole room richer. Tickets
+ * are free (no prize is added, so no spend). Cumulative; rounds still open at CROWD_FROM (the Feb 2027 ones), a drawn round never changes.
+ */
+export const CROWD_FROM = "2026-12-18T00:00:00Z";
+export const CROWD_STEPS: { entrants: number; tickets: number }[] = [
+  { entrants: 100, tickets: 20 },
+  { entrants: 250, tickets: 30 },
+  { entrants: 500, tickets: 50 },
+  { entrants: 1000, tickets: 100 },
+];
+export function crowdBonus(entrants: number): number {
+  return CROWD_STEPS.filter((s) => entrants >= s.entrants).reduce((a, s) => a + s.tickets, 0);
+}
+/** The next unlock above `entrants`, or null. */
+export function nextCrowdStep(entrants: number): { entrants: number; tickets: number } | null {
+  return CROWD_STEPS.find((s) => entrants < s.entrants) ?? null;
+}
+
+/**
+ * ONE-TIME TASKS (owner, 2026-12-19: "more channels to give people giveaway points", only things that need nobody's help): a finished
+ * profile (all five profile-extras parts) and a collection of at least TASK_COLLECTION_MIN different cards are each worth TASK_POINTS,
+ * once per round, read from the account as it stands at the draw (like a price watch). Rounds opening from BONUS_190_FROM only. They are
+ * counted in the "community" points. A price alert already gives the free bonus, so it is not a task.
+ */
+export const TASK_POINTS = 20;
+export const TASK_COLLECTION_MIN = 5;
+export function taskPoints(t: { profileDone: boolean; collectionCards: number }): number {
+  return (t.profileDone ? TASK_POINTS : 0) + (t.collectionCards >= TASK_COLLECTION_MIN ? TASK_POINTS : 0);
+}
+
 /** The multiple of the base a weight is ("×5"), for the "how to earn" ladder. */
 export function multiple(points: number, w: Pick<RoundWeights, "entry"> = ROUND_WEIGHTS): number {
   return Math.round((points / w.entry) * 10) / 10;
@@ -625,6 +662,8 @@ export interface PointsInput {
   igFollow?: boolean;
   /** The round's weights (weightsOf); the current ones when absent. */
   weights?: RoundWeights;
+  /** The round's crowd bonus (crowdBonus): tickets every entrant gets once enough people have entered. */
+  crowd?: number;
 }
 
 export interface Points {
@@ -644,6 +683,8 @@ export interface Points {
   share: number;
   /** Instagram follow (IG_FOLLOW_POINTS), or 0. */
   igFollow: number;
+  /** Crowd bonus tickets (crowdBonus), or 0. */
+  crowd: number;
   /** Friends counted (after the cap). */
   referralsCounted: number;
   /** Of those, star friends (Premium or active). */
@@ -653,7 +694,7 @@ export interface Points {
 
 export function entryPoints(p: PointsInput): Points {
   const bonusVia: BonusVia | null = p.premium ? "premium" : p.watches > 0 ? "watch" : p.bonusClaimed ? "claim" : null;
-  const referralsCounted = Math.max(0, Math.min(MAX_REFERRALS, Math.floor(p.referrals ?? 0)));
+  const referralsCounted = Math.max(0, Math.min((p.weights ?? ROUND_WEIGHTS).maxReferrals, Math.floor(p.referrals ?? 0)));
   const checkins = Math.max(0, Math.floor(p.checkins));
   const w = p.weights ?? ROUND_WEIGHTS;
   const entry = w.entry;
@@ -667,7 +708,8 @@ export function entryPoints(p: PointsInput): Points {
   const discord = p.discord ? w.discord : 0;
   const share = Math.max(0, Math.floor(p.shares ?? 0));
   const igFollow = p.igFollow ? w.igFollow : 0;
-  return { points: entry + bonus + checkin + referral + contribution + app + discord + share + igFollow, entry, bonus, bonusVia, checkin, referral, contribution, app, discord, share, igFollow, referralsCounted, starCounted, reason: bonusVia ?? "base" };
+  const crowd = Math.max(0, Math.floor(p.crowd ?? 0));
+  return { points: entry + bonus + checkin + referral + contribution + app + discord + share + igFollow + crowd, crowd, entry, bonus, bonusVia, checkin, referral, contribution, app, discord, share, igFollow, referralsCounted, starCounted, reason: bonusVia ?? "base" };
 }
 
 // ---------------------------------------------------------------------------------------------------------------

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { loadPlacements, placementLines } from "@/lib/earnings/placements";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
@@ -28,7 +29,8 @@ import { EARNINGS_SINCE, loadEarnings } from "@/lib/earnings/sources";
 import { loadCosts } from "@/lib/earnings/costs";
 import { siteLedger } from "@/lib/earnings/sites";
 import { clickerRatios, fmtPer100 } from "@/lib/earnings/clickers";
-import { loadBuyClickCounts } from "@/lib/analytics/vercel";
+import { loadBuyClickCounts, loadWrapCounts } from "@/lib/analytics/vercel";
+import { wrapBreakdown } from "@/lib/earnings/shared-links";
 import { buyClicksBySite } from "@/lib/hq/weekly-email";
 import { AD_STATS_KEY, ATTRIBUTION_DAYS, adTestRows, type AdStats } from "@/lib/earnings/ad-tests";
 import {
@@ -103,7 +105,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
 
   const range: RangeKey = isRangeKey(searchParams.range) ? searchParams.range : "30d";
   const display = (DISPLAY as readonly string[]).includes(String(searchParams.cur)) ? String(searchParams.cur) : "AUD"; // the owner's currency (2026-10-25)
-  const [sources, costs] = await Promise.all([loadEarnings(searchParams.fresh === "1"), loadCosts(searchParams.fresh === "1")]);
+  const [sources, costs, placements] = await Promise.all([loadEarnings(searchParams.fresh === "1"), loadCosts(searchParams.fresh === "1"), loadPlacements().catch(() => null)]);
   const today = dayIn(Date.now());
   const money = (c: number) => formatMoney(c, display);
   // The growth line (2026-10-28): per day, or as a running total.
@@ -210,6 +212,9 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
       const groups = tagBreakdown(s.tags!, range, today, display);
       return { s, groups, total: groups.reduce((n, g) => n + g.cents, 0) };
     });
+  // Shared links (2026-12-18, lib/earnings/shared-links.ts): orders whose sub id ends w<surface>, and the visits/copies Vercel counted.
+  const wrapRows = wrapBreakdown(sources.filter((s) => TAGGED.includes(s.key)), range, today, display);
+  const wrapCounts = await loadWrapCounts(rangeStart(range, today) ?? EARNINGS_SINCE, today).catch(() => null);
   // Checking a total against the network's own dashboard (2026-10-25): the exact
   // days this range covers, and each source's pieces in the network's currency.
   const spanFrom = rangeStart(range, today) ?? EARNINGS_SINCE;
@@ -360,6 +365,20 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
         </div>
       </div>
 
+      {/* The placement table (lib/earnings/placements.ts, boxes and cases plan W1, 2026-12-18): views, buy clicks, click rate. */}
+      {placementLines(placements, today).length > 0 && (
+        <section className="card-surface mt-4 rounded-2xl border border-ink-700 p-4" data-placements>
+          <div className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Placements: views, buy clicks, click rate</div>
+          <div className="mt-2 space-y-1 text-sm text-slate-300">
+            {placementLines(placements, today).map((l) => (
+              <p key={l} className={l.startsWith("  ") ? "pl-4 text-slate-400" : l.startsWith("RED ") ? "text-red-400" : undefined}>
+                {l.trim()}
+              </p>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* The growth line: the same buckets as the columns */}
       <section className="card-surface mt-4 rounded-2xl border border-ink-700 p-4" data-earnings-line>
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -497,6 +516,36 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
           )}
         </section>
       ))}
+      <section className="card-surface mt-4 rounded-2xl border border-ink-700 p-4" data-shared-links>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-sm font-extrabold text-white">Shared links · {RANGES.find((r) => r.key === range)!.label}</h2>
+          <span className="text-xs text-slate-400">
+            Links people shared through TCG Prices&apos; share tool, the hub bot&apos;s /wrap or a copy button. They open our page; orders are buy clicks that visit made.
+          </span>
+        </div>
+        <p className="mt-2 text-sm text-slate-300">
+          {wrapCounts?.status === "ok" ? `${wrapCounts.visits} visits from shared links · ${wrapCounts.copies} links copied in the tool` : "Visits and copies: Vercel Analytics not connected."}
+        </p>
+        {wrapRows.length ? (
+          <table className="mt-3 w-full text-sm">
+            <thead className="text-left text-xs text-slate-400">
+              <tr><th className="py-1">Where it was shared</th><th className="py-1 text-right">Orders</th><th className="py-1 text-right">Earned</th><th className="py-1 text-right">By network</th></tr>
+            </thead>
+            <tbody className="divide-y divide-ink-800">
+              {wrapRows.map((r) => (
+                <tr key={r.surface}>
+                  <td className="py-1.5">{r.label}</td>
+                  <td className="py-1.5 text-right tabular-nums">{r.sales}</td>
+                  <td className="py-1.5 text-right tabular-nums">{formatMoney(r.cents, display)}</td>
+                  <td className="py-1.5 text-right text-xs text-slate-400">{Object.entries(r.byNetwork).map(([k, n]) => `${k} ${n}`).join(" · ")}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <p className="mt-2 text-xs text-slate-500">No orders from shared links in this range yet.</p>
+        )}
+      </section>
       {/* Every site: what it earned, what its Vercel project cost, and the difference */}
       {/* Ad tests (2026-11-14): did each paid ad earn back what it cost? lib/earnings/ad-tests.ts */}
       <details className="card-surface mt-4 rounded-2xl border border-ink-700 p-4 group" data-ad-tests>

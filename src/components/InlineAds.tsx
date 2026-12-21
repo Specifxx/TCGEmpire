@@ -56,7 +56,7 @@ export const BANNER_H = 280;
 
 function Banner({ brand, headline, cta, ctaHref, ctaRetailer, tiles, retailer, note, pageType, country }: { brand: string; headline: string; cta: string; ctaHref: string; ctaRetailer: string; tiles: Tile[]; retailer: string; note: string; pageType: string; country: ReturnType<typeof useCountry>["country"] }) {
   return (
-    <aside data-ad="" data-inline-ads="" aria-label={`Ad: ${headline}`} className="card-surface flex min-w-0 flex-col overflow-hidden p-3 sm:p-4" style={{ height: BANNER_H }}>
+    <aside data-ad="inline" data-inline-ads="" aria-label={`Ad: ${headline}`} className="card-surface flex min-w-0 flex-col overflow-hidden p-3 sm:p-4" style={{ height: BANNER_H }}>
       <div className="flex h-11 shrink-0 items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="flex items-center gap-2">
@@ -225,7 +225,7 @@ function PhoneTcgAds({ pageType, className = "", at }: { pageType: string; class
   if (!data) return <div className={box} style={{ height: PHONE_TCG_H }} aria-hidden="true" />;
   const pt = `phone-${pageType}`;
   return (
-    <aside data-ad="" aria-label="Ad: Riftbound sealed on TCGplayer" className={`${box} card-surface flex min-w-0 flex-col overflow-hidden p-3`} style={{ height: PHONE_TCG_H }}>
+    <aside data-ad="phone-tcg" aria-label="Ad: Riftbound sealed on TCGplayer" className={`${box} card-surface flex min-w-0 flex-col overflow-hidden p-3`} style={{ height: PHONE_TCG_H }}>
       <div className="flex h-10 shrink-0 items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="flex items-center gap-1.5">
@@ -263,7 +263,7 @@ function PhoneTopStrip({ tiles, pageType, className, country }: { tiles: Tile[] 
   if (!tiles) return <div className={box} style={{ height: PHONE_TOP_H }} aria-hidden="true" />;
   const pt = `phone-top-${pageType}`;
   return (
-    <aside data-ad="" aria-label="Ad: Riftbound sealed on TCGplayer" className={`${box} card-surface flex min-w-0 flex-col overflow-hidden p-2`} style={{ height: PHONE_TOP_H }}>
+    <aside data-ad="phone-top" aria-label="Ad: Riftbound sealed on TCGplayer" className={`${box} card-surface flex min-w-0 flex-col overflow-hidden p-2`} style={{ height: PHONE_TOP_H }}>
       <div className="flex h-5 shrink-0 items-center justify-between gap-2">
         <p className="flex min-w-0 items-center gap-1.5">
           <span className="text-[10px] leading-3 text-slate-500">Ad</span>

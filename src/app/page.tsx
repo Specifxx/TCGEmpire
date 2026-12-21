@@ -19,6 +19,7 @@ import { HomeBoxShelf } from "@/components/home/HomeBoxShelf";
 import { getHomeShelves } from "@/lib/home-box-load";
 import { RIOT_DRAWINGS } from "@/lib/riot-drawings";
 import { EditorialHub } from "@/components/home/EditorialHub";
+import { HomeReads } from "@/components/home/HomeReads";
 import { HomePremiumBand } from "@/components/home/HomePremiumBand";
 import { PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS } from "@/lib/trial-config";
 import { COUNTRIES } from "@/lib/country";
@@ -364,6 +365,9 @@ export default async function HomePage() {
 
       {/* "Cheapest in the US now" (US buy-row A/B from 3 Dec, lib/us-row.ts): US visitors only, browser only, half of them. */}
       <UsCheapestRow pick={usRowPick} page="home" />
+
+      {/* The newest guides and posts with their photos, high on the page again (owner, 2026-12-20: "very easily accessible"). */}
+      <HomeReads />
 
       {/* The giveaway, right under the hero while it is open (owner, 2026-11-22: "we got to feature it on our homepage"). */}
       <GiveawayHomeBanner />

@@ -8,7 +8,7 @@
 // what is typed well-formed and safe to draw: https only, no credentials, no
 // private addresses, short text. The text is drawn as plain text, never HTML.
 
-export const WEEK_PRICE_CENTS = 10_000; // US$100 a week
+export const WEEK_PRICE_CENTS = 1_900; // US$19 a week (was US$100 until 2026-12-18)
 export const MIN_WEEKS = 1;
 export const MAX_WEEKS = 4;
 /** How many approved ads one site shows at once; later ones start when a slot frees. */

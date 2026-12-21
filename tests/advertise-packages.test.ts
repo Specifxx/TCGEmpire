@@ -1,17 +1,24 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { pageKind, tierNeeded, AD_SITES, SCOPES, TIERS, adCorsHeaders, adSiteForOrigin, audience, faq, packagePrice, packagesOn, roundDown, scopesCovering, scopesFor, tierAtLeast, usd, validateEnquiry } from "../src/lib/sister-ads/packages";
+import { pageKind, tierNeeded, AD_SITES, SCOPES, TIERS, adCorsHeaders, adSiteForOrigin, audience, faq, packagePrice, packagesOn, roundDown, rulePrice, endIn9, ALL9_DISCOUNT, scopesCovering, scopesFor, tierAtLeast, usd, validateEnquiry } from "../src/lib/sister-ads/packages";
 
-test("the prices are the ones the owner approved on 2026-12-07 (US cents for four weeks)", () => {
+test("the prices follow the 2026-12-18 rate rule (US cents for four weeks)", () => {
   const gold = Object.fromEntries(SCOPES.map((s) => [s.key, s.price.gold]));
-  assert.deepEqual(gold, { dex: 49_900, mtg: 34_900, rift: 24_900, op: 14_900, small5: 24_900, all9: 119_900 });
-  assert.equal(packagePrice("dex", "bronze"), 14_900);
-  assert.equal(packagePrice("all9", "silver"), 69_900);
+  assert.deepEqual(gold, { dex: 14_900, mtg: 14_900, rift: 5_900, op: 5_900, small5: 8_900, all9: 29_900 });
+  assert.equal(packagePrice("dex", "bronze"), 4_900);
+  assert.equal(packagePrice("all9", "silver"), 19_900);
   assert.equal(packagePrice("dex", "platinum"), null);
   assert.equal(packagePrice("nowhere", "gold"), null);
   for (const s of SCOPES) assert.ok(s.price.bronze < s.price.silver && s.price.silver < s.price.gold, s.key);
   assert.equal(usd(119_900), "US$1,199");
+});
+
+test("every scope's price is what the rate rule gives its audience, so a refresh of AD_SITES re-derives the table", () => {
+  assert.equal(endIn9(4_880), 4_900);
+  assert.equal(endIn9(1_840), 1_900);
+  assert.equal(endIn9(500), 1_900);
+  for (const s of SCOPES) assert.deepEqual(s.price, rulePrice(audience(s).visits, s.key === "all9" ? ALL9_DISCOUNT : 0), s.key);
 });
 
 test("all nine costs less than buying each part, and covers every site exactly once", () => {
@@ -23,6 +30,12 @@ test("all nine costs less than buying each part, and covers every site exactly o
 test("a site draws its own scope's ads and the all-nine ads, never another site's", () => {
   assert.deepEqual(scopesCovering("dex"), ["dex", "all9"]);
   assert.deepEqual(scopesCovering("ygo"), ["small5", "all9"]);
+  // SWUCompare and FabCompare (2026-12-18): the smaller-games group at its US$29/59/89, never a cheaper one-site price.
+  for (const k of ["swu", "fab"] as const) {
+    assert.deepEqual(scopesCovering(k), ["small5", "all9"], k);
+    assert.deepEqual(scopesFor(k).map((s) => s.key), ["small5", "all9"], k);
+  }
+  assert.deepEqual(SCOPES.find((s) => s.key === "small5")!.price, { bronze: 2_900, silver: 5_900, gold: 8_900 });
   assert.deepEqual(scopesCovering("scent"), []);
   assert.deepEqual(scopesFor("lorcana").map((s) => s.key), ["small5", "all9"]);
   assert.deepEqual(scopesFor("rift").map((s) => s.key), ["rift", "all9"]);
@@ -47,6 +60,9 @@ test("audience figures are rounded down, never up", () => {
 test("forms are accepted only from the nine card sites' exact https origins", () => {
   assert.equal(adSiteForOrigin("https://riftcompare.com")?.key, "rift");
   assert.equal(adSiteForOrigin("https://www.opcompare.app")?.key, "op");
+  assert.equal(adSiteForOrigin("https://swucompare.com")?.key, "swu");
+  assert.equal(adSiteForOrigin("https://www.fabcompare.app")?.key, "fab");
+  assert.equal(adSiteForOrigin("https://fabcompare.app")?.key, "fab");
   for (const bad of [null, "http://riftcompare.com", "https://riftcompare.com.evil.example", "https://riftcompare.com:8443", "https://scentcompare.app", "null"]) {
     assert.equal(adSiteForOrigin(bad), null, String(bad));
     assert.equal(adCorsHeaders(bad)["Access-Control-Allow-Origin"], undefined);

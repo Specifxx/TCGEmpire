@@ -18,7 +18,7 @@ test("only DexCompare's exact https origin may ask", () => {
   }
   assert.equal(premiumCors("https://evil.com")["Access-Control-Allow-Origin"], undefined);
   assert.equal(premiumCors("https://dexcompare.io")["Access-Control-Allow-Origin"], "https://dexcompare.io");
-  assert.deepEqual(SISTER_PREMIUM_SITES.map((s) => s.key), ["dex", "mtg", "tcgprices", "gundam", "ygo", "scent", "kaeyoung", "lorcana", "cyberpunk", "wax", "ce", "brick"]);
+  assert.deepEqual(SISTER_PREMIUM_SITES.map((s) => s.key), ["dex", "mtg", "tcgprices", "gundam", "ygo", "scent", "kaeyoung", "lorcana", "cyberpunk", "wax", "ce", "brick", "fab", "swu", "figure", "cam", "trd", "rtb"]);
   assert.equal(premiumSiteForOrigin("https://brickcompare.app")?.key, "brick");
   assert.equal(premiumSiteForOrigin("https://www.gundamcompare.com")?.key, "gundam");
   assert.equal(premiumSiteForOrigin("https://tcgprices.app")?.key, "tcgprices");

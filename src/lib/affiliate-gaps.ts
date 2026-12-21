@@ -16,7 +16,8 @@ export const FAMILY_HOSTS = [
   "lorcanacompare.com", "ygocompare.com", "cyberpunkcompare.com", "bandaicompare.com",
   "camcompare.app", "compareempire.com", "wargamecompare.com", "figurecompare.com", "kaeyoung.com",
   "scentcompare.app", "sportscardcompare.com", "motorcompare.app", "billyang.site",
-  "tcgprices.app", "tcgsinglesdb.com",
+  "tcgprices.app", "tcgsinglesdb.com", "fabcompare.app", "swucompare.com", "tcgreleasedates.com", "ripthebox.com",
+  "brickcompare.app",
 ];
 
 /** Links that are never a shop: social, docs, licences, review sites we cite. */
@@ -45,7 +46,8 @@ export const KNOWN_PROGRAMMES: Array<[RegExp, string]> = [
 ];
 
 export type LinkKind =
-  | "ebay" | "ebay-untagged" | "ebay-no-customid" | "amazon" | "amazon-untagged" | "tcgplayer" | "tcgplayer-untagged"
+  | "ebay" | "ebay-untagged" | "ebay-no-customid" | "amazon" | "amazon-untagged" | "amazon-wrong-tag" | "tcgplayer" | "tcgplayer-untagged"
+  | "tcgplayer-wrong-account"
   | "awin" | "network" | "store" | "family" | "ignore";
 
 export function hostOf(url: string): string {
@@ -73,9 +75,15 @@ export function classifyLink(url: string): LinkKind {
     // (owner, 2026-11-13: most eBay sales showed an empty Sub ID 1).
     return /[?&]customid=[^&]+/.test(q) ? "ebay" : "ebay-no-customid";
   }
-  if (/(^|\.)amazon\.[a-z.]+$/.test(h) || h === "amzn.to") return /[?&]tag=[^&]+/.test(q) || h === "amzn.to" ? "amazon" : "amazon-untagged";
+  if (h === "amzn.to") return "amazon";
+  if (/(^|\.)amazon\.[a-z.]+$/.test(h)) {
+    const tag = u.searchParams.get("tag");
+    if (!tag) return "amazon-untagged";
+    return amazonTagFits(h, tag) ? "amazon" : "amazon-wrong-tag";
+  }
   if (u.pathname === "/out/tcgplayer") return "tcgplayer";
-  if (/(^|\.)partner\.tcgplayer\.com$/.test(h) || /\.(pxf|sjv)\.io$/.test(h)) return "tcgplayer";
+  if (/(^|\.)partner\.tcgplayer\.com$/.test(h)) return /^\/c\/7385758\//.test(u.pathname) ? "tcgplayer" : "tcgplayer-wrong-account";
+  if (/\.(pxf|sjv)\.io$/.test(h)) return /^\/c\/7385758\//.test(u.pathname) || !/^\/c\/\d+\//.test(u.pathname) ? "tcgplayer" : "tcgplayer-wrong-account";
   if (/(^|\.)tcgplayer\.com$/.test(h)) return "tcgplayer-untagged";
   if (/(^|\.)awin1\.com$/.test(h)) return "awin";
   // Our own Impact brands (src/lib/awin.ts: accounts 7385758 and 8139279), on whatever vanity host the brand uses.
@@ -84,6 +92,28 @@ export function classifyLink(url: string): LinkKind {
   if (FAMILY_HOSTS.some((f) => h === f || h.endsWith(`.${f}`))) return "family";
   if (NOT_A_SHOP.test(h) || /^(mailto|tel):/.test(url)) return "ignore";
   return "store";
+}
+
+/**
+ * Our Amazon Associates tags (memory "amazon-links", hard-coded in every repo since 2026-11-02). A tag earns only on its own
+ * store, so amazon.co.uk with a US tag is a leak even though the link "has a tag" (2026-12-19, owner: no leakage).
+ */
+export const AMAZON_TAGS: Record<string, RegExp> = {
+  "amazon.com": /^(riftcompare|gundamcompare|lorcanacompare|ygocompare)-20$/,
+  "amazon.ca": /^compareempire-20$/,
+  "amazon.co.uk": /^compareempi03-21$/,
+  "amazon.de": /^compareempire-21$/,
+  "amazon.fr": /^compareempire-21$/,
+  "amazon.it": /^compareempire-21$/,
+  "amazon.es": /^compareempire-21$/,
+  "amazon.nl": /^compareempire-21$/,
+  "amazon.com.au": /^[a-z0-9]+-22$/,
+};
+
+export function amazonTagFits(host: string, tag: string): boolean {
+  const h = host.toLowerCase().replace(/^(www|smile)\./, "");
+  const re = AMAZON_TAGS[h];
+  return re ? re.test(tag) : true; // a store we have no account on: any tag is someone's guess, not ours to judge
 }
 
 export function knownProgramme(host: string): string | null {
@@ -118,7 +148,8 @@ export function addLink(t: SiteTally, url: string, joinedAwin: string[]): void {
     case "ebay": case "amazon": case "tcgplayer": case "awin": case "network":
       t.tracked[kind]++;
       return;
-    case "ebay-untagged": case "ebay-no-customid": case "amazon-untagged": case "tcgplayer-untagged":
+    case "ebay-untagged": case "ebay-no-customid": case "amazon-untagged": case "amazon-wrong-tag": case "tcgplayer-untagged":
+    case "tcgplayer-wrong-account":
       if (t.broken.length < 20) t.broken.push({ kind, url: url.slice(0, 200) });
       return;
     case "store": {

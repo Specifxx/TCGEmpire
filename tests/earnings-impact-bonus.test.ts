@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { impactBonuses, impactBonusDays, monthEndOf, manualBonusDays, invoiceFailureNote, otherEarningsBonuses } from "../src/lib/earnings/core";
+import { impactBonuses, impactBonusDays, monthEndOf, manualBonusDays, invoiceFailureNote, otherEarningsBonuses, keepBonusMonths, KNOWN_IMPACT_BONUSES } from "../src/lib/earnings/core";
 
 // Impact performance bonuses come from invoice lines whose Description is "BONUS"
 // (owner, 2026-11-23), never from Actions; MEDIA_PAYOUT lines are the commissions
@@ -102,4 +102,25 @@ test("otherEarningsBonuses tolerates spaced column names and empty reports", () 
   assert.deepEqual(otherEarningsBonuses({ Records: [] }, "2026-12-17"), []);
   const out = otherEarningsBonuses([{ "Event Date": "2026-10-15", "Earning Type": "Bonus", Earnings: "10", Currency: "aud" }], "2026-12-17");
   assert.deepEqual(out.map((b) => [b.day, b.cents, b.currency]), [["2026-10-15", 1000, "AUD"]]);
+});
+
+test("keepBonusMonths: a bonus month never drops off; a fresh read of the same month wins", () => {
+  const known = [
+    { day: "2026-10-31", currency: "USD", cents: 12572, pendingCents: 0 },
+    { day: "2026-11-30", currency: "USD", cents: 31955, pendingCents: 31955 },
+  ];
+  // The latest read shows nothing: both months stay.
+  assert.deepEqual(keepBonusMonths([], known).map((d) => [d.day, d.cents]), [["2026-10-31", 12572], ["2026-11-30", 31955]]);
+  // The latest read shows November paid and a new December bonus: November takes the fresh figure, October stays.
+  const fresh = [
+    { day: "2026-11-30", currency: "USD", cents: 31955, pendingCents: 0 },
+    { day: "2026-12-31", currency: "USD", cents: 40000, pendingCents: 40000 },
+  ];
+  assert.deepEqual(keepBonusMonths(fresh, known).map((d) => [d.day, d.cents, d.pendingCents]), [
+    ["2026-10-31", 12572, 0],
+    ["2026-11-30", 31955, 0],
+    ["2026-12-31", 40000, 40000],
+  ]);
+  // The seed holds the two bonuses read off the portal on 17 Dec 2026.
+  assert.equal(KNOWN_IMPACT_BONUSES.reduce((a, d) => a + d.cents, 0), 44527);
 });

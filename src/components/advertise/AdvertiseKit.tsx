@@ -99,7 +99,7 @@ export function AdvertiseKit({ site: siteKey, accent, contactEmail, api = "https
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
       <p className="adv-kicker">Advertise with us</p>
-      <h1 className="page-title">{hub ? `Advertise on ${site.name} and eight more trading card game sites` : `Advertise on ${site.name}`}</h1>
+      <h1 className="page-title">{hub ? `Advertise on ${site.name} and ${AD_SITES.length - 1} more trading card game sites` : `Advertise on ${site.name}`}</h1>
       <p className="adv-lead">
         Put your shop, product or event in front of people who are comparing {site.game} prices and are ready to buy. {site.name} had about{" "}
         <strong>{roundDown(site.pageViews)} page views</strong> and sent <strong>{roundDown(site.buyClicks)} clicks to stores</strong> in the last 30 days.
@@ -117,7 +117,7 @@ export function AdvertiseKit({ site: siteKey, accent, contactEmail, api = "https
         <div className="adv-card"><div className="adv-stat">{roundDown(site.buyClicks)}</div><p>clicks through to a store in 30 days</p></div>
       </div>
       <p>
-        {site.name} is one of nine price comparison sites for trading card games run by the same team: {AD_SITES.map((s) => s.name).join(", ")}.
+        {site.name} is one of {AD_SITES.length} price comparison sites for trading card games run by the same team: {AD_SITES.map((s) => s.name).join(", ")}.
         Together they had about {roundDown(all.visits)} visits, {roundDown(all.pageViews)} page views and {roundDown(all.buyClicks)} clicks through to stores in 30 days.
         Visitors are collectors and players in the United States, the United Kingdom, Canada, Australia, New Zealand and Europe, and they arrive to buy:
         every page compares what one product costs at each store.
@@ -166,7 +166,7 @@ export function AdvertiseKit({ site: siteKey, accent, contactEmail, api = "https
               </tbody>
             </table>
           </div>
-          <p className="adv-muted">Want one listing for a week instead? A single featured listing is US$100 a week. Ask below.</p>
+          <p className="adv-muted">Want one listing for a week instead? A single featured listing is US$19 a week. Ask below.</p>
         </>
       ) : (
         <p>Each package is a fixed price for four weeks, set by how many people use each site. Send the form below and we reply with the rate card within two working days.</p>

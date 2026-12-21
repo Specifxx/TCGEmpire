@@ -47,6 +47,9 @@ export const ON_SITE_ALERT_LINKS: ReadonlySet<string> = new Set<string>([
   "scent",
   "kaeyoung",
   "brick",
+  // FabCompare and SWUCompare (2026-12-18) ship the /account-service rewrite in their first release, so their mail links start on-site.
+  "fab",
+  "swu",
 ]);
 
 export const serviceUrl = (path: string, token: string, site?: Pick<SisterAlertSite, "key" | "url">) =>
@@ -130,6 +133,19 @@ export interface FiredAlert {
   targetCents: number;
   /** A back-in-stock watch (evaluate.ts RESTOCK_TARGET_CENTS): the email says it is back, not that a price dropped. */
   restock?: boolean;
+  /** Boxes and cases (owner, 2026-12-18): this box's case, from the same feed, with its own lowest in-stock store price here. */
+  kase?: { name: string; path: string; priceCents: number };
+}
+
+/** The case line under a box's price: the case's own in-stock store price, never a guessed per-box figure. */
+export function caseLine(site: SisterAlertSite, a: FiredAlert): { html: string; text: string } | null {
+  if (!a.kase) return null;
+  const link = siteLink(site, a.kase.path, "email-case", a.region);
+  const price = money(a.kase.priceCents, a.region);
+  return {
+    html: `<div style="margin-top:6px;font-size:13px;color:#374151">Buying more than one? <a href="${escapeHtml(link)}" style="color:#111827;font-weight:600">${escapeHtml(a.kase.name)}</a> is ${escapeHtml(price)} at ${REGION_LABEL[a.region]} stores today.</div>`,
+    text: `Buying more than one? ${a.kase.name} is ${price} at ${REGION_LABEL[a.region]} stores today: ${link}`,
+  };
 }
 
 export interface DealPick {
@@ -164,6 +180,7 @@ export function buildAlertEmail(siteKey: string, fired: FiredAlert[], token: str
         <div style="border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px">
           <div style="font-size:15px;font-weight:700;color:#111827">${escapeHtml(a.name)}</div>
           <div style="margin-top:4px;font-size:14px;color:#374151">${a.restock ? `Back in stock at ${REGION_LABEL[a.region]} stores from <strong style="color:#047857">${escapeHtml(money(a.priceCents, a.region))}</strong>` : `Now <strong style="color:#047857">${escapeHtml(money(a.priceCents, a.region))}</strong> at ${REGION_LABEL[a.region]} stores · your alert: ${escapeHtml(money(a.targetCents, a.region))} or less`}</div>
+          ${caseLine(site, a)?.html ?? ""}
           <div style="margin-top:10px">${button(site, link, "Compare store prices")}</div>
           <div style="margin-top:8px;font-size:12px"><a href="${escapeHtml(friendLink(site, a))}" style="color:#4b5563">Send this to a friend</a> · <a href="${escapeHtml(serviceUrl("manage", token, site) + `&stop=${encodeURIComponent(a.id)}`)}" style="color:#4b5563">Stop this alert</a></div>
         </div></td></tr>`;
@@ -183,7 +200,7 @@ export function buildAlertEmail(siteKey: string, fired: FiredAlert[], token: str
   const text = [
     subject,
     "",
-    ...rows.map((a) => `${a.name}: ${a.restock ? `back in stock from ${money(a.priceCents, a.region)}` : `now ${money(a.priceCents, a.region)} (your alert: ${money(a.targetCents, a.region)} or less)`}\n${siteLink(site, a.path, "sister-alert", a.region)}`),
+    ...rows.map((a) => `${a.name}: ${a.restock ? `back in stock from ${money(a.priceCents, a.region)}` : `now ${money(a.priceCents, a.region)} (your alert: ${money(a.targetCents, a.region)} or less)`}\n${siteLink(site, a.path, "sister-alert", a.region)}${caseLine(site, a) ? `\n${caseLine(site, a)!.text}` : ""}`),
     deal ? `\nA deal on ${deal.site.name}: ${deal.deal.n}, ${money(deal.deal.p, deal.deal.r)}\n${siteLink(deal.site, deal.deal.u, `sister-deal-from-${site.key}`, deal.deal.r)}` : "",
     `\nWhat would make ${site.name} better? Tell us in a sentence: ${siteLink(site, "/feedback", "sister-alert")}`,
     `\nManage or stop your alerts: ${serviceUrl("manage", token, site)}`,
@@ -220,7 +237,7 @@ export function fromFor(site: SisterAlertSite, env: Record<string, string | unde
 // TCGplayer's Cyber Weekend sale (owner, 2026-11-27: "capture this opportunity with TCG Player"), one labelled line in the alert and
 // weekly emails of the sites TCGplayer sells, only while the sale is on (lib/tcgplayer-cyber.ts: 9AM New York 27 Nov to 11PM 30 Nov).
 // Inside the emails people already asked for: no extra send. Never in a wargame, sports, figure, scent or K-beauty email.
-const TCGPLAYER_SISTERS = new Set(["dex", "mtg", "gundam", "lorcana", "ygo", "cyberpunk", "bandai", "tcgprices"]);
+const TCGPLAYER_SISTERS = new Set(["dex", "mtg", "gundam", "lorcana", "ygo", "cyberpunk", "bandai", "tcgprices", "fab", "swu"]);
 
 export function tcgplayerSaleLine(siteKey: string, now: Date = new Date()): { html: string; text: string; url: string } | null {
   if (!TCGPLAYER_SISTERS.has(siteKey) || cyberBannerState(now.getTime()) !== "on") return null;

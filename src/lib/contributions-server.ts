@@ -14,7 +14,7 @@ export async function recordContribution(userId: string, kind: ContributionKind,
     const kinds: ContributionKind[] = kind === "hot" || kind === "cold" ? ["hot", "cold"] : [kind];
     const exists = await prisma.contribution.findFirst({ where: { userId, site, ref, kind: { in: kinds } }, select: { id: true } });
     if (exists) return { recorded: false, points: 0 };
-    const today = await prisma.contribution.aggregate({ where: { userId, day }, _sum: { points: true } });
+    const today = await prisma.contribution.aggregate({ where: { userId, day, kind: { not: "buy" } }, _sum: { points: true } });
     const points = pointsFor(kind, today._sum.points ?? 0);
     await prisma.contribution.create({ data: { userId, kind, site, ref, points, day } });
     return { recorded: true, points };
@@ -38,15 +38,15 @@ export async function contributionPoints(userIds: string[], window: { gte: Date;
 export async function myContributions(userId: string, now = new Date()): Promise<{ month: number; monthPoints: number; total: number }> {
   const range = monthRange(now.toISOString().slice(0, 7))!;
   const [m, t] = await Promise.all([
-    prisma.contribution.aggregate({ where: { userId, createdAt: { gte: range.gte, lt: range.lt } }, _sum: { points: true }, _count: { _all: true } }),
-    prisma.contribution.count({ where: { userId } }),
+    prisma.contribution.aggregate({ where: { userId, kind: { not: "buy" }, createdAt: { gte: range.gte, lt: range.lt } }, _sum: { points: true }, _count: { _all: true } }),
+    prisma.contribution.count({ where: { userId, kind: { not: "buy" } } }),
   ]);
   return { month: m._count._all, monthPoints: m._sum.points ?? 0, total: t };
 }
 
 /** All-time contributions by kind, and all points they earned: the member's own profile (never anyone else's). */
 export async function myContributionKinds(userId: string): Promise<{ kinds: Record<string, number>; points: number }> {
-  const rows = await prisma.contribution.groupBy({ by: ["kind"], where: { userId }, _count: { _all: true }, _sum: { points: true } });
+  const rows = await prisma.contribution.groupBy({ by: ["kind"], where: { userId, kind: { not: "buy" } }, _count: { _all: true }, _sum: { points: true } });
   const kinds: Record<string, number> = {};
   let points = 0;
   for (const r of rows) {
@@ -65,7 +65,7 @@ export async function topHunters(site: string, month: string): Promise<{ handle:
   if (!range) return [];
   const rows = await prisma.contribution.groupBy({
     by: ["userId"],
-    where: { createdAt: { gte: range.gte, lt: range.lt }, ...(site === "all" ? {} : { site }) },
+    where: { kind: { not: "buy" }, createdAt: { gte: range.gte, lt: range.lt }, ...(site === "all" ? {} : { site }) },
     _sum: { points: true },
     _count: { _all: true },
     _min: { createdAt: true },
@@ -102,4 +102,13 @@ export async function firstVouchers(site: string, dropIds: string[]): Promise<Re
   const out: Record<string, string> = {};
   for (const r of rows) if (r.user.handle && !out[r.ref]) out[r.ref] = r.user.handle;
   return out;
+}
+
+/**
+ * The +5 for a buy-link click, once per Sydney day per account (the ref is the day, the site "all", so a second click on any site that
+ * day earns nothing). The caller has already checked the link is an independent store's own, unpaid one. Never throws.
+ */
+export async function recordBuyClick(userId: string, now = new Date()): Promise<boolean> {
+  const r = await recordContribution(userId, "buy", "all", sydneyDay(now), now);
+  return r.recorded;
 }

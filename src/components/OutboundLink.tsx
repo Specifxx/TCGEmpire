@@ -20,10 +20,15 @@ import { isNativeApp, openExternal } from "@/lib/native";
 import { announceBuyClick } from "@/lib/buy-click-event";
 import { tkoArmNow } from "@/lib/takeover-kit";
 import { f1ArmNow, f1Click } from "@/lib/fold-test";
+import { isTcgHref, isTg1Row, tg1Click, tg1Seen } from "@/lib/tcg-glow";
 import { hb1Click } from "@/lib/home-box";
 import { cb1Click } from "@/lib/card-box";
 import { bb1Click } from "@/lib/browse-box";
+import { pb1Click } from "@/lib/pb1";
+import { db1Click } from "@/lib/db1";
 import { dfn1Buy } from "@/lib/deal-finder-name";
+import { bxClick } from "@/lib/bx";
+import { tierName } from "@/lib/sealed-rank";
 
 // An outbound "buy" link. It fires a click beacon to /api/click, which adds one
 // to a per-day, per-network Counter row (2026-10-27, "Click counts by day" in
@@ -244,6 +249,9 @@ export function OutboundLink({
     | "home_box_paid"
     | "browse_box" // "open the set" under the card list's header (bb1, components/browse/BrowseSetBox.tsx, 2026-12-18)
     | "card_box" // "open the set" under a card's price comparison (cb1, components/card/CardSetBox.tsx, 2026-12-17)
+    | "guide_box" // "open the set" after a set guide's first section (boxes and cases W6, components/GuideSetBox.tsx, 2026-12-18)
+    | "case_line" // the case line under a booster box price list (boxes and cases W2, components/CaseLine.tsx; bx-only from 2 Jan)
+    | "featured_tile" // a sponsor's Featured tile, top of the left rail (boxes and cases W11, lib/featured-tile.ts; off while empty)
     | "us_row"; // "Cheapest in the US now", the US buy-row A/B (components/UsCheapestRow.tsx, lib/us-row.ts)
 }) {
   // Record that a buy link exists on this page (lib/buy-intent.ts). Built so
@@ -251,6 +259,11 @@ export function OutboundLink({
   // general infrastructure. Registering here rather than listing "pages with
   // buy links" somewhere means a new buy surface is covered automatically.
   useEffect(() => registerBuyLink(), []);
+  // tg1 (lib/tcg-glow.ts): a TCGplayer row of a price list. The glow is CSS on <html data-tg1="glow"> (globals.css).
+  const tg1 = isTg1Row(href, surface);
+  useEffect(() => {
+    if (tg1) tg1Seen();
+  }, [tg1]);
 
   function onClick(e: React.MouseEvent<HTMLAnchorElement>) {
     // Before the event, so a consumer reading the flag cannot race the beacon.
@@ -261,11 +274,21 @@ export function OutboundLink({
     barTestClick(e.currentTarget, isPaidLink(href));
     sealedBuyClick(e.currentTarget, isPaidLink(href));
     f1Click(isPaidLink(href));
+    tg1Click(isPaidLink(href), isTcgHref(href));
     hb1Click(isPaidLink(href));
     cb1Click(isPaidLink(href));
     bb1Click(isPaidLink(href));
+    pb1Click(isPaidLink(href), isTcgHref(href));
+    db1Click(isPaidLink(href), isTcgHref(href));
     dfn1Buy();
-    trackEvent("buy_click", { tko_arm: tkoArmNow() || undefined, f1_arm: f1ArmNow() || undefined, dock_arm: dockArmNow(), ad_look: adLookNow(), cart_arm: cartArmNow(), top_arm: topArmNow(), ebay_btn: ebayBtnNow(), ebay_pop: ebayPopNow(),
+    // The click's sealed tier (boxes and cases plan W1, 2026-12-18): "single" for a card, else case / box / bundle / other from the
+    // product's name (a wrapper may name it with data-tier), so one query gives case clicks per site.
+    const tierEl = e.currentTarget.closest<HTMLElement>("[data-tier]");
+    const sealedTier = kind === "single" ? "single" : (tierEl?.dataset.tier ?? tierName(cardName ?? e.currentTarget.textContent ?? ""));
+    const placeEl = e.currentTarget.closest<HTMLElement>("[data-place], [data-ad]");
+    const placement = placeEl?.dataset.place || placeEl?.dataset.ad || undefined;
+    bxClick(trackEvent, { paid: isPaidLink(href), sealed: kind === "sealed", tier: sealedTier });
+    trackEvent("buy_click", { sealed_tier: sealedTier, placement, tko_arm: tkoArmNow() || undefined, f1_arm: f1ArmNow() || undefined, dock_arm: dockArmNow(), ad_look: adLookNow(), cart_arm: cartArmNow(), top_arm: topArmNow(), ebay_btn: ebayBtnNow(), ebay_pop: ebayPopNow(),
       link_type: checkout ? "checkout" : "product",
       retailer,
       country,
@@ -322,6 +345,7 @@ export function OutboundLink({
       className={className}
       aria-label={ariaLabel}
       data-ebay={retailer.startsWith("ebay") ? "" : undefined}
+      data-tg1={tg1 ? "" : undefined}
       onClick={onClick}
     >
       {children}

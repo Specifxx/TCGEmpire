@@ -132,7 +132,8 @@ test("an alert offered on a card with no price never promises a drop", () => {
   assert.match(cta, /Email me when I can pre-order it/);
   assert.match(cta, /notice: !unpriced \? "drop" : preorder \? "preorder" : "stock"/);
   const qv = read("src/components/QuickView.tsx");
-  assert.match(qv, /unpriced=\{prices !== null && inStock\.length === 0 && !hasNoRetailChannel\(card\.setCode\)\}/);
+  // Fetch-only stock in Australia is stock (2026-12-20): an AU card only Fetch sells is not "unpriced".
+  assert.match(qv, /unpriced=\{prices !== null && inStock\.length === 0 && fetchHere\.length === 0 && !hasNoRetailChannel\(card\.setCode\)\}/);
   assert.match(qv, /preorder=\{isPreorderSetCode\(card\.setCode\)\}/);
   // Never a flash of the wrong promise: the row waits for the prices.
   assert.match(qv, /pending=\{prices === null\}/);

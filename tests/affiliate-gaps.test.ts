@@ -45,3 +45,19 @@ test("a store we joined on Awin linked untracked is broken, not a gap", () => {
   assert.equal(t.storeLinks, 1);
   assert.equal(trackedShare(t), 33);
 });
+
+test("an Amazon tag must be ours for that Amazon store (2026-12-19 leak audit)", () => {
+  assert.equal(classifyLink("https://www.amazon.com/dp/B0?tag=riftcompare-20"), "amazon");
+  assert.equal(classifyLink("https://www.amazon.co.uk/dp/B0?tag=compareempi03-21"), "amazon");
+  assert.equal(classifyLink("https://www.amazon.ca/dp/B0?tag=compareempire-20"), "amazon");
+  assert.equal(classifyLink("https://www.amazon.de/dp/B0?tag=compareempire-21"), "amazon");
+  assert.equal(classifyLink("https://www.amazon.co.uk/dp/B0?tag=riftcompare-20"), "amazon-wrong-tag");
+  assert.equal(classifyLink("https://www.amazon.com/dp/B0?tag=compareempire-22"), "amazon-wrong-tag");
+  assert.equal(classifyLink("https://www.amazon.com.au/dp/B0?tag=compareempi03-21"), "amazon-wrong-tag");
+});
+
+test("TCGplayer must go through our Impact account", () => {
+  assert.equal(classifyLink("https://partner.tcgplayer.com/c/7385758/1780961/21018?u=x"), "tcgplayer");
+  assert.equal(classifyLink("https://partner.tcgplayer.com/c/1111111/1780961/21018?u=x"), "tcgplayer-wrong-account");
+  assert.equal(classifyLink("https://tcgplayer.pxf.io/c/7385758/1780961/21018"), "tcgplayer");
+});

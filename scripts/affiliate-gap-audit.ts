@@ -24,19 +24,22 @@ const ALL = [
   "https://mtgcompare.app",
   "https://gundamcompare.com",
   "https://lorcanacompare.com",
-  "https://ygocompare.com",
   "https://cyberpunkcompare.com",
-  "https://bandaicompare.com",
   "https://compareempire.com",
   "https://www.camcompare.app",
   "https://wargamecompare.com",
-  // FigureCompare: paused 2026-12-09 (owner), not read.
-  "https://kaeyoung.com",
+  "https://figurecompare.com",
   "https://scentcompare.app",
   // SportsCardCompare and MotorCompare: paused 2026-12-09 (owner), not read.
   // The two newest card sites (click integrity, 2026-11-20): TCG Prices is the flagship and was never read.
   "https://tcgprices.app",
-  "https://tcgsinglesdb.com",
+  "https://tcgprices.app/singles",
+  // The newest sites (2026-12-19 leak audit): they were never read here. scripts/affiliate-leak-audit.ts reads every site in a browser.
+  "https://swucompare.com",
+  "https://fabcompare.app",
+  "https://tcgreleasedates.com",
+  "https://ripthebox.com",
+  "https://brickcompare.app",
 ];
 const pick = (process.env.SITES ?? "").split(",").map((s) => s.trim()).filter(Boolean);
 const SITES = pick.length ? ALL.filter((o) => pick.some((p) => o.includes(p))) : ALL;

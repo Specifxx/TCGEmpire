@@ -1,0 +1,53 @@
+name: Pop-ups-off email batch
+
+# Sends ONE batch of the "We tried pop-up ads and switched them off" email (src/lib/popups-off-email.ts) through the site's
+# /api/cron/popups-off-email route. Brevo's free tier allows 300 a day and the Christmas and giveaway batches use it until 26 Dec,
+# so the schedule sends one batch a day from 27 Dec 2026 until every account has it (accounts are about 1,100 to 1,700). 28 Dec is
+# 200 because the Monday watch-starter batch (80) sends that day. The route is idempotent (a Counter row per user after a successful
+# send) and refuses to send before 27 Dec or from 8 Jan 2027. A manual run is a dry run by default.
+on:
+  schedule:
+    - cron: "41 9 27-31 12 *"
+    - cron: "41 9 1-7 1 *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Accounts in this batch (at most 300)"
+        type: string
+        default: "280"
+      dry:
+        description: "1 = count only, 0 = send"
+        type: choice
+        options: ["1", "0"]
+        default: "1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: popups-off-email
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Ask the site to send one batch
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          SITE: ${{ vars.SITE_URL || 'https://riftcompare.com' }}
+          LIMIT: ${{ inputs.limit || '280' }}
+          DRY: ${{ github.event_name == 'schedule' && '0' || inputs.dry }}
+        run: |
+          set -u
+          if [ -z "${CRON_SECRET:-}" ]; then echo "CRON_SECRET is not set"; exit 1; fi
+          if [ "$(date -u +%Y%m%d)" -ge 20270108 ]; then echo "Send window closed (8 Jan 2027)"; exit 0; fi
+          # Monday 28 Dec: the watch-starter batch (limit 80) also sends, so stay under Brevo's 300.
+          if [ "$(date -u +%Y%m%d)" = "20261228" ] && [ "${{ github.event_name }}" = "schedule" ]; then LIMIT=200; fi
+          code=$(curl -sS -o /tmp/po.json -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "$SITE/api/cron/popups-off-email?limit=$LIMIT&dry=$DRY")
+          echo "HTTP $code"
+          cat /tmp/po.json; echo
+          [ "$code" = "200" ]

@@ -28788,6 +28788,34 @@ prints the one arm's rates and no rule calls a winner: the read on 25 Dec compar
 days after the release against 10-17 Dec. A before/after read is weaker than an A/B (Christmas week traffic differs), and the
 owner chose it knowingly.
 
+## 2026-12-18: FabCompare and SWUCompare join the shared alerts, Premium, earnings and HQ
+
+Owner, 18 Dec: "make a new website for fleshandblood and call it fabcompare" and "lets create a swucompare as well". Both are
+copies of TCG Prices' engine, sealed first, with their data synced daily from TCG Prices' public files by TCGplayer id. They
+have no database or mail key, so they use this site's shared services like TCG Prices does: `fab` (fabcompare.app; the .com was
+taken) and `swu` (swucompare.com) are added to `SISTER_ALERT_SITES` (group "cards"), `SISTER_PREMIUM_SITES`, earnings `SITES`
+(tags `fab-…` and `swu-…`), the TCGplayer sisters of the alert email, `ON_SITE_ALERT_LINKS` (each ships its /account-service
+rewrite in its first release) and the own-domain list of `affiliate-gaps.ts`. Their `*.vercel.app` hosts are accepted as
+origins until the domains point at Vercel. HQ watches each repo's daily `sync.yml`. Email-link sign-in only until each has
+its own Google client. The domain costs get their seeds once bought.
+## Shared links: /wrap in the hub bot and "Shared links" on /admin/earnings (2026-12-18)
+
+Owner: "our websites shouldn't be our only channels for getting TCGplayer clicks … when people share a TCGplayer link it's wrapped into
+our affiliate." The wrapper lives on TCG Prices (tcgcompare `lib/link-wrap.ts`, `/tools/share-link`, `/l/<tcgplayer id>`): a short
+link to OUR product page (or our search), never a tagged marketplace link, because eBay's Network Agreement needs written approval
+before others spread our tracking links (3.C), bans masking redirects (Exhibit A 3.4) and rewards for clicks (Exhibit A 2.1), and
+TCGplayer bars unintended use. Direct tagged links stay only in posts we make (`/price`, drops).
+- `/wrap link:<url>` (`lib/discord/wrap-bot.ts`): private reply, no mentions, the #ad line; the member chooses to share it. The bot
+  never reads or rewrites anyone's messages (it has no gateway connection, and rewriting others' links is what the terms forbid).
+- Orders by surface: a buy click from a shared visit ends its sub id with `w<surface>` (`tcgprices-us-card-123-wdiscord`);
+  `lib/earnings/shared-links.ts` groups Impact, EPN and Amazon tags by it, and `loadWrapCounts` reads TCG Prices' `wrap_visit` /
+  `wrap_copy` events. Giveaway points for shares count visits/sign-ups on our pages only, never a marketplace click.
+
+The region homes (/au, /uk, /ca, /eu, /sg) get the same shelf where the popular-card tabs were, cards below it (owner, 18 Dec,
+from the AU home: "I need boxes and cases to show up here instead pls - and shift the cards down . Deploy this one urgently").
+The manual release at 00:45 UTC was skipped by the 12-hour code gap (the daily price release built at 00:06), so this release
+carries `[owner-now]` on the owner's own "urgently".
+
 ## 2026-12-18: Share-to-earn in the Discord hub, and a monthly top-sharer prize
 
 Owner, 18 Dec: "the giveaways should be our biggest leverage for spreading the site - give them entries", through the
@@ -28800,6 +28828,516 @@ the member's own account or a team account, ties go to whoever got there first (
 giveaways room's pinned board (`/api/giveaway/sharers`, CDN six hours); `/admin/giveaway` lists the top ten with ids for
 this and last month. The rules ban spam sharing (Reddit threads, other servers, strangers' DMs); members gained that way
 do not count. The interactions route stays database-free. `tests/giveaway-sharers.test.ts`.
+## 2026-12-18: Boxes and cases everywhere: one ranking file, one 80/20 programme holdout, placements counted
+
+Owner, 18 Dec: "boxes and cases everywhere", planned by Fable and built in one pass
+(`/mnt/project-files/strategy/boxes-cases-plan-2026-12-18.md` in the project). Rift holds the shared parts and the reader:
+
+- **One ranking rule** (`lib/sealed-rank.ts`, copied byte for byte to the card sites): the popular SET first, then case, box,
+  bundle inside it; only products with a live paid row (a case nobody can buy is skipped); a page's own set moves to the front
+  (`pinContext`). A case's box count is read ONLY from its own title ("Case of 12", "(6 Boxes)", "6 Box Case"); a set code like
+  OP-13 is never a count, and no count means no per-box price (`caseMaths`).
+- **One programme holdout instead of many tests** (`lib/bx-boot.ts`, `lib/bx.ts`): `bx-arm` in localStorage, `on` 80% / `hold`
+  20%, from Tue 22 Dec (not 19 Dec: no new tests Fri-Mon) to 16 Jan, then the hold shrinks to 5%. New box and case surfaces carry
+  `bx-only` and the holdout never sees them. Event `bx` (`<arm>:seen|sealed|buy|paid|case`, once a visit); reader lines `bx-all`,
+  `bx-rc`, `bx-dex`, `bx-mtg`, sequential; final read 16 Jan. The running tests' surfaces (hb1 home shelf, cb1 card box, bb1
+  browse box, tt1 tile line) are NOT `bx-only`: the holdout must not change them before their reads.
+- **Placements are counted.** Every ad unit names itself (`data-ad="rail|inline|phone-tcg|…"`, which the phone dock already
+  yields to) or `data-place` (box blocks the dock must not yield to). `ad_seen` {k, w:5} fires once per placement per page view
+  in one view of five (`lib/ad-seen.ts`); `buy_click` now carries `sealed_tier` (case/box/bundle/other/single) and `placement`
+  first, so Vercel's 16-property cut never drops them. `lib/earnings/placements.ts` stores a 14-day table (views ×5, buy clicks,
+  rate, tiers) for the earnings page and a "Placements" section in the Monday email; a placement with views and no buy clicks
+  over a full window is RED (zero-earner rule).
+- **Search leads to the box** (`lib/search-box-first.ts`): from 22 Dec a query naming a set or a sealed type puts up to two live
+  case/box rows of that set above the cards, under "Boxes and cases" (`sealedLead`; hidden for the holdout in the browser).
+- **Side rails** keep their popularity pick but are re-ordered by the ranking rule, the page's own set first (`ctx` on
+  `/api/mini-picks`, `lib/path-set.ts`).
+- **Guides** about one set get "Open the set" after the first section (`GuideSetBox`, `bx-only`, surface `guide_box`): the case
+  line first, then the box with its paid button, from the same loader as cb1 (no new read). The post's own ad stays. A pre-order
+  set's guide drops from 24 h to 6 h ISR through the pre-order live-stock fetch, which is the floor for pages buyers act on.
+- **cm1** (Dex + MTG, 2-15 Jan, xp kit): the case line under box price lists, goals paid/buy/tcg (the kit has no case stage).
+- Gated to 2 Jan (after f1/k1/q1 and the 22 Dec reads): the case line, last-viewed first rail tile, return-visit card, "Case
+  available" chip. Never in the tt1 slot under View deals, never a pop-up, never Amazon in a pop-up.
+
+## 2026-12-18: FigureCompare back on, for a four-week trial
+
+Owner, 18 Dec: "move figure compare … to the dex engine too", then on the card "Port it and unpause for 4 weeks" (paused again if it
+earns under A$5 by 15 Jan 2027). The rows the 2026-12-09 pause removed come back: HQ (`hq/sites.ts`), the live, SEO, crawl, GSC
+and affiliate-gap audits, Bluesky posts, and the family-feed check (`PAUSED_FAMILY_SITES` is `["wax"]` again). Two stay as they are:
+the eBay quota board (the API4 keyset's calls are TCG Prices' and WargameCompare's now, FigureCompare's import spends none unless
+its `FIGURE_EBAY` variable is on) and Bing submit (Bing work stopped, 2026-12-09). figurecompare PR 176 has the site's side.
+## Bot traffic and the analytics bill: scripted browsers send no events (2026-12-18)
+
+Owner, 18 Dec: "follow the same principle that TCGplayer uses, like their type of bot protection". Read from TCGplayer's public
+responses that day: every page is one static app shell served from CloudFront (`x-cache: Hit`, the same ETag on the home page
+and a product page), so a bot costs them a cache hit; prices load from separate APIs behind their own protection. Nothing a bot
+does on a page touches anything billed per request. Here the closest billed-per-request line a bot reaches from a page is Vercel
+Web Analytics: the 15-18 Dec billing export showed MTG 47,546 events (US$1.43) and Dex 34,871 (US$1.05) in four days, while
+scraper fleets running real Chrome had already inflated MTG's visitors ~10x (26 Nov) and its ebay_pop "seen" counts.
+
+So `<Analytics beforeSend>` drops every page view and custom event from a browser that is scripted (`lib/automated-browser.ts`):
+`navigator.webdriver` is true (WebDriver/CDP automation, never a person) or the user agent names itself a crawler, script or
+headless browser (Rift's `lib/bot-click.ts` list, Cubot taken out). It ONLY decides what analytics sends: no link, affiliate tag,
+click, redirect or page changes, nothing is challenged, and every in-app, privacy and old-phone browser still counts
+(`tests/automated-browser.test.ts`). Expect visitor, buy_click and A/B "seen" counts to drop slightly from the first release that
+carries it: the drop is bots that were never people; compare tests within one side of that date.
+
+## 2026-12-18: Every guide and blog post shows a real card or product photo
+
+Owner, 18 Dec: "make sure all the guides we output have an image thumbnail of an actual product or card or item - we can get
+from our website or from google please. Add this as a requirement for any guide or blog we write in the future". About 80 of the
+135 articles had a drawn text cover (`public/blog/*.png`) or no hero at all, and every guide's and post's link preview was the
+text-only `opengraph-image.tsx`, whatever the article's hero was.
+
+Now an article keeps its hero only when it is a photo of a card or product (`isRealPhoto` in `lib/article-photo.ts`: card art on
+riftscribe, Riot's card CDN or our own card folders, TCGplayer or store product photos, and the 13 `public/blog/` files that are
+photos); otherwise the first entry of `src/content/article-photos.ts` replaces it inside `ARTICLES`, so the guide and blog cards,
+the page's header picture, the homepage editorial band and the JSON-LD all show it. That file is written by
+`scripts/article-photos.ts` from our own data: TCGplayer's product photo of the set's box or bundle (from the TCGplayer rows in
+`sealed-listings.json`) leads on buying and price articles and on articles that name no card; otherwise the cards the article
+names (galleries first, then the most-mentioned), then the product. The link preview (`lib/og/article-og.tsx`) draws the first
+JPG/PNG photo beside the title (satori cannot decode WebP) and falls back to the text card only when no photo can be read; the
+pages no longer set their own og:image (the 17 Dec `ogImage` covers were drawings). `tests/article-photos.test.ts` fails an
+article without a real photo: run the script after adding one. The three Pokémon section posts are drafts; they need the same
+before they are published.
+## 2026-12-18: Boxes and cases: the case line in sister price alert emails
+
+Owner, 2026-12-18: "yes we need boxes and cases everywhere please" (plan W9). A sister site's alert feed item may carry `c`, the id of
+that box's case, itself an item of the same feed (validated: a word id, never itself; a bad one is dropped). When a box alert fires
+and its case has an in-stock store price in the alert's region, the email adds one line: "Buying more than one? <case> is <price> at
+<region> stores today", linking the case page with `utm_campaign=email-case`. The price is the feed's own store price (never eBay,
+never a conversion); no box count is claimed. It rides emails that already go out: no new send, inside the shared alert cap.
+Feeds that carry `c` from 18 Dec: MTG Compare, DexCompare, TCG Prices. Remove the line if its click rate is under 1% over 4 sends.
+
+## 2026-12-18: The sponsor "Featured" tile, built switched off
+
+Owner, 2026-12-18: "boxes and cases everywhere" (plan W11). The 17 Dec sponsor pitch needed a concrete thing to buy: the top left tile
+of the side rails as a "Featured · <sponsor>" tile for a store's or brand's own box or case (`src/lib/featured-tile.ts`,
+`GutterAds.tsx`, surface `featured_tile`). `FEATURED_TILES` is empty, so nothing shows. An entry runs only in its markets and between
+its dates, links https only, never Amazon, never changes price order and never claims "cheapest"; it takes one TCGplayer tile's place.
+Its price is the owner's call (one decision card on 18 Dec; recommendation: free inside Gold for the 11 companies pitched, US$99 per
+site per four weeks alone). Rift's rails first; the Dex, MTG and TCG Prices rails get the same entry when the first sponsor is placed.
+
+## 2026-12-18: The case line under a booster box's prices (boxes and cases programme, W2)
+
+Owner, 18 Dec: "boxes and cases everywhere". A booster box page whose set's case has a US TCGplayer row gets ONE quiet line under
+the price list from 2 Jan 2027 (`components/CaseLine.tsx`): "Case of N: US$X at TCGplayer (≈ US$Y a box) · Ad", or the case's
+name when its title states no count (`caseCount`, never guessed). US$ because TCGplayer sells in US$ only, so the server HTML is
+the same for every market. It is `bx-only`: the programme's 20% holdout never sees it and the 16 Jan read (`bx-rc`) measures it;
+no separate A/B (the same line is the cm1 A/B on Dex and MTG). OutboundLink surface `case_line`, placement `case-line`, tier
+`case`; never the cheapest, never JSON-LD, an alert or a feed. Remove (plan section 10): paid clicks per visitor not up in the on
+arm, or buy clicks down, by 16 Jan.
+
+## 2026-12-18: "Case available" on Booster Box tiles in /sealed (boxes and cases programme, W7)
+
+From 2 Jan 2027 a Booster Box tile on /sealed whose set's case has a price in the market shown carries a small "Case available"
+chip on its photo's bottom corner, `bx-only`, linking the case's own page. The view builder computes the pairs from every group,
+not just the filtered ones (`lib/sealed-view.ts` `caseKeys`, `lib/case-link.ts` `caseKeyFor`/`caseChipOn`); before 2 Jan the view's
+payload is unchanged. The chip is a real link, a SIBLING of the tile's link like the watch heart (a link inside a link is invalid
+HTML), placement `case-chip`, tier `case`. /browse's tiles are left alone (bb1 runs there to 1 Jan). Remove (plan W7): under 10
+chip clicks a week after 14 days.
+
+## 2026-12-18: "Boxes and cases this week" in the sister sites' weekly email (boxes and cases programme, W9)
+
+Owner, 18 Dec: "boxes and cases everywhere"; he okayed emailing users without asking (5 Dec). The weekly biggest-drops email
+(`lib/sister-alerts/digest.ts`, DexCompare, MTG Compare, TCG Prices and the other sister sites) gains one block under the drops:
+up to three cases that a box in the site's feed names as its case (`c`), priced in the reader's region, with last week's price
+beside it when the edition has one, biggest fall first. Stored with the edition's drops under `_cases` (no new column; `readDrops`
+skips non-region keys). It rides an email that already goes out (MIN_DROPS still decides whether one is sent): no new send, so the
+Brevo ceiling of 16-26 Dec is untouched. Links go to the site's own case page (no eBay link in email), utm `email-case`. Box count
+and price a box only from the case's own name. Remove (plan W9): block under 1% click rate over 4 sends.
+## 2026-12-18: "Still looking at …?" return card (boxes and cases programme, W4 step 2)
+
+Bill's idea in the plan: remember what a visitor looked at and show it again. From 2 Jan 2027, for the programme's "on" arm only
+(`bx-only`), a sealed product page remembers itself in the browser (`lib/bx-last.ts`, localStorage `bx-last`, the last 5, product
+slug, name, own-page link and photo; no cookie, nothing sent anywhere). On a later visit (the newest entry 30 minutes old or more)
+/sealed shows ONE inline card above the grid (not the home page: hb1 owns it to 15 Jan): "Still looking at <product>?" linking its own page.
+No price is claimed (a stored price can be days old; today's is one click away). Inline, never a pop-up, so it is outside the
+one-prompt rule. An inline boot marks `<html data-bxl="1">` before paint so CSS reserves the card's height (CLS 0). Placement
+`return-card` (ad_seen), event `return_card` on click. Remove (plan W4): under 20 clicks a week network-wide after 14 days.
+The rail's last-viewed first tile (the other half of W4 step 2) is not built here: the rails draw TCGplayer's own tiles, and a
+product the visitor viewed is often not among them.
+
+## GEO: sealed pages answer questions, and the audit scores citability (2026-12-18)
+
+Bill, 18 Dec: "we need to make sure we are set up for GEO properly". Being readable by AI crawlers (the AEO audit) is not the
+same as being worth quoting. `scripts/aeo-audit.ts` now scores GEO apart (`geoScore`): question headings or FAQ on pages,
+FAQPage on product pages, a fresh date, an answer line that names the store, meta descriptions, one brand name in
+og:site_name and Organization, Organization logo, a methodology page, open data, llms.txt links, comparison pages, about and
+contact. The sealed page gets `sealedFaq` (lib/sealed-answer.ts): two or three questions built only from the answer line's
+store rows (never eBay or Amazon as the cheapest), shown as plain `<details>` and sent as FAQPage. `tests/sealed-faq.test.ts`.
+## 2026-12-18: Advertising and store prices cut to a rate rule anchored at about US$50 a month
+
+**Why.** The owner, 18 Dec: "we're charging way too expensive right now for stores. We need to make it a lot cheaper ... and
+then go up from there ... around $50 ... per month ... we can make things dynamic as well." The 7 Dec packages ran to US$499
+(Dex Gold) and US$1,199 (all nine) for four weeks and the single listing was US$100 a week; in eleven days only one store paid
+(Iconic, Spotlight at US$36.75) and every company enquiry stalled at the quote.
+
+**What.**
+- **The rate rule** (`rulePrice` in `lib/sister-ads/packages.ts`): Bronze is US$1.50 per 1,000 monthly visits to the site,
+  rounded to the nearest price ending in 9, never under US$19; Silver 2 x Bronze + 1, Gold 3 x Bronze + 2; a group is priced
+  on its combined visits and all nine take 40% off. The SCOPES table must equal the rule (`tests/advertise-packages.test.ts`),
+  so a refresh of `AD_SITES` (when a site's visits move by a quarter) re-derives prices: they rise with traffic.
+- **Today's table (US$ per four weeks, Bronze/Silver/Gold):** Dex 49/99/149, MTG 49/99/149, Rift 19/39/59, OP 19/39/59, the
+  five smaller games 29/59/89, all nine 99/199/299.
+- **Store spotlight unchanged at US$49** (all eight card sites, the store's market, four weeks free): it was already the anchor.
+- **Single featured listing US$19 a week** (was US$100), `WEEK_PRICE_CENTS`.
+- **Pay on results**: a listed shop may run its spotlight on commission through its own affiliate programme instead of the fee,
+  arranged by hand (free-weeks grant + the shop's tagged link). FAQ line on every advertise page.
+- Copies updated byte-for-byte in the nine sister repos (`src/lib/advertise/packages.ts`, `core.ts`, `AdvertiseKit.tsx`;
+  Dex `featured-ads.ts`). Rows already sold keep their price; open offers are re-quoted by email at the new rate.
+
+## The Card Hive's sealed, and Card Critter through its Google Merchant feed (2026-12-18)
+
+Both shops asked to be listed (replies from riftcompare@ on 18 Dec). **The Card Hive** (UK) was read for singles only; the
+sealed importer now reads the same public Firestore `shop` list for its non-single Riftbound documents
+(`hiveSealedProducts`, lib/cardhive.ts: 13 on 18 Dec, boxes, packs, Proving Grounds, a Showdown Deck, Gift of the Rift).
+The shop sells only Riftbound, so a name without the word gets "Riftbound " in front; the sealed gates (isRiftboundSealed,
+looksSealed, classifySealed, sealedSetCode) still decide and may refuse. A failed read keeps yesterday's rows.
+**Card Critter** (AU, vetting passed: trading since Sept 2026, ACN 661 621 290) has no public product JSON, so Rift gets
+platform `googlefeed`: lib/google-shopping-feed.ts is the Dex/MTG reader copied byte for byte (robots of the feed host, one
+request, 401/403/429 stops, currency checked, new items only, links on the shop's host), and lib/googlefeed-store.ts turns
+items into singles products: the title must name Riftbound and, with `feedProductType`, the shop's product_type must start
+with it ("Singles"). The title matcher decides every printing (the feed has no ids; its titles carry "Radiance 075/167",
+which resolveCardId reads). Singles only for now: the sealed importer skips googlefeed. Postage A$2.50 from the feed's
+g:shipping, unmeasured in the shipping snapshot. `tests/googlefeed-store.test.ts`, `tests/cardhive.test.ts`.
+
+## SWUCompare and FabCompare join the store spotlight and the ad packages (2026-12-18)
+
+Every SWUCompare product page asked `/api/sister-ads/swu/spotlights` and got a 404: the two sites launched on 18 Dec with TCG
+Prices' spotlight box, but `SPOTLIGHT_SITES` and `AdSiteKey` here did not know `swu` or `fab`. Both are now in
+`SPOTLIGHT_SITES` (one spotlight still runs on every card site, still US$49 for four weeks: the new sites add reach, not price)
+and in `AD_SITES`. The store-traffic key parser (`parseStoreKey`) was a hand-written list of the eight sites, so clicks from
+the new sites would have been dropped silently; it is now built from `SPOTLIGHT_SITES`. Packages: both join the smaller-games
+group (`small5`, now seven games, US$29/59/89 for Bronze/Silver/Gold, unchanged because the rate rule prices the group on its
+combined visits) and every-site package (`all9`, now eleven sites, US$99/199/299). No one-site package for them: with no
+audience the rule would floor them at US$19, cheaper than the group they belong to. Their visits are 0 in `AD_SITES` until a
+month of Vercel Web Analytics exists, so no page claims visitors they have not had. The keys `small5` and `all9` stay as they
+were because stored orders carry them. `adSiteForOrigin` now drops `www.` on both sides, so FabCompare's www origin is
+accepted. `tests/advertise-packages.test.ts`, `tests/store-spotlight.test.ts`.
+
+## TCGplayer leads: the takeover is TCGplayer only, and tg1 makes the TCGplayer row glow (2026-12-18)
+
+Owner, 18 Dec: "TCG player is our biggest lever … the pop-up ads should be more focused around TCG player … the price rows should be
+more focused on TCG player. Maybe TCG player can have a bit of a glow." The numbers (this site's /admin/earnings tags against Vercel
+buy_click, 1-17 Dec, Rift + Dex + MTG + OP + TCG Prices): TCGplayer A$968 from 3,457 clicks (A$0.28 a click, A$7.20 an order) against
+eBay A$340 from 2,072 (A$0.16, A$2.90). Rift alone is the exception, A$0.32 against A$0.38. Takeover tiles 12-18 Dec, network: TCGplayer
+A$191.56 (14 orders) against eBay A$29.98 (4); on Rift 16-18 Dec, TCGplayer tiles were clicked by 20 of 570 browsers shown, eBay's by 7
+of 513, with paid clickers per arm level (17 against 21). eBay's untagged phone-app sales (about A$40 a day, the "No tag" row) are not
+in any eBay figure above, so an eBay click is worth more than its tags say.
+- The takeover (`SiteTakeover.tsx`) offers TCGplayer only; the 10% holdout stays, so `tko_arm` still reads the pop-up's net effect. A
+  browser that had kept "ebay" is dealt again (`kitArm`).
+- tg1 (`lib/tcg-glow-boot.ts`, `lib/tcg-glow.ts`): one coin `tg1-arm`, `<html data-tg1>` before the first paint. In "glow" a TCGplayer
+  link in a price-list row (`TG1_SURFACES`: table, table_pinned, sealed_row, sealed_pinned, modal, us_row) carries `data-tg1`; CSS rings
+  the button and washes its row (globals.css). Colour only, nothing moves, the Ad tag stays, no "cheapest" claim. Event `rift_tg1`
+  k = arm:seen|buy|paid|tcg; reader lines `tg1` (Dex, MTG, TCG Prices, xp kit) and `rc-tg1`. Goal TCGplayer clicks per visit, guard
+  paid; 19 Dec to 2 Jan, sequential. Ship if TCGplayer clicks rise and paid and buy clicks do not fall; remove otherwise.
+  `tests/tcg-glow.test.ts`.
+
+## 2026-12-19: +5 giveaway points once a day for a store-link click
+
+Owner: "clicking on a buy link also earns +5 points once a day". Built as a contribution kind `buy` (lib/contributions.ts), recorded by the
+click beacon (`/api/click`) for a signed-in member, once per Sydney day across sites (site "all", ref = the day), outside the daily
+contribution cap and never counted in Top deal hunters or the member's contribution totals. Only a click on an independent store's own,
+unpaid link earns it: never eBay, Amazon or TCGplayer and never a link marked paid, because Amazon's Operating Agreement (no incentives
+for Amazon links), EPN and TCGplayer's Impact programme forbid rewarding clicks, and a ban costs far more than the clicks earn. RiftCompare
+only for now: sister sites' beacons carry no session. Open for the owner: rewarding eBay, Amazon or TCGplayer clicks (not recommended).
+
+## 2026-12-19: two one-time giveaway tasks (finished profile, 5-card collection)
+
+Owner: "more channels to give people giveaway points", only things that need nobody's help. `taskPoints` (lib/giveaway.ts): a finished profile
+(all five profile-extras parts) and at least 5 different collection cards are each +20, once per round, read from the account at the draw
+(liveWeights) and added to the community points; rounds opening from BONUS_190_FROM only, so a closed round never changes. A price alert is
+not a task: it already gives the free bonus. Purchases through eBay or TCGplayer are NOT rewarded: our links carry no account, and the
+programmes' rules (Amazon's explicitly) forbid incentivised purchases.
+
+## 2026-12-19: calmer pop-ups (owner)
+
+A visitor wrote that a site of ours was "really annoying … mandatory pop up ads, with countdown timers … avoid it". The owner: "make
+the pop-ups less mandatory … like 3 seconds". The takeover pop-up now locks its close button for 3 s (was 5), shows at most every
+second page, never comes back on a page after it was closed (the 45-60 s same-page repeat is gone), and shows at most 6 times a visit
+(was 8-12). Holdouts, Premium exclusion and the window are unchanged. Events carry a new settings version so the old and new periods
+read apart.
+
+## 2026-12-19: Impact bonuses never drop off the dashboard
+
+Owner, 19 Dec: "why did the performance bonus earnings disappear from the dashboard? ... It shouldn't be disappearing." The bonus
+line came only from the latest read of Impact's Other Earnings report, so any read that did not list a month (a report that
+answers without the row, a bonus that leaves the report once paid, a failed read with no earlier result) took it off. Now every
+bonus month ever seen is kept in the stored row `earnings:impact-bonus-ledger` (`keepBonusMonths`, core.ts): a month the latest
+read shows takes its figure, a month it doesn't keeps its last one. The ledger is seeded with the two bonuses read off the portal
+on 17 Dec (`KNOWN_IMPACT_BONUSES`: Oct US$125.72, Nov US$319.55), and the detail line says when months were kept from earlier reads.
+
+## 2026-12-19: traffic gates: growing sites earn their ads (owner)
+
+Owner, 19 Dec: tone down pop-ups and ads in general on growing sites until they have consistently 100 visitors a day (ordinary
+ads) and 200 (pop-ups); flagships keep their pop-ups. `traffic-gates.yml` (daily 02:40 UTC, `scripts/traffic-gates.mjs`) reads
+each growing site's Vercel Web Analytics visitors per UTC day, China left out (Gundam's 18 Dec "871 visitors" were 682 from CN),
+and force-pushes ONE public file to the `traffic-gates` branch: per site `ads`, `popups` and the date it last changed, never a
+count. "Consistently" = 7-day median at or above the line; once on, it stays on until the 14-day median is under 80% of the
+line. Growing sites: OP, Gundam, Lorcana, Cyberpunk, Fab, SWU, TCG Release Dates, Rip the Box, Scent, KaeYoung, Brick, Cam,
+Figure, Wargame, Compare Empire. Flagships (Rift, Dex, MTG, TCG Prices) are not in it. Each growing repo reads it at build
+(`traffic-gate.cjs` in next.config) and falls back to its committed `src/lib/traffic-gate.json`; the gate only turns ads off,
+paid price rows are never gated. First read (7-day medians, CN out): OP 244, CE 314, Scent 303, Brick 112, Wargame 79,
+Lorcana 50, Cyberpunk 49, KaeYoung 39, Gundam 32, TRD 8, RTB 2, Figure/Fab 0 (new or just unpaused), SWU no analytics. Cam
+lives in the On Devil team, which the token does not list: it stays on its committed fallback (off) until VERCEL_EXTRA_TEAMS
+or a token for that team reaches it. Ops check: JOBS "Traffic gates job".
+
+## 2026-12-19: pb1, the phone deals bubble against the pop-up (owner)
+
+Owner, 19 Dec: "a little bubble in the bottom left ... TCG player deals ... you can also have the three dots and you can just
+dismiss that ... we shouldn't include it when we have pop-up ads ... It's either the pop-up ads or that ... do it on our flagship
+websites ... make sure like it's pretty beautiful."
+
+- **The test.** pb1, 20 Dec 2026 to 2 Jan 2027, phones (<768px) only, while the takeover runs, on RiftCompare, DexCompare, MTG
+  Compare and TCG Prices. Arm `popup` (control) keeps the toned-down takeover (k3) exactly as it is; arm `bubble` gets NO pop-up and
+  instead, from the visit's 2nd page, a "TCGplayer deals" pill bottom-left (`components/DealsBubble.tsx`, the same file on all four
+  sites; rules in `lib/deals-bubble.ts`). A tap opens a bottom sheet of TCGplayer's sealed deals, cases first, then boxes; the ⋮
+  menu hides it for the visit or for good. Desktop and each site's existing holdout (Rift 20%, Dex and MTG 10%) are untouched;
+  TCG Prices' takeover has no holdout.
+- **Rules it keeps.** TCGplayer only (no Amazon, no eBay), labelled Ad, rel sponsored; never on the landing page; never while
+  typing, over another dialog or over the phone ad dock; never for Premium (inside `NoPopupsForPremium`); stays dismissed; fixed
+  and slid in from off-screen, so no layout shift and nothing in the page's flow; lifts itself above a fixed or floating bottom menu.
+  Light or dark is read from the page's own background.
+- **Exposure and goals.** Exposed: a phone in the test on its visit's 2nd page, both arms; `deep` on its 3rd. Goal paid; guard buy;
+  `deep` and `back` (return within 14 days) answer Bill's retention worry. SEQUENTIAL (daily look from day 3, early call at
+  p<0.005 with 100+ hits). Reader: TCGEmpire `experiments.ts` lines `pb1` (Dex + MTG + TCG Prices pooled, event `xp`) and `rc-pb1`
+  (Rift, own coin `pb1-arm`, event `rift_pb1`). Bubble events: `bubble` {k: shown|open|close|click|dismiss|empty, v}.
+- **Ship rule.** Bubble wins if paid clicks per exposed visitor hold or rise and buy, deep and back do not fall: then the bubble
+  replaces the pop-up on phones. Otherwise the pop-up stays and the bubble is removed.
+
+## 2026-12-19: AI shopping agents get our page or our tagged links, never a bare store link (owner)
+
+Owner, 19 Dec: "people are going to start getting AI to do their shopping for them ... if they use AI to do shopping for them, it
+goes to Rift Compare and they still have a tracked link."
+
+- **How agents shop now (web research, 19 Dec).** ChatGPT, Claude, Perplexity and Gemini read our server HTML (search fetchers run
+  no JavaScript) and our machine files, then hand the person a link. OpenAI retired Instant Checkout in March 2026 and ChatGPT
+  stopped adding UTM tags to cited links in October; Google's UCP checks out inside Gemini/AI Mode for Merchant Center merchants
+  only; eBay's user agreement bans unapproved buy-for-me agents from 20 Feb 2026. So for a comparison site the click still goes
+  through a link the agent read on our page, and that link must be our tagged one or our own page.
+- **The leak, fixed.** `/api/v1/sealed.json` handed out each store's own URL (untagged). Every listing `url` and the group's new
+  `page` are now our product page (`lib/public-sealed.ts`). A tagged store link is never put in a machine feed: links others pass
+  on open our page (the 18 Dec shared-link rule, EPN Network Agreement 3.C). `/api/v1/card/<id>/listings.json` already returned
+  tagged `buyHref`s before this; left as is and raised with the owner.
+- **llms.txt** has a "For AI shopping agents" section: send the buyer to the product page or a buy link on it, keep links
+  unchanged, the commission is disclosed. The same section is on DexCompare, MTG Compare, TCG Prices and OP Compare.
+- **Measured weekly.** `scripts/aeo-audit.ts` counts, per sampled page, the eBay/TCGplayer/Amazon buy links an agent reading the
+  HTML sees and how many carry our tag (`scripts/agent-links.ts`); `aeo-report/latest/summary.md` gains a "Buy links an AI
+  shopping agent would hand out" table. It is not part of the AEO score. `tests/agent-links.test.ts`.
+
+## 2026-12-19: the A/B reader asks each kit test by its own key prefix
+
+- **What went wrong.** Day 1 of k1 (18 Dec): Vercel answers at most 100 values of `k` per query, largest first. Even a test's own
+  window (the 16 Dec fix) still held 100+ values on Dex and MTG, because eleven kit tests share the `xp` event. k1's small counts
+  (paid, tcg, ebay, back: 12 of its 21 keys) fell off the end, so `k1-duo`'s paid goal would have read near zero.
+- **Fix.** `refreshExperiments` makes one query per kit test and window with `startswith(eventData/k,'<id>:')`. Checked against
+  the live API on 19 Dec: the prefix query returned all 21 k1 keys where the window query returned 9 to 11.
+- **Day-1 counts (18 Dec to 19 Dec 07:40 UTC, visitors).** k1 seen off/go/duo: Dex 41/27/26, MTG 21/41/26. v1 seen a/b on
+  TCG Prices: 29/27. Every arm sends events; `qv_hero` fires on both sites.
+
+## 2026-12-19: Affiliate leak audit in a real browser; email eBay buttons open our page
+
+Owner, 19 Dec: "make sure all of our websites … have the affiliate links wrapped inside of it … I don't want any leakage."
+
+- **Why a second audit.** `affiliate-gap-audit` reads server HTML only, home plus six products, and had never read the five
+  newest sites. Links drawn in the browser (Amazon rows, region switches, pop-ups, deals bubbles, quick views, rails) were
+  invisible to it.
+- **`scripts/affiliate-leak-audit.ts` (`affiliate-leak-audit.yml`, Sundays 19:47 UTC):** every live site in Chromium, about 19
+  pages each picked from the home page and sitemap so every page type is read, in US/UK/AU/CA/DE; our `/go` redirects followed
+  hop by hop with a person's headers; llms.txt and the feeds it lists read; a sample of paid links clicked with navigation held
+  back to check a tracking request leaves. Red on any eBay link without campaign 5339155912 or a customid, an Amazon link
+  without OUR tag for that Amazon store (`AMAZON_TAGS`, `amazon-wrong-tag`), a TCGplayer link outside Impact account 7385758
+  (`tcgplayer-wrong-account`; the three Vercel vanity codes of Gundam, Lorcana and YGO are allow-listed after a live read showed
+  an Impact click), or an unread site. Ops job row added.
+- **First reads (19 Dec):** 20 sites, about 8,700 unique outbound links, 0 untagged or wrongly tagged programme links, 0 of our
+  redirects that failed to reach a store, every sampled paid click sent `buy_click`.
+- **Email leak fixed.** Alert, graded-watch and auction emails linked eBay listings with our tracking stripped (EPN treats email
+  as messaging, approved in advance, 2026-10-27), so every such click earned nothing. `emailBuyUrl` now opens our card page,
+  whose eBay row carries our tag and is the visitor's own click on our site (the 18 Dec rule: links outside our pages open our page).
+
+## 2026-12-20: The newest guides and posts, high on every home again (owner)
+
+Owner, 20 Dec: "blogs and guides are our biggest lever to get visitors … I see a lot of sites putting it on the homepage … very easily
+accessible … They were the enabler for … a really big rift compare boom … now we're kind of putting less priority on it. I don't
+like it." The record agrees: in the six weeks to 9 Nov, /guides/* and /blog/* (about 130 of ~1,900 indexed URLs) brought ~80 of
+~150 Google clicks a day; the editorial band sat directly under the hero from 28 Sep to 19 Oct, the weeks clicks peaked, then moved to
+the very bottom (text-first, images only from md). `HomeReads` (components/home/HomeReads.tsx) puts the six newest published articles,
+each with its real product or card photo (lib/article-photo.ts), in one sideways row under the box shelf on "/" and every region
+home, before HomeSections. The products keep the first screen; EditorialHub stays at the bottom with the curated lists and the trust
+line. In-memory articles, no DB read; plain links; photos out of flow (tests/hero-image-fit.test.ts's invariant).
+
+## 2026-12-20: The quick view's headline price gets its own buy button, and a failed price read says so (owner's recovery brief)
+
+Owner, 20 Dec (recovery brief run in a thread, no browser): in the week to 19 Dec Rift's phone visitors rose 1,335 → 1,413 while
+phone visitors clicking Buy fell 286 → 225 (21.4% → 15.9%; Vercel, production). Phone quick view opens were flat (817 → 842), so
+the modal is where to act, though the two populations differ and the drop also overlaps the 16-19 Dec takeover pop-up (toned down
+19 Dec, #1140). Two defects in the card quick view (components/QuickView.tsx):
+- **The "Cheapest price" box named a price with nothing to tap.** It now shows the one offer behind the lowest item price in this
+  market (lib/quick-offer.ts: the modal's own in-stock, non-converted rows plus Fetch TCG in Australia; item price first, then known
+  postage, unknown postage never read as free; positive finite price and an absolute http(s) destination only) with the store, price,
+  postage in words, Foil only when the listing says foil (never "Non-foil", a plain row's finish is not always known), condition,
+  the Paid-link tag when paid, and "View deal at <store>" through the same OutboundLink and affiliate URL as its row
+  (components/QuickOfferBox.tsx). One `buy_click`, placement `quickview_top` (data-place), surface `modal`, page_type `quickview`.
+  The full comparison under it is unchanged; nothing is re-ranked. Loading keeps the tile's price without a button; nothing in stock
+  keeps the last-known box. Same idea as k1 (Dex + MTG, 18-31 Dec), shipped outright here on the owner's brief.
+- **Any failed price read became "No in-stock listings" and an in-stock alert.** `setPrices([])` turned a 404, 429, 500, a body that
+  was not JSON or a dropped connection into a false sold-out. lib/quick-prices.ts names each outcome, cuts a hung request at 12 s,
+  aborts a superseded one, and the modal shows "Couldn't load store prices" with Retry and the full card page, no alert. The listing
+  request no longer repeats on a market switch while intl is on (the route returns every market); with intl off the market is part of
+  its key. Fetch-only AU stock now counts as stock for the alert's wording.
+- Phone art in the modal 190 → 132 px wide (desktop unchanged) so the headline sits higher.
+Measure (full UTC weeks after the release, equivalent weekdays): phone visitors with any `buy_click` / phone visitors on Rift, beside
+`buy_click` with placement `quickview_top`, so moved clicks are not counted as new ones. tests/quick-offer.test.ts (mocked fetch and
+timers, server rendering).
+
+## 2026-12-20: Rift's pop-up is TCGplayer and eBay 50/50 again, and browsers kept on TCGplayer are dealt once more (owner's card)
+
+The owner picked "Yes, 50/50 eBay and TCGplayer" on the card asking to bring eBay back into the Dex and Rift pop-ups: Rift's tracked
+eBay clicks fell from 10-17 a day to 1-2 under the TCGplayer-only pop-up of 19 Dec (#1131). `RIFT_STORES` (`SiteTakeover.tsx`) is
+both stores again, used by the kit and by pb1's holdout check alike (a check on a narrower list re-deals and stores a different arm).
+Timing (k3: 2nd and 4th page, 2 s lock) and the sealed-only tiles are unchanged, and so is the 20% holdout.
+Why the re-deal: `kitArm` keeps a browser's arm forever, and every browser seen 19-20 Dec kept "tcgplayer", so adding "ebay" alone
+would reach only new browsers. `redealOnce` (`lib/takeover-redeal.ts`, once per browser, key `tko-redeal`) deals a kept "tcgplayer"
+again between the two stores, never into the holdout, so the holdout cohort is the one it was. pb1 now counts an eBay tile as a paid
+click, not a TCGplayer one. Read it on the per-site takeover tags: EPN customid `takeover_<market>`, Impact `rc-*-tcg_takeover`.
+
+## 2026-12-20: Rift's two recovery fixes ship with [owner-now] (owner: "Deploy anything urgently this is important")
+
+#1154 (quick view buy button, honest price failure) and #1155 (pop-up 50/50) each carried `[deploy] [urgent]`, and the gate skipped
+both: the last production build was the 23:10 UTC data release, inside the 8-hour `[urgent]` floor. The owner's 04:35 UTC message
+("Deploy anything urgently this is important") is the owner saying the release cannot wait, which is what `[owner-now]` is for. One
+release carries both, so the network still builds once for them. No change to the gate itself.
+
+## 2026-12-20: The takeover pop-up has no timer at all (owner)
+
+Bill, 20 Dec: "I think it's scaring a lot of people away from our websites … maybe make it more subtle … maybe we even just get rid of
+the timer altogether." The kit's close lock goes from 2 s to 0 (`KIT.CLOSE_LOCK_S`, settings "k4"): the ✕, Escape and "No thanks"
+work the moment it opens, and a tap on the dim around the sheet closes it too. The dim is lighter (black 50%, no blur, was 85% with a
+blur). When it opens is k3's (never the landing page, the visit's 2nd and 4th page, at most 2), and so are the arms and the 20% holdout.
+The quieter format Bill means by "like YouTube" is the deals bubble, already in test against the pop-up on phones (pb1, 20 Dec to
+3 Jan): if it wins, it replaces the pop-up. Never put a countdown back without the owner.
+
+## The store fold test (f1) ended on every site: a comparison site shows every store (owner, 2026-12-20)
+
+The owner, 20 Dec: "If people look at our website and they think there's only eBay and TCG Player websites, then it's not actually
+useful at all... other people should be able to click the other store prices as well... I think it should all be there." f1's
+"fold" arm (17 Dec, aiming at an 80% paid share) showed the paid rows, the cheapest store, then hid every other store behind
+"Compare N more stores", for half of visitors. It ended at 2026-12-20T06:00:00Z on Rift (`lib/fold-test-boot.ts`), Dex (CompareEmpire
+#671), MTG Compare and TCG Prices (`lib/xp.ts`) and OP Compare (`lib/fold-test.ts`, before its 21 Dec start): past its end no boot
+sets the attribute, so every visitor sees every store row. Dex's store-row clicks halved from 18 Dec, the day f1 started. The quick
+view's "View deal at <store>" button (#1154) is not a fold: it names the cheapest in-stock store of any kind and the full list
+stays under it. Never hide store rows behind a click to raise the paid share again; win paid clicks with paid rows that sit
+alongside the stores.
+
+## 2026-12-20: A/B tests: a losing arm is cut early, every test, every read (owner)
+
+Owner, 20 Dec: "For A/B tests, if they're significantly underperforming, we need to cut them early. They might be causing really
+big issues. And then you have your answer, which A or B, right? Obviously, the one that fucked everything up is not the answer."
+The store fold (f1, entry above) is why: Dex's store-row clicks halved from its first day, 18 Dec, and the old guardrail (300 hits
+in the FIRST goal, 30% down, p < 0.01) could not see it, because f1's first goal was paid clicks, which rose while buy clicks fell.
+
+The rule (`harmOf` in `lib/earnings/experiments.ts`), for every running test, old rule or sequential, from its 2nd day: on each
+money metric it counts (its first goal, its guard, paid, buy; never `back`, `switch` or `deep`), when the variant (arms[1]) is
+20%+ under the control at p < 0.01 with 40+ control hits, the line reads CUT NOW and the variant is switched off that day; the
+control is the answer. It is checked before the sequential early call, so a paid "win" that costs a fifth of buy clicks is cut,
+not shipped. Simulated (14 daily looks, three nested money metrics, 50-400 exposures an arm a day): 2-5% of no-difference tests
+are cut by chance, which costs a test and never money; a 30% drop is cut in 2-7 days, a 15% drop about half the time. A control
+that loses is not cut: that is the early-call and end-date rules' question. No network reports earnings per arm, so paid clicks
+stand in for earnings per visitor.
+
+Alert: `/api/cron/ops-notify` adds `abCuts` (test ids, arms, percentages; `experimentCuts` over the stored read, refreshed every
+three hours) and the ops monitor's `ab:cuts` check is crit while one is due, so the owner is emailed within hours, not in the
+Monday report. Cutting a test = its end in that site's `lib/xp.ts` (or its own test file) set to now and `to` here; it rides that
+site's next daily price release. `tests/experiments.test.ts` pins the rule and the wiring.
+
+## 2026-12-20: Web Analytics API: one hourly budget, stored copies, and a breaker (owner: "I can't even see any of our analytics")
+
+/admin/analytics showed "34 Vercel projects read, 32 without data": every project answered 429 `api-web-analytics-aggregate`, "try
+again in 60 minutes (more than 400". Only CamCompare read, because it sits on the On Devil team with its own token. Vercel lets a
+token make about 400 Web Analytics queries an hour, and we were spending far more: the analytics page read every project live (ten
+queries each, ~340 a visit, memoised only in one server instance), /admin/earnings and HQ read buy clicks and shared-link counts live
+(~70 queries each per visit), the 3-hourly earnings cron's Amazon-clicks read was ~340 on its own (every project, five keys, two
+windows) plus the A/B reader (~55) and the search test, and read-only workflows on claude/* branches (the 20 Dec click audit: ~11
+queries a project, retrying each 429 every 20 s) shared the same token. Any two of these in one hour blanked every dashboard.
+
+Now (`lib/analytics/vercel-budget.ts`, `lib/analytics/vercel.ts`):
+- Every Web Analytics query goes through `get()`, which counts it in the Counter row `vercel-wa:<YYYYMMDDHH>` and refuses it past
+  `VERCEL_WA_HOURLY_BUDGET` (default 300, leaving room for one-off reads). A 429 opens a breaker until the time Vercel names
+  (Retry-After, x-ratelimit-reset or the message, else an hour), shared through `earnings:vercel-wa-state`: nothing is sent while
+  it is open, because retrying keeps Vercel's window full.
+- /admin/analytics draws a stored copy (`earnings:web-analytics`) with its "as of" time. A refresh (cron every 6 hours, the
+  Refresh link at most every 30 minutes) re-reads only the last 60 days by day and 24 weeks by week (4 queries a project), the full
+  range once a week per project, stalest first, stopping at the budget; a project not read yet says so and waits for the next one.
+  A project with Web Analytics off costs one query, not ten. Readers other than this page ask only for projects that are our sites.
+- The pages' buy-click, shared-link and share counts are kept six hours (`earnings:wa-<name>-<days>`); a read that would not fit
+  the budget, or fails, shows the last copy with its time instead of zeros.
+- The earnings cron runs the Web Analytics readers one after another, each only when due: analytics 6 h, A/B programme 6 h,
+  Amazon clicks 12 h, search test 12 h (`earnings:wa-cron-last`).
+- The ops monitor's "Vercel analytics API budget" check is RED for six hours after any 429 and amber past 80% of the hour.
+- Read-only scripts on branches must not query Web Analytics in a loop or retry 429s; read the stored copies, or ask for a
+  reader here. `tests/analytics-budget.test.ts` fails a file under src/ that calls the API outside `get()`.
+
+## 2026-12-20: Tell members the pop-ups are off (owner: "email all of our users ... explain honestly")
+
+The takeover pop-ups ran on the card sites from 16 Dec, were toned down on 19 Dec and switched off on 20 Dec because they moved
+affiliate money from the price rows rather than adding to it and some visitors found them annoying. The owner asked for an honest
+one-off note to every member, in daily batches. `lib/popups-off-email.ts` (campaign `popups-off`, allowed in `MARKETING_ALLOWED`)
+sends it to the shared account list: every market, deduped by lowercased address, not admins or seed accounts, not opted out of
+announcements or the account digest, one per account through the Counter row `popoff:<userId>`. It is short, sells nothing and
+offers no discount. Brevo's free tier is 300 a day and the Christmas (16-21 Dec) and giveaway (22-26 Dec) batches fill it, so
+`popups-off-email.yml` sends 280 a day from 27 Dec (200 on Monday 28 Dec, beside the 80 watch-starter batch) until everyone has it;
+the route refuses to send before 27 Dec or from 8 Jan 2027. OpCompare keeps its own account table and is not in this list.
+
+## 2026-12-20: Released now with [owner-now]: the analytics budget (#1164) and pop-ups off (#1163)
+
+Bill, 20 Dec 23:07 UTC: "Let's deploy all of this to production urgently as well, please." The last production build was the
+14:56 UTC data release, inside both the 12-hour code gap and the 8-hour `[urgent]` floor, so this release carries `[owner-now]`.
+One build ships both merges. No change to the gate.
+
+## 2026-12-21: Web push alerts for DexCompare's MSRP and pre-order pages (a two-week trial)
+
+Bill, 21 Dec (bold ideas, idea 5): "a no-account notify me button with browser push", only on Dex's MSRP and pre-order pages, calm and
+opt-in. The subscription store and the sender live HERE, with the shared alert service, because DexCompare has no database and must
+keep none (its CLAUDE.md). `POST /api/sister-push` (exact-origin CORS, like `/api/sister-alerts`) keeps a browser's push endpoint and keys
+for a site and its topics (`WebPushSubscription`): no address, name or IP; endpoints are accepted only from the push services' own hosts
+(`isPushEndpoint`), so the sender can never be aimed at another address. Subscribing answers 503 until `VAPID_PUBLIC_KEY` and
+`VAPID_PRIVATE_KEY` are set on Vercel, so the button never reports a success that cannot send. `web-push.yml` (15:40 and 22:10 UTC, after
+Dex's two releases) calls `/api/cron/web-push`, which reads `dexcompare.io/push-feed.json` (near-retail products and open US pre-order
+sets), notifies each item once (`WebPushSeen`; an item gone for two runs notifies again when it returns), the first run per topic only
+seeds, one notification per subscriber per 20 hours, 404/410 removes the subscription, six-month expiry. Links carry
+`utm_source=push&utm_campaign=push-msrp|push-preorders`, which Dex's analytics counts as visits and, through `campaign_buy`, as buy clicks.
+Opt-ins are Dex's `push_optin {topic}` events and the cron's `byTopic` counts. Never push to a Premium-hidden thing: the topics are
+public pages only. Trial: the button shows on Dex until 18 Jan 2027; subscribers keep their pushes. Tests: `tests/web-push.test.ts`.
+
+## 2026-12-21 — Launch fortnight: "in stock under MSRP" signup and the launch board (Legacy first)
+
+Owner's yes to the launch fortnight (Legacy and Gundam GD07 29 Jan, MTG Nauctis and Lorcana Inkdark 5 Feb, Dex Flowing
+Fists 6 Feb). On Rift: a second kind of set alert, scope `msrp` on `SetReleaseAlert` (new nullable `msrpNotifiedAt`),
+signed up on /legacy-preorders and the /sets/legacy hub (`MsrpAlertSignup`, event `msrp_alert_submit`). ONE email, after
+the street date, once a real store (never eBay or TCGplayer's reference row) has a Legacy product in stock at or under its
+published MSRP in the subscriber's market; where no MSRP is published (every market but the US for Legacy) the copy and the
+email say so and it fires on the first booster box in stock. Open until 45 days after release. Legacy's own prices
+(US$120 box, US$34.99 Vault, distributor sheet) replace the generic table for LGC only (`SET_MSRP` in lib/msrp.ts): a set
+listed there never inherits another set's RRP. After release, /legacy-preorders shows a launch board (in stock / sold out /
+cheapest / vs MSRP per product, from the last price run) for the same window. Gate: 150 distinct Legacy MSRP signups by
+29 Jan (/admin/accounts) before the other four launches get it. tests/launch-fortnight.test.ts.
+
+## Technical SEO audit, three small fixes (2026-12-21)
+
+Owner's three-phase technical SEO brief, run against the code and a live crawl of every sitemap URL outside `cards.xml` plus one
+card in six (1,076 URLs, 21 Dec): every one answered 200, none redirected, none carried noindex, all self-canonical, one h1 each,
+no duplicate meta description. Three faults, fixed without touching titles, URLs, sitemaps or templates (core-update caution):
+- **"the The Reckoning Booster Case".** `lib/sealed-answer.ts` put "the" before every sealed name; The Reckoning's products start
+  with "The", so the answer line, the meta description (it IS the answer line) and the FAQ JSON-LD read "the The". `withThe()` in
+  `lib/format.ts`, also used by the pull-rates FAQ, the promo narrative and the portfolio set page.
+- **Share cards hidden from X.** `/api/og` (deck, Riftle, deck-cost, pack-sim and pull-result og:images) sat under the `/api/`
+  Disallow, and Twitterbot obeys robots.txt. `OG_ALLOWS` in `robots.ts`; an image route takes no index slot.
+- **Three oversized promos shared their regular promo's title and h1** ("Aspirant's Climb Promo — Riftbound OGN 276a/298" twice;
+  Bandle Tree and The Grand Plaza the same), both URLs in the sitemap. A promo tagged `oversized` now says "Oversized Promo"
+  (`isOversizedPromo`, `cardCredentials`, the title's `printingWord`). Slugs unchanged. Tests: `tests/seo-audit-2026-12-21.test.ts`.
+Not changed, left for after the freeze (report: thread "Technical SEO audit: Rift"): 154 titles over 65 characters and 445
+descriptions over 170, 271 store pages indexable from 5 in-stock listings, sealed breadcrumbs without the set crumb.
 
 
 ## 2026-12-18: Address-bar search (OpenSearch)

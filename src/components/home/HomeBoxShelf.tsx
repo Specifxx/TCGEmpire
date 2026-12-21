@@ -17,8 +17,10 @@ import type { ShelfTile } from "@/lib/home-box-pick";
  * visitor's first move to another page, and draws the shelf for every visitor since 2026-12-18 (arm "all", no coin). Browser only; its height is
  * reserved by globals.css (`html[data-hb="box"] .hb-slot`), so nothing on the page moves when it draws.
  */
-export function HomeBoxShelf({ shelves }: { shelves: Partial<Record<Country, ShelfTile[]>> }) {
-  const { country } = useCountry();
+export function HomeBoxShelf({ shelves, market }: { shelves: Partial<Record<Country, ShelfTile[]>>; market?: Country }) {
+  // A region home (/au, /uk...) shows its own market; "/" follows the visitor's.
+  const visitor = useCountry().country;
+  const country = market ?? visitor;
   const [box, setBox] = useState(false);
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export function HomeBoxShelf({ shelves }: { shelves: Partial<Record<Country, She
       if (!link) return;
       try {
         const u = new URL(link.href, location.href);
-        if (u.host === location.host && u.pathname !== "/") hb1Nav();
+        if (u.host === location.host && u.pathname !== location.pathname) hb1Nav();
       } catch {
         return;
       }
@@ -47,7 +49,7 @@ export function HomeBoxShelf({ shelves }: { shelves: Partial<Record<Country, She
     else document.documentElement.setAttribute("data-hb-empty", "1");
   }, [box, tiles.length]);
   return (
-    <section className="hb-slot container-app" aria-label="Cases and booster boxes">
+    <section data-place="home-box" className="hb-slot container-app" aria-label="Cases and booster boxes">
       {box && tiles.length > 0 && (
         <div className="card-surface h-full px-4 py-4">
           <div className="mb-3 flex items-baseline justify-between gap-3">

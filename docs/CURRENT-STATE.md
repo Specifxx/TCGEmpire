@@ -121,6 +121,8 @@ longer lands on its entry.
 - **Home lists rank by demand × value (owner, 2026-11-18):** `src/lib/home-rank.ts` (same file in every repo) orders each home list by product page views and buy clicks (`data/demand.json`, from `/api/demand/<site>`, `src/lib/analytics/item-demand.ts`) times stock, paid rows, price and recency; one exploration slot in eight; `NEXT_PUBLIC_HOME_RANK=off` turns it off. [2026-11-18](../DECISIONS.md#2026-11-18-home-pages-rank-items-by-demand-owner-the-most-popular-items-should-be-on-the-homepage-in-that-order)
 - **eBay calls go to sealed first (owner, 2026-11-19):** the singles passes prime with `hold: SEALED_EBAY_HOLD` (500) so the sealed pass after them always has its calls; the 600 live-remaining reserve is the hard stop. Cards get eBay only from what sealed leaves. [2026-11-19](../DECISIONS.md#ebay-calls-go-to-sealed-first-the-most-popular-first-cards-get-what-is-left-2026-11-19-owner)
 
+- **Vercel Web Analytics has one hourly budget (2026-12-20):** every query goes through `lib/analytics/vercel.ts` `get()`, counted against `VERCEL_WA_HOURLY_BUDGET` (300 of Vercel's ~400) with a shared 429 breaker; /admin/analytics and the earnings/HQ counts draw stored copies with an "as of" time; never query Web Analytics from a branch script in a loop. [2026-12-20](../DECISIONS.md#2026-12-20-web-analytics-api-one-hourly-budget-stored-copies-and-a-breaker-owner-i-cant-even-see-any-of-our-analytics)
+
 ## Databases
 
 - **Public data can be served from files** (`data/public/`, `src/lib/public-data/`):
@@ -230,6 +232,13 @@ longer lands on its entry.
 - **Traffic first (owner, 2026-12-11):** growth work goes to DexCompare, MTG Compare and RiftCompare (hooks: Rip the Box,
   TCG Prices); every other site is on autopilot (imports and fixes only) until 18 Jan 2027; Premium price and features frozen
   until May 2027; at most one bold A/B test per focus site at a time. [2026-12-11](../DECISIONS.md#L27827)
+- **A/B tests: cut a losing arm early (owner, 2026-12-20):** every running test, from its 2nd day: a variant 20%+ under the control on a
+  money metric (first goal, guard, paid, buy) at p < 0.01 with 40+ control hits is switched off that day; the control is the answer;
+  ops check `ab:cuts` emails the owner. [2026-12-20](../DECISIONS.md#2026-12-20-ab-tests-a-losing-arm-is-cut-early-every-test-every-read-owner)
+- **Boxes and cases everywhere (owner, 2026-12-18):** `lib/sealed-rank.ts` orders sealed ads by popular set, then case, box,
+  bundle (live paid rows only; replaces strict popularity on the rails); one 80/20 `bx` holdout 22 Dec-16 Jan (then 5%); every ad
+  unit names its placement, `ad_seen` sampled 1 in 5, `buy_click` carries `sealed_tier`; Monday email "Placements" section.
+  [2026-12-18](../DECISIONS.md#2026-12-18-boxes-and-cases-everywhere-one-ranking-file-one-8020-programme-holdout-placements-counted)
 - **Deal alerts are Premium (owner, 2026-12-16):** one saved Deal Finder filter per member, a daily digest of new matches by email
   for Premium only, sends from 27 Dec 2026; the free top 3 and every price stay. The one change to the Premium feature freeze.
   [2026-12-16](../DECISIONS.md#2026-12-16-deal-alerts-pricempires-smart-alerts-as-a-premium-feature)
@@ -239,9 +248,11 @@ longer lands on its entry.
   with `?via=<code>` and are paid a fixed A$ rate per shopper from our own revenue (never a share of Amazon or eBay
   commission), 30-day hold, A$25 minimum, payouts on request. [2026-12-17](../DECISIONS.md#2026-12-17-partner-programme-guide-writers-paid-per-shopper-not-a-share-of-commission)
 - **Advertise with us (companies).** `/advertise` sells Bronze, Silver and Gold packages by the four weeks on the nine card
-  sites (fixed owner-approved prices in `lib/sister-ads/packages.ts`; card held, charged on approval in `/admin/sister-ads`;
-  no renewal). A tier decides placement only: an ad never enters a price table or changes store order, always carries the Ad
-  label, and Premium members see it. [2026-12-07](../DECISIONS.md#L27296)
+  sites (prices from the rate rule in `lib/sister-ads/packages.ts`: Bronze US$1.50 per 1,000 monthly visits, ending in 9, min
+  US$19, so Dex Bronze US$49 and all nine US$99-299; single listing US$19 a week; Store spotlight US$49; shops may pay on results
+  through their own affiliate programme; card held, charged on approval in `/admin/sister-ads`; no renewal). A tier decides
+  placement only: an ad never enters a price table or changes store order, always carries the Ad label, and Premium members see
+  it. [2026-12-07](../DECISIONS.md#L27296), cut [2026-12-18](../DECISIONS.md#2026-12-18-advertising-and-store-prices-cut-to-a-rate-rule-anchored-at-about-us50-a-month)
 
 - **Amazon Associates rules (2026-11-02, owner):** every Amazon link is tagged,
   labelled beside it, and goes to one specific product (never a category search
@@ -1073,6 +1084,10 @@ longer lands on its entry.
 
 ## Content & SEO
 
+- **Every guide and blog post shows a real card or product photo (owner, 2026-12-18):** its hero is its own photo hero or the
+  first entry of `src/content/article-photos.ts` (`scripts/article-photos.ts`; `lib/article-photo.ts`), and the link preview draws
+  it beside the title. Never a drawn text cover, generic illustration or AI art. `tests/article-photos.test.ts`.
+  [2026-12-18](../DECISIONS.md#2026-12-18-every-guide-and-blog-post-shows-a-real-card-or-product-photo)
 - **Bing URL submission for the small sites:** `bing-submit.yml` sends each sister site Bing
   indexes under 60% of the sitemap of (2026-12-07; it was 25 pages flat, which had switched the job off for every
   site) its home, hubs and top sitemap URLs (by Google impressions) daily, within Bing's allowance and at most 100 a site; never Dex or Compare Empire, never

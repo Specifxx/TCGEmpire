@@ -19,10 +19,12 @@ import { getBoxEvSummaries } from "@/lib/box-ev-summary";
 import { headlineOffer } from "@/lib/sealed-offers";
 import { AmazonAccessories } from "@/components/AmazonAccessories";
 import { sealedPageIndexable } from "@/lib/sealed-fold";
-import { sealedAnswer } from "@/lib/sealed-answer";
+import { sealedAnswer, sealedFaq } from "@/lib/sealed-answer";
 import { SITE_URL } from "@/lib/site";
 import { caseKeyFor } from "@/lib/case-link";
 import { sealedSlug } from "@/lib/sealed-slug";
+import { CaseLine } from "@/components/CaseLine";
+import { RememberSealed } from "@/components/ReturnCard";
 
 // A sealed product's own page (2026-11-03, owner: Amazon "up there with eBay and TCGplayer" on RiftCompare too, which
 // had no sealed page to put it on; DECISIONS.md "Sealed products get their own pages"). The /sealed tiles and the quick
@@ -83,6 +85,11 @@ export default async function SealedProductPage({ params }: { params: { slug: st
   const caseSlug = caseKey ? sealedSlug(caseKey) : null;
   const caseByMarket = caseSlug ? await getSealedProductBySlug(caseSlug) : {};
   const caseGroup = Object.values(caseByMarket).find((x) => x && (x.lowestPriceCents ?? 0) > 0) ?? null;
+  // The case line (components/CaseLine.tsx, W2): the US case's and box's TCGplayer rows, US$ (TCGplayer sells in US$ only).
+  const tcgRow = (gr: { listings: { retailer: string; priceCents: number; url: string; inStock: boolean }[] } | null | undefined) =>
+    gr?.listings.find((l) => l.retailer === "tcgplayer" && l.priceCents > 0 && !!l.url) ?? null;
+  const caseTcg = g.productType === "Booster Box" ? tcgRow(caseByMarket.US) : null;
+  const boxTcg = caseTcg ? tcgRow(byMarket.US) : null;
   // "Is this box worth it?" (components/BoxEvCard.tsx): Booster Box and Booster Case pages of a released set whose
   // cards are priced well enough; the summary is one small cached entry (lib/box-ev-summary.ts), read at the top level.
   const isBox = g.productType === "Booster Box" || g.productType === "Booster Case";
@@ -99,6 +106,7 @@ export default async function SealedProductPage({ params }: { params: { slug: st
   // The answer line, the plain table and the Product JSON-LD (lib/sealed-answer.ts): store rows only, never eBay or Amazon.
   const answer = sealedAnswer(byMarket, { preorder });
   const answerPlace = answer ? COUNTRIES[answer.market].place : "";
+  const faq = sealedFaq(g.name, answer, { preorder });
   const productLd = answer?.aggregate
     ? {
         "@context": "https://schema.org",
@@ -121,6 +129,8 @@ export default async function SealedProductPage({ params }: { params: { slug: st
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:py-8">
+      {/* Boxes and cases W4 step 2: remembered in this browser for the return card on /sealed (lib/bx-last.ts). */}
+      <RememberSealed slug={params.slug} name={g.name} href={`/sealed/${params.slug}`} img={g.imageUrl ?? null} />
       {productLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd).replace(/</g, "\\u003c") }} />}
       <Breadcrumbs
         trail={[
@@ -183,6 +193,9 @@ export default async function SealedProductPage({ params }: { params: { slug: st
       {/* The sealed buy test (lib/sealed-buy-test.ts): picks the arm before the price card paints. */}
       <script dangerouslySetInnerHTML={{ __html: SEALED_BUY_BOOT }} />
       <SealedProductView byMarket={byMarket} bf={bfStripByMarket(byMarket, g.setCode)} />
+      {caseTcg && caseByMarket.US && (
+        <CaseLine input={{ box: { priceCents: boxTcg?.priceCents ?? null }, kase: { name: caseByMarket.US.name, url: caseTcg.url, priceCents: caseTcg.priceCents, inStock: caseTcg.inStock } }} />
+      )}
       {/* Amazon card-care picks (2026-12-14, lib/amazon-accessories.ts): under the price list, US/UK/CA, from 16 Dec, never a pre-order. */}
       {!preorder && <AmazonAccessories pageType="sealed" kind="sealed" className="mt-6" />}
 
@@ -213,6 +226,31 @@ export default async function SealedProductPage({ params }: { params: { slug: st
         </Link>
       )}
       <DiscordCta className="mt-6" />
+
+      {/* GEO (Bill, 18 Dec 2026): the page's questions, answered from the same store rows as the answer line, and FAQPage. */}
+      {faq.length > 0 && (
+        <section aria-labelledby="sealed-faq" className="mt-8 max-w-3xl">
+          <h2 id="sealed-faq" className="text-lg font-bold text-white">Questions</h2>
+          <div className="mt-2 divide-y divide-ink-800 rounded-lg border border-ink-800">
+            {faq.map((f) => (
+              <details key={f.q} className="px-4 py-3">
+                <summary className="cursor-pointer font-semibold text-slate-100">{f.q}</summary>
+                <p className="mt-1 text-sm leading-relaxed text-slate-300">{f.a}</p>
+              </details>
+            ))}
+          </div>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+              }).replace(/</g, "\\u003c"),
+            }}
+          />
+        </section>
+      )}
 
       <nav className="mt-8 flex flex-wrap gap-2 text-sm" aria-label="More sealed">
         {g.setCode && (

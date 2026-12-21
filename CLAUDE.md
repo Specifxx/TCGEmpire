@@ -102,6 +102,10 @@ broke. **When you add a scheduled job, an external API or anything with a limit,
 for it** in `src/lib/ops/checks.ts` (see `docs/ops-monitor.md`). Every new public form
 must call `notifyOwnerBounded` after saving. The owner is not watching.
 
+**Vercel Web Analytics has ONE hourly budget (2026-12-20):** Vercel allows ~400 queries an hour per token and then blanks
+every dashboard for an hour. Query it only through `get()` in `src/lib/analytics/vercel.ts` (counted, 300 an hour, 429
+breaker); never from a branch script in a loop, never retrying a 429. Read the stored copies instead. DECISIONS.md, 2026-12-20.
+
 ## The sister sites' price alerts live here
 
 The other Compare Empire sites (DexCompare, MTG, Gundam, Lorcana, YGO, Cyberpunk, Wargame, Figure)
@@ -137,6 +141,14 @@ variables only; `tests/amazon-api.test.ts` and the ops monitor's `amazon:prices`
   home page's hero (`FlagshipSisters`, `tests/flagship-sisters.test.ts`): home pages only, card side only, plain followed links,
   event `cross_site_click` {from, to}. Never on product, set, browse or guide pages.
   A contextual link from a guide to another game is allowed when it is natural; a block repeated on every page is not.
+
+## Guide and blog thumbnails: a real product photo, always (owner, 2026-12-18)
+
+"Make sure all the guides we output have an image thumbnail of an actual product or card or item ... a requirement for any guide
+or blog we write in the future." Every article (`src/lib/articles.ts`) shows a real card or product photo: its own photo `hero`,
+or its entry in `src/content/article-photos.ts`, written by `npx tsx scripts/article-photos.ts` (run it after adding an article).
+That photo is its card thumbnail, its header picture and its link preview (`lib/og/article-og.tsx`). Never a drawn text-only
+cover, a generic illustration or AI art as the picture. `tests/article-photos.test.ts` fails an article without one.
 
 ## Checks
 

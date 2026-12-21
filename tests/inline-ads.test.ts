@@ -28,7 +28,7 @@ test("each banner takes up to four tiles of its own, and a side with fewer than 
 test("the block is eBay and TCGplayer only, labelled, sponsored, shown to Premium members, browser only", () => {
   const s = code("src/components/InlineAds.tsx");
   assert.match(s, /^"use client";/);
-  assert.match(s, /data-ad=""/, "marked as an ad unit, and the phone dock yields to it");
+  assert.match(s, /data-ad="[a-z-]*"/, "marked as an ad unit, and the phone dock yields to it");
   assert.match(s, /if \(data === null\) return null;/);
   assert.doesNotMatch(s, /adFree/, "Premium sees all ads (owner, 2026-12-02): no ad-free gate here");
   assert.match(s, />Ad<\/span>/);

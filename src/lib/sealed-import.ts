@@ -14,6 +14,7 @@ import { headlineOffer, openStoreCount, rankOffers } from "./sealed-offers";
 import { withLiveStock } from "./preorder-live-stock";
 import { decodeEntities, discoverWooRiftboundCategories, fetchWooCategory, productUrl, wooVariants } from "./woocommerce";
 import { fetchHtmlStoreProducts } from "./storefront-html";
+import { fetchCardHiveSealedProducts } from "./cardhive";
 import { fetchSquarespaceStoreProducts } from "./squarespace";
 import { isShopify, withShopifyVariant } from "./checkout-link";
 import { isEbayEnabled, isEbayRateLimited, searchEbaySealed, primeEbayBudget, sealedFloorCents, ebaySpentThisRun, isGradedListing, SEALED_DECK_CHAMPIONS, flatName } from "./ebay";
@@ -1005,9 +1006,12 @@ export async function importSealed(): Promise<number> {
     // `own` marks the store's own configured/Riftbound collections: a read of one
     // licenses the replace below even when it is read strictly (strictTitles).
     const batches: { products: ShopifyProd[]; strict: boolean; own?: boolean }[] = [];
-    // The Card Hive's own shop (lib/cardhive.ts) is read for singles only.
-    if (store.platform === "cardhive") continue;
-    if (store.platform === "woocommerce") {
+    // The Card Hive's own Firebase shop (lib/cardhive.ts): its non-single documents (2026-12-18, the shop asked).
+    if (store.platform === "cardhive") {
+      batches.push({ products: await fetchCardHiveSealedProducts(store.base), strict: false, own: true });
+    } else if (store.platform === "googlefeed") {
+      continue; // a Google Merchant feed store (lib/googlefeed-store.ts) is read for singles only
+    } else if (store.platform === "woocommerce") {
       batches.push({ products: await fetchWooSealedProducts(store), strict: false });
     } else if (store.platform === "squarespace") {
       // Its shop paths' ?format=json, read only with the owner's recorded yes (lib/squarespace.ts).
@@ -2065,10 +2069,10 @@ async function computeAllSealedGroups(country: Country): Promise<SealedGroup[]> 
     // announced. That table's own header promises it "never guesses"; leaving these
     // null is how that promise is kept until a real Radiance RRP exists.
     const preorder = isPreorderSetCode(g.setCode);
-    g.msrpCents = preorder ? null : msrpCents(g.productType, country);
-    g.atMsrp = !preorder && g.lowestPriceCents != null && isAtMsrp(g.lowestPriceCents, g.productType, country);
+    g.msrpCents = preorder ? null : msrpCents(g.productType, country, g.setCode);
+    g.atMsrp = !preorder && g.lowestPriceCents != null && isAtMsrp(g.lowestPriceCents, g.productType, country, g.setCode);
     g.overMsrpPct =
-      !preorder && g.lowestPriceCents != null ? overMsrpPct(g.lowestPriceCents, g.productType, country) : null;
+      !preorder && g.lowestPriceCents != null ? overMsrpPct(g.lowestPriceCents, g.productType, country, g.setCode) : null;
     return g;
   });
   // Boxes/cases first, then by price.

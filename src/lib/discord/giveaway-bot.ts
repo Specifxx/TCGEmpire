@@ -3,7 +3,7 @@
 // site's giveaway page carrying the member's signed bonus code (lib/discord/giveaway-code.ts) in the URL's #fragment, so the code
 // never reaches a server log or a referrer. Run anywhere else, it says where the hub is. Discord signs every interaction, so the
 // guild and the member's id are Discord's, not the caller's.
-import { DISCORD_HUB_INVITE, DISCORD_POINTS, GIVEAWAY_SITES, GIVEAWAYS, giveawayState, MAX_REFERRALS, SHARER_FROM, SHARER_PRIZE, weightsOf, type Giveaway } from "../giveaway";
+import { DISCORD_HUB_INVITE, DISCORD_POINTS, GIVEAWAY_SITES, GIVEAWAYS, giveawayState, SHARER_FROM, SHARER_PRIZE, weightsOf, type Giveaway } from "../giveaway";
 import { CODE_TTL_MIN, signDiscordCode } from "./giveaway-code";
 import { HUB_GUILD } from "./hub-layout";
 
@@ -105,7 +105,7 @@ export function shareReply(i: GiveawayInteraction, now = new Date()): Record<str
   const lines = [
     "**Share the giveaways, earn tickets**",
     "Each button opens that giveaway on the **Invite friends** box. Sign in and enter, and your own invite link is there to copy.",
-    `• Every friend who joins with your link and confirms their email: **+${w.referral} points** (${w.referral} tickets), up to ${MAX_REFERRALS} friends per giveaway. Clicks alone earn nothing.`,
+    `• Every friend who joins with your link and confirms their email: **+${w.referral} points** (${w.referral} tickets), up to ${w.maxReferrals} friends per giveaway. Clicks alone earn nothing.`,
     `• Whoever brings the most new members ${monthly} also wins ${SHARER_PRIZE}.`,
     `• Your own public post (X, Instagram, TikTok, Threads, Bluesky, YouTube or Facebook) with the link and #giveaway: paste it in the **Share it** box on the page for more points.`,
     "**Please share it with people who'd want it:** friends, your own socials, your own blog. Not in Reddit threads, other Discord servers or DMs to strangers. Reddit and Discord links never earn points.",

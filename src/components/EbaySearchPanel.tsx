@@ -63,7 +63,7 @@ export function EbaySearchPanel({
 
   if (variant === "strip") {
     return (
-      <aside aria-label={heading} data-ad="" data-ebay-panel="strip" className={`not-prose ${className ?? ""}`}>
+      <aside aria-label={heading} data-ad="ebay-strip" data-ebay-panel="strip" className={`not-prose ${className ?? ""}`}>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-[#0064d2]/40 bg-[#0064d2]/[0.07] px-4 py-3 text-sm">
           <PaidLinkTag />
           <span className="min-w-0 flex-1 basis-52 text-slate-300">{heading}</span>
@@ -89,7 +89,7 @@ export function EbaySearchPanel({
   }
 
   return (
-    <section aria-label={heading} data-ad="" data-ebay-panel="panel" className={`card-surface overflow-hidden ${className ?? ""}`}>
+    <section aria-label={heading} data-ad="ebay-panel" data-ebay-panel="panel" className={`card-surface overflow-hidden ${className ?? ""}`}>
       <div className="flex flex-wrap items-center gap-2 border-b border-ink-800 px-4 py-3">
         <PaidLinkTag />
         {headingLevel === 3 ? (

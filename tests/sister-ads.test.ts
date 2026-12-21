@@ -4,9 +4,9 @@ import { MAX_LIVE_PER_SITE, WEEK_MS, amountFor, cleanUrl, startFor, validateAd }
 
 const good = { weeks: 2, title: "Charizard ex 151 PSA 10", destUrl: "https://www.ebay.com/itm/123456789012", imageUrl: "https://i.ebayimg.com/a.jpg", region: "US", email: "Seller@Example.com", terms: true };
 
-test("US$100 a week, 1 to 4 weeks", () => {
-  assert.equal(amountFor(1), 10_000);
-  assert.equal(amountFor(4), 40_000);
+test("US$19 a week, 1 to 4 weeks", () => {
+  assert.equal(amountFor(1), 1_900);
+  assert.equal(amountFor(4), 7_600);
   for (const weeks of [0, 5, 1.5, "x"]) assert.equal(validateAd({ ...good, weeks }).ok, false);
   assert.equal(validateAd({ ...good, weeks: 3 }).ok, true);
 });
