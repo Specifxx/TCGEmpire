@@ -29346,3 +29346,5 @@ Bill asked how to get people to check us instead of Google. `/opensearch.xml` (l
 `<link rel="search">` in the root layout let Chrome, Edge and Firefox add the site as a search engine (type the address,
 press Tab, search). The template is the page the site's own search box opens, tagged `utm_source=browser-search` so these
 searches are counted (Vercel query params). No suggestions endpoint: it would be a function per keystroke.
+
+- 2026-12-21: the leaner home release went out with [owner-now] (the owner said "just deploy it urgently"; the 12-hour code gap had skipped the merge).
