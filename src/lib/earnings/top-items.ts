@@ -195,6 +195,26 @@ export interface TopClicks {
   sites: ClickSite[];
 }
 
+/** A fresh read joined with the kept copy, site by site (2026-12-21: the report's "Most clicked" showed only CamCompare).
+ *  Since the Web Analytics budget (2026-12-20) a refresh that runs after the other readers finds the hour spent: every
+ *  main-team site comes back empty while CamCompare, on its own team and token, still reads. That half-read replaced the
+ *  whole copy. Now a site that read nothing keeps its last good rows, and `stale` names those sites so the caller retries
+ *  them soon instead of in 20 hours. Pure. */
+export function mergeTopClicks(fresh: TopClicks, kept: TopClicks | null): { merged: TopClicks; stale: string[] } {
+  const old = new Map((kept?.sites ?? []).map((s) => [s.site, s]));
+  const stale: string[] = [];
+  const sites = fresh.sites.map((s) => {
+    const prev = old.get(s.site);
+    // Clicks refused but views read: the site falls back to views, which the list leaves out. Keep its last clicks.
+    if (s.items.length && !(s.kind === "views" && s.status !== "ok" && prev?.kind === "clicks" && prev.items.length)) return s;
+    if (s.status === "ok" && !prev?.items.length) return s;
+    stale.push(s.site);
+    return prev?.items.length ? prev : s;
+  });
+  for (const [site, prev] of old) if (!sites.some((s) => s.site === site) && prev.items.length) sites.push(prev);
+  return { merged: { fetchedAt: fresh.fetchedAt, sites }, stale };
+}
+
 /** The top `n` of a [28d, 7d] map, biggest first. Pure. */
 export function topOf(m: Record<string, [number, number]>, n = 25): ClickItem[] {
   return Object.entries(m)
