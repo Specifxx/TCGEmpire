@@ -16,6 +16,11 @@ export function changeDate(iso: string): string {
 }
 
 export const CHANGES: readonly Change[] = [
+  {
+    date: "2026-12-21",
+    what: "On phones, the ad strip at the top of every page is gone, and the home page gets to the products sooner.",
+    from: "a visitor who found too much to click before seeing a product",
+  },
   { date: "2026-12-21", what: "The side ads beside the page are gone, and so are the Amazon card-care picks under the card and sealed lists." },
   {
     date: "2026-12-21",
