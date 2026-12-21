@@ -18,6 +18,16 @@
 //     "was sold out" memory is a Counter row per product and market, written
 //     only when that state flips.
 //
+//  3. LAUNCH STOCK (scope "msrp", 2026-12-21, launch fortnight) — a SEPARATE
+//     signup ("tell me when it's in stock under MSRP") with exactly ONE email:
+//     after the street date, once a real store has one of the set's sealed
+//     products in stock at or under its published MSRP in the subscriber's
+//     market (lib/msrp.ts, the set's own prices first). In a market with no
+//     published MSRP for the set the email says so and fires on the first
+//     booster box in stock instead. An "msrp" row never gets the singles or
+//     restock emails, and the other rows never get this one. Rows stop being
+//     read MSRP_ALERT_WINDOW_DAYS after release, told or not.
+//
 // Honest by construction: every email states a fact true at send time (a count
 // of priced singles, the named card's price, the named product back in stock)
 // and never a prediction. Sends are capped per run (RELEASE_ALERT_SEND_CAP) on
@@ -29,8 +39,13 @@ import { formatMoney } from "./format";
 
 export const RELEASE_ALERT_SEND_CAP = 40;
 
-export type ReleaseAlertSource = "article" | "preorders" | "card" | "card_unlisted" | "set";
-export const RELEASE_ALERT_SOURCES: readonly ReleaseAlertSource[] = ["article", "preorders", "card", "card_unlisted", "set"];
+export type ReleaseAlertSource = "article" | "preorders" | "card" | "card_unlisted" | "set" | "launch_board";
+export const RELEASE_ALERT_SOURCES: readonly ReleaseAlertSource[] = ["article", "preorders", "card", "card_unlisted", "set", "launch_board"];
+
+/** The scope of a "tell me when it's in stock under MSRP" row. */
+export const MSRP_SCOPE = "msrp";
+/** How long after the street date an MSRP row is still read (and its signup still open). */
+export const MSRP_ALERT_WINDOW_DAYS = 45;
 
 export interface ReleaseAlertRow {
   id: string;
@@ -61,6 +76,54 @@ export interface RestockNotice {
   kind: "restock";
   market: Country;
   products: string[];
+}
+
+/** One sealed product of the set in one market, as the launch-stock check reads it. */
+export interface LaunchProduct {
+  name: string;
+  productType: string;
+  /** Cheapest OPEN real-store price, or null when no store has it. */
+  priceCents: number | null;
+  storeName: string | null;
+  /** The set's published MSRP for this product here, or null. */
+  msrpCents: number | null;
+}
+
+export interface MsrpNotice {
+  kind: "msrp";
+  market: Country;
+  /** "msrp": at or under a published MSRP. "instock": no MSRP is published here; first box in stock. */
+  basis: "msrp" | "instock";
+  products: { name: string; priceCents: number; msrpCents: number | null; storeName: string | null }[];
+}
+
+/**
+ * The launch-stock fact for one market, or null when it isn't true yet. Pure.
+ * With any published MSRP in this market: the products in stock at or under it
+ * (2% tolerance, as lib/msrp.ts isAtMsrp). With none: the booster boxes in stock.
+ */
+export function launchStockFact(market: Country, products: LaunchProduct[]): MsrpNotice | null {
+  const anyMsrp = products.some((p) => p.msrpCents != null);
+  const hits = anyMsrp
+    ? products.filter((p) => p.priceCents != null && p.msrpCents != null && p.priceCents <= Math.round(p.msrpCents * 1.02))
+    : products.filter((p) => p.priceCents != null && p.productType === "Booster Box");
+  if (!hits.length) return null;
+  return {
+    kind: "msrp",
+    market,
+    basis: anyMsrp ? "msrp" : "instock",
+    products: hits
+      .sort((a, b) => (a.priceCents ?? 0) - (b.priceCents ?? 0))
+      .map((p) => ({ name: p.name, priceCents: p.priceCents!, msrpCents: p.msrpCents, storeName: p.storeName })),
+  };
+}
+
+/** Is an MSRP signup open for a set released on `releasedOn` (ISO day), at `now`? Pure. */
+export function msrpSignupOpen(set: { comingSoon?: boolean; releasedOn?: string }, now: number = Date.now()): boolean {
+  if (!set.releasedOn) return !!set.comingSoon;
+  const release = Date.parse(`${set.releasedOn}T00:00:00Z`);
+  if (!Number.isFinite(release)) return !!set.comingSoon;
+  return now < release + MSRP_ALERT_WINDOW_DAYS * 86_400_000;
 }
 
 const asCountry = (m: string): Country => (m in COUNTRIES ? (m as Country) : "US");
@@ -138,7 +201,7 @@ export interface BuiltReleaseEmail {
 export function buildReleaseEmail(
   setName: string,
   setPath: string,
-  notices: (SinglesNotice | RestockNotice)[],
+  notices: (SinglesNotice | RestockNotice | MsrpNotice)[],
   /** The set's pre-order page (its release-calendar row's preordersHref); the
    *  set page when it has none. Was hard-coded to Radiance's pre-order page,
    *  which would have sent a Legacy restock email there. */
@@ -146,6 +209,8 @@ export function buildReleaseEmail(
 ): BuiltReleaseEmail {
   const singles = notices.find((n): n is SinglesNotice => n.kind === "singles");
   const restock = notices.find((n): n is RestockNotice => n.kind === "restock");
+  const msrp = notices.find((n): n is MsrpNotice => n.kind === "msrp");
+  if (msrp) return buildMsrpEmail(setName, setPath, msrp, preordersPath);
   const lines: string[] = [];
   if (singles) {
     const place = COUNTRIES[singles.market].place;
@@ -177,6 +242,24 @@ export function buildReleaseEmail(
       ? { label: `See ${setName} pre-orders`, url: `${SITE_URL}${preordersPath}` }
       : { label: `See ${setName} prices`, url: `${SITE_URL}${setPath}` };
   return { subject, heading: subject, lines, cta };
+}
+
+/** The one launch-stock email (scope "msrp"). Every line is a fact at send time. */
+export function buildMsrpEmail(setName: string, setPath: string, n: MsrpNotice, boardPath: string = setPath): BuiltReleaseEmail {
+  const { place, currency } = COUNTRIES[n.market];
+  const money = (c: number) => formatMoney(c, currency);
+  const lines = n.products.slice(0, 5).map((p) =>
+    n.basis === "msrp" && p.msrpCents != null
+      ? `${p.name}: ${money(p.priceCents)}${p.storeName ? ` at ${p.storeName}` : ""}, in stock now (MSRP ${money(p.msrpCents)}).`
+      : `${p.name}: ${money(p.priceCents)}${p.storeName ? ` at ${p.storeName}` : ""}, in stock now.`,
+  );
+  if (n.basis === "instock") {
+    lines.push(`No list price for ${setName} has been published in ${place}, so this is the first box in stock, not an MSRP check.`);
+  }
+  lines.push("Prices are the stores' own and change fast at launch: check the price at checkout.");
+  const subject =
+    n.basis === "msrp" ? `${setName} is in stock at MSRP in ${place}` : `${setName} booster boxes are in stock in ${place}`;
+  return { subject, heading: subject, lines, cta: { label: `See every ${setName} store`, url: `${SITE_URL}${boardPath}` } };
 }
 
 export function renderReleaseEmailHtml(e: BuiltReleaseEmail, token: string, shell: (h: string, inner: string, footer: string, pre?: string) => string): string {

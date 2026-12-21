@@ -18,6 +18,11 @@ import { setByCode, isPreorderSetCode } from "@/lib/constants";
 import { releaseDateLabel } from "@/lib/release-calendar";
 import { SITE_URL } from "@/lib/site";
 import { FamilyDeals } from "@/components/FamilyDeals";
+import { MsrpAlertSignup } from "@/components/MsrpAlertSignup";
+import { LaunchBoard } from "@/components/LaunchBoard";
+import { msrpCents } from "@/lib/msrp";
+import { msrpSignupOpen } from "@/lib/release-alerts";
+import type { Country } from "@/lib/country";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // /legacy-preorders — Riftbound Set 6, every store's pre-order, before it ships.
@@ -201,6 +206,12 @@ export default async function LegacyPreordersPage() {
   const openOffers = allListings.filter((l) => offerStock(l, now) === "open").length;
   const box = openRange(listed.find((g) => g.productType === "Booster Box"), now);
   const vault = openRange(listed.find((g) => g.productType === "Bundle"), now);
+  // Launch fortnight (2026-12-21): the "in stock under MSRP" signup until 45 days
+  // after release, and the launch board in the same window once the set is out.
+  const launchWindow = !!set && msrpSignupOpen(set, now);
+  const boxMsrp = Object.fromEntries(
+    (Object.keys(COUNTRIES) as Country[]).map((c) => [c, msrpCents("Booster Box", c, SET_CODE)]).filter(([, v]) => v != null),
+  ) as Partial<Record<Country, number>>;
 
   const ld = ldJson(
     webPage({
@@ -295,6 +306,20 @@ export default async function LegacyPreordersPage() {
           </dl>
         )}
       </header>
+
+      {launchWindow && (
+        <MsrpAlertSignup
+          setCode={SET_CODE}
+          setName="Legacy"
+          source="preorders"
+          boxMsrp={boxMsrp}
+          released={!stillUpcoming}
+          className="mt-4"
+        />
+      )}
+      {launchWindow && !stillUpcoming && (
+        <LaunchBoard setName="Legacy" groups={listed} currency={currency} place={info.place} className="mt-4" />
+      )}
 
       {listed.length > 1 && (
         <nav aria-label="Legacy products" className="mt-4 flex flex-wrap gap-2">

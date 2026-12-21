@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { MsrpAlertSignup } from "@/components/MsrpAlertSignup";
+import { msrpCents } from "@/lib/msrp";
+import { msrpSignupOpen } from "@/lib/release-alerts";
 import { getPreorderGroups } from "@/lib/sealed-import";
 import { PreorderPriceTable, preorderTableGroups } from "@/components/PreorderPriceTable";
 import { EbaySearchPanel } from "@/components/EbaySearchPanel";
@@ -67,6 +70,9 @@ export async function LegacyHub({ country }: { country: Country }) {
   // Server-computed "next" step, like RadianceHub: the crawler and the visitor
   // see the same state.
   const now = Date.now();
+  const boxMsrp = Object.fromEntries(
+    COUNTRY_LIST.map(({ code }) => [code, msrpCents("Booster Box", code, LEGACY_SET_CODE)]).filter(([, v]) => v != null),
+  ) as Partial<Record<Country, number>>;
   const nextIdx = TIMELINE.findIndex((t) => new Date(`${t.end ?? t.start}T23:59:59Z`).getTime() >= now);
 
   return (
@@ -112,6 +118,13 @@ export async function LegacyHub({ country }: { country: Country }) {
           <dd className="mt-0.5 font-semibold text-white">{LEGACY_SET_CODE}</dd>
         </div>
       </dl>
+
+      {/* Launch fortnight (2026-12-21): the "in stock under MSRP" signup, one email
+          (lib/release-alerts.ts scope "msrp"). Client component: it reads the
+          visitor's market itself, so this CDN copy stays one per URL. */}
+      {msrpSignupOpen({ comingSoon: true, releasedOn: LEGACY_RELEASE_DATE }, now) && (
+        <MsrpAlertSignup setCode={LEGACY_SET_CODE} setName="Legacy" source="set" boxMsrp={boxMsrp} released={!preRelease} className="mt-5" />
+      )}
 
       <div className="mt-6">
         <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400">

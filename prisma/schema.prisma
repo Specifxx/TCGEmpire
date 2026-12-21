@@ -2171,7 +2171,8 @@ model SetReleaseAlert {
   id                String    @id @default(cuid())
   email             String
   setCode           String // "RAD"
-  // "set" for a set-wide signup, or the Card.id of the card page it came from.
+  // "set" for a set-wide signup, "msrp" for the "in stock under MSRP" signup, or
+  // the Card.id of the card page it came from.
   scope             String    @default("set")
   market            String    @default("US")
   // Where it was signed up: "article" | "preorders" | "card" | "card_unlisted".
@@ -2180,6 +2181,9 @@ model SetReleaseAlert {
   createdAt         DateTime  @default(now())
   singlesNotifiedAt DateTime?
   restockNotifiedAt DateTime?
+  // Scope "msrp" rows only (2026-12-21, launch fortnight): when the one "in stock
+  // under MSRP" email went out. Additive nullable column.
+  msrpNotifiedAt    DateTime?
 
   @@unique([email, setCode, scope])
   @@index([setCode])
