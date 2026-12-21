@@ -60,3 +60,14 @@ test("nothing on the site calls Web Analytics except through lib/analytics/verce
   assert.match(v, /await analyticsGate\(\)/);
   assert.match(v, /await noteAnswer\(/);
 });
+
+test("a paused query stops the readers that would otherwise store zeros", async () => {
+  const { rethrowPaused, AnalyticsPaused } = await import("../src/lib/analytics/vercel-budget");
+  assert.throws(() => rethrowPaused(new AnalyticsPaused("429 Hourly analytics budget used")));
+  assert.doesNotThrow(() => rethrowPaused(new Error("web_analytics_not_enabled")));
+  const fs = await import("node:fs");
+  for (const f of ["src/lib/earnings/amazon-clicks.ts", "src/lib/analytics/ai-referrals.ts"]) {
+    assert.match(fs.readFileSync(f, "utf8"), /rethrowPaused\(e\)/, f);
+  }
+  assert.match(fs.readFileSync("src/lib/analytics/vercel-budget.ts", "utf8"), /await uncountOne\(now\)/);
+});

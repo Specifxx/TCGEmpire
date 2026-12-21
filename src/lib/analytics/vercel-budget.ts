@@ -91,6 +91,17 @@ export class AnalyticsPaused extends Error {
   status = 429;
 }
 
+/** For readers that turn a refused query into "no data": a budget or breaker pause must stop the read instead, so a
+ * half-read never replaces a good stored copy with zeros. */
+export function rethrowPaused(e: unknown): void {
+  if (e instanceof AnalyticsPaused) throw e;
+}
+
+/** A refused query never went out, so it does not count against the hour (21 Dec: 818 counted, 300 sent). */
+async function uncountOne(now: number): Promise<void> {
+  await prisma.counter.update({ where: { key: hourKey(now) }, data: { value: { decrement: 1 } } }).catch(() => undefined);
+}
+
 /** Call before every Web Analytics query. Throws AnalyticsPaused (status 429) instead of letting the query go out. */
 export async function analyticsGate(now = Date.now()): Promise<void> {
   const state = await readState(now);
@@ -99,6 +110,7 @@ export async function analyticsGate(now = Date.now()): Promise<void> {
   }
   const used = await countOne(now);
   if (used > hourlyBudget()) {
+    await uncountOne(now);
     throw new AnalyticsPaused(`429 Hourly analytics budget used (${hourlyBudget()} queries this hour); the read resumes next hour.`);
   }
 }

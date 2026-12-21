@@ -1,4 +1,5 @@
 import { credentials, get, listProjects, pool } from "@/lib/analytics/vercel";
+import { rethrowPaused } from "@/lib/analytics/vercel-budget";
 import { scrubSecrets } from "./sources";
 import { siteForProject } from "./sites";
 import { readStored, writeStored } from "./stored";
@@ -104,7 +105,8 @@ export async function refreshAmazonClicks(): Promise<AmazonClicks> {
           );
           answered++;
           return networkCounts(j);
-        } catch {
+        } catch (e) {
+          rethrowPaused(e); // the hourly budget ran out: stop, keep the stored copy
           return { amazon: 0, ebay: 0, tcgplayer: 0 }; // Web Analytics off for this project
         }
       };
