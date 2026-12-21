@@ -164,6 +164,13 @@
  * EbayAuction table whose FK onto Card had blocked the restore) and replaced it
  * with a row-count-verified copy of RM3 (all 42 tables matching, Card 1434).
  *
+ * CUT OVER TO RM11 ON 2026-12-22: RM12 (live since 2026-12-14) had used 83 of
+ * its 100 free compute hours a week in (about 12 a day), so its compute would
+ * have stopped about 2026-12-23; transfer was fine (1.28 of 5 GB). RM11 is a
+ * RECYCLED project (last live 2026-11-06..11-16, nothing used this month);
+ * migrate-main-db-rm12-to-rm11 replaced it with a row-count-verified copy of
+ * RM12. RM12 is the rollback.
+ *
  * CUT OVER TO RM12 ON 2026-12-15: RM6 (live since 2026-12-07) had used 80 of
  * its 100 free compute hours a week in (about 11.5 a day; it never sleeps), so
  * its compute would have stopped about 2026-12-16; transfer was fine (2.22 of
@@ -180,7 +187,7 @@
  * explicit datasourceUrl override), so its presence or absence here has no
  * effect on what the app resolves to.
  */
-export const OPERATIONAL_VARS = ["RM12"] as const;
+export const OPERATIONAL_VARS = ["RM11"] as const;
 
 /**
  * History database (PriceHistory, ClickEvent), CURRENT-first.
