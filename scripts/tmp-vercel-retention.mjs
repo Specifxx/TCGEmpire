@@ -4,7 +4,7 @@ const token = process.env.VERCEL_API_TOKEN, teamId = process.env.VERCEL_TEAM_ID;
 const H = { Authorization: `Bearer ${token}`, "Content-Type": "application/json" };
 const api = async (m, u, b) => { const r = await fetch(`https://api.vercel.com${u}?teamId=${teamId}`, { method: m, headers: H, body: b ? JSON.stringify(b) : undefined }); return [r.status, await r.text()]; };
 const [, l] = await api("GET", "/v9/projects"); const list = JSON.parse(l).projects ?? [];
-const body = { expirationDays: 7, expirationDaysProduction: 7, expirationDaysCanceled: 7, expirationDaysErrored: 7 };
+const body = { expiration: "1w", expirationProduction: "1w", expirationCanceled: "1w", expirationErrored: "1w" };
 let bad = 0;
 for (const p of list) {
   let [s, t] = await api("PATCH", `/v9/projects/${p.id}/deployment-expiration`, body);
