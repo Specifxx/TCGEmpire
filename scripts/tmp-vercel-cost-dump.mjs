@@ -1,18 +1,15 @@
-// One-off (21 Dec 2026): per-day x project x service EffectiveCost, 10-20 Dec. Deleted after the read.
+// One-off (21 Dec 2026): read each project's deployment retention and deployment count. Read-only. Deleted after.
 const token = process.env.VERCEL_API_TOKEN, teamId = process.env.VERCEL_TEAM_ID;
-const q = new URLSearchParams({ teamId, from: "2026-12-10T00:00:00Z", to: "2026-12-22T00:00:00Z" });
-const res = await fetch(`https://api.vercel.com/v1/billing/charges?${q}`, { headers: { Authorization: `Bearer ${token}` } });
-const text = await res.text();
-if (!res.ok) { console.error(res.status, text.slice(0, 200)); process.exit(1); }
-const dp = new Map(), dps = new Map(), ds = new Map();
-for (const l of text.split("\n")) {
-  if (!l.trim()) continue; let r; try { r = JSON.parse(l); } catch { continue; }
-  const day = String(r.ChargePeriodStart ?? "").slice(0, 10); const c = Number(r.EffectiveCost ?? 0);
-  if (!c) continue; const p = (r.Tags && r.Tags.ProjectName) || "(unassigned)"; const s = r.ServiceName ?? "";
-  if (/domain/i.test(s)) continue;
-  const add = (m, k, v, qq) => { const o = m.get(k) ?? { c: 0, q: 0 }; o.c += v; o.q += qq; m.set(k, o); };
-  add(dp, `${day}|${p}`, c, 0); add(ds, `${day}|${s}`, c, 0);
-  if (day >= "2026-12-17") add(dps, `${day}|${p}|${s}`, c, Number(r.ConsumedQuantity ?? 0) || 0);
+const H = { Authorization: `Bearer ${token}` };
+const j = async (u) => { const r = await fetch(`https://api.vercel.com${u}${u.includes("?") ? "&" : "?"}teamId=${teamId}`, { headers: H }); return [r.status, await r.json().catch(() => null)]; };
+const [, list] = await j("/v9/projects?limit=100");
+for (const p of list.projects ?? []) {
+  const [, full] = await j(`/v9/projects/${p.id}`);
+  let n = 0, prod = 0, until; const since = Date.now() - 31 * 864e5;
+  for (let page = 0; page < 10; page++) {
+    const [, d] = await j(`/v6/deployments?projectId=${p.id}&limit=100&since=${since}${until ? `&until=${until}` : ""}`);
+    const ds = d?.deployments ?? []; n += ds.length; prod += ds.filter((x) => x.target === "production").length;
+    if (!d?.pagination?.next || ds.length < 100) break; until = d.pagination.next;
+  }
+  console.log([p.name, p.id, JSON.stringify(full?.deploymentExpiration ?? null), `deploys31d=${n}`, `prod=${prod}`, `paused=${!!full?.paused}`].join("\t"));
 }
-const pr = (title, m, min) => { console.log(`\n## ${title}`); for (const [k, v] of [...m].sort()) if (v.c >= min) console.log(`${k}\t${v.c.toFixed(2)}\t${v.q ? Math.round(v.q) : ""}`); };
-pr("day|project", dp, 0.05); pr("day|service", ds, 0.05); pr("day|project|service (14-20)", dps, 0.08);
