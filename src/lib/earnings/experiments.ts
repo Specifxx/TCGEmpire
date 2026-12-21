@@ -232,6 +232,12 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // clicks and earnings per visitor). "on": one line under the price table to the product's checker; "off": none. Buy decides (a line
   // that takes buy clicks off the page is cut by harmOf); the checks it brings are the site's `gp_check` event. tcgcompare PR 464.
   { id: "gp1", area: "growth", what: 'TCG Prices product pages: a "Check if it\'s a good deal" line to the price checker (on) vs none (off)', sites: ["tcgprices"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["buy", "paid"], guard: "paid", from: "2026-12-22", to: "2027-01-04", sequential: true },
+  // gw1, "Goes with this" under the product page's price table (owner, 2026-12-21, idea 4 of the 21 Dec growth ideas, "Ok go"; Dex and
+  // MTG components/GoesWith.tsx): this set's case, box, ETB or bundle in stock on TCGplayer, cases first, 2 to 4, each with TCGplayer's
+  // price as its button, labelled Ad (on), against none (off). An extra product offered beside the table, not a click moved: the table,
+  // its order and the best price never change. Exposure: a product page whose set has 2+ such products. Paid decides, buy guards.
+  // Replaces the OP under-table test planned for 11 Jan.
+  { id: "gw1", area: "revenue", what: 'product page: "Goes with this" row of the set\'s case/box/bundle on TCGplayer under the price table (on) vs none (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["paid", "tcg", "buy"], guard: "buy", from: "2026-12-21", to: "2027-01-03", sequential: true },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 
