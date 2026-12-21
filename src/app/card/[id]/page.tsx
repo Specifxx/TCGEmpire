@@ -25,7 +25,7 @@ import { CardViewBeacon } from "@/components/CardViewBeacon";
 import { clampText, formatMoney, normalizeSearch } from "@/lib/format";
 import { effectiveShippingCents, shippingPolicyUrl } from "@/lib/retailers";
 import { affiliateUrl, ebayLabel, ebaySearchUrl, riftboundEbayQuery } from "@/lib/affiliate";
-import { cardCredentials, cardDisplayName, cardSearchName, shortCardName } from "@/lib/card-name";
+import { cardCredentials, cardDisplayName, cardSearchName, shortCardName, isOversizedPromo } from "@/lib/card-name";
 import { singleCardTotal, cardTitle, cardMetaDescription } from "@/lib/card-seo";
 import { aliasesForSlug } from "@/lib/content/card-aliases";
 import { CardTile } from "@/components/CardTile";
@@ -218,7 +218,7 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
     // see CardTitleInput.credentials for why that is not optional.
     credentials: cardCredentials(card),
     // "Teemo Metal Prize Wall", not "Teemo Promo": the metal printings' own word.
-    printingWord: metalKindOf(card.tags) ? `Metal ${metalKindOf(card.tags)}` : undefined,
+    printingWord: metalKindOf(card.tags) ? `Metal ${metalKindOf(card.tags)}` : card.isPromo && isOversizedPromo(card.tags) ? "Oversized Promo" : undefined,
   });
 
   // DESCRIPTION — lead with what the card DOES (the informational half of the

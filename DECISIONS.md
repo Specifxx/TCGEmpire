@@ -29301,3 +29301,19 @@ email say so and it fires on the first booster box in stock. Open until 45 days 
 listed there never inherits another set's RRP. After release, /legacy-preorders shows a launch board (in stock / sold out /
 cheapest / vs MSRP per product, from the last price run) for the same window. Gate: 150 distinct Legacy MSRP signups by
 29 Jan (/admin/accounts) before the other four launches get it. tests/launch-fortnight.test.ts.
+
+## Technical SEO audit, three small fixes (2026-12-21)
+
+Owner's three-phase technical SEO brief, run against the code and a live crawl of every sitemap URL outside `cards.xml` plus one
+card in six (1,076 URLs, 21 Dec): every one answered 200, none redirected, none carried noindex, all self-canonical, one h1 each,
+no duplicate meta description. Three faults, fixed without touching titles, URLs, sitemaps or templates (core-update caution):
+- **"the The Reckoning Booster Case".** `lib/sealed-answer.ts` put "the" before every sealed name; The Reckoning's products start
+  with "The", so the answer line, the meta description (it IS the answer line) and the FAQ JSON-LD read "the The". `withThe()` in
+  `lib/format.ts`, also used by the pull-rates FAQ, the promo narrative and the portfolio set page.
+- **Share cards hidden from X.** `/api/og` (deck, Riftle, deck-cost, pack-sim and pull-result og:images) sat under the `/api/`
+  Disallow, and Twitterbot obeys robots.txt. `OG_ALLOWS` in `robots.ts`; an image route takes no index slot.
+- **Three oversized promos shared their regular promo's title and h1** ("Aspirant's Climb Promo — Riftbound OGN 276a/298" twice;
+  Bandle Tree and The Grand Plaza the same), both URLs in the sitemap. A promo tagged `oversized` now says "Oversized Promo"
+  (`isOversizedPromo`, `cardCredentials`, the title's `printingWord`). Slugs unchanged. Tests: `tests/seo-audit-2026-12-21.test.ts`.
+Not changed, left for after the freeze (report: thread "Technical SEO audit: Rift"): 154 titles over 65 characters and 445
+descriptions over 170, 271 store pages indexable from 5 in-stock listings, sealed breadcrumbs without the set crumb.

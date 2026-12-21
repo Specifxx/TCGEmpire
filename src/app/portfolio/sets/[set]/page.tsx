@@ -1,3 +1,4 @@
+import { withThe } from "@/lib/format";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -65,7 +66,7 @@ export default async function SetChecklistPage({ params }: { params: { set: stri
         <h1 className="mt-1 font-display text-2xl font-extrabold text-white">{set.name} checklist</h1>
         <p className="mt-1 text-sm text-slate-400">
           {preRelease
-            ? `Tick the ${set.name} cards you have as they're revealed.`
+            ? `Tick ${withThe(set.name)} cards you have as they're revealed.`
             : `What your binder is missing from ${set.name}, and the cheapest listing for each card in ${info.place} (${info.currency}).`}
         </p>
       </div>
