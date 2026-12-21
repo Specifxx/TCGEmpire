@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { EXPERIMENTS, HARM_P, armCounts, experimentCuts, experimentLines, harmMetrics, readExperiment, readUntil, unevenArms, type ExperimentsData } from "../src/lib/earnings/experiments";
+import { EPC_AUD, EXPERIMENTS, HARM_P, visitValue, wholeVisit, armCounts, experimentCuts, experimentLines, harmMetrics, readExperiment, readUntil, unevenArms, type ExperimentsData } from "../src/lib/earnings/experiments";
 
 // The A/B programme's reader (lib/earnings/experiments.ts, DECISIONS.md 2026-12-03): one query per site and event, the kit's
 // "<test>:<arm>:<stage>" and the older "<arm>:<stage>" keys, the rule fixed before the data.
@@ -257,4 +257,23 @@ test("op-meta guards OP's tournament-deck strip: a holdout, buy first, paid as t
   assert.equal(x.guard, "paid");
   assert.equal(x.sequential, true);
   assert.equal(x.beforeAfter, undefined);
+});
+
+test("the whole visit decides: a paid win that only swaps TCGplayer clicks for cheaper eBay clicks is moved, not added (owner, 21 Dec)", () => {
+  const f1 = EXPERIMENTS.find((x) => x.id === "f1")!;
+  const mk = (k: Record<string, number>): ExperimentsData => ({ status: "ok", fetchedAt: 0, counts: { "dex|xp": k } });
+  assert.equal(visitValue({ seen: 1000, paid: 100, tcg: 50, ebay: 30 }, "seen"), (50 * EPC_AUD.tcg + 30 * EPC_AUD.ebay + 20 * EPC_AUD.other));
+  assert.equal(visitValue({ paid: 3 }, "seen"), null);
+  // Paid 500 -> 600 (p < 0.01), but TCGplayer 400 -> 200 and eBay 100 -> 400: A$12.80 -> A$12.00 per 1,000 visits.
+  const swap = readExperiment(f1, mk({ "f1:off:seen": 10000, "f1:fold:seen": 10000, "f1:off:paid": 500, "f1:fold:paid": 600, "f1:off:tcg": 400, "f1:fold:tcg": 200, "f1:off:ebay": 100, "f1:fold:ebay": 400, "f1:off:buy": 2000, "f1:fold:buy": 2000 }), "2027-01-01", ["dex"]);
+  assert.equal(swap.verdict.kind, "call");
+  assert.equal(swap.verdict.arm, "off");
+  assert.match(swap.verdict.line, /fold wins on paid.*moved, not added, so off \(the control\) stays/);
+  assert.ok(swap.parts.some((p) => /^WHOLE VISIT: buy 20\.0% vs 20\.0% \(\+0%\), est\. A\$12\.80 off vs A\$12\.00 fold per 1,000 visits \(-6%\)$/.test(p)), swap.parts.join(" | "));
+  // Buy down 8% at p < 0.1 with value up still blocks: fewer people reached any store.
+  const thin = wholeVisit(f1, { off: { seen: 10000, paid: 500, buy: 2000 }, fold: { seen: 10000, paid: 700, buy: 1840 } })!;
+  assert.equal(thin.adds, false);
+  assert.match(thin.why, /buy clicks per visit 8% lower/);
+  // A test that counts no paid click at all gets no whole-visit line.
+  assert.equal(wholeVisit(f1, { off: { seen: 100, buy: 10 }, fold: { seen: 100, buy: 12 } }), null);
 });

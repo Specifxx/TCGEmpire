@@ -235,6 +235,7 @@ longer lands on its entry.
 - **A/B tests: cut a losing arm early (owner, 2026-12-20):** every running test, from its 2nd day: a variant 20%+ under the control on a
   money metric (first goal, guard, paid, buy) at p < 0.01 with 40+ control hits is switched off that day; the control is the answer;
   ops check `ab:cuts` emails the owner. [2026-12-20](../DECISIONS.md#2026-12-20-ab-tests-a-losing-arm-is-cut-early-every-test-every-read-owner)
+- **A/B tests: the whole visit decides (owner, 2026-12-21):** a variant that wins its goal ships only when its estimated A$ per visit (TCGplayer, eBay and other paid clicks at their earnings per click) is higher and buy clicks per visit are not lower at p < 0.10; else "moved, not added" and the control stays (`wholeVisit` in lib/earnings/experiments.ts). [2026-12-21](../DECISIONS.md#2026-12-21-ab-tests-the-whole-visit-decides-owner-every-time-we-add-something-it-might-take-away-from-another-area)
 - **Boxes and cases everywhere (owner, 2026-12-18):** `lib/sealed-rank.ts` orders sealed ads by popular set, then case, box,
   bundle (live paid rows only; replaces strict popularity on the rails); one 80/20 `bx` holdout 22 Dec-16 Jan (then 5%); every ad
   unit names its placement, `ad_seen` sampled 1 in 5, `buy_click` carries `sealed_tier`; Monday email "Placements" section.

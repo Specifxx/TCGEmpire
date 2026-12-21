@@ -89,6 +89,49 @@ export const HARM_MIN_HITS = 40;
 /** The metrics the cut rule watches: money only (a lower return or theme-switch rate is read at the end, never cut on). */
 export const HARM_METRICS = ["paid", "buy"];
 
+// THE WHOLE VISIT DECIDES (owner, 2026-12-21: "every time we add something, it might take away from another area that is doing okay or
+// relatively well. So we got to make sure we factor that in"). A new placement's own clicks prove nothing: they may only be clicks the
+// price rows would have had. The kit already counts `buy`, `paid`, `tcg` and `ebay` for ANY click later in a visit that saw the test,
+// anywhere on the site, and the holdout arm gets none of the new thing, so arm against arm is the whole page's total, cannibalisation
+// included. Two things were missing: paid clicks are not worth the same (a TCGplayer click earns about twice an eBay one), and the rule
+// shipped a first-goal win without asking whether the whole visit was worth more. So every line also prints the WHOLE VISIT: buy
+// clicks per visit and an estimated A$ per 1,000 visits (tcg x EPC_AUD.tcg + ebay x EPC_AUD.ebay + the rest of paid x EPC_AUD.other;
+// each counted once a visit, so it is a floor, the same floor in both arms). A variant ships only when, on top of the rule below, its
+// estimated A$ per visit is higher AND its buy clicks per visit are not lower at p < NET_BUY_P; otherwise the line says "moved, not
+// added" and the control stays. Earnings per click: 1-17 Dec tagged earnings over tagged clicks (TCGplayer A$0.28, eBay A$0.16) and
+// Amazon's A$0.18 (growth report, 14 Dec). Refresh them when the monthly read moves them by a quarter. DECISIONS.md, 2026-12-21.
+export const EPC_AUD = { tcg: 0.28, ebay: 0.16, other: 0.18 } as const;
+export const NET_BUY_P = 0.1;
+
+/** Estimated A$ per 1,000 exposed visits for one arm, from its once-a-visit paid, tcg and ebay counts; null without exposure. Pure. */
+export function visitValue(arm: Record<string, number>, seen: string): number | null {
+  const n = arm[seen] ?? 0;
+  if (n <= 0) return null;
+  const tcg = arm.tcg ?? 0;
+  const ebay = arm.ebay ?? 0;
+  const other = Math.max(0, (arm.paid ?? 0) - tcg - ebay);
+  return ((tcg * EPC_AUD.tcg + ebay * EPC_AUD.ebay + other * EPC_AUD.other) / n) * 1000;
+}
+
+/** The whole-visit read of a two-arm test: buy per visit, est. A$ per 1,000 visits, and whether arms[1] adds value. Pure. */
+export function wholeVisit(x: Experiment, c: Record<string, Record<string, number>>): { line: string; adds: boolean; why: string } | null {
+  const [a, b] = x.arms;
+  const va = visitValue(c[a] ?? {}, x.seen);
+  const vb = visitValue(c[b] ?? {}, x.seen);
+  const counted = ["paid", "tcg", "ebay"].some((g) => (c[a]?.[g] ?? 0) + (c[b]?.[g] ?? 0) > 0);
+  if (va == null || vb == null || !counted) return null;
+  const buy = compare({ hits: c[a]?.buy ?? 0, n: c[a]?.[x.seen] ?? 0 }, { hits: c[b]?.buy ?? 0, n: c[b]?.[x.seen] ?? 0 });
+  const hasBuy = (c[a]?.buy ?? 0) + (c[b]?.buy ?? 0) > 0;
+  const vLift = va > 0 ? Math.round((vb / va - 1) * 100) : null;
+  const signed = (v: number) => `${v >= 0 ? "+" : ""}${v}%`;
+  const buyPart = buy && hasBuy ? `buy ${pc(buy.rateA)} vs ${pc(buy.rateB)}${buy.lift == null ? "" : ` (${signed(Math.round(buy.lift * 100))})`}, ` : "";
+  const line = `WHOLE VISIT: ${buyPart}est. A$${va.toFixed(2)} ${a} vs A$${vb.toFixed(2)} ${b} per 1,000 visits${vLift == null ? "" : ` (${signed(vLift)})`}`;
+  const buyDown = !!buy && hasBuy && buy.rateB < buy.rateA && buy.p < NET_BUY_P;
+  const valueUp = vb > va;
+  const why = buyDown ? `buy clicks per visit ${Math.round((1 - buy!.rateB / buy!.rateA) * 100)}% lower, p ${buy!.p.toFixed(3)}` : !valueUp ? "est. A$ per visit not higher" : "";
+  return { line, adds: valueUp && !buyDown, why };
+}
+
 export const EXPERIMENTS: readonly Experiment[] = [
   // P2 (Premium team): the upgrade pop-up opens on Annual (b) or Monthly (a), 7 to 20 Dec (lib/premium-ab.ts PAB2). Its read had
   // waited on a browser since 3 Dec; this line reads it from Vercel's API like every other test (action A27, call 21 Dec).
@@ -400,7 +443,17 @@ function readByRule(x: Experiment, data: ExperimentsData | null, today: string, 
   // The variant wins the first goal but loses its guard: the rule does not ship it.
   const gr = guard as ReturnType<typeof compare>;
   const guardLost = win === b && gr && gr.rateB < gr.rateA && gr.p < GUARD_P;
-  const ship = guardLost ? `but ${x.guard} is ${Math.round((1 - gr.rateB / gr.rateA) * 100)}% lower (p ${gr.p.toFixed(3)}): NOT shipped by the rule, the owner decides` : win === a ? "the control stays" : "ship it to everyone";
+  // THE WHOLE VISIT DECIDES (above): a first-goal win that does not raise the whole visit's value is a move, not a gain.
+  const whole = wholeVisit(x, c);
+  if (whole) parts.push(whole.line);
+  const moved = win === b && !guardLost && !!whole && !whole.adds;
+  const ship = guardLost
+    ? `but ${x.guard} is ${Math.round((1 - gr.rateB / gr.rateA) * 100)}% lower (p ${gr.p.toFixed(3)}): NOT shipped by the rule, the owner decides`
+    : moved
+      ? `but the whole visit is not better (${whole!.why}): moved, not added, so ${a} (the control) stays`
+      : win === a
+        ? "the control stays"
+        : "ship it to everyone";
   // A/B/C: each variant's line has its bounds divided by the number of comparisons.
   const n = Math.max(1, x.compares ?? 1);
   const earlyP = SEQ_EARLY_P / n;
@@ -411,12 +464,12 @@ function readByRule(x: Experiment, data: ExperimentsData | null, today: string, 
     if (harm) return { parts, verdict: { kind: "stop", arm: b, line: `CUT NOW: ${b} is ${harm.drop}% under ${a} on ${harm.metric} (p ${harm.p.toFixed(4)}); switch ${b} off today so everyone gets ${a} (the answer), never wait for ${x.to}` } };
   }
   if (!ended && x.sequential && today >= addDays(x.from, SEQ_FIRST_LOOK_DAYS) && decideHits >= SEQ_MIN_HITS && d.p < earlyP)
-    return { parts, verdict: { kind: "call", arm: win, line: `EARLY CALL: ${win} wins on ${x.goals[0]} (p ${d.p.toFixed(4)} under the sequential bound ${earlyP}); ${ship}` } };
+    return { parts, verdict: { kind: "call", arm: moved ? a : win, line: `EARLY CALL: ${win} wins on ${x.goals[0]} (p ${d.p.toFixed(4)} under the sequential bound ${earlyP}); ${ship}` } };
   if (!ended) {
     return { parts, verdict: { kind: "running", line: x.sequential ? `running to ${x.to}; read daily from day ${SEQ_FIRST_LOOK_DAYS}, early call at p < ${earlyP}` : `running to ${x.to}; no verdict before the end` } };
   }
   if (d.p < finalP) {
-    return { parts, verdict: { kind: "call", arm: win, line: `CALL: ${win} wins on ${x.goals[0]} (p ${d.p.toFixed(3)}); ${ship}` } };
+    return { parts, verdict: { kind: "call", arm: moved ? a : win, line: `CALL: ${win} wins on ${x.goals[0]} (p ${d.p.toFixed(3)}); ${ship}` } };
   }
   return { parts, verdict: { kind: "no-call", line: `no difference on ${x.goals[0]} (p ${d.p.toFixed(3)}): ${a} (the control) stays` } };
 }
