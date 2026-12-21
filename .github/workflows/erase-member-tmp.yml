@@ -17,7 +17,7 @@ jobs:
     env:
       DATABASE_URL: ${{ secrets.RM12 || vars.RM12 }}
       ERASE_EMAIL_SHA256: c7846713349fc68b2bbfc330a93d63edb9f73390f87c75c4a64500dadde69a7e
-      DRY: ${{ inputs.dry || '1' }}
+      DRY: ${{ inputs.dry || '0' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

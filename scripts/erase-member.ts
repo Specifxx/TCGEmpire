@@ -37,7 +37,7 @@ async function main() {
   // 2. Every email-like column: find the stored spellings that hash to the target.
   const plan: { model: string; where: any; label: string }[] = [];
   for (const m of models) {
-    if (m.name === "User") continue;
+    if (m.name === "User" || m.name === "AnnouncementOptOut") continue; // the opt-out list is kept on purpose: it is what stops us mailing them again
     for (const col of emailCols(m)) {
       let rows: any[] = [];
       try { rows = await prisma[lower(m.name)].findMany({ select: { [col]: true } }); } catch (e: any) { log.push(`skip ${m.name}.${col}: ${String(e.message).split("\n").pop()}`); continue; }
