@@ -24,7 +24,8 @@ import { POPUP_UPSELL_SURFACE } from "@/lib/popup-upsell";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { DealsBubble, type BubbleTile } from "./DealsBubble";
-import { bubblePathAllowed, isPhoneWidth, countBubbleView, pb1Live } from "@/lib/deals-bubble";
+import { bubblePathAllowed, isPhoneWidth, countBubbleView, pb1Live, db1Id, db1Live, type Db1Arm } from "@/lib/deals-bubble";
+import { db1Arm, db1Click, db1Page, db1Return } from "@/lib/db1";
 import { kitArm, kitLive } from "@/lib/takeover-kit";
 import { pb1Arm, pb1Click, pb1Page, pb1Return } from "@/lib/pb1";
 import { isTcgHref } from "@/lib/tcg-glow";
@@ -84,12 +85,17 @@ function bubbleTiles(d: Picks, country: string, path: string): BubbleTile[] {
  * pb1 (lib/deals-bubble.ts, lib/pb1.ts; owner, 2026-12-19): on a phone the holdout did not take, half the browsers get the deals bubble
  * INSTEAD of the pop-up. Desktop, the holdout and the other half are exactly as before. Counts the visit's pages for both arms (the
  * exposure is the 2nd page) and the pop-up's tile clicks (plain tagged links, not OutboundLink) as the visit's paid TCGplayer clicks.
+ *
+ * db1 (lib/deals-bubble.ts, lib/db1.ts; owner, 2026-12-21): while NO takeover runs, the bubble on its own, phones and desktop, against
+ * nothing: half the browsers (a coin per device) get it from the visit's 2nd page, the other half (hold) get nothing. Both arms count
+ * the visit's pages; outside the app only.
  */
 function RiftTakeover() {
   const country = useCountryMaybe()?.country ?? "US";
   const path = usePathname() || "/";
-  const [mode, setMode] = useState<"kit" | "bubble" | null>(null);
+  const [mode, setMode] = useState<"kit" | "bubble" | "db1" | null>(null);
   const [view, setView] = useState(0);
+  const [db1, setDb1] = useState<{ id: string; arm: Db1Arm } | null>(null);
 
   useEffect(() => {
     try {
@@ -98,7 +104,16 @@ function RiftTakeover() {
       /* storage refused */
     }
     pb1Return();
+    db1Return();
     const now = Date.now();
+    if (!kitLive(now, SITE_TAKEOVER_ON, CORE_QUIET, process.env.NEXT_PUBLIC_TAKEOVER)) {
+      if (!db1Live(now) || document.documentElement.matches(".capacitor-native")) return setMode("kit");
+      const id = db1Id(window.innerWidth);
+      const arm = db1Arm(id, now);
+      if (!arm) return setMode("kit");
+      setDb1({ id, arm });
+      return setMode("db1");
+    }
     if (!kitLive(now, SITE_TAKEOVER_ON, CORE_QUIET, process.env.NEXT_PUBLIC_TAKEOVER) || !pb1Live(now) || !isPhoneWidth(window.innerWidth) || document.documentElement.matches(".capacitor-native")) {
       setMode("kit");
       return;
@@ -121,7 +136,14 @@ function RiftTakeover() {
   }, []);
 
   useEffect(() => {
-    if (mode === null) return;
+    if (mode !== "db1" || !db1) return;
+    const v = countBubbleView();
+    if (bubblePathAllowed(path)) db1Page(db1.id, db1.arm, v);
+    setView(v);
+  }, [mode, db1, path]);
+
+  useEffect(() => {
+    if (mode === null || mode === "db1") return;
     if (!kitLive(Date.now(), SITE_TAKEOVER_ON, CORE_QUIET, process.env.NEXT_PUBLIC_TAKEOVER) || !pb1Live(Date.now()) || !isPhoneWidth(window.innerWidth)) return;
     const v = countBubbleView();
     pb1Page(v);
@@ -129,6 +151,23 @@ function RiftTakeover() {
   }, [mode, path]);
 
   if (mode === null) return null;
+  if (mode === "db1") {
+    if (db1?.arm !== "bubble" || !bubblePathAllowed(path) || !view) return null;
+    return (
+      <DealsBubble
+        key={path}
+        site="rc"
+        siteName="RiftCompare"
+        what="sealed Riftbound"
+        converted={country !== "US"}
+        allHref={impactUrl(TCG_SEARCH, "rc-bubble-tcg_all")}
+        view={view}
+        load={() => loadPicks(country).then((d) => bubbleTiles(d, country, path))}
+        onEvent={(k, v) => trackEvent("bubble", { k, v: `${v}:${db1.id}` })}
+        onPick={() => db1Click(true, true)}
+      />
+    );
+  }
   if (mode === "bubble") {
     if (!bubblePathAllowed(path) || !view) return null;
     return (
