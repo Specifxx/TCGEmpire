@@ -1,0 +1,26 @@
+import { createHash } from "node:crypto";
+import { PrismaClient } from "@prisma/client";
+const p = new PrismaClient() as any;
+const sha = (s: string) => createHash("sha256").update(s.trim().toLowerCase()).digest("hex");
+const T = process.env.ERASE_EMAIL_SHA256!;
+(async () => {
+  const rows = await p.announcementOptOut.findMany({ select: { email: true, createdAt: true, optedOutAt: true } });
+  const me = rows.filter((r: any) => sha(r.email) === T);
+  console.log("his optout row:", JSON.stringify(me.map((r: any) => ({ created: r.createdAt, optedOutAt: r.optedOutAt }))));
+  const day = (d: Date | null) => (d ? d.toISOString().slice(0, 10) : null);
+  const by: Record<string, number> = {};
+  rows.filter((r: any) => r.optedOutAt && r.optedOutAt > new Date("2026-12-10")).forEach((r: any) => { const k = day(r.optedOutAt)!; by[k] = (by[k] || 0) + 1; });
+  console.log("announcement opt-outs by day since 10 Dec:", JSON.stringify(by));
+  const cby: Record<string, number> = {};
+  rows.filter((r: any) => r.createdAt > new Date("2026-12-10")).forEach((r: any) => { const k = day(r.createdAt)!; cby[k] = (cby[k] || 0) + 1; });
+  console.log("announcement rows created by day since 10 Dec:", JSON.stringify(cby));
+  const u = await p.user.findMany({ where: { createdAt: { gt: new Date("2026-12-01") } }, select: { createdAt: true } });
+  const sb: Record<string, number> = {};
+  u.forEach((r: any) => { const k = day(r.createdAt)!; sb[k] = (sb[k] || 0) + 1; });
+  console.log("signups by day since 1 Dec:", JSON.stringify(sb));
+  const cs = await p.contactMessage.findMany({ where: { createdAt: { gt: new Date("2026-12-01") } }, select: { createdAt: true, message: true } }).catch(() => []);
+  const del = cs.filter((r: any) => /delet|erase|remove my (account|data)|gdpr/i.test(r.message || ""));
+  console.log("contact-form messages since 1 Dec:", cs.length, "asking deletion:", del.length, JSON.stringify(del.map((r: any) => day(r.createdAt))));
+  const sup = await p.supportTicket.findMany({ where: { createdAt: { gt: new Date("2026-12-01") } }, select: { createdAt: true, message: true } }).catch(() => []);
+  console.log("support tickets since 1 Dec:", sup.length, "deletion:", sup.filter((r: any) => /delet|erase|gdpr/i.test(r.message || "")).length);
+})().catch((e) => { console.error(String(e.message).split("\n").slice(-3).join(" ")); process.exitCode = 1; }).finally(() => p.$disconnect());

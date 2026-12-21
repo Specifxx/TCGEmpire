@@ -3,7 +3,7 @@ name: Erase member (one-off)
 on:
   push:
     branches: [claude/project-thread-5hlcpp]
-    paths: [".github/workflows/erase-member-tmp.yml", "scripts/erase-member.ts"]
+    paths: [".github/workflows/erase-member-tmp.yml", "scripts/tmp-read.ts"]
   workflow_dispatch:
     inputs:
       dry:
@@ -24,4 +24,4 @@ jobs:
         with: { node-version: 20, cache: npm }
       - run: npm ci
       - run: npx prisma generate
-      - run: npx tsx scripts/erase-member.ts
+      - run: npx tsx scripts/tmp-read.ts
