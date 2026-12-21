@@ -1,6 +1,6 @@
 {
   "origin": "https://opcompare.app",
-  "at": "2026-12-21T01:21:20.484Z",
+  "at": "2026-12-21T01:35:53.684Z",
   "home": {
     "status": 200,
     "final": "https://opcompare.app/",
@@ -50,12 +50,12 @@
     "vsPages": 2
   },
   "sitemap": {
-    "urls": 1257,
+    "urls": 1256,
     "files": 2,
     "status": {},
     "groups": {
       "/stores": 417,
-      "/card": 301,
+      "/card": 300,
       "/leaders": 154,
       "/sealed": 152,
       "/sets": 93,
@@ -106,8 +106,8 @@
   "robotsBlocked": {
     "meta-externalagent": [
       "/card/mamaragan-op15-078",
-      "/card/shanks-op17-022-manga",
-      "/card/st-ethanbaron-v-nusjuro-op13-080-parallel"
+      "/card/marshall-d-teach-op09-093-sp-silver",
+      "/card/nico-robin-op05-010-1st-anniversary-tournament"
     ]
   },
   "pages": [
@@ -420,20 +420,20 @@
       }
     },
     {
-      "url": "https://opcompare.app/card/shanks-op17-022-manga",
-      "final": "https://opcompare.app/card/shanks-op17-022-manga",
-      "title": "Shanks (Manga) OP17-022 Price — OP17 | OP Compare",
-      "description": "Shanks (Manga) OP17-022: the Manga printing of a green character super rare (OP17-022, The World's Strongest Warriors). [Rush] (This card can attack on the turn in which it is played.) TCGplayer market price US$1,177, cheapest US listing US$900.00. Live prices compared across stores in the US, Australia, the UK, Singap",
-      "canonical": "https://opcompare.app/card/shanks-op17-022-manga",
+      "url": "https://opcompare.app/card/marshall-d-teach-op09-093-sp-silver",
+      "final": "https://opcompare.app/card/marshall-d-teach-op09-093-sp-silver",
+      "title": "Marshall.D.Teach (SP · Silver) OP09-093 Price | OP Compare",
+      "description": "Marshall.D.Teach (SP · Silver) OP09-093: the SP printing of a black character super rare (OP09-093, Legacy of the Master). [Blocker] TCGplayer market price US$1,136, cheapest US listing US$950.00. Live prices compared across stores in the US, Australia, the UK, Singapore, Canada and the EU.",
+      "canonical": "https://opcompare.app/card/marshall-d-teach-op09-093-sp-silver",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Shanks Manga",
-      "kb": 467,
+      "h1Text": "Marshall.D.Teach SP · Silver",
+      "kb": 451,
       "mainStartsAtKb": 29,
-      "textChars": 11895,
+      "textChars": 12808,
       "priceInHtml": true,
-      "answer": " OP17-022 Cheapest in-stock price for Shanks (Manga) OP17-022 in the United States (checked 20 Dec 2026): US$900.00 at TCGplayer.",
+      "answer": " Silver) OP09-093 in the United States (checked 20 Dec 2026): US$950.00 at TCGplayer.",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -445,10 +445,6 @@
         "Product",
         "Brand",
         "AggregateOffer",
-        "Offer",
-        "OfferShippingDetails",
-        "MonetaryAmount",
-        "DefinedRegion",
         "FAQPage",
         "Question",
         "Answer",
@@ -459,11 +455,11 @@
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 9,
-        "tagged": 9,
+        "total": 6,
+        "tagged": 6,
         "ebay": [
-          8,
-          8
+          5,
+          5
         ],
         "tcgplayer": [
           1,
@@ -488,20 +484,20 @@
       }
     },
     {
-      "url": "https://opcompare.app/card/st-ethanbaron-v-nusjuro-op13-080-parallel",
-      "final": "https://opcompare.app/card/st-ethanbaron-v-nusjuro-op13-080-parallel",
-      "title": "St. Ethanbaron V. Nusjuro Parallel OP13-080 | OP Compare",
-      "description": "St. Ethanbaron V. Nusjuro (Parallel) OP13-080: the Parallel (alternate-art) printing of a black character rare (OP13-080, Carrying On His Will). If you have 7 or more cards in your trash, this Character cannot be removed from the field by your opponent's TCGplayer market price US$350.63, cheapest US listing US$250.00.",
-      "canonical": "https://opcompare.app/card/st-ethanbaron-v-nusjuro-op13-080-parallel",
+      "url": "https://opcompare.app/card/nico-robin-op05-010-1st-anniversary-tournament",
+      "final": "https://opcompare.app/card/nico-robin-op05-010-1st-anniversary-tournament",
+      "title": "Nico Robin Promo OP05-010 Price | OP Compare",
+      "description": "Nico Robin (1st Anniversary Tournament) OP05-010: the promo printing of a red character uncommon (OP05-010, Awakening of the New Era Release Event Cards (1st Anniversary Tournament)). [On Play] K.O. up to 1 of your opponent's Characters with 1000 power or less. TCGplayer market price US$349.99, cheapest US listing US$3",
+      "canonical": "https://opcompare.app/card/nico-robin-op05-010-1st-anniversary-tournament",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "St. Ethanbaron V. Nusjuro Parallel",
-      "kb": 358,
+      "h1Text": "Nico Robin 1st Anniversary Tournament",
+      "kb": 364,
       "mainStartsAtKb": 30,
-      "textChars": 9585,
+      "textChars": 9713,
       "priceInHtml": true,
-      "answer": "Nusjuro (Parallel) OP13-080 in the United States (checked 20 Dec 2026): US$250.00 at TCGplayer.",
+      "answer": " OP05-010 Cheapest in-stock price for Nico Robin (1st Anniversary Tournament) OP05-010 in the United States (checked 20 Dec 2026): US$349.99 at TCGplayer.",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -1673,8 +1669,8 @@
     "2 of 6 product answer lines don't name the store (\"$X at Store\")"
   ],
   "agentLinks": {
-    "total": 217,
-    "tagged": 217,
+    "total": 214,
+    "tagged": 214,
     "pct": 100
   }
 }

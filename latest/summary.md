@@ -5,7 +5,7 @@
 | riftcompare.com | 74 | 2586 | 200 | Organization, Person, Country, ContactPoint, WebSite, SearchAction, EntryPoint, ItemList | robots blocks sampled pages for meta-externalagent (3)<br>2 of 6 product pages lack a dated price sentence under the h1<br>6 pages show an answer date older than 3 days |
 | dexcompare.io | 88 | 1852 | 200 | FAQPage, Question, Answer, Organization, ContactPoint, WebSite, SearchAction, EntryPoint | 5 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>3 pages show an answer date older than 3 days |
 | mtgcompare.app | 86 | 3244 | 200 | BreadcrumbList, ListItem, Organization, ContactPoint, WebSite, SearchAction, EntryPoint, Product | 5 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>7 pages show an answer date older than 3 days<br>duplicate titles: MTG tools: good price checker, value checker, eBay fees | MTG Compare |
-| opcompare.app | 67 | 1257 | 200 | Organization, Country, ContactPoint, WebSite, SearchAction, EntryPoint, ItemList, ListItem | robots blocks sampled pages for meta-externalagent (3)<br>11 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>schema problems: Product without image<br>10 pages show an answer date older than 3 days |
+| opcompare.app | 67 | 1256 | 200 | Organization, Country, ContactPoint, WebSite, SearchAction, EntryPoint, ItemList, ListItem | robots blocks sampled pages for meta-externalagent (3)<br>11 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>schema problems: Product without image<br>10 pages show an answer date older than 3 days |
 | tcgprices.app | 74 | 2396 | 200 | Organization, WebSite, ItemList, ListItem, FAQPage, Question, Answer, Product | robots blocks sampled pages for meta-externalagent (2)<br>9 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>6 pages show an answer date older than 3 days |
 | lorcanacompare.com | 84 | 234 | 200 | Organization, WebSite, SearchAction, ItemList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>5 of 19 pages carry no Product/ItemList/Article/FAQ schema<br>2 pages show an answer date older than 3 days<br>duplicate titles: Lorcana Booster Box Prices — 615 Stores | Lorcana Compare |
 | gundamcompare.com | 90 | 0 | 200 | Organization, WebSite, SearchAction, ItemList, ListItem, FAQPage, Question, Answer | sitemap lists 0 URLs {"https://gundamcompare.com/sitemap.xml":500}<br>home schema has no sameAs |
@@ -53,7 +53,7 @@
 | riftcompare.com | 79 | 100% | 26/26 | 23/23 | 30/30 |  |
 | dexcompare.io | 125 | 100% | 75/75 | 35/35 | 15/15 |  |
 | mtgcompare.app | 185 | 100% | 96/96 | 75/75 | 14/14 |  |
-| opcompare.app | 217 | 100% | 146/146 | 71/71 | - |  |
+| opcompare.app | 214 | 100% | 143/143 | 71/71 | - |  |
 | tcgprices.app | 0 | - | - | - | - |  |
 | lorcanacompare.com | 0 | - | - | - | - |  |
 | gundamcompare.com | 0 | - | - | - | - |  |
