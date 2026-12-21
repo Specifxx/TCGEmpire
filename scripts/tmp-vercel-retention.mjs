@@ -2,8 +2,8 @@
 // Vercel always keeps the last 20 Ready production deployments and the aliased one. Deleted after it runs.
 const token = process.env.VERCEL_API_TOKEN, teamId = process.env.VERCEL_TEAM_ID;
 const H = { Authorization: `Bearer ${token}`, "Content-Type": "application/json" };
-const api = async (m, u, b) => { const r = await fetch(`https://api.vercel.com${u}?teamId=${teamId}`, { method: m, headers: H, body: b ? JSON.stringify(b) : undefined }); return [r.status, await r.text()]; };
-const [, l] = await api("GET", "/v9/projects"); const list = JSON.parse(l).projects ?? [];
+const api = async (m, u, b, q = "") => { const r = await fetch(`https://api.vercel.com${u}?teamId=${teamId}${q}`, { method: m, headers: H, body: b ? JSON.stringify(b) : undefined }); return [r.status, await r.text()]; };
+const [, l] = await api("GET", "/v9/projects", null, "&limit=100"); const list = JSON.parse(l).projects ?? [];
 const body = { expiration: "1w", expirationProduction: "1w", expirationCanceled: "1w", expirationErrored: "1w" };
 let bad = 0;
 for (const p of list) {
