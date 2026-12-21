@@ -1,4 +1,5 @@
 import { credentials, get, listProjects, pool } from "@/lib/analytics/vercel";
+import { rethrowPaused } from "@/lib/analytics/vercel-budget";
 import { REFERRER_NAMES, auditRows, topPages } from "@/lib/analytics/traffic-audit";
 export { topPages };
 import { aiSourceOf } from "@/lib/ai-referral";
@@ -74,14 +75,14 @@ export async function loadAiReferrals(now = Date.now()): Promise<AiReferrals> {
       for (const w of windows) {
         // The referrer dimension's name is undocumented (traffic-audit.ts): try each until one answers.
         for (const name of REFERRER_NAMES) {
-          const json = await get("/v1/query/web-analytics/visits/aggregate", { teamId: cred.team, projectId: p.id, since: w.since, until: w.until, by: name, limit: "100" }, cred.token).catch(() => null);
+          const json = await get("/v1/query/web-analytics/visits/aggregate", { teamId: cred.team, projectId: p.id, since: w.since, until: w.until, by: name, limit: "100" }, cred.token).catch((e) => (rethrowPaused(e), null));
           if (!json) continue;
           out[w.key] = aiVisitors(auditRows({ data: ((json as { data?: Record<string, unknown>[] }).data ?? []).map((r) => ({ ...r, referrer: r[name] })) }, "referrer"));
           break;
         }
       }
       // Where they land: the ai_referral event's page (components/AiReferralTracker.tsx), this week only.
-      const ev = await get("/v1/query/web-analytics/events/aggregate", { teamId: cred.team, projectId: p.id, since: windows[0].since, until: windows[0].until, by: "eventData/page", limit: "100", filter: "eventName eq 'ai_referral'" }, cred.token).catch(() => null);
+      const ev = await get("/v1/query/web-analytics/events/aggregate", { teamId: cred.team, projectId: p.id, since: windows[0].since, until: windows[0].until, by: "eventData/page", limit: "100", filter: "eventName eq 'ai_referral'" }, cred.token).catch((e) => (rethrowPaused(e), null));
       out.pages = topPages(ev, 20);
       return out;
     });
