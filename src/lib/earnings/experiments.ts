@@ -158,7 +158,8 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // DexCompare, MTG Compare and TCG Prices lib/xp.ts wt1, globals.css winter-wt1): ice-blue / midnight-blue surfaces, a light snowfall
   // in the top band and Penny in winter gear, site-wide (on) vs today's look (off). Exposure: every page. `deep` = a second page in
   // the visit (the opposite of a bounce). Ends with the year.
-  { id: "wt1", area: "growth", what: "winter look site-wide: ice/midnight-blue surfaces, light snowfall, Penny in winter gear (on) vs today's look (off)", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["buy", "deep", "signup", "back"], from: "2026-12-18", to: "2026-12-31", sequential: true },
+  // wt1 CUT 21 Dec 2026 by the cut rule (buy clicks per visitor about half the control's, p < 0.01): ends now, everyone gets "off".
+  { id: "wt1", area: "growth", what: "winter look site-wide: ice/midnight-blue surfaces, light snowfall, Penny in winter gear (on) vs today's look (off)", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["buy", "deep", "signup", "back"], from: "2026-12-18", to: "2026-12-21", sequential: true },
   // f1 (Dex/MTG lib/xp.ts, components/EbayStrip.tsx; owner 17 Dec: ~80% of buy clicks to eBay/TCGplayer/Amazon): every price list shows
   // the paid rows, the cheapest store, then "Compare N more stores" (fold) vs today's list (off). Paid clicks are the money; buy guards.
   { id: "f1", area: "revenue", what: 'price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy", "tcg", "ebay"], guard: "buy", from: "2026-12-18", to: "2026-12-20", sequential: true },
@@ -181,7 +182,8 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // tt1 (Dex/MTG lib/xp.ts, components/TileTcg.tsx; owner 18 Dec: "how do we boost our tcgplayer revenue … A/B tests starting
   // immediately"): a US product tile TCGplayer has in stock carries "or TCGplayer $… ↗ · Ad" under its View deals button (on) vs today's
   // tile (off). Exposure: a US tile with TCGplayer in stock was drawn. Paid clicks are the money; buy guards.
-  { id: "tt1", area: "revenue", what: 'product tiles: "or TCGplayer $… ↗ · Ad" line under View deals (on) vs today\'s tile (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["paid", "buy", "tcg"], guard: "buy", from: "2026-12-18", to: "2026-12-31", sequential: true },
+  // tt1 CUT 21 Dec 2026 by the cut rule (buy clicks per visitor about half the control's, p < 0.01): ends now, everyone gets "off".
+  { id: "tt1", area: "revenue", what: 'product tiles: "or TCGplayer $… ↗ · Ad" line under View deals (on) vs today\'s tile (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["paid", "buy", "tcg"], guard: "buy", from: "2026-12-18", to: "2026-12-21", sequential: true },
   // bb1, "open the set" on the card list (owner 18 Dec, same ask; lib/browse-box-boot.ts): under /browse's header, the booster box of
   // the filtered (else featured) set, paid row first (box) vs today's list (off). Coin `bb1-arm`, one event `browse_box` k = "<arm>:<stage>".
   { id: "bb1", area: "revenue", what: "Rift card list (/browse): the set's booster box under the header, paid row first (box) vs today (off)", sites: ["rc"], event: "browse_box", kit: false, arms: ["off", "box"], seen: "seen", goals: ["paid", "buy"], guard: "buy", from: "2026-12-18", to: "2027-01-01", sequential: true },

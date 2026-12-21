@@ -225,22 +225,22 @@ test("a variant significantly losing a money metric is CUT from its 2nd day, bef
   const mk = (k: Record<string, number>): ExperimentsData => ({ status: "ok", fetchedAt: 0, counts: { "dex|xp": k } });
   // Paid up (an early "win") but buy down 25%: cut, not called.
   const lose = mk({ "tt1:off:seen": 1200, "tt1:on:seen": 1200, "tt1:off:paid": 100, "tt1:on:paid": 160, "tt1:off:buy": 400, "tt1:on:buy": 300 });
-  const v = readExperiment(tt1, lose, "2026-12-22", ["dex"]).verdict;
+  const v = readExperiment(tt1, lose, "2026-12-20", ["dex"]).verdict;
   assert.equal(v.kind, "stop");
   assert.equal(v.arm, "on");
   assert.match(v.line, /^CUT NOW: on is 25% under off on buy/);
-  assert.equal(experimentCuts(lose, "2026-12-22").filter((l) => l.startsWith("tt1 ")).length, 1);
+  assert.equal(experimentCuts(lose, "2026-12-20").filter((l) => l.startsWith("tt1 ")).length, 1);
   // Not on day 1, and never after the end (the end-date rule reads it then).
   assert.notEqual(readExperiment(tt1, lose, "2026-12-18", ["dex"]).verdict.kind, "stop");
   assert.notEqual(readExperiment(tt1, lose, "2027-01-02", ["dex"]).verdict.kind, "stop");
   // A 10% dip, or too few control hits, is not a cut.
   const dip = mk({ "tt1:off:seen": 5000, "tt1:on:seen": 5000, "tt1:off:paid": 500, "tt1:on:paid": 450, "tt1:off:buy": 1600, "tt1:on:buy": 1440 });
-  assert.equal(readExperiment(tt1, dip, "2026-12-22", ["dex"]).verdict.kind, "running");
+  assert.equal(readExperiment(tt1, dip, "2026-12-20", ["dex"]).verdict.kind, "running");
   const thin = mk({ "tt1:off:seen": 100, "tt1:on:seen": 100, "tt1:off:paid": 30, "tt1:on:paid": 5, "tt1:off:buy": 35, "tt1:on:buy": 8 });
-  assert.equal(readExperiment(tt1, thin, "2026-12-22", ["dex"]).verdict.kind, "running");
+  assert.equal(readExperiment(tt1, thin, "2026-12-20", ["dex"]).verdict.kind, "running");
   // The control losing is not a cut (that is the early-call or end-date rule's question).
   const ctl = mk({ "tt1:off:seen": 1200, "tt1:on:seen": 1200, "tt1:off:paid": 100, "tt1:on:paid": 100, "tt1:off:buy": 300, "tt1:on:buy": 400 });
-  assert.notEqual(readExperiment(tt1, ctl, "2026-12-22", ["dex"]).verdict.kind, "stop");
+  assert.notEqual(readExperiment(tt1, ctl, "2026-12-20", ["dex"]).verdict.kind, "stop");
 });
 
 test("the ops monitor reads the cuts from the site's self-report and turns them red", () => {
