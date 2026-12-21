@@ -1,0 +1,24 @@
+name: Analytics copy check (read-only, counts only)
+# Read-only (21 Dec 2026): counts and times from the stored analytics copy. Never merged.
+on:
+  push:
+    branches: ["claude/wa-verify-1221"]
+    paths: [".github/workflows/wa-verify.yml", "scripts/wa-verify.ts"]
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - name: Read
+        env:
+          DATABASE_URL: ${{ secrets.RM12 || vars.RM12 }}
+        run: npx tsx scripts/wa-verify.ts
