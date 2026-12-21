@@ -11,7 +11,7 @@ export const revalidate = 86400;
 export const metadata: Metadata = {
   title: "Free Riftbound widgets for your site",
   description:
-    "Three embeddable Riftbound widgets — a live card price badge, the market index and a set release countdown. Copy one line of HTML. Free, no signup, no tracking.",
+    "Compare Riftbound booster box prices, show a card price, follow the market index or count down to release day. Four free HTML widgets, no signup.",
   alternates: pageAlternates("/embed"),
 };
 
@@ -53,6 +53,17 @@ type Widget = {
 // The card widget's example uses a real, stable card slug so a webmaster who
 // pastes the snippet unedited sees a working badge rather than an empty box.
 const WIDGETS: Widget[] = [
+  {
+    name: "Booster box prices",
+    href: "/embed/boxes?market=US",
+    what: "Show the three lowest-priced sets with booster boxes in stock. Each price opens the comparison for that exact set. Prices exclude shipping.",
+    who: "Set reviews, buyer guides and community sites. Choose the market your readers shop in.",
+    snippet:
+      '<iframe src="https://riftcompare.com/embed/boxes?market=US" width="100%" height="300" style="border:0" loading="lazy" title="Riftbound booster box prices"></iframe>\n' +
+      embedAttributionHtml("https://riftcompare.com/sealed", "Riftbound booster box prices on RiftCompare"),
+    height: 300,
+    options: [{ param: "?market=US", detail: "Replace US with AU, UK, CA, SG or EU for local prices. The widget refreshes from the price feed every six hours." }],
+  },
   {
     name: "Card price badge",
     href: "/embed/card/irelia-fervent-sfd-225s-221",
@@ -129,16 +140,13 @@ export default function EmbedDirectoryPage() {
         <Breadcrumbs trail={[{ name: "Embed widgets", href: "/embed" }]} />
         <h1 className="text-2xl font-extrabold text-white sm:text-3xl">Free Riftbound widgets for your site</h1>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-400">
-          Three live widgets you can drop into any page with one line of HTML. They pull current data from{" "}
-          {SITE_NAME} every time someone loads your page, so they stay right without you touching them.
-          Free, no signup, no account, no tracking pixel. Each snippet ends with one plain text link under the
-          widget; it is optional, but it is the only part of the embed a search engine credits, because a link
-          inside an iframe belongs to our page, not yours.
+          Choose a widget and paste its HTML into your page. Prices come from {SITE_NAME} and may change between
+          updates. No signup or tracking pixel is required. The credit link under each widget is optional.
         </p>
       </div>
 
       {WIDGETS.map((w) => (
-        <section key={w.href} className="card-surface flex flex-col gap-3 p-6">
+        <section id={w.href.startsWith("/embed/boxes") ? "boxes" : undefined} key={w.href} className="card-surface flex flex-col gap-3 p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-lg font-bold text-white">{w.name}</h2>
             <Link href={w.href} className="text-xs font-semibold text-brand-400 hover:underline">
