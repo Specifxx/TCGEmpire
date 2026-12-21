@@ -2843,3 +2843,33 @@ model PartnerPayout {
 
   @@index([partnerId, status])
 }
+
+// WEB PUSH (2026-12-21, DexCompare's MSRP and pre-order pages; lib/web-push). A browser's push subscription for a sister site, kept
+// by /api/sister-push. No address, no name: the endpoint is the only identity. `topics` are the site's own (dex: msrp, preorders).
+// Ends after six months or on a 404/410 from the push service; one notification a day at most (lastSentAt).
+model WebPushSubscription {
+  id         String    @id @default(cuid())
+  endpoint   String    @unique
+  p256dh     String
+  auth       String
+  site       String
+  topics     String[]
+  createdAt  DateTime  @default(now())
+  expiresAt  DateTime
+  lastSentAt DateTime?
+  failCount  Int       @default(0)
+
+  @@index([site])
+}
+
+// The feed items a site's push run has already seen, so each notifies once: an item that leaves the feed for two runs is forgotten
+// and notifies again when it comes back.
+model WebPushSeen {
+  site        String
+  topic       String
+  item        String
+  firstSeenAt DateTime @default(now())
+  missingRuns Int      @default(0)
+
+  @@id([site, topic, item])
+}

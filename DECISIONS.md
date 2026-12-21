@@ -29274,6 +29274,21 @@ Bill, 20 Dec 23:07 UTC: "Let's deploy all of this to production urgently as well
 14:56 UTC data release, inside both the 12-hour code gap and the 8-hour `[urgent]` floor, so this release carries `[owner-now]`.
 One build ships both merges. No change to the gate.
 
+## 2026-12-21: Web push alerts for DexCompare's MSRP and pre-order pages (a two-week trial)
+
+Bill, 21 Dec (bold ideas, idea 5): "a no-account notify me button with browser push", only on Dex's MSRP and pre-order pages, calm and
+opt-in. The subscription store and the sender live HERE, with the shared alert service, because DexCompare has no database and must
+keep none (its CLAUDE.md). `POST /api/sister-push` (exact-origin CORS, like `/api/sister-alerts`) keeps a browser's push endpoint and keys
+for a site and its topics (`WebPushSubscription`): no address, name or IP; endpoints are accepted only from the push services' own hosts
+(`isPushEndpoint`), so the sender can never be aimed at another address. Subscribing answers 503 until `VAPID_PUBLIC_KEY` and
+`VAPID_PRIVATE_KEY` are set on Vercel, so the button never reports a success that cannot send. `web-push.yml` (15:40 and 22:10 UTC, after
+Dex's two releases) calls `/api/cron/web-push`, which reads `dexcompare.io/push-feed.json` (near-retail products and open US pre-order
+sets), notifies each item once (`WebPushSeen`; an item gone for two runs notifies again when it returns), the first run per topic only
+seeds, one notification per subscriber per 20 hours, 404/410 removes the subscription, six-month expiry. Links carry
+`utm_source=push&utm_campaign=push-msrp|push-preorders`, which Dex's analytics counts as visits and, through `campaign_buy`, as buy clicks.
+Opt-ins are Dex's `push_optin {topic}` events and the cron's `byTopic` counts. Never push to a Premium-hidden thing: the topics are
+public pages only. Trial: the button shows on Dex until 18 Jan 2027; subscribers keep their pushes. Tests: `tests/web-push.test.ts`.
+
 ## 2026-12-21 — Launch fortnight: "in stock under MSRP" signup and the launch board (Legacy first)
 
 Owner's yes to the launch fortnight (Legacy and Gundam GD07 29 Jan, MTG Nauctis and Lorcana Inkdark 5 Feb, Dex Flowing
