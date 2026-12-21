@@ -192,6 +192,10 @@ export default async function MoversPage() {
           Riftbound price movers — this week
         </h1>
         <ShareButton className="mt-3" name="Riftbound price movers this week" medium="movers" path="/movers" />
+        {/* Each week as a named post (owner, 2026-12-19; lib/winners.ts). */}
+        <Link href="/winners-losers" prefetch={false} className="mt-3 inline-block text-sm font-semibold text-brand-400 hover:underline">
+          Every week&apos;s winners &amp; losers →
+        </Link>
         {/* Shop the top risers (boardroom 2026-11-20), in the first screen: Reddit visitors land here and almost never
             clicked buy. The week's top three risers with today's cheapest price in the visitor's market and a Buy
             button into the quick view; the cards getPriceMovers already loaded, nothing new read. */}
