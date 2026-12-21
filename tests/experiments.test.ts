@@ -249,3 +249,12 @@ test("the ops monitor reads the cuts from the site's self-report and turns them 
   assert.match(checks, /id: "ab:cuts"/);
   assert.match(checks, /severity: cuts\.length \? "crit" : "ok"/);
 });
+
+test("op-meta guards OP's tournament-deck strip: a holdout, buy first, paid as the guard, sequential from its first day", () => {
+  const x = EXPERIMENTS.find((e) => e.id === "op-meta")!;
+  assert.deepEqual(x.arms, ["off", "on"]);
+  assert.equal(x.goals[0], "buy");
+  assert.equal(x.guard, "paid");
+  assert.equal(x.sequential, true);
+  assert.equal(x.beforeAfter, undefined);
+});

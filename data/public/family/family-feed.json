@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-20T14:56:06.645Z",
+ "generatedAt": "2026-12-20T23:23:54.350Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -442,9 +442,9 @@
    "currency": "GBP",
    "store": "Topaz Cards",
    "image": "https://static1.squarespace.com/static/68dadc42bea8106d8005c8d1/68dadf39d876c342feea6c5c/69bfc85857b74522852cc5f8/1793889822673/",
-   "refCents": 3250,
+   "refCents": 3150,
    "refLabel": "median store price",
-   "savingPct": 38
+   "savingPct": 37
   },
   {
    "kind": "deal",
@@ -520,10 +520,10 @@
    "region": "US",
    "title": "Riftbound The Reckoning Booster Box",
    "url": "https://riftcompare.com/the-reckoning-preorders",
-   "cents": 13499,
+   "cents": 12500,
    "currency": "USD",
-   "store": "Many Realms",
-   "image": "https://cdn.shopify.com/s/files/1/0680/9947/3574/files/reckoning-small_7b2066a7-716a-4393-b521-ca1a4164a9ee.webp?v=1793896059",
+   "store": "Hobbiesville",
+   "image": "https://cdn.shopify.com/s/files/1/0261/9795/0486/files/DISOUNT_InstagramPost_-2026-10-03T170521.853.png?v=1791061526",
    "releaseDate": "2027-04-30"
   },
   {

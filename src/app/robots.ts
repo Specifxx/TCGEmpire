@@ -64,7 +64,11 @@ const PAGINATION_ALLOWS = ["/browse?page=", "/sets/*?page="];
 // counted 627 of them "Indexed, though blocked by robots.txt" (a quarter of the 2,720 indexed URLs: empty sign-in shells in
 // the index of a site the core update had just judged thin). Allowing the crawl lets Google read the noindex and drop them.
 const LOGIN_ALLOWS = ["/login?"];
-const QUERY_ALLOWS = ["/_next/", "/*opengraph-image", "/*twitter-image", "/icon", "/apple-icon", "/*utm_source=share", ...PAGINATION_ALLOWS, ...LOGIN_ALLOWS];
+// /api/og (2026-12-21, SEO audit): the share-card route behind the og:image of deck, Riftle, deck-cost, pack-sim and pull
+// results pages. "/api/" blocked it, and Twitterbot obeys robots.txt, so those links unfurled on X without their picture.
+// An image route renders no page, so allowing it costs no index slot; "/api/og" is longer than "/api/" and "/*?", so it wins.
+const OG_ALLOWS = ["/api/og"];
+const QUERY_ALLOWS = ["/_next/", "/*opengraph-image", "/*twitter-image", "/icon", "/apple-icon", "/*utm_source=share", ...PAGINATION_ALLOWS, ...OG_ALLOWS, ...LOGIN_ALLOWS];
 
 // META AI IS ALLOWED (owner, 2026-12-13: "we need to get visitors from gemini, claude, muse, grok, etc. as well"). Meta's crawler
 // (meta-externalagent) feeds Meta AI and its Muse agent, which already send visitors (l.meta.ai in Vercel's referrers) while it was

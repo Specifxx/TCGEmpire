@@ -1,7 +1,8 @@
 "use client";
 // The deals bubble (lib/deals-bubble.ts has the rules and why; the same file on RiftCompare, DexCompare, MTG Compare and TCG Prices).
-// A small pill that floats bottom-left on a phone, "TCGplayer deals", with a ⋮ menu to hide it; a tap opens a bottom sheet of
-// TCGplayer's sealed deals that scrolls. Browser only: nothing in the server HTML, so it never shifts the page or shows a crawler
+// A small pill that floats bottom-left, "TCGplayer deals", with a ⋮ menu to hide it; on a phone a tap opens a bottom sheet of
+// TCGplayer's sealed deals that scrolls; on a desktop (768px up, db1) a click opens a small panel anchored above the pill, with no
+// backdrop: the page keeps scrolling and stays clickable, and Escape or a click anywhere else closes it. Browser only: nothing in the server HTML, so it never shifts the page or shows a crawler
 // anything. Styles are its own (the `pbub` block below), so it looks the same on every site and follows the page's light or dark
 // theme by reading the page's own background colour.
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
@@ -103,6 +104,7 @@ export function DealsBubble(p: DealsBubbleProps) {
   const [lift, setLift] = useState(0);
   const [dark, setDark] = useState(false);
   const [drag, setDrag] = useState(0);
+  const [wide, setWide] = useState(false);
   const pill = useRef<HTMLDivElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
   const openBtn = useRef<HTMLButtonElement>(null);
@@ -111,6 +113,15 @@ export function DealsBubble(p: DealsBubbleProps) {
   const ev = useRef(p.onEvent);
   ev.current = p.onEvent;
   const tag = (extra?: string) => `${p.site}:${BUBBLE.VERSION}${extra ? `:${extra}` : ""}`;
+
+  // Desktop or phone: the panel or the sheet (follows a resize).
+  useEffect(() => {
+    const mq = window.matchMedia(`(min-width: ${BUBBLE.PHONE_MAX_W + 1}px)`);
+    const set = () => setWide(mq.matches);
+    set();
+    mq.addEventListener?.("change", set);
+    return () => mq.removeEventListener?.("change", set);
+  }, []);
 
   // Load once it is due, then slide in when the visitor is not busy.
   useEffect(() => {
@@ -183,9 +194,28 @@ export function DealsBubble(p: DealsBubbleProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // The sheet: page scroll held, Escape closes, Tab stays inside.
+  // The desktop panel: nothing held. Escape or a click outside the panel and the pill closes it.
   useEffect(() => {
-    if (!open) return;
+    if (!open || !wide) return;
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeSheet("esc");
+    };
+    const away = (e: Event) => {
+      const t = e.target as Node;
+      if (!sheet.current?.contains(t) && !pill.current?.contains(t)) closeSheet("away");
+    };
+    window.addEventListener("keydown", key);
+    document.addEventListener("pointerdown", away, true);
+    sheet.current?.focus({ preventScroll: true });
+    return () => {
+      window.removeEventListener("keydown", key);
+      document.removeEventListener("pointerdown", away, true);
+    };
+  }, [open, wide, closeSheet]);
+
+  // The phone sheet: page scroll held, Escape closes, Tab stays inside.
+  useEffect(() => {
+    if (!open || wide) return;
     const html = document.documentElement;
     const prev = html.style.overflow;
     html.style.overflow = "hidden";
@@ -204,7 +234,7 @@ export function DealsBubble(p: DealsBubbleProps) {
       html.style.overflow = prev;
       window.removeEventListener("keydown", key);
     };
-  }, [open, closeSheet]);
+  }, [open, wide, closeSheet]);
 
   // ⋮ menu: a tap anywhere else closes it.
   useEffect(() => {
@@ -237,6 +267,89 @@ export function DealsBubble(p: DealsBubbleProps) {
   const theme = dark ? "pbub-dark" : "pbub-light";
   const lead = tiles[0];
 
+  const content = (
+    <>
+      <div
+        className="pbub-head"
+        onTouchStart={(e) => (startY.current = e.touches[0]?.clientY ?? null)}
+        onTouchMove={(e) => {
+          if (startY.current == null) return;
+          setDrag(Math.max(0, (e.touches[0]?.clientY ?? 0) - startY.current));
+        }}
+        onTouchEnd={() => {
+          const d = drag;
+          startY.current = null;
+          if (d > 90) closeSheet("swipe");
+          else setDrag(0);
+        }}
+      >
+        <span className="pbub-grip" aria-hidden />
+        <div className="pbub-headrow">
+          <div className="pbub-headtext">
+            <p className="pbub-brand">
+              <span className="pbub-ad">Ad</span>
+              <span>
+                TCG<b>player</b>
+              </span>
+            </p>
+            <h2>Deals on TCGplayer</h2>
+            <p className="pbub-note">
+              {cap(p.what)} in stock today{p.converted ? " · prices ≈ converted from US$" : ""}
+            </p>
+          </div>
+          <button type="button" className="pbub-x" aria-label="Close" onClick={() => closeSheet("x")}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <ul className="pbub-list">
+        {tiles.map((t, i) => {
+          const body = (
+            <>
+              <span className="pbub-img">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {t.image ? <img src={t.image} alt={t.name} loading={i < 5 ? "eager" : "lazy"} decoding="async" referrerPolicy="no-referrer" /> : null}
+              </span>
+              <span className="pbub-info">
+                <span className="pbub-name">{t.name}</span>
+                {t.price ? <span className="pbub-price">{t.price}</span> : null}
+              </span>
+              <span className="pbub-go">View</span>
+            </>
+          );
+          return (
+            <li key={t.key}>
+              {p.renderLink ? (
+                p.renderLink(t, i, "pbub-row", body, () => pick(i))
+              ) : (
+                <a href={t.href} target="_blank" rel={rel} className="pbub-row" onClick={() => pick(i)} onAuxClick={() => pick(i)}>
+                  {body}
+                </a>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <div className="pbub-foot">
+        {p.renderAll ? (
+          p.renderAll("pbub-all", <>Shop all {p.what} on TCGplayer →</>, () => pick(-1))
+        ) : (
+          <a href={p.allHref} target="_blank" rel={rel} className="pbub-all" onClick={() => pick(-1)} onAuxClick={() => pick(-1)}>
+            Shop all {p.what} on TCGplayer →
+          </a>
+        )}
+        <p className="pbub-fine">
+          Paid links: {p.siteName} may earn a commission from TCGplayer purchases, at no cost to you.{" "}
+          <button type="button" onClick={() => hide(true)}>
+            Don&rsquo;t show these deals again
+          </button>
+        </p>
+      </div>
+    </>
+  );
+
   return (
     <>
       <style>{CSS}</style>
@@ -255,8 +368,9 @@ export function DealsBubble(p: DealsBubbleProps) {
           aria-label="TCGplayer deals (ad): open"
           onClick={() => {
             setMenu(false);
+            if (open) return closeSheet("pill");
             setOpen(true);
-            ev.current("open", tag());
+            ev.current("open", tag(wide ? "desk" : undefined));
           }}
         >
           <span className="pbub-thumb" aria-hidden>
@@ -298,7 +412,12 @@ export function DealsBubble(p: DealsBubbleProps) {
         ) : null}
       </div>
 
-      {open ? (
+      {open && wide ? (
+        <div ref={sheet} tabIndex={-1} className={`pbub-pop ${theme}`} role="dialog" aria-modal="false" aria-label="TCGplayer deals (ad)" data-pbub style={{ bottom: `calc(${REST + 62 + lift}px + env(safe-area-inset-bottom))` }}>
+          {content}
+        </div>
+      ) : null}
+      {open && !wide ? (
         <div className={`pbub-layer ${theme}`} role="dialog" aria-modal="true" aria-label="TCGplayer deals (ad)" data-pbub>
           <div className="pbub-backdrop" aria-hidden onClick={() => closeSheet("backdrop")} />
           <div
@@ -307,84 +426,7 @@ export function DealsBubble(p: DealsBubbleProps) {
             className="pbub-sheet"
             style={drag ? { transform: `translate3d(0, ${drag}px, 0)`, transition: "none" } : undefined}
           >
-            <div
-              className="pbub-head"
-              onTouchStart={(e) => (startY.current = e.touches[0]?.clientY ?? null)}
-              onTouchMove={(e) => {
-                if (startY.current == null) return;
-                setDrag(Math.max(0, (e.touches[0]?.clientY ?? 0) - startY.current));
-              }}
-              onTouchEnd={() => {
-                const d = drag;
-                startY.current = null;
-                if (d > 90) closeSheet("swipe");
-                else setDrag(0);
-              }}
-            >
-              <span className="pbub-grip" aria-hidden />
-              <div className="pbub-headrow">
-                <div className="pbub-headtext">
-                  <p className="pbub-brand">
-                    <span className="pbub-ad">Ad</span>
-                    <span>
-                      TCG<b>player</b>
-                    </span>
-                  </p>
-                  <h2>Deals on TCGplayer</h2>
-                  <p className="pbub-note">
-                    {cap(p.what)} in stock today{p.converted ? " · prices ≈ converted from US$" : ""}
-                  </p>
-                </div>
-                <button type="button" className="pbub-x" aria-label="Close" onClick={() => closeSheet("x")}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
-                    <path d="M6 6l12 12M18 6 6 18" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <ul className="pbub-list">
-              {tiles.map((t, i) => {
-                const body = (
-                  <>
-                    <span className="pbub-img">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      {t.image ? <img src={t.image} alt={t.name} loading={i < 5 ? "eager" : "lazy"} decoding="async" referrerPolicy="no-referrer" /> : null}
-                    </span>
-                    <span className="pbub-info">
-                      <span className="pbub-name">{t.name}</span>
-                      {t.price ? <span className="pbub-price">{t.price}</span> : null}
-                    </span>
-                    <span className="pbub-go">View</span>
-                  </>
-                );
-                return (
-                  <li key={t.key}>
-                    {p.renderLink ? (
-                      p.renderLink(t, i, "pbub-row", body, () => pick(i))
-                    ) : (
-                      <a href={t.href} target="_blank" rel={rel} className="pbub-row" onClick={() => pick(i)} onAuxClick={() => pick(i)}>
-                        {body}
-                      </a>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-            <div className="pbub-foot">
-              {p.renderAll ? (
-                p.renderAll("pbub-all", <>Shop all {p.what} on TCGplayer →</>, () => pick(-1))
-              ) : (
-                <a href={p.allHref} target="_blank" rel={rel} className="pbub-all" onClick={() => pick(-1)} onAuxClick={() => pick(-1)}>
-                  Shop all {p.what} on TCGplayer →
-                </a>
-              )}
-              <p className="pbub-fine">
-                Paid links: {p.siteName} may earn a commission from TCGplayer purchases, at no cost to you.{" "}
-                <button type="button" onClick={() => hide(true)}>
-                  Don&rsquo;t show these deals again
-                </button>
-              </p>
-            </div>
+            {content}
           </div>
         </div>
       ) : null}
@@ -398,7 +440,29 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 // white pill and a deep grey sheet. Motion only on transform and opacity, and none for prefers-reduced-motion.
 const CSS = `
 .pbub{position:fixed;left:12px;bottom:calc(${REST}px + env(safe-area-inset-bottom));z-index:70;display:flex;align-items:center;max-width:calc(100vw - 24px);height:52px;padding:0 2px 0 4px;border-radius:999px;font:inherit;-webkit-font-smoothing:antialiased;animation:pbub-in .32s cubic-bezier(.2,.9,.3,1.2) both;transition:transform .25s ease,opacity .2s ease}
-@media (min-width:768px){.pbub,.pbub-layer{display:none!important}}
+@media (min-width:768px){.pbub{left:20px;bottom:20px}.pbub-open:hover .pbub-title{text-decoration:underline;text-underline-offset:2px}.pbub-more:hover{opacity:1}}
+.pbub-pop{position:fixed;left:20px;z-index:71;display:flex;flex-direction:column;width:380px;max-width:calc(100vw - 40px);max-height:min(600px,calc(100vh - 120px));border-radius:16px;outline:none;overflow:hidden;font:inherit;-webkit-font-smoothing:antialiased;animation:pbub-pop .18s ease-out both}
+.pbub-pop.pbub-light{background:#fff;color:#0f172a;box-shadow:0 18px 50px rgba(0,0,0,.22),0 0 0 1px rgba(15,23,42,.08)}
+.pbub-pop.pbub-dark{background:#15181e;color:#f1f5f9;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.09)}
+.pbub-pop .pbub-head{padding:14px 14px 10px;touch-action:auto}
+.pbub-pop .pbub-grip{display:none}
+.pbub-pop .pbub-head h2{font-size:18px}
+.pbub-pop .pbub-x{width:34px;height:34px}
+.pbub-pop .pbub-list{padding:4px 8px}
+.pbub-pop .pbub-row:hover{background:rgba(127,127,127,.09)}
+.pbub-pop .pbub-img{width:52px;height:52px}
+.pbub-pop .pbub-img img{width:44px;height:44px}
+.pbub-pop .pbub-name{font-size:13px}
+.pbub-pop .pbub-price{font-size:15px}
+.pbub-pop .pbub-go{padding:6px 12px;font-size:12.5px}
+.pbub-pop .pbub-foot{padding:10px 14px 12px}
+.pbub-pop .pbub-all{padding:10px 14px;font-size:14px}
+.pbub-light.pbub-pop .pbub-head{border-bottom:1px solid #eef0f3}
+.pbub-dark.pbub-pop .pbub-head{border-bottom:1px solid rgba(255,255,255,.07)}
+.pbub-light.pbub-pop .pbub-foot{border-top:1px solid #eef0f3}
+.pbub-dark.pbub-pop .pbub-foot{border-top:1px solid rgba(255,255,255,.07)}
+.pbub-light.pbub-pop .pbub-list li+li .pbub-row{box-shadow:0 -1px 0 #f1f3f6}
+.pbub-dark.pbub-pop .pbub-list li+li .pbub-row{box-shadow:0 -1px 0 rgba(255,255,255,.05)}
 .pbub.pbub-light{background:rgba(17,20,27,.9);color:#fff;border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .pbub.pbub-dark{background:#fff;color:#0f172a;border:1px solid rgba(15,23,42,.08);box-shadow:0 10px 30px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.3)}
 .pbub-tucked{opacity:0;pointer-events:none;transform:translate3d(-130%,0,0)!important}
@@ -461,5 +525,5 @@ const CSS = `
 @keyframes pbub-pop{from{opacity:0;transform:translate3d(0,6px,0) scale(.97)}to{opacity:1}}
 @keyframes pbub-up{from{transform:translate3d(0,100%,0)}to{transform:none}}
 @keyframes pbub-fade{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.pbub,.pbub-menu,.pbub-sheet,.pbub-backdrop{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.pbub,.pbub-menu,.pbub-sheet,.pbub-backdrop,.pbub-pop{animation:none!important;transition:none!important}}
 `;

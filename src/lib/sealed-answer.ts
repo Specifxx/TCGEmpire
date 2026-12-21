@@ -10,7 +10,7 @@
 // price card's headline does. Nothing is invented: no offer, no price in the sentence and no Product node. Pure.
 
 import { COUNTRIES, DEFAULT_COUNTRY, type Country } from "./country";
-import { formatDayUtc, formatMoney } from "./format";
+import { formatDayUtc, formatMoney, withThe } from "./format";
 import { offerStock, rankOffers } from "./sealed-offers";
 import type { SealedGroup } from "./sealed-import";
 
@@ -57,14 +57,14 @@ export function sealedAnswer(
     const what = opts.preorder ? "pre-order price" : "in-stock price";
     const verb = opts.preorder ? "taking pre-orders" : "in stock";
     sentence =
-      `Cheapest ${what} for the ${g.name} in ${place}${day ? ` (checked ${day})` : ""}: ${fmt(best.priceCents)} at ${best.retailerName}. ` +
+      `Cheapest ${what} for ${withThe(g.name)} in ${place}${day ? ` (checked ${day})` : ""}: ${fmt(best.priceCents)} at ${best.retailerName}. ` +
       `${n} of the ${total} ${total === 1 ? "store" : "stores"} we track ${n === 1 ? "has it" : "have it"} ${verb}.` +
       (g.msrpCents != null && !opts.preorder ? ` MSRP ${fmt(g.msrpCents)}.` : "");
   } else {
     const day = dayOf(newest);
     sentence = total
-      ? `No store we track has the ${g.name} ${opts.preorder ? "open for pre-order" : "in stock"} in ${place} right now${day ? ` (checked ${day})` : ""}. ${total} ${total === 1 ? "store lists" : "stores list"} it; the table below shows when it was last seen.`
-      : `No store we track lists the ${g.name} in ${place} right now.`;
+      ? `No store we track has ${withThe(g.name)} ${opts.preorder ? "open for pre-order" : "in stock"} in ${place} right now${day ? ` (checked ${day})` : ""}. ${total} ${total === 1 ? "store lists" : "stores list"} it; the table below shows when it was last seen.`
+      : `No store we track lists ${withThe(g.name)} in ${place} right now.`;
   }
   return {
     market,
@@ -87,11 +87,11 @@ export function sealedFaq(name: string, a: SealedAnswer | null, opts: { preorder
   const place = COUNTRIES[a.market].place;
   const fmt = (c: number) => formatMoney(c, a.currency);
   const out: { q: string; a: string }[] = [
-    { q: `Where is the ${name} cheapest right now?`, a: a.sentence },
+    { q: `Where is ${withThe(name)} cheapest right now?`, a: a.sentence },
   ];
   if (a.aggregate && a.aggregate.count > 1) {
     out.push({
-      q: `How much do stores charge for the ${name}?`,
+      q: `How much do stores charge for ${withThe(name)}?`,
       a: `From ${fmt(a.aggregate.lowCents)} to ${fmt(a.aggregate.highCents)} across ${a.aggregate.count} ${opts.preorder ? "pre-order" : "in-stock"} offers at the stores we track in ${place}.`,
     });
   }

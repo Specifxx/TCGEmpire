@@ -29250,3 +29250,91 @@ Alert: `/api/cron/ops-notify` adds `abCuts` (test ids, arms, percentages; `exper
 three hours) and the ops monitor's `ab:cuts` check is crit while one is due, so the owner is emailed within hours, not in the
 Monday report. Cutting a test = its end in that site's `lib/xp.ts` (or its own test file) set to now and `to` here; it rides that
 site's next daily price release. `tests/experiments.test.ts` pins the rule and the wiring.
+
+## 2026-12-20: Web Analytics API: one hourly budget, stored copies, and a breaker (owner: "I can't even see any of our analytics")
+
+/admin/analytics showed "34 Vercel projects read, 32 without data": every project answered 429 `api-web-analytics-aggregate`, "try
+again in 60 minutes (more than 400". Only CamCompare read, because it sits on the On Devil team with its own token. Vercel lets a
+token make about 400 Web Analytics queries an hour, and we were spending far more: the analytics page read every project live (ten
+queries each, ~340 a visit, memoised only in one server instance), /admin/earnings and HQ read buy clicks and shared-link counts live
+(~70 queries each per visit), the 3-hourly earnings cron's Amazon-clicks read was ~340 on its own (every project, five keys, two
+windows) plus the A/B reader (~55) and the search test, and read-only workflows on claude/* branches (the 20 Dec click audit: ~11
+queries a project, retrying each 429 every 20 s) shared the same token. Any two of these in one hour blanked every dashboard.
+
+Now (`lib/analytics/vercel-budget.ts`, `lib/analytics/vercel.ts`):
+- Every Web Analytics query goes through `get()`, which counts it in the Counter row `vercel-wa:<YYYYMMDDHH>` and refuses it past
+  `VERCEL_WA_HOURLY_BUDGET` (default 300, leaving room for one-off reads). A 429 opens a breaker until the time Vercel names
+  (Retry-After, x-ratelimit-reset or the message, else an hour), shared through `earnings:vercel-wa-state`: nothing is sent while
+  it is open, because retrying keeps Vercel's window full.
+- /admin/analytics draws a stored copy (`earnings:web-analytics`) with its "as of" time. A refresh (cron every 6 hours, the
+  Refresh link at most every 30 minutes) re-reads only the last 60 days by day and 24 weeks by week (4 queries a project), the full
+  range once a week per project, stalest first, stopping at the budget; a project not read yet says so and waits for the next one.
+  A project with Web Analytics off costs one query, not ten. Readers other than this page ask only for projects that are our sites.
+- The pages' buy-click, shared-link and share counts are kept six hours (`earnings:wa-<name>-<days>`); a read that would not fit
+  the budget, or fails, shows the last copy with its time instead of zeros.
+- The earnings cron runs the Web Analytics readers one after another, each only when due: analytics 6 h, A/B programme 6 h,
+  Amazon clicks 12 h, search test 12 h (`earnings:wa-cron-last`).
+- The ops monitor's "Vercel analytics API budget" check is RED for six hours after any 429 and amber past 80% of the hour.
+- Read-only scripts on branches must not query Web Analytics in a loop or retry 429s; read the stored copies, or ask for a
+  reader here. `tests/analytics-budget.test.ts` fails a file under src/ that calls the API outside `get()`.
+
+## 2026-12-20: Tell members the pop-ups are off (owner: "email all of our users ... explain honestly")
+
+The takeover pop-ups ran on the card sites from 16 Dec, were toned down on 19 Dec and switched off on 20 Dec because they moved
+affiliate money from the price rows rather than adding to it and some visitors found them annoying. The owner asked for an honest
+one-off note to every member, in daily batches. `lib/popups-off-email.ts` (campaign `popups-off`, allowed in `MARKETING_ALLOWED`)
+sends it to the shared account list: every market, deduped by lowercased address, not admins or seed accounts, not opted out of
+announcements or the account digest, one per account through the Counter row `popoff:<userId>`. It is short, sells nothing and
+offers no discount. Brevo's free tier is 300 a day and the Christmas (16-21 Dec) and giveaway (22-26 Dec) batches fill it, so
+`popups-off-email.yml` sends 280 a day from 27 Dec (200 on Monday 28 Dec, beside the 80 watch-starter batch) until everyone has it;
+the route refuses to send before 27 Dec or from 8 Jan 2027. OpCompare keeps its own account table and is not in this list.
+
+## 2026-12-20: Released now with [owner-now]: the analytics budget (#1164) and pop-ups off (#1163)
+
+Bill, 20 Dec 23:07 UTC: "Let's deploy all of this to production urgently as well, please." The last production build was the
+14:56 UTC data release, inside both the 12-hour code gap and the 8-hour `[urgent]` floor, so this release carries `[owner-now]`.
+One build ships both merges. No change to the gate.
+
+## 2026-12-21: Web push alerts for DexCompare's MSRP and pre-order pages (a two-week trial)
+
+Bill, 21 Dec (bold ideas, idea 5): "a no-account notify me button with browser push", only on Dex's MSRP and pre-order pages, calm and
+opt-in. The subscription store and the sender live HERE, with the shared alert service, because DexCompare has no database and must
+keep none (its CLAUDE.md). `POST /api/sister-push` (exact-origin CORS, like `/api/sister-alerts`) keeps a browser's push endpoint and keys
+for a site and its topics (`WebPushSubscription`): no address, name or IP; endpoints are accepted only from the push services' own hosts
+(`isPushEndpoint`), so the sender can never be aimed at another address. Subscribing answers 503 until `VAPID_PUBLIC_KEY` and
+`VAPID_PRIVATE_KEY` are set on Vercel, so the button never reports a success that cannot send. `web-push.yml` (15:40 and 22:10 UTC, after
+Dex's two releases) calls `/api/cron/web-push`, which reads `dexcompare.io/push-feed.json` (near-retail products and open US pre-order
+sets), notifies each item once (`WebPushSeen`; an item gone for two runs notifies again when it returns), the first run per topic only
+seeds, one notification per subscriber per 20 hours, 404/410 removes the subscription, six-month expiry. Links carry
+`utm_source=push&utm_campaign=push-msrp|push-preorders`, which Dex's analytics counts as visits and, through `campaign_buy`, as buy clicks.
+Opt-ins are Dex's `push_optin {topic}` events and the cron's `byTopic` counts. Never push to a Premium-hidden thing: the topics are
+public pages only. Trial: the button shows on Dex until 18 Jan 2027; subscribers keep their pushes. Tests: `tests/web-push.test.ts`.
+
+## 2026-12-21 — Launch fortnight: "in stock under MSRP" signup and the launch board (Legacy first)
+
+Owner's yes to the launch fortnight (Legacy and Gundam GD07 29 Jan, MTG Nauctis and Lorcana Inkdark 5 Feb, Dex Flowing
+Fists 6 Feb). On Rift: a second kind of set alert, scope `msrp` on `SetReleaseAlert` (new nullable `msrpNotifiedAt`),
+signed up on /legacy-preorders and the /sets/legacy hub (`MsrpAlertSignup`, event `msrp_alert_submit`). ONE email, after
+the street date, once a real store (never eBay or TCGplayer's reference row) has a Legacy product in stock at or under its
+published MSRP in the subscriber's market; where no MSRP is published (every market but the US for Legacy) the copy and the
+email say so and it fires on the first booster box in stock. Open until 45 days after release. Legacy's own prices
+(US$120 box, US$34.99 Vault, distributor sheet) replace the generic table for LGC only (`SET_MSRP` in lib/msrp.ts): a set
+listed there never inherits another set's RRP. After release, /legacy-preorders shows a launch board (in stock / sold out /
+cheapest / vs MSRP per product, from the last price run) for the same window. Gate: 150 distinct Legacy MSRP signups by
+29 Jan (/admin/accounts) before the other four launches get it. tests/launch-fortnight.test.ts.
+
+## Technical SEO audit, three small fixes (2026-12-21)
+
+Owner's three-phase technical SEO brief, run against the code and a live crawl of every sitemap URL outside `cards.xml` plus one
+card in six (1,076 URLs, 21 Dec): every one answered 200, none redirected, none carried noindex, all self-canonical, one h1 each,
+no duplicate meta description. Three faults, fixed without touching titles, URLs, sitemaps or templates (core-update caution):
+- **"the The Reckoning Booster Case".** `lib/sealed-answer.ts` put "the" before every sealed name; The Reckoning's products start
+  with "The", so the answer line, the meta description (it IS the answer line) and the FAQ JSON-LD read "the The". `withThe()` in
+  `lib/format.ts`, also used by the pull-rates FAQ, the promo narrative and the portfolio set page.
+- **Share cards hidden from X.** `/api/og` (deck, Riftle, deck-cost, pack-sim and pull-result og:images) sat under the `/api/`
+  Disallow, and Twitterbot obeys robots.txt. `OG_ALLOWS` in `robots.ts`; an image route takes no index slot.
+- **Three oversized promos shared their regular promo's title and h1** ("Aspirant's Climb Promo — Riftbound OGN 276a/298" twice;
+  Bandle Tree and The Grand Plaza the same), both URLs in the sitemap. A promo tagged `oversized` now says "Oversized Promo"
+  (`isOversizedPromo`, `cardCredentials`, the title's `printingWord`). Slugs unchanged. Tests: `tests/seo-audit-2026-12-21.test.ts`.
+Not changed, left for after the freeze (report: thread "Technical SEO audit: Rift"): 154 titles over 65 characters and 445
+descriptions over 170, 271 store pages indexable from 5 in-stock listings, sealed breadcrumbs without the set crumb.

@@ -119,6 +119,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // OP Compare's sealed buy test (OpCompare #377, 2026-12-08): a large buy button vs Watch as the main action on sealed pages.
   // Read from 15 Dec, not 8 Dec: until OP's 14 Dec release its "seen" was sent before Vercel Analytics existed and mostly dropped,
   // while the clicks were counted, so the first week's rates are not rates (OpCompare DECISIONS.md, 2026-12-11).
+  // op-meta (owner, 2026-12-21: tournament decks, OpCompare lib/meta-decks.ts): the "This week's tournament decks" strip on /decks
+  // and /deck for 80% of browsers vs a 20% holdout (small, the owner dislikes half-and-half; kept so the cut rule can see harm).
+  { id: "op-meta", area: "growth", what: 'OP "This week\'s tournament decks" strip on /decks and /deck (on, 80%) vs none (off, 20%)', sites: ["oc"], event: "op_meta", kit: false, arms: ["off", "on"], seen: "seen", goals: ["buy", "paid", "cart"], guard: "paid", from: "2026-12-21", to: "2027-01-17", sequential: true },
   { id: "op-sealed-buy", area: "growth", what: "OP sealed page: a large buy button (buy) vs Watch as the main action (watch)", sites: ["oc"], event: "sealed_buy", kit: false, arms: ["watch", "buy"], seen: "seen", goals: ["paid", "store"], from: "2026-12-15", to: "2026-12-27" },
   // q1 (owner, 2026-12-14: "paid links in the most subtle of areas"; mtgcompare lib/xp.ts, components/QuietLinks.tsx): quiet paid text
   // links on MTG product pages (jump-link chip, Quick facts line, About sentence) vs the holdout. The first sequential test.
@@ -230,8 +233,30 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // intrusive and still works" result the owner asked about, called by hand from these numbers even when paid alone is a tie. Kit
   // sites pooled (Dex, MTG, TCG Prices: xp pb1); RiftCompare's twin event `rift_pb1` (lib/pb1.ts). How the bubble is used: event
   // `bubble` {k: shown|open|click|close|dismiss}.
-  { id: "pb1", area: "revenue", what: "phones: deals bubble bottom-left (bubble) vs the toned-down pop-up (popup)", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["popup", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-20", to: "2027-01-02", sequential: true },
-  { id: "rc-pb1", area: "revenue", what: "Rift phones: deals bubble bottom-left (bubble) vs the toned-down pop-up (popup)", sites: ["rc"], event: "rift_pb1", kit: false, arms: ["popup", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-20", to: "2027-01-02", sequential: true },
+  { id: "pb1", area: "revenue", what: "phones: deals bubble bottom-left (bubble) vs the toned-down pop-up (popup)", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["popup", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-20", to: "2026-12-20", sequential: true }, // ended 20 Dec (owner: pop-ups off, no control arm)
+  { id: "rc-pb1", area: "revenue", what: "Rift phones: deals bubble bottom-left (bubble) vs the toned-down pop-up (popup)", sites: ["rc"], event: "rift_pb1", kit: false, arms: ["popup", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-20", to: "2026-12-20", sequential: true }, // ended 20 Dec (owner: pop-ups off, no control arm)
+  // db1, the deals bubble ON ITS OWN, phones and desktop (owner, 2026-12-21, the day after every pop-up was switched off: "Yes let's do
+  // that and we can also have something similar on the desktops websites"; lib/deals-bubble.ts, the same file on all four sites). No
+  // pop-up runs, so the bubble is read against nothing: "hold" (the control, no bubble) or "bubble" (from the visit's 2nd page a
+  // bottom-left "TCGplayer deals" pill; a phone opens a sheet, a desktop a small panel above the pill with no backdrop). A coin per
+  // device: db1p (under 768px) and db1d (768px up) are separate lines. Exposure: the visit's 2nd page on an allowed path, both arms.
+  // Paid clicks decide, buy guards (the pop-ups moved money rather than adding it, 20 Dec read), deep and back say whether it costs
+  // visits. Ship rule: paid up with buy, deep and back not down, else the bubble goes. Kit sites pooled (Dex, MTG, TCG Prices: xp
+  // db1p/db1d); RiftCompare's twin events `rift_db1p` / `rift_db1d` (lib/db1.ts). Use: event `bubble` {k} (v ends ":desk" on a desktop open).
+  { id: "db1p", area: "revenue", what: "phones: deals bubble bottom-left (bubble) vs nothing (hold), no pop-ups", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["hold", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-21", to: "2027-01-03", sequential: true },
+  { id: "db1d", area: "revenue", what: "desktops: deals bubble + corner panel, no backdrop (bubble) vs nothing (hold)", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["hold", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-21", to: "2027-01-03", sequential: true },
+  { id: "rc-db1p", area: "revenue", what: "Rift phones: deals bubble bottom-left (bubble) vs nothing (hold)", sites: ["rc"], event: "rift_db1p", kit: false, arms: ["hold", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-21", to: "2027-01-03", sequential: true },
+  { id: "rc-db1d", area: "revenue", what: "Rift desktops: deals bubble + corner panel (bubble) vs nothing (hold)", sites: ["rc"], event: "rift_db1d", kit: false, arms: ["hold", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-21", to: "2027-01-03", sequential: true },
+  // gp1, the price checker's entry line on TCG Prices product pages (owner, 2026-12-21: build "is this a good price?"; brief: guard buy
+  // clicks and earnings per visitor). "on": one line under the price table to the product's checker; "off": none. Buy decides (a line
+  // that takes buy clicks off the page is cut by harmOf); the checks it brings are the site's `gp_check` event. tcgcompare PR 464.
+  { id: "gp1", area: "growth", what: 'TCG Prices product pages: a "Check if it\'s a good deal" line to the price checker (on) vs none (off)', sites: ["tcgprices"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["buy", "paid"], guard: "paid", from: "2026-12-22", to: "2027-01-04", sequential: true },
+  // gw1, "Goes with this" under the product page's price table (owner, 2026-12-21, idea 4 of the 21 Dec growth ideas, "Ok go"; Dex and
+  // MTG components/GoesWith.tsx): this set's case, box, ETB or bundle in stock on TCGplayer, cases first, 2 to 4, each with TCGplayer's
+  // price as its button, labelled Ad (on), against none (off). An extra product offered beside the table, not a click moved: the table,
+  // its order and the best price never change. Exposure: a product page whose set has 2+ such products. Paid decides, buy guards.
+  // Replaces the OP under-table test planned for 11 Jan.
+  { id: "gw1", area: "revenue", what: 'product page: "Goes with this" row of the set\'s case/box/bundle on TCGplayer under the price table (on) vs none (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["paid", "tcg", "buy"], guard: "buy", from: "2026-12-21", to: "2027-01-03", sequential: true },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 

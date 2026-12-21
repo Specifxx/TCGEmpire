@@ -35,21 +35,37 @@ const MSRP: Record<string, MsrpByMarket> = {
   "Worlds 2026 Edition": { US: 8000 },
 };
 
+// A set's OWN published list prices (2026-12-21, launch fortnight). A set listed
+// here uses ONLY these numbers: a market or product it leaves out has no MSRP for
+// that set, never the generic table's figure above (which is an older set's).
+// Legacy: the US distributor sheet (PHD Games, 11 Aug 2026; /legacy-preorders):
+// Booster Display US$120, Vault Bundle US$34.99. No other market's price, no case
+// price and no Champion Deck price is published, so none is here.
+const SET_MSRP: Record<string, Record<string, MsrpByMarket>> = {
+  LGC: {
+    "Booster Box": { US: 12000 },
+    Bundle: { US: 3499 },
+  },
+};
+
 // The MSRP for a product type in a market, or null if we don't publish one.
-export function msrpCents(productType: string, market: Country): number | null {
+// `setCode` picks a set's own published prices when SET_MSRP lists the set.
+export function msrpCents(productType: string, market: Country, setCode?: string | null): number | null {
+  const own = setCode ? SET_MSRP[setCode] : undefined;
+  if (own) return own[productType]?.[market] ?? null;
   return MSRP[productType]?.[market] ?? null;
 }
 
 // Is a live price at or below MSRP? A small tolerance (2%) absorbs FX / rounding
 // so a box a few cents over RRP still reads as "at MSRP".
-export function isAtMsrp(priceCents: number, productType: string, market: Country): boolean {
-  const rrp = msrpCents(productType, market);
+export function isAtMsrp(priceCents: number, productType: string, market: Country, setCode?: string | null): boolean {
+  const rrp = msrpCents(productType, market, setCode);
   return rrp != null && priceCents <= Math.round(rrp * 1.02);
 }
 
 // How far over MSRP a price is, as a percentage (positive = above RRP), or null.
-export function overMsrpPct(priceCents: number, productType: string, market: Country): number | null {
-  const rrp = msrpCents(productType, market);
+export function overMsrpPct(priceCents: number, productType: string, market: Country, setCode?: string | null): number | null {
+  const rrp = msrpCents(productType, market, setCode);
   if (rrp == null || rrp <= 0) return null;
   return ((priceCents - rrp) / rrp) * 100;
 }
