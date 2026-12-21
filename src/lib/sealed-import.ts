@@ -2069,10 +2069,10 @@ async function computeAllSealedGroups(country: Country): Promise<SealedGroup[]> 
     // announced. That table's own header promises it "never guesses"; leaving these
     // null is how that promise is kept until a real Radiance RRP exists.
     const preorder = isPreorderSetCode(g.setCode);
-    g.msrpCents = preorder ? null : msrpCents(g.productType, country);
-    g.atMsrp = !preorder && g.lowestPriceCents != null && isAtMsrp(g.lowestPriceCents, g.productType, country);
+    g.msrpCents = preorder ? null : msrpCents(g.productType, country, g.setCode);
+    g.atMsrp = !preorder && g.lowestPriceCents != null && isAtMsrp(g.lowestPriceCents, g.productType, country, g.setCode);
     g.overMsrpPct =
-      !preorder && g.lowestPriceCents != null ? overMsrpPct(g.lowestPriceCents, g.productType, country) : null;
+      !preorder && g.lowestPriceCents != null ? overMsrpPct(g.lowestPriceCents, g.productType, country, g.setCode) : null;
     return g;
   });
   // Boxes/cases first, then by price.

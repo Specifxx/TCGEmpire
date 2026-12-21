@@ -29288,3 +29288,16 @@ seeds, one notification per subscriber per 20 hours, 404/410 removes the subscri
 `utm_source=push&utm_campaign=push-msrp|push-preorders`, which Dex's analytics counts as visits and, through `campaign_buy`, as buy clicks.
 Opt-ins are Dex's `push_optin {topic}` events and the cron's `byTopic` counts. Never push to a Premium-hidden thing: the topics are
 public pages only. Trial: the button shows on Dex until 18 Jan 2027; subscribers keep their pushes. Tests: `tests/web-push.test.ts`.
+
+## 2026-12-21 — Launch fortnight: "in stock under MSRP" signup and the launch board (Legacy first)
+
+Owner's yes to the launch fortnight (Legacy and Gundam GD07 29 Jan, MTG Nauctis and Lorcana Inkdark 5 Feb, Dex Flowing
+Fists 6 Feb). On Rift: a second kind of set alert, scope `msrp` on `SetReleaseAlert` (new nullable `msrpNotifiedAt`),
+signed up on /legacy-preorders and the /sets/legacy hub (`MsrpAlertSignup`, event `msrp_alert_submit`). ONE email, after
+the street date, once a real store (never eBay or TCGplayer's reference row) has a Legacy product in stock at or under its
+published MSRP in the subscriber's market; where no MSRP is published (every market but the US for Legacy) the copy and the
+email say so and it fires on the first booster box in stock. Open until 45 days after release. Legacy's own prices
+(US$120 box, US$34.99 Vault, distributor sheet) replace the generic table for LGC only (`SET_MSRP` in lib/msrp.ts): a set
+listed there never inherits another set's RRP. After release, /legacy-preorders shows a launch board (in stock / sold out /
+cheapest / vs MSRP per product, from the last price run) for the same window. Gate: 150 distinct Legacy MSRP signups by
+29 Jan (/admin/accounts) before the other four launches get it. tests/launch-fortnight.test.ts.
