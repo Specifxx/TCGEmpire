@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { isPushEndpoint, vapidKeys } from "../src/lib/web-push/config";
-import { buildMessage, type SiteFeed } from "../src/lib/web-push/message";
-import { runWebPush, webPushHasFailure, type PushPayload } from "../src/lib/web-push/run";
+import { buildMessage, type PushPayload, type SiteFeed } from "../src/lib/web-push/message";
+import { runWebPush, webPushHasFailure } from "../src/lib/web-push/run";
 
 // Web push for the sister sites (2026-12-21, DexCompare's MSRP and pre-order pages).
 
