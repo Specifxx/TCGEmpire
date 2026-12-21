@@ -20,14 +20,14 @@
 | compareempire.com | 89 | 1889 | 200 | Organization, ContactPoint, WebSite, BreadcrumbList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>3 of 14 product pages lack a dated price sentence under the h1 |
 | kaeyoung.com | 0 | - | - |  | home returned 503 |
 | scentcompare.app | 86 | 566 | 200 | Organization, WebSite, FAQPage, Question, Answer, Product, Brand, AggregateOffer | home schema has no sameAs<br>18 of 21 pages carry no Product/ItemList/Article/FAQ schema<br>1 pages show an answer date older than 3 days |
-| www.camcompare.app | 80 | 2893 | 200 | Organization, WebSite, FAQPage, Question, Answer, BreadcrumbList, ListItem, ItemList | home schema has no sameAs<br>13 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>5 of 6 product pages lack a dated price sentence under the h1 |
+| www.camcompare.app | 80 | 2895 | 200 | Organization, WebSite, FAQPage, Question, Answer, BreadcrumbList, ListItem, ItemList | home schema has no sameAs<br>13 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>5 of 6 product pages lack a dated price sentence under the h1 |
 
 ## GEO (worth citing once read)
 
 | Site | GEO score | GEO findings |
 |---|---|---|
 | riftcompare.com | 92 | no open data (/prices.json or Dataset schema) |
-| dexcompare.io | 100 | clean |
+| dexcompare.io | 90 | 1 of 3 product answer lines don't name the store ("$X at Store") |
 | mtgcompare.app | 75 | 14 of 24 pages have no question heading or FAQ to quote<br>3 of 6 product answer lines don't name the store ("$X at Store") |
 | opcompare.app | 75 | 13 of 24 pages have no question heading or FAQ to quote<br>2 of 6 product pages carry no fresh date (schema dateModified/priceValidUntil or a visible date within 3 days) |
 | tcgprices.app | 75 | 12 of 24 pages have no question heading or FAQ to quote<br>3 of 3 product answer lines don't name the store ("$X at Store") |
@@ -51,7 +51,7 @@
 | Site | Buy links agents see | Tagged | eBay | TCGplayer | Amazon | Untagged example |
 |---|---|---|---|---|---|---|
 | riftcompare.com | 46 | 100% | 24/24 | 22/22 | - |  |
-| dexcompare.io | 124 | 100% | 75/75 | 46/46 | 3/3 |  |
+| dexcompare.io | 125 | 100% | 75/75 | 47/47 | 3/3 |  |
 | mtgcompare.app | 182 | 100% | 96/96 | 84/84 | 2/2 |  |
 | opcompare.app | 210 | 100% | 139/139 | 71/71 | - |  |
 | tcgprices.app | 0 | - | - | - | - |  |
@@ -61,11 +61,11 @@
 | ygocompare.com | 0 | - | - | - | - |  |
 | swucompare.com | 0 | - | - | - | - |  |
 | www.fabcompare.app | 0 | - | - | - | - |  |
-| wargamecompare.com | 34 | 100% | 32/32 | - | 2/2 |  |
+| wargamecompare.com | 32 | 100% | 32/32 | - | - |  |
 | brickcompare.app | 24 | 100% | 12/12 | - | 12/12 |  |
 | ripthebox.com | 64 | 100% | 8/8 | 56/56 | - |  |
 | tcgreleasedates.com | 140 | 100% | 112/112 | 28/28 | - |  |
 | compareempire.com | 70 | 99% | 56/56 | - | 13/14 | `https://www.amazon.com.au/s?k=LEGO%20Bluey%20Bluey&#x27;s%20Beach%20%26%20Family%20Car%20T` |
 | kaeyoung.com | 0 | - | - | - | - |  |
 | scentcompare.app | 45 | 100% | 30/30 | - | 15/15 |  |
-| www.camcompare.app | 74 | 100% | 72/72 | - | 2/2 |  |
+| www.camcompare.app | 70 | 100% | 69/69 | - | 1/1 |  |

@@ -1,6 +1,6 @@
 {
   "origin": "https://wargamecompare.com",
-  "at": "2026-12-21T22:09:57.988Z",
+  "at": "2026-12-21T23:06:16.527Z",
   "home": {
     "status": 200,
     "final": "https://wargamecompare.com/",
@@ -152,9 +152,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Adepta Sororitas: Battle Sisters Squad",
-      "kb": 471,
+      "kb": 464,
       "mainStartsAtKb": 28,
-      "textChars": 14800,
+      "textChars": 14278,
       "priceInHtml": true,
       "answer": " Warhammer 40,000 Adepta Sororitas Miniatures Box code 52-20 Cheapest in-stock price for Adepta Sororitas: Battle Sisters Squad in the US (checked 20 December 2026) : US$46.00 at Envy Cards , in stock at 90 of 112 stores",
       "answerAge": 2,
@@ -171,8 +171,8 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 6,
-        "tagged": 6,
+        "total": 4,
+        "tagged": 4,
         "ebay": [
           4,
           4
@@ -182,8 +182,8 @@
           0
         ],
         "amazon": [
-          2,
-          2
+          0,
+          0
         ],
         "untaggedSample": []
       },
@@ -209,9 +209,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Contrast: Akhelian Green",
-      "kb": 293,
+      "kb": 292,
       "mainStartsAtKb": 27,
-      "textChars": 7078,
+      "textChars": 7053,
       "priceInHtml": true,
       "answer": " Citadel paints and tools Paints Box code 29-19 Cheapest in-stock price for Contrast: Akhelian Green in the UK (checked 20 December 2026) : £3.79 at Zatu Games , in stock at 25 of 26 stores (RRP £4.90) .",
       "answerAge": 2,
@@ -268,7 +268,7 @@
       "h1Text": "Layer: Fire Dragon Bright",
       "kb": 271,
       "mainStartsAtKb": 27,
-      "textChars": 6416,
+      "textChars": 6400,
       "priceInHtml": true,
       "answer": " Citadel paints and tools Paints Box code 22-4 Cheapest in-stock price for Layer: Fire Dragon Bright in Australia (checked 20 December 2026) : A$5.28 at WarGamers Hub , in stock at 16 of 17 stores (RRP A$6.60) .",
       "answerAge": 2,
@@ -1458,8 +1458,8 @@
     "no open data (/prices.json or Dataset schema)"
   ],
   "agentLinks": {
-    "total": 34,
-    "tagged": 34,
+    "total": 32,
+    "tagged": 32,
     "pct": 100
   }
 }

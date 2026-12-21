@@ -1,6 +1,6 @@
 {
   "origin": "https://dexcompare.io",
-  "at": "2026-12-21T22:07:39.633Z",
+  "at": "2026-12-21T23:03:28.775Z",
   "home": {
     "status": 200,
     "final": "https://dexcompare.io/",
@@ -171,7 +171,7 @@
       "h1Text": "Pokémon Chaos Rising Booster Box",
       "kb": 524,
       "mainStartsAtKb": 41,
-      "textChars": 15092,
+      "textChars": 15074,
       "priceInHtml": true,
       "answer": " Cheapest in-stock price for Pokémon Chaos Rising Booster Box in Australia (checked 21 Dec 2026 ): A$269.95 at Grand J Games , 31 of 49 Australian stores in stock .",
       "answerAge": 1,
@@ -224,20 +224,20 @@
       }
     },
     {
-      "url": "https://dexcompare.io/us/p/ascended-heroes-booster-pack",
-      "final": "https://dexcompare.io/us/p/ascended-heroes-booster-pack",
-      "title": "Pokémon Ascended Heroes Booster Pack — from $9.99 at 27 US stores",
-      "description": "Pokémon Ascended Heroes Booster Pack: in stock at 27 US stores and on TCGplayer, from $9.99 today. Every store's price and stock, checked about twice a day.",
-      "canonical": "https://dexcompare.io/us/p/ascended-heroes-booster-pack",
+      "url": "https://dexcompare.io/us/p/destined-rivals-booster-bundle",
+      "final": "https://dexcompare.io/us/p/destined-rivals-booster-bundle",
+      "title": "Pokémon Destined Rivals Booster Bundle — from $55.00 at 27 US stores",
+      "description": "Pokémon Destined Rivals Booster Bundle: in stock at 27 US stores and on TCGplayer, from $55.00 today. Every store's price and stock, checked about twice a day.",
+      "canonical": "https://dexcompare.io/us/p/destined-rivals-booster-bundle",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Pokémon Ascended Heroes Booster Pack",
-      "kb": 529,
+      "h1Text": "Pokémon Destined Rivals Booster Bundle",
+      "kb": 556,
       "mainStartsAtKb": 41,
-      "textChars": 15337,
+      "textChars": 15554,
       "priceInHtml": true,
-      "answer": " Cheapest in-stock price for Pokémon Ascended Heroes Booster Pack in the US (checked 21 Dec 2026 ): $9.99 at Collector Store , 27 of 49 US stores in stock .",
+      "answer": " Cheapest in-stock price for Pokémon Destined Rivals Booster Bundle in the US (checked 21 Dec 2026 ): $55.00 on TCGplayer , 27 of 75 US stores in stock .",
       "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
@@ -259,15 +259,15 @@
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 24,
-        "tagged": 24,
+        "total": 25,
+        "tagged": 25,
         "ebay": [
           14,
           14
         ],
         "tcgplayer": [
-          9,
-          9
+          10,
+          10
         ],
         "amazon": [
           1,
@@ -276,7 +276,7 @@
         "untaggedSample": []
       },
       "geo": {
-        "qHeads": 6,
+        "qHeads": 5,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -284,7 +284,7 @@
         "orgName": "DexCompare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -299,7 +299,7 @@
       "h1Text": "Pokémon Journey Together Booster Bundle",
       "kb": 476,
       "mainStartsAtKb": 41,
-      "textChars": 13453,
+      "textChars": 13442,
       "priceInHtml": true,
       "answer": " Cheapest in-stock price for Pokémon Journey Together Booster Bundle in the UK (checked 21 Dec 2026 ): £38.95 at Collector's Edge , 6 of 13 UK stores in stock .",
       "answerAge": 1,
@@ -420,7 +420,7 @@
       "h1Text": "Pokémon Roaring Skies: cheapest price and where to buy now",
       "kb": 321,
       "mainStartsAtKb": 42,
-      "textChars": 5323,
+      "textChars": 5322,
       "priceInHtml": true,
       "answer": " Released 6 May 2015 4 in stock Roaring Skies Booster Box From $5,999.99 Compare stores → Cheapest way in: Booster Pack at $110 a pack Shop Roaring Skies on TCGplayer ↗ Affiliate link — we may earn a commission.",
       "answerAge": 4248,
@@ -481,7 +481,7 @@
       "h1Text": "Pokémon Delta Reign: cheapest price and where to buy now",
       "kb": 418,
       "mainStartsAtKb": 43,
-      "textChars": 8007,
+      "textChars": 8006,
       "priceInHtml": true,
       "answer": " Released 6 Nov 2026 7 in stock Cheapest way in: Booster Box at NZ$8.75 a pack Email me when the Delta Reign booster box drops For the Delta Reign Booster Box , NZ$315 at the cheapest New Zealand listing today .",
       "answerAge": 46,
@@ -600,7 +600,7 @@
       "h1Text": "Pokémon TCG Black Friday 2026: the prices to beat",
       "kb": 584,
       "mainStartsAtKb": 41,
-      "textChars": 19418,
+      "textChars": 19415,
       "priceInHtml": true,
       "answer": " 21 Dec 2026 Delta Reign Released 6 November 2026 Delta Reign: the cheapest and the middle store price of its booster box, Elite Trainer Box and booster bundle in Australia today Product Cheapest Middle price In stock at",
       "answerAge": 25,
@@ -661,7 +661,7 @@
       "h1Text": "Pokémon Delta Reign booster box vs ETB: which?",
       "kb": 610,
       "mainStartsAtKb": 41,
-      "textChars": 22219,
+      "textChars": 22215,
       "priceInHtml": true,
       "answer": " 21 Dec 2026 Delta Reign Released 6 November 2026 Delta Reign: the cheapest booster box, Elite Trainer Box and booster bundle in the UK today, with the price per pack Product Price Per pack In stock at Booster Box Cheape",
       "answerAge": 1,
@@ -722,7 +722,7 @@
       "h1Text": "Shop by Pokémon in Australia",
       "kb": 252,
       "mainStartsAtKb": 41,
-      "textChars": 689,
+      "textChars": 690,
       "priceInHtml": false,
       "answer": null,
       "answerAge": null,
@@ -770,7 +770,7 @@
     {
       "url": "https://dexcompare.io/us/pokemon/mewtwo",
       "final": "https://dexcompare.io/us/pokemon/mewtwo",
-      "title": "Mewtwo Pokémon TCG boxes & collections in the US — from $12.23",
+      "title": "Mewtwo Pokémon TCG boxes & collections in the US — from $15.00",
       "description": "Every sealed Mewtwo product we compare in the US: collections, tins, boxes and premium sets, 12 in stock today, cheapest first, prices in USD across US stores.",
       "canonical": "https://dexcompare.io/us/pokemon/mewtwo",
       "selfCanonical": true,
@@ -779,7 +779,7 @@
       "h1Text": "Mewtwo Pokémon TCG products in the US",
       "kb": 306,
       "mainStartsAtKb": 42,
-      "textChars": 3728,
+      "textChars": 3766,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -901,9 +901,9 @@
       "h1Text": "Pokémon Booster Boxes in Australia",
       "kb": 471,
       "mainStartsAtKb": 43,
-      "textChars": 9390,
+      "textChars": 9389,
       "priceInHtml": true,
-      "answer": " prices checked 4 hours ago ( 21 Dec 2026 ) Email me when the Delta Reign Booster Box drops For the Delta Reign Booster Box , A$299.99 at the cheapest Australian listing today .",
+      "answer": " prices checked 47 min ago ( 21 Dec 2026 ) Email me when the Delta Reign Booster Box drops For the Delta Reign Booster Box , A$299.99 at the cheapest Australian listing today .",
       "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
@@ -962,9 +962,9 @@
       "h1Text": "Pokémon Booster Boxes in the UK",
       "kb": 409,
       "mainStartsAtKb": 43,
-      "textChars": 7473,
+      "textChars": 7472,
       "priceInHtml": true,
-      "answer": " prices checked 4 hours ago ( 21 Dec 2026 ) Email me when the Delta Reign Booster Box drops For the Delta Reign Booster Box , £150 at the cheapest UK listing today .",
+      "answer": " prices checked 47 min ago ( 21 Dec 2026 ) Email me when the Delta Reign Booster Box drops For the Delta Reign Booster Box , £150 at the cheapest UK listing today .",
       "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
@@ -1023,9 +1023,9 @@
       "h1Text": "Pokémon Booster Bundles in New Zealand",
       "kb": 367,
       "mainStartsAtKb": 43,
-      "textChars": 6556,
+      "textChars": 6555,
       "priceInHtml": true,
-      "answer": " prices checked 4 hours ago ( 21 Dec 2026 ) Email me when the 30th Celebration Booster Bundle drops For the 30th Celebration Booster Bundle , NZ$149.99 at the cheapest New Zealand listing today .",
+      "answer": " prices checked 47 min ago ( 21 Dec 2026 ) Email me when the 30th Celebration Booster Bundle drops For the 30th Celebration Booster Bundle , NZ$149.99 at the cheapest New Zealand listing today .",
       "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
@@ -1506,7 +1506,7 @@
       "h1Text": "Compare Pokémon sealed prices in the UK",
       "kb": 339,
       "mainStartsAtKb": 44,
-      "textChars": 5945,
+      "textChars": 5971,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1563,7 +1563,7 @@
       "h1Text": "Compare Pokémon sealed prices in New Zealand",
       "kb": 334,
       "mainStartsAtKb": 44,
-      "textChars": 6162,
+      "textChars": 6161,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1628,11 +1628,13 @@
     "5 of 24 pages carry no Product/ItemList/Article/FAQ schema",
     "3 pages show an answer date older than 3 days"
   ],
-  "geoScore": 100,
-  "geoNotes": [],
+  "geoScore": 90,
+  "geoNotes": [
+    "1 of 3 product answer lines don't name the store (\"$X at Store\")"
+  ],
   "agentLinks": {
-    "total": 124,
-    "tagged": 124,
+    "total": 125,
+    "tagged": 125,
     "pct": 100
   }
 }
