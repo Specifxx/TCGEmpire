@@ -1,0 +1,1680 @@
+{
+  "origin": "https://opcompare.app",
+  "at": "2026-12-21T01:21:20.484Z",
+  "home": {
+    "status": 200,
+    "final": "https://opcompare.app/",
+    "chain": []
+  },
+  "robots": {
+    "status": 200,
+    "sitemaps": [
+      "https://opcompare.app/sitemap.xml",
+      "https://opcompare.app/news-sitemap.xml"
+    ]
+  },
+  "reach": {
+    "browser": 200,
+    "GPTBot": 200,
+    "OAI-SearchBot": 200,
+    "ChatGPT-User": 200,
+    "ClaudeBot": 200,
+    "Claude-SearchBot": 200,
+    "PerplexityBot": 200,
+    "Perplexity-User": 200,
+    "Googlebot": 200,
+    "bingbot": 200,
+    "Applebot-Extended": 200,
+    "meta-externalagent": 200,
+    "DuckAssistBot": 200
+  },
+  "llms": {
+    "status": 200,
+    "type": "text/plain; charset=utf-8",
+    "kb": 19,
+    "links": 85
+  },
+  "llmsFull": 200,
+  "alias": {
+    "host": "opcompare.vercel.app",
+    "status": 308,
+    "location": "https://opcompare.app/"
+  },
+  "entity": {
+    "about": 200,
+    "contact": 200
+  },
+  "geoSite": {
+    "methodology": 200,
+    "pricesJson": 200,
+    "vsPages": 2
+  },
+  "sitemap": {
+    "urls": 1257,
+    "files": 2,
+    "status": {},
+    "groups": {
+      "/stores": 417,
+      "/card": 301,
+      "/leaders": 154,
+      "/sealed": 152,
+      "/sets": 93,
+      "/blog": 30,
+      "/guides": 27,
+      "/cards": 17,
+      "/tools": 9,
+      "/colors": 7,
+      "/decks": 7,
+      "/*/compare-one-piece-card-prices": 5,
+      "/preorders": 3,
+      "/market": 2,
+      "/": 1,
+      "/browse": 1,
+      "/price-guide": 1,
+      "/graded": 1,
+      "/black-friday": 1,
+      "/cyber-monday": 1,
+      "/boxing-day": 1,
+      "/january-sales": 1,
+      "/movers": 1,
+      "/release-dates": 1,
+      "/eb05-preorders": 1,
+      "/op18-preorders": 1,
+      "/advertise": 1,
+      "/how-we-pick-stores": 1,
+      "/creators": 1,
+      "/editorial-policy": 1,
+      "/about": 1,
+      "/methodology": 1,
+      "/contact": 1,
+      "/privacy": 1,
+      "/terms": 1,
+      "/deck": 1,
+      "/singles": 1,
+      "/au": 1,
+      "/uk": 1,
+      "/ca": 1,
+      "/sg": 1,
+      "/eu": 1,
+      "/compare-one-piece-card-prices": 1,
+      "/gallery": 1,
+      "/support": 1,
+      "/learn": 1,
+      "/authors": 1
+    }
+  },
+  "robotsBlocked": {
+    "meta-externalagent": [
+      "/card/mamaragan-op15-078",
+      "/card/shanks-op17-022-manga",
+      "/card/st-ethanbaron-v-nusjuro-op13-080-parallel"
+    ]
+  },
+  "pages": [
+    {
+      "url": "https://opcompare.app/",
+      "final": "https://opcompare.app/",
+      "title": "One Piece Card Prices: Live Price Guide, 489 Stores + eBay",
+      "description": "Compare One Piece Card Game prices for 7,658 cards across 489 stores in six markets + eBay, cheapest first, in your currency. Updated twice a day.",
+      "canonical": "https://opcompare.app",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "One Piece Card Prices",
+      "kb": 534,
+      "mainStartsAtKb": 31,
+      "textChars": 17721,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "ItemList",
+        "ListItem",
+        "WebPage",
+        "WebApplication",
+        "Offer",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 2,
+        "tagged": 2,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          1,
+          1
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 8,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/stores",
+      "final": "https://opcompare.app/stores",
+      "title": "One Piece Card Stores We Track — US, AU, UK, SG, CA, EU | OP Compare",
+      "description": "Every store OP Compare reads One Piece Card Game prices from, by market, with how many of their listings we match today.",
+      "canonical": "https://opcompare.app/stores",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Stores we track",
+      "kb": 643,
+      "mainStartsAtKb": 29,
+      "textChars": 23837,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/stores/progressccg",
+      "final": "https://opcompare.app/stores/progressccg",
+      "title": "Progress CCG — One Piece Prices (US) | OP Compare",
+      "description": "Compare 79 One Piece listings at Progress CCG in the United States, including Uta (Manga). 1 at the lowest tracked price before postage.",
+      "canonical": "https://opcompare.app/stores/progressccg",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Progress CCG",
+      "kb": 309,
+      "mainStartsAtKb": 29,
+      "textChars": 3017,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "Store",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/stores/clawmebaby",
+      "final": "https://opcompare.app/stores/clawmebaby",
+      "title": "Claw Me Baby Games — One Piece Prices (CA) | OP Compare",
+      "description": "Compare 17 One Piece listings at Claw Me Baby Games in Canada, including Jinbe. 4 at the lowest tracked price before postage.",
+      "canonical": "https://opcompare.app/stores/clawmebaby",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Claw Me Baby Games",
+      "kb": 281,
+      "mainStartsAtKb": 29,
+      "textChars": 2339,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "Store",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/card/mamaragan-op15-078",
+      "final": "https://opcompare.app/card/mamaragan-op15-078",
+      "title": "Mamaragan OP15-078 Price — OP15-EB04 | OP Compare",
+      "description": "Mamaragan OP15-078: Purple Event Super Rare (OP15-078, OP15-EB04: Adventure on Kami's Island). [Main] DON!! 2: Draw 1 card. Then, rest up to 1 of your opponent's Characters with 5000 power or less. TCGplayer market price US$31.40, cheapest US listing US$28.00. Live prices compared across stores in the US, Australia, th",
+      "canonical": "https://opcompare.app/card/mamaragan-op15-078",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Mamaragan",
+      "kb": 566,
+      "mainStartsAtKb": 29,
+      "textChars": 14466,
+      "priceInHtml": true,
+      "answer": " OP15-078 Cheapest in-stock price for Mamaragan OP15-078 in the United States (checked 20 Dec 2026): US$28.00 at NP Collectibles.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "Offer",
+        "OfferShippingDetails",
+        "MonetaryAmount",
+        "DefinedRegion",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 14,
+        "tagged": 14,
+        "ebay": [
+          13,
+          13
+        ],
+        "tcgplayer": [
+          1,
+          1
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://opcompare.app/card/shanks-op17-022-manga",
+      "final": "https://opcompare.app/card/shanks-op17-022-manga",
+      "title": "Shanks (Manga) OP17-022 Price — OP17 | OP Compare",
+      "description": "Shanks (Manga) OP17-022: the Manga printing of a green character super rare (OP17-022, The World's Strongest Warriors). [Rush] (This card can attack on the turn in which it is played.) TCGplayer market price US$1,177, cheapest US listing US$900.00. Live prices compared across stores in the US, Australia, the UK, Singap",
+      "canonical": "https://opcompare.app/card/shanks-op17-022-manga",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Shanks Manga",
+      "kb": 467,
+      "mainStartsAtKb": 29,
+      "textChars": 11895,
+      "priceInHtml": true,
+      "answer": " OP17-022 Cheapest in-stock price for Shanks (Manga) OP17-022 in the United States (checked 20 Dec 2026): US$900.00 at TCGplayer.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "Offer",
+        "OfferShippingDetails",
+        "MonetaryAmount",
+        "DefinedRegion",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 9,
+        "tagged": 9,
+        "ebay": [
+          8,
+          8
+        ],
+        "tcgplayer": [
+          1,
+          1
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://opcompare.app/card/st-ethanbaron-v-nusjuro-op13-080-parallel",
+      "final": "https://opcompare.app/card/st-ethanbaron-v-nusjuro-op13-080-parallel",
+      "title": "St. Ethanbaron V. Nusjuro Parallel OP13-080 | OP Compare",
+      "description": "St. Ethanbaron V. Nusjuro (Parallel) OP13-080: the Parallel (alternate-art) printing of a black character rare (OP13-080, Carrying On His Will). If you have 7 or more cards in your trash, this Character cannot be removed from the field by your opponent's TCGplayer market price US$350.63, cheapest US listing US$250.00.",
+      "canonical": "https://opcompare.app/card/st-ethanbaron-v-nusjuro-op13-080-parallel",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "St. Ethanbaron V. Nusjuro Parallel",
+      "kb": 358,
+      "mainStartsAtKb": 30,
+      "textChars": 9585,
+      "priceInHtml": true,
+      "answer": "Nusjuro (Parallel) OP13-080 in the United States (checked 20 Dec 2026): US$250.00 at TCGplayer.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 6,
+        "tagged": 6,
+        "ebay": [
+          5,
+          5
+        ],
+        "tcgplayer": [
+          1,
+          1
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://opcompare.app/leaders",
+      "final": "https://opcompare.app/leaders",
+      "title": "One Piece Leader Cards — Every Leader, Priced | OP Compare",
+      "description": "Every One Piece Card Game Leader card by colour, with its life, power and the cheapest price for each printing.",
+      "canonical": "https://opcompare.app/leaders",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "One Piece Leader cards",
+      "kb": 494,
+      "mainStartsAtKb": 29,
+      "textChars": 10002,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/leaders/uta-st11-001",
+      "final": "https://opcompare.app/leaders/uta-st11-001",
+      "title": "Green Uta ST11-001 Leader — Prices, Printings & Cards | OP Compare",
+      "description": "Uta (ST11-001), a Green One Piece Leader: every printing priced across stores, its life and power, and the cards that share its types.",
+      "canonical": "https://opcompare.app/leaders/uta-st11-001",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Uta ST11-001",
+      "kb": 240,
+      "mainStartsAtKb": 29,
+      "textChars": 2718,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/leaders/roronoa-zoro-op12-020",
+      "final": "https://opcompare.app/leaders/roronoa-zoro-op12-020",
+      "title": "Green Roronoa Zoro OP12-020 Leader — Prices, Printings & Cards | OP Compare",
+      "description": "Roronoa Zoro (OP12-020), a Green One Piece Leader: every printing priced across stores, its life and power, and the cards that share its types.",
+      "canonical": "https://opcompare.app/leaders/roronoa-zoro-op12-020",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Roronoa Zoro OP12-020",
+      "kb": 245,
+      "mainStartsAtKb": 29,
+      "textChars": 3185,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/sealed",
+      "final": "https://opcompare.app/sealed",
+      "title": "One Piece Booster Box & Sealed Prices | OP Compare",
+      "description": "One Piece booster box prices, plus cases, packs, starter decks and collections, compared across the stores we track in six markets.",
+      "canonical": "https://opcompare.app/sealed",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Sealed Products",
+      "kb": 658,
+      "mainStartsAtKb": 29,
+      "textChars": 11662,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 29 January 2027",
+      "answerAge": -39,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "ItemList",
+        "ListItem",
+        "Product",
+        "AggregateOffer",
+        "BreadcrumbList"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [
+        "Product without image"
+      ],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 4,
+        "tagged": 4,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/sealed/starter-deck-18-purple-monkey-d-luffy-display",
+      "final": "https://opcompare.app/sealed/starter-deck-18-purple-monkey-d-luffy-display",
+      "title": "ST18 Starter Deck 18: PURPLE Monkey.D.Luffy Display Price",
+      "description": "One Piece ST-18 Starter Deck 18: PURPLE Monkey.D.Luffy Display: live prices, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU.",
+      "canonical": "https://opcompare.app/sealed/starter-deck-18-purple-monkey-d-luffy-display",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "ST18 Starter Deck 18: PURPLE Monkey.D.Luffy Display",
+      "kb": 277,
+      "mainStartsAtKb": 29,
+      "textChars": 4279,
+      "priceInHtml": true,
+      "answer": " released 25 October 2024 Watch price Share Buy on TCGplayer US$2,500 ↗ Postage at checkout .",
+      "answerAge": 787,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 3,
+        "tagged": 3,
+        "ebay": [
+          2,
+          2
+        ],
+        "tcgplayer": [
+          1,
+          1
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/sealed/starter-deck-6-absolute-justice",
+      "final": "https://opcompare.app/sealed/starter-deck-6-absolute-justice",
+      "title": "ST06 Starter Deck 6: Absolute Justice Price & Where to Buy",
+      "description": "One Piece ST-06 Starter Deck 6: Absolute Justice: from US$24.95 at Cardboard and Die, in stock, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$22.94.",
+      "canonical": "https://opcompare.app/sealed/starter-deck-6-absolute-justice",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "ST06 Starter Deck 6: Absolute Justice",
+      "kb": 367,
+      "mainStartsAtKb": 29,
+      "textChars": 6358,
+      "priceInHtml": true,
+      "answer": " released 10 March 2023 As of 20 December 2026 : the cheapest ST06 Starter Deck 6: Absolute Justice (ST-06 Starter Deck 6: Absolute Justice) in the United States is US$24.95 at Cardboard and Die , in stock at 2 stores we",
+      "answerAge": 1382,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "Offer",
+        "OfferShippingDetails",
+        "MonetaryAmount",
+        "DefinedRegion",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 11,
+        "tagged": 11,
+        "ebay": [
+          10,
+          10
+        ],
+        "tcgplayer": [
+          1,
+          1
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://opcompare.app/sets",
+      "final": "https://opcompare.app/sets",
+      "title": "One Piece Sets — Card Lists & Prices for Every Set | OP Compare",
+      "description": "Every One Piece Card Game set in release order — booster sets, extra boosters, premium boosters, starter decks and promos — each with its full card list and live prices.",
+      "canonical": "https://opcompare.app/sets",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "One Piece sets — card lists & prices",
+      "kb": 345,
+      "mainStartsAtKb": 29,
+      "textChars": 11619,
+      "priceInHtml": true,
+      "answer": "EB06 Extra Booster East Blue 29 January 2027 OP19 Come In, World 5 March 2027 Booster sets OP18 163 cards The Dominance of God Released 20 Nov 2026 Top card: Saint Gunko US$2,619 163 with a US listing OP17 179 cards The ",
+      "answerAge": -39,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/sets/prb-02-premium-booster-the-best-vol-2",
+      "final": "https://opcompare.app/sets/prb-02-premium-booster-the-best-vol-2",
+      "title": "PRB02 Premium Booster -The Best- Vol. 2 Card List & Prices",
+      "description": "PRB02 Premium Booster -The Best- Vol. 2 card list with live prices compared across stores in six markets: every card, the chase cards and sealed product.",
+      "canonical": "https://opcompare.app/sets/prb-02-premium-booster-the-best-vol-2",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Premium Booster -The Best- Vol. 2 card list & prices",
+      "kb": 899,
+      "mainStartsAtKb": 29,
+      "textChars": 29389,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 3 October 2025",
+      "answerAge": 444,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "CollectionPage",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 6,
+        "tagged": 6,
+        "ebay": [
+          6,
+          6
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/sets/eb-01-extra-booster-memorial-collection",
+      "final": "https://opcompare.app/sets/eb-01-extra-booster-memorial-collection",
+      "title": "EB01 Extra Booster Memorial Collection Card List & Prices",
+      "description": "EB01 Extra Booster Memorial Collection card list with live prices compared across stores in six markets: every card, the chase cards and sealed product.",
+      "canonical": "https://opcompare.app/sets/eb-01-extra-booster-memorial-collection",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Extra Booster Memorial Collection card list & prices",
+      "kb": 551,
+      "mainStartsAtKb": 29,
+      "textChars": 14792,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 3 May 2024",
+      "answerAge": 962,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "CollectionPage",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 6,
+        "tagged": 6,
+        "ebay": [
+          6,
+          6
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/blog",
+      "final": "https://opcompare.app/blog",
+      "title": "One Piece TCG Blog — Prices, Guides & Market Analysis | OP Compare",
+      "description": "One Piece Card Game market analysis, buying guides and set reviews, with every figure drawn from OP Compare's own price database.",
+      "canonical": "https://opcompare.app/blog",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Blog",
+      "kb": 256,
+      "mainStartsAtKb": 30,
+      "textChars": 8347,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": 7,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/blog/op09-most-valuable-cards",
+      "final": "https://opcompare.app/blog/op09-most-valuable-cards",
+      "title": "OP09 Most Valuable Cards: Top 20 One Piece Cards by Price",
+      "description": "The 20 most valuable cards in One Piece OP09 Emperors in the New World, from live TCGplayer and store prices: Manga Rares, SPs, alt arts and Leaders.",
+      "canonical": "https://opcompare.app/blog/op09-most-valuable-cards",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "OP09 Most Valuable Cards: Top 20 One Piece Cards by Price",
+      "kb": 401,
+      "mainStartsAtKb": 30,
+      "textChars": 10690,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 29 October 2026",
+      "answerAge": 53,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "Article",
+        "ImageObject",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 32,
+        "tagged": 32,
+        "ebay": [
+          19,
+          19
+        ],
+        "tcgplayer": [
+          13,
+          13
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/blog/op17-most-valuable-cards",
+      "final": "https://opcompare.app/blog/op17-most-valuable-cards",
+      "title": "OP17 Most Valuable Cards: Top 20 by Price",
+      "description": "The 20 most valuable cards in One Piece OP17 The World's Strongest Warriors, from live TCGplayer and store prices: Super Alt Arts, Manga Rares and SPs.",
+      "canonical": "https://opcompare.app/blog/op17-most-valuable-cards",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "OP17 Most Valuable Cards: Top 20 by Price",
+      "kb": 344,
+      "mainStartsAtKb": 30,
+      "textChars": 6943,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 24 October 2026",
+      "answerAge": 58,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "Article",
+        "ImageObject",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 32,
+        "tagged": 32,
+        "ebay": [
+          19,
+          19
+        ],
+        "tcgplayer": [
+          13,
+          13
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/guides/op18-vs-op17-vs-op16-booster-box",
+      "final": "https://opcompare.app/guides/op18-vs-op17-vs-op16-booster-box",
+      "title": "OP-18 vs OP-17 vs OP-16 Booster Box",
+      "description": "The three newest One Piece main-set boxes side by side: TCGplayer market price, the cheapest box in stock where you live, cost per pack and who each one suits.",
+      "canonical": "https://opcompare.app/guides/op18-vs-op17-vs-op16-booster-box",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "OP-18 vs OP-17 vs OP-16 Booster Box: Which One Piece Box to Buy (December 2026)",
+      "kb": 302,
+      "mainStartsAtKb": 30,
+      "textChars": 8213,
+      "priceInHtml": true,
+      "answer": "Box Released Market (US$) Cheapest in US Per pack Stores in stock OP18 The Dominance of God 2026-11-20 US$163.24 US$149.99 US$6.25 21 OP17 The World's Strongest Warriors 2026-08-28 US$232.71 US$211.68 US$8.82 20 OP16 The",
+      "answerAge": 4,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "Article",
+        "ImageObject",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 30,
+        "tagged": 30,
+        "ebay": [
+          17,
+          17
+        ],
+        "tcgplayer": [
+          13,
+          13
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/guides/op18-booster-box-price",
+      "final": "https://opcompare.app/guides/op18-booster-box-price",
+      "title": "OP18 Booster Box Price Today (December 2026)",
+      "description": "What an OP18 The Dominance of God booster box costs right now: TCGplayer market price, the cheapest in-stock box in each market, cost per pack, and the cards that drive it.",
+      "canonical": "https://opcompare.app/guides/op18-booster-box-price",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "OP18 Booster Box Price Today (December 2026)",
+      "kb": 301,
+      "mainStartsAtKb": 30,
+      "textChars": 6257,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 13 November 2026",
+      "answerAge": 38,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "Article",
+        "ImageObject",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 32,
+        "tagged": 32,
+        "ebay": [
+          19,
+          19
+        ],
+        "tcgplayer": [
+          13,
+          13
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/guides/one-piece-booster-pack-price",
+      "final": "https://opcompare.app/guides/one-piece-booster-pack-price",
+      "title": "One Piece Booster Pack Price by Set (December 2026)",
+      "description": "What a One Piece booster pack costs in every set: the single-pack price beside the box's cost per pack, so you can see when buying the box is cheaper.",
+      "canonical": "https://opcompare.app/guides/one-piece-booster-pack-price",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "One Piece Booster Pack Price by Set (December 2026)",
+      "kb": 305,
+      "mainStartsAtKb": 30,
+      "textChars": 6771,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 23 October 2026",
+      "answerAge": 59,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "Article",
+        "ImageObject",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 30,
+        "tagged": 30,
+        "ebay": [
+          17,
+          17
+        ],
+        "tcgplayer": [
+          13,
+          13
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/cards",
+      "final": "https://opcompare.app/cards",
+      "title": "One Piece Cards by Type, Rarity & Printing | OP Compare",
+      "description": "One Piece Card Game cards by rarity (Secret Rare, Super Rare, Leader…), by printing (Parallel, Manga, SP, Treasure Rare) and by card type, with typical prices.",
+      "canonical": "https://opcompare.app/cards",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "One Piece cards by type, rarity & printing",
+      "kb": 205,
+      "mainStartsAtKb": 29,
+      "textChars": 3101,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/cards/rarity/uncommon",
+      "final": "https://opcompare.app/cards/rarity/uncommon",
+      "title": "One Piece Uncommon Cards: Most Valuable Uncommons & Prices | OP Compare",
+      "description": "Uncommons: a step up from commons, still easy to find as singles. Every One Piece uncommon printing, most valuable first, with live prices compared across stores in six markets.",
+      "canonical": "https://opcompare.app/cards/rarity/uncommon",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "One Piece uncommon cards",
+      "kb": 313,
+      "mainStartsAtKb": 29,
+      "textChars": 4846,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/cards/rarity/promo",
+      "final": "https://opcompare.app/cards/rarity/promo",
+      "title": "One Piece Promo cards — Prices & Full List | OP Compare",
+      "description": "Promos: cards given out at events, in tournament kits and with products. Every One Piece Promo printing with live prices compared across stores in six markets.",
+      "canonical": "https://opcompare.app/cards/rarity/promo",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "One Piece promo cards",
+      "kb": 312,
+      "mainStartsAtKb": 29,
+      "textChars": 4627,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    }
+  ],
+  "dupTitles": [],
+  "homeSchema": {
+    "types": [
+      "Organization",
+      "Country",
+      "ContactPoint",
+      "WebSite",
+      "SearchAction",
+      "EntryPoint",
+      "ItemList",
+      "ListItem",
+      "WebPage",
+      "WebApplication",
+      "Offer",
+      "FAQPage",
+      "Question",
+      "Answer"
+    ],
+    "sameAs": true
+  },
+  "score": 67,
+  "notes": [
+    "robots blocks sampled pages for meta-externalagent (3)",
+    "11 of 24 pages carry no Product/ItemList/Article/FAQ schema",
+    "schema problems: Product without image",
+    "10 pages show an answer date older than 3 days"
+  ],
+  "geoScore": 55,
+  "geoNotes": [
+    "15 of 24 pages have no question heading or FAQ to quote",
+    "3 of 6 product pages have no FAQPage",
+    "2 of 6 product pages carry no fresh date (schema dateModified/priceValidUntil or a visible date within 3 days)",
+    "2 of 6 product answer lines don't name the store (\"$X at Store\")"
+  ],
+  "agentLinks": {
+    "total": 217,
+    "tagged": 217,
+    "pct": 100
+  }
+}

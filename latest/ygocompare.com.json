@@ -1,6 +1,6 @@
 {
   "origin": "https://ygocompare.com",
-  "at": "2026-12-20T22:37:22.624Z",
+  "at": "2026-12-21T01:22:47.581Z",
   "home": {
     "status": 200,
     "final": "https://ygocompare.com/",
@@ -89,7 +89,7 @@
       "h1Text": "Yu-Gi-Oh! Booster Box Prices",
       "kb": 278,
       "mainStartsAtKb": 22,
-      "textChars": 7532,
+      "textChars": 7526,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1102,7 +1102,7 @@
       "h1Text": "Yu-Gi-Oh! Booster Box Prices",
       "kb": 278,
       "mainStartsAtKb": 22,
-      "textChars": 7532,
+      "textChars": 7526,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,

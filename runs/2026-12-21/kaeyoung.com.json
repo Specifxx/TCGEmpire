@@ -1,0 +1,23 @@
+{
+  "origin": "https://kaeyoung.com",
+  "at": "2026-12-21T01:24:36.046Z",
+  "home": {
+    "status": 503,
+    "final": "https://kaeyoung.com/",
+    "chain": []
+  },
+  "down": true,
+  "score": 0,
+  "notes": [
+    "home returned 503"
+  ],
+  "geoScore": 0,
+  "geoNotes": [
+    "site down"
+  ],
+  "agentLinks": {
+    "total": 0,
+    "tagged": 0,
+    "pct": null
+  }
+}

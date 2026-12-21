@@ -1,6 +1,6 @@
 {
   "origin": "https://gundamcompare.com",
-  "at": "2026-12-20T22:37:05.934Z",
+  "at": "2026-12-21T01:22:29.195Z",
   "home": {
     "status": 200,
     "final": "https://gundamcompare.com/",
@@ -70,7 +70,7 @@
       "h1Text": "Gundam Booster Box Prices",
       "kb": 343,
       "mainStartsAtKb": 24,
-      "textChars": 6718,
+      "textChars": 6712,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
