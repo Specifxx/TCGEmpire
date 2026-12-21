@@ -302,6 +302,10 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // its order and the best price never change. Exposure: a product page whose set has 2+ such products. Paid decides, buy guards.
   // Replaces the OP under-table test planned for 11 Jan.
   { id: "gw1", area: "revenue", what: 'product page: "Goes with this" row of the set\'s case/box/bundle on TCGplayer under the price table (on) vs none (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["paid", "tcg", "buy"], guard: "buy", from: "2026-12-21", to: "2027-01-03", sequential: true },
+  // gb1, "Open the set" on MTG Compare's 13 set guides (owner, 2026-12-21: "there are things ads that we should start putting on the
+  // websites just as a test"; mtgcompare components/GuideSetBox.tsx): the set's case, then its booster box, on TCGplayer, labelled Ad
+  // (on), against none (off). Ported from DexCompare's guides. Exposure: a set guide whose set has a case or box on TCGplayer.
+  { id: "gb1", area: "revenue", what: 'MTG set guides: "Open the set" box, the set\'s case then box on TCGplayer (on) vs none (off)', sites: ["mtg"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["paid", "tcg", "buy"], guard: "buy", from: "2026-12-22", to: "2027-01-04", sequential: true },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 
