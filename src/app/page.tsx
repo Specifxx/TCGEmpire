@@ -357,7 +357,7 @@ export default async function HomePage() {
         rating={rating}
       />
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/home/FlagshipSisters.tsx). */}
-      <FlagshipSisters className="-mt-6" />
+      <FlagshipSisters className="-mt-6 max-md:hidden" />
 
       {/* hb1, the box-first home A/B (owner, 2026-12-17; lib/home-box-boot.ts): booster boxes and cases right under the hero in
           the "box" arm; nothing in the "off" arm. Browser only, its height reserved before the first paint. */}

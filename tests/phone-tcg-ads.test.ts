@@ -56,3 +56,8 @@ test("on phones the strip is on the first screen: a compact top mount under the 
   assert.equal(phoneTopPlaced("/sealed"), true);
   assert.equal(phoneTopPlaced("/guides/x"), false);
 });
+
+test("the top banner ad is gone for good (owner, 2026-12-21)", async () => {
+  const { PHONE_TOP_ON } = await import("../src/components/InlineAds");
+  assert.equal(PHONE_TOP_ON, false);
+});
