@@ -108,6 +108,7 @@ export default async function AccountsAdminPage({
   let premiumSplit: { paying: number; trial: number; promotional: number; capped: boolean } | null = null;
   let unclaimedAlertEmails = 0;
   let releaseAlertEmails = 0;
+  let legacyMsrpEmails = 0;
   let error = false;
   try {
     // Never count synthetic seed accounts (dev-reset personas + the marketplace test
@@ -154,7 +155,7 @@ export default async function AccountsAdminPage({
                 ? { OR: [{ lastActiveAt: { gte: d7 } }, { lastActiveAt: null, lastLoginAt: { gte: d7 } }] }
                 : {};
     const where = { AND: [notSeed, search, quick] };
-    const [list, all, verified, premium, plus, active7, new7, new30, recent30, anonEmails, releaseEmails] = await Promise.all([
+    const [list, all, verified, premium, plus, active7, new7, new30, recent30, anonEmails, releaseEmails, msrpEmails] = await Promise.all([
       prisma.user.findMany({
         where,
         orderBy: { createdAt: "desc" },
@@ -201,6 +202,11 @@ export default async function AccountsAdminPage({
       prisma.$queryRaw<{ n: bigint }[]>`
         SELECT COUNT(DISTINCT email) AS n FROM "SetReleaseAlert" WHERE "setCode" = 'RAD'
       `.catch(() => [{ n: BigInt(0) }]),
+      // Launch fortnight gate (2026-12-21): Legacy "in stock under MSRP" signups,
+      // 150 by 29 Jan 2027 rolls the signup out to the other four launches.
+      prisma.$queryRaw<{ n: bigint }[]>`
+        SELECT COUNT(DISTINCT email) AS n FROM "SetReleaseAlert" WHERE "setCode" = 'LGC' AND scope = 'msrp'
+      `.catch(() => [{ n: BigInt(0) }]),
     ]);
     rows = list;
     totals = { all, verified, premium, plus, active7, new7, new30 };
@@ -218,6 +224,7 @@ export default async function AccountsAdminPage({
     funnel = await loadWatchFunnel().catch(() => null);
     unclaimedAlertEmails = Number(anonEmails[0]?.n ?? 0);
     releaseAlertEmails = Number(releaseEmails[0]?.n ?? 0);
+    legacyMsrpEmails = Number(msrpEmails[0]?.n ?? 0);
     // Bucket by UTC day, zero-filling so a quiet day renders as a gap, not a
     // shorter x-axis (30 entries, oldest first).
     const byDay = new Map<string, number>();
@@ -284,6 +291,7 @@ export default async function AccountsAdminPage({
           sub="distinct alert emails — adopted on signup"
         />
         <Stat label="Radiance release alert" value={num(releaseAlertEmails)} sub="distinct emails signed up" />
+        <Stat label="Legacy under-MSRP alert" value={num(legacyMsrpEmails)} sub="goal 150 by 29 Jan" />
       </div>
 
       {/* Plus + Premium split by where the days came from (owner, 2026-11-28). Paying

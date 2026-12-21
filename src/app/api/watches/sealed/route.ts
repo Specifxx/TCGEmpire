@@ -98,7 +98,7 @@ async function confirm(email: string, watchId: string, groupKey: string, market:
           checkedAt: Number.isFinite(seen) ? new Date(seen) : now,
         }
       : null,
-    rrpCents: preorder ? null : msrpCents(g.productType, market),
+    rrpCents: preorder ? null : msrpCents(g.productType, market, g.setCode),
     actions,
   });
 }
