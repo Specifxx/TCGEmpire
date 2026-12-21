@@ -137,7 +137,7 @@ export function CinematicHero({
           </Suspense>
         </div>
         {/* Penny suggests a first search (owner, 2026-11-27: "a little mascot saying, hey, search this term here"). */}
-        <MascotGuide examples={["Jinx", "Kai'Sa", "Booster Box"]} fallbackHref="/browse?q=" />
+        <MascotGuide examples={["Jinx", "Kai'Sa", "Booster Box"]} fallbackHref="/browse?q=" compact />
 
         <div className="rb-rise hero-markets" style={riseAt(3)}>
           <CountryHeroToggle />
