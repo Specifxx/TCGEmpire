@@ -1,6 +1,6 @@
 {
   "origin": "https://swucompare.com",
-  "at": "2026-12-21T09:05:46.461Z",
+  "at": "2026-12-21T12:19:15.651Z",
   "home": {
     "status": 200,
     "final": "https://swucompare.com/",
@@ -75,7 +75,7 @@
       "h1Text": "Star Wars Unlimited Booster Box Prices",
       "kb": 238,
       "mainStartsAtKb": 24,
-      "textChars": 5289,
+      "textChars": 5290,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -135,7 +135,7 @@
       "textChars": 5175,
       "priceInHtml": true,
       "answer": " lowest price Now $2.50 Low $2.50 High $3.49 ▼ 28.4 % 7D 30D All Cheapest US listing TCGplayer market Product facts Set Jump to Lightspeed TCGplayer ID 610306 Type Booster Pack Where to buy it now: 86 stores in stock Pri",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -193,7 +193,7 @@
       "textChars": 5088,
       "priceInHtml": true,
       "answer": " lowest price Now $64.99 Low $40.00 High $67.99 ▼ 4.4 % 7D 30D All Cheapest US listing TCGplayer market Product facts Set A Lawless Time TCGplayer ID 672287 Type Booster Box Where to buy it now: 29 stores in stock Prices",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -251,7 +251,7 @@
       "textChars": 4788,
       "priceInHtml": true,
       "answer": " lowest price Now $15.99 Low $15.99 High $29.99 ▼ 46.7 % 7D 30D All Cheapest US listing TCGplayer market Product facts Set Homeworlds TCGplayer ID 710971 Type Prerelease Where to buy it now: 13 stores in stock Prices che",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -309,7 +309,7 @@
       "textChars": 1086,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": 31,
+      "answerAge": 32,
       "ldTypes": [
         "ItemList",
         "ListItem"
@@ -361,7 +361,7 @@
       "textChars": 2305,
       "priceInHtml": true,
       "answer": " change market at the top Twin Suns - Aggressive Negotiations Deck $19.95 at Galactic Toys & Collectibles Compare 32 stores Buy now ↗ Twin Suns - Blood Brothers Deck $19.95 at Galactic Toys & Collectibles Compare 31 stor",
-      "answerAge": 206,
+      "answerAge": 207,
       "ldTypes": [
         "ItemList",
         "ListItem",
@@ -414,7 +414,7 @@
       "textChars": 3305,
       "priceInHtml": true,
       "answer": " compare pack prices Buy now ↗ Jump to Lightspeed - Booster Case $300.00 at TCGplayer Price history Buy now ↗ Jump to Lightspeed Carbonite Edition - Booster Pack $16.99 at Game-O-Storus Compare 10 stores Buy now ↗ Jump t",
-      "answerAge": 647,
+      "answerAge": 648,
       "ldTypes": [
         "ItemList",
         "ListItem",
@@ -622,7 +622,7 @@
       "textChars": 1528,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": 3,
+      "answerAge": 4,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -671,7 +671,7 @@
       "textChars": 4300,
       "priceInHtml": true,
       "answer": "Homeworlds - Booster Display: TCGplayer market $55.73 The two boxes side by side Ashes of the Empire Homeworlds Set number 8 9 Released 17 July 2026 9 October 2026 Booster display (24 packs) $68.89 $55.73 Booster pack $6",
-      "answerAge": 157,
+      "answerAge": 158,
       "ldTypes": [
         "Article",
         "Organization",
@@ -729,7 +729,7 @@
       "textChars": 4818,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 20 November 2026",
-      "answerAge": 31,
+      "answerAge": 32,
       "ldTypes": [
         "Article",
         "Organization",
@@ -787,7 +787,7 @@
       "textChars": 772,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 20 November 2026",
-      "answerAge": 31,
+      "answerAge": 32,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -893,7 +893,7 @@
       "h1Text": "Star Wars Unlimited Booster Box Prices",
       "kb": 238,
       "mainStartsAtKb": 24,
-      "textChars": 5289,
+      "textChars": 5290,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1059,7 +1059,7 @@
   "score": 86,
   "notes": [
     "4 of 17 pages carry no Product/ItemList/Article/FAQ schema",
-    "6 pages show an answer date older than 3 days",
+    "7 pages show an answer date older than 3 days",
     "duplicate titles: Star Wars Unlimited Booster Box Prices | SWUCompare"
   ],
   "geoScore": 75,

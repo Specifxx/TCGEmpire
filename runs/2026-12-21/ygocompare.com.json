@@ -1,6 +1,6 @@
 {
   "origin": "https://ygocompare.com",
-  "at": "2026-12-21T09:05:33.824Z",
+  "at": "2026-12-21T12:19:00.731Z",
   "home": {
     "status": 200,
     "final": "https://ygocompare.com/",
@@ -89,7 +89,7 @@
       "h1Text": "Yu-Gi-Oh! Booster Box Prices",
       "kb": 278,
       "mainStartsAtKb": 22,
-      "textChars": 7532,
+      "textChars": 7526,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -149,7 +149,7 @@
       "textChars": 1554,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -201,7 +201,7 @@
       "textChars": 2650,
       "priceInHtml": true,
       "answer": "Set Lightning Overdrive UPC barcode 083717852759 TCGplayer ID 231514 Type Booster Pack Compare prices Prices checked 2026-12-21 e b a y Cheapest Buy It Now : $4.95 + $7.00 shipping Buy on eBay All eBay listings → Prices ",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -256,7 +256,7 @@
       "textChars": 1592,
       "priceInHtml": true,
       "answer": "Set Crossed Souls TCGplayer ID 98382 Type Booster Box Compare prices Prices checked 2026-12-21 e b a y Cheapest Buy It Now : $89.99 ",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -311,7 +311,7 @@
       "textChars": 26197,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": -88,
+      "answerAge": -87,
       "ldTypes": [
         "ItemList",
         "ListItem"
@@ -363,7 +363,7 @@
       "textChars": 1368,
       "priceInHtml": true,
       "answer": " 11 stores $9.36 market Structure Deck: Albaz Strike prices at a glance Structure Deck: Albaz Strike came out on 15 Apr 2022, 4.7 years ago.",
-      "answerAge": 1711,
+      "answerAge": 1712,
       "ldTypes": [
         "ItemList",
         "ListItem",
@@ -416,7 +416,7 @@
       "textChars": 1636,
       "priceInHtml": true,
       "answer": " 3 stores $3.47 market Raging Tempest prices at a glance Raging Tempest came out on 10 Feb 2017, 10 years ago.",
-      "answerAge": 3601,
+      "answerAge": 3602,
       "ldTypes": [
         "ItemList",
         "ListItem",
@@ -469,7 +469,7 @@
       "textChars": 2675,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 7 Dec 2026",
-      "answerAge": 14,
+      "answerAge": 15,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -518,7 +518,7 @@
       "textChars": 4261,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 27 November 2026",
-      "answerAge": 24,
+      "answerAge": 25,
       "ldTypes": [
         "Article",
         "Organization",
@@ -842,7 +842,7 @@
       "textChars": 1743,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 29 January 2027",
-      "answerAge": -39,
+      "answerAge": -38,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -898,7 +898,7 @@
       "textChars": 2618,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 29 January 2027",
-      "answerAge": -39,
+      "answerAge": -38,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -1102,7 +1102,7 @@
       "h1Text": "Yu-Gi-Oh! Booster Box Prices",
       "kb": 278,
       "mainStartsAtKb": 22,
-      "textChars": 7532,
+      "textChars": 7526,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,

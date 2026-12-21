@@ -1,6 +1,6 @@
 {
   "origin": "https://scentcompare.app",
-  "at": "2026-12-21T09:07:22.464Z",
+  "at": "2026-12-21T12:21:01.378Z",
   "home": {
     "status": 200,
     "final": "https://scentcompare.app/",
@@ -160,7 +160,7 @@
       "textChars": 16777,
       "priceInHtml": true,
       "answer": " Men's cologne 50ml Barcode 3508440505118 Cheapest in-stock store price for Creed Aventus (50ml) in the US (checked 19 December 2026) : US$284.00 at Fragrance Market , 16 store s compared.",
-      "answerAge": 2,
+      "answerAge": 3,
       "ldTypes": [
         "Product",
         "Brand",
@@ -218,7 +218,7 @@
       "textChars": 18516,
       "priceInHtml": true,
       "answer": " 75ml Cheapest in-stock store price for Parfums de Marly Delina (75ml) in the US (checked 19 December 2026) : US$229.99 at Olfactory Factory , 10 store s compared.",
-      "answerAge": 2,
+      "answerAge": 3,
       "ldTypes": [
         "Product",
         "Brand",
@@ -276,7 +276,7 @@
       "textChars": 13408,
       "priceInHtml": true,
       "answer": " Travel & minis 10ml Barcode 6423080731178 Cheapest in-stock store price for Lattafa Yara by Lattafa for Women 10ml EDP Spray Mini in the US (checked 19 December 2026) : US$11.99 at Inscentives Perfume , 4 store s compar",
-      "answerAge": 2,
+      "answerAge": 3,
       "ldTypes": [
         "Product",
         "Brand",
@@ -539,7 +539,7 @@
       "textChars": 3501,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 19 December 2026",
-      "answerAge": 2,
+      "answerAge": 3,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -591,7 +591,7 @@
       "textChars": 2572,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 19 December 2026",
-      "answerAge": 2,
+      "answerAge": 3,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -799,7 +799,7 @@
       "textChars": 4143,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": 14,
+      "answerAge": 15,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -1206,7 +1206,7 @@
       "textChars": 1693,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": 2,
+      "answerAge": 3,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"

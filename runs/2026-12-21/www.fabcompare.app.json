@@ -1,6 +1,6 @@
 {
   "origin": "https://www.fabcompare.app",
-  "at": "2026-12-21T09:05:58.136Z",
+  "at": "2026-12-21T12:19:28.506Z",
   "home": {
     "status": 200,
     "final": "https://www.fabcompare.app/",
@@ -80,7 +80,7 @@
       "h1Text": "Flesh and Blood Booster Box Prices",
       "kb": 256,
       "mainStartsAtKb": 24,
-      "textChars": 5589,
+      "textChars": 5583,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -140,7 +140,7 @@
       "textChars": 5330,
       "priceInHtml": true,
       "answer": " lowest price Now $73.99 Low $73.99 High $79.95 ▼ 7.5 % 7D 30D All Cheapest US listing TCGplayer market Product facts Set Usurp the Shadow Throne TCGplayer ID 705070 Type Booster Box Where to buy it now: 97 stores in sto",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -198,7 +198,7 @@
       "textChars": 4368,
       "priceInHtml": true,
       "answer": " lowest price Now $40.00 Low $40.00 High $45.99 ▼ 13.0 % 7D 30D All Cheapest US listing TCGplayer market Product facts Set Rosetta TCGplayer ID 555708 Type Starter Deck Where to buy it now: 24 stores in stock Prices chec",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -256,7 +256,7 @@
       "textChars": 3282,
       "priceInHtml": true,
       "answer": " lowest price Now $7.99 Low $7.99 High $7.99 7D 30D All Cheapest US listing TCGplayer market Product facts Set Blitz Deck: Heavy Hitters - Rhinar TCGplayer ID 532118 Type Starter Deck Where to buy it now: 11 stores in st",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -314,7 +314,7 @@
       "textChars": 4127,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": -53,
+      "answerAge": -52,
       "ldTypes": [
         "ItemList",
         "ListItem"
@@ -366,7 +366,7 @@
       "textChars": 2694,
       "priceInHtml": true,
       "answer": " change market at the top Silver Age Chapter 1 Deck Display $119.99 at Geekery Games Compare 3 stores Buy now ↗ Silver Age Chapter 1 Deck - Bravo, Flattering Showman (Guardian) $19.90 at ichooseyou TCGs Compare 20 stores",
-      "answerAge": 311,
+      "answerAge": 312,
       "ldTypes": [
         "ItemList",
         "ListItem",
@@ -419,7 +419,7 @@
       "textChars": 2311,
       "priceInHtml": true,
       "answer": " compare pack prices Buy now ↗ Heavy Hitters Booster Box Case $260.00 at TCGplayer Price history Buy now ↗ Heavy Hitters Booster Pack $3.95 at Lazarus Games Compare 26 stores Buy now ↗ Heavy Hitters Blitz Deck Display $3",
-      "answerAge": 1053,
+      "answerAge": 1054,
       "ldTypes": [
         "ItemList",
         "ListItem",
@@ -627,7 +627,7 @@
       "textChars": 1225,
       "priceInHtml": true,
       "answer": " Armory Deck: Min $84.98 on TCGplayer Compare every store → Out 5 February 2027 ",
-      "answerAge": -46,
+      "answerAge": -45,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -680,7 +680,7 @@
       "textChars": 1340,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 5 February 2027",
-      "answerAge": -46,
+      "answerAge": -45,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -736,7 +736,7 @@
       "textChars": 1464,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 5 February 2027",
-      "answerAge": -46,
+      "answerAge": -45,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -792,7 +792,7 @@
       "textChars": 802,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": -53,
+      "answerAge": -52,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -841,7 +841,7 @@
       "textChars": 3405,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 12 February 2027",
-      "answerAge": -53,
+      "answerAge": -52,
       "ldTypes": [
         "Article",
         "Organization",
@@ -954,7 +954,7 @@
       "h1Text": "Flesh and Blood Booster Box Prices",
       "kb": 256,
       "mainStartsAtKb": 24,
-      "textChars": 5589,
+      "textChars": 5583,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,

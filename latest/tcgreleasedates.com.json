@@ -1,6 +1,6 @@
 {
   "origin": "https://tcgreleasedates.com",
-  "at": "2026-12-21T09:06:49.934Z",
+  "at": "2026-12-21T12:20:28.377Z",
   "home": {
     "status": 200,
     "final": "https://tcgreleasedates.com/",
@@ -102,7 +102,7 @@
       "textChars": 16700,
       "priceInHtml": true,
       "answer": " 29 January 2027 from $60.00 no price yet from $87.95 no price yet no price yet no price yet Into the Inkdark Lorcana ",
-      "answerAge": -39,
+      "answerAge": -38,
       "ldTypes": [
         "WebSite",
         "Organization"
@@ -154,7 +154,7 @@
       "textChars": 1126,
       "priceInHtml": true,
       "answer": " 10 products from $160.00 no price yet no price yet no price yet no price yet no price yet Case 5 Feb 2027 Nauctis: The Sunken Realm in 46 days ",
-      "answerAge": -46,
+      "answerAge": -45,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -206,7 +206,7 @@
       "textChars": 8480,
       "priceInHtml": true,
       "answer": " Cheapest in-stock price for Star Trek - Play Booster Display in the United States (checked 21 December 2026): $103.75 at TCGplayer, 130 sellers in stock.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "AggregateOffer",
@@ -263,7 +263,7 @@
       "textChars": 3488,
       "priceInHtml": true,
       "answer": " Cheapest pre-order price for Nauctis: The Sunken Realm - Secret Lair Bundle in the United States (checked 21 December 2026): $89.99 at Kollect Korner, 6 sellers taking pre-orders.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "AggregateOffer",
@@ -320,7 +320,7 @@
       "textChars": 839,
       "priceInHtml": true,
       "answer": " 9 products from $129.99 from £104.95 from $169.95 from $200.00 from €119.00 from $180.00 Booster Box Recently released 4 Dec 2026 Gift of the Rift Bundle out 17 days ago ",
-      "answerAge": -39,
+      "answerAge": -38,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -372,7 +372,7 @@
       "textChars": 5958,
       "priceInHtml": true,
       "answer": " Cheapest in-stock price for Radiance - Vault Bundle in the United States (checked 21 December 2026): $25.17 at TCGplayer, 43 sellers in stock.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "AggregateOffer",
@@ -429,7 +429,7 @@
       "textChars": 4406,
       "priceInHtml": true,
       "answer": " Cheapest in-stock price for Gift of the Rift Bundle in the United States (checked 21 December 2026): $90.00 at TCGplayer, 39 sellers in stock.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "AggregateOffer",
@@ -486,7 +486,7 @@
       "textChars": 493,
       "priceInHtml": true,
       "answer": " 8 products from $149.97 from £160.00 from $194.99 from $299.00 from €204.99 from $300.00 Booster Box Recently released 6 Nov 2026 ME06: Delta Reign out 45 days ago ",
-      "answerAge": -47,
+      "answerAge": -46,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -538,7 +538,7 @@
       "textChars": 6209,
       "priceInHtml": true,
       "answer": " Cheapest in-stock price for Delta Reign Booster Bundle in the United States (checked 21 December 2026): $27.99 at TheHiveHQ, 97 sellers in stock.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "AggregateOffer",
@@ -595,7 +595,7 @@
       "textChars": 3114,
       "priceInHtml": true,
       "answer": " Cheapest in-stock price for Delta Reign Pokemon Center Elite Trainer Box (Exclusive) in the United States (checked 21 December 2026): $99.45 at Primepull TCG, 10 sellers in stock.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "AggregateOffer",
@@ -652,7 +652,7 @@
       "textChars": 983,
       "priceInHtml": true,
       "answer": " 2 products from $45.95 no price yet from $69.99 from $80.00 from €53.90 no price yet Booster Box 12 Feb 2027 Tales of SERIES in 53 days ",
-      "answerAge": -2,
+      "answerAge": -1,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -704,7 +704,7 @@
       "textChars": 3194,
       "priceInHtml": true,
       "answer": " Cheapest in-stock price for Umamusume: Pretty Derby - Beginning of a New Era Booster Box in the United States (checked 21 December 2026): $22.00 at TCGplayer, 14 sellers in stock.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "AggregateOffer",
@@ -761,7 +761,7 @@
       "textChars": 2083,
       "priceInHtml": true,
       "answer": " Cheapest in-stock price for Forbidden Door Booster Box Case in the United States (checked 21 December 2026): $283.00 at TCGplayer, 2 sellers in stock.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "AggregateOffer",
@@ -818,7 +818,7 @@
       "textChars": 1228,
       "priceInHtml": true,
       "answer": " 1 product from $2,799.99 no price yet no price yet no price yet from €3,456.00 no price yet Case 5 Mar 2027 OP19: Come In, World in 74 days ",
-      "answerAge": -39,
+      "answerAge": -38,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -870,7 +870,7 @@
       "textChars": 7478,
       "priceInHtml": true,
       "answer": "Release date 20 November 2026 Released 31 days ago Booster Box from $176.50 no price yet from $319.95 no price yet no price yet no price yet Sellers 161 Share release The release date is the one TCGplayer lists for this ",
-      "answerAge": 31,
+      "answerAge": 32,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -922,7 +922,7 @@
       "textChars": 3002,
       "priceInHtml": true,
       "answer": "Release date 18 December 2026 Released 3 days ago Deck Display from $100.00 no price yet no price yet no price yet no price yet no price yet Sellers 69 Share release The release date is the one TCGplayer lists for this s",
-      "answerAge": 3,
+      "answerAge": 4,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -974,7 +974,7 @@
       "textChars": 1491,
       "priceInHtml": true,
       "answer": " 1 product from $40.99 from £42.50 from $89.95 from $92.00 no price yet no price yet Booster Box Recently released 20 Nov 2026 Diva Fever out 31 days ago ",
-      "answerAge": -39,
+      "answerAge": -38,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -1026,7 +1026,7 @@
       "textChars": 2101,
       "priceInHtml": true,
       "answer": "Release date 23 October 2026 Released 59 days ago Starter Deck from $6.49 from £5.00 from $13.00 from $21.95 no price yet no price yet Sellers 15 Share release The release date is the one TCGplayer lists for this set.",
-      "answerAge": 59,
+      "answerAge": 60,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -1078,7 +1078,7 @@
       "textChars": 3086,
       "priceInHtml": true,
       "answer": " Cheapest in-stock price for Diva Fever Booster Box in the United States (checked 21 December 2026): $33.70 at TCGplayer, 15 sellers in stock.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "AggregateOffer",
@@ -1135,7 +1135,7 @@
       "textChars": 1008,
       "priceInHtml": true,
       "answer": " 2 products from $60.00 no price yet from $87.95 no price yet no price yet no price yet Booster Box 26 Feb 2027 Structure Deck: HERO Force (All Foil Edition) in 67 days ",
-      "answerAge": -39,
+      "answerAge": -38,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -1187,7 +1187,7 @@
       "textChars": 3242,
       "priceInHtml": true,
       "answer": " Cheapest in-stock price for Magnificent Maestros Display in the United States (checked 21 December 2026): $142.05 at TCGplayer, 16 sellers in stock.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "AggregateOffer",
@@ -1244,7 +1244,7 @@
       "textChars": 2490,
       "priceInHtml": true,
       "answer": "Release date 29 January 2027 Days to go 39 Booster Box from $60.00 no price yet from $87.95 no price yet no price yet no price yet Sellers 8 Add to calendar (.ics) Share release The release date is the one TCGplayer list",
-      "answerAge": -39,
+      "answerAge": -38,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -1296,7 +1296,7 @@
       "textChars": 1591,
       "priceInHtml": true,
       "answer": " 1 product no price yet no price yet from $104.99 no price yet no price yet no price yet Booster Box 5 Feb 2027 UE27ST: Umamusume: Pretty Derby Starter Deck in 46 days ",
-      "answerAge": -32,
+      "answerAge": -31,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -1348,7 +1348,7 @@
       "textChars": 3247,
       "priceInHtml": true,
       "answer": "Release date 6 November 2026 Released 45 days ago Case from $550.00 no price yet no price yet no price yet no price yet no price yet Sellers 4 Share release The release date is the one TCGplayer lists for this set.",
-      "answerAge": 45,
+      "answerAge": 46,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -1400,7 +1400,7 @@
       "textChars": 3469,
       "priceInHtml": true,
       "answer": "Release date 11 December 2026 Released 10 days ago Booster Box from $69.00 no price yet from $104.95 no price yet no price yet no price yet Sellers 19 Share release The release date is the one TCGplayer lists for this se",
-      "answerAge": 10,
+      "answerAge": 11,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -1450,7 +1450,7 @@
   "notes": [
     "home schema has no sameAs",
     "14 of 24 pages carry no Product/ItemList/Article/FAQ schema",
-    "4 pages show an answer date older than 3 days"
+    "5 pages show an answer date older than 3 days"
   ],
   "geoScore": 80,
   "geoNotes": [

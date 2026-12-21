@@ -1,6 +1,6 @@
 {
   "origin": "https://compareempire.com",
-  "at": "2026-12-21T09:07:03.802Z",
+  "at": "2026-12-21T12:20:43.619Z",
   "home": {
     "status": 200,
     "final": "https://compareempire.com/",
@@ -266,7 +266,7 @@
       "textChars": 6432,
       "priceInHtml": true,
       "answer": "$5,199 at Art's Cameras Plus, the lowest in-stock price across the 5 US stores we checked on December 20, 2026.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -327,7 +327,7 @@
       "textChars": 5736,
       "priceInHtml": true,
       "answer": "$1,696.95 at Focus Camera, the lowest in-stock price across the 3 US stores we checked on December 20, 2026.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -446,7 +446,7 @@
       "textChars": 5629,
       "priceInHtml": true,
       "answer": "$3,697.99 at Abt, the lowest in-stock price across the 3 US stores we checked on December 20, 2026.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -507,7 +507,7 @@
       "textChars": 6301,
       "priceInHtml": true,
       "answer": "£1,399 at Crampton & Moore, the lowest in-stock price across the 5 UK stores we checked on 20 December 2026.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -785,7 +785,7 @@
       "textChars": 5535,
       "priceInHtml": true,
       "answer": "$999 at MSY, the lowest in-stock price across the 4 Australian stores we checked on 21 December 2026.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -846,7 +846,7 @@
       "textChars": 5262,
       "priceInHtml": true,
       "answer": "$1,759 at MSY, the lowest in-stock price across the 3 Australian stores we checked on 21 December 2026.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -965,7 +965,7 @@
       "textChars": 6442,
       "priceInHtml": true,
       "answer": "$1,987 at JB Hi-Fi, the lowest in-stock price across the 5 Australian stores we checked on 21 December 2026.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -1026,7 +1026,7 @@
       "textChars": 6182,
       "priceInHtml": true,
       "answer": "$1,966 at Betta, the lowest in-stock price across the 4 Australian stores we checked on 21 December 2026.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -1208,7 +1208,7 @@
       "textChars": 5602,
       "priceInHtml": true,
       "answer": "$599 at Brick Builder, the lowest in-stock price across the 4 Australian stores we checked on 21 December 2026.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -1327,7 +1327,7 @@
       "textChars": 5658,
       "priceInHtml": true,
       "answer": "$3,429 at Expercom, the lowest in-stock price across the 3 US stores we checked on December 20, 2026.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -1388,7 +1388,7 @@
       "textChars": 6011,
       "priceInHtml": true,
       "answer": "$1,429 at Expercom, the lowest in-stock price across the 3 US stores we checked on December 20, 2026.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "ContactPoint",

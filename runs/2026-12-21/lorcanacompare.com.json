@@ -1,6 +1,6 @@
 {
   "origin": "https://lorcanacompare.com",
-  "at": "2026-12-21T09:05:06.810Z",
+  "at": "2026-12-21T12:18:37.469Z",
   "home": {
     "status": 200,
     "final": "https://lorcanacompare.com/",
@@ -153,7 +153,7 @@
       "textChars": 2906,
       "priceInHtml": true,
       "answer": "shipping US UK CA AU EU SG Store Details Price Buy TCGplayer In stock as of 2026-12-20 Best price Lowest listing $1,213 $1,213 ",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Product",
         "Brand",
@@ -211,7 +211,7 @@
       "textChars": 3065,
       "priceInHtml": true,
       "answer": "shipping US UK CA AU EU SG Store Details Price Buy TCGplayer In stock as of 2026-12-20 Best price Lowest listing $0.11 $0.11 ",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Product",
         "Brand",
@@ -269,7 +269,7 @@
       "textChars": 3656,
       "priceInHtml": true,
       "answer": "shipping US UK CA AU EU SG Store Details Price Buy eBay In stock as of 2026-12-20 Ad Best price + $0.00 shipping $49.99 $49.99 item ",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Product",
         "Brand",
@@ -327,7 +327,7 @@
       "textChars": 819,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": -46,
+      "answerAge": -45,
       "ldTypes": [
         "ItemList",
         "ListItem"
@@ -434,7 +434,7 @@
       "textChars": 2200,
       "priceInHtml": true,
       "answer": " 1 store $0.37 0.0% Compare 11 price s → Illumineer's Quest: Deep Trouble prices at a glance Illumineer's Quest: Deep Trouble came out on 17 May 2024, 2.6 years ago.",
-      "answerAge": 948,
+      "answerAge": 949,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -489,7 +489,7 @@
       "textChars": 2391,
       "priceInHtml": true,
       "answer": null,
-      "answerAge": 4,
+      "answerAge": 5,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -538,7 +538,7 @@
       "textChars": 3607,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 5 February 2027",
-      "answerAge": -46,
+      "answerAge": -45,
       "ldTypes": [
         "Article",
         "Organization",
@@ -1013,7 +1013,7 @@
       "textChars": 5001,
       "priceInHtml": true,
       "answer": null,
-      "answerAge": -46,
+      "answerAge": -45,
       "ldTypes": [
         "FAQPage",
         "Question",
