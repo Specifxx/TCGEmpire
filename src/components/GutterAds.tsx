@@ -42,7 +42,8 @@ export function splitSides<T>(tiles: T[]): { left: T[]; right: T[] } {
 }
 
 /** ON since 2026-12-06 (owner: side rails on the empty wide-screen sides of every TCG compare site). */
-export const GUTTER_ADS_ON = true;
+// Side rails OFF (owner, 2026-12-21: "too much of us, repels people"; 6-20 Dec they earned A$128 tagged). Flip to true to restore.
+export const GUTTER_ADS_ON = false;
 
 export function GutterAds() {
   if (!GUTTER_ADS_ON) return null;
