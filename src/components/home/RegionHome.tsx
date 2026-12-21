@@ -110,7 +110,7 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
         region={{ code: region, adjective: info.adjective }}
       />
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/home/FlagshipSisters.tsx). */}
-      <FlagshipSisters className="-mt-6" />
+      <FlagshipSisters className="-mt-6 max-md:hidden" />
 
       {/* The giveaway, right under the hero as on "/" (owner, 2026-12-15): Australian, UK, Canadian, EU and Singapore visitors land on
           their region's home, which never had it, so the owner could not see it on his phone or computer. */}
