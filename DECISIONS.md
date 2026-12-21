@@ -29379,3 +29379,15 @@ own coin) and add views, not goals; reading rates per view made the clean arm lo
 arms' exposures to their mean when they are uneven, so goals are compared as counts at the coin's even split; the line says "ARMS
 UNEVEN" instead of "CHECK FIRST" and a real loss still cuts (tests/experiments.test.ts). s1 re-read: no significant loss (paid +7% on,
 p ~0.3); it ends 22 Dec 00:00Z and shows its control ("on", the eBay sales link) to everyone. wt1 ended 21 Dec 02:00Z (live builds).
+
+## 2026-12-21: Booster box comparisons for publishers and shoppers (the /sealed table and the /embed/boxes widget)
+
+The sealed board now reuses its released groups to show each set's lowest price and median. One fresh in-stock item price
+per retailer, before shipping, with no median below three stores. Stores only: eBay, TCGplayer, Cardmarket and Amazon rows
+are never a store or the lowest (the brief's first cut counted ebay_uk's GBP 42.30 as the UK low; review caught it).
+The unfiltered board alone shows the table.
+The fourth widget, /embed/boxes?market=US, shares the calculation and links to the three cheapest sets using the existing
+sealed URLs. Read utm_source=embed, utm_medium=widget, utm_campaign=booster-boxes and utm_content by market alongside
+existing outbound clicks. No affiliate URL in distributed HTML. Existing iframe permissions remain scoped to /embed/*.
+The offline social/box-brief.ts renderer uses the committed snapshot, Sharp and FFmpeg. It requires three sets with medians,
+declines stale snapshots and never publishes or launches a browser.

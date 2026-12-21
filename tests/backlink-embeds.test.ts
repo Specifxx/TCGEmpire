@@ -13,7 +13,8 @@ test("every widget snippet carries a plain, branded attribution link outside the
   const src = read("src/app/embed/page.tsx");
   const iframes = src.match(/<iframe src=/g) ?? [];
   const links = src.match(/embedAttributionHtml\("https:\/\/riftcompare\.com\//g) ?? [];
-  assert.equal(iframes.length, 3);
+  assert.equal(iframes.length, 4);
+  assert.ok(src.includes("https://riftcompare.com/embed/boxes?market=US"));
   assert.equal(links.length, iframes.length, "one attribution link per iframe snippet");
   assert.match(src, /embedAttributionHtml\("https:\/\/riftcompare\.com\/card\/CARD-SLUG", "CARD NAME on RiftCompare"\)/);
   const html = embedAttributionHtml("https://riftcompare.com/card/x", "Jinx, Loose Cannon on RiftCompare");
