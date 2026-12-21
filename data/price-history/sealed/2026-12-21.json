@@ -128,13 +128,13 @@
       "EU": 6497,
       "SG": 21000,
       "UK": 13999,
-      "US": 13999
+      "US": 12499
     },
     "OGN|Booster Case": {
       "AU": 258000,
       "CA": 119999,
       "EU": 58500,
-      "US": 92485
+      "US": 89986
     },
     "OGN|Booster Pack": {
       "AU": 1900,
@@ -246,7 +246,7 @@
       "CA": 89999,
       "EU": 53500,
       "UK": 44999,
-      "US": 53599
+      "US": 51400
     },
     "RAD|Booster Pack": {
       "AU": 999,
@@ -262,7 +262,7 @@
       "EU": 2299,
       "SG": 3967,
       "UK": 2295,
-      "US": 2599
+      "US": 2795
     },
     "RAD|Bundle Case": {
       "US": 39109
@@ -353,7 +353,7 @@
       "EU": 8990,
       "SG": 15088,
       "UK": 9299,
-      "US": 14850
+      "US": 14950
     },
     "SFD|Booster Case": {
       "AU": 157000,
@@ -525,7 +525,7 @@
       "CA": 5999,
       "EU": 2999,
       "UK": 4500,
-      "US": 3919
+      "US": 2901
     },
     "UNL|Sleeved Booster": {
       "EU": 1300,
@@ -758,7 +758,7 @@
     },
     "riftboundxkdacouturecollectionsealedprom": {
       "CA": 35999,
-      "US": 24000
+      "US": 22500
     },
     "riftboundxt12025worldschampionsignaturee": {
       "EU": 85000
