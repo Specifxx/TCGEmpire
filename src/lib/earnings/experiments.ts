@@ -228,6 +228,10 @@ export const EXPERIMENTS: readonly Experiment[] = [
   { id: "db1d", area: "revenue", what: "desktops: deals bubble + corner panel, no backdrop (bubble) vs nothing (hold)", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["hold", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-21", to: "2027-01-03", sequential: true },
   { id: "rc-db1p", area: "revenue", what: "Rift phones: deals bubble bottom-left (bubble) vs nothing (hold)", sites: ["rc"], event: "rift_db1p", kit: false, arms: ["hold", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-21", to: "2027-01-03", sequential: true },
   { id: "rc-db1d", area: "revenue", what: "Rift desktops: deals bubble + corner panel (bubble) vs nothing (hold)", sites: ["rc"], event: "rift_db1d", kit: false, arms: ["hold", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-21", to: "2027-01-03", sequential: true },
+  // gp1, the price checker's entry line on TCG Prices product pages (owner, 2026-12-21: build "is this a good price?"; brief: guard buy
+  // clicks and earnings per visitor). "on": one line under the price table to the product's checker; "off": none. Buy decides (a line
+  // that takes buy clicks off the page is cut by harmOf); the checks it brings are the site's `gp_check` event. tcgcompare PR 464.
+  { id: "gp1", area: "growth", what: 'TCG Prices product pages: a "Check if it\'s a good deal" line to the price checker (on) vs none (off)', sites: ["tcgprices"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["buy", "paid"], guard: "paid", from: "2026-12-22", to: "2027-01-04", sequential: true },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 
