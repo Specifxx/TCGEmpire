@@ -1,0 +1,31 @@
+name: Web push keys (one-off)
+
+# 21 Dec 2026: sets the VAPID keys for web push on the riftcompare and dexcompare Vercel projects with the repo's VERCEL_API_TOKEN.
+# Never prints a key. Idempotent; APPLY=0 reports only. Runs on a push to a claude/ branch that touches these files.
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "1 = apply, 0 = report only"
+        default: "0"
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/web-push-keys.yml", "scripts/web-push-keys.mjs"]
+
+permissions:
+  contents: read
+
+jobs:
+  keys:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - env:
+          VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+          APPLY: ${{ github.event_name == 'push' && '1' || inputs.apply }}
+        run: node scripts/web-push-keys.mjs
