@@ -103,6 +103,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // OP Compare's sealed buy test (OpCompare #377, 2026-12-08): a large buy button vs Watch as the main action on sealed pages.
   // Read from 15 Dec, not 8 Dec: until OP's 14 Dec release its "seen" was sent before Vercel Analytics existed and mostly dropped,
   // while the clicks were counted, so the first week's rates are not rates (OpCompare DECISIONS.md, 2026-12-11).
+  // op-meta (owner, 2026-12-21: tournament decks, OpCompare lib/meta-decks.ts): the "This week's tournament decks" strip on /decks
+  // and /deck for 80% of browsers vs a 20% holdout (small, the owner dislikes half-and-half; kept so the cut rule can see harm).
+  { id: "op-meta", area: "growth", what: 'OP "This week\'s tournament decks" strip on /decks and /deck (on, 80%) vs none (off, 20%)', sites: ["oc"], event: "op_meta", kit: false, arms: ["off", "on"], seen: "seen", goals: ["buy", "paid", "cart"], guard: "paid", from: "2026-12-21", to: "2027-01-17", sequential: true },
   { id: "op-sealed-buy", area: "growth", what: "OP sealed page: a large buy button (buy) vs Watch as the main action (watch)", sites: ["oc"], event: "sealed_buy", kit: false, arms: ["watch", "buy"], seen: "seen", goals: ["paid", "store"], from: "2026-12-15", to: "2026-12-27" },
   // q1 (owner, 2026-12-14: "paid links in the most subtle of areas"; mtgcompare lib/xp.ts, components/QuietLinks.tsx): quiet paid text
   // links on MTG product pages (jump-link chip, Quick facts line, About sentence) vs the holdout. The first sequential test.
