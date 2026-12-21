@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-20T23:23:54.350Z",
+ "generatedAt": "2026-12-21T18:15:23.455Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -362,9 +362,9 @@
    "currency": "SGD",
    "store": "TEFUDA",
    "image": "https://cdn.shopify.com/s/files/1/0643/5294/4312/files/711365-english-e9b7397e-sf8d860ef7d-cc2b186c8-u1000.jpg?v=1794978253",
-   "refCents": 19000,
+   "refCents": 17000,
    "refLabel": "median store price",
-   "savingPct": 26
+   "savingPct": 18
   },
   {
    "kind": "deal",
@@ -372,13 +372,13 @@
    "region": "SG",
    "title": "Riftbound Origins Booster Box",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%20Booster%20Box",
-   "cents": 21000,
+   "cents": 20000,
    "currency": "SGD",
-   "store": "TEFUDA",
-   "image": "https://cdn.shopify.com/s/files/1/0643/5294/4312/files/1oFJOWR04sQTrFSzySSnkqPJbVb9XcUn0.jpg?v=1795596121",
-   "refCents": 25000,
+   "store": "The TCG Alchemists",
+   "image": "https://cdn.shopify.com/s/files/1/0763/0284/4092/files/635368_in_1000x1000_0c3074e2-1322-47e0-a41c-54f507c460eb.jpg?v=1778571921",
+   "refCents": 23000,
    "refLabel": "median store price",
-   "savingPct": 16
+   "savingPct": 13
   },
   {
    "kind": "deal",
@@ -520,7 +520,7 @@
    "region": "US",
    "title": "Riftbound The Reckoning Booster Box",
    "url": "https://riftcompare.com/the-reckoning-preorders",
-   "cents": 12500,
+   "cents": 12600,
    "currency": "USD",
    "store": "Hobbiesville",
    "image": "https://cdn.shopify.com/s/files/1/0261/9795/0486/files/DISOUNT_InstagramPost_-2026-10-03T170521.853.png?v=1791061526",
