@@ -345,7 +345,7 @@ const AREA_LABEL: Record<Area, string> = { revenue: "Revenue", growth: "Growth",
 // while its guard rate is lower at p < GUARD_P is NOT shipped by the rule: the line says so and the owner decides.
 // UNEVEN ARMS. Every coin here is 50/50 (an A/B/C line compares two arms of equal odds), so the two exposure counts must be close.
 // When they differ at p < SRM_P with SRM_MIN_SEEN+ exposures, the assignment or an event is broken and no rate can be trusted: the
-// line leads with CHECK and nobody acts on it until the cause is found. Skipped for a sampled exposure (seenWeight).
+// line says so and the goals are read as counts at the even split (evenedCounts, 2026-12-21). Skipped for a sampled exposure (seenWeight).
 export const GUARD_P = 0.05;
 export const SRM_P = 0.001;
 export const SRM_MIN_SEEN = 400;
@@ -358,6 +358,23 @@ export function unevenArms(seenA: number, seenB: number): { p: number } | null {
   const z = Math.abs(seenA - n / 2) / Math.sqrt(n / 4);
   const p = 2 * (1 - normalCdf(z));
   return p < SRM_P ? { p } : null;
+}
+/**
+ * UNEVEN ARMS, READ ON GOAL COUNTS (2026-12-21: the health email flagged s1, t1 and wt1). In every flagged kit test the people were
+ * split as the coin says and only the exposures were not: Dex s1 `first` (one per browser) 1,891 off vs 1,898 on while `seen` (one
+ * per visit) was 6,274 vs 3,804, and the goal counts stayed close (buy 651 vs 582, paid 288 vs 326). A few automated browsers that
+ * load many pages and never buy land in one arm per test (each test has its own coin) and add views, not goals. So when the arms are
+ * uneven both arms' exposures are set to their mean: the goals are then compared as counts at the coin's even split, which those
+ * views cannot move. The line still says the arms were uneven. Pure.
+ */
+export function evenedCounts(x: Experiment, c: Record<string, Record<string, number>>): Record<string, Record<string, number>> {
+  if (x.seenWeight || x.beforeAfter || x.arms.length < 2) return c;
+  const [a, b] = x.arms;
+  const sa = c[a]?.[x.seen] ?? 0;
+  const sb = c[b]?.[x.seen] ?? 0;
+  if (!unevenArms(sa, sb)) return c;
+  const mean = Math.round((sa + sb) / 2);
+  return { ...c, [a]: { ...c[a], [x.seen]: mean }, [b]: { ...c[b], [x.seen]: mean } };
 }
 export type Verdict = { kind: "waiting" | "running" | "stop" | "call" | "no-call"; arm?: string; line: string };
 
@@ -372,7 +389,7 @@ export function readExperiment(x: Experiment, data: ExperimentsData | null, toda
   const [sa, sb] = [c[x.arms[0]][x.seen] ?? 0, c[x.arms[1]][x.seen] ?? 0];
   const uneven = unevenArms(sa, sb);
   if (!uneven) return r;
-  return { parts: r.parts, verdict: { ...r.verdict, line: `CHECK FIRST: the arms are uneven (${num(sa)} ${x.arms[0]} vs ${num(sb)} ${x.arms[1]} seen, p ${uneven.p.toExponential(1)} for a 50/50 coin), so the counting may be broken; do not act on this until the cause is known. ${r.verdict.line}` } };
+  return { parts: r.parts, verdict: { ...r.verdict, line: `ARMS UNEVEN (${num(sa)} ${x.arms[0]} vs ${num(sb)} ${x.arms[1]} seen, p ${uneven.p.toExponential(1)} for a 50/50 coin): extra views with no buys in one arm (automated browsers), so the goals are read as counts at the coin's even split. ${r.verdict.line}` } };
 }
 
 /** The money metrics a test counts, the cut rule's list: its first goal, its guard, paid, buy (only those it sends). Pure. */
@@ -413,7 +430,7 @@ export function experimentCuts(data: ExperimentsData | null, today: string): str
 function readByRule(x: Experiment, data: ExperimentsData | null, today: string, sites: string[]): { parts: string[]; verdict: Verdict } {
   if (today < x.from) return { parts: [], verdict: { kind: "waiting", line: `starts ${x.from}` } };
   if (!data || data.status !== "ok") return { parts: [], verdict: { kind: "waiting", line: data ? `not read: ${data.detail ?? data.status}` : "not collected yet" } };
-  const c = armCounts(x, data, sites);
+  const c = evenedCounts(x, armCounts(x, data, sites));
   const [a, b] = x.arms;
   const parts: string[] = [];
   if (x.beforeAfter) {

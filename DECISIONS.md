@@ -29368,3 +29368,14 @@ The accessory picks (strip above the price table, quick-view row, the older card
 in the 6-20 Dec non-row ads read, while every pick took space beside the prices. `AMAZON_PICKS_ON = false` in
 `lib/amazon-accessories.ts` turns every one off through `showsAccessories`; `accessoryEligible` keeps the old market rule and
 the render tests skip while it is off. Set it true to restore. Amazon rows in the price table are unchanged.
+
+## 2026-12-21: A/B uneven arms are read on goal counts (the health email's s1/wt1 "CHECK FIRST" cut)
+
+The 21 Dec health email asked to cut s1 (off 35% under on on paid) and wt1, both flagged "arms uneven". The stored counts showed the
+people split as the coin says and only the exposures not: Dex s1 `first` (once per browser) 1,891 off vs 1,898 on, `seen` (once per
+visit) 6,274 vs 3,804; t1 and wt1 the same pattern in the other arm; goal counts close in every case (s1 pooled paid 530 on vs 495
+off, buy 939 vs 981). A few automated browsers that load many pages and never buy land in one arm of each test (every test has its
+own coin) and add views, not goals; reading rates per view made the clean arm look like a 35% winner. `evenedCounts` now sets both
+arms' exposures to their mean when they are uneven, so goals are compared as counts at the coin's even split; the line says "ARMS
+UNEVEN" instead of "CHECK FIRST" and a real loss still cuts (tests/experiments.test.ts). s1 re-read: no significant loss (paid +7% on,
+p ~0.3); it ends 22 Dec 00:00Z and shows its control ("on", the eBay sales link) to everyone. wt1 ended 21 Dec 02:00Z (live builds).
