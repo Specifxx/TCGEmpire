@@ -18,6 +18,14 @@
 //   • Read: event `bubble` {k: shown|open|click|close|dismiss, v: "<site>:<settings>[:detail]"} for how the bubble is used; the
 //     test's own exposure and goals (buy, paid, tcg, deep, back per arm) through each site's test kit (lib/xp.ts pb1 on Dex, MTG and
 //     TCG Prices; lib/pb1.ts on RiftCompare), read by RiftCompare's lib/earnings/experiments.ts (pb1 lines).
+//
+// db1, THE BUBBLE ON ITS OWN, PHONES AND DESKTOP (owner, 2026-12-21, after the pop-ups were switched off on 20 Dec: "Yes let's do that
+// and we can also have something similar on the desktops websites"). No pop-up runs, so the bubble is tested against nothing: arm
+// "hold" (the control: no bubble) or "bubble", 50/50, a coin per browser and per device so phones and desktops read apart (db1p under
+// 768px, db1d from 768px). On a desktop the pill sits bottom-left and opens a small panel anchored above it: no backdrop, the page
+// keeps scrolling and stays clickable, Escape or a click elsewhere closes it. Everything else is as above (from the 2nd page, never
+// while typing, never for Premium, ⋮ to hide it for the visit or for good). Exposure: the visit's 2nd page on an allowed path, both
+// arms. Paid clicks decide, buy guards, tcg, deep and back are read beside them. Never while a takeover runs (it is either or).
 // Pure apart from the small storage helpers.
 
 export const PB1 = {
@@ -28,9 +36,28 @@ export const PB1 = {
 };
 export type Pb1Arm = (typeof PB1.arms)[number];
 
+/** db1: the bubble against nothing, per device (db1p phones, db1d desktops). 14 days, sequential. */
+export const DB1 = {
+  phone: "db1p",
+  desk: "db1d",
+  arms: ["hold", "bubble"] as const,
+  start: "2026-12-21T00:00:00Z",
+  end: "2027-01-04T00:00:00Z",
+};
+export type Db1Arm = (typeof DB1.arms)[number];
+
+export function db1Live(now: number): boolean {
+  return now >= Date.parse(DB1.start) && now < Date.parse(DB1.end);
+}
+
+/** The db1 test id for a window `w` px wide. Pure. */
+export function db1Id(w: number): string {
+  return isPhoneWidth(w) ? DB1.phone : DB1.desk;
+}
+
 export const BUBBLE = {
-  /** On every event, so a later change of settings reads apart. */
-  VERSION: "b1",
+  /** On every event, so a later change of settings reads apart (b2: the desktop panel, db1). */
+  VERSION: "b2",
   /** The visit's page it first shows on (1 = landing). */
   FROM_VIEW: 2,
   /** Delay after a page draws before it slides in. */

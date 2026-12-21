@@ -216,6 +216,18 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // `bubble` {k: shown|open|click|close|dismiss}.
   { id: "pb1", area: "revenue", what: "phones: deals bubble bottom-left (bubble) vs the toned-down pop-up (popup)", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["popup", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-20", to: "2026-12-20", sequential: true }, // ended 20 Dec (owner: pop-ups off, no control arm)
   { id: "rc-pb1", area: "revenue", what: "Rift phones: deals bubble bottom-left (bubble) vs the toned-down pop-up (popup)", sites: ["rc"], event: "rift_pb1", kit: false, arms: ["popup", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-20", to: "2026-12-20", sequential: true }, // ended 20 Dec (owner: pop-ups off, no control arm)
+  // db1, the deals bubble ON ITS OWN, phones and desktop (owner, 2026-12-21, the day after every pop-up was switched off: "Yes let's do
+  // that and we can also have something similar on the desktops websites"; lib/deals-bubble.ts, the same file on all four sites). No
+  // pop-up runs, so the bubble is read against nothing: "hold" (the control, no bubble) or "bubble" (from the visit's 2nd page a
+  // bottom-left "TCGplayer deals" pill; a phone opens a sheet, a desktop a small panel above the pill with no backdrop). A coin per
+  // device: db1p (under 768px) and db1d (768px up) are separate lines. Exposure: the visit's 2nd page on an allowed path, both arms.
+  // Paid clicks decide, buy guards (the pop-ups moved money rather than adding it, 20 Dec read), deep and back say whether it costs
+  // visits. Ship rule: paid up with buy, deep and back not down, else the bubble goes. Kit sites pooled (Dex, MTG, TCG Prices: xp
+  // db1p/db1d); RiftCompare's twin events `rift_db1p` / `rift_db1d` (lib/db1.ts). Use: event `bubble` {k} (v ends ":desk" on a desktop open).
+  { id: "db1p", area: "revenue", what: "phones: deals bubble bottom-left (bubble) vs nothing (hold), no pop-ups", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["hold", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-21", to: "2027-01-03", sequential: true },
+  { id: "db1d", area: "revenue", what: "desktops: deals bubble + corner panel, no backdrop (bubble) vs nothing (hold)", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["hold", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-21", to: "2027-01-03", sequential: true },
+  { id: "rc-db1p", area: "revenue", what: "Rift phones: deals bubble bottom-left (bubble) vs nothing (hold)", sites: ["rc"], event: "rift_db1p", kit: false, arms: ["hold", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-21", to: "2027-01-03", sequential: true },
+  { id: "rc-db1d", area: "revenue", what: "Rift desktops: deals bubble + corner panel (bubble) vs nothing (hold)", sites: ["rc"], event: "rift_db1d", kit: false, arms: ["hold", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-21", to: "2027-01-03", sequential: true },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { BUBBLE, PB1, bubbleDue, bubbleLift, isPhoneWidth, pb1Live } from "../src/lib/deals-bubble";
+import { BUBBLE, DB1, PB1, bubbleDue, bubbleLift, db1Id, db1Live, isPhoneWidth, pb1Live } from "../src/lib/deals-bubble";
 
 // The deals bubble (owner, 2026-12-19): phones only, never on the landing page, tested against the pop-up for two weeks.
 test("deals bubble: pb1 runs its two weeks, then stops by itself", () => {
@@ -29,11 +29,27 @@ test("deals bubble: rises over a bar fixed at the foot, never into the page's mi
   assert.equal(bubbleLift(800, 100, 16), 400, "never more than half the screen");
 });
 
-test("deals bubble: TCGplayer only, never Amazon; labelled Ad; links sponsored; hidden on desktop", () => {
+test("deals bubble: TCGplayer only, never Amazon; labelled Ad; links sponsored; a calm panel on desktop", () => {
   const src = readFileSync(new URL("../src/components/DealsBubble.tsx", import.meta.url), "utf8");
   assert.ok(!/amazon/i.test(src.replace(/\/\/.*$/gm, "")), "no Amazon");
   assert.match(src, /pbub-ad">Ad</);
   assert.match(src, /rel = "sponsored nofollow noopener"/);
-  assert.match(src, /@media \(min-width:768px\)\{\.pbub,\.pbub-layer\{display:none!important\}\}/);
+  assert.doesNotMatch(src, /\.pbub,\.pbub-layer\{display:none/, "shown on desktop too since db1");
+  assert.match(src, /className=\{`pbub-pop \$\{theme\}`\} role="dialog" aria-modal="false"/, "the desktop panel is not modal");
+  assert.doesNotMatch(src.slice(src.indexOf("open && wide"), src.indexOf("open && !wide")), /backdrop/, "no backdrop on desktop");
   assert.match(src, /dismissBubble\(forGood\)/, "the ⋮ menu dismisses it");
+});
+
+// db1 (owner, 2026-12-21: pop-ups off; "we can also have something similar on the desktops websites"): the bubble against nothing.
+test("deals bubble: db1 runs 14 days at most, hold is the control, phones and desktops read apart", () => {
+  assert.equal(db1Live(Date.parse(DB1.start) - 1), false);
+  assert.equal(db1Live(Date.parse(DB1.start)), true);
+  assert.equal(db1Live(Date.parse(DB1.end)), false);
+  assert.ok(Date.parse(DB1.end) - Date.parse(DB1.start) <= 14 * 864e5);
+  assert.deepEqual([...DB1.arms], ["hold", "bubble"]);
+  assert.equal(db1Id(390), DB1.phone);
+  assert.equal(db1Id(767), DB1.phone);
+  assert.equal(db1Id(768), DB1.desk);
+  assert.equal(db1Id(1920), DB1.desk);
+  assert.equal(BUBBLE.VERSION, "b2");
 });

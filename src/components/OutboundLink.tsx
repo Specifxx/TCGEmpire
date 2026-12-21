@@ -25,6 +25,7 @@ import { hb1Click } from "@/lib/home-box";
 import { cb1Click } from "@/lib/card-box";
 import { bb1Click } from "@/lib/browse-box";
 import { pb1Click } from "@/lib/pb1";
+import { db1Click } from "@/lib/db1";
 import { dfn1Buy } from "@/lib/deal-finder-name";
 import { bxClick } from "@/lib/bx";
 import { tierName } from "@/lib/sealed-rank";
@@ -278,6 +279,7 @@ export function OutboundLink({
     cb1Click(isPaidLink(href));
     bb1Click(isPaidLink(href));
     pb1Click(isPaidLink(href), isTcgHref(href));
+    db1Click(isPaidLink(href), isTcgHref(href));
     dfn1Buy();
     // The click's sealed tier (boxes and cases plan W1, 2026-12-18): "single" for a card, else case / box / bundle / other from the
     // product's name (a wrapper may name it with data-tier), so one query gives case clicks per site.

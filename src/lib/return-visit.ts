@@ -124,4 +124,6 @@ export const ARM_KEYS: Record<string, string> = {
   since: "since-arm",
   tko: "tko-arm",
   pb: "pb1-arm",
+  dbp: "db1p-arm",
+  dbd: "db1d-arm",
 };
