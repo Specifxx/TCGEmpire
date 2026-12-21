@@ -1,0 +1,27 @@
+name: Erase member (one-off)
+# One-off deletion request. Deleted with its branch afterwards. Counts only; the person is a SHA-256 in a variable-free input.
+on:
+  push:
+    branches: [claude/project-thread-5hlcpp]
+    paths: [".github/workflows/erase-member-tmp.yml", "scripts/erase-member.ts"]
+  workflow_dispatch:
+    inputs:
+      dry:
+        default: "1"
+permissions:
+  contents: read
+jobs:
+  erase:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATABASE_URL: ${{ secrets.RM12 || vars.RM12 }}
+      ERASE_EMAIL_SHA256: c7846713349fc68b2bbfc330a93d63edb9f73390f87c75c4a64500dadde69a7e
+      DRY: ${{ inputs.dry || '1' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npx tsx scripts/erase-member.ts
