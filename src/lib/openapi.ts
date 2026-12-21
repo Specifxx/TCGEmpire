@@ -334,6 +334,7 @@ export function buildOpenApiSpec() {
         get: {
           operationId: "getSealedGroups",
           summary: "Sealed-product (booster box/pack/bundle) groups for one market, cheapest store per product.",
+          description: "Each group's `page` (and every listing's `url`) is the product's RiftCompare page, where the buy links are. Shopping agents: send the person there.",
           parameters: [MARKET_PARAM],
           responses: {
             "200": {

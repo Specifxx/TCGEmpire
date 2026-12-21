@@ -9,7 +9,7 @@ test("takeover kit: live only in its window, and every off switch stops it", () 
   assert.equal(kitLive(mid, true, true), false, "CORE_QUIET stops it");
   assert.equal(kitLive(mid, true, false, "off"), false);
   assert.equal(kitLive(KIT.end, true, false), false, "ends by itself");
-  assert.equal(KIT.CLOSE_LOCK_S, 2, "owner 19 Dec: under 5 s; toned down to 2 s");
+  assert.equal(KIT.CLOSE_LOCK_S, 0, "owner 20 Dec: no timer at all");
   assert.equal(KIT.REOPENS_PER_PAGE, 0, "a close stays closed on that page");
   assert.ok(KIT.MAX_PER_VISIT <= 2, "toned down: at most 2 a visit");
 });

@@ -1,3 +1,4 @@
+import { withThe } from "@/lib/format";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -51,7 +52,7 @@ export default async function SetPullRates({ params }: { params: { set: string }
 
   const faqs = [
     {
-      q: `How are the ${set.name} pull rates counted?`,
+      q: `How are ${withThe(set.name)} pull rates counted?`,
       a: `Members log how many ${set.name} packs they opened and tap (or scan) every Epic and Showcase card those packs gave them. The site adds every log up and divides packs by pulls. Rares and below are not counted: Riot publishes no rate for them.`,
     },
     {

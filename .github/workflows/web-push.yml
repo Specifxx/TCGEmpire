@@ -1,0 +1,50 @@
+name: Web push alerts
+
+# The twice-daily web push send for the sister sites (lib/web-push, DECISIONS.md "Web push alerts", 2026-12-21): DexCompare's MSRP
+# and pre-order notifications. The send happens ON VERCEL (/api/cron/web-push), where the VAPID private key lives; this job only calls
+# it with CRON_SECRET, like sister-alerts.yml. DexCompare imports at 08:47 and 20:47 UTC and releases each run; these run after the
+# release has built. A green no-op until VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY are set on Vercel. It answers 500 (and this job fails,
+# and the ops monitor's job check sees it) when a site that has subscribers could not be read.
+
+on:
+  schedule:
+    - cron: "40 15 * * *"
+    - cron: "10 22 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: decide and count, send and write nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-push
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Run the web push send on Vercel
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          DRY: ${{ inputs.dry_run && '1' || '0' }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "::error::CRON_SECRET is not set as an Actions secret."
+            exit 1
+          fi
+          code=$(curl -sS --max-time 150 -o response.json -w "%{http_code}" -X POST \
+            "https://riftcompare.com/api/cron/web-push?dry=$DRY" -H "Authorization: Bearer $CRON_SECRET")
+          echo "HTTP $code"
+          cat response.json
+          echo
+          if [ "$code" = "404" ]; then
+            echo "::warning::The route is not deployed yet; it ships with the next daily release."
+            exit 0
+          fi
+          [ "$code" = "200" ] || { echo "::error::Web push send failed (HTTP $code)"; exit 1; }

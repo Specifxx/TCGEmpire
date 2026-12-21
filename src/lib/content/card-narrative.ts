@@ -1,4 +1,4 @@
-import { formatMoney } from "@/lib/format";
+import { formatMoney, withThe } from "@/lib/format";
 import { shortCardName } from "@/lib/card-name";
 // From the dependency-free module, NOT lib/price-history (which re-exports it):
 // this file is reachable from a client bundle (lib/box-ev.ts → BoxEvCalculator),
@@ -413,7 +413,7 @@ function identity(c: NarrativeInput): string {
   if (c.isPromo) {
     return (
       `${queryName} is a promotional printing of ${c.name}. It shares collector number ${c.collectorNumber} with ` +
-      `the ${c.setName} original but is a separate product that trades at its own price. ` +
+      `${withThe(c.setName)} original but is a separate product that trades at its own price. ` +
       `${typedDomainClause}${stats.length ? ` and costs ${stats.join(", with ")}` : ""}.`
     );
   }

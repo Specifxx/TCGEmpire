@@ -278,6 +278,20 @@ export function ebayDomain(country: string): string {
 // such approval, so the eBay links in our emails (graded-watch lows, auction
 // digests) go out plain. Remove this call from the emails once EPN approves.
 const EPN_PARAMS = ["mkevt", "mkcid", "mkrid", "campid", "customid", "toolid", "siteid", "mkgroupid", "_trkparms"];
+/**
+ * Where an email's eBay button goes (2026-12-19, owner: "I don't want any leakage"). A plain eBay link earns nothing and
+ * a tagged one in an email needs EPN's messaging approval, so the button opens OUR page for that card, where the eBay
+ * row carries our tag and the click is a visitor's own (the 18 Dec rule: links outside our pages open our page).
+ * Any other store's link (already affiliate-wrapped by the alert run) is kept.
+ */
+export function emailBuyUrl(url: string, ourPage: string): string {
+  try {
+    return /(?:^|\.)ebay\./i.test(new URL(url).hostname) ? ourPage : url;
+  } catch {
+    return ourPage;
+  }
+}
+
 export function plainEbayUrl(url: string): string {
   try {
     const u = new URL(url);

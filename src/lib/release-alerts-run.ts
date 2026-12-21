@@ -3,13 +3,19 @@ import { setByCode, isPreorderSetCode } from "./constants";
 import { preorderRouteForSet } from "./release-calendar";
 import { priceField, type Country } from "./country";
 import { cardHref } from "./card-url";
-import { getPreorderGroups } from "./sealed-import";
-import { offerStock, soldOutEverywhere } from "./sealed-offers";
+import { getPreorderGroups, getSealedGroups } from "./sealed-import";
+import { headlineOffer, offerStock, soldOutEverywhere } from "./sealed-offers";
 import { emailShell, sendEmail } from "./email";
+import { isRealSealedStore } from "./sealed-watch";
 import {
   RELEASE_ALERT_SEND_CAP,
   buildReleaseEmail,
   groupByEmail,
+  launchStockFact,
+  msrpSignupOpen,
+  MSRP_SCOPE,
+  type LaunchProduct,
+  type MsrpNotice,
   releaseCounterKey,
   releaseOneClickUrl,
   renderReleaseEmailHtml,
@@ -34,15 +40,21 @@ export interface ReleaseRunSummary {
   failed: number;
   held: number;
   restocked: Record<string, string[]>;
+  /** "In stock under MSRP" (scope msrp) emails sent this run, and per-market facts found. */
+  msrpSent: number;
+  msrpMarkets: string[];
 }
 
 export async function runReleaseAlerts(setCode: string, opts: { dryRun?: boolean } = {}): Promise<ReleaseRunSummary> {
   const set = setByCode(setCode);
-  const summary: ReleaseRunSummary = { setCode, pending: 0, sent: 0, failed: 0, held: 0, restocked: {} };
+  const summary: ReleaseRunSummary = { setCode, pending: 0, sent: 0, failed: 0, held: 0, restocked: {}, msrpSent: 0, msrpMarkets: [] };
   if (!set) return summary;
 
+  // The launch-stock pass (scope "msrp") first: its own rows, its own email.
+  const msrpBudget = await runMsrpAlerts(setCode, summary, opts);
+
   const rows: ReleaseAlertRow[] = await prisma.setReleaseAlert.findMany({
-    where: { setCode, OR: [{ singlesNotifiedAt: null }, { restockNotifiedAt: null }] },
+    where: { setCode, scope: { not: MSRP_SCOPE }, OR: [{ singlesNotifiedAt: null }, { restockNotifiedAt: null }] },
     select: { id: true, email: true, scope: true, market: true, unsubToken: true, singlesNotifiedAt: true, restockNotifiedAt: true },
     orderBy: { createdAt: "asc" },
     take: 5000,
@@ -123,7 +135,7 @@ export async function runReleaseAlerts(setCode: string, opts: { dryRun?: boolean
   // /legacy-preorders), so a restock email never names another set's page.
   // A set without a hand-built page has the automatic /preorders/<slug> (2026-11-02).
   const preordersPath = preorderRouteForSet(setCode) ?? setPath;
-  let budget = RELEASE_ALERT_SEND_CAP;
+  let budget = msrpBudget;
   for (const [email, own] of groupByEmail(live)) {
     const notices: (SinglesNotice | RestockNotice)[] = [];
     const singlesRows = own.filter((r) => singles.has(r.id));
@@ -167,4 +179,77 @@ export async function runReleaseAlerts(setCode: string, opts: { dryRun?: boolean
     }
   }
   return summary;
+}
+
+// ── Launch stock: "tell me when it's in stock under MSRP" (scope "msrp") ─────
+// After the street date only, for MSRP_ALERT_WINDOW_DAYS. One email per row,
+// ever. Reads the set's released sealed groups per market (getSealedGroups,
+// self-cached, never wrapped: tests/nested-cache.test.ts) and the published
+// MSRP lib/msrp.ts gives each product (the set's own prices first). Returns the
+// send budget left for the singles/restock pass.
+async function runMsrpAlerts(setCode: string, summary: ReleaseRunSummary, opts: { dryRun?: boolean }): Promise<number> {
+  let budget = RELEASE_ALERT_SEND_CAP;
+  const set = setByCode(setCode);
+  if (!set || isPreorderSetCode(setCode) || !msrpSignupOpen(set)) return budget;
+  const rows = await prisma.setReleaseAlert.findMany({
+    where: { setCode, scope: MSRP_SCOPE, msrpNotifiedAt: null },
+    select: { id: true, email: true, market: true, unsubToken: true },
+    orderBy: { createdAt: "asc" },
+    take: 5000,
+  });
+  if (!rows.length) return budget;
+  summary.pending += rows.length;
+  const muted = new Set(
+    (await prisma.alertMute.findMany({ where: { email: { in: [...new Set(rows.map((r) => r.email))] } }, select: { email: true } })).map(
+      (m) => m.email,
+    ),
+  );
+  const live = rows.filter((r) => !muted.has(r.email));
+  const facts = new Map<Country, MsrpNotice>();
+  for (const m of [...new Set(live.map((r) => r.market))] as Country[]) {
+    const groups = (await getSealedGroups(m).catch(() => [])).filter((g) => g.setCode === setCode);
+    const products: LaunchProduct[] = groups.map((g) => {
+      // Real stores only: never an eBay row or TCGplayer's market-price reference.
+      const open = headlineOffer(g.listings.filter((l) => isRealSealedStore(l.retailer)));
+      return {
+        name: g.name,
+        productType: g.productType,
+        priceCents: open?.priceCents ?? null,
+        storeName: open?.retailerName ?? null,
+        msrpCents: g.msrpCents,
+      };
+    });
+    const fact = launchStockFact(m, products);
+    if (fact) {
+      facts.set(m, fact);
+      summary.msrpMarkets.push(m);
+    }
+  }
+  const boardPath = preorderRouteForSet(setCode) ?? `/sets/${set.slug}`;
+  for (const [email, own] of groupByEmail(live)) {
+    const fact = facts.get(own[0].market as Country);
+    if (!fact) continue;
+    if (budget <= 0) {
+      summary.held++;
+      continue;
+    }
+    budget--;
+    if (opts.dryRun) {
+      summary.msrpSent++;
+      continue;
+    }
+    const token = own[0].unsubToken;
+    const built = buildReleaseEmail(set.name, `/sets/${set.slug}`, [fact], boardPath);
+    const ok = await sendEmail(email, built.subject, renderReleaseEmailHtml(built, token, emailShell), {
+      text: renderReleaseEmailText(built, token),
+      headers: { "List-Unsubscribe": `<${releaseOneClickUrl(token)}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
+    });
+    if (!ok) {
+      summary.failed++;
+      continue;
+    }
+    summary.msrpSent++;
+    await prisma.setReleaseAlert.updateMany({ where: { id: { in: own.map((r) => r.id) } }, data: { msrpNotifiedAt: new Date() } });
+  }
+  return budget;
 }

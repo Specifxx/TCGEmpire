@@ -1,9 +1,11 @@
 import { getSealedGroups } from "@/lib/sealed-import";
 import { COUNTRIES, DEFAULT_COUNTRY, type Country } from "@/lib/country";
+import { publicSealedGroups } from "@/lib/public-sealed";
 
 // Public sealed-product groups (booster boxes, packs, bundles, ...) for one
 // market — thin serialization of the same getSealedGroups() the /sealed page
-// itself renders from.
+// itself renders from. Every link in it opens OUR product page, never a bare
+// store link (lib/public-sealed.ts, 19 Dec 2026).
 export const revalidate = 21600;
 
 function parseMarket(v: string | null): Country {
@@ -20,7 +22,7 @@ export async function GET(req: Request) {
       market,
       currency: COUNTRIES[market].currency,
       generatedAt: new Date().toISOString(),
-      groups,
+      groups: publicSealedGroups(groups),
     },
     {
       headers: {

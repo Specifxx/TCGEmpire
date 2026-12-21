@@ -10,7 +10,10 @@ import { DomainBadge, RarityBadge, VariantBadge, OvernumberedBadge, PromoBadge, 
 import { PriceWatchButton } from "./PriceWatchButton";
 import { BanNotice } from "./BanNotice";
 import { isFallbackRetailer, displayRarity, isUltimate, isOvernumbered, isSignature, isCrystalRose, normaliseCondition, CONDITIONS, cardmarketRetailerFor, hasNoRetailChannel, isPreorderSetCode } from "@/lib/constants";
-import { COUNTRIES } from "@/lib/country";
+import { COUNTRIES, INTL_ENABLED } from "@/lib/country";
+import { quickOffer } from "@/lib/quick-offer";
+import { loadQuickPrices } from "@/lib/quick-prices";
+import { QuickOfferBox } from "./QuickOfferBox";
 import { tcgReferenceRows } from "@/lib/tcg-reference";
 import { TcgMarketPrice } from "./TcgMarketPrice";
 import { CardmarketPrice } from "./CardmarketPrice";
@@ -189,6 +192,10 @@ function QuickViewModal({
   providers: ("google" | "discord")[];
 }) {
   const [prices, setPrices] = useState<RetailerPrice[] | null>(null);
+  // A failed price request (HTTP error, bad body, timeout, network) is its own state, never "nothing in stock"
+  // (lib/quick-prices.ts). `attempt` bumps on Retry.
+  const [priceError, setPriceError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [adListings, setAdListings] = useState<AdListing[]>([]);
   const [graded, setGraded] = useState<GradedRow[]>([]);
   const [ebayCheckedAt, setEbayCheckedAt] = useState<string | null>(null);
@@ -243,20 +250,46 @@ function QuickViewModal({
     }
   }
 
+  // Record the view (popularity signal) — fire-and-forget, once per card per
+  // day in this browser (lib/card-views.ts): re-opening the same card, or
+  // opening it from a search pick that already counted, does not count again.
+  // The modal is keyed by card id, so this runs once per card.
+  useEffect(() => {
+    sendCardView(card.slug ?? card.id, "view", card.id);
+  }, [card.id, card.slug]);
+
+  // The listings. With intl on, /api/card returns every market and the rows are filtered by country below, so a market
+  // switch re-filters instead of re-fetching; with intl off the server answers for the visitor's own market, so the
+  // market is part of the request's identity. A failure is shown as a failure with a retry (never as "nothing in
+  // stock"), a hung request is cut after 12 s, and a superseded request is aborted and ignored.
+  const priceMarket = INTL_ENABLED ? "" : country;
+  useEffect(() => {
+    const controller = new AbortController();
+    const ref = card.slug ?? card.id;
+    setPriceError(false);
+    setPrices(null);
+    loadQuickPrices<RetailerPrice, AdListing, GradedRow>(`/api/card/${ref}`, { signal: controller.signal }).then((res) => {
+      if (controller.signal.aborted) return;
+      if (!res.ok) {
+        setPriceError(true);
+        return;
+      }
+      const d = res.data;
+      setPrices(d.retailerPrices);
+      setAdListings(d.ebayAdListings);
+      setGraded(d.ebayGradedListings);
+      setEbayCheckedAt(d.ebayCheckedAt);
+      setFetchRows(d.fetchRows);
+    });
+    return () => controller.abort();
+  }, [card.id, card.slug, attempt, priceMarket]);
+
   useEffect(() => {
     let alive = true;
     const ref = card.slug ?? card.id;
     // A different card (or market) is a different tab question; the previous
     // card's pick must not carry over.
     setEbayTab(null);
-    // Record the view (popularity signal) — fire-and-forget, once per card per
-    // day in this browser (lib/card-views.ts): re-opening the same card, or
-    // opening it from a search pick that already counted, does not count again.
-    sendCardView(ref, "view", card.id);
-    fetch(`/api/card/${ref}`)
-      .then((r) => r.json())
-      .then((d) => { if (alive) { setPrices(d.retailerPrices ?? []); setAdListings(d.ebayAdListings ?? []); setGraded(d.ebayGradedListings ?? []); setEbayCheckedAt(d.ebayCheckedAt ?? null); setFetchRows(d.fetchRows ?? null); } })
-      .catch(() => { if (alive) setPrices([]); });
     // Region-specific price history (its own currency), keyed by URL for clean caching.
     fetch(`/api/card/${ref}/history?country=${country}`)
       .then((r) => r.json())
@@ -274,7 +307,7 @@ function QuickViewModal({
     return () => {
       alive = false;
     };
-  }, [card, country]);
+  }, [card.id, card.slug, country]);
 
   // Rank by ITEM price — the cheapest card price is the "lowest price". Known postage
   // (eBay) is shown for transparency but must not change which listing is cheapest;
@@ -303,6 +336,9 @@ function QuickViewModal({
   // even when no other store has stock, so this popup must too (owner, 2026-11-16: Defy in Australia said "nothing in
   // stock" beside a page that showed Fetch).
   const fetchHere = country === "AU" && fetchRows ? fetchRows.rows : [];
+  // The headline's offer: the lowest item price among the same rows the comparison lists, Fetch included in Australia
+  // (lib/quick-offer.ts), linked through the same affiliate URL as its own row.
+  const offer = priceError ? null : quickOffer(inStock, fetchHere, (u) => affiliateUrl(u, "fetchtcg", href));
   const fetchLis = fetchHere.map((r) => { const fhref = affiliateUrl(r.url, "fetchtcg", href); return (
                     <li key={`fetchtcg-${r.finish}`} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2 md:flex-nowrap">
                       <div className="min-w-0 flex-1">
@@ -459,7 +495,7 @@ function QuickViewModal({
           {/* Card image — shows instantly from the tile data. Capped on phones so the
               price comparison sits closer to the top (less scrolling on mobile). */}
           <div className="bg-ink-950/40 p-4">
-            <CardImage card={card} full sizes="(max-width: 640px) 190px, 320px" className="mx-auto aspect-[5/7] w-full max-w-[190px] sm:max-w-none" />
+            <CardImage card={card} full sizes="(max-width: 640px) 132px, 320px" className="mx-auto aspect-[5/7] w-full max-w-[132px] sm:max-w-none" />
             {/* Plain anchor = a real navigation to the full page (the URL is already
                 /card/slug via history, so this loads the full server-rendered page). */}
             <a href={href} data-quickview-fullpage className="btn-primary mt-3 flex min-h-11 w-full justify-center text-sm">
@@ -509,6 +545,16 @@ function QuickViewModal({
                 "nothing in stock"), the history's newest recorded day for this
                 market. Muted, never the accent, labelled in words. */}
             {(() => {
+              if (priceError) return (
+                <div role="alert" className="mt-3 rounded-lg bg-ink-950/50 p-3 text-sm text-slate-300">
+                  <p>Couldn’t load store prices just now.</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <button type="button" className="btn-ghost min-h-11 text-sm" onClick={() => setAttempt((n) => n + 1)}>Retry</button>
+                    <a href={href} data-quickview-fullpage className="btn-ghost min-h-11 text-sm">Open the full card page →</a>
+                  </div>
+                </div>
+              );
+              if (offer) return <QuickOfferBox offer={offer} country={country} cardId={card.id} cardName={cardDisplayName(card.name, card)} fmt={fmt} />;
               const known =
                 lowest == null && !hasAnyMarketPrice(card) && prices != null && recorded?.country === country
                   ? lastKnownPrice({ slotIsEmpty: true, rows: prices, recorded: recorded.price })
@@ -608,16 +654,16 @@ function QuickViewModal({
                 and not a never-at-retail printing that no store will ever list.
                 `pending` holds the row's skeleton until the prices arrive, so it
                 renders once, with the notice that will actually fire. */}
-            <PriceDropAlertCta
+            {!priceError && <PriceDropAlertCta
               compact
               placement="quickview_alert"
               cardId={card.id}
               cardPath={href}
               providers={providers}
-              unpriced={prices !== null && inStock.length === 0 && !hasNoRetailChannel(card.setCode)}
+              unpriced={prices !== null && inStock.length === 0 && fetchHere.length === 0 && !hasNoRetailChannel(card.setCode)}
               preorder={isPreorderSetCode(card.setCode)}
               pending={prices === null}
-            />
+            />}
 
             {/* Add to collection — track & value your whole collection in your profile */}
             <div className="mt-3 flex items-center gap-2">
@@ -663,7 +709,11 @@ function QuickViewModal({
 
             <div className="mt-4">
               <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-400">Price comparison</div>
-              {prices === null ? (
+              {priceError ? (
+                <div className="py-4 text-sm text-slate-500">
+                  <a href={href} data-quickview-fullpage className="btn-ghost min-h-11 text-sm">See every store on the full card page →</a>
+                </div>
+              ) : prices === null ? (
                 <div className="flex items-center gap-2 py-6 text-sm text-slate-500">
                   <Spinner size="sm" />
                   Loading live prices…

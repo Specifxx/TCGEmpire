@@ -479,6 +479,8 @@ export const JOBS: { file: string; title: string; staleH: number; scheduledSince
   // Daily (2026-11-02): the sister sites' price alerts (lib/sister-alerts). Fails when a site
   // that has alerts could not be checked, so a broken feed shows here.
   { file: "sister-alerts.yml", title: "Sister-site price alerts job", staleH: 36 },
+  // Twice a day (2026-12-21): web push notifications for DexCompare's MSRP and pre-order pages (lib/web-push). Fails when the site's feed cannot be read.
+  { file: "web-push.yml", title: "Web push alerts job", staleH: 36, scheduledSince: "2026-12-22T00:00:00Z" },
   // Daily (2026-12-09): Store spotlight numbers and next-four-weeks offers (lib/sister-ads/server.ts).
   { file: "spotlight-lifecycle.yml", title: "Store spotlight renewals job", staleH: 36, scheduledSince: "2026-12-10T00:00:00Z" },
   // Daily (2026-11-03): registers the Discord bot's commands and finishes its setup; a green no-op until its secrets exist.
@@ -495,6 +497,8 @@ export const JOBS: { file: string; title: string; staleH: number; scheduledSince
   { file: "store-vetting.yml", title: "Store vetting job (weekly)", staleH: 200 },
   // Weekly (2026-11-08): every site's outbound links; red when a tag is lost (lib/affiliate-gaps.ts).
   { file: "affiliate-gap-audit.yml", title: "Affiliate gap audit (weekly)", staleH: 200, scheduledSince: "2026-11-08T12:00:00Z" },
+  // Weekly (2026-12-19, owner: no leakage): every live site in a real browser, five markets; red on any untagged buy link.
+  { file: "affiliate-leak-audit.yml", title: "Affiliate leak audit (weekly)", staleH: 200, scheduledSince: "2026-12-20T19:47:00Z" },
   // After each production deploy (2026-11-13): the template SEO check against the live site
   // (seo-preview-gate.yml). Its runs belong to Vercel's bot, so GitHub emails nobody when one
   // fails: this row is how a failed gate is heard. Not on a clock of its own: it follows the
@@ -1249,6 +1253,18 @@ export interface SiteSelfReport {
   missingEnv: string[];
   /** The earnings dashboard's sources (/admin/earnings): status only, never a value. Absent on an older site. */
   earnings?: { key: string; status: "ok" | "not-configured" | "error"; detail?: string }[];
+  /** Vercel Web Analytics API budget (lib/analytics/vercel-budget.ts): this hour's queries and the last 429. Absent on an older site. */
+  analytics?: { used: number; budget: number; blockedUntil: string | null; last429At: string | null };
+}
+
+/** A 429 in the last six hours is RED (the dashboards go blank); this hour past 80% of the budget is a warning. Pure, for the tests. */
+export function analyticsBudgetSeverity(a: NonNullable<SiteSelfReport["analytics"]>, now: number): { severity: "ok" | "warn" | "crit"; summary: string } {
+  const recent429 = a.last429At && now - Date.parse(a.last429At) < 6 * 3600_000;
+  if (a.blockedUntil || recent429) {
+    return { severity: "crit", summary: `Vercel answered 429 (rate limited) at ${a.last429At?.slice(11, 16) ?? "?"} UTC${a.blockedUntil ? `; analytics reads paused until ${a.blockedUntil.slice(11, 16)} UTC` : ""}. ${a.used}/${a.budget} queries this hour.` };
+  }
+  if (a.used > a.budget * 0.8) return { severity: "warn", summary: `${a.used} of ${a.budget} Web Analytics queries used this hour.` };
+  return { severity: "ok", summary: `${a.used} of ${a.budget} Web Analytics queries used this hour; no 429 in six hours.` };
 }
 
 export async function siteSelfChecks(d: OpsDeps): Promise<CheckResult[]> {
@@ -1309,6 +1325,22 @@ export async function siteSelfChecks(d: OpsDeps): Promise<CheckResult[]> {
       action: rep.missingEnv.length ? `Add ${rep.missingEnv.join(", ")} to Vercel → Settings → Environment Variables (Production), then redeploy. Or tell Claude what is missing.` : undefined,
     }),
   );
+  if (rep.analytics) {
+    const a = analyticsBudgetSeverity(rep.analytics, Date.now());
+    out.push(
+      result(d, {
+        id: "analytics:vercel-budget",
+        area: "site",
+        title: "Vercel analytics API budget",
+        severity: a.severity,
+        summary: a.summary,
+        action:
+          a.severity === "crit"
+            ? "Something read Vercel Web Analytics past its hourly limit. Look for a workflow or reader calling Vercel's Web Analytics API outside lib/analytics/vercel.ts (a branch read-only script, say) and stop it; the dashboards show their stored copies meanwhile. Or tell Claude: \"analytics is rate limited again\"."
+            : undefined,
+      }),
+    );
+  }
   // The earnings dashboard's reporting APIs (2026-10-24): a source that is set up
   // but failing is a warning; one not set up yet is only noted.
   if (rep.earnings) {

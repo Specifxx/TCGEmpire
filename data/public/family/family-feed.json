@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-19T00:04:43.298Z",
+ "generatedAt": "2026-12-20T23:23:54.350Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -158,7 +158,7 @@
    "currency": "CAD",
    "store": "Let's Play! Cards and Games",
    "image": "https://cdn.shopify.com/s/files/1/0327/1016/4618/files/raw_6d171276-5129-4dca-8c31-f68a469fb880.png?v=1770835313",
-   "refCents": 4149,
+   "refCents": 4180,
    "refLabel": "median store price",
    "savingPct": 45
   },
@@ -266,7 +266,7 @@
    "currency": "EUR",
    "store": "La Gilda di Busto",
    "image": "https://cdn.shopify.com/s/files/1/0663/5736/2928/files/booster_display_24x_cd443aa4-5b6b-4fff-8ac0-9b548566178f.png?v=1744471069",
-   "refCents": 24995,
+   "refCents": 24997,
    "refLabel": "median store price",
    "savingPct": 40
   },
@@ -280,7 +280,7 @@
    "currency": "EUR",
    "store": "SpellNexus",
    "image": "https://cdn.shopify.com/s/files/1/1048/0061/6789/files/RiftboundUnleashedChampionDeckViEnglish.png?v=1795695922",
-   "refCents": 2295,
+   "refCents": 2299,
    "refLabel": "median store price",
    "savingPct": 39
   },
@@ -346,7 +346,7 @@
    "region": "SG",
    "title": "Riftbound Legacy Booster Box",
    "url": "https://riftcompare.com/legacy-preorders",
-   "cents": 20000,
+   "cents": 18000,
    "currency": "SGD",
    "store": "Brints Collectibles",
    "image": "https://cdn.shopify.com/s/files/1/0795/3648/8727/files/riftbound-legacy-booster-display.webp?v=1793017491",
@@ -438,13 +438,13 @@
    "region": "UK",
    "title": "Riftbound Vendetta Showdown Decks",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Vendetta%20Showdown%20Decks",
-   "cents": 1800,
+   "cents": 1999,
    "currency": "GBP",
-   "store": "Mox in the Hole",
-   "image": "https://cdn.shopify.com/s/files/1/0550/7248/9648/files/888360.png?v=1785491167",
-   "refCents": 2900,
+   "store": "Topaz Cards",
+   "image": "https://static1.squarespace.com/static/68dadc42bea8106d8005c8d1/68dadf39d876c342feea6c5c/69bfc85857b74522852cc5f8/1793889822673/",
+   "refCents": 3150,
    "refLabel": "median store price",
-   "savingPct": 38
+   "savingPct": 37
   },
   {
    "kind": "deal",
@@ -456,7 +456,7 @@
    "currency": "GBP",
    "store": "Living Realms",
    "image": "https://cdn.shopify.com/s/files/1/0949/0907/1697/files/CopyofProductshot1080x1080-2026-08-26T143454.159.png?v=1787750895",
-   "refCents": 3000,
+   "refCents": 2974,
    "refLabel": "median store price",
    "savingPct": 33
   },
@@ -478,20 +478,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "UK",
-   "title": "Riftbound Radiance Booster Box",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Booster%20Box",
-   "cents": 7500,
-   "currency": "GBP",
-   "store": "Roll N Play",
-   "image": "https://cdn.shopify.com/s/files/1/0909/8297/3773/files/lol_riftbound-s5-render-boosterbox-front.png?v=1790750195",
-   "refCents": 10500,
-   "refLabel": "median store price",
-   "savingPct": 29
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
    "title": "Riftbound Unleashed Champion Deck (Vi)",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Unleashed%20Champion%20Deck%20(Vi)",
    "cents": 1495,
@@ -503,15 +489,29 @@
    "savingPct": 25
   },
   {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "UK",
+   "title": "Riftbound Radiance Booster Box",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Booster%20Box",
+   "cents": 7500,
+   "currency": "GBP",
+   "store": "Roll N Play",
+   "image": "https://cdn.shopify.com/s/files/1/0909/8297/3773/files/lol_riftbound-s5-render-boosterbox-front.png?v=1790750195",
+   "refCents": 9999,
+   "refLabel": "median store price",
+   "savingPct": 25
+  },
+  {
    "kind": "preorder",
    "cluster": "cards",
    "region": "US",
    "title": "Riftbound Legacy Booster Box",
    "url": "https://riftcompare.com/legacy-preorders",
-   "cents": 11999,
+   "cents": 12999,
    "currency": "USD",
-   "store": "VGMX",
-   "image": "https://cdn.shopify.com/s/files/1/0730/0163/2058/files/RB06BD01.jpg?v=1795820434",
+   "store": "The Castle Games",
+   "image": "https://cdn.shopify.com/s/files/1/0535/3481/8457/files/1000014019.jpg?v=1792875571",
    "releaseDate": "2027-01-29"
   },
   {
@@ -520,10 +520,10 @@
    "region": "US",
    "title": "Riftbound The Reckoning Booster Box",
    "url": "https://riftcompare.com/the-reckoning-preorders",
-   "cents": 13499,
+   "cents": 12500,
    "currency": "USD",
-   "store": "Many Realms",
-   "image": "https://cdn.shopify.com/s/files/1/0680/9947/3574/files/reckoning-small_7b2066a7-716a-4393-b521-ca1a4164a9ee.webp?v=1793896059",
+   "store": "Hobbiesville",
+   "image": "https://cdn.shopify.com/s/files/1/0261/9795/0486/files/DISOUNT_InstagramPost_-2026-10-03T170521.853.png?v=1791061526",
    "releaseDate": "2027-04-30"
   },
   {

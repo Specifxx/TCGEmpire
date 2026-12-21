@@ -103,6 +103,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // OP Compare's sealed buy test (OpCompare #377, 2026-12-08): a large buy button vs Watch as the main action on sealed pages.
   // Read from 15 Dec, not 8 Dec: until OP's 14 Dec release its "seen" was sent before Vercel Analytics existed and mostly dropped,
   // while the clicks were counted, so the first week's rates are not rates (OpCompare DECISIONS.md, 2026-12-11).
+  // op-meta (owner, 2026-12-21: tournament decks, OpCompare lib/meta-decks.ts): the "This week's tournament decks" strip on /decks
+  // and /deck for 80% of browsers vs a 20% holdout (small, the owner dislikes half-and-half; kept so the cut rule can see harm).
+  { id: "op-meta", area: "growth", what: 'OP "This week\'s tournament decks" strip on /decks and /deck (on, 80%) vs none (off, 20%)', sites: ["oc"], event: "op_meta", kit: false, arms: ["off", "on"], seen: "seen", goals: ["buy", "paid", "cart"], guard: "paid", from: "2026-12-21", to: "2027-01-17", sequential: true },
   { id: "op-sealed-buy", area: "growth", what: "OP sealed page: a large buy button (buy) vs Watch as the main action (watch)", sites: ["oc"], event: "sealed_buy", kit: false, arms: ["watch", "buy"], seen: "seen", goals: ["paid", "store"], from: "2026-12-15", to: "2026-12-27" },
   // q1 (owner, 2026-12-14: "paid links in the most subtle of areas"; mtgcompare lib/xp.ts, components/QuietLinks.tsx): quiet paid text
   // links on MTG product pages (jump-link chip, Quick facts line, About sentence) vs the holdout. The first sequential test.
@@ -142,10 +145,12 @@ export const EXPERIMENTS: readonly Experiment[] = [
   { id: "wt1", area: "growth", what: "winter look site-wide: ice/midnight-blue surfaces, light snowfall, Penny in winter gear (on) vs today's look (off)", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["buy", "deep", "signup", "back"], from: "2026-12-18", to: "2026-12-31", sequential: true },
   // f1 (Dex/MTG lib/xp.ts, components/EbayStrip.tsx; owner 17 Dec: ~80% of buy clicks to eBay/TCGplayer/Amazon): every price list shows
   // the paid rows, the cheapest store, then "Compare N more stores" (fold) vs today's list (off). Paid clicks are the money; buy guards.
-  { id: "f1", area: "revenue", what: 'price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy", "tcg", "ebay"], guard: "buy", from: "2026-12-18", to: "2026-12-31", sequential: true },
+  { id: "f1", area: "revenue", what: 'price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy", "tcg", "ebay"], guard: "buy", from: "2026-12-18", to: "2026-12-20", sequential: true },
   // OP Compare's twin of f1 (OpCompare #435, lib/fold-test.ts): its own coin `f1-arm`, one event `op_f1` k = "<arm>:<stage>". OP
   // releases weekly, so it goes live Mon 21 Dec.
-  { id: "op-f1", area: "revenue", what: 'OP price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["oc"], event: "op_f1", kit: false, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy"], guard: "buy", from: "2026-12-21", to: "2026-12-31", sequential: true },
+  // f1, op-f1 and rc-f1 ENDED 20 Dec 06:00Z (owner: a comparison site must show every store, not only eBay and TCGplayer;
+  // the fold hid all but the cheapest store). op-f1 never started; its boot ends before its start.
+  { id: "op-f1", area: "revenue", what: 'OP price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["oc"], event: "op_f1", kit: false, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy"], guard: "buy", from: "2026-12-21", to: "2026-12-21", sequential: true },
   // hb1, the box-first home (owner, 2026-12-17; lib/home-box-boot.ts): RiftCompare's home with a shelf of booster boxes and cases
   // (pre-orders, then newest sets first) under the hero vs today's home. Coin `hb1-arm`, one event `home_box` k = "<arm>:<stage>";
   // seen = a visit that drew the home, buy/paid = that visit's first buy and paid click anywhere, nav = it went on to another page.
@@ -173,7 +178,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // RiftCompare's f1 (TCGEmpire #1061, lib/fold-test.ts) had no line here and no countable events until the 17 Dec audit: one event
   // `rift_f1` k = "<arm>:<stage>", seen once a visit, then the visit's first buy and first paid click. Counted from the release that
   // carries it (18 Dec).
-  { id: "rc-f1", area: "revenue", what: 'Rift price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["rc"], event: "rift_f1", kit: false, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy"], guard: "buy", from: "2026-12-18", to: "2026-12-31", sequential: true },
+  { id: "rc-f1", area: "revenue", what: 'Rift price lists: paid rows + cheapest store, other stores behind "Compare N more" (fold) vs today (off)', sites: ["rc"], event: "rift_f1", kit: false, arms: ["off", "fold"], seen: "seen", goals: ["paid", "buy"], guard: "buy", from: "2026-12-18", to: "2026-12-20", sequential: true },
   // th1, the default theme (owner, 2026-12-18: "the default theme for … our compare sites except for TCG prices should be dark theme.
   // Actually, we should do some A/B testing on the theme … see which themes are better for users"; DexCompare, MTG Compare and TCG Prices
   // lib/xp.ts th1, lib/theme.ts). Only browsers with no saved theme of their own when they first met the test are drawn and counted;
@@ -202,6 +207,40 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // the paid rows, "Case of 6: $X at TCGplayer (≈ $Y a box)" with its buy button (line) vs today (off, the 17 Dec case link stays).
   // Starts 2 Jan, after f1 and k1 end on 31 Dec. Paid clicks decide, buy guards, case clicks are the second metric.
   { id: "cm1", area: "revenue", what: 'box price lists + quick views: "Case of N: $X at TCGplayer (≈ $Y a box)" line under the paid rows (line) vs today (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "line"], seen: "seen", goals: ["paid", "buy", "tcg"], guard: "buy", from: "2027-01-02", to: "2027-01-15", sequential: true },
+  // pb1, the deals bubble against the pop-up on PHONES (owner, 2026-12-19: "a little bubble in the bottom left ... TCG player deals ...
+  // the three dots and then dismiss ... it's either the pop-up ads or that ... do it on our flagship websites"; lib/deals-bubble.ts,
+  // the same file on all four sites). A phone the takeover's holdout did not take is dealt "popup" (the toned-down k3 takeover, the
+  // control) or "bubble" (no pop-up; a bottom-left "TCGplayer deals" pill from the visit's 2nd page that opens a sheet of TCGplayer's
+  // sealed deals, ⋮ to hide it). Exposure: the visit's 2nd page on a phone (the first page either format may use). Paid clicks decide
+  // (the money), buy guards (the pop-up took about a third of other buy clicks on Dex), deep (a 3rd page) and back (a later day within
+  // 14 days, read 16 Jan) are the retention answer: a bubble that holds paid clicks level and raises back or deep is the "less
+  // intrusive and still works" result the owner asked about, called by hand from these numbers even when paid alone is a tie. Kit
+  // sites pooled (Dex, MTG, TCG Prices: xp pb1); RiftCompare's twin event `rift_pb1` (lib/pb1.ts). How the bubble is used: event
+  // `bubble` {k: shown|open|click|close|dismiss}.
+  { id: "pb1", area: "revenue", what: "phones: deals bubble bottom-left (bubble) vs the toned-down pop-up (popup)", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["popup", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-20", to: "2026-12-20", sequential: true }, // ended 20 Dec (owner: pop-ups off, no control arm)
+  { id: "rc-pb1", area: "revenue", what: "Rift phones: deals bubble bottom-left (bubble) vs the toned-down pop-up (popup)", sites: ["rc"], event: "rift_pb1", kit: false, arms: ["popup", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-20", to: "2026-12-20", sequential: true }, // ended 20 Dec (owner: pop-ups off, no control arm)
+  // db1, the deals bubble ON ITS OWN, phones and desktop (owner, 2026-12-21, the day after every pop-up was switched off: "Yes let's do
+  // that and we can also have something similar on the desktops websites"; lib/deals-bubble.ts, the same file on all four sites). No
+  // pop-up runs, so the bubble is read against nothing: "hold" (the control, no bubble) or "bubble" (from the visit's 2nd page a
+  // bottom-left "TCGplayer deals" pill; a phone opens a sheet, a desktop a small panel above the pill with no backdrop). A coin per
+  // device: db1p (under 768px) and db1d (768px up) are separate lines. Exposure: the visit's 2nd page on an allowed path, both arms.
+  // Paid clicks decide, buy guards (the pop-ups moved money rather than adding it, 20 Dec read), deep and back say whether it costs
+  // visits. Ship rule: paid up with buy, deep and back not down, else the bubble goes. Kit sites pooled (Dex, MTG, TCG Prices: xp
+  // db1p/db1d); RiftCompare's twin events `rift_db1p` / `rift_db1d` (lib/db1.ts). Use: event `bubble` {k} (v ends ":desk" on a desktop open).
+  { id: "db1p", area: "revenue", what: "phones: deals bubble bottom-left (bubble) vs nothing (hold), no pop-ups", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["hold", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-21", to: "2027-01-03", sequential: true },
+  { id: "db1d", area: "revenue", what: "desktops: deals bubble + corner panel, no backdrop (bubble) vs nothing (hold)", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["hold", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-21", to: "2027-01-03", sequential: true },
+  { id: "rc-db1p", area: "revenue", what: "Rift phones: deals bubble bottom-left (bubble) vs nothing (hold)", sites: ["rc"], event: "rift_db1p", kit: false, arms: ["hold", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-21", to: "2027-01-03", sequential: true },
+  { id: "rc-db1d", area: "revenue", what: "Rift desktops: deals bubble + corner panel (bubble) vs nothing (hold)", sites: ["rc"], event: "rift_db1d", kit: false, arms: ["hold", "bubble"], seen: "seen", goals: ["paid", "buy", "tcg", "deep", "back"], guard: "buy", from: "2026-12-21", to: "2027-01-03", sequential: true },
+  // gp1, the price checker's entry line on TCG Prices product pages (owner, 2026-12-21: build "is this a good price?"; brief: guard buy
+  // clicks and earnings per visitor). "on": one line under the price table to the product's checker; "off": none. Buy decides (a line
+  // that takes buy clicks off the page is cut by harmOf); the checks it brings are the site's `gp_check` event. tcgcompare PR 464.
+  { id: "gp1", area: "growth", what: 'TCG Prices product pages: a "Check if it\'s a good deal" line to the price checker (on) vs none (off)', sites: ["tcgprices"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["buy", "paid"], guard: "paid", from: "2026-12-22", to: "2027-01-04", sequential: true },
+  // gw1, "Goes with this" under the product page's price table (owner, 2026-12-21, idea 4 of the 21 Dec growth ideas, "Ok go"; Dex and
+  // MTG components/GoesWith.tsx): this set's case, box, ETB or bundle in stock on TCGplayer, cases first, 2 to 4, each with TCGplayer's
+  // price as its button, labelled Ad (on), against none (off). An extra product offered beside the table, not a click moved: the table,
+  // its order and the best price never change. Exposure: a product page whose set has 2+ such products. Paid decides, buy guards.
+  // Replaces the OP under-table test planned for 11 Jan.
+  { id: "gw1", area: "revenue", what: 'product page: "Goes with this" row of the set\'s case/box/bundle on TCGplayer under the price table (on) vs none (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["paid", "tcg", "buy"], guard: "buy", from: "2026-12-21", to: "2027-01-03", sequential: true },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 
@@ -380,10 +419,15 @@ export async function refreshExperiments(today: string): Promise<ExperimentsData
       [...want.values()].map(async (w) => {
         const found: Record<string, number> = {};
         for (const p of projects.filter((q) => q.site === w.site)) {
-          const m = valueCounts(
-            await get("/v1/query/web-analytics/events/aggregate", { teamId: cred.team, projectId: p.id, since: w.since, until: w.until, by: "eventData/k", limit: "100", filter: `eventName eq '${w.event}'` }, cred.token),
-          );
-          for (const [k, v] of m) if (k && (!w.ids || w.ids.has(k.split(":")[0]))) found[k] = (found[k] ?? 0) + v;
+          // A kit test is asked by its own key prefix (2026-12-19: on day 1 of k1 the window alone still held 100+ values of k,
+          // and k1's paid, tcg and ebay counts fell off the end of the answer). startswith() is answered exactly.
+          for (const id of w.ids ?? [null]) {
+            const filter = id ? `eventName eq '${w.event}' and startswith(eventData/k,'${id}:')` : `eventName eq '${w.event}'`;
+            const m = valueCounts(
+              await get("/v1/query/web-analytics/events/aggregate", { teamId: cred.team, projectId: p.id, since: w.since, until: w.until, by: "eventData/k", limit: "100", filter }, cred.token),
+            );
+            for (const [k, v] of m) if (k && (!id || k.split(":")[0] === id)) found[k] = (found[k] ?? 0) + v;
+          }
         }
         // Written after the await, in one step: several windows of one (site, event) fill the same map, each with its own tests' keys.
         const into = (base.counts[`${w.site}|${w.event}`] ??= {});

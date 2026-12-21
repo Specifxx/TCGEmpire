@@ -12,7 +12,10 @@
 // test f1). Read from 21 Dec (sequential), end 1 Jan 2027. The winner ships as an ordinary change.
 export const F1_KEY = "f1-arm";
 export const F1_START = "2026-12-18T00:00:00Z";
-export const F1_END = "2027-01-01T00:00:00Z";
+// ENDED 20 Dec 2026, every browser sees every store again (owner, 20 Dec: "If people look at our website and they think there's only
+// eBay and TCG Player websites, then it's not actually useful at all ... other people should be able to click the other store prices
+// as well ... I think it should all be there"). Outside the dates the boot script sets no data-f1, so nothing folds.
+export const F1_END = "2026-12-20T06:00:00Z";
 export type F1Arm = "off" | "fold";
 
 export const F1_BOOT_SCRIPT = `(function(){try{var n=Date.now();if(n<${Date.parse(F1_START)}||n>=${Date.parse(F1_END)})return;var v=localStorage.getItem("${F1_KEY}");if(v!=="off"&&v!=="fold"){v=Math.random()<0.5?"off":"fold";localStorage.setItem("${F1_KEY}",v);}document.documentElement.setAttribute("data-f1",v);}catch(e){}})();`;

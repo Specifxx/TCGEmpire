@@ -214,3 +214,12 @@ test("pab2 is read from its two stage events by pk and judged like any test", as
   assert.match(r.parts[0], /checkout a 1\.0% \(4\/400\) vs b 2\.2% \(9\/410\)/);
   assert.equal(r.verdict.kind, "no-call");
 });
+
+test("op-meta guards OP's tournament-deck strip: a holdout, buy first, paid as the guard, sequential from its first day", () => {
+  const x = EXPERIMENTS.find((e) => e.id === "op-meta")!;
+  assert.deepEqual(x.arms, ["off", "on"]);
+  assert.equal(x.goals[0], "buy");
+  assert.equal(x.guard, "paid");
+  assert.equal(x.sequential, true);
+  assert.equal(x.beforeAfter, undefined);
+});

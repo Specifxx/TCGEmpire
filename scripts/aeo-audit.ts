@@ -29,6 +29,7 @@
  * Usage: SITES=riftcompare.com npx tsx scripts/aeo-audit.ts
  */
 import { mkdirSync, writeFileSync } from "node:fs";
+import { agentLinks } from "./agent-links";
 
 type SiteDef = { origin: string; alias?: string; game?: string };
 const ALL: SiteDef[] = [
@@ -257,6 +258,8 @@ function readPage(html: string, url: string, final: string) {
     mainStartsAtKb: mainAt > 0 ? Math.round(mainAt / 1024) : null, textChars: text.length,
     priceInHtml: PRICE.test(text), answer, answerAge, ldTypes: [...new Set(t)], ldErrors, schemaProblems: checkSchema(ld),
     sameAs: ld.some((n) => Array.isArray(n.sameAs) && (n.sameAs as unknown[]).length > 0),
+    // The buy links an AI agent reading this HTML would hand a shopper, and how many carry our tag (scripts/agent-links.ts).
+    buyLinks: agentLinks(html),
     geo: {
       qHeads: qHeads.length, faq: t.includes("FAQPage"), freshLd: fresh, metaDesc: !!description && description.length >= 50,
       siteName: siteName ? decode(siteName) : null, orgName: org?.name ? String(org.name) : null, orgLogo: !!(org?.logo && org?.url),
@@ -454,6 +457,8 @@ async function main() {
   mkdirSync(OUT, { recursive: true });
   const rows: string[] = ["| Site | AEO score | Sitemap URLs | llms.txt | Schema types (sample) | Findings |", "|---|---|---|---|---|---|"];
   const geoRows: string[] = ["| Site | GEO score | GEO findings |", "|---|---|---|"];
+  // What an AI shopping agent would hand the person from the sampled pages: our tagged buy links, or bare ones that earn nothing.
+  const linkRows: string[] = ["| Site | Buy links agents see | Tagged | eBay | TCGplayer | Amazon | Untagged example |", "|---|---|---|---|---|---|---|"];
   const all: Record<string, unknown>[] = [];
   for (const s of SITES) {
     process.stdout.write(`auditing ${s.origin}\n`);
@@ -466,6 +471,14 @@ async function main() {
     r.geoScore = g.score;
     r.geoNotes = g.notes;
     geoRows.push(`| ${new URL(s.origin).host} | ${g.score} | ${g.notes.join("<br>") || "clean"} |`);
+    const bl = ((r.pages ?? []) as any[]).map((p) => p.buyLinks).filter(Boolean);
+    const sum = (k: "ebay" | "tcgplayer" | "amazon", i: 0 | 1) => bl.reduce((a, b) => a + b[k][i], 0);
+    const tot = bl.reduce((a, b) => a + b.total, 0);
+    const tag = bl.reduce((a, b) => a + b.tagged, 0);
+    r.agentLinks = { total: tot, tagged: tag, pct: tot ? Math.round((tag / tot) * 100) : null };
+    const cell = (k: "ebay" | "tcgplayer" | "amazon") => (sum(k, 0) ? `${sum(k, 1)}/${sum(k, 0)}` : "-");
+    const eg = bl.flatMap((b) => b.untaggedSample)[0];
+    linkRows.push(`| ${new URL(s.origin).host} | ${tot} | ${tot ? `${r.agentLinks.pct}%` : "-"} | ${cell("ebay")} | ${cell("tcgplayer")} | ${cell("amazon")} | ${eg ? `\`${eg.slice(0, 90)}\`` : ""} |`);
     all.push(r);
     writeFileSync(`${OUT}/${new URL(s.origin).host}.json`, JSON.stringify(r, null, 2));
     const t = [...new Set(((r.pages ?? []) as any[]).flatMap((p) => p.ldTypes))].slice(0, 8).join(", ");
@@ -476,7 +489,7 @@ async function main() {
     console.log(`\n## ${r.origin} reach ${JSON.stringify(r.reach)} spoofRefused=${r.spoofRefused ?? "-"} alias=${JSON.stringify(r.alias)} entity=${JSON.stringify(r.entity)} sitemapGroups=${JSON.stringify(r.sitemap?.groups)}`);
     for (const p of (r.pages ?? []) as any[]) console.log(`  ${p.url} | ${p.title} | h1=${p.h1} noindex=${p.noindex} canon=${p.selfCanonical} kb=${p.kb} main@${p.mainStartsAtKb} ld=[${p.ldTypes}] probs=[${p.schemaProblems}] answer=${p.answer ?? "-"} age=${p.answerAge ?? "-"}`);
   }
-  const md = `# AEO audit ${new Date().toISOString().slice(0, 10)}\n\n${rows.join("\n")}\n\n## GEO (worth citing once read)\n\n${geoRows.join("\n")}\n`;
+  const md = `# AEO audit ${new Date().toISOString().slice(0, 10)}\n\n${rows.join("\n")}\n\n## GEO (worth citing once read)\n\n${geoRows.join("\n")}\n\n## Buy links an AI shopping agent would hand out (sampled pages)\n\n${linkRows.join("\n")}\n`;
   writeFileSync(`${OUT}/summary.md`, md);
   console.log(md);
 }
