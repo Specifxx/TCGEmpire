@@ -1,11 +1,12 @@
 import { dbHistory } from "@/lib/db-history";
-import { DEMAND_ROUTES, loadItemDemand } from "@/lib/analytics/item-demand";
+import { DEMAND_ROUTES, loadItemDemand, routeFragments } from "@/lib/analytics/item-demand";
+import { budgetLeft } from "@/lib/analytics/vercel-budget";
 import { pool } from "@/lib/analytics/vercel";
 import { SITES } from "./sites";
-import { topOf, type ClickSite, type TopClicks } from "./top-items";
+import { mergeTopClicks, topOf, type ClickSite, type TopClicks } from "./top-items";
 
 export type { ClickItem, ClickSite, TopClicks } from "./top-items";
-export { itemLabel, topClickedOverall, topOf } from "./top-items";
+export { itemLabel, mergeTopClicks, topClickedOverall, topOf } from "./top-items";
 import { readStored, writeStored } from "./stored";
 
 // THE MOST-CLICKED ITEMS ON EVERY SITE (2026-11-25, beside the sales in
@@ -23,6 +24,16 @@ const siteLabel = (key: string) => SITES.find((s) => s.key === key)?.label ?? ke
 
 export const TOP_CLICKS_KEY = "top-clicks";
 const REFRESH_MS = 20 * 3600_000;
+// A refresh that had to keep some sites' old rows (the hour's budget ran out part way) is tried again after this, not in 20 hours.
+const RETRY_MS = 2.5 * 3600_000;
+
+/** About how many Web Analytics queries one full refresh sends (two windows; per site its route filters, the unfiltered
+ *  fallback, buy_product and the buy_click fragments). One project a site; a site with two costs a few more. Pure. */
+export function refreshQueryEstimate(): number {
+  return Object.entries(DEMAND_ROUTES)
+    .filter(([s]) => s !== "rc")
+    .reduce((n, [, routes]) => n + 2 * (routes.length + 2 + Math.max(1, routeFragments(routes).length)), 0);
+}
 
 async function riftClicks(): Promise<ClickSite> {
   const base = { site: "rc", label: siteLabel("rc"), kind: "clicks" as const };
@@ -68,12 +79,16 @@ export async function loadTopClicks(): Promise<TopClicks | null> {
   return (await readStored<TopClicks>([TOP_CLICKS_KEY])).get(TOP_CLICKS_KEY) ?? null;
 }
 
-/** For the refresh cron: refresh when the kept copy is 20 hours old; a refresh that read nothing never replaces a good copy. */
-export async function storeTopClicks(now = Date.now()): Promise<{ status: "ok" | "kept" | "error" }> {
+/** For the refresh cron: refresh when the kept copy is 20 hours old (2.5 after a part read), only when the hour's Web
+ *  Analytics budget can carry it; a site that read nothing keeps its last good rows (mergeTopClicks). */
+export async function storeTopClicks(now = Date.now()): Promise<{ status: "ok" | "kept" | "partial" | "error" }> {
   const kept = await loadTopClicks().catch(() => null);
   if (kept && now - kept.fetchedAt < REFRESH_MS) return { status: "kept" };
+  if ((await budgetLeft(now).catch(() => 0)) < refreshQueryEstimate()) return { status: kept ? "kept" : "error" };
   const fresh = await refreshTopClicks();
   if (!fresh.sites.some((s) => s.items.length)) return { status: kept ? "kept" : "error" };
-  await writeStored(TOP_CLICKS_KEY, fresh);
-  return { status: "ok" };
+  const { merged, stale } = mergeTopClicks(fresh, kept);
+  if (stale.length) merged.fetchedAt = now - REFRESH_MS + RETRY_MS;
+  await writeStored(TOP_CLICKS_KEY, merged);
+  return { status: stale.length ? "partial" : "ok" };
 }

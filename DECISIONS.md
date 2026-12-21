@@ -29401,3 +29401,13 @@ sealed URLs. Read utm_source=embed, utm_medium=widget, utm_campaign=booster-boxe
 existing outbound clicks. No affiliate URL in distributed HTML. Existing iframe permissions remain scoped to /embed/*.
 The offline social/box-brief.ts renderer uses the committed snapshot, Sharp and FFmpeg. It requires three sets with medians,
 declines stale snapshots and never publishes or launches a browser.
+
+## 2026-12-21: "Most clicked" keeps each site's last good read when the analytics hour runs out
+
+The growth report's "Most clicked" list showed only CamCompare products. Since the Web Analytics hourly budget (2026-12-20), the
+earnings-refresh cron runs the analytics page, Amazon clicks, search test and experiments readers first, so the top-clicks refresh
+often finds the hour spent: every main-team site's queries were refused and came back empty, while CamCompare (its own team and
+token, not counted) still read, and "some site has rows" let that half-read replace the whole stored copy. Now `storeTopClicks` waits
+when `budgetLeft()` is under its estimate (about 170 queries), and `mergeTopClicks` keeps a site's last good rows when its fresh read is
+empty or fell back to views after a refused click query; a refresh that had to keep old rows retries in 2.5 hours, not 20
+(tests/earnings-top-items.test.ts).

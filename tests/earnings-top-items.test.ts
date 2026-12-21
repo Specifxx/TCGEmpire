@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { epnItemSales, epnTransactions, impactActions, impactItemSales, impactSkuLines, latestPerSale, type ItemSale } from "../src/lib/earnings/core";
 import { parseAmazonEntry } from "../src/lib/earnings/amazon";
-import { allItems, itemInRange, itemLabel, sellingReportText, setOf, topClickedOverall, topProducts, topSets, type TopClicks } from "../src/lib/earnings/top-items";
+import { allItems, itemInRange, itemLabel, mergeTopClicks, sellingReportText, setOf, topClickedOverall, topProducts, topSets, type TopClicks } from "../src/lib/earnings/top-items";
 
 // "What's selling" on the earnings dashboard (owner, 2026-11-25): products and sets
 // ranked from the networks' item rows (sales), kept apart from buy clicks.
@@ -105,4 +105,36 @@ test("clicks stay clicks: the views fallback never joins the click ranking, and 
   assert.match(text, /SALES/);
   assert.match(text, /BUY CLICKS, NOT SALES/);
   assert.match(text, /Surging Sparks Booster Box/);
+});
+
+test("a half-read never wipes the card sites: a site that read nothing keeps its last good clicks (21 Dec, Cam-only list)", () => {
+  const kept: TopClicks = {
+    fetchedAt: 0,
+    sites: [
+      { site: "rc", label: "RiftCompare", status: "ok", kind: "clicks", items: [{ key: "/sealed/origins-booster-box", d28: 300, d7: 70 }] },
+      { site: "dex", label: "DexCompare", status: "ok", kind: "clicks", items: [{ key: "surging-sparks-booster-box", d28: 40, d7: 9 }] },
+      { site: "mtg", label: "MTG Compare", status: "ok", kind: "clicks", items: [{ key: "foundations-play-box", d28: 30, d7: 5 }] },
+      { site: "cc", label: "CamCompare", status: "ok", kind: "clicks", items: [{ key: "x100vi", d28: 5, d7: 1 }] },
+    ],
+  };
+  // The hour's analytics budget was spent: every main-team site refused, Cam (its own team) still read.
+  const fresh: TopClicks = {
+    fetchedAt: 100,
+    sites: [
+      { site: "rc", label: "RiftCompare", status: "error", kind: "clicks", items: [] },
+      { site: "dex", label: "DexCompare", status: "error", kind: "views", items: [] },
+      { site: "mtg", label: "MTG Compare", status: "partial", kind: "views", items: [{ key: "/us/p/foundations-play-box", d28: 900, d7: 90 }] },
+      { site: "cc", label: "CamCompare", status: "ok", kind: "clicks", items: [{ key: "x100vi", d28: 6, d7: 2 }] },
+    ],
+  };
+  const { merged, stale } = mergeTopClicks(fresh, kept);
+  assert.deepEqual(stale.sort(), ["dex", "mtg", "rc"]);
+  const overall = topClickedOverall(merged).map((c) => c.site);
+  assert.deepEqual(overall, ["rc", "dex", "mtg", "cc"]);
+  assert.equal(merged.sites.find((s) => s.site === "cc")?.items[0].d28, 6);
+  assert.equal(merged.fetchedAt, 100);
+
+  // A clean read that truly has no clicks for a site is taken as it is.
+  const clean = mergeTopClicks({ fetchedAt: 200, sites: [{ site: "dex", label: "DexCompare", status: "ok", kind: "clicks", items: [{ key: "a", d28: 1, d7: 1 }] }] }, null);
+  assert.deepEqual(clean.stale, []);
 });
