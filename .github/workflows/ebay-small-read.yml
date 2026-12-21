@@ -1,0 +1,20 @@
+name: eBay small read (read-only, one run)
+on:
+  push:
+    branches: ["claude/project-thread-umbmct"]
+    paths: [".github/workflows/ebay-small-read.yml", "scripts/ebay-small-read.mjs"]
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - env:
+          VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+        run: node scripts/ebay-small-read.mjs
