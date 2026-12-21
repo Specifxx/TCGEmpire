@@ -101,3 +101,12 @@ export function timeAgo(date: Date | string): string {
   }
   return "just now";
 }
+
+/**
+ * "the Origins Booster Box", but "The Reckoning Booster Box" (not "the The Reckoning Booster Box"). For prose that puts
+ * a definite article before a product or set name: The Reckoning's products already start with "The" (SEO audit,
+ * 2026-12-21: the sealed answer line, its meta description and FAQ JSON-LD read "the The Reckoning Booster Case").
+ */
+export function withThe(name: string): string {
+  return /^the\s/i.test(name) ? name : `the ${name}`;
+}

@@ -32,9 +32,17 @@ export function cardCredentials(c: CardCredentialFields): string[] {
   // than "Promo" (lib/metal-cards.ts). It shares the base card's name and number.
   const metal = metalKindOf(c.tags);
   if (metal) out.push(`Metal ${metal}`);
+  // An oversized promo (Worlds 2025 Bundle) shares the regular promo's name, number and set, so without the word the two
+  // pages carried the same title and h1 (SEO audit, 2026-12-21: three pairs, both URLs in the sitemap).
+  else if (c.isPromo && isOversizedPromo(c.tags)) out.push("Oversized Promo");
   // Promo printing (Nexus Night / prerelease / OP) — shares the base number.
   else if (c.isPromo) out.push("Promo");
   return out;
+}
+
+/** True for a card tagged "oversized" (Card.tags is a comma-separated list). */
+export function isOversizedPromo(tags: string | null | undefined): boolean {
+  return (tags ?? "").split(",").some((t) => t.trim().toLowerCase() === "oversized");
 }
 
 // "Discipline (Promo)" / "Vayne — Hunter (Signature)" / plain "Jinx" when base.
