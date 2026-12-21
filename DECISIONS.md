@@ -29348,3 +29348,23 @@ press Tab, search). The template is the page the site's own search box opens, ta
 searches are counted (Vercel query params). No suggestions endpoint: it would be a function per keystroke.
 
 - 2026-12-21: the leaner home release went out with [owner-now] (the owner said "just deploy it urgently"; the 12-hour code gap had skipped the merge).
+
+## 2026-12-21: A/B tests: the whole visit decides (owner: "every time we add something, it might take away from another area")
+
+Bill asked that every addition be judged against what it takes from the rest of the page. The kit already sends each visit's
+buy/paid/tcg/ebay stages for EVERY test that visit saw, for a click anywhere later in the visit, so the holdout already counts
+clicks moved from one block to another. What was missing was money: a test could win its paid goal by swapping TCGplayer clicks
+(A$0.28 a tagged click, 1-17 Dec) for eBay clicks (A$0.16), as the f1 store fold did. `readByRule` now adds a WHOLE VISIT line
+(buy clicks per visit and an estimated A$ per 1,000 visits per arm, `visitValue`/`wholeVisit`, `EPC_AUD`), and a variant that wins
+its first goal ships only when the estimated A$ per visit is higher and buy clicks per visit are not lower at p < 0.10
+(`NET_BUY_P`); otherwise the verdict says "moved, not added" and the control stays. Home changes without a holdout keep the
+whole-home before/after read (hb1, op-hb1, TCG Prices `home_layout`). Rule also in ops/ab-daily/RULES.md (3b).
+tests/experiments.test.ts.
+
+
+## 2026-12-21: Amazon card-care picks switched off (owner: get rid of what performs badly, it "repels people")
+
+The accessory picks (strip above the price table, quick-view row, the older card under the rows) drew about 0 recorded clicks
+in the 6-20 Dec non-row ads read, while every pick took space beside the prices. `AMAZON_PICKS_ON = false` in
+`lib/amazon-accessories.ts` turns every one off through `showsAccessories`; `accessoryEligible` keeps the old market rule and
+the render tests skip while it is off. Set it true to restore. Amazon rows in the price table are unchanged.
