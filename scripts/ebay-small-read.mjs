@@ -1,22 +1,15 @@
-// Small read-only Web Analytics read (21 Dec 2026): Dex + MTG visitors per day and all buy_clicks by placement on 8 vs 20 Dec. ~8 queries, no retries.
-const token = process.env.VERCEL_API_TOKEN, team = process.env.VERCEL_TEAM_ID;
-const h = { authorization: `Bearer ${token}` };
-const projects = (await fetch(`https://api.vercel.com/v9/projects?limit=100&teamId=${team}`, { headers: h }).then((r) => r.json())).projects ?? [];
-async function q(path) {
-  const r = await fetch(`https://api.vercel.com${path}&teamId=${team}`, { headers: h });
-  if (!r.ok) { console.log(`HTTP ${r.status} ${(await r.text()).slice(0, 160)}; stopping`); process.exit(0); }
-  return r.json();
-}
-for (const name of ["dexcompare", "mtgcompare"]) {
-  const p = projects.find((x) => x.name === name);
-  const v = await q(`/v1/query/web-analytics/visits/aggregate?projectId=${p.id}&environment=production&since=2026-12-05T00:00:00Z&until=2026-12-21T00:00:00Z&by=day&limit=100`);
-  console.log(`== ${name} visits by day`);
-  for (const r of v.data ?? []) console.log(JSON.stringify(r));
-  for (const d of ["2026-12-08", "2026-12-20"]) {
-    const since = `${d}T00:00:00Z`, until = new Date(Date.parse(since) + 86400e3).toISOString();
-    const j = await q(`/v1/query/web-analytics/events/aggregate?projectId=${p.id}&environment=production&since=${since}&until=${until}&by=${encodeURIComponent("eventData/placement")}&limit=60&filter=${encodeURIComponent("eventName eq 'buy_click'")}`);
-    const rows = (j.data ?? []).map((r) => [String(Object.entries(r).find(([k]) => !["count", "devices", "visitors"].includes(k))?.[1]), Number(r.count)]).sort((a, b) => b[1] - a[1]);
-    console.log(`-- ${name} buy_click by placement ${d}: total ${rows.reduce((s, r) => s + r[1], 0)}`);
-    for (const [k, n] of rows.slice(0, 22)) console.log(`${String(k).slice(0, 34).padEnd(34)}${String(n).padStart(5)}`);
-  }
+// Read-only live check (21 Dec 2026): does DexCompare's eBay row get a listing in production? Fetches the US home page, its first
+// product links, and /api/ebay/us?c=item:<slug> for each. No Vercel Analytics API calls.
+const UA = { "user-agent": "Mozilla/5.0 (compatible; CompareEmpire-ops-check/1.0)" };
+for (const [host, region] of [["https://dexcompare.io", "us"], ["https://www.mtgcompare.com", "us"]]) {
+  try {
+    const home = await fetch(`${host}/${region}`, { headers: UA }).then((r) => r.text());
+    const slugs = [...new Set([...home.matchAll(/\/us\/p\/([a-z0-9-]+)/g)].map((m) => m[1]))].slice(0, 8);
+    console.log(`== ${host} home ${home.length} bytes, ${slugs.length} product links`);
+    for (const s of slugs) {
+      const r = await fetch(`${host}/api/ebay/${region}?c=item:${s}`, { headers: UA });
+      const j = await r.json().catch(() => null);
+      console.log(`${s.slice(0, 50).padEnd(50)} ${r.status} feed=${j?.feed} items=${j?.items?.length ?? "?"} fetchedAt=${j?.fetchedAt} stale=${j?.stale ?? false} reason=${j?.reason ?? ""} cache=${r.headers.get("x-vercel-cache")} age=${r.headers.get("age")}`);
+    }
+  } catch (e) { console.log(`${host}: ${e.message}`); }
 }
