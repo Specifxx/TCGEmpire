@@ -9,6 +9,7 @@
 //
 // Server-only: it reads the sealed loader. The result is JSON-safe (firstSeenAt is an
 // ISO string or null) because the API route sends it over fetch.
+import { boxPrices } from "./box-prices";
 import { caseKeyFor, caseChipOn } from "@/lib/case-link";
 import { getSealedGroups, type SealedGroup } from "./sealed-import";
 import { soldOutEverywhere } from "./sealed-offers";
@@ -54,6 +55,7 @@ export interface SealedView {
   usingFallback: boolean;
   /** Filtered and sorted, in the order the page shows them. Prices in priceCountry's currency. */
   groups: SealedViewGroup[];
+  boxes?: ReturnType<typeof boxPrices>;
   /** groupKeys of products every store we track says are sold out. */
   soldOutKeys: string[];
   /** Boxes and cases W7 ("Case available" chip, from 2 Jan): a Booster Box's groupKey -> its set's case groupKey, when that case
@@ -169,6 +171,7 @@ export async function buildSealedView(country: Country, searchParams: SealedPara
     country,
     priceCountry,
     usingFallback,
+    boxes: isFiltered ? [] : boxPrices(groups),
     groups: groups.map((g) => ({ ...g, firstSeenAt: g.firstSeenAt ? g.firstSeenAt.toISOString() : null })),
     soldOutKeys,
     caseKeys,

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { COUNTRIES, type Country } from "@/lib/country";
+import { formatMoney } from "@/lib/format";
 import { gbpCentsToEur } from "@/lib/fx";
 import type { SealedGroup } from "@/lib/sealed-import";
 import type { SealedView, SealedViewGroup } from "@/lib/sealed-view";
@@ -77,6 +78,7 @@ export function SealedMarketBoard({ baseline, query }: { baseline: SealedView; q
         : view.groups,
     [view, showEur],
   );
+  const boxPrice = (cents: number) => formatMoney(showEur ? gbpCentsToEur(cents) : cents, displayCurrency);
   const soldOut = useMemo(() => new Set(view.soldOutKeys), [view]);
   const caseKeys = view.caseKeys ?? {};
   // Over JSON (and from the baseline, which is built the same way) firstSeenAt is
@@ -165,6 +167,41 @@ export function SealedMarketBoard({ baseline, query }: { baseline: SealedView; q
           )}
         </section>
       </div>
+      {!loading && !!view.boxes?.length && (
+        <section className="card-surface mt-6 p-4" aria-labelledby="box-comparison">
+          <h2 id="box-comparison" className="text-lg font-bold text-white">
+            Riftbound booster box prices in {COUNTRIES[view.priceCountry].place} ({displayCurrency})
+          </h2>
+          <p className="mt-1 text-sm text-slate-400">
+            Compare the lowest in-stock price with the median of each store’s best offer, before shipping.
+            We show a median for sets with at least three stores.{showEur && " Prices are converted from GBP."}
+          </p>
+          <div className="overflow-x-auto">
+            <table className="my-3 w-full text-right text-sm">
+              <thead className="text-slate-400">
+                <tr><th className="text-left">Set</th><th>Stores</th><th>Lowest</th><th>Median</th></tr>
+              </thead>
+              <tbody>
+                {view.boxes.map((box) => (
+                  <tr key={box.path} className="border-t border-ink-800">
+                    <th scope="row" className="text-left">
+                      <Link href={box.path} prefetch={false} className="inline-block py-3 text-brand-400 hover:underline">
+                        {box.name.replace(/ Booster Box$/, "")}
+                      </Link>
+                    </th>
+                    <td>{box.count}</td>
+                    <td className="whitespace-nowrap pl-2 font-bold text-white">{boxPrice(box.low)}</td>
+                    <td className="whitespace-nowrap pl-2">{box.median == null ? "—" : boxPrice(box.median)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <Link href="/embed#boxes" prefetch={false} className="text-sm text-brand-400 hover:underline">
+            Add booster box prices to your site →
+          </Link>
+        </section>
+      )}
     </>
   );
 }
