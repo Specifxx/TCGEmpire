@@ -58,6 +58,9 @@ export default async function FeedbackPage({ searchParams }: { searchParams?: { 
       <p className="mt-4 text-center text-xs text-slate-500">
         Prefer email? Reach us via the <a href="/contact" className="text-brand-400 hover:underline">contact page</a>.
       </p>
+      <p className="mt-2 text-center text-xs text-slate-500">
+        See <a href="/changelog" className="text-brand-400 hover:underline">what we changed lately</a>, and who asked.
+      </p>
     </div>
   );
 }

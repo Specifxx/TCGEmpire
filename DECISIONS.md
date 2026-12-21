@@ -29379,3 +29379,9 @@ own coin) and add views, not goals; reading rates per view made the clean arm lo
 arms' exposures to their mean when they are uneven, so goals are compared as counts at the coin's even split; the line says "ARMS
 UNEVEN" instead of "CHECK FIRST" and a real loss still cuts (tests/experiments.test.ts). s1 re-read: no significant loss (paid +7% on,
 p ~0.3); it ends 22 Dec 00:00Z and shows its control ("on", the eBay sales link) to everyone. wt1 ended 21 Dec 02:00Z (live builds).
+
+## 2026-12-21: a public changelog
+
+From the owner's Reddit feedback brief ("a feedback system and a public changelog"). `/changelog` (noindex, follow, static, a day's
+cache; a new URL, nothing else moved) lists every visible change, newest first, with who asked when visitors did
+(`src/lib/changelog.ts`), linked from /feedback. Add a line with every visible change; never invent one. tests/changelog.test.ts.

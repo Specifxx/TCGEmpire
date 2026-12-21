@@ -1,0 +1,36 @@
+// The public changelog (/changelog), 2026-12-21: what changed on RiftCompare that a shopper can see, newest first, written
+// plainly and dated by the day it reached the live site. `from` says who asked when a visitor did (never a username); left out
+// for our own changes. Add a line with every visible change; never invent one. Each entry has its DECISIONS.md entry.
+export interface Change {
+  /** YYYY-MM-DD */
+  date: string;
+  what: string;
+  from?: string;
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** "21 Dec 2026", the same for every visitor and the server (no locale, no time zone). */
+export function changeDate(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+
+export const CHANGES: readonly Change[] = [
+  { date: "2026-12-21", what: "The side ads beside the page are gone, and so are the Amazon card-care picks under the card and sealed lists." },
+  {
+    date: "2026-12-21",
+    what: "Legacy: sign up on the pre-order page for one email when a real store has it in stock at or under its published MSRP.",
+    from: "buyers who only buy at MSRP",
+  },
+  {
+    date: "2026-12-20",
+    what: "No more pop-ups, and the countdown timer is gone for good.",
+    from: "visitors, including readers on r/riftboundtcg",
+  },
+  { date: "2026-12-20", what: "Every store's price shows again: no store is hidden behind a \"Compare more stores\" click." },
+  {
+    date: "2026-12-20",
+    what: "The quick view's cheapest price now has its own button to that store, and a price we could not read says so instead of looking empty.",
+  },
+  { date: "2026-12-20", what: "The newest guides and posts are back near the top of the home page." },
+];
