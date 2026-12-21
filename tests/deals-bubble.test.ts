@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { BUBBLE, DB1, PB1, bubbleDue, bubbleLift, db1Id, db1Live, isPhoneWidth, pb1Live } from "../src/lib/deals-bubble";
+import { BUBBLE, BUBBLE_STORES, DB1, PB1, bubbleDue, bubbleLift, db1Id, db1Live, isPhoneWidth, pb1Live, storeForCoin } from "../src/lib/deals-bubble";
 
 // The deals bubble (owner, 2026-12-19): phones only, never on the landing page, tested against the pop-up for two weeks.
 test("deals bubble: pb1 runs its two weeks, then stops by itself", () => {
@@ -29,7 +29,7 @@ test("deals bubble: rises over a bar fixed at the foot, never into the page's mi
   assert.equal(bubbleLift(800, 100, 16), 400, "never more than half the screen");
 });
 
-test("deals bubble: TCGplayer only, never Amazon; labelled Ad; links sponsored; a calm panel on desktop", () => {
+test("deals bubble: TCGplayer or eBay, never Amazon; labelled Ad; links sponsored; a calm panel on desktop", () => {
   const src = readFileSync(new URL("../src/components/DealsBubble.tsx", import.meta.url), "utf8");
   assert.ok(!/amazon/i.test(src.replace(/\/\/.*$/gm, "")), "no Amazon");
   assert.match(src, /pbub-ad">Ad</);
@@ -51,5 +51,20 @@ test("deals bubble: db1 runs 14 days at most, hold is the control, phones and de
   assert.equal(db1Id(767), DB1.phone);
   assert.equal(db1Id(768), DB1.desk);
   assert.equal(db1Id(1920), DB1.desk);
-  assert.equal(BUBBLE.VERSION, "b2");
+  assert.equal(BUBBLE.VERSION, "b3");
+});
+
+// The store split (owner, 2026-12-21: "Yes, 50/50 eBay and TCGplayer"): half the bubbles are eBay's, the store rides on every event.
+test("deals bubble: a fair coin between TCGplayer and eBay, the store on every event, Rift's eBay half uses the takeover's eBay picks", () => {
+  assert.deepEqual([...BUBBLE_STORES], ["tcgplayer", "ebay"]);
+  assert.equal(storeForCoin(0), "tcgplayer");
+  assert.equal(storeForCoin(0.4999), "tcgplayer");
+  assert.equal(storeForCoin(0.5), "ebay");
+  assert.equal(storeForCoin(0.9999), "ebay");
+  const src = readFileSync(new URL("../src/components/DealsBubble.tsx", import.meta.url), "utf8");
+  assert.match(src, /\$\{BUBBLE\.VERSION\}-\$\{store\}/);
+  assert.match(src, /Deals on \{shop\}/);
+  const site = readFileSync(new URL("../src/components/SiteTakeover.tsx", import.meta.url), "utf8");
+  assert.match(site, /bubble_\$\{country\.toLowerCase\(\)\}/);
+  assert.match(site, /db1Click\(true, store === "tcgplayer"\)/);
 });

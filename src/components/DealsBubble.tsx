@@ -6,7 +6,7 @@
 // anything. Styles are its own (the `pbub` block below), so it looks the same on every site and follows the page's light or dark
 // theme by reading the page's own background colour.
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { BUBBLE, bubbleDismissed, bubbleLift, dismissBubble } from "@/lib/deals-bubble";
+import { BUBBLE, bubbleDismissed, bubbleLift, dismissBubble, type BubbleStore } from "@/lib/deals-bubble";
 
 export interface BubbleTile {
   key: string;
@@ -24,7 +24,9 @@ export interface DealsBubbleProps {
   /** "sealed Riftbound": "Sealed Riftbound in stock on TCGplayer today". */
   what: string;
   converted?: boolean;
-  /** "Shop all" on TCGplayer, already tagged. */
+  /** Which store fills it (lib/deals-bubble.ts bubbleStore; owner, 2026-12-21: half eBay, half TCGplayer). Default TCGplayer. */
+  store?: BubbleStore;
+  /** "Shop all" on the bubble's store, already tagged. */
   allHref: string;
   /** The page's number in the visit (1 = landing): it never shows before BUBBLE.FROM_VIEW. */
   view: number;
@@ -112,7 +114,10 @@ export function DealsBubble(p: DealsBubbleProps) {
   const startY = useRef<number | null>(null);
   const ev = useRef(p.onEvent);
   ev.current = p.onEvent;
-  const tag = (extra?: string) => `${p.site}:${BUBBLE.VERSION}${extra ? `:${extra}` : ""}`;
+  const store: BubbleStore = p.store ?? "tcgplayer";
+  const EBAY = store === "ebay";
+  const shop = EBAY ? "eBay" : "TCGplayer";
+  const tag = (extra?: string) => `${p.site}:${BUBBLE.VERSION}-${store}${extra ? `:${extra}` : ""}`;
 
   // Desktop or phone: the panel or the sheet (follows a resize).
   useEffect(() => {
@@ -288,13 +293,22 @@ export function DealsBubble(p: DealsBubbleProps) {
           <div className="pbub-headtext">
             <p className="pbub-brand">
               <span className="pbub-ad">Ad</span>
-              <span>
-                TCG<b>player</b>
-              </span>
+              {EBAY ? (
+                <span className="pbub-ebay" aria-label="eBay">
+                  <i style={{ color: "#e53238" }}>e</i>
+                  <i style={{ color: "#0064d2" }}>b</i>
+                  <i style={{ color: "#f5af02" }}>a</i>
+                  <i style={{ color: "#86b817" }}>y</i>
+                </span>
+              ) : (
+                <span>
+                  TCG<b>player</b>
+                </span>
+              )}
             </p>
-            <h2>Deals on TCGplayer</h2>
+            <h2>Deals on {shop}</h2>
             <p className="pbub-note">
-              {cap(p.what)} in stock today{p.converted ? " · prices ≈ converted from US$" : ""}
+              {EBAY ? `${cap(p.what)}, Buy It Now on eBay` : `${cap(p.what)} in stock today${p.converted ? " · prices ≈ converted from US$" : ""}`}
             </p>
           </div>
           <button type="button" className="pbub-x" aria-label="Close" onClick={() => closeSheet("x")}>
@@ -316,7 +330,7 @@ export function DealsBubble(p: DealsBubbleProps) {
                 <span className="pbub-name">{t.name}</span>
                 {t.price ? <span className="pbub-price">{t.price}</span> : null}
               </span>
-              <span className="pbub-go">View</span>
+              <span className="pbub-go">{EBAY ? "See deals" : "View"}</span>
             </>
           );
           return (
@@ -334,14 +348,14 @@ export function DealsBubble(p: DealsBubbleProps) {
       </ul>
       <div className="pbub-foot">
         {p.renderAll ? (
-          p.renderAll("pbub-all", <>Shop all {p.what} on TCGplayer →</>, () => pick(-1))
+          p.renderAll("pbub-all", <>Shop all {p.what} on {shop} →</>, () => pick(-1))
         ) : (
           <a href={p.allHref} target="_blank" rel={rel} className="pbub-all" onClick={() => pick(-1)} onAuxClick={() => pick(-1)}>
-            Shop all {p.what} on TCGplayer →
+            Shop all {p.what} on {shop} →
           </a>
         )}
         <p className="pbub-fine">
-          Paid links: {p.siteName} may earn a commission from TCGplayer purchases, at no cost to you.{" "}
+          Paid links: {p.siteName} may earn a commission from {shop} purchases, at no cost to you.{" "}
           <button type="button" onClick={() => hide(true)}>
             Don&rsquo;t show these deals again
           </button>
@@ -365,7 +379,7 @@ export function DealsBubble(p: DealsBubbleProps) {
           className="pbub-open"
           aria-haspopup="dialog"
           aria-expanded={open}
-          aria-label="TCGplayer deals (ad): open"
+          aria-label={`${shop} deals (ad): open`}
           onClick={() => {
             setMenu(false);
             if (open) return closeSheet("pill");
@@ -379,7 +393,7 @@ export function DealsBubble(p: DealsBubbleProps) {
             <span className="pbub-count">{tiles.length}</span>
           </span>
           <span className="pbub-text">
-            <span className="pbub-title">TCGplayer deals</span>
+            <span className="pbub-title">{shop} deals</span>
             <span className="pbub-sub">
               <span className="pbub-ad">Ad</span> Sealed picks today
             </span>
@@ -413,12 +427,12 @@ export function DealsBubble(p: DealsBubbleProps) {
       </div>
 
       {open && wide ? (
-        <div ref={sheet} tabIndex={-1} className={`pbub-pop ${theme}`} role="dialog" aria-modal="false" aria-label="TCGplayer deals (ad)" data-pbub style={{ bottom: `calc(${REST + 62 + lift}px + env(safe-area-inset-bottom))` }}>
+        <div ref={sheet} tabIndex={-1} className={`pbub-pop ${theme}`} role="dialog" aria-modal="false" aria-label={`${shop} deals (ad)`} data-pbub style={{ bottom: `calc(${REST + 62 + lift}px + env(safe-area-inset-bottom))` }}>
           {content}
         </div>
       ) : null}
       {open && !wide ? (
-        <div className={`pbub-layer ${theme}`} role="dialog" aria-modal="true" aria-label="TCGplayer deals (ad)" data-pbub>
+        <div className={`pbub-layer ${theme}`} role="dialog" aria-modal="true" aria-label={`${shop} deals (ad)`} data-pbub>
           <div className="pbub-backdrop" aria-hidden onClick={() => closeSheet("backdrop")} />
           <div
             ref={sheet}
@@ -500,6 +514,7 @@ const CSS = `
 .pbub-brand b{color:#1f6fe5;font-weight:900}
 .pbub-dark .pbub-brand b{color:#6ea3ff}
 .pbub-brand .pbub-ad{opacity:.55}
+.pbub-ebay{font-size:17px;letter-spacing:-.04em}.pbub-ebay i{font-style:normal;font-weight:900}
 .pbub-head h2{margin:4px 0 0;font-size:22px;font-weight:900;line-height:1.15;letter-spacing:-.02em}
 .pbub-note{margin:2px 0 0;font-size:13px;opacity:.62}
 .pbub-x{display:grid;place-items:center;flex:none;width:40px;height:40px;margin:-2px -6px 0 0;border:0;border-radius:999px;background:rgba(127,127,127,.12);color:inherit;cursor:pointer}

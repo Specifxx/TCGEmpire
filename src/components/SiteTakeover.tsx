@@ -24,7 +24,7 @@ import { POPUP_UPSELL_SURFACE } from "@/lib/popup-upsell";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { DealsBubble, type BubbleTile } from "./DealsBubble";
-import { bubblePathAllowed, isPhoneWidth, countBubbleView, pb1Live, db1Id, db1Live, type Db1Arm } from "@/lib/deals-bubble";
+import { bubblePathAllowed, bubbleStore, isPhoneWidth, countBubbleView, pb1Live, db1Id, db1Live, type BubbleStore, type Db1Arm } from "@/lib/deals-bubble";
 import { db1Arm, db1Click, db1Page, db1Return } from "@/lib/db1";
 import { kitArm, kitLive } from "@/lib/takeover-kit";
 import { pb1Arm, pb1Click, pb1Page, pb1Return } from "@/lib/pb1";
@@ -81,6 +81,22 @@ function bubbleTiles(d: Picks, country: string, path: string): BubbleTile[] {
     .map((p) => ({ key: p.key, href: affiliateUrl(p.url, "tcg_bubble", path), image: p.imageUrl, name: p.name, price: adPriceFromUsd(p.priceCents!, currencyOf(country as Country)) }));
 }
 
+/** The bubble's eBay half (owner, 2026-12-21, card "Add eBay picks to the new deals bubble, half and half with TCGplayer?" -> "Yes,
+ *  50/50 eBay and TCGplayer"): the takeover's own eBay picks, sealed, cases first: the held listing of each product (its price, ours from
+ *  the Browse pass) or its tagged search, under `bubble_<country>` (the pop-up's are `takeover_<country>`). */
+function bubbleEbayTiles(d: Picks, country: string, path: string): BubbleTile[] {
+  const src = `bubble_${country.toLowerCase()}`;
+  return d.ebay
+    .filter((p) => p.imageUrl)
+    .map((p) => ({
+      key: p.key,
+      href: p.url ? affiliateUrl(p.url, src, path) : ebaySearchUrl(country, p.name, src),
+      image: p.imageUrl,
+      name: p.name,
+      price: p.url && p.priceCents ? formatMoney(p.priceCents, currencyOf(country as Country)) : null,
+    }));
+}
+
 /**
  * pb1 (lib/deals-bubble.ts, lib/pb1.ts; owner, 2026-12-19): on a phone the holdout did not take, half the browsers get the deals bubble
  * INSTEAD of the pop-up. Desktop, the holdout and the other half are exactly as before. Counts the visit's pages for both arms (the
@@ -96,6 +112,7 @@ function RiftTakeover() {
   const [mode, setMode] = useState<"kit" | "bubble" | "db1" | null>(null);
   const [view, setView] = useState(0);
   const [db1, setDb1] = useState<{ id: string; arm: Db1Arm } | null>(null);
+  const [store, setStore] = useState<BubbleStore>("tcgplayer");
 
   useEffect(() => {
     try {
@@ -112,6 +129,8 @@ function RiftTakeover() {
       const arm = db1Arm(id, now);
       if (!arm) return setMode("kit");
       setDb1({ id, arm });
+      // Which store fills the bubble: half eBay, half TCGplayer (owner, 2026-12-21), drawn only for a browser that gets one.
+      if (arm === "bubble") setStore(bubbleStore());
       return setMode("db1");
     }
     if (!kitLive(now, SITE_TAKEOVER_ON, CORE_QUIET, process.env.NEXT_PUBLIC_TAKEOVER) || !pb1Live(now) || !isPhoneWidth(window.innerWidth) || document.documentElement.matches(".capacitor-native")) {
@@ -155,16 +174,17 @@ function RiftTakeover() {
     if (db1?.arm !== "bubble" || !bubblePathAllowed(path) || !view) return null;
     return (
       <DealsBubble
-        key={path}
+        key={`${path}:${store}`}
         site="rc"
         siteName="RiftCompare"
         what="sealed Riftbound"
-        converted={country !== "US"}
-        allHref={impactUrl(TCG_SEARCH, "rc-bubble-tcg_all")}
+        store={store}
+        converted={store === "tcgplayer" && country !== "US"}
+        allHref={store === "ebay" ? ebaySearchUrl(country, "Riftbound sealed", `bubble_${country.toLowerCase()}`) : impactUrl(TCG_SEARCH, "rc-bubble-tcg_all")}
         view={view}
-        load={() => loadPicks(country).then((d) => bubbleTiles(d, country, path))}
+        load={() => loadPicks(country).then((d) => (store === "ebay" ? bubbleEbayTiles(d, country, path) : bubbleTiles(d, country, path)))}
         onEvent={(k, v) => trackEvent("bubble", { k, v: `${v}:${db1.id}` })}
-        onPick={() => db1Click(true, true)}
+        onPick={() => db1Click(true, store === "tcgplayer")}
       />
     );
   }

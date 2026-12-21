@@ -56,8 +56,8 @@ export function db1Id(w: number): string {
 }
 
 export const BUBBLE = {
-  /** On every event, so a later change of settings reads apart (b2: the desktop panel, db1). */
-  VERSION: "b2",
+  /** On every event, so a later change of settings reads apart (b2: the desktop panel, db1; b3: the eBay / TCGplayer split). */
+  VERSION: "b3",
   /** The visit's page it first shows on (1 = landing). */
   FROM_VIEW: 2,
   /** Delay after a page draws before it slides in. */
@@ -68,6 +68,35 @@ export const BUBBLE = {
   /** Phone width (px): the test runs below it. */
   PHONE_MAX_W: 767,
 } as const;
+
+/**
+ * THE STORE SPLIT (owner, 2026-12-21, card "Add eBay picks to the new deals bubble, half and half with TCGplayer?" -> "Yes, 50/50 eBay
+ * and TCGplayer"; eBay clicks fell when the pop-ups went off on 20 Dec). A second coin per browser, kept in localStorage `pbub-store`:
+ * half the browsers that get the bubble get "TCGplayer deals" (as before), the other half "eBay deals": the same sealed products, cases
+ * first, each a tagged eBay search (no eBay price of ours: eBay shows its own listings). It never changes WHO gets a bubble (db1's
+ * coin), only which store fills it; the store rides on every `bubble` event (`<site>:b3-<store>`) so the halves read apart.
+ */
+export const BUBBLE_STORES = ["tcgplayer", "ebay"] as const;
+export type BubbleStore = (typeof BUBBLE_STORES)[number];
+const STORE_KEY = "pbub-store";
+
+/** The store for a coin `r` in [0, 1): below one half TCGplayer, else eBay. Pure. */
+export function storeForCoin(r: number): BubbleStore {
+  return r < 0.5 ? "tcgplayer" : "ebay";
+}
+
+/** This browser's bubble store: drawn once, then kept. Storage refused: TCGplayer (the bubble as it was). */
+export function bubbleStore(): BubbleStore {
+  try {
+    const v = localStorage.getItem(STORE_KEY);
+    if (v === "tcgplayer" || v === "ebay") return v;
+    const s = storeForCoin(Math.random());
+    localStorage.setItem(STORE_KEY, s);
+    return s;
+  } catch {
+    return "tcgplayer";
+  }
+}
 
 export function pb1Live(now: number): boolean {
   return now >= Date.parse(PB1.start) && now < Date.parse(PB1.end);
