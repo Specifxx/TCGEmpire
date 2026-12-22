@@ -7,6 +7,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { HubFaq } from "@/components/HubFaq";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { PreorderPriceTable, pricedPreorderGroups, preorderTableGroups, productAnchor } from "@/components/PreorderPriceTable";
+import { boxLine, isAdMarketRow } from "@/lib/sealed-answer";
 import { offerStock, openStoreCount } from "@/lib/sealed-offers";
 import { formatMoney } from "@/lib/format";
 import type { SealedGroup } from "@/lib/sealed-import";
@@ -55,10 +56,10 @@ function dayMonth(iso: string): string {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
 }
 
-/** Cheapest and dearest OPEN pre-order for one product, or null when none is open. */
+/** Cheapest and dearest OPEN offer for one product, or null when none is open. eBay and Amazon rows are ads, never the cheapest. */
 function openRange(g: SealedGroup | undefined, now: number): { low: number; high: number; stores: number } | null {
   if (!g) return null;
-  const open = g.listings.filter((l) => offerStock(l, now) === "open").map((l) => l.priceCents);
+  const open = g.listings.filter((l) => !isAdMarketRow(l.retailer) && offerStock(l, now) === "open").map((l) => l.priceCents);
   if (!open.length) return null;
   return { low: Math.min(...open), high: Math.max(...open), stores: openStoreCount(g.listings, now) };
 }
@@ -195,7 +196,8 @@ export default async function RadiancePreordersPage() {
   const allListings = listed.flatMap((g) => g.listings);
   const storesOpen = openStoreCount(allListings, now);
   const openOffers = allListings.filter((l) => offerStock(l, now) === "open").length;
-  const box = openRange(listed.find((g) => g.productType === "Booster Box"), now);
+  const boxGroup = listed.find((g) => g.productType === "Booster Box");
+  const box = openRange(boxGroup, now);
   const pack = openRange(listed.find((g) => g.productType === "Booster Pack"), now);
 
   const ld = ldJson(
@@ -262,10 +264,10 @@ export default async function RadiancePreordersPage() {
             </p>
           ) : (
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
-              Radiance is out. Below is every Radiance booster box, pack, Vault Bundle and Showdown Deck our tracked{" "}
-              {info.adjective} stores have in stock, booster boxes and packs first, in {currency}. Within each product,
-              an eBay search comes first, then open eBay listings (both paid links), then the stores with stock,
-              cheapest first. Sold-out stores are left out.
+              {/* The answer first (2026-12-22): price, store and day inside the 200 characters a free ChatGPT answer reads. */}
+              {boxLine("Radiance booster box", boxGroup?.listings, country, now) ?? "Radiance is out."} Below is every Radiance box, pack,
+              Vault Bundle and Showdown Deck our tracked {info.adjective} stores have in stock, in {currency}. In each list
+              the eBay links come first (paid links), then the stores, cheapest first. Sold-out stores are left out.
             </p>
           )}
         </div>

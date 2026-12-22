@@ -13,7 +13,7 @@ import { InlineAds } from "@/components/InlineAds";
 import { CinematicHero } from "./CinematicHero";
 import { FlagshipSisters } from "./FlagshipSisters";
 import { HomeBoxShelf } from "./HomeBoxShelf";
-import { getHomeShelves } from "@/lib/home-box-load";
+import { getHomeBoxLine, getHomeShelves } from "@/lib/home-box-load";
 import { HomeFeaturedListing } from "./HomeFeaturedListing";
 import { HomeSections } from "./HomeSections";
 import { EditorialHub } from "./EditorialHub";
@@ -108,6 +108,7 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
         freshness={freshness}
         freshnessAt={freshnessAt}
         region={{ code: region, adjective: info.adjective }}
+        answer={await getHomeBoxLine(region)}
       />
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/home/FlagshipSisters.tsx). */}
       <FlagshipSisters className="-mt-6 max-md:hidden" />

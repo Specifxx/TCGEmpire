@@ -31,13 +31,19 @@ import { hubIntro } from "@/lib/content/hub-intros";
 // more" is opened (globals.css, [data-hub-intro]): the same words in the same
 // place in the HTML, cut only on the screen, and only where the browser can
 // lift the cut again (:has()); an intro of one paragraph is never cut.
-export function HubIntro({ path, className }: { path: string; className?: string }) {
+//
+// `lead` opens the first paragraph: today's price, store and day on /sealed (2026-12-22), inside the same clamped lines, so it
+// adds no height and nothing moves when the visitor's own market replaces it.
+export function HubIntro({ path, className, lead }: { path: string; className?: string; lead?: ReactNode }) {
   const paragraphs = hubIntro(path);
   if (!paragraphs.length) return null;
   const [first, ...rest] = paragraphs;
   return (
     <div data-hub-intro="" className={className ?? "mt-3 max-w-3xl space-y-2.5 text-sm leading-relaxed text-slate-400"}>
-      <p>{withLinks(first)}</p>
+      <p>
+        {lead && <>{lead} </>}
+        {withLinks(first)}
+      </p>
       {rest.length > 0 && (
         <details className="group/intro">
           <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 font-semibold text-brand-400 hover:underline [&::-webkit-details-marker]:hidden">

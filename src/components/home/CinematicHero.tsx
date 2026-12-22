@@ -83,6 +83,7 @@ export function CinematicHero({
   freshnessAt,
   region,
   rating,
+  answer,
 }: {
   totalCards: number;
   // Per-market counts for the stat line. Without a `region` they follow the country switcher (HeroStats is a client
@@ -97,6 +98,8 @@ export function CinematicHero({
   region?: HeroRegion;
   /** The site's rating, shown only once enough real ratings exist (SiteRatingBadge decides). */
   rating?: SiteRating | null;
+  /** Today's price, store and day in one sentence (lib/home-box-load.ts getHomeBoxLine): what an AI answer reads first. */
+  answer?: string | null;
 }) {
   // "US" on the root page (US first, owner 2026-09-24); a region page passes its own.
   const heroAdjective = region?.adjective ?? "US";
@@ -124,10 +127,10 @@ export function CinematicHero({
           <span className="rb-flame-text rb-flame-live">Riftbound</span> Card Prices{region ? ` in ${SHORT_PLACE[region.code]}` : ""}
         </h1>
 
-        <p className="rb-rise hero-sub mx-auto mt-4 max-w-4xl text-slate-300 sm:mt-5" style={riseAt(1)}>
+        <p className="rb-rise hero-sub mx-auto mt-4 max-w-5xl text-slate-300 sm:mt-5" style={riseAt(1)}>
           <strong className="block text-lg font-semibold text-white sm:text-xl">Every price. One look.</strong>
           <span className="mt-1.5 block text-sm leading-relaxed sm:text-base">
-            Buy Riftbound cards at the best price. Price check any card and find the cheapest place to buy: live Riftbound prices from every {heroAdjective} retailer we track, updated daily.
+            Buy Riftbound cards at the best price. {answer ? `${answer} ` : null}Price check any card and find the cheapest place to buy: live Riftbound prices from every {heroAdjective} retailer we track{answer ? "." : ", updated daily."}
           </span>
         </p>
 

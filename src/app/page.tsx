@@ -16,7 +16,7 @@ import { GiveawayHomeBanner } from "@/components/giveaway/GiveawayHomeBanner";
 import { UsCheapestRow } from "@/components/UsCheapestRow";
 import { getUsRowPick } from "@/lib/us-row-pick";
 import { HomeBoxShelf } from "@/components/home/HomeBoxShelf";
-import { getHomeShelves } from "@/lib/home-box-load";
+import { getHomeBoxLine, getHomeShelves } from "@/lib/home-box-load";
 import { RIOT_DRAWINGS } from "@/lib/riot-drawings";
 import { EditorialHub } from "@/components/home/EditorialHub";
 import { HomeReads } from "@/components/home/HomeReads";
@@ -355,6 +355,7 @@ export default async function HomePage() {
         freshness={freshness}
         freshnessAt={freshnessAt}
         rating={rating}
+        answer={await getHomeBoxLine(country)}
       />
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/home/FlagshipSisters.tsx). */}
       <FlagshipSisters className="-mt-6 max-md:hidden" />

@@ -12,7 +12,7 @@
 
 import { formatDayUtc, formatMoney } from "./format";
 import type { MarketView } from "./market-rows";
-import { isAdMarketRow } from "./sealed-answer";
+import { endStop, isAdMarketRow } from "./sealed-answer";
 
 export function cardAnswer(view: MarketView, opts: { name: string; place: string }): string | null {
   const fmt = (c: number) => formatMoney(c, view.currency);
@@ -27,7 +27,7 @@ export function cardAnswer(view: MarketView, opts: { name: string; place: string
     const day = dayOf(best.lastSeen);
     return (
       `Cheapest in-stock price for ${opts.name} in ${opts.place}${day ? ` (checked ${day})` : ""}: ` +
-      `${fmt(best.priceCents)} at ${best.retailerName}. ` +
+      `${fmt(best.priceCents)} at ${endStop(best.retailerName)} ` +
       `${n} ${n === 1 ? "store" : "stores"} we track ${n === 1 ? "has" : "have"} it in stock.`
     );
   }
@@ -37,7 +37,7 @@ export function cardAnswer(view: MarketView, opts: { name: string; place: string
     const day = dayOf(last.lastSeen);
     return (
       `No store we track has ${opts.name} in stock in ${opts.place} right now. ` +
-      `The last store price we saw was ${fmt(last.priceCents)} at ${last.retailerName}${day ? ` on ${day}` : ""}.`
+      `The last store price we saw was ${fmt(last.priceCents)} at ${day ? `${last.retailerName} on ${day}.` : endStop(last.retailerName)}`
     );
   }
   return null;
