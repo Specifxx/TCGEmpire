@@ -1,0 +1,11 @@
+name: tmp probe
+on:
+  push:
+    branches: ["claude/project-thread-nzsa16"]
+    paths: ["scripts/tmp-probe.txt"]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/tmp-probe.mjs
