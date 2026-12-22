@@ -122,6 +122,7 @@ longer lands on its entry.
 - **eBay calls go to sealed first (owner, 2026-11-19):** the singles passes prime with `hold: SEALED_EBAY_HOLD` (500) so the sealed pass after them always has its calls; the 600 live-remaining reserve is the hard stop. Cards get eBay only from what sealed leaves. [2026-11-19](../DECISIONS.md#ebay-calls-go-to-sealed-first-the-most-popular-first-cards-get-what-is-left-2026-11-19-owner)
 
 - **Vercel Web Analytics has one hourly budget (2026-12-20):** every query goes through `lib/analytics/vercel.ts` `get()`, counted against `VERCEL_WA_HOURLY_BUDGET` (300 of Vercel's ~400) with a shared 429 breaker; /admin/analytics and the earnings/HQ counts draw stored copies with an "as of" time; never query Web Analytics from a branch script in a loop. [2026-12-20](../DECISIONS.md#2026-12-20-web-analytics-api-one-hourly-budget-stored-copies-and-a-breaker-owner-i-cant-even-see-any-of-our-analytics)
+- **Visit signals feed the weekly list (owner, 2026-12-22):** one visit in three on the five main sites sends `visit_step`, `page_speed` and its failed searches (`lib/visit-signals.ts`, same file in each repo); `lib/analytics/signals.ts` reads them once a day into "What the data says, what we change" on /admin/earnings and the Monday email. [2026-12-22](../DECISIONS.md#2026-12-22-visit-signals-steps-to-a-buy-click-real-page-speed-searches-that-find-nothing-owner-collect-more-data-and-keep-improving)
 
 ## Databases
 

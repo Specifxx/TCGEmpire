@@ -1,3 +1,4 @@
+import { loadSignals, signalProblems } from "@/lib/analytics/signals";
 import { NextResponse } from "next/server";
 import { sendEmail, sendEmailBrevo, isBrevoEnabled, getLastEmailError } from "@/lib/email";
 import { ownerEmail } from "@/lib/ops/owner";
@@ -57,7 +58,11 @@ async function handleGET(req: Request) {
     .catch(() => undefined);
   // The Web Analytics budget (lib/analytics/vercel-budget.ts): counts and times only.
   const analytics = await analyticsBudgetState().catch(() => undefined);
-  return NextResponse.json({ ...(await siteSelfReport(process.env, { storePlanSubscriptions })), earnings, analytics, abCuts });
+  // The visit signals (lib/analytics/signals.ts): which site stopped sending, or a stale copy. No counts.
+  const signals = await loadSignals()
+    .then((d) => signalProblems(d, Date.now()))
+    .catch(() => undefined);
+  return NextResponse.json({ ...(await siteSelfReport(process.env, { storePlanSubscriptions })), earnings, analytics, abCuts, signals });
 }
 
 const MAX_BODY = 300_000;

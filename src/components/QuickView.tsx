@@ -54,6 +54,7 @@ import { cardImageSrc } from "@/lib/card-image-url";
 import { PriceDropAlertCta } from "./PriceDropAlertCta";
 import { FreeLimitPanel } from "./FreeLimitPanel";
 import { FREE_LIMIT_STATUS, parseFreeLimit, type FreeLimitBody } from "@/lib/free-limits";
+import { visitStep } from "@/lib/visit-signals";
 
 interface RetailerPrice {
   id: string;
@@ -117,6 +118,7 @@ export function QuickViewProvider({
     // people actually stop to look at", distinct from search/view counts
     // (which mix quickview opens with full page loads and API traffic).
     trackEvent("quickview_open", { card: c.slug ?? c.id });
+    visitStep("qv");
     // The other writer of the recently-viewed rail — see CardViewBeacon for
     // the card page's own call and why imageSrc must go through the helper.
     pushRecentCard({

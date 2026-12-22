@@ -29458,3 +29458,22 @@ sites, OP Compare's "bar" smart-ad format and this site's Android test strip. Al
 the rc-db1 lines too). What stays: ads inside the page (price-table rows, the phone TCGplayer row, the quick view strip), the
 bottom nav, sticky buy bars on product pages, the small Feedback buttons, alerts and sign-in a visitor asks for. The giveaway itself
 is unchanged: its page, home strip and footer link still reach it. Turn any of these back on only with the owner.
+
+## 2026-12-22: Visit signals: steps to a buy click, real page speed, searches that find nothing (owner: "collect more data and keep improving")
+
+We counted buy clicks and page views but not where a visit stops, and robots that only load a page hid it. One visit in three now
+sends (`lib/visit-signals.ts`, `components/VisitSignals.tsx`, the same files on DexCompare, MTG Compare, TCG Prices, OP Compare and
+RiftCompare): `visit_step` {k: "<phone|desk>:<landing page>:<step>", w: 3}, each step once a visit (`act` is the first real tap, key,
+scroll or mouse move, so rates are out of people), and `page_speed` {lcp, inp, cls}, bucketed, once a visit for the page it landed on.
+Searches that find nothing reach Vercel on every one of the five, through `missWords`, which sends nothing when the words hold an
+email address or a long number. No id, no URL, nothing kept past the tab, no visible change. RiftCompare reads them once a day into
+the Monday report's "What the data says, what we change" list. Never add a step or page class without keeping every key under 100
+(Vercel answers 100 groups a query; `tests/visit-signals.test.ts`).
+
+The reader is `src/lib/analytics/signals.ts`: 25 queries at most once in 20 hours inside the shared hourly budget
+(`/api/cron/earnings-refresh`), one stored copy plus a buy-rate snapshot a week. Its list is ranked by rule, not by hand: a leak is a
+site 30% behind the other sites for the same device and landing page at p < 0.01; a slow page is past Google's "good" line for one
+visit in four; a search counts from three times a week. It prints on /admin/earnings and in the Monday email, and the ops check
+`analytics:signals` warns when a site stops sending. The weekly loop takes its next fix or A/B test from it.
+Amazon's own figures stop when a country is signed out in the owner's browser, which read as a collapse on 21 Dec: the Monday email now
+names each country read only part of the week, beside our own count of Amazon clicks (`amazonGapLine`).

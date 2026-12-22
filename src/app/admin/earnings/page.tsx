@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { loadPlacements, placementLines } from "@/lib/earnings/placements";
+import { loadSignals, signalLines } from "@/lib/analytics/signals";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
@@ -105,7 +106,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
 
   const range: RangeKey = isRangeKey(searchParams.range) ? searchParams.range : "30d";
   const display = (DISPLAY as readonly string[]).includes(String(searchParams.cur)) ? String(searchParams.cur) : "AUD"; // the owner's currency (2026-10-25)
-  const [sources, costs, placements] = await Promise.all([loadEarnings(searchParams.fresh === "1"), loadCosts(searchParams.fresh === "1"), loadPlacements().catch(() => null)]);
+  const [sources, costs, placements, signals] = await Promise.all([loadEarnings(searchParams.fresh === "1"), loadCosts(searchParams.fresh === "1"), loadPlacements().catch(() => null), loadSignals().catch(() => null)]);
   const today = dayIn(Date.now());
   const money = (c: number) => formatMoney(c, display);
   // The growth line (2026-10-28): per day, or as a running total.
@@ -364,6 +365,20 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
           </div>
         </div>
       </div>
+
+      {/* What the data says, what we change (lib/analytics/signals.ts, 2026-12-22): leaks, slow pages, searches that find nothing. */}
+      {signalLines(signals).length > 0 && (
+        <section className="card-surface mt-4 rounded-2xl border border-ink-700 p-4" data-signals>
+          <div className="text-[11px] font-bold uppercase tracking-widest text-slate-400">What the data says, what we change</div>
+          <div className="mt-2 space-y-1 text-sm text-slate-300">
+            {signalLines(signals).map((l, i) => (
+              <p key={i} className={l.startsWith("  ") ? "pl-4 text-slate-400" : undefined}>
+                {l.trim()}
+              </p>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* The placement table (lib/earnings/placements.ts, boxes and cases plan W1, 2026-12-18): views, buy clicks, click rate. */}
       {placementLines(placements, today).length > 0 && (
