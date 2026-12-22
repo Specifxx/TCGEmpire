@@ -126,9 +126,11 @@ function buildFaqs(now: Date): { q: string; a: string }[] {
     if (next.champions?.length) {
       faqs.push({
         q: `Which champions are in ${next.name}?`,
-        a: `${next.champions.length} champion Legends are confirmed: ${next.champions.join(
-          ", ",
-        )}. The full card list has not been revealed.`,
+        a: `${
+          next.legends && next.legends > next.champions.length
+            ? `${next.champions.length} of its ${next.legends} Legends are known`
+            : `${next.champions.length} champion Legends are confirmed`
+        }: ${next.champions.join(", ")}. The full card list has not been published.`,
       });
     }
     if (preorderRouteForSet(next.code)) {
@@ -158,22 +160,6 @@ function buildFaqs(now: Date): { q: string; a: string }[] {
       next ? ` ${next.name} is next, on ${releaseDateLabel(next.date)}.` : ""
     }`,
   });
-
-  const undated = released.filter((r) => !r.date);
-  // "…the way it later did for <first set with a date>" is read from the
-  // calendar, not typed: naming a set here is the same rot this page exists to
-  // end, and it would be quietly wrong the moment the first dated set changed.
-  const firstDated = RELEASES.find((r) => r.date);
-  if (undated.length && firstDated) {
-    faqs.push({
-      q: "Why don't the older sets have exact release dates?",
-      a: `Riot never published street dates for ${undated
-        .map((r) => r.name)
-        .join(", ")} the way it later did for ${
-        firstDated.name
-      } and everything after it. We list them in release order — the order every set list and legality note agrees on — rather than inventing dates we can't source.`,
-    });
-  }
 
   faqs.push({
     q: "Do Riftbound release dates change?",
@@ -280,7 +266,7 @@ export default function ReleaseDatesPage() {
             <>
               <strong className="text-white">{next.name}</strong> is the next Riftbound set
               {next.cards != null ? <> — {cardCountLabel(next)}</> : null}
-              {next.champions?.length ? <>, with {next.champions.length} new champion Legends</> : null}.{" "}
+              {next.champions?.length ? <>, with {next.legends ?? next.champions.length} champion Legends</> : null}.{" "}
               {SITE_NAME} will compare every card&apos;s price across every store we track from the day it lands. Every
               release Riot has announced is listed below.
             </>
@@ -319,9 +305,9 @@ export default function ReleaseDatesPage() {
             )}
           </div>
           <div className="card-surface p-3 text-center text-sm font-semibold text-white">
-            {next.champions?.length ? `${next.champions.length} new Legends` : "Champions TBA"}
+            {next.champions?.length ? `${next.legends ?? next.champions.length} Legends` : "Champions TBA"}
             <span className="mt-0.5 block text-xs font-normal text-slate-500">
-              {next.champions?.length ? `${next.champions.slice(0, 3).join(", ")}…` : "not announced yet"}
+              {next.champions?.length ? `${next.champions.length} known: ${next.champions.slice(0, 3).join(", ")}…` : "not announced yet"}
             </span>
           </div>
           {/* Points at the pre-order comparison, not /sealed — /sealed drops
@@ -433,9 +419,8 @@ export default function ReleaseDatesPage() {
         </div>
         <p className="mt-3 text-xs leading-relaxed text-slate-500">
           Card counts are each set&apos;s own printed base total — the denominator on every card in it — not a catalogue
-          row count, so Signature, over-numbered and promo printings above that total aren&apos;t included. Dates from
-          Riot&apos;s published announcements; a set marked “Date never published” released before Riot began giving
-          street dates, and we list it in order rather than guessing one.
+          row count, so Signature, over-numbered and promo printings above that total aren&apos;t included. Dates are the
+          English release dates.
         </p>
       </div>
 
@@ -456,10 +441,19 @@ export default function ReleaseDatesPage() {
               . {next.note}
             </p>
             <p className="mt-3">
-              The full card list, the set&apos;s mechanics and its chase-card structure{" "}
-              <strong className="text-slate-200">have not been announced</strong>. We&apos;ll list them here as Riot
-              reveals them — and this page will never show a card, a price or a spoiler we can&apos;t source. For the
-              buyer&apos;s-eye view of everything scheduled after it, see the{" "}
+              The full card list <strong className="text-slate-200">has not been published</strong>.{" "}
+              {next.spoilersHref ? (
+                <>
+                  Every card shown so far, with its text and who showed it, is in{" "}
+                  <Link href={next.spoilersHref} className="text-brand-300 underline-offset-2 hover:underline">
+                    the {next.name} spoiler gallery
+                  </Link>
+                  .
+                </>
+              ) : (
+                <>Cards are listed here as Riot reveals them.</>
+              )}{" "}
+              For the buyer&apos;s-eye view of everything scheduled after it, see the{" "}
               <Link href="/blog/riftbound-2027-set-roadmap" className="text-brand-300 underline-offset-2 hover:underline">
                 2027 set roadmap
               </Link>

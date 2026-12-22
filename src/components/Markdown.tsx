@@ -93,6 +93,21 @@ export function InlineMarkdown({ content }: { content: string }) {
   return <>{inline(content, "il")}</>;
 }
 
+/**
+ * Whether a 358px phone column holds a table without a cell running over two lines: 24px of padding a column, about 7.4px a
+ * character, and room for the price chip a card link carries.
+ */
+export function fitsPhone(head: string[], rows: string[][]): boolean {
+  const plain = (cell: string) =>
+    cell.replace(/\[([^\]]*)\]\(([^)]*)\)/g, (_, label: string, href: string) => (href.startsWith("/card/") ? `${label} US$000.00` : label)).replace(/[*`]/g, "");
+  const chars = head.map((h, j) => {
+    const cells = [h, ...rows.map((r) => r[j] ?? "")].map(plain);
+    const longestWord = Math.max(...cells.flatMap((c) => c.split(/\s+/)).map((w) => w.length));
+    return Math.max(longestWord, Math.max(...cells.map((c) => c.length)) / 2);
+  });
+  return chars.reduce((sum, n) => sum + n, 0) * 7.4 + head.length * 24 <= 358;
+}
+
 export function Markdown({ content, cards }: { content: string; cards?: MarkdownCards }) {
   const lines = content.replace(/\r\n/g, "\n").trim().split("\n");
   const blocks: React.ReactNode[] = [];
@@ -168,14 +183,16 @@ export function Markdown({ content, cards }: { content: string; cards?: Markdown
         rows.push(cells(lines[i]));
         i++;
       }
-      const scrolls = head.length > 2;
+      const scrolls = head.length > 2 && !fitsPhone(head, rows);
       const headText = head.map((h) => h.replace(/\*\*|`/g, "")).join(", ");
       blocks.push(
         // Wide tables scroll inside their own container rather than making the
         // whole article scroll sideways on a phone.
         //  - Tables with 3+ columns keep the 32rem floor and scroll: squeezing
         //    the 3-column pokemon-collector-to-riftbound table into 356px made
-        //    its rows 357px tall instead of 137 (2026-09-23).
+        //    its rows 357px tall instead of 137 (2026-09-23). A table of short
+        //    cells drops it (2026-12-22, fitsPhone): the floor hid the release
+        //    dates of the sets-in-order guide off the right of every phone.
         //  - 2-column tables drop the floor and fit the phone column. At 390 the
         //    2-column "Adjustment | Typical effect" table was 512px wide in a
         //    358px box, which hid 154px mid-sentence; it now fits at 356px.

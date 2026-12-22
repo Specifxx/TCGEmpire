@@ -1,18 +1,8 @@
 import Link from "next/link";
 import { CardTile } from "@/components/CardTile";
-import type { RevealTile } from "@/lib/radiance-reveals";
-import {
-  LEGACY_REVEALS,
-  REVEAL_KIND_HELP,
-  REVEAL_KIND_LABEL,
-  daySources,
-  groupByRevealDay,
-  isOfficialKind,
-  revealDayLabel,
-  revealKey,
-  type RevealEntry,
-  type RevealKind,
-} from "@/lib/reveals/legacy";
+import { REVEAL_KIND_HELP, REVEAL_KIND_LABEL, daySources, groupByRevealDay, isOfficialKind, revealDayLabel, type RevealKind } from "@/lib/reveals/legacy";
+import { isNumberedCard, type RevealItem } from "@/lib/reveals/legacy-items";
+import { revealImageSrc } from "@/lib/reveals/legacy-live";
 import { LEGACY_SET_CODE, LEGACY_TOTAL_CARDS } from "@/lib/sets/legacy";
 
 // The Legacy spoiler gallery (2026-12-17): every revealed Legacy card, newest
@@ -23,23 +13,12 @@ import { LEGACY_SET_CODE, LEGACY_TOTAL_CARDS } from "@/lib/sets/legacy";
 // long before Riot's card gallery lists them.
 //
 // Sources: the reveal log (lib/reveals/legacy.ts) joined by set + number to the
-// Card rows (lib/radiance-reveals.ts getLegacyRevealTiles). A logged card whose
-// row has not reached the database yet (it rides the next release) shows its
-// image without a link; a database card with no log entry came from Riot's
-// official gallery import and is badged Official on its import day.
-
-const OFFICIAL_GALLERY: RevealEntry["source"] = {
-  name: "Riot's card gallery",
-  url: "https://playriftbound.com/en-us/card-gallery/",
-};
-
-interface Item {
-  key: string;
-  collectorNumber: string;
-  revealedAt: string;
-  entry: RevealEntry;
-  tile?: RevealTile;
-}
+// Card rows (lib/radiance-reveals.ts getLegacyRevealTiles) by buildRevealItems,
+// with main's own copy of the log so a new card shows before the next release
+// (lib/reveals/legacy-live.ts). A logged card whose row has not reached the
+// database yet shows its image without a link; a database card with no log entry
+// came from Riot's official gallery import and is badged Official on its import
+// day. The spoilers post draws the same items its own way (LegacyRevealLead).
 
 function KindBadge({ kind }: { kind: RevealKind }) {
   const official = isOfficialKind(kind);
@@ -55,61 +34,18 @@ function KindBadge({ kind }: { kind: RevealKind }) {
   );
 }
 
-export function buildRevealItems(tiles: RevealTile[]): Item[] {
-  const byKey = new Map(tiles.map((t) => [revealKey(t.setCode, t.collectorNumber), t]));
-  const items: Item[] = LEGACY_REVEALS.map((e) => {
-    const key = revealKey(e.setCode, e.collectorNumber);
-    return { key, collectorNumber: e.collectorNumber, revealedAt: e.revealedAt, entry: e, tile: byKey.get(key) };
-  });
-  const logged = new Set(items.map((i) => i.key));
-  for (const t of tiles) {
-    const key = revealKey(t.setCode, t.collectorNumber);
-    if (logged.has(key)) continue;
-    const at = t.createdAt ? new Date(t.createdAt).toISOString() : new Date().toISOString();
-    items.push({
-      key,
-      collectorNumber: t.collectorNumber,
-      revealedAt: at,
-      tile: t,
-      entry: {
-        externalId: t.id,
-        setCode: t.setCode,
-        collectorNumber: t.collectorNumber,
-        name: t.name,
-        revealedAt: at,
-        kind: "official",
-        shownBy: "Riot Games, in its official card gallery",
-        source: OFFICIAL_GALLERY,
-        image: t.imageThumbUrl ?? t.imageUrl ?? "",
-      },
-    });
-  }
-  return items;
-}
-
-export function LegacyRevealGallery({
-  tiles,
-  headingId = "legacy-reveal-gallery-h",
-  compact = false,
-}: {
-  tiles: RevealTile[] | null;
-  headingId?: string;
-  /** In an article: the newest two reveal days, then a link to the full gallery. */
-  compact?: boolean;
-}) {
-  if (!tiles) return null; // after release day, or the read failed: the set page's own list takes over
-  const items = buildRevealItems(tiles);
-  if (items.length === 0) return null;
+export function LegacyRevealGallery({ items }: { items: RevealItem[] | null }) {
+  // null after release day, or when the read failed: the set page's own list takes over.
+  if (!items || items.length === 0) return null;
   const days = groupByRevealDay(items);
-  const shown = compact ? days.slice(0, 2) : days;
-  const mainSet = items.filter((i) => /^\d+\/\d+$/.test(i.collectorNumber) && parseInt(i.collectorNumber, 10) <= LEGACY_TOTAL_CARDS).length;
+  const mainSet = items.filter((i) => isNumberedCard(i.collectorNumber)).length;
   const captured = items.filter((i) => !isOfficialKind(i.entry.kind)).length;
   const newest = days[0]?.day;
 
   return (
-    <section aria-labelledby={headingId} className="card-surface p-5" id="legacy-reveals">
+    <section aria-labelledby="legacy-reveal-gallery-h" className="card-surface p-5" id="legacy-reveals">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id={headingId} className="text-xl font-extrabold text-white">
+        <h2 id="legacy-reveal-gallery-h" className="text-xl font-extrabold text-white">
           Every Legacy card revealed so far
         </h2>
         <p className="num text-sm text-slate-300">
@@ -124,7 +60,7 @@ export function LegacyRevealGallery({
         gallery lists them ({captured} so far). Their text and art can still change. Every card links its source.
       </p>
 
-      {shown.map(({ day, items: dayItems }) => {
+      {days.map(({ day, items: dayItems }) => {
         const notes = dayItems.filter((i) => i.entry.note);
         return (
           <div key={day} className="mt-6">
@@ -139,7 +75,7 @@ export function LegacyRevealGallery({
                   ) : (
                     <figure className="overflow-hidden rounded-lg border border-ink-700 bg-ink-900">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={i.entry.image} alt={`${i.entry.name}, Legacy ${i.collectorNumber}`} loading="lazy" width={600} height={838} className="h-auto w-full" />
+                      <img src={revealImageSrc(i.entry)} alt={`${i.entry.name}, Legacy ${i.collectorNumber}`} loading="lazy" width={600} height={838} className="h-auto w-full" />
                       <figcaption className="p-2 text-xs text-slate-300">
                         <span className="font-semibold text-white">{i.entry.name}</span> · LGC {i.collectorNumber}
                       </figcaption>
@@ -180,15 +116,9 @@ export function LegacyRevealGallery({
       })}
 
       <p className="mt-5 text-sm">
-        {compact && days.length > shown.length ? (
-          <Link href="/sets/legacy#legacy-reveals" className="font-semibold text-brand-300 underline-offset-2 hover:underline">
-            Every earlier Legacy reveal, day by day →
-          </Link>
-        ) : (
-          <Link href={`/sets/legacy/gallery`} className="font-semibold text-brand-300 underline-offset-2 hover:underline">
-            Browse and filter all {LEGACY_SET_CODE} cards in the gallery →
-          </Link>
-        )}
+        <Link href="/sets/legacy/gallery" className="font-semibold text-brand-300 underline-offset-2 hover:underline">
+          Browse and filter all {LEGACY_SET_CODE} cards in the gallery →
+        </Link>
       </p>
       <p className="mt-2 text-xs text-slate-500">
         Card art and text © Riot Games. Shown for news and reference under Riot&apos;s fan content terms, credited to the

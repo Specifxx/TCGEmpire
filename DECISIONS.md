@@ -29614,3 +29614,34 @@ did not cause it, but reading it showed two things to fix.
 - To challenge again, first add custom "bypass" rules (they run before Bot Protection) for `/api/ebay/` on TCG Prices and for the
   helpers above, then change the file and run the job.
 - For any one-off job on a branch that changes something live: never merge it to `main` with its `push` trigger.
+
+## 2026-12-22: Legacy previews: the spoilers post opens with the cards, and a reveal is live in minutes
+
+Bill: "understand why our sites were performing well before ... implement changes to help us reach a higher peak", with visitors ahead
+of buy clicks. On this site the peak was Radiance: about 2,000 phone visitors a week from Reddit and 1,100 to 1,500 clicks a week from Google
+in October, landing on the pre-order page, the galleries, and the spoiler, Signature and chase-card posts. Legacy's previews
+(4 to 16 January) are the next time that audience goes looking, so the page Google already sends them to had to be ready first.
+
+- **`/blog/riftbound-legacy-spoilers-set-6` opens with the gallery** (`LegacyRevealLead`). On a phone the first card was 4,386 px down
+  (now 691) and the page 31,574 px long (now 17,336), while every site ranking above it opens with the cards. Under the prose,
+  `[[reveals]]` prints every card's text, which no card picture gives a search engine or a screen reader. Title, H1, description, share
+  title and modified date come from the reveal log, so they are never a count behind the pictures. After release the gallery steps down
+  and the post links the set page.
+- **New cards arrive minutes after they are committed, not with the next release.** Pages read the data their release bundled, so a card
+  captured in the evening waited for the next day's build. The post, its feed and `/sets/legacy` now read the log, the captured rows and any
+  picture the release lacks from `main` on GitHub (`lib/reveals/legacy-live.ts`, kept a day), and `legacy-reveals-live.yml` clears that one
+  entry after each commit (`/api/revalidate?scope=legacy-reveals`). It waits 5.5 minutes because GitHub serves the old file for up to five.
+  If GitHub cannot be read, or its log is shorter than the release's, the page draws the release's. `/sets/legacy` keeps a CDN copy no purge
+  reaches, so it follows within six hours.
+- **Legacy's size was wrong on nine pages.** Riot writes "239 (93 Showcase)" the way it wrote "167 (61 Showcase)" for Radiance, whose
+  catalogue shows what that means: 167 numbered cards, with the Showcase cards numbered above and beside them. So Legacy is 239 numbered
+  cards **plus** 93 Showcase, 332 in all; we had said 93 *of* the 239. `totalCards` is set for LGC, "/239" in a listing now reads as Legacy, and
+  `tests/set-sizes.test.ts` fails a post that says otherwise.
+- **The first four sets have dates.** The calendar said Riot never published them. Origins and Proving Grounds came out in English on
+  31 October 2025, Spirit Forged on 13 February 2026 and Unleashed on 8 May 2026. "Every Riftbound set, in order", which still called Radiance
+  unreleased, is rewritten around them, and a test holds its table to the calendar. `/release-dates` says Legacy has 12 Legends, nine
+  known, instead of "8 new Legends".
+- **Article tables of short cells fit a phone** (`fitsPhone` in `components/Markdown.tsx`). Every table of three or more columns kept a 512 px
+  floor, so the sets guide hid its release dates off the right edge. 27 of 117 such tables now show whole at 390 px; the rest still scroll.
+- **Guard and read.** The pre-order line and the email form stay on the post (the 5 January read of sign-ups per visitor covers it). Read
+  again on 19 January: Google clicks a week to the post (52 in the week to 20 December, at position 6 to 8) and phone visitors to it.

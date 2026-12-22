@@ -70,10 +70,8 @@ test("the calendar splits at today's date, and rolls forward on its own", () => 
   }
 });
 
-test("undated historical sets stay on the released side, and placeholders stay upcoming", () => {
+test("the sets already out are on the released side, and placeholders stay upcoming", () => {
   const { released, upcoming } = splitCalendar(at("2026-09-01"));
-  // Riot never published street dates for these four. They must not be pushed
-  // into "upcoming" by a date test just because they have no date.
   for (const name of ["Origins", "Origins: Proving Grounds", "Spirit Forged", "Unleashed"]) {
     assert.ok(released.some((r) => r.name === name), `${name} must count as released`);
   }
@@ -87,11 +85,12 @@ test("undated historical sets stay on the released side, and placeholders stay u
   assert.ok(splitCalendar(at("2028-06-01")).upcoming.some((r) => r.name === "Set 9"));
 });
 
-test("a window-only entry never also carries a date", () => {
+test("every entry carries a date or a window, never both", () => {
   // Both set means splitCalendar's own rule is ambiguous, and releaseWhenLabel
-  // would silently prefer one and drop the other.
+  // would silently prefer one and drop the other. Neither means a set that is out
+  // would read as upcoming for good.
   for (const r of RELEASES) {
-    assert.ok(!(r.date && r.window), `${r.name} sets both date and window`);
+    assert.ok(!r.date !== !r.window, `${r.name} must set exactly one of date and window`);
   }
 });
 

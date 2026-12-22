@@ -35,6 +35,10 @@ const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
 // what Riot's 180 was counting. Prose therefore reports BOTH — the announcement
 // and the printed number — instead of picking one and calling it confirmed.
 //
+// RECONCILED, 2026-12-22: Riot's rundown now reads "167 (61 Showcase)", the
+// printed number with the Showcase cards on top of it. The calendar's note
+// carries that; the dated posts of the time keep both figures.
+//
 // Legacy and The Reckoning are deliberately NOT touched here, even though
 // Riot's same rundown states their counts just as flatly ("346 (93 Showcase)",
 // "264 (67 Showcase)") — they're far enough out (Jan/Apr 2027) that
@@ -51,15 +55,9 @@ test("Radiance's card count is confirmed, not approximate, and the note carries 
   );
   // 167, from the card itself. Was 180 (Riot's announcement) until 2026-09-19.
   assert.equal(radiance!.cards, 167);
-  assert.match(
-    radiance!.note,
-    /66/,
-    "the note should still carry the Showcase-card detail Riot published alongside its own total",
-  );
-  // Both numbers survive in the note, because they genuinely disagree and the
-  // reader is better served by the disagreement than by a confident wrong one.
-  assert.match(radiance!.note, /180/, "the note must still report Riot's announced total");
-  assert.match(radiance!.note, /167\/167/, "…and the number actually printed on a card");
+  // Riot's own page as it reads since the set came out: "167 (61 Showcase)".
+  assert.match(radiance!.note, /167 numbered cards, plus 61 Showcase printings/, "the note carries both of Riot's figures");
+  assert.doesNotMatch(radiance!.note, /180/, "the announcement's figure is superseded");
 });
 
 test("the printed denominator routes to RAD in BOTH setFromTotal copies, and the disproved guesses are gone", () => {

@@ -1227,16 +1227,16 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
   ],
   "riftbound-legacy-spoilers-set-6": [
     {
-      "src": "https://cdn.riftscribe.gg/cards/thumbnails/large/unl-169-219-8a7c5deb6650fad5.webp",
-      "alt": "Ashe, Focused (Unleashed) card"
+      "src": "/legacy-spoilers/lgc-223-lux-light-of-demacia.jpg",
+      "alt": "Lux, Light of Demacia (Legacy) card"
     },
     {
-      "src": "https://cdn.riftscribe.gg/cards/thumbnails/large/ogs-007-024-52d2042994109c78.webp",
-      "alt": "Garen, Rugged (Origins: Proving Grounds) card"
+      "src": "/legacy-spoilers/lgc-252-singed-mad-chemist.jpg",
+      "alt": "Singed, Mad Chemist (Legacy, Showcase 252/239) card"
     },
     {
-      "src": "https://tcgplayer-cdn.tcgplayer.com/product/712806_in_1000x1000.jpg",
-      "alt": "Legacy - Booster Display: product photo"
+      "src": "/legacy-spoilers/lgc-029-tryndamere-wrathful.jpg",
+      "alt": "Tryndamere, Wrathful (Legacy) card"
     }
   ],
   "riftbound-card-values": [
