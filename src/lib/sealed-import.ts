@@ -793,6 +793,19 @@ const LEGACY_FOUR = ["tryndamere", "ashe", "lux", "garen"];
 // what makes this list exactly these four. See the check's own comment.
 const SELF_TYPED = new Set(["Booster Box", "Booster Case", "Booster Pack", "Sleeved Booster"]);
 
+/**
+ * What an eBay listing's price is held against (sealedFloorCents asks for half of it): the cheapest shop, or the middle price once three
+ * shops have the product in stock (2026-12-22). Held against the cheapest shop alone, "Radiance Booster Box" at GBP 42.30 passed because one
+ * of eleven UK shops asks GBP 75, and deck displays at one deck's price passed because a shop lists one so too.
+ */
+export function shopReference(rows: readonly { retailer: string; priceCents: number; inStock: boolean }[]): number {
+  const byShop = new Map<string, number>();
+  for (const r of rows) if (r.inStock) byShop.set(r.retailer, Math.min(byShop.get(r.retailer) ?? Infinity, r.priceCents));
+  const open = [...byShop.values()].sort((a, b) => a - b);
+  if (open.length < 3) return Math.min(...rows.map((r) => r.priceCents));
+  return Math.round((open[Math.ceil(open.length / 2) - 1] + open[Math.floor(open.length / 2)]) / 2);
+}
+
 const SET_NAME_CASE = /\b(?:origins|spirit\s*forged|unleashed|vendetta|radiance|legacy|reckoning)\s+case\b/;
 
 export function classifySealed(title: string): string {
@@ -1194,10 +1207,10 @@ export async function importSealed(): Promise<number> {
         const groups = [...(await getSealedGroups(m.country)), ...(await getPreorderGroups(m.country))];
         const currency = currencyOf(m.country);
         for (const g of groups) {
-          const nonEbay = g.listings.filter((l) => !l.retailer.startsWith("ebay")).map((l) => l.priceCents);
+          const nonEbay = g.listings.filter((l) => !l.retailer.startsWith("ebay"));
           if (!nonEbay.length) continue;
           const byCountry = marketRefs.get(g.groupKey) ?? new Map<string, { cents: number; currency: string }>();
-          byCountry.set(m.country, { cents: Math.min(...nonEbay), currency });
+          byCountry.set(m.country, { cents: shopReference(nonEbay), currency });
           marketRefs.set(g.groupKey, byCountry);
         }
       }
@@ -1392,7 +1405,7 @@ async function refreshEbaySealedMarket(
     { groupKey: "T1S|T1 Signature Edition|KR", setCode: null, name: "Korean T1 2025 Worlds Champion Signature Edition Box", productType: "T1 Signature Edition", imageUrl: T1_GROUP_IMAGE["T1S|T1 Signature Edition|KR"], language: "KR" },
   ];
   const haveKeys = new Set(groups.map((g) => g.groupKey));
-  // Trusted reference = cheapest NON-eBay (store/TCGplayer) price for the product, so
+  // Trusted reference = the NON-eBay (store/TCGplayer) price for the product (shopReference), so
   // the eBay search can reject listings priced implausibly below the real product.
   const trustedRef = (g: SealedGroup): number | null => {
     // startsWith, not an exact match: now that eBay writes per-market retailer
@@ -1400,8 +1413,8 @@ async function refreshEbaySealedMarket(
     // ebay_uk / ebay_sg rows as a trusted reference and let last run's eBay
     // price validate this run's — exactly the self-reinforcing loop the
     // "trusted = non-eBay" rule exists to prevent.
-    const nonEbay = g.listings.filter((l) => !l.retailer.startsWith("ebay")).map((l) => l.priceCents);
-    if (nonEbay.length) return Math.min(...nonEbay);
+    const nonEbay = g.listings.filter((l) => !l.retailer.startsWith("ebay"));
+    if (nonEbay.length) return shopReference(nonEbay);
     // No local reference for this market — borrow another market's, in
     // EBAY_SEALED_MARKETS' own priority order (US first, the dominant
     // TCGplayer-covered market), FX-converted into this market's currency.
@@ -1430,7 +1443,11 @@ async function refreshEbaySealedMarket(
     ...NEXUS_SEEDS.filter((s) => !haveKeys.has(s.groupKey)).map((s) => ({ ...s, language: undefined as "CN" | "KR" | undefined, referenceCents: null as number | null })),
     ...T1_SEEDS.filter((s) => !haveKeys.has(s.groupKey)).map((s) => ({ ...s, referenceCents: null as number | null })),
     ...RIOT_DRAWING_SEEDS.filter((s) => !haveKeys.has(s.groupKey)).map((s) => ({ ...s, referenceCents: null as number | null })),
-  ].filter((g) => ebaySealedWorthSearching(g.productType));
+  ]
+    .filter((g) => ebaySealedWorthSearching(g.productType))
+    // A box, case or pack no shop named the set of ("Riftbound - League Of Legends - Booster Box") has no search of its own: whatever eBay
+    // answers is some set's box. On 22 Dec 2026 one Radiance box at US$99 stood on /sealed as two more products this way.
+    .filter((g) => g.setCode || !SELF_TYPED.has(g.productType));
   const ebayRows: any[] = [];
   let truncated = false;
   for (const g of searchList) {
