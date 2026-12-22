@@ -277,6 +277,9 @@ longer lands on its entry.
   the daily Chrome read) sit beside earnings on `/admin/earnings`, in the growth report and in the digest, with conversion,
   earnings per click and a reconciliation against our tracked buy clicks. Counts only; read by the earnings-refresh cron and
   watched by the ops monitor's `network-clicks` entry. [2026-12-02](../DECISIONS.md)
+- **Earnings dashboard, phone first (2026-12-22):** `/admin/earnings` opens on one short overview (today, 7 and 30 days, profit, the
+  next checkpoint, late or failing reads); `?view=` sites, selling, clicks and setup hold the rest, and the data entry boxes
+  ("Amazon figures" too) are under Setup. Checkpoint amounts live in a private row, never in the source. [2026-12-22](../DECISIONS.md)
 - **Earnings dashboard (2026-10-24):** `/admin/earnings` shows Stripe, TCGplayer
   (Impact API), eBay Partner Network (Performance by Day report), AdSense
   (Management API) and Mediavine (entered by hand) for today / 7 / 30 / 90 days /
