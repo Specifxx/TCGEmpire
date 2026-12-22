@@ -1,0 +1,152 @@
+{
+  "title": "RiftCompare Hot 40: Baron Nashor climbs to #1 from #8, Thousand-Tailed Watcher moves into the top 3 (global, 22 December 2026)",
+  "url": "https://riftcompare.com/rising/hqfVRpPXkJSiyt2-ZCmMiUpjrTNomiOA",
+  "takenAt": "2026-12-22T07:27:38.820Z",
+  "comparedWith": "2026-12-15",
+  "cards": 40,
+  "top": [
+    {
+      "place": 1,
+      "card": "Baron Nashor",
+      "number": "UNL 147/219",
+      "price": "US$42.59",
+      "week": "+32.5%",
+      "move": "up 7"
+    },
+    {
+      "place": 2,
+      "card": "Irelia, Fervent",
+      "number": "SFD 057/221",
+      "price": "US$21.25",
+      "week": "+34.2%",
+      "move": "up 1"
+    },
+    {
+      "place": 3,
+      "card": "Thousand-Tailed Watcher",
+      "number": "OGN 116/298",
+      "price": "US$14.51",
+      "week": "+0.0%",
+      "move": "up 2"
+    },
+    {
+      "place": 4,
+      "card": "Time Warp",
+      "number": "OGN 122/298",
+      "price": "US$45.00",
+      "week": "+0.0%",
+      "move": "same"
+    },
+    {
+      "place": 5,
+      "card": "Rift Herald",
+      "number": "UNL 179/219",
+      "price": "US$13.99",
+      "week": "+0.0%",
+      "move": "up 9"
+    },
+    {
+      "place": 6,
+      "card": "Blade of the Exile",
+      "number": "RAD 150/167",
+      "price": "US$6.26",
+      "week": "+19.2%",
+      "move": "up 3"
+    },
+    {
+      "place": 7,
+      "card": "Falling Star",
+      "number": "OGN 029/298",
+      "price": "US$11.50",
+      "week": "+2.2%",
+      "move": "up 3"
+    },
+    {
+      "place": 8,
+      "card": "Astral Heron",
+      "number": "VEN 044/166",
+      "price": "US$20.00",
+      "week": "+0.1%",
+      "move": "down 1"
+    },
+    {
+      "place": 9,
+      "card": "Ahri, Nine-Tailed Fox (Showcase, Overnumbered)",
+      "number": "OGN 303/298",
+      "price": "US$194.00",
+      "week": "+0.6%",
+      "move": "up 2"
+    },
+    {
+      "place": 10,
+      "card": "Irelia, Fervent (Showcase, Overnumbered)",
+      "number": "SFD 225/221",
+      "price": "US$190.49",
+      "week": "+0.0%",
+      "move": "up 6"
+    }
+  ],
+  "climbers": [
+    {
+      "place": 21,
+      "card": "Shady Spectacles",
+      "number": "VEN 137/166",
+      "price": "US$4.25",
+      "week": "+73.0%",
+      "move": "up 257"
+    },
+    {
+      "place": 40,
+      "card": "Lonely Poro (Showcase, Overnumbered)",
+      "number": "UNL 221/219",
+      "price": "US$173.51",
+      "week": "+30.5%",
+      "move": "up 42"
+    },
+    {
+      "place": 24,
+      "card": "Arise!",
+      "number": "SFD 198/221",
+      "price": "US$14.00",
+      "week": "+0.0%",
+      "move": "up 40"
+    }
+  ],
+  "drops": [
+    {
+      "card": "Ambessa, The Wolf (Showcase, Promo)",
+      "number": "T1A 001/005",
+      "from": "US$87.99",
+      "now": "US$23.97",
+      "change": "−72.8%"
+    },
+    {
+      "card": "Xin Zhao, Vigilant (Showcase, Promo)",
+      "number": "T1A 002/005",
+      "from": "US$54.49",
+      "now": "US$15.00",
+      "change": "−72.5%"
+    },
+    {
+      "card": "Galio, Indefatigable (Showcase, Promo)",
+      "number": "T1A 003/005",
+      "from": "US$55.49",
+      "now": "US$18.00",
+      "change": "−67.6%"
+    },
+    {
+      "card": "Ahri, Nine-Tailed Fox (Showcase, Overnumbered)",
+      "number": "OGN 303a/298",
+      "from": "US$947.24",
+      "now": "US$330.00",
+      "change": "−65.2%"
+    },
+    {
+      "card": "Miss Fortune, Buccaneer (Showcase, Promo)",
+      "number": "T1A 004/005",
+      "from": "US$149.99",
+      "now": "US$54.95",
+      "change": "−63.4%"
+    }
+  ]
+}
