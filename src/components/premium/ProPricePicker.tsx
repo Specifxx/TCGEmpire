@@ -77,7 +77,7 @@ export function ProPricePicker({
   }, [hasPasses]);
   const annual = mode === "annual";
   const opt = (on: boolean) =>
-    `flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded px-2 py-1.5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 ${
+    `flex flex-1 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded px-1.5 py-1.5 text-sm sm:flex-row sm:gap-1.5 sm:px-2 font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 ${
       on ? "bg-ink-700 text-white shadow-sm" : "text-slate-400 hover:text-slate-200"
     }`;
   const cheapestPass = hasPasses && !passReadOnly ? passes[0] : null;

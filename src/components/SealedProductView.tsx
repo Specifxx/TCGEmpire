@@ -58,7 +58,10 @@ export function SealedProductView({
   return (
     <>
     {bf[shownMarket] && <BlackFridayStrip {...bf[shownMarket]!} />}
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)]">
+    {/* grid-cols-1 below lg (2026-12-22): with no column given the one track was as wide as its widest unbreakable row, and
+        the buy button's store name does not wrap, so "Buy at Galactic Toys & Collectibles" made both cards 414px on a
+        390px phone: the price card's right edge, the button's price and every "View" button were cut off. */}
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)]">
       {/* flex-wrap, and the alert form on a row of its own (2026-11-14): beside the 112px photo on a phone the form had
           a 190px column, its label ran to four lines and its field read "you@e". From lg the card is one column as before. */}
       <div data-sealed-price="" className="card-surface flex flex-wrap gap-4 p-4 lg:flex-col lg:flex-nowrap">

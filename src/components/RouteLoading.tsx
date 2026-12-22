@@ -55,7 +55,7 @@ export function MoversSkeleton() {
                       <Skeleton className="h-3.5 w-4/5" />
                       <Skeleton className="h-3 w-1/2" />
                     </div>
-                    <Skeleton className="hidden h-8 w-20 shrink-0 min-[360px]:block xl:hidden 2xl:block" />
+                    <Skeleton className="hidden h-8 w-20 shrink-0 sm:block xl:hidden 2xl:block" />
                     <div className="min-w-[5.25rem] shrink-0 space-y-1">
                       <Skeleton className="ml-auto h-3.5 w-12" />
                       <Skeleton className="ml-auto h-3 w-8" />

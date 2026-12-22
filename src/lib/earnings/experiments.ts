@@ -177,7 +177,8 @@ export const EXPERIMENTS: readonly Experiment[] = [
   { id: "p1", area: "growth", what: '"Open a virtual pack" (real odds, TCGplayer prices) on booster product pages vs none', sites: ["mtg"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-15", to: "2026-12-28", sequential: true },
   // d1 (CompareEmpire apps/dexcompare-sealed lib/xp.ts, components/DuelTeaser.tsx): the daily Price Duel's card (today's first pair,
   // "Which one costs more?") on the home and product pages vs the holdout. A hook: does a daily game bring people back?
-  { id: "d1", area: "retention", what: "daily Price Duel card (today's pair) on home + product pages vs none", sites: ["dex"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["back", "buy"], from: "2026-12-15", to: "2026-12-28", sequential: true },
+  { id: "d1", area: "retention", what: "daily Price Duel card (today's pair) on home + product pages vs none", sites: ["dex"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["back", "buy"], from: "2026-12-15", to: "2026-12-21", sequential: true },
+  // d1 CUT 22 Dec (20 Dec cut rule): buy 351 off vs 240 on with new visitors even (1,079 vs 1,037), paid 149 vs 108, back 87 vs 75.
   // w1 (owner, 2026-12-14: untapped-demand research item 6; CompareEmpire dexcompare-sealed lib/xp.ts, /us/missed-the-drawing): the
   // drawing products' rows open the quick view (compare) vs a large "Buy at <store> · $X" button straight to the cheapest offer (direct).
   { id: "w1", area: "growth", what: '/us/missed-the-drawing rows: quick view (compare) vs a direct "Buy at <store>" button (direct)', sites: ["dex"], event: "xp", kit: true, arms: ["compare", "direct"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-15", to: "2026-12-28", sequential: true },

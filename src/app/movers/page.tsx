@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getPriceMovers, recentMethodologyBreak } from "@/lib/price-history";
+import { getPriceMovers, recentMethodologyBreak, type Mover } from "@/lib/price-history";
+import { cardDisplayName } from "@/lib/card-name";
+import { cardHref } from "@/lib/card-url";
+import { formatMoney } from "@/lib/format";
 import { getTopDemand, FREE_DEMAND_ROWS } from "@/lib/demand";
 import { MostSearchedStrip } from "@/components/MostSearchedStrip";
 import { PriceWatch } from "@/components/PriceWatch";
@@ -174,6 +177,16 @@ export default async function MoversPage() {
 
   const liveSets = SETS.filter((s) => !s.comingSoon);
 
+  // The week's answer in one sentence (2026-12-22): the card that rose most and the card that fell most, with their prices.
+  const topUp = movers.spiking[0];
+  const topDown = movers.plummeting[0];
+  const moved = (m: Mover, verb: string) => (
+    <>
+      <Link href={cardHref(m.card)} prefetch={false} className="font-semibold text-white hover:underline">{cardDisplayName(m.card.name, m.card)}</Link>{" "}
+      {verb} {Math.abs(m.pct)}% to {formatMoney(m.nowCents, info.currency)}
+    </>
+  );
+
   return (
     <div className="flex flex-col gap-8">
       <script
@@ -181,37 +194,45 @@ export default async function MoversPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumb, collection, faqPage(FAQS)].filter(Boolean)) }}
       />
 
-      {/* Breadcrumb + hero */}
+      {/* Breadcrumb + hero. ON A PHONE THE LISTS COME FIRST (2026-12-22, DECISIONS.md): the first card used to start
+          1,080px down, under a strip of the same three cards, a description and a definition. Now the title, one sentence
+          with the week's answer, and the lists; how they are built moved under them, every word still in the page. */}
       <div>
-        <nav className="mb-3 flex items-center gap-1.5 text-xs text-slate-500" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-slate-300">Home</Link>
-          <span>/</span>
-          <span className="text-slate-300">Price Movers</span>
-        </nav>
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <nav className="flex items-center gap-1.5 text-xs text-slate-500" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-slate-300">Home</Link>
+            <span>/</span>
+            <span className="text-slate-300">Price Movers</span>
+          </nav>
+          {/* At the row's right end, so its thank-you card (right-aligned under it) stays on a phone's screen. */}
+          <ShareButton className="-my-2" name="Riftbound price movers this week" medium="movers" path="/movers" />
+        </div>
         <h1 className="text-2xl font-extrabold text-white sm:text-3xl">
           Riftbound price movers — this week
         </h1>
-        <ShareButton className="mt-3" name="Riftbound price movers this week" medium="movers" path="/movers" />
-        {/* Shop the top risers (boardroom 2026-11-20), in the first screen: Reddit visitors land here and almost never
-            clicked buy. The week's top three risers with today's cheapest price in the visitor's market and a Buy
-            button into the quick view; the cards getPriceMovers already loaded, nothing new read. */}
+        <AnswerBox className="mt-3">
+          <p>
+            {topUp && topDown ? (
+              <>
+                {preSwitch ? `In the week to ${asOfLabel}, ` : "In the past week "}
+                {moved(topUp, "rose the most, up")}, and {moved(topDown, "fell the most, down")}. Each price is {PRICE_BASIS} to {info.currency}.
+              </>
+            ) : (
+              <>
+                Riftbound price movers are the cards whose price has changed most in the past week, ranked in three lists —
+                biggest risers, biggest drops, and best value against a card&apos;s recent high — by {PRICE_BASIS} to {info.currency}.
+              </>
+            )}
+          </p>
+        </AnswerBox>
+        {/* Shop the top risers (boardroom 2026-11-20), in the first screen from sm up: the week's top three risers with
+            today's cheapest price in the visitor's market and a Buy button into the quick view; the cards getPriceMovers
+            already loaded, nothing new read. On a phone the first list opens with the same three, Buy buttons included. */}
         {movers.spiking.length > 0 && (
-          <div className="mt-4 max-w-2xl">
+          <div className="mt-4 hidden max-w-2xl sm:block">
             <RisersShop cards={movers.spiking.slice(0, 3).map((m) => m.card)} />
           </div>
         )}
-        {/* How the lists are built and the guide behind them (2026-09-26,
-            "Blog and tools, joined up"): lib/content/hub-intros.ts, in place
-            of the old one-paragraph lede. The answer box below still states the
-            page's own price basis and currency from PRICE_BASIS. */}
-        <HubIntro path="/movers" />
-        <AnswerBox className="mt-4">
-          <p>
-            Riftbound price movers are the cards whose price has changed most in the past week. This page ranks them
-            weekly in three lists — biggest risers, biggest drops, and best value against a card&apos;s recent high —
-            using {PRICE_BASIS} to {info.currency}.
-          </p>
-        </AnswerBox>
       </div>
 
       {pricingBreak && (
@@ -240,6 +261,10 @@ export default async function MoversPage() {
               component — it localises with useCountry, so the page stays
               static — carrying its own disclosure; a buy path, not an ad. */}
           <EbayBuyCta source="movers" pageType="movers" />
+
+          {/* How the lists are built and the guide behind them (2026-09-26, "Blog and tools, joined up"):
+              lib/content/hub-intros.ts. Under the lists since 2026-12-22. */}
+          <HubIntro path="/movers" className="-mt-4 max-w-3xl space-y-2.5 text-sm leading-relaxed text-slate-400" />
 
           {/* The panels' rows in one list with search and a % sort (visitor
               feedback, 2026-11-18). Same data, nothing new loaded. */}

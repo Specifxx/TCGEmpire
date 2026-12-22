@@ -219,7 +219,9 @@ export function ProLanding({
           premium is increasing is at the very top so people can see it without scrolling"). On a phone the plan card comes
           straight after the one-line headline (the sentence, ticks and rating follow it); from md it sits beside them. The
           card holds the price-rise note, the Monthly / Annual / One-off pass tabs and the button. */}
-      <section className="grid items-start gap-x-12 gap-y-5 pt-1 md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] md:grid-rows-[auto_1fr] md:gap-y-6 md:pt-6">
+      {/* grid-cols-1 below md (2026-12-22): with no column given the one track grew to its widest row, and the whole first
+          screen (headline, plan tabs, price, the Upgrade button) ran 36px off the right edge of a 390px phone. */}
+      <section className="grid grid-cols-1 items-start gap-x-12 gap-y-5 pt-1 md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] md:grid-rows-[auto_1fr] md:gap-y-6 md:pt-6">
         <div className="md:col-start-1 md:row-start-1 md:pt-4">
           <span className="chip hidden bg-brand-500/15 text-[11px] font-bold uppercase tracking-wider text-brand-400 sm:inline-flex">RiftCompare Premium</span>
           <Heading className="text-2xl leading-tight text-white sm:mt-4 sm:text-4xl">
