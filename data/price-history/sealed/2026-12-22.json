@@ -40,13 +40,13 @@
       "EU": 11900,
       "SG": 18000,
       "UK": 10495,
-      "US": 12864
+      "US": 12999
     },
     "LGC|Booster Case": {
       "CA": 119999,
       "EU": 71400,
       "UK": 71999,
-      "US": 83394
+      "US": 83393
     },
     "LGC|Booster Pack": {
       "AU": 999,
@@ -102,11 +102,12 @@
     "LGC|Champion Deck Display": {
       "CA": 8995,
       "SG": 10500,
-      "US": 14993
+      "US": 14992
     },
     "LGC|Champion Deck Set (4)": {
       "CA": 8994,
-      "EU": 8590
+      "EU": 8590,
+      "US": 14999
     },
     "LGC|Pre-Rift Event Kit": {
       "EU": 80500
@@ -128,7 +129,7 @@
       "EU": 6497,
       "SG": 20000,
       "UK": 14499,
-      "US": 13600
+      "US": 13999
     },
     "OGN|Booster Case": {
       "AU": 258000,
@@ -205,7 +206,7 @@
       "US": 1401
     },
     "OGN|Sleeved Booster (Art Set)": {
-      "US": 5750
+      "US": 5289
     },
     "OGN|Starter Set": {
       "CA": 6000
@@ -307,13 +308,13 @@
       "US": 749
     },
     "RAD|Sleeved Booster (Art Set)": {
-      "US": 2860
+      "US": 2400
     },
     "REC|Booster Box": {
       "CA": 14995,
       "EU": 11900,
       "UK": 11995,
-      "US": 12600
+      "US": 13499
     },
     "REC|Booster Case": {
       "CA": 99999,
@@ -364,7 +365,7 @@
     },
     "SFD|Booster Pack": {
       "AU": 1699,
-      "CA": 795,
+      "CA": 831,
       "EU": 399,
       "UK": 449,
       "US": 600
@@ -485,7 +486,7 @@
       "US": 1399
     },
     "UNL|Champion Deck (Vex)": {
-      "AU": 3895,
+      "AU": 3495,
       "CA": 3500,
       "EU": 1890,
       "SG": 4530,
@@ -515,7 +516,7 @@
       "EU": 220,
       "SG": 2741,
       "UK": 400,
-      "US": 553
+      "US": 548
     },
     "UNL|Pre-Rift Event Kit": {
       "US": 57498
@@ -525,7 +526,7 @@
       "CA": 5999,
       "EU": 2999,
       "UK": 4500,
-      "US": 2901
+      "US": 3919
     },
     "UNL|Sleeved Booster": {
       "EU": 1300,
@@ -581,7 +582,7 @@
       "CA": 1500,
       "EU": 200,
       "UK": 400,
-      "US": 574
+      "US": 573
     },
     "VEN|Pre-Rift Event Kit": {
       "US": 42496
@@ -611,7 +612,7 @@
       "US": 775
     },
     "VEN|Sleeved Booster (Art Set)": {
-      "US": 3278
+      "US": 2380
     },
     "W26|Worlds 2026 Edition|EN": {
       "AU": 26000,
@@ -641,7 +642,7 @@
       "EU": 10700,
       "SG": 17029,
       "UK": 10000,
-      "US": 9099
+      "US": 9105
     },
     "leagueoflegendsriftboundstarterdecks": {
       "CA": 7499,
@@ -721,6 +722,9 @@
     "riftboundstarterdeckrumble": {
       "EU": 1995
     },
+    "riftboundt12025worldschampionplayerbundl": {
+      "US": 19000
+    },
     "riftboundtcgboosterpack": {
       "CA": 1199
     },
@@ -751,11 +755,15 @@
       "US": 17000
     },
     "riftboundxkdacouturecollection": {
-      "CA": 39899
+      "CA": 39899,
+      "US": 23000
     },
     "riftboundxkdacouturecollectionsealedprom": {
       "CA": 35999,
       "US": 19900
+    },
+    "riftboundxt12025worldchampionplayerbundl": {
+      "US": 17999
     },
     "riftboundxt12025worldschampionsignaturee": {
       "EU": 75000
