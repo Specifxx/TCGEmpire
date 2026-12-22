@@ -25,10 +25,16 @@ export function metalKindOf(tags: string | null | undefined): MetalKind | null {
   return "Prize Wall";
 }
 
-/** A listing title that describes a metal card. */
-export const METAL_TITLE = /\bmetal\b/i;
+const METAL_WORD = /\bmetal\b/i;
+// "Fiora - Grand Duelist (NOT METAL)" is the ordinary card, and its seller says so.
+const NEGATED_METAL = /\b(?:not|non|no|isn'?t|without)[\s-]*(?:a\s+|the\s+)?metal\b/gi;
 const PRIZE_WALL_TITLE = /prize\s*wall/i;
 const BEST_OF_TITLE = /\bbest\s*of\b/i;
+
+/** Does a listing title describe a metal card? "Not metal" says that it does not. */
+export function saysMetal(title: string): boolean {
+  return METAL_WORD.test(title.replace(NEGATED_METAL, " "));
+}
 
 /**
  * Does a listing title fit a card's metal kind? A metal card needs "metal" in the
@@ -37,7 +43,7 @@ const BEST_OF_TITLE = /\bbest\s*of\b/i;
  * be described as metal at all.
  */
 export function titleFitsMetal(title: string, kind: MetalKind | null | undefined): boolean {
-  const metal = METAL_TITLE.test(title);
+  const metal = saysMetal(title);
   if (!kind) return !metal;
   if (!metal) return false;
   if (kind === "Prize Wall") return !BEST_OF_TITLE.test(title) || PRIZE_WALL_TITLE.test(title);

@@ -10,6 +10,8 @@
 // treat results as a secondary signal (lowest Buy-It-Now, AU marketplace).
 
 import { titleFitsMetal, type MetalKind } from "./metal-cards";
+import { implausiblyCheap, METAL_REF_USD_CENTS } from "./price-sanity";
+import { alertConditionRank, listingCondition } from "./condition";
 import { EBAY_CAMPAIGN_ID, ebayAffiliateUrl } from "./affiliate";
 import { titleInRegion, type RegionalPrinting } from "./regional-printings";
 // constants.ts imports nothing at all, so this cannot create a cycle. Using its
@@ -247,6 +249,13 @@ function shippingFromItem(item: any): number | null {
 const NOT_A_SINGLE =
   /\b(lot|lots|bundle|joblot|job lot|playset|complete set|full set|master set|set of|bulk|pick your|choose your|your choice|all epic|all rare|all common|all uncommon|all cards|sealed|booster|pack|box|starter deck|structure deck|preconstructed|precon|intro deck|challenger deck|deck box|proxy|custom|chinese|japanese|korean|\d+\s*cards|x\s*\d+|keychain|key ?ring|keyring|novelty|sticker|plush|playmat|sleeves?|toploader|top ?loader|binder|lanyard|badge|poster|magnet|funko|pin badge)\b/i;
 
+// Made for the card, sold under the card's whole name, and with no card in it: a
+// printed frame or a display case for a slab, "ART ONLY", "NO CARD", at S$26
+// beside slabs worth thousands. 65 of the 1,931 rows under "Graded" on 22 Dec
+// 2026. No Riftbound card is itself sold as "extended art": sellers write
+// alternate art, overnumbered or signature.
+export const CARD_ACCESSORY = /\b(?:extended art|art only|no card|card not incl\w*|display case|arte extendido|solo arte|sin tarjeta)\b/i;
+
 // A RANGE of collector numbers — "SP1-SP6", "R01-R06" — which only ever describes
 // several cards sold together. Found from a real live listing, "Riftbound Vendetta
 // Crystal Rose Skin Set SP1-SP6 KaiSa Sona Ahri Sett Ezreal Lux": the whole
@@ -265,28 +274,70 @@ const NUMBER_RANGE = /\b([a-z]{1,3})\d{1,3}\s*[-–—]\s*\1\d{1,3}\b/i;
 // tracked store lists slabs at all, so for graded copies eBay is the only market
 // there is. searchEbayLowest's captureGraded therefore splits them out into
 // EbayGradedListing rows; the price path still drops them, exactly as before.
-export const GRADED_SLAB = /\b(psa|bgs|cgc|sgc|graded|gem mint)\b/i;
+//
+// TWO SIGNS, EITHER IS ENOUGH (2026-12-22). 36 of 1,500 eBay price rows were slabs:
+// "ACE 10", "TAG 10", "PCG 9", "Beckett 9.5", "PSA10" with no space, or a title
+// that says nothing at all. eBay asks the seller and prints the answer as the
+// item's condition, so all 36 carried eBay's own "Graded" label (isGradedItem).
+// The label is not enough alone: 54 of 4,943 past auction lots said "Ungraded"
+// under a title naming PSA or BGS and a grade, nearly all real slabs.
+const MAIN_GRADERS = "PSA|BGS|CGC|SGC";
+// Ordinary words in other titles, so a grade has to follow them.
+const OTHER_GRADERS = "Beckett|ACE|TAG|PCG|AGS|GRAAD";
+// "PSA GEM MINT 10", "CGC Pristine 10", "ACE Mint 9", "Beckett Graded 9.5".
+const GRADE_WORDS = "(?:(?:graded|gem|mint|mt|pristine)\\s*)*";
+// Half grades exist only below 10 (BGS/CGC use .5 increments; nothing grades
+// 10.5), so the alternation is ordered 10 first and the fractional branch is
+// restricted to 1-9 — written the other way round, `1` would match the leading
+// digit of `10` and every PSA 10 slab would be recorded as a PSA 1.
+const GRADE_NUMBER = "10(?:\\.0)?|[1-9](?:\\.5)?";
+export const GRADED_SLAB = new RegExp(
+  `\\b(?:${MAIN_GRADERS})(?=\\b|\\d)|\\b(?:graded|gem mint|beckett)\\b` +
+    `|\\b(?:${OTHER_GRADERS})\\s*[-–]?\\s*${GRADE_WORDS}(?:${GRADE_NUMBER})\\b|\\bgrade\\s*(?:${GRADE_NUMBER})\\b`,
+  "i",
+);
 
 export function isGradedListing(title: string): boolean {
   return GRADED_SLAB.test(title ?? "");
 }
 
+// eBay's condition for a graded card: id 2750, or its name in the language of the
+// eBay site the listing was made on. A raw card reads "Ungraded", "Nicht
+// bewertet", "Non gradée", "Sin clasificar", or no more than "New".
+const GRADED_CONDITION_ID = "2750";
+export const GRADED_CONDITIONS = ["Graded", "Gradée", "Gradé", "Bewertet", "Valutata", "Valutato", "Clasificada", "Clasificado"] as const;
+const GRADED_CONDITION = new RegExp(`^\\s*(?:${GRADED_CONDITIONS.join("|")})\\s*$`, "i");
+
+/** Is this listing a slab, by its title or by eBay's own label? */
+export function isGradedItem(it: { title?: string | null; condition?: string | null; conditionId?: string | number | null }): boolean {
+  return String(it?.conditionId ?? "") === GRADED_CONDITION_ID || GRADED_CONDITION.test(it?.condition ?? "") || isGradedListing(it?.title ?? "");
+}
+
+// "PSA 10 CANDIDATE", "Potential PSA 10", "possible PSA 10": a raw card whose
+// seller hopes for a grade. It stood under "Graded" as a PSA 10 slab. Not "worthy":
+// "Fiora, Worthy" is a card's name.
+const HOPES_FOR_A_GRADE = /\b(?:candidate|potential(?:ly)?|possible|possibly|contender)\b/i;
+
+/** A raw card sold on the grade it might get. eBay's own "Graded" label says otherwise and wins. */
+export function onlyHopesForAGrade(it: { title?: string | null; condition?: string | null; conditionId?: string | number | null }): boolean {
+  return HOPES_FOR_A_GRADE.test(it?.title ?? "") && !isGradedItem({ condition: it?.condition, conditionId: it?.conditionId });
+}
+
 export interface ParsedGrade {
-  grader: string | null; // "PSA" | "BGS" | "CGC" | "SGC"
+  grader: string | null; // "PSA" | "BGS" | "CGC" | "SGC", or a smaller house: "ACE", "TAG", "PCG", "AGS", "GRAAD"
   grade: number | null; // 10, 9.5, 9, …
 }
 
-// The grader must sit IMMEDIATELY before the number, with only spaces or a dash
-// between. That ordering is what separates a real grade from a number that
-// happens to be nearby: "1 of 10 PSA graded" and "PSA graded, see photos" both
-// contain a grader and a digit, and neither states a grade.
-//
-// Half grades exist only below 10 (BGS/CGC use .5 increments; nothing grades
-// 10.5), so the alternation is ordered 10 first and the fractional branch is
-// restricted to 1-9 — written the other way round, `1` would match the leading
-// digit of `10` and every PSA 10 slab would be recorded as a PSA 1.
-const GRADE_RE = /\b(PSA|BGS|CGC|SGC)\s*[-–]?\s*(10(?:\.0)?|[1-9](?:\.5)?)\b/i;
-const GRADER_ONLY_RE = /\b(PSA|BGS|CGC|SGC)\b/i;
+// The grader must sit IMMEDIATELY before the number, with only spaces, a dash or
+// the grade's own name between. That ordering is what separates a real grade from
+// a number that happens to be nearby: "1 of 10 PSA graded" and "PSA graded, see
+// photos" both contain a grader and a digit, and neither states a grade.
+const GRADE_RE = new RegExp(`\\b(${MAIN_GRADERS}|${OTHER_GRADERS})\\s*[-–]?\\s*${GRADE_WORDS}(${GRADE_NUMBER})\\b`, "i");
+const GRADER_ONLY_RE = new RegExp(`\\b(${MAIN_GRADERS}|Beckett)(?=\\b|\\d)`, "i");
+// "ACE 10 (NOT PSA)" is an ACE slab.
+const NEGATED_GRADER = new RegExp(`\\bnot\\s+(?:a\\s+)?(?:${MAIN_GRADERS}|Beckett)\\b`, "gi");
+/** Beckett's slabs carry the name BGS (Beckett Grading Services). */
+const houseOf = (said: string) => (/^beckett$/i.test(said) ? "BGS" : said.toUpperCase());
 
 /**
  * Pull the grader and numeric grade out of an eBay title.
@@ -297,16 +348,12 @@ const GRADER_ONLY_RE = /\b(PSA|BGS|CGC|SGC)\b/i;
  * a wrong grade on a slab misvalues the card by a wide margin.
  */
 export function parseGrade(title: string): ParsedGrade {
-  const t = title ?? "";
+  const t = (title ?? "").replace(NEGATED_GRADER, " ");
   const m = GRADE_RE.exec(t);
-  if (m) return { grader: m[1].toUpperCase(), grade: parseFloat(m[2]) };
+  if (m) return { grader: houseOf(m[1]), grade: parseFloat(m[2]) };
   const g = GRADER_ONLY_RE.exec(t);
-  return { grader: g ? g[1].toUpperCase() : null, grade: null };
+  return { grader: g ? houseOf(g[1]) : null, grade: null };
 }
-
-// The original combined guard, unchanged in behaviour — every title EXCLUDE
-// matched before still matches.
-const EXCLUDE = new RegExp(`${NOT_A_SINGLE.source}|${GRADED_SLAB.source}`, "i");
 
 // The same exclusion for a REGIONAL printing (lib/regional-printings.ts), minus
 // the language words, which are what its listings must say, and "sealed", which
@@ -314,9 +361,8 @@ const EXCLUDE = new RegExp(`${NOT_A_SINGLE.source}|${GRADED_SLAB.source}`, "i");
 // Promo Card") describes the card, not a booster product. "booster", "pack" and
 // "box" still exclude, so a Korean pack listing can never pass as the promo.
 const NOT_A_SINGLE_REGIONAL = new RegExp(NOT_A_SINGLE.source.replace("sealed|", "").replace("chinese|japanese|korean|", ""), "i");
-const EXCLUDE_REGIONAL = new RegExp(`${NOT_A_SINGLE_REGIONAL.source}|${GRADED_SLAB.source}`, "i");
 
-// Foreign-language / non-English printings that EXCLUDE's English word-list
+// Foreign-language / non-English printings that NOT_A_SINGLE's English word-list
 // misses — see FOREIGN_LANG's own definition (scrape-http.ts) for the full
 // history and why it is shared with every other price source now (TCGplayer,
 // and the ~100 general store feeds price-import.ts scrapes), not kept as this
@@ -371,10 +417,25 @@ function pruneCheapOutliers(items: any[]): any | undefined {
 // keep them OUT of the base card's price.
 const PROMO_HINT = /\bpromo\b|promotional|pre-?release|gg\s*ez|organi[sz]ed\s*play|nexus\s*night|judge\s*promo/i;
 
+// THE WINNER'S COPY OF AN EVENT PROMO (2026-12-23). A Summoner Skirmish promo comes
+// plain, stamped "Top 8", and, for the winner alone, stamped "Champion": one name,
+// one number, three prices (Illaoi US$1.40 plain, US$41 for the winner's). Shops and
+// TCGplayer write "(Champion)"; eBay sellers write what these patterns read. Without
+// them 15 of the 27 eBay prices on the winner's pages were another copy's: Kayle's,
+// worth US$35, stood at €4.90 for a Top 8 one.
+// A bare "Champion" is the card's type ("Jayce Man of Progress Champion 084/221").
+const CHAMPION_STAMP = /\(\s*champion(?:\s+promo)?\s*\)|\bchampion[\s-]*(?:stamp(?:ed)?|promo|skirmish|foil)\b|\bskirmish\s+champion\b|\bcampe[oó]na?\s+promo\b/i;
+
+/** Is this card the winner's stamped copy of an event promo (tag "champion", prisma/manual-cards.json)? */
+export function isChampionStamped(tags: string | null | undefined): boolean {
+  return (tags ?? "").toLowerCase().split(",").some((t) => t.trim() === "champion");
+}
+
 // Set-name keywords used to confirm the set when a title gives the number without
 // the full "/total" (e.g. "SFD (141)").
 const SET_NAMES: Record<string, string> = {
-  OGN: "origins", OGS: "proving\\s*grounds", SFD: "spirit\\s*forged", UNL: "unleashed", VEN: "vendetta",
+  // "Spiritforge" too: sellers drop the last letter.
+  OGN: "origins", OGS: "proving\\s*grounds", SFD: "spirit\\s*forged?", UNL: "unleashed", VEN: "vendetta",
   // "(?<!astral\\s)" for the same reason lib/price-import.ts carries it: Pokémon's
   // "Astral Radiance" is a real set and eBay is full of it, so a bare /radiance/
   // here would let an Astral Radiance listing CONFIRM a Riftbound card's set and
@@ -574,6 +635,25 @@ function titleIsCrystalRose(title: string): boolean {
 // pruneCheapOutliers needs several surviving listings before it will drop one.
 const STATES_A_COLLECTOR_NUMBER = /\b\d{1,3}[a-z]?\s*\*?\s*\/\s*\d{2,4}\b/i;
 
+// The same number without its total, as slab titles give it: "#181*", "224*",
+// "#SFD-233". Three digits, with a star or a "#": "#2" and "RANK #1" are not one.
+const NUMBER_WITHOUT_TOTAL = /#\s*(?:[a-z]{2,3}[\s-]*)?(\d{3})[a-z]?\b|\b(\d{3})[a-z]?\s?\*/gi;
+
+const numbersStated = (title: string) => [...title.matchAll(NUMBER_WITHOUT_TOTAL)].map((m) => Number(m[1] ?? m[2]));
+
+/** Does the title state a collector number that is not `n`? One with a total has already been compared by numberMatches. */
+function statesAnotherNumber(title: string, n: number): boolean {
+  if (STATES_A_COLLECTOR_NUMBER.test(title)) return true;
+  const said = numbersStated(title);
+  return said.length > 0 && !said.includes(n);
+}
+
+/** A name with a signature print in two sets: the title has to say which one it is, by its set or its number, and name no other set. */
+function tellsSignatureApart(title: string, setCode: string, n: number): boolean {
+  if (Object.keys(SET_NAMES).some((code) => code !== setCode && setMentioned(title, code))) return false;
+  return setMentioned(title, setCode) || numbersStated(title).includes(n);
+}
+
 /**
  * DIAGNOSTIC ONLY: run a raw Browse search and report how many items came back.
  *
@@ -638,6 +718,25 @@ export interface EbayCardIdentity {
   regional?: RegionalPrinting;
   /** Set only for a metal Prize Wall / Best Of card (lib/metal-cards.ts). */
   metal?: MetalKind | null;
+  /** Another card of the same name is a signature print too (signatureNamesInTwoSets). */
+  sharesSignatureName?: boolean;
+  /** The winner's stamped copy of an event promo (isChampionStamped). */
+  championStamp?: boolean;
+}
+
+/**
+ * Names that carry a signature print in more than one set, lower case. Until
+ * Radiance there was one signature print per name; Yone, Blademaster and
+ * Aphelios, Exalted now have one in Spiritforged and one in Radiance.
+ */
+export function signatureNamesInTwoSets(cards: Iterable<{ name: string; setCode: string; collectorNumber: string }>): Set<string> {
+  const sets = new Map<string, Set<string>>();
+  for (const c of cards) {
+    if (!c.collectorNumber.includes("*")) continue;
+    const name = c.name.toLowerCase();
+    (sets.get(name) ?? sets.set(name, new Set()).get(name)!).add(c.setCode);
+  }
+  return new Set([...sets].filter(([, s]) => s.size > 1).map(([name]) => name));
 }
 
 /**
@@ -665,13 +764,7 @@ export function cardIdentityStages(
   opts: { allowGraded?: boolean } = {},
 ): { stage: string; pred: (it: any) => boolean }[] {
   const n = parseInt(card.number.replace(/[^0-9]/g, ""), 10);
-  const notThisProduct = card.regional
-    ? opts.allowGraded
-      ? NOT_A_SINGLE_REGIONAL
-      : EXCLUDE_REGIONAL
-    : opts.allowGraded
-      ? NOT_A_SINGLE
-      : EXCLUDE;
+  const notThisProduct = card.regional ? NOT_A_SINGLE_REGIONAL : NOT_A_SINGLE;
   return [
     { stage: "has price", pred: (it) => Boolean(it?.price?.value) },
     {
@@ -680,12 +773,12 @@ export function cardIdentityStages(
         : "not excluded (lots/bundles/etc)",
       // NUMBER_RANGE is tested separately rather than folded into the regex
       // above: it carries a backreference (\1, "same prefix both sides"), and
-      // alternating it into EXCLUDE's source would renumber that group and
+      // alternating it into NOT_A_SINGLE's source would renumber that group and
       // silently break it. It applies on BOTH paths — a multi-card lot is not a
       // single under any buying option, graded or otherwise.
       pred: (it) => {
         const title = it.title ?? "";
-        return !notThisProduct.test(title) && !NUMBER_RANGE.test(title);
+        return !notThisProduct.test(title) && !CARD_ACCESSORY.test(title) && !NUMBER_RANGE.test(title) && (opts.allowGraded || !isGradedItem(it));
       },
     },
     // Non-English (Chinese etc.) printings share collector numbers with our
@@ -706,11 +799,9 @@ export function cardIdentityStages(
       : { stage: "not foreign printing", pred: (it: any) => !isForeignListing(it) },
     {
       // The collector number is the identity check for a base card. For a
-      // SIGNATURE print it is too strict alone: there is exactly one signature
-      // printing per card NAME in the whole game (verified against the live
-      // catalogue — zero collisions among 36 signature prints, which tracks:
-      // it is a one-per-champion treatment, not a per-set one), and sellers of a
-      // $500+ chase card very often title it just "<Champion, Title> Signature"
+      // SIGNATURE print it is too strict alone: a card NAME has one signature
+      // printing (two of them have two since Radiance: sharesSignatureName), and
+      // sellers of a $500+ chase card very often title it just "<Champion, Title> Signature"
       // with no collector number AND no set code — name + "signature" is already
       // a stronger identity than a bare number, so requiring the set on top
       // rejects exactly the listings this fallback exists to catch.
@@ -756,7 +847,8 @@ export function cardIdentityStages(
         // Both name-based fallbacks are for listings that give NO number. If the
         // title states one and numberMatches already rejected it above, the seller
         // has identified a different printing — believe them, not the keyword.
-        if (STATES_A_COLLECTOR_NUMBER.test(title)) return false;
+        if (statesAnotherNumber(title, n)) return false;
+        if (card.isSignature && card.sharesSignatureName && !tellsSignatureApart(title, card.setCode, n)) return false;
         if (card.isSignature && titleIsSignature(title, n) && nameMatches(title, card.name)) return true;
         return (
           isCrystalRose(card.setCode, card.number) &&
@@ -787,12 +879,26 @@ export function cardIdentityStages(
       stage: `promo flag === ${!!card.isPromo}`,
       pred: (it) => !!card.metal || PROMO_HINT.test(it.title ?? "") === !!card.isPromo,
     },
+    {
+      stage: card.championStamp ? "names the champion stamp" : "not a champion-stamped promo",
+      pred: (it) => !card.isPromo || !!card.metal || CHAMPION_STAMP.test(it.title ?? "") === !!card.championStamp,
+    },
   ];
 }
 
 /** Composite of {@link cardIdentityStages} — for callers that don't need a funnel. */
 export function listingMatchesCard(it: any, card: EbayCardIdentity): boolean {
   return cardIdentityStages(card).every((s) => s.pred(it));
+}
+
+/**
+ * The played or damaged condition a seller wrote in the title: "Lightly Played",
+ * "DAMAGED", or a bare "LP". Capitals only for the short ones, and never "SP",
+ * which is a card number here (SP1 to SP6). eBay's own label for a raw card is
+ * "Ungraded" and no more, so without this a damaged US$800 Teemo read as Near Mint.
+ */
+export function conditionInTitle(title: string): string | null {
+  return listingCondition(title, null) ?? /\b(?:LP|MP|HP|DMG)\b/.exec(title)?.[0] ?? null;
 }
 
 function mapEbayItem(it: any): EbayResult {
@@ -802,7 +908,7 @@ function mapEbayItem(it: any): EbayResult {
     shippingCents: shippingFromItem(it),
     url: ebayAffiliateUrl(it.itemAffiliateWebUrl ?? it.itemWebUrl),
     title: it.title,
-    condition: it.condition,
+    condition: conditionInTitle(it.title ?? "") ?? it.condition,
     imageUrl: it.image?.imageUrl ?? it.thumbnailImages?.[0]?.imageUrl ?? null,
   };
 }
@@ -859,6 +965,8 @@ export async function searchEbayLowest(
     isPromo?: boolean;
     regional?: RegionalPrinting;
     metal?: MetalKind | null;
+    sharesSignatureName?: boolean;
+    championStamp?: boolean;
     marketplace?: string; // "EBAY_AU" (default) | "EBAY_US"
     // The card's known value in this market (cheapest tracked STORE price, cents). When
     // present, listings priced absurdly above it are dropped as mismatches — a promo,
@@ -866,6 +974,10 @@ export async function searchEbayLowest(
     // (e.g. a $1,986 "Annie" leaking onto a $10 starter card). A legit cheaper listing
     // can still win, so this never blanks a card that has a real eBay single.
     referenceCents?: number;
+    // TCGplayer's US market price for the card, US cents: the same figure a shop's
+    // price is held to (lib/price-sanity.ts), and the only one there is where no shop
+    // in this market has the card.
+    marketUsdCents?: number;
   },
   // Optional output array: if provided, filled with the top few (already
   // legit-filtered) listings for the card page's "eBay Ad" carousel — a side
@@ -881,8 +993,8 @@ export async function searchEbayLowest(
   // search at zero extra quota.
   //
   // It is free because the graded exclusion was never an API filter — the Browse
-  // request has only ever sent buyingOptions, and EXCLUDE is applied to the items
-  // eBay already returned. So the slabs are sitting in the response we paid for
+  // request has only ever sent buyingOptions, and the exclusion is applied to the
+  // items eBay already returned. So the slabs are sitting in the response we paid for
   // and were simply being discarded.
   //
   // Behaviour-neutral for prices BY CONSTRUCTION: when this is supplied the
@@ -1062,8 +1174,8 @@ export async function searchEbayLowest(
     cur = drop(stage, cur.filter(pred), cur);
   }
   if (captureGraded) {
-    const graded = cur.filter((it) => isGradedListing(it.title ?? ""));
-    captureGraded.push(...graded.map(mapEbayItem));
+    const graded = cur.filter((it) => isGradedItem(it));
+    captureGraded.push(...graded.filter((it) => !onlyHopesForAGrade(it)).map(mapEbayItem));
     // Partition, not a copy: from here the price pipeline sees a set with no
     // slabs in it — identical to what the graded exclusion would have produced.
     cur = drop("graded split out (price path excludes slabs)", cur.filter((it) => !graded.includes(it)), cur);
@@ -1088,6 +1200,18 @@ export async function searchEbayLowest(
     cur.filter((it) => !tooCheapForReference(Math.round(delivered(it) * 100), card.referenceCents, chase)),
     cur,
   );
+  // And the quarter rule every shop's price has to pass. A metal prize card nobody has
+  // priced has a floor of its own there: US$2.50 for the metal Kai'Sa was an ordinary card.
+  const marketUsd = card.marketUsdCents ?? (card.metal ? METAL_REF_USD_CENTS : null);
+  const currency = EBAY_MARKETPLACE_CURRENCY[marketplace] ?? "USD";
+  cur = drop(
+    "not under a quarter of TCGplayer's market price",
+    cur.filter((it) => !implausiblyCheap(Math.round(delivered(it) * 100), currency, marketUsd, conditionInTitle(it.title ?? ""))),
+    cur,
+  );
+  // A damaged or heavily played copy is this card's price only while nothing better is on sale.
+  const sound = cur.filter((it) => alertConditionRank(conditionInTitle(it.title ?? "")) < 3);
+  if (sound.length > 0) cur = drop("damaged or heavily played, with better copies on sale", sound, cur);
   const valid = cur.sort((a, b) => delivered(a) - delivered(b));
 
   // Final safety net for a foreign printing that slipped past the title/location

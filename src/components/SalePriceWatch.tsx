@@ -186,7 +186,7 @@ export async function SalePriceWatch({ country, currency, pageType, source }: { 
             <PaidLinkTag />
           </div>
           <p className={SUB}>
-            The dearest live PSA, BGS and CGC slab for each card, one row per card, from the eBay pass that feeds every card page and the{" "}
+            The highest grade on sale now for each card, one row per card, from the eBay pass that feeds every card page and the{" "}
             <Link href="/graded" className="text-brand-400 hover:underline">graded price guide</Link>. Asking prices; a seller sets them.
           </p>
           <ul className="mt-3">

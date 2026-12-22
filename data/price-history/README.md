@@ -19,6 +19,12 @@ day; the site reads these files directly (`src/lib/price-history-store.ts`).
 Daily from 2026-10-03; earlier days are whatever the database held when it was
 exported (daily until late August 2026, then about weekly).
 
+On 2026-12-23 one correction took 2,731 wrong points out of 145 of these files and
+changed nothing else (`scripts/correct-card-history.ts`): metal prize cards at a
+shop's filler price, promos at the ordinary card's price, and chase cards at another
+printing's price. The rules that refuse such prices at the import are in
+`src/lib/price-sanity.ts`, `src/lib/metal-cards.ts` and `src/lib/ebay.ts`.
+
 ## `tcg-market/YYYY-MM-DD.json`
 
 The same shape as `cards/`: `prices` maps a card's id to TCGplayer's US market price that day (recent sales, its own

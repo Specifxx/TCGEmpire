@@ -1,5 +1,5 @@
 // Reusable price-import engine. Pulls Riftbound singles from AU Shopify stores'
-import { metalKindOf, titleFitsMetal, METAL_TITLE } from "./metal-cards";
+import { metalKindOf, saysMetal, titleFitsMetal } from "./metal-cards";
 import { regionalPrinting } from "./regional-printings";
 // public products.json feeds, matches them to cards, and writes RetailerPrice
 // rows + Card.lowestPriceCents. Called by scripts/import-prices.ts (CLI) and the
@@ -8,12 +8,12 @@ import { regionalPrinting } from "./regional-printings";
 import { Prisma } from "@prisma/client";
 import { prisma } from "./db";
 import { writeCardHistoryDay, writeGradedHistoryDay } from "./price-history-store";
-import { gradedSnapshot } from "./graded-history";
+import { gradedSnapshot, isBigHouse } from "./graded-history";
 import { closedStoreKeys } from "./closed-shops";
 import { deniedKeys, loadDenylist } from "./denylist";
 import { DECOMMISSIONED_RETAILERS, RETAILER_LIST, RetailerInfo, SINGLES_RETIRED_RETAILERS, STORE_ROWS_MAX_AGE_H } from "./retailers";
 import { offerCurrencyOk, storeCurrency } from "./offer-currency";
-import { isEbayEnabled, isEbayRateLimited, searchEbayLowest, primeEbayBudget, ebaySpentThisRun, parseGrade, SEALED_EBAY_HOLD, type EbayResult } from "./ebay";
+import { isEbayEnabled, isEbayRateLimited, searchEbayLowest, primeEbayBudget, ebaySpentThisRun, parseGrade, signatureNamesInTwoSets, isChampionStamped, CARD_ACCESSORY, GRADED_CONDITIONS, GRADED_SLAB, SEALED_EBAY_HOLD, type EbayResult } from "./ebay";
 import { importSealed } from "./sealed-import";
 import { sydneyDay } from "./price-history";
 import { snapshotDemand } from "./demand-snapshot";
@@ -25,7 +25,7 @@ import { conditionRank, isGradedVariant, listingCondition } from "./condition";
 import { ALL_FALLBACK_RETAILERS, pricePrioritySetCodes, PRICE_PRIORITY_WINDOW_DAYS, chasePrintRarity, isSignature, isOvernumbered, EBAY_CA_RETAILER, SETS } from "./constants";
 import { currencyOf, isoCountry, priceField, type Country } from "./country";
 import { USD_TO, convertCents } from "./fx";
-import { implausiblyCheap } from "./price-sanity";
+import { implausiblyCheap, METAL_REF_USD_CENTS } from "./price-sanity";
 import { SCRAPE_HEADERS as UA, sleep, REQUEST_DELAY_MS, isRateLimited, robotsAllows, isForeignLanguageTitle } from "./scrape-http";
 import { fetchCardHiveProducts } from "./cardhive";
 import { fetchGoogleFeedStoreProducts } from "./googlefeed-store";
@@ -736,13 +736,13 @@ export function isTwiceDailyPrinting(c: {
   return Boolean(c.isPromo) || isSignature(c.collectorNumber) || isOvernumbered(c.collectorNumber);
 }
 
-/** How many slabs we keep per card per market — best grades first. */
+/** How many slabs we keep per card per market — best grades first, and at the same grade PSA, BGS, CGC and SGC before the smaller houses. */
 const GRADED_PER_CARD = 6;
 
 /**
  * Turn captured graded listings into rows.
  *
- * Ordered by GRADE first and price second, not price alone: a PSA 10 at $400
+ * Ordered by GRADE first, not price alone: a PSA 10 at $400
  * and a PSA 8 at $120 are not two prices for one thing, they are different
  * products, and a buyer looking at slabs is choosing a grade before a price.
  * Ungraded-but-slabbed listings (a title saying "PSA" with no number) sort last
@@ -761,7 +761,7 @@ function gradedRowsFor(
   return found
     .filter((l) => l.itemId && !seen.has(l.itemId) && seen.add(l.itemId))
     .map((l) => ({ l, g: parseGrade(l.title) }))
-    .sort((a, b) => (b.g.grade ?? -1) - (a.g.grade ?? -1) || a.l.priceCents - b.l.priceCents)
+    .sort((a, b) => (b.g.grade ?? -1) - (a.g.grade ?? -1) || Number(isBigHouse(b.g.grader)) - Number(isBigHouse(a.g.grader)) || a.l.priceCents - b.l.priceCents)
     .slice(0, GRADED_PER_CARD)
     .map(({ l, g }) => ({
       cardId,
@@ -1078,7 +1078,9 @@ async function fetchWooStoreProducts(store: RetailerInfo): Promise<ShopifyProduc
 }
 
 export async function refreshEbayMarkets(
-  cards: { id: string; name: string; setCode: string; collectorNumber: string; isPromo: boolean; externalId?: string | null; tags?: string | null }[]
+  cards: { id: string; name: string; setCode: string; collectorNumber: string; isPromo: boolean; externalId?: string | null; tags?: string | null }[],
+  /** TCGplayer's US market price per card (tcgplayerUsValues): the caller has read it for its value floor. */
+  tcgValues: ReadonlyMap<string, number>,
 ): Promise<number> {
   // Applied HERE rather than in the callers' `orderBy` so no caller can forget
   // it: both the scheduled importer and scripts/refresh-ebay.ts go through this
@@ -1173,6 +1175,7 @@ export async function refreshEbayMarkets(
   // Cards the pass actually queried (before the budget/quota cut it off). Used to
   // tell "no eBay listing because none exist" apart from "we never got to check".
   const checkedIds = new Set<string>();
+  const twoSignatures = signatureNamesInTwoSets(cards);
   for (const mkt of markets) {
     if (isEbayRateLimited()) break;
     console.log(`eBay ${mkt.country}: searching ${cards.length} cards…`);
@@ -1213,8 +1216,11 @@ export async function refreshEbayMarkets(
           isPromo: c.isPromo,
           regional: regionalPrinting(c.externalId),
           metal: metalKindOf(c.tags),
+          sharesSignatureName: twoSignatures.has(c.name.toLowerCase()),
+          championStamp: isChampionStamped(c.tags),
           marketplace: mkt.marketplace,
           referenceCents: refByCard.get(c.id),
+          marketUsdCents: tcgValues.get(c.id),
         },
         captured,
         undefined,
@@ -1343,6 +1349,10 @@ export async function refreshEbayMarkets(
   const staleAdCutoff = new Date(Date.now() - 7 * 24 * 3600 * 1000);
   const sweptAds = await prisma.ebayAdListing.deleteMany({ where: { updatedAt: { lt: staleAdCutoff } } });
   if (sweptAds.count > 0) console.log(`eBay carousel: swept ${sweptAds.count} rows not refreshed in 7 days.`);
+  // The graded rows likewise. Pages stop showing one after 72 hours; without this
+  // 400 of them stayed in the table and the public file, some from August.
+  const sweptSlabs = await prisma.ebayGradedListing.deleteMany({ where: { updatedAt: { lt: staleAdCutoff } } });
+  if (sweptSlabs.count > 0) console.log(`eBay graded: swept ${sweptSlabs.count} rows not refreshed in 7 days.`);
 
   // Stamp every card the pass reached so the card page can distinguish a genuine
   // "no eBay listing" from a budget-skipped one. Done in chunks to avoid a giant IN.
@@ -1401,6 +1411,7 @@ export async function refreshEbayChasePrintings(markets: EbayMarketCfg[]): Promi
       `(of ${all.filter(isTwiceDailyPrinting).length} such printings in total).`,
   );
 
+  const twoSignatures = signatureNamesInTwoSets(all);
   let written = 0;
   for (const mkt of markets) {
     if (isEbayRateLimited()) break;
@@ -1436,8 +1447,11 @@ export async function refreshEbayChasePrintings(markets: EbayMarketCfg[]): Promi
           isPromo: c.isPromo,
           regional: regionalPrinting(c.externalId),
           metal: metalKindOf(c.tags),
+          sharesSignatureName: twoSignatures.has(c.name.toLowerCase()),
+          championStamp: isChampionStamped(c.tags),
           marketplace: mkt.marketplace,
           referenceCents: refByCard.get(c.id),
+          marketUsdCents: tcgValues.get(c.id),
         },
         captured,
         undefined,
@@ -1502,6 +1516,25 @@ export async function refreshEbayChasePrintings(markets: EbayMarketCfg[]): Promi
     );
   }
   return written;
+}
+
+/**
+ * Stored eBay rows that the title rules no longer accept go at the next import,
+ * not at the card's next search: the UK and Europe are searched every second day,
+ * Singapore once a week. Deletes only; nothing is read back.
+ *
+ * The rules are lib/ebay.ts's own patterns. Postgres writes a word boundary as \y
+ * where JavaScript writes \b, and spells the rest of them the same way.
+ */
+export async function clearRefusedEbayRows(): Promise<number> {
+  const pg = (re: RegExp) => re.source.replaceAll("\\b", "\\y");
+  const slab = pg(GRADED_SLAB);
+  const accessory = pg(CARD_ACCESSORY);
+  const prices = await prisma.$executeRaw`
+    DELETE FROM "RetailerPrice" WHERE "retailer" LIKE 'ebay%' AND ("condition" = ANY(${[...GRADED_CONDITIONS]}) OR "title" ~* ${slab})`;
+  const carousel = await prisma.$executeRaw`DELETE FROM "EbayAdListing" WHERE "title" ~* ${slab} OR "title" ~* ${accessory}`;
+  const graded = await prisma.$executeRaw`DELETE FROM "EbayGradedListing" WHERE "title" ~* ${accessory}`;
+  return prices + carousel + graded;
 }
 
 // ── Title → card resolution (extracted to module scope so it's independently
@@ -1755,7 +1788,7 @@ export function resolveCardId(p: ShopifyProduct, idx: CardIndex): string | null 
   // Promo listing → resolve against the PROMO pool only (a promo shares the base
   // card's number, so a promo-marked listing must never price the base card).
   // "Metal" says promo as plainly: no ordinary card is printed on metal.
-  if (PROMO_HINT.test(t) || METAL_TITLE.test(t)) {
+  if (PROMO_HINT.test(t) || saysMetal(t)) {
     const promoName = nameKey(cleanProductName(t).replace(PROMO_WORDS, " "));
     const byNameHit = pickPromo(promosByName.get(promoName), t, num, confidentSetCode, idx.regionalIds);
     if (byNameHit) return byNameHit;
@@ -1985,6 +2018,8 @@ export async function importPrices(): Promise<ImportSummary> {
   // TCGplayer's US market per card (yesterday's), for the too-cheap guard
   // (lib/price-sanity.ts). Unreadable = no guard this run, never no import.
   const tcgUs = await tcgplayerUsValues().catch(() => new Map<string, number>());
+  // A metal prize card TCGplayer has no price for is still judged (price-sanity.ts METAL_REF_USD_CENTS).
+  for (const c of allCardRows) if (!tcgUs.has(c.id) && metalKindOf(c.tags)) tcgUs.set(c.id, METAL_REF_USD_CENTS);
   let tooCheap = 0;
 
   for (const store of RETAILER_LIST) {
@@ -2123,6 +2158,10 @@ export async function importPrices(): Promise<ImportSummary> {
   const corrected = await verifyCheapestListings(onlyCountry || undefined, tcgUs);
   if (corrected) console.log(`Verified cheapest listings — corrected ${corrected} stale prices.`);
 
+  // Best-effort: the next search of each market replaces these rows anyway.
+  const refused = await clearRefusedEbayRows().catch(() => 0);
+  if (refused) console.log(`eBay: removed ${refused} stored rows that are graded copies among raw prices, or accessories.`);
+
   // ---- eBay AU + US (optional; only when EBAY_CLIENT_ID/SECRET are set) ---------
   // eBay covers EVERY searched card per market, but only ONCE a day, and NEVER on
   // a deploy (push). A run searches 3 markets — AU and US daily plus one of
@@ -2246,7 +2285,7 @@ export async function importPrices(): Promise<ImportSummary> {
         `rest Common/Uncommon base prints); ${noValue} kept with no TCGplayer price (unknown ≠ cheap). ` +
         `~${skipped * 3} calls/day saved.`,
     );
-    const n = await refreshEbayMarkets(ebayTargets);
+    const n = await refreshEbayMarkets(ebayTargets, tcgValues);
     // Named off the real lists rather than a hand-typed string: the previous
     // literal still said "AU/US/UK/SG/CA" and would have gone on saying it
     // after the rotation change, misreporting which markets a run covered.
@@ -2321,7 +2360,7 @@ export async function importPrices(): Promise<ImportSummary> {
   // CardTrader rather than on shop websites. Isolated so it never fails the import.
   try {
     if (!onlyCountry || onlyCountry === "UK" || onlyCountry === "EU") {
-      const r = await refreshCardmarketPrices();
+      const r = await refreshCardmarketPrices(tcgUs);
       if (!r.skipped && r.written > 0) {
         summary.stores.push({ name: "Cardmarket (UK+EU)", products: r.written, priced: r.written, matched: r.written, unmatched: 0 });
       } else if (r.skipped) {

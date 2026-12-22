@@ -18,6 +18,10 @@ export function changeDate(iso: string): string {
 export const CHANGES: readonly Change[] = [
   {
     date: "2026-12-23",
+    what: "Graded copies no longer count as a card's ordinary eBay price, and promo and metal cards lost the old prices in their charts that belonged to another version.",
+  },
+  {
+    date: "2026-12-23",
     what: "A card page now opens with the day, the cheapest price and the store that has it, before the card's name.",
   },
   {

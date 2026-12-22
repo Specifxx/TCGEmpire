@@ -170,7 +170,8 @@ longer lands on its entry.
 - **Stores are vetted before listing and checked weekly (2026-11-02):** criteria in `docs/store-vetting.md`;
   `store-vetting.yml` checks every site's store domains from outside (red: banned, dead, parked, new domain with no
   contact); `data/store-vetting/banned.json` is the shared ban list (TCG Synergy; HBT Collectables, who asked not to be linked, 2026-11-04); Rift store singles under a quarter of
-  TCGplayer's US market are dropped (`lib/price-sanity.ts`). [2026-11-02](../DECISIONS.md#L21642)
+  TCGplayer's US market are dropped (`lib/price-sanity.ts`), and since 2026-12-23 eBay's and Cardmarket's ranked prices too
+  ([entry](../DECISIONS.md#2026-12-23-a-graded-copy-a-filler-price-or-another-stamp-is-not-this-cards-price)). [2026-11-02](../DECISIONS.md#L21642)
 - **Stores come to us (2026-11-04):** every site has `/list-your-store`; an owner's request is a `suggest-store`
   report with `issue: "owner"`, first in the daily triage, answered within two days; no cold outreach
   ([entry](../DECISIONS.md#2026-11-04--list-your-store-stores-come-to-us)).

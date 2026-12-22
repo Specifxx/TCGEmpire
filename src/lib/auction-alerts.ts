@@ -7,7 +7,7 @@ import { ALERT_BUDGET_WINDOW_MS, alertDailyBudget } from "./price-alerts";
 import { recentlyEmailedAddresses, RunBudget, type AlertBudgetDb } from "./alert-budget";
 import { pausedAddresses } from "./alert-mute";
 import { watchActionLinks } from "./alert-actions";
-import { cardIdentityStages, type EbayCardIdentity } from "./ebay";
+import { cardIdentityStages, isChampionStamped, type EbayCardIdentity } from "./ebay";
 import { sendAuctionAlertEmail as sendImpl, type AuctionAlertItem } from "./watch-emails";
 import { cardHref } from "./card-url";
 import { SITE_URL } from "./site";
@@ -59,6 +59,7 @@ export function identityOf(card: { name: string; setCode: string; collectorNumbe
     isSignature: card.collectorNumber.includes("*"),
     isPromo: card.isPromo,
     metal: metalKindOf(card.tags),
+    championStamp: isChampionStamped(card.tags),
   };
 }
 

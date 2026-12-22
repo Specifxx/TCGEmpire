@@ -287,6 +287,23 @@ test("GATE 2: a promo among the candidates aborts the whole family rather than r
   assert.equal(m.rows.length, 0);
 });
 
+test("GATE 4: a price under a quarter of TCGplayer's market shows the order is wrong, and the whole family aborts", () => {
+  // Radiance's Evelynn, 22 Dec 2026: the SP3 (US$9.09) had the alt art's price and the alt art (US$1.49) the SP3's.
+  const product = (idProduct: number): CardmarketProduct => ({ idProduct, name: "Evelynn, In Control", idCategory: 1655, categoryName: "Riftbound Single", idExpansion: 7003, idMetacard: 1, dateAdded: "2026-10-23" });
+  const price = (idProduct: number, low: number): CardmarketPriceEntry => ({ idProduct, idCategory: 1655, low, avg: null, trend: null });
+  const card = (id: string, collectorNumber: string, rarity: string, variant: string | null): CardmarketRankableCard => ({ id, setCode: "RAD", name: "Evelynn, In Control", collectorNumber, rarity, variant, isPromo: false, isOvernumbered: false });
+  const products = [product(1), product(2)];
+  const prices = [price(1, 0.02), price(2, 1.5)];
+  const cards = [card("base", "109/167", "Rare", null), card("alt", "109a/167", "Showcase", "a")];
+
+  assert.equal(buildCardmarketRankedRows(cards, products, prices).familiesRanked, 1, "no TCGplayer price: nothing to judge by");
+  assert.equal(buildCardmarketRankedRows(cards, products, prices, new Map([["alt", 149]])).familiesRanked, 1);
+  const m = buildCardmarketRankedRows(cards, products, prices, new Map([["alt", 909]]));
+  assert.equal(m.familiesConsidered, 1);
+  assert.equal(m.familiesRanked, 0);
+  assert.equal(m.rows.length, 0);
+});
+
 test("the ranked pass has its own kill switch, independent of CARDMARKET_DISABLED", () => {
   delete process.env.CARDMARKET_RANKED_DISABLED;
   assert.equal(isCardmarketRankingEnabled(), true, "with nothing configured, this must default ON");

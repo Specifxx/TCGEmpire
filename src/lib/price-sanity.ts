@@ -14,6 +14,19 @@ import { USD_TO } from "./fx";
 export const TOO_CHEAP_SHARE = 0.25;
 export const TOO_CHEAP_MIN_REF_USD_CENTS = 200;
 
+/**
+ * What a metal prize card (lib/metal-cards.ts) is taken to be worth while nobody has priced it.
+ *
+ * TCGplayer has a price for 46 of the 86 metal cards. The other 40 had nothing to
+ * be judged against, so a shop's filler price stood on the page of a card worth
+ * thousands: 218 rows at US$5 or less on 22 Dec 2026, "Now US$4.55" on the metal
+ * Garen. The cheapest metal card TCGplayer prices is US$817, the cheapest real
+ * asking price anywhere US$719, and there was nothing at all between US$5 and
+ * that. US$600 sits under every real one; the guard drops what is under a quarter
+ * of it.
+ */
+export const METAL_REF_USD_CENTS = 600_00;
+
 /** True when a store price (in `currency` cents) is under a quarter of the TCGplayer US market price. Pure. */
 export function implausiblyCheap(priceCents: number, currency: string, tcgUsdCents: number | null | undefined, condition?: string | null): boolean {
   if (!tcgUsdCents || tcgUsdCents < TOO_CHEAP_MIN_REF_USD_CENTS) return false;

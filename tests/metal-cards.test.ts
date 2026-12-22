@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { metalKindOf, titleFitsMetal } from "../src/lib/metal-cards";
+import { metalKindOf, saysMetal, titleFitsMetal } from "../src/lib/metal-cards";
 import { listingMatchesCard } from "../src/lib/ebay";
 import { cardCredentials } from "../src/lib/card-name";
 
@@ -20,6 +20,15 @@ test("a metal listing fits only a metal card, and only its own kind when the tit
   assert.equal(titleFitsMetal("Ahri Nine-Tailed Fox 255/298 Riftbound", "Prize Wall"), false);
   assert.equal(titleFitsMetal("Ahri Nine-Tailed Fox Metal Prize Wall", null), false, "a base card refuses metal listings");
   assert.equal(titleFitsMetal("Ahri Nine-Tailed Fox 255/298", null), true);
+});
+
+test("'not metal' says the card is an ordinary one", () => {
+  for (const t of ["ACE 10 Lux Lady of Luminosity 021/024 PROMO Riftbound LoL Nexus Night NOT METAL", "Fiora - Grand Duelist (NOT METAL)", "Teemo Swift Scout 263/298 non-metal", "Ahri 255/298 isn't a metal card"]) {
+    assert.equal(saysMetal(t), false, t);
+    assert.equal(titleFitsMetal(t, null), true, t);
+    assert.equal(titleFitsMetal(t, "Prize Wall"), false, t);
+  }
+  assert.equal(saysMetal("Riftbound Garen Metal Prize Wall, not the paper card"), true);
 });
 
 test("eBay identity: the base card never takes a metal listing, the metal card takes it", () => {

@@ -2,7 +2,7 @@
 // once-daily gate, then recompute the AU + US lowest-price columns.
 // Use to seed US eBay data after adding US support. Run: npx tsx scripts/refresh-ebay.ts
 import { prisma } from "../src/lib/db";
-import { refreshEbayMarkets } from "../src/lib/price-import";
+import { refreshEbayMarkets, tcgplayerUsValues } from "../src/lib/price-import";
 import { isEbayEnabled } from "../src/lib/ebay";
 
 async function recompute(country: "AU" | "US") {
@@ -26,9 +26,9 @@ async function main() {
   if (!isEbayEnabled()) { console.error("eBay not configured (EBAY_CLIENT_ID/SECRET)."); process.exit(1); }
   const cards = await prisma.card.findMany({
     orderBy: [{ searchCount: "desc" }, { viewCount: "desc" }],
-    select: { id: true, name: true, setCode: true, collectorNumber: true, isPromo: true },
+    select: { id: true, name: true, setCode: true, collectorNumber: true, isPromo: true, tags: true, externalId: true },
   });
-  const n = await refreshEbayMarkets(cards);
+  const n = await refreshEbayMarkets(cards, await tcgplayerUsValues());
   console.log(`eBay rows written across AU+US: ${n}`);
   await recompute("AU");
   await recompute("US");

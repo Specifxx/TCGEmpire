@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { OutboundLink } from "@/components/OutboundLink";
 import { AffiliateDisclosure } from "@/components/AffiliateDisclosure";
 import { formatMoney, timeAgo } from "@/lib/format";
-import { ebayImg, ebaySrcSet } from "@/lib/ebay";
+import { ebayImg, ebaySrcSet, isGradedItem } from "@/lib/ebay";
 import type { AuctionRowWithValue as AuctionRow } from "@/lib/auction-value";
 import { LockIcon, useFeatureGate } from "@/components/useFeatureGate";
 
@@ -147,7 +147,8 @@ function timeLeft(ms: number): string {
 }
 
 function gradeLabel(row: AuctionRow): string | null {
-  if (!row.grader) return null;
+  // No house in the title, but eBay's own label can still say it is a slab.
+  if (!row.grader) return isGradedItem(row) ? "Graded" : null;
   // grade null means a slab word with no number after it — say "graded" rather
   // than invent a number (same rule as parseGrade's own doc comment).
   return row.grade == null ? `${row.grader} graded` : `${row.grader} ${row.grade}`;
@@ -323,8 +324,8 @@ export function AuctionsBoard({
     // it was already filtered to live lots when the page was cached.
     const live = now == null ? rows : rows.filter((r) => new Date(r.endsAt).getTime() > now);
     const filtered = live.filter((r) => {
-      if (grade === "graded" && r.grader == null) return false;
-      if (grade === "raw" && r.grader != null) return false;
+      if (grade === "graded" && gradeLabel(r) == null) return false;
+      if (grade === "raw" && gradeLabel(r) != null) return false;
       if (r.bidCount < minBids) return false;
       if (binOnly && r.buyItNowCents == null) return false;
       if (underOnly && !(r.value && r.value.bidBelowPct > 0 && r.value.bidBelowPct >= minUnderPct)) return false;

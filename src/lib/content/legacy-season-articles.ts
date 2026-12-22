@@ -727,7 +727,7 @@ Radiance's Signatures were dearest in their first days on sale, before the set w
 | **23 October, release** | US$733 | US$120 |
 | 6 November | US$430 | US$82 |
 | 20 November | US$393 | US$79 |
-| 18 December | US$291 | US$69 |
+| 18 December | US$308 | US$69 |
 | 21 December | US$319 | US$62 |
 
 Only nine of the Signatures were for sale on 17 October; from 20 October all 16 were. By release day the middle Signature had lost 41% of its 20 October price, and by 21 December 74%. [Radiance Signature prices](/blog/riftbound-radiance-signature-prices-now) has the first weeks card by card.
