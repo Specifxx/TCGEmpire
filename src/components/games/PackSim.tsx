@@ -79,19 +79,24 @@ export function PackSim({ sets }: { sets: PackSimSet[] }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Bring the picker to the top, so the whole pack opens on screen, best card included. After the render that starts a pack,
+  // never before it: Chrome drops a smooth scroll when that render takes the focus from the pressed button, so there the
+  // pack opened half behind the bottom bar. For the same reason the button below is aria-disabled, not disabled.
+  useEffect(() => {
+    const box = controls.current;
+    if (!loading || !box || box.getBoundingClientRect().bottom <= window.innerHeight * 0.35) return;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    box.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+  }, [loading]);
+
   const openPack = useCallback(async () => {
+    if (loading) return;
     timers.current.forEach(clearTimeout);
     timers.current = [];
     setLoading(true);
     setError(null);
     setPack(null);
     setRevealed(0);
-    // Bring the picker to the top, so the whole pack opens on screen, best card included.
-    const box = controls.current;
-    if (box && box.getBoundingClientRect().bottom > window.innerHeight * 0.35) {
-      const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-      box.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
-    }
     try {
       const d = await fetch(`/api/games/pack?set=${encodeURIComponent(setCode)}`).then((r) => r.json());
       if (!d.cards?.length) throw new Error();
@@ -126,7 +131,7 @@ export function PackSim({ sets }: { sets: PackSimSet[] }) {
     } finally {
       setLoading(false);
     }
-  }, [setCode, home]);
+  }, [setCode, home, loading]);
 
   const priced = (pack ?? []).filter((c) => c.priceCents != null);
   const total = priced.reduce((s, c) => s + (c.priceCents ?? 0), 0);
@@ -174,7 +179,7 @@ export function PackSim({ sets }: { sets: PackSimSet[] }) {
             ))}
           </select>
         </label>
-        <button onClick={openPack} disabled={loading} className="btn-primary min-w-[150px] disabled:opacity-50">
+        <button onClick={openPack} aria-disabled={loading} className="btn-primary min-w-[150px] aria-disabled:opacity-50">
           {loading ? "Opening…" : pack ? "🎁 Open another" : "🎁 Open a pack"}
         </button>
       </div>

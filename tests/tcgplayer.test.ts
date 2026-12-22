@@ -402,3 +402,48 @@ test("a set-less promo printing takes its set's product when no base card holds 
   assert.ok(matchedIds.has("base-r06"));
   assert.ok(!matchedIds.has("promo-041"), "a promo product with a base sibling's number is still never matched by number");
 });
+
+// 2026-12-22: TCGplayer prints 179*/167 on its signed Jarvan IV, which is Aphelios's number (the card is 176*/167), so
+// Jarvan's page had no TCGplayer price and Aphelios's was offered a second one.
+test("a pinned product is its own card's, whatever number TCGplayer prints on it", async () => {
+  const { buildTcgplayerRows } = await import("../src/lib/tcgplayer");
+  const cards = [
+    { id: "jarvan", setCode: "RAD", collectorNumber: "176*/167", externalId: "spoiler-rad-176s-jarvan-iv-exemplar-of-demacia", isPromo: false, tags: null },
+    { id: "aphelios", setCode: "RAD", collectorNumber: "179*/167", externalId: "spoiler-rad-179s-aphelios-exalted", isPromo: false, tags: null },
+  ];
+  const signed = (id: number, name: string, market: number): TcgProduct => ({
+    productId: id, productName: name, productUrlName: name, setUrlName: "Radiance", productLineUrlName: "riftbound", setName: "Radiance",
+    marketPrice: market, lowestPrice: market, foilOnly: true, sealed: false, customAttributes: { number: "179*/167" }, listings: [],
+  });
+  for (const jarvan of [287.79, 420]) {
+    const { rows } = await buildTcgplayerRows(undefined, [
+      signed(724641, "Jarvan IV, Exemplar of Demacia (Signature)", jarvan),
+      signed(1, "Aphelios, Exalted (HEARTSTEEL) (Signature)", 320.8),
+    ], { cards });
+    const cents = Object.fromEntries(rows.map((r) => [r.cardId, r.priceCents]));
+    assert.deepEqual(cents, { jarvan: Math.round(jarvan * 100), aphelios: 32080 });
+  }
+});
+
+test("a product that slid over a page edge while the pages were read is found on a second read", async () => {
+  const { fetchTcgplayerProducts } = await import("../src/lib/tcgplayer");
+  const total = 101;
+  const asked: number[] = [];
+  const real = globalThis.fetch;
+  globalThis.fetch = (async (_url: string, init: { body: string }) => {
+    const { from, size } = JSON.parse(init.body);
+    asked.push(from);
+    // After the first page product 51 sells and moves to the top: page two then starts with 50 again, and 51 is never sent.
+    const order = Array.from({ length: total }, (_, i) => i + 1);
+    if (asked.length > 1) order.unshift(...order.splice(50, 1));
+    const results = order.slice(from, from + size).map((productId) => ({ productId, productName: `Card ${productId}`, sealed: productId === 7 }));
+    return new Response(JSON.stringify({ results: [{ results, totalResults: total }] }), { status: 200 });
+  }) as typeof fetch;
+  try {
+    const got = (await fetchTcgplayerProducts()).map((p) => p.productId).sort((a, b) => a - b);
+    assert.deepEqual(got, Array.from({ length: total }, (_, i) => i + 1).filter((id) => id !== 7), "every card once, the sealed product left out");
+    assert.deepEqual(asked, [0, 50, 100, 0], "the second read stops at the page that completes the list");
+  } finally {
+    globalThis.fetch = real;
+  }
+});

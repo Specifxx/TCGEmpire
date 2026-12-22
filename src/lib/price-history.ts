@@ -20,6 +20,7 @@ import { convertCents } from "./fx";
 import type { CardTileData } from "@/components/CardTile";
 import { HISTORY_TAG } from "./revalidate-content";
 import { dropBreakWindow, recentMethodologyBreak } from "./methodology-breaks";
+import { belowRecentHigh, weeklyMove } from "./weekly-move";
 
 // The one PriceHistory.country value every snapshot is written under since
 // 2026-09-05 (see price-import.ts's snapshot write) — the day's lowest price
@@ -360,7 +361,7 @@ export type Mover = {
   card: CardTileData;
   points: PricePoint[]; // sparkline series (AU)
   nowCents: number;
-  refCents: number; // the comparison baseline (≈7 days ago, or recent high for value)
+  refCents: number; // the comparison baseline (a week ago, or recent high for value: lib/weekly-move.ts)
   pct: number; // signed % change vs refCents
 };
 
@@ -447,23 +448,29 @@ async function computePriceMovers(country: Country, limit: number): Promise<Pric
     series.set(r.cardId, arr);
   }
 
-  const SEVEN = 7 * 86400_000;
+  // What each card's week amounts to is lib/weekly-move.ts's call (2026-12-22): a change that is one copy selling out or
+  // turning up is no move, and until then such changes headed the lists.
   type Stat = { cardId: string; points: PricePoint[]; now: number; ref7: number; high: number; pct7: number; discount: number };
   const statsFrom = (pick: (raw: PricePoint[]) => PricePoint[]): Stat[] => {
+    const kept = [...series].map(([cardId, raw]) => ({ cardId, pts: pick(raw) })).filter((c) => c.pts.length >= 2);
+    const newest = kept.reduce((max, c) => Math.max(max, c.pts[c.pts.length - 1].t), 0);
     const out: Stat[] = [];
-    for (const [cardId, raw] of series) {
-      const pts = pick(raw);
-      if (pts.length < 2) continue;
-      const now = pts[pts.length - 1].v;
-      if (now < MIN_CENTS) continue;
-      const nowT = pts[pts.length - 1].t;
-      // Point closest to 7 days ago (fall back to the oldest we have).
-      let ref7 = pts[0];
-      for (const p of pts) if (Math.abs(p.t - (nowT - SEVEN)) < Math.abs(ref7.t - (nowT - SEVEN))) ref7 = p;
-      const high = Math.max(...pts.map((p) => p.v));
-      const pct7 = ref7.v > 0 ? ((now - ref7.v) / ref7.v) * 100 : 0;
-      const discount = high > 0 ? ((high - now) / high) * 100 : 0;
-      out.push({ cardId, points: pts, now, ref7: ref7.v, high, pct7, discount });
+    for (const { cardId, pts } of kept) {
+      const last = pts[pts.length - 1];
+      // No shop had the card on the newest day: it has no price today to call a rise, a drop or a bargain.
+      if (last.t !== newest || last.v < MIN_CENTS) continue;
+      const market = tcgMarketHistory(cardId).map((p) => ({ t: p.t, v: convert(p.usdCents) }));
+      const move = weeklyMove(pts, market);
+      const high = belowRecentHigh(pts, market);
+      out.push({
+        cardId,
+        points: pts,
+        now: last.v,
+        ref7: move?.refCents ?? last.v,
+        pct7: move?.pct ?? 0,
+        high: high?.highCents ?? last.v,
+        discount: high?.pct ?? 0,
+      });
     }
     return out;
   };
@@ -664,7 +671,8 @@ export async function getPriceMovers(
   const full = await cachedOrDirect(
     () => computePriceMovers(country, MOVERS_MAX),
     // v2: the cached value gained basis/asOf (2026-09-27).
-    ["rc-price-movers-v2", country, cardHistoryVersion()],
+    // v3: which changes count as moves (lib/weekly-move.ts, 2026-12-22).
+    ["rc-price-movers-v3", country, cardHistoryVersion()],
     { revalidate: HISTORY_CACHE_TTL, tags: [HISTORY_TAG] },
   );
   if (full.basis === "pre-switch" && !opts.preSwitch) return { spiking: [], plummeting: [], value: [] };

@@ -148,7 +148,7 @@ export const HUB_INTROS: Record<string, HubIntro> = {
   },
   "/movers": {
     paragraphs: [
-      "The Riftbound singles whose price moved most this week, in three lists: the biggest risers, the biggest drops, and the best value against a card's own recent high. Every day we record one price per card — the cheapest we track across Australia, the US, the UK and Singapore, converted into one currency — and a move compares the latest with the price about seven days before.",
+      "The Riftbound singles whose price moved most this week, in three lists: the biggest risers, the biggest drops, and the best value against a card's own recent high. Every day we record one price per card — the cheapest we track across Australia, the US, the UK and Singapore, converted into one currency — and a move compares the latest with the price around a week before. One copy selling out is not a move: a jump in a single day counts as a rise only when TCGplayer's market price rose too.",
       "A single week is a short window: one tournament result can spike a card that settles once the meta adjusts. [Why Riftbound card prices change](/guides/why-riftbound-card-prices-change) covers what usually sits behind a big move, and [the RiftCompare Index](/market) shows whether the whole market moved or one card did.",
     ],
   },
