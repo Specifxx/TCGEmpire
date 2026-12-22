@@ -1,12 +1,5 @@
-https://lorcanacompare.com/sets
-https://gundamcompare.com/sets
-https://cyberpunkcompare.com/sets
-https://cyberpunkcompare.com/sitemap.xml
-https://gundamcompare.com/sitemap.xml
-https://ygocompare.com/llms.txt
-https://swucompare.com/sets
-https://lorcanacompare.com/sets
-https://gundamcompare.com/sets
-https://cyberpunkcompare.com/sets
-https://cyberpunkcompare.com/sitemap.xml
-https://gundamcompare.com/sitemap.xml
+https://mtgcompare.app/us/guides/how-many-packs-in-magic-products	Googlebot	set by set||FAQPage
+https://mtgcompare.app/uk/tools	Googlebot	<title>[^<]*
+https://mtgcompare.app/sitemap.xml	bingbot	<sitemapindex||<urlset
+https://dexcompare.io/uk/tools	Googlebot	<title>[^<]*
+https://dexcompare.io/sitemap.xml	Googlebot	<sitemapindex||<urlset
