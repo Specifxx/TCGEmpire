@@ -29476,6 +29476,17 @@ email sign-ups, and add no ad.
 - Read on 5 Jan 2027, phones, against 8 to 21 Dec: sign-ups (`msrp_alert_submit`) and a second page per visit must hold or rise;
   buy clicks on the three pages are the guard. Revert if sign-ups per visitor fall by a fifth.
 
+## 2026-12-22: No "View deal at <store>" button in the quick view
+
+Bill, 22 Dec, with a screenshot of Dex's Chaos Rising quick view: "we should get rid of the 'view deal at' on all the quickview opens as
+that takes up too much space and diverts away from ebay / tcgplayer price rows. Same for all the other sites mtgcompare included".
+
+- The card quick view's headline (`QuickOfferBox`) is text only: lowest item price, store, postage, condition. The button added on
+  20 Dec (placement `quickview_top`) is deleted; that placement gets no more clicks. The comparison under it keeps every button.
+- DexCompare and MTG Compare drop the same button, which was test k1 there. `EXPERIMENTS` k1-go and k1-duo stop on 21 Dec with the new
+  `endedByOwner` note: the numbers still print, and no rule can call a winner or fire a cut on them. "go" led on buy clicks
+  (53% vs 38%, p about 0.008) when he ended it. The other sites' quick views never had such a button (checked 22 Dec).
+
 ## 2026-12-22: Web push for MTG Compare too, and no key to set per site
 
 Bill, 22 Dec: "we now want to maximise page visitors for all our websites rather than affiliate link clicks - that is #1 priority".

@@ -566,7 +566,7 @@ function QuickViewModal({
                   </div>
                 </div>
               );
-              if (offer) return <QuickOfferBox offer={offer} country={country} cardId={card.id} cardName={cardDisplayName(card.name, card)} fmt={fmt} />;
+              if (offer) return <QuickOfferBox offer={offer} fmt={fmt} />;
               const known =
                 lowest == null && !hasAnyMarketPrice(card) && prices != null && recorded?.country === country
                   ? lastKnownPrice({ slotIsEmpty: true, rows: prices, recorded: recorded.price })
