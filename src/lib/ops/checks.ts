@@ -1499,9 +1499,9 @@ export async function aiReadersCheck(d: OpsDeps): Promise<CheckResult> {
 }
 
 /**
- * The daily list of shops nobody can order from (DECISIONS.md 2026-12-22 "Shops that take no orders, or post none"): closed-shops.yml opens
- * every shop's own pages, and each card site's price run writes the listed shops' rows as sold out. Amber from the second missed day: a
- * shop is forgotten 72 hours after it was last read, and its counter prices would then lead our pages again. Never red.
+ * The daily list of shops nobody can order from (DECISIONS.md 2026-12-22 "A price at a shop nobody can order from is not a price"):
+ * closed-shops.yml opens every shop's own pages, and each card site's price run writes the listed shops' rows as sold out. Amber from the
+ * second missed day: a shop is forgotten 72 hours after it was last read, and its counter prices would then lead our pages again. Never red.
  */
 export async function closedShopsCheck(d: OpsDeps): Promise<CheckResult> {
   const id = "data:closed-shops";
