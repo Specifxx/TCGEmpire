@@ -1,8 +1,12 @@
-https://lorcanacompare.com/sealed/illumineers-trove	Googlebot	checked [A-Z0-9][^<]{0,20}||FAQPage
-https://lorcanacompare.com/sets	Googlebot	in Order[^<]{0,40}
-https://lorcanacompare.com/sitemap.xml	bingbot	<urlset||<sitemapindex
-https://gundamcompare.com/sets	Googlebot	in Order[^<]{0,40}
-https://gundamcompare.com/sitemap.xml	Googlebot	<urlset||<sitemapindex
-https://gundamcompare.com/sealed/booster-box	Googlebot	FAQPage
-https://cyberpunkcompare.com/sets	Googlebot	in Order[^<]{0,40}
-https://cyberpunkcompare.com/sitemap.xml	bingbot	<urlset||<sitemapindex
+https://lorcanacompare.com/sets
+https://gundamcompare.com/sets
+https://cyberpunkcompare.com/sets
+https://cyberpunkcompare.com/sitemap.xml
+https://gundamcompare.com/sitemap.xml
+https://ygocompare.com/llms.txt
+https://swucompare.com/sets
+https://lorcanacompare.com/sets
+https://gundamcompare.com/sets
+https://cyberpunkcompare.com/sets
+https://cyberpunkcompare.com/sitemap.xml
+https://gundamcompare.com/sitemap.xml
