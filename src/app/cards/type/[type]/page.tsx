@@ -9,7 +9,7 @@ import { FacetPageBody } from "@/components/FacetPageBody";
 import { RelatedGuides } from "@/components/RelatedGuides";
 import { guidesForTool } from "@/lib/content/tool-guides";
 import { SITE_URL } from "@/lib/site";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 
 export const revalidate = 86400;
 
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: { params: { type: string } })
     // A real page with genuine unique copy either way — noindex only guards
     // against a page whose ONLY content would be a near-empty card grid.
     ...(total >= 0 && total < FACET_THIN_THRESHOLD ? { robots: { index: false, follow: true } } : {}),
-    openGraph: pageOpenGraph({ title: `${title} | RiftCompare`, description: facet.intro, url: `/cards/type/${facet.slug}` }),
+    openGraph: siteOpenGraph({ title: `${title} | RiftCompare`, description: facet.intro, url: `/cards/type/${facet.slug}` }),
   };
 }
 

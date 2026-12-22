@@ -9,7 +9,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { faqPage } from "@/lib/jsonld";
 import { AnswerBox } from "@/components/AnswerBox";
 import { HubFaq } from "@/components/HubFaq";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { RelatedGuides } from "@/components/RelatedGuides";
 import { guidesForTool } from "@/lib/content/tool-guides";
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   description:
     "Browse every Riftbound champion and see all their cards across every set, with live prices compared across stores — cheapest printing, most valuable printing and what a full set costs.",
   alternates: pageAlternates("/champions"),
-  openGraph: pageOpenGraph({
+  openGraph: siteOpenGraph({
     title: "Riftbound Champions | RiftCompare",
     description: "Every Riftbound champion's cards, with live multi-store prices.",
     url: "/champions",

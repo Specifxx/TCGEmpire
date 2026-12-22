@@ -9,7 +9,7 @@ import { DEFAULT_COUNTRY } from "@/lib/country";
 import { KEYWORDS, KEYWORD_THIN_THRESHOLD, hasOwnGuide, keywordBySlug, keywordCardWhere, keywordPageDescription, keywordPageTitle } from "@/lib/keywords";
 import { getArticle } from "@/lib/articles";
 import { SITE_URL } from "@/lib/site";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { faqPage } from "@/lib/jsonld";
 import { InlineMarkdown } from "@/components/Markdown";
 
@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       `riftbound ${kw.name.toLowerCase()} rules`,
       `riftbound ${kw.name.toLowerCase()} cards`,
     ],
-    openGraph: pageOpenGraph({ title, description, url: `/keywords/${kw.slug}` }),
+    openGraph: siteOpenGraph({ title, description, url: `/keywords/${kw.slug}` }),
   };
 }
 

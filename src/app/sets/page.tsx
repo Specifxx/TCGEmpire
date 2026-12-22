@@ -8,7 +8,7 @@ import { SITE_URL } from "@/lib/site";
 import { AnswerBox } from "@/components/AnswerBox";
 import { HubFaq } from "@/components/HubFaq";
 import { faqPage, webPage } from "@/lib/jsonld";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { RelatedGuides } from "@/components/RelatedGuides";
 import { guidesForTool } from "@/lib/content/tool-guides";
 
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     "Every Riftbound: League of Legends TCG set — Origins, Proving Grounds, Spirit Forged and more — with the full card list and live prices compared across stores in six markets.",
   alternates: pageAlternates("/sets"),
   keywords: ["Riftbound sets", "Riftbound card list", "Riftbound set prices", "Riftbound TCG sets"],
-  openGraph: pageOpenGraph({
+  openGraph: siteOpenGraph({
     title: "Riftbound Sets — Full Card Lists & Prices",
     description: "Every Riftbound set with its full card list and live prices, updated twice a day.",
     url: "/sets",

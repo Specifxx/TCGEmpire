@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { GiveawayWinners } from "@/components/giveaway/GiveawayWinners";
 
 // The network winners hub (owner, 2026-12-15: "a centralized way ... on all of our websites, even RiftCompare, you have the giveaway of
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: "Giveaway winners across our card sites",
   description: "Every winner of our free trading card giveaways on RiftCompare, DexCompare, MTG Compare, YGO Compare, OP Compare and TCG Prices, drawn from a public random number, and the giveaways open now.",
   alternates: pageAlternates("/giveaway/winners"),
-  openGraph: pageOpenGraph({ title: "Giveaway winners", description: "Every winner of our free card giveaways, and the ones open now.", url: "/giveaway/winners" }),
+  openGraph: siteOpenGraph({ title: "Giveaway winners", description: "Every winner of our free card giveaways, and the ones open now.", url: "/giveaway/winners" }),
 };
 
 export default function GiveawayWinnersPage() {
