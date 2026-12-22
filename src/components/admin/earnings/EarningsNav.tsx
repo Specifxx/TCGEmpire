@@ -26,7 +26,7 @@ export function EarningsNav({ children }: { children: ReactNode }) {
   return <NavContext.Provider value={{ pending: busy ? target : null, go }}>{children}</NavContext.Provider>;
 }
 
-/** `href` with the range and split picked in the browser since the page was drawn (OverviewBoard keeps them in the address). */
+/** `href` with the range and split picked in the browser since the page was drawn (`remember` keeps them in the address). */
 function useCarried(href: string, kind: Kind): string {
   const now = useSearchParams();
   const [path, query] = href.split("?");
@@ -36,6 +36,14 @@ function useCarried(href: string, kind: Kind): string {
     if (v) q.set(k, v);
   }
   return `${path}?${q}`;
+}
+
+/** Keep a pick made in the browser in the address, so a reload, a shared link and the other tabs open on it. */
+export function remember(name: "range" | "split", value: string) {
+  const url = new URL(window.location.href);
+  url.searchParams.set(name, value);
+  url.searchParams.delete("fresh");
+  window.history.replaceState(null, "", url);
 }
 
 export function NavLink({ href, kind, active, on, off = on, children, ...rest }: { href: string; kind: Kind; active?: boolean; on: string; off?: string; children: ReactNode } & AriaAttributes) {

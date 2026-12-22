@@ -13,6 +13,7 @@ export const VIEWS = [
   { key: "sites", label: "Sites" },
   { key: "selling", label: "Selling" },
   { key: "clicks", label: "Clicks" },
+  { key: "visitors", label: "Visitors" },
   { key: "setup", label: "Setup" },
 ] as const;
 export type ViewKey = (typeof VIEWS)[number]["key"];
@@ -28,8 +29,8 @@ export const sumDays = (rows: readonly { days: readonly DayAmount[] }[], range: 
 
 export const daysBetween = (from: string, to: string): number => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
 
-/** Change in percent, or null when there is nothing to compare with. */
-export const pctChange = (now: number, before: number): number | null => (before > 0 ? Math.round(((now - before) / before) * 100) : null);
+export { pctChange } from "./change";
+import { pctChange } from "./change";
 
 export interface HeadlineTile {
   range: RangeKey;

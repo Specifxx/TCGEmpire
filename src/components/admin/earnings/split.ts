@@ -14,8 +14,8 @@ export interface Group {
 }
 
 export const SPLIT_CSS = `
-.earn-split{--e0:#7d818b;--e1:#338ced;--e2:#e76624;--e3:#00a888;--e4:#d28e05;--e5:#e24d8b;--e6:#0aac23;--e7:#9887ef;--e8:#eb6263}
-:root[data-theme="light"] .earn-split{--e0:#9a9ea8;--e1:#257de0;--e2:#f47230;--e3:#00b894;--e4:#f2a600;--e5:#ee7fac;--e6:#008a17;--e7:#6a4ce2;--e8:#ec4647}
+.earn-split{--ea:#a9adb8;--e0:#7d818b;--e1:#338ced;--e2:#e76624;--e3:#00a888;--e4:#d28e05;--e5:#e24d8b;--e6:#0aac23;--e7:#9887ef;--e8:#eb6263}
+:root[data-theme="light"] .earn-split{--ea:#6b707c;--e0:#9a9ea8;--e1:#257de0;--e2:#f47230;--e3:#00b894;--e4:#f2a600;--e5:#ee7fac;--e6:#008a17;--e7:#6a4ce2;--e8:#ec4647}
 `;
 
 const OTHER = "other";
@@ -44,6 +44,12 @@ export const SOURCE_COLOR = Object.fromEntries(SOURCE_GROUPS.map((g) => [g.key, 
 
 const named = new Set(SITE_GROUPS.map((g) => g.key));
 export const isOther = (site: string): boolean => site === OTHER || !named.has(site);
+
+/** One figure for all of them together (a rate), which has no split to colour. */
+export const ALL_COLOR = "var(--ea)";
+export const siteColor = (site: string): string => SITE_GROUPS.find((g) => g.key === (isOther(site) ? OTHER : site))!.color;
+/** The networks that count our clicks, in their earnings colours. */
+export const NETWORK_GROUPS: Group[] = SOURCE_GROUPS.filter((g) => g.key === "ebay" || g.key === "tcgplayer" || g.key === "amazon");
 
 /** Every site's cents folded into the chart's groups. */
 export function groupSites(split: Split): Split {

@@ -2,22 +2,22 @@
 
 import type { KeyboardEvent, PointerEvent } from "react";
 
-// The overview's one chart (/admin/earnings, 2026-12-22): a column a day (a week over 90 days, a month over all time), stacked by site
-// or by source. A finger or the arrow keys pick a column and the list under it becomes that day's; a native tooltip never
-// shows on a phone. The same figures are in the table below. This only draws: OverviewBoard holds the figures.
+// The dashboard's one chart (/admin/earnings, 2026-12-22): a column a day (a week over 90 days, a month over all time), stacked by site,
+// source or network. A finger or the arrow keys pick a column and the list under it becomes that day's; a native tooltip never
+// shows on a phone. The same figures are in the table below. This only draws: SplitCard holds the figures.
 
 export interface ChartColumn {
   /** "19 Dec". */
   label: string;
-  cents: number;
+  value: number;
   /** Bottom to top. */
-  parts: { key: string; color: string; cents: number }[];
+  parts: { key: string; color: string; value: number }[];
   /** The networks are still filling this day. */
   filling: boolean;
 }
 
-export function EarningsChart({ columns, at, onPick, axis }: { columns: ChartColumn[]; at: number | null; onPick: (at: number | null) => void; axis: (cents: number) => string }) {
-  const peak = Math.max(1, ...columns.map((c) => c.cents));
+export function EarningsChart({ columns, at, onPick, axis, name }: { name: string; columns: ChartColumn[]; at: number | null; onPick: (at: number | null) => void; axis: (value: number) => string }) {
+  const peak = Math.max(1, ...columns.map((c) => c.value));
   const n = columns.length;
   const pick = (e: PointerEvent<HTMLDivElement>) => {
     const box = e.currentTarget.getBoundingClientRect();
@@ -35,7 +35,7 @@ export function EarningsChart({ columns, at, onPick, axis }: { columns: ChartCol
         <div
           role="group"
           tabIndex={0}
-          aria-label="Earnings chart. Left and right arrows read each column."
+          aria-label={`${name}. Left and right arrows read each column.`}
           onPointerDown={pick}
           onPointerMove={pick}
           onPointerLeave={(e) => e.pointerType === "mouse" && onPick(null)}
@@ -47,13 +47,13 @@ export function EarningsChart({ columns, at, onPick, axis }: { columns: ChartCol
           <div aria-hidden className="absolute inset-0 flex items-end gap-0.5">
             {columns.map((c, i) => {
               // A refund can put a part below zero; the rest are drawn to the column's own total.
-              const up = c.parts.filter((p) => p.cents > 0);
-              const sum = up.reduce((t, p) => t + p.cents, 0);
+              const up = c.parts.filter((p) => p.value > 0);
+              const sum = up.reduce((t, p) => t + p.value, 0);
               return (
                 <div key={i} className={`flex h-full min-w-0 flex-1 items-end ${i === at ? "bg-ink-700/60" : ""}`}>
-                  <div className={`flex w-full flex-col-reverse gap-px overflow-hidden rounded-t-sm ${c.filling ? "opacity-45" : ""}`} style={{ height: `${(Math.max(0, c.cents) / peak) * 100}%` }}>
+                  <div className={`flex w-full flex-col-reverse gap-px overflow-hidden rounded-t-sm ${c.filling ? "opacity-45" : ""}`} style={{ height: `${(Math.max(0, c.value) / peak) * 100}%` }}>
                     {up.map((p) => (
-                      <div key={p.key} className="min-h-0 w-full" style={{ background: p.color, flex: `${p.cents / sum} 1 0%` }} />
+                      <div key={p.key} className="min-h-0 w-full" style={{ background: p.color, flex: `${p.value / sum} 1 0%` }} />
                     ))}
                   </div>
                 </div>

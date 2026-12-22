@@ -70,7 +70,7 @@ const TOOLS: Tool[] = [
     href: "/admin/analytics",
     title: "Analytics",
     icon: "📉",
-    desc: "Visitors, page views and buy clicks for every site on one chart: 7 and 30 days, 90 days and 12 months, with an all-sites line and a running total.",
+    desc: "The Visitors tab of the earnings dashboard: visitors, page views and buy clicks for every site as graphs, from today to 12 months.",
   },
   {
     href: "/admin/earnings",

@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { bucketsFor, chartLines, joinPoints, parseTimeRows, siteTotals, type SiteSeries } from "../src/lib/analytics/series";
+import { joinPoints, parseTimeRows, type SiteSeries } from "../src/lib/analytics/series";
+import { VISIT_METRICS, compareVisits, networkBoard, visitsBoard } from "../src/lib/earnings/traffic";
 
 test("the Web Analytics API's time rows are read as days; junk rows are skipped", () => {
   const rows = parseTimeRows({
@@ -45,48 +46,38 @@ const site = (key: string, daily: [string, number, number][]): SiteSeries => ({
   weekly: [],
 });
 
-test("a range draws exactly its days, ending today", () => {
-  const b = bucketsFor("7d", "2026-11-01", []);
-  assert.equal(b.length, 7);
-  assert.equal(b[0], "2026-10-26");
-  assert.equal(b[6], "2026-11-01");
-  assert.equal(bucketsFor("90d", "2026-11-01", []).length, 90);
-  assert.deepEqual(bucketsFor("12m", "2026-11-01", ["2026-10-26", "2025-10-27", "2024-01-01", "2026-10-26"]), ["2025-10-27", "2026-10-26"]);
-});
-
-test("one line per site, an all-sites line, and a running total that never sums percentages", () => {
-  const sites = [site("rc", [["2026-10-31", 100, 10], ["2026-11-01", 100, 30]]), site("oc", [["2026-10-31", 100, 0]])];
-  const buckets = ["2026-10-31", "2026-11-01"];
-  const plain = chartLines(sites, "7d", buckets, "visitors", { total: true, cumulative: false });
-  assert.deepEqual(plain.map((l) => [l.key, l.values]), [
-    ["rc", [100, 100]],
-    ["oc", [100, 0]],
-    ["total", [200, 100]],
+test("every range's columns add up to the days in it, with a gap for a day nobody came and today still filling", () => {
+  const today = "2030-06-30";
+  const sites = [site("rc", [["2030-06-27", 100, 10], ["2030-06-30", 40, 2]]), site("gundam", [["2030-06-27", 5, 1], ["2030-05-01", 7, 0]])];
+  sites[0].weekly = [{ t: "2029-12-31", visitors: 300, pageviews: 600, clicks: 9 }, { t: "2030-06-24", visitors: 90, pageviews: 200, clicks: 12 }];
+  const b = visitsBoard(sites, VISIT_METRICS, today, today);
+  assert.deepEqual(b["7d"].map((c) => [c.label, c.n.visitors, c.filling]), [
+    ["2030-06-27", { rc: 100, gundam: 5 }, false],
+    ["2030-06-28", {}, false],
+    ["2030-06-29", {}, false],
+    ["2030-06-30", { rc: 40 }, true],
   ]);
-  const run = chartLines(sites, "7d", buckets, "clicks", { total: true, cumulative: true });
-  assert.deepEqual(run.map((l) => l.values), [[10, 40], [0, 0], [10, 40]]);
-  // rc's rate so far on day 2 is 40 clicks / 200 visitors = 20, not 10 + 30.
-  const rate = chartLines(sites, "7d", buckets, "rate", { total: true, cumulative: true });
-  assert.deepEqual(rate.map((l) => l.values), [[10, 20], [0, 0], [5, 40 / 300 * 100]]);
-  assert.deepEqual(chartLines(sites, "7d", buckets, "rate", { total: false, cumulative: false }).map((l) => l.key), ["rc", "oc"]);
+  assert.deepEqual(b["1d"].map((c) => c.n.clicks), [{ rc: 2 }]);
+  assert.equal(b["90d"].length, 9, "weeks from the first counted one on");
+  assert.equal(b["90d"].reduce((n, c) => n + (c.n.visitors.gundam ?? 0), 0), 12);
+  assert.deepEqual([b.all[0].label, b.all.length, b.all[0].n.clicks, b.all.at(-1)!.n.pageviews], ["2029-12", 7, { rc: 9 }, { rc: 200 }], "12 months come from the weekly counts");
+  assert.deepEqual(visitsBoard([], ["clicks"], today, today)["30d"], []);
 });
 
-test("the table totals each site over the range, biggest first, compares with the period before, and ends with all sites", () => {
-  const sites = [
-    site("oc", [["2026-10-20", 50, 5], ["2026-10-30", 40, 4]]),
-    site("rc", [["2026-10-24", 999, 0], ["2026-10-25", 100, 10], ["2026-11-01", 200, 30]]),
-  ];
-  const t = siteTotals(sites, "7d", "2026-11-01");
-  assert.deepEqual(t.map((r) => r.key), ["rc", "oc", "total"]);
-  const rc = t[0];
-  assert.equal(rc.visitors, 200); // 2026-10-26..11-01 only
-  assert.equal(rc.clicks, 30);
-  assert.equal(rc.rate, 15);
-  assert.equal(rc.prevVisitors, 1099); // 2026-10-19..10-25
-  assert.equal(t[2].visitors, 240);
-  assert.equal(t[2].clicks, 34);
-  assert.equal(t[2].prevVisitors, 1149);
-  assert.equal(siteTotals(sites, "90d", "2026-11-01")[0].prevVisitors, null);
+test("the networks' newest three days are still filling, and a change compares finished days only", () => {
+  const today = "2030-06-30";
+  const days = ["2030-06-26", "2030-06-27", "2030-06-28", "2030-06-30"].map((day) => ({ day, network: "ebay" as const, clicks: 3, orders: 1 }));
+  assert.deepEqual(networkBoard([...days, { day: "2030-06-27", network: "amazon", clicks: 2, orders: 0 }], today)["7d"].map((c) => [c.n.clicks.ebay ?? 0, c.n.clicks.amazon ?? 0, c.filling]), [
+    [3, 0, false],
+    [3, 2, false],
+    [3, 0, true],
+    [0, 0, true],
+    [3, 0, true],
+  ]);
+  const sites = [site("rc", [["2030-06-22", 50, 5], ["2030-06-23", 10, 1], ["2030-06-29", 30, 3], ["2030-06-30", 999, 9]])];
+  const c = compareVisits(sites, "7d", today)!;
+  assert.deepEqual([c.now.visitors, c.before.visitors, c.now.clicks], [{ rc: 40 }, { rc: 50 }, { rc: 4 }]);
+  assert.equal(compareVisits(sites, "90d", today), null);
 });
 
 test("the analytics page uses Vercel's public Web Analytics API, never the dashboard's internal one, and gates on admin", () => {
@@ -96,12 +87,14 @@ test("the analytics page uses Vercel's public Web Analytics API, never the dashb
   assert.match(lib, /eventName eq 'buy_click'/);
   assert.doesNotMatch(lib, /vercel\.com\/api\/web-analytics|insights|_vercel\/insights/);
   assert.doesNotMatch(lib, /@\/lib\/db|prisma/);
-  const page = readFileSync("src/app/admin/analytics/page.tsx", "utf8");
-  assert.match(page, /isAdmin/);
-  assert.match(page, /notFound\(\)/);
-  // The client chart never sees a token: it imports only the pure series module.
-  const chart = readFileSync("src/components/admin/AnalyticsChart.tsx", "utf8");
-  assert.doesNotMatch(chart, /analytics\/vercel|process\.env/);
+  // The page is the earnings dashboard's Visitors view since 2026-12-22, behind that page's gate; the old address lands there.
+  assert.match(readFileSync("src/app/admin/analytics/page.tsx", "utf8"), /redirect\(`\/admin\/earnings/);
+  // A plain view reads the stored copy and never calls Vercel: only Refresh, or no copy at all, asks.
+  const load = lib.slice(lib.indexOf("export async function loadAnalytics"), lib.indexOf("const COUNTS_TTL_MS"));
+  assert.doesNotMatch(load, /listProjects|await get\(/);
+  assert.match(load, /if \(fresh \|\| !stored\)/);
+  // The browser's parts never see a token: they import only the pure modules.
+  for (const f of ["ClicksBoard", "VisitorsBoard", "SplitCard"]) assert.doesNotMatch(readFileSync(`src/components/admin/earnings/${f}.tsx`, "utf8"), /analytics\/vercel|process\.env|fetch\(/);
 });
 
 test("ranges are read in windows under Vercel's caps (62 days by day, 26 weeks by week), with no gap or overlap", async () => {

@@ -199,6 +199,8 @@ interface StoredProject {
 interface StoredAnalytics {
   fetchedAt: number;
   projects: StoredProject[];
+  /** Projects of the team not read yet (the budget ran out), so a page view can say so without listing the team. */
+  waiting?: { id: string; name: string }[];
 }
 
 /** Keep the old points before the new rows' first bucket, then the new rows. Pure, for the tests. */
@@ -318,7 +320,7 @@ export async function storeAnalytics(maxAgeMs = STALE_MS): Promise<{ status: "ok
   let done = 0;
   const started = Date.now();
   const keep = new Set(projects.map((p) => p.id));
-  const save = () => writeStored(ANALYTICS_KEY, { fetchedAt: Date.now(), projects: [...byId.values()].filter((p) => keep.has(p.id)) } satisfies StoredAnalytics);
+  const save = () => writeStored(ANALYTICS_KEY, { fetchedAt: Date.now(), projects: [...byId.values()].filter((p) => keep.has(p.id)), waiting: projects.filter((p) => !byId.has(p.id)).map(({ id, name }) => ({ id, name })) } satisfies StoredAnalytics);
   await pool(queue, 3, async (p) => {
     // A page request has 60 s: start no project after 40 s, and save every five, so a cut-off read still keeps its work.
     if (stopped || Date.now() - started > 40_000) return;
@@ -359,7 +361,8 @@ export async function loadAnalytics(fresh = false): Promise<AnalyticsData> {
       if (r.status === "idle" && fresh && !r.detail) note = "Read less than 30 minutes ago; shown as stored.";
       stored = (await readStored<StoredAnalytics>([ANALYTICS_KEY])).get(ANALYTICS_KEY) ?? stored;
     }
-    const projects = await listProjects(cred.token, cred.team, { all: true });
+    // The copy names its own projects: a page view makes no call to Vercel at all (2026-12-22).
+    const projects = [...(stored?.projects ?? []).map((p) => ({ id: p.id, name: p.project })), ...(stored?.waiting ?? [])];
     return assemble(stored ?? { fetchedAt: 0, projects: [] }, projects, today, cred.tokenVar, note);
   } catch (e) {
     console.error("[analytics] vercel failed:", e);

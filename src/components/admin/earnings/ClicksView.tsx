@@ -1,4 +1,5 @@
 import { loadSignals, signalLines } from "@/lib/analytics/signals";
+import { loadAnalytics } from "@/lib/analytics/vercel";
 import {
   AD_STATS_KEY,
   ATTRIBUTION_DAYS,
@@ -20,27 +21,34 @@ import {
 import { CLICK_NETWORKS, NETWORK_LABEL, lastWeeks, loadReportedClicks, networkWeekLines, siteClickRows, trackedFor, trackedSites } from "@/lib/earnings/network-clicks";
 import { SEEN_WEIGHT, WINDOW_DAYS, loadPlacements, placementRows, type PlacementRow } from "@/lib/earnings/placements";
 import { readStored } from "@/lib/earnings/stored";
-import { Card, Fold, Line, Scroll, exactMoney, shortDay, type EarningsCtx } from "./ui";
+import { networkBoard, visitsBoard } from "@/lib/earnings/traffic";
+import { ClicksBoard } from "./ClicksBoard";
+import { siteColor, type SplitKey } from "./split";
+import { Card, Fold, Line, Meter, Scroll, count, exactMoney, type EarningsCtx } from "./ui";
 
-// Clicks: per placement, per network, and what paid visitors brought (/admin/earnings?view=clicks). Fixed windows, so no
-// range picker: each table says its own days.
+// Clicks (/admin/earnings?view=clicks): the graph by site or by network, then per placement, per network, and what paid
+// visitors brought. The range is the graph's; the tables under it have fixed windows and say their own days.
 
 /** Placements listed before the fold; removal candidates are always listed. */
 const PLACEMENTS_SHOWN = 10;
 
-export async function ClicksView({ ctx }: { ctx: EarningsCtx }) {
+export async function ClicksView({ ctx, split }: { ctx: EarningsCtx; split: SplitKey }) {
   const { sources, costs, today, display } = ctx;
   const money = exactMoney(display);
-  const [placements, amazonClicks, reported, stats, signals] = await Promise.all([
+  const [placements, amazonClicks, reported, stats, signals, visits] = await Promise.all([
     loadPlacements().catch(() => null),
     loadAmazonClicks().catch(() => null),
     // Clicks the networks themselves counted (2026-12-02, owner): lib/earnings/network-clicks.ts.
     loadReportedClicks().catch(() => null),
     readStored<Record<string, unknown>>([AD_STATS_KEY, CREATOR_STATS_KEY]),
     loadSignals().catch(() => null),
+    loadAnalytics(),
   ]);
+  // Vercel, eBay and Impact close a day hours after Sydney does, so the graph ends on the UTC day.
+  const utcToday = visits.today;
   const findings = signalLines(signals);
   const placed = placementRows(placements, today);
+  const mostClicks = Math.max(0, ...placed.map((r) => r.clicks));
   const placedFirst = placed.filter((r, i) => r.red || i < PLACEMENTS_SHOWN);
   const placedRest = placed.filter((r) => !placedFirst.includes(r));
   const tiers = Object.entries(placements?.tiers ?? {}).filter(([, t]) => Object.values(t).some(Boolean));
@@ -49,10 +57,6 @@ export async function ClicksView({ ctx }: { ctx: EarningsCtx }) {
   const clickWeeks = lastWeeks(today);
   const clickLines = networkWeekLines(reported, sources, clickWeeks, display);
   const clickSites = siteClickRows(reported, tracked, today).filter((r) => r.clicks30 > 0).slice(0, 20);
-  const clickDays = Array.from({ length: 14 }, (_, i) => addDays(today, -13 + i));
-  // eBay Partner Network and Impact count a day in US Pacific time and their reports run up to 48 hours behind, so the newest two
-  // days are still filling: 11 Dec 2026, yesterday's "175 eBay clicks" read as one of the worst days and became ~220+ once filled.
-  const clickFilling = (d: string) => d >= addDays(today, -2);
   const wow = (a: number[]) => (a.length > 1 && a[a.length - 2] > 0 ? `${a[a.length - 1] >= a[a.length - 2] ? "+" : ""}${Math.round(((a[a.length - 1] - a[a.length - 2]) / a[a.length - 2]) * 100)}%` : "–");
   // Amazon's shared tracking IDs, split by each site's 30-day Amazon clicks (COO, 2026-11-25). An ESTIMATE from clicks,
   // shown only here: never added to a site's own earnings, the by-site table or any total. Amazon reports subtags
@@ -72,6 +76,14 @@ export async function ClicksView({ ctx }: { ctx: EarningsCtx }) {
 
   return (
     <>
+      <ClicksBoard
+        sites={visitsBoard(visits.sites, ["clicks"], utcToday, visits.fetchedAt.slice(0, 10))}
+        networks={networkBoard(reported?.days ?? [], utcToday)}
+        siteLabels={Object.fromEntries(visits.sites.map((s) => [s.key, s.label]))}
+        range={ctx.range}
+        split={split}
+      />
+
       {/* What the data says, what we change (lib/analytics/signals.ts, 2026-12-22): leaks, slow pages, searches that find nothing. */}
       {findings.length > 0 && (
         <Card title="What the data says, what we change" data-signals="">
@@ -91,7 +103,7 @@ export async function ClicksView({ ctx }: { ctx: EarningsCtx }) {
           <>
             <div className="mt-1 divide-y divide-ink-800">
               {placedFirst.map((r) => (
-                <Placement key={`${r.site}|${r.placement}`} r={r} />
+                <Placement key={`${r.site}|${r.placement}`} r={r} most={mostClicks} />
               ))}
             </div>
             {placedRest.length > 0 && (
@@ -99,13 +111,13 @@ export async function ClicksView({ ctx }: { ctx: EarningsCtx }) {
                 <summary className="flex min-h-11 cursor-pointer items-center text-xs font-bold text-slate-400 hover:text-white">{placedRest.length} more placements</summary>
                 <div className="divide-y divide-ink-800">
                   {placedRest.map((r) => (
-                    <Placement key={`${r.site}|${r.placement}`} r={r} />
+                    <Placement key={`${r.site}|${r.placement}`} r={r} most={mostClicks} />
                   ))}
                 </div>
               </details>
             )}
             <p className="mt-2 text-xs text-slate-500">
-              The figure is buy clicks per view. Views are sampled 1 in {SEEN_WEIGHT} and multiplied back. Marked Remove: a full window under 20 clicks a week on a flagship, 5 elsewhere.
+              The figure is buy clicks per view, the bar is buy clicks. Views are sampled 1 in {SEEN_WEIGHT} and multiplied back. Marked Remove: a full window under 20 clicks a week on a flagship, 5 elsewhere.
             </p>
             {tiers.length > 0 && (
               <div className="mt-3">
@@ -170,27 +182,6 @@ export async function ClicksView({ ctx }: { ctx: EarningsCtx }) {
               {reported?.reads.filter((r) => r.status !== "ok").map((r) => ` ${NETWORK_LABEL[r.network]}: ${r.status === "error" ? "could not be read" : "not connected"}${r.detail ? ` (${r.detail})` : ""}.`)}
               {reported && !reported.reads.some((r) => r.network === "amazon") ? " Amazon: no clicks typed in yet; the daily Chrome read adds them." : ""}
             </p>
-            <Scroll className="mt-4"><table className="w-full whitespace-nowrap max-w-4xl text-xs text-slate-300">
-              <thead>
-                <tr className="text-left text-slate-400">
-                  <th className="py-1 pr-3 font-semibold">Day</th>
-                  {CLICK_NETWORKS.map((n) => (
-                    <th key={n} className="py-1 pr-3 text-right font-semibold">{NETWORK_LABEL[n]} clicks</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {[...clickDays].reverse().map((d) => (
-                  <tr key={d} className={`border-t border-ink-800 ${clickFilling(d) ? "text-slate-500" : ""}`}>
-                    <td className="py-0.5 pr-3">{shortDay(d)}{clickFilling(d) ? " · filling" : ""}</td>
-                    {CLICK_NETWORKS.map((n) => {
-                      const row = reported?.days.find((x) => x.day === d && x.network === n);
-                      return <td key={n} className="py-0.5 pr-3 text-right tabular-nums">{row ? row.clicks : "–"}</td>;
-                    })}
-                  </tr>
-                ))}
-              </tbody>
-            </table></Scroll>
             {clickSites.length > 0 && (
               <>
                 <h3 className="mt-4 text-sm font-bold text-white">By site, 30 days</h3>
@@ -388,17 +379,20 @@ export async function ClicksView({ ctx }: { ctx: EarningsCtx }) {
   );
 }
 
-function Placement({ r }: { r: PlacementRow }) {
+function Placement({ r, most }: { r: PlacementRow; most: number }) {
   return (
-    <Line
-      name={
-        <>
-          {r.site} · {r.placement}
-          {r.red ? <b className="ml-2 text-xs text-rose-400">Remove</b> : null}
-        </>
-      }
-      sub={`${Math.round(r.views).toLocaleString("en-US")} views, ${Math.round(r.clicks).toLocaleString("en-US")} buy clicks (${r.perWeek.toFixed(1)} a week)`}
-      value={r.rate == null ? "–" : `${(r.rate * 100).toFixed(2)}%`}
-    />
+    <div className="pb-2">
+      <Line
+        name={
+          <>
+            {r.site} · {r.placement}
+            {r.red ? <b className="ml-2 text-xs text-rose-400">Remove</b> : null}
+          </>
+        }
+        sub={`${count(r.views)} views, ${count(r.clicks)} buy clicks (${r.perWeek.toFixed(1)} a week)`}
+        value={r.rate == null ? "–" : `${(r.rate * 100).toFixed(2)}%`}
+      />
+      <Meter value={r.clicks} max={most} color={siteColor(r.site)} className="" />
+    </div>
   );
 }
