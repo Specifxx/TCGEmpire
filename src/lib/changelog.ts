@@ -18,6 +18,10 @@ export function changeDate(iso: string): string {
 export const CHANGES: readonly Change[] = [
   {
     date: "2026-12-23",
+    what: "A card page now opens with the day, the cheapest price and the store that has it, before the card's name.",
+  },
+  {
+    date: "2026-12-23",
     what: "Shops that only hand orders over at the counter, or that have stopped taking orders, now show as sold out and no longer count as the cheapest.",
   },
   {

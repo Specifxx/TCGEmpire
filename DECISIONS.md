@@ -30098,3 +30098,16 @@ cents; the shop we named was wrong all the same.
 - Nothing here judges a shop: it stays listed, its rows marked sold out. `tests/closed-shops.test.ts`. Undo: drop `closedStoreKeys` from the two imports.
 - The daily count of AI assistants (`scripts/ai-reads.ts`) skipped YGO Compare as a site that only redirects. It has been its own site again since 18
   December and is counted now.
+
+## 2026-12-22: A card page says the price before the card's name
+
+ChatGPT's own index keeps about 200 characters of a page, from the heading on, and that is all most of its answers read. A card page says the name in
+the heading, the printing, the set and the number under it, and then said the name and the number again before the price: on 457 of the 1,789 cards with
+a line the price stood past that.
+
+- `cardAnswer` (`lib/card-answer.ts`) puts the day, the price and the store first: "As of 22 Dec 2026: US$89.99 at OneStopTCG is the cheapest in-stock
+  price in US stores for Illaoi, Prophet of the Great Kraken (Showcase, Overnumbered) (VEN 182/166). 7 stores we track have it in stock." None is past
+  it now; the longest price ends at 155.
+- **Sold out everywhere (40 cards):** the last store price and its day come first too, then "No US store we track has it in stock right now."
+- **"in US stores", not "in the United States":** eBay's row on the same page can ask less, and eBay is never "the cheapest".
+- Same rows, same facts. Titles, headings and descriptions are unchanged (title freeze to 25 Dec). `tests/card-answer.test.ts`.

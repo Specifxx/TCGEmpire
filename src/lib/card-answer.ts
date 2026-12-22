@@ -10,24 +10,27 @@
 // come from computeMarket(), which already drops converted reference rows. Nothing is invented: no store row, no
 // sentence (null). Pure.
 
+import { COUNTRIES } from "./country";
 import { formatDayUtc, formatMoney } from "./format";
 import type { MarketView } from "./market-rows";
-import { endStop, isAdMarketRow } from "./sealed-answer";
+import { isAdMarketRow } from "./sealed-answer";
 
-export function cardAnswer(view: MarketView, opts: { name: string; place: string }): string | null {
+export function cardAnswer(view: MarketView, opts: { name: string }): string | null {
   const fmt = (c: number) => formatMoney(c, view.currency);
   const dayOf = (iso: string | null | undefined) => {
     const t = iso ? Date.parse(iso) : NaN;
     return Number.isNaN(t) ? null : formatDayUtc(t, true);
   };
+  const { adjective } = COUNTRIES[view.market];
+  // The price before the name (2026-12-22): the name, its printing and its set stand right above, and said again first they pushed the
+  // price past the 200 characters or so an assistant's index keeps, on 457 of 1,789 cards.
   const open = view.prices.filter((p) => !isAdMarketRow(p.retailer));
   if (open.length) {
     const best = open[0];
     const n = new Set(open.map((p) => p.retailer)).size;
     const day = dayOf(best.lastSeen);
     return (
-      `Cheapest in-stock price for ${opts.name} in ${opts.place}${day ? ` (checked ${day})` : ""}: ` +
-      `${fmt(best.priceCents)} at ${endStop(best.retailerName)} ` +
+      `${day ? `As of ${day}: ` : ""}${fmt(best.priceCents)} at ${best.retailerName} is the cheapest in-stock price in ${adjective} stores for ${opts.name}. ` +
       `${n} ${n === 1 ? "store" : "stores"} we track ${n === 1 ? "has" : "have"} it in stock.`
     );
   }
@@ -36,8 +39,8 @@ export function cardAnswer(view: MarketView, opts: { name: string; place: string
     const last = gone[0];
     const day = dayOf(last.lastSeen);
     return (
-      `No store we track has ${opts.name} in stock in ${opts.place} right now. ` +
-      `The last store price we saw was ${fmt(last.priceCents)} at ${day ? `${last.retailerName} on ${day}.` : endStop(last.retailerName)}`
+      `${fmt(last.priceCents)} at ${last.retailerName}${day ? ` on ${day}` : ""} was the last ${adjective} store price we saw for ${opts.name}. ` +
+      `No ${adjective} store we track has it in stock right now.`
     );
   }
   return null;
