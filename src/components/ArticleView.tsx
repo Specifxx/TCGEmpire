@@ -400,8 +400,9 @@ export async function ArticleView({ article }: { article: Article }) {
   const toc = extractToc(article.body);
   const bodyHasFaqSection = /^##+ .*\bFAQ\b/m.test(article.body);
   const isGuide = article.category === "guide";
-  // The US buy-row A/B (lib/us-row.ts) runs on blog posts only.
-  const usRowPick = isGuide ? null : await getUsRowPick();
+  // The US buy-row A/B (lib/us-row.ts) runs on blog posts only. Not on a Legacy post before release (2026-12-22): it named
+  // a Radiance box above the Legacy one the reader came for. Neither arm is counted there.
+  const usRowPick = isGuide || legacyCta ? null : await getUsRowPick();
   const backHref = isGuide ? "/guides" : "/blog";
   const backLabel = isGuide ? "All guides" : "All posts";
 
@@ -537,7 +538,7 @@ export async function ArticleView({ article }: { article: Article }) {
       </div>
 
       {/* "Cheapest in the US now" (US buy-row A/B from 3 Dec): US visitors only, browser only, half of them. */}
-      {!isGuide && (
+      {!isGuide && !legacyCta && (
         <div className="mt-4">
           <UsCheapestRow pick={usRowPick} page="blog" />
         </div>
