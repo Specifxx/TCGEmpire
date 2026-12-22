@@ -46,7 +46,7 @@
       "CA": 119999,
       "EU": 71400,
       "UK": 71999,
-      "US": 83393
+      "US": 83391
     },
     "LGC|Booster Pack": {
       "AU": 999,
@@ -129,7 +129,7 @@
       "EU": 6497,
       "SG": 20000,
       "UK": 15000,
-      "US": 13001
+      "US": 13997
     },
     "OGN|Booster Case": {
       "AU": 258000,
@@ -673,6 +673,9 @@
     "riftboundbulkrunescase": {
       "US": 8999
     },
+    "riftboundcasualprerift": {
+      "CA": 5000
+    },
     "riftboundchampiondeckset3": {
       "UK": 2000
     },
@@ -745,7 +748,7 @@
       "CA": 139999
     },
     "riftboundworldsbundle2026": {
-      "US": 17000
+      "US": 17001
     },
     "riftboundxkdacouturecollection": {
       "CA": 39899,
