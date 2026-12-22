@@ -170,3 +170,25 @@ test("the Organized Play Teemo promo is its own card, pinned to its own TCGplaye
   assert.equal(teemo!.collectorNumber, "263/298");
   assert.equal(rows.filter((r) => r.slug === teemo!.slug).length, 1, "its slug is unique");
 });
+
+// Card coverage fixer, 2026-12-22: TCGplayer promos with no card of ours, each read off its own product picture. TCGplayer files
+// the Arcane Jinx under 202/298, but the card is printed 202b/298.
+test("the December 2026 promos are their own cards, numbered as printed, with a picture", () => {
+  const want: Record<string, string> = {
+    "tcg-735446": "015/167", "tcg-678052": "202b/298", "tcg-737234": "139a/166", "tcg-738931": "164a/167",
+    "tcg-737989": "R01C", "tcg-737988": "R02C", "tcg-737990": "R03C", "tcg-737987": "R04C", "tcg-737991": "R05C", "tcg-737992": "R06C",
+  };
+  const rows = JSON.parse(readFileSync(join(process.cwd(), "prisma/manual-cards.json"), "utf8")) as { externalId?: string; isPromo?: boolean; collectorNumber?: string; imageUrl?: string }[];
+  const pins = readFileSync(join(process.cwd(), "src/lib/tcgplayer.ts"), "utf8");
+  for (const [id, number] of Object.entries(want)) {
+    const found = rows.filter((r) => r.externalId === id);
+    assert.equal(found.length, 1, id);
+    assert.equal(found[0].isPromo, true, id);
+    assert.equal(found[0].collectorNumber, number, id);
+    const file = found[0].imageUrl!.replace("https://riftcompare.com/", "public/");
+    assert.ok(readFileSync(join(process.cwd(), file)).length > 10_000, file);
+    assert.ok(!pins.includes(`: ${id.slice(4)},`), `${id} must not also be pinned to another card`);
+  }
+  assert.match(pins, /"ogn-202-p": 662882,/);
+  assert.match(pins, /"promo-rad-015-akali-skirmish1-top8": 735907,/);
+});
