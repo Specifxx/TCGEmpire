@@ -4,9 +4,9 @@ import Link from "next/link";
 import { ThemeToggle } from "./ThemeToggle";
 import { InstallApp } from "./InstallApp";
 import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useMegaMenu } from "./MegaMenuProvider";
-import { NAV_GROUPS, type NavGroupLink } from "./nav-groups";
+import { NAV_GROUPS, inSeason, type NavGroupLink } from "./nav-groups";
 import { searchNav } from "./nav-search";
 import { cardHref } from "@/lib/card-url";
 import { CountrySwitcher } from "./CountrySwitcher";
@@ -54,7 +54,7 @@ interface SealedHit {
 function FeatureLink({ l, pathname, onClick }: { l: NavGroupLink; pathname: string; onClick: () => void }) {
   const active = !l.external && (pathname === l.href || (l.href !== "/" && pathname.startsWith(l.href)));
   const className = `group flex min-h-11 items-center gap-3 rounded-md px-2 py-2 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand-400 ${
-    active ? "bg-brand-500 font-semibold text-ink-950" : "text-slate-200 hover:bg-ink-800 hover:text-white"
+    active ? "bg-ink-800 font-semibold text-white" : "text-slate-200 hover:bg-ink-800 hover:text-white"
   }`;
   if (l.external) {
     return (
@@ -155,7 +155,9 @@ export function CinematicNavMenu() {
     };
   }, [filter, open]);
   const sections = useMemo(() => {
-    if (!filtering) return NAV_GROUPS.map((g) => ({ title: g.title, icon: g.icon, links: g.links }));
+    // Drawn on the first open, in the browser, so the visitor's own date is safe here. Typing still finds a page out of season.
+    const today = new Date().toISOString().slice(5, 10);
+    if (!filtering) return NAV_GROUPS.map((g) => ({ title: g.title, icon: g.icon, links: g.links.filter((l) => inSeason(l, today)) }));
     const hits = searchNav(filter);
     const byGroup = new Map<string, typeof hits>();
     for (const h of hits) {
@@ -293,14 +295,14 @@ export function CinematicNavMenu() {
       >
         {/* The middle panel — flat, bordered. */}
         {drawn && <div className="relative mx-auto my-auto max-w-5xl">
-          <div className="relative rounded-lg border border-ink-800 bg-ink-900 p-5 sm:p-8">
+          <div className="relative bg-ink-950 p-1 sm:p-8">
             {/* Top bar — sticky (2026-09-23). The menu is a ~4,100px sheet on a
                 phone and this bar holds its only Close control, which used to
                 scroll away (y=-3245 at the end of the list on a 390x844).
                 The negative offsets cancel the scroller's p-4/sm:p-8 and this
                 panel's p-5/sm:p-8 so the bar sticks flush at the viewport top;
                 nothing inside the menu sets a z-index, so z-10 is enough. */}
-            <div className="sticky -top-4 z-10 -mx-5 -mt-5 flex items-center justify-between gap-4 rounded-t-lg border-b border-ink-800 bg-ink-900 px-5 pb-3 pt-5 sm:-top-8 sm:-mx-8 sm:-mt-8 sm:px-8 sm:pb-4 sm:pt-8">
+            <div className="sticky -top-4 z-10 -mx-5 -mt-5 flex items-center justify-between gap-4 border-b border-ink-800 bg-ink-950 px-5 pb-3 pt-5 sm:-top-8 sm:-mx-8 sm:-mt-8 sm:px-8 sm:pb-4 sm:pt-8">
               <Link href="/" onClick={close} className="flex items-center gap-2 outline-none focus-visible:ring-2 focus-visible:ring-brand-400">
                 <BrandLogo />
                 <span className="text-lg font-extrabold tracking-tight text-white">
@@ -448,15 +450,15 @@ export function CinematicNavMenu() {
                 features anymore... they can just scroll down and look at all
                 the features." Scrolling now shows the one copy of everything
                 there is. */}
-            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-7 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
               {sections.map((sec, si) => (
                 <div
                   key={sec.title}
-                  className="cine-item relative overflow-hidden rounded-lg border border-ink-800 border-l-2 border-l-brand-500 bg-ink-850 p-3 sm:p-4"
-                  style={{ "--cine-delay": `${si * 70}ms` } as CSSProperties}
+                  className="border-t border-ink-800 pt-4"
+                  data-menu-group={si}
                 >
-                  <div className="mb-2 flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wide text-slate-400">
-                    {sec.icon && <NavIcon name={sec.icon} className="h-3.5 w-3.5 text-brand-400" />}
+                  <div className="mb-1.5 flex items-center gap-2 px-2 text-lg font-semibold tracking-tight text-white">
+                    {sec.icon && <NavIcon name={sec.icon} className="h-[1.125rem] w-[1.125rem] text-slate-400" />}
                     {sec.title}
                   </div>
                   {/* Two columns on a phone (2026-11-23): the 69 links ran as one
