@@ -29846,3 +29846,9 @@ pack simulator and the box calculator peaked in October, in the weeks before Rad
 
 The owner asked for one urgent release of everything merged on 22 December ("When all pending tasks are done do an urgent deploys of all
 these changes"), rather than waiting for the next scheduled build. This entry is that release; no code changes with it.
+
+## 2026-12-21: a public changelog
+
+From the owner's Reddit feedback brief ("a feedback system and a public changelog"). `/changelog` (noindex, follow, static, a day's
+cache; a new URL, nothing else moved) lists every visible change, newest first, with who asked when visitors did
+(`src/lib/changelog.ts`), linked from /feedback. Add a line with every visible change; never invent one. tests/changelog.test.ts.
