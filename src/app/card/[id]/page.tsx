@@ -432,7 +432,7 @@ export default async function CardPage({ params }: { params: { id: string } }) {
   const baselinePlace = COUNTRIES[baseline.market].place;
   const fmtBaseline = (cents: number) => formatMoney(cents, baseline.currency);
   // The answer line under the h1 (lib/card-answer.ts): store rows only, never eBay or Amazon, with the day it was read.
-  const answerLine = cardAnswer(baseline, { name: `${displayName} (${card.setCode} ${card.collectorNumber})`, place: baselinePlace });
+  const answerLine = cardAnswer(baseline, { name: `${displayName} (${card.setCode} ${card.collectorNumber})` });
 
   // Every market's cheapest local price, on one scale. `rows` already carries all
   // six markets (no country filter server-side), so this is free — the same
