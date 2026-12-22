@@ -1,0 +1,11 @@
+name: One-off unsubscribe check
+on: push
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in /unsubscribe "/unsubscribe?t=bad" "/api/alerts/unsubscribe?token=bad" "/api/announcements/unsubscribe?t=bad" "/api/sister-alerts/unsubscribe?t=bad" "/api/alerts/release/unsubscribe?t=bad" "/alerts/deals/stop?t=bad" "/alerts/action?t=bad" "/alerts/manage?t=bad"; do
+            g=$(curl -s -o /dev/null -w '%{http_code}' "https://riftcompare.com$u"); p=$(curl -s -o /dev/null -w '%{http_code}' -X POST -d 'List-Unsubscribe=One-Click' "https://riftcompare.com$u")
+            echo "GET $g POST $p $u"
+          done
