@@ -13,6 +13,7 @@ const today = new Date().toISOString().slice(0, 10);
 const back = (n: number) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
 
 async function main() {
+  if (!process.env.SKIP_STORED) {
   const pl = await loadPlacements();
   console.log(`PLACEMENTS ${pl?.status} ${pl?.since}..${pl?.until}`);
   for (const s of SITES) {
@@ -42,6 +43,7 @@ async function main() {
     console.log(`EARN ${r.key} status=${r.status} total30=${(tot / 100).toFixed(2)}`);
     for (const [tag, e] of [...m].sort((a, b) => b[1].a - a[1].a)) if (e.a >= 100) console.log(`TAG ${r.key} ${tag} A$${(e.a / 100).toFixed(2)} sales=${e.n}`);
   }
+  }
   const cred = credentials();
   if (!cred) return console.log("NO VERCEL");
   const projects = (await listProjects(cred.token, cred.team)).map((p) => ({ ...p, site: siteForProject(p.name) })).filter((p) => SITES.includes(p.site));
@@ -50,12 +52,16 @@ async function main() {
     const q = (path: string, extra: Record<string, string>) => get(path, { teamId: cred.team, projectId: p.id, since, until: today, limit: "100", ...extra }, cred.token).catch((e) => ({ err: String(e).slice(0, 200) }));
     console.log(`PROJ ${p.site} ${p.name}`);
     if (p.site === "rc") {
-      const r = await q("/v1/query/web-analytics/events/aggregate", { by: "eventName", filter: "eventName eq 'quickview_open'" });
-      console.log(`RCQV ${JSON.stringify(r).slice(0, 600)}`);
+      for (const ev of ["quickview_open", "buy_click"]) {
+        const r = await q("/v1/query/web-analytics/events/aggregate", { by: "eventData/page_type", filter: `eventName eq '${ev}'` });
+        console.log(`RCPT ${ev} ${JSON.stringify(r).slice(0, 1500)}`);
+      }
     }
     const ev = await q("/v1/query/web-analytics/events/aggregate", { by: "eventName" });
     console.log(`EVENTS ${p.site} ${JSON.stringify(ev).slice(0, 3000)}`);
     const tot = await q("/v1/query/web-analytics/visits/aggregate", { by: "deviceType" });
+    const bc = await q("/v1/query/web-analytics/events/aggregate", { by: "deviceType", filter: "eventName eq 'buy_click'" });
+    console.log(`BUYDEV ${p.site} ${JSON.stringify(bc).slice(0, 800)}`);
     console.log(`VISITS ${p.site} ${JSON.stringify(tot).slice(0, 800)}`);
   }
 }

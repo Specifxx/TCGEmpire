@@ -21,7 +21,8 @@ jobs:
       - name: Read
         env:
           RM12: ${{ secrets.RM12 || vars.RM12 }}
+          SKIP_STORED: "1"
           DATABASE_URL: ${{ secrets.RM12 || vars.RM12 }}
-          VERCEL_ANALYTICS_TOKEN: ${{ secrets.VERCEL_ANALYTICS_TOKEN }}
+          VERCEL_ANALYTICS_TOKEN: ${{ secrets.VERCEL_ANALYTICS_TOKEN || secrets.VERCEL_API_TOKEN }}
           VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
         run: npx tsx scripts/qv-read.ts
