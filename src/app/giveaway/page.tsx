@@ -28,6 +28,7 @@ import {
   OUR_INSTAGRAM_URL,
   type RoundWeights,
 } from "@/lib/giveaway";
+import { EBAY_BONUS_RULES, EBAY_PURCHASE_POINTS, ebayBonusLive } from "@/lib/ebay-bonus";
 import { GiveawayEnter } from "@/components/giveaway/GiveawayEnter";
 import { BUY_CLICK_POINTS, CONTRIBUTION_POINTS, DAILY_CONTRIBUTION_CAP } from "@/lib/contributions";
 import { GiveawayCountdown } from "@/components/giveaway/GiveawayCountdown";
@@ -75,6 +76,9 @@ const ways = (STREAK: boolean, w: RoundWeights) => {
     { pts: x(w.entry + w.bonus), sub: `${w.entry + w.bonus} tickets`, title: "Premium", text: `Premium members get the +${w.bonus} bonus automatically. Free accounts get exactly the same by watching any price or claiming it.`, tone: "text-gold" },
     { pts: `+${CONTRIBUTION_POINTS.hot}`, sub: `up to ${DAILY_CONTRIBUTION_CAP} a day`, title: "Help the community", text: `Each deal you vote hot or cold or flag as gone, each collector pulse answer (+${CONTRIBUTION_POINTS.pull} for a pull log), signed in on any of our card sites.`, tone: "text-emerald-400" },
     { pts: `+${BUY_CLICK_POINTS}`, sub: "once a day", title: "Visit a store", text: "Signed in on RiftCompare, open an independent store's link from a price table. Once a day. Links to eBay, Amazon and TCGplayer never earn it.", tone: "text-sky-400" },
+    ...(ebayBonusLive()
+      ? [{ pts: `${x(EBAY_PURCHASE_POINTS)} each`, sub: `+${EBAY_PURCHASE_POINTS} a purchase`, title: "Buy on eBay", text: "Signed in, follow an eBay link here and buy anything. The points arrive once eBay confirms it and it wasn't returned.", tone: "text-blue-400" }]
+      : []),
     { pts: `+${TASK_POINTS}`, sub: "once", title: "Finish your profile", text: "Pick a community name, picture, favourite game, collector type and cover on your profile. Once per giveaway.", tone: "text-violet-400" },
     { pts: `+${TASK_POINTS}`, sub: "once", title: "Start a collection", text: `Add ${TASK_COLLECTION_MIN} different cards to your collection. Once per giveaway.`, tone: "text-teal-400" },
   ];
@@ -242,6 +246,11 @@ export default function GiveawayPage() {
               is marked rel=&quot;nofollow&quot;, &quot;sponsored&quot; or &quot;ugc&quot;. We read each post once when it is pasted. A post we cannot read
               counts on trust and is checked by hand if it belongs to the winner: a fake, private or deleted post voids the win and the win is void and the prize is not awarded.
               Reddit posts, purchases, tagging other people and copied posts earn nothing. Sharing is free, like every other way to earn points.
+            </li>
+          )}
+          {ebayBonusLive() && (
+            <li>
+              <strong>eBay purchases.</strong> {EBAY_BONUS_RULES.join(" ")}
             </li>
           )}
           <li>

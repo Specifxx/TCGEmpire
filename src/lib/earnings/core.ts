@@ -1,4 +1,5 @@
 import { convertCents } from "../fx";
+import { stripBonusMark } from "../ebay-bonus";
 
 // The admin earnings dashboard's pure half (2026-10-24, owner: "a centralized
 // page within the admin dashboard where I can see my earnings from … Stripe
@@ -928,7 +929,8 @@ export function epnTransactions(json: unknown, accountCurrency = "AUD"): EpnTxn[
     const day = reportDay(pick(r, "EventDate", "Date", "TransactionDate"));
     if (!day) continue;
     const id = String(pick(r, "EpnTransactionId", "EbayCheckoutTransactionId", "TransactionId") ?? "").trim() || null;
-    const tag = String(pick(r, "CustomId", "CustomID", "SubId") ?? "").trim();
+    // The eBay purchase bonus's account mark is dropped here, so no report of ours lists sales by member (lib/ebay-bonus.ts).
+    const tag = stripBonusMark(String(pick(r, "CustomId", "CustomID", "SubId") ?? "").trim());
     out.push({
       id,
       day,

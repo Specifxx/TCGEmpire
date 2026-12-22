@@ -662,6 +662,8 @@ export interface PointsInput {
   igFollow?: boolean;
   /** The round's weights (weightsOf); the current ones when absent. */
   weights?: RoundWeights;
+  /** Points from confirmed eBay purchases (lib/ebay-bonus.ts purchasePoints). */
+  ebay?: number;
   /** The round's crowd bonus (crowdBonus): tickets every entrant gets once enough people have entered. */
   crowd?: number;
 }
@@ -683,6 +685,8 @@ export interface Points {
   share: number;
   /** Instagram follow (IG_FOLLOW_POINTS), or 0. */
   igFollow: number;
+  /** Confirmed eBay purchases (lib/ebay-bonus.ts), or 0. */
+  ebay: number;
   /** Crowd bonus tickets (crowdBonus), or 0. */
   crowd: number;
   /** Friends counted (after the cap). */
@@ -709,7 +713,8 @@ export function entryPoints(p: PointsInput): Points {
   const share = Math.max(0, Math.floor(p.shares ?? 0));
   const igFollow = p.igFollow ? w.igFollow : 0;
   const crowd = Math.max(0, Math.floor(p.crowd ?? 0));
-  return { points: entry + bonus + checkin + referral + contribution + app + discord + share + igFollow + crowd, crowd, entry, bonus, bonusVia, checkin, referral, contribution, app, discord, share, igFollow, referralsCounted, starCounted, reason: bonusVia ?? "base" };
+  const ebay = Math.max(0, Math.floor(p.ebay ?? 0));
+  return { points: entry + bonus + checkin + referral + contribution + app + discord + share + igFollow + crowd + ebay, crowd, ebay, entry, bonus, bonusVia, checkin, referral, contribution, app, discord, share, igFollow, referralsCounted, starCounted, reason: bonusVia ?? "base" };
 }
 
 // ---------------------------------------------------------------------------------------------------------------

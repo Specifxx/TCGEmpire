@@ -2,6 +2,8 @@
 
 import { GiveawayPanel, type Me, type PanelApi } from "./GiveawayPanel";
 import { markGiveawayEntered } from "./GiveawayPrompt";
+import { useCountryMaybe } from "@/components/CountryProvider";
+import { ebaySearchUrl } from "@/lib/affiliate";
 import { DISCORD_URL } from "@/lib/site";
 import { TELEGRAM_URL } from "@/components/DiscordCta";
 
@@ -16,6 +18,7 @@ async function call(init?: RequestInit, giveaway?: string): Promise<Me> {
 }
 
 export function GiveawayEnter({ giveaway, cardHref, closesText }: { giveaway: string; cardHref?: string; closesText: string }) {
+  const country = useCountryMaybe()?.country ?? "US";
   const api: PanelApi = {
     load: () => call(undefined, giveaway),
     act: (action, extra = {}) =>
@@ -26,6 +29,7 @@ export function GiveawayEnter({ giveaway, cardHref, closesText }: { giveaway: st
     <GiveawayPanel
       api={api}
       closesText={closesText}
+      ebayHref={ebaySearchUrl(country, "riftbound booster box", "giveaway_bonus")}
       after={
         <>
           <b>While you wait:</b> get restocks and price drops first in our free{" "}

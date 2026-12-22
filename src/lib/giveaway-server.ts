@@ -42,6 +42,7 @@ import {
   SHARER_FROM,
 } from "@/lib/giveaway";
 import { readSharedPage } from "@/lib/giveaway-share";
+import { myEbayBonus, purchasePointsFor, type MyEbayBonus } from "@/lib/ebay-bonus-server";
 
 // Server-side half of the giveaways (lib/giveaway.ts is pure). Per request, uncached, select-limited, called only from
 // /api/giveaway, /api/sister-giveaway, /api/giveaway/leaderboard, /api/admin/giveaway, /admin/giveaway and the draw:
@@ -176,6 +177,7 @@ export async function liveWeights(
       taskOf.set(u.id, taskPoints({ profileDone, collectionCards: cardCount.get(u.id) ?? 0 }));
     }
   }
+  const ebay = await purchasePointsFor(giveawayByKey(g.key), users);
   const checkinDays = new Map<string, string[]>();
   for (const r of checkins) checkinDays.set(r.userId, [...(checkinDays.get(r.userId) ?? []), r.day]);
   // The registry is the source of truth for a round's rule; an object passed in without one falls back to it.
@@ -195,7 +197,7 @@ export async function liveWeights(
     const held = (watches.get(u.id) ?? 0) + (emailCount.get(u.email.toLowerCase()) ?? 0);
     const days = checkinDays.get(u.id) ?? [];
     const c = new Set(days).size;
-    const p = entryPoints({ premium, watches: held, bonusClaimed: claimed.has(u.id), checkins: c, checkinPoints: checkinPointsFor(rule, days), referrals, starReferrals: starCount.get(u.id) ?? 0, contributions: (contrib.get(u.id) ?? 0) + (taskOf.get(u.id) ?? 0), app: appOpened.has(u.id), discord: inDiscord.has(u.id), shares: sharePoints(sharesOf.get(u.id) ?? [], weights), igFollow: followed(sharesOf.get(u.id) ?? []), weights, crowd, bonusPoints: bonusPointsOf(giveawayByKey(g.key) ?? {}) });
+    const p = entryPoints({ premium, watches: held, bonusClaimed: claimed.has(u.id), checkins: c, checkinPoints: checkinPointsFor(rule, days), referrals, starReferrals: starCount.get(u.id) ?? 0, contributions: (contrib.get(u.id) ?? 0) + (taskOf.get(u.id) ?? 0), app: appOpened.has(u.id), discord: inDiscord.has(u.id), shares: sharePoints(sharesOf.get(u.id) ?? [], weights), igFollow: followed(sharesOf.get(u.id) ?? []), weights, crowd, ebay: ebay.get(u.id) ?? 0, bonusPoints: bonusPointsOf(giveawayByKey(g.key) ?? {}) });
     out.set(u.id, { ...p, weight: p.points, referrals, watches: held, checkins: c, admin: u.isAdmin || isAdminEmail(u.email) });
   }
   return out;
@@ -282,7 +284,9 @@ export interface MyGiveaway {
   emailVerified: boolean;
   entered: boolean;
   points: number;
-  breakdown: { entry: number; bonus: number; bonusVia: string | null; checkin: number; referral: number; contribution: number; app: number; discord: number; share: number; igFollow: number; referralsCounted: number; starCounted: number };
+  breakdown: { entry: number; bonus: number; bonusVia: string | null; checkin: number; referral: number; contribution: number; app: number; discord: number; share: number; igFollow: number; ebay: number; referralsCounted: number; starCounted: number };
+  /** The eBay purchase bonus (lib/ebay-bonus.ts), or null where it isn't on for this account. */
+  ebay: MyEbayBonus | null;
   /** The entrant's own shared posts this round (never anyone else's; the Instagram follow is igFollow). */
   shares: { host: string; kind: string; status: string; reason: string | null }[];
   /** What each way of earning is worth this round (lib/giveaway.ts weightsOf): the panel's "how to earn" ladder reads it. */
@@ -347,11 +351,12 @@ export async function myGiveaway(g: Giveaway, user: Account, isAdminEmail: (e: s
     emailVerified: !!user.emailVerified,
     entered: !!entry,
     points: entry ? p.points : 0,
-    breakdown: { entry: p.entry, bonus: p.bonus, bonusVia: p.bonusVia, checkin: p.checkin, referral: p.referral, contribution: p.contribution, app: p.app, discord: p.discord, share: p.share, igFollow: p.igFollow, referralsCounted: p.referralsCounted, starCounted: p.starCounted },
+    breakdown: { entry: p.entry, bonus: p.bonus, bonusVia: p.bonusVia, checkin: p.checkin, referral: p.referral, contribution: p.contribution, app: p.app, discord: p.discord, share: p.share, igFollow: p.igFollow, ebay: p.ebay, referralsCounted: p.referralsCounted, starCounted: p.starCounted },
     shares: myShares.filter((r) => r.kind !== "follow").map(({ host, kind, status, reason }) => ({ host, kind, status, reason })),
     weights,
     igFollow: follow ? { handle: follow.url.replace(/^https:\/\/www\.instagram\.com\/|\/$/g, "") } : null,
     app: g.site === "tcgprices" ? { claimed: p.app > 0, left: await appPointsLeft(g) } : null,
+    ebay: await myEbayBonus(g, user, !!entry),
     checkins: w?.checkins ?? 0,
     checkedInToday: dayList.includes(today),
     streak: outlook.streak,
