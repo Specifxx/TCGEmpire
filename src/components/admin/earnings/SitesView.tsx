@@ -7,7 +7,8 @@ import { siteLedger } from "@/lib/earnings/sites";
 import { EARNINGS_SINCE } from "@/lib/earnings/sources";
 import { buyClicksBySite } from "@/lib/hq/weekly-email";
 import { formatMoney } from "@/lib/format";
-import { Card, Fold, Line, RangeTabs, exactMoney, rangeLabel, wholeMoney, type EarningsCtx } from "./ui";
+import { siteColor } from "./split";
+import { Card, Fold, Line, Meter, RangeTabs, exactMoney, rangeLabel, wholeMoney, type EarningsCtx } from "./ui";
 
 // Every site: what it earned, what it cost, and which tag brought it (/admin/earnings?view=sites).
 
@@ -70,6 +71,7 @@ function SitesBody({ ctx, counts }: { ctx: EarningsCtx; counts: Counts | null })
     .filter((r) => r.key !== "" || r.earned || all.get("")?.earned)
     .sort((a, b) => last(a.key) - last(b.key) || b.earned - a.earned || a.net - b.net);
   // A site with nothing earned and nothing spent in the range is a name with zeros: counted, not listed, on a phone.
+  const mostEarned = Math.max(0, ...rows.map((r) => r.earned));
   const quiet = rows.filter((r) => !r.earned && !r.vercel && !r.other);
 
   const tagged = sources
@@ -112,8 +114,8 @@ function SitesBody({ ctx, counts }: { ctx: EarningsCtx; counts: Counts | null })
               return (
                 <li key={r.key || "none"}>
                   <details>
-                    <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 py-1.5 [&::-webkit-details-marker]:hidden">
-                      <span className="min-w-0">
+                    <summary className="flex min-h-12 cursor-pointer list-none flex-wrap items-center gap-x-3 py-1.5 [&::-webkit-details-marker]:hidden">
+                      <span className="min-w-0 flex-1">
                         <span className="block text-sm font-semibold text-slate-200">{r.label}</span>
                         <span className="block text-xs text-slate-500">
                           {money(r.vercel)} hosting{r.other ? `, ${money(r.other)} other` : ""}
@@ -123,6 +125,7 @@ function SitesBody({ ctx, counts }: { ctx: EarningsCtx; counts: Counts | null })
                         <span className="num block text-sm font-bold text-white">{money(r.earned)}</span>
                         <span className={`num block text-xs ${r.net < 0 ? "text-rose-400" : "text-up"}`}>{money(r.net)} net</span>
                       </span>
+                      <Meter value={r.earned} max={mostEarned} color={siteColor(r.key)} />
                     </summary>
                     <div className="mb-3 rounded-xl bg-ink-850 px-3 py-1">
                       <Line name="Buy clicks per 100 visitors" value={fmtPer100(k.clicksPer100Visitors)} />
@@ -163,7 +166,10 @@ function SitesBody({ ctx, counts }: { ctx: EarningsCtx; counts: Counts | null })
                 const a = all.get(r.key);
                 return (
                   <tr key={r.key || "none"} data-site-row={r.key || "none"}>
-                    <td className="py-2 pr-3 text-white">{r.label}</td>
+                    <td className="py-2 pr-3 text-white">
+                      {r.label}
+                      <Meter value={r.earned} max={mostEarned} color={siteColor(r.key)} />
+                    </td>
                     <td className="num px-3 py-2 text-right text-slate-200">{exact(r.earned)}</td>
                     <td className="num px-3 py-2 text-right text-slate-400">
                       {exact(r.vercel)}
@@ -213,7 +219,7 @@ function SitesBody({ ctx, counts }: { ctx: EarningsCtx; counts: Counts | null })
                 const rest = g.tags.slice(TAGS_SHOWN);
                 return (
                   <details key={g.key || "none"}>
-                    <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 py-1.5 [&::-webkit-details-marker]:hidden">
+                    <summary className="flex min-h-11 cursor-pointer list-none flex-wrap items-center gap-x-3 py-1.5 [&::-webkit-details-marker]:hidden">
                       <span className="min-w-0 flex-1 break-words">
                         <span className="font-semibold text-slate-200">{g.label}</span>
                         <span className="block text-xs text-slate-500">
@@ -221,6 +227,7 @@ function SitesBody({ ctx, counts }: { ctx: EarningsCtx; counts: Counts | null })
                         </span>
                       </span>
                       <span className="num shrink-0 text-right font-bold text-white">{money(g.cents)}</span>
+                      <Meter value={g.cents} max={Math.max(...groups.map((x) => x.cents))} color={siteColor(g.key)} />
                     </summary>
                     <ul className="mb-2 rounded-xl bg-ink-850 px-3 py-1">
                       {g.tags.slice(0, TAGS_SHOWN).map((t) => (

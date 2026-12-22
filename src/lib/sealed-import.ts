@@ -19,7 +19,7 @@ import { fetchSquarespaceStoreProducts } from "./squarespace";
 import { isShopify, withShopifyVariant } from "./checkout-link";
 import { isEbayEnabled, isEbayRateLimited, searchEbaySealed, primeEbayBudget, sealedFloorCents, ebaySpentThisRun, isGradedListing, SEALED_DECK_CHAMPIONS, flatName } from "./ebay";
 import { cheapestEnglishSealed, fetchTcgplayerSealed, tcgProductUrl, tcgImageUrl, setCodeFromSetName } from "./tcgplayer";
-import { SCRAPE_HEADERS as UA, sleep, REQUEST_DELAY_MS, isRateLimited, robotsAllows, isForeignLanguageTitle } from "./scrape-http";
+import { SCRAPE_HEADERS as UA, sleep, REQUEST_DELAY_MS, isRateLimited, robotsAllows, isForeignLanguageAddress, isForeignLanguageTitle } from "./scrape-http";
 import { COUNTRY_LIST, DEFAULT_COUNTRY, currencyOf, isoCountry, type Country } from "./country";
 import { sealedSlug } from "./sealed-slug";
 import { isPreorderSetCode, EBAY_CA_RETAILER, SETS } from "./constants";
@@ -1070,6 +1070,7 @@ export async function importSealed(): Promise<number> {
         if (strict && !STRICT_RIFTBOUND.test(title)) continue; // another game's pre-order
         seen.add(p.handle);
         if (!looksSealed(title)) continue;
+        if (isForeignLanguageAddress(title, p.handle)) continue; // "… Jinx - SC" at …-simplified-chinese-en
         if (!isRiftboundSealed(title)) continue; // drop non-Riftbound + unreleased sets
         const priced = p.variants.filter((v) => parseFloat(v.price) > 0);
         if (!priced.length) continue;

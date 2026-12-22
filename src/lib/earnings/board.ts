@@ -77,19 +77,24 @@ export function sitesByDay(sources: readonly SourceResult[], display: string): M
   return out;
 }
 
+/** The column a day is drawn in: the day, the first day of its week (90 days) or its month (all time). */
+export function columnsOf(range: RangeKey, today: string): { from: string; of: (day: string) => string } {
+  const from = rangeStart(range, today) ?? "";
+  // Ninety stacked days are confetti on a phone, so that range is thirteen weeks, the last one ending today.
+  const weekOf = (d: string) => {
+    const start = addDays(today, -7 * Math.floor(daysBetween(d, today) / 7) - 6);
+    return start < from ? from : start;
+  };
+  return { from, of: (d) => (range === "all" ? d.slice(0, 7) : range === "90d" ? weekOf(d) : d) };
+}
+
 export function earningsBoard(p: { sources: readonly SourceResult[]; live: readonly SourceResult[]; costs: readonly CostLine[]; today: string; display: string }): Board {
   const { sources, live, costs, today, display } = p;
   const settled = addDays(today, -LAG_DAYS);
   const byDay = sitesByDay(live, display);
   const siteLabels: Record<string, string> = {};
   const build = (range: RangeKey): BoardRange => {
-    const from = rangeStart(range, today) ?? "";
-    // Ninety stacked days are confetti on a phone, so that range is thirteen weeks, the last one ending today.
-    const weekOf = (d: string) => {
-      const start = addDays(today, -7 * Math.floor(daysBetween(d, today) / 7) - 6);
-      return start < from ? from : start;
-    };
-    const labelOf = (d: string) => (range === "all" ? d.slice(0, 7) : range === "90d" ? weekOf(d) : d);
+    const { from, of: labelOf } = columnsOf(range, today);
     const lastFilling = labelOf(addDays(settled, 1));
     const sites = new Map<string, Split>();
     for (const [d, split] of byDay) {
@@ -103,7 +108,7 @@ export function earningsBoard(p: { sources: readonly SourceResult[]; live: reado
     }
     const merged = new Map<string, { cents: number; source: Split }>();
     for (const b of seriesFor(live, range, today, display)) {
-      const label = range === "90d" ? weekOf(b.label) : b.label;
+      const label = range === "90d" ? labelOf(b.label) : b.label;
       const into = merged.get(label) ?? merged.set(label, { cents: 0, source: {} }).get(label)!;
       into.cents += b.cents;
       for (const [k, c] of Object.entries(b.bySource)) add(into.source, k, c);

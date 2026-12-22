@@ -8,6 +8,7 @@ import { OverviewView, loadOverview } from "@/components/admin/earnings/Overview
 import { SellingView } from "@/components/admin/earnings/SellingView";
 import { SetupView } from "@/components/admin/earnings/SetupView";
 import { SitesView } from "@/components/admin/earnings/SitesView";
+import { VisitorsView } from "@/components/admin/earnings/VisitorsView";
 import { SPLIT_CSS, type SplitKey } from "@/components/admin/earnings/split";
 import type { EarningsCtx } from "@/components/admin/earnings/ui";
 import { getCurrentUser } from "@/lib/auth";
@@ -30,8 +31,8 @@ export const metadata: Metadata = {
 // 7, 30 and 90 days and all time, on its own and combined, then costs and profit. Every figure is read from the source's
 // own reporting API (lib/earnings/sources.ts) or typed in under Setup; combined totals convert at the site's reference
 // rates (lib/fx.ts), so they are a guide, not an accounting figure.
-// Five views since 2026-12-22 (owner: "tidy up our earnings dashboard and make it better especially one phone"): each
-// loads and draws only its own part (components/admin/earnings), so the first screen is short and quick on a phone.
+// Six views since 2026-12-22 (owner: "tidy up our earnings dashboard and make it better especially one phone"; the
+// analytics page is one of them, "so everything's like there"): each loads and draws only its own part (components/admin/earnings), so the first screen is short and quick on a phone.
 
 const DISPLAY = ["AUD", "USD"] as const;
 
@@ -62,7 +63,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: Sea
     productsHref: `/admin/earnings/products?${keyQ}cur=${display}`,
   };
   const cur = (on: boolean) => `inline-flex min-h-10 items-center rounded-lg px-2.5 font-bold ${on ? "bg-ink-800 text-white" : "text-slate-400 hover:text-white"}`;
-  const tab = (on: boolean) => `-mb-px flex min-h-11 flex-1 items-center justify-center border-b-2 px-1 text-sm font-bold sm:flex-none sm:px-5 ${on ? "border-brand-400 text-white" : "border-transparent text-slate-400 hover:text-white"}`;
+  const tab = (on: boolean) => `-mb-px flex min-h-11 flex-auto items-center justify-center border-b-2 px-0.5 text-[13px] font-bold sm:flex-none sm:px-5 sm:text-sm ${on ? "border-brand-400 text-white" : "border-transparent text-slate-400 hover:text-white"}`;
 
   // The header and tabs are sent before any figure is read (2026-12-22), so the page is never a blank wait.
   return (
@@ -98,7 +99,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: Sea
 
         <NavBody>
           <Suspense key={view} fallback={<Skeleton />}>
-            <Figures frame={frame} view={view} split={split} fresh={fresh} />
+            {view === "visitors" ? <VisitorsView range={range} fresh={fresh} /> : <Figures frame={frame} view={view} split={split} fresh={fresh} />}
           </Suspense>
         </NavBody>
       </EarningsNav>
@@ -118,7 +119,7 @@ async function Figures({ frame, view, split, fresh }: { frame: Frame; view: View
       {view === "overview" && <OverviewView ctx={ctx} split={split} own={own!} />}
       {view === "sites" && <SitesView ctx={ctx} />}
       {view === "selling" && <SellingView ctx={ctx} />}
-      {view === "clicks" && <ClicksView ctx={ctx} />}
+      {view === "clicks" && <ClicksView ctx={ctx} split={split} />}
       {view === "setup" && <SetupView ctx={ctx} />}
       <p className="mt-6 text-xs text-slate-500">
         Oldest network read {new Date(oldest).toLocaleString("en-AU", { timeZone: "Australia/Sydney", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} Sydney. Days are Sydney days and all time is since {EARNINGS_SINCE}.

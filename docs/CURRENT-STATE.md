@@ -125,7 +125,7 @@ longer lands on its entry.
 - **Home lists rank by demand × value (owner, 2026-11-18):** `src/lib/home-rank.ts` (same file in every repo) orders each home list by product page views and buy clicks (`data/demand.json`, from `/api/demand/<site>`, `src/lib/analytics/item-demand.ts`) times stock, paid rows, price and recency; one exploration slot in eight; `NEXT_PUBLIC_HOME_RANK=off` turns it off. [2026-11-18](../DECISIONS.md#2026-11-18-home-pages-rank-items-by-demand-owner-the-most-popular-items-should-be-on-the-homepage-in-that-order)
 - **eBay calls go to sealed first (owner, 2026-11-19):** the singles passes prime with `hold: SEALED_EBAY_HOLD` (500) so the sealed pass after them always has its calls; the 600 live-remaining reserve is the hard stop. Cards get eBay only from what sealed leaves. [2026-11-19](../DECISIONS.md#ebay-calls-go-to-sealed-first-the-most-popular-first-cards-get-what-is-left-2026-11-19-owner)
 
-- **Vercel Web Analytics has one hourly budget (2026-12-20):** every query goes through `lib/analytics/vercel.ts` `get()`, counted against `VERCEL_WA_HOURLY_BUDGET` (300 of Vercel's ~400) with a shared 429 breaker; /admin/analytics and the earnings/HQ counts draw stored copies with an "as of" time; never query Web Analytics from a branch script in a loop. [2026-12-20](../DECISIONS.md#2026-12-20-web-analytics-api-one-hourly-budget-stored-copies-and-a-breaker-owner-i-cant-even-see-any-of-our-analytics)
+- **Vercel Web Analytics has one hourly budget (2026-12-20):** every query goes through `lib/analytics/vercel.ts` `get()`, counted against `VERCEL_WA_HOURLY_BUDGET` (300 of Vercel's ~400) with a shared 429 breaker; the dashboard's Visitors and Clicks views and the earnings/HQ counts draw stored copies with an "as of" time; never query Web Analytics from a branch script in a loop. [2026-12-20](../DECISIONS.md#2026-12-20-web-analytics-api-one-hourly-budget-stored-copies-and-a-breaker-owner-i-cant-even-see-any-of-our-analytics)
 - **Visit signals feed the weekly list (owner, 2026-12-22):** one visit in three on the five main sites sends `visit_step`, `page_speed` and its failed searches (`lib/visit-signals.ts`, same file in each repo); `lib/analytics/signals.ts` reads them once a day into "What the data says, what we change" on /admin/earnings and the Monday email. [2026-12-22](../DECISIONS.md#2026-12-22-visit-signals-steps-to-a-buy-click-real-page-speed-searches-that-find-nothing-owner-collect-more-data-and-keep-improving)
 
 ## Databases
@@ -283,9 +283,10 @@ longer lands on its entry.
   earnings per click and a reconciliation against our tracked buy clicks. Counts only; read by the earnings-refresh cron and
   watched by the ops monitor's `network-clicks` entry. [2026-12-02](../DECISIONS.md)
 - **Earnings dashboard, phone first (2026-12-22):** `/admin/earnings` opens on one short overview (today, 7 and 30 days, profit, the
-  next checkpoint, late or failing reads); `?view=` sites, selling, clicks and setup hold the rest, and the data entry boxes
+  next checkpoint, late or failing reads); `?view=` sites, selling, clicks, visitors and setup hold the rest, and the data entry boxes
   ("Amazon figures" too) are under Setup. Checkpoint amounts live in a private row, never in the source. The chart is stacked by site
-  or by source, and ranges switch in the browser from figures sent once (`lib/earnings/board.ts`); the header is sent before any read. [2026-12-22](../DECISIONS.md)
+  or by source, and ranges switch in the browser from figures sent once (`lib/earnings/board.ts`); the header is sent before any read.
+  Clicks and visitors are the same graph (`SplitCard.tsx`, `lib/earnings/traffic.ts`); `/admin/analytics` redirects to the Visitors view. [2026-12-22](../DECISIONS.md)
 - **Earnings dashboard (2026-10-24):** `/admin/earnings` shows Stripe, TCGplayer
   (Impact API), eBay Partner Network (Performance by Day report), AdSense
   (Management API) and Mediavine (entered by hand) for today / 7 / 30 / 90 days /
@@ -1289,6 +1290,7 @@ longer lands on its entry.
   the one non-English list every source reads (singles, store sealed, eBay,
   Cardmarket, TCGplayer): CJK in any script or word, and French (`french`,
   `FR`, `VF`, Origines, Déchaînés). Add a language there, never per source.
+  A sealed listing's web address is read with the same list (`isForeignLanguageAddress`).
   [2026-10-12](../DECISIONS.md#L16892)
   **The one exception is `lib/regional-printings.ts`:** four cards that exist only
   in Korean or Chinese (Jinx and Yasuo KR promos, Ahri 303a KR, Seraphine 174a* CN)

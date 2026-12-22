@@ -24,6 +24,9 @@ export interface EarningsCtx {
 
 export const rangeLabel = (r: RangeKey) => RANGES.find((x) => x.key === r)!.label;
 
+/** "last 30 days", for a title. The visitor counts go back 12 months, so that is their all time. */
+export const rangeWords = (r: RangeKey, year = false) => (r === "1d" ? "today" : r === "all" ? (year ? "last 12 months" : "all time") : `last ${rangeLabel(r)}`);
+
 /** Exact to the cent: for tables that get checked against a network. */
 export const exactMoney = (display: string) => (c: number) => formatMoney(c, display);
 
@@ -32,6 +35,9 @@ export const wholeMoney = (display: string) => (c: number) => {
   if (c !== 0 && Math.abs(c) < 1000) return formatMoney(c, display);
   return `${c < 0 ? "−" : ""}${SYMBOL[display] ?? "$"}${Math.round(Math.abs(c) / 100).toLocaleString("en-US")}`;
 };
+
+/** "1,234". */
+export const count = (n: number) => Math.round(n).toLocaleString("en-US");
 
 /** "2026-10-27" → "27 Oct". */
 export function shortDay(day: string): string {
@@ -84,6 +90,19 @@ const SHORT_RANGE: Record<RangeKey, string> = { "1d": "Today", "7d": "7d", "30d"
 const RANGE_BAR = "flex gap-1 rounded-xl border border-ink-700 bg-ink-900/70 p-1";
 export const rangeTabClass = (on: boolean) => `flex min-h-10 flex-1 items-center justify-center rounded-lg px-1 text-sm font-bold ${on ? "bg-ink-800 text-white" : "text-slate-400 hover:text-white"}`;
 
+/** The range picker of a view whose figures all came with the page: a tap asks the server nothing. */
+export function RangeButtons({ range, onPick }: { range: RangeKey; onPick: (range: RangeKey) => void }) {
+  return (
+    <RangeBar
+      tab={(key, label, text) => (
+        <button key={key} type="button" aria-label={label} aria-pressed={key === range} onClick={() => onPick(key)} className={rangeTabClass(key === range)}>
+          {text}
+        </button>
+      )}
+    />
+  );
+}
+
 /** The range picker: one line at any width. Each view says what a tap does (`tab`). */
 export function RangeBar({ tab }: { tab: (range: RangeKey, label: string, text: ReactNode) => ReactNode }) {
   return (
@@ -102,7 +121,7 @@ export function RangeBar({ tab }: { tab: (range: RangeKey, label: string, text: 
   );
 }
 
-/** Sites and Selling: the server draws the picked range. The overview switches in the browser (OverviewBoard). */
+/** Sites and Selling: the server draws the picked range. The other views switch in the browser (RangeButtons). */
 export function RangeTabs({ ctx }: { ctx: EarningsCtx }) {
   return (
     <RangeBar
@@ -141,6 +160,15 @@ export function Spark({ values, className = "h-5 w-16" }: { values: readonly num
   );
 }
 
+/** A bar under a row's name: its share of the longest row. Decoration beside the figure, so hidden from screen readers. */
+export function Meter({ value, max, color = "var(--ea)", className = "mt-1" }: { value: number; max: number; color?: string; className?: string }) {
+  return (
+    <span aria-hidden className={`block h-1.5 w-full overflow-hidden rounded-sm bg-ink-800 ${className}`}>
+      <span className="block h-full rounded-sm" style={{ width: `${max > 0 ? Math.max(0, Math.min(100, (value / max) * 100)) : 0}%`, background: color }} />
+    </span>
+  );
+}
+
 /** Name on the left, figure on the right. */
 export function Line({ name, value, sub, strong, tone = "" }: { name: ReactNode; value: ReactNode; sub?: ReactNode; strong?: boolean; tone?: string }) {
   return (
@@ -151,5 +179,15 @@ export function Line({ name, value, sub, strong, tone = "" }: { name: ReactNode;
       </span>
       <span className={`num shrink-0 ${tone || (strong ? "" : "text-slate-200")}`}>{value}</span>
     </div>
+  );
+}
+
+/** Detail behind one line, inside a card. */
+export function Reveal({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <details className="mt-1 text-sm">
+      <summary className="inline-flex min-h-9 cursor-pointer items-center text-xs font-bold text-slate-400 hover:text-white">{label} ›</summary>
+      {children}
+    </details>
   );
 }

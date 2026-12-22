@@ -1,9 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { SOURCE_GROUPS, SITE_GROUPS, groupSites, runningSplits } from "../src/components/admin/earnings/split";
+import { NETWORK_GROUPS, SOURCE_GROUPS, SITE_GROUPS, groupSites, runningSplits } from "../src/components/admin/earnings/split";
 import { earningsBoard } from "../src/lib/earnings/board";
 import { SOURCE_LABELS, addDays, type SourceResult } from "../src/lib/earnings/core";
+import { CLICK_NETWORKS } from "../src/lib/earnings/network-clicks";
 import { checkpointView, earningsFlags, headline, isViewKey, parseTargets, pctChange, sourceLines } from "../src/lib/earnings/overview";
 
 // The phone-first earnings dashboard (2026-12-22). Every figure here is made up: the repository is public.
@@ -96,9 +97,11 @@ test("the page's header is drawn before any figure is read, and a range is picke
   const page = readFileSync(new URL("../src/app/admin/earnings/page.tsx", import.meta.url), "utf8");
   const shell = page.slice(page.indexOf("export default async function"), page.indexOf("async function Figures"));
   assert.ok(!/loadEarnings|loadCosts|loadOverview/.test(shell), "the figures load inside Suspense");
-  const board = readFileSync(new URL("../src/components/admin/earnings/OverviewBoard.tsx", import.meta.url), "utf8");
-  assert.ok(board.startsWith('"use client"') && board.includes("replaceState") && !board.includes("fetch("));
+  const read = (f: string) => readFileSync(new URL(`../src/components/admin/earnings/${f}.tsx`, import.meta.url), "utf8");
+  assert.match(read("EarningsNav"), /export function remember[^}]*replaceState/s);
+  for (const f of ["OverviewBoard", "ClicksBoard", "VisitorsBoard"]) assert.ok(read(f).startsWith('"use client"') && read(f).includes('remember("range"') && !read(f).includes("fetch("), f);
   // Colours belong to a site or a source: no two in one split share one.
-  for (const groups of [SITE_GROUPS, SOURCE_GROUPS]) assert.equal(new Set(groups.map((g) => g.color)).size, groups.length);
+  for (const groups of [SITE_GROUPS, SOURCE_GROUPS, NETWORK_GROUPS]) assert.equal(new Set(groups.map((g) => g.color)).size, groups.length);
+  assert.equal(NETWORK_GROUPS.length, CLICK_NETWORKS.length);
   assert.deepEqual(SOURCE_GROUPS.map((g) => g.key).sort(), Object.keys(SOURCE_LABELS).sort());
 });

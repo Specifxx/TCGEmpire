@@ -30050,3 +30050,29 @@ read as a link preview reads them: 14 kinds of page here had no picture at all, 
 
 The owner picked "Release now" when asked whether to release what merged after the first release of the day or wait for the next scheduled
 build. This entry is that release; no code changes with it.
+
+## 2026-12-22: Clicks and visitors are graphs on the earnings dashboard
+
+Owner: "when I click on the clicks tab, I want to see a graph there, like a bar graph as well … fold the analytics into the earnings dashboard
+as well … so everything's like there and like it's graphical."
+
+- **One graph for the whole dashboard, `SplitCard.tsx`:** the overview's stacked columns with its legend rows, picked day, isolated name, running total
+  and table. Earnings, clicks and visitors are the same card with other figures, in the same colour for the same site.
+- **Clicks opens on it,** by site (our own buy clicks) or by network (what eBay, TCGplayer and Amazon counted). They are two counts of the same thing
+  and never share a chart. The 14-day table under it went: the graph and its numbers say the same for any range.
+- **Visitors is a new view** and `/admin/analytics` redirects to it. Four figures (visitors, page views, buy clicks, clicks per 100 visitors) are also
+  the chart's switch; every site has a bar. A rate is worked out from its two counts and drawn in one colour, never stacked or averaged.
+- **Changes compare finished days only,** so today's half a day no longer reads as a fall, as it did on the old page.
+- **No new analytics query.** Both views draw the stored copy (`lib/earnings/traffic.ts` works out all five ranges at once, as `board.ts` does for the money),
+  and a plain view no longer lists the team's projects at Vercel first: the copy names them, and those still waiting for a first read.
+- **Sites, Selling and the ad placements have a bar a row,** the longest being the largest.
+
+## 2026-12-22: A box is refused when only its web address names another language
+
+- Spielewelt Amberg sells the Origins Champion Decks in Simplified Chinese and titles them "... Champion Deck Jinx - SC". The title names no
+  language our list knows, so the Jinx, Lee Sin and Viktor decks stood as Europe's lowest price (EUR 18.90) on the English decks' pages, where
+  the next shop asks EUR 24.95 to EUR 39.99.
+- The sealed store sweep now asks the listing's web address too (`isForeignLanguageAddress`, the same `FOREIGN_LANG` list). A title that says
+  English outranks it. An address that ends in "-copy" says nothing: shops copy a listing and retitle it.
+- Only refuses. Over all 5,369 sealed rows of the day it takes out those three and nothing else. Single cards are not touched: of 248,593
+  rows one had a foreign address, a graded card that was not the cheapest. `tests/german-box-foreign.test.ts`.

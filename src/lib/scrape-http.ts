@@ -94,6 +94,17 @@ export function isForeignLanguageTitle(title: string | null | undefined): boolea
   return FOREIGN_LANG.test(title ?? "");
 }
 
+// The shop's web address names another language and its title does not (2026-12-22): Spielewelt Amberg's "Riftbound Origins
+// Champion Deck Jinx - SC" at …/riftbound-origins-deck-jinx-simplified-chinese-en (its page: "Sprache: Simplified Chinese") was
+// Europe's lowest price on the English deck's page, EUR 18.90 against EUR 29.90 at the next shop. A title that says English
+// outranks the address, and an address ending in "-copy" proves nothing: the shop copied another listing and retitled it
+// ("Riftbound - Radiance - Booster Box" at …/riftbound-unleashed-booster-box-french-copy). Only refuses.
+export function isForeignLanguageAddress(title: string | null | undefined, handle: string | null | undefined): boolean {
+  if (/\b(?:english|englisch|anglais|inglese|ingl[eé]s|eng?)\b/i.test(title ?? "")) return false;
+  const words = (handle ?? "").replace(/[-_+.]+/g, " ").trim();
+  return FOREIGN_LANG.test(words) && !/\s(?:copy|copie|copia|kopie)(?:\s\d+)?$/i.test(words);
+}
+
 // Minimal robots.txt reader: only understands flat Disallow/Allow prefixes under
 // a `User-agent: *` group — no wildcards, no `$` anchors, no Crawl-delay. That
 // covers every real-world case of a robots.txt blocking a Shopify products.json
