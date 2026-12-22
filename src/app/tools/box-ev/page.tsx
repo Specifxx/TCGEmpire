@@ -10,7 +10,7 @@ import { COUNTRY_LIST } from "@/lib/country";
 import { getSealedGroups } from "@/lib/sealed-import";
 import { affiliateUrl } from "@/lib/affiliate";
 import { BoxEvCalculator, type BoxEvOffers, type BoxEvSet, type PullCard } from "@/components/BoxEvCalculator";
-import { cheapestBoxOffers, MIN_PRICED_SHARE, NO_BOOSTER_SETS, poolOf, POOL_ORDER, type PoolKey } from "@/lib/box-ev";
+import { cheapestBoxOffers, NO_BOOSTER_SETS, poolOf, POOL_ORDER, quotableSets, type PoolKey } from "@/lib/box-ev";
 import { newestFirst } from "@/lib/pack-deal";
 import { EXAMPLE_NAME, isNewSet, NEW_SET_EXAMPLE, newSetFallInWords, wholeMoney } from "@/lib/new-set-prices";
 import { releaseDateLabel, releaseDayLabel } from "@/lib/release-calendar";
@@ -171,10 +171,10 @@ export default async function BoxEvPage() {
   // An unpriced card counts as zero, so a set whose cards are mostly unpriced
   // would open on a value far too low: it waits, as it does on the "Is this box
   // worth it?" card (lib/box-ev.ts boxEvSummaries).
-  const pricedWell = (pools: Map<PoolKey, Cell>) => {
+  const pricedShare = (pools: Map<PoolKey, Cell>) => {
     const cells = [...pools.values()];
     const total = cells.reduce((n, c) => n + c.total, 0);
-    return total > 0 && cells.reduce((n, c) => n + c.priced, 0) / total >= MIN_PRICED_SHARE;
+    return total > 0 ? cells.reduce((n, c) => n + c.priced, 0) / total : 0;
   };
 
   // NEWEST FIRST: the first set is the one the calculator opens on, and that was
@@ -182,8 +182,9 @@ export default async function BoxEvPage() {
   // date and not before: the prices asked for cards nobody has yet would call
   // almost any pre-order a bargain (the table under the calculator shows it).
   // NO_BOOSTER_SETS: Proving Grounds is a preconstructed deck, not 24 packs.
-  const listed = newestFirst().filter(
-    (s) => !isPreorderSetCode(s.code) && !NO_BOOSTER_SETS.has(s.code) && bySet.has(s.code) && pricedWell(bySet.get(s.code)!),
+  const listed = quotableSets(
+    newestFirst().filter((s) => !isPreorderSetCode(s.code) && !NO_BOOSTER_SETS.has(s.code) && bySet.has(s.code)),
+    (s) => pricedShare(bySet.get(s.code)!),
   );
   const sets: BoxEvSet[] = listed.map((s) => {
     const pools = bySet.get(s.code)!;

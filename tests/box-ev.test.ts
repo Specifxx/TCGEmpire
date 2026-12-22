@@ -281,7 +281,7 @@ test("pools with no cards never reach the EV table", () => {
 });
 
 // ── The sealed page's "Is this box worth it?" card (lib/box-ev-summary.ts) ──
-import { boxEvSummaries, usdByCardFrom, MIN_PRICED_SHARE } from "../src/lib/box-ev";
+import { boxEvSummaries, usdByCardFrom, MIN_PRICED_SHARE, quotableSets } from "../src/lib/box-ev";
 
 test("boxEvSummaries: the calculator's default model, one number per set", () => {
   const cards = [
@@ -305,6 +305,15 @@ test("boxEvSummaries: a thinly priced set, a set not asked for and a no-booster 
   assert.deepEqual(boxEvSummaries(cards, new Map(cards.map((c) => [c.id, 25])), new Set(["OGN"])), []);
   const ogs = [{ id: "p", setCode: "OGS", collectorNumber: "1/24", rarity: "Common" }];
   assert.deepEqual(boxEvSummaries(ogs, new Map([["p", 50]]), new Set(["OGS"])), []);
+});
+
+test("quotableSets: a thinly priced set waits, but the calculator is never left with no set at all", () => {
+  const share = (s: { priced: number }) => s.priced;
+  const [thin, well] = [{ code: "LGC", priced: MIN_PRICED_SHARE - 0.01 }, { code: "RAD", priced: MIN_PRICED_SHARE }];
+  assert.deepEqual(quotableSets([thin, well], share), [well]);
+  // No prices anywhere (a price import that failed): every set stays, and each line says how many of its cards are priced.
+  assert.deepEqual(quotableSets([thin, { code: "RAD", priced: 0 }], share).length, 2);
+  assert.deepEqual(quotableSets([], share), []);
 });
 
 test("usdByCardFrom: non-foil wins, foil only as a fallback", () => {

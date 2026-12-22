@@ -508,6 +508,15 @@ export function cheapestBoxOffers(
 // pool's mean, so a thinly priced set would read far too low, and no number is better than an invented one.
 export const MIN_PRICED_SHARE = 0.8;
 
+/**
+ * The sets the calculator may quote: those with enough of their cards priced. When none has (a price import that failed),
+ * all of them stay, since each line of the calculator says how many of its cards are priced and an empty page says nothing.
+ */
+export function quotableSets<T>(sets: T[], pricedShare: (set: T) => number): T[] {
+  const well = sets.filter((s) => pricedShare(s) >= MIN_PRICED_SHARE);
+  return well.length > 0 ? well : sets;
+}
+
 export interface BoxEvSummary {
   setCode: string;
   evBoxUsdCents: number;
