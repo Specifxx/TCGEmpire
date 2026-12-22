@@ -13,10 +13,15 @@ import { sealedSlug } from "./sealed-slug";
 //   us_row_click {arm, page}  every outbound click by an exposed visitor on that page, both arms: the outcome.
 // Read: us_row_click visitors / us_row_seen visitors per arm, humans only (drop the desktop, no-referrer share as in
 // ops/ab-daily/RULES.md). Keep it: make usRowArm() return "row"; drop it: "off".
+//
+// READ, 3 to 16 Dec 2026: no lift. 28 of 779 visitors with the row clicked out (3.6%), 36 of 766 without it (4.7%). So it left
+// the Hot 40 snapshots and the blog posts on 22 Dec, where it stood above what the reader came for. The home page keeps it only
+// until the box-first home test (hb1) ends on 31 Dec, because that test's "off" arm is the home with this row in it; then
+// delete the row, its picker, its surface and its test.
 export const US_ROW_KEY = "us-row";
 export const US_ROW_START = Date.UTC(2026, 11, 3, 0, 0, 0); // 3 Dec 2026 00:00 UTC
 export type UsRowArm = "row" | "off";
-export type UsRowPage = "home" | "blog" | "rising" | "preorder";
+export type UsRowPage = "home";
 
 export function usRowLive(now: number = Date.now()): boolean {
   return now >= US_ROW_START;

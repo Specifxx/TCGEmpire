@@ -95,7 +95,7 @@ test("rise-predictor covers every live market, not just the original three", () 
   const codes = Object.keys(COUNTRIES);
 
   // MARKET_PREF decides which price a GLOBAL card displays. A market missing here
-  // falls through to the AU default and shows the wrong price under the wrong flag.
+  // falls through to the default market and shows the wrong price under the wrong flag.
   const pref = src.match(/const MARKET_PREF: Country\[\] = \[([^\]]*)\]/);
   assert.ok(pref, "expected MARKET_PREF");
   for (const c of codes) {

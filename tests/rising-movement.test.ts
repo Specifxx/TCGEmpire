@@ -163,7 +163,7 @@ test("minting and the live pages use the rebuilt week-ago ranking, never a snaps
   assert.match(demand, /GROUP BY "cardId"/, "aggregated in the database: one row per card");
   // Today's velocity is aggregated the same way since 2026-12-11 (Neon transfer) and goes through the same arithmetic.
   assert.match(demand, /async function readVelocityForAllCards[\s\S]*?const v = velocityBetween\(first, last, Number\(r\.points\)\);/, "today's velocity uses the same arithmetic");
-  const route = read("src/app/api/admin/rising-snapshot/route.ts");
+  const route = read("src/lib/mint-rising-snapshot.ts");
   assert.match(route, /getRisingWeekAgo\(scope\),\s*cheapestOnEbayByPick\(analysis\.picks\),\s*getPriceMovers\(dropsMarket, 5\)/);
   assert.match(route, /toSnapshotData\(analysis, scope, now, weekAgo, ebay, drops\)/);
   for (const f of ["src/app/tools/rising/page.tsx", "src/app/admin/rising/page.tsx"]) {
@@ -192,8 +192,8 @@ test("toSnapshotData freezes each pick's Cheapest on eBay verdict; every other p
   assert.deepEqual(toSnapshotData(analysis, "US", AT).picks.map((p) => p.ebay), [null, null], "no lookup, no marks");
 });
 
-test("the mint route checks each pick in its own basis market, through the self-cached lookup", () => {
-  const route = read("src/app/api/admin/rising-snapshot/route.ts");
+test("the mint checks each pick in its own basis market, through the self-cached lookup", () => {
+  const route = read("src/lib/mint-rising-snapshot.ts");
   assert.match(route, /byMarket\.set\(p\.basisMarket,/, "GLOBAL picks are checked where their shown price comes from");
   assert.match(route, /await getCheapestOnEbayFor\(market, ids\)/);
   assert.match(route, /currency: currencyOf\(market\)/);

@@ -24,9 +24,7 @@ import { AffiliateDisclosure, PaidLinkTag } from "@/components/AffiliateDisclosu
 import { affiliateUrl } from "@/lib/affiliate";
 import { ENTRY_TIER_NAME } from "@/lib/site";
 import { COUNTRIES } from "@/lib/country";
-
-import { UsCheapestRow } from "@/components/UsCheapestRow";
-import { getUsRowPick } from "@/lib/us-row-pick";
+import { hasSetGallery, newestReleasedSet, nextUpcomingSet } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
 
@@ -217,6 +215,17 @@ function Row({ p, rank, legacy, showMove, newTitle }: { p: RisingSnapshotPick; r
   );
 }
 
+/** The set being previewed, the week's movers and the newest set's cards: read when the page is served, not frozen with the chart. */
+function nextPages(): { href: string; label: string }[] {
+  const next = nextUpcomingSet();
+  const newest = newestReleasedSet();
+  return [
+    ...(next && hasSetGallery(next) ? [{ href: `/sets/${next.slug}/gallery`, label: `${next.name}: every card shown so far` }] : []),
+    { href: "/movers", label: "This week's risers and drops" },
+    ...(newest ? [{ href: `/sets/${newest.slug}/gallery`, label: `${newest.name}: every card with its price` }] : []),
+  ];
+}
+
 export default async function RisingSnapshotPage({ params }: { params: { token: string } }) {
   const snap = await prisma.risingSnapshot.findUnique({ where: { token: params.token } });
   // 404, not a "link expired" page: an invalid token must not confirm that the
@@ -241,7 +250,6 @@ export default async function RisingSnapshotPage({ params }: { params: { token: 
       snapshot was taken. The listing may have sold since.
     </>
   );
-  const usRowPick = await getUsRowPick();
 
   return (
     <div className="mx-auto max-w-5xl py-2 sm:px-4 sm:py-10">
@@ -264,11 +272,6 @@ export default async function RisingSnapshotPage({ params }: { params: { token: 
         <span aria-hidden>📌</span>
         Frozen on {snapshotDateLabel(taken)} — prices have moved since
       </p>
-
-      {/* "Cheapest in the US now", a live price (US buy-row A/B from 3 Dec, lib/us-row.ts): US visitors only, half of them. */}
-      <div className="mt-4">
-        <UsCheapestRow pick={usRowPick} page="rising" />
-      </div>
 
       {/* From sm up: on a phone the chart itself is the first thing under the title, and its first three rows are
           these three cards with their own Buy buttons. */}
@@ -373,6 +376,20 @@ export default async function RisingSnapshotPage({ params }: { params: { token: 
         </div>
       )}
 
+      {/* Where to go next (2026-12-22): most visits to a shared chart are one page long. Three free pages, straight after it. */}
+      <nav aria-label="More Riftbound prices" className="mt-4 grid gap-2 sm:grid-cols-3">
+        {nextPages().map((l) => (
+          <Link
+            key={l.href}
+            href={l.href}
+            className="card-surface flex min-h-12 items-center justify-between gap-3 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:border-brand-500"
+          >
+            {l.label}
+            <span aria-hidden className="text-brand-400">→</span>
+          </Link>
+        ))}
+      </nav>
+
       {/* Owned audience (2026-11-20): Reddit lands here and rarely buys; a free account's watchlist emails them when a card
           drops, a way back that is not Reddit. Signed-out only, a client island after the chart, never above it. */}
       <InlineSignupPrompt
@@ -401,11 +418,16 @@ export default async function RisingSnapshotPage({ params }: { params: { token: 
                   ) : (
                     <span className="h-[39px] w-7 shrink-0 rounded-sm bg-ink-800" aria-hidden />
                   )}
-                  <span className="truncate font-medium text-white">{d.displayName}</span>
+                  <span className="font-medium leading-snug text-white">{d.displayName}</span>
                 </Link>
-                <span className="num text-slate-400">{formatMoney(d.refCents, d.currency)} →</span>
-                <span className="num text-white">{formatMoney(d.nowCents, d.currency)}</span>
-                <span className="num w-16 text-right"><Pct v={d.pct} /></span>
+                {/* Side by side from sm up; on a phone the three figures left the name one letter wide. */}
+                <span className="num shrink-0 text-right sm:flex sm:items-center sm:gap-3">
+                  <span className="hidden text-slate-400 sm:inline">{formatMoney(d.refCents, d.currency)} →</span>
+                  <span className="block font-bold text-white sm:font-normal">{formatMoney(d.nowCents, d.currency)}</span>
+                  <span className="block text-[11px] sm:w-16 sm:text-sm">
+                    <Pct v={d.pct} /> <span className="text-slate-500 sm:hidden">from {formatMoney(d.refCents, d.currency)}</span>
+                  </span>
+                </span>
               </li>
             ))}
           </ol>
@@ -419,8 +441,8 @@ export default async function RisingSnapshotPage({ params }: { params: { token: 
         <p className="text-sm font-bold text-white">These numbers stopped moving when this snapshot was taken.</p>
         <p className="mt-1 text-sm leading-relaxed text-slate-300">
           Rising Cards re-ranks every day as search demand and stock change; price history updates weekly. Every price
-          on RiftCompare is free to browse, a free account shows the top three picks, and the full list is part of
-          {ENTRY_TIER_NAME}.
+          on RiftCompare is free to browse, a free account shows the top three picks, and the full list is
+          part of {ENTRY_TIER_NAME}.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href="/tools/rising" className="btn-primary text-sm">See today&apos;s rising cards →</Link>
