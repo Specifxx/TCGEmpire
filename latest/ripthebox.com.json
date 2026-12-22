@@ -1,6 +1,6 @@
 {
   "origin": "https://ripthebox.com",
-  "at": "2026-12-21T23:06:55.161Z",
+  "at": "2026-12-22T22:08:19.438Z",
   "home": {
     "status": 200,
     "final": "https://ripthebox.com/",
@@ -49,12 +49,13 @@
     "vsPages": 1
   },
   "sitemap": {
-    "urls": 19,
+    "urls": 20,
     "files": 1,
     "status": {},
     "groups": {
       "/guides": 3,
       "/": 1,
+      "/daily": 1,
       "/about": 1,
       "/contact": 1,
       "/pokemon-delta-reign": 1,
@@ -84,9 +85,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Rip a box for free. See what it would have been worth.",
-      "kb": 44,
-      "mainStartsAtKb": 3,
-      "textChars": 2127,
+      "kb": 46,
+      "mainStartsAtKb": 4,
+      "textChars": 2068,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -192,7 +193,7 @@
       "h1Text": "Which booster box is worth opening? Average pull value vs price, every set",
       "kb": 37,
       "mainStartsAtKb": 4,
-      "textChars": 2690,
+      "textChars": 2692,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -249,7 +250,7 @@
       "h1Text": "Pokémon booster box vs booster bundle: which is cheaper per pack?",
       "kb": 29,
       "mainStartsAtKb": 4,
-      "textChars": 1795,
+      "textChars": 1797,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -285,6 +286,59 @@
       "geo": {
         "qHeads": 0,
         "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Rip the Box",
+        "orgName": "Rip the Box",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ripthebox.com/daily",
+      "final": "https://ripthebox.com/daily",
+      "title": "Daily pack: pick one of three, free, every day | Rip the Box",
+      "description": "Three sealed packs a day, the same three for everyone. Pick one, open it with real card prices, keep your streak and build a binder.",
+      "canonical": "https://ripthebox.com/daily",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Daily pack",
+      "kb": 16,
+      "mainStartsAtKb": 4,
+      "textChars": 356,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
         "freshLd": false,
         "metaDesc": true,
         "siteName": "Rip the Box",
@@ -357,7 +411,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Contact Rip the Box",
-      "kb": 13,
+      "kb": 14,
       "mainStartsAtKb": 3,
       "textChars": 422,
       "priceInHtml": false,
@@ -412,9 +466,9 @@
       "h1Text": "Delta Reign box opener",
       "kb": 59,
       "mainStartsAtKb": 4,
-      "textChars": 2882,
+      "textChars": 2897,
       "priceInHtml": true,
-      "answer": "Where to buy the Delta Reign box TCGplayer $158.13 market link eBay Ad search link Hoard $149.99 link 93 US sellers had it in stock on December 21, 2026 .",
+      "answer": "Where to buy the Delta Reign box TCGplayer $172.55 market link eBay Ad search link Black Vault Gaming $149.99 link 91 US sellers had it in stock on December 22, 2026 .",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -467,7 +521,7 @@
       "mainStartsAtKb": 4,
       "textChars": 3170,
       "priceInHtml": true,
-      "answer": "Where to buy the Radiance box TCGplayer $90.98 market link eBay Ad search link Galactic Toys & Collectibles $84.95 link 61 US sellers had it in stock on December 21, 2026 .",
+      "answer": "Where to buy the Radiance box TCGplayer $90.70 market link eBay Ad search link Galactic Toys & Collectibles $84.95 link 64 US sellers had it in stock on December 22, 2026 .",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -516,64 +570,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Hyperia City box opener",
-      "kb": 75,
+      "kb": 76,
       "mainStartsAtKb": 4,
       "textChars": 2956,
       "priceInHtml": true,
-      "answer": "Where to buy the Hyperia City box TCGplayer $127.12 market link eBay Ad search link Games and Stuff $119.99 link 48 US sellers had it in stock on December 21, 2026 .",
-      "answerAge": 1,
-      "ldTypes": [
-        "Organization",
-        "ContactPoint",
-        "WebSite"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 16,
-        "tagged": 16,
-        "ebay": [
-          2,
-          2
-        ],
-        "tcgplayer": [
-          14,
-          14
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 1,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "Rip the Box",
-        "orgName": "Rip the Box",
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://ripthebox.com/pokemon-30th-celebration",
-      "final": "https://ripthebox.com/pokemon-30th-celebration",
-      "title": "30th Celebration Booster Bundle: worth opening? Pull rates and box value | Rip the Box",
-      "description": "Open a virtual Pokémon 30th Celebration booster bundle with real card prices, then see what the average box pulls against the cheapest price to buy one today.",
-      "canonical": "https://ripthebox.com/pokemon-30th-celebration",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "30th Celebration bundle opener",
-      "kb": 55,
-      "mainStartsAtKb": 4,
-      "textChars": 2611,
-      "priceInHtml": true,
-      "answer": "Where to buy the 30th Celebration bundle TCGplayer $61.30 market link eBay Ad search link 49 US sellers had it in stock on December 21, 2026 .",
+      "answer": "Where to buy the Hyperia City box TCGplayer $128.10 market link eBay Ad search link Games and Stuff $119.99 link 48 US sellers had it in stock on December 22, 2026 .",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -627,15 +628,16 @@
     "home schema has no sameAs",
     "7 of 9 pages carry no Product/ItemList/Article/FAQ schema"
   ],
-  "geoScore": 80,
+  "geoScore": 65,
   "geoNotes": [
+    "4 of 9 pages have no question heading or FAQ to quote",
     "home Organization has no logo + url",
     "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)",
     "no open data (/prices.json or Dataset schema)"
   ],
   "agentLinks": {
-    "total": 64,
-    "tagged": 64,
+    "total": 48,
+    "tagged": 48,
     "pct": 100
   }
 }

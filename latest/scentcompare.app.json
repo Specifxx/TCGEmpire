@@ -1,6 +1,6 @@
 {
   "origin": "https://scentcompare.app",
-  "at": "2026-12-21T23:07:36.130Z",
+  "at": "2026-12-22T22:09:02.464Z",
   "home": {
     "status": 200,
     "final": "https://scentcompare.app/",
@@ -100,12 +100,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Smell expensive. Pay less.",
-      "kb": 396,
+      "kb": 399,
       "mainStartsAtKb": 27,
-      "textChars": 20202,
+      "textChars": 20816,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Cheapest Creed Aventus (50ml) in US stores on 21 December 2026: US$284.00 at Fragrance Market.",
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -142,7 +142,7 @@
         "orgName": "ScentCompare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -155,12 +155,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Creed Aventus (50ml)",
-      "kb": 374,
-      "mainStartsAtKb": 27,
-      "textChars": 17060,
+      "kb": 371,
+      "mainStartsAtKb": 28,
+      "textChars": 16612,
       "priceInHtml": true,
       "answer": " Men's cologne 50ml Barcode 3508440505118 Cheapest in-stock store price for Creed Aventus (50ml) in the US (checked 21 December 2026) : US$284.00 at Fragrance Market , 16 store s compared.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Product",
         "Brand",
@@ -175,11 +175,11 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 17,
-        "tagged": 17,
+        "total": 14,
+        "tagged": 14,
         "ebay": [
-          12,
-          12
+          9,
+          9
         ],
         "tcgplayer": [
           0,
@@ -213,70 +213,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Parfums de Marly Delina (75ml)",
-      "kb": 391,
+      "kb": 388,
       "mainStartsAtKb": 27,
-      "textChars": 18865,
+      "textChars": 18366,
       "priceInHtml": true,
       "answer": " 75ml Cheapest in-stock store price for Parfums de Marly Delina (75ml) in the US (checked 21 December 2026) : US$229.99 at Olfactory Factory , 9 store s compared.",
-      "answerAge": 1,
-      "ldTypes": [
-        "Product",
-        "Brand",
-        "AggregateOffer",
-        "BreadcrumbList",
-        "ListItem",
-        "FAQPage",
-        "Question",
-        "Answer"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 15,
-        "tagged": 15,
-        "ebay": [
-          10,
-          10
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          5,
-          5
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": null,
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": true
-      }
-    },
-    {
-      "url": "https://scentcompare.app/product/xerjoff-erba-pura-eau-de-parfum-50-ml-1-7-oz",
-      "final": "https://scentcompare.app/product/xerjoff-erba-pura-eau-de-parfum-50-ml-1-7-oz",
-      "title": "Xerjoff Erba Pura Eau de Parfum (50ml) price | ScentCompare",
-      "description": "Xerjoff Erba Pura Eau de Parfum (50ml) smells like lemon + vanilla + musk. Compare 23 fragrance stores, from US$122.63 in the US, updated daily.",
-      "canonical": "https://scentcompare.app/product/xerjoff-erba-pura-eau-de-parfum-50-ml-1-7-oz",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Xerjoff Erba Pura Eau de Parfum (50ml)",
-      "kb": 348,
-      "mainStartsAtKb": 27,
-      "textChars": 17463,
-      "priceInHtml": true,
-      "answer": " Unisex fragrance 50ml Barcode 8054320902591 Other sizes and shades 50ml 100ml Cheapest in-stock store price for Xerjoff Erba Pura Eau de Parfum (50ml) in the US (checked 21 December 2026) : US$149.99 at Triple Traders ,",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Product",
         "Brand",
@@ -320,6 +262,64 @@
       }
     },
     {
+      "url": "https://scentcompare.app/product/xerjoff-erba-pura-eau-de-parfum-50-ml-1-7-oz",
+      "final": "https://scentcompare.app/product/xerjoff-erba-pura-eau-de-parfum-50-ml-1-7-oz",
+      "title": "Xerjoff Erba Pura Eau de Parfum (50ml) price | ScentCompare",
+      "description": "Xerjoff Erba Pura Eau de Parfum (50ml) smells like lemon + vanilla + musk. Compare 23 fragrance stores, from US$122.63 in the US, updated daily.",
+      "canonical": "https://scentcompare.app/product/xerjoff-erba-pura-eau-de-parfum-50-ml-1-7-oz",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Xerjoff Erba Pura Eau de Parfum (50ml)",
+      "kb": 346,
+      "mainStartsAtKb": 28,
+      "textChars": 17062,
+      "priceInHtml": true,
+      "answer": " Unisex fragrance 50ml Barcode 8054320902591 Other sizes and shades 50ml 100ml Cheapest in-stock store price for Xerjoff Erba Pura Eau de Parfum (50ml) in the US (checked 21 December 2026) : US$149.99 at Triple Traders ,",
+      "answerAge": 2,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 12,
+        "tagged": 12,
+        "ebay": [
+          7,
+          7
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          5,
+          5
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
       "url": "https://scentcompare.app/notes",
       "final": "https://scentcompare.app/notes",
       "title": "Shop perfume by scent note: vanilla, rose, oud and more | ScentCompare",
@@ -330,7 +330,7 @@
       "h1": 1,
       "h1Text": "Shop perfume by scent note",
       "kb": 136,
-      "mainStartsAtKb": 27,
+      "mainStartsAtKb": 28,
       "textChars": 1358,
       "priceInHtml": false,
       "answer": null,
@@ -433,7 +433,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Perfumes with lychee",
-      "kb": 116,
+      "kb": 117,
       "mainStartsAtKb": 27,
       "textChars": 4277,
       "priceInHtml": true,
@@ -535,11 +535,11 @@
       "h1": 1,
       "h1Text": "Hugo Boss prices",
       "kb": 105,
-      "mainStartsAtKb": 27,
+      "mainStartsAtKb": 28,
       "textChars": 3477,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 21 December 2026",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -587,11 +587,11 @@
       "h1": 1,
       "h1Text": "Estée Lauder prices",
       "kb": 97,
-      "mainStartsAtKb": 27,
+      "mainStartsAtKb": 28,
       "textChars": 2511,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 21 December 2026",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -795,11 +795,11 @@
       "h1": 1,
       "h1Text": "The fragrance price blog",
       "kb": 134,
-      "mainStartsAtKb": 27,
+      "mainStartsAtKb": 28,
       "textChars": 4143,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": 15,
+      "answerAge": 16,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -895,8 +895,8 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Eau de parfum or eau de toilette: which one to buy, and what each costs",
-      "kb": 402,
-      "mainStartsAtKb": 27,
+      "kb": 403,
+      "mainStartsAtKb": 28,
       "textChars": 15855,
       "priceInHtml": true,
       "answer": null,
@@ -948,7 +948,7 @@
       "h1": 1,
       "h1Text": "Price guides",
       "kb": 89,
-      "mainStartsAtKb": 27,
+      "mainStartsAtKb": 28,
       "textChars": 2321,
       "priceInHtml": false,
       "answer": null,
@@ -996,7 +996,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Cheapest fragrance gift sets today: the most-stocked, compared",
-      "kb": 133,
+      "kb": 134,
       "mainStartsAtKb": 28,
       "textChars": 2658,
       "priceInHtml": true,
@@ -1049,7 +1049,7 @@
       "h1": 1,
       "h1Text": "Where to buy perfume in the UK",
       "kb": 206,
-      "mainStartsAtKb": 27,
+      "mainStartsAtKb": 28,
       "textChars": 5512,
       "priceInHtml": true,
       "answer": null,
@@ -1101,7 +1101,7 @@
       "h1": 1,
       "h1Text": "Perfume discount codes",
       "kb": 104,
-      "mainStartsAtKb": 27,
+      "mainStartsAtKb": 28,
       "textChars": 1031,
       "priceInHtml": true,
       "answer": null,
@@ -1150,7 +1150,7 @@
       "h1": 1,
       "h1Text": "HottPerfume discount codes",
       "kb": 209,
-      "mainStartsAtKb": 27,
+      "mainStartsAtKb": 28,
       "textChars": 4615,
       "priceInHtml": true,
       "answer": null,
@@ -1201,12 +1201,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Fragrance Click discount codes",
-      "kb": 108,
-      "mainStartsAtKb": 27,
+      "kb": 109,
+      "mainStartsAtKb": 28,
       "textChars": 1693,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -1268,8 +1268,8 @@
     "no open data (/prices.json or Dataset schema)"
   ],
   "agentLinks": {
-    "total": 45,
-    "tagged": 45,
+    "total": 39,
+    "tagged": 39,
     "pct": 100
   }
 }

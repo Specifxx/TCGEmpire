@@ -1,0 +1,1635 @@
+{
+  "origin": "https://dexcompare.io",
+  "at": "2026-12-22T22:04:44.232Z",
+  "home": {
+    "status": 200,
+    "final": "https://dexcompare.io/",
+    "chain": []
+  },
+  "robots": {
+    "status": 200,
+    "sitemaps": [
+      "https://dexcompare.io/sitemap.xml"
+    ]
+  },
+  "reach": {
+    "browser": 200,
+    "GPTBot": 200,
+    "OAI-SearchBot": 200,
+    "ChatGPT-User": 200,
+    "ClaudeBot": 200,
+    "Claude-SearchBot": 200,
+    "PerplexityBot": 200,
+    "Perplexity-User": 200,
+    "Googlebot": 200,
+    "bingbot": 200,
+    "Applebot-Extended": 200,
+    "meta-externalagent": 200,
+    "DuckAssistBot": 200
+  },
+  "llms": {
+    "status": 200,
+    "type": "text/plain; charset=utf-8",
+    "kb": 23,
+    "links": 122
+  },
+  "llmsFull": 308,
+  "entity": {
+    "about": 200,
+    "contact": 200
+  },
+  "geoSite": {
+    "methodology": 200,
+    "pricesJson": 200,
+    "vsPages": 36
+  },
+  "sitemap": {
+    "urls": 1842,
+    "files": 10,
+    "status": {},
+    "groups": {
+      "/*/p": 850,
+      "/*/sets": 366,
+      "/*/guides": 187,
+      "/*/pokemon": 139,
+      "/*/type": 99,
+      "/*/merch": 40,
+      "/*/tools": 10,
+      "/*/sealed": 7,
+      "/*/compare-pokemon-card-prices": 7,
+      "/*/releases": 7,
+      "/*/deals": 7,
+      "/*/black-friday": 7,
+      "/*/cyber-monday": 7,
+      "/*/boxing-day": 7,
+      "/*/january-sales": 7,
+      "/*/cheapest-packs": 7,
+      "/*/this-week": 7,
+      "/*/ultra-premium-collections": 7,
+      "/*/back-in-stock": 7,
+      "/*/out-of-print": 7,
+      "/*/daily": 7,
+      "/*/preorders": 7,
+      "/*/japanese": 7,
+      "/*/price-moves": 6,
+      "/*/stores": 5,
+      "/*/charts": 4,
+      "/premium": 2,
+      "/": 1,
+      "/about": 1,
+      "/widgets": 1,
+      "/creators": 1,
+      "/terms": 1,
+      "/privacy": 1,
+      "/contact": 1,
+      "/how-we-pick-stores": 1,
+      "/methodology": 1,
+      "/list-your-store": 1,
+      "/advertise": 1,
+      "/affiliate-disclosure": 1,
+      "/us": 1,
+      "/*/missed-the-drawing": 1,
+      "/*/in-stock-at-msrp": 1,
+      "/au": 1,
+      "/uk": 1,
+      "/ca": 1,
+      "/nz": 1,
+      "/eu": 1,
+      "/sg": 1,
+      "/guides": 1
+    }
+  },
+  "robotsBlocked": {},
+  "pages": [
+    {
+      "url": "https://dexcompare.io/",
+      "final": "https://dexcompare.io/",
+      "title": "DexCompare — Pokémon sealed prices & stock from 957 stores",
+      "description": "Compare Pokémon sealed prices and stock across 957 independent stores in 8 regions. Booster boxes, ETBs and more, cheapest in stock first.",
+      "canonical": "https://dexcompare.io",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Pokémon sealed, in stock, cheapest first.",
+      "kb": 328,
+      "mainStartsAtKb": 41,
+      "textChars": 12725,
+      "priceInHtml": true,
+      "answer": " Cheapest Delta Reign Booster Box in US stores on 22 Dec 2026 : $149.99 at Black Vault Gaming.",
+      "answerAge": 1,
+      "ldTypes": [
+        "FAQPage",
+        "Question",
+        "Answer",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://dexcompare.io/au/p/chaos-rising-booster-box",
+      "final": "https://dexcompare.io/au/p/chaos-rising-booster-box",
+      "title": "Pokémon Chaos Rising Booster Box — AU from A$269.95 | DexCompare",
+      "description": "Pokémon Chaos Rising Booster Box: in stock at 32 Australian stores, from A$269.95 today. At A$7.50 a pack this is the cheapest way to buy Chaos Rising packs in Australia today (ETB A$13.33, Pokémon Center ETB A$25.45, bundle A$11.66, blister A$10.67, sleeved booster A$9.95, booster pack A$8.50 and Build & Battle Box A$11.25 a pack). Every store's price and stock, checked about twice a day.",
+      "canonical": "https://dexcompare.io/au/p/chaos-rising-booster-box",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Pokémon Chaos Rising Booster Box",
+      "kb": 530,
+      "mainStartsAtKb": 42,
+      "textChars": 15541,
+      "priceInHtml": true,
+      "answer": " Cheapest in-stock price for Pokémon Chaos Rising Booster Box in Australia (checked by DexCompare 22 Dec 2026 ): A$269.95 at Grand J Games , 32 of 48 Australian stores in stock .",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Product",
+        "Brand",
+        "Thing",
+        "AggregateOffer",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 24,
+        "tagged": 24,
+        "ebay": [
+          12,
+          12
+        ],
+        "tcgplayer": [
+          11,
+          11
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://dexcompare.io/us/p/english-tcg-lumiose-city-mini-tin",
+      "final": "https://dexcompare.io/us/p/english-tcg-lumiose-city-mini-tin",
+      "title": "Pokémon English TCG: Lumiose City Mini Tin — US from $11.95",
+      "description": "Pokémon English TCG: Lumiose City Mini Tin: in stock at 27 US stores, from $11.95 today. Every store's price and stock, checked about twice a day.",
+      "canonical": "https://dexcompare.io/us/p/english-tcg-lumiose-city-mini-tin",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Pokémon English TCG: Lumiose City Mini Tin",
+      "kb": 465,
+      "mainStartsAtKb": 41,
+      "textChars": 12216,
+      "priceInHtml": true,
+      "answer": " Cheapest in-stock price for Pokémon English TCG: Lumiose City Mini Tin in the US (checked by DexCompare 22 Dec 2026 ): $11.95 at Lazarus Games , 27 of 57 US stores in stock .",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          3,
+          3
+        ],
+        "tcgplayer": [
+          1,
+          1
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://dexcompare.io/uk/p/stellar-miracle-sv7-japanese-booster-box",
+      "final": "https://dexcompare.io/uk/p/stellar-miracle-sv7-japanese-booster-box",
+      "title": "Pokémon Stellar Miracle Japanese Booster Box (SV7) — UK from £73.95",
+      "description": "Pokémon Stellar Miracle Japanese Booster Box (SV7): in stock at 5 UK stores, from £73.95 today. Every store's price and stock, checked about twice a day.",
+      "canonical": "https://dexcompare.io/uk/p/stellar-miracle-sv7-japanese-booster-box",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Pokémon Stellar Miracle Japanese Booster Box (SV7)",
+      "kb": 410,
+      "mainStartsAtKb": 42,
+      "textChars": 11230,
+      "priceInHtml": true,
+      "answer": " Cheapest in-stock price for Pokémon Stellar Miracle Japanese Booster Box (SV7) in the UK (checked by DexCompare 22 Dec 2026 ): £73.95 at TGC Collectables (The Game Collection) , 5 of 16 UK stores in stock .",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          3,
+          3
+        ],
+        "tcgplayer": [
+          1,
+          1
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://dexcompare.io/us/sets",
+      "final": "https://dexcompare.io/us/sets",
+      "title": "Every Pokémon TCG set in order — release dates & sealed prices (the US)",
+      "description": "All 71 English Pokémon TCG sets in release order, from Mega Evolution back to XY (2014), with release dates and what US stores have of each in stock today.",
+      "canonical": "https://dexcompare.io/us/sets",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Pokémon TCG sets in order",
+      "kb": 393,
+      "mainStartsAtKb": 42,
+      "textChars": 4815,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": -45,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://dexcompare.io/us/sets/roaring-skies",
+      "final": "https://dexcompare.io/us/sets/roaring-skies",
+      "title": "Pokémon Roaring Skies: booster box from $5,999.99 in the US",
+      "description": "Pokémon Roaring Skies in the US: cheapest booster box $5,999.99; 4 of 5 products in stock; released 6 May 2015. Is it worth it? Compare stores.",
+      "canonical": "https://dexcompare.io/us/sets/roaring-skies",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Pokémon Roaring Skies: cheapest price and where to buy now",
+      "kb": 331,
+      "mainStartsAtKb": 42,
+      "textChars": 5113,
+      "priceInHtml": true,
+      "answer": " Cheapest Pokémon Roaring Skies prices in the US on 22 Dec 2026 : Booster Box $5,999.99 (2 stores) , Elite Trainer Box $14,999 (on TCGplayer) .",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "ItemList",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          1,
+          1
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://dexcompare.io/nz/sets/delta-reign",
+      "final": "https://dexcompare.io/nz/sets/delta-reign",
+      "title": "Pokémon Delta Reign: booster box from NZ$359.99 | DexCompare",
+      "description": "Pokémon Delta Reign in New Zealand: cheapest booster box NZ$359.99; 7 of 17 products in stock; released 6 Nov 2026. Is it worth it? Compare stores.",
+      "canonical": "https://dexcompare.io/nz/sets/delta-reign",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Pokémon Delta Reign: cheapest price and where to buy now",
+      "kb": 423,
+      "mainStartsAtKb": 43,
+      "textChars": 7591,
+      "priceInHtml": true,
+      "answer": " Cheapest Pokémon Delta Reign prices in New Zealand on 22 Dec 2026 : Booster Box NZ$359.99 (7 stores) , Elite Trainer Box NZ$125 (2 stores) .",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "ItemList",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 22,
+        "tagged": 22,
+        "ebay": [
+          14,
+          14
+        ],
+        "tcgplayer": [
+          8,
+          8
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://dexcompare.io/us/guides",
+      "final": "https://dexcompare.io/us/guides",
+      "title": "Pokémon sealed guides (US): box vs ETB, pack counts & prices",
+      "description": "Plain-English guides to buying Pokémon TCG sealed product in the US: pack counts, booster box vs ETB vs bundle, pre-orders and more, with today’s prices.",
+      "canonical": "https://dexcompare.io/us/guides",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Pokémon sealed buying guides",
+      "kb": 491,
+      "mainStartsAtKb": 42,
+      "textChars": 16982,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 22 December 2026",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 7,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://dexcompare.io/au/guides/where-to-buy-pokemon-cards-online",
+      "final": "https://dexcompare.io/au/guides/where-to-buy-pokemon-cards-online",
+      "title": "Where to buy Pokémon cards online: sealed product (AU)",
+      "description": "Australia: The independent stores that sell Pokémon TCG sealed product online in your region, who has the most in stock today, and what to check before you order.",
+      "canonical": "https://dexcompare.io/au/guides/where-to-buy-pokemon-cards-online",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Where to buy Pokémon cards online: sealed product",
+      "kb": 580,
+      "mainStartsAtKb": 41,
+      "textChars": 19174,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 22 Dec 2026",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "WebPage",
+        "Person",
+        "Organization",
+        "ImageObject",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 7,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://dexcompare.io/uk/guides/delta-reign-booster-box-vs-etb",
+      "final": "https://dexcompare.io/uk/guides/delta-reign-booster-box-vs-etb",
+      "title": "Pokémon Delta Reign booster box vs ETB: which? (UK) | DexCompare",
+      "description": "Delta Reign booster box or Elite Trainer Box? What each holds, what a pack costs in each today, and which suits how you buy Pokémon TCG. For buyers in the UK.",
+      "canonical": "https://dexcompare.io/uk/guides/delta-reign-booster-box-vs-etb",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Pokémon Delta Reign booster box vs ETB: which?",
+      "kb": 620,
+      "mainStartsAtKb": 41,
+      "textChars": 22213,
+      "priceInHtml": true,
+      "answer": " 22 Dec 2026 Delta Reign Released 6 November 2026 Delta Reign: the cheapest booster box, Elite Trainer Box and booster bundle in the UK today, with the price per pack Product Price Per pack In stock at Booster Box Cheape",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "WebPage",
+        "Person",
+        "Organization",
+        "ImageObject",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 2,
+        "tagged": 2,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          2,
+          2
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 12,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://dexcompare.io/au/pokemon",
+      "final": "https://dexcompare.io/au/pokemon",
+      "title": "Pokémon TCG products by Pokémon in Australia: Charizard, Pikachu, Eevee",
+      "description": "Shop sealed Pokémon TCG by your favourite Pokémon: Charizard, Pikachu, Eevee, Umbreon and more, each compared across Australian stores in AUD.",
+      "canonical": "https://dexcompare.io/au/pokemon",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Shop by Pokémon in Australia",
+      "kb": 259,
+      "mainStartsAtKb": 42,
+      "textChars": 679,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://dexcompare.io/us/pokemon/gardevoir",
+      "final": "https://dexcompare.io/us/pokemon/gardevoir",
+      "title": "Gardevoir Pokémon TCG boxes & collections in the US — from $19.86",
+      "description": "Every sealed Gardevoir product we compare in the US: collections, tins, boxes and premium sets, 6 in stock today, cheapest first, prices in USD across US stores.",
+      "canonical": "https://dexcompare.io/us/pokemon/gardevoir",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Gardevoir Pokémon TCG products in the US",
+      "kb": 279,
+      "mainStartsAtKb": 42,
+      "textChars": 2904,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "ItemList",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://dexcompare.io/uk/pokemon/meowscarada",
+      "final": "https://dexcompare.io/uk/pokemon/meowscarada",
+      "title": "Meowscarada Pokémon TCG boxes & collections in the UK — from £21.95",
+      "description": "Every sealed Meowscarada product we compare in the UK: collections, tins, boxes and premium sets, 1 in stock today, cheapest first, prices in GBP across UK stores.",
+      "canonical": "https://dexcompare.io/uk/pokemon/meowscarada",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Meowscarada Pokémon TCG products in the UK",
+      "kb": 265,
+      "mainStartsAtKb": 41,
+      "textChars": 1949,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "ItemList",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://dexcompare.io/au/type/booster-boxes",
+      "final": "https://dexcompare.io/au/type/booster-boxes",
+      "title": "Pokémon Booster Boxes in Australia — from A$251.95, 35 in stock",
+      "description": "Perfect Order Booster Box from A$251.95 in Australia. Compare 52 Pokémon booster box by price and availability before shipping.",
+      "canonical": "https://dexcompare.io/au/type/booster-boxes",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Pokémon Booster Boxes in Australia",
+      "kb": 467,
+      "mainStartsAtKb": 43,
+      "textChars": 8838,
+      "priceInHtml": true,
+      "answer": " The lowest in-stock price DexCompare found in Australia on 22 Dec 2026 is A$251.95 AUD for Perfect Order Booster Box .",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "ItemList",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://dexcompare.io/uk/type/booster-boxes",
+      "final": "https://dexcompare.io/uk/type/booster-boxes",
+      "title": "Pokémon Booster Boxes in the UK — from £150, 16 in stock",
+      "description": "Delta Reign Booster Box from £150 in the UK. Compare 53 Pokémon booster box by price and availability before shipping.",
+      "canonical": "https://dexcompare.io/uk/type/booster-boxes",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Pokémon Booster Boxes in the UK",
+      "kb": 413,
+      "mainStartsAtKb": 43,
+      "textChars": 7066,
+      "priceInHtml": true,
+      "answer": " The lowest in-stock price DexCompare found in the UK on 22 Dec 2026 is £150 GBP for Delta Reign Booster Box .",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "ItemList",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://dexcompare.io/nz/type/booster-bundles",
+      "final": "https://dexcompare.io/nz/type/booster-bundles",
+      "title": "Pokémon Booster Bundles in New Zealand — from NZ$68.99, 11 in stock",
+      "description": "Chaos Rising Booster Bundle from NZ$68.99 in New Zealand. Compare 28 Pokémon booster bundle by price and availability before shipping.",
+      "canonical": "https://dexcompare.io/nz/type/booster-bundles",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Pokémon Booster Bundles in New Zealand",
+      "kb": 370,
+      "mainStartsAtKb": 43,
+      "textChars": 5977,
+      "priceInHtml": true,
+      "answer": " The lowest in-stock price DexCompare found in New Zealand on 22 Dec 2026 is NZ$68.99 NZD for Chaos Rising Booster Bundle .",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "ItemList",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://dexcompare.io/au/merch",
+      "final": "https://dexcompare.io/au/merch",
+      "title": "Pokémon merch, games and LEGO prices in Australia | DexCompare",
+      "description": "Compare prices on Pokémon video games, LEGO Pokémon sets, Squishmallows, Funko Pop, figures and card accessories in Australia: Amazon and eBay side by side.",
+      "canonical": "https://dexcompare.io/au/merch",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Pokémon merch, games and LEGO in Australia",
+      "kb": 365,
+      "mainStartsAtKb": 41,
+      "textChars": 6192,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 15,
+        "tagged": 15,
+        "ebay": [
+          10,
+          10
+        ],
+        "tcgplayer": [
+          5,
+          5
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://dexcompare.io/us/merch/card-accessories",
+      "final": "https://dexcompare.io/us/merch/card-accessories",
+      "title": "Pokémon card sleeve, binder and toploader prices in the US",
+      "description": "Sleeves, toploaders, binders and deck boxes for your pulls: compare Amazon and eBay prices on 11 Pokémon card accessories in the US, checked daily.",
+      "canonical": "https://dexcompare.io/us/merch/card-accessories",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Pokémon card sleeve, binder and toploader prices in the US",
+      "kb": 282,
+      "mainStartsAtKb": 42,
+      "textChars": 1961,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://dexcompare.io/ca/merch/lego",
+      "final": "https://dexcompare.io/ca/merch/lego",
+      "title": "LEGO Pokémon set prices in Canada | DexCompare",
+      "description": "Every LEGO Pokémon set by set number, from Eevee to the Kanto trio: compare Amazon and eBay prices on 20 Pokémon lego pokémon in Canada, checked daily.",
+      "canonical": "https://dexcompare.io/ca/merch/lego",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO Pokémon set prices in Canada",
+      "kb": 287,
+      "mainStartsAtKb": 42,
+      "textChars": 3161,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://dexcompare.io/us/tools",
+      "final": "https://dexcompare.io/us/tools",
+      "title": "Pokémon TCG tools: value, trades, fees, grading, decks | DexCompare",
+      "description": "Free Pokémon TCG tools for the US: a sealed value checker, trade calculator, selling-fee calculator, grading calculator and deck builder.",
+      "canonical": "https://dexcompare.io/us/tools",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Pokémon TCG tools",
+      "kb": 241,
+      "mainStartsAtKb": 40,
+      "textChars": 1470,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://dexcompare.io/us/tools/trade-calculator",
+      "final": "https://dexcompare.io/us/tools/trade-calculator",
+      "title": "Pokémon Card Trade Calculator: Is Your Trade Fair? | DexCompare",
+      "description": "Free Pokémon card trade calculator: total both sides of a trade, see who is ahead in money and percent, and check a shop's store credit trade-in offer.",
+      "canonical": "https://dexcompare.io/us/tools/trade-calculator",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Pokémon card trade calculator",
+      "kb": 257,
+      "mainStartsAtKb": 41,
+      "textChars": 2473,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "WebApplication",
+        "Offer",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://dexcompare.io/us/tools/deck-builder",
+      "final": "https://dexcompare.io/us/tools/deck-builder",
+      "title": "Pokémon TCG deck builder and list checker | DexCompare",
+      "description": "Build or paste a Pokémon TCG deck list, count Pokémon, Trainers and Energy, and check it against the 60-card and four-copy rules before you play.",
+      "canonical": "https://dexcompare.io/us/tools/deck-builder",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Pokémon TCG deck builder and list checker",
+      "kb": 257,
+      "mainStartsAtKb": 41,
+      "textChars": 2569,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "WebApplication",
+        "Offer",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://dexcompare.io/us/sealed",
+      "final": "https://dexcompare.io/us/sealed",
+      "title": "Compare Pokémon sealed prices in the US | DexCompare",
+      "description": "Every Pokémon TCG sealed product US stores and TCGplayer list — booster boxes, ETBs, bundles, collections, tins and packs — with current stock and the lowest price in USD.",
+      "canonical": "https://dexcompare.io/us/sealed",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Compare Pokémon sealed prices in the US",
+      "kb": 356,
+      "mainStartsAtKb": 44,
+      "textChars": 6294,
+      "priceInHtml": true,
+      "answer": " Cheapest Delta Reign Booster Box in US stores on 22 Dec 2026 : $149.99 at Black Vault Gaming.",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://dexcompare.io/uk/sealed",
+      "final": "https://dexcompare.io/uk/sealed",
+      "title": "Compare Pokémon sealed prices in the UK | DexCompare",
+      "description": "Every Pokémon TCG sealed product UK stores list — booster boxes, ETBs, bundles, collections, tins and packs — with current stock and the lowest price in GBP.",
+      "canonical": "https://dexcompare.io/uk/sealed",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Compare Pokémon sealed prices in the UK",
+      "kb": 343,
+      "mainStartsAtKb": 44,
+      "textChars": 5549,
+      "priceInHtml": true,
+      "answer": " Cheapest Delta Reign Booster Box in UK stores on 22 Dec 2026 : £150 at 1 More Go Gaming.",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://dexcompare.io/nz/sealed",
+      "final": "https://dexcompare.io/nz/sealed",
+      "title": "Compare Pokémon sealed prices in New Zealand | DexCompare",
+      "description": "Every Pokémon TCG sealed product New Zealand stores list — booster boxes, ETBs, bundles, collections, tins and packs — with current stock and the lowest price in NZD.",
+      "canonical": "https://dexcompare.io/nz/sealed",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Compare Pokémon sealed prices in New Zealand",
+      "kb": 338,
+      "mainStartsAtKb": 44,
+      "textChars": 5662,
+      "priceInHtml": true,
+      "answer": " Cheapest Delta Reign Booster Box in New Zealand stores on 22 Dec 2026 : NZ$359.99 at WP Games.",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    }
+  ],
+  "dupTitles": [],
+  "homeSchema": {
+    "types": [
+      "FAQPage",
+      "Question",
+      "Answer",
+      "Organization",
+      "ContactPoint",
+      "WebSite",
+      "SearchAction",
+      "EntryPoint"
+    ],
+    "sameAs": true
+  },
+  "score": 90,
+  "notes": [
+    "5 of 24 pages carry no Product/ItemList/Article/FAQ schema"
+  ],
+  "geoScore": 100,
+  "geoNotes": [],
+  "agentLinks": {
+    "total": 74,
+    "tagged": 74,
+    "pct": 100
+  }
+}

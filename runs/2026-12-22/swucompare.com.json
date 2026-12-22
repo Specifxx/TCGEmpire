@@ -1,0 +1,1075 @@
+{
+  "origin": "https://swucompare.com",
+  "at": "2026-12-22T22:07:16.953Z",
+  "home": {
+    "status": 200,
+    "final": "https://swucompare.com/",
+    "chain": []
+  },
+  "robots": {
+    "status": 200,
+    "sitemaps": [
+      "https://swucompare.com/sitemap.xml"
+    ]
+  },
+  "reach": {
+    "browser": 200,
+    "GPTBot": 200,
+    "OAI-SearchBot": 200,
+    "ChatGPT-User": 200,
+    "ClaudeBot": 200,
+    "Claude-SearchBot": 200,
+    "PerplexityBot": 200,
+    "Perplexity-User": 200,
+    "Googlebot": 200,
+    "bingbot": 200,
+    "Applebot-Extended": 200,
+    "meta-externalagent": 200,
+    "DuckAssistBot": 200
+  },
+  "llms": {
+    "status": 200,
+    "type": "text/plain; charset=utf-8",
+    "kb": 5,
+    "links": 33
+  },
+  "llmsFull": 404,
+  "entity": {
+    "about": 200,
+    "contact": 200
+  },
+  "geoSite": {
+    "methodology": 200,
+    "pricesJson": 200,
+    "vsPages": 1
+  },
+  "sitemap": {
+    "urls": 100,
+    "files": 1,
+    "status": {},
+    "groups": {
+      "/card": 64,
+      "/sets": 12,
+      "/sealed": 9,
+      "/blog": 7,
+      "/preorders": 2,
+      "/": 1,
+      "/stores": 1,
+      "/about": 1,
+      "/methodology": 1,
+      "/tools": 1,
+      "/list-your-store": 1
+    }
+  },
+  "robotsBlocked": {},
+  "pages": [
+    {
+      "url": "https://swucompare.com/",
+      "final": "https://swucompare.com/",
+      "title": "Star Wars Unlimited Booster Box Prices | SWUCompare",
+      "description": "Compare booster box, case, pack, deck and pre-order prices for Star Wars: Unlimited across TCGplayer, eBay and 235 online stores. Cheapest in-stock first, in your currency.",
+      "canonical": "https://swucompare.com",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Star Wars Unlimited Booster Box Prices",
+      "kb": 237,
+      "mainStartsAtKb": 24,
+      "textChars": 5008,
+      "priceInHtml": true,
+      "answer": " Cheapest Star Wars Unlimited Homeworlds Booster Display in US stores, checked by SWUCompare on 22 December 2026 : US$64.99 at Zulus Games.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "WebSite",
+        "ItemList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "SWUCompare",
+        "orgName": "SWUCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://swucompare.com/card/jump-to-lightspeed-booster-pack",
+      "final": "https://swucompare.com/card/jump-to-lightspeed-booster-pack",
+      "title": "Star Wars Unlimited Jump to Lightspeed - Booster Pack Price",
+      "description": "Star Wars Unlimited Jump to Lightspeed - Booster Pack. In stock from US$2.50 at Grognard Games. TCGplayer market US$4.12.",
+      "canonical": "https://swucompare.com/card/jump-to-lightspeed-booster-pack",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Jump to Lightspeed - Booster Pack price",
+      "kb": 334,
+      "mainStartsAtKb": 23,
+      "textChars": 6377,
+      "priceInHtml": true,
+      "answer": " lowest price Now $2.50 Low $2.50 High $3.49 ▼ 28.4 % 7D 30D All Cheapest US listing TCGplayer market Product facts Set Jump to Lightspeed TCGplayer ID 610306 Type Booster Pack Where to buy it now: 86 stores in stock wor",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "SWUCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://swucompare.com/card/jump-to-lightspeed-spotlight-deck-boba-fett",
+      "final": "https://swucompare.com/card/jump-to-lightspeed-spotlight-deck-boba-fett",
+      "title": "Jump to Lightspeed - Spotlight Deck: Boba Fett Price",
+      "description": "Star Wars Unlimited Jump to Lightspeed - Spotlight Deck: Boba Fett. In stock from US$19.99 at Capes and Crepes Board Game Cafe. TCGplayer market US$14.91.",
+      "canonical": "https://swucompare.com/card/jump-to-lightspeed-spotlight-deck-boba-fett",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Jump to Lightspeed - Spotlight Deck: Boba Fett price",
+      "kb": 288,
+      "mainStartsAtKb": 23,
+      "textChars": 6239,
+      "priceInHtml": true,
+      "answer": " lowest price Now $19.99 Low $19.99 High $24.99 ▼ 20.0 % 7D 30D All Cheapest US listing TCGplayer market Product facts Set Jump to Lightspeed TCGplayer ID 614673 Type Starter Deck Where to buy it now: 29 stores in stock ",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "SWUCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://swucompare.com/card/homeworlds-prerelease-kit",
+      "final": "https://swucompare.com/card/homeworlds-prerelease-kit",
+      "title": "Star Wars Unlimited Homeworlds - Prerelease Kit Price",
+      "description": "Star Wars Unlimited Homeworlds - Prerelease Kit. In stock from US$15.99 at Games and Stuff. TCGplayer market US$15.03.",
+      "canonical": "https://swucompare.com/card/homeworlds-prerelease-kit",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Homeworlds - Prerelease Kit price",
+      "kb": 269,
+      "mainStartsAtKb": 23,
+      "textChars": 5801,
+      "priceInHtml": true,
+      "answer": " lowest price Now $15.99 Low $15.99 High $29.99 ▼ 46.7 % 7D 30D All Cheapest US listing TCGplayer market Product facts Set Homeworlds TCGplayer ID 710971 Type Prerelease Where to buy it now: 13 stores in stock worldwide ",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "SWUCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://swucompare.com/sets",
+      "final": "https://swucompare.com/sets",
+      "title": "Star Wars Unlimited Sets in Order | SWUCompare",
+      "description": "Every Star Wars: Unlimited set with sealed product, in release order, newest first: each set's booster boxes, cases, packs and decks compared across stores.",
+      "canonical": "https://swucompare.com/sets",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Star Wars Unlimited sets in order",
+      "kb": 147,
+      "mainStartsAtKb": 23,
+      "textChars": 1086,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": 33,
+      "ldTypes": [
+        "ItemList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "SWUCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://swucompare.com/sets/twin-suns",
+      "final": "https://swucompare.com/sets/twin-suns",
+      "title": "Star Wars Unlimited Twin Suns Booster Box & Sealed Prices",
+      "description": "Star Wars Unlimited Twin Suns booster box, pack and sealed prices. Compare 5 sealed products by store and country, with TCGplayer market prices and availability.",
+      "canonical": "https://swucompare.com/sets/twin-suns",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Star Wars Unlimited Twin Suns booster box & sealed prices",
+      "kb": 186,
+      "mainStartsAtKb": 23,
+      "textChars": 2276,
+      "priceInHtml": true,
+      "answer": " change market at the top Twin Suns - Aggressive Negotiations Deck $22.99 at Gamers N Geeks Compare 31 stores Buy now ↗ Twin Suns - Blood Brothers Deck $24.99 at Unplugged Gaming Compare 30 stores Buy now ↗ Twin Suns - A",
+      "answerAge": 208,
+      "ldTypes": [
+        "ItemList",
+        "ListItem",
+        "BreadcrumbList"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "SWUCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://swucompare.com/sets/jump-to-lightspeed",
+      "final": "https://swucompare.com/sets/jump-to-lightspeed",
+      "title": "Star Wars Unlimited Jump to Lightspeed Booster Box Prices",
+      "description": "Star Wars Unlimited Jump to Lightspeed booster box, pack and sealed prices. Compare 10 sealed products by store and country, with TCGplayer market prices and availability.",
+      "canonical": "https://swucompare.com/sets/jump-to-lightspeed",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Star Wars Unlimited Jump to Lightspeed booster box & sealed prices",
+      "kb": 209,
+      "mainStartsAtKb": 23,
+      "textChars": 3305,
+      "priceInHtml": true,
+      "answer": " compare pack prices Buy now ↗ Jump to Lightspeed - Booster Case $300.00 at TCGplayer Price history Buy now ↗ Jump to Lightspeed Carbonite Edition - Booster Pack $16.99 at Game-O-Storus Compare 10 stores Buy now ↗ Jump t",
+      "answerAge": 649,
+      "ldTypes": [
+        "ItemList",
+        "ListItem",
+        "BreadcrumbList"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "SWUCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://swucompare.com/sealed",
+      "final": "https://swucompare.com/sealed",
+      "title": "Star Wars: Unlimited Sealed Product & Pre-orders",
+      "description": "Newest box in stock in the US: Icons 2027 Edition - Booster Display from $64.95 at Galactic Toys & Collectibles (TCGplayer market $68.55). Compare 100 sealed Star Wars: Unlimited products across 235 stores and TCGplayer: booster boxes, cases, decks and pre-orders.",
+      "canonical": "https://swucompare.com/sealed",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Star Wars Unlimited booster box and sealed prices",
+      "kb": 309,
+      "mainStartsAtKb": 24,
+      "textChars": 5631,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "SWUCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://swucompare.com/sealed/booster-pack",
+      "final": "https://swucompare.com/sealed/booster-pack",
+      "title": "Star Wars Unlimited booster packs by set and price | SWUCompare",
+      "description": "Compare prices for 23 Star Wars: Unlimited booster packs. Search by name, filter by stock or budget and sort by price to find a store.",
+      "canonical": "https://swucompare.com/sealed/booster-pack",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Star Wars Unlimited booster packs",
+      "kb": 218,
+      "mainStartsAtKb": 23,
+      "textChars": 2561,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "SWUCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://swucompare.com/sealed/collection",
+      "final": "https://swucompare.com/sealed/collection",
+      "title": "Star Wars Unlimited collections and gift sets by set and price | SWUCompare",
+      "description": "Compare prices for 4 Star Wars: Unlimited collections and gift sets. Search by name, filter by stock or budget and sort by price to find a store.",
+      "canonical": "https://swucompare.com/sealed/collection",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Star Wars Unlimited collections and gift sets",
+      "kb": 156,
+      "mainStartsAtKb": 23,
+      "textChars": 336,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "SWUCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://swucompare.com/blog",
+      "final": "https://swucompare.com/blog",
+      "title": "Star Wars Unlimited guides and price analysis | SWUCompare",
+      "description": "Guides to buying Star Wars: Unlimited cards: set price guides, most valuable cards, where to buy and pre-order advice.",
+      "canonical": "https://swucompare.com/blog",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Star Wars Unlimited guides",
+      "kb": 148,
+      "mainStartsAtKb": 23,
+      "textChars": 1528,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": 5,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "SWUCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://swucompare.com/blog/ashes-of-the-empire-vs-homeworlds",
+      "final": "https://swucompare.com/blog/ashes-of-the-empire-vs-homeworlds",
+      "title": "Ashes of the Empire vs Homeworlds: Which Star Wars Unlimited Box to Buy | SWUCompare",
+      "description": "Ashes of the Empire or Homeworlds? Box prices today, what each set changed, which Spotlight decks come with each, and which box fits a player or a collector.",
+      "canonical": "https://swucompare.com/blog/ashes-of-the-empire-vs-homeworlds",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Ashes of the Empire vs Homeworlds: Which Star Wars Unlimited Box to Buy",
+      "kb": 157,
+      "mainStartsAtKb": 24,
+      "textChars": 4300,
+      "priceInHtml": true,
+      "answer": "Homeworlds - Booster Display: TCGplayer market $55.64 The two boxes side by side Ashes of the Empire Homeworlds Set number 8 9 Released 17 July 2026 9 October 2026 Booster display (24 packs) $69.14 $55.64 Booster pack $6",
+      "answerAge": 159,
+      "ldTypes": [
+        "Article",
+        "Organization",
+        "ImageObject",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "SWUCompare",
+        "orgName": "SWUCompare",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://swucompare.com/blog/best-star-wars-unlimited-product-for-beginners",
+      "final": "https://swucompare.com/blog/best-star-wars-unlimited-product-for-beginners",
+      "title": "Best Star Wars Unlimited Product for a New Player (Starter Box vs Spotlight Deck) | SWUCompare",
+      "description": "New to Star Wars Unlimited? Icons starter box, Spotlight decks, Intro Battle: Hoth or Twin Suns: what each is for, today's price, and the one to buy first.",
+      "canonical": "https://swucompare.com/blog/best-star-wars-unlimited-product-for-beginners",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Best Star Wars Unlimited Product for a New Player (Starter Box vs Spotlight Deck)",
+      "kb": 159,
+      "mainStartsAtKb": 24,
+      "textChars": 4818,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 20 November 2026",
+      "answerAge": 33,
+      "ldTypes": [
+        "Article",
+        "Organization",
+        "ImageObject",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "SWUCompare",
+        "orgName": "SWUCompare",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://swucompare.com/preorders",
+      "final": "https://swucompare.com/preorders",
+      "title": "Star Wars Unlimited Pre-Orders: Upcoming Releases",
+      "description": "Every upcoming Star Wars: Unlimited release with its release date and a page comparing every store's booster box and sealed pre-order prices, cheapest first. Updated daily.",
+      "canonical": "https://swucompare.com/preorders",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Star Wars Unlimited pre-orders",
+      "kb": 136,
+      "mainStartsAtKb": 23,
+      "textChars": 772,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 20 November 2026",
+      "answerAge": 33,
+      "ldTypes": [
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "SWUCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://swucompare.com/preorders/icons-2027-edition",
+      "final": "https://swucompare.com/preorders/icons-2027-edition",
+      "title": "Star Wars Unlimited Icons 2027 Edition Booster Box Prices",
+      "description": "Icons 2027 Edition booster box and sealed prices from every Star Wars Unlimited store we track, in-stock first, in your currency, updated daily. Released 20 November 2026.",
+      "canonical": "https://swucompare.com/preorders/icons-2027-edition",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Icons 2027 Edition booster box prices",
+      "kb": 258,
+      "mainStartsAtKb": 23,
+      "textChars": 2781,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "FAQPage",
+        "Question",
+        "Answer",
+        "ItemList",
+        "ListItem",
+        "BreadcrumbList"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "SWUCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://swucompare.com",
+      "final": "https://swucompare.com",
+      "title": "Star Wars Unlimited Booster Box Prices | SWUCompare",
+      "description": "Compare booster box, case, pack, deck and pre-order prices for Star Wars: Unlimited across TCGplayer, eBay and 235 online stores. Cheapest in-stock first, in your currency.",
+      "canonical": "https://swucompare.com",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Star Wars Unlimited Booster Box Prices",
+      "kb": 237,
+      "mainStartsAtKb": 24,
+      "textChars": 5008,
+      "priceInHtml": true,
+      "answer": " Cheapest Star Wars Unlimited Homeworlds Booster Display in US stores, checked by SWUCompare on 22 December 2026 : US$64.99 at Zulus Games.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "WebSite",
+        "ItemList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "SWUCompare",
+        "orgName": "SWUCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://swucompare.com/stores",
+      "final": "https://swucompare.com/stores",
+      "title": "Star Wars Unlimited stores we compare | SWUCompare",
+      "description": "Every online Star Wars: Unlimited store SWUCompare compares, by country.",
+      "canonical": "https://swucompare.com/stores",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Star Wars Unlimited stores we compare",
+      "kb": 297,
+      "mainStartsAtKb": 23,
+      "textChars": 9988,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "SWUCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://swucompare.com/about",
+      "final": "https://swucompare.com/about",
+      "title": "About SWUCompare: who runs it and how | SWUCompare",
+      "description": "SWUCompare is run by Bill and George. How we compare sealed trading card game prices across stores, how the site earns and what it costs to run each month.",
+      "canonical": "https://swucompare.com/about",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "About SWUCompare: who runs it and how",
+      "kb": 135,
+      "mainStartsAtKb": 23,
+      "textChars": 2255,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "AboutPage",
+        "Organization",
+        "Person"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "SWUCompare",
+        "orgName": "SWUCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    }
+  ],
+  "dupTitles": [
+    "Star Wars Unlimited Booster Box Prices | SWUCompare"
+  ],
+  "homeSchema": {
+    "types": [
+      "Organization",
+      "WebSite",
+      "ItemList",
+      "ListItem",
+      "FAQPage",
+      "Question",
+      "Answer"
+    ],
+    "sameAs": true
+  },
+  "score": 86,
+  "notes": [
+    "4 of 17 pages carry no Product/ItemList/Article/FAQ schema",
+    "7 pages show an answer date older than 3 days",
+    "duplicate titles: Star Wars Unlimited Booster Box Prices | SWUCompare"
+  ],
+  "geoScore": 75,
+  "geoNotes": [
+    "9 of 17 pages have no question heading or FAQ to quote",
+    "3 of 3 product answer lines don't name the store (\"$X at Store\")"
+  ],
+  "agentLinks": {
+    "total": 0,
+    "tagged": 0,
+    "pct": null
+  }
+}

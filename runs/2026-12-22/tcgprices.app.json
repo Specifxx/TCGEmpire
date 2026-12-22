@@ -1,0 +1,1467 @@
+{
+  "origin": "https://tcgprices.app",
+  "at": "2026-12-22T22:05:50.777Z",
+  "home": {
+    "status": 200,
+    "final": "https://tcgprices.app/",
+    "chain": []
+  },
+  "robots": {
+    "status": 200,
+    "sitemaps": [
+      "https://tcgprices.app/sitemap.xml",
+      "https://tcgprices.app/sitemap-index.xml",
+      "https://tcgprices.app/singles/sitemap.xml"
+    ]
+  },
+  "reach": {
+    "browser": 200,
+    "GPTBot": 200,
+    "OAI-SearchBot": 200,
+    "ChatGPT-User": 200,
+    "ClaudeBot": 200,
+    "Claude-SearchBot": 200,
+    "PerplexityBot": 200,
+    "Perplexity-User": 200,
+    "Googlebot": 200,
+    "bingbot": 200,
+    "Applebot-Extended": 200,
+    "meta-externalagent": 200,
+    "DuckAssistBot": 200
+  },
+  "llms": {
+    "status": 200,
+    "type": "text/plain; charset=utf-8",
+    "kb": 17,
+    "links": 91
+  },
+  "llmsFull": 404,
+  "alias": {
+    "host": "tcgprices-sand.vercel.app",
+    "status": 308,
+    "location": "https://tcgprices.app/"
+  },
+  "entity": {
+    "about": 200,
+    "contact": 200
+  },
+  "geoSite": {
+    "methodology": 200,
+    "pricesJson": 200,
+    "vsPages": 10
+  },
+  "sitemap": {
+    "urls": 2577,
+    "files": 34,
+    "status": {},
+    "groups": {
+      "/card": 1161,
+      "/singles": 379,
+      "/sets": 321,
+      "/stores": 218,
+      "/tools": 204,
+      "/games": 186,
+      "/preorders": 50,
+      "/blog": 26,
+      "/sealed": 12,
+      "/data": 4,
+      "/the-spread": 2,
+      "/": 1,
+      "/compare-trading-card-game-prices": 1,
+      "/drops": 1,
+      "/movers": 1,
+      "/black-friday": 1,
+      "/cyber-monday": 1,
+      "/boxing-day": 1,
+      "/january-sales": 1,
+      "/daily": 1,
+      "/about": 1,
+      "/methodology": 1,
+      "/booster-box-index": 1,
+      "/list-your-store": 1,
+      "/advertise": 1
+    }
+  },
+  "robotsBlocked": {
+    "meta-externalagent": [
+      "/singles/pokemon/majestic-dawn",
+      "/singles/pokemon-japan/s10d-time-gazer"
+    ]
+  },
+  "pages": [
+    {
+      "url": "https://tcgprices.app/",
+      "final": "https://tcgprices.app/",
+      "title": "TCG Booster Box Prices — Compare 1373 Stores | TCG Prices",
+      "description": "Compare booster box, case, pack, deck and pre-order prices for Magic, Pokémon, One Piece and 27 more across TCGplayer, eBay and 1373 online stores. Cheapest in-stock first, in your currency.",
+      "canonical": "https://tcgprices.app",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "TCG Booster Box Prices",
+      "kb": 281,
+      "mainStartsAtKb": 29,
+      "textChars": 5703,
+      "priceInHtml": true,
+      "answer": "Cheapest in US stores, checked by TCG Prices on 22 December 2026 : MTG Star Trek Play Booster Display US$104.95 , Pokémon Delta Reign Booster Box US$149.99 , One Piece The Dominance of God (OP18) Booster Box US$149.99 .",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "WebSite",
+        "ItemList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": "TCG Prices",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/card/stardust-trails-booster-box",
+      "final": "https://tcgprices.app/card/stardust-trails-booster-box",
+      "title": "Gundam Stardust Trails Booster Box (GD06) Price | TCG Prices",
+      "description": "Gundam Stardust Trails Booster Box (GD06). In stock from US$69.99 at wolcow gaming. TCGplayer market US$79.44.",
+      "canonical": "https://tcgprices.app/card/stardust-trails-booster-box",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Stardust Trails Booster Box price",
+      "kb": 415,
+      "mainStartsAtKb": 29,
+      "textChars": 7403,
+      "priceInHtml": true,
+      "answer": " lowest price Now $69.99 Low $69.99 High $105.99 ▼ 33.3 % 7D 30D All Cheapest US listing TCGplayer market Product facts Set Stardust Trails TCGplayer ID 710652 Type Booster Box Where to buy it now: 129 stores in stock Pr",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/card/25th-anniversary-tin-dueling-mirrors",
+      "final": "https://tcgprices.app/card/25th-anniversary-tin-dueling-mirrors",
+      "title": "Yu-Gi-Oh! 25th Anniversary Tin: Dueling Mirrors (MP24) Price",
+      "description": "Yu-Gi-Oh! 25th Anniversary Tin: Dueling Mirrors (MP24). In stock from US$34.99 at Time Travelers Online. TCGplayer market US$34.62.",
+      "canonical": "https://tcgprices.app/card/25th-anniversary-tin-dueling-mirrors",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "25th Anniversary Tin: Dueling Mirrors price",
+      "kb": 299,
+      "mainStartsAtKb": 29,
+      "textChars": 4795,
+      "priceInHtml": true,
+      "answer": " lowest price Now $34.99 Low $19.55 High $39.99 ▲ 52.1 % 7D 30D All Cheapest US listing TCGplayer market Product facts Set 25th Anniversary Tin: Dueling Mirrors UPC barcode 083717865063 TCGplayer ID 544442 Type Tin Where",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/card/dz-ps01-premium-deckset-jewel-knight",
+      "final": "https://tcgprices.app/card/dz-ps01-premium-deckset-jewel-knight",
+      "title": "Vanguard DZ-PS01: Premium Deckset “Jewel Knight” Price",
+      "description": "Vanguard DZ-PS01: Premium Deckset “Jewel Knight”. In stock from US$64.99 at Impact Gaming Center. TCGplayer market US$61.96.",
+      "canonical": "https://tcgprices.app/card/dz-ps01-premium-deckset-jewel-knight",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "DZ-PS01: Premium Deckset “Jewel Knight” price",
+      "kb": 247,
+      "mainStartsAtKb": 29,
+      "textChars": 3615,
+      "priceInHtml": true,
+      "answer": " lowest price Now $64.99 Low $55.00 High $64.99 7D 30D All Cheapest US listing TCGplayer market Product facts Set DZ-PS01: Premium Deckset “Jewel Knight” TCGplayer ID 542973 Type Collection Where to buy it now: 4 stores ",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/singles",
+      "final": "https://tcgprices.app/singles",
+      "title": "Single Card Prices for Every Trading Card Game | TCG Prices",
+      "description": "What is a single card worth? TCGplayer market prices per printing, price history and the week's biggest movers for every trading card game, updated daily.",
+      "canonical": "https://tcgprices.app/singles",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Single card prices for every game",
+      "kb": 217,
+      "mainStartsAtKb": 28,
+      "textChars": 2730,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/singles/pokemon/majestic-dawn",
+      "final": "https://tcgprices.app/singles/pokemon/majestic-dawn",
+      "title": "Majestic Dawn Card Prices (Pokémon) | TCG Prices",
+      "description": "Prices for all 100 cards in Pokémon Majestic Dawn, from Glaceon LV.X at US$537.50. TCGplayer market prices, updated daily.",
+      "canonical": "https://tcgprices.app/singles/pokemon/majestic-dawn",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Majestic Dawn card prices",
+      "kb": 377,
+      "mainStartsAtKb": 29,
+      "textChars": 5326,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/singles/pokemon-japan/s10d-time-gazer",
+      "final": "https://tcgprices.app/singles/pokemon-japan/s10d-time-gazer",
+      "title": "S10D: Time Gazer Card Prices (Pokémon Japan) | TCG Prices",
+      "description": "Prices for all 88 cards in Pokémon Japan S10D: Time Gazer, from Machamp V at US$98.95. TCGplayer market prices, updated daily.",
+      "canonical": "https://tcgprices.app/singles/pokemon-japan/s10d-time-gazer",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "S10D: Time Gazer card prices",
+      "kb": 366,
+      "mainStartsAtKb": 29,
+      "textChars": 5488,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/sets",
+      "final": "https://tcgprices.app/sets",
+      "title": "TCG Sets in Order — Booster Box & Sealed Prices | TCG Prices",
+      "description": "Every trading card game set with sealed product, in release order, newest first: each set's booster boxes, packs, tins and decks compared across stores.",
+      "canonical": "https://tcgprices.app/sets",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "TCG sets in order",
+      "kb": 1506,
+      "mainStartsAtKb": 29,
+      "textChars": 78370,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": -107,
+      "ldTypes": [
+        "ItemList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/sets/the-chronicles-deck-spirit-charmers-all-foil-edition",
+      "final": "https://tcgprices.app/sets/the-chronicles-deck-spirit-charmers-all-foil-edition",
+      "title": "THE CHRONICLES DECK: Spirit Charmers (All-Foil Edition) Prices",
+      "description": "Yu-Gi-Oh! THE CHRONICLES DECK: Spirit Charmers (All-Foil Edition) (CH02) booster box, pack and sealed prices. Compare 2 sealed products by store and country, with TCGplayer market prices and availability.",
+      "canonical": "https://tcgprices.app/sets/the-chronicles-deck-spirit-charmers-all-foil-edition",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Yu-Gi-Oh! THE CHRONICLES DECK: Spirit Charmers (All-Foil Edition) booster box & sealed prices",
+      "kb": 194,
+      "mainStartsAtKb": 28,
+      "textChars": 2179,
+      "priceInHtml": true,
+      "answer": " 67 stores $9.97 market View deals THE CHRONICLES DECK: Spirit Charmers (All-Foil Edition) prices at a glance THE CHRONICLES DECK: Spirit Charmers (All-Foil Edition) came out on 23 Jan 2026, 11 months ago.",
+      "answerAge": 334,
+      "ldTypes": [
+        "ItemList",
+        "ListItem",
+        "BreadcrumbList"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/sets/phantom-nightmare",
+      "final": "https://tcgprices.app/sets/phantom-nightmare",
+      "title": "Yu-Gi-Oh! Phantom Nightmare (PHNI) Booster Box Prices",
+      "description": "Yu-Gi-Oh! Phantom Nightmare (PHNI) booster box, pack and sealed prices. Compare 2 sealed products by store and country, with TCGplayer market prices and availability.",
+      "canonical": "https://tcgprices.app/sets/phantom-nightmare",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Yu-Gi-Oh! Phantom Nightmare booster box & sealed prices",
+      "kb": 190,
+      "mainStartsAtKb": 28,
+      "textChars": 1936,
+      "priceInHtml": true,
+      "answer": " 5 stores $2.80 market View deals Phantom Nightmare prices at a glance Phantom Nightmare came out on 9 Feb 2024, 2.9 years ago.",
+      "answerAge": 1048,
+      "ldTypes": [
+        "ItemList",
+        "ListItem",
+        "BreadcrumbList"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/stores",
+      "final": "https://tcgprices.app/stores",
+      "title": "TCG stores we compare | TCG Prices",
+      "description": "Every online trading card game store TCG Prices compares, by country.",
+      "canonical": "https://tcgprices.app/stores",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "TCG stores we compare",
+      "kb": 1002,
+      "mainStartsAtKb": 28,
+      "textChars": 51733,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/stores/everythinggames",
+      "final": "https://tcgprices.app/stores/everythinggames",
+      "title": "Everything Games prices compared (Canada) | TCG Prices | TCG Prices",
+      "description": "Everything Games has 156 sealed products in stock on TCG Prices today (Magic, Pokémon, Flesh and Blood), and the lowest Canada store price on 5 of them. Compare every store.",
+      "canonical": "https://tcgprices.app/stores/everythinggames",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Everything Games",
+      "kb": 163,
+      "mainStartsAtKb": 28,
+      "textChars": 1071,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/stores/northernwartable",
+      "final": "https://tcgprices.app/stores/northernwartable",
+      "title": "Northern War Table prices compared (Canada) | TCG Prices | TCG Prices",
+      "description": "Northern War Table has 123 sealed products in stock on TCG Prices today (Magic, Pokémon, One Piece), and the lowest Canada store price on 3 of them. Compare every store.",
+      "canonical": "https://tcgprices.app/stores/northernwartable",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Northern War Table",
+      "kb": 162,
+      "mainStartsAtKb": 28,
+      "textChars": 947,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/tools/deal-finder",
+      "final": "https://tcgprices.app/tools/deal-finder",
+      "title": "TCG Deal Finder — cards selling below market | TCG Prices",
+      "description": "Every in-stock trading card game card and sealed product listed below its TCGplayer market price at stores and on eBay, in the US, UK, Canada, Australia and Europe. Free, updated daily.",
+      "canonical": "https://tcgprices.app/tools/deal-finder",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "TCG Deal Finder",
+      "kb": 972,
+      "mainStartsAtKb": 29,
+      "textChars": 27883,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/tools/is-this-a-good-price/armory-deck-dr-mortimer",
+      "final": "https://tcgprices.app/tools/is-this-a-good-price/armory-deck-dr-mortimer",
+      "title": "Is it a good price? Armory Deck: Dr. Mortimer price check",
+      "description": "A good price for Armory Deck: Dr. Mortimer in the United States today is $29.99 or less, the cheapest of 19 stores with it in stock. Type any price to check it.",
+      "canonical": "https://tcgprices.app/tools/is-this-a-good-price/armory-deck-dr-mortimer",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Is this a good price for Armory Deck: Dr. Mortimer ?",
+      "kb": 276,
+      "mainStartsAtKb": 28,
+      "textChars": 6367,
+      "priceInHtml": true,
+      "answer": "Mortimer in the United States today is $29.99 or less (checked December 22, 2026) : the cheapest of the 19 stores we read with it in stock , at JWW Sports Cards & Gaming .",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/tools/is-this-a-good-price/ayakashi-triangle-booster-box",
+      "final": "https://tcgprices.app/tools/is-this-a-good-price/ayakashi-triangle-booster-box",
+      "title": "Ayakashi Triangle Booster Box: is it a good price?",
+      "description": "A good price for Ayakashi Triangle Booster Box in the United States today is $51.95 or less, the cheapest of 1 store with it in stock. Type any price to check it.",
+      "canonical": "https://tcgprices.app/tools/is-this-a-good-price/ayakashi-triangle-booster-box",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Is this a good price for Ayakashi Triangle Booster Box ?",
+      "kb": 206,
+      "mainStartsAtKb": 28,
+      "textChars": 3702,
+      "priceInHtml": true,
+      "answer": " Ayakashi Triangle A good price for Ayakashi Triangle Booster Box in the United States today is $51.95 or less (checked December 22, 2026) : the cheapest of the 1 store we read with it in stock , at Super Anime Store .",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/games",
+      "final": "https://tcgprices.app/games",
+      "title": "Card Games We Compare — 30 Trading Card Games | TCG Prices",
+      "description": "Sealed prices for 30 trading card games: Magic, Pokémon, One Piece and 27 more. Pick one for its sets, booster boxes, cases and starter decks across every store.",
+      "canonical": "https://tcgprices.app/games",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "The card games we compare",
+      "kb": 244,
+      "mainStartsAtKb": 29,
+      "textChars": 4642,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/games/riftbound/booster-box",
+      "final": "https://tcgprices.app/games/riftbound/booster-box",
+      "title": "Riftbound Booster Box Prices: All 6 Compared | TCG Prices",
+      "description": "Newest in stock in the US: Radiance - Booster Display from $84.95 at Galactic Toys & Collectibles (TCGplayer market $90.70). Prices for all 6 Riftbound booster boxes across 1,373 stores, TCGplayer and eBay, newest set first.",
+      "canonical": "https://tcgprices.app/games/riftbound/booster-box",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Riftbound booster boxes",
+      "kb": 183,
+      "mainStartsAtKb": 29,
+      "textChars": 1032,
+      "priceInHtml": true,
+      "answer": "The newest, Radiance - Booster Display, released 23 October 2026, is $90.70 on TCGplayer's market and from $84.95 at Galactic Toys & Collectibles.",
+      "answerAge": 61,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 1,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://tcgprices.app/games/weiss-schwarz/collection",
+      "final": "https://tcgprices.app/games/weiss-schwarz/collection",
+      "title": "Weiß Schwarz Collection Prices: All 10 Compared | TCG Prices",
+      "description": "Newest in stock in the US: The Eminence in Shadow Supply Set from $43.99 at cardboardfiat (TCGplayer market $46.68). Prices for all 10 Weiss Schwarz collections and gift sets across 1,373 stores, TCGplayer and eBay, newest set first.",
+      "canonical": "https://tcgprices.app/games/weiss-schwarz/collection",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Weiß Schwarz collections and gift sets",
+      "kb": 196,
+      "mainStartsAtKb": 29,
+      "textChars": 1409,
+      "priceInHtml": true,
+      "answer": "The newest, The Eminence in Shadow Supply Set, released 24 April 2026, is $46.68 on TCGplayer's market and from $43.99 at cardboardfiat.",
+      "answerAge": 243,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 1,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://tcgprices.app/preorders",
+      "final": "https://tcgprices.app/preorders",
+      "title": "TCG Pre-Orders: Every Upcoming Release Compared | TCG Prices",
+      "description": "Every upcoming trading card game release with its release date and a page comparing every store's booster box and sealed pre-order prices, cheapest first. Updated daily.",
+      "canonical": "https://tcgprices.app/preorders",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "TCG pre-orders",
+      "kb": 239,
+      "mainStartsAtKb": 29,
+      "textChars": 8551,
+      "priceInHtml": true,
+      "answer": " Persona 30th Anniversary Booster Box $58.39 on TCGplayer Compare every store → Out 15 January 2027 ",
+      "answerAge": 0,
+      "ldTypes": [
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/preorders/into-the-inkdark",
+      "final": "https://tcgprices.app/preorders/into-the-inkdark",
+      "title": "TCG Into the Inkdark Pre-Order Prices: Booster Box Compared",
+      "description": "Into the Inkdark pre-order prices: booster boxes, packs and sealed from every TCG store we track, cheapest first, in your currency. Out 5 February 2027.",
+      "canonical": "https://tcgprices.app/preorders/into-the-inkdark",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Into the Inkdark pre-order prices",
+      "kb": 321,
+      "mainStartsAtKb": 28,
+      "textChars": 5627,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "FAQPage",
+        "Question",
+        "Answer",
+        "ItemList",
+        "ListItem",
+        "BreadcrumbList"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/preorders/ignition-of-x",
+      "final": "https://tcgprices.app/preorders/ignition-of-x",
+      "title": "TCG Ignition of X Booster Box Prices: Every Store Compared",
+      "description": "Ignition of X booster box and sealed prices from every TCG store we track, in-stock first, in your currency, updated daily. Released 11 December 2026.",
+      "canonical": "https://tcgprices.app/preorders/ignition-of-x",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Ignition of X booster box prices",
+      "kb": 289,
+      "mainStartsAtKb": 28,
+      "textChars": 4544,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "FAQPage",
+        "Question",
+        "Answer",
+        "ItemList",
+        "ListItem",
+        "BreadcrumbList"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/blog",
+      "final": "https://tcgprices.app/blog",
+      "title": "TCG guides and price analysis | TCG Prices",
+      "description": "Guides to buying trading card game cards: set price guides, most valuable cards, where to buy and pre-order advice.",
+      "canonical": "https://tcgprices.app/blog",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "TCG guides",
+      "kb": 263,
+      "mainStartsAtKb": 28,
+      "textChars": 7944,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": 6,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/blog/pokemon-flowing-fists-preorder-prices",
+      "final": "https://tcgprices.app/blog/pokemon-flowing-fists-preorder-prices",
+      "title": "Pokémon Flowing Fists Pre-order Prices: Booster Box, ETB, Bundle | TCG Prices",
+      "description": "What Pokémon Mega Evolution Flowing Fists (out 6 February 2027) costs to pre-order today: booster box, Elite Trainer Box and bundle, with the cheapest store.",
+      "canonical": "https://tcgprices.app/blog/pokemon-flowing-fists-preorder-prices",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Pokémon Flowing Fists Pre-order Prices: Booster Box, ETB, Bundle",
+      "kb": 181,
+      "mainStartsAtKb": 29,
+      "textChars": 3552,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 6 February 2027",
+      "answerAge": -45,
+      "ldTypes": [
+        "Article",
+        "Organization",
+        "ImageObject",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": "TCG Prices",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/blog/pokemon-delta-reign-sealed-prices",
+      "final": "https://tcgprices.app/blog/pokemon-delta-reign-sealed-prices",
+      "title": "Pokémon Delta Reign Sealed Prices: Booster Box, ETB, Bundle | TCG Prices",
+      "description": "What every Delta Reign sealed product costs today on TCGplayer and at the cheapest store: booster box, Elite Trainer Box, bundle, blisters, cases and packs.",
+      "canonical": "https://tcgprices.app/blog/pokemon-delta-reign-sealed-prices",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Pokémon Delta Reign Sealed Prices: Booster Box, ETB, Bundle",
+      "kb": 188,
+      "mainStartsAtKb": 29,
+      "textChars": 5405,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 6 November 2026",
+      "answerAge": 47,
+      "ldTypes": [
+        "Article",
+        "Organization",
+        "ImageObject",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": "TCG Prices",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    }
+  ],
+  "dupTitles": [],
+  "homeSchema": {
+    "types": [
+      "Organization",
+      "WebSite",
+      "ItemList",
+      "ListItem",
+      "FAQPage",
+      "Question",
+      "Answer"
+    ],
+    "sameAs": true
+  },
+  "score": 74,
+  "notes": [
+    "robots blocks sampled pages for meta-externalagent (2)",
+    "9 of 24 pages carry no Product/ItemList/Article/FAQ schema",
+    "6 pages show an answer date older than 3 days"
+  ],
+  "geoScore": 75,
+  "geoNotes": [
+    "12 of 24 pages have no question heading or FAQ to quote",
+    "3 of 3 product answer lines don't name the store (\"$X at Store\")"
+  ],
+  "agentLinks": {
+    "total": 0,
+    "tagged": 0,
+    "pct": null
+  }
+}

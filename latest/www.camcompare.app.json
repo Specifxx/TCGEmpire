@@ -1,6 +1,6 @@
 {
   "origin": "https://www.camcompare.app",
-  "at": "2026-12-21T23:07:49.596Z",
+  "at": "2026-12-22T22:09:17.783Z",
   "home": {
     "status": 200,
     "final": "https://www.camcompare.app/",
@@ -49,15 +49,15 @@
     "vsPages": 596
   },
   "sitemap": {
-    "urls": 2895,
+    "urls": 2897,
     "files": 1,
     "status": {},
     "groups": {
       "/compare": 593,
-      "/*/lenses": 556,
+      "/*/lenses": 555,
       "/lenses": 532,
       "/cameras": 365,
-      "/*/cameras": 312,
+      "/*/cameras": 315,
       "/*/accessories": 117,
       "/*/brands": 104,
       "/*/mounts": 60,
@@ -127,12 +127,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Camera & lens prices, compared. Best deals first.",
-      "kb": 608,
+      "kb": 644,
       "mainStartsAtKb": 41,
-      "textChars": 11364,
+      "textChars": 11460,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Cheapest store price for a new Ricoh GR IV in the US on December 22, 2026: $1,596.95 at Focus Camera, in stock at 3 stores.",
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -144,11 +144,11 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 16,
-        "tagged": 16,
+        "total": 11,
+        "tagged": 11,
         "ebay": [
-          16,
-          16
+          11,
+          11
         ],
         "tcgplayer": [
           0,
@@ -169,7 +169,7 @@
         "orgName": "CamCompare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -184,7 +184,7 @@
       "h1Text": "Fujifilm X-T6 vs Nikon Z70",
       "kb": 140,
       "mainStartsAtKb": 39,
-      "textChars": 3617,
+      "textChars": 3764,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -236,7 +236,7 @@
       "h1Text": "Nikon Z30 vs Panasonic Lumix G100",
       "kb": 147,
       "mainStartsAtKb": 40,
-      "textChars": 3795,
+      "textChars": 3925,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -286,9 +286,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Leica Summicron-SL 35 f/2 ASPH. vs Panasonic Lumix S 40mm F2",
-      "kb": 122,
+      "kb": 121,
       "mainStartsAtKb": 40,
-      "textChars": 2025,
+      "textChars": 2141,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -338,12 +338,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Lenses",
-      "kb": 1175,
+      "kb": 1171,
       "mainStartsAtKb": 41,
-      "textChars": 45894,
+      "textChars": 45383,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Cheapest store price for a new Canon RF 16-28mm F2.8 IS STM in the UK on 22 December 2026: £749 at HDEW Cameras, in stock at 3 stores.",
+      "answerAge": 1,
       "ldTypes": [
         "ItemList",
         "ListItem"
@@ -377,38 +377,44 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
-      "url": "https://www.camcompare.app/eu/lenses",
-      "final": "https://www.camcompare.app/eu/lenses",
-      "title": "All lenses: filter by mount, focal length and aperture (EU prices) | CamCompare",
-      "description": "Lenses for every major mount, from the makers and from Sigma, Tamron, Samyang, Viltrox and more, with prices in Europe.",
-      "canonical": "https://www.camcompare.app/eu/lenses",
+      "url": "https://www.camcompare.app/uk/lenses/om-system-m-zuiko-digital-ed-12mm-f2-0",
+      "final": "https://www.camcompare.app/uk/lenses/om-system-m-zuiko-digital-ed-12mm-f2-0",
+      "title": "OM System M.Zuiko Digital ED 12mm F2.0 price UK | CamCompare",
+      "description": "OM System M.Zuiko Digital ED 12mm F2.0 price in the UK: new from £349 at 2 stores. 12mm f/2 micro four thirds lens for Micro Four Thirds.",
+      "canonical": "https://www.camcompare.app/uk/lenses/om-system-m-zuiko-digital-ed-12mm-f2-0",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Lenses",
-      "kb": 1161,
-      "mainStartsAtKb": 43,
-      "textChars": 43239,
+      "h1Text": "OM System M.Zuiko Digital ED 12mm F2.0",
+      "kb": 328,
+      "mainStartsAtKb": 39,
+      "textChars": 8748,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
       "ldTypes": [
-        "ItemList",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "Offer",
+        "Organization",
+        "WebSite",
+        "BreadcrumbList",
         "ListItem"
       ],
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 0,
-        "tagged": 0,
+        "total": 6,
+        "tagged": 6,
         "ebay": [
-          0,
-          0
+          6,
+          6
         ],
         "tcgplayer": [
           0,
@@ -423,10 +429,10 @@
       "geo": {
         "qHeads": 0,
         "faq": false,
-        "freshLd": false,
+        "freshLd": true,
         "metaDesc": true,
         "siteName": "CamCompare",
-        "orgName": null,
+        "orgName": "HDEW Cameras",
         "orgLogo": false,
         "dataset": false,
         "answerNamesStore": false
@@ -442,11 +448,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Panasonic Leica DG Vario-Summilux 25-50mm F1.7 ASPH.",
-      "kb": 311,
+      "kb": 310,
       "mainStartsAtKb": 40,
-      "textChars": 8568,
+      "textChars": 8559,
       "priceInHtml": true,
-      "answer": " New A$2,188 as of 2026-12-21 22:21 UTC Buy on Amazon → at Amazon.com.au Paid link All 6 New 5 Used & second-hand 1 Digidirect Best price i New ",
+      "answer": " New A$2,188 as of 2026-12-22 20:36 UTC Buy on Amazon → at Amazon.com.au Paid link All 6 New 5 Used & second-hand 1 Digidirect Best price i New ",
       "answerAge": 1,
       "ldTypes": [
         "Product",
@@ -500,12 +506,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Lenses",
-      "kb": 1199,
+      "kb": 1196,
       "mainStartsAtKb": 42,
-      "textChars": 52271,
+      "textChars": 51943,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Cheapest store price for a new Sony FE 24-70mm F2.8 GM II in the US on December 22, 2026: $2,348 at Abt, in stock at 9 stores.",
+      "answerAge": 1,
       "ldTypes": [
         "ItemList",
         "ListItem"
@@ -539,7 +545,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -552,9 +558,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Sigma 16-28mm F2.8 DG DN | Contemporary",
-      "kb": 383,
+      "kb": 382,
       "mainStartsAtKb": 40,
-      "textChars": 10049,
+      "textChars": 10011,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -610,9 +616,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Sony FE 400mm F2.8 GM OSS",
-      "kb": 331,
+      "kb": 330,
       "mainStartsAtKb": 39,
-      "textChars": 8314,
+      "textChars": 8302,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -668,12 +674,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Cameras",
-      "kb": 973,
+      "kb": 970,
       "mainStartsAtKb": 42,
-      "textChars": 37931,
+      "textChars": 37716,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Cheapest store price for a new Ricoh GR IV in the US on December 22, 2026: $1,596.95 at Focus Camera, in stock at 3 stores.",
+      "answerAge": 1,
       "ldTypes": [
         "ItemList",
         "ListItem"
@@ -707,22 +713,22 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
       "url": "https://www.camcompare.app/cameras/fujifilm-x-s20",
       "final": "https://www.camcompare.app/cameras/fujifilm-x-s20",
-      "title": "Fujifilm X-S20 price 2026: from $975, 5 stores | CamCompare",
-      "description": "Fujifilm X-S20 price in the US: new from $975 at 5 stores, used from $1,080. 26.1 MP aps-c mirrorless, announced 2023. Specs and price history.",
+      "title": "Fujifilm X-S20 price 2026: from $1,328.99 | CamCompare",
+      "description": "Fujifilm X-S20 price in the US: new from $1,328.99 at 3 stores, used from $1,080. 26.1 MP aps-c mirrorless, announced 2023. Specs and price history.",
       "canonical": "https://www.camcompare.app/cameras/fujifilm-x-s20",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Fujifilm X-S20",
-      "kb": 489,
+      "kb": 479,
       "mainStartsAtKb": 39,
-      "textChars": 15309,
+      "textChars": 15082,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -740,11 +746,11 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 10,
-        "tagged": 10,
+        "total": 11,
+        "tagged": 11,
         "ebay": [
-          10,
-          10
+          11,
+          11
         ],
         "tcgplayer": [
           0,
@@ -762,7 +768,7 @@
         "freshLd": true,
         "metaDesc": true,
         "siteName": "CamCompare",
-        "orgName": "Camera West",
+        "orgName": "thepixelhub",
         "orgLogo": false,
         "dataset": false,
         "answerNamesStore": false
@@ -772,15 +778,15 @@
       "url": "https://www.camcompare.app/cameras/fujifilm-x-t3",
       "final": "https://www.camcompare.app/cameras/fujifilm-x-t3",
       "title": "Fujifilm X-T3 price 2026: used from $599 | CamCompare",
-      "description": "Fujifilm X-T3 price in the US: used from $599 at 3 stores. 26.1 MP aps-c mirrorless, announced 2018. Full specs, price history and side-by-side comparisons.",
+      "description": "Fujifilm X-T3 price in the US: used from $599 at 2 stores. 26.1 MP aps-c mirrorless, announced 2018. Full specs, price history and side-by-side comparisons.",
       "canonical": "https://www.camcompare.app/cameras/fujifilm-x-t3",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Fujifilm X-T3",
-      "kb": 462,
+      "kb": 453,
       "mainStartsAtKb": 39,
-      "textChars": 14240,
+      "textChars": 14033,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -836,12 +842,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Cameras",
-      "kb": 954,
+      "kb": 953,
       "mainStartsAtKb": 41,
-      "textChars": 32603,
+      "textChars": 32520,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Cheapest store price for a new Fujifilm X100VI in the UK on 22 December 2026: £1,749 at Harrison Cameras, in stock at 2 stores.",
+      "answerAge": 1,
       "ldTypes": [
         "ItemList",
         "ListItem"
@@ -875,22 +881,22 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
-      "url": "https://www.camcompare.app/eu/cameras/type/medium-format",
-      "final": "https://www.camcompare.app/eu/cameras/type/medium-format",
-      "title": "Medium-format cameras: 6 models from €6,899 (EU prices) | CamCompare",
-      "description": "6 medium-format cameras with today's new and used prices at the stores we track in Europe, cheapest first. Cameras with a sensor larger than full frame, for studio, landscape and high-resolution work.",
-      "canonical": "https://www.camcompare.app/eu/cameras/type/medium-format",
+      "url": "https://www.camcompare.app/eu/cameras/type/mirrorless",
+      "final": "https://www.camcompare.app/eu/cameras/type/mirrorless",
+      "title": "Mirrorless cameras: 55 models from €505.99 (EU prices) | CamCompare",
+      "description": "55 mirrorless cameras with today's new and used prices at the stores we track in Europe, cheapest first. Interchangeable-lens cameras with no mirror box: the type most new systems are built on.",
+      "canonical": "https://www.camcompare.app/eu/cameras/type/mirrorless",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Medium-format cameras : prices at Europe stores",
-      "kb": 130,
+      "h1Text": "Mirrorless cameras : prices at Europe stores",
+      "kb": 340,
       "mainStartsAtKb": 43,
-      "textChars": 790,
+      "textChars": 6556,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -931,18 +937,18 @@
       }
     },
     {
-      "url": "https://www.camcompare.app/au/cameras/blackmagic-cinema-camera-6k",
-      "final": "https://www.camcompare.app/au/cameras/blackmagic-cinema-camera-6k",
-      "title": "Blackmagic Cinema Camera 6K price AU | CamCompare",
-      "description": "Blackmagic Cinema Camera 6K price in Australia: new from A$2,485 at 2 stores. 24.4 MP full frame cinema camera, announced 2023. Specs and price history.",
-      "canonical": "https://www.camcompare.app/au/cameras/blackmagic-cinema-camera-6k",
+      "url": "https://www.camcompare.app/au/cameras/nikon-zf",
+      "final": "https://www.camcompare.app/au/cameras/nikon-zf",
+      "title": "Nikon Zf price in Australia: from A$2,362.46 | CamCompare",
+      "description": "Nikon Zf price in Australia: new from A$2,362.46 at 5 stores, used from A$2,275. 24.5 MP full frame mirrorless, announced 2023. Specs and price history.",
+      "canonical": "https://www.camcompare.app/au/cameras/nikon-zf",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Blackmagic Cinema Camera 6K",
-      "kb": 410,
+      "h1Text": "Nikon Zf",
+      "kb": 517,
       "mainStartsAtKb": 40,
-      "textChars": 11952,
+      "textChars": 15625,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -960,11 +966,11 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 7,
-        "tagged": 7,
+        "total": 9,
+        "tagged": 9,
         "ebay": [
-          7,
-          7
+          9,
+          9
         ],
         "tcgplayer": [
           0,
@@ -982,7 +988,7 @@
         "freshLd": true,
         "metaDesc": true,
         "siteName": "CamCompare",
-        "orgName": "Camera Electronic",
+        "orgName": "Digidirect",
         "orgLogo": false,
         "dataset": false,
         "answerNamesStore": false
@@ -1000,9 +1006,9 @@
       "h1Text": "Camera accessories in United Kingdom",
       "kb": 128,
       "mainStartsAtKb": 39,
-      "textChars": 2760,
+      "textChars": 2748,
       "priceInHtml": true,
-      "answer": "(price and date near the top, not in one sentence) 21 Dec 2026",
+      "answer": "(price and date near the top, not in one sentence) 22 Dec 2026",
       "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
@@ -1047,11 +1053,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Camera accessories in Australia",
-      "kb": 130,
+      "kb": 129,
       "mainStartsAtKb": 41,
-      "textChars": 2987,
+      "textChars": 2971,
       "priceInHtml": true,
-      "answer": "(price and date near the top, not in one sentence) 21 Dec 2026",
+      "answer": "(price and date near the top, not in one sentence) 22 Dec 2026",
       "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
@@ -1090,15 +1096,15 @@
       "url": "https://www.camcompare.app/au/accessories/bags",
       "final": "https://www.camcompare.app/au/accessories/bags",
       "title": "Bag price comparison Australia | CamCompare",
-      "description": "437 bags & cases listings at camera shops in Australia, cheapest first. Filter by brand and the camera it fits.",
+      "description": "433 bags & cases listings at camera shops in Australia, cheapest first. Filter by brand and the camera it fits.",
       "canonical": "https://www.camcompare.app/au/accessories/bags",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Bags & cases in Australia",
-      "kb": 570,
+      "kb": 567,
       "mainStartsAtKb": 40,
-      "textChars": 16053,
+      "textChars": 16303,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1148,9 +1154,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Brands",
-      "kb": 111,
+      "kb": 110,
       "mainStartsAtKb": 40,
-      "textChars": 581,
+      "textChars": 572,
       "priceInHtml": false,
       "answer": null,
       "answerAge": null,
@@ -1197,12 +1203,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Laowa",
-      "kb": 422,
+      "kb": 421,
       "mainStartsAtKb": 42,
-      "textChars": 8781,
+      "textChars": 8884,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " A used Laowa 85mm f/5.6 2X Ultra Macro APO typically costs €396.19 in Europe (asking prices, 22 December 2026).",
+      "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -1251,10 +1257,10 @@
       "h1Text": "Samyang",
       "kb": 144,
       "mainStartsAtKb": 42,
-      "textChars": 1429,
+      "textChars": 1537,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Cheapest store price for a used Samyang AF 14mm F2.8 FE in Australia on 22 December 2026: A$699.95 at Ted's Cameras.",
+      "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -1288,7 +1294,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -1301,9 +1307,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Camera systems",
-      "kb": 106,
+      "kb": 105,
       "mainStartsAtKb": 40,
-      "textChars": 816,
+      "textChars": 807,
       "priceInHtml": false,
       "answer": null,
       "answerAge": null,
@@ -1350,12 +1356,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Nikon Z",
-      "kb": 560,
+      "kb": 558,
       "mainStartsAtKb": 42,
-      "textChars": 12827,
+      "textChars": 12812,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " A used Nikon ZR typically costs €2,024.52 in Europe (asking prices, 22 December 2026).",
+      "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -1402,12 +1408,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Micro Four Thirds",
-      "kb": 536,
+      "kb": 535,
       "mainStartsAtKb": 42,
-      "textChars": 13696,
+      "textChars": 13830,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Cheapest store price for a new OM System OM-3 body in Australia on 22 December 2026: A$2,368.98 at Digidirect, in stock at 5 stores.",
+      "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -1441,7 +1447,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     }
   ],
@@ -1460,19 +1466,19 @@
   "notes": [
     "home schema has no sameAs",
     "13 of 24 pages carry no Product/ItemList/Article/FAQ schema",
-    "5 of 6 product pages lack a dated price sentence under the h1"
+    "6 of 7 product pages lack a dated price sentence under the h1"
   ],
   "geoScore": 53,
   "geoNotes": [
     "21 of 24 pages have no question heading or FAQ to quote",
-    "6 of 6 product pages have no FAQPage",
-    "6 of 6 product answer lines don't name the store (\"$X at Store\")",
+    "7 of 7 product pages have no FAQPage",
+    "7 of 7 product answer lines don't name the store (\"$X at Store\")",
     "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)",
     "no open data (/prices.json or Dataset schema)"
   ],
   "agentLinks": {
-    "total": 70,
-    "tagged": 70,
+    "total": 74,
+    "tagged": 74,
     "pct": 100
   }
 }

@@ -1,0 +1,1275 @@
+{
+  "origin": "https://scentcompare.app",
+  "at": "2026-12-22T22:09:02.464Z",
+  "home": {
+    "status": 200,
+    "final": "https://scentcompare.app/",
+    "chain": []
+  },
+  "robots": {
+    "status": 200,
+    "sitemaps": [
+      "https://scentcompare.app/sitemap.xml"
+    ]
+  },
+  "reach": {
+    "browser": 200,
+    "GPTBot": 200,
+    "OAI-SearchBot": 200,
+    "ChatGPT-User": 200,
+    "ClaudeBot": 200,
+    "Claude-SearchBot": 200,
+    "PerplexityBot": 200,
+    "Perplexity-User": 200,
+    "Googlebot": 200,
+    "bingbot": 200,
+    "Applebot-Extended": 200,
+    "meta-externalagent": 200,
+    "DuckAssistBot": 200
+  },
+  "llms": {
+    "status": 200,
+    "type": "text/plain; charset=utf-8",
+    "kb": 12,
+    "links": 80
+  },
+  "llmsFull": 404,
+  "alias": {
+    "host": "scentcompare-pi.vercel.app",
+    "status": 308,
+    "location": "https://scentcompare.app/"
+  },
+  "entity": {
+    "about": 200,
+    "contact": 200
+  },
+  "geoSite": {
+    "methodology": 200,
+    "pricesJson": 404,
+    "vsPages": 3
+  },
+  "sitemap": {
+    "urls": 566,
+    "files": 3,
+    "status": {},
+    "groups": {
+      "/product": 300,
+      "/notes": 108,
+      "/brands": 57,
+      "/smells-like": 41,
+      "/blog": 16,
+      "/guides": 13,
+      "/codes": 5,
+      "/": 1,
+      "/women": 1,
+      "/men": 1,
+      "/unisex": 1,
+      "/sets": 1,
+      "/minis": 1,
+      "/body": 1,
+      "/other": 1,
+      "/compare-perfume-prices": 1,
+      "/popular": 1,
+      "/deals": 1,
+      "/black-friday": 1,
+      "/cyber-monday": 1,
+      "/boxing-day": 1,
+      "/january-sales": 1,
+      "/basket": 1,
+      "/new": 1,
+      "/stores": 1,
+      "/widgets": 1,
+      "/price-report": 1,
+      "/is-this-a-good-price": 1,
+      "/about": 1,
+      "/creators": 1,
+      "/contact": 1,
+      "/how-we-pick-stores": 1,
+      "/list-your-store": 1
+    }
+  },
+  "robotsBlocked": {},
+  "pages": [
+    {
+      "url": "https://scentcompare.app/",
+      "final": "https://scentcompare.app/",
+      "title": "Perfume Price Comparison: Fragrance Stores | ScentCompare",
+      "description": "Compare perfume and cologne prices across real fragrance stores in the US, UK, Canada, Australia, New Zealand and Europe, matched by the barcode on the box.",
+      "canonical": "https://scentcompare.app",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Smell expensive. Pay less.",
+      "kb": 399,
+      "mainStartsAtKb": 27,
+      "textChars": 20816,
+      "priceInHtml": true,
+      "answer": " Cheapest Creed Aventus (50ml) in US stores on 21 December 2026: US$284.00 at Fragrance Market.",
+      "answerAge": 2,
+      "ldTypes": [
+        "Organization",
+        "WebSite",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "ScentCompare",
+        "orgName": "ScentCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://scentcompare.app/product/creed-aventus-50ml",
+      "final": "https://scentcompare.app/product/creed-aventus-50ml",
+      "title": "Creed Aventus (50ml) price: compare 39 stores | ScentCompare",
+      "description": "Creed Aventus (50ml) smells like pineapple + lemon + jasmine. Compare 39 fragrance stores, from US$284.00 in the US and £199.99 in the UK, updated daily.",
+      "canonical": "https://scentcompare.app/product/creed-aventus-50ml",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Creed Aventus (50ml)",
+      "kb": 371,
+      "mainStartsAtKb": 28,
+      "textChars": 16612,
+      "priceInHtml": true,
+      "answer": " Men's cologne 50ml Barcode 3508440505118 Cheapest in-stock store price for Creed Aventus (50ml) in the US (checked 21 December 2026) : US$284.00 at Fragrance Market , 16 store s compared.",
+      "answerAge": 2,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 14,
+        "tagged": 14,
+        "ebay": [
+          9,
+          9
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          5,
+          5
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://scentcompare.app/product/parfums-de-marly-delina-75ml",
+      "final": "https://scentcompare.app/product/parfums-de-marly-delina-75ml",
+      "title": "Parfums de Marly Delina (75ml) price | ScentCompare",
+      "description": "Parfums de Marly Delina (75ml) smells like lychee + rose + vanilla. Compare 33 fragrance stores, from US$229.99 in the US and £224.99 in the UK, updated daily.",
+      "canonical": "https://scentcompare.app/product/parfums-de-marly-delina-75ml",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Parfums de Marly Delina (75ml)",
+      "kb": 388,
+      "mainStartsAtKb": 27,
+      "textChars": 18366,
+      "priceInHtml": true,
+      "answer": " 75ml Cheapest in-stock store price for Parfums de Marly Delina (75ml) in the US (checked 21 December 2026) : US$229.99 at Olfactory Factory , 9 store s compared.",
+      "answerAge": 2,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 13,
+        "tagged": 13,
+        "ebay": [
+          8,
+          8
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          5,
+          5
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://scentcompare.app/product/xerjoff-erba-pura-eau-de-parfum-50-ml-1-7-oz",
+      "final": "https://scentcompare.app/product/xerjoff-erba-pura-eau-de-parfum-50-ml-1-7-oz",
+      "title": "Xerjoff Erba Pura Eau de Parfum (50ml) price | ScentCompare",
+      "description": "Xerjoff Erba Pura Eau de Parfum (50ml) smells like lemon + vanilla + musk. Compare 23 fragrance stores, from US$122.63 in the US, updated daily.",
+      "canonical": "https://scentcompare.app/product/xerjoff-erba-pura-eau-de-parfum-50-ml-1-7-oz",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Xerjoff Erba Pura Eau de Parfum (50ml)",
+      "kb": 346,
+      "mainStartsAtKb": 28,
+      "textChars": 17062,
+      "priceInHtml": true,
+      "answer": " Unisex fragrance 50ml Barcode 8054320902591 Other sizes and shades 50ml 100ml Cheapest in-stock store price for Xerjoff Erba Pura Eau de Parfum (50ml) in the US (checked 21 December 2026) : US$149.99 at Triple Traders ,",
+      "answerAge": 2,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 12,
+        "tagged": 12,
+        "ebay": [
+          7,
+          7
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          5,
+          5
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://scentcompare.app/notes",
+      "final": "https://scentcompare.app/notes",
+      "title": "Shop perfume by scent note: vanilla, rose, oud and more | ScentCompare",
+      "description": "Find a perfume by what it smells like: vanilla, rose, oud, lavender, citrus and every other note stores list, each with its fragrances' prices compared across stores.",
+      "canonical": "https://scentcompare.app/notes",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Shop perfume by scent note",
+      "kb": 136,
+      "mainStartsAtKb": 28,
+      "textChars": 1358,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "ScentCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://scentcompare.app/notes/green-leaves",
+      "final": "https://scentcompare.app/notes/green-leaves",
+      "title": "Green leaves perfumes and colognes | ScentCompare",
+      "description": "57 perfumes that list green leaves in their notes, with every store's price compared side by side.",
+      "canonical": "https://scentcompare.app/notes/green-leaves",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Perfumes with green leaves",
+      "kb": 138,
+      "mainStartsAtKb": 27,
+      "textChars": 7203,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "ScentCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://scentcompare.app/notes/lychee",
+      "final": "https://scentcompare.app/notes/lychee",
+      "title": "Perfumes with lychee notes: compare prices | ScentCompare",
+      "description": "22 perfumes that list lychee in their notes, with every store's price compared side by side.",
+      "canonical": "https://scentcompare.app/notes/lychee",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Perfumes with lychee",
+      "kb": 117,
+      "mainStartsAtKb": 27,
+      "textChars": 4277,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "ScentCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://scentcompare.app/brands",
+      "final": "https://scentcompare.app/brands",
+      "title": "Perfume brands: compare prices by brand | ScentCompare",
+      "description": "Every perfume and fragrance brand ScentCompare compares, A to Z, with how many of its products are priced across stores today.",
+      "canonical": "https://scentcompare.app/brands",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Perfume brands",
+      "kb": 116,
+      "mainStartsAtKb": 27,
+      "textChars": 1365,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "ScentCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://scentcompare.app/brands/hugo-boss",
+      "final": "https://scentcompare.app/brands/hugo-boss",
+      "title": "Hugo Boss perfume prices compared | ScentCompare",
+      "description": "Compare Hugo Boss perfume prices across 68 fragrance stores in the US, UK, Canada, Australia, NZ and Europe. 10 products, matched by barcode.",
+      "canonical": "https://scentcompare.app/brands/hugo-boss",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Hugo Boss prices",
+      "kb": 105,
+      "mainStartsAtKb": 28,
+      "textChars": 3477,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 21 December 2026",
+      "answerAge": 2,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "ScentCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://scentcompare.app/brands/estee-lauder",
+      "final": "https://scentcompare.app/brands/estee-lauder",
+      "title": "Estée Lauder perfume prices compared | ScentCompare",
+      "description": "Compare Estée Lauder perfume prices across 51 fragrance stores in the US, UK, Canada, Australia, NZ and Europe. 5 products, matched by barcode.",
+      "canonical": "https://scentcompare.app/brands/estee-lauder",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Estée Lauder prices",
+      "kb": 97,
+      "mainStartsAtKb": 28,
+      "textChars": 2511,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 21 December 2026",
+      "answerAge": 2,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "ScentCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://scentcompare.app/smells-like",
+      "final": "https://scentcompare.app/smells-like",
+      "title": "Smells like, costs less: real perfumes with the same notes for less | ScentCompare",
+      "description": "Pick a perfume you love and see real fragrances from other houses with the most notes in common that cost less per ml. Never dupes or clones; every price compared across stores.",
+      "canonical": "https://scentcompare.app/smells-like",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Love a perfume? Find the same notes for less",
+      "kb": 145,
+      "mainStartsAtKb": 28,
+      "textChars": 4146,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "ScentCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://scentcompare.app/smells-like/carolina-herrera-good-girl-blush-edp",
+      "final": "https://scentcompare.app/smells-like/carolina-herrera-good-girl-blush-edp",
+      "title": "Smells like Carolina Herrera Good Girl Blush edp? 3 real perfumes that cost less | ScentCompare",
+      "description": "3 perfumes from other houses whose notes overlap most with Carolina Herrera Good Girl Blush edp and cost less per ml, with every store's price compared. Real bottles with their own barcodes, never dupes or clones.",
+      "canonical": "https://scentcompare.app/smells-like/carolina-herrera-good-girl-blush-edp",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Love Good Girl Blush edp? The same notes for less",
+      "kb": 107,
+      "mainStartsAtKb": 28,
+      "textChars": 2712,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "ScentCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://scentcompare.app/smells-like/montblanc-legend-eau-de-toilette",
+      "final": "https://scentcompare.app/smells-like/montblanc-legend-eau-de-toilette",
+      "title": "Smells like Montblanc Legend Eau de toilette? 10 real perfumes that cost less | ScentCompare",
+      "description": "10 perfumes from other houses whose notes overlap most with Montblanc Legend Eau de toilette and cost less per ml, with every store's price compared. Real bottles with their own barcodes, never dupes or clones.",
+      "canonical": "https://scentcompare.app/smells-like/montblanc-legend-eau-de-toilette",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Love Legend Eau de toilette? The same notes for less",
+      "kb": 126,
+      "mainStartsAtKb": 28,
+      "textChars": 5784,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "ScentCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://scentcompare.app/blog",
+      "final": "https://scentcompare.app/blog",
+      "title": "Fragrance price blog | ScentCompare",
+      "description": "Perfume prices, read closely: brand stores against fragrance shops, men's and women's bestsellers, gift sets and the biggest price gaps, from today's prices.",
+      "canonical": "https://scentcompare.app/blog",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "The fragrance price blog",
+      "kb": 134,
+      "mainStartsAtKb": 28,
+      "textChars": 4143,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": 16,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 1,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "ScentCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://scentcompare.app/blog/body-mists-vs-perfume",
+      "final": "https://scentcompare.app/blog/body-mists-vs-perfume",
+      "title": "Body mist or perfume: what you are paying for, and when the mist is enough",
+      "description": "A body mist is lighter, cheaper and reapplied; a perfume lasts. Which to buy for what, and the mists and sprays the most stores stock, at the cheapest store…",
+      "canonical": "https://scentcompare.app/blog/body-mists-vs-perfume",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Body mist or perfume: what you are paying for, and when the mist is enough",
+      "kb": 151,
+      "mainStartsAtKb": 27,
+      "textChars": 3960,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://scentcompare.app/blog/eau-de-parfum-vs-eau-de-toilette",
+      "final": "https://scentcompare.app/blog/eau-de-parfum-vs-eau-de-toilette",
+      "title": "Eau de parfum or eau de toilette: which one to buy, and what each costs",
+      "description": "The difference between parfum, eau de parfum, eau de toilette and eau de cologne is concentration, not quality. Which lasts longer, which is better value, and…",
+      "canonical": "https://scentcompare.app/blog/eau-de-parfum-vs-eau-de-toilette",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Eau de parfum or eau de toilette: which one to buy, and what each costs",
+      "kb": 403,
+      "mainStartsAtKb": 28,
+      "textChars": 15855,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://scentcompare.app/guides",
+      "final": "https://scentcompare.app/guides",
+      "title": "Fragrance price guides | ScentCompare",
+      "description": "Price guides for perfume, rebuilt every day from real store prices: the cheapest places to buy each kind of product, and where to buy fragrance in your country.",
+      "canonical": "https://scentcompare.app/guides",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Price guides",
+      "kb": 89,
+      "mainStartsAtKb": 28,
+      "textChars": 2321,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "ScentCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://scentcompare.app/guides/cheapest-sets",
+      "final": "https://scentcompare.app/guides/cheapest-sets",
+      "title": "Cheapest fragrance gift sets today | ScentCompare",
+      "description": "The fragrance gift sets most fragrance stores carry, with the lowest price, the cheapest store and the saving in your region. From today's prices.",
+      "canonical": "https://scentcompare.app/guides/cheapest-sets",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Cheapest fragrance gift sets today: the most-stocked, compared",
+      "kb": 134,
+      "mainStartsAtKb": 28,
+      "textChars": 2658,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "ScentCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://scentcompare.app/guides/buy-perfume-uk",
+      "final": "https://scentcompare.app/guides/buy-perfume-uk",
+      "title": "Where to buy perfume in the UK | ScentCompare",
+      "description": "The fragrance stores that sell in the UK in GBP, which one is cheapest for the best-known products, and today's biggest savings.",
+      "canonical": "https://scentcompare.app/guides/buy-perfume-uk",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Where to buy perfume in the UK",
+      "kb": 206,
+      "mainStartsAtKb": 28,
+      "textChars": 5512,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "ScentCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://scentcompare.app/codes",
+      "final": "https://scentcompare.app/codes",
+      "title": "Perfume discount codes, December 2026 | ScentCompare",
+      "description": "Discount codes and deals published by the perfume stores themselves, checked every morning, with shoppers' votes on whether each code worked.",
+      "canonical": "https://scentcompare.app/codes",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Perfume discount codes",
+      "kb": 104,
+      "mainStartsAtKb": 28,
+      "textChars": 1031,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "ScentCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://scentcompare.app/codes/hottperfume",
+      "final": "https://scentcompare.app/codes/hottperfume",
+      "title": "HottPerfume discount codes, December 2026 | ScentCompare",
+      "description": "23 codes and 2 deals HottPerfume publishes today, up to 70% off. Copy a code, use it at checkout, and see whether it worked for other shoppers.",
+      "canonical": "https://scentcompare.app/codes/hottperfume",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "HottPerfume discount codes",
+      "kb": 209,
+      "mainStartsAtKb": 28,
+      "textChars": 4615,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "ScentCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://scentcompare.app/codes/fragrance-click",
+      "final": "https://scentcompare.app/codes/fragrance-click",
+      "title": "Fragrance Click discount codes, December 2026 | ScentCompare",
+      "description": "5 deals Fragrance Click publishes today, up to 65% off. Copy a code, use it at checkout, and see whether it worked for other shoppers.",
+      "canonical": "https://scentcompare.app/codes/fragrance-click",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Fragrance Click discount codes",
+      "kb": 109,
+      "mainStartsAtKb": 28,
+      "textChars": 1693,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": 2,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "ScentCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    }
+  ],
+  "dupTitles": [],
+  "homeSchema": {
+    "types": [
+      "Organization",
+      "WebSite",
+      "FAQPage",
+      "Question",
+      "Answer"
+    ],
+    "sameAs": false
+  },
+  "score": 86,
+  "notes": [
+    "home schema has no sameAs",
+    "18 of 21 pages carry no Product/ItemList/Article/FAQ schema",
+    "1 pages show an answer date older than 3 days"
+  ],
+  "geoScore": 73,
+  "geoNotes": [
+    "17 of 21 pages have no question heading or FAQ to quote",
+    "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)",
+    "no open data (/prices.json or Dataset schema)"
+  ],
+  "agentLinks": {
+    "total": 39,
+    "tagged": 39,
+    "pct": 100
+  }
+}

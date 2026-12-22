@@ -1,0 +1,1484 @@
+{
+  "origin": "https://www.camcompare.app",
+  "at": "2026-12-22T22:09:17.783Z",
+  "home": {
+    "status": 200,
+    "final": "https://www.camcompare.app/",
+    "chain": []
+  },
+  "robots": {
+    "status": 200,
+    "sitemaps": [
+      "https://www.camcompare.app/sitemap.xml"
+    ]
+  },
+  "reach": {
+    "browser": 200,
+    "GPTBot": 200,
+    "OAI-SearchBot": 200,
+    "ChatGPT-User": 200,
+    "ClaudeBot": 200,
+    "Claude-SearchBot": 200,
+    "PerplexityBot": 200,
+    "Perplexity-User": 200,
+    "Googlebot": 200,
+    "bingbot": 200,
+    "Applebot-Extended": 200,
+    "meta-externalagent": 200,
+    "DuckAssistBot": 200
+  },
+  "llms": {
+    "status": 200,
+    "type": "text/plain; charset=utf-8",
+    "kb": 8,
+    "links": 39
+  },
+  "llmsFull": 404,
+  "alias": {
+    "host": "camcompare.vercel.app",
+    "status": 308,
+    "location": "https://www.camcompare.app/"
+  },
+  "entity": {
+    "about": 200,
+    "contact": 200
+  },
+  "geoSite": {
+    "methodology": 200,
+    "pricesJson": 404,
+    "vsPages": 596
+  },
+  "sitemap": {
+    "urls": 2897,
+    "files": 1,
+    "status": {},
+    "groups": {
+      "/compare": 593,
+      "/*/lenses": 555,
+      "/lenses": 532,
+      "/cameras": 365,
+      "/*/cameras": 315,
+      "/*/accessories": 117,
+      "/*/brands": 104,
+      "/*/mounts": 60,
+      "/accessories": 40,
+      "/*/cameras-for": 28,
+      "/brands": 26,
+      "/guides": 26,
+      "/world": 26,
+      "/mounts": 15,
+      "/cameras-for": 7,
+      "/community": 6,
+      "/*/finder": 4,
+      "/*/deals": 4,
+      "/*/black-friday": 4,
+      "/*/cyber-monday": 4,
+      "/*/boxing-day": 4,
+      "/*/january-sales": 4,
+      "/*/used": 4,
+      "/*/digicams": 4,
+      "/*/viral-cameras": 4,
+      "/*/drones": 4,
+      "/*/smart-glasses": 4,
+      "/*/compare-camera-prices": 4,
+      "/*/releases": 3,
+      "/": 1,
+      "/finder": 1,
+      "/deals": 1,
+      "/black-friday": 1,
+      "/cyber-monday": 1,
+      "/boxing-day": 1,
+      "/january-sales": 1,
+      "/used": 1,
+      "/releases": 1,
+      "/digicams": 1,
+      "/viral-cameras": 1,
+      "/drones": 1,
+      "/smart-glasses": 1,
+      "/compare-camera-prices": 1,
+      "/uk": 1,
+      "/eu": 1,
+      "/au": 1,
+      "/sg": 1,
+      "/compare-canon-camera-prices": 1,
+      "/compare-sony-camera-prices": 1,
+      "/about": 1,
+      "/creators": 1,
+      "/contact": 1,
+      "/how-we-pick-stores": 1,
+      "/list-your-store": 1,
+      "/widgets": 1,
+      "/is-this-a-good-price": 1,
+      "/price-report": 1,
+      "/stories": 1,
+      "/requests": 1,
+      "/collection": 1
+    }
+  },
+  "robotsBlocked": {},
+  "pages": [
+    {
+      "url": "https://www.camcompare.app/",
+      "final": "https://www.camcompare.app/",
+      "title": "CamCompare: Camera prices and specs, side by side",
+      "description": "The best camera and lens deals in the US: used and new prices against the RRP, plus specs side by side, at retailers we check every day.",
+      "canonical": "https://www.camcompare.app",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Camera & lens prices, compared. Best deals first.",
+      "kb": 644,
+      "mainStartsAtKb": 41,
+      "textChars": 11460,
+      "priceInHtml": true,
+      "answer": " Cheapest store price for a new Ricoh GR IV in the US on December 22, 2026: $1,596.95 at Focus Camera, in stock at 3 stores.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "WebSite",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 11,
+        "tagged": 11,
+        "ebay": [
+          11,
+          11
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": "CamCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/compare/fujifilm-x-t6-vs-nikon-z70",
+      "final": "https://www.camcompare.app/compare/fujifilm-x-t6-vs-nikon-z70",
+      "title": "Fujifilm X-T6 vs Nikon Z70: specs and prices compared | CamCompare",
+      "description": "Fujifilm X-T6 (40.2 MP APS-C) or Nikon Z70 (41 MP APS-C)? Which to buy, the key differences, every spec side by side and today's lowest new and used prices.",
+      "canonical": "https://www.camcompare.app/compare/fujifilm-x-t6-vs-nikon-z70",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Fujifilm X-T6 vs Nikon Z70",
+      "kb": 140,
+      "mainStartsAtKb": 39,
+      "textChars": 3764,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/compare/nikon-z30-vs-panasonic-lumix-g100",
+      "final": "https://www.camcompare.app/compare/nikon-z30-vs-panasonic-lumix-g100",
+      "title": "Nikon Z30 vs Panasonic Lumix G100: specs and prices compared | CamCompare",
+      "description": "Nikon Z30 (20.9 MP APS-C) or Panasonic Lumix G100 (20.3 MP Micro Four Thirds)? Which to buy, the key differences, every spec side by side and today's lowest new and used prices.",
+      "canonical": "https://www.camcompare.app/compare/nikon-z30-vs-panasonic-lumix-g100",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Nikon Z30 vs Panasonic Lumix G100",
+      "kb": 147,
+      "mainStartsAtKb": 40,
+      "textChars": 3925,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/compare/leica-summicron-sl-35-f2-asph-vs-panasonic-lumix-s-40mm-f2",
+      "final": "https://www.camcompare.app/compare/leica-summicron-sl-35-f2-asph-vs-panasonic-lumix-s-40mm-f2",
+      "title": "Leica Summicron-SL 35 f/2 ASPH. vs Panasonic Lumix S 40mm F2: specs and prices compared | CamCompare",
+      "description": "Leica Summicron-SL 35 f/2 ASPH. (35mm f/2) or Panasonic Lumix S 40mm F2 (40mm f/2)? Which to buy, the key differences, every spec side by side and today's lowest new and used prices.",
+      "canonical": "https://www.camcompare.app/compare/leica-summicron-sl-35-f2-asph-vs-panasonic-lumix-s-40mm-f2",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Leica Summicron-SL 35 f/2 ASPH. vs Panasonic Lumix S 40mm F2",
+      "kb": 121,
+      "mainStartsAtKb": 40,
+      "textChars": 2141,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/uk/lenses",
+      "final": "https://www.camcompare.app/uk/lenses",
+      "title": "All lenses: filter by mount, focal length and aperture (UK prices) | CamCompare",
+      "description": "Lenses for every major mount, from the makers and from Sigma, Tamron, Samyang, Viltrox and more, with prices in United Kingdom.",
+      "canonical": "https://www.camcompare.app/uk/lenses",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Lenses",
+      "kb": 1171,
+      "mainStartsAtKb": 41,
+      "textChars": 45383,
+      "priceInHtml": true,
+      "answer": " Cheapest store price for a new Canon RF 16-28mm F2.8 IS STM in the UK on 22 December 2026: £749 at HDEW Cameras, in stock at 3 stores.",
+      "answerAge": 1,
+      "ldTypes": [
+        "ItemList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/uk/lenses/om-system-m-zuiko-digital-ed-12mm-f2-0",
+      "final": "https://www.camcompare.app/uk/lenses/om-system-m-zuiko-digital-ed-12mm-f2-0",
+      "title": "OM System M.Zuiko Digital ED 12mm F2.0 price UK | CamCompare",
+      "description": "OM System M.Zuiko Digital ED 12mm F2.0 price in the UK: new from £349 at 2 stores. 12mm f/2 micro four thirds lens for Micro Four Thirds.",
+      "canonical": "https://www.camcompare.app/uk/lenses/om-system-m-zuiko-digital-ed-12mm-f2-0",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "OM System M.Zuiko Digital ED 12mm F2.0",
+      "kb": 328,
+      "mainStartsAtKb": 39,
+      "textChars": 8748,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "Offer",
+        "Organization",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 6,
+        "tagged": 6,
+        "ebay": [
+          6,
+          6
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": "HDEW Cameras",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/au/lenses/panasonic-leica-dg-vario-summilux-25-50mm-f1-7-asph",
+      "final": "https://www.camcompare.app/au/lenses/panasonic-leica-dg-vario-summilux-25-50mm-f1-7-asph",
+      "title": "Panasonic Leica DG Vario-Summilux 25-50mm F1.7 ASPH. price AU | CamCompare",
+      "description": "Panasonic Leica DG Vario-Summilux 25-50mm F1.7 ASPH. price in Australia: new from A$2,188 at 4 stores. Specs, compatible cameras and price history.",
+      "canonical": "https://www.camcompare.app/au/lenses/panasonic-leica-dg-vario-summilux-25-50mm-f1-7-asph",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Panasonic Leica DG Vario-Summilux 25-50mm F1.7 ASPH.",
+      "kb": 310,
+      "mainStartsAtKb": 40,
+      "textChars": 8559,
+      "priceInHtml": true,
+      "answer": " New A$2,188 as of 2026-12-22 20:36 UTC Buy on Amazon → at Amazon.com.au Paid link All 6 New 5 Used & second-hand 1 Digidirect Best price i New ",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "Offer",
+        "Organization",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 6,
+        "tagged": 6,
+        "ebay": [
+          5,
+          5
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": "Digidirect",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/lenses",
+      "final": "https://www.camcompare.app/lenses",
+      "title": "All lenses: filter by mount, focal length and aperture | CamCompare",
+      "description": "Lenses for every major mount, from the makers and from Sigma, Tamron, Samyang, Viltrox and more, with prices in United States.",
+      "canonical": "https://www.camcompare.app/lenses",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Lenses",
+      "kb": 1196,
+      "mainStartsAtKb": 42,
+      "textChars": 51943,
+      "priceInHtml": true,
+      "answer": " Cheapest store price for a new Sony FE 24-70mm F2.8 GM II in the US on December 22, 2026: $2,348 at Abt, in stock at 9 stores.",
+      "answerAge": 1,
+      "ldTypes": [
+        "ItemList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/lenses/sigma-16-28mm-f2-8-dg-dn-contemporary",
+      "final": "https://www.camcompare.app/lenses/sigma-16-28mm-f2-8-dg-dn-contemporary",
+      "title": "Sigma 16-28mm F2.8 DG DN | Contemporary price & specs | CamCompare",
+      "description": "Sigma 16-28mm F2.8 DG DN | Contemporary price in the US: new from $889 at 4 stores, used from $749.99. 16–28mm f/2.8 full frame lens for Sony E-mount, L-Mount.",
+      "canonical": "https://www.camcompare.app/lenses/sigma-16-28mm-f2-8-dg-dn-contemporary",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Sigma 16-28mm F2.8 DG DN | Contemporary",
+      "kb": 382,
+      "mainStartsAtKb": 40,
+      "textChars": 10011,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "Offer",
+        "Organization",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 9,
+        "tagged": 9,
+        "ebay": [
+          9,
+          9
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": "Precision Camera",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/lenses/sony-fe-400mm-f2-8-gm-oss",
+      "final": "https://www.camcompare.app/lenses/sony-fe-400mm-f2-8-gm-oss",
+      "title": "Sony FE 400mm F2.8 GM OSS price: from $12,998 | CamCompare",
+      "description": "Sony FE 400mm F2.8 GM OSS price in the US: new from $12,998 at 5 stores, used from $8,489.41. 400mm f/2.8 full frame lens for Sony E-mount.",
+      "canonical": "https://www.camcompare.app/lenses/sony-fe-400mm-f2-8-gm-oss",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Sony FE 400mm F2.8 GM OSS",
+      "kb": 330,
+      "mainStartsAtKb": 39,
+      "textChars": 8302,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "Offer",
+        "Organization",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 10,
+        "tagged": 10,
+        "ebay": [
+          10,
+          10
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": "robertscamera",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/cameras",
+      "final": "https://www.camcompare.app/cameras",
+      "title": "All cameras: filter by sensor, budget and features | CamCompare",
+      "description": "Every mirrorless, DSLR, compact, action and cinema camera we track, with today's lowest prices in United States.",
+      "canonical": "https://www.camcompare.app/cameras",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Cameras",
+      "kb": 970,
+      "mainStartsAtKb": 42,
+      "textChars": 37716,
+      "priceInHtml": true,
+      "answer": " Cheapest store price for a new Ricoh GR IV in the US on December 22, 2026: $1,596.95 at Focus Camera, in stock at 3 stores.",
+      "answerAge": 1,
+      "ldTypes": [
+        "ItemList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/cameras/fujifilm-x-s20",
+      "final": "https://www.camcompare.app/cameras/fujifilm-x-s20",
+      "title": "Fujifilm X-S20 price 2026: from $1,328.99 | CamCompare",
+      "description": "Fujifilm X-S20 price in the US: new from $1,328.99 at 3 stores, used from $1,080. 26.1 MP aps-c mirrorless, announced 2023. Specs and price history.",
+      "canonical": "https://www.camcompare.app/cameras/fujifilm-x-s20",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Fujifilm X-S20",
+      "kb": 479,
+      "mainStartsAtKb": 39,
+      "textChars": 15082,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "Offer",
+        "Organization",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 11,
+        "tagged": 11,
+        "ebay": [
+          11,
+          11
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": "thepixelhub",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/cameras/fujifilm-x-t3",
+      "final": "https://www.camcompare.app/cameras/fujifilm-x-t3",
+      "title": "Fujifilm X-T3 price 2026: used from $599 | CamCompare",
+      "description": "Fujifilm X-T3 price in the US: used from $599 at 2 stores. 26.1 MP aps-c mirrorless, announced 2018. Full specs, price history and side-by-side comparisons.",
+      "canonical": "https://www.camcompare.app/cameras/fujifilm-x-t3",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Fujifilm X-T3",
+      "kb": 453,
+      "mainStartsAtKb": 39,
+      "textChars": 14033,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "Offer",
+        "Organization",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 11,
+        "tagged": 11,
+        "ebay": [
+          11,
+          11
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": "Glazer's Camera",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/uk/cameras",
+      "final": "https://www.camcompare.app/uk/cameras",
+      "title": "All cameras: filter by sensor, budget and features (UK prices) | CamCompare",
+      "description": "Every mirrorless, DSLR, compact, action and cinema camera we track, with today's lowest prices in United Kingdom.",
+      "canonical": "https://www.camcompare.app/uk/cameras",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Cameras",
+      "kb": 953,
+      "mainStartsAtKb": 41,
+      "textChars": 32520,
+      "priceInHtml": true,
+      "answer": " Cheapest store price for a new Fujifilm X100VI in the UK on 22 December 2026: £1,749 at Harrison Cameras, in stock at 2 stores.",
+      "answerAge": 1,
+      "ldTypes": [
+        "ItemList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/eu/cameras/type/mirrorless",
+      "final": "https://www.camcompare.app/eu/cameras/type/mirrorless",
+      "title": "Mirrorless cameras: 55 models from €505.99 (EU prices) | CamCompare",
+      "description": "55 mirrorless cameras with today's new and used prices at the stores we track in Europe, cheapest first. Interchangeable-lens cameras with no mirror box: the type most new systems are built on.",
+      "canonical": "https://www.camcompare.app/eu/cameras/type/mirrorless",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Mirrorless cameras : prices at Europe stores",
+      "kb": 340,
+      "mainStartsAtKb": 43,
+      "textChars": 6556,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/au/cameras/nikon-zf",
+      "final": "https://www.camcompare.app/au/cameras/nikon-zf",
+      "title": "Nikon Zf price in Australia: from A$2,362.46 | CamCompare",
+      "description": "Nikon Zf price in Australia: new from A$2,362.46 at 5 stores, used from A$2,275. 24.5 MP full frame mirrorless, announced 2023. Specs and price history.",
+      "canonical": "https://www.camcompare.app/au/cameras/nikon-zf",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Nikon Zf",
+      "kb": 517,
+      "mainStartsAtKb": 40,
+      "textChars": 15625,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "Offer",
+        "Organization",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 9,
+        "tagged": 9,
+        "ebay": [
+          9,
+          9
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": "Digidirect",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/uk/accessories",
+      "final": "https://www.camcompare.app/uk/accessories",
+      "title": "Camera accessories: compare prices (UK prices) | CamCompare",
+      "description": "Gimbals, cages, drones, monitors, recorders, video transmitters, batteries, cables, flashes, tripods, bags, filters, LED lights, microphones, SD cards, SSDs and more at camera shops in United Kingdom, cheapest first, with accessory brands side by side.",
+      "canonical": "https://www.camcompare.app/uk/accessories",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Camera accessories in United Kingdom",
+      "kb": 128,
+      "mainStartsAtKb": 39,
+      "textChars": 2748,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 22 Dec 2026",
+      "answerAge": 1,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/au/accessories",
+      "final": "https://www.camcompare.app/au/accessories",
+      "title": "Camera accessories: compare prices (AU prices) | CamCompare",
+      "description": "Gimbals, cages, drones, monitors, recorders, video transmitters, batteries, cables, flashes, tripods, bags, filters, LED lights, microphones, SD cards, SSDs and more at camera shops in Australia, cheapest first, with accessory brands side by side.",
+      "canonical": "https://www.camcompare.app/au/accessories",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Camera accessories in Australia",
+      "kb": 129,
+      "mainStartsAtKb": 41,
+      "textChars": 2971,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 22 Dec 2026",
+      "answerAge": 1,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/au/accessories/bags",
+      "final": "https://www.camcompare.app/au/accessories/bags",
+      "title": "Bag price comparison Australia | CamCompare",
+      "description": "433 bags & cases listings at camera shops in Australia, cheapest first. Filter by brand and the camera it fits.",
+      "canonical": "https://www.camcompare.app/au/accessories/bags",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Bags & cases in Australia",
+      "kb": 567,
+      "mainStartsAtKb": 40,
+      "textChars": 16303,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/uk/brands",
+      "final": "https://www.camcompare.app/uk/brands",
+      "title": "Camera and lens brands (UK prices) | CamCompare",
+      "description": "Every camera and lens maker we track, with prices in United Kingdom.",
+      "canonical": "https://www.camcompare.app/uk/brands",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Brands",
+      "kb": 110,
+      "mainStartsAtKb": 40,
+      "textChars": 572,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/eu/brands/laowa",
+      "final": "https://www.camcompare.app/eu/brands/laowa",
+      "title": "Laowa lens prices EU – new from €499 | CamCompare",
+      "description": "Compare 14 lenses from Laowa (EU). New from €499 (Laowa 25mm f/2.8 2.5-5X Ultra Macro). Used from €329.95 (Laowa 25mm f/2.8 2.5-5X Ultra Macro).",
+      "canonical": "https://www.camcompare.app/eu/brands/laowa",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Laowa",
+      "kb": 421,
+      "mainStartsAtKb": 42,
+      "textChars": 8884,
+      "priceInHtml": true,
+      "answer": " A used Laowa 85mm f/5.6 2X Ultra Macro APO typically costs €396.19 in Europe (asking prices, 22 December 2026).",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/au/brands/samyang",
+      "final": "https://www.camcompare.app/au/brands/samyang",
+      "title": "Samyang lens prices AU – new from A$549.95 | CamCompare",
+      "description": "Compare 3 lenses from Samyang (AU). New from A$549.95 (Samyang AF 24mm F2.8 FE). Used from A$699.95 (Samyang AF 14mm F2.8 FE).",
+      "canonical": "https://www.camcompare.app/au/brands/samyang",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Samyang",
+      "kb": 144,
+      "mainStartsAtKb": 42,
+      "textChars": 1537,
+      "priceInHtml": true,
+      "answer": " Cheapest store price for a used Samyang AF 14mm F2.8 FE in Australia on 22 December 2026: A$699.95 at Ted's Cameras.",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/uk/mounts",
+      "final": "https://www.camcompare.app/uk/mounts",
+      "title": "Camera systems and lens mounts (UK prices) | CamCompare",
+      "description": "Every lens mount we track, with its bodies and lenses and prices in United Kingdom.",
+      "canonical": "https://www.camcompare.app/uk/mounts",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Camera systems",
+      "kb": 105,
+      "mainStartsAtKb": 40,
+      "textChars": 807,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/eu/mounts/nikon-z",
+      "final": "https://www.camcompare.app/eu/mounts/nikon-z",
+      "title": "Nikon Z cameras and lenses (EU prices) | CamCompare",
+      "description": "The Nikon Z system: every camera body and lens we track for it, native and third-party, with prices in Europe.",
+      "canonical": "https://www.camcompare.app/eu/mounts/nikon-z",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Nikon Z",
+      "kb": 558,
+      "mainStartsAtKb": 42,
+      "textChars": 12812,
+      "priceInHtml": true,
+      "answer": " A used Nikon ZR typically costs €2,024.52 in Europe (asking prices, 22 December 2026).",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/au/mounts/micro-four-thirds",
+      "final": "https://www.camcompare.app/au/mounts/micro-four-thirds",
+      "title": "Micro Four Thirds cameras and lenses (AU prices) | CamCompare",
+      "description": "The Micro Four Thirds system: every camera body and lens we track for it, native and third-party, with prices in Australia.",
+      "canonical": "https://www.camcompare.app/au/mounts/micro-four-thirds",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Micro Four Thirds",
+      "kb": 535,
+      "mainStartsAtKb": 42,
+      "textChars": 13830,
+      "priceInHtml": true,
+      "answer": " Cheapest store price for a new OM System OM-3 body in Australia on 22 December 2026: A$2,368.98 at Digidirect, in stock at 5 stores.",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    }
+  ],
+  "dupTitles": [],
+  "homeSchema": {
+    "types": [
+      "Organization",
+      "WebSite",
+      "FAQPage",
+      "Question",
+      "Answer"
+    ],
+    "sameAs": false
+  },
+  "score": 80,
+  "notes": [
+    "home schema has no sameAs",
+    "13 of 24 pages carry no Product/ItemList/Article/FAQ schema",
+    "6 of 7 product pages lack a dated price sentence under the h1"
+  ],
+  "geoScore": 53,
+  "geoNotes": [
+    "21 of 24 pages have no question heading or FAQ to quote",
+    "7 of 7 product pages have no FAQPage",
+    "7 of 7 product answer lines don't name the store (\"$X at Store\")",
+    "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)",
+    "no open data (/prices.json or Dataset schema)"
+  ],
+  "agentLinks": {
+    "total": 74,
+    "tagged": 74,
+    "pct": 100
+  }
+}
