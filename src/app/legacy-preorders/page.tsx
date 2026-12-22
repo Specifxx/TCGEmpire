@@ -9,9 +9,9 @@ import { HubFaq } from "@/components/HubFaq";
 import { PreorderPriceTable, pricedPreorderGroups, preorderTableGroups, productAnchor } from "@/components/PreorderPriceTable";
 import { EbaySearchPanel } from "@/components/EbaySearchPanel";
 import { ReleaseAlertSignup } from "@/components/ReleaseAlertSignup";
-import { offerStock, openStoreCount } from "@/lib/sealed-offers";
+import { headlineOffer, offerStock, openStoreCount } from "@/lib/sealed-offers";
 import { formatMoney } from "@/lib/format";
-import { ebayLabel, ebaySealedQuery, ebaySearchUrl } from "@/lib/affiliate";
+import { affiliateUrl, isPaidLink, ebayLabel, ebaySealedQuery, ebaySearchUrl } from "@/lib/affiliate";
 import { faqPage, ldJson, webPage } from "@/lib/jsonld";
 import { pageAlternates, pageOpenGraph } from "@/lib/seo";
 import { setByCode, isPreorderSetCode } from "@/lib/constants";
@@ -23,6 +23,9 @@ import { LaunchBoard } from "@/components/LaunchBoard";
 import { msrpCents } from "@/lib/msrp";
 import { msrpSignupOpen } from "@/lib/release-alerts";
 import type { Country } from "@/lib/country";
+import { OutboundLink } from "@/components/OutboundLink";
+import { PaidLinkTag } from "@/components/AffiliateDisclosure";
+import { buyButtonClass } from "@/lib/buy-button-class";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // /legacy-preorders — Riftbound Set 6, every store's pre-order, before it ships.
@@ -204,7 +207,9 @@ export default async function LegacyPreordersPage() {
   const allListings = listed.flatMap((g) => g.listings);
   const storesOpen = openStoreCount(allListings, now);
   const openOffers = allListings.filter((l) => offerStock(l, now) === "open").length;
-  const box = openRange(listed.find((g) => g.productType === "Booster Box"), now);
+  const boxGroup = listed.find((g) => g.productType === "Booster Box");
+  const bestBox = boxGroup ? headlineOffer(boxGroup.listings, now) : null;
+  const bestBoxHref = bestBox ? affiliateUrl(bestBox.url, bestBox.retailer, PATH) : "#";
   const vault = openRange(listed.find((g) => g.productType === "Bundle"), now);
   // Launch fortnight (2026-12-21): the "in stock under MSRP" signup until 45 days
   // after release, and the launch board in the same window once the set is out.
@@ -266,10 +271,8 @@ export default async function LegacyPreordersPage() {
           </h1>
           {stillUpcoming ? (
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
-              Legacy is Riftbound&apos;s sixth set, out {when}. Nothing has shipped, so every store is picking its own
-              opening price. Below is every Legacy product our tracked {info.adjective} stores are taking pre-orders on,
-              in {currency}: within each product an eBay search first, then open eBay listings (both paid links), then
-              the stores taking pre-orders, cheapest first. Sold-out stores are left out.
+              Every Legacy product our tracked {info.adjective} stores are taking pre-orders on, in {currency}. Sold-out
+              stores are left out.
             </p>
           ) : (
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
@@ -280,30 +283,58 @@ export default async function LegacyPreordersPage() {
         </div>
 
         {listed.length > 0 && (
-          <dl className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
-            <div className="rounded-xl bg-black/30 p-3">
-              <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Booster box from</dt>
-              <dd className="num mt-1 text-xl font-extrabold text-gold">
-                {box ? formatMoney(box.low, currency) : <span className="font-sans text-base text-slate-400">{stillUpcoming ? "None open yet" : "None in stock"}</span>}
-              </dd>
+          <>
+          {/* The answer first (2026-12-22): the cheapest open box, its store and a link to it, on a phone's first screen. */}
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-xl border border-ink-800 bg-ink-900/70 p-3">
+            <div className="min-w-0 flex-1 basis-52">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Booster box from</p>
+              {bestBox ? (
+                <p className="mt-0.5 text-sm text-slate-300">
+                  <strong className="num text-2xl font-extrabold text-gold">{formatMoney(bestBox.priceCents, currency)}</strong> at{" "}
+                  {bestBox.retailerName}
+                  {isPaidLink(bestBoxHref) && <PaidLinkTag className="ml-1.5" />}
+                </p>
+              ) : (
+                <p className="mt-0.5 text-base font-bold text-slate-400">{stillUpcoming ? "None open yet" : "None in stock"}</p>
+              )}
             </div>
-            <div className="rounded-xl bg-black/30 p-3">
+            {bestBox && (
+              <OutboundLink
+                href={bestBoxHref}
+                retailer={bestBox.retailer}
+                country={country}
+                kind="sealed"
+                cardName="Legacy Booster Box"
+                price={bestBox.priceCents / 100}
+                cheapestPrice={bestBox.priceCents / 100}
+                pageType="legacy_preorders"
+                surface="preorder_cta_box"
+                inStock
+                className={`${buyButtonClass(bestBox.retailer)} w-full shrink-0 justify-center sm:w-auto`}
+              >
+                {stillUpcoming ? "Pre-order ↗" : "View deal ↗"}
+              </OutboundLink>
+            )}
+          </div>
+          <dl className="mt-2 grid grid-cols-3 gap-2">
+            <div className="rounded-xl border border-ink-800 bg-ink-900/70 p-2.5 sm:p-3">
               <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Vault Bundle from</dt>
-              <dd className="num mt-1 text-xl font-extrabold text-gold">
+              <dd className="num mt-1 text-base sm:text-xl font-extrabold text-gold">
                 {vault ? formatMoney(vault.low, currency) : <span className="font-sans text-base text-slate-400">{stillUpcoming ? "None open yet" : "None in stock"}</span>}
               </dd>
             </div>
-            <div className="rounded-xl bg-black/30 p-3">
+            <div className="rounded-xl border border-ink-800 bg-ink-900/70 p-2.5 sm:p-3">
               <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">{stillUpcoming ? "Stores taking pre-orders" : "Stores with stock"}</dt>
-              <dd className="num mt-1 text-xl font-extrabold text-white">{storesOpen}</dd>
+              <dd className="num mt-1 text-base sm:text-xl font-extrabold text-white">{storesOpen}</dd>
               <dd className="text-xs text-slate-400">in {info.place}</dd>
             </div>
-            <div className="rounded-xl bg-black/30 p-3">
+            <div className="rounded-xl border border-ink-800 bg-ink-900/70 p-2.5 sm:p-3">
               <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">{stillUpcoming ? "Open pre-orders" : "In-stock offers"}</dt>
-              <dd className="num mt-1 text-xl font-extrabold text-white">{openOffers}</dd>
+              <dd className="num mt-1 text-base sm:text-xl font-extrabold text-white">{openOffers}</dd>
               <dd className="text-xs text-slate-400">across {listed.length} products</dd>
             </div>
           </dl>
+          </>
         )}
       </header>
 
