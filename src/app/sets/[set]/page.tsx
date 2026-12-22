@@ -19,6 +19,7 @@ import { SETS, isPreorderSetCode, setBySlug, singlesLive } from "@/lib/constants
 import { getSetRevealCount } from "@/lib/set-reveal-count";
 import { preordersHrefForSet, releaseDateLabel as calendarDateLabel } from "@/lib/release-calendar";
 import { RadianceHub } from "@/components/sets/RadianceHub";
+import { LegacyPreorderCta } from "@/components/LegacyPreorderCta";
 import { LegacyHub } from "@/components/sets/LegacyHub";
 import { LEGACY_FAQ } from "@/lib/sets/legacy";
 import { ReckoningHub } from "@/components/sets/ReckoningHub";
@@ -610,6 +611,8 @@ export default async function SetPage({
       {set.slug === "radiance" && <RadianceHub country={country} />}
       {/* Legacy preview season (2026-11-27; the full spoiler gallery 2026-12-17): every revealed card,
           newest day first, badged official or captured, credited to its source. */}
+      {/* The Legacy box line above the gallery (2026-12-22): its first buy link was ten phone screens down. Until release day. */}
+      {set.slug === "legacy" && <LegacyPreorderCta placement="top" page="/sets/legacy" pageType="set_hub" />}
       {set.slug === "legacy" && <LegacyRevealGallery tiles={legacyRevealTiles} />}
       {/* Legacy's hub (2026-11-01), the same role RadianceHub played before
           Radiance's cards imported: it is what earns LGC's hubReady. */}
