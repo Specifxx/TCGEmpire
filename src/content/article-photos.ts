@@ -1537,6 +1537,30 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
       "alt": "Amateur Demolitionist (Radiance) card"
     }
   ],
+  "riftbound-legacy-mechanics-explained": [
+    {
+      "src": "/legacy-spoilers/lgc-223-lux-light-of-demacia.jpg",
+      "alt": "Lux, Light of Demacia (Legacy) card"
+    },
+    {
+      "src": "/legacy-spoilers/lgc-205-singed-mad-chemist.jpg",
+      "alt": "Singed, Mad Chemist (Legacy) card"
+    },
+    {
+      "src": "/legacy-spoilers/lgc-029-tryndamere-wrathful.jpg",
+      "alt": "Tryndamere, Wrathful (Legacy) card"
+    }
+  ],
+  "riftbound-legacy-booster-box-vs-vault-bundle": [
+    {
+      "src": "https://tcgplayer-cdn.tcgplayer.com/product/712813_in_1000x1000.jpg",
+      "alt": "Legacy - Vault Bundle: product photo"
+    },
+    {
+      "src": "/legacy-spoilers/lgc-029-tryndamere-wrathful.jpg",
+      "alt": "Tryndamere, Wrathful (Legacy) card"
+    }
+  ],
   "riftbound-gift-of-the-rift-bundle": [
     {
       "src": "https://tcgplayer-cdn.tcgplayer.com/product/714486_in_1000x1000.jpg",

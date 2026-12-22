@@ -12,6 +12,7 @@ import { RADIANCE_PRICE_ARTICLES } from "./content/radiance-price-articles";
 import { RIOT_DRAWINGS_ARTICLES } from "./content/riot-drawings-articles";
 import { COLLECTION_ARTICLES } from "./content/collection-articles";
 import { TREND_ARTICLES } from "./content/trend-articles";
+import { LEGACY_DECEMBER_ARTICLES } from "./content/legacy-december-articles";
 import { BOX_CHOICE_ARTICLES } from "./content/box-choice-articles";
 import { monthYear } from "./content/month-year";
 import { REACTION_REMINDERS } from "./keywords";
@@ -13260,7 +13261,7 @@ Tap a card's name for its own page. Where a card prints a symbol we write the wo
 
 **Singed is a Legend, and he is new to Riftbound** ([what Mad Chemist does](/blog/riftbound-singed-legend-mad-chemist)). He is the first of the "four more friends" Riot promised, and he has never had a Riftbound card in any form. His Legend wants a friendly token to die every turn, which lines up with the Scrap tokens that Heimerdinger's *Upgrade!!!* makes and the Ionian token from *Conflicted Conscript*. His second printing, 252/239, is the first Legacy chase card anyone has seen.
 
-**"United" is a new word.** Lux's Legend gives your spells and abilities Repeat during a showdown where you or an ally is United. The reminder text on the card says what that means: the showdown began with two or more friendly units. So Lux pays you for attacking and defending in groups. Riot has not published Legacy's rules update yet, so treat the exact wording as provisional.
+**"United" is a new word.** Lux's Legend gives your spells and abilities Repeat during a showdown where you or an ally is United. The reminder text on the card says what that means: the showdown began with two or more friendly units. So Lux pays you for attacking and defending in groups. Riot has not published Legacy's rules update yet, so treat the exact wording as provisional. [Legacy's mechanics explained](/blog/riftbound-legacy-mechanics-explained) goes through each one.
 
 **+1 Might counters are on four of the first ten numbered cards.** *Tryndamere, Wrathful*, *Piltovan Demolisher*, *Conflicted Conscript* and *Mad Chemist* all put them on a unit. No Vendetta or Radiance card in our database uses that wording. Until now the game had [Buff](/keywords/buff), and a unit can hold only one Buff counter. Tryndamere checks whether he has done it three times in one turn, which suggests these ones add up.
 
@@ -13360,6 +13361,7 @@ The numbered list as it fills, with filters, is on [the Legacy card list](/sets/
   ...COLLECTION_ARTICLES,
   ...TREND_ARTICLES,
   ...BOX_CHOICE_ARTICLES,
+  ...LEGACY_DECEMBER_ARTICLES,
   {
     slug: "riftbound-gift-of-the-rift-bundle",
     category: "blog",

@@ -29662,3 +29662,14 @@ another 0.7 to 1.1 s trip with no sign that the tap had landed.
   themes (`components/admin/earnings/split.ts`). Amazon's one ID and untagged eBay app sales cannot be split and say so.
   The list under the chart replaces the "Top sites" card. Ninety days are weekly columns: ninety stacked days were confetti on a phone.
 - The table under the chart follows the split: by month and source is `?range=all&split=source`.
+
+## 2026-12-22: Two more Legacy posts, one for the mechanics and one for the choice of product
+
+Bill: "two each for today", then "for riftcompare focus on legacy ... any legacy spoilers or new mechanics or preorders".
+
+- `/blog/riftbound-legacy-mechanics-explained` explains the mechanics on the ten cards Riot has shown. Riot has published no rule for
+  United, so the post quotes the card and labels the reading as ours. **After Riot's overview article (4 January 2027), correct the
+  post and only then consider a `/keywords/united` page.**
+- `/blog/riftbound-legacy-booster-box-vs-vault-bundle` helps a buyer choose a product. Its prices are the cheapest open store
+  pre-orders on 22 December, marketplaces left out. `/legacy-preorders` still owns the live prices.
+- Both are linked from the older Legacy posts and from the set page's guides. Code: `src/lib/content/legacy-december-articles.ts`.

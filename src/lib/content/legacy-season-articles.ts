@@ -277,6 +277,8 @@ We will re-run this count as those dates pass. Until then, the **[Legacy spoiler
     },
     body: `Riftbound: Legacy, the sixth Riftbound set, releases worldwide on **29 January 2027**. It is already on pre-order at game stores in most markets we track, and selling fast. This guide covers where Legacy can be bought today, what each product is, which stores were open in each market, and where the marketplaces fit.
 
+Not sure which product to order? [Legacy booster box, Vault Bundle or Champion Deck](/blog/riftbound-legacy-booster-box-vs-vault-bundle) compares them.
+
 The live version of every price here is on **[the Legacy pre-order comparison](/legacy-preorders)**, which lists every tracked store's current price in your currency. The prices quoted below were read by our sealed import on **31 October 2026**, item price before shipping. They are examples of the range, not quotes: stores re-price pre-orders often, and they will again once the first cards are shown in December.
 
 ## Update, 6 December 2026: more stores, and most are open again
