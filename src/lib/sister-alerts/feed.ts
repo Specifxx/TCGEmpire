@@ -17,7 +17,8 @@
 //     },                                     // currency's cents (never eBay,
 //     "deals": [                             // Amazon or a conversion)
 //       { "n": "…", "u": "/…", "r": "US", "p": 4999, "ref": 6999, "refLabel": "TCGplayer market" }
-//     ]
+//     ],
+//     "moved": { "<old id>": "<productId>" } // optional: a page that joined another product's, by the id it had
 //   }
 //
 // `deals` are the site's own real deals (a store price under the site's own
@@ -45,7 +46,14 @@ export interface AlertFeed {
   site: string;
   generatedAt: string;
   items: Record<string, FeedItem>;
+  /** Old product id → the item it is now: two pages of one product became one, and the alerts set on the one that ended keep its id. */
+  moved?: Record<string, string>;
   deals: FeedDeal[];
+}
+
+/** The feed's item for a product id, under the id it has today. */
+export function feedItem(feed: Pick<AlertFeed, "items" | "moved">, id: string): FeedItem | undefined {
+  return feed.items[id] ?? feed.items[feed.moved?.[id] ?? ""];
 }
 
 export const FEED_PATH = "/alert-feed.json";
@@ -61,6 +69,7 @@ export function resolvePath(u: string, region: string): string {
   return u.split("{r}").join(region.toLowerCase());
 }
 const isCents = (x: unknown): x is number => typeof x === "number" && Number.isInteger(x) && x > 0 && x < 1e9;
+const isId = (x: unknown): x is string => typeof x === "string" && /^[\w-]{1,80}$/.test(x);
 const isPath = (x: unknown): x is string => typeof x === "string" && x.startsWith("/") && !x.startsWith("//") && x.length <= 300 && !/[\s<>"']/.test(x);
 const isName = (x: unknown): x is string => typeof x === "string" && x.trim().length > 0 && x.length <= 300;
 
@@ -82,8 +91,12 @@ export function parseFeed(raw: unknown, site: Pick<SisterAlertSite, "key">): Ale
     if (!isName(it.n) || !isPath(it.u) || !it.p || typeof it.p !== "object") continue;
     const p: Partial<Record<SisterRegion, number>> = {};
     for (const [reg, c] of Object.entries(it.p as Record<string, unknown>)) if (REGIONS.has(reg) && isCents(c)) p[reg as SisterRegion] = c;
-    const c = typeof it.c === "string" && /^[\w-]{1,80}$/.test(it.c) && it.c !== id ? it.c : null;
+    const c = isId(it.c) && it.c !== id ? it.c : null;
     items[id] = { n: it.n.trim(), u: it.u, p, ...(c ? { c } : {}) };
+  }
+  const moved: Record<string, string> = {};
+  for (const [id, to] of Object.entries(r.moved && typeof r.moved === "object" ? (r.moved as Record<string, unknown>) : {})) {
+    if (isId(id) && isId(to) && !items[id] && items[to]) moved[id] = to;
   }
   const deals: FeedDeal[] = [];
   for (const v of Array.isArray(r.deals) ? r.deals : []) {
@@ -93,7 +106,7 @@ export function parseFeed(raw: unknown, site: Pick<SisterAlertSite, "key">): Ale
     const withRef = isCents(d.ref) && d.ref > d.p && isName(d.refLabel);
     deals.push({ n: d.n.trim(), u: d.u, r: d.r as SisterRegion, p: d.p, ...(withRef ? { ref: d.ref as number, refLabel: (d.refLabel as string).trim() } : {}) });
   }
-  return { v: 1, site: site.key, generatedAt: r.generatedAt, items, deals };
+  return { v: 1, site: site.key, generatedAt: r.generatedAt, items, ...(Object.keys(moved).length ? { moved } : {}), deals };
 }
 
 export function feedIsFresh(feed: Pick<AlertFeed, "generatedAt">, now: Date): boolean {

@@ -29970,3 +29970,14 @@ that starts a pack disabled the pressed button, the focus moved, and Chrome drop
 and the button is `aria-disabled` with an early return, so it keeps the focus. Measured in Chrome at 390x664, 390x844 and 1280x800, first pack and
 "Open another": every card above the bar. `tests/pack-composition.test.ts`. On the Radiance page the display's MSRP line wraps under the product's
 name on a phone instead of running out of its box.
+
+## 2026-12-22: An alert follows its product when two pages become one
+
+DexCompare is joining the pages that shops' different names had split ("One product, one page", its DECISIONS.md): about 300 pages people could set an
+alert on end, and each alert here is kept under the page's product id. It would have waited 90 days for a price and gone.
+
+- A site's `/alert-feed.json` may carry `moved`, old product id to today's (`feedItem`, `src/lib/sister-alerts/feed.ts`). The stored row keeps
+  its old id; its name and link follow the feed, as they always did. An id with an item of its own, or a target not in the feed, is ignored.
+- **Not extra `items` under the old ids:** the weekly biggest-drops email reads every item, and would list the product twice.
+- On the first check after a page joined another, a follow marked "missing" is not a restock: the page was gone, not the stock. No email.
+- `tests/sister-alerts.test.ts`.
