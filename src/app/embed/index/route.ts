@@ -10,8 +10,8 @@ import { SITE_URL } from "@/lib/site";
 // framed cross-origin. A day, at the CDN too (30 minutes until 2026-10-14,
 // DECISIONS.md, "Cached pages refresh every 6 to 24 hours", 2026-10-14): the
 // Index moves at most once a day. It reads ?market, so the header is its only
-// cache.
-export const revalidate = 86400;
+// cache. Dynamic, never `revalidate`: a route that reads its query string cannot also be static, and Next answered HTTP 500 (2026-12-22).
+export const dynamic = "force-dynamic";
 
 function parseMarket(v: string | null): Country {
   const up = (v ?? "").toUpperCase();

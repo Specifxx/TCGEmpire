@@ -10,7 +10,7 @@ import { prisma } from "@/lib/db";
 import { getCountry } from "@/lib/get-country";
 import { COUNTRIES } from "@/lib/country";
 import { SITE_URL } from "@/lib/site";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { faqPage } from "@/lib/jsonld";
 import { BestBasket, type BasketSetOption, type BasketSetStart, type BasketSource } from "@/components/BestBasket";
 import { RARITY_KEYS, SETS, isPreorderSetCode, setBySlug } from "@/lib/constants";
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: pageAlternates("/tools/best-basket"),
-  openGraph: pageOpenGraph({ title: TITLE, description: DESCRIPTION, url: "/tools/best-basket" }),
+  openGraph: siteOpenGraph({ title: TITLE, description: DESCRIPTION, url: "/tools/best-basket" }),
 };
 
 // What a visitor wants to know before signing in or upgrading — also the

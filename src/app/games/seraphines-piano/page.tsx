@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { prisma } from "@/lib/db";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { HubFaq } from "@/components/HubFaq";
 import { SeraphinesPiano, type PianoCardArt } from "@/components/games/SeraphinesPiano";
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: pageAlternates("/games/seraphines-piano"),
-  openGraph: pageOpenGraph({
+  openGraph: siteOpenGraph({
     title: "Seraphine's Piano — play it free on RiftCompare",
     description: DESCRIPTION,
     url: "/games/seraphines-piano",

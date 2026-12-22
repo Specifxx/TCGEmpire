@@ -4167,7 +4167,7 @@ Star City Games lists Radiance as **"Preorders begin October 6"**, so it had not
 
 ### United Kingdom
 
-UK hobby stores had displays at around **£150–160**: **Unicorn Cards** listed one at £158.58, and **[Zatu Games](/stores/zatugames)**, TierZero and Magic Madhouse all had Radiance pages. **[Dice Saloon](/stores/dicesaloon)** and Seventh City were among the UK stores taking bookings for their **Pre-Rift events** as well as selling packs.
+UK hobby stores had displays at around **£150–160**: **Unicorn Cards** listed one at £158.58, and **Zatu Games**, TierZero and Magic Madhouse all had Radiance pages. **[Dice Saloon](/stores/dicesaloon)** and Seventh City were among the UK stores taking bookings for their **Pre-Rift events** as well as selling packs.
 
 ### Eurozone
 

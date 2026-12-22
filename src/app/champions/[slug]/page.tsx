@@ -13,7 +13,7 @@ import { setByCode } from "@/lib/constants";
 import { EbayBuyCta } from "@/components/EbayBuyCta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SITE_URL } from "@/lib/site";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { buildCollectionNarrative } from "@/lib/content/collection-narrative";
 import { getSiteMedianCents } from "@/lib/content/site-median";
 import { CHAMPION_THIN_THRESHOLD } from "@/lib/champions";
@@ -133,7 +133,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       `${champ.name} riftbound deck`,
       `${champ.name} riftbound price`,
     ],
-    openGraph: pageOpenGraph({ title, description, url: `/champions/${champ.slug}` }),
+    openGraph: siteOpenGraph({ title, description, url: `/champions/${champ.slug}` }),
   };
 }
 
