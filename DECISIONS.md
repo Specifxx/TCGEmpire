@@ -29663,6 +29663,13 @@ another 0.7 to 1.1 s trip with no sign that the tap had landed.
   The list under the chart replaces the "Top sites" card. Ninety days are weekly columns: ninety stacked days were confetti on a phone.
 - The table under the chart follows the split: by month and source is `?range=all&split=source`.
 
+## 2026-12-22: Crawl audit: pages Google can read whole, and reach
+
+Bill: "I want fully optimised for crawling", and visitors first. From a crawl of the network's sites as phone and desktop Google.
+
+- **The hero's market toggle is made of links.** Its chips were buttons that called the router, so no crawler could reach /au, /uk, /sg, /ca or /eu from the home page. They look the same and still call `setCountry` (`tests/region-pages.test.ts`).
+- **The seasonal pages have a way in.** /boxing-day, /january-sales and /lunar-new-year were in the sitemap with no followed link to them. The Deal Finder links whichever is in season (`salesInSeason`), as one quiet text line.
+
 ## 2026-12-22: Two more Legacy posts, one for the mechanics and one for the choice of product
 
 Bill: "two each for today", then "for riftcompare focus on legacy ... any legacy spoilers or new mechanics or preorders".

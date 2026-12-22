@@ -24,6 +24,7 @@ import {
   type MineFilter,
 } from "@/lib/deal-finder-href";
 import { readUserCardIds, PLUS_GATE_LINE, USER_CARD_ID_CAPS } from "@/lib/premium-nudge";
+import { CORE_SALES, salesInSeason } from "@/lib/sale-seasons";
 import { getCountry } from "@/lib/get-country";
 import { COUNTRIES, type Country } from "@/lib/country";
 import { formatMoney } from "@/lib/format";
@@ -296,6 +297,12 @@ export default async function DealFinderPage({ searchParams }: { searchParams: D
             beside the h1 it pushed the market toggle below the whole intro.
             Above the access split, so signed-out visitors and crawlers get it. */}
         <HubIntro path="/tools/deal-finder" />
+        {/* The seasonal sale pages in season: this page is their way in (crawl audit, 2026-12-22: only the sitemap led to them). */}
+        <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          {salesInSeason(CORE_SALES, new Date().toISOString().slice(0, 10)).map((x) => (
+            <Link key={x.slug} href={`/${x.slug}`} prefetch={false} className="font-semibold text-brand-400 underline-offset-2 hover:underline">{x.linkLabel}</Link>
+          ))}
+        </p>
       </div>
 
       <ViewTabs params={params} />
