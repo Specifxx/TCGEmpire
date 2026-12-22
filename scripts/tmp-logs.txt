@@ -1,5 +1,0 @@
-gundam-compare 35m
-lorcana-compare 35m
-cyberpunkcompare 35m
-dexcompare 18m
-mtgcompare 18m
