@@ -7,6 +7,7 @@ import {
   isChasePrinting,
   titleIsSignature,
   listingMatchesCard,
+  conditionInTitle,
   LOW_GUARD_MIN_REF_CENTS,
 } from "../src/lib/ebay";
 
@@ -111,4 +112,50 @@ test("a seller saying 'non-signature' is not a signature listing", () => {
   // A star on the number still marks the signature, and plain wording still reads.
   assert.equal(titleIsSignature("Ziggs 169*/167 Radiance", 169), true);
   assert.equal(titleIsSignature("Ziggs Hexplosives Expert Signature Radiance", 169), true);
+});
+
+test("a metal prize card nobody has priced never shows an ordinary card's eBay price", async () => {
+  const kaisa = { name: "Kai'Sa, Daughter of the Void", setCode: "OGN", number: "247", total: "298", isSignature: false, isPromo: true, metal: "Prize Wall" as const, marketplace: "EBAY_AU" };
+  const cheap = listing("1", "Riftbound Kai'Sa, Daughter of the Void 247/298 Metal Prize Wall", "3.80");
+  const real = listing("2", "Riftbound Kai'Sa, Daughter of the Void 247/298 Metal Prize Wall", "7500.00");
+  assert.equal(await withBrowse([cheap], () => searchEbayLowest(kaisa)), null);
+  assert.equal((await withBrowse([cheap, real], () => searchEbayLowest(kaisa)))?.priceCents, 750000, "and the floor never refuses a real one as too dear");
+});
+
+test("with no shop in the market, TCGplayer's market price is what an eBay price is held to", async () => {
+  // Jayce, Brilliant Inventor's promo sells for US$32.77; eBay Singapore showed a S$2.73 copy of some other printing.
+  const jayce = { name: "Jayce, Brilliant Inventor", setCode: "VEN", number: "068", total: "166", isSignature: false, isPromo: true, marketplace: "EBAY_AU" };
+  const title = "Jayce, Brilliant Inventor 068/166 Riftbound Promotional Cards Riftbound Foil NM";
+  const [other, fair] = [listing("1", title, "3.10"), listing("2", title, "39.00")];
+  assert.equal(await withBrowse([other], () => searchEbayLowest({ ...jayce, marketUsdCents: 3277 })), null);
+  assert.equal((await withBrowse([other, fair], () => searchEbayLowest({ ...jayce, marketUsdCents: 3277 })))?.priceCents, 3900);
+  assert.equal((await withBrowse([other], () => searchEbayLowest(jayce)))?.priceCents, 310, "no price anywhere: nothing to judge by");
+  const played = listing("3", `${title} Heavily Played`, "9.00");
+  assert.equal((await withBrowse([played], () => searchEbayLowest({ ...jayce, marketUsdCents: 3277 })))?.priceCents, 900, "a played copy may be that cheap");
+});
+
+test("a slab is never the price, whatever its title says, and still reaches the graded list", async () => {
+  const graded: any[] = [];
+  const slab = { ...listing("1", "Ziggs, Hexplosives Expert Signature 169*/167 Radiance", "850.00"), condition: "Graded", conditionId: "2750" };
+  const raw = { ...listing("2", "Ziggs, Hexplosives Expert Signature 169*/167 Radiance NM", "980.00"), condition: "Ungraded", conditionId: "4000" };
+  const best = await withBrowse([slab, raw], () => searchEbayLowest({ ...ZIGGS, marketplace: "EBAY_AU", referenceCents: 90801 }, undefined, undefined, graded));
+  assert.equal(best?.priceCents, 98000);
+  assert.deepEqual(graded.map((g) => g.itemId), ["1"]);
+});
+
+test("the played or damaged condition in a title is read, and never a card number", () => {
+  assert.equal(conditionInTitle("Teemo Scout GG EZ 197b/298 Riftbound DAMAGED"), "DAMAGED");
+  assert.equal(conditionInTitle("Riftbound Vi 036/298 Lightly Played"), "Lightly Played");
+  assert.equal(conditionInTitle("Riftbound Vi 036/298 LP Foil"), "LP");
+  assert.equal(conditionInTitle("Riftbound Vendetta Ahri SP4/006 Crystal Rose"), null);
+  assert.equal(conditionInTitle("Riftbound Vi 036/298 NM"), null);
+});
+
+test("a damaged copy is the price only while nothing better is on sale", async () => {
+  const damaged = listing("1", "Ziggs, Hexplosives Expert Signature 169*/167 Radiance DAMAGED", "700.00");
+  const sound = listing("2", "Ziggs, Hexplosives Expert Signature 169*/167 Radiance", "880.00");
+  const search = (items: any[]) => withBrowse(items, () => searchEbayLowest({ ...ZIGGS, marketplace: "EBAY_AU", referenceCents: 90801 }));
+  assert.equal((await search([damaged, sound]))?.priceCents, 88000);
+  const alone = await search([damaged]);
+  assert.deepEqual([alone?.priceCents, alone?.condition], [70000, "DAMAGED"], "and it says so");
 });

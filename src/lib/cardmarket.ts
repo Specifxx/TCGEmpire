@@ -90,7 +90,7 @@
 // data backs it as a strong pattern: a genuine 3-print family pulled from the
 // live catalogue during review priced at €0.02 / €37.99 / €380 — a ~1,900×
 // then ~10× jump, not a close call. So this is a deliberate, narrow exception
-// to "never guess", gated by THREE independent checks, ALL required:
+// to "never guess", gated by FOUR independent checks, ALL required:
 //   1. GROUP SIZES MUST MATCH EXACTLY — our candidate count for (set, name)
 //      must equal Cardmarket's product count for (expansion, name). A mismatch
 //      means one side has catalogued something the other hasn't; abort rather
@@ -104,6 +104,11 @@
 //      than force a guess onto near-identical prices. A quiet, cheap chase
 //      print (low demand keeping it near its neighbour) fails this check and
 //      is correctly left unpriced, same as before.
+//   4. NO PRICE UNDER A QUARTER OF TCGPLAYER'S (2026-12-23) — the rule every
+//      shop's price has to pass (lib/price-sanity.ts). Radiance's Evelynn had
+//      two prices swapped: €10.00 on the US$1.49 alt art, €1.50 on the US$9.09
+//      SP3. The rarer print was the cheaper one there. One such price and the
+//      whole family aborts, since its order is not to be trusted.
 // Rows built this way carry the SAME fallback treatment as every other
 // Cardmarket row (never a headline "from" price, always labelled as a
 // reference) PLUS an explicit provenance marker in `title` — ranked by price
@@ -179,6 +184,7 @@ import { gunzipSync } from "node:zlib";
 import { readFile } from "node:fs/promises";
 import { CARDMARKET_EU_RETAILER, CARDMARKET_RETAILER } from "@/lib/constants";
 import { cardmarketProductUrl } from "@/lib/cardmarket-url";
+import { implausiblyCheap } from "@/lib/price-sanity";
 import { isForeignLanguageTitle } from "@/lib/scrape-http";
 import { classifySealed, setLessGroupKey } from "@/lib/sealed-import";
 import { poolOf, POOL_ORDER, type PoolCard } from "@/lib/box-ev";
@@ -516,7 +522,7 @@ export function buildCardmarketRows(
 
 // ---- singles, tier 2: ambiguous families recovered by price rank -----------
 // See the file header ("RECOVERING THE CHASE PRINTS") for the full rationale
-// and the three gates every family must clear.
+// and the four gates every family must clear.
 
 export interface CardmarketRankableCard extends PoolCard {
   id: string;
@@ -541,6 +547,8 @@ export function buildCardmarketRankedRows(
   cards: readonly CardmarketRankableCard[],
   products: readonly CardmarketProduct[],
   prices: readonly CardmarketPriceEntry[],
+  /** TCGplayer's US market price by card id, US cents (gate 4); a card without one is not judged. */
+  tcgUs: ReadonlyMap<string, number> = new Map(),
 ): CardmarketRankedMatch {
   const ourNamesBySet = new Map<string, Set<string>>();
   const ourGroups = new Map<string, CardmarketRankableCard[]>();
@@ -612,6 +620,9 @@ export function buildCardmarketRankedRows(
     }
     if (!stepsOk) continue;
 
+    // GATE 4: no member under a quarter of TCGplayer's market price.
+    if (ranked.some((r, i) => implausiblyCheap(Math.round(priced[i].low! * 100), "EUR", tcgUs.get(r.card.id)))) continue;
+
     familiesRanked++;
     for (let i = 0; i < ranked.length; i++) {
       const cardId = ranked[i].card.id;
@@ -637,7 +648,7 @@ export function buildCardmarketRankedRows(
 }
 
 /** Replace all Cardmarket singles rows with a fresh pull. Isolated try/catch lives in the caller. */
-export async function refreshCardmarketPrices(): Promise<{ skipped: boolean; written: number; reason?: string }> {
+export async function refreshCardmarketPrices(tcgUs?: ReadonlyMap<string, number>): Promise<{ skipped: boolean; written: number; reason?: string }> {
   if (!isCardmarketEnabled()) return { skipped: true, written: 0, reason: "CARDMARKET_DISABLED=true" };
 
   const [products, priceGuide] = await Promise.all([
@@ -663,7 +674,7 @@ export async function refreshCardmarketPrices(): Promise<{ skipped: boolean; wri
   // "RECOVERING THE CHASE PRINTS" header section. Independently switchable.
   let rankedRows: Prisma.RetailerPriceCreateManyInput[] = [];
   if (isCardmarketRankingEnabled()) {
-    const ranked = buildCardmarketRankedRows(cards, products.products, priceGuide.priceGuides);
+    const ranked = buildCardmarketRankedRows(cards, products.products, priceGuide.priceGuides, tcgUs);
     rankedRows = ranked.rows;
     console.log(`Cardmarket ranked (chase prints): ${ranked.familiesConsidered} ambiguous families sized-matched, ${ranked.familiesRanked} ranked (${ranked.rows.length} rows).`);
   }

@@ -31,8 +31,10 @@ test("the market price is converted into the market's currency, never the bid", 
 test("a graded slab gets no comparison: we hold no graded price", () => {
   const [a] = attachAuctionValues([row({ grader: "PSA", grade: 10 })], refs, "US");
   const [b] = attachAuctionValues([row({ title: "PSA 9 Riftbound Vayne, Hunter Signature SFD 223*/221" })], refs, "US");
+  const [c] = attachAuctionValues([row({ condition: "Graded" })], refs, "US");
   assert.equal(a.value, undefined);
   assert.equal(b.value, undefined);
+  assert.equal(c.value, undefined, "eBay's own label says it, the title does not");
 });
 
 test("a title that names a different card or number gets none", () => {

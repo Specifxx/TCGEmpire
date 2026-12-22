@@ -30134,3 +30134,27 @@ consistently 100 visitors a day). Bandai, Motor and SportsCardCompare stay out. 
 
 This is the fourth list that had left YGO Compare out for that reason, after the AI work, the count of AI assistants and the passes over the sites on its engine. One is left:
 the weekly Lighthouse job (`seo-audit.yml`) still skips it. A new list of all sites names YGO Compare.
+
+## 2026-12-23: A graded copy, a filler price or another stamp is not this card's price
+
+A look at the live pages found prices that were real listings of something else. We ran the rules below over every eBay row of the day (1,500 prices,
+4,314 tiles, 1,931 graded rows) and read by eye everything they refuse.
+
+- **eBay's own label counts.** A seller who picks "Graded" often leaves the grade out of the title, and 36 graded copies or accessories stood among the
+  raw prices. `isGradedItem` reads the label beside the title, more graders are read (ACE, TAG, PCG, AGS), "PSA 10 candidate" is a raw card, and cases,
+  slab stands and "art only" prints are out of the graded list (65 rows). At one grade PSA, BGS, CGC and SGC come first.
+- **One name, two signature prints.** Yone and Aphelios have one in Spiritforged and one in Radiance; a title has to name this one's set or number.
+- **The winner's promo is not the Top 8's.** A Skirmish promo comes plain, stamped "Top 8" and, for the winner, stamped "Champion", all with one number.
+  15 of the 27 eBay prices on the seven winners' pages were another copy's (Kayle's, worth US$35, stood at €4.90). `CHAMPION_STAMP` in `lib/ebay.ts`.
+- **A metal prize card nobody has priced is judged too.** 40 of the 86 have no TCGplayer price, so nothing could refuse a shop's US$0.50: 218 rows at
+  US$5 or less, against US$719 for the cheapest real one. They are held to a quarter of US$600 (`METAL_REF_USD_CENTS`).
+- **eBay and Cardmarket's ranked prices pass the shops' quarter rule.** An eBay price was judged only where a shop in that market had the card. A
+  Cardmarket family with one price under a quarter of TCGplayer's is left out whole: its order is wrong (Evelynn's two dearer prints had each
+  other's price).
+- **Stored rows go at the next import** (`clearRefusedEbayRows`), since the UK and Europe are searched every second day and Singapore once a week.
+- **The charts too.** `scripts/correct-card-history.ts` took 2,731 wrong points out of 145 day files, on metal cards, on promos that had the ordinary
+  card's price and on chase cards that had another printing's. The records page had led with "Ahri Metal now US$90, peak US$4,274". It only removes; a
+  real fall stays (Unleashed's alternate runes, US$12 to US$1 in ten days, are why an ordinary number is judged from US$100 up). One typed figure followed:
+  Radiance's middle Signature on 18 December is US$308, not US$291 (Riven's had stood at another print's US$17.73).
+- Every rule only refuses, and each has a real title in its test: `ebay-graded`, `ebay-champion-stamp`, `ebay-signature-no-set`, `ebay-low-price-guard`,
+  `metal-cards`, `price-sanity`, `cardmarket-eu`. A sound copy beats a damaged one at a lower price.

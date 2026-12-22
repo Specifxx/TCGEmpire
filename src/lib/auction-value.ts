@@ -3,7 +3,7 @@ import { cachedOrDirect, sydneyDayKey } from "./price-history";
 import { CONTENT_TAG } from "./revalidate-content";
 import { TCG_US_MARKET_READ_KEYS } from "./tcg-market-rows";
 import { mergeTcgUsRows, belowTcgPct } from "./arbitrage";
-import { cardIdentityStages, isGradedListing, type EbayCardIdentity } from "./ebay";
+import { cardIdentityStages, isChampionStamped, isGradedItem, type EbayCardIdentity } from "./ebay";
 import { metalKindOf } from "./metal-cards";
 import { usdCentsToCountry } from "./fx";
 import { cardHref } from "./card-url";
@@ -58,6 +58,7 @@ export function identityOfCard(card: ValueRef["card"]): EbayCardIdentity {
     isSignature: card.collectorNumber.includes("*"),
     isPromo: card.isPromo,
     metal: metalKindOf(card.tags),
+    championStamp: isChampionStamped(card.tags),
   };
 }
 
@@ -65,7 +66,7 @@ export function identityOfCard(card: ValueRef["card"]): EbayCardIdentity {
 export function attachAuctionValues(rows: readonly AuctionRow[], refs: readonly ValueRef[], market: Country): AuctionRowWithValue[] {
   const prepared = refs.map((r) => ({ r, stages: cardIdentityStages(identityOfCard(r.card), { allowGraded: true }) }));
   return rows.map((row) => {
-    if (row.grader || isGradedListing(row.title)) return row;
+    if (row.grader || isGradedItem(row)) return row;
     const item = { title: row.title, price: { value: "1" } };
     const hits = prepared.filter((p) => p.stages.every((s) => s.pred(item)));
     if (hits.length !== 1) return row;

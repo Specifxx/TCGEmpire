@@ -69,7 +69,7 @@ export async function GET(_req: Request, { params }: { params: { id: string } })
       ebayGradedListings: {
         where: { updatedAt: { gte: new Date(Date.now() - 72 * 3600 * 1000) } },
         orderBy: [{ grade: "desc" }, { priceCents: "asc" }],
-        take: 24,
+        take: 36, // six per market (price-import.ts GRADED_PER_CARD), six markets
         select: {
           itemId: true, cardId: true, country: true, priceCents: true, shippingCents: true,
           currency: true, url: true, title: true, imageUrl: true, grader: true, grade: true,

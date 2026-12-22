@@ -3,8 +3,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { parseGrade, isGradedListing, cardIdentityStages, type EbayCardIdentity } from "../src/lib/ebay";
+import { parseGrade, isGradedListing, isGradedItem, onlyHopesForAGrade, listingMatchesCard, CARD_ACCESSORY, GRADED_SLAB, cardIdentityStages, type EbayCardIdentity } from "../src/lib/ebay";
 import { isTwiceDailyPrinting, eBayWorthSearching } from "../src/lib/price-import";
+import { compareGrades } from "../src/lib/graded-history";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Graded (slabbed) listings, the twice-daily chase refresh, and the tabbed panel.
@@ -68,6 +69,82 @@ test("isGradedListing and parseGrade agree on what counts as graded", () => {
     assert.ok(isGradedListing(t), `${t} should be graded`);
   }
   assert.ok(!isGradedListing("Riftbound Ambessa 196/166 NM"));
+});
+
+// ── Slabs that stood as ordinary eBay prices on 22 Dec 2026 (real titles) ────
+
+test("smaller houses, joined grades and Beckett's full name are slabs, and their grade is read", () => {
+  const cases: [string, string, number][] = [
+    ["2025 RIFTBOUND ORIGINS SIGNATURE OVERNUMBER #304* LEE SIN - BLIND MONK ACE 10", "ACE", 10],
+    ["Teemo Scout GGEZ OGN 197b/298 - ACE Mint 9 - Riftbound TCG Promo Card", "ACE", 9],
+    ["2025 RIFTBOUND OGN SIGNATURE OVERNUMBER #299* KAI'SA DAUGHTER OF THE VOID TAG 10", "TAG", 10],
+    ["2025 Riftbound PCG 9.5 Origins 309*/298 Miss Fortune Bounty Hunter (Signature)", "PCG", 9.5],
+    ["Riftbound - Ahri, Alluring - Lanzamiento OGN 066/298 Origins Promo GRAAD 10 ENG 2025", "GRAAD", 10],
+    ["Riftbound Unleashed Baron Nashor Ultimate #238/219 PSA10", "PSA", 10],
+    ["BGS10 Miss Fortune Bounty Hunter Signature 309 Riftbound League of Legends", "BGS", 10],
+    ["League of Legends Riftbound Origins Lee Sin Blind Monk Signature Beckett 9.5", "BGS", 9.5],
+    ["DARIUS TRIFARIAN 2025 Riftbound Showcase Origins Alt. Art #027a PSA GEM MINT 10", "PSA", 10],
+  ];
+  for (const [title, grader, grade] of cases) {
+    assert.ok(isGradedListing(title), title);
+    assert.deepEqual(parseGrade(title), { grader, grade }, title);
+  }
+  assert.deepEqual(parseGrade("Riftbound Jinx ACE 10 (NOT PSA)"), { grader: "ACE", grade: 10 });
+});
+
+test("the smaller houses' names are ordinary words until a grade follows them", () => {
+  for (const t of ["Riftbound Ace of Spades playable Jinx NM", "Riftbound Lux price tag included", "Riftbound Origins 10 Ahri 066/298", "Riftbound Vi Destructive OGN 036/298 ace card"]) {
+    assert.ok(!isGradedListing(t), t);
+  }
+});
+
+test("eBay's own label is enough when the title says nothing about a slab", () => {
+  const leona: EbayCardIdentity = { name: "Leona, Radiant Dawn", setCode: "OGN", number: "306", total: "298", isSignature: true };
+  const title = "Leona Radiant Dawn Signature Riftbound Origins OGN 306*/298 Legend English";
+  const at = (condition: string | null, conditionId?: string) => ({ title, condition, conditionId, price: { value: "2350", currency: "CAD" } });
+  assert.equal(listingMatchesCard(at("Ungraded", "4000"), leona), true);
+  for (const label of ["Graded", "Gradée", "Bewertet", "Valutata"]) assert.equal(listingMatchesCard(at(label), leona), false, label);
+  assert.equal(listingMatchesCard(at(null, "2750"), leona), false, "the id says it in every language");
+  for (const label of ["Ungraded", "Non gradée", "Nicht bewertet", "Sin clasificar", "New", ""]) assert.equal(isGradedItem(at(label)), false, label);
+});
+
+test("a raw card sold on the grade it might get is not a slab", () => {
+  for (const title of [
+    "Riftbound Bard - Mercurial Signature Overnumbered - 228/221 PSA 10 CANDIDATE",
+    "Riftbound Pyke Bloodharbor Ripper Signature 228*/219 EN Foil PSA 10 Potential",
+    "RARE Riftbound Mel Defiant Soul 188/166 Vendetta NM OVERNUMBERED possible PSA 10",
+  ]) {
+    assert.ok(onlyHopesForAGrade({ title, condition: "Ungraded" }), title);
+    assert.ok(!onlyHopesForAGrade({ title, condition: "Graded" }), "eBay says it is one");
+  }
+  assert.ok(!onlyHopesForAGrade({ title: "Riftbound Fiora, Worthy 236/219 PSA 10" }), "Worthy is a card's name");
+});
+
+test("a frame or a case made for the card is not the card, graded or not", () => {
+  const ahri: EbayCardIdentity = { name: "Ahri, Nine-Tailed Fox", setCode: "OGN", number: "303", total: "298", isSignature: true };
+  for (const title of [
+    "Ahri Nine-Tailed Fox Signature 303*/298 Riftbound Extended Art PSA Display Case",
+    "Riftbound Ahri Nine-Tailed Fox 303*/298 Signature PSA slab frame ART ONLY",
+    "Riftbound Ahri Nine-Tailed Fox 303*/298 Signature PSA extended art case (NO CARD)",
+  ]) {
+    assert.ok(CARD_ACCESSORY.test(title), title);
+    const it = { title, price: { value: "26" } };
+    assert.ok(!cardIdentityStages(ahri, { allowGraded: true }).every((s) => s.pred(it)), title);
+  }
+});
+
+test("at the same grade the big houses come first", () => {
+  assert.deepEqual(["ACE 10", "PSA 9", "TAG 10", "CGC 10", "PSA 10"].sort(compareGrades), ["CGC 10", "PSA 10", "ACE 10", "TAG 10", "PSA 9"]);
+});
+
+test("the stored-row clean-up can hand the same patterns to Postgres", () => {
+  // Postgres and JavaScript share this much of the syntax; \b becomes \y, and a
+  // look-behind or a named group would not survive the trip (price-import.ts clearRefusedEbayRows).
+  for (const re of [GRADED_SLAB, CARD_ACCESSORY]) {
+    assert.equal(re.flags, "i");
+    assert.doesNotMatch(re.source, /\(\?<|\\[BDWk]/);
+  }
+  assert.match(read("src/lib/price-import.ts"), /await clearRefusedEbayRows\(\)\.catch\(/, "and it never fails an import");
 });
 
 // ── The price path never sees a slab ─────────────────────────────────────────

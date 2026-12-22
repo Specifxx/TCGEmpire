@@ -2,7 +2,7 @@ import type { SealedGroup } from "./sealed-import";
 import { offerStock } from "./sealed-offers";
 import type { Mover } from "./price-history";
 import type { AuctionRow } from "./ebay-auctions";
-import { gradeLabel } from "./graded-history";
+import { gradeLabel, isBigHouse } from "./graded-history";
 
 // The Black Friday / Cyber Monday PRICE WATCH (2026-11-06; DECISIONS.md, "Black
 // Friday and Cyber Monday price watch pages"). The owner's numbers for October:
@@ -138,11 +138,12 @@ export interface GradedWatchRow {
   imageUrl: string | null;
 }
 
-const gradeScore = (r: GradedListingRow): number => (r.grade ?? 0) + (r.grader?.toUpperCase() === "PSA" ? 0.01 : 0);
+const gradeScore = (r: GradedListingRow): number =>
+  (r.grade ?? 0) + (r.grader?.toUpperCase() === "PSA" ? 0.02 : isBigHouse(r.grader) ? 0.01 : 0);
 
 /**
- * One row per card: its best-graded live slab (highest grade, PSA first on a
- * tie, cheapest listing of that grade), the dearest cards first. Stale rows and
+ * One row per card: its best-graded live slab (highest grade, PSA then the other
+ * big houses first on a tie, cheapest listing of that grade), the dearest cards first. Stale rows and
  * asking prices above GRADED_WATCH_MAX_CENTS are left out.
  */
 export function gradedWatch(

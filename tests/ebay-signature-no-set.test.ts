@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { listingMatchesCard, type EbayCardIdentity } from "../src/lib/ebay";
+import { listingMatchesCard, signatureNamesInTwoSets, type EbayCardIdentity } from "../src/lib/ebay";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Signature listings that never mention the set — a second, distinct bug from
@@ -25,6 +25,9 @@ import { listingMatchesCard, type EbayCardIdentity } from "../src/lib/ebay";
 // prints share a name (36 signature cards, zero collisions) — it's a
 // one-per-champion treatment, not a per-set one, so name + "signature" alone is
 // already an unambiguous identity without also requiring the set.
+//
+// Until Radiance. Yone, Blademaster and Aphelios, Exalted now have a signature in
+// Spiritforged and one in Radiance (sharesSignatureName, at the end of this file).
 
 const item = (title: string, priceCents = "50000") => ({ title, price: { value: priceCents, currency: "AUD" } });
 
@@ -84,4 +87,38 @@ test("base (non-signature) cards still require the real collector number — unt
   const base: EbayCardIdentity = { name: "Jinx, Loose Cannon", setCode: "VEN", number: "042", total: "166", isSignature: false };
   assert.ok(!listingMatchesCard(item("Riftbound Jinx, Loose Cannon"), base), "a base card must still need its number, no free pass");
   assert.ok(listingMatchesCard(item("Riftbound Jinx, Loose Cannon VEN 042/166"), base));
+});
+
+// ── One name, two signature prints (22 Dec 2026, real titles) ────────────────
+// The Radiance Yone at about US$2,000 showed the Spiritforged one's listing.
+
+const YONE_SFD: EbayCardIdentity = { name: "Yone, Blademaster", setCode: "SFD", number: "233", total: "221", isSignature: true, sharesSignatureName: true };
+const YONE_RAD: EbayCardIdentity = { name: "Yone, Blademaster", setCode: "RAD", number: "181", total: "167", isSignature: true, sharesSignatureName: true };
+const matches = (title: string) => [YONE_SFD, YONE_RAD].filter((c) => listingMatchesCard(item(title), c)).map((c) => c.setCode);
+
+test("a name with a signature in two sets needs the set or the number", () => {
+  assert.deepEqual(matches("Riftbound Spiritforge Yone Blademaster  Overnumber Signature English"), ["SFD"]);
+  assert.deepEqual(matches("RIFTBOUND Heartsteel Yone blademaster Signature - radiance"), ["RAD"]);
+  assert.deepEqual(matches("Riftbound Yone Blademaster Signature Overnumbered 181*/167"), ["RAD"]);
+  assert.deepEqual(matches("Riftbound Yone Blademaster Signature #233*"), ["SFD"]);
+  assert.deepEqual(matches("Riftbound Yone Blademaster Signature"), [], "it could be either");
+  assert.deepEqual(matches("Riftbound Yone Blademaster Signature Spiritforged and Radiance"), [], "it names both");
+});
+
+test("a number without its total still says which card it is", () => {
+  const aphelios: EbayCardIdentity = { name: "Aphelios, Exalted", setCode: "SFD", number: "224", total: "221", isSignature: true };
+  assert.equal(listingMatchesCard(item("Riftbound TCG Aphelios Exalted Showcase Signature 179* NM"), aphelios), false);
+  assert.equal(listingMatchesCard(item("Riftbound TCG Aphelios Exalted Showcase Signature 224* NM"), aphelios), true);
+  assert.equal(listingMatchesCard(item("RANK #1 Riftbound Aphelios Exalted Signature"), aphelios), true, "a rank is not a card number");
+});
+
+test("which names are shared comes from the catalogue", () => {
+  const card = (name: string, setCode: string, collectorNumber: string) => ({ name, setCode, collectorNumber });
+  const shared = signatureNamesInTwoSets([
+    card("Yone, Blademaster", "SFD", "233*/221"),
+    card("Yone, Blademaster", "RAD", "181*/167"),
+    card("Ahri, Inquisitive", "SFD", "227*/221"),
+    card("Ahri, Inquisitive", "VEN", "101/166"),
+  ]);
+  assert.deepEqual([...shared], ["yone, blademaster"]);
 });

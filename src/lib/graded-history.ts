@@ -37,8 +37,14 @@ export function gradedSnapshot(rows: Iterable<GradedListingLite>): { cardId: str
   return [...best.values()];
 }
 
-/** Grades ordered best first: PSA 10, BGS 9.5, ..., then by grader name. */
+/** The houses collectors follow. At the same grade they come before ACE, TAG and the rest, whose slabs sell for less. */
+export function isBigHouse(grader: string | null | undefined): boolean {
+  return /^(?:PSA|BGS|CGC|SGC)$/i.test(grader ?? "");
+}
+
+/** Grades ordered best first: PSA 10, BGS 9.5, ..., the big houses first at the same grade, then by grader name. */
 export function compareGrades(a: string, b: string): number {
   const num = (s: string) => Number(s.split(" ").pop());
-  return num(b) - num(a) || a.localeCompare(b);
+  const big = (s: string) => Number(isBigHouse(s.split(" ")[0]));
+  return num(b) - num(a) || big(b) - big(a) || a.localeCompare(b);
 }
