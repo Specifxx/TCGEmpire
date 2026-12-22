@@ -3,7 +3,7 @@ import { Fragment, type ReactNode } from "react";
 import { cardHref } from "@/lib/card-url";
 import { cardImageSrc } from "@/lib/card-image-url";
 import { REVEAL_KIND_LABEL, daySources, isOfficialKind, revealDayLabel, type RevealDay } from "@/lib/reveals/legacy";
-import { isNumberedCard, revealCountLine, revealCounts, revealShelves, type RevealItem } from "@/lib/reveals/legacy-items";
+import { LEGACY_SIGNATURES_SLUG, isNumberedCard, revealCountLine, revealCounts, revealShelves, type RevealItem } from "@/lib/reveals/legacy-items";
 import { revealImageSrc } from "@/lib/reveals/legacy-live";
 import { rulesParts } from "@/lib/rules-text";
 import { LEGACY_CARD_TEXT_HEADING, LEGACY_SCHEDULE_HEADING, LEGACY_SET_CODE, nextLegacyDate } from "@/lib/sets/legacy";
@@ -27,6 +27,44 @@ function imageOf(i: RevealItem): string {
   return (i.tile && cardImageSrc(i.tile)) || i.entry.image;
 }
 
+/** The card's own page, or, for a card newer than this release, its text on the spoilers post (`textPage` from any other page). */
+export function revealHref(i: RevealItem, textPage = ""): string {
+  return i.tile ? cardHref(i.tile) : `${textPage}#${anchorOf(i)}`;
+}
+
+/** The cards, three across on a phone. `first` is how many pictures the page draws before these: only the first six load at once. */
+export function RevealGrid({ items, first = 0, showKind = false, textPage }: { items: RevealItem[]; first?: number; showKind?: boolean; textPage?: string }) {
+  return (
+    <ul className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
+      {items.map((i, n) => {
+        const at = first + n;
+        return (
+          <li key={i.key} className="min-w-0">
+            <Link href={revealHref(i, textPage)} prefetch={false} className="group block">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={imageOf(i)}
+                alt={`${i.entry.name}, Riftbound Legacy ${LEGACY_SET_CODE}-${i.collectorNumber}`}
+                width={300}
+                height={419}
+                {...(at < EAGER_IMAGES
+                  ? { loading: "eager" as const, ...(at < 3 ? { fetchPriority: "high" as const } : {}) }
+                  : { loading: "lazy" as const, decoding: "async" as const })}
+                className="aspect-[744/1039] w-full rounded-lg bg-ink-900 object-contain ring-1 ring-ink-700 group-hover:ring-brand-500"
+              />
+              <span className="mt-1 block text-xs font-semibold leading-tight text-slate-200 group-hover:text-white">{i.entry.name}</span>
+              <span className="num block text-[11px] text-slate-400">
+                {i.collectorNumber}
+                {showKind && !isOfficialKind(i.entry.kind) && ` · ${REVEAL_KIND_LABEL[i.entry.kind]}`}
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 function Shelf({ day, items, first }: RevealDay<RevealItem> & { first: number }) {
   // Say which cards are our own captures only on a day that mixes them with Riot's posts; the credit line covers the rest.
   const mixed = new Set(items.map((i) => isOfficialKind(i.entry.kind))).size > 1;
@@ -38,33 +76,7 @@ function Shelf({ day, items, first }: RevealDay<RevealItem> & { first: number })
           · {items.length} {items.length === 1 ? "card" : "cards"}
         </span>
       </h3>
-      <ul className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
-        {items.map((i, n) => {
-          const at = first + n;
-          return (
-            <li key={i.key} className="min-w-0">
-              <Link href={i.tile ? cardHref(i.tile) : `#${anchorOf(i)}`} prefetch={false} className="group block">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={imageOf(i)}
-                  alt={`${i.entry.name}, Riftbound Legacy ${LEGACY_SET_CODE}-${i.collectorNumber}`}
-                  width={300}
-                  height={419}
-                  {...(at < EAGER_IMAGES
-                    ? { loading: "eager" as const, ...(at < 3 ? { fetchPriority: "high" as const } : {}) }
-                    : { loading: "lazy" as const, decoding: "async" as const })}
-                  className="aspect-[744/1039] w-full rounded-lg bg-ink-900 object-contain ring-1 ring-ink-700 group-hover:ring-brand-500"
-                />
-                <span className="mt-1 block text-xs font-semibold leading-tight text-slate-200 group-hover:text-white">{i.entry.name}</span>
-                <span className="num block text-[11px] text-slate-400">
-                  {i.collectorNumber}
-                  {mixed && !isOfficialKind(i.entry.kind) && ` · ${REVEAL_KIND_LABEL[i.entry.kind]}`}
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+      <RevealGrid items={items} first={first} showKind={mixed} />
       <ul className="mt-2 space-y-0.5 text-xs text-slate-400">
         {daySources(items.map((i) => i.entry)).map((s) => (
           <li key={`${s.shownBy}${s.source.url}${s.imageVia?.url ?? ""}`}>
@@ -112,13 +124,16 @@ export function LegacyRevealLead({ items, children }: { items: RevealItem[]; chi
         <strong className="num text-white">{items.length} cards</strong>, newest first: {revealCountLine(revealCounts(items))}.{" "}
         {nextLegacyDate()} Tap a card for its page.
       </p>
-      <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+      <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">
         <a href={`#${headingId(LEGACY_CARD_TEXT_HEADING)}`} className="tap-link font-semibold text-brand-400 underline-offset-2 hover:underline">
-          Read every card&apos;s text ↓
+          Card text ↓
         </a>
         <a href={`#${headingId(LEGACY_SCHEDULE_HEADING)}`} className="tap-link font-semibold text-brand-400 underline-offset-2 hover:underline">
-          Preview schedule ↓
+          Preview dates ↓
         </a>
+        <Link href={`/blog/${LEGACY_SIGNATURES_SLUG}`} prefetch={false} className="tap-link font-semibold text-brand-400 underline-offset-2 hover:underline">
+          Signature cards →
+        </Link>
       </p>
 
       {open.map((d, n) => (

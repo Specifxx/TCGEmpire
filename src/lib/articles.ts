@@ -199,10 +199,10 @@ export interface Article {
   // Multiple galleries. Position each inside `body` with a `[[embed:N]]` marker on
   // its own line (N = index into this array); unplaced embeds render after the body.
   embeds?: ArticleEmbed[];
-  // A set's live "Latest reveals" strip (components/sets/RadianceReveals.tsx
-  // SetRevealsStrip), placed in `body` with a `[[reveals]]` line. Database cards
-  // only, imported by set-reveals.yml; renders nothing after the set's release.
-  reveals?: "legacy";
+  // Opens the post with the set's revealed cards until its release (components/sets/LegacyRevealLead.tsx), read live from the
+  // reveal log, and places a second live part in `body` at a `[[reveals]]` line: "legacy" shows every card and then their text;
+  // "legacy-chase" the Signatures and other chase prints, then which Legend has which (LegacyChase.tsx).
+  reveals?: "legacy" | "legacy-chase";
   // Card-image close-ups, positioned in `body` with `[[closeup:N]]` markers.
   closeups?: ArticleCloseUp[];
   // Override for the "Ready to buy?" CTA at the end of the article — lets a guide
@@ -2069,7 +2069,9 @@ The **[Seraphine Signature post](/blog/riftbound-radiance-seraphine-signature)**
 
 ## Where to see Radiance's other chase cards
 
-The Signatures are the top of Radiance's chase cards, not all of them. **[Packed Amphitheater 184/167](/card/packed-amphitheater-rad-184-167)**, the Ultimate Rare battlefield, was listed at US$2,999.99 on 16 October. The five **[K/DA special cards](/blog/riftbound-kda-cards)**, SP1 to SP5, are Radiance's other limited art. And the **[Radiance card list](/sets/radiance)** has every printing in the set, with live prices from every store we track.`,
+The Signatures are the top of Radiance's chase cards, not all of them. **[Packed Amphitheater 184/167](/card/packed-amphitheater-rad-184-167)**, the Ultimate Rare battlefield, was listed at US$2,999.99 on 16 October. The five **[K/DA special cards](/blog/riftbound-kda-cards)**, SP1 to SP5, are Radiance's other limited art. And the **[Radiance card list](/sets/radiance)** has every printing in the set, with live prices from every store we track.
+
+The next set's are on the **[Legacy Signature cards list](/blog/riftbound-legacy-signature-cards)**, which adds each one as it is shown.`,
   },
   // SERAPHINE SIGNATURE (2026-10-17, owner: "the ultimate chase one, I would
   // say, is the Seraphine one … make a blog post"). Owns `seraphine signature`,
@@ -13107,7 +13109,7 @@ Everything below is read from the card images Riot showed on the stream. [The fu
 | Domains | Fury, Mind |
 | Text | At the end of each turn, if a friendly token died this turn, put a +1 Might counter on a friendly unit. |
 
-Two printings were on screen: the standard card, and a Showcase one with different art that is numbered **252/239**. A number past the total means it is one of Legacy's 93 Showcase printings, which sit on top of the 239 numbered cards. It is the first Legacy chase card anyone has seen.
+Two printings were on screen: the standard card, and a Showcase one with different art that is numbered **252/239**. A number past the total means it is one of Legacy's 93 Showcase printings, which sit on top of the 239 numbered cards. It is the first Legacy chase card anyone has seen. The rest join the [Legacy Signature cards list](/blog/riftbound-legacy-signature-cards) as they are shown.
 
 ## What it actually asks of a deck
 
@@ -13313,7 +13315,7 @@ So Legacy is the largest set since Origins, and it has the most Showcase printin
 
 Legacy has twelve. Riot named eight in August: **Ashe, Garen, Heimerdinger, Illaoi, Karma, Lux, Tryndamere and Vladimir**. It promised "four more friends", and **Singed** is the first of those. The four **Champion Decks** are Tryndamere, Ashe, Lux and Garen.
 
-The gallery at the top shows which of them have been revealed. Most are not new faces. Seven already have an ordinary card you can look at today: [Ashe, Focused](/card/ashe-focused-unl-169-219), [Garen, Rugged](/card/garen-rugged-ogs-007-024), [Heimerdinger, Inventor](/card/heimerdinger-inventor-ogn-111-298), [Illaoi, Prophet of the Great Kraken](/card/illaoi-prophet-of-the-great-kraken-ven-109), [Karma, Channeler](/card/karma-channeler-ogn-235-298), [Tryndamere, Barbarian](/card/tryndamere-barbarian-ogn-034-298) and [Lux, Illuminated](/card/lux-illuminated-ogs-006-024). Vladimir and Singed are new to the game.
+The gallery at the top shows which of them have been revealed, and the [Legacy Signature cards list](/blog/riftbound-legacy-signature-cards) shows which have an overnumbered or signed card. Most are not new faces. Seven already have an ordinary card you can look at today: [Ashe, Focused](/card/ashe-focused-unl-169-219), [Garen, Rugged](/card/garen-rugged-ogs-007-024), [Heimerdinger, Inventor](/card/heimerdinger-inventor-ogn-111-298), [Illaoi, Prophet of the Great Kraken](/card/illaoi-prophet-of-the-great-kraken-ven-109), [Karma, Channeler](/card/karma-channeler-ogn-235-298), [Tryndamere, Barbarian](/card/tryndamere-barbarian-ogn-034-298) and [Lux, Illuminated](/card/lux-illuminated-ogs-006-024). Vladimir and Singed are new to the game.
 
 That fits the theme. Legacy is about **regional identity**, and Riot named six regions: **Demacia, Noxus, Ionia, Piltover and Zaun, Freljord and Bilgewater**. You cannot represent Demacia without Garen and Lux, or the Freljord without Ashe and Tryndamere. The first cards already carry the region on the type line: Tryndamere is Freljord, *Backwoods Ascetic* is Ionia, *Conflicted Conscript* is Noxus.
 

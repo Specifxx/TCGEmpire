@@ -33,6 +33,8 @@ Compare against `src/lib/reveals/legacy-reveals.json`. Anything not in it is a n
 1. `prisma/manual-cards.json`: append a row, `externalId` `spoiler-lgc-<nnn>-<name>`,
    `setCode` "LGC", `setName` "Legacy", `collectorNumber` "NNN/239" (runes "R01A"),
    `imageUrl` and `imageThumbUrl` `https://riftcompare.com/legacy-spoilers/<same>.jpg`.
+   A Signature is a card of its own: its own row and its own log entry, with the star in the
+   number ("252*/239", `spoiler-lgc-252s-<name>`), beside the unsigned "252/239".
    Two-domain cards: the top gem. Icons in text: `[S]` Might, `[A]` any rune, `[T]`
    exhaust, `[1]` energy, keywords in brackets (`[Reaction]`, `[Deflect 3]`).
 2. `src/lib/reveals/legacy-reveals.json`: append an entry with the same `externalId`,
@@ -47,8 +49,8 @@ Compare against `src/lib/reveals/legacy-reveals.json`. Anything not in it is a n
    copy in `thumb/`) and commits it back. Pull, look at each image, then run
    `npx tsx --test tests/legacy-reveals.test.ts tests/manual-cards.test.ts`.
 4. Open the PR and merge at once: a card is on the site **about seven minutes after the
-   merge**, without a release. `legacy-reveals-live.yml` purges the spoilers post and its
-   feed, which read the log, the card text and the pictures from `main`
+   merge**, without a release. `legacy-reveals-live.yml` purges the spoilers post, the
+   Signature page and the feed, which read the log, the card text and the pictures from `main`
    (`src/lib/reveals/legacy-live.ts`); `/sets/legacy` follows within six hours. The card's
    own page still comes with the next daily release (`build-db-push.sh` runs
    `add-manual-cards.ts`), and the gallery links it from then on.
@@ -62,6 +64,11 @@ Compare against `src/lib/reveals/legacy-reveals.json`. Anything not in it is a n
   gallery and their text is in the card list. Its count, title, description and date follow
   the log by themselves; the prose does not, so change a sentence there only when a reveal
   makes it wrong or answers it (a new Legend, a new keyword).
+- A batch with a Signature, an overnumbered card or an alternate art: read
+  `/blog/riftbound-legacy-signature-cards` too. Its list, its Legend table and its title
+  follow the log by the star and the number alone, so a missing star files a Signature as
+  overnumbered. The first Signature makes some of its prose wrong ("None had been shown",
+  "look for 252\*/239"): change those sentences the same day.
 - Add a line to `/mnt/project-files/seo/legacy-preview-log.md`.
 - Draft the Reddit post (r/riftboundtcg: link post to the spoilers post or `/sets/legacy`,
   short body with one simple table, never "I run/built this") and the Discord hub

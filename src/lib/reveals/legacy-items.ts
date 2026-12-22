@@ -10,7 +10,7 @@ import {
   type RevealDay,
   type RevealEntry,
 } from "@/lib/reveals/legacy";
-import { LEGACY_TOTAL_CARDS } from "@/lib/sets/legacy";
+import { LEGACY_LEGENDS_CONFIRMED, LEGACY_LEGENDS_TOTAL, LEGACY_TOTAL_CARDS } from "@/lib/sets/legacy";
 
 /** What is printed on the card, from its database row or, before the release that adds it, from its captured row. */
 export interface RevealFacts {
@@ -108,39 +108,53 @@ export function buildRevealItems(tiles: RevealTile[], log: RevealEntry[] = LEGAC
   return items;
 }
 
-const isRune = (n: string) => /^R\d/i.test(n);
-/** One of the 239 numbered cards ("029/239"); an alternate art ("029a/239") or a number past the total is not. */
-export function isNumberedCard(collectorNumber: string): boolean {
-  return /^\d+\/\d+$/.test(collectorNumber) && parseInt(collectorNumber, 10) <= LEGACY_TOTAL_CARDS;
+/** The prints people chase, rarest first. */
+export type ChaseTier = "signature" | "overnumbered" | "special" | "altart" | "rune";
+/** "basic" is a basic rune (R01) or a token (T03): neither one of the 239 numbered cards nor a chase print. */
+export type PrintKind = "numbered" | ChaseTier | "basic";
+
+// What a card is, read off its number: "029/239" numbered, "252*/239" a Signature, "252/239" overnumbered, "SP1/006" special,
+// "029a/239" an alternate art, "R01A" an alternate-art rune.
+export function printKind(collectorNumber: string): PrintKind {
+  if (/^R\d+[a-z]/i.test(collectorNumber)) return "rune";
+  if (/^SP/i.test(collectorNumber)) return "special";
+  if (/^[a-z]/i.test(collectorNumber)) return "basic";
+  if (collectorNumber.includes("*")) return "signature";
+  if (parseInt(collectorNumber, 10) > LEGACY_TOTAL_CARDS) return "overnumbered";
+  return /^\d+[a-z]/i.test(collectorNumber) ? "altart" : "numbered";
 }
 
-export interface RevealCounts {
-  total: number;
-  numbered: number;
-  showcase: number;
-  runes: number;
-}
+export const isNumberedCard = (collectorNumber: string) => printKind(collectorNumber) === "numbered";
+
+const many = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
+const listed = (parts: string[]) => (parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts[0]);
+
+export type RevealCounts = Record<PrintKind, number> & { total: number };
 
 export function revealCounts(items: Pick<RevealItem, "collectorNumber">[]): RevealCounts {
-  const numbered = items.filter((i) => isNumberedCard(i.collectorNumber)).length;
-  const runes = items.filter((i) => isRune(i.collectorNumber)).length;
-  return { total: items.length, numbered, runes, showcase: items.length - numbered - runes };
+  const counts: RevealCounts = { total: items.length, numbered: 0, signature: 0, overnumbered: 0, special: 0, altart: 0, rune: 0, basic: 0 };
+  for (const i of items) counts[printKind(i.collectorNumber)]++;
+  return counts;
 }
 
-/** "10 of the 239 numbered cards, 1 Showcase print and 6 runes" — only the parts there are any of. */
+/** "10 of the 239 numbered cards, 1 Showcase print and 6 alternate-art runes": only the parts there are any of. */
 export function revealCountLine(c: RevealCounts): string {
-  const parts = [
-    `${c.numbered} of the ${LEGACY_TOTAL_CARDS} numbered cards`,
-    c.showcase ? `${c.showcase} Showcase ${c.showcase === 1 ? "print" : "prints"}` : "",
-    c.runes ? `${c.runes} alternate-art ${c.runes === 1 ? "rune" : "runes"}` : "",
-  ].filter(Boolean);
-  return parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts[0];
+  const showcase = c.signature + c.overnumbered + c.special + c.altart;
+  return listed(
+    [
+      `${c.numbered} of the ${LEGACY_TOTAL_CARDS} numbered cards`,
+      showcase ? many(showcase, "Showcase print") : "",
+      c.rune ? many(c.rune, "alternate-art rune") : "",
+      c.basic ? `${c.basic} basic runes and tokens` : "",
+    ].filter(Boolean),
+  );
 }
 
-// Inside a day, what a reader scans for first: the chase prints, then Legends, then the cards by number, runes last.
+// Inside a day, what a reader scans for first: the chase prints, then Legends, then the cards by number, runes and tokens last.
 function shelfRank(i: RevealItem): number {
-  if (isRune(i.collectorNumber)) return 3;
-  if (!isNumberedCard(i.collectorNumber)) return 0;
+  const kind = printKind(i.collectorNumber);
+  if (kind === "rune" || kind === "basic") return 3;
+  if (kind !== "numbered") return 0;
   return i.facts?.type === "Legend" ? 1 : 2;
 }
 
@@ -166,4 +180,75 @@ export function legacySpoilersDescription(items: Pick<RevealItem, "revealedAt">[
   return `Every Riftbound Legacy card shown so far: ${items.length} cards with pictures and full text, newest first.${
     newest ? ` Latest reveal ${revealDayLabel(newest)}.` : ""
   }`;
+}
+
+// ── The Signature page (/blog/riftbound-legacy-signature-cards, 2026-12-22) ──────────────────────────────────────────────
+// The same reveal log, read for the prints people chase. Radiance's version of the page took more Google clicks than any other
+// on the site in October.
+
+export const LEGACY_SIGNATURES_SLUG = "riftbound-legacy-signature-cards";
+
+const CHASE_ORDER: ChaseTier[] = ["signature", "overnumbered", "special", "altart", "rune"];
+
+/** Every chase print, the rarest tier first and by number inside it. */
+export function chaseItems(items: RevealItem[]): RevealItem[] {
+  const rank = (i: RevealItem) => (CHASE_ORDER as PrintKind[]).indexOf(printKind(i.collectorNumber));
+  return items
+    .filter((i) => rank(i) >= 0)
+    .sort((a, b) => rank(a) - rank(b) || a.collectorNumber.localeCompare(b.collectorNumber, "en", { numeric: true }));
+}
+
+/** "1 overnumbered card and 6 alternate-art runes": the chase prints beside the Signatures, which the sentence before it counts. */
+export function otherChaseLine(c: RevealCounts): string | null {
+  const parts = [
+    c.overnumbered ? many(c.overnumbered, "overnumbered card") : "",
+    c.special ? many(c.special, "special card") : "",
+    c.altart ? many(c.altart, "alternate art") : "",
+    c.rune ? many(c.rune, "alternate-art rune") : "",
+  ].filter(Boolean);
+  return parts.length ? listed(parts) : null;
+}
+
+export interface ChaseRow {
+  /** The champion, or the card's own name for one that is not a Legend ("K'Sante, Courageous"). */
+  label: string;
+  base?: RevealItem;
+  overnumbered?: RevealItem;
+  signature?: RevealItem;
+}
+
+const champion = (name: string) => name.split(",")[0].trim();
+
+/**
+ * One row per Legend, then one per other card with an overnumbered or signed print, and how many Legends are still to be named.
+ * The Legends Riot has named are there from the start; the rest join as the log names them. A print whose type is not known yet
+ * sits with the Legends: beside it, a row that says "Not yet" for the same champion would contradict it.
+ */
+export function chaseRows(items: RevealItem[]): { rows: ChaseRow[]; unnamed: number } {
+  const names = (is: (type: string) => boolean) => new Set(items.filter((i) => i.facts?.type && is(i.facts.type)).map((i) => i.entry.name));
+  const legendNames = names((t) => t === "Legend");
+  const otherNames = names((t) => t !== "Legend");
+  const byName = new Map<string, ChaseRow>();
+  for (const i of items) {
+    const kind = printKind(i.collectorNumber);
+    const slot = kind === "signature" || kind === "overnumbered" ? kind : kind === "numbered" && legendNames.has(i.entry.name) ? "base" : null;
+    if (!slot) continue;
+    const row = byName.get(i.entry.name) ?? { label: i.entry.name };
+    row[slot] ??= i;
+    byName.set(i.entry.name, row);
+  }
+  const byLabel = (a: ChaseRow, b: ChaseRow) => a.label.localeCompare(b.label, "en");
+  const shown = [...byName.values()].filter((r) => !otherNames.has(r.label));
+  const others = [...byName.values()].filter((r) => otherNames.has(r.label));
+  const champions = new Set(shown.map((r) => champion(r.label)));
+  const waiting = LEGACY_LEGENDS_CONFIRMED.filter((l) => !champions.has(l.name)).map((l): ChaseRow => ({ label: l.name }));
+  return {
+    rows: [...[...shown, ...waiting].sort(byLabel), ...others.sort(byLabel)],
+    unnamed: Math.max(0, LEGACY_LEGENDS_TOTAL - champions.size - waiting.length),
+  };
+}
+
+/** The Signature page's <title>: it counts them as soon as there is one to count. */
+export function legacySignaturesTitle(signatures: number): string {
+  return `Riftbound Legacy Signature Cards: ${signatures > 0 ? `${signatures} Shown So Far` : "List, Dates & Past Prices"}`;
 }
