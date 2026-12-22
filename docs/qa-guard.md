@@ -14,7 +14,7 @@ phone (390px) widths, and files what it cannot finish.
 | product page: price | the first result's page shows a price |
 | product page: buy links | it has a buy link; every eBay link carries `campid=5339155912`, every Amazon link a `tag=`, every TCGplayer link goes through the partner link (the site's own `/out` redirects are read, never followed) |
 | filters | the list page's own keyword box narrows the list to products naming the word (a list with dropdowns only is a warning) |
-| best basket | the tool renders its controls with no error |
+| best basket | a product saved with a store row's shortlist button, or added in the tool's own search box where the rows have none, gets the tool's answer (the phone bar's Shortlist tab is not such a button) |
 | collector pulse (MTG, phone only) | the product page's Collector pulse box draws, fits the 390px screen, has three full-size answer buttons, and sits below the buy rows without touching or crowding one (`pulse: true` in `sites.ts`; never answered) |
 | on every page | no console errors (trackers and ad scripts excepted), no 5xx from the site, and on a phone nothing wider than the screen |
 

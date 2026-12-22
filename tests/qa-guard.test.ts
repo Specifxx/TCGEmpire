@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { tagProblem, EPN_CAMPAIGN } from "../scripts/qa-guard/journeys";
+import { readFileSync } from "node:fs";
+import { BASKET_ANSWER, tagProblem, EPN_CAMPAIGN } from "../scripts/qa-guard/journeys";
 import { buildId } from "../scripts/qa-guard/changed";
 import { issueBody, signature } from "../scripts/qa-guard/issues";
 import { SITES } from "../scripts/qa-guard/sites";
@@ -66,4 +67,14 @@ test("qa guard: the Collector pulse box must fit a phone and keep clear of the b
   assert.match(pulseProblems(good, buttons.slice(0, 2), buys, 390).join(), /2 answer buttons/);
   const { SITES } = await import("../scripts/qa-guard/sites");
   assert.equal(SITES.find((s) => s.key === "mtg")?.pulse, true, "MTG Compare's product pages carry the pulse box");
+});
+
+test("qa guard: Best Basket is walked with a row's own shortlist button, never the phone bar's Shortlist tab", () => {
+  const src = readFileSync("scripts/qa-guard/journeys.ts", "utf8");
+  // The tab carries the name a row's button has, so only where it is looked for tells them apart: the page's own content.
+  assert.match(src, /const add = t\.page\s*\.locator\("main"\)\s*\.getByRole\("button"/);
+  // The tool's two answers on DexCompare, MTG Compare and TCG Prices.
+  assert.match("Delivered total at stores with shipping data", BASKET_ANSWER);
+  assert.match("Partial total · 0 of 1 items priced", BASKET_ANSWER);
+  assert.doesNotMatch("Your basket · US 0 / 30 products", BASKET_ANSWER);
 });
