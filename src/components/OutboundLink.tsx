@@ -21,6 +21,7 @@ import { announceBuyClick } from "@/lib/buy-click-event";
 import { tkoArmNow } from "@/lib/takeover-kit";
 import { f1ArmNow, f1Click } from "@/lib/fold-test";
 import { isTcgHref, isTg1Row, tg1Click, tg1Seen } from "@/lib/tcg-glow";
+import { qv0Click } from "@/lib/qv-holdout";
 import { hb1Click } from "@/lib/home-box";
 import { cb1Click } from "@/lib/card-box";
 import { bb1Click } from "@/lib/browse-box";
@@ -275,6 +276,7 @@ export function OutboundLink({
     sealedBuyClick(e.currentTarget, isPaidLink(href));
     f1Click(isPaidLink(href));
     tg1Click(isPaidLink(href), isTcgHref(href));
+    qv0Click(isPaidLink(href), isTcgHref(href));
     hb1Click(isPaidLink(href));
     cb1Click(isPaidLink(href));
     bb1Click(isPaidLink(href));

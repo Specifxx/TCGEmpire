@@ -235,6 +235,10 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // vs today (off). TCGplayer clicks decide; paid clicks guard, because eBay's untagged app sales make an eBay click worth more than
   // its tags say. RiftCompare's twin is rc-tg1 (lib/tcg-glow.ts), its own coin `tg1-arm`, event `rift_tg1` k = "<arm>:<stage>".
   { id: "tg1", area: "revenue", what: "price lists: the TCGplayer row glows (soft blue wash, left edge, ring on its button) vs today (off)", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["off", "glow"], seen: "seen", goals: ["tcg", "paid", "buy", "ebay"], guard: "paid", from: "2026-12-19", to: "2027-01-01", sequential: true },
+  // rc-qv0, the quick view holdout (owner 22 Dec, card "Rift 50/50 test, 29 Dec-12 Jan"; lib/qv-holdout-boot.ts): a tap on a card or
+  // sealed quick view entry opens the pop-up (on, the control) or goes straight to the product page (off). Seen = the visit's first such
+  // tap in either arm; buy/paid/tcg = the rest of the visit, wherever the click happens (whole visit). Coin `qv0-arm`, event `rift_qv0`.
+  { id: "rc-qv0", area: "revenue", what: "Rift quick view: tap opens the pop-up (on) vs goes straight to the product page (off)", sites: ["rc"], event: "rift_qv0", kit: false, arms: ["on", "off"], seen: "seen", goals: ["buy", "paid", "tcg"], guard: "buy", from: "2026-12-29", to: "2027-01-11", sequential: true },
   { id: "rc-tg1", area: "revenue", what: "Rift price lists: the TCGplayer row glows vs today (off)", sites: ["rc"], event: "rift_tg1", kit: false, arms: ["off", "glow"], seen: "seen", goals: ["tcg", "paid", "buy"], guard: "paid", from: "2026-12-19", to: "2027-01-01", sequential: true },
   // RiftCompare's f1 (TCGEmpire #1061, lib/fold-test.ts) had no line here and no countable events until the 17 Dec audit: one event
   // `rift_f1` k = "<arm>:<stage>", seen once a visit, then the visit's first buy and first paid click. Counted from the release that
