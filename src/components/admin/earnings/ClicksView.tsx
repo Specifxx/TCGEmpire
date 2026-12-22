@@ -1,3 +1,4 @@
+import { loadSignals, signalLines } from "@/lib/analytics/signals";
 import {
   AD_STATS_KEY,
   ATTRIBUTION_DAYS,
@@ -30,13 +31,15 @@ const PLACEMENTS_SHOWN = 10;
 export async function ClicksView({ ctx }: { ctx: EarningsCtx }) {
   const { sources, costs, today, display } = ctx;
   const money = exactMoney(display);
-  const [placements, amazonClicks, reported, stats] = await Promise.all([
+  const [placements, amazonClicks, reported, stats, signals] = await Promise.all([
     loadPlacements().catch(() => null),
     loadAmazonClicks().catch(() => null),
     // Clicks the networks themselves counted (2026-12-02, owner): lib/earnings/network-clicks.ts.
     loadReportedClicks().catch(() => null),
     readStored<Record<string, unknown>>([AD_STATS_KEY, CREATOR_STATS_KEY]),
+    loadSignals().catch(() => null),
   ]);
+  const findings = signalLines(signals);
   const placed = placementRows(placements, today);
   const placedFirst = placed.filter((r, i) => r.red || i < PLACEMENTS_SHOWN);
   const placedRest = placed.filter((r) => !placedFirst.includes(r));
@@ -69,6 +72,19 @@ export async function ClicksView({ ctx }: { ctx: EarningsCtx }) {
 
   return (
     <>
+      {/* What the data says, what we change (lib/analytics/signals.ts, 2026-12-22): leaks, slow pages, searches that find nothing. */}
+      {findings.length > 0 && (
+        <Card title="What the data says, what we change" data-signals="">
+          <div className="mt-2 space-y-1 break-words text-sm text-slate-300">
+            {findings.map((l, i) => (
+              <p key={i} className={l.startsWith("  ") ? "pl-4 text-slate-400" : undefined}>
+                {l.trim()}
+              </p>
+            ))}
+          </div>
+        </Card>
+      )}
+
       {/* The placement table (lib/earnings/placements.ts, boxes and cases plan W1, 2026-12-18): views, buy clicks, click rate. */}
       <Card title="Ad placements" aside={`last ${WINDOW_DAYS} days`} data-placements="">
         {placed.length ? (

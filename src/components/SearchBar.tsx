@@ -22,6 +22,7 @@ import { AffiliateDisclosure } from "./AffiliateDisclosure";
 import { cardThumbProps } from "@/lib/card-image-url";
 import { SearchLimitPanel } from "./SearchLimitPanel";
 import type { SearchTier } from "@/lib/search-quota";
+import { missWords } from "@/lib/visit-signals";
 
 // How long a focused-but-not-yet-typing field has to stay focused before it
 // counts as "focus with intent" for search_initiated below — long enough that
@@ -393,7 +394,7 @@ export function SearchBar({
         // flooding GA4 while still catching every real miss, including
         // transient ones the visitor typed past on the way to a hit.
         if (nextResults.length === 0 && nextSealed.length === 0) {
-          trackEvent("search_no_results", { query: q, variant, guides: nextGuides.length });
+          trackEvent("search_no_results", { query: missWords(q), variant, guides: nextGuides.length });
         }
       } catch {
         /* aborted or failed — ignore */

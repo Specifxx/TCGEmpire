@@ -35,6 +35,7 @@ import { qv0Seen, qv0Skips } from "@/lib/qv-holdout";
 import { TcgSaleChip } from "@/components/TcgSaleChip";
 import { applyFilter, folds, openRange } from "@/lib/row-filter";
 import { RowFold, RowTools, useAnchor, useRowFilter } from "./RowFilter";
+import { visitStep } from "@/lib/visit-signals";
 
 // Quick-view popup for sealed products — the sealed twin of QuickView.tsx (cards).
 // Clicking a SealedTile opens this instead of expanding the whole /sealed page, so
@@ -76,6 +77,7 @@ export function SealedQuickViewProvider({ children }: { children: React.ReactNod
     // Sealed twin of QuickView's quickview_open — same event name, so the two
     // surfaces roll up into one engagement metric rather than splitting it.
     trackEvent("quickview_open", { card: group.groupKey });
+    visitStep("qv");
   }, [router]);
   const close = useCallback(() => setState(null), []);
 

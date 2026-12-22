@@ -30,6 +30,8 @@ import { loadSearchTest, searchTestInput } from "@/lib/earnings/search-test";
 import { abTestLines, loadAbTest } from "@/lib/earnings/ab-test";
 import { experimentLines, loadExperiments } from "@/lib/earnings/experiments";
 import { loadPlacements, placementLines } from "@/lib/earnings/placements";
+import { amazonGapLine } from "@/lib/earnings/amazon";
+import { loadSignals, signalLines } from "@/lib/analytics/signals";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -61,7 +63,7 @@ async function handlePOST(req: Request) {
   const today = dayIn(Date.now());
   const weekFrom = addDays(today, -7);
   const weekTo = addDays(today, -1);
-  const [hq, report, sources, costs, clicks, buy, nets, searchTest, bing, bingSubmit, signups, abTest, reported, xp, ai, place] = await Promise.all([
+  const [hq, report, sources, costs, clicks, buy, nets, searchTest, bing, bingSubmit, signups, abTest, reported, xp, ai, place, signals] = await Promise.all([
     loadHq(true),
     getLatestReport(),
     within(loadEarnings(false), 25_000, null),
@@ -78,6 +80,7 @@ async function handlePOST(req: Request) {
     within(loadExperiments(), 10_000, null),
     within(loadAiReferrals(), 30_000, null),
     within(loadPlacements(), 10_000, null),
+    within(loadSignals(), 10_000, null),
   ]);
   // Top unpaid stores per site, after the network read (its 7-day answers are shared; only the 30-day window is new calls).
   const unpaid = nets?.status === "ok" ? await within(loadUnpaidStores(nets.unpaidByProject ?? []).then((u) => (u.status === "ok" ? u.sites : null)), 40_000, null) : null;
@@ -105,7 +108,7 @@ async function handlePOST(req: Request) {
   // against the traffic-first plan's checkpoint. Reddit and Instagram have no source wired yet, so they say so.
   const weekVisitors = buy?.status === "ok" ? visitorsWeek(buy.sites, today).last7 : null;
   const scoreboard = buildScoreboard({ today, visitors: weekVisitors, googleClicks: focusGoogleClicks(hq.rows) });
-  const mail = buildWeeklyEmail({ scoreboard, hq, riftChecks: report?.results ?? [], money, growthText, siteUrl: origin, today, buyClicks: buy?.status === "ok" ? buyClicksBySite(buy.sites, weekFrom, weekTo) : null, trends: sources ? { visitors: visitorsWeek(buy?.status === "ok" ? buy.sites : [], today), earnings: earningsTrend(sources, today) } : null, networks: nets?.status === "ok" ? nets.sites : null, unpaid, search: searchTestInput(searchTest, sources, today), abTests: abTestLines(abTest, today), experiments: experimentLines(xp, today), placements: placementLines(place, today), ai: ai?.status === "ok" ? aiReferralLines(ai.sites) : [], bing: bingLines(bing), bingSubmit: bingSubmitLines(bingSubmit), signups: signupLines(signups) });
+  const mail = buildWeeklyEmail({ scoreboard, hq, riftChecks: report?.results ?? [], money, growthText, siteUrl: origin, today, buyClicks: buy?.status === "ok" ? buyClicksBySite(buy.sites, weekFrom, weekTo) : null, trends: sources ? { visitors: visitorsWeek(buy?.status === "ok" ? buy.sites : [], today), earnings: earningsTrend(sources, today) } : null, networks: nets?.status === "ok" ? nets.sites : null, unpaid, search: searchTestInput(searchTest, sources, today), abTests: abTestLines(abTest, today), experiments: experimentLines(xp, today), placements: placementLines(place, today), signals: signalLines(signals), amazonGap: amazonGapLine(sources?.find((s) => s.key === "amazon")?.throughBy, weekTo, nets?.status === "ok" ? [...nets.sites.values()].reduce((a, s) => a + s.amazon, 0) : null), ai: ai?.status === "ok" ? aiReferralLines(ai.sites) : [], bing: bingLines(bing), bingSubmit: bingSubmitLines(bingSubmit), signups: signupLines(signups) });
 
   const recipients = [...new Set([ownerEmail(), growthReportEmail()])];
   let sent = 0;
