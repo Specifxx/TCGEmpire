@@ -129,7 +129,7 @@
       "EU": 6497,
       "SG": 20000,
       "UK": 15000,
-      "US": 13997
+      "US": 12989
     },
     "OGN|Booster Case": {
       "AU": 258000,
@@ -139,14 +139,13 @@
     },
     "OGN|Booster Pack": {
       "AU": 1900,
-      "CA": 1066,
+      "CA": 999,
       "EU": 549,
       "UK": 599,
       "US": 500
     },
     "OGN|Box Set": {
-      "EU": 47990,
-      "UK": 50650
+      "EU": 47990
     },
     "OGN|Bulk Runes": {
       "EU": 700
@@ -240,14 +239,14 @@
       "EU": 7900,
       "SG": 11735,
       "UK": 7500,
-      "US": 8495
+      "US": 7495
     },
     "RAD|Booster Case": {
       "AU": 110000,
       "CA": 89999,
       "EU": 50098,
       "UK": 44999,
-      "US": 51099
+      "US": 50999
     },
     "RAD|Booster Pack": {
       "AU": 999,
@@ -354,7 +353,7 @@
       "EU": 8990,
       "SG": 15075,
       "UK": 8499,
-      "US": 14941
+      "US": 14950
     },
     "SFD|Booster Case": {
       "AU": 174000,
@@ -527,7 +526,7 @@
       "CA": 5999,
       "EU": 2750,
       "UK": 4500,
-      "US": 3919
+      "US": 2901
     },
     "UNL|Sleeved Booster": {
       "EU": 1300,
@@ -548,7 +547,7 @@
       "EU": 8700,
       "SG": 12073,
       "UK": 7499,
-      "US": 9999
+      "US": 8995
     },
     "VEN|Booster Case": {
       "AU": 125870,
@@ -575,6 +574,9 @@
     },
     "VEN|Bundle Case": {
       "US": 50019
+    },
+    "VEN|Champion Deck": {
+      "CA": 3699
     },
     "VEN|Champion Deck Display": {
       "CA": 5395
@@ -643,7 +645,7 @@
       "EU": 10990,
       "SG": 17014,
       "UK": 10000,
-      "US": 9499
+      "US": 9494
     },
     "leagueoflegendsriftboundstarterdecks": {
       "CA": 7499,
@@ -682,7 +684,7 @@
     "riftboundleagueoflegendsarcaneboxset": {
       "AU": 80000,
       "CA": 97000,
-      "US": 32500
+      "US": 34149
     },
     "riftboundleagueoflegendsarcaneboxseteng": {
       "EU": 54499
