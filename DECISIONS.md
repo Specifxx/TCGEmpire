@@ -29469,3 +29469,12 @@ that takes up too much space and diverts away from ebay / tcgplayer price rows. 
 - DexCompare and MTG Compare drop the same button, which was test k1 there. `EXPERIMENTS` k1-go and k1-duo stop on 21 Dec with the new
   `endedByOwner` note: the numbers still print, and no rule can call a winner or fire a cut on them. "go" led on buy clicks
   (53% vs 38%, p about 0.008) when he ended it. The other sites' quick views never had such a button (checked 22 Dec).
+
+## 2026-12-22: Web push for MTG Compare too, and no key to set per site
+
+Bill, 22 Dec: "we now want to maximise page visitors for all our websites rather than affiliate link clicks - that is #1 priority".
+A notification someone asked for brings them back without email, an account or anything floating over a page. The sender now also
+serves MTG Compare (`mtgcompare.app/push-feed.json`): topics `restock` (no US store had it in one daily check, one has it again) and
+`preorders`. Same rules as Dex: opt-in on a click, one a day per subscriber, the first run per topic only seeds. New
+`GET /api/sister-push` answers the PUBLIC key and each site's topics, so a new site needs no Vercel variable and its button stays
+hidden until this service supports it. Dex's trial and its 18 Jan end are unchanged. `tests/web-push.test.ts`.
