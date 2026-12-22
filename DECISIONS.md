@@ -30111,3 +30111,17 @@ a line the price stood past that.
 - **Sold out everywhere (40 cards):** the last store price and its day come first too, then "No US store we track has it in stock right now."
 - **"in US stores", not "in the United States":** eBay's row on the same page can ask less, and eBay is never "the cheapest".
 - Same rows, same facts. Titles, headings and descriptions are unchanged (title freeze to 25 Dec). `tests/card-answer.test.ts`.
+
+## 2026-12-23: The deck builder starts with the Legend
+
+/deck-builder had 1,671 Google impressions in the 28 days to 18 December, at an average place of 25.5, and no click. Its own HTML was a heading, a
+paragraph and "Loading every Riftbound card…". The first thing a deck needs, a Legend, was offered under sixty cards, at the foot of the page.
+
+- **The Legends are the first thing on the page and in its HTML** (`starterLegends`, `LegendRow`): every Legend, most looked-up first, in one row that
+  scrolls sideways. A tap before the card list has loaded is kept and added once the saved draft is back, never over it. The row stays when a Legend is
+  chosen, at the same height, so nothing under it moves. Shared decks (/d/CODE) do not show it.
+- **The side deck works on a phone.** Shift-click was the only way to fill it besides dragging, and a phone has neither. "Add to side deck" is a switch
+  beside "Fits my domains"; a Legend, Rune or Battlefield still goes where it belongs.
+- Six short steps under the builder, and links to published decks and the budget guide. The title and description are unchanged (title freeze to 25 Dec).
+- Most of those impressions are for "deck builder" with no game named, which we should not expect to win. What to watch is `deck_builder_add` per
+  `deck_builder_open`. `tests/deck-builder.test.ts`.

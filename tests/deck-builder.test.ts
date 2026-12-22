@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   addCard, autoRunes, copiesOf, deckPrice, deckToText, emptyDeck, listHash, makeShareCode, moveCard, normaliseShareCode,
-  recommend, SHARE_CODE_RE, textToDeck, validateDeck, zoneCount, type BuilderCard,
+  recommend, SHARE_CODE_RE, starterLegends, textToDeck, validateDeck, zoneCount, type BuilderCard,
 } from "../src/lib/deck-builder";
 
 // The visual deck builder's rules (2026-10-21). DECISIONS.md, "A visual deck builder".
@@ -136,4 +136,18 @@ test("a partial deck quote keeps the missing copy count separate from the subtot
   deck.main = { [spell.id]: 2, missing: 3 };
   assert.deepEqual(deckPrice(deck, byId, "US"), { cents: 200, missing: 3 });
   assert.deepEqual(deckPrice(deck, byId, "UK"), { cents: 0, missing: 5 });
+});
+
+test("the Legend row: most looked-up first, and a second printing of the same Legend is not a second Legend", () => {
+  const list = [
+    card("l1", "Annie, Dark Child", "Legend", "Fury", null, 5),
+    card("l2", "Annie, Dark Child - Starter", "Legend", "Fury", null, 90),
+    card("l3", "Teemo, Swift Scout", "Legend", "Mind", null, 40),
+    card("l4", "Teemo, Swift Scout (Panda)", "Legend", "Mind", null, 80),
+    card("l5", "Master Yi, Wuju Master", "Legend", "Calm", null, 7),
+    card("l6", "Master Yi, Wuju Bladesman", "Legend", "Calm", null, 6),
+    champ,
+  ];
+  assert.deepEqual(starterLegends(list).map((l) => l.id), ["l3", "l5", "l6", "l1"]);
+  assert.deepEqual(Object.keys(starterLegends(list)[0]).sort(), ["domain", "id", "img", "name"], "only what the row draws goes in the page");
 });
