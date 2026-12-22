@@ -1,5 +1,4 @@
 https://mtgcompare.app/us/guides/how-many-packs-in-magic-products	Googlebot	set by set||FAQPage
-https://mtgcompare.app/uk/tools	Googlebot	<title>[^<]*
-https://mtgcompare.app/sitemap.xml	bingbot	<sitemapindex||<urlset
-https://dexcompare.io/uk/tools	Googlebot	<title>[^<]*
-https://dexcompare.io/sitemap.xml	Googlebot	<sitemapindex||<urlset
+https://riftcompare.com/embed/index	Googlebot	RiftCompare
+https://riftcompare.com/champions/k-sante	Googlebot	og:image" content="[^"]*
+https://riftcompare.com/stores	Googlebot	og:image" content="[^"]*
