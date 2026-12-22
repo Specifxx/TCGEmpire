@@ -1253,7 +1253,7 @@ longer lands on its entry.
 - **The pages our Reddit posts land on open on their cards on a phone (2026-12-22):** no paragraph, strip or sign-up box above
   the first card of a Hot 40 snapshot, `/movers` or a set gallery, and nothing off the right edge at 390 px. Galleries are in the set's own
   order (`lib/collector-order.ts`), newest day first while a set is in preview. `/hot-100` and `/rising` redirect.
-  `tests/reddit-landing-phones.test.ts`. [2026-12-22](../DECISIONS.md#L29727)
+  `tests/reddit-landing-phones.test.ts`. [2026-12-22](../DECISIONS.md#L29743)
 - **RiftboundStocks per-page links:** card, champion and set pages link to
   the same page on RiftboundStocks.com through the map it publishes
   (`lib/riftboundstocks.ts`); no link when there is no match. Copy describes
