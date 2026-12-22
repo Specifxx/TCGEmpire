@@ -141,11 +141,11 @@ export default async function MoversPage() {
     },
     {
       q: "How does RiftCompare calculate a price move?",
-      a: "Each card's latest daily price is compared with its price about seven days earlier. Cards below a minimum value are excluded so a few cents on a bulk common can't top the list, and extreme outliers are filtered out. Prices are only compared on one pricing basis: when the way a price is sourced changes, as it did on 23 September 2026 when the US TCGplayer price moved from market price to the cheapest English listing, a card sits out until it has two prices on the new basis.",
+      a: "Each card's latest daily price is compared with its price around a week earlier: the middle price of the days four to ten back. Cards below a minimum value are excluded so a few cents on a bulk common can't top the list, and so is a change that is only one copy selling out or turning up: when a price changes in a single jump, a rise counts only if TCGplayer's market price (what copies really sold for) rose too, and a drop only if the new price is not far below it. Extreme outliers are filtered out. Prices are only compared on one pricing basis: when the way a price is sourced changes, as it did on 23 September 2026 when the US TCGplayer price moved from market price to the cheapest English listing, a card sits out until it has two prices on the new basis.",
     },
     {
       q: "What does 'best value' mean on this page?",
-      a: "The best-value list compares a card's current price against its recent high rather than against last week — so it surfaces cards that are cheap relative to where they have actually traded, not just cards that fell today.",
+      a: "The best-value list compares a card's current price against its recent high rather than against last week: a price it had, or beat, on at least three of the last 21 days. So it surfaces cards that are cheap relative to where they have actually traded, not just cards that fell today.",
     },
     {
       q: "Should I buy a card that is spiking?",

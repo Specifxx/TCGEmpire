@@ -29910,3 +29910,63 @@ and took those pages down like any other thin page.
 
 - The export reads `sc-domain:dexcompare.io`. The paths did not change with the host, so nothing else moves.
 - `tests/sister-demand.test.ts` holds every site in the export to the host HQ lists for it (`HQ_SITES`): the next move cannot leave this behind.
+
+## 2026-12-22: The week's movers are cards whose price moved
+
+A card's daily series is one number, the cheapest copy in any shop that day. When that copy sells, the next one up becomes the number; when a
+shop lists a damaged or wrongly named copy, that becomes it for as long as it stands. Neither is the market moving, and both headed the lists
+people open from Reddit. On 22 December "Edge of Night" led with +299%: one US$2.63 copy had sold, while TCGplayer's market price stood between
+US$10 and 11 all week.
+
+- **`lib/weekly-move.ts` decides.** "A week ago" is the middle price of the days four to ten back. A change counts when it was made in steps (no
+  single day of the last ten carries more than 60% of it), or when TCGplayer's market price, what copies really sold for, agrees: a rise in one
+  jump needs a market that rose too and a starting price of at least half of it; a drop in one jump needs a new price of at least half the
+  market and an old one no more than one and a half times it.
+- **A card with neither sits out of the lists.** Its price, chart and page are untouched. The best-value list holds its recent high to the same
+  checks, and the high is a price the card had, or beat, on at least three days.
+- **Measured on four recorded weeks (rises before and after):** 22 December 112 and 35, 15 December 89 and 32, 8 December 93 and 28, 1 December
+  122 and 52. Drops hardly change (193 and 175 on 22 December), because a visitor can buy at the new price today. The 77 rises it leaves out on
+  22 December came in one jump that TCGplayer's market price did not follow, or started from a stray copy far under it.
+- The Hot 40 snapshots, `/movers`, the home strip and the movers email all read `getPriceMovers`, so they follow. A snapshot already made keeps
+  its frozen list.
+- `tests/weekly-move.test.ts` holds real series, both ways.
+
+## 2026-12-22: Which promo a shop's title means
+
+One name can be several promos: Kai'Sa's 247/298 is an ordinary promo (US$33) and two metal ones (thousands), Teemo's 197 and 197b are US$2 and
+US$1,260. The index kept one promo per name, whichever the database sent first, and that order changed when the database moved on 19 to 21
+December. So 244 listings of ordinary promos stood on 15 metal cards; "Garen (Metal) (Best Of)" was "from US$4.55".
+
+- **All promos of a name are candidates (`pickPromo`), and the title has to leave exactly one.** Metal goes to metal and ordinary to ordinary; a
+  number in the title must be the card's own, out of the card's own total; a set it names must be the card's; then the card's own label (Best
+  Of, Prize Wall, Champion, Top 8, Oversized). Several left, or none: no match. **Nothing here may depend on database order.**
+- **A word before the number is a set only when it is one of ours.** "Alternate Art - 230*/221" was read as set "ART", "Best Of - 267/298" as set
+  "OF".
+- **Korea-only and China-only printings answer only to their own number** (303a, 174a*, 076b). "Ahri - Nine-Tailed Fox (Overnumbered)" is the
+  English 303, and which of the two took it also depended on that order; the Korean one had a false 65% drop on the weekly list. The Korean
+  launch Jinx has the English card's number, so no shop title can name it, and it no longer copies that card's 11 cents from TCGplayer.
+- `SHOP_NUMBERS`: shops print TCGplayer's number on three promos we number otherwise.
+- **Measured on the 231,802 titles we hold:** 230,873 stay, 929 move (108 kinds, each one read), none depends on order any more. About 150 rows
+  now match nothing, 20 of them in stock: titles that cannot say which card they mean ("Teemo Scout Promo").
+- `tests/promo-matching.test.ts` and `tests/regional-printings.test.ts` run every title in both database orders.
+
+## 2026-12-22: TCGplayer's price list is read until every card has come back
+
+TCGplayer's own search order shifts from one request to the next, so while we turned its pages a product could slide over a page edge: one was
+sent twice, another never. In the two weeks to 22 December that cost one to five of about 1,730 priced cards a day their TCGplayer price (Jinx
+301*, Kai'Sa 299, Volibear 300*), and with it their place in every list that needs a market price.
+
+- **The pages are asked for in product order** (`sort` by product id), cards and sealed alike, as DexCompare and MTG Compare have read the same
+  search since September: every product comes once.
+- `fetchTcgplayerProducts` also counts products by id. While some of the total are unseen it reads the pages once more, and stops as soon as all
+  have been seen. Products that never came back are counted in the log.
+- **The signed Jarvan IV had no TCGplayer price at all:** TCGplayer prints 179*/167 on him, Aphelios's number (his own is 176*), so his price
+  went to Aphelios's page. He is pinned by product id, and a pin is now asked before the number.
+
+## 2026-12-22: The virtual pack opens whole in Chrome too
+
+Pressing "Open a pack" brings the picker to the top so all fourteen cards show. In Chrome the pack opened half behind the bottom bar: the render
+that starts a pack disabled the pressed button, the focus moved, and Chrome dropped the smooth scroll. The scroll now starts after that render
+and the button is `aria-disabled` with an early return, so it keeps the focus. Measured in Chrome at 390x664, 390x844 and 1280x800, first pack and
+"Open another": every card above the bar. `tests/pack-composition.test.ts`. On the Radiance page the display's MSRP line wraps under the product's
+name on a phone instead of running out of its box.

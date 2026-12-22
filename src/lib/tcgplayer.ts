@@ -32,6 +32,7 @@
 // the importer's exact numKey/setFromTotal logic so a Signature/alt-art print is
 // never collapsed onto its base card.
 import { metalKindOf } from "@/lib/metal-cards";
+import { regionalPrinting } from "@/lib/regional-printings";
 import { prisma } from "@/lib/db";
 import type { Prisma } from "@prisma/client";
 import { TCGPLAYER_AU_RETAILER,
@@ -313,6 +314,9 @@ export function isPromoProduct(p: TcgProduct): boolean {
 // anything. Seeding this map is the only change needed on the pricing side —
 // see how it feeds into byExternal below.
 const PROMO_PRODUCT_OVERRIDES: Record<string, number> = {
+  // Not a promo: TCGplayer numbers its signed Jarvan IV 179*/167, which is Aphelios's number (ours, and the card's, is
+  // 176*). By number it was one more price for Aphelios's page and none for Jarvan's (US$288 on 21 December 2026).
+  "spoiler-rad-176s-jarvan-iv-exemplar-of-demacia": 724641, // Radiance: Jarvan IV, Exemplar of Demacia (Signature)
   "promo-ogn-263-teemo-swift-scout-altart": 670598, // riftbound-promotional-cards, alternate art
   // 2026-11-20 (owner: "a lot of these cards ... we just haven't been updating"):
   // every promo card of ours that no TCGplayer product landed on, pinned to its
@@ -479,7 +483,8 @@ function searchBody(from: number, productTypeName?: string[]) {
     },
     context: { cart: {}, shippingCountry: "US", userProfile: {} },
     settings: { useFuzzySearch: true, didYouMean: {} },
-    sort: {},
+    // A unique key, so no product moves between pages while they are read (see fetchTcgplayerProducts).
+    sort: { field: "product-id", order: "asc" },
   };
 }
 
@@ -539,21 +544,32 @@ async function fetchPageRetrying(
 // know or claim that is the full catalogue — the caller that WRITES the result
 // (refreshTcgplayerPrices) is the one responsible for not treating a short
 // list as if the catalogue actually shrank; see that function's own guard.
+//
+// THE PAGES ARE ASKED FOR IN PRODUCT ORDER. TCGplayer's own order shifts from
+// one request to the next, so a product could slide over a page edge while the
+// pages were read: one was sent twice, another never. In the two weeks to
+// 22 December 2026 that cost one to five cards a day their TCGplayer price
+// (Jinx 301*, Kai'Sa 299, Volibear 300*). DexCompare and MTG Compare have read
+// the same search by product id since September and get every product once.
+// Products are also counted by id, and while some of the total are unseen the
+// pages are read once more, stopping as soon as every one has been seen.
 export async function fetchTcgplayerProducts(): Promise<TcgProduct[]> {
-  const first = await fetchPageRetrying(0);
-  const out: TcgProduct[] = [...first.items];
-  for (let from = PAGE_SIZE; from < first.total; from += PAGE_SIZE) {
-    await sleep(250);
-    try {
-      const pg = await fetchPageRetrying(from);
-      if (pg.items.length === 0) break;
-      out.push(...pg.items);
-    } catch (e) {
-      console.warn(`TCGplayer page from=${from} gave up after retries:`, (e as Error).message);
-      break;
+  const { items, total } = await fetchPageRetrying(0);
+  const seen = new Map(items.map((p) => [p.productId, p]));
+  try {
+    for (let round = 0; round < 2; round++) {
+      for (let from = round ? 0 : PAGE_SIZE; from < total && seen.size < total; from += PAGE_SIZE) {
+        await sleep(250);
+        const page = (await fetchPageRetrying(from)).items;
+        if (page.length === 0) break;
+        for (const p of page) if (!seen.has(p.productId)) seen.set(p.productId, p);
+      }
     }
+  } catch (e) {
+    console.warn(`TCGplayer gave up after retries with ${seen.size} of ${total} products:`, (e as Error).message);
   }
-  return out.filter((p) => !p.sealed);
+  if (seen.size < total) console.warn(`TCGplayer: ${total - seen.size} of ${total} products never came back.`);
+  return [...seen.values()].filter((p) => !p.sealed);
 }
 
 // Fetch the SEALED product catalogue (booster boxes/cases, packs, Champion Decks,
@@ -714,6 +730,9 @@ export async function buildTcgplayerRows(
       // card at a thousandth of the price, so a metal card with no listing of its
       // own shows no TCGplayer price rather than the base card's.
       if (metalKindOf(c.tags)) continue;
+      // Nor for a Korea-only or China-only promo (lib/regional-printings.ts): TCGplayer does not sell it, and the
+      // English card with its number is another card. The Korean launch Jinx showed that card's 11 cents.
+      if (regionalPrinting(c.externalId)) continue;
       promoFallbackKeys.push({ cardId: c.id, key: sc ? `${sc}|${numKey(num)}` : `${c.setCode}|${numKey(num)}`, setless: !sc });
       continue;
     }
@@ -733,9 +752,13 @@ export async function buildTcgplayerRows(
   // externalId), register the product's id under the exact same "tcg-<id>" key
   // the loop above already uses for TCGplayer-created cards — the product-match
   // loop below needs no separate lookup path for this.
+  // A pinned product is that card's whatever number TCGplayer prints on it, so the pin is asked before the number.
+  const pinned = new Map<number, string>();
   for (const [cardExternalId, productId] of Object.entries(PROMO_PRODUCT_OVERRIDES)) {
     const cardId = byExternal.get(cardExternalId);
-    if (cardId) byExternal.set(`tcg-${productId}`, cardId);
+    if (!cardId) continue;
+    byExternal.set(`tcg-${productId}`, cardId);
+    pinned.set(productId, cardId);
   }
 
   const unmatchedSamples: string[] = [];
@@ -760,11 +783,12 @@ export async function buildTcgplayerRows(
     // resolve them via number+set, only via an explicit externalId link, exactly
     // like the set-less runes a few lines below.
     const sc = isPromoProduct(p) ? null : setFromTotal(total);
-    // Match by set+number first; then by externalId (our TCGplayer-created cards);
+    // Match by our own pin first, then by set+number; then by externalId (our TCGplayer-created cards);
     // finally, for set-less numbers ("R04a" runes), by the product's own setName —
     // the only set signal such a printing has.
     const setlessSet = sc ? null : setCodeFromSetName(p.setName);
     const cardId =
+      pinned.get(Number(p.productId)) ??
       (sc ? byKey.get(`${sc}|${numKey(num)}`) : undefined) ??
       byExternal.get(`tcg-${p.productId}`) ??
       (setlessSet && num ? bySetlessNum.get(`${setlessSet}|${numKey(num)}`) : undefined);

@@ -17,6 +17,19 @@ export function changeDate(iso: string): string {
 
 export const CHANGES: readonly Change[] = [
   {
+    date: "2026-12-22",
+    what: "Card movers: a card now counts as up or down only when its price really moved, not when one odd listing came or went.",
+  },
+  {
+    date: "2026-12-22",
+    what: "Promo, metal and regional cards: each shop price now sits on the right version. Some metal cards had shown the price of the ordinary promo.",
+  },
+  {
+    date: "2026-12-22",
+    what: "Virtual packs now follow Riot's published slots and odds for every set, and the whole pack opens on your screen.",
+  },
+  { date: "2026-12-22", what: "Legacy: the spoilers post opens with the cards revealed so far, and the Signature cards have a page of their own." },
+  {
     date: "2026-12-21",
     what: "On phones, the ad strip at the top of every page is gone, and the home page gets to the products sooner.",
     from: "a visitor who found too much to click before seeing a product",

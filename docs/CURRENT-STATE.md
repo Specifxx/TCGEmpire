@@ -1260,6 +1260,9 @@ longer lands on its entry.
   rows in `latest.json` on the `hot-40` branch, before Monday's posts are written. The admin button makes the same page at any time
   (`lib/mint-rising-snapshot.ts`). Frozen and noindex; the live list stays Premium. A global chart quotes US$ first.
   [2026-12-22](../DECISIONS.md#L29779)
+- **What counts as a weekly rise or drop (2026-12-22):** `lib/weekly-move.ts`, read by `/movers`, the Hot 40 snapshots, the home strip and the
+  movers email: a change made in steps, or in one jump that TCGplayer's market price backs. One copy selling out or turning up is not a move, and
+  the card sits out of the lists; its own page is untouched. `tests/weekly-move.test.ts`. [2026-12-22](../DECISIONS.md#L29914)
 - **RiftboundStocks per-page links:** card, champion and set pages link to
   the same page on RiftboundStocks.com through the map it publishes
   (`lib/riftboundstocks.ts`); no link when there is no match. Copy describes
@@ -1295,7 +1298,8 @@ longer lands on its entry.
   TCGplayer's rarity, since `foilOnly` is never set), else TCGplayer's market
   (last-sold) price, in stock either way.
   In Australia it stays a reference, never a row. Other references (Cardmarket;
-  `tcgplayer_market`) still sit below the comparison, never in it.
+  `tcgplayer_market`) still sit below the comparison, never in it. Its search is read by product id, never in TCGplayer's own shifting
+  order, and again until every id has come back; a product under a wrong number is pinned in `PROMO_PRODUCT_OVERRIDES` ([2026-12-22](../DECISIONS.md#L29953)).
   [2026-09-18](../DECISIONS.md#L8181), [2026-09-19](../DECISIONS.md#L8747),
   [2026-09-23](../DECISIONS.md#L10975), [2026-10-02](../DECISIONS.md#L16522),
   [2026-10-26](../DECISIONS.md#L19970)
@@ -1353,6 +1357,9 @@ longer lands on its entry.
   check, so a chase reprint in a new set never strands the original's
   name-only listings. [2026-09-10](../DECISIONS.md#L4284),
   [2026-09-20](../DECISIONS.md#L8969), [2026-09-26](../DECISIONS.md#L14021)
+  A promo title has to leave exactly one promo of that name (`pickPromo`: metal or not, number and total, set, label), and a Korea-only or
+  China-only printing answers only to its own number. Database order must never decide a match: tests run both orders.
+  [2026-12-22](../DECISIONS.md#L29934)
 - **Card art** comes from the `/card-art` mirror via `cardImageSrc`; OG
   images need PNG (`cardImageForOg`). Grids, lists and thumbnails use the committed
   320w/480w renditions via `cardImageSrcSet`/`cardThumbProps`; only the

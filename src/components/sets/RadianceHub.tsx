@@ -151,9 +151,9 @@ export async function RadianceHub({ country }: { country: Country }) {
         <ul className="mt-2 grid gap-2 text-sm sm:grid-cols-2">
           {RADIANCE_PRODUCTS.map((p) => (
             <li key={p.name} className="rounded-lg border border-ink-800 bg-ink-900/60 px-3 py-2">
-              <div className="flex items-baseline justify-between gap-2">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-2">
                 <span className="font-semibold text-white">{p.name}</span>
-                {p.msrp && <span className="num shrink-0 text-xs text-slate-400">MSRP {p.msrp}</span>}
+                {p.msrp && <span className="num text-xs text-slate-400">MSRP {p.msrp}</span>}
               </div>
               {p.detail && <p className="mt-1 text-xs leading-relaxed text-slate-500">{p.detail}</p>}
             </li>

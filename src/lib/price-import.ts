@@ -1,5 +1,5 @@
 // Reusable price-import engine. Pulls Riftbound singles from AU Shopify stores'
-import { metalKindOf } from "./metal-cards";
+import { metalKindOf, titleFitsMetal, METAL_TITLE } from "./metal-cards";
 import { regionalPrinting } from "./regional-printings";
 // public products.json feeds, matches them to cards, and writes RetailerPrice
 // rows + Card.lowestPriceCents. Called by scripts/import-prices.ts (CLI) and the
@@ -157,7 +157,13 @@ const ACCESSORY_TITLE = /sleeve|playmat|play\s*mat|deck\s*box|binder|portfolio|b
 
 function parseNumber(title: string): { setCode: string | null; key: string; total: string } | null {
   const pref = title.match(/\b([A-Za-z]{2,4})\s*-\s*(\d+)([a-z*]*)\s*\/\s*(\d+)/);
-  if (pref) return { setCode: pref[1].toUpperCase(), key: numKey(pref[2] + pref[3]), total: pref[4] };
+  // "Alternate Art - 230*/221", "Best Of - 267/298", "[OPP - 259/298]": a word before the number is a set only when it is
+  // one of ours. Otherwise the total says the set (setFromTotal); read as set "ART" or "OF" they matched nothing, or
+  // whichever card of that number came first.
+  if (pref) {
+    const code = pref[1].toUpperCase();
+    return { setCode: SET_CODES.has(code) ? code : null, key: numKey(pref[2] + pref[3]), total: pref[4] };
+  }
   const bare = title.match(/(\d+)([a-z*]*)\s*\/\s*(\d+)/);
   if (bare) return { setCode: null, key: numKey(bare[1] + bare[2]), total: bare[3] };
   // SETCODE-NUMBER with NO "/total" — e.g. "OGN-181 Pack of Wonders U".
@@ -231,7 +237,7 @@ export const MULTI_CARD =
 // promo when its title says so. These markers route a listing to the promo card and
 // keep it out of the base card's price.
 export const PROMO_HINT = /\bpromo\b|promotional|pre-?release|gg\s*ez|organi[sz]ed\s*play|nexus\s*night|judge\s*promo/i;
-const PROMO_WORDS = /\b(promo|promotional|pre-?release|gg\s*ez|organi[sz]ed\s*play|nexus\s*night|judge)\b/gi;
+const PROMO_WORDS = /\b(promo|promotional|pre-?release|gg\s*ez|organi[sz]ed\s*play|nexus\s*night|judge|metal|prize\s*wall|best\s*of)\b/gi;
 
 // Many TCG stores list a card with condition variants (Near Mint, Lightly Played,
 // …). Picking the absolute cheapest variant records a played/damaged copy's price,
@@ -1507,6 +1513,10 @@ export type CardLite = {
   rarity: string;
   variant: string | null;
   isPromo: boolean;
+  /** Names the few regional printings (lib/regional-printings.ts); a card without one is an ordinary card. */
+  externalId?: string | null;
+  /** Comma-separated: what tells two promos of one name apart ("metal,best of", "champion"). */
+  tags?: string | null;
 };
 
 export interface CardIndex {
@@ -1515,13 +1525,14 @@ export interface CardIndex {
   byName: Map<string, CardLite[]>;
   starIds: Set<string>;
   overIds: Set<string>;
-  promoByName: Map<string, string>;
-  promoByNum: Map<string, string>;
-  promoByNumAny: Map<string, string>;
+  promosByName: Map<string, CardLite[]>;
+  promosByNum: Map<string, CardLite[]>;
   /** Card id → name, for the number-only path's "does the title name a different card?" check. */
   nameById?: Map<string, string>;
   /** Every distinct lead name ("jax", "azir", "master yi") as its word list. */
   leadNames?: string[][];
+  /** Korea-only and China-only printings: a shop's title is one of these only when it carries that printing's own number. */
+  regionalIds?: Set<string>;
 }
 
 // Build the lookup structures resolveCardId() needs from a flat card list (base +
@@ -1535,31 +1546,34 @@ function leadWords(name: string): string[] {
   return name.split(",")[0].toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 2);
 }
 
-export function buildCardIndex(allCardRows: CardLite[]): CardIndex {
+export function buildCardIndex(allCardRows: readonly CardLite[]): CardIndex {
   // Base (non-promo) pool drives the normal matching, unchanged.
   const cards = allCardRows.filter((c) => !c.isPromo);
   // Promo pool: a promo shares the base card's number, so it's matched ONLY when a
   // listing title explicitly says "promo" (etc.) — see PROMO_HINT below.
   const promoRows = allCardRows.filter((c) => c.isPromo);
-  const promoByName = new Map<string, string>();
-  const promoByNum = new Map<string, string>();
-  const promoByNumAny = new Map<string, string>();
-  for (const c of promoRows) {
-    const nk = numKey(c.collectorNumber.split("/")[0]);
-    const nameK = nameKey(c.name);
-    if (!promoByName.has(nameK)) promoByName.set(nameK, c.id);
-    if (!promoByNum.has(`${c.setCode}|${nk}`)) promoByNum.set(`${c.setCode}|${nk}`, c.id);
-    if (!promoByNumAny.has(nk)) promoByNumAny.set(nk, c.id);
-  }
-
-  const byNum = new Map<string, string[]>();
-  const byNumAny = new Map<string, string[]>();
-  const byName = new Map<string, CardLite[]>();
+  const promosByName = new Map<string, CardLite[]>();
+  const promosByNum = new Map<string, CardLite[]>();
+  // A Korea-only or China-only printing (lib/regional-printings.ts) shares its name with the English card, so a name
+  // never picks it: "Ahri - Nine-Tailed Fox (Overnumbered)" is the English 303 every shop sells, not the Korean 303a.
+  // Only its own number does (303a, 174a*, 076b). The Korean launch Jinx is numbered 030 like the English card, so
+  // no shop title can name it and it takes no shop's price.
+  const regionalIds = new Set(allCardRows.filter((c) => regionalPrinting(c.externalId)).map((c) => c.id));
   const push = <T>(m: Map<string, T[]>, k: string, v: T) => {
     const arr = m.get(k);
     if (arr) arr.push(v);
     else m.set(k, [v]);
   };
+  for (const c of promoRows) {
+    const nk = numKey(c.collectorNumber.split("/")[0]);
+    if (regionalIds.has(c.id) && !/[a-z]$/.test(nk)) continue;
+    push(promosByName, nameKey(c.name), c);
+    push(promosByNum, `${c.setCode}|${nk}`, c);
+  }
+
+  const byNum = new Map<string, string[]>();
+  const byNumAny = new Map<string, string[]>();
+  const byName = new Map<string, CardLite[]>();
   // Track which card ids are Signature ("*") or Overnumbered so number-only
   // matches can be constrained to the right print type.
   const starIds = new Set<string>();
@@ -1583,7 +1597,7 @@ export function buildCardIndex(allCardRows: CardLite[]): CardIndex {
     const k = w.join(" ");
     if (w.length && !leadSeen.has(k)) { leadSeen.add(k); leadNames.push(w); }
   }
-  return { byNum, byNumAny, byName, starIds, overIds, promoByName, promoByNum, promoByNumAny, nameById, leadNames };
+  return { byNum, byNumAny, byName, starIds, overIds, promosByName, promosByNum, nameById, leadNames, regionalIds };
 }
 
 // The collector-number TOTAL uniquely identifies the set, so a title like
@@ -1613,8 +1627,59 @@ function setFromTotal(total?: string): string | null {
   }
 }
 
+/** The number shops print on three promos we number otherwise: TCGplayer's for two K/DA Couture cards, and its first one for the Arcane box's Viktor. */
+const SHOP_NUMBERS: Record<string, string> = {
+  "tcg-732654": "139a/166", // Akali, Rogue Assassin (KDC 004/005)
+  "tcg-732655": "164a/167", // Packed Amphitheater (KDC 005/005)
+  "tcg-678054": "246a/298", // Viktor, Leader (246b/298)
+};
+
+/** What a title says when it means this promo and not another of the same name and number. None: it is the ordinary one. */
+function promoLabels(c: CardLite): string[] {
+  const labels = (c.tags ?? "").toLowerCase().split(",").map((t) => t.trim()).filter((t) => t && t !== "metal" && t !== "organized play");
+  // No shop calls the Prize Wall metal foil (0 of 752 titles on 22 December 2026), so "(Metal) … Foil" is the Best Of one.
+  if (labels.includes("best of")) labels.push("foil");
+  // An alternate art numbered like the plain promo (Teemo, Swift Scout 263/298) carries no letter to tell it by.
+  if (!labels.length && c.rarity === "Showcase" && /^\d+(\/|$)/.test(c.collectorNumber)) labels.push("alternate art", "alt art", "showcase");
+  return labels;
+}
+
+/**
+ * The one promo in `pool` a promo title can mean, or null. One name can be several promos: Kai'Sa's 247/298 is an ordinary
+ * promo (US$33) and two metal ones (thousands), Teemo's 197 and 197b are US$2 and US$1,260. Until 2026-12-22 the first in
+ * database order took them all, so 244 ordinary listings stood on metal cards ("Garen (Metal) (Best Of)", from US$4.55).
+ */
+function pickPromo(
+  pool: readonly CardLite[] | undefined,
+  title: string,
+  num: ReturnType<typeof parseNumber>,
+  set: string | null,
+  regionalIds: Set<string> | undefined,
+): string | null {
+  let cand = (pool ?? []).filter((c) => {
+    if (!titleFitsMetal(title, metalKindOf(c.tags))) return false;
+    // A set named in the title must be the card's when no "/total" says it: Unleashed's "R02b" is not Vendetta's.
+    const inSet = !set || c.setCode === set;
+    if (!num) return inSet && !regionalIds?.has(c.id);
+    // The title's number is the printing's: another number, or the same one out of another total, is another card.
+    return [c.collectorNumber, SHOP_NUMBERS[c.externalId ?? ""]].some((printedAs) => {
+      const [own, total] = (printedAs ?? "").split("/");
+      return numKey(own) === num.key && (num.total && total ? parseInt(total, 10) === parseInt(num.total, 10) : inSet);
+    });
+  });
+  // Neither the number nor the set told them apart ("Teemo Scout Promo": 197 or 197b?).
+  const printed = (c: CardLite) => `${numKey(c.collectorNumber.split("/")[0])}/${c.collectorNumber.split("/")[1] ?? c.setCode}`;
+  if (new Set(cand.map(printed)).size > 1) return null;
+  if (cand.length > 1) {
+    const said = title.toLowerCase().replace(/\s+/g, " ").replace(/non[- ]?foil/g, "");
+    const named = cand.filter((c) => promoLabels(c).some((l) => said.includes(l)));
+    cand = named.length ? named : cand.filter((c) => !promoLabels(c).length);
+  }
+  return cand.length === 1 ? cand[0].id : null;
+}
+
 export function resolveCardId(p: ShopifyProduct, idx: CardIndex): string | null {
-  const { byNum, byNumAny, byName, starIds, overIds, promoByName, promoByNum, promoByNumAny } = idx;
+  const { byNum, byNumAny, byName, starIds, overIds, promosByName, promosByNum } = idx;
   const t = p.title;
   // Riftbound's Chinese release shares our cards' collector numbers but trades
   // far cheaper, and this matcher had NO language check at all — unlike the
@@ -1683,34 +1748,27 @@ export function resolveCardId(p: ShopifyProduct, idx: CardIndex): string | null 
   const foreignTotal =
     !!num?.total &&
     setFromTotal(num.total) == null &&
-    !(num.setCode && SET_CODES.has(num.setCode)) &&
+    !num.setCode &&
     !SET_FROM_TITLE.some(([re]) => re.test(t));
 
   // Promo listing → resolve against the PROMO pool only (a promo shares the base
   // card's number, so a promo-marked listing must never price the base card).
-  if (PROMO_HINT.test(t)) {
+  // "Metal" says promo as plainly: no ordinary card is printed on metal.
+  if (PROMO_HINT.test(t) || METAL_TITLE.test(t)) {
     const promoName = nameKey(cleanProductName(t).replace(PROMO_WORDS, " "));
-    const byNameHit = promoByName.get(promoName);
+    const byNameHit = pickPromo(promosByName.get(promoName), t, num, confidentSetCode, idx.regionalIds);
     if (byNameHit) return byNameHit;
     if (num) {
       // Same rule as below: a foreign denominator means this is not our card.
-      // promoByName above is a NAME match and is left alone.
+      // The NAME match above is independent evidence and is left alone.
       if (foreignTotal) return null;
-      const bySet = promoByNum.get(`${setCode}|${num.key}`);
-      if (bySet) return bySet;
-      // THE ANY-SET FALLBACK NEEDS A SET-UNIQUE NUMBER. It reaches across every
-      // set for a number, which is only defensible when the number itself can
-      // only belong to one of them — and a "/total" is exactly what makes that
-      // true ("134/219" is UNL and nothing else). A rune-cycle number has no
-      // total and is not unique at all: every set prints R01–R06, in base, "a"
-      // and "b" prints. Without this guard an Organized-Play rune listing that
-      // names no set (or names Unleashed, whose "b" runes we hold as ordinary
-      // Showcase cards rather than promos) fell through to whichever set's
-      // promo happened to be indexed first — reliably Vendetta's, because those
-      // are the only R-numbered promos in the catalogue. Leave it unmatched
-      // instead; a promo we cannot place is not a promo we should price.
-      if (confidentSetCode || !num.total) return null;
-      return promoByNumAny.get(num.key) ?? null;
+      // A number needs its set, from the total or the title. A rune-cycle number
+      // has no total and every set prints R01–R06, in base, "a" and "b" prints:
+      // an Organized-Play rune listing that names no set (or names Unleashed,
+      // whose "b" runes we hold as ordinary Showcase cards rather than promos)
+      // is left unmatched; a promo we cannot place is not a promo we should price.
+      if (!confidentSetCode) return null;
+      return pickPromo(promosByNum.get(`${confidentSetCode}|${num.key}`), t, num, confidentSetCode, idx.regionalIds);
     }
     return null;
   }
@@ -1736,7 +1794,10 @@ export function resolveCardId(p: ShopifyProduct, idx: CardIndex): string | null 
     num ? arr.find((c) => numKey(c.collectorNumber.split("/")[0]) === num.key) : undefined;
 
   // 1) name match, disambiguated by special-print → number → variant.
-  let cand = byName.get(nameKey(cleanProductName(t)));
+  // A regional printing is a candidate only under its own number (buildCardIndex says why).
+  let cand = byName
+    .get(nameKey(cleanProductName(t)))
+    ?.filter((c) => !idx.regionalIds?.has(c.id) || (!!num && numKey(c.collectorNumber.split("/")[0]) === num.key));
   if (cand && cand.length) {
     // A PLAIN listing (no Showcase/Signature/Overnumbered signal) can never be
     // for a chase print, and the fallback at the bottom of this block already
@@ -1876,7 +1937,7 @@ export function resolveCardId(p: ShopifyProduct, idx: CardIndex): string | null 
 
 export async function importPrices(): Promise<ImportSummary> {
   const allCardRows = await prisma.card.findMany({
-    select: { id: true, name: true, setCode: true, collectorNumber: true, rarity: true, variant: true, isPromo: true },
+    select: { id: true, name: true, setCode: true, collectorNumber: true, rarity: true, variant: true, isPromo: true, externalId: true, tags: true },
   });
   const idx = buildCardIndex(allCardRows);
 
