@@ -5,7 +5,7 @@ import { prisma } from "@/lib/db";
 import { CONTENT_TAG } from "@/lib/revalidate-content";
 import { SETS } from "@/lib/constants";
 import { SITE_URL } from "@/lib/site";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { cardDisplayName } from "@/lib/card-name";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -87,7 +87,7 @@ export const metadata: Metadata = {
   description:
     "The complete index of every Riftbound card we track, grouped by set, each linking to its own price-comparison page across every store in six markets.",
   alternates: pageAlternates(PATH),
-  openGraph: pageOpenGraph({
+  openGraph: siteOpenGraph({
     title: "Every Riftbound card | RiftCompare",
     description: "The complete card index, grouped by set, every one linked to live prices.",
     url: PATH,

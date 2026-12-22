@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { HubFaq } from "@/components/HubFaq";
 import { PullRateTable } from "@/components/PullRateTable";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { faqPage, ldJson } from "@/lib/jsonld";
 import { cardImageSrc } from "@/lib/card-image-url";
 import { getPullTally } from "@/lib/pull-rates-server";
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: { params: { set: string } }):
     title,
     description,
     alternates: pageAlternates(`/pull-rates/${set.slug}`),
-    openGraph: pageOpenGraph({ title, description, url: `/pull-rates/${set.slug}` }),
+    openGraph: siteOpenGraph({ title, description, url: `/pull-rates/${set.slug}` }),
     ...(tally?.published ? {} : { robots: { index: false, follow: true } }),
   };
 }

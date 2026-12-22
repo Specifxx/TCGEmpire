@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { setBySlug } from "@/lib/constants";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { HubFaq } from "@/components/HubFaq";
 import { PullTracker } from "@/components/PullTracker";
@@ -27,7 +27,7 @@ export function generateMetadata({ params }: { params: { set: string } }): Metad
     title,
     description,
     alternates: pageAlternates(`/tools/pull-tracker/${set.slug}`),
-    openGraph: pageOpenGraph({ title, description, url: `/tools/pull-tracker/${set.slug}` }),
+    openGraph: siteOpenGraph({ title, description, url: `/tools/pull-tracker/${set.slug}` }),
   };
 }
 

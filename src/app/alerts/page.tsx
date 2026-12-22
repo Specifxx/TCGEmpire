@@ -7,7 +7,7 @@ import { AlertsSignupCta } from "@/components/AlertsSignupCta";
 import { RelatedGuides } from "@/components/RelatedGuides";
 import { guidesForTool } from "@/lib/content/tool-guides";
 import { faqPage, ldJson, webPage } from "@/lib/jsonld";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { FREE_TARGET_ALERT_LIMIT, PLUS_TARGET_ALERT_LIMIT } from "@/lib/alert-limits";
 import { DealFinderName } from "@/components/DealFinderName";
 
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     "track riftbound card prices",
     "riftbound price drop notification",
   ],
-  openGraph: pageOpenGraph({
+  openGraph: siteOpenGraph({
     title: "Riftbound Price Alerts & Watchlists",
     description: "Track any Riftbound card and get emailed when its price hits a new low — free, across every store we track.",
     url: CANONICAL,
