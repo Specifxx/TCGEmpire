@@ -29690,6 +29690,21 @@ Bill: "two each for today", then "for riftcompare focus on legacy ... any legacy
   pre-orders on 22 December, marketplaces left out. `/legacy-preorders` still owns the live prices.
 - Both are linked from the older Legacy posts and from the set page's guides. Code: `src/lib/content/legacy-december-articles.ts`.
 
+## 2026-12-22: Three phone pages ran off the right edge, and the cause is one missing class
+
+A live pass on a 390px phone (22 Dec) found the sealed product page 414px wide (the price card, the buy button's price and
+every "View" button cut off) and /premium 426px wide (headline, plan tabs, price and the Upgrade button cut off). Both wrap
+their content in a `grid` that names its columns only from `lg` / `md` up. Below that the grid has one implicit `auto`
+track, and an `auto` track is as wide as its widest row that cannot wrap: "Buy at Galactic Toys & Collectibles" on the
+product page, the three plan tabs on /premium. Both grids now say `grid-cols-1` (`minmax(0, 1fr)`), and the plan tabs stack
+their saving chip under "Annual" on a phone so the three fit a 318px card.
+
+The rule for new work: a grid whose children can hold a nowrap or truncated line always names its phone column
+(`grid-cols-1`); never leave it implicit.
+
+Also: the "open the set" box on /browse and card pages (bb1, cb1) reserved 6.5rem, but on a phone its text wraps to five
+lines and the first and last were cut off. The slot is 8.5rem under 640px; the reservation stays fixed so nothing jumps.
+
 ## 2026-12-22: Ten missing promos added, and the two Jinx promos told apart
 
 The weekly coverage check read each unmatched TCGplayer promo's own picture (standing rule, 20 and 22 Nov: every promo has a page).

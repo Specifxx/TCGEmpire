@@ -426,6 +426,13 @@ html[data-cb="box"] .cb-slot {
   height: 6.5rem;
   overflow: hidden;
 }
+/* On a phone the block's text wraps to five lines beside the photo and the buy button: at 6.5rem its first and last lines
+   were cut off (2026-12-22). */
+@media (max-width: 639px) {
+  html[data-cb="box"] .cb-slot {
+    height: 8.5rem;
+  }
+}
 html[data-cb="box"][data-cb-empty] .cb-slot {
   display: none;
 }
@@ -437,6 +444,13 @@ html[data-bb="box"] .bb-slot {
   display: block;
   height: 6.5rem;
   overflow: hidden;
+}
+/* On a phone the block's text wraps to five lines beside the photo and the buy button: at 6.5rem its first and last lines
+   were cut off (2026-12-22). */
+@media (max-width: 639px) {
+  html[data-bb="box"] .bb-slot {
+    height: 8.5rem;
+  }
 }
 html[data-bb="box"][data-bb-empty] .bb-slot {
   display: none;
