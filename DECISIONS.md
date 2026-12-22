@@ -29900,3 +29900,13 @@ TCGplayer and Amazon purchases stay unrewarded.
 - **To turn it on, after eBay's written yes:** set `EBAY_BONUS_LIVE_FROM`, update `tests/ebay-bonus.test.ts`, and add the rule to the
   official rules on DexCompare and MTG Compare in the same release (this site's rules and privacy text follow the date by themselves).
 - If eBay says no, delete the review page, the two tables and the card.
+
+## 2026-12-22: DexCompare's search demand is read from dexcompare.io
+
+The site moved from dexcompare.app on 2026-11-17, and `scripts/sister-demand-export.mjs` went on reading the old Search Console property.
+The `demand` branch of `Specifxx/CompareEmpire` therefore held nine pages and no product for five weeks, with a fresh date on it every day, so
+no check went red. DexCompare's import keeps a tin, blister, deck or collection page that people find on Google (`lib/focus.ts` there). It knew of none,
+and took those pages down like any other thin page.
+
+- The export reads `sc-domain:dexcompare.io`. The paths did not change with the host, so nothing else moves.
+- `tests/sister-demand.test.ts` holds every site in the export to the host HQ lists for it (`HQ_SITES`): the next move cannot leave this behind.
