@@ -12,7 +12,15 @@ import { ANDROID_STRIP_BOOT, AndroidStripClose } from "./AndroidStripClose";
 // Ends on its own after ANDROID_STRIP_UNTIL; remove it once the app is in production.
 export const ANDROID_STRIP_UNTIL = "2027-01-31";
 
-export function AndroidBetaStrip({ today = new Date().toISOString().slice(0, 10) }: { today?: string }) {
+// OFF (owner, 2026-12-22: "I want all the intrusive stuff removed", after visitor feedback on pop-ups). This prompt
+// line asks every Android visitor uninvited, so it is gone; set true only with the owner's yes.
+export const ANDROID_STRIP_ON: boolean = false;
+
+export function AndroidBetaStrip(props: { today?: string }) {
+  return ANDROID_STRIP_ON ? <AndroidBetaStripOn {...props} /> : null;
+}
+
+function AndroidBetaStripOn({ today = new Date().toISOString().slice(0, 10) }: { today?: string }) {
   if (today > ANDROID_STRIP_UNTIL) return null;
   return (
     <>

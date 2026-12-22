@@ -42,7 +42,7 @@ export const DB1 = {
   desk: "db1d",
   arms: ["hold", "bubble"] as const,
   start: "2026-12-21T00:00:00Z",
-  end: "2027-01-04T00:00:00Z",
+  end: "2026-12-22T01:00:00Z", // ended early (owner, 2026-12-22: "I want all the intrusive stuff removed"; a floating pill is one)
 };
 export type Db1Arm = (typeof DB1.arms)[number];
 

@@ -29411,3 +29411,15 @@ token, not counted) still read, and "some site has rows" let that half-read repl
 when `budgetLeft()` is under its estimate (about 170 queries), and `mergeTopClicks` keeps a site's last good rows when its fresh read is
 empty or fell back to views after a refused click query; a refresh that had to keep old rows retries in 2.5 hours, not 20
 (tests/earnings-top-items.test.ts).
+
+## 2026-12-22: Nothing uninvited floats over the page any more (owner: "I want all the intrusive stuff removed")
+
+After the pop-ups went (2026-12-20) and the top banner (2026-12-21), a live check of 19 sites (phone and desktop, a fresh visitor,
+pages 1-4, Playwright in Actions) still found cards that open on their own over the page: the giveaway corner card here (about a
+fifth of a phone screen from a visit's second page), the sign-in/giveaway slide on DexCompare, MTG Compare, TCG Prices, YGO,
+FabCompare and SWUCompare, and the deals bubble (db1) on Dex. The code also still had the return and leave nudge cards on the card
+sites, OP Compare's "bar" smart-ad format and this site's Android test strip. All are off behind a hard `false` (here:
+`GIVEAWAY_CORNER_ON`, `ANDROID_STRIP_ON`), and db1 ended early (`DB1.end` 2026-12-22T01:00Z; the reader's db1 lines stop on 22 Dec,
+the rc-db1 lines too). What stays: ads inside the page (price-table rows, the phone TCGplayer row, the quick view strip), the
+bottom nav, sticky buy bars on product pages, the small Feedback buttons, alerts and sign-in a visitor asks for. The giveaway itself
+is unchanged: its page, home strip and footer link still reach it. Turn any of these back on only with the owner.
