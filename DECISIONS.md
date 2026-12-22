@@ -29723,3 +29723,32 @@ The owner's 20 Dec rule (a losing arm is cut the day the reader sees it) fired o
 1,037 on), so this is not the per-view counting artefact found in s1: buy clicks were 351 off vs 240 on (-32%, p < 0.0001), paid
 clicks 149 vs 108, and coming back on a later day was no better (87 vs 75). DexCompare's `lib/xp.ts` ends d1 at 22 Dec 05:00 UTC,
 so everyone gets "off" (no Price Duel card) from the next Dex release; `to` here is 2026-12-21. The /daily page itself stays.
+
+## 2026-12-22: Rift's shared pages open on their cards on a phone
+
+Bill: "we need to 1. understand why our sites wer eperforming well before / 2. Implement changes to help us reach a higher peak". The
+best real week (16 to 22 November) came from ranked lists and galleries posted on Reddit. Five Hot 40 snapshots brought 2,368 phone
+visitors here, the Radiance gallery 759 and `/radiance-preorders` 1,756. We opened each of those pages on a 390 px phone on the live
+site, before the weekly posts start again on 4 January.
+
+- **Hot 40 snapshot** (`/rising/<token>`): the first card stood 1,222 px down, and its price, weekly move and Buy button were off the right
+  edge of a 720 px table. Below 640 px the same table is a chart: place and move, picture and whole name, price, the week and Buy, then the
+  whole reason. First card at 475 px. Names are never `truncate`d there: a table cell cannot cut a name, it only grows, and that
+  had pushed Listings and Score off a 1280 px screen too. Those two columns wait for 1024 px.
+- **`/movers`:** the answer box says which card rose and fell the most this week and to what price. The three paragraphs on method are
+  under the lists. A phone shows ten rows a list, then "Show all 50 risers"; every row stays in the HTML. First row 653 px, from 1,080. The
+  three lists have addresses for a post: `/movers#risers`, `#drops`, `#value`.
+- **Set galleries:** first card 675 px on Legacy (from 984) and 647 px on Radiance (from about 1,350). Radiance's price-alert box now
+  sits after the twelfth card. **Cards are in the set's own order** (`lib/collector-order.ts`): reading only the digits put rune R01 and
+  special SP1 between cards 001 and 002 and opened Legacy on six runes. A set in preview shows the newest day's cards first.
+- **"Shop the top risers"** (2026-11-20) is drawn from 640 px up only. On a phone each row has its own Buy, and the hidden strip asks for no
+  prices.
+- **Pre-order tables:** beside a long store name the product's own name was cut to "Ra…" on a phone. The heading is two rows there. The
+  season bar no longer shows on the page it links to.
+- **`/hot-100` goes to `/movers`** (the sister sites' lists live at that address) and **`/rising` to `/tools/rising`**: both answered 404, and
+  the 3-day pass email linked the second.
+- **A Legacy pack is 14 cards.** We had copied the US distributor's sheet, whose slots add up to 16. Riot announced one change to the
+  standing layout, and that gives 6 Commons, 3 Uncommons, 1 Legend or Battlefield, 1 foil, 2 Rares or better and 1 Rune or Token.
+- Titles, h1s, addresses and structured data are unchanged. `tests/reddit-landing-phones.test.ts`.
+- **Read:** at the first Hot 40 and gallery posts from 4 January, pages per phone visit and visitors with a buy click, against the five
+  snapshot posts of September to November.

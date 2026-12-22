@@ -80,7 +80,7 @@ export const GIFT_FEATURES: Record<string, GiftFeature[]> = {
     { title: "Unlimited price alerts and sealed watches", line: "An email when a card hits your price, or sealed is back in stock or at RRP.", path: "/watching" },
     { title: "Best Basket for your deck", line: "The cheapest store-by-store plan for a whole list, and a deck price watch.", path: "/tools/best-basket" },
     { title: "More card scans a day", line: "Point your phone at a card and see its price in every store.", path: "/scan" },
-    { title: "Demand Finder and the full Rising Cards list", line: "The cards players search for and open most, before the price moves.", path: "/rising" },
+    { title: "Demand Finder and the full Rising Cards list", line: "The cards players search for and open most, before the price moves.", path: "/tools/rising" },
   ],
 };
 

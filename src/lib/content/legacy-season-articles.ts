@@ -308,7 +308,7 @@ Riot's product list, with contents and US list prices from the US distributor sh
 
 | Product | What is in it | US MSRP |
 | --- | --- | --- |
-| **Booster pack** | 14 cards: 6 Commons, 3 Uncommons, 1 Legend or Battlefield, 1 foil, 2 Rares or better, 2 Runes or Tokens, 1 insert | Not separately listed |
+| **Booster pack** | 14 cards: 6 Commons, 3 Uncommons, 1 Legend or Battlefield, 1 foil, 2 Rares or better, 1 Rune or Token | Not separately listed |
 | **Booster Display** (the "booster box") | 24 packs; a case is six displays | US$120 |
 | **Vault Bundle**, often listed as "Legacy Vault" | 6 booster packs, 36 basic runes, 4 full-art foil promo tokens, a storage box | US$34.99 |
 | **Champion Decks**: Tryndamere, Ashe, Lux, Garen | Sold separately; each with a paper playmat, one Legacy booster and a deck box | Not reliably published |

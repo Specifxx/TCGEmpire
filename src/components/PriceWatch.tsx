@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { formatMoney } from "@/lib/format";
 import { cardHref } from "@/lib/card-url";
@@ -70,17 +71,23 @@ export function PriceWatch({
           from xl, not lg: beside the 17rem rail, main is ~704px at 1024 and
           three 224px panels left every name 0px wide. */}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <Panel title={weekTo ? "Biggest risers" : "Spiking this week"} accent="text-up" subtitle={weekTo ? `Up the most, week to ${weekTo}` : "Up the most (7 days)"} movers={spiking} kind="up" currency={currency} empty="No notable risers yet." ebaySearch={ebaySearch} />
-        <Panel title={weekTo ? "Biggest drops" : "Biggest drops this week"} accent="text-down" subtitle={weekTo ? `Down the most, week to ${weekTo}` : "Down the most (7 days)"} movers={plummeting} kind="down" currency={currency} empty="No notable fallers yet." ebaySearch={ebaySearch} />
-        <Panel title={weekTo ? "Best value" : "Best value right now"} accent="text-gold" subtitle={weekTo ? `Off the recent high, to ${weekTo}` : "Largest discount off recent high"} movers={value} kind="down" currency={currency} empty="No standout deals yet." ebaySearch={ebaySearch} />
+        <Panel id="risers" noun="risers" title={weekTo ? "Biggest risers" : "Spiking this week"} accent="text-up" subtitle={weekTo ? `Up the most, week to ${weekTo}` : "Up the most (7 days)"} movers={spiking} kind="up" currency={currency} empty="No notable risers yet." ebaySearch={ebaySearch} />
+        <Panel id="drops" noun="drops" title={weekTo ? "Biggest drops" : "Biggest drops this week"} accent="text-down" subtitle={weekTo ? `Down the most, week to ${weekTo}` : "Down the most (7 days)"} movers={plummeting} kind="down" currency={currency} empty="No notable fallers yet." ebaySearch={ebaySearch} />
+        <Panel id="value" noun="best-value cards" title={weekTo ? "Best value" : "Best value right now"} accent="text-gold" subtitle={weekTo ? `Off the recent high, to ${weekTo}` : "Largest discount off recent high"} movers={value} kind="down" currency={currency} empty="No standout deals yet." ebaySearch={ebaySearch} />
       </div>
     </section>
   );
 }
 
-function Panel({ title, subtitle, accent, movers, kind, currency, empty, ebaySearch }: { title: string; subtitle: string; accent: string; movers: Mover[]; kind: "up" | "down"; currency: string; empty: string; ebaySearch: boolean }) {
+// Stacked on a phone, fifty risers put the drops some 3,500px down (2026-12-22), so a phone shows each list's first ten and a
+// button for the rest. Hidden by CSS below sm only: every row is in the HTML, and from sm up nothing changes.
+const PHONE_ROWS = 10;
+
+/** `id` is the list's own address, e.g. /movers#drops, for a link that means that list. */
+function Panel({ id, noun, title, subtitle, accent, movers, kind, currency, empty, ebaySearch }: { id: string; noun: string; title: string; subtitle: string; accent: string; movers: Mover[]; kind: "up" | "down"; currency: string; empty: string; ebaySearch: boolean }) {
+  const [all, setAll] = useState(false);
   return (
-    <div className="card-surface p-4">
+    <div id={id} className="card-surface scroll-mt-header p-4">
       {/* Title over subtitle, always. Side by side, the longer titles wrapped
           and the shorter didn't, so the three panels' first rows started at
           different heights (465/489/489px at 1280, measured 2026-09-23). */}
@@ -92,10 +99,15 @@ function Panel({ title, subtitle, accent, movers, kind, currency, empty, ebaySea
         <p className="py-6 text-center text-xs text-slate-600">{empty}</p>
       ) : (
         <ul className="divide-y divide-ink-800">
-          {movers.map((m) => (
-            <MoverRow key={m.card.id} m={m} up={kind === "up"} currency={currency} buy={ebaySearch} />
+          {movers.map((m, i) => (
+            <MoverRow key={m.card.id} m={m} up={kind === "up"} currency={currency} buy={ebaySearch} className={!all && i >= PHONE_ROWS ? "max-sm:hidden" : undefined} />
           ))}
         </ul>
+      )}
+      {!all && movers.length > PHONE_ROWS && (
+        <button type="button" onClick={() => setAll(true)} className="btn-ghost mt-2 min-h-11 w-full text-sm sm:hidden">
+          Show all {movers.length} {noun}
+        </button>
       )}
       {/* The plain card name, not the display name: eBay reads "(A, B)" in a
           query as an OR group, and a search for the name finds every printing. */}
@@ -109,12 +121,12 @@ function Panel({ title, subtitle, accent, movers, kind, currency, empty, ebaySea
 // `buy` (the /movers page, boardroom 2026-11-20): a "Buy" pill under the move, inside the row's own link, so a tap
 // opens the same quick view (eBay and TCGplayer first). Under the price, not beside it: a button beside every row
 // squeezed names to ~44px at 390px (2026-09-27), and the price column is already wide enough for the pill.
-export function MoverRow({ m, up, currency, spark = true, buy = false }: { m: Mover; up: boolean; currency: string; spark?: boolean; buy?: boolean }) {
+export function MoverRow({ m, up, currency, spark = true, buy = false, className }: { m: Mover; up: boolean; currency: string; spark?: boolean; buy?: boolean; className?: string }) {
   const { open } = useQuickView();
   const c = m.card;
   const pos = m.pct > 0;
   return (
-    <li>
+    <li className={className}>
       {/* Real href for crawlers, sharing and middle/ctrl-click; a plain left-click
           still opens the instant quick view (same pattern as CardTile). */}
       <Link
@@ -134,18 +146,20 @@ export function MoverRow({ m, up, currency, spark = true, buy = false }: { m: Mo
           )}
         </div>
         <div className="min-w-0 flex-1">
-          <div className="truncate text-sm font-semibold text-white">{cardDisplayName(c.name, c)}</div>
+          {/* The whole name, on as many lines as it takes (2026-12-22): "Lillia, Prote…" named no card, and the price
+              column beside it is three lines tall already, so a second line adds no height. */}
+          <div className="text-sm font-semibold leading-snug text-white">{cardDisplayName(c.name, c)}</div>
           <div className="text-[11px] text-slate-500">{c.setCode} · {c.collectorNumber}</div>
         </div>
         {/* The sparkline goes wherever it would squeeze the name to a stub
-            (2026-09-23): below 360px (84px price + 80px sparkline left names
-            24px at 320; 114px without it) and in the three-column 1280–1535
+            (2026-09-23): on phones (it left names 84px at 390, eight to eleven
+            letters: 2026-12-22) and in the three-column 1280–1535
             band (names 45px with it, 135–189px without). The quick view keeps
             the full chart. `upIsGood`: these panels use the MARKET convention
             like their titles and the % beside it, so a riser is green here,
             not the per-card buyer red that drew red lines next to "+170%". */}
         {spark && (
-          <div className="hidden shrink-0 min-[360px]:block xl:hidden 2xl:block">
+          <div className="hidden shrink-0 sm:block xl:hidden 2xl:block">
             <Sparkline points={m.points} up={up} upIsGood />
           </div>
         )}
