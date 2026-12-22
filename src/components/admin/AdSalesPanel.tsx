@@ -33,7 +33,7 @@ export async function AdSalesPanel() {
   const paidBy = (h: string) => paid.filter((r) => r.tier === "spotlight" && r.storeHost === h).reduce((n, r) => n + r.amountCents, 0);
   const pct = Math.round(COMPARE_COMMISSION_RATE * 100);
   return (
-    <section className="card-surface mt-4 rounded-2xl border border-ink-700 p-4" data-ad-sales>
+    <section className="card-surface mt-3 rounded-2xl border border-ink-700 p-3 sm:mt-4 sm:p-4" data-ad-sales>
       <h2 className="text-sm font-extrabold text-white">Ad sales to stores and companies (already in the Stripe line)</h2>
       <p className="mt-1 text-xs text-slate-400">Gross US$, counted when the card is charged on approval. The Stripe line above is the same money net of fees.</p>
       <div className="mt-3 overflow-x-auto"><table className="w-full text-sm">
