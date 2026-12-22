@@ -29447,3 +29447,14 @@ that is like spam. Honestly we should get rid of 95% of all emails and leave onl
 - Measured from the runs' own logs: marketing was ~1,000-2,300 a week (xmas 765 sent 16-21 Dec; giveaway 1,150, pop-ups-off 1,164
   and weekly-drop 1,156 queued); what stays is ~130 a week (Rift alerts ~80, sister alerts ~35, digests ~16, plus sign-in mail).
   Opt-outs rose from 37 to 52 during the Christmas batch.
+## 2026-12-22: Nothing uninvited floats over the page any more (owner: "I want all the intrusive stuff removed")
+
+After the pop-ups went (2026-12-20) and the top banner (2026-12-21), a live check of 19 sites (phone and desktop, a fresh visitor,
+pages 1-4, Playwright in Actions) still found cards that open on their own over the page: the giveaway corner card here (about a
+fifth of a phone screen from a visit's second page), the sign-in/giveaway slide on DexCompare, MTG Compare, TCG Prices, YGO,
+FabCompare and SWUCompare, and the deals bubble (db1) on Dex. The code also still had the return and leave nudge cards on the card
+sites, OP Compare's "bar" smart-ad format and this site's Android test strip. All are off behind a hard `false` (here:
+`GIVEAWAY_CORNER_ON`, `ANDROID_STRIP_ON`), and db1 ended early (`DB1.end` 2026-12-22T01:00Z; the reader's db1 lines stop on 22 Dec,
+the rc-db1 lines too). What stays: ads inside the page (price-table rows, the phone TCGplayer row, the quick view strip), the
+bottom nav, sticky buy bars on product pages, the small Feedback buttons, alerts and sign-in a visitor asks for. The giveaway itself
+is unchanged: its page, home strip and footer link still reach it. Turn any of these back on only with the owner.

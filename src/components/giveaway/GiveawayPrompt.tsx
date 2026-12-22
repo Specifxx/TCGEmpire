@@ -48,7 +48,15 @@ export function markGiveawayEntered() {
   save(markDone(load()));
 }
 
+// OFF (owner, 2026-12-22: "I want all the intrusive stuff removed", after visitor feedback on pop-ups). This card
+// appears uninvited over the page, so it is gone; set true only with the owner's yes.
+export const GIVEAWAY_CORNER_ON: boolean = false;
+
 export function GiveawayPrompt() {
+  return GIVEAWAY_CORNER_ON ? <GiveawayPromptOn /> : null;
+}
+
+function GiveawayPromptOn() {
   const G = currentGiveaway();
   const path = usePathname() ?? "/";
   const [open, setOpen] = useState(false);
