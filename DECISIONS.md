@@ -29614,3 +29614,14 @@ did not cause it, but reading it showed two things to fix.
 - To challenge again, first add custom "bypass" rules (they run before Bot Protection) for `/api/ebay/` on TCG Prices and for the
   helpers above, then change the file and run the job.
 - For any one-off job on a branch that changes something live: never merge it to `main` with its `push` trigger.
+
+## 2026-12-22: Two more Legacy posts, one for the mechanics and one for the choice of product
+
+Bill: "two each for today", then "for riftcompare focus on legacy ... any legacy spoilers or new mechanics or preorders".
+
+- `/blog/riftbound-legacy-mechanics-explained` explains the mechanics on the ten cards Riot has shown. Riot has published no rule for
+  United, so the post quotes the card and labels the reading as ours. **After Riot's overview article (4 January 2027), correct the
+  post and only then consider a `/keywords/united` page.**
+- `/blog/riftbound-legacy-booster-box-vs-vault-bundle` helps a buyer choose a product. Its prices are the cheapest open store
+  pre-orders on 22 December, marketplaces left out. `/legacy-preorders` still owns the live prices.
+- Both are linked from the older Legacy posts and from the set page's guides. Code: `src/lib/content/legacy-december-articles.ts`.

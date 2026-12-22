@@ -12,6 +12,7 @@ import { RADIANCE_PRICE_ARTICLES } from "./content/radiance-price-articles";
 import { RIOT_DRAWINGS_ARTICLES } from "./content/riot-drawings-articles";
 import { COLLECTION_ARTICLES } from "./content/collection-articles";
 import { TREND_ARTICLES } from "./content/trend-articles";
+import { LEGACY_DECEMBER_ARTICLES } from "./content/legacy-december-articles";
 import { BOX_CHOICE_ARTICLES } from "./content/box-choice-articles";
 import { monthYear } from "./content/month-year";
 import { REACTION_REMINDERS } from "./keywords";
@@ -13279,6 +13280,8 @@ Riot also showed the art of an over-numbered Vladimir Legend, an unnamed card's 
 
 **Singed is a Legend, and he is new to Riftbound** ([what Mad Chemist does](/blog/riftbound-singed-legend-mad-chemist)). *Mad Chemist* is the first of Legacy's "four more friends" to be named, and Singed has never had a Riftbound card in any form. That makes two champions genuinely new to the game, Vladimir and Singed. His Legend wants tokens dying every turn, which lines up with the Scrap gear tokens Heimerdinger's *Upgrade!!!* makes and the Ionian token from *Conflicted Conscript*.
 
+For what United, Repeat and the +1 counters do, see [Legacy's mechanics explained](/blog/riftbound-legacy-mechanics-explained).
+
 **Gear is a real theme.** Three of the cards are gear or care about gear: *Upgrade!!!* turns your gear into units for a turn, *Piltovan Demolisher* grows for every friendly gear that died, and the Scrap tokens kill themselves to add a resource. *Wanderer's Seal* is the cheap end of it: a one-cost gear that adds a resource at Reaction speed, carrying the same reminder line as Scrap, "Abilities that add resources can't be reacted to." It is numbered 239 of 239, the last card in the set.
 
 **Journey to the Freljord was the "from your collection" card.** Its text is now public: it reveals a Mighty unit from your collection, not your deck, and puts it into your hand. Riftbound has not printed a card that reaches outside the game before; how organised play handles "your collection" is a question Riot has not answered yet, and we will not guess.
@@ -13451,6 +13454,7 @@ We will update this page as previews land from Convergence Fest onward. Until th
   ...COLLECTION_ARTICLES,
   ...TREND_ARTICLES,
   ...BOX_CHOICE_ARTICLES,
+  ...LEGACY_DECEMBER_ARTICLES,
   {
     slug: "riftbound-gift-of-the-rift-bundle",
     category: "blog",
