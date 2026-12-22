@@ -19,10 +19,10 @@ jobs:
             mkdir -p /tmp/$name/.vercel; echo "{\"projectId\":\"$id\",\"orgId\":\"$TEAM\"}" > /tmp/$name/.vercel/project.json
             (cd /tmp/$name; timeout 100 vercel logs requests --environment production --since "$since" --query 'httpStatus >= 500 AND httpStatus < 600' --limit 400 --json --token "$VERCEL_TOKEN" > out.txt 2> err.txt || true
             echo "ROW == $name lines $(wc -l < out.txt)"; head -c 600 err.txt
-            head -3 out.txt | sed "s/^/ROW raw /"
+            true
             node -e '
-              const L=require("fs").readFileSync("out.txt","utf8").trim().split("\n").filter(Boolean).map(l=>{try{return JSON.parse(l)}catch{return null}}).filter(Boolean);
-              if(L[0])console.log("ROW keys",JSON.stringify(L[0]).slice(0,1800));
-              const c={};for(const r of L){const m=(r.message||(r.logs||[]).map(x=>x.message).join(" | ")||"").replace(/\s+/g," ").slice(0,260);const k=(r.responseStatusCode||r.httpStatus||r.statusCode||r.status)+" "+(r.requestPath||r.httpPath||r.httpRoute||r.url||r.path||"").split("?")[0]+" :: "+m;c[k]=(c[k]||0)+1}
-              for(const [k,v] of Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,30))console.log("ROW",v,k)')
+              const L=require("fs").readFileSync("out.txt","utf8").trim().split("\n").filter(Boolean).map(l=>{try{return const o=JSON.parse(l);return o.data||o}catch{return null}}).filter(Boolean);
+              if(L[0])console.log("ROW keys",JSON.stringify(L[0]).slice(0,10));
+              const c={};for(const r of L){const m=(r.message||(r.logs||[]).map(x=>x.message).join(" | ")||"").replace(/\s+/g," ").slice(0,260);const k=(r.responseStatusCode||r.httpStatus||r.statusCode||r.status)+" "+" "+(r.pathType||"")+" "+(r.cacheResult||"")+" "+(r.requestPath||r.httpPath||r.httpRoute||r.url||r.path||"").split("?")[0]+" :: "+m;c[k]=(c[k]||0)+1}
+              for(const [k,v] of Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,30))console.log("ROW",v,k);const ua={};for(const r of L){const u=(r.clientUserAgent||"").match(/Googlebot|bingbot|GPTBot|OAI-SearchBot|ChatGPT-User|Claude\w*|Perplexity\w*|Amazonbot|meta-\w+/)?.[0]||"other";ua[u]=(ua[u]||0)+1}console.log("ROW UA",JSON.stringify(ua),"first",L.at(-1)?.timestamp)')
           done < scripts/tmp-logs.txt
