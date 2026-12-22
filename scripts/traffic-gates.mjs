@@ -26,13 +26,14 @@ export const POPUP_LINE = 200;
 export const OFF_SHARE = 0.8;
 
 // Growing sites: key → Vercel project name pattern. Flagships (RiftCompare, DexCompare, MTG Compare, TCG Prices) are
-// deliberately absent. Merged or paused sites (YGO, Bandai, Motor, SportsCardCompare) are left out: they serve redirects
-// or nothing.
+// deliberately absent. Merged or paused sites (Bandai, Motor, SportsCardCompare) are left out: they serve redirects or
+// nothing. YGO Compare was one of them until 18 Dec 2026; it is its own site again.
 export const GROWING = {
   op: /^opcompare$|^op-compare$/,
   gundam: /gundam/,
   lorcana: /lorcana/,
   cyberpunk: /cyberpunk/,
+  ygo: /^ygocompare$/,
   fab: /fabcompare/,
   swu: /swucompare/,
   trd: /tcgreleasedates/,

@@ -30125,3 +30125,12 @@ paragraph and "Loading every Riftbound card…". The first thing a deck needs, a
 - Six short steps under the builder, and links to published decks and the budget guide. The title and description are unchanged (title freeze to 25 Dec).
 - Most of those impressions are for "deck builder" with no game named, which we should not expect to win. What to watch is `deck_builder_add` per
   `deck_builder_open`. `tests/deck-builder.test.ts`.
+
+## 2026-12-23: YGO Compare earns its ads by traffic too
+
+The traffic gate of 19 December left YGO Compare out as a site that only redirects. It has been its own site again since 18 December, so its phones kept a TCGplayer strip the
+owner's rule turns off. `ygo` is one of the growing sites in `scripts/traffic-gates.mjs` now, and the site reads its answer at each build (ygocompare #397, off until it has
+consistently 100 visitors a day). Bandai, Motor and SportsCardCompare stay out. `tests/traffic-gates.test.ts`.
+
+This is the fourth list that had left YGO Compare out for that reason, after the AI work, the count of AI assistants and the passes over the sites on its engine. One is left:
+the weekly Lighthouse job (`seo-audit.yml`) still skips it. A new list of all sites names YGO Compare.
