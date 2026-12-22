@@ -1257,7 +1257,7 @@ longer lands on its entry.
 - **A Hot 40 link is made every Sunday (2026-12-22):** `hot-40.yml` calls `/api/cron/hot-40` and leaves the title, the link and a post's
   rows in `latest.json` on the `hot-40` branch, before Monday's posts are written. The admin button makes the same page at any time
   (`lib/mint-rising-snapshot.ts`). Frozen and noindex; the live list stays Premium. A global chart quotes US$ first.
-  [2026-12-22](../DECISIONS.md#L29772)
+  [2026-12-22](../DECISIONS.md#L29779)
 - **RiftboundStocks per-page links:** card, champion and set pages link to
   the same page on RiftboundStocks.com through the map it publishes
   (`lib/riftboundstocks.ts`); no link when there is no match. Copy describes

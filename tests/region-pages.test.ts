@@ -98,9 +98,10 @@ test("CountryHeroToggle navigates to the region's own URL on a real switch, and 
   // section and tests/analytics-events.test.ts for the analytics half of
   // this same reconciliation.
   const src = read("src/components/CountryHeroToggle.tsx");
-  assert.match(src, /router\.push\(target\)/);
-  assert.match(src, /if \(target !== pathname\) router\.push\(target\)/, "must not push when the target IS the current path");
-  assert.match(src, /REGION_HOME_PATH\[c\.code\]/);
+  // A real href since 2026-12-22: crawlers follow links, never an onClick, and nothing else links the region homes.
+  assert.match(src, /<Link\s/);
+  assert.match(src, /href=\{REGION_HOME_PATH\[c\.code\]\}/);
+  assert.match(src, /onClick=\{\(\) => setCountry\(c\.code\)\}/);
   const provider = read("src/components/CountryProvider.tsx");
   assert.match(provider, /if \(!INTL_ENABLED \|\| c === country\) return;/, "setCountry() itself must still no-op on a same-market pick");
 });
