@@ -1,5 +1,6 @@
 "use client";
 
+import { productThumb } from "@/lib/card-image-url";
 import Link from "next/link";
 import { useCountry } from "@/components/CountryProvider";
 import { OutboundLink } from "@/components/OutboundLink";
@@ -44,7 +45,7 @@ export function GuideSetBox({ boxes, setName }: { boxes: Partial<Record<Country,
       <div className="mt-2 flex items-center gap-3">
         {b.imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={b.imageUrl} alt="" aria-hidden="true" width={56} height={56} loading="lazy" className="h-14 w-14 shrink-0 object-contain" />
+          <img src={productThumb(b.imageUrl, 200)} alt="" aria-hidden="true" width={56} height={56} loading="lazy" className="h-14 w-14 shrink-0 object-contain" />
         ) : null}
         <div className="min-w-0 flex-1">
           <Link href={`/sealed/${b.slug}`} prefetch={false} className="line-clamp-1 text-sm font-semibold text-white hover:text-brand-400 hover:underline">

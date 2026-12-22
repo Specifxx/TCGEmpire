@@ -1,5 +1,6 @@
 "use client";
 
+import { productThumb } from "@/lib/card-image-url";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useCountry } from "@/components/CountryProvider";
@@ -42,7 +43,7 @@ export function CardSetBox({ boxes, setName }: { boxes: Partial<Record<Country, 
         <div className="card-surface flex h-full items-center gap-3 px-4 py-3">
           {b.imageUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={b.imageUrl} alt="" aria-hidden="true" width={72} height={72} loading="lazy" className="h-[72px] w-[72px] shrink-0 object-contain" />
+            <img src={productThumb(b.imageUrl, 200)} alt="" aria-hidden="true" width={72} height={72} loading="lazy" className="h-[72px] w-[72px] shrink-0 object-contain" />
           ) : null}
           <div className="min-w-0 flex-1">
             <p className="text-xs text-slate-400">Chasing this card? Open the set{b.preorder ? " (pre-order)" : ""}</p>

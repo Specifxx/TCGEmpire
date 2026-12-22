@@ -472,7 +472,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <HolidayStrip />
                   {/* Android visitors only, first page of a visit, shown before paint by its inline script (AndroidBetaStrip.tsx). */}
                   <AndroidBetaStrip />
-                  <main id="main-content" className="container-app min-w-0 py-6">
+                  <main id="main-content" className="container-app min-h-[100svh] min-w-0 py-6">
                     {children}
                     {/* The two ad banners sit BELOW every page's own content (owner, 2026-11-19: "all the ads that can negatively
                         impact our indexing let's remove and have more strategically placed ads"), on pages that do not place them

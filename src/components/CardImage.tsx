@@ -1,7 +1,7 @@
 import ReactDOM from "react-dom";
 import { CardArt } from "./CardArt";
 import { cardImageAlt } from "@/lib/image-alt";
-import { cardArtThumb, cardImageSrc, cardImageSrcSet } from "@/lib/card-image-url";
+import { cardArtThumb, cardImageSrc, cardImageSrcSet, webArt } from "@/lib/card-image-url";
 import { optimisedImage } from "@/lib/image-manifest";
 
 export interface CardImageData {
@@ -104,7 +104,7 @@ export function CardImage({ card, isFoil = false, full = false, className, prior
   // every grid/list image; a `full` image without explicit sizes (the card
   // page hero) keeps the single full-size file.
   const thumbSrcSet = !webpSrcSet && (!full || sizesProp) ? cardImageSrcSet(src) : null;
-  const imgSrc = thumbSrcSet && !full ? cardArtThumb(src) : src;
+  const imgSrc = thumbSrcSet && !full ? cardArtThumb(src) : webArt(src);
   const imgSizes = sizesProp ?? (full ? sizes : TILE_SIZES);
 
   // PRELOAD THE HERO. `loading="eager" fetchPriority="high"` (set below) only
@@ -137,7 +137,7 @@ export function CardImage({ card, isFoil = false, full = false, className, prior
       // <source> at all, so the img's own src IS what gets fetched. This is the
       // common case (879 files in public/card-art against 27 optimised ones)
       // and it is the case Speed Insights measured.
-      ReactDOM.preload(src, { as: "image", fetchPriority: "high" });
+      ReactDOM.preload(imgSrc, { as: "image", fetchPriority: "high", ...(thumbSrcSet ? { imageSrcSet: thumbSrcSet, imageSizes: imgSizes } : {}) });
     }
   }
 
