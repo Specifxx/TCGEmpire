@@ -29717,3 +29717,10 @@ written six days before release. We found no other site with a Legacy one on 22 
 - The two priced galleries wait in the body until release day: until then they would query for cards that no store sells.
 - `/blog/riftbound-radiance-signature-cards` keeps "riftbound signature cards"; the spoilers post keeps "legacy spoilers".
 - Read on 19 January with the spoilers post: Google clicks a week to this page, and that the spoilers post has not lost its own.
+
+## 2026-12-22: d1 (daily Price Duel card on DexCompare) cut early
+
+The owner's 20 Dec rule (a losing arm is cut the day the reader sees it) fired on d1. New visitors were split evenly (1,079 off,
+1,037 on), so this is not the per-view counting artefact found in s1: buy clicks were 351 off vs 240 on (-32%, p < 0.0001), paid
+clicks 149 vs 108, and coming back on a later day was no better (87 vs 75). DexCompare's `lib/xp.ts` ends d1 at 22 Dec 05:00 UTC,
+so everyone gets "off" (no Price Duel card) from the next Dex release; `to` here is 2026-12-21. The /daily page itself stays.
