@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { loadSite, issueBody, flag, feedbackCounts, SITE_REPOS } from "../scripts/reports-triage.mjs";
+import { loadSite, issueBody, flag, fold, groupKey, feedbackCounts, SITE_REPOS } from "../scripts/reports-triage.mjs";
 
 const report = (o: Record<string, unknown>) => ({ v: 1, at: "2026-10-30T01:00:00Z", site: "riftcompare", kind: "wrong-price", page: "/card/x", product: "Jinx", store: "Shop", note: "secret words", ...o });
 
@@ -82,4 +82,25 @@ test("a feedback note always needs a look, and is never quoted", () => {
   const body = issueBody("riftcompare", rs);
   assert.match(body, /\*\*Feedback\*\* \(idea\)/);
   assert.ok(!body.includes("secret words"));
+});
+
+test("the same shop and product reported twice is one line with both report links (Reddit feedback, 2026-12-21)", () => {
+  const rs = [
+    report({ url: "u1", key: "wrong-price|shop|jinx|us", ref: "AB12CD" }),
+    report({ url: "u2", key: "wrong-price|shop|jinx|us", ref: "EF34GH", at: "2026-10-30T02:00:00Z" }),
+    report({ url: "u3", key: "wrong-price|shop|vi|us", product: "Vi" }),
+  ];
+  const f = flag(rs, Date.parse("2026-10-31T00:00:00Z"));
+  assert.equal(fold(f).length, 2);
+  const body = issueBody("riftcompare", rs);
+  assert.equal((body.match(/\*\*Jinx\*\*/g) ?? []).length, 1, "one line for the repeat");
+  assert.match(body, /\[report\]\(u\d\) · \[2\]\(u\d\)/);
+  assert.match(body, /ref (AB12CD, EF34GH|EF34GH, AB12CD)/);
+  assert.match(body, /reported 2 times/);
+});
+
+test("older reports without a key still group: product + store, or the suggested store's host", () => {
+  assert.equal(groupKey({ kind: "wrong-price", product: "Jinx ", store: "Shop" }), groupKey({ kind: "wrong-price", product: "jinx", store: "shop" }));
+  assert.equal(groupKey({ kind: "suggest-store", storeUrl: "https://www.a.example/x" }), groupKey({ kind: "suggest-store", storeUrl: "a.example" }));
+  assert.notEqual(groupKey({ kind: "feedback", url: "a" }), groupKey({ kind: "feedback", url: "b" }));
 });

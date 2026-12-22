@@ -137,14 +137,37 @@ export function feedbackCounts(paths, site, now = NOW, days = 7) {
 }
 
 const norm = (s) => String(s ?? "").toLowerCase().replace(/\s+/g, " ").trim();
+const host = (u) => norm(u).replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "");
+
+/**
+ * Which reports are the same complaint (Reddit feedback, 2026-12-21: dedupe by shop and product). The writer's
+ * own `key` (kind, store host, product, region; `reportKey` in src/lib/reports-github.ts) wins; older reports
+ * without one fall back to product + store for a wrong price and the store's host for a suggestion. Anything
+ * else is its own group.
+ */
+export function groupKey(r) {
+  if (r.key) return String(r.key);
+  if (r.kind === "wrong-price") return `wrong-price|${norm(r.product || r.page)}|${norm(r.store)}`;
+  if (r.kind === "suggest-store") return `suggest-store|${host(r.storeUrl) || norm(r.store)}`;
+  return `file|${r.url ?? r.file ?? Math.random()}`;
+}
+
+/** One line per complaint: the first (most urgent) report of each group, with every report's link. */
+export function fold(flagged) {
+  const groups = new Map();
+  for (const r of flagged) {
+    const k = groupKey(r);
+    const g = groups.get(k);
+    if (g) g.also.push(r);
+    else groups.set(k, { ...r, also: [] });
+  }
+  return [...groups.values()];
+}
 
 /** Flags for one site's open reports: what needs a look, most urgent first. */
 export function flag(reports, now = NOW) {
-  const key = (r) => `${norm(r.product || r.page)}|${norm(r.store)}`;
   const counts = new Map();
-  for (const r of reports) if (r.kind === "wrong-price") counts.set(key(r), (counts.get(key(r)) ?? 0) + 1);
-  const storeCounts = new Map();
-  for (const r of reports) if (r.kind === "suggest-store") storeCounts.set(norm(r.storeUrl || r.store), (storeCounts.get(norm(r.storeUrl || r.store)) ?? 0) + 1);
+  for (const r of reports) counts.set(groupKey(r), (counts.get(groupKey(r)) ?? 0) + 1);
   return reports
     .map((r) => {
       const age = r.at ? (now - Date.parse(r.at)) / DAY : 0;
@@ -152,12 +175,12 @@ export function flag(reports, now = NOW) {
       let score = 0;
       if (r.kind === "wrong-price") {
         score += 3;
-        const n = counts.get(key(r)) ?? 1;
+        const n = counts.get(groupKey(r)) ?? 1;
         if (n > 1) (why.push(`reported ${n} times`), (score += 3));
         if (r.issue === "wrong-product") (why.push("wrong product: check the match"), (score += 2));
       } else if (r.kind === "suggest-store") {
         score += 1;
-        const n = storeCounts.get(norm(r.storeUrl || r.store)) ?? 1;
+        const n = counts.get(groupKey(r)) ?? 1;
         if (n > 1) (why.push(`suggested ${n} times`), (score += 2));
         // The store's own owner asked (the "List your store" page on every site,
         // owner 2026-11-04: stores that come to us are encouraged): first in the
@@ -192,15 +215,19 @@ function line(r, site) {
         : r.kind === "feedback"
           ? `**Feedback**${r.issue ? ` (${esc(r.issue)})` : ""}`
           : `**${esc(r.kind)}**${r.issue ? ` (${esc(r.issue)})` : ""}`;
-  const note = r.note ? " · has a note" : "";
+  const all = [r, ...(r.also ?? [])];
+  const note = all.some((x) => x.note) ? " · has a note" : "";
   const flags = r.why.length ? ` — _${r.why.join(", ")}_` : "";
-  return `- [ ] ${r.attention ? "⚠️ " : ""}${what}${flags}\n  ${r.at ? r.at.slice(0, 16).replace("T", " ") + " UTC" : ""}${url ? ` · [page](${url})` : ""} · [report](${r.url ?? r.file})${note}`;
+  const links = all.map((x, i) => `[${i ? i + 1 : "report"}](${x.url ?? x.file})`).join(" · ");
+  const refs = all.map((x) => x.ref).filter((x) => /^[A-Z0-9]{4,10}$/.test(String(x ?? "")));
+  return `- [ ] ${r.attention ? "⚠️ " : ""}${what}${flags}\n  ${r.at ? r.at.slice(0, 16).replace("T", " ") + " UTC" : ""}${url ? ` · [page](${url})` : ""} · ${links}${refs.length ? ` · ref ${refs.join(", ")}` : ""}${note}`;
 }
 
 export function issueBody(site, reports) {
   const f = flag(reports);
-  const need = f.filter((r) => r.attention);
-  const rest = f.filter((r) => !r.attention);
+  const lines = fold(f);
+  const need = lines.filter((r) => r.attention);
+  const rest = lines.filter((r) => !r.attention);
   const price = f.filter((r) => r.kind === "wrong-price").length;
   const stores = f.filter((r) => r.kind === "suggest-store").length;
   return [
