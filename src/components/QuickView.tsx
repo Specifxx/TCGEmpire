@@ -508,17 +508,18 @@ function QuickViewModal({
         <div className="grid max-h-[88vh] gap-0 overflow-y-auto sm:grid-cols-[260px_1fr]">
           {/* Card image — shows instantly from the tile data. Capped on phones so the
               price comparison sits closer to the top (less scrolling on mobile). */}
-          <div className="bg-ink-950/40 p-4">
-            <CardImage card={card} full sizes="(max-width: 640px) 132px, 320px" className="mx-auto aspect-[5/7] w-full max-w-[132px] sm:max-w-none" />
+          {/* Phones (2026-12-22): a thumbnail with the full-page button beside it, so the price rows start on the first screen. */}
+          <div className="bg-ink-950/40 p-3 pr-14 max-sm:flex max-sm:items-center max-sm:gap-3 sm:p-4">
+            <CardImage card={card} full sizes="(max-width: 640px) 80px, 320px" className="aspect-[5/7] w-20 shrink-0 sm:mx-auto sm:w-full" />
             {/* Plain anchor = a real navigation to the full page (the URL is already
                 /card/slug via history, so this loads the full server-rendered page). */}
-            <a href={href} data-quickview-fullpage className="btn-primary mt-3 flex min-h-11 w-full justify-center text-sm">
+            <a href={href} data-quickview-fullpage className="btn-primary flex min-h-11 w-full justify-center text-sm max-sm:min-w-0 max-sm:flex-1 max-sm:text-center sm:mt-3">
               See full page: price history and details →
             </a>
           </div>
 
           {/* Details + live prices */}
-          <div className="min-w-0 p-5">
+          <div className="min-w-0 p-4 max-sm:flex max-sm:flex-col sm:p-5">
             <div className="flex flex-wrap items-center gap-1.5">
               <DomainBadge domain={card.domain} />
               <RarityBadge rarity={displayRarity(card)} />
@@ -589,6 +590,10 @@ function QuickViewModal({
               );
             })()}
 
+            {/* Phones (2026-12-22): the price comparison comes right after the price, before the eBay listings, the alert and the
+                collection buttons (CSS order only; from sm the order is the markup's). With "View deal" gone, the first screen of the
+                panel had no whole shop button on a phone. */}
+            <div className="max-sm:order-2">
             {/* The card page's featured listing, here too (owner, 2026-10-19;
                 lib/featured-listings.ts). Labelled and above the comparison. */}
             {(() => {
@@ -721,7 +726,8 @@ function QuickViewModal({
               <FreeLimitPanel kind="portfolio" count={collLimit.count} onClose={() => setCollLimit(null)} className="mt-2" />
             )}
 
-            <div className="mt-4">
+            </div>
+            <div className="mt-4 max-sm:order-1">
               <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-400">Price comparison</div>
               {priceError ? (
                 <div className="py-4 text-sm text-slate-500">
@@ -931,6 +937,7 @@ function QuickViewModal({
                   under the list, not only in the page footer. */}
               {prices && inStock.length > 0 && <AffiliateDisclosure partner="both" tight />}
             </div>
+            <div className="max-sm:order-3">
 
             {/* Below the comparison, never inside it — see the tcgRef comment
                 above. Renders its own affiliate disclosure (the default) rather
@@ -1052,6 +1059,7 @@ function QuickViewModal({
 
             {/* AI Tips is gated off every purchase surface (this modal has a
                 buy button above) — same reasoning as the full card page. */}
+            </div>
           </div>
         </div>
     </div>

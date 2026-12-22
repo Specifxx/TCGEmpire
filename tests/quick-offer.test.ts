@@ -201,6 +201,6 @@ test("QuickView: one request per card (and attempt), failure shown with Retry an
   assert.match(qv, /quickOffer\(inStock, fetchHere, \(u\) => affiliateUrl\(u, "fetchtcg", href\)\)/);
   assert.match(qv, /if \(offer\) return <QuickOfferBox offer=\{offer\}/);
   assert.match(qv, /key=\{displayCard\.id\}/, "the modal remounts per card, so no previous card's link survives");
-  assert.match(qv, /max-w-\[132px\] sm:max-w-none/, "smaller art on phones, desktop unchanged");
+  assert.match(qv, /w-20 shrink-0 sm:mx-auto sm:w-full/, "a thumbnail on phones (2026-12-22), desktop unchanged");
 });
 

@@ -133,7 +133,7 @@ function SealedQuickViewModal({ group, currency, onClose }: { group: SealedGroup
         <div className="max-h-[88vh] overflow-y-auto">
           {/* Header: image + identity + cheapest price */}
           <div className="flex gap-4 border-b border-ink-800 p-5">
-            <div className="grid aspect-square w-28 shrink-0 place-items-center overflow-hidden rounded-lg border border-ink-800 bg-ink-950 p-2 sm:w-32">
+            <div className="grid aspect-square w-20 shrink-0 place-items-center overflow-hidden rounded-lg border border-ink-800 bg-ink-950 p-2 sm:w-32">
               {group.imageUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={group.imageUrl} alt={sealedImageAlt(group.name)} className="max-h-full max-w-full object-contain" />
@@ -174,9 +174,6 @@ function SealedQuickViewModal({ group, currency, onClose }: { group: SealedGroup
                   ) : null}
                 </div>
               )}
-              {/* Watch it (Plus/Premium, 2026-09-29): restock, at-RRP, target
-                  and drop emails from lib/sealed-watch.ts. */}
-              <SealedWatchButton groupKey={group.groupKey} name={group.name} market={country} className="mt-3" />
             </div>
           </div>
           {/* No discovery tip here (2026-09-29 review): the watch button above
@@ -193,6 +190,10 @@ function SealedQuickViewModal({ group, currency, onClose }: { group: SealedGroup
           {/* Price comparison — every tracked store, cheapest in-stock first */}
           <div className="p-4">
             <SealedOffers group={group} currency={currency} amazon />
+            {/* Watch it (Plus/Premium, 2026-09-29): restock, at-RRP, target and drop emails from lib/sealed-watch.ts. Under the
+                rows since 2026-12-22: in the header its email form filled the first screen, and no shop button was in view on a
+                phone (one on a laptop). */}
+            <SealedWatchButton groupKey={group.groupKey} name={group.name} market={country} className="mt-4" />
             {/* Card-care picks on Amazon, under the comparison (owner, 2026-12-16), as on the sealed page: never a pre-order. */}
             {!isPreorderSetCode(group.setCode) && <AmazonAccessories pageType="quickview" kind="sealed" placement="quickview" className="mt-4" />}
           </div>

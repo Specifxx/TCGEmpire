@@ -30001,6 +30001,10 @@ a page's title and about 200 characters from the h1 on (never the meta descripti
   under £75.
 - A shop's name that ends in a full stop ends the sentence (`endStop`): "at MasterSet Co.", never two stops. `tests/first-line.test.ts`.
 
+## 2026-12-22: The quick view's first screen shows a whole shop button
+
+Measured on the live site on 22 Dec (iPhone SE 375x553, iPhone 390x664, tablet, laptop 1366x657) after the "View deal at" button left the quick views: on a phone the first screen of the panel had no whole shop button. Sealed: the watch form's email fields sat in the header and filled the screen (a laptop showed one button); SealedWatchButton now follows the price rows and the phone photo is 80px. Cards: on a phone the photo is a thumbnail with the full-page button beside it, and the price comparison comes right after the price, before the eBay listings, the alert and the collection buttons (CSS order below sm only; the markup and the order from sm are unchanged). No button and no ad was added. Measured on a local run: sealed 1 whole button at 375px, 2 at 390px, 4 on a laptop; cards a whole Buy button at 375 and 390px. At 320px the first button is still partly below the fold.
+
 ## 2026-12-22: An eBay box is held against the shops' middle price, and names one set
 
 An eBay row is kept only at half the shops' price or more (`sealedFloorCents`). That price was the cheapest shop's, so one low or misnamed shop
