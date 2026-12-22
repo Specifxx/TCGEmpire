@@ -29458,3 +29458,19 @@ sites, OP Compare's "bar" smart-ad format and this site's Android test strip. Al
 the rc-db1 lines too). What stays: ads inside the page (price-table rows, the phone TCGplayer row, the quick view strip), the
 bottom nav, sticky buy bars on product pages, the small Feedback buttons, alerts and sign-in a visitor asks for. The giveaway itself
 is unchanged: its page, home strip and footer link still reach it. Turn any of these back on only with the owner.
+## 2026-12-22 — Legacy landing pages answer the visit on the first screen (visitors first, buy clicks as the guard)
+
+Asked for more buy clicks, then the same day the owner set the order: "we now want to maximise page visitors for all our websites
+rather than affiliate link clicks - that is #1 priority". So a change to a landing page has to serve the person who landed, keep the
+email sign-ups, and add no ad.
+
+- Phones, 8 to 21 Dec (visitors, then visitors who clicked a store): /legacy-preorders 472 and 96 (343 from Reddit, 59), /sets/legacy
+  119 and 0, the Legacy spoilers post 136 and 0. The first price a visitor could act on was 1,617 px, 7,264 px and further down.
+- /legacy-preorders opens with the cheapest open booster box, its store and a button (541 px), a two-line intro (the row order is
+  still stated above the table), three small figures, then the same "in stock under MSRP" email form, then the table.
+- `LegacyPreorderCta` (every Legacy post, now /sets/legacy too, above the reveal gallery) names the store and links it, beside the
+  comparison link. Offers and tagged links are built on the server (`getSetBoxOffers`); surface `preorder_cta_box`.
+- The US buy row (`us_row` test) no longer shows, or counts, on Legacy posts before release: it put a Radiance box above the Legacy one.
+- Not done on purpose: moving the price-drop alert below the prices in the quick view. It is a return-visit lever.
+- Read on 5 Jan 2027, phones, against 8 to 21 Dec: sign-ups (`msrp_alert_submit`) and a second page per visit must hold or rise;
+  buy clicks on the three pages are the guard. Revert if sign-ups per visitor fall by a fifth.
