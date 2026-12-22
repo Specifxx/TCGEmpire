@@ -286,12 +286,13 @@ export function isVercelInvoice(label: string, teamsRead: readonly string[] = ["
 
 /** Every cost line: the automatic ones, then each live entry (oldest start first). */
 export async function loadCosts(fresh = false): Promise<CostLine[]> {
-  await ensureSeeded();
   const today = dayIn(Date.now());
-  const stored = await readStored<StoredLine>(AUTO_KEYS);
-  const [auto, vercel, rows] = await Promise.all([
-    anthropicLine(fresh, stored),
-    vercelLine(fresh, stored),
+  // Side by side (2026-12-22): the seed write used to hold up every cold visit. A new seed shows on the next one.
+  const stored = readStored<StoredLine>(AUTO_KEYS);
+  const [auto, vercel, , rows] = await Promise.all([
+    stored.then((s) => anthropicLine(fresh, s)),
+    stored.then((s) => vercelLine(fresh, s)),
+    ensureSeeded(),
     prisma.manualCost
       .findMany({
         where: { removedAt: null },
