@@ -29841,3 +29841,8 @@ pack simulator and the box calculator peaked in October, in the weeks before Rad
 - **Each set's page and gallery links to its own packs** (`/games/pack-sim#legacy`: a fragment, so Google sees one address).
 - Titles, h1s and addresses are unchanged. `tests/pack-composition.test.ts`, `tests/new-set-prices.test.ts`, `tests/box-ev.test.ts`.
 - **Read** on 15 February: Google clicks a week for both pages against October's 34 and 10, and `pack_sim_pack_opened` a visit.
+
+## 2026-12-22: Released the same day, on the owner's yes
+
+The owner asked for one urgent release of everything merged on 22 December ("When all pending tasks are done do an urgent deploys of all
+these changes"), rather than waiting for the next scheduled build. This entry is that release; no code changes with it.
