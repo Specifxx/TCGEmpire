@@ -524,7 +524,7 @@ All prices come from our public data export of 23 October 2026 (02:07 UTC), the 
 
 ## Picking a Radiance Legend
 
-- **Each Legend's champion page gathers that champion's cards from every set:** [Ekko](/champions/ekko), [Seraphine](/champions/seraphine), [K'Sante](/champions/ksante) and the rest are linked from [the champions index](/champions).
+- **Each Legend's champion page gathers that champion's cards from every set:** [Ekko](/champions/ekko), [Seraphine](/champions/seraphine), [K'Sante](/champions/k-sante) and the rest are linked from [the champions index](/champions).
 - **Radiance's new keywords** shape several of these Legends' decks: [Deploy](/guides/riftbound-deploy-explained), [Disarm](/guides/riftbound-disarm-explained) and [Show Off](/guides/riftbound-showoff-explained).
 - **Price the whole deck** in the [deck pricer](/deck) or let [Best Basket](/tools/best-basket) split it across stores so you pay postage as few times as possible.
 - **Waiting for a Showcase to come down?** A [price alert](/alerts) emails you when it reaches your number. We don't forecast prices; [the Vendetta numbers](/sets/radiance) show what the last set's cards did after launch.`,

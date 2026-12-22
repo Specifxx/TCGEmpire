@@ -9,7 +9,7 @@ import { HubFaq } from "@/components/HubFaq";
 import { AdSlot } from "@/components/AdSlot";
 import { Reveal } from "@/components/Reveal";
 import { faqPage } from "@/lib/jsonld";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { COUNTRIES, DEFAULT_COUNTRY, normalizeCountry, currencyOf, type Country } from "@/lib/country";
 import { formatMoney } from "@/lib/format";
@@ -90,7 +90,7 @@ export const metadata: Metadata = {
     "Riftbound card price history",
   ],
   alternates: pageAlternates("/market/records"),
-  openGraph: pageOpenGraph({ title: TITLE, description: DESCRIPTION, url: "/market/records" }),
+  openGraph: siteOpenGraph({ title: TITLE, description: DESCRIPTION, url: "/market/records" }),
 };
 
 function parseMarket(v: string | undefined): Country {

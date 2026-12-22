@@ -72,6 +72,15 @@ export function pageOpenGraph(opts: {
 }
 
 /**
+ * `pageOpenGraph` for a page with no `opengraph-image` file beside it: the site's own share image. A page's `openGraph` replaces
+ * the root layout's whole object, so without this 340 store, champion, keyword and tool pages were shared with no picture
+ * (2026-12-22). Never use it beside an `opengraph-image` file: an `images` key switches that file off (tests/og-default-image.test.ts).
+ */
+export function siteOpenGraph(opts: Parameters<typeof pageOpenGraph>[0]): Metadata["openGraph"] {
+  return pageOpenGraph({ images: [{ url: HOME_OG_IMAGE, width: 1200, height: 630, alt: "RiftCompare: Riftbound prices compared across stores" }], ...opts });
+}
+
+/**
  * The one place on this site where per-market hreflang is HONEST.
  *
  * RiftCompare serves one URL set and switches market on a cookie, so there are

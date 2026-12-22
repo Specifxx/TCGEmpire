@@ -9,7 +9,7 @@ import { FacetPageBody } from "@/components/FacetPageBody";
 import { RelatedGuides } from "@/components/RelatedGuides";
 import { guidesForTool } from "@/lib/content/tool-guides";
 import { SITE_URL } from "@/lib/site";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 
 export const revalidate = 86400;
 
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: { params: { rarity: string } 
     description: `${facet.intro} Compare live prices across every store we track.`,
     alternates: pageAlternates(`/cards/rarity/${facet.slug}`),
     ...(total >= 0 && total < FACET_THIN_THRESHOLD ? { robots: { index: false, follow: true } } : {}),
-    openGraph: pageOpenGraph({ title: `${title} | RiftCompare`, description: facet.intro, url: `/cards/rarity/${facet.slug}` }),
+    openGraph: siteOpenGraph({ title: `${title} | RiftCompare`, description: facet.intro, url: `/cards/rarity/${facet.slug}` }),
   };
 }
 

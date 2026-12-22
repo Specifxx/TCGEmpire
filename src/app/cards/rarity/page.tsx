@@ -4,7 +4,7 @@ import { prisma } from "@/lib/db";
 import { RARITY_FACETS } from "@/lib/facets";
 import { HubIntro } from "@/components/HubIntro";
 import { SITE_URL } from "@/lib/site";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { RelatedGuides } from "@/components/RelatedGuides";
 import { guidesForTool } from "@/lib/content/tool-guides";
 
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   description:
     "Every Riftbound card rarity explained — Common, Uncommon, Rare, Epic and Showcase — with the full card list and live prices for each tier.",
   alternates: pageAlternates("/cards/rarity"),
-  openGraph: pageOpenGraph({
+  openGraph: siteOpenGraph({
     title: "Riftbound Cards by Rarity",
     description: "Every Riftbound rarity tier explained, with the full card list and live prices for each.",
     url: "/cards/rarity",

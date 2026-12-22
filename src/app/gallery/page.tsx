@@ -7,7 +7,7 @@ import { getPopularCards } from "@/lib/cheapest-cards";
 import { CardTile } from "@/components/CardTile";
 import { HubIntro } from "@/components/HubIntro";
 import { SITE_URL } from "@/lib/site";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { galleryDescription, galleryTitle } from "@/lib/gallery-seo";
 import { RelatedGuides } from "@/components/RelatedGuides";
 import { guidesForTool } from "@/lib/content/tool-guides";
@@ -62,7 +62,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { absolute: `${galleryTitle(total)} | RiftCompare` },
     description: galleryDescription(total, released.map((s) => s.name)),
     alternates: pageAlternates("/gallery"),
-    openGraph: pageOpenGraph({
+    openGraph: siteOpenGraph({
       title: galleryTitle(total),
       description: "Every Riftbound set's cards in one visual browse, with live prices.",
       url: "/gallery",

@@ -11,7 +11,7 @@ import { buildCollectionNarrative } from "@/lib/content/collection-narrative";
 import { getSiteMedianCents } from "@/lib/content/site-median";
 import { DOMAIN_PAGES, domainBySlug } from "@/lib/domains";
 import { SITE_URL } from "@/lib/site";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { RelatedGuides } from "@/components/RelatedGuides";
 import { guidesForTool } from "@/lib/content/tool-guides";
 
@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       `cheapest Riftbound ${domain.label} cards`,
     ],
     alternates: pageAlternates(`/domains/${domain.slug}`),
-    openGraph: pageOpenGraph({ title: `${title} | RiftCompare`, description, url: `/domains/${domain.slug}` }),
+    openGraph: siteOpenGraph({ title: `${title} | RiftCompare`, description, url: `/domains/${domain.slug}` }),
   };
 }
 
