@@ -7,8 +7,7 @@ name: Watch starter email batch
 # the weekly price-drop email sends Wednesday to Sunday and the Christmas and giveaway emails run to 26 Dec, so Brevo's free
 # 300 a day (shared with alerts) is not crowded. A Counter row per account means a rerun never emails the same account twice.
 on:
-  schedule:
-    - cron: "5 12 * * 1"
+  # Schedule removed 2026-12-22 (Bill: "get rid of 95% of all emails"); marketing mail is refused in lib/email.ts.
   workflow_dispatch:
     inputs:
       mode:

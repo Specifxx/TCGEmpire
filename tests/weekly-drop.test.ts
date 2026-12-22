@@ -171,8 +171,8 @@ test("the route and the job are wired safely: secret-only, owner-chosen test add
   // Owner 2026-12-12: live unless the variable says otherwise; "off" still stops it.
   assert.match(wf, /LIVE: \$\{\{ vars\.WEEKLY_DROP_LIVE \|\| 'on' \}\}/);
   assert.doesNotMatch(wf, /schedule:[\s\S]*\*\/\d/, "a schedule, never a tight loop");
-  const checks = readFileSync("src/lib/ops/checks.ts", "utf8");
-  assert.match(checks, /file: "weekly-drop\.yml"/, "the ops monitor watches the job");
+  // 2026-12-22 (Bill: cut 95% of email): no schedule, and the campaign is refused in lib/email.ts.
+  assert.doesNotMatch(wf, /^\s+schedule:/m, "the weekly price-drop email is off");
 });
 
 // ── Test lf1: "your game first" (weekly usage thread, 16 Dec 2026) ──

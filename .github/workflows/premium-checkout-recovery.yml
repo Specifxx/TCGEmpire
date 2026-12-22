@@ -7,8 +7,7 @@ name: Premium checkout recovery
 # The log carries only the HTTP status and the count sent.
 
 on:
-  schedule:
-    - cron: "23 9 * * *"
+  # Schedule removed 2026-12-22 (Bill: "get rid of 95% of all emails"); marketing mail is refused in lib/email.ts.
   workflow_dispatch: {}
 
 permissions:

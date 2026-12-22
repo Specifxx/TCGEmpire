@@ -97,7 +97,13 @@ export type MarketingCampaign = "premium-offer" | "watch-recap" | "premium-gift-
 // "Pick one to watch" email to accounts that set up nothing (lib/watch-starter.ts, one per account, ever).
 // 2026-12-15 (Premium growth plan, action A20; Bill's 2026-12-05 okay to email users): the one-time "your checkout is still
 // waiting" note to a signed-in RiftCompare member who opened Stripe checkout and left (12 of 23 checkouts in 60 days expired).
-export const MARKETING_ALLOWED: ReadonlySet<MarketingCampaign> = new Set(["premium-offer", "watch-recap", "premium-gift-pass", "weekly-drop", "premium-rise", "watch-starter", "checkout-recovery", "xmas-last-week", "giveaway-open", "popups-off"]);
+// Bill, 2026-12-22 (after a member asked for their account to be deleted): "We might be sending too many emails that is like
+// spam … get rid of 95% of all emails and leave only the highly valuable ones". EVERY marketing campaign is refused again: the
+// weekly price-drop email, the giveaway, pop-ups-off, Christmas, watch-starter, checkout-recovery and Premium notes. What still
+// sends is mail a person asked for or needs: sign-in, verification and password links, receipts and Premium/billing notices,
+// the price, restock, release, deal and watch alerts they set, and the weekly digests they turned on themselves. Adding a
+// campaign back needs the owner's own yes (DECISIONS.md, 2026-12-22).
+export const MARKETING_ALLOWED: ReadonlySet<MarketingCampaign> = new Set<MarketingCampaign>([]);
 
 // Bill, 2026-11-09: email is for accounts, billing and the alerts people asked for. Every promotional,
 // news or announcement send passes `marketing: true` and is refused here, whichever provider carries it.
