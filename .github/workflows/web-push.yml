@@ -1,7 +1,7 @@
 name: Web push alerts
 
 # The twice-daily web push send for the sister sites (lib/web-push, DECISIONS.md "Web push alerts", 2026-12-21): DexCompare's MSRP
-# and pre-order notifications. The send happens ON VERCEL (/api/cron/web-push), where the VAPID private key lives; this job only calls
+# and pre-order notifications, and MTG Compare's restock and pre-order ones (2026-12-22). The send happens ON VERCEL (/api/cron/web-push), where the VAPID private key lives; this job only calls
 # it with CRON_SECRET, like sister-alerts.yml. DexCompare imports at 08:47 and 20:47 UTC and releases each run; these run after the
 # release has built. A green no-op until VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY are set on Vercel. It answers 500 (and this job fails,
 # and the ops monitor's job check sees it) when a site that has subscribers could not be read.

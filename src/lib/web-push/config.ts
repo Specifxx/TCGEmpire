@@ -8,8 +8,11 @@ export interface PushSite {
   topics: readonly string[];
 }
 
-/** The sites that may use push, and their topics. Dex only for the trial. */
-export const PUSH_SITES: readonly PushSite[] = [{ key: "dex", topics: ["msrp", "preorders"] }];
+/** The sites that may use push, and their topics: Dex (the 21 Dec trial) and MTG Compare (22 Dec). A topic is a list in the site's feed. */
+export const PUSH_SITES: readonly PushSite[] = [
+  { key: "dex", topics: ["msrp", "preorders"] },
+  { key: "mtg", topics: ["restock", "preorders"] },
+];
 export const PUSH_SITE_KEYS = PUSH_SITES.map((s) => s.key) as [string, ...string[]];
 
 export const pushSite = (key: string): PushSite | null => PUSH_SITES.find((s) => s.key === key) ?? null;
@@ -32,6 +35,12 @@ export function isPushEndpoint(raw: string): boolean {
   } catch {
     return false;
   }
+}
+
+/** What a site's button may ask for (GET /api/sister-push): the PUBLIC key and each site's topics, or null while push is off. */
+export function publicPushConfig(env: Record<string, string | undefined> = process.env): { key: string; sites: Record<string, readonly string[]> } | null {
+  const keys = vapidKeys(env);
+  return keys ? { key: keys.publicKey, sites: Object.fromEntries(PUSH_SITES.map((s) => [s.key, s.topics])) } : null;
 }
 
 /** The VAPID keys from Vercel's environment; null until the owner sets them (the job is a green no-op, the route refuses sign-ups). */
