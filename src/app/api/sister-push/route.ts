@@ -3,7 +3,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { allowedOrigin, corsHeaders } from "@/lib/sister-alerts/sites";
-import { isPushEndpoint, PUSH_SITE_KEYS, pushSite, SUBSCRIPTION_TTL_MS, vapidKeys } from "@/lib/web-push/config";
+import { isPushEndpoint, publicPushConfig, PUSH_SITE_KEYS, pushSite, SUBSCRIPTION_TTL_MS, vapidKeys } from "@/lib/web-push/config";
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +23,15 @@ const schema = z.discriminatedUnion("action", [
   }),
   z.object({ action: z.literal("unsubscribe"), site: z.enum(PUSH_SITE_KEYS), topic: z.string().trim().min(1).max(20), endpoint: z.string().max(1000) }),
 ]);
+
+// The public VAPID key and each site's topics, so a site needs no key of its own: its button stays hidden until this answers with
+// its topic. Public by design, the same for everyone, so any origin may read it and the CDN keeps it for six hours; a 503 is never kept.
+export function GET() {
+  const config = publicPushConfig();
+  const cors = { "Access-Control-Allow-Origin": "*" };
+  if (!config) return NextResponse.json({ error: "Notifications are not switched on yet." }, { status: 503, headers: { ...cors, "Cache-Control": "no-store" } });
+  return NextResponse.json(config, { headers: { ...cors, "Cache-Control": "public, max-age=3600, s-maxage=21600, stale-while-revalidate=86400" } });
+}
 
 export function OPTIONS(req: Request) {
   const origin = req.headers.get("origin");

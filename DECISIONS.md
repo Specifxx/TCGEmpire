@@ -29458,6 +29458,15 @@ sites, OP Compare's "bar" smart-ad format and this site's Android test strip. Al
 the rc-db1 lines too). What stays: ads inside the page (price-table rows, the phone TCGplayer row, the quick view strip), the
 bottom nav, sticky buy bars on product pages, the small Feedback buttons, alerts and sign-in a visitor asks for. The giveaway itself
 is unchanged: its page, home strip and footer link still reach it. Turn any of these back on only with the owner.
+
+## 2026-12-22: Web push for MTG Compare too, and no key to set per site
+
+Bill, 22 Dec: "we now want to maximise page visitors for all our websites rather than affiliate link clicks - that is #1 priority".
+A notification someone asked for brings them back without email, an account or anything floating over a page. The sender now also
+serves MTG Compare (`mtgcompare.app/push-feed.json`): topics `restock` (no US store had it in one daily check, one has it again) and
+`preorders`. Same rules as Dex: opt-in on a click, one a day per subscriber, the first run per topic only seeds. New
+`GET /api/sister-push` answers the PUBLIC key and each site's topics, so a new site needs no Vercel variable and its button stays
+hidden until this service supports it. Dex's trial and its 18 Jan end are unchanged. `tests/web-push.test.ts`.
 ## 2026-12-22: The earnings dashboard opens on one phone-sized overview
 
 Bill: "tidy up our earnings dashboard and make it better especially one phone". On a 390 px phone the page was over 20,000 px tall and
