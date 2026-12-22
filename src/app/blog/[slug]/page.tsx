@@ -11,6 +11,10 @@ import { MediavineLoader } from "@/components/MediavineLoader";
 import { SITE_URL } from "@/lib/site";
 import { clampText } from "@/lib/format";
 import { hreflangForCountryGuide, pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { DEFAULT_COUNTRY } from "@/lib/country";
+import { getLegacyRevealTiles } from "@/lib/radiance-reveals";
+import { loadLegacyRevealItems } from "@/lib/reveals/legacy-live";
+import { LEGACY_SPOILERS_SLUG, legacySpoilersDescription, legacySpoilersTitle, newestRevealDay } from "@/lib/reveals/legacy-items";
 
 // Soft cap at generation time — belt-and-suspenders alongside actually keeping
 // each post's own `excerpt` under this length (see lib/articles.ts). An SEO
@@ -50,13 +54,25 @@ async function topMostExpensive(): Promise<{ name: string; priceCents: number } 
   return top && cents != null ? { name: top.name, priceCents: cents } : null;
 }
 
+// The spoilers post's title counts the cards its gallery draws (2026-12-22): the same two cached reads, so no new query. Null from
+// release day, when the post goes back to its written title.
+async function liveSpoilers(): Promise<{ title: string; description: string; updated: string | null } | null> {
+  const tiles = await getLegacyRevealTiles(DEFAULT_COUNTRY, 86400);
+  const items = tiles ? await loadLegacyRevealItems(tiles) : [];
+  return items.length > 0
+    ? { title: legacySpoilersTitle(items.length), description: legacySpoilersDescription(items), updated: newestRevealDay(items) }
+    : null;
+}
+
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const a = await getBlogPost(params.slug);
   if (!a) return notFoundMetadata("Post");
   // A DRAFT is noindexed: it is reachable by direct URL so it can be reviewed,
   // but it must not be indexed while it still has unverified content in it.
   const isDraft = !!getArticle(params.slug)?.draft;
-  const description = clampText(a.excerpt, DESCRIPTION_MAX);
+  const live = a.slug === LEGACY_SPOILERS_SLUG ? await liveSpoilers() : null;
+  const description = clampText(live?.description ?? a.excerpt, DESCRIPTION_MAX);
+  const updated = [a.updated ?? a.date, live?.updated].filter(Boolean).sort().pop();
   return {
     // " — RiftCompare", not " — RiftCompare Blog": matches the suffix every
     // other indexed page on the site uses (the root layout's title template).
@@ -69,7 +85,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       absolute:
         a.slug === MOST_EXPENSIVE_SLUG
           ? mostExpensiveTitle(await topMostExpensive())
-          : a.seoTitle ?? `${a.title} — RiftCompare`,
+          : live?.title ?? a.seoTitle ?? `${a.title} — RiftCompare`,
     },
     description,
     ...(isDraft ? { robots: { index: false, follow: true } } : {}),
@@ -84,11 +100,11 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     }),
     openGraph: pageOpenGraph({
       type: "article",
-      title: a.title,
-      description: a.excerpt,
+      title: live?.title ?? a.title,
+      description: live?.description ?? a.excerpt,
       url: `/blog/${a.slug}`,
       publishedTime: a.date,
-      modifiedTime: a.updated ?? a.date,
+      modifiedTime: updated ?? a.date,
       authors: [a.author],
       // og:image is the sibling opengraph-image.tsx: a real card or product photo beside the title (2026-12-18).
     }),

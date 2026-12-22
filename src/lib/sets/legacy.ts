@@ -51,9 +51,32 @@ export const LEGACY_PRERIFT_END = "2027-01-28";
 /** Proving Grounds 2nd Edition (PG2): a boxed starter, not a set. */
 export const PROVING_GROUNDS_2_DATE = "2027-02-19";
 
-// Riot's total, Showcase included, read from SETS rather than typed again.
+// Riot's "239 (93 Showcase)" counts the NUMBERED cards; the 93 Showcase printings sit on top of them (2026-12-22,
+// corrected: this file read them as part of the 239). Two proofs. Riot's page now gives Radiance as "167 (61 Showcase)",
+// and Radiance has exactly 167 numbered cards in our catalogue, with its Showcase printings numbered above and beside
+// them. And Legacy's own cards are printed x/239: Wanderer's Seal is 239/239, the overnumbered Singed 252/239.
 export const LEGACY_TOTAL_CARDS = setByCode(LEGACY_SET_CODE)?.announcedCards ?? 239;
 export const LEGACY_SHOWCASE_COUNT = 93;
+/** Every printing Riot has announced: the numbered cards and the Showcase ones. */
+export const LEGACY_PRINTINGS = LEGACY_TOTAL_CARDS + LEGACY_SHOWCASE_COUNT;
+
+// Riot's preview calendar (Legacy Preview Season announcement, 18 Dec 2026): an overview article and a dev drop on
+// 4 January, then named creators and outlets every day from 5 to 16 January.
+export const LEGACY_PREVIEW_OVERVIEW = "2027-01-04";
+export const LEGACY_DAILY_PREVIEWS_END = "2027-01-16";
+
+/** What a reader of the spoilers waits for next, by date. */
+export function nextLegacyDate(now: Date = new Date()): string {
+  const day = now.toISOString().slice(0, 10);
+  if (day < LEGACY_PREVIEW_OVERVIEW) return "Riot's daily previews run from 5 to 16 January.";
+  if (day <= LEGACY_DAILY_PREVIEWS_END) return "New cards every day until 16 January.";
+  if (day < LEGACY_PRERIFT_START) return "Pre-Rift events run 22 to 28 January; the set is out on 29 January.";
+  return "Pre-Rift is on now; the set is out on 29 January.";
+}
+
+/** Two headings of the spoilers post that its opening gallery jumps to (LegacyRevealLead; pinned to the post's body). */
+export const LEGACY_CARD_TEXT_HEADING = "Every revealed card's text";
+export const LEGACY_SCHEDULE_HEADING = "Preview schedule";
 
 /** Before Legacy's street date (from midnight AEDT, like every release check). */
 export function isBeforeLegacyRelease(now: Date = new Date()): boolean {
@@ -104,11 +127,11 @@ export interface LegacyFaq {
 export const LEGACY_FAQ: LegacyFaq[] = [
   {
     q: "When does Riftbound Legacy release?",
-    a: "29 January 2027 worldwide. The first previews are at Convergence Fest in Las Vegas from 13 December 2026, with more in January, and Pre-Rift events run at stores from 22 to 28 January 2027.",
+    a: "29 January 2027 worldwide. The first cards were shown at Convergence Fest in Las Vegas on 13 December 2026, Riot's daily previews run from 5 to 16 January, and Pre-Rift events run at stores from 22 to 28 January 2027.",
   },
   {
     q: "When is the first Riftbound Legacy reveal?",
-    a: "Sunday 13 December 2026 at 12:30 PT (20:30 UTC; Monday 7:30 am in Sydney), a slot of about fifteen minutes on the main stage at Convergence Fest in Las Vegas, streamed on Riftbound's Twitch, YouTube and TikTok channels. Riot has not said how much it will show; more previews follow in January.",
+    a: "It was on Sunday 13 December 2026, on the main stage at Convergence Fest in Las Vegas: Lux, Singed, Tryndamere and more, all in the gallery on this page. Riot's daily previews run from 5 to 16 January 2027, after an overview article on 4 January.",
   },
   {
     q: "What is in a Legacy Pre-Rift kit?",
@@ -116,7 +139,7 @@ export const LEGACY_FAQ: LegacyFaq[] = [
   },
   {
     q: "How many cards are in Riftbound Legacy?",
-    a: "239, per Riot, 93 of them Showcase printings. Some early coverage said 346; Riot's own announcement says 239. Legacy's set code is LGC.",
+    a: "239 numbered cards, per Riot, plus 93 Showcase printings on top: 332 in all. That makes it the largest numbered set since Origins (298). Legacy's set code is LGC, and its cards are printed x/239.",
   },
   {
     q: "Which Legends are in Riftbound Legacy?",

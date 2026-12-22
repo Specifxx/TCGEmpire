@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
 import { SYMBOL, formatMoney } from "@/lib/format";
-import { RANGES, type EarningsSourceKey, type RangeKey, type SourceResult } from "@/lib/earnings/core";
+import { RANGES, type RangeKey, type SourceResult } from "@/lib/earnings/core";
 import type { CostLine } from "@/lib/earnings/costs";
 import type { ViewKey } from "@/lib/earnings/overview";
+import { NavLink } from "./EarningsNav";
 
 // The shared pieces of /admin/earnings (2026-12-22): built for a 360px phone first. A row is a name that may wrap and a
 // figure that never does; a table that needs side-scroll keeps its first column in view (Scroll).
@@ -18,21 +18,9 @@ export interface EarningsCtx {
   range: RangeKey;
   /** ADMIN_TOKEN, only when the visit is by key; the forms post it back. */
   adminKey: string | null;
-  href: (p: { view?: ViewKey; range?: RangeKey; cur?: string; fresh?: boolean; line?: "day" | "total" }) => string;
+  href: (p: { view?: ViewKey; range?: RangeKey; cur?: string; fresh?: boolean}) => string;
   productsHref: string;
 }
-
-/** A source's own colour: only ever a small dot beside its name. */
-export const SOURCE_COLORS: Record<EarningsSourceKey, string> = {
-  stripe: "#635bff",
-  tcgplayer: "#2f80ed",
-  ebay: "#e53238",
-  amazon: "#ff9900",
-  adsense: "#fbbc04",
-  mediavine: "#34d17e",
-  goaffpro: "#c2410c",
-  fetchtcg: "#7c3aed",
-};
 
 export const rangeLabel = (r: RangeKey) => RANGES.find((x) => x.key === r)!.label;
 
@@ -93,25 +81,37 @@ export function Scroll({ children, className = "" }: { children: ReactNode; clas
 
 const SHORT_RANGE: Record<RangeKey, string> = { "1d": "Today", "7d": "7d", "30d": "30d", "90d": "90d", all: "All" };
 
-/** The range picker: one line at any width. */
+const RANGE_BAR = "flex gap-1 rounded-xl border border-ink-700 bg-ink-900/70 p-1";
+export const rangeTabClass = (on: boolean) => `flex min-h-10 flex-1 items-center justify-center rounded-lg px-1 text-sm font-bold ${on ? "bg-ink-800 text-white" : "text-slate-400 hover:text-white"}`;
+
+/** The range picker: one line at any width. Each view says what a tap does (`tab`). */
+export function RangeBar({ tab }: { tab: (range: RangeKey, label: string, text: ReactNode) => ReactNode }) {
+  return (
+    <nav aria-label="Range" className={RANGE_BAR}>
+      {RANGES.map((r) =>
+        tab(
+          r.key,
+          r.label,
+          <>
+            <span className="sm:hidden">{SHORT_RANGE[r.key]}</span>
+            <span className="hidden sm:inline">{r.label}</span>
+          </>,
+        ),
+      )}
+    </nav>
+  );
+}
+
+/** Sites and Selling: the server draws the picked range. The overview switches in the browser (OverviewBoard). */
 export function RangeTabs({ ctx }: { ctx: EarningsCtx }) {
   return (
-    <nav aria-label="Range" className="flex gap-1 rounded-xl border border-ink-700 bg-ink-900/70 p-1">
-      {RANGES.map((r) => (
-        <Link
-          key={r.key}
-          prefetch={false}
-          scroll={false}
-          aria-current={r.key === ctx.range ? "true" : undefined}
-          aria-label={r.label}
-          href={ctx.href({ range: r.key })}
-          className={`flex min-h-10 flex-1 items-center justify-center rounded-lg px-1 text-sm font-bold ${r.key === ctx.range ? "bg-ink-800 text-white" : "text-slate-400 hover:text-white"}`}
-        >
-          <span className="sm:hidden">{SHORT_RANGE[r.key]}</span>
-          <span className="hidden sm:inline">{r.label}</span>
-        </Link>
-      ))}
-    </nav>
+    <RangeBar
+      tab={(key, label, text) => (
+        <NavLink key={key} kind="range" active={key === ctx.range} aria-label={label} href={ctx.href({ range: key })} on={rangeTabClass(true)} off={rangeTabClass(false)}>
+          {text}
+        </NavLink>
+      )}
+    />
   );
 }
 

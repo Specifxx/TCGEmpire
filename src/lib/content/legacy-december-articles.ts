@@ -80,7 +80,7 @@ export const LEGACY_DECEMBER_ARTICLES: Article[] = [
       label: "Everything known about Legacy →",
       blurb: "The confirmed Legends, every card shown so far, products and dates, updated as Riot reveals more.",
     },
-    body: `Riot has shown ten of Riftbound: Legacy's 239 cards with their full text. That is a small sample, but it already includes a new keyword and several cards that want the same strange things: units that fight side by side, counters that stay, and gear that dies on purpose.
+    body: `Riot has shown ten of Riftbound: Legacy's 239 numbered cards with their full text. That is a small sample, but it already includes a new keyword and several cards that want the same strange things: units that fight side by side, counters that stay, and gear that dies on purpose.
 
 This guide takes the mechanics one at a time. The **[card-by-card list is in our Legacy spoilers article](/blog/riftbound-legacy-spoilers-set-6)**, which we update whenever Riot shows more. Here we explain what the text does, and we say clearly where Riot has not answered yet.
 
@@ -365,7 +365,7 @@ So the choice is about you. If you want to play in the first week, a pre-order n
 
 ## If you are not sure yet
 
-Riot has shown only ten of the 239 cards with full text. Daily previews run from 5 to 16 January, so you can wait for those and still order before release, as long as your store stays open. **[Legacy's mechanics explained](/blog/riftbound-legacy-mechanics-explained)** covers what the first cards do, and **[Where to buy Legacy](/blog/where-to-buy-riftbound-legacy)** lists the kinds of store to try in each country.
+Riot has shown only ten of the 239 numbered cards with full text. Daily previews run from 5 to 16 January, so you can wait for those and still order before release, as long as your store stays open. **[Legacy's mechanics explained](/blog/riftbound-legacy-mechanics-explained)** covers what the first cards do, and **[Where to buy Legacy](/blog/where-to-buy-riftbound-legacy)** lists the kinds of store to try in each country.
 
 ## How we compared
 
