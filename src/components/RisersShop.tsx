@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CardTileData } from "./CardTile";
 import { CardQuickLink } from "./CardQuickLink";
 import { useCountry } from "./CountryProvider";
@@ -17,6 +17,9 @@ import { cardImageAlt } from "@/lib/image-alt";
 // slugs and the strip reads those three cards from /api/card/<slug> in the browser: the quick view's own request, cached
 // six hours by the CDN, so opening one afterwards costs nothing more. The rows are drawn from the frozen name and image
 // at once, so nothing moves when the prices arrive.
+//
+// FROM sm UP (2026-12-22): on a phone the callers hide it, because the list right under it opens with the same three cards,
+// each with its price and its own Buy button, and the strip pushed that list off the first screen. Hidden, it asks for nothing.
 export interface RiserSeed {
   slug: string;
   name: string;
@@ -28,9 +31,10 @@ export interface RiserSeed {
 export function RisersShop({ cards, seeds, note }: { cards?: CardTileData[]; seeds?: RiserSeed[]; note?: string }) {
   const { price, fmt } = useCountry();
   const [loaded, setLoaded] = useState<(CardTileData | null)[] | null>(null);
+  const box = useRef<HTMLElement>(null);
   const key = (seeds ?? []).map((s) => s.slug).join("|");
   useEffect(() => {
-    if (!seeds?.length) return;
+    if (!seeds?.length || box.current?.offsetParent === null) return;
     let alive = true;
     Promise.all(
       seeds.map((s) =>
@@ -51,7 +55,7 @@ export function RisersShop({ cards, seeds, note }: { cards?: CardTileData[]; see
   if (!rows.length) return null;
 
   return (
-    <section className="card-surface overflow-hidden" aria-labelledby="shop-risers" data-risers-shop>
+    <section ref={box} className="card-surface overflow-hidden" aria-labelledby="shop-risers" data-risers-shop>
       <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-ink-800 bg-ink-900 px-4 py-2.5">
         <h2 id="shop-risers" className="text-base font-bold text-white">Shop the top risers</h2>
         <span className="text-xs text-slate-400">{note ?? "Cheapest price now in your market"}</span>

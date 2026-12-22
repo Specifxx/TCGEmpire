@@ -297,6 +297,11 @@ const nextConfig = {
       { source: "/tools/value-finder", destination: "/movers", permanent: true },
       { source: "/tools/rising-sealed", destination: "/sealed", permanent: true },
       { source: "/bulk-pricer", destination: "/deck", permanent: true },
+      // Two addresses people are sent to that answered 404 (2026-12-22, DECISIONS.md): the sister sites' ranked list is
+      // /hot-100, and Rift's own is the movers page; "/rising" was the Rising Cards link in the 3-day pass email. Only the
+      // bare path: /rising/<token>, a shared Hot 40 list, is its own page.
+      { source: "/hot-100", destination: "/movers", permanent: true },
+      { source: "/rising", destination: "/tools/rising", permanent: true },
       // These three shipped as guides and were moved to the blog shortly after.
       // Both routes assert the article's category (app/guides/[slug]/page.tsx
       // notFound()s when it isn't "guide"), so the old paths became hard 404s the

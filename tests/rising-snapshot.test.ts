@@ -254,7 +254,7 @@ test("the public page reads both payload shapes, and sells the plan that unlocks
   const src = read("src/app/rising/[token]/page.tsx");
   assert.match(src, /const legacy = isLegacySnapshot\(data\);/);
   assert.match(src, /<Pct v=\{weekMove\(p\)\} \/>/, "the week move renders null as a dash");
-  assert.match(src, /\{legacy && <td className="num px-3 py-2 text-right"><Pct v=\{p\.trend30\} \/><\/td>\}/, "a 30-day column only where one was measured");
+  assert.match(src, /\{legacy && <td className=\{`\$\{WIDE_ONLY\} num px-3 py-2 text-right`\}><Pct v=\{p\.trend30\} \/><\/td>\}/, "a 30-day column only where one was measured");
   assert.match(src, />vs last week</);
   assert.match(src, /\{legacy \? "Trend" : "16 wk"\}/);
   assert.doesNotMatch(src, />7d<|>30d</);

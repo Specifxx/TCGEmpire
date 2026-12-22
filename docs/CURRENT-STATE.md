@@ -1212,7 +1212,7 @@ longer lands on its entry.
   Deal Finder keep their pinned eBay CTAs first), and an article's "Related tools" row. Data pages carry a
   visible, page-specific intro under the H1 (`HubIntro`, `[label](/path)`
   links; since 2026-11-13 its first paragraph shows, three lines of it on a phone, and the rest opens with "Read more":
-  all of it stays in the server HTML, and the first paragraph must say on its own what the page is); /deck and set pages keep theirs under the tool/grid. The 09-26
+  all of it stays in the server HTML, and the first paragraph must say on its own what the page is); /deck, set pages and, since 2026-12-22, /movers keep theirs under the tool, grid or lists. The 09-26
   "Mobile first" entry covers the homepage, card page, thumbnails and
   /browse's sort only. Every published article links a tool (ratchet test).
   [2026-09-26](../DECISIONS.md#L14680), [2026-11-13](../DECISIONS.md#L23625)
@@ -1249,7 +1249,11 @@ longer lands on its entry.
   referrer. [2026-09-26](../DECISIONS.md#L13640)
 - **Snapshot pages and /movers sell:** a "Shop the top risers" strip (top three, today's cheapest in the visitor's
   market, Buy into the quick view) in the first screen, and a Buy link or pill on every row; nothing new read, caches
-  unchanged. [2026-11-20](../DECISIONS.md#L25011)
+  unchanged. [2026-11-20](../DECISIONS.md#L25011) The strip is drawn from 640 px up only (2026-12-22, next bullet).
+- **The pages our Reddit posts land on open on their cards on a phone (2026-12-22):** no paragraph, strip or sign-up box above
+  the first card of a Hot 40 snapshot, `/movers` or a set gallery, and nothing off the right edge at 390 px. Galleries are in the set's own
+  order (`lib/collector-order.ts`), newest day first while a set is in preview. `/hot-100` and `/rising` redirect.
+  `tests/reddit-landing-phones.test.ts`. [2026-12-22](../DECISIONS.md#L29727)
 - **RiftboundStocks per-page links:** card, champion and set pages link to
   the same page on RiftboundStocks.com through the map it publishes
   (`lib/riftboundstocks.ts`); no link when there is no match. Copy describes

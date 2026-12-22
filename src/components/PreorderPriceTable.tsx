@@ -206,9 +206,11 @@ export function PreorderPriceTable({
           const open = openStoreCount(rows, now);
           return (
             <section key={g.groupKey} id={productAnchor(g)} className="card-surface scroll-mt-header overflow-hidden" data-group={g.groupKey}>
-              <div className="flex items-center justify-between gap-3 border-b border-ink-800 px-4 py-3">
+              {/* Two rows on a phone (2026-12-22): beside "cheapest open · <a long store name>", which never wraps, the
+                  product's own name was squeezed to "Ra…" and its count to one word a line. */}
+              <div className="border-b border-ink-800 px-4 py-3 sm:flex sm:items-center sm:justify-between sm:gap-3">
                 <div className="min-w-0">
-                  <h3 className="truncate font-bold text-white">{g.name}</h3>
+                  <h3 className="font-bold leading-snug text-white">{g.name}</h3>
                   <p className="mt-0.5 text-xs text-slate-500">
                     {open > 0
                       ? `${open} store${open === 1 ? "" : "s"} ${taking}`
@@ -218,8 +220,8 @@ export function PreorderPriceTable({
                     {hidden > 0 ? ` · ${hidden} sold out or unconfirmed, not shown` : ""}
                   </p>
                 </div>
-                <div className="flex shrink-0 items-center gap-2 text-right">
-                  <div>
+                <div className="mt-1.5 flex items-center justify-between gap-2 sm:mt-0 sm:shrink-0 sm:justify-end sm:text-right">
+                  <div className="min-w-0">
                     {headline ? (
                       <>
                         <div className="num text-lg font-extrabold text-brand-400" data-headline>

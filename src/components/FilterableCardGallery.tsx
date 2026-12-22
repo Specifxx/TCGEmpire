@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState, type ReactNode } from "react";
 import { CardTile, type CardTileData } from "./CardTile";
+import { compareCollectorNumber, compareNewestDay } from "@/lib/collector-order";
 import { domainInfo, rarityInfo } from "@/lib/constants";
 import { normalizeSearch } from "@/lib/format";
 
@@ -9,7 +10,8 @@ import { normalizeSearch } from "@/lib/format";
 // Vendetta card"). The full card list is rendered server-side and passed in, so
 // crawlers still see every card + link; this only shows/hides in the browser.
 // Filter options are derived from the cards actually present, so empty facets never
-// appear. A "Recently added" sort uses createdAt (= when the reveal was imported).
+// appear. A "Recently added" sort uses createdAt (= when the reveal was imported), a day at a time: inside one day the cards
+// keep the set's own order, rather than the order one import happened to write them in.
 //
 // `initialCount` COLLAPSES, it never slices (2026-09-25): tiles past it get the
 // `hidden` class until "Show all" is pressed or a filter/search is active, so the
@@ -17,6 +19,9 @@ import { normalizeSearch } from "@/lib/format";
 // render on the server: createdAt is serialised as an ISO string and the sort is
 // deterministic, so the client's first render matches it (no hydration mismatch).
 type GalleryCard = CardTileData & { createdAt?: string | null };
+
+// Where `insert` goes: after the first twelve cards (six rows of two on a phone, three rows of four on a wide screen).
+const INSERT_AFTER = 12;
 
 type Sort = "number" | "recent";
 
@@ -43,10 +48,14 @@ export function FilterableCardGallery({
   cards,
   defaultSort,
   initialCount,
+  insert,
 }: {
   cards: GalleryCard[];
   defaultSort?: Sort;
   initialCount?: number;
+  /** One block of the page's own among the cards, so it never stands between a visitor and the first of them. It steps aside
+   *  while a search or filter is on. */
+  insert?: ReactNode;
 }) {
   const [q, setQ] = useState("");
   const [domain, setDomain] = useState<string | null>(null);
@@ -62,8 +71,6 @@ export function FilterableCardGallery({
   const rarities = useMemo(() => facetOf(cards, "rarity"), [cards]);
   const types = useMemo(() => facetOf(cards, "type"), [cards]);
 
-  const numOf = (cn: string) => parseInt(cn.match(/\d+/)?.[0] ?? "9999", 10);
-
   const shown = useMemo(() => {
     const needle = normalizeSearch(q.trim());
     let out = cards.filter((c) => {
@@ -78,9 +85,7 @@ export function FilterableCardGallery({
       return true;
     });
     out = [...out].sort((a, b) =>
-      sort === "recent"
-        ? (b.createdAt ?? "").localeCompare(a.createdAt ?? "") || numOf(a.collectorNumber) - numOf(b.collectorNumber)
-        : numOf(a.collectorNumber) - numOf(b.collectorNumber),
+      sort === "recent" ? compareNewestDay(a, b) : compareCollectorNumber(a.collectorNumber, b.collectorNumber),
     );
     return out;
   }, [cards, q, domain, rarity, type, sort]);
@@ -169,9 +174,12 @@ export function FilterableCardGallery({
             {/* `contents` keeps a visible tile a direct grid item; `hidden` keeps a
                 collapsed one in the DOM (and the server HTML) but out of layout. */}
             {shown.map((c, i) => (
-              <div key={c.id} className={collapsed && i >= (initialCount ?? Infinity) ? "hidden" : "contents"}>
-                <CardTile card={c} />
-              </div>
+              <Fragment key={c.id}>
+                {insert && i === INSERT_AFTER && activeCount === 0 && !q && <div className="col-span-full">{insert}</div>}
+                <div className={collapsed && i >= (initialCount ?? Infinity) ? "hidden" : "contents"}>
+                  <CardTile card={c} />
+                </div>
+              </Fragment>
             ))}
           </div>
           {collapsed && (
