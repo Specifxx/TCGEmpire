@@ -1,19 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SETS } from "@/lib/constants";
+import { setByCode } from "@/lib/constants";
 import { SITE_URL } from "@/lib/site";
 import { pageAlternates, pageOpenGraph } from "@/lib/seo";
 import { PackSim } from "@/components/games/PackSim";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { HubFaq } from "@/components/HubFaq";
 import { faqPage } from "@/lib/jsonld";
+import { openableSets, type OpenableSet } from "@/lib/pack-deal";
+import { packPool } from "@/lib/pack-pool";
+import { preorderRouteForSet, releaseDateLabel, releaseDayLabel } from "@/lib/release-calendar";
 import {
-  PACK_SLOTS,
-  PULL_RATES,
-  PACK_SOURCE,
   CARDS_PER_PACK,
-  PACKS_PER_BOX,
+  EPIC_UPGRADE_PER_RARE_SLOT,
   FOIL_UPGRADE_CHANCE,
+  lastSetBeforeLegendSlot,
+  LEGACY_PACK_SOURCE,
+  LEGEND_SLOT_FROM,
+  PACK_SLOTS,
+  PACK_SLOTS_FROM_LEGACY,
+  PACK_SOURCE,
+  PACKS_PER_BOX,
+  PULL_RATES,
 } from "@/lib/pack-composition";
 
 // ~157 chars — long enough to say what it is and what makes it different, short
@@ -50,32 +58,40 @@ export function generateMetadata({ searchParams }: { searchParams?: { v?: string
   };
 }
 
+// The first set with the Legend-or-Battlefield slot, and the last one without it: the pack table's two columns.
+const NEW_PACK = setByCode(LEGEND_SLOT_FROM);
+const NEW_PACK_NAME = NEW_PACK?.name ?? "Legacy";
+const NEW_PACK_DATE = releaseDateLabel(NEW_PACK?.releasedOn);
+
+/** "29 January": a set that can be opened here before it is out is weeks away, so the year only takes room. */
+const outOn = (s: OpenableSet): string | null => releaseDayLabel(s.upcomingOn);
+
 // The questions people actually type, answered in the server HTML. Doubles as
 // the FAQPage node — one source, so the visible copy and the markup cannot drift.
-const FAQS = [
+const faqsFor = (sets: OpenableSet[]) => [
   {
     q: "How many cards are in a Riftbound booster pack?",
-    a: `${CARDS_PER_PACK}: seven commons, three uncommons, two rare-or-better slots, one dedicated foil slot and one token/rune slot, plus an informational insert. That breakdown is Riot's own, from the Riftbound design team's collectability post, and it matches the "14 cards" printed on retail booster displays.`,
+    a: `${CARDS_PER_PACK}: seven commons, three uncommons, two rare-or-better slots, one dedicated foil slot and one token or rune slot, plus an informational insert. From ${NEW_PACK_NAME}${NEW_PACK_DATE ? ` (${NEW_PACK_DATE})` : ""} it is six commons and one slot that always holds a Legend or a Battlefield, still ${CARDS_PER_PACK} cards. Both are Riot's own numbers.`,
   },
   {
     q: "What are the Riftbound pull rates?",
-    a: "Riot has published four: Epics appear in roughly 1 in 4 packs, alternate arts about 2 per box, over-numbered cards about 1 per 3 boxes, and a signature over-number about 1 in 10 over-numbers — roughly 1 per 30 boxes. Rares and Epics are always foil, and the separate foil slot is usually a common or uncommon but can upgrade.",
+    a: "Riot has published four: Epics appear in roughly 1 in 4 packs, alternate arts about 2 per box, over-numbered cards about 1 per 3 boxes, and a signature over-number about 1 in 10 over-numbers, which is roughly 1 per 30 boxes. Rares and Epics are always foil, and the separate foil slot is usually a common or uncommon but can upgrade.",
   },
   {
     q: "Is this pack simulator accurate?",
-    a: "The slot structure and the published rates are Riot's, and the cards are drawn from the real card pool for the set you pick — no invented cards. Two details are ours and are labelled as such on this page: how the two rare-or-better slots split between Rare and Epic, and how often the foil slot upgrades. Riot has never published either.",
+    a: "The slot structure and the published rates are Riot's, and the cards are the real cards of the set you pick. Two details are ours and are labelled as such on this page: how the two rare-or-better slots split between Rare and Epic, and how often the foil slot upgrades. Riot has never published either.",
   },
   {
     q: "Does opening a virtual pack cost anything?",
-    a: "No. It is free, needs no account, and nothing is bought or sold. It is a simulation of a pack, not a pack — you cannot keep or trade what you pull.",
+    a: "No. It is free, needs no account, and nothing is bought or sold. It is a simulation of a pack, not a pack: you cannot keep or trade what you pull.",
   },
   {
     q: "Which Riftbound sets can I open?",
-    a: `Every released set we have catalogued — ${SETS.filter((s) => !s.comingSoon).map((s) => s.name).join(", ")}. The simulator opens the most recent set by default, since that is the one on shelves.`,
+    a: `${sets.map((s) => (s.upcomingOn ? `${s.name} (out ${outOn(s)})` : s.name)).join(", ")}: every set sold in booster packs. A new set joins as soon as its full card list is out, and the newest one opens by default.`,
   },
   {
     q: "Are the prices on the pulled cards real?",
-    a: "Yes. Every card is priced at the cheapest live listing we track in your market, the same figure its card page shows. That is what makes the pack total meaningful rather than decorative — it is what those cards would actually cost you to buy.",
+    a: "Yes. Every card is priced at the cheapest live listing we track in your market, the same figure its card page shows, so the pack total is what those cards would cost you to buy.",
   },
   {
     q: "Is opening real Riftbound booster boxes worth it?",
@@ -83,17 +99,15 @@ const FAQS = [
   },
 ];
 
-export default function PackSimPage() {
-  // NEWEST RELEASED SET FIRST — the picker's first entry is the simulator's
-  // default, and SETS is in release order, so the default used to be Origins:
-  // the set from a year ago. Whoever arrives here wants to rip the pack that is
-  // on shelves now (Vendetta today, Radiance from 23 Oct 2026), and this follows
-  // the calendar rather than needing an edit each launch.
-  const released = SETS.filter((s) => !s.comingSoon)
-    .slice()
-    .sort((a, b) => (b.releasedOn ?? "").localeCompare(a.releasedOn ?? ""));
-  const sets = released.map((s) => ({ code: s.code, name: s.name }));
-  const current = released[0];
+export default async function PackSimPage() {
+  // NEWEST FIRST — the picker's first entry is the simulator's default, and
+  // whoever arrives here wants the pack everyone is talking about. That is the
+  // set on shelves now or, once its full card list is out, the one about to
+  // land. openableSets() decides from the calendar and the catalogue, so a
+  // launch needs no edit here.
+  const sets = await openableSets(packPool);
+  const current = sets[0];
+  const faqs = faqsFor(sets);
 
   // NO BreadcrumbList here on purpose: <Breadcrumbs> below emits one already,
   // from the same trail it renders. Adding a second described the same hierarchy
@@ -132,7 +146,7 @@ export default function PackSimPage() {
     <div>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([appLd, faqPage(FAQS)].filter(Boolean)) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([appLd, faqPage(faqs)].filter(Boolean)) }}
       />
       <Breadcrumbs trail={[{ name: "Games", href: "/games" }, { name: "Pack Opening Simulator", href: "/games/pack-sim" }]} />
 
@@ -144,20 +158,28 @@ export default function PackSimPage() {
           Riftbound Pack Opening Simulator
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-slate-400">
-          Rip free virtual Riftbound booster packs — no account, no money, no limit. Each pack is dealt
-          to Riot&apos;s real {CARDS_PER_PACK}-card structure from the actual card pool of the set you
-          pick, and every card you pull carries its live market price, so the total at the end is what
-          that pack would genuinely have been worth.
-          {current && (
+          Open free virtual Riftbound booster packs, with no account and no limit. Each one is dealt to Riot&apos;s
+          real {CARDS_PER_PACK}-card structure from the real cards of the set you pick, and every card shows its live
+          price, so the total is what that pack would have been worth.
+          {current?.upcomingOn && (
             <>
               {" "}
-              Defaults to <strong className="text-slate-200">{current.name}</strong>, the current set.
+              <strong className="text-slate-200">{current.name}</strong> is out {outOn(current)}: its full card list is
+              in, so you can open packs already.
             </>
           )}
         </p>
       </div>
 
-      <PackSim sets={sets} />
+      <PackSim
+        sets={sets.map((s) => ({
+          code: s.code,
+          name: s.name,
+          slug: s.slug,
+          outOn: outOn(s),
+          preordersHref: s.upcomingOn ? preorderRouteForSet(s.code) : null,
+        }))}
+      />
 
       {/* ── The content half of the page ────────────────────────────────────
           A simulator is a client-side toy; a crawler sees an empty div. What
@@ -167,120 +189,116 @@ export default function PackSimPage() {
         <section>
           <h2 className="text-xl font-extrabold text-white">What&apos;s actually in a Riftbound booster pack?</h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-400">
-            {CARDS_PER_PACK} cards, in five kinds of slot. This is Riot&apos;s own breakdown, not a
-            community estimate — and it is what this simulator deals.
+            {CARDS_PER_PACK} cards, by Riot&apos;s own breakdown, and that is what this simulator deals. From{" "}
+            {NEW_PACK_NAME}
+            {NEW_PACK_DATE ? ` (${NEW_PACK_DATE})` : ""}, one Common makes way for a slot that always holds a Legend or a
+            Battlefield.
           </p>
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="text-xs uppercase tracking-wide text-slate-500">
-                <tr>
-                  <th className="pb-2 pr-3 font-semibold">Slot</th>
-                  <th className="pb-2 pr-3 font-semibold">Per pack</th>
-                  <th className="pb-2 font-semibold">What comes out of it</th>
+          <table className="mt-4 w-full text-left text-sm">
+            <thead className="text-xs text-slate-500">
+              <tr>
+                <th scope="col" className="pb-2 pr-3 align-bottom font-semibold">Slot</th>
+                <th scope="col" className="w-24 pb-2 pl-2 text-right align-bottom font-semibold sm:w-32">
+                  Origins to {lastSetBeforeLegendSlot()}
+                </th>
+                <th scope="col" className="w-[4.5rem] pb-2 pl-2 text-right align-bottom font-semibold sm:w-32">
+                  From {NEW_PACK_NAME}
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-ink-800">
+              {PACK_SLOTS_FROM_LEGACY.map((s) => (
+                <tr key={s.key}>
+                  <td className="py-2 pr-3">
+                    <span className="block font-semibold text-white">{s.label}</span>
+                    <span className="block leading-relaxed text-slate-400">{s.note}</span>
+                  </td>
+                  <td className="num py-2 pl-2 text-right align-top text-slate-300">
+                    {PACK_SLOTS.find((o) => o.key === s.key)?.count ?? 0}
+                  </td>
+                  <td className="num py-2 pl-2 text-right align-top text-slate-300">{s.count}</td>
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-ink-800">
-                {PACK_SLOTS.map((s) => (
-                  <tr key={s.key}>
-                    <td className="py-2 pr-3 font-semibold text-white">{s.label}</td>
-                    <td className="num py-2 pr-3 text-slate-300">{s.count}</td>
-                    <td className="py-2 text-slate-400">{s.note}</td>
-                  </tr>
-                ))}
-                <tr>
-                  <td className="py-2 pr-3 font-bold text-white">Total</td>
-                  <td className="num py-2 pr-3 font-bold text-white">{CARDS_PER_PACK}</td>
-                  <td className="py-2 text-slate-500">Plus an informational insert.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+              ))}
+              <tr>
+                <td className="py-2 pr-3">
+                  <span className="block font-bold text-white">Total</span>
+                  <span className="block text-slate-400">Plus an informational insert.</span>
+                </td>
+                <td className="num py-2 pl-2 text-right align-top font-bold text-white">{CARDS_PER_PACK}</td>
+                <td className="num py-2 pl-2 text-right align-top font-bold text-white">
+                  {PACK_SLOTS_FROM_LEGACY.reduce((n, s) => n + s.count, 0)}
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </section>
 
         <section className="mt-8">
           <h2 className="text-xl font-extrabold text-white">Riftbound pull rates</h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-400">
-            Riot has published four rates. Everything else you will read about Riftbound odds is
-            community observation — useful, but not the same thing, so it is not on this table.
-            A box is {PACKS_PER_BOX} packs, which is how the per-box figures convert.
+            Riot has published four rates. Everything else you will read about Riftbound odds is what players have
+            counted, which is useful but not the same thing, so it is not in this table. A box is {PACKS_PER_BOX} packs,
+            which is how the per-box figures convert.
           </p>
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="text-xs uppercase tracking-wide text-slate-500">
-                <tr>
-                  <th className="pb-2 pr-3 font-semibold">Card</th>
-                  <th className="pb-2 pr-3 font-semibold">How often</th>
-                  <th className="pb-2 font-semibold">Notes</th>
+          <table className="mt-4 w-full text-left text-sm">
+            <thead className="text-xs text-slate-500">
+              <tr>
+                <th scope="col" className="pb-2 pr-3 font-semibold">Card</th>
+                <th scope="col" className="w-32 pb-2 pl-2 text-right font-semibold sm:w-48">How often</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-ink-800">
+              {PULL_RATES.map((r) => (
+                <tr key={r.key}>
+                  <td className="py-2 pr-3">
+                    <span className="block font-semibold text-white">{r.label}</span>
+                    <span className="block leading-relaxed text-slate-400">{r.note}</span>
+                  </td>
+                  <td className="num py-2 pl-2 text-right align-top text-slate-300">{r.frequency}</td>
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-ink-800">
-                {PULL_RATES.map((r) => (
-                  <tr key={r.key}>
-                    <td className="py-2 pr-3 font-semibold text-white">{r.label}</td>
-                    <td className="num whitespace-nowrap py-2 pr-3 text-slate-300">{r.frequency}</td>
-                    <td className="py-2 text-slate-400">{r.note}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+              ))}
+            </tbody>
+          </table>
           <p className="mt-3 text-xs leading-relaxed text-slate-500">
-            Source:{" "}
-            <a
-              href={PACK_SOURCE.url}
-              rel="nofollow noopener"
-              target="_blank"
-              className="text-brand-400 hover:underline"
-            >
+            Sources, both Riot&apos;s:{" "}
+            <a href={PACK_SOURCE.url} rel="nofollow noopener" target="_blank" className="text-brand-400 hover:underline">
               &ldquo;{PACK_SOURCE.title}&rdquo;
             </a>{" "}
-            — {PACK_SOURCE.author}, {new Date(`${PACK_SOURCE.published}T00:00:00Z`).toLocaleDateString("en-GB", {
-              day: "numeric",
-              month: "long",
-              year: "numeric",
-              timeZone: "UTC",
-            })}
-            . Riot documented Origins specifically and has not published a per-set breakdown since;
-            retail packaging for the later sets still states 14 cards a pack, which is the only
-            corroboration we have and is why the structure above is presented as Origins&apos;.
+            ({PACK_SOURCE.author}, {releaseDateLabel(PACK_SOURCE.published)}) for the slots and the rates, and{" "}
+            <a href={LEGACY_PACK_SOURCE.url} rel="nofollow noopener" target="_blank" className="text-brand-400 hover:underline">
+              &ldquo;{LEGACY_PACK_SOURCE.title}&rdquo;
+            </a>{" "}
+            (August 2026) for {NEW_PACK_NAME}&apos;s pack, which also confirms the seven Commons in the sets before it.
+            Riot gave its rates for Origins and has not published a new table for a later set.
           </p>
         </section>
 
         <section className="mt-8">
           <h2 className="text-xl font-extrabold text-white">How this simulator deals a pack</h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-400">
-            The slots above, filled from the real card pool of the set you picked — base printings
-            only, no promos, and no card appears twice in one pack. Every card is then priced at the
-            cheapest live listing we track in your market, the same number its{" "}
+            It fills the slots above from the real cards of the set you picked. Alternate arts, over-numbers and
+            signatures come up at the rates in the table, promos are left out, and no card appears twice in one pack.
+            Every card is then priced at the cheapest live listing we track in your market, the same number its{" "}
             <Link href="/browse" className="text-brand-400 hover:underline">card page</Link> shows.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-slate-400">
-            <strong className="text-slate-200">Two things here are ours, not Riot&apos;s</strong>, and we
-            would rather say so than let a simulation pass as a spec. Riot states that Epics land in
-            about 1 in 4 packs and replace a card in the rare slot, but not how the two rare-or-better
-            slots divide — we upgrade each slot independently at half the stated rate, which
-            reproduces the overall figure while keeping the double-Epic pack Riot says is possible.
-            And Riot says the foil slot is &ldquo;most of the time&rdquo; a common or uncommon without
-            giving a number; we upgrade it {Math.round(FOIL_UPGRADE_CHANCE * 100)}% of the time.
+            <strong className="text-slate-200">Two numbers here are ours, not Riot&apos;s.</strong> Riot says an Epic lands
+            in about 1 in 4 packs and replaces a card in a rare slot, but not how the two slots share them. We give each
+            one a 1 in {Math.round(1 / EPIC_UPGRADE_PER_RARE_SLOT)} chance, which adds up to Riot&apos;s figure and keeps
+            the two-Epic pack Riot says is possible. Riot also says the foil slot is &ldquo;most of the time&rdquo; a common
+            or uncommon, without a number. We upgrade it {Math.round(FOIL_UPGRADE_CHANCE * 100)}% of the time.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-slate-400">
-            One thing we leave out rather than guess at: the rune slot deals ordinary runes only.
-            Riot says it &ldquo;very rarely&rdquo; produces a special alt-art basic rune and gives no
-            figure, and drawing uniformly from every rune we have catalogued would hand one out in
-            half of all packs — wildly overstating it. Not simulating it is the honest option.
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-400">
-            What a simulation cannot show you at all is the foiling itself, which is half of why a
-            real hit feels like one.
+            One thing is left out rather than guessed: the rune slot deals ordinary runes only. Riot says a special
+            alternate-art rune turns up &ldquo;very rarely&rdquo; and gives no number.
           </p>
         </section>
 
         <section className="mt-8">
           <h2 className="text-xl font-extrabold text-white">Should you open real packs?</h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-400">
-            Rip a few here and the answer usually arrives on its own: most packs are bulk, which is
-            exactly what the rates above predict. If you want a specific card, buying the single is
-            almost always cheaper than chasing it — that is the whole reason a singles market exists.
+            Open a few here and the answer usually arrives on its own: most packs are bulk, which is what the rates above
+            predict. If you want one card, buying the single is almost always cheaper than chasing it.
           </p>
           <ul className="mt-3 space-y-1.5 text-sm text-slate-400">
             <li>
@@ -298,9 +316,9 @@ export default function PackSimPage() {
             {current && (
               <li>
                 <Link href={`/sets/${current.slug}`} className="font-semibold text-brand-300 hover:underline">
-                  Every {current.name} card, priced →
+                  {current.upcomingOn ? `Every ${current.name} card →` : `Every ${current.name} card, priced →`}
                 </Link>{" "}
-                if you would rather just buy the one you wanted.
+                {current.upcomingOn ? "with its picture and its first prices." : "if you would rather buy the one you wanted."}
               </li>
             )}
             {/* Named, not lumped into "the rest": Riftle is the site's other
@@ -323,7 +341,7 @@ export default function PackSimPage() {
           </ul>
         </section>
 
-        <HubFaq faqs={FAQS} />
+        <HubFaq faqs={faqs} />
       </div>
     </div>
   );

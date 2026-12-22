@@ -30,7 +30,7 @@
 
 import { isCrystalRose, isOvernumbered, isSignature, isUltimate, RARITY_KEYS } from "./constants";
 import { printingKind } from "./content/card-narrative";
-import { EPIC_UPGRADE_PER_RARE_SLOT, PACK_SLOTS, PACKS_PER_BOX, PULL_RATES } from "./pack-composition";
+import { EPIC_UPGRADE_PER_RARE_SLOT, hasLegendSlot, LEGEND_SHARE, PACKS_PER_BOX, PULL_RATES, slotCount } from "./pack-composition";
 import { headlineOffer, type SealedOffer } from "./sealed-offers";
 
 // ── Pools ────────────────────────────────────────────────────────────────────
@@ -39,7 +39,11 @@ import { headlineOffer, type SealedOffer } from "./sealed-offers";
 // "chase" bucket: they have wildly different rarities and values, so averaging a
 // signature together with an alt-art would reproduce the exact distortion that
 // made excluding them necessary in the first place.
-export const BASE_POOLS = ["Common", "Uncommon", "Rare", "Epic", "Showcase"] as const;
+//
+// Battlefield and Legend are pools of their own only in sets whose packs hold the
+// Legend-or-Battlefield slot (Legacy on, lib/pack-composition.ts). In every older
+// set those cards sit in the Uncommon and Rare slots and no card lands here.
+export const BASE_POOLS = ["Common", "Uncommon", "Battlefield", "Legend", "Rare", "Epic", "Showcase"] as const;
 export const CHASE_POOLS = ["AltArt", "Overnumbered", "Signature", "Ultimate"] as const;
 export const POOL_ORDER = [...BASE_POOLS, ...CHASE_POOLS] as const;
 export type PoolKey = (typeof POOL_ORDER)[number];
@@ -47,6 +51,8 @@ export type PoolKey = (typeof POOL_ORDER)[number];
 export const POOL_LABEL: Record<PoolKey, string> = {
   Common: "Common",
   Uncommon: "Uncommon",
+  Battlefield: "Battlefield",
+  Legend: "Legend",
   Rare: "Rare",
   Epic: "Epic",
   Showcase: "Showcase",
@@ -67,6 +73,8 @@ export interface PoolCard {
   isPromo?: boolean;
   /** Denormalised column; the string predicate is used as a belt-and-braces OR. */
   isOvernumbered?: boolean;
+  /** Unit, Spell, Gear, Rune, Legend or Battlefield. Needed only from Legacy on, where the last two have their own slot. */
+  type?: string | null;
 }
 
 /**
@@ -131,6 +139,9 @@ export function poolOf(card: PoolCard): PoolKey | null {
     case "alternate-art":
       return "AltArt";
     case "base":
+      // From Legacy on, an ordinary Legend or Battlefield comes out of its own slot, not the Rare or Uncommon ones.
+      // (Their Showcase printings are over-numbered and have already gone to their pool above, as Riot says they should.)
+      if ((card.type === "Legend" || card.type === "Battlefield") && hasLegendSlot(card.setCode)) return card.type;
       return (RARITY_KEYS as string[]).includes(card.rarity) ? (card.rarity as PoolKey) : null;
   }
 }
@@ -224,13 +235,25 @@ export function poolStatsFromPools(
 // right way (each rare slot upgrades to Epic at EPIC_UPGRADE_PER_RARE_SLOT), and
 // tests/pack-composition.test.ts now pins Rare + Epic to the slot count, so the
 // two pages quote the same pack.
-const slotCount = (key: string) => PACK_SLOTS.find((s) => s.key === key)?.count ?? 0;
-export const DEFAULT_BASE_RATES: Record<string, number> = {
-  Common: slotCount("common"),
-  Uncommon: slotCount("uncommon"),
-  Rare: slotCount("rare") * (1 - EPIC_UPGRADE_PER_RARE_SLOT), // 1.75
-  Epic: slotCount("rare") * EPIC_UPGRADE_PER_RARE_SLOT, // 0.25, ~1 in 4 packs
-};
+//
+// PER SET since 2026-12-22: Legacy trades one Common for a slot that is a Legend
+// or a Battlefield, half and half (lib/pack-composition.ts), so its base rates
+// are 6 Common and 0.5 of each. Sets before it have no such slot: 0 and 0.
+export function baseRates(setCode?: string | null): Record<string, number> {
+  const rare = slotCount("rare", setCode);
+  const legend = slotCount("legend", setCode);
+  return {
+    Common: slotCount("common", setCode),
+    Uncommon: slotCount("uncommon", setCode),
+    Battlefield: legend * (1 - LEGEND_SHARE),
+    Legend: legend * LEGEND_SHARE,
+    Rare: rare * (1 - EPIC_UPGRADE_PER_RARE_SLOT), // 1.75
+    Epic: rare * EPIC_UPGRADE_PER_RARE_SLOT, // 0.25, ~1 in 4 packs
+  };
+}
+
+/** The base rates of the pack every set before Legacy has. */
+export const DEFAULT_BASE_RATES: Record<string, number> = baseRates();
 
 export const DEFAULT_PACKS = PACKS_PER_BOX;
 
@@ -318,10 +341,13 @@ export function derivedRates(opts: {
   specialsPerBox: number;
   /** A set's own Ultimate rate per pack, where it differs from the Signature rate (ULTIMATE_PER_PACK_BY_SET). */
   ultimatePerPack?: number;
+  /** Whose pack this is: Legacy's and later sets' packs differ by a slot (baseRates). */
+  setCode?: string | null;
 }): Record<PoolKey, number> {
-  const { counts, packs, specialsPerBox, ultimatePerPack } = opts;
+  const { counts, packs, specialsPerBox, ultimatePerPack, setCode } = opts;
+  const base = baseRates(setCode);
   const rates = {} as Record<PoolKey, number>;
-  for (const p of POOL_ORDER) rates[p] = DEFAULT_BASE_RATES[p] ?? 0;
+  for (const p of POOL_ORDER) rates[p] = base[p] ?? 0;
 
   for (const p of CHASE_POOLS) rates[p] = (counts.get(p) ?? 0) > 0 ? CHASE_RATES[p] : 0;
   if (ultimatePerPack != null && (counts.get("Ultimate") ?? 0) > 0) rates.Ultimate = ultimatePerPack;
@@ -418,25 +444,24 @@ export function computeEv(opts: {
  */
 export function verdictFor(ratio: number | null) {
   if (ratio == null) return null;
+  // Plain words since 2026-12-22 (they were "🔥 EV-positive at that price — opening beats buying singles on raw value").
   if (ratio >= 1.1) {
     return {
       tone: "up" as const,
-      emoji: "🔥",
-      text: "EV-positive at that price — opening beats buying singles on raw value (variance still applies).",
+      text: "On average the cards are worth more than this box costs. Any single box can still land well under that.",
     };
   }
   if (ratio >= 1) {
-    return { tone: "up" as const, emoji: "⚖️", text: "Just above break-even — the pulls are worth about what you'd pay, on average." };
+    return { tone: "up" as const, text: "Just above break-even: on average the cards are worth about what you'd pay." };
   }
   if (ratio >= 0.85) {
-    return { tone: "flat" as const, emoji: "⚖️", text: "Roughly break-even — open it for the fun, not the value." };
+    return { tone: "flat" as const, text: "Roughly break-even: open it for the fun, not to make money." };
   }
-  // "Well below EV" read as "the price is well below EV", i.e. a bargain: the
-  // opposite of what this branch means (2026-09-25 audit).
+  // It has to say which of the two is higher. "Well below EV" once read as "the
+  // price is well below EV", a bargain: the opposite (2026-09-25 audit).
   return {
     tone: "down" as const,
-    emoji: "✋",
-    text: "Price is well above EV — buying the singles you want is cheaper than ripping packs.",
+    text: "The box costs well more than its cards are worth on average. If you want particular cards, buying them as singles is cheaper.",
   };
 }
 
@@ -513,7 +538,7 @@ export function boxEvSummaries(
     }
     if (total === 0 || priced / total < MIN_PRICED_SHARE) continue;
     const counts = new Map<PoolKey, number>([...stats].map(([k, s]) => [k, s.total]));
-    const rates = derivedRates({ counts, packs: DEFAULT_PACKS, specialsPerBox: DEFAULT_SPECIALS_PER_BOX, ultimatePerPack: ULTIMATE_PER_PACK_BY_SET[setCode] });
+    const rates = derivedRates({ counts, packs: DEFAULT_PACKS, specialsPerBox: DEFAULT_SPECIALS_PER_BOX, ultimatePerPack: ULTIMATE_PER_PACK_BY_SET[setCode], setCode });
     const { evBoxCents } = computeEv({ stats, rates, packs: DEFAULT_PACKS, boxPriceCents: 0 });
     if (evBoxCents > 0) out.push({ setCode, evBoxUsdCents: evBoxCents, priced, total });
   }

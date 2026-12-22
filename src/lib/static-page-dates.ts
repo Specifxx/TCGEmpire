@@ -45,7 +45,7 @@ const STATIC_PAGE_DATES: Record<string, string> = {
   "/authors": "2026-09-26",
   "/terms": "2026-12-16",
   "/games/higher-lower": "2026-09-26",
-  "/games/pack-sim": "2026-08-10",
+  "/games/pack-sim": "2026-12-22",
   "/games/seraphines-piano": "2026-10-22",
   "/stores/tracked": "2026-09-26",
   "/alerts": "2026-09-26",

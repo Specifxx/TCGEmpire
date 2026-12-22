@@ -5,6 +5,11 @@ import { join } from "node:path";
 
 import {
   PACK_SLOTS,
+  PACK_SLOTS_FROM_LEGACY,
+  packSlots,
+  hasLegendSlot,
+  lastSetBeforeLegendSlot,
+  LEGACY_PACK_SOURCE,
   PULL_RATES,
   PACK_SOURCE,
   CARDS_PER_PACK,
@@ -12,7 +17,7 @@ import {
   EPIC_UPGRADE_PER_RARE_SLOT,
   FOIL_UPGRADE_CHANCE,
 } from "../src/lib/pack-composition";
-import { DEFAULT_BASE_RATES, CHASE_RATES } from "../src/lib/box-ev";
+import { baseRates, DEFAULT_BASE_RATES, CHASE_RATES } from "../src/lib/box-ev";
 import { NAV_GROUPS, FOOTER_GROUPS } from "../src/components/nav-groups";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -43,6 +48,19 @@ test("a pack is Riot's published 14 cards, slot for slot", () => {
   assert.equal(PACKS_PER_BOX, 24);
 });
 
+test("from Legacy one Common makes way for a Legend or a Battlefield, and a pack is still 14 cards", () => {
+  // Riot, "Products and Sets into 2027": "Legacy boosters and sets after it will contain 6 Common cards instead of 7."
+  const bySlot = Object.fromEntries(PACK_SLOTS_FROM_LEGACY.map((s) => [s.key, s.count]));
+  assert.deepEqual(bySlot, { common: 6, uncommon: 3, legend: 1, rare: 2, foil: 1, rune: 1 });
+  assert.equal(PACK_SLOTS_FROM_LEGACY.reduce((n, s) => n + s.count, 0), CARDS_PER_PACK);
+  assert.ok(LEGACY_PACK_SOURCE.url.startsWith("https://playriftbound.com/"), "Riot's own post");
+  // By street date, so the sets after Legacy need no edit; a code nobody knows reads as the older pack.
+  assert.deepEqual(["OGN", "UNL", "VEN", "RAD", "LGC", "REC", "XXX", null].map(hasLegendSlot), [false, false, false, false, true, true, false, false]);
+  assert.equal(packSlots("RAD"), PACK_SLOTS);
+  assert.equal(packSlots("LGC"), PACK_SLOTS_FROM_LEGACY);
+  assert.equal(lastSetBeforeLegendSlot(), "Radiance", "the page's column heading");
+});
+
 test("the simulator and the box-EV calculator model the same pack", () => {
   // THE DRIFT THIS FILE EXISTS FOR. box-ev's DEFAULT_BASE_RATES are expected
   // cards per pack; for the common and uncommon slots that is just the slot
@@ -51,6 +69,15 @@ test("the simulator and the box-EV calculator model the same pack", () => {
   const bySlot = Object.fromEntries(PACK_SLOTS.map((s) => [s.key, s.count]));
   assert.equal(DEFAULT_BASE_RATES.Common, bySlot.common, "box-ev and pack-composition disagree on commons");
   assert.equal(DEFAULT_BASE_RATES.Uncommon, bySlot.uncommon, "…on uncommons");
+  // The same for each set's own pack: every slot but the foil and the rune, which the calculator leaves out and says so.
+  for (const set of ["RAD", "LGC"]) {
+    const slots = Object.fromEntries(packSlots(set).map((x) => [x.key, x.count]));
+    const rates = baseRates(set);
+    assert.equal(rates.Common, slots.common, set);
+    assert.equal(rates.Legend + rates.Battlefield, slots.legend ?? 0, set);
+    assert.equal(rates.Legend, rates.Battlefield, "Riot: roughly 50/50");
+    assert.equal(Object.values(rates).reduce((a, b) => a + b, 0), CARDS_PER_PACK - slots.foil - slots.rune, set);
+  }
 });
 
 test("Rare + Epic fill exactly the two rare-or-better slots — an Epic REPLACES a rare", () => {
@@ -117,13 +144,14 @@ test("the box-EV calculator's chase rates are this same published table, not a s
   assert.ok(Math.abs(CHASE_RATES.Signature - 1 / byKey.signature.onePerPacks!) < 1e-9);
 });
 
-test("the simulator deals from the shared composition, not its own numbers", () => {
-  // The specific regression: literal slot counts inlined in the route. If a
-  // number is typed here again, this fails and points at the right file.
+test("the route has no deal of its own: lib/pack-deal.ts opens the pack, and its tests count what comes out", () => {
+  // Slot counts, odds, repeats, runes and the order the sets come in used to be pinned here by reading the route's source.
+  // They are measured now, by opening packs: tests/pack-deal.test.ts.
   const route = read("src/app/api/games/pack/route.ts");
-  assert.match(route, /from "@\/lib\/pack-composition"/, "the pack route must read the sourced composition");
-  assert.doesNotMatch(route, /sampleDistinct\(commons,\s*\d/, "slot counts must come from PACK_SLOTS, not a literal");
-  assert.doesNotMatch(route, /sampleDistinct\(uncommons,\s*\d/, "slot counts must come from PACK_SLOTS, not a literal");
+  assert.match(route, /dealPack\(rows, set\.code\)/);
+  assert.match(route, /openableSets\(packPool\)/, "the same sets, in the same order, as the page's picker");
+  assert.match(read("src/app/games/pack-sim/page.tsx"), /openableSets\(packPool\)/);
+  assert.doesNotMatch(route, /Math\.random|PULL_RATES|sampleDistinct/, "a second deal in the route is how the two drifted apart");
 });
 
 test("the pack simulator page carries the content that makes it rankable", () => {
@@ -141,6 +169,7 @@ test("the pack simulator page carries the content that makes it rankable", () =>
   assert.match(page, /PACK_SLOTS/, "must render the pack-composition table");
   assert.match(page, /PULL_RATES/, "must render the pull-rate table");
   assert.match(page, /PACK_SOURCE/, "must cite the source on the page, not just in code");
+  assert.match(page, /LEGACY_PACK_SOURCE\.url/, "and Legacy's new slot too");
   // Exactly one <h1>: GameShell renders its own unless the page opts out.
   assert.match(
     read("src/components/games/PackSim.tsx"),
@@ -149,17 +178,14 @@ test("the pack simulator page carries the content that makes it rankable", () =>
   );
 });
 
-test("the simulator defaults to the current set, not the oldest", () => {
-  const page = read("src/app/games/pack-sim/page.tsx");
-  // The picker's first entry is the default, and SETS is in release order — so
-  // sorting by releasedOn descending is what puts Vendetta (and, from 23 Oct
-  // 2026, Radiance) in front instead of Origins.
-  assert.match(page, /releasedOn \?\? ""\)\.localeCompare/, "sets must be ordered newest-first");
-  assert.match(
-    read("src/app/api/games/pack/route.ts"),
-    /releasedOn \?\? ""\)\.localeCompare/,
-    "the API's fallback must prefer the newest set too, or it disagrees with the picker"
-  );
+test("a set's page and gallery lead to its own packs, and only when they can be opened", () => {
+  for (const p of ["src/app/sets/[set]/page.tsx", "src/app/sets/[set]/gallery/page.tsx"]) {
+    const src = read(p);
+    assert.match(src, /packsOpenHere\(set\.code\)/, p);
+    assert.match(src, /\{packsOpen && \(\s*<Link href=\{`\/games\/pack-sim#\$\{set\.slug\}`\}/, p);
+  }
+  // A fragment, not a query: one address for Google, and the picker opens on the set the link named.
+  assert.match(read("src/components/games/PackSim.tsx"), /`#\$\{s\.slug\}` === window\.location\.hash/);
 });
 
 test("the pack simulator is in the sitemap, rated as a tool rather than a mini-game", () => {
@@ -205,51 +231,34 @@ test("the pack simulator is reachable from the homepage", () => {
 // ── The three claims the page makes that the simulator has to honour ─────────
 // Each of these shipped as a live falsehood: the page published four Riot rates
 // while the code implemented one, promised no repeats while three slots drew
-// independently, and asserted 14 cards while silently dealing 13.
+// independently, and asserted 14 cards while silently dealing 13. The deal is
+// measured in tests/pack-deal.test.ts; here, the words and the rows it gets.
 
-test("the chase tiers the page publishes are actually reachable in the deal", () => {
-  const route = read("src/app/api/games/pack/route.ts");
+test("the pool the packs are dealt from keeps the chase prints", () => {
+  const pool = read("src/lib/pack-pool.ts");
   // Comments stripped first: this file EXPLAINS the `variant: null` filter it
   // removed, so matching raw source would fail on its own documentation.
-  const code = route.replace(/\/\/[^\n]*/g, "").replace(/\/\*[\s\S]*?\*\//g, "");
+  const code = pool.replace(/\/\/[^\n]*/g, "").replace(/\/\*[\s\S]*?\*\//g, "");
   // The pool query must NOT filter out alt-arts. scripts/fix-altart-rarity.ts
   // rewrites every `variant != null` row to rarity "Showcase", so a
   // `variant: null` filter removed every alt-art from the pool — and the
   // over-numbered and signature prints that survived landed in a "Showcase"
   // bucket no fallback chain reached. Three of four published rates were dead.
   assert.doesNotMatch(code, /variant:\s*null/, "a variant:null filter makes every chase rate unreachable");
-  assert.match(route, /poolOf/, "pools must be classified by poolOf(), not by the overwritten rarity column");
-  for (const pool of ["AltArt", "Overnumbered", "Signature"]) {
-    assert.ok(route.includes(pool), `${pool} must be reachable in the deal — it is on the published table`);
+  for (const field of ["variant", "isOvernumbered", "collectorNumber", "type"]) {
+    assert.match(code, new RegExp(`${field}: true`), `poolOf() sorts the cards by ${field}`);
   }
 });
 
-test("every published rate that the deal rolls uses the published number", () => {
-  // The rates come from PULL_RATES rather than being retyped, so the table on
-  // the page and the code dealing cards cannot say different things.
-  const route = read("src/app/api/games/pack/route.ts");
-  assert.match(route, /PULL_RATES/, "chase rolls must read the published rates");
-  assert.doesNotMatch(route, /0\.0139|1\s*\/\s*72\b|1\s*\/\s*720\b/, "rates must not be re-derived by hand");
-});
-
-test("no card can appear twice in one pack", () => {
-  // sampleDistinct dedupes within ONE pool. The Epic upgrade, the foil slot and
-  // the rune were separate uniform draws over overlapping pools, so a pack could
-  // (and did) repeat a card while the page promised it could not.
-  const route = read("src/app/api/games/pack/route.ts");
-  assert.match(route, /const used = new Set<string>\(\)/, "the deal needs one global used-card set");
-  assert.match(route, /!used\.has\(c\.id\)/, "every draw must exclude cards already dealt");
-  assert.match(read("src/app/games/pack-sim/page.tsx"), /no card appears twice/, "the page states this — keep them together");
-});
-
-test("runes are dealt only from the rune slot, and a short pack says so", () => {
-  const route = read("src/app/api/games/pack/route.ts");
-  // Runes carry an ordinary rarity, so leaving them in the base pools let the
-  // same rune be dealt twice — once as a common, once in its own slot.
-  assert.match(route, /runeIds/, "runes must be excluded from the base rarity pools");
+test("what the page promises about a deal is what tests/pack-deal.test.ts measures", () => {
+  const page = read("src/app/games/pack-sim/page.tsx");
+  assert.match(page, /no card appears twice/);
+  assert.match(page, /the rune slot deals ordinary runes only/);
+  assert.match(page, /promos are left out/);
   // A set with no runes catalogued yields 13 cards, not the 14 the page
   // promises. That is allowed, but it must be reported rather than hidden.
-  assert.match(route, /runeSlotDealt/, "a 13-card pack must be flagged in the response");
+  assert.match(read("src/app/api/games/pack/route.ts"), /runeSlotDealt/, "a 13-card pack must be flagged in the response");
+  assert.match(read("src/components/games/PackSim.tsx"), /!opened\.runeSlotDealt/, "and said on the page");
 });
 
 test("no keywords meta — the site banned it, and this page had reintroduced it", () => {

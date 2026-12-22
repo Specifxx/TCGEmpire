@@ -92,10 +92,11 @@ test("box EV: Ultimate is its own pool at exactly the Signature rate", () => {
   assert.equal(ult.contributionCents, Math.round(100_000 / 720));
 });
 
-test("the pack simulator rolls the Ultimate from the same table", () => {
-  const route = read("src/app/api/games/pack/route.ts");
-  assert.match(route, /\["ultimate", "signature", "overnumbered", "altart"\]/);
-  assert.match(route, /key === "ultimate" \? "Ultimate"/);
+test("the pack simulator rolls the Ultimate at the calculator's own rate, rarest first", () => {
+  // How often it comes up is measured in tests/pack-deal.test.ts; here, that the deal keeps no table of its own.
+  const deal = read("src/lib/pack-deal.ts");
+  assert.match(deal, /\["Ultimate", "Signature", "Overnumbered", "AltArt"\]/);
+  assert.match(deal, /ultimatePerPack: ULTIMATE_PER_PACK_BY_SET\[setCode\]/);
 });
 
 test("it can be found: a filter, a chip, a search word, a badge", () => {

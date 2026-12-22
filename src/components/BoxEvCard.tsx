@@ -5,24 +5,30 @@
 // rates (lib/box-ev-summary.ts), set beside today's cheapest box on this page in the visitor's market, and ONE link
 // to /tools/box-ev. Converted from USD for display (lib/fx.ts), and it says so. The server passes nothing when a set
 // is too thinly priced, so the card never shows an invented number. Not an ad, not a prompt: no dismiss, no popup.
+// In a set's first month "worth about what this box costs, or more" would be true for a few days only, so the card says
+// how fast the last new set's prices fell instead (lib/new-set-prices.ts, 2026-12-22).
 import Link from "next/link";
 import { useCountry } from "@/components/CountryProvider";
 import type { Country } from "@/lib/country";
 import { convertUsdCents, gbpCentsToEur } from "@/lib/fx";
 import { formatMoney } from "@/lib/format";
 import { trackEvent } from "@/lib/analytics";
+import { NEW_SET_LEAD, newSetWarning } from "@/lib/new-set-prices";
 
 export function BoxEvCard({
   setCode,
   setName,
   evBoxUsdCents,
   isCase,
+  isNew,
   boxPrices,
 }: {
   setCode: string;
   setName: string;
   evBoxUsdCents: number;
   isCase: boolean;
+  /** Is the set in its first month? */
+  isNew: boolean;
   /** This page's cheapest open price per market, in that market's own currency (Booster Box pages only). */
   boxPrices: Partial<Record<Country, number>>;
 }) {
@@ -33,7 +39,7 @@ export function BoxEvCard({
   const ratio = price && price > 0 ? ev / price : null;
   const money = (c: number) => formatMoney(c, currency);
   const verdict =
-    ratio == null
+    ratio == null || (isNew && ratio >= 0.85)
       ? null
       : ratio >= 1
         ? { tone: "text-emerald-300", text: "On average, the cards inside are worth about what this box costs, or more. Any single box can land well under that." }
@@ -57,6 +63,11 @@ export function BoxEvCard({
         .
       </p>
       {verdict && <p className={`mt-1 text-sm leading-6 ${verdict.tone}`}>{verdict.text}</p>}
+      {isNew && (
+        <p className="mt-1 text-sm leading-6 text-slate-300">
+          <strong className="font-semibold text-gold">{NEW_SET_LEAD}</strong> {newSetWarning(setName, currency)}
+        </p>
+      )}
       <p className="mt-2 text-xs leading-5 text-slate-500">
         Expected value at TCGplayer&rsquo;s US market prices, converted from US dollars{currency === "USD" ? "" : " at an approximate rate"}, with
         Riot&rsquo;s published pull rates (the Showcase rate is our estimate). It is an average over many boxes, not what one box will hold.

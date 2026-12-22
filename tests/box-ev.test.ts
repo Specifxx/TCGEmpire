@@ -316,3 +316,47 @@ test("usdByCardFrom: non-foil wins, foil only as a fallback", () => {
   assert.equal(m.get("a"), 100);
   assert.equal(m.get("b"), 700);
 });
+
+// ── Legacy's pack (2026-12-22): a slot that is always a Legend or a Battlefield ──
+import { baseRates, verdictFor } from "../src/lib/box-ev";
+
+test("an ordinary Legend or Battlefield has a pool of its own from Legacy on, and not before", () => {
+  const legend = { rarity: "Rare", type: "Legend" };
+  const battlefield = { rarity: "Uncommon", type: "Battlefield" };
+  assert.equal(poolOf(card({ setCode: "LGC", collectorNumber: "200/239", ...legend })), "Legend");
+  assert.equal(poolOf(card({ setCode: "LGC", collectorNumber: "230/239", ...battlefield })), "Battlefield");
+  assert.equal(poolOf(card({ setCode: "RAD", collectorNumber: "150/167", ...legend })), "Rare");
+  assert.equal(poolOf(card({ setCode: "RAD", collectorNumber: "160/167", ...battlefield })), "Uncommon");
+  // Riot: "Showcase Legends and Battlefields will still occupy one of the slots for Overnumbers".
+  assert.equal(poolOf(card({ setCode: "LGC", collectorNumber: "252/239", rarity: "Showcase", type: "Legend" })), "Overnumbered");
+  assert.equal(poolOf(card({ setCode: "LGC", collectorNumber: "252*/239", rarity: "Showcase", type: "Legend" })), "Signature");
+});
+
+test("Legacy's box is valued on its own pack: 6 Commons, half a Legend and half a Battlefield", () => {
+  assert.deepEqual(baseRates("LGC"), { Common: 6, Uncommon: 3, Battlefield: 0.5, Legend: 0.5, Rare: 1.75, Epic: 0.25 });
+  assert.deepEqual(baseRates("RAD"), { Common: 7, Uncommon: 3, Battlefield: 0, Legend: 0, Rare: 1.75, Epic: 0.25 });
+  assert.deepEqual(DEFAULT_BASE_RATES, baseRates());
+  // The same six cards and prices as two sets: Legacy's Legend comes half the time instead of in a third of the rare slots.
+  const cards = (setCode: string) =>
+    [["1", "Common", "Unit", 10], ["2", "Uncommon", "Unit", 20], ["3", "Uncommon", "Battlefield", 40], ["4", "Rare", "Legend", 600], ["5", "Rare", "Unit", 60], ["6", "Epic", "Unit", 1000]].map(
+      ([n, rarity, type, usd]) => ({ id: `${setCode}${n}`, setCode, collectorNumber: `${n}/167`, rarity: rarity as string, type: type as string, usd: usd as number }),
+    );
+  const ev = (setCode: string) => {
+    const list = cards(setCode);
+    return boxEvSummaries(list, new Map(list.map((c) => [c.id, c.usd])), new Set([setCode]))[0].evBoxUsdCents;
+  };
+  // Radiance: 7×10 + 3×avg(20,40) + 1.75×avg(600,60) + 0.25×1000 = 987.5 a pack. Legacy: 6×10 + 3×20 + ½×40 + ½×600 + 1.75×60 + 0.25×1000 = 795.
+  assert.equal(ev("RAD"), Math.round(987.5 * DEFAULT_PACKS));
+  assert.equal(ev("LGC"), 795 * DEFAULT_PACKS);
+});
+
+test("the verdict is plain words, and always says which of the two is higher", () => {
+  const at = (ratio: number) => verdictFor(ratio)!;
+  assert.match(at(1.35).text, /cards are worth more than this box costs/);
+  assert.match(at(1.02).text, /^Just above break-even/);
+  assert.match(at(0.9).text, /^Roughly break-even/);
+  assert.match(at(0.6).text, /^The box costs well more than its cards are worth/);
+  assert.deepEqual([1.35, 1.02, 0.9, 0.6].map((r) => at(r).tone), ["up", "up", "flat", "down"]);
+  for (const r of [1.35, 1.02, 0.9, 0.6]) assert.doesNotMatch(at(r).text, /\bEV\b|\p{Extended_Pictographic}/u);
+  assert.equal(verdictFor(null), null, "no box price, no verdict");
+});

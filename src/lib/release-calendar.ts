@@ -231,6 +231,11 @@ export function releaseDateLabel(isoDate: string | null | undefined): string | n
   }).format(new Date(at));
 }
 
+/** "29 January": the date without its year, for a set that is weeks away. */
+export function releaseDayLabel(isoDate: string | null | undefined): string | null {
+  return releaseDateLabel(isoDate)?.replace(/ \d{4}$/, "") ?? null;
+}
+
 /** What a row should show in a "Release" column, dated or not. */
 export function releaseWhenLabel(entry: ReleaseEntry): string {
   return releaseDateLabel(entry.date) ?? entry.window ?? "Date not announced";

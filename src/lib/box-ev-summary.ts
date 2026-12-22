@@ -10,7 +10,7 @@
 import { prisma } from "@/lib/db";
 import { cachedOrDirect } from "@/lib/price-history";
 import { CONTENT_TAG } from "@/lib/revalidate-content";
-import { SETS } from "@/lib/constants";
+import { isPreorderSetCode, SETS } from "@/lib/constants";
 import { boxEvSummaries, usdByCardFrom, type BoxEvSummary } from "@/lib/box-ev";
 import { preferMarketRows, TCG_US_MARKET_READ_KEYS } from "@/lib/tcg-market-rows";
 
@@ -28,10 +28,11 @@ async function compute(): Promise<Record<string, BoxEvSummary>> {
   const cards = await prisma.card
     .findMany({
       where: { isPromo: false },
-      select: { id: true, setCode: true, rarity: true, collectorNumber: true, variant: true, isOvernumbered: true },
+      select: { id: true, setCode: true, rarity: true, collectorNumber: true, variant: true, isOvernumbered: true, type: true },
     })
-    .catch(() => [] as { id: string; setCode: string; rarity: string; collectorNumber: string; variant: string | null; isOvernumbered: boolean }[]);
-  const released = new Set(SETS.filter((s) => !s.comingSoon).map((s) => s.code));
+    .catch(() => [] as { id: string; setCode: string; rarity: string; collectorNumber: string; variant: string | null; isOvernumbered: boolean; type: string }[]);
+  // By street date, not by the hand-set comingSoon flag, so a launch needs no edit here (as on the calculator).
+  const released = new Set(SETS.filter((s) => !isPreorderSetCode(s.code)).map((s) => s.code));
   const out: Record<string, BoxEvSummary> = {};
   for (const s of boxEvSummaries(cards, usdByCardFrom(tcgUs), released)) out[s.setCode] = s;
   return out;

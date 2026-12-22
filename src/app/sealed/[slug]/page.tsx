@@ -16,6 +16,7 @@ import { TcgplayerCyberBanner } from "@/components/TcgplayerCyberBanner";
 import { affiliateUrl } from "@/lib/affiliate";
 import { BoxEvCard } from "@/components/BoxEvCard";
 import { getBoxEvSummaries } from "@/lib/box-ev-summary";
+import { isNewSet } from "@/lib/new-set-prices";
 import { headlineOffer } from "@/lib/sealed-offers";
 import { AmazonAccessories } from "@/components/AmazonAccessories";
 import { sealedPageIndexable } from "@/lib/sealed-fold";
@@ -200,7 +201,7 @@ export default async function SealedProductPage({ params }: { params: { slug: st
       {!preorder && <AmazonAccessories pageType="sealed" kind="sealed" className="mt-6" />}
 
       {ev && g.setCode && (
-        <BoxEvCard setCode={g.setCode} setName={set?.name ?? g.setCode} evBoxUsdCents={ev.evBoxUsdCents} isCase={g.productType === "Booster Case"} boxPrices={boxPrices} />
+        <BoxEvCard setCode={g.setCode} setName={set?.name ?? g.setCode} evBoxUsdCents={ev.evBoxUsdCents} isCase={g.productType === "Booster Case"} isNew={isNewSet(g.setCode)} boxPrices={boxPrices} />
       )}
 
       {/* TCGplayer's Cyber Weekend banner (lib/tcgplayer-cyber.ts): under the price table, 22 Nov to 1 Dec, labelled Ad. */}

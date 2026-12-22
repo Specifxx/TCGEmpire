@@ -24,11 +24,11 @@ const stale = new Date(NOW - 5 * 86400_000).toISOString();
 
 // ── Box EV ───────────────────────────────────────────────────────────────────
 
-test("Box EV: a box priced over its EV says the PRICE is above EV, not 'well below EV'", () => {
+test("Box EV: a box priced over its EV says the BOX costs more, not 'well below EV'", () => {
   const v = verdictFor(0.7)!;
   assert.equal(v.tone, "down");
-  assert.match(v.text, /^Price is well above EV/);
-  assert.doesNotMatch(v.text, /Well below EV/, "that read as 'the price is below EV': a bargain");
+  assert.match(v.text, /^The box costs well more than its cards are worth/);
+  assert.doesNotMatch(v.text, /below EV/i, "that read as 'the price is below EV': a bargain");
 });
 
 test("Box EV: the verdict's tone agrees with the colour of the ratio it sits under", () => {
@@ -98,7 +98,7 @@ test("Box EV: getSealedGroups is called at the page's top level, never inside ge
   assert.doesNotMatch(page.slice(start, end), /getSealedGroups/, "nested in cachedOrDirect it would bypass its own cache");
   const body = page.slice(page.indexOf("export default async function BoxEvPage"));
   assert.match(body, /getSealedGroups\(code\)/);
-  assert.match(body, /<BoxEvCalculator sets=\{sets\} offers=\{boxOffers\} \/>/);
+  assert.match(body, /<BoxEvCalculator sets=\{sets\} offers=\{boxOffers\} /);
 });
 
 // ── Selling fees ─────────────────────────────────────────────────────────────
