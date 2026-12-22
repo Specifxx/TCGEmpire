@@ -1,4 +1,3 @@
-gundam-compare 6h
-lorcana-compare 6h
+gundam-compare 12h
+lorcana-compare 12h
 cyberpunkcompare 12h
-

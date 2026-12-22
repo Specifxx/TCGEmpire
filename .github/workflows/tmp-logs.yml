@@ -17,11 +17,12 @@ jobs:
           while read -r name since; do
             id=$(awk -v n="$name" '$2==n{print $3}' /tmp/p)
             mkdir -p /tmp/$name/.vercel; echo "{\"projectId\":\"$id\",\"orgId\":\"$TEAM\"}" > /tmp/$name/.vercel/project.json
-            (cd /tmp/$name; timeout 100 vercel logs --environment production --since "$since" --status-code 5xx --limit 400 --json --token "$VERCEL_TOKEN" > out.txt 2> err.txt || true
+            (cd /tmp/$name; timeout 100 vercel logs requests --environment production --since "$since" --query 'httpStatus >= 500 AND httpStatus < 600' --limit 400 --json --token "$VERCEL_TOKEN" > out.txt 2> err.txt || true
             echo "ROW == $name lines $(wc -l < out.txt)"; head -c 600 err.txt
+            head -3 out.txt | sed "s/^/ROW raw /"
             node -e '
               const L=require("fs").readFileSync("out.txt","utf8").trim().split("\n").filter(Boolean).map(l=>{try{return JSON.parse(l)}catch{return null}}).filter(Boolean);
-              if(L[0])console.log("ROW keys",JSON.stringify(L[0]).slice(0,900));
-              const c={};for(const r of L){const m=(r.message||(r.logs||[]).map(x=>x.message).join(" | ")||"").replace(/\s+/g," ").slice(0,260);const k=(r.responseStatusCode||r.statusCode||r.status)+" "+(r.requestPath||r.path||"").split("?")[0]+" :: "+m;c[k]=(c[k]||0)+1}
+              if(L[0])console.log("ROW keys",JSON.stringify(L[0]).slice(0,1800));
+              const c={};for(const r of L){const m=(r.message||(r.logs||[]).map(x=>x.message).join(" | ")||"").replace(/\s+/g," ").slice(0,260);const k=(r.responseStatusCode||r.httpStatus||r.statusCode||r.status)+" "+(r.requestPath||r.httpPath||r.httpRoute||r.url||r.path||"").split("?")[0]+" :: "+m;c[k]=(c[k]||0)+1}
               for(const [k,v] of Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,30))console.log("ROW",v,k)')
           done < scripts/tmp-logs.txt
