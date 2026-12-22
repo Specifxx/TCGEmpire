@@ -218,6 +218,7 @@ export function OutboundLink({
     | "ebay_carousel"
     | "ebay_graded"
     | "preorder_cta_ebay"
+    | "preorder_cta_box" // the Legacy banner's cheapest open box (components/LegacyPreorderCtaView.tsx, 2026-12-22)
     | "cheapest_ebay"
     | "search_box"
     | "card_top_buy"
