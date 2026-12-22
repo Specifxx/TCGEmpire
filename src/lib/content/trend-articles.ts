@@ -121,12 +121,12 @@ If you are buying to play, this is good news: a competitive Radiance deck's Epic
 
 ## Where the trajectory goes next: Legacy
 
-[Legacy](/sets/legacy) is the next set. Previews start on **13 December 2026**, the Pre-Rift window opens on 22 January, and the street date is **29 January 2027**, with 239 cards announced, 93 of them Showcase. That is a bigger Showcase tier than Radiance's 66, and it is the single most important number for prices.
+[Legacy](/sets/legacy) is the next set. Daily previews run from **5 to 16 January**, the Pre-Rift window opens on 22 January, and the street date is **29 January 2027**, with 239 numbered cards and 93 Showcase printings on top. That is a bigger Showcase tier than Radiance's 61, and it is the single most important number for prices.
 
 Here is what the last two launches say to expect, stated as a pattern rather than a target:
 
-1. **The preorder peak comes in preview season, not release week.** Radiance's Showcase median peaked on its first listing day. If Legacy's previews run from 13 December through the holidays, the most expensive moment to buy a Legacy chase card will probably be the week its preorders open, with six weeks of falling prices before anyone has opened a pack.
-2. **A bigger Showcase tier spreads the money thinner.** With 93 Showcase prints instead of 66, each one competes with more alternatives for the same collector budget. Expect a lower Showcase median than Radiance's, and more of the set's value concentrated in its dozen Signature-level prints.
+1. **The preorder peak comes in preview season, not release week.** Radiance's Showcase median peaked on its first listing day. Legacy's previews peak in the first half of January, so the most expensive moment to buy a Legacy chase card will probably be the week its preorders open, before anyone has opened a pack.
+2. **A bigger Showcase tier spreads the money thinner.** With 93 Showcase prints instead of 61, each one competes with more alternatives for the same collector budget. Expect a lower Showcase median than Radiance's, and more of the set's value concentrated in its dozen Signature-level prints.
 3. **The launch curve will be at least as fast as Radiance's.** Every structural reason Radiance settled faster than Vendetta (earlier stock, more stores, a market that has seen it before) will be stronger in January, not weaker.
 4. **Radiance will keep falling into Legacy's release month.** Every set lost value in the month Radiance released. Radiance should expect the same in January, and Vendetta, the set two back, has historically been the one that falls most.
 

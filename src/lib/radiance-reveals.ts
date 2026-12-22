@@ -73,7 +73,9 @@ async function getSetReveals(setCode: string, country: Country, ttl = 900): Prom
 // the official-gallery imports and the hand-captured spoiler rows alike, joined to
 // the reveal log (lib/reveals/legacy.ts) by LegacyRevealGallery. 239 cards plus
 // Showcase and runes stays well under the 400 cap; one read, cached like the strip.
-export type RevealTile = CardTileData & { createdAt?: Date | string };
+// `description` (2026-12-22) is for the spoilers post's card-text list; buildRevealItems takes it and
+// createdAt off the row again, so neither reaches the browser inside a CardTile's props.
+export type RevealTile = CardTileData & { createdAt?: Date | string; description?: string | null };
 
 export async function getLegacyRevealTiles(country: Country, ttl = 900): Promise<RevealTile[] | null> {
   if (!isBeforeLegacyRelease()) return null;
@@ -84,9 +86,9 @@ export async function getLegacyRevealTiles(country: Country, ttl = 900): Promise
           where: { setCode: LEGACY_SET_CODE, isPromo: false },
           orderBy: { collectorNumber: "asc" },
           take: 400,
-          select: { ...cardTileSelect(country), createdAt: true },
+          select: { ...cardTileSelect(country), createdAt: true, description: true },
         })) as unknown as RevealTile[],
-      [`legacy-reveal-tiles-v1-${ttl}`, country],
+      [`legacy-reveal-tiles-v2-${ttl}`, country],
       { revalidate: ttl, tags: [CONTENT_TAG] },
     )();
   } catch {

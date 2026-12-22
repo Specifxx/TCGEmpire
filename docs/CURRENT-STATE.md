@@ -798,8 +798,9 @@ longer lands on its entry.
   `prisma/manual-cards.json` with their own `externalId`.
   [2026-10-17](../DECISIONS.md#L18273)
 - **Legacy is coming soon (2026-10-25):** LGC is `comingSoon` with
-  `releasedOn` 2027-01-29 and Riot's 239 cards (93 Showcase) as
-  `announcedCards`. It has no `totalCards` or `newFrom`. Since 2026-11-01 it is
+  `releasedOn` 2027-01-29 and Riot's 239 numbered cards as `totalCards`. The 93 Showcase
+  cards come on top (332 printings), as with every set; until 2026-12-22 our pages counted them
+  inside the 239. It has no `newFrom`. Since 2026-11-01 it is
   `hubReady` (LegacyHub, facts in `lib/sets/legacy.ts`), so /sets/legacy is
   indexed with zero cards, and `previewFrom` 2026-12-13 keeps the nav and
   homepage off its empty gallery until previews start (`hasSetGallery`).
@@ -810,6 +811,10 @@ longer lands on its entry.
   LGC. `/legacy-preorders` holds its pre-orders. Release alerts take the
   pre-order link from the calendar row and run for RAD and LGC.
   [2026-10-25](../DECISIONS.md#L19536) · [2026-11-01](../DECISIONS.md#L21158)
+- **Legacy reveals go live without a release (2026-12-22):** the spoilers post opens with every revealed card, and it, its feed
+  and `/sets/legacy` read the reveal log from `main` (`lib/reveals/legacy-live.ts`); `legacy-reveals-live.yml` purges the post
+  minutes after a card is committed. Its title and count come from the log, never from the post's text.
+  [2026-12-22](../DECISIONS.md#2026-12-22-legacy-previews-the-spoilers-post-opens-with-the-cards-and-a-reveal-is-live-in-minutes)
 - **Radiance is released (2026-10-22):** RAD is no longer `comingSoon` (Legacy
   is, since 10-25); RAD is `recentlyReleased`. Every release check uses `streetDateStartMs()` (midnight
   AEDT on the street date), never midnight UTC. `/radiance-preorders` stays live

@@ -109,7 +109,7 @@ const FAQS = [
   },
   {
     q: "When does Riftbound Legacy release?",
-    a: "29 January 2027, with Pre-Rift events from 22 to 28 January. Legacy is Riftbound's sixth set, code LGC: 239 cards, 93 of them Showcase, and the first set Riot has built for draft.",
+    a: "29 January 2027, with Pre-Rift events from 22 to 28 January. Legacy is Riftbound's sixth set, code LGC: 239 numbered cards plus 93 Showcase printings, and the first set Riot has built for draft.",
   },
   {
     q: "Which Legacy products can I pre-order?",
@@ -138,7 +138,7 @@ const FAQS = [
 const RELEASED_FAQS = [
   {
     q: "When did Riftbound Legacy release?",
-    a: "29 January 2027. Legacy is Riftbound's sixth set: 239 cards, 93 of them Showcase, and the first set Riot built for draft.",
+    a: "29 January 2027. Legacy is Riftbound's sixth set: 239 numbered cards plus 93 Showcase printings, and the first set Riot built for draft.",
   },
   {
     q: "How much is a Riftbound Legacy booster box?",

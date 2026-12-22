@@ -1,0 +1,51 @@
+name: Legacy reveals live
+
+# A Legacy card goes live minutes after it is merged, without a release (22 Dec 2026, DECISIONS.md).
+#
+# The spoilers post, its feed and /sets/legacy read the reveal log from main (src/lib/reveals/legacy-live.ts) and keep the answer
+# for a day. When the log, a captured card row or an image changes on main, this clears that one cache entry, so the next visit
+# draws the new card. It never builds, never deploys and touches no other page.
+#
+# If it cannot purge, the card still arrives with the next daily release, so this warns and never fails.
+on:
+  push:
+    branches: [main]
+    paths:
+      - src/lib/reveals/legacy-reveals.json
+      - prisma/manual-cards.json
+      - "public/legacy-spoilers/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: legacy-reveals-live
+  cancel-in-progress: true
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CRON_SECRET: ${{ secrets.CRON_SECRET }}
+      SITE_URL: "https://riftcompare.com"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait until GitHub's raw files carry the new commit
+        # raw.githubusercontent.com keeps a file for five minutes; purging sooner would cache the old log for a day.
+        run: sleep 330
+      - name: Purge the reveal pages
+        run: |
+          if [ -z "$CRON_SECRET" ]; then echo "::warning::No CRON_SECRET secret: cannot purge; the cards wait for the next release."; exit 0; fi
+          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 60 -X POST \
+            "$SITE_URL/api/revalidate?scope=legacy-reveals" -H "Authorization: Bearer $CRON_SECRET" || true)
+          echo "revalidate -> HTTP ${code:-000}"
+          [ "$code" = "200" ] || echo "::warning::Purge answered ${code:-000}; the cards wait for the next release."
+      - name: Report what the live post shows
+        run: |
+          want=$(jq '.entries | length' src/lib/reveals/legacy-reveals.json)
+          sleep 15
+          have=$(curl -sL --max-time 60 -A "RiftCompareOpsMonitor/1.0" "$SITE_URL/blog/riftbound-legacy-spoilers-set-6" | grep -oE 'All [0-9]+ Cards Revealed' | head -1 | grep -oE '[0-9]+' || true)
+          echo "Live post: ${have:-unknown} cards; the log has $want."
+          if [ -z "$have" ] || [ "$have" -lt "$want" ]; then echo "::warning::The live spoilers post does not show every logged card yet."; fi

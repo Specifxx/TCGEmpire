@@ -23,8 +23,10 @@ import { SETS, isPreorderSetCode, streetDateStartMs, type SetInfo } from "./cons
 //   • dates, card counts and champions for Radiance onward — Riot's product and
 //     set rundown of 4 August 2026, written up in /blog/riftbound-2027-set-roadmap;
 //   • the historical order and card counts — /guides/riftbound-sets-in-order.
-// Nothing is guessed. Where Riot never published a street date (Origins through
-// Unleashed) the row says so instead of inventing one — see `date: null` below.
+//   • the street dates of the first four sets (added 2026-12-22): 31 Oct 2025 for
+//     Origins and Proving Grounds, 13 Feb 2026 for Spirit Forged and 8 May 2026 for
+//     Unleashed, as cardgamer.com's year-one list and the League wiki give them.
+// Nothing is guessed.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export interface ReleaseEntry {
@@ -32,11 +34,7 @@ export interface ReleaseEntry {
   name: string;
   /** SETS code, when the set exists in our catalogue and has its own page. */
   code?: string;
-  /**
-   * ISO yyyy-mm-dd street date. `null` means Riot never published one — true of
-   * every set before Vendetta, and stated plainly on the page rather than
-   * papered over with a guess.
-   */
+  /** ISO yyyy-mm-dd street date (the English release). `null` for an announced slot without a day yet. */
   date: string | null;
   /**
    * A release WINDOW for something announced without a day yet ("Q3 2027").
@@ -51,6 +49,8 @@ export interface ReleaseEntry {
   approxCards?: boolean;
   /** Champion Legends confirmed for a set that hasn't shipped yet. */
   champions?: string[];
+  /** How many Legends Riot says the set has, when it has not named them all. */
+  legends?: number;
   /** Where pre-orders for this set can be compared, while it is still upcoming. */
   preordersHref?: string;
   /**
@@ -72,28 +72,28 @@ export const RELEASES: ReleaseEntry[] = [
   {
     name: "Origins",
     code: "OGN",
-    date: null,
+    date: "2025-10-31",
     cards: 298,
     note: "The launch set, and still the largest — 298 base cards, plus 54 Showcase alternate printings on top.",
   },
   {
     name: "Origins: Proving Grounds",
     code: "OGS",
-    date: null,
+    date: "2025-10-31",
     cards: 24,
-    note: "A 24-card companion set that followed Origins closely — by far the smallest Riftbound release.",
+    note: "A 24-card boxed starter that came out with Origins — by far the smallest Riftbound release.",
   },
   {
     name: "Spirit Forged",
     code: "SFD",
-    date: null,
+    date: "2026-02-13",
     cards: 221,
     note: "221 base cards, plus 66 Showcase printings.",
   },
   {
     name: "Unleashed",
     code: "UNL",
-    date: null,
+    date: "2026-05-08",
     cards: 219,
     note: "219 base cards, plus 61 Showcase printings.",
   },
@@ -116,7 +116,7 @@ export const RELEASES: ReleaseEntry[] = [
     champions: ["Seraphine", "Evelynn", "Ekko", "Ziggs", "Jarvan IV", "Orianna", "Mordekaiser", "K'Sante", "Riven"],
     preordersHref: "/radiance-preorders",
     spoilersHref: "/blog/riftbound-radiance-spoilers",
-    note: "Riot's Set 5 — 167 numbered cards, with Showcase treatments numbered above them (Riot's announcement said 180 including 66 Showcase; the first card to surface is printed 167/167). A step up from Vendetta. Nine champion Legends.",
+    note: "Riot's Set 5 — 167 numbered cards, plus 61 Showcase printings. Nine champion Legends.",
   },
   {
     name: "Legacy",
@@ -125,17 +125,15 @@ export const RELEASES: ReleaseEntry[] = [
     code: "LGC",
     preordersHref: "/legacy-preorders",
     date: "2027-01-29",
-    // 239, Showcase included, NOT the ~346 this row carried until 2026-10-25.
-    // Riot's own rundown (playriftbound.com, "Products and Sets into 2027",
-    // re-read 2026-10-25) states "Card count: 239 (93 Showcase)"; 346 was a
-    // third-party figure. Same shape as The Reckoning's 264 below (Riot's
-    // total, Showcase included). The printed base run is not known until a
-    // card surfaces, so SETS carries no totalCards for LGC yet.
+    // 239 is the numbered run; Riot's "239 (93 Showcase)" puts the 93 on top of
+    // it (corrected 2026-12-22, lib/sets/legacy.ts says how we know). Same shape
+    // as The Reckoning's 264 below.
     cards: 239,
-    // The eight Legends Riot named; it says "four more" are still to come.
-    champions: ["Ashe", "Garen", "Heimerdinger", "Illaoi", "Karma", "Lux", "Tryndamere", "Vladimir"],
+    // The eight Legends Riot named in August, then Singed, the first of its "four more friends" (on stage, 13 December).
+    champions: ["Ashe", "Garen", "Heimerdinger", "Illaoi", "Karma", "Lux", "Tryndamere", "Vladimir", "Singed"],
+    legends: 12,
     spoilersHref: "/blog/riftbound-legacy-spoilers-set-6",
-    note: "Riot's Set 6 — 239 cards (93 of them Showcase), the first Riftbound set built for draft, and the one that changes pack composition: one Common slot becomes a Legend-or-Battlefield slot at roughly 50/50, so a pack holds six Commons instead of seven. Pre-Rift runs 22–28 January 2027.",
+    note: "Riot's Set 6 — 239 numbered cards plus 93 Showcase printings, the first Riftbound set built for draft, and the one that changes pack composition: one Common slot becomes a Legend-or-Battlefield slot at roughly 50/50, so a pack holds six Commons instead of seven. Pre-Rift runs 22–28 January 2027.",
   },
   {
     // Riot's products-and-sets page names this product: Proving Grounds 2nd
@@ -153,7 +151,8 @@ export const RELEASES: ReleaseEntry[] = [
     cards: 264,
     // riftbound.gg (4 Nov 2026) states "264 (67 Showcase)" outright; no longer an "around" figure.
     champions: ["Aurelion Sol", "Cho'Gath", "Shyvana", "Vayne", "Zilean"],
-    note: "Riot's Set 7 — 264 cards (67 Showcase), built around League of Legends' biggest champions, with nine Legends (five named). Pre-Rift runs 23–29 April 2027.",
+    legends: 9,
+    note: "Riot's Set 7 — 264 numbered cards plus 67 Showcase printings, built around League of Legends' biggest champions, with nine Legends (five named). Pre-Rift runs 23–29 April 2027.",
   },
   {
     name: "Set 8",
@@ -234,11 +233,8 @@ export function releaseDateLabel(isoDate: string | null | undefined): string | n
 
 /** What a row should show in a "Release" column, dated or not. */
 export function releaseWhenLabel(entry: ReleaseEntry): string {
-  return releaseDateLabel(entry.date) ?? entry.window ?? "Date never published";
+  return releaseDateLabel(entry.date) ?? entry.window ?? "Date not announced";
 }
-
-/** Index of the first row Riot gave a real street date to. Everything before it is history. */
-const FIRST_DATED = RELEASES.findIndex((r) => r.date != null);
 
 /**
  * Has this release actually happened, as of `now`?
@@ -250,25 +246,17 @@ const FIRST_DATED = RELEASES.findIndex((r) => r.date != null);
  * as upcoming for years after it shipped, because the placeholder ahead of it
  * never resolves.
  *
- * The three cases:
- *   • a window-only row is NEVER out. A placeholder slot gets a real date well
+ *   • a row without a date is NEVER out. A placeholder slot gets a real date well
  *     before it ships, so one still sitting here dateless has not happened —
  *     even once its window is in the past.
  *   • a dated row is out once its date has passed.
- *   • an undated, window-less row is historical: Riot didn't publish street
- *     dates before Vendetta, so anything positioned ahead of the first dated row
- *     is a set that has long since released. That is a statement about when we
- *     started having dates at all, not a guess at the date itself.
  */
-function isOut(entry: ReleaseEntry, index: number, at: number): boolean {
-  if (entry.window) return false;
-  if (entry.date) {
-    // From the start of the street date in Australia (constants.ts
-    // streetDateStartMs), the same moment every other release check uses.
-    const t = streetDateStartMs(entry.date);
-    return !Number.isNaN(t) && t <= at;
-  }
-  return FIRST_DATED >= 0 && index < FIRST_DATED;
+function isOut(entry: ReleaseEntry, at: number): boolean {
+  if (!entry.date) return false;
+  // From the start of the street date in Australia (constants.ts
+  // streetDateStartMs), the same moment every other release check uses.
+  const t = streetDateStartMs(entry.date);
+  return !Number.isNaN(t) && t <= at;
 }
 
 /**
@@ -282,7 +270,7 @@ export function splitCalendar(now: Date = new Date()): { released: ReleaseEntry[
   const at = now.getTime();
   const released: ReleaseEntry[] = [];
   const upcoming: ReleaseEntry[] = [];
-  RELEASES.forEach((entry, i) => (isOut(entry, i, at) ? released : upcoming).push(entry));
+  RELEASES.forEach((entry) => (isOut(entry, at) ? released : upcoming).push(entry));
   return { released, upcoming };
 }
 

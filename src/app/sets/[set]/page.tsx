@@ -28,6 +28,7 @@ import { ReleaseAlertSignup } from "@/components/ReleaseAlertSignup";
 import { RadiancePreorderCta } from "@/components/RadiancePreorderCta";
 import { RadianceReveals } from "@/components/sets/RadianceReveals";
 import { getLegacyRevealTiles, getRadianceReveals } from "@/lib/radiance-reveals";
+import { loadLegacyRevealItems } from "@/lib/reveals/legacy-live";
 import { LegacyRevealGallery } from "@/components/sets/LegacyRevealGallery";
 import { RADIANCE_FAQ, isBeforeRadianceRelease } from "@/lib/sets/radiance";
 import { faqPage } from "@/lib/jsonld";
@@ -398,6 +399,7 @@ export default async function SetPage({
 
   const radianceReveals = set.slug === "radiance" ? await getRadianceReveals(country) : null;
   const legacyRevealTiles = set.slug === "legacy" ? await getLegacyRevealTiles(country) : null;
+  const legacyRevealItems = legacyRevealTiles && (await loadLegacyRevealItems(legacyRevealTiles));
 
   const otherSets = SETS.filter((s) => s.slug !== set.slug && !s.comingSoon);
   // A comingSoon set (singles not on sale yet) can still be FULLY revealed —
@@ -613,7 +615,7 @@ export default async function SetPage({
           newest day first, badged official or captured, credited to its source. */}
       {/* The Legacy box line above the gallery (2026-12-22): its first buy link was ten phone screens down. Until release day. */}
       {set.slug === "legacy" && <LegacyPreorderCta placement="top" page="/sets/legacy" pageType="set_hub" />}
-      {set.slug === "legacy" && <LegacyRevealGallery tiles={legacyRevealTiles} />}
+      {set.slug === "legacy" && <LegacyRevealGallery items={legacyRevealItems} />}
       {/* Legacy's hub (2026-11-01), the same role RadianceHub played before
           Radiance's cards imported: it is what earns LGC's hubReady. */}
       {set.slug === "legacy" && <LegacyHub country={country} />}

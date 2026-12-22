@@ -22,6 +22,10 @@ export interface RevealEntry {
   setCode: string;
   collectorNumber: string;
   name: string;
+  /** The printed type line where it says more than the card row's type: "Champion Unit, Freljord". */
+  typeLine?: string;
+  /** Both domains of a two-domain card; the card row holds only the top gem. */
+  domains?: string[];
   /** ISO time the card was first shown in full. */
   revealedAt: string;
   kind: RevealKind;
