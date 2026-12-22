@@ -205,6 +205,17 @@ const MIRROR_FILE = /^((?:https?:\/\/[^/]+)?\/card-art\/)([^/]+?)\.webp$/;
 const RIOT_ART = /^(https:\/\/cmsassets\.rgpub\.io\/sanity\/images\/[^?#]+\.(?:png|jpe?g))(?:\?[^#]*)?$/i;
 const riotArt = (base: string, width: number) => `${base}?accountingTag=RB&fm=webp&w=${width}`;
 
+/**
+ * Any art URL as a page should load it at full size: Riot's 1.1 MB PNG becomes the same 744px picture as WebP (under 100 KB) and
+ * a RiftScribe original becomes our mirrored copy. Everything else is returned unchanged. For <img> only: share images and
+ * structured data keep the PNG (cardImageForOg).
+ */
+export function webArt(src: string): string {
+  const riot = RIOT_ART.exec(src);
+  if (riot) return riotArt(riot[1], CARD_ART_FULL_WIDTH);
+  return mirrored(src) ?? src;
+}
+
 /** The 320w rendition of a mirrored card-art URL (the smallest), else the URL unchanged. */
 export function cardArtThumb(src: string, width: (typeof CARD_ART_THUMB_WIDTHS)[number] = 320): string {
   const riot = RIOT_ART.exec(src);
@@ -245,4 +256,9 @@ export function cardThumbProps(
   return srcSet && src
     ? { src: cardArtThumb(src), srcSet, sizes }
     : { src, srcSet: undefined, sizes: undefined };
+}
+
+/** A TCGplayer product photo at the size a tile needs (400w, or 200w for a small row); any other URL unchanged. */
+export function productThumb(url: string, width: 200 | 400 = 400): string {
+  return url.replace(/^(https:\/\/tcgplayer-cdn\.tcgplayer\.com\/product\/\d+)_in_1000x1000\.jpg$/, `$1_${width}w.jpg`);
 }
