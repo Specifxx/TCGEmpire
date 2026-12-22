@@ -29673,3 +29673,14 @@ Bill: "two each for today", then "for riftcompare focus on legacy ... any legacy
 - `/blog/riftbound-legacy-booster-box-vs-vault-bundle` helps a buyer choose a product. Its prices are the cheapest open store
   pre-orders on 22 December, marketplaces left out. `/legacy-preorders` still owns the live prices.
 - Both are linked from the older Legacy posts and from the set page's guides. Code: `src/lib/content/legacy-december-articles.ts`.
+
+## 2026-12-22: Ten missing promos added, and the two Jinx promos told apart
+
+The weekly coverage check read each unmatched TCGplayer promo's own picture (standing rule, 20 and 22 Nov: every promo has a page).
+
+- **New cards** (`prisma/manual-cards.json`): Akali, Brash Champion prize; Akali, Rogue Assassin 139a/166; Packed Amphitheater
+  164a/167; the six Gift of the Rift runes (printed RAD R01c to R06c); and the Arcane Jinx, Rebel, which TCGplayer files under
+  202/298 but which is printed 202b/298.
+- **Pinned:** our Origins-stamped `ogn-202-p` to 662882 and our Akali Top 8 card to 735907. Both had no link to their own price.
+- Left out: the serial-numbered T1 Xin Zhao and Seraphine (no price and no picture on TCGplayer) and double-sided tokens.
+- Live after the next data export and the release after it.

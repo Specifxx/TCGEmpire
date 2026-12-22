@@ -321,8 +321,12 @@ const PROMO_PRODUCT_OVERRIDES: Record<string, number> = {
   // card was created and only the link was missing); the rest by hand, each the
   // ONE plain promo product carrying that card's own number (the Champion and
   // Top 8 prize copies are separate printings in manual-cards.json, not pins).
-  // Listed by scripts/collab-cards.ts. Two Jinx, Rebel 202/298 products and a
-  // second Teemo, Swift Scout one stay unpinned: which is ours is not certain.
+  // Listed by scripts/collab-cards.ts.
+  // 2026-12-22, by the product pictures: 662882 is the Origins-stamped promo with the
+  // base card's art, our ogn-202-p; TCGplayer's other "Jinx, Rebel 202/298" (678052)
+  // is printed 202b/298 with the Arcane art and is its own card in manual-cards.json.
+  "ogn-202-p": 662882, // Organized Play Promotional Cards: Jinx, Rebel 202/298
+  "promo-rad-015-akali-skirmish1-top8": 735907, // Organized Play Promotional Cards: Akali, Brash (Top 8) 015/167
   "unl-087-p": 702632, // Judge Promotional Cards: Blue Sentinel 087/219
   "ogn-111-p": 668439, // Judge Promotional Cards: Heimerdinger, Inventor 111/298
   "sfd-059-p": 692372, // Judge Promotional Cards: Svellsongur 059/221
