@@ -1,0 +1,21 @@
+name: Visitor drop read (read-only, counts only)
+on:
+  push:
+    branches: ["claude/project-thread-k321yd"]
+    paths: [".github/workflows/visitor-drop-read.yml", "scripts/visitor-drop-read.mjs"]
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/visitor-drop-read.mjs
+        env:
+          VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+          GSC_SA_KEY: ${{ secrets.GSC_SA_KEY }}
