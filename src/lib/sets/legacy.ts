@@ -78,6 +78,10 @@ export function nextLegacyDate(now: Date = new Date()): string {
 export const LEGACY_CARD_TEXT_HEADING = "Every revealed card's text";
 export const LEGACY_SCHEDULE_HEADING = "Preview schedule";
 
+/** Two headings of the Signature page that its opening jumps to (LegacyChase); the post writes them from here. */
+export const LEGACY_CHASE_TABLE_HEADING = "Which Legends have a Signature so far";
+export const LEGACY_CHASE_PRICES_HEADING = "What a Signature costs, set by set";
+
 /** Before Legacy's street date (from midnight AEDT, like every release check). */
 export function isBeforeLegacyRelease(now: Date = new Date()): boolean {
   return now.getTime() < streetDateStartMs(LEGACY_RELEASE_DATE);

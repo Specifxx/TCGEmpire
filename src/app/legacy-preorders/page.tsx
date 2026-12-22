@@ -487,6 +487,7 @@ export default async function LegacyPreordersPage() {
       <div className="mt-8 flex flex-wrap gap-2 text-sm">
         <Link href="/release-dates" className="btn-ghost">Riftbound release dates</Link>
         <Link href="/blog/riftbound-legacy-spoilers-set-6" className="btn-ghost">Legacy spoilers</Link>
+        <Link href="/blog/riftbound-legacy-signature-cards" className="btn-ghost">Legacy Signature cards</Link>
         <Link href={`/sets/${set?.slug ?? "legacy"}`} className="btn-ghost">The Legacy set page</Link>
         <Link href="/radiance-preorders" className="btn-ghost">Radiance booster box prices</Link>
         <Link href="/sealed" className="btn-ghost">All sealed prices</Link>

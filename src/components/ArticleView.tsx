@@ -1,8 +1,9 @@
 import { Fragment } from "react";
+import { LegacyChaseLead, LegacyChaseTable } from "@/components/sets/LegacyChase";
 import { LegacyRevealLead, LegacyRevealText } from "@/components/sets/LegacyRevealLead";
 import { getLegacyRevealTiles } from "@/lib/radiance-reveals";
 import { loadLegacyRevealItems } from "@/lib/reveals/legacy-live";
-import { legacySpoilersTitle, newestRevealDay } from "@/lib/reveals/legacy-items";
+import { chaseItems, legacySpoilersTitle, newestRevealDay } from "@/lib/reveals/legacy-items";
 import { TcgplayerPicks } from "@/components/TcgplayerPicks";
 import Link from "next/link";
 import { PageTrail } from "@/components/PageTrail";
@@ -43,7 +44,7 @@ import { ArticleSignupCta } from "./ArticleSignupCta";
 import { carriesRadiancePreorderCta, isBeforeRadianceRelease, RADIANCE_CALLOUT_SLUGS } from "@/lib/sets/radiance";
 import { RadiancePreorderCta } from "./RadiancePreorderCta";
 import { LegacyPreorderCta } from "./LegacyPreorderCta";
-import { carriesLegacyPreorderCta, isBeforeLegacyRelease } from "@/lib/sets/legacy";
+import { LEGACY_SET_CODE, carriesLegacyPreorderCta, isBeforeLegacyRelease } from "@/lib/sets/legacy";
 import { BanListTable } from "./BanListTable";
 import { BANLIST_SLUG } from "@/lib/banlist";
 import { EbayCardSearchRow, EbayCountryLink } from "./EbayCountryLink";
@@ -361,13 +362,18 @@ export async function ArticleView({ article }: { article: Article }) {
   // Never both: a post tagged for both sets keeps Radiance's block.
   const legacyCta = !preorderCta && carriesLegacyPreorderCta(article);
   // A spoilers post opens with every revealed card, and [[reveals]] in its body places their text (2026-12-22; the strip in
-  // the body, 2026-11-27, sat over five phone screens down). Null from release day: the post reads as an ordinary one again.
-  const reveals = article.reveals === "legacy" ? await getLegacyRevealTiles(DEFAULT_COUNTRY, 86400) : null;
+  // the body, 2026-11-27, sat over five phone screens down). The Signature page opens with the chase prints alone, and places
+  // its Legend table there. Null from release day: the post reads as an ordinary one again.
+  const chase = article.reveals === "legacy-chase";
+  const reveals = article.reveals ? await getLegacyRevealTiles(DEFAULT_COUNTRY, 86400) : null;
   const revealItems = reveals ? await loadLegacyRevealItems(reveals) : [];
   const revealsLead = revealItems.length > 0;
-  const heading = revealsLead ? legacySpoilersTitle(revealItems.length) : article.title;
-  // A new card is an update to this post, whether or not anyone touched its words.
-  const updated = [article.updated, revealsLead ? newestRevealDay(revealItems) : null].filter(Boolean).sort().pop();
+  const heading = revealsLead && !chase ? legacySpoilersTitle(revealItems.length) : article.title;
+  // A new card is an update to this post, whether or not anyone touched its words. One shown before the post was written is not.
+  const updated = [article.updated, revealsLead ? newestRevealDay(chase ? chaseItems(revealItems) : revealItems) : null]
+    .filter((d) => d && d > article.date)
+    .sort()
+    .pop();
   const radianceAlertOpen = !!setByCode(RADIANCE_SET_CODE)?.comingSoon;
   // Radiance posts lead with "Follow the chase cards" instead of the email box
   // (2026-10-16 growth pass, components/ChaseWatchCta.tsx): their readers came
@@ -378,9 +384,11 @@ export async function ArticleView({ article }: { article: Article }) {
   // the legacy single `embed` (always rendered after the body). Close-ups reuse the
   // same resolver with take:1, so they can only ever show a real imported card.
   const embeds = article.embeds ?? [];
+  // The set's own chase galleries, with prices, wait for release day: until then the page opens with the same cards.
+  const waits = (e: ArticleEmbed) => revealsLead && e.chaseSet === LEGACY_SET_CODE;
   const closeups = article.closeups ?? [];
   const [embedsCards, closeupCards, legacyCards] = await Promise.all([
-    Promise.all(embeds.map((e) => resolveEmbed(e))),
+    Promise.all(embeds.map((e) => (waits(e) ? [] : resolveEmbed(e)))),
     Promise.all(closeups.map((c) => resolveEmbed({ title: "", slugs: c.slugs, rulesContain: c.rulesContain, rulesSet: c.rulesSet, take: 1 }))),
     resolveEmbed(article.embed),
   ]);
@@ -552,7 +560,12 @@ export async function ArticleView({ article }: { article: Article }) {
       {article.slug === BANLIST_SLUG && <BanListTable />}
 
       {/* The spoilers post answers with the cards; the pre-order line keeps its place high on the page, after the newest day. */}
-      {revealsLead && <LegacyRevealLead items={revealItems}>{legacyCta && <LegacyPreorderCta placement="top" />}</LegacyRevealLead>}
+      {revealsLead &&
+        (chase ? (
+          <LegacyChaseLead items={revealItems}>{legacyCta && <LegacyPreorderCta placement="top" />}</LegacyChaseLead>
+        ) : (
+          <LegacyRevealLead items={revealItems}>{legacyCta && <LegacyPreorderCta placement="top" />}</LegacyRevealLead>
+        ))}
 
       <div className="mt-4">
         <ArticleShare url={articleUrl} title={heading} />
@@ -659,10 +672,10 @@ export async function ArticleView({ article }: { article: Article }) {
           if (part === "reveals") {
             return revealsLead ? (
               <Fragment key={i}>
-                <LegacyRevealText items={revealItems} />
+                {chase ? <LegacyChaseTable items={revealItems} /> : <LegacyRevealText items={revealItems} />}
                 {listFirst && afterFirstSection}
               </Fragment>
-            ) : (
+            ) : chase ? null : (
               <p key={i} className="my-5 text-slate-300">
                 Every card, with its text and live prices, is on{" "}
                 <Link href="/sets/legacy" className="font-semibold text-brand-400 underline-offset-2 hover:underline">
@@ -679,7 +692,7 @@ export async function ArticleView({ article }: { article: Article }) {
           }
           if (part === "embed") {
             const e = embeds[n];
-            return e ? <EmbedGallery key={i} embed={e} cards={embedsCards[n] ?? []} /> : null;
+            return e && !waits(e) ? <EmbedGallery key={i} embed={e} cards={embedsCards[n] ?? []} /> : null;
           }
           const cu = closeups[n];
           return cu ? <CardCloseUpFig key={i} cu={cu} card={closeupCards[n]?.[0]} /> : null;

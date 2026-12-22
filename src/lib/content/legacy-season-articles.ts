@@ -20,7 +20,13 @@
 //
 // All tagged "legacy", so each carries the Legacy pre-order banner
 // (components/LegacyPreorderCta.tsx) until release day.
+//
+// A fourth on 2026-12-22, riftbound-legacy-signature-cards ("legacy signature cards", "legacy overnumbered"): Radiance's was
+// the site's best Google page in October. It opens with the chase cards from the live reveal log (components/sets/LegacyChase.tsx).
+// Its Signature prices are medians of data/price-history/cards/<day>.json, the cheapest in-stock listing per card, and
+// tests/legacy-signatures.test.ts recounts every one of them.
 import type { Article } from "../articles";
+import { LEGACY_CHASE_PRICES_HEADING, LEGACY_CHASE_TABLE_HEADING, LEGACY_SET_CODE } from "../sets/legacy";
 
 const DAY = "2026-11-01";
 const HERO = {
@@ -564,5 +570,192 @@ We will add each decklist to this guide as Riot shows it, with every card linked
 - **[The Riftbound release calendar](/release-dates)** has the dates for Legacy, Proving Grounds 2nd Edition and The Reckoning.
 
 *Store prices are the stores' own, as read by RiftCompare's sealed import on 31 October 2026, item price before shipping. Card prices are TCGplayer's market price from the same day's export.*`,
+  },
+  {
+    slug: "riftbound-legacy-signature-cards",
+    category: "blog",
+    // The page's <title> counts the Signatures as soon as one is shown (lib/reveals/legacy-items.ts legacySignaturesTitle).
+    title: "Riftbound Legacy Signature Cards: the List",
+    seoTitle: "Riftbound Legacy Signature Cards: List, Dates & Past Prices",
+    excerpt:
+      "Every Legacy Signature and overnumbered card shown so far, Legend by Legend, how many to expect, and what the 61 past Signatures cost.",
+    author: "RiftCompare",
+    date: "2026-12-22",
+    readMins: 7,
+    reveals: "legacy-chase",
+    tags: ["legacy", "signature", "chase cards", "spoilers", "prices"],
+    hero: {
+      src: "/legacy-spoilers/lgc-252-singed-mad-chemist.jpg",
+      alt: "Singed, Mad Chemist (Legacy, Showcase 252/239), the first Legacy chase card shown",
+    },
+    summary: [
+      "**Expect 12 Signatures or more.** Every set so far has had at least as many Signatures as Legends, and Legacy has 12 Legends. Riot has not given a number.",
+      "**Riot shows the set in January:** an overview article on 4 January, then new cards every day from 5 to 16 January. The set is out on 29 January 2027.",
+      "**The middle price of the 61 Signatures in the first five sets is US$430** (21 December). The cheapest is US$144 and the dearest US$4,200.",
+      "**First prices fell hard last time.** Radiance's middle Signature went from US$1,247 three days before release to US$319 two months after it.",
+    ],
+    faq: [
+      {
+        q: "Which Riftbound Legacy Signature cards have been revealed?",
+        a: "The list at the top of this page is live and adds each one the day it is shown in public. None had been shown when the page was written on 22 December 2026. The first Legacy chase card anyone has seen is unsigned: an overnumbered Singed, Mad Chemist, 252/239.",
+      },
+      {
+        q: "How many Signature cards will Legacy have?",
+        a: "Riot has not said. We expect 12 or more: every set so far has had at least as many Signatures as Legends, and Legacy has 12 Legends. Origins, Spiritforged and Unleashed had 12 each, Vendetta 9 and Radiance 16.",
+      },
+      {
+        q: "When will Legacy Signature cards be shown?",
+        a: "Riot's overview article is on 4 January 2027 and its daily previews run from 5 to 16 January. Its overviews of Vendetta and Radiance both said those sets' Legends could be found with an artist's signature. Real copies follow at Pre-Rift events from 22 January.",
+      },
+      {
+        q: "How much will a Legacy Signature cost?",
+        a: "Nobody knows yet. Across the 61 Signatures in the first five sets, the middle price was US$430 on 21 December 2026, by cheapest in-stock listing. Radiance's 16 had a middle price of US$1,247 three days before release and US$319 two months after it.",
+      },
+      {
+        q: "What are the odds of pulling a Signature card?",
+        a: "About one in 30 boxes, by the only Signature rate Riot has published. For Origins it said overnumbered cards appear in roughly one of every three boxes and that roughly one in ten of those is a Signature. It has given none for any set since.",
+      },
+      {
+        q: "What does the star in a Riftbound card number mean?",
+        a: "It marks a Signature. 299/298 is the unsigned overnumbered Kai'Sa from Origins, and 299*/298 is the same card with a foil signature across the art.",
+      },
+    ],
+    shop: [
+      { label: "Riftbound Signature cards on eBay", query: "Riftbound signature card" },
+      { label: "Legacy booster boxes on eBay", query: "Riftbound Legacy booster box" },
+    ],
+    embeds: [
+      { title: "Legacy Signature cards, with prices", chaseSet: LEGACY_SET_CODE, chaseTier: "signature", take: 60 },
+      { title: "Legacy overnumbered cards, with prices", chaseSet: LEGACY_SET_CODE, chaseTier: "overnumbered", take: 60 },
+    ],
+    browseCta: {
+      href: "/sets/legacy",
+      label: "Every Legacy card shown so far →",
+      blurb: "The Legacy card list, with filters, box pre-order prices and, once stores list singles, a price on every card.",
+    },
+    body: `A Signature is one of the rarest kinds of Riftbound card: overnumbered art with a foil signature across it, and a star after the number. Legacy comes out on **29 January 2027**, and this page lists its Signatures as they are shown.
+
+The list at the top is live, and a card joins it the day it is shown in public. That matters because there may be no official list to wait for. When Radiance's singles began trading, neither Riot's card gallery nor TCGplayer had a single Signature in it. We added [all 16 Radiance Signatures](/blog/riftbound-radiance-signature-cards) by hand, from Riot's images and photos of real cards, and we will do the same here.
+
+## ${LEGACY_CHASE_TABLE_HEADING}
+
+[[reveals]]
+
+[[embed:0]]
+
+[[embed:1]]
+
+**Singed is Legacy's first chase card.** The unsigned Showcase printing of his Legend is numbered 252/239. In all five sets so far the overnumbered cards run straight on from the set's total with no gaps, so a 252 means Legacy has at least 13 of them. Riot also showed the art of an overnumbered Vladimir on stage, but the text on the card could not be read, so the table still says "Not yet" for him.
+
+**A Signature takes the number of its unsigned twin and adds a star.** That holds for 60 of the 61 Signatures in the first five sets. The exception is [Radiance's China-only Seraphine](/card/seraphine-starry-eyed-songstress-rad-174as-167), which has no unsigned twin. So if Singed is signed, look for 252\\*/239.
+
+Of the nine Legends named by 22 December, only Karma has had a Signature in a set before: [Karma, Channeler](/card/karma-channeler-sfd-237s-221) from Spiritforged. Illaoi has the next best thing, an unsigned overnumbered card in Vendetta ([182/166](/card/illaoi-prophet-of-the-great-kraken-ven-182)). For everyone but Karma, a Legacy Signature would be their first. A second one is not unusual: Sett has had three, and eight other champions two.
+
+## How many Signatures to expect
+
+Riot has not given a number. This is every set so far:
+
+| Set | Legends in the set | Signatures |
+| --- | --- | --- |
+| [Origins](/sets/origins) | 12 | 12 Legends |
+| [Spiritforged](/sets/spiritforged) | 12 | 12 units |
+| [Unleashed](/sets/unleashed) | 12 | 12 Legends |
+| [Vendetta](/sets/vendetta) | 9 | 9 Legends |
+| [Radiance](/sets/radiance) | 9 | 16: 10 Legends and 6 units |
+
+**We expect 12 or more.** No set has had fewer Signatures than Legends, and Legacy has 12 Legends. That is our estimate, not Riot's. It could well be higher: Riot says Legacy has 93 Showcase printings against Radiance's 61, and has not said how many of them are overnumbered or signed.
+
+It is also not certain that every signed card will be a Legend. Spiritforged signed its champion units instead, and Radiance signed the six HEARTSTEEL band members on top of its Legends. If Legacy signs a unit, it gets its own row in the table above.
+
+## When they will be shown
+
+| When | What |
+| --- | --- |
+| **4 January 2027** | Riot's overview article |
+| 5 to 16 January | New cards every day |
+| 22 to 28 January | Pre-Rift events, the first real copies |
+| **29 January** | Legacy is out |
+
+**4 January is the first day to look.** Riot's overviews of [Vendetta](https://playriftbound.com/en-us/news/announcements/the-vendetta-overview/) and [Radiance](https://playriftbound.com/en-us/news/announcements/the-radiance-overview/) both said that the set's Legends also come as overnumbered cards, and that those can be found with an artist's signature. The names and dates of the January previews are in Riot's [preview season post](https://playriftbound.com/en-us/news/announcements/legacy-preview-season).
+
+**Prices come a little later.** The first two Radiance Signatures were listed for sale on 15 October, the day before its Pre-Rift events began. Five days after that, all 16 had a price. For Legacy the same point falls around 21 January.
+
+## ${LEGACY_CHASE_PRICES_HEADING}
+
+These are cheapest in-stock listings on 21 December 2026 across the Australian, US, UK and Singapore stores we compare, in US dollars. "Middle" is the median: half the set's Signatures cost more, half cost less.
+
+| Set | Cheapest | Middle | Dearest |
+| --- | --- | --- | --- |
+| Origins | US$345 | US$680 | US$3,000 |
+| Spiritforged | US$283 | US$447 | US$4,200 |
+| Unleashed | US$209 | US$407 | US$1,199 |
+| Vendetta | US$154 | US$355 | US$1,400 |
+| Radiance | US$144 | US$319 | US$810 |
+
+Across all 61 the middle price is **US$430**.
+
+**The champion matters more than the set.** The five dearest that day were [Ahri, Inquisitive](/card/ahri-inquisitive-sfd-227s-221), [Kai'Sa, Daughter of the Void](/card/kai-sa-daughter-of-the-void-ogn-299s-298), [Ahri, Nine-Tailed Fox](/card/ahri-nine-tailed-fox-ogn-303s-298), [Jinx, Loose Cannon](/card/jinx-loose-cannon-ogn-301s-298) and [Akali, Rogue Assassin](/card/akali-rogue-assassin-ven-189s-166), and the cheapest was [K'Sante, Courageous](/card/k-sante-courageous-rad-178s-167). The price beside each name is today's.
+
+**The signature is most of the price.** Going by the middle card, a signed copy costs 4.1 times its unsigned twin in Vendetta, 6.8 times in Radiance, 6.9 in Unleashed, 8.8 in Spiritforged and 14.5 in Origins. The art is the same, so if that is what you like, the unsigned card is the cheap way to own it.
+
+[[shop]]
+
+## What the other chase cards cost
+
+The list at the top also has the chase cards without a signature, which cost a fraction of the price. The first five sets again, on the same day:
+
+| Kind | Number like | Cards | Middle price |
+| --- | --- | --- | --- |
+| Signature | 299\\*/298 | 61 | US$430 |
+| Overnumbered | 299/298 | 110 | US$51 |
+| Special | SP1/006 | 11 | US$10 |
+| Alternate-art rune | R01a | 42 | US$3 |
+| Alternate art | 039a/298 | 120 | US$1.33 |
+
+Nearly half of the overnumbered cards, 51 of the 110, were under US$50. Runes like the ones at the top of this page were about US$2 each in Radiance and US$5 in Vendetta.
+
+**Two cards in the overnumbered row are a class of their own.** [Baron Nashor](/card/baron-nashor-unl-238-219) and [Packed Amphitheater](/card/packed-amphitheater-rad-184-167) are the Ultimate Rares of Unleashed and Radiance. They are numbered like overnumbered cards but are far scarcer: Baron is in fewer than one pack in 1,000, [by Riot's figure](https://playriftbound.com/en-us/news/announcements/the-unleashed-overview/). Not every set gets an Ultimate, and Riot's Legacy announcement does not mention one.
+
+## What prices did after earlier releases
+
+Radiance's Signatures were dearest in their first days on sale, before the set was out. These are middle prices, for the 16 Signatures and for the nine unsigned overnumbered Legends:
+
+| 2026 | Signature | Unsigned |
+| --- | --- | --- |
+| 17 October | US$1,800 | US$275 |
+| 20 October | US$1,247 | US$175 |
+| **23 October, release** | US$733 | US$120 |
+| 6 November | US$430 | US$82 |
+| 20 November | US$393 | US$79 |
+| 18 December | US$291 | US$69 |
+| 21 December | US$319 | US$62 |
+
+Only nine of the Signatures were for sale on 17 October; from 20 October all 16 were. By release day the middle Signature had lost 41% of its 20 October price, and by 21 December 74%. [Radiance Signature prices](/blog/riftbound-radiance-signature-prices-now) has the first weeks card by card.
+
+Earlier sets took other paths. **Vendetta** was still at US$744 on 9 October, ten weeks after release and close to the US$790 of its second day, and has more than halved since, to US$355. **Unleashed** nearly doubled first, from about US$300 in the middle of June to US$581 on 16 October, and is back at US$407.
+
+**The last two months pulled every set down, and the newest ones most.** Since 20 October the middle Signature has lost 19% in Origins, 24% in Spiritforged, 30% in Unleashed, 50% in Vendetta and 74% in Radiance.
+
+None of this is a forecast for Legacy. What it does show is how little a first listing tells you: a handful of sellers set it, and it can be gone within a week.
+
+## How rare they are
+
+Riot has published one Signature rate, for [Origins](https://playriftbound.com/en-us/news/announcements/collectability-in-riftbound-origins/): an overnumbered card in roughly one of every three boxes, and a signature on roughly one in ten of those. That is about one Signature in **30 boxes**. At Legacy's US list price of US$120 a box, it is US$3,600 of boxes for one Signature, and you do not get to pick which.
+
+It has given none for any set since, Legacy included. [Our pull rates page](/pull-rates) counts what members log from packs they opened.
+
+So if you want one particular Signature, buy the card itself. If you are opening boxes anyway, [compare Legacy pre-order prices](/legacy-preorders) first: on 22 December, US stores with boxes open for pre-order asked anything from US$129.99 to US$169.99 for the same box.
+
+## How to tell a Signature from the unsigned card
+
+- **Look for the star.** 299\\*/298 is signed and 299/298 is not. A listing can leave the star out of its title, so check the photo.
+- **Look for the foil.** The signature is printed across the art in foil, not written in pen. On a Legend it is the artist's. On Radiance's six HEARTSTEEL cards it is the band member's name.
+- **Check the price against the unsigned card.** A "Signature" that costs about the same as its unsigned twin is probably the unsigned twin.
+
+[The signed Seraphine post](/blog/riftbound-radiance-seraphine-signature) goes through each check with examples.
+
+## The rest of the set
+
+[The Legacy spoilers page](/blog/riftbound-legacy-spoilers-set-6) has every card shown so far with its full text, newest first, and [Legacy's mechanics explained](/blog/riftbound-legacy-mechanics-explained) goes through what they do. [The Legacy card list](/sets/legacy) has filters, box pre-orders and a page for each card, where its price appears when the first store lists it.`,
   },
 ];

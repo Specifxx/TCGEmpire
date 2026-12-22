@@ -14,7 +14,14 @@ import { hreflangForCountryGuide, pageAlternates, pageOpenGraph } from "@/lib/se
 import { DEFAULT_COUNTRY } from "@/lib/country";
 import { getLegacyRevealTiles } from "@/lib/radiance-reveals";
 import { loadLegacyRevealItems } from "@/lib/reveals/legacy-live";
-import { LEGACY_SPOILERS_SLUG, legacySpoilersDescription, legacySpoilersTitle, newestRevealDay } from "@/lib/reveals/legacy-items";
+import {
+  chaseItems,
+  legacySignaturesTitle,
+  legacySpoilersDescription,
+  legacySpoilersTitle,
+  newestRevealDay,
+  revealCounts,
+} from "@/lib/reveals/legacy-items";
 
 // Soft cap at generation time — belt-and-suspenders alongside actually keeping
 // each post's own `excerpt` under this length (see lib/articles.ts). An SEO
@@ -54,14 +61,17 @@ async function topMostExpensive(): Promise<{ name: string; priceCents: number } 
   return top && cents != null ? { name: top.name, priceCents: cents } : null;
 }
 
-// The spoilers post's title counts the cards its gallery draws (2026-12-22): the same two cached reads, so no new query. Null from
-// release day, when the post goes back to its written title.
-async function liveSpoilers(): Promise<{ title: string; description: string; updated: string | null } | null> {
+// The spoilers post's title counts the cards its gallery draws (2026-12-22), and the Signature page's the Signatures: the same two
+// cached reads, so no new query. Null from release day, when each goes back to its written title.
+async function liveReveals(kind: "legacy" | "legacy-chase"): Promise<{ title: string; description?: string; updated: string | null } | null> {
   const tiles = await getLegacyRevealTiles(DEFAULT_COUNTRY, 86400);
   const items = tiles ? await loadLegacyRevealItems(tiles) : [];
-  return items.length > 0
-    ? { title: legacySpoilersTitle(items.length), description: legacySpoilersDescription(items), updated: newestRevealDay(items) }
-    : null;
+  if (items.length === 0) return null;
+  if (kind === "legacy-chase") {
+    const chase = chaseItems(items);
+    return { title: legacySignaturesTitle(revealCounts(chase).signature), updated: newestRevealDay(chase) };
+  }
+  return { title: legacySpoilersTitle(items.length), description: legacySpoilersDescription(items), updated: newestRevealDay(items) };
 }
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
@@ -69,8 +79,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   if (!a) return notFoundMetadata("Post");
   // A DRAFT is noindexed: it is reachable by direct URL so it can be reviewed,
   // but it must not be indexed while it still has unverified content in it.
-  const isDraft = !!getArticle(params.slug)?.draft;
-  const live = a.slug === LEGACY_SPOILERS_SLUG ? await liveSpoilers() : null;
+  const article = getArticle(params.slug);
+  const isDraft = !!article?.draft;
+  const live = article?.reveals ? await liveReveals(article.reveals) : null;
   const description = clampText(live?.description ?? a.excerpt, DESCRIPTION_MAX);
   const updated = [a.updated ?? a.date, live?.updated].filter(Boolean).sort().pop();
   return {

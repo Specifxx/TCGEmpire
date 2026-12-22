@@ -1419,6 +1419,20 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
       "alt": "Garen, Commander (Origins: Proving Grounds) card"
     }
   ],
+  "riftbound-legacy-signature-cards": [
+    {
+      "src": "/legacy-spoilers/lgc-252-singed-mad-chemist.jpg",
+      "alt": "Singed, Mad Chemist (Legacy, Showcase 252/239) card"
+    },
+    {
+      "src": "/radiance-spoilers/seraphine-starry-eyed-songstress-signature.jpg",
+      "alt": "Seraphine, Starry-Eyed Songstress (Radiance Signature, 174*/167) card"
+    },
+    {
+      "src": "/radiance-spoilers/riven-the-exile-signature.jpg",
+      "alt": "Riven, The Exile (Radiance Signature, 173*/167) card"
+    }
+  ],
   "riftbound-radiance-signature-prices-now": [
     {
       "src": "https://tcgplayer-cdn.tcgplayer.com/product/711365_in_1000x1000.jpg",

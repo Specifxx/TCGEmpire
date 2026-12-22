@@ -814,8 +814,10 @@ longer lands on its entry.
   [2026-10-25](../DECISIONS.md#L19536) · [2026-11-01](../DECISIONS.md#L21158)
 - **Legacy reveals go live without a release (2026-12-22):** the spoilers post opens with every revealed card, and it, its feed
   and `/sets/legacy` read the reveal log from `main` (`lib/reveals/legacy-live.ts`); `legacy-reveals-live.yml` purges the post
-  minutes after a card is committed. Its title and count come from the log, never from the post's text.
-  [2026-12-22](../DECISIONS.md#2026-12-22-legacy-previews-the-spoilers-post-opens-with-the-cards-and-a-reveal-is-live-in-minutes)
+  minutes after a card is committed. Its title and count come from the log, never from the post's text. The Signature page
+  (`/blog/riftbound-legacy-signature-cards`) reads the same log: a star in the number makes a card a Signature.
+  [2026-12-22](../DECISIONS.md#2026-12-22-legacy-previews-the-spoilers-post-opens-with-the-cards-and-a-reveal-is-live-in-minutes) ·
+  [2026-12-22](../DECISIONS.md#2026-12-22-legacy-has-its-signature-page-before-the-first-preview-and-the-page-fills-itself)
 - **Radiance is released (2026-10-22):** RAD is no longer `comingSoon` (Legacy
   is, since 10-25); RAD is `recentlyReleased`. Every release check uses `streetDateStartMs()` (midnight
   AEDT on the street date), never midnight UTC. `/radiance-preorders` stays live
