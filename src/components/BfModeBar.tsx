@@ -6,6 +6,7 @@
 // (lib/offer-calendar.ts) when the site passes `evergreen`: the season or the site's own event, our own page, and the
 // partner's standing offer (labelled Ad). Without `evergreen` it falls back to the ordinary line (`children`), as before.
 import { useEffect, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { CORE_QUIET } from "@/lib/core-quiet";
 import { BF_MODE, BF_PHASE_LABEL, bfHref, bfModeOn, bfPhase, lastChanceOn, type BfPhase } from "@/lib/bf-mode";
 import {
@@ -88,6 +89,7 @@ export function BfModeBar({
     on ? { kind: "bf", phase: serverPhase } : read(serverNow ?? Date.now(), evergreen),
   );
   const [closed, setClosed] = useState(false);
+  const pathname = usePathname();
   // The clock the paid button is judged by (offerBarPaid): the server's, then the browser's once mounted.
   const [clock, setClock] = useState<number>(() => serverNow ?? Date.now());
   // TCGplayer's Christmas order-by date, read against the browser's clock only (never in the server HTML the CDN keeps).
@@ -122,6 +124,8 @@ export function BfModeBar({
   const link = offer
     ? offer.event?.href ?? evergreen?.hrefs?.[offer.phase] ?? evergreen!.href
     : bfHref(href, shown.kind === "bf" ? shown.phase : "blackFriday");
+  // Never a link to the page it is on (2026-12-22): on /legacy-preorders the "Legacy pre-orders" bar only pushed the prices down.
+  if (link === pathname) return null;
   const words = offer ? offer.event?.title ?? evergreen!.title : title;
   const sub = offer ? (offer.event ? undefined : evergreen!.line) : line;
   const button = offer ? evergreen!.cta ?? "See the deals" : cta;

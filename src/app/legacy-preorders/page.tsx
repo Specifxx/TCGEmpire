@@ -85,7 +85,7 @@ const PRODUCTS: { name: string; msrp?: string; detail: string }[] = [
     name: "Booster Display (booster box)",
     msrp: "US$120",
     detail:
-      "24 packs of 14 cards. Each pack: 6 Commons, 3 Uncommons, 1 Legend or Battlefield, 1 foil, 2 Rares or better, 2 Runes or Tokens and 1 insert",
+      "24 packs of 14 cards. Each pack: 6 Commons, 3 Uncommons, 1 Legend or Battlefield, 1 foil, 2 Rares or better and 1 Rune or Token",
   },
   {
     name: "Vault Bundle",
@@ -117,7 +117,7 @@ const FAQS = [
   },
   {
     q: "What is in a Legacy booster pack?",
-    a: "14 cards: 6 Commons, 3 Uncommons, 1 Legend or Battlefield, 1 foil, 2 Rares or better, 2 Runes or Tokens and 1 insert, per the US distributor sheet. The Legend-or-Battlefield slot is new: Riot replaced one Common slot with it, at roughly 50/50, so a Legacy pack has six Commons instead of seven.",
+    a: "14 cards: 6 Commons, 3 Uncommons, 1 Legend or Battlefield, 1 foil, 2 Rares or better and 1 Rune or Token. The Legend-or-Battlefield slot is new: Riot replaced one Common slot with it, at roughly 50/50, so a Legacy pack has six Commons instead of seven. Many store pages copy the US distributor's sheet, which lists two Rune or Token slots and an insert as well; that adds up to more than the 14 cards the same sheet states, and Riot has announced only the one change.",
   },
   {
     q: "Are these pre-order prices final?",

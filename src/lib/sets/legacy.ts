@@ -100,7 +100,9 @@ export const LEGACY_PRODUCTS: LegacyProduct[] = [
   {
     name: "Booster Display (booster box)",
     msrp: "US$120",
-    detail: "24 packs of 14 cards: 6 Commons, 3 Uncommons, 1 Legend or Battlefield, 1 foil, 2 Rares or better, 2 Runes or Tokens and 1 insert",
+    // 14 cards: the standing layout with one Common slot turned into a Legend or a Battlefield, the one change Riot announced.
+    // The US distributor's sheet (and the stores that copy it) lists "2 Runes or Tokens" and an insert too, which is 16.
+    detail: "24 packs of 14 cards: 6 Commons, 3 Uncommons, 1 Legend or Battlefield, 1 foil, 2 Rares or better and 1 Rune or Token",
   },
   {
     name: "Vault Bundle",

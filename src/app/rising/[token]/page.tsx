@@ -127,7 +127,7 @@ function EbayCheapest({ p, rank }: { p: RisingSnapshotPick; rank: number }) {
       >
         Cheapest on eBay <span aria-hidden>↗</span>
       </OutboundLink>
-      <span className="flex items-center gap-1 whitespace-nowrap text-[10px] text-slate-500">
+      <span className="flex max-w-[7rem] flex-wrap items-center justify-end gap-x-1 text-[10px] font-normal text-slate-500 sm:max-w-none sm:flex-nowrap sm:whitespace-nowrap">
         {formatMoney(e.cents, e.currency)} {e.postageKnown ? "delivered" : "+ postage"}
         <PaidLinkTag />
       </span>
@@ -139,17 +139,38 @@ function EbayCheapest({ p, rank }: { p: RisingSnapshotPick; rank: number }) {
 // columns it was minted with (its 7- and 30-day moves were real); a v2 one
 // shows "vs last week" (a dash when nothing was comparable, never 0.0%) and the
 // 16-week spark, and has no 30-day column.
+//
+// ON A PHONE THE TABLE IS A CHART (2026-12-22, DECISIONS.md). It was a 720px
+// table to scroll sideways, so on a 390px screen the price, the move and the Buy
+// button sat off the right edge and the reason was cut mid-word, on the page
+// five Reddit posts brought 2,368 phone visitors to. Below sm each <tr> is now
+// three columns: the place and how it moved; the picture and the whole name; the
+// price, the week's move and Buy, with the whole reason under them. The same
+// cells become the table from sm up, where the 16-week line, the stores and the
+// score are. No name is `truncate`d: in a table that cannot cut a name, it only
+// widens the column, and it pushed Listings and Score off a 1280px screen.
+const WIDE_ONLY = "hidden sm:table-cell";
+// Listings and Score wait for a laptop: on a tablet they were cut off the right edge, and the reason already says the stock.
+const LAPTOP_ONLY = "hidden lg:table-cell";
+
 function Row({ p, rank, legacy, showMove, newTitle }: { p: RisingSnapshotPick; rank: number; legacy: boolean; showMove: boolean; newTitle: string }) {
   return (
-    <tr className="align-middle">
-      <td className="num px-3 py-2 text-slate-500">{rank}</td>
+    <tr className="grid grid-cols-[2.25rem_minmax(0,1fr)_auto] gap-x-2.5 px-3 py-3 sm:table-row sm:align-middle">
+      <td className="num font-bold text-white sm:px-3 sm:py-2 sm:font-normal sm:text-slate-500">
+        {rank}
+        {showMove && (
+          <span className="mt-1 block font-sans sm:hidden">
+            <MoveBadge move={p.move} newTitle={newTitle} />
+          </span>
+        )}
+      </td>
       {showMove && (
-        <td className="px-1 py-2">
+        <td className={`${WIDE_ONLY} px-1 py-2`}>
           <MoveBadge move={p.move} newTitle={newTitle} />
         </td>
       )}
-      <td className="px-3 py-2">
-        <Link href={cardHref(p)} className="flex items-center gap-2.5 hover:text-brand-400">
+      <td className="min-w-0 sm:px-3 sm:py-2">
+        <Link href={cardHref(p)} className="flex items-start gap-2.5 hover:text-brand-400 sm:items-center">
           {p.imageThumbUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -158,22 +179,27 @@ function Row({ p, rank, legacy, showMove, newTitle }: { p: RisingSnapshotPick; r
               width={28}
               height={39}
               loading="lazy"
-              className="h-[39px] w-7 shrink-0 rounded-sm object-cover"
+              className="h-14 w-10 shrink-0 rounded-sm object-cover sm:h-[39px] sm:w-7"
             />
           ) : (
-            <span className="h-[39px] w-7 shrink-0 rounded-sm bg-ink-800" aria-hidden />
+            <span className="h-14 w-10 shrink-0 rounded-sm bg-ink-800 sm:h-[39px] sm:w-7" aria-hidden />
           )}
           <span className="min-w-0">
-            <span className="block truncate font-medium text-white">{p.displayName}</span>
+            <span className="block font-medium leading-snug text-white">{p.displayName}</span>
             <span className="num block text-[11px] text-slate-500">
               {p.setCode} · {p.collectorNumber}
             </span>
-            {p.reason && <span className="block text-[11px] leading-snug text-slate-400">{p.reason}</span>}
+            {p.reason && <span className="hidden text-[11px] leading-snug text-slate-400 sm:block">{p.reason}</span>}
           </span>
         </Link>
       </td>
-      <td className="num px-3 py-2 text-right text-white">
-        {p.priceCents != null ? formatMoney(p.priceCents, p.currency) : "—"}
+      <td className="num text-right font-bold text-white sm:px-3 sm:py-2 sm:font-normal">
+        <span className="block">{p.priceCents != null ? formatMoney(p.priceCents, p.currency) : "—"}</span>
+        {weekMove(p) != null && (
+          <span className="block whitespace-nowrap text-[11px] font-normal text-slate-500 sm:hidden">
+            <Pct v={weekMove(p)} /> <span className="font-sans">in a week</span>
+          </span>
+        )}
         <EbayCheapest p={p} rank={rank} />
         {/* Buy (boardroom 2026-11-20): a plain card link, which the site-wide handler turns into the quick view with
             today's prices, eBay and TCGplayer first. The price beside it stays the frozen one. */}
@@ -181,11 +207,12 @@ function Row({ p, rank, legacy, showMove, newTitle }: { p: RisingSnapshotPick; r
           Buy
         </Link>
       </td>
-      <td className="num px-3 py-2 text-right"><Pct v={weekMove(p)} /></td>
-      {legacy && <td className="num px-3 py-2 text-right"><Pct v={p.trend30} /></td>}
-      <td className="px-3 py-2"><Spark values={p.spark} /></td>
-      <td className="num px-3 py-2 text-right text-slate-300">{p.listings}</td>
-      <td className="num px-3 py-2 text-right font-bold text-white">{p.score}</td>
+      {p.reason && <td className="col-span-3 mt-1.5 text-xs leading-snug text-slate-400 sm:hidden">{p.reason}</td>}
+      <td className={`${WIDE_ONLY} num px-3 py-2 text-right`}><Pct v={weekMove(p)} /></td>
+      {legacy && <td className={`${WIDE_ONLY} num px-3 py-2 text-right`}><Pct v={p.trend30} /></td>}
+      <td className={`${WIDE_ONLY} px-3 py-2`}><Spark values={p.spark} /></td>
+      <td className={`${LAPTOP_ONLY} num px-3 py-2 text-right text-slate-300`}>{p.listings}</td>
+      <td className={`${LAPTOP_ONLY} num px-3 py-2 text-right font-bold text-white`}>{p.score}</td>
     </tr>
   );
 }
@@ -207,23 +234,33 @@ export default async function RisingSnapshotPage({ params }: { params: { token: 
   const showMove = !legacy && (!!data.weekAgo || !!data.previousChart);
   const newTitle = data.weekAgo ? "No searches 7 days before" : "Not on the previous chart";
   const ebayCount = data.picks.filter((p) => p.ebay).length;
+  const ebayNote = (
+    <>
+      <span className="font-semibold text-white">Cheapest on eBay</span> marks {ebayCount === 1 ? "the card" : `the ${ebayCount} cards`}{" "}
+      where an eBay listing cost less than any store we tracked in {ebayCount === 1 ? "its" : "their"} market when this
+      snapshot was taken. The listing may have sold since.
+    </>
+  );
   const usRowPick = await getUsRowPick();
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10">
+    <div className="mx-auto max-w-5xl py-2 sm:px-4 sm:py-10">
       {/* The list has a name as of 2026-09-22 — see lib/rising-snapshot.ts's
           HOT_LIST_BRAND comment for why, and why the number is the real count
           rather than a flat 40 on a thin run. */}
-      <p className="text-[11px] font-bold uppercase tracking-wide text-brand-400">
+      <p className="hidden text-[11px] font-bold uppercase tracking-wide text-brand-400 sm:block">
         {data.picks.length > 0 ? hotListName(data.picks.length) : "RiftCompare Hot 40"} · snapshot
       </p>
       <h1 className="mt-1 text-2xl font-extrabold leading-tight text-white sm:text-3xl">{snap.title}</h1>
-      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">{generateRisingSubtitle(data)}</p>
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">
+        <span className="sm:hidden">The cards players search for most, ranked by demand and price timing.</span>
+        <span className="hidden sm:inline">{generateRisingSubtitle(data)}</span>
+      </p>
 
       {/* SAYS PLAINLY THAT IT IS FROZEN. A reader who assumes these are live
           prices would be misled by the page's own accuracy — every number was
           true when it was taken and none has moved since. */}
-      <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-ink-700 bg-ink-900 px-3 py-1 text-xs text-slate-400">
+      <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-ink-700 bg-ink-900 px-3 py-1 text-xs text-slate-400 sm:mt-3">
         <span aria-hidden>📌</span>
         Frozen on {snapshotDateLabel(taken)} — prices have moved since
       </p>
@@ -233,8 +270,10 @@ export default async function RisingSnapshotPage({ params }: { params: { token: 
         <UsCheapestRow pick={usRowPick} page="rising" />
       </div>
 
+      {/* From sm up: on a phone the chart itself is the first thing under the title, and its first three rows are
+          these three cards with their own Buy buttons. */}
       {data.picks.length > 0 && (
-        <div className="mt-5">
+        <div className="mt-5 hidden sm:block">
           <RisersShop
             seeds={data.picks.slice(0, 3).map((p) => ({
               slug: p.slug ?? p.id,
@@ -259,21 +298,17 @@ export default async function RisingSnapshotPage({ params }: { params: { token: 
           </div>
         </div>
       ) : (
-        <div className="card-surface mt-6 overflow-x-auto">
+        <div className="card-surface mt-4 overflow-x-auto sm:mt-6">
           {/* Above the table, not under it: the first eBay link can be row 1,
               and the disclosure has to be on screen beside it. */}
           {ebayCount > 0 && (
             <div className="border-b border-ink-800 px-3 py-2">
-              <p className="text-xs text-slate-400">
-                <span className="font-semibold text-white">Cheapest on eBay</span> marks {ebayCount === 1 ? "the card" : `the ${ebayCount} cards`}{" "}
-                where an eBay listing cost less than any store we tracked in {ebayCount === 1 ? "its" : "their"} market when this
-                snapshot was taken. The listing may have sold since.
-              </p>
+              <p className="hidden text-xs text-slate-400 sm:block">{ebayNote}</p>
               <AffiliateDisclosure partner="ebay" tight />
             </div>
           )}
-          <table className="w-full min-w-[720px] text-sm">
-            <thead className="text-left text-[11px] uppercase tracking-wide text-slate-500">
+          <table className="block w-full text-sm sm:table sm:min-w-[600px]">
+            <thead className="hidden text-left text-[11px] uppercase tracking-wide text-slate-500 sm:table-header-group">
               <tr className="border-b border-ink-800">
                 <th className="px-3 py-2 font-semibold">#</th>
                 {showMove && (
@@ -286,16 +321,18 @@ export default async function RisingSnapshotPage({ params }: { params: { token: 
                 <th className="px-3 py-2 text-right font-semibold">vs last week</th>
                 {legacy && <th className="px-3 py-2 text-right font-semibold">30 days</th>}
                 <th className="px-3 py-2 font-semibold">{legacy ? "Trend" : "16 wk"}</th>
-                <th className="px-3 py-2 text-right font-semibold">Listings</th>
-                <th className="px-3 py-2 text-right font-semibold">Score</th>
+                <th className={`${LAPTOP_ONLY} px-3 py-2 text-right font-semibold`}>Listings</th>
+                <th className={`${LAPTOP_ONLY} px-3 py-2 text-right font-semibold`}>Score</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-ink-800">
+            <tbody className="block divide-y divide-ink-800 sm:table-row-group">
               {data.picks.map((p, i) => (
                 <Row key={p.id} p={p} rank={i + 1} legacy={legacy} showMove={showMove} newTitle={newTitle} />
               ))}
             </tbody>
           </table>
+          {/* On a phone the note goes under the chart (the disclosure stays above it): every row says "Cheapest on eBay" itself. */}
+          {ebayCount > 0 && <p className="border-t border-ink-800 px-3 pt-3 text-xs text-slate-400 sm:hidden">{ebayNote}</p>}
           <p className="p-3 text-[11px] leading-relaxed text-slate-600">
             {legacy ? (
               <>

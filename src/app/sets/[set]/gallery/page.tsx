@@ -337,12 +337,14 @@ export default async function SetGalleryPage({ params }: { params: { set: string
   };
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-4 sm:gap-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }} />
       {total > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />}
 
       <section className="card-surface relative overflow-hidden">
-        <div className="relative border-l-2 border-brand-500 bg-ink-900 px-6 py-8">
+        {/* Short on purpose (2026-12-22, DECISIONS.md): a gallery opens on its pictures. This block was 555px tall on a phone and
+            the first card started at 945px; how to use the gallery is in the "About" section under the cards. */}
+        <div className="relative border-l-2 border-brand-500 bg-ink-900 px-4 py-4 sm:px-6 sm:py-8">
           <Breadcrumbs
             trail={[
               { name: "Database", href: "/browse" },
@@ -357,23 +359,18 @@ export default async function SetGalleryPage({ params }: { params: { set: string
 
           {preview ? (
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-400">
-              Every Riftbound <strong className="text-slate-200">{set.name}</strong> card Riot has shown so far
-              {announced ? <> — <span className="num">{total}</span> of the {announced} announced —</> : ""} in one place,
-              with the finished card images. Filter by domain, rarity or type, search by name or collector number, and
-              tap any card for its rules text and every printing. New cards appear here as they are catalogued
-              {releaseLabel ? <>, and prices start when {set.name} releases on {releaseLabel}</> : ""}.
+              Every Riftbound <strong className="text-slate-200">{set.name}</strong> card Riot has shown so far, with the
+              finished card images. New cards appear here as they are catalogued.
             </p>
           ) : (
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-400">
-              Every Riftbound <strong className="text-slate-200">{set.name}</strong> card in one place, with full card
-              images you can actually see. Filter by domain, rarity or type, search by name or collector number, and tap
-              any card to open its page — rules text, every printing, price history and a live price comparison across
-              every store we track.
+              Every Riftbound <strong className="text-slate-200">{set.name}</strong> card in one place. Tap any card for its
+              rules text, every printing and every store&apos;s price.
             </p>
           )}
 
           {total > 0 && (
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-3 flex flex-wrap gap-2 sm:mt-4">
               <span className="chip bg-brand-500/15 text-brand-300">
                 <span className="num font-bold">{total.toLocaleString()}</span>&nbsp;
                 {preview && announced && total < announced ? `of ${announced} cards so far` : "cards shown"}
@@ -387,7 +384,8 @@ export default async function SetGalleryPage({ params }: { params: { set: string
             </div>
           )}
 
-          <div className="mt-4 flex flex-wrap gap-2">
+          {/* From sm up. On a phone the path above and "Keep exploring" below the cards carry the same links. */}
+          <div className="mt-4 hidden flex-wrap gap-2 sm:flex">
             <Link href={`/sets/${set.slug}`} className="btn-primary text-sm">
               {preview ? `${set.name} card list →` : `Compare ${set.name} prices →`}
             </Link>
@@ -395,8 +393,6 @@ export default async function SetGalleryPage({ params }: { params: { set: string
           </div>
         </div>
       </section>
-
-      {set.slug === "radiance" && chaseCards.length > 0 && <ChaseWatchCta cards={chaseCards} released={!preview} />}
 
       {total === 0 ? (
         <div className="card-surface grid place-items-center p-16 text-center text-slate-400">
@@ -423,7 +419,12 @@ export default async function SetGalleryPage({ params }: { params: { set: string
           <h2 className="sr-only">All {set.name} cards</h2>
           {/* Server-rendered tiles, client-side filtering only — every card is a real
               crawlable <a href> in the HTML whatever the filter state. */}
-          <FilterableCardGallery cards={cards.map(trimTileArtFallback)} />
+          <FilterableCardGallery
+            cards={cards.map(trimTileArtFallback)}
+            // While a set is still being shown, the newest cards first: that is what someone comes back for.
+            defaultSort={preview ? "recent" : "number"}
+            insert={set.slug === "radiance" && chaseCards.length > 0 && <ChaseWatchCta cards={chaseCards} released={!preview} />}
+          />
           {capped && (
             <p className="mt-6 text-sm text-slate-400">
               Showing the first {MAX_TILES.toLocaleString()} {set.name} cards.{" "}
@@ -493,7 +494,8 @@ export default async function SetGalleryPage({ params }: { params: { set: string
             ? `This gallery shows every Riftbound ${set.name} card shown so far — main-set cards alongside the alternate-art Showcase printings, Overnumbered chase cards and signature variants that share the set's numbering. `
             : `This gallery shows every card in Riftbound ${set.name} — the main set plus the alternate-art Showcase printings, Overnumbered chase cards and signature variants that share the set's numbering. `}
           Cards come straight from our live database, so the gallery updates itself as new printings are catalogued
-          {preview ? "" : " and as prices move"}. Nothing here is a mock-up: every tile links to a real card page.
+          {preview ? "" : " and as prices move"}. Nothing here is a mock-up: every tile links to a real card page. Filter by
+          domain, rarity or type, or search by name or collector number.
         </p>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-400">
           {preview
