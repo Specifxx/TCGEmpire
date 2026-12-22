@@ -49,10 +49,28 @@ async function main() {
         await ask(`${p.site} d buy all`, p.id, "events", { since, until, by: "day", filter: BUY });
       }
     } else {
-      for (const [n, since, until] of [["oct", "2026-10-01", "2026-10-31"], ["nov1", "2026-11-01", "2026-11-15"], ["nov2", "2026-11-16", "2026-11-30"], ["dec", "2026-12-01", "2026-12-18"]]) {
-        await ask(`${p.site} p ${n} hosts-m`, p.id, "visits", { since, until, by: "referrerHostname", filter: MOB });
-        await ask(`${p.site} p ${n} reddit-m`, p.id, "visits", { since, until, by: "requestPath", filter: `${MOB} and ${SRC.reddit}` });
-        await ask(`${p.site} p ${n} google-m`, p.id, "visits", { since, until, by: "requestPath", filter: `${MOB} and ${SRC.google}` });
+      const v = (tag: string, since: string, until: string, by: string, filter: string) => ask(`${p.site} p ${tag}`, p.id, "visits", { since, until, by, filter });
+      const e = (tag: string, since: string, until: string, by: string, filter: string) => ask(`${p.site} p ${tag}`, p.id, "events", { since, until, by, filter });
+      const W: [string, string, string][] = p.site === "tcgprices"
+        ? [["nov2", "2026-11-16", "2026-11-30"], ["dec", "2026-12-01", "2026-12-18"]]
+        : [["oct", "2026-10-01", "2026-10-31"], ["nov1", "2026-11-01", "2026-11-15"], ["nov2", "2026-11-16", "2026-11-30"], ["dec", "2026-12-01", "2026-12-18"]];
+      for (const [n, since, until] of W) {
+        await v(`${n} hosts-m`, since, until, "referrerHostname", MOB);
+        await v(`${n} reddit-m`, since, until, "requestPath", `${MOB} and ${SRC.reddit}`);
+        await v(`${n} google-m`, since, until, "requestPath", `${MOB} and ${SRC.google}`);
+      }
+      // Were the phones people? The same week shapes, by country, system, browser and page, at the peak and before the 18 Dec filter.
+      const H: [string, string, string][] = p.site === "dex" ? [["w1102", "2026-11-02", "2026-11-08"], ["w1123", "2026-11-23", "2026-11-29"], ["w1207", "2026-12-07", "2026-12-13"]]
+        : p.site === "mtg" ? [["w1102", "2026-11-02", "2026-11-08"], ["w1116", "2026-11-16", "2026-11-22"], ["w1123", "2026-11-23", "2026-11-29"], ["w1207", "2026-12-07", "2026-12-13"]]
+        : p.site === "rc" ? [["w1102", "2026-11-02", "2026-11-08"], ["w1207", "2026-12-07", "2026-12-13"]] : [];
+      for (const [n, since, until] of H) {
+        for (const by of ["country", "osName", "browserName"]) await v(`${n} ${by}`, since, until, by, MOB);
+        if (p.site !== "rc") for (const by of ["country", "osName", "requestPath"]) await e(`${n} buy-${by}`, since, until, by, `${BUY} and ${MOB}`);
+        if (p.site === "dex") {
+          await v(`${n} requestPath`, since, until, "requestPath", MOB);
+          await v(`${n} utmSource`, since, until, "utmSource", MOB);
+          for (const by of ["eventData/retailer", "eventData/placement"]) await e(`${n} buy-${by.slice(10)}`, since, until, by, `${BUY} and ${MOB}`);
+        }
       }
     }
   }
