@@ -2626,7 +2626,7 @@ html[data-bxl="1"] .bx-last-slot { display: block; height: 4.5rem; margin-bottom
 main [class~="uppercase"][class~="tracking-wide"]:not(.btn, .chip, button) { text-transform: none; letter-spacing: 0; font-size: 0.8125rem; }
 
 /* 2. The search: a firm edge, a quiet ring while it has focus. */
-#rc-hero .rb-search-aura .input, #rc-hero .rb-search-aura .input:focus { box-shadow: none; }
+#rc-hero .rb-search-aura .input, #rc-hero .rb-search-aura .input:focus { box-shadow: none !important; }
 #rc-hero .rb-search-aura::before { display: none; }
 #rc-hero .rb-search-aura .input:focus-visible { outline: 2px solid rgb(var(--c-brand-500)) !important; outline-offset: 0 !important; box-shadow: none; }
 
