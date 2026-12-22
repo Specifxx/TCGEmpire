@@ -56,12 +56,12 @@ test("pack_sim_open fires once per mount; pack_sim_pack_opened fires once a real
   const src = read("src/components/games/PackSim.tsx");
   const openStart = src.indexOf('trackEvent("pack_sim_open"');
   assert.ok(openStart > -1, "expected a pack_sim_open trackEvent call");
-  assert.match(src, /trackEvent\("pack_sim_open", \{ set_id: setCode \}\)/);
+  // The set the picker opened on: the one a set page's link asked for, else the newest.
+  assert.match(src, /trackEvent\("pack_sim_open", \{ set_id: asked\?\.code \?\? setCode \}\)/);
   // Its effect must have an empty dep array — once per page view, not once per
   // set change.
-  const line = src.split("\n").find((l) => l.includes("pack_sim_open"));
-  assert.ok(line, "expected the pack_sim_open call on its own line");
-  assert.match(line!, /useEffect\(\(\) => \{ trackEvent\("pack_sim_open", \{ set_id: setCode \}\); \}, \[\]\);/);
+  const effectEnd = src.slice(openStart).match(/\}, \[[^\]]*\]\);/)?.[0];
+  assert.equal(effectEnd, "}, []);");
 
   const openPackStart = src.indexOf("const openPack");
   const openPackCatch = src.indexOf("} catch {", openPackStart + "const openPack".length);
@@ -70,7 +70,7 @@ test("pack_sim_open fires once per mount; pack_sim_pack_opened fires once a real
   // Must be inside the try block, after the fetched cards are confirmed
   // non-empty (the `if (!d.cards?.length) throw` above it) — never fired for a
   // failed/empty pack.
-  assert.match(openPackBody, /if \(!d\.cards\?\.length\) throw new Error\(\);[\s\S]*trackEvent\("pack_sim_pack_opened", \{ set_id: setCode \}\)/);
+  assert.match(openPackBody, /if \(!d\.cards\?\.length\) throw new Error\(\);[\s\S]*trackEvent\("pack_sim_pack_opened", \{ set_id: d\.setCode \?\? setCode \}\)/);
 });
 
 test("deck_create fires only on a real user click, not the auto-price-from-shared-link or the market-change re-price", () => {

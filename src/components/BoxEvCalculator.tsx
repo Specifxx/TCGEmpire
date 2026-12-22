@@ -22,13 +22,14 @@ import {
   ULTIMATE_PER_PACK_BY_SET,
   type PoolKey,
 } from "@/lib/box-ev";
-import { PACK_SLOTS } from "@/lib/pack-composition";
+import { NEW_SET_LEAD, newSetWarning } from "@/lib/new-set-prices";
+import { CARDS_PER_PACK, slotCount } from "@/lib/pack-composition";
 
 const isEstimatedPool = (p: PoolKey) => (SPECIAL_POOLS as readonly string[]).includes(p);
 
 // The provenance note quotes the numbers the defaults are built from, never a
-// typed copy of them (lib/box-ev.ts DEFAULT_BASE_RATES).
-const slots = (key: string) => PACK_SLOTS.find((s) => s.key === key)?.count ?? 0;
+// typed copy of them (lib/box-ev.ts DEFAULT_BASE_RATES). Rare and Epic are the
+// same in every set; what a pack holds of the rest is asked per set (slotCount).
 const EPIC_ONE_IN_PACKS = Math.round(1 / DEFAULT_BASE_RATES.Epic);
 
 // Box EV explorer. RiftCompare supplies the half nobody else has — a real market
@@ -68,6 +69,8 @@ export interface BoxEvPool {
 export interface BoxEvSet {
   setCode: string;
   setName: string;
+  /** In its first month, when card prices fall fast (lib/new-set-prices.ts): the value carries a warning, not a verdict. */
+  isNew: boolean;
   pools: BoxEvPool[];
 }
 
@@ -83,7 +86,16 @@ export interface BoxEvOffer {
 /** setCode → market → offer. Only sets and markets with an open box offer appear. */
 export type BoxEvOffers = Record<string, Partial<Record<string, BoxEvOffer>>>;
 
-export function BoxEvCalculator({ sets, offers = {} }: { sets: BoxEvSet[]; offers?: BoxEvOffers }) {
+export function BoxEvCalculator({
+  sets,
+  offers = {},
+  next,
+}: {
+  sets: BoxEvSet[];
+  offers?: BoxEvOffers;
+  /** The next set, which joins on its street date: listed in the picker so nobody hunts for it, and not selectable. */
+  next?: { name: string; outOn: string };
+}) {
   const { country, currency, isEurDisplay, fmt } = useCountry();
   const [setCode, setSetCode] = useState(sets[0]?.setCode ?? "");
   const [packs, setPacks] = useState(DEFAULT_PACKS);
@@ -122,7 +134,13 @@ export function BoxEvCalculator({ sets, offers = {} }: { sets: BoxEvSet[]; offer
     if (!set) return null;
     const stats = poolStatsFromPools(set.pools);
     const counts = new Map<PoolKey, number>(set.pools.map((p) => [p.pool, p.total]));
-    const base = derivedRates({ counts, packs, specialsPerBox, ultimatePerPack: ULTIMATE_PER_PACK_BY_SET[set.setCode] });
+    const base = derivedRates({
+      counts,
+      packs,
+      specialsPerBox,
+      ultimatePerPack: ULTIMATE_PER_PACK_BY_SET[set.setCode],
+      setCode: set.setCode,
+    });
     const rates = { ...base, ...overrides };
     const priceCents = Math.round((parseFloat(boxPrice) || 0) * 100);
     // The box price is typed in the DISPLAY currency; the model works in USD, so
@@ -133,7 +151,12 @@ export function BoxEvCalculator({ sets, offers = {} }: { sets: BoxEvSet[]; offer
 
   if (!set || !calc) return null;
 
+  // A new set's cards look worth more than the box for a few days only, so "opening beats buying singles" would send
+  // someone after a value that is gone by the time their box arrives. A price that is already too high stays too high.
   const verdict = verdictFor(calc.ratio);
+  const showVerdict = verdict && !(set.isNew && verdict.tone !== "down");
+  const legendSlots = slotCount("legend", set.setCode);
+  const ownUltimate = ULTIMATE_PER_PACK_BY_SET[set.setCode];
   const chaseLines = calc.lines.filter((l) => isChasePool(l.pool));
   const chaseShare = chaseLines.reduce((a, l) => a + l.share, 0);
   const poolByKey = new Map(set.pools.map((p) => [p.pool, p]));
@@ -145,10 +168,8 @@ export function BoxEvCalculator({ sets, offers = {} }: { sets: BoxEvSet[]; offer
         <div className="border-b border-ink-800 bg-ink-900/60 p-5">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <div className="text-[11px] font-bold uppercase tracking-wide text-slate-500">
-                Expected value per box
-              </div>
-              <div className="num font-display text-5xl font-extrabold leading-none text-white">
+              <div className="mb-1 text-xs font-semibold text-slate-400">Expected value of a {set.setName} box</div>
+              <div className="num font-display text-4xl font-extrabold leading-none text-white sm:text-5xl">
                 {money(calc.evBoxCents)}
               </div>
               <div className="mt-1 text-xs text-slate-500">
@@ -159,9 +180,9 @@ export function BoxEvCalculator({ sets, offers = {} }: { sets: BoxEvSet[]; offer
 
             {calc.ratio != null && (
               <div className="text-right">
-                <div className="text-[11px] font-bold uppercase tracking-wide text-slate-500">Return on box price</div>
+                <div className="mb-1 text-xs font-semibold text-slate-400">Of the box price</div>
                 <div
-                  className={`num text-4xl font-extrabold leading-none ${
+                  className={`num text-3xl font-extrabold leading-none sm:text-4xl ${
                     calc.ratio >= 1 ? "text-up" : calc.ratio >= 0.85 ? "text-gold" : "text-down"
                   }`}
                 >
@@ -197,19 +218,25 @@ export function BoxEvCalculator({ sets, offers = {} }: { sets: BoxEvSet[]; offer
             </div>
           )}
 
-          {verdict && (
+          {showVerdict && (
             <p
               className={`mt-3 text-sm font-semibold ${
                 verdict.tone === "up" ? "text-up" : verdict.tone === "flat" ? "text-gold" : "text-down"
               }`}
             >
-              {verdict.emoji} {verdict.text}
+              {verdict.text}
+            </p>
+          )}
+          {set.isNew && (
+            <p className="mt-3 text-sm leading-6 text-slate-300">
+              <strong className="font-semibold text-gold">{NEW_SET_LEAD}</strong> {newSetWarning(set.setName, currency)}{" "}
+              <a href="#new-set-prices" className="text-brand-400 hover:underline">See every week</a>
             </p>
           )}
         </div>
 
         {/* Inputs */}
-        <div className="grid gap-3 p-5 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 p-5">
           <label className="block">
             <span className="mb-1 block text-xs font-medium text-slate-400">Set</span>
             <select
@@ -219,18 +246,11 @@ export function BoxEvCalculator({ sets, offers = {} }: { sets: BoxEvSet[]; offer
               onChange={(e) => { setSetCode(e.target.value); setTypedPrice(null); }}
               className="input"
             >
+              {next && <option disabled value="">{next.name} (from {next.outOn})</option>}
               {sets.map((s) => (
-                <option key={s.setCode} value={s.setCode}>{s.setName} ({s.setCode})</option>
+                <option key={s.setCode} value={s.setCode}>{s.setName}</option>
               ))}
             </select>
-          </label>
-          <label className="block">
-            <span className="mb-1 block text-xs font-medium text-slate-400">Packs per box</span>
-            <input
-              type="number" min={1} max={100} value={packs}
-              onChange={(e) => setPacks(Math.max(1, Math.min(100, Number(e.target.value) || 1)))}
-              className="input"
-            />
           </label>
           <label className="block">
             <span className="mb-1 block text-xs font-medium text-slate-400">Box price ({currency})</span>
@@ -279,7 +299,8 @@ export function BoxEvCalculator({ sets, offers = {} }: { sets: BoxEvSet[]; offer
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-bold text-white">Where the value sits</h2>
           <span className="text-xs text-slate-500">
-            chase prints are <span className="num font-semibold text-brand-300">{(chaseShare * 100).toFixed(1)}%</span> of EV
+            In an average box. Chase cards are{" "}
+            <span className="num font-semibold text-brand-300">{Math.round(chaseShare * 100)}%</span> of it.
           </span>
         </div>
 
@@ -298,7 +319,8 @@ export function BoxEvCalculator({ sets, offers = {} }: { sets: BoxEvSet[]; offer
                       </span>
                     )}
                   </span>
-                  <span className="num shrink-0 text-sm font-bold text-accent">{money(l.contributionCents)}</span>
+                  {/* Per box, like the headline (it was per pack, which nothing on the page said). */}
+                  <span className="num shrink-0 text-sm font-bold text-accent">{money(Math.round(l.share * calc.evBoxCents))}</span>
                 </div>
                 <div className="mt-1 h-2 overflow-hidden rounded-full bg-ink-800">
                   <div
@@ -327,17 +349,16 @@ export function BoxEvCalculator({ sets, offers = {} }: { sets: BoxEvSet[]; offer
           })}
         </div>
 
-        <p className="mt-4 text-[11px] leading-relaxed text-slate-600">
-          A pool&apos;s average divides by <em>every</em> card in it, so cards with no market price count as
-          zero — which is honest for genuine bulk, but means a pool showing low coverage is
-          <strong className="text-slate-500"> understating</strong> its true contribution, never overstating it.
-          Implied pack size: <span className="num text-slate-500">{calc.cardsPerPack.toFixed(2)}</span> cards.
+        <p className="mt-4 text-xs leading-relaxed text-slate-500">
+          A card with no market price counts as zero, so a group where few cards are priced reads low, never high. These
+          rates cover <span className="num">{calc.cardsPerPack.toFixed(2)}</span> of a pack&apos;s {CARDS_PER_PACK} cards:
+          an ordinary foil and the token or rune are left out.
         </p>
       </div>
 
       {/* ── Pull rates ──────────────────────────────────────────────────────
-          Collapsed by default. Riot publishes nothing, so this is the assumption
-          panel, and it says so plainly. */}
+          Collapsed by default: Riot's published odds, the pack count, and the one
+          estimate (Showcase), all of which a visitor can change. */}
       <div className="card-surface p-5">
         <button
           type="button"
@@ -346,9 +367,9 @@ export function BoxEvCalculator({ sets, offers = {} }: { sets: BoxEvSet[]; offer
           className="flex w-full items-center justify-between gap-3 text-left"
         >
           <span>
-            <span className="font-bold text-white">Pull rates</span>
-            <span className="ml-2 text-xs text-slate-500">
-              {specialsPerBox} Showcase print{specialsPerBox === 1 ? "" : "s"} per box (estimate) · tune the assumptions
+            <span className="block font-bold text-white">Pull rates</span>
+            <span className="mt-0.5 block text-xs text-slate-500">
+              {packs} packs a box at Riot&apos;s published odds. Open to change them.
             </span>
           </span>
           <span className={`shrink-0 text-slate-500 transition-transform ${showRates ? "rotate-180" : ""}`} aria-hidden>▾</span>
@@ -356,34 +377,39 @@ export function BoxEvCalculator({ sets, offers = {} }: { sets: BoxEvSet[]; offer
 
         {showRates && (
           <div className="mt-4 border-t border-ink-800 pt-4">
-            <p className="text-[11px] leading-relaxed text-slate-500">
-              The base rarity rates are Riot&apos;s published pack contents: {slots("common")} common,{" "}
-              {slots("uncommon")} uncommon and {slots("rare")} rare-or-better cards per pack, where an Epic replaces a
-              rare about one pack in {EPIC_ONE_IN_PACKS} — so {DEFAULT_BASE_RATES.Rare} Rare and {DEFAULT_BASE_RATES.Epic}{" "}
-              Epic per pack. A community pull-rate guide built on observed box and case data agrees.{" "}
-              <strong className="text-gold">Alt Art, Over-numbered and Signature are Riot&apos;s own published
-              rates</strong>, and a set&apos;s <strong className="text-gold">Ultimate</strong> (Unleashed: Baron
-              Nashor) pulls at the Signature rate — all from the same pull-rate table the{" "}
-              <Link href="/games/pack-sim" className="text-brand-400 hover:underline">pack simulator</Link> deals
-              from, not an estimate. Only <strong className="text-gold">Showcase</strong> has no published rate:
-              you set how many Showcase prints a box yields below. Every rate stays individually editable
-              regardless.
+            <p className="text-xs leading-relaxed text-slate-400">
+              The base rarity rates are Riot&apos;s published pack contents: {slotCount("common", set.setCode)} common,{" "}
+              {slotCount("uncommon", set.setCode)} uncommon
+              {legendSlots > 0 && <>, {legendSlots} Legend or Battlefield (about half and half)</>} and{" "}
+              {slotCount("rare", set.setCode)} rare-or-better cards a pack, where an Epic replaces a rare about one pack
+              in {EPIC_ONE_IN_PACKS}. That is {DEFAULT_BASE_RATES.Rare} Rare and {DEFAULT_BASE_RATES.Epic} Epic a pack.
+              Alt art, Over-numbered and Signature are Riot&apos;s published rates too, and{" "}
+              {ownUltimate
+                ? `${set.setName}'s Ultimate is reported at about 1 pack in ${Math.round(1 / ownUltimate).toLocaleString("en-US")}`
+                : "an Ultimate comes up as often as a Signature"}
+              . The <Link href="/games/pack-sim" className="text-brand-400 hover:underline">pack simulator</Link> deals
+              from the same table. Only Showcase has no published rate, so that one is our estimate.
             </p>
 
-            <label className="mt-4 block">
-              <span className="mb-1 block text-xs font-medium text-slate-400">
-                Showcase prints per box (estimate)
-              </span>
-              <input
-                type="number" min="0" step="0.01" value={specialsPerBox}
-                onChange={(e) => { setSpecialsPerBox(Math.max(0, Number(e.target.value) || 0)); setOverrides({}); }}
-                className="input max-w-[12rem]"
-              />
-              <span className="mt-1 block text-[11px] text-slate-600">
-                Default 0.33 ≈ one every three boxes. Applies to Showcase only — Alt Art, Over-numbered,
-                Signature and Ultimate use the published rate below and don&apos;t draw from this number.
-              </span>
-            </label>
+            <div className="mt-4 grid max-w-md grid-cols-2 gap-3">
+              <label className="block">
+                <span className="mb-1 block text-xs font-medium text-slate-400">Packs per box</span>
+                <input
+                  type="number" min={1} max={100} value={packs}
+                  onChange={(e) => setPacks(Math.max(1, Math.min(100, Number(e.target.value) || 1)))}
+                  className="input"
+                />
+              </label>
+              <label className="block">
+                <span className="mb-1 block text-xs font-medium text-slate-400">Showcase cards per box</span>
+                <input
+                  type="number" min="0" step="0.01" value={specialsPerBox}
+                  onChange={(e) => { setSpecialsPerBox(Math.max(0, Number(e.target.value) || 0)); setOverrides({}); }}
+                  className="input"
+                />
+                <span className="mt-1 block text-[11px] text-slate-500">Our estimate: one every three boxes.</span>
+              </label>
+            </div>
 
             <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {calc.lines.map((l) => (
@@ -413,8 +439,8 @@ export function BoxEvCalculator({ sets, offers = {} }: { sets: BoxEvSet[]; offer
             >
               reset to defaults
             </button>
-            <p className="mt-2 text-[10px] text-slate-600">
-              <span className="text-brand-400">*</span> estimated — Riot has not published a Showcase rate.
+            <p className="mt-2 text-[11px] text-slate-500">
+              <span className="text-brand-400">*</span> Our estimate: Riot has not published a Showcase rate.
             </p>
           </div>
         )}
@@ -465,34 +491,19 @@ export function BoxEvCalculator({ sets, offers = {} }: { sets: BoxEvSet[]; offer
         );
       })}
 
-      {/* ── Disclosure ─────────────────────────────────────────────────────── */}
-      <div className="card-surface p-5 text-[11px] leading-relaxed text-slate-600">
-        <p>
-          <strong className="text-slate-500">Every card is valued at its TCGplayer market price</strong> — the
-          English Near-Mint fair-market figure TCGplayer publishes, not the cheapest listing (which is often a
-          foreign-language copy). {currency !== "USD" && (
-            <>
-              Prices are converted from USD at an approximate, hand-maintained rate of{" "}
-              <span className="num text-slate-500">US$1 ≈ {formatMoney(Math.round(100 * fx), currency)}</span>, so
-              this is a <strong className="text-slate-500">reference value, not a local retail quote</strong>:
-              singles in your market frequently sell above the converted figure, and TCGplayer may not even ship
-              to you. The USD original is shown alongside the headline so you can check the conversion.{" "}
-            </>
-          )}
-          A ✦ marks a card priced from a foil-only listing — a different physical product from a base pull.
-        </p>
-        <p className="mt-2">
-          Base rarity and Showcase rates are <strong className="text-slate-500">estimates you control</strong>;
-          Alt Art, Over-numbered and Signature use Riot&apos;s own published odds, and an Ultimate pulls at the
-          Signature rate. Every rate stays editable
-          either way. EV is an average across many boxes: the distribution is heavily skewed by the chase tiers, so most
-          boxes come in under it. It also assumes every card could be sold at market price, and bulk commons
-          effectively cannot be. Want a specific card?{" "}
-          <Link href="/browse" className="text-brand-400 hover:underline">Buying the single</Link> is the surer
-          play, and you can <Link href="/sealed" className="text-brand-400 hover:underline">compare live box prices</Link>{" "}
-          before you commit.
-        </p>
-      </div>
+      {/* ── Where the prices come from ─────────────────────────────────────── */}
+      <p className="card-surface p-5 text-xs leading-relaxed text-slate-500">
+        Every card is valued at its TCGplayer market price: the Near Mint figure TCGplayer works out from recent sales, not
+        the cheapest listing, which is often a foreign-language copy.{" "}
+        {currency !== "USD" && (
+          <>
+            Prices are converted from US dollars at about{" "}
+            <span className="num">US$1 = {formatMoney(Math.round(100 * fx), currency)}</span>, so read them as a yardstick
+            and not as a quote from a shop near you: singles in your market often sell for more.{" "}
+          </>
+        )}
+        A ✦ marks a card priced from a foil-only listing, a different product from the card in a pack.
+      </p>
     </div>
   );
 }

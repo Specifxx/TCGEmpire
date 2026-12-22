@@ -3,13 +3,17 @@ import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { cachedOrDirect } from "@/lib/price-history";
 import { CONTENT_TAG } from "@/lib/revalidate-content";
-import { SETS } from "@/lib/constants";
+import { isPreorderSetCode } from "@/lib/constants";
 import { SITE_URL } from "@/lib/site";
+import { formatDayUtc } from "@/lib/format";
 import { COUNTRY_LIST } from "@/lib/country";
 import { getSealedGroups } from "@/lib/sealed-import";
 import { affiliateUrl } from "@/lib/affiliate";
 import { BoxEvCalculator, type BoxEvOffers, type BoxEvSet, type PullCard } from "@/components/BoxEvCalculator";
-import { cheapestBoxOffers, NO_BOOSTER_SETS, poolOf, POOL_ORDER, type PoolKey } from "@/lib/box-ev";
+import { cheapestBoxOffers, NO_BOOSTER_SETS, poolOf, POOL_ORDER, quotableSets, type PoolKey } from "@/lib/box-ev";
+import { newestFirst } from "@/lib/pack-deal";
+import { EXAMPLE_NAME, isNewSet, NEW_SET_EXAMPLE, newSetFallInWords, wholeMoney } from "@/lib/new-set-prices";
+import { releaseDateLabel, releaseDayLabel } from "@/lib/release-calendar";
 import { pageAlternates } from "@/lib/seo";
 import { AdSlot } from "@/components/AdSlot";
 import { HubIntro } from "@/components/HubIntro";
@@ -32,13 +36,6 @@ export const metadata: Metadata = {
   title: { absolute: "Riftbound Booster Box EV Calculator | RiftCompare" },
   description:
     "Expected value of a Riftbound booster box, from real TCGplayer prices — including Ultimate, signature, over-numbered and alt-art chase pulls. Tune the pull rates yourself.",
-  keywords: [
-    "Riftbound box EV",
-    "Riftbound booster box value",
-    "is a Riftbound booster box worth it",
-    "Riftbound expected value",
-    "TCG box EV calculator",
-  ],
   alternates: pageAlternates("/tools/box-ev"),
   openGraph: {
     title: "Riftbound Booster Box EV Calculator",
@@ -114,6 +111,9 @@ type CardRow = {
   domain: string; type: string;
 };
 
+/** "22 Oct": the day a row of the new-set table was read. */
+const shortDate = (iso: string) => formatDayUtc(new Date(`${iso}T00:00:00Z`));
+
 export default async function BoxEvPage() {
   const { tcgUs, cards } = await getBoxEvData();
 
@@ -168,12 +168,30 @@ export default async function BoxEvPage() {
     pools.set(pool, cell);
   }
 
+  // An unpriced card counts as zero, so a set whose cards are mostly unpriced
+  // would open on a value far too low: it waits, as it does on the "Is this box
+  // worth it?" card (lib/box-ev.ts boxEvSummaries).
+  const pricedShare = (pools: Map<PoolKey, Cell>) => {
+    const cells = [...pools.values()];
+    const total = cells.reduce((n, c) => n + c.total, 0);
+    return total > 0 ? cells.reduce((n, c) => n + c.priced, 0) / total : 0;
+  };
+
+  // NEWEST FIRST: the first set is the one the calculator opens on, and that was
+  // Origins, the oldest, until 2026-12-22. A set joins by itself on its street
+  // date and not before: the prices asked for cards nobody has yet would call
+  // almost any pre-order a bargain (the table under the calculator shows it).
   // NO_BOOSTER_SETS: Proving Grounds is a preconstructed deck, not 24 packs.
-  const sets: BoxEvSet[] = SETS.filter((s) => !s.comingSoon && !NO_BOOSTER_SETS.has(s.code) && bySet.has(s.code)).map((s) => {
+  const listed = quotableSets(
+    newestFirst().filter((s) => !isPreorderSetCode(s.code) && !NO_BOOSTER_SETS.has(s.code) && bySet.has(s.code)),
+    (s) => pricedShare(bySet.get(s.code)!),
+  );
+  const sets: BoxEvSet[] = listed.map((s) => {
     const pools = bySet.get(s.code)!;
     return {
       setCode: s.code,
       setName: s.name,
+      isNew: isNewSet(s.code),
       pools: POOL_ORDER.filter((p) => pools.has(p)).map((pool) => {
         const cell = pools.get(pool)!;
         return {
@@ -215,6 +233,11 @@ export default async function BoxEvPage() {
       };
     }
   }
+
+  // The next set sold in packs that has a date, for the line that says when it joins.
+  const next = newestFirst()
+    .filter((s) => s.releasedOn && isPreorderSetCode(s.code) && !NO_BOOSTER_SETS.has(s.code))
+    .at(-1);
 
   const breadcrumbLd = {
     "@context": "https://schema.org",
@@ -269,8 +292,46 @@ export default async function BoxEvPage() {
           </div>
         </div>
       ) : (
-        <BoxEvCalculator sets={sets} offers={boxOffers} />
+        <BoxEvCalculator sets={sets} offers={boxOffers} next={next && { name: next.name, outOn: releaseDayLabel(next.releasedOn)! }} />
       )}
+
+      {/* What a new set's number is worth (2026-12-22): one measured example, so a
+          visitor deciding on a pre-order or a release-day box sees how long the
+          first prices lasted. The rows and their source: lib/new-set-prices.ts. */}
+      <section id="new-set-prices" className="card-surface mt-6 scroll-mt-32 p-5">
+        <h2 className="font-bold text-white">How fast a new set&apos;s box value falls</h2>
+        <p className="mt-2 text-sm leading-relaxed text-slate-400">{newSetFallInWords()}</p>
+        <table className="mt-3 w-full max-w-lg text-left text-sm">
+          <thead className="text-xs text-slate-500">
+            <tr>
+              <th scope="col" className="pb-2 pr-3 align-bottom font-semibold">{EXAMPLE_NAME}, in US dollars</th>
+              <th scope="col" className="pb-2 pl-2 text-right align-bottom font-semibold">Cards in a box</th>
+              <th scope="col" className="pb-2 pl-2 text-right align-bottom font-semibold">Cheapest box</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-ink-800">
+            {NEW_SET_EXAMPLE.rows.map((r) => (
+              <tr key={r.day}>
+                <th scope="row" className="py-2 pr-3 font-normal text-slate-300">
+                  {r.when} <span className="whitespace-nowrap text-xs text-slate-500">{shortDate(r.day)}</span>
+                </th>
+                <td className="num py-2 pl-2 text-right font-semibold text-white">{wholeMoney(r.cardsUsdCents)}</td>
+                <td className="num py-2 pl-2 text-right text-slate-300">{wholeMoney(r.boxUsdCents)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-3 text-xs leading-relaxed text-slate-500">
+          Cards at TCGplayer&apos;s US market price that day, worked out the way the calculator does it. The box is the
+          cheapest in stock at an independent US store we track.
+        </p>
+        {next && (
+          <p className="mt-3 text-sm leading-relaxed text-slate-400">
+            <Link href={`/sets/${next.slug}`} className="text-brand-400 hover:underline">{next.name}</Link> is out{" "}
+            {releaseDateLabel(next.releasedOn)} and joins the calculator that day.
+          </p>
+        )}
+      </section>
 
       {/* The guide behind the number, after the calculator and before the ad. */}
       <RelatedGuides guides={guidesForTool("/tools/box-ev")} className="card-surface mt-6 p-5" />
@@ -280,25 +341,18 @@ export default async function BoxEvPage() {
       <section className="card-surface mt-6 p-5">
         <h2 className="font-bold text-white">What EV can&apos;t tell you</h2>
         <p className="mt-2 text-sm leading-relaxed text-slate-400">
-          Chase prints are counted on purpose: a signature or over-numbered card is rare enough that it barely moves a
-          per-pack average, but across a whole box it is a real share of what you paid for, and leaving it out
-          understates every box. What the number can&apos;t tell you is whether <em>your</em> box is worth opening.
-          EV is an average across many boxes, and the distribution is brutally skewed — most boxes land under the
-          average and a few land far over it, because that is exactly what a 1-in-several-hundred chase card does to
-          a mean. It also assumes
-          you could sell everything at market price, and bulk commons are close to unsellable in practice. Treat a
-          box as entertainment with a partial refund, not an investment. If you want specific cards for a deck,{" "}
-          <Link href="/browse" className="text-brand-400 hover:underline">buying the singles</Link> is almost
-          always cheaper and always certain — and either way,{" "}
-          <Link href="/sealed" className="text-brand-400 hover:underline">compare box prices</Link> before you buy.
+          Whether <em>your</em> box is worth opening. Expected value is an average over many boxes, and a few very
+          expensive cards pull it up: most boxes land under it, and a few land far over it. It also assumes you could sell
+          every card at market price, and bulk commons are close to unsellable. Treat a box as entertainment with a partial
+          refund, not an investment.
         </p>
         <p className="mt-3 text-sm leading-relaxed text-slate-400">
-          If you would rather feel that distribution than read about it,{" "}
-          <Link href="/games/pack-sim" className="text-brand-400 hover:underline">
-            open some virtual packs
-          </Link>{" "}
-          — same card pool, same pack structure, live prices on every pull, and no money. A dozen
-          packs of mostly bulk makes the argument above far better than a paragraph does.
+          If you want particular cards,{" "}
+          <Link href="/browse" className="text-brand-400 hover:underline">buying the singles</Link> is almost always
+          cheaper and always certain. Either way,{" "}
+          <Link href="/sealed" className="text-brand-400 hover:underline">compare box prices</Link> before you buy, or{" "}
+          <Link href="/games/pack-sim" className="text-brand-400 hover:underline">open some virtual packs</Link> first: the
+          same cards at the same odds, with live prices and no money.
         </p>
       </section>
     </div>

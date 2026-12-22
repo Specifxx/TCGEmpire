@@ -19,6 +19,7 @@ import { RelatedGuides } from "@/components/RelatedGuides";
 import { ChaseWatchCta } from "@/components/ChaseWatchCta";
 import { getRadianceChaseCards } from "@/lib/radiance-watch";
 import { guidesForSet } from "@/lib/content/related-guides";
+import { packsOpenHere } from "@/lib/pack-pool";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // /sets/<set>/gallery — the visual card gallery
@@ -236,10 +237,11 @@ export default async function SetGalleryPage({ params }: { params: { set: string
   const set = setBySlug(params.set);
   if (!set) notFound();
 
-  const [cards, promos, chaseCards] = await Promise.all([
+  const [cards, promos, chaseCards, packsOpen] = await Promise.all([
     getGalleryCards(set.code),
     getGalleryPromos(set.code),
     set.slug === "radiance" ? getRadianceChaseCards() : Promise.resolve([]),
+    packsOpenHere(set.code),
   ]);
   const total = cards.length;
   const capped = total >= MAX_TILES;
@@ -536,6 +538,11 @@ export default async function SetGalleryPage({ params }: { params: { set: string
           {preordersHref && (
             <Link href={preordersHref} className="chip border border-ink-700 px-3 py-1.5 text-sm transition-colors hover:border-brand-500">
               {set.name} pre-order prices →
+            </Link>
+          )}
+          {packsOpen && (
+            <Link href={`/games/pack-sim#${set.slug}`} className="chip border border-ink-700 px-3 py-1.5 text-sm transition-colors hover:border-brand-500">
+              Open a virtual {set.name} pack →
             </Link>
           )}
           {/* hasSetGallery, not !comingSoon: a set in its preview season has a real

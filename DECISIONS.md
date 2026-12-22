@@ -29799,3 +29799,45 @@ plan is a ranked list a week.
   it, 4.7% without. The home page keeps it until the box-first home test ends on 31 December, because that test's off arm holds it.
 - `tests/hot-40-weekly.test.ts`.
 - **Read** on 19 January: phone visitors a chart from Reddit (474 on average so far) and pages per visit.
+
+## 2026-12-22: Virtual packs at Riot's odds, Legacy's open by themselves, and a new set's box value comes with a warning
+
+Bill: "we need to 1. understand why our sites wer eperforming well before / 2. Implement changes to help us reach a higher peak". The
+pack simulator and the box calculator peaked in October, in the weeks before Radiance: Google sent them 34 and 10 clicks a week, against
+22 and 3 now. Legacy's wait starts with Riot's previews on 4 January, so both were opened and measured first.
+
+- **The deal is measured, not read** (`lib/pack-deal.ts`, `tests/pack-deal.test.ts`). The old tests read the route's source and passed for
+  months while the packs were wrong: 0.43 Epics a pack where Riot says 1 pack in 4 (an upgraded foil was always an Epic), a Showcase rune in
+  half of Radiance's packs where Riot says "very rarely", and Radiance's Ultimate at 1 pack in 720 instead of 1 in 4,000. The deal is now
+  a pure function on the calculator's own pools and rates, and the tests open packs and count.
+- **Legacy's pack.** Riot, "Products and Sets into 2027" (August 2026): one Common makes way for a slot that is "either a Legend or a
+  Battlefield at roughly a 50/50 frequency", and Showcase ones stay in the over-number slot. `packSlots(setCode)` goes by street date, so
+  every later set has it too. The calculator gives those cards two pools of their own, for those sets only.
+- **An upcoming set's packs open by themselves** once 95% of its numbered cards are in our catalogue with a picture and every slot can be
+  filled (`openableSets`). Radiance's list was whole on 15 October, eight days before its release. Until then the page says nothing about it.
+  A card nobody sells yet says "no price yet", a pack without prices shows the release date and never a zero, and the button under it goes to
+  the set's pre-order prices.
+- **The whole pack is on one phone screen.** Only its first row was: at three cards across, the best one turned over 500 px below the fold.
+  Now the bulk is six across, the three hits have a larger row, and opening brings the picker to the top. The best pack is kept per
+  currency (a US$ record was compared with A$ ones).
+- **The calculator opens on the newest set sold in boxes.** It opened on Origins, whose name was behind the phone's bottom bar, and called a
+  box from 2025 worth "135%". Values are per box; they were per pack without saying so. Verdicts are plain words. An upcoming set is named
+  in the picker with its date and joins on its street date, not before: before release nearly every pre-order would look like a bargain.
+- **A new set's number is not a verdict** (`lib/new-set-prices.ts`). What an average Radiance box held, against the cheapest box that day:
+
+  | Day | Cards | Box |
+  |---|---|---|
+  | 22 October, the day before | US$375 | US$140 |
+  | 23 October, release | US$280 | US$139 |
+  | 24 October | US$153 | US$120 |
+  | 30 October | US$124 | US$110 |
+  | 22 November | US$94 | US$93 |
+  | 20 December | US$80 | US$85 |
+
+  So in a set's first 30 days the calculator and the "Is this box worth it?" card say that, in place of "worth what this box costs, or
+  more". Method: each card's TCGplayer US market price in that day's `data/public` snapshot, through the calculator's default model, beside
+  the cheapest box at an independent US store in the same snapshot. TCGplayer's own box rows are left out: US$35 on 30 October and US$80 on 6
+  November look like other products.
+- **Each set's page and gallery links to its own packs** (`/games/pack-sim#legacy`: a fragment, so Google sees one address).
+- Titles, h1s and addresses are unchanged. `tests/pack-composition.test.ts`, `tests/new-set-prices.test.ts`, `tests/box-ev.test.ts`.
+- **Read** on 15 February: Google clicks a week for both pages against October's 34 and 10, and `pack_sim_pack_opened` a visit.

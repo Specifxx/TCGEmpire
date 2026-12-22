@@ -17,6 +17,7 @@ import { MarketPinProvider } from "@/components/MarketSlots";
 type SetParams = CardQuery & { market?: string };
 import { SETS, isPreorderSetCode, setBySlug, singlesLive } from "@/lib/constants";
 import { getSetRevealCount } from "@/lib/set-reveal-count";
+import { packsOpenHere } from "@/lib/pack-pool";
 import { preordersHrefForSet, releaseDateLabel as calendarDateLabel } from "@/lib/release-calendar";
 import { RadianceHub } from "@/components/sets/RadianceHub";
 import { LegacyPreorderCta } from "@/components/LegacyPreorderCta";
@@ -438,6 +439,8 @@ export default async function SetPage({
   // that is actually buyable today.
   const preordersHref = preordersHrefForSet(set.code);
   const preReleaseLinks = set.comingSoon ? PRE_RELEASE_LINKS[set.slug] ?? [] : [];
+  // Its virtual packs: every released set sold in packs, and an upcoming one once its full card list is in.
+  const packsOpen = await packsOpenHere(set.code);
   // "29 January 2027", only while the street date is still ahead.
   const streetDate = isPreorderSetCode(set.code) ? calendarDateLabel(set.releasedOn) : null;
 
@@ -723,6 +726,11 @@ export default async function SetPage({
             </Link>
           ))}
           <Link href={`/sets/${set.slug}/gallery`} className="chip border border-ink-700 px-3 py-1.5 text-sm transition-colors hover:border-brand-500">{set.name} gallery →</Link>
+          {packsOpen && (
+            <Link href={`/games/pack-sim#${set.slug}`} className="chip border border-ink-700 px-3 py-1.5 text-sm transition-colors hover:border-brand-500">
+              Open a virtual {set.name} pack →
+            </Link>
+          )}
           <Link href="/browse" className="chip border border-ink-700 px-3 py-1.5 text-sm transition-colors hover:border-brand-500">All cards →</Link>
           <Link href="/price-guide" className="chip border border-ink-700 px-3 py-1.5 text-sm transition-colors hover:border-brand-500">All Riftbound card prices →</Link>
           <Link href="/sealed" className="chip border border-ink-700 px-3 py-1.5 text-sm transition-colors hover:border-brand-500">Sealed products →</Link>

@@ -31,7 +31,9 @@
 // marked `inferred` and the inference is written out. Nothing here is invented
 // to fill a gap.
 
-/** The canonical citation for everything in this file. */
+import { setByCode, SETS } from "./constants";
+
+/** The canonical citation for everything in this file, except the Legacy change below. */
 export const PACK_SOURCE = {
   title: "Collectability in Riftbound: Origins",
   author: "Nik Davidson, Riftbound game designer",
@@ -58,33 +60,92 @@ export interface PackSlot {
  * retail booster-display packaging — a useful independent check on the article.
  */
 export const PACK_SLOTS: PackSlot[] = [
-  { key: "common", label: "Common", count: 7, sourced: true, note: "Seven common slots — the bulk of the pack." },
-  { key: "uncommon", label: "Uncommon", count: 3, sourced: true, note: "Three uncommon slots. Every Battlefield in Origins sits at uncommon." },
+  { key: "common", label: "Common", count: 7, sourced: true, note: "The bulk of the pack." },
+  { key: "uncommon", label: "Uncommon", count: 3, sourced: true, note: "Until Legacy, this is where most Battlefields come from." },
   {
     key: "rare",
     label: "Rare or better",
     count: 2,
     sourced: true,
-    note: "Two slots that are Rare at minimum. Every Champion Legend is a Rare, so this is where your deck's centrepiece comes from.",
+    note: "Rare at minimum, and an Epic about one pack in four. Until Legacy, this is where Legends come from.",
   },
   {
     key: "foil",
     label: "Foil",
     count: 1,
     sourced: true,
-    note: "A dedicated foil slot — usually a foil common or uncommon, but it can upgrade to Rare or Epic. Rares and Epics are always foil anyway.",
+    note: "Usually a foil common or uncommon, but it can upgrade to Rare or Epic. Rares and Epics are always foil.",
   },
   {
     key: "rune",
     label: "Token / Rune",
     count: 1,
     sourced: true,
-    note: "Occasionally a foil rune, and very rarely a special alt-art basic rune. Worth looking at.",
+    note: "A token or a basic rune: now and then a foil one, very rarely an alternate-art rune.",
   },
 ];
 
 export const CARDS_PER_PACK = PACK_SLOTS.reduce((n, s) => n + s.count, 0); // 14
 export const PACKS_PER_BOX = 24;
+
+// ── The pack from Legacy on (2026-12-22) ─────────────────────────────────────
+// Riot, "Products and Sets into 2027": from Legacy, "we are replacing a Common card slot in booster packs with a slot
+// dedicated to being either a Legend or a Battlefield, at roughly a 50/50 frequency. To be clear, this means Legacy
+// boosters and sets after it will contain 6 Common cards instead of 7." And: "Showcase Legends and Battlefields will
+// still occupy one of the slots for Overnumbers", so the new slot only ever holds an ordinary printing. Nothing else in
+// the pack changes, so a pack is still 14 cards.
+
+/** Where the Legacy change is announced. */
+export const LEGACY_PACK_SOURCE = {
+  title: "Products and Sets into 2027",
+  published: "2026-08-04",
+  url: "https://playriftbound.com/en-us/news/announcements/products-and-sets-into-2027/",
+} as const;
+
+/** The first set whose packs carry the slot. Every set released after it has it too. */
+export const LEGEND_SLOT_FROM = "LGC";
+
+/** Riot: "roughly a 50/50 frequency". The other half are Battlefields. */
+export const LEGEND_SHARE = 0.5;
+
+export const LEGEND_SLOT: PackSlot = {
+  key: "legend",
+  label: "Legend or Battlefield",
+  count: 1,
+  sourced: true,
+  note: "New in Legacy, in place of one Common: a Legend about half the time, a Battlefield the other half.",
+};
+
+/** The slots of a pack from Legacy on: one Common fewer, the Legend-or-Battlefield slot after the Uncommons. */
+export const PACK_SLOTS_FROM_LEGACY: PackSlot[] = PACK_SLOTS.flatMap((s) =>
+  s.key === "common" ? [{ ...s, count: s.count - LEGEND_SLOT.count }] : s.key === "uncommon" ? [s, LEGEND_SLOT] : [s],
+);
+
+/**
+ * Do this set's packs hold the Legend-or-Battlefield slot? By street date, so every set after Legacy has it without an
+ * edit here. A code we don't know, or a set with no date, reads as the older pack.
+ */
+export function hasLegendSlot(setCode: string | null | undefined): boolean {
+  const from = setByCode(LEGEND_SLOT_FROM)?.releasedOn;
+  const own = setCode ? setByCode(setCode)?.releasedOn : undefined;
+  return !!from && !!own && own >= from;
+}
+
+/** The slots of one set's packs. No set given = the pack every set before Legacy has. */
+export function packSlots(setCode?: string | null): PackSlot[] {
+  return hasLegendSlot(setCode) ? PACK_SLOTS_FROM_LEGACY : PACK_SLOTS;
+}
+
+/** How many of one slot a set's pack holds; 0 for a slot it does not have. */
+export function slotCount(key: string, setCode?: string | null): number {
+  return packSlots(setCode).find((s) => s.key === key)?.count ?? 0;
+}
+
+/** The last set whose packs have the older layout, for headings such as "Origins to Radiance". */
+export function lastSetBeforeLegendSlot(): string {
+  const from = SETS.findIndex((s) => s.code === LEGEND_SLOT_FROM);
+  return SETS[from - 1]?.name ?? "";
+}
 
 export interface PullRate {
   key: string;
@@ -146,7 +207,7 @@ export const PULL_RATES: PullRate[] = [
     frequency: "Same odds as a Signature, so ≈1 per 30 boxes",
     onePerPacks: 720,
     sourced: true,
-    note: "One card per set, a tier above the over-numbers (Unleashed: Baron Nashor, 238/219). Only sets that have one can pull it.",
+    note: "One card per set, a tier above the over-numbers (Unleashed: Baron Nashor, 238/219). Only sets that have one can pull it. Radiance's is rarer still, reported at about 1 pack in 4,000.",
   },
 ];
 

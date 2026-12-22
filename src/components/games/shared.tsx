@@ -322,25 +322,27 @@ export function RunRecap({ cards, currency, title = "💸 The cards from this ru
       </div>
       <ul className="divide-y divide-ink-800">
         {rows.map((c) => (
-          <li key={c.id} className="flex items-center gap-3 px-4 py-2 hover:bg-ink-900/50">
+          <li key={c.id} className="flex items-center gap-2 px-3 py-2 hover:bg-ink-900/50 sm:gap-3 sm:px-4">
             <Link href={cardUrl(c)} className="flex min-w-0 flex-1 items-center gap-2.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={c.img} alt={c.name} aria-hidden="true" width={28} height={39} loading="lazy" decoding="async" className="h-10 w-7 shrink-0 rounded-sm object-cover" />
               <span className="min-w-0">
-                <span className="block truncate text-sm font-semibold text-white">{c.name}</span>
+                {/* Whole names: cut to one line, a phone showed about seven letters of each. */}
+                <span className="block text-sm font-semibold leading-snug text-white">{c.name}</span>
                 <span className="block text-[11px] text-slate-500">{c.setCode} · {c.collectorNumber}</span>
               </span>
             </Link>
             <span className="shrink-0 text-sm font-bold text-accent">{formatMoney(c.priceCents, currency)}</span>
             <PriceWatchButton cardId={c.id} />
-            <Link href={cardUrl(c)} className="btn-ghost shrink-0 px-2.5 py-1.5 text-xs">
+            {/* On a phone the card and its name are the link; this button left the name no room. */}
+            <Link href={cardUrl(c)} className="btn-ghost hidden shrink-0 px-2.5 py-1.5 text-xs sm:inline-flex">
               Compare →
             </Link>
           </li>
         ))}
       </ul>
       <div className="border-t border-ink-800 px-4 py-2.5 text-center text-xs text-slate-500">
-        Prices are before postage; Compare opens the card&apos;s full store comparison.{" "}
+        Prices are before postage. Each card opens its full store comparison.{" "}
         <Link href="/movers" className="font-semibold text-brand-400 hover:underline">See this week&apos;s biggest price moves →</Link>
       </div>
     </div>
