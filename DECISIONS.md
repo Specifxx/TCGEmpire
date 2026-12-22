@@ -29476,6 +29476,25 @@ email sign-ups, and add no ad.
 - Read on 5 Jan 2027, phones, against 8 to 21 Dec: sign-ups (`msrp_alert_submit`) and a second page per visit must hold or rise;
   buy clicks on the three pages are the guard. Revert if sign-ups per visitor fall by a fifth.
 
+## 2026-12-22: Visit signals: steps to a buy click, real page speed, searches that find nothing (owner: "collect more data and keep improving")
+
+We counted buy clicks and page views but not where a visit stops, and robots that only load a page hid it. One visit in three now
+sends (`lib/visit-signals.ts`, `components/VisitSignals.tsx`, the same files on DexCompare, MTG Compare, TCG Prices, OP Compare and
+RiftCompare): `visit_step` {k: "<phone|desk>:<landing page>:<step>", w: 3}, each step once a visit (`act` is the first real tap, key,
+scroll or mouse move, so rates are out of people), and `page_speed` {lcp, inp, cls}, bucketed, once a visit for the page it landed on.
+Searches that find nothing reach Vercel on every one of the five, through `missWords`, which sends nothing when the words hold an
+email address or a long number. No id, no URL, nothing kept past the tab, no visible change. RiftCompare reads them once a day into
+the Monday report's "What the data says, what we change" list. Never add a step or page class without keeping every key under 100
+(Vercel answers 100 groups a query; `tests/visit-signals.test.ts`).
+
+The reader is `src/lib/analytics/signals.ts`: 25 queries at most once in 20 hours inside the shared hourly budget
+(`/api/cron/earnings-refresh`), one stored copy plus a buy-rate snapshot a week. Its list is ranked by rule, not by hand: a leak is a
+site 30% behind the other sites for the same device and landing page at p < 0.01; a slow page is past Google's "good" line for one
+visit in four; a search counts from three times a week. It prints on /admin/earnings and in the Monday email, and the ops check
+`analytics:signals` warns when a site stops sending. The weekly loop takes its next fix or A/B test from it.
+Amazon's own figures stop when a country is signed out in the owner's browser, which read as a collapse on 21 Dec: the Monday email now
+names each country read only part of the week, beside our own count of Amazon clicks (`amazonGapLine`).
+
 ## 2026-12-22: No "View deal at <store>" button in the quick view
 
 Bill, 22 Dec, with a screenshot of Dex's Chaos Rising quick view: "we should get rid of the 'view deal at' on all the quickview opens as
@@ -29495,6 +29514,17 @@ serves MTG Compare (`mtgcompare.app/push-feed.json`): topics `restock` (no US st
 `preorders`. Same rules as Dex: opt-in on a click, one a day per subscriber, the first run per topic only seeds. New
 `GET /api/sister-push` answers the PUBLIC key and each site's topics, so a new site needs no Vercel variable and its button stays
 hidden until this service supports it. Dex's trial and its 18 Jan end are unchanged. `tests/web-push.test.ts`.
+
+## 2026-12-22: Pages that hold still, lighter pictures, more life
+
+Owner: "surely opus 5.6 can further help improve other areas of the website", then "easier to use and more inviting and more
+dynamic", with page visitors as the first goal. An audit of Rift, Dex, MTG, TCG Prices and OP (Playwright in Actions, phone at 4x
+CPU slowdown and desktop, axe) set the list. The page body and the pages drawn in the browser keep their height while they load, so
+the footer no longer jumps. The share button says "Share" from the first paint (its "get a deal" label test ended: the longer label
+pushed the price table down on phones; the deal itself stays for everyone). Discord and Telegram buttons, the vote buttons and small
+dots and arrows meet contrast and tap sizes. Riot's 1.1 MB card PNGs load as small WebP in guide pictures, the home page and the
+card page (`webArt`, `lib/card-image-url.ts`), RiftScribe originals as our mirrored copy, and TCGplayer box photos at the size drawn
+(`productThumb`). Share images keep the PNG.
 
 ## 2026-12-22: SEO and AEO audit of every live site: what was fixed here
 
@@ -29559,16 +29589,3 @@ not adding more of them. This is the owner's own exception to the Premium featur
   recorded range, and comparable prices only start on 28 Oct (`methodology-breaks.ts`), so Premium's older history would add nothing.
 - **Read it:** event `target_ask` (set, full, error), and *Premium origins* on 5 and 19 Jan: free accounts with a target (1 of 321 on 22 Dec),
   members active in 30 days (7 of 15).
-
-
-
-## 2026-12-22: Pages that hold still, lighter pictures, more life
-
-Owner: "surely opus 5.6 can further help improve other areas of the website", then "easier to use and more inviting and more
-dynamic", with page visitors as the first goal. An audit of Rift, Dex, MTG, TCG Prices and OP (Playwright in Actions, phone at 4x
-CPU slowdown and desktop, axe) set the list. The page body and the pages drawn in the browser keep their height while they load, so
-the footer no longer jumps. The share button says "Share" from the first paint (its "get a deal" label test ended: the longer label
-pushed the price table down on phones; the deal itself stays for everyone). Discord and Telegram buttons, the vote buttons and small
-dots and arrows meet contrast and tap sizes. Riot's 1.1 MB card PNGs load as small WebP in guide pictures, the home page and the
-card page (`webArt`, `lib/card-image-url.ts`), RiftScribe originals as our mirrored copy, and TCGplayer box photos at the size drawn
-(`productThumb`). Share images keep the PNG.

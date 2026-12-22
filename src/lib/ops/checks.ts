@@ -1249,6 +1249,8 @@ export interface SiteSelfReport {
   earnings?: { key: string; status: "ok" | "not-configured" | "error"; detail?: string }[];
   /** A/B tests whose variant the cut rule says to switch off now (lib/earnings/experiments.ts): ids and percentages. Absent on an older site. */
   abCuts?: string[];
+  /** Visit signals that stopped arriving (lib/analytics/signals.ts signalProblems). Absent on an older site. */
+  signals?: string[];
   /** Vercel Web Analytics API budget (lib/analytics/vercel-budget.ts): this hour's queries and the last 429. Absent on an older site. */
   analytics?: { used: number; budget: number; blockedUntil: string | null; last429At: string | null };
 }
@@ -1352,6 +1354,20 @@ export async function siteSelfChecks(d: OpsDeps): Promise<CheckResult[]> {
           ? `Failing: ${broken.map((e) => `${e.key} (${e.detail ?? "error"})`).join("; ")}.`
           : `All connected sources answer.${off.length ? ` Not set up: ${off.join(", ")}.` : ""}`,
         action: broken.length ? "Open /admin/earnings to see the error, and check that source's API keys in Vercel. Or tell Claude: \"the earnings dashboard has an error\"." : undefined,
+      }),
+    );
+  }
+  // The visit signals behind the weekly "what the data says, what we change" list (2026-12-22): a warning, never an email.
+  if (rep.signals) {
+    const bad = rep.signals;
+    out.push(
+      result(d, {
+        id: "analytics:signals",
+        area: "site",
+        title: "Visit signals (steps, speed, failed searches)",
+        severity: bad.length ? "warn" : "ok",
+        summary: bad.length ? `${bad.join("; ")}.` : "Every site that should send them does.",
+        action: bad.length ? 'Check <VisitSignals> is still in that site\'s layout and that its last release went out. Or tell Claude: "the visit signals stopped".' : undefined,
       }),
     );
   }

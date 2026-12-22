@@ -67,6 +67,10 @@ export interface WeeklyInput {
   experiments?: readonly string[];
   /** Ad placements: views, buy clicks, click rate, the remove rule (lib/earnings/placements.ts placementLines), or empty. */
   placements?: readonly string[];
+  /** What the data says, what we change (lib/analytics/signals.ts signalLines), or empty. */
+  signals?: readonly string[];
+  /** Amazon stores whose own figures stop before this week ended (lib/earnings/amazon.ts amazonGapLine), or null. */
+  amazonGap?: string | null;
   /** Visitors from AI assistants per site, this week vs last (lib/analytics/ai-referrals.ts aiReferralLines), or empty. */
   ai?: readonly string[];
   /** Bing, every site (lib/hq/bing.ts bingLines), or empty. */
@@ -211,7 +215,7 @@ export function buildWeeklyEmail(x: WeeklyInput): { subject: string; html: strin
     const e = hq.rows.reduce((n, r) => n + (r.earned.last7 ?? 0), 0);
     inner += `<tr><td style="${cell}"><strong style="color:#e6ebf2">All sites</strong></td><td style="${num}">–</td><td style="${num}">${esc(money(e))}</td><td style="${num}">${esc(visitorsCell({ visitors: v }))}</td><td style="${num}">${esc(buyCell({ visitors: v, clicks: c }, e))}</td>${x.networks ? `<td style="${num}">–</td>` : ""}<td style="${cell}"></td></tr>`;
   }
-  if (hq.amazon) inner += `<tr><td style="${cell}"><strong style="color:#e6ebf2">Amazon Associates</strong><br/><span style="font-size:11px;color:#6b7585">shared ID, every site</span></td><td style="${num}">–</td><td style="${num}">${esc(money(hq.amazon.earned.last7))}</td>${x.buyClicks ? `<td style="${num}">–</td><td style="${num}">–</td>` : ""}${x.networks ? `<td style="${num}">–</td>` : ""}<td style="${cell}">${esc(amazonLine(hq.amazon))}</td></tr>`;
+  if (hq.amazon) inner += `<tr><td style="${cell}"><strong style="color:#e6ebf2">Amazon Associates</strong><br/><span style="font-size:11px;color:#6b7585">shared ID, every site</span></td><td style="${num}">–</td><td style="${num}">${esc(money(hq.amazon.earned.last7))}</td>${x.buyClicks ? `<td style="${num}">–</td><td style="${num}">–</td>` : ""}${x.networks ? `<td style="${num}">–</td>` : ""}<td style="${cell}">${esc(amazonLine(hq.amazon))}${x.amazonGap ? `<br/><span style="color:#fbbf24">${esc(x.amazonGap)}</span>` : ""}</td></tr>`;
   if (hq.fetchtcg) inner += `<tr><td style="${cell}"><strong style="color:#e6ebf2">Fetch TCG referrals</strong><br/><span style="font-size:11px;color:#6b7585">code BCOMPARE, every site</span></td><td style="${num}">–</td><td style="${num}">${esc(money(hq.fetchtcg.earned.last7))}</td>${x.buyClicks ? `<td style="${num}">–</td><td style="${num}">–</td>` : ""}${x.networks ? `<td style="${num}">–</td>` : ""}<td style="${cell}">${esc(fetchtcgLine(hq.fetchtcg, formatMoney))}</td></tr>`;
   inner += `</table></td></tr>`;
   inner += `<tr><td style="padding:4px 32px;font-size:11px;color:#6b7585">Clicks: Google, this week vs last (✓ met the target: sisters +${GROWTH_TARGETS.sisters.pct}%, RiftCompare hold). Earned: eBay and TCGplayer by tag, Stripe and ads on RiftCompare, AUD incl. pending.${x.buyClicks ? " Visitors: daily visitors summed (Vercel Web Analytics). Buy clicks: visitors leaving for a store, eBay, TCGplayer or Amazon (Vercel buy_click events), and per 100 visitors." : ""}${x.networks ? " To who pays: those clicks to TCGplayer, eBay, Amazon and the stores we joined on Awin, and their share; the rest went to stores that pay us nothing." : ""}${hq.costsConnected ? "" : " Vercel cost per site is not connected yet."}</td></tr>`;
@@ -259,6 +263,11 @@ export function buildWeeklyEmail(x: WeeklyInput): { subject: string; html: strin
     inner += `<tr><td style="${h}">Compare search test (gate 8 Dec)</td></tr>`;
     inner += `<tr><td style="padding:2px 32px;font-size:13px;line-height:1.55;color:#b8c0cc">${searchLines.map((l) => `<div style="margin:3px 0">${esc(l)}</div>`).join("")}</td></tr>`;
   }
+  const signalLns = x.signals ?? [];
+  if (signalLns.length) {
+    inner += `<tr><td style="${h}">What the data says, what we change</td></tr>`;
+    inner += `<tr><td style="padding:2px 32px;font-size:13px;line-height:1.55;color:#b8c0cc">${signalLns.map((l) => `<div style="margin:3px 0${l.startsWith("  ") ? ";padding-left:14px;color:#8d97a8" : ""}">${esc(l.trim())}</div>`).join("")}</td></tr>`;
+  }
   const xpLines = x.experiments ?? [];
   if (xpLines.length) {
     inner += `<tr><td style="${h}">A/B programme: revenue, growth, retention</td></tr>`;
@@ -296,7 +305,7 @@ export function buildWeeklyEmail(x: WeeklyInput): { subject: string; html: strin
       const top = r.health.problems[0];
       return `  ${r.site.label}: ${n(r.clicks.last7)} clicks ${pct(r.clicksPct)}${r.met == null ? "" : r.met ? " ✓" : " ✗"} · ${money(r.earned.last7)}${x.buyClicks ? ` · visitors ${visitorsCell(x.buyClicks.get(r.site.key))} · buy clicks ${buyCell(x.buyClicks.get(r.site.key), r.earned.last7)}` : ""}${x.networks ? ` · to who pays ${paidCell(x.networks.get(r.site.key), x.buyClicks?.get(r.site.key)?.clicks)}` : ""} · [${WORD[r.health.severity]}] ${top ? `${top.name}: ${top.detail}` : r.health.summary}`;
     }),
-    ...(hq.amazon ? [`  Amazon Associates (shared ID, every site): ${money(hq.amazon.earned.last7)} · ${amazonLine(hq.amazon)}`] : []),
+    ...(hq.amazon ? [`  Amazon Associates (shared ID, every site): ${money(hq.amazon.earned.last7)} · ${amazonLine(hq.amazon)}${x.amazonGap ? ` · ${x.amazonGap}` : ""}`] : []),
     ...(hq.fetchtcg ? [`  Fetch TCG referrals (code BCOMPARE, every site): ${money(hq.fetchtcg.earned.last7)} · ${fetchtcgLine(hq.fetchtcg, formatMoney)}`] : []),
     ...(unpaidText.length ? ["", "TOP 10 UNPAID STORES PER SITE", ...unpaidText.map((l) => `  ${l}`)] : []),
     ...(flagged.length ? ["", "RIFTCOMPARE CHECKS FLAGGED", ...flagged.map((r) => `  [${WORD[r.severity]}] ${r.title}: ${r.summary}`)] : []),
@@ -304,6 +313,7 @@ export function buildWeeklyEmail(x: WeeklyInput): { subject: string; html: strin
     ...(submitLines.length ? ["", "BING URL SUBMISSION, SMALL SITES", ...submitLines.map((l) => `  ${l}`)] : []),
     ...(signupLns.length ? ["", "EMAIL SIGN-UPS, SISTER SITES", ...signupLns.map((l) => `  ${l}`)] : []),
     ...(searchLines.length ? ["", "COMPARE SEARCH TEST (GATE 8 DEC)", ...searchLines.map((l) => `  ${l}`)] : []),
+    ...(signalLns.length ? ["", "WHAT THE DATA SAYS, WHAT WE CHANGE", ...signalLns.map((l) => `  ${l}`)] : []),
     ...(xpLines.length ? ["", "A/B PROGRAMME: REVENUE, GROWTH, RETENTION", ...xpLines.map((l) => `  ${l}`)] : []),
     ...(abLines.length ? ["", "A/B TESTS, QUICK VIEW (20 NOV TO 3 DEC)", ...abLines.map((l) => `  ${l}`)] : []),
     "",

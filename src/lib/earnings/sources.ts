@@ -514,6 +514,7 @@ const fetchAmazon: Fetcher = async () => {
     days: mergeDays(amazonDays(rows)),
     tags: amazonTagDays(rows),
     reportedThrough: newest && newest < today ? newest : undefined,
+    throughBy: Object.fromEntries(AMAZON_STORES.filter((s) => through.has(s.currency)).map((s) => [s.label, through.get(s.currency)!])),
     detail: `From uploaded Earnings reports: ${stores.join(", ")}. Ad fees on items shipped, in each store's currency. Upload a newer report any time to bring it up to date.`,
   };
 };

@@ -58,6 +58,7 @@ import { PrivacySettingsLink } from "@/components/PrivacySettingsLink";
 import { ADSENSE_CLIENT_ID, ADSENSE_CONFIGURED, ADSENSE_SERVING } from "@/lib/adsense";
 import NextTopLoader from "nextjs-toploader";
 import { ReturnBeacon } from "@/components/ReturnBeacon";
+import { VisitSignals } from "@/components/VisitSignals";
 import { EbayBtnArm } from "@/components/EbayBtnArm";
 
 // Not needed for the initial paint or SEO: the alert modal only opens in
@@ -696,6 +697,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </PremiumDialogProvider>
         </PremiumProvider>
         <ReturnBeacon />
+        <VisitSignals products={["card", "sealed"]} />
         <DealFinderNameTracker />
         <BxTracker />
       </body>

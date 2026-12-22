@@ -6,6 +6,7 @@ import { storeSearchTest } from "@/lib/earnings/search-test";
 import { storeAbTest } from "@/lib/earnings/ab-test";
 import { storeExperiments } from "@/lib/earnings/experiments";
 import { storePlacements } from "@/lib/earnings/placements";
+import { storeSignals } from "@/lib/analytics/signals";
 import { storeReportedClicks } from "@/lib/earnings/network-clicks";
 import { storeTopClicks } from "@/lib/earnings/top-clicks";
 import { storeProductClicks } from "@/lib/earnings/product-clicks";
@@ -54,6 +55,8 @@ async function handleGET(req: Request) {
   const clicks = due("amazonClicks") ? ran("amazonClicks", await storeAmazonClicks()) : idle;
   const search = due("searchTest") ? ran("searchTest", await storeSearchTest()) : idle;
   const xpRun = due("experiments") ? ran("experiments", await storeExperiments().catch(() => ({ status: "error" as const }))) : idle;
+  // The visit signals (lib/analytics/signals.ts): 25 queries, at most once in 20 hours.
+  const signals = await storeSignals().catch(() => ({ status: "error" as const }));
   await writeStored(LAST_KEY, last);
   const [[sources, costs], ab, topClicks, productClicks, netClicks, place] = await Promise.all([
     apis,
@@ -64,7 +67,7 @@ async function handleGET(req: Request) {
     // The placement table (lib/earnings/placements.ts, boxes and cases plan W1): at most once in 20 hours.
     storePlacements().catch(() => ({ status: "error" as const })),
   ]);
-  const status = [...sources.map((s) => ({ key: s.key, status: s.status })), ...costs.filter((c) => !c.entry).map((c) => ({ key: c.key, status: c.status })), { key: "amazon-clicks", status: clicks.status }, { key: "search-test", status: search.status }, { key: "ab-test", status: ab.status }, { key: "top-clicks", status: topClicks.status }, { key: "product-clicks", status: productClicks.status }, { key: "network-clicks", status: netClicks.status }, { key: "experiments", status: xpRun.status }, { key: "web-analytics", status: analyticsRun.status }, { key: "placements", status: place.status }];
+  const status = [...sources.map((s) => ({ key: s.key, status: s.status })), ...costs.filter((c) => !c.entry).map((c) => ({ key: c.key, status: c.status })), { key: "amazon-clicks", status: clicks.status }, { key: "search-test", status: search.status }, { key: "ab-test", status: ab.status }, { key: "top-clicks", status: topClicks.status }, { key: "product-clicks", status: productClicks.status }, { key: "network-clicks", status: netClicks.status }, { key: "experiments", status: xpRun.status }, { key: "web-analytics", status: analyticsRun.status }, { key: "placements", status: place.status }, { key: "signals", status: signals.status }];
   return NextResponse.json({ ok: status.every((s) => s.status !== "error"), seconds: Math.round((Date.now() - started) / 1000), status });
 }
 
