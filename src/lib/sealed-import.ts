@@ -6,6 +6,7 @@ import { prisma } from "./db";
 import { writeSealedHistoryDay } from "./price-history-store";
 import { sydneyDay, cachedOrDirect } from "./price-history";
 import { CONTENT_TAG } from "./revalidate-content";
+import { closedStoreKeys } from "./closed-shops";
 import { deniedKeys, loadDenylist } from "./denylist";
 import { RETAILER_LIST, type RetailerInfo } from "./retailers";
 import { SEALED_ONLY_SHOPIFY, PRODUCT_PAGE_STORES, FEED_STORES, parseProductPage, productPageReplaceScope, parseSealedFeed, isPurchaseLocked } from "./sealed-stores";
@@ -990,6 +991,7 @@ export async function importSealed(): Promise<number> {
   // registry's Shopify stores; they are just kept out of RETAILERS.
   const allStores = [...RETAILER_LIST, ...SEALED_ONLY_SHOPIFY] as RetailerInfo[];
   const denied = deniedKeys(allStores, await loadDenylist()); // shared scam denylist (price-import purges their rows)
+  const closed = await closedStoreKeys(allStores, "sealed"); // they take no online orders, or post none (lib/closed-shops.ts)
   for (const store of allStores) {
     if (denied.includes(store.key)) continue;
     const cc = store.country ?? "AU";
@@ -1077,7 +1079,7 @@ export async function importSealed(): Promise<number> {
         const avail = priced.filter((v) => v.available);
         // A title that says it can only be bought in the shop is never "in stock" here:
         // the buy button would promise a box nobody can order (US sweep 2026-11-25).
-        const inStock = avail.length > 0 && !isInStoreOnlyTitle(title);
+        const inStock = avail.length > 0 && !isInStoreOnlyTitle(title) && !closed.has(store.key);
         const pool = avail.length > 0 ? avail : priced;
         const type = classifySealed(title);
         const setCode = sealedSetCode(title, type);

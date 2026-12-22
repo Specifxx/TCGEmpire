@@ -30076,3 +30076,25 @@ as well … so everything's like there and like it's graphical."
   English outranks it. An address that ends in "-copy" says nothing: shops copy a listing and retitle it.
 - Only refuses. Over all 5,369 sealed rows of the day it takes out those three and nothing else. Single cards are not touched: of 248,593
   rows one had a foreign address, a graded card that was not the cheapest. `tests/german-box-foreign.test.ts`.
+
+## 2026-12-22: A price at a shop nobody can order from is not a price
+
+Some shops sell only over the counter, or have switched ordering off, while the feed we read still says "in stock". Two of them (Atomili and
+Larry's) set the lowest US price on 255 of our single cards and a third (Evolution) the lowest UK price on 277. Nearly all are commons under 50
+cents; the shop we named was wrong all the same.
+
+- **Once a day `scripts/closed-shops.ts` opens the home page and the shipping policy of every shop on every card and wargame site** (1,658 today)
+  and keeps the ones whose own words say so in one public file on the `closed-shops` branch: 34 today. Rift's two price runs write their rows as sold
+  out (`src/lib/closed-shops.ts`); OP Compare, WargameCompare, TCG Prices, DexCompare and MTG Compare read the same file. It also takes in the two
+  lists DexCompare and MTG Compare make from product pages.
+- **Only the shop's own words count.** Two signs look like proof and are not: a cart that quotes no delivery (three such shops post) and an empty
+  country list in Shopify's `/meta.json` (three more post). A sentence with a "but" ("we do not ship to PO boxes", "pickup only on cases") closes
+  nobody. We printed every near miss of the 1,658 and read them: they are the tests.
+- **A shop may post some things and not others.** Game Grid Lehi posts single cards only and Bulwark Games everything but sealed cards, so an entry can
+  name what is still posted and each price run asks for its own kind.
+- **It undoes itself.** A shop whose sentence is gone is back the next day; one we could not read keeps its entry for 72 hours; a list that cannot be read
+  closes nobody; a day on which too few shops answer, or over 5% are closed, is not published. The ops check is amber when the list is 54 hours old, never
+  red.
+- Nothing here judges a shop: it stays listed, its rows marked sold out. `tests/closed-shops.test.ts`. Undo: drop `closedStoreKeys` from the two imports.
+- The daily count of AI assistants (`scripts/ai-reads.ts`) skipped YGO Compare as a site that only redirects. It has been its own site again since 18
+  December and is counted now.

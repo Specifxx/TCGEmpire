@@ -122,7 +122,7 @@ export function ageDays(rdap, now = Date.now()) {
 
 // ---- network (never throws: anything unreadable is "unknown") ---------------
 
-async function get(url, { timeout = 15_000, redirect = "follow", headers = {} } = {}) {
+export async function get(url, { timeout = 15_000, redirect = "follow", headers = {} } = {}) {
   try {
     const r = await fetch(url, { redirect, signal: AbortSignal.timeout(timeout), headers: { "User-Agent": UA, Accept: "text/html,application/json;q=0.9,*/*;q=0.5", ...headers } });
     const body = await r.text().catch(() => "");
@@ -145,8 +145,9 @@ async function fileText(repo, path) {
   return r.text();
 }
 
+/** Every store host on one site's list: a name in SITES, or a { repo, files } of its own. */
 export async function registryHosts(site) {
-  const { repo, files } = SITES[site];
+  const { repo, files } = typeof site === "string" ? SITES[site] : site;
   const hosts = new Set();
   for (const f of files) {
     if (f.endsWith("/")) {
@@ -293,7 +294,7 @@ export async function hasContactPage(host) {
   return false;
 }
 
-async function pool(items, n, fn) {
+export async function pool(items, n, fn) {
   const res = [];
   let i = 0;
   await Promise.all(

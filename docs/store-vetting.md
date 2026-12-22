@@ -42,6 +42,11 @@ from an Actions runner. The PR description answers each of these:
   of its own (a myshopify.com address). Bot protection is never worked around: a
   store that blocks the check is "unknown", never failed. Trustpilot refuses
   automated checks, so reviews stay a hand check.
+- **Does it take and post orders?** (`scripts/closed-shops.ts`, `closed-shops.yml`, daily 11:41 UTC): reads every card and
+  wargame shop's home page and shipping policy. One whose own words say "in-store pickup only", "we do not ship" or "online
+  ordering is unavailable" goes on one public list (the `closed-shops` branch), and every site's price run writes its rows as
+  sold out until the words are gone. A shop that still posts single cards is closed for the rest only (`src/lib/closed-shops.ts`).
+  It stays listed; nobody is asked to do anything.
 - **Too-cheap prices are dropped at import, on every site** (each site's own rule):
   - RiftCompare: a store single under 25% of TCGplayer's US market (from US$2,
     damaged copies exempt, `lib/price-sanity.ts`); sealed floors (`sealedFloorCents`).

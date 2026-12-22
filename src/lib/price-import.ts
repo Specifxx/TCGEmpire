@@ -9,6 +9,7 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "./db";
 import { writeCardHistoryDay, writeGradedHistoryDay } from "./price-history-store";
 import { gradedSnapshot } from "./graded-history";
+import { closedStoreKeys } from "./closed-shops";
 import { deniedKeys, loadDenylist } from "./denylist";
 import { DECOMMISSIONED_RETAILERS, RETAILER_LIST, RetailerInfo, SINGLES_RETIRED_RETAILERS, STORE_ROWS_MAX_AGE_H } from "./retailers";
 import { offerCurrencyOk, storeCurrency } from "./offer-currency";
@@ -1978,6 +1979,9 @@ export async function importPrices(): Promise<ImportSummary> {
     if (purged.count) console.log(`Purged ${purged.count} card rows from stores now tracked for sealed only (${SINGLES_RETIRED_RETAILERS.join(", ")}).`);
   }
 
+  // Shops whose own pages say they take no online orders or post none (lib/closed-shops.ts): their feeds still say in stock.
+  const closed = await closedStoreKeys(RETAILER_LIST, "singles");
+
   // TCGplayer's US market per card (yesterday's), for the too-cheap guard
   // (lib/price-sanity.ts). Unreadable = no guard this run, never no import.
   const tcgUs = await tcgplayerUsValues().catch(() => new Map<string, number>());
@@ -2048,8 +2052,8 @@ export async function importPrices(): Promise<ImportSummary> {
       const priced = p.variants.filter((v) => parseFloat(v.price) > 0 && !isGradedVariant(v.title));
       if (!priced.length) continue;
       const avail = priced.filter((v) => v.available);
-      const inStock = avail.length > 0;
-      const pool = inStock ? avail : priced;
+      const inStock = avail.length > 0 && !closed.has(store.key);
+      const pool = avail.length > 0 ? avail : priced;
       // Best available CONDITION first (NM over LP over …), then cheapest within that
       // condition — so the price matches the listing's headline, not a played copy.
       const best = pool.reduce((a, b) => {
