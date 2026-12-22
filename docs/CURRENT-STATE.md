@@ -246,6 +246,9 @@ longer lands on its entry.
 - **Premium sets itself up (owner, 2026-12-22):** one tap puts a target on every watched card (Premium; free keeps its one), and
   /dashboard and /premium/welcome offer the paid alerts a member has not switched on. Opt-in only, never on by default.
   [2026-12-22](../DECISIONS.md#2026-12-22-premium-that-sets-itself-up-owner-improve-our-premium-features)
+- **"Found for you" opens a Premium member's dashboard (owner, 2026-12-22):** their watched cards that got cheaper or sit under market, and binder
+  moves, read live per visit; a card page offers a one-tap target right after a watch, inside each account's own limit.
+  [2026-12-22](../DECISIONS.md#2026-12-22-found-for-you-and-the-one-tap-target-after-a-watch-owner-improve-our-premium-features)
 - **30-day money-back guarantee on Premium subscriptions (owner, 2026-12-16):** first monthly or yearly payment, by email, once
   per account, passes excluded; one constant `MONEY_BACK_LINE`. [2026-12-16](../DECISIONS.md#2026-12-16-30-day-money-back-guarantee-instead-of-a-trial)
 - **Partner programme (owner, 2026-12-17):** guide writers and creators send readers to Rift, Dex, MTG, OP and TCG Prices

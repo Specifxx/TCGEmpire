@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { applyBulkTargets, type AlertPricesFor, type BulkTargetDb } from "../src/lib/target-bulk";
+import { applyBulkTargets, applyOneTarget, type AlertPricesFor, type BulkTargetDb } from "../src/lib/target-bulk";
+import type { TargetDb } from "../src/lib/target-alerts";
 import { BULK_TARGET_PCTS, targetUnder } from "../src/lib/target-percent";
 import { alertPairKey, type AlertPrice } from "../src/lib/alert-price";
 import { shouldEmailTarget } from "../src/lib/price-alerts";
@@ -114,4 +115,31 @@ test("the wall is counted under target alerts, and nothing switches on without a
   const read = (p: string) => readFileSync(new URL(`../src/${p}`, import.meta.url), "utf8");
   for (const f of ["components/BulkTargets.tsx", "components/DealAlertOneTap.tsx"]) assert.doesNotMatch(read(f), /useEffect/);
   assert.doesNotMatch(read("components/PremiumSetup.tsx"), /\.(update|create|upsert)/);
+});
+
+test("one card: a percentage under today's price, inside the account's own target limit", async () => {
+  const db = (others: number) => {
+    const writes: { data: Record<string, unknown> }[] = [];
+    return {
+      writes,
+      db: {
+        priceAlert: {
+          count: async () => others,
+          findFirst: async () => ({ targetCents: null }),
+          updateMany: async (a: (typeof writes)[number]) => (writes.push(a), { count: 1 }),
+        },
+      } as unknown as TargetDb,
+    };
+  };
+  const body = { cardId: "c1", market: "US", pct: 10 };
+  const at = prices({ [alertPairKey("US", "c1")]: priced(1000) });
+  const first = db(0);
+  assert.equal((await applyOneTarget(first.db, free, body, at)).body.targetCents, 900);
+  assert.equal(first.writes[0].data.targetCents, 900);
+  const second = db(1);
+  assert.equal((await applyOneTarget(second.db, free, body, at)).status, 402, "a free account's second target");
+  assert.equal(second.writes.length, 0);
+  assert.equal((await applyOneTarget(db(80).db, premium, body, at)).status, 200);
+  assert.equal((await applyOneTarget(db(0).db, free, body, prices({}))).body.code, "no_price");
+  assert.equal((await applyOneTarget(db(0).db, free, { ...body, pct: 60 }, at)).status, 400);
 });

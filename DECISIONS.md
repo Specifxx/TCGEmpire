@@ -29512,3 +29512,19 @@ not adding more of them. This is the owner's own exception to the Premium featur
   one tap each (targets, the daily deals email). Lines go once the alert is on. Nothing is ever on by default (email policy, 21 Dec).
 - **Read it:** re-run *Premium origins* on 5 and 19 Jan: paying members with a target (0 of 15 on 22 Dec) and with a deal alert (0 of 15).
   Taps are the events `bulk_targets` and `deal_alert_tap`. Too few payers for an A/B test, so this is a before and after.
+
+## 2026-12-22: "Found for you" and the one-tap target after a watch (owner: "improve our premium features")
+
+- **"Found for you" (Premium, /dashboard, `lib/member-brief.ts`):** 10 of the 15 paying members watch nothing, so a member's dashboard
+  had nothing on it that Premium had done. It now opens on up to three watched cards at least 5% cheaper than when the member started
+  watching (the alert price, never eBay), up to three watched cards under TCGplayer market, and the binder's biggest 7-day moves.
+  With nothing watched it shows today's biggest gaps in the member's market and says so. Nothing to set up. Reads: one capped select of the member's
+  watches, the alert run's own bounded price read, one three-row name lookup, and the Deal Finder's day-cached ranking. Not cached per
+  user, and only a Premium visit pays for it.
+- **"Also email me when it drops 5, 10, 15 or 20%"** (`TargetAsk.tsx`): drawn on a card page only after a signed-in visitor turns that card's alert
+  on. One of 321 active free accounts had used the free target, because it had to be found on /watching and typed. The write is
+  `applyTargetPrice`'s, so a free account still has one; with it in use, the answer is the existing wall (`gate:target-limit`).
+- **Looked at and left out:** a "good time to buy?" line on card pages. The card page's own prose already says where today's price sits in its
+  recorded range, and comparable prices only start on 28 Oct (`methodology-breaks.ts`), so Premium's older history would add nothing.
+- **Read it:** event `target_ask` (set, full, error), and *Premium origins* on 5 and 19 Jan: free accounts with a target (1 of 321 on 22 Dec),
+  members active in 30 days (7 of 15).

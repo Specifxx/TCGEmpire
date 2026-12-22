@@ -5,6 +5,7 @@ import { alertPairKey, type AlertPrice } from "./alert-price";
 import { ENTRY_TIER_NAME } from "./site";
 import { BULK_TARGET_PCTS, targetUnder } from "./target-percent";
 import { MAX_TARGET_CENTS } from "./target-price";
+import { applyTargetPrice, type TargetDb } from "./target-alerts";
 
 // ONE TAP, A TARGET ON EVERY CARD YOU WATCH (Premium; 2026-12-22, DECISIONS.md
 // "Premium that sets itself up"). On 22 Dec none of the 15 paying members had a
@@ -91,4 +92,35 @@ export async function applyBulkTargets(
     for (const id of ids) set.push({ id, targetCents });
   }
   return { status: 200, body: { ok: true, set, skipped: rows.length - set.length } };
+}
+
+const oneSchema = z.object({
+  cardId: z.string().min(1).max(64),
+  market: z.enum(["AU", "US", "UK", "SG", "CA", "EU"]),
+  pct: z.number().int().refine((n) => (BULK_TARGET_PCTS as readonly number[]).includes(n)),
+});
+
+/**
+ * The same tap for ONE card, straight after its watch was made (components/TargetAsk.tsx): `pct` under today's alert price.
+ * Open to every account, inside its own limit: the write is applyTargetPrice's, so a free account's one target, Plus's 25 and
+ * the ownership check are exactly the typed field's. 409 "no_price" when no store lists the card today.
+ */
+export async function applyOneTarget(
+  db: TargetDb,
+  user: EntitlementUser & { id: string },
+  rawBody: unknown,
+  pricesFor: AlertPricesFor,
+): Promise<{ status: number; body: Record<string, unknown> }> {
+  const parsed = oneSchema.safeParse(rawBody);
+  if (!parsed.success) return { status: 400, body: { error: "Send { cardId, market, pct }." } };
+  const { cardId, market, pct } = parsed.data;
+  let price: AlertPrice | undefined;
+  try {
+    price = (await pricesFor([{ cardId, market }])).get(alertPairKey(market, cardId));
+  } catch {
+    return { status: 503, body: { error: "Couldn't read today's price. Please try again." } };
+  }
+  const targetCents = price?.state === "priced" && price.priceCents != null ? targetUnder(price.priceCents, pct) : null;
+  if (targetCents == null) return { status: 409, body: { error: "No store has a price for this card today, so there is nothing to work from yet.", code: "no_price" } };
+  return applyTargetPrice(db, user, cardId, { market, targetCents });
 }
