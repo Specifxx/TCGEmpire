@@ -29421,7 +29421,7 @@ project's compute size is 0.25 to 2 CU and none ever sleeps, so a free project l
 30 Dec, short of the 1 Jan reset, so one more move is due about 30 Dec. The lasting answers are a smaller fixed compute size, letting
 the database sleep, or the paid plan (owner's call); until one is chosen this is a rotation every eight days.
 
-## 2026-12-22 — Rift quick view holdout (qv0)
+## 2026-12-22: Rift quick view holdout (qv0)
 
 Owner, 22 Dec: "wonder if quick view opens actually something good - what happens if we remove it", then picked "Rift 50/50 test,
 29 Dec-12 Jan" on the decision card. 8-21 Dec: 22% of Rift visitors opened a quick view but only 3% of buy clicks (71 of 2,271) happened
