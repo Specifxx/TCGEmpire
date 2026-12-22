@@ -1,0 +1,53 @@
+name: AI readers (how often assistants open our pages)
+
+# Owner, 22 Dec 2026: "Im starting to realise how important AEO is so we need to focus". Once a day this asks Vercel, for each live
+# site, how many requests each AI assistant and search engine made in the last 24 hours and how many our own firewall refused
+# (scripts/ai-reads.ts, free counts only), and adds the day to ONE public file on the `ai-reads` branch: counts, nothing else. The
+# Monday report and the ops check "AI assistants can open our pages" read it (src/lib/hq/ai-reads.ts).
+on:
+  schedule:
+    # Twice, because GitHub drops scheduled runs: the second does nothing when the first worked.
+    - cron: "23 5 * * *"
+    - cron: "23 17 * * *"
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/ai-reads.yml", "scripts/ai-reads.ts", "src/lib/hq/ai-reads.ts"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-reads
+  cancel-in-progress: false
+
+jobs:
+  count:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # Pinned: the script reads this version's answer.
+      - run: npm i -g vercel@69.7.0
+      - name: Count
+        env:
+          VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+          OUT: /tmp/ai-reads.json
+        run: npx --yes tsx@4 scripts/ai-reads.ts ${{ github.event_name == 'push' && '--now' || '' }}
+      - name: Publish
+        # A push to a claude/ branch is a dry run: it counts and prints, never publishes. An ordinary commit on top of the last one,
+        # never a forced push, so no counted day can be lost.
+        if: github.event_name != 'push'
+        run: |
+          test -s /tmp/ai-reads.json || { echo "Nothing new to publish."; exit 0; }
+          git config user.name "ai-reads"; git config user.email "actions@users.noreply.github.com"
+          if git fetch -q --depth=1 origin ai-reads; then git checkout -q --detach FETCH_HEAD
+          else git checkout -q --orphan ai-reads && git rm -rfq .; fi
+          cp /tmp/ai-reads.json ai-reads.json
+          git add ai-reads.json
+          git commit -qm "AI readers $(date -u +%F)"
+          git push -q origin HEAD:refs/heads/ai-reads

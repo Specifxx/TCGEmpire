@@ -73,6 +73,8 @@ export interface WeeklyInput {
   amazonGap?: string | null;
   /** Visitors from AI assistants per site, this week vs last (lib/analytics/ai-referrals.ts aiReferralLines), or empty. */
   ai?: readonly string[];
+  /** How often AI assistants open our pages, and whom our firewall refused (lib/hq/ai-reads.ts aiReadLines), or empty. */
+  aiReads?: readonly string[];
   /** Bing, every site (lib/hq/bing.ts bingLines), or empty. */
   bing?: readonly string[];
   /** Bing URL submission for the small sites (lib/hq/bing.ts bingSubmitLines), or empty. */
@@ -243,6 +245,11 @@ export function buildWeeklyEmail(x: WeeklyInput): { subject: string; html: strin
     inner += `<tr><td style="${h}">AI answers (ChatGPT, Perplexity, Gemini…), visitors per site this week</td></tr>`;
     inner += `<tr><td style="padding:2px 32px;font-size:13px;line-height:1.55;color:#b8c0cc">${aiLines.map((l) => `<div style="margin:3px 0">${esc(l)}</div>`).join("")}</td></tr>`;
   }
+  const aiReadLns = x.aiReads ?? [];
+  if (aiReadLns.length) {
+    inner += `<tr><td style="${h}">How often AI assistants open our pages, a day</td></tr>`;
+    inner += `<tr><td style="padding:2px 32px;font-size:13px;line-height:1.55;color:#b8c0cc">${aiReadLns.map((l) => `<div style="margin:3px 0">${esc(l)}</div>`).join("")}</td></tr>`;
+  }
   const bingLines = x.bing ?? [];
   if (bingLines.length) {
     inner += `<tr><td style="${h}">Bing, pages indexed per site</td></tr>`;
@@ -309,6 +316,7 @@ export function buildWeeklyEmail(x: WeeklyInput): { subject: string; html: strin
     ...(hq.fetchtcg ? [`  Fetch TCG referrals (code BCOMPARE, every site): ${money(hq.fetchtcg.earned.last7)} · ${fetchtcgLine(hq.fetchtcg, formatMoney)}`] : []),
     ...(unpaidText.length ? ["", "TOP 10 UNPAID STORES PER SITE", ...unpaidText.map((l) => `  ${l}`)] : []),
     ...(flagged.length ? ["", "RIFTCOMPARE CHECKS FLAGGED", ...flagged.map((r) => `  [${WORD[r.severity]}] ${r.title}: ${r.summary}`)] : []),
+    ...(aiReadLns.length ? ["", "HOW OFTEN AI ASSISTANTS OPEN OUR PAGES, A DAY", ...aiReadLns.map((l) => `  ${l}`)] : []),
     ...(bingLines.length ? ["", "BING, PAGES INDEXED PER SITE", ...bingLines.map((l) => `  ${l}`)] : []),
     ...(submitLines.length ? ["", "BING URL SUBMISSION, SMALL SITES", ...submitLines.map((l) => `  ${l}`)] : []),
     ...(signupLns.length ? ["", "EMAIL SIGN-UPS, SISTER SITES", ...signupLns.map((l) => `  ${l}`)] : []),

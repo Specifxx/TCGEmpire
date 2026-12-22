@@ -29852,3 +29852,26 @@ these changes"), rather than waiting for the next scheduled build. This entry is
 From the owner's Reddit feedback brief ("a feedback system and a public changelog"). `/changelog` (noindex, follow, static, a day's
 cache; a new URL, nothing else moved) lists every visible change, newest first, with who asked when visitors did
 (`src/lib/changelog.ts`), linked from /feedback. Add a line with every visible change; never invent one. tests/changelog.test.ts.
+
+## 2026-12-22: How often AI assistants open our pages, counted once a day
+
+Bill: "Im starting to realise how important AEO is so we need to focus" and "we need ai agents to come to our websites first before
+going directly to the merchant". We counted the visitors assistants send us, not how often they open our pages, so a firewall setting
+could turn ChatGPT away for days and nobody would know: on 21 December one turned Grok away from Dex, MTG and TCG Prices for ten hours.
+
+- **`ai-reads.yml`, once a day** (`scripts/ai-reads.ts`): for each live site, Vercel's own count of the last 24 hours' requests by bot and
+  by what our firewall did with them. The day is added to `ai-reads.json` on the `ai-reads` branch: counts only, public, 120 days kept.
+- **The first day (24 hours to 07:00 UTC on 22 December), 17 sites:** ChatGPT opened a page for somebody asking 9,805 times, 5,217 of
+  them on Dex; Claude 2,717, Grok 1,810, Mistral 593. For their indexes: ChatGPT 18,929, Google 10,794, Perplexity 8,765, Bing 7,482.
+  Of these only Grok was refused, 278 times, in the last hours of that setting.
+- **The Monday report** has four lines on it, under the visitors assistants sent. **The ops check "AI assistants can open our pages"** is red
+  when a site turns away most of what ChatGPT, Claude, Perplexity, Google or Bing asks for, because people then stop finding us there. A
+  smaller share, a site ChatGPT stops opening and a counter that stopped are amber, which never mails. The job is not in `JOBS` for the
+  same reason.
+- **Free, and it stays free.** `vercel metrics` counts requests by bot and firewall action for one project and one day at no cost. Status
+  codes, longer ranges and the "AI traffic" figures need Observability Plus, charged by use: never add them without the owner. So a page
+  that errors for assistants is not seen directly; it shows as ChatGPT opening far fewer pages than usual.
+- **Vercel names only a bot it has verified,** so a copycat is not counted. Grok has no name there and is counted by the one it gives itself.
+- **Exa's crawler refused on TCG Prices is not a problem:** the owner blocked it on 22 December for its cost.
+- `tests/ai-reads.test.ts`.
+- **Read** on 5 January, with the visitors each assistant sends: do people follow when an assistant opens more pages?

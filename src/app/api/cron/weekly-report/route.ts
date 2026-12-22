@@ -19,6 +19,7 @@ import { earningsTrend, visitorsWeek } from "@/lib/hq/trends";
 import { buildWeeklyEmail, buyClicksBySite } from "@/lib/hq/weekly-email";
 import { buildScoreboard, focusGoogleClicks } from "@/lib/hq/scoreboard";
 import { bingLines, bingSubmitLines, loadBing, loadBingSubmit } from "@/lib/hq/bing";
+import { aiReadLines, loadAiReads } from "@/lib/hq/ai-reads";
 import { loadBuyClickCounts } from "@/lib/analytics/vercel";
 import { aiReferralLines, loadAiReferrals } from "@/lib/analytics/ai-referrals";
 import { loadNetworkClicks } from "@/lib/analytics/click-networks";
@@ -63,7 +64,7 @@ async function handlePOST(req: Request) {
   const today = dayIn(Date.now());
   const weekFrom = addDays(today, -7);
   const weekTo = addDays(today, -1);
-  const [hq, report, sources, costs, clicks, buy, nets, searchTest, bing, bingSubmit, signups, abTest, reported, xp, ai, place, signals] = await Promise.all([
+  const [hq, report, sources, costs, clicks, buy, nets, searchTest, bing, bingSubmit, signups, abTest, reported, xp, ai, aiReads, place, signals] = await Promise.all([
     loadHq(true),
     getLatestReport(),
     within(loadEarnings(false), 25_000, null),
@@ -79,6 +80,7 @@ async function handlePOST(req: Request) {
     within(loadReportedClicks(), 10_000, null),
     within(loadExperiments(), 10_000, null),
     within(loadAiReferrals(), 30_000, null),
+    within(loadAiReads(), 10_000, []),
     within(loadPlacements(), 10_000, null),
     within(loadSignals(), 10_000, null),
   ]);
@@ -108,7 +110,7 @@ async function handlePOST(req: Request) {
   // against the traffic-first plan's checkpoint. Reddit and Instagram have no source wired yet, so they say so.
   const weekVisitors = buy?.status === "ok" ? visitorsWeek(buy.sites, today).last7 : null;
   const scoreboard = buildScoreboard({ today, visitors: weekVisitors, googleClicks: focusGoogleClicks(hq.rows) });
-  const mail = buildWeeklyEmail({ scoreboard, hq, riftChecks: report?.results ?? [], money, growthText, siteUrl: origin, today, buyClicks: buy?.status === "ok" ? buyClicksBySite(buy.sites, weekFrom, weekTo) : null, trends: sources ? { visitors: visitorsWeek(buy?.status === "ok" ? buy.sites : [], today), earnings: earningsTrend(sources, today) } : null, networks: nets?.status === "ok" ? nets.sites : null, unpaid, search: searchTestInput(searchTest, sources, today), abTests: abTestLines(abTest, today), experiments: experimentLines(xp, today), placements: placementLines(place, today), signals: signalLines(signals), amazonGap: amazonGapLine(sources?.find((s) => s.key === "amazon")?.throughBy, weekTo, nets?.status === "ok" ? [...nets.sites.values()].reduce((a, s) => a + s.amazon, 0) : null), ai: ai?.status === "ok" ? aiReferralLines(ai.sites) : [], bing: bingLines(bing), bingSubmit: bingSubmitLines(bingSubmit), signups: signupLines(signups) });
+  const mail = buildWeeklyEmail({ scoreboard, hq, riftChecks: report?.results ?? [], money, growthText, siteUrl: origin, today, buyClicks: buy?.status === "ok" ? buyClicksBySite(buy.sites, weekFrom, weekTo) : null, trends: sources ? { visitors: visitorsWeek(buy?.status === "ok" ? buy.sites : [], today), earnings: earningsTrend(sources, today) } : null, networks: nets?.status === "ok" ? nets.sites : null, unpaid, search: searchTestInput(searchTest, sources, today), abTests: abTestLines(abTest, today), experiments: experimentLines(xp, today), placements: placementLines(place, today), signals: signalLines(signals), amazonGap: amazonGapLine(sources?.find((s) => s.key === "amazon")?.throughBy, weekTo, nets?.status === "ok" ? [...nets.sites.values()].reduce((a, s) => a + s.amazon, 0) : null), ai: ai?.status === "ok" ? aiReferralLines(ai.sites) : [], aiReads: aiReadLines(aiReads, new Date()), bing: bingLines(bing), bingSubmit: bingSubmitLines(bingSubmit), signups: signupLines(signups) });
 
   const recipients = [...new Set([ownerEmail(), growthReportEmail()])];
   let sent = 0;

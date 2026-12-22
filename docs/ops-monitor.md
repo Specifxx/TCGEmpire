@@ -30,6 +30,7 @@ Emails go to `bill.jyang101@gmail.com` (set `OWNER_ALERT_EMAIL` in Vercel and Gi
 | Email | Resend key accepted · Brevo key accepted |
 | Site & deploys | Five key pages load with prices · latest production build · Discord hub members (status only, target 150 by 14 Dec) · the Discord price bot's endpoint (once set up: it must refuse an unsigned request with 401) · price import, auction sweep, sealed refresh, store health and daily release jobs, and the SEO check that runs against the live site after each production deploy (failed or overdue) · required settings present on the site (including `STRIPE_STORE_PRICE_ID` once any Stores plan exists) · Vercel's **Bot Protection** on Dex, MTG and TCG Prices is on the setting we decided (`src/lib/ops/firewall.ts`; red when it is stricter, because that turns away eBay's notices and AI helpers; put back with the "Firewall settings" job) |
 | Search engines | Bing indexing for the small sites: pages in Bing per site, a refused URL submission or a site not verified in Bing Webmaster (amber; `scripts/bing-submit.ts`) |
+| AI assistants | Whether our own firewall turns them away, per site, from the daily count `ai-reads.yml` leaves on the `ai-reads` branch (`src/lib/hq/ai-reads.ts`): red when a site refuses most of what ChatGPT, Claude, Perplexity, Google or Bing asks for; amber for a smaller share, a site ChatGPT stops opening, or a count over 60 hours old |
 | Inbox | Anything waiting more than two days |
 
 A check that cannot run (a key is not set, an API is unreachable) shows grey and

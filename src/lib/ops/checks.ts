@@ -28,6 +28,7 @@ import { NeonApiError, endpointIdFromUrl, findProjectForEndpoint, projectUsage }
 import { COUNTRIES } from "../country";
 import { STORE_PLAN_LINK_SLA_HOURS, unlinkedTooLong } from "../store-plan";
 import { FIREWALL_WANTED, firewallDrift, readFirewall } from "./firewall";
+import { AI_READS_RAW_URL, judgeReads, parseAiReads } from "../hq/ai-reads";
 
 const iso = (d: OpsDeps) => d.now.toISOString();
 
@@ -1467,6 +1468,36 @@ export async function firewallSettings(d: OpsDeps): Promise<CheckResult> {
 }
 
 /**
+ * Can AI assistants open our pages (DECISIONS.md 2026-12-22 "How often AI assistants open our pages")? ai-reads.yml counts, once a
+ * day, what each assistant and search engine asked every site for and what our own firewall refused. Red when a site turns away most of
+ * what ChatGPT, Claude, Perplexity, Google or Bing asks for: people stop finding us there. A counter that has stopped is only amber, so
+ * ai-reads.yml is not in JOBS, which would mail the owner about it.
+ */
+export async function aiReadersCheck(d: OpsDeps): Promise<CheckResult> {
+  const id = "site:ai-readers";
+  const area: OpsArea = "site";
+  const title = "AI assistants can open our pages";
+  const r = await d.fetch(AI_READS_RAW_URL, { headers: { "User-Agent": "RiftCompareOpsMonitor/1.0" } });
+  if (!r.ok) return unknown(d, id, area, title, `The daily count answered HTTP ${r.status} (the job has not run yet).`);
+  const days = parseAiReads(await r.json());
+  const verdict = judgeReads(days, d.now);
+  if (!verdict) return unknown(d, id, area, title, "The daily count is empty.");
+  if (verdict.severity !== "ok") {
+    return result(d, {
+      id,
+      area,
+      title,
+      severity: verdict.severity,
+      summary: `${verdict.problems.join(". ")}.`,
+      action: 'Tell Claude: "the AI assistants check is flagged". It finds the firewall rule that turned them away, or why the daily count stopped (ai-reads.yml).',
+    });
+  }
+  const last = days[days.length - 1]!;
+  const opened = Object.values(last.sites).reduce((a, bots) => a + (bots["chatgpt-user"]?.[0] ?? 0), 0);
+  return result(d, { id, area, title, severity: "ok", summary: `None that matters was turned away in the day to ${last.to.slice(0, 10)}. ChatGPT opened ${opened.toLocaleString("en-US")} pages for people asking.` });
+}
+
+/**
  * Bing URL submission (DECISIONS.md 2026-11-10 "Bing URL submission"): bing-submit.yml sends the small sites' best URLs
  * to Bing once a day and publishes data/hq/bing-submit.json. This reads that file: pages in Bing per site, and whether
  * any submit failed. A refused submit or a target site missing from (or unverified in) the owner's Bing Webmaster account
@@ -1531,6 +1562,7 @@ export async function runChecks(d: OpsDeps): Promise<CheckResult[]> {
   await add("site:store-votes", "site", "Store thumbs up / down (every site)", () => storeVotes(d));
   await add("site:pull-rates", "site", "Community pull rates", () => pullRates(d));
   await add("site:firewall", "site", "Firewall settings (Dex, MTG, TCG Prices)", () => firewallSettings(d));
+  await add("site:ai-readers", "site", "AI assistants can open our pages", () => aiReadersCheck(d));
   await add("discord:bot", "site", "Discord price bot", () => discordBot(d));
   await add("discord:members", "site", "Discord hub members", () => discordMembers(d));
   await add("partner:dexcompare", "data", "DexCompare store prices (Pokémon)", () => dexcompareIndex(d));
