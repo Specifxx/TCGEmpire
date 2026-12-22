@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { allowedOrigin, corsHeaders, SISTER_ALERT_SITES, sisterSite } from "../src/lib/sister-alerts/sites";
-import { parseFeed, feedIsFresh, resolvePath, type AlertFeed } from "../src/lib/sister-alerts/feed";
+import { parseFeed, feedIsFresh, feedItem, resolvePath, type AlertFeed } from "../src/lib/sister-alerts/feed";
 import { evaluateAlert, MIN_GAP_MS, MAX_AGE_MS, MISSING_TTL_MS, suggestedTarget } from "../src/lib/sister-alerts/evaluate";
 import { buildAlertEmail, buildConfirmEmail, fromFor, listUnsubscribeHeaders, money } from "../src/lib/sister-alerts/email";
 import { pickDeal, runSisterAlerts, runHasSiteFailure } from "../src/lib/sister-alerts/run";
@@ -234,6 +234,30 @@ test("the run sends one email per address and site, stamps only what was sent, a
   const s2 = await runSisterAlerts({ db: broken.db as never, now, fetchFeed: async () => { throw new Error("HTTP 500"); }, send: async () => true });
   assert.ok(runHasSiteFailure(s2));
   assert.equal(broken.updates.length, 0, "a failed feed leaves the alert untouched");
+});
+
+test("an alert set on a page that joined another product's follows it there (2026-12-22)", async () => {
+  const moving = { ...rawFeed, moved: { old1: "a1", a1: "old1", old2: "not-in-the-feed", "bad id": "a1" } };
+  const feed = parseFeed(moving, { key: "mtg" });
+  assert.equal(feedItem(feed, "old1"), feed.items.a1);
+  assert.deepEqual(feed.moved, { old1: "a1" }, "an id with an item of its own, an unknown target and a malformed id are left out");
+  assert.equal(feedItem(feed, "old2"), undefined);
+  assert.equal(parseFeed(rawFeed, { key: "mtg" }).moved, undefined);
+
+  const alert = (id: string, extra: Record<string, unknown>) => ({
+    id, email: "a@example.com", site: "mtg", productId: "old1", region: "US", targetCents: 9500, alsoRestock: false, name: "Foundations Box", path: "/{r}/p/foundations-box",
+    lastPriceCents: 9900, lastNotifiedCents: null, lastNotifiedAt: null, missingSince: null, createdAt: new Date(now.getTime() - DAY), ...extra,
+  });
+  const { db, updates } = fakeDb(
+    [alert("hit", {}), alert("waits", { targetCents: 5000, alsoRestock: true, missingSince: new Date(now.getTime() - DAY) })],
+    [{ email: "a@example.com", token: "tok", confirmedAt: new Date(), createdAt: new Date() }],
+  );
+  const s = await runSisterAlerts({ db: db as never, now, fetchFeed: async (site) => { if (site.key === "mtg") return parseFeed(moving, site); throw new Error("not deployed"); }, send: async () => true });
+  assert.equal(s.fired, 1, "the price is under the first one's target; the second page was gone, not sold out");
+  const hit = updates.find((u) => u.id === "hit")!;
+  assert.equal(hit.data.lastNotifiedCents, 9000);
+  assert.equal(hit.data.path, feed.items.a1!.u, "its link is the page that stays");
+  assert.equal(updates.find((u) => u.id === "waits")!.data.missingSince, null);
 });
 
 test("a confirmation that never left is sent by the daily run, once, and its address is not deleted before it can be clicked", async () => {

@@ -9,7 +9,7 @@ import { getLastEmailError } from "../email";
 import { sendSisterMail } from "./send";
 import { recentlyEmailedAddresses, type AlertBudgetDb } from "../alert-budget";
 import { ALERT_BUDGET_WINDOW_MS, alertDailyBudget } from "../price-alerts";
-import { fetchFeed as realFetchFeed, feedIsFresh, type AlertFeed } from "./feed";
+import { fetchFeed as realFetchFeed, feedIsFresh, feedItem, type AlertFeed } from "./feed";
 import { evaluateAlert, isRestockTarget, UNCONFIRMED_TTL_MS } from "./evaluate";
 import { buildAlertEmail, buildConfirmEmail, buildWeeklyConfirmEmail, fromFor, listUnsubscribeHeaders, type DealPick, type FiredAlert } from "./email";
 import { SISTER_ALERT_SITES, sisterSite, type SisterAlertSite, type SisterRegion } from "./sites";
@@ -130,10 +130,12 @@ export async function runSisterAlerts(deps: RunDeps): Promise<RunSummary> {
   for (const a of alerts) {
     const feed = feeds.get(a.site);
     if (!feed) continue; // feed failed or stale: leave the alert exactly as it was
-    const item = feed.items[a.productId];
+    const item = feedItem(feed, a.productId);
     const region = a.region as SisterRegion;
     const price = item?.p[region] ?? null;
-    const v = evaluateAlert(a, price, now);
+    // On the first check after its page joined another product's, what was missing was the page, not the stock: never a restock email.
+    const joined = item && !feed.items[a.productId] && item.u !== a.path;
+    const v = evaluateAlert(joined ? { ...a, missingSince: null } : a, price, now);
     const meta: Record<string, unknown> = {};
     if (item && (item.n !== a.name || item.u !== a.path)) Object.assign(meta, { name: item.n, path: item.u });
     if (v.kind === "expire") {
