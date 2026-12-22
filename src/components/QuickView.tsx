@@ -18,6 +18,8 @@ import { tcgReferenceRows } from "@/lib/tcg-reference";
 import { TcgMarketPrice } from "./TcgMarketPrice";
 import { CardmarketPrice } from "./CardmarketPrice";
 import { cardHref } from "@/lib/card-url";
+import { qv0Seen, qv0Skips } from "@/lib/qv-holdout";
+import { useRouter } from "next/navigation";
 import { QUANTITY_CAP } from "@/lib/collection-cost";
 import { cardDisplayName, cardSearchName } from "@/lib/card-name";
 import { effectiveShippingCents, shippingPolicyUrl } from "@/lib/retailers";
@@ -94,8 +96,16 @@ export function QuickViewProvider({
   // (via history, no navigation = no slow page load), so users can copy/share it,
   // the browser Back button closes the modal, and visiting that URL directly still
   // renders the full card page.
+  const router = useRouter();
   const open = useCallback((c: CardTileData) => {
     openedAtRef.current = performance.now();
+    // qv0 (lib/qv-holdout-boot.ts, 29 Dec 2026 to 12 Jan 2027): the visit's first tap is counted in both arms; the "off" arm goes to
+    // the card's own page instead of the pop-up.
+    qv0Seen();
+    if (qv0Skips()) {
+      router.push(cardHref(c));
+      return;
+    }
     setCard(c);
     const url = cardHref(c);
     if (typeof window !== "undefined" && window.location.pathname !== url) {
@@ -117,7 +127,7 @@ export function QuickViewProvider({
       collectorNumber: c.collectorNumber,
       imageSrc: cardImageSrc(c),
     });
-  }, []);
+  }, [router]);
 
   const close = useCallback(() => {
     setCard(null);
@@ -141,6 +151,8 @@ export function QuickViewProvider({
       const href = a.getAttribute("href") ?? "";
       const m = /^\/card\/([^/?#]+)\/?$/.exec(href);
       if (!m || window.location.pathname.replace(/\/$/, "") === href.replace(/\/$/, "")) return;
+      // qv0 "off": count the tap, then let the link navigate to the card's page as it would without a quick view.
+      if (qv0Skips()) return void qv0Seen();
       e.preventDefault();
       const at = performance.now();
       setTimeout(() => {
