@@ -46,6 +46,11 @@ export interface NavGroupLink {
    */
   hideInFooter?: boolean;
   /**
+   * The days of the year ("MM-DD", both included, may cross New Year) the phone menu shows this link: Black Friday was still listed
+   * on 22 December. Only the menu's own list reads it; its search, the launcher and the footer keep every link all year.
+   */
+  season?: [from: string, to: string];
+  /**
    * The rel for an `external` link, when it is not the default
    * "noopener noreferrer": a partner link agreed as followed and with the
    * referrer kept is "noopener" (lib/partners.ts).
@@ -67,6 +72,13 @@ export interface NavGroup {
    */
   icon?: NavIconName;
   links: NavGroupLink[];
+}
+
+/** Whether a link is in season on a day ("MM-DD"). A link with no season always is. */
+export function inSeason(link: Pick<NavGroupLink, "season">, monthDay: string): boolean {
+  if (!link.season) return true;
+  const [from, to] = link.season;
+  return from <= to ? monthDay >= from && monthDay <= to : monthDay >= from || monthDay <= to;
 }
 
 export const NAV_GROUPS: NavGroup[] = [
@@ -129,11 +141,11 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/tools/selling-fees", label: "Selling Fee Calc", keywords: ["tcgplayer fees", "ebay fees", "selling fees", "net proceeds", "marketplace commission"] },
       // The seasonal sale pages (moved here from Prices in the 2026-11-09 nav audit: Prices opens on a first visit and is for
       // how to look a card or product up; these are deals).
-      { href: "/black-friday", label: "Black Friday", keywords: ["black friday", "black friday deals", "sale", "discount", "cheap booster box", "christmas", "holiday"] },
-      { href: "/cyber-monday", label: "Cyber Monday", keywords: ["cyber monday", "cyber monday deals", "cyber week", "online sale"] },
-      { href: "/boxing-day", label: "Boxing Day", keywords: ["boxing day", "boxing day sale", "boxing day sales", "boxing day deals", "end of year sale"] },
-      { href: "/january-sales", label: "January sales", keywords: ["january sale", "january sales", "new year sale", "after christmas sale"] },
-      { href: "/lunar-new-year", label: "Lunar New Year", keywords: ["lunar new year", "chinese new year", "cny sale", "lunar new year sale"] },
+      { href: "/black-friday", season: ["11-01", "12-02"], label: "Black Friday", keywords: ["black friday", "black friday deals", "sale", "discount", "cheap booster box", "christmas", "holiday"] },
+      { href: "/cyber-monday", season: ["11-20", "12-04"], label: "Cyber Monday", keywords: ["cyber monday", "cyber monday deals", "cyber week", "online sale"] },
+      { href: "/boxing-day", season: ["12-10", "12-31"], label: "Boxing Day", keywords: ["boxing day", "boxing day sale", "boxing day sales", "boxing day deals", "end of year sale"] },
+      { href: "/january-sales", season: ["12-20", "01-31"], label: "January sales", keywords: ["january sale", "january sales", "new year sale", "after christmas sale"] },
+      { href: "/lunar-new-year", season: ["01-10", "02-20"], label: "Lunar New Year", keywords: ["lunar new year", "chinese new year", "cny sale", "lunar new year sale"] },
       { href: "/tools", label: "All Tools", keywords: ["tools", "calculators", "utilities"] },
     ],
   },

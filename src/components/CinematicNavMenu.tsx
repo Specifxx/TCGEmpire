@@ -6,7 +6,7 @@ import { InstallApp } from "./InstallApp";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMegaMenu } from "./MegaMenuProvider";
-import { NAV_GROUPS, type NavGroupLink } from "./nav-groups";
+import { NAV_GROUPS, inSeason, type NavGroupLink } from "./nav-groups";
 import { searchNav } from "./nav-search";
 import { cardHref } from "@/lib/card-url";
 import { CountrySwitcher } from "./CountrySwitcher";
@@ -155,7 +155,9 @@ export function CinematicNavMenu() {
     };
   }, [filter, open]);
   const sections = useMemo(() => {
-    if (!filtering) return NAV_GROUPS.map((g) => ({ title: g.title, icon: g.icon, links: g.links }));
+    // Drawn on the first open, in the browser, so the visitor's own date is safe here. Typing still finds a page out of season.
+    const today = new Date().toISOString().slice(5, 10);
+    if (!filtering) return NAV_GROUPS.map((g) => ({ title: g.title, icon: g.icon, links: g.links.filter((l) => inSeason(l, today)) }));
     const hits = searchNav(filter);
     const byGroup = new Map<string, typeof hits>();
     for (const h of hits) {
