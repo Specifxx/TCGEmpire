@@ -20,8 +20,8 @@ const API = "https://api.vercel.com";
 const token = process.env.VERCEL_API_TOKEN ?? "";
 const team = process.env.VERCEL_TEAM_ID ?? "";
 
-/** Merged into TCG Prices: every page of theirs is a redirect. */
-const ONLY_REDIRECTS = new Set(["ygo", "bandai", "tcgsdb"]);
+/** Merged into TCG Prices: every page of theirs is a redirect. (YGO Compare was, from 9 to 18 December; it is its own site again.) */
+const ONLY_REDIRECTS = new Set(["bandai", "tcgsdb"]);
 
 async function api<T>(path: string): Promise<T> {
   const res = await fetch(`${API}${path}`, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(20_000) });

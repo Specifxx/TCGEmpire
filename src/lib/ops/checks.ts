@@ -28,6 +28,7 @@ import { NeonApiError, endpointIdFromUrl, findProjectForEndpoint, projectUsage }
 import { COUNTRIES } from "../country";
 import { STORE_PLAN_LINK_SLA_HOURS, unlinkedTooLong } from "../store-plan";
 import { FIREWALL_WANTED, firewallDrift, readFirewall } from "./firewall";
+import { CLOSED_SHOPS_RAW_URL, parseClosedShops } from "../closed-shops";
 import { AI_READS_RAW_URL, judgeReads, parseAiReads } from "../hq/ai-reads";
 
 const iso = (d: OpsDeps) => d.now.toISOString();
@@ -1498,6 +1499,33 @@ export async function aiReadersCheck(d: OpsDeps): Promise<CheckResult> {
 }
 
 /**
+ * The daily list of shops nobody can order from (DECISIONS.md 2026-12-22 "A price at a shop nobody can order from is not a price"):
+ * closed-shops.yml opens every shop's own pages, and each card site's price run writes the listed shops' rows as sold out. Amber from the
+ * second missed day: a shop is forgotten 72 hours after it was last read, and its counter prices would then lead our pages again. Never red.
+ */
+export async function closedShopsCheck(d: OpsDeps): Promise<CheckResult> {
+  const id = "data:closed-shops";
+  const area: OpsArea = "data";
+  const title = "Shops that take no orders (every card site)";
+  const r = await d.fetch(CLOSED_SHOPS_RAW_URL, { headers: { "User-Agent": "RiftCompareOpsMonitor/1.0" } });
+  if (!r.ok) return unknown(d, id, area, title, `The daily list answered HTTP ${r.status} (the job has not run yet).`);
+  const list = parseClosedShops(await r.json());
+  if (!list) return unknown(d, id, area, title, "The daily list is not readable.");
+  const age = hoursSince(new Date(list.at), d.now);
+  if (age > 54) {
+    return result(d, {
+      id,
+      area,
+      title,
+      severity: "warn",
+      summary: `The list is ${Math.round(age)} hours old. At 72 hours, shops that only hand orders over the counter can be shown as the cheapest again.`,
+      action: 'Tell Claude: "the list of shops that take no orders has stopped". It reads the last run of closed-shops.yml.',
+    });
+  }
+  return result(d, { id, area, title, severity: "ok", summary: `${Object.keys(list.shops).length} of ${list.read.toLocaleString("en-US")} shops say on their own pages that they take no online orders, or post none.` });
+}
+
+/**
  * Bing URL submission (DECISIONS.md 2026-11-10 "Bing URL submission"): bing-submit.yml sends the small sites' best URLs
  * to Bing once a day and publishes data/hq/bing-submit.json. This reads that file: pages in Bing per site, and whether
  * any submit failed. A refused submit or a target site missing from (or unverified in) the owner's Bing Webmaster account
@@ -1563,6 +1591,7 @@ export async function runChecks(d: OpsDeps): Promise<CheckResult[]> {
   await add("site:pull-rates", "site", "Community pull rates", () => pullRates(d));
   await add("site:firewall", "site", "Firewall settings (Dex, MTG, TCG Prices)", () => firewallSettings(d));
   await add("site:ai-readers", "site", "AI assistants can open our pages", () => aiReadersCheck(d));
+  await add("data:closed-shops", "data", "Shops that take no orders (every card site)", () => closedShopsCheck(d));
   await add("discord:bot", "site", "Discord price bot", () => discordBot(d));
   await add("discord:members", "site", "Discord hub members", () => discordMembers(d));
   await add("partner:dexcompare", "data", "DexCompare store prices (Pokémon)", () => dexcompareIndex(d));
