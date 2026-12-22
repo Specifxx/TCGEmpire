@@ -29458,3 +29458,14 @@ sites, OP Compare's "bar" smart-ad format and this site's Android test strip. Al
 the rc-db1 lines too). What stays: ads inside the page (price-table rows, the phone TCGplayer row, the quick view strip), the
 bottom nav, sticky buy bars on product pages, the small Feedback buttons, alerts and sign-in a visitor asks for. The giveaway itself
 is unchanged: its page, home strip and footer link still reach it. Turn any of these back on only with the owner.
+
+## 2026-12-22: No "View deal at <store>" button in the quick view
+
+Bill, 22 Dec, with a screenshot of Dex's Chaos Rising quick view: "we should get rid of the 'view deal at' on all the quickview opens as
+that takes up too much space and diverts away from ebay / tcgplayer price rows. Same for all the other sites mtgcompare included".
+
+- The card quick view's headline (`QuickOfferBox`) is text only: lowest item price, store, postage, condition. The button added on
+  20 Dec (placement `quickview_top`) is deleted; that placement gets no more clicks. The comparison under it keeps every button.
+- DexCompare and MTG Compare drop the same button, which was test k1 there. `EXPERIMENTS` k1-go and k1-duo stop on 21 Dec with the new
+  `endedByOwner` note: the numbers still print, and no rule can call a winner or fire a cut on them. "go" led on buy clicks
+  (53% vs 38%, p about 0.008) when he ended it. The other sites' quick views never had such a button (checked 22 Dec).

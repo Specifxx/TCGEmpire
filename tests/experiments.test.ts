@@ -114,8 +114,9 @@ test("a sequential test (q1) calls early from its 3rd full day only at p < 0.005
 });
 
 test("an A/B/C test (k1) is two lines against the same control, each reading only its own arms, at half the p bounds", () => {
-  const go = EXPERIMENTS.find((x) => x.id === "k1-go")!;
-  const duo = EXPERIMENTS.find((x) => x.id === "k1-duo")!;
+  // as it was planned, to 31 Dec: the owner ended k1 on 22 Dec (the test after this one)
+  const planned = (id: string) => ({ ...EXPERIMENTS.find((x) => x.id === id)!, to: "2026-12-31", endedByOwner: undefined });
+  const [go, duo] = [planned("k1-go"), planned("k1-duo")];
   for (const x of [go, duo]) {
     assert.equal(x.kitId, "k1");
     assert.equal(x.compares, 2);
@@ -152,6 +153,19 @@ test("an A/B/C test (k1) is two lines against the same control, each reading onl
   const lines = experimentLines(d, "2026-12-22").join("\n");
   assert.match(lines, /k1-go \(Dex \+ MTG/);
   assert.match(lines, /k1-duo \(Dex \+ MTG/);
+});
+
+test("a test the owner ended (k1, 22 Dec) prints its numbers but is never called or cut, however far apart its arms are", () => {
+  const d = data({ "dex|xp": { "k1:off:seen": 2000, "k1:go:seen": 2000, "k1:duo:seen": 2000, "k1:off:buy": 500, "k1:go:buy": 800, "k1:duo:buy": 200, "k1:off:paid": 300, "k1:go:paid": 300, "k1:duo:paid": 100 } });
+  for (const id of ["k1-go", "k1-duo"]) {
+    const x = EXPERIMENTS.find((e) => e.id === id)!;
+    assert.equal(x.to, "2026-12-21");
+    const r = readExperiment(x, d, "2026-12-22");
+    assert.equal(r.verdict.kind, "no-call", id);
+    assert.match(r.verdict.line, /^ended by the owner/);
+    assert.ok(r.parts.length > 0);
+  }
+  assert.deepEqual(experimentCuts(d, "2026-12-22"), []);
 });
 
 test("a guard goal stops a paid win from shipping when buy clicks fall; uneven arms lead the line with CHECK (Fable audit, 17 Dec)", () => {
