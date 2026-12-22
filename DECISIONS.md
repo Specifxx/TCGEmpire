@@ -29645,6 +29645,22 @@ in October, landing on the pre-order page, the galleries, and the spoiler, Signa
   floor, so the sets guide hid its release dates off the right edge. 27 of 117 such tables now show whole at 390 px; the rest still scroll.
 - **Guard and read.** The pre-order line and the email form stay on the post (the 5 January read of sign-ups per visitor covers it). Read
   again on 19 January: Google clicks a week to the post (52 in the week to 20 December, at position 6 to 8) and phone visitors to it.
+## 2026-12-22: The clean look: one ink, no glow, a menu you can read (Bill: "very clean websites … less like AI slop")
+
+Bill, 22 Dec: "i want these websites to look less like AI slop and more like state of the art with no bugs", "visitor friendly first",
+"apple and google's selling point is that they are clean and easy to understand. We want to be the same". The rules, on DexCompare, MTG
+Compare, TCG Prices and RiftCompare:
+
+- The styles are one block at the end of `globals.css` (`clean-look:start … end`). To undo it, delete the block.
+- Headlines are one ink; labels are words, not small spaced capitals. No glows, rings, dot grids or colour washes behind a page, and no
+  card lifts under the pointer. The brand colour is for what you can press.
+- The menu keeps every link in view (owner's rule); its groups are plain lists under a clear heading, a hairline between them.
+- The header's search has room for its words at 1440 px (it read "Search cards &"). The home shelf sits on the page's own edge, not in a box.
+- On a card page the "cheapest in stock" sentence runs the full width; beside the Watch and Share buttons it broke into eight short lines.
+- The footer no longer advertises RiftboundStocks.com: that site was paused on 18 Dec.
+- Nothing changed in the URLs, titles, headings, prices, ranking, ads or structured data, nor in the palette (test th1 runs to 2 Jan).
+- The approved slogan "Every price. One look." opens the home page's sentence.
+
 ## 2026-12-22: The earnings dashboard switches in the browser, stacked by site
 
 Bill: "the new earnings dashboard takes way too long to load stuff. Also its just one green colour bar chart and I want to see the

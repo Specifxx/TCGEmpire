@@ -154,8 +154,8 @@ export default async function SealedPage({ searchParams }: { searchParams: Seale
           padding tightened, so the first results start on the first screen
           instead of below the hero: a visitor who searched wants matches,
           not the "how to read a tile" copy. */}
-      <section className="card-surface mb-5 overflow-hidden border-l-2 border-brand-500 bg-ink-900">
-        <div className={q ? "px-5 py-4" : "px-6 py-8"}>
+      <section className="card-surface mb-5 overflow-hidden bg-ink-900">
+        <div className={q ? "px-5 py-4" : "px-5 py-5 sm:px-6"}>
           <h1 className="text-2xl font-extrabold text-white">Sealed Products</h1>
           {/* How to read a tile, what MSRP means and the guides (2026-09-26,
               "Blog and tools, joined up"): lib/content/hub-intros.ts. It
@@ -178,7 +178,7 @@ export default async function SealedPage({ searchParams }: { searchParams: Seale
           set", not "NEW": newestReleasedSet() is the newest set however long
           ago it shipped. Brand, not gold: gold marks Premium. */}
       {featuredSet && newest && (
-        <div className="card-surface mb-5 flex flex-wrap items-center gap-3 border-l-2 border-brand-500 bg-ink-900 px-5 py-4">
+        <div className="card-surface mb-5 flex flex-wrap items-center gap-3 bg-ink-900 px-5 py-4">
           <span className="chip bg-brand-500/15 font-semibold text-brand-300">Newest set</span>
           {/* basis-56 (2026-09-23): flex-1 alone is a 0 basis, so this flex-wrap
               row never wrapped and the copy took all the squeeze (72px, 11 lines

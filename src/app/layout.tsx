@@ -638,24 +638,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {" · "}
             <Link href="/our-sites" className="tap-link font-semibold text-brand-400 hover:underline">Our other price comparison sites</Link>
           </nav>
-          {/* Cross-promotion: our other Riftbound side project. Cheeky on purpose —
-              per owner request 2026-08-13. */}
-          <p className="mb-2">
-            Yes, we know Riftbound cards aren&apos;t literally stocks. Try telling
-            that to{" "}
-            {/* tap-link: measured ~15px tall on mobile (a plain inline <a>,
-                min-height doesn't apply without a flex/inline-flex display) —
-                same fix as this row's other plain external links above. */}
-            <a
-              href="https://riftboundstocks.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="tap-link font-semibold text-brand-400 hover:underline"
-            >
-              RiftboundStocks.com
-            </a>
-            , our other site, where we track them like the market&apos;s open anyway.
-          </p>
           <p>
             RiftCompare · Riftbound card database &amp; price comparison for
             Australia, the US, the UK, Singapore, Canada and the EU. Prices are sourced from public store listings and may be out

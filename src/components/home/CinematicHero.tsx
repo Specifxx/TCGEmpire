@@ -125,9 +125,9 @@ export function CinematicHero({
         </h1>
 
         <p className="rb-rise hero-sub mx-auto mt-4 max-w-4xl text-slate-300 sm:mt-5" style={riseAt(1)}>
-          <strong className="block text-lg font-semibold text-white sm:text-xl">Buy Riftbound cards at the best price</strong>
+          <strong className="block text-lg font-semibold text-white sm:text-xl">Every price. One look.</strong>
           <span className="mt-1.5 block text-sm leading-relaxed sm:text-base">
-            Price check any card and find the cheapest place to buy — live Riftbound prices from every {heroAdjective} retailer we track, updated daily.
+            Buy Riftbound cards at the best price. Price check any card and find the cheapest place to buy: live Riftbound prices from every {heroAdjective} retailer we track, updated daily.
           </span>
         </p>
 

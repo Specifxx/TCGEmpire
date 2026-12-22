@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { NAV_GROUPS } from "../src/components/nav-groups";
+import { NAV_GROUPS, inSeason } from "../src/components/nav-groups";
 
 const ROOT = process.cwd();
 const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
@@ -71,4 +71,14 @@ test("the phone menu lists the privacy policy and terms, beside About in Help", 
     // the site map must not print them a second time.
     assert.equal(link.hideInFooter, true, `${href} is hideInFooter`);
   }
+});
+
+test("a sale page is in the menu only in its own season, New Year crossed or not", () => {
+  const link = (href: string) => NAV_GROUPS.flatMap((g) => g.links).find((l) => l.href === href)!;
+  assert.equal(inSeason(link("/black-friday"), "12-22"), false);
+  assert.equal(inSeason(link("/black-friday"), "11-27"), true);
+  assert.equal(inSeason(link("/january-sales"), "12-31"), true);
+  assert.equal(inSeason(link("/january-sales"), "01-15"), true);
+  assert.equal(inSeason(link("/january-sales"), "06-01"), false);
+  assert.equal(inSeason(link("/browse"), "06-01"), true);
 });

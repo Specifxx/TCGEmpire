@@ -2471,10 +2471,6 @@ html[data-sb="buy"] .sb-buy {
 
 /* Shopping refresh: no extra requests or entrance delay. */
 :root { --ce-highlight: rgb(var(--c-brand-400)); }
-:is(#rc-hero .rb-hero-band) {
-  background-image: radial-gradient(ellipse at 92% 8%,color-mix(in srgb,var(--ce-highlight) 12%,transparent),transparent 58%),
-    repeating-radial-gradient(ellipse 400px 320px at 105% 8%,transparent 0 22px,color-mix(in srgb,var(--ce-highlight) 7%,transparent) 23px,transparent 24px 31px) !important;
-}
 :is(.card-surface,.ct-tile) {
   border-radius: 15px !important;
   box-shadow: 0 2px 3px rgb(0 0 0 / .03),0 7px 20px -15px rgb(0 0 0 / .23) !important;
@@ -2621,6 +2617,39 @@ html[data-bxl="1"] .bx-last-slot { display: block; height: 4.5rem; margin-bottom
 .bx-last-go { flex: none; font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
 @media (max-width: 480px) { .bx-last-go { display: none; } }
 
+
+/* clean-look:start ─ Bill, 2026-12-22: "very clean websites … less like AI slop … clean and easy to understand", the bar being Apple and
+   Google; phones first. Colour, spacing and placement only: no URL, heading, price, ranking or ad changes. DECISIONS.md, 2026-12-22. */
+
+/* 1. Labels are words, not small spaced capitals. The headline is one ink; green is for what you can press. */
+#rc-hero h1 .rb-flame-text { color: inherit !important; -webkit-text-fill-color: currentColor; background: none !important; }
+main [class~="uppercase"][class~="tracking-wide"]:not(.btn, .chip, button) { text-transform: none; letter-spacing: 0; font-size: 0.8125rem; }
+
+/* 2. The search: a firm edge, a quiet ring while it has focus. */
+#rc-hero .rb-search-aura .input, #rc-hero .rb-search-aura .input:focus { box-shadow: none !important; }
+#rc-hero .rb-search-aura::before { display: none; }
+#rc-hero .rb-search-aura .input:focus-visible { outline: 2px solid rgb(var(--c-brand-500)) !important; outline-offset: 0 !important; box-shadow: none; }
+
+/* 3. The market picker: one quiet track, the chosen market filled. */
+#rc-hero .hero-markets button[aria-pressed] { border-color: transparent; }
+#rc-hero .hero-markets button[aria-pressed="true"] { background: rgb(var(--c-ink-700)); }
+
+/* 4. Our other sites: one line, starting where the page starts. */
+@media (min-width: 640px) {
+  nav[data-sister-sites] { max-width: none; flex-wrap: nowrap; justify-content: flex-start; padding-inline: 0; }
+}
+
+/* 5. The bar under the header is one line on a phone. */
+@media (max-width: 639px) {
+  [data-offer-bar="event"] > div > a:first-child { min-width: 0; max-width: 100%; }
+  [data-offer-bar="event"] > div > a:first-child > b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8125rem; }
+}
+
+/* 6. Cards sit still under the pointer: the edge darkens, nothing glows. */
+@media (hover:hover) and (pointer:fine) {
+  :is(.card-surface,.ct-tile):hover { border-color: rgb(var(--c-ink-600)) !important; box-shadow: none !important; }
+}
+/* clean-look:end */
 
 /* Keep this block last: anything animated above must be stilled here (tests/design-system.test.ts). */
 @media (prefers-reduced-motion: reduce) {

@@ -70,7 +70,7 @@ test("icons inherit colour and size from the button, so active/hover states reac
   assert.doesNotMatch(src, /<svg[^>]*\swidth=/, "size comes from className, so one icon can't render at a different size");
   // The surfaces that draw one size it and colour it themselves: the menu's group headings and the hero's ways in.
   const menu = read("src/components/CinematicNavMenu.tsx");
-  assert.match(menu, /<NavIcon name=\{sec\.icon\} className="h-3\.5 w-3\.5 text-brand-400" \/>/, "the menu sizes and tints the icon");
+  assert.match(menu, /<NavIcon name=\{sec\.icon\} className="h-\[1\.125rem\] w-\[1\.125rem\] text-slate-400" \/>/, "the menu sizes and tints the icon");
   assert.match(read("src/components/home/CinematicHero.tsx"), /<NavIcon name=\{w\.icon\} className="h-5 w-5" \/>/, "the hero's tiles size theirs");
   assert.match(read("src/app/globals.css"), /\.rb-way svg \{\s*color: rgb\(var\(--c-brand-400\)\);/, "…and the tile's CSS tints it");
 });
