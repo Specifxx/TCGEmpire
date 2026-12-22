@@ -167,6 +167,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // op-meta (owner, 2026-12-21: tournament decks, OpCompare lib/meta-decks.ts): the "This week's tournament decks" strip on /decks
   // and /deck for 80% of browsers vs a 20% holdout (small, the owner dislikes half-and-half; kept so the cut rule can see harm).
   { id: "op-meta", area: "growth", what: 'OP "This week\'s tournament decks" strip on /decks and /deck (on, 80%) vs none (off, 20%)', sites: ["oc"], event: "op_meta", kit: false, arms: ["off", "on"], seen: "seen", goals: ["buy", "paid", "cart"], guard: "paid", from: "2026-12-21", to: "2027-01-17", sequential: true },
+  // RiftCompare's twin (TCGEmpire #902, 2026-12-08, lib/sealed-buy-test.ts): the same event and arms on Rift's sealed pages, where
+  // the Watch button stays in both arms. It was never added here, so nothing read it; added 22 Dec at its planned end.
+  { id: "rc-sealed-buy", area: "growth", what: "Rift sealed page: a large buy button above Watch (buy) vs Watch alone (watch)", sites: ["rc"], event: "sealed_buy", kit: false, arms: ["watch", "buy"], seen: "seen", goals: ["paid", "store"], from: "2026-12-08", to: "2026-12-22" },
   { id: "op-sealed-buy", area: "growth", what: "OP sealed page: a large buy button (buy) vs Watch as the main action (watch)", sites: ["oc"], event: "sealed_buy", kit: false, arms: ["watch", "buy"], seen: "seen", goals: ["paid", "store"], from: "2026-12-15", to: "2026-12-27" },
   // q1 (owner, 2026-12-14: "paid links in the most subtle of areas"; mtgcompare lib/xp.ts, components/QuietLinks.tsx): quiet paid text
   // links on MTG product pages (jump-link chip, Quick facts line, About sentence) vs the holdout. The first sequential test.
