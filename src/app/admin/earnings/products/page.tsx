@@ -25,6 +25,8 @@ export const metadata: Metadata = {
 
 const DISPLAY = ["AUD", "USD"] as const;
 const SITE_URL: Record<ProductSite, string> = { mtg: "https://mtgcompare.app", dex: "https://dexcompare.io" };
+/** Rows a phone shows before the fold. */
+const PHONE_ROWS = 15;
 const th = "px-2 py-2";
 const num = "num px-2 py-1.5 text-right";
 
@@ -83,7 +85,7 @@ export default async function ProductEarningsPage({ searchParams }: { searchPara
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
+    <div className="mx-auto max-w-6xl px-3 pb-10 pt-4 sm:px-4 sm:pt-8">
       <nav className="mb-2 flex items-center gap-1.5 text-xs text-slate-500">
         <Link href={`/admin${keyQ ? `?${keyQ.slice(0, -1)}` : ""}`} className="hover:text-slate-300">
           Admin
@@ -141,7 +143,7 @@ export default async function ProductEarningsPage({ searchParams }: { searchPara
 
       <Status clicks={clicks} fetchedAt={stored?.fetchedAt ?? null} />
 
-      <section className="card-surface mt-4 rounded-2xl border border-ink-700 p-4" data-earnings-by-set>
+      <section className="card-surface mt-3 rounded-2xl border border-ink-700 p-3 sm:mt-4 sm:p-4" data-earnings-by-set>
         <h2 className="text-[11px] font-bold uppercase tracking-widest text-slate-400">By set · {view.sets.length} sets</h2>
         <p className="mt-1 text-xs text-slate-500">
           A product&apos;s set is its set code in {siteLabel}&apos;s catalogue; products without one group by product type. Sales no product matched are grouped by the set their title names, marked &quot;unmatched&quot;.
@@ -149,7 +151,7 @@ export default async function ProductEarningsPage({ searchParams }: { searchPara
         <Table rows={view.sets} first="Set" money={money} site={site} showSet={false} />
       </section>
 
-      <section className="card-surface mt-4 rounded-2xl border border-ink-700 p-4" data-earnings-by-product>
+      <section className="card-surface mt-3 rounded-2xl border border-ink-700 p-3 sm:mt-4 sm:p-4" data-earnings-by-product>
         <h2 className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
           By product · {view.products.length} products{!showAll && view.products.length > products.length ? `, top ${products.length} shown` : ""}
         </h2>
@@ -222,8 +224,39 @@ function Cells({ c, money }: { c: NetCell; money: (n: number) => string }) {
 function Table({ rows, first, money, site, showSet }: { rows: ProductRow[]; first: string; money: (n: number) => string; site: ProductSite; showSet: boolean }) {
   if (!rows.length) return <p className="mt-2 text-sm text-slate-500">Nothing in the last 30 days yet.</p>;
   const dex = site === "dex";
+  const phone = (list: ProductRow[]) => (
+    <ul className="divide-y divide-ink-800">
+      {list.map((r) => (
+        <li key={r.key} className="flex items-start justify-between gap-3 py-2">
+          <span className="min-w-0">
+            {r.slug ? (
+              <a href={`${SITE_URL[site]}/us/p/${r.slug}`} target="_blank" rel="noopener noreferrer" className="line-clamp-2 text-sm text-slate-200 underline decoration-ink-600">
+                {r.name}
+              </a>
+            ) : (
+              <span className="line-clamp-2 text-sm text-slate-400">{r.name}</span>
+            )}
+            <span className="block text-xs text-slate-500">
+              TCGplayer {money(r.tcgplayer.cents)} from {r.tcgplayer.orders}, eBay {money(r.ebay.cents)} from {r.ebay.orders}, {r.allClicks} clicks
+            </span>
+          </span>
+          <span className="num shrink-0 text-sm font-bold text-white">{money(r.tcgplayer.cents + r.ebay.cents)}</span>
+        </li>
+      ))}
+    </ul>
+  );
   return (
-    <div className="mt-2 overflow-x-auto">
+    <>
+    <div className="mt-2 sm:hidden">
+      {phone(rows.slice(0, PHONE_ROWS))}
+      {rows.length > PHONE_ROWS && (
+        <details>
+          <summary className="flex min-h-11 cursor-pointer items-center text-xs font-bold text-slate-400 hover:text-white">{rows.length - PHONE_ROWS} more</summary>
+          {phone(rows.slice(PHONE_ROWS))}
+        </details>
+      )}
+    </div>
+    <div className="mt-2 hidden overflow-x-auto sm:block">
       <table className="w-full min-w-[980px] text-sm">
         <thead>
           <tr className="text-left text-[11px] uppercase tracking-wider text-slate-500">
@@ -284,5 +317,6 @@ function Table({ rows, first, money, site, showSet }: { rows: ProductRow[]; firs
         </tbody>
       </table>
     </div>
+    </>
   );
 }
