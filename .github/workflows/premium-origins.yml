@@ -29,7 +29,7 @@ jobs:
       - run: npx prisma generate
       - name: Read
         env:
-          DATABASE_URL: ${{ secrets.RM12 || vars.RM12 }}
+          DATABASE_URL: ${{ secrets.RM11 || vars.RM11 }}
           STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
           DAYS: ${{ inputs.days || '60' }}
         run: npx tsx scripts/premium-origins.ts | tee -a "$GITHUB_STEP_SUMMARY"

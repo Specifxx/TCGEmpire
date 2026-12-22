@@ -170,8 +170,8 @@ test("the admin pages are admin-only and degrade to 'nothing yet' instead of fai
 
 test("the monitor workflow runs on the live database, every few hours, and digests on Sundays", () => {
   const wf = read(".github/workflows/ops-monitor.yml");
-  assert.match(wf, /DATABASE_URL: \$\{\{ secrets\.RM12 \|\| vars\.RM12 \}\}/, "tests/db-chain.test.ts keeps this on the chain head");
-  assert.match(wf, /DB_SOURCE_NAME: \$\{\{ \(secrets\.RM12 \|\| vars\.RM12\) && 'RM12' \|\| 'UNSET' \}\}/);
+  assert.match(wf, /DATABASE_URL: \$\{\{ secrets\.RM11 \|\| vars\.RM11 \}\}/, "tests/db-chain.test.ts keeps this on the chain head");
+  assert.match(wf, /DB_SOURCE_NAME: \$\{\{ \(secrets\.RM11 \|\| vars\.RM11\) && 'RM11' \|\| 'UNSET' \}\}/);
   // Asked hourly, run about every three hours: GitHub drops many scheduled runs (2026-11-02, 10-hour gap).
   assert.match(wf, /cron: "17 \* \* \* \*"/);
   // Even hourly got one or two runs a day (13 Dec, 9 hours silent): chained jobs that run all day knock too, through the same gate.

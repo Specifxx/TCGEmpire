@@ -29412,6 +29412,14 @@ when `budgetLeft()` is under its estimate (about 170 queries), and `mergeTopClic
 empty or fell back to views after a refused click query; a refresh that had to keep old rows retries in 2.5 hours, not 20
 (tests/earnings-top-items.test.ts).
 
+## 2026-12-22: RM12 to RM11: the second compute rotation in a week
+
+RM12 went live on 14 Dec 23:09 UTC and had used 82.9 of its 100 free compute hours by 21 Dec 22:05 UTC (awake all 165.6 hours,
+about 12 a day; transfer 1.28 of 5 GB, so the transfer cuts of 11 and 13 Dec hold). It would have stopped about 23 Dec 08:00 UTC.
+RM11 (last live 6 to 16 Nov, nothing used this month, behind RM12 on every table) is the target; RM12 is the rollback. Every
+project's compute size is 0.25 to 2 CU and none ever sleeps, so a free project lasts just over eight days: RM11 runs to about
+30 Dec, short of the 1 Jan reset, so one more move is due about 30 Dec. The lasting answers are a smaller fixed compute size, letting
+the database sleep, or the paid plan (owner's call); until one is chosen this is a rotation every eight days.
 ## 2026-12-22 — Member email cut by about 95%: only what people asked for or need
 
 Bill, 21 Dec (after a member asked to delete their account following the 17 Dec Christmas email): "We might be sending too many emails
