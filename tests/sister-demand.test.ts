@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { aggregate, SITES } from "../scripts/sister-demand-export.mjs";
+import { HQ_SITES, normaliseHost, repoPath } from "../src/lib/hq/sites";
 
 test("page rows fold into one entry per path, with an impression-weighted position", () => {
   const out: Record<string, number[]> = aggregate([
@@ -23,4 +24,18 @@ test("writes only aggregate page numbers, only to the demand branch, and is watc
   assert.doesNotMatch(src, /dimensions: \[[^\]]*"query"/, "never exports search queries");
   for (const s of SITES) assert.match(s.repo, /^Specifxx\//);
   assert.match(readFileSync("src/lib/ops/checks.ts", "utf8"), /file: "sister-demand\.yml"/);
+});
+
+test("a site's demand is read for the address it is on now", () => {
+  // DexCompare moved to dexcompare.io on 2026-11-17 and its file kept coming from dexcompare.app until 2026-12-22: nine pages and no
+  // product, so the site took down product pages that Google was showing people.
+  let checked = 0;
+  for (const s of SITES) {
+    const site = HQ_SITES.find((x) => repoPath(x).toLowerCase() === s.repo.toLowerCase());
+    if (!site) continue; // paused sites have no row
+    checked++;
+    assert.equal(normaliseHost(s.property), site.host, `${s.site}: property`);
+    assert.equal(normaliseHost(s.alt), site.host, `${s.site}: fallback property`);
+  }
+  assert.ok(checked >= 10, `only ${checked} sites checked`);
 });

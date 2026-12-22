@@ -23,7 +23,8 @@ export const SITES = [
   { site: "compareempire", property: "sc-domain:compareempire.com", alt: "https://www.compareempire.com/", repo: "Specifxx/compareempiretake2", required: true },
   { site: "opcompare", property: "sc-domain:opcompare.app", alt: "https://opcompare.app/", repo: "Specifxx/OpCompare" },
   { site: "mtgcompare", property: "sc-domain:mtgcompare.app", alt: "https://mtgcompare.app/", repo: "Specifxx/mtgcompare" },
-  { site: "dexcompare", property: "sc-domain:dexcompare.app", alt: "https://dexcompare.app/", repo: "Specifxx/CompareEmpire" },
+  // Moved from dexcompare.app on 2026-11-17. Until 2026-12-22 this still read the old property: nine pages, no product.
+  { site: "dexcompare", property: "sc-domain:dexcompare.io", alt: "https://www.dexcompare.io/", repo: "Specifxx/CompareEmpire" },
   { site: "gundamcompare", property: "sc-domain:gundamcompare.com", alt: "https://gundamcompare.com/", repo: "Specifxx/GundamCompare" },
   { site: "lorcanacompare", property: "sc-domain:lorcanacompare.com", alt: "https://lorcanacompare.com/", repo: "Specifxx/lorcanacompare" },
   { site: "ygocompare", property: "sc-domain:ygocompare.com", alt: "https://ygocompare.com/", repo: "Specifxx/ygocompare" },
