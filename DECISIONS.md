@@ -29420,3 +29420,14 @@ RM11 (last live 6 to 16 Nov, nothing used this month, behind RM12 on every table
 project's compute size is 0.25 to 2 CU and none ever sleeps, so a free project lasts just over eight days: RM11 runs to about
 30 Dec, short of the 1 Jan reset, so one more move is due about 30 Dec. The lasting answers are a smaller fixed compute size, letting
 the database sleep, or the paid plan (owner's call); until one is chosen this is a rotation every eight days.
+
+## 2026-12-22 — Rift quick view holdout (qv0)
+
+Owner, 22 Dec: "wonder if quick view opens actually something good - what happens if we remove it", then picked "Rift 50/50 test,
+29 Dec-12 Jan" on the decision card. 8-21 Dec: 22% of Rift visitors opened a quick view but only 3% of buy clicks (71 of 2,271) happened
+inside one; on DexCompare, MTG Compare and TCG Prices the quick view carries 31-44% of buy clicks and 54-72% of TCGplayer earnings, so
+they are not tested. Removing it changes nothing for SEO (every tile is a real link; the pop-up shows the product's own URL).
+`lib/qv-holdout-boot.ts`: one coin per browser, "on" (control, today) or "off" (a tap goes straight to the card or sealed page). Seen is
+the visit's first tap in either arm, counted before the arms differ; buy/paid/tcg are the rest of the visit wherever they happen, so
+the read is whole-visit. Reader line rc-qv0; the cut rule applies from day 2. 29 Dec 2026 to 12 Jan 2027. Rift's other tests (cb1, bb1,
+rc-tg1) end 1 Jan and overlap only by coin, independently.

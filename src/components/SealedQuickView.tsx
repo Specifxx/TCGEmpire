@@ -30,6 +30,8 @@ import { AmazonLiveSlot } from "./AmazonLiveSlot";
 import { AmazonCheckRow } from "./AmazonCheckRow";
 import { AmazonAccessories } from "./AmazonAccessories";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { qv0Seen, qv0Skips } from "@/lib/qv-holdout";
 import { TcgSaleChip } from "@/components/TcgSaleChip";
 import { applyFilter, folds, openRange } from "@/lib/row-filter";
 import { RowFold, RowTools, useAnchor, useRowFilter } from "./RowFilter";
@@ -62,12 +64,19 @@ export function SealedQuickViewProvider({ children }: { children: React.ReactNod
   if (state) lastStateRef.current = state;
   const displayState = state ?? lastStateRef.current;
 
+  const router = useRouter();
   const open = useCallback((group: SealedGroup, currency: string) => {
+    // qv0 (lib/qv-holdout-boot.ts): counted in both arms; the "off" arm goes to the product's own page instead of the pop-up.
+    qv0Seen();
+    if (qv0Skips()) {
+      router.push(sealedPath(group.groupKey));
+      return;
+    }
     setState({ group, currency });
     // Sealed twin of QuickView's quickview_open — same event name, so the two
     // surfaces roll up into one engagement metric rather than splitting it.
     trackEvent("quickview_open", { card: group.groupKey });
-  }, []);
+  }, [router]);
   const close = useCallback(() => setState(null), []);
 
   return (

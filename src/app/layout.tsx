@@ -16,6 +16,7 @@ import { THEME_BOOT_SCRIPT } from "@/lib/theme-shared";
 import { CHRISTMAS_FESTIVE_LAYER, SEASON_BOOT_SCRIPT } from "@/lib/season";
 import { F1_BOOT_SCRIPT } from "@/lib/fold-test-boot";
 import { TG1_BOOT_SCRIPT } from "@/lib/tcg-glow-boot";
+import { QV0_BOOT_SCRIPT } from "@/lib/qv-holdout-boot";
 import { HB1_BOOT_SCRIPT } from "@/lib/home-box-boot";
 import { CB1_BOOT_SCRIPT } from "@/lib/card-box-boot";
 import { BB1_BOOT_SCRIPT } from "@/lib/browse-box-boot";
@@ -400,6 +401,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: F1_BOOT_SCRIPT }} />
         {/* tg1, the TCGplayer row glow A/B (lib/tcg-glow.ts, 19 Dec 2026 to 2 Jan 2027): data-tg1 on <html> before first paint. */}
         <script dangerouslySetInnerHTML={{ __html: TG1_BOOT_SCRIPT }} />
+        {/* qv0, the quick view holdout (lib/qv-holdout-boot.ts, 29 Dec 2026 to 12 Jan 2027): data-qv0 on <html>. */}
+        <script dangerouslySetInnerHTML={{ __html: QV0_BOOT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: HB1_BOOT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: CB1_BOOT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: BB1_BOOT_SCRIPT }} />
