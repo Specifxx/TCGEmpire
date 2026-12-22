@@ -93,7 +93,7 @@ test("only hand-entered Vercel invoices give way to the billing API, never domai
 });
 
 test("the By site table carries each site's all-time earned and net beside the range (owner, 2026-11-03)", () => {
-  const page = readFileSync(new URL("../src/app/admin/earnings/page.tsx", import.meta.url), "utf8");
+  const page = readFileSync(new URL("../src/components/admin/earnings/SitesView.tsx", import.meta.url), "utf8");
   assert.match(page, /const ledgerAll = siteLedger\(sources, vercelCost\?\.projects \?\? \[\], otherCostDays, EARNINGS_SINCE, today, display\);/);
   assert.match(page, /All-time net<\/th>/);
   assert.match(page, /data-all-time-total/);

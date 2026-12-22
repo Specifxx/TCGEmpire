@@ -29508,3 +29508,19 @@ than affiliate link clicks". A crawl of up to 900 URLs a site plus Search Consol
 - Two dead links in articles (the K'Sante champion page and a retired store).
 - The live-price sister sites (Gundam, Lorcana, Cyberpunk, MTG, Dex) answered HTTP 500 to the first request after a static page or
   sitemap expired; the cause and the fix are in their own DECISIONS.md.
+## 2026-12-22: The earnings dashboard opens on one phone-sized overview
+
+Bill: "tidy up our earnings dashboard and make it better especially one phone". On a 390 px phone the page was over 20,000 px tall and
+1.1 MB, amounts ran out of their tiles and most tables needed a side-scroll.
+
+- Five views on `?view=` (`lib/earnings/overview.ts`), each loading only what it shows: Overview, Sites, Selling, Clicks, Setup.
+  The overview is the headline (today, 7 and 30 days, 30-day profit), what is late or failing, the next checkpoint, one chart, the
+  sources, costs and the top sites. The gate is unchanged and runs before any view.
+- **Changes compare settled days only.** The networks report up to two days late, so today and the two days before are left out of
+  every percentage and of the pace (the settled week scaled to 30 days); on the chart those columns are pale.
+- **A missing read is said beside the numbers.** A failing source, a stored read past its time, or an Amazon store whose figures stopped
+  more than three days ago (Chrome signed out) is a line under the headline, so a low figure is not taken for a bad day.
+- **Checkpoint amounts are private.** The repository is public, so they are one OpsSnapshot row (`earnings:targets`) set on Setup or by
+  `POST /api/admin/earnings/targets`, admin only.
+- Tables became name-and-amount rows on a phone; the few that stay wide pin their first column. The Chrome reads now find the
+  "Amazon figures" box at `/admin/earnings?view=setup`.

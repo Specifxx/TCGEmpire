@@ -125,7 +125,7 @@ test("the upload route is admin-only, replaces its store's range, and the table 
   assert.match(route, /if \(!form \|\| !\(await allowed\(form\.get\("key"\)\)\)\) return NextResponse\.json\(\{ error: "Not allowed" \}, \{ status: 403 \}\);/);
   assert.match(route, /if \(!\(await allowed\(body\?\.key\)\)\) return NextResponse\.json\(\{ error: "Not allowed" \}, \{ status: 403 \}\);/);
   assert.match(route, /deleteMany\(\{ where: \{ source: "amazon", currency: store\.currency, day: \{ gte: from, lte: to \} \} \}\)/);
-  const page = readFileSync(new URL("../src/app/admin/earnings/page.tsx", import.meta.url), "utf8");
+  const page = readFileSync(new URL("../src/components/admin/earnings/SetupView.tsx", import.meta.url), "utf8");
   assert.match(page, /where: \{ source: "mediavine" \}/, "Amazon's rows don't flood the Mediavine list");
 });
 
