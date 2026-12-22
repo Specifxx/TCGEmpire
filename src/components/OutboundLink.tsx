@@ -30,6 +30,7 @@ import { db1Click } from "@/lib/db1";
 import { dfn1Buy } from "@/lib/deal-finder-name";
 import { bxClick } from "@/lib/bx";
 import { tierName } from "@/lib/sealed-rank";
+import { visitStep } from "@/lib/visit-signals";
 
 // An outbound "buy" link. It fires a click beacon to /api/click, which adds one
 // to a per-day, per-network Counter row (2026-10-27, "Click counts by day" in
@@ -217,6 +218,7 @@ export function OutboundLink({
     | "ebay_carousel"
     | "ebay_graded"
     | "preorder_cta_ebay"
+    | "preorder_cta_box" // the Legacy banner's cheapest open box (components/LegacyPreorderCtaView.tsx, 2026-12-22)
     | "cheapest_ebay"
     | "search_box"
     | "card_top_buy"
@@ -290,6 +292,8 @@ export function OutboundLink({
     const placeEl = e.currentTarget.closest<HTMLElement>("[data-place], [data-ad]");
     const placement = placeEl?.dataset.place || placeEl?.dataset.ad || undefined;
     bxClick(trackEvent, { paid: isPaidLink(href), sealed: kind === "sealed", tier: sealedTier });
+    visitStep("buy");
+    if (isPaidLink(href)) visitStep("paid");
     trackEvent("buy_click", { sealed_tier: sealedTier, placement, tko_arm: tkoArmNow() || undefined, f1_arm: f1ArmNow() || undefined, dock_arm: dockArmNow(), ad_look: adLookNow(), cart_arm: cartArmNow(), top_arm: topArmNow(), ebay_btn: ebayBtnNow(), ebay_pop: ebayPopNow(),
       link_type: checkout ? "checkout" : "product",
       retailer,

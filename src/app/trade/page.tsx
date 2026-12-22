@@ -4,7 +4,7 @@ import { TradeCalculator } from "@/components/TradeCalculator";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedGuides } from "@/components/RelatedGuides";
 import { guidesForTool } from "@/lib/content/tool-guides";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { ldJson, webApplication } from "@/lib/jsonld";
 
 // 2026-09-27: the title was "Trade Calculator — Compare Riftbound card trade
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: pageAlternates("/trade"),
-  openGraph: pageOpenGraph({ title: `${TITLE} — RiftCompare`, description: DESCRIPTION, url: "/trade" }),
+  openGraph: siteOpenGraph({ title: `${TITLE} — RiftCompare`, description: DESCRIPTION, url: "/trade" }),
 };
 
 // Static shell; the calculator itself is client-side (reads the country cookie via

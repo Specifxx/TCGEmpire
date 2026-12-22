@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CONTACT_EMAIL, SITE_NAME, tierMonthlyAmount } from "@/lib/site";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { HubFaq } from "@/components/HubFaq";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CreatorCodeApplyForm } from "@/components/creators/CreatorCodeApplyForm";
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title: "Riftbound Creator Codes: Earn 20% With RiftCompare",
   description: `Make Riftbound content? Get your own RiftCompare code. Your audience gets ${AFFILIATE_PERCENT_OFF}% off Premium, and you earn ${AFFILIATE_COMMISSION_PERCENT}% of every payment they make.`,
   alternates: pageAlternates("/creators/apply"),
-  openGraph: pageOpenGraph({
+  openGraph: siteOpenGraph({
     title: "Riftbound creator codes on RiftCompare",
     description: `Your audience gets ${AFFILIATE_PERCENT_OFF}% off Premium. You earn ${AFFILIATE_COMMISSION_PERCENT}% of every payment.`,
     url: "/creators/apply",

@@ -119,5 +119,5 @@ test("the preload resolves to the same file <picture> picks", () => {
   assert.match(src, /imageSrcSet: webpSrcSet,\s*\n\s*imageSizes: sizes,/);
   // …and the no-manifest case preloads the img's own src, which is what a bare
   // <img> with no <source> actually fetches.
-  assert.match(src, /ReactDOM\.preload\(src, \{ as: "image", fetchPriority: "high" \}\);/);
+  assert.match(src, /ReactDOM\.preload\(imgSrc, \{ as: "image", fetchPriority: "high", \.\.\.\(thumbSrcSet \? \{ imageSrcSet: thumbSrcSet, imageSizes: imgSizes \} : \{\}\) \}\);/);
 });

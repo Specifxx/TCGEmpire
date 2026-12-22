@@ -29458,3 +29458,159 @@ sites, OP Compare's "bar" smart-ad format and this site's Android test strip. Al
 the rc-db1 lines too). What stays: ads inside the page (price-table rows, the phone TCGplayer row, the quick view strip), the
 bottom nav, sticky buy bars on product pages, the small Feedback buttons, alerts and sign-in a visitor asks for. The giveaway itself
 is unchanged: its page, home strip and footer link still reach it. Turn any of these back on only with the owner.
+
+## 2026-12-22 — Legacy landing pages answer the visit on the first screen (visitors first, buy clicks as the guard)
+
+Asked for more buy clicks, then the same day the owner set the order: "we now want to maximise page visitors for all our websites
+rather than affiliate link clicks - that is #1 priority". So a change to a landing page has to serve the person who landed, keep the
+email sign-ups, and add no ad.
+
+- Phones, 8 to 21 Dec (visitors, then visitors who clicked a store): /legacy-preorders 472 and 96 (343 from Reddit, 59), /sets/legacy
+  119 and 0, the Legacy spoilers post 136 and 0. The first price a visitor could act on was 1,617 px, 7,264 px and further down.
+- /legacy-preorders opens with the cheapest open booster box, its store and a button (541 px), a two-line intro (the row order is
+  still stated above the table), three small figures, then the same "in stock under MSRP" email form, then the table.
+- `LegacyPreorderCta` (every Legacy post, now /sets/legacy too, above the reveal gallery) names the store and links it, beside the
+  comparison link. Offers and tagged links are built on the server (`getSetBoxOffers`); surface `preorder_cta_box`.
+- The US buy row (`us_row` test) no longer shows, or counts, on Legacy posts before release: it put a Radiance box above the Legacy one.
+- Not done on purpose: moving the price-drop alert below the prices in the quick view. It is a return-visit lever.
+- Read on 5 Jan 2027, phones, against 8 to 21 Dec: sign-ups (`msrp_alert_submit`) and a second page per visit must hold or rise;
+  buy clicks on the three pages are the guard. Revert if sign-ups per visitor fall by a fifth.
+
+## 2026-12-22: Visit signals: steps to a buy click, real page speed, searches that find nothing (owner: "collect more data and keep improving")
+
+We counted buy clicks and page views but not where a visit stops, and robots that only load a page hid it. One visit in three now
+sends (`lib/visit-signals.ts`, `components/VisitSignals.tsx`, the same files on DexCompare, MTG Compare, TCG Prices, OP Compare and
+RiftCompare): `visit_step` {k: "<phone|desk>:<landing page>:<step>", w: 3}, each step once a visit (`act` is the first real tap, key,
+scroll or mouse move, so rates are out of people), and `page_speed` {lcp, inp, cls}, bucketed, once a visit for the page it landed on.
+Searches that find nothing reach Vercel on every one of the five, through `missWords`, which sends nothing when the words hold an
+email address or a long number. No id, no URL, nothing kept past the tab, no visible change. RiftCompare reads them once a day into
+the Monday report's "What the data says, what we change" list. Never add a step or page class without keeping every key under 100
+(Vercel answers 100 groups a query; `tests/visit-signals.test.ts`).
+
+The reader is `src/lib/analytics/signals.ts`: 25 queries at most once in 20 hours inside the shared hourly budget
+(`/api/cron/earnings-refresh`), one stored copy plus a buy-rate snapshot a week. Its list is ranked by rule, not by hand: a leak is a
+site 30% behind the other sites for the same device and landing page at p < 0.01; a slow page is past Google's "good" line for one
+visit in four; a search counts from three times a week. It prints on /admin/earnings and in the Monday email, and the ops check
+`analytics:signals` warns when a site stops sending. The weekly loop takes its next fix or A/B test from it.
+Amazon's own figures stop when a country is signed out in the owner's browser, which read as a collapse on 21 Dec: the Monday email now
+names each country read only part of the week, beside our own count of Amazon clicks (`amazonGapLine`).
+
+## 2026-12-22: No "View deal at <store>" button in the quick view
+
+Bill, 22 Dec, with a screenshot of Dex's Chaos Rising quick view: "we should get rid of the 'view deal at' on all the quickview opens as
+that takes up too much space and diverts away from ebay / tcgplayer price rows. Same for all the other sites mtgcompare included".
+
+- The card quick view's headline (`QuickOfferBox`) is text only: lowest item price, store, postage, condition. The button added on
+  20 Dec (placement `quickview_top`) is deleted; that placement gets no more clicks. The comparison under it keeps every button.
+- DexCompare and MTG Compare drop the same button, which was test k1 there. `EXPERIMENTS` k1-go and k1-duo stop on 21 Dec with the new
+  `endedByOwner` note: the numbers still print, and no rule can call a winner or fire a cut on them. "go" led on buy clicks
+  (53% vs 38%, p about 0.008) when he ended it. The other sites' quick views never had such a button (checked 22 Dec).
+
+## 2026-12-22: Web push for MTG Compare too, and no key to set per site
+
+Bill, 22 Dec: "we now want to maximise page visitors for all our websites rather than affiliate link clicks - that is #1 priority".
+A notification someone asked for brings them back without email, an account or anything floating over a page. The sender now also
+serves MTG Compare (`mtgcompare.app/push-feed.json`): topics `restock` (no US store had it in one daily check, one has it again) and
+`preorders`. Same rules as Dex: opt-in on a click, one a day per subscriber, the first run per topic only seeds. New
+`GET /api/sister-push` answers the PUBLIC key and each site's topics, so a new site needs no Vercel variable and its button stays
+hidden until this service supports it. Dex's trial and its 18 Jan end are unchanged. `tests/web-push.test.ts`.
+
+## 2026-12-22: Pages that hold still, lighter pictures, more life
+
+Owner: "surely opus 5.6 can further help improve other areas of the website", then "easier to use and more inviting and more
+dynamic", with page visitors as the first goal. An audit of Rift, Dex, MTG, TCG Prices and OP (Playwright in Actions, phone at 4x
+CPU slowdown and desktop, axe) set the list. The page body and the pages drawn in the browser keep their height while they load, so
+the footer no longer jumps. The share button says "Share" from the first paint (its "get a deal" label test ended: the longer label
+pushed the price table down on phones; the deal itself stays for everyone). Discord and Telegram buttons, the vote buttons and small
+dots and arrows meet contrast and tap sizes. Riot's 1.1 MB card PNGs load as small WebP in guide pictures, the home page and the
+card page (`webArt`, `lib/card-image-url.ts`), RiftScribe originals as our mirrored copy, and TCGplayer box photos at the size drawn
+(`productThumb`). Share images keep the PNG.
+
+## 2026-12-22: SEO and AEO audit of every live site: what was fixed here
+
+Bill: "full audit ... just deploy it urgently ... focus on seo and AEO", then "maximise page visitors for all our websites rather
+than affiliate link clicks". A crawl of up to 900 URLs a site plus Search Console and Vercel's error logs.
+
+- `/embed/index` answered HTTP 500: it reads its query string while declaring `revalidate`. It is `force-dynamic` now and keeps its
+  one-day CDN header.
+- 24 page types (stores, champions, keywords, card hubs, tools; about 340 URLs) were shared with no picture because a page's
+  `openGraph` replaces the layout's. `siteOpenGraph` (`lib/seo.ts`) adds the site's share image; `tests/og-default-image.test.ts`
+  fails a page without one, and a page that would switch off its own `opengraph-image` file.
+- Two dead links in articles (the K'Sante champion page and a retired store).
+- The live-price sister sites (Gundam, Lorcana, Cyberpunk, MTG, Dex) answered HTTP 500 to the first request after a static page or
+  sitemap expired; the cause and the fix are in their own DECISIONS.md.
+
+## 2026-12-22: The earnings dashboard opens on one phone-sized overview
+
+Bill: "tidy up our earnings dashboard and make it better especially one phone". On a 390 px phone the page was over 20,000 px tall and
+1.1 MB, amounts ran out of their tiles and most tables needed a side-scroll.
+
+- Five views on `?view=` (`lib/earnings/overview.ts`), each loading only what it shows: Overview, Sites, Selling, Clicks, Setup.
+  The overview is the headline (today, 7 and 30 days, 30-day profit), what is late or failing, the next checkpoint, one chart, the
+  sources, costs and the top sites. The gate is unchanged and runs before any view.
+- **Changes compare settled days only.** The networks report up to two days late, so today and the two days before are left out of
+  every percentage and of the pace (the settled week scaled to 30 days); on the chart those columns are pale.
+- **A missing read is said beside the numbers.** A failing source, a stored read past its time, or an Amazon store whose figures stopped
+  more than three days ago (Chrome signed out) is a line under the headline, so a low figure is not taken for a bad day.
+- **Checkpoint amounts are private.** The repository is public, so they are one OpsSnapshot row (`earnings:targets`) set on Setup or by
+  `POST /api/admin/earnings/targets`, admin only.
+- Tables became name-and-amount rows on a phone; the few that stay wide pin their first column. The Chrome reads now find the
+  "Amazon figures" box at `/admin/earnings?view=setup`.
+
+## 2026-12-22: Premium that sets itself up (owner: "improve our premium features")
+
+**What payers use.** A counts-only read of the database (`scripts/premium-usage.ts`, in `premium-origins.yml`): of 15 paying
+members, 5 watch cards (median 8), 3 keep a binder, and none has a target price, a deal alert or a Best Basket plan since October.
+7 of the 15 were active in 30 days. Of 17 who left, 12 left at the end of a trial, and 13 of the 17 watched nothing. The paid
+features exist and sit unused, because each one has to be found and then typed in, card by card. So the work is switching them on,
+not adding more of them. This is the owner's own exception to the Premium feature freeze of 11 Dec; prices and tiers are unchanged.
+
+- **One tap, a target on every watched card (Premium):** 5, 10, 15 or 20% under today's price (`lib/target-bulk.ts`,
+  `POST /api/alerts/watchlist/targets`). "Today's price" is the alert price the alert run itself compares with, per watch and market. Only
+  watches with no target are written; a card no store lists is skipped and counted; Undo clears exactly what the tap set.
+  A free account keeps its one target and sees one line on /watching (surface `gate:bulk-targets`).
+- **"Put Premium to work"** on /dashboard and /premium/welcome (`PremiumSetup.tsx`): the paid alerts a member has not switched on,
+  one tap each (targets, the daily deals email). Lines go once the alert is on. Nothing is ever on by default (email policy, 21 Dec).
+- **Read it:** re-run *Premium origins* on 5 and 19 Jan: paying members with a target (0 of 15 on 22 Dec) and with a deal alert (0 of 15).
+  Taps are the events `bulk_targets` and `deal_alert_tap`. Too few payers for an A/B test, so this is a before and after.
+
+## 2026-12-22: "Found for you" and the one-tap target after a watch (owner: "improve our premium features")
+
+- **"Found for you" (Premium, /dashboard, `lib/member-brief.ts`):** 10 of the 15 paying members watch nothing, so a member's dashboard
+  had nothing on it that Premium had done. It now opens on up to three watched cards at least 5% cheaper than when the member started
+  watching (the alert price, never eBay), up to three watched cards under TCGplayer market, and the binder's biggest 7-day moves.
+  With nothing watched it shows today's biggest gaps in the member's market and says so. Nothing to set up. Reads: one capped select of the member's
+  watches, the alert run's own bounded price read, one three-row name lookup, and the Deal Finder's day-cached ranking. Not cached per
+  user, and only a Premium visit pays for it.
+- **"Also email me when it drops 5, 10, 15 or 20%"** (`TargetAsk.tsx`): drawn on a card page only after a signed-in visitor turns that card's alert
+  on. One of 321 active free accounts had used the free target, because it had to be found on /watching and typed. The write is
+  `applyTargetPrice`'s, so a free account still has one; with it in use, the answer is the existing wall (`gate:target-limit`).
+- **Looked at and left out:** a "good time to buy?" line on card pages. The card page's own prose already says where today's price sits in its
+  recorded range, and comparable prices only start on 28 Oct (`methodology-breaks.ts`), so Premium's older history would add nothing.
+- **Read it:** event `target_ask` (set, full, error), and *Premium origins* on 5 and 19 Jan: free accounts with a target (1 of 321 on 22 Dec),
+  members active in 30 days (7 of 15).
+
+## 2026-12-22: Bot Protection stays on "log", and one hand-run job may change the firewall
+
+Bill: "dexcompare and mtg visitors dropped sharply within the past couple days ... diagnose and fix immediately". Most of the drop was
+our own counting (Dex and MTG had kept page views for 1 visitor in 3 since 19 December; see their DECISIONS.md, same day). The firewall
+did not cause it, but reading it showed two things to fix.
+
+- **A job undid the owner's setting.** His card of 21 December moved Bot Protection on Dex, MTG and TCG Prices from "log" to
+  "challenge" and took away the rule "Rate limit (log): card pages". Ten hours later `bot-log-mode.yml` put both back: it also ran on
+  any `claude/` push that touched its files, and a branch that merges `main` for the first time counts. It and
+  `aeo-firewall-apply.yml` are now empty shells and switched off in the Actions tab. **Leave the files there and the workflows off:**
+  older branches still hold the versions that run on a push.
+- **One place, one job, one alarm.** The settings are in `src/lib/ops/firewall.ts`. `firewall-settings.yml` is the only job that may
+  write them: by hand, from `main`, and it prints only unless "apply" is ticked. The ops monitor compares the live settings every three
+  hours: red when stricter than decided, amber when looser or when the retired rule is back. `tests/firewall-settings.test.ts` fails
+  any other job or script that writes the firewall.
+- **"Log", not "challenge", from the ten hours it was on** (21 December, 12:04 to 22:07 UTC, about 39,000 requests stopped). No phone
+  page view was among them and as many people clicked to buy as in the same hours of the two days before, so it harmed no shopper. But
+  on TCG Prices it stopped about 4,000 of eBay's account-deletion notices, which eBay requires us to answer (it disables a key whose
+  endpoint stops answering, and that key feeds TCG Prices and WargameCompare), and on Dex Meta's AI helper, link previews and small
+  tools that send people. The rest was store crawlers and price scripts. Letting them through costs at most about US$1 a day over the
+  three sites (an estimate, not a measurement).
+- To challenge again, first add custom "bypass" rules (they run before Bot Protection) for `/api/ebay/` on TCG Prices and for the
+  helpers above, then change the file and run the job.
+- For any one-off job on a branch that changes something live: never merge it to `main` with its `push` trigger.

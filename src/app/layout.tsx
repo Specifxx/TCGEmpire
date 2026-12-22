@@ -58,6 +58,7 @@ import { PrivacySettingsLink } from "@/components/PrivacySettingsLink";
 import { ADSENSE_CLIENT_ID, ADSENSE_CONFIGURED, ADSENSE_SERVING } from "@/lib/adsense";
 import NextTopLoader from "nextjs-toploader";
 import { ReturnBeacon } from "@/components/ReturnBeacon";
+import { VisitSignals } from "@/components/VisitSignals";
 import { EbayBtnArm } from "@/components/EbayBtnArm";
 
 // Not needed for the initial paint or SEO: the alert modal only opens in
@@ -471,7 +472,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <HolidayStrip />
                   {/* Android visitors only, first page of a visit, shown before paint by its inline script (AndroidBetaStrip.tsx). */}
                   <AndroidBetaStrip />
-                  <main id="main-content" className="container-app min-w-0 py-6">
+                  <main id="main-content" className="container-app min-h-[100svh] min-w-0 py-6">
                     {children}
                     {/* The two ad banners sit BELOW every page's own content (owner, 2026-11-19: "all the ads that can negatively
                         impact our indexing let's remove and have more strategically placed ads"), on pages that do not place them
@@ -696,6 +697,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </PremiumDialogProvider>
         </PremiumProvider>
         <ReturnBeacon />
+        <VisitSignals products={["card", "sealed"]} />
         <DealFinderNameTracker />
         <BxTracker />
       </body>

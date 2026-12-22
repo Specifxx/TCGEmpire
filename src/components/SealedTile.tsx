@@ -1,5 +1,6 @@
 "use client";
 
+import { productThumb } from "@/lib/card-image-url";
 import { formatMoney } from "@/lib/format";
 import type { SealedGroup } from "@/lib/sealed-import";
 import { useSealedQuickView } from "./SealedQuickView";
@@ -70,7 +71,7 @@ export function SealedTile({
         {g.imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={g.imageUrl}
+            src={productThumb(g.imageUrl)}
             alt={sealedImageAlt(g.name)}
             loading="lazy"
             decoding="async"
@@ -83,7 +84,7 @@ export function SealedTile({
           {g.productType}
         </span>
         {soldOut && (
-          <span className="absolute left-2 top-9 chip bg-rose-500/15 text-[10px] font-semibold text-rose-300">
+          <span className="absolute left-2 top-9 chip bg-[#9f1239] text-[10px] font-semibold text-[#ffffff]">
             {soldOutEverywhere ? "Sold out" : "Unavailable"}
           </span>
         )}

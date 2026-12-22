@@ -6,6 +6,8 @@ import { CardTile, type CardTileData } from "./CardTile";
 import { CardImage } from "./CardImage";
 import { PriceWatchButton } from "./PriceWatchButton";
 import { TargetPriceField } from "./TargetPriceField";
+import { BulkTargets } from "./BulkTargets";
+import { PremiumButton } from "./PremiumButton";
 import { VariantBadge, OvernumberedBadge, SignatureBadge, CrystalRoseBadge, UltimateBadge } from "./Badge";
 import { useCountry } from "./CountryProvider";
 import { useWatchlist } from "@/lib/use-watchlist";
@@ -78,6 +80,10 @@ export function Watchlist({
   // Alert emails paused for this address (AlertMute) — null = unknown.
   const [paused, setPaused] = useState<boolean | null>(null);
 
+  // Bumped when the one-tap targets change many rows at once: it is part of each field's key, because a field keeps its own
+  // text and would otherwise go on showing the old (empty) one.
+  const [bulkRound, setBulkRound] = useState(0);
+
   useEffect(() => {
     let cancelled = false;
     fetch("/api/alerts/watchlist", { cache: "no-store" })
@@ -141,6 +147,12 @@ export function Watchlist({
   const onTargetSaved = (id: string, cents: number | null) =>
     setItems((prev) => (prev ? prev.map((it) => (it.id === id ? { ...it, targetCents: cents } : it)) : prev));
 
+  const onBulkTargets = (rows: { id: string; targetCents: number | null }[]) => {
+    const next = new Map(rows.map((r) => [r.id, r.targetCents]));
+    setItems((prev) => (prev ? prev.map((it) => (next.has(it.id) ? { ...it, targetCents: next.get(it.id) ?? null } : it)) : prev));
+    setBulkRound((n) => n + 1);
+  };
+
   if (visible.length === 0) {
     return (
       <EmptyState
@@ -179,6 +191,26 @@ export function Watchlist({
       >
         Price my watchlist, delivered →
       </Link>
+
+      {/* One tap, a target on every card (Premium, lib/target-bulk.ts). Anyone else with two or more cards sees one line saying
+          so; their own free target, on the card they choose, is the field on each card below. */}
+      {layout === "grid" && meLoaded && (
+        premium && tier === "premium" ? (
+          <BulkTargets
+            count={visible.length - targetsUsed}
+            place="watching"
+            onChange={onBulkTargets}
+            className="card-surface mb-4 p-4"
+          />
+        ) : visible.length > 1 ? (
+          <p className="card-surface mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 p-4 text-sm text-slate-300">
+            <span>Get an email when any of your {visible.length} cards drops 5, 10, 15 or 20%. One tap sets them all.</span>
+            <PremiumButton surface="gate:bulk-targets" className="btn-ghost min-h-11 text-sm">
+              Set them all with Premium
+            </PremiumButton>
+          </p>
+        ) : null
+      )}
 
       {layout === "list" ? (
         <ul className="flex flex-col gap-3">
@@ -223,6 +255,7 @@ export function Watchlist({
                 <SnoozeNote until={it.snoozedUntil} />
               </div>
               <TargetPriceField
+                key={bulkRound}
                 cardId={it.cardId}
                 cardName={cardDisplayName(it.card.name, it.card)}
                 market={it.market}

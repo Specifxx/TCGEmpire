@@ -1,0 +1,45 @@
+name: Firewall settings (by hand only)
+
+# The ONLY job that may change Vercel's firewall. It runs by hand, from main, and never on a push: on 21 Dec 2026 a job that also
+# ran on branch pushes undid the owner's setting within ten hours (DECISIONS.md, 2026-12-22; tests/firewall-settings.test.ts).
+# bot-protection: edit src/lib/ops/firewall.ts, merge, then run this with "apply" ticked. ai-crawlers: which AI crawlers may read
+# which pages (scripts/aeo-firewall-apply.mjs, the owner's cards of 18 Dec). Without "apply" it only prints what differs.
+on:
+  workflow_dispatch:
+    inputs:
+      settings:
+        description: "Which settings"
+        type: choice
+        options: ["bot-protection", "ai-crawlers"]
+        default: "bot-protection"
+      apply:
+        description: "Change the live settings (unticked: print only)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firewall-settings
+  cancel-in-progress: false
+
+jobs:
+  firewall:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
+      VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+      APPLY: ${{ inputs.apply && '1' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - if: inputs.settings == 'bot-protection'
+        run: npm ci --no-audit --no-fund && npx tsx scripts/firewall-settings.ts
+      - if: inputs.settings == 'ai-crawlers'
+        run: node scripts/aeo-firewall-apply.mjs

@@ -1,4 +1,4 @@
-// READ-ONLY review of the 18 Dec log-mode bot rules (scripts/bot-log-mode.mjs) on Dex, MTG and TCG Prices. Changes nothing.
+// READ-ONLY review of the 18 Dec log-mode bot rules (settings now in src/lib/ops/firewall.ts) on Dex, MTG and TCG Prices. Changes nothing.
 // 1) Per project per day cost lines (Fluid CPU, invocations, analytics, transfer) from the FOCUS billing export.
 // 2) Firewall: the active config, then whatever firewall event/analytics endpoints answer for the last 48 h.
 const token = process.env.VERCEL_API_TOKEN;

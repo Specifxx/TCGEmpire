@@ -4167,7 +4167,7 @@ Star City Games lists Radiance as **"Preorders begin October 6"**, so it had not
 
 ### United Kingdom
 
-UK hobby stores had displays at around **£150–160**: **Unicorn Cards** listed one at £158.58, and **[Zatu Games](/stores/zatugames)**, TierZero and Magic Madhouse all had Radiance pages. **[Dice Saloon](/stores/dicesaloon)** and Seventh City were among the UK stores taking bookings for their **Pre-Rift events** as well as selling packs.
+UK hobby stores had displays at around **£150–160**: **Unicorn Cards** listed one at £158.58, and **Zatu Games**, TierZero and Magic Madhouse all had Radiance pages. **[Dice Saloon](/stores/dicesaloon)** and Seventh City were among the UK stores taking bookings for their **Pre-Rift events** as well as selling packs.
 
 ### Eurozone
 
@@ -13183,7 +13183,7 @@ There is no Legacy single to buy yet, and no honest price for one. What you can 
     },
     summary: [
       "**Legacy releases 29 January 2027** — 239 cards, 93 of them Showcase, three-letter code **LGC**. Pre-Rift runs 22–28 January; the first previews land at Convergence Fest in Las Vegas, 11–13 December 2026.",
-      "**The first Legacy cards are out (stage reveal, 13 December):** Lux's Legend *Light of Demacia*, a new **Singed Legend, *Mad Chemist*** (Singed is new to Riftbound), *Tryndamere, Wrathful*, Heimerdinger's *Upgrade!!!*, the one-cost gear *Wanderer's Seal* (LGC-239/239) and five more, with full text. The table below has every card.",
+      "**The first Legacy cards are out (stage reveal, 13 December):** Lux's Legend *Light of Demacia*, **Singed** (new to Riftbound) as *Mad Chemist*, *Tryndamere, Wrathful*, Heimerdinger's *Upgrade!!!*, the one-cost gear *Wanderer's Seal* (LGC-239/239) and five more, with full text. The table below has every card.",
       "**It is not Riftbound's biggest set.** Riot's figure is 239 cards including 93 Showcase, a base run of roughly 146, against Origins' 352, Spiritforged's 287 and Unleashed's 280. Some early coverage reported 346; Riot's own announcement says 239. What Legacy does have is the biggest Showcase run so far.",
       "**The pack change is the real story.** One Common slot becomes a Legend-or-Battlefield slot at roughly 50/50, so Legacy packs hold **6 Commons instead of 7** — the first time Riftbound has altered what a booster contains.",
       "**Seven of the eight named Legends already exist in Riftbound** as ordinary units. Vladimir is the only one genuinely new to the game.",

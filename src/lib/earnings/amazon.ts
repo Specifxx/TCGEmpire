@@ -29,6 +29,15 @@ export type AmazonStoreKey = (typeof AMAZON_STORES)[number]["key"];
 export const amazonStore = (key: string) => AMAZON_STORES.find((s) => s.key === key) ?? null;
 export const amazonStoreForCurrency = (currency: string) => AMAZON_STORES.find((s) => s.currency === currency) ?? null;
 
+/** Amazon's own figures come from reports read in the owner's browser: signed out of a country, that country just stops, and the
+ *  week looks like a collapse (21 Dec 2026: A$30 and 186 clicks, of which only Australia was real). Says so when a country's reports
+ *  end more than a day before the week did, with our own count of Amazon clicks beside it. Null when complete. Pure. */
+export function amazonGapLine(throughBy: Record<string, string> | undefined, weekTo: string, ownClicks: number | null): string | null {
+  const short = Object.entries(throughBy ?? {}).filter(([, day]) => Date.parse(weekTo) - Date.parse(day) > 864e5);
+  if (!short.length) return null;
+  return `Not the whole week: ${short.map(([label, day]) => `${label} is read only to ${day}`).join(", ")}.${ownClicks != null ? ` Our own count of Amazon clicks this week: ${ownClicks}.` : ""}`;
+}
+
 // WHICH SITE EACH TRACKING ID BELONGS TO. The AU account has one ID per site
 // (2026-11-03) and the engine sites have their own US IDs; the other IDs are
 // shared by several sites, so their money is "Amazon, shared ID" and never

@@ -13,7 +13,7 @@ import { offerStock, openStoreCount } from "@/lib/sealed-offers";
 import { formatMoney } from "@/lib/format";
 import { ebayLabel, ebaySealedQuery, ebaySearchUrl } from "@/lib/affiliate";
 import { faqPage, ldJson, webPage } from "@/lib/jsonld";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { autoPreorderState, releaseDateLabel } from "@/lib/release-calendar";
 import type { SetInfo } from "@/lib/constants";
 import { SITE_URL } from "@/lib/site";
@@ -77,13 +77,13 @@ export function generateMetadata({ params }: Params): Metadata {
         description: `${set.name} booster box and sealed pre-order prices from every tracked store, in your currency, refreshed daily.${when ? ` Out ${when}.` : ""}`,
         keywords: [`Riftbound ${set.name} preorder`, `Riftbound ${set.name} pre-order price`, `${set.name} booster box preorder`, `Riftbound ${set.name} booster box price`],
         alternates: pageAlternates(path),
-        openGraph: pageOpenGraph({ title: `Riftbound ${set.name} Pre-Order Prices — Every Store, Compared`, description: `Every tracked store's ${set.name} pre-order price, side by side.`, url: path }),
+        openGraph: siteOpenGraph({ title: `Riftbound ${set.name} Pre-Order Prices — Every Store, Compared`, description: `Every tracked store's ${set.name} pre-order price, side by side.`, url: path }),
       }
     : {
         title: { absolute: `Riftbound ${set.name} Booster Box Prices` },
         description: `${set.name} booster box and sealed prices, in-stock store offers cheapest first, in your currency, refreshed daily.`,
         alternates: pageAlternates(path),
-        openGraph: pageOpenGraph({ title: `Riftbound ${set.name} Booster Box Prices — Every Store`, description: `${set.name} sealed products compared across every tracked store.`, url: path }),
+        openGraph: siteOpenGraph({ title: `Riftbound ${set.name} Booster Box Prices — Every Store`, description: `${set.name} sealed products compared across every tracked store.`, url: path }),
       };
 }
 

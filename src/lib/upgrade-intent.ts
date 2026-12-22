@@ -46,6 +46,7 @@ const BY_SURFACE: Record<string, UpgradeFeature> = {
   "limit:bulk": "bulk_pricer",
   "gate:target-limit": "target_alerts",
   "gate:target-alert": "target_alerts",
+  "gate:bulk-targets": "target_alerts",
   "gate:deal-finder": "deal_finder",
   "gate:home-deals": "deal_finder",
   "gate:rising": "rising",

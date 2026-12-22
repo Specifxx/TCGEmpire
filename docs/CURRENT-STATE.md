@@ -35,6 +35,10 @@ longer lands on its entry.
   (`VERCEL_GIT_PREVIOUS_SHA`); `[urgent]` in the subject shortens the wait to 8 hours, only on the owner's word ([2026-11-19](../DECISIONS.md#2026-11-19-urgent-needs-eight-hours-too-a-network-ceiling-of-57-builds-a-day)).
   `vercel.json` sets `"**": false` with `"main": true`, so no branch or pull request builds a
   preview, `[preview]` included. [2026-11-02](../DECISIONS.md#L21685)
+- **The firewall changes one way only (2026-12-22):** the settings are in `src/lib/ops/firewall.ts` (Bot Protection "log" on Dex, MTG
+  and TCG Prices) and only `firewall-settings.yml`, run by hand from `main`, may write them; the ops monitor says when the live ones
+  differ. `bot-log-mode.yml` and `aeo-firewall-apply.yml` stay as empty shells, switched off.
+  [2026-12-22](../DECISIONS.md#2026-12-22-bot-protection-stays-on-log-and-one-hand-run-job-may-change-the-firewall)
 - **Core updates have one playbook and a daily watch (2026-12-07):** `core-update-watch.yml` judges every site's newest three
   settled days against a frozen baseline and fails (emailing the owner) when a site sits under 60% of it;
   [`docs/core-update-playbook.md`](core-update-playbook.md) is the checklist, the first two weeks and what not to do. Nothing
@@ -122,6 +126,7 @@ longer lands on its entry.
 - **eBay calls go to sealed first (owner, 2026-11-19):** the singles passes prime with `hold: SEALED_EBAY_HOLD` (500) so the sealed pass after them always has its calls; the 600 live-remaining reserve is the hard stop. Cards get eBay only from what sealed leaves. [2026-11-19](../DECISIONS.md#ebay-calls-go-to-sealed-first-the-most-popular-first-cards-get-what-is-left-2026-11-19-owner)
 
 - **Vercel Web Analytics has one hourly budget (2026-12-20):** every query goes through `lib/analytics/vercel.ts` `get()`, counted against `VERCEL_WA_HOURLY_BUDGET` (300 of Vercel's ~400) with a shared 429 breaker; /admin/analytics and the earnings/HQ counts draw stored copies with an "as of" time; never query Web Analytics from a branch script in a loop. [2026-12-20](../DECISIONS.md#2026-12-20-web-analytics-api-one-hourly-budget-stored-copies-and-a-breaker-owner-i-cant-even-see-any-of-our-analytics)
+- **Visit signals feed the weekly list (owner, 2026-12-22):** one visit in three on the five main sites sends `visit_step`, `page_speed` and its failed searches (`lib/visit-signals.ts`, same file in each repo); `lib/analytics/signals.ts` reads them once a day into "What the data says, what we change" on /admin/earnings and the Monday email. [2026-12-22](../DECISIONS.md#2026-12-22-visit-signals-steps-to-a-buy-click-real-page-speed-searches-that-find-nothing-owner-collect-more-data-and-keep-improving)
 
 ## Databases
 
@@ -231,7 +236,7 @@ longer lands on its entry.
 
 - **Traffic first (owner, 2026-12-11):** growth work goes to DexCompare, MTG Compare and RiftCompare (hooks: Rip the Box,
   TCG Prices); every other site is on autopilot (imports and fixes only) until 18 Jan 2027; Premium price and features frozen
-  until May 2027; at most one bold A/B test per focus site at a time. [2026-12-11](../DECISIONS.md#L27827)
+  until May 2027 (except where the owner asks: 16 and 22 Dec); at most one bold A/B test per focus site at a time. [2026-12-11](../DECISIONS.md#L27827)
 - **A/B tests: cut a losing arm early (owner, 2026-12-20):** every running test, from its 2nd day: a variant 20%+ under the control on a
   money metric (first goal, guard, paid, buy) at p < 0.01 with 40+ control hits is switched off that day; the control is the answer;
   ops check `ab:cuts` emails the owner. [2026-12-20](../DECISIONS.md#2026-12-20-ab-tests-a-losing-arm-is-cut-early-every-test-every-read-owner)
@@ -243,6 +248,12 @@ longer lands on its entry.
 - **Deal alerts are Premium (owner, 2026-12-16):** one saved Deal Finder filter per member, a daily digest of new matches by email
   for Premium only, sends from 27 Dec 2026; the free top 3 and every price stay. The one change to the Premium feature freeze.
   [2026-12-16](../DECISIONS.md#2026-12-16-deal-alerts-pricempires-smart-alerts-as-a-premium-feature)
+- **Premium sets itself up (owner, 2026-12-22):** one tap puts a target on every watched card (Premium; free keeps its one), and
+  /dashboard and /premium/welcome offer the paid alerts a member has not switched on. Opt-in only, never on by default.
+  [2026-12-22](../DECISIONS.md#2026-12-22-premium-that-sets-itself-up-owner-improve-our-premium-features)
+- **"Found for you" opens a Premium member's dashboard (owner, 2026-12-22):** their watched cards that got cheaper or sit under market, and binder
+  moves, read live per visit; a card page offers a one-tap target right after a watch, inside each account's own limit.
+  [2026-12-22](../DECISIONS.md#2026-12-22-found-for-you-and-the-one-tap-target-after-a-watch-owner-improve-our-premium-features)
 - **30-day money-back guarantee on Premium subscriptions (owner, 2026-12-16):** first monthly or yearly payment, by email, once
   per account, passes excluded; one constant `MONEY_BACK_LINE`. [2026-12-16](../DECISIONS.md#2026-12-16-30-day-money-back-guarantee-instead-of-a-trial)
 - **Partner programme (owner, 2026-12-17):** guide writers and creators send readers to Rift, Dex, MTG, OP and TCG Prices
@@ -271,6 +282,9 @@ longer lands on its entry.
   the daily Chrome read) sit beside earnings on `/admin/earnings`, in the growth report and in the digest, with conversion,
   earnings per click and a reconciliation against our tracked buy clicks. Counts only; read by the earnings-refresh cron and
   watched by the ops monitor's `network-clicks` entry. [2026-12-02](../DECISIONS.md)
+- **Earnings dashboard, phone first (2026-12-22):** `/admin/earnings` opens on one short overview (today, 7 and 30 days, profit, the
+  next checkpoint, late or failing reads); `?view=` sites, selling, clicks and setup hold the rest, and the data entry boxes
+  ("Amazon figures" too) are under Setup. Checkpoint amounts live in a private row, never in the source. [2026-12-22](../DECISIONS.md)
 - **Earnings dashboard (2026-10-24):** `/admin/earnings` shows Stripe, TCGplayer
   (Impact API), eBay Partner Network (Performance by Day report), AdSense
   (Management API) and Mediavine (entered by hand) for today / 7 / 30 / 90 days /
@@ -789,7 +803,8 @@ longer lands on its entry.
   `hubReady` (LegacyHub, facts in `lib/sets/legacy.ts`), so /sets/legacy is
   indexed with zero cards, and `previewFrom` 2026-12-13 keeps the nav and
   homepage off its empty gallery until previews start (`hasSetGallery`).
-  Every legacy-tagged post carries `LegacyPreorderCta` until release. Proving
+  Every legacy-tagged post carries `LegacyPreorderCta` until release, naming the cheapest open box and its store, and so does
+  /sets/legacy (2026-12-22). Proving
   Grounds 2nd Edition files under LGC as its own type, never OGS. In a store title "legacy"
   names the set only beside "Riftbound"/"League of Legends", or as the bare code
   LGC. `/legacy-preorders` holds its pre-orders. Release alerts take the

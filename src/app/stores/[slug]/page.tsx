@@ -19,7 +19,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { StoreCodeChip } from "@/components/StoreCodeChip";
 import { cardHref } from "@/lib/card-url";
 import { SITE_URL } from "@/lib/site";
-import { COUNTRY_GUIDE_SLUGS, pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { COUNTRY_GUIDE_SLUGS, pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { getArticles } from "@/lib/articles";
 import { articleHref } from "@/lib/content/tool-guides";
 import { verifiedStoreProfile } from "@/lib/store-plan-db";
@@ -116,7 +116,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     // "nothing in stock". Real page, still linked, just not submitted for
     // indexing until it has something to show.
     ...(count >= 0 && count < STORE_THIN_THRESHOLD ? { robots: { index: false, follow: true } } : {}),
-    openGraph: pageOpenGraph({ title: `${title} | RiftCompare`, description: `Live Riftbound prices and stock at ${label}.`, url: `/stores/${store.slug}` }),
+    openGraph: siteOpenGraph({ title: `${title} | RiftCompare`, description: `Live Riftbound prices and stock at ${label}.`, url: `/stores/${store.slug}` }),
   };
 }
 

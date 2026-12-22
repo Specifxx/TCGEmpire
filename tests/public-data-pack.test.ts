@@ -75,7 +75,7 @@ test("next.config.js bundles the pack instead of data/public/ when it exists, an
   assert.match(src, /PUBLIC_DATA_PACKED \? \["\.\/\.public-data-pack\/\*\*\/\*"\] : \["\.\/data\/public\/\*\*\/\*\.json"\]/);
   assert.match(src, /\.\.\.\(PUBLIC_DATA_PACKED \? \["\.\/data\/public\/\*\*"\] : \[\]\)/);
   const build = (JSON.parse(readFileSync("package.json", "utf8")) as { scripts: { build: string } }).scripts.build;
-  assert.match(build, /tsx scripts\/pack-public-data\.ts && next build"?$/);
+  assert.match(build, /tsx scripts\/pack-public-data\.ts && (NODE_OPTIONS=\S+ )?next build"?$/);
   assert.match(readFileSync(".gitignore", "utf8"), /^\/\.public-data-pack\/$/m, "the pack is never committed");
 });
 

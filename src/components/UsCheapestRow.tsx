@@ -1,5 +1,6 @@
 "use client";
 
+import { productThumb } from "@/lib/card-image-url";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useCountry } from "@/components/CountryProvider";
@@ -43,7 +44,7 @@ export function UsCheapestRow({ pick, page }: { pick: UsRowPick | null; page: Us
     <section className="card-surface flex items-center gap-3 px-4 py-3" aria-label="Cheapest in the US now" data-us-row>
       {pick.imageUrl && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={pick.imageUrl} alt="" aria-hidden="true" width={48} height={48} loading="lazy" className="h-12 w-12 shrink-0 rounded object-contain" />
+        <img src={productThumb(pick.imageUrl, 200)} alt="" aria-hidden="true" width={48} height={48} loading="lazy" className="h-12 w-12 shrink-0 rounded object-contain" />
       )}
       <div className="min-w-0 flex-1">
         <p className="text-[11px] font-bold uppercase tracking-wide text-brand-400">Cheapest in the US now</p>

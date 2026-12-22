@@ -67,6 +67,8 @@ export interface Experiment {
   to: string;
   /** Read every day from the 3rd full day with the early-call bound (SEQUENTIAL TESTS above); set before the test starts, never after. */
   sequential?: boolean;
+  /** The owner ended the test (why, in a few words): its numbers still print, but no rule calls a winner or a cut on it after `to`. */
+  endedByOwner?: string;
   /** No holdout (owner, 2026-12-18: "can we not do half and half?"): every visitor gets arms[1]; the line prints that arm's rates per
    *  goal and this baseline note, and no rule calls a winner: the before/after read is made by hand against the baseline. */
   beforeAfter?: string;
@@ -189,8 +191,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // TCGplayer and eBay under it, marked Ad (duo). A third of visitors each; exposure = a quick view that drew the box. Two lines, each
   // variant against the same control, at half the p bounds: go decides on buy clicks, duo on paid clicks (buy is its guard: a duo that
   // wins paid but loses buy is not shipped without a look). If both win, the one with the higher paid rate ships.
-  { id: "k1-go", kitId: "k1", compares: 2, area: "growth", what: 'quick view "Cheapest price" box with a "View deal at <store>" button (go) vs today\'s box (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "go"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-18", to: "2026-12-31", sequential: true },
-  { id: "k1-duo", kitId: "k1", compares: 2, area: "revenue", what: "quick view box with the button plus TCGplayer and eBay under it, marked Ad (duo) vs today's box (off)", sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "duo"], seen: "seen", goals: ["paid", "buy", "tcg", "ebay"], guard: "buy", from: "2026-12-18", to: "2026-12-31", sequential: true },
+  // k1 ENDED 22 Dec 2026 by the owner while "go" led on buy clicks (53% vs 38%, p about 0.008, short of the 0.0025 early bound).
+  { id: "k1-go", kitId: "k1", compares: 2, area: "growth", what: 'quick view "Cheapest price" box with a "View deal at <store>" button (go) vs today\'s box (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "go"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-18", to: "2026-12-21", sequential: true, endedByOwner: "22 Dec: the button took too much space and pulled buyers past the eBay and TCGplayer rows; the box has no button for anyone" },
+  { id: "k1-duo", kitId: "k1", compares: 2, area: "revenue", what: "quick view box with the button plus TCGplayer and eBay under it, marked Ad (duo) vs today's box (off)", sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "duo"], seen: "seen", goals: ["paid", "buy", "tcg", "ebay"], guard: "buy", from: "2026-12-18", to: "2026-12-21", sequential: true, endedByOwner: "22 Dec: the button took too much space and pulled buyers past the eBay and TCGplayer rows; the box has no button for anyone" },
   // v1 (tcgcompare lib/xp.ts, components/ProductTile.tsx): TCG Prices' bare tile (a) vs the tile with a visible "View deals" button (b),
   // the h1 winner on DexCompare and MTG Compare (11 Dec), asked here as a test. Exposure: a page that drew a buyable tile.
   { id: "v1", area: "growth", what: 'a "View deals" button on every buyable product tile (b) vs today\'s tile (a)', sites: ["tcgprices"], event: "xp", kit: true, arms: ["a", "b"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-18", to: "2026-12-31", sequential: true },
@@ -388,6 +391,7 @@ export type Verdict = { kind: "waiting" | "running" | "stop" | "call" | "no-call
  */
 export function readExperiment(x: Experiment, data: ExperimentsData | null, today: string, sites: string[] = x.sites): { parts: string[]; verdict: Verdict } {
   const r = readByRule(x, data, today, sites);
+  if (x.endedByOwner && today > x.to) return { parts: r.parts, verdict: { kind: "no-call", line: `ended by the owner (${x.endedByOwner})` } };
   if (!data || data.status !== "ok" || today < x.from || x.seenWeight || x.beforeAfter) return r;
   const c = armCounts(x, data, sites);
   const [sa, sb] = [c[x.arms[0]][x.seen] ?? 0, c[x.arms[1]][x.seen] ?? 0];

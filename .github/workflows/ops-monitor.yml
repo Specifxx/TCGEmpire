@@ -119,6 +119,9 @@ jobs:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           OWNER_ALERT_EMAIL: ${{ secrets.OWNER_ALERT_EMAIL || vars.OWNER_ALERT_EMAIL }}
           GITHUB_TOKEN: ${{ github.token }}
+          # Reads the live firewall settings (lib/ops/firewall.ts); this job never changes them.
+          VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
           OPS_DIGEST: ${{ (github.event.schedule == '0 21 * * 0' || inputs.digest) && '1' || '' }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
         run: npx tsx scripts/ops-monitor.ts

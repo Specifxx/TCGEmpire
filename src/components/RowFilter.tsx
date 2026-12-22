@@ -3,6 +3,7 @@
 import { track } from "@vercel/analytics";
 import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
 import { closedLabel, countLabel, type OpenRange, DEFAULT_FILTER, FILTER_STORE, parseStored, serialise, showAllLabel, type RowFilter, type Shown } from "@/lib/row-filter";
+import { visitStep } from "@/lib/visit-signals";
 
 // The long price list's tools and fold (lib/row-filter.ts): a search box and two chips above the store rows, "Show all N" under them.
 // Rendered on the server with the defaults (in stock, no search), so the HTML holds the pinned rows and the cheapest ten stores; the
@@ -37,6 +38,7 @@ export function rowsTool(a: "all" | "find" | "stock" | "free" | "ceiling" | "clo
     if (window.sessionStorage.getItem(key)) return;
     window.sessionStorage.setItem(key, "1");
     track("rows_tool", { a });
+    if (a !== "closed") visitStep("filter");
   } catch {
     /* analytics never gets in the way */
   }
