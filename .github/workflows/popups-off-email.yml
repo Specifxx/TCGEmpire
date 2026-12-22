@@ -6,9 +6,7 @@ name: Pop-ups-off email batch
 # 200 because the Monday watch-starter batch (80) sends that day. The route is idempotent (a Counter row per user after a successful
 # send) and refuses to send before 27 Dec or from 8 Jan 2027. A manual run is a dry run by default.
 on:
-  schedule:
-    - cron: "41 9 27-31 12 *"
-    - cron: "41 9 1-7 1 *"
+  # Schedule removed 2026-12-22 (Bill: "get rid of 95% of all emails"); marketing mail is refused in lib/email.ts.
   workflow_dispatch:
     inputs:
       limit:

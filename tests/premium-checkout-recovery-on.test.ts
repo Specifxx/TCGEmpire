@@ -8,7 +8,7 @@ import { buildCheckoutRecoveryEmail, MARKETING_ALLOWED, RECOVERY_MONEY_BACK, REC
 const read = (p: string) => readFileSync(p, "utf8");
 
 test("checkout-recovery is an allowed campaign and the sender names it", () => {
-  assert.ok(MARKETING_ALLOWED.has("checkout-recovery"));
+  assert.ok(!MARKETING_ALLOWED.has("checkout-recovery"), "refused since 2026-12-22 (Bill: cut 95% of email)");
   const email = read("src/lib/email.ts");
   const send = email.slice(email.indexOf("export async function sendCheckoutRecoveryEmail"));
   assert.match(send.slice(0, 600), /campaign: "checkout-recovery"/);
@@ -30,12 +30,11 @@ test("sister-site checkouts are left out of the RiftCompare email", () => {
   assert.match(fn, /\{ surface: null \}/);
 });
 
-test("the daily job exists, fails closed without its secret, and the ops monitor watches it", () => {
+test("the job is unscheduled since 2026-12-22 (Bill: cut 95% of email) and still fails closed without its secret", () => {
   const wf = read(".github/workflows/premium-checkout-recovery.yml");
-  assert.match(wf, /schedule:/);
+  assert.doesNotMatch(wf, /^\s+schedule:/m);
   assert.match(wf, /api\/cron\/premium-checkout-recovery/);
   assert.match(wf, /CRON_SECRET is not set/);
-  assert.match(read("src/lib/ops/checks.ts"), /premium-checkout-recovery\.yml/);
 });
 
 test("the email states the 30-day money-back guarantee on the plan, not the passes (Bill, 2026-12-16)", () => {

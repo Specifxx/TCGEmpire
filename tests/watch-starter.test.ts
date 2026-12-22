@@ -49,7 +49,7 @@ const opts = (o: Partial<Parameters<typeof starterAudience>[1]> = {}) => ({
 });
 
 test("the campaign is let through the marketing gate", () => {
-  assert.ok(MARKETING_ALLOWED.has("watch-starter"));
+  assert.ok(!MARKETING_ALLOWED.has("watch-starter"), "refused since 2026-12-22 (Bill: cut 95% of email)");
 });
 
 test("site of an account: no prefix is RiftCompare, a served sister is itself, anything else is left alone", () => {

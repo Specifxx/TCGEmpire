@@ -30,22 +30,11 @@ test("no marketing workflow or Vercel cron is scheduled", () => {
   assert.doesNotMatch(vj, /cron\/(newsletter|user-digest)/);
 });
 
-test("the Premium email, the watch recap (Bill, 2026-11-22), the 3-day pass (Bill, 2026-11-27) and the weekly price-drop email (Bill, 2026-12-03) are the only campaigns let through; everything else stays refused", async () => {
-  // 2026-12-08: the one-off Premium price-rise note joins the list (Bill: "let people know now").
-  // 2026-12-11: the one-off "Pick one to watch" email to accounts that set up nothing (lib/watch-starter.ts).
-  // 2026-12-15: the one-time checkout-recovery note (Premium growth plan A20, Bill's 2026-12-05 okay to email users).
-  // 2026-12-16: the one-off giveaways-open email (lib/giveaway-email.ts; Bill: "do some giveaway marketing", emailing users okayed 2026-12-05).
-  // 2026-12-20: the one-off pop-ups-off note (lib/popups-off-email.ts; Bill: "email all of our users ... pop-ups are being switched off").
-  assert.deepEqual([...MARKETING_ALLOWED], ["premium-offer", "watch-recap", "premium-gift-pass", "weekly-drop", "premium-rise", "watch-starter", "checkout-recovery", "xmas-last-week", "giveaway-open", "popups-off"]);
-  const src = readFileSync("src/lib/email.ts", "utf8");
-  // Only sendPremiumOfferEmail names the campaign.
-  assert.equal(src.match(/campaign: "premium-offer"/g)?.length, 1);
-  const at = src.indexOf("export async function sendPremiumOfferEmail(");
-  assert.match(src.slice(at, src.indexOf("\nexport ", at + 10)), /campaign: "premium-offer"/);
-  // Past the gate it reaches the provider check (no key here), not the marketing refusal.
+test("no marketing campaign is let through (Bill, 2026-12-22: cut 95% of email, keep only the valuable)", async () => {
+  assert.deepEqual([...MARKETING_ALLOWED], []);
   delete process.env.BREVO_API_KEY;
-  await sendEmailBrevo("a@b.co", "s", "h", { marketing: true, campaign: "premium-offer" });
-  assert.doesNotMatch(getLastEmailError() ?? "", /switched off/);
-  assert.equal(await sendEmailBrevo("a@b.co", "s", "h", { marketing: true }), false);
-  assert.match(getLastEmailError() ?? "", /switched off/);
+  for (const campaign of ["premium-offer", "watch-recap", "premium-gift-pass", "weekly-drop", "premium-rise", "watch-starter", "checkout-recovery", "xmas-last-week", "giveaway-open", "popups-off"] as const) {
+    assert.equal(await sendEmailBrevo("a@b.co", "s", "h", { marketing: true, campaign, unsubUrl: "https://riftcompare.com/u" }), false);
+    assert.match(getLastEmailError() ?? "", /switched off/, campaign);
+  }
 });

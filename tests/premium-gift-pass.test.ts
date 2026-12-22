@@ -90,7 +90,7 @@ test("the email says when it ends, that there is no card, and the real prices", 
 });
 
 test("the campaign is allowed through the marketing switch, and the send is per site, dry by default", () => {
-  assert.ok(MARKETING_ALLOWED.has("premium-gift-pass"));
+  assert.ok(!MARKETING_ALLOWED.has("premium-gift-pass"), "refused since 2026-12-22 (Bill: cut 95% of email)");
   const route = readFileSync("src/app/api/cron/premium-gift-pass/route.ts", "utf8");
   assert.ok(route.includes(`p.get("dry") !== "0"`));
   const wf = readFileSync(".github/workflows/premium-gift-pass-send.yml", "utf8");

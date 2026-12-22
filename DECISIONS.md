@@ -29431,3 +29431,19 @@ they are not tested. Removing it changes nothing for SEO (every tile is a real l
 the visit's first tap in either arm, counted before the arms differ; buy/paid/tcg are the rest of the visit wherever they happen, so
 the read is whole-visit. Reader line rc-qv0; the cut rule applies from day 2. 29 Dec 2026 to 12 Jan 2027. Rift's other tests (cb1, bb1,
 rc-tg1) end 1 Jan and overlap only by coin, independently.
+## 2026-12-22 — Member email cut by about 95%: only what people asked for or need
+
+Bill, 21 Dec (after a member asked to delete their account following the 17 Dec Christmas email): "We might be sending too many emails
+that is like spam. Honestly we should get rid of 95% of all emails and leave only the highly valuable ones."
+
+- `MARKETING_ALLOWED` in `lib/email.ts` is empty again: every campaign that passes `marketing: true` is refused at the provider
+  gate (weekly price-drop, giveaway-open, pop-ups-off, xmas-last-week, watch-starter, checkout-recovery, premium-offer/rise/gift-pass,
+  watch-recap). `tests/email-policy.test.ts` pins it. Adding one back needs the owner's own yes.
+- Their schedules are removed and the six workflows were disabled through the API on 21 Dec 23:5x UTC (giveaway-open was due to
+  start 22 Dec 09:23 UTC, pop-ups-off 27 Dec, weekly-drop 27 Dec at ~1,150 a week). The ops monitor no longer watches them.
+- Still sent: sign-in, verification and password links; receipts, Premium and billing notices; the price, restock, release, deal,
+  deck/sealed watch and sister-site alerts members set; the opt-in weekly watched-cards and sister weekly-drops digests; giveaway
+  winner notices. Every one keeps its stop link and List-Unsubscribe.
+- Measured from the runs' own logs: marketing was ~1,000-2,300 a week (xmas 765 sent 16-21 Dec; giveaway 1,150, pop-ups-off 1,164
+  and weekly-drop 1,156 queued); what stays is ~130 a week (Rift alerts ~80, sister alerts ~35, digests ~16, plus sign-in mail).
+  Opt-outs rose from 37 to 52 during the Christmas batch.
