@@ -15,6 +15,10 @@ import { NavIcon } from "@/components/NavIcon";
 import { PremiumNavLink } from "@/components/PremiumNavLink";
 import { WatchlistSnapshot } from "@/components/WatchlistSnapshot";
 import { WelcomeChecklist } from "@/components/WelcomeChecklist";
+import { MemberBriefCard } from "@/components/MemberBriefCard";
+import { getMemberBrief } from "@/lib/member-brief";
+import { portfolioMovers } from "@/lib/portfolio-movers";
+import { PremiumSetup } from "@/components/PremiumSetup";
 import { HeardAboutUs } from "@/components/HeardAboutUs";
 import { getWelcomePicks } from "@/lib/welcome-picks";
 
@@ -38,7 +42,11 @@ export default async function DashboardPage() {
 
   const country = getCountry();
   const info = COUNTRIES[country];
-  const portfolio = await getPortfolio(user.id, country).catch(() => null);
+  // "Found for you" is Premium's (lib/member-brief.ts); nobody else's visit pays for its reads.
+  const [portfolio, brief] = await Promise.all([
+    getPortfolio(user.id, country).catch(() => null),
+    premiumTierOf(user) === "premium" ? getMemberBrief(user.id, country).catch(() => null) : null,
+  ]);
   const hasValue = !!portfolio && portfolio.totalCents > 0;
 
   // Free tier included (2026-09-16): a signed-in non-paying visitor gets a
@@ -100,6 +108,11 @@ export default async function DashboardPage() {
           only on /profile and at the foot of the homepage. */}
       <WelcomeChecklist picks={await getWelcomePicks()} />
       <HeardAboutUs />
+
+      {brief && <MemberBriefCard brief={brief} movers={portfolioMovers(portfolio?.holdings ?? [], 2)} currency={info.currency} />}
+
+      {/* The paid alerts this member has not switched on yet, one tap each; gone once they are on. */}
+      <PremiumSetup user={user} market={country} place="dashboard" />
 
       {/* Portfolio + watchlist snapshots */}
       <div className="mt-6 grid gap-4 sm:grid-cols-2">

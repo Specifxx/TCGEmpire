@@ -29458,6 +29458,7 @@ sites, OP Compare's "bar" smart-ad format and this site's Android test strip. Al
 the rc-db1 lines too). What stays: ads inside the page (price-table rows, the phone TCGplayer row, the quick view strip), the
 bottom nav, sticky buy bars on product pages, the small Feedback buttons, alerts and sign-in a visitor asks for. The giveaway itself
 is unchanged: its page, home strip and footer link still reach it. Turn any of these back on only with the owner.
+
 ## 2026-12-22 — Legacy landing pages answer the visit on the first screen (visitors first, buy clicks as the guard)
 
 Asked for more buy clicks, then the same day the owner set the order: "we now want to maximise page visitors for all our websites
@@ -29508,6 +29509,7 @@ than affiliate link clicks". A crawl of up to 900 URLs a site plus Search Consol
 - Two dead links in articles (the K'Sante champion page and a retired store).
 - The live-price sister sites (Gundam, Lorcana, Cyberpunk, MTG, Dex) answered HTTP 500 to the first request after a static page or
   sitemap expired; the cause and the fix are in their own DECISIONS.md.
+
 ## 2026-12-22: The earnings dashboard opens on one phone-sized overview
 
 Bill: "tidy up our earnings dashboard and make it better especially one phone". On a 390 px phone the page was over 20,000 px tall and
@@ -29524,3 +29526,36 @@ Bill: "tidy up our earnings dashboard and make it better especially one phone". 
   `POST /api/admin/earnings/targets`, admin only.
 - Tables became name-and-amount rows on a phone; the few that stay wide pin their first column. The Chrome reads now find the
   "Amazon figures" box at `/admin/earnings?view=setup`.
+
+## 2026-12-22: Premium that sets itself up (owner: "improve our premium features")
+
+**What payers use.** A counts-only read of the database (`scripts/premium-usage.ts`, in `premium-origins.yml`): of 15 paying
+members, 5 watch cards (median 8), 3 keep a binder, and none has a target price, a deal alert or a Best Basket plan since October.
+7 of the 15 were active in 30 days. Of 17 who left, 12 left at the end of a trial, and 13 of the 17 watched nothing. The paid
+features exist and sit unused, because each one has to be found and then typed in, card by card. So the work is switching them on,
+not adding more of them. This is the owner's own exception to the Premium feature freeze of 11 Dec; prices and tiers are unchanged.
+
+- **One tap, a target on every watched card (Premium):** 5, 10, 15 or 20% under today's price (`lib/target-bulk.ts`,
+  `POST /api/alerts/watchlist/targets`). "Today's price" is the alert price the alert run itself compares with, per watch and market. Only
+  watches with no target are written; a card no store lists is skipped and counted; Undo clears exactly what the tap set.
+  A free account keeps its one target and sees one line on /watching (surface `gate:bulk-targets`).
+- **"Put Premium to work"** on /dashboard and /premium/welcome (`PremiumSetup.tsx`): the paid alerts a member has not switched on,
+  one tap each (targets, the daily deals email). Lines go once the alert is on. Nothing is ever on by default (email policy, 21 Dec).
+- **Read it:** re-run *Premium origins* on 5 and 19 Jan: paying members with a target (0 of 15 on 22 Dec) and with a deal alert (0 of 15).
+  Taps are the events `bulk_targets` and `deal_alert_tap`. Too few payers for an A/B test, so this is a before and after.
+
+## 2026-12-22: "Found for you" and the one-tap target after a watch (owner: "improve our premium features")
+
+- **"Found for you" (Premium, /dashboard, `lib/member-brief.ts`):** 10 of the 15 paying members watch nothing, so a member's dashboard
+  had nothing on it that Premium had done. It now opens on up to three watched cards at least 5% cheaper than when the member started
+  watching (the alert price, never eBay), up to three watched cards under TCGplayer market, and the binder's biggest 7-day moves.
+  With nothing watched it shows today's biggest gaps in the member's market and says so. Nothing to set up. Reads: one capped select of the member's
+  watches, the alert run's own bounded price read, one three-row name lookup, and the Deal Finder's day-cached ranking. Not cached per
+  user, and only a Premium visit pays for it.
+- **"Also email me when it drops 5, 10, 15 or 20%"** (`TargetAsk.tsx`): drawn on a card page only after a signed-in visitor turns that card's alert
+  on. One of 321 active free accounts had used the free target, because it had to be found on /watching and typed. The write is
+  `applyTargetPrice`'s, so a free account still has one; with it in use, the answer is the existing wall (`gate:target-limit`).
+- **Looked at and left out:** a "good time to buy?" line on card pages. The card page's own prose already says where today's price sits in its
+  recorded range, and comparable prices only start on 28 Oct (`methodology-breaks.ts`), so Premium's older history would add nothing.
+- **Read it:** event `target_ask` (set, full, error), and *Premium origins* on 5 and 19 Jan: free accounts with a target (1 of 321 on 22 Dec),
+  members active in 30 days (7 of 15).

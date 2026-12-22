@@ -231,7 +231,7 @@ longer lands on its entry.
 
 - **Traffic first (owner, 2026-12-11):** growth work goes to DexCompare, MTG Compare and RiftCompare (hooks: Rip the Box,
   TCG Prices); every other site is on autopilot (imports and fixes only) until 18 Jan 2027; Premium price and features frozen
-  until May 2027; at most one bold A/B test per focus site at a time. [2026-12-11](../DECISIONS.md#L27827)
+  until May 2027 (except where the owner asks: 16 and 22 Dec); at most one bold A/B test per focus site at a time. [2026-12-11](../DECISIONS.md#L27827)
 - **A/B tests: cut a losing arm early (owner, 2026-12-20):** every running test, from its 2nd day: a variant 20%+ under the control on a
   money metric (first goal, guard, paid, buy) at p < 0.01 with 40+ control hits is switched off that day; the control is the answer;
   ops check `ab:cuts` emails the owner. [2026-12-20](../DECISIONS.md#2026-12-20-ab-tests-a-losing-arm-is-cut-early-every-test-every-read-owner)
@@ -243,6 +243,12 @@ longer lands on its entry.
 - **Deal alerts are Premium (owner, 2026-12-16):** one saved Deal Finder filter per member, a daily digest of new matches by email
   for Premium only, sends from 27 Dec 2026; the free top 3 and every price stay. The one change to the Premium feature freeze.
   [2026-12-16](../DECISIONS.md#2026-12-16-deal-alerts-pricempires-smart-alerts-as-a-premium-feature)
+- **Premium sets itself up (owner, 2026-12-22):** one tap puts a target on every watched card (Premium; free keeps its one), and
+  /dashboard and /premium/welcome offer the paid alerts a member has not switched on. Opt-in only, never on by default.
+  [2026-12-22](../DECISIONS.md#2026-12-22-premium-that-sets-itself-up-owner-improve-our-premium-features)
+- **"Found for you" opens a Premium member's dashboard (owner, 2026-12-22):** their watched cards that got cheaper or sit under market, and binder
+  moves, read live per visit; a card page offers a one-tap target right after a watch, inside each account's own limit.
+  [2026-12-22](../DECISIONS.md#2026-12-22-found-for-you-and-the-one-tap-target-after-a-watch-owner-improve-our-premium-features)
 - **30-day money-back guarantee on Premium subscriptions (owner, 2026-12-16):** first monthly or yearly payment, by email, once
   per account, passes excluded; one constant `MONEY_BACK_LINE`. [2026-12-16](../DECISIONS.md#2026-12-16-30-day-money-back-guarantee-instead-of-a-trial)
 - **Partner programme (owner, 2026-12-17):** guide writers and creators send readers to Rift, Dex, MTG, OP and TCG Prices

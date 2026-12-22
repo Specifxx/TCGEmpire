@@ -10,6 +10,8 @@ import { TIER_COMPARISON } from "@/components/TierComparisonTable";
 import { PremiumActivationPoller } from "@/components/PremiumActivationPoller";
 import { TIER_NAMES, premiumTrialFee } from "@/lib/site";
 import { prisma } from "@/lib/db";
+import { PremiumSetup } from "@/components/PremiumSetup";
+import { getCountry } from "@/lib/get-country";
 
 // WHERE STRIPE SENDS A BUYER BACK TO. Replaces /portfolio?upgraded=1, which
 // nothing on the site ever read: the buyer landed on the ordinary free-tier
@@ -172,6 +174,7 @@ export default async function PremiumWelcomePage({
         </p>
       ) : null}
       {firstStep}
+      {tier === "premium" && <PremiumSetup user={user} market={getCountry()} place="welcome" bought />}
       {unlocked.length > 0 && (
         <>
           <p className="mt-4 text-sm font-semibold text-white">Just unlocked</p>
