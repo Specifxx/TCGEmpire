@@ -1,3 +1,4 @@
+import { cardArtThumb, webArt } from "@/lib/card-image-url";
 import Link from "next/link";
 import { getArticles, type Article } from "@/lib/articles";
 import { articlePhotos } from "@/lib/article-photo";
@@ -57,7 +58,7 @@ export function HomeReads() {
                 <span className="relative block aspect-[1.91/1] w-full overflow-hidden bg-ink-900">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={photo.src}
+                    src={cardArtThumb(webArt(photo.src), 480)}
                     alt={photo.alt}
                     width={600}
                     height={314}

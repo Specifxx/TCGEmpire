@@ -1,5 +1,6 @@
 "use client";
 
+import { productThumb } from "@/lib/card-image-url";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useCountry } from "@/components/CountryProvider";
@@ -65,7 +66,7 @@ export function HomeBoxShelf({ shelves, market }: { shelves: Partial<Record<Coun
                   <div className="relative mb-2 flex h-28 items-center justify-center">
                     {t.imageUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={t.imageUrl} alt="" aria-hidden="true" width={112} height={112} loading="lazy" className="h-28 w-28 object-contain" />
+                      <img src={productThumb(t.imageUrl)} alt="" aria-hidden="true" width={112} height={112} loading="lazy" className="h-28 w-28 object-contain" />
                     ) : null}
                     <span className="absolute left-0 top-0 rounded bg-ink-800 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-200">
                       {t.preorder ? `Pre-order · ${t.kind}` : t.kind}

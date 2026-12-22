@@ -8,6 +8,7 @@ import { markSignupSource } from "@/lib/signup-source";
 import { PENDING_WATCH_KEY } from "@/lib/signup-source-shared";
 import { trackAuthStart, trackSignupCta } from "@/lib/growth-events";
 import { FREE_LIMIT_STATUS, parseFreeLimit, type FreeLimitBody } from "@/lib/free-limits";
+import { TargetAsk } from "./TargetAsk";
 import { FreeLimitPanel } from "./FreeLimitPanel";
 import { trackEvent } from "@/lib/analytics";
 
@@ -159,6 +160,8 @@ export function PriceDropAlertCta({
   // Set when this click hit the free watchlist limit (lib/free-limits.ts):
   // the upgrade panel replaces nothing and shows right under the button.
   const [limit, setLimit] = useState<FreeLimitBody | null>(null);
+  // The market of the watch this click just made: the follow-up "at your price" ask is about that row.
+  const [justOn, setJustOn] = useState<string | null>(null);
   const watching = !!watched?.has(cardId);
   // Name the notice lib/price-alerts.ts will actually send. A priced card gets
   // a drop; an unpriced one gets its isFirstPrice notice, which email.ts words
@@ -193,6 +196,7 @@ export function PriceDropAlertCta({
     setBusy(true);
     try {
       await watch(cardId, country, { onLimit: setLimit });
+      setJustOn(country);
     } finally {
       setBusy(false);
     }
@@ -275,6 +279,7 @@ export function PriceDropAlertCta({
               : "One click — we email you when it gets cheaper."}
         </span>
       </div>
+      {justOn && watching && !unpriced && <TargetAsk cardId={cardId} market={justOn} />}
       {limitPanel}
       </>
     );

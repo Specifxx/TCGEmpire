@@ -54,6 +54,8 @@ export interface SourceResult {
    *  it earned nothing. Set only for eBay, whose report lags Sydney's today; it
    *  marks the source as lagging (see latestDayFigure). */
   reportedThrough?: string;
+  /** Amazon only: the last day each country's uploads cover, by store label. */
+  throughBy?: Record<string, string>;
   /** What sold, item by item, for the last ITEM_DAYS days (eBay's transaction report, Impact's SKU report).
    *  Sales, not clicks: lib/earnings/top-items.ts ranks them. */
   items?: ItemSale[];

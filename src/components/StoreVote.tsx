@@ -220,7 +220,7 @@ export function StoreVote({ url, name, className }: { url: string | null | undef
       )}
       <button
         type="button"
-        style={{ ...btn, opacity: mine?.v === 1 ? 1 : 0.6, color: mine?.v === 1 ? "#15803d" : "inherit" }}
+        style={{ ...btn, opacity: mine?.v === 1 ? 1 : 0.8, color: mine?.v === 1 ? "#15803d" : "inherit" }}
         aria-pressed={mine?.v === 1}
         aria-label={`Thumbs up for ${label}${up ? ` (${up})` : ""}`}
         title={mine?.v === 1 ? "You gave this store a thumbs up (click to take it back)" : `Bought from ${label} and it went well? Thumbs up`}
@@ -231,7 +231,7 @@ export function StoreVote({ url, name, className }: { url: string | null | undef
       </button>
       <button
         type="button"
-        style={{ ...btn, opacity: mine?.v === -1 ? 1 : 0.6, color: mine?.v === -1 ? "#b91c1c" : "inherit" }}
+        style={{ ...btn, opacity: mine?.v === -1 ? 1 : 0.8, color: mine?.v === -1 ? "#b91c1c" : "inherit" }}
         aria-pressed={mine?.v === -1}
         aria-label={`Thumbs down for ${label}${down ? ` (${down})` : ""}`}
         title={mine?.v === -1 ? "You gave this store a thumbs down (click to take it back)" : `Problem with ${label} (fake, late, never arrived)? Thumbs down`}

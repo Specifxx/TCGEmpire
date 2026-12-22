@@ -1,3 +1,4 @@
+import { cardArtThumb, cardImageSrcSet, webArt } from "@/lib/card-image-url";
 import { optimisedImage } from "@/lib/image-manifest";
 
 interface Props {
@@ -53,6 +54,11 @@ export function Picture({
     ? [...(meta.variants ?? []).map((v) => `${v.src} ${v.w}w`), `${meta.webp} ${meta.width}w`].join(", ")
     : null;
 
+  // Card art we do not host (Riot's gallery, RiftScribe) has no manifest entry: ask for its small WebP renditions, never the
+  // 1.1 MB PNG a guide's hero names (2026-12-22: one guide tile was most of the home page's weight on a phone).
+  const art = meta ? src : webArt(src);
+  const artSrcSet = meta ? null : cardImageSrcSet(art);
+
   const loading = priority ? ("eager" as const) : ("lazy" as const);
 
   return (
@@ -63,7 +69,8 @@ export function Picture({
       {webpSrcSet && <source type="image/webp" srcSet={webpSrcSet} sizes={sizes} />}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={src}
+        src={artSrcSet ? cardArtThumb(art, 480) : art}
+        {...(artSrcSet ? { srcSet: artSrcSet, sizes } : {})}
         alt={alt}
         {...(w ? { width: w } : {})}
         {...(h ? { height: h } : {})}

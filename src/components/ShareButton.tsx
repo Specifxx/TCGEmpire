@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { track } from "@vercel/analytics";
 import { earnCoin } from "@/lib/coins-client";
@@ -8,7 +8,7 @@ import { useCountryMaybe } from "@/components/CountryProvider";
 import { computeMarket, type MarketRow } from "@/lib/market-rows";
 import { useMe } from "@/lib/use-me";
 import { INVITE } from "@/lib/loyalty";
-import { pickShareArm, priceGap, SHARE_ARM_KEY, shareText, shareUrl, withInvite, type GapRow, type ShareArm, type ShareMedium } from "@/lib/share-link";
+import { priceGap, shareText, shareUrl, withInvite, type GapRow, type ShareArm, type ShareMedium } from "@/lib/share-link";
 import { DealFinderName } from "./DealFinderName";
 
 // Share (2026-11-02, word of mouth; a copy-the-link button since 2026-09): the
@@ -19,6 +19,8 @@ import { DealFinderName } from "./DealFinderName";
 // per tap, share { medium }; the growth report counts them.
 // A drawn icon and text-sm (2026-09-23) to match the heart button beside it;
 // `responsive` gives an icon square below sm.
+// The label test ended 22 Dec 2026: "Share" grew into "Share · get a deal" after the page had drawn and pushed the price
+// table about on phones. Everyone sees the one steady label, and everyone gets the thank-you deal after a share.
 export function ShareButton({
   className,
   responsive = false,
@@ -41,15 +43,8 @@ export function ShareButton({
 }) {
   const [copied, setCopied] = useState(false);
   // Share-for-a-deal (lib/share-link.ts): the arm, and the thank-you card once a share completes.
-  const [arm, setArm] = useState<ShareArm>("plain");
+  const arm: ShareArm = "reward";
   const [thanks, setThanks] = useState(false);
-  useEffect(() => {
-    try {
-      const a = pickShareArm(localStorage.getItem(SHARE_ARM_KEY), Math.random());
-      localStorage.setItem(SHARE_ARM_KEY, a);
-      setArm(a);
-    } catch {}
-  }, []);
   // After a completed share, everyone is told about invites (owner, 2026-11-18: the
   // invite reward "needs to be visible"): a member that the link carried their code,
   // a visitor that signing in first earns them both a week. The deal card stays the
@@ -57,7 +52,6 @@ export function ShareButton({
   const [invite, setInvite] = useState(false);
   const unlock = () => {
     setInvite(true);
-    if (arm !== "reward") return;
     setThanks(true);
     try {
       track("share_unlock", { medium });
@@ -105,7 +99,7 @@ export function ShareButton({
       }}
       aria-label={name ? `Share ${name}` : "Share this page"}
       title="Share"
-      className={`btn-ghost whitespace-nowrap${responsive ? (arm === "reward" ? " px-3 sm:px-4" : " w-12 px-0 sm:w-auto sm:px-4") : ""} ${className ?? ""}`}
+      className={`btn-ghost whitespace-nowrap${responsive ? " w-12 px-0 sm:w-auto sm:px-4" : ""} ${className ?? ""}`}
     >
       {/* The glyph swaps to a check while copied, so a phone — where the label
           is hidden — still gets a confirmation. */}
@@ -120,7 +114,7 @@ export function ShareButton({
           </>
         )}
       </svg>
-      <span className={responsive && arm !== "reward" ? "hidden sm:inline" : arm === "reward" ? "text-xs sm:text-sm" : undefined}>{copied ? "Link copied" : arm === "reward" ? "Share · get a deal" : "Share"}</span>
+      <span className={responsive ? "hidden sm:inline" : undefined}>{copied ? "Link copied" : "Share"}</span>
     </button>
     {invite && !thanks && meLoaded && (
       <span className="absolute right-0 top-full z-20 mt-2 flex w-72 max-w-[85vw] flex-col gap-1.5 rounded-xl border border-white/10 bg-slate-900 p-3 text-left text-sm text-slate-200 shadow-lg">
