@@ -51,9 +51,9 @@ import { HeaderCollectionLinks } from "./HeaderCollectionLinks";
 export function Navbar() {
   return (
     <NavbarShell>
-      {/* px-2 below sm: the phone row needs every pixel (see WIDTHS). max-w-[1400px]: on a very wide screen the row
-          stays near the 1200px content column instead of running to the window's edges. */}
-      <div className="mx-auto w-full max-w-[1400px] px-2 sm:px-6">
+      {/* px-2 below sm: the phone row needs every pixel (see WIDTHS). max-w-[1600px]: on a very wide screen the row
+          stops before the window's edges, and the card search keeps room for its words (at 1400px it read "Search cards &"). */}
+      <div className="mx-auto w-full max-w-[1600px] px-2 sm:px-6">
         <div className="flex h-16 w-full items-center justify-between gap-1 sm:gap-4">
           {/* min-w-0 (not shrink-0): on a very narrow phone the worst case is a truncated label, never a sideways-scrolling page. */}
           <div className="flex min-w-0 items-center gap-0.5 sm:gap-3 lg:flex-1">

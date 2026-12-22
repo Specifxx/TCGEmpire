@@ -147,7 +147,8 @@ test("the homepage H1 is the head term; the BUY query moves to the subhead, and 
     /<span className="rb-flame-text[^"]*">Riftbound<\/span> Card Prices\{region \?/,
     "the hero H1 must carry the head term",
   );
-  assert.match(hero, />Buy Riftbound cards at the best price<\/strong>/, "the buy phrase leads the subhead");
+  // 2026-12-22 (Bill): the approved slogan "Every price. One look." is the subhead's bold line, and the buy phrase opens the sentence under it.
+  assert.match(hero, />Every price\. One look\.<\/strong>\s*(?:<span[^>]*>\s*)?Buy Riftbound cards at the best price\b/, "the buy phrase leads the subhead's sentence");
   assert.doesNotMatch(hero, /Compare <span[^>]*>Riftbound<\/span> prices across every/, "the old comparison H1 must be gone");
 
   // The nearest neighbour for this phrase is the guide, whose title leads with

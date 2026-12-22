@@ -1104,7 +1104,6 @@ export default async function CardPage({ params }: { params: { id: string } }) {
                   {thisPrintingKind !== "base" ? `${PRINTING_DISPLAY[thisPrintingKind]} printing · ` : ""}
                   {card.setName} ({card.setCode}) · {card.collectorNumber}
                 </p>
-                {answerLine && <p data-answer className="mt-2 text-sm text-slate-300">{answerLine}</p>}
                 <BanNotice name={card.name} />
                 {cardAliases.length > 0 && (
                   <p className="mt-1 text-xs text-slate-400">Also known as: {cardAliases.join(", ")}</p>
@@ -1121,6 +1120,8 @@ export default async function CardPage({ params }: { params: { id: string } }) {
                 <ShareButton responsive name={displayName} rows={rows} medium="card" />
               </div>
             </div>
+            {/* Under the row, the full width of the card: beside the Watch and Share buttons it ran to eight short lines on a phone. */}
+            {answerLine && <p data-answer className="mt-2 text-sm text-slate-300">{answerLine}</p>}
 
             {/* The cheapest listing in the visitor's market and its Buy button
                 directly under the name: phones from 2026-09-26, desktop too from

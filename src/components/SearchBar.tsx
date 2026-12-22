@@ -772,7 +772,7 @@ export function SearchBar({
           }}
           onKeyDown={onKeyDown}
           placeholder={isHero ? "Search any Riftbound card or sealed product…" : "Search cards & boxes"}
-          className={isHero ? "input border-ink-600 bg-ink-900 py-3.5 pl-11 pr-14 text-base shadow-glow sm:pr-11 sm:text-lg" : "input pl-9 pr-12 sm:pr-10"}
+          className={isHero ? "input border-ink-600 bg-ink-900 py-3.5 pl-11 pr-14 text-base shadow-glow sm:pr-11 sm:text-lg" : "input pl-9 pr-12 sm:pr-10 sm:placeholder-shown:pr-2"}
           aria-label="Search cards and sealed products"
           autoComplete="off"
           enterKeyHint="search"
@@ -793,8 +793,8 @@ export function SearchBar({
         {value.length === 0 && !showDropdown && !focused && (
           <kbd
             aria-hidden="true"
-            className={`pointer-events-none absolute top-1/2 hidden -translate-y-1/2 items-center justify-center rounded border border-ink-700 bg-ink-900 font-mono text-slate-500 sm:flex ${
-              isHero ? "right-4 h-6 min-w-[1.5rem] px-1.5 text-xs" : "right-3 h-5 min-w-[1.25rem] px-1 text-[10px]"
+            className={`pointer-events-none absolute top-1/2 hidden -translate-y-1/2 items-center justify-center rounded border border-ink-700 bg-ink-900 font-mono text-slate-500 ${
+              isHero ? "sm:flex right-4 h-6 min-w-[1.5rem] px-1.5 text-xs" : "min-[1600px]:flex right-3 h-5 min-w-[1.25rem] px-1 text-[10px]"
             }`}
           >
             /

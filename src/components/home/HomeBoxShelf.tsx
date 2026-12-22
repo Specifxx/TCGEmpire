@@ -50,9 +50,9 @@ export function HomeBoxShelf({ shelves, market }: { shelves: Partial<Record<Coun
     else document.documentElement.setAttribute("data-hb-empty", "1");
   }, [box, tiles.length]);
   return (
-    <section data-place="home-box" className="hb-slot container-app" aria-label="Cases and booster boxes">
+    <section data-place="home-box" className="hb-slot" aria-label="Cases and booster boxes">
       {box && tiles.length > 0 && (
-        <div className="card-surface h-full px-4 py-4">
+        <div className="h-full py-2">
           <div className="mb-3 flex items-baseline justify-between gap-3">
             <h2 className="text-lg font-bold text-white">Cases and booster boxes, newest first</h2>
             <Link href="/sealed" prefetch={false} className="shrink-0 text-sm font-semibold text-brand-400 hover:underline">
@@ -68,7 +68,7 @@ export function HomeBoxShelf({ shelves, market }: { shelves: Partial<Record<Coun
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={productThumb(t.imageUrl)} alt="" aria-hidden="true" width={112} height={112} loading="lazy" className="h-28 w-28 object-contain" />
                     ) : null}
-                    <span className="absolute left-0 top-0 rounded bg-ink-800 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-200">
+                    <span className="absolute left-0 top-0 rounded bg-ink-800 px-1.5 py-0.5 text-[11px] font-semibold text-slate-200">
                       {t.preorder ? `Pre-order · ${t.kind}` : t.kind}
                     </span>
                   </div>
