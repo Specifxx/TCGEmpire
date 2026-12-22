@@ -29477,3 +29477,12 @@ visit in four; a search counts from three times a week. It prints on /admin/earn
 `analytics:signals` warns when a site stops sending. The weekly loop takes its next fix or A/B test from it.
 Amazon's own figures stop when a country is signed out in the owner's browser, which read as a collapse on 21 Dec: the Monday email now
 names each country read only part of the week, beside our own count of Amazon clicks (`amazonGapLine`).
+
+## 2026-12-22: Web push for MTG Compare too, and no key to set per site
+
+Bill, 22 Dec: "we now want to maximise page visitors for all our websites rather than affiliate link clicks - that is #1 priority".
+A notification someone asked for brings them back without email, an account or anything floating over a page. The sender now also
+serves MTG Compare (`mtgcompare.app/push-feed.json`): topics `restock` (no US store had it in one daily check, one has it again) and
+`preorders`. Same rules as Dex: opt-in on a click, one a day per subscriber, the first run per topic only seeds. New
+`GET /api/sister-push` answers the PUBLIC key and each site's topics, so a new site needs no Vercel variable and its button stays
+hidden until this service supports it. Dex's trial and its 18 Jan end are unchanged. `tests/web-push.test.ts`.

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { isPushEndpoint, vapidKeys } from "../src/lib/web-push/config";
+import { isPushEndpoint, publicPushConfig, vapidKeys } from "../src/lib/web-push/config";
 import { buildMessage, type PushPayload, type SiteFeed } from "../src/lib/web-push/message";
 import { runWebPush, webPushHasFailure } from "../src/lib/web-push/run";
 
@@ -104,4 +104,46 @@ test("a stale or unreadable feed with subscribers fails the job; no keys is a no
   const off = await runWebPush({ db });
   assert.equal(off.keys, false);
   assert.deepEqual(off.sites, {});
+});
+
+// MTG Compare (2026-12-22): restocks and pre-orders, and the public key the button reads.
+const mtg = (over: Partial<SiteFeed> = {}): SiteFeed => ({ ...feed(over), site: "mtg", restock: over.restock ?? [] });
+const back = { id: "a", n: "Bloomburrow Play Booster Box", u: "/us/p/a", p: 12999 };
+
+test("MTG Compare's messages: pre-orders lead, restocks name a price, links are its own and tagged", () => {
+  assert.equal(buildMessage("mtg", ["preorders"], mtg({ restock: [back] })), null);
+  const one = buildMessage("mtg", ["restock"], mtg({ restock: [back] }))!;
+  assert.match(one.body, /Bloomburrow Play Booster Box from \$129\.99/);
+  assert.equal(one.url, "https://mtgcompare.app/us/p/a?utm_source=push&utm_medium=webpush&utm_campaign=push-restock");
+  const many = buildMessage("mtg", ["restock"], mtg({ restock: [back, { ...back, id: "b" }] }))!;
+  assert.match(many.url, /\/us\/back-in-stock\?/);
+  assert.match(many.title, /^2 Magic products back in stock$/);
+  const pre = buildMessage("mtg", ["restock", "preorders"], mtg({ restock: [back], preorders: [{ id: "S", n: "Nauctis", u: "/us/preorders/nauctis", d: "2027-02-05" }] }))!;
+  assert.match(pre.title, /Nauctis pre-orders are open/);
+  assert.match(pre.body, /Back in stock: Bloomburrow/);
+  assert.match(pre.url, /\/us\/preorders\/nauctis\?.*push-preorders/);
+});
+
+test("the public config carries the public key and topics, never the private key", () => {
+  assert.equal(publicPushConfig({}), null);
+  const c = publicPushConfig({ VAPID_PUBLIC_KEY: "pub", VAPID_PRIVATE_KEY: "priv" })!;
+  assert.equal(c.key, "pub");
+  assert.deepEqual(c.sites.mtg, ["restock", "preorders"]);
+  assert.doesNotMatch(JSON.stringify(c), /priv/);
+});
+
+test("each site's subscribers hear only about their own site", async () => {
+  const { db } = fakeDb([{ id: "a", endpoint: "https://fcm.googleapis.com/a", topics: ["restock"], lastSentAt: null }]);
+  const asSite = db as unknown as { webPushSubscription: { findMany: (q: { where: { site: string } }) => Promise<unknown[]> } };
+  const all = asSite.webPushSubscription.findMany;
+  asSite.webPushSubscription.findMany = async (q) => (q.where.site === "mtg" ? all(q) : []);
+  const sent: PushPayload[] = [];
+  let now = mtg();
+  const run = (at: string) => runWebPush({ db, now: new Date(at), fetchFeed: async (k) => (k === "mtg" ? now : feed({ msrp: [box] })), send: async (_s, p) => (sent.push(p), "ok") });
+  await run("2026-12-22T02:00:00Z");
+  now = mtg({ restock: [back] });
+  const r = await run("2026-12-22T10:00:00Z");
+  assert.equal(r.sites.mtg!.newItems.restock, 1);
+  assert.equal(r.sites.dex!.sent, 0);
+  assert.deepEqual(sent.map((p) => p.tag), ["mtg-restock"]);
 });

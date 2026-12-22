@@ -7,6 +7,7 @@ import { alertSiteFor, FEED_MAX_AGE_MS, MAX_FAILS, MIN_GAP_MS, PUSH_SITES, vapid
 import { buildMessage, type PushPayload, type SiteFeed } from "./message";
 
 type Db = typeof Prisma;
+type Topic = "msrp" | "preorders" | "restock";
 /** The marker row that says a site's topic has had its first (silent) run, so an empty feed still seeds. */
 const SEEDED = "__seeded__";
 export type SendResult = "ok" | "gone" | "fail";
@@ -103,15 +104,15 @@ export async function runWebPush(deps: RunDeps): Promise<RunSummary> {
     s.feed = "ok";
 
     // What is new per topic: ids in the feed with no seen row. A topic with no seen rows at all is seeded without telling anyone.
-    const fresh: SiteFeed = { ...feed, msrp: [], preorders: [] };
+    const fresh: SiteFeed = { ...feed, msrp: [], preorders: [], restock: [] };
     for (const topic of ps.topics) {
-      const items = (topic === "msrp" ? feed.msrp : feed.preorders) as { id: string }[];
+      const items: { id: string }[] = feed[topic as Topic] ?? [];
       const seen = await db.webPushSeen.findMany({ where: { site: ps.key, topic }, select: { item: true } });
       const seenSet = new Set(seen.map((x) => x.item));
       const seeded = seenSet.has(SEEDED);
       const added = items.filter((i) => !seenSet.has(i.id));
       s.newItems[topic] = seeded ? added.length : 0;
-      if (seeded) (fresh[topic as "msrp" | "preorders"] as { id: string }[]).push(...added);
+      if (seeded) (fresh[topic as Topic] as { id: string }[]).push(...added);
       if (dryRun) continue;
       await db.webPushSeen.createMany({ data: [...added.map((i) => i.id), SEEDED].filter((id) => !seenSet.has(id)).map((id) => ({ site: ps.key, topic, item: id })), skipDuplicates: true });
       const inFeed = items.map((i) => i.id);
