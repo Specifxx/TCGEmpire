@@ -8,6 +8,11 @@
    "why": "asked not to be linked; legal notice to the owner (2026-11-04)"
   },
   {
+   "domain": "primepulltcg.com",
+   "source": "banned",
+   "why": "takes only Zelle, Chime, Revolut, Apple Pay, Wise, bank transfer or crypto, with payment instructions sent after the order; no street address or legal business name; domain under three months old (docs/store-vetting.md rules 1, 2 and 5; read 2026-12-22)"
+  },
+  {
    "domain": "tcgshopuk.co.uk",
    "source": "banned",
    "why": "scam: Trustpilot 2.2, 86% one-star, non-delivery, post-checkout fee demands, refunds refused (2026-11-16)"
@@ -31,6 +36,11 @@
    "domain": "www.hbtcollectables.com",
    "source": "banned",
    "why": "asked not to be linked; legal notice to the owner (2026-11-04)"
+  },
+  {
+   "domain": "www.primepulltcg.com",
+   "source": "banned",
+   "why": "takes only Zelle, Chime, Revolut, Apple Pay, Wise, bank transfer or crypto, with payment instructions sent after the order; no street address or legal business name; domain under three months old (docs/store-vetting.md rules 1, 2 and 5; read 2026-12-22)"
   },
   {
    "domain": "www.tcgshopuk.co.uk",
