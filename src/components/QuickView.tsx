@@ -519,7 +519,7 @@ function QuickViewModal({
           </div>
 
           {/* Details + live prices */}
-          <div className="min-w-0 p-4 max-sm:flex max-sm:flex-col sm:p-5">
+          <div className="flex min-w-0 flex-col p-4 max-sm:pt-1 sm:p-5">
             <div className="flex flex-wrap items-center gap-1.5">
               <DomainBadge domain={card.domain} />
               <RarityBadge rarity={displayRarity(card)} />
@@ -590,10 +590,10 @@ function QuickViewModal({
               );
             })()}
 
-            {/* Phones (2026-12-22): the price comparison comes right after the price, before the eBay listings, the alert and the
-                collection buttons (CSS order only; from sm the order is the markup's). With "View deal" gone, the first screen of the
+            {/* The price comparison comes right after the price, before the eBay listings, the alert and the collection buttons
+                (CSS order; phones 2026-12-22, every width since 2026-12-23: a laptop's first screen had no shop button either). With "View deal" gone, the first screen of the
                 panel had no whole shop button on a phone. */}
-            <div className="max-sm:order-2">
+            <div className="order-2">
             {/* The card page's featured listing, here too (owner, 2026-10-19;
                 lib/featured-listings.ts). Labelled and above the comparison. */}
             {(() => {
@@ -727,7 +727,7 @@ function QuickViewModal({
             )}
 
             </div>
-            <div className="mt-4 max-sm:order-1">
+            <div className="order-1 mt-2 sm:mt-4">
               <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-400">Price comparison</div>
               {priceError ? (
                 <div className="py-4 text-sm text-slate-500">
@@ -937,7 +937,7 @@ function QuickViewModal({
                   under the list, not only in the page footer. */}
               {prices && inStock.length > 0 && <AffiliateDisclosure partner="both" tight />}
             </div>
-            <div className="max-sm:order-3">
+            <div className="order-3">
 
             {/* Below the comparison, never inside it — see the tcgRef comment
                 above. Renders its own affiliate disclosure (the default) rather
