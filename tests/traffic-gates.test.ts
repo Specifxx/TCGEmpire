@@ -13,6 +13,10 @@ test("flagships are never gated", () => {
   for (const re of Object.values(GROWING) as RegExp[]) for (const n of names) assert.equal(re.test(n), false, `${re} matches ${n}`);
 });
 
+test("YGO Compare is a growing site again, not a redirect (since 18 Dec 2026)", () => {
+  assert.equal((GROWING as Record<string, RegExp>).ygo.test("ygocompare"), true);
+});
+
 test("on from the 7-day median, one spike is not consistent", () => {
   assert.equal(median([1, 2, 3, 4]), 2.5);
   const spike = [10, 10, 10, 10, 10, 10, 10, 20, 30, 40, 50, 60, 70, 2000];
