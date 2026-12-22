@@ -30062,3 +30062,13 @@ as well … so everything's like there and like it's graphical."
 - **No new analytics query.** Both views draw the stored copy (`lib/earnings/traffic.ts` works out all five ranges at once, as `board.ts` does for the money),
   and a plain view no longer lists the team's projects at Vercel first: the copy names them, and those still waiting for a first read.
 - **Sites, Selling and the ad placements have a bar a row,** the longest being the largest.
+
+## 2026-12-22: A box is refused when only its web address names another language
+
+- Spielewelt Amberg sells the Origins Champion Decks in Simplified Chinese and titles them "... Champion Deck Jinx - SC". The title names no
+  language our list knows, so the Jinx, Lee Sin and Viktor decks stood as Europe's lowest price (EUR 18.90) on the English decks' pages, where
+  the next shop asks EUR 24.95 to EUR 39.99.
+- The sealed store sweep now asks the listing's web address too (`isForeignLanguageAddress`, the same `FOREIGN_LANG` list). A title that says
+  English outranks it. An address that ends in "-copy" says nothing: shops copy a listing and retitle it.
+- Only refuses. Over all 5,369 sealed rows of the day it takes out those three and nothing else. Single cards are not touched: of 248,593
+  rows one had a foreign address, a graded card that was not the cheapest. `tests/german-box-foreign.test.ts`.

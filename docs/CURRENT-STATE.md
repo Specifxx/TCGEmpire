@@ -1290,6 +1290,7 @@ longer lands on its entry.
   the one non-English list every source reads (singles, store sealed, eBay,
   Cardmarket, TCGplayer): CJK in any script or word, and French (`french`,
   `FR`, `VF`, Origines, Déchaînés). Add a language there, never per source.
+  A sealed listing's web address is read with the same list (`isForeignLanguageAddress`).
   [2026-10-12](../DECISIONS.md#L16892)
   **The one exception is `lib/regional-printings.ts`:** four cards that exist only
   in Korean or Chinese (Jinx and Yasuo KR promos, Ahri 303a KR, Seraphine 174a* CN)
