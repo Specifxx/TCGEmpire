@@ -117,7 +117,10 @@ export function siteForProject(project: string): string {
 }
 
 // Earnings that carry no tag but belong to one site: RiftCompare's Premium plan and Stores (Stripe), its ads.
-const SOURCE_SITE: Partial<Record<SourceResult["key"], string>> = { stripe: "rc", adsense: "rc", mediavine: "rc", goaffpro: "", fetchtcg: "" };
+export const SOURCE_SITE: Partial<Record<SourceResult["key"], string>> = { stripe: "rc", adsense: "rc", mediavine: "rc", goaffpro: "", fetchtcg: "" };
+
+/** eBay, TCGplayer and Amazon are split by their tags; whatever a total has beyond them is "No tag". */
+export const splitByTag = (s: SourceResult): boolean => !!s.tags && (s.key === "ebay" || s.key === "tcgplayer" || s.key === "amazon");
 
 export interface SiteRow {
   key: string;
@@ -128,7 +131,7 @@ export interface SiteRow {
   net: number;
 }
 
-function siteLabel(key: string): string {
+export function siteLabel(key: string): string {
   if (key === SHARED) return "Shared (Vercel plan, AI, other costs)";
   if (key === "") return "No tag (eBay app sales, Cardboard Hero)";
   if (key.startsWith("project:")) return `Vercel project ${key.slice(8)}`;
@@ -159,10 +162,9 @@ export function siteLedger(
   const inRange = (day: string) => day >= from && day <= to;
   const cents = (d: { cents: number; currency: string }) => toDisplay(d.cents, d.currency, display);
   for (const s of sources) {
-    if (s.tags && (s.key === "ebay" || s.key === "tcgplayer" || s.key === "amazon")) {
-      // The tags split the source by site; whatever its total has beyond them goes to "No tag".
+    if (splitByTag(s)) {
       let tagged = 0;
-      for (const t of s.tags) {
+      for (const t of s.tags!) {
         if (!inRange(t.day)) continue;
         row(tagGroup(t.tag).key).earned += cents(t);
         tagged += cents(t);

@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { addDays, type SourceResult } from "../src/lib/earnings/core";
+import { SOURCE_GROUPS, SITE_GROUPS, groupSites, runningSplits } from "../src/components/admin/earnings/split";
+import { earningsBoard } from "../src/lib/earnings/board";
+import { SOURCE_LABELS, addDays, type SourceResult } from "../src/lib/earnings/core";
 import { checkpointView, earningsFlags, headline, isViewKey, parseTargets, pctChange, sourceLines } from "../src/lib/earnings/overview";
 
 // The phone-first earnings dashboard (2026-12-22). Every figure here is made up: the repository is public.
@@ -66,4 +68,37 @@ test("every view sits behind the page's one gate, and the targets route has the 
   for (const f of readdirSync(dir)) if (f.endsWith("View.tsx")) assert.ok(page.includes(f.replace(".tsx", "")), `${f} is reached from the page`);
   const route = readFileSync(new URL("../src/app/api/admin/earnings/targets/route.ts", import.meta.url), "utf8");
   assert.ok(route.indexOf('{ error: "Not allowed" }, { status: 403 }') < route.indexOf("parseTargets(body"), "refused before anything is read");
+});
+
+test("every range's site and source splits add up to what the range earned, refunds and untagged sales included", () => {
+  const tag = (day: string, t: string, cents: number) => ({ day, tag: t, currency: "AUD", cents, pendingCents: 0, sales: 1 });
+  const live = [
+    source("ebay", { days: steady(100, 100), tags: [tag(today, "rc-us-card", 60), tag(today, "gundam-us-kit", 10), tag(addDays(today, -40), "dex-us-home", 130)] }),
+    source("stripe", { days: [{ day: today, currency: "AUD", cents: -20, pendingCents: 0 }] }),
+  ];
+  const board = earningsBoard({ sources: live, live, costs: [], today, display: "AUD" });
+  for (const r of Object.values(board.ranges)) {
+    assert.equal(r.buckets.reduce((n, b) => n + b.cents, 0), r.earned);
+    for (const b of r.buckets) for (const split of [b.site, b.source]) assert.equal(Object.values(split).reduce((n, c) => n + c, 0), b.cents, b.label);
+  }
+  assert.equal(board.ranges["90d"].buckets.length, 13, "ninety days are weeks");
+  assert.deepEqual(board.ranges["90d"].buckets.at(-1)!.label, addDays(today, -6));
+  assert.deepEqual(board.ranges["30d"].buckets.filter((b) => b.filling).length, 3);
+  const last = board.ranges["1d"].buckets[0].site;
+  assert.deepEqual([last.rc, last.gundam, last[""]], [40, 10, 30], "Stripe is RiftCompare's; what eBay's tags miss is untagged");
+  // The chart's groups hide nothing: a small site is folded, not dropped.
+  assert.deepEqual(groupSites(last), { rc: 40, other: 10, "": 30 });
+  assert.equal(board.siteLabels.gundam, "Gundam Compare");
+  assert.deepEqual(runningSplits([{ a: 1 }, { a: 2, b: 3 }]), [{ a: 1 }, { a: 3, b: 3 }]);
+});
+
+test("the page's header is drawn before any figure is read, and a range is picked without the server", () => {
+  const page = readFileSync(new URL("../src/app/admin/earnings/page.tsx", import.meta.url), "utf8");
+  const shell = page.slice(page.indexOf("export default async function"), page.indexOf("async function Figures"));
+  assert.ok(!/loadEarnings|loadCosts|loadOverview/.test(shell), "the figures load inside Suspense");
+  const board = readFileSync(new URL("../src/components/admin/earnings/OverviewBoard.tsx", import.meta.url), "utf8");
+  assert.ok(board.startsWith('"use client"') && board.includes("replaceState") && !board.includes("fetch("));
+  // Colours belong to a site or a source: no two in one split share one.
+  for (const groups of [SITE_GROUPS, SOURCE_GROUPS]) assert.equal(new Set(groups.map((g) => g.color)).size, groups.length);
+  assert.deepEqual(SOURCE_GROUPS.map((g) => g.key).sort(), Object.keys(SOURCE_LABELS).sort());
 });

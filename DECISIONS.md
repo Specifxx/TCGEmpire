@@ -29614,3 +29614,21 @@ did not cause it, but reading it showed two things to fix.
 - To challenge again, first add custom "bypass" rules (they run before Bot Protection) for `/api/ebay/` on TCG Prices and for the
   helpers above, then change the file and run the job.
 - For any one-off job on a branch that changes something live: never merge it to `main` with its `push` trigger.
+
+## 2026-12-22: The earnings dashboard switches in the browser, stacked by site
+
+Bill: "the new earnings dashboard takes way too long to load stuff. Also its just one green colour bar chart and I want to see the
+split by site." Measured live: nothing showed until every figure was read (about 8 s on a cold start), and every range or tab was
+another 0.7 to 1.1 s trip with no sign that the tap had landed.
+
+- **The overview's five ranges come with the page** (`lib/earnings/board.ts`): the server already held every day, so it works them all
+  out once and the browser only redraws (`OverviewBoard.tsx`). A range, a split, a picked day or a single site asks the server
+  nothing. The pick stays in the address (`range`, `split`), so a reload and the other tabs open on it.
+- **The header comes first.** After the admin gate, the title and tabs are sent before any figure is read, with a skeleton under them; a
+  tapped tab lights up at once. No tab is preloaded: each one re-reads the stored rows, and that is Neon transfer.
+- The costs' seed write runs beside the reads, not before them; the Sites tab shows the money while the visitor counts load.
+- **Stacked by site, or by source.** Four main sites, OP Compare and Amazon's shared ID have a colour each; the rest are "Other
+  sites", listed by name. A colour belongs to the site, not its rank, and the order was checked for colour-blind separation in both
+  themes (`components/admin/earnings/split.ts`). Amazon's one ID and untagged eBay app sales cannot be split and say so.
+  The list under the chart replaces the "Top sites" card. Ninety days are weekly columns: ninety stacked days were confetti on a phone.
+- The table under the chart follows the split: by month and source is `?range=all&split=source`.

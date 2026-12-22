@@ -3,10 +3,12 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ClicksView } from "@/components/admin/earnings/ClicksView";
-import { OverviewView } from "@/components/admin/earnings/OverviewView";
+import { EarningsNav, NavBody, NavLink, Skeleton } from "@/components/admin/earnings/EarningsNav";
+import { OverviewView, loadOverview } from "@/components/admin/earnings/OverviewView";
 import { SellingView } from "@/components/admin/earnings/SellingView";
 import { SetupView } from "@/components/admin/earnings/SetupView";
 import { SitesView } from "@/components/admin/earnings/SitesView";
+import { SPLIT_CSS, type SplitKey } from "@/components/admin/earnings/split";
 import type { EarningsCtx } from "@/components/admin/earnings/ui";
 import { getCurrentUser } from "@/lib/auth";
 import { dayIn, isRangeKey, type RangeKey } from "@/lib/earnings/core";
@@ -33,7 +35,9 @@ export const metadata: Metadata = {
 
 const DISPLAY = ["AUD", "USD"] as const;
 
-export default async function EarningsPage({ searchParams }: { searchParams: { key?: string; view?: string; range?: string; cur?: string; fresh?: string; line?: string } }) {
+type Search = { key?: string; view?: string; range?: string; cur?: string; fresh?: string; split?: string };
+
+export default async function EarningsPage({ searchParams }: { searchParams: Search }) {
   const token = process.env.ADMIN_TOKEN;
   const keyOk = !!token && searchParams.key === token;
   const me = await getCurrentUser();
@@ -44,80 +48,82 @@ export default async function EarningsPage({ searchParams }: { searchParams: { k
   const view: ViewKey = isViewKey(searchParams.view) ? searchParams.view : "overview";
   const range: RangeKey = isRangeKey(searchParams.range) ? searchParams.range : "30d";
   const display = (DISPLAY as readonly string[]).includes(String(searchParams.cur)) ? String(searchParams.cur) : "AUD"; // the owner's currency (2026-10-25)
-  // The growth line (2026-10-28): per day, or as a running total.
-  const lineMode: "day" | "total" = searchParams.line === "total" ? "total" : "day";
+  const split: SplitKey = searchParams.split === "source" ? "source" : "site";
   const fresh = searchParams.fresh === "1";
-  const [sources, costs] = await Promise.all([loadEarnings(fresh), loadCosts(fresh)]);
-
-  const ctx: EarningsCtx = {
-    sources,
-    live: sources.filter((s) => s.status !== "not-configured" || s.days.length),
-    costs,
+  const frame: Frame = {
     today: dayIn(Date.now()),
     display,
     range,
     adminKey,
     href: (p) => {
       const v = p.view ?? view;
-      return `/admin/earnings?${keyQ}${v === "overview" ? "" : `view=${v}&`}range=${p.range ?? range}&cur=${p.cur ?? display}${(p.line ?? lineMode) === "total" ? "&line=total" : ""}${p.fresh ? "&fresh=1" : ""}`;
+      return `/admin/earnings?${keyQ}${v === "overview" ? "" : `view=${v}&`}range=${p.range ?? range}&cur=${p.cur ?? display}${p.fresh ? "&fresh=1" : ""}`;
     },
     productsHref: `/admin/earnings/products?${keyQ}cur=${display}`,
   };
-  const oldest = Math.min(...sources.map((s) => s.fetchedAt));
+  const cur = (on: boolean) => `inline-flex min-h-10 items-center rounded-lg px-2.5 font-bold ${on ? "bg-ink-800 text-white" : "text-slate-400 hover:text-white"}`;
+  const tab = (on: boolean) => `-mb-px flex min-h-11 flex-1 items-center justify-center border-b-2 px-1 text-sm font-bold sm:flex-none sm:px-5 ${on ? "border-brand-400 text-white" : "border-transparent text-slate-400 hover:text-white"}`;
 
+  // The header and tabs are sent before any figure is read (2026-12-22), so the page is never a blank wait.
   return (
-    <div className="mx-auto max-w-5xl px-3 pb-10 pt-4 sm:px-4 sm:pt-8">
-      <div className="flex items-center justify-between gap-2">
-        <h1 className="min-w-0 text-xl font-extrabold text-white sm:text-2xl">
-          <Link href={`/admin${adminKey ? `?key=${encodeURIComponent(adminKey)}` : ""}`} prefetch={false} aria-label="Back to admin" className="mr-1 inline-flex min-h-10 items-center pr-1 text-slate-400 hover:text-white">
-            ‹
-          </Link>
-          Earnings
-        </h1>
-        <div className="flex shrink-0 items-center gap-1 text-xs">
-          {DISPLAY.map((c) => (
-            <Link
-              key={c}
-              href={ctx.href({ cur: c })}
-              prefetch={false}
-              aria-current={c === display ? "true" : undefined}
-              className={`inline-flex min-h-10 items-center rounded-lg px-2.5 font-bold ${c === display ? "bg-ink-800 text-white" : "text-slate-400 hover:text-white"}`}
-            >
-              {c}
+    <div className="earn-split mx-auto max-w-5xl px-3 pb-10 pt-4 sm:px-4 sm:pt-8">
+      <style dangerouslySetInnerHTML={{ __html: SPLIT_CSS }} />
+      <EarningsNav>
+        <div className="flex items-center justify-between gap-2">
+          <h1 className="min-w-0 text-xl font-extrabold text-white sm:text-2xl">
+            <Link href={`/admin${adminKey ? `?key=${encodeURIComponent(adminKey)}` : ""}`} prefetch={false} aria-label="Back to admin" className="mr-1 inline-flex min-h-10 items-center pr-1 text-slate-400 hover:text-white">
+              ‹
             </Link>
-          ))}
-          <Link href={ctx.href({ fresh: true })} className="btn-ghost min-h-10 px-3 text-xs" prefetch={false}>
-            Refresh
-          </Link>
+            Earnings
+          </h1>
+          <div className="flex shrink-0 items-center gap-1 text-xs">
+            {DISPLAY.map((c) => (
+              <NavLink key={c} kind="cur" active={c === display} href={frame.href({ cur: c })} on={cur(true)} off={cur(false)}>
+                {c}
+              </NavLink>
+            ))}
+            <NavLink kind="fresh" href={frame.href({ fresh: true })} on="btn-ghost min-h-10 px-3 text-xs">
+              Refresh
+            </NavLink>
+          </div>
         </div>
-      </div>
 
-      <nav aria-label="Earnings views" className="mt-2 flex border-b border-ink-700">
-        {VIEWS.map((v) => (
-          <Link
-            key={v.key}
-            href={ctx.href({ view: v.key })}
-            prefetch={false}
-            aria-current={v.key === view ? "page" : undefined}
-            className={`-mb-px flex min-h-11 flex-1 items-center justify-center border-b-2 px-1 text-sm font-bold sm:flex-none sm:px-5 ${v.key === view ? "border-brand-400 text-white" : "border-transparent text-slate-400 hover:text-white"}`}
-          >
-            {v.label}
-          </Link>
-        ))}
-      </nav>
+        <nav aria-label="Earnings views" className="mt-2 flex border-b border-ink-700">
+          {VIEWS.map((v) => (
+            <NavLink key={v.key} kind="view" active={v.key === view} href={frame.href({ view: v.key })} on={tab(true)} off={tab(false)}>
+              {v.label}
+            </NavLink>
+          ))}
+        </nav>
 
-      <Suspense key={`${view}|${range}|${display}`} fallback={<p className="mt-6 text-sm text-slate-400">Loading…</p>}>
-        {view === "overview" && <OverviewView ctx={ctx} lineMode={lineMode} />}
-        {view === "sites" && <SitesView ctx={ctx} />}
-        {view === "selling" && <SellingView ctx={ctx} />}
-        {view === "clicks" && <ClicksView ctx={ctx} />}
-        {view === "setup" && <SetupView ctx={ctx} />}
-      </Suspense>
+        <NavBody>
+          <Suspense key={view} fallback={<Skeleton />}>
+            <Figures frame={frame} view={view} split={split} fresh={fresh} />
+          </Suspense>
+        </NavBody>
+      </EarningsNav>
+    </div>
+  );
+}
 
+type Frame = Omit<EarningsCtx, "sources" | "live" | "costs">;
+
+async function Figures({ frame, view, split, fresh }: { frame: Frame; view: ViewKey; split: SplitKey; fresh: boolean }) {
+  const own = view === "overview" ? loadOverview() : null;
+  const [sources, costs] = await Promise.all([loadEarnings(fresh), loadCosts(fresh), own]);
+  const ctx: EarningsCtx = { ...frame, sources, costs, live: sources.filter((s) => s.status !== "not-configured" || s.days.length) };
+  const oldest = Math.min(...sources.map((s) => s.fetchedAt));
+  return (
+    <>
+      {view === "overview" && <OverviewView ctx={ctx} split={split} own={own!} />}
+      {view === "sites" && <SitesView ctx={ctx} />}
+      {view === "selling" && <SellingView ctx={ctx} />}
+      {view === "clicks" && <ClicksView ctx={ctx} />}
+      {view === "setup" && <SetupView ctx={ctx} />}
       <p className="mt-6 text-xs text-slate-500">
         Oldest network read {new Date(oldest).toLocaleString("en-AU", { timeZone: "Australia/Sydney", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} Sydney. Days are Sydney days and all time is since {EARNINGS_SINCE}.
         Totals convert at the site&apos;s reference rates. Stripe is net of fees and refunds; TCGplayer and eBay include commissions still pending approval; AdSense is its own estimate.
       </p>
-    </div>
+    </>
   );
 }

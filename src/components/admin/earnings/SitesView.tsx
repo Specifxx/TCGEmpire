@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { loadBuyClickCounts, loadWrapCounts } from "@/lib/analytics/vercel";
 import { clickerRatios, fmtPer100 } from "@/lib/earnings/clickers";
 import { SOURCE_LABELS, rangeStart, tagBreakdown, totalFor, type EarningsSourceKey } from "@/lib/earnings/core";
@@ -19,12 +20,29 @@ const TAG_NOTE: Partial<Record<EarningsSourceKey, string>> = {
 /** Tags listed under a site before the rest are added up: a site can have hundreds of one-sale tags. */
 const TAGS_SHOWN = 30;
 
-export async function SitesView({ ctx }: { ctx: EarningsCtx }) {
+type Counts = [Awaited<ReturnType<typeof loadWrapCounts>> | null, Awaited<ReturnType<typeof loadBuyClickCounts>> | null];
+
+/** The money shows at once; the visitor counts can wait on Vercel's analytics (2026-12-22). */
+export function SitesView({ ctx }: { ctx: EarningsCtx }) {
+  return (
+    <Suspense fallback={<SitesBody ctx={ctx} counts={null} />}>
+      <SitesCounted ctx={ctx} />
+    </Suspense>
+  );
+}
+
+async function SitesCounted({ ctx }: { ctx: EarningsCtx }) {
+  const from = rangeStart(ctx.range, ctx.today) ?? EARNINGS_SINCE;
+  const counts: Counts = await Promise.all([loadWrapCounts(from, ctx.today).catch(() => null), loadBuyClickCounts(from, ctx.today).catch(() => null)]);
+  return <SitesBody ctx={ctx} counts={counts} />;
+}
+
+function SitesBody({ ctx, counts }: { ctx: EarningsCtx; counts: Counts | null }) {
   const { sources, costs, today, display, range } = ctx;
   const money = wholeMoney(display);
   const exact = exactMoney(display);
   const spanFrom = rangeStart(range, today) ?? EARNINGS_SINCE;
-  const [wrapCounts, buyCounts] = await Promise.all([loadWrapCounts(spanFrom, today).catch(() => null), loadBuyClickCounts(spanFrom, today).catch(() => null)]);
+  const [wrapCounts, buyCounts] = counts ?? [null, null];
 
   // Cost and earnings per site (2026-10-30): tags split the earnings, Vercel's billing API the hosting.
   const vercelCost = costs.find((c) => c.key === "vercel");
@@ -237,7 +255,7 @@ export async function SitesView({ ctx }: { ctx: EarningsCtx }) {
           Links people shared through TCG Prices&apos; share tool, the hub bot&apos;s /wrap or a copy button. They open our page; orders are buy clicks that visit made.
         </p>
         <p className="mt-2 text-sm text-slate-300">
-          {wrapCounts?.status === "ok" ? `${wrapCounts.visits} visits from shared links, ${wrapCounts.copies} links copied in the tool.` : "Visits and copies: Vercel Analytics did not answer."}
+          {wrapCounts?.status === "ok" ? `${wrapCounts.visits} visits from shared links, ${wrapCounts.copies} links copied in the tool.` : counts ? "Visits and copies: Vercel Analytics did not answer." : "Visits and copies: loading."}
         </p>
         {wrapRows.length ? (
           <div className="mt-1 divide-y divide-ink-800">
