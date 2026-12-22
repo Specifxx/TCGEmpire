@@ -29952,12 +29952,14 @@ December. So 244 listings of ordinary promos stood on 15 metal cards; "Garen (Me
 
 ## 2026-12-22: TCGplayer's price list is read until every card has come back
 
-TCGplayer's search has no fixed order, so while we turn its pages a product can slide over a page edge: one is sent twice, another never. In the
-two weeks to 22 December that cost one to five of about 1,730 priced cards a day their TCGplayer price (Jinx 301*, Kai'Sa 299, Volibear 300*), and
-with it their place in every list that needs a market price.
+TCGplayer's own search order shifts from one request to the next, so while we turned its pages a product could slide over a page edge: one was
+sent twice, another never. In the two weeks to 22 December that cost one to five of about 1,730 priced cards a day their TCGplayer price (Jinx
+301*, Kai'Sa 299, Volibear 300*), and with it their place in every list that needs a market price.
 
-- `fetchTcgplayerProducts` counts products by id. While some of the total are unseen it reads the pages once more, and stops as soon as all have
-  been seen. Products that never came back are counted in the log.
+- **The pages are asked for in product order** (`sort` by product id), cards and sealed alike, as DexCompare and MTG Compare have read the same
+  search since September: every product comes once.
+- `fetchTcgplayerProducts` also counts products by id. While some of the total are unseen it reads the pages once more, and stops as soon as all
+  have been seen. Products that never came back are counted in the log.
 - **The signed Jarvan IV had no TCGplayer price at all:** TCGplayer prints 179*/167 on him, Aphelios's number (his own is 176*), so his price
   went to Aphelios's page. He is pinned by product id, and a pin is now asked before the number.
 

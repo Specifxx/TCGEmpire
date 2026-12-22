@@ -483,7 +483,8 @@ function searchBody(from: number, productTypeName?: string[]) {
     },
     context: { cart: {}, shippingCountry: "US", userProfile: {} },
     settings: { useFuzzySearch: true, didYouMean: {} },
-    sort: {},
+    // A unique key, so no product moves between pages while they are read (see fetchTcgplayerProducts).
+    sort: { field: "product-id", order: "asc" },
   };
 }
 
@@ -544,12 +545,14 @@ async function fetchPageRetrying(
 // (refreshTcgplayerPrices) is the one responsible for not treating a short
 // list as if the catalogue actually shrank; see that function's own guard.
 //
-// THE SEARCH HAS NO FIXED ORDER ("sort: {}"), so while the pages are read a
-// product can slide over a page edge: one is sent twice, another never. In the
-// two weeks to 22 December 2026 that cost one to five cards a day their
-// TCGplayer price (Jinx 301*, Kai'Sa 299, Volibear 300*). So products are
-// counted by id, and while some of the total are still unseen the pages are read
-// once more, stopping as soon as every one has been seen.
+// THE PAGES ARE ASKED FOR IN PRODUCT ORDER. TCGplayer's own order shifts from
+// one request to the next, so a product could slide over a page edge while the
+// pages were read: one was sent twice, another never. In the two weeks to
+// 22 December 2026 that cost one to five cards a day their TCGplayer price
+// (Jinx 301*, Kai'Sa 299, Volibear 300*). DexCompare and MTG Compare have read
+// the same search by product id since September and get every product once.
+// Products are also counted by id, and while some of the total are unseen the
+// pages are read once more, stopping as soon as every one has been seen.
 export async function fetchTcgplayerProducts(): Promise<TcgProduct[]> {
   const { items, total } = await fetchPageRetrying(0);
   const seen = new Map(items.map((p) => [p.productId, p]));

@@ -431,7 +431,8 @@ test("a product that slid over a page edge while the pages were read is found on
   const asked: number[] = [];
   const real = globalThis.fetch;
   globalThis.fetch = (async (_url: string, init: { body: string }) => {
-    const { from, size } = JSON.parse(init.body);
+    const { from, size, sort } = JSON.parse(init.body);
+    assert.deepEqual(sort, { field: "product-id", order: "asc" }, "in a fixed order, so the pages do not shift between requests");
     asked.push(from);
     // After the first page product 51 sells and moves to the top: page two then starts with 50 again, and 51 is never sent.
     const order = Array.from({ length: total }, (_, i) => i + 1);
