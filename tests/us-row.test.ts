@@ -58,7 +58,7 @@ test("nothing runs before 3 Dec, so the tests ending that day are untouched", ()
   assert.equal(US_ROW_START, Date.parse("2026-12-03T00:00:00Z"));
 });
 
-test("US visitors only, browser only, its own exposure and click events, on the three landing pages", () => {
+test("US visitors only, browser only, its own exposure and click events, on the home page alone since its read", () => {
   const c = read("src/components/UsCheapestRow.tsx");
   assert.match(c, /country !== "US"/);
   assert.match(c, /usRowLive\(\)/);
@@ -66,6 +66,7 @@ test("US visitors only, browser only, its own exposure and click events, on the 
   assert.match(c, /trackEvent\("us_row_click"/);
   assert.match(read("src/lib/us-row.ts"), /Math\.random\(\) < 0\.5/);
   assert.match(read("src/app/page.tsx"), /<UsCheapestRow pick=\{usRowPick\} page="home" \/>/);
-  assert.match(read("src/components/ArticleView.tsx"), /page="blog"/);
-  assert.match(read("src/app/rising/[token]/page.tsx"), /page="rising"/);
+  for (const p of ["src/components/ArticleView.tsx", "src/app/rising/[token]/page.tsx"]) {
+    assert.doesNotMatch(read(p), /UsCheapestRow|getUsRowPick/, `${p}: no lift, so nothing stands above what the reader came for`);
+  }
 });

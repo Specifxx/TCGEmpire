@@ -27,5 +27,6 @@ test("/legacy-preorders: the box price and button, then the email sign-up, then 
 });
 
 test("a Legacy post never opens with another set's box", () => {
-  assert.match(read("src/components/ArticleView.tsx"), /\{!isGuide && !legacyCta && \(/);
+  // The row that named a Radiance box above the Legacy one left every article on 22 Dec 2026 (no lift; lib/us-row.ts).
+  assert.doesNotMatch(read("src/components/ArticleView.tsx"), /UsCheapestRow|getUsRowPick/);
 });

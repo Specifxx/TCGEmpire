@@ -266,11 +266,17 @@ test("the public page reads both payload shapes, and sells the plan that unlocks
 });
 
 test("a failed load is refused, never frozen into a public snapshot", () => {
-  const src = read("src/app/api/admin/rising-snapshot/route.ts");
-  const failed = src.indexOf("if (analysis.failed)");
-  assert.ok(failed > 0, "the mint route checks analysis.failed");
+  const src = read("src/lib/mint-rising-snapshot.ts");
+  const failed = src.indexOf("if (analysis.failed) return { ok: false");
+  assert.ok(failed > 0, "the mint checks analysis.failed");
   assert.ok(failed < src.indexOf("prisma.risingSnapshot.create"), "…before anything is written");
-  assert.match(src.slice(failed, failed + 400), /status: 409/);
+  for (const p of ["src/app/api/admin/rising-snapshot/route.ts", "src/app/api/cron/hot-40/route.ts"]) {
+    const route = read(p);
+    const refused = route.indexOf("if (!minted.ok)");
+    assert.ok(refused > 0, `${p} handles a refusal`);
+    assert.match(route.slice(refused, refused + 500), /status: 409/, p);
+    assert.ok(!/risingSnapshot\.create|getCachedRisingCards/.test(route), `${p} mints through the shared library only`);
+  }
 });
 
 test("the date label is spelled out, not an ISO string", () => {
@@ -293,7 +299,7 @@ test("the public snapshot page is noindex and never recomputes", () => {
 });
 
 test("minting reuses the shared cached analysis rather than starting its own scan", () => {
-  const src = read("src/app/api/admin/rising-snapshot/route.ts");
+  const src = read("src/lib/mint-rising-snapshot.ts");
   assert.match(src, /getCachedRisingCards\(scope\)/);
   // getCachedRisingCards caches itself; wrapping it would disable that (see
   // tests/nested-cache.test.ts and the rule in CLAUDE.md).
