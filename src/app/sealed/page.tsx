@@ -9,6 +9,8 @@ import { SealedMarketBoard } from "@/components/SealedMarketBoard";
 import { SealedMarketplaceSearches } from "@/components/SealedMarketplaceSearches";
 import { AffiliateDisclosure } from "@/components/AffiliateDisclosure";
 import { HubIntro } from "@/components/HubIntro";
+import { MarketSlots } from "@/components/MarketSlots";
+import { getBoxLines } from "@/lib/home-box-load";
 import { RiotExclusives } from "@/components/RiotExclusives";
 import { RelatedGuides } from "@/components/RelatedGuides";
 import { guidesForTool } from "@/lib/content/tool-guides";
@@ -160,7 +162,7 @@ export default async function SealedPage({ searchParams }: { searchParams: Seale
           {/* How to read a tile, what MSRP means and the guides (2026-09-26,
               "Blog and tools, joined up"): lib/content/hub-intros.ts. It
               replaced a one-line lede; the box EV link moved into it. */}
-          {!q && <HubIntro path="/sealed" />}
+          {!q && <HubIntro path="/sealed" lead={<MarketSlots slots={await getBoxLines()} />} />}
           {q && (
             <p className="mt-2 text-sm text-slate-400">
               Showing matches for <span className="text-brand-400">“{q}”</span>.{" "}

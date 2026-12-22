@@ -29981,3 +29981,22 @@ alert on end, and each alert here is kept under the page's product id. It would 
 - **Not extra `items` under the old ids:** the weekly biggest-drops email reads every item, and would list the product twice.
 - On the first check after a page joined another, a follow marked "missing" is not a restock: the page was gone, not the stock. No email.
 - `tests/sister-alerts.test.ts`.
+
+## 2026-12-22: The home, sealed and set price pages open with today's box, store and day
+
+ChatGPT opens the family's home pages about 570 times a day, more than any other page, and none of them said a price. Its free answers read only
+a page's title and about 200 characters from the h1 on (never the meta description), so what stands there is what it can quote.
+
+- **One sentence, `boxLine` in `lib/sealed-answer.ts`:** "Cheapest Radiance booster box in US stores on 22 Dec 2026: US$84.95 at Galactic Toys &
+  Collectibles." The box is the newest released set's (`newestReleasedSet`), so Legacy takes over on its own on 29 January.
+- **Stores only:** never eBay, Amazon, TCGplayer or Cardmarket. In stock and read inside 72 hours. A price no second store comes within a fifth of
+  is the likeliest misread, so it is not said; then the page reads as it did before.
+- **Home** (`/` in US prices, each country's page in its own): after the slogan and the buy phrase, which keep their places. The column is one step
+  wider, so it is still two lines on a laptop. Phones hide the whole sentence, as since 26 November.
+- **`/sealed`:** inside the intro's first, clamped paragraph (`HubIntro` `lead`), so the page is no taller. The page is one CDN copy: the US line is in
+  the HTML and `MarketSlots` shows the visitor's own country's.
+- **`/radiance-preorders`:** the line, then a shorter version of the old text. **`/legacy-preorders`:** who checked, where and when, so the box's price
+  and store right under it fall inside the same 200 characters.
+- The "from" tiles on both set pages leave eBay and Amazon out: the UK page said "Booster box from £42.30", one eBay listing, while no shop asks
+  under £75.
+- A shop's name that ends in a full stop ends the sentence (`endStop`): "at MasterSet Co.", never two stops. `tests/first-line.test.ts`.

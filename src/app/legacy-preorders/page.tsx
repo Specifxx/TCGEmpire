@@ -9,6 +9,7 @@ import { HubFaq } from "@/components/HubFaq";
 import { PreorderPriceTable, pricedPreorderGroups, preorderTableGroups, productAnchor } from "@/components/PreorderPriceTable";
 import { EbaySearchPanel } from "@/components/EbaySearchPanel";
 import { ReleaseAlertSignup } from "@/components/ReleaseAlertSignup";
+import { isAdMarketRow, lastChecked } from "@/lib/sealed-answer";
 import { headlineOffer, offerStock, openStoreCount } from "@/lib/sealed-offers";
 import { formatMoney } from "@/lib/format";
 import { affiliateUrl, isPaidLink, ebayLabel, ebaySealedQuery, ebaySearchUrl } from "@/lib/affiliate";
@@ -70,10 +71,10 @@ const LEGACY_OG_IMAGE = {
 };
 const PATH = "/legacy-preorders";
 
-/** Cheapest and dearest OPEN offer for one product, or null when none is open. */
+/** Cheapest and dearest OPEN offer for one product, or null when none is open. eBay and Amazon rows are ads, never the cheapest. */
 function openRange(g: SealedGroup | undefined, now: number): { low: number; high: number } | null {
   if (!g) return null;
-  const open = g.listings.filter((l) => offerStock(l, now) === "open").map((l) => l.priceCents);
+  const open = g.listings.filter((l) => !isAdMarketRow(l.retailer) && offerStock(l, now) === "open").map((l) => l.priceCents);
   if (!open.length) return null;
   return { low: Math.min(...open), high: Math.max(...open) };
 }
@@ -207,8 +208,10 @@ export default async function LegacyPreordersPage() {
   const allListings = listed.flatMap((g) => g.listings);
   const storesOpen = openStoreCount(allListings, now);
   const openOffers = allListings.filter((l) => offerStock(l, now) === "open").length;
+  const checked = lastChecked(allListings, now);
   const boxGroup = listed.find((g) => g.productType === "Booster Box");
-  const bestBox = boxGroup ? headlineOffer(boxGroup.listings, now) : null;
+  // eBay and Amazon rows are ads, never the cheapest.
+  const bestBox = boxGroup ? headlineOffer(boxGroup.listings.filter((l) => !isAdMarketRow(l.retailer)), now) : null;
   const bestBoxHref = bestBox ? affiliateUrl(bestBox.url, bestBox.retailer, PATH) : "#";
   const vault = openRange(listed.find((g) => g.productType === "Bundle"), now);
   // Launch fortnight (2026-12-21): the "in stock under MSRP" signup until 45 days
@@ -269,17 +272,13 @@ export default async function LegacyPreordersPage() {
           <h1 className="font-display text-2xl font-extrabold text-white sm:text-4xl">
             {stillUpcoming ? "Riftbound Legacy pre-order prices" : "Riftbound Legacy booster box prices"}
           </h1>
-          {stillUpcoming ? (
-            <p className="mt-2 text-sm leading-relaxed text-slate-300">
-              Every Legacy product our tracked {info.adjective} stores are taking pre-orders on, in {currency}. Sold-out
-              stores are left out.
-            </p>
-          ) : (
-            <p className="mt-2 text-sm leading-relaxed text-slate-300">
-              Legacy is out. Below is every Legacy product our tracked {info.adjective} stores have in stock, in{" "}
-              {currency}, cheapest first. Sold-out stores are left out.
-            </p>
-          )}
+          {/* Who checked, where and when, short enough that the box's price and store right under it stay inside the first 200
+              characters after the heading, which is all a free ChatGPT answer reads (2026-12-22). */}
+          <p className="mt-2 text-sm leading-relaxed text-slate-300">
+            {checked
+              ? `${stillUpcoming ? "Pre-order" : "In-stock"} prices at ${storesOpen} ${info.adjective} ${storesOpen === 1 ? "store" : "stores"}, last checked by RiftCompare on ${checked}. Sold-out stores are left out.`
+              : `No ${info.adjective} store we track ${stillUpcoming ? "is taking Legacy pre-orders" : "has Legacy in stock"} right now.`}
+          </p>
         </div>
 
         {listed.length > 0 && (

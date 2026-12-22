@@ -9,9 +9,10 @@
 // sentence, the table and the JSON-LD. Only open offers (in stock, read inside OFFER_STALE_H) count, exactly as the
 // price card's headline does. Nothing is invented: no offer, no price in the sentence and no Product node. Pure.
 
+import { CARDMARKET_RETAILER } from "./constants";
 import { COUNTRIES, DEFAULT_COUNTRY, type Country } from "./country";
 import { formatDayUtc, formatMoney, withThe } from "./format";
-import { offerStock, rankOffers } from "./sealed-offers";
+import { isMarketplaceRow, offerStock, rankOffers } from "./sealed-offers";
 import type { SealedGroup } from "./sealed-import";
 
 export interface SealedAnswer {
@@ -28,6 +29,11 @@ export interface SealedAnswer {
 /** True for a row that may never be the cheapest: eBay or Amazon. */
 export function isAdMarketRow(retailer: string): boolean {
   return retailer.startsWith("ebay") || retailer.startsWith("amazon");
+}
+
+/** A store's name at the end of a sentence: "MasterSet Co." brings its own full stop, so it never gets a second. */
+export function endStop(name: string): string {
+  return /[.!?]$/.test(name) ? name : `${name}.`;
 }
 
 export function sealedAnswer(
@@ -57,7 +63,7 @@ export function sealedAnswer(
     const what = opts.preorder ? "pre-order price" : "in-stock price";
     const verb = opts.preorder ? "taking pre-orders" : "in stock";
     sentence =
-      `Cheapest ${what} for ${withThe(g.name)} in ${place}${day ? ` (checked ${day})` : ""}: ${fmt(best.priceCents)} at ${best.retailerName}. ` +
+      `Cheapest ${what} for ${withThe(g.name)} in ${place}${day ? ` (checked ${day})` : ""}: ${fmt(best.priceCents)} at ${endStop(best.retailerName)} ` +
       `${n} of the ${total} ${total === 1 ? "store" : "stores"} we track ${n === 1 ? "has it" : "have it"} ${verb}.` +
       (g.msrpCents != null && !opts.preorder ? ` MSRP ${fmt(g.msrpCents)}.` : "");
   } else {
@@ -75,6 +81,35 @@ export function sealedAnswer(
       ? { lowCents: open[0].priceCents, highCents: Math.max(...open.map((l) => l.priceCents)), count: open.length }
       : null,
   };
+}
+
+type Listing = SealedGroup["listings"][number];
+
+/** The newest day any of these open offers was read, "22 Dec 2026"; null when none is open. */
+export function lastChecked(listings: readonly Listing[], now = Date.now()): string | null {
+  const days = listings.filter((l) => l.lastSeen && offerStock(l, now) === "open").map((l) => Date.parse(String(l.lastSeen)));
+  const t = Math.max(...days);
+  return days.length && !Number.isNaN(t) ? formatDayUtc(t, true) : null;
+}
+
+/** How much more the next store may ask before a lone low price is left unsaid. */
+const BACKED = 1.2;
+
+/**
+ * The first line of a page about one box (the home pages, /sealed, a set's price page; AI answers, 2026-12-22): "Cheapest Radiance booster box
+ * in US stores on 22 Dec 2026: US$84.95 at Galactic Toys." Free ChatGPT reads a page's title and about 200 characters from the h1 on,
+ * so price, store, country and day stand in one sentence. Stores only: never eBay, Amazon, TCGplayer or Cardmarket. A price no second
+ * store comes near is the likeliest misread, so it is not said.
+ */
+export function boxLine(what: string, listings: readonly Listing[] | undefined, country: Country, now = Date.now()): string | null {
+  const stores = (listings ?? []).filter((l) => !isAdMarketRow(l.retailer) && !isMarketplaceRow(l) && l.retailer !== CARDMARKET_RETAILER);
+  const open = rankOffers(stores.filter((l) => offerStock(l, now) === "open"), now);
+  const best = open[0];
+  const next = open.find((l) => l.retailer !== best?.retailer);
+  const day = best ? lastChecked([best], now) : null;
+  if (!best || !day || !next || next.priceCents > best.priceCents * BACKED) return null;
+  const { adjective, currency } = COUNTRIES[country];
+  return `Cheapest ${what} in ${adjective} stores on ${day}: ${formatMoney(best.priceCents, currency)} at ${endStop(best.retailerName)}`;
 }
 
 /**
