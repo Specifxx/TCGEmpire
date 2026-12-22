@@ -1,2 +1,4 @@
 gundam-compare 6h
 lorcana-compare 6h
+cyberpunkcompare 12h
+
