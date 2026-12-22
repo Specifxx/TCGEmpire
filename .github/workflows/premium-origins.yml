@@ -6,9 +6,6 @@ name: Premium origins
 # also packed into the run's annotations, readable through the check-runs API.
 
 on:
-  push:
-    branches: [claude/project-thread-a3lapl]
-    paths: [scripts/premium-usage.ts]
   workflow_dispatch:
     inputs:
       days:

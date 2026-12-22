@@ -15,6 +15,7 @@ import { NavIcon } from "@/components/NavIcon";
 import { PremiumNavLink } from "@/components/PremiumNavLink";
 import { WatchlistSnapshot } from "@/components/WatchlistSnapshot";
 import { WelcomeChecklist } from "@/components/WelcomeChecklist";
+import { PremiumSetup } from "@/components/PremiumSetup";
 import { HeardAboutUs } from "@/components/HeardAboutUs";
 import { getWelcomePicks } from "@/lib/welcome-picks";
 
@@ -100,6 +101,9 @@ export default async function DashboardPage() {
           only on /profile and at the foot of the homepage. */}
       <WelcomeChecklist picks={await getWelcomePicks()} />
       <HeardAboutUs />
+
+      {/* The paid alerts this member has not switched on yet, one tap each; gone once they are on. */}
+      <PremiumSetup user={user} market={country} place="dashboard" />
 
       {/* Portfolio + watchlist snapshots */}
       <div className="mt-6 grid gap-4 sm:grid-cols-2">

@@ -29458,3 +29458,20 @@ sites, OP Compare's "bar" smart-ad format and this site's Android test strip. Al
 the rc-db1 lines too). What stays: ads inside the page (price-table rows, the phone TCGplayer row, the quick view strip), the
 bottom nav, sticky buy bars on product pages, the small Feedback buttons, alerts and sign-in a visitor asks for. The giveaway itself
 is unchanged: its page, home strip and footer link still reach it. Turn any of these back on only with the owner.
+
+## 2026-12-22: Premium that sets itself up (owner: "improve our premium features")
+
+**What payers use.** A counts-only read of the database (`scripts/premium-usage.ts`, in `premium-origins.yml`): of 15 paying
+members, 5 watch cards (median 8), 3 keep a binder, and none has a target price, a deal alert or a Best Basket plan since October.
+7 of the 15 were active in 30 days. Of 17 who left, 12 left at the end of a trial, and 13 of the 17 watched nothing. The paid
+features exist and sit unused, because each one has to be found and then typed in, card by card. So the work is switching them on,
+not adding more of them. This is the owner's own exception to the Premium feature freeze of 11 Dec; prices and tiers are unchanged.
+
+- **One tap, a target on every watched card (Premium):** 5, 10, 15 or 20% under today's price (`lib/target-bulk.ts`,
+  `POST /api/alerts/watchlist/targets`). "Today's price" is the alert price the alert run itself compares with, per watch and market. Only
+  watches with no target are written; a card no store lists is skipped and counted; Undo clears exactly what the tap set.
+  A free account keeps its one target and sees one line on /watching (surface `gate:bulk-targets`).
+- **"Put Premium to work"** on /dashboard and /premium/welcome (`PremiumSetup.tsx`): the paid alerts a member has not switched on,
+  one tap each (targets, the daily deals email). Lines go once the alert is on. Nothing is ever on by default (email policy, 21 Dec).
+- **Read it:** re-run *Premium origins* on 5 and 19 Jan: paying members with a target (0 of 15 on 22 Dec) and with a deal alert (0 of 15).
+  Taps are the events `bulk_targets` and `deal_alert_tap`. Too few payers for an A/B test, so this is a before and after.
