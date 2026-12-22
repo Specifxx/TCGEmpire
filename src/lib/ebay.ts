@@ -1321,15 +1321,20 @@ const PLURAL_UNITS = /(?<![\d.])\b(\d{1,3})\s+(?:sealed\s+)?(?:(?:booster|nexus\
 const SMALL_GRADER = /\bpcg\s*\d/i;
 const LOOSE_DECK = /\bbrick\s*only\b/i;
 const OPENED_PACK = /\bopen\s+(?:packs?|box)\b/i;
-const CARD_LOT = /\b\d{3,}\s*(?:cards|cartas|karten|cartes|carte)\b/i;
+const CARD_LOT = /\b\d{3,}\s*(?:total\s+)?(?:cards|cartas|karten|cartes|carte)\b/i;
+// For a product of one set, a listing that names two sets is several products or a pick of one (22 Dec 2026): "2 Booster Boxes Vendetta &
+// Origins 741 total cards" (S$92.25, opened) was the cheapest Vendetta box in Singapore, "Pre-Rift Kits Spiritforged Unleashed Vendetta" the
+// Spiritforged kit in Australia.
+const SET_WORDS = /\b(origins|spirit\s?forged|unleashed|vendetta|radiance|legacy|reckoning)\b/gi;
 
-/** Why an eBay title is not ONE of `productType`, or null when nothing in it says so. Pure; refuses only. */
-export function wrongSealedEbayProduct(title: string, productType: string): string | null {
+/** Why an eBay title is not ONE of `productType` (of the set `setCode`, when it has one), or null when nothing in it says so. Pure; refuses only. */
+export function wrongSealedEbayProduct(title: string, productType: string, setCode?: string | null): string | null {
   const t = title ?? "";
   if (SMALL_GRADER.test(t)) return "graded";
   if (LOOSE_DECK.test(t)) return "brick only";
   if (OPENED_PACK.test(t)) return "opened";
   if (CARD_LOT.test(t)) return "card lot";
+  if (setCode && new Set([...t.matchAll(SET_WORDS)].map((m) => flatName(m[1]))).size > 1) return "several sets";
   const champ = productType.match(/^(?:Champion|Trial) Deck \(([^)]+)\)(?: Display)?$/)?.[1];
   // Only a real champion: TCGplayer-derived groups such as "Champion Deck (Set 1)" or "(Eng)" name none, and keep eBay.
   if (champ && new RegExp(`^(?:${SEALED_DECK_CHAMPIONS.source})$`, "i").test(champ)) {
@@ -1462,7 +1467,7 @@ export async function searchEbaySealed(
     // A case of another quantity (a "Case of 4", two cases, a sleeved display) is not the six-box case.
     .filter((it) => productType !== "Booster Case" || !wrongBoosterCaseQuantity(it.title ?? ""))
     // Another champion's deck, a loose deck, a lot or a bundle of several, an opened pack, a small grader's slab.
-    .filter((it) => !wrongSealedEbayProduct(it.title ?? "", productType))
+    .filter((it) => !wrongSealedEbayProduct(it.title ?? "", productType, setCode))
     .sort((a, b) => delivered(a) - delivered(b));
 
   // Secondary net for a low outlier that cleared the floor (e.g. a mis-listed item in

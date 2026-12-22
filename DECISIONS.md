@@ -30000,3 +30000,18 @@ a page's title and about 200 characters from the h1 on (never the meta descripti
 - The "from" tiles on both set pages leave eBay and Amazon out: the UK page said "Booster box from £42.30", one eBay listing, while no shop asks
   under £75.
 - A shop's name that ends in a full stop ends the sentence (`endStop`): "at MasterSet Co.", never two stops. `tests/first-line.test.ts`.
+
+## 2026-12-22: An eBay box is held against the shops' middle price, and names one set
+
+An eBay row is kept only at half the shops' price or more (`sealedFloorCents`). That price was the cheapest shop's, so one low or misnamed shop
+row let a wrong listing in, and it then stood as the lowest price on the page. Read on all 242 eBay sealed rows of 22 December:
+
+- **The middle price once three shops have the product in stock** (`shopReference`), the cheapest shop below that. It refuses five more rows:
+  "Radiance Booster Box" at GBP 42.30 (eleven UK shops from GBP 75), a GBP 10 "Showdown Decks", deck displays at one deck's price in Australia
+  (A$44.99) and Canada (C$50), and T1's Player Bundle at US$153.99 as the Worlds bundle (US$615 and up). Sold-out shops do not count towards the
+  three, so a Spiritforged box at S$150.88 in Singapore stays (three sold-out shops, the cheapest at S$160).
+- **A product of one set is refused when the title names two:** "2 Booster Boxes Vendetta & Origins 741 total cards" (opened) was Singapore's
+  cheapest Vendetta box at S$92.25; an A$265.70 Pre-Rift kit and a US$100 Nexus Night pack named three and five sets.
+- **No eBay search for a box, case or pack whose set no shop names** ("Riftbound - League Of Legends - Booster Box"): eBay can only answer with
+  some set's box. One Radiance box at US$99 stood on `/sealed` as two more products.
+- Ten of the 242 rows go and nothing else changes: every rule only refuses. `tests/ebay-sealed-one-product.test.ts`.
