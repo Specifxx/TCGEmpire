@@ -1,5 +1,5 @@
-gundam-compare 72h
-lorcana-compare 72h
-cyberpunkcompare 72h
-dexcompare 72h
-mtgcompare 72h
+gundam-compare 23h
+lorcana-compare 23h
+cyberpunkcompare 23h
+dexcompare 23h
+mtgcompare 23h
