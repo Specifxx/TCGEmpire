@@ -285,7 +285,7 @@ export default async function LegacyPreordersPage() {
         {listed.length > 0 && (
           <>
           {/* The answer first (2026-12-22): the cheapest open box, its store and a link to it, on a phone's first screen. */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-xl bg-black/30 p-3">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-xl border border-ink-800 bg-ink-900/70 p-3">
             <div className="min-w-0 flex-1 basis-52">
               <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Booster box from</p>
               {bestBox ? (
@@ -317,18 +317,18 @@ export default async function LegacyPreordersPage() {
             )}
           </div>
           <dl className="mt-2 grid grid-cols-3 gap-2">
-            <div className="rounded-xl bg-black/30 p-2.5 sm:p-3">
+            <div className="rounded-xl border border-ink-800 bg-ink-900/70 p-2.5 sm:p-3">
               <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Vault Bundle from</dt>
               <dd className="num mt-1 text-base sm:text-xl font-extrabold text-gold">
                 {vault ? formatMoney(vault.low, currency) : <span className="font-sans text-base text-slate-400">{stillUpcoming ? "None open yet" : "None in stock"}</span>}
               </dd>
             </div>
-            <div className="rounded-xl bg-black/30 p-2.5 sm:p-3">
+            <div className="rounded-xl border border-ink-800 bg-ink-900/70 p-2.5 sm:p-3">
               <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">{stillUpcoming ? "Stores taking pre-orders" : "Stores with stock"}</dt>
               <dd className="num mt-1 text-base sm:text-xl font-extrabold text-white">{storesOpen}</dd>
               <dd className="text-xs text-slate-400">in {info.place}</dd>
             </div>
-            <div className="rounded-xl bg-black/30 p-2.5 sm:p-3">
+            <div className="rounded-xl border border-ink-800 bg-ink-900/70 p-2.5 sm:p-3">
               <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">{stillUpcoming ? "Open pre-orders" : "In-stock offers"}</dt>
               <dd className="num mt-1 text-base sm:text-xl font-extrabold text-white">{openOffers}</dd>
               <dd className="text-xs text-slate-400">across {listed.length} products</dd>
