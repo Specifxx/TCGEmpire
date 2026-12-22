@@ -18,7 +18,7 @@ import { HubIntro } from "@/components/HubIntro";
 import { RelatedGuides } from "@/components/RelatedGuides";
 import { guidesForTool } from "@/lib/content/tool-guides";
 import { faqPage, ldJson, webPage } from "@/lib/jsonld";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 
 export const revalidate = 86400;
 
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     "riftbound card value calculator",
     "riftbound box ev",
   ],
-  openGraph: pageOpenGraph({
+  openGraph: siteOpenGraph({
     title: "Free Riftbound TCG Tools & Calculators",
     description: "Box EV, deck and list pricing and trade calculators free for everyone, plus Deal Finder, Rising Cards, Best Basket and Demand Finder.",
     url: "/tools",

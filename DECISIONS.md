@@ -29496,6 +29496,20 @@ serves MTG Compare (`mtgcompare.app/push-feed.json`): topics `restock` (no US st
 `GET /api/sister-push` answers the PUBLIC key and each site's topics, so a new site needs no Vercel variable and its button stays
 hidden until this service supports it. Dex's trial and its 18 Jan end are unchanged. `tests/web-push.test.ts`.
 
+## 2026-12-22: SEO and AEO audit of every live site: what was fixed here
+
+Bill: "full audit ... just deploy it urgently ... focus on seo and AEO", then "maximise page visitors for all our websites rather
+than affiliate link clicks". A crawl of up to 900 URLs a site plus Search Console and Vercel's error logs.
+
+- `/embed/index` answered HTTP 500: it reads its query string while declaring `revalidate`. It is `force-dynamic` now and keeps its
+  one-day CDN header.
+- 24 page types (stores, champions, keywords, card hubs, tools; about 340 URLs) were shared with no picture because a page's
+  `openGraph` replaces the layout's. `siteOpenGraph` (`lib/seo.ts`) adds the site's share image; `tests/og-default-image.test.ts`
+  fails a page without one, and a page that would switch off its own `opengraph-image` file.
+- Two dead links in articles (the K'Sante champion page and a retired store).
+- The live-price sister sites (Gundam, Lorcana, Cyberpunk, MTG, Dex) answered HTTP 500 to the first request after a static page or
+  sitemap expired; the cause and the fix are in their own DECISIONS.md.
+
 ## 2026-12-22: The earnings dashboard opens on one phone-sized overview
 
 Bill: "tidy up our earnings dashboard and make it better especially one phone". On a 390 px phone the page was over 20,000 px tall and

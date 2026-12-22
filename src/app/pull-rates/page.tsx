@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { HubFaq } from "@/components/HubFaq";
 import { PullRateTable } from "@/components/PullRateTable";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { faqPage, ldJson } from "@/lib/jsonld";
 import { getPullTally } from "@/lib/pull-rates-server";
 import { MIN_MEMBERS, MIN_PACKS, onePer, onePerText, PULL_RATE_SETS, setIsOpen, toPublish } from "@/lib/pull-rates";
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: pageAlternates("/pull-rates"),
-  openGraph: pageOpenGraph({ title: TITLE, description: DESCRIPTION, url: "/pull-rates" }),
+  openGraph: siteOpenGraph({ title: TITLE, description: DESCRIPTION, url: "/pull-rates" }),
 };
 
 const FAQS = [
