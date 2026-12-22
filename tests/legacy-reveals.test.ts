@@ -141,7 +141,7 @@ test("the counts name numbered cards, Showcase prints and runes apart, and a day
     collectorNumber,
     facts: collectorNumber === "223/239" ? { type: "Legend", energyCost: null, might: null, domain: null, rarity: null, text: null } : null,
   }));
-  assert.deepEqual(revealCounts(items), { total: 5, numbered: 2, showcase: 2, runes: 1 });
+  assert.deepEqual(revealCounts(items), { total: 5, numbered: 2, signature: 0, overnumbered: 1, special: 0, altart: 1, rune: 1, basic: 0 });
   assert.equal(revealCountLine(revealCounts(items)), "2 of the 239 numbered cards, 2 Showcase prints and 1 alternate-art rune");
   assert.equal(revealCountLine(revealCounts(items.slice(0, 2))), "2 of the 239 numbered cards");
   assert.deepEqual(revealShelves(items)[0].items.map((i) => i.collectorNumber), ["029a/239", "252/239", "223/239", "029/239", "R01A"]);

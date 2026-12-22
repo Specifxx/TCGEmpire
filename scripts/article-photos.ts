@@ -96,6 +96,12 @@ const HAND: Record<string, Photo[]> = {
     { src: "/legacy-spoilers/lgc-252-singed-mad-chemist.jpg", alt: "Singed, Mad Chemist (Legacy, Showcase 252/239) card" },
     { src: "/legacy-spoilers/lgc-029-tryndamere-wrathful.jpg", alt: "Tryndamere, Wrathful (Legacy) card" },
   ],
+  // Legacy's first chase card and two signed Radiance Legends, until Legacy shows a Signature of its own.
+  "riftbound-legacy-signature-cards": [
+    { src: "/legacy-spoilers/lgc-252-singed-mad-chemist.jpg", alt: "Singed, Mad Chemist (Legacy, Showcase 252/239) card" },
+    { src: "/radiance-spoilers/seraphine-starry-eyed-songstress-signature.jpg", alt: "Seraphine, Starry-Eyed Songstress (Radiance Signature, 174*/167) card" },
+    { src: "/radiance-spoilers/riven-the-exile-signature.jpg", alt: "Riven, The Exile (Radiance Signature, 173*/167) card" },
+  ],
 };
 
 const out: Record<string, Photo[]> = {};

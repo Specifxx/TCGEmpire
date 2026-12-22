@@ -160,7 +160,7 @@ Legacy, the next set, releases on 29 January 2027, with previews from 13 Decembe
 
 **Is the Signature price the sold price?** No. It is the cheapest in-stock listing. Sold prices are not published for these cards, and the cheapest listing is often one seller.
 
-**Where can I compare Radiance prices today?** Every card has its own page with prices from the stores we track, and [the Radiance set page](/sets/radiance) lists all of them.
+**Where can I compare Radiance prices today?** Every card has its own page with prices from the stores we track, and [the Radiance set page](/sets/radiance) lists all of them. The next set's Signatures are on the [Legacy Signature cards list](/blog/riftbound-legacy-signature-cards).
 `,
   },
   {

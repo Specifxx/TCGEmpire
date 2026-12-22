@@ -29673,3 +29673,20 @@ Bill: "two each for today", then "for riftcompare focus on legacy ... any legacy
 - `/blog/riftbound-legacy-booster-box-vs-vault-bundle` helps a buyer choose a product. Its prices are the cheapest open store
   pre-orders on 22 December, marketplaces left out. `/legacy-preorders` still owns the live prices.
 - Both are linked from the older Legacy posts and from the set page's guides. Code: `src/lib/content/legacy-december-articles.ts`.
+
+## 2026-12-22: Legacy has its Signature page before the first preview, and the page fills itself
+
+Bill: "we need to 1. understand why our sites wer eperforming well before / 2. Implement changes to help us reach a higher peak".
+Radiance's Signature post was the best Google page the site had at its October peak: about 150 clicks a week, twice the home page. It was
+written six days before release. We found no other site with a Legacy one on 22 December, and Riot's previews start on 4 January.
+
+- `/blog/riftbound-legacy-signature-cards` (`reveals: "legacy-chase"`) reads the reveal log the spoilers post reads. The number alone says
+  what a card is (`printKind`, `lib/reveals/legacy-items.ts`), and the star makes it a Signature. So one logged card is in the list, the
+  Legend table and the title within minutes. The spoilers post counts with the same function.
+- **Prices are medians.** A Signature has a handful of sellers, so one day's lowest price, or a market price, says little. The page gives
+  the middle, cheapest and dearest Signature of each set on 21 December, and `tests/legacy-signatures.test.ts` recounts them from
+  `data/price-history/cards/`.
+- **No forecast and no promised number.** "12 or more" is labelled as ours. Riot has published one Signature rate, for Origins.
+- The two priced galleries wait in the body until release day: until then they would query for cards that no store sells.
+- `/blog/riftbound-radiance-signature-cards` keeps "riftbound signature cards"; the spoilers post keeps "legacy spoilers".
+- Read on 19 January with the spoilers post: Google clicks a week to this page, and that the spoilers post has not lost its own.

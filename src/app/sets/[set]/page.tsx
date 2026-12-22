@@ -75,6 +75,7 @@ const PRE_RELEASE_LINKS: Record<string, { href: string; label: string }[]> = {
   legacy: [
     { href: "/legacy-preorders", label: "Pre-order prices, every store" },
     { href: "/blog/riftbound-legacy-spoilers-set-6", label: "Spoilers: what Riot has shown" },
+    { href: "/blog/riftbound-legacy-signature-cards", label: "Signature cards: the list so far" },
     { href: "/blog/where-to-buy-riftbound-legacy", label: "Where to buy, by country" },
     { href: "/blog/riftbound-legacy-champion-decks", label: "Champion Decks & Proving Grounds 2" },
     { href: "/blog/riftbound-legacy-pack-changes-and-card-templating", label: "How Legacy packs change" },
