@@ -901,6 +901,48 @@
     "variants": [],
     "fingerprint": "bdf625fc04ebf67f"
   },
+  "/blog/riftbound-radiance-vault-bundle-vs-booster-box.jpg": {
+    "src": "/blog/riftbound-radiance-vault-bundle-vs-booster-box.jpg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 64383,
+    "webp": "/blog/riftbound-radiance-vault-bundle-vs-booster-box.webp",
+    "webpBytes": 36664,
+    "avif": "/blog/riftbound-radiance-vault-bundle-vs-booster-box.avif",
+    "avifBytes": 26807,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/blog/riftbound-radiance-vault-bundle-vs-booster-box-480w.webp"
+      },
+      {
+        "w": 768,
+        "src": "/blog/riftbound-radiance-vault-bundle-vs-booster-box-768w.webp"
+      }
+    ],
+    "fingerprint": "684ba6af7c02a07c"
+  },
+  "/blog/riftbound-radiance-vs-vendetta-booster-box.jpg": {
+    "src": "/blog/riftbound-radiance-vs-vendetta-booster-box.jpg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 64986,
+    "webp": "/blog/riftbound-radiance-vs-vendetta-booster-box.webp",
+    "webpBytes": 37702,
+    "avif": "/blog/riftbound-radiance-vs-vendetta-booster-box.avif",
+    "avifBytes": 27210,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/blog/riftbound-radiance-vs-vendetta-booster-box-480w.webp"
+      },
+      {
+        "w": 768,
+        "src": "/blog/riftbound-radiance-vs-vendetta-booster-box-768w.webp"
+      }
+    ],
+    "fingerprint": "8eaeeb348aad2027"
+  },
   "/blog/riftbound-radiance-what-we-know.png": {
     "src": "/blog/riftbound-radiance-what-we-know.png",
     "width": 1200,
@@ -1198,6 +1240,18 @@
     "variants": [],
     "fingerprint": "7bcad76b1c7ada25"
   },
+  "/collab-cards/guardian-angel-sfd-051-221-champion.jpg": {
+    "src": "/collab-cards/guardian-angel-sfd-051-221-champion.jpg",
+    "width": 715,
+    "height": 995,
+    "bytes": 99690,
+    "webp": null,
+    "webpBytes": null,
+    "avif": "/collab-cards/guardian-angel-sfd-051-221-champion.avif",
+    "avifBytes": 72512,
+    "variants": [],
+    "fingerprint": "a91d26a9ea7fc8c4"
+  },
   "/collab-cards/ivern-green-father-unl-002-003-secret-garden.jpg": {
     "src": "/collab-cards/ivern-green-father-unl-002-003-secret-garden.jpg",
     "width": 337,
@@ -1269,6 +1323,18 @@
     "avifBytes": 48033,
     "variants": [],
     "fingerprint": "78924bc33d17e890"
+  },
+  "/collab-cards/miss-fortune-buccaneer-t1s-004s-005-serial-numbered.jpg": {
+    "src": "/collab-cards/miss-fortune-buccaneer-t1s-004s-005-serial-numbered.jpg",
+    "width": 720,
+    "height": 1000,
+    "bytes": 116606,
+    "webp": null,
+    "webpBytes": null,
+    "avif": "/collab-cards/miss-fortune-buccaneer-t1s-004s-005-serial-numbered.avif",
+    "avifBytes": 92574,
+    "variants": [],
+    "fingerprint": "1cf25f43ca901706"
   },
   "/collab-cards/packed-amphitheater-kdc-005-005-k-da-couture.jpg": {
     "src": "/collab-cards/packed-amphitheater-kdc-005-005-k-da-couture.jpg",
@@ -1512,6 +1578,210 @@
       }
     ],
     "fingerprint": "b222d3de955e3577"
+  },
+  "/legacy-spoilers/lgc-029-tryndamere-wrathful.jpg": {
+    "src": "/legacy-spoilers/lgc-029-tryndamere-wrathful.jpg",
+    "width": 600,
+    "height": 838,
+    "bytes": 105353,
+    "webp": "/legacy-spoilers/lgc-029-tryndamere-wrathful.webp",
+    "webpBytes": 71810,
+    "avif": "/legacy-spoilers/lgc-029-tryndamere-wrathful.avif",
+    "avifBytes": 47670,
+    "variants": [],
+    "fingerprint": "37311f28670ab3dc"
+  },
+  "/legacy-spoilers/lgc-041-scaled-snapper.jpg": {
+    "src": "/legacy-spoilers/lgc-041-scaled-snapper.jpg",
+    "width": 600,
+    "height": 840,
+    "bytes": 93043,
+    "webp": "/legacy-spoilers/lgc-041-scaled-snapper.webp",
+    "webpBytes": 64224,
+    "avif": "/legacy-spoilers/lgc-041-scaled-snapper.avif",
+    "avifBytes": 40915,
+    "variants": [],
+    "fingerprint": "b5e89374a929414a"
+  },
+  "/legacy-spoilers/lgc-056-backwoods-ascetic.jpg": {
+    "src": "/legacy-spoilers/lgc-056-backwoods-ascetic.jpg",
+    "width": 600,
+    "height": 838,
+    "bytes": 90870,
+    "webp": "/legacy-spoilers/lgc-056-backwoods-ascetic.webp",
+    "webpBytes": 58322,
+    "avif": "/legacy-spoilers/lgc-056-backwoods-ascetic.avif",
+    "avifBytes": 40175,
+    "variants": [],
+    "fingerprint": "97c2a7ebf7e6d8b8"
+  },
+  "/legacy-spoilers/lgc-095-piltovan-demolisher.jpg": {
+    "src": "/legacy-spoilers/lgc-095-piltovan-demolisher.jpg",
+    "width": 600,
+    "height": 838,
+    "bytes": 107890,
+    "webp": "/legacy-spoilers/lgc-095-piltovan-demolisher.webp",
+    "webpBytes": 76588,
+    "avif": "/legacy-spoilers/lgc-095-piltovan-demolisher.avif",
+    "avifBytes": 49380,
+    "variants": [],
+    "fingerprint": "ff456cfbc43ca869"
+  },
+  "/legacy-spoilers/lgc-135-journey-to-the-freljord.jpg": {
+    "src": "/legacy-spoilers/lgc-135-journey-to-the-freljord.jpg",
+    "width": 600,
+    "height": 838,
+    "bytes": 88065,
+    "webp": "/legacy-spoilers/lgc-135-journey-to-the-freljord.webp",
+    "webpBytes": 59728,
+    "avif": "/legacy-spoilers/lgc-135-journey-to-the-freljord.avif",
+    "avifBytes": 44314,
+    "variants": [],
+    "fingerprint": "51a0f1568a435635"
+  },
+  "/legacy-spoilers/lgc-171-conflicted-conscript.jpg": {
+    "src": "/legacy-spoilers/lgc-171-conflicted-conscript.jpg",
+    "width": 600,
+    "height": 838,
+    "bytes": 83795,
+    "webp": "/legacy-spoilers/lgc-171-conflicted-conscript.webp",
+    "webpBytes": 52930,
+    "avif": "/legacy-spoilers/lgc-171-conflicted-conscript.avif",
+    "avifBytes": 37502,
+    "variants": [],
+    "fingerprint": "80f1313f0339f028"
+  },
+  "/legacy-spoilers/lgc-205-singed-mad-chemist.jpg": {
+    "src": "/legacy-spoilers/lgc-205-singed-mad-chemist.jpg",
+    "width": 600,
+    "height": 838,
+    "bytes": 96866,
+    "webp": "/legacy-spoilers/lgc-205-singed-mad-chemist.webp",
+    "webpBytes": 64818,
+    "avif": "/legacy-spoilers/lgc-205-singed-mad-chemist.avif",
+    "avifBytes": 45225,
+    "variants": [],
+    "fingerprint": "70c7ae2edf8b53ee"
+  },
+  "/legacy-spoilers/lgc-214-upgrade.jpg": {
+    "src": "/legacy-spoilers/lgc-214-upgrade.jpg",
+    "width": 600,
+    "height": 838,
+    "bytes": 109355,
+    "webp": "/legacy-spoilers/lgc-214-upgrade.webp",
+    "webpBytes": 76866,
+    "avif": "/legacy-spoilers/lgc-214-upgrade.avif",
+    "avifBytes": 50720,
+    "variants": [],
+    "fingerprint": "f51bc2098d93d8cd"
+  },
+  "/legacy-spoilers/lgc-223-lux-light-of-demacia.jpg": {
+    "src": "/legacy-spoilers/lgc-223-lux-light-of-demacia.jpg",
+    "width": 600,
+    "height": 838,
+    "bytes": 122523,
+    "webp": "/legacy-spoilers/lgc-223-lux-light-of-demacia.webp",
+    "webpBytes": 88664,
+    "avif": "/legacy-spoilers/lgc-223-lux-light-of-demacia.avif",
+    "avifBytes": 56046,
+    "variants": [],
+    "fingerprint": "fc4b0edbee9bb683"
+  },
+  "/legacy-spoilers/lgc-239-wanderers-seal.jpg": {
+    "src": "/legacy-spoilers/lgc-239-wanderers-seal.jpg",
+    "width": 600,
+    "height": 838,
+    "bytes": 79626,
+    "webp": "/legacy-spoilers/lgc-239-wanderers-seal.webp",
+    "webpBytes": 51540,
+    "avif": "/legacy-spoilers/lgc-239-wanderers-seal.avif",
+    "avifBytes": 35226,
+    "variants": [],
+    "fingerprint": "1c2d08be1c96b262"
+  },
+  "/legacy-spoilers/lgc-252-singed-mad-chemist.jpg": {
+    "src": "/legacy-spoilers/lgc-252-singed-mad-chemist.jpg",
+    "width": 600,
+    "height": 838,
+    "bytes": 117734,
+    "webp": null,
+    "webpBytes": null,
+    "avif": "/legacy-spoilers/lgc-252-singed-mad-chemist.avif",
+    "avifBytes": 76061,
+    "variants": [],
+    "fingerprint": "a1aeab06f8984533"
+  },
+  "/legacy-spoilers/lgc-r01a-fury-rune.jpg": {
+    "src": "/legacy-spoilers/lgc-r01a-fury-rune.jpg",
+    "width": 600,
+    "height": 838,
+    "bytes": 88783,
+    "webp": "/legacy-spoilers/lgc-r01a-fury-rune.webp",
+    "webpBytes": 55550,
+    "avif": "/legacy-spoilers/lgc-r01a-fury-rune.avif",
+    "avifBytes": 37313,
+    "variants": [],
+    "fingerprint": "ef0f3e876389f688"
+  },
+  "/legacy-spoilers/lgc-r02a-calm-rune.jpg": {
+    "src": "/legacy-spoilers/lgc-r02a-calm-rune.jpg",
+    "width": 600,
+    "height": 838,
+    "bytes": 104679,
+    "webp": "/legacy-spoilers/lgc-r02a-calm-rune.webp",
+    "webpBytes": 73108,
+    "avif": "/legacy-spoilers/lgc-r02a-calm-rune.avif",
+    "avifBytes": 46751,
+    "variants": [],
+    "fingerprint": "ea96c3a63a4a3fd8"
+  },
+  "/legacy-spoilers/lgc-r03a-mind-rune.jpg": {
+    "src": "/legacy-spoilers/lgc-r03a-mind-rune.jpg",
+    "width": 600,
+    "height": 838,
+    "bytes": 105986,
+    "webp": "/legacy-spoilers/lgc-r03a-mind-rune.webp",
+    "webpBytes": 75626,
+    "avif": "/legacy-spoilers/lgc-r03a-mind-rune.avif",
+    "avifBytes": 44241,
+    "variants": [],
+    "fingerprint": "1db7a82a89350ed6"
+  },
+  "/legacy-spoilers/lgc-r04a-body-rune.jpg": {
+    "src": "/legacy-spoilers/lgc-r04a-body-rune.jpg",
+    "width": 600,
+    "height": 838,
+    "bytes": 96629,
+    "webp": "/legacy-spoilers/lgc-r04a-body-rune.webp",
+    "webpBytes": 64916,
+    "avif": "/legacy-spoilers/lgc-r04a-body-rune.avif",
+    "avifBytes": 44041,
+    "variants": [],
+    "fingerprint": "a676564dd825ed06"
+  },
+  "/legacy-spoilers/lgc-r05a-chaos-rune.jpg": {
+    "src": "/legacy-spoilers/lgc-r05a-chaos-rune.jpg",
+    "width": 600,
+    "height": 838,
+    "bytes": 99572,
+    "webp": "/legacy-spoilers/lgc-r05a-chaos-rune.webp",
+    "webpBytes": 69114,
+    "avif": "/legacy-spoilers/lgc-r05a-chaos-rune.avif",
+    "avifBytes": 43001,
+    "variants": [],
+    "fingerprint": "7b244067ea95e6ee"
+  },
+  "/legacy-spoilers/lgc-r06a-order-rune.jpg": {
+    "src": "/legacy-spoilers/lgc-r06a-order-rune.jpg",
+    "width": 600,
+    "height": 838,
+    "bytes": 111816,
+    "webp": "/legacy-spoilers/lgc-r06a-order-rune.webp",
+    "webpBytes": 79436,
+    "avif": "/legacy-spoilers/lgc-r06a-order-rune.avif",
+    "avifBytes": 45284,
+    "variants": [],
+    "fingerprint": "a8e6eeed21a53f9f"
   },
   "/logo-c.png": {
     "src": "/logo-c.png",
