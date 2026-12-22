@@ -301,9 +301,9 @@ export interface SetInfo {
   sealedAvailable?: boolean;
   totalCards?: number;
   /**
-   * Riot's ANNOUNCED card count, Showcase printings included, when it differs
-   * from the printed `totalCards` run (Radiance: "180 cards (66 Showcase)"
-   * against a printed x/167). It is the denominator a reader checks a reveal
+   * Riot's ANNOUNCED card count, for a set whose printed `totalCards` run differed
+   * from it (Radiance: "180 cards (66 Showcase)" against a printed x/167) or is not
+   * known yet. It is the denominator a reader checks a reveal
    * count against — /sets/<slug>'s pre-release title ("N of 180 So Far") and
    * the hub's "N of 180 revealed" counter both read it, so they cannot
    * disagree. Never used for price-import matching; that is `totalCards`.
@@ -403,7 +403,7 @@ export const SETS: SetInfo[] = [
     hubReady: true,
   },
   // Set 6, from the same Riot rundown (lib/release-calendar.ts carries the
-  // sourced facts: 29 Jan 2027, 239 cards with 93 Showcase, the first set built
+  // sourced facts: 29 Jan 2027, 239 cards plus 93 Showcase, the first set built
   // for draft, one Common slot becoming a Legend-or-Battlefield slot). Added
   // 2026-10-25 (owner, two days after Radiance shipped: "we need to create a
   // coming soon for Legacy … just in advance"), so it renders exactly as
@@ -414,13 +414,14 @@ export const SETS: SetInfo[] = [
   // "LGC" IS RIOT'S CODE, from the same rundown that confirmed RAD (see the RAD
   // comment above), so no codeProvisional.
   //
-  // Deliberately NOT set, each for a reason:
-  //   • totalCards — the PRINTED denominator (the "x/167" on a card). No Legacy
-  //     card has surfaced, and setFromTotal() in lib/price-import.ts and
-  //     lib/tcgplayer.ts routes a listing's "x/NNN" by it; a guessed number
-  //     would mis-route real listings the day one appears.
-  //   • newFrom / sealedAvailable — nothing is out yet. (Sealed PRE-ORDERS are
-  //     already listed; they go to /legacy-preorders, not /sealed.)
+  // totalCards since 2026-12-22: the PRINTED denominator is known. Eleven cards
+  // have been shown and every one reads x/239 (Wanderer's Seal 239/239, the
+  // overnumbered Singed 252/239), so setFromTotal() in lib/price-import.ts and
+  // lib/tcgplayer.ts routes an "x/239" listing here too.
+  //
+  // Deliberately NOT set: newFrom / sealedAvailable — nothing is out yet.
+  // (Sealed PRE-ORDERS are already listed; they go to /legacy-preorders, not
+  // /sealed.)
   //
   // hubReady since 2026-11-01: /sets/legacy has its sourced hub
   // (lib/sets/legacy.ts, components/sets/LegacyHub.tsx), so it is indexable
@@ -430,8 +431,9 @@ export const SETS: SetInfo[] = [
     name: "Legacy",
     slug: "legacy",
     comingSoon: true,
-    // Riot's announced total, Showcase included ("239 (93 Showcase)"), the same
-    // kind of figure as Radiance's 180. Never used for price matching.
+    totalCards: 239,
+    // Riot's "239 (93 Showcase)": the numbered run, with the 93 on top of it
+    // (lib/sets/legacy.ts). The same number as totalCards, unlike Radiance's 180.
     announcedCards: 239,
     releasedOn: "2027-01-29",
     hubReady: true,
@@ -451,7 +453,7 @@ export const SETS: SetInfo[] = [
     name: "The Reckoning",
     slug: "the-reckoning",
     comingSoon: true,
-    // Riot's total, Showcase included ("264 (67 Showcase)"), like Legacy's 239. Never used for price matching.
+    // Riot's "264 (67 Showcase)": the numbered run, the 67 on top of it, like Legacy's 239. Never used for price matching.
     announcedCards: 264,
     releasedOn: "2027-04-30",
     // hubReady since 2026-11-24: /sets/the-reckoning has its sourced hub (lib/sets/reckoning.ts,

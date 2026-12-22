@@ -40,20 +40,28 @@ Compare against `src/lib/reveals/legacy-reveals.json`. Anything not in it is a n
    (`official` | `partner` | `stream` | `event`), `shownBy`, `source` {name, url},
    optional `imageVia` {name, url} when we host someone else's capture or render,
    `image` "/legacy-spoilers/<same>.jpg", `imageFrom` (direct image URL) and an
-   optional one-line `note`.
+   optional one-line `note`. Also `typeLine`, the printed type line without its domains
+   ("Champion Unit, Freljord"), and `domains` for a two-domain card (["Mind", "Order"]).
 3. Push the branch (`claude/*`). `.github/workflows/reveal-images.yml` fetches every
-   missing image into `public/legacy-spoilers/` (600 px JPEG, under 150 KB) and commits
-   it back. Pull, look at each image, then run `npx tsx --test tests/legacy-reveals.test.ts tests/manual-cards.test.ts`.
-4. Open the PR and merge. The cards get their pages and join the gallery
-   (`/sets/legacy#legacy-reveals`, the spoilers post, `/feeds/legacy-reveals.xml`) with
-   the next production build (`build-db-push.sh` runs `add-manual-cards.ts`). Content
-   rides the daily release; a big reveal day can ask the owner for an urgent release.
+   missing image into `public/legacy-spoilers/` (600 px JPEG, under 150 KB, and a 300 px
+   copy in `thumb/`) and commits it back. Pull, look at each image, then run
+   `npx tsx --test tests/legacy-reveals.test.ts tests/manual-cards.test.ts`.
+4. Open the PR and merge at once: a card is on the site **about seven minutes after the
+   merge**, without a release. `legacy-reveals-live.yml` purges the spoilers post and its
+   feed, which read the log, the card text and the pictures from `main`
+   (`src/lib/reveals/legacy-live.ts`); `/sets/legacy` follows within six hours. The card's
+   own page still comes with the next daily release (`build-db-push.sh` runs
+   `add-manual-cards.ts`), and the gallery links it from then on.
 5. When Riot's own gallery later lists a number we captured, `set-reveals.yml` skips it
    (the manual row owns it); swap the row's image to Riot's art and set `kind` stays as
    first revealed.
 
 ## After each batch
 
+- Read the live post once (`/blog/riftbound-legacy-spoilers-set-6`): the new cards lead the
+  gallery and their text is in the card list. Its count, title, description and date follow
+  the log by themselves; the prose does not, so change a sentence there only when a reveal
+  makes it wrong or answers it (a new Legend, a new keyword).
 - Add a line to `/mnt/project-files/seo/legacy-preview-log.md`.
 - Draft the Reddit post (r/riftboundtcg: link post to the spoilers post or `/sets/legacy`,
   short body with one simple table, never "I run/built this") and the Discord hub

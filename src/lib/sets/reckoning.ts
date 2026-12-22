@@ -67,7 +67,7 @@ export const RECKONING_FAQ: ReckoningFaq[] = [
   },
   {
     q: "How many cards are in The Reckoning?",
-    a: "264, per Riot, 67 of them Showcase printings. The set code is REC.",
+    a: "264 numbered cards, per Riot, plus 67 Showcase printings on top. The set code is REC.",
   },
   {
     q: "Which Legends are in The Reckoning?",

@@ -68,6 +68,8 @@ export function setFromTotal(total?: string): string | null {
     // isSetlessNumber() is built on this function, so without an entry here every
     // Radiance collector number reads as "setless".
     case 167: return "RAD";
+    // Legacy: every card shown so far is printed x/239, Wanderer's Seal as 239/239 (2026-12-22).
+    case 239: return "LGC";
     default: return null;
   }
 }

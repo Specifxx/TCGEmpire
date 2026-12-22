@@ -89,7 +89,14 @@ function productType(title: string): string {
   return "Booster Box";
 }
 
-const HAND: Record<string, Photo[]> = {};
+const HAND: Record<string, Photo[]> = {
+  // The set's cards have no catalogue photo until it is out: our own captures of the newest reveals.
+  "riftbound-legacy-spoilers-set-6": [
+    { src: "/legacy-spoilers/lgc-223-lux-light-of-demacia.jpg", alt: "Lux, Light of Demacia (Legacy) card" },
+    { src: "/legacy-spoilers/lgc-252-singed-mad-chemist.jpg", alt: "Singed, Mad Chemist (Legacy, Showcase 252/239) card" },
+    { src: "/legacy-spoilers/lgc-029-tryndamere-wrathful.jpg", alt: "Tryndamere, Wrathful (Legacy) card" },
+  ],
+};
 
 const out: Record<string, Photo[]> = {};
 for (const a of RAW_ARTICLES) {

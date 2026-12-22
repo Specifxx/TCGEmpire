@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { ARTICLES } from "../src/lib/articles";
+import { RELEASES, releaseDateLabel } from "../src/lib/release-calendar";
+import { LEGACY_LEGENDS_CONFIRMED, LEGACY_SHOWCASE_COUNT } from "../src/lib/sets/legacy";
 
 // Set sizes are stated across several articles, and they drifted: the sets-in-
 // order guide claimed Spirit Forged had 222 base cards and Unleashed 225, while
@@ -20,11 +22,12 @@ const PRINTED_SET_TOTALS: Record<string, number> = {
   SFD: 221,
   UNL: 219,
   VEN: 166,
+  RAD: 167,
 };
 
-// Sizes of sets that are ANNOUNCED but not yet printed — Radiance (~180, ships
-// 23 Oct 2026) and Legacy (239 per Riot's announcement; 346 was an early
-// third-party figure the Legacy posts now quote only to correct). These are real, citable figures that quite
+// Sizes of sets that are ANNOUNCED but not yet printed — Legacy (239 per Riot's
+// announcement) — and Radiance's announced 180, which its posts quote beside the
+// printed 167. These are real, citable figures that quite
 // legitimately appear in prose right next to a shipped set's name ("a step up
 // from Vendetta", "roughly double Radiance"), and the matcher below reads a
 // number's nearest set name as its subject. Without this list an announced size
@@ -40,7 +43,6 @@ const PRINTED_SET_TOTALS: Record<string, number> = {
 const ANNOUNCED_UNPRINTED: { size: number; name: RegExp }[] = [
   { size: 180, name: /radiance/i },
   { size: 239, name: /legacy/i },
-  { size: 346, name: /legacy/i },
 ];
 
 // Numbers that legitimately appear in prose and are NOT a base-set size: the
@@ -56,6 +58,7 @@ test("no article states a base-set size that contradicts the printed total", () 
     SFD: /spirit ?forged/i,
     UNL: /unleashed/i,
     VEN: /vendetta/i,
+    RAD: /radiance/i,
   };
 
   for (const a of ARTICLES) {
@@ -94,9 +97,9 @@ test("no article states a base-set size that contradicts the printed total", () 
 test("the sets-in-order table uses the printed totals", () => {
   const a = ARTICLES.find((x) => x.slug === "riftbound-sets-in-order");
   assert.ok(a, "riftbound-sets-in-order must exist");
-  // Table rows look like: | 3 | **Spirit Forged** | SFD | 221 (+66 Showcase) | — |
+  // Table rows look like: | 2. **[Spirit Forged](/sets/spiritforged)** (SFD) | 221 + 66 | 13 February 2026 |
   for (const [code, total] of Object.entries(PRINTED_SET_TOTALS)) {
-    const row = new RegExp(`\\|\\s*${code}\\s*\\|\\s*(\\d+)`).exec(a!.body);
+    const row = new RegExp(`\\(${code}\\)\\s*\\|\\s*(\\d+)`).exec(a!.body);
     assert.ok(row, `no table row found for ${code}`);
     assert.equal(
       Number(row![1]),
@@ -104,4 +107,23 @@ test("the sets-in-order table uses the printed totals", () => {
       `${code} row says ${row![1]} but every ${code} card is numbered out of /${total}`,
     );
   }
+});
+
+test("the sets-in-order table agrees with the release calendar: every dated set, its size and its date", () => {
+  // The guide said "Radiance is next" for two months after Radiance was out (found 2026-12-22).
+  const a = ARTICLES.find((x) => x.slug === "riftbound-sets-in-order")!;
+  for (const r of RELEASES.filter((e) => e.code)) {
+    const row = a.body.split("\n").find((l) => l.includes(`(${r.code}) |`));
+    assert.ok(row, `no row for ${r.name}`);
+    assert.ok(row.includes(`| ${r.cards}`), `${r.name}: the table's card count is not ${r.cards}`);
+    assert.ok(row.includes(`| ${releaseDateLabel(r.date)} |`), `${r.name}: the table's date is not ${releaseDateLabel(r.date)}`);
+  }
+  for (const l of LEGACY_LEGENDS_CONFIRMED) assert.ok(a.body.includes(l.name), `${l.name} is missing from the Legends table`);
+});
+
+test("no post says Legacy's Showcase printings are part of its 239 numbered cards", () => {
+  // They come on top (lib/sets/legacy.ts): the cards are printed x/239 and the Showcase ones are numbered past it.
+  const wrong = new RegExp(`239[^.|]{0,40}\\b${LEGACY_SHOWCASE_COUNT} of them|\\b${LEGACY_SHOWCASE_COUNT}\\b[^.|]{0,40}(out of|inside the) 239`, "i");
+  const bad = ARTICLES.filter((a) => wrong.test([a.excerpt, ...(a.summary ?? []), ...(a.faq ?? []).map((f) => f.a), a.body].join("\n")));
+  assert.deepEqual(bad.map((a) => a.slug), []);
 });

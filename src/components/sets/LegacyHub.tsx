@@ -104,7 +104,7 @@ export async function LegacyHub({ country }: { country: Country }) {
         <div>
           <dt className="text-xs uppercase tracking-wide text-slate-500">Set size</dt>
           <dd className="mt-0.5 font-semibold text-white">
-            {LEGACY_TOTAL_CARDS} cards <span className="text-slate-400">({LEGACY_SHOWCASE_COUNT} Showcase)</span>
+            {LEGACY_TOTAL_CARDS} cards <span className="text-slate-400">+ {LEGACY_SHOWCASE_COUNT} Showcase</span>
           </dd>
         </div>
         <div>

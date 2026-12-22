@@ -1,6 +1,8 @@
 import { Fragment } from "react";
-import { LegacyRevealGallery } from "@/components/sets/LegacyRevealGallery";
+import { LegacyRevealLead, LegacyRevealText } from "@/components/sets/LegacyRevealLead";
 import { getLegacyRevealTiles } from "@/lib/radiance-reveals";
+import { loadLegacyRevealItems } from "@/lib/reveals/legacy-live";
+import { legacySpoilersTitle, newestRevealDay } from "@/lib/reveals/legacy-items";
 import { TcgplayerPicks } from "@/components/TcgplayerPicks";
 import Link from "next/link";
 import { PageTrail } from "@/components/PageTrail";
@@ -358,8 +360,14 @@ export async function ArticleView({ article }: { article: Article }) {
   // Every legacy-tagged post until Legacy's street date (lib/sets/legacy.ts).
   // Never both: a post tagged for both sets keeps Radiance's block.
   const legacyCta = !preorderCta && carriesLegacyPreorderCta(article);
-  // A spoilers post's live reveal strip, placed with [[reveals]] (2026-11-27).
+  // A spoilers post opens with every revealed card, and [[reveals]] in its body places their text (2026-12-22; the strip in
+  // the body, 2026-11-27, sat over five phone screens down). Null from release day: the post reads as an ordinary one again.
   const reveals = article.reveals === "legacy" ? await getLegacyRevealTiles(DEFAULT_COUNTRY, 86400) : null;
+  const revealItems = reveals ? await loadLegacyRevealItems(reveals) : [];
+  const revealsLead = revealItems.length > 0;
+  const heading = revealsLead ? legacySpoilersTitle(revealItems.length) : article.title;
+  // A new card is an update to this post, whether or not anyone touched its words.
+  const updated = [article.updated, revealsLead ? newestRevealDay(revealItems) : null].filter(Boolean).sort().pop();
   const radianceAlertOpen = !!setByCode(RADIANCE_SET_CODE)?.comingSoon;
   // Radiance posts lead with "Follow the chase cards" instead of the email box
   // (2026-10-16 growth pass, components/ChaseWatchCta.tsx): their readers came
@@ -391,6 +399,16 @@ export async function ArticleView({ article }: { article: Article }) {
   for (let i = 1; i < bodyParts.length; i += 3) {
     if (bodyParts[i] === "embed") placed.add(parseInt(bodyParts[i + 1], 10));
   }
+  // The reveal list ends the spoilers post's first section, so the blocks that follow a first section wait for it: its heading
+  // promises the cards' text, not a box price.
+  const listFirst = revealsLead && bodyParts[1] === "reveals";
+  const afterFirstSection = (
+    <>
+      {guideSetName && Object.keys(guideBoxes).length ? <GuideSetBox boxes={guideBoxes} setName={guideSetName} /> : null}
+      {preorderCta && <RadiancePreorderCta placement="section" withSignup />}
+      {legacyCta && <LegacyPreorderCta placement="section" />}
+    </>
+  );
   // Whether the body positions the shop strip itself. The strip is worth far more
   // mid-article than under the fold — a reader deciding what to buy is at peak
   // intent right after the section that told them what to buy, not four blocks
@@ -412,12 +430,12 @@ export async function ArticleView({ article }: { article: Article }) {
   const articleLd = {
     "@context": "https://schema.org",
     "@type": isGuide ? "TechArticle" : "BlogPosting",
-    headline: article.title,
+    headline: heading,
     description: article.excerpt,
     datePublished: article.date,
     // dateModified defaults to the publish date until an article carries an
     // explicit `updated` — never older than datePublished.
-    dateModified: article.updated ?? article.date,
+    dateModified: updated ?? article.date,
     // Typed from lib/content/authors.ts: Bill's own articles as a Person, the
     // site's byline as an Organization — each what it truthfully is. See that
     // file's header on why no author is ever invented.
@@ -502,7 +520,7 @@ export async function ArticleView({ article }: { article: Article }) {
         ))}
       </div>
 
-      <h1 className="text-3xl font-extrabold leading-tight text-white">{article.title}</h1>
+      <h1 className="text-3xl font-extrabold leading-tight text-white">{heading}</h1>
       <div className="mt-3 text-sm text-slate-500">
         {/* The byline links to a real author page with a real bio, and to the
             editorial policy. Anonymous long-form content at scale is one of the
@@ -518,9 +536,9 @@ export async function ArticleView({ article }: { article: Article }) {
         {/* Real freshness signal — Article.updated already exists on ~30 articles
             but was never rendered anywhere, so a genuinely-refreshed guide looked
             exactly as stale as one that hadn't been touched since launch. */}
-        {article.updated && article.updated !== article.date && (
+        {updated && updated !== article.date && (
           <>
-            {" "}· <time dateTime={article.updated} className="text-slate-400">Updated {fmtDate(article.updated)}</time>
+            {" "}· <time dateTime={updated} className="text-slate-400">Updated {fmtDate(updated)}</time>
           </>
         )}
         {" "}·{" "}
@@ -533,8 +551,11 @@ export async function ArticleView({ article }: { article: Article }) {
           the H1 (lib/banlist.ts). */}
       {article.slug === BANLIST_SLUG && <BanListTable />}
 
+      {/* The spoilers post answers with the cards; the pre-order line keeps its place high on the page, after the newest day. */}
+      {revealsLead && <LegacyRevealLead items={revealItems}>{legacyCta && <LegacyPreorderCta placement="top" />}</LegacyRevealLead>}
+
       <div className="mt-4">
-        <ArticleShare url={articleUrl} title={article.title} />
+        <ArticleShare url={articleUrl} title={heading} />
       </div>
 
       {/* "Cheapest in the US now" (US buy-row A/B from 3 Dec): US visitors only, browser only, half of them. */}
@@ -551,7 +572,7 @@ export async function ArticleView({ article }: { article: Article }) {
           edge-to-edge (its scaled height never reaches the cap), while a portrait
           card photo is shown whole, letterboxed, rather than cropped or stretched
           to banner-tall. */}
-      {article.hero && (
+      {!revealsLead && article.hero && (
         <div className="mt-5 overflow-hidden rounded-xl border border-ink-700 bg-ink-900">
           <Picture
             src={article.hero.src}
@@ -584,7 +605,7 @@ export async function ArticleView({ article }: { article: Article }) {
       {/* Radiance pre-order CTA, first placement: above the TL;DR, so it is on
           the first screen of the site's highest-traffic post. */}
       {preorderCta && <RadiancePreorderCta placement="top" />}
-      {legacyCta && <LegacyPreorderCta placement="top" />}
+      {legacyCta && !revealsLead && <LegacyPreorderCta placement="top" />}
 
       {/* Answer-first TL;DR — the block a featured snippet or an AI answer engine
           lifts. Above the fold, above the first ad. */}
@@ -627,9 +648,7 @@ export async function ArticleView({ article }: { article: Article }) {
                   <ArticleSignupCta placement="article_intro" radianceSeason={radianceSeason} legacySeason={legacySeason} />
                 )}
                 {firstSection.trim() ? <Markdown content={firstSection} cards={cards} /> : null}
-                {guideSetName && Object.keys(guideBoxes).length ? <GuideSetBox boxes={guideBoxes} setName={guideSetName} /> : null}
-                {preorderCta && <RadiancePreorderCta placement="section" withSignup />}
-                {legacyCta && <LegacyPreorderCta placement="section" />}
+                {!listFirst && afterFirstSection}
                 {afterFirst.trim() ? <Markdown content={afterFirst} cards={cards} /> : null}
               </Fragment>
             );
@@ -638,11 +657,20 @@ export async function ArticleView({ article }: { article: Article }) {
           if (i % 3 === 2) return null; // the index token — consumed with its kind below
           const n = parseInt(bodyParts[i + 1], 10);
           if (part === "reveals") {
-            return reveals ? (
-              <div key={i} className="my-6">
-                <LegacyRevealGallery tiles={reveals} headingId="legacy-reveals-article-h" compact />
-              </div>
-            ) : null;
+            return revealsLead ? (
+              <Fragment key={i}>
+                <LegacyRevealText items={revealItems} />
+                {listFirst && afterFirstSection}
+              </Fragment>
+            ) : (
+              <p key={i} className="my-5 text-slate-300">
+                Every card, with its text and live prices, is on{" "}
+                <Link href="/sets/legacy" className="font-semibold text-brand-400 underline-offset-2 hover:underline">
+                  the Legacy card list
+                </Link>
+                .
+              </p>
+            );
           }
           if (part === "shop") {
             return article.shop && article.shop.length > 0 ? (

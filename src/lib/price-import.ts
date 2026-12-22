@@ -1607,6 +1607,8 @@ function setFromTotal(total?: string): string | null {
     // actually prints 114 or 180, and this case list is authoritative precisely
     // because every entry in it is a number seen on a card.
     case 167: return "RAD";
+    // Legacy: every card shown so far is printed x/239, Wanderer's Seal as 239/239 (2026-12-22).
+    case 239: return "LGC";
     default: return null;
   }
 }

@@ -10666,6 +10666,7 @@ Find your nearest Riftbound local game store and show up for their weekly Nexus 
       "Riot has mapped Riftbound's releases through 2027 — Radiance, Legacy, The Reckoning and two unnamed sets. What each means for buyers.",
     author: "RiftCompare",
     date: "2026-08-04",
+    updated: "2026-12-22",
     readMins: 7,
     tags: ["news", "set", "release", "prices"],
     hero: {
@@ -10675,18 +10676,18 @@ Find your nearest Riftbound local game store and show up for their weekly Nexus 
     summary: [
       "**Four dated releases** are now on the calendar: Radiance (23 Oct 2026), Legacy (29 Jan 2027), a boxed deck product in Feb 2027, and The Reckoning (30 Apr 2027).",
       "**Sets 8 and 9** are placeholder slots for Q3 and Q4 2027 — no names, champions or themes announced.",
-      "**Legacy is the one to plan around.** At 239 cards, 93 of them Showcase, it has the biggest Showcase run so far, it is the first set designed for draft, and it changes what is inside a booster pack.",
+      "**Legacy is the one to plan around.** At 239 numbered cards plus 93 Showcase printings it is the biggest set since Origins, it is the first set designed for draft, and it changes what is inside a booster pack.",
       "Set size is the number buyers should watch: a bigger set spreads the same demand across more slots, which usually means cheaper commons and pricier chase cards.",
       "Nothing here is on sale yet. [Set a price alert](/alerts) rather than pre-ordering blind.",
     ],
     faq: [
       {
         q: "When does Riftbound Radiance release?",
-        a: "Radiance, the fifth Riftbound set, is scheduled for 23 October 2026 with a confirmed 180 cards (66 Showcase). Preview season and Pre-Rift launch events run in the weeks before it.",
+        a: "It released on 23 October 2026. Radiance is the fifth Riftbound set, with 167 numbered cards and 61 Showcase printings on top.",
       },
       {
         q: "What is the next Riftbound set after Radiance?",
-        a: "Legacy, Set 6, scheduled for 29 January 2027. Riot gives it 239 cards, 93 of them Showcase, and it is the first one built specifically with drafting in mind.",
+        a: "Legacy, Set 6, scheduled for 29 January 2027. It has 239 numbered cards plus 93 Showcase printings, and it is the first one built specifically with drafting in mind.",
       },
       {
         q: "How many Riftbound sets are planned for 2027?",
@@ -10710,18 +10711,18 @@ This post is the buyer's-eye view: what is coming, when, and which of it should 
 
 | Set | # | Release | Cards | The short version |
 | --- | --- | --- | --- | --- |
-| **Radiance** | 5 | 23 Oct 2026 | 180 | Seraphine, Evelynn, Ekko, Ziggs, Jarvan IV, Orianna, Mordekaiser, K'Sante and Riven; a step up in size from Vendetta |
-| **Legacy** | 6 | 29 Jan 2027 | 239 (93 Showcase) | Region-driven themes across six factions; built for draft; new pack composition |
+| **Radiance** | 5 | 23 Oct 2026 | 167 (+61 Showcase) | Seraphine, Evelynn, Ekko, Ziggs, Jarvan IV, Orianna, Mordekaiser, K'Sante and Riven; the same size as Vendetta |
+| **Legacy** | 6 | 29 Jan 2027 | 239 (+93 Showcase) | Region-driven themes across six factions; built for draft; new pack composition |
 | *(boxed decks)* | — | Feb 2027 | — | Four new decks built around Legacy champions |
-| **The Reckoning** | 7 | 30 Apr 2027 | ~264 | Centred on League's biggest champions |
+| **The Reckoning** | 7 | 30 Apr 2027 | 264 (+67 Showcase) | Centred on League's biggest champions |
 | **Set 8** | 8 | Q3 2027 | — | Placeholder — nothing announced |
 | **Set 9** | 9 | Q4 2027 | — | Placeholder — nothing announced |
 
-Two things stand out before any of the detail. First, the cadence is roughly quarterly and now stated in advance, which is a meaningful change from finding out a set's date a few weeks ahead. Second, set sizes are moving around a lot — 180, then 346, then 264 — and set size is the single most underrated variable in what a card ends up costing.
+Two things stand out before any of the detail. First, the cadence is roughly quarterly and now stated in advance, which is a meaningful change from finding out a set's date a few weeks ahead. Second, set sizes are moving around a lot — 167, then 239, then 264 — and set size is the single most underrated variable in what a card ends up costing.
 
 ## Radiance (Set 5) — 23 October 2026
 
-Radiance is the near-term one, and the only set on this list you will be buying this year. It brings Seraphine, Evelynn, Ekko, Ziggs, Jarvan IV, Orianna, Mordekaiser, K'Sante and Riven in a 180-card pool (66 Showcase) — a step up from [Vendetta's](/sets/vendetta) 166.
+Radiance is the only set on this list you can buy this year. It brings Seraphine, Evelynn, Ekko, Ziggs, Jarvan IV, Orianna, Mordekaiser, K'Sante and Riven in 167 numbered cards with 61 Showcase printings on top, almost exactly the size of [Vendetta](/sets/vendetta).
 
 The pattern we have watched through four launches now is consistent enough to plan around: sealed is at its most expensive in the launch window, chase singles spike hardest in the first fortnight, and the mid-value playables drift down for about a month as supply catches up. [Why Riftbound prices change](/guides/why-riftbound-card-prices-change) sets out the mechanics behind that.
 
@@ -10731,7 +10732,7 @@ If you intend to open Radiance rather than buy singles, the honest comparison is
 
 Legacy is the set to actually plan around, for three separate reasons.
 
-**Its Showcase run is the biggest yet.** Riot gives 239 cards, 93 of them Showcase: a base run of roughly 146, with more alternate-art printings than any earlier set. A bigger set means each individual card is a smaller slice of the print run, which historically pushes commons and uncommons cheaper while concentrating value at the top of the rarity ladder.
+**It is the biggest set since Origins.** Legacy has 239 numbered cards, and 93 Showcase printings on top of them, more than any earlier set. A bigger set means each individual card is a smaller slice of the print run, which historically pushes commons and uncommons cheaper while concentrating value at the top of the rarity ladder.
 
 **It is built for draft.** Riot has described Legacy as the first set designed specifically with drafting in mind. Draft-first design tends to mean more playable commons and a flatter power curve — good for players, and usually bad for the price of any single common.
 
@@ -10743,7 +10744,7 @@ A boxed product with four new decks built around Legacy champions follows in Feb
 
 ## The Reckoning (Set 7) — 30 April 2027
 
-The Reckoning lands three months after Legacy at around 264 cards, built around League's biggest champions. "Biggest champions" is the phrase collectors should note — the most expensive cards in this game have consistently been premium treatments of the most popular characters, not the mechanically strongest cards. [The most expensive Riftbound cards](/blog/most-expensive-riftbound-cards) shows what that looks like in the current market.
+The Reckoning lands three months after Legacy with 264 numbered cards and 67 Showcase printings, built around League's biggest champions. "Biggest champions" is the phrase collectors should note — the most expensive cards in this game have consistently been premium treatments of the most popular characters, not the mechanically strongest cards. [The most expensive Riftbound cards](/blog/most-expensive-riftbound-cards) shows what that looks like in the current market.
 
 ## Sets 8 and 9 — Q3 and Q4 2027
 
@@ -10753,7 +10754,7 @@ That is genuinely useful information even without detail, because it tells you r
 
 ## What this actually means if you're buying
 
-**The Showcase share is your best early signal.** Legacy's 93 Showcase printings out of 239 spread the chase slot across more cards than any set so far, so each individual premium print should be rarer. Its base run of roughly 146 is small, which suits deck-builders buying commons and uncommons.
+**Set size is your best early signal.** Legacy's 93 Showcase printings spread the chase slots across more cards than any set so far, so each individual premium print should be rarer. Its 239 numbered cards are the most since Origins, so filling a binder from packs takes more boxes than Radiance did, and buying the commons and uncommons you need as singles is the cheaper route.
 
 **Dates announced this far out move.** Fifteen months of runway is a plan, not a promise. Treat the 2027 dates as directional and the October 2026 date as firm.
 
@@ -10769,7 +10770,7 @@ Every set gets a page on RiftCompare the moment its cards are catalogued, with l
 
 Each set on this calendar gets its own tracker as Riot shows it: **[the Radiance spoiler tracker](/blog/riftbound-radiance-spoilers)** for Set 5, and **[Legacy spoilers: Set 6](/blog/riftbound-legacy-spoilers-set-6)** for the 239-card January set.
 
-*Source: Riot Games' official announcements of 4 August 2026 — [Products and Sets into 2027](https://playriftbound.com/en-us/news/announcements/products-and-sets-into-2027/) and the [August 2026 State of the Game](https://playriftbound.com/en-us/news/announcements/august-2026-state-of-the-game/). Set names, dates and card counts are Riot's; the analysis and price commentary are ours. Release dates announced this far ahead are subject to change — check the official post for the current schedule.*`,
+*Source: Riot Games' official announcements of 4 August 2026 — [Products and Sets into 2027](https://playriftbound.com/en-us/news/announcements/products-and-sets-into-2027/) and the [August 2026 State of the Game](https://playriftbound.com/en-us/news/announcements/august-2026-state-of-the-game/). Set names, dates and card counts are Riot's; the analysis and price commentary are ours. Release dates announced this far ahead are subject to change — check the official post for the current schedule. Corrected 22 December 2026: Riot writes set sizes as "239 (93 Showcase)", and the Showcase printings come on top of the numbered cards. We had read them as part of the total.*`,
   },
 
   // IMAGE SLOT (author): under "## What's actually changing in a Legacy pack",
@@ -11120,42 +11121,42 @@ Once it is on sale, the Vault will be price-compared the same way as every other
     category: "guide",
     title: "Every Riftbound Set, In Order",
     excerpt:
-      "Origins through Vendetta, in release order, with the real card count for each — plus Radiance's confirmed date and where to check what's beyond it.",
+      "All the Riftbound sets in release order, with each one's date, card count and Legends, plus what comes next: Legacy on 29 January 2027.",
     author: "RiftCompare",
     date: "2026-08-13",
-    updated: "2026-09-10",
+    updated: "2026-12-22",
     readMins: 5,
-    tags: ["sets", "guide", "origins", "vendetta", "radiance"],
+    tags: ["sets", "guide", "origins", "vendetta", "radiance", "legacy"],
     hero: {
       src: "/signature-cards/jayce-defender-of-tomorrow-ven194.jpg",
-      alt: "Jayce, Defender of Tomorrow — a real Riftbound Signature card from Vendetta, the newest released set",
+      alt: "Jayce, Defender of Tomorrow — a real Riftbound Signature card from Vendetta, the fourth set",
     },
     summary: [
-      "**Five sets are out today, in this order**: Origins, Origins: Proving Grounds, Spirit Forged, Unleashed, then Vendetta (31 Jul 2026).",
-      "**Origins is the biggest so far** — 298 base cards, plus 54 Showcase treatments on top.",
-      "**Radiance (Set 5) is next**, dated 23 October 2026 with a confirmed 180 cards (66 Showcase) — the only future set with a confirmed date right now.",
-      "Everything after Radiance (Legacy, The Reckoning, two unnamed sets) is covered in full in the [2027 set roadmap](/blog/riftbound-2027-set-roadmap) — this page sticks to what's already out.",
+      "**Five numbered sets are out, in this order**: Origins, Spirit Forged, Unleashed, Vendetta, then Radiance (23 October 2026). Origins: Proving Grounds, a 24-card starter set, came out alongside Origins.",
+      "**Legacy is next**, on 29 January 2027, with 239 numbered cards plus 93 Showcase printings. The Reckoning follows on 30 April 2027.",
+      "**Origins is the biggest set** at 298 numbered cards. Vendetta, at 166, is the smallest numbered set, with Radiance one card larger.",
+      "**A new set has arrived about every three months** since Origins launched in English on 31 October 2025.",
     ],
     faq: [
       {
         q: "How many Riftbound sets are there?",
-        a: "Five sets have released as of August 2026: Origins, Origins: Proving Grounds, Spirit Forged, Unleashed and Vendetta. A sixth, Radiance, is dated for 23 October 2026, and four more are announced for later in 2027 without full detail yet — see the 2027 set roadmap for those.",
+        a: "Five numbered sets are out as of December 2026: Origins, Spirit Forged, Unleashed, Vendetta and Radiance. Origins: Proving Grounds, a 24-card starter set, makes six. Legacy, the sixth numbered set, releases on 29 January 2027.",
       },
       {
         q: "What was the first Riftbound set?",
-        a: "Origins (set code OGN) — the foundational set the game launched with, and still the largest by card count at 298 base cards.",
+        a: "Origins (set code OGN), released in English on 31 October 2025. It is still the largest set, at 298 numbered cards.",
       },
       {
         q: "What is the newest Riftbound set?",
-        a: "Vendetta is the newest set that has actually released, on 31 July 2026, with 166 cards. Radiance is dated for 23 October 2026 but hasn't released yet.",
+        a: "Radiance (RAD), released on 23 October 2026, with 167 numbered cards and nine Legends.",
       },
       {
         q: "When is the next Riftbound set?",
-        a: "Radiance, released 23 October 2026 — 180 cards (66 Showcase), with nine new champion Legends: Seraphine, Evelynn, Ekko, Ziggs, Jarvan IV, Orianna, Mordekaiser, K'Sante and Riven.",
+        a: "29 January 2027. It is Legacy, Set 6, with 239 numbered cards plus 93 Showcase printings, and Pre-Rift events at stores from 22 to 28 January. The Reckoning, Set 7, is dated 30 April 2027.",
       },
       {
         q: "Which Riftbound set has the most cards?",
-        a: "Origins, at 298 base cards (352 once you count its 54 Showcase alternate printings) — more than any set released since. Spirit Forged and Unleashed are the next-largest, both in the 220s.",
+        a: "Origins, at 298 numbered cards (352 once you count its Showcase printings). Of the sets announced so far, The Reckoning (264) and Legacy (239) come closest.",
       },
     ],
     browseCta: {
@@ -11163,48 +11164,62 @@ Once it is on sale, the Vault will be price-compared the same way as every other
       label: "Browse every set →",
       blurb: "Every Riftbound set on one page, with live prices the moment a set's cards are catalogued.",
     },
-    body: `Riftbound has released five sets so far, always in the same order shops and players refer to them in. Here's that order, with the real card count for each straight from our own database — not a marketing figure — plus what's actually confirmed to come next.
+    body: `Riftbound sets have come out in one order everywhere in English. Here it is, with the date and the real card count for each, and the Legends each one brought.
 
 ## The sets, in order
 
-| # | Set | Code | Cards | Released |
-| --- | --- | --- | --- | --- |
-| 1 | **[Origins](/sets/origins)** | OGN | 298 (+54 Showcase) | Launch set |
-| 2 | **Origins: Proving Grounds** | OGS | 24 | Shortly after Origins |
-| 3 | **Spirit Forged** | SFD | 221 (+66 Showcase) | — |
-| 4 | **[Unleashed](/sets/unleashed)** | UNL | 219 (+61 Showcase) | — |
-| 5 | **[Vendetta](/sets/vendetta)** | VEN | 166 | 31 Jul 2026 |
-| 6 | **[Radiance](/release-dates)** | RAD | 180 total (66 Showcase) | 23 Oct 2026 |
+| Set | Cards + Showcase | Released |
+| --- | --- | --- |
+| 1. **[Origins](/sets/origins)** (OGN) | 298 + 54 | 31 October 2025 |
+| **[Origins: Proving Grounds](/sets/proving-grounds)** (OGS) | 24 | 31 October 2025 |
+| 2. **[Spirit Forged](/sets/spiritforged)** (SFD) | 221 + 66 | 13 February 2026 |
+| 3. **[Unleashed](/sets/unleashed)** (UNL) | 219 + 61 | 8 May 2026 |
+| 4. **[Vendetta](/sets/vendetta)** (VEN) | 166 | 31 July 2026 |
+| 5. **[Radiance](/sets/radiance)** (RAD) | 167 + 61 | 23 October 2026 |
+| 6. **[Legacy](/sets/legacy)** (LGC) | 239 + 93 | 29 January 2027 |
+| 7. **[The Reckoning](/sets/the-reckoning)** (REC) | 264 + 67 | 30 April 2027 |
 
-The **Cards** column is each released set's own printed total — the denominator on every card in it. Origins collector numbers run 001/298 to 298/298, so Origins is 298; Spirit Forged cards are numbered out of /221 and Unleashed out of /219. That number is checkable on any single card you own, which is why we use it in preference to a catalogue row count: printings above the total (Signatures, over-numbered chase cards, promos) are real cards but they are not part of the base run, and counting them inflates a set. Radiance hasn't shipped, so there's no collector number to check yet — its 180 is Riot's own confirmed total, of which 66 are Showcase treatments, unlike the "+N Showcase" figures above it, which are printings on top of an already-released base count. We don't have confirmed release dates for Origins, Proving Grounds, Spirit Forged or Unleashed — Riot didn't publish exact street dates for those the way it later did for Vendetta and Radiance — but the order above is the order every set list, deck legality note and "what's next" post on the game agrees on.
+**How to check a count yourself.** The first number is printed on every card in the set. Origins cards read 001/298 to 298/298, Unleashed cards read out of /219, Radiance cards out of /167. Showcase printings come on top: they carry a number above the total (252/239 on a Legacy card, for example) or a letter after the number. Those are real cards, but they are not part of the numbered run, and counting them makes a set look bigger than it is.
 
-## Origins — the launch set
+## Which Legends are in which set
 
-[Origins](/sets/origins) is where Riftbound started, and it's still the biggest set by a wide margin: 298 base cards across every domain, plus 54 additional Showcase-rarity alternate printings of cards that already exist in the base 298 — 352 individual printings in total once you count both. If you want the full breakdown by rarity, domain and card type, we've written that up separately: [what's actually in the Origins set](/guides/whats-in-the-riftbound-origins-set).
+A Legend decides which two domains your deck can use, so this is usually the reason to buy one set over another.
 
-## Origins: Proving Grounds — the smallest set
+| Set | Legends |
+| --- | --- |
+| **Origins** (12) | Ahri, Darius, Jinx, Kai'Sa, Lee Sin, Leona, Miss Fortune, Sett, Teemo, Viktor, Volibear, Yasuo |
+| **Proving Grounds** (4) | Annie, Garen, Lux, Master Yi |
+| **Spirit Forged** (12) | Azir, Draven, Ezreal, Fiora, Irelia, Jax, Lucian, Ornn, Rek'Sai, Renata Glasc, Rumble, Sivir |
+| **Unleashed** (12) | Diana, Ivern, Jhin, Kha'Zix, LeBlanc, Lillia, Master Yi, Poppy, Pyke, Rengar, Vex, Vi |
+| **Vendetta** (9) | Akali, Ambessa, Jayce, Kennen, Mel, Nasus, Renekton, Shen, Zed |
+| **Radiance** (9) | Ekko, Evelynn, Jarvan IV, K'Sante, Mordekaiser, Orianna, Riven, Seraphine, Ziggs |
+| **Legacy** (12, nine known) | Ashe, Garen, Heimerdinger, Illaoi, Karma, Lux, Singed, Tryndamere, Vladimir |
 
-At 24 cards, Proving Grounds is by far the smallest Riftbound release to date — closer to a focused companion set than a full expansion. It shares Origins' set-code family (OGS) and released not long after it.
+Every Legend that is out has its own page with live prices: [browse the Legends](/cards/type/legend).
 
-## Spirit Forged and Unleashed
+## Set by set
 
-The next two sets, Spirit Forged (SFD) and Unleashed (UNL), are similarly sized to each other: 221 and 219 base cards respectively, each with its own run of Showcase alternate printings (66 for Spirit Forged, 61 for Unleashed) on top. Between them they're the sets most current decks outside the newest formats are still built from. Both now have the same rarity, domain and card-type breakdown we wrote for Origins: [what's in the Spirit Forged set](/guides/whats-in-the-riftbound-spirit-forged-set) and [what's in the Unleashed set](/guides/whats-in-the-riftbound-unleashed-set).
+**[Origins](/sets/origins)** is where the game started, and it is still the biggest set by a wide margin. The full breakdown by rarity, domain and card type is in [what's in the Origins set](/guides/whats-in-the-riftbound-origins-set).
 
-Unleashed is the one worth a closer look if you're buying rather than just cataloguing — two of the four most expensive cards in the game come out of it. Browse the whole set card-by-card, with live prices, on the [Unleashed set page](/sets/unleashed).
+**Origins: Proving Grounds** is a 24-card boxed starter that came out with Origins and shares its launch day. A second edition is due on 19 February 2027.
 
-## Vendetta — the current set
+**[Spirit Forged](/sets/spiritforged)** and **[Unleashed](/sets/unleashed)** are almost the same size, 221 and 219 numbered cards, and each has twelve Legends. We have counted both in full: [what's in Spirit Forged](/guides/whats-in-the-riftbound-spirit-forged-set) and [what's in Unleashed](/guides/whats-in-the-riftbound-unleashed-set).
 
-[Vendetta](/sets/vendetta) released on 31 July 2026 with 166 cards and introduced three new mechanics — Empower, Flow and Burn — none of which existed in any earlier set. It's the most recent set that's actually out, and the one every card page, price chart and deal on RiftCompare treats as "current" until Radiance lands.
+**[Vendetta](/sets/vendetta)** cut the numbered run to 166 cards and brought three new keywords: [Empower](/keywords/empower), [Flow](/keywords/flow) and [Burn](/keywords/burn). It was also the first set to launch in English and Simplified Chinese on the same day.
 
-## What's next: Radiance and beyond
+**[Radiance](/sets/radiance)** is the newest set. It added [Deploy](/guides/riftbound-deploy-explained), [Disarm](/guides/riftbound-disarm-explained) and [Show Off](/guides/riftbound-showoff-explained), and nine Legends: [what's in Radiance](/guides/whats-in-the-riftbound-radiance-set) counts it all.
 
-[Radiance](/sets/radiance) — Set 5 — released on **23 October 2026** with 180 cards (66 Showcase) and nine new champion Legends: Seraphine, Evelynn, Ekko, Ziggs, Jarvan IV, Orianna, Mordekaiser, K'Sante and Riven.
+## What comes next
 
-Beyond Radiance, Riot has mapped out the rest of 2027 — Legacy (Set 6, 29 Jan 2027, 239 cards with a record 93 Showcase), The Reckoning (Set 7, 30 Apr 2027), and two further unnamed sets pencilled in for Q3 and Q4 2027. Rather than repeat those details here — and risk them drifting out of sync if Riot's dates move — the full breakdown, with what each set means for buyers, lives in the **[2027 set roadmap](/blog/riftbound-2027-set-roadmap)**.
+**[Legacy](/sets/legacy)** (Set 6) is out on **29 January 2027**. It is the largest set since Origins and the first one designed for draft. Riot's daily card previews run from 5 to 16 January, and every card goes on our [Legacy spoilers page](/blog/riftbound-legacy-spoilers-set-6) the day it is shown. Box pre-orders are compared on [the Legacy pre-order page](/legacy-preorders).
 
-## Track prices as new sets land
+**The Reckoning** (Set 7) follows on 30 April 2027, and two more sets are pencilled in for the third and fourth quarters. The [2027 set roadmap](/blog/riftbound-2027-set-roadmap) covers what each one means for buyers, and [release dates](/release-dates) has the countdown to the next.
 
-Every set gets its own page on RiftCompare the moment its cards are catalogued, with live prices compared across every store we track in your market. [Browse every set](/sets), or [set a price alert](/alerts) on a card or champion you're watching so you hear about it the moment a price moves — new-set launches are exactly when that matters most.`,
+## Which set should you start with?
+
+Buy for the Legend you want to play, not for the set number. Find your champion in the table above, then compare the price of building that deck from singles with the price of a box: [Riftbound singles vs sealed](/guides/riftbound-singles-vs-sealed) shows when each one wins. Every set has a page here with live prices from every store we track in your market: [browse all the sets](/sets).
+
+*Release dates are the English ones. Card counts are the numbers printed on the cards; Showcase counts are Riot's, or ours where Riot gives none. Last checked 22 December 2026.*`,
   },
   {
     slug: "whats-in-the-riftbound-origins-set",
@@ -13029,6 +13044,7 @@ That doesn't make top-two by 2028 a sure thing, and it's genuinely possible to b
       "Singed's first Riftbound card is a Legacy Legend, Mad Chemist, that wants a friendly token to die every turn. What it does and which cards feed it.",
     author: "RiftCompare",
     date: "2026-12-14",
+    updated: "2026-12-22",
     readMins: 6,
     tags: ["legacy", "news", "spoilers", "singed", "deckbuilding"],
     shop: [
@@ -13038,7 +13054,7 @@ That doesn't make top-two by 2028 a sure thing, and it's genuinely possible to b
     embeds: [
       {
         title: "Token cards you can already buy in Singed's domains",
-        note: "Fury and Mind cards from Radiance and Vendetta that make tokens or kill your own. Prices are live and move daily. Mad Chemist itself is not in our list until Riot's gallery adds it.",
+        note: "Fury and Mind cards from Radiance and Vendetta that make tokens or kill your own. Prices are live and move daily. Mad Chemist itself has no price until Legacy is out.",
         slugs: [
           "amateur-demolitionist-rad-001-167",
           "ziggs-short-fused-rad-023-167",
@@ -13073,10 +13089,10 @@ That doesn't make top-two by 2028 a sure thing, and it's genuinely possible to b
       },
       {
         q: "Is there an alternate-art Mad Chemist?",
-        a: "Yes. Riot showed two printings on stage: the standard card and a second printing with different art. Its number was not legible on stream, so we have not listed it; it will be on the Legacy card list when Riot's gallery adds it.",
+        a: "Yes. Riot showed two printings on stage: the standard card, 205/239, and a Showcase printing with different art, numbered 252/239. Both are in [our Legacy spoilers gallery](/blog/riftbound-legacy-spoilers-set-6).",
       },
     ],
-    body: `Singed is the surprise of the Legacy stage reveal. Riot had named seven new Legends in August (Ashe, Garen, Heimerdinger, Illaoi, Karma, Tryndamere and Vladimir) and promised "four more friends". On 13 December, at Convergence Fest in Las Vegas, the first of those turned out to be **Singed**, with a Legend called *Mad Chemist*, which is his title in League of Legends too.
+    body: `Singed is the surprise of the Legacy stage reveal. Riot had named eight Legends in August (Ashe, Garen, Heimerdinger, Illaoi, Karma, Lux, Tryndamere and Vladimir) and promised "four more friends". On 13 December, at Convergence Fest in Las Vegas, the first of those turned out to be **Singed**, with a Legend called *Mad Chemist*, which is his title in League of Legends too.
 
 Everything below is read from the card images Riot showed on the stream. [The full list of revealed Legacy cards](/blog/riftbound-legacy-spoilers-set-6) is in our spoilers post.
 
@@ -13090,7 +13106,7 @@ Everything below is read from the card images Riot showed on the stream. [The fu
 | Domains | Fury, Mind |
 | Text | At the end of each turn, if a friendly token died this turn, put a +1 Might counter on a friendly unit. |
 
-Two printings were on screen: the standard card and an alternate-art one. We list only what was legible.
+Two printings were on screen: the standard card, and a Showcase one with different art that is numbered **252/239**. A number past the total means it is one of Legacy's 93 Showcase printings, which sit on top of the 239 numbered cards. It is the first Legacy chase card anyone has seen.
 
 ## What it actually asks of a deck
 
@@ -13147,9 +13163,8 @@ His design also points somewhere the game has been heading. Radiance gave Fury a
 
 ## What we do not know yet
 
-Three things the stream did not settle, and we will not guess at:
+Two things the stream did not settle, and we will not guess at:
 
-- **The alternate-art number.** The second Mad Chemist printing was on screen too briefly to read. Legacy's 93 Showcase cards sit inside the 239, so it could be an in-set Showcase or a higher chase number; we will list it when Riot's gallery does.
 - **Rarity.** The rarity mark on a stream capture is too small to read reliably, so we have left it out rather than guess.
 - **Singed's other cards.** Other Legacy champions showed more than their Legend at the reveal: Heimerdinger has a signature spell, *Upgrade!!!*, and Tryndamere a champion unit, *Tryndamere, Wrathful*. None of Singed's other cards were shown. Riot says the next previews come in January, ahead of Pre-Rift on 22 to 28 January.
 
@@ -13157,7 +13172,7 @@ When any of those land, this post gets a dated update at the top, and the card g
 
 ## Buying now
 
-There is no Legacy single to buy yet, and no honest price for one. What you can do now is compare box pre-orders, which [our Legacy pre-order page](/legacy-preorders) re-reads daily from every tracked store, and follow [the Legacy card list](/sets/legacy), where each card gets a price page as Riot's gallery adds it.
+There is no Legacy single to buy yet, and no honest price for one. What you can do now is compare box pre-orders, which [our Legacy pre-order page](/legacy-preorders) re-reads daily from every tracked store, and follow [the Legacy card list](/sets/legacy), where each revealed card has its own page.
 
 [[shop]]`,
   },
@@ -13165,13 +13180,14 @@ There is no Legacy single to buy yet, and no honest price for one. What you can 
     slug: "riftbound-legacy-spoilers-set-6",
     ogImage: "/legacy-og/spoilers.jpg",
     category: "blog",
-    title: "Riftbound Legacy Spoilers: Set 6's 239 Cards",
+    // While previews run, the page's H1 and <title> count the cards its gallery draws (lib/reveals/legacy-items.ts).
+    title: "Riftbound Legacy Spoilers: Every Card So Far",
     excerpt:
-      "Every Legacy card revealed so far, with text: the Convergence Fest stage reveal brought a new Singed Legend, Lux and Tryndamere. Out 29 January 2027.",
+      "Every Riftbound Legacy card shown so far with pictures and full text, the preview dates in January, and what the set changes. Out 29 January 2027.",
     author: "RiftCompare",
     date: "2026-09-12",
-    updated: "2026-12-20",
-    readMins: 15,
+    updated: "2026-12-22",
+    readMins: 9,
     reveals: "legacy",
     tags: ["legacy", "news", "set", "spoilers", "release", "draft"],
     // Riot's own Legacy key art from the 2027 product announcement, re-hosted
@@ -13182,31 +13198,14 @@ There is no Legacy single to buy yet, and no honest price for one. What you can 
       alt: "Riftbound: Legacy official key art — four champions in stained-glass regional panels around the Legacy logo",
     },
     summary: [
-      "**Legacy releases 29 January 2027** — 239 cards, 93 of them Showcase, three-letter code **LGC**. Pre-Rift runs 22–28 January; the first previews land at Convergence Fest in Las Vegas, 11–13 December 2026.",
-      "**The first Legacy cards are out (stage reveal, 13 December):** Lux's Legend *Light of Demacia*, **Singed** (new to Riftbound) as *Mad Chemist*, *Tryndamere, Wrathful*, Heimerdinger's *Upgrade!!!*, the one-cost gear *Wanderer's Seal* (LGC-239/239) and five more, with full text. The table below has every card.",
-      "**It is not Riftbound's biggest set.** Riot's figure is 239 cards including 93 Showcase, a base run of roughly 146, against Origins' 352, Spiritforged's 287 and Unleashed's 280. Some early coverage reported 346; Riot's own announcement says 239. What Legacy does have is the biggest Showcase run so far.",
-      "**The pack change is the real story.** One Common slot becomes a Legend-or-Battlefield slot at roughly 50/50, so Legacy packs hold **6 Commons instead of 7** — the first time Riftbound has altered what a booster contains.",
-      "**Seven of the eight named Legends already exist in Riftbound** as ordinary units. Vladimir is the only one genuinely new to the game.",
-      "**Our estimate — clearly labelled as ours** — is that Legacy launches into a player base meaningfully larger than Vendetta's, on the back of a first Worlds cycle and a draft format. Riot publishes no player numbers, so nobody can tell you a real one.",
+      "**The next cards come in January.** Riot publishes an overview on 4 January, then new cards every day from 5 to 16 January. Every one is added to the gallery at the top of this page.",
+      "**Legacy releases on 29 January 2027** (set code **LGC**), with Pre-Rift events at stores from 22 to 28 January.",
+      "**It is a big set: 239 numbered cards plus 93 Showcase printings.** That is the most numbered cards since Origins, and the most Showcase printings of any set so far.",
+      "**Packs change.** One Common slot becomes a slot that is always a Legend or a Battlefield, so a pack holds 6 Commons instead of 7.",
     ],
     shop: [
       { label: "Radiance booster boxes", query: "riftbound radiance booster box" },
       { label: "Vendetta booster boxes", query: "riftbound vendetta booster box" },
-    ],
-    embeds: [
-      {
-        title: "Seven of Legacy's eight named Legends already have Riftbound cards",
-        note: "These are their existing printings — not the Legacy Legends, which have not been revealed. Prices are live and move daily.",
-        slugs: [
-          "ashe-focused-unl-169-219",
-          "garen-rugged-ogs-007-024",
-          "heimerdinger-inventor-ogn-111-298",
-          "illaoi-prophet-of-the-great-kraken-ven-109",
-          "karma-channeler-ogn-235-298",
-          "tryndamere-barbarian-ogn-034-298",
-          "lux-illuminated-ogs-006-024",
-        ],
-      },
     ],
     browseCta: {
       href: "/release-dates",
@@ -13215,233 +13214,143 @@ There is no Legacy single to buy yet, and no honest price for one. What you can 
     },
     faq: [
       {
+        q: "When are the next Riftbound Legacy spoilers?",
+        a: "Monday 4 January 2027, when Riot publishes an overview article, then new cards every day from 5 to 16 January from the creators and outlets Riot has named. Riot's own Card Gallery adds the previous day's cards at 5pm PT on weekdays.",
+      },
+      {
         q: "When does Riftbound Legacy release?",
-        a: "29 January 2027 worldwide, per Riot's own products-and-sets announcement. Pre-Rift events run 22–28 January 2027, and the first preview beat begins at Convergence Fest in Las Vegas, which Riot's official event site and roadmap both date 11–13 December 2026.",
+        a: "29 January 2027 worldwide, per Riot's own products-and-sets announcement. Pre-Rift events run at stores from 22 to 28 January 2027.",
       },
       {
         q: "How many cards are in Riftbound Legacy?",
-        a: "239, of which 93 are Showcase treatments, per Riot's own announcement. The total already includes the Showcase cards, which implies a base run of roughly 146. Some early coverage reported 346; that is not Riot's figure.",
+        a: "239 numbered cards plus 93 Showcase printings, 332 in all. Riot writes it as \"239 (93 Showcase)\", and the cards themselves are printed x/239, with the Showcase ones numbered above it.",
       },
       {
-        q: "Is Legacy the biggest Riftbound set ever?",
-        a: "No. Riot gives Legacy 239 cards including 93 Showcase, against whole card lists of 352 for Origins, 287 for Spiritforged and 280 for Unleashed. What Legacy does have is the largest Showcase run Riftbound has printed.",
+        q: "Is Legacy the biggest Riftbound set?",
+        a: "It is the biggest since Origins. Legacy has 239 numbered cards against Origins' 298, and more than Spiritforged (221), Unleashed (219), Radiance (167) and Vendetta (166). Its 93 Showcase printings are the most of any set released or announced so far.",
+      },
+      {
+        q: "Are there Riftbound Legacy leaks?",
+        a: "Not on this page. Every card here was shown in public, by Riot or by one of its preview partners, and is credited to where it was shown. We do not publish datamined files, private-server screenshots or stolen product, and we have not seen a full Legacy card list that Riot has confirmed.",
       },
       {
         q: "Which champions are in Riftbound Legacy?",
-        a: "Riot has named Ashe, Garen, Heimerdinger, Illaoi, Karma, Tryndamere and Vladimir as new Legends, plus \"four more friends\"; the first of those, Singed (Legend: Mad Chemist), was shown at Convergence Fest on 13 December, so three are still unannounced. Lux also appears as one of the four Champion Decks alongside Tryndamere, Ashe and Garen.",
+        a: "Legacy has twelve Legends. Riot named eight in August: Ashe, Garen, Heimerdinger, Illaoi, Karma, Lux, Tryndamere and Vladimir. It promised \"four more friends\", and the first of those, Singed, was shown at Convergence Fest on 13 December. Tryndamere, Ashe, Lux and Garen each lead one of the four Champion Decks.",
       },
       {
         q: "What is changing about Riftbound booster packs in Legacy?",
         a: "One Common card slot is being replaced by a slot that is either a Legend or a Battlefield, at roughly 50/50 frequency. That means Legacy boosters — and every set after it — contain 6 Commons instead of 7. Showcase Legends and Battlefields are unaffected and still appear in the Overnumber slots.",
       },
       {
-        q: "Is Legacy designed for draft?",
-        a: "Yes. Riot describes Legacy as the first Riftbound set built for drafting, with cross-champion colour synergies, lower-rarity \"signpost\" cards that telegraph limited archetypes, and updated store Rune Kits that include a new Minion unit players can take to fill out a draft deck.",
-      },
-      {
         q: "What is Proving Grounds 2nd Edition?",
         a: "A refreshed boxed starter releasing 19 February 2027 at US$40, with four Champion decks (Heimerdinger, Karma, Vladimir and Illaoi), four oversized Battlefields, four playmats, four chibi score trackers and a rulebook. Riot says every card in it is obtainable from booster packs.",
       },
     ],
-    body: `A disclosure before anything else: **the facts below are Riot's, the opinions are ours.** Every date, card count and product detail in this piece comes from Riot's own 2027 products announcement or its Legacy set page. The reads on what those facts mean — how big the set really is, what the pack change does to opening value, how many people will be playing by January — are our analysis, and we have separated them so you can throw ours out and keep theirs.
+    body: `Legacy is Riftbound's sixth set, out on **29 January 2027**. Every card that has been shown in public is on this page, newest first, with its text below. We add new cards the day they are shown and credit whoever showed them.
 
-Riftbound's sixth set, **Legacy**, releases on **29 January 2027**. It is a genuinely significant release: 239 cards with a record 93 Showcase printings, a regional-identity theme, the game's first draft-focused design, and the first change Riftbound has ever made to what a booster pack contains.
+The dates, counts and product details come from Riot's own announcements. Where we give our own read, we say so.
 
-It has also been described as the biggest Riftbound set ever, and that part does not survive a careful look.
+## Every revealed card's text
+
+Tap a card's name for its own page. Where a card prints a symbol we write the word: Might, energy, Power, Exhaust.
 
 [[reveals]]
 
-## Preview schedule (Riot, 18 December 2026)
+### What the first cards tell us
 
-Riot's [Legacy Preview Season announcement](https://playriftbound.com/en-us/news/announcements/legacy-preview-season) of 18 December sets the dates: previews began at Convergence Fest on 13 December and ramp up on **4 January 2027** with an overview article and a dev drop. Daily preview lists then run from **5 to 16 January**, each naming the creators and outlets showing cards that day. Riot's Card Gallery updates daily at 5pm PT with the previous day's reveals (not on weekends), and every reveal is tagged #RBLegacy. We capture each card the day it is shown, with credit, in the gallery above. No new cards were public between 13 December and this update.
+**Singed is a Legend, and he is new to Riftbound** ([what Mad Chemist does](/blog/riftbound-singed-legend-mad-chemist)). He is the first of the "four more friends" Riot promised, and he has never had a Riftbound card in any form. His Legend wants a friendly token to die every turn, which lines up with the Scrap tokens that Heimerdinger's *Upgrade!!!* makes and the Ionian token from *Conflicted Conscript*. His second printing, 252/239, is the first Legacy chase card anyone has seen.
 
-## Revealed so far (updated 14 December 2026)
+**"United" is a new word.** Lux's Legend gives your spells and abilities Repeat during a showdown where you or an ally is United. The reminder text on the card says what that means: the showdown began with two or more friendly units. So Lux pays you for attacking and defending in groups. Riot has not published Legacy's rules update yet, so treat the exact wording as provisional.
 
-Riot's Convergence Fest stage slot on Sunday 13 December showed the first real batch of Legacy cards, with full rules text. Eleven cards in the 239 are now public, plus a token and Vladimir's Legend art.
+**+1 Might counters are on four of the first ten numbered cards.** *Tryndamere, Wrathful*, *Piltovan Demolisher*, *Conflicted Conscript* and *Mad Chemist* all put them on a unit. No Vendetta or Radiance card in our database uses that wording. Until now the game had [Buff](/keywords/buff), and a unit can hold only one Buff counter. Tryndamere checks whether he has done it three times in one turn, which suggests these ones add up.
 
-| Card | Number | Type | Cost | Domains / tags | What it does |
-| --- | --- | --- | --- | --- | --- |
-| **Light of Demacia** (Lux) | LGC-223/239 | Legend | — | Mind, Order | In a showdown where you or an ally is United, your spells and abilities get Repeat 2 |
-| **Mad Chemist** (Singed) | LGC-205/239 | Legend | — | Fury, Mind | End of each turn, if a friendly token died this turn, put a +1 counter on a friendly unit |
-| **Tryndamere, Wrathful** | LGC-029/239 | Champion Unit | 7 (8 Might) | Fury · Freljord | Ganking; grows when he survives damage at a battlefield, and a point on the third time in a turn |
-| **Wanderer's Seal** | LGC-239/239 | Gear | 1 | — | Reaction, exhaust: add a resource. Abilities that add resources can't be reacted to |
-| **Upgrade!!!** | LGC-214/239 | Signature Spell (Heimerdinger) | 6 | — | Two ready Scrap gear tokens, then any number of your gear become 3-Might units this turn |
-| **Piltovan Demolisher** | LGC-095/239 | Gear Unit | 13 (13 Might) | Piltover | Play to any battlefield; two +1 counters per friendly gear that died this turn; Deflect 3 |
-| **Journey to the Freljord** | LGC-135/239 | Spell | 2 | Body | Reveal a Mighty unit from your collection within your Domains and put it into your hand |
-| **Backwoods Ascetic** | LGC-056/239 | Unit | 4 (3 Might) | Calm · Ionia | When it enters, return a Chaos or Order card from your trash to your hand |
-| **Conflicted Conscript** | LGC-171/239 | Unit | 3 (2 Might) | Noxus | When it enters, a +1 counter on itself or a 1-Might Ionian unit token |
-| **Scaled Snapper** | LGC-041/239 | Unit | 5 (4 Might) | Calm · Ionia | Riot's August example of the new "When I enter" wording |
-| **Scrap** | token | Token Gear | — | — | Reaction, kill this: add 1 (made by Upgrade!!!) |
+**Gear is a real theme.** *Upgrade!!!* turns your gear into units for a turn, *Piltovan Demolisher* grows for every friendly gear that died, and the Scrap tokens kill themselves for energy. *Wanderer's Seal* is the cheap end of it: one energy to play, then one Power of any domain each time you exhaust it. It is numbered 239 of 239, the last numbered card in the set.
 
-Riot also showed the art of an over-numbered Vladimir Legend, an unnamed card's art (a hooded figure with a lantern on a dark harbour), and a full set of six alternate-art runes in a stained-glass style (Fury, Mind, Chaos, Calm, Body and Order Rune), matching the regional stained-glass panels of Legacy's key art. Earlier in the year Riot also showed the Minion unit from the new store Rune Kit (RFB-001, outside the 239). Costs, Might and rules text above are read from the card images Riot showed on stream and reposted by riftbound.gg and community streamers; numbers are the ones printed on the cards.
+**Journey to the Freljord reaches outside the game.** It finds a Mighty unit in your collection, not your deck, and puts it into your hand. How organised play will treat "your collection" is a question Riot has not answered yet, and we will not guess.
 
-### What the stage reveal tells us
+Riot also showed the art of an over-numbered Vladimir Legend and one unnamed card (a hooded figure with a lantern on a dark harbour). Neither had readable text, so neither is in the list. The Minion unit from the new store Rune Kit is numbered RFB-001 and sits outside the 239.
 
-**Singed is a Legend, and he is new to Riftbound** ([what Mad Chemist does](/blog/riftbound-singed-legend-mad-chemist)). *Mad Chemist* is the first of Legacy's "four more friends" to be named, and Singed has never had a Riftbound card in any form. That makes two champions genuinely new to the game, Vladimir and Singed. His Legend wants tokens dying every turn, which lines up with the Scrap gear tokens Heimerdinger's *Upgrade!!!* makes and the Ionian token from *Conflicted Conscript*.
+## Preview schedule
 
-**Gear is a real theme.** Three of the cards are gear or care about gear: *Upgrade!!!* turns your gear into units for a turn, *Piltovan Demolisher* grows for every friendly gear that died, and the Scrap tokens kill themselves to add a resource. *Wanderer's Seal* is the cheap end of it: a one-cost gear that adds a resource at Reaction speed, carrying the same reminder line as Scrap, "Abilities that add resources can't be reacted to." It is numbered 239 of 239, the last card in the set.
-
-**Journey to the Freljord was the "from your collection" card.** Its text is now public: it reveals a Mighty unit from your collection, not your deck, and puts it into your hand. Riftbound has not printed a card that reaches outside the game before; how organised play handles "your collection" is a question Riot has not answered yet, and we will not guess.
-
-**Three of the four unnamed Legends are still unnamed.** Riot said previews continue in January. Pre-Rift is 22 to 28 January and the set releases 29 January 2027.
-
-Prices: no Legacy single has a store price yet; stores price singles when product lands. Sealed boxes are already on pre-order, and the reveal is the kind of moment stores re-price, in either direction. [The Legacy pre-order comparison](/legacy-preorders) re-reads every tracked store daily.
-
-## First, the size claim
-
-Riot's announcement gives Legacy as **239 cards (93 Showcase)**, three-letter code **LGC**. Some coverage reported 346 and called it "the game's largest set to date"; neither matches Riot's own page.
-
-The problem is the same one we ran into writing about [Radiance](/sets/radiance): Riot has not counted every set the same way. For Origins, Spirit Forged and Unleashed, the headline number is the **base run**, with Showcase printings sitting on top as extra alt-art versions of cards already in that numbering. For Radiance and Legacy, the headline number is the **whole card list**, Showcase included.
-
-Line them up on the same basis:
-
-| Set | Base run | Showcase | Whole card list |
-| --- | --- | --- | --- |
-| [Origins](/sets/origins) | 298 | +54 | **352** |
-| [Spirit Forged](/sets/spiritforged) | 221 | +66 | 287 |
-| [Unleashed](/sets/unleashed) | 219 | +61 | 280 |
-| [Vendetta](/sets/vendetta) | 166 | not published | — |
-| [Radiance](/sets/radiance) | ~114 | 66 | 180 |
-| **Legacy** | **~146** | **93** | **239** |
-| The Reckoning | ~197 | 67 | 264 |
-
-*Legacy's and Radiance's base runs are arithmetic, not Riot figures — the published total minus the published Showcase count. The Proving Grounds starter sets are excluded. Our card database tracks more printings per set than these numbers show, because it also counts promos and every variant printing; these are set-list figures, which is what set announcements are comparing.*
-
-So: **Legacy is a mid-sized set with an unusually large Showcase run.** 239 on the whole list sits below Origins (352), Spirit Forged (287) and Unleashed (280), and its base run of roughly 146 is smaller than Vendetta's 166. What stands out is the 93 Showcase printings: almost two in five of its cards.
-
-That is not a criticism. A small base run keeps the draft format tight, and a 93-card Showcase run is the largest Riftbound has printed in absolute terms, which spreads the chase slot across more cards. But "biggest ever" is a headline the numbers do not support, and a reader deciding how much sealed product to buy deserves the real figure.
-
-## The Legends, and the thing nobody has noticed about them
-
-Riot named seven new Legends for Legacy — **Ashe, Garen, Heimerdinger, Illaoi, Karma, Tryndamere and Vladimir** — and promised "four more friends." Lux appears separately as one of the four **Champion Decks** (alongside Tryndamere, Ashe and Garen), which puts her in the set too. Call it twelve champion Legends when the list is complete, matching Origins, Spirit Forged and Unleashed rather than Vendetta's and Radiance's nine.
-
-Here is the part worth pausing on. We checked all eight named champions against our own card database, and **seven of them already have Riftbound cards.** Ashe is in Unleashed. Heimerdinger, Karma and Tryndamere are in Origins. Garen and Lux are in the Origins Proving Grounds starter. Illaoi is in Vendetta.
-
-[[embed:0]]
-
-Only **Vladimir** has never appeared in Riftbound in any form. (Update, 14 December: the first of the "four more friends" is **Singed**, Legend *Mad Chemist*, and he is new to Riftbound too.)
-
-That tells you something about what Legacy is doing. This is not a set introducing twelve strangers — it is a set going back and giving Legend cards to champions the game has already been using as ordinary units for a year. Which fits the stated theme exactly: Legacy is about **regional identity**, and you cannot represent Demacia without Garen and Lux, or Freljord without Ashe and Tryndamere, or Bilgewater without Illaoi.
-
-The six regions Riot named — **Demacia, Noxus, Ionia, Piltover/Zaun, Freljord and Bilgewater** — map onto League's most established factions, not its obscure corners. Riot's framing is that the moment you reveal your Legend, you are declaring which region you represent, and the mechanics carry that through.
-
-**Our read:** this is the most conservative champion list Riftbound has shipped, and that is a deliberate choice for a set built to teach a format. Every one of these champions is a League household name with an existing Riftbound footprint. If you were designing the set you wanted new players to draft at their first prerelease, you would pick exactly these.
-
-## The pack change is the actual headline
-
-Buried under the card count is the first change Riftbound has made to booster composition since launch, and it matters more than the set size.
-
-Starting with Legacy, **one Common slot becomes a slot that is either a Legend or a Battlefield, at roughly 50/50 frequency.** Legacy packs — and every set after it — contain **6 Commons instead of 7**.
-
-Riot's stated reasoning is worth quoting fairly: Legends are required to play, so opening your first Akali is fantastic, but opening your third or fourth is a dead slot in an exciting position. They could not remove Legends from packs entirely without breaking limited play, so they moved them into a slot where finding one is never a disappointment. Showcase Legends and Battlefields are unaffected — those still come out of the Overnumber slots.
-
-**Our read, and this is opinion:** this is a quiet but real change to what a booster box is worth, and it cuts in two directions at once.
-
-It raises the floor. A slot that reliably produces a Legend or a Battlefield is a slot that reliably produces something playable, which makes a box better for someone building a collection from scratch and much better for draft.
-
-It probably lowers the ceiling on Commons as a category, because there is simply one fewer of them per pack across the whole print run — and it concentrates a little more of a box's contents into cards that every drafter needs but few players need a fourth of.
-
-What it does to box expected value depends entirely on where Legacy's Legends and Battlefields price once singles trade, and nobody knows that yet. When they do, run the numbers rather than guessing: our [box EV calculator](/tools/box-ev) compares a box's cost against the live singles market, and Legacy will be the first set where the pack maths is genuinely different from the set before it.
-
-## Draft, and why Riot is finally committing to it
-
-Riftbound has had draft rules since shortly after Origins. Legacy is the first set **designed** for them.
-
-Riot named three concrete things. **Cross-champion colour synergies** — mechanics that reward combining champions who overlap in a colour, which is what makes draft picks interesting rather than obvious. **Signpost cards** at low rarity, which telegraph a set's limited archetypes to players opening packs; this is standard practice in mature card games and its absence is one reason earlier Riftbound sets drafted awkwardly. And **updated store Rune Kits** that now include a new **Minion** unit, which players can take freely — like Runes — to fill out a draft deck when the packs do not cooperate.
-
-**Our read:** the Minion in the Rune Kit is the detail that shows this is serious. It is not a marketing line; it is a logistical change to what stores physically receive, which means it went through production planning. Riot is solving the specific failure mode where a drafter ends up with an unplayable deck because the packs did not give them enough bodies — a genuinely off-putting first experience for exactly the audience draft is supposed to attract.
-
-Draft also happens to be the single best format for the problem Riftbound has in front of it. A game with an expanding card pool and a growing player base needs an entry point that does not require owning a constructed deck. If Legacy's draft is good, it becomes the default way a new player plays their first competitive match — and that is worth more to the game's long-term size than any individual card in the set.
-
-## Templating: small changes, large signal
-
-Legacy brings three visual and wording changes to cards:
-
-- A **grey backer** behind words in rules text that are legal targets, so you can see at a glance what "kill a unit at a battlefield" is actually targeting without consulting the core rules.
-- A **new arrow symbol** separating a triggered ability's condition from its effect — everything left of the arrow is the trigger, everything right is what happens.
-- **Word cleanup**: token creation becomes "Create" rather than "Play", and "When you play me" becomes **"When I enter."**
-
-**Our read:** these are the changes of a game settling into its second phase. Riot's own framing — that every TCG goes through a refinement pass after launch, from what designers imagined to what the game actually needs — is an unusually candid thing to put in a product announcement, and it reads as accurate. "Play" carrying four distinct meanings was a real wart. Fixing it in a 239-card set, rather than a small one, means the new templating arrives with enough cards to become the norm immediately instead of being a minority dialect for a year.
-
-For anyone tracking Riftbound rules, our [keywords glossary](/keywords) covers the current terms; expect it to change shape around Legacy.
-
-## The League Classic crossover
-
-Riot has confirmed Legacy features **card art inspired by League Classic** and said nothing else.
-
-**Our read, explicitly speculative:** "League Classic" most plausibly means the original splash-art era — the pre-rework look of champions like Ashe, Garen and Tryndamere, all of whom happen to be on Legacy's Legend list. That would be a nostalgia treatment aimed squarely at players who have been with League for a decade, and it would sit naturally alongside a set about regional identity and heritage.
-
-If that is what it is, it is a chase-card mechanism, and chase mechanisms drive the top of the singles market far more than card counts do. But Riot has published one sentence, we are extrapolating from a champion list, and you should treat this paragraph accordingly. We will update the piece when the previews land rather than leaving a guess standing as though it were reporting.
-
-## The road to 29 January
-
-Legacy does not arrive cold. The four months before it are the densest stretch of organized play Riftbound has ever run, and they culminate in the game's first World Championship cycle:
+Riot set the dates in its [Legacy Preview Season announcement](https://playriftbound.com/en-us/news/announcements/legacy-preview-season) of 18 December.
 
 | When | What |
 | --- | --- |
-| 25–27 September 2026 | **RQ Los Angeles** — the *final* Regional Qualifier of 2026, US$25,000, and where Radiance previews begin |
-| 16–22 October 2026 | Radiance **Pre-Rift** events |
-| 23 October 2026 | **Radiance releases** — 180 cards, including a new Ultimate Rare |
-| 6–8 November 2026 | **European Regional Championship**, Messe Stuttgart — US$50,000 |
-| 11–13 December 2026 | **Convergence Fest**, Las Vegas — plus the **North American Regional Championship**, US$50,000 |
-| 13 December 2026 | **First Legacy preview beat**, at the fest |
-| January 2027 | Further Legacy previews — dates not yet published |
-| 22–28 January 2027 | Legacy **Pre-Rift** events |
-| **29 January 2027** | **Legacy releases** |
-| 19 February 2027 | **Proving Grounds 2nd Edition** — US$40, four Champion decks |
-| 30 April 2027 | **The Reckoning** — set 7, 264 cards |
+| 13 December 2026 | First cards, on stage at Convergence Fest in Las Vegas |
+| **4 January 2027** | Overview article and a dev drop from Riot |
+| **5 to 16 January** | New cards every day, each from a creator or outlet Riot has named |
+| 22 to 28 January | Pre-Rift events at stores |
+| **29 January 2027** | Legacy releases |
+| 19 February 2027 | Proving Grounds 2nd Edition, US$40, four Champion decks |
+| 30 April 2027 | The Reckoning, Set 7 |
 
-*A note on the December dates, because the sources genuinely disagree. Riot's Legacy announcement says the preview beat is "part of Convergence Fest, December 13-15." Riot's own roadmap, its Regional Championship page and the official Convergence Fest site all date the festival **11–13 December**. The most sensible reading — and the one Star City Games took — is that the fest runs 11–13 and the Legacy preview beat *starts* on the 13th and continues past it. We have gone with Riot's roadmap over Riot's set announcement.*
+Riot's Card Gallery adds each day's cards at 5pm PT the next day, and not at weekends. That is why this page reads the creators' own posts and streams: a card is here when it is shown, not when the official list catches up. Every reveal is tagged #RBLegacy.
 
-Three things stand out. First, Legacy's preview season opens at a **live event** rather than a web post, which is a bet that the community is now large enough for a convention to work as a reveal stage. Second, the two Regional Championships each carry a **US$50,000** pool and send their **Top 8 to Riftbound's first World Championship**, confirmed for 2027 with no date or venue announced yet — so the run-up to Legacy is also the run-up to the biggest competitive moment the game has had. Third, **Proving Grounds 2nd Edition lands three weeks after Legacy**, not alongside it: a refreshed US$40 on-ramp arriving right as lapsed players hear about a draft-friendly set is a sequencing choice, not an accident.
+The full calendar for the year is on [release dates](/release-dates), and the slate behind it is in the [2027 set roadmap](/blog/riftbound-2027-set-roadmap).
 
-Riot has also teased that The Reckoning is "quite aligned" thematically with Legacy, with more at next year's first State of the Game. Worth filing away: whatever regional identity means mechanically in Legacy, it likely has a second act in April. We keep the full schedule on [release dates](/release-dates) and wrote up the whole 2027 slate in the [2027 set roadmap](/blog/riftbound-2027-set-roadmap).
+## How big is Legacy?
 
-## How many players will there be by then?
+**Legacy has 239 numbered cards, and 93 Showcase printings on top of them: 332 in all.** Riot writes this as "239 (93 Showcase)" on its [2027 products page](https://playriftbound.com/en-us/news/announcements/products-and-sets-into-2027/). The cards agree: they are printed x/239, *Wanderer's Seal* is 239/239, and the Showcase Singed is 252/239.
 
-The honest answer first: **Riot has never published a Riftbound player number.** No registered-player count, no monthly actives, no unit sales, no print runs for any main set. Riot Games is privately held and does not break out TCG revenue. Anyone quoting you a player figure — including us — is working from proxies, and we would rather say that than dress an estimate up as a fact.
+| Set | Numbered | Showcase | Total |
+| --- | --- | --- | --- |
+| [Origins](/sets/origins) | 298 | 54 | 352 |
+| The Reckoning | 264 | 67 | 331 |
+| **Legacy** | **239** | **93** | **332** |
+| [Spirit Forged](/sets/spiritforged) | 221 | 66 | 287 |
+| [Unleashed](/sets/unleashed) | 219 | 61 | 280 |
+| [Radiance](/sets/radiance) | 167 | 61 | 228 |
+| [Vendetta](/sets/vendetta) | 166 | not given | — |
 
-We went looking specifically, and there is a lot of confidently-repeated nonsense in this area. The "thousands of stores across 85 countries" line circulating on aggregator blogs traces back to an uncited e-commerce post. A "34,000 events, 318,000 seats" figure that turns up in search summaries appears in no document we could locate at all. Neither belongs in an article.
+So Legacy is the largest set since Origins, and it has the most Showcase printings of any set released or announced. The first two sets of 2027 are both a clear step up from Radiance and Vendetta.
 
-Here is what is actually observable:
+**Correction, 22 December 2026.** Earlier versions of this page said the 93 Showcase cards were part of the 239, which made Legacy look like a mid-sized set of about 146 cards. That was our misreading. Radiance settles it: Riot now lists that set as "167 (61 Showcase)", and Radiance has exactly 167 numbered cards, with its Showcase printings numbered above and beside them.
 
-- **Regional Qualifier attendance is now in the low thousands per event.** RQ Barcelona in August 2026 drew somewhere between **2,224 and 2,397 players** depending on whether you take the Liquipedia or zero.gg count — and we could not reconcile those two, so we are giving you the range rather than picking the flattering end. [RQ Singapore](/blog/riftbound-meta-shift-radiance-singapore) in early September posted **2,054** players in its final standings. For a game that did not exist two years ago, a single regional pulling two thousand paying entrants is a real signal.
-- **Riftbound has held TCGplayer's #5 slot for Q1 2026 and #6 for Q2**, measured by gross merchandise value across singles and sealed. That puts it just behind the One Piece Card Game, which took roughly four years to climb into the top three.
-- **Supply has been the constraint, not demand.** Riot and distributor UVS Games have publicly described the launch response as overwhelming, with stores reporting shortages; Proving Grounds sold out broadly enough to need a confirmed reprint.
-- **The 2027 competitive structure is being rebuilt to be wider, not just taller.** Regional Qualifiers become "Riftbound Regionals" at roughly three to four per set. Regional Championships become "Riftbound Continentals" — four a year, one per set — and critically, **Day 1 of a Continental becomes an open qualifier** for players who have not already qualified. A new monthly "Nexus Cup" sits at store level alongside weekly Nexus Nights.
+**Our read on what the size means.** More numbered cards means fewer copies of any one of them in a box, so completing the set from packs takes more boxes than Radiance did. And 93 Showcase printings share the same chase slots, so if the pull rates stay as they are, any single one should turn up less often. Riot has not published Legacy's pull rates.
 
-**Our estimate, and it is an estimate:** we expect Legacy to launch into a competitive player base meaningfully larger than Vendetta's — our working assumption is roughly half again as large at the organized-play level, with a genuine possibility of double. In observable terms, that would look like the first 2027 Regionals clearing **3,000 entrants**, against the ~2,000–2,400 the late-2026 qualifiers are posting.
+## The Legends
 
-We would rather be judged on the mechanism than the multiple, so here is the mechanism, and it is two things arriving at once.
+Legacy has twelve. Riot named eight in August: **Ashe, Garen, Heimerdinger, Illaoi, Karma, Lux, Tryndamere and Vladimir**. It promised "four more friends", and **Singed** is the first of those. The four **Champion Decks** are Tryndamere, Ashe, Lux and Garen.
 
-**Draft lowers the cost of a first game.** A player who has never bought a constructed deck can sit down at a Legacy draft with three packs and compete. Every mature card game leans on this; Riftbound has had the rules for it since Origins but never a set built for it. If Legacy's limited format is good, January 2027 is when Riftbound stops being a game you buy into and starts being one you can walk into.
+The gallery at the top shows which of them have been revealed. Most are not new faces. Seven already have an ordinary card you can look at today: [Ashe, Focused](/card/ashe-focused-unl-169-219), [Garen, Rugged](/card/garen-rugged-ogs-007-024), [Heimerdinger, Inventor](/card/heimerdinger-inventor-ogn-111-298), [Illaoi, Prophet of the Great Kraken](/card/illaoi-prophet-of-the-great-kraken-ven-109), [Karma, Channeler](/card/karma-channeler-ogn-235-298), [Tryndamere, Barbarian](/card/tryndamere-barbarian-ogn-034-298) and [Lux, Illuminated](/card/lux-illuminated-ogs-006-024). Vladimir and Singed are new to the game.
 
-**The open Day 1 at Continentals removes the other barrier.** Under the 2026 structure you needed a Top 64 at a qualifier to reach a Championship. Under the 2027 structure you can show up. Those two changes point the same direction, and they land within weeks of each other.
+That fits the theme. Legacy is about **regional identity**, and Riot named six regions: **Demacia, Noxus, Ionia, Piltover and Zaun, Freljord and Bilgewater**. You cannot represent Demacia without Garen and Lux, or the Freljord without Ashe and Tryndamere. The first cards already carry the region on the type line: Tryndamere is Freljord, *Backwoods Ascetic* is Ionia, *Conflicted Conscript* is Noxus.
 
-Where we would push back on our own optimism: none of this is evidence that the *casual* player base grows at the same rate. Tournament attendance measures the committed end, and it is the only end anybody publishes numbers for. A game can have a booming competitive scene and a flat kitchen-table one, and from the outside we genuinely cannot tell the difference. We have written separately about the longer-run [top-two-TCG case](/blog/why-riftbound-could-become-a-top-two-tcg) — that piece is opinion too, and should be read as such.
+## What changes in a pack
 
-## What this means if you are buying
+This is the first change Riftbound has made to what a booster contains. From Legacy on, **one Common slot becomes a slot that is either a Legend or a Battlefield, at roughly 50/50**. A pack holds **6 Commons instead of 7**.
 
-- **If you play:** do nothing until previews. Legacy is four and a half months out and the entire card list is unrevealed. The only actionable thing today is that seven of eight named Legends already have cards you can look at.
-- **If you buy sealed:** the pack change makes Legacy the first Riftbound set where box maths differs from the set before it. Wait for real singles prices, then run [box EV](/tools/box-ev). Preorder pricing has sat above post-release singles for every Riftbound set so far.
-- **If you speculate on champions:** the existing printings of Legacy's named champions are the obvious watch list, and the obvious trap. A Legend card for a champion does not reliably lift that champion's older, unrelated cards. Set a [price alert](/alerts) and watch what actually happens at Convergence Fest rather than buying the announcement.
-- **If you are selling:** the window between one set's reveal season and the next set's release is historically when interest in the *current* set is weakest. [Movers](/movers) will show you whether that is happening to Radiance in January.
+Riot's reasoning: you need Legends to play, so the first one you open is great, but the third copy is a dead slot in an exciting position. It could not take Legends out of packs without breaking limited play, so it moved them to a slot where finding one is never a disappointment. Showcase Legends and Battlefields still come from the Overnumber slots.
 
-## What would make this call wrong
+**Our read:** this raises the floor of a box. One slot in every pack now gives you something you can play. What it does to a box's value depends on what Legacy's Legends and Battlefields sell for, and nobody knows that yet. When singles trade, our [box EV calculator](/tools/box-ev) will compare a box's cost with the cards in it.
 
-- **The size correction could be the wrong thing to focus on.** If Legacy's 146-ish base cards are dense with format-defining playables, pool size in the abstract will not matter and we will have spent a section on bookkeeping.
-- **The pack change could be worse than it looks.** Six Commons instead of seven means slightly less raw material for draft decks, and if the Legend/Battlefield slot skews toward Battlefields nobody wants, the "reliably playable" argument weakens.
-- **Draft might not land.** Designing for draft and succeeding at it are different things, and a set's limited format can be flat for reasons that are invisible until thousands of games have been played.
-- **Our player-growth read assumes the Regional Championship cycle goes well.** A first championship season that runs badly — logistics, judging, a broken metagame — is a story that spreads faster than a good one.
-- **"League Classic" might be nothing.** One sentence is one sentence. If the crossover turns out to be a handful of alternate arts rather than a treatment tier, the chase-card argument evaporates.
+## A set built for draft
 
-## The short version
+Riftbound has had draft rules since shortly after Origins. Legacy is the first set **designed** for them. Riot named three things:
 
-Legacy is not Riftbound's biggest set — Origins still is, on both measures — but it is the biggest since, and the numbers are not what makes it interesting anyway.
+- **Champions that share a colour work together**, so a draft pick is a real choice.
+- **Signpost cards** at low rarity show you what a pair of colours wants to do.
+- **Store Rune Kits now include a Minion unit** that players can take freely, like Runes, to fill out a draft deck when the packs do not cooperate.
 
-What makes it interesting is that it is the first Riftbound set to change what a booster pack contains, the first designed for the format that grows player bases fastest, and the first to go back and give Legend cards to champions the game has been quietly using for a year. It arrives at the end of the densest four months of organized play the game has had, three weeks before a refreshed US$40 starter box.
+The Minion is the detail that shows Riot is serious. It fixes the worst first draft there is: a deck without enough units to play.
 
-We will update this page as previews land from Convergence Fest onward. Until then, watch [release dates](/release-dates) for the countdown and [movers](/movers) for what the market does to Radiance on the way.`,
+## New wording on the cards
+
+- A **grey box** sits behind the word that is a legal target, so you can see what an effect is pointing at.
+- An **arrow** splits a triggered ability: left of it is when it happens, right of it is what happens.
+- Tokens are now "created", not "played", and "When you play me" becomes **"When I enter"**.
+
+You can see all three on the cards above; *Scaled Snapper* was Riot's own example. Our [keyword glossary](/keywords) covers the current terms, and we will add Legacy's when Riot publishes the rules.
+
+Riot has also confirmed **card art inspired by League Classic**, and said nothing more about it. It most likely means the original splash-art era, but that is a guess from one sentence.
+
+## If you are buying
+
+- **Singles:** no Legacy single has a store price yet. Stores price singles when the product lands. Each revealed card already has its own page here, and its price appears there first.
+- **Boxes:** pre-orders are open. [Our Legacy pre-order page](/legacy-preorders) compares every tracked store and is re-read every day. Prices can move either way during previews.
+- **Older cards of the same champions:** a new Legend does not reliably lift a champion's older cards. Set a [price alert](/alerts) and see what happens before you buy on the announcement.
+
+The numbered list as it fills, with filters, is on [the Legacy card list](/sets/legacy).`,
   },
   ...SEO_PACK_ARTICLES,
   ...RADIANCE_TIER_GUIDES,
