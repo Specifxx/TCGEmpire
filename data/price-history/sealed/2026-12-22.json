@@ -40,7 +40,7 @@
       "EU": 11900,
       "SG": 18000,
       "UK": 10495,
-      "US": 12999
+      "US": 12851
     },
     "LGC|Booster Case": {
       "CA": 119999,
@@ -761,6 +761,9 @@
     },
     "riftboundxt12025worldchampionplayerbundl": {
       "US": 17999
+    },
+    "riftboundxt12025worldschampionplayerbund": {
+      "EU": 14999
     },
     "riftboundxt12025worldschampionsignaturee": {
       "EU": 75000
