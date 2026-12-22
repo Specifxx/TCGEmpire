@@ -1,0 +1,19 @@
+name: Crawl render check (one-off, read-only)
+on:
+  push:
+    branches: [claude/crawl-render-22dec]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: res, run-id: "50974506816", github-token: "${{ github.token }}" }
+      - run: |
+          mkdir -p o/scripts && cp vercel.json o/ && cp scripts/vercel-ignore-build.sh o/scripts/ && mv res o/ && cd o && git init -q
+          git add -A && git -c user.name=crawl-check -c user.email=actions@users.noreply.github.com commit -qm "Crawl check results"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:claude/crawl-render-22dec-out
