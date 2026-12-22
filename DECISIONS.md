@@ -30041,3 +30041,8 @@ read as a link preview reads them: 14 kinds of page here had no picture at all, 
 - **Eight Legacy guides opened on a photo that does not exist.** TCGplayer lists a set's products months before it has photos of them, and answers 403
   until then. `scripts/article-photos.ts` never takes its photo for a set on pre-order; the stores' own listings have one. `tests/article-photos.test.ts`.
 - To look at the pictures before a release: `scripts/render-link-pictures.tsx`. `tests/link-pictures.test.ts`.
+
+## 2026-12-22: Second release of the day, on the owner's yes
+
+The owner picked "Release now" when asked whether to release what merged after the first release of the day or wait for the next scheduled
+build. This entry is that release; no code changes with it.
