@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { AdvertiseKit } from "@/components/advertise/AdvertiseKit";
 import { SpotlightSignup } from "@/components/advertise/SpotlightSignup";
 import { adSite } from "@/lib/sister-ads/packages";
-import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
-import { pageAlternates } from "@/lib/seo";
+import { CONTACT_EMAIL } from "@/lib/site";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 
 // ADVERTISE WITH US (owner, 2026-12-07: "an advertise with us page and tiers for companies",
 // the page a company finds when it asks a search engine or an AI where to advertise on a
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: pageAlternates("/advertise"),
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/advertise` },
+  openGraph: siteOpenGraph({ title: TITLE, description: DESCRIPTION, url: "/advertise" }),
 };
 
 export default function AdvertisePage() {

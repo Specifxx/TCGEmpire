@@ -1,79 +1,29 @@
-import { ImageResponse } from "next/og";
-import { prisma } from "@/lib/db";
-import { setBySlug, showsAsNew } from "@/lib/constants";
+import { setBySlug } from "@/lib/constants";
+import { releaseDateLabel } from "@/lib/release-calendar";
+import { CardFan } from "@/lib/og/cards-og";
+import { OG_RETRY, ogImage } from "@/lib/og/kit-og";
+import { setOg } from "@/lib/og/set-og-data";
 
-// Per-set share card: set name + code + a real card count, so a shared
-// /sets/<slug> link unfurls with something specific to that set rather than
-// the sitewide brand-only default (src/app/opengraph-image.tsx), which every
-// set page fell back to before this file existed. One route covers every
-// set via the [set] segment — not Radiance-specific.
+// A set's link picture: three of its real cards beside its name (2026-12-22). The newest reveals while the set is being shown,
+// its dearest cards once it is out. No price: a platform keeps its own copy of the picture for as long as the post stands.
 export const runtime = "nodejs"; // Prisma needs the Node runtime
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "RiftCompare — Riftbound set card list & prices";
-
-const BRAND = "#34d17e"; // lib/brand.ts ORANGE_LIGHT (2026-10-16 rebrand)
+export const alt = "Cards of this Riftbound set on RiftCompare, with the card list and prices";
 
 export default async function Image({ params }: { params: { set: string } }) {
   const set = setBySlug(params.set);
-  const cardCount = set
-    ? await prisma.card.count({ where: { setCode: set.code } }).catch(() => null)
-    : null;
-
-  const name = set?.name ?? "Riftbound";
-  // A pre-release set whose `newFrom` day has come says "New set" (lib/constants.ts showsAsNew).
-  const status = set?.comingSoon ? (showsAsNew(set) ? "New set" : "Coming soon") : cardCount ? `${cardCount.toLocaleString()} cards tracked` : "Card list & prices";
-
-  return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          padding: "72px",
-          background: "linear-gradient(135deg, #04131c 0%, #062436 55%, #013951 100%)",
-          fontFamily: "sans-serif",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center" }}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              width: 64,
-              height: 64,
-              flexShrink: 0,
-              borderRadius: 16,
-              background: BRAND,
-              color: "#1e3043",
-              fontSize: 42,
-              fontWeight: 800,
-              marginRight: 18,
-            }}
-          >
-            R
-          </div>
-          <div style={{ display: "flex", fontSize: 40, fontWeight: 800, letterSpacing: -1 }}>
-            <span style={{ color: "#ffffff" }}>Rift</span>
-            <span style={{ color: BRAND }}>Compare</span>
-          </div>
-        </div>
-
-        <div style={{ display: "flex", marginTop: 48, fontSize: 84, fontWeight: 800, color: "#ffffff", letterSpacing: -2 }}>
-          Riftbound {name}
-        </div>
-        <div style={{ display: "flex", marginTop: 18, fontSize: 34, color: BRAND, fontWeight: 700 }}>
-          {status}
-        </div>
-        <div style={{ display: "flex", marginTop: 20, fontSize: 24, color: "#8b95a5" }}>
-          Compared across every tracked store · updated daily
-        </div>
-      </div>
-    ),
-    size,
+  if (!set) return ogImage(<CardFan kicker="Riftbound" title="Every set" line="Every card, every price" arts={[]} />);
+  const { preview, count, arts, failed } = await setOg(set, 3);
+  const out = preview ? releaseDateLabel(set.releasedOn) : null;
+  return ogImage(
+    <CardFan
+      kicker="Riftbound"
+      title={set.name}
+      line={preview ? `${count ? "Card list" : "Release date"} and pre-order prices` : "Every card, every price"}
+      sub={preview ? [count ? `${count} cards so far` : "", out ? `${count ? "out" : "Out"} ${out}` : ""].filter(Boolean).join(" · ") : "Compared across stores every day"}
+      arts={arts}
+    />,
+    failed ? OG_RETRY : undefined,
   );
 }

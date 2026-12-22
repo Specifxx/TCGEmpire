@@ -7,13 +7,15 @@
  *
  * Run it after adding an article; tests/article-photos.test.ts fails an article
  * without one. Hand-picked entries in HAND below win over the automatic pick.
- * Images are hotlinked (TCGplayer's CDN, Riot's card art CDN, riftscribe) or the
- * site's own card images under public/, never copied from anywhere new.
+ * Images are hotlinked (TCGplayer's CDN, Riot's card art CDN, riftscribe, a store's
+ * own listing for a set on pre-order) or the site's own card images under public/,
+ * never copied from anywhere new.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { RAW_ARTICLES } from "../src/lib/articles";
 import { liveCardImage } from "../src/lib/card-image-url";
+import { isPreorderSetCode } from "../src/lib/constants";
 
 type Photo = { src: string; alt: string };
 const ROOT = path.join(__dirname, "..");
@@ -22,17 +24,28 @@ const listings: any[] = JSON.parse(fs.readFileSync(path.join(ROOT, "data/public/
 
 const tcg = (id: string) => `https://tcgplayer-cdn.tcgplayer.com/product/${id}_in_1000x1000.jpg`;
 
-// TCGplayer's own product photo per (set, product type), from the TCGplayer rows we already list.
+// TCGplayer's own product photo per (set, product type), from the TCGplayer rows we already list. Never for a set on pre-order:
+// TCGplayer lists its products months before it has photos of them, and the address answers 403 until then.
 const sealed = new Map<string, { id: string; title: string }>();
 for (const r of listings) {
-  if (!/tcgplayer/i.test(`${r.retailer} ${r.url}`)) continue;
+  if (!/tcgplayer/i.test(`${r.retailer} ${r.url}`) || !r.imageUrl || isPreorderSetCode(r.setCode)) continue;
   const id = String(r.url).match(/product\/(\d+)/)?.[1];
   const k = `${r.setCode}|${r.productType}`;
   if (id && !sealed.has(k)) sealed.set(k, { id, title: r.title });
 }
+// A set on pre-order: the product shots on the stores' own listings.
+const CDN = "https://cdn.shopify.com/s/files/1";
+const W = "&width=1000"; // Shopify's CDN resizes on request
+const STORE_PHOTOS: Record<string, Photo> = {
+  "LGC|Booster Box": { src: `${CDN}/0263/9009/files/lol_riftbound-s6-render-boosterbox-front.jpg?v=1797214038${W}`, alt: "Legacy booster box: product photo" },
+  "LGC|Bundle": { src: `${CDN}/0263/9009/files/lol_riftbound-s6-render-vault-front.jpg?v=1797214040${W}`, alt: "Legacy Vault bundle: product photo" },
+  "LGC|Booster Pack": { src: `${CDN}/0905/8608/7768/files/riftbound-legacy-booster-pack-front.jpg?v=1796668284${W}`, alt: "Legacy booster pack: product photo" },
+  "LGC|Pre-Rift Kit": { src: `${CDN}/0304/5520/1930/files/JASRB-06RK01-EN_1-Z.jpg?v=1793281769${W}`, alt: "The six Legacy Pre-Rift kits: product photo" },
+};
+const DECK = `${CDN}/0519/6595/2163/files/Riftbound_Legacy`;
 const sealedPhoto = (set: string, type: string): Photo | null => {
   const s = sealed.get(`${set}|${type}`);
-  return s ? { src: tcg(s.id), alt: `${s.title.replace(/\s+/g, " ")}: product photo` } : null;
+  return s ? { src: tcg(s.id), alt: `${s.title.replace(/\s+/g, " ")}: product photo` } : STORE_PHOTOS[`${set}|${type}`] ?? null;
 };
 
 function cardSrc(raw: string): string | null {
@@ -90,6 +103,11 @@ function productType(title: string): string {
 }
 
 const HAND: Record<string, Photo[]> = {
+  "riftbound-legacy-champion-decks": [
+    { src: `${DECK}_02_ChampionDeck-Tryndamere.jpg?v=1795723072${W}`, alt: "Legacy Champion Deck, Tryndamere: product photo" },
+    { src: `${DECK}_03_ChampionDeck-Ashe.jpg?v=1795723156${W}`, alt: "Legacy Champion Deck, Ashe: product photo" },
+    { src: `${DECK}_04_ChampionDeck-Garen.jpg?v=1795723183${W}`, alt: "Legacy Champion Deck, Garen: product photo" },
+  ],
   // The set's cards have no catalogue photo until it is out: our own captures of the newest reveals.
   "riftbound-legacy-spoilers-set-6": [
     { src: "/legacy-spoilers/lgc-223-lux-light-of-demacia.jpg", alt: "Lux, Light of Demacia (Legacy) card" },

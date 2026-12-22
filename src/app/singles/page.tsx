@@ -6,7 +6,7 @@ import { prisma } from "@/lib/db";
 import { SETS, DOMAIN_KEYS, domainInfo, hasSetHub } from "@/lib/constants";
 import { SITE_URL } from "@/lib/site";
 import { CONTENT_TAG } from "@/lib/revalidate-content";
-import { COUNTRY_GUIDE_SLUGS, pageAlternates } from "@/lib/seo";
+import { COUNTRY_GUIDE_SLUGS, pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { EbayBuyCta } from "@/components/EbayBuyCta";
 import { RelatedGuides } from "@/components/RelatedGuides";
 import { COUNTRY_LIST } from "@/lib/country";
@@ -38,12 +38,12 @@ export const metadata: Metadata = {
     "compare Riftbound singles",
   ],
   alternates: pageAlternates("/singles"),
-  openGraph: {
+  openGraph: siteOpenGraph({
     title: "Buy Riftbound Singles — Compare Prices",
     description:
       "Compare live prices for every Riftbound single across stores in AU, the US, the UK, Singapore, Canada & the EU — cheapest first, updated twice a day. Free.",
-    url: `${SITE_URL}/singles`,
-  },
+    url: "/singles",
+  }),
 };
 
 const FAQS: { q: string; a: string }[] = [

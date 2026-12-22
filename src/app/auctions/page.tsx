@@ -17,7 +17,7 @@ import {
 } from "@/lib/ebay-auctions";
 import { attachAuctionValues, getAuctionValueRefs } from "@/lib/auction-value";
 import { SITE_URL } from "@/lib/site";
-import { pageAlternates } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 
 // /auctions — every live Riftbound auction on eBay, soonest-ending first.
 //
@@ -49,11 +49,11 @@ export const metadata: Metadata = {
     "Riftbound signature auction",
   ],
   alternates: pageAlternates("/auctions"),
-  openGraph: {
+  openGraph: siteOpenGraph({
     title: "Live Riftbound eBay Auctions — Ending Soonest",
     description: "The bid at our last check, bid count and a live countdown on every live Riftbound auction.",
-    url: `${SITE_URL}/auctions`,
-  },
+    url: "/auctions",
+  }),
 };
 
 function parseMarket(v?: string): Country {

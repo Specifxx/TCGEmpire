@@ -915,8 +915,8 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
   ],
   "riftbound-pre-rift-rules-explained": [
     {
-      "src": "https://tcgplayer-cdn.tcgplayer.com/product/712810_in_1000x1000.jpg",
-      "alt": "Legacy - Pre-Rift Kit: product photo"
+      "src": "https://cdn.shopify.com/s/files/1/0304/5520/1930/files/JASRB-06RK01-EN_1-Z.jpg?v=1793281769&width=1000",
+      "alt": "The six Legacy Pre-Rift kits: product photo"
     },
     {
       "src": "/legacy-spoilers/lgc-029-tryndamere-wrathful.jpg",
@@ -1001,8 +1001,8 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
   ],
   "riftbound-2027-set-roadmap": [
     {
-      "src": "https://tcgplayer-cdn.tcgplayer.com/product/712806_in_1000x1000.jpg",
-      "alt": "Legacy - Booster Display: product photo"
+      "src": "https://cdn.shopify.com/s/files/1/0263/9009/files/lol_riftbound-s6-render-boosterbox-front.jpg?v=1797214038&width=1000",
+      "alt": "Legacy booster box: product photo"
     },
     {
       "src": "/legacy-spoilers/lgc-029-tryndamere-wrathful.jpg",
@@ -1011,8 +1011,8 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
   ],
   "riftbound-legacy-pack-changes-and-card-templating": [
     {
-      "src": "https://tcgplayer-cdn.tcgplayer.com/product/712806_in_1000x1000.jpg",
-      "alt": "Legacy - Booster Display: product photo"
+      "src": "https://cdn.shopify.com/s/files/1/0905/8608/7768/files/riftbound-legacy-booster-pack-front.jpg?v=1796668284&width=1000",
+      "alt": "Legacy booster pack: product photo"
     },
     {
       "src": "/legacy-spoilers/lgc-029-tryndamere-wrathful.jpg",
@@ -1387,8 +1387,8 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
   ],
   "riftbound-legacy-preorders-selling-out": [
     {
-      "src": "https://tcgplayer-cdn.tcgplayer.com/product/712806_in_1000x1000.jpg",
-      "alt": "Legacy - Booster Display: product photo"
+      "src": "https://cdn.shopify.com/s/files/1/0263/9009/files/lol_riftbound-s6-render-boosterbox-front.jpg?v=1797214038&width=1000",
+      "alt": "Legacy booster box: product photo"
     },
     {
       "src": "/legacy-spoilers/lgc-029-tryndamere-wrathful.jpg",
@@ -1397,8 +1397,8 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
   ],
   "where-to-buy-riftbound-legacy": [
     {
-      "src": "https://tcgplayer-cdn.tcgplayer.com/product/712806_in_1000x1000.jpg",
-      "alt": "Legacy - Booster Display: product photo"
+      "src": "https://cdn.shopify.com/s/files/1/0263/9009/files/lol_riftbound-s6-render-boosterbox-front.jpg?v=1797214038&width=1000",
+      "alt": "Legacy booster box: product photo"
     },
     {
       "src": "/legacy-spoilers/lgc-029-tryndamere-wrathful.jpg",
@@ -1407,16 +1407,16 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
   ],
   "riftbound-legacy-champion-decks": [
     {
-      "src": "https://tcgplayer-cdn.tcgplayer.com/product/712806_in_1000x1000.jpg",
-      "alt": "Legacy - Booster Display: product photo"
+      "src": "https://cdn.shopify.com/s/files/1/0519/6595/2163/files/Riftbound_Legacy_02_ChampionDeck-Tryndamere.jpg?v=1795723072&width=1000",
+      "alt": "Legacy Champion Deck, Tryndamere: product photo"
     },
     {
-      "src": "https://cdn.riftscribe.gg/cards/thumbnails/large/sfd-237-221-f4e1c8a46df7aff8.webp",
-      "alt": "Karma, Channeler (Spirit Forged) card"
+      "src": "https://cdn.shopify.com/s/files/1/0519/6595/2163/files/Riftbound_Legacy_03_ChampionDeck-Ashe.jpg?v=1795723156&width=1000",
+      "alt": "Legacy Champion Deck, Ashe: product photo"
     },
     {
-      "src": "https://cdn.riftscribe.gg/cards/thumbnails/large/ogs-013-024-933e1af55302e71b.webp",
-      "alt": "Garen, Commander (Origins: Proving Grounds) card"
+      "src": "https://cdn.shopify.com/s/files/1/0519/6595/2163/files/Riftbound_Legacy_04_ChampionDeck-Garen.jpg?v=1795723183&width=1000",
+      "alt": "Legacy Champion Deck, Garen: product photo"
     }
   ],
   "riftbound-legacy-signature-cards": [
@@ -1519,8 +1519,8 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
   ],
   "riftbound-market-radiance-launch-curve-legacy-outlook": [
     {
-      "src": "https://tcgplayer-cdn.tcgplayer.com/product/712806_in_1000x1000.jpg",
-      "alt": "Legacy - Booster Display: product photo"
+      "src": "https://cdn.shopify.com/s/files/1/0263/9009/files/lol_riftbound-s6-render-boosterbox-front.jpg?v=1797214038&width=1000",
+      "alt": "Legacy booster box: product photo"
     },
     {
       "src": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/399262205b15aa3b6306eb1d80a308791dcbe2ca-744x1039.png?accountingTag=RB",
@@ -1567,8 +1567,8 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
   ],
   "riftbound-legacy-booster-box-vs-vault-bundle": [
     {
-      "src": "https://tcgplayer-cdn.tcgplayer.com/product/712813_in_1000x1000.jpg",
-      "alt": "Legacy - Vault Bundle: product photo"
+      "src": "https://cdn.shopify.com/s/files/1/0263/9009/files/lol_riftbound-s6-render-vault-front.jpg?v=1797214040&width=1000",
+      "alt": "Legacy Vault bundle: product photo"
     },
     {
       "src": "/legacy-spoilers/lgc-029-tryndamere-wrathful.jpg",

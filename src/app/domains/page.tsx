@@ -3,8 +3,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { DOMAIN_PAGES } from "@/lib/domains";
-import { SITE_URL } from "@/lib/site";
-import { pageAlternates } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedGuides } from "@/components/RelatedGuides";
 import { guidesForTool } from "@/lib/content/tool-guides";
@@ -16,11 +15,11 @@ export const metadata: Metadata = {
   description:
     "Browse Riftbound: League of Legends TCG cards by domain. Compare live prices for every Fury, Calm, Mind, Body, Chaos and Order card and find the cheapest singles for your deck.",
   alternates: pageAlternates("/domains"),
-  openGraph: {
+  openGraph: siteOpenGraph({
     title: "Riftbound Domains | RiftCompare",
     description: "Browse Riftbound cards by domain and compare live prices.",
-    url: `${SITE_URL}/domains`,
-  },
+    url: "/domains",
+  }),
 };
 
 export default async function DomainsIndexPage() {

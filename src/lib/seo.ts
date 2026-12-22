@@ -51,7 +51,8 @@ export function pageAlternates(canonical: string, opts: AlternatesOpts = {}): Me
  */
 export function pageOpenGraph(opts: {
   title: string;
-  description: string;
+  /** Left out, Next writes the page's own meta description. */
+  description?: string;
   url: string;
   type?: "website" | "article";
   images?: Array<string | { url: string; width?: number; height?: number; alt?: string }>;

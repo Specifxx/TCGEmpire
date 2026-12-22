@@ -12,7 +12,7 @@ import { EbaySearchPanel } from "@/components/EbaySearchPanel";
 import { formatMoney } from "@/lib/format";
 import { affiliateUrl, ebayLabel, ebaySealedQuery, ebaySearchUrl } from "@/lib/affiliate";
 import { faqPage, ldJson, webPage } from "@/lib/jsonld";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { blackFriday, cyberMonday, sealedDeals, UNDER_MEDIAN_PCT, UNDER_MSRP_PCT } from "@/lib/black-friday";
 import { FamilyDeals } from "@/components/FamilyDeals";
 import { SalePriceWatch } from "@/components/SalePriceWatch";
@@ -100,7 +100,7 @@ export function holidayMetadata(event: SaleEvent): Metadata {
         ? ["Riftbound Black Friday", "Riftbound Black Friday deals", "Riftbound booster box Black Friday", "Riftbound Cyber Monday", "Riftbound sale"]
         : ["Riftbound Cyber Monday", "Riftbound Cyber Monday deals", "Riftbound booster box Cyber Monday", "Riftbound Cyber Week", "Riftbound sale"],
     alternates: pageAlternates(PATH),
-    openGraph: pageOpenGraph({
+    openGraph: siteOpenGraph({
       title: `Riftbound ${name} Deals ${year}`,
       description: "Sealed Riftbound products under the other stores or the MSRP, checked daily, with a live eBay price watch.",
       url: PATH,

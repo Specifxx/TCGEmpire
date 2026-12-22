@@ -7,8 +7,7 @@ import { GUIDE_GRADES, gradedGuideRows, gradedMultiple, type GradedGuideCard } f
 import { ebaySearchUrl } from "@/lib/affiliate";
 import { formatMoney } from "@/lib/format";
 import { cardHref } from "@/lib/card-url";
-import { SITE_URL } from "@/lib/site";
-import { pageAlternates } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { OutboundLink } from "@/components/OutboundLink";
 import { AffiliateDisclosure } from "@/components/AffiliateDisclosure";
 
@@ -25,7 +24,7 @@ export const metadata: Metadata = {
   description:
     "What a PSA 10, PSA 9, BGS or CGC graded Riftbound card costs: the cheapest live eBay listing for every card with a graded copy for sale, beside the cheapest raw copy, updated daily.",
   alternates: pageAlternates("/graded"),
-  openGraph: { title: TITLE, url: `${SITE_URL}/graded` },
+  openGraph: siteOpenGraph({ title: TITLE, url: "/graded" }),
 };
 
 const usd = (c: number) => formatMoney(c, "USD");

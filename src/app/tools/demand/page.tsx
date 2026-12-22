@@ -22,7 +22,7 @@ import { cardHref } from "@/lib/card-url";
 import { cardDisplayName } from "@/lib/card-name";
 import { cardImageAlt } from "@/lib/image-alt";
 import { SITE_URL } from "@/lib/site";
-import { pageAlternates } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { PremiumButton } from "@/components/PremiumButton";
 import { HubIntro } from "@/components/HubIntro";
 import { RelatedGuides } from "@/components/RelatedGuides";
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     "The Riftbound cards players are searching for and opening on RiftCompare, over the last 7 or 30 days. The top 10 most searched this week are free; Premium shows the top 25 by searches and by card views.",
   keywords: ["riftbound most searched cards", "riftbound popular cards", "riftbound most viewed cards", "riftbound card demand"],
   alternates: pageAlternates("/tools/demand"),
-  openGraph: { title: "Demand Finder — most searched & viewed Riftbound cards", url: `${SITE_URL}/tools/demand` },
+  openGraph: siteOpenGraph({ title: "Demand Finder — most searched & viewed Riftbound cards", url: "/tools/demand" }),
 };
 
 const DEMAND_FAQS = [

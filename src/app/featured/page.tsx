@@ -5,8 +5,7 @@ import { FeatureYourListing } from "@/components/FeatureYourListing";
 import { FEATURED_LISTINGS, featuredLapsesAt, type FeaturedListing } from "@/lib/featured-listings";
 import { getLiveFeatured } from "@/lib/featured/server";
 import { FEATURE_DAYS, MEMBER_FEATURE_LIMIT } from "@/lib/featured/core";
-import { SITE_URL } from "@/lib/site";
-import { pageAlternates } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 
 // FEATURED LISTINGS (owner, 2026-11-07: "sellers … feature their listing on our
 // website on a featured page", a Premium feature). The hand-picked listings
@@ -21,11 +20,11 @@ export const metadata: Metadata = {
   description:
     "Riftbound cards and sealed product that sellers are featuring on RiftCompare: live eBay auctions and Buy It Now listings with eBay's photo, price and end time. Premium members can feature their own.",
   alternates: pageAlternates("/featured"),
-  openGraph: {
+  openGraph: siteOpenGraph({
     title: "Featured Riftbound eBay Listings",
     description: "Live Riftbound listings sellers are featuring on RiftCompare.",
-    url: `${SITE_URL}/featured`,
-  },
+    url: "/featured",
+  }),
 };
 
 export default async function FeaturedPage() {

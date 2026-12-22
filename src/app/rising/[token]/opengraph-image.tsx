@@ -1,6 +1,6 @@
-import { ImageResponse } from "next/og";
 import { prisma } from "@/lib/db";
-import { Hot40Image, HOT40_SIZE } from "@/lib/hot40-og";
+import { Hot40Image, HOT40_SIZE, hot40Arts } from "@/lib/hot40-og";
+import { OG_RETRY, ogImage } from "@/lib/og/kit-og";
 import { snapshotDateLabel, type RisingSnapshotData } from "@/lib/rising-snapshot";
 
 // The unfurl for a shared Hot 40 link.
@@ -37,8 +37,10 @@ export default async function Image({ params }: { params: { token: string } }) {
     .catch(() => null);
 
   const data = (snap?.data ?? null) as RisingSnapshotData | null;
-  return new ImageResponse(
-    <Hot40Image picks={data?.picks ?? []} drops={data?.drops} dateLabel={snap ? snapshotDateLabel(new Date(snap.createdAt)) : null} />,
-    size,
+  const arts = data?.drops?.length ? await hot40Arts(data.picks, data.drops) : undefined;
+  return ogImage(
+    <Hot40Image picks={data?.picks ?? []} drops={data?.drops} arts={arts} dateLabel={snap ? snapshotDateLabel(new Date(snap.createdAt)) : null} />,
+    // Frozen, so it may stay for a week; the brand-only picture of a failed read may not.
+    snap ? 7 * 86_400 : OG_RETRY,
   );
 }

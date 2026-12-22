@@ -11,7 +11,7 @@ import { EbaySearchPanel } from "@/components/EbaySearchPanel";
 import { formatMoney } from "@/lib/format";
 import { ebayLabel, ebaySealedQuery, ebaySearchUrl } from "@/lib/affiliate";
 import { faqPage, ldJson, webPage } from "@/lib/jsonld";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { sealedDeals, UNDER_MEDIAN_PCT, UNDER_MSRP_PCT } from "@/lib/black-friday";
 import { listRegions, saleDates, saleHeading, saleIntro, saleYear, SALE_SEASONS, type SaleSlug, saleIndexable } from "@/lib/sale-seasons";
 
@@ -64,7 +64,7 @@ export function saleMetadata(slug: SaleSlug): Metadata {
     description: `${name} ${year} Riftbound deals: booster boxes and sealed product under the other stores or the MSRP today, in your currency, checked daily across ${REGIONS}.`,
     keywords: [`Riftbound ${name}`, `Riftbound ${SALE_SEASONS[slug].searchName}`, `Riftbound booster box ${name}`, "Riftbound sale"],
     alternates: pageAlternates(path),
-    openGraph: pageOpenGraph({
+    openGraph: siteOpenGraph({
       title: `Riftbound ${saleHeading(slug, year)}`,
       description: "Sealed Riftbound products under the other stores or the MSRP, checked daily.",
       url: path,

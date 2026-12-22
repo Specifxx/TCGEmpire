@@ -45,7 +45,8 @@ test("the homepage tile, the sets index and the share image read showsAsNew", ()
   assert.match(home, /s\.comingSoon && !s\.sealedAvailable && !showsAsNew\(s\)/, "a new pre-release set is not a Coming soon tile");
   assert.match(home, /\(s\.comingSoon && s\.sealedAvailable\) \|\| showsAsNew\(s\)/);
   assert.match(read("src/app/sets/page.tsx"), /showsAsNew\(s\) \? " · new"/);
-  assert.match(read("src/app/sets/[set]/opengraph-image.tsx"), /showsAsNew\(set\) \? "New set" : "Coming soon"/);
+  // The share image shows the set's own cards since 2026-12-22 and carries neither label.
+  assert.doesNotMatch(read("src/app/sets/[set]/opengraph-image.tsx"), /Coming soon/);
 });
 
 test("past the announced total the count stands alone, never '197 of 180'", () => {

@@ -1,20 +1,18 @@
 name: OG screenshots
 
-# One off screenshots of the live site, for designing src/app/opengraph-image.jpg.
-# The environment that designs the share image cannot load https pages in a
-# browser, so a normal runner takes them and uploads them as an artifact. Runs
-# only when asked: workflow_dispatch, or a push that touches request.txt.
+# Draws the home page's link picture (src/app/opengraph-image.jpg) again from the live site: .github/og-shots/shoot.js.
+# Run it by hand on a claude/ branch when the site's look or the newest set changes. It commits the picture to that
+# branch: look at it, then open a pull request. A runner does it because the sandbox these are designed in cannot
+# open https pages in a browser.
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/riftcompare-seo-audit-80cs8l]
-    paths: [".github/og-shots/request.txt"]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   shoot:
+    if: startsWith(github.ref, 'refs/heads/claude/')
     # Pinned: ubuntu-latest became 26.04, where Playwright 1.56 cannot install
     # Chromium's system packages (2026-11-02). Move up when Playwright supports it.
     runs-on: ubuntu-24.04
@@ -23,21 +21,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Install Playwright (outside the repo)
         run: |
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
           npm init -y >/dev/null
           npm i playwright@1.56.1 >/dev/null
           npx playwright install --with-deps chromium
-      - name: Take the screenshots
+      - name: Take the photos and draw the picture
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" node .github/og-shots/shoot.js
+      - name: Commit the picture to this branch
         run: |
-          mkdir -p "$RUNNER_TEMP/work" && cp .github/og-shots/shoot.js "$RUNNER_TEMP/work/"
-          cd "$RUNNER_TEMP/work"
-          NODE_PATH="$RUNNER_TEMP/pw/node_modules" node shoot.js
-          ls -la out
-      - uses: actions/upload-artifact@v4
-        with:
-          name: og-shots
-          path: ${{ runner.temp }}/work/out/*.png
-          retention-days: 3
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/app/opengraph-image.jpg
+          git diff --cached --quiet || { git commit -q -m "Home link picture, drawn from the live site" && git push; }
