@@ -31,9 +31,29 @@ async function main() {
     const r = (await get(`/v1/query/web-analytics/${kind}/aggregate`, { teamId: cred.team, projectId: pid, limit: "100", ...q }, cred.token).catch((e) => ({ err: String(e).slice(0, 200) }))) as { data?: Record<string, unknown>[]; err?: string };
     if (!r.data) { console.log(`ERR ${tag} ${r.err}`); if (/429/.test(r.err ?? "")) throw new Error("429, stopping"); return; }
     const key = q.by;
-    const rows = r.data.map((d) => [String(d[key] ?? d.timestamp ?? d.date ?? d.time ?? Object.values(d)[0] ?? "").slice(0, key === "day" || key === "week" ? 10 : 90), d.visitors, d.count ?? d.pageviews]);
+    const rows = r.data.map((d) => [String(d[key] ?? d.timestamp ?? d.date ?? d.time ?? Object.values(d)[0] ?? "").slice(0, key === "day" || key === "week" ? 10 : key === "hour" ? 13 : 90), d.visitors, d.count ?? d.pageviews]);
     console.log(`R ${tag} ${JSON.stringify(rows)}`);
   };
+  if (part === "source") {
+    // Who the no-referrer phones are: day by day since launch, on iPhones, by landing page, and by hour in one country.
+    const id = (k: string) => projects.find((p) => p.site === k)!.id;
+    const NOREF = `${MOB} and referrerHostname eq ''`;
+    const TWO: [string, string][] = [["2026-09-28", "2026-11-15"], ["2026-11-16", "2026-12-21"]];
+    for (const [since, until] of TWO) {
+      for (const k of ["dex", "mtg", "tcgprices", "rc", "oc"]) await ask(`${k} s noref-day`, id(k), "visits", { since, until, by: "day", filter: NOREF });
+      for (const k of ["dex", "mtg", "tcgprices"]) await ask(`${k} s norefios-day`, id(k), "visits", { since, until, by: "day", filter: `${NOREF} and osName eq 'iOS'` });
+      await ask("dex s buynoref-day", id("dex"), "events", { since, until, by: "day", filter: `${BUY} and referrerHostname eq ''` });
+    }
+    for (const k of ["tcgprices", "rc"]) await ask(`${k} s ai-day`, id(k), "events", { since: "2026-11-18", until: "2026-12-21", by: "day", filter: "eventName eq 'ai_referral'" });
+    const WK: [string, string, string][] = [["w0928", "2026-09-28", "2026-10-04"], ["w1005", "2026-10-05", "2026-10-11"], ["w1012", "2026-10-12", "2026-10-18"], ["w1019", "2026-10-19", "2026-10-25"],
+      ["w1026", "2026-10-26", "2026-11-01"], ["w1102", "2026-11-02", "2026-11-08"], ["w1109", "2026-11-09", "2026-11-15"], ["w1116", "2026-11-16", "2026-11-22"]];
+    for (const [n, since, until] of WK) await ask(`dex s ${n}-paths`, id("dex"), "visits", { since, until, by: "requestPath", filter: NOREF });
+    for (const [k, n, since, until] of [["mtg", "w1102", "2026-11-02", "2026-11-08"], ["mtg", "w1207", "2026-12-07", "2026-12-13"], ["tcgprices", "nov2", "2026-11-16", "2026-11-30"], ["tcgprices", "w1207", "2026-12-07", "2026-12-13"]])
+      await ask(`${k} s ${n}-paths`, id(k), "visits", { since, until, by: "requestPath", filter: NOREF });
+    await ask("tcgprices s w1207-aipages", id("tcgprices"), "events", { since: "2026-12-07", until: "2026-12-13", by: "eventData/page", filter: "eventName eq 'ai_referral'" });
+    for (const c of ["US", "GB"]) await ask(`dex s hour-${c}`, id("dex"), "visits", { since: "2026-11-03", until: "2026-11-05", by: "hour", filter: `${NOREF} and country eq '${c}'` });
+    return;
+  }
   for (const p of projects) {
     if (part === "weeks") {
       const w = { since: "2026-09-28", until: "2026-12-21", by: "week" };
