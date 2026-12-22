@@ -29475,6 +29475,17 @@ email sign-ups, and add no ad.
 - Read on 5 Jan 2027, phones, against 8 to 21 Dec: sign-ups (`msrp_alert_submit`) and a second page per visit must hold or rise;
   buy clicks on the three pages are the guard. Revert if sign-ups per visitor fall by a fifth.
 
+## 2026-12-22: No "View deal at <store>" button in the quick view
+
+Bill, 22 Dec, with a screenshot of Dex's Chaos Rising quick view: "we should get rid of the 'view deal at' on all the quickview opens as
+that takes up too much space and diverts away from ebay / tcgplayer price rows. Same for all the other sites mtgcompare included".
+
+- The card quick view's headline (`QuickOfferBox`) is text only: lowest item price, store, postage, condition. The button added on
+  20 Dec (placement `quickview_top`) is deleted; that placement gets no more clicks. The comparison under it keeps every button.
+- DexCompare and MTG Compare drop the same button, which was test k1 there. `EXPERIMENTS` k1-go and k1-duo stop on 21 Dec with the new
+  `endedByOwner` note: the numbers still print, and no rule can call a winner or fire a cut on them. "go" led on buy clicks
+  (53% vs 38%, p about 0.008) when he ended it. The other sites' quick views never had such a button (checked 22 Dec).
+
 ## 2026-12-22: Web push for MTG Compare too, and no key to set per site
 
 Bill, 22 Dec: "we now want to maximise page visitors for all our websites rather than affiliate link clicks - that is #1 priority".
@@ -29483,6 +29494,23 @@ serves MTG Compare (`mtgcompare.app/push-feed.json`): topics `restock` (no US st
 `preorders`. Same rules as Dex: opt-in on a click, one a day per subscriber, the first run per topic only seeds. New
 `GET /api/sister-push` answers the PUBLIC key and each site's topics, so a new site needs no Vercel variable and its button stays
 hidden until this service supports it. Dex's trial and its 18 Jan end are unchanged. `tests/web-push.test.ts`.
+## 2026-12-22: The earnings dashboard opens on one phone-sized overview
+
+Bill: "tidy up our earnings dashboard and make it better especially one phone". On a 390 px phone the page was over 20,000 px tall and
+1.1 MB, amounts ran out of their tiles and most tables needed a side-scroll.
+
+- Five views on `?view=` (`lib/earnings/overview.ts`), each loading only what it shows: Overview, Sites, Selling, Clicks, Setup.
+  The overview is the headline (today, 7 and 30 days, 30-day profit), what is late or failing, the next checkpoint, one chart, the
+  sources, costs and the top sites. The gate is unchanged and runs before any view.
+- **Changes compare settled days only.** The networks report up to two days late, so today and the two days before are left out of
+  every percentage and of the pace (the settled week scaled to 30 days); on the chart those columns are pale.
+- **A missing read is said beside the numbers.** A failing source, a stored read past its time, or an Amazon store whose figures stopped
+  more than three days ago (Chrome signed out) is a line under the headline, so a low figure is not taken for a bad day.
+- **Checkpoint amounts are private.** The repository is public, so they are one OpsSnapshot row (`earnings:targets`) set on Setup or by
+  `POST /api/admin/earnings/targets`, admin only.
+- Tables became name-and-amount rows on a phone; the few that stay wide pin their first column. The Chrome reads now find the
+  "Amazon figures" box at `/admin/earnings?view=setup`.
+
 
 
 ## 2026-12-22: Pages that hold still, lighter pictures, more life
