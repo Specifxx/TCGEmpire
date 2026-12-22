@@ -10,8 +10,7 @@ name: Weekly price-drop email
 # than "on" (unset = on since 2026-12-12, owner); set it to "off" to make them dry runs (counts only). Pilot: dispatch mode "test" (one copy to the owner), then "send" with a small limit (the first
 # addresses in the fixed order are the test group), read mode "report", then set WEEKLY_DROP_LIVE=on.
 on:
-  schedule:
-    - cron: "17 13 * * 0,3,4,5,6"
+  # Schedule removed 2026-12-22 (Bill: "get rid of 95% of all emails"); marketing mail is refused in lib/email.ts.
   workflow_dispatch:
     inputs:
       mode:

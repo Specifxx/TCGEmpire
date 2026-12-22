@@ -5,8 +5,7 @@ name: Giveaway open email batch
 # schedule sends one batch of 280 a day from 22 to 26 Dec 2026 (accounts are about 1,100 to 1,700; the route is idempotent and the
 # window closes 8 Jan 2027). A manual run is a dry run by default.
 on:
-  schedule:
-    - cron: "23 9 22-26 12 *"
+  # Schedule removed 2026-12-22 (Bill: "get rid of 95% of all emails"); marketing mail is refused in lib/email.ts.
   workflow_dispatch:
     inputs:
       limit:

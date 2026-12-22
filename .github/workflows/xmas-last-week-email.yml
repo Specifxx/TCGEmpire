@@ -6,8 +6,7 @@ name: Christmas last-week email batch
 # Idempotent (a Counter row per user after a successful send), so a rerun never emails anyone twice. A manual run is a dry
 # run by default.
 on:
-  schedule:
-    - cron: "17 9 16-21 12 *"
+  # Schedule removed 2026-12-22 (Bill: "get rid of 95% of all emails"); marketing mail is refused in lib/email.ts.
   workflow_dispatch:
     inputs:
       limit:

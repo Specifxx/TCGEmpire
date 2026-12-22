@@ -29412,6 +29412,41 @@ when `budgetLeft()` is under its estimate (about 170 queries), and `mergeTopClic
 empty or fell back to views after a refused click query; a refresh that had to keep old rows retries in 2.5 hours, not 20
 (tests/earnings-top-items.test.ts).
 
+## 2026-12-22: RM12 to RM11: the second compute rotation in a week
+
+RM12 went live on 14 Dec 23:09 UTC and had used 82.9 of its 100 free compute hours by 21 Dec 22:05 UTC (awake all 165.6 hours,
+about 12 a day; transfer 1.28 of 5 GB, so the transfer cuts of 11 and 13 Dec hold). It would have stopped about 23 Dec 08:00 UTC.
+RM11 (last live 6 to 16 Nov, nothing used this month, behind RM12 on every table) is the target; RM12 is the rollback. Every
+project's compute size is 0.25 to 2 CU and none ever sleeps, so a free project lasts just over eight days: RM11 runs to about
+30 Dec, short of the 1 Jan reset, so one more move is due about 30 Dec. The lasting answers are a smaller fixed compute size, letting
+the database sleep, or the paid plan (owner's call); until one is chosen this is a rotation every eight days.
+
+## 2026-12-22: Rift quick view holdout (qv0)
+
+Owner, 22 Dec: "wonder if quick view opens actually something good - what happens if we remove it", then picked "Rift 50/50 test,
+29 Dec-12 Jan" on the decision card. 8-21 Dec: 22% of Rift visitors opened a quick view but only 3% of buy clicks (71 of 2,271) happened
+inside one; on DexCompare, MTG Compare and TCG Prices the quick view carries 31-44% of buy clicks and 54-72% of TCGplayer earnings, so
+they are not tested. Removing it changes nothing for SEO (every tile is a real link; the pop-up shows the product's own URL).
+`lib/qv-holdout-boot.ts`: one coin per browser, "on" (control, today) or "off" (a tap goes straight to the card or sealed page). Seen is
+the visit's first tap in either arm, counted before the arms differ; buy/paid/tcg are the rest of the visit wherever they happen, so
+the read is whole-visit. Reader line rc-qv0; the cut rule applies from day 2. 29 Dec 2026 to 12 Jan 2027. Rift's other tests (cb1, bb1,
+rc-tg1) end 1 Jan and overlap only by coin, independently.
+## 2026-12-22 — Member email cut by about 95%: only what people asked for or need
+
+Bill, 21 Dec (after a member asked to delete their account following the 17 Dec Christmas email): "We might be sending too many emails
+that is like spam. Honestly we should get rid of 95% of all emails and leave only the highly valuable ones."
+
+- `MARKETING_ALLOWED` in `lib/email.ts` is empty again: every campaign that passes `marketing: true` is refused at the provider
+  gate (weekly price-drop, giveaway-open, pop-ups-off, xmas-last-week, watch-starter, checkout-recovery, premium-offer/rise/gift-pass,
+  watch-recap). `tests/email-policy.test.ts` pins it. Adding one back needs the owner's own yes.
+- Their schedules are removed and the six workflows were disabled through the API on 21 Dec 23:5x UTC (giveaway-open was due to
+  start 22 Dec 09:23 UTC, pop-ups-off 27 Dec, weekly-drop 27 Dec at ~1,150 a week). The ops monitor no longer watches them.
+- Still sent: sign-in, verification and password links; receipts, Premium and billing notices; the price, restock, release, deal,
+  deck/sealed watch and sister-site alerts members set; the opt-in weekly watched-cards and sister weekly-drops digests; giveaway
+  winner notices. Every one keeps its stop link and List-Unsubscribe.
+- Measured from the runs' own logs: marketing was ~1,000-2,300 a week (xmas 765 sent 16-21 Dec; giveaway 1,150, pop-ups-off 1,164
+  and weekly-drop 1,156 queued); what stays is ~130 a week (Rift alerts ~80, sister alerts ~35, digests ~16, plus sign-in mail).
+  Opt-outs rose from 37 to 52 during the Christmas batch.
 ## 2026-12-22: Nothing uninvited floats over the page any more (owner: "I want all the intrusive stuff removed")
 
 After the pop-ups went (2026-12-20) and the top banner (2026-12-21), a live check of 19 sites (phone and desktop, a fresh visitor,
