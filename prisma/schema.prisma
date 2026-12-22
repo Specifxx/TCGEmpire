@@ -1861,6 +1861,32 @@ model GiveawayClaim {
   @@unique([giveaway, userId])
 }
 
+// The eBay purchase bonus (lib/ebay-bonus.ts, 2026-12-22). One random mark per account, carried by the eBay links it opens while
+// signed in, so eBay's report can say which account a sale belongs to. PRIVATE: never in PUBLIC_MODELS or data/public.
+model EbayBonusMember {
+  userId    String   @id
+  mark      String   @unique
+  createdAt DateTime @default(now())
+}
+
+// One eBay purchase made through a marked link. Only its date and status: never what was bought or what it cost. PRIVATE.
+model EbayBonusPurchase {
+  id          String    @id @default(cuid())
+  // eBay's transaction id ("test-..." for the EPN reviewer's simulated purchases, lib/ebay-bonus-review.ts).
+  txnId       String    @unique
+  userId      String
+  site        String
+  day         String
+  // pending | confirmed | returned (lib/ebay-bonus.ts judgeSale)
+  status      String
+  confirmedAt DateTime?
+  returnedAt  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([userId])
+}
+
 // A friend who joined through an entrant's invite link while a giveaway was open (lib/referral.ts). Each new
 // account counts once per giveaway; it earns the inviter a bonus entry only once the friend's email is confirmed
 // (lib/giveaway-server.ts), capped at MAX_REFERRAL_ENTRIES. Private.

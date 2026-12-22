@@ -407,6 +407,8 @@ longer lands on its entry.
   Pro page show the real average with its count from the first rating
   (2026-10-27), approved and consented reviews on both, never in JSON-LD.
   [2026-10-26](../DECISIONS.md#L19772)
+- **eBay purchase bonus (50 giveaway points):** built, off for members until eBay approves it in writing; on only for eBay's
+  reviewer at /giveaway/review ([2026-12-22](../DECISIONS.md#2026-12-22-the-ebay-purchase-bonus-is-built-and-off-until-ebay-approves-it)). TCGplayer and Amazon purchases are never rewarded.
 - **Member rewards and invites:** daily check-ins compound (1, 2, 3 … up to 10 a day; a missed Sydney day starts at 1) from the
   giveaway rounds after December 2026, which stay flat at 5 ([2026-11-26](../DECISIONS.md#2026-11-26--compounding-daily-streaks-and-member-rewards)).
   One points balance on the shared account; the only reward is 7 Premium days for 300 points, once a month, never for a paying

@@ -29875,3 +29875,28 @@ could turn ChatGPT away for days and nobody would know: on 21 December one turne
 - **Exa's crawler refused on TCG Prices is not a problem:** the owner blocked it on 22 December for its cost.
 - `tests/ai-reads.test.ts`.
 - **Read** on 5 January, with the visitors each assistant sends: do people follow when an assistant opens more pages?
+
+## 2026-12-22: The eBay purchase bonus is built, and off until eBay approves it
+
+eBay Partner Network (case 00460170) answered the November request: build it, let them test it, send a test login and a video, and they
+will decide. The owner chose "Build it". This supersedes the last sentence of "2026-12-19: two one-time giveaway tasks" for eBay only:
+TCGplayer and Amazon purchases stay unrewarded.
+
+- **Off for members.** `EBAY_BONUS_LIVE_FROM` (`lib/ebay-bonus.ts`) is null. It is on for one account, eBay's reviewer, who signs in at
+  `/giveaway/review` (noindex, linked from nowhere) with a user name and password. That account is a team account: never in a draw or on a
+  board. The repository holds only a scrypt hash, and the sign-in stops on 1 April 2027.
+- **The rule put to eBay.** 50 points for each qualifying purchase, whatever its price, to a signed-in entrant who followed one of our
+  eBay links. Points count once eBay's report shows the sale approved, not returned, and at least 30 days old; a later return takes them
+  back while the giveaway is open. No cash value.
+- **At most 10 purchases a giveaway (500 points).** Not in the November text. Without it a heavy buyer could pass what free activity can
+  earn, and the published rules say buying never can.
+- **Whose purchase.** An entrant gets a random code (`gw` and eight characters), added to `customid` on eBay links in their browser only.
+  It is never added to Amazon, TCGplayer or a store, and `lib/earnings/core.ts` strips it, so no report of ours lists sales by member. We
+  keep a purchase's date and status, never the item or price (`EbayBonusPurchase`).
+- **Reading eBay.** At the start of the six-hourly draw job, so points are current before a draw. A failed read fails the job after the
+  draws have run, and the ops monitor already watches that job.
+- **The test page's buttons** record simulated sales, because a real one takes 30 days. They go through the same `applySales` as eBay's
+  report. Simulated sales exist only on the test account.
+- **To turn it on, after eBay's written yes:** set `EBAY_BONUS_LIVE_FROM`, update `tests/ebay-bonus.test.ts`, and add the rule to the
+  official rules on DexCompare and MTG Compare in the same release (this site's rules and privacy text follow the date by themselves).
+- If eBay says no, delete the review page, the two tables and the card.

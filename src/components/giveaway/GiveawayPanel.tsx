@@ -2,6 +2,7 @@
 
 import { STREAK_CAP } from "@/lib/streak";
 import { BONUS_190_FROM, bonusShown } from "@/lib/giveaway";
+import { rememberEbayMark } from "@/lib/ebay-bonus-tag";
 import { useEffect, useState, type ReactNode } from "react";
 
 // The giveaway entry panel (owner, 2026-11-22: "a point system ... as nice and aesthetic and usable and user friendly as possible").
@@ -14,11 +15,13 @@ export type Me = {
   emailVerified?: boolean;
   entered?: boolean;
   points?: number;
-  breakdown?: { entry: number; bonus: number; bonusVia: string | null; checkin: number; referral: number; contribution?: number; discord?: number; share?: number; igFollow?: number; referralsCounted: number; starCounted?: number };
+  breakdown?: { entry: number; bonus: number; bonusVia: string | null; checkin: number; referral: number; contribution?: number; discord?: number; share?: number; igFollow?: number; ebay?: number; referralsCounted: number; starCounted?: number };
   /** What each way of earning is worth this round (RiftCompare lib/giveaway.ts weightsOf); older APIs send none: WEIGHTS below. */
   weights?: Weights;
   /** The Instagram handle the entrant said follows us this round. */
   igFollow?: { handle: string } | null;
+  /** The eBay purchase bonus (RiftCompare lib/ebay-bonus.ts); null or absent where it isn't on for this account. */
+  ebay?: EbayBonus | null;
   /** The entrant's own shared posts (lib/giveaway.ts SHARE_POINTS); older APIs send none. */
   shares?: { host: string; kind: string; status: string; reason: string | null }[];
   checkins?: number;
@@ -37,6 +40,28 @@ export type Me = {
   starFriendCheckins?: number;
   error?: string;
 };
+
+export interface EbayBonus {
+  points: number;
+  max: number;
+  holdDays: number;
+  mark: string | null;
+  until: string;
+  preview: boolean;
+  purchases: EbayPurchase[];
+}
+export interface EbayPurchase {
+  day: string;
+  status: "pending" | "confirmed" | "returned";
+  countsFrom: string;
+}
+const dayText = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+/** One purchase in words: "✓ Bought 1 Dec 2026: +50 points". */
+export function purchaseLine(p: EbayPurchase, points: number): string {
+  if (p.status === "confirmed") return `✓ Bought ${dayText(p.day)}: +${points} points`;
+  if (p.status === "returned") return `✗ Bought ${dayText(p.day)}: returned or cancelled, no points`;
+  return `⏳ Bought ${dayText(p.day)}: +${points} from about ${dayText(p.countsFrom)}, once eBay confirms it wasn't returned`;
+}
 
 export interface PanelApi {
   load: () => Promise<Me>;
@@ -100,6 +125,7 @@ export function GiveawayPanel({
   signIn,
   premiumHref,
   watchHint,
+  ebayHref,
   closesText,
   after,
 }: {
@@ -111,6 +137,8 @@ export function GiveawayPanel({
   premiumHref?: string;
   /** "watch any card's price" in this site's words. */
   watchHint: ReactNode;
+  /** This site's own tagged eBay search, for the purchase bonus card. */
+  ebayHref?: string;
   closesText: string;
 }) {
   const [me, setMe] = useState<Me | null>(null);
@@ -174,6 +202,11 @@ export function GiveawayPanel({
     void run("discord", { discordCode: code }, `+${me.weights?.discord ?? DISCORD_POINTS} points for joining our Discord`);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [me?.entered, me?.state]);
+
+  // This account's mark for eBay links, kept only while it is signed in, entered and the round is open (lib/ebay-bonus-tag.ts).
+  useEffect(() => {
+    if (me && !me.error) rememberEbayMark(me.signedIn ? me.ebay?.mark : null, me.ebay?.until);
+  }, [me]);
 
   useEffect(() => {
     if (!flash) return;
@@ -249,6 +282,7 @@ export function GiveawayPanel({
     { label: "Instagram", v: b.igFollow ?? 0, cls: "bg-pink-400" },
     { label: "Discord", v: b.discord ?? 0, cls: "bg-[#818cf8]" },
     { label: "Shares", v: b.share ?? 0, cls: "bg-orange-400" },
+    { label: "eBay", v: b.ebay ?? 0, cls: "bg-blue-400" },
     { label: "Community", v: b.contribution ?? 0, cls: "bg-emerald-400" },
   ].filter((p) => p.v > 0);
   const open = me.state === "open";
@@ -265,6 +299,7 @@ export function GiveawayPanel({
     { id: "gw-discord", label: "Join our Discord", x: times(w.discord, w), pts: `+${w.discord}`, done: (b.discord ?? 0) > 0, have: (b.discord ?? 0) > 0 ? "✓ Yours" : "Join" },
     { id: "invite", label: "Invite a friend", x: `${times(w.referral, w)} each`, pts: `+${w.referral} each`, done: b.referralsCounted > 0, have: b.referralsCounted > 0 ? `✓ ${b.referralsCounted} so far` : "Copy link" },
     ...(sharing ? [{ id: "gw-share", label: "Share it on your Instagram", x: times(w.igShare, w), pts: `+${w.igShare}`, done: igShared, have: igShared ? "✓ Counted" : "Add post" }] : []),
+    ...(me.ebay ? [{ id: "gw-ebay", label: "Buy on eBay", x: `${times(me.ebay.points, w)} each`, pts: `+${me.ebay.points} each`, done: (b.ebay ?? 0) > 0, have: (b.ebay ?? 0) > 0 ? `✓ +${b.ebay}` : "How" }] : []),
     { id: "gw-bonus", label: "Premium", x: times(w.entry + w.bonus, w), pts: `+${w.bonus}`, done: b.bonus > 0, have: b.bonus > 0 ? (b.bonusVia === "premium" ? "✓ Premium" : "✓ Free bonus") : "Get it" },
   ];
 
@@ -480,6 +515,34 @@ export function GiveawayPanel({
                   {busy === "share" ? "Checking…" : "Add"}
                 </button>
               </form>
+            </div>
+          )}
+
+          {/* The eBay purchase bonus: only where RiftCompare says it is on for this account */}
+          {me.ebay && (
+            <div id="gw-ebay" className="scroll-mt-24 rounded-xl border border-white/10 p-3 sm:col-span-2">
+              <p className="font-semibold">
+                Buy on eBay · +{me.ebay.points} each <span className="opacity-70">({times(me.ebay.points, w)})</span>
+                {me.ebay.preview && <span className="ml-2 text-xs font-normal opacity-70">Test account only, waiting for eBay&apos;s approval</span>}
+              </p>
+              <p className="mt-0.5 text-sm opacity-80">
+                Buy anything on eBay after tapping an eBay link on this site while you&apos;re signed in: +{me.ebay.points} whatever the price, up to{" "}
+                {me.ebay.max} purchases a giveaway. The points arrive once eBay confirms the purchase and {me.ebay.holdDays} days have passed. Returned or
+                cancelled orders get nothing. Points are only tickets, never money, and you never need to buy: every free way here stays open.
+              </p>
+              {me.ebay.purchases.length > 0 && (
+                <ul className="mt-2 space-y-1 text-sm">
+                  {me.ebay.purchases.map((p, i) => (
+                    <li key={i}>{purchaseLine(p, me.ebay!.points)}</li>
+                  ))}
+                </ul>
+              )}
+              {ebayHref && (
+                <a href={ebayHref} target="_blank" rel="sponsored noopener" className="mt-2 block w-full rounded-lg bg-blue-400 px-3 py-2 text-center text-sm font-semibold text-black hover:brightness-110">
+                  Shop on eBay
+                </a>
+              )}
+              <p className="mt-1 text-xs opacity-70">Ad: we earn a commission from eBay. eBay doesn&apos;t sponsor or run this giveaway.</p>
             </div>
           )}
 

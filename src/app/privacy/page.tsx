@@ -1,3 +1,4 @@
+import { ebayBonusLive } from "@/lib/ebay-bonus";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import Link from "next/link";
@@ -256,6 +257,13 @@ export default function PrivacyPage() {
             RiftCompare page and market the click came from, never who you are. The retailer&rsquo;s own
             privacy policy covers what happens on its site.
           </p>
+          {ebayBonusLive() && (
+            <p>
+              One exception, only if you have entered a giveaway: while you are signed in, the eBay links you open also carry a
+              random code for your account, so an eBay purchase can earn you giveaway points. The code means nothing to eBay or
+              anyone else. We keep the date and status of the purchase, never what you bought or what it cost.
+            </p>
+          )}
         </section>
 
         {/* GA4 was on by default (lib/ga.ts) and not disclosed here at all. The

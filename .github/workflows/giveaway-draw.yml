@@ -4,6 +4,8 @@ name: Giveaway draws
 # owner who won, and expires a prize left unclaimed past its two-month claim window (no redraws) (lib/giveaway-run.ts, DECISIONS.md 2026-11-22). The work
 # runs ON VERCEL (/api/cron/giveaway-draw), where the mail key and database live; this job only calls it with CRON_SECRET.
 
+# It also reads eBay's sales report for the purchase bonus first (lib/ebay-bonus-server.ts, 2026-12-22); a failed read is a 502 here.
+
 on:
   schedule:
     - cron: "41 */6 * * *"
@@ -35,7 +37,7 @@ jobs:
             echo "::error::CRON_SECRET is not set as an Actions secret."
             exit 1
           fi
-          code=$(curl -sS --max-time 90 -o response.json -w "%{http_code}" -X POST \
+          code=$(curl -sS --max-time 200 -o response.json -w "%{http_code}" -X POST \
             "https://riftcompare.com/api/cron/giveaway-draw?dry=$DRY" -H "Authorization: Bearer $CRON_SECRET")
           echo "HTTP $code"
           cat response.json

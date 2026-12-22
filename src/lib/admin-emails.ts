@@ -18,7 +18,9 @@ export function isAdminEmail(email: string | null | undefined): boolean {
 // Who is "the team" for the giveaways (rule 3: people who run the sites and their household can't win). Every admin,
 // plus the company mailboxes, which can hold an account without being an admin (2026-11-27: an owner account was seen
 // entered on a sister giveaway). Left out of every draw, the public leaderboard and the entrant counts.
-const GIVEAWAY_TEAM_EXTRA = ["compareempire@gmail.com", "riftcompare@gmail.com"];
+// The eBay Partner Network reviewer's test account (lib/ebay-bonus-review.ts) is left out the same way.
+export const EBAY_REVIEW_EMAIL = "riftcompare+epn-review@gmail.com";
+const GIVEAWAY_TEAM_EXTRA = ["compareempire@gmail.com", "riftcompare@gmail.com", EBAY_REVIEW_EMAIL];
 
 export function isGiveawayTeamEmail(email: string | null | undefined): boolean {
   return isAdminEmail(email) || (!!email && GIVEAWAY_TEAM_EXTRA.includes(email.toLowerCase()));
