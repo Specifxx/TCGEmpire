@@ -71,7 +71,12 @@ test("Global picks carry their own basis market's currency, and the page renders
   const now = Date.UTC(2026, 9, 20);
   const a = assembleRisingCards(
     "GLOBAL",
-    inputs([card("us-only", { lowestPriceCentsUs: 1000, searchCount: 500 }), card("au", { lowestPriceCents: 1500 }), card("eu-only", { lowestPriceCentsEu: 900 })]),
+    inputs([
+      card("us-only", { lowestPriceCentsUs: 1000, searchCount: 500 }),
+      card("au", { lowestPriceCents: 1500 }),
+      card("eu-only", { lowestPriceCentsEu: 900 }),
+      card("everywhere", { lowestPriceCents: 1500, lowestPriceCentsUs: 980, lowestPriceCentsEu: 900 }),
+    ]),
     history({}),
     now,
   );
@@ -79,6 +84,7 @@ test("Global picks carry their own basis market's currency, and the page renders
   assert.deepEqual([by.get("us-only")!.currency, by.get("us-only")!.priceCents], ["USD", 1000]);
   assert.deepEqual([by.get("au")!.currency, by.get("au")!.priceCents], ["AUD", 1500]);
   assert.deepEqual([by.get("eu-only")!.currency, by.get("eu-only")!.priceCents], ["EUR", 900]);
+  assert.deepEqual([by.get("everywhere")!.currency, by.get("everywhere")!.priceCents], ["USD", 980], "the default market's price first (2026-12-22)");
 
   const src = code(PAGE);
   assert.match(src, /formatMoney\(p\.priceCents, p\.currency\)/, "each row formats with its own currency");
