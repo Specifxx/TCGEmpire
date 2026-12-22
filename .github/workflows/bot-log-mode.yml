@@ -1,27 +1,17 @@
-name: Bot protection, log mode only (Dex, MTG, TCG Prices)
+name: Retired - Bot protection, log mode
 
-# Log only: blocks nothing (scripts/bot-log-mode.mjs). Runs on push of its own files to a claude/ branch, or by hand.
+# RETIRED 2026-12-22, and switched off in the Actions tab. Leave this file here and the workflow OFF. Its first version also ran on any
+# claude/ branch push that touched its files; branches from before today still hold that version, and it put Bot Protection back to
+# "log" ten hours after the owner had changed it. Use "Firewall settings" (firewall-settings.yml) instead.
 on:
   workflow_dispatch:
-  push:
-    branches: ["claude/**"]
-    paths: [".github/workflows/bot-log-mode.yml", "scripts/bot-log-mode.mjs"]
 
 permissions:
   contents: read
 
 jobs:
-  apply:
+  retired:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 2
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - name: Apply (log mode)
-        env:
-          VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
-          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
-          APPLY: "1"
-        run: node scripts/bot-log-mode.mjs
+      - run: echo "Retired. Run the Firewall settings workflow instead."

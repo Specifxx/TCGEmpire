@@ -29589,3 +29589,28 @@ not adding more of them. This is the owner's own exception to the Premium featur
   recorded range, and comparable prices only start on 28 Oct (`methodology-breaks.ts`), so Premium's older history would add nothing.
 - **Read it:** event `target_ask` (set, full, error), and *Premium origins* on 5 and 19 Jan: free accounts with a target (1 of 321 on 22 Dec),
   members active in 30 days (7 of 15).
+
+## 2026-12-22: Bot Protection stays on "log", and one hand-run job may change the firewall
+
+Bill: "dexcompare and mtg visitors dropped sharply within the past couple days ... diagnose and fix immediately". Most of the drop was
+our own counting (Dex and MTG had kept page views for 1 visitor in 3 since 19 December; see their DECISIONS.md, same day). The firewall
+did not cause it, but reading it showed two things to fix.
+
+- **A job undid the owner's setting.** His card of 21 December moved Bot Protection on Dex, MTG and TCG Prices from "log" to
+  "challenge" and took away the rule "Rate limit (log): card pages". Ten hours later `bot-log-mode.yml` put both back: it also ran on
+  any `claude/` push that touched its files, and a branch that merges `main` for the first time counts. It and
+  `aeo-firewall-apply.yml` are now empty shells and switched off in the Actions tab. **Leave the files there and the workflows off:**
+  older branches still hold the versions that run on a push.
+- **One place, one job, one alarm.** The settings are in `src/lib/ops/firewall.ts`. `firewall-settings.yml` is the only job that may
+  write them: by hand, from `main`, and it prints only unless "apply" is ticked. The ops monitor compares the live settings every three
+  hours: red when stricter than decided, amber when looser or when the retired rule is back. `tests/firewall-settings.test.ts` fails
+  any other job or script that writes the firewall.
+- **"Log", not "challenge", from the ten hours it was on** (21 December, 12:04 to 22:07 UTC, about 39,000 requests stopped). No phone
+  page view was among them and as many people clicked to buy as in the same hours of the two days before, so it harmed no shopper. But
+  on TCG Prices it stopped about 4,000 of eBay's account-deletion notices, which eBay requires us to answer (it disables a key whose
+  endpoint stops answering, and that key feeds TCG Prices and WargameCompare), and on Dex Meta's AI helper, link previews and small
+  tools that send people. The rest was store crawlers and price scripts. Letting them through costs at most about US$1 a day over the
+  three sites (an estimate, not a measurement).
+- To challenge again, first add custom "bypass" rules (they run before Bot Protection) for `/api/ebay/` on TCG Prices and for the
+  helpers above, then change the file and run the job.
+- For any one-off job on a branch that changes something live: never merge it to `main` with its `push` trigger.

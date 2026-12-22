@@ -27,6 +27,7 @@ import {
 import { NeonApiError, endpointIdFromUrl, findProjectForEndpoint, projectUsage } from "./neon";
 import { COUNTRIES } from "../country";
 import { STORE_PLAN_LINK_SLA_HOURS, unlinkedTooLong } from "../store-plan";
+import { FIREWALL_WANTED, firewallDrift, readFirewall } from "./firewall";
 
 const iso = (d: OpsDeps) => d.now.toISOString();
 
@@ -1432,6 +1433,38 @@ async function guarded(d: OpsDeps, id: string, area: OpsArea, title: string, fn:
 }
 
 /**
+ * The live Vercel firewall against the settings we decided on (./firewall.ts; DECISIONS.md 2026-12-22): a job undid the owner's
+ * setting on 21 Dec and nobody was told. A stricter live setting is red, because it turns away eBay's notices, link previews and
+ * AI helpers; a looser one, or a retired rule that is back, only costs a little money and is amber.
+ */
+export async function firewallSettings(d: OpsDeps): Promise<CheckResult> {
+  const id = "site:firewall";
+  const area: OpsArea = "site";
+  const title = "Firewall settings (Dex, MTG, TCG Prices)";
+  const token = d.env.VERCEL_API_TOKEN;
+  if (!token) return unknown(d, id, area, title, "This job has no Vercel key, so the live settings were not read.");
+  const stricter: string[] = [];
+  const other: string[] = [];
+  for (const w of FIREWALL_WANTED) {
+    const { live } = await retry(d, () => readFirewall({ token, team: d.env.VERCEL_TEAM_ID, fetch: d.fetch }, w.project));
+    const f = firewallDrift(w, live);
+    if (f.stricter) stricter.push(`${w.site}: Bot Protection is on "${f.live}", we decided "${w.botProtection}"; it turns away ${w.stricterStops}`);
+    if (f.looser) other.push(`${w.site}: Bot Protection is on "${f.live}", we decided "${w.botProtection}"`);
+    for (const r of f.retired) other.push(`${w.site}: the rule "${r.name}", taken away on 21 Dec, is back`);
+  }
+  const problems = [...stricter, ...other];
+  if (!problems.length) return result(d, { id, area, title, severity: "ok", summary: `Bot Protection is as decided on ${FIREWALL_WANTED.map((w) => `${w.site} ("${w.botProtection}")`).join(", ")}.` });
+  return result(d, {
+    id,
+    area,
+    title,
+    severity: stricter.length ? "crit" : "warn",
+    summary: `${problems.join(". ")}.`,
+    action: 'Tell Claude: "the firewall settings check is flagged". It finds what changed them and runs the Firewall settings job, which puts back what src/lib/ops/firewall.ts says. If you changed it on purpose, say so and that file is changed instead.',
+  });
+}
+
+/**
  * Bing URL submission (DECISIONS.md 2026-11-10 "Bing URL submission"): bing-submit.yml sends the small sites' best URLs
  * to Bing once a day and publishes data/hq/bing-submit.json. This reads that file: pages in Bing per site, and whether
  * any submit failed. A refused submit or a target site missing from (or unverified in) the owner's Bing Webmaster account
@@ -1495,6 +1528,7 @@ export async function runChecks(d: OpsDeps): Promise<CheckResult[]> {
   await add("site:live-freshness", "site", "Live \"prices updated\" label", () => liveFreshness(d));
   await add("site:store-votes", "site", "Store thumbs up / down (every site)", () => storeVotes(d));
   await add("site:pull-rates", "site", "Community pull rates", () => pullRates(d));
+  await add("site:firewall", "site", "Firewall settings (Dex, MTG, TCG Prices)", () => firewallSettings(d));
   await add("discord:bot", "site", "Discord price bot", () => discordBot(d));
   await add("discord:members", "site", "Discord hub members", () => discordMembers(d));
   await add("partner:dexcompare", "data", "DexCompare store prices (Pokémon)", () => dexcompareIndex(d));
