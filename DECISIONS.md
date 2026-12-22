@@ -29768,3 +29768,27 @@ site, before the weekly posts start again on 4 January.
 - Titles, h1s, addresses and structured data are unchanged. `tests/reddit-landing-phones.test.ts`.
 - **Read:** at the first Hot 40 and gallery posts from 4 January, pages per phone visit and visitors with a buy click, against the five
   snapshot posts of September to November.
+
+## 2026-12-22: The weekly Hot 40 link makes itself
+
+Bill: "we need to 1. understand why our sites wer eperforming well before / 2. Implement changes to help us reach a higher peak". Five
+Hot 40 links brought 2,368 phone visitors from Reddit between September and November, more than Reddit sent to any other page of this
+site. There were only five in three months because each one needed a person to press the admin button that morning. From 4 January the
+plan is a ranked list a week.
+
+- **`/api/cron/hot-40`** (CRON_SECRET, POST only) mints the same frozen, noindex page the admin button does. Both call
+  `lib/mint-rising-snapshot.ts`. A second call within 24 hours answers with the same link. Fewer than 30 ranked cards, or a failed load,
+  mints nothing.
+- **`hot-40.yml`**, Sundays 19:10 UTC (Monday morning in Sydney, before the week's posts are written), calls it and leaves `latest.json`
+  on the `hot-40` branch: the title, the link, the first ten rows, the three biggest climbs and the week's drops, already worded
+  (`lib/hot-40-weekly.ts`). The ops monitor watches the job.
+- **Not a public live list.** `/tools/rising` stays a Premium tool. What is shared is one frozen run, as since 22 September.
+- **A global chart quotes US$ first.** `MARKET_PREF` still began with Australia, from before the US became the default market, so a chart
+  shared with mostly American readers said A$105.40 for a card that costs US$58.00 there. The order is now the share images' own
+  (`lib/og-price.ts`). The ranking does not read it.
+- **Under the chart, three free pages:** the set being previewed, the week's movers and the newest set's cards. The drops list keeps
+  whole names on a phone, where the three figures had left each name one letter wide.
+- **The US buy row is off the snapshots and the blog posts.** Its test (3 to 16 December) read no lift: 3.6% of visitors clicked out with
+  it, 4.7% without. The home page keeps it until the box-first home test ends on 31 December, because that test's off arm holds it.
+- `tests/hot-40-weekly.test.ts`.
+- **Read** on 19 January: phone visitors a chart from Reddit (474 on average so far) and pages per visit.

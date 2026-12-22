@@ -1,6 +1,6 @@
 import { prisma } from "./db";
 import { cardHistoryRows, cardHistoryVersion } from "./price-history-store";
-import { priceField, pickPrice, currencyOf, COUNTRY_LIST, type Country } from "./country";
+import { priceField, pickPrice, currencyOf, COUNTRY_LIST, DEFAULT_COUNTRY, type Country } from "./country";
 import { ALL_FALLBACK_RETAILERS } from "./constants";
 import { computeSignals } from "./price-signals";
 import {
@@ -81,12 +81,15 @@ import { zScores, percentileRanks, spearman, mean, median, clamp } from "./stats
 // currency; GLOBAL uses every market and shows each card's basis-market price.
 export type RiseScope = Country | "GLOBAL";
 
-// Reference order for a GLOBAL card's displayed price. Must cover EVERY market in
+// Reference order for a GLOBAL card's displayed price: the default market first
+// (the US), then the order the share images fall back in (lib/og-price.ts). It
+// was AU first until 2026-12-22, so a global chart shared with mostly American
+// readers quoted A$. The ranking itself never reads this. Must cover EVERY market in
 // COUNTRIES: a card priced only in a market missing from this list falls through
-// to the "AU" default and renders AU's price (or a dash) under an AU label, which
+// to the default and renders its price (or a dash) under its label, which
 // is silently wrong rather than loudly broken. SG/CA were missing for both of
 // their launches; EU was added with its own on 2026-08-23.
-const MARKET_PREF: Country[] = ["AU", "US", "UK", "SG", "CA", "EU"];
+const MARKET_PREF: Country[] = ["US", "EU", "UK", "CA", "AU", "SG"];
 
 // Every scope a URL may ask for. The tool and /admin/rising both parse through
 // here, so a market in the switcher can never silently fall back to Global
@@ -464,7 +467,7 @@ export function assembleRisingCards(
   // Market for a card's displayed price: `scope` for a single market, else
   // (GLOBAL) the first market in MARKET_PREF that has a live price.
   const basisMarketOf = (card: UniverseCard): Country =>
-    isGlobal ? MARKET_PREF.find((c) => pickPrice(card, c) != null) ?? "AU" : scope;
+    isGlobal ? MARKET_PREF.find((c) => pickPrice(card, c) != null) ?? DEFAULT_COUNTRY : scope;
 
   type Row = {
     card: UniverseCard;
