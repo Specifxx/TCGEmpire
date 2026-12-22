@@ -27,9 +27,11 @@ import {
   validateDeck,
   zoneCount,
   ZONE_LABEL,
+  zoneAccepts,
   ZONES,
   type BuilderCard,
   type DeckZones,
+  type StarterLegend,
   type Zone,
 } from "@/lib/deck-builder";
 
@@ -79,7 +81,18 @@ function b64(text: string): string {
   return btoa(unescape(encodeURIComponent(text)));
 }
 
-export function VisualDeckBuilder({ initialList, initialTitle, sharedCode }: { initialList?: string; initialTitle?: string | null; sharedCode?: string }) {
+export function VisualDeckBuilder({
+  initialList,
+  initialTitle,
+  sharedCode,
+  legends = [],
+}: {
+  initialList?: string;
+  initialTitle?: string | null;
+  sharedCode?: string;
+  /** The Legend row at the top (/deck-builder only; a shared deck already has its Legend). */
+  legends?: StarterLegend[];
+}) {
   const { country, fmt } = useCountry();
   const [catalog, setCatalog] = useState<BuilderCard[] | null>(null);
   const [loadError, setLoadError] = useState(false);
@@ -107,6 +120,11 @@ export function VisualDeckBuilder({ initialList, initialTitle, sharedCode }: { i
   const [codeInput, setCodeInput] = useState("");
   const [unmatched, setUnmatched] = useState<string[]>([]);
   const loaded = useRef(false);
+  // A Legend tapped before the card list arrived: added as soon as it does.
+  const [wanted, setWanted] = useState<string | null>(null);
+  const [ready, setReady] = useState(false);
+  // Touch screens have no shift-click, so the side deck needs a switch.
+  const [toSide, setToSide] = useState(false);
 
   const byId = useMemo(() => new Map((catalog ?? []).map((c) => [c.id, c])), [catalog]);
   const market = (country as keyof BuilderCard["price"]) ?? "AU";
@@ -124,6 +142,7 @@ export function VisualDeckBuilder({ initialList, initialTitle, sharedCode }: { i
   useEffect(() => {
     if (!catalog || loaded.current) return;
     loaded.current = true;
+    setReady(true);
     let text = initialList ?? "";
     if (!text) {
       try {
@@ -176,6 +195,13 @@ export function VisualDeckBuilder({ initialList, initialTitle, sharedCode }: { i
     },
     [deck, byId, commit, flash],
   );
+  // Waits for the render that has the saved draft in it (`ready`), so it adds to the draft, never over it.
+  useEffect(() => {
+    if (!wanted || !ready) return;
+    const card = byId.get(wanted);
+    setWanted(null);
+    if (card) add(card);
+  }, [wanted, ready, byId, add]);
   const remove = useCallback((card: BuilderCard, zone: Zone) => commit(removeCard(deck, card.id, zone)), [deck, commit]);
   const undo = () => {
     setHistory((h) => {
@@ -353,10 +379,14 @@ export function VisualDeckBuilder({ initialList, initialTitle, sharedCode }: { i
   };
 
   if (loadError) return <p className="card-surface p-6 text-sm text-slate-300">The card list didn&apos;t load. Refresh the page to try again.</p>;
+  const legendRow = legends.length > 0 && <LegendRow legends={legends} current={legend?.id ?? wanted} onPick={setWanted} />;
   if (!catalog) {
     return (
-      <div className="card-surface flex min-h-[420px] items-center justify-center p-6 text-sm text-slate-400" aria-busy="true">
-        Loading every Riftbound card…
+      <div>
+        {legendRow}
+        <div className="card-surface flex min-h-[420px] items-center justify-center p-6 text-sm text-slate-400" aria-busy="true">
+          Loading every Riftbound card…
+        </div>
       </div>
     );
   }
@@ -365,6 +395,7 @@ export function VisualDeckBuilder({ initialList, initialTitle, sharedCode }: { i
 
   return (
     <div className="relative">
+      {legendRow}
       {/* Phone: one panel at a time. */}
       <div className="mb-3 grid grid-cols-2 gap-1 rounded-xl border border-ink-700 bg-ink-900 p-1 lg:hidden" role="tablist">
         {(["cards", "deck"] as const).map((t) => (
@@ -445,6 +476,9 @@ export function VisualDeckBuilder({ initialList, initialTitle, sharedCode }: { i
               <label className="flex min-h-9 items-center gap-1.5 text-slate-300">
                 <input type="checkbox" checked={fits} onChange={(e) => setFits(e.target.checked)} /> Fits my domains
               </label>
+              <label className="flex min-h-9 items-center gap-1.5 text-slate-300">
+                <input type="checkbox" checked={toSide} onChange={(e) => setToSide(e.target.checked)} /> Add to side deck
+              </label>
               <span className="ml-auto text-slate-500">{filtered.length} cards</span>
             </div>
           </div>
@@ -464,7 +498,7 @@ export function VisualDeckBuilder({ initialList, initialTitle, sharedCode }: { i
                     type="button"
                     draggable
                     onDragStart={(e) => onDragStart(e, c, null)}
-                    onClick={(e) => add(c, e.shiftKey ? "side" : undefined)}
+                    onClick={(e) => add(c, (e.shiftKey || toSide) && zoneAccepts("side", c) ? "side" : undefined)}
                     onMouseMove={hover(c)}
                     onMouseLeave={unhover}
                     className={`group relative block w-full overflow-hidden rounded-lg border text-left transition hover:-translate-y-0.5 hover:border-brand-400 ${champ ? "border-gold ring-2 ring-gold/40" : "border-ink-700"} ${maxed ? "opacity-50" : ""}`}
@@ -682,8 +716,8 @@ export function VisualDeckBuilder({ initialList, initialTitle, sharedCode }: { i
         </aside>
       </div>
 
-      {/* Recommendations */}
-      <section className="mt-6" aria-labelledby="recs">
+      {/* Recommendations. With no Legend yet, the row at the top already offers them. */}
+      {(legend || !legendRow) && <section className="mt-6" aria-labelledby="recs">
         <h2 id="recs" className="text-lg font-extrabold text-white">
           {legend ? "Recommended next" : "Start with a Legend"}
         </h2>
@@ -710,7 +744,7 @@ export function VisualDeckBuilder({ initialList, initialTitle, sharedCode }: { i
             </li>
           ))}
         </ul>
-      </section>
+      </section>}
 
       {/* Hover preview */}
       {preview && (
@@ -781,6 +815,39 @@ export function VisualDeckBuilder({ initialList, initialTitle, sharedCode }: { i
         </div>
       )}
     </div>
+  );
+}
+
+// The first step of a deck, at the top and in the page's own HTML (2026-12-23):
+// it used to sit under sixty cards. The row stays, at one height, once a Legend
+// is chosen, so nothing below it jumps and a tap still switches Legend.
+function LegendRow({ legends, current, onPick }: { legends: StarterLegend[]; current: string | null; onPick: (id: string) => void }) {
+  return (
+    <section className="mb-4" aria-labelledby="legend-row">
+      <h2 id="legend-row" className="text-lg font-extrabold text-white">Start with a Legend</h2>
+      <p className="mt-0.5 text-sm text-slate-400">Your Legend sets your domains and your Champion. Most looked-up first.</p>
+      <ul className="mt-3 flex snap-x gap-2 overflow-x-auto pb-2">
+        {legends.map((l) => (
+          <li key={l.id} className="w-24 shrink-0 snap-start sm:w-28">
+            <button
+              type="button"
+              onClick={() => onPick(l.id)}
+              aria-pressed={current === l.id}
+              className={`block w-full overflow-hidden rounded-lg border text-left ${current === l.id ? "border-brand-400" : "border-ink-700 hover:border-brand-400"}`}
+            >
+              {l.img ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={l.img} alt="" aria-hidden="true" loading="lazy" className="block aspect-[744/1039] w-full bg-ink-900 object-cover" />
+              ) : (
+                <span className="block aspect-[744/1039] w-full bg-ink-800" />
+              )}
+              <span className="block truncate px-1.5 pt-1 text-xs font-semibold text-slate-200">{l.name}</span>
+              <span className="block truncate px-1.5 pb-1.5 text-xs text-slate-400">{l.domain}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -855,7 +922,7 @@ function ZoneBox({
       </div>
       {entries.length === 0 ? (
         <p className="mt-1.5 rounded-lg border border-dashed border-ink-700 p-2 text-center text-[11px] text-slate-500">
-          {zone === "legend" ? "Click a Legend, or drop one here" : zone === "champion" ? "A unit of your Legend's champion" : zone === "side" ? `Shift-click or drop up to ${SIDE_MAX}` : "Drop cards here"}
+          {zone === "legend" ? "Click a Legend, or drop one here" : zone === "champion" ? "A unit of your Legend's champion" : zone === "side" ? `Tick “Add to side deck”, or drop up to ${SIDE_MAX} here` : "Drop cards here"}
         </p>
       ) : (
         <ul className="mt-1.5 space-y-1">

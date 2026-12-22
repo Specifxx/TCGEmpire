@@ -294,6 +294,21 @@ export function autoRunes(deck: DeckZones, catalog: BuilderCard[], byId: Map<str
  * visitors look at and search for most. A Legend first when there is none; the
  * Champion units of the Legend next; then cards that fill the curve's gaps.
  */
+/** What the Legend row needs of a card: small enough to sit in the page's own HTML. */
+export type StarterLegend = Pick<BuilderCard, "id" | "name" | "domain" | "img">;
+
+/**
+ * Every Legend a deck can start from, most looked-up first. A second printing
+ * our data files under its own name ("… - Starter", "… (Panda)") is left out:
+ * it is the same Legend, and the row would show it twice.
+ */
+export function starterLegends(catalog: BuilderCard[]): StarterLegend[] {
+  return catalog
+    .filter((c) => c.type === "Legend" && !/ - Starter$|\)$/.test(c.name))
+    .sort((a, b) => b.pop - a.pop || a.name.localeCompare(b.name))
+    .map(({ id, name, domain, img }) => ({ id, name, domain, img }));
+}
+
 export function recommend(deck: DeckZones, catalog: BuilderCard[], byId: Map<string, BuilderCard>, limit = 12): { card: BuilderCard; why: string }[] {
   const legendId = Object.keys(deck.legend)[0];
   const legend = legendId ? byId.get(legendId) : undefined;

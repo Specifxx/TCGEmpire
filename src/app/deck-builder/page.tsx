@@ -4,11 +4,13 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { VisualDeckBuilder } from "@/components/deck-builder/VisualDeckBuilder";
 import { pageAlternates, pageOpenGraph } from "@/lib/seo";
 import { faqPage, ldJson, webPage } from "@/lib/jsonld";
-import { COPY_LIMIT, MAIN_DECK_TOTAL, SIDE_MAX } from "@/lib/deck-builder";
+import { COPY_LIMIT, MAIN_DECK_TOTAL, SIDE_MAX, starterLegends } from "@/lib/deck-builder";
+import { getBuilderCatalog } from "@/lib/deck-builder-catalog";
 
 // The visual deck builder (2026-10-21, DECISIONS.md "A visual deck builder").
-// The page is static (the builder loads its cards from /api/deck-builder/cards),
-// refreshed daily like every other card page.
+// The page is static, refreshed daily like every other card page. Its own HTML
+// holds the Legends to start from; the builder loads the rest of the cards from
+// /api/deck-builder/cards.
 export const revalidate = 86400;
 
 const TITLE = "Free Riftbound Deck Builder & Price Checker";
@@ -44,7 +46,18 @@ const FAQS = [
   },
 ];
 
-export default function DeckBuilderPage() {
+const STEPS = [
+  { name: "Pick a Legend", text: "It sets your domains and which Champion you can play." },
+  { name: "Add your Champion", text: "A Champion unit of the same character. The builder marks them in gold once you have a Legend." },
+  { name: "Fill the main deck", text: `${MAIN_DECK_TOTAL} cards with your Champion included: units, spells and gear, at most ${COPY_LIMIT} copies of any one.` },
+  { name: "Add 12 Runes", text: "Auto-fill runes splits them between your deck's two domains." },
+  { name: "Choose 3 Battlefields", text: "All three have to be different." },
+  { name: "Finish with a side deck", text: `Up to ${SIDE_MAX} cards to swap in between games. Tick "Add to side deck" and tap the cards.` },
+];
+
+export default async function DeckBuilderPage() {
+  // A failed read leaves the row out; the builder still offers Legends once its cards load.
+  const legends = starterLegends(await getBuilderCatalog().catch(() => []));
   return (
     <div className="mx-auto max-w-7xl">
       <script
@@ -67,7 +80,22 @@ export default function DeckBuilderPage() {
         </p>
       </header>
 
-      <VisualDeckBuilder />
+      <VisualDeckBuilder legends={legends} />
+
+      <section className="mt-10 max-w-3xl" aria-labelledby="deck-builder-steps">
+        <h2 id="deck-builder-steps" className="text-xl font-extrabold text-white">How to build a Riftbound deck</h2>
+        <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-300">
+          {STEPS.map((s) => (
+            <li key={s.name}>
+              <strong className="text-white">{s.name}.</strong> {s.text}
+            </li>
+          ))}
+        </ol>
+        <p className="mt-3 text-sm text-slate-400">
+          Rather start from a finished list? Look through <Link href="/decks" className="text-brand-300 hover:underline">decks players have published</Link> or{" "}
+          <Link href="/guides/budget-riftbound-decks" className="text-brand-300 hover:underline">budget Riftbound decks</Link>.
+        </p>
+      </section>
 
       <section className="mt-10 max-w-3xl" aria-labelledby="deck-builder-faq">
         <h2 id="deck-builder-faq" className="text-xl font-extrabold text-white">Deck builder questions</h2>
