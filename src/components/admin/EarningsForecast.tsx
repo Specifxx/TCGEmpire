@@ -45,7 +45,7 @@ export function EarningsForecast({ forecast, money, shortDay }: { forecast: Fore
   const cell = (p: ForecastPeriod, key: "conservative" | "base" | "optimistic") => {
     const v = p.scenarios[key];
     return (
-      <td key={key} className={`num px-3 py-2 text-right ${key === "base" ? "text-white" : "text-slate-300"}`}>
+      <td key={key} className={`num px-2 py-2 sm:px-3 text-right ${key === "base" ? "text-white" : "text-slate-300"}`}>
         {money(v.cents)}
         {v.salesCents > 0 && <div className="text-[11px] font-normal text-slate-500">≈ {money(v.salesCents)} sales</div>}
       </td>
@@ -53,14 +53,14 @@ export function EarningsForecast({ forecast, money, shortDay }: { forecast: Fore
   };
   const row = (p: ForecastPeriod, strong = false) => (
     <tr key={p.label} className={`border-b border-ink-800 ${strong ? "font-bold text-white" : ""}`}>
-      <td className="px-3 py-2">
+      <td className="px-2 py-2 sm:px-3">
         {p.label}
-        {p.actualCents > 0 && projected(p) && <span className="ml-2 text-[11px] font-normal text-slate-500">{money(p.actualCents)} earned so far</span>}
+        {p.actualCents > 0 && projected(p) && <span className="block text-[11px] font-normal text-slate-500">{money(p.actualCents)} earned so far</span>}
       </td>
       {projected(p) ? (
         (["conservative", "base", "optimistic"] as const).map((k) => cell(p, k))
       ) : (
-        <td colSpan={3} className="num px-3 py-2 text-right text-white">
+        <td colSpan={3} className="num px-2 py-2 sm:px-3 text-right text-white">
           {money(p.actualCents)} (earned)
           {p.actualSalesCents > 0 && <div className="text-[11px] font-normal text-slate-500">≈ {money(p.actualSalesCents)} sales</div>}
         </td>
@@ -70,30 +70,32 @@ export function EarningsForecast({ forecast, money, shortDay }: { forecast: Fore
 
   return (
     <div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Earnings forecast by month">
+      {/* Drawn wide: a phone scrolls it sideways rather than shrinking its words out of reading. */}
+      <div className="overflow-x-auto">
+      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full min-w-[42rem]" role="img" aria-label="Earnings forecast by month">
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} stroke="#334155" strokeWidth={1} strokeDasharray={t ? "2 4" : undefined} />
-            <text x={PAD.left - 8} y={y(t) + 4} textAnchor="end" fontSize={11} fill="#94a3b8">
+            <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} stroke="rgb(var(--c-ink-600))" strokeWidth={1} strokeDasharray={t ? "2 4" : undefined} />
+            <text x={PAD.left - 8} y={y(t) + 4} textAnchor="end" fontSize={11} fill="rgb(var(--c-slate-400))">
               {money(Math.round(t))}
             </text>
           </g>
         ))}
-        {band && <path d={band} fill="#34d17e" opacity={0.15} />}
-        {firstProjected > 0 && <path d={path(months.slice(0, firstProjected).map(base))} fill="none" stroke="#34d17e" strokeWidth={2.5} />}
-        {proj.length > 1 && <path d={path(proj.map(base), offset)} fill="none" stroke="#34d17e" strokeWidth={2.5} strokeDasharray="7 5" strokeLinejoin="round" />}
+        {band && <path d={band} fill="rgb(var(--c-brand-400))" opacity={0.15} />}
+        {firstProjected > 0 && <path d={path(months.slice(0, firstProjected).map(base))} fill="none" stroke="rgb(var(--c-brand-400))" strokeWidth={2.5} />}
+        {proj.length > 1 && <path d={path(proj.map(base), offset)} fill="none" stroke="rgb(var(--c-brand-400))" strokeWidth={2.5} strokeDasharray="7 5" strokeLinejoin="round" />}
         {months.map((m, i) => {
           const isProj = projected(m);
           const [yy, mm] = [m.label.slice(0, 4), Number(m.label.slice(5, 7))];
           return (
             <g key={m.label}>
-              <circle cx={x(i)} cy={y(base(m))} r={3.5} fill={isProj ? "#0f172a" : "#34d17e"} stroke="#34d17e" strokeWidth={2} />
+              <circle cx={x(i)} cy={y(base(m))} r={3.5} fill={isProj ? "rgb(var(--c-ink-900))" : "rgb(var(--c-brand-400))"} stroke="rgb(var(--c-brand-400))" strokeWidth={2} />
               {labelled.has(i) && (
-                <text x={x(i)} y={y(high(m)) - 8} textAnchor={i === n - 1 ? "end" : i === 0 ? "start" : "middle"} fontSize={12} fontWeight={700} fill="#ffffff">
+                <text x={x(i)} y={y(high(m)) - 8} textAnchor={i === n - 1 ? "end" : i === 0 ? "start" : "middle"} fontSize={12} fontWeight={700} fill="rgb(var(--c-white))">
                   {money(base(m))}
                 </text>
               )}
-              <text x={x(i)} y={H - 10} textAnchor={i === 0 ? "start" : i === n - 1 ? "end" : "middle"} fontSize={11} fill="#94a3b8">
+              <text x={x(i)} y={H - 10} textAnchor={i === 0 ? "start" : i === n - 1 ? "end" : "middle"} fontSize={11} fill="rgb(var(--c-slate-400))">
                 {mm === 1 || i === 0 ? `${MONTHS[mm - 1]} ${yy.slice(2)}` : MONTHS[mm - 1]}
               </text>
               <rect x={x(i) - iw / Math.max(1, n - 1) / 2} y={PAD.top} width={iw / Math.max(1, n - 1)} height={ih} fill="transparent">
@@ -105,28 +107,29 @@ export function EarningsForecast({ forecast, money, shortDay }: { forecast: Fore
           );
         })}
       </svg>
+      </div>
       <div className="mt-1 flex flex-wrap gap-3 text-[11px] text-slate-400">
         <span className="flex items-center gap-1">
-          <span className="w-3 border-t-2 border-[#34d17e]" />
+          <span className="w-3 border-t-2 border-brand-400" />
           Earned
         </span>
         <span className="flex items-center gap-1">
-          <span className="w-3 border-t-2 border-dashed border-[#34d17e]" />
+          <span className="w-3 border-t-2 border-dashed border-brand-400" />
           Base scenario
         </span>
         <span className="flex items-center gap-1">
-          <span className="h-2 w-3 rounded-sm bg-[#34d17e] opacity-30" />
+          <span className="h-2 w-3 rounded-sm bg-brand-400 opacity-30" />
           Conservative to optimistic
         </span>
       </div>
-      <div className="mt-3 overflow-x-auto rounded-xl border border-ink-700">
-        <table className="w-full min-w-[560px] text-sm">
+      <div className="mt-3 overflow-x-auto">
+        <table className="w-full text-xs sm:text-sm">
           <thead>
             <tr className="border-b border-ink-700 text-left text-[11px] uppercase tracking-wider text-slate-400">
-              <th className="px-3 py-2">Period</th>
-              <th className="px-3 py-2 text-right">Conservative</th>
-              <th className="px-3 py-2 text-right">Base</th>
-              <th className="px-3 py-2 text-right">Optimistic</th>
+              <th className="px-2 py-2 sm:px-3">Period</th>
+              <th className="px-2 py-2 sm:px-3 text-right">Conservative</th>
+              <th className="px-2 py-2 sm:px-3 text-right">Base</th>
+              <th className="px-2 py-2 sm:px-3 text-right">Optimistic</th>
             </tr>
           </thead>
           <tbody>

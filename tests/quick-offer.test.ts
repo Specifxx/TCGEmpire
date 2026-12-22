@@ -166,26 +166,21 @@ test("retry after a failure asks again and can succeed", async () => {
 const fmt = (c: number) => `A$${(c / 100).toFixed(2)}`;
 const render = (o: Partial<QuickOfferRow> & { source?: "comparison" | "fetch" } = {}) =>
   renderToStaticMarkup(createElement(QuickOfferBox, {
-    offer: { ...row(), source: "comparison", ...o }, country: "AU", cardId: "c1", cardName: "Jinx", fmt,
+    offer: { ...row(), source: "comparison", ...o }, fmt,
   }));
 
-test("the box: exact store, price, postage, condition, its own destination, quickview_top placement", () => {
+test("the box: store, price, postage and condition as text, with no buy button (owner, 2026-12-22)", () => {
   const html = render();
-  assert.match(html, /data-place="quickview_top"/);
-  assert.match(html, /href="https:\/\/store\.example\/p\/1"/);
-  assert.match(html, /View deal at Store/);
+  assert.match(html, />Store<\/div>/);
+  assert.doesNotMatch(html, /View deal|<a |<button/);
   assert.match(html, /A\$5\.00/);
   assert.match(html, /\+ A\$1\.50 postage/);
   assert.match(html, /<span>NM<\/span>/, "the condition, in the site's own grade label");
-  assert.match(html, /min-h-11/, "at least 44px tall");
   assert.doesNotMatch(html, /Non-foil/i, "a plain row never claims Non-foil");
-  assert.doesNotMatch(html, /Paid link/, "an unpaid store carries no paid tag");
-  assert.equal((html.match(/<a /g) ?? []).length, 1, "one link, so one buy_click per tap");
 });
 
-test("the box: paid destinations carry the Paid-link tag; Foil is named; unknown postage says checkout", () => {
+test("the box: Foil is named; unknown postage says checkout", () => {
   const html = render({ retailer: "ebay_au", retailerName: "eBay", buyHref: "https://www.ebay.com.au/itm/1", isFoil: true, ship: null });
-  assert.match(html, /Paid link/);
   assert.match(html, /✦ Foil/);
   assert.match(html, /\+ postage at checkout/);
   assert.doesNotMatch(html, /Free postage/);
@@ -209,8 +204,3 @@ test("QuickView: one request per card (and attempt), failure shown with Retry an
   assert.match(qv, /max-w-\[132px\] sm:max-w-none/, "smaller art on phones, desktop unchanged");
 });
 
-test("QuickOfferBox fires no event of its own: the buy_click is OutboundLink's", () => {
-  const box = src("components/QuickOfferBox.tsx");
-  assert.doesNotMatch(box, /trackEvent|sendBeacon/);
-  assert.match(box, /<OutboundLink[\s\S]*?pageType="quickview"[\s\S]*?surface="modal"/);
-});

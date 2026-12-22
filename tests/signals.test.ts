@@ -78,7 +78,7 @@ test("wired: refresh, Monday email, dashboard and the ops check", () => {
   const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
   assert.match(read("src/app/api/cron/earnings-refresh/route.ts"), /storeSignals\(\)/);
   assert.match(read("src/app/api/cron/weekly-report/route.ts"), /signals: signalLines\(signals\)/);
-  assert.match(read("src/app/admin/earnings/page.tsx"), /signalLines\(signals\)/);
+  assert.match(read("src/components/admin/earnings/ClicksView.tsx"), /signalLines\(signals\)/);
   assert.match(read("src/lib/ops/checks.ts"), /"analytics:signals"/);
 });
 
