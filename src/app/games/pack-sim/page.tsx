@@ -41,7 +41,7 @@ export function generateMetadata({ searchParams }: { searchParams?: { v?: string
     openGraph: pageOpenGraph({
       title: "Riftbound Pack Opening Simulator | RiftCompare",
       description: "Rip free virtual Riftbound packs built from real cards, real pack odds and live prices.",
-      url: `${SITE_URL}/games/pack-sim`,
+      url: "/games/pack-sim",
     }),
   };
   const v = typeof searchParams?.v === "string" ? searchParams.v.slice(0, 14) : null;

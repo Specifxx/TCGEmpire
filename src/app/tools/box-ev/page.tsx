@@ -14,7 +14,7 @@ import { cheapestBoxOffers, NO_BOOSTER_SETS, poolOf, POOL_ORDER, quotableSets, t
 import { newestFirst } from "@/lib/pack-deal";
 import { EXAMPLE_NAME, isNewSet, NEW_SET_EXAMPLE, newSetFallInWords, wholeMoney } from "@/lib/new-set-prices";
 import { releaseDateLabel, releaseDayLabel } from "@/lib/release-calendar";
-import { pageAlternates } from "@/lib/seo";
+import { pageAlternates, pageOpenGraph } from "@/lib/seo";
 import { AdSlot } from "@/components/AdSlot";
 import { HubIntro } from "@/components/HubIntro";
 import { RelatedGuides } from "@/components/RelatedGuides";
@@ -37,11 +37,11 @@ export const metadata: Metadata = {
   description:
     "Expected value of a Riftbound booster box, from real TCGplayer prices — including Ultimate, signature, over-numbered and alt-art chase pulls. Tune the pull rates yourself.",
   alternates: pageAlternates("/tools/box-ev"),
-  openGraph: {
+  openGraph: pageOpenGraph({
     title: "Riftbound Booster Box EV Calculator",
     description: "Expected value per box from real market prices — is opening worth it?",
-    url: `${SITE_URL}/tools/box-ev`,
-  },
+    url: "/tools/box-ev",
+  }),
 };
 
 // How many cards per pool to ship for the visual "what you're chasing" grid.

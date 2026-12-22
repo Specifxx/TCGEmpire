@@ -5,7 +5,7 @@ import { COUNTRY_LIST, type Country } from "@/lib/country";
 import { formatMoney } from "@/lib/format";
 import { cardHref } from "@/lib/card-url";
 import { SITE_URL } from "@/lib/site";
-import { pageAlternates } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { getFamilyFeeds } from "@/lib/family";
 import { clusterSisters, familyMoney } from "@/lib/family-network";
@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { absolute: `${title} | RiftCompare` },
     description: `How Riftbound card prices moved this month in the US, Australia, the UK, Europe, Canada and Singapore: the RiftCompare Index, its 30 and 90-day change, and the biggest movers in each market. Free to cite.`,
     alternates: pageAlternates("/market/report"),
-    openGraph: { title, url: `${SITE_URL}/market/report` },
+    openGraph: siteOpenGraph({ title, url: "/market/report" }),
   };
 }
 

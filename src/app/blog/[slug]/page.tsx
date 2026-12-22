@@ -11,6 +11,7 @@ import { MediavineLoader } from "@/components/MediavineLoader";
 import { SITE_URL } from "@/lib/site";
 import { clampText } from "@/lib/format";
 import { hreflangForCountryGuide, pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { revealsPicture } from "@/lib/og/reveals-picture";
 import { DEFAULT_COUNTRY } from "@/lib/country";
 import { getLegacyRevealTiles } from "@/lib/radiance-reveals";
 import { loadLegacyRevealItems } from "@/lib/reveals/legacy-live";
@@ -117,7 +118,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       publishedTime: a.date,
       modifiedTime: updated ?? a.date,
       authors: [a.author],
-      // og:image is the sibling opengraph-image.tsx: a real card or product photo beside the title (2026-12-18).
+      // og:image is the sibling opengraph-image.tsx: a real card or product photo beside the title (2026-12-18). The two posts
+      // that fill from the reveal log give it a new address with each card, so a new link never gets yesterday's picture.
+      ...(live ? await revealsPicture(`/blog/${a.slug}`) : {}),
     }),
   };
 }

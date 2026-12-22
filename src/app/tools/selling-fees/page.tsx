@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
-import { pageAlternates } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { FeeCalculator } from "@/components/FeeCalculator";
 import { AdSlot } from "@/components/AdSlot";
 import { HubIntro } from "@/components/HubIntro";
@@ -31,11 +31,11 @@ export const metadata: Metadata = {
     "how much does TCGplayer take",
   ],
   alternates: pageAlternates("/tools/selling-fees"),
-  openGraph: {
+  openGraph: siteOpenGraph({
     title: "Riftbound Selling Fee Calculator",
     description: "Real net payout after marketplace fees — commission, processing and shipping, stacked correctly.",
-    url: `${SITE_URL}/tools/selling-fees`,
-  },
+    url: "/tools/selling-fees",
+  }),
 };
 
 const FAQS = [

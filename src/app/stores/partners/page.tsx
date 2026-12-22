@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RETAILER_LIST } from "@/lib/retailers";
-import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
-import { pageAlternates } from "@/lib/seo";
+import { CONTACT_EMAIL } from "@/lib/site";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { CODE_RECHECK_DAYS } from "@/lib/store-partner-deals";
 
 // The store partner program (DECISIONS.md, "Store partner codes: the store links
@@ -17,11 +17,11 @@ export const metadata: Metadata = {
   description:
     "Riftbound stores: give RiftCompare shoppers an exclusive discount code and pay a commission only on the orders we send. No monthly fee, and it never changes your place in any comparison.",
   alternates: pageAlternates("/stores/partners"),
-  openGraph: {
+  openGraph: siteOpenGraph({
     title: TITLE,
     description: "An exclusive code for our shoppers, a commission only on the sales we send. Free to join.",
-    url: `${SITE_URL}/stores/partners`,
-  },
+    url: "/stores/partners",
+  }),
 };
 
 const STEPS = [

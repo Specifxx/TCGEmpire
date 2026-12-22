@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { pageAlternates } from "@/lib/seo";
-import { SITE_URL } from "@/lib/site";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { HubFaq } from "@/components/HubFaq";
 import { faqPage, ldJson } from "@/lib/jsonld";
 import { PartnerLostLink, PartnerSignup } from "@/components/partners/PartnerSignup";
@@ -20,7 +19,7 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: pageAlternates("/partners"),
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/partners` },
+  openGraph: siteOpenGraph({ title: TITLE, description: DESCRIPTION, url: "/partners" }),
 };
 
 const FAQ = [

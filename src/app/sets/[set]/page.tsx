@@ -22,7 +22,7 @@ import { preordersHrefForSet, releaseDateLabel as calendarDateLabel } from "@/li
 import { RadianceHub } from "@/components/sets/RadianceHub";
 import { LegacyPreorderCta } from "@/components/LegacyPreorderCta";
 import { LegacyHub } from "@/components/sets/LegacyHub";
-import { LEGACY_FAQ } from "@/lib/sets/legacy";
+import { LEGACY_FAQ, LEGACY_SET_CODE } from "@/lib/sets/legacy";
 import { ReckoningHub } from "@/components/sets/ReckoningHub";
 import { RECKONING_FAQ } from "@/lib/sets/reckoning";
 import { ReleaseAlertSignup } from "@/components/ReleaseAlertSignup";
@@ -93,6 +93,7 @@ const PRE_RELEASE_LINKS: Record<string, { href: string; label: string }[]> = {
 };
 import { SITE_URL } from "@/lib/site";
 import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { revealsPicture } from "@/lib/og/reveals-picture";
 import { FamilyDeals } from "@/components/FamilyDeals";
 import { SetUsBuyersRead } from "@/components/sets/SetUsBuyersRead";
 import { buildUsSetRead } from "@/lib/set-us-read";
@@ -361,7 +362,13 @@ export async function generateMetadata({
     // keeps the default noindex until it earns hubReady the same way, so this
     // can never flip a genuinely empty future-set stub to indexable by accident.
     ...((cardCount === 0 && !set.hubReady) || filtered ? { robots: { index: false, follow: true } } : {}),
-    openGraph: pageOpenGraph({ title: fullTitle, description, url: canonicalPath }),
+    openGraph: pageOpenGraph({
+      title: fullTitle,
+      description,
+      url: canonicalPath,
+      // This page shows a Legacy card minutes after it is logged, so its picture follows; every other set's is the file beside it.
+      ...(set.code === LEGACY_SET_CODE ? await revealsPicture(`/sets/${set.slug}`) : {}),
+    }),
   };
 }
 

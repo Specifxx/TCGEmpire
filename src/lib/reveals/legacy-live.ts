@@ -92,6 +92,9 @@ export async function loadLegacyRevealItems(tiles: RevealTile[]): Promise<Reveal
 
 const BUNDLED = new Set(LEGACY_REVEALS.map((e) => e.externalId));
 
+/** Whether this release was built with the card: it has a page and a place in the set's gallery. */
+export const inThisRelease = (e: RevealEntry): boolean => BUNDLED.has(e.externalId);
+
 /**
  * The picture of a revealed card: ours, full size or the 300 px copy beside it (scripts/fetch-reveal-images.py writes both).
  * A card newer than this release has its files on main only, so it is drawn from there until the next release hosts it.
@@ -99,5 +102,5 @@ const BUNDLED = new Set(LEGACY_REVEALS.map((e) => e.externalId));
 export function revealImageSrc(e: RevealEntry, size: "full" | "thumb" = "full"): string {
   if (!e.image.startsWith("/legacy-spoilers/")) return e.image;
   const path = size === "thumb" ? e.image.replace(/^\/legacy-spoilers\/(.+)\.jpg$/, "/legacy-spoilers/thumb/$1.webp") : e.image;
-  return BUNDLED.has(e.externalId) ? path : `${MAIN}/public${path}`;
+  return inThisRelease(e) ? path : `${MAIN}/public${path}`;
 }

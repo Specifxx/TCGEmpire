@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { FeedbackForm } from "@/components/FeedbackForm";
 import { getCurrentUser } from "@/lib/auth";
 import { FEEDBACK_PREMIUM_DAYS, feedbackPremiumActive, premiumTierOf } from "@/lib/premium";
-import { SITE_URL, TIER_NAMES } from "@/lib/site";
-import { pageAlternates } from "@/lib/seo";
+import { TIER_NAMES } from "@/lib/site";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -17,11 +17,11 @@ export const metadata: Metadata = {
   description:
     "Rate RiftCompare and tell us what would make it better — help us build the best Riftbound price tool.",
   alternates: pageAlternates("/feedback"),
-  openGraph: {
+  openGraph: siteOpenGraph({
     title: "Feedback — Shape RiftCompare",
     description: "Rate RiftCompare and tell us what would make it better.",
-    url: `${SITE_URL}/feedback`,
-  },
+    url: "/feedback",
+  }),
 };
 
 // ?rating=1…5 preselects that many stars: the feedback email's star links

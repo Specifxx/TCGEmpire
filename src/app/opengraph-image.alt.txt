@@ -1,1 +1,1 @@
-RiftCompare: compare Riftbound card, sealed and auction prices across stores and eBay, shown with a live price comparison for a signed Akali card and the Radiance card gallery
+RiftCompare: compare Riftbound card, sealed and auction prices across stores and eBay, shown with the Radiance card gallery on a computer and one card's store prices on a phone

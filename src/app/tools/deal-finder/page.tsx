@@ -46,7 +46,7 @@ import { isPremium } from "@/lib/premium";
 import { ADSENSE_REVIEW_MODE } from "@/lib/adsense";
 import { cardImageAlt } from "@/lib/image-alt";
 import { cardHref } from "@/lib/card-url";
-import { pageAlternates } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { EBAY_FEED_PATH, ebayFeedUrl } from "@/lib/ebay-deals-feed";
 import { cardThumbProps } from "@/lib/card-image-url";
 import { DealFinderName } from "@/components/DealFinderName";
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
   description:
     "Riftbound cards a store or eBay seller in your market is selling for less than TCGplayer's US market price, the cards whose cheapest copy is on eBay, and the cards a store sells for less than eBay. Updated daily, with direct links. Cheapest on eBay is free; free accounts see the top three of the others, Premium every one.",
   alternates: pageAlternates("/tools/deal-finder", { types: { "application/rss+xml": EBAY_FEED_PATH } }),
-  openGraph: { title: "Riftbound Deal Finder — Underpriced vs TCGplayer & eBay", url: `${SITE_URL}/tools/deal-finder` },
+  openGraph: siteOpenGraph({ title: "Riftbound Deal Finder — Underpriced vs TCGplayer & eBay", url: "/tools/deal-finder" }),
 };
 
 // THREE VIEWS (2026-09-30, DECISIONS.md "Deal Finder: three views"). Owner: "Can

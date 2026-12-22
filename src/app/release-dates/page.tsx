@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
-import { pageAlternates } from "@/lib/seo";
+import { pageAlternates, pageOpenGraph } from "@/lib/seo";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ReleaseCountdownTimer } from "@/components/ReleaseCountdownTimer";
@@ -74,13 +74,13 @@ export function generateMetadata(): Metadata {
       ...(next ? [`Riftbound ${next.name}`, `Riftbound ${next.name} release date`] : []),
     ],
     alternates: pageAlternates("/release-dates"),
-    openGraph: {
+    openGraph: pageOpenGraph({
       title: next ? `Riftbound: ${next.name} — releases ${nextLabel}` : "Riftbound release dates",
       description: next
         ? `${next.name} lands ${nextLabel}. Live prices from every store the moment it drops.`
         : description,
-      url: `${SITE_URL}/release-dates`,
-    },
+      url: "/release-dates",
+    }),
   };
 }
 

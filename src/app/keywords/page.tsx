@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ALL_KEYWORD_NAMES, KEYWORDS, keywordSlug } from "@/lib/keywords";
 import { SITE_URL } from "@/lib/site";
-import { pageAlternates } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 
 // Single-page glossary + hub. riftbound.gg's /glossary (launched 2026-07-18) is one
 // page covering every keyword briefly; this page covers the same "one-page intent"
@@ -24,11 +24,11 @@ export const metadata: Metadata = {
   description:
     "Every Riftbound keyword and game action, in one place — Empower, Flow, Burn and more, each with a quick rules reference, live card prices, and a link to the full guide.",
   alternates: pageAlternates("/keywords"),
-  openGraph: {
+  openGraph: siteOpenGraph({
     title: "Riftbound Keywords Glossary | RiftCompare",
     description: "Every Riftbound keyword and game action in one place, with a quick rules reference for the mechanics people search most.",
-    url: `${SITE_URL}/keywords`,
-  },
+    url: "/keywords",
+  }),
 };
 
 export default function KeywordsIndexPage() {

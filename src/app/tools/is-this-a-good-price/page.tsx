@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
-import { pageAlternates } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { LinkChecker } from "@/components/LinkChecker";
 
 // /tools/is-this-a-good-price (2026-11-08, the competitor scan's gap #7; the same checker runs on every sister site): a
@@ -17,11 +17,11 @@ export const metadata: Metadata = {
   description:
     "Paste a store's link to a Riftbound card or booster box and see if it's a good price against every store RiftCompare reads in your country. Free, no account.",
   alternates: pageAlternates(PATH),
-  openGraph: {
+  openGraph: siteOpenGraph({
     title: "Is this a good price? Riftbound price checker",
     description: "Paste any store's link and see how its price compares with the cheapest and the typical in-stock price.",
-    url: `${SITE_URL}${PATH}`,
-  },
+    url: PATH,
+  }),
 };
 
 const STEPS = [

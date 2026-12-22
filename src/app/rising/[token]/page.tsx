@@ -15,6 +15,7 @@ import {
   type RisingSnapshotData,
   type RisingSnapshotPick,
 } from "@/lib/rising-snapshot";
+import { pageOpenGraph } from "@/lib/seo";
 import { MoveBadge } from "@/components/MoveBadge";
 import { RisersShop } from "@/components/RisersShop";
 import { InlineSignupPrompt } from "@/components/InlineSignupPrompt";
@@ -51,9 +52,16 @@ export async function generateMetadata({ params }: { params: { token: string } }
   // No explicit openGraph.images: the sibling opengraph-image.tsx is picked up
   // by the route automatically, and naming it here as well would override the
   // generated one with a plain URL and lose the #1 card.
+  const title = snap?.title ?? "RiftCompare Hot 40";
   return {
-    title: snap?.title ?? "RiftCompare Hot 40",
+    title,
     robots: { index: false, follow: false },
+    // Without its own title here a shared list read as the homepage in Discord and on X (2026-12-22).
+    openGraph: pageOpenGraph({
+      title,
+      description: "Riftbound cards ranked by demand and price timing, each with its price and its move since last week.",
+      url: `/rising/${params.token}`,
+    }),
   };
 }
 

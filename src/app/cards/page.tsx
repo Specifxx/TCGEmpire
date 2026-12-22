@@ -6,7 +6,7 @@ import { prisma } from "@/lib/db";
 import { TYPE_FACETS, RARITY_FACETS, PRINTING_FACETS, FACET_THIN_THRESHOLD } from "@/lib/facets";
 import { DOMAIN_PAGES } from "@/lib/domains";
 import { SITE_URL } from "@/lib/site";
-import { pageAlternates } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { RelatedGuides } from "@/components/RelatedGuides";
 import { guidesForTool } from "@/lib/content/tool-guides";
 
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   description:
     "Every way to browse the Riftbound card database — by domain, card type, rarity and printing — each with live prices across every store we track.",
   alternates: pageAlternates("/cards"),
-  openGraph: { title: "Browse Riftbound Cards | RiftCompare", description: "Browse by domain, type, rarity and printing.", url: `${SITE_URL}/cards` },
+  openGraph: siteOpenGraph({ title: "Browse Riftbound Cards | RiftCompare", description: "Browse by domain, type, rarity and printing.", url: "/cards" }),
 };
 
 // Column classes per facet COUNT, looked up rather than string-built so

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { CHANGES, changeDate } from "@/lib/changelog";
-import { SITE_URL } from "@/lib/site";
-import { pageAlternates } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 
 // Static and noindex: a list of our own changes is not a search result, and it adds one new URL without touching any other.
 export const revalidate = 86400;
@@ -11,7 +10,7 @@ export const metadata: Metadata = {
   title: "What's new on RiftCompare",
   description: "Every change shoppers can see on RiftCompare, newest first, and who asked for it.",
   alternates: pageAlternates("/changelog"),
-  openGraph: { title: "What's new on RiftCompare", url: `${SITE_URL}/changelog` },
+  openGraph: siteOpenGraph({ title: "What's new on RiftCompare", url: "/changelog" }),
 };
 
 export default function ChangelogPage() {

@@ -30015,3 +30015,29 @@ row let a wrong listing in, and it then stood as the lowest price on the page. R
 - **No eBay search for a box, case or pack whose set no shop names** ("Riftbound - League Of Legends - Booster Box"): eBay can only answer with
   some set's box. One Radiance box at US$99 stood on `/sealed` as two more products.
 - Ten of the 242 rows go and nothing else changes: every rule only refuses. `tests/ebay-sealed-one-product.test.ts`.
+
+## 2026-12-22: A link shows real cards
+
+Reddit, Discord, X and iMessage draw a link as its title and one picture, and keep their own copy from the moment it is posted. Lists and
+galleries posted on Reddit made the November peak, so that picture is the first thing most of those visitors saw. About 750 pages of 15 sites were
+read as a link preview reads them: 14 kinds of page here had no picture at all, the galleries and Legacy pages of a launch among them.
+
+- **Why they had none:** a page's own `openGraph` replaces the root's whole object, picture included. A page now writes `siteOpenGraph()`, or has an
+  `opengraph-image` beside it and no `images`. `tests/og-default-image.test.ts` reads every page.
+- **One kit, `lib/og/kit-og.tsx`:** the mark and name of the site's header, Geist, the site's colours, and large real cards. Three shapes: a fan of
+  three (a set, release dates, virtual packs, the box calculator), a wall of six (a gallery, the two posts that fill from the reveal log) and a list
+  of moves (the Hot 40, `/movers`: the page's own rows). A guide shows its photo whole, at its own shape.
+- **Which cards (`lib/og/set-og-data.ts`):** the newest reveals while a set is being shown, its dearest cards once it is out, one print a name. No
+  art yet: our mark. A photo that cannot be read is left out, never a broken picture or a 500.
+- **No price that goes stale.** A post keeps its copy for years; only the two lists carry prices, and they say which week they are from.
+- **Cache: a day in the CDN, as the owner asked on 14 October,** and never served stale while it is redrawn: a platform copies it once. A picture
+  whose cards could not be read is asked for again in five minutes. `/sets/legacy` and the two reveal posts show a card minutes after it is logged, so
+  they put the number of cards in the picture's address: the next link posted gets a new picture. The gallery shows this release's cards, and so does its
+  picture. `lib/og/reveals-picture.ts` is apart from the drawing, or those pages would carry the renderer and `public/`.
+- **Satori draws PNG and JPEG only.** A route that reads `public/` by a path known at run time takes the whole folder into its function, so our WebP
+  and AVIF copies (165 of 184 MB) are left out in `next.config.js`.
+- **The home page's picture was of October's design.** It is now two photos of the live site of today. `og-shots.yml` draws it again: run it by hand on
+  a `claude/` branch, look at what it commits there. Do that when Legacy is out (the set is named in `.github/og-shots/shoot.js`).
+- **Eight Legacy guides opened on a photo that does not exist.** TCGplayer lists a set's products months before it has photos of them, and answers 403
+  until then. `scripts/article-photos.ts` never takes its photo for a set on pre-order; the stores' own listings have one. `tests/article-photos.test.ts`.
+- To look at the pictures before a release: `scripts/render-link-pictures.tsx`. `tests/link-pictures.test.ts`.

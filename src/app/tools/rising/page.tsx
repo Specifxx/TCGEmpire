@@ -17,7 +17,7 @@ import { RelatedGuides } from "@/components/RelatedGuides";
 import { guidesForTool } from "@/lib/content/tool-guides";
 import { SITE_URL, tierMonthlyAmount, PLUS_ON_SALE, ENTRY_TIER_NAME } from "@/lib/site";
 import { cardImageAlt } from "@/lib/image-alt";
-import { pageAlternates } from "@/lib/seo";
+import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { cardThumbProps } from "@/lib/card-image-url";
 
 export const dynamic = "force-dynamic";
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     "Riftbound cards ranked by demand and price-timing signals: search interest that is high or rising on cards whose price hasn't moved up yet, with the reason for every pick. Free accounts see the top three; Premium shows every pick. Not financial advice.",
   keywords: ["riftbound rising cards", "riftbound card demand", "riftbound cards going up", "riftbound trending cards"],
   alternates: pageAlternates("/tools/rising"),
-  openGraph: { title: "Rising Cards — Riftbound cards with rising demand", url: `${SITE_URL}/tools/rising` },
+  openGraph: siteOpenGraph({ title: "Rising Cards — Riftbound cards with rising demand", url: "/tools/rising" }),
 };
 
 // How many ranked picks a signed-in FREE account sees (2026-09-23 — see the

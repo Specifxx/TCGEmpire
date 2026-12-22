@@ -18,6 +18,10 @@ export function changeDate(iso: string): string {
 export const CHANGES: readonly Change[] = [
   {
     date: "2026-12-23",
+    what: "A link to a set, a card gallery, the card movers or a guide now shows real cards when you post it on Reddit or Discord.",
+  },
+  {
+    date: "2026-12-23",
     what: "The home, sealed and Radiance pages now open with today's cheapest booster box, the store that has it and the day we checked.",
   },
   {

@@ -1176,14 +1176,16 @@ longer lands on its entry.
   still reads `comingSoon` and `releasedOn` and changes on the street date. A
   preview set's count past the announced total reads "N Cards So Far", never
   "N of 180" and never "All". [2026-10-12](../DECISIONS.md#L16908)
-- **Share images:** the site-wide preview is a composite of real screenshots of
-  the whole site (`src/app/opengraph-image.jpg`), not the price guide; `/price-guide`
-  keeps its own. Screenshots come from `.github/workflows/og-shots.yml`, because
-  the design sandbox cannot load https pages. Every share image is a fixed file,
+- **Share images (the picture Reddit, Discord and X draw for a link):** every page
+  has one, and it shows real cards or the product: `siteOpenGraph()`, or an
+  `opengraph-image` beside the page drawn with `lib/og/kit-og.tsx`. No price in it
+  except in a dated list. The site-wide one (`src/app/opengraph-image.jpg`) is two
+  photos of the live site; `.github/workflows/og-shots.yml` draws it again, by hand
+  on a `claude/` branch. `/price-guide` keeps its own. Every one is a fixed file,
   prerendered, or CDN-cached for at least a day (owner, 2026-10-14); a data-backed
   image route is a function on Vercel, so its response header is its cache, not
   `revalidate`. [2026-10-07](../DECISIONS.md#L16760),
-  [2026-10-14](../DECISIONS.md#L17035)
+  [2026-10-14](../DECISIONS.md#L17035), [2026-12-22](../DECISIONS.md#L30019)
 - **Ultimate Rare is an explicit list:** `ULTIMATE_PRINTS` in `lib/constants.ts`
   (Unleashed 238, Radiance 184, Packed Amphitheater), because an Ultimate
   print's number is an ordinary over-number. Its stored rarity stays Showcase.

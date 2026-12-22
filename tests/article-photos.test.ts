@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { ARTICLES, RAW_ARTICLES } from "../src/lib/articles";
 import { articlePhotos, articleSharePhoto, isRealPhoto } from "../src/lib/article-photo";
 import { ARTICLE_PHOTOS } from "../src/content/article-photos";
+import { isPreorderSetCode } from "../src/lib/constants";
 
 // Owner, 2026-12-18: "make sure all the guides we output have an image thumbnail of an actual product or card or
 // item ... a requirement for any guide or blog we write in the future". A new article fails here until it has a
@@ -40,6 +41,27 @@ test("article-photos.ts holds only real photos with alt text, local files exist,
       if (p.src.startsWith("/")) assert.ok(existsSync(join(ROOT, "public", p.src)), `${slug}: public${p.src} missing`);
     }
   }
+});
+
+// 22 Dec 2026: eight Legacy guides opened on a TCGplayer address that answers 403. TCGplayer lists a set's products months
+// before it has photos of them; the stores' own listings have them from the first day.
+test("no guide shows TCGplayer's photo of a product whose set is still on pre-order", () => {
+  const listings: { url: string; setCode: string | null }[] = JSON.parse(
+    readFileSync(join(ROOT, "data/public/sealed-listings.json"), "utf8"),
+  );
+  const preorder = new Set<string>();
+  for (const r of listings) {
+    const id = isPreorderSetCode(r.setCode) ? String(r.url).match(/tcgplayer\.com\/product\/(\d+)/)?.[1] : undefined;
+    if (id) preorder.add(id);
+  }
+  const dead: string[] = [];
+  for (const a of RAW_ARTICLES) {
+    for (const src of [...articlePhotos(a).map((p) => p.src), a.hero?.src ?? ""]) {
+      const id = src.match(/tcgplayer-cdn\.tcgplayer\.com\/product\/(\d+)/)?.[1];
+      if (id && preorder.has(id)) dead.push(`${a.slug}: ${id}`);
+    }
+  }
+  assert.deepEqual(dead, [], "use a store's own photo (STORE_PHOTOS in scripts/article-photos.ts)");
 });
 
 test("the guide and blog link previews draw the real photo, and the pages set no other og:image", () => {

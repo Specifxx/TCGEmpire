@@ -1,50 +1,54 @@
-// Screenshots of the LIVE site for the share image (src/app/opengraph-image.jpg).
-// Run by .github/workflows/og-shots.yml on a normal runner: the sandbox the
-// share image is designed in cannot load https sites in a browser.
+// The home page's link picture (src/app/opengraph-image.jpg): two photos of the LIVE site, then home.html drawn around them.
+// Run by .github/workflows/og-shots.yml on a normal runner: the sandbox this is designed in cannot open https pages in a browser.
 const { chromium } = require("playwright");
-const fs = require("node:fs");
+const { join } = require("node:path");
 
-const TARGETS = [
-  { name: "home", url: "https://riftcompare.com/", w: 1440, h: 900 },
-  { name: "home-full", url: "https://riftcompare.com/", w: 1440, h: 900, full: true },
-  { name: "card-akali-signed", url: "https://riftcompare.com/card/akali-rogue-assassin-ven-189s-166", w: 1440, h: 900 },
-  { name: "card-akali-signed-full", url: "https://riftcompare.com/card/akali-rogue-assassin-ven-189s-166", w: 1440, h: 900, full: true },
-  { name: "champion-riven", url: "https://riftcompare.com/champions/riven", w: 1440, h: 900 },
-  { name: "radiance", url: "https://riftcompare.com/sets/radiance", w: 1440, h: 900 },
-  { name: "preorders", url: "https://riftcompare.com/radiance-preorders", w: 1440, h: 900 },
-  { name: "sealed", url: "https://riftcompare.com/sealed", w: 1440, h: 900 },
-  { name: "auctions", url: "https://riftcompare.com/auctions", w: 1440, h: 900 },
-  { name: "home-mobile", url: "https://riftcompare.com/", w: 430, h: 932, mobile: true },
+const SITE = "https://riftcompare.com";
+// `to` is the line of the page to scroll to, `above` the room kept over it (the site's own header sits there).
+const PHOTOS = [
+  // The newest released set's chase cards on a computer. Change the set here when the next one is out.
+  { file: "desk.jpg", path: "/sets/radiance/gallery", width: 1280, height: 860, scale: 2, to: "Showing", above: 80, tap: ["Filters", "Showcase", "Filters"] },
+  // One card's price comparison on a phone.
+  { file: "phone.jpg", path: "/card/akali-rogue-assassin-ven-189s-166", width: 390, height: 844, scale: 3, phone: true, to: "Price comparison", above: 130, tap: [] },
 ];
+// A season's decoration and the bars that float over the page.
+const HIDE = "[data-offer-bar],[data-holiday-strip],[data-bottomnav-bar]";
 
 (async () => {
-  fs.mkdirSync("out", { recursive: true });
   const browser = await chromium.launch();
-  for (const t of TARGETS) {
-    const ctx = await browser.newContext({
-      viewport: { width: t.w, height: t.h },
-      deviceScaleFactor: t.mobile ? 3 : 2,
+  for (const p of PHOTOS) {
+    const context = await browser.newContext({
+      viewport: { width: p.width, height: p.height },
+      deviceScaleFactor: p.scale,
+      isMobile: !!p.phone,
+      hasTouch: !!p.phone,
       colorScheme: "dark",
-      isMobile: !!t.mobile,
-      hasTouch: !!t.mobile,
+      locale: "en-US",
+      timezoneId: "America/New_York",
     });
-    const page = await ctx.newPage();
-    try {
-      await page.goto(t.url, { waitUntil: "load", timeout: 90000 });
-      await page.waitForTimeout(5000);
-      // Best effort: close any banner or dialog that a first visit shows.
-      for (const label of [/^accept/i, /got it/i, /no thanks/i, /^close/i, /dismiss/i, /maybe later/i]) {
-        const b = page.getByRole("button", { name: label }).first();
-        if (await b.isVisible().catch(() => false)) await b.click({ timeout: 2000 }).catch(() => {});
-      }
-      await page.keyboard.press("Escape").catch(() => {});
-      await page.waitForTimeout(1500);
-      await page.screenshot({ path: `out/${t.name}.png`, fullPage: !!t.full });
-      console.log("ok", t.name);
-    } catch (e) {
-      console.log("FAIL", t.name, String(e).split("\n")[0]);
-    }
-    await ctx.close();
+    const page = await context.newPage();
+    const res = await page.goto(`${SITE}${p.path}?season=none`, { waitUntil: "load", timeout: 90000 });
+    if (!res?.ok()) throw new Error(`${p.path} answered ${res?.status()}`);
+    await page.waitForTimeout(3000);
+    for (const name of p.tap) await page.click(`button:has-text('${name}')`, { timeout: 5000 });
+    await page.evaluate(
+      ({ hide, to, above }) => {
+        document.documentElement.removeAttribute("data-season");
+        document.querySelectorAll(hide).forEach((e) => e.remove());
+        // The smallest element that holds the words.
+        const [at] = [...document.querySelectorAll("h1,h2,h3,p,button,span,div")].filter((e) => e.textContent.includes(to)).sort((a, b) => a.textContent.length - b.textContent.length);
+        if (!at) throw new Error(`"${to}" is not on the page`);
+        window.scrollTo(0, at.getBoundingClientRect().top + window.scrollY - above);
+      },
+      { hide: HIDE, to: p.to, above: p.above },
+    );
+    await page.waitForTimeout(2500);
+    await page.screenshot({ path: join(__dirname, p.file), type: "jpeg", quality: 92 });
+    await context.close();
   }
+  const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 2 });
+  await page.goto(`file://${join(__dirname, "home.html")}`);
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: join(__dirname, "../../src/app/opengraph-image.jpg"), type: "jpeg", quality: 80 });
   await browser.close();
 })();
