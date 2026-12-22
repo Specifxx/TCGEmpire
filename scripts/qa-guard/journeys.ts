@@ -377,21 +377,29 @@ export async function filterJourney(t: Tracked, site: Site): Promise<Omit<Check,
   return { journey, ok: true, level: "ok", detail: `${n0} → ${after.length} products, ${matching.length} naming "${f.q}"`, url: page.url() };
 }
 
-/** Best Basket as a buyer uses it: shortlist a store's price on a product page, then open the basket and see a total. */
+/**
+ * Best Basket as a buyer uses it: shortlist a store's price on a product page, or, where the rows have no such button, add a product
+ * in the tool's own search box. Then the basket prices it.
+ */
 export async function basketJourney(t: Tracked, site: Site, product?: Link): Promise<Omit<Check, "site" | "viewport">> {
   const journey = "best basket";
   const url = site.url + site.basket!;
   let added = false;
   if (product) {
     await go(t, product.href);
-    // Best Basket prices real stores only (never eBay, TCGplayer or Amazon rows, which have a shortlist button too), so take a store row's button.
+    // Best Basket prices real stores only (never eBay, TCGplayer or Amazon rows, which have a shortlist button too), so take a store
+    // row's button. In the page's own content only: the phone's bottom bar has a "Shortlist" tab, which opens the list and saves
+    // nothing (taken for a row's button on 21 and 22 Dec 2026, it called MTG Compare's working basket broken).
     const add = t.page
+      .locator("main")
       .getByRole("button", { name: /^(?!.*\bat (ebay|tcgplayer|amazon)\b)(\s*\+?\s*(shortlist|add to (shortlist|basket|list))\b|save .+ to your shortlist$)/i })
       .first();
     if (await add.isVisible().catch(() => false)) {
-      await add.click({ timeout: 5000 }).catch(() => {});
+      added = await add.click({ timeout: 5000 }).then(
+        () => true,
+        () => false,
+      );
       await t.page.waitForTimeout(800);
-      added = true;
     }
   }
   const { status } = await go(t, url);
@@ -405,9 +413,32 @@ export async function basketJourney(t: Tracked, site: Site, product?: Link): Pro
     if (!PRICE.test(main)) return { journey, ok: false, level: "fail", detail: `shortlisted ${product!.path}, but the basket shows no total or price`, url };
     return { journey, ok: true, level: "ok", detail: `shortlisted ${product!.path}; the basket prices it`, url };
   }
+  const own = await basketSearch(t, site.searches.find((s) => s.kind === "sealed")?.q);
+  if (own) return { journey, ...own, url };
   const controls = await t.page.locator(":is(main, body) :is(input, textarea, button, select, a):visible").count();
   if (main.trim().length < 40 && !controls) return { journey, ok: false, level: "fail", detail: "the page is empty: the tool did not render", url };
   return { journey, ok: true, level: "warn", detail: `opens, but no "+ Shortlist" button was found on ${product?.path ?? "a product page"} to test it with`, url };
+}
+
+/** What Best Basket answers with: a total, or that no store it knows the shipping of has the product in stock (a pre-order, say). */
+export const BASKET_ANSWER = /\b(delivered|partial) total\b/i;
+
+/** Add the first product that Best Basket's own search box finds for `q` (DexCompare, MTG Compare, TCG Prices); null where it has none. */
+async function basketSearch(t: Tracked, q?: string): Promise<Pick<Check, "ok" | "level" | "detail"> | null> {
+  const main = t.page.locator("main").first();
+  const box = main.getByRole("searchbox", { name: /^add a\b/i }).first();
+  if (!q || !(await box.isVisible().catch(() => false))) return null;
+  const appears = (l: ReturnType<Page["locator"]>) => l.waitFor({ timeout: 10_000 }).then(
+    () => true,
+    () => false,
+  );
+  await box.fill(q);
+  const hit = main.getByRole("button", { name: /\+ add$/i }).first();
+  if (!(await appears(hit))) return { ok: false, level: "fail", detail: `the basket's own search offers nothing for "${q}"` };
+  const name = (await hit.innerText()).replace(/\s*\+ add\s*$/i, "").trim();
+  await hit.click({ timeout: 5000 });
+  if (!(await appears(main.getByText(BASKET_ANSWER).first()))) return { ok: false, level: "fail", detail: `added "${name}", but the basket never answered` };
+  return { ok: true, level: "ok", detail: `added "${name}" in its own search; the basket answers` };
 }
 
 export type Rect = { x: number; y: number; w: number; h: number };
