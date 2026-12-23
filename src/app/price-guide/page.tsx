@@ -19,6 +19,8 @@ import {
 } from "@/lib/price-guide-seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { HubIntro } from "@/components/HubIntro";
+import { MarketPinProvider, MarketSlots } from "@/components/MarketSlots";
+import { getWantedLines } from "@/lib/wanted-card";
 import { HubFaq } from "@/components/HubFaq";
 import { RelatedGuides } from "@/components/RelatedGuides";
 import { AdSlot } from "@/components/AdSlot";
@@ -77,7 +79,7 @@ export default async function PriceGuidePage({ searchParams }: { searchParams: R
   const marketParam = one(searchParams.market);
   const country: Country = marketParam ? normalizeCountry(marketParam) : DEFAULT_COUNTRY;
   const pinned = !!marketParam;
-  const [rows, view] = await Promise.all([loadPriceGuideRows(), buildPriceGuideView(country, searchParams)]);
+  const [rows, view, wantedLines] = await Promise.all([loadPriceGuideRows(), buildPriceGuideView(country, searchParams), getWantedLines(undefined, false)]);
   const listed = rows ? listedGuideRows(rows) : [];
   const isFiltered = Object.entries(searchParams).some(
     ([k, v]) => !["page", "size", "sort", "market"].includes(k) && one(v) != null && one(v) !== "",
@@ -114,7 +116,9 @@ export default async function PriceGuidePage({ searchParams }: { searchParams: R
 
       <header className="mb-5">
         <h1 className="font-display text-2xl font-extrabold text-white">Riftbound Price Guide</h1>
-        <HubIntro path="/price-guide" />
+        <MarketPinProvider baseline={country} pinned={pinned}>
+          <HubIntro path="/price-guide" lead={<MarketSlots slots={wantedLines} />} />
+        </MarketPinProvider>
       </header>
 
       {view === null ? (

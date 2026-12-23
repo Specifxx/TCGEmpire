@@ -31,6 +31,11 @@ export function isAdMarketRow(retailer: string): boolean {
   return retailer.startsWith("ebay") || retailer.startsWith("amazon");
 }
 
+/** True for a shop's own row: never eBay or Amazon, and never TCGplayer or Cardmarket, which are markets of many sellers. */
+export function isStoreRow(retailer: string): boolean {
+  return !isAdMarketRow(retailer) && !isMarketplaceRow({ retailer }) && !retailer.startsWith(CARDMARKET_RETAILER);
+}
+
 /** A store's name at the end of a sentence: "MasterSet Co." brings its own full stop, so it never gets a second. */
 export function endStop(name: string): string {
   return /[.!?]$/.test(name) ? name : `${name}.`;
@@ -102,7 +107,7 @@ const BACKED = 1.2;
  * store comes near is the likeliest misread, so it is not said.
  */
 export function boxLine(what: string, listings: readonly Listing[] | undefined, country: Country, now = Date.now()): string | null {
-  const stores = (listings ?? []).filter((l) => !isAdMarketRow(l.retailer) && !isMarketplaceRow(l) && l.retailer !== CARDMARKET_RETAILER);
+  const stores = (listings ?? []).filter((l) => isStoreRow(l.retailer));
   const open = rankOffers(stores.filter((l) => offerStock(l, now) === "open"), now);
   const best = open[0];
   const next = open.find((l) => l.retailer !== best?.retailer);

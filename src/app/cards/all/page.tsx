@@ -7,6 +7,8 @@ import { SETS } from "@/lib/constants";
 import { SITE_URL } from "@/lib/site";
 import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { cardDisplayName } from "@/lib/card-name";
+import { MarketSlots } from "@/components/MarketSlots";
+import { getWantedLines } from "@/lib/wanted-card";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // /cards/all — every card page on the site, as plain links, on one page
@@ -95,7 +97,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AllCardsPage() {
-  const cards = await getEveryCard();
+  const [cards, wantedLines] = await Promise.all([getEveryCard(), getWantedLines()]);
 
   // Group in memory off the one query — SETS gives the display order and names,
   // and anything whose set code is not in SETS (a collector product like T1S)
@@ -143,6 +145,10 @@ export default async function AllCardsPage() {
       </nav>
 
       <h1 className="text-2xl font-extrabold text-white sm:text-3xl">Every Riftbound card</h1>
+      {/* One price first (lib/wanted-card.ts, 2026-12-23): the card visitors search most, its lowest store price, the day. */}
+      <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-300 empty:hidden">
+        <MarketSlots slots={wantedLines} />
+      </p>
       <p className="mt-1 font-mono text-xs text-slate-500">
         {cards.length.toLocaleString()} cards · {groups.length} {groups.length === 1 ? "set" : "sets"}
       </p>
@@ -152,24 +158,20 @@ export default async function AllCardsPage() {
           visitor landing on it actually wants to know. */}
       <div className="mt-3 max-w-3xl space-y-2.5 text-sm leading-relaxed text-slate-400">
         <p>
-          This is the complete index of every Riftbound printing RiftCompare tracks, grouped by the set it
-          belongs to and ordered by collector number. Every entry links to that printing&apos;s own page, where the
-          same card is priced across every store we monitor in Australia, the United States, the United Kingdom,
-          Singapore, Canada and the EU, in each market&apos;s own currency — in Canada, rows marked &ldquo;eBay
-          US&rdquo; are US listings converted to Canadian dollars at our reference rate.
+          This is the complete index of every Riftbound printing RiftCompare tracks, by set and collector number.
+          Each entry opens that printing&apos;s own page, priced across every store we monitor in Australia, the United
+          States, the United Kingdom, Singapore, Canada and the EU, in each market&apos;s own currency. In Canada, rows
+          marked &ldquo;eBay US&rdquo; are US listings converted to Canadian dollars at our reference rate.
         </p>
         <p>
-          Each printing gets its own line because each printing is its own product with its own market. A Signature,
-          an alternate art, an overnumbered reprint and a Nexus Night promo of the same card share a name and
-          nothing else — they are pulled at different rates, they trade at different prices, and a collector
-          looking for one of them does not want the others. That is why the labels below carry the printing and the
-          collector number as well as the name, and why the counts here are higher than the number of distinct card
-          names in the game. The{" "}
+          Each printing gets its own line because it has its own market: a Signature, an alternate art, an overnumbered
+          reprint and a Nexus Night promo of one card share a name, not a price. So the labels below carry the printing
+          and the collector number, and the counts are higher than the number of card names in the game. The{" "}
           <Link href="/guides/riftbound-variant-glossary" className="text-brand-400 hover:underline">variant glossary</Link>{" "}
           explains each printing and how to read its collector number.
         </p>
         <p>
-          If you would rather narrow down than scroll, the{" "}
+          To narrow down instead of scrolling, the{" "}
           <Link href="/browse" className="text-brand-400 hover:underline">filterable database</Link> takes domain,
           type, rarity, printing and price range together, the{" "}
           <Link href="/cards" className="text-brand-400 hover:underline">facet index</Link> lists every way to slice

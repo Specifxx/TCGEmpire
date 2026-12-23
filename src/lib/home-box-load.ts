@@ -23,6 +23,16 @@ export async function getBoxLines(): Promise<Partial<Record<Country, string | nu
   return Object.fromEntries(await Promise.all(SHELF_MARKETS.map(async (c) => [c, await getHomeBoxLine(c)] as const)));
 }
 
+/** An upcoming set's box on pre-order, the same line, every market: the first price on its set page until it is out (2026-12-23). */
+export async function getPreorderBoxLines(set: { code: string; name: string }): Promise<Partial<Record<Country, string | null>>> {
+  const line = async (c: Country) => {
+    const groups = await getPreorderGroups(c).catch(() => []);
+    const box = groups.find((g) => g.setCode === set.code && g.productType === "Booster Box");
+    return boxLine(`${set.name} booster box pre-order`, box?.listings, c);
+  };
+  return Object.fromEntries(await Promise.all(SHELF_MARKETS.map(async (c) => [c, await line(c)] as const)));
+}
+
 /**
  * The box-first home's shelf in every market (hb1). Reads the self-caching sealed groups (two days, busted by every import),
  * so it adds no query and never lowers the home page's revalidate. Never throws: a market that fails has no shelf.

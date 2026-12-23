@@ -5,6 +5,7 @@
 // a time behind a tab. Read from the newest public graded day file
 // (lib/price-history-store.ts), which the daily eBay pass writes: asking prices
 // of live listings, converted to US dollars, never sales.
+import { formatMoney } from "./format";
 import { compareGrades } from "./graded-history";
 import type { GradedDayFile } from "./price-history-store";
 
@@ -17,6 +18,8 @@ export interface GradedGuideCard {
   name: string;
   setName: string;
   collectorNumber: string;
+  /** How often visitors searched it: which card the page's first sentence names. */
+  searchCount?: number;
 }
 
 export interface GradedGuideRow {
@@ -45,6 +48,29 @@ export function gradedGuideRows(day: GradedDayFile | null, cards: ReadonlyMap<st
     out.push({ card, prices, top: { grade: best, cents: prices[best] }, rawCents: raw && raw > 0 ? raw : null });
   }
   return out.sort((a, b) => b.top.cents - a.top.cents || a.card.name.localeCompare(b.card.name));
+}
+
+/** Fewer cards with a PSA 10 than this and "half of them" says nothing. */
+const MIN_FOR_HALF = 20;
+
+/**
+ * The page's first sentence (2026-12-23, DECISIONS.md "Rift's lists open with a price"): the most searched card with a PSA 10 for sale,
+ * that price, the day and an ungraded copy beside it, then what half of the PSA 10s start at. A PSA 10 asked at or under the ungraded
+ * copy is passed over as a misread. Null when no card qualifies.
+ */
+export function gradedAnswer(rows: readonly GradedGuideRow[], checked: string | null): string | null {
+  const tens = rows.filter((r) => r.prices["PSA 10"] > 0);
+  const searched = tens.filter((r) => (r.card.searchCount ?? 0) > 0).sort((a, b) => (b.card.searchCount ?? 0) - (a.card.searchCount ?? 0));
+  const pick = searched.find((r) => r.rawCents != null && r.prices["PSA 10"] > r.rawCents);
+  if (!pick || pick.rawCents == null || !checked) return null;
+  const usd = (c: number) => formatMoney(c, "USD");
+  const sorted = tens.map((r) => r.prices["PSA 10"]).sort((a, b) => a - b);
+  const who = pick === searched[0] ? "RiftCompare's most searched card with one for sale" : "one of RiftCompare's most searched cards with one for sale";
+  return (
+    `The cheapest PSA 10 of ${pick.card.name} (${pick.card.setName} ${pick.card.collectorNumber}), ${who}, is ${usd(pick.prices["PSA 10"])} on eBay, ` +
+    `checked ${checked}; an ungraded copy is ${usd(pick.rawCents)}.` +
+    (tens.length >= MIN_FOR_HALF ? ` Half of the ${tens.length} cards with a PSA 10 for sale start at ${usd(sorted[Math.floor((sorted.length - 1) / 2)])} or less.` : "")
+  );
 }
 
 /** "6.2×" the raw price, or null when either side is missing or the slab is not above raw. */

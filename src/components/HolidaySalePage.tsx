@@ -19,7 +19,9 @@ import { SalePriceWatch } from "@/components/SalePriceWatch";
 import { SaleDeals } from "@/components/SaleDeals";
 import { SaleNav } from "@/components/SaleNav";
 import { TELEGRAM_URL } from "@/components/DiscordCta";
+import { topDealLine } from "@/lib/deal-line";
 import { saleDealRows } from "@/lib/sale-deals-data";
+import { sealedSlug } from "@/lib/sealed-slug";
 import { DISCORD_URL } from "@/lib/site";
 import { TcgplayerSaleBlock } from "@/components/TcgplayerSaleBlock";
 import { TcgplayerCyberBanner } from "@/components/TcgplayerCyberBanner";
@@ -130,6 +132,9 @@ export async function HolidaySalePage({ event }: { event: SaleEvent }) {
   // price per row (lib/sale-deals*.ts, components/SaleDeals.tsx).
   const rows = saleDealRows(groups, deals, country, PATH, source);
   const best = Math.max(0, ...rows.map((r) => Math.max(r.typical?.pct ?? 0, r.median?.pct ?? 0, r.msrp?.pct ?? 0)));
+  // One deal in words first (lib/deal-line.ts, 2026-12-23), and only a deal the list shows.
+  const listed = new Set(rows.map((r) => r.slug));
+  const topDeal = topDealLine(deals.filter((d) => listed.has(sealedSlug(d.group.groupKey))), country);
   const ebay = ebayLabel(country);
   const qa = faqs(bf, cm, event);
 
@@ -154,6 +159,7 @@ export async function HolidaySalePage({ event }: { event: SaleEvent }) {
         </span>
         <h1 className="font-display text-2xl font-extrabold text-white sm:text-4xl">Riftbound {name} deals</h1>
         <p className="mt-2 text-sm leading-relaxed text-slate-300">
+          {topDeal && <>{topDeal} </>}
           {rows.length ? `${rows.length} deals in ${info.adjective} stores today, up to ${best}% off` : `Sealed Riftbound in ${info.adjective} stores`}, in {currency}, re-read every day.{" "}
           <a href="#how-we-calculate" className="text-brand-400 hover:underline">How we calculate</a>
         </p>

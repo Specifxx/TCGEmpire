@@ -218,18 +218,18 @@ function nameWithSet(t: PkTile): string {
  */
 export function hubProse(f: HubFacts, hub: Pick<KindHub, "plural" | "noun">, currency: string): string[] {
   const out: string[] = [];
+  // The price first (2026-12-23, DECISIONS.md "Rift's lists open with a price"): the number, the product and the day in one sentence.
+  if (f.lowest && f.lowest.perPackCents != null && f.lowest.lowCents != null) {
+    const l = f.lowest;
+    out.push(
+      `Lowest price per pack among released ${hub.plural} in ${f.place}${f.asOf ? ` ${f.asOf}` : ""}: ${formatMoney(l.perPackCents as number, currency)}, ` +
+        `${nameWithSet(l)} at ${formatMoney(l.lowCents as number, currency)} ${sourceWord(l.lowSource)} for ${plural(l.packCount as number, "pack", "packs")}.`,
+    );
+  }
   if (f.products > 0) {
     const sets = f.sets > 0 ? ` from ${plural(f.sets, "set", "sets")}` : "";
     const setless = f.setless > 0 ? `, plus ${f.setless.toLocaleString("en-US")} with no set` : "";
     out.push(`We list ${plural(f.products, hub.noun, hub.plural)}${sets}${setless}.`);
-  }
-  if (f.lowest && f.lowest.perPackCents != null && f.lowest.lowCents != null) {
-    const l = f.lowest;
-    out.push(
-      `The lowest price per pack among released ${hub.plural} with an open listing in ${f.place} is ${nameWithSet(l)}: ` +
-        `${formatMoney(l.lowCents as number, currency)} ${sourceWord(l.lowSource)} for ${plural(l.packCount as number, "pack", "packs")}, ${formatPerPack(l.perPackCents as number, currency)}` +
-        `${f.asOf ? `, ${f.asOf}` : ""}.`,
-    );
   }
   if (f.medianPerPack != null && f.ranked >= 3) {
     out.push(
@@ -313,6 +313,16 @@ export function perPackPage(catalog: Pick<PkCatalog, "tiles">): PerPackPage {
     .filter((s) => s.total >= PER_PACK_MIN_SECTION)
     .sort((a, b) => kindOrder(a.kind) - kindOrder(b.kind));
   return { top: ranked.slice(0, PER_PACK_TOP), sections, coverage: ranked.length };
+}
+
+/** The first sentence of /pokemon/price-per-pack: the first row of its table, the price per pack and the day. Null when nothing is ranked. */
+export function perPackAnswer(page: PerPackPage, currency: string, place: string, asOf: string | null): string | null {
+  const t = page.top[0];
+  if (!t || t.perPackCents == null || t.lowCents == null || t.packCount == null || !asOf) return null;
+  return (
+    `Lowest price per pack of any product in ${place} ${asOf}: ${formatMoney(t.perPackCents, currency)}, ` +
+    `${nameWithSet(t)} at ${formatMoney(t.lowCents, currency)} ${sourceWord(t.lowSource)} for ${plural(t.packCount, "pack", "packs")}.`
+  );
 }
 
 /** Hand-written method text for /pokemon/price-per-pack. No digits, no set names. */
