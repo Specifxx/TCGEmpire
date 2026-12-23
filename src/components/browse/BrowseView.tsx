@@ -28,6 +28,7 @@ export function BrowseView({
   pinned,
   before,
   setBox,
+  lead,
 }: {
   searchParams: BrowseParams;
   view: View;
@@ -37,6 +38,8 @@ export function BrowseView({
   before?: React.ReactNode;
   /** bb1 (lib/browse-box-boot.ts): the set's booster box block, drawn above the results on /browse only. */
   setBox?: React.ReactNode;
+  /** One price in the page's first line (lib/wanted-card.ts): /browse only, the search results have no intro. */
+  lead?: React.ReactNode;
 }) {
   const { country, q, page, totalPages, cards } = view;
   const breadcrumbLd = {
@@ -101,9 +104,9 @@ export function BrowseView({
                 it named AU/US/UK only, three launches out of date. */}
             <h1 className="font-display text-2xl font-extrabold text-white">Riftbound Card List</h1>
             <p className="mt-1 max-w-2xl text-sm text-slate-400">
-              Browse the full list of Riftbound cards and buy Riftbound cards for less — every
-              single, with live prices compared across local stores in the US, AU, UK, Singapore,
-              Canada &amp; the EU to find the cheapest place to buy.
+              {lead && <>{lead} </>}
+              Browse every single and buy Riftbound cards for less: live prices from local stores in the US, AU, UK,
+              Singapore, Canada &amp; the EU.
             </p>
             {/* How to read the grid (2026-09-26, "Blog and tools, joined up" in
                 DECISIONS.md): what a tile's price is, how fresh it is, and where

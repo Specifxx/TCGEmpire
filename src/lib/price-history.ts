@@ -375,7 +375,7 @@ export type PriceMovers = {
    *  strategy right up until the data has collected for the new strategy").
    *  Absent means the current basis. */
   basis?: "current" | "pre-switch";
-  /** With basis "pre-switch": the day (ms) the lists are measured to. */
+  /** The day (ms) the lists are measured to: the newest price among the cards they name. */
   asOf?: number;
 };
 
@@ -493,7 +493,6 @@ async function computePriceMovers(country: Country, limit: number): Promise<Pric
   // as "best value" for three weeks, since the recent high came from before
   // it. A card with fewer than two points on the current basis sits out.
   let basis: "current" | "pre-switch" = "current";
-  let asOf: number | undefined;
   let ranked = rank(statsFrom((raw) => dropBreakWindow(raw)));
   // Until ANY card has two points on the current basis (a day or two after a
   // switch with daily snapshots; it was a week with weekly ones), the lists
@@ -512,14 +511,15 @@ async function computePriceMovers(country: Country, limit: number): Promise<Pric
     if (used.length) {
       ranked = pre;
       basis = "pre-switch";
-      asOf = Math.max(...used.map((s) => s.points[s.points.length - 1].t));
     }
   }
   const { spikingStats, plummetStats, valueStats } = ranked;
 
   // Hydrate tile data for every card we'll show (in the requested market's currency).
-  const ids = Array.from(new Set([...spikingStats, ...plummetStats, ...valueStats].map((s) => s.cardId)));
+  const named = [...spikingStats, ...plummetStats, ...valueStats];
+  const ids = Array.from(new Set(named.map((s) => s.cardId)));
   if (!ids.length) return empty;
+  const asOf = Math.max(...named.map((s) => s.points[s.points.length - 1].t));
   // withStoreCounts: this feed is hydrated for ONE market and rendered on the
   // ISR-cached homepage, where CardTile re-prices to the visitor's market on the
   // client — so the tile needs every market's in-stock count, not just this
@@ -541,7 +541,7 @@ async function computePriceMovers(country: Country, limit: number): Promise<Pric
     plummeting: clean(plummetStats.map((s) => toMover(s, s.ref7, s.pct7))),
     value: clean(valueStats.map((s) => toMover(s, s.high, -s.discount))),
     basis,
-    ...(asOf != null ? { asOf } : {}),
+    asOf,
   };
  } catch {
   return empty;
@@ -672,7 +672,8 @@ export async function getPriceMovers(
     () => computePriceMovers(country, MOVERS_MAX),
     // v2: the cached value gained basis/asOf (2026-09-27).
     // v3: which changes count as moves (lib/weekly-move.ts, 2026-12-22).
-    ["rc-price-movers-v3", country, cardHistoryVersion()],
+    // v4: asOf on the current basis too (2026-12-23).
+    ["rc-price-movers-v4", country, cardHistoryVersion()],
     { revalidate: HISTORY_CACHE_TTL, tags: [HISTORY_TAG] },
   );
   if (full.basis === "pre-switch" && !opts.preSwitch) return { spiking: [], plummeting: [], value: [] };

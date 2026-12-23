@@ -11,7 +11,9 @@ import { DEFAULT_COUNTRY, normalizeCountry, type Country } from "@/lib/country";
 import { buildSetView, setQuery } from "@/lib/set-view";
 import { SetOwnedProvider } from "@/components/SetOwned";
 import { SetCountUp, SetMarketBoard, SetMarketValue, SetViewProvider } from "@/components/sets/SetMarketBoard";
-import { MarketPinProvider } from "@/components/MarketSlots";
+import { MarketPinProvider, MarketSlots } from "@/components/MarketSlots";
+import { getPreorderBoxLines } from "@/lib/home-box-load";
+import { getWantedLines } from "@/lib/wanted-card";
 
 /** The page's searchParams: the card query, and the market a link may pin. */
 type SetParams = CardQuery & { market?: string };
@@ -438,6 +440,8 @@ export default async function SetPage({
   // The US buyer's read (lib/set-us-read.ts): a released set, on the US view of the page (the baseline), from the
   // self-caching US sealed groups and this view's own price guide. No new query.
   const usRead = live && country === "US" ? buildUsSetRead(set.code, set.name, await getSealedGroups("US").catch(() => []), view.priceGuide) : null;
+  // The page's first price, one per market: the most searched card of a set on sale, the cheapest box pre-order of one that is not.
+  const wantedLines = live ? await getWantedLines({ code: set.code, name: set.name }) : await getPreorderBoxLines(set);
   // Pre-order comparison page for THIS set, while it is still upcoming. Read from
   // the release calendar rather than hardcoded, so this template never names a
   // set and the link retires itself on release day (see preordersHrefForSet).
@@ -525,27 +529,30 @@ export default async function SetPage({
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-400">
             {!live ? (
               <>
-                {/* A set announced but not yet revealed (Legacy from 2026-10-25:
-                    zero cards, months out) is not "new"; say when it lands. */}
-                {totalInSet === 0 && streetDate ? (
-                  <>Riftbound <strong className="text-slate-200">{set.name}</strong> releases {streetDate}.</>
+                {/* A set still ahead is not "new": say when it lands, and what its box costs today (2026-12-23). */}
+                {streetDate ? (
+                  <>Riftbound <strong className="text-slate-200">{set.name}</strong> releases {streetDate}. <MarketSlots slots={wantedLines} /></>
                 ) : (
                   <>Riftbound <strong className="text-slate-200">{set.name}</strong> is new.</>
                 )}
                 {fullyRevealed
                   ? <> All {completeAt} {set.name} cards are officially confirmed and listed below — live store prices land the moment singles release.</>
                   : totalInSet > 0
-                  ? <> Every officially revealed {set.name} card is listed below — live store prices land the moment singles release.</>
+                  ? <> Every officially revealed card is listed below; singles get live store prices on release day.</>
                   : <> This page will list every {set.name} card with live prices the moment they release — check back soon.</>}
                 {set.sealedAvailable && (
                   <> {set.name} sealed products (booster boxes &amp; packs) are available now — <Link href={`/sealed?q=${set.name.toLowerCase()}`} className="text-brand-300 underline-offset-2 hover:underline">compare them on the sealed page</Link>.</>
                 )}
-                {preordersHref && (
+                {/* The Legacy banner below links the same page, with the count of stores. */}
+                {preordersHref && set.slug !== "legacy" && (
                   <> Sealed {set.name} product is already on pre-order — <Link href={preordersHref} className="text-brand-300 underline-offset-2 hover:underline">compare every store&apos;s pre-order price</Link>.</>
                 )}
               </>
             ) : (
-              <>The complete Riftbound <strong className="text-slate-200">{set.name}</strong> card list — all {totalInSet.toLocaleString()} cards, sortable and filterable, with live prices compared across stores so you can find the cheapest singles. <SetMarketValue what="priced" /> cards are priced right now, updated twice a day — switch your country at the top to see local prices.
+              <>
+                {/* One price first (lib/wanted-card.ts, 2026-12-23): the card visitors search most, its lowest store price, the day. */}
+                <MarketSlots slots={wantedLines} />{" "}
+                Below: the complete Riftbound <strong className="text-slate-200">{set.name}</strong> card list, all {totalInSet.toLocaleString()} cards, priced twice a day; switch country at the top.
                 {preordersHref && (
                   <> Sealed {set.name} product is still on pre-order — <Link href={preordersHref} className="text-brand-300 underline-offset-2 hover:underline">compare every store&apos;s pre-order price</Link>.</>
                 )}

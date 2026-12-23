@@ -22,6 +22,10 @@ export const CHANGES: readonly Change[] = [
   },
   {
     date: "2026-12-23",
+    what: "Set lists, the price guide, graded prices and the sale pages now open with one price, the store that has it and the day it was read.",
+  },
+  {
+    date: "2026-12-23",
     what: "Graded copies no longer count as a card's ordinary eBay price, and promo and metal cards lost the old prices in their charts that belonged to another version.",
   },
   {

@@ -30184,3 +30184,27 @@ Signature Edition at A$1,899 (one signed card of it; the edition is A$7,910.70),
   (`lib/sealed-fold.ts`).
 - Left alone, because nothing in the title says which it is: a deck display at one deck's price, bare "Legacy Pre-Rift" titles, and Cardmarket's price where
   under three shops have the product.
+
+## 2026-12-23: Rift's lists open with a price
+
+A free ChatGPT answer is written from OpenAI's own index: a page's title and about 200 characters from its h1 on. The home, sealed, set price and card pages
+answer inside those since 22 December. The lists did not: they opened by saying what they are ("This is the complete Riftbound Origins card list, all 452
+cards, sortable and filterable ..."). OpenAI's index reads /black-friday, /sets/origins, /graded, /cards/all and /price-guide 13 to 18 times a day each.
+
+- **A list of cards names the card people search most** (`lib/wanted-card.ts`, words in `lib/wanted-card-line.ts`): "Falling Star, one of RiftCompare's most
+  searched Origins cards, is US$10.00 at TCGplayer, the lowest of 16 US stores on 22 Dec 2026. Half of the 435 cards in stock cost US$0.20 or less." On the set
+  pages, /price-guide, /cards/all, /browse and the five compare pages, for each market. Not the dearest card (a US$14,000 lone ask) and not the cheapest (a
+  common at two cents).
+- **A price nobody can check is not named.** A card is passed over when eBay asks less than every store, when no second store comes within a fifth of the
+  lowest, and when the lowest is TCGplayer's or Cardmarket's price converted: "£5.00 at TCGplayer, the lowest of 6 UK stores" was the first draft, and
+  TCGplayer sells in dollars. With nothing left there is no line.
+- **The five sale pages name the box people look for** (`lib/deal-line.ts`): booster boxes, then bundles, then cases, the newest set first, in the words of the
+  deal's own tile. Never the widest gap, which is a case beside one other price or one shop's leftover deck. Only a deal the page itself lists.
+- **/graded** gives the most searched card with a PSA 10 for sale, that price and an ungraded copy beside it. **/market** has its dated sentence right after the
+  h1 (it stood beside the chart). **/movers** says which week: "In the week to 22 Dec 2026" (`asOf` is set on the current price basis too, cache key v4).
+  **/sets/legacy**, until its street date, gives the cheapest box on pre-order. **The Pokémon home, its three box pages and price per pack** put the price
+  sentence first.
+- **Shorter, not longer.** Each old first paragraph gave up what the new sentence says. On a phone the price guide still shows two lines before "How it works".
+- **Left as they are:** /stores and /champions (they would name one shop or card without a reason), /gallery, /auctions, /deck, and the Deal Finder, whose default
+  view is a Plus feature.
+- `tests/lists-open-with-a-price.test.ts`. To undo one page, take its `MarketSlots` or line off.

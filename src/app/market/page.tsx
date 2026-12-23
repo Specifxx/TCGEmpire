@@ -4,7 +4,7 @@ import { getMarketIndex, INDEX_SIZE, type IndexConstituent } from "@/lib/market-
 import { IndexChart } from "@/components/IndexChart";
 import { MarketSwitcher } from "@/components/MarketSwitcher";
 import { COUNTRIES, DEFAULT_COUNTRY, type Country } from "@/lib/country";
-import { formatMoney } from "@/lib/format";
+import { formatDayUtc, formatMoney } from "@/lib/format";
 import { cardHref } from "@/lib/card-url";
 import { SITE_URL } from "@/lib/site";
 import { AdSlot } from "@/components/AdSlot";
@@ -198,8 +198,20 @@ export default async function IndexPage({ searchParams }: { searchParams: { mark
             <span>/</span>
             <span className="text-slate-300">RiftCompare Index</span>
           </nav>
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-x-3">
             <h1 className="text-2xl font-extrabold text-white sm:text-3xl">The RiftCompare Index</h1>
+            {/* One self-contained, quotable sentence, the format AI answer engines lift verbatim (a real, dated statistic). First
+                in the HTML since 2026-12-23 (free ChatGPT reads about 200 characters from the h1 on, and the market menu took
+                them); on the page it stands under the menu. It was beside the chart, which shows the same figures large. */}
+            {index && (
+              <p className="order-last mt-3 w-full max-w-3xl text-sm leading-relaxed text-slate-300">
+                On {formatDayUtc(index.points[index.points.length - 1].t, true)} the RiftCompare {heading} Index is at{" "}
+                <strong className="text-white">{index.latest.toFixed(1)}</strong>
+                {index.d7 == null ? null : <>, {index.d7 > 0 ? "up" : index.d7 < 0 ? "down" : "flat"} {Math.abs(index.d7)}% in 7 days</>}
+                , with {index.stats.advancing} of its {index.constituents.length} cards higher on the week. One copy of each costs{" "}
+                {formatMoney(index.stats.basketValueCents, currency)}.
+              </p>
+            )}
             <MarketSwitcher value={market} />
           </div>
           {/* What the Index is and how its level moves (2026-09-26, "Blog and
@@ -210,10 +222,8 @@ export default async function IndexPage({ searchParams }: { searchParams: { mark
               (lib/market-index.ts historySource). */}
           <HubIntro path="/market" />
           <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-slate-400">
-            You&apos;re viewing the <strong className="text-slate-200">{COUNTRIES[market].place}</strong> market: a basket of
-            its {index?.constituents.length ?? INDEX_SIZE} most-searched priced cards, in {currency}. Switch markets with the
-            selector above.
-           New:{" "}
+            Everything here is for <strong className="text-slate-200">{COUNTRIES[market].place}</strong>, in {currency}: switch
+            markets with the selector above. New:{" "}
             <Link href={`/market/insights?market=${market}`} prefetch={false} className="font-semibold text-amber-300 hover:underline">
               Market Insights
             </Link>
@@ -267,14 +277,6 @@ export default async function IndexPage({ searchParams }: { searchParams: { mark
                     <Delta label="All time" pct={index.sinceStart} />
                   </div>
                 </div>
-                {/* One self-contained, quotable summary sentence — the format AI answer
-                    engines lift verbatim (a real, dated statistic). */}
-                <p className="mt-3 max-w-2xl text-sm text-slate-400">
-                  As of {lastDataDay ?? index.startDay}, the RiftCompare {heading} index sits at{" "}
-                  <strong className="text-slate-200">{index.latest.toFixed(1)}</strong>
-                  {index.d7 == null ? null : <> — {index.d7 > 0 ? "up" : index.d7 < 0 ? "down" : "flat"} {Math.abs(index.d7)}% over 7 days</>}
-                  {index.stats ? <>, with {index.stats.advancing} of {index.constituents.length} tracked cards higher on the week</> : null}.
-                </p>
                 <div className="mt-4">
                   <IndexChart points={index.points} />
                 </div>

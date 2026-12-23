@@ -12,14 +12,17 @@ export function HomeHero({
   stats,
   place,
   converted,
+  price = null,
 }: {
   stats: HomeStats;
   /** "the United States" */
   place: string;
   /** The reference is a conversion here (every market but the US). */
   converted: boolean;
+  /** One price first (lib/pokemon/home.ts heroPrice). */
+  price?: string | null;
 }) {
-  const line = heroLine(stats, place, converted);
+  const line = heroLine(stats, place, converted, price);
 
   return (
     <section className="card-surface mb-6 overflow-hidden border-l-2 border-rose-500 bg-ink-900">

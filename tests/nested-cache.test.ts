@@ -27,6 +27,10 @@ const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
 // one of these in another unstable_cache silently disables its cache.
 const SELF_CACHED = [
   "getPriceMovers",
+  // 2026-12-23: the most searched card of a list and its sentence (lib/wanted-card.ts, cachedOrDirect per market and set).
+  "getWantedCard",
+  "getWantedLine",
+  "getWantedLines",
   "getRecentlyUpdated",
   "getPriceHistory",
   "getUndervalued",

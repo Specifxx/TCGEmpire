@@ -13,6 +13,7 @@ import { ebayLabel, ebaySealedQuery, ebaySearchUrl } from "@/lib/affiliate";
 import { faqPage, ldJson, webPage } from "@/lib/jsonld";
 import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { sealedDeals, UNDER_MEDIAN_PCT, UNDER_MSRP_PCT } from "@/lib/black-friday";
+import { topDealLine } from "@/lib/deal-line";
 import { listRegions, saleDates, saleHeading, saleIntro, saleYear, SALE_SEASONS, type SaleSlug, saleIndexable } from "@/lib/sale-seasons";
 
 // The seasonal sale pages: /boxing-day, /january-sales and /lunar-new-year (2026-11-02,
@@ -91,6 +92,8 @@ export async function SaleSeasonPage({ slug }: { slug: SaleSlug }) {
   const checked = await withLiveStock(candidates).catch(() => candidates);
   const deals = sealedDeals(checked);
   const shown = deals.slice(0, SHOWN);
+  // One deal in words first (lib/deal-line.ts, 2026-12-23), and only one the table shows.
+  const topDeal = topDealLine(shown, country);
   const ebay = ebayLabel(country);
   const qa = faqs(slug, year);
 
@@ -116,10 +119,9 @@ export async function SaleSeasonPage({ slug }: { slug: SaleSlug }) {
           </span>
           <h1 className="font-display text-2xl font-extrabold text-white sm:text-4xl">Riftbound {SALE_SEASONS[slug].linkLabel}</h1>
           <p className="mt-2 text-sm leading-relaxed text-slate-300">
-            {saleIntro(slug, year, REGIONS)} For you, that is sealed Riftbound products whose cheapest {info.adjective} store is well under the other stores or the MSRP
-            today, in {currency}, biggest saving first. We re-read every store daily and re-check the cheapest stores
-            every few hours; sold-out stores are left out. No
-            &ldquo;was&rdquo; prices: only what stores are asking now.
+            {topDeal && <>{topDeal} </>}
+            {saleIntro(slug, year, REGIONS)} Below: sealed products whose cheapest {info.adjective} store is well under the others or the MSRP
+            today, in {currency}, biggest saving first. Read daily, sold-out stores left out, no &ldquo;was&rdquo; prices.
           </p>
         </div>
         {shown.length > 0 && (
