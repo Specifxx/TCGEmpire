@@ -104,9 +104,9 @@ test("the import gate still rejects Pokémon Astral Radiance sealed", () => {
 });
 
 test("pre-orders never carry an RRP claim", () => {
-  // lib/msrp.ts is keyed by productType alone, so without this an unreleased
-  // Booster Box inherits the CURRENT set's published RRP and renders "at RRP" or
-  // "18% over RRP" for a product whose RRP has never been announced.
+  // A pre-order's price is a store's ask for stock it is waiting for: "at RRP"
+  // beside it would read as something you can have today (and before 2026-12-23 an
+  // unreleased box borrowed another set's RRP, too).
   const src = read("src/lib/sealed-import.ts");
   assert.match(src, /const preorder = isPreorderSetCode\(g\.setCode\)/, "the group must know it is a pre-order");
   assert.match(src, /g\.msrpCents = preorder \? null : msrpCents\(/, "RRP must be null for pre-orders");

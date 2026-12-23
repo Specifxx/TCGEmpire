@@ -235,12 +235,12 @@ test("/sealed names no set in code, states its real fallback and carries Amazon'
   // No Amazon on the hub's category searches since 2026-11-12 (owner: only some sealed sells on Amazon; its row is on the product page).
   assert.doesNotMatch(code("src/components/SealedMarketplaceSearches.tsx"), /amazonFor|amazon_sealed|Amazon →/);
   void panel;
-  // MSRP is described as the code keeps it: approximate launch RRPs for three
+  // MSRP is described as the code keeps it: published list prices for two
   // markets, never for pre-orders (lib/msrp.ts, lib/sealed-import.ts).
   const intro = plainIntroText(HUB_INTROS["/sealed"].paragraphs.join(" "));
-  assert.match(intro, /approximate launch RRP/);
-  assert.match(intro, /Australia, the US and the UK only/);
-  assert.match(intro, /never for pre-orders/);
+  assert.match(intro, /the list price Riot or its distributor publishes for that product/);
+  assert.match(intro, /for the US and the UK only/);
+  assert.match(intro, /never use it for pre-orders/);
 });
 
 test("the Amazon disclosure is Amazon's own wording, and the other partners' lines are unchanged", () => {

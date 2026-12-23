@@ -228,7 +228,7 @@ export default async function WatchingPage() {
           </li>
           <li>
             <strong className="text-white">Sealed products</strong> — {quotePlus ? `free: ${FREE_SEALED_WATCH_LIMIT}, Plus: up to ${SEALED_WATCH_LIMIT_PLUS}, Premium: any` : `free: ${FREE_SEALED_WATCH_LIMIT} product, Premium: any number`}. Tap the
-            heart on a box on /sealed: an email when it is back in stock after selling out everywhere, at RRP (the price Riot sets;
+            heart on a box on /sealed: an email when it is back in stock after selling out everywhere, at RRP (the list price Riot or its distributor publishes;
             {SEALED_RRP_ONLY}), or at your price. Checked {SEALED_CHECK_CADENCE}, and every email says when the store was last read; a Discord stock bot
             may be faster.
             {!member && (

@@ -79,8 +79,8 @@ function openRange(g: SealedGroup | undefined, now: number): { low: number; high
   return { low: Math.min(...open), high: Math.max(...open) };
 }
 
-// What Riot and the US distributor have published. US MSRPs only: no other
-// market's list price has been announced.
+// What Riot and the US distributor have published. US MSRPs; the one other
+// published list price is the UK distributor's (Asmodee UK), in the words below.
 const PRODUCTS: { name: string; msrp?: string; detail: string }[] = [
   {
     name: "Booster Display (booster box)",
@@ -106,7 +106,7 @@ const PRODUCTS: { name: string; msrp?: string; detail: string }[] = [
 const FAQS = [
   {
     q: "How much does a Riftbound Legacy booster box cost to pre-order?",
-    a: "Each store sets its own pre-order price, and they differ. The US distributor list price for the 24-pack Legacy Booster Display is US$120; Riot has not published a price, and no list price outside the US has been announced. This page compares every tracked store's live pre-order price in your market, in your currency, cheapest first, as stores open them.",
+    a: "Each store sets its own pre-order price, and they differ. The US distributor list price for the 24-pack Legacy Booster Display is US$120, and the UK distributor, Asmodee UK, gives an RRP of £4.99 a pack (£119.76 for 24). Riot has not published a price, and there is no list price for any other market. This page compares every tracked store's live pre-order price in your market, in your currency, cheapest first, as stores open them.",
   },
   {
     q: "When does Riftbound Legacy release?",
@@ -434,8 +434,8 @@ export default async function LegacyPreordersPage() {
         <h2 className="text-xl font-extrabold text-white">What Riot has announced for Legacy</h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-400">
           The product list is Riot&apos;s own rundown; contents and list prices are the US distributor sheet. Riot has
-          not published a price, no list price outside the US has been announced, and stores may list these products
-          under different names — the prices above are what stores are actually asking.
+          not published a price; the UK distributor, Asmodee UK, gives an RRP of £4.99 a pack, £34.99 a Vault and £19.99 a
+          Champion Deck. No other market has a list price, and stores may list these products under different names — the prices above are what stores are actually asking.
         </p>
         <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {PRODUCTS.map((p) => (

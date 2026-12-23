@@ -59,11 +59,12 @@ test("refreshEbaySealedMarket receives and threads the map through, not a fresh 
 // reference. Origins Booster Box apparently had none anywhere at the time, so
 // trustedRef still fell all the way through to the flat $40 AUD floor with
 // nothing behind it — exactly the gap this file's first test already named as
-// the failure mode, just not yet fully closed. Pin the third tier: the
-// published MSRP (msrp.ts), consulted only once both real tiers come up empty.
+// the failure mode, just not yet fully closed. Pin the third tier: the US list
+// price (msrp.ts) in this market's currency, consulted only once both real tiers
+// come up empty.
 // ─────────────────────────────────────────────────────────────────────────────
 
-test("trustedRef falls back to the published MSRP when NO market has a reference at all", () => {
+test("trustedRef falls back to the US list price when NO market has a reference at all", () => {
   const code = codeOnly(read(SRC));
   const fnStart = code.indexOf("const trustedRef = (g: SealedGroup)");
   assert.ok(fnStart >= 0, "expected to find trustedRef");
@@ -71,23 +72,23 @@ test("trustedRef falls back to the published MSRP when NO market has a reference
 
   assert.match(
     fn,
-    /return msrpCents\(g\.productType,\s*mkt\.country\)\s*;\s*\n\s*\};/,
-    "the last statement must fall back to msrpCents(), not straight to null"
+    /const listed = usualUsListCents\(g\.productType, g\.groupKey\);\s*return listed == null \? null : convertCents\(listed, "USD", mktCurrency\);\s*\n\s*\};/,
+    "the last statement must fall back to the US list price in this market's currency, not straight to null"
   );
   // Order matters: MSRP must be tried AFTER both real-reference tiers, never
   // instead of them — a live store price is always more current than a
   // published RRP and must keep winning when one exists.
   const nonEbayAt = fn.indexOf("nonEbay.length");
   const byCountryAt = fn.indexOf("byCountry");
-  const msrpAt = fn.indexOf("msrpCents(");
+  const msrpAt = fn.indexOf("usualUsListCents(");
   assert.ok(nonEbayAt >= 0 && byCountryAt > nonEbayAt && msrpAt > byCountryAt, "tier order must be: local store -> cross-market -> MSRP");
 });
 
-test("msrpCents is imported from the shared msrp.ts table, not re-derived locally", () => {
+test("the list prices are imported from the shared msrp.ts table, not re-derived locally", () => {
   const code = codeOnly(read(SRC));
   assert.match(
     code,
-    /import\s*\{[^}]*\bmsrpCents\b[^}]*\}\s*from\s*["'](\.\/msrp|@\/lib\/msrp)["']/,
+    /import\s*\{[^}]*\bmsrpCents\b[^}]*\busualUsListCents\b[^}]*\}\s*from\s*["'](\.\/msrp|@\/lib\/msrp)["']/,
     "must reuse the shared RRP table rather than hardcoding prices again"
   );
 });

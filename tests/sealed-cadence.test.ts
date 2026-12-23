@@ -322,12 +322,12 @@ test("the sealed alert route fails CLOSED: no CRON_SECRET, or the wrong one, is 
 
 test("'at RRP' is qualified wherever it is promised: it exists only where lib/msrp.ts publishes an RRP", () => {
   // The markets in the copy are the markets the RRP table has.
-  const withRrp = (["AU", "US", "UK", "CA", "SG", "EU"] as const).filter((m) => msrpCents("Booster Box", m) != null);
-  assert.deepEqual(withRrp, ["AU", "US", "UK"]);
-  assert.equal(SEALED_RRP_MARKETS, "AU/US/UK");
-  assert.equal(SEALED_RRP_ONLY, "AU/US/UK only");
+  const withRrp = (["AU", "US", "UK", "CA", "SG", "EU"] as const).filter((m) => msrpCents("Booster Box", m, "RAD") != null);
+  assert.deepEqual(withRrp, ["US", "UK"]);
+  assert.equal(SEALED_RRP_MARKETS, "US/UK");
+  assert.equal(SEALED_RRP_ONLY, "US/UK only");
   const row = TIER_COMPARISON.find((r) => r.feature.startsWith("Sealed watches"))!;
-  assert.match(row.feature, /at-RRP \(AU\/US\/UK\)/);
+  assert.match(row.feature, /at-RRP \(US\/UK\)/);
   for (const f of ["src/components/SealedWatchButton.tsx", "src/app/watching/page.tsx"]) {
     assert.match(read(f), /SEALED_RRP_ONLY/, `${f} says where at-RRP exists`);
   }
