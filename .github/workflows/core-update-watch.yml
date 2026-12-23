@@ -4,7 +4,7 @@ name: Core update watch (every site, daily)
 # Google pre-announced a December 2026 core update on 24 Nov. scripts/core-update-watch.ts compares every
 # Search Console property's newest three settled days with a FROZEN baseline (21 Nov to 4 Dec) and prints
 # Google's own status entries. A site whose impressions sit under 60% of its baseline on all three days turns
-# the run RED: GitHub emails the owner and the ops monitor shows the failed job. Read-only, counts only.
+# the run RED in the log (since 2026-12-23 the run never fails: owner asked for no watch emails). Read-only, counts only.
 # What to do, and what NOT to do, is docs/core-update-playbook.md.
 #   CORE_WATCH_BASELINE   (repository variable) "YYYY-MM-DD..YYYY-MM-DD": a new baseline once an update has settled.
 #   CORE_WATCH_MUTE_UNTIL (repository variable) "YYYY-MM-DD": reds stay in the log but the run is green until that day,
