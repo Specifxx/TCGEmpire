@@ -17,24 +17,9 @@ jobs:
       - env:
           GSC_SA_KEY: ${{ secrets.GSC_SA_KEY }}
         run: |
-          cat > pub.pem <<'P'
-          -----BEGIN PUBLIC KEY-----
-          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEApjuWazt9eyMSPt7srPF9
-          6pLp6t/4iOWyOPdStGRNljsK5tnntxadZZQw/DPNmCtxsMiWSWKX2OF/4aMwb2/J
-          wdmmCpl4dqpoQWeZI6KhOC2qeE4VLmyoP2w8m2u4MWkYmFmvrugce0SNtuulQ/Mu
-          HoAvRu3mARc6nvZy9Sb+zTyHC6y5wdB5IZARs7N8WG3GR6/0ZaJHW34fxZmA765Q
-          UpHriDzsVOkG14r1zFDIfFRCpjEeezMPF3fuUgxgX5X0m/c2nJEgemQYUtArai7y
-          2yHPxa8L5i2Z6hya18iJBuGUW8qwU7TXmMmjNNQdpauc/UKmRRsyEqbVteEB9gIh
-          IXbdxs+4DZBRIaNNJelRS1y2Eybc28eTTfvJYLvLmJCa3b0yVIBqzNSutfvK/uOw
-          HApFFzJbNnxKWL8jIQhRLp2H2OrFjVi8mLZ/XXeSvCCOPM5jJtvN4pvxhZl13UXv
-          cXPetndW3QzH3wzyqSVpmiDYOaWKnQAZxL5ZLTwc/yrdAgMBAAE=
-          -----END PUBLIC KEY-----
-          P
           cat > audit.mjs <<'JS'
           import { createSign } from "node:crypto";
-          import { writeFileSync } from "node:fs";
-          const DAY = 864e5, ymd = (ms) => new Date(ms).toISOString().slice(0, 10);
-          const HOSTS = ["riftcompare.com","dexcompare.io","mtgcompare.app","opcompare.app","tcgprices.app","ygocompare.com","gundamcompare.com","lorcanacompare.com","cyberpunkcompare.com","wargamecompare.com","figurecompare.com","brickcompare.app","compareempire.com","camcompare.app","scentcompare.app","kaeyoung.com","fabcompare.app","swucompare.com","ripthebox.com","tcgreleasedates.com","dexcompare.app","pikacompare.com"];
+          const HOSTS = ["riftcompare.com","dexcompare.io","mtgcompare.app","opcompare.app","tcgprices.app","ygocompare.com","gundamcompare.com","lorcanacompare.com","cyberpunkcompare.com","wargamecompare.com","compareempire.com","camcompare.app"];
           const sa = JSON.parse(process.env.GSC_SA_KEY);
           const b64 = (b) => Buffer.from(b).toString("base64url");
           let tok, tokAt = 0;
@@ -58,72 +43,27 @@ jobs:
             return { error: "gave up" };
           }
           async function pool(items, n, f) { const out = []; let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) { const k = i++; out[k] = await f(items[k]); } })); return out; }
-          const UA = { "User-Agent": "CompareEmpire-indexing-audit" };
-          async function text(u) { try { const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(40e3) }); return r.ok ? await r.text() : ""; } catch { return ""; } }
-          async function sitemap(u, depth = 0) {
-            const t = await text(u); const locs = [...t.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map((m) => m[1].replace(/&amp;/g, "&"));
-            if (/<sitemapindex/.test(t) && depth < 2) return (await pool(locs, 3, (l) => sitemap(l, depth + 1))).flat();
-            return locs;
-          }
-          async function live(u) {
-            try {
-              const hops = []; let cur = u, r;
-              for (let i = 0; i < 6; i++) {
-                r = await fetch(cur, { headers: UA, redirect: "manual", signal: AbortSignal.timeout(40e3) });
-                hops.push(r.status); const l = r.headers.get("location"); if (r.status < 300 || r.status >= 400 || !l) break; cur = new URL(l, cur).href;
-              }
-              const t = await r.text();
-              const metas = [...t.matchAll(/<meta[^>]+name="(robots|googlebot)"[^>]*>/gi)].map((m) => `${m[1]}:${(m[0].match(/content="([^"]*)"/) || [])[1]}`);
-              return { hops, end: cur, robots: metas.join(" | "), xrobots: r.headers.get("x-robots-tag"), canon: (t.match(/<link[^>]+rel="canonical"[^>]*href="([^"]+)"/) || [])[1], title: (t.match(/<title[^>]*>([^<]*)/) || [])[1], kb: Math.round(t.length / 1024) };
-            } catch (e) { return { err: String(e.message) }; }
-          }
-          const props = ((await g("https://www.googleapis.com/webmasters/v3/sites")).siteEntry ?? []).map((s) => ({ p: s.siteUrl, l: s.permissionLevel }));
-          console.log("properties:", props.length);
-          const out = { props, sites: {} };
-          await pool(HOSTS, 7, async (h) => {
-            const t0 = Date.now();
-            const mine = props.filter((x) => x.p === `sc-domain:${h}` || x.p.replace("www.", "") === `https://${h}/`);
-            const S = (out.sites[h] = { mine, data: {} });
-            for (const { p } of mine) {
-              const base = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(p)}`;
-              const D = (S.data[p] = {});
-              D.sitemaps = (await g(`${base}/sitemaps`)).sitemap;
-              const range = { startDate: "2026-06-01", endDate: ymd(Date.now() - DAY), dataState: "all" };
-              D.daily = (await g(`${base}/searchAnalytics/query`, { ...range, dimensions: ["date"], rowLimit: 1000 })).rows?.map((r) => [r.keys[0], r.clicks, r.impressions, +r.position.toFixed(1)]);
-              D.rows = [];
-              for (let s = 0; s < 14; s++) {
-                const r = (await g(`${base}/searchAnalytics/query`, { ...range, startDate: "2026-09-15", dimensions: ["date", "page"], rowLimit: 25000, startRow: s * 25000 })).rows ?? [];
-                for (const x of r) D.rows.push([x.keys[0], x.keys[1], x.clicks, x.impressions, +x.position.toFixed(1)]);
-                if (r.length < 25000) break;
-              }
-            }
-            const main = mine.find((x) => x.p.startsWith("sc-domain")) ?? mine[0];
-            S.sitemapUrls = [...new Set((await sitemap(`https://${h === "camcompare.app" ? "www." + h : h}/sitemap.xml`)))];
-            // former winners: strongest pages of the 15 Sep - 5 Dec stretch, by their best seven days
-            const w = {};
-            for (const D of Object.values(S.data)) for (const [d, p, c, i] of D.rows) { const k = Math.floor(Date.parse(d) / DAY / 7); (w[p] ??= {}); (w[p][k] ??= [0, 0]); w[p][k][0] += c; w[p][k][1] += i; }
-            const best = Object.entries(w).map(([p, o]) => [p, Math.max(...Object.values(o).map(([c, i]) => c * 30 + i))]).sort((a, b) => b[1] - a[1]).slice(0, 160).map((x) => x[0]);
-            const sm = S.sitemapUrls, step = Math.max(1, sm.length / 170);
-            const sample = []; for (let i = 0; i < sm.length; i += step) sample.push(sm[Math.floor(i)]);
-            const urls = [...new Set([`https://${h}/`, ...best, ...sample])];
-            S.best = best; S.sample = sample; S.inspect = {}; S.live = {};
-            await Promise.all([
-              main && pool(urls, 9, async (u) => { const j = await g("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", { inspectionUrl: u, siteUrl: main.p }); const x = j.inspectionResult?.indexStatusResult; S.inspect[u] = x ? { v: x.verdict, c: x.coverageState, r: x.robotsTxtState, i: x.indexingState, f: x.pageFetchState, t: x.lastCrawlTime, gc: x.googleCanonical, uc: x.userCanonical } : j; }),
-              pool(urls, 3, async (u) => { S.live[u] = await live(u); }),
-            ]);
-            console.log(h, mine.length, "props", sm.length, "sitemap urls", urls.length, "checked", Math.round((Date.now() - t0) / 1000) + "s");
-            writeFileSync("out.json", JSON.stringify(out));
+          const list = await g("https://www.googleapis.com/webmasters/v3/sites");
+          const props = (list.siteEntry ?? []).map((e) => e.siteUrl);
+          await pool(HOSTS, 6, async (h) => {
+            const out = [`\n=== ${h}`];
+            const prop = props.find((p) => p === `sc-domain:${h}`) ?? props.find((p) => p === `https://${h}/`);
+            if (!prop) return console.log(`${out[0]} no property`);
+            const sa_ = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(prop)}/searchAnalytics/query`;
+            const d = await g(sa_, { startDate: "2026-10-20", endDate: "2026-12-21", dimensions: ["date"], rowLimit: 100 });
+            out.push("daily impressions/clicks: " + (d.rows ?? []).map((r) => `${r.keys[0].slice(5)}:${r.impressions}/${r.clicks}`).join(" "));
+            const top = await g(sa_, { startDate: "2026-10-20", endDate: "2026-11-24", dimensions: ["page"], rowLimit: 40 });
+            const pages = (top.rows ?? []).sort((a, b) => b.impressions - a.impressions).slice(0, 40).map((r) => r.keys[0]);
+            const rows = await pool(pages, 5, async (u) => {
+              const j = await g("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", { inspectionUrl: u, siteUrl: prop });
+              const s = j.inspectionResult?.indexStatusResult ?? {};
+              const live = await fetch(u, { redirect: "manual", signal: AbortSignal.timeout(20e3) }).then(async (r) => `${r.status}${r.status === 200 && /<meta name="(robots|googlebot)" content="[^"]*noindex/i.test(await r.text()) ? " noindex" : ""}${/noindex/i.test(r.headers.get("x-robots-tag") ?? "") ? " header-noindex" : ""}${r.headers.get("location") ? " to " + r.headers.get("location").replace(/^https?:\/\/[^/]+/, "") : ""}`).catch(() => "no answer");
+              return { u, state: j.error ? `error ${j.error}` : s.coverageState, crawl: s.lastCrawlTime?.slice(0, 10) ?? "-", live };
+            });
+            const n = {}; for (const r of rows) { const k = `${r.state} | live ${r.live.split(" to ")[0]}`; n[k] = (n[k] ?? 0) + 1; }
+            out.push("our 40 most shown pages of 20 Oct-24 Nov, today:"); for (const [k, v] of Object.entries(n).sort((a, b) => b[1] - a[1])) out.push(`  ${v}  ${k}`);
+            for (const r of rows) out.push(`    ${r.u.replace(/^https?:\/\//, "").slice(0, 80)} | ${r.state} | crawled ${r.crawl} | ${r.live.slice(0, 90)}`);
+            console.log(out.join("\n"));
           });
           JS
-          timeout 55m node audit.mjs || true
-          gzip -9 out.json
-          openssl rand -hex 32 > k
-          openssl enc -aes-256-cbc -pbkdf2 -in out.json.gz -out out.enc -pass file:k
-          openssl pkeyutl -encrypt -pubin -inkey pub.pem -in k -out k.enc
-      - uses: actions/upload-artifact@v4
-        with:
-          name: audit
-          path: |
-            out.enc
-            k.enc
-          retention-days: 1
+          node audit.mjs
