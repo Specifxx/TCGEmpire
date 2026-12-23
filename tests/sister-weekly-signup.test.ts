@@ -93,7 +93,7 @@ test("the Monday report's sign-up lines are counts only", () => {
 
 test("the confirm page ASKS for the weekly email with one button; it never subscribes by itself", () => {
   const src = readFileSync("src/app/api/sister-alerts/confirm/route.ts", "utf8");
-  assert.match(src, /action="\/api\/sister-alerts\/manage"/);
+  assert.match(src, /action="manage"/, "relative: the page is served at each site's own address too (tests/sister-no-rift-branding.test.ts)");
   assert.match(src, /hidden\("weekly", site\.key\)/);
   assert.doesNotMatch(src, /sisterDigest\.(create|upsert)/, "only the manage route's POST, after the click, subscribes");
 });
