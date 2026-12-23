@@ -30246,3 +30246,13 @@ convert to any money as none will be buying at this time", "We want to leverage 
 - Copy says only what is true: Boxing Day sales, our own prices today, TCGplayer's standing offer. No invented discount.
 - Undo: `if (d >= 24 && d <= 26)` back to `d === 26`, `OFFER_BAR_PHASES` back to the three sale days, the Christmas window back to
   26 December. Pinned by `tests/offer-calendar.test.ts` and the season tests.
+
+## 2026-12-23: The weekly AI test also asks which box to buy, in four countries' words
+
+The weekly test of how often AI assistants name our sites (`scripts/aeo-questions.json`, Mondays) grows from 107 to 115 questions: "best Pokemon
+booster box to buy" and "best MTG booster box to buy", each also worded for the UK, Australia and Canada.
+
+- **Why:** DexCompare got pages that answer exactly this question on 23 December, one copy per country, and MTG Compare's follow; no question measured
+  them. About four fifths of the visitors DexCompare lost this month are outside America (visitors a day, 9 to 11 December against 22 December: Britain
+  84 to 34, Canada 101 to 67, Australia 40 to 20, America 249 to 220), and only 3 of the 27 Pokémon and Magic questions named a country.
+- **Read the eight apart** when comparing with the baseline of 0 cited out of 107 on 18 December: a change in the total may only be the longer list.
