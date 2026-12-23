@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-22T16:36:00.014Z",
+ "generatedAt": "2026-12-23T01:06:21.925Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -442,9 +442,9 @@
    "currency": "GBP",
    "store": "Topaz Cards",
    "image": "https://static1.squarespace.com/static/68dadc42bea8106d8005c8d1/68dadf39d876c342feea6c5c/69bfc85857b74522852cc5f8/1793889822673/",
-   "refCents": 3150,
+   "refCents": 3499,
    "refLabel": "median store price",
-   "savingPct": 37
+   "savingPct": 43
   },
   {
    "kind": "deal",
@@ -550,9 +550,9 @@
    "currency": "USD",
    "store": "DK's Cards",
    "image": "https://cdn.shopify.com/s/files/1/1023/1857/1813/files/635366-disc-16e15917-sf8d860ef7d-u1000.jpg?v=1795654455",
-   "refCents": 873,
+   "refCents": 895,
    "refLabel": "median store price",
-   "savingPct": 43
+   "savingPct": 44
   },
   {
    "kind": "deal",
@@ -592,7 +592,7 @@
    "currency": "USD",
    "store": "Triad Cards and Gaming",
    "image": "https://cdn.shopify.com/s/files/1/0713/8007/4695/files/653154_in_1000x1000_aa30a575-6cf8-4a9b-8e9d-09e83a951f2b.jpg?v=1782501582",
-   "refCents": 4999,
+   "refCents": 4995,
    "refLabel": "median store price",
    "savingPct": 40
   },
@@ -606,9 +606,9 @@
    "currency": "USD",
    "store": "JWW Sports Cards & Gaming",
    "image": "https://cdn.shopify.com/s/files/1/0711/3811/5887/files/678155_in_1000x1000_dbeb2b99-ae06-4969-91cc-0f14f9915107.jpg?v=1776089236",
-   "refCents": 3099,
+   "refCents": 3100,
    "refLabel": "median store price",
-   "savingPct": 35
+   "savingPct": 36
   }
  ]
 }
