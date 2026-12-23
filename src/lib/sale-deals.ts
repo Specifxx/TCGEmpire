@@ -1,11 +1,15 @@
-// The Black Friday / Cyber Monday pages' ONE deal list (owner's review of DexCompare's Black Friday page, 2026-11-24, applied to
-// every site: deals above the fold, one list with a toggle, a discount badge on every row, filters and sort, per-row freshness, a
-// sparkline). It merges the lists the page had, in the visitor's market: "furthest under their own 30-day price"
-// (lib/real-drops.ts) and the sealed deals under the other stores' median or the MSRP (lib/black-friday.ts sealedDeals). Each row carries ONE offer (the cheapest a shopper can order now), and both of its
-// discounts are measured against that same price, so a product never shows two prices; the toggle picks which basis ranks and
-// badges the list. Pure and browser-safe: the loader is lib/sale-deals-data.ts, the list components/SaleDeals.tsx.
+// The sale pages' ONE deal list: /black-friday and /cyber-monday (owner's review of DexCompare's Black Friday page, 2026-11-24, applied
+// to every site: deals above the fold, one list with a toggle, a discount badge on every row, filters and sort, per-row freshness, a
+// sparkline) and, since 2026-12-23, /boxing-day, /january-sales and /lunar-new-year. It merges, in the visitor's market, the products
+// furthest under their own 30-day price (lib/real-drops.ts) and the sealed deals under the other stores' median or the MSRP
+// (lib/black-friday.ts sealedDeals). Each row carries ONE offer (the cheapest a shopper can order now), and all of its discounts are
+// measured against that same price, so a product never shows two prices; the toggle picks which one ranks and badges the list.
+// Pure and browser-safe: the loader is lib/sale-deals-data.ts, the list components/SaleDeals.tsx.
 
+/** What a saving is measured against. */
 export type SaleBasis = "typical" | "median" | "msrp";
+/** The toggle: every deal once, or only the deals measured one way. */
+export type SaleView = "all" | SaleBasis;
 
 export interface SaleDealRow {
   slug: string;
@@ -28,7 +32,11 @@ export interface SaleDealRow {
   typical: { pct: number; cents: number; lowest: boolean; sinceDay: string } | null;
   /** The last 30 recorded days' cheapest in-stock price, oldest first (null: nothing in stock that day). */
   spark: (number | null)[];
+  /** Its place in "All deals": the deal the page's first sentence names, then boxes, bundles, cases, the rest (lib/sale-deals-data.ts). */
+  place: number;
 }
+
+type Savings = Pick<SaleDealRow, SaleBasis>;
 
 export const PRICE_BANDS = [
   { key: "u50", label: "Under 50", min: 0, max: 5000 },
@@ -38,30 +46,38 @@ export const PRICE_BANDS = [
 ] as const;
 export type PriceBand = (typeof PRICE_BANDS)[number]["key"];
 
-export type SaleSort = "pct" | "price";
+export type SaleSort = "boxes" | "pct" | "price";
 export type SaleStock = "all" | "now" | "pre";
 
 export interface SaleFilters {
-  basis: SaleBasis;
+  basis: SaleView;
   type: string; // "" = every type
   band: PriceBand | "";
   stock: SaleStock;
   sort: SaleSort;
 }
 
-export const DEFAULT_FILTERS: SaleFilters = { basis: "typical", type: "", band: "", stock: "all", sort: "pct" };
+export const DEFAULT_FILTERS: SaleFilters = { basis: "all", type: "", band: "", stock: "all", sort: "boxes" };
 
-/** A row's discount on the chosen basis, or null when it has none there. */
-export function pctOn(row: SaleDealRow, basis: SaleBasis): number | null {
-  return row[basis]?.pct ?? null;
+/** The order a view opens in: every deal with the boxes people look for on top, one way of measuring by its biggest saving. */
+export function sortOf(view: SaleView): SaleSort {
+  return view === "all" ? "boxes" : "pct";
 }
 
-/** The reference price on the chosen basis (struck through beside today's price), or null. */
-export function refCents(row: SaleDealRow, basis: SaleBasis): number | null {
-  return row[basis]?.cents ?? null;
+/** The saving a row shows in a view, or null when it has none there. "All deals" shows the one the page's first sentence would say
+ *  (lib/deal-line.ts): under the other stores, else under the MSRP, else under its own last 30 days. */
+export function basisOn(row: Savings, view: SaleView): SaleBasis | null {
+  if (view !== "all") return row[view] ? view : null;
+  return (["median", "msrp", "typical"] as const).find((b) => row[b]) ?? null;
 }
 
-/** The rows the filters keep, in the chosen order. A row without a discount on the chosen basis is left out. */
+/** A row's discount in a view, or null when it has none there. */
+export function pctOn(row: Savings, view: SaleView): number | null {
+  const basis = basisOn(row, view);
+  return basis && row[basis]!.pct;
+}
+
+/** The rows the filters keep, in the chosen order. A row without a discount in the chosen view is left out. */
 export function applyFilters(rows: readonly SaleDealRow[], f: SaleFilters): SaleDealRow[] {
   const band = PRICE_BANDS.find((b) => b.key === f.band);
   const kept = rows.filter((r) => {
@@ -74,13 +90,14 @@ export function applyFilters(rows: readonly SaleDealRow[], f: SaleFilters): Sale
   });
   const byPct = (a: SaleDealRow, b: SaleDealRow) => (pctOn(b, f.basis) ?? 0) - (pctOn(a, f.basis) ?? 0) || a.priceCents - b.priceCents || a.name.localeCompare(b.name);
   if (f.sort === "price") return kept.sort((a, b) => a.priceCents - b.priceCents || byPct(a, b));
+  if (f.sort === "boxes") return kept.sort((a, b) => a.place - b.place);
   return kept.sort(byPct);
 }
 
-/** Product types present among the rows with a discount on `basis`, most common first. */
-export function typesOf(rows: readonly SaleDealRow[], basis: SaleBasis): string[] {
+/** Product types present among the rows with a discount in a view, most common first. */
+export function typesOf(rows: readonly SaleDealRow[], view: SaleView): string[] {
   const n = new Map<string, number>();
-  for (const r of rows) if (pctOn(r, basis) != null) n.set(r.productType, (n.get(r.productType) ?? 0) + 1);
+  for (const r of rows) if (pctOn(r, view) != null) n.set(r.productType, (n.get(r.productType) ?? 0) + 1);
   return [...n.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([t]) => t);
 }
 

@@ -11,18 +11,25 @@ import { SETS } from "./constants";
 import { COUNTRIES, type Country } from "./country";
 import { formatMoney } from "./format";
 import { isAdMarketRow, isStoreRow, lastChecked } from "./sealed-answer";
+import type { SealedGroup } from "./sealed-import";
 import { offerStock, rankOffers } from "./sealed-offers";
 
 const BACKED = 1.2;
 const TYPES = ["Booster Box", "Bundle", "Booster Case"];
+const RELEASED = new Map(SETS.map((s) => [s.code, s.releasedOn ?? ""]));
 
-/** "Top Riftbound deal in US stores on 22 Dec 2026: Radiance Booster Box, US$84.95 at Galactic Toys, 23% under the median store." */
-export function topDealLine(deals: readonly SealedDeal[], country: Country, now: number = Date.now()): string | null {
+/** Booster boxes, then bundles, then cases, then everything else; the newest set first in each. The sale pages' list keeps this order too. */
+export function boxesFirst(a: Pick<SealedGroup, "productType" | "setCode">, b: Pick<SealedGroup, "productType" | "setCode">): number {
+  const type = (t: string) => (TYPES.includes(t) ? TYPES.indexOf(t) : TYPES.length);
+  const released = (code: string | null) => RELEASED.get(code ?? "") ?? "";
+  return type(a.productType) - type(b.productType) || released(b.setCode).localeCompare(released(a.setCode));
+}
+
+/** The deal a sale page's first sentence names, with the sentence: "Top Riftbound deal in US stores on 22 Dec 2026: Radiance Booster
+ *  Box, US$84.95 at Galactic Toys, 23% under the median store." */
+export function topDeal(deals: readonly SealedDeal[], country: Country, now: number = Date.now()): { groupKey: string; line: string } | null {
   const { adjective, currency } = COUNTRIES[country];
-  const out = new Map(SETS.map((s) => [s.code, s.releasedOn ?? ""]));
-  const type = (d: SealedDeal) => (TYPES.includes(d.group.productType) ? TYPES.indexOf(d.group.productType) : TYPES.length);
-  const released = (d: SealedDeal) => out.get(d.group.setCode ?? "") ?? "";
-  for (const d of [...deals].sort((a, b) => type(a) - type(b) || released(b).localeCompare(released(a)))) {
+  for (const d of [...deals].sort((a, b) => boxesFirst(a.group, b.group))) {
     const open = rankOffers(d.group.listings.filter((l) => !isAdMarketRow(l.retailer) && offerStock(l, now) === "open"), now);
     const best = open[0];
     const day = best && isStoreRow(best.retailer) ? lastChecked([best], now) : null;
@@ -32,7 +39,12 @@ export function topDealLine(deals: readonly SealedDeal[], country: Country, now:
     // The same words as the deal's own tile.
     const off =
       d.underMedianPct != null && d.underMedianPct >= UNDER_MEDIAN_PCT ? `${d.underMedianPct}% under the median store` : `${d.underMsrpPct}% under MSRP`;
-    return `Top Riftbound deal in ${adjective} stores on ${day}: ${d.group.name}, ${formatMoney(best.priceCents, currency)} at ${best.retailerName}, ${off}.`;
+    const line = `Top Riftbound deal in ${adjective} stores on ${day}: ${d.group.name}, ${formatMoney(best.priceCents, currency)} at ${best.retailerName}, ${off}.`;
+    return { groupKey: d.group.groupKey, line };
   }
   return null;
+}
+
+export function topDealLine(deals: readonly SealedDeal[], country: Country, now: number = Date.now()): string | null {
+  return topDeal(deals, country, now)?.line ?? null;
 }

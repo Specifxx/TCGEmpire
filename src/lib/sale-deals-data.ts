@@ -1,4 +1,4 @@
-// The loader behind the Black Friday / Cyber Monday pages' one deal list (lib/sale-deals.ts). Candidates are the products the two
+// The loader behind the sale pages' one deal list (lib/sale-deals.ts). Candidates are the products the two
 // old lists drew on, in the visitor's market: the groups furthest under their own 30-day typical price (components/RealDrops.tsx
 // realDropRows, from the history files bundled with the release) and the sealed deals under the other stores or the MSRP
 // (lib/black-friday.ts sealedDeals, after the page's live stock re-check). Each row uses ONE offer, the cheapest open store
@@ -6,9 +6,10 @@
 import { affiliateUrl, ebaySealedQuery, ebaySearchUrl } from "@/lib/affiliate";
 import { MIN_STORES, UNDER_MEDIAN_PCT, UNDER_MSRP_PCT, type SealedDeal } from "@/lib/black-friday";
 import type { Country } from "@/lib/country";
+import { boxesFirst, topDeal } from "@/lib/deal-line";
 import { sealedHistoryRows } from "@/lib/price-history-store";
 import { DROPS_WINDOW_DAYS, realDrop } from "@/lib/real-drops";
-import type { SaleDealRow } from "@/lib/sale-deals";
+import { pctOn, type SaleDealRow } from "@/lib/sale-deals";
 import type { SealedGroup } from "@/lib/sealed-import";
 import { headlineOffer, offerStock } from "@/lib/sealed-offers";
 import { sealedSlug } from "@/lib/sealed-slug";
@@ -46,7 +47,7 @@ export function saleDealRows(
   // The live-checked deal groups replace their unchecked copies (a store sold out since the import is closed there).
   const pick = new Map<string, SealedGroup>(groups.map((g) => [g.groupKey, g]));
   for (const d of deals) pick.set(d.group.groupKey, d.group);
-  const out: SaleDealRow[] = [];
+  const out: { g: SealedGroup; row: Omit<SaleDealRow, "place"> }[] = [];
   for (const g of pick.values()) {
     const stores = g.listings.filter((l) => !isEbay(l.retailer));
     const offer = headlineOffer(stores, now.getTime());
@@ -66,31 +67,41 @@ export function saleDealRows(
     const spark: (number | null)[] = [];
     for (let i = DROPS_WINDOW_DAYS; i >= 1; i--) spark.push(byDay.get(new Date(now.getTime() - i * 86_400_000).toISOString().slice(0, 10)) ?? null);
     out.push({
-      slug: sealedSlug(g.groupKey),
-      name: g.name,
-      productType: g.productType,
-      imageUrl: g.imageUrl,
-      preorder: false,
-      priceCents: price,
-      storeName: offer.retailerName,
-      buyHref: affiliateUrl(offer.url, offer.retailer, page),
-      retailer: offer.retailer,
-      ebayHref: ebaySearchUrl(country, ebaySealedQuery(g.name, g.productType), `${source}-list`),
-      checkedAt: offer.lastSeen,
-      typical,
-      median: medianOff,
-      msrp,
-      spark,
+      g,
+      row: {
+        slug: sealedSlug(g.groupKey),
+        name: g.name,
+        productType: g.productType,
+        imageUrl: g.imageUrl,
+        preorder: false,
+        priceCents: price,
+        storeName: offer.retailerName,
+        buyHref: affiliateUrl(offer.url, offer.retailer, page),
+        retailer: offer.retailer,
+        ebayHref: ebaySearchUrl(country, ebaySealedQuery(g.name, g.productType), `${source}-list`),
+        checkedAt: offer.lastSeen,
+        typical,
+        median: medianOff,
+        msrp,
+        spark,
+      },
     });
   }
   // The strongest 48 per basis ship to the browser (DexCompare's list reads 48 + 36), so the page stays light.
   const keep = new Set<string>();
   for (const b of ["typical", "median", "msrp"] as const) {
     out
+      .map((r) => r.row)
       .filter((r) => r[b])
       .sort((x, y) => y[b]!.pct - x[b]!.pct || x.priceCents - y.priceCents)
       .slice(0, 48)
       .forEach((r) => keep.add(r.slug));
   }
-  return out.filter((r) => keep.has(r.slug));
+  // "All deals" opens with the deal the page's first sentence names, then keeps the order that sentence is picked in.
+  const named = topDeal(deals.filter((d) => keep.has(sealedSlug(d.group.groupKey))), country, now.getTime())?.groupKey;
+  const lead = (g: SealedGroup) => (g.groupKey === named ? 0 : 1);
+  return out
+    .filter((r) => keep.has(r.row.slug))
+    .sort((a, b) => lead(a.g) - lead(b.g) || boxesFirst(a.g, b.g) || (pctOn(b.row, "all") ?? 0) - (pctOn(a.row, "all") ?? 0) || a.row.priceCents - b.row.priceCents)
+    .map(({ row }, place) => ({ ...row, place }));
 }

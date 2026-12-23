@@ -3,9 +3,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { sealedDeals } from "../src/lib/black-friday";
 import { COUNTRIES, type Country } from "../src/lib/country";
-import { topDealLine } from "../src/lib/deal-line";
+import { topDeal, topDealLine } from "../src/lib/deal-line";
 import { gradedAnswer, type GradedGuideRow } from "../src/lib/graded-guide";
 import { computeMarket, type MarketRow } from "../src/lib/market-rows";
+import { saleDealRows } from "../src/lib/sale-deals-data";
 import type { SealedGroup } from "../src/lib/sealed-import";
 import { pickWanted, wantedCardLine } from "../src/lib/wanted-card-line";
 
@@ -72,6 +73,25 @@ test("a sale page names the box people look for, not the widest gap", () => {
   assert.equal(deals[0].group.name, "Origins Champion Deck", "the widest gap comes first in the list");
   const line = topDealLine(deals, "US", NOW);
   assert.match(line ?? "", /^Top Riftbound deal in US stores on 22 Dec 2026: Radiance Booster Box, US\$84\.95 at Galactic Toys, \d+% under the median store\.$/);
+});
+
+test("the sale list opens with the deal the first sentence names, then boxes, newest set first", () => {
+  const four = (name: string, type: string, set: string, prices: number[]) => group(name, type, set, prices.map((p, i) => row(`shop${i}`, p)));
+  const groups = [
+    four("Origins Champion Deck", "Champion Deck", "OGN", [2000, 2300, 4400, 4500]),
+    four("Origins Bundle", "Bundle", "OGN", [2000, 2100, 4000, 4100]),
+    four("Origins Booster Box", "Booster Box", "OGN", [9000, 9900, 12000, 12500]),
+    four("Vendetta Booster Box", "Booster Box", "VEN", [8495, 8999, 11500, 11900]),
+    // The newest box of all, but no second store comes near its price, so no sentence names it and it stands after the one that is.
+    four("Radiance Booster Box", "Booster Box", "RAD", [7900, 9900, 11500, 11900]),
+    four("Origins Booster Pack", "Booster Pack", "OGN", [499, 499, 500, 505]),
+  ];
+  const deals = sealedDeals(groups, NOW);
+  assert.equal(topDeal(deals, "US", NOW)?.groupKey, "Vendetta Booster Box");
+  const rows = saleDealRows(groups, deals, "US", "/boxing-day", "boxing-day", new Date(NOW));
+  assert.deepEqual(rows.map((r) => r.name), ["Vendetta Booster Box", "Radiance Booster Box", "Origins Booster Box", "Origins Bundle", "Origins Champion Deck"]);
+  assert.deepEqual(rows.map((r) => r.place), [0, 1, 2, 3, 4]);
+  assert.deepEqual([rows[0].storeName, rows[0].priceCents, rows[0].median?.pct], ["shop0", 8495, 17]);
 });
 
 test("a deal nobody can trust is never the first sentence", () => {

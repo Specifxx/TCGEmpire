@@ -1,3 +1,4 @@
+import { MIN_DROP_PCT } from "./real-drops";
 import type { SealedGroup } from "./sealed-import";
 import { offerStock } from "./sealed-offers";
 
@@ -36,6 +37,12 @@ export const UNDER_MEDIAN_PCT = 10;
 /** …among at least this many open stores, or the cheapest at least this far under MSRP. */
 export const MIN_STORES = 3;
 export const UNDER_MSRP_PCT = 5;
+
+/** Every sale page's answer to "How does this page pick a deal?": the two rules above, and the 30-day one of lib/real-drops.ts. */
+export const HOW_PICKED =
+  `A product is listed when its cheapest in-stock store price is at least ${UNDER_MEDIAN_PCT}% under the median of the stores that have it in stock (with at least three stores), ` +
+  `at least ${UNDER_MSRP_PCT}% under its list price (MSRP), which is published for the US and the UK only, or at least ${MIN_DROP_PCT}% under its own typical price of the last 30 days. ` +
+  "Booster boxes come first, then bundles, cases and the rest, the newest set first in each. eBay sellers are never counted as a store or a deal.";
 
 export interface SealedDeal {
   group: SealedGroup;

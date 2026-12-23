@@ -7,16 +7,15 @@ import { getCountry, getDisplayCurrency } from "@/lib/get-country";
 import { COUNTRIES } from "@/lib/country";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { HubFaq } from "@/components/HubFaq";
-import { PreorderPriceTable } from "@/components/PreorderPriceTable";
 import { EbaySearchPanel } from "@/components/EbaySearchPanel";
-import { formatMoney } from "@/lib/format";
 import { affiliateUrl, ebayLabel, ebaySealedQuery, ebaySearchUrl } from "@/lib/affiliate";
 import { faqPage, ldJson, webPage } from "@/lib/jsonld";
 import { pageAlternates, siteOpenGraph } from "@/lib/seo";
-import { blackFriday, cyberMonday, sealedDeals, UNDER_MEDIAN_PCT, UNDER_MSRP_PCT } from "@/lib/black-friday";
+import { blackFriday, cyberMonday, HOW_PICKED, sealedDeals } from "@/lib/black-friday";
 import { FamilyDeals } from "@/components/FamilyDeals";
 import { SalePriceWatch } from "@/components/SalePriceWatch";
 import { SaleDeals } from "@/components/SaleDeals";
+import { SaleHowWeCalculate } from "@/components/SaleHowWeCalculate";
 import { SaleNav } from "@/components/SaleNav";
 import { TELEGRAM_URL } from "@/components/DiscordCta";
 import { topDealLine } from "@/lib/deal-line";
@@ -66,7 +65,7 @@ function faqs(bf: string, cm: string, event: SaleEvent) {
     },
     {
       q: "How does this page pick a deal?",
-      a: `A product is listed when its cheapest in-stock store price is at least ${UNDER_MEDIAN_PCT}% under the median of the stores that have it in stock (with at least three stores), or at least ${UNDER_MSRP_PCT}% under its list price (MSRP), which is published for the US and the UK only. Biggest saving first. eBay sellers are never counted as a store or a deal.`,
+      a: HOW_PICKED,
     },
     {
       q: "How often are the prices updated?",
@@ -160,10 +159,10 @@ export async function HolidaySalePage({ event }: { event: SaleEvent }) {
         <h1 className="font-display text-2xl font-extrabold text-white sm:text-4xl">Riftbound {name} deals</h1>
         <p className="mt-2 text-sm leading-relaxed text-slate-300">
           {topDeal && <>{topDeal} </>}
-          {rows.length ? `${rows.length} deals in ${info.adjective} stores today, up to ${best}% off` : `Sealed Riftbound in ${info.adjective} stores`}, in {currency}, re-read every day.{" "}
+          {rows.length ? `${rows.length} deals in ${info.adjective} stores today, up to ${best}% off` : `Sealed Riftbound in ${info.adjective} stores`}, in {currency}.{" "}
           <a href="#how-we-calculate" className="text-brand-400 hover:underline">How we calculate</a>
         </p>
-        <p className="mt-1 text-xs text-slate-500">Store buttons and eBay links are paid links: we may earn a commission, at no cost to you.</p>
+        <p className="mt-1 text-xs text-slate-500">Paid links: we may earn a commission, at no cost to you.</p>
       </header>
 
       <div className="mt-4">
@@ -228,17 +227,7 @@ export async function HolidaySalePage({ event }: { event: SaleEvent }) {
       <TcgplayerSaleBlock name={event === "black-friday" ? "Black Friday" : "Cyber Monday"} country={country} pageType={event.replace(/-/g, "_")} path={PATH} />
       </div>
 
-      <section id="how-we-calculate" className="card-surface mt-8 scroll-mt-header p-4 text-sm leading-relaxed text-slate-300">
-        <h2 className="font-display text-lg font-bold text-white">How we calculate</h2>
-        <p className="mt-2">
-          Each deal row is the cheapest open store listing in your market (never eBay; the likely deals are re-checked at the store every few hours), and every
-          saving is measured against that one price. &ldquo;Biggest price drops&rdquo; compares it with the product&rsquo;s own 30-day typical price: the median of
-          its cheapest in-stock price on each of the last 30 days we recorded (two weeks of records at least; a day far under the rest is left out as a wrong
-          listing). &ldquo;Under other stores today&rdquo; is at least {UNDER_MEDIAN_PCT}% under the median of three or more stores; &ldquo;Under MSRP&rdquo; at
-          least {UNDER_MSRP_PCT}% under its MSRP. No &ldquo;was&rdquo; prices: only what stores ask now.
-        </p>
-        <p className="mt-2">A row whose store we last read more than 12 hours ago says so. Prices exclude postage; check the store&rsquo;s checkout before you compare two close prices.</p>
-      </section>
+      <SaleHowWeCalculate />
 
       <div className="mt-8 flex flex-wrap gap-2 text-sm">
         <Link href="/sealed" className="btn-ghost">All sealed prices</Link>
