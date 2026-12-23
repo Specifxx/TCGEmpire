@@ -844,8 +844,10 @@ export function middleShopPrice(rows: readonly { retailer: string; priceCents: n
 // market's shops ask for the single deck, the displays under the same words 3.8 times and up. TCGplayer files by product, so its rows are
 // not judged, and neither is a title that states a count ("4CT", "Display of 4").
 const DECK_DISPLAY_WORDS = /\bdecks?\s+display\b/i;
-const STATES_A_COUNT = /\b(?:[2-9]|1\d)\b|\b\d+\s*(?:ct|x|un|pcs?|decks?)\b|\bx\s*\d|\b(?:two|three|four|six)\b/i;
+const STATES_A_COUNT = /\b(?:x\s*|(?:display|case|set|box)\s+of\s+)(?:[2-9]|1\d)\b|\b(?:[2-9]|1\d)[\s-]*(?:x|ct|counts?|un|units?|pcs?|pieces?|decks?)\b|\(\s*(?:[2-9]|1\d)\b|\b(?:two|three|four|six)\b/i;
 const DISPLAY_SUFFIX = " Display";
+// cardhub's price for what it does not sell yet: A$9,999.00, sold out (16 rows on 23 Dec 2026).
+const PLACEHOLDER_CENTS = 999900;
 
 /** Is a deck display's row priced as one deck? `deckMiddleCents` is the market's middle shop price for the single deck, null under three shops. Pure. */
 export function oneDeckAsDisplay(
@@ -853,7 +855,47 @@ export function oneDeckAsDisplay(
   deckMiddleCents: number | null,
 ): boolean {
   if (deckMiddleCents == null || r.retailer === "tcgplayer" || !/\bDecks?\b.* Display$/.test(r.productType)) return false;
-  return DECK_DISPLAY_WORDS.test(r.title) && !STATES_A_COUNT.test(r.title) && r.priceCents < deckMiddleCents * 1.5;
+  return DECK_DISPLAY_WORDS.test(r.title) && !STATES_A_COUNT.test(r.title) && r.priceCents < deckMiddleCents * 2;
+}
+
+type DeckRow = { id: string; title: string; retailer: string; productType: string; groupKey: string; country: string; priceCents: number; inStock: boolean };
+
+/** What to do with the deck display rows that are one deck: a shop's goes to the single deck's page when the shop has no row there, any other
+ *  goes. A sold-out placeholder goes too: once the one-deck rows have left, it would be the price eBay's listings are held against. Pure. */
+export function planDeckDisplays<T extends DeckRow>(rows: readonly T[]): { drop: string[]; refile: T[] } {
+  const shopRows = new Map<string, T[]>();
+  for (const r of rows) {
+    if (r.retailer.startsWith("ebay")) continue;
+    const k = `${r.country}|${r.groupKey}`;
+    shopRows.set(k, [...(shopRows.get(k) ?? []), r]);
+  }
+  const drop: string[] = [];
+  const refile: T[] = [];
+  for (const r of rows) {
+    if (r.retailer !== "tcgplayer" && r.priceCents === PLACEHOLDER_CENTS && !r.inStock) {
+      drop.push(r.id);
+      continue;
+    }
+    if (!r.groupKey.endsWith(DISPLAY_SUFFIX)) continue;
+    const decks = shopRows.get(`${r.country}|${r.groupKey.slice(0, -DISPLAY_SUFFIX.length)}`) ?? [];
+    if (!oneDeckAsDisplay(r, middleShopPrice(decks))) continue;
+    if (r.retailer.startsWith("ebay") || decks.some((d) => d.retailer === r.retailer)) drop.push(r.id);
+    else refile.push({ ...r, groupKey: r.groupKey.slice(0, -DISPLAY_SUFFIX.length), productType: r.productType.slice(0, -DISPLAY_SUFFIX.length) });
+  }
+  return { drop, refile };
+}
+
+/** Applies planDeckDisplays to the stored rows. Before the eBay pass, so eBay's listings are held against real displays, and in the clean-up. */
+async function fileDeckDisplays(): Promise<number> {
+  const { drop, refile } = planDeckDisplays(
+    await prisma.sealedListing.findMany({
+      select: { id: true, title: true, retailer: true, productType: true, groupKey: true, country: true, priceCents: true, inStock: true },
+    }),
+  );
+  if (drop.length) await prisma.sealedListing.deleteMany({ where: { id: { in: drop } } });
+  for (const r of refile) await prisma.sealedListing.update({ where: { id: r.id }, data: { groupKey: r.groupKey, productType: r.productType }, select: { id: true } });
+  if (drop.length || refile.length) console.log(`Sealed deck displays: ${refile.length} filed as the single deck, ${drop.length} left out.`);
+  return drop.length;
 }
 
 const SET_NAME_CASE = /\b(?:origins|spirit\s*forged|unleashed|vendetta|radiance|legacy|reckoning)\s+case\b/;
@@ -1194,6 +1236,7 @@ export async function importSealed(): Promise<number> {
 
   count += await importProductPageStores();
   count += await importFeedStores();
+  await fileDeckDisplays();
 
   // eBay sealed prices per market (best-effort; skips when rate-limited).
   //
@@ -1700,8 +1743,9 @@ async function recordUnknownSets(acc: Map<string, UnknownSet>): Promise<void> {
 // Delete stored sealed rows whose title should now be excluded — independent of
 // scraping, so stale data gets cleaned even when a store didn't refresh.
 export async function cleanupStaleSealed(): Promise<number> {
+  const displays = await fileDeckDisplays();
   const rows = await prisma.sealedListing.findMany({
-    select: { id: true, title: true, retailer: true, productType: true, groupKey: true, setCode: true, country: true, priceCents: true, inStock: true },
+    select: { id: true, title: true, retailer: true, productType: true, groupKey: true, setCode: true, country: true, priceCents: true },
   });
   // Trusted reference per market+product: the cheapest NON-eBay (store/TCGplayer) price.
   const trusted = new Map<string, number>();
@@ -1711,14 +1755,6 @@ export async function cleanupStaleSealed(): Promise<number> {
     const cur = trusted.get(k);
     if (cur == null || r.priceCents < cur) trusted.set(k, r.priceCents);
   }
-  // The middle shop price of the single deck behind each deck display (oneDeckAsDisplay).
-  const byGroup = new Map<string, typeof rows>();
-  for (const r of rows) if (!r.retailer.startsWith("ebay")) {
-    const k = `${r.country}|${r.groupKey}`;
-    byGroup.set(k, [...(byGroup.get(k) ?? []), r]);
-  }
-  const deckMiddle = (r: { country: string; groupKey: string }) =>
-    r.groupKey.endsWith(DISPLAY_SUFFIX) ? middleShopPrice(byGroup.get(`${r.country}|${r.groupKey.slice(0, -DISPLAY_SUFFIX.length)}`) ?? []) : null;
   // An eBay row in a store-title group that folds into a product page (foldTitleGroups, 2026-12-14): the read side
   // already leaves it out, and the eBay pass searches the product page instead, so the stored row only takes space.
   const foldedEbay = new Set<string>();
@@ -1748,7 +1784,6 @@ export async function cleanupStaleSealed(): Promise<number> {
       // A stored eBay row the title rules refuse today (22 Dec 2026). The eBay pass runs once in 20 hours and only on a scheduled import, so
       // without this a refused row stayed the page's first price until the next one.
       if (r.retailer.startsWith("ebay") && (isSetCatchAll(r) || wrongSealedEbayProduct(r.title, r.productType, r.setCode))) return true;
-      if (oneDeckAsDisplay(r, deckMiddle(r))) return true;
       // Price-sanity (every source except TCGplayer's trusted catalogue): drop listings
       // priced implausibly below the trusted price / per-type floor — an accessory, a $1
       // deposit/sample variant, or a mis-listing that escaped the title filter.
@@ -1757,7 +1792,7 @@ export async function cleanupStaleSealed(): Promise<number> {
     })
     .map((r) => r.id);
   if (ids.length) await prisma.sealedListing.deleteMany({ where: { id: { in: ids } } });
-  return ids.length;
+  return displays + ids.length;
 }
 
 import { msrpCents, isAtMsrp, overMsrpPct, usualUsListCents } from "@/lib/msrp";

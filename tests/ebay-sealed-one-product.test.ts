@@ -4,7 +4,7 @@ import { namesSeveralSets, partOfSealedProduct, wrongSealedEbayProduct } from ".
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { sealedFloorCents } from "../src/lib/ebay";
-import { oneDeckAsDisplay, classifySealed, isSetCatchAll, isTrackableSealedTitle, middleShopPrice, shopReference } from "../src/lib/sealed-import";
+import { oneDeckAsDisplay, planDeckDisplays, classifySealed, isSetCatchAll, isTrackableSealedTitle, middleShopPrice, shopReference } from "../src/lib/sealed-import";
 
 // Real eBay titles from the 21 Nov 2026 sealed export, each filed under the group the search asked for while being
 // another product (DECISIONS.md, 2026-11-22). Kept: real eBay and store titles of the same types from that export.
@@ -204,7 +204,26 @@ test("one deck a shop titles 'Deck Display' never prices the display of four (24
   assert.ok(!oneDeckAsDisplay(row(au, 4002, "tcgplayer"), 5500));
   assert.ok(!oneDeckAsDisplay(row(au, 4000, "shop", "Showdown Decks"), 5500));
   assert.ok(!oneDeckAsDisplay(row(au, 4000), null));
+  // A set number, an age or "1x" is no count of four.
+  for (const t of ["Riftbound TCG: Set 3 - Unleashed - Champion Deck Display - Vi", "1x Riftbound Champion Deck Display Unleashed: Vi", "Champion Deck Display – Unleashed: Vi (Ages 14+)"]) {
+    assert.ok(oneDeckAsDisplay(row(t, 4000), 3650), t);
+  }
+});
+
+test("a shop's one deck moves to the single deck's page, and a sold-out A$9,999 is no price (24 Dec 2026)", () => {
+  const r = (id: string, retailer: string, groupKey: string, priceCents: number, inStock = true, title = "Riftbound – Champion Deck Display – Unleashed: Vi") =>
+    ({ id, retailer, groupKey, productType: groupKey.split("|")[1], priceCents, inStock, country: "AU", title });
+  const deck = "UNL|Champion Deck (Vi)";
+  const display = `${deck} Display`;
+  const plan = planDeckDisplays([
+    r("a", "one", deck, 3500), r("b", "two", deck, 3650), r("c", "three", deck, 4500),
+    r("d", "reef", display, 4000), r("e", "one", display, 4000), r("f", "ebay", display, 4900),
+    r("g", "mayhem", display, 16800, false), r("h", "cardhub", display, 999900, false), r("i", "tcgplayer", display, 3250),
+  ]);
+  assert.deepEqual(plan.refile.map((x) => [x.id, x.groupKey, x.productType]), [["d", deck, "Champion Deck (Vi)"]]);
+  assert.deepEqual(plan.drop, ["e", "f", "h"]);
   const src = readFileSync(join(process.cwd(), "src/lib/sealed-import.ts"), "utf8");
-  const cleanup = src.slice(src.indexOf("export async function cleanupStaleSealed"), src.indexOf("export interface SealedGroup"));
-  assert.match(cleanup, /oneDeckAsDisplay\(r, deckMiddle\(r\)\)/);
+  const at = src.indexOf("await fileDeckDisplays();", src.indexOf("export async function importSealed"));
+  assert.ok(at > 0 && at < src.indexOf("await refreshEbaySealedMarket("), "before the eBay pass");
+  assert.match(src.slice(src.indexOf("export async function cleanupStaleSealed")), /^.*\n\s*const displays = await fileDeckDisplays\(\);/);
 });
