@@ -7,6 +7,8 @@ import type { SetPriceGuideRow } from "@/lib/set-price-guide";
 
 // Server-rendered price list for every card in a set, dearest first, under
 // the H2 "Riftbound {Set} price guide" (#price-guide). See lib/set-price-guide.ts.
+// On a phone a row is two lines (.sg-t in globals.css): the name over the rarity,
+// the price over the number of stores. A 480px table cut the prices at the edge.
 export function SetPriceGuide({
   setName,
   rows,
@@ -35,7 +37,7 @@ export function SetPriceGuide({
         </p>
       </div>
       <div className="max-h-[70vh] overflow-auto">
-        <table className="w-full min-w-[30rem] text-left text-sm">
+        <table className="sg-t w-full text-left text-sm">
           <thead className="sticky top-0 border-y border-ink-800 bg-ink-900 text-xs uppercase tracking-wide text-slate-500">
             <tr>
               <th scope="col" className="px-4 py-2 font-semibold">Card</th>
@@ -65,7 +67,9 @@ export function SetPriceGuide({
                     appends the owned tick to this cell, and React rewrites a cell whose
                     only child is text with textContent when the number changes (the
                     visitor's market landing, 2026-11-05), which would drop the tick. */}
-                <td className="num px-4 py-1.5 text-right text-slate-300"><span>{r.stores || "—"}</span></td>
+                <td className="num px-4 py-1.5 text-right text-slate-300">
+                  <span className={r.stores === 1 ? "sg-1" : r.stores ? "sg-n" : undefined}>{r.stores || "—"}</span>
+                </td>
               </tr>
             ))}
           </tbody>

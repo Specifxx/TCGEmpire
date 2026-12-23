@@ -72,16 +72,16 @@ export async function ArticleTopValue({
         market moves.
       </p>
       <div className="mt-4 overflow-x-auto rounded-xl border border-ink-700">
-        <table className="w-full min-w-[34rem] border-collapse text-left text-sm">
+        <table className="w-full border-collapse text-left text-sm">
           <caption className="sr-only">
             Most expensive Riftbound cards by lowest live price in {meta.place}
           </caption>
           <thead>
             <tr className="bg-ink-850">
-              <th scope="col" className="border-b border-ink-700 px-3 py-2 font-semibold text-white">#</th>
-              <th scope="col" className="border-b border-ink-700 px-3 py-2 font-semibold text-white">Card</th>
-              <th scope="col" className="border-b border-ink-700 px-3 py-2 font-semibold text-white">Set</th>
-              <th scope="col" className="border-b border-ink-700 px-3 py-2 text-right font-semibold text-white">
+              <th scope="col" className="border-b border-ink-700 py-2 pl-3 pr-1 font-semibold text-white sm:pr-3">#</th>
+              <th scope="col" className="border-b border-ink-700 px-2 py-2 font-semibold text-white sm:px-3">Card</th>
+              <th scope="col" className="hidden border-b border-ink-700 px-3 py-2 font-semibold text-white sm:table-cell">Set</th>
+              <th scope="col" className="border-b border-ink-700 py-2 pl-1 pr-3 text-right font-semibold text-white sm:pl-3">
                 Lowest live price
               </th>
             </tr>
@@ -91,8 +91,8 @@ export async function ArticleTopValue({
               const cents = pickPrice(c, country);
               return (
                 <tr key={c.id} className="odd:bg-ink-900/40">
-                  <td className="border-b border-ink-800 px-3 py-2 font-bold text-slate-500">{i + 1}</td>
-                  <td className="border-b border-ink-800 px-3 py-2">
+                  <td className="border-b border-ink-800 py-2 pl-3 pr-1 font-bold text-slate-500 sm:pr-3">{i + 1}</td>
+                  <td className="border-b border-ink-800 px-2 py-2 sm:px-3">
                     <Link href={cardHref(c)} className="flex items-center gap-2.5 text-white hover:text-brand-400">
                       {c.imageThumbUrl && (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -106,13 +106,17 @@ export async function ArticleTopValue({
                           className="h-10 w-7 shrink-0 rounded-sm object-cover"
                         />
                       )}
-                      <span className="font-semibold">{cardDisplayName(c.name, c)}</span>
+                      <span className="min-w-0 [overflow-wrap:anywhere]">
+                        <span className="font-semibold">{cardDisplayName(c.name, c)}</span>
+                        {/* On a phone the set is a line under the name, so the price is on the screen. */}
+                        <span className="block text-xs text-slate-500 sm:hidden">{c.setName} · {c.collectorNumber}</span>
+                      </span>
                     </Link>
                   </td>
-                  <td className="border-b border-ink-800 px-3 py-2 text-slate-400">
+                  <td className="hidden border-b border-ink-800 px-3 py-2 text-slate-400 sm:table-cell">
                     {c.setName} · {c.collectorNumber}
                   </td>
-                  <td className="num border-b border-ink-800 px-3 py-2 text-right font-bold text-accent">
+                  <td className="num whitespace-nowrap border-b border-ink-800 py-2 pl-1 pr-3 text-right font-bold text-accent sm:pl-3">
                     {cents != null ? formatMoney(cents, meta.currency) : "—"}
                   </td>
                 </tr>
