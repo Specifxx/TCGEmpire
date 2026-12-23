@@ -1430,9 +1430,15 @@ export function wrongBoosterCaseQuantity(title: string): boolean {
 //   • a slab by a smaller grader: "ARCANE BOX SET JINX - REBEL PCG 9.5".
 // Each rule only refuses, and each was checked against every other title of that type in the export (none refused).
 // Champion names: longest first so "Viktor"/"Vex" win before the short "Vi". Shared with classifySealed.
-export const SEALED_DECK_CHAMPIONS = /\b(Lee\s*Sin|Tryn?damere|Viktor|Rumble|Fiora|Garen|Annie|Ashe|Lux|Master\s*Yi|Shyvana|Vayne|Jinx|Vex|Vi)\b/i;
-// "Trydamere" (zatugames UK, 2026-11-25) is Tryndamere misspelt: one champion, one deck.
-export const flatName = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "").replace(/^trydamere$/, "tryndamere");
+export const SEALED_DECK_CHAMPIONS =
+  /\b(Lee[\s-]*Sin|Tryn?damere|Viktor|Victor|Rumble|Fiora|Fiona|Garen|Annie|Ashe|Lux|Master\s*Yi|Shyvana|Vayne|Jinx|Jynx|Vex|Vi)\b/i;
+// A champion as shops misspell it is one champion, one deck: "Trydamere" (zatugames UK, 2026-11-25), and from the 22 Dec 2026 export "Victor"
+// (EU and CA), "Jynx" (EU and US) and "(fiona)" (US), each on a page of its own or on the set's nameless deck page.
+const CHAMPION_SPELLINGS: Readonly<Record<string, string>> = { trydamere: "tryndamere", victor: "viktor", jynx: "jinx", fiona: "fiora" };
+export const flatName = (s: string): string => {
+  const flat = s.toLowerCase().replace(/[^a-z]/g, "");
+  return CHAMPION_SPELLINGS[flat] ?? flat;
+};
 // One unit of these is a single pack or a single deck: a stated count of more than one is another product.
 const ONE_PACK_OR_DECK = /^(?:Booster Pack|Nexus Night Pack|Promo Pack|Sleeved Booster|Champion Deck(?: \([^)]+\))?|Trial Deck(?: \([^)]+\))?)$/;
 // One unit of these is one item, though its title may list what is inside ("Bundle (10 boosters)").
@@ -1451,13 +1457,47 @@ const CARD_LOT = /\b\d{3,}\s*(?:total\s+)?(?:cards|cartas|karten|cartes|carte)\b
 // Spiritforged kit in Australia.
 const SET_WORDS = /\b(origins|spirit\s?forged|unleashed|vendetta|radiance|legacy|reckoning)\b/gi;
 
+// PART OF A PRODUCT (22 Dec 2026, every title from that day's data/public/sealed-listings.json read by eye). A deck sold without the booster
+// that comes in its box ("… Champion Deck - Jinx - (No Booster Pack)", US$19.99, "(Deck Only, No Pack)", CA$13.95), the Worlds Bundle without
+// its promo card ("… Limited Edition No Teemo!", US$500), and ONE of the four decks of the Proving Grounds box, sold from the box by shops and
+// eBay sellers alike ("Riftbound Garen Deck Sealed Proving Grounds", CA$54.99; "Proving Grounds - Garen Deck - Sealed", GBP 21.50). Each was
+// its product's cheapest price somewhere. A Proving Grounds title that names some of the four champions and nothing that means the whole box
+// is one deck; one that names all four, or a box, set or four decks, is the box.
+const WITHOUT_A_PART = /\bno\s+(?:booster|packs?|promo|teemo)\b|\bdecks?\s+only\b|\bwithout\s+(?:the\s+)?(?:booster|packs?|promo)\b/i;
+const PROVING_GROUNDS_DECKS = /\b(annie|garen|lux|master\s*yi?)\b/gi;
+const PROVING_GROUNDS_WHOLE = /\bbox\b|\bcoffret\b|\bstarter\s*set\b|\b(?:4|four)\s+(?:champion\s+)?(?:boards|decks|starter)\b/i;
+
+/** Why a title names only a part of a sealed product, or a product without one of its parts, or null when nothing in it says so. Shops and
+ *  eBay. Pure; refuses only. */
+export function partOfSealedProduct(title: string): string | null {
+  if (WITHOUT_A_PART.test(title)) return "incomplete";
+  if (/proving\s*grounds/i.test(title) && !PROVING_GROUNDS_WHOLE.test(title)) {
+    const named = new Set([...title.matchAll(PROVING_GROUNDS_DECKS)].map((m) => flatName(m[1])));
+    if (named.size > 0 && named.size < 4) return "one deck of the box";
+  }
+  return null;
+}
+
+// Same export: a box opened on a stream for its buyer ("[LIVE] [Rip&Ship] … Booster Box VENDETTA", EUR 120; "… SELLADO EN VIVO", EUR 119.90),
+// a set of oversized battlefield cards on the Proving Grounds page (EUR 30), a 48-pack Nexus Night kit as one pack (EUR 429.90), and the T1
+// Player Bundle as the Worlds 2025 Bundle (EUR 156).
+const OPENED_LIVE = /\[\s*live\s*\]|\brip\s*(?:&|and|n)\s*ship\b|\ben\s+vivo\b|\blive\s+(?:opening|rip|break)\b/i;
+const OVERSIZED = /\bover\s*-?\s*sized?\b/i;
+const PACK_KIT = /\bkit\b|\bbox\b/i;
+const T1_PRODUCT = /\bt1\b|\bworlds\s*champion\b/i;
+
 /** Why an eBay title is not ONE of `productType` (of the set `setCode`, when it has one), or null when nothing in it says so. Pure; refuses only. */
 export function wrongSealedEbayProduct(title: string, productType: string, setCode?: string | null): string | null {
   const t = title ?? "";
   if (SMALL_GRADER.test(t)) return "graded";
   if (LOOSE_DECK.test(t)) return "brick only";
-  if (OPENED_PACK.test(t)) return "opened";
+  if (OPENED_PACK.test(t) || OPENED_LIVE.test(t)) return "opened";
   if (CARD_LOT.test(t)) return "card lot";
+  if (OVERSIZED.test(t)) return "oversized cards";
+  const part = partOfSealedProduct(t);
+  if (part) return part;
+  if (productType === "Nexus Night Pack" && PACK_KIT.test(t)) return "a kit of packs";
+  if (productType === "Bundle" && T1_PRODUCT.test(t)) return "the T1 collection";
   if (setCode && new Set([...t.matchAll(SET_WORDS)].map((m) => flatName(m[1]))).size > 1) return "several sets";
   const champ = productType.match(/^(?:Champion|Trial) Deck \(([^)]+)\)(?: Display)?$/)?.[1];
   // Only a real champion: TCGplayer-derived groups such as "Champion Deck (Set 1)" or "(Eng)" name none, and keep eBay.

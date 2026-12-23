@@ -18,7 +18,7 @@ import { fetchHtmlStoreProducts } from "./storefront-html";
 import { fetchCardHiveSealedProducts } from "./cardhive";
 import { fetchSquarespaceStoreProducts } from "./squarespace";
 import { isShopify, withShopifyVariant } from "./checkout-link";
-import { isEbayEnabled, isEbayRateLimited, searchEbaySealed, primeEbayBudget, sealedFloorCents, ebaySpentThisRun, isGradedListing, SEALED_DECK_CHAMPIONS, flatName } from "./ebay";
+import { isEbayEnabled, isEbayRateLimited, searchEbaySealed, primeEbayBudget, sealedFloorCents, ebaySpentThisRun, isGradedListing, partOfSealedProduct, wrongSealedEbayProduct, SEALED_DECK_CHAMPIONS, flatName } from "./ebay";
 import { cheapestEnglishSealed, fetchTcgplayerSealed, tcgProductUrl, tcgImageUrl, setCodeFromSetName } from "./tcgplayer";
 import { SCRAPE_HEADERS as UA, sleep, REQUEST_DELAY_MS, isRateLimited, robotsAllows, isForeignLanguageAddress, isForeignLanguageTitle } from "./scrape-http";
 import { COUNTRY_LIST, DEFAULT_COUNTRY, currencyOf, isoCountry, type Country } from "./country";
@@ -51,7 +51,10 @@ export const RECKONING_TITLE = /^(?=[\s\S]*\b(?:riftbound|league\s*of\s*legends)
 // and sat in the Origins Proving Grounds group as its cheapest "in-stock" offer
 // (C$47.95 at 401 Games). It goes to LGC, with its own type (classifySealed), so
 // it is compared on /legacy-preorders. A "(REPRINT)" first edition stays OGS.
-export const PROVING_GROUNDS_2ND = /proving\s*grounds[\s\S]*\b(?:2nd|second)\s*ed(?:ition|\.)?|\bPG2\b/i;
+// Both orders and the French spelling since 22 Dec 2026: "2nd Edition [Proving Grounds]" (US) and "Proving Grounds (Second Édition)" (EU)
+// were still filed as the first edition.
+export const PROVING_GROUNDS_2ND =
+  /proving\s*grounds[\s\S]*\b(?:2nd|second)\s*[eé]d(?:ition|\.)?|\b(?:2nd|second)\s*[eé]d(?:ition|\.)?[\s\S]*proving\s*grounds|\bPG2\b/i;
 
 const SET_FROM_TITLE: [RegExp, string][] = [
   [PROVING_GROUNDS_2ND, "LGC"],
@@ -195,7 +198,9 @@ function looksSealedAnyLanguage(title: string): boolean {
     // Box Set CGC Pristine 10" from a store's sealed collection made its own sealed page (2026-11-20). Every store path
     // and cleanupStaleSealed run through here, so stored slab rows go on the next sealed refresh.
     !isGradedListing(title) &&
-    !SINGLE_CARD_SIGNS.test(title)
+    !SINGLE_CARD_SIGNS.test(title) &&
+    // One deck of the Proving Grounds box, a deck without its booster (partOfSealedProduct, ebay.ts).
+    !partOfSealedProduct(title)
   );
 }
 
@@ -207,8 +212,12 @@ function looksSealedAnyLanguage(title: string): boolean {
 // Bundle" (US$24.99) and "Small Bundle Vendetta Rares" sat in the Vendetta Bundle group. A rarity in brackets, a card
 // code in square brackets, a card number before "Foil", a title ending in a bare "Foil", an oversized card, a playset
 // or a "small bundle" of rares is never the sealed product. "[Foil]" (pcatoys' Showdown Decks) is not a sign.
+// Three more on 22 Dec 2026 (same file): "(Starter)" is a card's rarity too ("Lux – Lady of Luminosity (Starter) (021) - Origins: Proving
+// Grounds", CA$10.65, the cheapest "Proving Grounds" in Canada, and GBP 10.49 in the UK); a set code and number in round brackets ("Galio,
+// Indefatigable (T1 Worlds Champion Signature Edition Bundle) (T1S 003)", GBP 358); and a serial number out of the T1 cards' 2,025 ("0249/2025
+// Galio Faker Riftbound x T1 2025 Worlds Champion Signature Edition", A$5,099): one signed card stood as the whole Signature Edition.
 const SINGLE_CARD_SIGNS =
-  /\((?:common|uncommon|rare|epic|legendary|showcase|overnumbered|signature|alternate\s+art)\)|\[[A-Z][A-Z0-9]{1,3}-[A-Z]?\d{2,3}[a-z*]?\]|\(\d{3}[a-z]?\)\s*foil\b|\bfoil\s*$|\(oversized\)|\bplaysets?\b|\bsmall\s+bundle\b|\bcommons?\s*(?:&|and)\s*uncommons?\b/i;
+  /\((?:common|uncommon|rare|epic|legendary|showcase|overnumbered|signature|alternate\s+art|starter)\)|\[[A-Z][A-Z0-9]{1,3}-[A-Z]?\d{2,3}[a-z*]?\]|\((?:OG[NS]|SFD|UNL|VEN|RAD|LGC|REC|T1[ASX]|KDA)[\s-]+[A-Z]?\d{2,3}[a-z*]?\)|\b[01]\d{3}\/2025\b|\(\d{3}[a-z]?\)\s*foil\b|\bfoil\s*$|\(oversized\)|\bplaysets?\b|\bsmall\s+bundle\b|\bcommons?\s*(?:&|and)\s*uncommons?\b/i;
 
 // The T1 Signature Edition's Chinese and Korean groups ("…|CN", "…|KR") are
 // deliberately non-English (T1_SEEDS below), so the language check above must
@@ -280,8 +289,9 @@ const SEALED_TITLE =
 // (e.g. "(Origins: Proving Grounds)") are tell-tale signs of a single card.
 // Funko POP! vinyl figures (2026-11-23): Ozzie's "Arcane: League of Legends (TV) Bundle - 5 POP! Vinyls" (A$104.95)
 // and "League of Legends Bundle 2 - 4 POP! Vinyls" passed as Riftbound Bundles and each made a sealed page.
+// "Riftbound: Radiance Collector's Album" (CA$54.99, 22 Dec 2026) is a card album, not sealed product: "collector" let it in.
 const SEALED_EXCLUDE =
-  /\bsingle\b|\bKDA-\d{3}|art\s*book|concept\s*art|playmat|deck\s*box|binder|toploader|top\s*loader|dice|counter|\btoken\b|card\s*\d|\/\d{2,3}\b|chinese|japanese|korean|simplified|traditional|\bbulk\s+(?:lot|cards|commons?|singles?)\b|\bopened\b|live\s*break|\bticket\b|protector|acrylic|magnetic|\bempty\b|box\s*only|storage|\bstand\b|\bholder\b|divider|topper|\binsert\b|\b(?:nm|lp|mp|hp|dmg)\b|near\s*mint|lightly\s*played|moderately\s*played|heavily\s*played|\([^)]*\b(?:origins|spirit\s*forged|spiritforged|unleashed|vendetta|radiance|proving\s*grounds)\b[^)]*\)|\bpop!?\s*vinyls?\b|\bfunko\b/i;
+  /\bsingle\b|\bKDA-\d{3}|art\s*book|concept\s*art|playmat|deck\s*box|binder|\balbums?\b|toploader|top\s*loader|dice|counter|\btoken\b|card\s*\d|\/\d{2,3}\b|chinese|japanese|korean|simplified|traditional|\bbulk\s+(?:lot|cards|commons?|singles?)\b|\bopened\b|live\s*break|\bticket\b|protector|acrylic|magnetic|\bempty\b|box\s*only|storage|\bstand\b|\bholder\b|divider|topper|\binsert\b|\b(?:nm|lp|mp|hp|dmg)\b|near\s*mint|lightly\s*played|moderately\s*played|heavily\s*played|\([^)]*\b(?:origins|spirit\s*forged|spiritforged|unleashed|vendetta|radiance|proving\s*grounds)\b[^)]*\)|\bpop!?\s*vinyls?\b|\bfunko\b/i;
 
 // Words in a title that describe the product, not refuse it (2026-11-29, the Rift loop's probe-legacy run over the US
 // sealed stores). The Collection Realm's two Legacy pre-orders sat in collections the import reads and were refused by
@@ -688,11 +698,16 @@ export function championDeckSlugRedirect(slug: string): string | null {
 }
 
 /** Where the old page of a set's deck "named" by several champions goes (2026-11-25): "lgc-champion-deck-tryndamere-ashe-
- *  lux-garen" is the four-deck set, any other several-champion bracket the set's plain deck page. Null otherwise. Pure. */
+ *  lux-garen" is the four-deck set, any other several-champion bracket the set's plain deck page. One champion misspelt
+ *  goes to its own deck ("sfd-champion-deck-fiona", a page until 22 Dec 2026, is Fiora's). Null otherwise. Pure. */
 export function severalChampionDeckRedirect(slug: string): string | null {
   const m = slug.match(/^([a-z]{3})-champion-deck-([a-z-]+?)(-display)?$/);
   if (!m || !SETS.some((s) => s.code === m[1].toUpperCase())) return null;
   const named = new Set(m[2].split("-").map(flatChampion).filter((w) => w in CHAMPION_NAME));
+  if (named.size === 1) {
+    const own = sealedSlug(`${m[1].toUpperCase()}|Champion Deck (${CHAMPION_NAME[[...named][0]]})${m[3] ? " Display" : ""}`);
+    return own === slug ? null : own;
+  }
   if (named.size < 2) return null;
   return m[1] === "lgc" && LEGACY_FOUR.every((c) => named.has(c)) ? "lgc-champion-deck-set-4" : `${m[1]}-champion-deck${m[3] ?? ""}`;
 }
@@ -800,10 +815,15 @@ const SELF_TYPED = new Set(["Booster Box", "Booster Case", "Booster Pack", "Slee
  * of eleven UK shops asks GBP 75, and deck displays at one deck's price passed because a shop lists one so too.
  */
 export function shopReference(rows: readonly { retailer: string; priceCents: number; inStock: boolean }[]): number {
+  return middleShopPrice(rows) ?? Math.min(...rows.map((r) => r.priceCents));
+}
+
+/** The middle price of the shops that have a product in stock, each shop once at its cheapest, or null under three shops. Pure. */
+export function middleShopPrice(rows: readonly { retailer: string; priceCents: number; inStock: boolean }[]): number | null {
   const byShop = new Map<string, number>();
   for (const r of rows) if (r.inStock) byShop.set(r.retailer, Math.min(byShop.get(r.retailer) ?? Infinity, r.priceCents));
   const open = [...byShop.values()].sort((a, b) => a - b);
-  if (open.length < 3) return Math.min(...rows.map((r) => r.priceCents));
+  if (open.length < 3) return null;
   return Math.round((open[Math.ceil(open.length / 2) - 1] + open[Math.floor(open.length / 2)]) / 2);
 }
 
@@ -830,8 +850,8 @@ export function classifySealed(title: string): string {
   // Legacy's four Champion Decks sold together (2026-11-01): "Legacy - Champion
   // Deck - Set of 4" and "Legacy - Showdown Decks (Set of 4)" are the same
   // four-deck bundle, never one deck (whose group it shared) and never a
-  // Showdown Decks pair (Legacy has none).
-  if (/(?:champion|showdown)\s*decks?/.test(t) && /set\s*of\s*(?:4|four)|\b4\s*decks\b|all\s*four/.test(t)) return "Champion Deck Set (4)";
+  // Showdown Decks pair (Legacy has none). "Lot de 4 Champion Decks" (ludisphere EU, EUR 79.90, 22 Dec 2026) is the same four.
+  if (/(?:champion|showdown)\s*decks?/.test(t) && /(?:set|lot)\s*(?:of|de)\s*(?:4|four)|\b4\s*decks\b|all\s*four/.test(t)) return "Champion Deck Set (4)";
   // Cardmarket calls the pack a "… Nexus Night Promo Booster" (2026-11-21): it fell to the bare "Sealed" catch-all.
   if (/nexus\s*night\s*(?:\d+\s*)?(?:promo\s*)?(?:pack|booster)/.test(t)) return "Nexus Night Pack";
   // Origins' Trial Decks (Cardmarket: "Jinx Trial Deck", "Yasuo Trial Deck"): four products, one per champion, each its
@@ -1287,6 +1307,13 @@ export function ebaySealedWorthSearching(productType: string): boolean {
   return !EBAY_SEALED_SKIP_TYPES.has(productType);
 }
 
+/** A set's catch-all page ("OGN|Sealed"): what no rule could name, so nothing eBay can be asked for. On 22 Dec 2026 it held a six-box case
+ *  (EUR 1,250, beside Cardmarket's "Project K Promos Booster") and a Radiance Vault (CA$64.95, beside a card album). A set-less "Sealed" group
+ *  is one named product (the Secret Garden Box) and keeps its search. Pure. */
+export function isSetCatchAll(g: { setCode: string | null; productType: string }): boolean {
+  return g.setCode != null && g.productType === "Sealed";
+}
+
 /** The marketplaces sealed is searched on, in priority order. */
 const EBAY_SEALED_MARKETS = [
   { country: "US", marketplace: "EBAY_US", retailer: "ebay_us" },
@@ -1448,6 +1475,7 @@ async function refreshEbaySealedMarket(
     ...RIOT_DRAWING_SEEDS.filter((s) => !haveKeys.has(s.groupKey)).map((s) => ({ ...s, referenceCents: null as number | null })),
   ]
     .filter((g) => ebaySealedWorthSearching(g.productType))
+    .filter((g) => !isSetCatchAll(g))
     // A box, case or pack no shop named the set of ("Riftbound - League Of Legends - Booster Box") has no search of its own: whatever eBay
     // answers is some set's box. On 22 Dec 2026 one Radiance box at US$99 stood on /sealed as two more products this way.
     .filter((g) => g.setCode || !SELF_TYPED.has(g.productType));
@@ -1676,6 +1704,9 @@ export async function cleanupStaleSealed(): Promise<number> {
       if (r.retailer !== "tcgplayer" && misfiledChampionDeck(r.title, r.setCode)) return true;
       // A Showdown pair on another set's page or a title page (2026-11-23): its store rewrites it to the pair's set.
       if (r.retailer !== "tcgplayer" && misfiledShowdownDeck(r.title, r.setCode)) return true;
+      // A stored eBay row the title rules refuse today (22 Dec 2026). The eBay pass runs once in 20 hours and only on a scheduled import, so
+      // without this a refused row stayed the page's first price until the next one.
+      if (r.retailer.startsWith("ebay") && (isSetCatchAll(r) || wrongSealedEbayProduct(r.title, r.productType, r.setCode))) return true;
       // Price-sanity (every source except TCGplayer's trusted catalogue): drop listings
       // priced implausibly below the trusted price / per-type floor — an accessory, a $1
       // deposit/sample variant, or a mis-listing that escaped the title filter.

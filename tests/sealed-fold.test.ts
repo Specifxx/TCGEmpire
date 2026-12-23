@@ -85,6 +85,18 @@ test("an old title slug whose rows are gone still finds its family page; others 
   assert.equal(foldSlugTarget("replacementcardbooster"), null);
 });
 
+// 22 Dec 2026: the title rules now refuse a single T1 card, so the page each one had goes to the product it came from.
+test("the old page of one T1 card goes to the edition or the bundle it came from", () => {
+  for (const slug of [
+    "02492025galiofakerriftboundxt12025worlds", "09222025missfortunegumayusiriftboundxt12", "10422025xinzhaoonerriftboundxt12025world",
+    "15842025ambessadoranriftboundxt12025worl", "missfortunebuccaneert1worldschampionsign", "galioindefatigablet1worldschampionsignat",
+  ]) assert.equal(foldSlugTarget(slug), "T1S|T1 Signature Edition|EN", slug);
+  for (const slug of ["missfortunebuccaneert1worldschampionplay", "ambessathewolft1worldschampionplayerbund"]) {
+    assert.equal(foldSlugTarget(slug), "t1worldschampionplayerbundle", slug);
+  }
+  assert.equal(foldSlugTarget("riftboundxt1worldschampionplayerbundlex3"), null, "a lot of three is no single bundle");
+});
+
 test("title pages are noindex and out of the sitemap; set, drawing, family and TCGplayer pages stay indexable", () => {
   assert.equal(sealedPageIndexable("RAD|Booster Box"), true);
   assert.equal(sealedPageIndexable("KDA|K/DA Couture Collection|EN"), true);

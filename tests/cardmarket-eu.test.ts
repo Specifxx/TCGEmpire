@@ -10,6 +10,7 @@ import {
   dedupeRetailerPriceRows,
   inferExpansionSetCodes,
   primaryFirst,
+  withoutFarUnderShops,
   isCardmarketEnabled,
   isCardmarketRankingEnabled,
   EUR_TO_GBP,
@@ -502,6 +503,30 @@ test("the write path can never again lose a whole run to one duplicate: dedupe b
   const refresh = src.slice(src.indexOf("export async function refreshCardmarketPrices"), src.indexOf("// ---- sealed: SealedListing"));
   assert.match(refresh, /dedupeRetailerPriceRows\(\[\.\.\.m\.rows, \.\.\.rankedRows\]\)/, "strict + ranked rows must be deduped by unique key before the write");
   assert.match(refresh, /retailerPrice\.createMany\(\{ data: allRows, skipDuplicates: true \}\)/, "the insert must skip a duplicate rather than throw after deleteMany has already emptied the table");
+});
+
+// 22 Dec 2026: the public guide has ONE lowest price per product, whatever the copy's language or state, and it led the EU's sealed prices.
+test("a Cardmarket sealed row under half of what three or more EU shops ask is left out", () => {
+  const cm = (groupKey: string, priceCents: number) => ({ groupKey, priceCents, title: groupKey });
+  const shop = (groupKey: string, retailer: string, priceCents: number, inStock = true) => ({ groupKey, retailer, priceCents, inStock });
+  const eu = [
+    // Zed vs Shen Showdown Decks: EUR 5.00 on Cardmarket, shops around EUR 32.
+    shop("VEN|Showdown Decks", "a", 2990), shop("VEN|Showdown Decks", "b", 3200), shop("VEN|Showdown Decks", "c", 3499),
+    // Exactly half stays.
+    shop("RAD|Booster Box", "a", 10000), shop("RAD|Booster Box", "b", 11000), shop("RAD|Booster Box", "c", 12000),
+    // One shop only (EUR 350 against EUR 58): nothing proves the row wrong.
+    shop("secretgardenbox", "a", 35000),
+    // Three shops, one of them sold out, and an eBay row: two open shops, no middle.
+    shop("UNL|Bundle", "a", 4000), shop("UNL|Bundle", "b", 4200), shop("UNL|Bundle", "c", 4300, false), shop("UNL|Bundle", "ebay_eu", 4100),
+    shop("UNL|Bundle", CARDMARKET_RETAILER, 900),
+  ];
+  const rows = [cm("VEN|Showdown Decks", 500), cm("RAD|Booster Box", 5500), cm("secretgardenbox", 5800), cm("UNL|Bundle", 1000), cm("nobody", 100)];
+  assert.deepEqual(withoutFarUnderShops(rows, eu).map((r) => r.groupKey), ["RAD|Booster Box", "secretgardenbox", "UNL|Bundle", "nobody"]);
+  assert.deepEqual(withoutFarUnderShops([cm("RAD|Booster Box", 5499)], eu), []);
+  const src = read("src/lib/cardmarket.ts");
+  const refresh = src.slice(src.indexOf("export async function refreshCardmarketSealed"));
+  assert.match(refresh, /const rows = withoutFarUnderShops\(m\.rows, euRows\);/);
+  assert.match(refresh, /createMany\(\{ data: rows \}\)/, "the rows left are the rows written");
 });
 
 // ─────────────────────────────────────────────────────────────────────────────

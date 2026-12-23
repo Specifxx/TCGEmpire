@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { wrongSealedEbayProduct } from "../src/lib/ebay";
+import { partOfSealedProduct, wrongSealedEbayProduct } from "../src/lib/ebay";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { sealedFloorCents } from "../src/lib/ebay";
-import { classifySealed, shopReference } from "../src/lib/sealed-import";
+import { classifySealed, isSetCatchAll, middleShopPrice, shopReference } from "../src/lib/sealed-import";
 
 // Real eBay titles from the 21 Nov 2026 sealed export, each filed under the group the search asked for while being
 // another product (DECISIONS.md, 2026-11-22). Kept: real eBay and store titles of the same types from that export.
@@ -69,6 +69,60 @@ test("a listing that names two sets is not one set's product", () => {
   for (const [t, type, set] of kept) assert.equal(wrongSealedEbayProduct(t, type, set), null, `${set} ${type}: ${t}`);
 });
 
+// The same export again, all 245 eBay rows read by eye: each of these was on the page of the type named, most as its first price.
+test("a part of a product, one opened live and another product are refused", () => {
+  const refused: [string, string, string | null, string][] = [
+    ["Riftbound League of Legends TCG Origins Champion Deck - Jinx - (No Booster Pack)", "Champion Deck (Jinx)", "OGN", "incomplete"], // US$19.99
+    ["No Booster - Vi Champion Deck - Unleashed - UNL - Riftbound ", "Champion Deck (Vi)", "UNL", "incomplete"],
+    ["Riftbound League of Legends TCG Jinx Champion Starter Deck - NO BOOSTER", "Starter Set", null, "incomplete"],
+    ["League of Legends Riftbound Worlds Bundle 2025 - Limited Edition No Teemo!", "Bundle", null, "incomplete"], // US$500, without its promo card
+    ["Riftbound (Master Yi: Wuju Bladesman) Proving Grounds Deck Only (SEALED) English", "Proving Grounds", "OGS", "incomplete"],
+    ["Riftbound League Of Legends TCG - Proving Grounds - Garen Deck - Sealed", "Proving Grounds", "OGS", "one deck of the box"], // GBP 21.50
+    ["Riftbound TCG  Annie Dark Child Sealed Deck Sealed Proving Grounds ENGLISH", "Proving Grounds", "OGS", "one deck of the box"],
+    ["Riftbound Tcg 4 Oversized BATTLEFIELDS set Proving Grounds in busta", "Proving Grounds", "OGS", "oversized cards"],
+    ["[LIVE] [Rip&Ship] RIFTBOUND TCG Booster Box VENDETTA - ENG ENGLISH", "Booster Box", "VEN", "opened"], // EUR 120
+    ["ENG Riftbound Radiance Booster Box SELLADO EN VIVO - CSUB", "Booster Box", "RAD", "opened"],
+    ["Riftbound Radiance Nexus Night Kit 48 Promo Pack Sealed Box ENG LoL TCG", "Nexus Night Pack", "RAD", "a kit of packs"], // EUR 429.90
+    ["Riftbound x T1 2025 Worlds Champion Player Bundle Limited Edition", "Bundle", null, "the T1 collection"], // on the Worlds 2025 Bundle's page
+  ];
+  for (const [t, type, set, why] of refused) assert.equal(wrongSealedEbayProduct(t, type, set), why, `${type}: ${t}`);
+  const kept: [string, string, string | null][] = [
+    ["Riftbound x T1 2025 Worlds Champion Player Bundle Limited Edition", "T1 Player Bundle", null], // its own page
+    ["Riftbound TCG Exclusive ENGLISH WCS25 2025 Worlds Bundle", "Bundle", null],
+    ["Riftbound Origins Nexus Night Promo Pack x1 Sealed", "Nexus Night Pack", "OGN"],
+    ["Riftbound League of Legends TCG Radiance Booster Display Box IN HAND", "Booster Box", "RAD"],
+    ["Riftbound: League of Legends TCG - Unleashed Champion Deck - Vex, 56 cards", "Champion Deck (Vex)", "UNL"],
+  ];
+  for (const [t, type, set] of kept) assert.equal(wrongSealedEbayProduct(t, type, set), null, `${type}: ${t}`);
+});
+
+test("the whole Proving Grounds box names all four champions, or says box, set or four decks", () => {
+  for (const t of [
+    "Riftbound: League of Legends TCG - Origins Proving Grounds",
+    "Riftbound: League of Legends - Proving Grounds - Trading Card Game, Deck-Building Battle, 4 Champion Boards & Starter Decks, Ages 14+, 2-4 Players",
+    "Riftbound Proving Grounds Box Set - Annie, Garen, Lux & Master Yi",
+    "Riftbound Proving Grounds: Annie, Garen, Lux, Master Yi",
+    "Riftbound - Coffret Set 1 : Origins Proving Grounds",
+  ]) assert.equal(partOfSealedProduct(t), null, t);
+  for (const t of [
+    "Riftbound Garen Deck Sealed Proving Grounds", // CA$54.99
+    "Riftbound TCG Master Yi Wuju Bladesman Sealed Deck Sealed Proving Grounds", // US$29.99
+    "Riftbound Proving Grounds Annie & Lux decks",
+  ]) assert.equal(partOfSealedProduct(t), "one deck of the box", t);
+  assert.equal(partOfSealedProduct("League of Legends Riftbound TCG: Origins Champion Deck Zed (Deck Only, No Pack)"), "incomplete"); // CA$13.95
+});
+
+test("a set's catch-all page is never searched on eBay, and the clean-up reads stored eBay rows by today's rules", () => {
+  // Radiance's held a Vault at CA$64.95, Origins' a six-box case at EUR 1,250: whatever eBay answers there is some other product.
+  assert.equal(isSetCatchAll({ setCode: "RAD", productType: "Sealed" }), true);
+  assert.equal(isSetCatchAll({ setCode: null, productType: "Sealed" }), false, "one named product, such as the Secret Garden Box");
+  assert.equal(isSetCatchAll({ setCode: "RAD", productType: "Booster Box" }), false);
+  const src = readFileSync(join(process.cwd(), "src/lib/sealed-import.ts"), "utf8");
+  assert.match(src, /\.filter\(\(g\) => !isSetCatchAll\(g\)\)/);
+  const cleanup = src.slice(src.indexOf("export async function cleanupStaleSealed"), src.indexOf("export interface SealedGroup"));
+  assert.match(cleanup, /r\.retailer\.startsWith\("ebay"\) && \(isSetCatchAll\(r\) \|\| wrongSealedEbayProduct\(r\.title, r\.productType, r\.setCode\)\)/);
+});
+
 const shops = (...cents: (number | [number, false])[]) =>
   cents.map((c, i) => ({ retailer: `shop${i}`, priceCents: Array.isArray(c) ? c[0] : c, inStock: !Array.isArray(c) }));
 
@@ -84,6 +138,8 @@ test("an eBay price is held against the middle shop once three have the product 
   assert.equal(shopReference(shops([16000, false], [35000, false], [36000, false])), 16000);
   assert.ok(15088 >= sealedFloorCents("Booster Box", 16000));
   assert.equal(shopReference(shops(100, 200, 300, 400)), 250);
+  assert.equal(middleShopPrice(uk), 9999);
+  assert.equal(middleShopPrice(shops(4499, 12540, [16199, false])), null, "two shops in stock are no middle");
   // One shop's two listings are one shop.
   assert.equal(shopReference([...shops(5000, 9000), { retailer: "shop1", priceCents: 9500, inStock: true }]), 5000);
 });
