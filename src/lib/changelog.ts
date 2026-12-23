@@ -17,6 +17,10 @@ export function changeDate(iso: string): string {
 
 export const CHANGES: readonly Change[] = [
   {
+    date: "2026-12-24",
+    what: "A ticket to a shop's Pre-Rift event no longer counts as the price of a Pre-Rift Kit.",
+  },
+  {
     date: "2026-12-23",
     what: "An eBay copy with a very low price and a high postage no longer counts as a card's lowest price.",
   },
