@@ -18,7 +18,7 @@ import { fetchHtmlStoreProducts } from "./storefront-html";
 import { fetchCardHiveSealedProducts } from "./cardhive";
 import { fetchSquarespaceStoreProducts } from "./squarespace";
 import { isShopify, withShopifyVariant } from "./checkout-link";
-import { isEbayEnabled, isEbayRateLimited, searchEbaySealed, primeEbayBudget, sealedFloorCents, ebaySpentThisRun, isGradedListing, partOfSealedProduct, wrongSealedEbayProduct, SEALED_DECK_CHAMPIONS, flatName } from "./ebay";
+import { isEbayEnabled, isEbayRateLimited, searchEbaySealed, primeEbayBudget, sealedFloorCents, ebaySpentThisRun, isGradedListing, namesSeveralSets, partOfSealedProduct, wrongSealedEbayProduct, SEALED_DECK_CHAMPIONS, flatName } from "./ebay";
 import { cheapestEnglishSealed, fetchTcgplayerSealed, tcgProductUrl, tcgImageUrl, setCodeFromSetName } from "./tcgplayer";
 import { SCRAPE_HEADERS as UA, sleep, REQUEST_DELAY_MS, isRateLimited, robotsAllows, isForeignLanguageAddress, isForeignLanguageTitle } from "./scrape-http";
 import { COUNTRY_LIST, DEFAULT_COUNTRY, currencyOf, isoCountry, type Country } from "./country";
@@ -52,9 +52,10 @@ export const RECKONING_TITLE = /^(?=[\s\S]*\b(?:riftbound|league\s*of\s*legends)
 // (C$47.95 at 401 Games). It goes to LGC, with its own type (classifySealed), so
 // it is compared on /legacy-preorders. A "(REPRINT)" first edition stays OGS.
 // Both orders and the French spelling since 22 Dec 2026: "2nd Edition [Proving Grounds]" (US) and "Proving Grounds (Second Édition)" (EU)
-// were still filed as the first edition.
+// were still filed as the first edition. So was "PREVENTA - RIFTBOUND TCG Legacy Proving Grounds EN" (EUR 39.95, 23 Dec 2026; the shop's own text
+// says second edition): the first edition came with Origins, so a Proving Grounds of Legacy is always this one.
 export const PROVING_GROUNDS_2ND =
-  /proving\s*grounds[\s\S]*\b(?:2nd|second)\s*[eé]d(?:ition|\.)?|\b(?:2nd|second)\s*[eé]d(?:ition|\.)?[\s\S]*proving\s*grounds|\bPG2\b/i;
+  /proving\s*grounds[\s\S]*\b(?:(?:2nd|second)\s*[eé]d(?:ition|\.)?|legacy\b)|\b(?:(?:2nd|second)\s*[eé]d(?:ition|\.)?|legacy\b)[\s\S]*proving\s*grounds|\bPG2\b/i;
 
 const SET_FROM_TITLE: [RegExp, string][] = [
   [PROVING_GROUNDS_2ND, "LGC"],
@@ -237,7 +238,7 @@ const EVENT_ENTRY = /\b(?:mon|tues|wednes|thurs|fri|satur|sun)day\b|\b\d{1,2}(?:
 // "Legacy Pre-Rift (Two Dates)", "Prerift Legacy Prerift January 23rd 11:30 Sunridge", "Prerift Riftbound Radiance
 // 2026-10-16 (18h00)", "Radiance Pre-Rift at Jack's #1", "Radiance Win-A-Box Pre-Rift Oct 17th". A component: "Unleashed
 // Pre-Rift Precon - Ivern" (US$12.99, one deck out of the kit) and "Unleashed Pre-Rift Deck". A title with "kit" in it
-// is never touched, nor a bare "Riftbound Vendetta Pre-Rift" with no sign either way: the rule only refuses.
+// is never touched.
 // More seat shapes (2026-11-28, every title from data/public/sealed-listings.json of 27 Nov): Riot's products are the
 // "Pre-Rift Kit" and the "Pre-Rift Event Kit", so a title that says "Event" but no "kit" (and no box, case, display,
 // pack or "sealed") sells the event itself: "(Plainfield) Riftbound Legacy Pre-Rift Event" (Moonshot, US$34.99) and
@@ -246,6 +247,10 @@ const EVENT_ENTRY = /\b(?:mon|tues|wednes|thurs|fri|satur|sun)day\b|\b\d{1,2}(?:
 // January 2027", "Riftbound Unleashed Pre-Rift Event Unleashed Weekend (Sat 5/2 & Sun 5/3)". Signs: that "event", "@
 // <venue>", a day, month and year, a full d.m.yyyy date, a short weekday before a date. A bracketed shipping or release
 // note ("(Release Date 06 Feb 2026)", "(Ships 22.01.2027)") is taken out first: it dates the product, not an event.
+// A bare "Riftbound Legacy Pre-Rift" is the event too (23 Dec 2026). Of 250 Pre-Rift rows that day 12 never said "kit": four said "Pack", and the
+// other eight, from six shops, were tickets by the shops' own product records. They were the lowest price of the Legacy kit in the US (US$30,
+// the kit is US$69.90), in Canada (CA$33.50, the kit CA$39.99) and in the UK (GBP 25, its only row). A word for a product, or the language it is
+// printed in ("Riftbound Radiance Prerift English"), keeps a title.
 const PRE_RIFT = /\bpre[-\s]?rift\b/i;
 const MONTH =
   "(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)";
@@ -270,10 +275,11 @@ const PRE_RIFT_ENTRY_SIGN = new RegExp(
 );
 const SHIPPING_NOTE = /\((?:release|releases|ships?|shipping|arriv\w*|pre-?order|available|out)\b[^)]*\)/gi;
 const PRODUCT_WORD = /\b(?:sealed|case|box|display|packs?)\b/i;
+const BUNDLE_OR_LANGUAGE = /\b(?:bundle|english|eng)\b/i;
 export function isPreRiftEntry(title: string): boolean {
   if (!PRE_RIFT.test(title) || /\bkits?\b/i.test(title)) return false;
   const t = title.replace(SHIPPING_NOTE, " ");
-  return PRE_RIFT_ENTRY_SIGN.test(t) || (/\bevent\b/i.test(t) && !PRODUCT_WORD.test(t));
+  return PRE_RIFT_ENTRY_SIGN.test(t) || (!PRODUCT_WORD.test(t) && (/\bevent\b/i.test(t) || !BUNDLE_OR_LANGUAGE.test(t)));
 }
 
 // A sealed product title looks like one of these. "nexus night ... pack" (the real
@@ -776,6 +782,12 @@ export function setCatchAllRedirect(slug: string): string | null {
   const code = slug.match(/^([a-z]{3})-sealed$/)?.[1]?.toUpperCase();
   const set = code ? SETS.find((s) => s.code === code) : undefined;
   return set ? `/sets/${set.slug}` : null;
+}
+
+/** Where a page that a Pre-Rift ticket made goes now that a ticket is no product ("riftboundcasualprerift", 23 Dec 2026): the list of sealed
+ *  products. A title that names a set never made one. Only called when the slug has no group. Pure. */
+export function preRiftEntrySlugRedirect(slug: string): string | null {
+  return /^[a-z0-9]+$/.test(slug) && slug.includes("prerift") ? "/sealed" : null;
 }
 
 /** Where an old /sealed slug of a SET_LESS_GROUPS product goes now (its title-derived keys made many: a key is letters
@@ -1705,6 +1717,9 @@ export async function cleanupStaleSealed(): Promise<number> {
       if (r.retailer !== "tcgplayer" && misfiledChampionDeck(r.title, r.setCode)) return true;
       // A Showdown pair on another set's page or a title page (2026-11-23): its store rewrites it to the pair's set.
       if (r.retailer !== "tcgplayer" && misfiledShowdownDeck(r.title, r.setCode)) return true;
+      // A title that names two sets, on the page of one (23 Dec 2026; eBay's were refused already): "Unleashed - Pre-Rift Kit - Spirit Forged"
+      // (US$50) was the lowest Spiritforged kit in the US, and holds Unleashed packs.
+      if (r.retailer !== "tcgplayer" && r.setCode && namesSeveralSets(r.title)) return true;
       // A stored eBay row the title rules refuse today (22 Dec 2026). The eBay pass runs once in 20 hours and only on a scheduled import, so
       // without this a refused row stayed the page's first price until the next one.
       if (r.retailer.startsWith("ebay") && (isSetCatchAll(r) || wrongSealedEbayProduct(r.title, r.productType, r.setCode))) return true;

@@ -30356,3 +30356,23 @@ passed all of them. /radiance-preorders, now a price list, was 29. The chips on 
 - **On a phone** a store's name keeps its room: "+8%" stands under the price, and the eBay row's note, which the blue row above it says too, is left out.
 - A link to one product (the release-day board's) opens it (`OpenLinkedProduct`).
 - `tests/preorder-one-line.test.ts`.
+
+## 2026-12-23: A ticket to the event is not the kit
+
+After the release of 23 December (16:35 UTC) every eBay title and shop title new to the sealed pages since the day before was read by eye, and the
+shops were asked for their own product record wherever a title left it open. 13 of 5,359 rows were the wrong thing, six of them the lowest price of
+their page.
+
+- **A Pre-Rift title that names no product is the event** (`isPreRiftEntry`). Until now a bare "Riftbound Legacy Pre-Rift" was left alone because the
+  title does not say. Of 250 Pre-Rift rows 12 never say "kit": four say "Pack", and the other eight, from six shops, are tickets in the shops' own
+  records. They were the lowest Legacy kit in the US (US$30; the kit is US$69.90), in Canada (CA$33.50; the kit is CA$39.99) and in the UK (£25, the only
+  row there). "Kit", "pack", "box", "case", "display", "sealed", "bundle" or the language it is printed in keeps a title.
+- **A case made for the box is not the box** (`CASE_FOR_IT` in `partOfSealedProduct`, `lib/ebay.ts`). An empty "Estuche de acrílico adecuado para ...
+  Proving Grounds Box" at €35.99 was the first price on Europe's Proving Grounds page: the lists knew "acrylic" in English only.
+- **A Proving Grounds of Legacy is the second edition,** also when the title does not say so (€39.95, on the first edition's page). It moves to its own.
+- **A shop's title that names two sets is on neither set's page,** as an eBay title's already was. Three rows, among them "Unleashed - Pre-Rift Kit -
+  Spirit Forged", the lowest Spiritforged kit in the US, which holds Unleashed packs.
+- `/sealed/riftboundcasualprerift`, a page one ticket had made, goes to `/sealed`.
+- Old and new rules were run over all 5,277 rows that carry a shop's or a seller's title: these 13 change and no other. Stored rows follow at the next
+  scheduled import (`cleanupStaleSealed`).
+- `tests/radiance-sealed-gaps.test.ts`, `tests/ebay-sealed-one-product.test.ts`, `tests/preorder-listings.test.ts`, `tests/sealed-catch-all.test.ts`.

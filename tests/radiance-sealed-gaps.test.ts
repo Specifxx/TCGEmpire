@@ -73,7 +73,7 @@ test("a Pre-Rift listing for a dated session is an event seat, not a product", (
   assert.ok(isTrackableSealedTitle("Riftbound: Radiance Pre-Rift Event Kit"));
 });
 
-test("a Pre-Rift title with no 'kit' and an event or component sign is refused; every kit and bare title is kept (2026-11-25)", () => {
+test("a Pre-Rift title with no 'kit' and no other word for a product is the event; every kit, pack and bundle is kept (2026-11-25, 2026-12-23)", () => {
   // Every title is from data/public/sealed-listings.json, 25 Nov 2026: exactly these 10 of 3,376 rows are refused.
   for (const t of [
     "Riftbound Legacy Pre-Rift (Jan 25th)",
@@ -96,6 +96,14 @@ test("a Pre-Rift title with no 'kit' and an event or component sign is refused; 
     "Riftbound Vendetta Pre-Rift Event",
     "Radiance Pre-Rift - Riftbound Event",
     "Unleashed - Pre-Rift Event - Unleashed (UNL)",
+    // 2026-12-23, from that day's export: the bare title is the ticket too, by the six shops' own product records.
+    "Riftbound Legacy Pre-Rift", // US$30 and CA$34.99
+    "Legacy Pre-Rift Riftbound", // CA$33.50
+    "Riftbound Vendetta Pre-Rift",
+    "Riftbound: League of Legends Legacy Pre-Rift #2",
+    "Riftbound: Midnight Legacy Pre-Rift",
+    "Riftbound: Casual Pre-Rift", // made a product page of its own
+    "Riftbound - Legacy Pre-Rift (Bath TCG)", // GBP 25
   ]) {
     assert.ok(isPreRiftEntry(t), t);
     assert.ok(!isTrackableSealedTitle(t), t);
@@ -107,11 +115,9 @@ test("a Pre-Rift title with no 'kit' and an event or component sign is refused; 
     "Riftbound League of Legends TCG Spiritforged Pre-Rift Kit (Release Date 06 Feb 2026)",
     "Riftbound Spiritforged Pre Rift Event Sealed 16 Pre-Rift Kits & 1 Booster Box",
     "Riftbound League of Legends TCG Vendetta Pre-Rift Kit | Preconstructed Champion Deck, 5 Vendetta Booster Packs & Promo Card | Trading Card Game Starter Kit",
-    "Riftbound Vendetta Pre-Rift",
     "Riftbound Radiance Prerift English",
     "Riftbound League of Legends Legacy Booster Pack (Ships Jan 2027)",
     "RIFTBOUND GIFT OF THE RIFT BUNDLE Dec 4 Pre-Order",
-    "Legacy Pre-Rift Riftbound",
     "Riftbound - League of Legends TCG: Radiance Prerift Pack",
     "Riftound TCG: Unleashed Pre-Rift Player Pack (TCG)",
     "Riftbound TCG League Of Legends Unleashed Pre-Rift Pack",

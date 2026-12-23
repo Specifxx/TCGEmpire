@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { classifySealed, setCatchAllRedirect } from "../src/lib/sealed-import";
+import { classifySealed, preRiftEntrySlugRedirect, setCatchAllRedirect } from "../src/lib/sealed-import";
 import { sealedSlug } from "../src/lib/sealed-slug";
 
 // THE BARE "SEALED" PAGE MIXED A PACK AND A CASE (2026-11-21, DECISIONS.md). Real titles from the 21 Nov 16:26 UTC
@@ -51,4 +51,10 @@ test("an emptied set catch-all page goes to its set hub, never a 404", () => {
   assert.equal(setCatchAllRedirect(sealedSlug("RAD|Booster Box")), null);
   assert.equal(setCatchAllRedirect("xyz-sealed"), null);
   assert.equal(setCatchAllRedirect("secretgardenbox"), null);
+});
+
+test("the page a Pre-Rift ticket made goes to the sealed list, never a 404; a kit's page stays", () => {
+  assert.equal(preRiftEntrySlugRedirect("riftboundcasualprerift"), "/sealed");
+  assert.equal(preRiftEntrySlugRedirect(sealedSlug("LGC|Pre-Rift Kit")), null);
+  assert.equal(preRiftEntrySlugRedirect("secretgardenbox"), null);
 });

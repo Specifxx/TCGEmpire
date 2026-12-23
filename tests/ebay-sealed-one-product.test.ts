@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { partOfSealedProduct, wrongSealedEbayProduct } from "../src/lib/ebay";
+import { namesSeveralSets, partOfSealedProduct, wrongSealedEbayProduct } from "../src/lib/ebay";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { sealedFloorCents } from "../src/lib/ebay";
-import { classifySealed, isSetCatchAll, middleShopPrice, shopReference } from "../src/lib/sealed-import";
+import { classifySealed, isSetCatchAll, isTrackableSealedTitle, middleShopPrice, shopReference } from "../src/lib/sealed-import";
 
 // Real eBay titles from the 21 Nov 2026 sealed export, each filed under the group the search asked for while being
 // another product (DECISIONS.md, 2026-11-22). Kept: real eBay and store titles of the same types from that export.
@@ -110,6 +110,42 @@ test("the whole Proving Grounds box names all four champions, or says box, set o
     "Riftbound Proving Grounds Annie & Lux decks",
   ]) assert.equal(partOfSealedProduct(t), "one deck of the box", t);
   assert.equal(partOfSealedProduct("League of Legends Riftbound TCG: Origins Champion Deck Zed (Deck Only, No Pack)"), "incomplete"); // CA$13.95
+});
+
+test("a case made for the box is not the box, whatever language eBay wrote it in", () => {
+  // 23 Dec 2026: Europe's first Proving Grounds price (EUR 35.99) was this empty case.
+  const spanish = "Estuche de acrílico adecuado para League of Legends Riftbound Proving Grounds Box inglés";
+  assert.equal(wrongSealedEbayProduct(spanish, "Proving Grounds", "OGS"), "a case for it");
+  assert.ok(!isTrackableSealedTitle(spanish));
+  // The same case as the German, French and Italian sites would word it (written for this test).
+  for (const t of [
+    "Acryl Case für Riftbound Origins Booster Display",
+    "Schutzbox passend für League of Legends Riftbound Booster Display",
+    "Étui adapté à Riftbound Origins Booster Box",
+    "Custodia compatibile con League of Legends Riftbound Booster Box",
+  ]) assert.equal(partOfSealedProduct(t), "a case for it", t);
+  for (const t of [
+    "Riftbound League of Legends Origins Booster Display Englisch",
+    "Riftbound: League of Legends TCG - Spiritforged - Booster Display Case",
+    "Riftbound - League of Legends TCG - Proving Grounds - Juego de mesa, edad 14+",
+  ]) assert.equal(partOfSealedProduct(t), null, t);
+});
+
+test("a shop's title that names two sets is on neither set's page", () => {
+  // The three of 5,359 rows that did, 23 Dec 2026.
+  for (const t of [
+    "Unleashed - Pre-Rift Kit - Spirit Forged", // US$50, the lowest Spiritforged kit; it holds Unleashed packs
+    "Riftbound League of Legends TCG: Unleashed - Radiance Vault",
+    "Origins + Radiance Riftbound booster box Bundle",
+  ]) assert.ok(namesSeveralSets(t), t);
+  for (const t of [
+    "Riftbound Spirit Forged Spiritforged Booster Box",
+    "Riftbound: League of Legends TCG - Origins Proving Grounds",
+    "RIFTBOUND - Legacy - PROVING GROUNDS BOX SET [2ND EDITION] (PRE-ORDER 2027-02-19)",
+  ]) assert.ok(!namesSeveralSets(t), t);
+  const src = readFileSync(join(process.cwd(), "src/lib/sealed-import.ts"), "utf8");
+  const cleanup = src.slice(src.indexOf("export async function cleanupStaleSealed"), src.indexOf("export interface SealedGroup"));
+  assert.match(cleanup, /r\.retailer !== "tcgplayer" && r\.setCode && namesSeveralSets\(r\.title\)/);
 });
 
 test("a set's catch-all page is never searched on eBay, and the clean-up reads stored eBay rows by today's rules", () => {

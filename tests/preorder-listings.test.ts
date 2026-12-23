@@ -216,6 +216,8 @@ test("'legacy' alone never names the set: other games' Legacy products stay out"
     // 22 Dec 2026: the other word order (US) and the French spelling (EU) were still filed as the first edition.
     "Riftbound: League of Legends TCG - 2nd Edition [Proving Grounds]",
     "Riftbound Legacy – Proving Grounds (Second Édition) (EN)",
+    // 23 Dec 2026: named by its set alone (EUR 39.95, on the first edition's page).
+    "PREVENTA - RIFTBOUND TCG Legacy Proving Grounds EN",
     "Riftbound: League of Legends - Proving Grounds Box Set 2nd Edition (Pre Order)",
   ]) {
     assert.equal(detectSet(title), "LGC", title);

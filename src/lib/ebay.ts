@@ -1458,6 +1458,10 @@ const CARD_LOT = /\b\d{3,}\s*(?:total\s+)?(?:cards|cartas|karten|cartes|carte)\b
 // Origins 741 total cards" (S$92.25, opened) was the cheapest Vendetta box in Singapore, "Pre-Rift Kits Spiritforged Unleashed Vendetta" the
 // Spiritforged kit in Australia.
 const SET_WORDS = /\b(origins|spirit\s?forged|unleashed|vendetta|radiance|legacy|reckoning)\b/gi;
+/** Does a title name two sets or more? Pure. */
+export function namesSeveralSets(title: string): boolean {
+  return new Set([...title.matchAll(SET_WORDS)].map((m) => flatName(m[1]))).size > 1;
+}
 
 // PART OF A PRODUCT (22 Dec 2026, every title from that day's data/public/sealed-listings.json read by eye). A deck sold without the booster
 // that comes in its box ("… Champion Deck - Jinx - (No Booster Pack)", US$19.99, "(Deck Only, No Pack)", CA$13.95), the Worlds Bundle without
@@ -1466,6 +1470,11 @@ const SET_WORDS = /\b(origins|spirit\s?forged|unleashed|vendetta|radiance|legacy
 // its product's cheapest price somewhere. A Proving Grounds title that names some of the four champions and nothing that means the whole box
 // is one deck; one that names all four, or a box, set or four decks, is the box.
 const WITHOUT_A_PART = /\bno\s+(?:booster|packs?|promo|teemo)\b|\bdecks?\s+only\b|\bwithout\s+(?:the\s+)?(?:booster|packs?|promo)\b/i;
+// A CASE FOR THE BOX (23 Dec 2026): "Estuche de acrílico adecuado para League of Legends Riftbound Proving Grounds Box inglés" (eBay, EUR 35.99),
+// an empty acrylic case, was the first price on Europe's Proving Grounds page. The lists above know "acrylic" in English only, and eBay's Spanish,
+// Italian, German and French sites translate it; "made for <the game>" says the same thing in each language.
+const CASE_FOR_IT =
+  /\bacr(?:yl|[ií]lic)|\b(?:suitable|adecuad[oa]s?|apt[oa]s?|adatt[oaie]|adapt[ée]e?s?|passend|geeignet|[ck]ompatib(?:le|ile|el)s?)\s+\S{1,5}\s+(?:league\s*of\s*legends|riftbound|lol)\b/i;
 const PROVING_GROUNDS_DECKS = /\b(annie|garen|lux|master\s*yi?)\b/gi;
 const PROVING_GROUNDS_WHOLE = /\bbox\b|\bcoffret\b|\bstarter\s*set\b|\b(?:4|four)\s+(?:champion\s+)?(?:boards|decks|starter)\b/i;
 
@@ -1473,6 +1482,7 @@ const PROVING_GROUNDS_WHOLE = /\bbox\b|\bcoffret\b|\bstarter\s*set\b|\b(?:4|four
  *  eBay. Pure; refuses only. */
 export function partOfSealedProduct(title: string): string | null {
   if (WITHOUT_A_PART.test(title)) return "incomplete";
+  if (CASE_FOR_IT.test(title)) return "a case for it";
   if (/proving\s*grounds/i.test(title) && !PROVING_GROUNDS_WHOLE.test(title)) {
     const named = new Set([...title.matchAll(PROVING_GROUNDS_DECKS)].map((m) => flatName(m[1])));
     if (named.size > 0 && named.size < 4) return "one deck of the box";
@@ -1500,7 +1510,7 @@ export function wrongSealedEbayProduct(title: string, productType: string, setCo
   if (part) return part;
   if (productType === "Nexus Night Pack" && PACK_KIT.test(t)) return "a kit of packs";
   if (productType === "Bundle" && T1_PRODUCT.test(t)) return "the T1 collection";
-  if (setCode && new Set([...t.matchAll(SET_WORDS)].map((m) => flatName(m[1]))).size > 1) return "several sets";
+  if (setCode && namesSeveralSets(t)) return "several sets";
   const champ = productType.match(/^(?:Champion|Trial) Deck \(([^)]+)\)(?: Display)?$/)?.[1];
   // Only a real champion: TCGplayer-derived groups such as "Champion Deck (Set 1)" or "(Eng)" name none, and keep eBay.
   if (champ && new RegExp(`^(?:${SEALED_DECK_CHAMPIONS.source})$`, "i").test(champ)) {
