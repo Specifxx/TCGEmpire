@@ -960,7 +960,8 @@ longer lands on its entry.
   "+N%" stays on the eBay row. "eBay may have a lower price" is on the
   per-product Search eBay line only — never on a listing, which is already the
   cheapest valid one the importer found. The headline reads the UNPINNED
-  ranking, so a price tie never goes to eBay. `/editorial-policy`, `/about`,
+  ranking, so a price tie never goes to eBay. A product is one line that opens
+  to these rows, the first one open ([2026-12-23](../DECISIONS.md#L30345)). `/editorial-policy`, `/about`,
   `/privacy`, `/terms`, `/methodology`, the homepage and the region homes' FAQ
   name the exception; nothing describes that table as
   "cheapest first". [2026-10-15](../DECISIONS.md#L17284). Elsewhere

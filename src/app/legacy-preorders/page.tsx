@@ -6,7 +6,7 @@ import { getCountry, getDisplayCurrency } from "@/lib/get-country";
 import { COUNTRIES } from "@/lib/country";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { HubFaq } from "@/components/HubFaq";
-import { PreorderPriceTable, pricedPreorderGroups, preorderTableGroups, productAnchor } from "@/components/PreorderPriceTable";
+import { PreorderPriceTable, pricedPreorderGroups, preorderTableGroups } from "@/components/PreorderPriceTable";
 import { EbaySearchPanel } from "@/components/EbaySearchPanel";
 import { ReleaseAlertSignup } from "@/components/ReleaseAlertSignup";
 import { isAdMarketRow, lastChecked } from "@/lib/sealed-answer";
@@ -349,21 +349,6 @@ export default async function LegacyPreordersPage() {
       )}
       {launchWindow && !stillUpcoming && (
         <LaunchBoard setName="Legacy" groups={listed} currency={currency} place={info.place} className="mt-4" />
-      )}
-
-      {listed.length > 1 && (
-        <nav aria-label="Legacy products" className="mt-4 flex flex-wrap gap-2">
-          {listed.map((g) => (
-            <a
-              key={g.groupKey}
-              href={`#${productAnchor(g)}`}
-              className="chip bg-ink-800 text-xs text-slate-200 hover:bg-ink-700 [font-feature-settings:'lnum'_1]"
-            >
-              {g.name.replace(/^(Riftbound[:\s-]*)?Legacy[:\s-]*/i, "") || g.name}
-              {g.lowestPriceCents != null && <span className="num ml-1.5 text-gold">{formatMoney(g.lowestPriceCents, currency)}</span>}
-            </a>
-          ))}
-        </nav>
       )}
 
       {listed.length > 0 ? (

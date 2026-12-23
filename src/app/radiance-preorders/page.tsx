@@ -6,7 +6,7 @@ import { COUNTRIES } from "@/lib/country";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { HubFaq } from "@/components/HubFaq";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
-import { PreorderPriceTable, pricedPreorderGroups, preorderTableGroups, productAnchor } from "@/components/PreorderPriceTable";
+import { PreorderPriceTable, pricedPreorderGroups, preorderTableGroups } from "@/components/PreorderPriceTable";
 import { boxLine, isAdMarketRow } from "@/lib/sealed-answer";
 import { offerStock, openStoreCount } from "@/lib/sealed-offers";
 import { formatMoney } from "@/lib/format";
@@ -319,25 +319,6 @@ export default async function RadiancePreordersPage() {
           </dl>
         )}
       </header>
-
-      {/* Jump links: one chip per product, in the table's own order, so a reader
-          after the Vault Bundle or a Showdown Deck gets there in one tap. */}
-      {listed.length > 1 && (
-        <nav aria-label="Radiance products" className="mt-4 flex flex-wrap gap-2">
-          {listed.map((g) => (
-            <a
-              key={g.groupKey}
-              href={`#${productAnchor(g)}`}
-              className="chip bg-ink-800 text-xs text-slate-200 hover:bg-ink-700 [font-feature-settings:'lnum'_1]"
-            >
-              {g.name.replace(/^(Riftbound[:\s-]*)?Radiance[:\s-]*/i, "") || g.name}
-              {g.lowestPriceCents != null && (
-                <span className="num ml-1.5 text-gold">{formatMoney(g.lowestPriceCents, currency)}</span>
-              )}
-            </a>
-          ))}
-        </nav>
-      )}
 
       {/* The eBay strip that sat here went on 2026-10-19 (owner): each
           product now opens with its own eBay search row (PreorderPriceTable). */}

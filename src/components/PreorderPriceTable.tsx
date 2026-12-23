@@ -5,14 +5,15 @@ import { formatMoney } from "@/lib/format";
 import type { SealedGroup } from "@/lib/sealed-import";
 import type { Country } from "@/lib/country";
 import { CheckedAgo } from "@/components/CheckedAgo";
+import { OpenLinkedProduct } from "@/components/OpenLinkedProduct";
 import { SealedWatchButton } from "@/components/SealedWatchButton";
+import { folds, TOP_STORES } from "@/lib/row-filter";
 import {
   headlineOffer,
   offerStock,
   offerStockLabel,
   openStoreCount,
   rankOffers,
-  type OfferStock,
   type SealedOffer,
 } from "@/lib/sealed-offers";
 
@@ -25,6 +26,14 @@ import {
 // expected to have sourced `groups` from getPreorderGroups() (never
 // getSealedGroups(), which mixes in in-stock inventory), and the disclosure
 // paragraph below says so explicitly.
+
+// ONE LIST, ONE LINE A PRODUCT (2026-12-23; DECISIONS.md "Pre-order pages: one
+// line a product"). Every product's whole table used to stand under the last:
+// 17 phone screens for Legacy's 15 products, 29 for Radiance. A product is now
+// one line (its name, its cheapest open store and price, how many offers) that
+// opens to the same rows in the same order. The first one, the booster box, is
+// open; a list of 13 stores or more shows the cheapest ten first, as a card page
+// does (lib/row-filter.ts). Every row is in the HTML, open or closed.
 
 // STOCK STATE (2026-09-24; DECISIONS.md "Sold-out pre-orders ranked as the
 // cheapest"). Every offer carries a badge — "Pre-order open", "Sold out" or
@@ -131,12 +140,6 @@ export function productAnchor(g: Pick<SealedGroup, "groupKey">): string {
   return `p-${g.groupKey.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 }
 
-const BADGE: Record<OfferStock, string> = {
-  open: "bg-emerald-500/15 text-emerald-300",
-  soldout: "bg-red-500/10 text-red-300",
-  unknown: "bg-ink-800 text-slate-400",
-};
-
 export function PreorderPriceTable({
   groups,
   country,
@@ -186,12 +189,13 @@ export function PreorderPriceTable({
     <div>
       <p className="text-xs text-slate-500">
         {shown.length} product{shown.length === 1 ? "" : "s"} · {storeCount} store{storeCount === 1 ? "" : "s"} {taking}
-        {" "}· booster boxes and packs first · in each, an eBay search, then open eBay listings (paid links),
+        {" "}· open a product for every price · in each, an eBay search, then open eBay listings (paid links),
         then stores {taking} cheapest first
       </p>
 
-      <div className="mt-4 space-y-4">
-        {shown.map((g) => {
+      <OpenLinkedProduct />
+      <div className="card-surface mt-4 divide-y divide-ink-800 overflow-hidden">
+        {shown.map((g, i) => {
           // OPEN OFFERS ONLY (2026-10-19, owner: "some of the other stores might
           // be out of stock so make sure they're removed"). A sold-out or
           // unconfirmed row is no longer drawn; the product's count says how
@@ -204,141 +208,143 @@ export function PreorderPriceTable({
           // 2026-10-15). Ties resolve exactly as they did before the pin.
           const headline = headlineOffer(rankOffers(g.listings, now), now);
           const open = openStoreCount(rows, now);
+          const none = released ? "No store has it in stock right now" : "No store is taking pre-orders right now";
+          // The pinned eBay rows are never folded away; the stores after them are, past the cheapest ten.
+          const pins = rows.filter((l) => isEbayRetailer(l.retailer)).length;
+          const cut = folds(rows.length - pins) ? pins + TOP_STORES : rows.length;
+          const row = (l: (typeof rows)[number], rank: number) => {
+            const overPct =
+              headline && headline.priceCents > 0
+                ? Math.round(((l.priceCents - headline.priceCents) / headline.priceCents) * 100)
+                : 0;
+            const isEbay = isEbayRetailer(l.retailer);
+            const paid = isPaidLink(affiliateUrl(l.url, l.retailer, page));
+            return (
+              <li
+                key={`${g.groupKey}-${l.retailer}`}
+                data-stock="open"
+                className="flex items-center justify-between gap-3 px-4 py-2.5"
+              >
+                <span className="min-w-0">
+                  <span className="block truncate text-sm text-slate-300">{l.retailerName}</span>
+                  <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[11px]">
+                    <span className="rounded bg-emerald-500/15 px-1.5 py-px font-semibold text-emerald-300">
+                      {offerStockLabel("open", !released)}
+                    </span>
+                    <CheckedAgo iso={l.lastSeen} className="text-slate-500" />
+                    {paid && <PaidLinkTag />}
+                  </span>
+                  {isEbay && (
+                    // What the row IS. Not "may be lower than this": it is
+                    // already the cheapest valid listing the importer found.
+                    // On a phone it stood six lines high beside the price; the blue row above says the same there.
+                    <span data-ebay-note className="mt-0.5 block text-[11px] text-slate-500 max-sm:hidden">
+                      eBay listing at our last check — eBay prices change often
+                    </span>
+                  )}
+                </span>
+                <span className="flex shrink-0 items-center gap-3">
+                  {/* On a phone the "+N%" stands under the price, so the store's name keeps its room. */}
+                  <span className="flex flex-col-reverse items-end sm:flex-row sm:items-center sm:gap-3">
+                    {overPct > 0 && <span className="num text-[11px] text-slate-500">+{overPct}%</span>}
+                    <span className="num text-sm font-semibold text-white">{formatMoney(l.priceCents, currency)}</span>
+                  </span>
+                  <OutboundLink
+                    href={affiliateUrl(l.url, l.retailer, page)}
+                    retailer={l.retailer}
+                    country={country}
+                    kind="sealed"
+                    cardName={g.name}
+                    price={l.priceCents / 100}
+                    positionInList={rank + 1}
+                    inStock
+                    pageType={pageType}
+                    surface="table"
+                    // lnum only: tabular figures widen Inter's hyphen ('Pre -order').
+                    // An open eBay row is the same button as every store (owner,
+                    // 2026-11-01: "blend in").
+                    className="btn-ghost px-2.5 py-1 text-xs [font-feature-settings:'lnum'_1]"
+                  >
+                    {isEbay ? "View on eBay" : released ? "Buy" : "Pre-order"}
+                  </OutboundLink>
+                </span>
+              </li>
+            );
+          };
           return (
-            <section key={g.groupKey} id={productAnchor(g)} className="card-surface scroll-mt-header overflow-hidden" data-group={g.groupKey}>
-              {/* Two rows on a phone (2026-12-22): beside "cheapest open · <a long store name>", which never wraps, the
-                  product's own name was squeezed to "Ra…" and its count to one word a line. */}
-              <div className="border-b border-ink-800 px-4 py-3 sm:flex sm:items-center sm:justify-between sm:gap-3">
-                <div className="min-w-0">
-                  <h3 className="font-bold leading-snug text-white">{g.name}</h3>
-                  <p className="mt-0.5 text-xs text-slate-500">
-                    {open > 0
-                      ? `${open} store${open === 1 ? "" : "s"} ${taking}`
-                      : released
-                        ? "No store has it in stock right now"
-                        : "No store is taking pre-orders right now"}
+            <section key={g.groupKey} id={productAnchor(g)} className="scroll-mt-header" data-group={g.groupKey}>
+              <details className="group/product" open={i === 0 && rows.length > 0}>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-ink-800/40 focus-visible:-outline-offset-2 [&::-webkit-details-marker]:hidden">
+                  <span className="min-w-0">
+                    <h3 className="font-bold leading-snug text-white">{g.name}</h3>
+                    <span className={`mt-0.5 block truncate text-xs text-slate-400 ${headline ? "" : "max-sm:hidden"}`}>
+                      {headline ? <>cheapest open · {headline.retailerName}</> : none}
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-right">
+                    {headline ? (
+                      <span className="num block font-extrabold leading-6 text-brand-400 sm:text-lg" data-headline>
+                        {formatMoney(headline.priceCents, currency)}
+                      </span>
+                    ) : (
+                      <span className="block text-sm font-bold text-slate-400">Sold out everywhere</span>
+                    )}
+                    <span className="mt-0.5 flex items-center justify-end gap-1.5 text-xs font-semibold text-slate-300">
+                      {rows.length > 0 ? `${rows.length} offer${rows.length === 1 ? "" : "s"}` : "Details"}
+                      <span aria-hidden className="text-base leading-none text-brand-400 transition-transform group-open/product:rotate-90">
+                        ›
+                      </span>
+                    </span>
+                  </span>
+                </summary>
+                {/* THE eBAY SEARCH, FIRST (2026-10-19, owner: "have the ebay link at
+                    the very top of the price rows and make it look similar to a
+                    price row except different colour. And get rid of the Paid
+                    link"). Shaped like a row, tinted eBay blue, and still a SEARCH:
+                    it names no price, so it never reads as a ranked offer. The
+                    commission disclosure is the paragraph under the table. */}
+                <div data-ebay-search className="flex items-center justify-between gap-3 border-y border-ink-800 bg-sky-500/10 px-4 py-2.5">
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-semibold text-sky-200">
+                      Search {label} for {g.name}
+                    </span>
+                    <span data-ebay-lower className="mt-0.5 block text-[11px] text-sky-300/80">
+                      eBay may have a lower price — listings change between our checks
+                    </span>
+                  </span>
+                  <OutboundLink
+                    href={ebaySearchUrl(country, ebaySealedQuery(g.name, g.productType), searchSource)}
+                    retailer="ebay_search"
+                    country={country}
+                    kind="sealed"
+                    cardName={g.name}
+                    pageType={pageType}
+                    surface="ebay_search"
+                    className="btn-ebay-ghost shrink-0 px-2.5 py-1 text-xs"
+                  >
+                    Search eBay
+                  </OutboundLink>
+                </div>
+                <ul className="divide-y divide-ink-800">{rows.slice(0, cut).map(row)}</ul>
+                {cut < rows.length && (
+                  <details className="group/more border-t border-ink-800">
+                    <summary className="cursor-pointer list-none px-4 py-3 text-center text-sm font-semibold text-brand-400 transition-colors hover:bg-ink-800/40 focus-visible:-outline-offset-2 [&::-webkit-details-marker]:hidden">
+                      <span className="group-open/more:hidden">Show all {rows.length} offers</span>
+                      <span className="hidden group-open/more:inline">Show the cheapest {TOP_STORES}</span>
+                    </summary>
+                    <ul className="divide-y divide-ink-800 border-t border-ink-800">{rows.slice(cut).map((l, n) => row(l, cut + n))}</ul>
+                  </details>
+                )}
+                <div className="flex items-center justify-between gap-3 border-t border-ink-800 px-4 py-2 text-xs text-slate-500">
+                  <p>
+                    {open > 0 ? `${open} store${open === 1 ? "" : "s"} ${taking}` : none}
                     {hidden > 0 ? ` · ${hidden} sold out or unconfirmed, not shown` : ""}
                   </p>
-                </div>
-                <div className="mt-1.5 flex items-center justify-between gap-2 sm:mt-0 sm:shrink-0 sm:justify-end sm:text-right">
-                  <div className="min-w-0">
-                    {headline ? (
-                      <>
-                        <div className="num text-lg font-extrabold text-brand-400" data-headline>
-                          {formatMoney(headline.priceCents, currency)}
-                        </div>
-                        <div className="text-[11px] text-slate-500">cheapest open · {headline.retailerName}</div>
-                      </>
-                    ) : (
-                      <div className="text-sm font-bold text-slate-400">Sold out everywhere</div>
-                    )}
-                  </div>
                   {/* Watch it (Plus/Premium, 2026-09-29): a restock or at-RRP
                       email for a pre-order that sells out — lib/sealed-watch.ts. */}
-                  <SealedWatchButton groupKey={g.groupKey} name={g.name} market={country} compact />
+                  <SealedWatchButton groupKey={g.groupKey} name={g.name} market={country} compact className="shrink-0" />
                 </div>
-              </div>
-              {/* THE eBAY SEARCH, FIRST (2026-10-19, owner: "have the ebay link at
-                  the very top of the price rows and make it look similar to a
-                  price row except different colour. And get rid of the Paid
-                  link"). Shaped like a row, tinted eBay blue, and still a SEARCH:
-                  it names no price, so it never reads as a ranked offer. The
-                  commission disclosure is the paragraph under the table. */}
-              <div data-ebay-search className="flex items-center justify-between gap-3 border-b border-ink-800 bg-sky-500/10 px-4 py-2.5">
-                <span className="min-w-0">
-                  <span className="block truncate text-sm font-semibold text-sky-200">
-                    Search {label} for {g.name}
-                  </span>
-                  <span data-ebay-lower className="mt-0.5 block text-[11px] text-sky-300/80">
-                    eBay may have a lower price — listings change between our checks
-                  </span>
-                </span>
-                <OutboundLink
-                  href={ebaySearchUrl(country, ebaySealedQuery(g.name, g.productType), searchSource)}
-                  retailer="ebay_search"
-                  country={country}
-                  kind="sealed"
-                  cardName={g.name}
-                  pageType={pageType}
-                  surface="ebay_search"
-                  className="btn-ebay-ghost shrink-0 px-2.5 py-1 text-xs"
-                >
-                  Search eBay
-                </OutboundLink>
-              </div>
-              <ul className="divide-y divide-ink-800">
-                {rows.map((l, rank) => {
-                  const state = offerStock(l, now);
-                  const isOpen = state === "open";
-                  const overPct =
-                    isOpen && headline && headline.priceCents > 0
-                      ? Math.round(((l.priceCents - headline.priceCents) / headline.priceCents) * 100)
-                      : 0;
-                  const isEbay = isEbayRetailer(l.retailer);
-                  // Exactly the rows orderPreorderRows moved to the top.
-                  const pinned = isEbay && isOpen;
-                  const paid = isPaidLink(affiliateUrl(l.url, l.retailer, page));
-                  return (
-                    <li
-                      key={`${g.groupKey}-${l.retailer}`}
-                      data-stock={state}
-                      className={`flex items-center justify-between gap-3 px-4 py-2.5 ${isOpen ? "" : "opacity-60"}`}
-                    >
-                      <span className="min-w-0">
-                        <span className={`block truncate text-sm ${isOpen ? "text-slate-300" : "text-slate-500"}`}>
-                          {l.retailerName}
-                        </span>
-                        <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[11px]">
-                          <span className={`rounded px-1.5 py-px font-semibold ${BADGE[state]}`}>
-                            {offerStockLabel(state, !released)}
-                          </span>
-                          <CheckedAgo iso={l.lastSeen} className="text-slate-500" />
-                          {paid && <PaidLinkTag />}
-                        </span>
-                        {pinned && (
-                          // What the row IS. Not "may be lower than this": it is
-                          // already the cheapest valid listing the importer found.
-                          <span data-ebay-note className="mt-0.5 block text-[11px] text-slate-500">
-                            eBay listing at our last check — eBay prices change often
-                          </span>
-                        )}
-                      </span>
-                      <span className="flex shrink-0 items-center gap-3">
-                        {overPct > 0 && <span className="num text-[11px] text-slate-500">+{overPct}%</span>}
-                        <span
-                          className={`num text-sm font-semibold ${isOpen ? "text-white" : "text-slate-500 line-through decoration-slate-600"}`}
-                        >
-                          {formatMoney(l.priceCents, currency)}
-                        </span>
-                        <OutboundLink
-                          href={affiliateUrl(l.url, l.retailer, page)}
-                          retailer={l.retailer}
-                          country={country}
-                          kind="sealed"
-                          cardName={g.name}
-                          price={l.priceCents / 100}
-                          positionInList={rank + 1}
-                          inStock={isOpen}
-                          pageType={pageType}
-                          surface="table"
-                          // lnum only: tabular figures widen Inter's hyphen ('Pre -order').
-                          // A sold-out or unconfirmed offer keeps its link (the store
-                          // may restock) but loses the button: no emphasis on a
-                          // purchase that probably cannot be made. An open eBay row
-                          // is the same button as every store (owner, 2026-11-01: "blend in").
-                          className={
-                            !isOpen
-                              ? "px-2.5 py-1 text-xs text-slate-500 underline-offset-2 hover:underline"
-                              : "btn-ghost px-2.5 py-1 text-xs [font-feature-settings:'lnum'_1]"
-                          }
-                        >
-                          {!isOpen ? "View" : isEbay ? "View on eBay" : released ? "Buy" : "Pre-order"}
-                        </OutboundLink>
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
+              </details>
             </section>
           );
         })}
