@@ -30287,3 +30287,19 @@ WhatsApp asks for link pictures "under 600KB in size" and says a link may otherw
   stand-in on purpose: Next keeps its last good copy when a new drawing throws, and would keep a stand-in for the whole day instead.
 - **The monitor** ("Pictures of shared links") is red for a stand-in as for an error, and yellow for a picture of 600 KB or more.
 - A long pair of prices in the movers' picture ("US$399.99 to US$799.99") ran over the edge of its row; it is drawn a little smaller.
+
+## 2026-12-23: On a phone every price list shows its price
+
+Eighteen pages measured at 390 px wide. The price list at the foot of every set page was a 480 px table in a 358 px card: on Origins all 435 prices were
+cut at the edge ("US$10,00") and nobody saw how many shops sell a card. The ten dearest cards on the rarity, type and printing pages, the live top ten in
+two posts and the release-day board (first used for Legacy on 29 January) hid their price the same way.
+
+- **Set pages:** a card is two lines, its name over its rarity, its price over its shops ("23 stores") and the owned tick. The layout is `.sg-t` in
+  `globals.css`, below 640 px only, and not classes on the cells: Origins has 452 rows and each is in the page twice. The owned tick still sits in the
+  row's last cell (`SetTickLayer`).
+- **The other three:** below 640 px the middle columns become a line under the name (`FacetPageBody`, `ArticleTopValue`, `LaunchBoard`). The board also
+  says where a product stands in words ("In stock at 5 stores · 2 sold out").
+- **From 640 px up nothing changes,** and the words, headings and order of every page are what they were, for search engines and AI readers too.
+- **Looked at and left:** the tables typed into the Signature and chase card posts (today's price is in the card's own cell; only the dated October and
+  November columns lie further right), `/release-dates` and `/market/report` (what matters is on the screen).
+- `tests/set-price-guide.test.ts`, `tests/facet-price-table.test.ts`, `tests/launch-fortnight.test.ts`.

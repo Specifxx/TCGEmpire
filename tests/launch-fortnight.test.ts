@@ -1,10 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import * as React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { buildReleaseEmail, launchStockFact, msrpSignupOpen, MSRP_ALERT_WINDOW_DAYS, type LaunchProduct } from "../src/lib/release-alerts";
 import { isAtMsrp, msrpCents } from "../src/lib/msrp";
 
 // Launch fortnight (2026-12-21): the "in stock under MSRP" signup and the launch board.
+
+// tsx compiles JSX to React.createElement here; give it a React.
+(globalThis as { React?: typeof React }).React = React;
 
 const p = (over: Partial<LaunchProduct>): LaunchProduct => ({
   name: "Legacy Booster Box",
@@ -86,4 +91,37 @@ test("launch board counts real stores only: in stock, sold out, cheapest", async
   assert.equal(rows[0].soldOut, 1);
   assert.equal(rows[0].lowestCents, 12500);
   assert.equal(checkedAt, Date.parse(fresh));
+});
+
+test("on a phone the launch board is the product with its stock and MSRP, and the price beside it", async () => {
+  const { LaunchBoard, stockLine } = await import("../src/components/LaunchBoard");
+  assert.equal(stockLine({ inStock: 5, soldOut: 2 }), "In stock at 5 stores · 2 sold out");
+  assert.equal(stockLine({ inStock: 1, soldOut: 0 }), "In stock at 1 store");
+  assert.equal(stockLine({ inStock: 0, soldOut: 3 }), "Sold out at all 3 stores");
+  assert.equal(stockLine({ inStock: 0, soldOut: 1 }), "Sold out at the one store that lists it");
+
+  const fresh = new Date().toISOString();
+  const l = (retailer: string, priceCents: number, inStock: boolean) => ({ retailer, retailerName: retailer, priceCents, url: "https://x", inStock, lastSeen: fresh });
+  const group = (name: string, listings: ReturnType<typeof l>[], msrpCents: number | null) => ({
+    groupKey: `LGC|${name}`, name, productType: name, setCode: "LGC", imageUrl: null, lowestPriceCents: null, storeCount: listings.length,
+    msrpCents, atMsrp: false, overMsrpPct: null, firstSeenAt: null, listings,
+  });
+  const html = renderToStaticMarkup(
+    React.createElement(LaunchBoard, {
+      setName: "Legacy", currency: "USD", place: "the US",
+      groups: [
+        group("Booster Box", [l("storea", 13199, true), l("storeb", 14000, true), l("storec", 11000, false)], 12000),
+        group("Vault Bundle", [l("storea", 3999, false)], 3499),
+      ],
+    }),
+  );
+  // Its price lay beyond the edge of a 390 px screen while the table was 520 px wide (until 23 December 2026).
+  assert.doesNotMatch(html, /min-w-\[/);
+  // What a phone draws: without the cells and headings that only appear from `sm` up.
+  const small = html.replace(/<(t[hd]) class="[^"]*\bhidden\b[^"]*sm:table-cell[^"]*">[\s\S]*?<\/\1>/g, "").replace(/<span class="hidden sm:inline">[\s\S]*?<\/span>/g, "");
+  assert.equal((small.match(/<th /g) ?? []).length, 2);
+  const said = small.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  for (const part of ["Booster Box In stock at 2 stores · 1 sold out 10% above MSRP (US$120.00) US$131.99", "Vault Bundle Sold out at the one store that lists it Sold out"]) {
+    assert.ok(said.includes(part), `"${part}" in "${said}"`);
+  }
 });

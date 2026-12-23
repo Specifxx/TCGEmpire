@@ -192,29 +192,36 @@ export async function FacetPageBody({
             <h2 id="facet-price-table" className="mb-2 text-lg font-bold text-white">
               Most valuable Riftbound {facet.label} cards right now
             </h2>
-            <table className="w-full min-w-[480px] text-left text-sm">
+            <table className="w-full text-left text-sm">
               <thead className="text-xs uppercase tracking-wide text-slate-500">
                 <tr>
                   <th scope="col" className="py-1.5 pr-3 font-semibold">Card</th>
-                  <th scope="col" className="py-1.5 pr-3 font-semibold">Set</th>
-                  <th scope="col" className="py-1.5 pr-3 font-semibold">Rarity</th>
-                  <th scope="col" className="py-1.5 pr-3 text-right font-semibold">Lowest price</th>
-                  <th scope="col" className="py-1.5 text-right font-semibold">Stores</th>
+                  <th scope="col" className="hidden py-1.5 pr-3 font-semibold sm:table-cell">Set</th>
+                  <th scope="col" className="hidden py-1.5 pr-3 font-semibold sm:table-cell">Rarity</th>
+                  <th scope="col" className="py-1.5 text-right font-semibold sm:pr-3">Lowest price</th>
+                  <th scope="col" className="hidden py-1.5 text-right font-semibold sm:table-cell">Stores</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-ink-800 text-slate-300">
-                {rows.map(({ c, cents }) => (
+                {rows.map(({ c, cents }) => {
+                  const stores = c._count?.retailerPrices ?? 0;
+                  return (
                   <tr key={c.id}>
                     <td className="py-1.5 pr-3">
-                      <Link href={`/card/${c.slug ?? c.id}`} className="text-brand-300 hover:underline">{c.name}</Link>
-                      {c.collectorNumber ? <span className="ml-1 text-xs text-slate-500">#{c.collectorNumber}</span> : null}
+                      <Link href={`/card/${c.slug ?? c.id}`} className="text-brand-300 hover:underline">{c.name}</Link>{" "}
+                      {c.collectorNumber ? <span className="text-xs text-slate-500">#{c.collectorNumber}</span> : null}
+                      {/* On a phone the set, the rarity and the stores are a line under the name, so the price is on the screen. */}
+                      <span className="block text-xs text-slate-500 sm:hidden">
+                        {[c.setName ?? c.setCode, c.rarity, `${stores}\u00a0${stores === 1 ? "store" : "stores"}`].filter(Boolean).join(" · ")}
+                      </span>
                     </td>
-                    <td className="py-1.5 pr-3">{c.setName ?? c.setCode}</td>
-                    <td className="py-1.5 pr-3">{c.rarity ?? "—"}</td>
-                    <td className="num py-1.5 pr-3 text-right font-semibold text-white">{formatMoney(cents, COUNTRIES[country].currency)}</td>
-                    <td className="num py-1.5 text-right">{c._count?.retailerPrices ?? 0}</td>
+                    <td className="hidden py-1.5 pr-3 sm:table-cell">{c.setName ?? c.setCode}</td>
+                    <td className="hidden py-1.5 pr-3 sm:table-cell">{c.rarity ?? "—"}</td>
+                    <td className="num whitespace-nowrap py-1.5 text-right font-semibold text-white sm:pr-3">{formatMoney(cents, COUNTRIES[country].currency)}</td>
+                    <td className="num hidden py-1.5 text-right sm:table-cell">{stores}</td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
             <p className="mt-2 text-xs text-slate-500">

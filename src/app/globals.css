@@ -830,6 +830,21 @@ html[data-bb="box"][data-bb-empty] .bb-slot {
   .pg-sb {
     @apply inline-flex min-h-11 items-center gap-1 rounded uppercase tracking-wide transition-colors hover:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60 sm:[@media(pointer:fine)]:min-h-0 sm:[@media(pointer:fine)]:py-1;
   }
+  /* The price list on a set page (components/sets/SetPriceGuide.tsx) on a phone: two lines a row, the name over the
+     rarity and the price over the stores, so nothing lies past the edge of the screen (2026-12-23; the table was 480px
+     wide and cut its prices). Here and not in the markup: a set has up to 452 rows, and each is in the page twice. */
+  @media (max-width: 639px) {
+    .sg-t, .sg-t > thead, .sg-t > tbody { @apply block; }
+    .sg-t > * > tr { @apply grid grid-cols-[auto_minmax(0,1fr)_auto]; }
+    .sg-t > * > tr > :nth-child(1) { @apply col-span-2 pr-2; }
+    .sg-t > * > tr > :nth-child(2) { @apply col-start-1 row-start-2 self-center pb-2 pl-4 pr-0 pt-0.5 text-xs; }
+    .sg-t > * > tr > :nth-child(3) { @apply col-start-3 row-start-1 pl-0 pr-4; }
+    .sg-t > * > tr > :nth-child(4) { @apply col-span-2 col-start-2 row-start-2 pb-2 pl-3 pt-0.5 font-sans text-xs; }
+    .sg-t > thead > tr > :nth-child(2n) { @apply sr-only; }
+    .sg-1, .sg-n { @apply inline-block; }
+    .sg-1::after { content: " store"; }
+    .sg-n::after { content: " stores"; }
+  }
 }
 
 /* ---------------------------------------------------------------------------

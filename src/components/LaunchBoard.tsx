@@ -10,6 +10,11 @@ import { productAnchor } from "./PreorderPriceTable";
 // TCGplayer's market-price reference), and the board says when that run read
 // them. It renders nothing new on its own: it is a summary of the price table
 // under it, in the order buyers ask ("can I get a box at retail today?").
+//
+// On a phone a row is the product with its stock line and its MSRP under the
+// name, and the price at the right (2026-12-23): as a table 520 px wide the
+// price and the MSRP lay beyond the screen's edge. A new column needs a place
+// in both (tests/launch-fortnight.test.ts).
 
 // lib/sealed-watch.ts isRealSealedStore, copied so this component never imports the database module.
 const isRealSealedStore = (retailer: string) => !/^ebay(_|$)/i.test(retailer) && retailer.toLowerCase() !== "tcgplayer";
@@ -43,6 +48,12 @@ export function launchBoardRows(groups: SealedGroup[], now: number = Date.now())
     return { groupKey: g.groupKey, name: g.name, inStock, soldOut, lowestCents: lowest, msrpCents: g.msrpCents };
   });
   return { rows: rows.filter((r) => r.inStock + r.soldOut > 0), checkedAt };
+}
+
+/** "In stock at 5 stores · 2 sold out": a row's stock in words, the phone's line under the name. Pure. */
+export function stockLine(r: Pick<LaunchBoardRow, "inStock" | "soldOut">): string {
+  if (!r.inStock) return `Sold out at ${r.soldOut === 1 ? "the one store that lists it" : `all ${r.soldOut} stores`}`;
+  return `In stock at ${r.inStock} ${r.inStock === 1 ? "store" : "stores"}${r.soldOut ? ` · ${r.soldOut} sold out` : ""}`;
 }
 
 function Status({ r, currency }: { r: LaunchBoardRow; currency: string }) {
@@ -85,14 +96,14 @@ export function LaunchBoard({
         with every run; stock moves fast at launch, so check the store before you pay.
       </p>
       <div className="mt-4 overflow-x-auto">
-        <table className="w-full min-w-[520px] text-left text-sm">
+        <table className="w-full text-left text-sm">
           <thead>
             <tr className="border-b border-white/10 text-[11px] uppercase tracking-wide text-slate-400">
               <th className="py-2 pr-3 font-semibold">Product</th>
-              <th className="py-2 pr-3 font-semibold">In stock</th>
-              <th className="py-2 pr-3 font-semibold">Sold out</th>
-              <th className="py-2 pr-3 font-semibold">Cheapest</th>
-              <th className="py-2 font-semibold">vs MSRP</th>
+              <th className="hidden py-2 pr-3 font-semibold sm:table-cell">In stock</th>
+              <th className="hidden py-2 pr-3 font-semibold sm:table-cell">Sold out</th>
+              <th className="py-2 text-right font-semibold sm:pr-3 sm:text-left">Cheapest</th>
+              <th className="hidden py-2 font-semibold sm:table-cell">vs MSRP</th>
             </tr>
           </thead>
           <tbody>
@@ -102,11 +113,26 @@ export function LaunchBoard({
                   <a href={`#${productAnchor(r)}`} className="font-semibold text-white hover:underline">
                     {r.name}
                   </a>
+                  <p className="mt-0.5 text-xs text-slate-400 sm:hidden">{stockLine(r)}</p>
+                  {r.lowestCents != null && (
+                    <p className="mt-1.5 sm:hidden">
+                      <Status r={r} currency={currency} />
+                    </p>
+                  )}
                 </td>
-                <td className="num py-2 pr-3 text-emerald-400">{r.inStock} {r.inStock === 1 ? "store" : "stores"}</td>
-                <td className="num py-2 pr-3 text-slate-400">{r.soldOut}</td>
-                <td className="num py-2 pr-3 font-bold text-white">{r.lowestCents != null ? formatMoney(r.lowestCents, currency) : "—"}</td>
-                <td className="py-2">
+                <td className="num hidden py-2 pr-3 text-emerald-400 sm:table-cell">{r.inStock} {r.inStock === 1 ? "store" : "stores"}</td>
+                <td className="num hidden py-2 pr-3 text-slate-400 sm:table-cell">{r.soldOut}</td>
+                <td className="num whitespace-nowrap py-2 text-right align-top font-bold text-white sm:pr-3 sm:text-left">
+                  {r.lowestCents != null ? (
+                    formatMoney(r.lowestCents, currency)
+                  ) : (
+                    <>
+                      <span className="font-semibold text-slate-400 sm:hidden">Sold out</span>
+                      <span className="hidden sm:inline">—</span>
+                    </>
+                  )}
+                </td>
+                <td className="hidden py-2 sm:table-cell">
                   <Status r={r} currency={currency} />
                 </td>
               </tr>
