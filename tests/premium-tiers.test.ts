@@ -236,7 +236,7 @@ test("TIER_COMPARISON is exactly the 2026-09-25 lineup, in order, with no ad-fre
       // 2026-09-29, "Premium works while you're away": the sealed watches
       // (any paid tier, Plus capped) and the deck price watch (Premium),
       // before Ad-free, which stays last.
-      "Sealed watches — restock, at-RRP (AU/US/UK) and price alerts, checked about every six hours",
+      "Sealed watches — restock, at-RRP (US/UK) and price alerts, checked about every six hours",
       "Deck price watch — email when a deck's delivered total drops",
       // 2026-10-09, "add more premium features": full history + CSV (Plus),
       // graded tracking (Plus) and auction alerts (Premium).

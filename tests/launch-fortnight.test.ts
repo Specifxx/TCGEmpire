@@ -20,13 +20,13 @@ const p = (over: Partial<LaunchProduct>): LaunchProduct => ({
   ...over,
 });
 
-test("Legacy uses its own published MSRP, never the generic table's, and none where none is published", () => {
+test("Legacy uses its own published MSRP, and none where none is published", () => {
   assert.equal(msrpCents("Booster Box", "US", "LGC"), 12000);
   assert.equal(msrpCents("Bundle", "US", "LGC"), 3499);
   assert.equal(msrpCents("Booster Box", "AU", "LGC"), null);
   assert.equal(msrpCents("Booster Case", "US", "LGC"), null);
-  // Other sets keep the generic table.
-  assert.equal(msrpCents("Booster Box", "US", "RAD"), msrpCents("Booster Box", "US"));
+  // A box of no set has none: nothing is lent from one set to another.
+  assert.equal(msrpCents("Booster Box", "US"), null);
   assert.equal(isAtMsrp(13000, "Booster Box", "US", "LGC"), false);
   assert.equal(isAtMsrp(12200, "Booster Box", "US", "LGC"), true); // 2% tolerance
 });

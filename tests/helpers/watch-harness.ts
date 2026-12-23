@@ -215,7 +215,7 @@ export function group(listings: Listing[], over: Partial<SealedGroup> = {}): Sea
     imageUrl: null,
     lowestPriceCents: null,
     storeCount: 0,
-    msrpCents: 14400,
+    msrpCents: 12000,
     atMsrp: false,
     overMsrpPct: null,
     firstSeenAt: null,

@@ -128,7 +128,7 @@ The live version of every number here is on **[the Legacy pre-order comparison](
 | Eurozone | €119.00 (SpellNexus) | **Open** | €119.00 (SpellNexus) |
 | Singapore | S$200.00 (TEFUDA) | Open | S$200.00 (TEFUDA) |
 
-The US distributor's list price for the 24-pack Legacy Booster Display is **US$120**. Riot has published no price itself, and no list price outside the US has been announced, so every other market's number is the store's own.
+The US distributor's list price for the 24-pack Legacy Booster Display is **US$120**. Riot has published no price itself. The UK distributor, Asmodee UK, gives an RRP of £4.99 a pack (£119.76 for 24); every other market's number is the store's own.
 
 ### Canada: eight stores, six sold out
 

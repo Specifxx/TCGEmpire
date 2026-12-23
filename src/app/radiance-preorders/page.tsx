@@ -431,8 +431,8 @@ export default async function RadiancePreordersPage() {
       <section className="card-surface mt-8 p-6">
         <h2 className="text-xl font-extrabold text-white">What each Radiance product is</h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-400">
-          Contents are from the retailer sheet; list prices are the US distributor MSRP. Riot has not published a price
-          and no MSRP outside the US has been announced — the prices above are what stores are actually asking.
+          Contents are from the retailer sheet; list prices are the US distributor MSRP. Riot has not published a price;
+          the UK distributor, Asmodee UK, gives an RRP of £4.99 a pack and £34.99 a Vault. The prices above are what stores are actually asking.
         </p>
         <dl className="mt-4 grid gap-3 sm:grid-cols-2">
           {RADIANCE_PRODUCTS.map((p) => (

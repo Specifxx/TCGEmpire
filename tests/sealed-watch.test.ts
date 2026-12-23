@@ -50,11 +50,17 @@ test("the numbers and the pure rules", () => {
   assert.equal(sealedOfferState([offer(15000, { inStock: false }), offer(16000, { retailer: "shopy", inStock: false, lastSeen: STALE })], NOW).soldOutEverywhere, false, "a stale store is unknown, not sold out");
   assert.equal(sealedOfferState([offer(15000, { lastSeen: STALE })], NOW).unknown, true);
   // RRP: at or under (2% tolerance, lib/msrp.ts), and news.
-  assert.equal(shouldEmailSealedRrp({ priceCents: 14400, productType: "Booster Box", market: "US", lastAtRrp: null }), true);
-  assert.equal(shouldEmailSealedRrp({ priceCents: 14400, productType: "Booster Box", market: "US", lastAtRrp: true }), false, "already told");
-  assert.equal(shouldEmailSealedRrp({ priceCents: 14400, productType: "Booster Box", market: "US", lastAtRrp: false }), true, "after being over RRP: news again");
-  assert.equal(shouldEmailSealedRrp({ priceCents: 16000, productType: "Booster Box", market: "US", lastAtRrp: null }), false);
-  assert.equal(shouldEmailSealedRrp({ priceCents: 100, productType: "Sleeve", market: "US", lastAtRrp: null }), false, "no published RRP: never");
+  const box = { productType: "Booster Box", market: "US", setCode: "OGN", groupKey: "OGN|Booster Box" } as const;
+  assert.equal(shouldEmailSealedRrp({ ...box, priceCents: 12000, lastAtRrp: null }), true);
+  assert.equal(shouldEmailSealedRrp({ ...box, priceCents: 12000, lastAtRrp: true }), false, "already told");
+  assert.equal(shouldEmailSealedRrp({ ...box, priceCents: 12000, lastAtRrp: false }), true, "after being over RRP: news again");
+  assert.equal(shouldEmailSealedRrp({ ...box, priceCents: 12999, lastAtRrp: null }), false, "8% over is not at RRP");
+  assert.equal(shouldEmailSealedRrp({ ...box, market: "AU", priceCents: 100, lastAtRrp: null }), false, "no RRP published in Australia: never");
+  assert.equal(shouldEmailSealedRrp({ ...box, productType: "Booster Case", groupKey: "OGN|Booster Case", priceCents: 100, lastAtRrp: null }), false, "nor for a case");
+  // A product of its own is held to its own list price, not to its type's.
+  const gift = { productType: "Bundle", market: "US", setCode: null, groupKey: "giftoftheriftbundle" } as const;
+  assert.equal(shouldEmailSealedRrp({ ...gift, priceCents: 9499, lastAtRrp: null }), true);
+  assert.equal(shouldEmailSealedRrp({ ...gift, priceCents: 11900, lastAtRrp: null }), false);
   assert.equal(shouldEmailSealedTarget({ priceCents: 14000, targetCents: 14000, lastEmailedCents: null, lastNotifiedAt: null, now: NOW }), true);
   assert.equal(shouldEmailSealedTarget({ priceCents: 13500, targetCents: 14000, lastEmailedCents: 14000, lastNotifiedAt: hoursAgo(30), now: NOW }), false, "3.6% under the last email: not news");
   assert.equal(shouldEmailSealedTarget({ priceCents: 13300, targetCents: 14000, lastEmailedCents: 14000, lastNotifiedAt: hoursAgo(30), now: NOW }), true);
@@ -93,7 +99,7 @@ test("restock: sold out at every real store for 5h, then a real store has it —
   assert.equal(item.kind, "sealed_restock");
   assert.equal(item.store.name, "Shop X");
   assert.match(item.store.url, /shopx\.example/);
-  assert.equal(item.rrpCents, 14400);
+  assert.equal(item.rrpCents, 12000);
   assert.deepEqual(item.soldOutAt, hoursAgo(7));
   const w = long.writeFor("s1")!;
   assert.equal(w.soldOutAt, null);
@@ -102,7 +108,7 @@ test("restock: sold out at every real store for 5h, then a real store has it —
   assert.equal(w.lastAtRrp, false);
   const built = buildSealedWatchEmail(item);
   assert.match(built.subject, /^Origins Booster Box is back in stock: US\$150\.00 at Shop X$/);
-  assert.match(built.html, /RRP US\$144\.00 — US\$6\.00 over/);
+  assert.match(built.html, /RRP US\$120\.00 — US\$30\.00 over/);
   assert.match(built.html, /Checked /);
   assert.match(built.text, /Stop watching this product: https:/);
   const snooze = verifyAlertAction(new URL(item.actions!.snooze).searchParams.get("t"), NOW);
@@ -110,31 +116,31 @@ test("restock: sold out at every real store for 5h, then a real store has it —
 });
 
 test("at RRP: fires the first time and again only after a run saw it over RRP", async () => {
-  const at = sealedHarness([sealedRow("s1", plus, { lastPriceCents: 16000 })], { groups: [group([offer(14400)])] });
+  const at = sealedHarness([sealedRow("s1", plus, { lastPriceCents: 16000 })], { groups: [group([offer(12000)])] });
   const s1 = await at.run();
   assert.equal(s1.rrp, 1);
   assert.equal(at.sent[0]!.item.kind, "sealed_rrp");
-  assert.match(sealedWatchCopy(at.sent[0]!.item).subject, /is at RRP: US\$144\.00 at Shop X \(RRP US\$144\.00\)/);
+  assert.match(sealedWatchCopy(at.sent[0]!.item).subject, /is at RRP: US\$120\.00 at Shop X \(RRP US\$120\.00\)/);
   assert.equal(at.writeFor("s1")!.lastAtRrp, true);
   // Still at RRP two days on: already told (and the price is not a material drop).
-  const still = sealedHarness([sealedRow("s1", plus, { lastPriceCents: 14400, lastAtRrp: true, lastEmailedCents: 14400, lastNotifiedAt: daysAgo(2) })], { groups: [group([offer(14400)])] });
+  const still = sealedHarness([sealedRow("s1", plus, { lastPriceCents: 12000, lastAtRrp: true, lastEmailedCents: 12000, lastNotifiedAt: daysAgo(2) })], { groups: [group([offer(12000)])] });
   const s2 = await still.run();
   assert.equal(s2.rrp, 0);
   assert.equal(still.sent.length, 0);
   // Over RRP: the flag resets. Back at RRP: news.
-  const over = sealedHarness([sealedRow("s1", plus, { lastPriceCents: 14400, lastAtRrp: true, lastEmailedCents: 14400, lastNotifiedAt: daysAgo(2) })], { groups: [group([offer(17000)])] });
+  const over = sealedHarness([sealedRow("s1", plus, { lastPriceCents: 12000, lastAtRrp: true, lastEmailedCents: 12000, lastNotifiedAt: daysAgo(2) })], { groups: [group([offer(17000)])] });
   await over.run();
   assert.equal(over.writeFor("s1")!.lastAtRrp, false);
-  const back = sealedHarness([sealedRow("s1", plus, { lastPriceCents: 17000, lastAtRrp: false, lastEmailedCents: 14400, lastNotifiedAt: daysAgo(2) })], { groups: [group([offer(14400)])] });
+  const back = sealedHarness([sealedRow("s1", plus, { lastPriceCents: 17000, lastAtRrp: false, lastEmailedCents: 12000, lastNotifiedAt: daysAgo(2) })], { groups: [group([offer(12000)])] });
   const s3 = await back.run();
   assert.equal(s3.rrp, 1);
 });
 
 test("a PRE-ORDER set never emails 'at RRP' (its RRP is unknown), a released set still does", async () => {
-  // RAD (Radiance) is unreleased: msrp.ts is keyed by product type + market, so the
-  // current set's RRP must not be applied to a box that isn't out yet.
+  // RAD (Radiance) is unreleased here: a store's ask for a box it is still waiting
+  // for is never "in stock at RRP", whatever its list price.
   const pre = sealedHarness([sealedRow("s1", plus, { groupKey: "RAD|Booster Box" })], {
-    groups: [group([offer(14400)], { groupKey: "RAD|Booster Box", name: "Radiance Booster Box", setCode: "RAD" })],
+    groups: [group([offer(12000)], { groupKey: "RAD|Booster Box", name: "Radiance Booster Box", setCode: "RAD" })],
     now: new Date("2026-10-10T09:00:00Z"), // before Radiance's 23 Oct release
   });
   // As Radiance was flagged before release (helpers/upcoming-set.ts).
@@ -143,7 +149,7 @@ test("a PRE-ORDER set never emails 'at RRP' (its RRP is unknown), a released set
   assert.ok(!pre.sent.some((m) => m.item.kind === "sealed_rrp"));
   assert.ok(!pre.sent.some((m) => m.item.rrpCents != null), "no RRP line on any email for a pre-order group");
   // A released set still fires.
-  const rel = sealedHarness([sealedRow("s1", plus)], { groups: [group([offer(14400)])] });
+  const rel = sealedHarness([sealedRow("s1", plus)], { groups: [group([offer(12000)])] });
   assert.equal((await rel.run()).rrp, 1);
 });
 
@@ -155,7 +161,7 @@ test("a target beats every other trigger; a drop needs no target and a material 
   assert.equal(t.sent[0]!.item.kind, "sealed_target");
   assert.match(sealedWatchCopy(t.sent[0]!.item).subject, /hit your US\$144\.00 target: US\$140\.00 at Shop X/);
 
-  // Every price below is OVER RRP (US$144 + 2%), so only the drop rule can speak.
+  // Every price below is OVER RRP (US$120 + 2%), so only the drop rule can speak.
   const withTarget = sealedHarness([sealedRow("s1", premium, { targetCents: 10000, lastPriceCents: 20000 })], { groups: [group([offer(17000)])] });
   const s2 = await withTarget.run();
   assert.equal(s2.drops, 0, "a target set: the drop rule is off");

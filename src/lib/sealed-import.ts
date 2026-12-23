@@ -1460,13 +1460,14 @@ async function refreshEbaySealedMarket(
     // run. This used to fall straight through to the flat per-type floor alone
     // (sealedFloorCents' `absolute`), which is how a real Chinese-market Origins
     // Booster Box — titled and shipped in a way that clears every other guard —
-    // got published as our AU price: a $229 AUD product with zero local
-    // stockists needs only clear $40 to look legitimate. msrp.ts's published RRP
-    // is a THIRD reference tier for exactly this gap: stable, doesn't depend on
-    // us currently tracking a live store, and unlike a scraped price can't itself
-    // be wrong. Markets msrp.ts doesn't cover (SG/CA/EU) fall through to null,
-    // unchanged from before.
-    return msrpCents(g.productType, mkt.country);
+    // got published as our AU price: a box with zero local stockists needs only
+    // clear $40 to look legitimate. The US list price (msrp.ts) is a THIRD
+    // reference tier for exactly this gap: stable, doesn't depend on us currently
+    // tracking a live store, and unlike a scraped price can't itself be wrong. In
+    // this market's currency since 2026-12-23, so it holds in every market: until
+    // then only AU, US and UK had a figure, and AU's was nobody's.
+    const listed = usualUsListCents(g.productType, g.groupKey);
+    return listed == null ? null : convertCents(listed, "USD", mktCurrency);
   };
   const searchList = [
     ...groups.map((g) => ({ groupKey: g.groupKey, setCode: g.setCode, name: g.name, productType: g.productType, imageUrl: g.imageUrl, language: undefined as "CN" | "KR" | undefined, referenceCents: trustedRef(g) })),
@@ -1718,7 +1719,7 @@ export async function cleanupStaleSealed(): Promise<number> {
   return ids.length;
 }
 
-import { msrpCents, isAtMsrp, overMsrpPct } from "@/lib/msrp";
+import { msrpCents, isAtMsrp, overMsrpPct, usualUsListCents } from "@/lib/msrp";
 
 export interface SealedGroup {
   groupKey: string;
@@ -2114,16 +2115,13 @@ async function computeAllSealedGroups(country: Country): Promise<SealedGroup[]> 
     g.lowestPriceCents = headlineOffer(g.listings)?.priceCents ?? null;
     g.storeCount = openStoreCount(g.listings);
     // Availability-at-MSRP for this market — but NEVER for a set that hasn't
-    // shipped. lib/msrp.ts is keyed by productType alone, so an unreleased set's
-    // Booster Box would silently inherit the CURRENT set's published RRP and render
-    // "at RRP" / "12% over RRP" badges about a product whose RRP nobody has
-    // announced. That table's own header promises it "never guesses"; leaving these
-    // null is how that promise is kept until a real Radiance RRP exists.
+    // shipped: a pre-order's price is a store's ask for stock it is waiting for,
+    // and "at MSRP" beside it would read as something you can have today.
     const preorder = isPreorderSetCode(g.setCode);
-    g.msrpCents = preorder ? null : msrpCents(g.productType, country, g.setCode);
-    g.atMsrp = !preorder && g.lowestPriceCents != null && isAtMsrp(g.lowestPriceCents, g.productType, country, g.setCode);
+    g.msrpCents = preorder ? null : msrpCents(g.productType, country, g.setCode, g.groupKey);
+    g.atMsrp = !preorder && g.lowestPriceCents != null && isAtMsrp(g.lowestPriceCents, g.productType, country, g.setCode, g.groupKey);
     g.overMsrpPct =
-      !preorder && g.lowestPriceCents != null ? overMsrpPct(g.lowestPriceCents, g.productType, country, g.setCode) : null;
+      !preorder && g.lowestPriceCents != null ? overMsrpPct(g.lowestPriceCents, g.productType, country, g.setCode, g.groupKey) : null;
     return g;
   });
   // Boxes/cases first, then by price.

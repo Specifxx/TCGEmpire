@@ -111,7 +111,7 @@ test("title pages are noindex and out of the sitemap; set, drawing, family and T
 
 const group = (listings: SealedGroup["listings"], extra: Partial<SealedGroup> = {}): SealedGroup => ({
   groupKey: "UNL|Booster Box", name: "Unleashed Booster Box", productType: "Booster Box", setCode: "UNL", imageUrl: null,
-  lowestPriceCents: null, storeCount: 0, msrpCents: 14400, atMsrp: false, overMsrpPct: null, firstSeenAt: null, listings, ...extra,
+  lowestPriceCents: null, storeCount: 0, msrpCents: 12000, atMsrp: false, overMsrpPct: null, firstSeenAt: null, listings, ...extra,
 });
 const NOW = Date.parse("2026-12-14T12:00:00Z");
 const fresh = "2026-12-14T06:00:00Z";
@@ -132,7 +132,7 @@ test("the answer names the cheapest open STORE offer with its day, never eBay or
   assert.equal(a.market, "US");
   assert.equal(
     a.sentence,
-    "Cheapest in-stock price for the Unleashed Booster Box in the United States (checked 14 Dec 2026): US$139.99 at Double Infinity Gaming. 2 of the 3 stores we track have it in stock. MSRP US$144.00.",
+    "Cheapest in-stock price for the Unleashed Booster Box in the United States (checked 14 Dec 2026): US$139.99 at Double Infinity Gaming. 2 of the 3 stores we track have it in stock. MSRP US$120.00.",
   );
   assert.deepEqual(a.rows.map((r) => r.store), ["Double Infinity Gaming", "Other Store"]);
   assert.deepEqual(a.aggregate, { lowCents: 13999, highCents: 15999, count: 2 });

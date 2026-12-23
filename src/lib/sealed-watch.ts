@@ -122,8 +122,8 @@ export function isSealedRestock(opts: { soldOutAt: Date | null; now: Date }): bo
 }
 
 /** At or under RRP, and news: first time, or after being over RRP. */
-export function shouldEmailSealedRrp(opts: { priceCents: number; productType: string; market: Country; lastAtRrp: boolean | null; setCode?: string | null }): boolean {
-  return isAtMsrp(opts.priceCents, opts.productType, opts.market, opts.setCode) && opts.lastAtRrp !== true;
+export function shouldEmailSealedRrp(opts: { priceCents: number; productType: string; market: Country; lastAtRrp: boolean | null; setCode?: string | null; groupKey?: string | null }): boolean {
+  return isAtMsrp(opts.priceCents, opts.productType, opts.market, opts.setCode, opts.groupKey) && opts.lastAtRrp !== true;
 }
 
 export function sealedReference(opts: { lastPriceCents: number | null; lastEmailedCents: number | null; lastNotifiedAt: Date | null; now: Date }): { cents: number | null; basis: "emailed" | "last" | null } {
@@ -348,13 +348,12 @@ export async function runSealedWatches(deps: SealedWatchRunDeps = {}): Promise<S
       return;
     }
     const price = state.open.priceCents;
-    // A PRE-ORDER set has no official RRP for us to quote: lib/msrp.ts is keyed
-    // by product type and market only, so the CURRENT set's RRP would be
-    // applied to a box that isn't out yet (sealed-import nulls it for the same
-    // reason). Treat rrp as unknown there: no at-RRP trigger, no RRP line.
+    // A PRE-ORDER is not "in stock at RRP": the box isn't out yet (sealed-import
+    // nulls it for the same reason). Treat rrp as unknown there: no at-RRP
+    // trigger, no RRP line.
     const preorder = isPreorderSetCode(g.setCode, now);
-    const rrp = preorder ? null : msrpCents(g.productType, w.market, g.setCode);
-    const atRrp = !preorder && isAtMsrp(price, g.productType, w.market, g.setCode);
+    const rrp = preorder ? null : msrpCents(g.productType, w.market, g.setCode, g.groupKey);
+    const atRrp = !preorder && isAtMsrp(price, g.productType, w.market, g.setCode, g.groupKey);
     if (w.lastInStock !== true) patch(always, w.id, { lastInStock: true });
     if (!atRrp && w.lastAtRrp === true) patch(always, w.id, { lastAtRrp: false });
     const restock = isSealedRestock({ soldOutAt: w.soldOutAt, now });
@@ -373,7 +372,7 @@ export async function runSealedWatches(deps: SealedWatchRunDeps = {}): Promise<S
     } else if (restock) {
       kind = "sealed_restock";
       summary.restocks++;
-    } else if (!preorder && shouldEmailSealedRrp({ priceCents: price, productType: g.productType, market: w.market, lastAtRrp: w.lastAtRrp, setCode: g.setCode })) {
+    } else if (!preorder && shouldEmailSealedRrp({ priceCents: price, productType: g.productType, market: w.market, lastAtRrp: w.lastAtRrp, setCode: g.setCode, groupKey: g.groupKey })) {
       kind = "sealed_rrp";
       summary.rrp++;
     } else if (shouldEmailSealedDrop({ priceCents: price, targetCents: w.targetCents, ...refOpts })) {

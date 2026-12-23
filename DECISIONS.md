@@ -30303,3 +30303,24 @@ two posts and the release-day board (first used for Legacy on 29 January) hid th
 - **Looked at and left:** the tables typed into the Signature and chase card posts (today's price is in the card's own cell; only the dated October and
   November columns lie further right), `/release-dates` and `/market/report` (what matters is on the screen).
 - `tests/set-price-guide.test.ts`, `tests/facet-price-table.test.ts`, `tests/launch-fortnight.test.ts`.
+
+## 2026-12-23: List prices are the published ones, or none
+
+RiftCompare judged a price against one table by product type of "approximate launch RRPs" that named no source. Read against what the publisher, its
+distributors and Riot print, nearly every figure was wrong, and it stood on the sealed pages, the deals and sale pages, the alert emails and in the
+sentence search engines and assistants read ("MSRP US$144.00"):
+
+- A case counted twelve boxes; it holds six. Every US case read "47% to 71% under MSRP". No case price is published at all.
+- A US box was US$144; it is US$120. An Origins box 8% over its list price read "In stock at MSRP", a Spiritforged box 25% over read "4% over".
+- Every bundle was held to US$35. The Gift of the Rift (US$109, £99.99) read "171% over MSRP" while it sold 13% under.
+- Australia had figures nobody had published.
+
+**Now** `lib/msrp.ts` holds a figure only for the product and market somebody published it for, with its source: US UVS Games' sell sheets, PHD Games and
+Riot; UK Asmodee UK. A set or a product without one shows no signal: no set lends its price to the next, and nothing is converted. "At RRP" alerts are
+promised for the US and the UK only (`SEALED_RRP_MARKETS`). `tests/msrp.test.ts`.
+
+- **A new set** gets its line in `SET_MSRP` when its sheet is out. Legacy's is US only until release: its sign-up tells other markets "when it is in
+  stock". Asmodee UK's figures for it are published (£4.99 a pack, £34.99 a Vault), so the UK's can be added on release day.
+- **eBay rows** still need a yardstick where no shop has the product: the usual US list price (a case is six boxes) in the market's currency
+  (`usualUsListCents`), never shown. It now holds in every market, not three.
+- Pages that said no list price exists outside the US now give the UK's. The dated October report keeps its words.

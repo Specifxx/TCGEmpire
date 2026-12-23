@@ -157,7 +157,7 @@ export const LEGACY_FAQ: LegacyFaq[] = [
   },
   {
     q: "How much is a Legacy booster box?",
-    a: "The US distributor list price is US$120 for the 24-pack Booster Display. Stores set their own pre-order prices and no list price outside the US has been announced, so RiftCompare compares every tracked store's live pre-order price in your market, cheapest first.",
+    a: "The US distributor list price is US$120 for the 24-pack Booster Display. The UK distributor's RRP is £4.99 a pack (£119.76 for 24), and no other market has a list price. Stores set their own pre-order prices, so RiftCompare compares every tracked store's live pre-order price in your market, cheapest first.",
   },
   {
     q: "Is Proving Grounds 2nd Edition part of Legacy?",

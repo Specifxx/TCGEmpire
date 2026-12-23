@@ -6,7 +6,7 @@ import { offerStock } from "./sealed-offers";
 // October's affiliate earnings ended at release, Legacy is three months off, and
 // November's buying moment is Black Friday). DECISIONS.md, "A Black Friday deals
 // page on RiftCompare". Same rule as DexCompare's page: what stores ask TODAY,
-// against the other stores and the US MSRP; never a "was" price, a countdown or
+// against the other stores and the MSRP; never a "was" price, a countdown or
 // "ends soon". PURE: tests/black-friday.test.ts.
 
 /** Black Friday: the day after the fourth Thursday of November (US Thanksgiving), YYYY-MM-DD. */

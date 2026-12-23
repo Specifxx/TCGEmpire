@@ -122,7 +122,7 @@ test("watched while sold out: the clock counts from creation, so a restock at th
   const s1 = await h1.run();
   assert.equal(s1.soldOut, 1);
   assert.deepEqual(h1.writeFor("s1")!.soldOutAt, created, "seeded from creation");
-  // Run 2, 12h later: a real store has it at 16000 (RRP 14400 — over, no target, no earlier price).
+  // Run 2, 12h later: a real store has it at 16000 (RRP 12000 — over, no target, no earlier price).
   const later = new Date(NOW.getTime() + 12 * 3_600_000);
   const h2 = sealedHarness([sealedRow("s1", plus, { createdAt: created, lastInStock: false, soldOutAt: created })], {
     groups: [group([offer(16000, { lastSeen: new Date(later.getTime() - 3_600_000).toISOString() })])],

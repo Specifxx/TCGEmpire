@@ -142,7 +142,7 @@ export const HUB_INTROS: Record<string, HubIntro> = {
   "/sealed": {
     paragraphs: [
       "Booster boxes, packs, Proving Grounds and bundles, priced across the stores we track in your market. A tile's price is the cheapest offer you can order now — the item price, with postage at the store's checkout — and its store count is how many have it in stock. Tap a tile for every offer, cheapest open offer first.",
-      "Sold out means every store listing the product said so on its latest read; a store we have not read in 72 hours counts as unknown, never as the headline price. ✓ At MSRP means no more than 2% over the approximate launch RRP, which we hold for Australia, the US and the UK only, and never for pre-orders.",
+      "Sold out means every store listing the product said so on its latest read; a store we have not read in 72 hours counts as unknown, never as the headline price. ✓ At MSRP means no more than 2% over the list price Riot or its distributor publishes for that product. There is one for the US and the UK only, and we never use it for pre-orders.",
       "After particular cards? Singles are usually cheaper than opening product for them: [the box EV calculator](/tools/box-ev) weighs a box against its pulls, and [cheapest Riftbound booster boxes](/guides/cheapest-riftbound-booster-boxes) compares where boxes cost least, market by market.",
     ],
   },

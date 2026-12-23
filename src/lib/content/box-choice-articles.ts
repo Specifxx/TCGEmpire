@@ -52,7 +52,7 @@ export const BOX_CHOICE_ARTICLES: Article[] = [
       },
       {
         q: "What is the MSRP of a Radiance or Vendetta booster box?",
-        a: "US$120 for a 24-pack display, by the US distributor listings. No official price has been published outside the US. Both boxes sell well under MSRP at US stores now.",
+        a: "US$120 for a 24-pack display, by the US distributor listings. In the UK the distributor, Asmodee UK, gives an RRP of £4.99 a pack, £119.76 for 24. No list price is published for other markets. Both boxes sell well under MSRP at US stores now.",
       },
       {
         q: "Are Radiance and Vendetta packs the same?",
@@ -216,7 +216,7 @@ Every price is the cheapest **in-stock store** listing we track on **17 December
 
 ## What each product holds
 
-These are the contents and US MSRPs from the distributor's listings. No official price has been published outside the US.
+These are the contents and US MSRPs from the distributor's listings. In the UK the distributor, Asmodee UK, gives an RRP of £4.99 a pack and £34.99 for the Vault; no list price is published for other markets.
 
 | Product | What's inside | US MSRP |
 | --- | --- | --- |

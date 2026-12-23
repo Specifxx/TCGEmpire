@@ -66,7 +66,7 @@ function faqs(bf: string, cm: string, event: SaleEvent) {
     },
     {
       q: "How does this page pick a deal?",
-      a: `A product is listed when its cheapest in-stock store price is at least ${UNDER_MEDIAN_PCT}% under the median of the stores that have it in stock (with at least three stores), or at least ${UNDER_MSRP_PCT}% under its US MSRP. Biggest saving first. eBay sellers are never counted as a store or a deal.`,
+      a: `A product is listed when its cheapest in-stock store price is at least ${UNDER_MEDIAN_PCT}% under the median of the stores that have it in stock (with at least three stores), or at least ${UNDER_MSRP_PCT}% under its list price (MSRP), which is published for the US and the UK only. Biggest saving first. eBay sellers are never counted as a store or a deal.`,
     },
     {
       q: "How often are the prices updated?",
