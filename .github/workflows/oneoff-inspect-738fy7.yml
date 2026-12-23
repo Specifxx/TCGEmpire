@@ -1,0 +1,72 @@
+# One-off (23 Dec 2026): which key pages of 14 sites Google has not indexed. Read-only. Branch only, never merged; removed after its run.
+name: One-off inspect key pages
+on:
+  push:
+    branches: [claude/project-thread-738fy7]
+    paths: [.github/workflows/oneoff-inspect-738fy7.yml]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - env:
+          GSC_SA_KEY: ${{ secrets.GSC_SA_KEY }}
+        run: |
+          cat > run.mjs <<'JS'
+          import { createSign } from "node:crypto";
+          const HOSTS = ["riftcompare.com","opcompare.app","compareempire.com","lorcanacompare.com","gundamcompare.com","ygocompare.com","cyberpunkcompare.com","wargamecompare.com","camcompare.app","figurecompare.com","scentcompare.app","fabcompare.app","swucompare.com","ripthebox.com","tcgreleasedates.com","pikacompare.com","brickcompare.app"];
+          const ua = { "User-Agent": "CompareEmpire-indexing" };
+          const sa = JSON.parse(process.env.GSC_SA_KEY);
+          const b64 = (b) => Buffer.from(b).toString("base64url");
+          const now = Math.floor(Date.now() / 1000);
+          const head = [{ alg: "RS256", typ: "JWT" }, { iss: sa.client_email, scope: "https://www.googleapis.com/auth/webmasters.readonly", aud: "https://oauth2.googleapis.com/token", iat: now, exp: now + 3600 }].map((x) => b64(JSON.stringify(x))).join(".");
+          const s = createSign("RSA-SHA256"); s.update(head);
+          const tok = (await (await fetch("https://oauth2.googleapis.com/token", { method: "POST", body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: `${head}.${b64(s.sign(sa.private_key))}` }) })).json()).access_token;
+          const H = { Authorization: `Bearer ${tok}`, "Content-Type": "application/json" };
+          const props = ((await (await fetch("https://www.googleapis.com/webmasters/v3/sites", { headers: H })).json()).siteEntry ?? []).map((e) => e.siteUrl);
+          const text = (u) => fetch(u, { headers: ua, signal: AbortSignal.timeout(40e3) }).then((r) => r.ok ? r.text() : "").catch(() => "");
+          const locs = (t) => [...t.matchAll(/<loc>([^<]+)/g)].map((m) => m[1].replace(/&amp;/g, "&"));
+          async function pages(h) {
+            const top = locs(await text(`https://${h}/sitemap.xml`));
+            const maps = top.filter((u) => /\.xml/.test(u));
+            const all = top.filter((u) => !/\.xml/.test(u));
+            for (const m of maps.slice(0, 15)) all.push(...locs(await text(m)));
+            return [...new Set(all)];
+          }
+          for (const h of HOSTS) {
+            const all = await pages(h);
+            const path = (u) => { try { return new URL(u).pathname; } catch { return u; } };
+            const depth = (u) => path(u).split("/").filter(Boolean).length;
+            const guide = (u) => /\/(guides?|blog)\/[^/]+$/.test(path(u)) && !/^\/(uk|au|ca|eu|sg|nz)\//.test(path(u));
+            const hubs = all.filter((u) => depth(u) <= 1).slice(0, 25);
+            const guides = all.filter(guide).slice(0, 25);
+            const rest = all.filter((u) => !hubs.includes(u) && !guide(u) && !/^\/(uk|au|ca|eu|sg|nz)(\/|$)/.test(path(u)));
+            const pick = [...new Set([...hubs, ...guides, ...rest.slice(0, 25)])];
+            const prop = props.find((p) => p === `sc-domain:${h}`) ?? props.find((p) => p === `https://${h}/`);
+            console.log(`\n=== ${h} | sitemap ${all.length} | picked ${pick.length} | access ${!!prop}`);
+            const out = []; const q = [...pick];
+            await Promise.all(Array.from({ length: 6 }, async () => {
+              for (let u; (u = q.shift()); ) {
+                let st = "no access", cr = "-";
+                if (prop) {
+                  const r = await fetch("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", { method: "POST", headers: H, body: JSON.stringify({ inspectionUrl: u, siteUrl: prop }) });
+                  const i = (await r.json()).inspectionResult?.indexStatusResult;
+                  st = i?.coverageState ?? `HTTP ${r.status}`; cr = (i?.lastCrawlTime ?? "never").slice(0, 10);
+                }
+                out.push({ u, st, cr });
+              }
+            }));
+            const n = {}; for (const r of out) n[r.st] = (n[r.st] ?? 0) + 1;
+            console.log("COUNT " + JSON.stringify(n));
+            for (const r of pick.map((u) => out.find((o) => o.u === u)).filter((r) => !/^Submitted and indexed|^Indexed/.test(r.st)).slice(0, 45)) {
+              const live = await fetch(r.u, { headers: ua, redirect: "manual", signal: AbortSignal.timeout(20e3) }).then(async (x) => x.status + (x.status === 200 && /name="(robots|googlebot)"[^>]*noindex/.test(await x.text()) ? " noindex" : "")).catch(() => "err");
+              console.log(`MISS ${r.st} | ${r.cr} | ${live} | ${r.u}`);
+            }
+          }
+          JS
+          node run.mjs
