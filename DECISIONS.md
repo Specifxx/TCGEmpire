@@ -30324,3 +30324,20 @@ promised for the US and the UK only (`SEALED_RRP_MARKETS`). `tests/msrp.test.ts`
 - **eBay rows** still need a yardstick where no shop has the product: the usual US list price (a case is six boxes) in the market's currency
   (`usualUsListCents`), never shown. It now holds in every market, not three.
 - Pages that said no list price exists outside the US now give the UK's. The dated October report keeps its words.
+
+## 2026-12-23: The seasonal sale pages use the Black Friday deal list
+
+/boxing-day, /january-sales and /lunar-new-year drew each deal as a product's full price table, so the first deal listed all 64 shops of one box and
+/boxing-day was 36 phone screens long, a product's saving standing screens above the next one's. The home page's bar leads there from 24 December. They
+now draw the list the owner reviewed for Black Friday on 24 November (`SaleDeals`): photo, name, saving, price and a button to the shop in each row. The
+page is 9 phone screens, and the first deal and its button stand on the first one.
+
+- **"All deals" opens the list on all five sale pages:** each product once, booster boxes first, then bundles, cases and the rest, the newest set first
+  (`boxesFirst` in `lib/deal-line.ts`). Its first row is the deal the page's first sentence names, with the same saving in the same words: under the
+  other stores, else under the MSRP, else under its own last 30 days (`basisOn`). The three ways of measuring stay as tabs, biggest saving first.
+- **On a phone** a row is photo, name and price side by side with the button under them, the tabs scroll sideways and the three filters share a line. On
+  a computer the button no longer cuts a long shop name. The photo's tile is white in the light theme too.
+- **What moved:** the paragraph that says what the day is, and how a saving is worked out (`SaleHowWeCalculate`, once instead of twice), stand under the
+  list. Addresses, titles, headings, structured data and which weeks search engines may list a page are what they were.
+- Buy clicks from these pages now carry the surface `bf_list`, not `table`: don't compare the two across this date.
+- `tests/sale-deals.test.ts`, `tests/lists-open-with-a-price.test.ts`.
