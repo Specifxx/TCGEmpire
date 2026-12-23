@@ -80,8 +80,9 @@ export function PriceChart({
    */
   rawCardHistory?: boolean;
   /**
-   * Set when the visitor only has the free 30-day window (lib/history-access.ts):
-   * the 3M and All pills show a lock and call this instead of switching range.
+   * Set when the visitor only has the free window (FREE_HISTORY_DAYS, 90 days, lib/history-access.ts):
+   * the All pill shows a lock and calls this instead of switching range. 1M and 3M stay open, because
+   * 3M is inside the free window (it was locked by mistake until 2026-12-24: never gate what is free).
    */
   onLockedRange?: () => void;
   /**
@@ -230,15 +231,15 @@ export function PriceChart({
               <button
                 key={r.key}
                 onClick={() => {
-                  if (onLockedRange && r.key !== "1M") return onLockedRange();
+                  if (onLockedRange && r.key === "ALL") return onLockedRange();
                   setRange(r.key);
                   setHover(null);
                 }}
-                aria-label={onLockedRange && r.key !== "1M" ? `${r.key === "ALL" ? "All" : r.key}: full history with ${ENTRY_TIER_NAME}` : undefined}
+                aria-label={onLockedRange && r.key === "ALL" ? `All: full history with ${ENTRY_TIER_NAME}` : undefined}
                 className={`inline-flex min-h-11 items-center rounded-md px-3 text-[11px] font-semibold [@media(pointer:fine)]:min-h-0 [@media(pointer:fine)]:px-2 [@media(pointer:fine)]:py-0.5 ${range === r.key ? "bg-brand-500/20 text-brand-300" : "text-slate-500 hover:text-slate-300"}`}
               >
                 {r.key === "ALL" ? "All" : r.key}
-                {onLockedRange && r.key !== "1M" && <span aria-hidden="true">&nbsp;🔒</span>}
+                {onLockedRange && r.key === "ALL" && <span aria-hidden="true">&nbsp;🔒</span>}
               </button>
             ))}
           </div>
