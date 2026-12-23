@@ -15,6 +15,28 @@ export function page(title: string, body: string, status = 200): Response {
   return new Response(html, { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 }
 
+/**
+ * The opt-in page's words, by what the address asked for. Somebody who signed up for the weekly email alone picked no product and no
+ * price: a page that asks them to confirm "the price you picked" reads like a link meant for someone else (it said that until 23 Dec 2026).
+ */
+export function confirmWords(weeklyOnly: boolean): { title: string; ask: string; button: string; doneTitle: string; already: string } {
+  return weeklyOnly
+    ? {
+        title: "Confirm your weekly email",
+        ask: "One email a week with the biggest price drops, from real store prices. Every email has a link to stop it.",
+        button: "Confirm my weekly email",
+        doneTitle: "Weekly email confirmed",
+        already: "Your weekly email of the biggest price drops is on.",
+      }
+    : {
+        title: "Confirm your price alerts",
+        ask: "We'll check prices every day and email you when a product reaches the price you picked. Each email has a link to stop it.",
+        button: "Confirm my price alerts",
+        doneTitle: "Price alerts confirmed",
+        already: "Your price alerts are on. We check prices once a day and email you when one hits your price.",
+      };
+}
+
 export const hidden = (name: string, value: string) => `<input type="hidden" name="${escapeHtml(name)}" value="${escapeHtml(value)}">`;
 
 export interface ListedAlert {

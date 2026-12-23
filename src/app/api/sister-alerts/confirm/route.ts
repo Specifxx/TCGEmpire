@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/db";
 import { clientIp, rateLimit, tooManyRequests } from "@/lib/rate-limit";
-import { badLink, hidden, page } from "@/lib/sister-alerts/pages";
+import { badLink, confirmWords, hidden, page } from "@/lib/sister-alerts/pages";
 import { escapeHtml } from "@/lib/email";
 import { sisterSite } from "@/lib/sister-alerts/sites";
 import { resolvePath } from "@/lib/sister-alerts/feed";
@@ -19,17 +19,21 @@ async function lookup(token: string) {
   return prisma.sisterAlertAddress.findUnique({ where: { token }, select: { email: true, confirmedAt: true } });
 }
 
+/** The address asked for a weekly email and has no price alert. */
+async function onlyWeekly(email: string): Promise<boolean> {
+  const [alerts, weekly] = await Promise.all([prisma.sisterAlert.count({ where: { email } }), prisma.sisterDigest.count({ where: { email } })]);
+  return alerts === 0 && weekly > 0;
+}
+
 export async function GET(req: Request) {
   const token = new URL(req.url).searchParams.get("t") ?? "";
   // The "Pick one to watch" email's sister buttons (lib/watch-starter.ts) arrive here through each site's own rewrite.
   if (token.startsWith(STARTER_TOKEN_PREFIX)) return starterGet(req);
   const a = await lookup(token);
   if (!a) return badLink();
-  if (a.confirmedAt) return page("Price alerts confirmed", `<h1>You're already confirmed</h1><p>Your price alerts are on. We check prices once a day and email you when one hits your price.</p>`);
-  return page(
-    "Confirm your price alerts",
-    `<h1>Confirm your price alerts</h1><p>We'll check prices every day and email you when a product reaches the price you picked. Each email has a link to stop it.</p><form method="post">${hidden("t", token)}<button type="submit">Confirm my price alerts</button></form>`,
-  );
+  const w = confirmWords(await onlyWeekly(a.email));
+  if (a.confirmedAt) return page(w.doneTitle, `<h1>You're already confirmed</h1><p>${w.already}</p>`);
+  return page(w.title, `<h1>${w.title}</h1><p>${w.ask}</p><form method="post">${hidden("t", token)}<button type="submit">${w.button}</button></form>`);
 }
 
 export async function POST(req: Request) {
@@ -44,9 +48,14 @@ export async function POST(req: Request) {
   if (firstConfirm) await prisma.sisterAlertAddress.update({ where: { token }, data: { confirmedAt: new Date() } });
   const last = await prisma.sisterAlert.findFirst({ where: { email: a.email }, orderBy: { createdAt: "desc" }, select: { site: true, path: true, region: true } });
   const site = last ? sisterSite(last.site) : null;
-  const weekly = await prisma.sisterDigest.count({ where: { email: a.email } });
+  const digest = await prisma.sisterDigest.findFirst({ where: { email: a.email }, orderBy: { createdAt: "desc" }, select: { site: true } });
+  const weekly = digest !== null;
   const back = site ? `<p><a href="${new URL(last?.path ? resolvePath(last.path, last.region) : "/", site.url).toString()}">Back to ${site.name}</a></p>` : "";
-  if (!last && weekly) return page("Weekly email confirmed", `<h1>You're all set</h1><p>Your weekly email of the biggest price drops is on; the first one comes within about a week. Every email has a link to stop it.</p>`);
+  if (!last && digest) {
+    const from = sisterSite(digest.site);
+    const home = from ? `<p><a href="${new URL("/", from.url).toString()}">Back to ${escapeHtml(from.name)}</a></p>` : "";
+    return page(confirmWords(true).doneTitle, `<h1>You're all set</h1><p>Your weekly email of the biggest price drops is on; the first one comes within about a week. Every email has a link to stop it.</p>${home}`);
+  }
   // Repeat awareness (2026-11-21, opt-in only): the moment someone confirms is where a weekly email is most welcome, so an
   // address without one is ASKED, with one button that posts to the manage route. Never subscribed without that click.
   // A RELATIVE action, like unsubscribe's Location: this page is served at the sister's own /account-service/alerts/confirm, where
