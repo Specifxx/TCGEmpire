@@ -1,0 +1,90 @@
+# One-off (23 Dec 2026, Bill: "Why can't you just let yourself follow Google Search Console?"): prove to Google, with one TXT record a
+# domain, that our service account may manage dexcompare.io and tcgprices.app, then resubmit their sitemaps. Adds records only, and takes
+# its own away again if Google refuses. Branch only, never merged; removed after its run. Prints no secret, token or address.
+name: One-off Google ownership
+on:
+  push:
+    branches: [claude/project-thread-l8pczp]
+    paths: [.github/workflows/oneoff-google-owner.yml]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - env:
+          GSC_SA_KEY: ${{ secrets.GSC_SA_KEY }}
+          VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+        run: |
+          cat > run.mjs <<'JS'
+          import { createSign } from "node:crypto";
+          import { Resolver, resolveNs } from "node:dns/promises";
+          const sa = JSON.parse(process.env.GSC_SA_KEY);
+          const b64 = (b) => Buffer.from(b).toString("base64url");
+          const now = Math.floor(Date.now() / 1000);
+          const scope = "https://www.googleapis.com/auth/webmasters https://www.googleapis.com/auth/siteverification";
+          const head = `${b64(JSON.stringify({ alg: "RS256", typ: "JWT" }))}.${b64(JSON.stringify({ iss: sa.client_email, scope, aud: "https://oauth2.googleapis.com/token", iat: now, exp: now + 3600 }))}`;
+          const s = createSign("RSA-SHA256"); s.update(head);
+          const tok = (await (await fetch("https://oauth2.googleapis.com/token", { method: "POST", body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: `${head}.${b64(s.sign(sa.private_key))}` }) })).json()).access_token;
+          const G = { Authorization: `Bearer ${tok}`, "Content-Type": "application/json" };
+          const V = { Authorization: `Bearer ${process.env.VERCEL_API_TOKEN}`, "Content-Type": "application/json" };
+          const team = `teamId=${process.env.VERCEL_TEAM_ID}`;
+          const why = (j) => JSON.stringify(j?.error?.errors?.[0]?.reason ?? j?.error?.status ?? j?.error?.code ?? "unknown");
+          const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+          for (const d of ["dexcompare.io", "tcgprices.app"]) {
+            console.log(`\n== ${d}`);
+            const site = { type: "INET_DOMAIN", identifier: d };
+            const t = await fetch("https://www.googleapis.com/siteVerification/v1/token", { method: "POST", headers: G, body: JSON.stringify({ site, verificationMethod: "DNS_TXT" }) });
+            const tj = await t.json();
+            console.log(`  Google gives a code: HTTP ${t.status}${t.ok ? "" : ` ${why(tj)}`}`);
+            if (!t.ok) continue;
+            const ns = await resolveNs(d);
+            const onVercel = ns.every((n) => n.endsWith("vercel-dns.com"));
+            console.log(`  DNS is run by Vercel: ${onVercel}`);
+            if (!onVercel) continue;
+            const l = await fetch(`https://api.vercel.com/v4/domains/${d}/records?limit=100&${team}`, { headers: V });
+            const lj = await l.json();
+            console.log(`  read records: HTTP ${l.status}, ${lj.records?.length ?? 0} records${l.ok ? "" : ` ${why(lj)}`}`);
+            if (!l.ok) continue;
+            let made = null;
+            if (!lj.records.some((r) => r.type === "TXT" && r.value?.includes(tj.token))) {
+              const a = await fetch(`https://api.vercel.com/v2/domains/${d}/records?${team}`, { method: "POST", headers: V, body: JSON.stringify({ name: "", type: "TXT", value: tj.token, ttl: 60, comment: "Google: lets our service account manage Search Console (23 Dec 2026)" }) });
+              const aj = await a.json();
+              console.log(`  add the TXT record: HTTP ${a.status}${a.ok ? "" : ` ${why(aj)}`}`);
+              if (!a.ok) continue;
+              made = aj.uid;
+            } else console.log("  the TXT record is already there");
+            const res = new Resolver(); res.setServers(["8.8.8.8"]);
+            for (let i = 0; i < 8; i++) {
+              const seen = (await res.resolveTxt(d).catch(() => [])).some((x) => x.join("") === tj.token);
+              if (seen) { console.log("  Google's DNS sees it"); break; }
+              await wait(10000);
+            }
+            let ok = false;
+            for (let i = 0; i < 4 && !ok; i++) {
+              const v = await fetch("https://www.googleapis.com/siteVerification/v1/webResource?verificationMethod=DNS_TXT", { method: "POST", headers: G, body: JSON.stringify({ site }) });
+              ok = v.ok;
+              console.log(`  verify: HTTP ${v.status}${v.ok ? "" : ` ${why(await v.json())}`}`);
+              if (!ok) await wait(20000);
+            }
+            if (!ok) {
+              if (made) console.log(`  took our record away: HTTP ${(await fetch(`https://api.vercel.com/v2/domains/${d}/records/${made}?${team}`, { method: "DELETE", headers: V })).status}`);
+              continue;
+            }
+            const prop = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(`sc-domain:${d}`)}`;
+            console.log(`  Search Console access now: ${(await (await fetch(prop, { headers: G })).json()).permissionLevel}`);
+            const locs = async (u) => { const r = await fetch(u, { headers: { "User-Agent": "CompareEmpire-indexing" } }); return r.ok ? [...(await r.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]) : []; };
+            const root = `https://${d}/sitemap.xml`;
+            const files = [root];
+            for (const u of await locs(root)) if (/\.xml$/.test(u) && (await locs(u)).length) files.push(u);
+            const out = {};
+            for (const f of files) { const r = await fetch(`${prop}/sitemaps/${encodeURIComponent(f)}`, { method: "PUT", headers: G }); out[r.status] = (out[r.status] ?? 0) + 1; }
+            console.log(`  sitemaps resubmitted: ${Object.entries(out).map(([k, n]) => `${n} x HTTP ${k}`).join(", ")}`);
+          }
+          JS
+          node run.mjs
