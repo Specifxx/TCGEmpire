@@ -1,0 +1,38 @@
+# One-off (23 Dec 2026): tell IndexNow about key pages Google has not indexed. Branch only, never merged; removed after its run.
+name: One-off IndexNow 738fy7
+on:
+  push:
+    branches: [claude/project-thread-738fy7]
+    paths: [.github/workflows/oneoff-indexnow-738fy7.yml]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: |
+          cat > run.mjs <<'JS'
+          import { readFileSync } from "node:fs";
+          const ua = { "User-Agent": "CompareEmpire-indexing" };
+          const files = ["/indexnow-key.txt", "/indexnow.txt", "/67b4b0f7dc938fb2fea867689c3edc14.txt", "/929e5099e01a6236ab68556297d6ddf5.txt"];
+          const all = JSON.parse(readFileSync(".github/oneoff-738fy7-urls.json", "utf8"));
+          await Promise.all(Object.entries(all).map(async ([host, urlList]) => {
+            for (const f of files) {
+              const k = await fetch(`https://${host}${f}`, { headers: ua });
+              const key = (await k.text()).trim();
+              if (!k.ok || !/^[A-Za-z0-9-]{8,128}$/.test(key)) continue;
+              const r = await fetch("https://api.indexnow.org/indexnow", { method: "POST", headers: { "Content-Type": "application/json; charset=utf-8" }, body: JSON.stringify({ host, key, keyLocation: `https://${host}${f}`, urlList }) });
+              console.log(`${host}: ${urlList.length} URLs, HTTP ${r.status}`);
+              return;
+            }
+            console.log(`${host}: no key file`);
+          }));
+          JS
+          node run.mjs
