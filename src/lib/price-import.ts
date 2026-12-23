@@ -13,7 +13,7 @@ import { closedStoreKeys } from "./closed-shops";
 import { deniedKeys, loadDenylist } from "./denylist";
 import { DECOMMISSIONED_RETAILERS, RETAILER_LIST, RetailerInfo, SINGLES_RETIRED_RETAILERS, STORE_ROWS_MAX_AGE_H } from "./retailers";
 import { offerCurrencyOk, storeCurrency } from "./offer-currency";
-import { isEbayEnabled, isEbayRateLimited, searchEbayLowest, primeEbayBudget, ebaySpentThisRun, parseGrade, signatureNamesInTwoSets, isChampionStamped, CARD_ACCESSORY, GRADED_CONDITIONS, GRADED_SLAB, SEALED_EBAY_HOLD, type EbayResult } from "./ebay";
+import { cardIdentityStages, conditionInTitle, isEbayEnabled, isEbayRateLimited, searchEbayLowest, primeEbayBudget, ebaySpentThisRun, parseGrade, signatureNamesInTwoSets, isChampionStamped, CARD_ACCESSORY, GRADED_CONDITIONS, GRADED_SLAB, SEALED_EBAY_HOLD, type EbayCardIdentity, type EbayResult } from "./ebay";
 import { importSealed } from "./sealed-import";
 import { sydneyDay } from "./price-history";
 import { snapshotDemand } from "./demand-snapshot";
@@ -1077,8 +1077,27 @@ async function fetchWooStoreProducts(store: RetailerInfo): Promise<ShopifyProduc
   return products;
 }
 
+type EbayCard = { id: string; name: string; setCode: string; collectorNumber: string; isPromo: boolean; externalId?: string | null; tags?: string | null };
+
+/** A card the way eBay titles are judged against it. One place, so a search and a stored row are held to the same rules. */
+export function ebayIdentity(c: Omit<EbayCard, "id">, twoSignatures: ReadonlySet<string>): EbayCardIdentity {
+  const [rawNum, total] = c.collectorNumber.split("/");
+  return {
+    name: c.name,
+    setCode: c.setCode,
+    number: rawNum.replace(/\*/g, ""),
+    total: total ?? "",
+    isSignature: c.collectorNumber.includes("*"),
+    isPromo: c.isPromo,
+    regional: regionalPrinting(c.externalId),
+    metal: metalKindOf(c.tags),
+    sharesSignatureName: twoSignatures.has(c.name.toLowerCase()),
+    championStamp: isChampionStamped(c.tags),
+  };
+}
+
 export async function refreshEbayMarkets(
-  cards: { id: string; name: string; setCode: string; collectorNumber: string; isPromo: boolean; externalId?: string | null; tags?: string | null }[],
+  cards: EbayCard[],
   /** TCGplayer's US market price per card (tcgplayerUsValues): the caller has read it for its value floor. */
   tcgValues: ReadonlyMap<string, number>,
 ): Promise<number> {
@@ -1203,21 +1222,11 @@ export async function refreshEbayMarkets(
       if (isEbayRateLimited()) break;
       checkedIds.add(c.id); // we have budget and are about to query this card
       queriedThisMarket.add(c.id);
-      const [rawNum, total] = c.collectorNumber.split("/");
       const captured: EbayResult[] = [];
       const gradedFound: EbayResult[] = [];
       const r = await searchEbayLowest(
         {
-          name: c.name,
-          setCode: c.setCode,
-          number: rawNum.replace(/\*/g, ""),
-          total: total ?? "",
-          isSignature: c.collectorNumber.includes("*"),
-          isPromo: c.isPromo,
-          regional: regionalPrinting(c.externalId),
-          metal: metalKindOf(c.tags),
-          sharesSignatureName: twoSignatures.has(c.name.toLowerCase()),
-          championStamp: isChampionStamped(c.tags),
+          ...ebayIdentity(c, twoSignatures),
           marketplace: mkt.marketplace,
           referenceCents: refByCard.get(c.id),
           marketUsdCents: tcgValues.get(c.id),
@@ -1433,22 +1442,12 @@ export async function refreshEbayChasePrintings(markets: EbayMarketCfg[]): Promi
     for (const c of cards) {
       if (isEbayRateLimited()) break;
       reached.add(c.id);
-      const [rawNum, total] = c.collectorNumber.split("/");
       const captured: EbayResult[] = [];
       const gradedFound: EbayResult[] = [];
       const status = { ok: true };
       const r = await searchEbayLowest(
         {
-          name: c.name,
-          setCode: c.setCode,
-          number: rawNum.replace(/\*/g, ""),
-          total: total ?? "",
-          isSignature: c.collectorNumber.includes("*"),
-          isPromo: c.isPromo,
-          regional: regionalPrinting(c.externalId),
-          metal: metalKindOf(c.tags),
-          sharesSignatureName: twoSignatures.has(c.name.toLowerCase()),
-          championStamp: isChampionStamped(c.tags),
+          ...ebayIdentity(c, twoSignatures),
           marketplace: mkt.marketplace,
           referenceCents: refByCard.get(c.id),
           marketUsdCents: tcgValues.get(c.id),
@@ -1518,23 +1517,66 @@ export async function refreshEbayChasePrintings(markets: EbayMarketCfg[]): Promi
   return written;
 }
 
+type StoredEbayRow = { id: string; cardId: string; title: string; priceCents: number; shippingCents: number | null; currency: string };
+
 /**
- * Stored eBay rows that the title rules no longer accept go at the next import,
- * not at the card's next search: the UK and Europe are searched every second day,
- * Singapore once a week. Deletes only; nothing is read back.
+ * Would a search today refuse this row, stored by an earlier one? Its title has to
+ * be this card in this printing, and a raw copy's price with postage at least a
+ * quarter of the card's market price.
  *
- * The rules are lib/ebay.ts's own patterns. Postgres writes a word boundary as \y
- * where JavaScript writes \b, and spells the rest of them the same way.
+ * A regional printing is left to its own search: that one also reads the seller's
+ * country, which a stored row does not keep.
  */
-export async function clearRefusedEbayRows(): Promise<number> {
+export function storedEbayRowRefused(
+  row: Omit<StoredEbayRow, "id" | "cardId">,
+  card: EbayCardIdentity,
+  marketUsdCents: number | undefined,
+  { slab = false } = {},
+): boolean {
+  if (card.regional) return false;
+  const item = { title: row.title, price: { value: "1" } };
+  if (!cardIdentityStages(card, { allowGraded: slab }).every((s) => s.pred(item))) return true;
+  return !slab && implausiblyCheap(row.priceCents + (row.shippingCents ?? 0), row.currency, marketUsdCents, conditionInTitle(row.title));
+}
+
+/**
+ * Stored eBay rows that the rules no longer accept go at the next import, not at
+ * the card's next search: the UK and Europe are searched every second day,
+ * Singapore once a week.
+ *
+ * What a title says by itself (a slab, an empty case) Postgres finds: the patterns
+ * are lib/ebay.ts's own, with \b written \y and the rest spelled the same way.
+ * What depends on the card (the winner's stamp, one name with two signature prints,
+ * a price far under the card's) the search's own rules judge here. For that every
+ * eBay price row is read (about 220 KB), and of the listing tiles and the slabs
+ * only those of a card another printing's listing can pass for.
+ */
+export async function clearRefusedEbayRows(
+  cards: readonly EbayCard[],
+  tcgUs: ReadonlyMap<string, number>,
+  db: Pick<typeof prisma, "$executeRaw" | "retailerPrice" | "ebayAdListing" | "ebayGradedListing"> = prisma,
+): Promise<number> {
   const pg = (re: RegExp) => re.source.replaceAll("\\b", "\\y");
   const slab = pg(GRADED_SLAB);
   const accessory = pg(CARD_ACCESSORY);
-  const prices = await prisma.$executeRaw`
+  let gone = 0;
+  gone += await db.$executeRaw`
     DELETE FROM "RetailerPrice" WHERE "retailer" LIKE 'ebay%' AND ("condition" = ANY(${[...GRADED_CONDITIONS]}) OR "title" ~* ${slab})`;
-  const carousel = await prisma.$executeRaw`DELETE FROM "EbayAdListing" WHERE "title" ~* ${slab} OR "title" ~* ${accessory}`;
-  const graded = await prisma.$executeRaw`DELETE FROM "EbayGradedListing" WHERE "title" ~* ${accessory}`;
-  return prices + carousel + graded;
+  gone += await db.$executeRaw`DELETE FROM "EbayAdListing" WHERE "title" ~* ${slab} OR "title" ~* ${accessory}`;
+  gone += await db.$executeRaw`DELETE FROM "EbayGradedListing" WHERE "title" ~* ${accessory}`;
+
+  const twoSignatures = signatureNamesInTwoSets(cards);
+  const identity = new Map(cards.map((c) => [c.id, ebayIdentity(c, twoSignatures)]));
+  const refused = (rows: StoredEbayRow[], opts?: { slab: boolean }) => {
+    const ids = rows.filter((r) => identity.has(r.cardId) && storedEbayRowRefused(r, identity.get(r.cardId)!, tcgUs.get(r.cardId), opts)).map((r) => r.id);
+    return { where: { id: { in: ids } } };
+  };
+  const select = { id: true, cardId: true, title: true, priceCents: true, shippingCents: true, currency: true };
+  const alike = { cardId: { in: cards.filter((c) => { const i = identity.get(c.id)!; return i.isPromo || i.metal || (i.isSignature && i.sharesSignatureName); }).map((c) => c.id) } };
+  gone += (await db.retailerPrice.deleteMany(refused(await db.retailerPrice.findMany({ where: { retailer: { startsWith: "ebay" } }, select })))).count;
+  gone += (await db.ebayAdListing.deleteMany(refused(await db.ebayAdListing.findMany({ where: alike, select })))).count;
+  gone += (await db.ebayGradedListing.deleteMany(refused(await db.ebayGradedListing.findMany({ where: alike, select }), { slab: true }))).count;
+  return gone;
 }
 
 // ── Title → card resolution (extracted to module scope so it's independently
@@ -2159,8 +2201,8 @@ export async function importPrices(): Promise<ImportSummary> {
   if (corrected) console.log(`Verified cheapest listings — corrected ${corrected} stale prices.`);
 
   // Best-effort: the next search of each market replaces these rows anyway.
-  const refused = await clearRefusedEbayRows().catch(() => 0);
-  if (refused) console.log(`eBay: removed ${refused} stored rows that are graded copies among raw prices, or accessories.`);
+  const refused = await clearRefusedEbayRows(allCardRows, tcgUs).catch(() => 0);
+  if (refused) console.log(`eBay: removed ${refused} stored rows today's rules refuse (a graded copy, an accessory, another printing, a price far under the card's).`);
 
   // ---- eBay AU + US (optional; only when EBAY_CLIENT_ID/SECRET are set) ---------
   // eBay covers EVERY searched card per market, but only ONCE a day, and NEVER on

@@ -144,7 +144,7 @@ test("the stored-row clean-up can hand the same patterns to Postgres", () => {
     assert.equal(re.flags, "i");
     assert.doesNotMatch(re.source, /\(\?<|\\[BDWk]/);
   }
-  assert.match(read("src/lib/price-import.ts"), /await clearRefusedEbayRows\(\)\.catch\(/, "and it never fails an import");
+  assert.match(read("src/lib/price-import.ts"), /await clearRefusedEbayRows\(allCardRows, tcgUs\)\.catch\(/, "and it never fails an import");
 });
 
 // ── The price path never sees a slab ─────────────────────────────────────────

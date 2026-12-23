@@ -30151,13 +30151,15 @@ A look at the live pages found prices that were real listings of something else.
 - **eBay and Cardmarket's ranked prices pass the shops' quarter rule.** An eBay price was judged only where a shop in that market had the card. A
   Cardmarket family with one price under a quarter of TCGplayer's is left out whole: its order is wrong (Evelynn's two dearer prints had each
   other's price).
-- **Stored rows go at the next import** (`clearRefusedEbayRows`), since the UK and Europe are searched every second day and Singapore once a week.
+- **Stored rows go at the next import** (`clearRefusedEbayRows`), since the UK and Europe are searched every second day and Singapore once a week. At first
+  only what a title says by itself went: slabs and accessories. The first import after the release still held 22 prices, 52 tiles and 3 slabs of another copy
+  or far under the card's price, the metal Kai'Sa at US$2.50 among them. The search's own rules judge the stored rows too now (`storedEbayRowRefused`).
 - **The charts too.** `scripts/correct-card-history.ts` took 2,731 wrong points out of 145 day files, on metal cards, on promos that had the ordinary
   card's price and on chase cards that had another printing's. The records page had led with "Ahri Metal now US$90, peak US$4,274". It only removes; a
   real fall stays (Unleashed's alternate runes, US$12 to US$1 in ten days, are why an ordinary number is judged from US$100 up). One typed figure followed:
   Radiance's middle Signature on 18 December is US$308, not US$291 (Riven's had stood at another print's US$17.73).
 - Every rule only refuses, and each has a real title in its test: `ebay-graded`, `ebay-champion-stamp`, `ebay-signature-no-set`, `ebay-low-price-guard`,
-  `metal-cards`, `price-sanity`, `cardmarket-eu`. A sound copy beats a damaged one at a lower price.
+  `stored-ebay-rows`, `metal-cards`, `price-sanity`, `cardmarket-eu`. A sound copy beats a damaged one at a lower price.
 
 ## 2026-12-23: One deck of the box is not the box
 
