@@ -606,8 +606,15 @@ export async function deployState(d: OpsDeps): Promise<CheckResult> {
 // ── The live site ───────────────────────────────────────────────────────────
 
 const PRICE_RE = /[$£€]\s?\d/;
-/** Pages people share, one of each kind whose picture is drawn when it is asked for (their addresses are frozen). */
-const SHARED_PAGES = ["/blog/riftbound-gift-guide-2026", "/sets/radiance", "/sets/radiance/gallery"];
+/**
+ * Pictures of pages people share, one of each kind that is drawn when it is asked for (their addresses are frozen). DexCompare and MTG
+ * Compare have no monitor of their own, so their Hot 100, the link posted most, is asked for here too.
+ */
+const SHARED_PICTURES = [
+  ...["/blog/riftbound-gift-guide-2026", "/sets/radiance", "/sets/radiance/gallery"].map((page) => `${SITE}${page}/opengraph-image`),
+  "https://dexcompare.io/og/hot-100/us",
+  "https://mtgcompare.app/og/hot-100/us",
+];
 
 export async function siteProbe(d: OpsDeps): Promise<CheckResult> {
   const id = "site:live";
@@ -677,20 +684,21 @@ export async function siteProbe(d: OpsDeps): Promise<CheckResult> {
 
 /**
  * The picture Reddit, Discord, X and Facebook draw for a link (DECISIONS.md 2026-12-23 "A picture's font travels with it"): one post, one
- * set and one gallery, the pages people share. Each is asked for at an address of its own, so the CDN's day-old copy cannot answer for a
- * picture the site can no longer draw. Red, because nothing else shows it: the page itself looks right while its links go out bare.
+ * set and one gallery here, and the Hot 100 of DexCompare and MTG Compare. Each is asked for at an address of its own, so the CDN's day-old
+ * copy cannot answer for a picture the site can no longer draw. Red, because nothing else shows it: the page itself looks right while its
+ * links go out bare.
  */
 export async function sharePictures(d: OpsDeps): Promise<CheckResult> {
   const id = "site:share-pictures";
   const title = "Pictures of shared links";
   const broken: string[] = [];
-  for (const page of SHARED_PAGES) {
-    const path = `${page}/opengraph-image`;
+  for (const url of SHARED_PICTURES) {
+    const name = url.replace("https://", "");
     try {
       const r = await retry(
         d,
         async () => {
-          const res = await d.fetch(`${SITE}${path}?check=${d.now.getTime()}`, { headers: { "User-Agent": "RiftCompareOpsMonitor/1.0" } });
+          const res = await d.fetch(`${url}?check=${d.now.getTime()}`, { headers: { "User-Agent": "RiftCompareOpsMonitor/1.0" } });
           if (res.status >= 500) throw new Error(`HTTP ${res.status}`);
           return res;
         },
@@ -698,10 +706,10 @@ export async function sharePictures(d: OpsDeps): Promise<CheckResult> {
         10_000,
       );
       const type = r.headers.get("content-type") ?? "";
-      if (!r.ok) broken.push(`${path} → HTTP ${r.status}`);
-      else if (!type.startsWith("image/")) broken.push(`${path} is not a picture (${type || "no type"})`);
+      if (!r.ok) broken.push(`${name} → HTTP ${r.status}`);
+      else if (!type.startsWith("image/")) broken.push(`${name} is not a picture (${type || "no type"})`);
     } catch (e) {
-      broken.push(`${path} → ${msg(e)}`);
+      broken.push(`${name} → ${msg(e)}`);
     }
   }
   if (broken.length) {
@@ -710,11 +718,11 @@ export async function sharePictures(d: OpsDeps): Promise<CheckResult> {
       area: "site",
       title,
       severity: "crit",
-      summary: `A link to the site shows no picture on Reddit, Discord, X or Facebook: ${broken.join("; ")}.`,
-      action: "Tell Claude: \"the pictures of shared links are broken\". The pages themselves are fine; hold back link posts until it is fixed.",
+      summary: `A shared link shows no picture on Reddit, Discord, X or Facebook: ${broken.join("; ")}.`,
+      action: "Tell Claude: \"the pictures of shared links are broken\" and paste this email. The pages themselves are fine; hold back link posts until it is fixed.",
     });
   }
-  return result(d, { id, area: "site", title, severity: "ok", summary: `A blog post, a set and a gallery each draw their picture.` });
+  return result(d, { id, area: "site", title, severity: "ok", summary: `A blog post, a set, a gallery and the Hot 100 of DexCompare and MTG Compare each draw their picture.` });
 }
 
 // The live home page's "Prices updated Xh ago" label (8 Dec 2026). The data:prices check reads the database, which was

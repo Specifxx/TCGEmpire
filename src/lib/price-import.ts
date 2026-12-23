@@ -1517,12 +1517,12 @@ export async function refreshEbayChasePrintings(markets: EbayMarketCfg[]): Promi
   return written;
 }
 
-type StoredEbayRow = { id: string; cardId: string; title: string; priceCents: number; shippingCents: number | null; currency: string };
+type StoredEbayRow = { id: string; cardId: string; title: string; priceCents: number; currency: string };
 
 /**
  * Would a search today refuse this row, stored by an earlier one? Its title has to
- * be this card in this printing, and a raw copy's price with postage at least a
- * quarter of the card's market price.
+ * be this card in this printing, and a raw copy's price, postage left out, at least
+ * a quarter of the card's market price.
  *
  * A regional printing is left to its own search: that one also reads the seller's
  * country, which a stored row does not keep.
@@ -1536,7 +1536,7 @@ export function storedEbayRowRefused(
   if (card.regional) return false;
   const item = { title: row.title, price: { value: "1" } };
   if (!cardIdentityStages(card, { allowGraded: slab }).every((s) => s.pred(item))) return true;
-  return !slab && implausiblyCheap(row.priceCents + (row.shippingCents ?? 0), row.currency, marketUsdCents, conditionInTitle(row.title));
+  return !slab && implausiblyCheap(row.priceCents, row.currency, marketUsdCents, conditionInTitle(row.title));
 }
 
 /**
@@ -1571,7 +1571,7 @@ export async function clearRefusedEbayRows(
     const ids = rows.filter((r) => identity.has(r.cardId) && storedEbayRowRefused(r, identity.get(r.cardId)!, tcgUs.get(r.cardId), opts)).map((r) => r.id);
     return { where: { id: { in: ids } } };
   };
-  const select = { id: true, cardId: true, title: true, priceCents: true, shippingCents: true, currency: true };
+  const select = { id: true, cardId: true, title: true, priceCents: true, currency: true };
   const alike = { cardId: { in: cards.filter((c) => { const i = identity.get(c.id)!; return i.isPromo || i.metal || (i.isSignature && i.sharesSignatureName); }).map((c) => c.id) } };
   gone += (await db.retailerPrice.deleteMany(refused(await db.retailerPrice.findMany({ where: { retailer: { startsWith: "ebay" } }, select })))).count;
   gone += (await db.ebayAdListing.deleteMany(refused(await db.ebayAdListing.findMany({ where: alike, select })))).count;

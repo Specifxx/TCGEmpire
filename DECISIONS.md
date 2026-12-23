@@ -30256,3 +30256,16 @@ booster box to buy" and "best MTG booster box to buy", each also worded for the 
   them. About four fifths of the visitors DexCompare lost this month are outside America (visitors a day, 9 to 11 December against 22 December: Britain
   84 to 34, Canada 101 to 67, Australia 40 to 20, America 249 to 220), and only 3 of the 27 Pokémon and Magic questions named a country.
 - **Read the eight apart** when comparing with the baseline of 0 cited out of 107 on 18 December: a change in the total may only be the longer list.
+
+## 2026-12-23: Postage does not make up for an eBay price that is too low
+
+Jayce, Brilliant Inventor's promo sells for about US$33. On 23 December its page opened with an eBay copy at S$2.73 (US$2.02) plus S$32.63 postage,
+and its price chart fell to US$2.02. The rule that refuses a price under a quarter of TCGplayer's market added the postage first, so US$26 passed;
+the price itself is what the lists, the chart, the movers and "lowest price" show.
+
+- **Now the price is judged without its postage**, in the search (`searchEbayLowest`) and in the check of stored rows (`storedEbayRowRefused`), as every
+  shop's price already is. The search still orders and bounds copies by what they cost delivered. Of 1,464 eBay prices on the site three were like this;
+  the other two, winner's promos on the ordinary promo's page, leave by their titles.
+- The one wrong point is off the chart (`npx tsx scripts/correct-card-history.ts --write`).
+- **The monitor also asks for the sisters' pictures.** "Pictures of shared links" (`sharePictures`) now asks DexCompare and MTG Compare for their Hot 100's
+  picture too, past the CDN's copy: a trial build of DexCompare had packed no typeface for its deals picture, and neither site has a monitor of its own.
