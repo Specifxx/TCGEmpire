@@ -1,0 +1,129 @@
+# One-off, read-only (23 Dec 2026): what Google holds of each site and what our former best pages answer now. Branch only, never merged.
+name: One-off index audit
+on:
+  push:
+    branches: [claude/project-thread-l8pczp]
+    paths: [.github/workflows/oneoff-index-audit.yml]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - env:
+          GSC_SA_KEY: ${{ secrets.GSC_SA_KEY }}
+        run: |
+          cat > pub.pem <<'P'
+          -----BEGIN PUBLIC KEY-----
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEApjuWazt9eyMSPt7srPF9
+          6pLp6t/4iOWyOPdStGRNljsK5tnntxadZZQw/DPNmCtxsMiWSWKX2OF/4aMwb2/J
+          wdmmCpl4dqpoQWeZI6KhOC2qeE4VLmyoP2w8m2u4MWkYmFmvrugce0SNtuulQ/Mu
+          HoAvRu3mARc6nvZy9Sb+zTyHC6y5wdB5IZARs7N8WG3GR6/0ZaJHW34fxZmA765Q
+          UpHriDzsVOkG14r1zFDIfFRCpjEeezMPF3fuUgxgX5X0m/c2nJEgemQYUtArai7y
+          2yHPxa8L5i2Z6hya18iJBuGUW8qwU7TXmMmjNNQdpauc/UKmRRsyEqbVteEB9gIh
+          IXbdxs+4DZBRIaNNJelRS1y2Eybc28eTTfvJYLvLmJCa3b0yVIBqzNSutfvK/uOw
+          HApFFzJbNnxKWL8jIQhRLp2H2OrFjVi8mLZ/XXeSvCCOPM5jJtvN4pvxhZl13UXv
+          cXPetndW3QzH3wzyqSVpmiDYOaWKnQAZxL5ZLTwc/yrdAgMBAAE=
+          -----END PUBLIC KEY-----
+          P
+          cat > audit.mjs <<'JS'
+          import { createSign } from "node:crypto";
+          import { writeFileSync } from "node:fs";
+          const DAY = 864e5, ymd = (ms) => new Date(ms).toISOString().slice(0, 10);
+          const HOSTS = ["riftcompare.com","dexcompare.io","mtgcompare.app","opcompare.app","tcgprices.app","ygocompare.com","gundamcompare.com","lorcanacompare.com","cyberpunkcompare.com","wargamecompare.com","figurecompare.com","brickcompare.app","compareempire.com","camcompare.app","scentcompare.app","kaeyoung.com","fabcompare.app","swucompare.com","ripthebox.com","tcgreleasedates.com","dexcompare.app","pikacompare.com"];
+          const sa = JSON.parse(process.env.GSC_SA_KEY);
+          const b64 = (b) => Buffer.from(b).toString("base64url");
+          let tok, tokAt = 0;
+          async function token() {
+            if (Date.now() - tokAt < 40 * 60e3) return tok;
+            const now = Math.floor(Date.now() / 1000);
+            const head = `${b64(JSON.stringify({ alg: "RS256", typ: "JWT" }))}.${b64(JSON.stringify({ iss: sa.client_email, scope: "https://www.googleapis.com/auth/webmasters.readonly", aud: "https://oauth2.googleapis.com/token", iat: now, exp: now + 3600 }))}`;
+            const s = createSign("RSA-SHA256"); s.update(head);
+            tok = (await (await fetch("https://oauth2.googleapis.com/token", { method: "POST", body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: `${head}.${b64(s.sign(sa.private_key))}` }) })).json()).access_token;
+            tokAt = Date.now(); return tok;
+          }
+          async function g(url, body) {
+            for (let i = 0; i < 4; i++) {
+              try {
+                const r = await fetch(url, { method: body ? "POST" : "GET", headers: { Authorization: `Bearer ${await token()}`, "Content-Type": "application/json" }, body: body && JSON.stringify(body), signal: AbortSignal.timeout(60e3) });
+                const j = await r.json();
+                if (r.status === 429 || r.status >= 500) { await new Promise((k) => setTimeout(k, 15e3 * (i + 1))); continue; }
+                return r.ok ? j : { error: r.status, message: j.error?.message };
+              } catch (e) { await new Promise((k) => setTimeout(k, 3e3)); }
+            }
+            return { error: "gave up" };
+          }
+          async function pool(items, n, f) { const out = []; let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) { const k = i++; out[k] = await f(items[k]); } })); return out; }
+          const UA = { "User-Agent": "CompareEmpire-indexing-audit" };
+          async function text(u) { try { const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(40e3) }); return r.ok ? await r.text() : ""; } catch { return ""; } }
+          async function sitemap(u, depth = 0) {
+            const t = await text(u); const locs = [...t.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map((m) => m[1].replace(/&amp;/g, "&"));
+            if (/<sitemapindex/.test(t) && depth < 2) return (await pool(locs, 3, (l) => sitemap(l, depth + 1))).flat();
+            return locs;
+          }
+          async function live(u) {
+            try {
+              const hops = []; let cur = u, r;
+              for (let i = 0; i < 6; i++) {
+                r = await fetch(cur, { headers: UA, redirect: "manual", signal: AbortSignal.timeout(40e3) });
+                hops.push(r.status); const l = r.headers.get("location"); if (r.status < 300 || r.status >= 400 || !l) break; cur = new URL(l, cur).href;
+              }
+              const t = await r.text();
+              const metas = [...t.matchAll(/<meta[^>]+name="(robots|googlebot)"[^>]*>/gi)].map((m) => `${m[1]}:${(m[0].match(/content="([^"]*)"/) || [])[1]}`);
+              return { hops, end: cur, robots: metas.join(" | "), xrobots: r.headers.get("x-robots-tag"), canon: (t.match(/<link[^>]+rel="canonical"[^>]*href="([^"]+)"/) || [])[1], title: (t.match(/<title[^>]*>([^<]*)/) || [])[1], kb: Math.round(t.length / 1024) };
+            } catch (e) { return { err: String(e.message) }; }
+          }
+          const props = ((await g("https://www.googleapis.com/webmasters/v3/sites")).siteEntry ?? []).map((s) => ({ p: s.siteUrl, l: s.permissionLevel }));
+          console.log("properties:", props.length);
+          const out = { props, sites: {} };
+          await pool(HOSTS, 7, async (h) => {
+            const t0 = Date.now();
+            const mine = props.filter((x) => x.p === `sc-domain:${h}` || x.p.replace("www.", "") === `https://${h}/`);
+            const S = (out.sites[h] = { mine, data: {} });
+            for (const { p } of mine) {
+              const base = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(p)}`;
+              const D = (S.data[p] = {});
+              D.sitemaps = (await g(`${base}/sitemaps`)).sitemap;
+              const range = { startDate: "2026-06-01", endDate: ymd(Date.now() - DAY), dataState: "all" };
+              D.daily = (await g(`${base}/searchAnalytics/query`, { ...range, dimensions: ["date"], rowLimit: 1000 })).rows?.map((r) => [r.keys[0], r.clicks, r.impressions, +r.position.toFixed(1)]);
+              D.rows = [];
+              for (let s = 0; s < 14; s++) {
+                const r = (await g(`${base}/searchAnalytics/query`, { ...range, startDate: "2026-09-15", dimensions: ["date", "page"], rowLimit: 25000, startRow: s * 25000 })).rows ?? [];
+                for (const x of r) D.rows.push([x.keys[0], x.keys[1], x.clicks, x.impressions, +x.position.toFixed(1)]);
+                if (r.length < 25000) break;
+              }
+            }
+            const main = mine.find((x) => x.p.startsWith("sc-domain")) ?? mine[0];
+            S.sitemapUrls = [...new Set((await sitemap(`https://${h === "camcompare.app" ? "www." + h : h}/sitemap.xml`)))];
+            // former winners: strongest pages of the 15 Sep - 5 Dec stretch, by their best seven days
+            const w = {};
+            for (const D of Object.values(S.data)) for (const [d, p, c, i] of D.rows) { const k = Math.floor(Date.parse(d) / DAY / 7); (w[p] ??= {}); (w[p][k] ??= [0, 0]); w[p][k][0] += c; w[p][k][1] += i; }
+            const best = Object.entries(w).map(([p, o]) => [p, Math.max(...Object.values(o).map(([c, i]) => c * 30 + i))]).sort((a, b) => b[1] - a[1]).slice(0, 160).map((x) => x[0]);
+            const sm = S.sitemapUrls, step = Math.max(1, sm.length / 170);
+            const sample = []; for (let i = 0; i < sm.length; i += step) sample.push(sm[Math.floor(i)]);
+            const urls = [...new Set([`https://${h}/`, ...best, ...sample])];
+            S.best = best; S.sample = sample; S.inspect = {}; S.live = {};
+            await Promise.all([
+              main && pool(urls, 9, async (u) => { const j = await g("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", { inspectionUrl: u, siteUrl: main.p }); const x = j.inspectionResult?.indexStatusResult; S.inspect[u] = x ? { v: x.verdict, c: x.coverageState, r: x.robotsTxtState, i: x.indexingState, f: x.pageFetchState, t: x.lastCrawlTime, gc: x.googleCanonical, uc: x.userCanonical } : j; }),
+              pool(urls, 3, async (u) => { S.live[u] = await live(u); }),
+            ]);
+            console.log(h, mine.length, "props", sm.length, "sitemap urls", urls.length, "checked", Math.round((Date.now() - t0) / 1000) + "s");
+            writeFileSync("out.json", JSON.stringify(out));
+          });
+          JS
+          timeout 55m node audit.mjs || true
+          gzip -9 out.json
+          openssl rand -hex 32 > k
+          openssl enc -aes-256-cbc -pbkdf2 -in out.json.gz -out out.enc -pass file:k
+          openssl pkeyutl -encrypt -pubin -inkey pub.pem -in k -out k.enc
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audit
+          path: |
+            out.enc
+            k.enc
+          retention-days: 1
