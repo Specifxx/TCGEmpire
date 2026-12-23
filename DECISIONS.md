@@ -30376,3 +30376,19 @@ their page.
 - Old and new rules were run over all 5,277 rows that carry a shop's or a seller's title: these 13 change and no other. Stored rows follow at the next
   scheduled import (`cleanupStaleSealed`).
 - `tests/radiance-sealed-gaps.test.ts`, `tests/ebay-sealed-one-product.test.ts`, `tests/preorder-listings.test.ts`, `tests/sealed-catch-all.test.ts`.
+
+## 2026-12-24: One deck is not a display of four
+
+Australian shops title a single deck "Champion Deck Display – Unleashed: Vi", the words another shop uses for the display of four. So seven of Australia's
+deck display pages opened at one deck's price: Radiance's Showdown display at A$42 (a real one is A$310), Vendetta's at A$60 (A$194.95). Two of Canada's
+did too. The 22 December entry left these alone because the title does not say which it is. The price does.
+
+- **A "Deck Display" row is refused under 1.5 times the middle shop price of the single deck** in the same market (`oneDeckAsDisplay`,
+  `cleanupStaleSealed`), once three shops have that deck in stock. On the export of 23 December the refused rows stand at 0.76 to 1.46 times, and the
+  displays under the same words at 3.8 times and up.
+- **Left alone:** TCGplayer, which files by product, a title that states a count ("4CT", "Display of 4"), and a title in other words ("Zed vs Shen
+  Display").
+- **26 of 5,359 rows go,** each read by eye: 21 in Australia, five in Canada. Nothing changes in the US, the UK, Europe or Singapore. Three pages are left
+  with no price in stock there: Lee Sin's and Vi's in Australia, Vendetta's in Canada. Rows follow at the next sealed import.
+- **Cost:** a real display marked down that far under these words, with no count, is refused too.
+- `tests/ebay-sealed-one-product.test.ts`.

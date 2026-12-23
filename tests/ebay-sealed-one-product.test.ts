@@ -4,7 +4,7 @@ import { namesSeveralSets, partOfSealedProduct, wrongSealedEbayProduct } from ".
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { sealedFloorCents } from "../src/lib/ebay";
-import { classifySealed, isSetCatchAll, isTrackableSealedTitle, middleShopPrice, shopReference } from "../src/lib/sealed-import";
+import { oneDeckAsDisplay, classifySealed, isSetCatchAll, isTrackableSealedTitle, middleShopPrice, shopReference } from "../src/lib/sealed-import";
 
 // Real eBay titles from the 21 Nov 2026 sealed export, each filed under the group the search asked for while being
 // another product (DECISIONS.md, 2026-11-22). Kept: real eBay and store titles of the same types from that export.
@@ -188,4 +188,23 @@ test("a box, case or pack whose set no shop names is never searched on eBay", ()
 test("classifySealed still names the champion from the shared list", () => {
   assert.equal(classifySealed("Riftbound Origin Jinx champion deck"), "Champion Deck (Jinx)");
   assert.equal(classifySealed("Riftbound Legacy Champion Deck Ashe English (PRESALE)"), "Champion Deck (Ashe)");
+});
+
+test("one deck a shop titles 'Deck Display' never prices the display of four (24 Dec 2026)", () => {
+  const row = (title: string, priceCents: number, retailer = "shop", productType = "Showdown Decks Display") => ({ title, priceCents, retailer, productType });
+  const au = "Riftbound: League of Legends TCG – Showdown Deck Display – Radiance: Evelynn vs Seraphine";
+  // Australia, 23 Dec: the single deck is A$55 in the middle; the same title is one deck at A$42 to 75 and four at A$310.
+  for (const c of [4200, 4500, 6000, 7500]) assert.ok(oneDeckAsDisplay(row(au, c), 5500), String(c));
+  assert.ok(!oneDeckAsDisplay(row(au, 31000), 5500));
+  assert.ok(oneDeckAsDisplay(row("Riftbound: League of Legends TCG – Champion Deck Display – Set One: Origins – Lee Sin", 4000, "shop", "Champion Deck (Lee Sin) Display"), 3995));
+  // A stated count, TCGplayer's own product, a product that is no deck display, and a market with too few shops are left alone.
+  for (const t of ["Riftbound Radiance Showdown Deck Display 4CT", "Showdown Deck Display of 4", "Showdown Deck Display (x4)", "Champion Deck Display – Spiritforged ( set of 2 )"]) {
+    assert.ok(!oneDeckAsDisplay(row(t, 4000), 5500), t);
+  }
+  assert.ok(!oneDeckAsDisplay(row(au, 4002, "tcgplayer"), 5500));
+  assert.ok(!oneDeckAsDisplay(row(au, 4000, "shop", "Showdown Decks"), 5500));
+  assert.ok(!oneDeckAsDisplay(row(au, 4000), null));
+  const src = readFileSync(join(process.cwd(), "src/lib/sealed-import.ts"), "utf8");
+  const cleanup = src.slice(src.indexOf("export async function cleanupStaleSealed"), src.indexOf("export interface SealedGroup"));
+  assert.match(cleanup, /oneDeckAsDisplay\(r, deckMiddle\(r\)\)/);
 });

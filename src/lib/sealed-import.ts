@@ -839,6 +839,23 @@ export function middleShopPrice(rows: readonly { retailer: string; priceCents: n
   return Math.round((open[Math.ceil(open.length / 2) - 1] + open[Math.floor(open.length / 2)]) / 2);
 }
 
+// Australian shops, and two in Canada, title ONE deck "Riftbound: League of Legends – Champion Deck Display – Unleashed: Vi" (23 Dec 2026), the same
+// words a shop uses for the display of four. The title cannot tell them apart, the price can: those rows asked 0.76 to 1.46 times what the
+// market's shops ask for the single deck, the displays under the same words 3.8 times and up. TCGplayer files by product, so its rows are
+// not judged, and neither is a title that states a count ("4CT", "Display of 4").
+const DECK_DISPLAY_WORDS = /\bdecks?\s+display\b/i;
+const STATES_A_COUNT = /\b(?:[2-9]|1\d)\b|\b\d+\s*(?:ct|x|un|pcs?|decks?)\b|\bx\s*\d|\b(?:two|three|four|six)\b/i;
+const DISPLAY_SUFFIX = " Display";
+
+/** Is a deck display's row priced as one deck? `deckMiddleCents` is the market's middle shop price for the single deck, null under three shops. Pure. */
+export function oneDeckAsDisplay(
+  r: { title: string; retailer: string; productType: string; priceCents: number },
+  deckMiddleCents: number | null,
+): boolean {
+  if (deckMiddleCents == null || r.retailer === "tcgplayer" || !/\bDecks?\b.* Display$/.test(r.productType)) return false;
+  return DECK_DISPLAY_WORDS.test(r.title) && !STATES_A_COUNT.test(r.title) && r.priceCents < deckMiddleCents * 1.5;
+}
+
 const SET_NAME_CASE = /\b(?:origins|spirit\s*forged|unleashed|vendetta|radiance|legacy|reckoning)\s+case\b/;
 
 export function classifySealed(title: string): string {
@@ -1684,7 +1701,7 @@ async function recordUnknownSets(acc: Map<string, UnknownSet>): Promise<void> {
 // scraping, so stale data gets cleaned even when a store didn't refresh.
 export async function cleanupStaleSealed(): Promise<number> {
   const rows = await prisma.sealedListing.findMany({
-    select: { id: true, title: true, retailer: true, productType: true, groupKey: true, setCode: true, country: true, priceCents: true },
+    select: { id: true, title: true, retailer: true, productType: true, groupKey: true, setCode: true, country: true, priceCents: true, inStock: true },
   });
   // Trusted reference per market+product: the cheapest NON-eBay (store/TCGplayer) price.
   const trusted = new Map<string, number>();
@@ -1694,6 +1711,14 @@ export async function cleanupStaleSealed(): Promise<number> {
     const cur = trusted.get(k);
     if (cur == null || r.priceCents < cur) trusted.set(k, r.priceCents);
   }
+  // The middle shop price of the single deck behind each deck display (oneDeckAsDisplay).
+  const byGroup = new Map<string, typeof rows>();
+  for (const r of rows) if (!r.retailer.startsWith("ebay")) {
+    const k = `${r.country}|${r.groupKey}`;
+    byGroup.set(k, [...(byGroup.get(k) ?? []), r]);
+  }
+  const deckMiddle = (r: { country: string; groupKey: string }) =>
+    r.groupKey.endsWith(DISPLAY_SUFFIX) ? middleShopPrice(byGroup.get(`${r.country}|${r.groupKey.slice(0, -DISPLAY_SUFFIX.length)}`) ?? []) : null;
   // An eBay row in a store-title group that folds into a product page (foldTitleGroups, 2026-12-14): the read side
   // already leaves it out, and the eBay pass searches the product page instead, so the stored row only takes space.
   const foldedEbay = new Set<string>();
@@ -1723,6 +1748,7 @@ export async function cleanupStaleSealed(): Promise<number> {
       // A stored eBay row the title rules refuse today (22 Dec 2026). The eBay pass runs once in 20 hours and only on a scheduled import, so
       // without this a refused row stayed the page's first price until the next one.
       if (r.retailer.startsWith("ebay") && (isSetCatchAll(r) || wrongSealedEbayProduct(r.title, r.productType, r.setCode))) return true;
+      if (oneDeckAsDisplay(r, deckMiddle(r))) return true;
       // Price-sanity (every source except TCGplayer's trusted catalogue): drop listings
       // priced implausibly below the trusted price / per-type floor — an accessory, a $1
       // deposit/sample variant, or a mis-listing that escaped the title filter.
