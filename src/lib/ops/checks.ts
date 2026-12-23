@@ -686,12 +686,15 @@ export async function siteProbe(d: OpsDeps): Promise<CheckResult> {
  * The picture Reddit, Discord, X and Facebook draw for a link (DECISIONS.md 2026-12-23 "A picture's font travels with it"): one post, one
  * set and one gallery here, and the Hot 100 of DexCompare and MTG Compare. Each is asked for at an address of its own, so the CDN's day-old
  * copy cannot answer for a picture the site can no longer draw. Red, because nothing else shows it: the page itself looks right while its
- * links go out bare.
+ * links go out bare, or with the home page's picture in their own's place (lib/og/kit-og.tsx orHomePicture). Yellow for one that is too heavy
+ * for WhatsApp (lib/og/jpeg.ts).
  */
+const WHATSAPP_PICTURE_BYTES = 600_000;
 export async function sharePictures(d: OpsDeps): Promise<CheckResult> {
   const id = "site:share-pictures";
   const title = "Pictures of shared links";
   const broken: string[] = [];
+  const heavy: string[] = [];
   for (const url of SHARED_PICTURES) {
     const name = url.replace("https://", "");
     try {
@@ -707,7 +710,12 @@ export async function sharePictures(d: OpsDeps): Promise<CheckResult> {
       );
       const type = r.headers.get("content-type") ?? "";
       if (!r.ok) broken.push(`${name} → HTTP ${r.status}`);
+      else if (r.redirected) broken.push(`${name} could not be drawn (the home page's picture stands in)`);
       else if (!type.startsWith("image/")) broken.push(`${name} is not a picture (${type || "no type"})`);
+      else {
+        const bytes = (await r.arrayBuffer()).byteLength;
+        if (bytes >= WHATSAPP_PICTURE_BYTES) heavy.push(`${name} (${Math.round(bytes / 1000)} KB)`);
+      }
     } catch (e) {
       broken.push(`${name} → ${msg(e)}`);
     }
@@ -718,8 +726,18 @@ export async function sharePictures(d: OpsDeps): Promise<CheckResult> {
       area: "site",
       title,
       severity: "crit",
-      summary: `A shared link shows no picture on Reddit, Discord, X or Facebook: ${broken.join("; ")}.`,
+      summary: `A shared link does not show its own picture on Reddit, Discord, X or Facebook: ${broken.join("; ")}.`,
       action: "Tell Claude: \"the pictures of shared links are broken\" and paste this email. The pages themselves are fine; hold back link posts until it is fixed.",
+    });
+  }
+  if (heavy.length) {
+    return result(d, {
+      id,
+      area: "site",
+      title,
+      severity: "warn",
+      summary: `WhatsApp asks for pictures under 600 KB and may show the link without a heavier one: ${heavy.join("; ")}.`,
+      action: "Tell Claude: \"make these link pictures lighter\".",
     });
   }
   return result(d, { id, area: "site", title, severity: "ok", summary: `A blog post, a set, a gallery and the Hot 100 of DexCompare and MTG Compare each draw their picture.` });

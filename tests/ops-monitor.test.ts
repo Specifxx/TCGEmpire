@@ -399,12 +399,23 @@ test("pictures of shared links: every one a picture passes; an error or a page i
   const failing = () => new Response("", { status: 500 });
   const noFont = await sharePictures(deps({ fetch: fakeFetch({ "https://riftcompare.com/blog/": failing, ...all }).f }));
   assert.equal(noFont.severity, "crit");
-  assert.match(noFont.summary, /shows no picture.*: riftcompare\.com\/blog\/[a-z0-9-]+\/opengraph-image → HTTP 500\.$/);
+  assert.match(noFont.summary, /does not show its own picture.*: riftcompare\.com\/blog\/[a-z0-9-]+\/opengraph-image → HTTP 500\.$/);
   const sister = await sharePictures(deps({ fetch: fakeFetch({ ...all, "https://mtgcompare.app/og/": failing }).f }));
   assert.equal(sister.severity, "crit");
   assert.match(sister.summary, /: mtgcompare\.app\/og\/hot-100\/us → HTTP 500\.$/);
   const html = await sharePictures(deps({ fetch: fakeFetch({ ...all, "https://riftcompare.com/": () => new Response("<p>hi</p>", { headers: { "content-type": "text/html" } }) }).f }));
   assert.equal(html.severity, "crit");
+
+  // The home page's picture in a post's place (what a link gets when its own cannot be drawn) is as broken as none at all.
+  const standIn = () => Object.defineProperty(picture(), "redirected", { value: true });
+  const home = await sharePictures(deps({ fetch: fakeFetch({ ...all, "https://riftcompare.com/": standIn }).f }));
+  assert.equal(home.severity, "crit");
+  assert.match(home.summary, /\/sets\/radiance\/opengraph-image could not be drawn/);
+
+  const big = () => new Response(new Uint8Array(912_000), { headers: { "content-type": "image/png" } });
+  const heavy = await sharePictures(deps({ fetch: fakeFetch({ ...all, "https://dexcompare.io/og/": big }).f }));
+  assert.equal(heavy.severity, "warn");
+  assert.match(heavy.summary, /dexcompare\.io\/og\/hot-100\/us \(912 KB\)/);
 });
 
 test("live freshness label: reads the home page's freshnessAt, red when the page cache is a day old", async () => {

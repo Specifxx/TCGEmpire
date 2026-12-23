@@ -1191,6 +1191,10 @@ longer lands on its entry.
   A file such a picture reads from disk is listed in `next.config.js`
   (`outputFileTracingIncludes`): the build does not find it by itself.
   [2026-12-23](../DECISIONS.md#L30212)
+  A picture with card art goes out as a JPEG through `ogImage` (`lib/og/jpeg.ts`),
+  never as the PNG `next/og` writes: WhatsApp asks for under 600 KB. One drawn on
+  request falls back to the home page's picture (`orHomePicture`); one Next stores
+  has no fallback. [2026-12-23](../DECISIONS.md#L30273)
 - **Ultimate Rare is an explicit list:** `ULTIMATE_PRINTS` in `lib/constants.ts`
   (Unleashed 238, Radiance 184, Packed Amphitheater), because an Ultimate
   print's number is an ordinary over-number. Its stored rarity stays Showcase.

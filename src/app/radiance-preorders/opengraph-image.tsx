@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { asJpeg } from "@/lib/og/jpeg";
 
 // The share card for /radiance-preorders (2026-10-15, owner: "it needs to have a
 // very, very nice thumbnail" for the Reddit post). Reddit, Discord and X unfurl
@@ -14,7 +15,7 @@ export const runtime = "nodejs";
 // built once per deploy, and every deploy from here on is after release day.
 export const alt = "Riftbound Radiance booster box prices: booster boxes, packs and bundles compared across every store";
 export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const contentType = "image/jpeg";
 
 const GOLD = "#f5c451";
 const BRAND = "#34d17e"; // lib/brand.ts ORANGE_LIGHT (2026-10-16 rebrand)
@@ -47,7 +48,7 @@ export default function OgImage() {
     { left: 150, top: 20, rotate: 0 },
     { left: 280, top: 70, rotate: 9 },
   ];
-  return new ImageResponse(
+  return asJpeg(new ImageResponse(
     (
       <div
         style={{
@@ -171,5 +172,5 @@ export default function OgImage() {
       </div>
     ),
     { ...size, fonts: [{ name: "Inter", data: font(), weight: 800, style: "normal" }] },
-  );
+  ));
 }

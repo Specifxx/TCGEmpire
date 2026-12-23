@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/db";
 import { Hot40Image, HOT40_SIZE, hot40Arts } from "@/lib/hot40-og";
-import { OG_RETRY, ogImage } from "@/lib/og/kit-og";
+import { OG_RETRY, ogImage, orHomePicture } from "@/lib/og/kit-og";
 import { snapshotDateLabel, type RisingSnapshotData } from "@/lib/rising-snapshot";
 
 // The unfurl for a shared Hot 40 link.
@@ -28,12 +28,16 @@ import { snapshotDateLabel, type RisingSnapshotData } from "@/lib/rising-snapsho
 // data-backed OG routes (app/opengraph-image.tsx, blog/[slug]).
 export const runtime = "nodejs";
 export const size = HOT40_SIZE;
-export const contentType = "image/png";
+export const contentType = "image/jpeg";
 export const alt = "RiftCompare Hot 40 — Riftbound cards ranked by demand and price-timing signals";
 
-export default async function Image({ params }: { params: { token: string } }) {
+export default function Image({ params }: { params: { token: string } }) {
+  return orHomePicture(() => draw(params.token));
+}
+
+async function draw(token: string) {
   const snap = await prisma.risingSnapshot
-    .findUnique({ where: { token: params.token }, select: { data: true, createdAt: true } })
+    .findUnique({ where: { token }, select: { data: true, createdAt: true } })
     .catch(() => null);
 
   const data = (snap?.data ?? null) as RisingSnapshotData | null;

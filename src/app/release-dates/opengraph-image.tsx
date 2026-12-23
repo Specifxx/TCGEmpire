@@ -9,7 +9,7 @@ import { setOg } from "@/lib/og/set-og-data";
 export const runtime = "nodejs"; // Prisma needs the Node runtime
 export const revalidate = 21600; // the page's own
 export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const contentType = "image/jpeg";
 export const alt = "The next Riftbound set and its release date, on RiftCompare";
 
 export default async function Image() {

@@ -3,16 +3,23 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
+import { decode } from "jpeg-js";
+import { ImageResponse } from "next/og";
 import { createElement } from "react";
+import sharp from "sharp";
 import { isPreorderSetCode } from "../src/lib/constants";
 import { clip, photoBox } from "../src/lib/og/article-og";
-import { OG_RETRY, ogArtUrl, ogImage, photoSize } from "../src/lib/og/kit-og";
+import { pngPixels } from "../src/lib/og/jpeg";
+import { OG_RETRY, OG_SIZE, ogArtUrl, ogImage, orHomePicture, photoSize } from "../src/lib/og/kit-og";
 import { moveText, ogMoney } from "../src/lib/og/moves-og";
 import { revealsPicture } from "../src/lib/og/reveals-picture";
 import { leadPrints, leadReveals } from "../src/lib/og/set-og-data";
 import type { RevealItem } from "../src/lib/reveals/legacy-items";
 
 // The picture Reddit, Discord and X show for a link (2026-12-22, DECISIONS.md "A link shows real cards").
+
+/** Every file that draws a page's link picture. */
+const pictureRoutes = () => (readdirSync("src/app", { recursive: true }) as string[]).filter((f) => /(^|\/)opengraph-image\.tsx$/.test(f)).map((f) => `src/app/${f}`);
 
 const reveal = (name: string, collectorNumber: string, day: string, type = "Unit", rarity = "Common") =>
   ({ key: collectorNumber, collectorNumber, revealedAt: `${day}T00:00:00Z`, facts: { type, rarity }, entry: { name } }) as unknown as RevealItem;
@@ -89,7 +96,7 @@ test("every file a picture reads from disk is packed with it: the build does not
   assert.ok(packed.includes("./assets/**/*"), "the typeface and the giveaway's prize art");
   const drawing = [
     ...readdirSync("src/lib/og").map((f) => `src/lib/og/${f}`),
-    ...(readdirSync("src/app", { recursive: true }) as string[]).filter((f) => /(^|\/)opengraph-image\.tsx$/.test(f)).map((f) => `src/app/${f}`),
+    ...pictureRoutes(),
   ];
   const read = new Set<string>();
   for (const f of drawing) {
@@ -104,9 +111,57 @@ test("every file a picture reads from disk is packed with it: the build does not
 });
 
 test("a picture stays in the CDN for a day (owner, 2026-10-14); one drawn after a failed read is asked for again in minutes", async () => {
-  for (const [res, want] of [[ogImage(createElement("div")), 86_400], [ogImage(createElement("div"), OG_RETRY), 300]] as const) {
+  for (const [res, want] of [[await ogImage(createElement("div")), 86_400], [await ogImage(createElement("div"), OG_RETRY), 300]] as const) {
     assert.equal(/s-maxage=(\d+)$/.exec(res.headers.get("cache-control") ?? "")?.[1], String(want));
-    assert.equal(Buffer.from(await res.arrayBuffer()).readUInt32BE(0), 0x89504e47, "a PNG");
+    assert.equal(res.headers.get("content-type"), "image/jpeg");
+    assert.equal(Buffer.from(await res.arrayBuffer()).readUInt16BE(0), 0xffd8, "a JPEG");
+  }
+});
+
+test("real card art comes out as a JPEG far under WhatsApp's 600 KB, and looks as drawn", async () => {
+  const src = `data:image/jpeg;base64,${readFileSync("public/blog/riftbound-kda-cards.jpg").toString("base64")}`;
+  const wall = createElement("div", { style: { display: "flex", width: "100%", height: "100%" } }, createElement("img", { src, width: 1200, height: 630 }));
+  const png = Buffer.from(await new ImageResponse(wall, OG_SIZE).arrayBuffer());
+  const jpeg = Buffer.from(await (await ogImage(wall)).arrayBuffer());
+  assert.ok(png.length > 700_000 && jpeg.length < 400_000, `${png.length} as a PNG, ${jpeg.length} as a JPEG`);
+  const drawn = pngPixels(png);
+  const sent = decode(jpeg, { useTArray: true });
+  assert.deepEqual([sent.width, sent.height], [1200, 630]);
+  let off = 0;
+  for (let i = 0; i < drawn.data.length; i++) off += Math.abs(drawn.data[i] - sent.data[i]);
+  assert.ok(off / drawn.data.length < 4, `each colour is ${(off / drawn.data.length).toFixed(2)} of 255 away on average`);
+});
+
+test("the pixels are the PNG's own whatever filter its rows use, and see-through lies on white", async () => {
+  const rgba = Buffer.from(Array.from({ length: 24 * 16 * 4 }, (_, i) => (i % 4 === 3 ? 255 : (i * 37 + (i >> 5) * 11) % 256)));
+  const raw = { width: 24, height: 16, channels: 4 as const };
+  for (const adaptiveFiltering of [true, false]) {
+    const got = pngPixels(await sharp(rgba, { raw }).png({ adaptiveFiltering }).toBuffer());
+    assert.deepEqual([got.width, got.height], [24, 16]);
+    assert.ok(got.data.equals(rgba));
+  }
+  const clear = pngPixels(await sharp(Buffer.from([10, 20, 30, 0, 200, 100, 0, 51]), { raw: { width: 2, height: 1, channels: 4 } }).png().toBuffer());
+  assert.deepEqual([...clear.data], [255, 255, 255, 255, 244, 224, 204, 255]);
+  assert.throws(() => pngPixels(readFileSync("public/blog/riftbound-kda-cards.jpg")), /not a PNG/);
+});
+
+test("a picture that cannot be drawn sends the link to the home page's own, for a minute", async (t) => {
+  t.mock.method(console, "error", () => {});
+  const res = await orHomePicture(() => ogImage(createElement("div", {}, createElement("div"), createElement("div")))); // two children and no display: satori refuses it
+  assert.equal(res.status, 302);
+  assert.equal(res.headers.get("location"), "https://riftcompare.com/opengraph-image.jpg");
+  assert.match(res.headers.get("cache-control") ?? "", /s-maxage=60$/);
+  assert.ok(existsSync("src/app/opengraph-image.jpg"));
+  for (const f of pictureRoutes()) {
+    const src = readFileSync(f, "utf8");
+    if (/\b(ogImage|articleOgImage)\(/.test(src)) assert.equal(src.includes("orHomePicture("), f.includes("[") && !/generateStaticParams/.test(src), `${f}: only a picture drawn when it is asked for`);
+  }
+});
+
+test("each picture says what it is: a JPEG where card art is drawn, a PNG where it is words", () => {
+  for (const f of pictureRoutes()) {
+    const src = readFileSync(f, "utf8");
+    assert.match(src, /\b(asJpeg|ogImage|articleOgImage)\(/.test(src) ? /contentType = "image\/jpeg"/ : /contentType = "image\/png"/, f);
   }
 });
 

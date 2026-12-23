@@ -56,6 +56,8 @@ function Row({ r }: { r: MoveRow }) {
   const move = moveText(r.pct);
   const up = (r.pct ?? 0) > 0;
   const price = move && r.before && r.now ? `${r.before} to ${r.now}` : r.now;
+  // "US$399.99 to US$799.99" beside "+100.0%" ran over the edge of its row at the usual size.
+  const priceSize = (price?.length ?? 0) > 21 ? 20 : 23;
   return (
     <div style={{ display: "flex", alignItems: "center", height: 134, padding: 9, borderRadius: 16, background: "rgba(159,179,195,0.10)" }}>
       {r.art ? (
@@ -70,7 +72,7 @@ function Row({ r }: { r: MoveRow }) {
           {move ? (
             <div style={{ display: "flex", marginRight: 14, padding: "1px 12px 3px", borderRadius: 999, background: up ? "rgba(52,209,126,0.16)" : "rgba(251,113,133,0.16)", color: up ? OG_UP : OG_DOWN, fontSize: 30, fontWeight: 800 }}>{move}</div>
           ) : null}
-          {price ? <div style={{ display: "flex", fontSize: 23, fontWeight: 600, color: move ? OG_MUTED : OG_SOFT, whiteSpace: "nowrap" }}>{price}</div> : null}
+          {price ? <div style={{ display: "flex", fontSize: priceSize, fontWeight: 600, color: move ? OG_MUTED : OG_SOFT, whiteSpace: "nowrap" }}>{price}</div> : null}
           {!move ? <div style={{ display: "flex", marginLeft: price ? 14 : 0, fontSize: 21, fontWeight: 600, color: OG_MUTED }}>{r.pct == null ? "no price a week ago" : "same as last week"}</div> : null}
         </div>
       </div>
