@@ -39,3 +39,15 @@ test("the unsubscribe redirect is relative, so a sister's rewrite keeps the visi
   assert.match(src, /Location: `manage\?t=/);
   assert.doesNotMatch(src, /u\.origin/);
 });
+
+test("every button and link on the alert pages works at a sister's own address, not only at ours", () => {
+  // "Yes, send it weekly" on the page after a confirmed alert posted to "/api/sister-alerts/manage", which only this service has: at
+  // mtgcompare.app/account-service/alerts/confirm it led to that site's 404 page (21 Nov to 23 Dec 2026).
+  const read = (f: string) => fs.readFileSync(f, "utf8");
+  const pages = ["confirm", "manage", "unsubscribe"].map((r) => `src/app/api/sister-alerts/${r}/route.ts`);
+  for (const f of [...pages, "src/lib/sister-alerts/pages.ts", "src/lib/watch-starter-pages.ts"]) assert.doesNotMatch(read(f), /(?:action|href)=\\?["']\//, f);
+  const action = /<form method="post" action="([^"]+)">/.exec(read(pages[0]))?.[1];
+  assert.ok(action, "the weekly offer's form");
+  assert.equal(new URL(action, "https://mtgcompare.app/account-service/alerts/confirm?t=x").href, "https://mtgcompare.app/account-service/alerts/manage");
+  assert.equal(new URL(action, "https://riftcompare.com/api/sister-alerts/confirm?t=x").href, "https://riftcompare.com/api/sister-alerts/manage");
+});
