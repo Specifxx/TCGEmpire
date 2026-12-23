@@ -59,7 +59,7 @@ export function HolidayStrip({ today = new Date().toISOString().slice(0, 10) }: 
         title: "Riftbound sealed deals",
         line: "booster boxes and displays against every store and eBay today",
         href: "/sealed",
-        hrefs: { afterChristmas: "/boxing-day", newYear: "/january-sales" },
+        hrefs: { boxingDay: "/boxing-day", afterChristmas: "/boxing-day", newYear: "/january-sales" },
         events: RIFT_EVENTS,
         ad: (
           <OutboundLink href={affiliateUrl(tcgplayerSealed, "tcgplayer", "/offer-bar")} retailer="tcgplayer" country="us" kind="sealed" surface="bf_strip" pageType="sale_bar" className="underline underline-offset-2">

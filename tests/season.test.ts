@@ -26,14 +26,13 @@ test("Halloween runs 16-31 October, and Christmas takes over on 1 November", () 
   assert.equal(seasonMarkupLive("halloween", at(2026, 10, 14)), false);
 });
 
-test("Christmas runs 1 November to Boxing Day, and is gone on 27 December", () => {
+test("Christmas runs 1 November to 23 December, and is gone on Christmas Eve (owner, 2026-12-23: Boxing Day sales take over)", () => {
   assert.equal(seasonAt(at(2026, 11, 1)), "christmas");
-  assert.equal(seasonAt(at(2026, 12, 25)), "christmas");
-  assert.equal(seasonAt(at(2026, 12, 26)), "christmas");
-  assert.equal(seasonAt(at(2026, 12, 27)), null);
+  assert.equal(seasonAt(at(2026, 12, 23)), "christmas");
+  assert.equal(seasonAt(at(2026, 12, 24)), null);
   assert.equal(seasonAt(at(2027, 1, 2)), null);
-  assert.equal(seasonMarkupLive("christmas", at(2026, 12, 27)), true, "a day of slack for the page cache");
-  assert.equal(seasonMarkupLive("christmas", at(2026, 12, 28)), false);
+  assert.equal(seasonMarkupLive("christmas", at(2026, 12, 24)), true, "a day of slack for the page cache");
+  assert.equal(seasonMarkupLive("christmas", at(2026, 12, 25)), false);
 });
 
 function boot(date: Date, search = ""): string | null {
@@ -52,7 +51,7 @@ function boot(date: Date, search = ""): string | null {
 }
 
 test("the boot script agrees with seasonAt(), takes a ?season= override, and never throws", () => {
-  for (const d of [at(2026, 10, 15), at(2026, 10, 16), at(2026, 10, 31), at(2026, 11, 1), at(2026, 12, 26), at(2026, 12, 27), at(2026, 3, 3)]) {
+  for (const d of [at(2026, 10, 15), at(2026, 10, 16), at(2026, 10, 31), at(2026, 11, 1), at(2026, 12, 23), at(2026, 12, 24), at(2026, 3, 3)]) {
     assert.equal(boot(d), seasonAt(d), d.toDateString());
   }
   assert.equal(boot(at(2026, 3, 3), "?season=halloween"), "halloween", "preview it out of season");

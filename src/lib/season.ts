@@ -27,7 +27,7 @@ export const SEASONS: Record<Season, { from: [number, number]; to: [number, numb
   // Through Halloween night; gone on 1 November.
   halloween: { from: [10, 16], to: [10, 31] },
   // From 1 November through Boxing Day; gone on 27 December.
-  christmas: { from: [11, 1], to: [12, 26] },
+  christmas: { from: [11, 1], to: [12, 23] }, // owner, 2026-12-23: Boxing Day sales take over from Christmas Eve
 };
 
 function md(d: Date): number {

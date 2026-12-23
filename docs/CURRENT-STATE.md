@@ -1648,7 +1648,7 @@ longer lands on its entry.
   beat `hidden`. `lib/brand.ts` holds the hexes for OG images and email.
   [2026-10-16](../DECISIONS.md#L17677), [2026-10-16](../DECISIONS.md#L17713), [2026-11-20](../DECISIONS.md#L24935)
 - **Seasons and scroll motion (2026-10-16):** a season is a local-date window
-  (`lib/season.ts`; Halloween 16-31 Oct, Christmas 1 Nov to 26 Dec) stamped
+  (`lib/season.ts`; Halloween 16-31 Oct, Christmas 1 Nov to 23 Dec, then Boxing Day sales: DECISIONS.md 2026-12-23) stamped
   as `data-season` on `<html>` before paint, so it starts and ends with no
   deploy; `?season=halloween|christmas|off` previews it. Anything a boot script stamps outside React's props needs an
   observer to survive a failed hydration, which resets `<html>`/`<body>`

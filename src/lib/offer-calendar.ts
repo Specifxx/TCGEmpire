@@ -27,8 +27,8 @@ export const OFFER_PHASE_LABEL: Record<OfferPhase, string> = {
   christmas: "Merry Christmas",
   greenMonday: "Green Monday",
   lastOrders: "Last orders for Christmas",
-  boxingDay: "Boxing Day",
-  afterChristmas: "After Christmas",
+  boxingDay: "Boxing Day sales",
+  afterChristmas: "Boxing Week",
   newYear: "New Year",
   lunarNewYear: "Lunar New Year",
   valentines: "Valentine's Day",
@@ -44,7 +44,7 @@ export const OFFER_PHASE_SHORT: Record<OfferPhase, string> = {
   greenMonday: "Green Monday",
   lastOrders: "Last orders",
   boxingDay: "Boxing Day",
-  afterChristmas: "After Xmas",
+  afterChristmas: "Boxing Week",
   newYear: "New Year",
   lunarNewYear: "Lunar New Year",
   valentines: "Valentine's",
@@ -93,7 +93,9 @@ export function visitorOffset(): number {
  * - Black Friday (the day after US Thanksgiving, the fourth Thursday of November) through the weekend, then Cyber Monday;
  *   in a year TCGplayer runs its own sale, BF_MODE has the slot first and this is only the fallback.
  * - Christmas from 1 December; Green Monday (the second Monday of December); last orders from 14 December (standard US
- *   delivery gets slow after mid-December); Boxing Day on the 26th, after Christmas to the 31st; the new year 1 to 7 January.
+ *   delivery gets slow after mid-December); Boxing Day sales from the 24th to the 26th (owner, 2026-12-23: "leverage as much
+ *   Boxing Day promotions as possible"; Amazon AU and many AU/UK shops open their Boxing Day sale on Christmas Eve), Boxing
+ *   Week the 27th to the 31st; the new year (January sales) 1 to 7 January.
  * - Lunar New Year's day and the two after it (LUNAR_NEW_YEAR), Valentine's Day 9 to 14 February, Singles Day on 11 November.
  * - Everyday deals the rest of the year.
  * A sale whose dates its organiser announces each year (Prime Day, Click Frenzy, EOFY, a partner's own sale) is never
@@ -115,7 +117,7 @@ export function offerPhase(now: number, offsetMinutes: number = NY_OFFSET_MINUTE
     return "everyday";
   }
   if (m === 12) {
-    if (d === 26) return "boxingDay";
+    if (d >= 24 && d <= 26) return "boxingDay";
     if (d > 26) return "afterChristmas";
     if (d === nthWeekday(y, 12, 1, 2)) return "greenMonday";
     if (d >= 14) return "lastOrders";
@@ -167,8 +169,8 @@ export const TCG_OFFER_COPY: Record<OfferPhase, { head: string; line: string }> 
   christmas: { head: "Merry Christmas from all of us", line: `${TCGPLAYER_STANDING.long} A few gift ideas to get you started:` },
   greenMonday: { head: "Christmas gift ideas", line: `${TCGPLAYER_STANDING.long} A few gift ideas to get you started:` },
   lastOrders: { head: "Still shopping for Christmas?", line: `Check delivery times before you buy. ${TCGPLAYER_STANDING.long} A few ideas:` },
-  boxingDay: { head: "Happy Boxing Day", line: `Gift cards to spend? ${TCGPLAYER_STANDING.long} A few ideas:` },
-  afterChristmas: { head: "Hope you had a lovely Christmas", line: `Gift cards to spend? ${TCGPLAYER_STANDING.long} A few ideas:` },
+  boxingDay: { head: "Boxing Day sales", line: `Compare before you spend those gift cards. ${TCGPLAYER_STANDING.long} A few ideas:` },
+  afterChristmas: { head: "Boxing Week sales", line: `Gift cards to spend? Compare first. ${TCGPLAYER_STANDING.long} A few ideas:` },
   newYear: { head: "Happy New Year", line: `${TCGPLAYER_STANDING.long} A few ideas to start the year:` },
   lunarNewYear: { head: "Happy Lunar New Year", line: `${TCGPLAYER_STANDING.long} A few ideas:` },
   valentines: { head: "A Valentine's gift they'll open", line: `${TCGPLAYER_STANDING.long} A few ideas:` },
@@ -183,8 +185,8 @@ export const OFFER_WELCOME: Record<OfferPhase, string> = {
   christmas: "Christmas gift ideas, at today's prices",
   greenMonday: "Christmas gift ideas, at today's prices",
   lastOrders: "Still shopping for Christmas?",
-  boxingDay: "Happy Boxing Day",
-  afterChristmas: "Hope you had a lovely Christmas",
+  boxingDay: "Boxing Day sales, at today's prices",
+  afterChristmas: "Boxing Week sales, at today's prices",
   newYear: "Happy New Year",
   lunarNewYear: "Happy Lunar New Year",
   valentines: "A little something for Valentine's Day",
@@ -211,10 +213,11 @@ export function tcgOrderByNote(phase: OfferPhase, now: number): string | null {
 /**
  * When the offer bar shows at all (owner, 2026-12-04, after the 3 Dec read: outside the sale the bar's paid button drew about one
  * click per 1,000 visitors and A$0 in 30 days; its value was sending people to the deals page while a sale was on). The bar
- * shows only while something dated is true: the site's own event, a named sale day (Black Friday, Cyber Monday, Boxing Day),
+ * shows only while something dated is true: the site's own event, a named sale day (Black Friday, Cyber Monday, Boxing Day from
+ * Christmas Eve, Boxing Week and the January sales' first week: owner, 2026-12-23),
  * or, on a TCGplayer site, TCGplayer's Christmas order-by date still ahead. Any other day there is no bar. PURE.
  */
-export const OFFER_BAR_PHASES: readonly OfferPhase[] = ["blackFriday", "cyberMonday", "boxingDay"];
+export const OFFER_BAR_PHASES: readonly OfferPhase[] = ["blackFriday", "cyberMonday", "boxingDay", "afterChristmas", "newYear"];
 
 export function offerBarDue(phase: OfferPhase, hasEvent: boolean, tcgplayer: boolean, now: number): boolean {
   return hasEvent || OFFER_BAR_PHASES.includes(phase) || (tcgplayer && tcgOrderByNote(phase, now) !== null);

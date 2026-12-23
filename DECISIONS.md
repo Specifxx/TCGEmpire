@@ -30230,3 +30230,19 @@ The owner pressed "Release now" at 02:30 UTC on the card "Release RiftCompare no
 from the "Run workflow" button (`a06287ccf`, 02:31 UTC) was skipped: production had last built at 01:07 UTC, inside the 12-hour gap for code
 releases. This one release carries `[owner-now]` on his yes. It takes out everything on `main` since 01:07 UTC: the link pictures' font fix (#1247),
 the weekly email button and its confirmation page (#1244, #1249), lists that open with a price (#1245) and the rule for stored eBay rows (#1246).
+
+## 2026-12-23: Boxing Day sales take over from Christmas Eve
+
+The owner, 23 Dec: "We need to start re theming the site for boxing day", "I don't think any of the Christmas theme is going to
+convert to any money as none will be buying at this time", "We want to leverage as much boxing day promotions as possible".
+
+- **The sale calendar (`lib/offer-calendar.ts`, the same file on every site):** `boxingDay` now runs 24 to 26 December in the
+  visitor's own time (Amazon AU and many AU and UK shops open their Boxing Day sale on Christmas Eve), labelled "Boxing Day
+  sales"; 27 to 31 December is "Boxing Week" (`afterChristmas`). The bar under the header (`OFFER_BAR_PHASES`) now shows on
+  Boxing Day, through Boxing Week and in the January sales' first week (`newYear`, 1 to 7 January), still without the paid button.
+  On a site with a Boxing Day page the bar links it on Boxing Day too (`hrefs.boxingDay`).
+- **The Christmas look ends on 23 December** (`lib/season.ts`): the hat, the red and green line and the gift card go on Christmas
+  Eve, three days early. No palette, snow or new decoration replaces them: the winter look test (wt1, 21 Dec) lost buy clicks.
+- Copy says only what is true: Boxing Day sales, our own prices today, TCGplayer's standing offer. No invented discount.
+- Undo: `if (d >= 24 && d <= 26)` back to `d === 26`, `OFFER_BAR_PHASES` back to the three sale days, the Christmas window back to
+  26 December. Pinned by `tests/offer-calendar.test.ts` and the season tests.
