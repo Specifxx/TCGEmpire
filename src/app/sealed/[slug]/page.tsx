@@ -2,7 +2,7 @@ import { ShareButton } from "@/components/ShareButton";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { getSealedProductBySlug, getSealedSlugRedirect, setLessSlugRedirect, setCatchAllRedirect, championDeckSlugRedirect, showdownDeckSlugRedirect, severalChampionDeckRedirect, preRiftEntrySlugRedirect } from "@/lib/sealed-import";
+import { getSealedProductBySlug, getSealedSlugRedirect, setLessSlugRedirect, setCatchAllRedirect, championDeckSlugRedirect, showdownDeckSlugRedirect, severalChampionDeckRedirect, preRiftEntrySlugRedirect, deckDisplaySlugRedirect } from "@/lib/sealed-import";
 import { COUNTRIES, DEFAULT_COUNTRY, type Country } from "@/lib/country";
 import { isPreorderSetCode, SETS } from "@/lib/constants";
 import { pageAlternates } from "@/lib/seo";
@@ -79,6 +79,8 @@ export default async function SealedProductPage({ params }: { params: { slug: st
     // A page a Pre-Rift ticket made (2026-12-23): the list of sealed products.
     const ticket = preRiftEntrySlugRedirect(params.slug);
     if (ticket) permanentRedirect(ticket);
+    const display = deckDisplaySlugRedirect(params.slug);
+    if (display) permanentRedirect(display);
     notFound();
   }
   const set = g.setCode ? SETS.find((s) => s.code === g.setCode) ?? null : null;
