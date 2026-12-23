@@ -27,7 +27,7 @@ jobs:
           const sa = JSON.parse(process.env.GSC_SA_KEY);
           const b64 = (b) => Buffer.from(b).toString("base64url");
           const now = Math.floor(Date.now() / 1000);
-          const scope = "https://www.googleapis.com/auth/webmasters https://www.googleapis.com/auth/siteverification";
+          const scope = "https://www.googleapis.com/auth/webmasters https://www.googleapis.com/auth/siteverification https://www.googleapis.com/auth/service.management";
           const head = `${b64(JSON.stringify({ alg: "RS256", typ: "JWT" }))}.${b64(JSON.stringify({ iss: sa.client_email, scope, aud: "https://oauth2.googleapis.com/token", iat: now, exp: now + 3600 }))}`;
           const s = createSign("RSA-SHA256"); s.update(head);
           const tok = (await (await fetch("https://oauth2.googleapis.com/token", { method: "POST", body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: `${head}.${b64(s.sign(sa.private_key))}` }) })).json()).access_token;
@@ -36,6 +36,11 @@ jobs:
           const team = `teamId=${process.env.VERCEL_TEAM_ID}`;
           const why = (j) => JSON.stringify(j?.error?.errors?.[0]?.reason ?? j?.error?.status ?? j?.error?.code ?? "unknown");
           const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+          // Google's Site Verification API is free and off by default: switch it on for our own Google project.
+          const e = await fetch(`https://serviceusage.googleapis.com/v1/projects/${sa.project_id}/services/siteverification.googleapis.com:enable`, { method: "POST", headers: G, body: "{}" });
+          console.log(`== switch the API on: HTTP ${e.status}${e.ok ? "" : ` ${why(await e.json())}`}`);
+          if (!e.ok) process.exit(0);
+          await wait(45000);
           for (const d of ["dexcompare.io", "tcgprices.app"]) {
             console.log(`\n== ${d}`);
             const site = { type: "INET_DOMAIN", identifier: d };
