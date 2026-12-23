@@ -388,17 +388,22 @@ test("live site: healthy pages pass; a page with no prices warns; server errors 
   assert.equal(c.severity, "crit");
 });
 
-test("pictures of shared links: three pictures pass; an error or a page in a picture's place is critical, and the CDN's copy is never asked", async () => {
+test("pictures of shared links: every one a picture passes; an error or a page in a picture's place is critical, and the CDN's copy is never asked", async () => {
   const picture = () => new Response("png", { headers: { "content-type": "image/png" } });
-  const fine = fakeFetch({ "https://riftcompare.com/": picture });
+  const all = { "https://riftcompare.com/": picture, "https://dexcompare.io/og/": picture, "https://mtgcompare.app/og/": picture };
+  const fine = fakeFetch(all);
   assert.equal((await sharePictures(deps({ fetch: fine.f }))).severity, "ok");
-  assert.equal(fine.calls.length, 3);
-  for (const u of fine.calls) assert.match(u, /\/opengraph-image\?check=\d+$/);
+  assert.equal(fine.calls.length, 5);
+  for (const u of fine.calls) assert.match(u, /(\/opengraph-image|\/og\/hot-100\/us)\?check=\d+$/);
 
-  const noFont = await sharePictures(deps({ fetch: fakeFetch({ "https://riftcompare.com/blog/": () => new Response("", { status: 500 }), "https://riftcompare.com/": picture }).f }));
+  const failing = () => new Response("", { status: 500 });
+  const noFont = await sharePictures(deps({ fetch: fakeFetch({ "https://riftcompare.com/blog/": failing, ...all }).f }));
   assert.equal(noFont.severity, "crit");
-  assert.match(noFont.summary, /shows no picture.*\/blog\/[a-z0-9-]+\/opengraph-image → HTTP 500\.$/);
-  const html = await sharePictures(deps({ fetch: fakeFetch({ "https://riftcompare.com/": () => new Response("<p>hi</p>", { headers: { "content-type": "text/html" } }) }).f }));
+  assert.match(noFont.summary, /shows no picture.*: riftcompare\.com\/blog\/[a-z0-9-]+\/opengraph-image → HTTP 500\.$/);
+  const sister = await sharePictures(deps({ fetch: fakeFetch({ ...all, "https://mtgcompare.app/og/": failing }).f }));
+  assert.equal(sister.severity, "crit");
+  assert.match(sister.summary, /: mtgcompare\.app\/og\/hot-100\/us → HTTP 500\.$/);
+  const html = await sharePictures(deps({ fetch: fakeFetch({ ...all, "https://riftcompare.com/": () => new Response("<p>hi</p>", { headers: { "content-type": "text/html" } }) }).f }));
   assert.equal(html.severity, "crit");
 });
 

@@ -1200,13 +1200,15 @@ export async function searchEbayLowest(
     cur.filter((it) => !tooCheapForReference(Math.round(delivered(it) * 100), card.referenceCents, chase)),
     cur,
   );
-  // And the quarter rule every shop's price has to pass. A metal prize card nobody has
-  // priced has a floor of its own there: US$2.50 for the metal Kai'Sa was an ordinary card.
+  // And the quarter rule every shop's price has to pass, on the price without postage: that is
+  // the one lists, charts and "lowest price" show. A promo Jayce worth US$33 at US$2.02 plus
+  // US$24.17 postage was the first price on its page. A metal prize card nobody has priced has
+  // a floor of its own there: US$2.50 for the metal Kai'Sa was an ordinary card.
   const marketUsd = card.marketUsdCents ?? (card.metal ? METAL_REF_USD_CENTS : null);
   const currency = EBAY_MARKETPLACE_CURRENCY[marketplace] ?? "USD";
   cur = drop(
     "not under a quarter of TCGplayer's market price",
-    cur.filter((it) => !implausiblyCheap(Math.round(delivered(it) * 100), currency, marketUsd, conditionInTitle(it.title ?? ""))),
+    cur.filter((it) => !implausiblyCheap(Math.round(parseFloat(it.price.value) * 100), currency, marketUsd, conditionInTitle(it.title ?? ""))),
     cur,
   );
   // A damaged or heavily played copy is this card's price only while nothing better is on sale.

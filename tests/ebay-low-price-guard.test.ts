@@ -27,11 +27,11 @@ process.env.EBAY_CLIENT_SECRET ||= "test-secret";
 const ZIGGS = { name: "Ziggs, Hexplosives Expert", setCode: "RAD", number: "169", total: "167", isSignature: true };
 const ZIGGS_FAKE = "Ziggs - Hexplosives Expert 169*/167 Overnumbered Signature Radiance Riftbound";
 
-const listing = (id: string, title: string, aud: string) => ({
+const listing = (id: string, title: string, aud: string, postage = "0.00") => ({
   itemId: id,
   title,
   price: { value: aud, currency: "AUD" },
-  shippingOptions: [{ shippingCost: { value: "0.00", currency: "AUD" } }],
+  shippingOptions: [{ shippingCost: { value: postage, currency: "AUD" } }],
   itemLocation: { country: "AU" },
   itemWebUrl: `https://www.ebay.com.au/itm/${id}`,
 });
@@ -129,6 +129,8 @@ test("with no shop in the market, TCGplayer's market price is what an eBay price
   const [other, fair] = [listing("1", title, "3.10"), listing("2", title, "39.00")];
   assert.equal(await withBrowse([other], () => searchEbayLowest({ ...jayce, marketUsdCents: 3277 })), null);
   assert.equal((await withBrowse([other, fair], () => searchEbayLowest({ ...jayce, marketUsdCents: 3277 })))?.priceCents, 3900);
+  const posted = listing("4", title, "3.10", "37.00");
+  assert.equal(await withBrowse([posted], () => searchEbayLowest({ ...jayce, marketUsdCents: 3277 })), null, "dear postage does not make up for it");
   assert.equal((await withBrowse([other], () => searchEbayLowest(jayce)))?.priceCents, 310, "no price anywhere: nothing to judge by");
   const played = listing("3", `${title} Heavily Played`, "9.00");
   assert.equal((await withBrowse([played], () => searchEbayLowest({ ...jayce, marketUsdCents: 3277 })))?.priceCents, 900, "a played copy may be that cheap");

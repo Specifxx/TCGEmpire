@@ -17,8 +17,9 @@ const yoneRad = card("yone-rad", "Yone, Blademaster", "RAD", "181*/167");
 const kaisa = card("kaisa", "Kai'Sa, Daughter of the Void", "OGN", "247/298", true, "metal, best of");
 const akali = card("akali", "Akali, Rogue Assassin", "VEN", "189*/166");
 const seraphine = card("seraphine", "Seraphine, Starry-Eyed Songstress", "RAD", "174a*/167", false, null, "regional-rad-174as-seraphine-starry-eyed-songstress-cn");
-const CARDS = [kayle, edge, yoneSfd, yoneRad, kaisa, akali, seraphine];
-const VALUES = new Map([["kayle", 3542], ["edge", 1100], ["yone-sfd", 61939], ["yone-rad", 35341], ["kaisa", METAL_REF_USD_CENTS], ["akali", 90000]]);
+const jayce = card("jayce", "Jayce, Brilliant Inventor", "VEN", "068/166", true);
+const CARDS = [kayle, edge, yoneSfd, yoneRad, kaisa, akali, seraphine, jayce];
+const VALUES = new Map([["kayle", 3542], ["edge", 1100], ["yone-sfd", 61939], ["yone-rad", 35341], ["kaisa", METAL_REF_USD_CENTS], ["akali", 90000], ["jayce", 3277]]);
 
 const row = (title: string, priceCents: number, currency: string, shippingCents: number | null = 0) => ({ title, priceCents, shippingCents, currency });
 const two = signatureNamesInTwoSets(CARDS);
@@ -38,10 +39,13 @@ test("a signature title that names no set could be either of two cards", () => {
   assert.equal(refused(yoneRad, row("2026 Riftbound Yone Blademaster [Signature] Overnumber #SFD-233* PSA 10", 87500, "USD", null), true), true, "slabs too");
 });
 
-test("a price far under the card's goes, postage counted, and a graded price is not judged by a raw copy's", () => {
+test("a price far under the card's goes, however much postage comes on top, and a graded price is not judged by a raw copy's", () => {
   assert.equal(refused(kaisa, row("Kai'Sa - Daughter of the Void (Metal) 247/298 Riftbound Origins Foil NM", 250, "USD", 100)), true);
-  assert.equal(refused(akali, row("Akali Rogue Assassin VEN 189*/166 Signature Foil NM", 20000, "USD", 1000)), true);
-  assert.equal(refused(akali, row("Akali Rogue Assassin VEN 189*/166 Signature Foil NM", 20000, "USD", 3000)), false);
+  // Lists, charts and "lowest price" show the price without postage: this one stood on 23 December as S$2.73 for a card worth US$32.77.
+  assert.equal(refused(jayce, row("Jayce, Brilliant Inventor 068/166 Riftbound Promotional Cards Riftbound Foil NM", 273, "SGD", 3263)), true);
+  assert.equal(refused(jayce, row("Jayce, Brilliant Inventor 068/166 Riftbound Promotional Cards Riftbound Foil NM", 3600, "SGD")), false);
+  assert.equal(refused(akali, row("Akali Rogue Assassin VEN 189*/166 Signature Foil NM", 20000, "USD", 3000)), true);
+  assert.equal(refused(akali, row("Akali Rogue Assassin VEN 189*/166 Signature Foil NM", 23000, "USD")), false);
   assert.equal(refused(akali, row("Akali Rogue Assassin VEN 189*/166 Signature PSA 1", 20000, "USD", 1000), true), false);
 });
 
@@ -76,6 +80,6 @@ test("the import deletes exactly those rows, and reads tiles and slabs only of c
   assert.equal(await clearRefusedEbayRows(CARDS, VALUES, db as never), 3);
   assert.deepEqual(deleted, { prices: ["p1"], tiles: ["t1"], slabs: ["s1"] });
   assert.equal(asked.prices.cardId, undefined);
-  assert.deepEqual(asked.tiles.cardId, { in: ["kayle", "edge", "yone-sfd", "yone-rad", "kaisa"] });
+  assert.deepEqual(asked.tiles.cardId, { in: ["kayle", "edge", "yone-sfd", "yone-rad", "kaisa", "jayce"] });
   assert.deepEqual(asked.slabs, asked.tiles);
 });
