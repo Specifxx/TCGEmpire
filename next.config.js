@@ -632,7 +632,7 @@ const nextConfig = {
       // which would stop AI bots fetching them at all — and stop Google seeing
       // the noindex. They stay fetchable; they just stop competing in search.
       { source: "/llm/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
-      // Generated share images (2026-09-24): an opengraph-image is a PNG for
+      // Generated share images (2026-09-24): an opengraph-image is a picture for
       // link previews, not a page, and Google was indexing them as images of
       // our pages. Next serves them at …/opengraph-image with an optional
       // "-<hash>" suffix, at the root and under any route.

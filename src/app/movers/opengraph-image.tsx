@@ -10,7 +10,7 @@ import { MovesPicture, ogMoney, type MoveRow } from "@/lib/og/moves-og";
 export const runtime = "nodejs";
 export const revalidate = 86400;
 export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const contentType = "image/jpeg";
 export const alt = "This week's biggest Riftbound price rises and drops, with their cards, on RiftCompare";
 
 async function rows(movers: Mover[]): Promise<MoveRow[]> {

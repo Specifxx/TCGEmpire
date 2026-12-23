@@ -12,6 +12,8 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { GREEN_LIGHT } from "@/lib/brand";
 import { cardImageForOg, type CardImageUrls } from "@/lib/card-image-url";
+import { asJpeg } from "@/lib/og/jpeg";
+import { HOME_OG_IMAGE } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
 export const OG_SIZE = { width: 1200, height: 630 };
@@ -115,14 +117,30 @@ const DAY = 86_400;
 export const OG_RETRY = 300;
 
 /**
- * The picture as a response: the fonts, and a day in the CDN (owner, 2026-10-14: a day or more). It is never served stale while it
- * is redrawn: Reddit, X and Discord copy a picture once, when the link is posted, and keep it.
+ * The picture as a response: a JPEG (lib/og/jpeg.ts says why), and a day in the CDN (owner, 2026-10-14: a day or more). It is never
+ * served stale while it is redrawn: Reddit, X and Discord copy a picture once, when the link is posted, and keep it.
  */
-export function ogImage(element: React.ReactElement, seconds = DAY): ImageResponse {
-  return new ImageResponse(element, {
-    ...OG_SIZE,
-    fonts: ogFonts(),
-    // Lower case on purpose: it replaces next/og's own year-long "cache-control" instead of being joined onto it.
-    headers: { "cache-control": `public, max-age=${Math.min(seconds, 3600)}, s-maxage=${seconds}` },
-  });
+export function ogImage(element: React.ReactElement, seconds = DAY): Promise<Response> {
+  return asJpeg(
+    new ImageResponse(element, {
+      ...OG_SIZE,
+      fonts: ogFonts(),
+      // Lower case on purpose: it replaces next/og's own year-long "cache-control" instead of being joined onto it.
+      headers: { "cache-control": `public, max-age=${Math.min(seconds, 3600)}, s-maxage=${seconds}` },
+    }),
+  );
+}
+
+/**
+ * For a picture that is drawn when it is asked for: if it cannot be, whoever asks gets the home page's own picture, for a minute, so a
+ * link never goes out bare. The ops monitor counts that as broken (site:share-pictures). Not for a picture Next keeps itself
+ * (`revalidate`): when one of those cannot be redrawn, Next goes on serving the last good one.
+ */
+export async function orHomePicture(draw: () => Promise<Response>): Promise<Response> {
+  try {
+    return await draw();
+  } catch (e) {
+    console.error("[og] a link picture could not be drawn", e);
+    return new Response(null, { status: 302, headers: { location: HOME_OG_IMAGE, "cache-control": "public, max-age=0, s-maxage=60" } });
+  }
 }

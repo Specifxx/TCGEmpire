@@ -22,6 +22,9 @@ const PICTURES: Record<string, Picture> = {
   "pack-sim": [() => import("../src/app/games/pack-sim/opengraph-image")],
   "box-ev": [() => import("../src/app/tools/box-ev/opengraph-image")],
   "release-dates": [() => import("../src/app/release-dates/opengraph-image")],
+  giveaway: [() => import("../src/app/giveaway/opengraph-image")],
+  creators: [() => import("../src/app/creators/opengraph-image")],
+  "radiance-preorders": [() => import("../src/app/radiance-preorders/opengraph-image")],
 };
 
 // A photo that is tall, a drawn-out title, a product on white, a wide photo, a guide.
@@ -48,9 +51,10 @@ async function main() {
     const [load, params] = picture;
     const started = Date.now();
     const res = await ((await load()) as Route).default({ params: params ?? {} });
-    const png = Buffer.from(await res.arrayBuffer());
-    writeFileSync(join(out, `${name.replace("/", "-")}.png`), png);
-    console.log(`${name}: ${Math.round(png.length / 1024)} KB, ${Date.now() - started} ms, ${res.headers.get("cache-control")}`);
+    if (res.status !== 200) throw new Error(`${name}: not drawn (it answers ${res.status})`);
+    const jpeg = Buffer.from(await res.arrayBuffer());
+    writeFileSync(join(out, `${name.replace("/", "-")}.jpg`), jpeg);
+    console.log(`${name}: ${Math.round(jpeg.length / 1000)} KB, ${Date.now() - started} ms, ${res.headers.get("cache-control")}`);
   }
 }
 

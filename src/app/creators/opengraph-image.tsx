@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { asJpeg } from "@/lib/og/jpeg";
 
 // The share card for /creators (2026-10-15), built like /radiance-preorders' one.
 // Kept as its own file rather than a shared helper: two cards, two layouts.
@@ -15,7 +16,7 @@ import { join } from "node:path";
 export const runtime = "nodejs";
 export const alt = "Riftbound creators on RiftCompare: follow your favourite creators and buy them a pack";
 export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const contentType = "image/jpeg";
 
 const PINK = "#f0abfc";
 const BRAND = "#34d17e"; // lib/brand.ts ORANGE_LIGHT (2026-10-16 rebrand)
@@ -48,7 +49,7 @@ export default function OgImage() {
     { left: 150, top: 20, rotate: 0 },
     { left: 280, top: 70, rotate: 9 },
   ];
-  return new ImageResponse(
+  return asJpeg(new ImageResponse(
     (
       <div
         style={{
@@ -169,5 +170,5 @@ export default function OgImage() {
       </div>
     ),
     { ...size, fonts: [{ name: "Inter", data: font(), weight: 800, style: "normal" }] },
-  );
+  ));
 }

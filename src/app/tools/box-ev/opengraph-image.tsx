@@ -12,7 +12,7 @@ import { setOg } from "@/lib/og/set-og-data";
 export const runtime = "nodejs"; // Prisma needs the Node runtime
 export const revalidate = 86400;
 export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const contentType = "image/jpeg";
 export const alt = "A Riftbound booster box and two of the cards inside it, on RiftCompare";
 
 async function boxPhoto(set: SetInfo): Promise<string | null> {

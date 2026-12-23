@@ -3,7 +3,7 @@ import { getBlogPost } from "@/lib/posts";
 import { articleSharePhotos } from "@/lib/article-photo";
 import { articleOgImage } from "@/lib/og/article-og";
 import { CardWall } from "@/lib/og/cards-og";
-import { OG_RETRY, ogImage } from "@/lib/og/kit-og";
+import { OG_RETRY, ogImage, orHomePicture } from "@/lib/og/kit-og";
 import { legacyReveals } from "@/lib/og/reveals-picture";
 import { leadReveals, revealArts } from "@/lib/og/set-og-data";
 import { formatDayUtc } from "@/lib/format";
@@ -15,7 +15,7 @@ import { revealDayLabel } from "@/lib/reveals/legacy";
 export const runtime = "nodejs";
 export const alt = "RiftCompare Blog";
 export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const contentType = "image/jpeg";
 
 const day = (iso: string) => formatDayUtc(new Date(`${iso.slice(0, 10)}T00:00:00Z`), true);
 
@@ -38,11 +38,15 @@ async function revealsImage(kind: "legacy" | "legacy-chase") {
   );
 }
 
-export default async function Image({ params }: { params: { slug: string } }) {
-  const reveals = getArticle(params.slug)?.reveals;
+export default function Image({ params }: { params: { slug: string } }) {
+  return orHomePicture(() => draw(params.slug));
+}
+
+async function draw(slug: string) {
+  const reveals = getArticle(slug)?.reveals;
   const wall = reveals ? await revealsImage(reveals) : null;
   if (wall) return wall;
-  const a = await getBlogPost(params.slug);
+  const a = await getBlogPost(slug);
   const updated = a?.updated && a.updated > a.date ? a.updated : null;
   return articleOgImage({
     kicker: "Blog",

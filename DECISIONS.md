@@ -30269,3 +30269,21 @@ the price itself is what the lists, the chart, the movers and "lowest price" sho
 - The one wrong point is off the chart (`npx tsx scripts/correct-card-history.ts --write`).
 - **The monitor also asks for the sisters' pictures.** "Pictures of shared links" (`sharePictures`) now asks DexCompare and MTG Compare for their Hot 100's
   picture too, past the CDN's copy: a trial build of DexCompare had packed no typeface for its deals picture, and neither site has a monitor of its own.
+
+## 2026-12-23: Link pictures are JPEGs, light enough for WhatsApp
+
+WhatsApp asks for link pictures "under 600KB in size" and says a link may otherwise be "not previewed"
+(https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews/). Twelve of ours were heavier on 23 December, up to 1,002 KB
+(the Signature cards post): the ones with real cards on them, which are the ones we share.
+
+- **Why they were heavy:** `next/og` writes PNG and nothing else, and card art makes a heavy PNG. Asking the photo server for a smaller photo does not
+  help (measured on DexCompare's product picture): the weight is in the drawing.
+- **Now** `ogImage` (`lib/og/kit-og.tsx`) turns the drawing into a JPEG of quality 88 (`lib/og/jpeg.ts`; `jpeg-js` is all JavaScript, so there is no
+  binary for the build to pack). Eighteen of them, drawn on GitHub's runner with the real card photos and looked at one by one, weigh 119 to 250 KB.
+  Pictures that are only words and marks (Riftle, the games, premium, the market index, the Pokémon pages, a card, a shared collection) stay PNG: none is
+  over 400 KB. `tests/link-pictures.test.ts` holds the weight, the colours and each route's stated type.
+- **When a drawing fails:** a picture drawn at the moment it is asked for (a post, a set, a gallery, a Hot 40 list) sends the app to the home page's
+  picture for a minute (`orHomePicture`), in place of the error that left links bare on 22 December. A picture Next stores itself (`revalidate`) has no
+  stand-in on purpose: Next keeps its last good copy when a new drawing throws, and would keep a stand-in for the whole day instead.
+- **The monitor** ("Pictures of shared links") is red for a stand-in as for an error, and yellow for a picture of 600 KB or more.
+- A long pair of prices in the movers' picture ("US$399.99 to US$799.99") ran over the edge of its row; it is drawn a little smaller.

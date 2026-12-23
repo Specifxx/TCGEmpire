@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { currentGiveaway, sydneyDate } from "@/lib/giveaway";
 import { join } from "node:path";
 import sharp from "sharp";
+import { asJpeg } from "@/lib/og/jpeg";
 
 // /giveaway's share card (owner, 2026-11-19: "the link thumbnail should be really nice"). The prize itself, from the
 // site's own card-art copy (assets/og/giveaway-mf-captain.jpg, made from public/card-art), so the image needs no
@@ -12,7 +13,7 @@ export const runtime = "nodejs";
 export const revalidate = 86400; // rolls to the next round within a day of the close (owner, 2026-12-03)
 export const alt = "Free Riftbound giveaway: win a Riftbound card. Worldwide, free to enter.";
 export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const contentType = "image/jpeg";
 
 const GOLD = "#f5c451";
 const BRAND = "#34d17e";
@@ -75,7 +76,7 @@ export default async function OgImage() {
       {t}
     </div>
   );
-  return new ImageResponse(
+  return asJpeg(new ImageResponse(
     (
       <div
         style={{
@@ -162,5 +163,5 @@ export default async function OgImage() {
       </div>
     ),
     { ...size, fonts: [{ name: "Inter", data: font, weight: 800, style: "normal" }] },
-  );
+  ));
 }

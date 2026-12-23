@@ -3,7 +3,6 @@
 // the article's own photo hero, else its entry in src/content/article-photos.ts. A photo that cannot be read leaves the words on
 // their own, never a broken image. Drawn with the pieces every link picture shares (lib/og/kit-og.tsx).
 import React from "react";
-import type { ImageResponse } from "next/og";
 import { inlinePhoto, OG_GROUND, OG_INK, OG_MUTED, OG_RETRY, OgBrand, ogImage, photoSize } from "@/lib/og/kit-og";
 
 /** At most `max` characters, cut between words. */
@@ -29,7 +28,7 @@ export async function articleOgImage(o: {
   footer: string;
   /** Real photos, best first; the first one that can be read is drawn. */
   photoSrcs: string[];
-}): Promise<ImageResponse> {
+}): Promise<Response> {
   let photo: string | null = null;
   let photoSrc = "";
   for (const src of o.photoSrcs) {

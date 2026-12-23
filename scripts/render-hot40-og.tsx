@@ -1,8 +1,8 @@
 /**
- * Render the Hot 40 share image from a fixture and write it to a PNG, so the
+ * Render the Hot 40 share image from a fixture and write it to a JPEG, so the
  * layout can be LOOKED AT without a database, a deploy, or a minted snapshot.
  *
- *   npx tsx scripts/render-hot40-og.tsx [out.png]
+ *   npx tsx scripts/render-hot40-og.tsx [out.jpg]
  *
  * This exists because the first version of this image shipped unverified: the
  * only way to see it was to mint a real snapshot in production, which needs
@@ -38,11 +38,16 @@ const picks: RisingSnapshotPick[] = [
   pick({ id: "4", displayName: "Never drawn", trend7: 99 }),
 ];
 
+async function write(file: string, picture: React.ReactElement) {
+  const res = await ogImage(picture);
+  if (res.status !== 200) throw new Error(`${file}: not drawn (it answers ${res.status})`);
+  writeFileSync(file, Buffer.from(await res.arrayBuffer()));
+  console.log(`wrote ${file}`);
+}
+
 async function main() {
-  const out = process.argv[2] ?? "hot40-og.png";
-  const res = ogImage(<Hot40Image picks={picks} dateLabel="22 September 2026" />);
-  writeFileSync(out, Buffer.from(await res.arrayBuffer()));
-  console.log(`wrote ${out}`);
+  const out = process.argv[2] ?? "hot40-og.jpg";
+  await write(out, <Hot40Image picks={picks} dateLabel="22 September 2026" />);
 
   // Since 2026-11-20 a snapshot also freezes the week's biggest drops: the split layout.
   const drops = [
@@ -50,15 +55,8 @@ async function main() {
     { id: "d2", slug: "d2", displayName: "Teemo, Swift Scout", setCode: "OGN", collectorNumber: "005/298", imageThumbUrl: null, nowCents: 899, refCents: 1150, pct: -21.8, currency: "AUD" },
     { id: "d3", slug: "d3", displayName: "Garen, Rugged", setCode: "OGN", collectorNumber: "006/298", imageThumbUrl: null, nowCents: 350, refCents: 420, pct: -16.7, currency: "AUD" },
   ];
-  const split = ogImage(<Hot40Image picks={picks} drops={drops} dateLabel="20 November 2026" arts={await hot40Arts(picks, drops)} />);
-  const splitOut = out.replace(/\.png$/, "-drops.png");
-  writeFileSync(splitOut, Buffer.from(await split.arrayBuffer()));
-  console.log(`wrote ${splitOut}`);
-
-  const empty = ogImage(<Hot40Image picks={[]} dateLabel={null} />);
-  const fallback = out.replace(/\.png$/, "-fallback.png");
-  writeFileSync(fallback, Buffer.from(await empty.arrayBuffer()));
-  console.log(`wrote ${fallback}`);
+  await write(out.replace(/\.jpg$/, "-drops.jpg"), <Hot40Image picks={picks} drops={drops} dateLabel="20 November 2026" arts={await hot40Arts(picks, drops)} />);
+  await write(out.replace(/\.jpg$/, "-fallback.jpg"), <Hot40Image picks={[]} dateLabel={null} />);
 }
 
 main().catch((e) => {
