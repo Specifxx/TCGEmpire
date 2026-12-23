@@ -1,0 +1,15 @@
+{
+ "v": 1,
+ "at": "2026-12-23T07:58:47Z",
+ "site": "scentcompare",
+ "kind": "suggest-store",
+ "page": "/list-your-store",
+ "product": null,
+ "store": "Cosmetics Fragrance Direct",
+ "storeUrl": "cfdirect.com.au",
+ "region": "AU",
+ "shown": null,
+ "actual": null,
+ "issue": "owner",
+ "note": "Store owner request. Platform: shopify. Australian family-owned beauty and fragrance retailer established in 2006. Public prices are in AUD; member-only club prices and bundles should not be shown as ordinary prices. Please match retail bottle variants only, exclude testers and out-of-stock listings from available offers, and confirm whether non-880 EAN-13 barcodes are supported."
+}
