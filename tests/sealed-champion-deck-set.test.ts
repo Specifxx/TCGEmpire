@@ -29,6 +29,21 @@ test("a one-champion deck with no set word goes to its set's deck page", () => {
   }
 });
 
+// 22 Dec 2026: a misspelt champion had a page of its own ("(fiona)", US; "Jynx", US) or sat on the set's nameless deck page.
+test("a champion as shops misspell it is the same deck", () => {
+  for (const [t, key] of [
+    ["Riftbound Origins Champion Deck Victor", "OGN|Champion Deck (Viktor)"], // CA
+    ["Riftbound TCG - Champion Deck Set 1 Origins : Victor - VERSION ANGLAISE", "OGN|Champion Deck (Viktor)"], // EU
+    ["Riftbound - Origins: Champion Deck - Jynx", "OGN|Champion Deck (Jinx)"], // EU
+    ["Riftbound - League of Legends TCG: Champion Deck - Jynx", "OGN|Champion Deck (Jinx)"], // US
+    ["Riftbound League Of Legends Origins TCG Champion Deck Lee-Sin", "OGN|Champion Deck (Lee Sin)"], // US
+    ["Spiritforged- Champion Deck (fiona)", "SFD|Champion Deck (Fiora)"], // US
+  ]) {
+    const type = classifySealed(t);
+    assert.equal(`${sealedSetCode(t, type)}|${type}`, key, t);
+  }
+});
+
 test("two champions, a case, a lot, no champion or a stated set keep what they had", () => {
   for (const t of [
     "Riftbound: League of Legends TCG – Champion Deck - Jinx & Vi",

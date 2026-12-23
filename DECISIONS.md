@@ -30158,3 +30158,27 @@ A look at the live pages found prices that were real listings of something else.
   Radiance's middle Signature on 18 December is US$308, not US$291 (Riven's had stood at another print's US$17.73).
 - Every rule only refuses, and each has a real title in its test: `ebay-graded`, `ebay-champion-stamp`, `ebay-signature-no-set`, `ebay-low-price-guard`,
   `metal-cards`, `price-sanity`, `cardmarket-eu`. A sound copy beats a damaged one at a lower price.
+
+## 2026-12-23: One deck of the box is not the box
+
+The day after the card pages, every eBay and shop row on the sealed pages of the 22 December export was read by eye: 5,371 rows, 245 of them eBay's. The
+tests were green, and still 53 rows were a part of the product, one card out of it, another product or a price nobody asks for it. With them gone 26 pages
+get another first price (a page counted once per market): the Proving Grounds box stood at CA$10.65 (one Lux card; the cheapest box is CA$43.95), the T1
+Signature Edition at A$1,899 (one signed card of it; the edition is A$7,910.70), the Origins box in the EU at €64.97 (shops ask €149.90 and up).
+
+- **A part is not the product** (`partOfSealedProduct`, `lib/ebay.ts`, shops and eBay): "No Booster Pack", "Deck Only", "No Teemo!", and a Proving Grounds
+  title that names one to three of its four champions without saying box, set or four decks.
+- **Single cards say so in three more ways:** "(Starter)", a set code with its number in round brackets, and a serial number out of 2,025. A card album is no
+  sealed product.
+- **eBay only:** a box opened live for its buyer, oversized cards, a kit of 48 packs as one pack, the T1 Player Bundle as the Worlds Bundle. A set's catch-all
+  page ("OGN|Sealed") is never searched. Stored eBay rows are read by today's rules at every import (`cleanupStaleSealed`), because the eBay pass itself runs
+  once in 20 hours.
+- **Cardmarket's row needs the shops to agree** (`withoutFarUnderShops`). Its public guide has one lowest price per product, whatever the copy's language or
+  state. Where three or more EU shops have the product in stock, a row under half of their middle price is left out: 12 rows that day, all at 0.46 of it or
+  less, the next one at 0.53. With fewer shops nothing proves it wrong and it stays.
+- **Misspelt champions are the same deck:** Victor, Jynx, Fiona, Lee-Sin. "Lot de 4 Champion Decks" is the four-deck set, and "2nd Edition [Proving Grounds]"
+  and "Second Édition" are Legacy's box. Nine shop rows moved to the page they belong to.
+- **No address is lost.** `sfd-champion-deck-fiona` goes to Fiora's deck, and the pages the T1 cards had go to the Signature Edition or the Player Bundle
+  (`lib/sealed-fold.ts`).
+- Left alone, because nothing in the title says which it is: a deck display at one deck's price, bare "Legacy Pre-Rift" titles, and Cardmarket's price where
+  under three shops have the product.

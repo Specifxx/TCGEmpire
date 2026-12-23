@@ -186,7 +186,7 @@ import { CARDMARKET_EU_RETAILER, CARDMARKET_RETAILER } from "@/lib/constants";
 import { cardmarketProductUrl } from "@/lib/cardmarket-url";
 import { implausiblyCheap } from "@/lib/price-sanity";
 import { isForeignLanguageTitle } from "@/lib/scrape-http";
-import { classifySealed, setLessGroupKey } from "@/lib/sealed-import";
+import { classifySealed, middleShopPrice, setLessGroupKey } from "@/lib/sealed-import";
 import { poolOf, POOL_ORDER, type PoolCard } from "@/lib/box-ev";
 
 // ---- configuration ----------------------------------------------------------
@@ -782,6 +782,28 @@ export function buildCardmarketSealedRows(
   return { total, matched, rows };
 }
 
+/**
+ * Leave out a Cardmarket row priced under half of what shops ask. The public guide has ONE lowest price per product, whatever the copy's
+ * language or state, so it can be a price nobody asks for the sealed English product: on 22 Dec 2026 "Vendetta Showdown Decks" was EUR 5.00
+ * against 41 EU shops around EUR 32, the Origins box EUR 64.97 against six shops around EUR 250, and that row led the EU's table and price.
+ * Held against the shops' middle price, and only where three or more have the product in stock (12 rows that day, the rest at 0.53 of it and
+ * up); with fewer shops nothing proves the row wrong and it stays. eBay's and Cardmarket's own rows never count as a shop. Pure.
+ */
+export function withoutFarUnderShops<T extends { groupKey: string; priceCents: number }>(
+  rows: readonly T[],
+  euRows: readonly { groupKey: string; retailer: string; priceCents: number; inStock: boolean }[],
+): T[] {
+  const shops = new Map<string, { retailer: string; priceCents: number; inStock: boolean }[]>();
+  for (const r of euRows) {
+    if (r.retailer === CARDMARKET_RETAILER || r.retailer.startsWith("ebay")) continue;
+    shops.set(r.groupKey, [...(shops.get(r.groupKey) ?? []), r]);
+  }
+  return rows.filter((r) => {
+    const middle = middleShopPrice(shops.get(r.groupKey) ?? []);
+    return middle == null || r.priceCents * 2 >= middle;
+  });
+}
+
 /** Replace all Cardmarket sealed rows with a fresh pull. Isolated try/catch lives in the caller. */
 export async function refreshCardmarketSealed(): Promise<{ skipped: boolean; written: number; reason?: string }> {
   if (!isCardmarketEnabled()) return { skipped: true, written: 0, reason: "CARDMARKET_DISABLED=true" };
@@ -800,7 +822,18 @@ export async function refreshCardmarketSealed(): Promise<{ skipped: boolean; wri
     return { skipped: false, written: 0, reason: "0 rows built" };
   }
 
+  // The shops' rows are this run's own: the stores are read before Cardmarket (scripts/import-sealed.ts).
+  const euRows = await prisma.sealedListing.findMany({
+    where: { country: "EU", inStock: true },
+    select: { groupKey: true, retailer: true, priceCents: true, inStock: true },
+  });
+  const rows = withoutFarUnderShops(m.rows, euRows);
+  if (rows.length < m.rows.length) {
+    const left = m.rows.filter((r) => !rows.includes(r)).map((r) => `${r.title} EUR ${(r.priceCents / 100).toFixed(2)}`);
+    console.log(`Cardmarket sealed: left out ${left.length} priced under half of the EU shops' middle price: ${left.join("; ")}`);
+  }
+
   await prisma.sealedListing.deleteMany({ where: { retailer: CARDMARKET_RETAILER } });
-  await prisma.sealedListing.createMany({ data: m.rows });
-  return { skipped: false, written: m.rows.length };
+  await prisma.sealedListing.createMany({ data: rows });
+  return { skipped: false, written: rows.length };
 }

@@ -49,14 +49,17 @@ export const FOLD_FAMILIES: readonly FoldFamily[] = [
     productType: "T1 Player Bundle",
     name: "T1 Worlds Champion Player Bundle",
     test: (t) => /\bt1\b/i.test(t) && /player\s*bundle/i.test(t),
-    slug: (s) => /t1/.test(s) && /playerbund/.test(s),
+    // A slug is cut at 40 letters: "missfortunebuccaneert1worldschampionplay" was one card out of the bundle, a page until 22 Dec 2026.
+    slug: (s) => /t1/.test(s) && /playerbund|championplay/.test(s),
   },
   {
     groupKey: "T1S|T1 Signature Edition|EN",
     productType: "T1 Signature Edition",
     name: "T1 2025 Worlds Champion Signature Edition",
     test: (t) => (/\bt1\b/i.test(t) || /worlds\s*champion/i.test(t)) && /signature\s*(?:bundle\s*)?edition/i.test(t) && !/player\s*bundle/i.test(t),
-    slug: (s) => /t1/.test(s) && /signature/.test(s) && !/playerbund/.test(s),
+    // The pages of its single cards go here too now that the title rules refuse a card (22 Dec 2026): "missfortunebuccaneert1worldschampion-
+    // sign" and the serial-numbered "02492025galiofakerriftboundxt12025worlds".
+    slug: (s) => /t1/.test(s) && (/signature|championsign/.test(s) || /^[01]\d{3}2025[a-z]+riftboundxt1/.test(s)) && !/playerbund|championplay/.test(s),
   },
   {
     groupKey: "KDA|K/DA Couture Collection|EN",
@@ -139,6 +142,7 @@ export function foldSlugTarget(slug: string): string | null {
   if (!/^[a-z0-9]+$/.test(slug)) return null;
   const hits = FOLD_FAMILIES.filter((f) => f.slug(slug));
   if (hits.length !== 1) return null;
-  if (hits[0].productType !== "Bulk Runes Case" && SLUG_SEVERAL.test(slug)) return null;
+  // A serial number in front ("10422025xinzhao…", card 1042 of 2025) is not "2025 x" of a thing.
+  if (hits[0].productType !== "Bulk Runes Case" && SLUG_SEVERAL.test(slug.replace(/^[01]\d{3}2025(?=[a-z])/, ""))) return null;
   return hits[0].groupKey;
 }
