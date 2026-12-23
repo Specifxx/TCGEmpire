@@ -42,7 +42,7 @@ real chance of recovery for the rest.
 - **Baseline**: 21 Nov to 4 Dec 2026, frozen (median impressions and clicks a day, position). Change it only with the repository
   variable `CORE_WATCH_BASELINE` after an update has settled.
 - **Judged on** the newest three settled days (Search Console's last two days are provisional).
-- **RED** (run fails, GitHub emails the owner, the ops monitor shows it): every one of those three days under 60% of the baseline
+- **RED** (logged in the run and its summary; since 23 Dec the run never fails, because a failed run emails the owner, who asked for no watch emails): every one of those three days under 60% of the baseline
   impressions, or clicks under half on a site with 10+ clicks a day.
 - **WATCH** (in the log only): three-day mean under 80%.
 - **QUIET**: a site under 30 impressions a day in the baseline has nothing to lose; the watch calls out its recovery ("UP") instead.
@@ -51,7 +51,7 @@ real chance of recovery for the rest.
   had turned the run red on 21 and 22 Dec, the only red site both days. Add a site there on the day it is merged or moved.
 - It prints Google's Search Status Dashboard ranking entries, so the log says whether an update is open.
 - **Day-0 alarm** (10 Dec): the first two days after an open core-update entry stops reading as the preannouncement
-  (`coreRollout`), the log says `ROLLOUT OPEN ... FREEZE` and the run fails, so GitHub emails the owner that the freeze is on.
+  (`coreRollout`), the log says `ROLLOUT OPEN ... FREEZE` (logged only since 23 Dec; no email).
   Every later run only logs `ROLLOUT OPEN` until Google marks the update complete.
 - `CORE_WATCH_MUTE_UNTIL` keeps the run green for a confirmed drop that is being handled.
 

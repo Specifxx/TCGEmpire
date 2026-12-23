@@ -98,15 +98,13 @@ async function main() {
   if (reds.length) say(`RED: ${reds.join(", ")}. Follow docs/core-update-playbook.md: confirm with gsc-diagnose, change NOTHING on a red site while the update rolls out, ship the recovery kit only after it ends.`);
   else say("No site is red.");
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
-  if (rollout.alarm) {
-    console.log("A core update started rolling out: the run fails for its first two days so the owner is emailed that the freeze is on.");
-    process.exit(1);
-  }
-  if (reds.length && muted(process.env.CORE_WATCH_MUTE_UNTIL, now)) return console.log(`Muted until ${process.env.CORE_WATCH_MUTE_UNTIL}: the run stays green.`);
-  if (reds.length) process.exit(1);
+  // Owner, 2026-12-23: "Stop sending me core update watch emails". A failed run emails him, so the watch never fails on a
+  // red or a rollout: both stay in the log and the step summary, and the SEO thread's daily task reads them there.
+  if (rollout.alarm) console.log("A core update started rolling out (logged only; the run stays green, owner 2026-12-23).");
+  if (reds.length) console.log(`Red sites logged only; the run stays green (owner 2026-12-23)${muted(process.env.CORE_WATCH_MUTE_UNTIL, now) ? `, muted until ${process.env.CORE_WATCH_MUTE_UNTIL}` : ""}.`);
 }
 
 main().catch((e) => {
+  // Logged, never a failed run: a failure emails the owner (2026-12-23).
   console.log(`failed: ${(e as Error).message}`);
-  process.exit(1);
 });
