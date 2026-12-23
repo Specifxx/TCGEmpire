@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { BASELINE, coreRollout, ROLLOUT_ALARM_DAYS, dedupeProperties, fill, judge, median, muted, parseBaseline, recentWindow, type Day } from "../src/lib/seo/core-watch";
+import { BASELINE, coreRollout, ROLLOUT_ALARM_DAYS, dedupeProperties, fill, judge, judgeSite, median, MOVED_SITES, muted, parseBaseline, recentWindow, type Day } from "../src/lib/seo/core-watch";
 import { JOBS } from "../src/lib/ops/checks";
 
 // The core update watch (owner, 2026-12-07; docs/core-update-playbook.md): a frozen baseline against
@@ -41,6 +41,20 @@ test("clicks halving on a site with real clicks is red even when impressions hol
 test("a site with nothing left to lose never alerts, and its recovery is called out", () => {
   assert.equal(judge([...baselineOf(3), ...recent(0, 0, 0)], NOW).state, "quiet");
   assert.equal(judge([...baselineOf(3), ...recent(80, 90, 120)], NOW).state, "up");
+});
+
+test("a site we moved to another address is listed and never judged: BandaiCompare went red four weeks after its merge", () => {
+  const fallen = [...baselineOf(37, 1), ...recent(15, 14, 16)];
+  assert.equal(judge(fallen, NOW).state, "red", "the fall itself is a red one");
+  const v = judgeSite("sc-domain:bandaicompare.com", fallen, NOW);
+  assert.equal(v.state, "moved");
+  assert.match(v.why, /tcgprices\.app/);
+  assert.equal(Math.round(v.nowImpr), 15, "its numbers stay in the table");
+  assert.equal(judgeSite("https://www.bandaicompare.com/", fallen, NOW).state, "moved", "whichever property the key can read");
+  for (const live of ["sc-domain:tcgprices.app", "sc-domain:dexcompare.io", "sc-domain:mtgcompare.app", "sc-domain:riftcompare.com"]) {
+    assert.equal(judgeSite(live, fallen, NOW).state, "red", `${live} is still judged`);
+  }
+  assert.deepEqual(Object.keys(MOVED_SITES).sort(), ["bandaicompare.com", "dexcompare.app"]);
 });
 
 test("spikes in the baseline do not move it: the median is used", () => {
