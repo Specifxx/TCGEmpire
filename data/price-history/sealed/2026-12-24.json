@@ -22,7 +22,7 @@
       "EU": 11900,
       "SG": 18000,
       "UK": 10495,
-      "US": 12828
+      "US": 11999
     },
     "LGC|Booster Case": {
       "CA": 119999,
@@ -95,13 +95,12 @@
       "EU": 80500
     },
     "LGC|Pre-Rift Kit": {
-      "CA": 3350,
-      "UK": 2500,
-      "US": 3000
+      "CA": 3999,
+      "US": 6990
     },
     "LGC|Proving Grounds 2nd Edition": {
       "CA": 4499,
-      "EU": 4000,
+      "EU": 3995,
       "UK": 3439,
       "US": 4999
     },
@@ -376,7 +375,7 @@
     },
     "SFD|Champion Deck (Fiora) Display": {
       "AU": 4000,
-      "US": 9133
+      "US": 9883
     },
     "SFD|Champion Deck (Rumble)": {
       "AU": 2700,
@@ -407,7 +406,7 @@
       "CA": 11999,
       "EU": 7499,
       "UK": 6898,
-      "US": 5000
+      "US": 5999
     },
     "SFD|Sleeved Booster": {
       "EU": 3750,
@@ -448,7 +447,7 @@
       "US": 599
     },
     "UNL|Bundle": {
-      "CA": 5132,
+      "CA": 6999,
       "EU": 7400,
       "SG": 9511,
       "US": 5000
@@ -559,7 +558,7 @@
       "CA": 1500,
       "EU": 250,
       "UK": 400,
-      "US": 573
+      "US": 572
     },
     "VEN|Pre-Rift Event Kit": {
       "US": 42496
@@ -649,9 +648,6 @@
     "riftboundbulkrunescase": {
       "US": 8999
     },
-    "riftboundcasualprerift": {
-      "CA": 5000
-    },
     "riftboundchampiondeckset3": {
       "UK": 2000
     },
@@ -702,9 +698,6 @@
     "riftboundtcgboosterpack": {
       "CA": 1199
     },
-    "riftboundtcgleagueoflegendsboosterbox": {
-      "US": 15800
-    },
     "riftboundtcgriftboundxkdacouturecollecti": {
       "US": 28000
     },
@@ -725,7 +718,7 @@
       "CA": 139999
     },
     "riftboundworldsbundle2026": {
-      "US": 15000
+      "US": 16501
     },
     "riftboundxkdacouturecollection": {
       "CA": 35000,
