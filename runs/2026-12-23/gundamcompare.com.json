@@ -1,0 +1,1402 @@
+{
+  "origin": "https://gundamcompare.com",
+  "at": "2026-12-23T08:37:50.049Z",
+  "home": {
+    "status": 200,
+    "final": "https://gundamcompare.com/",
+    "chain": []
+  },
+  "robots": {
+    "status": 200,
+    "sitemaps": [
+      "https://gundamcompare.com/sitemap.xml"
+    ]
+  },
+  "reach": {
+    "browser": 200,
+    "GPTBot": 200,
+    "OAI-SearchBot": 200,
+    "ChatGPT-User": 200,
+    "ClaudeBot": 200,
+    "Claude-SearchBot": 200,
+    "PerplexityBot": 200,
+    "Perplexity-User": 200,
+    "Googlebot": 200,
+    "bingbot": 200,
+    "Applebot-Extended": 200,
+    "meta-externalagent": 200,
+    "DuckAssistBot": 200
+  },
+  "llms": {
+    "status": 200,
+    "type": "text/plain; charset=utf-8",
+    "kb": 8,
+    "links": 48
+  },
+  "llmsFull": 404,
+  "alias": {
+    "host": "gundam-compare.vercel.app",
+    "status": 308,
+    "location": "https://gundamcompare.com/"
+  },
+  "entity": {
+    "about": 200,
+    "contact": 200
+  },
+  "geoSite": {
+    "methodology": 200,
+    "pricesJson": 200,
+    "vsPages": 2
+  },
+  "sitemap": {
+    "urls": 1265,
+    "files": 1,
+    "status": {},
+    "groups": {
+      "/kit": 1040,
+      "/card": 136,
+      "/sets": 26,
+      "/kits": 19,
+      "/blog": 13,
+      "/sealed": 8,
+      "/tools": 4,
+      "/preorders": 2,
+      "/": 1,
+      "/movers": 1,
+      "/hot-100": 1,
+      "/price-report": 1,
+      "/black-friday": 1,
+      "/cyber-monday": 1,
+      "/boxing-day": 1,
+      "/january-sales": 1,
+      "/embed": 1,
+      "/daily": 1,
+      "/about": 1,
+      "/methodology": 1,
+      "/stores": 1,
+      "/how-we-pick-stores": 1,
+      "/list-your-store": 1,
+      "/advertise": 1,
+      "/creators": 1
+    }
+  },
+  "robotsBlocked": {},
+  "pages": [
+    {
+      "url": "https://gundamcompare.com/",
+      "final": "https://gundamcompare.com/",
+      "title": "Gundam Booster Box Prices — 392 Stores | Gundam Compare",
+      "description": "Compare Gundam Card Game booster box, case and deck and Gunpla prices across TCGplayer, eBay and 392 online stores. Cheapest in-stock first, in your currency, updated daily.",
+      "canonical": "https://gundamcompare.com",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Gundam Booster Box Prices",
+      "kb": 290,
+      "mainStartsAtKb": 24,
+      "textChars": 6669,
+      "priceInHtml": true,
+      "answer": " Buy Gundam booster boxes, decks and Gunpla at the best price Cheapest Gundam Stardust Trails Booster Box in US stores on 22 December 2026 : $69.95 at Realgoodeal.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "WebSite",
+        "SearchAction",
+        "ItemList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Gundam Compare",
+        "orgName": "Gundam Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://gundamcompare.com/kit/1-1-zakupla-kun-dx-set",
+      "final": "https://gundamcompare.com/kit/1-1-zakupla-kun-dx-set",
+      "title": "1/1 Zakupla-kun DX Set Price: $11.57 (5 shops)",
+      "description": "1/1 Zakupla-kun DX Set from $11.57 in the US, in stock at 2 hobby shops today. Model kit, compared across 5 hobby shops, matched by JAN barcode.",
+      "canonical": "https://gundamcompare.com/kit/1-1-zakupla-kun-dx-set",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "1/1 Zakupla-kun DX Set price",
+      "kb": 184,
+      "mainStartsAtKb": 24,
+      "textChars": 2966,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 2026-12-22",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 1,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Gundam Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://gundamcompare.com/kit/hg-1-144-ibo-gundam-gusion",
+      "final": "https://gundamcompare.com/kit/hg-1-144-ibo-gundam-gusion",
+      "title": "HG 1/144 Gundam Gusion Price: $15.13 (16 shops)",
+      "description": "HG 1/144 Gundam Gusion from $15.13 in the US, in stock at 1 hobby shop today. High Grade 1/144 model kit, matched by JAN barcode.",
+      "canonical": "https://gundamcompare.com/kit/hg-1-144-ibo-gundam-gusion",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "HG 1/144 Gundam Gusion price",
+      "kb": 184,
+      "mainStartsAtKb": 24,
+      "textChars": 2488,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 2026-12-22",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 1,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Gundam Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://gundamcompare.com/kit/mg-1-100-gundam-seven-sword-g",
+      "final": "https://gundamcompare.com/kit/mg-1-100-gundam-seven-sword-g",
+      "title": "MG 1/100 Gundam Seven Sword/G Price: $62.99 (25 shops)",
+      "description": "MG 1/100 Gundam Seven Sword/G from $62.99 in the US, in stock at 2 hobby shops today. Master Grade 1/100 model kit, matched by JAN barcode.",
+      "canonical": "https://gundamcompare.com/kit/mg-1-100-gundam-seven-sword-g",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "MG 1/100 Gundam Seven Sword/G price",
+      "kb": 194,
+      "mainStartsAtKb": 24,
+      "textChars": 3122,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 2026-12-22",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 1,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Gundam Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://gundamcompare.com/card/blazing-fist-booster-pack",
+      "final": "https://gundamcompare.com/card/blazing-fist-booster-pack",
+      "title": "Gundam Blazing Fist Booster Pack Price | Gundam Compare",
+      "description": "Blazing Fist Booster Pack: no TCGplayer market price yet. Gundam Card Game sealed product from Blazing Fist; store and eBay listings as they appear.",
+      "canonical": "https://gundamcompare.com/card/blazing-fist-booster-pack",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Blazing Fist Booster Pack price",
+      "kb": 161,
+      "mainStartsAtKb": 24,
+      "textChars": 1796,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 2026-12-22",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 1,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Gundam Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://gundamcompare.com/card/starter-deck-09-destiny-ignition-display",
+      "final": "https://gundamcompare.com/card/starter-deck-09-destiny-ignition-display",
+      "title": "Starter Deck 09: Destiny Ignition Display Price: $316.67",
+      "description": "Starter Deck 09: Destiny Ignition Display from $316.66 in the US, in stock at 1 store; TCGplayer market $316.67.",
+      "canonical": "https://gundamcompare.com/card/starter-deck-09-destiny-ignition-display",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Starter Deck 09: Destiny Ignition Display price",
+      "kb": 185,
+      "mainStartsAtKb": 24,
+      "textChars": 2993,
+      "priceInHtml": true,
+      "answer": " Sorted by total where shipping is known Price + shipping Item price US UK CA AU EU SG Store Details Price Buy TCGplayer In stock as of 2026-12-22 Lowest item price Lowest listing $300.00 shipping unknown View deal ↗ Car",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "Gundam Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://gundamcompare.com/card/starter-deck-02-wings-of-advance-gundam-assemble-starter-set-display",
+      "final": "https://gundamcompare.com/card/starter-deck-02-wings-of-advance-gundam-assemble-starter-set-display",
+      "title": "Starter Deck 02: Wings of Advance - Gundam Assemble Starter Set Display",
+      "description": "Starter Deck 02: Wings of Advance - Gundam Assemble Starter Set Display: no TCGplayer market price yet.",
+      "canonical": "https://gundamcompare.com/card/starter-deck-02-wings-of-advance-gundam-assemble-starter-set-display",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Starter Deck 02: Wings of Advance - Gundam Assemble Starter Set Display price",
+      "kb": 179,
+      "mainStartsAtKb": 24,
+      "textChars": 2522,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 2026-12-22",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 1,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Gundam Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://gundamcompare.com/sets",
+      "final": "https://gundamcompare.com/sets",
+      "title": "Gundam Sets in Order — Release Dates & Prices",
+      "description": "Every Gundam Card Game set in release order, newest first, with its release date, today's booster box price and the cheapest US store in stock.",
+      "canonical": "https://gundamcompare.com/sets",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Gundam sets in order",
+      "kb": 132,
+      "mainStartsAtKb": 23,
+      "textChars": 1854,
+      "priceInHtml": true,
+      "answer": "Set Released Booster box Cheapest box, US store Sealed products Blazing Fist Upcoming 2027-01-29 $197.81 — 4 Stardust Trails 2026-10-30 $78.15 $69.95 at Realgoodeal 4 Starter Deck 11: Aquatic Assault 2026-09-25 — — 4 Sta",
+      "answerAge": 54,
+      "ldTypes": [
+        "ItemList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Gundam Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://gundamcompare.com/sets/freedom-ascension",
+      "final": "https://gundamcompare.com/sets/freedom-ascension",
+      "title": "Gundam Freedom Ascension Booster Box & Sealed Prices",
+      "description": "Freedom Ascension booster box, case and sealed prices at every store we track: 6 sealed products, the cheapest in-stock price in each market, beside TCGplayer, eBay and Amazon. Updated daily.",
+      "canonical": "https://gundamcompare.com/sets/freedom-ascension",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Freedom Ascension booster box & sealed prices",
+      "kb": 147,
+      "mainStartsAtKb": 23,
+      "textChars": 2456,
+      "priceInHtml": true,
+      "answer": " 25 store s $7.87 +0.6% Compare 59 price s → No image yet Freedom Ascension Sleeved Booster Pack Case Freedom Ascension Sold out — 0.0% Compare 2 price s → Freedom Ascension prices at a glance Freedom Ascension came out ",
+      "answerAge": 152,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Gundam Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://gundamcompare.com/sets/dual-impact",
+      "final": "https://gundamcompare.com/sets/dual-impact",
+      "title": "Gundam Dual Impact Booster Box & Sealed Prices",
+      "description": "Dual Impact booster box, case and sealed prices at every store we track: 5 sealed products, the cheapest in-stock price in each market, beside TCGplayer, eBay and Amazon. Updated daily.",
+      "canonical": "https://gundamcompare.com/sets/dual-impact",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Dual Impact booster box & sealed prices",
+      "kb": 141,
+      "mainStartsAtKb": 23,
+      "textChars": 1900,
+      "priceInHtml": true,
+      "answer": " 19 store s $7.70 +1.2% Compare 75 price s → No image yet Dual Impact Sleeved Booster Pack Art Bundle [Set of 4] Dual Impact Sold out — 0.0% Compare 2 price s → Dual Impact prices at a glance Dual Impact came out on 24 O",
+      "answerAge": 425,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Gundam Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://gundamcompare.com/kits",
+      "final": "https://gundamcompare.com/kits",
+      "title": "Gunpla prices: compare 46 hobby shops | Gundam Compare",
+      "description": "Compare Gunpla model kits prices across 46 hobby shops in the US, UK, Canada and Australia: HG, RG, MG, PG and more, cheapest in-stock first, updated daily.",
+      "canonical": "https://gundamcompare.com/kits",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Gunpla prices",
+      "kb": 703,
+      "mainStartsAtKb": 24,
+      "textChars": 13379,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Gundam Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://gundamcompare.com/kits/grade/pg",
+      "final": "https://gundamcompare.com/kits/grade/pg",
+      "title": "Perfect Grade (PG) Gunpla prices: compare 46 shops | Gundam Compare",
+      "description": "Compare prices for 28 Perfect Grade (PG) kits across 46 hobby shops in the US, UK, Canada and Australia, cheapest in-stock first.",
+      "canonical": "https://gundamcompare.com/kits/grade/pg",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Perfect Grade (PG) Gunpla prices",
+      "kb": 199,
+      "mainStartsAtKb": 23,
+      "textChars": 2339,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Gundam Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://gundamcompare.com/kits/grade/mega-size",
+      "final": "https://gundamcompare.com/kits/grade/mega-size",
+      "title": "Mega Size Gunpla prices: compare 46 shops | Gundam Compare",
+      "description": "Compare prices for 4 Mega Size kits across 46 hobby shops in the US, UK, Canada and Australia, cheapest in-stock first.",
+      "canonical": "https://gundamcompare.com/kits/grade/mega-size",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Mega Size Gunpla prices",
+      "kb": 118,
+      "mainStartsAtKb": 23,
+      "textChars": 307,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Gundam Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://gundamcompare.com/blog",
+      "final": "https://gundamcompare.com/blog",
+      "title": "Gundam Card Game Guides: Booster Boxes, Ban List & Gunpla",
+      "description": "12 Gundam Card Game guides with today's prices: booster box vs box, pre-orders, box or singles, the ban list, Gunpla grades and where to buy cheapest.",
+      "canonical": "https://gundamcompare.com/blog",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Gundam guides",
+      "kb": 141,
+      "mainStartsAtKb": 23,
+      "textChars": 2929,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": 6,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Gundam Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://gundamcompare.com/blog/stardust-trails-vs-freedom-ascension-booster-box",
+      "final": "https://gundamcompare.com/blog/stardust-trails-vs-freedom-ascension-booster-box",
+      "title": "Stardust Trails or Freedom Ascension: which booster box to buy now? | Gundam Compare",
+      "description": "Gundam Card Game GD06 Stardust Trails vs GD05 Freedom Ascension: today's booster box price at every store, the most valuable cards in each, and which box suits you.",
+      "canonical": "https://gundamcompare.com/blog/stardust-trails-vs-freedom-ascension-booster-box",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Stardust Trails or Freedom Ascension: which booster box to buy now?",
+      "kb": 124,
+      "mainStartsAtKb": 24,
+      "textChars": 3119,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 30 October 2026",
+      "answerAge": 54,
+      "ldTypes": [
+        "Article",
+        "Organization",
+        "ImageObject",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "Gundam Compare",
+        "orgName": "Gundam Compare",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://gundamcompare.com/blog/gundam-card-game-gift-guide",
+      "final": "https://gundamcompare.com/blog/gundam-card-game-gift-guide",
+      "title": "Gundam Card Game gift guide 2026: what to buy at every budget | Gundam Compare",
+      "description": "Gundam Card Game gifts from under $15 to a sealed grail: packs, starter decks, collections and booster boxes, with today's prices and the cheapest store.",
+      "canonical": "https://gundamcompare.com/blog/gundam-card-game-gift-guide",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Gundam Card Game gift guide 2026: what to buy at every budget",
+      "kb": 123,
+      "mainStartsAtKb": 24,
+      "textChars": 3926,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Article",
+        "Organization",
+        "ImageObject",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "Gundam Compare",
+        "orgName": "Gundam Compare",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://gundamcompare.com/sealed",
+      "final": "https://gundamcompare.com/sealed",
+      "title": "Gundam booster box prices — cheapest sealed product | Gundam Compare",
+      "description": "Compare Gundam Card Game booster box, booster pack, starter deck and sealed product prices across TCGplayer, eBay and 392 stores.",
+      "canonical": "https://gundamcompare.com/sealed",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Gundam booster box and sealed prices",
+      "kb": 514,
+      "mainStartsAtKb": 23,
+      "textChars": 12156,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Gundam Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://gundamcompare.com/sealed/case",
+      "final": "https://gundamcompare.com/sealed/case",
+      "title": "Gundam cases — prices for every set | Gundam Compare",
+      "description": "All 30 Gundam Card Game cases in release order: the cheapest US store in stock today and TCGplayer market price for each, updated daily.",
+      "canonical": "https://gundamcompare.com/sealed/case",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Gundam cases",
+      "kb": 265,
+      "mainStartsAtKb": 23,
+      "textChars": 6741,
+      "priceInHtml": true,
+      "answer": " in release order # Product TCGplayer market Cheapest US store Released 1 Premium Card Collection GUNDAM ASSEMBLE Case - Mobile Suit Gundam: GQuuuuuuX- [PC02A] — — 2025-03-01 2 Premium Card Collection GUNDAM ASSEMBLE Cas",
+      "answerAge": 662,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 1,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Gundam Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://gundamcompare.com/sealed/sleeved-pack",
+      "final": "https://gundamcompare.com/sealed/sleeved-pack",
+      "title": "Gundam sleeved packs — prices for every set | Gundam Compare",
+      "description": "All 12 Gundam Card Game sleeved packs in release order: the cheapest US store in stock today and TCGplayer market price for each, updated daily.",
+      "canonical": "https://gundamcompare.com/sealed/sleeved-pack",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Gundam sleeved packs",
+      "kb": 170,
+      "mainStartsAtKb": 23,
+      "textChars": 2979,
+      "priceInHtml": true,
+      "answer": " in release order # Product TCGplayer market Cheapest US store Released 1 Newtype Rising Sleeved Booster Pack $32.48 — 2025-07-25 2 Newtype Rising Sleeved Booster Pack Art Bundle [Set of 4] $195.95 — 2025-07-25 3 Dual Im",
+      "answerAge": 516,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 1,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Gundam Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://gundamcompare.com/tools",
+      "final": "https://gundamcompare.com/tools",
+      "title": "Free Gundam price tools | Gundam Compare",
+      "description": "Free Gundam Card Game tools: Deal Finder, Rising Cards, Demand Finder, Best Basket, a trade calculator and a selling-fee calculator. No account needed.",
+      "canonical": "https://gundamcompare.com/tools",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Free Gundam price tools",
+      "kb": 97,
+      "mainStartsAtKb": 23,
+      "textChars": 514,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Gundam Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://gundamcompare.com/tools/deal-finder",
+      "final": "https://gundamcompare.com/tools/deal-finder",
+      "title": "Gundam Deal Finder — cards selling below market | Gundam Compare",
+      "description": "Every in-stock Gundam Card Game card and sealed product listed below its TCGplayer market price at stores and on eBay, in the US, UK, Canada, Australia and Europe. Free, updated daily.",
+      "canonical": "https://gundamcompare.com/tools/deal-finder",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Gundam Deal Finder",
+      "kb": 154,
+      "mainStartsAtKb": 24,
+      "textChars": 2487,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Gundam Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://gundamcompare.com/tools/is-this-a-good-price",
+      "final": "https://gundamcompare.com/tools/is-this-a-good-price",
+      "title": "Is this a good price? Gundam price checker | Gundam Compare",
+      "description": "Paste a store's link to a Gundam Card Game booster box, tin or deck and see if it's a good price against every store Gundam Compare compares. Free, no account.",
+      "canonical": "https://gundamcompare.com/tools/is-this-a-good-price",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Is this a good price?",
+      "kb": 106,
+      "mainStartsAtKb": 24,
+      "textChars": 1784,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Gundam Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://gundamcompare.com/preorders",
+      "final": "https://gundamcompare.com/preorders",
+      "title": "Gundam Pre-Orders: Every Upcoming Release Compared",
+      "description": "Every upcoming Gundam Card Game release with its release date and a page comparing every store's booster box and sealed pre-order prices, cheapest first. Updated daily.",
+      "canonical": "https://gundamcompare.com/preorders",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Gundam pre-orders",
+      "kb": 105,
+      "mainStartsAtKb": 24,
+      "textChars": 825,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 29 January 2027",
+      "answerAge": -37,
+      "ldTypes": [
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Gundam Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://gundamcompare.com/preorders/blazing-fist",
+      "final": "https://gundamcompare.com/preorders/blazing-fist",
+      "title": "Gundam Blazing Fist Pre-Order Prices: Booster Box Compared",
+      "description": "Blazing Fist pre-order prices: booster boxes, packs and sealed from every Gundam store we track, cheapest first, in your currency. Out 29 January 2027.",
+      "canonical": "https://gundamcompare.com/preorders/blazing-fist",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Blazing Fist pre-order prices",
+      "kb": 151,
+      "mainStartsAtKb": 23,
+      "textChars": 2646,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "FAQPage",
+        "Question",
+        "Answer",
+        "ItemList",
+        "ListItem",
+        "BreadcrumbList"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Gundam Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    }
+  ],
+  "dupTitles": [],
+  "homeSchema": {
+    "types": [
+      "Organization",
+      "WebSite",
+      "SearchAction",
+      "ItemList",
+      "ListItem",
+      "FAQPage",
+      "Question",
+      "Answer"
+    ],
+    "sameAs": false
+  },
+  "score": 77,
+  "notes": [
+    "home schema has no sameAs",
+    "11 of 23 pages carry no Product/ItemList/Article/FAQ schema",
+    "3 of 4 product pages lack a dated price sentence under the h1",
+    "7 pages show an answer date older than 3 days"
+  ],
+  "geoScore": 61,
+  "geoNotes": [
+    "10 of 23 pages have no question heading or FAQ to quote",
+    "3 of 4 product pages have no FAQPage",
+    "4 of 4 product answer lines don't name the store (\"$X at Store\")",
+    "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)"
+  ],
+  "agentLinks": {
+    "total": 0,
+    "tagged": 0,
+    "pct": null
+  }
+}

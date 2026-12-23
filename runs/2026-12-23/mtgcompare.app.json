@@ -1,0 +1,1621 @@
+{
+  "origin": "https://mtgcompare.app",
+  "at": "2026-12-23T08:36:26.175Z",
+  "home": {
+    "status": 200,
+    "final": "https://mtgcompare.app/",
+    "chain": []
+  },
+  "robots": {
+    "status": 200,
+    "sitemaps": [
+      "https://mtgcompare.app/sitemap.xml"
+    ]
+  },
+  "reach": {
+    "browser": 200,
+    "GPTBot": 200,
+    "OAI-SearchBot": 200,
+    "ChatGPT-User": 200,
+    "ClaudeBot": 200,
+    "Claude-SearchBot": 200,
+    "PerplexityBot": 200,
+    "Perplexity-User": 200,
+    "Googlebot": 200,
+    "bingbot": 200,
+    "Applebot-Extended": 200,
+    "meta-externalagent": 200,
+    "DuckAssistBot": 200
+  },
+  "llms": {
+    "status": 200,
+    "type": "text/plain; charset=utf-8",
+    "kb": 18,
+    "links": 102
+  },
+  "llmsFull": 308,
+  "alias": {
+    "host": "mtgcompare.vercel.app",
+    "status": 308,
+    "location": "https://mtgcompare.app/"
+  },
+  "entity": {
+    "about": 200,
+    "contact": 200
+  },
+  "geoSite": {
+    "methodology": 200,
+    "pricesJson": 200,
+    "vsPages": 23
+  },
+  "sitemap": {
+    "urls": 3164,
+    "files": 10,
+    "status": {},
+    "groups": {
+      "/*/p": 1962,
+      "/card-prices": 354,
+      "/*/sets": 332,
+      "/*/guides": 184,
+      "/*/type": 149,
+      "/*/tools": 19,
+      "/*/box-value": 16,
+      "/*/preorders": 13,
+      "/blog": 13,
+      "/*/sealed": 7,
+      "/*/stores": 7,
+      "/*/deals": 7,
+      "/*/compare-magic-sealed-prices": 7,
+      "/*/black-friday": 7,
+      "/*/cyber-monday": 7,
+      "/*/boxing-day": 7,
+      "/*/january-sales": 7,
+      "/*/cheapest-packs": 7,
+      "/*/this-week": 7,
+      "/*/back-in-stock": 7,
+      "/*/out-of-print": 7,
+      "/*/daily": 7,
+      "/*/releases": 5,
+      "/*/price-moves": 5,
+      "/": 1,
+      "/about": 1,
+      "/creators": 1,
+      "/widgets": 1,
+      "/affiliate-disclosure": 1,
+      "/terms": 1,
+      "/privacy": 1,
+      "/contact": 1,
+      "/how-we-pick-stores": 1,
+      "/methodology": 1,
+      "/list-your-store": 1,
+      "/advertise": 1,
+      "/us": 1,
+      "/*/star-wars": 1,
+      "/au": 1,
+      "/uk": 1,
+      "/ca": 1,
+      "/nz": 1,
+      "/eu": 1,
+      "/sg": 1,
+      "/guides": 1
+    }
+  },
+  "robotsBlocked": {},
+  "pages": [
+    {
+      "url": "https://mtgcompare.app/",
+      "final": "https://mtgcompare.app/",
+      "title": "MTG Booster Box & Commander Deck Prices | MTG Compare",
+      "description": "Compare MTG booster box, Collector Booster box, Bundle and Commander deck prices across 878 stores in the US, UK, Australia, Canada and more.",
+      "canonical": "https://mtgcompare.app",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "MTG booster box, bundle & Commander deck prices, cheapest first.",
+      "kb": 294,
+      "mainStartsAtKb": 41,
+      "textChars": 2455,
+      "priceInHtml": true,
+      "answer": " Cheapest Star Trek Play Booster Box in US stores on 23 Dec 2026 : $104.95 at Galactic Toys & Collectibles.",
+      "answerAge": 0,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 1,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "MTG Compare",
+        "orgName": "MTG Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://mtgcompare.app/au/p/secret-lair-ultimate-edition-box",
+      "final": "https://mtgcompare.app/au/p/secret-lair-ultimate-edition-box",
+      "title": "MTG Secret Lair: Ultimate Edition Box price in Australia",
+      "description": "MTG Secret Lair: Ultimate Edition Box: in stock at 3 Australian stores, from A$490 today. Every store's price and stock, checked about twice a day.",
+      "canonical": "https://mtgcompare.app/au/p/secret-lair-ultimate-edition-box",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "MTG Secret Lair: Ultimate Edition Box",
+      "kb": 424,
+      "mainStartsAtKb": 42,
+      "textChars": 9314,
+      "priceInHtml": true,
+      "answer": " Cheapest in-stock price for MTG Secret Lair: Ultimate Edition Box in Australian stores (checked by MTG Compare 23 Dec 2026 ): A$490 at Pro Gamers , 3 of 3 Australian stores in stock.",
+      "answerAge": 0,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 9,
+        "tagged": 9,
+        "ebay": [
+          5,
+          5
+        ],
+        "tcgplayer": [
+          4,
+          4
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "MTG Compare",
+        "orgName": "MTG Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://mtgcompare.app/us/p/foundations-collector-booster-pack",
+      "final": "https://mtgcompare.app/us/p/foundations-collector-booster-pack",
+      "title": "MTG Foundations Collector Booster Pack price in the US",
+      "description": "MTG Foundations Collector Booster Pack: in stock at 3 US stores and on TCGplayer, from $83.99 today. Every store's price and stock, checked about twice a day.",
+      "canonical": "https://mtgcompare.app/us/p/foundations-collector-booster-pack",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "MTG Foundations Collector Booster Pack",
+      "kb": 520,
+      "mainStartsAtKb": 42,
+      "textChars": 12757,
+      "priceInHtml": true,
+      "answer": " Cheapest in-stock price for MTG Foundations Collector Booster Pack in US stores (checked by MTG Compare 23 Dec 2026 ): $83.99 at Mox Boarding House , 3 of 21 US stores in stock.",
+      "answerAge": 0,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Product",
+        "Brand",
+        "Thing",
+        "AggregateOffer",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 30,
+        "tagged": 30,
+        "ebay": [
+          15,
+          15
+        ],
+        "tcgplayer": [
+          14,
+          14
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "MTG Compare",
+        "orgName": "MTG Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://mtgcompare.app/uk/p/foundations-commander-deck-tramplesaurus-rex",
+      "final": "https://mtgcompare.app/uk/p/foundations-commander-deck-tramplesaurus-rex",
+      "title": "MTG Foundations Commander Deck - Tramplesaurus Rex price, UK",
+      "description": "MTG Foundations Commander Deck - Tramplesaurus Rex: compare price and stock across UK stores. Every store's price and stock, checked about twice a day.",
+      "canonical": "https://mtgcompare.app/uk/p/foundations-commander-deck-tramplesaurus-rex",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "MTG Foundations Commander Deck - Tramplesaurus Rex",
+      "kb": 519,
+      "mainStartsAtKb": 42,
+      "textChars": 11877,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 23 Dec 2026",
+      "answerAge": 0,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 32,
+        "tagged": 32,
+        "ebay": [
+          17,
+          17
+        ],
+        "tcgplayer": [
+          14,
+          14
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "MTG Compare",
+        "orgName": "MTG Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://mtgcompare.app/card-prices",
+      "final": "https://mtgcompare.app/card-prices",
+      "title": "MTG Card Prices: Every Magic Card by Set | MTG Compare",
+      "description": "Magic: The Gathering card prices for every card in every set: TCGplayer market price, normal and foil, updated daily. Search by name, set or card number.",
+      "canonical": "https://mtgcompare.app/card-prices",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "MTG card prices",
+      "kb": 592,
+      "mainStartsAtKb": 41,
+      "textChars": 16982,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 22 Dec 2026",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "MTG Compare",
+        "orgName": "MTG Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://mtgcompare.app/card-prices/universes-beyond-transformers",
+      "final": "https://mtgcompare.app/card-prices/universes-beyond-transformers",
+      "title": "MTG Universes Beyond: Transformers Price List | MTG Compare",
+      "description": "MTG Universes Beyond: Transformers price list: all 29 cards at TCGplayer's market price, normal and foil.",
+      "canonical": "https://mtgcompare.app/card-prices/universes-beyond-transformers",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "MTG Universes Beyond: Transformers card prices",
+      "kb": 254,
+      "mainStartsAtKb": 40,
+      "textChars": 2885,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 18 Nov 2022",
+      "answerAge": 1496,
+      "ldTypes": [
+        "ItemList",
+        "ListItem",
+        "BreadcrumbList",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "MTG Compare",
+        "orgName": "MTG Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://mtgcompare.app/card-prices/born-of-the-gods",
+      "final": "https://mtgcompare.app/card-prices/born-of-the-gods",
+      "title": "MTG Born of the Gods Price List & Card Prices | MTG Compare",
+      "description": "MTG Born of the Gods price list: all 165 cards at TCGplayer's market price, normal and foil, led by Ephara, God of the Polis at US$42.27.",
+      "canonical": "https://mtgcompare.app/card-prices/born-of-the-gods",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "MTG Born of the Gods card prices",
+      "kb": 398,
+      "mainStartsAtKb": 40,
+      "textChars": 8157,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 7 Feb 2014",
+      "answerAge": 4702,
+      "ldTypes": [
+        "ItemList",
+        "ListItem",
+        "BreadcrumbList",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "MTG Compare",
+        "orgName": "MTG Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://mtgcompare.app/us/sets",
+      "final": "https://mtgcompare.app/us/sets",
+      "title": "Every MTG set in order: release dates & prices in the US",
+      "description": "All 73 English Magic: The Gathering sets in release order, from Standard to Supplemental (2018 on), with release dates and what US stores have in stock today.",
+      "canonical": "https://mtgcompare.app/us/sets",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Magic: The Gathering sets in order",
+      "kb": 433,
+      "mainStartsAtKb": 42,
+      "textChars": 5705,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": -44,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "MTG Compare",
+        "orgName": "MTG Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://mtgcompare.app/us/sets/war-of-the-spark",
+      "final": "https://mtgcompare.app/us/sets/war-of-the-spark",
+      "title": "MTG War of the Spark booster box & sealed prices in the US",
+      "description": "MTG War of the Spark sealed prices in the US: 4 products, 4 in stock today; cheapest per pack: Draft Booster Box at $5.42 a pack; released 3 May 2019.",
+      "canonical": "https://mtgcompare.app/us/sets/war-of-the-spark",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "MTG War of the Spark",
+      "kb": 340,
+      "mainStartsAtKb": 43,
+      "textChars": 2292,
+      "priceInHtml": true,
+      "answer": " Cheapest MTG War of the Spark prices in the US on 23 Dec 2026 : Bundle $158.75 (on TCGplayer) , Draft Booster Box $194.96 (2 stores) .",
+      "answerAge": 0,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          1,
+          1
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "MTG Compare",
+        "orgName": "MTG Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://mtgcompare.app/ca/sets/innistrad-crimson-vow",
+      "final": "https://mtgcompare.app/ca/sets/innistrad-crimson-vow",
+      "title": "MTG Innistrad: Crimson Vow booster box prices in Canada",
+      "description": "MTG Innistrad: Crimson Vow sealed prices in Canada: 11 products, 8 in stock today; cheapest per pack: Draft Booster Box at C$4.17 a pack; released 19 Nov 2021.",
+      "canonical": "https://mtgcompare.app/ca/sets/innistrad-crimson-vow",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "MTG Innistrad: Crimson Vow",
+      "kb": 371,
+      "mainStartsAtKb": 44,
+      "textChars": 3447,
+      "priceInHtml": true,
+      "answer": " Cheapest MTG Innistrad: Crimson Vow prices in Canada on 23 Dec 2026 : Collector Booster Box C$419.99 (4 stores) , Commander Deck C$109.99 (1 store) .",
+      "answerAge": 0,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "MTG Compare",
+        "orgName": "MTG Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://mtgcompare.app/us/guides",
+      "final": "https://mtgcompare.app/us/guides",
+      "title": "MTG booster box price guides in the US | MTG Compare",
+      "description": "Guides to MTG booster box, Collector Booster box, Bundle and Commander deck prices in the US, with today’s prices from the stores we compare.",
+      "canonical": "https://mtgcompare.app/us/guides",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "MTG booster box, bundle & Commander deck price guides",
+      "kb": 504,
+      "mainStartsAtKb": 42,
+      "textChars": 12415,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "MTG Compare",
+        "orgName": "MTG Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://mtgcompare.app/au/guides/where-to-buy-magic-sealed-online",
+      "final": "https://mtgcompare.app/au/guides/where-to-buy-magic-sealed-online",
+      "title": "Where to buy Magic: The Gathering sealed product online (AU)",
+      "description": "Australia: The independent stores that sell Magic sealed product online in your region, who has the most in stock today, and what to check before you order.",
+      "canonical": "https://mtgcompare.app/au/guides/where-to-buy-magic-sealed-online",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Where to buy Magic: The Gathering sealed product online",
+      "kb": 567,
+      "mainStartsAtKb": 41,
+      "textChars": 14451,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "WebPage",
+        "Organization",
+        "ImageObject",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "MTG Compare",
+        "orgName": "MTG Compare",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://mtgcompare.app/uk/guides/avatar-last-airbender-mtg-sealed-prices",
+      "final": "https://mtgcompare.app/uk/guides/avatar-last-airbender-mtg-sealed-prices",
+      "title": "Avatar MTG sealed prices in the UK | MTG Compare",
+      "description": "United Kingdom: What Magic's Avatar: The Last Airbender sealed product costs today: Play and Collector Booster boxes, bundles, Scene Boxes and the Starter Kit, cheapest first.",
+      "canonical": "https://mtgcompare.app/uk/guides/avatar-last-airbender-mtg-sealed-prices",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Avatar MTG sealed prices in the UK",
+      "kb": 598,
+      "mainStartsAtKb": 42,
+      "textChars": 17002,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 21 November 2025",
+      "answerAge": 397,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "Article",
+        "WebPage",
+        "Organization",
+        "ImageObject",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "MTG Compare",
+        "orgName": "MTG Compare",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://mtgcompare.app/au/type/play-booster-boxes",
+      "final": "https://mtgcompare.app/au/type/play-booster-boxes",
+      "title": "MTG Play Booster Box prices in Australia: from A$135",
+      "description": "Teenage Mutant Ninja Turtles Play Booster Box from A$135 in Australia. Compare 22 MTG play booster box by price and availability before shipping.",
+      "canonical": "https://mtgcompare.app/au/type/play-booster-boxes",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "MTG Play Booster Boxes in Australia",
+      "kb": 392,
+      "mainStartsAtKb": 43,
+      "textChars": 4340,
+      "priceInHtml": true,
+      "answer": " The lowest in-stock price MTG Compare found in Australia on 23 Dec 2026 is A$135 AUD for Teenage Mutant Ninja Turtles Play Booster Box .",
+      "answerAge": 0,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "MTG Compare",
+        "orgName": "MTG Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://mtgcompare.app/uk/type/collector-booster-boxes",
+      "final": "https://mtgcompare.app/uk/type/collector-booster-boxes",
+      "title": "MTG Collector Booster Box prices in the UK: from £229.95",
+      "description": "MTG Collector Booster Boxes compared across UK stores: 16 in stock today from £229.95, cheapest first, with 53 products listed in the UK. Prices in GBP.",
+      "canonical": "https://mtgcompare.app/uk/type/collector-booster-boxes",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "MTG Collector Booster Boxes in the UK",
+      "kb": 437,
+      "mainStartsAtKb": 43,
+      "textChars": 4823,
+      "priceInHtml": true,
+      "answer": " The lowest in-stock price MTG Compare found in the UK on 23 Dec 2026 is £229.95 GBP for March of the Machine: The Aftermath Collector Booster Box .",
+      "answerAge": 0,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "MTG Compare",
+        "orgName": "MTG Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://mtgcompare.app/nz/type/bundles",
+      "final": "https://mtgcompare.app/nz/type/bundles",
+      "title": "MTG Bundle prices in New Zealand: from NZ$80.00",
+      "description": "Aetherdrift Bundle from NZ$80.00 in New Zealand. Compare 24 MTG bundle by price and availability before shipping.",
+      "canonical": "https://mtgcompare.app/nz/type/bundles",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "MTG Bundles in New Zealand",
+      "kb": 382,
+      "mainStartsAtKb": 43,
+      "textChars": 3537,
+      "priceInHtml": true,
+      "answer": " The lowest in-stock price MTG Compare found in New Zealand on 23 Dec 2026 is NZ$80.00 NZD for Aetherdrift Bundle .",
+      "answerAge": 0,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "MTG Compare",
+        "orgName": "MTG Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://mtgcompare.app/us/tools",
+      "final": "https://mtgcompare.app/us/tools",
+      "title": "MTG tools: good price checker, value checker, eBay fees | MTG Compare",
+      "description": "Free Magic: The Gathering tools for the US: check if a store link is a good price, a sealed value checker and an eBay selling-fee calculator.",
+      "canonical": "https://mtgcompare.app/us/tools",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "MTG tools",
+      "kb": 273,
+      "mainStartsAtKb": 42,
+      "textChars": 721,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "MTG Compare",
+        "orgName": "MTG Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://mtgcompare.app/au/tools/value-checker",
+      "final": "https://mtgcompare.app/au/tools/value-checker",
+      "title": "MTG sealed value checker (AU) | MTG Compare",
+      "description": "Australia: Check what a Magic booster box, Collector box, bundle or Commander deck costs at stores today: the cheapest in-stock price, the median, per pack.",
+      "canonical": "https://mtgcompare.app/au/tools/value-checker",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "MTG sealed value checker",
+      "kb": 292,
+      "mainStartsAtKb": 41,
+      "textChars": 2812,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "WebApplication",
+        "Offer",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "MTG Compare",
+        "orgName": "MTG Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://mtgcompare.app/ca/tools",
+      "final": "https://mtgcompare.app/ca/tools",
+      "title": "MTG tools: good price checker, value checker, eBay fees (CA) | MTG Compare",
+      "description": "Free Magic: The Gathering tools for Canada: check if a store link is a good price, a sealed value checker and an eBay selling-fee calculator.",
+      "canonical": "https://mtgcompare.app/ca/tools",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "MTG tools",
+      "kb": 273,
+      "mainStartsAtKb": 42,
+      "textChars": 721,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "MTG Compare",
+        "orgName": "MTG Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://mtgcompare.app/us/box-value",
+      "final": "https://mtgcompare.app/us/box-value",
+      "title": "Which MTG Booster Box Is Worth Opening? Expected Value by Set | MTG Compare",
+      "description": "Every Magic booster box we can value, ranked by what its cards are worth against what the box costs. Worked out from Wizards' published pull rates and TCGplayer prices.",
+      "canonical": "https://mtgcompare.app/us/box-value",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Which Magic box is worth opening?",
+      "kb": 279,
+      "mainStartsAtKb": 41,
+      "textChars": 574,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "MTG Compare",
+        "orgName": "MTG Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://mtgcompare.app/au/box-value/star-trek",
+      "final": "https://mtgcompare.app/au/box-value/star-trek",
+      "title": "Is an MTG Star Trek Box Worth Opening? Expected Value (AU) | MTG Compare",
+      "description": "Is a Star Trek box worth opening? On average a Play Booster Box opens to about $95 in cards (box $105); a Collector Booster Box opens to about $295 in cards (box $370). Worked out from Wizards' published pull rates and TCGplayer prices, with the best pulls and their odds.",
+      "canonical": "https://mtgcompare.app/au/box-value/star-trek",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Is a MTG Star Trek box worth opening?",
+      "kb": 329,
+      "mainStartsAtKb": 41,
+      "textChars": 3883,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "WebPage",
+        "BreadcrumbList",
+        "ListItem",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "MTG Compare",
+        "orgName": "MTG Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://mtgcompare.app/uk/box-value/lorwyn-eclipsed",
+      "final": "https://mtgcompare.app/uk/box-value/lorwyn-eclipsed",
+      "title": "Is an MTG Lorwyn Eclipsed Box Worth Opening? Expected Value (UK) | MTG Compare",
+      "description": "Is a Lorwyn Eclipsed box worth opening? On average a Play Booster Box opens to about $67 in cards (box $100); a Collector Booster Box opens to about $164 in cards (box $389). Worked out from Wizards' published pull rates and TCGplayer prices, with the best pulls and their odds.",
+      "canonical": "https://mtgcompare.app/uk/box-value/lorwyn-eclipsed",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Is a MTG Lorwyn Eclipsed box worth opening?",
+      "kb": 315,
+      "mainStartsAtKb": 41,
+      "textChars": 3241,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "WebPage",
+        "BreadcrumbList",
+        "ListItem",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "MTG Compare",
+        "orgName": "MTG Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://mtgcompare.app/us/preorders/nauctis-the-sunken-realm",
+      "final": "https://mtgcompare.app/us/preorders/nauctis-the-sunken-realm",
+      "title": "Nauctis: The Sunken Realm pre-orders in the US: prices & release date",
+      "description": "MTG Nauctis: The Sunken Realm is out 5 February 2027. Compare booster box, bundle and Commander deck pre-orders at US stores, in USD.",
+      "canonical": "https://mtgcompare.app/us/preorders/nauctis-the-sunken-realm",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "MTG Nauctis: The Sunken Realm pre-order prices in United States",
+      "kb": 1351,
+      "mainStartsAtKb": 42,
+      "textChars": 80949,
+      "priceInHtml": true,
+      "answer": " Cheapest Nauctis: The Sunken Realm pre-orders in US stores on 23 Dec 2026 : Play Booster Box $119.95 at Galactic Toys & Collectibles , Collector Booster Box $375 at Card x Cards .",
+      "answerAge": 0,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "CollectionPage",
+        "ItemList",
+        "Product",
+        "AggregateOffer",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 40,
+        "tagged": 40,
+        "ebay": [
+          20,
+          20
+        ],
+        "tcgplayer": [
+          20,
+          20
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "MTG Compare",
+        "orgName": "MTG Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://mtgcompare.app/uk/preorders/nauctis-the-sunken-realm",
+      "final": "https://mtgcompare.app/uk/preorders/nauctis-the-sunken-realm",
+      "title": "Nauctis: The Sunken Realm pre-orders in the UK: prices & release date",
+      "description": "MTG Nauctis: The Sunken Realm is out 5 February 2027. Compare booster box, bundle and Commander deck pre-orders at UK stores, in GBP.",
+      "canonical": "https://mtgcompare.app/uk/preorders/nauctis-the-sunken-realm",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "MTG Nauctis: The Sunken Realm pre-order prices in United Kingdom",
+      "kb": 1019,
+      "mainStartsAtKb": 42,
+      "textChars": 62133,
+      "priceInHtml": true,
+      "answer": " Cheapest Nauctis: The Sunken Realm pre-orders in UK stores on 23 Dec 2026 : Play Booster Box £119.95 at Retro Gamer Bros.",
+      "answerAge": 0,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "CollectionPage",
+        "ItemList",
+        "Product",
+        "AggregateOffer",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 36,
+        "tagged": 36,
+        "ebay": [
+          18,
+          18
+        ],
+        "tcgplayer": [
+          18,
+          18
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "MTG Compare",
+        "orgName": "MTG Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://mtgcompare.app/nz/preorders/nauctis-the-sunken-realm",
+      "final": "https://mtgcompare.app/nz/preorders/nauctis-the-sunken-realm",
+      "title": "Nauctis: The Sunken Realm pre-orders in New Zealand: prices & release date",
+      "description": "MTG Nauctis: The Sunken Realm is out 5 February 2027. Compare booster box, bundle and Commander deck pre-orders at New Zealand stores, in NZD.",
+      "canonical": "https://mtgcompare.app/nz/preorders/nauctis-the-sunken-realm",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "MTG Nauctis: The Sunken Realm pre-order prices in New Zealand",
+      "kb": 513,
+      "mainStartsAtKb": 42,
+      "textChars": 25721,
+      "priceInHtml": true,
+      "answer": " Cheapest Nauctis: The Sunken Realm pre-orders in New Zealand stores on 23 Dec 2026 : Bundle NZ$109.99 at Pop Stop , Commander Deck NZ$99.99 at Pop Stop .",
+      "answerAge": 0,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "CollectionPage",
+        "ItemList",
+        "Product",
+        "AggregateOffer",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 16,
+        "tagged": 16,
+        "ebay": [
+          8,
+          8
+        ],
+        "tcgplayer": [
+          8,
+          8
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "MTG Compare",
+        "orgName": "MTG Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    }
+  ],
+  "dupTitles": [],
+  "homeSchema": {
+    "types": [
+      "BreadcrumbList",
+      "ListItem",
+      "Organization",
+      "ContactPoint",
+      "WebSite",
+      "SearchAction",
+      "EntryPoint"
+    ],
+    "sameAs": true
+  },
+  "score": 88,
+  "notes": [
+    "5 of 24 pages carry no Product/ItemList/Article/FAQ schema",
+    "3 pages show an answer date older than 3 days"
+  ],
+  "geoScore": 85,
+  "geoNotes": [
+    "14 of 24 pages have no question heading or FAQ to quote"
+  ],
+  "agentLinks": {
+    "total": 164,
+    "tagged": 164,
+    "pct": 100
+  }
+}

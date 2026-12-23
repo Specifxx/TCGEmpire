@@ -1,0 +1,643 @@
+{
+  "origin": "https://ripthebox.com",
+  "at": "2026-12-23T08:39:36.675Z",
+  "home": {
+    "status": 200,
+    "final": "https://ripthebox.com/",
+    "chain": []
+  },
+  "robots": {
+    "status": 200,
+    "sitemaps": [
+      "https://ripthebox.com/sitemap.xml"
+    ]
+  },
+  "reach": {
+    "browser": 200,
+    "GPTBot": 200,
+    "OAI-SearchBot": 200,
+    "ChatGPT-User": 200,
+    "ClaudeBot": 200,
+    "Claude-SearchBot": 200,
+    "PerplexityBot": 200,
+    "Perplexity-User": 200,
+    "Googlebot": 200,
+    "bingbot": 200,
+    "Applebot-Extended": 200,
+    "meta-externalagent": 200,
+    "DuckAssistBot": 200
+  },
+  "llms": {
+    "status": 200,
+    "type": "text/plain; charset=utf-8",
+    "kb": 3,
+    "links": 17
+  },
+  "llmsFull": 404,
+  "alias": {
+    "host": "ripthebox.vercel.app",
+    "status": 308,
+    "location": "https://ripthebox.com/"
+  },
+  "entity": {
+    "about": 200,
+    "contact": 200
+  },
+  "geoSite": {
+    "methodology": 200,
+    "pricesJson": 404,
+    "vsPages": 1
+  },
+  "sitemap": {
+    "urls": 20,
+    "files": 1,
+    "status": {},
+    "groups": {
+      "/guides": 3,
+      "/": 1,
+      "/daily": 1,
+      "/about": 1,
+      "/contact": 1,
+      "/pokemon-delta-reign": 1,
+      "/riftbound-radiance": 1,
+      "/lorcana-hyperia-city": 1,
+      "/pokemon-30th-celebration": 1,
+      "/magic-the-hobbit": 1,
+      "/riftbound-vendetta": 1,
+      "/pokemon-pitch-black": 1,
+      "/pokemon-chaos-rising": 1,
+      "/riftbound-unleashed": 1,
+      "/pokemon-perfect-order": 1,
+      "/pokemon-phantasmal-flames": 1,
+      "/riftbound-origins": 1,
+      "/pokemon-mega-evolution": 1
+    }
+  },
+  "robotsBlocked": {},
+  "pages": [
+    {
+      "url": "https://ripthebox.com/",
+      "final": "https://ripthebox.com/",
+      "title": "Rip the Box: open a virtual booster box with real prices",
+      "description": "Open a virtual box with real card prices, then see if the real box is worth buying.",
+      "canonical": "https://ripthebox.com",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Rip a box for free. See what it would have been worth.",
+      "kb": 48,
+      "mainStartsAtKb": 4,
+      "textChars": 2068,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Rip the Box",
+        "orgName": "Rip the Box",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ripthebox.com/guides",
+      "final": "https://ripthebox.com/guides",
+      "title": "Guides | Rip the Box",
+      "description": "Which booster box is worth opening, and box vs bundle: answered from today's card and box prices.",
+      "canonical": "https://ripthebox.com/guides",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Guides",
+      "kb": 20,
+      "mainStartsAtKb": 4,
+      "textChars": 521,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Rip the Box",
+        "orgName": "Rip the Box",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ripthebox.com/guides/which-booster-box-is-worth-opening",
+      "final": "https://ripthebox.com/guides/which-booster-box-is-worth-opening",
+      "title": "Which booster box is worth opening? Average pull value vs price, every set | Rip the Box",
+      "description": "For every box we can open, what its cards are worth on average against what the box costs today, and how often a box beats its price. Pokémon, Riftbound, Lorcana and Magic.",
+      "canonical": "https://ripthebox.com/guides/which-booster-box-is-worth-opening",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Which booster box is worth opening? Average pull value vs price, every set",
+      "kb": 37,
+      "mainStartsAtKb": 4,
+      "textChars": 2692,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "Article",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Rip the Box",
+        "orgName": "Rip the Box",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ripthebox.com/guides/pokemon-booster-box-vs-booster-bundle",
+      "final": "https://ripthebox.com/guides/pokemon-booster-box-vs-booster-bundle",
+      "title": "Pokémon booster box vs booster bundle: which is cheaper per pack? | Rip the Box",
+      "description": "A booster box has 36 packs and a booster bundle 6. What a pack costs in each today, set by set, and when the bundle is the better buy.",
+      "canonical": "https://ripthebox.com/guides/pokemon-booster-box-vs-booster-bundle",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Pokémon booster box vs booster bundle: which is cheaper per pack?",
+      "kb": 29,
+      "mainStartsAtKb": 4,
+      "textChars": 1800,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "Article",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Rip the Box",
+        "orgName": "Rip the Box",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ripthebox.com/daily",
+      "final": "https://ripthebox.com/daily",
+      "title": "Daily pack: pick one of three, free, every day | Rip the Box",
+      "description": "Three sealed packs a day, the same three for everyone. Pick one, open it with real card prices, keep your streak and build a binder.",
+      "canonical": "https://ripthebox.com/daily",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Daily pack",
+      "kb": 18,
+      "mainStartsAtKb": 5,
+      "textChars": 356,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Rip the Box",
+        "orgName": "Rip the Box",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ripthebox.com/about",
+      "final": "https://ripthebox.com/about",
+      "title": "How it works | Rip the Box",
+      "description": "Open a virtual box with real card prices, then see if the real box is worth buying.",
+      "canonical": "https://ripthebox.com/about",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "How Rip the Box works",
+      "kb": 25,
+      "mainStartsAtKb": 4,
+      "textChars": 2224,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Rip the Box",
+        "orgName": "Rip the Box",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ripthebox.com/contact",
+      "final": "https://ripthebox.com/contact",
+      "title": "Contact | Rip the Box",
+      "description": "How to reach the people behind Rip the Box: a wrong price, a missing set, a pull-rate source or a partnership.",
+      "canonical": "https://ripthebox.com/contact",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Contact Rip the Box",
+      "kb": 15,
+      "mainStartsAtKb": 4,
+      "textChars": 422,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Rip the Box",
+        "orgName": "Rip the Box",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ripthebox.com/pokemon-delta-reign",
+      "final": "https://ripthebox.com/pokemon-delta-reign",
+      "title": "Delta Reign Booster Box: worth opening? Pull rates and box value | Rip the Box",
+      "description": "Open a virtual Pokémon Delta Reign booster box with real card prices, then see what the average box pulls against the cheapest price to buy one today.",
+      "canonical": "https://ripthebox.com/pokemon-delta-reign",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Delta Reign box opener",
+      "kb": 61,
+      "mainStartsAtKb": 5,
+      "textChars": 2897,
+      "priceInHtml": true,
+      "answer": "Where to buy the Delta Reign box TCGplayer $172.02 market link eBay Ad search link Black Vault Gaming $149.99 link 94 US sellers had it in stock on December 23, 2026 .",
+      "answerAge": 0,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 16,
+        "tagged": 16,
+        "ebay": [
+          2,
+          2
+        ],
+        "tcgplayer": [
+          14,
+          14
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 1,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Rip the Box",
+        "orgName": "Rip the Box",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ripthebox.com/riftbound-radiance",
+      "final": "https://ripthebox.com/riftbound-radiance",
+      "title": "Radiance Booster Box: worth opening? Pull rates and box value | Rip the Box",
+      "description": "Open a virtual Riftbound Radiance booster box with real card prices, then see what the average box pulls against the cheapest price to buy one today.",
+      "canonical": "https://ripthebox.com/riftbound-radiance",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Radiance box opener",
+      "kb": 67,
+      "mainStartsAtKb": 5,
+      "textChars": 3170,
+      "priceInHtml": true,
+      "answer": "Where to buy the Radiance box TCGplayer $90.54 market link eBay Ad search link Galactic Toys & Collectibles $84.95 link 63 US sellers had it in stock on December 23, 2026 .",
+      "answerAge": 0,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 16,
+        "tagged": 16,
+        "ebay": [
+          2,
+          2
+        ],
+        "tcgplayer": [
+          14,
+          14
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 1,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Rip the Box",
+        "orgName": "Rip the Box",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ripthebox.com/lorcana-hyperia-city",
+      "final": "https://ripthebox.com/lorcana-hyperia-city",
+      "title": "Hyperia City Booster Box: worth opening? Pull rates and box value | Rip the Box",
+      "description": "Open a virtual Lorcana Hyperia City booster box with real card prices, then see what the average box pulls against the cheapest price to buy one today.",
+      "canonical": "https://ripthebox.com/lorcana-hyperia-city",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Hyperia City box opener",
+      "kb": 78,
+      "mainStartsAtKb": 5,
+      "textChars": 2956,
+      "priceInHtml": true,
+      "answer": "Where to buy the Hyperia City box TCGplayer $128.01 market link eBay Ad search link Games and Stuff $119.99 link 46 US sellers had it in stock on December 23, 2026 .",
+      "answerAge": 0,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 16,
+        "tagged": 16,
+        "ebay": [
+          2,
+          2
+        ],
+        "tcgplayer": [
+          14,
+          14
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 1,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Rip the Box",
+        "orgName": "Rip the Box",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    }
+  ],
+  "dupTitles": [],
+  "homeSchema": {
+    "types": [
+      "Organization",
+      "ContactPoint",
+      "WebSite"
+    ],
+    "sameAs": false
+  },
+  "score": 88,
+  "notes": [
+    "home schema has no sameAs",
+    "7 of 9 pages carry no Product/ItemList/Article/FAQ schema"
+  ],
+  "geoScore": 65,
+  "geoNotes": [
+    "4 of 9 pages have no question heading or FAQ to quote",
+    "home Organization has no logo + url",
+    "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)",
+    "no open data (/prices.json or Dataset schema)"
+  ],
+  "agentLinks": {
+    "total": 48,
+    "tagged": 48,
+    "pct": 100
+  }
+}
