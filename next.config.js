@@ -185,6 +185,10 @@ const nextConfig = {
       // ~300 Riftbound functions have no use for them.
       "/card/[id]": ["./data/fetch-live/**/*.json"],
       "/api/card/[id]": ["./data/fetch-live/**/*.json"],
+      // What every link picture reads from disk: the typeface, the mark, a giveaway's prize art (lib/og/kit-og.tsx). The tracer follows
+      // such a path only while the code that reads it is in the route's own file. In a shared library it ends up in a shared chunk,
+      // where the tracer does not see it: from 22 to 23 December every picture drawn after a release answered 500 (DECISIONS.md).
+      "/**/opengraph-image": ["./assets/**/*", "./public/logo-r-green.png"],
       // The monthly cheapest-store record (lib/store-wins.ts): the store pages and their leaderboard.
       "/stores/**": ["./data/store-wins/**/*.json"],
       "/pokemon/**": ["./data/pokemon/**/*.json"],

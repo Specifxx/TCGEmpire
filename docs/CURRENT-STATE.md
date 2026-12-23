@@ -1187,7 +1187,10 @@ longer lands on its entry.
   prerendered, or CDN-cached for at least a day (owner, 2026-10-14); a data-backed
   image route is a function on Vercel, so its response header is its cache, not
   `revalidate`. [2026-10-07](../DECISIONS.md#L16760),
-  [2026-10-14](../DECISIONS.md#L17035), [2026-12-22](../DECISIONS.md#L30023)
+  [2026-10-14](../DECISIONS.md#L17035), [2026-12-22](../DECISIONS.md#L30023).
+  A file such a picture reads from disk is listed in `next.config.js`
+  (`outputFileTracingIncludes`): the build does not find it by itself.
+  [2026-12-23](../DECISIONS.md#L30212)
 - **Ultimate Rare is an explicit list:** `ULTIMATE_PRINTS` in `lib/constants.ts`
   (Unleashed 238, Radiance 184, Packed Amphitheater), because an Ultimate
   print's number is an ordinary over-number. Its stored rarity stays Showcase.

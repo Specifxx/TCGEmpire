@@ -22,6 +22,7 @@ import {
   runChecks,
   scheduledJobs,
   JOBS,
+  sharePictures,
   siteProbe,
   liveFreshness,
   publicSnapshot,
@@ -385,6 +386,20 @@ test("live site: healthy pages pass; a page with no prices warns; server errors 
   const down = fakeFetch({ "https://riftcompare.com/": page("boom", 503) });
   const c = await siteProbe(deps({ fetch: down.f }));
   assert.equal(c.severity, "crit");
+});
+
+test("pictures of shared links: three pictures pass; an error or a page in a picture's place is critical, and the CDN's copy is never asked", async () => {
+  const picture = () => new Response("png", { headers: { "content-type": "image/png" } });
+  const fine = fakeFetch({ "https://riftcompare.com/": picture });
+  assert.equal((await sharePictures(deps({ fetch: fine.f }))).severity, "ok");
+  assert.equal(fine.calls.length, 3);
+  for (const u of fine.calls) assert.match(u, /\/opengraph-image\?check=\d+$/);
+
+  const noFont = await sharePictures(deps({ fetch: fakeFetch({ "https://riftcompare.com/blog/": () => new Response("", { status: 500 }), "https://riftcompare.com/": picture }).f }));
+  assert.equal(noFont.severity, "crit");
+  assert.match(noFont.summary, /shows no picture.*\/blog\/[a-z0-9-]+\/opengraph-image → HTTP 500\.$/);
+  const html = await sharePictures(deps({ fetch: fakeFetch({ "https://riftcompare.com/": () => new Response("<p>hi</p>", { headers: { "content-type": "text/html" } }) }).f }));
+  assert.equal(html.severity, "crit");
 });
 
 test("live freshness label: reads the home page's freshnessAt, red when the page cache is a day old", async () => {
