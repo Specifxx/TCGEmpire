@@ -7,7 +7,7 @@
  * what to do, and what not to do, when a site turns red.
  */
 export type Day = { date: string; clicks: number; impressions: number; position: number };
-export type State = "red" | "watch" | "ok" | "up" | "quiet" | "no-data";
+export type State = "red" | "watch" | "ok" | "up" | "quiet" | "moved" | "no-data";
 export type Verdict = {
   state: State;
   baseImpr: number; // median impressions a day in the baseline
@@ -89,12 +89,31 @@ export function judge(days: Day[], now: number, baseline = BASELINE): Verdict {
   return { ...v, state: "ok", why: "inside the normal range" };
 }
 
+/** The host of a Search Console property: "sc-domain:a.com" and "https://www.a.com/" are both "a.com". */
+export const siteHost = (u: string) => u.replace(/^sc-domain:/, "").replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "");
+
+/**
+ * Sites whose every page redirects to another site of ours, and why. Google drops the old addresses as it finds the redirects, so a
+ * fall there is the move doing its work, not an update: BandaiCompare turned the watch red on 21 and 22 Dec 2026, four weeks after it
+ * was merged into TCG Prices, and each red mails the owner. Their numbers are still listed; they are never judged.
+ */
+export const MOVED_SITES: Record<string, string> = {
+  "bandaicompare.com": "merged into tcgprices.app on 26 Nov 2026: falling is the redirects working",
+  "dexcompare.app": "moved to dexcompare.io: falling is the redirects working",
+};
+
+/** The verdict for one property: `judge`, except that a moved site is shown and never judged. */
+export function judgeSite(property: string, days: Day[], now: number, baseline = BASELINE): Verdict {
+  const v = judge(days, now, baseline);
+  const why = MOVED_SITES[siteHost(property)];
+  return why ? { ...v, state: "moved", why } : v;
+}
+
 /** One property per site: the domain property wins over a URL-prefix twin of the same host. */
 export function dedupeProperties(urls: string[]): string[] {
-  const host = (u: string) => u.replace(/^sc-domain:/, "").replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "");
   const out = new Map<string, string>();
   for (const u of [...urls].sort()) {
-    const h = host(u);
+    const h = siteHost(u);
     const have = out.get(h);
     if (!have || (u.startsWith("sc-domain:") && !have.startsWith("sc-domain:"))) out.set(h, u);
   }

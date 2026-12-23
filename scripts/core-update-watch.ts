@@ -14,7 +14,7 @@
  */
 import { createSign } from "node:crypto";
 import { appendFileSync } from "node:fs";
-import { coreRollout, dedupeProperties, judge, muted, parseBaseline, recentWindow, type Day, type Incident, type Verdict } from "../src/lib/seo/core-watch";
+import { coreRollout, dedupeProperties, judgeSite, muted, parseBaseline, recentWindow, type Day, type Incident, type Verdict } from "../src/lib/seo/core-watch";
 
 async function token(): Promise<string> {
   const sa = JSON.parse(process.env.GSC_SA_KEY ?? "") as { client_email: string; private_key: string };
@@ -84,12 +84,12 @@ async function main() {
       });
       if (!r.ok) throw new Error(`searchAnalytics ${r.status}`);
       const days: Day[] = (((await r.json()) as { rows?: { keys: string[]; clicks: number; impressions: number; position: number }[] }).rows ?? []).map((x) => ({ date: x.keys[0], clicks: x.clicks, impressions: x.impressions, position: x.position }));
-      rows.push({ p, v: judge(days, now, baseline) });
+      rows.push({ p, v: judgeSite(p, days, now, baseline) });
     } catch (e) {
       say(`| ${p} | unreadable | ${(e as Error).message} | | | | |`);
     }
   }
-  const order = { red: 0, watch: 1, up: 2, ok: 3, quiet: 4, "no-data": 5 } as const;
+  const order = { red: 0, watch: 1, up: 2, ok: 3, quiet: 4, moved: 5, "no-data": 6 } as const;
   for (const { p, v } of rows.sort((a, b) => order[a.v.state] - order[b.v.state] || b.v.baseImpr - a.v.baseImpr)) {
     if (v.state === "red") reds.push(p);
     say(`| ${p.replace(/^sc-domain:/, "").replace(/^https?:\/\//, "")} | ${v.state.toUpperCase()} | ${v.baseImpr.toFixed(0)} -> ${v.nowImpr.toFixed(0)} | ${v.baseImpr ? `${(v.ratio * 100).toFixed(0)}%` : "-"} | ${v.baseClicks.toFixed(0)} -> ${v.nowClicks.toFixed(1)} | ${v.basePos.toFixed(1)} -> ${v.nowPos.toFixed(1)} | ${v.why} |`);

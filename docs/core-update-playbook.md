@@ -46,6 +46,9 @@ real chance of recovery for the rest.
   impressions, or clicks under half on a site with 10+ clicks a day.
 - **WATCH** (in the log only): three-day mean under 80%.
 - **QUIET**: a site under 30 impressions a day in the baseline has nothing to lose; the watch calls out its recovery ("UP") instead.
+- **MOVED** (23 Dec): a site whose every page redirects to another of ours (`MOVED_SITES`: BandaiCompare, merged into TCG Prices on
+  26 Nov, and dexcompare.app) is listed and never judged: Google dropping its old addresses is the redirects working. BandaiCompare
+  had turned the run red on 21 and 22 Dec, the only red site both days. Add a site there on the day it is merged or moved.
 - It prints Google's Search Status Dashboard ranking entries, so the log says whether an update is open.
 - **Day-0 alarm** (10 Dec): the first two days after an open core-update entry stops reading as the preannouncement
   (`coreRollout`), the log says `ROLLOUT OPEN ... FREEZE` and the run fails, so GitHub emails the owner that the freeze is on.
