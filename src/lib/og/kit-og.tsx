@@ -28,7 +28,8 @@ const fontFile = (path: string): ArrayBuffer => {
 };
 
 /**
- * Geist (SIL OFL, assets/fonts/Geist-OFL.txt), the site's typeface. Two paths written out so the build's file tracer sees them.
+ * Geist (SIL OFL, assets/fonts/Geist-OFL.txt), the site's typeface. The files travel with each picture's function because next.config.js
+ * lists them (outputFileTracingIncludes), not because the build finds them here: it does not. The same goes for the mark below.
  * The running-text weight has its kerning table taken out: satori measures a word without kerning and draws it with, which left a
  * wide gap after a long word.
  */

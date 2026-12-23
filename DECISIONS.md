@@ -30208,3 +30208,18 @@ cards, sortable and filterable ..."). OpenAI's index reads /black-friday, /sets/
 - **Left as they are:** /stores and /champions (they would name one shop or card without a reason), /gallery, /auctions, /deck, and the Deal Finder, whose default
   view is a Plus feature.
 - `tests/lists-open-with-a-price.test.ts`. To undo one page, take its `MarketSlots` or line off.
+
+## 2026-12-23: A picture's font travels with it
+
+From the release of 22 December 12:02 UTC, which put the link pictures on one kit ("A link shows real cards"), a link to any blog post, set page or
+gallery had no picture on Facebook, Reddit, Discord or X: the picture's address answered 500, 441 times in 13 hours. The pages looked right, the tests
+were green, and only Vercel's request log showed it.
+
+- **Cause:** the pictures read their typeface and our mark from disk, and those files were not in the functions. Next's tracer finds a path written in the
+  route's own file, but the kit is a shared library, so its code goes into a shared chunk that the tracer does not follow. Whether it finds the files at
+  all changes from one build to the next: of two trial builds of the same code, one packed them with the blog's picture alone and one with none.
+  Pictures drawn at build time (`/movers`, `/release-dates`) stayed up, but could not be drawn again.
+- **Rule:** a file that a function reads from disk is listed in `outputFileTracingIncludes` in `next.config.js`, never left for the build to find. The
+  pictures' list is `assets/` and the mark. `tests/link-pictures.test.ts` reads every path the pictures open and fails on one that is not listed.
+- **The monitor now looks:** "Pictures of shared links" (`sharePictures`, `lib/ops/checks.ts`) asks for one post's, one set's and one gallery's picture
+  every three hours, past the CDN's copy, and is red when one is not a picture.

@@ -83,6 +83,26 @@ test("the fonts are in the repo, and the build leaves out the pictures satori ca
   for (const p of ["./public/**/*.webp", "./public/**/*.avif"]) assert.ok(config.experimental.outputFileTracingExcludes["/**"].includes(p), p);
 });
 
+test("every file a picture reads from disk is packed with it: the build does not find them by itself (2026-12-23)", () => {
+  const config = createRequire(import.meta.url)("../next.config.js") as { experimental: { outputFileTracingIncludes: Record<string, string[]> } };
+  const packed = config.experimental.outputFileTracingIncludes["/**/opengraph-image"] ?? [];
+  assert.ok(packed.includes("./assets/**/*"), "the typeface and the giveaway's prize art");
+  const drawing = [
+    ...readdirSync("src/lib/og").map((f) => `src/lib/og/${f}`),
+    ...(readdirSync("src/app", { recursive: true }) as string[]).filter((f) => /(^|\/)opengraph-image\.tsx$/.test(f)).map((f) => `src/app/${f}`),
+  ];
+  const read = new Set<string>();
+  for (const f of drawing) {
+    // A path written out in full, in join(process.cwd(), …) or in the giveaway's file(…); one with a variable in it is not read here.
+    for (const m of readFileSync(f, "utf8").matchAll(/(?:process\.cwd\(\),|\bfile\()\s*("[^"]+"(?:,\s*"[^"]+")+)\)/g)) read.add((JSON.parse(`[${m[1]}]`) as string[]).join("/"));
+  }
+  assert.ok(read.has("assets/fonts/Geist-SemiBold.woff") && read.has("assets/fonts/Inter-ExtraBold.ttf") && read.has("public/logo-r-green.png"), [...read].join(", "));
+  for (const p of read) {
+    assert.ok(existsSync(p), p);
+    assert.ok(p.startsWith("assets/") || packed.includes(`./${p}`), `${p} is read by a picture and not in next.config.js outputFileTracingIncludes`);
+  }
+});
+
 test("a picture stays in the CDN for a day (owner, 2026-10-14); one drawn after a failed read is asked for again in minutes", async () => {
   for (const [res, want] of [[ogImage(createElement("div")), 86_400], [ogImage(createElement("div"), OG_RETRY), 300]] as const) {
     assert.equal(/s-maxage=(\d+)$/.exec(res.headers.get("cache-control") ?? "")?.[1], String(want));
