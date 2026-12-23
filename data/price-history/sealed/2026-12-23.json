@@ -329,7 +329,7 @@
       "EU": 8990,
       "SG": 15075,
       "UK": 8499,
-      "US": 14950
+      "US": 14941
     },
     "SFD|Booster Case": {
       "AU": 174000,
@@ -435,7 +435,7 @@
     },
     "UNL|Booster Case": {
       "AU": 144999,
-      "EU": 58999,
+      "EU": 59399,
       "UK": 65950,
       "US": 89633
     },
@@ -499,7 +499,7 @@
       "CA": 5692,
       "EU": 2750,
       "UK": 4500,
-      "US": 3919
+      "US": 2901
     },
     "UNL|Sleeved Booster": {
       "EU": 1300,
@@ -540,7 +540,7 @@
     "VEN|Bundle": {
       "AU": 6499,
       "CA": 3995,
-      "EU": 2900,
+      "EU": 2850,
       "SG": 4224,
       "UK": 2000,
       "US": 2800
@@ -598,7 +598,7 @@
       "US": 13500
     },
     "arcaneboxset": {
-      "EU": 34900
+      "EU": 33500
     },
     "arcaneboxsetriftbound": {
       "CA": 94999
@@ -628,7 +628,7 @@
       "EU": 490
     },
     "legacyboosterbox": {
-      "EU": 10990
+      "EU": 10499
     },
     "legacyvault": {
       "EU": 3000
@@ -729,7 +729,7 @@
     },
     "riftboundxkdacouturecollectionsealedprom": {
       "CA": 32999,
-      "US": 19900
+      "US": 22500
     },
     "riftboundxt12025worldchampionplayerbundl": {
       "US": 17999
@@ -790,7 +790,7 @@
       "EU": 30000
     },
     "worldsbundle2026": {
-      "EU": 11400
+      "EU": 11399
     }
   }
 }
