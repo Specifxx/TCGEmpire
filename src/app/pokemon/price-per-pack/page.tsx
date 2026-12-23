@@ -13,7 +13,7 @@ import { getDexMarket } from "@/lib/pokemon/dexcompare-data";
 import { withDex } from "@/lib/pokemon/dexcompare";
 import { DexStoreLinks } from "@/components/pokemon/DexStoreLinks";
 import { pokemonEbayQuery } from "@/lib/pokemon/ebay-query";
-import { PER_PACK_METHOD, PER_PACK_TOP, perPackPage, proseLabel } from "@/lib/pokemon/hubs";
+import { PER_PACK_METHOD, PER_PACK_TOP, perPackAnswer, perPackPage, proseLabel } from "@/lib/pokemon/hubs";
 import { pokemonItemList, pokemonMeta, productIsIndexed } from "@/lib/pokemon/seo";
 import { asOfLabel } from "@/lib/pokemon/value";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -58,6 +58,7 @@ export default async function PokemonPricePerPackPage() {
   const page = perPackPage({ tiles });
   const asOf = asOfLabel(catalog.pricesAsOf);
   const place = COUNTRIES[country].place;
+  const answer = perPackAnswer(page, currency, place, asOf);
   const indexed = page.top.filter((t) => productIsIndexed(t)).map((t) => ({ name: t.name, path: `/pokemon/sealed/${t.slug}` }));
   const ranked = page.coverage > 0;
 
@@ -86,7 +87,7 @@ export default async function PokemonPricePerPackPage() {
             {catalog.tiles.length === 0
               ? "No prices yet."
               : ranked
-                ? `We rank ${page.coverage.toLocaleString("en-US")} released products with a tracked listing and a known pack count in ${place}${asOf ? `, ${asOf}` : ""}, each by its cheapest open listing divided by the booster packs inside: the lowest price per pack first, item price with postage extra. Pre-orders join once they are released.${showEur ? ` ${EUR_DISPLAY_NOTE}` : ""}`
+                ? `${answer ? `${answer} ` : ""}We rank ${page.coverage.toLocaleString("en-US")} released products with a tracked listing and a known pack count, each by its cheapest open listing divided by the booster packs inside, item price with postage extra. Pre-orders join once they are released.${showEur ? ` ${EUR_DISPLAY_NOTE}` : ""}`
                 : `No released product has both a tracked listing and a known pack count in ${place}, so there is nothing to rank by price per pack here. TCGplayer's market price is a reference, not a listing, and is never ranked. Searches of your own eBay site are below.`}
           </p>
           {page.sections.length > 0 && (

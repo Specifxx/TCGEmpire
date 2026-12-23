@@ -14,7 +14,7 @@ import { HomeStoresBand } from "@/components/pokemon/HomeStoresBand";
 import { toDisplay } from "@/lib/pokemon/browse";
 import { pokemonFaq } from "@/lib/pokemon/copy";
 import { pokemonEbayQuery, pokemonSetEbayQuery } from "@/lib/pokemon/ebay-query";
-import { buildHome } from "@/lib/pokemon/home";
+import { buildHome, heroPrice } from "@/lib/pokemon/home";
 import { pokemonItemList, pokemonMeta } from "@/lib/pokemon/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { EbaySearchPanel } from "@/components/EbaySearchPanel";
@@ -103,7 +103,12 @@ export default async function PokemonHub() {
       />
       <Breadcrumbs trail={[{ name: "Pokémon", href: "/pokemon" }]} />
 
-      <HomeHero stats={home.stats} place={place} converted={currency !== "USD"} />
+      <HomeHero
+        stats={home.stats}
+        place={place}
+        converted={currency !== "USD"}
+        price={heroPrice(home.perPack, currency, place, home.stats.asOf)}
+      />
 
       <HomeStoresBand market={country} inStockProducts={dex?.inStockProducts ?? null} />
 

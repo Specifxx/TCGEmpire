@@ -3,6 +3,7 @@ import { CardTile } from "@/components/CardTile";
 import { getCheapestCards, getPopularCards, getValuableCards } from "@/lib/cheapest-cards";
 import { getHomeStats } from "@/lib/home-stats";
 import { getPriceMovers } from "@/lib/price-history";
+import { getWantedLine } from "@/lib/wanted-card";
 import { COUNTRIES } from "@/lib/country";
 import { SETS } from "@/lib/constants";
 import { ebayLabel } from "@/lib/affiliate";
@@ -35,17 +36,17 @@ export async function CompareRiftboundPricesPage({ region }: { region: CompareRe
   const path = comparePricesPath(region);
   const title = comparePricesTitle(region);
 
-  const [stats, popularCards, cheapestCards, valuableCards, movers] = await Promise.all([
+  const [stats, popularCards, cheapestCards, valuableCards, movers, wantedLine] = await Promise.all([
     getHomeStats().catch(() => null),
     getPopularCards(12, region).catch(() => []),
     getCheapestCards(12, region).catch(() => []),
     getValuableCards(12, region).catch(() => []),
     getPriceMovers(region, 6).catch(() => ({ spiking: [], plummeting: [], value: [] })),
+    getWantedLine(region),
   ]);
 
   const stat = stats?.statsByCountry[region];
   const liveStores = stats?.liveStoresByCountry?.[region] ?? null;
-  const priced = stat?.priced ?? null;
   const storeWord = stat?.stores === 1 ? "store" : "stores";
   const drops = movers.plummeting.filter((m) => m.pct !== 0).slice(0, 6);
   const releasedSets = SETS.filter((s) => !s.comingSoon);
@@ -115,23 +116,12 @@ export async function CompareRiftboundPricesPage({ region }: { region: CompareRe
           </nav>
           <h1 className="text-2xl font-extrabold text-white sm:text-4xl">{title}</h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
-            Compare live Riftbound card prices in {place} — every Riftbound: League of Legends TCG single and
-            sealed product, across {info.adjective} stores plus {ebayLabel(region)}, cheapest first by item price.
-            {priced && priced > 0 ? (
-              <>
-                {" "}
-                <span className="num text-slate-300">{priced.toLocaleString()}</span> cards priced in this market
-              </>
-            ) : null}
-            {liveStores && liveStores > 0 ? (
-              <>
-                {" "}
-                across <span className="num text-slate-300">{liveStores}</span> {info.adjective} {storeWord} with
-                live listings
-              </>
-            ) : null}
-            , updated twice a day. Open any card to see every store&apos;s price side by side, with the delivered
-            total shown where the store publishes its postage.
+            {/* One price first (lib/wanted-card.ts, 2026-12-23): the card visitors search most, its lowest local price, the day. */}
+            {wantedLine && <>{wantedLine} </>}
+            Every Riftbound: League of Legends TCG single and sealed product, across{" "}
+            {liveStores && liveStores > 0 ? <><span className="num text-slate-300">{liveStores}</span> </> : null}
+            {info.adjective} {storeWord} plus {ebayLabel(region)}, cheapest first by item price, updated twice a day. Open a
+            card for every store&apos;s price, with the delivered total where the store publishes its postage.
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             <Link href="/browse" className="btn-primary">Browse every card →</Link>

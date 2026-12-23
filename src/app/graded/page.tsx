@@ -3,7 +3,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { getBulkCardSummary } from "@/lib/public-api";
 import { latestGradedDay } from "@/lib/price-history-store";
-import { GUIDE_GRADES, gradedGuideRows, gradedMultiple, type GradedGuideCard } from "@/lib/graded-guide";
+import { GUIDE_GRADES, gradedAnswer, gradedGuideRows, gradedMultiple, type GradedGuideCard } from "@/lib/graded-guide";
 import { ebaySearchUrl } from "@/lib/affiliate";
 import { formatMoney } from "@/lib/format";
 import { cardHref } from "@/lib/card-url";
@@ -35,7 +35,7 @@ export default async function GradedGuidePage() {
   const [cards, raw] = await Promise.all([
     ids.length
       ? prisma.card
-          .findMany({ where: { id: { in: ids } }, select: { id: true, slug: true, name: true, setName: true, collectorNumber: true }, take: ids.length })
+          .findMany({ where: { id: { in: ids } }, select: { id: true, slug: true, name: true, setName: true, collectorNumber: true, searchCount: true }, take: ids.length })
           .catch(() => [] as GradedGuideCard[])
       : Promise.resolve([] as GradedGuideCard[]),
     getBulkCardSummary("US").catch(() => null),
@@ -43,6 +43,7 @@ export default async function GradedGuidePage() {
   const rawBySlug = new Map<string, number>((raw ?? []).flatMap((e) => (e.slug ? [[e.slug, e.priceCents] as [string, number]] : [])));
   const rows = gradedGuideRows(day, new Map(cards.map((c) => [c.id, c])), rawBySlug);
   const checked = day?.day ? new Date(`${day.day}T00:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }) : null;
+  const answer = gradedAnswer(rows, checked);
 
   return (
     <div className="mx-auto max-w-5xl">
@@ -53,10 +54,9 @@ export default async function GradedGuidePage() {
       </nav>
       <h1 className="font-display text-2xl font-extrabold text-white sm:text-3xl">{TITLE}</h1>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-400">
-        The cheapest live eBay listing for each grade of every Riftbound card with a graded copy for sale, beside the
-        cheapest raw copy we track in the US. These are <strong className="text-slate-200">asking prices</strong> of
-        listings, not sales, converted to US dollars across the eBay markets we search
-        {checked ? <>, checked {checked}</> : null}. A grade column is empty when no listing of that grade was live.
+        {answer && <>{answer} </>}
+        These are <strong className="text-slate-200">asking prices</strong> of live eBay listings, not sales, in US dollars
+        {!answer && checked ? <>, checked {checked}</> : null}.
       </p>
       <AffiliateDisclosure partner="ebay" className="mt-2" />
 
@@ -117,7 +117,8 @@ export default async function GradedGuidePage() {
       <section className="card-surface mt-6 p-5 text-sm leading-relaxed text-slate-400">
         <h2 className="font-bold text-white">How to read this</h2>
         <p className="mt-2">
-          A slab&apos;s asking price is what one seller wants today; the cheapest listing of a grade is the most you
+          Each column is the cheapest live eBay listing of that grade across the eBay markets we search, converted to US
+          dollars, and stays empty when none was live. A slab&apos;s asking price is what one seller wants today; the cheapest listing of a grade is the most you
           should need to pay for it right now, not what it is worth. The raw column is the cheapest ungraded copy at a
           store or on eBay in the US, so &ldquo;PSA 10 ÷ raw&rdquo; shows roughly what grading adds on a card. Open a
           card for every graded listing, its graded price history and every store selling it raw.

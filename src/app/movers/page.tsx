@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getPriceMovers, recentMethodologyBreak, type Mover } from "@/lib/price-history";
 import { cardDisplayName } from "@/lib/card-name";
 import { cardHref } from "@/lib/card-url";
-import { formatMoney } from "@/lib/format";
+import { formatDayUtc, formatMoney } from "@/lib/format";
 import { getTopDemand, FREE_DEMAND_ROWS } from "@/lib/demand";
 import { MostSearchedStrip } from "@/components/MostSearchedStrip";
 import { PriceWatch } from "@/components/PriceWatch";
@@ -114,6 +114,8 @@ export default async function MoversPage() {
   const asOfLabel = preSwitch
     ? new Date(movers.asOf!).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })
     : null;
+  // The day the week ends on, for the sentence under the title: "In the week to 22 Dec 2026".
+  const weekTo = movers.asOf != null ? formatDayUtc(movers.asOf, true) : null;
 
   const hasAny = movers.spiking.length || movers.plummeting.length || movers.value.length;
 
@@ -214,7 +216,7 @@ export default async function MoversPage() {
           <p>
             {topUp && topDown ? (
               <>
-                {preSwitch ? `In the week to ${asOfLabel}, ` : "In the past week "}
+                {weekTo ? `In the week to ${weekTo}, ` : "In the past week "}
                 {moved(topUp, "rose the most, up")}, and {moved(topDown, "fell the most, down")}. Each price is {PRICE_BASIS} to {info.currency}.
               </>
             ) : (

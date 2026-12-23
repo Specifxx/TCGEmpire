@@ -11,6 +11,8 @@
 
 import { kindInfo, kindOrder, type PkKind } from "./kinds";
 import { listingSourceList, sourceList } from "./copy";
+import { formatMoney } from "../format";
+import { sourceWord } from "./format";
 import { KIND_HUBS, kindHref, type KindHub } from "./hubs";
 import { asOfLabel, cheapestByKind, isHalfBox, perPackRanking } from "./value";
 import type { Country } from "../country";
@@ -64,8 +66,10 @@ export function homeStats(catalog: PkCatalog): HomeStats {
  * rather than promising one "for each": in the US about a tenth have none,
  * and where eBay is the only source it covers a few dozen of a thousand.
  * The reference is "where TCGplayer publishes one" for the same reason.
+ *
+ * `lead` (heroPrice below) opens it with one price and its day, so the line's own date is left out then.
  */
-export function heroLine(stats: HomeStats, place: string, converted: boolean): string {
+export function heroLine(stats: HomeStats, place: string, converted: boolean, lead: string | null = null): string {
   if (stats.products === 0) return "No prices yet.";
   const n = (x: number) => x.toLocaleString("en-US");
   const inSets = stats.products - stats.setless;
@@ -73,14 +77,29 @@ export function heroLine(stats: HomeStats, place: string, converted: boolean): s
   const head =
     `${n(stats.products)} English sealed ${stats.products === 1 ? "product" : "products"}` +
     (stats.setless === 0 ? ` from ${setWord}.` : inSets === 0 ? `, none of them in a set.` : `: ${n(inSets)} from ${setWord} and ${n(stats.setless)} outside any set.`);
-  const asOf = stats.asOf ? ` Prices ${stats.asOf}, updated daily.` : " Updated daily.";
+  const asOf = stats.asOf && !lead ? ` Prices ${stats.asOf}, updated daily.` : " Updated daily.";
+  const first = lead ? `${lead} ` : "";
   const ref = `TCGplayer's market price as a reference${converted ? " (converted, marked ≈)" : ""} where it publishes one`;
   const listings = listingSourceList(stats.listingSources);
   if (!listings || stats.listed === 0) {
-    return `${head} We track no listings in ${place}: each product links to a search of your own eBay site, with ${ref}.${asOf}`;
+    return `${first}${head} We track no listings in ${place}: each product links to a search of your own eBay site, with ${ref}.${asOf}`;
   }
   const coverage = stats.listed === stats.products ? "every one of them" : `${n(stats.listed)} of them`;
-  return `${head} We track the cheapest ${listings} listing in ${place} for ${coverage}, with the price per pack wherever the pack count is known, and show ${ref}.${asOf}`;
+  return `${first}${head} We track the cheapest ${listings} listing in ${place} for ${coverage}, and show ${ref}.${asOf}`;
+}
+
+/**
+ * One price for the top of /pokemon (2026-12-23, DECISIONS.md "Rift's lists open with a price"): the booster box with the lowest price
+ * per pack in this market, first in the page's own per-pack rows. Null where nothing is ranked (Singapore).
+ */
+export function heroPrice(groups: readonly PerPackGroup[], currency: string, place: string, asOf: string | null): string | null {
+  const g = groups.find((x) => x.hub.slug === "booster-boxes") ?? groups[0];
+  const t = g?.rows[0];
+  if (!g || !t || t.lowCents == null || t.perPackCents == null || !asOf) return null;
+  return (
+    `Lowest price per pack among released ${g.hub.plural} in ${place} ${asOf}: ${formatMoney(t.perPackCents, currency)}, ` +
+    `${t.name} at ${formatMoney(t.lowCents, currency)} ${sourceWord(t.lowSource)}.`
+  );
 }
 
 // ── Lowest price per pack, by kind ────────────────────────────────────────────

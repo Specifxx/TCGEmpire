@@ -135,7 +135,7 @@ export const HUB_INTROS: Record<string, HubIntro> = {
   },
   "/price-guide": {
     paragraphs: [
-      "Every released Riftbound card in one sortable table, one row per printing, each with the cheapest in-stock price we track in your market and how many stores have it. A price is the item price from a store or eBay seller, with postage added at checkout, and it is an asking price on a live listing rather than a record of a sale. We read every price twice a day, at 07:00 and 19:00 UTC.",
+      "The table has every released card, one row per printing, with its cheapest in-stock price in your market and how many stores have it. These are asking prices from stores and eBay sellers before postage, not sales, read twice a day, at 07:00 and 19:00 UTC.",
       "The 7-day column compares one weekly price per card, the cheapest across Australia, the US, the UK and Singapore converted to US dollars, so its percentage reads the same in every market. It stays blank until a card has two weekly prices on the current basis. [Why Riftbound card prices change](/guides/why-riftbound-card-prices-change) explains what usually sits behind a move, and [the variant glossary](/guides/riftbound-variant-glossary) explains why printings of one card are priced apart.",
     ],
   },
