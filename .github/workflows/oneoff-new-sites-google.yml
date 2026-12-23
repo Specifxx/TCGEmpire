@@ -1,0 +1,68 @@
+# One-off (23 Dec 2026): resubmit six new sites' sitemaps and count which key pages Google has. Branch only, never merged.
+name: One-off new sites in Google
+on:
+  push:
+    branches: [claude/project-thread-738fy7]
+    paths: [.github/workflows/oneoff-new-sites-google.yml]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - env:
+          GSC_SA_KEY: ${{ secrets.GSC_SA_KEY }}
+        run: |
+          cat > run.mjs <<'JS'
+          import { createSign } from "node:crypto";
+          const SITES = ["fabcompare.app", "swucompare.com", "ripthebox.com", "tcgreleasedates.com", "pikacompare.com", "brickcompare.app"];
+          const ua = { "User-Agent": "CompareEmpire-indexing" };
+          const sa = JSON.parse(process.env.GSC_SA_KEY);
+          const b64 = (b) => Buffer.from(b).toString("base64url");
+          const now = Math.floor(Date.now() / 1000);
+          const head = `${b64(JSON.stringify({ alg: "RS256", typ: "JWT" }))}.${b64(JSON.stringify({ iss: sa.client_email, scope: "https://www.googleapis.com/auth/webmasters", aud: "https://oauth2.googleapis.com/token", iat: now, exp: now + 3600 }))}`;
+          const s = createSign("RSA-SHA256"); s.update(head);
+          const tok = (await (await fetch("https://oauth2.googleapis.com/token", { method: "POST", body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: `${head}.${b64(s.sign(sa.private_key))}` }) })).json()).access_token;
+          const H = { Authorization: `Bearer ${tok}` };
+          const locs = (t) => [...t.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map((m) => m[1].replace(/&amp;/g, "&"));
+          for (const h of SITES) {
+            try {
+              const site = h === "brickcompare.app" ? `https://${h}/` : `sc-domain:${h}`;
+              const robots = await (await fetch(`https://${h}/robots.txt`, { headers: ua })).text();
+              const maps = [...robots.matchAll(/^sitemap:\s*(\S+)/gim)].map((m) => m[1]);
+              const base = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/sitemaps`;
+              const r0 = await fetch(base, { headers: H });
+              console.log(`== ${h}: access HTTP ${r0.status}`);
+              for (const m of (await r0.json()).sitemap ?? []) console.log(`  known ${m.path}: last read ${m.lastDownloaded}, errors ${m.errors}`);
+              let urls = [];
+              for (const m of maps.slice(0, 4)) {
+                const r = await fetch(`${base}/${encodeURIComponent(m)}`, { method: "PUT", headers: H });
+                console.log(`  submit ${m}: HTTP ${r.status}`);
+                const t = await (await fetch(m, { headers: ua })).text();
+                if (/<sitemapindex/.test(t)) for (const c of locs(t).slice(0, 10)) urls.push(...locs(await (await fetch(c, { headers: ua })).text()));
+                else urls.push(...locs(t));
+              }
+              urls = [...new Set(urls)];
+              const depth = (u) => new URL(u).pathname.split("/").filter(Boolean).length;
+              const guide = (u) => /\/(blog|guides?)(\/|$)/.test(u);
+              const key = urls.filter((u) => depth(u) <= 1 || guide(u)).sort((a, b) => depth(a) - depth(b)).slice(0, 30);
+              const rest = urls.filter((u) => !key.includes(u));
+              for (let i = 0; i < 15 && rest.length; i++) { const u = rest[Math.floor((i * rest.length) / 15)]; if (!key.includes(u)) key.push(u); }
+              const by = {}; let n = 0;
+              for (const u of key) {
+                const r = await fetch("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", { method: "POST", headers: { ...H, "Content-Type": "application/json" }, body: JSON.stringify({ inspectionUrl: u, siteUrl: site }) });
+                const x = (await r.json()).inspectionResult?.indexStatusResult;
+                const st = x?.coverageState ?? `HTTP ${r.status}`;
+                (by[st] ??= []).push(new URL(u).pathname);
+                if (x?.verdict === "PASS") n++;
+              }
+              console.log(`  RESULT ${h}: ${n} of ${key.length} in Google (sitemap has ${urls.length})`);
+              for (const [st, ps] of Object.entries(by)) console.log(`    ${st} (${ps.length}): ${/^Submitted and indexed|^Indexed/.test(st) ? "" : ps.join(" ")}`);
+            } catch (e) { console.log(`  ${h} failed: ${e.message}`); }
+          }
+          JS
+          node run.mjs
