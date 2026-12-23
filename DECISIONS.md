@@ -30224,6 +30224,13 @@ were green, and only Vercel's request log showed it.
 - **The monitor now looks:** "Pictures of shared links" (`sharePictures`, `lib/ops/checks.ts`) asks for one post's, one set's and one gallery's picture
   every three hours, past the CDN's copy, and is red when one is not a picture.
 
+## 2026-12-23: Released with [owner-now]: shared links get their picture back
+
+The owner pressed "Release now" at 02:30 UTC on the card "Release RiftCompare now so shared links show their picture again?". A first release
+from the "Run workflow" button (`a06287ccf`, 02:31 UTC) was skipped: production had last built at 01:07 UTC, inside the 12-hour gap for code
+releases. This one release carries `[owner-now]` on his yes. It takes out everything on `main` since 01:07 UTC: the link pictures' font fix (#1247),
+the weekly email button and its confirmation page (#1244, #1249), lists that open with a price (#1245) and the rule for stored eBay rows (#1246).
+
 ## 2026-12-23: Boxing Day sales take over from Christmas Eve
 
 The owner, 23 Dec: "We need to start re theming the site for boxing day", "I don't think any of the Christmas theme is going to
