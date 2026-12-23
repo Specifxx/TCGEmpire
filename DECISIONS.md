@@ -30341,3 +30341,18 @@ page is 9 phone screens, and the first deal and its button stand on the first on
   list. Addresses, titles, headings, structured data and which weeks search engines may list a page are what they were.
 - Buy clicks from these pages now carry the surface `bf_list`, not `table`: don't compare the two across this date.
 - `tests/sale-deals.test.ts`, `tests/lists-open-with-a-price.test.ts`.
+
+## 2026-12-23: Pre-order pages: one line a product
+
+/legacy-preorders drew every product's whole price table under the last: 15 products, 17 phone screens, and a visitor after a Champion Deck or a Vault
+passed all of them. /radiance-preorders, now a price list, was 29. The chips on top ("Booster Box US$129.99") were a second list of the same products.
+
+- **`PreorderPriceTable` is one list:** a product is one line, its name, its cheapest open store and price and how many offers it has, and opens in
+  place. The first, the booster box, is open. Legacy is 10 phone screens, its last product on the fourth; Radiance is 8. The chips are gone.
+- **Inside, nothing moved:** the eBay search first, then open eBay listings, then the stores, cheapest first, the same rows, words and paid tags. A list
+  of 13 stores or more shows the cheapest ten and "Show all 64 offers" (the card page's rule, `lib/row-filter.ts`); eBay's rows are never folded away.
+- **Every row is in the HTML,** open or closed (`<details>`), for find-in-page, search engines and AI readers. Addresses, titles, headings and structured
+  data are what they were. The three set hubs that carry the table (`/sets/legacy`, `/sets/radiance`, `/sets/the-reckoning`) get the same list.
+- **On a phone** a store's name keeps its room: "+8%" stands under the price, and the eBay row's note, which the blue row above it says too, is left out.
+- A link to one product (the release-day board's) opens it (`OpenLinkedProduct`).
+- `tests/preorder-one-line.test.ts`.

@@ -6,7 +6,7 @@ import { getCountry, getDisplayCurrency } from "@/lib/get-country";
 import { COUNTRIES } from "@/lib/country";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { HubFaq } from "@/components/HubFaq";
-import { PreorderPriceTable, pricedPreorderGroups, preorderTableGroups, productAnchor } from "@/components/PreorderPriceTable";
+import { PreorderPriceTable, pricedPreorderGroups, preorderTableGroups } from "@/components/PreorderPriceTable";
 import { EbaySearchPanel } from "@/components/EbaySearchPanel";
 import { ReleaseAlertSignup } from "@/components/ReleaseAlertSignup";
 import { offerStock, openStoreCount } from "@/lib/sealed-offers";
@@ -113,7 +113,6 @@ export default async function AutoPreorderPage({ params }: Params) {
   const storesOpen = openStoreCount(allListings, now);
   const openOffers = allListings.filter((l) => offerStock(l, now) === "open").length;
   const box = boxFrom(listed, now);
-  const strip = new RegExp(`^(Riftbound[:\\s-]*)?${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[:\\s-]*`, "i");
 
   const ld = ldJson(
     webPage({
@@ -191,17 +190,6 @@ export default async function AutoPreorderPage({ params }: Params) {
           </dl>
         )}
       </header>
-
-      {listed.length > 1 && (
-        <nav aria-label={`${name} products`} className="mt-4 flex flex-wrap gap-2">
-          {listed.map((g) => (
-            <a key={g.groupKey} href={`#${productAnchor(g)}`} className="chip bg-ink-800 text-xs text-slate-200 hover:bg-ink-700 [font-feature-settings:'lnum'_1]">
-              {g.name.replace(strip, "") || g.name}
-              {g.lowestPriceCents != null && <span className="num ml-1.5 text-gold">{formatMoney(g.lowestPriceCents, currency)}</span>}
-            </a>
-          ))}
-        </nav>
-      )}
 
       {listed.length > 0 ? (
         <div className="mt-4">
