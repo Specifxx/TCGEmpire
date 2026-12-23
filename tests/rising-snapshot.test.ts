@@ -336,7 +336,7 @@ test("a shared link unfurls with the top three and their deltas, from the frozen
 
   assert.match(route, /export const runtime = "nodejs"/, "Prisma cannot run on edge");
   assert.match(route, /export const size = HOT40_SIZE/);
-  assert.match(route, /prisma\.risingSnapshot[\s\S]{0,160}where: \{ token: params\.token \}/, "must load THIS snapshot");
+  assert.match(route, /draw\(params\.token\)[\s\S]*async function draw\(token: string\)[\s\S]*prisma\.risingSnapshot[\s\S]{0,160}where: \{ token \}/, "must load THIS snapshot");
   assert.match(route, /\.catch\(\(\) => null\)/, "a failed lookup must not 500 the unfurl");
   assert.match(route, /picks=\{data\?\.picks \?\? \[\]\}/, "must draw the FROZEN picks");
   assert.ok(!/getCachedRisingCards/.test(route + art), "the image must never recompute the live ranking");

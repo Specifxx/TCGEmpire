@@ -204,8 +204,8 @@ test("PreorderPriceTable never claims InStock — every listing here is unshippe
 // ── OG image ─────────────────────────────────────────────────────────────
 test("every set page (including Radiance) resolves a real per-set OG image, not the bare sitewide default", () => {
   const src = read("src/app/sets/[set]/opengraph-image.tsx");
-  assert.match(src, /export default async function Image/);
-  assert.match(src, /setBySlug\(params\.set\)/);
+  assert.match(src, /export default function Image[\s\S]*draw\(params\.set\)/);
+  assert.match(src, /setBySlug\(slug\)/);
   assert.match(src, /export const size = \{ width: 1200, height: 630 \}/);
 });
 
