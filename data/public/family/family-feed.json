@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-23T01:06:21.925Z",
+ "generatedAt": "2026-12-23T16:35:01.682Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -65,9 +65,9 @@
    "currency": "AUD",
    "store": "Raptor Games",
    "image": "https://cdn.shopify.com/s/files/1/0602/7021/5324/files/riftbound-s2-render-champion_deck-rumble-anr.jpg?v=1765954713",
-   "refCents": 3995,
+   "refCents": 3898,
    "refLabel": "median store price",
-   "savingPct": 32
+   "savingPct": 31
   },
   {
    "kind": "deal",
@@ -82,6 +82,20 @@
    "refCents": 4195,
    "refLabel": "median store price",
    "savingPct": 31
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "AU",
+   "title": "Riftbound Spirit Forged Booster Pack",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Spirit%20Forged%20Booster%20Pack",
+   "cents": 1200,
+   "currency": "AUD",
+   "store": "One Place Trading Card Store",
+   "image": "https://cdn.shopify.com/s/files/1/0796/3921/6350/files/661954.jpg?v=1782951027",
+   "refCents": 1699,
+   "refLabel": "median store price",
+   "savingPct": 29
   },
   {
    "kind": "deal",
@@ -111,29 +125,15 @@
    "savingPct": 29
   },
   {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "AU",
-   "title": "Riftbound Spirit Forged Champion Deck (Fiora)",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Spirit%20Forged%20Champion%20Deck%20(Fiora)",
-   "cents": 2795,
-   "currency": "AUD",
-   "store": "Hobby Collectors Australia",
-   "image": "https://cdn.shopify.com/s/files/1/0696/5883/7247/files/RiftboundLeagueofLegendsTCGSpiritforgedChampionDeckFiora.png?v=1768982083",
-   "refCents": 3800,
-   "refLabel": "median store price",
-   "savingPct": 26
-  },
-  {
    "kind": "preorder",
    "cluster": "cards",
    "region": "CA",
    "title": "Riftbound Legacy Booster Box",
    "url": "https://riftcompare.com/legacy-preorders",
-   "cents": 16995,
+   "cents": 15999,
    "currency": "CAD",
-   "store": "Invasion Inc",
-   "image": "https://cdn.shopify.com/s/files/1/0688/0863/8776/files/raw_394x_0e183261-8bd8-4fb6-8a06-f465138a6c4c.webp?v=1786898898",
+   "store": "Card Brawlers",
+   "image": "https://cdn.shopify.com/s/files/1/0217/2980/4352/files/JASRB-06BD01-EN_1-Z.jpg?v=1796839330",
    "releaseDate": "2027-01-29"
   },
   {
@@ -158,7 +158,7 @@
    "currency": "CAD",
    "store": "Let's Play! Cards and Games",
    "image": "https://cdn.shopify.com/s/files/1/0327/1016/4618/files/raw_6d171276-5129-4dca-8c31-f68a469fb880.png?v=1770835313",
-   "refCents": 4180,
+   "refCents": 4168,
    "refLabel": "median store price",
    "savingPct": 45
   },
@@ -356,6 +356,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
+   "title": "Riftbound Radiance Booster Box",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Booster%20Box",
+   "cents": 12000,
+   "currency": "SGD",
+   "store": "TEFUDA",
+   "image": "https://cdn.shopify.com/s/files/1/0643/5294/4312/files/711365-english-e9b7397e-sf8d860ef7d-cc2b186c8-u1000.jpg?v=1794978253",
+   "refCents": 17000,
+   "refLabel": "median store price",
+   "savingPct": 29
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "SG",
    "title": "Riftbound Origins Booster Box",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%20Booster%20Box",
    "cents": 20000,
@@ -365,20 +379,6 @@
    "refCents": 25000,
    "refLabel": "median store price",
    "savingPct": 20
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "SG",
-   "title": "Riftbound Radiance Booster Box",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Booster%20Box",
-   "cents": 14000,
-   "currency": "SGD",
-   "store": "TEFUDA",
-   "image": "https://cdn.shopify.com/s/files/1/0643/5294/4312/files/711365-english-e9b7397e-sf8d860ef7d-cc2b186c8-u1000.jpg?v=1794978253",
-   "refCents": 17000,
-   "refLabel": "median store price",
-   "savingPct": 18
   },
   {
    "kind": "deal",
@@ -436,20 +436,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "UK",
-   "title": "Riftbound Vendetta Showdown Decks",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Vendetta%20Showdown%20Decks",
-   "cents": 1999,
-   "currency": "GBP",
-   "store": "Topaz Cards",
-   "image": "https://static1.squarespace.com/static/68dadc42bea8106d8005c8d1/68dadf39d876c342feea6c5c/69bfc85857b74522852cc5f8/1793889822673/",
-   "refCents": 3499,
-   "refLabel": "median store price",
-   "savingPct": 43
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
    "title": "Riftbound Vendetta Bundle",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Vendetta%20Bundle",
    "cents": 2000,
@@ -459,6 +445,20 @@
    "refCents": 2974,
    "refLabel": "median store price",
    "savingPct": 33
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "UK",
+   "title": "Riftbound Vendetta Showdown Decks",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Vendetta%20Showdown%20Decks",
+   "cents": 1999,
+   "currency": "GBP",
+   "store": "Topaz Cards",
+   "image": "https://static1.squarespace.com/static/68dadc42bea8106d8005c8d1/68dadf39d876c342feea6c5c/69bfc85857b74522852cc5f8/1793889822673/",
+   "refCents": 2800,
+   "refLabel": "median store price",
+   "savingPct": 29
   },
   {
    "kind": "deal",
@@ -558,20 +558,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Riftbound Spirit Forged Champion Deck (Fiora)",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Spirit%20Forged%20Champion%20Deck%20(Fiora)",
-   "cents": 1999,
-   "currency": "USD",
-   "store": "Gator's Card Den",
-   "image": "https://cdn.shopify.com/s/files/1/0714/4774/0450/files/SpiritforgedFioraDeck.png?v=1770924232",
-   "refCents": 3499,
-   "refLabel": "median store price",
-   "savingPct": 43
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
    "title": "Riftbound Spirit Forged Champion Deck",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Spirit%20Forged%20Champion%20Deck",
    "cents": 1500,
@@ -586,15 +572,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Riftbound Origins: Proving Grounds",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%3A%20Proving%20Grounds",
-   "cents": 2999,
+   "title": "Riftbound Spirit Forged Champion Deck (Fiora)",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Spirit%20Forged%20Champion%20Deck%20(Fiora)",
+   "cents": 1999,
    "currency": "USD",
-   "store": "Triad Cards and Gaming",
-   "image": "https://cdn.shopify.com/s/files/1/0713/8007/4695/files/653154_in_1000x1000_aa30a575-6cf8-4a9b-8e9d-09e83a951f2b.jpg?v=1782501582",
-   "refCents": 4995,
+   "store": "Gator's Card Den",
+   "image": "https://cdn.shopify.com/s/files/1/0714/4774/0450/files/SpiritforgedFioraDeck.png?v=1770924232",
+   "refCents": 3249,
    "refLabel": "median store price",
-   "savingPct": 40
+   "savingPct": 38
   },
   {
    "kind": "deal",
@@ -609,6 +595,20 @@
    "refCents": 3100,
    "refLabel": "median store price",
    "savingPct": 36
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Riftbound Radiance Booster Pack",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Booster%20Pack",
+   "cents": 395,
+   "currency": "USD",
+   "store": "Galactic Toys & Collectibles",
+   "image": "https://cdn.shopify.com/s/files/1/0878/5254/files/810155276195_1.jpg?v=1793072711",
+   "refCents": 599,
+   "refLabel": "median store price",
+   "savingPct": 34
   }
  ]
 }
