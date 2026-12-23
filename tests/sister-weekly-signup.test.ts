@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { claimMailSlot, mailCapKey, mailLane, DEX_DAILY_MAIL_CAP, SISTER_DAILY_MAIL_CAP } from "../src/lib/sister-alerts/mail-cap";
 import { DIGEST_MAIL_CEILING } from "../src/lib/sister-alerts/digest";
-import { buildWeeklyConfirmEmail } from "../src/lib/sister-alerts/email";
+import { buildConfirmEmail, buildWeeklyConfirmEmail } from "../src/lib/sister-alerts/email";
+import { confirmWords } from "../src/lib/sister-alerts/pages";
 import { signupLines } from "../src/lib/sister-alerts/report";
 
 // DECISIONS.md, "A weekly-drops sign-up with no alert, and DexCompare's own mail lane" (2026-11-12).
@@ -96,4 +97,17 @@ test("the confirm page ASKS for the weekly email with one button; it never subsc
   assert.match(src, /action="manage"/, "relative: the page is served at each site's own address too (tests/sister-no-rift-branding.test.ts)");
   assert.match(src, /hidden\("weekly", site\.key\)/);
   assert.doesNotMatch(src, /sisterDigest\.(create|upsert)/, "only the manage route's POST, after the click, subscribes");
+});
+
+test("the opt-in page asks for what the person signed up for, in the words of the email they came from", () => {
+  const weekly = confirmWords(true);
+  const alerts = confirmWords(false);
+  // Until 23 Dec 2026 somebody who pressed "Confirm my weekly email" was asked to confirm price alerts for "the price you picked".
+  assert.doesNotMatch(Object.values(weekly).join(" "), /price alert|you picked|your price/i);
+  assert.match(alerts.ask, /the price you picked/);
+  assert.ok(buildWeeklyConfirmEmail("dex", "tok", "US").html.includes(`>${weekly.button}<`), "the page's button is the email's");
+  assert.ok(buildConfirmEmail("dex", "tok", 4999, "US").html.includes("Confirm my price alert"));
+  const route = readFileSync("src/app/api/sister-alerts/confirm/route.ts", "utf8");
+  assert.match(route, /confirmWords\(await onlyWeekly\(a\.email\)\)/);
+  assert.match(route, /return alerts === 0 && weekly > 0;/, "an address with a price alert keeps the alert's words");
 });
