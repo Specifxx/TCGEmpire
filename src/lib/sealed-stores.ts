@@ -1786,6 +1786,17 @@ export const SEALED_ONLY_SHOPIFY: ShopifySealedStore[] = [
     country: "EU",
     currency: "EUR",
   }, // EU sweep 2026-11-26: 5 in-stock Riftbound sealed, cur=EUR
+  {
+    key: "cardlandmarket",
+    name: "Cardland Market",
+    base: "https://cardlandmarket.com",
+    collections: ["riftbound"],
+    shippingFlatCents: 595,
+    freeOverCents: 15000,
+    shippingNote: "$5.95 flat, free over $150",
+    country: "US",
+    currency: "USD",
+  }, // 2026-12-24, its owner asked to be listed: 15 Riftbound products, all sealed; Legacy, Radiance and Unleashed boxes and cases in stock
 ];
 
 export const PRODUCT_PAGE_STORES: ProductPageStore[] = [
