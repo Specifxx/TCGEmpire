@@ -30376,3 +30376,18 @@ their page.
 - Old and new rules were run over all 5,277 rows that carry a shop's or a seller's title: these 13 change and no other. Stored rows follow at the next
   scheduled import (`cleanupStaleSealed`).
 - `tests/radiance-sealed-gaps.test.ts`, `tests/ebay-sealed-one-product.test.ts`, `tests/preorder-listings.test.ts`, `tests/sealed-catch-all.test.ts`.
+
+## 2026-12-24: Vercel's date range left out its last day, and the visit signals are read first
+
+The first check on the visit signals (2026-12-22) found none stored for 22 December, though all four released sites were sending them.
+
+- **A date-only `until` is the start of that day** unless the rows are per day or longer. Measured on MTG Compare: buy clicks "21 to 21 December"
+  answered 0, "21 to 21 December 23:59" answered 118. Vercel's page says "until (including) this date". `wholeLastDay` in `lib/analytics/vercel.ts`
+  now asks to the end of the day, or to now while it is not over, for every reader, in `get()`.
+- **What it changes in the reports:** readers that end today gain today so far (A/B tests, placements, clicks by product, Amazon clicks). Readers that end
+  on a past day gain that day: the visit signals, the unpaid stores, both weeks of the AI referrals, and the last day of an A/B test. Counts step up by
+  about a day's worth from this release: that is the count, not the traffic. Rates and A/B comparisons barely move, since both arms gain the same hours.
+  Series by day or week were right and do not change.
+- **The visit signals are read first in the earnings refresh.** They ask 25 queries once a day and stood behind the big readers, which had spent the hour's
+  300 by then on 23 December.
+- `tests/analytics-budget.test.ts`.
