@@ -39,11 +39,11 @@ for (const [site, re, aFrom, aTo, bFrom] of SITES) {
   for (const p of proj) {
     out.push(`\n## ${site} (${p.name}), ${n} days per window`);
     for (const [label, since, until] of wins) {
-      const v = await get("/v1/query/web-analytics/visits/aggregate", { projectId: p.id, since, until, by: "requestPath", limit: "500" });
+      const v = await get("/v1/query/web-analytics/visits/aggregate", { projectId: p.id, since, until, by: "requestPath", limit: "100" });
       const vr = rowsOf(v).filter((r) => HOME.test(String(keyOf(r, "requestPath") ?? "")));
       const pv = vr.reduce((a, r) => a + (Number(r.pageviews) || 0), 0);
       const vis = vr.reduce((a, r) => a + (Number(r.visitors) || 0), 0);
-      const e = await get("/v1/query/web-analytics/events/aggregate", { projectId: p.id, since, until, by: "requestPath", limit: "500", filter: "eventName eq 'buy_click'" });
+      const e = await get("/v1/query/web-analytics/events/aggregate", { projectId: p.id, since, until, by: "requestPath", limit: "100", filter: "eventName eq 'buy_click'" });
       const er = rowsOf(e).filter((r) => HOME.test(String(keyOf(r, "requestPath") ?? "")));
       const clicks = er.reduce((a, r) => a + (Number(r.count ?? r.visitors) || 0), 0);
       // Paid split: buy_click on each home path by retailer.
@@ -55,7 +55,7 @@ for (const [site, re, aFrom, aTo, bFrom] of SITES) {
       }
       const paid = Object.entries(ret).filter(([k]) => /tcgplayer|ebay|amazon|impact/.test(k)).reduce((a, [, c]) => a + c, 0);
       const per100 = (x) => (vis ? ((100 * x) / vis).toFixed(1) : "-");
-      out.push(`  ${label} ${since}..${until}: status v${v.status}/e${e.status} home pageviews ${pv}, visitors ${vis}, buy ${clicks} (${per100(clicks)}/100 visitors), paid ${paid} (${per100(paid)}/100); paths ${vr.map((r) => keyOf(r, "requestPath") + ":" + r.visitors).join(" ")}; retailers ${JSON.stringify(ret)}`);
+      out.push(`  ${label} ${since}..${until}: status v${v.status}/e${e.status}${v.status !== 200 ? " " + JSON.stringify(v.json ?? v.text).slice(0, 200) : ""} home pageviews ${pv}, visitors ${vis}, buy ${clicks} (${per100(clicks)}/100 visitors), paid ${paid} (${per100(paid)}/100); paths ${vr.map((r) => keyOf(r, "requestPath") + ":" + r.visitors).join(" ")}; retailers ${JSON.stringify(ret)}`);
     }
     const ev = site === "rift" ? "home_box" : site === "op" ? "op_hb1" : null;
     if (ev) {
