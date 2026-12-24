@@ -1,5 +1,8 @@
 // One-off, branch only, read-only: do the visit signals arrive? Reads stored copies (never Vercel); prints counts, no search words.
 import { findings, loadSignals, signalProblems, SIGNAL_SITES } from "../src/lib/analytics/signals";
+import { credentials, get, listProjects } from "../src/lib/analytics/vercel";
+import { siteForProject } from "../src/lib/earnings/sites";
+import { valueCounts } from "../src/lib/earnings/search-test";
 import { prisma } from "../src/lib/db";
 import { readStored } from "../src/lib/earnings/stored";
 import { PLACEMENTS_KEY, type PlacementsData } from "../src/lib/earnings/placements";
@@ -27,6 +30,17 @@ async function main() {
   console.log(`LAST ${JSON.stringify(Object.fromEntries(Object.entries(st.get("wa-cron-last") ?? {}).map(([k, v]) => [k, new Date(Number(v)).toISOString()])))}`);
   const hours = await prisma.counter.findMany({ where: { key: { startsWith: "vercel-wa:" } }, select: { key: true, value: true }, orderBy: { key: "asc" } });
   console.log(`HOURS ${hours.map((h) => `${h.key.slice(-4)}=${h.value}`).join(" ")}`);
+  // Six queries, once, through the shared budget: does `until` cover its own day, and did 22 Dec have any visit steps?
+  const cred = credentials();
+  const project = cred && (await listProjects(cred.token, cred.team)).find((x) => siteForProject(x.name) === "mtg");
+  if (cred && project) {
+    const ask = (event: string, by: string, since: string, until: string) =>
+      get("/v1/query/web-analytics/events/aggregate", { teamId: cred.team, projectId: project.id, since, until, by, limit: "100", ...(event ? { filter: `eventName eq '${event}'` } : {}) }, cred.token);
+    const total = async (event: string, since: string, until: string) => [...valueCounts(await ask(event, event === "visit_step" ? "eventData/k" : "eventData/retailer", since, until)).values()].reduce((a, n) => a + n, 0);
+    console.log(`UNTIL buy_click 21..21 ${await total("buy_click", "2026-12-21", "2026-12-21")}; 21..22 ${await total("buy_click", "2026-12-21", "2026-12-22")}; 21..21T23:59 ${await total("buy_click", "2026-12-21", "2026-12-21T23:59:59Z")}`);
+    console.log(`STEPS 22..22 ${await total("visit_step", "2026-12-22", "2026-12-22")}; 22..23T23:59 ${await total("visit_step", "2026-12-22", "2026-12-23T23:59:59Z")}`);
+    console.log(`NAMES ${JSON.stringify(await ask("", "eventName", "2026-12-22", "2026-12-24")).slice(0, 1800)}`);
+  }
   process.exit(0);
 }
 main().catch((e) => { console.error(e instanceof Error ? e.name : "failed"); process.exit(1); });

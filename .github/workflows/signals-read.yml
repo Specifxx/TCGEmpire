@@ -20,4 +20,6 @@ jobs:
       - name: Read
         env:
           DATABASE_URL: ${{ secrets.RM11 || vars.RM11 }}
+          VERCEL_ANALYTICS_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
         run: npx tsx scripts/signals-read.ts
