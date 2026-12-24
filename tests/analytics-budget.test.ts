@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 import { hourKey, hourlyBudget, isAnalyticsPath, retryAfterMs, BREAKER_DEFAULT_MS } from "../src/lib/analytics/vercel-budget";
-import { mergeSeries } from "../src/lib/analytics/vercel";
+import { mergeSeries, wholeLastDay } from "../src/lib/analytics/vercel";
 import { analyticsBudgetSeverity } from "../src/lib/ops/checks";
 
 // Owner, 2026-12-20: every project on /admin/analytics showed Vercel's 429 ("more than 400, try again in 60 minutes").
@@ -70,4 +70,23 @@ test("a paused query stops the readers that would otherwise store zeros", async 
     assert.match(fs.readFileSync(f, "utf8"), /rethrowPaused\(e\)/, f);
   }
   assert.match(fs.readFileSync("src/lib/analytics/vercel-budget.ts", "utf8"), /await uncountOne\(now\)/);
+});
+
+// 24 Dec 2026: "buy clicks 21 to 21 December" answered 0; to 23:59 that day it answered 118.
+test("a query that is not by day covers its whole last day, or runs to now while that day is not over", () => {
+  const EVENTS = "/v1/query/web-analytics/events/aggregate";
+  const now = Date.parse("2026-12-24T00:30:00Z");
+  const until = (q: Record<string, string>, path = EVENTS) => wholeLastDay(path, { since: "2026-12-16", ...q }, now).until;
+  assert.equal(until({ until: "2026-12-22", by: "eventData/k" }), "2026-12-22T23:59:59.000Z");
+  assert.equal(until({ until: "2026-12-24", by: "requestPath" }), "2026-12-24T00:30:00.000Z");
+  assert.equal(until({ until: "2026-12-25", by: "eventData/k" }), "2026-12-25", "a day still to come is left alone");
+  for (const by of ["day", "week", "day,country"]) assert.equal(until({ until: "2026-12-22", by }), "2026-12-22", by);
+  assert.equal(until({ until: "2026-12-22T10:00:00Z", by: "eventData/k" }), "2026-12-22T10:00:00Z");
+  assert.equal(until({ until: "1797901831133" }, "/v10/projects"), "1797901831133");
+  assert.match(readFileSync("src/lib/analytics/vercel.ts", "utf8"), /routeQuery\(wholeLastDay\(path, query\), mainToken\)/);
+});
+
+test("the visit signals are read before the big readers can spend the hour's budget", () => {
+  const src = readFileSync("src/app/api/cron/earnings-refresh/route.ts", "utf8");
+  assert.ok(src.indexOf("await storeSignals()") > 0 && src.indexOf("await storeSignals()") < src.indexOf("await storeAnalytics()"));
 });

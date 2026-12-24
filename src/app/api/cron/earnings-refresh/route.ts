@@ -51,12 +51,13 @@ async function handleGET(req: Request) {
   // The API-key readers (Stripe, Impact, EPN…) in parallel as before; the Web Analytics readers one after another so
   // the hourly budget is shared out in order (the owner's analytics page first) instead of raced for.
   const apis = Promise.all([loadEarnings(true), loadCosts(true)]);
+  // The visit signals (lib/analytics/signals.ts) go first: 25 queries, at most once in 20 hours. Behind the big readers they found
+  // the hour's budget spent (23 Dec 18:40 and 21:40 UTC) and their day was not read.
+  const signals = await storeSignals().catch(() => ({ status: "error" as const }));
   const analyticsRun = due("analytics") ? ran("analytics", await storeAnalytics().catch(() => ({ status: "error" as const }))) : idle;
   const clicks = due("amazonClicks") ? ran("amazonClicks", await storeAmazonClicks()) : idle;
   const search = due("searchTest") ? ran("searchTest", await storeSearchTest()) : idle;
   const xpRun = due("experiments") ? ran("experiments", await storeExperiments().catch(() => ({ status: "error" as const }))) : idle;
-  // The visit signals (lib/analytics/signals.ts): 25 queries, at most once in 20 hours.
-  const signals = await storeSignals().catch(() => ({ status: "error" as const }));
   await writeStored(LAST_KEY, last);
   const [[sources, costs], ab, topClicks, productClicks, netClicks, place] = await Promise.all([
     apis,

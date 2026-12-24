@@ -85,8 +85,18 @@ export function routeQuery(q: Record<string, string>, token: string, map: Readon
   return hit ? { q: { ...q, teamId: hit.team }, token: hit.token } : { q, token };
 }
 
+/** A date-only `until` is midnight at the START of that day to Vercel, unless the rows are per day or longer: measured 24 Dec 2026,
+ *  buy clicks "21 to 21 December" answered 0 and "21 to 21 December 23:59" answered 118. Every reader here means the whole last
+ *  day, so a query grouped by anything else asks to the end of it, or to now when the day is not over. Pure, for the tests. */
+export function wholeLastDay(path: string, q: Record<string, string>, now = Date.now()): Record<string, string> {
+  if (!isAnalyticsPath(path) || !/^\d{4}-\d{2}-\d{2}$/.test(q.until ?? "") || (q.by ?? "").split(",").some((b) => /^(hour|day|week|month|year)$/.test(b))) return q;
+  const end = Math.min(Date.parse(`${q.until}T23:59:59Z`), now);
+  // A day still to come is left as it is asked.
+  return end < Date.parse(`${q.until}T00:00:00Z`) ? q : { ...q, until: new Date(end).toISOString() };
+}
+
 export async function get(path: string, query: Record<string, string>, mainToken: string): Promise<unknown> {
-  const { q, token } = routeQuery(query, mainToken);
+  const { q, token } = routeQuery(wholeLastDay(path, query), mainToken);
   // Every Web Analytics query is counted against the shared hourly budget and refused while a 429 window is open
   // (lib/analytics/vercel-budget.ts). An extra team (On Devil) has its own token and its own limit: not counted.
   const counted = isAnalyticsPath(path) && token === mainToken;
