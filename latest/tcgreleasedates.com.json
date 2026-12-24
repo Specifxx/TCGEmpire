@@ -1,6 +1,6 @@
 {
   "origin": "https://tcgreleasedates.com",
-  "at": "2026-12-23T08:39:44.599Z",
+  "at": "2026-12-24T22:07:13.279Z",
   "home": {
     "status": 200,
     "final": "https://tcgreleasedates.com/",
@@ -31,7 +31,7 @@
     "status": 200,
     "type": "text/plain; charset=utf-8",
     "kb": 6,
-    "links": 51
+    "links": 52
   },
   "llmsFull": 404,
   "alias": {
@@ -49,35 +49,35 @@
     "vsPages": 2
   },
   "sitemap": {
-    "urls": 218,
+    "urls": 156,
     "files": 1,
     "status": {},
     "groups": {
-      "/magic-the-gathering": 32,
-      "/pokemon": 16,
-      "/one-piece": 14,
       "/weiss-schwarz": 12,
       "/yugioh": 11,
-      "/riftbound": 11,
-      "/flesh-and-blood": 10,
       "/cardfight-vanguard": 10,
       "/grand-archive": 10,
       "/digimon-card-game": 9,
       "/union-arena": 8,
-      "/cyberpunk-tcg": 7,
+      "/magic-the-gathering": 7,
+      "/one-piece": 7,
+      "/flesh-and-blood": 7,
       "/palworld": 7,
+      "/gundam-card-game": 6,
       "/dragon-ball-super-fusion-world": 6,
-      "/star-wars-unlimited": 6,
       "/hololive": 6,
       "/godzilla-card-game": 6,
-      "/disney-lorcana": 5,
-      "/gundam-card-game": 5,
       "/calendar": 5,
+      "/riftbound": 4,
+      "/star-wars-unlimited": 4,
+      "/cyberpunk-tcg": 4,
       "/final-fantasy-tcg": 4,
+      "/pokemon": 3,
       "/sorcery-contested-realm": 3,
       "/dragon-ball-super-masters": 3,
       "/shadowverse-evolve": 3,
       "/universus": 3,
+      "/disney-lorcana": 2,
       "/cookierun-braverse": 2,
       "/": 1,
       "/about": 1,
@@ -97,12 +97,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "TCG release dates and pre-order prices",
-      "kb": 269,
+      "kb": 272,
       "mainStartsAtKb": 5,
-      "textChars": 15337,
+      "textChars": 15494,
       "priceInHtml": true,
       "answer": " 29 January 2027 from $60.00 no price yet from $87.95 no price yet no price yet no price yet Into the Inkdark Lorcana ",
-      "answerAge": -37,
+      "answerAge": -35,
       "ldTypes": [
         "WebSite",
         "Organization"
@@ -140,496 +140,6 @@
       }
     },
     {
-      "url": "https://tcgreleasedates.com/magic-the-gathering",
-      "final": "https://tcgreleasedates.com/magic-the-gathering",
-      "title": "Magic: The Gathering Release Dates and Pre-Orders | TCG Release Dates",
-      "description": "The next Magic: The Gathering release is Commander: Nauctis: The Sunken Realm on 5 February 2027. Every upcoming Magic set, with the cheapest store to pre-order each one.",
-      "canonical": "https://tcgreleasedates.com/magic-the-gathering",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Magic: The Gathering release dates and pre-orders",
-      "kb": 33,
-      "mainStartsAtKb": 5,
-      "textChars": 1127,
-      "priceInHtml": true,
-      "answer": " 10 products from $160.00 no price yet no price yet no price yet no price yet no price yet Case 5 Feb 2027 Nauctis: The Sunken Realm in 44 days ",
-      "answerAge": -44,
-      "ldTypes": [
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 0,
-        "tagged": 0,
-        "ebay": [
-          0,
-          0
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Release Dates",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://tcgreleasedates.com/magic-the-gathering/star-trek/star-trek-play-booster-display-case",
-      "final": "https://tcgreleasedates.com/magic-the-gathering/star-trek/star-trek-play-booster-display-case",
-      "title": "Star Trek - Play Booster Display Case: Cheapest Price in Stock | TCG Release Dates",
-      "description": "Star Trek - Play Booster Display Case released on 13 November 2026. From $580.00 in the US across 4 sellers. Compare every store, cheapest first.",
-      "canonical": "https://tcgreleasedates.com/magic-the-gathering/star-trek/star-trek-play-booster-display-case",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Star Trek - Play Booster Display Case: cheapest price in stock",
-      "kb": 58,
-      "mainStartsAtKb": 4,
-      "textChars": 3146,
-      "priceInHtml": true,
-      "answer": " Cheapest in-stock price for Star Trek - Play Booster Display Case in the United States (checked 23 December 2026): $580.00 at TCGplayer, 4 sellers in stock.",
-      "answerAge": 0,
-      "ldTypes": [
-        "Product",
-        "AggregateOffer",
-        "BreadcrumbList",
-        "ListItem",
-        "FAQPage",
-        "Question",
-        "Answer"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 5,
-        "tagged": 5,
-        "ebay": [
-          4,
-          4
-        ],
-        "tcgplayer": [
-          1,
-          1
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 3,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Release Dates",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": true
-      }
-    },
-    {
-      "url": "https://tcgreleasedates.com/magic-the-gathering/nauctis-the-sunken-realm/nauctis-the-sunken-realm-collector-booster-display-case",
-      "final": "https://tcgreleasedates.com/magic-the-gathering/nauctis-the-sunken-realm/nauctis-the-sunken-realm-collector-booster-display-case",
-      "title": "Nauctis: The Sunken Realm - Collector Booster Display Case Pre-Order: Cheapest Price Now | TCG Release Dates",
-      "description": "Nauctis: The Sunken Realm - Collector Booster Display Case releases on 5 February 2027. From $2,399.95 in the US across 3 sellers. Compare every store taking pre-orders, cheapest first.",
-      "canonical": "https://tcgreleasedates.com/magic-the-gathering/nauctis-the-sunken-realm/nauctis-the-sunken-realm-collector-booster-display-case",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Nauctis: The Sunken Realm - Collector Booster Display Case pre-order: cheapest price",
-      "kb": 53,
-      "mainStartsAtKb": 5,
-      "textChars": 3047,
-      "priceInHtml": true,
-      "answer": " Cheapest pre-order price for Nauctis: The Sunken Realm - Collector Booster Display Case in the United States (checked 23 December 2026): $2,399.95 at Lazarus Games, 3 sellers taking pre-orders.",
-      "answerAge": 0,
-      "ldTypes": [
-        "Product",
-        "AggregateOffer",
-        "BreadcrumbList",
-        "ListItem",
-        "FAQPage",
-        "Question",
-        "Answer"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [
-        "Product without image"
-      ],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 5,
-        "tagged": 5,
-        "ebay": [
-          4,
-          4
-        ],
-        "tcgplayer": [
-          1,
-          1
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 3,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Release Dates",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": true
-      }
-    },
-    {
-      "url": "https://tcgreleasedates.com/pokemon",
-      "final": "https://tcgreleasedates.com/pokemon",
-      "title": "Pokémon Release Dates and Pre-Orders | TCG Release Dates",
-      "description": "The next Pokémon release is ME07: Flowing Fists on 6 February 2027. Every upcoming Pokémon set, with the cheapest store to pre-order each one.",
-      "canonical": "https://tcgreleasedates.com/pokemon",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Pokémon release dates and pre-orders",
-      "kb": 22,
-      "mainStartsAtKb": 4,
-      "textChars": 494,
-      "priceInHtml": true,
-      "answer": " 10 products from $159.95 from £200.00 from $199.99 from $299.00 from €184.99 from $300.00 Booster Box Recently released 6 Nov 2026 ME06: Delta Reign out 47 days ago ",
-      "answerAge": -45,
-      "ldTypes": [
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 0,
-        "tagged": 0,
-        "ebay": [
-          0,
-          0
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Release Dates",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://tcgreleasedates.com/pokemon/me06-delta-reign/delta-reign-booster-bundle-case",
-      "final": "https://tcgreleasedates.com/pokemon/me06-delta-reign/delta-reign-booster-bundle-case",
-      "title": "Delta Reign Booster Bundle Case: Cheapest Price in Stock | TCG Release Dates",
-      "description": "Delta Reign Booster Bundle Case released on 6 November 2026. From $728.90 in the US across 5 sellers. Compare every store, cheapest first.",
-      "canonical": "https://tcgreleasedates.com/pokemon/me06-delta-reign/delta-reign-booster-bundle-case",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Delta Reign Booster Bundle Case: cheapest price in stock",
-      "kb": 53,
-      "mainStartsAtKb": 4,
-      "textChars": 2842,
-      "priceInHtml": true,
-      "answer": " Cheapest in-stock price for Delta Reign Booster Bundle Case in the United States (checked 23 December 2026): $728.90 at TCGplayer, 5 sellers in stock.",
-      "answerAge": 0,
-      "ldTypes": [
-        "Product",
-        "AggregateOffer",
-        "BreadcrumbList",
-        "ListItem",
-        "FAQPage",
-        "Question",
-        "Answer"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 5,
-        "tagged": 5,
-        "ebay": [
-          4,
-          4
-        ],
-        "tcgplayer": [
-          1,
-          1
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 3,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Release Dates",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": true
-      }
-    },
-    {
-      "url": "https://tcgreleasedates.com/pokemon/me07-flowing-fists/flowing-fists-booster-box",
-      "final": "https://tcgreleasedates.com/pokemon/me07-flowing-fists/flowing-fists-booster-box",
-      "title": "Flowing Fists Booster Box Pre-Order: Cheapest Price Now | TCG Release Dates",
-      "description": "Flowing Fists Booster Box releases on 6 February 2027. From $159.95 in the US across 16 sellers. Compare every store taking pre-orders, cheapest first.",
-      "canonical": "https://tcgreleasedates.com/pokemon/me07-flowing-fists/flowing-fists-booster-box",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Flowing Fists Booster Box pre-order: cheapest price",
-      "kb": 105,
-      "mainStartsAtKb": 4,
-      "textChars": 4383,
-      "priceInHtml": true,
-      "answer": " Cheapest pre-order price for Flowing Fists Booster Box in the United States (checked 23 December 2026): $159.95 at Galactic Toys & Collectibles, 16 sellers taking pre-orders.",
-      "answerAge": 0,
-      "ldTypes": [
-        "Product",
-        "AggregateOffer",
-        "BreadcrumbList",
-        "ListItem",
-        "FAQPage",
-        "Question",
-        "Answer"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 5,
-        "tagged": 5,
-        "ebay": [
-          4,
-          4
-        ],
-        "tcgplayer": [
-          1,
-          1
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 3,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Release Dates",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": true
-      }
-    },
-    {
-      "url": "https://tcgreleasedates.com/one-piece",
-      "final": "https://tcgreleasedates.com/one-piece",
-      "title": "One Piece Card Game Release Dates and Pre-Orders | TCG Release Dates",
-      "description": "The next One Piece Card Game release is EB06: Extra Booster East Blue on 29 January 2027. Every upcoming One Piece set, with the cheapest store to pre-order each one.",
-      "canonical": "https://tcgreleasedates.com/one-piece",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "One Piece Card Game release dates and pre-orders",
-      "kb": 33,
-      "mainStartsAtKb": 4,
-      "textChars": 1230,
-      "priceInHtml": true,
-      "answer": " 2 products from $229.99 from £298.98 from $279.95 from $379.00 from €180.00 no price yet Booster Box 5 Mar 2027 OP19: Come In, World in 72 days ",
-      "answerAge": -37,
-      "ldTypes": [
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 0,
-        "tagged": 0,
-        "ebay": [
-          0,
-          0
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Release Dates",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://tcgreleasedates.com/one-piece/op18-the-dominance-of-god",
-      "final": "https://tcgreleasedates.com/one-piece/op18-the-dominance-of-god",
-      "title": "OP18: The Dominance of God Release Date and Where to Buy (One Piece) | TCG Release Dates",
-      "description": "One Piece Card Game OP18: The Dominance of God released on 20 November 2026. Compare prices for the booster box and 7 products from 163 sellers.",
-      "canonical": "https://tcgreleasedates.com/one-piece/op18-the-dominance-of-god",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "OP18: The Dominance of God release date and where to buy",
-      "kb": 221,
-      "mainStartsAtKb": 5,
-      "textChars": 8855,
-      "priceInHtml": true,
-      "answer": "Release date 20 November 2026 Released 33 days ago Booster Box from $149.99 from £119.00 from $229.99 from $299.99 from €129.50 no price yet Sellers 163 Share release The release date is the one TCGplayer lists for this ",
-      "answerAge": 33,
-      "ldTypes": [
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 35,
-        "tagged": 35,
-        "ebay": [
-          28,
-          28
-        ],
-        "tcgplayer": [
-          7,
-          7
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 3,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Release Dates",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://tcgreleasedates.com/one-piece/st-37-starter-deck-37-the-desert-princess-and-the-pirates",
-      "final": "https://tcgreleasedates.com/one-piece/st-37-starter-deck-37-the-desert-princess-and-the-pirates",
-      "title": "ST-37: Starter Deck 37 The Desert Princess and the Pirates Release Date and Where to Buy (One Piece) | TCG Release Dates",
-      "description": "One Piece Card Game ST-37: Starter Deck 37 The Desert Princess and the Pirates released on 18 December 2026. Compare prices for the deck display and 2 products from 71 sellers.",
-      "canonical": "https://tcgreleasedates.com/one-piece/st-37-starter-deck-37-the-desert-princess-and-the-pirates",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "ST-37: Starter Deck 37 The Desert Princess and the Pirates release date and where to buy",
-      "kb": 114,
-      "mainStartsAtKb": 5,
-      "textChars": 4446,
-      "priceInHtml": true,
-      "answer": "Release date 18 December 2026 Released 5 days ago Deck Display from $89.76 no price yet no price yet no price yet no price yet no price yet Sellers 71 Share release The release date is the one TCGplayer lists for this se",
-      "answerAge": 5,
-      "ldTypes": [
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 10,
-        "tagged": 10,
-        "ebay": [
-          8,
-          8
-        ],
-        "tcgplayer": [
-          2,
-          2
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 3,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Release Dates",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
       "url": "https://tcgreleasedates.com/weiss-schwarz",
       "final": "https://tcgreleasedates.com/weiss-schwarz",
       "title": "Weiß Schwarz Release Dates and Pre-Orders | TCG Release Dates",
@@ -641,10 +151,10 @@
       "h1Text": "Weiß Schwarz release dates and pre-orders",
       "kb": 28,
       "mainStartsAtKb": 4,
-      "textChars": 889,
+      "textChars": 892,
       "priceInHtml": true,
-      "answer": " 2 products from $40.99 from £34.95 no price yet no price yet no price yet no price yet Booster Box Recently released 23 Dec 2026 Persona 30th Anniversary out today ",
-      "answerAge": -51,
+      "answer": " 2 products from $40.99 from £34.95 no price yet no price yet no price yet no price yet Booster Box Recently released 23 Dec 2026 Persona 30th Anniversary out 1 day ago ",
+      "answerAge": -49,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -695,8 +205,8 @@
       "mainStartsAtKb": 5,
       "textChars": 4300,
       "priceInHtml": true,
-      "answer": "Release date 4 December 2026 Released 19 days ago Booster Box from $21.50 from £44.95 from $69.99 from $80.00 from €39.90 no price yet Sellers 18 Share release The release date is the one TCGplayer lists for this set.",
-      "answerAge": 19,
+      "answer": "Release date 4 December 2026 Released 20 days ago Booster Box from $21.50 from £44.95 from $69.99 from $80.00 from €39.90 no price yet Sellers 18 Share release The release date is the one TCGplayer lists for this set.",
+      "answerAge": 21,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -737,18 +247,18 @@
       "url": "https://tcgreleasedates.com/weiss-schwarz/persona-30th-anniversary/persona-30th-anniversary-booster-box",
       "final": "https://tcgreleasedates.com/weiss-schwarz/persona-30th-anniversary/persona-30th-anniversary-booster-box",
       "title": "Persona 30th Anniversary Booster Box: Cheapest Price in Stock | TCG Release Dates",
-      "description": "Persona 30th Anniversary Booster Box released on 23 December 2026. From $44.99 in the US across 5 sellers. Compare every store, cheapest first.",
+      "description": "Persona 30th Anniversary Booster Box released on 23 December 2026. From $42.95 in the US across 8 sellers. Compare every store, cheapest first.",
       "canonical": "https://tcgreleasedates.com/weiss-schwarz/persona-30th-anniversary/persona-30th-anniversary-booster-box",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Persona 30th Anniversary Booster Box: cheapest price in stock",
-      "kb": 46,
+      "kb": 51,
       "mainStartsAtKb": 4,
-      "textChars": 2258,
+      "textChars": 2370,
       "priceInHtml": true,
-      "answer": " Cheapest in-stock price for Persona 30th Anniversary Booster Box in the United States (checked 23 December 2026): $44.99 at Double Infinity Gaming, 5 sellers in stock.",
-      "answerAge": 0,
+      "answer": " Cheapest in-stock price for Persona 30th Anniversary Booster Box in the United States (checked 24 December 2026): $42.95 at Realgoodeal, 8 sellers in stock.",
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "AggregateOffer",
@@ -804,8 +314,8 @@
       "mainStartsAtKb": 4,
       "textChars": 1008,
       "priceInHtml": true,
-      "answer": " 2 products from $60.00 no price yet from $87.95 no price yet no price yet no price yet Booster Box 26 Feb 2027 Structure Deck: HERO Force (All Foil Edition) in 65 days ",
-      "answerAge": -37,
+      "answer": " 2 products from $60.00 no price yet from $87.95 no price yet no price yet no price yet Booster Box 26 Feb 2027 Structure Deck: HERO Force (All Foil Edition) in 64 days ",
+      "answerAge": -35,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -846,18 +356,18 @@
       "url": "https://tcgreleasedates.com/yugioh/magnificent-maestros/magnificent-maestros-display",
       "final": "https://tcgreleasedates.com/yugioh/magnificent-maestros/magnificent-maestros-display",
       "title": "Magnificent Maestros Display: Cheapest Price in Stock | TCG Release Dates",
-      "description": "Magnificent Maestros Display released on 13 November 2026. From $142.05 in the US across 16 sellers. Compare every store, cheapest first.",
+      "description": "Magnificent Maestros Display released on 13 November 2026. From $142.05 in the US across 17 sellers. Compare every store, cheapest first.",
       "canonical": "https://tcgreleasedates.com/yugioh/magnificent-maestros/magnificent-maestros-display",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Magnificent Maestros Display: cheapest price in stock",
-      "kb": 73,
+      "kb": 74,
       "mainStartsAtKb": 4,
-      "textChars": 3269,
+      "textChars": 3307,
       "priceInHtml": true,
-      "answer": " Cheapest in-stock price for Magnificent Maestros Display in the United States (checked 23 December 2026): $142.05 at TCGplayer, 16 sellers in stock.",
-      "answerAge": 0,
+      "answer": " Cheapest in-stock price for Magnificent Maestros Display in the United States (checked 24 December 2026): $142.05 at TCGplayer, 17 sellers in stock.",
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "AggregateOffer",
@@ -903,18 +413,18 @@
       "url": "https://tcgreleasedates.com/yugioh/immortal-phoenix",
       "final": "https://tcgreleasedates.com/yugioh/immortal-phoenix",
       "title": "Immortal Phoenix Release Date and Pre-Order Prices (Yu-Gi-Oh!) | TCG Release Dates",
-      "description": "Yu-Gi-Oh! Immortal Phoenix releases on 29 January 2027. Compare pre-order prices for the booster box and 2 products from 8 sellers.",
+      "description": "Yu-Gi-Oh! Immortal Phoenix releases on 29 January 2027. Compare pre-order prices for the booster box and 2 products from 9 sellers.",
       "canonical": "https://tcgreleasedates.com/yugioh/immortal-phoenix",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Immortal Phoenix release date and pre-order prices",
-      "kb": 48,
+      "kb": 49,
       "mainStartsAtKb": 5,
-      "textChars": 2428,
+      "textChars": 2462,
       "priceInHtml": true,
-      "answer": "Release date 29 January 2027 Days to go 37 Booster Box from $60.00 no price yet from $87.95 no price yet no price yet no price yet Sellers 8 Add to calendar (.ics) Share release The release date is the one TCGplayer list",
-      "answerAge": -37,
+      "answer": "Release date 29 January 2027 Days to go 36 Booster Box from $60.00 no price yet from $87.95 no price yet no price yet no price yet Sellers 9 Add to calendar (.ics) Share release The release date is the one TCGplayer list",
+      "answerAge": -35,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -952,323 +462,6 @@
       }
     },
     {
-      "url": "https://tcgreleasedates.com/riftbound",
-      "final": "https://tcgreleasedates.com/riftbound",
-      "title": "Riftbound Release Dates and Pre-Orders | TCG Release Dates",
-      "description": "The next Riftbound release is Legacy on 29 January 2027. Every upcoming Riftbound set, with the cheapest store to pre-order each one.",
-      "canonical": "https://tcgreleasedates.com/riftbound",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Riftbound release dates and pre-orders",
-      "kb": 25,
-      "mainStartsAtKb": 4,
-      "textChars": 726,
-      "priceInHtml": true,
-      "answer": " 9 products from $128.50 from £104.95 from $169.95 from $200.00 from €119.00 from $180.00 Booster Box Recently released 4 Dec 2026 Gift of the Rift Bundle out 19 days ago ",
-      "answerAge": -37,
-      "ldTypes": [
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 0,
-        "tagged": 0,
-        "ebay": [
-          0,
-          0
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Release Dates",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://tcgreleasedates.com/riftbound/riftbound-bundles/riftbound-worlds-bundle-2025",
-      "final": "https://tcgreleasedates.com/riftbound/riftbound-bundles/riftbound-worlds-bundle-2025",
-      "title": "Riftbound: Worlds Bundle 2025: Cheapest Price in Stock | TCG Release Dates",
-      "description": "Riftbound: Worlds Bundle 2025 released on 1 December 2026. From $597.00 in the US across 3 sellers. Compare every store, cheapest first.",
-      "canonical": "https://tcgreleasedates.com/riftbound/riftbound-bundles/riftbound-worlds-bundle-2025",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Riftbound: Worlds Bundle 2025: cheapest price in stock",
-      "kb": 40,
-      "mainStartsAtKb": 4,
-      "textChars": 2129,
-      "priceInHtml": true,
-      "answer": " Cheapest in-stock price for Riftbound: Worlds Bundle 2025 in the United States (checked 23 December 2026): $597.00 at TCGplayer, 3 sellers in stock.",
-      "answerAge": 0,
-      "ldTypes": [
-        "Product",
-        "AggregateOffer",
-        "BreadcrumbList",
-        "ListItem",
-        "FAQPage",
-        "Question",
-        "Answer"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 5,
-        "tagged": 5,
-        "ebay": [
-          4,
-          4
-        ],
-        "tcgplayer": [
-          1,
-          1
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 3,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Release Dates",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": true
-      }
-    },
-    {
-      "url": "https://tcgreleasedates.com/riftbound/legacy",
-      "final": "https://tcgreleasedates.com/riftbound/legacy",
-      "title": "Legacy Release Date and Pre-Order Prices (Riftbound) | TCG Release Dates",
-      "description": "Riftbound Legacy releases on 29 January 2027. Compare pre-order prices for the booster box and 9 products from 71 sellers.",
-      "canonical": "https://tcgreleasedates.com/riftbound/legacy",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Legacy release date and pre-order prices",
-      "kb": 216,
-      "mainStartsAtKb": 4,
-      "textChars": 9042,
-      "priceInHtml": true,
-      "answer": "Release date 29 January 2027 Days to go 37 Booster Box from $128.50 from £104.95 from $169.95 from $200.00 from €119.00 from $180.00 Sellers 71 Add to calendar (.ics) Share release The release date is the one TCGplayer l",
-      "answerAge": -37,
-      "ldTypes": [
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 42,
-        "tagged": 42,
-        "ebay": [
-          36,
-          36
-        ],
-        "tcgplayer": [
-          6,
-          6
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 3,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Release Dates",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://tcgreleasedates.com/flesh-and-blood",
-      "final": "https://tcgreleasedates.com/flesh-and-blood",
-      "title": "Flesh and Blood Release Dates and Pre-Orders | TCG Release Dates",
-      "description": "The next Flesh and Blood release is Armory Deck: Min on 5 February 2027. Every upcoming Flesh and Blood set, with the cheapest store to pre-order each one.",
-      "canonical": "https://tcgreleasedates.com/flesh-and-blood",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Flesh and Blood release dates and pre-orders",
-      "kb": 32,
-      "mainStartsAtKb": 4,
-      "textChars": 1092,
-      "priceInHtml": true,
-      "answer": " 1 product from $29.99 from £39.95 from $34.99 from $55.00 from €31.25 no price yet Starter Deck 5 Feb 2027 Silver Age: Outbreak in 44 days ",
-      "answerAge": -44,
-      "ldTypes": [
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 0,
-        "tagged": 0,
-        "ebay": [
-          0,
-          0
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Release Dates",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://tcgreleasedates.com/flesh-and-blood/armory-deck-dr-mortimer",
-      "final": "https://tcgreleasedates.com/flesh-and-blood/armory-deck-dr-mortimer",
-      "title": "Armory Deck: Dr. Mortimer Release Date and Where to Buy (Flesh and Blood) | TCG Release Dates",
-      "description": "Flesh and Blood Armory Deck: Dr. Mortimer released on 13 November 2026. Compare prices for the starter deck and 1 product from 49 sellers.",
-      "canonical": "https://tcgreleasedates.com/flesh-and-blood/armory-deck-dr-mortimer",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Armory Deck: Dr. Mortimer release date and where to buy",
-      "kb": 80,
-      "mainStartsAtKb": 5,
-      "textChars": 3094,
-      "priceInHtml": true,
-      "answer": "Release date 13 November 2026 Released 40 days ago Starter Deck from $29.99 from £29.95 from $27.99 from $52.95 from €25.00 from $50.00 Sellers 49 Share release The release date is the one TCGplayer lists for this set.",
-      "answerAge": 40,
-      "ldTypes": [
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 5,
-        "tagged": 5,
-        "ebay": [
-          4,
-          4
-        ],
-        "tcgplayer": [
-          1,
-          1
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 3,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Release Dates",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://tcgreleasedates.com/flesh-and-blood/armory-deck-min",
-      "final": "https://tcgreleasedates.com/flesh-and-blood/armory-deck-min",
-      "title": "Armory Deck: Min Release Date and Pre-Order Prices (Flesh and Blood) | TCG Release Dates",
-      "description": "Flesh and Blood Armory Deck: Min releases on 5 February 2027. Compare pre-order prices for the starter deck and 1 product from 20 sellers.",
-      "canonical": "https://tcgreleasedates.com/flesh-and-blood/armory-deck-min",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Armory Deck: Min release date and pre-order prices",
-      "kb": 51,
-      "mainStartsAtKb": 5,
-      "textChars": 2109,
-      "priceInHtml": true,
-      "answer": "Release date 5 February 2027 Days to go 44 Starter Deck from $29.99 from £39.95 from $34.99 from $55.00 from €31.25 no price yet Sellers 20 Add to calendar (.ics) Share release The release date is the one TCGplayer lists",
-      "answerAge": -44,
-      "ldTypes": [
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 5,
-        "tagged": 5,
-        "ebay": [
-          4,
-          4
-        ],
-        "tcgplayer": [
-          1,
-          1
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 3,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "TCG Release Dates",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
       "url": "https://tcgreleasedates.com/cardfight-vanguard",
       "final": "https://tcgreleasedates.com/cardfight-vanguard",
       "title": "Cardfight!! Vanguard Release Dates and Pre-Orders | TCG Release Dates",
@@ -1282,8 +475,8 @@
       "mainStartsAtKb": 4,
       "textChars": 826,
       "priceInHtml": true,
-      "answer": " 3 products from $45.00 no price yet no price yet no price yet no price yet no price yet Booster Box 20 Nov 2026 DZ-TB03: Future Card Buddyfight - Disaster Force out 33 days ago ",
-      "answerAge": 12,
+      "answer": " 3 products from $45.00 no price yet no price yet no price yet no price yet no price yet Booster Box 20 Nov 2026 DZ-TB03: Future Card Buddyfight - Disaster Force out 34 days ago ",
+      "answerAge": 14,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -1334,8 +527,8 @@
       "mainStartsAtKb": 5,
       "textChars": 3332,
       "priceInHtml": true,
-      "answer": "Release date 20 November 2026 Released 33 days ago Booster Box from $38.29 no price yet no price yet no price yet no price yet no price yet Sellers 15 Share release The release date is the one TCGplayer lists for this se",
-      "answerAge": 33,
+      "answer": "Release date 20 November 2026 Released 34 days ago Booster Box from $37.99 no price yet no price yet no price yet no price yet no price yet Sellers 15 Share release The release date is the one TCGplayer lists for this se",
+      "answerAge": 35,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -1386,8 +579,8 @@
       "mainStartsAtKb": 5,
       "textChars": 3161,
       "priceInHtml": true,
-      "answer": "Release date 20 November 2026 Released 33 days ago Booster Box from $22.53 no price yet from $69.00 no price yet no price yet no price yet Sellers 7 Share release The release date is the one TCGplayer lists for this set.",
-      "answerAge": 33,
+      "answer": "Release date 20 November 2026 Released 34 days ago Booster Box from $20.28 no price yet from $69.00 no price yet no price yet no price yet Sellers 7 Share release The release date is the one TCGplayer lists for this set.",
+      "answerAge": 35,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -1423,6 +616,796 @@
         "dataset": false,
         "answerNamesStore": false
       }
+    },
+    {
+      "url": "https://tcgreleasedates.com/grand-archive",
+      "final": "https://tcgreleasedates.com/grand-archive",
+      "title": "Grand Archive Release Dates and Pre-Orders | TCG Release Dates",
+      "description": "Upcoming and recent Grand Archive releases, with the cheapest store to buy each one.",
+      "canonical": "https://tcgreleasedates.com/grand-archive",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Grand Archive release dates and pre-orders",
+      "kb": 29,
+      "mainStartsAtKb": 4,
+      "textChars": 1020,
+      "priceInHtml": true,
+      "answer": " 1 product from $34.99 no price yet from $37.95 from $58.00 no price yet no price yet Deck 11 Dec 2026 Pantheon Deck Casella, Sky’s Cantatrice out 13 days ago ",
+      "answerAge": 14,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgreleasedates.com/grand-archive/asphodel-cantabile/asphodel-cantabile-1st-edition-booster-box-case",
+      "final": "https://tcgreleasedates.com/grand-archive/asphodel-cantabile/asphodel-cantabile-1st-edition-booster-box-case",
+      "title": ".asphodel/cantabile 1st Edition Booster Box Case: Cheapest Price in Stock | TCG Release Dates",
+      "description": ".asphodel/cantabile 1st Edition Booster Box Case released on 11 December 2026. From $427.93 in the US across 3 sellers. Compare every store, cheapest first.",
+      "canonical": "https://tcgreleasedates.com/grand-archive/asphodel-cantabile/asphodel-cantabile-1st-edition-booster-box-case",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": ".asphodel/cantabile 1st Edition Booster Box Case: cheapest price in stock",
+      "kb": 41,
+      "mainStartsAtKb": 4,
+      "textChars": 2197,
+      "priceInHtml": true,
+      "answer": " Cheapest in-stock price for .asphodel/cantabile 1st Edition Booster Box Case in the United States (checked 24 December 2026): $427.93 at TCGplayer, 3 sellers in stock.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          1,
+          1
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://tcgreleasedates.com/grand-archive/casella-re-collection-skys-cantatrice",
+      "final": "https://tcgreleasedates.com/grand-archive/casella-re-collection-skys-cantatrice",
+      "title": "Casella Re:Collection, Sky's Cantatrice Release Date and Where to Buy (Grand Archive) | TCG Release Dates",
+      "description": "Grand Archive Casella Re:Collection, Sky's Cantatrice released on 11 December 2026. Compare prices for the collection and 1 product from 19 sellers.",
+      "canonical": "https://tcgreleasedates.com/grand-archive/casella-re-collection-skys-cantatrice",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Casella Re:Collection, Sky's Cantatrice release date and where to buy",
+      "kb": 46,
+      "mainStartsAtKb": 5,
+      "textChars": 1975,
+      "priceInHtml": true,
+      "answer": "Release date 11 December 2026 Released 13 days ago Collection from $43.99 from £39.95 from $64.95 from $79.95 from €59.99 no price yet Sellers 19 Share release The release date is the one TCGplayer lists for this set.",
+      "answerAge": 14,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          1,
+          1
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgreleasedates.com/digimon-card-game",
+      "final": "https://tcgreleasedates.com/digimon-card-game",
+      "title": "Digimon Card Game Release Dates and Pre-Orders | TCG Release Dates",
+      "description": "The next Digimon Card Game release is Malevolent VII on 22 January 2027. Every upcoming Digimon set, with the cheapest store to pre-order each one.",
+      "canonical": "https://tcgreleasedates.com/digimon-card-game",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Digimon Card Game release dates and pre-orders",
+      "kb": 31,
+      "mainStartsAtKb": 4,
+      "textChars": 984,
+      "priceInHtml": true,
+      "answer": " 2 products from $119.99 from £86.95 from $149.95 no price yet from €120.00 no price yet Booster Box Recently released 11 Dec 2026 Ignition of X out 13 days ago ",
+      "answerAge": -28,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgreleasedates.com/digimon-card-game/starter-deck-26-yukinamon",
+      "final": "https://tcgreleasedates.com/digimon-card-game/starter-deck-26-yukinamon",
+      "title": "Starter Deck 26: Yukinamon Release Date and Where to Buy (Digimon) | TCG Release Dates",
+      "description": "Digimon Card Game Starter Deck 26: Yukinamon released on 4 December 2026. Compare prices for the deck display and 2 products from 71 sellers.",
+      "canonical": "https://tcgreleasedates.com/digimon-card-game/starter-deck-26-yukinamon",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Starter Deck 26: Yukinamon release date and where to buy",
+      "kb": 114,
+      "mainStartsAtKb": 5,
+      "textChars": 4508,
+      "priceInHtml": true,
+      "answer": "Release date 4 December 2026 Released 20 days ago Deck Display from $50.00 no price yet no price yet from $240.00 no price yet no price yet Sellers 71 Share release The release date is the one TCGplayer lists for this se",
+      "answerAge": 21,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 10,
+        "tagged": 10,
+        "ebay": [
+          8,
+          8
+        ],
+        "tcgplayer": [
+          2,
+          2
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgreleasedates.com/digimon-card-game/ignition-of-x/ignition-of-x-booster-box",
+      "final": "https://tcgreleasedates.com/digimon-card-game/ignition-of-x/ignition-of-x-booster-box",
+      "title": "Ignition of X Booster Box: Cheapest Price in Stock | TCG Release Dates",
+      "description": "Ignition of X Booster Box released on 11 December 2026. From $55.00 in the US across 19 sellers. Compare every store, cheapest first.",
+      "canonical": "https://tcgreleasedates.com/digimon-card-game/ignition-of-x/ignition-of-x-booster-box",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Ignition of X Booster Box: cheapest price in stock",
+      "kb": 82,
+      "mainStartsAtKb": 4,
+      "textChars": 3341,
+      "priceInHtml": true,
+      "answer": " Cheapest in-stock price for Ignition of X Booster Box in the United States (checked 24 December 2026): $55.00 at TCGplayer, 19 sellers in stock.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          1,
+          1
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://tcgreleasedates.com/union-arena",
+      "final": "https://tcgreleasedates.com/union-arena",
+      "title": "Union Arena Release Dates and Pre-Orders | TCG Release Dates",
+      "description": "The next Union Arena release is UE26BT: GURREN LAGANN on 22 January 2027. Every upcoming Union Arena set, with the cheapest store to pre-order each one.",
+      "canonical": "https://tcgreleasedates.com/union-arena",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Union Arena release dates and pre-orders",
+      "kb": 37,
+      "mainStartsAtKb": 4,
+      "textChars": 1497,
+      "priceInHtml": true,
+      "answer": " 1 product no price yet no price yet from $104.99 no price yet no price yet no price yet Booster Box 5 Feb 2027 UE27ST: Umamusume: Pretty Derby Starter Deck in 43 days ",
+      "answerAge": -28,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgreleasedates.com/union-arena/uex08bt-bleach-thousand-year-blood-war-vol-3",
+      "final": "https://tcgreleasedates.com/union-arena/uex08bt-bleach-thousand-year-blood-war-vol-3",
+      "title": "UEX08BT: BLEACH: Thousand-Year Blood War Vol.3 Release Date and Where to Buy (Union Arena) | TCG Release Dates",
+      "description": "Union Arena UEX08BT: BLEACH: Thousand-Year Blood War Vol.3 released on 13 November 2026. Compare prices for the booster box and 5 products from 8 sellers.",
+      "canonical": "https://tcgreleasedates.com/union-arena/uex08bt-bleach-thousand-year-blood-war-vol-3",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "UEX08BT: BLEACH: Thousand-Year Blood War Vol.3 release date and where to buy",
+      "kb": 85,
+      "mainStartsAtKb": 5,
+      "textChars": 4572,
+      "priceInHtml": true,
+      "answer": "Release date 13 November 2026 Released 41 days ago Booster Box from $100.00 no price yet from $169.99 no price yet no price yet no price yet Sellers 8 Share release The release date is the one TCGplayer lists for this se",
+      "answerAge": 42,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 25,
+        "tagged": 25,
+        "ebay": [
+          20,
+          20
+        ],
+        "tcgplayer": [
+          5,
+          5
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgreleasedates.com/union-arena/ue25bt-my-hero-academia-special-booster",
+      "final": "https://tcgreleasedates.com/union-arena/ue25bt-my-hero-academia-special-booster",
+      "title": "UE25BT: My Hero Academia Special Booster Release Date and Where to Buy (Union Arena) | TCG Release Dates",
+      "description": "Union Arena UE25BT: My Hero Academia Special Booster released on 11 December 2026. Compare prices for the booster box and 3 products from 17 sellers.",
+      "canonical": "https://tcgreleasedates.com/union-arena/ue25bt-my-hero-academia-special-booster",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "UE25BT: My Hero Academia Special Booster release date and where to buy",
+      "kb": 67,
+      "mainStartsAtKb": 5,
+      "textChars": 3378,
+      "priceInHtml": true,
+      "answer": "Release date 11 December 2026 Released 13 days ago Booster Box from $69.52 no price yet from $104.99 no price yet no price yet no price yet Sellers 17 Share release The release date is the one TCGplayer lists for this se",
+      "answerAge": 14,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 15,
+        "tagged": 15,
+        "ebay": [
+          12,
+          12
+        ],
+        "tcgplayer": [
+          3,
+          3
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgreleasedates.com/magic-the-gathering",
+      "final": "https://tcgreleasedates.com/magic-the-gathering",
+      "title": "Magic: The Gathering Release Dates and Pre-Orders | TCG Release Dates",
+      "description": "The next Magic: The Gathering release is Commander: Nauctis: The Sunken Realm on 5 February 2027. Every upcoming Magic set, with the cheapest store to pre-order each one.",
+      "canonical": "https://tcgreleasedates.com/magic-the-gathering",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Magic: The Gathering release dates and pre-orders",
+      "kb": 33,
+      "mainStartsAtKb": 5,
+      "textChars": 1127,
+      "priceInHtml": true,
+      "answer": " 10 products from $160.00 no price yet no price yet no price yet no price yet no price yet Case 5 Feb 2027 Nauctis: The Sunken Realm in 43 days ",
+      "answerAge": -42,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgreleasedates.com/magic-the-gathering/star-trek",
+      "final": "https://tcgreleasedates.com/magic-the-gathering/star-trek",
+      "title": "Star Trek Release Date and Where to Buy (Magic) | TCG Release Dates",
+      "description": "Magic: The Gathering Star Trek released on 13 November 2026. Compare prices for the booster box and 20 products from 504 sellers.",
+      "canonical": "https://tcgreleasedates.com/magic-the-gathering/star-trek",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Star Trek release date and where to buy",
+      "kb": 1151,
+      "mainStartsAtKb": 5,
+      "textChars": 43164,
+      "priceInHtml": true,
+      "answer": "Release date 13 November 2026 Released 41 days ago Booster Box from $104.64 from £119.00 from $145.00 from $198.00 from €107.00 from $189.00 Sellers 504 Share release The release date is the one TCGplayer lists for this ",
+      "answerAge": 42,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 100,
+        "tagged": 100,
+        "ebay": [
+          80,
+          80
+        ],
+        "tcgplayer": [
+          20,
+          20
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgreleasedates.com/magic-the-gathering/nauctis-the-sunken-realm",
+      "final": "https://tcgreleasedates.com/magic-the-gathering/nauctis-the-sunken-realm",
+      "title": "Nauctis: The Sunken Realm Release Date and Pre-Order Prices (Magic) | TCG Release Dates",
+      "description": "Magic: The Gathering Nauctis: The Sunken Realm releases on 5 February 2027. Compare pre-order prices for the booster box and 11 products from 139 sellers.",
+      "canonical": "https://tcgreleasedates.com/magic-the-gathering/nauctis-the-sunken-realm",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Nauctis: The Sunken Realm release date and pre-order prices",
+      "kb": 310,
+      "mainStartsAtKb": 5,
+      "textChars": 13202,
+      "priceInHtml": true,
+      "answer": "Release date 5 February 2027 Days to go 43 Booster Box from $109.95 from £119.95 from $164.38 from $209.00 from €119.90 from $155.00 Sellers 139 Add to calendar (.ics) Share release The release date is the one TCGplayer ",
+      "answerAge": -42,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 55,
+        "tagged": 55,
+        "ebay": [
+          44,
+          44
+        ],
+        "tcgplayer": [
+          11,
+          11
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgreleasedates.com/one-piece",
+      "final": "https://tcgreleasedates.com/one-piece",
+      "title": "One Piece Card Game Release Dates and Pre-Orders | TCG Release Dates",
+      "description": "The next One Piece Card Game release is EB06: Extra Booster East Blue on 29 January 2027. Every upcoming One Piece set, with the cheapest store to pre-order each one.",
+      "canonical": "https://tcgreleasedates.com/one-piece",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "One Piece Card Game release dates and pre-orders",
+      "kb": 33,
+      "mainStartsAtKb": 4,
+      "textChars": 1231,
+      "priceInHtml": true,
+      "answer": " 2 products from $229.99 from £298.98 from $279.95 from $379.00 from €180.00 no price yet Booster Box 5 Mar 2027 OP19: Come In, World in 71 days ",
+      "answerAge": -35,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgreleasedates.com/one-piece/op18-the-dominance-of-god",
+      "final": "https://tcgreleasedates.com/one-piece/op18-the-dominance-of-god",
+      "title": "OP18: The Dominance of God Release Date and Where to Buy (One Piece) | TCG Release Dates",
+      "description": "One Piece Card Game OP18: The Dominance of God released on 20 November 2026. Compare prices for the booster box and 7 products from 166 sellers.",
+      "canonical": "https://tcgreleasedates.com/one-piece/op18-the-dominance-of-god",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "OP18: The Dominance of God release date and where to buy",
+      "kb": 217,
+      "mainStartsAtKb": 5,
+      "textChars": 8715,
+      "priceInHtml": true,
+      "answer": "Release date 20 November 2026 Released 34 days ago Booster Box from $149.99 from £119.00 from $219.99 from $320.00 from €129.90 no price yet Sellers 166 Share release The release date is the one TCGplayer lists for this ",
+      "answerAge": 35,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 35,
+        "tagged": 35,
+        "ebay": [
+          28,
+          28
+        ],
+        "tcgplayer": [
+          7,
+          7
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgreleasedates.com/one-piece/st-38-starter-deck-38-baroque-works",
+      "final": "https://tcgreleasedates.com/one-piece/st-38-starter-deck-38-baroque-works",
+      "title": "ST-38: Starter Deck 38 Baroque Works Release Date and Where to Buy (One Piece) | TCG Release Dates",
+      "description": "One Piece Card Game ST-38: Starter Deck 38 Baroque Works released on 18 December 2026. Compare prices for the deck display and 2 products from 64 sellers.",
+      "canonical": "https://tcgreleasedates.com/one-piece/st-38-starter-deck-38-baroque-works",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "ST-38: Starter Deck 38 Baroque Works release date and where to buy",
+      "kb": 104,
+      "mainStartsAtKb": 5,
+      "textChars": 4059,
+      "priceInHtml": true,
+      "answer": "Release date 18 December 2026 Released 6 days ago Deck Display from $100.00 no price yet no price yet no price yet no price yet no price yet Sellers 64 Share release The release date is the one TCGplayer lists for this s",
+      "answerAge": 7,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 10,
+        "tagged": 10,
+        "ebay": [
+          8,
+          8
+        ],
+        "tcgplayer": [
+          2,
+          2
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Release Dates",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
     }
   ],
   "dupTitles": [],
@@ -1433,12 +1416,11 @@
     ],
     "sameAs": false
   },
-  "score": 79,
+  "score": 86,
   "notes": [
     "home schema has no sameAs",
-    "17 of 24 pages carry no Product/ItemList/Article/FAQ schema",
-    "schema problems: Product without image",
-    "7 pages show an answer date older than 3 days"
+    "20 of 24 pages carry no Product/ItemList/Article/FAQ schema",
+    "12 pages show an answer date older than 3 days"
   ],
   "geoScore": 80,
   "geoNotes": [
@@ -1447,8 +1429,8 @@
     "no open data (/prices.json or Dataset schema)"
   ],
   "agentLinks": {
-    "total": 197,
-    "tagged": 197,
+    "total": 340,
+    "tagged": 340,
     "pct": 100
   }
 }

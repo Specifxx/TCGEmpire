@@ -1,0 +1,1395 @@
+{
+  "origin": "https://brickcompare.app",
+  "at": "2026-12-24T22:06:47.342Z",
+  "home": {
+    "status": 200,
+    "final": "https://brickcompare.app/",
+    "chain": []
+  },
+  "robots": {
+    "status": 200,
+    "sitemaps": [
+      "https://brickcompare.app/sitemap.xml"
+    ]
+  },
+  "reach": {
+    "browser": 200,
+    "GPTBot": 200,
+    "OAI-SearchBot": 200,
+    "ChatGPT-User": 200,
+    "ClaudeBot": 200,
+    "Claude-SearchBot": 200,
+    "PerplexityBot": 200,
+    "Perplexity-User": 200,
+    "Googlebot": 200,
+    "bingbot": 200,
+    "Applebot-Extended": 200,
+    "meta-externalagent": 200,
+    "DuckAssistBot": 200
+  },
+  "llms": {
+    "status": 200,
+    "type": "text/plain; charset=utf-8",
+    "kb": 11,
+    "links": 94
+  },
+  "llmsFull": 308,
+  "alias": {
+    "host": "brickcompare.vercel.app",
+    "status": 308,
+    "location": "https://brickcompare.app/"
+  },
+  "entity": {
+    "about": 200,
+    "contact": 200
+  },
+  "geoSite": {
+    "methodology": 200,
+    "pricesJson": 404,
+    "vsPages": 87
+  },
+  "sitemap": {
+    "urls": 3130,
+    "files": 1,
+    "status": {},
+    "groups": {
+      "/*/set": 2366,
+      "/set": 495,
+      "/*/themes": 145,
+      "/themes": 34,
+      "/*/years": 32,
+      "/*/price": 20,
+      "/years": 6,
+      "/price": 5,
+      "/*/retiring-soon": 4,
+      "/*/deals": 4,
+      "/*/stats": 4,
+      "/guides": 3,
+      "/": 1,
+      "/retiring-soon": 1,
+      "/deals": 1,
+      "/stats": 1,
+      "/au": 1,
+      "/uk": 1,
+      "/ca": 1,
+      "/eu": 1,
+      "/about": 1,
+      "/contact": 1,
+      "/methodology": 1,
+      "/list-your-store": 1
+    }
+  },
+  "robotsBlocked": {},
+  "pages": [
+    {
+      "url": "https://brickcompare.app/",
+      "final": "https://brickcompare.app/",
+      "title": "BrickCompare: compare LEGO set prices in the US",
+      "description": "Today's lowest prices for sealed LEGO sets at 33 stores in the US, LEGO sets retiring soon, the biggest discounts under RRP, price history and your collection's value.",
+      "canonical": "https://brickcompare.app",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Find the cheapest LEGO sets in the US",
+      "kb": 365,
+      "mainStartsAtKb": 10,
+      "textChars": 13813,
+      "priceInHtml": true,
+      "answer": " Cheapest LEGO Pikachu and Poké Ball (72152) in the US on December 24, 2026: US$159.99 at LEGO.com, 20% under RRP.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": "BrickCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://brickcompare.app/au/set/10281-bonsai-tree",
+      "final": "https://brickcompare.app/au/set/10281-bonsai-tree",
+      "title": "LEGO 10281 Bonsai Tree price: from A$85.00 at 4 stores (AU)",
+      "description": "Compare Botanicals 10281 Bonsai Tree prices across Australia stores. Cheapest in-stock price today A$85.00, RRP A$99.99, 878 pieces, 2021. Price history and alerts.",
+      "canonical": "https://brickcompare.app/au/set/10281-bonsai-tree",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO Botanicals 10281 Bonsai Tree",
+      "kb": 86,
+      "mainStartsAtKb": 10,
+      "textChars": 3442,
+      "priceInHtml": true,
+      "answer": " BrickCompare checked 5 stores A$85.00 at Toys R Us 15 % under RRP Ad Check on eBay Check on Amazon See all 5 store prices ↓ Set number 10281 Theme Botanicals Released 2021 Pieces 878 Minifigures — RRP ( AU ) A$99.99 Per",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 4,
+        "tagged": 4,
+        "ebay": [
+          2,
+          2
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          2,
+          2
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://brickcompare.app/uk/set/21062-trevi-fountain",
+      "final": "https://brickcompare.app/uk/set/21062-trevi-fountain",
+      "title": "LEGO 21062 Trevi Fountain price: from £139.99 at 2 stores (UK)",
+      "description": "Compare Architecture 21062 Trevi Fountain prices across United Kingdom stores. Cheapest in-stock price today £139.99, RRP £139.99, 1,880 pieces, 2025. Price history and alerts.",
+      "canonical": "https://brickcompare.app/uk/set/21062-trevi-fountain",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO Architecture 21062 Trevi Fountain",
+      "kb": 84,
+      "mainStartsAtKb": 9,
+      "textChars": 3415,
+      "priceInHtml": true,
+      "answer": " BrickCompare checked 4 stores £139.99 at AJ Toys Ad Check on eBay Check on Amazon See all 4 store prices ↓ Set number 21062 Theme Architecture Released 2025 Pieces 1,880 Minifigures 2 RRP ( UK ) £139.99 Per 100 pieces £",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 4,
+        "tagged": 4,
+        "ebay": [
+          2,
+          2
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          2,
+          2
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://brickcompare.app/ca/set/75455-boba-fett",
+      "final": "https://brickcompare.app/ca/set/75455-boba-fett",
+      "title": "LEGO 75455 Boba Fett price: from C$239.99 at 3 stores (CA)",
+      "description": "Compare Star Wars 75455 Boba Fett prices across Canada stores. Cheapest in-stock price today C$239.99, RRP C$239.99, 1,544 pieces, 2026. Price history and alerts.",
+      "canonical": "https://brickcompare.app/ca/set/75455-boba-fett",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO Star Wars 75455 Boba Fett",
+      "kb": 89,
+      "mainStartsAtKb": 10,
+      "textChars": 3712,
+      "priceInHtml": true,
+      "answer": " BrickCompare checked 6 stores C$239.99 at Kingdom of the Titans Ad Check on eBay Check on Amazon See all 6 store prices ↓ Set number 75455 Theme Star Wars Released 2026 Pieces 1,544 Minifigures 1 RRP ( CA ) C$239.99 Per",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 4,
+        "tagged": 4,
+        "ebay": [
+          2,
+          2
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          2,
+          2
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://brickcompare.app/set/10280-flower-bouquet",
+      "final": "https://brickcompare.app/set/10280-flower-bouquet",
+      "title": "LEGO 10280 Flower Bouquet price: from US$54.99 at 6 stores (US)",
+      "description": "Compare Botanicals 10280 Flower Bouquet prices across United States stores. Cheapest in-stock price today US$54.99, RRP US$59.99, 756 pieces, 2021, retiring soon. Price history and alerts.",
+      "canonical": "https://brickcompare.app/set/10280-flower-bouquet",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO Botanicals 10280 Flower Bouquet",
+      "kb": 90,
+      "mainStartsAtKb": 10,
+      "textChars": 3724,
+      "priceInHtml": true,
+      "answer": " BrickCompare checked 8 stores US$54.99 at Dx Games & More 8 % under RRP Retiring soon Ad Check on eBay Check on Amazon See all 8 store prices ↓ Set number 10280 Theme Botanicals Released 2021 Pieces 756 Minifigures — RR",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 4,
+        "tagged": 4,
+        "ebay": [
+          2,
+          2
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          2,
+          2
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://brickcompare.app/set/40813-lucky-cat",
+      "final": "https://brickcompare.app/set/40813-lucky-cat",
+      "title": "LEGO 40813 Lucky Cat price: from US$29.99 at 2 stores (US)",
+      "description": "Compare Chinese Traditional Festivals 40813 Lucky Cat prices across United States stores. Cheapest in-stock price today US$29.99, 280 pieces, 2024. Price history and alerts.",
+      "canonical": "https://brickcompare.app/set/40813-lucky-cat",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO Chinese Traditional Festivals 40813 Lucky Cat",
+      "kb": 78,
+      "mainStartsAtKb": 9,
+      "textChars": 3642,
+      "priceInHtml": true,
+      "answer": " BrickCompare checked 6 stores US$29.99 at Gamers N Geeks Ad Check on eBay Check on Amazon See all 6 store prices ↓ Set number 40813 Theme Chinese Traditional Festivals Released 2024 Pieces 280 Minifigures — RRP ( US ) —",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 4,
+        "tagged": 4,
+        "ebay": [
+          2,
+          2
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          2,
+          2
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://brickcompare.app/set/75325-the-mandalorian-s-n-1-starfighter",
+      "final": "https://brickcompare.app/set/75325-the-mandalorian-s-n-1-starfighter",
+      "title": "LEGO 75325 The Mandalorian's N-1 Starfighter price: from US$59.99 at 2 stores (US)",
+      "description": "Compare Star Wars 75325 The Mandalorian's N-1 Starfighter prices across United States stores. Cheapest in-stock price today US$59.99, 412 pieces, 2022. Price history and alerts.",
+      "canonical": "https://brickcompare.app/set/75325-the-mandalorian-s-n-1-starfighter",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO Star Wars 75325 The Mandalorian's N-1 Starfighter",
+      "kb": 86,
+      "mainStartsAtKb": 10,
+      "textChars": 3826,
+      "priceInHtml": true,
+      "answer": "Taylor's Cheapest US$59.99 In stock 2026-12-24 link Cosmic Destroyer’s Collectibles US$59.99 In stock 2026-12-24 link Atlantis Games & Comics US$59.99 Out of stock 2026-12-24 link Red Raccoon Games US$59.99 Out of stock ",
+      "answerAge": 2,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 4,
+        "tagged": 4,
+        "ebay": [
+          2,
+          2
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          2,
+          2
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://brickcompare.app/au/themes",
+      "final": "https://brickcompare.app/au/themes",
+      "title": "LEGO themes: compare prices by theme in Australia",
+      "description": "Every LEGO theme with sets in stock in Australia, from Star Wars to Technic, with the number of sets we price.",
+      "canonical": "https://brickcompare.app/au/themes",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO themes in Australia",
+      "kb": 129,
+      "mainStartsAtKb": 10,
+      "textChars": 3385,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://brickcompare.app/uk/themes/harry-potter",
+      "final": "https://brickcompare.app/uk/themes/harry-potter",
+      "title": "LEGO Harry Potter sets: lowest prices in the UK",
+      "description": "98 LEGO Harry Potter sets priced at stores in the UK today, with RRP, discounts and sets retiring soon.",
+      "canonical": "https://brickcompare.app/uk/themes/harry-potter",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO Harry Potter sets in the UK",
+      "kb": 322,
+      "mainStartsAtKb": 10,
+      "textChars": 11607,
+      "priceInHtml": true,
+      "answer": " Biggest discount in the UK on 24 December 2026: 76470 Enchanted Flying Ford Anglia, £41.99 at LEGO.com, 40% under RRP.",
+      "answerAge": 1,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://brickcompare.app/ca/themes/other",
+      "final": "https://brickcompare.app/ca/themes/other",
+      "title": "LEGO Other sets: lowest prices in Canada",
+      "description": "26 LEGO Other sets priced at stores in Canada today, with RRP, discounts and sets retiring soon.",
+      "canonical": "https://brickcompare.app/ca/themes/other",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO Other sets in Canada",
+      "kb": 104,
+      "mainStartsAtKb": 9,
+      "textChars": 3069,
+      "priceInHtml": true,
+      "answer": " Biggest discount in Canada on December 24, 2026: 40814 Baby Elephant in the Sky, C$31.99 at LEGO.com, 20% under RRP.",
+      "answerAge": 1,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://brickcompare.app/themes",
+      "final": "https://brickcompare.app/themes",
+      "title": "LEGO themes: compare prices by theme in the US",
+      "description": "Every LEGO theme with sets in stock in the US, from Star Wars to Technic, with the number of sets we price.",
+      "canonical": "https://brickcompare.app/themes",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO themes in the US",
+      "kb": 101,
+      "mainStartsAtKb": 10,
+      "textChars": 2229,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://brickcompare.app/themes/minecraft",
+      "final": "https://brickcompare.app/themes/minecraft",
+      "title": "LEGO Minecraft sets: lowest prices in the US",
+      "description": "79 LEGO Minecraft sets priced at stores in the US today, with RRP, discounts and sets retiring soon.",
+      "canonical": "https://brickcompare.app/themes/minecraft",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO Minecraft sets in the US",
+      "kb": 261,
+      "mainStartsAtKb": 9,
+      "textChars": 9193,
+      "priceInHtml": true,
+      "answer": " Biggest discount in the US on December 24, 2026: 21266 The Nether Lava Battle, US$5.99 at LEGO.com, 40% under RRP.",
+      "answerAge": 1,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://brickcompare.app/themes/classic",
+      "final": "https://brickcompare.app/themes/classic",
+      "title": "LEGO Classic sets: lowest prices in the US",
+      "description": "23 LEGO Classic sets priced at stores in the US today, with RRP, discounts and sets retiring soon.",
+      "canonical": "https://brickcompare.app/themes/classic",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO Classic sets in the US",
+      "kb": 89,
+      "mainStartsAtKb": 9,
+      "textChars": 2467,
+      "priceInHtml": true,
+      "answer": " Biggest discount in the US on December 24, 2026: 11041 Creative Dinosaurs, US$27.99 at LEGO.com, 20% under RRP.",
+      "answerAge": 1,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://brickcompare.app/au/years/2026",
+      "final": "https://brickcompare.app/au/years/2026",
+      "title": "LEGO sets from 2026: lowest prices in Australia",
+      "description": "465 LEGO sets released in 2026 priced at stores in Australia, with RRP, discounts and sets retiring soon.",
+      "canonical": "https://brickcompare.app/au/years/2026",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO sets from 2026 in Australia",
+      "kb": 856,
+      "mainStartsAtKb": 10,
+      "textChars": 32119,
+      "priceInHtml": true,
+      "answer": " Biggest discount in Australia on 25 December 2026: 60506 Classic Beach Tram, A$70.00 at FRENLY BRICKS - Open 7 Days, 42% under RRP.",
+      "answerAge": 0,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://brickcompare.app/uk/years/2024",
+      "final": "https://brickcompare.app/uk/years/2024",
+      "title": "LEGO sets from 2024: lowest prices in the UK",
+      "description": "335 LEGO sets released in 2024 priced at stores in the UK, with RRP, discounts and sets retiring soon.",
+      "canonical": "https://brickcompare.app/uk/years/2024",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO sets from 2024 in the UK",
+      "kb": 814,
+      "mainStartsAtKb": 10,
+      "textChars": 26767,
+      "priceInHtml": true,
+      "answer": " Biggest discount in the UK on 24 December 2026: 10340 Wreath, £44.99 at LEGO.com, 50% under RRP.",
+      "answerAge": 1,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://brickcompare.app/ca/years/2022",
+      "final": "https://brickcompare.app/ca/years/2022",
+      "title": "LEGO sets from 2022: lowest prices in Canada",
+      "description": "104 LEGO sets released in 2022 priced at stores in Canada, with RRP, discounts and sets retiring soon.",
+      "canonical": "https://brickcompare.app/ca/years/2022",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO sets from 2022 in Canada",
+      "kb": 297,
+      "mainStartsAtKb": 10,
+      "textChars": 9568,
+      "priceInHtml": true,
+      "answer": " Biggest discount in Canada on December 24, 2026: 60312 Police Car, C$11.19 at LEGO.com, 20% under RRP.",
+      "answerAge": 1,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://brickcompare.app/au/price/under-25",
+      "final": "https://brickcompare.app/au/price/under-25",
+      "title": "LEGO sets under a$25 in Australia: today's lowest prices",
+      "description": "168 sealed LEGO sets you can buy for under a$25 in Australia today, biggest discounts first.",
+      "canonical": "https://brickcompare.app/au/price/under-25",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO sets under A$25 in Australia",
+      "kb": 475,
+      "mainStartsAtKb": 10,
+      "textChars": 15317,
+      "priceInHtml": true,
+      "answer": " Biggest discount in Australia on 25 December 2026: 77251 McLaren F1 Team MCL38 Race Car, A$23.99 at LEGO.com, 40% under RRP.",
+      "answerAge": 0,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://brickcompare.app/uk/price/25-to-50",
+      "final": "https://brickcompare.app/uk/price/25-to-50",
+      "title": "LEGO sets £25 to £50 in the UK: today's lowest prices",
+      "description": "369 sealed LEGO sets you can buy for £25 to £50 in the UK today, biggest discounts first.",
+      "canonical": "https://brickcompare.app/uk/price/25-to-50",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO sets £25 to £50 in the UK",
+      "kb": 837,
+      "mainStartsAtKb": 10,
+      "textChars": 27548,
+      "priceInHtml": true,
+      "answer": " Biggest discount in the UK on 24 December 2026: 10340 Wreath, £44.99 at LEGO.com, 50% under RRP.",
+      "answerAge": 1,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://brickcompare.app/ca/price/50-to-100",
+      "final": "https://brickcompare.app/ca/price/50-to-100",
+      "title": "LEGO sets c$50 to c$100 in Canada: today's lowest prices",
+      "description": "311 sealed LEGO sets you can buy for c$50 to c$100 in Canada today, biggest discounts first.",
+      "canonical": "https://brickcompare.app/ca/price/50-to-100",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO sets C$50 to C$100 in Canada",
+      "kb": 833,
+      "mainStartsAtKb": 10,
+      "textChars": 28506,
+      "priceInHtml": true,
+      "answer": " Biggest discount in Canada on December 24, 2026: 10345 Flower Arrangement, C$83.99 at LEGO.com, 40% under RRP.",
+      "answerAge": 1,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://brickcompare.app/years/2026",
+      "final": "https://brickcompare.app/years/2026",
+      "title": "LEGO sets from 2026: lowest prices in the US",
+      "description": "480 LEGO sets released in 2026 priced at stores in the US, with RRP, discounts and sets retiring soon.",
+      "canonical": "https://brickcompare.app/years/2026",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO sets from 2026 in the US",
+      "kb": 827,
+      "mainStartsAtKb": 10,
+      "textChars": 30699,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) December 24, 2026",
+      "answerAge": 1,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://brickcompare.app/years/2024",
+      "final": "https://brickcompare.app/years/2024",
+      "title": "LEGO sets from 2024: lowest prices in the US",
+      "description": "341 LEGO sets released in 2024 priced at stores in the US, with RRP, discounts and sets retiring soon.",
+      "canonical": "https://brickcompare.app/years/2024",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO sets from 2024 in the US",
+      "kb": 802,
+      "mainStartsAtKb": 10,
+      "textChars": 27611,
+      "priceInHtml": true,
+      "answer": " Biggest discount in the US on December 24, 2026: 40749 Joy, Sadness & Anxiety, US$17.49 at LEGO.com, 30% under RRP.",
+      "answerAge": 1,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://brickcompare.app/years/2022",
+      "final": "https://brickcompare.app/years/2022",
+      "title": "LEGO sets from 2022: lowest prices in the US",
+      "description": "153 LEGO sets released in 2022 priced at stores in the US, with RRP, discounts and sets retiring soon.",
+      "canonical": "https://brickcompare.app/years/2022",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO sets from 2022 in the US",
+      "kb": 419,
+      "mainStartsAtKb": 10,
+      "textChars": 13806,
+      "priceInHtml": true,
+      "answer": " Biggest discount in the US on December 24, 2026: 60312 Police Car, US$7.99 at LEGO.com, 20% under RRP.",
+      "answerAge": 1,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://brickcompare.app/price/under-25",
+      "final": "https://brickcompare.app/price/under-25",
+      "title": "LEGO sets under us$25 in the US: today's lowest prices",
+      "description": "310 sealed LEGO sets you can buy for under us$25 in the US today, biggest discounts first.",
+      "canonical": "https://brickcompare.app/price/under-25",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO sets under US$25 in the US",
+      "kb": 808,
+      "mainStartsAtKb": 10,
+      "textChars": 26392,
+      "priceInHtml": true,
+      "answer": " Biggest discount in the US on December 24, 2026: 40884 Drift & Raven Figures, US$12.49 at LEGO.com, 50% under RRP.",
+      "answerAge": 1,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://brickcompare.app/price/25-to-50",
+      "final": "https://brickcompare.app/price/25-to-50",
+      "title": "LEGO sets us$25 to us$50 in the US: today's lowest prices",
+      "description": "299 sealed LEGO sets you can buy for us$25 to us$50 in the US today, biggest discounts first.",
+      "canonical": "https://brickcompare.app/price/25-to-50",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO sets US$25 to US$50 in the US",
+      "kb": 826,
+      "mainStartsAtKb": 10,
+      "textChars": 29396,
+      "priceInHtml": true,
+      "answer": " Biggest discount in the US on December 24, 2026: 10353 Williams Racing FW14B & Nigel Mansell, US$39.99 at LEGO.com, 50% under RRP.",
+      "answerAge": 1,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://brickcompare.app/price/50-to-100",
+      "final": "https://brickcompare.app/price/50-to-100",
+      "title": "LEGO sets us$50 to us$100 in the US: today's lowest prices",
+      "description": "287 sealed LEGO sets you can buy for us$50 to us$100 in the US today, biggest discounts first.",
+      "canonical": "https://brickcompare.app/price/50-to-100",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO sets US$50 to US$100 in the US",
+      "kb": 792,
+      "mainStartsAtKb": 10,
+      "textChars": 28282,
+      "priceInHtml": true,
+      "answer": " Biggest discount in the US on December 24, 2026: 10345 Flower Arrangement, US$65.99 at LEGO.com, 40% under RRP.",
+      "answerAge": 1,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "BrickCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    }
+  ],
+  "dupTitles": [],
+  "homeSchema": {
+    "types": [
+      "Organization",
+      "ContactPoint",
+      "WebSite",
+      "SearchAction"
+    ],
+    "sameAs": false
+  },
+  "score": 89,
+  "notes": [
+    "home schema has no sameAs",
+    "18 of 24 pages carry no Product/ItemList/Article/FAQ schema"
+  ],
+  "geoScore": 73,
+  "geoNotes": [
+    "18 of 24 pages have no question heading or FAQ to quote",
+    "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)",
+    "no open data (/prices.json or Dataset schema)"
+  ],
+  "agentLinks": {
+    "total": 24,
+    "tagged": 24,
+    "pct": 100
+  }
+}

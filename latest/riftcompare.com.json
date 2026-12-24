@@ -1,6 +1,6 @@
 {
   "origin": "https://riftcompare.com",
-  "at": "2026-12-23T08:35:41.913Z",
+  "at": "2026-12-24T22:03:19.029Z",
   "home": {
     "status": 200,
     "final": "https://riftcompare.com/",
@@ -59,13 +59,13 @@
     "vsPages": 5
   },
   "sitemap": {
-    "urls": 2595,
+    "urls": 2593,
     "files": 11,
     "status": {},
     "groups": {
       "/card": 1822,
       "/stores": 272,
-      "/sealed": 129,
+      "/sealed": 127,
       "/blog": 75,
       "/champions": 64,
       "/guides": 64,
@@ -127,8 +127,8 @@
   "robotsBlocked": {
     "meta-externalagent": [
       "/card/galio-indefatigable-t1s-003s-005-promo",
-      "/card/stormbringer-ogn-250-298",
-      "/card/symbol-of-the-solari-ogn-227-298"
+      "/card/renata-glasc-industrialist-sfd-171a-221",
+      "/card/poppy-keeper-of-the-hammer-unl-203-219"
     ]
   },
   "pages": [
@@ -142,12 +142,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Riftbound Card Prices",
-      "kb": 642,
+      "kb": 641,
       "mainStartsAtKb": 36,
-      "textChars": 12105,
+      "textChars": 12092,
       "priceInHtml": true,
-      "answer": "Cheapest Radiance booster box in US stores on 23 Dec 2026: US$84.95 at Galactic Toys & Collectibles.",
-      "answerAge": 0,
+      "answer": "Cheapest Radiance booster box in US stores on 24 Dec 2026: US$84.95 at Galactic Toys & Collectibles.",
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "Person",
@@ -211,8 +211,8 @@
       "mainStartsAtKb": 35,
       "textChars": 9338,
       "priceInHtml": true,
-      "answer": " 003*/005 Watch price Share As of 23 Dec 2026: US$14,000.00 at TCGplayer is the cheapest in-stock price in US stores for Galio, Indefatigable (Showcase, Signature, Promo) (T1S 003*/005).",
-      "answerAge": 0,
+      "answer": " 003*/005 Watch price Share As of 24 Dec 2026: US$14,000.00 at TCGplayer is the cheapest in-stock price in US stores for Galio, Indefatigable (Showcase, Signature, Promo) (T1S 003*/005).",
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "Person",
@@ -265,21 +265,21 @@
       }
     },
     {
-      "url": "https://riftcompare.com/card/stormbringer-ogn-250-298",
-      "final": "https://riftcompare.com/card/stormbringer-ogn-250-298",
-      "title": "Stormbringer Price — Riftbound OGN 250/298",
-      "description": "Stormbringer (Riftbound OGN 250/298) from US$0.77, or US$2.26 with postage for one copy. In stock at 20 US stores. Fury Epic spell.",
-      "canonical": "https://riftcompare.com/card/stormbringer-ogn-250-298",
+      "url": "https://riftcompare.com/card/renata-glasc-industrialist-sfd-171a-221",
+      "final": "https://riftcompare.com/card/renata-glasc-industrialist-sfd-171a-221",
+      "title": "Renata Glasc Showcase — Riftbound SFD 171a/221",
+      "description": "Renata Glasc, Industrialist (Showcase) (Riftbound SFD 171a/221) from US$0.79, or US$2.28 with postage for one copy. In stock at 10 US stores. Order Showcase unit, the alternate-art printing.",
+      "canonical": "https://riftcompare.com/card/renata-glasc-industrialist-sfd-171a-221",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Stormbringer",
-      "kb": 625,
-      "mainStartsAtKb": 34,
-      "textChars": 9470,
+      "h1Text": "Renata Glasc, Industrialist (Showcase)",
+      "kb": 627,
+      "mainStartsAtKb": 35,
+      "textChars": 10425,
       "priceInHtml": true,
-      "answer": " 250/298 Watch price Share As of 23 Dec 2026: US$0.77 at TCGplayer is the cheapest in-stock price in US stores for Stormbringer (OGN 250/298).",
-      "answerAge": 0,
+      "answer": " 171a/221 Watch price Share As of 24 Dec 2026: US$0.79 at TCGplayer is the cheapest in-stock price in US stores for Renata Glasc, Industrialist (Showcase) (SFD 171a/221).",
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "Person",
@@ -320,7 +320,7 @@
         "untaggedSample": []
       },
       "geo": {
-        "qHeads": 4,
+        "qHeads": 6,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -332,21 +332,21 @@
       }
     },
     {
-      "url": "https://riftcompare.com/card/symbol-of-the-solari-ogn-227-298",
-      "final": "https://riftcompare.com/card/symbol-of-the-solari-ogn-227-298",
-      "title": "Symbol of the Solari Price — Riftbound OGN 227/298",
-      "description": "Symbol of the Solari (Riftbound OGN 227/298) from US$0.06, or US$1.55 with postage for one copy. In stock at 27 US stores. Order Uncommon gear.",
-      "canonical": "https://riftcompare.com/card/symbol-of-the-solari-ogn-227-298",
+      "url": "https://riftcompare.com/card/poppy-keeper-of-the-hammer-unl-203-219",
+      "final": "https://riftcompare.com/card/poppy-keeper-of-the-hammer-unl-203-219",
+      "title": "Poppy Legend Price — Riftbound UNL 203/219",
+      "description": "Poppy, Keeper of the Hammer (Riftbound UNL 203/219) from US$0.07, or US$1.56 with postage for one copy. In stock at 30 US stores. Body Rare legend.",
+      "canonical": "https://riftcompare.com/card/poppy-keeper-of-the-hammer-unl-203-219",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Symbol of the Solari",
-      "kb": 698,
+      "h1Text": "Poppy, Keeper of the Hammer",
+      "kb": 729,
       "mainStartsAtKb": 34,
-      "textChars": 9966,
+      "textChars": 11757,
       "priceInHtml": true,
-      "answer": " 227/298 Watch price Share As of 23 Dec 2026: US$0.06 at TCGplayer is the cheapest in-stock price in US stores for Symbol of the Solari (OGN 227/298).",
-      "answerAge": 0,
+      "answer": " 203/219 Watch price Share As of 24 Dec 2026: US$0.07 at TCGplayer is the cheapest in-stock price in US stores for Poppy, Keeper of the Hammer (UNL 203/219).",
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "Person",
@@ -387,7 +387,7 @@
         "untaggedSample": []
       },
       "geo": {
-        "qHeads": 4,
+        "qHeads": 5,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -413,7 +413,7 @@
       "textChars": 45556,
       "priceInHtml": true,
       "answer": " free from US$100.00 — measured 16 Oct 2026 See live prices & stock → ATOMILI COLLECTABLES No postage: Has no shipping zone at all (Shopify lists no ship-to countries): local pickup in Houston only See live prices & stoc",
-      "answerAge": 68,
+      "answerAge": 70,
       "ldTypes": [
         "Organization",
         "Person",
@@ -523,7 +523,7 @@
       "url": "https://riftcompare.com/stores/clawmebaby",
       "final": "https://riftcompare.com/stores/clawmebaby",
       "title": "Claw Me Baby Riftbound Singles — Live Prices | RiftCompare",
-      "description": "Compare live Riftbound singles prices at Claw Me Baby — 860 cards in stock, from Armed Assailant at C$0.03. See how this Canadian store compares to every other store we track.",
+      "description": "Compare live Riftbound singles prices at Claw Me Baby — 856 cards in stock, from Armed Assailant at C$0.03. See how this Canadian store compares to every other store we track.",
       "canonical": "https://riftcompare.com/stores/clawmebaby",
       "selfCanonical": true,
       "noindex": false,
@@ -588,12 +588,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Sealed Products",
-      "kb": 997,
+      "kb": 994,
       "mainStartsAtKb": 34,
-      "textChars": 13327,
+      "textChars": 13117,
       "priceInHtml": true,
-      "answer": " Cheapest Radiance booster box in US stores on 23 Dec 2026: US$84.95 at Galactic Toys & Collectibles.",
-      "answerAge": 0,
+      "answer": " Cheapest Radiance booster box in US stores on 24 Dec 2026: US$84.95 at Galactic Toys & Collectibles.",
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "Person",
@@ -641,21 +641,21 @@
       }
     },
     {
-      "url": "https://riftcompare.com/sealed/rad-showdown-decks",
-      "final": "https://riftcompare.com/sealed/rad-showdown-decks",
-      "title": "Radiance Showdown Decks Price — Compare Riftbound Stores — RiftCompare",
-      "description": "Cheapest in-stock price for the Radiance Showdown Decks in the United States (checked 23 Dec 2026): US$12.99 at MetaGames.toys. 55 of the 71 stores we track have it in stock.",
-      "canonical": "https://riftcompare.com/sealed/rad-showdown-decks",
+      "url": "https://riftcompare.com/sealed/ven-showdown-decks",
+      "final": "https://riftcompare.com/sealed/ven-showdown-decks",
+      "title": "Vendetta Showdown Decks Price — Compare Riftbound Stores — RiftCompare",
+      "description": "Cheapest in-stock price for the Vendetta Showdown Decks in the United States (checked 24 Dec 2026): US$10.00 at ChampionTCG. 78 of the 97 stores we track have it in stock.",
+      "canonical": "https://riftcompare.com/sealed/ven-showdown-decks",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Radiance Showdown Decks prices",
-      "kb": 516,
+      "h1Text": "Vendetta Showdown Decks prices",
+      "kb": 586,
       "mainStartsAtKb": 34,
-      "textChars": 4470,
+      "textChars": 5648,
       "priceInHtml": true,
-      "answer": "(price and date near the top, not in one sentence) 23 Dec 2026",
-      "answerAge": 0,
+      "answer": "(price and date near the top, not in one sentence) 24 Dec 2026",
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "Person",
@@ -706,21 +706,21 @@
       }
     },
     {
-      "url": "https://riftcompare.com/sealed/ven-sleeved-booster",
-      "final": "https://riftcompare.com/sealed/ven-sleeved-booster",
-      "title": "Vendetta Sleeved Booster Price — Compare Riftbound Stores — RiftCompare",
-      "description": "Cheapest in-stock price for the Vendetta Sleeved Booster in the United States (checked 23 Dec 2026): US$7.75 at Common Lands. 3 of the 7 stores we track have it in stock.",
-      "canonical": "https://riftcompare.com/sealed/ven-sleeved-booster",
+      "url": "https://riftcompare.com/sealed/rad-sleeved-booster",
+      "final": "https://riftcompare.com/sealed/rad-sleeved-booster",
+      "title": "Radiance Sleeved Booster Price — Compare Riftbound Stores — RiftCompare",
+      "description": "Cheapest in-stock price for the Radiance Sleeved Booster in the United States (checked 24 Dec 2026): US$7.49 at TCGplayer. 2 of the 3 stores we track have it in stock.",
+      "canonical": "https://riftcompare.com/sealed/rad-sleeved-booster",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Vendetta Sleeved Booster prices",
-      "kb": 302,
+      "h1Text": "Radiance Sleeved Booster prices",
+      "kb": 288,
       "mainStartsAtKb": 34,
-      "textChars": 1684,
+      "textChars": 1428,
       "priceInHtml": true,
-      "answer": "Cheapest in-stock price for the Vendetta Sleeved Booster in the United States (checked 23 Dec 2026): US$7.75 at Common Lands.",
-      "answerAge": 0,
+      "answer": "Cheapest in-stock price for the Radiance Sleeved Booster in the United States (checked 24 Dec 2026): US$7.49 at TCGplayer.",
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "Person",
@@ -785,7 +785,7 @@
       "textChars": 18333,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 22 Dec 2026",
-      "answerAge": 1,
+      "answerAge": 3,
       "ldTypes": [
         "Organization",
         "Person",
@@ -846,7 +846,7 @@
       "textChars": 22244,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 26 Sept 2026",
-      "answerAge": 88,
+      "answerAge": 90,
       "ldTypes": [
         "Organization",
         "Person",
@@ -909,7 +909,7 @@
       "textChars": 9349,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": 141,
+      "answerAge": 143,
       "ldTypes": [
         "Organization",
         "Person",
@@ -969,7 +969,7 @@
       "h1Text": "Riftbound champions",
       "kb": 422,
       "mainStartsAtKb": 34,
-      "textChars": 6373,
+      "textChars": 6372,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1084,7 +1084,7 @@
       "url": "https://riftcompare.com/champions/ornn",
       "final": "https://riftcompare.com/champions/ornn",
       "title": "Ornn Riftbound Cards — Legend & Prices | RiftCompare",
-      "description": "Ornn Riftbound cards. Legend from US$0.12, Unit from US$0.20 before postage. Compare 8 printings by set and check US store prices.",
+      "description": "Ornn Riftbound cards. Legend from US$0.11, Unit from US$0.20 before postage. Compare 8 printings by set and check US store prices.",
       "canonical": "https://riftcompare.com/champions/ornn",
       "selfCanonical": true,
       "noindex": false,
@@ -1215,7 +1215,7 @@
       "textChars": 10198,
       "priceInHtml": true,
       "answer": null,
-      "answerAge": 112,
+      "answerAge": 114,
       "ldTypes": [
         "Organization",
         "Person",
@@ -1278,7 +1278,7 @@
       "textChars": 8666,
       "priceInHtml": true,
       "answer": null,
-      "answerAge": 150,
+      "answerAge": 152,
       "ldTypes": [
         "Organization",
         "Person",
@@ -1448,8 +1448,8 @@
     {
       "url": "https://riftcompare.com/decks/mel-soul-s-reflection-tier-3-89cc0a",
       "final": "https://riftcompare.com/decks/mel-soul-s-reflection-tier-3-89cc0a",
-      "title": "Mel deck — US$106.19 to build | RiftCompare",
-      "description": "Mel, Soul's Reflection — Tier 3: a 56-card Mel, Soul's Reflection deck by Joshua Vallejo, priced card by card at the cheapest store in your market — US$106.19 in the US today.",
+      "title": "Mel deck — US$104.97 to build | RiftCompare",
+      "description": "Mel, Soul's Reflection — Tier 3: a 56-card Mel, Soul's Reflection deck by Joshua Vallejo, priced card by card at the cheapest store in your market — US$104.97 in the US today.",
       "canonical": "https://riftcompare.com/decks/mel-soul-s-reflection-tier-3-89cc0a",
       "selfCanonical": true,
       "noindex": false,
@@ -1457,7 +1457,7 @@
       "h1Text": "Mel, Soul's Reflection — Tier 3",
       "kb": 353,
       "mainStartsAtKb": 34,
-      "textChars": 2174,
+      "textChars": 2182,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1479,15 +1479,15 @@
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 16,
-        "tagged": 16,
+        "total": 14,
+        "tagged": 14,
         "ebay": [
           0,
           0
         ],
         "tcgplayer": [
-          16,
-          16
+          14,
+          14
         ],
         "amazon": [
           0,
@@ -1576,9 +1576,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Riftbound Rune cards — prices & full list",
-      "kb": 492,
+      "kb": 496,
       "mainStartsAtKb": 34,
-      "textChars": 6334,
+      "textChars": 6670,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1636,9 +1636,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Riftbound Epic cards — prices & full list",
-      "kb": 471,
+      "kb": 475,
       "mainStartsAtKb": 34,
-      "textChars": 6202,
+      "textChars": 6477,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1718,8 +1718,8 @@
     "no open data (/prices.json or Dataset schema)"
   ],
   "agentLinks": {
-    "total": 52,
-    "tagged": 52,
+    "total": 50,
+    "tagged": 50,
     "pct": 100
   }
 }
