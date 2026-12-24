@@ -1,5 +1,6 @@
 // One-off, branch only, read-only: do the visit signals arrive? Reads stored copies (never Vercel); prints counts, no search words.
 import { findings, loadSignals, signalProblems, SIGNAL_SITES } from "../src/lib/analytics/signals";
+import { prisma } from "../src/lib/db";
 import { readStored } from "../src/lib/earnings/stored";
 import { PLACEMENTS_KEY, type PlacementsData } from "../src/lib/earnings/placements";
 
@@ -20,6 +21,12 @@ async function main() {
   console.log(`PROBLEMS 28 Dec view: ${JSON.stringify(signalProblems(d, Date.parse("2026-12-28T00:00:00Z")))}`);
   const p = (await readStored<PlacementsData>([PLACEMENTS_KEY])).get(PLACEMENTS_KEY);
   console.log(`PLACEMENTS ${p ? `${p.status} ${new Date(p.fetchedAt).toISOString()} ${p.since}..${p.until}` : "none"}; cam views=${JSON.stringify(p?.views.cc ?? null)} clicks=${JSON.stringify(p?.clicks.cc ?? null)}`);
+  // Why a refresh did or did not happen: the readers' last runs, the breaker, and the queries counted per hour.
+  const st = await readStored<Record<string, unknown>>(["vercel-wa-state", "wa-cron-last"]);
+  console.log(`STATE ${JSON.stringify({ ...st.get("vercel-wa-state"), lastDetail: undefined })}`);
+  console.log(`LAST ${JSON.stringify(Object.fromEntries(Object.entries(st.get("wa-cron-last") ?? {}).map(([k, v]) => [k, new Date(Number(v)).toISOString()])))}`);
+  const hours = await prisma.counter.findMany({ where: { key: { startsWith: "vercel-wa:" } }, select: { key: true, value: true }, orderBy: { key: "asc" } });
+  console.log(`HOURS ${hours.map((h) => `${h.key.slice(-4)}=${h.value}`).join(" ")}`);
   process.exit(0);
 }
 main().catch((e) => { console.error(e instanceof Error ? e.name : "failed"); process.exit(1); });
