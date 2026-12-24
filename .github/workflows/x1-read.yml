@@ -1,0 +1,28 @@
+name: x1 split read (read-only)
+# Read-only, branch only: stored A/B counts for x1 and ~6 Vercel event queries. Changes nothing.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/x1-read-*"]
+    paths: [".github/workflows/x1-read.yml", "scripts/x1-read.ts"]
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx prisma generate
+      - name: Read
+        env:
+          RM11: ${{ secrets.RM11 || vars.RM11 }}
+          VERCEL_ANALYTICS_TOKEN: ${{ secrets.VERCEL_ANALYTICS_TOKEN }}
+          VERCEL_BILLING_TOKEN: ${{ secrets.VERCEL_BILLING_TOKEN }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+        run: npx tsx scripts/x1-read.ts
