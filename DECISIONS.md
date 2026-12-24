@@ -30391,3 +30391,16 @@ The first check on the visit signals (2026-12-22) found none stored for 22 Decem
 - **The visit signals are read first in the earnings refresh.** They ask 25 queries once a day and stood behind the big readers, which had spent the hour's
   300 by then on 23 December.
 - `tests/analytics-budget.test.ts`.
+
+## 2026-12-24: a store may have one ordinary link on its own profile
+
+Quack Opens (AU) asked for an ordinary "visit store" link on `/stores/quackopens`, to its singles page. Its "Visit" button already existed,
+but went to the home page as `sponsored nofollow`, although the store pays us nothing.
+
+- **`visitPath` in `lib/retailers.ts`** makes that one button an ordinary link to the page the store asked for (`lib/store-visit.ts`).
+  Set for Quack Opens only; every other store's button is unchanged.
+- **It never outlives a deal.** On the Stores plan, in an affiliate programme or with a partner deal, the button is `sponsored nofollow` again.
+- **Price links stay `sponsored nofollow`** for every store, and nothing about a store's place in a comparison changes.
+- **The Australian guide's store table is unchanged.** Every name in it, Quack Opens included, already links to the store's profile here,
+  which now carries the ordinary link.
+- `tests/store-visit.test.ts`.

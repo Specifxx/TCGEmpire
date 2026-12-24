@@ -96,6 +96,7 @@ test("only the chip, the link rewrite and the ops check read the deals", () => {
     "src/lib/affiliate.ts",
     "src/components/StoreCodeChip.tsx",
     "src/app/stores/partners/page.tsx",
+    "src/lib/store-visit.ts", // only decides that a partner's Visit button stays rel="sponsored"
     "src/lib/ops/checks.ts",
   ]);
   const readers = walk("src").filter((p) => /store-partner-deals/.test(strip(readFileSync(p, "utf8"))));
