@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-24T01:01:47.976Z",
+ "generatedAt": "2026-12-24T16:08:30.759Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -35,10 +35,10 @@
    "region": "AU",
    "title": "Riftbound Legacy Booster Box",
    "url": "https://riftcompare.com/legacy-preorders",
-   "cents": 20000,
+   "cents": 19999,
    "currency": "AUD",
-   "store": "Team Card Titan",
-   "image": "https://cdn.shopify.com/s/files/1/0271/4714/1174/files/lol_riftbound-s6-render-boosterbox-front.jpg?v=1796700998",
+   "store": "PokéBox",
+   "image": "https://cdn.shopify.com/s/files/1/0531/3124/7773/files/287972_1.jpg?v=1796627111",
    "releaseDate": "2027-01-29"
   },
   {
