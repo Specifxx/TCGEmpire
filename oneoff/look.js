@@ -2,7 +2,7 @@ const {chromium,devices}=require('playwright');const fs=require('fs');
 const S=process.env.SITE;const host=S.split('/')[0];const slug=host.replace(/\W/g,'-');fs.mkdirSync('out',{recursive:true});
 const R={host,issues:[]};
 const quiet=async c=>{await c.route('**/*',r=>{const q=r.request(),u=q.url();if(/_vercel\/|google-analytics|googletagmanager|\/api\/(track|click|event|view|beacon|visit)/.test(u)||(q.method()==='POST'))return r.fulfill({status:204,body:''});return r.continue()})};
-(async()=>{const b=await chromium.launch();
+(async()=>{const b=await chromium.launch({channel:'chrome'});
 for(const [n,o] of [['pc',{viewport:{width:1366,height:900},deviceScaleFactor:1.5,locale:'en-US',timezoneId:'America/New_York'}],['ph',{...devices['Pixel 7'],locale:'en-US',timezoneId:'America/New_York'}]]){
  const c=await b.newContext(o);await quiet(c);const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,140)));
  const shot=(k,full)=>p.screenshot({path:`out/${slug}-${n}-${k}.jpg`,type:'jpeg',quality:72,fullPage:!!full}).catch(()=>{});
