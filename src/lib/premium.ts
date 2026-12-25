@@ -592,6 +592,8 @@ export interface PremiumSubscriptionDetails {
   cancelAtPeriodEnd: boolean;
   currentPeriodEnd: Date;
   tier: PremiumTier;
+  /** The Stripe Price it bills on: tells Silver, Gold and Diamond apart (lib/plan-level.ts). */
+  priceId: string | null;
   /** The recurring price in minor units, and its currency — for an intro-aware charge line. */
   unitAmount: number | null;
   currency: string | null;
@@ -669,6 +671,7 @@ export async function getPremiumSubscriptionDetails(stripeCustomerId: string | n
       cancelAtPeriodEnd: subscriptionIsCancelling(sub),
       currentPeriodEnd: new Date(sub.current_period_end * 1000),
       tier: tierFromPriceId(price?.id),
+      priceId: price?.id ?? null,
       unitAmount: price?.unit_amount ?? null,
       currency: price?.currency ?? null,
       introAmountOff: coupon && isIntroCouponId(coupon.id) ? coupon.amount_off ?? 0 : 0,

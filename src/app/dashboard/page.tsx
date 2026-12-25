@@ -40,6 +40,10 @@ export default async function DashboardPage() {
   const user = await getCurrentUser();
   if (!user) redirect("/login?next=/dashboard");
 
+  // A MEMBER'S DASHBOARD IS /premium (2026-12-25, owner: "when they click premium, they immediately enter the dashboard"): one
+  // home, not two. Free accounts keep this page, and so does a brand-new one, which is greeted here first.
+  if (premiumTierOf(user) === "premium" && Date.now() - user.createdAt.getTime() >= NEW_ACCOUNT_MS) redirect("/premium");
+
   const country = getCountry();
   const info = COUNTRIES[country];
   // "Found for you" is Premium's (lib/member-brief.ts); nobody else's visit pays for its reads.

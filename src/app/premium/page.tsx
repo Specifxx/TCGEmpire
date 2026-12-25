@@ -28,7 +28,9 @@ import { PremiumPlanTable } from "@/components/premium/PremiumPlanTable";
 import { PlanPage } from "@/components/plans/PlanPage";
 import type { MemberInfo } from "@/components/plans/plan-adapter";
 import { planPhotos } from "@/lib/plan-photos";
-import { planLevel } from "@/lib/plan-level";
+import { newPlanOfPrice, planLevel } from "@/lib/plan-level";
+import { MemberDashboard } from "@/components/premium/MemberDashboard";
+import { MemberExtras } from "@/components/premium/MemberExtras";
 import { ManageSubscriptionButton } from "@/components/ManageSubscriptionButton";
 import { SubscriptionActions } from "@/components/SubscriptionActions";
 import { PremiumTicks } from "@/components/PremiumTicks";
@@ -246,7 +248,15 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
     canUpgradeGold: planLevel(user) === "silver" && subDetails?.status === "active" && !subDetails.cancelAtPeriodEnd,
     canSwitchAnnual: memberPlan.canSwitchAnnual && planLevel(user) === "silver",
     canManage: memberPlan.canManage,
+    canGoSilver: subDetails?.status === "active" && !subDetails.cancelAtPeriodEnd && newPlanOfPrice(subDetails.priceId) === "gold",
+    ending: !!subDetails?.cancelAtPeriodEnd,
+    canKeep: !!keepOffer,
+    until: (subDetails?.currentPeriodEnd ?? user?.premiumUntil)?.toISOString() ?? null,
+    source: onPass ? (passSource as "pass" | "lifetime") : subDetails ? "subscription" : null,
+    who: user?.email ?? null,
   };
+  // The full account card stays for what the dashboard's one line cannot say: a trial, an old Plus plan, a free week, admin access.
+  const accountCard = !memberPlan || !!user?.isAdmin || freeWeekKeep || subDetails?.status === "trialing" || subDetails?.tier === "plus" || currentTier === "plus";
   // A member who may check out again (pass holder, free week) still sees the price-rise note; nobody already paying is re-priced.
   const memberRiseNote = memberPlan?.canCheckout && premiumPriceIncreaseAnnounced() && (
     <p className="pl-note" data-rise>
@@ -366,6 +376,23 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
         </>
       ) : (
       <>
+      {/* A MEMBER'S /premium IS THEIR DASHBOARD (2026-12-25, owner: "when they click premium, they immediately enter the dashboard, and
+          then within the dashboard, they have the option to like change the plan"). DECISIONS.md, 2026-12-25. */}
+      {memberInfo && user && (
+        <MemberDashboard
+          member={memberInfo}
+          photos={photos}
+          region={market}
+          silver={silverPrice}
+          note={memberRiseNote || null}
+          passes={passOffers.length > 0}
+          guarantee={MONEY_BACK_LINE}
+          checkoutLive={checkoutLive}
+        >
+          <MemberExtras user={user} country={market} />
+        </MemberDashboard>
+      )}
+      {!memberPlan && (
       <div id="premium-hero" className="text-center">
         {!already && (
           <span className="chip mb-2 inline-flex bg-gold/15 text-[11px] font-extrabold uppercase tracking-widest text-gold">
@@ -379,6 +406,7 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
           {already ? "Thanks for supporting RiftCompare." : plusLive ? premiumHeroLine(market, plusLive) : PREMIUM_HERO_SUBLINE}
         </p>
       </div>
+      )}
 
       {!already && (
         <>
@@ -452,7 +480,7 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
             • a comp grant with no Stripe subscription behind it at all
               (feedback/referral reward) — states the date and nothing else,
               since there is no plan/renewal to describe. */}
-      {already && user && (
+      {already && user && accountCard && (
         <div className="mx-auto mt-6 max-w-md rounded-xl border border-ink-700 bg-ink-900 px-5 py-4 text-center">
           <div className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Your subscription</div>
           {user.isAdmin ? (
@@ -556,7 +584,7 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
           Basket's plan and Demand Finder are dropped for a Plus member rather than left to bounce
           them into an upsell wall from their own membership page; the upgrade
           path is the SubscriptionActions card above, which states the price. */}
-      {already && (
+      {already && !memberPlan && (
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-sm">
           <Link href="/dashboard" className="btn-primary">◆ Your dashboard</Link>
           <Link href="/tools/deal-finder" className="btn-ghost"><DealFinderName /></Link>
@@ -572,20 +600,6 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
 
       {already && passSource === "pass" && !memberPlan && <PremiumPasses offers={passOffers} signedIn heading="Add more time" />}
 
-      {memberPlan && (
-        <section className="mt-12 border-t border-ink-800 pt-4" aria-label="Plans and prices" data-member-plans>
-          <PlanPage
-            silver={silverPrice}
-            photos={photos}
-            member={memberInfo}
-            note={memberRiseNote || null}
-            passes={passOffers.length > 0}
-            guarantee={MONEY_BACK_LINE}
-            checkoutLive={checkoutLive}
-          />
-        </section>
-      )}
-
       {/* A Plus member sees what Premium adds, as the same ticks. */}
       {already && currentTier === "plus" && (
         <section className="mx-auto mt-8 max-w-3xl" aria-label="What Premium adds">
@@ -597,7 +611,7 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
       {already && (
       <p className="mx-auto mt-8 max-w-xl text-center text-xs leading-relaxed text-slate-500">
         {already ? (
-          <>Update your card or cancel anytime via &ldquo;Manage subscription&rdquo; above. </>
+          <>{memberPlan ? <>Update your card or cancel anytime in Billing, above.</> : <>Update your card or cancel anytime via &ldquo;Manage subscription&rdquo; above.</>} </>
         ) : null}
         <Link href="/blog/riftcompare-premium-explained" className="text-slate-400 hover:underline">Every feature, explained</Link>
         {" · "}
