@@ -1,0 +1,28 @@
+name: Speed probe (one-off, read-only)
+on:
+  push:
+    branches: [claude/project-thread-ltqica]
+permissions:
+  contents: read
+jobs:
+  time:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tmp-speed/api.mjs
+      - run: mkdir /tmp/pw && cp tmp-speed/tap.mjs /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.49.1 && npx playwright install --with-deps chromium >/dev/null && node tap.mjs
+  vercel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i -g vercel@69.7.0 >/dev/null
+      - env:
+          T: ${{ secrets.VERCEL_API_TOKEN }}
+          S: ${{ secrets.VERCEL_TEAM_ID }}
+        run: bash tmp-speed/vercel.sh
