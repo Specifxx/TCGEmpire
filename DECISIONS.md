@@ -30642,3 +30642,12 @@ immediately enter the dashboard, and then within the dashboard, they have the op
   shared. The sisters reach both through `/api/sister-premium/plan` (`downgrade-silver`, `resume`), which also answers `canGoSilver`, `canKeep`.
 - A Silver member sees the free top rows of the Gold tools, labelled so. The old account card stays only for what the one line cannot say: a
   trial, an old Plus plan, a free week, admin access. `tests/premium-member-plans.test.ts`.
+
+## 2026-12-25: a Boxing Day guide that answers "is it cheaper than Black Friday?"
+
+Owner: "We need some boxing day guides to capture SEO for our websites that should be indexed ASAP". `/guides/riftbound-boxing-day-sales-2026`
+is one address for both names of the sale (Boxing Day in Australia, the UK and Canada; after Christmas in the US). `/boxing-day` already lists
+the deals of the day; the guide answers the buying question from our own daily store prices (`data/price-history/store-sealed`), 25 December
+against the lowest of 27 to 30 November. A gap of 40% or more is left out as one odd listing: Radiance in the US was one store's US$57.88 that
+weekend, so the guide gives the prices either side of it and says why. The shops' sale terms were read on their own pages on 25 December and
+carry that date. The two pages link to each other.
