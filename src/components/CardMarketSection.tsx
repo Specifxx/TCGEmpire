@@ -85,7 +85,7 @@ function Metric({
   className?: string;
 }) {
   return (
-    <div className={`min-w-0 rounded-lg bg-ink-900 p-2 sm:p-3 ${className ?? ""}`} title={title}>
+    <div className={`pp-fact min-w-0 ${className ?? ""}`} title={title}>
       <div className="whitespace-nowrap text-[11px] uppercase tracking-wide text-slate-500">{label}</div>
       {/* text-base until 2xl (was text-lg, 2026-09-23): 18px JetBrains Mono is
           ~10.8px a character, so "US$3,297.87" (≈116px) cannot fit the ~110px
@@ -272,7 +272,7 @@ export function CardPriceMetrics({
     // a label that names the market ("In stock at · the United States") is wider than a third of a phone or a quarter of
     // the desktop column: it broke over three lines on a phone and two on a desktop, beside empty space. Each tile now
     // takes the width its one-line label needs and the row wraps; the price tile still leads.
-    <div className="mt-3 flex flex-wrap gap-x-2 gap-y-2 sm:mt-4 sm:gap-x-3 sm:gap-y-3">
+    <div className="pp-facts mt-4 flex flex-wrap gap-y-3">
       {/* ONE cheapest-price figure, pinned to DEFAULT_COUNTRY (see the note
           above `place`) — this used to split into "Standard from" + a
           separate "✦ Foil from" tile whenever the card had any foil listing,

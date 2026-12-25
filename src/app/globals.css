@@ -2663,7 +2663,6 @@ body::before { content: ""; position: absolute; inset: 0 0 auto; height: 52rem; 
 .page-stage { position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 60rem; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(#000 25%, transparent); mask-image: linear-gradient(#000 25%, transparent); }
 .page-stage .show-glow { top: 12rem; opacity: 0.36; }
 :root[data-theme="light"] .page-stage .show-glow { opacity: 0.3; }
-.page-head { background-color: rgb(var(--c-ink-900) / 0.55); }
 .page-fan { display: none; }
 @media (min-width: 900px) {
   .page-head > .page-fan + div { padding-right: 24rem; }
@@ -2864,6 +2863,38 @@ main h2 { letter-spacing: -0.022em; text-wrap: balance; }
 }
 @media (prefers-reduced-motion: reduce) { .card-wall .ct-art, .db-fan > span { transition: none !important; } }
 /* wall:end */
+
+/* stage:start (owner, 2026-12-25: "redesign all the other pages"): the top of a card or sealed page. The picture stands on the page lit in its
+   own colour, the name and the price are the large things beside it, and only the price has a panel. Transforms only. DECISIONS.md. */
+.pp-info h1, .pp-title { font-size: clamp(1.625rem, 1.2rem + 1.7vw, 2.5rem); font-weight: 800; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+.pp-art { position: relative; border: 0 !important; background: none !important; overflow: visible !important; }
+.pp-art::before { content: ""; position: absolute; z-index: -1; inset: 8% -6% -6%; border-radius: 50%; background: var(--dc, #2dd4a8); opacity: .42; filter: blur(44px); }
+.pp-art > * { border-radius: 4.6% / 3.3%; box-shadow: 0 22px 44px -18px rgb(0 0 0 / .7); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.pp-price { font-size: clamp(1.875rem, 1.5rem + 1.4vw, 2.625rem); line-height: 1.1; letter-spacing: -.02em; }
+.pp-buy { padding: .875rem 1rem; border-radius: 1rem; background-image: linear-gradient(105deg, rgb(var(--c-brand-400) / .16), rgb(var(--c-brand-400) / .03) 60%); }
+.pp-fact { padding: 0 1.125rem; border-left: 1px solid rgb(var(--c-ink-700)); }
+.pp-fact:first-child { padding-left: 0; border-left: 0; }
+/* What is read rather than compared has a hairline above it, not a box around it. */
+.pp-read { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid rgb(var(--c-ink-800)); }
+.pp-read > h2 { font-size: 1.1875rem; letter-spacing: -.01em; }
+.guide-photo { overflow: hidden; border-radius: 1.25rem; background: radial-gradient(60% 90% at 22% 10%, rgb(45 212 168 / .3), transparent), radial-gradient(60% 90% at 80% 90%, rgb(109 139 255 / .32), transparent), rgb(var(--c-ink-900)); }
+.guide-photo img { max-height: 13rem; }
+@media (min-width: 640px) { .guide-photo img { max-height: min(24rem, 46vh); } }
+@media (max-width: 639px) {
+  .pp-facts { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem 1rem; }
+  .pp-fact > :first-child { white-space: normal; }
+  .pp-fact { padding: 0; border-left: 0; }
+  .pp-facts:has(> :nth-child(4)) { grid-template-columns: 1fr auto auto; }
+  .pp-facts:has(> :nth-child(4)) > :first-child { grid-column: 1 / -1; }
+}
+.pp-plate { position: relative; border-radius: 1.25rem; background: linear-gradient(#fff 55%, #dfe9f5); box-shadow: 0 22px 44px -22px rgb(0 0 0 / .6); }
+.pp-plate img { mix-blend-mode: multiply; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+@media (hover: hover) and (min-width: 1024px) {
+  .pp-art:hover > * { transform: perspective(900px) rotateX(3deg) rotateY(-7deg) translateY(-4px); }
+  .pp-plate:hover img { transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) { .pp-art > *, .pp-plate img { transition: none !important; transform: none !important; } }
+/* stage:end */
 
 @media (prefers-reduced-motion: reduce) {
   .gw-flash { animation: none; }

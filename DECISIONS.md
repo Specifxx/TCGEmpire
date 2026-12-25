@@ -30642,3 +30642,15 @@ immediately enter the dashboard, and then within the dashboard, they have the op
   shared. The sisters reach both through `/api/sister-premium/plan` (`downgrade-silver`, `resume`), which also answers `canGoSilver`, `canKeep`.
 - A Silver member sees the free top rows of the Gold tools, labelled so. The old account card stays only for what the one line cannot say: a
   trial, an old Plus plan, a free week, admin access. `tests/premium-member-plans.test.ts`.
+
+## 2026-12-25: Card, box, set and guide pages: the picture stands on the page, and only the price has a panel
+
+Owner: "we got to redesign all the other pages of our websites now that we got the homepage right."
+
+- **The top.** No box round the picture, the name or the set's heading. A card's picture is lit in its domain's colour, a box stands on a white plate, the name is up
+  to 40px and the cheapest price is the largest figure on the page (`pp-price`), in the one panel. The facts under it are a row with hairlines.
+- **What is read rather than compared** (About, questions, details, read next) has a hairline above it in place of a box (`pp-read`). Tables, the chart, forms and ads keep theirs.
+- **A box page's price column** stays in view beside its price table on a wide window; its alert form had been stretched to the foot of that table.
+- **"4% over MSRP" is amber.** It was a red block, and the owner dislikes those.
+- A guide's photo is at most 208px tall on a phone, so the short version starts on the first screens.
+- Order, words, headings, links, structured data, ads and tests are unchanged. The styles are the `stage:start … stage:end` block of globals.css; motion is transforms only.
