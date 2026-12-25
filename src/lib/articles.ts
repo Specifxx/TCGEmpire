@@ -5257,15 +5257,15 @@ The fall is mostly a North American story. In the UK the cheapest box costs more
 
 This is the cheapest in-stock US price for a full 24-pack box and for one loose pack on 25 December 2026, with the number of US stores we track that had the box.
 
-| Set | Box | Per pack in the box | One loose pack | US stores with the box |
-| --- | --- | --- | --- | --- |
-| Origins | US$124.99 | US$5.21 | US$5.00 | 36 |
-| Spiritforged | US$149.50 | US$6.23 | US$6.00 | 16 |
-| Unleashed | US$139.99 | US$5.83 | US$5.99 | 19 |
-| Vendetta | US$99.99 | US$4.17 | US$4.95 | 42 |
-| Radiance | US$84.95 | US$3.54 | US$3.95 | 62 |
+| Set | Box | Loose pack | US stores |
+| --- | --- | --- | --- |
+| Origins | US$124.99 | US$5.00 | 36 |
+| Spiritforged | US$149.50 | US$6.00 | 16 |
+| Unleashed | US$139.99 | US$5.99 | 19 |
+| Vendetta | US$99.99 | US$4.95 | 42 |
+| Radiance | US$84.95 | US$3.95 | 62 |
 
-Two things stand out.
+An Origins pack works out at US$5.21 inside a box and US$5.00 on its own, so the box saves you nothing per pack today. Two more things stand out.
 
 - **Origins is no longer the dearest box.** Spiritforged and Unleashed both cost more, and fewer stores have them. If you are worried about a set getting scarce, those two are closer to it today than Origins.
 - **The two newest sets sell below their US$120 list price.** Guskin's doubt that Origins would ever cost as little as a new set still holds: a Radiance box is US$40 cheaper.
