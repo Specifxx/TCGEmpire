@@ -1,3 +1,4 @@
+import { cardArtThumb } from "@/lib/card-image-url";
 import type { Metadata } from "next";
 import { ADSENSE_SERVING } from "@/lib/adsense";
 import Link from "next/link";
@@ -347,7 +348,7 @@ export default async function HomePage() {
   const boxingStats = Object.fromEntries(
     COUNTRY_CODES.map((c, i) => {
       const pcts = topDealsArr[i].savingsVsMarket.map((d) => d.pctLabel ?? 0).filter((n) => n > 0);
-      return [c, { total: topDealsArr[i].savingsVsMarketTotal ?? 0, best: pcts.length ? Math.max(...pcts) : null, photos: topDealsArr[i].savingsVsMarket.flatMap((d) => (d.imageUrl ? [{ src: d.imageUrl, alt: d.title }] : [])).slice(0, 3) }];
+      return [c, { total: topDealsArr[i].savingsVsMarketTotal ?? 0, best: pcts.length ? Math.max(...pcts) : null, photos: topDealsArr[i].savingsVsMarket.flatMap((d) => (d.imageUrl ? [{ src: cardArtThumb(d.imageUrl, 320), alt: d.title }] : [])).slice(0, 3) }];
     }),
   ) as Record<Country, { total: number; best: number | null; photos: { src: string; alt: string }[] }>;
   const moversByCountry = Object.fromEntries(COUNTRY_CODES.map((c, i) => [c, moversArr[i]])) as Record<Country, PriceMovers>;
