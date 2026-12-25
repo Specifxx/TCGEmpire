@@ -30535,9 +30535,9 @@ the model for the layout. Our own names and words throughout ("some of the copie
 - **Plans.** Bronze is free. Silver is today's Premium, unchanged: US$4.99 a month or 39.99 a year, 5.99 / 49.99 from 1 January 2027 for new
   members. Gold is 9.99 / 79.99, Diamond 79.99 / 799.99. Every existing Premium member is on Silver and keeps every feature and their price. The
   one-off passes are Silver passes. Gold and Diamond do not rise on 1 January.
-- **Where a level comes from.** `lib/plan-level.ts` is the one map from a Stripe price to a level; the Gold and Diamond price ids are in it. `User.premiumTier` keeps its old
-  meaning, so every existing check still works; `level` ("silver" | "gold" | "diamond") is what the new tools read, here and in the sister sites'
-  member check. Gold is an upgrade in place with Stripe's own proration, never a second subscription. Diamond is a store's plan: it carries the verified mark.
+- **Where a level comes from.** `lib/plan-level.ts` is the one map from a Stripe price to a level; the Gold and Diamond price ids are in it. Gold and Diamond are
+  stored as their own words in `User.premiumTier`, which every older check already reads as Premium; `level` ("silver" | "gold" | "diamond") is what the
+  new tools read, here and in the sister sites' member check. Gold is an upgrade in place with Stripe's own proration, never a second subscription. Diamond is a store's plan: it carries the verified mark.
 - **Eleven tools, `/premium/<tool>`** (`lib/plans.ts`, `lib/gold-tools.ts`): Movers Board, Momentum Score, Steady Climbers, Budget Risers, Vanishing
   Stock, Price Gaps, Floor Finder, Set Heat and Store Match-up (Gold); Store Pricing Report and Stock Gaps (Diamond). All noindex. Everyone sees the
   top five rows; the rest is blurred. The lock is in the browser, like the older tools: the file is public prices, not a secret.
