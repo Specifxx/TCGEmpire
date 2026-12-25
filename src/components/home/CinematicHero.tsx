@@ -127,7 +127,7 @@ export function CinematicHero({
           <ChristmasGifts />
         </div>
 
-        <h1 className="mx-auto max-w-5xl text-[2.6rem] font-extrabold leading-[1.02] tracking-tight text-white sm:text-6xl lg:text-7xl">
+        <h1 className={`mx-auto max-w-6xl text-[2.6rem] font-extrabold leading-[1.02] tracking-tight text-white sm:text-6xl ${region ? "lg:text-[4rem]" : "lg:text-7xl"}`}>
           <span className="rb-flame-text rb-flame-live">Riftbound</span> Card Prices{region ? ` in ${SHORT_PLACE[region.code]}` : ""}
         </h1>
 

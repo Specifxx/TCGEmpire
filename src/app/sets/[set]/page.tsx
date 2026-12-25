@@ -413,6 +413,7 @@ export default async function SetPage({
   const fan = [...view.cards]
     .filter((c) => c.orientation !== "landscape")
     .sort((x, y) => (y[priceField(country)] ?? 0) - (x[priceField(country)] ?? 0))
+    .filter((c, i, all) => all.findIndex((o) => o.name === c.name) === i) // two printings of one card read as a double
     .flatMap((c) => cardImageSrc(c) ?? [])
     .slice(0, 3);
   const { totalInSet, page, totalPages } = view;

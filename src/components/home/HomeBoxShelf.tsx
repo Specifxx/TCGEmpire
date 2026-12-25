@@ -63,12 +63,12 @@ export function HomeBoxShelf({ shelves, market }: { shelves: Partial<Record<Coun
             {tiles.map((t, i) => (
               <li key={t.slug} className="flex w-48 shrink-0 flex-col rounded-xl border border-ink-700 bg-ink-900/40 p-3">
                 <Link href={`/sealed/${t.slug}`} prefetch={false} className="block">
-                  <div className="relative mb-2 flex h-28 items-center justify-center">
+                  <div className="show-plate relative mb-2 flex h-32 items-center justify-center rounded-xl">
                     {t.imageUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={productThumb(t.imageUrl)} alt="" aria-hidden="true" width={112} height={112} loading="lazy" className="h-28 w-28 object-contain" />
+                      <img src={productThumb(t.imageUrl)} alt="" aria-hidden="true" width={112} height={112} loading="lazy" className="h-28 w-28 object-contain mix-blend-multiply" />
                     ) : null}
-                    <span className="absolute left-0 top-0 rounded bg-ink-800 px-1.5 py-0.5 text-[11px] font-semibold text-slate-200">
+                    <span className="absolute left-1.5 top-1.5 rounded bg-ink-800 px-1.5 py-0.5 text-[11px] font-semibold text-slate-200">
                       {t.preorder ? `Pre-order · ${t.kind}` : t.kind}
                     </span>
                   </div>
