@@ -441,13 +441,13 @@ export const LINK_POINTS = 100;
  */
 export const IG_SHARE_POINTS = 100;
 /**
- * Following @tcgprices.app on Instagram (owner, 2026-12-15: "following us on Instagram gives you 2 times the value"): 20, once a round.
+ * Following @riftcompare on Instagram (owner, 2026-12-15: "following us on Instagram gives you 2 times the value"): 20, once a round.
  * Instagram gives no way to read who follows an account, so this is honest self-attestation: the entrant types their handle, one handle
  * gives its points to one entry a round, and the winner's handle is checked by hand in the account's follower list before the prize is
  * posted (not following = the win is not awarded). Stored as a GiveawayShare row of kind "follow" (no new table).
  */
 export const IG_FOLLOW_POINTS = 20;
-export const OUR_INSTAGRAM = "tcgprices.app";
+export const OUR_INSTAGRAM = "riftcompare";
 export const OUR_INSTAGRAM_URL = `https://www.instagram.com/${OUR_INSTAGRAM}/`;
 
 /**

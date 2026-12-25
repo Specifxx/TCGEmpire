@@ -50,7 +50,7 @@ test("refreshEbaySealedMarket receives and threads the map through, not a fresh 
     /async function refreshEbaySealedMarket\(\s*mkt: \(typeof EBAY_SEALED_MARKETS\)\[number\],\s*marketRefs: Map</,
     "refreshEbaySealedMarket must accept marketRefs as a parameter"
   );
-  assert.match(code, /refreshEbaySealedMarket\(mkt, marketRefs\)/, "the call site must pass the shared map through");
+  assert.match(code, /refreshEbaySealedMarket\(mkt, marketRefs, seeds\)/, "the call site must pass the shared map through");
 });
 
 // ─────────────────────────────────────────────────────────────────────────────

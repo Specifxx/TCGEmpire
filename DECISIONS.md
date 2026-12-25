@@ -30443,6 +30443,44 @@ release. Deploy and Disarm had 1,110 Google impressions in 28 days at positions 
 - The card gallery shows every match (it stopped at eight under a title that promised every card), and the button under it opens the card list for
   that keyword, not the old leak article.
 
+## 2026-12-24: One deck is not a display of four
+
+Australian shops title a single deck "Champion Deck Display – Unleashed: Vi", the words another shop uses for the display of four. So seven of Australia's
+deck display pages opened at one deck's price: Radiance's Showdown display at A$42 (a real one is A$310), Vendetta's at A$60 (A$194.95). Two of Canada's
+did too. The 22 December entry left these alone because the title does not say which it is. The price does.
+
+- **A "Deck Display" row under twice the middle shop price of the single deck** in the same market is one deck (`oneDeckAsDisplay`), once three shops
+  have that deck in stock, or against the American middle price, converted, where they do not. On the export of 23 December those rows stand at 0.76 to 1.46 times, the displays under the same words at 3.8 times and up.
+- **A shop's row moves to the single deck's page** and the shop keeps the better of its two rows there, so its offer is not lost (`planDeckDisplays`); an eBay row goes. It runs
+  before the eBay search, so eBay's listings are held against real displays, and again in the clean-up. A display
+  page a market loses this way is still searched on eBay there.
+- **Left alone:** TCGplayer and Cardmarket, which file by product, a title that states a count ("4CT", "Display of 4"), and a title in other words ("Zed vs Shen
+  Display").
+- **cardhub's A$9,999.00, sold out, is no price for a display.** With the one-deck rows gone, eBay's real displays (A$157) would have been held against
+  it and refused.
+- **Checked on all 5,359 rows of 23 December, every changed one read:** 22 move, 10 go. Nine display pages change their lowest price, seven in Australia
+  and two in Canada, and no other page does. Three are left with nothing in stock there: Lee Sin's and Vi's in Australia, Vendetta's in Canada. Rows
+  follow at the next sealed import.
+- **Cost:** a real display marked down that far under these words, with no count, is read as one deck; and a shop that lists both under these words
+  shows only the cheaper one.
+- A set's display page that no shop fills any more goes to the set (`deckDisplaySlugRedirect`), never a 404.
+- `tests/ebay-sealed-one-product.test.ts`.
+
+## 2026-12-25: An earnings read that fails once is asked for again
+
+The earnings dashboard showed "eBay Partner Network could not be read" and an empty day on 25 Dec; a refresh minutes later read it
+without trouble. Every reporting API is walked in date windows, and one page that timed out or met a 5xx failed the whole source until
+the next refresh, three hours later. `getJson` (`src/lib/earnings/sources.ts`) now asks a read once more after 1.5 seconds when the
+connection is lost, times out or answers 5xx. A refusal or a rate limit (4xx, 429) stays final, and a POST is never sent twice.
+A source that fails twice still keeps its last good figures, marked as an error. `tests/earnings-read-retry.test.ts`.
+
+## 2026-12-25: The leak audit lets Vercel's script load, and a photo is not a leak
+
+The run of 25 Dec read "0 of 9 clicks tracked" on DexCompare and TCG Prices and 20 leaks on RiftCompare. Neither was true. Its analytics
+mute (2026-12-25, "The leak audit answers its own analytics requests") also answered Vercel's `script.js` with nothing, so no page could send an event. It now lets the
+script load and still answers every event and page view itself. The 20 leaks were TCGplayer photo addresses in `/api/v1/sealed.json`: their two photo
+servers are now ignored (`classifyLink`). They had also filled the list's 20 places, so a real leak in that feed would not have been shown.
+`tests/affiliate-gaps.test.ts`.
 ## 2026-12-25: A/B reader: an 80/20 holdout is read at 80/20, not 50/50; m1 cut
 
 The uneven-arms rule of 21 Dec assumed every coin was 50/50. The boxes and cases holdout (bx-all, bx-rc, bx-dex, bx-mtg) and OP's

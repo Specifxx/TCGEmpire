@@ -74,7 +74,7 @@ test("Instagram: only post or reel links (a story can't be checked), and handles
   assert.equal(checkShareUrl("https://www.instagram.com/stories/someone/123/").ok, false);
   assert.equal(igHandle("@Some.Name"), "some.name");
   assert.equal(igHandle("https://www.instagram.com/some_name/"), "some_name");
-  assert.equal(igHandle("tcgprices.app"), null, "not our own account");
+  assert.equal(igHandle("riftcompare"), null, "not our own account");
   assert.equal(igHandle("bad name!"), null);
   assert.equal(igHandle(""), null);
 });
