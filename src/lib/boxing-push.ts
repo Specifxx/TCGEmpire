@@ -5,7 +5,7 @@ import { offerPhase } from "@/lib/offer-calendar";
 // somewhere our visitors live (UTC+14 to UTC-10), read from the shared offer calendar. Server-side: a cached page may keep it a few
 // hours either side, which is harmless. PURE: tests/boxing-push.test.ts.
 
-export type BoxingPush = { label: "Boxing Day" | "Boxing Week"; year: number };
+export type BoxingPush = { label: "Boxing Day" | "Boxing Week" | "After-Christmas"; year: number };
 
 const ZONES = [840, 660, 0, -300, -600];
 
@@ -15,4 +15,17 @@ export function boxingPush(now: number = Date.now()): BoxingPush | null {
   if (phases.includes("boxingDay")) return { label: "Boxing Day", year };
   if (phases.includes("afterChristmas")) return { label: "Boxing Week", year };
   return null;
+}
+
+/** The band's name in the US (owner, 2026-12-25: "I'm really focused on the US"): Americans do not shop "Boxing Day", they shop
+ * after-Christmas sales. Same dates, same deals, same page; every other market, Canada included, keeps Boxing Day / Boxing Week. */
+export const US_PUSH_LABEL = "After-Christmas";
+
+export function pushForMarket(push: BoxingPush, market: string): BoxingPush {
+  return market.toLowerCase() === "us" ? { ...push, label: US_PUSH_LABEL } : push;
+}
+
+/** US time zones by name, so Canada (Toronto, Vancouver, Edmonton...) keeps Boxing Day in the offer bar. */
+export function usTimeZone(zone: string | undefined): boolean {
+  return /^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Detroit|Boise|Anchorage|Juneau|Menominee|Indianapolis|Louisville|Indiana\/|Kentucky\/|North_Dakota\/)|Pacific\/Honolulu|US\/)/.test(zone ?? "");
 }
