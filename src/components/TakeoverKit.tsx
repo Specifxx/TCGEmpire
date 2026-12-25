@@ -30,7 +30,7 @@ export interface KitTile {
   href: string;
   image: string | null;
   name: string;
-  /** Shown under the name (already formatted, "≈" where converted); none on an eBay search tile. */
+  /** Shown under the name (already formatted, "US$" outside the US); none on an eBay search tile. */
   price?: string | null;
 }
 
@@ -47,8 +47,8 @@ export interface KitConfig {
   siteName: string;
   /** "sealed One Piece": the line under the title ("Sealed One Piece in stock on TCGplayer today"). */
   what: string;
-  /** Whether TCGplayer prices are ≈ converted for this visitor (shown in the line under the title). */
-  converted?: boolean;
+  /** Whether to name the US$ in the line under the title (any visitor outside the US). */
+  inUsd?: boolean;
   /** "Shop all" link per store, already tagged. */
   allHref: (store: KitStore) => string;
   /** Extra pages this site keeps it off (on top of kitPathAllowed). */
@@ -249,7 +249,7 @@ export function TakeoverKit({ cfg, load }: { cfg: KitConfig; load: (store: KitSt
             <p className="mt-0.5 text-sm text-neutral-600">
               {EBAY
                 ? `${cap(cfg.what)} you might like, Buy It Now on eBay.`
-                : `${cap(cfg.what)} in stock on TCGplayer today${cfg.converted ? " · prices ≈ converted from US$" : ""}.`}
+                : `${cap(cfg.what)} in stock on TCGplayer today${cfg.inUsd ? " · prices in US$" : ""}.`}
             </p>
           </div>
           <button
