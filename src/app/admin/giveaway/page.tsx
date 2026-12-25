@@ -184,7 +184,7 @@ export default async function GiveawayAdminPage() {
                         {shares.filter((x) => x.userId === d.winnerId).map((x) => (
                           <span key={x.url} className="block">
                             {x.kind === "follow"
-                              ? "Says they follow @tcgprices.app (check this account is in the follower list before posting the prize; not following = the win is void): "
+                              ? "Says they follow @riftcompare (check this account is in the follower list before posting the prize; not following = the win is void): "
                               : `Shared post (${x.status === "trust" ? "check by hand before posting the prize: a fake one voids the win" : "read and linked us"}): `}
                             <a href={x.url} rel="noopener noreferrer nofollow" target="_blank" className="underline">{x.url}</a>
                           </span>

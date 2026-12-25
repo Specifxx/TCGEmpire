@@ -30466,6 +30466,22 @@ did too. The 22 December entry left these alone because the title does not say w
 - A set's display page that no shop fills any more goes to the set (`deckDisplaySlugRedirect`), never a 404.
 - `tests/ebay-sealed-one-product.test.ts`.
 
+## 2026-12-25: An earnings read that fails once is asked for again
+
+The earnings dashboard showed "eBay Partner Network could not be read" and an empty day on 25 Dec; a refresh minutes later read it
+without trouble. Every reporting API is walked in date windows, and one page that timed out or met a 5xx failed the whole source until
+the next refresh, three hours later. `getJson` (`src/lib/earnings/sources.ts`) now asks a read once more after 1.5 seconds when the
+connection is lost, times out or answers 5xx. A refusal or a rate limit (4xx, 429) stays final, and a POST is never sent twice.
+A source that fails twice still keeps its last good figures, marked as an error. `tests/earnings-read-retry.test.ts`.
+
+## 2026-12-25: The leak audit lets Vercel's script load, and a photo is not a leak
+
+The run of 25 Dec read "0 of 9 clicks tracked" on DexCompare and TCG Prices and 20 leaks on RiftCompare. Neither was true. Its analytics
+mute (2026-12-25, "The leak audit answers its own analytics requests") also answered Vercel's `script.js` with nothing, so no page could send an event. It now lets the
+script load and still answers every event and page view itself. The 20 leaks were TCGplayer photo addresses in `/api/v1/sealed.json`: their two photo
+servers are now ignored (`classifyLink`). They had also filled the list's 20 places, so a real leak in that feed would not have been shown.
+`tests/affiliate-gaps.test.ts`.
+
 ## 2026-12-25: Riftbound does have a rotation plan, and an Origins reprint page
 
 `/guides/riftbound-format-legality-rotation` said Riot had published no rotation policy and called other sites' dates inventions. That was wrong. Riot's

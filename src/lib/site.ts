@@ -21,7 +21,7 @@ export const DISCORD_URL = "https://discord.gg/5pdA3QVPBS";
 // Official social profiles — shown in the footer and listed in the Organization
 // JSON-LD's sameAs (see app/layout.tsx) for entity-disambiguation SEO.
 // One Instagram account for every card game; its old @riftcompare address no longer opens (checked 2026-12-22).
-export const INSTAGRAM_URL = "https://www.instagram.com/tcgprices.app/";
+export const INSTAGRAM_URL = "https://www.instagram.com/riftcompare/";
 export const X_URL = "https://x.com/tcgprices_app";
 export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61591482521945";
 
