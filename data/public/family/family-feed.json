@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-25T00:32:44.378Z",
+ "generatedAt": "2026-12-25T16:19:43.446Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -51,9 +51,23 @@
    "currency": "AUD",
    "store": "Raptor Games",
    "image": "https://cdn.shopify.com/s/files/1/0602/7021/5324/files/lol_riftbound-s4-render-showdown-right.jpg?v=1781502452",
-   "refCents": 5495,
+   "refCents": 5499,
    "refLabel": "median store price",
    "savingPct": 36
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "AU",
+   "title": "Riftbound Unleashed Champion Deck (Vi)",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Unleashed%20Champion%20Deck%20(Vi)",
+   "cents": 2599,
+   "currency": "AUD",
+   "store": "Ozzie Collectables",
+   "image": "https://cdn.shopify.com/s/files/1/1425/8892/files/lol_riftbound-s3-render-championdeck-vi-right.jpg?v=1764084637",
+   "refCents": 3850,
+   "refLabel": "median store price",
+   "savingPct": 32
   },
   {
    "kind": "deal",
@@ -65,23 +79,9 @@
    "currency": "AUD",
    "store": "Raptor Games",
    "image": "https://cdn.shopify.com/s/files/1/0602/7021/5324/files/riftbound-s2-render-champion_deck-rumble-anr.jpg?v=1765954713",
-   "refCents": 3898,
+   "refCents": 3997,
    "refLabel": "median store price",
-   "savingPct": 31
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "AU",
-   "title": "Riftbound Unleashed Champion Deck (Vex)",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Unleashed%20Champion%20Deck%20(Vex)",
-   "cents": 2900,
-   "currency": "AUD",
-   "store": "Raptor Games",
-   "image": "https://cdn.shopify.com/s/files/1/0602/7021/5324/files/lol_riftbound-s3-render-championdeck-vex-right.jpg?v=1765954713",
-   "refCents": 4195,
-   "refLabel": "median store price",
-   "savingPct": 31
+   "savingPct": 32
   },
   {
    "kind": "deal",
@@ -101,13 +101,13 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "AU",
-   "title": "Riftbound Unleashed Champion Deck (Vi)",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Unleashed%20Champion%20Deck%20(Vi)",
-   "cents": 2599,
+   "title": "Riftbound Spirit Forged Champion Deck (Fiora)",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Spirit%20Forged%20Champion%20Deck%20(Fiora)",
+   "cents": 2795,
    "currency": "AUD",
-   "store": "Ozzie Collectables",
-   "image": "https://cdn.shopify.com/s/files/1/1425/8892/files/lol_riftbound-s3-render-championdeck-vi-right.jpg?v=1764084637",
-   "refCents": 3650,
+   "store": "Hobby Collectors Australia",
+   "image": "https://cdn.shopify.com/s/files/1/0696/5883/7247/files/RiftboundLeagueofLegendsTCGSpiritforgedChampionDeckFiora.png?v=1768982083",
+   "refCents": 3948,
    "refLabel": "median store price",
    "savingPct": 29
   },
@@ -158,9 +158,23 @@
    "currency": "CAD",
    "store": "Let's Play! Cards and Games",
    "image": "https://cdn.shopify.com/s/files/1/0327/1016/4618/files/raw_6d171276-5129-4dca-8c31-f68a469fb880.png?v=1770835313",
-   "refCents": 4168,
+   "refCents": 4139,
    "refLabel": "median store price",
    "savingPct": 45
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
+   "title": "Riftbound Radiance Pre-Rift Kit",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Pre-Rift%20Kit",
+   "cents": 2499,
+   "currency": "CAD",
+   "store": "Face to Face Games",
+   "image": "https://cdn.shopify.com/s/files/1/0574/4692/4324/files/297c75c4db8b69ae917761c75889e676afde9b10_Asset_SEA_KIT_RBD_RB_05RK01_EN.png?v=1782244124",
+   "refCents": 4249,
+   "refLabel": "median store price",
+   "savingPct": 41
   },
   {
    "kind": "deal",
@@ -186,9 +200,9 @@
    "currency": "CAD",
    "store": "Infinity Cards & Collectibles",
    "image": "https://cdn.shopify.com/s/files/1/0451/6161/1427/files/RadianceShowdownDeck_1905x_2956ede1-78cd-40b3-bdab-c514d485f591.webp?v=1791062846",
-   "refCents": 3899,
+   "refCents": 3947,
    "refLabel": "median store price",
-   "savingPct": 36
+   "savingPct": 37
   },
   {
    "kind": "deal",
@@ -214,23 +228,9 @@
    "currency": "CAD",
    "store": "401 Games",
    "image": "https://cdn.shopify.com/s/files/1/1704/1809/files/RadianceVault.png?v=1780582915",
-   "refCents": 5995,
+   "refCents": 5997,
    "refLabel": "median store price",
    "savingPct": 33
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "Riftbound Origins: Proving Grounds",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%3A%20Proving%20Grounds",
-   "cents": 4395,
-   "currency": "CAD",
-   "store": "The CG Realm",
-   "image": "https://cdn.shopify.com/s/files/1/0438/1130/7678/files/a_9f568e7c-48ab-4efd-ba16-18af45215907.jpg?v=1759950786",
-   "refCents": 6199,
-   "refLabel": "median store price",
-   "savingPct": 29
   },
   {
    "kind": "preorder",
@@ -586,20 +586,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Riftbound Unleashed Champion Deck (Vex)",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Unleashed%20Champion%20Deck%20(Vex)",
-   "cents": 1999,
-   "currency": "USD",
-   "store": "JWW Sports Cards & Gaming",
-   "image": "https://cdn.shopify.com/s/files/1/0711/3811/5887/files/678155_in_1000x1000_dbeb2b99-ae06-4969-91cc-0f14f9915107.jpg?v=1776089236",
-   "refCents": 3100,
-   "refLabel": "median store price",
-   "savingPct": 36
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
    "title": "Riftbound Radiance Booster Pack",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Booster%20Pack",
    "cents": 395,
@@ -607,6 +593,20 @@
    "store": "Galactic Toys & Collectibles",
    "image": "https://cdn.shopify.com/s/files/1/0878/5254/files/810155276195_1.jpg?v=1793072711",
    "refCents": 599,
+   "refLabel": "median store price",
+   "savingPct": 34
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Riftbound Unleashed Champion Deck (Vex)",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Unleashed%20Champion%20Deck%20(Vex)",
+   "cents": 1999,
+   "currency": "USD",
+   "store": "JWW Sports Cards & Gaming",
+   "image": "https://cdn.shopify.com/s/files/1/0711/3811/5887/files/678155_in_1000x1000_dbeb2b99-ae06-4969-91cc-0f14f9915107.jpg?v=1776089236",
+   "refCents": 3050,
    "refLabel": "median store price",
    "savingPct": 34
   }
