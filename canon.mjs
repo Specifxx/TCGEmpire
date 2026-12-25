@@ -2,7 +2,7 @@ const get = async (u) => { const r = await fetch(u, { headers: { "user-agent": "
 for (const site of ["https://dexcompare.io", "https://mtgcompare.app"]) {
   const [, xml] = await get(`${site}/sitemap.xml`);
   const locs = [...xml.matchAll(/<loc>([^<]+)/g)].map((m) => m[1]);
-  const guides = locs.filter((l) => /\/guides\/[^/]+$/.test(l));
+  const guides = locs.filter((l) => /\/guides\/[^/]+$/.test(l) && !/best-.*-to-buy/.test(l));
   console.log(site, "entries", locs.length, "guides", guides.length);
   for (const g of guides.slice(0, 2)) for (const c of ["us", "uk", "au"]) {
     const u = g.replace(/\/(us|uk|au|ca|nz|eu|sg)\//, `/${c}/`);
