@@ -1,0 +1,19 @@
+# One-off, read-only (25 Dec 2026): Search Console counts for the SEO redesign. Branch only, never merged.
+name: SEO probe
+on:
+  push:
+    branches: [claude/project-thread-x67fqf]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - env:
+          GSC_SA_KEY: ${{ secrets.GSC_SA_KEY }}
+        run: node probe.mjs
