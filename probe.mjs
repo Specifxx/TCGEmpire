@@ -8,17 +8,18 @@ const tok = (await (await fetch("https://oauth2.googleapis.com/token", { method:
 const H = { Authorization: `Bearer ${tok}`, "Content-Type": "application/json" };
 const day = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
 const q = async (site, body) => { const rows = []; for (let st = 0; st < 100000; st += 25000) { const r = await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`, { method: "POST", headers: H, body: JSON.stringify({ rowLimit: 25000, startRow: st, dataState: "all", ...body }) }); const j = await r.json(); if (j.error) { console.log(site, j.error.message); return rows; } rows.push(...(j.rows ?? [])); if ((j.rows ?? []).length < 25000) break; } return rows; };
+if (process.env.PART === "analytics") {
 const sites = (await (await fetch("https://www.googleapis.com/webmasters/v3/sites", { headers: H })).json()).siteEntry ?? [];
 console.log("## PROPERTIES", sites.map((x) => x.siteUrl + ":" + x.permissionLevel).join(" "));
 const BUY = new Set(["usa", "can", "gbr", "aus", "nzl", "sgp", "irl"]);
 const tot = (rows) => rows.reduce((a, r) => { a.c += r.clicks; a.i += r.impressions; a.p += r.position * r.impressions; return a; }, { c: 0, i: 0, p: 0 });
 console.log("## WEEKS (buying countries only): clicks/impr/pos, newest first");
-for (const x of sites) {
+await Promise.all(sites.map(async (x) => {
   const rows = await q(x.siteUrl, { startDate: day(70), endDate: day(1), dimensions: ["date", "country"] });
-  if (!rows.length) continue; const w = [];
+  if (!rows.length) return; const w = [];
   for (let k = 0; k < 9; k++) { const a = tot(rows.filter((r) => BUY.has(r.keys[1]) && r.keys[0] <= day(1 + 7 * k) && r.keys[0] > day(8 + 7 * k))); w.push(`${a.c}/${a.i}/${a.i ? (a.p / a.i).toFixed(0) : "-"}`); }
   console.log(x.siteUrl, w.join("  "));
-}
+}));
 const tpl = (u) => { const p = new URL(u).pathname.split("/").filter(Boolean); const reg = /^(us|uk|au|ca|nz|eu|sg|ae)$/.test(p[0]) ? p.shift() : "-"; return [reg, p.length === 0 ? "home" : p.length === 1 ? "/" + p[0] : "/" + p[0] + "/*"]; };
 for (const h of ["dexcompare.io", "mtgcompare.app", "riftcompare.com", "tcgprices.app", "opcompare.app"]) {
   const site = "sc-domain:" + h;
@@ -33,21 +34,25 @@ for (const h of ["dexcompare.io", "mtgcompare.app", "riftcompare.com", "tcgprice
   const sm = (await (await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/sitemaps`, { headers: H })).json()).sitemap ?? [];
   console.log(" sitemaps\n  " + sm.map((x) => `${x.path} read=${x.lastDownloaded} pending=${x.isPending} err=${x.errors} n=${x.contents?.[0]?.submitted}`).join("\n  "));
 }
-const ins = async (h, p) => { for (let t = 0; t < 3; t++) { const r = await fetch("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", { method: "POST", headers: H, body: JSON.stringify({ inspectionUrl: `https://${h}${p}`, siteUrl: "sc-domain:" + h }) }).catch(() => null); if (r?.ok) return (await r.json()).inspectionResult?.indexStatusResult ?? {}; await new Promise((f) => setTimeout(f, 2000)); } return { coverageState: "ERR" }; };
-for (const h of ["dexcompare.io", "mtgcompare.app"]) {
+
+process.exit(0);
+}
+const tpl = (u) => { const p = new URL(u).pathname.split("/").filter(Boolean); const reg = /^(us|uk|au|ca|nz|eu|sg|ae)$/.test(p[0]) ? p.shift() : "-"; return [reg, p.length === 0 ? "home" : p.length === 1 ? "/" + p[0] : "/" + p[0] + "/*"]; };
+const ins = async (h, p) => { for (let t = 0; t < 3; t++) { const r = await fetch("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", { method: "POST", headers: H, body: JSON.stringify({ inspectionUrl: `https://${h}${p}`, siteUrl: "sc-domain:" + h }), signal: AbortSignal.timeout(25000) }).catch(() => null); if (r?.ok) return (await r.json()).inspectionResult?.indexStatusResult ?? {}; await new Promise((f) => setTimeout(f, 2000)); } return { coverageState: "ERR" }; };
+for (const h of [process.env.PART]) {
   const idx = await (await fetch(`https://${h}/sitemap.xml`)).text(); const urls = [];
   const locs = (t) => [...t.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   if (idx.includes("<sitemapindex")) for (const c of locs(idx)) urls.push(...locs(await (await fetch(c)).text())); else urls.push(...locs(idx));
   const paths = [...new Set(urls.map((u) => new URL(u).pathname))]; console.log(`## ${h} sitemap URLs ${paths.length}`);
   const by = {}; for (const p of paths) { const k = tpl("https://x" + p).join(" "); by[k] = (by[k] ?? 0) + 1; } console.log(Object.entries(by).sort((a, b) => b[1] - a[1]).map((e) => e.join("=")).join("; "));
   const set = new Set(paths); const prods = paths.filter((p) => p.startsWith("/us/p/")).map((p) => p.slice(3)).filter((r) => ["au", "uk", "ca"].every((g) => set.has(`/${g}${r}`)));
-  const sample = prods.filter((_, i) => i % Math.max(1, Math.floor(prods.length / 60)) === 0).slice(0, 60);
+  const sample = prods.filter((_, i) => i % Math.max(1, Math.floor(prods.length / 40)) === 0).slice(0, 40);
   const jobs = sample.flatMap((r) => ["us", "au", "uk", "ca"].map((g) => [g, r])); const out = {};
-  await Promise.all(Array.from({ length: 15 }, async () => { while (jobs.length) { const [g, r] = jobs.shift(); (out[r] ??= {})[g] = await ins(h, `/${g}${r}`); } }));
+  await Promise.all(Array.from({ length: 40 }, async () => { while (jobs.length) { const [g, r] = jobs.shift(); (out[r] ??= {})[g] = await ins(h, `/${g}${r}`); } }));
   const st = {}; let canonOther = 0;
   for (const r of sample) { const line = ["us", "au", "uk", "ca"].map((g) => { const o = out[r][g]; (st[g] ??= {})[o.coverageState] = (st[g][o.coverageState] ?? 0) + 1; const gc = o.googleCanonical ? new URL(o.googleCanonical).pathname : ""; const other = gc && gc !== `/${g}${r}`; if (other) canonOther++; return `${g}:${(o.coverageState ?? "?").slice(0, 14)}${other ? "->" + gc : ""}@${(o.lastCrawlTime ?? "never").slice(0, 10)}`; }); console.log(r, line.join(" | ")); }
   console.log("STATE", JSON.stringify(st), "canonical elsewhere", canonOther);
-  const hub = paths.filter((p) => !p.includes("/p/")); const hs = hub.filter((_, i) => i % Math.max(1, Math.floor(hub.length / 150)) === 0).slice(0, 150); const hst = {}; const hj = [...hs];
-  await Promise.all(Array.from({ length: 15 }, async () => { while (hj.length) { const p = hj.shift(); const o = await ins(h, p); const k = tpl("https://x" + p).join(" "); (hst[k] ??= {})[o.coverageState] = (hst[k][o.coverageState] ?? 0) + 1; } }));
+  const hub = paths.filter((p) => !p.includes("/p/")); const hs = hub.filter((_, i) => i % Math.max(1, Math.floor(hub.length / 100)) === 0).slice(0, 100); const hst = {}; const hj = [...hs];
+  await Promise.all(Array.from({ length: 40 }, async () => { while (hj.length) { const p = hj.shift(); const o = await ins(h, p); const k = tpl("https://x" + p).join(" "); (hst[k] ??= {})[o.coverageState] = (hst[k][o.coverageState] ?? 0) + 1; } }));
   console.log("NON-PRODUCT", Object.entries(hst).map(([k, v]) => k + " " + JSON.stringify(v)).join("\n  "));
 }
