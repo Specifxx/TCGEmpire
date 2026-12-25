@@ -1,0 +1,17 @@
+name: Live look collect (one-off)
+on:
+  push:
+    branches: [claude/live-look-collect]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { run-id: "51792633981", github-token: "${{ github.token }}", path: all }
+      - run: |
+          cd all && git init -q -b claude/live-look-out && git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add -A && git commit -qm "Live look pictures (temporary)" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" claude/live-look-out
