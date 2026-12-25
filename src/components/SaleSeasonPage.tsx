@@ -167,6 +167,7 @@ export async function SaleSeasonPage({ slug }: { slug: SaleSlug }) {
       <SaleHowWeCalculate />
 
       <div className="mt-8 flex flex-wrap gap-2 text-sm">
+        {slug === "boxing-day" && <Link href="/guides/riftbound-boxing-day-sales-2026" className="btn-ghost">Cheaper than Black Friday?</Link>}
         <Link href="/sealed" className="btn-ghost">All sealed prices</Link>
         <Link href="/black-friday" className="btn-ghost">Black Friday deals</Link>
         <Link href="/sets/radiance" className="btn-ghost">Radiance prices</Link>

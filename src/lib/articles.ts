@@ -14,6 +14,7 @@ import { COLLECTION_ARTICLES } from "./content/collection-articles";
 import { TREND_ARTICLES } from "./content/trend-articles";
 import { LEGACY_DECEMBER_ARTICLES } from "./content/legacy-december-articles";
 import { BOX_CHOICE_ARTICLES } from "./content/box-choice-articles";
+import { BOXING_DAY_ARTICLES } from "./content/boxing-day-articles";
 import { monthYear } from "./content/month-year";
 import { REACTION_REMINDERS } from "./keywords";
 import { DECK_WATCH_LIMIT, SEALED_CHECK_CADENCE } from "./alert-limits";
@@ -13732,6 +13733,7 @@ The numbered list as it fills, with filters, is on [the Legacy card list](/sets/
   ...RIOT_DRAWINGS_ARTICLES,
   ...COLLECTION_ARTICLES,
   ...TREND_ARTICLES,
+  ...BOXING_DAY_ARTICLES,
   ...BOX_CHOICE_ARTICLES,
   ...LEGACY_DECEMBER_ARTICLES,
   {
