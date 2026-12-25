@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { OutboundLink } from "./OutboundLink";
 import { useCountry } from "./CountryProvider";
 import { formatMoney } from "@/lib/format";
-import { adPriceFromUsd } from "@/lib/fx";
+import { adPriceUsd } from "@/lib/fx";
 import { currencyOf, type Country } from "@/lib/country";
 import { affiliateUrl } from "@/lib/affiliate";
 import { ebayImg } from "@/lib/ebay";
@@ -47,7 +47,7 @@ export function railTiles(data: MiniData, country: string, where: "inline" | "do
     href: affiliateUrl(p.url, `tcg_${where}${arm}`, `/${where}-ads`),
     image: p.imageUrl,
     name: p.name,
-    price: adPriceFromUsd(p.priceCents, currencyOf(country as Country)),
+    price: adPriceUsd(p.priceCents),
     cardId: p.cardId,
     cents: p.priceCents,
   }));

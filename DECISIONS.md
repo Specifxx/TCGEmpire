@@ -30560,3 +30560,15 @@ the model for the layout. Our own names and words throughout ("some of the copie
 - **Rolling back:** `ProLanding` and `ProPricePicker` are still in the repo, unused; put them back in `app/premium/page.tsx`.
 
 `tests/plans.test.ts`.
+
+## 2026-12-25: a TCGplayer price stays in US$ in every region (owner)
+
+Owner: "even let's say if rifcompare is in Australian mode ... you can only buy it in USD and it ships to Australia. We should keep the
+USD there. Like we should indicate it like in the native currency." TCGplayer's ad tiles (rails, inline block, phone strips, dock,
+takeover, deals bubble) show the US$ price TCGplayer charges, written "US$" outside the US, and say so in the block's note. This reverses
+the ≈ conversion of 2026-12-10 (his earlier ask); a price in a currency the shop does not charge is not a price anyone pays. The history
+chart's TCGplayer line is still converted, and labelled so: two currencies cannot share one axis. `tests/ad-native-currency.test.ts`.
+Here it also covers TCGplayer's own rows. Its UK, SG, CA and EU rows are stored converted so that they can be ranked among the local
+shops; they still rank by that figure, but the row shows the US$ price with "≈" and the local figure small under it, the postage in US$, and the
+cart line in US$ (`lib/native-price.ts`: the card's own US row, else worked back through the rate, else the row reads as before). The
+Australian reference block shows US$ only. Headline "from" figures and rankings stay in the visitor's currency. `tests/native-price.test.ts`.

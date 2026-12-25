@@ -65,13 +65,9 @@ export function gbpCentsToEur(gbpCents: number): number {
   return convertCents(gbpCents, "GBP", "EUR");
 }
 
-// A TCGplayer (US$) price on an ad tile, in the visitor's own currency (owner, 2026-12-10: "the TCG banner ad prices are in usd
-// but must change [with the] region switch"). TCGplayer sells in US$, so outside the US the figure is our conversion at the rates
-// above, marked "≈" and never a quote; the tile's note says it is converted. The click event still carries the real US$ price.
-export function adPriceFromUsd(usdCents: number, currency: string): string {
-  if (currency === "USD") return formatMoney(usdCents, "USD");
-  return `≈${formatMoney(convertUsdCents(usdCents, currency), currency)}`;
-}
+// A TCGplayer price on an ad tile stays in US$, the currency TCGplayer charges, whatever market the visitor picked (owner, 2026-12-25:
+// "you can only buy it in USD and it ships to Australia. We should keep the USD there", reversing the conversion of 2026-12-10).
+export const adPriceUsd = (usdCents: number): string => formatMoney(usdCents, "USD");
 
-// The line under an ad block that shows TCGplayer prices: empty in the US.
-export const AD_FX_NOTE = "Prices ≈ converted from TCGplayer's US$ price.";
+// The line under an ad block that shows TCGplayer prices, outside the US.
+export const AD_USD_NOTE = "TCGplayer prices are in US$, the currency it charges.";

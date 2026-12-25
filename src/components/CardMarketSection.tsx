@@ -9,7 +9,7 @@ import { CardmarketPrice } from "./CardmarketPrice";
 import { formatMoney, timeAgo } from "@/lib/format";
 import { CartAddButton } from "@/components/cart/CartAddButton";
 import { PIN_OUTLINE, computeMarket, rowOutline, rowStoreUrl, pinMarketplaces, stockElsewhere, type ComputedRow, type MarketRow } from "@/lib/market-rows";
-import { convertUsdCents } from "@/lib/fx";
+import { nativeUsdCents, nativeUsdShip } from "@/lib/native-price";
 import { AffiliateDisclosure, PaidLinkTag } from "./AffiliateDisclosure";
 import { ReportPriceButton } from "./ReportPriceButton";
 import { StoreCodeChip } from "./StoreCodeChip";
@@ -531,6 +531,9 @@ export function CardPriceComparison({
   // more says by how much.
   const renderRow = (p: ComputedRow, pinned: boolean) => {
     const i = prices.indexOf(p);
+    // TCGplayer charges US$ in every market: its converted row reads in US$ (owner, 2026-12-25), with the figure it is ranked by under it.
+    const usd = nativeUsdCents(p, rows);
+    const usdShip = usd == null ? null : nativeUsdShip(p, p.ship);
     // Owner, 2026-11-18: the cheapest mark is loud only on a paid row; a plain store gets a small neutral tag and a note.
     const best = bestTreatment(i === 0 && prices.length > 1, { ebay: p.retailer.startsWith("ebay"), source: p.retailer, paid: isPaidLink(p.buyHref) });
     return (
@@ -593,7 +596,7 @@ export function CardPriceComparison({
                     })()}
                     <span className="text-up">● In stock</span>
                     <span>
-                      {p.ship == null ? "postage at checkout" : p.ship === 0 ? "free postage" : `+ ${fmt(p.ship)} postage`}
+                      {p.ship == null ? "postage at checkout" : p.ship === 0 ? "free postage" : `+ ${usdShip ? formatMoney(usdShip, "USD") : fmt(p.ship)} postage`}
                     </span>
                     {p.ship == null && p.policyUrl && (
                       <a
@@ -616,8 +619,9 @@ export function CardPriceComparison({
                 </div>
                 <div className="shrink-0 text-right">
                   <div className={`num text-lg font-bold ${best === "loud" ? "text-accent" : "text-white"}`}>
-                    {fmt(p.priceCents)}
+                    {usd != null ? formatMoney(usd, "USD") : fmt(p.priceCents)}
                   </div>
+                  {usd != null && <div className="num text-[11px] text-slate-500">≈ {fmt(p.priceCents)}</div>}
                   {pinned && i > 0 && prices[0].priceCents > 0 && (
                     <div className="num text-[11px] text-slate-500">
                       {/* Under 1% the rounded figure read "+0%" on a dearer row (2026-12-11), so a small gap shows the money. */}
@@ -628,11 +632,11 @@ export function CardPriceComparison({
                           : "same as cheapest"}
                     </div>
                   )}
-                  {secondaryFmt(p.priceCents) && (
+                  {usd == null && secondaryFmt(p.priceCents) && (
                     <div className="num text-[11px] text-slate-500">≈ {secondaryFmt(p.priceCents)}</div>
                   )}
                   {p.ship != null && (
-                    <div className="num text-[11px] text-slate-400">≈ {fmt(p.delivered)} delivered</div>
+                    <div className="num text-[11px] text-slate-400">≈ {usd != null && usdShip != null ? formatMoney(usd + usdShip, "USD") : fmt(p.delivered)} delivered</div>
                   )}
                 </div>
                 {/* Full-width below the row on phones; inline button on sm+.
@@ -652,8 +656,8 @@ export function CardPriceComparison({
                   storeName={p.retailerName}
                   title={displayName}
                   detail={[p.condition, p.isFoil ? "Foil" : null].filter(Boolean).join(" · ") || null}
-                  priceCents={p.priceCents}
-                  currency={m.currency}
+                  priceCents={usd ?? p.priceCents}
+                  currency={usd != null ? "USD" : m.currency}
                   image={image}
                   className="text-slate-300"
                 />
@@ -881,9 +885,8 @@ export function CardPriceComparison({
                     {(tcg.usdCents ?? tcg.usdCentsFoil) != null && (
                       <div className="shrink-0 text-right">
                         <div className="num text-lg font-bold text-white">
-                          {formatMoney(convertUsdCents((tcg.usdCents ?? tcg.usdCentsFoil)!, COUNTRIES[country].currency), COUNTRIES[country].currency)}
+                          {formatMoney((tcg.usdCents ?? tcg.usdCentsFoil)!, "USD")}
                         </div>
-                        <div className="num text-[11px] text-slate-500">{formatMoney((tcg.usdCents ?? tcg.usdCentsFoil)!, "USD")}</div>
                       </div>
                     )}
                     {tcg.href && (
@@ -894,8 +897,8 @@ export function CardPriceComparison({
                         storeName="TCGplayer"
                         title={displayName}
                         detail={(tcg.usdCents ?? tcg.usdCentsFoil) == null ? "Search results" : tcg.usdCents == null ? "Foil" : null}
-                        priceCents={(tcg.usdCents ?? tcg.usdCentsFoil) != null ? convertUsdCents((tcg.usdCents ?? tcg.usdCentsFoil)!, COUNTRIES[country].currency) : 0}
-                        currency={COUNTRIES[country].currency}
+                        priceCents={tcg.usdCents ?? tcg.usdCentsFoil ?? 0}
+                        currency="USD"
                         image={image}
                         className="text-slate-300"
                       />

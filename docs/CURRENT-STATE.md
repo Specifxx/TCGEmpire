@@ -1314,6 +1314,8 @@ longer lands on its entry.
   NM listing of the card's printing (Foil for Rare, Epic and Showcase, from
   TCGplayer's rarity, since `foilOnly` is never set), else TCGplayer's market
   (last-sold) price, in stock either way.
+  It is shown in US$, the currency TCGplayer charges, in every market, as are its ads; the converted figure only ranks the
+  row and sits small under it (`lib/native-price.ts`). [2026-12-25](../DECISIONS.md#L30537)
   In Australia it stays a reference, never a row. Other references (Cardmarket;
   `tcgplayer_market`) still sit below the comparison, never in it. Its search is read by product id, never in TCGplayer's own shifting
   order, and again until every id has come back; a product under a wrong number is pinned in `PROMO_PRODUCT_OVERRIDES` ([2026-12-22](../DECISIONS.md#L29953)).

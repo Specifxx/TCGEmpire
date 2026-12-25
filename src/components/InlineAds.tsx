@@ -6,7 +6,7 @@ import { OutboundLink } from "./OutboundLink";
 import { useCountry } from "./CountryProvider";
 import { affiliateUrl, ebaySearchUrl } from "@/lib/affiliate";
 import { inlinePicksUrl } from "@/lib/inline-picks-url";
-import { AD_FX_NOTE } from "@/lib/fx";
+import { AD_USD_NOTE } from "@/lib/fx";
 import { railTiles, TCG_SEARCH, type MiniData, type Tile } from "./PhoneDockAds";
 import { CORE_QUIET } from "@/lib/core-quiet";
 /** = GutterAds GUTTER_MIN (kept here, not imported: GutterAds imports this file). tests/phone-tcg-ads.test.ts pins them equal. */
@@ -150,7 +150,7 @@ function InlineAdsOn({ setCode = "", pageType, className = "", arm = "" }: { set
         ctaRetailer="tcgplayer_inline"
         tiles={tcg}
         retailer="tcgplayer_inline"
-        note={`Affiliate links: RiftCompare may earn a commission, at no extra cost to you.${country !== "US" ? ` ${AD_FX_NOTE}` : ""}`}
+        note={`Affiliate links: RiftCompare may earn a commission, at no extra cost to you.${country !== "US" ? ` ${AD_USD_NOTE}` : ""}`}
         pageType={pt}
         country={country}
       />
@@ -237,7 +237,7 @@ function PhoneTcgAds({ pageType, className = "", at }: { pageType: string; class
             <span className="text-[10px] leading-3 text-slate-500">Ad</span>
             <span className="text-sm font-bold tracking-tight text-white">Popular sealed on TCGplayer</span>
           </p>
-          <p className="truncate text-[11px] text-slate-400">Most popular first · TCGplayer{country !== "US" ? " · prices ≈ converted from US$" : " prices"}</p>
+          <p className="truncate text-[11px] text-slate-400">Most popular first · TCGplayer{country !== "US" ? " · prices in US$" : " prices"}</p>
         </div>
         <OutboundLink href={affiliateUrl(TCG_SEARCH, "tcg_phone", `/${pt}`)} retailer="tcgplayer_phone" country={country} pageType={pt} surface="phone_tcg_ads" className="shrink-0 whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-ink-950 hover:bg-slate-200">
           Browse →
@@ -272,7 +272,7 @@ function PhoneTopStrip({ tiles, pageType, className, country }: { tiles: Tile[] 
       <div className="flex h-5 shrink-0 items-center justify-between gap-2">
         <p className="flex min-w-0 items-center gap-1.5">
           <span className="text-[10px] leading-3 text-slate-500">Ad</span>
-          <span className="truncate text-xs font-bold tracking-tight text-white">Top sealed · TCGplayer{country !== "US" ? " · ≈ from US$" : ""}</span>
+          <span className="truncate text-xs font-bold tracking-tight text-white">Top sealed · TCGplayer{country !== "US" ? " · in US$" : ""}</span>
         </p>
         <OutboundLink href={affiliateUrl(TCG_SEARCH, "tcg_phone", `/${pt}`)} retailer="tcgplayer_phone" country={country} pageType={pt} surface="phone_tcg_ads" className="shrink-0 whitespace-nowrap text-[11px] font-semibold text-slate-300 hover:text-white">
           Browse →
