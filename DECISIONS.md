@@ -30503,3 +30503,14 @@ exposure the boxes programme is flat (buy +13%, p 0.20; paid -9%; sealed -11%). 
 
 m1 (quick view "Compare with another product") is cut under the 20 Dec rule: buy -10% (p 0.049) pooled, -21% on MTG (p 0.001) with
 visitors even, paid -15%. Dex and MTG `lib/xp.ts` end it 25 Dec 05:00 UTC; `to` here is 2026-12-24.
+
+## 2026-12-25: The two price guides Google's AI answers show most now open with real falls
+
+Search Console's AI data (`searchAnalytics/query` with `scope: "generativeAi"`, no query or position in it) says which pages Google's AI
+answers show. `why-riftbound-card-prices-change` was shown 292 times and clicked 4 in the 28 days to 23 December;
+`are-riftbound-cards-a-real-investment` 143 and 1. The first gave only mechanisms and no number, the second still said our prices went back
+eleven days. Both now open with the same measured answer: TCGplayer's market price for the same 1,700 cards on 20 November and 25 December
+(`data/price-history/tcg-market/`), the middle change per price band and how many fell. Only cards priced on both days count, a card's
+band is its price on the first day, and "no change" over US$100 is explained (some sell too rarely to update). The guides say what
+happened, never why as a fact, and make no forecast. URLs, titles and h1s are unchanged. The investment post keeps its August text under a
+dated heading.

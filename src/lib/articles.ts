@@ -10606,10 +10606,10 @@ Every Crystal Rose card's cheapest current price across every store RiftCompare 
     category: "guide",
     title: "Why Riftbound Card Prices Change",
     excerpt:
-      "What actually moves Riftbound prices: print runs, launch-week supply, bans and tournament results — and why a newer set can cost less than an older one.",
+      "Most Riftbound cards got cheaper from 20 November to 25 December 2026; cards over US$100 mostly held. What fell, by how much, and what moves prices.",
     author: "RiftCompare",
     date: "2026-07-31",
-    updated: CORRECTED,
+    updated: "2026-12-25",
     readMins: 8,
     tags: ["prices", "market", "price history", "buying guide", "riftbound"],
     browseCta: {
@@ -10617,7 +10617,34 @@ Every Crystal Rose card's cheapest current price across every store RiftCompare 
       label: "See what's moving right now →",
       blurb: "Price movers tracks which Riftbound cards are climbing and cooling across every store we compare.",
     },
-    body: `"Why is Riftbound so expensive?" "When will prices drop?" "Why is one set cheaper than a newer one?" These are some of the most-asked questions about the game, and most answers you'll find are guesses.
+    body: `**Most Riftbound cards are getting cheaper, and the expensive ones are not.** We compared TCGplayer's US market price for 1,700 cards on 20 November and 25 December 2026. The typical card worth US$1 to US$100 lost about 21%. The typical card worth more than US$100 did not move.
+
+## Are Riftbound prices dropping? What five weeks of prices show
+
+| Price on 20 Nov 2026 | Typical change by 25 Dec | Cards that fell |
+| --- | --- | --- |
+| US$1 to US$5 | down 25% | 177 of 215 |
+| US$5 to US$20 | down 18% | 78 of 106 |
+| US$20 to US$100 | down 18% | 106 of 122 |
+| Over US$100 | no change | 73 of 158 |
+
+"Typical" is the middle card of each group. Some cards over US$100 sell so rarely that their market price did not update at all, so read "no change" as "no clear fall", not as a promise that they hold.
+
+The fall was not the same in every set. Among cards worth US$1 or more:
+
+- **[Radiance](/sets/radiance):** typical card down 25%, with 81 of 84 cards lower.
+- **[Origins](/sets/origins):** down 22%.
+- **[Vendetta](/sets/vendetta):** down 19%.
+- **[Spirit Forged](/sets/spiritforged):** down 8%.
+- **[Unleashed](/sets/unleashed):** down 6%.
+
+Sealed boxes slipped too. The cheapest Origins booster box in stock at a US store went from US$157.99 to US$124.99 over the same five weeks, Unleashed from US$161.00 to US$139.99 and Radiance from US$90.64 to US$84.95. Origins boxes have their own story, because Riot has said it has no more reprints planned: see **[is Origins still being printed?](/guides/is-riftbound-origins-still-being-printed)**.
+
+Prices tell you what happened, not why. The rest of this guide covers the usual causes, and **[price movers](/movers)** shows what is moving today.
+
+## Why are Riftbound cards so expensive?
+
+Most are not. On 25 December, about two in three of the cards we compared had a market price under US$1. The high prices sit in a small group: signed cards, overnumbered cards and event prizes, which appear rarely and which collectors want whether or not they are good in a deck. Cards that strong decks need come next.
 
 This guide explains the **mechanisms** — the things that actually push a Riftbound card's price up or down — so you can read the market yourself instead of taking anyone's word for it. Where a number matters, we point you at the **live** figure on RiftCompare rather than printing one here that would be stale within days.
 
@@ -10707,6 +10734,7 @@ On that last point, our position is straightforward: we report what the market i
 For a worked example of a card that moved on play rather than scarcity — an Epic that went from US$4 to US$34 in five weeks — see **[Astral Heron: why its price is rising](/blog/astral-heron-riftbound-price-rising-how-to-play)**. Rising Cards, which ranks cards by demand and price-timing signals, is laid out in **[RiftCompare Premium explained](/blog/riftcompare-premium-explained)**.
 `,
     faq: [
+      { q: "Why are Riftbound card prices dropping?", a: "Between 20 November and 25 December 2026 the typical card worth US$1 to US$100 lost about 21% of its TCGplayer market price, while the typical card over US$100 did not move. New supply is the most common reason prices fall, and Radiance, the newest set in that comparison, fell the most. The prices alone do not prove the cause." },
       { q: "Why are Riftbound cards so expensive?", a: "Usually it's limited supply meeting concentrated demand — a card that's needed in strong decks, or a chase print that appears rarely per box. Price also varies by market depending on local stock and import costs, so \"expensive\" can mean something different depending where you're buying." },
       { q: "When do Riftbound prices usually drop?", a: "The most reliable driver of a price fall is new supply — a restock or reprint reaching a market that had run short. Beyond that, the heavy opening that happens around a set's launch is when the most copies enter circulation at once." },
       { q: "Why is a newer Riftbound set cheaper than an older one?", a: "Newness isn't what sets price — availability is. A newly launched set has a large amount of product being opened in a short window, while an older set may have stopped being restocked. Compare any two sets directly on their set pages to see the current picture." },
@@ -12688,9 +12716,10 @@ The same pattern repeats on **Ahri, Inquisitive** in Spirit Forged: SFD 227/221 
     category: "blog",
     title: "Are Riftbound Cards a Real Investment?",
     excerpt:
-      "Written in August 2026, when our price tracking went back only eleven days: what that meant for anyone asking if Riftbound cards are an investment.",
+      "Most Riftbound cards lost value from 20 November to 25 December 2026, and nobody has a long record yet. What the prices show, and what selling costs.",
     author: "RiftCompare",
     date: "2026-08-15",
+    updated: "2026-12-25",
     readMins: 9,
     tags: ["investing", "opinion", "market analysis", "risk", "collecting"],
     hero: {
@@ -12698,15 +12727,16 @@ The same pattern repeats on **Ahri, Inquisitive** in Spirit Forged: SFD 227/221 
       alt: "Ahri, Nine-Tailed Fox (OGN 303*/298), the Signature printing — priced nine times its unsigned twin, and the clearest real example of where Riftbound value actually sits today",
     },
     summary: [
-      "**This is analysis, not financial advice — and the honest headline finding is that nobody has enough data yet to give real investment advice about Riftbound cards.** Our own price tracking, which follows the game's most-traded singles, only goes back eleven days as of this writing.",
-      "**We can't tell you the 7-day or 30-day return, because those numbers don't exist yet.** Not \"we won't say\" — the data literally isn't there. Neither window has enough price history behind it yet.",
+      "**Update, 25 December 2026: most Riftbound cards lost value over the past five weeks.** The typical card worth US$1 to US$100 fell about 21% on TCGplayer between 20 November and 25 December. The typical card over US$100 did not move. That is five weeks, not a track record.",
+      "**This is analysis, not financial advice — and the honest headline finding is that nobody has enough data yet to give real investment advice about Riftbound cards.** When this article was first written, on 15 August, our own price tracking went back eleven days.",
+      "**A long-run return still does not exist.** The game is too young for one, so be wary of anyone who quotes a yearly figure for Riftbound.",
       "**What we can show you is real and current:** which printings already carry genuine scarcity premiums (one card is worth 9× its twin for a single printed signature), how volatile a market this thin already looks, and exactly what it costs to buy and sell.",
       "**If you already own cards and want to know what they're worth, that's a different — and answerable — question.** [Set a free price alert](/alerts) rather than guessing.",
     ],
     faq: [
       {
         q: "Are Riftbound cards a good investment?",
-        a: "Nobody can honestly answer that yet, ourselves included. Riftbound has released five sets, the newest of which is two weeks old, and our own price tracking only goes back to 4 August 2026. There is no multi-year track record to point to, up or down. What we can tell you is what the market looks like today: real prices, real fees, real volatility. Whether today's prices look smart in five years is not something the data can answer yet.",
+        a: "Nobody can honestly say yes yet. Between 20 November and 25 December 2026 the typical card worth US$1 to US$100 lost about 21% of its TCGplayer market price, and the typical card over US$100 did not move. There is no record of several years to point to, up or down, and selling on eBay or TCGplayer usually costs 13% or more in fees. Buy cards you want to play or keep, not ones you need to resell.",
       },
       {
         q: "What actually makes a Riftbound card valuable right now?",
@@ -12749,7 +12779,29 @@ The same pattern repeats on **Ahri, Inquisitive** in Spirit Forged: SFD 227/221 
         take: 6,
       },
     ],
-    body: `Type "are Pokémon cards a real investment" into a search engine and you'll find guides pulling on three decades of PSA grading volumes and named auction sales to answer it — Pikachu Illustrator, Charizard's climb, all of it dated, sourced, arguable but *checkable*.
+    body: `**As of 25 December 2026, the recent answer is no for most cards.** We compared TCGplayer's US market price for the same cards on 20 November and 25 December:
+
+| Price on 20 Nov 2026 | Typical change by 25 Dec | Cards that fell |
+| --- | --- | --- |
+| US$1 to US$5 | down 25% | 177 of 215 |
+| US$5 to US$20 | down 18% | 78 of 106 |
+| US$20 to US$100 | down 18% | 106 of 122 |
+| Over US$100 | no change | 73 of 158 |
+
+Five weeks is short, and December is one season. It does show that owning a mid-priced card was a cost, not a gain, before any selling fee.
+
+## What about Origins, and old sets in general?
+
+Two facts matter if you are thinking of holding cards or boxes:
+
+- **Origins has no more reprints planned**, by Riot's own account, but Riot did not rule one out. Its booster box still cost less on 25 December than on 20 November. The dates and prices are in **[is Origins still being printed?](/guides/is-riftbound-origins-still-being-printed)**
+- **The first five sets are due to leave Standard in 2028.** Cards that are expensive because decks need them lose part of that demand when they leave. See **[Riftbound rotation](/guides/riftbound-format-legality-rotation)**.
+
+## How this looked in August 2026
+
+*Everything below was written on 15 August 2026, and its prices are from that day.*
+
+Type "are Pokémon cards a real investment" into a search engine and you'll find guides pulling on three decades of PSA grading volumes and named auction sales to answer it — Pikachu Illustrator, Charizard's climb, all of it dated, sourced, arguable but *checkable*.
 
 Type the same question with "Riftbound" instead, and there's no honest way to answer it the same way. Not because we don't want to. Because the data doesn't exist yet.
 
