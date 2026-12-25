@@ -6,6 +6,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { PUBLIC_MODELS } from "../src/lib/public-data/models";
@@ -94,4 +95,35 @@ test("a store-pinned listing query reads the retailer index and answers exactly 
     assert.deepEqual(rows.map((r) => r.priceCents), scan.map((r) => r.priceCents).sort((a, b) => a - b).slice(0, 24), key);
   }
   resetPublicDataSource();
+});
+
+test("the packed price history reads back as the day files, and a stale copy is ignored", () => {
+  const cwd = process.cwd();
+  const root = join(scratch, "history");
+  const run = (code: string) =>
+    execFileSync(process.execPath, ["--import", "tsx", "--input-type=module", "-e", code], { cwd, env: { ...process.env, PRICE_HISTORY_DIR: join(root, "days") }, encoding: "utf8" }).trim();
+  for (const sub of ["cards", "tcg-market"]) {
+    mkdirSync(join(root, "days", sub), { recursive: true });
+    writeFileSync(join(root, "days", sub, "2026-12-01.json"), JSON.stringify({ prices: { a: 100, b: 5 } }));
+    writeFileSync(join(root, "days", sub, "2026-12-03.json"), JSON.stringify({ prices: { a: 120, bad: 0 } }));
+  }
+  mkdirSync(join(root, ".public-data-pack"));
+  const out = run(`
+    import fs from "node:fs";
+    import path from "node:path";
+    const { packPriceHistory, resetPriceHistoryStore, cardHistoryRows, tcgMarketHistory } = await import(${JSON.stringify(join(cwd, "src/lib/price-history-store.ts"))}).then((m) => m.default ?? m);
+    process.chdir(${JSON.stringify(root)});
+    const read = () => { resetPriceHistoryStore(); return JSON.stringify([cardHistoryRows(), tcgMarketHistory("a")]); };
+    const plain = read();
+    packPriceHistory();
+    const opened = [];
+    const real = fs.readFileSync;
+    fs.readFileSync = (f, ...a) => { opened.push(path.basename(String(f))); return real(f, ...a); };
+    const packed = read();
+    const older = opened.includes("2026-12-01.json");
+    fs.writeFileSync(path.join(process.env.PRICE_HISTORY_DIR, "cards", "2026-12-04.json"), JSON.stringify({ prices: { a: 130 } }));
+    const after = JSON.parse(read())[0].filter((r) => r.cardId === "a").map((r) => r.lowestPriceCents);
+    console.log(JSON.stringify({ same: plain === packed, rows: JSON.parse(plain)[0].length, older, after }));
+  `);
+  assert.deepEqual(JSON.parse(out), { same: true, rows: 3, older: false, after: [100, 120, 130] });
 });
