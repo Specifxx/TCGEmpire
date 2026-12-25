@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       max-parallel: 6
       matrix:
-        site: [riftcompare.com, dexcompare.io, mtgcompare.app, tcgprices.app, gundamcompare.com, opcompare.app, lorcanacompare.com, cyberpunkcompare.com, ygocompare.com, fabcompare.app, swucompare.com, wargamecompare.com, scentcompare.app, figurecompare.com, www.camcompare.app, compareempire.com, tcgreleasedates.com, ripthebox.com, brickcompare.app]
+        site: [riftcompare.com]
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: oneoff }
