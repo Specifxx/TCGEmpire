@@ -5,12 +5,6 @@ on:
 permissions:
   contents: read
 jobs:
-  globe:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - run: echo "=====" && node tmp-speed/globe.mjs
   logs:
     runs-on: ubuntu-24.04
     timeout-minutes: 6
@@ -22,5 +16,4 @@ jobs:
           S: ${{ secrets.VERCEL_TEAM_ID }}
         run: |
           echo "====="
-          vercel logs requests --help 2>&1 | head -90
-          vercel logs requests -p dexcompare --since 1h -n 1 --json --records-only --scope "$S" --token "$T" 2>&1 | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const r=JSON.parse(s.trim().split("\n")[0]);const x=Array.isArray(r)?r[0]:r;console.log("KEYS",Object.entries(x).map(([k,v])=>k+":"+typeof v).join(" "))}catch(e){console.log("not json",s.slice(0,200))}})'
+          node tmp-speed/logs.mjs
