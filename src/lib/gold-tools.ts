@@ -53,11 +53,16 @@ export const STORE_MIN = 8;
 export const PREVIEW_ROWS = 5;
 /** A move of 3x or more is a mismatched listing, not a market move. */
 const GLITCH = 3;
+/**
+ * The biggest rise in a week that can be the market. Sealed product does not double in a week, and with 8 stores or more the
+ * cheapest price does not jump a third: that is one wrong or removed listing. Falls are kept, a store may well cut its price.
+ */
+const riseMax = (kind: GoldKind, stores: number) => (kind === "single" ? GLITCH : stores >= 8 ? 1.35 : 1.75);
 const r1 = (n: number) => Math.round(n * 10) / 10;
-const change = (now: number | null, then: number | null): number | null => {
+const change = (now: number | null, then: number | null, most = GLITCH): number | null => {
   if (!now || !then) return null;
   const x = now / then;
-  return x >= GLITCH || x <= 1 / GLITCH ? null : r1((x - 1) * 100);
+  return x >= most || x <= 1 / GLITCH ? null : r1((x - 1) * 100);
 };
 
 /** Momentum: half the scale is the price's own move (7 and 30 days), the rest how fast stores are running out. */
@@ -100,7 +105,7 @@ export function goldRows(
     if (now == null || now < minCents[meta.kind] || stores[t] < 2) continue;
     const m = (d: number) => med7(cents, t - d);
     const m0 = m(0);
-    const p7 = change(m0, m(7));
+    const p7 = change(m0, m(7), riseMax(meta.kind, stores[t]));
     const p30 = change(m0, m(30));
     const y = t >= 1 ? cents[t - 1] : null;
     let up = 0;
@@ -125,7 +130,7 @@ export function goldRows(
       id,
       ...meta,
       now,
-      p1: stores[t - 1] >= 2 ? change(now, y) : null,
+      p1: stores[t - 1] >= 2 ? change(now, y, riseMax(meta.kind, stores[t])) : null,
       p7,
       p30,
       stores: stores[t],

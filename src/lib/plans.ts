@@ -54,7 +54,7 @@ export const GOLD_TOOLS: readonly GoldTool[] = [
     id: "movers", tier: "gold", name: "Movers Board", icon: "bars",
     line: "Every price that moved, by day, week or month",
     intro: "Everything that went up or down, over a day, a week or a month.",
-    how: "We take the cheapest price at independent stores every day. The week and month compare the middle price of the last 7 days with the same 7 days before. Products with fewer than 3 stores in stock are left out.",
+    how: "We take the cheapest price at independent stores every day. The week and month compare the middle price of the last 7 days with the same 7 days before. Products with fewer than 3 stores in stock are left out, and so are jumps too big to be the market: those are usually one changed listing.",
   },
   {
     id: "momentum", tier: "gold", name: "Momentum Score", icon: "gauge",
