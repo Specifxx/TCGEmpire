@@ -45,7 +45,7 @@ export async function POST(req: Request) {
     // A sliding session: a token over a week old comes back renewed for another 60 days (lib/sister-premium.ts PREMIUM_RENEW_AFTER_DAYS).
     // Sisters that do not read `token` yet simply keep the old one.
     const token = sessionNeedsRenewal(body!.token as string) ? await signPremiumSession(site, email).catch(() => null) : null;
-    return NextResponse.json({ ok: true, premium: s.premium, until: s.until, source, who: maskEmail(email), handle, passes, ...(token ? { token } : {}) }, { headers });
+    return NextResponse.json({ ok: true, premium: s.premium, level: s.level, until: s.until, source, who: maskEmail(email), handle, passes, ...(token ? { token } : {}) }, { headers });
   } catch (e) {
     console.warn("[sister-premium] status failed:", e);
     return NextResponse.json({ error: "Couldn't check your membership. Try again." }, { status: 503, headers });

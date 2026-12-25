@@ -453,7 +453,8 @@ test("the rail and account menu link to /premium plainly; the header sells it (2
   // constantly catching your attention"): it carries GetPremiumLink, the gold
   // .premium-cta, in both slots. The rail and the account menu stay plain.
   const nav = code("src/components/Navbar.tsx");
-  assert.equal([...nav.matchAll(/<GetPremiumLink\b/g)].length, 2, "the phone slot and the lg row");
+  assert.equal([...nav.matchAll(/<GetPremiumLink\b/g)].length, 1, "the phone and tablet slot");
+  assert.match(nav, /<PremiumMenu className="max-lg:hidden/, "from lg a drop-down of everything in Premium (owner, 2026-12-25)");
   assert.match(code("src/components/GetPremiumLink.tsx"), /premium-cta/);
   // The rail's own plain "Pricing" row went with the rail on 2026-11-13; the account menu's stays.
   for (const f of ["src/components/UserMenu.tsx"]) {

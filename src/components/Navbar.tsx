@@ -7,6 +7,7 @@ import { CountrySwitcher } from "./CountrySwitcher";
 import { ThemeToggle } from "./ThemeToggle";
 import { NavUser } from "./NavUser";
 import { GetPremiumLink } from "./GetPremiumLink";
+import { PremiumMenu } from "./plans/PremiumMenu";
 import { BrandLogo } from "./BrandLogo";
 import { HeaderMenuButton } from "./HeaderMenuButton";
 import { HeaderWatchButton } from "./HeaderWatchButton";
@@ -102,10 +103,8 @@ export function Navbar() {
             </Link>
             {/* Collection, and Scan once the scanner is open to this viewer (owner, 2026-11-19), from lg. */}
             <HeaderCollectionLinks />
-            <GetPremiumLink
-              surface="nav:navbar"
-              className="hidden shrink-0 items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-[13px] font-semibold lg:inline-flex xl:px-2.5 xl:text-sm xl:font-bold [@media(pointer:coarse)]:py-2.5"
-            />
+            {/* Premium is a drop-down of everything in it, the plans last (owner, 2026-12-25). Phones have the same list in the menu. */}
+            <PremiumMenu className="max-lg:hidden shrink-0" />
             {/* Light/dark switch, lg and up; below lg the menu carries it, in words. */}
             <ThemeToggle className="hidden lg:grid" />
             {/* The market switcher at every width from 360px (owner, 2026-09-30); under that it is in the menu's top bar. */}

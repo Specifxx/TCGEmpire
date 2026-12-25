@@ -3,6 +3,7 @@ import type Stripe from "stripe";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { stripe, stripeEnabled } from "@/lib/stripe";
+import { newPlanOfPrice } from "@/lib/plan-level";
 import { premiumAnnualEnabled, plusAnnualEnabled, tierFromPriceId } from "@/lib/premium";
 
 export const dynamic = "force-dynamic";
@@ -41,7 +42,7 @@ export async function GET() {
     const monthsActive = Math.floor((Date.now() - sub.created * 1000) / (30 * 86_400_000));
 
     return NextResponse.json(
-      { interval, tier, monthsActive, annualAvailable: tier === "plus" ? plusAnnualEnabled() : premiumAnnualEnabled() },
+      { interval, tier, monthsActive, annualAvailable: newPlanOfPrice(price?.id) ? false : tier === "plus" ? plusAnnualEnabled() : premiumAnnualEnabled() },
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch (e) {

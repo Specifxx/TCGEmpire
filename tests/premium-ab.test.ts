@@ -65,8 +65,6 @@ test("P2 runs in the upgrade dialog: B opens on Annual, never a price or a plan,
   assert.ok(/premium_checkout_started[\s\S]{0,200}pk: pabKey\(\)/.test(dlg), "the dialog's checkout carries the arm");
   const picker = readFileSync(join(__dirname, "../src/components/premium/ProPricePicker.tsx"), "utf8");
   assert.ok(!picker.includes("premium-ab"), "/premium's picker is no longer part of P2");
-  const page = readFileSync(join(__dirname, "../src/app/premium/page.tsx"), "utf8");
-  assert.ok(page.includes("pabActive(Date.now(), PAB1) ? await loadPremiumProofDeal()"), "the P1 line shows only in P1's week");
 });
 
 test("pabEnsureArm assigns nothing outside a window or on the server", () => {
@@ -102,6 +100,4 @@ test("Annual names its saving in whole months, never more than the real saving, 
   assert.ok(n === 4 || n === 3, `US$39.99 vs 12 x 4.99 reads 4, the risen 49.99 vs 12 x 5.99 reads 3 (got ${n})`);
   const dlg = readFileSync(join(__dirname, "../src/components/PremiumDialog.tsx"), "utf8");
   assert.ok(/const freeLabel = Date\.now\(\) >= PAB2\.end \? annualMonthsFreeLabel\(sellTier\) : "";/.test(dlg), "P2's arms stay as they were until it ends");
-  const page = readFileSync(join(__dirname, "../src/app/premium/page.tsx"), "utf8");
-  assert.ok(page.includes('monthsFree: annualMonthsFreeLabel("premium")'));
 });

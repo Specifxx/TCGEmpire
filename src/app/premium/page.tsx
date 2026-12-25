@@ -25,8 +25,10 @@ import { CtaZone, PremiumPageView } from "@/components/premium/PremiumPageClient
 import { FREE_PLANS_PER_MONTH } from "@/lib/basket-meter";
 import { PremiumPricingCards } from "@/components/PremiumPricingCards";
 import { PremiumPlanTable } from "@/components/premium/PremiumPlanTable";
-import { ProLanding } from "@/components/premium/ProLanding";
-import { getSiteRating } from "@/lib/site-rating";
+import { PlanPage } from "@/components/plans/PlanPage";
+import type { MemberInfo } from "@/components/plans/plan-adapter";
+import { planPhotos } from "@/lib/plan-photos";
+import { planLevel } from "@/lib/plan-level";
 import { ManageSubscriptionButton } from "@/components/ManageSubscriptionButton";
 import { SubscriptionActions } from "@/components/SubscriptionActions";
 import { PremiumTicks } from "@/components/PremiumTicks";
@@ -67,14 +69,11 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ldJson } from "@/lib/jsonld";
 import { PremiumRecoveryBeacon } from "@/components/PremiumRecoveryBeacon";
 import { AppPremiumNotice } from "@/components/AppPremiumNotice";
-import { PremiumDealProof } from "@/components/premium/PremiumDealProof";
-import { PAB1, pabActive } from "@/lib/premium-ab";
 import { freeWeekMayCheckout } from "@/lib/premium-free-week-server";
 import { PremiumPasses, PassTimeLeft, PassReturn } from "@/components/PremiumPasses";
 import { publicPassOffers } from "@/lib/premium-pass";
 import { PASS_USER_SELECT, passOffersForUser, premiumSourceFor } from "@/lib/premium-pass-server";
 import { premiumStartHref } from "@/lib/premium-start";
-import { loadPremiumProofDeal } from "@/lib/premium-proof";
 import { DealFinderName } from "@/components/DealFinderName";
 
 export const dynamic = "force-dynamic";
@@ -111,8 +110,6 @@ const PREMIUM_STANDALONE_DESCRIPTION =
 // "6 Sep 2026" — same convention admin/premium/page.tsx already uses for this
 // exact field, so a user's own account page and the admin's view of the same
 // account never disagree on how a date reads.
-// The price-rise note's box, at the top of the plan card (gold, slim; the light theme reads it in solid gold).
-const RISE_BOX = "mb-4 rounded-md border border-gold/40 bg-gold/10 px-3 py-2 text-[11px] leading-snug text-gold/80 [[data-theme=light]_&]:text-gold";
 const fmtDate = (d: Date) => d.toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" });
 
 // The comparison's headline rows (PremiumTicks names; every other row sits
@@ -203,17 +200,10 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
   const creator = savedCode ? await findActiveAffiliate(savedCode).catch(() => null) : null;
   // The Collectr-style page, for anyone who has not bought while Premium is the one plan.
   const landing = !already && !plusLive;
-  const rating = landing ? await getSiteRating() : null;
-  // Test P1 (lib/premium-ab.ts): the B line's one real deal, read only while the test runs.
-  const proofDeal = landing && pabActive(Date.now(), PAB1) ? await loadPremiumProofDeal() : null;
-  const landingPrices = {
-    monthly: tierMonthlyAmount("premium"),
-    annual: PREMIUM_ANNUAL_AMOUNT,
-    perMonth: premiumEffectiveMonthly("premium"),
-    save: annualSavingPct("premium"),
-    monthsFree: annualMonthsFreeLabel("premium"),
-    annualLive,
-  };
+  // What Silver costs today (the display amounts turn over with the announced rise), and real product photos for the header.
+  const amount = (v: string) => Number(v.replace(/[^0-9.]/g, ""));
+  const silverPrice = { month: amount(tierMonthlyAmount("premium")), year: amount(PREMIUM_ANNUAL_AMOUNT) };
+  const photos = planPhotos();
   // One-off passes (lib/premium-pass.ts, 2026-12-11): what this account may buy (none for a subscriber), or the open list
   // for a signed-out visitor; and where a member's Premium comes from, so a pass shows its end and no billing button.
   const passUser = user ? await prisma.user.findUnique({ where: { id: user.id }, select: PASS_USER_SELECT }).catch(() => null) : null;
@@ -224,12 +214,10 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
   // never to a member (DECISIONS.md, 2026-09-26 and 2026-12-08). The landing puts it inside the plan card; the Plus page
   // shows it above the cards. One slim block: the headline, then the full sentence with the date and both new prices.
   const riseNote = !already && premiumPriceIncreaseAnnounced() && (
-    <div className={RISE_BOX} data-rise>
-      <p className="text-sm font-bold text-gold">{premiumLockInHeadline()}</p>
-      <p className="mt-0.5">{premiumLockInLine()}</p>
-    </div>
+    <p className="pl-note" data-rise>
+      <strong>{premiumLockInHeadline()}</strong> {premiumLockInLine()}
+    </p>
   );
-  const landingCta = { checkoutLive, signedIn: !!user, trialEligible, trialAvailable, trialDays: PREMIUM_TRIAL_DAYS, trialFeeCents: PREMIUM_TRIAL_FEE_CENTS };
   // A MEMBER STILL SEES THE PLANS (owner, 2026-12-17: "we should still have the prices and page home despite saying you're
   // premium so people have the option to change plans"). Under the account card, the same plan card and page a visitor sees,
   // in member mode (ProPricePicker's MemberPlan): their own plan marked, monthly to annual in place, the rest through Stripe's
@@ -251,16 +239,23 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
           canManage: checkoutLive && !!subDetails,
         }
       : null;
+  const memberInfo: MemberInfo | null = memberPlan && {
+    level: planLevel(user) ?? "silver",
+    billing: memberPlan.current === "annual" ? "year" : memberPlan.current === "monthly" ? "month" : null,
+    canCheckout: memberPlan.canCheckout,
+    canUpgradeGold: planLevel(user) === "silver" && subDetails?.status === "active" && !subDetails.cancelAtPeriodEnd,
+    canSwitchAnnual: memberPlan.canSwitchAnnual && planLevel(user) === "silver",
+    canManage: memberPlan.canManage,
+  };
   // A member who may check out again (pass holder, free week) still sees the price-rise note; nobody already paying is re-priced.
   const memberRiseNote = memberPlan?.canCheckout && premiumPriceIncreaseAnnounced() && (
-    <div className={RISE_BOX} data-rise>
-      <p className="text-sm font-bold text-gold">{premiumLockInHeadline()}</p>
-      <p className="mt-0.5">{premiumLockInLine()}</p>
-    </div>
+    <p className="pl-note" data-rise>
+      <strong>{premiumLockInHeadline()}</strong> {premiumLockInLine()}
+    </p>
   );
 
   return (
-    <div className={`mx-auto ${landing || memberPlan ? "max-w-5xl" : "max-w-4xl"}`}>
+    <div className={`mx-auto ${landing || memberPlan ? "max-w-7xl" : "max-w-4xl"}`}>
       <PremiumRecoveryBeacon />
       <AppPremiumNotice />
       <Breadcrumbs trail={[{ name: "Premium", href: "/premium" }]} />
@@ -350,18 +345,15 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
         <>
           <PremiumPageView signedIn={!!user} />
           <CtaZone location="pricing">
-            <ProLanding
-              prices={landingPrices}
-              cta={landingCta}
-              rating={rating}
-              proof={pabActive() ? <PremiumDealProof deal={proofDeal} /> : null}
-              passes={passOffers}
-              riseNote={riseNote}
+            <PlanPage
+              silver={silverPrice}
+              photos={photos}
+              note={riseNote}
+              passes={passOffers.length > 0}
+              guarantee={MONEY_BACK_LINE}
+              checkoutLive={checkoutLive}
             />
           </CtaZone>
-          <p className="mx-auto mt-6 max-w-2xl text-center text-xs font-semibold text-slate-400" data-premium-terms>
-            {MONEY_BACK_LINE} · Cancel anytime in two clicks · Secure payment by Stripe · Prices in US dollars
-          </p>
           <details className="mx-auto mt-3 max-w-md" open={!!creator || !!searchParams?.code}>
             <summary className="mx-auto w-fit cursor-pointer text-xs font-semibold text-slate-400 hover:text-slate-200">Have a creator code?</summary>
             <div className="mt-2">
@@ -582,14 +574,14 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
 
       {memberPlan && (
         <section className="mt-12 border-t border-ink-800 pt-4" aria-label="Plans and prices" data-member-plans>
-          <ProLanding
-            prices={landingPrices}
-            cta={landingCta}
-            rating={null}
-            passes={passOffers}
-            riseNote={memberRiseNote || null}
-            member={memberPlan}
-            passPrices={publicPassOffers()}
+          <PlanPage
+            silver={silverPrice}
+            photos={photos}
+            member={memberInfo}
+            note={memberRiseNote || null}
+            passes={passOffers.length > 0}
+            guarantee={MONEY_BACK_LINE}
+            checkoutLive={checkoutLive}
           />
         </section>
       )}

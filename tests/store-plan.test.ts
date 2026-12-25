@@ -34,11 +34,11 @@ const NOW = new Date("2026-10-23T12:00:00Z");
 
 // ── Pure rules ───────────────────────────────────────────────────────────────
 
-test("the plan is offered only when Stripe and the Stores price are both configured", () => {
+test("the plan is offered whenever Stripe is configured (its price has a built-in id since 2026-12-25)", () => {
   assert.equal(storePlanEnabled({}), false);
-  assert.equal(storePlanEnabled({ STRIPE_SECRET_KEY: "sk_x" }), false);
+  assert.equal(storePlanEnabled({ STRIPE_SECRET_KEY: "sk_x" }), true);
   assert.equal(storePlanEnabled({ STRIPE_STORE_PRICE_ID: "price_x" }), false);
-  assert.equal(storePlanEnabled({ STRIPE_SECRET_KEY: "sk_x", STRIPE_STORE_PRICE_ID: " " }), false);
+  assert.equal(storePlanEnabled({ STRIPE_SECRET_KEY: "sk_x", STRIPE_STORE_PRICE_ID: " " }), true);
   assert.equal(storePlanEnabled({ STRIPE_SECRET_KEY: "sk_x", STRIPE_STORE_PRICE_ID: "price_x" }), true);
 });
 
@@ -149,10 +149,10 @@ test("checkout: signed in, rate-limited, price-guarded, monthly subscription wit
   const guard = src.indexOf("storePriceProblem(price, amountCents(STORE_PLAN_AMOUNT))");
   const create = src.indexOf("checkout.sessions.create(");
   assert.ok(guard > 0 && create > guard, "the price guard runs before checkout opens");
-  assert.match(src, /prices\.retrieve\(STORE_PLAN_PRICE_ID\)/);
+  assert.match(src, /prices\.retrieve\(priceId\)/);
   assert.match(src, /if \(problem\) \{\s*console\.error\([\s\S]*?status: 503/);
   assert.match(src, /mode: "subscription"/);
-  assert.match(src, /line_items: \[\{ price: STORE_PLAN_PRICE_ID, quantity: 1 \}\]/);
+  assert.match(src, /line_items: \[\{ price: priceId, quantity: 1 \}\]/);
   assert.match(src, /user\.stripeCustomerId \? \{ customer: user\.stripeCustomerId \} : \{ customer_email: user\.email \}/);
   assert.match(src, /subscription_data: \{ metadata \}/);
   assert.doesNotMatch(src, /trial_period_days|trial_end/, "no trial");

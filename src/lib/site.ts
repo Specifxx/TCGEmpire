@@ -1,3 +1,5 @@
+import { GOLD_AMOUNT, GOLD_ANNUAL_AMOUNT } from "./plan-level";
+
 // Site-wide constants.
 
 // Public contact address — shown on the site and used to forward feedback emails.
@@ -117,14 +119,16 @@ export const PLUS_ANNUAL_AMOUNT = process.env.NEXT_PUBLIC_PLUS_ANNUAL_AMOUNT || 
 // than left for someone to wire up. See premiumLockInLine() below for what the
 // price banner says instead.
 
-export type PremiumTierKey = "plus" | "premium";
-export const TIER_NAMES: Record<PremiumTierKey, string> = { plus: "Plus", premium: "Premium" };
+// "gold" joined on 2026-12-25 (lib/plan-level.ts). "premium" is the plan sold as SILVER: its key, its Prices and its members
+// are unchanged. Diamond is the Stores plan and has its own checkout (lib/store-plan.ts).
+export type PremiumTierKey = "plus" | "premium" | "gold";
+export const TIER_NAMES: Record<PremiumTierKey, string> = { plus: "Plus", premium: "Premium", gold: "Gold" };
 
 function monthlyAmountFor(tier: PremiumTierKey): string {
-  return tier === "plus" ? PLUS_PRICE_AMOUNT : PREMIUM_PRICE_AMOUNT;
+  return tier === "gold" ? GOLD_AMOUNT : tier === "plus" ? PLUS_PRICE_AMOUNT : PREMIUM_PRICE_AMOUNT;
 }
 function annualAmountFor(tier: PremiumTierKey): string {
-  return tier === "plus" ? PLUS_ANNUAL_AMOUNT : PREMIUM_ANNUAL_AMOUNT;
+  return tier === "gold" ? GOLD_ANNUAL_AMOUNT : tier === "plus" ? PLUS_ANNUAL_AMOUNT : PREMIUM_ANNUAL_AMOUNT;
 }
 // The monthly/annual display amount for a given tier — "premium" (the
 // default) returns exactly PREMIUM_PRICE_AMOUNT/PREMIUM_ANNUAL_AMOUNT, so

@@ -15,6 +15,7 @@ import { grantFreeWeekIfNew } from "./premium-free-week-server";
 import { SignJWT, createRemoteJWKSet, decodeJwt, jwtVerify } from "jose";
 import { sisterKeyPair, SISTER_SIGN_IN_ISSUER } from "./sister-sign-in";
 import { isPremium } from "./premium";
+import { planLevel, type PlanLevel } from "./plan-level";
 import { prisma } from "./db";
 import type { SisterAlertSite } from "./sister-alerts/sites";
 
@@ -157,6 +158,8 @@ export async function verifyPremiumSession(token: unknown, site: PremiumSite): P
 export interface PremiumStatus {
   email: string;
   premium: boolean;
+  /** Which paid plan: "silver", "gold" or "diamond"; null on Bronze (lib/plan-level.ts). */
+  level: PlanLevel | null;
   until: string | null;
   verified: boolean;
 }
@@ -168,7 +171,7 @@ export async function premiumStatusFor(email: string): Promise<PremiumStatus | n
     select: { premiumUntil: true, premiumTier: true, premiumTierFloor: true, isAdmin: true, emailVerified: true },
   });
   if (!u) return null;
-  return { email, premium: isPremium(u, "premium"), until: u.premiumUntil ? u.premiumUntil.toISOString() : null, verified: !!u.emailVerified };
+  return { email, premium: isPremium(u, "premium"), level: planLevel(u), until: u.premiumUntil ? u.premiumUntil.toISOString() : null, verified: !!u.emailVerified };
 }
 
 /** Members get more price alerts than the free 25, and restock alerts. */

@@ -90,7 +90,7 @@ test("the lock-in guarantee is unconditional: checkout never migrates an existin
   // trial's inline one-time fee (no `recurring`, so it can never re-price anyone).
   const checkout = read("src/lib/checkout-params.ts");
   assert.match(checkout, /line_items:\s*\[\{\s*price:\s*priceId/, "checkout must create a subscription against a single, current price");
-  assert.match(read("src/app/api/premium/checkout/route.ts"), /const priceId = priceIdFor\(tier, plan\)/);
+  assert.match(read("src/app/api/premium/checkout/route.ts"), /const priceId = gold \? goldPriceId\(plan\) : priceIdFor\(tier as PremiumTier, plan\)/);
   assert.doesNotMatch(checkout, /recurring:/, "the trial fee line is one-time: it never carries a recurring component");
 
   // The one legitimate subscriptions.update call in the app is a user-initiated

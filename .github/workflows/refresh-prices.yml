@@ -307,6 +307,8 @@ jobs:
           npx tsx scripts/record-store-history.ts || true
           # Market Insights' prepared files (lib/insights-file.ts) and call logs from that history; never fatal.
           npx tsx scripts/build-insights.ts || true
+          # The Gold and Diamond tools' one file per market (lib/gold-file.ts), from the same history; never fatal.
+          npx tsx scripts/build-gold.ts || true
           bash scripts/publish-price-history.sh "refresh-prices.yml store history (${{ github.event_name }}, run ${{ github.run_id }})" || true
           bash scripts/publish-public-data.sh "refresh-prices.yml (${{ github.event_name }}, run ${{ github.run_id }})"
 

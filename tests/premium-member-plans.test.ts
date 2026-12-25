@@ -11,7 +11,7 @@ test("/premium shows a member the plan card and page under their account card", 
   const page = read("src/app/premium/page.tsx");
   assert.match(page, /const memberPlan =\s*already && user && !plusLive/);
   assert.match(page, /\{memberPlan && \(\s*<section[^>]*data-member-plans/);
-  assert.match(page, /member=\{memberPlan\}/);
+  assert.match(page, /member=\{memberInfo\}/);
   // Only an account checkout itself would accept (pass holder, free week) gets checkout buttons.
   assert.match(page, /canCheckout: freeWeekKeep/);
   // Nobody already paying sees the lock-in note: they are never re-priced.

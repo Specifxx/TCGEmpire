@@ -77,7 +77,8 @@ test("the header row is the calm one: brand, Database, the one search, four menu
   assert.doesNotMatch(nav, /<Link href="\/tools"/, "Tools is in the menu and the footer, not the row");
   assert.doesNotMatch(nav, /DISCORD_URL|Join our Discord/, "the Discord icon is in the footer row, not the header");
   // Still here: Pricing (twice: the phone slot and the lg row), theme, market, account, cart, the watchlist once used.
-  assert.equal((nav.match(/<GetPremiumLink\b/g) ?? []).length, 2);
+  assert.equal((nav.match(/<GetPremiumLink\b/g) ?? []).length, 1, "the phone slot");
+  assert.match(nav, /<PremiumMenu className="max-lg:hidden/, "the lg row: the Premium drop-down (owner, 2026-12-25)");
   assert.match(nav, /<ThemeToggle className="hidden lg:grid" \/>/);
   assert.match(nav, /<CountrySwitcher /);
   assert.match(nav, /<NavUser \/>/);
