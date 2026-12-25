@@ -3467,7 +3467,7 @@ Riot's other limited bundle, the **[Gift of the Rift anniversary bundle](/blog/r
     // /decks/archetype/* hub; that data was hand-typed and stale, and the hubs
     // were removed with it (DECISIONS.md, "Meta decks: removed"). What remains
     // is the part that does not go stale: what each archetype IS.
-    updated: "2026-09-12",
+    updated: "2026-12-25",
     readMins: 10,
     tags: ["deckbuilding", "archetypes", "meta", "beginner", "strategy"],
     hero: {
@@ -3548,7 +3548,7 @@ Once you've picked a list, don't price it card-by-card across a dozen different 
 
 ## One thing that doesn't change your choice
 
-Every set released so far — Origins, Origins: Proving Grounds, Spirit Forged, Unleashed and Vendetta — is currently legal in every format, and no rotation policy has been announced. That means an archetype you build today isn't on a clock: **[does Riftbound rotate?](/guides/riftbound-format-legality-rotation)** has the full picture, but the short version is that your deck stays legal for as long as the cards in it do, which so far has been indefinitely.
+Every set released so far — Origins, Origins: Proving Grounds, Spirit Forged, Unleashed and Vendetta — stays legal in Standard until the start of 2028, when Riot plans the first rotation, and so does Radiance. An archetype you build today has all of 2027 ahead of it, apart from any card that gets banned: **[does Riftbound rotate?](/guides/riftbound-format-legality-rotation)** lists when each set leaves.
 
 ## Pricing the list you've chosen
 
@@ -5048,59 +5048,57 @@ If you only take one thing from this: **match your deck's one or two domain colo
 
 The exact card dimensions, the landscape cards, and which deck boxes hold a fully sleeved tournament deck are in **[what size are Riftbound cards?](/guides/riftbound-card-size-sleeves-deck-boxes)**; long-term storage is in **[how to store and protect Riftbound cards](/guides/how-to-store-and-protect-riftbound-cards)**.`,
   },
-  // ── Format legality. "Standard format" and "format legal" returned zero matches
-  // across the whole corpus before this, despite being the question behind every
-  // expensive-card purchase. Scoped carefully: Riot has published a ban list but
-  // NOT a rotation policy, and this article says so plainly rather than inventing
-  // one — same rule /editorial-policy states for rules content.
+  // ── Rotation. "riftbound rotation" is a rising query (0 → 26 impressions a day,
+  // position 5–7, Nov 2026). Until 2026-12-25 this page said Riot had published no
+  // rotation policy. That was wrong: Riot set out the plan on 28 July 2025 and its
+  // Rules Hub repeats it. The slug stays (URL freeze). DECISIONS.md, 2026-12-25.
   {
     slug: "riftbound-format-legality-rotation",
     category: "guide",
-    title: "Riftbound Rotation: Nothing Has Rotated Out",
-    // 2026-11-03: "riftbound rotation" is rising (0 → 26 impressions a day,
-    // position 5–7, 0 clicks in 28 days). The page still said "five released
-    // sets" and stopped at Vendetta, three weeks after Radiance released. The title
-    // leads with the exact query and the year, so it reads as current next to
-    // forum threads from launch.
-    seoTitle: "Riftbound Rotation 2026: No Set Has Rotated Out Yet",
+    title: "Riftbound Rotation: First Sets Leave in 2028",
+    seoTitle: "Riftbound Rotation: Sets 1-5 Leave Standard in 2028",
     excerpt:
-      "No. No Riftbound set has rotated out: every released set, Origins to Radiance, is legal in Standard. Riot has no rotation policy; bans remove single cards.",
+      "Riftbound's first rotation is planned for the start of 2028, when sets 1 to 5, Origins to Radiance, leave Standard. Until then every set is legal.",
     author: "RiftCompare",
     date: "2026-08-27",
-    updated: "2026-11-03",
-    readMins: 6,
+    updated: "2026-12-25",
+    readMins: 5,
     tags: ["rules", "format", "rotation", "banlist", "buying guide"],
     hero: {
       src: "/blog/riftbound-format-legality-rotation.png",
-      alt: "Riftbound format legality — every released set is currently legal, with bans the only removal mechanism",
+      alt: "Riftbound format legality: every released set is legal in Standard until the first planned rotation in 2028",
     },
     summary: [
-      "**No Riftbound set has rotated out.** Every released set, Origins to Radiance, is currently legal in Standard.",
-      "**Riot has not published a rotation policy.** That is not the same as promising there will never be one — and we are not going to pretend it is.",
-      "**Bans are the only mechanism removing cards today**, and they are applied narrowly, a handful of cards at a time.",
-      "**Standard and 2v2 have separate ban lists.** A card legal in one can be banned in the other.",
-      "**The buying implication:** treat legality as current fact, not a permanent guarantee, and size expensive purchases accordingly.",
+      "**The first Riftbound rotation is planned for the start of 2028.** Sets 1 to 5 (Origins, Spiritforged, Unleashed, Vendetta and Radiance) leave Standard when Set 10 comes out.",
+      "**Nothing has rotated yet.** Every released set is legal in Standard through 2026 and 2027, apart from the cards on the ban list.",
+      "**The second rotation is planned for the start of 2029.** Sets 6 to 9 leave then, and Set 6 is Legacy, out on 29 January 2027.",
+      "**Riot has given no exact day**, and its Rules Hub says it \"intends\" to do this, so the plan can still change.",
+      "**Rotated cards keep somewhere to play.** Riot says it will create and support other formats for sets that have left Standard.",
     ],
     faq: [
       {
         q: "Does Riftbound have rotation?",
-        a: "Not today. No Riftbound set has rotated out of legality, and every set released so far — Origins, Origins: Proving Grounds, Spirit Forged, Unleashed, Vendetta and Radiance — is currently legal in Standard. Riot has not published a rotation policy either way, so nobody can tell you what happens in 2028.",
+        a: "Not yet, but it is planned. Riot says the first rotation comes at the start of 2028 with Set 10, when sets 1 to 5 leave Standard. Until then every released set is legal.",
       },
       {
-        q: "Are Origins cards still legal in Riftbound?",
-        a: "Yes. Origins is the launch set and its cards remain legal in Standard, apart from the small number that appear on the ban list. Age alone has not removed any card from play.",
+        q: "When do Origins cards rotate out of Standard?",
+        a: "At the start of 2028, under Riot's published plan. Origins leaves together with Spiritforged, Unleashed, Vendetta and Radiance when Set 10 comes out. Riot has not given an exact day.",
+      },
+      {
+        q: "When does Legacy rotate?",
+        a: "At the start of 2029. Legacy is Set 6, and Riot's plan has sets 6 to 9 leaving Standard when Set 14 comes out.",
       },
       {
         q: "What is the difference between a ban and a rotation?",
-        a: "A ban removes one named card because it is causing a problem — it is targeted and rare. A rotation removes whole sets at once on a schedule, regardless of whether their cards are causing problems. Riftbound currently uses bans and does not use rotation.",
+        a: "A ban removes one named card because it is causing a problem. A rotation removes whole sets at once on a schedule, because of their age. Riftbound uses bans today and plans its first rotation for 2028.",
       },
       {
         q: "Are Standard and 2v2 ban lists the same?",
-        a: "No, they are separate. A card can be legal in 1v1 Standard and banned in 2v2, or the reverse — Master Yi, Wuju Bladesman is the clearest current example, banned in 2v2 only. Check the format you actually play.",
+        a: "No, they are separate. A card can be legal in 1v1 Standard and banned in 2v2, or the reverse. Master Yi, Wuju Bladesman is one example, banned in 2v2 only. Check the format you actually play.",
       },
       {
-        q: "Could my expensive Riftbound cards become unplayable?",
-        a: "A ban is possible for any card, though bans have been applied narrowly so far. A rotation would be a much bigger change and has not been announced. The sensible position is that legality is a current fact rather than a permanent guarantee, which is worth factoring into how much you spend on a single card.",
+        q: "Will my Riftbound cards become unplayable?",
+        a: "Not in every format. Cards from sets 1 to 5 are due to leave Standard at the start of 2028, but Riot says it will create and support other formats for sets that have rotated out. It has not named those formats yet.",
       },
     ],
     browseCta: {
@@ -5108,66 +5106,219 @@ The exact card dimensions, the landscape cards, and which deck boxes hold a full
       label: "See the current ban list →",
       blurb: "Every banned card, the format it is banned in, and what it means for your deck.",
     },
-    body: `If you are about to spend real money on a Riftbound chase card, there is one question underneath the purchase: **will this card still be legal in a year?**
+    body: `**No Riftbound set has rotated out yet. The first rotation is planned for the start of 2028**, when Origins, Spiritforged, Unleashed, Vendetta and Radiance leave Standard together.
 
-Here is the honest, current answer — including the part most sites skip, which is what nobody actually knows.
+Riot set this out in its **[organized play post of 28 July 2025](https://playriftbound.com/en-us/news/organizedplay/riftbound-organized-play)**. Its **[Rules Hub](https://playriftbound.com/en-us/rules-hub/)**, last updated on 23 November 2026, still says so: "Starting in 2028, we intend to introduce rotation of legal sets for play in Standard Constructed."
 
-## The short version
+## When each set leaves Standard
 
-**Riftbound does not rotate today.** Every set released so far is legal in Standard:
-
-| Set | Code | Legal in Standard? |
+| Set | Name | Planned to leave Standard |
 | --- | --- | --- |
-| Origins | OGN | Yes |
-| Origins: Proving Grounds | OGS | Yes |
-| Spirit Forged | SFD | Yes |
-| Unleashed | UNL | Yes |
-| Vendetta | VEN | Yes |
-| Radiance | RAD | Yes, since its release on 23 October 2026 |
+| 1 | Origins | Start of 2028 |
+| 2 | Spiritforged | Start of 2028 |
+| 3 | Unleashed | Start of 2028 |
+| 4 | Vendetta | Start of 2028 |
+| 5 | Radiance | Start of 2028 |
+| 6 | Legacy (29 January 2027) | Start of 2029 |
+| 7 | The Reckoning (30 April 2027) | Start of 2029 |
+| 8 and 9 | Not named yet | Start of 2029 |
 
-The only cards not legal are the specific ones on the **[ban list](/guides/riftbound-banlist-explained)** — a small, named set, not a whole generation of cards.
+**Proving Grounds** is not mentioned in Riot's schedule. It came out alongside Origins, but Riot has not said when its cards leave, so we do not either.
+
+## How the rotation works
+
+- **Riot plans four Standard sets a year.** When a new set comes out at the start of a year, the oldest four leave.
+- **The first rotation is bigger.** It takes five sets: Origins and the four sets of 2026.
+- **Standard will hold between four and eight sets at a time**, growing through the year and shrinking when the next one starts.
+
+Riot has not given an exact day for either date, and "intend" is its own word. Treat 2028 as the plan, not as a promise.
+
+## What happens to cards that rotate out
+
+They leave Standard, not the game. Riot says it is committed to "creating and supporting additional formats to accommodate sets that have rotated out of Standard". It has not named those formats or said what will be legal in them.
+
+A card that is printed again in a newer set usually stays legal in games that rotate, because the newer printing is. Riot's post does not spell that rule out for Riftbound.
 
 ## Rotation and bans are not the same thing
 
-These get conflated constantly, and the difference matters a lot for what you buy.
+**A ban removes one named card** because it is causing a problem. Riftbound's **[November 2026 bans](/blog/riftbound-november-2026-bans-riven-baited-hook)** are the most recent, after the **[September](/blog/riftbound-september-2026-bans-meta-shift)** and **[July 2026](/blog/riftbound-july-2026-ban-list-update)** waves. Standard and 2v2 have separate lists, and both are on **[our ban list page](/guides/riftbound-banlist-explained)**.
 
-**A ban is a scalpel.** It removes one named card because that card is distorting the format. It is targeted, it is rare, and it is announced with a reason. Riftbound's **[November 2026 bans](/blog/riftbound-november-2026-bans-riven-baited-hook)** are the most recent example, after the **[September](/blog/riftbound-september-2026-bans-meta-shift)** and **[July 2026](/blog/riftbound-july-2026-ban-list-update)** waves.
+**A rotation removes whole sets** on a schedule, whether or not their cards were a problem.
 
-**A rotation is a scheduled amputation.** It removes entire sets at once on a calendar, whether or not their cards were causing any problem at all. Cards that were perfectly reasonable simply stop being legal because of their age. Several long-running card games work this way; Riftbound, so far, does not.
+## What this means if you are buying
 
-The practical difference: a ban is a small risk spread across thousands of cards, most of which will never be touched. A rotation is a certainty applied to everything you own from a given set, on a known date.
+**Cards you buy to play now:** anything from Origins to Radiance has about a year of Standard left. Build what you want and check the ban list for the format you play.
 
-## What Riot has and hasn't said
+**An expensive card you want mainly for Standard:** the set matters. A Legacy card is due to stay a year longer than a Radiance one, because Legacy is on the 2029 list.
 
-This is where we are going to be more careful than most coverage of this question.
+**Cards you collect:** rotation does not touch the art, the signature or the print run. A card people buy only because it wins games has more to lose. **[Are Riftbound cards a real investment?](/blog/are-riftbound-cards-a-real-investment)** goes further into that, and **[price movers](/movers)** shows which cards are rising or falling now.
 
-**What is confirmed:** there is a ban list, it is maintained, it covers Standard and 2v2 separately, and it has been applied narrowly — a handful of cards at a time, with stated reasoning. Riot's approach to bans has been described as minimal intervention: act on genuine problems, and accept that this often means not acting at all.
+**Sealed Origins boxes:** the cards inside are among the first to leave Standard. Riot's latest word on printing more of them is in **[is Riftbound Origins still being printed?](/guides/is-riftbound-origins-still-being-printed)**.
 
-**What is not confirmed:** anything about rotation. Riot has not published a rotation policy, a rotation schedule, or a statement ruling rotation out. That silence is genuinely ambiguous, and we are not going to resolve it for you by guessing.
+*Correction, 25 December 2026: earlier versions of this page said Riot had not published a rotation policy. It had, in July 2025. We have corrected this page and the others that repeated it.*`,
+  },
+  // ── "Is Origins still being printed?" (2026-12-25). Riot's March 2026 post and two
+  // interviews; the December one is quoted from a transcript, and the page says so.
+  // Prices: TCGplayer's market price for product 635368 and our own store reads.
+  {
+    slug: "is-riftbound-origins-still-being-printed",
+    category: "guide",
+    title: "Is Riftbound Origins Still Being Printed?",
+    excerpt:
+      "Riot has no more Origins reprints planned right now, but says the set is not out of print and could return if prices climb. What a box costs today.",
+    author: "RiftCompare",
+    date: "2026-12-25",
+    readMins: 4,
+    tags: ["origins", "reprint", "booster box", "sealed", "buying guide"],
+    hero: {
+      src: "https://tcgplayer-cdn.tcgplayer.com/product/635368_in_1000x1000.jpg",
+      alt: "Riftbound Origins booster box",
+    },
+    summary: [
+      "**No new Origins printing is planned right now.** Riftbound's executive producer said so in an interview published on 16 December 2026.",
+      "**Riot does not call it out of print.** Asked about one more reprint if prices spike, the answer was \"Yeah, maybe.\"",
+      "**A box cost from US$124.99 in US stores on 25 December 2026**, close to the US$120 list price.",
+      "**The news pushed prices up for a few days, then they fell back.** TCGplayer's market price went from US$127 to US$169 and was US$138 by 24 December.",
+      "**Origins is due to leave Standard at the start of 2028**, with the other sets up to Radiance.",
+    ],
+    faq: [
+      {
+        q: "Is Riftbound Origins out of print?",
+        a: "Riot says no. In December 2026 its executive producer said there are no additional plans for reprints right now, but also that this is not Riot saying Origins is out of print.",
+      },
+      {
+        q: "Will Riftbound Origins be reprinted again?",
+        a: "Nothing is planned. Riot left the door open if prices get out of reach for players again, and answered \"Yeah, maybe\" when asked about one more reprint.",
+      },
+      {
+        q: "How much is a Riftbound Origins booster box?",
+        a: "The cheapest US store we track had one at US$124.99 on 25 December 2026, against a list price of US$120. TCGplayer's market price was US$138.03 on 24 December.",
+      },
+      {
+        q: "How do I tell a first-wave Origins box from a reprint?",
+        a: "Collectors look under the QR code. A first-wave box has riot.com/riftbound in bold there, and a reprint adds Importer (UK) and Importer (EU) lines. Riot has not published a guide to this itself.",
+      },
+    ],
+    browseCta: {
+      href: "/sealed/ogn-booster-box",
+      label: "Compare Origins booster box prices →",
+      blurb: "Every store we track that has the box, cheapest first, in your market.",
+    },
+    body: `**Not right now, but Riot has not called it out of print.** The last word from Riot is that no more Origins reprints are planned, and that it would look again if prices climbed out of reach.
 
-You will find sites confidently telling you Riftbound "will never rotate" or "rotates after four sets". Both are inventions. **[Our editorial policy](/editorial-policy)** is that we publish rules and legality claims only where we can point at something official — and on rotation specifically, there is nothing to point at.
+You can see what the box costs today on the **[Origins booster box price page](/sealed/ogn-booster-box)**.
 
-## Why a game this young leaves the question open
+## What Riot has said, in order
 
-Riftbound launched in 2026 and has released five main sets (Radiance is Set 5) plus Proving Grounds, with Legacy (Set 6) next on 29 January 2027 and more announced through 2027. That is a relevant piece of context, because rotation is a problem that only becomes worth solving once a card pool gets large.
+**31 March 2026.** Riot wrote that **[reprints of Origins and Proving Grounds were rolling out](https://playriftbound.com/en-us/news/announcements/flash-promos-and-origins-reprint-updates/)**, with "an even larger shipment arriving later in May", and that "these reprints won't be the last for these products."
 
-A game with five or six sets has a manageable format. A game with fifteen has a very different one — more cards to balance, a higher barrier for new players, and more pressure to reprint. Every card game that eventually adopted rotation did so after the pool grew, not at launch. **[The 2027 roadmap](/blog/riftbound-2027-set-roadmap)** shows the pool roughly doubling over the next eighteen months, with Legacy alone adding 239 cards.
+**1 October 2026.** Game director Dave Guskin said in **[an interview with Travis Gafford](https://www.youtube.com/watch?v=Ynk3i0wFY24)** that "the goal is to keep printing Origins until that comes down", meaning the price. He also doubted it would ever cost as little as a new set.
 
-None of that is evidence rotation is coming. It is the reason the question is worth keeping open rather than answering prematurely in either direction.
+**December 2026.** Executive producer Chengran said: "right now we feel really good about where prices are, and currently we don't have any additional plans for reprints." He was not calling the set finished: "I don't think this is us saying, hey, Origins is now out of print." Asked about one more reprint if prices spike, he said: "Yeah, maybe."
 
-## What this means for buying
+The December quotes come from **[Riftbound.zone's transcript](https://riftbound.zone/en/riftbound-origins-no-more-reprints-chengran/)** of an interview with Riftbound Report. Riot has not put them in a post of its own.
 
-Three practical positions, in rough order of how much money is at stake.
+## What the news did to the price
 
-**For cards you buy to play,** legality today is what matters and today is settled. Build what you want from any released set; check the ban list for the format you actually play, since **[Standard and 2v2 differ](/guides/riftbound-banlist-explained)**.
+This is TCGplayer's market price for an Origins booster box, in US dollars. It is based on recent sales.
 
-**For a single expensive chase card,** treat current legality as a fact with an unknown expiry rather than a guarantee. That is not a reason to avoid buying — it is a reason to size the purchase so that a rules change would be disappointing rather than damaging. The same logic applies to any collectible whose value depends partly on rules that someone else controls, and it is covered further in **[are Riftbound cards a real investment?](/blog/are-riftbound-cards-a-real-investment)**.
+| Date (2026) | Market price | What happened |
+| --- | --- | --- |
+| 14 November | US$225.75 | |
+| 20 November | US$164.90 | |
+| 12 December | US$127.28 | Just before the news |
+| 14 December | US$165.65 | Just after the news |
+| 16 December | US$169.43 | Full interview published |
+| 19 December | US$138.11 | |
+| 24 December | US$138.03 | |
 
-**For cards you already own,** a ban usually moves the price immediately and downward, but rarely to zero — a card banned in one format can stay legal in another and stay collectable regardless. **[Price movers](/movers)** is where that reaction shows up first.
+So the box had already lost over 40% in a month. The news lifted it by about a third in four days, and most of that was gone a week later.
 
-## What would change this article
+Store prices moved the same way, only less. The cheapest US store we track asked US$122.99 on 14 December, US$136.00 on 16 December and US$124.99 on 25 December. Anyone who bought in a hurry that week paid more than a buyer who waited until Christmas.
 
-We will update this page when any of the following happens, and not before: Riot publishes a rotation policy; a set is announced as rotating out; or the ban list changes materially. Until one of those, the answer to "does Riftbound rotate?" is a straightforward **no, and nothing has been announced** — which is a more useful answer than a confident guess in either direction.`,
+The likely reason for the fall before the news is supply. Riot shipped reprints from the spring onwards, and stores had boxes to sell. By late December 36 US stores we track had an Origins box in stock, more than twice as many as had a Spiritforged one. No more printing does not empty those shelves overnight.
+
+## What a box costs in each market
+
+The cheapest in-stock box we found in stores, before delivery. Each price is in the store's own currency, never converted.
+
+| Market | 15 November 2026 | 25 December 2026 |
+| --- | --- | --- |
+| United States | US$217.00 | US$124.99 |
+| Canada | C$295.00 | C$179.95 |
+| United Kingdom | £133.03 | £150.00 |
+| Australia | A$399.00 | A$340.00 |
+| Europe | No reliable price | €149.90 |
+| Singapore | No price that day | S$200.00 |
+
+The fall is mostly a North American story. In the UK the cheapest box costs more than it did in mid-November, and only two of the UK stores we track had one. Australia also had just two. If you live in either country, stock is the bigger problem, and a reprint would matter more to you than to a buyer in the US.
+
+## Origins next to the newer sets
+
+This is the cheapest in-stock US price for a full 24-pack box and for one loose pack on 25 December 2026, with the number of US stores we track that had the box.
+
+| Set | Box | Loose pack | US stores |
+| --- | --- | --- | --- |
+| Origins | US$124.99 | US$5.00 | 36 |
+| Spiritforged | US$149.50 | US$6.00 | 16 |
+| Unleashed | US$139.99 | US$5.99 | 19 |
+| Vendetta | US$99.99 | US$4.95 | 42 |
+| Radiance | US$84.95 | US$3.95 | 62 |
+
+An Origins pack works out at US$5.21 inside a box and US$5.00 on its own, so the box saves you nothing per pack today. Two more things stand out.
+
+- **Origins is no longer the dearest box.** Spiritforged and Unleashed both cost more, and fewer stores have them. If you are worried about a set getting scarce, those two are closer to it today than Origins.
+- **The two newest sets sell below their US$120 list price.** Guskin's doubt that Origins would ever cost as little as a new set still holds: a Radiance box is US$40 cheaper.
+
+**[Compare every sealed product](/sealed)** for today's prices, because these move daily.
+
+## Proving Grounds is a different product
+
+Riot's March post covered two products. **Proving Grounds** is the ready-to-play box set that came out beside Origins, not a box of boosters. In the US, 26 stores we track had it in stock on 25 December, from US$39.99, which is its list price since the reprint.
+
+The December interview was about Origins. We have found nothing from Riot that says whether Proving Grounds will be printed again, so we would not assume that the same answer covers both.
+
+## First wave or reprint?
+
+The cards are the same to play with. Some collectors pay more for a first-wave box, so check before you do. According to **[Riftbound.zone's comparison](https://riftbound.zone/en/how-to-identify-wave-1-origins-booster-box/)**, which Riot has not confirmed:
+
+- **First wave:** "riot.com/riftbound" in bold under the QR code, a bold RB-01BD01-EN code, and CE and UKCA marks.
+- **Reprint:** extra lines that read Importer (UK) and Importer (EU).
+
+Ask a seller for a photo of the QR code on the box if the listing says "first wave" and the price is higher for it.
+
+## Check that it is the full box
+
+A full Origins box, which stores also call a booster display, holds **24 packs**. A case is six of those boxes. Before you pay, check three things:
+
+1. **The pack count.** A price far below every other store is usually for something else, such as a single pack or a smaller product filed under the same name. We have had to discard prices like that ourselves.
+2. **The language.** Riftbound is also printed in Chinese. The listing should say English if that is what you want.
+3. **The seal.** For a box you plan to keep, ask for photos of the wrap on every side. **[How to spot fake Riftbound cards](/guides/how-to-spot-fake-riftbound-cards)** covers the warning signs.
+
+## Should you buy one now?
+
+**To open and play:** US stores are close to the US$120 list price, so there is little to gain by waiting for a lower one. Compare the price with **[buying the singles you need](/guides/riftbound-singles-vs-sealed)** first.
+
+**To keep sealed:** a pause in printing is not a promise. Riot has said it may print more if prices climb, which is exactly when a sealed box would be worth more. Origins is also due to **[leave Standard at the start of 2028](/guides/riftbound-format-legality-rotation)**.
+
+**For single cards:** you may not need a box at all. When stores open sealed Origins, the cards reach the singles market, and you can **[compare every Origins card](/sets/origins)** across the stores we track. If nobody opens a new printing, that supply slows down, but nothing about it changes overnight.
+
+**If you are not in a hurry:** set a price alert on the **[box page](/sealed/ogn-booster-box)** and let it tell you. The two weeks after the news show why. The people who waited got the lower price.
+
+## What would change this answer
+
+"Not planned right now" can go out of date quickly. We will update this page if any of these happen:
+
+- **Riot announces another printing**, in a post or an interview.
+- **Riot says Origins is out of print.** It has avoided those words so far.
+- **The price climbs a long way.** That is the condition Riot itself gave for looking at a reprint again. It has not named a figure.
+- **Riot changes the rotation plan**, since Origins leaving Standard in 2028 is one reason players may want fewer boxes by then.
+
+We do not know how many Origins boxes were printed, in the first wave or since. Riot has not published a number, so be careful with any seller who quotes one.
+
+For what is inside, see **[what's in the Origins set](/guides/whats-in-the-riftbound-origins-set)**.
+
+*Where the prices come from: the market price is TCGplayer's, in US dollars, for the English Origins booster box. The store prices are the lowest in-stock price our own daily check found in each market, with eBay left out and delivery not included. We left out Europe's 15 November figure because it belonged to a different product. Every price here is dated, and the live ones are on the [box page](/sealed/ogn-booster-box).*`,
   },
   {
     slug: "best-riftbound-cards",
@@ -6324,6 +6475,7 @@ Coming from another game? There is a dedicated switch guide for **[Magic players
       "New to Riftbound from Pokémon? How the two compare, where to actually buy Riftbound cards, and what to expect on price.",
     author: "RiftCompare",
     date: "2026-09-02",
+    updated: "2026-12-25",
     readMins: 6,
     tags: ["beginners", "how to start", "collecting", "buying guide", "pokemon"],
     hero: {
@@ -6389,7 +6541,7 @@ Nothing here is a claim that the two games are mechanically identical — they a
 | Your active/bench Pokémon | Your **Legend** and **Champion**, plus **Units** on the board | A Legend anchors your whole deck's identity the way a lead Pokémon doesn't quite |
 | Theme decks | Preconstructed decks / Proving Grounds kits | Same job: a complete, playable deck out of the box |
 | Illustration Rare / Secret Rare | **Showcase**, alternate art, **Signature** prints | Signature cards are hand-signed by the card's real artist — a direct analog to a signed slab a Pokémon collector already knows the appeal of |
-| Rotation (Standard) | No announced rotation | Every set released so far stays legal — see **[does Riftbound rotate?](/guides/riftbound-format-legality-rotation)** |
+| Rotation (Standard) | First rotation planned for the start of 2028 | Every set released so far is legal until then. See **[does Riftbound rotate?](/guides/riftbound-format-legality-rotation)** |
 
 For the real rules rather than the shorthand version, **[Riftbound Rules Explained](/guides/riftbound-rules-explained)** is the hub, and **[how a Riftbound deck is actually built](/guides/how-a-riftbound-deck-is-built)** covers deck construction card type by card type.
 
@@ -6536,7 +6688,7 @@ Coming from a different game? See **[Magic to Riftbound](/guides/mtg-to-riftboun
       "New to Riftbound from Magic: The Gathering? How the two compare, where to buy singles, and what live Riftbound prices actually look like.",
     author: "RiftCompare",
     date: "2026-09-02",
-    updated: CORRECTED,
+    updated: "2026-12-25",
     readMins: 7,
     tags: ["beginners", "how to start", "deckbuilding", "buying guide", "mtg"],
     hero: {
@@ -6550,7 +6702,7 @@ Coming from a different game? See **[Magic to Riftbound](/guides/mtg-to-riftboun
     summary: [
       "**Riftbound is a real, physical trading card game from Riot Games** (published in English by UVS Games) — sold through the same LGS-and-online singles market Magic players already live in.",
       "**Domains work a little like Magic's colors**: a deck commits to one or two of Fury, Calm, Mind, Body, Chaos or Order, and your 12 Runes have to match, the same way a manabase has to match your colors.",
-      "**No rotation has been announced** — every set released so far (Origins, Origins: Proving Grounds, Spirit Forged, Unleashed, Vendetta) stays legal, closer to how Magic's Eternal formats behave than Standard.",
+      "**Riftbound will rotate like Magic's Standard, but not until the start of 2028.** Riot plans to drop Origins, Spirit Forged, Unleashed, Vendetta and Radiance then, and every one of them is legal until it does.",
       "**RiftCompare's whole job is what a Magic player already does on TCGplayer** — comparing real listings across independent stores (plus eBay), cheapest first by item price, with the delivered total shown where the store publishes its postage, across [six currency markets](/stores/tracked).",
     ],
     faq: [
@@ -6560,7 +6712,7 @@ Coming from a different game? See **[Magic to Riftbound](/guides/mtg-to-riftboun
       },
       {
         q: "Does Riftbound have a rotating Standard-style format?",
-        a: "No rotation has been announced. Every set released so far — Origins, Origins: Proving Grounds, Spirit Forged, Unleashed and Vendetta — is currently legal everywhere, closer to how a Magic Eternal format behaves than Standard. Does Riftbound rotate? covers the full picture, including the banlist, which does exist.",
+        a: "Not yet, but one is planned. Riot says the first rotation comes at the start of 2028, when sets 1 to 5 (Origins to Radiance) leave Standard. Every released set is legal until then, apart from the cards on the banlist. Does Riftbound rotate? lists when each set leaves.",
       },
       {
         q: "How big is a Riftbound deck compared to a Magic deck?",
@@ -6600,7 +6752,7 @@ Structural similarity, not a rules match — the analogy is meant to build intui
 | --- | --- | --- |
 | Lands produce mana in 5 colors | **Runes** tied to **Domains** power your plays | 7 Domains (Fury, Calm, Mind, Body, Chaos, Order, plus Colorless) rather than 5 colors; a deck commits to one or two, same discipline as a manabase |
 | A 60-card deck (100 for Commander) | A ~40-card main deck + 12 Runes + 3 Battlefields + up to 10 side deck | Different totals, same idea of a fixed, legal deck shape — **[the full anatomy](/guides/how-a-riftbound-deck-is-built)** |
-| Standard rotates; Eternal formats don't | No announced rotation | Every set so far stays legal — closer to how Magic's Eternal formats behave |
+| Standard rotates; Eternal formats don't | First rotation planned for the start of 2028 | Every set so far is legal until then, and Riot says it will support other formats for sets that leave |
 | A banned/restricted list | A real banlist | **[The banlist explained](/guides/riftbound-banlist-explained)** and the **[July 2026 update](/blog/riftbound-july-2026-ban-list-update)** |
 | Foils, alternate arts, Secret Lairs | **Showcase**, alternate art, **Signature** prints | Signature cards are hand-signed by the card's real artist |
 | TCGplayer market price | RiftCompare's live comparison | The exact habit you already have, applied to a different game |
@@ -7453,7 +7605,7 @@ The whole set is out and trading, so this is genuinely the moment to start assem
       "Three full 40-card Riftbound Vendetta decks — Flow Value, Burn and Empower Midrange — every card and side deck listed, with live prices to build them.",
     author: "RiftCompare",
     date: "2026-07-07",
-    updated: "2026-07-31",
+    updated: "2026-12-25",
     readMins: 11,
     tags: ["vendetta", "decks", "deckbuilding", "strategy", "synergies", "meta", "guide"],
     faq: [
@@ -7475,7 +7627,7 @@ The whole set is out and trading, so this is genuinely the moment to start assem
       },
       {
         q: "Can I use cards from older sets in a Riftbound Vendetta deck?",
-        a: "Yes. The game doesn't rotate, so Origins, Spirit Forged and Unleashed staples are just as legal as brand-new Vendetta cards, and the example builds here lean on exactly that.",
+        a: "Yes. No set leaves Standard before the start of 2028, so Origins, Spirit Forged and Unleashed staples are just as legal as brand-new Vendetta cards, and the example builds here lean on exactly that.",
       },
       {
         q: "How much does it cost to build a Riftbound Vendetta deck?",
@@ -7552,7 +7704,7 @@ New to this? Read **[how a Riftbound deck is built](/guides/how-a-riftbound-deck
 
 If your combo only works once, it's a nice card — not a synergy. Every deck below is built around one of these loops.
 
-Each archetype below now includes a full **40-card example build** (plus battlefields, runes and a **10-card side deck** — a real 66-card total once you add the Legend, using the larger side deck that came in with the [July 2026 tournament rules update](https://playriftbound.com/en-us/news/announcements/july-2026-tournament-rules-update-changelog/) on 24 July 2026). These are **RiftCompare's own homebrew constructions**, not official spoiled decklists or tournament results — we built them by pairing each Vendetta Legend with proven cards from Riftbound's existing pool (the game doesn't rotate, so Origins/Spirit Forged/Unleashed staples are just as legal as brand-new Vendetta cards). Treat them as a genuine starting point to buy toward today, not a solved list — swap in Vendetta-specific support as more of it gets confirmed.
+Each archetype below now includes a full **40-card example build** (plus battlefields, runes and a **10-card side deck** — a real 66-card total once you add the Legend, using the larger side deck that came in with the [July 2026 tournament rules update](https://playriftbound.com/en-us/news/announcements/july-2026-tournament-rules-update-changelog/) on 24 July 2026). These are **RiftCompare's own homebrew constructions**, not official spoiled decklists or tournament results — we built them by pairing each Vendetta Legend with proven cards from Riftbound's existing pool (no set leaves Standard before the start of 2028, so Origins/Spirit Forged/Unleashed staples are just as legal as brand-new Vendetta cards). Treat them as a genuine starting point to buy toward today, not a solved list — swap in Vendetta-specific support as more of it gets confirmed.
 
 ## Archetype 1 — Flow Value (Fury + Calm)
 
@@ -7953,6 +8105,7 @@ For the complete, always-current picture — including March's original 7 bans �
       "Riot bans Riven, Broken Blade, Baited Hook, Dazzling Aurora and seven more Riftbound cards from 23 November 2026. The list, Riot's reasons and prices.",
     author: "RiftCompare",
     date: "2026-11-14",
+    updated: "2026-12-25",
     readMins: 8,
     tags: ["banlist", "news", "competitive", "meta", "radiance"],
     shop: [
@@ -8109,7 +8262,7 @@ Two more signals for next year:
 - Riot says its tolerance for unhealthy cards will be "a bit stricter" than it has been. Ten bans in one wave, after two in September, is already a step in that direction.
 - For 2v2, Riot notes Yasuo is strong but makes no 2v2-only changes now, and says it will share 2v2 changes early next year.
 
-For how bans sit next to set rotation, which Riftbound still does not have, see **[does Riftbound rotate?](/guides/riftbound-format-legality-rotation)**.
+For how bans sit next to set rotation, which Riot plans to start in 2028, see **[does Riftbound rotate?](/guides/riftbound-format-legality-rotation)**.
 
 ## If you own these cards
 
@@ -10833,7 +10986,7 @@ Find your nearest Riftbound local game store and show up for their weekly Nexus 
       "Riot has mapped Riftbound's releases through 2027 — Radiance, Legacy, The Reckoning and two unnamed sets. What each means for buyers.",
     author: "RiftCompare",
     date: "2026-08-04",
-    updated: "2026-12-22",
+    updated: "2026-12-25",
     readMins: 7,
     tags: ["news", "set", "release", "prices"],
     hero: {
@@ -10917,7 +11070,7 @@ The Reckoning lands three months after Legacy with 264 numbered cards and 67 Sho
 
 These are placeholders. No names, no champions, no themes — just two slots on a calendar, confirming the quarterly cadence continues to the end of 2027.
 
-That is genuinely useful information even without detail, because it tells you rotation and reprint pressure will keep arriving on a predictable schedule. It is not information you can trade on.
+That is genuinely useful information even without detail, because Riot counts them in its rotation plan: sets 6 to 9 leave Standard together at the start of 2029 (**[does Riftbound rotate?](/guides/riftbound-format-legality-rotation)**). It is not information you can trade on.
 
 ## What this actually means if you're buying
 
@@ -11433,6 +11586,8 @@ Buy for the Legend you want to play, not for the set number. Find your champion 
       blurb: "All 298 base cards and 54 Showcase printings, with live prices across every store we track.",
     },
     body: `Origins is Riftbound's first and, to date, biggest set. Here's exactly what's in it — not an estimate, the real counts from our own catalogue, broken down the way a set list actually gets used: by rarity, by domain and by card type.
+
+Looking for a box rather than the card list? **[Is Riftbound Origins still being printed?](/guides/is-riftbound-origins-still-being-printed)** has Riot's latest word on reprints and what a box costs.
 
 ## The headline number: 298 base cards
 
@@ -14285,6 +14440,7 @@ And if the honest answer turns out to be "less than I hoped" — that is the nor
       "Riftbound turns one this month. Nine opinions, with our price data behind them: five sets in a year is too many, bulk is dead, and Azir wins Stuttgart.",
     author: "RiftCompare",
     date: "2026-10-15",
+    updated: "2026-12-25",
     readMins: 12,
     tags: ["opinion", "market analysis", "meta", "organized play", "riftbound"],
     hero: {
@@ -14371,7 +14527,7 @@ It's a two-speed market. Chase cards are rising: signed Origins Ahri (303*/298) 
 
 What the numbers show is that the cheapest copy of a common keeps falling as more boxes are opened and more stores list singles. Commons and uncommons are a supply problem, and five sets a year (see take 1) is a lot of supply. If you are holding binders of commons as an investment, sell them now or keep them to play with. **[Our collection-value guide](/guides/how-much-is-your-riftbound-collection-worth)** shows how to price them honestly.
 
-**What would prove us wrong:** a major rotation or reprint policy that takes old commons out of circulation. Nothing on the roadmap suggests one.
+**What would prove us wrong:** a major rotation or reprint policy that takes old commons out of circulation. Riot does plan one: sets 1 to 5 leave Standard at the start of 2028 (**[does Riftbound rotate?](/guides/riftbound-format-legality-rotation)**). That ends their use in Standard rather than making them scarcer, so we expect it to push cheap commons down, not up.
 
 ## 5. The chase layer is designed for collectors, not players
 
