@@ -125,7 +125,7 @@ test("checkout stamps tier on BOTH the session and the subscription metadata", (
   assert.match(src, /subscription_data:\s*\{[\s\S]{0,1200}metadata:\s*\{\s*\.\.\.\(i\.userId \? \{ userId: i\.userId \} : \{ guest: "1" \}\),\s*tier,(\s*intro:[^,]*,)?(\s*\.\.\.\(trial \? \{ trialFeeCents: String\(fee\) \} : \{\}\),)?(\s*\.\.\.surfaceMeta,?)?(\s*\.\.\.affiliateMeta,?)?\s*\}/, "subscription_data.metadata must ALSO carry tier");
   // The lock-in guarantee test (premium-price-increase.test.ts) already pins
   // `price: priceId` — confirm the tier/plan resolution feeds that same var.
-  assert.match(read("src/app/api/premium/checkout/route.ts"), /const priceId = priceIdFor\(tier, plan\)/);
+  assert.match(read("src/app/api/premium/checkout/route.ts"), /const priceId = gold \? goldPriceId\(plan\) : priceIdFor\(tier as PremiumTier, plan\)/);
 });
 
 test("the webhook's tier write is not gated behind an extend-only premiumUntil change", () => {
@@ -146,7 +146,7 @@ test("the webhook's tier write is not gated behind an extend-only premiumUntil c
   const stampFromAt = src.indexOf("async function stampFromSubscription(");
   assert.ok(stampFromAt >= 0);
   const stampFromBody = src.slice(stampFromAt, src.indexOf("async function stampPremium("));
-  assert.match(stampFromBody, /tierFromPriceId\(priceIdFromSubscription\(sub\)\)/, "must resolve tier from the subscription's live price, not stale metadata");
+  assert.match(stampFromBody, /storedTierFor\([^)]*\bsub\b[^)]*\)/, "must resolve tier from the subscription's live price, not stale metadata");
 
   // The grace path (subscription unreadable — no Stripe object to read a
   // price off at all) must fall back to the checkout-time metadata stamp.
@@ -160,8 +160,8 @@ test("the nightly reconcile and the audit script both resolve tier from the live
   // be silently upgraded to full Premium the next time either sweep runs,
   // since premiumUntil alone carries no tier information.
   const reconcile = read("src/lib/stripe-reconcile.ts");
-  assert.match(reconcile, /tierFromPriceId\(priceIdFromSubscription\(sub\)\)/, "reconcile must resolve tier from the live subscription's price");
-  assert.match(reconcile, /const tierChange = normalizeTier\(user\.premiumTier\) !== tier;/, "reconcile must detect a tier mismatch even when premiumUntil doesn't change");
+  assert.match(reconcile, /storedTierFor\([^)]*\bsub\b[^)]*\)/, "reconcile must resolve tier from the live subscription's price");
+  assert.match(reconcile, /const tierChange = \(user\.premiumTier \?\? "premium"\) !== tier;/, "reconcile must detect a tier mismatch even when premiumUntil doesn't change");
   assert.doesNotMatch(
     reconcile.slice(reconcile.indexOf("if (!next && !link"), reconcile.indexOf("if (!next && !link") + 40),
     /if \(!next && !link\) continue;/,
@@ -169,7 +169,7 @@ test("the nightly reconcile and the audit script both resolve tier from the live
   );
 
   const audit = read("scripts/audit-premium-vs-stripe.ts");
-  assert.match(audit, /tierFromPriceId\(priceIdFromSubscription\(sub\)\)/, "the audit script must resolve tier from the live price too");
+  assert.match(audit, /storedTierFor\([^)]*\bsub\b[^)]*\)/, "the audit script must resolve tier from the live price too");
 });
 
 test("switch-to-annual and the new upgrade route guard on price id, not interval", () => {

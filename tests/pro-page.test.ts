@@ -164,8 +164,7 @@ test("the rating shown is real and only shown once there are enough", () => {
 
 test("the landing reads its prices from the page, in the site's own theme (owner, 2026-11-02)", () => {
   const page = read("src/app/premium/page.tsx");
-  assert.match(page, /monthly: tierMonthlyAmount\("premium"\)/);
-  assert.match(page, /perMonth: premiumEffectiveMonthly\("premium"\)/);
+  assert.match(page, /month: amount\(tierMonthlyAmount\("premium"\)\), year: amount\(PREMIUM_ANNUAL_AMOUNT\)/);
   const landing = read("src/components/premium/ProLanding.tsx");
   assert.match(landing, /href="#features"[\s\S]{0,200}See all features/);
   assert.match(landing, /id="compare"/, "Free and Premium in one table");

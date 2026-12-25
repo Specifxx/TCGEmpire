@@ -47,7 +47,8 @@ test("parseCheckoutSelection applies the checkout route's own rules, and only se
   // a tier with no price behind it.
   assert.deepEqual(parseCheckoutSelection("plus", "annual", false), { tier: "premium", plan: "annual" });
   // Anything unrecognised is the safe default, never passed through.
-  assert.deepEqual(parseCheckoutSelection("gold", "weekly", true), { tier: "premium", plan: "monthly" });
+  assert.deepEqual(parseCheckoutSelection("platinum", "weekly", true), { tier: "premium", plan: "monthly" });
+  assert.deepEqual(parseCheckoutSelection("gold", "annual", false), { tier: "gold", plan: "annual" });
   assert.deepEqual(parseCheckoutSelection(undefined, undefined, true), { tier: "premium", plan: "monthly" });
 });
 
@@ -91,7 +92,7 @@ test("the checkout route shares the selection rule rather than keeping a second 
   const src = code("src/app/api/premium/checkout/route.ts");
   assert.match(src, /parseCheckoutSelection\(body\?\.tier, body\?\.plan, premiumPlusEnabled\(\)\)/,
     "the page that shows the price and the route that charges for it must parse the selection identically");
-  assert.match(src, /const priceId = priceIdFor\(tier, plan\)/, "the resolved selection must still feed priceIdFor");
+  assert.match(src, /const priceId = gold \? goldPriceId\(plan\) : priceIdFor\(tier as PremiumTier, plan\)/, "the resolved selection must still feed priceIdFor");
   assert.match(src, /const back = sanitizeBackPath\(body\?\.back\)/, "`back` arrives from the client and must be sanitized");
 });
 

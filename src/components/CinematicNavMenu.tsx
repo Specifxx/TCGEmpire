@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ThemeToggle } from "./ThemeToggle";
 import { InstallApp } from "./InstallApp";
+import { PremiumMenuList } from "./plans/PremiumMenu";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMegaMenu } from "./MegaMenuProvider";
@@ -450,6 +451,12 @@ export function CinematicNavMenu() {
                 features anymore... they can just scroll down and look at all
                 the features." Scrolling now shows the one copy of everything
                 there is. */}
+            {/* Premium opens in place into every feature, the plans last (owner, 2026-12-25). */}
+            {!filtering && (
+              <div className="mt-5 border-t border-ink-800 pt-2 lg:hidden">
+                <PremiumMenuList onNavigate={close} />
+              </div>
+            )}
             <div className="mt-7 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
               {sections.map((sec, si) => (
                 <div

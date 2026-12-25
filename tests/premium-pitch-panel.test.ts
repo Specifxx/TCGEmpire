@@ -30,7 +30,7 @@ test("the header sells Premium with the shiny GetPremiumLink; rail and menu stay
   // gradient and shining"): both header slots carry GetPremiumLink, whose
   // .premium-cta is the gold gradient and light sweep in globals.css.
   assert.match(leftCluster, /<GetPremiumLink/, "/premium stays reachable from the phone header");
-  assert.match(code, /<GetPremiumLink[\s\S]*?\blg:inline-flex\b/, "and from the desktop row");
+  assert.match(code, /<PremiumMenu className="max-lg:hidden/, "and from the desktop row, as a drop-down (owner, 2026-12-25)");
   assert.match(read("src/app/globals.css"), /^\.premium-cta \{/m, "the shiny button style");
   // Reworked twice the same day: first no gold fill ("the whole thing highlighted
   // … looks AI generated"), then no box at all ("I only want the font to be
