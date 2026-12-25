@@ -1098,8 +1098,8 @@ longer lands on its entry.
   [2026-09-28](../DECISIONS.md#L14549)
 - **Homepage order (all six homes, owner 2026-11-13):** the hero (words, the search, the market switch, six ways in, one
   line of numbers; no products, chips, creators badge or Premium link), Today's Top Deals, the tabbed popular-cards shelf, Most popular first since 2026-11-20 (it
-  carries the ItemList on `/`), the one ad block, the set grid with the next set's one-line countdown, the guides and news
-  card (`EditorialHub`), then the reference text and FAQ folded in `<details>`. Off the homes since 2026-11-13: the
+  carries the ItemList on `/`), the one ad block, the set grid with the next set's one-line countdown, then the reference text and FAQ folded in `<details>`. One guides section, `HomeReads`, high on the page (the bottom
+  one went 2026-12-25, owner). Off the homes since 2026-11-13: the
   Pokémon line, the return-visit cards (Riftle, pack simulator, watch a card), the free-account strip, the partners
   strip and the "Rate us" row; each is in the menu or the footer. No price table, no Recently viewed, no reviews section,
   no sealed shelf, no Welcome back. [2026-11-13](../DECISIONS.md#L23574),

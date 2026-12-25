@@ -316,13 +316,6 @@ export function HomeSections({
             would actually have cost something. */}
       </section>
 
-      {/* REMOVED 2026-09-26: the "Latest from the blog" and "Guides &
-          explainers" rows that sat here, about nine phone screens down. They
-          are replaced, not duplicated, by the editorial band (EditorialHub)
-          that the owner placed above this whole component, directly under the
-          price table — see its header and "Blog and tools, joined up" in
-          DECISIONS.md. */}
-
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

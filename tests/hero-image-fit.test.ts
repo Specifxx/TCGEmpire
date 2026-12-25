@@ -33,24 +33,6 @@ const codeOnly = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\{\/
 // an ancestor's width under any srcset, DPR or CSS-timing condition.
 // ─────────────────────────────────────────────────────────────────────────────
 
-// Re-pointed 2026-09-26: the homepage's blog-teaser rows (LatestPosts.tsx, the
-// component this fix was first made in) were replaced by the editorial band,
-// EditorialHub.tsx, whose one image is its lead news post's hero. The same
-// invariant applies to it.
-test("the homepage editorial band's hero fills its aspect box instead of sizing itself", () => {
-  const src = codeOnly(read("src/components/home/EditorialHub.tsx"));
-  const at = src.indexOf("aspect-[1.91/1]");
-  assert.ok(at >= 0, "expected the fixed-aspect hero box");
-  const block = src.slice(at, at + 700);
-  // next/image's `fill` IS position:absolute;inset:0 — the idiomatic way to say
-  // "out of flow, cover the box".
-  assert.match(block, /\bfill\b/, "the hero must use next/image `fill`, not intrinsic width/height");
-  assert.ok(
-    !/width=\{600\}/.test(block) && !/height=\{314\}/.test(block),
-    "intrinsic width/height is exactly what let the image lay out at 600px on a 390px phone",
-  );
-});
-
 test("the article grid's hero positions its <picture> wrapper, not just the <img>", () => {
   const src = codeOnly(read("src/components/FilterableArticles.tsx"));
   const at = src.indexOf("aspect-[1.91/1]");

@@ -20,7 +20,6 @@ import { getUsRowPick } from "@/lib/us-row-pick";
 import { HomeBoxShelf } from "@/components/home/HomeBoxShelf";
 import { getHomeBoxLine, getHomeShelves } from "@/lib/home-box-load";
 import { RIOT_DRAWINGS } from "@/lib/riot-drawings";
-import { EditorialHub } from "@/components/home/EditorialHub";
 import { HomeReads } from "@/components/home/HomeReads";
 import { HomePremiumBand } from "@/components/home/HomePremiumBand";
 import { PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS } from "@/lib/trial-config";
@@ -443,12 +442,8 @@ export default async function HomePage() {
 
       <HomePremiumBand trialDays={PREMIUM_TRIAL_DAYS} trialFeeCents={PREMIUM_TRIAL_FEE_CENTS} />
 
-      {/* Guides, news & market updates: one compact card after the products (2026-11-13). It was the very last block
-          from 2026-10-19 (owner: "move the guides, news, and market updates to the very bottom"); the only thing under
-          it now is the folded text below. */}
-      <div className="rb-sd">
-        <EditorialHub freshness={freshness} freshnessAt={freshnessAt} />
-      </div>
+      {/* The "Guides, news & market updates" band that closed the page went 2026-12-25 (owner: "why do we have 2 guide sections …
+          get rid of the guides at the bottom"). HomeReads, high on the page, is the one guides section. */}
 
       {/* About + FAQ: the page's reference text, FOLDED since 2026-11-13 (owner: "cull the features that we show";
           DECISIONS.md "Minimal redesign"). Two native <details>, closed: every word is still in the server HTML for

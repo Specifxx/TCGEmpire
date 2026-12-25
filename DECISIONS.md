@@ -30524,3 +30524,11 @@ today's Top Deals (`savingsVsMarketTotal`, the biggest gap in its top list), a l
 labelled Ad, under the page type `boxing-home` (`InlineAds` `boxing` prop: the one mount drawn while `INLINE_ADS_ON` stays false).
 Browser-only tiles, nothing fixed or over the page, no pop-up, no "was" price; the band's title is a `<p>`, so the h2 outline is
 unchanged. It switches itself off on 1 Jan. Read `boxing-home` buy clicks on 27 Dec and 2 Jan; delete `BoxingDayBand` after the sales.
+
+## 2026-12-25: One guides section on the home pages
+
+Owner, 25 Dec: "why do we have 2 guide sections on Rift Compare? … We should probably get rid of the guides at the bottom." The
+"Guides, news & market updates" card that closed every home page (`EditorialHub`, there since 26 Sep and at the bottom since 19 Oct) is
+gone, with its curated "Start here" and "Market updates" lists. `HomeReads`, high on the page since 20 Dec, is the one guides section.
+The six market buying guides keep their link in each region home's own text; how articles are made stays on /editorial-policy, /about,
+/blog and /guides. `tests/home-editorial.test.ts` holds it to one section.

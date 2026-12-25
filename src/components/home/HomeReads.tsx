@@ -12,9 +12,9 @@ import { articleHref } from "@/lib/content/tool-guides";
 //
 // Six newest published articles (guides and posts together, newest first), each a card with its real product or card photo
 // (lib/article-photo.ts: the owner's 2026-12-18 rule, never a drawn cover). One sideways-scrolling row at every width, like the box
-// shelf above it, so it costs a phone one short band. ARTICLES is an in-memory constant: no DB read on an ISR page. Server-drawn,
+// shelf above it, so it costs a phone one short band. The home page's ONLY guides section since 2026-12-25 (owner). ARTICLES is an in-memory constant: no DB read on an ISR page. Server-drawn,
 // plain links, no prefetch. Each photo is OUT OF FLOW in a fixed-aspect box (tests/hero-image-fit.test.ts: an in-flow intrinsic
-// width once zoomed the whole site out on phones). The editorial band at the bottom keeps the curated lists and the trust line.
+// width once zoomed the whole site out on phones).
 
 const COUNT = 6;
 

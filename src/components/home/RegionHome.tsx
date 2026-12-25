@@ -16,7 +16,6 @@ import { HomeBoxShelf } from "./HomeBoxShelf";
 import { getHomeBoxLine, getHomeShelves } from "@/lib/home-box-load";
 import { HomeFeaturedListing } from "./HomeFeaturedListing";
 import { HomeSections } from "./HomeSections";
-import { EditorialHub } from "./EditorialHub";
 import { HomeReads } from "./HomeReads";
 import { webPage, faqPage, breadcrumb, ldJson } from "@/lib/jsonld";
 
@@ -208,9 +207,6 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
           ))}
         </div>
       </section>
-
-      {/* Guides, news & market updates at the very bottom (owner, 2026-10-19). */}
-      <EditorialHub freshness={freshness} freshnessAt={freshnessAt} market={region} />
 
       <script
         type="application/ld+json"

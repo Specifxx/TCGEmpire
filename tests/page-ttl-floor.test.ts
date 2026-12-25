@@ -71,9 +71,9 @@ test("the homes' stats cache is not shorter than the homes (egress rule 5), and 
   assert.ok(home >= FLOOR, `"/" revalidates every ${home}s`);
   assert.ok(inner >= home, `getHomeStats caches for ${inner}s under a ${home}s page: the page would refresh at ${inner}s`);
   // "Prices updated 5h ago" is computed at render; frozen in a six-hour page it
-  // would understate the age, so both places that print it recompute after mount.
+  // would understate the age, so the place that prints it recomputes after mount.
   assert.match(stats, /freshnessAt: lastPriceRefresh\._max\.lastSeen \? lastPriceRefresh\._max\.lastSeen\.toISOString\(\) : null/);
-  for (const f of ["src/components/home/HeroStats.tsx", "src/components/home/EditorialHub.tsx"]) {
+  for (const f of ["src/components/home/HeroStats.tsx"]) {
     assert.match(readFileSync(join(ROOT, f), "utf8"), /<UpdatedAgo iso=\{freshnessAt\} fallback=\{freshness\} \/>/, f);
   }
   const ago = readFileSync(join(ROOT, "src/components/home/UpdatedAgo.tsx"), "utf8");
