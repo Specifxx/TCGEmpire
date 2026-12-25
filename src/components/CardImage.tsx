@@ -47,7 +47,7 @@ export const TILE_SIZES = "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 22
 // rarity symbol sits) — promo printings reuse the base art, so this marks them.
 function PromoStamp() {
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-1.5 z-20 flex justify-center">
+    <div className="ct-promo pointer-events-none absolute inset-x-0 bottom-1.5 z-20 flex justify-center">
       <span className="rounded-full bg-gradient-to-br from-amber-400 to-amber-600 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-amber-950 shadow ring-1 ring-amber-300/50">
         Promo
       </span>

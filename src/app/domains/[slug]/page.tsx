@@ -4,6 +4,7 @@ import { notFoundMetadata } from "@/lib/not-found-metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
+import { DatabaseFan } from "@/components/browse/DatabaseFan";
 import { CardTile } from "@/components/CardTile";
 import { cardTileSelect } from "@/lib/cards";
 import { pickPrice, DEFAULT_COUNTRY, COUNTRIES } from "@/lib/country";
@@ -58,6 +59,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     openGraph: siteOpenGraph({ title: `${title} | RiftCompare`, description, url: `/domains/${domain.slug}` }),
   };
 }
+
+/** Tiles drawn on the page, dearest first; the rest are a list of links under them. */
+const WALL = 60;
 
 export default async function DomainPage({ params }: { params: { slug: string } }) {
   const domain = domainBySlug(params.slug);
@@ -141,8 +145,10 @@ export default async function DomainPage({ params }: { params: { slug: string } 
           <span>/</span>
           <span className="text-slate-300">{domain.label}</span>
         </nav>
+        <div className="db-head">
+        <div className="db-words">
         <h1 className="flex items-center gap-2.5 text-2xl font-extrabold text-white sm:text-3xl">
-          <span className="h-4 w-4 rounded-full" style={{ backgroundColor: domain.color }} aria-hidden />
+          <span className="h-4 w-4 shrink-0 rounded-full" style={{ backgroundColor: domain.color }} aria-hidden />
           Riftbound {domain.label} cards — prices &amp; full list
         </h1>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-400">
@@ -152,13 +158,9 @@ export default async function DomainPage({ params }: { params: { slug: string } 
             <>We&apos;re tracking the Riftbound <strong className="text-slate-200">{domain.label}</strong> domain — {domain.label} cards with live prices will appear here as they release.</>
           )}
         </p>
-        {intro.length > 0 && (
-          <div className="mt-3 max-w-3xl space-y-2.5 text-sm leading-relaxed text-slate-400">
-            {intro.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
-          </div>
-        )}
+        </div>
+        <DatabaseFan cards={cards} />
+        </div>
       </div>
 
       {/* Card grid */}
@@ -170,11 +172,29 @@ export default async function DomainPage({ params }: { params: { slug: string } 
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
-          {cards.map((c) => (
-            <CardTile key={c.id} card={c} />
-          ))}
-        </div>
+        <>
+          <div className="card-wall grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+            {cards.slice(0, WALL).map((c) => (
+              <CardTile key={c.id} card={c} />
+            ))}
+          </div>
+          {/* Every other card as a plain line, not a tile: 335 tiles were 1.3 MB of HTML (2026-12-25). Each still links its own page. */}
+          {cards.length > WALL && (
+            <section aria-labelledby="domain-rest">
+              <h2 id="domain-rest" className="mb-3 text-lg font-bold text-white">More {domain.label} cards</h2>
+              <ul className="gap-x-8 text-sm sm:columns-2 lg:columns-3">
+                {cards.slice(WALL).map((c) => (
+                  <li key={c.id} className="break-inside-avoid border-b border-ink-800">
+                    <a href={`/card/${c.slug ?? c.id}`} className="block truncate py-2.5 text-slate-300 hover:text-white">
+                      {c.name} <span className="text-xs text-slate-500">{c.setCode} {c.collectorNumber}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <Link href={`/browse?domain=${domain.key}`} rel="nofollow" className="btn-ghost mt-4">Sort and filter all {cards.length} by price →</Link>
+            </section>
+          )}
+        </>
       )}
 
       {/* Internal links to the other domains (crawl + UX) */}
@@ -197,6 +217,14 @@ export default async function DomainPage({ params }: { params: { slug: string } 
       <section className="card-surface p-6">
         <h2 className="text-xl font-extrabold text-white">About the {domain.label} domain</h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-400">{domain.lore}</p>
+        {/* The day's figures for this domain: under the cards since 2026-12-25, so the cards open the page. */}
+        {intro.length > 0 && (
+          <div className="mt-3 max-w-3xl space-y-2.5 text-sm leading-relaxed text-slate-400">
+            {intro.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+        )}
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-400">
           Click any card above for every store&apos;s price in your market, cheapest first by item price, with
           the delivered total shown where the store publishes its postage — or

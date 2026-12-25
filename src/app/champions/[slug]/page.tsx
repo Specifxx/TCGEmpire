@@ -4,6 +4,7 @@ import { notFoundMetadata } from "@/lib/not-found-metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
+import { DatabaseFan } from "@/components/browse/DatabaseFan";
 import { CardTile } from "@/components/CardTile";
 import { cardTileSelect } from "@/lib/cards";
 import { COUNTRIES, DEFAULT_COUNTRY, priceField } from "@/lib/country";
@@ -250,6 +251,8 @@ export default async function ChampionPage({ params }: { params: { slug: string 
 
       <div>
         <Breadcrumbs trail={trail} />
+        <div className="db-head">
+        <div className="db-words">
         <h1 className="text-2xl font-extrabold text-white sm:text-3xl">
           {champ.name} Riftbound cards — all printings &amp; live prices
         </h1>
@@ -272,28 +275,10 @@ export default async function ChampionPage({ params }: { params: { slug: string 
             {sets.length === 1 ? "set" : "sets"} ({sets.join(", ")})
             {legends.length > 0 && `, including ${legends.length} Legend printing${legends.length === 1 ? "" : "s"}`}.
           </p>
-          {intro.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
         </div>
-        {domainsByCount.length > 0 && (
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-400">
-            {domainsByCount.length === 1 ? (
-              <>Every tracked {champ.name} printing is a <strong className="text-slate-200">{domainsByCount[0][0]}</strong> card.</>
-            ) : (
-              <>
-                {champ.name}&apos;s printings span {domainsByCount.length} domains —{" "}
-                {domainsByCount.map(([d, n], i) => (
-                  <span key={d}>
-                    {i > 0 && (i === domainsByCount.length - 1 ? " and " : ", ")}
-                    <strong className="text-slate-200">{d}</strong> ({n})
-                  </span>
-                ))}
-                {" "}— so a deck built around {champ.name} can pull from any of them.
-              </>
-            )}
-          </p>
-        )}
+        </div>
+        <DatabaseFan cards={cards} />
+        </div>
       </div>
 
       {/* Price stats — the commercial angle riftdecks shows in its snippet, but
@@ -316,12 +301,39 @@ export default async function ChampionPage({ params }: { params: { slug: string 
             Sort &amp; filter in Browse →
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+        <div className="card-wall grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
           {cards.map((c) => (
             <CardTile key={c.id} card={c} />
           ))}
         </div>
         <RbsChampionLink href={rbsChampionUrl(await rbsLinks, champ.slug)} name={champ.name} />
+      </section>
+
+      {/* The day's figures in words: under the printings since 2026-12-25, so the cards open the page. */}
+      <section aria-label={`About ${champ.name} cards`}>
+        <div className="max-w-3xl space-y-2.5 text-sm leading-relaxed text-slate-400">
+          {intro.map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+        </div>
+        {domainsByCount.length > 0 && (
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-400">
+            {domainsByCount.length === 1 ? (
+              <>Every tracked {champ.name} printing is a <strong className="text-slate-200">{domainsByCount[0][0]}</strong> card.</>
+            ) : (
+              <>
+                {champ.name}&apos;s printings span {domainsByCount.length} domains —{" "}
+                {domainsByCount.map(([d, n], i) => (
+                  <span key={d}>
+                    {i > 0 && (i === domainsByCount.length - 1 ? " and " : ", ")}
+                    <strong className="text-slate-200">{d}</strong> ({n})
+                  </span>
+                ))}
+                {" "}— so a deck built around {champ.name} can pull from any of them.
+              </>
+            )}
+          </p>
+        )}
       </section>
 
       {/* After the printings, for a visitor collecting or pricing this

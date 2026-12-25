@@ -2771,6 +2771,100 @@ main h2 { letter-spacing: -0.022em; text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) { .join-slide { transition: none; } }
 /* join:end */
 
+/* wall:start (owner, 2026-12-25: the card database "can be designed so it's much nicer", past the CSFloat and Skinport look). The cards are
+   the page: a picture on the page itself, no box around a box, lit in its own domain's colour (--dc, CardTile.tsx) under the pointer. The
+   filters are pills above the wall (browse/FilterDeck.tsx), the rest of them a sheet. Everything moves by transform only. DECISIONS.md. */
+.db-head { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.db-words { min-width: 0; max-width: 42rem; }
+.db-head h1 { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.625rem); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; color: rgb(var(--c-white)); text-wrap: balance; }
+.db-lead { margin-top: .625rem; font-size: .9375rem; line-height: 1.55; color: rgb(var(--c-slate-400)); }
+.db-fan { display: none; }
+@media (max-width: 639px) {
+  .db-lead { font-size: .875rem; }
+  .deck-sets { margin-top: 0; }
+  .deck-set { min-height: 2.75rem; padding-block: .3125rem; }
+}
+@media (min-width: 1024px) {
+  .db-fan { position: relative; display: block; flex: none; width: 24rem; height: 12.5rem; }
+  .db-fan::before { content: ""; position: absolute; inset: 5% 4%; border-radius: 50%; background: linear-gradient(100deg, #2dd4a8, #6d8bff 50%, #f5b84b); opacity: .32; filter: blur(44px); }
+  .db-fan > span { position: absolute; left: 50%; top: 8%; width: 7.25rem; margin-left: -3.625rem; aspect-ratio: 744 / 1039; border-radius: .5rem; overflow: hidden; box-shadow: 0 10px 24px -8px rgb(0 0 0 / .55); transform-origin: 50% 165%; transition: transform .5s cubic-bezier(.2,.9,.3,1.15); }
+  .db-fan > span > * { width: 100%; height: 100%; }
+  .db-fan > span:nth-child(1) { transform: rotate(-24deg); } .db-fan > span:nth-child(2) { transform: rotate(-12deg); }
+  .db-fan > span:nth-child(4) { transform: rotate(12deg); } .db-fan > span:nth-child(5) { transform: rotate(24deg); }
+  .db-head:hover .db-fan > span:nth-child(1) { transform: rotate(-31deg); } .db-head:hover .db-fan > span:nth-child(2) { transform: rotate(-15.5deg); }
+  .db-head:hover .db-fan > span:nth-child(3) { transform: translateY(-6px); }
+  .db-head:hover .db-fan > span:nth-child(4) { transform: rotate(15.5deg); } .db-head:hover .db-fan > span:nth-child(5) { transform: rotate(31deg); }
+}
+
+/* The deck: sets, then domain and price on one line that stays under the header while you scroll. */
+.deck-sets, .deck-row { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; }
+.deck-sets::-webkit-scrollbar, .deck-row::-webkit-scrollbar { display: none; }
+.deck-sets { margin: 1.25rem -1rem 0; padding: 2px 1rem; }
+.deck-set { flex: none; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 3.25rem; padding: .5rem .9375rem; border-radius: .875rem; border: 1px solid rgb(var(--c-ink-700)); background: linear-gradient(160deg, rgb(var(--c-ink-800)), rgb(var(--c-ink-900))); color: rgb(var(--c-slate-300)); font-size: .875rem; line-height: 1.2; white-space: nowrap; }
+.deck-set b { font-weight: 700; color: rgb(var(--c-white)); }
+.deck-set span { margin-top: .1875rem; font-size: .75rem; color: rgb(var(--c-slate-500)); }
+.deck-bar { display: flex; align-items: center; gap: .625rem; margin: .625rem 0 1rem; }
+.deck-row { flex: 1; min-width: 0; margin-left: -1rem; padding: 2px .25rem 2px 1rem; gap: .875rem; -webkit-mask-image: linear-gradient(90deg, transparent, #000 1rem, #000 calc(100% - 1.5rem), transparent); mask-image: linear-gradient(90deg, transparent, #000 1rem, #000 calc(100% - 1.5rem), transparent); }
+.deck-group { flex: none; display: flex; gap: .375rem; }
+.deck-domain, .deck-price, .deck-all { flex: none; display: inline-flex; align-items: center; gap: .4375rem; min-height: 2.75rem; border-radius: 999px; border: 1px solid rgb(var(--c-ink-700)); background: rgb(var(--c-ink-850)); color: rgb(var(--c-slate-300)); font-size: .8125rem; font-weight: 600; white-space: nowrap; }
+.deck-domain { padding: 0 .75rem 0 .25rem; }
+.deck-domain svg { width: 2rem; height: 2rem; padding: .4375rem; border-radius: 50%; fill: none; stroke: #fff; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; background: radial-gradient(circle at 32% 26%, color-mix(in srgb, var(--dc) 78%, #fff), var(--dc) 46%, var(--dc2)); }
+.deck-price { padding: 0 .6875rem; font-variant-numeric: tabular-nums; }
+.deck-all { padding: 0 1rem 0 .8125rem; color: rgb(var(--c-white)); }
+.deck-all svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.deck-all i { min-width: 1.25rem; padding: 0 .3125rem; border-radius: 999px; background: rgb(var(--c-brand-400)); color: rgb(var(--c-ink-950)); font-style: normal; font-size: .75rem; line-height: 1.25rem; text-align: center; }
+:is(.deck-set,.deck-domain,.deck-price,.deck-all):hover { border-color: rgb(var(--c-ink-600)); color: rgb(var(--c-white)); }
+.deck-domain[aria-pressed="true"] { border-color: var(--dc); background: color-mix(in srgb, var(--dc) 22%, rgb(var(--c-ink-850))); color: rgb(var(--c-white)); }
+:is(.deck-set,.deck-price)[aria-pressed="true"] { border-color: rgb(var(--c-brand-400)); background: rgb(var(--c-brand-400) / .16); color: rgb(var(--c-white)); }
+@media (min-width: 1024px) {
+  .deck-sets { margin-inline: 0; padding-inline: 0; flex-wrap: wrap; }
+  .deck-bar { position: sticky; top: 4.0625rem; z-index: 35; margin-inline: -1rem; padding: .625rem 1rem; background: rgb(var(--c-ink-950) / .55); backdrop-filter: blur(18px); border-radius: 0 0 1rem 1rem; }
+}
+.deck-sheet { width: min(24rem, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; overflow-y: auto; border: 0; border-left: 1px solid rgb(var(--c-ink-700)); background: rgb(var(--c-ink-900)); color: rgb(var(--c-slate-300)); }
+.deck-sheet::backdrop { background: rgb(0 0 0 / .55); }
+@media (max-width: 639px) { .deck-sheet { width: 100vw; height: 88dvh; margin: auto 0 0; border-left: 0; border-top: 1px solid rgb(var(--c-ink-700)); border-radius: 1.25rem 1.25rem 0 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .deck-sheet[open] { animation: deck-in .28s cubic-bezier(.2,.8,.2,1); }
+  @keyframes deck-in { from { transform: translateX(3rem); } }
+}
+
+/* Pictures or a price list. */
+.wall-view { display: inline-flex; padding: 3px; border-radius: .75rem; background: rgb(var(--c-ink-800)); }
+.wall-view button { display: grid; place-items: center; width: 2.375rem; height: 2.125rem; border-radius: .5625rem; color: rgb(var(--c-slate-500)); }
+.wall-view svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wall-view button[aria-pressed="true"] { background: rgb(var(--c-ink-600)); color: rgb(var(--c-white)); }
+
+/* The wall. */
+.card-wall { gap: 1.25rem .875rem; }
+@media (min-width: 640px) { .card-wall { gap: 1.75rem 1.125rem; } }
+.card-wall > .ct-tile, .card-wall > * > .ct-tile { border: 0 !important; background: none !important; box-shadow: none !important; overflow: visible; content-visibility: visible; isolation: isolate; }
+.card-wall .ct-tile > a > div:first-child { padding: 0; overflow: visible; background: none !important; border-radius: .75rem; }
+.card-wall .ct-tile > a > div:first-child::before { content: ""; position: absolute; inset: 12% 6% -5%; border-radius: 50%; background: var(--dc); opacity: .2; filter: blur(22px); }
+.card-wall .ct-art { position: relative; border-radius: .75rem; overflow: hidden; box-shadow: 0 10px 22px -12px rgb(0 0 0 / .6); transition: transform .28s cubic-bezier(.2,.8,.2,1) !important; }
+.card-wall .ct-tile > a > div:last-child { border: 0; padding: .75rem .125rem 0; gap: .125rem; }
+.card-wall h3 { font-size: .9375rem; }
+.card-wall .ct-tile > a > div:first-child > :not(.ct-art) { right: 3rem; font-size: 10px; }
+.card-wall .ct-tile > a > div:first-child > :not(.ct-art) > * { padding-inline: .3125rem; font-size: 10px; letter-spacing: 0; }
+/* A set page's "+ I own this" tick has the left corner of the art, so the stamp takes the right one. */
+[data-tick-grid] .ct-promo { justify-content: flex-end; padding-right: .5rem; }
+@media (hover: hover) and (pointer: fine) {
+  .card-wall .ct-tile:hover { translate: none !important; }
+  .card-wall .ct-tile:hover .ct-art { transform: perspective(900px) translateY(-8px) rotateX(5deg) rotateY(-5deg) scale(1.03) !important; box-shadow: 0 22px 34px -16px color-mix(in srgb, var(--dc) 70%, #000); }
+}
+@supports (display: grid) {
+  html[data-wall="list"] .wall-lists { display: block; }
+  html[data-wall="list"] .wall-lists .ct-tile { display: block; border-bottom: 1px solid rgb(var(--c-ink-800)) !important; border-radius: 0; }
+  html[data-wall="list"] .wall-lists .ct-tile > div:first-child { top: 50%; right: 0; translate: 0 -50%; }
+  html[data-wall="list"] .wall-lists .ct-tile > a { flex-direction: row; align-items: center; gap: .875rem; padding: .5rem 3.25rem .5rem 0; }
+  html[data-wall="list"] .wall-lists .ct-tile > a > div:first-child { flex: none; width: 2.75rem; }
+  html[data-wall="list"] .wall-lists .ct-tile > a > div:first-child > :not(.ct-art), html[data-wall="list"] .wall-lists .ct-tile > a > div:first-child::before { display: none; }
+  html[data-wall="list"] .wall-lists .ct-art { border-radius: .25rem; transform: none !important; }
+  html[data-wall="list"] .wall-lists .ct-tile > a > div:last-child { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 1rem; padding: 0; }
+  html[data-wall="list"] .wall-lists .ct-tile > a > div:last-child > div { grid-column: 2; grid-row: 1 / span 2; margin: 0; padding: 0; text-align: right; }
+}
+@media (prefers-reduced-motion: reduce) { .card-wall .ct-art, .db-fan > span { transition: none !important; } }
+/* wall:end */
+
 @media (prefers-reduced-motion: reduce) {
   .gw-flash { animation: none; }
   .gw-prize, .gw-prize:hover { transform: none; transition: none; }

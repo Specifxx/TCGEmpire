@@ -31,12 +31,12 @@ export interface CardQuery {
 
 export const CARD_PAGE_SIZE = 36; // legacy (infinite-scroll API)
 
-// Paginated browse: user-selectable page size, default 10.
+// Paginated browse: user-selectable page size.
 export const PAGE_SIZES = [10, 20, 50, 100] as const;
 export function parsePageSize(v?: string): number {
   const n = parseInt(v ?? "", 10);
-  // Default 100 (user feedback: 10 felt like a static list, not a database).
-  return (PAGE_SIZES as readonly number[]).includes(n) ? n : 100;
+  // 50 (2026-12-25): the whole-width wall shows six a row, and 100 tiles were half a megabyte of HTML before anyone scrolled.
+  return (PAGE_SIZES as readonly number[]).includes(n) ? n : 50;
 }
 export function parsePageNum(v?: string): number {
   const n = parseInt(v ?? "", 10);

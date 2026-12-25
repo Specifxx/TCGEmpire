@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { prisma } from "@/lib/db";
 import { buildCardWhere, buildCardOrderBy, cardTileSelect } from "@/lib/cards";
 import { DEFAULT_COUNTRY, priceField, COUNTRIES } from "@/lib/country";
+import { DatabaseFan } from "./browse/DatabaseFan";
 import { CardTile } from "./CardTile";
 import { EbayBuyCta } from "./EbayBuyCta";
 import { formatMoney } from "@/lib/format";
@@ -159,6 +160,8 @@ export async function FacetPageBody({
           <span>/</span>
           <span className="text-slate-300">{facet.label}</span>
         </nav>
+        <div className="db-head">
+        <div className="db-words">
         <h1 className="text-2xl font-extrabold text-white sm:text-3xl">
           Riftbound {facet.label} cards — prices &amp; full list
         </h1>
@@ -169,9 +172,6 @@ export async function FacetPageBody({
               ? `Tracking ${total.toLocaleString()} card${total === 1 ? "" : "s"}, ${priced.toLocaleString()} priced right now.`
               : `We're tracking this ${dimensionLabel} — cards will appear here as they're priced.`}
           </p>
-          {intro.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
         </div>
         {min != null && max != null && (
           <p className="mt-1 text-xs text-slate-500">
@@ -179,6 +179,9 @@ export async function FacetPageBody({
             ({COUNTRIES[country].label} baseline — switch markets on any card page).
           </p>
         )}
+        </div>
+        <DatabaseFan cards={cards} />
+        </div>
       </div>
 
       {(() => {
@@ -241,7 +244,7 @@ export async function FacetPageBody({
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+          <div className="card-wall grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
             {cards.map((c) => (
               <CardTile key={c.id} card={c} />
             ))}
@@ -253,6 +256,15 @@ export async function FacetPageBody({
             </p>
           )}
         </>
+      )}
+
+      {/* The day's figures in words: under the cards since 2026-12-25, so the table and the cards open the page. */}
+      {intro.length > 0 && (
+        <section aria-label={`About ${facet.label} cards`} className="max-w-3xl space-y-2.5 text-sm leading-relaxed text-slate-400">
+          {intro.map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+        </section>
       )}
 
       {/* One buy path for every facet route at once — /cards/type/*,

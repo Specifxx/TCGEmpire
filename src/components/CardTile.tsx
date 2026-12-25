@@ -8,7 +8,7 @@ import { PriceWatchButton } from "./PriceWatchButton";
 import { useQuickView } from "./QuickView";
 import { useCountry } from "./CountryProvider";
 import { cardHref } from "@/lib/card-url";
-import { rarityInfo, displayRarity, isOvernumbered, isSignature, isCrystalRose, isUltimate } from "@/lib/constants";
+import { domainInfo, rarityInfo, displayRarity, isOvernumbered, isSignature, isCrystalRose, isUltimate } from "@/lib/constants";
 import { cardDisplayName } from "@/lib/card-name";
 import { tileStock } from "@/lib/market-rows";
 import type { Country } from "@/lib/country";
@@ -101,7 +101,7 @@ export function CardTile({ card }: { card: CardTileData }) {
     // button is a SIBLING of the link (not inside it) so toggling it never triggers
     // navigation or the top loading bar. h-full + flex so every tile in a row (even
     // one with no price yet) matches its siblings' height.
-    <div className="cv-auto group card-surface ct-tile">
+    <div className="cv-auto group card-surface ct-tile" style={{ "--dc": domainInfo(card.domain).color } as React.CSSProperties}>
       {/* z-30, ABOVE the badge column (z-20). It used to be z-10, below it, so
           on a narrow tile a wide chip like "★ Overnumbered" was laid over the
           heart and took its clicks — reported from the watchlist drawer, where
