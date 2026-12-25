@@ -30605,3 +30605,7 @@ Here it also covers TCGplayer's own rows. Its UK, SG, CA and EU rows are stored 
 shops; they still rank by that figure, but the row shows the US$ price with "≈" and the local figure small under it, the postage in US$, and the
 cart line in US$ (`lib/native-price.ts`: the card's own US row, else worked back through the rate, else the row reads as before). The
 Australian reference block shows US$ only. Headline "from" figures and rankings stay in the visitor's currency. `tests/native-price.test.ts`.
+
+## The sign-in page: a pale, drawn panel (2026-12-25)
+
+Owner: "I hate the block on the left where it's just one solid color … it should be a lighter color … even in like dark mode". The panel beside the sign-in form is pale in both themes, with drawings (`JoinArt.tsx`: sealed boxes, cards, an alert envelope) on layered washes of colour; its palette is the `--join-*` list in the `join:start … join:end` block at the end of globals.css. Never one flat colour, never red. On a phone the form comes first and the panel after it.
