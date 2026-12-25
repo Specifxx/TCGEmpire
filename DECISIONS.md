@@ -30442,3 +30442,11 @@ release. Deploy and Disarm had 1,110 Google impressions in 28 days at positions 
   The old FAQ said losing the battlefield killed it.
 - The card gallery shows every match (it stopped at eight under a title that promised every card), and the button under it opens the card list for
   that keyword, not the old leak article.
+
+## 2026-12-25: An earnings read that fails once is asked for again
+
+The earnings dashboard showed "eBay Partner Network could not be read" and an empty day on 25 Dec; a refresh minutes later read it
+without trouble. Every reporting API is walked in date windows, and one page that timed out or met a 5xx failed the whole source until
+the next refresh, three hours later. `getJson` (`src/lib/earnings/sources.ts`) now asks a read once more after 1.5 seconds when the
+connection is lost, times out or answers 5xx. A refusal or a rate limit (4xx, 429) stays final, and a POST is never sent twice.
+A source that fails twice still keeps its last good figures, marked as an error. `tests/earnings-read-retry.test.ts`.
