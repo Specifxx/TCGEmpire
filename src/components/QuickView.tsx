@@ -240,17 +240,17 @@ interface Waiting {
 function waitingFor(a: HTMLAnchorElement, href: string): Waiting {
   const img = a.querySelector("img");
   const text = (a.textContent ?? "").replace(/\s+/g, " ").trim();
-  return { href, name: img?.alt || (text.length <= 80 ? text : ""), img: img?.currentSrc || img?.src || null };
+  return { href, name: img?.alt.split(" — ")[0] || (text.length <= 80 ? text : ""), img: img?.currentSrc || img?.src || null };
 }
 
 /** The pop-up in the moment before a plain link's card has loaded: the same shell, so nothing moves when the card arrives. */
 function QuickViewWaiting({ waiting, onClose }: { waiting: Waiting; onClose: () => void }) {
   return (
-    <div className="max-h-[88vh] overflow-hidden rounded-2xl border border-ink-700 bg-ink-900 shadow-2xl">
+    <div className="h-[88vh] overflow-hidden rounded-2xl border border-ink-700 bg-ink-900 shadow-2xl">
       <button onClick={onClose} aria-label="Close" className="absolute right-3 top-3 z-20 tap-icon  rounded-full bg-ink-950/80 text-slate-300 hover:text-white">
         ✕
       </button>
-      <div className="grid max-h-[88vh] gap-0 overflow-y-auto sm:grid-cols-[260px_1fr]">
+      <div className="grid max-h-[88vh] content-start gap-0 overflow-y-auto sm:grid-cols-[260px_1fr]">
         <div className="bg-ink-950/40 p-3 pr-14 max-sm:flex max-sm:items-center max-sm:gap-3 sm:p-4">
           <div className="aspect-[5/7] w-20 shrink-0 overflow-hidden rounded-xl bg-ink-800 sm:mx-auto sm:w-full">
             {/* eslint-disable-next-line @next/next/no-img-element -- the picture the link already shows, from the browser's own cache */}
