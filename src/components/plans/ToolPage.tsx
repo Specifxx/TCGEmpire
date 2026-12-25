@@ -28,7 +28,7 @@ export function ToolRows({ view, region, blurFrom = Infinity }: { view: ToolView
             <td>
               <a href={r.href ? PLAN_SITE.itemHref(r.href, region) : undefined} tabIndex={i >= blurFrom ? -1 : undefined}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <span className="pl-pic">{r.img && <img src={r.img} alt="" aria-hidden="true" width={34} height={46} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.style.display = "none"; }} />}</span>
+                <span className="pl-pic">{r.img && <img src={r.img} alt={r.title} width={34} height={46} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.style.display = "none"; }} />}</span>
                 <span className="pl-name"><b>{r.title}</b>{r.sub && <small>{r.sub}</small>}</span>
                 {r.spark && <Spark v={r.spark} />}
               </a>

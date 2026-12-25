@@ -175,7 +175,7 @@ export function PlanPage({
           <div className="pl-fan" aria-hidden="true">
             {photos.slice(0, 5).map((p, i) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={p.src} src={p.src} alt="" aria-hidden="true" loading={i < 3 ? "eager" : "lazy"} decoding="async" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+              <img key={p.src} src={p.src} alt={p.name} loading={i < 3 ? "eager" : "lazy"} decoding="async" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.style.display = "none"; }} />
             ))}
           </div>
         )}
@@ -257,7 +257,7 @@ export function PlanPage({
             </a>
           ))}
           {PLAN_SITE.silver.map((f) => (
-            <a key={f.name} href={f.href} className="pl-tile is-silver">
+            <a key={f.name} href={PLAN_SITE.itemHref(f.href, region)} className="pl-tile is-silver">
               <i><PlanIcon name={f.icon} /></i>
               <span><b>{f.name}</b><small>{f.line}</small></span>
               <em>Silver</em>

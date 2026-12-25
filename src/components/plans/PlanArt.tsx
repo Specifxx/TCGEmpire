@@ -46,36 +46,37 @@ export function Medal({ tier, size = 40, uid = "m" }: { tier: Tier; size?: numbe
   );
 }
 
-const P: Record<IconName, ReactNode> = {
-  bars: <path d="M5 20V10M12 20V4M19 20v-7" />,
-  gauge: <><path d="M4 17a8 8 0 1 1 16 0" /><path d="m12 17 4-6" /></>,
-  steps: <path d="M4 20v-4h5v-4h5V8h6" />,
-  coin: <><circle cx="12" cy="12" r="8" /><path d="M12 8v8m-3-5 3-3 3 3" /></>,
-  box: <><path d="M21 8 12 3 3 8v8l9 5 9-5z" /><path d="m3 8 9 5 9-5M12 13v8" /></>,
-  gap: <><path d="M4 5h16M4 19h16" /><path d="M12 8v8m-2.5-2.5L12 16l2.5-2.5" /></>,
-  floor: <><path d="M4 20h16" /><path d="m5 6 5 6 3-3 6 7" /></>,
-  flame: <path d="M12 3c1 4 5 5.5 5 10.5A5 5 0 0 1 12 19a5 5 0 0 1-5-5.5c0-2 1-3 2-4 .5 1.5 1 2 2 2.5C11.5 9 10.5 6 12 3z" />,
-  versus: <><path d="M4 7h11l-3-3M20 17H9l3 3" /></>,
-  report: <><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 16v-3M12 16V9M15 16v-5" /></>,
-  shelf: <><path d="M4 4v16M20 4v16M4 12h16M4 20h16" /><path d="M8 12V8h4v4" /></>,
-  bell: <><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9" /><path d="M10.3 20.5a2 2 0 0 0 3.4 0" /></>,
-  basket: <><path d="M3 6h2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.3h8.6a1.5 1.5 0 0 0 1.5-1.2L20.5 9H6" /><circle cx="9.5" cy="20.5" r="1" /><circle cx="17" cy="20.5" r="1" /></>,
-  chart: <><path d="M3 3v18h18" /><path d="m7 15 4-4 3 3 6-7" /></>,
-  list: <path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" />,
-  search: <><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4-4" /></>,
-  shield: <><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z" /><path d="m9 12 2 2 4-4" /></>,
-  eye: <><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="2.8" /></>,
-  deck: <><rect x="8" y="3" width="11" height="15" rx="2" /><path d="M5 7v12a2 2 0 0 0 2 2h8" /></>,
-  star: <path d="m12 3 2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z" />,
-  book: <path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zm0 0v14" />,
-  pulse: <path d="M3 12h4l2.5-7 5 14 2.5-7h4" />,
-  tag: <><path d="M3 12V4h8l10 10-8 7z" /><path d="M7.5 8.5h.01" /></>,
+// Functions, so nothing is drawn when the module loads.
+const P: Record<IconName, () => ReactNode> = {
+  bars: () => <path d="M5 20V10M12 20V4M19 20v-7" />,
+  gauge: () => <><path d="M4 17a8 8 0 1 1 16 0" /><path d="m12 17 4-6" /></>,
+  steps: () => <path d="M4 20v-4h5v-4h5V8h6" />,
+  coin: () => <><circle cx="12" cy="12" r="8" /><path d="M12 8v8m-3-5 3-3 3 3" /></>,
+  box: () => <><path d="M21 8 12 3 3 8v8l9 5 9-5z" /><path d="m3 8 9 5 9-5M12 13v8" /></>,
+  gap: () => <><path d="M4 5h16M4 19h16" /><path d="M12 8v8m-2.5-2.5L12 16l2.5-2.5" /></>,
+  floor: () => <><path d="M4 20h16" /><path d="m5 6 5 6 3-3 6 7" /></>,
+  flame: () => <path d="M12 3c1 4 5 5.5 5 10.5A5 5 0 0 1 12 19a5 5 0 0 1-5-5.5c0-2 1-3 2-4 .5 1.5 1 2 2 2.5C11.5 9 10.5 6 12 3z" />,
+  versus: () => <><path d="M4 7h11l-3-3M20 17H9l3 3" /></>,
+  report: () => <><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 16v-3M12 16V9M15 16v-5" /></>,
+  shelf: () => <><path d="M4 4v16M20 4v16M4 12h16M4 20h16" /><path d="M8 12V8h4v4" /></>,
+  bell: () => <><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9" /><path d="M10.3 20.5a2 2 0 0 0 3.4 0" /></>,
+  basket: () => <><path d="M3 6h2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.3h8.6a1.5 1.5 0 0 0 1.5-1.2L20.5 9H6" /><circle cx="9.5" cy="20.5" r="1" /><circle cx="17" cy="20.5" r="1" /></>,
+  chart: () => <><path d="M3 3v18h18" /><path d="m7 15 4-4 3 3 6-7" /></>,
+  list: () => <path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" />,
+  search: () => <><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4-4" /></>,
+  shield: () => <><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z" /><path d="m9 12 2 2 4-4" /></>,
+  eye: () => <><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="2.8" /></>,
+  deck: () => <><rect x="8" y="3" width="11" height="15" rx="2" /><path d="M5 7v12a2 2 0 0 0 2 2h8" /></>,
+  star: () => <path d="m12 3 2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z" />,
+  book: () => <path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zm0 0v14" />,
+  pulse: () => <path d="M3 12h4l2.5-7 5 14 2.5-7h4" />,
+  tag: () => <><path d="M3 12V4h8l10 10-8 7z" /><path d="M7.5 8.5h.01" /></>,
 };
 
 export function PlanIcon({ name, size = 20 }: { name: IconName; size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {P[name]}
+      {P[name]()}
     </svg>
   );
 }
