@@ -5,15 +5,16 @@ on:
 permissions:
   contents: read
 jobs:
-  vercel:
+  tap:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        vp: [phone, desk]
+        i: [0, 1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: npm i -g vercel@69.7.0 >/dev/null
-      - env:
-          T: ${{ secrets.VERCEL_API_TOKEN }}
-          S: ${{ secrets.VERCEL_TEAM_ID }}
-        run: bash tmp-speed/vercel.sh
+      - run: mkdir /tmp/pw && cp tmp-speed/tap.mjs /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.49.1 >/dev/null && npx playwright install chromium >/dev/null && echo "=====" && node tap.mjs ${{ matrix.vp }} ${{ matrix.i }}
