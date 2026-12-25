@@ -44,10 +44,14 @@ test("Keep: POST only, the signed-in owner's own customer, clears the cancel, in
   assert.match(route, /export async function POST\(/);
   assert.doesNotMatch(route, /export async function (GET|PUT|PATCH|DELETE)\(/, "a mail scanner's prefetch must not resume anything");
   assert.match(route, /const user = await getCurrentUser\(\);/);
-  assert.match(route, /customer: dbUser\.stripeCustomerId,/);
-  assert.match(route, /cancel_at_period_end: false,/);
-  assert.doesNotMatch(route, /metadata: \{\s*\}/);
-  assert.match(route, /price\.recurring\?\.interval === "month" &&\s*!sub\.discount &&\s*!\(await hasEverPaid\(dbUser\.stripeCustomerId\)\)/);
+  assert.match(route, /keepCustomerPlan\(dbUser\.stripeCustomerId, keptFrom\)/);
+  // The Stripe step is shared with the sister sites' dashboard (2026-12-25).
+  const all = code("src/lib/plan-upgrade.ts");
+  const step = all.slice(all.indexOf("export async function keepCustomerPlan"));
+  assert.match(step, /customer: stripeCustomerId,/);
+  assert.match(step, /cancel_at_period_end: false,/);
+  assert.doesNotMatch(step, /metadata: \{\s*\}/);
+  assert.match(step, /price\.recurring\?\.interval === "month" &&[^\n]*!sub\.discount &&\s*!\(await hasEverPaid\(stripeCustomerId\)\)/);
   const actions = code("src/components/SubscriptionActions.tsx");
   assert.match(actions, /act\("resume", "\/api\/premium\/resume"\)/);
   assert.match(actions, /`Keep \$\{TIER_NAMES\[tier\]\} — \$\{keep\.line\} from \$\{keep\.from\}`/, "the button names the amount and the date");

@@ -30612,3 +30612,20 @@ Owner: "I'm really focused on the US." Americans do not shop "Boxing Day"; the d
 band and the offer bar keep their dates, deals, links and placements, and only the name changes for the US (`pushForMarket` by the
 market on the page, `usTimeZone` in the offer bar, which knows no market). Canada and every other market keep Boxing Day and Boxing
 Week. The page stays `/boxing-day`. `tests/boxing-push.test.ts`.
+
+## 2026-12-25: /premium is a member's dashboard (owner)
+
+Owner: "for users who are already premium ... Can we design the premium dashboard a bit better? And like when they click premium, they
+immediately enter the dashboard, and then within the dashboard, they have the option to like change the plan as well."
+
+- **One home for a member, at /premium** (`components/plans/MemberHome.tsx`, the same file on every site): the plan and its next date, four
+  counts and a board from today's Gold file, their own watches, "Found for you" and their collection's value (Rift), every tool they have.
+  The header's Premium word is a link to it for a member (hovering still opens the list), and the phone menu opens with it. `/dashboard`
+  sends a paying member there; free accounts, and an account under an hour old, keep `/dashboard`.
+- **"Change plan" opens the plans in place.** Up to Gold, over to yearly, down from Gold to Silver, and keeping a plan that is set to end
+  all happen on the subscription the member already has, behind a second press that says what happens to the money. Never a second checkout.
+- **Gold to Silver** (`downgradeCustomerToSilver`) credits the unused part to the next bill (`create_prorations`): nothing charged now, no cash
+  back, only for a subscription whose Price is Gold, and not while it is set to end. `keepCustomerPlan` is the old resume route's step, now
+  shared. The sisters reach both through `/api/sister-premium/plan` (`downgrade-silver`, `resume`), which also answers `canGoSilver`, `canKeep`.
+- A Silver member sees the free top rows of the Gold tools, labelled so. The old account card stays only for what the one line cannot say: a
+  trial, an old Plus plan, a free week, admin access. `tests/premium-member-plans.test.ts`.
