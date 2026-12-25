@@ -30392,6 +30392,45 @@ The first check on the visit signals (2026-12-22) found none stored for 22 Decem
   300 by then on 23 December.
 - `tests/analytics-budget.test.ts`.
 
+## 2026-12-24: a store may have one ordinary link on its own profile
+
+Quack Opens (AU) asked for an ordinary "visit store" link on `/stores/quackopens`, to its singles page. Its "Visit" button already existed,
+but went to the home page as `sponsored nofollow`, although the store pays us nothing.
+
+- **`visitPath` in `lib/retailers.ts`** makes that one button an ordinary link to the page the store asked for (`lib/store-visit.ts`).
+  Set for Quack Opens only; every other store's button is unchanged.
+- **It never outlives a deal.** On the Stores plan, in an affiliate programme or with a partner deal, the button is `sponsored nofollow` again.
+- **Price links stay `sponsored nofollow`** for every store, and nothing about a store's place in a comparison changes.
+- **The Australian guide's store table is unchanged.** Every name in it, Quack Opens included, already links to the store's profile here,
+  which now carries the ordinary link.
+- `tests/store-visit.test.ts`.
+
+## Rift SEO fixes held for the December core-update freeze (2026-12-25)
+
+A31 of the Traffic and Growth SteerCo. The December 2026 core update ended on 18 Dec. These two changes were held to 25 Dec, and
+the January 2027 core update had not started when they shipped (it is preannounced with no date).
+
+- **Set crumb on sealed product pages.** The breadcrumb is now Home > Sealed > Set > product (and its BreadcrumbList JSON-LD), so
+  every sealed page links up to its set's page. A product without a set keeps Home > Sealed > product.
+- **"where to buy riftbound" cannibalisation.** /guides/where-to-buy-riftbound-cards owns the query (pos 15.3 on 3 Dec), but
+  /blog/buy-riftbound-cards-us had taken it (pos 48.6 by 21 Dec). The US post now names the guide as the main answer before its
+  first heading. No title change, no URL change, no 301.
+- **Held to February 2027:** noindexing the thin /stores/<shop> pages (STORE_THIN_THRESHOLD). The peak plan allows no new
+  noindex on Rift before then. Long titles and descriptions stay as they are (no mass retitle).
+
+`tests/seo-freeze-held-2026-12-25.test.ts` pins both fixes.
+
+## 2026-12-25: The leak audit answers its own analytics requests
+
+The weekly affiliate leak audit (2026-12-19 entry) hid `navigator.webdriver` so Vercel Web Analytics would fire, and let every
+non-navigation request through, so its ~40 test clicks and ~19 page views per site landed in the real stats: the Empire weekly of
+21 Dec shows 80-120 buy clicks on sites with 19-59 visitors (Rip the Box 112 on 19, FigureCompare 81 on 27, TCG Release Dates 82
+on 59). The 19 and 20 Dec runs (manual and the first Sunday run) are in that week. Now every browser context fulfils analytics
+requests locally with a 204 (`muteAnalytics`: Vercel insights and speed insights, GA collect, Plausible, our `/api/click`-style
+and `/api/*-view` beacons): the click test still sees the request, so it still proves a click fires, but nothing reaches a site.
+Checked against a local server: 2/2 clicks tracked, 0 analytics hits received. Server-side `/go` hops (plain fetch, no
+analytics) are unchanged.
+
 ## 2026-12-24: One deck is not a display of four
 
 Australian shops title a single deck "Champion Deck Display – Unleashed: Vi", the words another shop uses for the display of four. So seven of Australia's

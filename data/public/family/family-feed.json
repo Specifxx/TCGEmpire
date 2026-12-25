@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-24T16:08:30.759Z",
+ "generatedAt": "2026-12-25T00:32:44.378Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -222,13 +222,13 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "Riftbound Radiance Pre-Rift Kit",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Pre-Rift%20Kit",
-   "cents": 2999,
+   "title": "Riftbound Origins: Proving Grounds",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%3A%20Proving%20Grounds",
+   "cents": 4395,
    "currency": "CAD",
-   "store": "Face to Face Games",
-   "image": "https://cdn.shopify.com/s/files/1/0574/4692/4324/files/297c75c4db8b69ae917761c75889e676afde9b10_Asset_SEA_KIT_RBD_RB_05RK01_EN.png?v=1782244124",
-   "refCents": 4249,
+   "store": "The CG Realm",
+   "image": "https://cdn.shopify.com/s/files/1/0438/1130/7678/files/a_9f568e7c-48ab-4efd-ba16-18af45215907.jpg?v=1759950786",
+   "refCents": 6199,
    "refLabel": "median store price",
    "savingPct": 29
   },
@@ -260,20 +260,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "EU",
-   "title": "Riftbound Origins Booster Box",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%20Booster%20Box",
-   "cents": 14990,
-   "currency": "EUR",
-   "store": "La Gilda di Busto",
-   "image": "https://cdn.shopify.com/s/files/1/0663/5736/2928/files/booster_display_24x_cd443aa4-5b6b-4fff-8ac0-9b548566178f.png?v=1744471069",
-   "refCents": 24997,
-   "refLabel": "median store price",
-   "savingPct": 40
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
    "title": "Riftbound Unleashed Champion Deck (Vi)",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Unleashed%20Champion%20Deck%20(Vi)",
    "cents": 1400,
@@ -281,6 +267,20 @@
    "store": "SpellNexus",
    "image": "https://cdn.shopify.com/s/files/1/1048/0061/6789/files/RiftboundUnleashedChampionDeckViEnglish.png?v=1795695922",
    "refCents": 2299,
+   "refLabel": "median store price",
+   "savingPct": 39
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
+   "title": "Riftbound Origins Booster Box",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%20Booster%20Box",
+   "cents": 14990,
+   "currency": "EUR",
+   "store": "La Gilda di Busto",
+   "image": "https://cdn.shopify.com/s/files/1/0663/5736/2928/files/booster_display_24x_cd443aa4-5b6b-4fff-8ac0-9b548566178f.png?v=1744471069",
+   "refCents": 24497,
    "refLabel": "median store price",
    "savingPct": 39
   },
@@ -308,9 +308,9 @@
    "currency": "EUR",
    "store": "Cardgazer TCG",
    "image": "https://cdn.shopify.com/s/files/1/0882/3249/3387/files/riftbound_radiance_showdown_deck.webp?v=1790765183",
-   "refCents": 3158,
+   "refCents": 3049,
    "refLabel": "median store price",
-   "savingPct": 37
+   "savingPct": 34
   },
   {
    "kind": "deal",
