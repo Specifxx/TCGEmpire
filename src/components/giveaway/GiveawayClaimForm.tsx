@@ -116,7 +116,7 @@ export function GiveawayClaimForm() {
             <span className="opacity-85">Nickname instead (optional, up to 40 characters)</span>
             <input name="spotlightName" maxLength={40} className="mt-1 w-full rounded-lg border border-white/15 bg-black/20 px-3 py-2" />
           </label>
-          <p className="text-xs opacity-70">When it arrives, a photo on your socials tagging @tcgprices.app makes our day (never required).</p>
+          <p className="text-xs opacity-70">When it arrives, a photo on your socials tagging @riftcompare makes our day (never required).</p>
         </fieldset>
         <p className="pt-1 text-xs font-semibold uppercase tracking-wide opacity-70">3 · Where to post it</p>
         {FIELDS.map((f) => (
