@@ -27,6 +27,7 @@ import {
   liveFreshness,
   publicSnapshot,
   dexcompareIndex,
+  goldTools,
   stripeChecks,
 } from "../src/lib/ops/checks";
 import { endpointIdFromUrl } from "../src/lib/ops/neon";
@@ -674,4 +675,20 @@ test("family feeds check: a weekly site's feed passes at 6 days and is stale at 
   assert.match((await run(9, 1)).summary, /missing or stale: WargameCompare\./);
   // A daily site still goes stale at 5 days.
   assert.match((await run(1, 5)).summary, new RegExp(daily.name));
+});
+
+// ── The Gold and Diamond tools' files (2026-12-25) ───────────────────────────
+test("the Gold tools' files are red when one flagship's stops, and grey when no site answers", async () => {
+  const day = (h: number) => new Date(NOW.getTime() - h * 3_600_000).toISOString().slice(0, 10);
+  const sites = (last: Response | (() => Response)) => ({ "https://riftcompare.com/api/gold/US": json({ through: day(0), rows: [1] }), "https://dexcompare.io/api/gold/US": json({ through: day(24), rows: [1] }), "https://mtgcompare.app/api/gold/US": last });
+  const run = async (last: Response | (() => Response)) => goldTools(deps({ fetch: fakeFetch(sites(last)).f }));
+  assert.equal((await run(json({ through: day(24), rows: [1] }))).severity, "ok");
+  const old = await run(json({ through: day(24 * 7), rows: [1] }));
+  assert.equal(old.severity, "crit");
+  assert.match(old.action ?? "", /MTG Compare/);
+  assert.equal((await run(json({ through: day(0), rows: [] }))).severity, "crit", "an empty file is a dead one");
+  assert.equal((await run(() => new Response("no", { status: 404 }))).severity, "crit");
+  assert.equal((await run(() => new Response("no", { status: 403 }))).severity, "ok", "a refusal is not a stopped job");
+  const none = await goldTools(deps({ fetch: (async () => new Response("no", { status: 403 })) as unknown as OpsDeps["fetch"] }));
+  assert.equal(none.severity, "unknown");
 });

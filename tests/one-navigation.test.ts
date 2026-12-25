@@ -57,7 +57,7 @@ test("the header's menu button is at every width, and it is the only control tha
   assert.match(button, /setOpen\(true\)/);
 });
 
-test("the header row is the calm one: brand, Database, the one search, four menus, Pricing, theme, market, account, cart, menu", () => {
+test("the header row is the calm one: brand, Database, the one search, four menus, Premium, theme, market, account, cart, menu", () => {
   const nav = codeOnly(read("src/components/Navbar.tsx"));
   // The brand is in the header at every width (the rail owned it from lg until 2026-11-13); the word waits for xl.
   assert.match(nav, /className="tap-link min-w-11 shrink-0 gap-2" aria-label="RiftCompare home"/);
@@ -76,8 +76,8 @@ test("the header row is the calm one: brand, Database, the one search, four menu
   // Tools and the Discord icon left the row on 2026-11-13 (the menu and the footer row carry them).
   assert.doesNotMatch(nav, /<Link href="\/tools"/, "Tools is in the menu and the footer, not the row");
   assert.doesNotMatch(nav, /DISCORD_URL|Join our Discord/, "the Discord icon is in the footer row, not the header");
-  // Still here: Pricing (twice: the phone slot and the lg row), theme, market, account, cart, the watchlist once used.
-  assert.equal((nav.match(/<GetPremiumLink\b/g) ?? []).length, 1, "the phone slot");
+  // Still here: Premium (twice: the phone slot and the lg row), theme, market, account, cart, the watchlist once used.
+  assert.match(nav, /<PremiumMenu className="hidden shrink-0 min-\[400px\]:block lg:hidden" \/>/, "the phone slot is the same drop-down (owner, 2026-12-25)");
   assert.match(nav, /<PremiumMenu className="max-lg:hidden/, "the lg row: the Premium drop-down (owner, 2026-12-25)");
   assert.match(nav, /<ThemeToggle className="hidden lg:grid" \/>/);
   assert.match(nav, /<CountrySwitcher /);

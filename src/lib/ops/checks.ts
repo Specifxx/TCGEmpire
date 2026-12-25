@@ -448,6 +448,54 @@ export function historyFiles(d: OpsDeps): CheckResult {
   });
 }
 
+/**
+ * The Gold and Diamond tools' files (scripts/build-gold.ts, DECISIONS.md 2026-12-25) on the three flagships, read from the live
+ * sites because DexCompare and MTG Compare have no monitor of their own. The build step is never fatal to an import, so without
+ * this the tools people pay for would stand still and nobody would know.
+ */
+export const GOLD_SITES = [
+  { name: "RiftCompare", url: "https://riftcompare.com/api/gold/US" },
+  { name: "DexCompare", url: "https://dexcompare.io/api/gold/US" },
+  { name: "MTG Compare", url: "https://mtgcompare.app/api/gold/US" },
+] as const;
+export async function goldTools(d: OpsDeps): Promise<CheckResult> {
+  const id = "data:gold-tools";
+  const title = "Premium tools' data (Rift, Dex, MTG)";
+  const read = await Promise.all(
+    GOLD_SITES.map(async (s): Promise<{ name: string; sev: Severity; line: string }> => {
+      try {
+        const res = await retry(d, async () => {
+          const r = await d.fetch(s.url, { headers: { "User-Agent": "RiftCompareOpsMonitor/1.0" } });
+          if (r.status >= 500) throw new Error(`HTTP ${r.status}`);
+          return r;
+        });
+        if (res.status === 404) return { name: s.name, sev: "crit", line: `${s.name} has no file` };
+        if (!res.ok) return { name: s.name, sev: "unknown", line: `${s.name} answered HTTP ${res.status}` };
+        const f = (await res.json()) as { through?: string; rows?: unknown[] };
+        const rows = Array.isArray(f.rows) ? f.rows.length : 0;
+        const h = hoursSince(new Date(`${f.through}T23:59:59Z`), d.now);
+        // A file that cannot say its day, or holds nothing, is as dead as a missing one.
+        const sev: Severity = !rows || !Number.isFinite(h) ? "crit" : ageSeverity(h, 60, 96);
+        return { name: s.name, sev, line: `${s.name} ${rows} products, to ${f.through}` };
+      } catch (e) {
+        return { name: s.name, sev: "unknown", line: `${s.name} could not be reached (${msg(e)})` };
+      }
+    }),
+  );
+  const summary = `${read.map((r) => r.line).join("; ")}.`;
+  if (read.every((r) => r.sev === "unknown")) return unknown(d, id, "data", title, summary);
+  const sev: Severity = read.some((r) => r.sev === "crit") ? "crit" : read.some((r) => r.sev === "warn") ? "warn" : "ok";
+  const bad = read.filter((r) => r.sev === "crit" || r.sev === "warn").map((r) => r.name).join(" and ");
+  return result(d, {
+    id,
+    area: "data",
+    title,
+    severity: sev,
+    summary,
+    action: sev === "ok" ? undefined : `Members pay for these tools and they have stopped updating. Tell Claude: "the Gold tools' files stopped on ${bad}".`,
+  });
+}
+
 // `scheduledSince`: when a job that used to be manual-only got its schedule. Its last run
 // may be an old manual one, so the staleness clock starts at that time instead (a new
 // schedule is not a job that stopped running). Set it whenever a schedule is added.
@@ -1652,6 +1700,7 @@ export async function runChecks(d: OpsDeps): Promise<CheckResult[]> {
 
   await add("data:prices", "data", "Store prices", () => priceFreshness(d));
   await add("data:history", "data", "Daily price history", async () => historyFiles(d));
+  await add("data:gold-tools", "data", "Premium tools' data (Rift, Dex, MTG)", () => goldTools(d));
   await add("data:new-set", "data", "New Riftbound set on TCGplayer", () => newSetDetected(d));
   await add("jobs", "site", "Scheduled jobs", () => scheduledJobs(d));
   await add("deploy:production", "site", "Latest production build", () => deployState(d));

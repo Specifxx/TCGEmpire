@@ -6,7 +6,6 @@ import { HeaderSearchSlot } from "./HeaderSearchSlot";
 import { CountrySwitcher } from "./CountrySwitcher";
 import { ThemeToggle } from "./ThemeToggle";
 import { NavUser } from "./NavUser";
-import { GetPremiumLink } from "./GetPremiumLink";
 import { PremiumMenu } from "./plans/PremiumMenu";
 import { BrandLogo } from "./BrandLogo";
 import { HeaderMenuButton } from "./HeaderMenuButton";
@@ -30,7 +29,7 @@ import { HeaderCollectionLinks } from "./HeaderCollectionLinks";
 //     ("search for cards … should always be visible", owner 2026-09-21),
 //   • the three mega menus (Singles, Sealed, Deals & market) from 1440px; from
 //     lg to 1439px the row has no room for them, so the plain Sealed link stands in,
-//   • Pricing (plain: Premium is offered where a free account hits a limit),
+//   • Premium (a drop-down of everything in it, the plans last; owner, 2026-12-25),
 //   • theme, market, the account control, the cart list,
 //   • the menu button, at EVERY width: it opens the full index
 //     (CinematicNavMenu, every NAV_GROUPS link, searchable). It is the only
@@ -43,10 +42,10 @@ import { HeaderCollectionLinks } from "./HeaderCollectionLinks";
 //
 // WIDTHS (tests/mobile-header-fit.test.ts, header-mobile-space.test.ts measure
 // the phone row; scripts/mobile-check.ts --url <dev> is the check to re-run):
-//   • below sm the row is logo, Database, Pricing (from 400px), the flag (from
+//   • below sm the row is logo, Database, Premium (from 400px), the flag (from
 //     360px), the account control and the menu; the cart sits beside the search
 //     one row down. Nothing in it may wrap or shrink: `whitespace-nowrap` and
-//     `shrink-0` on Database and Pricing are load-bearing.
+//     `shrink-0` on Database and Premium are load-bearing.
 //   • from lg the search is the row's one flexible element (`min-w-0`), so the
 //     right-hand cluster can stay `shrink-0` without clipping the account control.
 export function Navbar() {
@@ -70,12 +69,8 @@ export function Navbar() {
             >
               Database
             </Link>
-            {/* Pricing on a phone and tablet (from 400px; under that the menu's own Premium entry reaches the page). */}
-            <GetPremiumLink
-              surface="nav:navbar"
-              compact
-              className="hidden min-h-11 min-w-11 shrink-0 items-center justify-center whitespace-nowrap rounded-lg px-1.5 text-xs font-semibold min-[400px]:inline-flex sm:min-w-0 sm:px-2.5 sm:text-sm lg:hidden"
-            />
+            {/* The same drop-down on a phone and tablet (from 400px; under that the menu's own Premium list has everything). */}
+            <PremiumMenu className="hidden shrink-0 min-[400px]:block lg:hidden" />
             {/* The card search, inline from lg (it waited for xl while the rail took 17rem of this row). lg:w-[36rem] lets it
                 grow: the cluster sizes to its max-content, and min-w-0 still lets it give when the row is tight. The Suspense
                 is the guard CinematicHero's comment describes; the real input is in the server HTML. */}
@@ -103,7 +98,7 @@ export function Navbar() {
             </Link>
             {/* Collection, and Scan once the scanner is open to this viewer (owner, 2026-11-19), from lg. */}
             <HeaderCollectionLinks />
-            {/* Premium is a drop-down of everything in it, the plans last (owner, 2026-12-25). Phones have the same list in the menu. */}
+            {/* Premium is a drop-down of everything in it, the plans last (owner, 2026-12-25). Below lg it stands beside Database. */}
             <PremiumMenu className="max-lg:hidden shrink-0" />
             {/* Light/dark switch, lg and up; below lg the menu carries it, in words. */}
             <ThemeToggle className="hidden lg:grid" />

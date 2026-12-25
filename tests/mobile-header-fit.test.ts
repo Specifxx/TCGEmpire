@@ -126,32 +126,17 @@ test("the wordmark, not a nav control, is what pays for the tablet band", () => 
   assert.doesNotMatch(code, /tracking-tight text-white sm:block/, "the wordmark must not turn back on at sm");
 });
 
-test("the phone slot is the shiny Premium button again (2026-10-15; plain Pricing 09-28 to 10-15)", () => {
-  // 2026-09-10: Premium was deliberately put beside Database on phones, gold
-  // and shimmering. 2026-09-28: the owner moved upgrade prompts to where a
-  // free account hits a limit, "not in popups and headers", so the slot is a
-  // plain "Pricing" link to /premium now — still the reason the left group
-  // must be able to shrink.
+test("the phone slot is the Premium drop-down, from 400px (owner, 2026-12-25; a plain link before)", () => {
+  // Owner, 25 Dec: "we do want like premium to be like a drop down on the navigation pane ... And on mobile phone as well". The
+  // same pill as the desktop row's; below 400px the menu's own Premium list (CinematicNavMenu) has everything.
   const code = readCode(NAVBAR);
   const row = code.slice(code.indexOf("h-16 w-full items-center"), code.indexOf("<HeaderSearchSlot>"));
-  // 2026-10-15 (owner: "get premium … shiny"): GetPremiumLink, label "Premium"
-  // here (no glyph below xl). Measured in Chromium at 400/414/640/768, touch and
-  // not: no page or nav overflow, button 63-80px, unclipped.
-  assert.match(row, /<GetPremiumLink/);
-  assert.match(row, /lg:hidden/);
-  // shrink-0 + nowrap, and BOTH are load-bearing — see the next test.
-  const premClass = /<GetPremiumLink[\s\S]*?className="([^"]*)"/.exec(row)?.[1] ?? "";
-  for (const t of ["shrink-0", "whitespace-nowrap", "min-h-11", "min-w-11", "lg:hidden"]) {
-    assert.ok(premClass.split(/\s+/).includes(t), `Pricing must keep "${t}" (has: ${premClass})`);
-  }
-  // Measured 2026-09-24: logo, Database, "✦ Premium", Log in, Sign up and the
-  // menu need ~374px, so the WORD waited for 400px and only a 44px glyph fit
-  // from 360px. "Pricing" is a word with no glyph form, so it shows from 400px
-  // (narrower there than "✦ Premium" was) and below that the menu's Premium
-  // entry (nav-groups.ts) reaches the same page.
-  assert.match(premClass, /\bhidden\b/);
-  assert.match(premClass, /min-\[400px\]:inline-flex/);
-  assert.match(row, /<GetPremiumLink[\s\S]*?compact/, "the short label in the phone slot");
+  const cls = /<PremiumMenu className="([^"]*)"/.exec(row)?.[1] ?? "";
+  // shrink-0 here and nowrap in the stylesheet: BOTH are load-bearing, see the next test.
+  for (const t of ["hidden", "min-[400px]:block", "shrink-0", "lg:hidden"]) assert.ok(cls.split(/\s+/).includes(t), `the pill must keep "${t}" (has: ${cls})`);
+  const css = readFileSync(new URL("../src/components/plans/plans.css", import.meta.url), "utf8");
+  assert.match(css, /\.pl-menu-btn \{[^}]*white-space: nowrap/);
+  assert.match(css, /@media \(max-width: 639px\) \{ \.pl-menu-btn \{ gap: 4px; min-height: 44px; padding: 6px 8px; font-size: 0\.76rem/, "the small pill, still a full tap target");
 });
 
 test("Pricing (was Premium) cannot wrap AND cannot shrink — two screenshots' worth of bugs", () => {

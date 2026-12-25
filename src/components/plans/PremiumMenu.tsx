@@ -22,11 +22,13 @@ const GROUPS = (region?: string): { tier: PlanLevel; items: Item[] }[] => [
 
 /** The panel: Gold in the middle and widest, Silver and Diamond beside it. */
 export function PremiumPanelList({ region }: { region?: string }) {
+  // Two menus stand in one page (phone and computer); a hidden one's gradients cannot be drawn, so each has its own.
+  const uid = useId().replace(/:/g, "");
   return (
     <div className="pl-menu-grid">
       {GROUPS(region).map((g) => (
         <div key={g.tier} className={`is-${g.tier}`}>
-          <p className="pl-menu-head"><Medal tier={g.tier} size={20} uid="menu" />{TIER_NAME[g.tier]}</p>
+          <p className="pl-menu-head"><Medal tier={g.tier} size={20} uid={uid} />{TIER_NAME[g.tier]}</p>
           <ul>
             {g.items.map((i) => (
               <li key={i.name}>

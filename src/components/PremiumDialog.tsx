@@ -340,7 +340,7 @@ function PremiumDialog({ onClose, initialTier }: { onClose: () => void; initialT
               checkout quoted the wrong price (QA, 2026-09-25). */}
           {!premium && sellTier === "premium" && premiumPriceIncreaseAnnounced() && (
             <div className="mt-3 rounded-lg border border-gold/40 bg-gold/10 px-3 py-2 text-center text-xs font-semibold text-gold">
-              {premiumLockInHeadline()} — it rises to {PREMIUM_NEXT_PRICE_AMOUNT}/{PREMIUM_PRICE_PERIOD}.
+              {premiumLockInHeadline()} It rises to {PREMIUM_NEXT_PRICE_AMOUNT}/{PREMIUM_PRICE_PERIOD}.
             </div>
           )}
 
