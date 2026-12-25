@@ -11,7 +11,7 @@ import type { BoxingPush } from "@/lib/boxing-push";
 // market price, the biggest gap in the top of that list), a link to /boxing-day, then the eBay and TCGplayer tiles, labelled Ad,
 // read under the page type "boxing-home". In the page, never over it: no pop-up, nothing fixed, no "was" price.
 
-export type BoxingStats = Record<Country, { total: number; best: number | null; photos: string[] }>;
+export type BoxingStats = Record<Country, { total: number; best: number | null; photos: { src: string; alt: string }[] }>;
 
 export function BoxingDayBand({ push, stats, part = "all", className = "" }: { push: BoxingPush; stats: BoxingStats; part?: "all" | "band" | "rest"; className?: string }) {
   const { country } = useCountry();
@@ -55,9 +55,9 @@ export function BoxingDayBand({ push, stats, part = "all", className = "" }: { p
         {/* Today's deals' own photos (hotlinked), fanned beside the words: real products, never drawn art. */}
         {s.photos.length > 0 && (
           <div className="boxing-photos" aria-hidden="true">
-            {s.photos.slice(0, 3).map((src) => (
+            {s.photos.slice(0, 3).map((ph) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={src} src={src} alt="" width={200} height={200} decoding="async" />
+              <img key={ph.src} src={ph.src} alt={ph.alt} width={200} height={200} decoding="async" />
             ))}
           </div>
         )}
