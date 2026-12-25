@@ -3,6 +3,12 @@
 export type ArticlePhoto = { src: string; alt: string };
 
 export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
+  "is-riftbound-origins-still-being-printed": [
+    {
+      "src": "https://tcgplayer-cdn.tcgplayer.com/product/635368_in_1000x1000.jpg",
+      "alt": "Origins booster box: product photo"
+    }
+  ],
   "riftbound-gift-guide-2026": [
     {
       "src": "https://tcgplayer-cdn.tcgplayer.com/product/711365_in_1000x1000.jpg",

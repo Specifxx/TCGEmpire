@@ -30465,3 +30465,15 @@ did too. The 22 December entry left these alone because the title does not say w
   shows only the cheaper one.
 - A set's display page that no shop fills any more goes to the set (`deckDisplaySlugRedirect`), never a 404.
 - `tests/ebay-sealed-one-product.test.ts`.
+
+## 2026-12-25: Riftbound does have a rotation plan, and an Origins reprint page
+
+`/guides/riftbound-format-legality-rotation` said Riot had published no rotation policy and called other sites' dates inventions. That was wrong. Riot's
+organized play post of 28 July 2025 sets it out, and its Rules Hub (updated 23 November 2026) repeats that rotation starts in 2028.
+
+- **The facts, as Riot gives them:** sets 1 to 5 leave Standard at the start of 2028 with Set 10, sets 6 to 9 at the start of 2029 with Set 14. No exact day,
+  and "intend" is Riot's word. Proving Grounds is not named, and the page says so.
+- **Seven other articles repeated the claim** and are corrected. The address is unchanged; the guide carries a dated correction line.
+- **New guide `/guides/is-riftbound-origins-still-being-printed`:** no more reprints planned, not called out of print, maybe one more if prices spike. The December
+  quotes come from another site's transcript of an interview and the page says so. Its prices are dated: TCGplayer's market price and our own store reads.
+- **Next time a guide says "nobody knows":** check Riot's Rules Hub and organized play posts first.
