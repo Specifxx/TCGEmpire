@@ -30404,3 +30404,18 @@ but went to the home page as `sponsored nofollow`, although the store pays us no
 - **The Australian guide's store table is unchanged.** Every name in it, Quack Opens included, already links to the store's profile here,
   which now carries the ordinary link.
 - `tests/store-visit.test.ts`.
+
+## Rift SEO fixes held for the December core-update freeze (2026-12-25)
+
+A31 of the Traffic and Growth SteerCo. The December 2026 core update ended on 18 Dec. These two changes were held to 25 Dec, and
+the January 2027 core update had not started when they shipped (it is preannounced with no date).
+
+- **Set crumb on sealed product pages.** The breadcrumb is now Home > Sealed > Set > product (and its BreadcrumbList JSON-LD), so
+  every sealed page links up to its set's page. A product without a set keeps Home > Sealed > product.
+- **"where to buy riftbound" cannibalisation.** /guides/where-to-buy-riftbound-cards owns the query (pos 15.3 on 3 Dec), but
+  /blog/buy-riftbound-cards-us had taken it (pos 48.6 by 21 Dec). The US post now names the guide as the main answer before its
+  first heading. No title change, no URL change, no 301.
+- **Held to February 2027:** noindexing the thin /stores/<shop> pages (STORE_THIN_THRESHOLD). The peak plan allows no new
+  noindex on Rift before then. Long titles and descriptions stay as they are (no mass retitle).
+
+`tests/seo-freeze-held-2026-12-25.test.ts` pins both fixes.
