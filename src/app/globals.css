@@ -2667,12 +2667,6 @@ main [class~="uppercase"][class~="tracking-wide"]:not(.btn, .chip, button) { tex
 /* clean-look:end */
 
 /* Keep this block last: anything animated above must be stilled here (tests/design-system.test.ts). */
-@media (prefers-reduced-motion: reduce) {
-  .gw-flash { animation: none; }
-  .gw-prize, .gw-prize:hover { transform: none; transition: none; }
-}
-
-
 /* boxing-deals:start — the Boxing Day deals block (components/BoxingDayDeals.tsx, owner 2026-12-25: "more fancy"). One solid band in the
    page (never over it, never animated), its own colours so it reads the same by day and by night; delete this block to undo. */
 .boxing-deals { border-radius: 1.25rem; overflow: hidden; border: 1px solid rgba(127, 127, 127, 0.28); background: rgba(127, 127, 127, 0.04); }
@@ -2696,3 +2690,8 @@ main [class~="uppercase"][class~="tracking-wide"]:not(.btn, .chip, button) { tex
 @media (min-width: 640px) { .boxing-body { padding: 1.5rem; } }
 .boxing-body:has(> :only-child:empty) { display: none; }
 /* boxing-deals:end */
+
+@media (prefers-reduced-motion: reduce) {
+  .gw-flash { animation: none; }
+  .gw-prize, .gw-prize:hover { transform: none; transition: none; }
+}
