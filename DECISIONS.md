@@ -30618,3 +30618,10 @@ Owner: "Singles … should take you directly to like the database where you can 
 - The tiles have no box: the card is the picture, lit in its own domain's colour. A visitor can switch the wall to a price list (`WallView.tsx`, kept in the browser). The look is one block, `wall:start … wall:end`, in globals.css.
 - A page opens with 50 cards, not 100: 100 was half a megabyte of HTML.
 - For search: the figures in words on the domain, champion and facet pages moved under the cards (all of it is still in the HTML), and `/browse` now links every set's and domain's own page.
+
+## 2026-12-25: US visitors read "After-Christmas deals", not "Boxing Day"
+
+Owner: "I'm really focused on the US." Americans do not shop "Boxing Day"; the days after Christmas are after-Christmas sales. The deals
+band and the offer bar keep their dates, deals, links and placements, and only the name changes for the US (`pushForMarket` by the
+market on the page, `usTimeZone` in the offer bar, which knows no market). Canada and every other market keep Boxing Day and Boxing
+Week. The page stays `/boxing-day`. `tests/boxing-push.test.ts`.
