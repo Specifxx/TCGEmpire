@@ -3,7 +3,7 @@ on:
   push:
     branches: [claude/live-look-oneoff]
 permissions:
-  contents: read
+  contents: write
 jobs:
   look:
     runs-on: ubuntu-latest
@@ -22,3 +22,14 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "look-${{ matrix.site }}", path: /tmp/w/out, retention-days: 3 }
+  collect:
+    needs: look
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: all }
+      - run: |
+          cd all && git init -q -b claude/live-look-out && git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add -A && git commit -qm "Live look pictures (temporary)" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" claude/live-look-out
