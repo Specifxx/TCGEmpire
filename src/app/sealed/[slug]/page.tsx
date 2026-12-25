@@ -1,3 +1,5 @@
+import { PageStage } from "@/components/PageStage";
+import { productThumb } from "@/lib/card-image-url";
 import { ShareButton } from "@/components/ShareButton";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -135,6 +137,7 @@ export default async function SealedProductPage({ params }: { params: { slug: st
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:py-8">
+      <PageStage src={g.imageUrl ? productThumb(g.imageUrl) : null} />
       {/* Boxes and cases W4 step 2: remembered in this browser for the return card on /sealed (lib/bx-last.ts). */}
       <RememberSealed slug={params.slug} name={g.name} href={`/sealed/${params.slug}`} img={g.imageUrl ?? null} />
       {productLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd).replace(/</g, "\\u003c") }} />}

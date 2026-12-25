@@ -228,8 +228,7 @@ export interface Article {
   // this is the block a featured snippet or an AI answer engine lifts, so lead
   // with the answer rather than context.
   summary?: string[];
-  // Featured image, shown at the top of the article (ArticleView) and beside the
-  // lead news item in the homepage's editorial band (EditorialHub, from md up) —
+  // Featured image, shown at the top of the article (ArticleView).
   // Since 2026-12-18 it must be a REAL card or product photo: a drawn cover here is
   // replaced by the article's photo from src/content/article-photos.ts (lib/article-photo.ts),
   // and the share image (opengraph-image.tsx) draws that photo beside the title.

@@ -10,6 +10,9 @@ import { HeroStats, type MarketStat } from "./HeroStats";
 import { NocturneComing } from "./NocturneComing";
 import { HalloweenDecor } from "./HalloweenDecor";
 import { ChristmasGifts } from "./ChristmasGifts";
+import { HeroCards } from "./HeroCards";
+import { heroCards } from "@/lib/hero-cards";
+import { cardArtThumb, cardImageSrc } from "@/lib/card-image-url";
 import type { CardTileData } from "@/components/CardTile";
 import type { Country } from "@/lib/country";
 
@@ -50,30 +53,27 @@ const WAYS: { href: string; label: string; icon: NavIconName }[] = [
 /** The entrance order of one part of the hero (globals.css `.rb-rise`): each part rises 80ms after the one before. */
 const riseAt = (i: number) => ({ "--rise": i }) as React.CSSProperties;
 
-// THE HOME PAGE'S HERO: WORDS, THE SEARCH AND SIX WAYS IN (owner, 2026-11-13: "get rid of the products on the hero",
-// "minimalistic, dynamic, aesthetic and smooth without having everything there"; DECISIONS.md "Minimal redesign: one
-// navigation, a hero of words and search"). Top to bottom, centred:
-//   1. at most ONE small eyebrow pill, in season (the Christmas gift guide; Nocturne at Halloween),
+// THE HOME PAGE'S HERO: ONE FULL SCREEN (owner, 2026-12-25: "I like the old hero was better, where it's just one massive screen, and it
+// filled up the entire screen. And I want more scroll animations"; DECISIONS.md "The full-screen hero is back"). It reverses the short
+// hero of words of 2026-11-13/27. Top to bottom, centred on a lit stage:
+//   1. at most ONE small eyebrow, in season (the Christmas gift guide; Nocturne at Halloween),
 //   2. the h1, word for word what it was (the head term; tests/keyword-ownership.test.ts),
 //   3. the buy phrase and one short line,
-//   4. the card search, the page's main action (from sm; a phone has the header's own full-width search directly
-//      above this, always visible, so a second box here would be the same control twice in one screen),
-//   5. the market switch,
-//   6. the six ways in,
-//   7. one quiet line of numbers.
-// What left it, and where each lives now: the creators badge (/creators, in the menu and the footer), the repeated
-// logo (the header has it), the ornament rule, the six trending chips (the search's empty state), "All N cards in the
-// database" (the Card database tile and the header's Database link) and "Get Premium" (the header's Pricing link).
+//   4. the card search, the page's main action (from sm; a phone has the header's own full-width search directly above this),
+//   5. the market switch and one quiet line of numbers,
+//   6. the hand: five of today's most wanted cards, real art with the visitor's price, fanned in 3D (HeroCards),
+//   7. the six ways in, on a glass bar over the foot of the hand.
 //
-// It breaks out of the centred content column to fill the window (left-1/2 + w-screen + -translate-x-1/2); the
-// decorative layers are aria-hidden and the foreground re-aligns to the column through container-app. ParallaxRoot is
-// a plain server element kept for the stable `#rc-hero` marker other components watch.
+// The stage's colour is the middle card's own art, enlarged and blurred (the same small file the hand already loads, so no extra
+// download), so it changes with the cards. It breaks out of the centred column to fill the window; ParallaxRoot is a plain server
+// element kept for the stable `#rc-hero` marker other components watch.
 //
-// MOTION is CSS only (globals.css): the parts rise in one after another (`.rb-rise`), never the h1, which is the LCP
-// element and paints at once; all of it is off under prefers-reduced-motion.
+// MOTION is CSS only (globals.css, `show:start`): the parts rise in one after another (`.rb-rise`), the cards are dealt, and scrolling
+// opens the hand while the words move slower than the page. Never the h1, which is the LCP element and paints at once. Nothing starts
+// invisible, and all of it is off under prefers-reduced-motion.
 //
-// SERVER/CLIENT: this is a server component. The interactive leaves (SearchBar, CountryHeroToggle, HeroStats) are
-// their own client components, so the h1 and the copy are in the HTML without waiting for hydration.
+// SERVER/CLIENT: this is a server component. The interactive leaves (SearchBar, CountryHeroToggle, HeroStats, HeroCards) are their own
+// client components, so the h1 and the copy are in the HTML without waiting for hydration.
 export function CinematicHero({
   totalCards,
   statsByCountry,
@@ -102,32 +102,37 @@ export function CinematicHero({
 }) {
   // "US" on the root page (US first, owner 2026-09-24); a region page passes its own.
   const heroAdjective = region?.adjective ?? "US";
+  const hand = heroCards(trendingCards);
+  const glowSrc = hand.length ? cardImageSrc(hand[Math.floor(hand.length / 2)]) : null;
+  const glow = glowSrc ? cardArtThumb(glowSrc) : null;
   return (
     <ParallaxShell>
-      {/* Background: flat band, the slow vortex, the embers. All decorative. */}
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden>
-        <div className="rb-hero-band absolute inset-0 border-b border-ink-800 bg-ink-950" />
-        {/* The vortex and the embers canvas went with the 2026-11-27 redesign (globals.css rift-ds): no glows or
-            particles behind the headline. */}
+      {/* The stage: the middle card's art as light, a floor that catches it. All decorative. */}
+      <div className="show-stage" aria-hidden>
+        {glow && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={glow} alt="" aria-hidden="true" width={320} height={447} decoding="async" className="show-glow" />
+        )}
+        <div className="show-beam" />
+        <div className="show-floor" />
         <HalloweenDecor />
-        <div className="rb-paranoia absolute inset-0" />
       </div>
 
-      <div className="rb-hero-content container-app relative z-10 w-full py-8 text-center sm:py-14 lg:py-16">
+      <div className="rb-hero-content container-app relative z-20 w-full text-center">
         {/* The one eyebrow, in season only: each of these renders nothing outside its own season. */}
-        {/* Phones show only the title, the start-here row and the products (owner, 2026-12-21: a visitor's phone had "a search bar and
-            21 things I could click" before any product), so the eyebrow, Penny and the rating line are md and up. */}
+        {/* Phones show only the title, the cards and the start-here row (owner, 2026-12-21: a visitor's phone had "a search bar and
+            21 things I could click" before any product), so the eyebrow and the rating line are md and up. */}
         <div className="rb-rise hero-gift max-md:hidden" style={riseAt(0)}>
           <NocturneComing />
           <ChristmasGifts />
         </div>
 
-        <h1 className="mx-auto max-w-4xl text-[2rem] font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
+        <h1 className={`mx-auto max-w-6xl text-[2.6rem] font-extrabold leading-[1.02] tracking-tight text-white sm:text-6xl ${region ? "lg:text-[4rem]" : "lg:text-7xl"}`}>
           <span className="rb-flame-text rb-flame-live">Riftbound</span> Card Prices{region ? ` in ${SHORT_PLACE[region.code]}` : ""}
         </h1>
 
-        <p className="rb-rise hero-sub mx-auto mt-4 max-w-5xl text-slate-300 sm:mt-5" style={riseAt(1)}>
-          <strong className="block text-lg font-semibold text-white sm:text-xl">Every price. One look.</strong>
+        <p className="rb-rise hero-sub mx-auto mt-3 max-w-3xl text-slate-300 sm:mt-4" style={riseAt(1)}>
+          <strong className="block text-lg font-semibold text-white sm:text-2xl">Every price. One look.</strong>
           <span className="mt-1.5 block text-sm leading-relaxed sm:text-base">
             Buy Riftbound cards at the best price. {answer ? `${answer} ` : null}Price check any card and find the cheapest place to buy: live Riftbound prices from every {heroAdjective} retailer we track{answer ? "." : ", updated daily."}
           </span>
@@ -135,9 +140,9 @@ export function CinematicHero({
 
         {/* The main action. z-20 keeps its dropdown above the parts below it. The Suspense is the guard for
             SearchBar's useSearchParams; the real input is in the server HTML. */}
-        <div className="rb-rise relative z-20 mt-7 hidden sm:block" style={riseAt(2)}>
+        <div className="rb-rise relative z-20 mt-6 hidden sm:block" style={riseAt(2)}>
           <Suspense fallback={<div className="input mx-auto h-14 max-w-2xl" />}>
-            <SearchBar variant="hero" autoFocusDesktop trendingCards={trendingCards} />
+            <SearchBar variant="hero" autoFocusDesktop trendingCards={trendingCards.slice(0, 6)} />
           </Suspense>
         </div>
 
@@ -145,20 +150,22 @@ export function CinematicHero({
           <CountryHeroToggle />
         </div>
 
-        <nav aria-label="Start here" className="rb-rise hero-ways mx-auto mt-6 grid max-w-3xl grid-cols-3 gap-2 sm:mt-8 sm:grid-cols-6 sm:gap-3" style={riseAt(4)}>
-          {WAYS.map((w) => (
-            <Link key={w.href} href={w.href} prefetch={false} className="rb-way">
-              <NavIcon name={w.icon} className="h-5 w-5" />
-              <span>{w.label}</span>
-            </Link>
-          ))}
-        </nav>
-
-        <div className="rb-rise" style={riseAt(5)}>
-          <SiteRatingBadge rating={rating} className="mt-5 max-md:hidden" />
+        <div className="rb-rise" style={riseAt(4)}>
+          <SiteRatingBadge rating={rating} className="mt-3 max-md:hidden" />
           <HeroStats totalCards={totalCards} statsByCountry={statsByCountry} freshness={freshness} freshnessAt={freshnessAt} lockCountry={region?.code} />
         </div>
       </div>
+
+      <HeroCards cards={hand} />
+
+      <nav aria-label="Start here" className="show-dock hero-ways">
+        {WAYS.map((w) => (
+          <Link key={w.href} href={w.href} prefetch={false} className="rb-way">
+            <NavIcon name={w.icon} className="h-5 w-5" />
+            <span>{w.label}</span>
+          </Link>
+        ))}
+      </nav>
     </ParallaxShell>
   );
 }
@@ -168,7 +175,7 @@ export function CinematicHero({
 // padding so the band meets the header.
 function ParallaxShell({ children }: { children: React.ReactNode }) {
   return (
-    <ParallaxRoot id="rc-hero" className="relative left-1/2 z-10 -mt-6 flex min-h-[30vh] w-screen -translate-x-1/2 items-center">
+    <ParallaxRoot id="rc-hero" className="relative left-1/2 z-10 -mt-6 flex w-screen -translate-x-1/2 flex-col items-center">
       {children}
     </ParallaxRoot>
   );

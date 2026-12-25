@@ -30561,6 +30561,34 @@ the model for the layout. Our own names and words throughout ("some of the copie
 
 `tests/plans.test.ts`.
 
+## 2026-12-25: One guides section on the home pages
+
+Owner, 25 Dec: "why do we have 2 guide sections on Rift Compare? … We should probably get rid of the guides at the bottom." The
+"Guides, news & market updates" card that closed every home page (`EditorialHub`, there since 26 Sep and at the bottom since 19 Oct) is
+gone, with its curated "Start here" and "Market updates" lists. `HomeReads`, high on the page since 20 Dec, is the one guides section.
+The six market buying guides keep their link in each region home's own text; how articles are made stays on /editorial-policy, /about,
+/blog and /guides. `tests/home-editorial.test.ts` holds it to one section.
+
+## 2026-12-25: The full-screen hero is back, with scroll motion and one light for every page
+
+Owner, 25 Dec: "I like the old hero was better, where it's just one massive screen, and it filled up the entire screen. And I want more
+scroll animations … do a massive rework of all of our websites to change the design of like the homepage and all the other pages as
+well … Whilst keeping our ads there as well". And of the plain look: "there needs to be more graphics involved. It shouldn't just be one
+solid color, and I hate the color red". This reverses the short hero of words (13 and 27 Nov) and the "nothing drifts" rule of the clean look.
+
+- **The hero fills the window** (`min-height` in svh). Five of today's most wanted cards, real art, stand in a 3D fan under the headline,
+  each with the visitor's price. The colour behind them is the middle card's own art, enlarged and blurred, so it costs no extra download.
+- **Motion is CSS scroll timelines only**, no script: the hand opens and rises as the hero leaves the window, sections' cards are dealt in.
+  It moves things and never hides them (no opacity in a keyframe), so a crawler and an older browser see the finished page. Reduced
+  motion turns all of it off. `view()` on a card inside a sideways-scrolling row reads the row, not the page: the section carries the
+  named timeline instead.
+- **Card, box and set pages take their light from their own picture** (`PageStage`); a set's heading fans three of its cards (`PageFan`).
+- **Home order:** hero, boxes and cases, the giveaway, Premium, guides, then deals, cards and the ad pair. The eBay and TCGplayer pair is
+  back on the home pages at every width (`adPair`); it stands down on "/" while the Boxing Day tiles run. The region homes had no Premium
+  band before.
+- Titles, h1 words, URLs and structured data are unchanged. Everything is one block, `show:start … show:end`, in globals.css.
+  `tests/show-look.test.ts`.
+
 ## 2026-12-25: a TCGplayer price stays in US$ in every region (owner)
 
 Owner: "even let's say if rifcompare is in Australian mode ... you can only buy it in USD and it ships to Australia. We should keep the

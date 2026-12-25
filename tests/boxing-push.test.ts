@@ -19,5 +19,5 @@ test("the band is in the page, on its own page type, and never invents a price",
   const home = readFileSync(new URL("../src/app/page.tsx", import.meta.url), "utf8");
   assert.match(home, /<BoxingDayBand part="band"[\s\S]*?<CinematicHero/, "the band sits above the hero");
   const ads = readFileSync(new URL("../src/components/InlineAds.tsx", import.meta.url), "utf8");
-  assert.match(ads, /if \(props\.boxing\) return <InlineAdsOn/);
+  assert.match(ads, /if \(props\.boxing \|\| props\.home\) return <InlineAdsOn/);
 });

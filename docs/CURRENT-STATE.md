@@ -1100,10 +1100,13 @@ longer lands on its entry.
   [2026-09-30](../DECISIONS.md#L15905)
   [2026-09-16](../DECISIONS.md#L7031), [2026-09-18](../DECISIONS.md#L8417),
   [2026-09-28](../DECISIONS.md#L14549)
-- **Homepage order (all six homes, owner 2026-11-13):** the hero (words, the search, the market switch, six ways in, one
-  line of numbers; no products, chips, creators badge or Premium link), Today's Top Deals, the tabbed popular-cards shelf, Most popular first since 2026-11-20 (it
-  carries the ItemList on `/`), the one ad block, the set grid with the next set's one-line countdown, the guides and news
-  card (`EditorialHub`), then the reference text and FAQ folded in `<details>`. Off the homes since 2026-11-13: the
+- **The look (owner, 2026-12-25):** a full-screen hero with a hand of five real cards, CSS scroll motion that never hides anything, and
+  card, box and set pages lit by their own picture. One block in globals.css, `show:start`
+  ([2026-12-25](../DECISIONS.md#L30572)).
+- **Homepage order (all six homes, owner 2026-12-25):** the hero (words, the search, the market switch, the hand of cards, six ways in, one
+  line of numbers; no chips, creators badge or Premium link), boxes and cases, the giveaway, Premium, guides, Today's Top Deals, the tabbed popular-cards shelf, Most popular first since 2026-11-20 (it
+  carries the ItemList on `/`), the one ad block, the set grid with the next set's one-line countdown, then the reference text and FAQ folded in `<details>`. One guides section, `HomeReads`, high on the page (the bottom
+  one went 2026-12-25, owner). Off the homes since 2026-11-13: the
   Pokémon line, the return-visit cards (Riftle, pack simulator, watch a card), the free-account strip, the partners
   strip and the "Rate us" row; each is in the menu or the footer. No price table, no Recently viewed, no reviews section,
   no sealed shelf, no Welcome back. [2026-11-13](../DECISIONS.md#L23574),

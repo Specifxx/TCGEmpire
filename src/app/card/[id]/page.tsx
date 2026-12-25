@@ -30,6 +30,7 @@ import { singleCardTotal, cardTitle, cardMetaDescription } from "@/lib/card-seo"
 import { aliasesForSlug } from "@/lib/content/card-aliases";
 import { CardTile } from "@/components/CardTile";
 import { cardTileSelect, trimTileArtFallback } from "@/lib/cards";
+import { PageStage } from "@/components/PageStage";
 import { cardImageSrc } from "@/lib/card-image-url";
 import { AdSlot } from "@/components/AdSlot";
 import { COUNTRIES, COUNTRY_LIST, DEFAULT_COUNTRY, priceField, type Country } from "@/lib/country";
@@ -1012,6 +1013,7 @@ export default async function CardPage({ params }: { params: { id: string } }) {
 
   return (
     <div>
+      <PageStage card={card} />
       {jsonLd && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       )}
