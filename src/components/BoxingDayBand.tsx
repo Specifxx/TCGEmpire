@@ -11,15 +11,23 @@ import type { BoxingPush } from "@/lib/boxing-push";
 // market price, the biggest gap in the top of that list), a link to /boxing-day, then the eBay and TCGplayer tiles, labelled Ad,
 // read under the page type "boxing-home". In the page, never over it: no pop-up, nothing fixed, no "was" price.
 
-export type BoxingStats = Record<Country, { total: number; best: number | null }>;
+export type BoxingStats = Record<Country, { total: number; best: number | null; photos: string[] }>;
 
-export function BoxingDayBand({ push, stats, className = "" }: { push: BoxingPush; stats: BoxingStats; className?: string }) {
+export function BoxingDayBand({ push, stats, part = "all", className = "" }: { push: BoxingPush; stats: BoxingStats; part?: "all" | "band" | "rest"; className?: string }) {
   const { country } = useCountry();
   const s = stats[country] ?? stats.US;
   const where = COUNTRIES[country]?.adjective ?? "US";
+  // The ad tiles alone, lower on the page, under the band at the top (owner, 2026-12-25: "it should go at the top").
+  if (part === "rest")
+    return (
+      <div data-boxing-ads="" className={className}>
+        <InlineAds pageType="boxing-home" boxing />
+      </div>
+    );
   return (
     <section aria-label={`${push.label} deals`} data-boxing-deals="" className={`boxing-deals ${className}`}>
       <div className="boxing-band">
+        <div className="boxing-copy">
         <p className="boxing-kicker">
           {push.label} {push.year} · Riftbound
         </p>
@@ -43,10 +51,22 @@ export function BoxingDayBand({ push, stats, className = "" }: { push: BoxingPus
         <Link href="/boxing-day" prefetch={false} className="boxing-cta">
           See every {push.label} deal →
         </Link>
+        </div>
+        {/* Today's deals' own photos (hotlinked), fanned beside the words: real products, never drawn art. */}
+        {s.photos.length > 0 && (
+          <div className="boxing-photos" aria-hidden="true">
+            {s.photos.slice(0, 3).map((src) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={src} src={src} alt="" width={200} height={200} decoding="async" />
+            ))}
+          </div>
+        )}
       </div>
-      <div className="boxing-body">
-        <InlineAds pageType="boxing-home" boxing />
-      </div>
+      {part === "all" && (
+        <div className="boxing-body">
+          <InlineAds pageType="boxing-home" boxing />
+        </div>
+      )}
     </section>
   );
 }

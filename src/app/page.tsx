@@ -347,9 +347,9 @@ export default async function HomePage() {
   const boxingStats = Object.fromEntries(
     COUNTRY_CODES.map((c, i) => {
       const pcts = topDealsArr[i].savingsVsMarket.map((d) => d.pctLabel ?? 0).filter((n) => n > 0);
-      return [c, { total: topDealsArr[i].savingsVsMarketTotal ?? 0, best: pcts.length ? Math.max(...pcts) : null }];
+      return [c, { total: topDealsArr[i].savingsVsMarketTotal ?? 0, best: pcts.length ? Math.max(...pcts) : null, photos: topDealsArr[i].savingsVsMarket.flatMap((d) => (d.imageUrl ? [d.imageUrl] : [])).slice(0, 3) }];
     }),
-  ) as Record<Country, { total: number; best: number | null }>;
+  ) as Record<Country, { total: number; best: number | null; photos: string[] }>;
   const moversByCountry = Object.fromEntries(COUNTRY_CODES.map((c, i) => [c, moversArr[i]])) as Record<Country, PriceMovers>;
 
   return (
@@ -357,6 +357,12 @@ export default async function HomePage() {
       {/* Phones only: the compact TCGplayer strip at the very top, above the hero (owner, 2026-12-10: "the ad position on mobile phone
           is still at the very bottom. It needs to be at the top"). Under the hero it sat behind the giveaway card and the bottom menu. */}
       <InlineAds pageType="homepage" at="top" className="container-app -mb-6 mt-3 w-full" />
+      {/* Boxing Day at the very top (owner, 2026-12-25: "the Boxing Day stuff, it should go at the top"); its ad tiles stay lower. */}
+      {push && (
+        <div className="container-app mt-3 w-full">
+          <BoxingDayBand part="band" push={push} stats={boxingStats} />
+        </div>
+      )}
       {/* Cinematic full-bleed hero — search-first (see CinematicHero + Task 3). */}
       <CinematicHero
         totalCards={totalCards}
@@ -388,7 +394,11 @@ export default async function HomePage() {
       {/* A featured eBay listing, until it ends (owner, 2026-11-07). */}
       <HomeFeaturedListing />
 
-      {push && <BoxingDayBand push={push} stats={boxingStats} className="container-app mt-6" />}
+      {push && (
+        <div className="container-app w-full">
+          <BoxingDayBand part="rest" push={push} stats={boxingStats} />
+        </div>
+      )}
 
       {/* The K/DA and Worlds drawing row was removed 2026-11-12 (owner): the events are over. */}
 
