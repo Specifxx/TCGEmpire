@@ -72,7 +72,8 @@ const SKIP_SEG = /^(about|terms|privacy|contact|login|signin|sign-in|account|adm
 const TRACK = /\/_vercel\/insights\/event|\/api\/(click|clicks|track|event|events|buy|out-click|beacon|analytics)|google-analytics\.com\/(g\/)?collect|\/g\/collect|plausible\.io\/api\/event|\/api\/v\d\/click/i;
 // Every analytics request the audit's pages make is answered here and never reaches the site's stats (Lena's A42, 25 Dec:
 // the 19-20 Dec runs counted ~80-120 test clicks per site as real buy clicks). The click test still SEES the request.
-const ANALYTICS = /\/_vercel\/(insights|speed-insights)\/|google-analytics\.com\/(g\/)?collect|googletagmanager\.com\/.*collect|\/g\/collect|plausible\.io\/api\/event|\/api\/(click|clicks|track|event|events|buy|out-click|beacon|analytics)(\/|\?|$)|\/api\/[a-z-]+-view(\/|\?|$)|\/api\/v\d\/click/i;
+// Vercel's own script.js is let through: without it no page sends an event, and the run of 25 Dec read 0 of 9 on two sites.
+const ANALYTICS = /\/_vercel\/(insights|speed-insights)\/(?!script(\.debug)?\.js)|google-analytics\.com\/(g\/)?collect|googletagmanager\.com\/.*collect|\/g\/collect|plausible\.io\/api\/event|\/api\/(click|clicks|track|event|events|buy|out-click|beacon|analytics)(\/|\?|$)|\/api\/[a-z-]+-view(\/|\?|$)|\/api\/v\d\/click/i;
 async function muteAnalytics(ctx: BrowserContext) {
   await ctx.route((u) => ANALYTICS.test(u.toString()) || TRACK.test(u.toString()), (route) => route.fulfill({ status: 204, body: "" }));
 }

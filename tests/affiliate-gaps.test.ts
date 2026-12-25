@@ -15,6 +15,7 @@ test("Amazon needs a tag; TCGplayer needs the Impact partner host", () => {
   assert.equal(classifyLink("https://www.amazon.com/dp/B07D384KQG"), "amazon-untagged");
   assert.equal(classifyLink("https://partner.tcgplayer.com/c/7385758/1780961/21018?u=https%3A%2F%2Fwww.tcgplayer.com"), "tcgplayer");
   assert.equal(classifyLink("https://www.tcgplayer.com/product/652821"), "tcgplayer-untagged");
+  assert.equal(classifyLink("https://tcgplayer-cdn.tcgplayer.com/product/711365_in_1000x1000.jpg"), "ignore");
 });
 
 test("networks, family sites and non-shops", () => {

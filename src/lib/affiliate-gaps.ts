@@ -84,6 +84,8 @@ export function classifyLink(url: string): LinkKind {
   if (u.pathname === "/out/tcgplayer") return "tcgplayer";
   if (/(^|\.)partner\.tcgplayer\.com$/.test(h)) return /^\/c\/7385758\//.test(u.pathname) ? "tcgplayer" : "tcgplayer-wrong-account";
   if (/\.(pxf|sjv)\.io$/.test(h)) return /^\/c\/7385758\//.test(u.pathname) || !/^\/c\/\d+\//.test(u.pathname) ? "tcgplayer" : "tcgplayer-wrong-account";
+  // Their photo servers: a feed's picture address is not a buy link (20 false leaks on Rift's /api/v1/sealed.json, 25 Dec).
+  if (/^(tcgplayer-cdn|product-images)\.tcgplayer\.com$/.test(h)) return "ignore";
   if (/(^|\.)tcgplayer\.com$/.test(h)) return "tcgplayer-untagged";
   if (/(^|\.)awin1\.com$/.test(h)) return "awin";
   // Our own Impact brands (src/lib/awin.ts: accounts 7385758 and 8139279), on whatever vanity host the brand uses.

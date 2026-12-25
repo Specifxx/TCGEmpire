@@ -77,11 +77,33 @@ const memo: Map<string, SourceResult> = ((globalThis as { __rcEarnings?: Map<str
 
 const notConfigured = (detail: string) => ({ status: "not-configured" as const, detail, days: [] as DayAmount[] });
 
-export async function getJson(url: string, init: RequestInit = {}): Promise<unknown> {
-  const r = await fetch(url, { ...init, cache: "no-store", signal: AbortSignal.timeout(TIMEOUT_MS) });
-  const text = await r.text();
-  if (!r.ok) throw new Error(`${r.status} ${text.slice(0, 160).replace(/\s+/g, " ")}`);
-  return text ? JSON.parse(text) : null;
+/** An answer worth asking for once more: the API's own passing trouble. A refusal (4xx, 429 included) is final for this run. */
+const isPassing = (status: number) => status >= 500;
+const RETRY_WAIT_MS = 1_500;
+
+/**
+ * One reporting API answer as JSON. A read that times out, loses its connection or meets a 5xx is asked for once more
+ * (2026-12-25): each source is walked in a dozen windows, and one lost page failed the whole source until the next
+ * refresh three hours later. Reads only: a POST is never sent twice.
+ */
+export async function getJson(url: string, init: RequestInit = {}, waitMs = RETRY_WAIT_MS): Promise<unknown> {
+  const tries = (init.method ?? "GET").toUpperCase() === "GET" ? 2 : 1;
+  for (let attempt = 1; ; attempt++) {
+    const last = attempt === tries;
+    let r: Response;
+    let text: string;
+    try {
+      r = await fetch(url, { ...init, cache: "no-store", signal: AbortSignal.timeout(TIMEOUT_MS) });
+      text = await r.text();
+    } catch (e) {
+      if (last) throw e;
+      await new Promise((done) => setTimeout(done, waitMs));
+      continue;
+    }
+    if (r.ok) return text ? JSON.parse(text) : null;
+    if (last || !isPassing(r.status)) throw new Error(`${r.status} ${text.slice(0, 160).replace(/\s+/g, " ")}`);
+    await new Promise((done) => setTimeout(done, waitMs));
+  }
 }
 
 export const basic = (user: string, pass: string) => `Basic ${Buffer.from(`${user}:${pass}`).toString("base64")}`;
