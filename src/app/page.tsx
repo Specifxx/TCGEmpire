@@ -8,6 +8,8 @@ import { getRecentlyUpdated, getPriceMovers, type PriceMovers } from "@/lib/pric
 import { FEATURE_FLOOR_CENTS, featuredMovers } from "@/lib/featured-floor";
 import { getHomeStats } from "@/lib/home-stats";
 import { InlineAds } from "@/components/InlineAds";
+import { BoxingDayBand } from "@/components/BoxingDayBand";
+import { boxingPush } from "@/lib/boxing-push";
 import { CinematicHero } from "@/components/home/CinematicHero";
 import { FlagshipSisters } from "@/components/home/FlagshipSisters";
 import { HomeSections } from "@/components/home/HomeSections";
@@ -340,6 +342,14 @@ export default async function HomePage() {
   // client-side to whichever market the VISITOR is actually in (see its own
   // doc comment) — not just the AU baseline this page's ISR render bakes in.
   const topDealsByCountry = Object.fromEntries(COUNTRY_CODES.map((c, i) => [c, topDealsArr[i]])) as Record<Country, TopDeals>;
+  // Boxing Day and Boxing Week (24-31 Dec; owner, 2026-12-25: "more fancy and more ads"): the red band's real numbers per market.
+  const push = boxingPush();
+  const boxingStats = Object.fromEntries(
+    COUNTRY_CODES.map((c, i) => {
+      const pcts = topDealsArr[i].savingsVsMarket.map((d) => d.pctLabel ?? 0).filter((n) => n > 0);
+      return [c, { total: topDealsArr[i].savingsVsMarketTotal ?? 0, best: pcts.length ? Math.max(...pcts) : null }];
+    }),
+  ) as Record<Country, { total: number; best: number | null }>;
   const moversByCountry = Object.fromEntries(COUNTRY_CODES.map((c, i) => [c, moversArr[i]])) as Record<Country, PriceMovers>;
 
   return (
@@ -377,6 +387,8 @@ export default async function HomePage() {
 
       {/* A featured eBay listing, until it ends (owner, 2026-11-07). */}
       <HomeFeaturedListing />
+
+      {push && <BoxingDayBand push={push} stats={boxingStats} className="container-app mt-6" />}
 
       {/* The K/DA and Worlds drawing row was removed 2026-11-12 (owner): the events are over. */}
 

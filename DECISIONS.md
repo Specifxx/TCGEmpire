@@ -30514,3 +30514,13 @@ eleven days. Both now open with the same measured answer: TCGplayer's market pri
 band is its price on the first day, and "no change" over US$100 is explained (some sell too rarely to update). The guides say what
 happened, never why as a fact, and make no forecast. URLs, titles and h1s are unchanged. The investment post keeps its August text under a
 dated heading.
+
+## 2026-12-25: A bold Boxing Day band on the home page, with its own eBay and TCGplayer tiles
+
+Owner, 25 Dec 09:40Z: "boxing day deals need to be more fancy and more ads for the websites to maxiamise our earning potential - we
+dont want to miss it". From 24 to 31 Dec (`lib/boxing-push.ts`: Boxing Day while Kiribati, Australia, the UK, the US East or Hawaii is
+on 24-26 Dec, Boxing Week after) the home page shows a red band under the featured listing: the visitor's market's real numbers from
+today's Top Deals (`savingsVsMarketTotal`, the biggest gap in its top list), a link to /boxing-day, then the eBay and TCGplayer tiles,
+labelled Ad, under the page type `boxing-home` (`InlineAds` `boxing` prop: the one mount drawn while `INLINE_ADS_ON` stays false).
+Browser-only tiles, nothing fixed or over the page, no pop-up, no "was" price; the band's title is a `<p>`, so the h2 outline is
+unchanged. It switches itself off on 1 Jan. Read `boxing-home` buy clicks on 27 Dec and 2 Jan; delete `BoxingDayBand` after the sales.

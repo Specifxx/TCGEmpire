@@ -98,7 +98,9 @@ export const INLINE_ADS_ON = false;
  * content (tablets and small laptops only once a page has a top mount); none = every width under the rails (pages with one mount). */
 export type AdSpot = "top" | "bottom";
 
-export function InlineAds(props: { setCode?: string; pageType: string; className?: string; arm?: string; at?: AdSpot }) {
+export function InlineAds(props: { setCode?: string; pageType: string; className?: string; arm?: string; at?: AdSpot; boxing?: boolean }) {
+  // The Boxing Day band (owner, 2026-12-25: "more ads … we dont want to miss it") draws its tiles while the other mounts stay off.
+  if (props.boxing) return <InlineAdsOn {...props} />;
   if (!INLINE_ADS_ON) return PHONE_TCG_ON ? <PhoneTcgAds pageType={props.pageType} className={props.className} at={props.at} /> : null;
   if (props.at === "top") return null;
   return <InlineAdsOn {...props} />;
