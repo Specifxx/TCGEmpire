@@ -30554,6 +30554,8 @@ the model for the layout. Our own names and words throughout ("some of the copie
   terms), Card Kingdom's buylist (theirs), anything from eBay's API or Amazon's. Left out for cost or policy: text messages, an open API, an
   "ad-free" promise (in-page ads stay for members), testimonials (we have none to quote).
 - **The files** are written by `scripts/build-gold.ts` after each import: `data/price-history/insights/gold-<MARKET>.json`, served by `/api/gold/<market>` from the CDN for six hours.
+- **The files are watched.** The ops check "Premium tools' data (Rift, Dex, MTG)" (`goldTools`) reads each flagship's live `/api/gold/US` every three hours: amber at
+  60 hours old, red at 96, missing or empty. The other card sites' own monitors carry the same check, and OP Compare's watchdog has `gold-tools`.
 - **The look** (owner: "it shouldn't just be one solid color, and I hate the color red"): a dark sky with price lines, real product photos, drawn medals.
   All of it is in `components/plans/plans.css`, under the prefix `pl-`.
 - **The home page** shows two or three real rows of three tools and blurs the rest (`PremiumPeek`, inside `HomePremiumBand`).
