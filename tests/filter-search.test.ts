@@ -175,8 +175,11 @@ test("the sealed panel draws the same box on /sealed and /pokemon/sealed, worded
 });
 
 test("every page with a card or sealed panel shows the box, except the price guide", () => {
-  for (const f of ["src/components/browse/BrowseView.tsx", "src/components/sets/SetMarketBoard.tsx"]) {
-    const tag = read(f).match(/<Filters\b[^>]*\/>/)?.[0] ?? "";
+  // /browse opens the panel from its filter bar since 2026-12-25 (browse/FilterDeck.tsx, drawn by BrowseView).
+  assert.match(read("src/components/browse/BrowseView.tsx"), /<FilterDeck\b/);
+  assert.match(read("src/components/sets/SetMarketBoard.tsx"), /<FilterDeck\b/);
+  for (const f of ["src/components/browse/FilterDeck.tsx"]) {
+    const tag = read(f).match(/<Filters\b.*?\/>/s)?.[0] ?? "";
     assert.ok(tag, f);
     assert.doesNotMatch(tag, /search=\{false\}/, f);
   }

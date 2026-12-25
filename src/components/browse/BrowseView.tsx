@@ -1,14 +1,17 @@
 import Link from "next/link";
-import { Filters } from "@/components/Filters";
 import { InlineAds } from "@/components/InlineAds";
 import { AdSlot } from "@/components/AdSlot";
 import { RelatedGuides } from "@/components/RelatedGuides";
 import { CHAMPIONS } from "@/lib/champions";
+import { SETS } from "@/lib/constants";
+import { DOMAIN_PAGES } from "@/lib/domains";
 import { SITE_URL } from "@/lib/site";
 import { guidesForTool } from "@/lib/content/tool-guides";
 import { browseQuery, type BrowseParams, type BrowseView as View } from "@/lib/browse-view";
 import { isCleanPagination } from "@/lib/browse-seo";
 import { BrowseMarketBoard, BrowseMarketWord } from "./BrowseMarketBoard";
+import { DatabaseFan } from "./DatabaseFan";
+import { FilterDeck } from "./FilterDeck";
 
 // Breakout Google Trends champions get first billing in the cross-link row
 // below. Deliberately a short curated list, not all ~80 champions — this is
@@ -81,29 +84,24 @@ export function BrowseView({
   const word = (what: "place" | "currency" | "ebay-us-note") => <BrowseMarketWord baseline={country} pinned={pinned} what={what} />;
 
   return (
-    // xl:flex-row, not lg: the filter sidebar only sits beside the results from
-    // 1280 (see Filters.tsx). With the permanent 17rem rail a 1024px row left
-    // the results 424px wide (2026-09-23).
-    <div className="flex flex-col gap-6 xl:flex-row">
+    <div className="db">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumbLd, collectionLd]) }}
       />
-      {/* The market column's currency, which honours ?market= (country above). */}
-      <Filters currency={view.currency} />
-
-      <section className="min-w-0 flex-1">
+      <section className="min-w-0">
         {before}
         {!q && (
-          <div className="mb-4">
+          <div className="db-head">
+            <div className="db-words">
             {/* H1 carries the same exact phrase as the <title> (see
                 browseMetadata's comment for why this page owns "Riftbound card
                 list"). "Buy Riftbound Cards" — the previous H1 — moves into the
                 subhead rather than being dropped, so the buy intent it carried is
                 still on the page in visible copy. Market list corrected here too:
                 it named AU/US/UK only, three launches out of date. */}
-            <h1 className="font-display text-2xl font-extrabold text-white">Riftbound Card List</h1>
-            <p className="mt-1 max-w-2xl text-sm text-slate-400">
+            <h1 className="font-display">Riftbound Card List</h1>
+            <p className="db-lead">
               {lead && <>{lead} </>}
               Browse every single and buy Riftbound cards for less: live prices from local stores in the US, AU, UK,
               Singapore, Canada &amp; the EU.
@@ -146,8 +144,35 @@ export function BrowseView({
                 </p>
               </div>
             </details>
+            </div>
+            <DatabaseFan cards={cards} />
+          </div>
+        )}
+        {!q && (
+          <>
             {/* Phones only: the compact TCGplayer strip on the first screen (owner, 2026-12-10). A search has no top strip: its results lead. */}
             <InlineAds at="top" pageType="browse" className="mt-2" />
+          </>
+        )}
+
+        {/* The count, controls, eBay search, active filters, EbayPicks, sealed
+            matches, grid and pager for the visitor's market; the HTML carries
+            the baseline market's (see the island). EbayPicks never gets the
+            visitor's query: it sells the newest set's chase cards. */}
+        {setBox}
+        {/* The market column's currency, which honours ?market= (country above). */}
+        <FilterDeck currency={view.currency} />
+        <BrowseMarketBoard
+          baseline={view}
+          query={browseQuery(searchParams)}
+          pinned={pinned}
+          marketParam={searchParams.market || undefined}
+          picks={<InlineAds className="mt-6" pageType="browse" at={q ? undefined : "bottom"} />}
+          guides={<RelatedGuides guides={guidesForTool("/browse")} />}
+        />
+
+        {!q && (
+          <>
             {/* Popular-champion cross-links — /browse had no path into the
                 per-champion hub pages at all (card pages already link to
                 them; this was the other half the brief asked for). Only
@@ -158,7 +183,21 @@ export function BrowseView({
                 tap-link on both (2026-09-23): the chips measured 26px tall and
                 "All champions" 95x16 at 390. `.chip` itself stays a badge (the
                 TrendingChips precedent); tap-link is 24px on a mouse, 48px on touch. */}
-            <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
+            {/* The filter pills above are buttons; these are the links a crawler (and a visitor who wants a page to share) can follow. */}
+            {[
+              { label: "Card lists by set:", links: SETS.map((s) => ({ href: `/sets/${s.slug}`, name: s.name })) },
+              { label: "By domain:", links: DOMAIN_PAGES.map((d) => ({ href: `/domains/${d.slug}`, name: d.label })) },
+            ].map((row) => (
+              <div key={row.label} className="mt-6 flex flex-wrap items-center gap-1.5 text-xs">
+                <span className="text-slate-500">{row.label}</span>
+                {row.links.map((l) => (
+                  <Link key={l.href} href={l.href} prefetch={false} className="chip tap-link border border-ink-700 px-2.5 py-1 font-semibold text-slate-300 transition-colors hover:border-brand-500 hover:text-white">
+                    {l.name}
+                  </Link>
+                ))}
+              </div>
+            ))}
+            <div className="mt-6 flex flex-wrap items-center gap-1.5 text-xs">
               <span className="text-slate-500">Popular champions:</span>
               {POPULAR_CHAMPION_SLUGS.map((slug) => {
                 const champ = CHAMPIONS.find((c) => c.slug === slug);
@@ -177,22 +216,8 @@ export function BrowseView({
                 All champions →
               </Link>
             </div>
-          </div>
+          </>
         )}
-
-        {/* The count, controls, eBay search, active filters, EbayPicks, sealed
-            matches, grid and pager for the visitor's market; the HTML carries
-            the baseline market's (see the island). EbayPicks never gets the
-            visitor's query: it sells the newest set's chase cards. */}
-        {setBox}
-        <BrowseMarketBoard
-          baseline={view}
-          query={browseQuery(searchParams)}
-          pinned={pinned}
-          marketParam={searchParams.market || undefined}
-          picks={<InlineAds className="mt-6" pageType="browse" at={q ? undefined : "bottom"} />}
-          guides={<RelatedGuides guides={guidesForTool("/browse")} />}
-        />
 
         {/* Below the results (was above, ahead of EbayPicks) — a visitor
             searching a card wants to see matches first; the ad now sits after

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { AuthForm } from "@/components/AuthForm";
+import { LoginSlides } from "@/components/account/LoginSlides";
 import { getCurrentUser } from "@/lib/auth";
 import { enabledProviders } from "@/lib/oauth";
 import { pageAlternates } from "@/lib/seo";
@@ -70,11 +71,16 @@ export default async function LoginPage({ searchParams }: { searchParams: { next
   const next = sanitizeNextPath(searchParams.next);
   if (user) redirect(next ?? POST_SIGN_IN_FALLBACK);
   return (
-    <AuthForm
-      providers={enabledProviders()}
-      cancelHref={next ?? "/"}
-      next={next ?? undefined}
-      contextLine={next ? contextLineFor(next) : undefined}
-    />
+    <div className="mx-auto grid max-w-sm lg:max-w-4xl lg:grid-cols-[1fr_minmax(0,24rem)] lg:gap-6">
+      <LoginSlides className="order-2 mb-10 lg:order-1 lg:my-10" />
+      <div className="order-1 lg:order-2">
+        <AuthForm
+          providers={enabledProviders()}
+          cancelHref={next ?? "/"}
+          next={next ?? undefined}
+          contextLine={next ? contextLineFor(next) : undefined}
+        />
+      </div>
+    </div>
   );
 }

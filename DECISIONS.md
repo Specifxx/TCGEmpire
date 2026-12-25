@@ -30606,6 +30606,19 @@ shops; they still rank by that figure, but the row shows the US$ price with "≈
 cart line in US$ (`lib/native-price.ts`: the card's own US row, else worked back through the rate, else the row reads as before). The
 Australian reference block shows US$ only. Headline "from" figures and rankings stay in the visitor's currency. `tests/native-price.test.ts`.
 
+## The sign-in page: a pale, drawn panel (2026-12-25)
+
+Owner: "I hate the block on the left where it's just one solid color … it should be a lighter color … even in like dark mode". The panel beside the sign-in form is pale in both themes, with drawings (`JoinArt.tsx`: sealed boxes, cards, an alert envelope) on layered washes of colour; its palette is the `--join-*` list in the `join:start … join:end` block at the end of globals.css. Never one flat colour, never red. On a phone the form comes first and the panel after it.
+
+## The card database: a wall of cards with its filters on top (2026-12-25)
+
+Owner: "Singles … should take you directly to like the database where you can like filter it … I wanted it to look like the CS float and like skim port type filters … But I think there is probably a better design … and probably a better one for SEO as well."
+- The header's Singles opens `/browse`. `/singles` stays: a frozen URL with its own search phrase, linked from the menus.
+- The filter column is gone from `/browse` and the set pages. Set, domain and price are pills above the cards (`browse/FilterDeck.tsx`), on a bar that stays under the header on a desktop; everything else is the same Filters panel in a sheet. They write the same query string, so no URL changed. The price guide and `/sealed` keep their panel.
+- The tiles have no box: the card is the picture, lit in its own domain's colour. A visitor can switch the wall to a price list (`WallView.tsx`, kept in the browser). The look is one block, `wall:start … wall:end`, in globals.css.
+- A page opens with 50 cards, not 100: 100 was half a megabyte of HTML.
+- For search: the figures in words on the domain, champion and facet pages moved under the cards (all of it is still in the HTML), and `/browse` now links every set's and domain's own page.
+
 ## 2026-12-25: US visitors read "After-Christmas deals", not "Boxing Day"
 
 Owner: "I'm really focused on the US." Americans do not shop "Boxing Day"; the days after Christmas are after-Christmas sales. The deals
