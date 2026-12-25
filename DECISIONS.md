@@ -30606,6 +30606,37 @@ shops; they still rank by that figure, but the row shows the US$ price with "≈
 cart line in US$ (`lib/native-price.ts`: the card's own US row, else worked back through the rate, else the row reads as before). The
 Australian reference block shows US$ only. Headline "from" figures and rankings stay in the visitor's currency. `tests/native-price.test.ts`.
 
+## The sign-in page: a pale, drawn panel (2026-12-25)
+
+Owner: "I hate the block on the left where it's just one solid color … it should be a lighter color … even in like dark mode". The panel beside the sign-in form is pale in both themes, with drawings (`JoinArt.tsx`: sealed boxes, cards, an alert envelope) on layered washes of colour; its palette is the `--join-*` list in the `join:start … join:end` block at the end of globals.css. Never one flat colour, never red. On a phone the form comes first and the panel after it.
+
+## The card database: a wall of cards with its filters on top (2026-12-25)
+
+Owner: "Singles … should take you directly to like the database where you can like filter it … I wanted it to look like the CS float and like skim port type filters … But I think there is probably a better design … and probably a better one for SEO as well."
+- The header's Singles opens `/browse`. `/singles` stays: a frozen URL with its own search phrase, linked from the menus.
+- The filter column is gone from `/browse` and the set pages. Set, domain and price are pills above the cards (`browse/FilterDeck.tsx`), on a bar that stays under the header on a desktop; everything else is the same Filters panel in a sheet. They write the same query string, so no URL changed. The price guide and `/sealed` keep their panel.
+- The tiles have no box: the card is the picture, lit in its own domain's colour. A visitor can switch the wall to a price list (`WallView.tsx`, kept in the browser). The look is one block, `wall:start … wall:end`, in globals.css.
+- A page opens with 50 cards, not 100: 100 was half a megabyte of HTML.
+- For search: the figures in words on the domain, champion and facet pages moved under the cards (all of it is still in the HTML), and `/browse` now links every set's and domain's own page.
+
+## 2026-12-25: The first visitor after a release no longer waits
+
+Bill: "some pages take a bit longer to load … that might cause more people to bounce". 908 kinds of page timed on 19 sites, and 270 menu
+clicks in a real browser. Most take 0.2 to 0.8 s. RiftCompare's slow ones had three causes:
+
+- **A release empties every saved page** (and `post-release-purge.yml` the Data Cache with it), so the next visitor to each page waited
+  while it was built: the price guide 9.2 s after a click, `/au` 4.4 s, a domain page 4.1 s, `/sets/legacy` and `/graded` 2.3 s. The same
+  workflow now opens the main pages once after its purge (`scripts/warm-pages.mjs`: a short list plus every link on the home page, 90 at
+  most, three at a time). It is not a build-time prewarm: nothing is prerendered, no route gained a list of pages, and these are pages
+  visitors open within the hour anyway. Never fatal.
+- **The sale and pre-order pages asked the stores again on every visit.** `fetch()` keeps only a 200, so a store that refuses us or times
+  out was asked each time: 0.7 s on every visit, 2.6 s at worst. `withLiveStock` now holds all the answers of a page in one entry for
+  the same six hours, "no clear answer" included, under its own tag, so a release does not throw them away. What a row shows is unchanged.
+- **`/domains/<domain>`, `/pull-rates/<set>` and `/tools/pull-tracker/<set>` were never saved at all**: Next ignores `revalidate` on a
+  `[slug]` page without `generateStaticParams`. They have the empty one `/decks/[slug]` has. The two routes made of members' own codes
+  (`/d/<code>`, `/tools/pull-tracker/<set>/s/<code>`) stay as they are: every code would be a page written for one reader. `tests/pull-tracker.test.ts` now asks for the empty list, where it
+  used to refuse the function altogether: what it guards, no page prerendered at build, is the same.
+
 ## 2026-12-25: US visitors read "After-Christmas deals", not "Boxing Day"
 
 Owner: "I'm really focused on the US." Americans do not shop "Boxing Day"; the days after Christmas are after-Christmas sales. The deals
@@ -30629,21 +30660,3 @@ immediately enter the dashboard, and then within the dashboard, they have the op
   shared. The sisters reach both through `/api/sister-premium/plan` (`downgrade-silver`, `resume`), which also answers `canGoSilver`, `canKeep`.
 - A Silver member sees the free top rows of the Gold tools, labelled so. The old account card stays only for what the one line cannot say: a
   trial, an old Plus plan, a free week, admin access. `tests/premium-member-plans.test.ts`.
-
-## 2026-12-25: The first visitor after a release no longer waits
-
-Bill: "some pages take a bit longer to load … that might cause more people to bounce". 908 kinds of page timed on 19 sites, and 270 menu
-clicks in a real browser. Most take 0.2 to 0.8 s. RiftCompare's slow ones had three causes:
-
-- **A release empties every saved page** (and `post-release-purge.yml` the Data Cache with it), so the next visitor to each page waited
-  while it was built: the price guide 9.2 s after a click, `/au` 4.4 s, a domain page 4.1 s, `/sets/legacy` and `/graded` 2.3 s. The same
-  workflow now opens the main pages once after its purge (`scripts/warm-pages.mjs`: a short list plus every link on the home page, 90 at
-  most, three at a time). It is not a build-time prewarm: nothing is prerendered, no route gained a list of pages, and these are pages
-  visitors open within the hour anyway. Never fatal.
-- **The sale and pre-order pages asked the stores again on every visit.** `fetch()` keeps only a 200, so a store that refuses us or times
-  out was asked each time: 0.7 s on every visit, 2.6 s at worst. `withLiveStock` now holds all the answers of a page in one entry for
-  the same six hours, "no clear answer" included, under its own tag, so a release does not throw them away. What a row shows is unchanged.
-- **`/domains/<domain>`, `/pull-rates/<set>` and `/tools/pull-tracker/<set>` were never saved at all**: Next ignores `revalidate` on a
-  `[slug]` page without `generateStaticParams`. They have the empty one `/decks/[slug]` has. The two routes made of members' own codes
-  (`/d/<code>`, `/tools/pull-tracker/<set>/s/<code>`) stay as they are: every code would be a page written for one reader. `tests/pull-tracker.test.ts` now asks for the empty list, where it
-  used to refuse the function altogether: what it guards, no page prerendered at build, is the same.

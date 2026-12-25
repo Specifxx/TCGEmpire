@@ -38,6 +38,7 @@ export function Filters({
   hidePreorderSets = false,
   currency,
   search = true,
+  onDone,
 }: {
   basePath?: string;
   hideSet?: boolean;
@@ -49,6 +50,8 @@ export function Filters({
    * page already has its own box for the same `q`: /price-guide's toolbar.
    */
   search?: boolean;
+  /** Drawn inside the card database's sheet (browse/FilterDeck.tsx): always open, and "Show results" closes the sheet. */
+  onDone?: () => void;
 }) {
   const setOptions = hidePreorderSets ? SETS.filter((s) => !isPreorderSetCode(s.code)) : SETS;
   // Pages pass their server-side market (which honours /browse's ?market=), so
@@ -69,7 +72,7 @@ export function Filters({
 
   const [min, setMin] = useState(params.get("min") ?? "");
   const [max, setMax] = useState(params.get("max") ?? "");
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(!!onDone);
 
   function update(mutate: (p: URLSearchParams) => void, facet?: string) {
     // Build from the optimistic state (not the URL) so rapid clicks accumulate.
@@ -118,7 +121,7 @@ export function Filters({
     (sp.get("min") || sp.get("max") ? 1 : 0);
 
   return (
-    <aside className="w-full shrink-0 xl:w-64">
+    <aside className={onDone ? "w-full" : "w-full shrink-0 xl:w-64"}>
       {/* Collapsible bar below xl, not just on phones (2026-09-23). Beside the
           17rem navigation rail of the time, a 256px sidebar at 1024 left the
           results a 424px column: 4 columns of 94px tiles, 29-54 clipped
@@ -126,7 +129,7 @@ export function Filters({
           column" conflict in DECISIONS, 2026-09-10). The rail was removed on
           2026-11-13; the bar stays below xl, where the results keep the page's
           full width, and the sidebar joins from 1280. */}
-      <button
+      {!onDone && <button
         type="button"
         aria-expanded={mobileOpen}
         onClick={() => setMobileOpen((o) => !o)}
@@ -139,20 +142,20 @@ export function Filters({
           )}
         </span>
         <Chevron open={mobileOpen} />
-      </button>
+      </button>}
 
       {/* The sticky sits on THIS wrapper, not the card-surface (2026-09-23). On
           the card-surface it never stuck: its containing block was this div, which
           is exactly as tall as the panel, so it scrolled away with the page
           (measured at 1280/1440, and at lg on the base). This div's containing
           block is the aside, which stretches to the results' height. */}
-      <div className={`${mobileOpen ? "block" : "hidden"} xl:sticky xl:top-20 xl:block`}>
-        <div className="card-surface xl:max-h-[calc(100vh-6rem)] xl:overflow-y-auto p-4">
+      <div className={onDone ? "" : `${mobileOpen ? "block" : "hidden"} xl:sticky xl:top-20 xl:block`}>
+        <div className={onDone ? "p-4" : "card-surface xl:max-h-[calc(100vh-6rem)] xl:overflow-y-auto p-4"}>
           <div className="mb-1 flex items-center justify-between">
             {/* Hidden below xl, where the toggle bar right above already says
                 "Filters" (2026-09-23: the open panel read Filters, then FILTERS).
                 ml-auto keeps Clear right-aligned without it. */}
-            <h2 className="hidden text-sm font-bold uppercase tracking-wide text-slate-300 xl:block">Filters</h2>
+            <h2 className={onDone ? "text-lg font-bold text-white" : "hidden text-sm font-bold uppercase tracking-wide text-slate-300 xl:block"}>{onDone ? "All filters" : "Filters"}</h2>
             {activeCount > 0 && (
               <button type="button" onClick={clearAll} className="ml-auto text-xs text-brand-400 hover:underline">
                 Clear ({activeCount})
@@ -264,12 +267,13 @@ export function Filters({
           </Section>
 
           {/* Below xl this panel is an inline disclosure, so after ticking a filter the results could sit ~1,700px below (390px, 2026-09-23). The footer pins to the viewport bottom while the panel is in view. pr-16 / sm:pr-36 keep the button clear of FeedbackWidget's fixed launcher. */}
-          <div className="sticky bottom-[calc(var(--native-banner-h)+env(safe-area-inset-bottom,0px))] -mx-4 -mb-4 mt-3 rounded-b-lg border-t border-ink-700 bg-ink-850/95 p-3 pr-16 backdrop-blur sm:pr-36 xl:hidden">
+          <div className={`sticky bottom-[calc(var(--native-banner-h)+env(safe-area-inset-bottom,0px))] -mx-4 -mb-4 mt-3 rounded-b-lg border-t border-ink-700 bg-ink-850/95 p-3 backdrop-blur ${onDone ? "" : "pr-16 sm:pr-36 xl:hidden"}`}>
             <button
               type="button"
               className="btn-primary w-full"
               onClick={() => {
-                setMobileOpen(false);
+                if (onDone) onDone();
+                else setMobileOpen(false);
                 // Scroll after the collapse has rendered, or the target is measured with the open panel still above it.
                 requestAnimationFrame(() => document.getElementById("results")?.scrollIntoView({ block: "start" }));
               }}

@@ -365,7 +365,8 @@ function seasonalPick(today = new Date().toISOString().slice(0, 10)): { href: st
 export const HEADER_MENUS: HeaderMenu[] = [
   {
     label: "Singles",
-    href: "/singles",
+    // The card database itself (owner, 2026-12-25: Singles "should take you directly to like the database where you can like filter it").
+    href: "/browse",
     columns: [
       { title: "Browse cards by", links: pick("/sets", "/domains", "/champions", "/cards") },
       { title: "Find a card", links: pick("/browse", "/price-guide", "/cards/all", "/gallery", "/graded") },

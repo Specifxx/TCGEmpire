@@ -19,6 +19,7 @@ import { Pagination } from "../Pagination";
 import { PageSizeSelect } from "../PageSizeSelect";
 import { FamilySearch } from "../FamilySearch";
 import { InlineSignupPrompt } from "../InlineSignupPrompt";
+import { WallView } from "./WallView";
 
 /** The free-account prompt sits after this many tiles (fewer on a short page: after the last). */
 const BROWSE_PROMPT_AFTER = 12;
@@ -123,6 +124,7 @@ export function BrowseMarketBoard({
           {loading && <span className="ml-2 text-xs text-slate-500">Loading {COUNTRIES[loading].adjective} prices…</span>}
         </p>
         <div className="flex items-center gap-3">
+          <WallView />
           <PageSizeSelect size={view.size} />
           <SortSelect defaultSort={BROWSE_DEFAULT_SORT} />
         </div>
@@ -226,7 +228,7 @@ export function BrowseMarketBoard({
               row after the 12th tile, and where 12 does not fill the last row
               (5 columns) the next tiles fill the gap before it rather than
               leaving holes. The tiles keep their order. */}
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))] grid-flow-row-dense">
+          <div className="card-wall wall-lists grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))] grid-flow-row-dense">
             {cards.map((c) => (
               <Fragment key={c.id}>
                 <CardTile card={c} />

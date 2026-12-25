@@ -11,7 +11,8 @@ import { useCountry } from "../CountryProvider";
 import { CardTile } from "../CardTile";
 import { CountUp } from "../CountUp";
 import { Reveal } from "../Reveal";
-import { Filters } from "../Filters";
+import { FilterDeck } from "../browse/FilterDeck";
+import { WallView } from "../browse/WallView";
 import { ActiveFilters } from "../ActiveFilters";
 import { SortSelect } from "../SortSelect";
 import { PageSizeSelect } from "../PageSizeSelect";
@@ -158,12 +159,11 @@ export function SetMarketBoard({
           changed (a new query or market, or the visitor's market landing). */}
       {trackerOpen && <SetTickLayer tileIds={cards.map((c) => c.id)} rowIds={priceGuide.map((r) => r.id)} scanKey={`${key}|${view === baseline}`} />}
 
-      {/* xl, not lg: the filter sidebar sits beside the grid only from 1280, as
-          on /browse (Filters.tsx, 2026-09-23). currency is the market column's. */}
-      <div className="flex flex-col gap-6 xl:flex-row">
-        <Filters basePath={basePath} hideSet currency={view.currency} />
+      <div>
+        {/* The card database's own filter bar (2026-12-25), without the set pills. currency is the market column's. */}
+        <FilterDeck basePath={basePath} hideSet currency={view.currency} />
 
-        <section className="min-w-0 flex-1">
+        <section className="min-w-0">
           {!live && (
             <div className="mb-4 rounded-xl border border-emerald-500/25 bg-emerald-500/5 px-4 py-3 text-sm text-slate-300">
               {fullyRevealed ? (
@@ -207,6 +207,7 @@ export function SetMarketBoard({
               {loading && <span className="ml-2 text-xs text-slate-500">Loading {COUNTRIES[loading].adjective} prices…</span>}
             </p>
             <div className="flex items-center gap-3">
+              <WallView />
               <PageSizeSelect size={view.size} basePath={basePath} />
               <SortSelect basePath={basePath} defaultSort="name" />
             </div>
@@ -231,7 +232,7 @@ export function SetMarketBoard({
                   one marker and paired with the ids by position, so the
                   page's HTML carries no tick markup. */}
               <div {...(trackerOpen ? { "data-tick-grid": "" } : {})} className="contents">
-                <Reveal stagger className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))]">
+                <Reveal stagger className="card-wall wall-lists grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))]">
                   {cards.map((c) => (
                     <CardTile key={c.id} card={c} />
                   ))}
