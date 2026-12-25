@@ -2726,7 +2726,7 @@ main h2 { letter-spacing: -0.022em; text-wrap: balance; }
 @keyframes show-sheen { from { background-position: 100% 0; } to { background-position: -30% 0; } }
 @keyframes show-words { to { transform: translateY(26svh) scale(0.94); } }
 @keyframes show-swell { to { transform: translateX(-50%) translateY(18%) scale(7.6, 4.4); } }
-@keyframes show-slide { from { transform: translateY(1.75rem); } }
+@keyframes show-slide { from { transform: translateX(1.25rem); } }
 @keyframes show-tile { from { transform: perspective(900px) translateY(3.5rem) rotateX(-26deg) scale(0.92); } }
 @keyframes show-rise { from { transform: translateY(4rem) scale(0.95); } }
 @keyframes show-tilt { from { transform: perspective(700px) rotateY(-28deg) rotate(-5deg); } to { transform: perspective(700px) rotateY(22deg) rotate(4deg); } }
