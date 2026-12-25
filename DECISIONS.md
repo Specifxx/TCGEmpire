@@ -30481,3 +30481,13 @@ mute (2026-12-25, "The leak audit answers its own analytics requests") also answ
 script load and still answers every event and page view itself. The 20 leaks were TCGplayer photo addresses in `/api/v1/sealed.json`: their two photo
 servers are now ignored (`classifyLink`). They had also filled the list's 20 places, so a real leak in that feed would not have been shown.
 `tests/affiliate-gaps.test.ts`.
+## 2026-12-25: A/B reader: an 80/20 holdout is read at 80/20, not 50/50; m1 cut
+
+The uneven-arms rule of 21 Dec assumed every coin was 50/50. The boxes and cases holdout (bx-all, bx-rc, bx-dex, bx-mtg) and OP's
+op-meta give 80% to the variant, so their exposures were always flagged "uneven" and the goals were compared as counts at 50/50:
+the 80% arm's four times larger count read as a +380% lead on buy and an EARLY CALL "ship it to everyone" on 25 Dec. Read per
+exposure the boxes programme is flat (buy +13%, p 0.20; paid -9%; sealed -11%). Tests now carry `variantShare` (0.8 for those five);
+`unevenArms` tests the control's share against it and `evenedCounts` sets each arm to its share of the total.
+
+m1 (quick view "Compare with another product") is cut under the 20 Dec rule: buy -10% (p 0.049) pooled, -21% on MTG (p 0.001) with
+visitors even, paid -15%. Dex and MTG `lib/xp.ts` end it 25 Dec 05:00 UTC; `to` here is 2026-12-24.

@@ -304,3 +304,16 @@ test("the whole visit decides: a paid win that only swaps TCGplayer clicks for c
   // A test that counts no paid click at all gets no whole-visit line.
   assert.equal(wholeVisit(f1, { off: { seen: 100, buy: 10 }, fold: { seen: 100, buy: 12 } }), null);
 });
+
+test("an 80/20 holdout is not 'uneven' and is never read at 50/50 (bx-all, 25 Dec: +380% on buy was the split)", () => {
+  const bx = EXPERIMENTS.find((x) => x.id === "bx-all")!;
+  assert.equal(bx.variantShare, 0.8);
+  // Stored 25 Dec: hold 1,979 vs on 8,380 seen; buy 116 vs 557, paid 46 vs 177.
+  const data: ExperimentsData = { status: "ok", fetchedAt: 0, counts: { "dex|bx": { "hold:seen": 1979, "on:seen": 8380, "hold:buy": 116, "on:buy": 557, "hold:paid": 46, "on:paid": 177, "hold:sealed": 29, "on:sealed": 109 } } };
+  const r = readExperiment(bx, data, "2026-12-25", ["dex"]);
+  assert.doesNotMatch(r.verdict.line, /ARMS UNEVEN|EARLY CALL/);
+  assert.equal(unevenArms(1979, 8380, 0.8), null);
+  assert.ok(unevenArms(1979, 8380));
+  // A real skew from an 80/20 coin is still caught.
+  assert.ok(unevenArms(5000, 5000, 0.8));
+});
