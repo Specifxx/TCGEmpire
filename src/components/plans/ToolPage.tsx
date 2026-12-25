@@ -92,6 +92,16 @@ export function ToolPage({
     if (on && tabs.current) tabs.current.scrollLeft = on.offsetLeft - tabs.current.offsetLeft - 16;
   }, [id, market]);
 
+  // The store a Diamond member picked on their dashboard (MemberHome STORE_KEY).
+  useEffect(() => {
+    if (id !== "store-report" && id !== "stock-gaps") return;
+    try {
+      setA(localStorage.getItem("pl-my-store") ?? "");
+    } catch {
+      /* private mode */
+    }
+  }, [id]);
+
   useEffect(() => {
     if (!open) return;
     let off = false;

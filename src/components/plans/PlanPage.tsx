@@ -8,7 +8,7 @@ import {
 import { PLAN_SITE } from "@/lib/plan-config";
 import { HeroArt, Medal, PlanIcon } from "./PlanArt";
 import {
-  buyPass, openBilling, startDiamond, startPlan, switchToAnnual, track, upgradeToGold, useCanBuy, useMemberInfo, usePlan, type MemberInfo,
+  buyPass, downgradeToSilver, openBilling, startDiamond, startPlan, switchToAnnual, track, upgradeToGold, useCanBuy, useMemberInfo, usePlan, type MemberInfo,
 } from "./plan-adapter";
 import "./plans.css";
 
@@ -42,6 +42,7 @@ export function PlanPage({
   after,
   region,
   checkoutLive = true,
+  embedded = false,
 }: {
   silver: TierPrice;
   /** Real product photos for the hero's fan. */
@@ -55,6 +56,8 @@ export function PlanPage({
   after?: ReactNode;
   region?: string;
   checkoutLive?: boolean;
+  /** Inside the member's dashboard (MemberHome): the switch, the cards and the comparison only. */
+  embedded?: boolean;
 }) {
   const state = usePlan();
   const member = useMemberInfo(given);
@@ -63,6 +66,8 @@ export function PlanPage({
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [store, setStore] = useState(false);
+  /** A change to a paid plan waits for a second press, under a line that says what happens to the money. */
+  const [sure, setSure] = useState<{ tier: Tier; text: string; yes: string; doing: string; fn: () => Promise<string | null> } | null>(null);
   const [asked, setAsked] = useState<Tier | null>(null);
   const top = useRef<HTMLDivElement>(null);
   const level = member?.level ?? state.level;
@@ -78,6 +83,11 @@ export function PlanPage({
     if (q.get("billing") === "monthly") setBilling("month");
   }, []);
 
+  // A member's switch opens on the way they already pay.
+  useEffect(() => {
+    if (member?.billing === "month") setBilling("month");
+  }, [member?.billing]);
+
   async function run(key: string, fn: () => Promise<string | null>) {
     setBusy(key);
     setError(null);
@@ -89,14 +99,26 @@ export function PlanPage({
   }
 
   function action(t: Tier): ReactNode {
+    if (sure?.tier === t)
+      return (
+        <div className="pl-sure" role="group" aria-label="Confirm the change">
+          <p>{sure.text}</p>
+          <button type="button" className="pl-btn is-solid" disabled={!!busy} onClick={() => run(t, sure.fn)}>{busy === t ? sure.doing : sure.yes}</button>
+          <button type="button" className="pl-btn is-quiet" disabled={!!busy} onClick={() => setSure(null)}>Not now</button>
+        </div>
+      );
     if (t === "bronze")
       return level ? <span className="pl-btn is-quiet">Included</span> : <a className="pl-btn" href="/">{state.signedIn ? "You're on Bronze" : "Start comparing"}</a>;
     const mine = level && RANK[level] === RANK[t];
     const ahead = level && RANK[level] > RANK[t];
+    if (ahead && t === "silver" && member?.canGoSilver)
+      return (
+        <button type="button" className="pl-btn" disabled={!!busy} onClick={() => setSure({ tier: t, text: `Gold's tools go back to their top rows today. What is left of your Gold time comes off your next Silver bill, ${member.billing === "year" ? `${usd(price.silver.year)} a year` : `${usd(price.silver.month)} a month`}.`, yes: "Move to Silver", doing: "Moving…", fn: downgradeToSilver })}>Move to Silver</button>
+      );
     if (ahead) return <span className="pl-btn is-quiet">Included in {TIER_NAME[level]}</span>;
     if (mine && !(member?.canCheckout)) {
       if (t !== "diamond" && member?.canSwitchAnnual && billing === "year" && member.billing === "month")
-        return <button type="button" className="pl-btn is-solid" disabled={!!busy} onClick={() => run(t, switchToAnnual)}>{busy === t ? "Switching…" : `Switch to yearly, ${usd(price[t].year)}`}</button>;
+        return <button type="button" className="pl-btn is-solid" disabled={!!busy} onClick={() => setSure({ tier: t, text: `You pay ${usd(price[t].year)} for the year today, less what is left of this month.`, yes: "Pay for the year", doing: "Switching…", fn: switchToAnnual })}>{`Switch to yearly, ${usd(price[t].year)}`}</button>;
       return member?.canManage ? (
         <button type="button" className="pl-btn is-mine" disabled={!!busy} onClick={() => run(t, openBilling)}>{busy === t ? "Opening…" : "Your plan · Manage"}</button>
       ) : (
@@ -108,7 +130,7 @@ export function PlanPage({
     if (t === "diamond")
       return store ? null : <button type="button" className="pl-btn" onClick={() => setStore(true)}>Get Diamond</button>;
     if (t === "gold" && level === "silver" && member?.canUpgradeGold)
-      return <button type="button" className="pl-btn is-solid" disabled={!!busy} onClick={() => run(t, upgradeToGold)}>{busy === t ? "Upgrading…" : "Upgrade to Gold"}</button>;
+      return <button type="button" className="pl-btn is-solid" disabled={!!busy} onClick={() => setSure({ tier: t, text: `You pay today for the rest of this ${member.billing === "year" ? "year" : "month"}, less what is left of Silver. Then ${member.billing === "year" ? `${usd(price.gold.year)} a year` : `${usd(price.gold.month)} a month`}.`, yes: "Upgrade now", doing: "Upgrading…", fn: upgradeToGold })}>Upgrade to Gold</button>;
     // A paying Silver member we cannot upgrade in place (a plan set to end, a failed card) never gets a second subscription.
     if (level && member && !member.canCheckout)
       return <button type="button" className="pl-btn" disabled={!!busy} onClick={() => run(t, openBilling)}>Manage your plan first</button>;
@@ -135,7 +157,7 @@ export function PlanPage({
           <b>{p ? usd(billing === "year" ? perMonth(p) : p.month) : "$0"}</b>
           <span>{p ? "/mo" : "free for good"}</span>
         </div>
-        <p className="pl-billed">{p ? (billing === "year" ? `Billed as ${usd(p.year)} a year` : "Billed every month") : "No card needed"}</p>
+        <p className="pl-billed">{p && member?.canManage && level === t ? "You keep the price you joined at" : p ? (billing === "year" ? `Billed as ${usd(p.year)} a year` : "Billed every month") : "No card needed"}</p>
         <p className="pl-save">{p && billing === "year" ? `You save ${usd(yearSaving(p))} a year` : "\u00a0"}</p>
         <ul>
           {PLAN_SITE.bullets[t].map((b) => (
@@ -167,8 +189,29 @@ export function PlanPage({
   const cell = (c: CompareCell) => (typeof c === "string" ? c : c ? <><Check /><span className="pl-sr">Yes</span></> : <><Check on={false} /><span className="pl-sr">No</span></>);
   const passesOn = passes && canBuy && checkoutLive && (!level || !!member?.canCheckout);
 
+  const billingSwitch = (
+    <div className="pl-switch" role="radiogroup" aria-label="Billing">
+      <button type="button" role="radio" aria-checked={billing === "year"} onClick={() => setBilling("year")}>
+        <span>Yearly <em>Save up to {Math.max(savingPct(silver), savingPct(GOLD_PRICE))}%</em></span>
+        <small>One payment a year</small>
+      </button>
+      <button type="button" role="radio" aria-checked={billing === "month"} onClick={() => setBilling("month")}>
+        <span>Monthly</span>
+        <small>Cancel any time</small>
+      </button>
+    </div>
+  );
+
   return (
-    <div className="pl" ref={top}>
+    <div className={`pl ${embedded ? "is-embedded" : ""}`} ref={top}>
+      {embedded ? (
+        <div className="pl-change-top">
+          <h2>Change your plan</h2>
+          {member?.canManage && <p>To cancel, open <button type="button" disabled={!!busy} onClick={() => run("cancel", openBilling)}>Billing</button>. You keep your plan until the time you paid for ends.</p>}
+          {billingSwitch}
+          {note}
+        </div>
+      ) : (
       <section className="pl-hero">
         <HeroArt />
         {photos.length > 0 && (
@@ -183,23 +226,15 @@ export function PlanPage({
           <h1>{PLAN_SITE.headline}</h1>
           <p className="pl-lead">{PLAN_SITE.subline}</p>
           <p className="pl-indie">{PLAN_SITE.independence}</p>
-          <div className="pl-switch" role="radiogroup" aria-label="Billing">
-            <button type="button" role="radio" aria-checked={billing === "year"} onClick={() => setBilling("year")}>
-              <span>Yearly <em>Save up to {Math.max(savingPct(silver), savingPct(GOLD_PRICE))}%</em></span>
-              <small>One payment a year</small>
-            </button>
-            <button type="button" role="radio" aria-checked={billing === "month"} onClick={() => setBilling("month")}>
-              <span>Monthly</span>
-              <small>Cancel any time</small>
-            </button>
-          </div>
+          {billingSwitch}
           {passesOn && <p className="pl-or"><a href="#passes">Or a one-off pass from {usd(PASS_LINE[0].price)}, no subscription</a></p>}
           {note}
         </div>
       </section>
+      )}
 
       {error && <p className="pl-error" role="alert">{error}</p>}
-      <section className="pl-cards" id="top-pricing" aria-label="Plans">{TIERS.map(card)}</section>
+      <section className="pl-cards" id="top-pricing" aria-label="Plans">{(embedded ? TIERS.filter((t) => t !== "bronze") : TIERS).map(card)}</section>
       <p className="pl-terms" data-premium-terms>{guarantee} on Silver and Gold · Cancel any time · Secure payment by Stripe · Prices in US dollars</p>
 
       {passesOn && (
@@ -245,6 +280,8 @@ export function PlanPage({
         </div>
       </section>
 
+      {!embedded && (
+      <>
       <section className="pl-inside" aria-labelledby="pl-inside-h">
         <h2 id="pl-inside-h">What&rsquo;s inside</h2>
         <p className="pl-sub">Open any of them now. The top rows are free to look at.</p>
@@ -279,6 +316,8 @@ export function PlanPage({
           <details key={q}><summary>{q}</summary><p>{a}</p></details>
         ))}
       </section>
+      </>
+      )}
       {after}
     </div>
   );

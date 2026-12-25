@@ -9,6 +9,12 @@ import { markSignupSource } from "@/lib/signup-source";
 import { premiumStartHref } from "@/lib/premium-start";
 import { recallPremiumSurface } from "@/lib/premium-surface";
 import { useIsNativeApp } from "@/lib/native";
+import { useEffect, useState } from "react";
+import { cardHref } from "@/lib/card-url";
+import { cardDisplayName } from "@/lib/card-name";
+import { COUNTRIES, type Country } from "@/lib/country";
+import { formatMoney } from "@/lib/format";
+import type { CardTileData } from "@/components/CardTile";
 import type { PlanLevel } from "@/lib/plans";
 
 export interface PlanState {
@@ -25,6 +31,20 @@ export interface MemberInfo {
   canUpgradeGold: boolean;
   canSwitchAnnual: boolean;
   canManage: boolean;
+  /** Gold to Silver on the same subscription. */
+  canGoSilver: boolean;
+  /** Renewal is off, and can be turned back on here. */
+  ending: boolean;
+  canKeep: boolean;
+  /** Paid up to (ISO). */
+  until: string | null;
+  source: "pass" | "lifetime" | "subscription" | null;
+  who: string | null;
+}
+/** The member's own watches, nearest to their price first. */
+export interface MyWatches {
+  total: number;
+  items: { key: string; name: string; href: string | null; price: string | null; note: string | null; hit: boolean }[];
 }
 
 export function usePlan(): PlanState {
@@ -99,19 +119,59 @@ export async function buyPass(kind: string, state: PlanState): Promise<string | 
 
 /** Silver to Gold on the same subscription. */
 export async function upgradeToGold(): Promise<string | null> {
-  const d = await post("/api/premium/upgrade", { to: "gold" });
-  if (d.error) return d.error;
-  invalidateMe();
-  location.reload();
-  return null;
+  return changePlan("/api/premium/upgrade", { to: "gold" });
 }
 export async function switchToAnnual(): Promise<string | null> {
-  const d = await post("/api/premium/switch-to-annual", {});
-  if (d.error) return d.error;
-  invalidateMe();
-  location.reload();
-  return null;
+  return changePlan("/api/premium/switch-to-annual", {});
 }
 export async function openBilling(): Promise<string | null> {
   return follow(await post("/api/premium/portal", {}));
+}
+
+async function changePlan(url: string, body: unknown): Promise<string | null> {
+  const d = await post(url, body);
+  if (d.error) return d.error;
+  invalidateMe();
+  location.reload();
+  return null;
+}
+/** Gold to Silver on the same subscription: the unused part comes off the next bill. */
+export const downgradeToSilver = () => changePlan("/api/premium/downgrade", { to: "silver" });
+/** Turn renewal back on. Nothing is charged now. */
+export const keepPlan = () => changePlan("/api/premium/resume", {});
+
+type WatchItem = { id: string; market: string; lastPriceCents: number | null; targetCents: number | null; card: CardTileData };
+/** The member's own cards, the ones at their price first. Null until the list has arrived. */
+export function useMyWatches(): MyWatches | null {
+  const [mine, setMine] = useState<MyWatches | null>(null);
+  useEffect(() => {
+    let live = true;
+    fetch("/api/alerts/watchlist", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { items?: WatchItem[] } | null) => {
+        if (!live || !d?.items) return;
+        const rows = d.items.map((w) => {
+          const cur = COUNTRIES[w.market as Country]?.currency;
+          const price = w.lastPriceCents;
+          const money = (c: number) => formatMoney(c, cur);
+          const hit = !!price && !!w.targetCents && price <= w.targetCents;
+          const gap = hit ? -1 : price && w.targetCents ? price / w.targetCents - 1 : Infinity;
+          return {
+            gap,
+            row: { key: w.id, name: cardDisplayName(w.card.name, w.card), href: cardHref(w.card), price: price ? money(price) : null, note: hit ? "At your price" : w.targetCents ? `Your price ${money(w.targetCents)}` : price ? null : "Sold out", hit },
+          };
+        });
+        setMine({ total: rows.length, items: rows.sort((a, b) => a.gap - b.gap).map((x) => x.row) });
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
+  return mine;
+}
+export async function signOut(): Promise<void> {
+  await post("/api/auth/logout", {});
+  invalidateMe();
+  location.reload();
 }
