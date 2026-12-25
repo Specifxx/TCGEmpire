@@ -30419,3 +30419,14 @@ the January 2027 core update had not started when they shipped (it is preannounc
   noindex on Rift before then. Long titles and descriptions stay as they are (no mass retitle).
 
 `tests/seo-freeze-held-2026-12-25.test.ts` pins both fixes.
+
+## 2026-12-25: The leak audit answers its own analytics requests
+
+The weekly affiliate leak audit (2026-12-19 entry) hid `navigator.webdriver` so Vercel Web Analytics would fire, and let every
+non-navigation request through, so its ~40 test clicks and ~19 page views per site landed in the real stats: the Empire weekly of
+21 Dec shows 80-120 buy clicks on sites with 19-59 visitors (Rip the Box 112 on 19, FigureCompare 81 on 27, TCG Release Dates 82
+on 59). The 19 and 20 Dec runs (manual and the first Sunday run) are in that week. Now every browser context fulfils analytics
+requests locally with a 204 (`muteAnalytics`: Vercel insights and speed insights, GA collect, Plausible, our `/api/click`-style
+and `/api/*-view` beacons): the click test still sees the request, so it still proves a click fires, but nothing reaches a site.
+Checked against a local server: 2/2 clicks tracked, 0 analytics hits received. Server-side `/go` hops (plain fetch, no
+analytics) are unchanged.

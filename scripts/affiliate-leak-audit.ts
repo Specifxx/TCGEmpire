@@ -70,6 +70,12 @@ const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 const GO = /^\/(?:[a-z]{2}\/)?(go|out|api\/go|api\/out|l|r)(\/|$)/;
 const SKIP_SEG = /^(about|terms|privacy|contact|login|signin|sign-in|account|admin|api|our-sites|premium|disclosure|methodology|cookies|feedback|advertise|creators|press|careers|_next|cdn-cgi|auth|me|profile|settings|watching|dashboard|alerts)$/i;
 const TRACK = /\/_vercel\/insights\/event|\/api\/(click|clicks|track|event|events|buy|out-click|beacon|analytics)|google-analytics\.com\/(g\/)?collect|\/g\/collect|plausible\.io\/api\/event|\/api\/v\d\/click/i;
+// Every analytics request the audit's pages make is answered here and never reaches the site's stats (Lena's A42, 25 Dec:
+// the 19-20 Dec runs counted ~80-120 test clicks per site as real buy clicks). The click test still SEES the request.
+const ANALYTICS = /\/_vercel\/(insights|speed-insights)\/|google-analytics\.com\/(g\/)?collect|googletagmanager\.com\/.*collect|\/g\/collect|plausible\.io\/api\/event|\/api\/(click|clicks|track|event|events|buy|out-click|beacon|analytics)(\/|\?|$)|\/api\/[a-z-]+-view(\/|\?|$)|\/api\/v\d\/click/i;
+async function muteAnalytics(ctx: BrowserContext) {
+  await ctx.route((u) => ANALYTICS.test(u.toString()) || TRACK.test(u.toString()), (route) => route.fulfill({ status: 204, body: "" }));
+}
 const QUICK = /quick ?view|quick ?look|compare prices|see prices|view prices/i;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -243,7 +249,7 @@ async function clickTest(page: Page, origin: URL, res: SiteResult, url: string) 
   await page.route("**/*", (route) => {
     const r = route.request();
     if (r.isNavigationRequest() && r.frame() === page.mainFrame()) return route.abort();
-    return route.continue();
+    return route.fallback(); // on to the context's analytics mute
   });
   await page.evaluate("window.__audit = true");
   for (const h of candidates) {
@@ -358,6 +364,7 @@ async function auditSite(browser: Browser, entry: string): Promise<SiteResult> {
     // US first: the full page list, quick views and the click test.
     const us = await browser.newContext({ userAgent: UA, locale: MARKETS[0]!.locale, timezoneId: MARKETS[0]!.tz, viewport: { width: 1440, height: 1000 } });
     contexts.push(us);
+    await muteAnalytics(us);
     await us.addInitScript(INIT);
     const page = await us.newPage();
     if (!(await open(page, entry))) throw new Error(`home page did not load`);
@@ -398,6 +405,7 @@ async function auditSite(browser: Browser, entry: string): Promise<SiteResult> {
     for (const m of MARKETS.slice(1)) {
       const ctx = await browser.newContext({ userAgent: UA, locale: m.locale, timezoneId: m.tz, viewport: { width: 1440, height: 1000 }, extraHTTPHeaders: { "accept-language": `${m.locale},en;q=0.8` } });
       contexts.push(ctx);
+      await muteAnalytics(ctx);
       await ctx.addInitScript(INIT);
       const p = await ctx.newPage();
       let read = false;
