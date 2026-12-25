@@ -4433,14 +4433,13 @@ Every official Radiance reveal lands in [our live tracker](/blog/riftbound-radia
 
 Radiance releases **23 October 2026**.`,
   },
-  // ── Per-mechanic deep dives for the Radiance leak above, targeting "riftbound
+  // ── Per-mechanic deep dives for Radiance, targeting "riftbound
   // deploy" / "riftbound showoff" / "riftbound disarm" query intent the same way
   // riftbound-empower-explained etc. target "riftbound empower" (see
   // docs/seo-keyword-map.md's mechanic-intent query table). Category "guide" for
-  // the same reason those three are guides — but UNLIKE them, every section here
-  // stays hedged ("as leaked", "reportedly") because none of this is verified.
-  // Deliberately NOT added to keywords.ts — see the comment on the leak roundup
-  // above for why that file's bar can't be cleared for an unreleased set.
+  // the same reason those three are guides. Rewritten 2026-12-25 from Riot's
+  // Radiance core rules (in effect 16 October 2026) and the printed card text:
+  // until then the bodies still said "not confirmed by Riot" two months after release.
   {
     slug: "riftbound-deploy-explained",
     category: "guide",
@@ -4458,100 +4457,149 @@ Radiance releases **23 October 2026**.`,
       "Deploy gear is played to a battlefield, not a unit, and is killed when an opponent holds that battlefield. The rules, Deploy vs Equip, every card priced.",
     author: "RiftCompare",
     date: "2026-09-08",
-    updated: "2026-11-27",
-    readMins: 5,
-    tags: ["radiance", "mechanics", "deploy", "leak", "spoilers", "guide"],
+    updated: "2026-12-25",
+    readMins: 7,
+    tags: ["radiance", "mechanics", "deploy", "guide"],
     hero: {
       src: "/blog/riftbound-deploy-explained.png",
-      alt: "Riftbound Deploy — a Radiance Gear keyword, first leaked at PAX West and now printed on Radiance cards",
+      alt: "Riftbound Deploy, a Radiance gear keyword",
     },
     summary: [
-      "**Official since Riot's 9 October patch notes.** The Radiance core rules define Deploy (in effect from 16 October); the details are in [our patch notes write-up](/blog/riftbound-radiance-patch-notes-errata).",
-      "**Deploy is a Gear keyword from Riftbound: Radiance**: the gear is played to a battlefield rather than your base or a unit.",
-      "**Lose the battlefield, lose the card**: when an opponent holds that battlefield, the gear is killed outright, not just switched off.",
-      "**It's the opposite risk profile from [Equip](/keywords/equip)**, which stays functional on its unit regardless of what's happening on the board.",
-      "**Confirmed in print, 29 September.** First seen in a photo of Riot's PAX West demo material ([the leak roundup](/blog/riftbound-radiance-spoilers)); now printed on Pillaged Armory and Dockside Lock-Up, two finished Radiance cards.",
+      "**Deploy puts gear on a battlefield**, not in your base or on a unit. It works there and stays there.",
+      "**It is killed when an opponent holds that battlefield.** Holding happens at the start of their turn, so you get a turn to win the battlefield back first.",
+      "**You can play it to any battlefield**: yours, uncontrolled, or one an opponent controls.",
+      "**Fourteen Radiance gear cards have Deploy**, plus the Bomb token that Ziggs makes. All of them are listed below, with live prices in the gallery.",
     ],
     faq: [
-      { q: "What is Deploy in Riftbound?", a: "Deploy is a gear keyword from Radiance. Deploy gear is played to a battlefield (friendly, uncontrolled or held by an enemy) instead of your base or a unit, and stays there unless it is destroyed. If an opponent holds a battlefield where you have Deploy gear, that gear is killed. It is in Riot's Radiance core rules, in effect from 16 October 2026." },
-      { q: "How does the Deploy mechanic work?", a: "Play the gear to a battlefield. It gives whatever benefit its own card text prints while it sits there (Pillaged Armory and Dockside Lock-Up each have their own). The printed reminder reads: \"Play this only to a battlefield. When an opponent holds here, kill this.\"" },
-      { q: "What happens if I lose the battlefield a Deploy gear is on?", a: "If an opponent holds that battlefield, the gear is killed: it goes to the trash like any killed permanent, not back to your hand." },
-      { q: "How is Deploy different from Equip?", a: "Equip attaches gear to a unit, and it stays with that unit whatever happens on the board. Deploy gear sits on a battlefield instead, and is killed when an opponent holds that battlefield, so it is a riskier trade for its benefit." },
-      { q: "Is Deploy confirmed by Riot?", a: "Yes. It was first reported from a fan photo of Riot's demo reference material at PAX West 2026, appeared on finished Radiance cards from Preview Season (25 September), and Riot's Radiance core rules patch notes of 9 October 2026 add it to the rules, in effect from 16 October." },
-      { q: "How is Deploy different from Showoff and Disarm?", a: "Deploy is a Gear keyword about holding a battlefield; Showoff is a modal reveal effect triggered on play; Disarm weakens an enemy unit's Might on attack. All three reportedly leaked together but don't appear designed to combo directly, unlike Vendetta's Empower/Flow/Burn." },
+      { q: "What is Deploy in Riftbound?", a: "Deploy is a gear keyword from Radiance. Gear with Deploy is played to a battlefield (yours, uncontrolled or an opponent's) and stays there. When an opponent holds that battlefield, the gear is killed. It has been in Riot's core rules since 16 October 2026." },
+      { q: "When exactly is Deploy gear killed?", a: "When an opponent holds the battlefield it is on. A player holds a battlefield they still control at the start of their own turn. An opponent taking the battlefield does not kill the gear at that moment, so you have your turn to win it back." },
+      { q: "Can I play Deploy gear to a battlefield my opponent controls?", a: "Yes. Riot's rules let you play it to any battlefield, including one an opponent controls. It is killed if they still control that battlefield when their next turn starts." },
+      { q: "How is Deploy different from Equip?", a: "Equip attaches gear to a unit, so the bonus moves with that unit. Deploy puts gear on a battlefield, so it stays put and helps the units that fight there, and it is killed when an opponent holds there." },
+      { q: "Can Deploy gear be moved?", a: "Only by effects that say so. Command: Attack moves a friendly gear with Deploy to another battlefield. Otherwise it stays where you played it." },
+      { q: "Which Riftbound cards have Deploy?", a: "Fourteen gear cards in Radiance: Banner of Conquest, Detonation Amplifier, Blossoming Dreamroot, Hunting Blind, Resource Extractor, Gravity Field, Pillaged Armory, Portable Portal, The Good Stuff, Bushwhack Trap, Concert Poster, Dockside Lock-Up, The Ball and Demacian Standard. The Bomb token has it too." },
     ],
     browseCta: {
-      href: "/blog/riftbound-radiance-spoilers",
-      label: "See the full Radiance mechanics leak →",
-      blurb: "Deploy, Showoff and Disarm together, with the source photo and where the three mechanics were first seen.",
+      href: "/browse?rules=%5BDeploy&rulesSet=RAD",
+      label: "Browse every Radiance card that mentions Deploy →",
+      blurb: "Every Deploy gear and the cards that work with it, with live prices across every store we track.",
     },
     embeds: [
       {
         title: "Radiance cards with Deploy",
-        note: "Official Radiance cards whose printed text carries Deploy. Fills in as reveals are imported.",
+        note: "Every Radiance card whose printed text mentions Deploy, alternate prints included. Tap one for its prices.",
         rulesContain: "[Deploy",
         rulesSet: "RAD",
-        take: 8,
+        take: 40,
       },
     ],
-    body: `*Status, 23 October 2026: official.* Riot's Radiance core rules patch notes, published on 9 October 2026 and in effect from 16 October, add Deploy to the rules: Deploy is a gear keyword. Deploy gear can be played to a battlefield that is friendly, uncontrolled or held by an enemy, and stays there unless it is destroyed (some effects can move it). If an opponent holds a battlefield where you have Deploy gear, that gear is killed. The rest of this page was written from the PAX West leak and is kept as the record of what was known then; where it says "reportedly" or "as leaked", the rules now settle it. Every change in the update is in [our patch notes write-up](/blog/riftbound-radiance-patch-notes-errata).
+    body: `**Deploy is a gear keyword from [Riftbound: Radiance](/sets/radiance).** Gear with Deploy is played to a battlefield instead of your base, works from there, and is killed when an opponent holds that battlefield. Riot added it to the core rules on 16 October 2026. The reminder text on the cards reads:
 
-*Status, 29 September 2026: confirmed in print.* Deploy is on two finished Radiance cards, [Pillaged Armory](/card/pillaged-armory-rad-073-167) and [Dockside Lock-Up](/card/dockside-lock-up-rad-136-167), and both are Gear, as the leak said. The printed reminder text — *"Play this only to a battlefield. When an opponent holds here, kill this."* — is the leaked rule in fewer words. What the leak left vague, the benefit, turns out to be each card's own text: Pillaged Armory buffs a friendly unit when played and whenever you conquer there, and Dockside Lock-Up banishes a unit and, once you hold, brings it back for free. The gallery below shows both, the card-by-card read is in [Radiance Preview Season, week one](/blog/riftbound-radiance-spoilers), and the rest of this page is the analysis as written before the cards existed.*
-
-**Deploy is one of three new mechanics reportedly leaked from Riftbound: Radiance** ahead of the set's **[23 October 2026 release](/blog/riftbound-radiance-what-we-know)** — photographed on a physical rules-reference card at Riot's own PAX West demo table and shared publicly by Riftbound content creator AskJoshy. It has **not** been confirmed by Riot. Here's exactly what leaked, how the mechanic reportedly works, and what would need to happen before we'd treat any of it as settled.
-
-> "Play this gear only to a battlefield and it will grant benefits while there. When an opponent holds that battlefield, kill this gear."
+> "Play this only to a battlefield. When an opponent holds here, kill this."
 
 ## How Deploy works
 
-1. **Play the Gear to a battlefield**, not to your base or a unit — Deploy appears to be a location-bound Gear keyword rather than a unit attachment.
-2. **It grants a benefit while you hold that battlefield.** The leaked text doesn't specify what kind of benefit — a stat boost, an ongoing effect, or something else entirely could all fit "grant benefits."
-3. **Lose the battlefield, lose the card.** If an opponent takes control of the battlefield the Gear is deployed to, the card is killed outright — not just deactivated.
-
-That third step is the part worth sitting with. Most of Riftbound's existing Gear interacts with a unit via **[Equip](/keywords/equip)**, which stays attached and functional regardless of what's happening on the board around it. Deploy, as leaked, ties the card's *survival* to board state — a meaningfully riskier trade for whatever benefit it grants.
+1. **Play it to any battlefield.** It can be one you control, one nobody controls, or one an opponent controls.
+2. **It stays there and works there.** Most Deploy cards say "here", which means that battlefield only. The gear does not follow your units when they move.
+3. **It is killed when an opponent holds that battlefield.** Riot's rules say all your Deploy gear there goes at that point.
 
 [[embed:0]]
 
-## What kind of benefit might Deploy actually grant?
+## Conquered is not the same as held
 
-The leaked wording — "it will grant benefits while there" — is left deliberately vague, and it's worth being honest about how little that actually tells us. Riftbound's existing Gear generally does one of a few things once attached: raise a stat, grant a keyword the unit wouldn't otherwise have, or provide a one-time or repeatable triggered effect. Nothing in the Deploy leak rules any of those out, and nothing points specifically toward one over the others either. What the wording does confirm is that whatever the benefit is, it's tied to the *location* rather than to a unit standing on it — a structural detail, not a power-level one. Until an actual Deploy card surfaces with real stats and real wording, "some kind of ongoing bonus, size and shape unknown" is the most honest read available.
+This is the part people miss. A player **conquers** a battlefield when they take it, and **holds** it when they still control it at the start of their own turn. Deploy cares about the hold.
 
-## A hypothetical turn, to make the risk concrete
+So if your opponent takes the battlefield on their turn, your gear is not killed at that moment. You get your own turn to win the battlefield back. If you do, the gear survives. If they still control it when their next turn starts, they hold it and the gear is killed.
 
-Picture a simplified sequence, purely to illustrate the mechanic rather than to describe any real card: you play a Deploy Gear to a battlefield you currently control, and for as long as you hold it, the Gear does something useful. Your opponent then commits units to contest that same battlefield — under Riftbound's existing rules, battlefields change hands through combat, the same fight **[Hunt](/keywords/hunt)** already rewards winning. If your opponent takes the battlefield, the Deploy Gear doesn't just go quiet; per the leaked wording it's killed outright, and you're down a whole card with nothing to show for it. That's the entire risk profile in one sequence: Deploy asks you to defend a piece of ground you've already invested a card into, with a real card-disadvantage penalty if you can't hold it.
+It also means you can play Deploy gear to a battlefield your opponent controls, but it only lasts if you deal with that battlefield before their next turn begins.
 
-## Deploy vs Equip: gear tied to a place, not a unit
+## Every Deploy gear in Radiance
 
-**[Equip](/keywords/equip)** attaches a Gear card to a *unit* you control, and it stays there — the card cares about the unit, not the battlefield the unit happens to be standing on. Deploy, as leaked, reverses that: the Gear cares about the *battlefield*, not any specific unit, and it's vulnerable to something Equip never has to worry about — losing that one location. If the leak holds up, Deploy and Equip will likely coexist as two different flavours of "gear investment" rather than one replacing the other: Equip for a stable, unit-bound bonus, Deploy for a higher-risk, higher-reward battlefield commitment.
+| Card | Energy | What it does |
+| --- | --- | --- |
+| [Banner of Conquest](/card/banner-of-conquest-rad-002-167) | 1 | Friendly units here have Assault |
+| [Detonation Amplifier](/card/detonation-amplifier-rad-017-167) | 4 | You may kill another friendly unit or gear to draw 1; friendly Deathknell effects here trigger one extra time |
+| [Blossoming Dreamroot](/card/blossoming-dreamroot-rad-024-167) | 2 | Draw 1 when you win a combat here |
+| [Hunting Blind](/card/hunting-blind-rad-044-167) | 4 | You may move an enemy unit here; friendly units here have Shield 2 |
+| [Resource Extractor](/card/resource-extractor-rad-052-167) | 1 | Makes an exhausted Gold token at the end of your turn if you control the battlefield |
+| [Gravity Field](/card/gravity-field-rad-062-167) | 5 | Opponents must pay to move units here; draw 1 when it dies |
+| [Pillaged Armory](/card/pillaged-armory-rad-073-167) | 1 | Buffs a friendly unit when you play it or conquer here |
+| [Portable Portal](/card/portable-portal-rad-087-167) | 2 | You may pay to ready a unit here; friendly units here have Ganking |
+| [The Good Stuff](/card/the-good-stuff-rad-106-167) | 3 | Discard 1, then draw 3; returns to your hand when you hold here |
+| [Bushwhack Trap](/card/bushwhack-trap-rad-108-167) | 1 | Whoever on your side controls the battlefield may hide one extra card here |
+| [Concert Poster](/card/concert-poster-rad-116-167) | 1 | When you play it or conquer here, you may pay 1 to make a Recruit in your base |
+| [Dockside Lock-Up](/card/dockside-lock-up-rad-136-167) | 6 | Banishes a unit here; when you hold here, kill this to play that card free |
+| [The Ball](/card/the-ball-rad-146-167) | 5 | Draw 1, or deal 2 to enemy units here, when you play or move it |
+| [Demacian Standard](/card/demacian-standard-rad-156-167) | 2 | Gives an attacking unit here +2 Might; may return to your hand when you hold here |
 
-## How Deploy interacts with Riftbound's three-battlefield structure
+There is a fifteenth: the **Bomb** token. It has Deploy, and when it dies it deals 2 to an enemy there and kills your other Bombs there. [Ziggs, Hexplosives Expert](/card/ziggs-hexplosives-expert-rad-141-167), [Ziggs, Short-Fused](/card/ziggs-short-fused-rad-023-167), [Ziggs, Explosive](/card/ziggs-explosive-rad-112-167), [Amateur Demolitionist](/card/amateur-demolitionist-rad-001-167) and [Satchel Charge](/card/satchel-charge-rad-096-167) all make them.
 
-A Riftbound game is played across **[three Battlefields](/guides/how-a-riftbound-deck-is-built)**, and control of each one shifts over the course of a match rather than being settled once at the start. That structure changes what "commit a Deploy Gear to a battlefield" actually means in practice: you're not choosing a location in a vacuum, you're choosing which of three ongoing fights to stake a whole card's worth of risk on. A battlefield you're already winning is a much safer target for a Deploy Gear than one that's actively contested, since the risk of losing the card outright tracks directly with how likely you are to lose that specific fight. If the leak holds up, reading the board's three battlefields correctly before committing a Deploy Gear will likely matter as much as anything printed on the card itself.
+## A turn-by-turn example
 
-## Building around Deploy
+Say you play [Pillaged Armory](/card/pillaged-armory-rad-073-167) to a battlefield nobody controls, then move a unit in and conquer it.
 
-Riftbound already has two keywords built around battlefield control that a Deploy card would naturally want to pair with:
+1. **You play the gear.** It buffs a friendly unit straight away.
+2. **You conquer.** Pillaged Armory also works when you conquer here, so you may get a second buff in the same turn. A unit can only have one buff, so give it to a different unit.
+3. **Your opponent attacks on their turn and takes the battlefield.** The gear stays where it is. It has not been held yet.
+4. **Your next turn.** This is your window. Win the battlefield back and the gear is safe.
+5. **If you do not,** your opponent still controls it when their turn starts. They hold it, and the gear is killed.
 
-- **[Hunt](/keywords/hunt)** grants XP for conquering or holding a battlefield — exactly the state a Deploy card needs to survive, so a Hunt unit defending the same battlefield as a Deploy Gear turns one board position into two payoffs at once.
-- **[Ganking](/keywords/ganking)** lets a unit move directly from one battlefield to another — useful for reinforcing a battlefield that's about to fall out of your control before the Deploy Gear on it gets killed.
+The order in step 1 matters. Played before you conquer, Pillaged Armory and [Concert Poster](/card/concert-poster-rad-116-167) work twice in one turn. Played afterwards, they work once.
 
-None of this is a confirmed archetype — it's a reasonable read of how Deploy would interact with mechanics that already exist, clearly labelled as such. That defensive angle likely matters more for Deploy than it does for a typical Gear card, precisely because Deploy's downside — losing the whole card outright — is so much steeper than an ordinary Gear's downside of simply sitting unused for a turn. A deck built around Deploy will probably want to treat "defend this specific battlefield" as a real strategic priority, closer to how a control deck protects a key removal spell than how an aggro deck plays out a stat stick and moves on. None of that changes if Deploy's actual benefit turns out to be small — a modest bonus tied to a battlefield you can't reliably hold is still a worse trade than the same bonus attached to a unit that survives regardless of who's winning the board. It also means Deploy is unlikely to be a card you play reflexively the moment it's drawn; reading the board first, then deciding whether any battlefield is safe enough to justify the risk, is closer to how the leaked wording suggests this card wants to be played.
+## Which Deploy gear is worth playing where
 
-## Why a single keyword leaks before a full spoiler season
+**On a battlefield you expect to keep.** These pay you for holding or for staying in control, so they want a battlefield with your best defenders on it:
 
-Full-set spoiler seasons — every card in a set revealed on a schedule — are how Riftbound has confirmed mechanics for each of its previous releases. A leak like this one sits ahead of that process entirely: it's a photograph of internal-facing reference material rather than a scheduled reveal, which is why real, quotable wording can surface months before a set goes through its own proper preview cycle. That gap between "photographed once at a convention" and "spoiled on schedule with card art and Core Rules-verified wording" is exactly the gap this page is being careful to flag throughout.
+- [The Good Stuff](/card/the-good-stuff-rad-106-167) goes back to your hand each time you hold, so you can pay for it again and draw again.
+- [Resource Extractor](/card/resource-extractor-rad-052-167) makes a Gold token at the end of each of your turns while you control the battlefield. It costs 1.
+- [Dockside Lock-Up](/card/dockside-lock-up-rad-136-167) needs you to hold there to play the banished card. If your opponent holds first, the gear is killed and you lose that chance.
+- [Demacian Standard](/card/demacian-standard-rad-156-167) can go back to your hand when you hold, so you can move it to the next fight.
 
-## How Deploy went from leak to rules
+**On a battlefield you are fighting over.** These change the combat itself:
 
-All three of the tests below have now been met, the last by Riot's 9 October patch notes. As written before Preview Season: Three things would move Deploy from "leaked" to "confirmed" in our own coverage: an official Riot channel — a dev blog, a verified social post, or a proper spoiler-season card reveal — showing the keyword; a physical or digital card image with Deploy printed on it in final form; or wording that can be checked against an updated Core Rules PDF, the same bar **[Empower](/keywords/empower)**, **[Flow](/keywords/flow)** and **[Burn](/keywords/burn)** eventually cleared for Vendetta. Any one of those would be enough. A second demo-table photo, even from a different convention, would not — it would still be the same category of unofficial sighting this article is already treating carefully.
+- [Banner of Conquest](/card/banner-of-conquest-rad-002-167) gives every friendly attacker there +1 Might. It is worth more with three attackers than with one.
+- [Hunting Blind](/card/hunting-blind-rad-044-167) gives your units there Shield 2, so it helps when you defend. It can also pull an enemy unit in when you play it.
+- [Blossoming Dreamroot](/card/blossoming-dreamroot-rad-024-167) draws a card when you win a combat there. The card does not say you have to be the attacker.
+- [Portable Portal](/card/portable-portal-rad-087-167) lets your units leave for another battlefield without going home first.
 
-## How Deploy compares to Showoff and Disarm
+**On a battlefield you may lose.** Two of them give you something as they go:
 
-Deploy is one of three mechanics in the same leak. **[Showoff](/guides/riftbound-showoff-explained)** is a modal reveal effect triggered as you play a card; **[Disarm](/guides/riftbound-disarm-explained)** weakens an enemy unit's Might when the Disarm unit attacks. Unlike Deploy's battlefield-control angle, neither of the other two cares about board position at all, which is part of why the three don't appear designed to combo directly with each other the way Vendetta's Empower, Flow and Burn were — see the **[full leak roundup](/blog/riftbound-radiance-spoilers)** for the source photo and all three side by side.
+- [Gravity Field](/card/gravity-field-rad-062-167) draws a card when it dies, including when an opponent holds.
+- A **Bomb** deals 2 to an enemy there when it dies. An opponent holding the battlefield kills the Bomb, so the hold itself sets it off. Several Bombs in one place go off together, because each one that dies kills the others there.
 
-## Is Deploy officially confirmed?
+## Mistakes to avoid
 
-Yes. Riot's Radiance core rules patch notes (9 October 2026, in effect from 16 October) define it; see [our patch notes write-up](/blog/riftbound-radiance-patch-notes-errata). Before that it was confirmed in print. When this page was written, Deploy was known only from a fan photo of Riot's own demo reference material at PAX West. Since Preview Season opened on 25 September it has appeared on finished Radiance cards, [Pillaged Armory](/card/pillaged-armory-rad-073-167) and [Dockside Lock-Up](/card/dockside-lock-up-rad-136-167), which is the evidence this page said it was waiting for: an official card image with the keyword printed on it. There is still nothing to buy until Radiance's Pre-Rift events on 16–22 October and release on 23 October; until then the trackable prices are **[Radiance's sealed pre-orders](/radiance-preorders)**, and each card page above gets live prices as stores list it.`,
+- **Trying to play it to your base.** Deploy gear can only be played to a battlefield.
+- **Expecting it to follow a unit.** Move your unit away and it loses the bonus.
+- **Taking it off the board when the battlefield changes hands.** Wait for the hold.
+- **Playing it in the middle of a fight.** Deploy does not change when you can play gear. You need Jarvan IV, Martial Paragon, or another effect that gives it Action, to play it in a showdown.
+
+## Cards that work with Deploy gear
+
+- **[Jarvan IV, Exemplar of Demacia](/card/jarvan-iv-exemplar-of-demacia-rad-155-167)** is the Legend built on it. When you play Deploy gear, you may exhaust him and pay to move a friendly unit to that battlefield.
+- **[Jarvan IV, Martial Paragon](/card/jarvan-iv-martial-paragon-rad-091-167)** gives your Deploy gear Action, so you can play it in a showdown.
+- **[Command: Attack](/card/command-attack-rad-033-167)** can move your Deploy gear to another battlefield. It is a way to save gear before an opponent holds.
+- **[Overloaded Traveler](/card/overloaded-traveler-rad-072-167)** has +1 Might while friendly Deploy gear is at its battlefield.
+
+## Deploy vs Equip
+
+**[Equip](/keywords/equip)** attaches gear to a unit, so the bonus goes where that unit goes. Deploy puts gear on a battlefield, so the bonus stays put and helps whichever of your units fight there. Deploy gear also has a clear way to lose it: an opponent holding the battlefield.
+
+## Orianna and Deploy gear
+
+[Orianna, Lady of Clockwork](/card/orianna-lady-of-clockwork-rad-145-167) can turn a friendly gear into a unit, and Riot has ruled on what happens with Deploy gear:
+
+- If the gear is at a battlefield you do not control, becoming a unit there contests it, and a combat or showdown follows.
+- If Deploy gear ends up in your base, it stays in your base. Text that needs "here" to be a battlefield will generally do nothing from there.
+
+## Buying Deploy cards
+
+Five are Common: Banner of Conquest, Blossoming Dreamroot, Resource Extractor, Pillaged Armory and Concert Poster. The Good Stuff is Uncommon. Detonation Amplifier, Gravity Field, Portable Portal and Bushwhack Trap are Rare. Hunting Blind, Dockside Lock-Up, The Ball and Demacian Standard are Epic. For a Common, postage often costs more than the card, so buy your Commons from one store in one order. The gallery above has today's price for each, and each card's page lists every store we track.
+
+## Radiance's other new keywords
+
+**[Disarm](/guides/riftbound-disarm-explained)** lowers an enemy unit's Might when your unit attacks. **[Show Off](/guides/riftbound-showoff-explained)** improves a card if you can reveal, or already have, a matching one.
+
+*Sources: Riot's [Radiance core rules patch notes](https://playriftbound.com/en-us/news/announcements/core-rules-radiance-patch-notes-effective-october-16-2026), in effect from 16 October 2026, and the printed cards. Every other change in that update is in [our patch notes write-up](/blog/riftbound-radiance-patch-notes-errata).*`,
   },
   {
     slug: "riftbound-showoff-explained",
@@ -4559,100 +4607,166 @@ Yes. Riot's Radiance core rules patch notes (9 October 2026, in effect from 16 O
     title: "Riftbound Show Off Explained: Official Rules",
     seoTitle: "Riftbound Show Off Explained: Official Rules + Cards",
     excerpt:
-      "Riftbound Show Off, now official: reveal or pick a card and lock it in, how it differs from Vision, and every Show Off card with live prices.",
+      "Show Off: as you play the card, reveal a matching card from hand or pick a friendly one in play to improve its effect. The rules and every card priced.",
     author: "RiftCompare",
     date: "2026-09-08",
-    updated: "2026-10-23",
-    readMins: 5,
-    tags: ["radiance", "mechanics", "showoff", "leak", "spoilers", "guide"],
+    updated: "2026-12-25",
+    readMins: 7,
+    tags: ["radiance", "mechanics", "showoff", "guide"],
     hero: {
       src: "/blog/riftbound-showoff-explained.png",
-      alt: "Riftbound Show Off — a Radiance reveal mechanic, first leaked as Showoff at PAX West and now printed on Radiance cards",
+      alt: "Riftbound Show Off, a Radiance reveal keyword",
     },
     summary: [
-      "**Official since Riot's 9 October patch notes.** The Radiance core rules define Show Off (in effect from 16 October); the details are in [our patch notes write-up](/blog/riftbound-radiance-patch-notes-errata).",
-      "**Showoff is a leaked, modal reveal effect from Riftbound: Radiance** — reveal a card from hand, or point at a qualifying friendly card, and the payoff scales with what you showed.",
-      "**It's different from [Vision](/keywords/vision)**, Riftbound's existing reveal mechanic: Vision looks at the top of your own deck, while Showoff reportedly checks your hand or board instead.",
-      "**The criteria are printed after the keyword.** Primordial Roar shows off *a unit*; Rousing Display shows off *a card with Energy cost 7 or more*. Each card sets its own.",
-      "**Confirmed in print, 29 September.** First seen in a photo of Riot's PAX West demo material ([the leak roundup](/blog/riftbound-radiance-spoilers)); now printed on Primordial Roar and Rousing Display, two finished Radiance cards.",
+      "**Show Off improves a card if you have a match.** As you play it, reveal a matching card from your hand or pick a matching friendly card in play.",
+      "**You keep the card you showed.** Showing it does not discard, spend or play it.",
+      "**What it reads is locked in.** Primordial Roar deals damage equal to the Might the unit had when you showed it.",
+      "**Six Radiance cards have it**, each with its own condition. All are listed below with live prices in the gallery.",
     ],
     faq: [
-      { q: "What is Show Off in Riftbound?", a: "Show Off is a Radiance keyword. As you play the card, you reveal a matching card from your hand, or pick a friendly card or token on the board that meets the card's condition, and whatever the card reads from the shown-off object is locked in when you show it. It is in Riot's Radiance core rules, in effect from 16 October 2026." },
-      { q: "How does the Show Off mechanic work?", a: "Each Show Off card prints its own condition, such as 'Show Off a unit'. When you play it, reveal a card from hand or choose a friendly card in play that meets that condition; the effect then uses what you showed, fixed at that moment." },
-      { q: "What does 'meets the listed criteria' mean for Showoff?", a: "Each card prints its own criteria straight after the keyword. On Primordial Roar it is 'Show Off a unit'; on Rousing Display it is 'Show Off a card with Energy cost 7 or more'. You meet it by revealing a matching card from your hand or picking a matching friendly card on the board." },
-      { q: "How is Showoff different from Vision?", a: "Vision triggers a Predict, looking at the top card of your own Main Deck. Showoff, as leaked, instead looks at a card you already have — in hand or already in play — rather than the top of your deck." },
-      { q: "Is Showoff confirmed by Riot?", a: "Yes. It was first reported from a fan photo of Riot's demo reference material at PAX West 2026, appeared on finished Radiance cards from Preview Season (25 September), and Riot's Radiance core rules patch notes of 9 October 2026 add it to the rules, in effect from 16 October." },
-      { q: "How is Showoff different from Deploy and Disarm?", a: "Showoff is a modal reveal effect triggered on play; Deploy is a Gear keyword tied to holding a battlefield; Disarm weakens an enemy unit's Might on attack. All three reportedly leaked together but don't appear designed to combo directly." },
+      { q: "What is Show Off in Riftbound?", a: "Show Off is a Radiance keyword. As you play the card, you may reveal a matching card from your hand or pick a matching friendly card in play. If you do, the card you are playing gets better. It has been in Riot's core rules since 16 October 2026." },
+      { q: "Do I lose the card I show off?", a: "No. A card revealed from your hand stays in your hand, and a card picked on the board stays where it is." },
+      { q: "What happens if the shown unit changes before the spell resolves?", a: "Nothing changes for the spell. Anything it reads from the shown card is locked in when you show it, so Primordial Roar deals the same damage even if that unit's Might changes or it leaves play (rule 832.1.d.1)." },
+      { q: "Is Show Off optional?", a: "Yes, the cards say you may. You can play the card without showing anything, but you miss the improved part of its effect." },
+      { q: "How is Show Off different from Vision?", a: "Vision looks at the top of your Main Deck to improve your next draw. Show Off uses a card you already have, in your hand or in play, to improve the card you are playing now." },
+      { q: "Which Riftbound cards have Show Off?", a: "Six in Radiance: Battle Preparations, Gutter Guardian, Incorrigible Construct, Primordial Roar, Rousing Display and The Empyrean." },
     ],
     browseCta: {
-      href: "/blog/riftbound-radiance-spoilers",
-      label: "See the full Radiance mechanics leak →",
-      blurb: "Deploy, Showoff and Disarm together, with the source photo and where the three mechanics were first seen.",
+      href: "/browse?rules=%5BShow%20Off&rulesSet=RAD",
+      label: "Browse every Show Off card →",
+      blurb: "Every Radiance card with Show Off, with live prices across every store we track.",
     },
     embeds: [
       {
         title: "Radiance cards with Show Off",
-        note: "Official Radiance cards whose printed text carries Showoff. Fills in as reveals are imported.",
+        note: "Every Radiance card whose printed text has Show Off, promos included. Tap one for its prices.",
         rulesContain: "[Show Off",
         rulesSet: "RAD",
-        take: 8,
+        take: 12,
       },
     ],
-    body: `*Status, 23 October 2026: official.* Riot's Radiance core rules patch notes, published on 9 October 2026 and in effect from 16 October, add Show Off to the rules: Show Off has you reveal a matching card from your hand, or pick a friendly card or token on the board that meets the condition, and whatever the card reads from the shown-off object is locked in when you show it. The rest of this page was written from the PAX West leak and is kept as the record of what was known then; where it says "reportedly" or "as leaked", the rules now settle it. Every change in the update is in [our patch notes write-up](/blog/riftbound-radiance-patch-notes-errata).
+    body: `**Show Off is a keyword from [Riftbound: Radiance](/sets/radiance) that rewards you for already having the right card.** As you play a card with Show Off, you may reveal a matching card from your hand or pick a matching friendly card on the board. If you do, the card you are playing gets better. Riot added it to the core rules on 16 October 2026. On Primordial Roar the reminder text reads:
 
-*Status, 29 September 2026: confirmed in print, as **Show Off** — two words.* It is on two finished Radiance spells, [Primordial Roar](/card/primordial-roar-rad-082-167) and [Rousing Display](/card/rousing-display-rad-127-167). The reminder text reads *"As you play this, you may reveal a unit from your hand or pick a friendly unit"*, and the "listed criteria" this page could only guess at are printed straight after the keyword: Primordial Roar shows off *a unit* and deals damage equal to its Might; Rousing Display shows off *a card with Energy cost 7 or more* and doubles its Recruit tokens from two to four. The gallery below shows both, the card-by-card read is in [Radiance Preview Season, week one](/blog/riftbound-radiance-spoilers), and the rest of this page is the analysis as written before the cards existed.*
+> "As you play this, you may reveal a unit from hand or pick a friendly unit."
 
-**Showoff is one of three new mechanics reportedly leaked from Riftbound: Radiance** ahead of the set's **[23 October 2026 release](/blog/riftbound-radiance-what-we-know)** — photographed on a physical rules-reference card at Riot's own PAX West demo table and shared publicly by Riftbound content creator AskJoshy. It has **not** been confirmed by Riot. Here's exactly what leaked, how the mechanic reportedly works, and what's still missing before it can be judged properly.
+## How Show Off works
 
-> "As you play this, you may reveal a card from hand or choose a friendly card that meets the listed criteria. The card's effect will change based on what is shown off."
-
-## How Showoff works
-
-1. **Play the card.** Showoff triggers as part of playing it, not later.
-2. **Choose one of two options**: reveal a card from your hand, or point at a friendly card already in play — either way, the chosen card has to meet whatever criteria is printed on the Showoff card itself.
-3. **The effect changes based on what you showed.** This is a modal, scaling bonus rather than one fixed outcome — the leak's own wording ("the card's effect will change") rules out a flat, single-mode effect.
+1. **Read what the card asks for.** The condition is printed straight after the keyword: a unit, a gear, a Mech, a card with Hidden, and so on.
+2. **As you play it, show something that matches.** Reveal it from your hand, or pick a friendly one already in play.
+3. **You keep what you showed.** Showing a card does not spend it, discard it or play it.
+4. **It is optional.** Without a match you can still play the card, but you miss the improved part.
 
 [[embed:0]]
 
-## Showoff vs Vision: two different kinds of "look and get value"
+## What you show is locked in
 
-**[Vision](/keywords/vision)** resolves by triggering a Predict — looking at the top card of your own Main Deck and choosing whether to keep it or recycle it. That's a card-selection tool: it helps you dodge a card you don't want to draw next. Showoff, as leaked, reads differently — you're pointing at a card you *already have*, in hand or in play, not drawing information from the top of your deck. Where Vision smooths your next draw, Showoff seems to reward what you've already assembled. It's also worth noting the two aren't mutually exclusive on the same card: nothing about the leaked wording rules out a future card that uses both a Predict and a Showoff-style reveal, since they're checking entirely different zones for entirely different reasons.
+Anything the card reads from the shown object is fixed when you show it. Riot's example is [Primordial Roar](/card/primordial-roar-rad-082-167), which deals damage equal to the shown unit's Might. Show a 5 Might unit and it deals 5, even if that unit's Might changes, or it goes back to your hand or is discarded, before the spell resolves (rule 832.1.d.1).
 
-## What "meets the listed criteria" probably means
+The cards also say "pick", not "choose". In Riftbound, choosing is targeting and picking is not, so picking your unit to show off does not count as targeting it.
 
-Since no confirmed Showoff card exists yet, the exact printed criteria are unknown. The most likely candidates, based on how modal reveal effects work in other card games, are a card type, a domain, a rarity, or a stat threshold like Might. This matters more than it might sound: a card that wants you to reveal an Epic-rarity Unit is a completely different build-around than one checking for the biggest Might on your board, and until an actual Showoff card is shown, its real power level simply can't be judged. It's also possible different Showoff cards check for different criteria entirely — the leaked wording describes a template ("meets the listed criteria"), not a single fixed condition every Showoff card shares, the same way Riftbound's existing keywords with bracketed numbers (Assault [X], Empower [Cost]) vary their exact value from card to card while keeping the same underlying mechanic.
+## Every Show Off card in Radiance
 
-## Two paths through the same effect: revealing vs. pointing
+| Card | Energy | Show off | What you get |
+| --- | --- | --- | --- |
+| [Battle Preparations](/card/battle-preparations-rad-032-167) | 2 | A gear | Ready up to 2 runes, on top of +2 Might for a unit |
+| [Gutter Guardian](/card/gutter-guardian-rad-103-167) | 3 | A card with Hidden | Adds one power when you play it |
+| [Incorrigible Construct](/card/incorrigible-construct-rad-011-167) | 4 | A Mech | It enters ready |
+| [Primordial Roar](/card/primordial-roar-rad-082-167) | 4 | A unit | Deals damage equal to that unit's Might |
+| [Rousing Display](/card/rousing-display-rad-127-167) | 5 | A card costing 7 Energy or more | Four Recruits instead of two |
+| [The Empyrean](/card/the-empyrean-rad-060-167) | 8 | Any card | Predict equal to that card's Power cost, then draw 2 |
 
-The leaked wording gives you a genuine choice, not just one method of triggering Showoff: reveal a card from your hand, or point at a friendly card already on the board that meets the criteria. Those are meaningfully different resources to draw from. Revealing from hand works even on an otherwise empty board, but costs you information — your opponent now knows a card you're holding. Pointing at a card already in play costs nothing extra in information (it's already visible), but only works if you actually have a qualifying card out already. A deck that curves out unit after unit will likely lean on the board option more often; a deck holding up reactive cards in hand will likely lean on the reveal option instead — assuming, again, that this wording survives to an actual printed card.
+## Card by card: how to meet each condition
 
-## Building around Showoff
+### Primordial Roar: a unit
 
-Modal reveal effects generally reward a deck that can reliably meet the checked criteria on demand — a mono-domain-heavy build, a curve stacked toward one card type, or a board that reliably has a big Might stat to point at. Which of those actually applies to Showoff depends entirely on the criteria Riot ends up printing, so treat any specific deckbuilding advice here as provisional until a real card lands. What's less speculative is the general shape of the incentive: any Showoff card rewards consistency in whatever it's checking for, the same way every existing criteria-based effect in this genre does, so a deck built around a narrower, more focused gameplan will generally get more mileage from a Showoff card than a deck spread thin across many card types and domains.
+This is the easiest one to turn on, because nearly every deck has units. It is also the one where the choice matters most. Damage equals the Might of the unit you show:
 
-## A hypothetical Showoff turn, to make the choice concrete
+- Show a 3 Might unit and it deals 3.
+- Show an 8 Might unit such as [Bloodscent Swarm](/card/bloodscent-swarm-rad-080-167) and it deals 8, for the same 4 Energy.
 
-Picture a simplified sequence, purely to illustrate the mechanic rather than to describe any real card: you play a Showoff card with a Unit-type criterion. You have no qualifying Unit in play yet, but you're holding one in hand — so you reveal it from hand instead, triggering the effect at the cost of showing your opponent a card you haven't committed to the board. The next game, the same card comes up with a qualifying Unit already in play, so you point at that instead, keeping your hand a mystery. Same card, same criterion, two different resources spent to trigger it — that flexibility is the actual value Showoff's "reveal or choose" wording is reportedly offering, independent of whatever the specific payoff turns out to be.
+The big unit can still be in your hand, turns before you can afford to play it. That makes expensive units useful early. Without a unit to show, the spell does nothing.
 
-## Why a modal trigger is different from a fixed one
+### Rousing Display: a card costing 7 or more
 
-Riftbound already has plenty of triggered abilities that fire the same way every time — Assault always gives +X Might, for example. Showoff's leaked wording is structurally different: it offers a choice of *how* to trigger before the effect even resolves. That's a smaller design space to get wrong than it might look — a badly-tuned fixed effect is either too strong or too weak for the whole card pool, while a modal one lets Riot balance around "the average of two paths" rather than a single number. It also means a Showoff card's real-world power level could vary more by matchup and by deck than a typical Riftbound keyword does, since which path is actually available to you changes turn to turn — a hand full of qualifying cards makes Showoff close to free value, while an empty hand and an empty board turns it into a card that simply doesn't do anything extra that turn.
+You get four Recruits instead of two, so the condition doubles the card. It is an Order spell, and Radiance has several Order cards that qualify:
 
-## Showoff and the risk of doing nothing
+| Card | Energy |
+| --- | --- |
+| [Dune Devourer](/card/dune-devourer-rad-125-167) | 7 |
+| [Jarvan IV, Royal Heir](/card/jarvan-iv-royal-heir-rad-133-167) | 7 |
+| [Raucous Anthem](/card/raucous-anthem-rad-134-167) | 7 |
+| [Remember the Fallen](/card/remember-the-fallen-rad-135-167) | 8 |
+| [Party Crasher](/card/party-crasher-rad-122-167) | 9 |
+| [Mordekaiser, Dominating](/card/mordekaiser-dominating-rad-137-167) | 9 |
 
-The leaked wording says "you *may* reveal" — meaning Showoff, as leaked, is optional rather than mandatory. That's a meaningful design detail on its own: a card that forced a reveal every time would punish a bad hand or an empty board outright, while an optional trigger just declines to do the extra thing and moves on. If that reading holds, the actual downside case for Showoff isn't "this backfires," it's simply "this does nothing extra this turn" — a much softer failure state than most conditional effects in this genre carry, and one that makes Showoff a safer include even in a deck that can't always meet its own criteria.
+Raucous Anthem is a natural partner. It readies your units and gives them +3 Might, and four Recruits make better use of that than two.
 
-## How Showoff compares to Deploy and Disarm
+### Gutter Guardian: a card with Hidden
 
-Showoff is one of three mechanics in the same leak. **[Deploy](/guides/riftbound-deploy-explained)** is a Gear keyword tied to holding a battlefield; **[Disarm](/guides/riftbound-disarm-explained)** weakens an enemy unit's Might when the Disarm unit attacks. Of the three, Showoff is the only one that triggers purely off what you already have rather than off board position or combat, which is part of why the three don't appear designed to combo directly with each other the way Vendetta's Empower, Flow and Burn were — see the **[full leak roundup](/blog/riftbound-radiance-spoilers)** for the source photo and all three side by side.
+Showing one adds a point of power when you play Gutter Guardian, so it helps pay for the next card. Gutter Guardian has Hidden itself, so a second copy in your hand is enough. Radiance also has [Demon Shade](/card/demon-shade-rad-102-167), [Momentary Companion](/card/momentary-companion-rad-095-167), [Bedeviling Stranger](/card/bedeviling-stranger-rad-107-167), [The Waters' Wage](/card/the-waters-wage-rad-100-167) and [Elnuk Herd](/card/elnuk-herd-rad-081-167). Remember that revealing one tells your opponent what you may be about to hide. Our [Hidden page](/keywords/hidden) covers how that keyword works.
 
-## How Showoff went from leak to rules
+### Incorrigible Construct: a Mech
 
-All three of the tests below have now been met, the last by Riot's 9 October patch notes. As written before Preview Season: The same three things that would confirm any of these leaked mechanics apply here: an official Riot channel — a dev blog, a verified social post, or a proper spoiler-season reveal — showing the keyword; a real card image with Showoff printed on it in final form; or wording checked against an updated Core Rules PDF, the bar **[Empower](/keywords/empower)**, **[Flow](/keywords/flow)** and **[Burn](/keywords/burn)** eventually cleared for Vendetta. A second demo-table sighting alone would not clear that bar — it would still be the same category of unofficial photo this page is already treating carefully.
+It is a 4 Might unit for 4 Energy that enters ready if you show a Mech, so it can attack at once. [Antagonistic Apparatus](/card/antagonistic-apparatus-rad-009-167), [Industrious Mechsmith](/card/industrious-mechsmith-rad-049-167) and [Whirling Twirligig](/card/whirling-twirligig-rad-022-167) all put Mech tokens into play, which gives you one to pick without revealing your hand.
 
-## Is Showoff officially confirmed?
+### Battle Preparations: a gear
 
-Yes. Riot's Radiance core rules patch notes (9 October 2026, in effect from 16 October) define it; see [our patch notes write-up](/blog/riftbound-radiance-patch-notes-errata). Before that it was confirmed in print. When this page was written, Showoff was known only from a fan photo of Riot's own demo reference material at PAX West. Since Preview Season opened on 25 September it has appeared on finished Radiance cards, [Primordial Roar](/card/primordial-roar-rad-082-167) and [Rousing Display](/card/rousing-display-rad-127-167), which is the evidence this page said it was waiting for: an official card image with the keyword printed on it. There is still nothing to buy until Radiance's Pre-Rift events on 16–22 October and release on 23 October; until then the trackable prices are **[Radiance's sealed pre-orders](/radiance-preorders)**, and each card page above gets live prices as stores list it.`,
+The spell always gives a unit +2 Might. Show a gear and you also ready up to two runes. The spell costs 2, so in effect you get the Energy back. Any friendly gear in play counts, including gear you have already used this turn.
+
+### The Empyrean: any card
+
+You always have something to show, unless your hand and board are both empty. What you show still matters, because the size of the Predict is that card's Power cost. A card with no Power cost gives you no Predict, but you still draw 2.
+
+## A worked example
+
+You have 4 Energy, a 2 Might unit in play and a 7 Might [Seraphic Wyvern](/card/seraphic-wyvern-rad-092-167) in your hand. Your opponent has a 6 Might unit.
+
+1. You play Primordial Roar and reveal the Wyvern from your hand.
+2. The damage is locked in at 7.
+3. Your opponent responds by making you discard the Wyvern. The spell still deals 7, and the 6 Might unit dies.
+
+Pick the 2 Might unit instead and you deal 2, which is not enough. Your opponent does learn that you have a Wyvern, but it is usually a fair price for a removal spell.
+
+## Reveal from hand, or pick from the board?
+
+- **Picking from the board gives nothing away.** Your opponent can already see the card.
+- **Revealing from hand works on an empty board,** but your opponent now knows one card you are holding.
+
+If both would do the same thing, pick from the board. For Primordial Roar, compare the Might of each, because the bigger unit is worth more damage. For The Empyrean, compare Power costs, because the card you reveal from hand may give you a much bigger Predict than anything you have in play.
+
+## Building with Show Off
+
+Count how many cards in your deck meet the condition. Primordial Roar asks for any unit, which almost every deck has. Rousing Display needs a card that costs 7 or more, so it wants a deck that already runs several. Incorrigible Construct needs other Mechs. The Empyrean accepts any card, but a card with a Power cost gives you a bigger Predict.
+
+## Show Off vs Vision
+
+**[Vision](/keywords/vision)** looks at the top of your Main Deck to improve your next draw. Show Off looks at cards you already have, in your hand or in play, and uses them to improve the card you are playing now.
+
+## Mistakes to avoid
+
+- **Discarding or paying for the card you show.** You only reveal it or point to it. It stays where it is.
+- **Showing it too late.** You show off as you play the card, not when it resolves. If you forget, the chance has gone. Say what you are showing as you put the card down, so that both players agree on it.
+- **Showing the wrong unit for Primordial Roar.** Any unit turns it on, but only its Might at that moment counts.
+- **Treating your pick as a target.** Effects that care about being chosen do not see it.
+
+## Is it Show Off or Showoff?
+
+The cards print it as two words, **Show Off**. "Showoff" was the spelling used when the keyword first leaked, and people still search for both.
+
+## Buying Show Off cards
+
+All six are Uncommon in Radiance, so none of them depends on opening a Rare or an Epic. The expensive part of a Show Off deck is more likely to be the cards you show: a Rousing Display deck wants several Order cards at 7 Energy or more, and some of those are Rare or Epic.
+
+Two tips before you order:
+
+- **Price the whole set of cards, not just the keyword cards.** Postage often costs more than a single Uncommon, so one store that has most of your list can beat six stores that are each a few cents cheaper.
+- **Check the print.** A promo print plays exactly the same as the normal one and can cost much more. The gallery above shows each print separately with today's price, and each card's page lists every store we track.
+
+## Radiance's other new keywords
+
+**[Deploy](/guides/riftbound-deploy-explained)** puts gear on a battlefield, where it stays until an opponent holds there. **[Disarm](/guides/riftbound-disarm-explained)** lowers an enemy unit's Might when your unit attacks.
+
+*Sources: Riot's [Radiance core rules patch notes](https://playriftbound.com/en-us/news/announcements/core-rules-radiance-patch-notes-effective-october-16-2026), in effect from 16 October 2026, and the printed cards. Every other change in that update is in [our patch notes write-up](/blog/riftbound-radiance-patch-notes-errata).*`,
   },
   {
     slug: "riftbound-disarm-explained",
@@ -4670,97 +4784,145 @@ Yes. Riot's Radiance core rules patch notes (9 October 2026, in effect from 16 O
       "Disarm: the first time this unit attacks in a combat, an enemy unit there gets -1 Might this turn (-2 for Disarm 2). Rules, vs Assault, every card.",
     author: "RiftCompare",
     date: "2026-09-08",
-    updated: "2026-11-27",
-    readMins: 5,
-    tags: ["radiance", "mechanics", "disarm", "leak", "spoilers", "guide"],
+    updated: "2026-12-25",
+    readMins: 7,
+    tags: ["radiance", "mechanics", "disarm", "guide"],
     hero: {
       src: "/blog/riftbound-disarm-explained.png",
-      alt: "Riftbound Disarm — a Radiance combat keyword, first leaked at PAX West and now printed on Radiance cards",
+      alt: "Riftbound Disarm, a Radiance combat keyword",
     },
     summary: [
-      "**Official since Riot's 9 October patch notes.** The Radiance core rules define Disarm (in effect from 16 October); the details are in [our patch notes write-up](/blog/riftbound-radiance-patch-notes-errata).",
-      "**Disarm is an attack trigger from Riftbound: Radiance**: the first time a unit with Disarm attacks in a combat, an enemy unit at that battlefield gets -1 Might this turn (-2 for Disarm 2).",
-      "**It's the mirror image of [Assault](/keywords/assault)**: Assault gives the attacker +X Might; Disarm instead lowers an enemy unit's Might — a debuff aimed outward rather than a self-buff.",
-      "**The PAX West source suggested pairing it with direct-damage spells** like Falling Star — shrink a blocker's Might first, and a fixed amount of damage goes further toward lethal.",
-      "**Confirmed in print, 29 September.** First seen in a photo of Riot's PAX West demo material ([the leak roundup](/blog/riftbound-radiance-spoilers)); now printed on Kai'Sa, Rebel and Disposal Expert, two finished Radiance cards.",
+      "**Disarm weakens an enemy when you attack.** The first time the unit attacks in a combat, an enemy unit at that battlefield gets -1 Might this turn, or -2 for Disarm 2.",
+      "**It lasts the whole turn**, so a spell or a second attack later that turn still benefits.",
+      "**It stacks into one trigger.** Disarm and Disarm 2 on one unit give a single -3.",
+      "**Nine Radiance cards have it or give it**, all listed below with live prices in the gallery.",
     ],
     faq: [
-      { q: "What is Disarm in Riftbound?", a: "Disarm is a Radiance attack trigger. The first time a unit with Disarm attacks in a combat, an enemy unit at that battlefield gets -1 Might this turn (-2 for Disarm 2). Several instances of Disarm combine into one trigger using their total. It is in Riot's Radiance core rules, in effect from 16 October 2026." },
-      { q: "How does the Disarm mechanic work?", a: "When your Disarm unit attacks, pick an enemy unit at that battlefield; it loses Might equal to the Disarm value for the rest of the turn. It is built into the unit, so it happens every combat that unit attacks in, not once like a spell." },
-      { q: "Is Disarm the opposite of Assault?", a: "In effect, yes: Assault gives the attacker +X Might while attacking — a self-buff. Disarm instead lowers an enemy unit's Might by its value (-1, or -2 for Disarm 2) for the turn when this unit attacks — a debuff aimed at the opponent's board." },
-      { q: "Does Disarm work with direct damage spells?", a: "The leak's own source suggests pairing Disarm with direct-damage spells like Falling Star — a real Fury-domain Spell from the Origins set. Shrinking a blocker's Might first would make a fixed amount of direct damage go further toward actually killing it; Disarm takes off 1 Might (2 for Disarm 2) for the turn." },
-      { q: "Is Disarm confirmed by Riot?", a: "Yes. It was first reported from a fan photo of Riot's demo reference material at PAX West 2026, appeared on finished Radiance cards from Preview Season (25 September), and Riot's Radiance core rules patch notes of 9 October 2026 add it to the rules, in effect from 16 October." },
-      { q: "How is Disarm different from Deploy and Showoff?", a: "Disarm weakens an enemy unit's Might on attack; Deploy is a Gear keyword tied to holding a battlefield; Showoff is a modal reveal effect triggered on play. All three first leaked together at PAX West but don't appear designed to combo directly." },
+      { q: "What does Disarm do in Riftbound?", a: "The first time a unit with Disarm attacks in a combat, an enemy unit at that battlefield gets -1 Might this turn, or -2 for Disarm 2. It is a Radiance keyword and has been in Riot's core rules since 16 October 2026." },
+      { q: "Does Disarm stack?", a: "Yes. Several Disarm values on one unit are added together into a single trigger, so Disarm and Disarm 2 give one enemy unit -3 Might. Two different units with Disarm each get their own trigger." },
+      { q: "How long does Disarm last?", a: "Until the end of the turn, not just the combat. A damage spell or another attack later in the same turn still faces the weakened unit." },
+      { q: "Is Disarm the opposite of Assault?", a: "Nearly. Assault gives your unit extra Might while it attacks. Disarm lowers an enemy unit's Might when your unit attacks, and the loss stays until the end of the turn." },
+      { q: "Does Disarm work when defending?", a: "No. It triggers only when the unit attacks." },
+      { q: "Which Riftbound cards have Disarm?", a: "In Radiance: Siren of the Shallows, Trinket Peddler, Ahri, Confident, Evelynn, In Control and Kai'Sa, Rebel have Disarm. Disposal Expert, Seraphine, Inspiring and Mysterious Chronomancer have Disarm 2. Clanging Sentry gives Disarm to your Mechs." },
     ],
     browseCta: {
-      href: "/blog/riftbound-radiance-spoilers",
-      label: "See the full Radiance mechanics leak →",
-      blurb: "Deploy, Showoff and Disarm together, with the source photo and where the three mechanics were first seen.",
+      href: "/browse?rules=%5BDisarm&rulesSet=RAD",
+      label: "Browse every Disarm card →",
+      blurb: "Every Radiance card with Disarm, with live prices across every store we track.",
     },
     embeds: [
       {
         title: "Radiance cards with Disarm",
-        note: "Official Radiance cards whose printed text carries Disarm. Fills in as reveals are imported.",
+        note: "Every Radiance card whose printed text has Disarm, alternate prints included. Tap one for its prices.",
         rulesContain: "[Disarm",
         rulesSet: "RAD",
-        take: 8,
+        take: 24,
       },
     ],
-    body: `*Status, 23 October 2026: official.* Riot's Radiance core rules patch notes, published on 9 October 2026 and in effect from 16 October, add Disarm to the rules: Disarm is an attack trigger. The first time a unit with Disarm attacks in a combat, an enemy unit at that battlefield gets -1 Might this turn, or -2 for Disarm 2; several instances of Disarm combine into one trigger that uses their total. The rest of this page was written from the PAX West leak and is kept as the record of what was known then; where it says "reportedly" or "as leaked", the rules now settle it. Every change in the update is in [our patch notes write-up](/blog/riftbound-radiance-patch-notes-errata).
+    body: `**Disarm is an attack keyword from [Riftbound: Radiance](/sets/radiance).** When a unit with Disarm attacks, an enemy unit at that battlefield gets -1 Might this turn, or -2 for Disarm 2. Riot added it to the core rules on 16 October 2026. The reminder text on the cards reads:
 
-*Status, 29 September 2026: confirmed in print.* Disarm is on two finished Radiance units, [Kai'Sa, Rebel](/card/kai-sa-rebel-rad-063-167) and [Disposal Expert](/card/disposal-expert-rad-093-167), with the reminder text *"When I attack, give an enemy unit here -1 Might this turn."* That is the leaked rule, with two details the leak did not show: the Might loss lasts for the turn, and, like Assault, Disarm takes a number — Disposal Expert has **Disarm 2**, for -2. The gallery below shows both, the card-by-card read is in [Radiance Preview Season, week one](/blog/riftbound-radiance-spoilers), and the rest of this page is the analysis as written before the cards existed.*
-
-**Disarm is one of three new mechanics reportedly leaked from Riftbound: Radiance** ahead of the set's **[23 October 2026 release](/blog/riftbound-radiance-what-we-know)** — photographed on a physical rules-reference card at Riot's own PAX West demo table and shared publicly by Riftbound content creator AskJoshy. It has **not** been confirmed by Riot. Here's exactly what leaked, how it reportedly compares to an existing keyword, and what's still unknown.
-
-> "When this unit attacks, decrease the Might of an enemy unit here."
+> "When I attack, give an enemy unit here -1 Might this turn."
 
 ## How Disarm works
 
-1. **Trigger condition: the Disarm unit attacks.** The effect is tied to attacking, not to being played or to any other timing.
-2. **Effect: it lowers an enemy unit's Might** present at that battlefield.
-3. **It reads as a repeatable, built-in unit ability**, not a one-time removal spell — the leaked wording describes something the unit does every time it attacks, not a single-use effect.
+1. **It triggers when the unit attacks.** It does nothing when you play the unit, and nothing when it defends.
+2. **It happens once per combat.** It is the first time that unit attacks in each combat.
+3. **One enemy unit at that battlefield loses Might.** The loss lasts for the rest of the turn, not just for the combat.
+4. **The number is how much.** Disarm on its own is -1. Disarm 2 is -2.
 
 [[embed:0]]
 
-## Disarm vs Assault: the same combat moment, opposite target
+## Does Disarm stack?
 
-This is the comparison the leak's own source draws directly, and the rules text backs it up. **[Assault](/keywords/assault)** gives the *attacking* unit **+X Might** for the duration of combat — a self-buff that only applies while that unit is on offense. Disarm, as leaked, instead takes Might **away from an enemy unit** when this unit attacks — a debuff aimed at the opponent's board rather than a boost to your own stats. Same trigger window (attacking), opposite target and opposite direction. That symmetry is worth sitting with for a moment: Riftbound already has a keyword that raises the attacker's own Might, so a mirrored keyword that lowers the *defender's* Might instead is a fairly natural design slot to fill, rather than an entirely novel idea grafted on from nowhere.
+Yes. If one unit has Disarm from more than one place, the values are added together into a single trigger. A unit with Disarm and Disarm 2 gives one enemy unit -3. It does not trigger twice, so you cannot split it between two enemies.
 
-## What "an enemy unit here" likely means
+Two different units that each have Disarm have a trigger each.
 
-The leaked wording says "decrease the Might of an enemy unit here" rather than naming a specific enemy unit, which matters for how Disarm would actually resolve. "Here" almost certainly refers to the same battlefield the Disarm unit is attacking at, mirroring how battlefield-scoped effects already work elsewhere in Riftbound — an effect that reaches across the whole board rather than the local battlefield would typically be worded to say so explicitly. If that reading holds, Disarm only ever has a target when an enemy unit is actually present at that specific battlefield: attacking into an empty battlefield, or one where every enemy unit has already been cleared, would presumably leave Disarm with nothing to weaken. That's a meaningful constraint on when the keyword is live at all, not just how strong it is when it triggers.
+## Every Disarm card in Radiance
 
-## Pairing Disarm with direct damage
+| Card | Energy | Might | Disarm | What else it does |
+| --- | --- | --- | --- | --- |
+| [Siren of the Shallows](/card/siren-of-the-shallows-rad-097-167) | 2 | 1 | 1 | Has Ganking, so it can move from battlefield to battlefield |
+| [Trinket Peddler](/card/trinket-peddler-rad-054-167) | 3 | 3 | 1 | Nothing else |
+| [Clanging Sentry](/card/clanging-sentry-rad-055-167) | 3 | 2 | 1, to your Mechs | All your Mechs have Disarm while it is in play |
+| [Ahri, Confident](/card/ahri-confident-rad-038-167) | 4 | 4 | 1 | Gets +1 Might this turn when you reduce the Might of an enemy unit here |
+| [Disposal Expert](/card/disposal-expert-rad-093-167) | 4 | 3 | 2 | Enters ready if you control no other units |
+| [Evelynn, In Control](/card/evelynn-in-control-rad-109-167) | 4 | 4 | 1 | Scores 1 point when it holds, if you control a facedown card there |
+| [Seraphine, Inspiring](/card/seraphine-inspiring-rad-065-167) | 4 | 3 | 2 | May draw 1 when you exhaust three or more friendly units at once |
+| [Kai'Sa, Rebel](/card/kai-sa-rebel-rad-063-167) | 5 | 5 | 1 | Your spells have Reaction while she is in a showdown |
+| [Mysterious Chronomancer](/card/mysterious-chronomancer-rad-050-167) | 5 | 4 | 2 | Predict 2 when you play it |
 
-The leak's caption suggests Disarm "can pair well with direct damage spells like Falling Star" — a real card already in the game: **[Falling Star](/browse?q=Falling%20Star)** is a Fury-domain Spell from the original Origins set. The logic holds up even without knowing Disarm's exact numbers: shrink a blocker's Might first, and a fixed amount of direct damage goes a lot further toward actually killing it. If Disarm decks end up leaning on that kind of stacked-damage plan, it would put them in the same lane as Fury's existing direct-damage tools rather than introducing a brand-new archetype from scratch. The sequencing would matter too — Disarm only triggers when its own unit attacks, so a deck built around this pairing would likely want its direct-damage spells available to cast in the same combat step, after the Might reduction has already landed, rather than before.
+[Clanging Sentry](/card/clanging-sentry-rad-055-167) is the odd one out. It does not print Disarm for itself. It gives Disarm to your Mechs, and its reminder text says "each of us", so it counts itself as one of them.
 
-## A hypothetical combat, to make the interaction concrete
+## What each Disarm unit can beat
 
-Picture a simplified example, purely to illustrate the mechanic rather than to describe any real card: your Disarm unit attacks into a battlefield defended by an enemy unit that would otherwise survive a direct-damage spell at full Might. Disarm triggers off the attack and lowers that defender's Might first. Now a spell that wouldn't have finished the job on its own is enough to do it, because the target's effective toughness dropped before the damage was ever cast. None of this requires Disarm's exact numbers to be known — the shape of the interaction (soften first, finish second) holds regardless of what those numbers turn out to be.
+Disarm counts twice in a fight. The enemy unit needs less damage to kill, and it deals less damage back. This table shows each unit attacking alone into one enemy unit, before any other effects:
 
-## Disarm as a blocker deterrent, not just a finisher
+| Attacker | Might and Disarm | Beats, and survives | Trades with |
+| --- | --- | --- | --- |
+| Siren of the Shallows | 1, Disarm | 1 Might | 2 Might |
+| Clanging Sentry | 2, Disarm | 2 Might | 3 Might |
+| Trinket Peddler | 3, Disarm | 3 Might | 4 Might |
+| A 3 Might Mech token with Clanging Sentry | 3, Disarm | 3 Might | 4 Might |
+| Disposal Expert | 3, Disarm 2 | 4 Might | 5 Might |
+| Seraphine, Inspiring | 3, Disarm 2 | 4 Might | 5 Might |
+| Evelynn, In Control | 4, Disarm | 4 Might | 5 Might |
+| Ahri, Confident | 4, Disarm, then +1 to herself | 5 Might | 6 Might |
+| Mysterious Chronomancer | 4, Disarm 2 | 5 Might | 6 Might |
+| Kai'Sa, Rebel | 5, Disarm | 5 Might | 6 Might |
 
-Beyond the direct-damage pairing, Disarm's more everyday use case is likely simpler: a weakened blocker just trades worse. If an enemy unit's Might drops before combat damage is dealt, a favourable trade a defender could normally survive stops being favourable, and an unfavourable trade for the attacker can turn even. That reframes Disarm less as a combo piece that needs a specific direct-damage spell in hand to matter, and more as a keyword that quietly improves every combat the Disarm unit is involved in, whether or not a follow-up spell ever gets cast. If the leak holds up, that's probably the more common way Disarm actually gets used at the table — the Falling Star-style finish is the flashy version, not the baseline one. A deck that just wants to attack profitably every turn, without needing a specific spell drawn or held back, would likely value Disarm for this reason alone, independent of whether the direct-damage synergy ever comes up in a given game.
+The quick way to work it out: add the unit's Might and its Disarm number. That is the size of enemy it trades with. Anything smaller, it beats.
 
-## Why Disarm's timing (on attack, not on play) matters
+If the defender has [Shield](/keywords/shield), add that to its Might first. A 3 Might unit with Shield 2 defends as a 5.
 
-Disarm reportedly triggers when its unit *attacks*, not when it's played or at the start of combat generally. That timing detail affects when a defending player can actually react. A defender who's watching for combat tricks has already seen the Disarm unit declared as an attacker before the Might reduction happens, which gives them a window — however small — to respond with an instant-speed effect of their own before the debuff lands, if Riftbound's timing rules allow it for whatever effect they're holding. That's a meaningfully different tempo from an effect that resolves the moment a card hits the board, where there's no such warning at all, and it's a distinction worth tracking once real cards and real interaction windows are confirmed.
+## Attacking with more than one Disarm unit
 
-## What Disarm doesn't do, as leaked
+Each unit has its own trigger, so two Disarm units attacking together give you two. You can put both on one enemy or split them:
 
-It's worth being precise about the boundaries of the leaked wording, since it's easy to over-read a short quote. Disarm, as leaked, decreases Might — it doesn't say anything about dealing damage, removing keywords, or preventing the target from blocking or attacking. That means a heavily-buffed enemy unit could plausibly survive a Disarm trigger with Might to spare, and a unit with zero relevant Might already (an X/0 or similar) simply doesn't get any weaker in a way that matters. Reading a debuff keyword as "the opposite of a buff keyword" is a reasonable starting point, but Assault's own leaked-then-confirmed wording only ever raised a number — nothing about the Disarm leak suggests it does anything beyond the mirror image of that, and treating it as more (an outright removal effect, say) would be reading further into a two-sentence quote than the quote itself supports. That distinction matters for evaluating the card once it actually prints: a Might-reduction keyword and a true removal keyword occupy very different power levels, and conflating the two now would set up an unfair comparison against whatever Disarm's real numbers turn out to be.
+- **Put them on one unit** when that kills something big. Two Trinket Peddlers attacking a 6 Might unit bring it down to 4, and their 6 damage is more than enough.
+- **Split them** when your opponent has several small defenders. Every point you take off is a point of damage your units do not take.
 
-## How Disarm compares to Deploy and Showoff
+Mechs are the easiest way to get several at once. With Clanging Sentry in play, [Antagonistic Apparatus](/card/antagonistic-apparatus-rad-009-167) and [Industrious Mechsmith](/card/industrious-mechsmith-rad-049-167) each make a 3 Might Mech token, and every one of those tokens has Disarm.
 
-Disarm is one of three mechanics in the same leak. **[Deploy](/guides/riftbound-deploy-explained)** is a Gear keyword tied to holding a battlefield; **[Showoff](/guides/riftbound-showoff-explained)** is a modal reveal effect triggered on play. Of the three, Disarm is the only one that triggers off combat specifically, which is part of why they don't appear designed to combo directly with each other the way Vendetta's Empower, Flow and Burn were — see the **[full leak roundup](/blog/riftbound-radiance-spoilers)** for the source photo and all three side by side.
+## Disarm vs Assault
 
-## How Disarm went from leak to rules
+They are close to mirror images. **[Assault](/keywords/assault)** gives your own unit extra Might while it attacks. Disarm takes Might away from an enemy unit when yours attacks.
 
-All three of the tests below have now been met, the last by Riot's 9 October patch notes. As written before Preview Season: The same bar applies here as to the other two leaked mechanics: an official Riot channel — a dev blog, a verified social post, or a proper spoiler-season reveal — showing the keyword; a real card image with Disarm printed on it in final form; or wording checked against an updated Core Rules PDF, the standard **[Empower](/keywords/empower)**, **[Flow](/keywords/flow)** and **[Burn](/keywords/burn)** eventually cleared for Vendetta. A second demo-table sighting, even from a different event, would not clear that bar on its own — it would still be the same category of unofficial photo this page is already treating carefully throughout.
+The difference shows after the combat. Assault's bonus ends when the unit stops attacking. Disarm's loss stays on the enemy unit until the end of the turn, so a second attack or a damage spell later that turn still benefits.
 
-## Is Disarm officially confirmed?
+## Getting the most from Disarm
 
-Yes. Riot's Radiance core rules patch notes (9 October 2026, in effect from 16 October) define it; see [our patch notes write-up](/blog/riftbound-radiance-patch-notes-errata). Before that it was confirmed in print. When this page was written, Disarm was known only from a fan photo of Riot's own demo reference material at PAX West. Since Preview Season opened on 25 September it has appeared on finished Radiance cards, [Kai'Sa, Rebel](/card/kai-sa-rebel-rad-063-167) and [Disposal Expert](/card/disposal-expert-rad-093-167), which is the evidence this page said it was waiting for: an official card image with the keyword printed on it. There is still nothing to buy until Radiance's Pre-Rift events on 16–22 October and release on 23 October; until then the trackable prices are **[Radiance's sealed pre-orders](/radiance-preorders)**, and each card page above gets live prices as stores list it.`,
+- **Follow it with damage.** A unit with less Might needs less damage to kill. Against a 4 Might unit, Disarm 2 means 2 damage is enough that turn. Kai'Sa helps here, because your spells have Reaction while she is in a showdown.
+- **Use it to win even fights.** Your 3 Might Trinket Peddler attacking a 3 Might unit would normally be an even trade. After Disarm it is 3 against 2.
+- **Pair it with Ahri.** Her +1 comes from any reduction you make to an enemy unit at her battlefield, and her own Disarm counts.
+- **It needs a target.** If there is no enemy unit at that battlefield, there is nothing to weaken.
+
+## Card by card: when to play each one
+
+- **Siren of the Shallows** costs 2 and can move from battlefield to battlefield. She will not win many fights alone, but she adds -1 wherever a bigger unit is attacking.
+- **Disposal Expert** enters ready when you control no other units, so it can attack the turn you play it. That makes it a good way back into a game after your board has been cleared.
+- **Mysterious Chronomancer** also gives you Predict 2 when you play it, which improves your next draws. It is the unit with the most to offer when you are not attacking.
+- **Seraphine, Inspiring** may draw a card when you exhaust three or more friendly units at the same time. Moving three units together exhausts them together, so a big attack pays you twice.
+- **Evelynn, In Control** attacks well, but the point she scores comes from holding with a facedown card at her battlefield. Look for cards with [Hidden](/keywords/hidden).
+- **Kai'Sa, Rebel** turns every spell you hold into a Reaction while she is in a showdown. Your opponent has to respect all of them when she attacks.
+
+[Realm of Death](/card/realm-of-death-rad-144-167) is not a Disarm card, but it does the same job from hand. It gives an enemy unit -2 Might and your unit +2, then the two of them fight.
+
+## Mistakes to avoid
+
+- **Counting on it when you defend.** Disarm does nothing on your opponent's attack.
+- **Expecting a trigger each time damage is dealt.** It is once per combat for each unit, when it attacks.
+- **Forgetting it after the combat.** The enemy unit is still smaller for the rest of the turn. That is the moment for a cheap damage spell.
+
+## Buying Disarm cards
+
+Siren of the Shallows, Trinket Peddler, Disposal Expert and Mysterious Chronomancer are Common, and Clanging Sentry is Uncommon, so you can try the keyword with no Rares at all. The four champions, Ahri, Evelynn, Seraphine and Kai'Sa, are Rare. Some champions also have alternate prints that play exactly the same and usually cost more, so check which print you are looking at before you buy. The gallery above has today's price for each, and each card's page lists every store we track. For a Common, postage often costs more than the card, so buy your Commons from one store in one order.
+
+## Radiance's other new keywords
+
+**[Deploy](/guides/riftbound-deploy-explained)** puts gear on a battlefield, where it stays until an opponent holds there. **[Show Off](/guides/riftbound-showoff-explained)** improves a card if you can reveal, or already have, a matching one.
+
+*Sources: Riot's [Radiance core rules patch notes](https://playriftbound.com/en-us/news/announcements/core-rules-radiance-patch-notes-effective-october-16-2026), in effect from 16 October 2026, and the printed cards. Every other change in that update is in [our patch notes write-up](/blog/riftbound-radiance-patch-notes-errata).*`,
   },
   // ── Gradient sleeves. A genuine accessory-search topic with zero prior coverage
   // on this site. Kept factual and specific to what's actually verifiable (card
