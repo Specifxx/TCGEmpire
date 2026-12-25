@@ -12,11 +12,15 @@
 // PURE: no prisma, no stripe, no next imports, so tests/store-plan.test.ts runs
 // every rule here directly. The database side is lib/store-plan-db.ts.
 
-export const STORE_PLAN_PRICE_ID = process.env.STRIPE_STORE_PRICE_ID ?? "";
+import { DIAMOND_ANNUAL_AMOUNT, DIAMOND_PRICE_ID } from "./plan-level";
+
+// Sold as DIAMOND since 2026-12-25 (lib/plan-level.ts): its live Price is hard-coded there; the env var still wins when set.
+export const STORE_PLAN_PRICE_ID = process.env.STRIPE_STORE_PRICE_ID || DIAMOND_PRICE_ID;
 
 /** What the sales page shows. The checkout refuses a Stripe Price dearer than this. */
 export const STORE_PLAN_AMOUNT = process.env.NEXT_PUBLIC_STORE_PLAN_AMOUNT || "$79.99";
 export const STORE_PLAN_CURRENCY = "usd";
+export const STORE_PLAN_ANNUAL_AMOUNT = DIAMOND_ANNUAL_AMOUNT;
 export const STORE_PLAN_INTERVAL = "month";
 
 /** Days a lapsed plan keeps its report and Verified mark (a retried renewal, a late webhook). */
@@ -26,7 +30,7 @@ export const STORE_PLAN_GRACE_DAYS = 3;
 export const STORE_PLAN_LINK_SLA_HOURS = 48;
 
 export function storePlanEnabled(env: Record<string, string | undefined> = process.env): boolean {
-  return Boolean((env.STRIPE_SECRET_KEY ?? "").trim() && (env.STRIPE_STORE_PRICE_ID ?? "").trim());
+  return Boolean((env.STRIPE_SECRET_KEY ?? "").trim());
 }
 
 export const STORE_PLAN_FEATURES: { title: string; body: string }[] = [
@@ -66,15 +70,15 @@ export function amountCents(label: string): number | null {
  * Price, then fails closed instead of billing a store a number it never saw.
  * Returns the problem in words, or null when the Price is safe to sell.
  */
-export function storePriceProblem(price: unknown, displayedCents: number | null): string | null {
+export function storePriceProblem(price: unknown, displayedCents: number | null, interval: "month" | "year" = STORE_PLAN_INTERVAL): string | null {
   if (displayedCents == null) return `the displayed amount "${STORE_PLAN_AMOUNT}" is not a price`;
   const p = price && typeof price === "object" ? (price as Record<string, unknown>) : null;
   if (!p) return "no price";
   if (p.active === false) return "the price is archived";
   const recurring = p.recurring && typeof p.recurring === "object" ? (p.recurring as Record<string, unknown>) : null;
   if (!recurring) return "the price is not recurring";
-  if (recurring.interval !== STORE_PLAN_INTERVAL || (recurring.interval_count ?? 1) !== 1) {
-    return `the price bills every ${recurring.interval_count ?? 1} ${String(recurring.interval)}, not monthly`;
+  if (recurring.interval !== interval || (recurring.interval_count ?? 1) !== 1) {
+    return `the price bills every ${recurring.interval_count ?? 1} ${String(recurring.interval)}, not ${interval}ly`;
   }
   if (typeof p.currency !== "string" || p.currency.toLowerCase() !== STORE_PLAN_CURRENCY) {
     return `the price is in ${String(p.currency)}, not USD`;

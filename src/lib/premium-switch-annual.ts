@@ -1,5 +1,6 @@
 import type Stripe from "stripe";
 import { stripe } from "@/lib/stripe";
+import { goldPriceId, newPlanOfPrice } from "@/lib/plan-level";
 import { premiumAnnualEnabled, plusAnnualEnabled, tierFromPriceId, priceIdFor, introDiscountsForPriceChange } from "@/lib/premium";
 
 // The one "move my monthly plan to annual" step, shared by Rift's own button (api/premium/switch-to-annual) and the sister
@@ -26,7 +27,10 @@ export async function switchCustomerToAnnual(stripeCustomerId: string): Promise<
     const tier = tierFromPriceId(price.id);
     const annualEnabled = tier === "plus" ? plusAnnualEnabled() : premiumAnnualEnabled();
     if (!annualEnabled) return { status: 503, body: { error: "Annual billing isn't configured for this plan" } };
-    const targetPriceId = priceIdFor(tier, "annual");
+    // A Gold member moves to Gold's own yearly Price, never down to Silver's. Diamond is a store's plan: changed by hand.
+    const newPlan = newPlanOfPrice(price.id);
+    if (newPlan === "diamond") return { status: 400, body: { error: "Get in touch and we'll move your store plan to yearly." } };
+    const targetPriceId = newPlan === "gold" ? goldPriceId("annual") : priceIdFor(tier, "annual");
 
     // Idempotency guard is on the PRICE, not the interval — an interval-only
     // check would let a Plus-monthly → Premium-monthly upgrade slip through
