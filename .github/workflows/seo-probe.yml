@@ -1,4 +1,4 @@
-# One-off (25 Dec 2026): resubmit the sitemaps after the SEO redesign. Branch only, never merged.
+# One-off (25 Dec 2026): read every live site's sitemap and how Google lists it. Branch only, never merged; removed when done.
 name: SEO probe
 on:
   push:
@@ -8,12 +8,16 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - part: sitemaps
+        sites:
+          - riftcompare.com,opcompare.app,tcgprices.app
+          - gundamcompare.com,lorcanacompare.com,ygocompare.com,cyberpunkcompare.com
+          - fabcompare.app,swucompare.com,tcgreleasedates.com,ripthebox.com
+          - figurecompare.com,wargamecompare.com,scentcompare.app,brickcompare.app
+          - compareempire.com,camcompare.app,pikacompare.com
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,6 +25,5 @@ jobs:
           node-version: 20
       - env:
           GSC_SA_KEY: ${{ secrets.GSC_SA_KEY }}
-          PART: ${{ matrix.part }}
-          INS: ${{ matrix.ins }}
-        run: node probe.mjs
+          SITES: ${{ matrix.sites }}
+        run: node audit.mjs
