@@ -3,6 +3,7 @@ import type Stripe from "stripe";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { stripe } from "@/lib/stripe";
+import { downgradeCustomerToSilver } from "@/lib/plan-upgrade";
 import { premiumPlusEnabled, tierFromPriceId, priceIdFor, introDiscountsForPriceChange } from "@/lib/premium";
 
 export const dynamic = "force-dynamic";
@@ -26,9 +27,17 @@ export const dynamic = "force-dynamic";
 // route deliberately doesn't reach for. The UI states which of the two happens
 // (see SubscriptionActions), because "what happens to the rest of the month I
 // paid for" is exactly the question a downgrade button has to answer up front.
-export async function POST() {
+export async function POST(req: Request) {
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Sign in first" }, { status: 401 });
+  // Gold to Silver (2026-12-25): its own step, lib/plan-upgrade.ts.
+  const body = (await req.json().catch(() => null)) as { to?: unknown } | null;
+  if (body?.to === "silver") {
+    const me = await prisma.user.findUnique({ where: { id: user.id }, select: { stripeCustomerId: true } });
+    if (!me?.stripeCustomerId) return NextResponse.json({ error: "No subscription found on this account" }, { status: 400 });
+    const r = await downgradeCustomerToSilver(me.stripeCustomerId);
+    return NextResponse.json(r.body, { status: r.status });
+  }
   if (!premiumPlusEnabled()) {
     return NextResponse.json({ error: "There's no cheaper plan configured to move to" }, { status: 503 });
   }

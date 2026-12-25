@@ -4,12 +4,13 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { GOLD_TOOLS, TIER_NAME, type IconName, type PlanLevel } from "@/lib/plans";
 import { PLAN_SITE } from "@/lib/plan-config";
 import { Medal, PlanIcon } from "./PlanArt";
-import { planClick } from "./plan-adapter";
+import { planClick, usePlan } from "./plan-adapter";
 import "./plans.css";
 
 // THE PREMIUM DROP-DOWN (owner, 2026-12-25: "a little drop-down menu of premium, which basically has all the features", on every
 // site and on phones). One list for both: a panel under the header on a computer, a row that opens in place in the phone menu.
-// The last line is always the plans.
+// The last line is always the plans. For a member the word itself is the way in (owner, 2026-12-25: "when they click premium, they
+// immediately enter the dashboard"): a press opens /premium, their dashboard; hovering still shows the list.
 
 interface Item { name: string; line: string; icon: IconName; href: string; isNew?: boolean }
 const GROUPS = (region?: string): { tier: PlanLevel; items: Item[] }[] => [
@@ -22,6 +23,7 @@ const GROUPS = (region?: string): { tier: PlanLevel; items: Item[] }[] => [
 
 /** The panel: Gold in the middle and widest, Silver and Diamond beside it. */
 export function PremiumPanelList({ region }: { region?: string }) {
+  const { level } = usePlan();
   // Two menus stand in one page (phone and computer); a hidden one's gradients cannot be drawn, so each has its own.
   const uid = useId().replace(/:/g, "");
   return (
@@ -41,7 +43,7 @@ export function PremiumPanelList({ region }: { region?: string }) {
           </ul>
         </div>
       ))}
-      <a className="pl-menu-all" href={PLAN_SITE.plansHref} onClick={() => planClick("nav:premium-menu")}>See Premium plans<span aria-hidden="true">→</span></a>
+      <a className="pl-menu-all" href={PLAN_SITE.plansHref} onClick={() => !level && planClick("nav:premium-menu")}>{level ? "Open your dashboard" : "See Premium plans"}<span aria-hidden="true">→</span></a>
     </div>
   );
 }
@@ -51,6 +53,7 @@ export function PremiumPanelList({ region }: { region?: string }) {
  * from the bar (position fixed under it), so it is never cut off by the header's own width.
  */
 export function PremiumMenu({ region, className = "", label }: { region?: string; className?: string; label?: ReactNode }) {
+  const { level } = usePlan();
   const [open, setOpen] = useState(false);
   const [top, setTop] = useState(64);
   const wrap = useRef<HTMLDivElement>(null);
@@ -71,7 +74,7 @@ export function PremiumMenu({ region, className = "", label }: { region?: string
     const key = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       setOpen(false);
-      wrap.current?.querySelector("button")?.focus();
+      wrap.current?.querySelector<HTMLElement>(".pl-menu-btn")?.focus();
     };
     const out = (e: PointerEvent) => !wrap.current?.contains(e.target as Node) && setOpen(false);
     const shut = () => setOpen(false);
@@ -93,6 +96,12 @@ export function PremiumMenu({ region, className = "", label }: { region?: string
       onPointerLeave={(e) => e.pointerType === "mouse" && hideSoon()}
       onBlur={(e) => e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node) && setOpen(false)}
     >
+      {level ? (
+        <a href={PLAN_SITE.plansHref} className="pl-menu-btn is-member" data-premium-home>
+          <Medal tier={level} size={20} uid="nav" />
+          {label ?? "Premium"}
+        </a>
+      ) : (
       <button
         type="button"
         className="pl-menu-btn premium-cta"
@@ -104,6 +113,7 @@ export function PremiumMenu({ region, className = "", label }: { region?: string
         {label ?? "Premium"}
         <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m1.5 3 3.5 3.5L8.5 3" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
+      )}
       <div id={id} className="pl-menu-panel" hidden={!open} style={{ top }} onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
         <PremiumPanelList region={region} />
       </div>
@@ -116,10 +126,19 @@ export function PremiumMenu({ region, className = "", label }: { region?: string
  * Plain <details>, so it works before the page's scripts do.
  */
 export function PremiumMenuList({ region, open = false, onNavigate }: { region?: string; open?: boolean; onNavigate?: () => void }) {
+  const { level } = usePlan();
   return (
+    <>
+    {level && (
+      <a className="pl pl-mhome" href={PLAN_SITE.plansHref} onClick={onNavigate} data-premium-home>
+        <Medal tier={level} size={30} uid="mnav" />
+        <span><b>Premium dashboard</b><small>{TIER_NAME[level]}</small></span>
+        <i aria-hidden="true">→</i>
+      </a>
+    )}
     <details className="pl pl-mlist" open={open || undefined} data-premium-mobile>
       <summary>
-        <span>Premium</span>
+        <span>{level ? "Premium tools" : "Premium"}</span>
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </summary>
       <ul onClick={(e) => (e.target as HTMLElement).closest("a") && onNavigate?.()}>
@@ -130,8 +149,9 @@ export function PremiumMenuList({ region, open = false, onNavigate }: { region?:
             </li>
           )),
         )}
-        <li><a className="pl-mlist-all" href={PLAN_SITE.plansHref} onClick={() => planClick("nav:menu")}>See Premium plans<span aria-hidden="true">→</span></a></li>
+        <li><a className="pl-mlist-all" href={PLAN_SITE.plansHref} onClick={() => !level && planClick("nav:menu")}>{level ? "Open your dashboard" : "See Premium plans"}<span aria-hidden="true">→</span></a></li>
       </ul>
     </details>
+    </>
   );
 }

@@ -235,6 +235,9 @@ longer lands on its entry.
 
 ## Premium & monetisation
 
+- **/premium is a member's dashboard (owner, 2026-12-25):** plan, today's market, watches, tools, and every plan change in place, on
+  every site (`components/plans/MemberHome.tsx`); `/dashboard` sends a paying member there.
+  [2026-12-25](../DECISIONS.md#2026-12-25-premium-is-a-members-dashboard-owner)
 - **Four plans: Bronze (free), Silver, Gold, Diamond (owner, 2026-12-25):** Silver is the old Premium at its old price; Gold US$9.99 / 79.99 adds nine
   market tools; Diamond US$79.99 / 799.99 is for stores. Levels come from `lib/plan-level.ts`; the tools use only our own store prices and store counts.
   [2026-12-25](../DECISIONS.md#2026-12-25-bronze-silver-gold-and-diamond)

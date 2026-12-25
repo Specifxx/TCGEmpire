@@ -4,8 +4,8 @@ import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { stripeEnabled } from "@/lib/stripe";
 import { getPremiumSubscriptionDetails, premiumAnnualEnabled } from "@/lib/premium";
 import { switchCustomerToAnnual } from "@/lib/premium-switch-annual";
-import { upgradeCustomerToGold } from "@/lib/plan-upgrade";
-import { planLevel } from "@/lib/plan-level";
+import { downgradeCustomerToSilver, keepCustomerPlan, upgradeCustomerToGold } from "@/lib/plan-upgrade";
+import { newPlanOfPrice, planLevel } from "@/lib/plan-level";
 import { premiumCors, premiumSiteForOrigin, verifyPremiumSession } from "@/lib/sister-premium";
 
 export const dynamic = "force-dynamic";
@@ -15,8 +15,8 @@ export const dynamic = "force-dynamic";
 // (monthly or annual, so the card can mark it), and a monthly subscriber can move to annual IN PLACE (the same Stripe step as
 // Rift's own button, lib/premium-switch-annual.ts): never a checkout, so never a second subscription. Read only on /premium,
 // by a signed-in member; the Stripe read is the same one Rift's own /premium makes.
-//   { token }                        -> { ok, level, canUpgradeGold, plan: "monthly" | "annual" | null, trialing, cancelling, canSwitchAnnual }
-//   { token, action: "switch-annual" | "upgrade-gold" } -> { ok } | { ok, already } | { error }
+//   { token }                        -> { ok, level, canUpgradeGold, canGoSilver, canKeep, plan: "monthly" | "annual" | null, trialing, cancelling, canSwitchAnnual }
+//   { token, action: "switch-annual" | "upgrade-gold" | "downgrade-silver" | "resume" } -> { ok } | { ok, already } | { error }
 export function OPTIONS(req: Request) {
   const origin = req.headers.get("origin");
   return new NextResponse(null, { status: premiumSiteForOrigin(origin) ? 204 : 403, headers: premiumCors(origin) });
@@ -28,8 +28,15 @@ export async function POST(req: Request) {
   const site = premiumSiteForOrigin(origin);
   if (!site) return NextResponse.json({ error: "Not allowed" }, { status: 403, headers });
   const body = (await req.json().catch(() => null)) as { token?: unknown; action?: unknown } | null;
-  const upgrading = body?.action === "upgrade-gold";
-  const switching = body?.action === "switch-annual" || upgrading;
+  // One step each, all on the subscription they already have.
+  const STEPS = {
+    "switch-annual": switchCustomerToAnnual,
+    "upgrade-gold": upgradeCustomerToGold,
+    "downgrade-silver": downgradeCustomerToSilver,
+    resume: (id: string) => keepCustomerPlan(id, "sister"),
+  } as const;
+  const step = typeof body?.action === "string" && Object.hasOwn(STEPS, body.action) ? STEPS[body.action as keyof typeof STEPS] : null;
+  const switching = !!step;
   if (!rateLimit(`sister-premium-plan:${switching ? "switch:" : ""}${clientIp(req)}`, switching ? 5 : 20, 10 * 60_000).ok) {
     return NextResponse.json({ error: "Too many tries." }, { status: 429, headers });
   }
@@ -41,8 +48,8 @@ export async function POST(req: Request) {
     if (switching) return NextResponse.json({ error: "No subscription on this account." }, { status: 400, headers });
     return NextResponse.json({ ok: true, level, plan: null, trialing: false, cancelling: false, canSwitchAnnual: false }, { headers });
   }
-  if (switching) {
-    const r = upgrading ? await upgradeCustomerToGold(user.stripeCustomerId) : await switchCustomerToAnnual(user.stripeCustomerId);
+  if (step) {
+    const r = await step(user.stripeCustomerId);
     return NextResponse.json(r.body, { status: r.status, headers });
   }
   const d = await getPremiumSubscriptionDetails(user.stripeCustomerId);
@@ -54,6 +61,8 @@ export async function POST(req: Request) {
       ok: true,
       level,
       canUpgradeGold: level === "silver" && !!d && d.status === "active" && !cancelling,
+      canGoSilver: d?.status === "active" && !cancelling && newPlanOfPrice(d.priceId) === "gold",
+      canKeep: cancelling,
       plan,
       trialing,
       cancelling,
