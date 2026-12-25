@@ -332,12 +332,12 @@ test("every literal 'Premium' nav entry point navigates straight to /premium, no
     "src/components/UserMenu.tsx",
   ]) {
     const src = read(file);
-    // Navbar's links go through GetPremiumLink (2026-10-15), itself a PremiumNavLink.
-    assert.match(src, /PremiumNavLink|GetPremiumLink/, `${file} must use PremiumNavLink, not the dialog, for its "Premium" link`);
+    // Navbar's are the Premium drop-down (2026-12-25), whose last line is a plain link to the plans.
+    assert.match(src, /PremiumNavLink|<PremiumMenu/, `${file} must link to the plans, not open the dialog, for its "Premium" link`);
     assert.ok(!/usePremiumDialog/.test(src), `${file} must no longer import the dialog hook at all`);
   }
   assert.ok(!/usePremiumDialog/.test(read("src/components/CinematicNavMenu.tsx")));
-  assert.match(read("src/components/GetPremiumLink.tsx"), /<PremiumNavLink/);
+  assert.match(read("src/components/plans/PremiumMenu.tsx"), /<a className="pl-menu-all" href=\{PLAN_SITE\.plansHref\}/);
 });
 
 test("PremiumButton (the gated-tool-wall CTA) still opens the dialog — this instruction never touched it", () => {

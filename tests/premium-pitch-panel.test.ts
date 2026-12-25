@@ -18,7 +18,7 @@ const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
 // ─────────────────────────────────────────────────────────────────────────────
 
 
-test("the header sells Premium with the shiny GetPremiumLink; rail and menu stay plain (2026-10-15)", () => {
+test("the header sells Premium with the drop-down; rail and menu stay plain (2026-12-25)", () => {
   // Parts 1 and 2 of the 2026-09-10 brief are reversed: the owner moved every
   // upgrade prompt to where a free account hits a limit, "not in popups and
   // headers" (DECISIONS.md, "Free limits: charge for what people use every
@@ -29,7 +29,7 @@ test("the header sells Premium with the shiny GetPremiumLink; rail and menu stay
   // REVERSED FOR THE HEADER 2026-10-15 (owner: "get premium … shiny … a
   // gradient and shining"): both header slots carry GetPremiumLink, whose
   // .premium-cta is the gold gradient and light sweep in globals.css.
-  assert.match(leftCluster, /<GetPremiumLink/, "/premium stays reachable from the phone header");
+  assert.match(leftCluster, /<PremiumMenu className="hidden shrink-0 min-\[400px\]:block lg:hidden" \/>/, "/premium stays reachable from the phone header, as the same drop-down (owner, 2026-12-25)");
   assert.match(code, /<PremiumMenu className="max-lg:hidden/, "and from the desktop row, as a drop-down (owner, 2026-12-25)");
   assert.match(read("src/app/globals.css"), /^\.premium-cta \{/m, "the shiny button style");
   // Reworked twice the same day: first no gold fill ("the whole thing highlighted

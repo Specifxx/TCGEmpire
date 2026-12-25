@@ -252,6 +252,9 @@
 .pl-menu-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; border: 0; border-radius: 99px; padding: 6px 15px; font-size: 0.9rem !important; font-weight: 700; white-space: nowrap; color: #14172b !important; background: linear-gradient(100deg, #ffe9b0, #f3c65a 50%, #ffe08a); }
 .pl-menu-btn svg { transition: transform 0.15s; }
 .pl-menu-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+/* Beside the logo on a phone it shares the row with Log in and Sign up. */
+@media (max-width: 639px) { .pl-menu-btn { gap: 4px; min-height: 44px; padding: 6px 8px; font-size: 0.76rem !important; } }
+@media (max-width: 479px) { .pl-menu-btn { gap: 2px; padding: 6px 5px; font-size: 0.72rem !important; } }
 .pl-menu-panel { position: fixed; z-index: 80; left: 50%; transform: translateX(-50%); width: min(1040px, calc(100vw - 24px)); max-height: calc(100vh - 90px); overflow-y: auto; padding-top: 8px; }
 .pl-menu-panel[hidden] { display: none; }
 .pl-menu-grid { display: grid; gap: 6px 22px; border: 1px solid var(--p-line); border-radius: 18px; padding: 18px; background: radial-gradient(50% 70% at 0 0, color-mix(in srgb, #6a6be0 20%, transparent), transparent 70%), radial-gradient(45% 70% at 100% 0, color-mix(in srgb, #2bb7ad 16%, transparent), transparent 70%), var(--p-bg); box-shadow: var(--p-shade); }

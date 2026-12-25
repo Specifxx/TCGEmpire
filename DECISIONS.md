@@ -30563,6 +30563,9 @@ the model for the layout. Our own names and words throughout ("some of the copie
 
 `tests/plans.test.ts`.
 
+**On a phone too (25 Dec).** The header's "Pricing" link below 1024px is now the same Premium drop-down, from 400px wide
+(`tests/mobile-header-fit.test.ts`); narrower phones have no room beside Log in and Sign up, and use the menu's Premium list.
+
 ## 2026-12-25: One guides section on the home pages
 
 Owner, 25 Dec: "why do we have 2 guide sections on Rift Compare? … We should probably get rid of the guides at the bottom." The

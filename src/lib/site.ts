@@ -377,13 +377,13 @@ export function premiumPriceIncreaseAnnounced(): boolean {
 // invented future figure (tests/premium-price-increase.test.ts).
 export function premiumLockInLine(): string {
   return premiumPriceIncreaseAnnounced()
-    ? `Premium's price rises on 1 January 2027, to ${PREMIUM_NEXT_PRICE_AMOUNT}/${PREMIUM_PRICE_PERIOD} or ${PREMIUM_NEXT_ANNUAL_AMOUNT}/year. Subscribe before then to keep ${PREMIUM_PRICE_AMOUNT}/${PREMIUM_PRICE_PERIOD} for as long as you stay subscribed. Existing subscribers are never re-priced.`
+    ? `Silver's price rises on 1 January 2027, to ${PREMIUM_NEXT_PRICE_AMOUNT}/${PREMIUM_PRICE_PERIOD} or ${PREMIUM_NEXT_ANNUAL_AMOUNT}/year. Subscribe before then to keep ${PREMIUM_PRICE_AMOUNT}/${PREMIUM_PRICE_PERIOD} for as long as you stay subscribed. Existing subscribers are never re-priced.`
     : `No contract: cancel anytime from your account page, in a couple of clicks.`;
 }
 
 export function premiumLockInHeadline(): string {
   return premiumPriceIncreaseAnnounced()
-    ? `Price increasing soon — lock in ${PREMIUM_PRICE_AMOUNT}/${PREMIUM_PRICE_PERIOD} now`
+    ? `Price going up: lock in ${PREMIUM_PRICE_AMOUNT}/${PREMIUM_PRICE_PERIOD} now.`
     : `Premium is ${PREMIUM_PRICE_AMOUNT}/${PREMIUM_PRICE_PERIOD} — cancel anytime`;
 }
 
