@@ -19,6 +19,12 @@ import { guidesForTool } from "@/lib/content/tool-guides";
 // client-side from the per-market price columns, like the set pages.
 export const revalidate = 86400;
 
+// Empty on purpose, as on /decks/[slug]: without it Next ignores `revalidate` on a [slug] page and builds it again on every visit
+// (2026-12-25). Nothing is prerendered at build.
+export function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const domain = domainBySlug(params.slug);
   if (!domain) return notFoundMetadata("Domain");

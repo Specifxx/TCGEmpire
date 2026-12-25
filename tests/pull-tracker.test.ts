@@ -77,7 +77,8 @@ test("pages: cached six hours, shares kept out of the index, and the tracker is 
   assert.ok(SIGNUP_SOURCES.has("pull_tracker"));
   const page = read("src/app/tools/pull-tracker/[set]/page.tsx");
   assert.match(page, /export const revalidate = 21600;/);
-  assert.doesNotMatch(page, /generateStaticParams/, "no static prewarming of a database-backed route");
+  // The empty list prerenders nothing; without it Next 14 ignores `revalidate` and rebuilds the page on every visit (2026-12-25).
+  assert.match(page, /export function generateStaticParams\(\)[^{]*\{\s*return \[\];\s*\}/, "saved after the first visit, and no static prewarming of a database-backed route");
   const share = read("src/app/tools/pull-tracker/[set]/s/[code]/page.tsx");
   assert.match(share, /export const revalidate = 21600;/);
   assert.match(share, /robots: \{ index: false, follow: true \}/);
