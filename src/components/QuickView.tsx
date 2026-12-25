@@ -13,6 +13,7 @@ import { isFallbackRetailer, displayRarity, isUltimate, isOvernumbered, isSignat
 import { COUNTRIES, INTL_ENABLED } from "@/lib/country";
 import { quickOffer } from "@/lib/quick-offer";
 import { loadQuickPrices } from "@/lib/quick-prices";
+import { cardApi, cardFetch, warmCard } from "@/lib/quick-card-request";
 import { QuickOfferBox } from "./QuickOfferBox";
 import { tcgReferenceRows } from "@/lib/tcg-reference";
 import { TcgMarketPrice } from "./TcgMarketPrice";
@@ -84,6 +85,13 @@ export function QuickViewProvider({
   providers?: ("google" | "discord")[];
 }) {
   const [card, setCard] = useState<CardTileData | null>(null);
+  // A plain link's card while its data is on the way: the pop-up opens on the click with what the link itself shows.
+  const [waiting, setWaiting] = useState<Waiting | null>(null);
+  const waitingRef = useRef<Waiting | null>(null);
+  const wait = useCallback((w: Waiting | null) => {
+    waitingRef.current = w;
+    setWaiting(w);
+  }, []);
   const pushedRef = useRef(false);
   const openedAtRef = useRef(0);
   // The last card shown, kept around through a close so the panel still has
@@ -108,6 +116,7 @@ export function QuickViewProvider({
       router.push(cardHref(c));
       return;
     }
+    wait(null);
     setCard(c);
     const url = cardHref(c);
     if (typeof window !== "undefined" && window.location.pathname !== url) {
@@ -130,20 +139,22 @@ export function QuickViewProvider({
       collectorNumber: c.collectorNumber,
       imageSrc: cardImageSrc(c),
     });
-  }, [router]);
+  }, [router, wait]);
 
   const close = useCallback(() => {
+    wait(null);
     setCard(null);
     if (pushedRef.current) {
       pushedRef.current = false;
       window.history.back(); // restore the previous URL
     }
-  }, []);
+  }, [wait]);
 
   // Owner, 2026-11-17: the quick view opens from EVERY card link, not only the tiles that wrap CardQuickLink. A plain /card/<slug>
   // link is caught in the capture phase (before Next's Link would navigate), its default is stopped, and once the click has been
-  // handled everywhere: if nothing called open() meanwhile (a tile's own handler does), the card is read from /api/card/<slug> and
-  // opened; if that read fails the browser goes to the card's page as it always did.
+  // handled everywhere: if nothing called open() meanwhile (a tile's own handler does), the pop-up opens at once with the link's own
+  // name and picture (2026-12-25: it used to stay shut until the server answered), the card is read from /api/card/<slug> and drawn;
+  // if that read fails the browser goes to the card's page as it always did.
   useEffect(() => {
     const onDocClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -160,40 +171,104 @@ export function QuickViewProvider({
       const at = performance.now();
       setTimeout(() => {
         if (openedAtRef.current >= at) return; // the link's own handler opened it
-        fetch(`/api/card/${m[1]}`)
+        const w = waitingFor(a, href);
+        wait(w);
+        warmCard(m[1]);
+        cardFetch(cardApi(m[1]))
           .then((r) => (r.ok ? r.json() : Promise.reject(new Error("card"))))
           .then((d: CardTileData) => {
             if (!d?.id) throw new Error("card");
-            open(d);
+            // Closed, or another card opened, while it was on the way.
+            if (waitingRef.current === w) open(d);
           })
-          .catch(() => window.location.assign(href));
+          .catch(() => waitingRef.current === w && window.location.assign(href));
       }, 0);
     };
+    // A mouse that rests on a card link asks for its prices, so most pop-ups open with them (as on DexCompare and MTG Compare).
+    let rest: ReturnType<typeof setTimeout> | undefined;
+    const onOver = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      clearTimeout(rest);
+      const href = (e.target as Element | null)?.closest?.("a[href^='/card/']")?.getAttribute("href") ?? "";
+      const m = /^\/card\/([^/?#]+)\/?$/.exec(href);
+      if (m && !qv0Skips()) rest = setTimeout(() => warmCard(m[1]), REST_MS);
+    };
     document.addEventListener("click", onDocClick, true);
-    return () => document.removeEventListener("click", onDocClick, true);
-  }, [open]);
+    document.addEventListener("pointerover", onOver, { passive: true });
+    return () => {
+      clearTimeout(rest);
+      document.removeEventListener("click", onDocClick, true);
+      document.removeEventListener("pointerover", onOver);
+    };
+  }, [open, wait]);
 
   // Back/forward button: just close the modal (the URL has already changed).
   useEffect(() => {
     const onPop = () => {
       pushedRef.current = false;
+      wait(null);
       setCard(null);
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
-  }, []);
+  }, [wait]);
 
   return (
     <Ctx.Provider value={{ open }}>
       {children}
-      <Dialog open={!!card} onClose={close} size="3xl" z="overlay" labelledBy="quickview-title">
+      <Dialog open={!!card || !!waiting} onClose={close} size="3xl" z="overlay" labelledBy="quickview-title">
         {/* Keyed by card so switching cards remounts the modal (resets
             collection state, prices and chart instead of leaking them across
             cards) — displayCard, not card, so the key stays stable through
             the close animation instead of unmounting mid-fade. */}
-        {displayCard && <QuickViewModal key={displayCard.id} card={displayCard} onClose={close} providers={providers} />}
+        {!card && waiting && <QuickViewWaiting waiting={waiting} onClose={close} />}
+        {displayCard && !(waiting && !card) && <QuickViewModal key={displayCard.id} card={displayCard} onClose={close} providers={providers} />}
       </Dialog>
     </Ctx.Provider>
+  );
+}
+
+/** How long a mouse rests on a card link before its prices are asked for: a pointer crossing the grid asks for nothing. */
+const REST_MS = 70;
+
+interface Waiting {
+  href: string;
+  name: string;
+  img: string | null;
+}
+
+/** What a plain card link shows: its picture and its name (the picture's description, or a short text). */
+function waitingFor(a: HTMLAnchorElement, href: string): Waiting {
+  const img = a.querySelector("img");
+  const text = (a.textContent ?? "").replace(/\s+/g, " ").trim();
+  return { href, name: img?.alt.split(" — ")[0] || (text.length <= 80 ? text : ""), img: img?.currentSrc || img?.src || null };
+}
+
+/** The pop-up in the moment before a plain link's card has loaded: the same shell, so nothing moves when the card arrives. */
+function QuickViewWaiting({ waiting, onClose }: { waiting: Waiting; onClose: () => void }) {
+  return (
+    <div className="h-[88vh] overflow-hidden rounded-2xl border border-ink-700 bg-ink-900 shadow-2xl">
+      <button onClick={onClose} aria-label="Close" className="absolute right-3 top-3 z-20 tap-icon  rounded-full bg-ink-950/80 text-slate-300 hover:text-white">
+        ✕
+      </button>
+      <div className="grid max-h-[88vh] content-start gap-0 overflow-y-auto sm:grid-cols-[260px_1fr]">
+        <div className="bg-ink-950/40 p-3 pr-14 max-sm:flex max-sm:items-center max-sm:gap-3 sm:p-4">
+          <div className="aspect-[5/7] w-20 shrink-0 overflow-hidden rounded-xl bg-ink-800 sm:mx-auto sm:w-full">
+            {/* eslint-disable-next-line @next/next/no-img-element -- the picture the link already shows, from the browser's own cache */}
+            {waiting.img && <img src={waiting.img} alt="" aria-hidden="true" className="h-full w-full object-cover" />}
+          </div>
+          <a href={waiting.href} className="btn-primary flex min-h-11 w-full justify-center text-sm max-sm:min-w-0 max-sm:flex-1 max-sm:text-center sm:mt-3">
+            See full page: price history and details →
+          </a>
+        </div>
+        <div className="flex min-w-0 flex-col p-4 max-sm:pt-1 sm:p-5">
+          <h2 id="quickview-title" className="break-words pr-10 text-lg font-extrabold text-white sm:text-xl">{waiting.name || "Card prices"}</h2>
+          <p role="status" className="mt-4 flex items-center gap-2 text-sm text-slate-400">
+            <Spinner /> Loading prices…
+          </p>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -283,7 +358,7 @@ function QuickViewModal({
     const ref = card.slug ?? card.id;
     setPriceError(false);
     setPrices(null);
-    loadQuickPrices<RetailerPrice, AdListing, GradedRow>(`/api/card/${ref}`, { signal: controller.signal }).then((res) => {
+    loadQuickPrices<RetailerPrice, AdListing, GradedRow>(cardApi(ref), { signal: controller.signal, fetchImpl: cardFetch }).then((res) => {
       if (controller.signal.aborted) return;
       if (!res.ok) {
         setPriceError(true);

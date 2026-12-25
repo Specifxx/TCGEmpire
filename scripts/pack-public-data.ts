@@ -18,6 +18,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { packDir, snapshotDir } from "../src/lib/public-data/format";
 import { packPublicData } from "../src/lib/public-data/pack";
+import { packPriceHistory } from "../src/lib/price-history-store";
 
 const started = Date.now();
 try {
@@ -26,6 +27,8 @@ try {
   else {
     const mb = (n: number) => (n / 1e6).toFixed(1);
     console.log(`[pack-public-data] ${r.cards} cards' listings and the tables: ${mb(r.bytesIn)} MB -> ${r.files} files, ${mb(r.bytesOut)} MB, in ${Date.now() - started} ms.`);
+    // The card and TCGplayer price series as one file each: a fresh server reads 2 files instead of ~190.
+    console.log(`[pack-public-data] price history: ${mb(packPriceHistory())} MB.`);
   }
 } catch (err) {
   // Leave no half-written pack behind: without its marker the reader ignores
