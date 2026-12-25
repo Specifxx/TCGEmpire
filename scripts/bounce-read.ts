@@ -82,7 +82,9 @@ async function main() {
     out.push("site\tvisitors\tbounce%\tpages/visitor\tbuy clickers/100 phone visitors");
     for (const [site, projectId] of Object.entries(SITES)) {
       const base = { teamId: cred.team, projectId, since, until, environment: "production" };
-      const tot = rowsOf(await get(VISITS, { ...base, filter: PHONE }, cred.token));
+      // The API needs a `by`: group by device and keep the phone row.
+      const isPhone = (r: Row) => /^mobile$/i.test(String(r.deviceType ?? ""));
+      const tot = rowsOf(await get(VISITS, { ...base, by: "deviceType", limit: "20" }, cred.token)).filter(isPhone);
       if (!printedKeys) {
         out.push(`(row fields Vercel returned: ${Object.keys(tot[0] ?? {}).join(", ") || "none"})`);
         printedKeys = true;
@@ -102,7 +104,7 @@ async function main() {
         red = { v: rr.reduce((a, r) => a + visitors(r), 0), pv: rr.reduce((a, r) => a + pageviews(r), 0), bv: rr.reduce((a, r) => a + visitors(r) * ((bounceOf(r) ?? NaN) / 100), 0), known: rr.every((r) => bounceOf(r) !== null) };
         break;
       }
-      const clk = rowsOf(await get(EVENTS, { ...base, filter: `eventName eq 'buy_click' and ${PHONE}` }, cred.token)).reduce((a, r) => a + visitors(r), 0);
+      const clk = rowsOf(await get(EVENTS, { ...base, by: "deviceType", limit: "20", filter: "eventName eq 'buy_click'" }, cred.token)).filter(isPhone).reduce((a, r) => a + visitors(r), 0);
       const v = Math.max(0, t.v - red.v);
       const pv = Math.max(0, t.pv - red.pv);
       const hasBounce = t.b !== null && red.known;
