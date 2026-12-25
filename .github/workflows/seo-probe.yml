@@ -12,7 +12,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [analytics, dexcompare.io, mtgcompare.app]
+        include:
+          - part: dexcompare.io
+            ins: /us/p/perfect-order-booster-box,/us/p/journey-together-booster-pack,/us/p/chaos-rising-booster-box,/ca/guides/cheapest-pokemon-booster-box,/us/sets/delta-reign,/us
+          - part: mtgcompare.app
+            ins: /us/p/bloomburrow-collector-booster-box,/us/p/tarkir-dragonstorm-play-booster-box,/ca/p/foundations-play-booster-box,/us/p/foundations-play-booster-box,/us/guides/best-magic-sets-to-buy,/us
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,4 +25,5 @@ jobs:
       - env:
           GSC_SA_KEY: ${{ secrets.GSC_SA_KEY }}
           PART: ${{ matrix.part }}
+          INS: ${{ matrix.ins }}
         run: node probe.mjs

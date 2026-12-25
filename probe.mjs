@@ -7,52 +7,18 @@ const s = createSign("RSA-SHA256"); s.update(head);
 const tok = (await (await fetch("https://oauth2.googleapis.com/token", { method: "POST", body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: `${head}.${b64(s.sign(sa.private_key))}` }) })).json()).access_token;
 const H = { Authorization: `Bearer ${tok}`, "Content-Type": "application/json" };
 const day = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
-const q = async (site, body) => { const rows = []; for (let st = 0; st < 100000; st += 25000) { const r = await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`, { method: "POST", headers: H, body: JSON.stringify({ rowLimit: 25000, startRow: st, dataState: "all", ...body }) }); const j = await r.json(); if (j.error) { console.log(site, j.error.message); return rows; } rows.push(...(j.rows ?? [])); if ((j.rows ?? []).length < 25000) break; } return rows; };
-if (process.env.PART === "analytics") {
-const sites = (await (await fetch("https://www.googleapis.com/webmasters/v3/sites", { headers: H })).json()).siteEntry ?? [];
-console.log("## PROPERTIES", sites.map((x) => x.siteUrl + ":" + x.permissionLevel).join(" "));
-const BUY = new Set(["usa", "can", "gbr", "aus", "nzl", "sgp", "irl"]);
-const tot = (rows) => rows.reduce((a, r) => { a.c += r.clicks; a.i += r.impressions; a.p += r.position * r.impressions; return a; }, { c: 0, i: 0, p: 0 });
-console.log("## WEEKS (buying countries only): clicks/impr/pos, newest first");
-await Promise.all(sites.map(async (x) => {
-  const rows = await q(x.siteUrl, { startDate: day(70), endDate: day(1), dimensions: ["date", "country"] });
-  if (!rows.length) return; const w = [];
-  for (let k = 0; k < 9; k++) { const a = tot(rows.filter((r) => BUY.has(r.keys[1]) && r.keys[0] <= day(1 + 7 * k) && r.keys[0] > day(8 + 7 * k))); w.push(`${a.c}/${a.i}/${a.i ? (a.p / a.i).toFixed(0) : "-"}`); }
-  console.log(x.siteUrl, w.join("  "));
-}));
-const tpl = (u) => { const p = new URL(u).pathname.split("/").filter(Boolean); const reg = /^(us|uk|au|ca|nz|eu|sg|ae)$/.test(p[0]) ? p.shift() : "-"; return [reg, p.length === 0 ? "home" : p.length === 1 ? "/" + p[0] : "/" + p[0] + "/*"]; };
-for (const h of ["dexcompare.io", "mtgcompare.app", "riftcompare.com", "tcgprices.app", "opcompare.app"]) {
-  const site = "sc-domain:" + h;
-  const rows = await q(site, { startDate: day(29), endDate: day(1), dimensions: ["page"] });
-  const m = {}, reg = {};
-  for (const r of rows) { const [g, t] = tpl(r.keys[0]); for (const [o, k] of [[m, t], [reg, g]]) { const e = (o[k] ??= { c: 0, i: 0, p: 0, n: 0 }); e.c += r.clicks; e.i += r.impressions; e.p += r.position * r.impressions; e.n++; } }
-  const show = (o, n) => Object.entries(o).sort((a, b) => b[1].c - a[1].c || b[1].i - a[1].i).slice(0, n).map(([k, e]) => `${k} pages=${e.n} clicks=${e.c} impr=${e.i} pos=${(e.p / e.i).toFixed(1)}`).join("\n  ");
-  console.log(`## ${h} 28d by template\n  ${show(m, 22)}\n by region\n  ${show(reg, 9)}`);
-  console.log(" top pages\n  " + rows.sort((a, b) => b.clicks - a.clicks).slice(0, 25).map((r) => `${new URL(r.keys[0]).pathname} ${r.clicks}/${r.impressions}/${r.position.toFixed(0)}`).join("\n  "));
-  const qs = await q(site, { startDate: day(29), endDate: day(1), dimensions: ["query"] });
-  console.log(" top queries by impressions\n  " + qs.sort((a, b) => b.impressions - a.impressions).slice(0, 45).map((r) => `${r.keys[0]} ${r.clicks}/${r.impressions}/${r.position.toFixed(0)}`).join("\n  "));
-  const sm = (await (await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/sitemaps`, { headers: H })).json()).sitemap ?? [];
-  console.log(" sitemaps\n  " + sm.map((x) => `${x.path} read=${x.lastDownloaded} pending=${x.isPending} err=${x.errors} n=${x.contents?.[0]?.submitted}`).join("\n  "));
+const T = () => ({ signal: AbortSignal.timeout(25000) });
+const UA = "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";
+const h = process.env.PART, site = "sc-domain:" + h;
+const G = "https://www.googleapis.com/webmasters/v3/sites/" + encodeURIComponent(site);
+for (const u of ["sitemap.xml", "sitemap/0.xml", "sitemap/2.xml"]) console.log("GSC", u, JSON.stringify(await (await fetch(`${G}/sitemaps/${encodeURIComponent(`https://${h}/${u}`)}`, { headers: H, ...T() })).json()));
+for (const p of ["/sitemap.xml", "/sitemap/0.xml", "/sitemap/1.xml", "/sitemap/2.xml", "/sitemap/3.xml", "/sitemap/4.xml", "/sitemap/8.xml", "/robots.txt", "/us"]) {
+  for (const ua of [UA, "curl/8"]) { const t = Date.now(); const r = await fetch(`https://${h}${p}`, { headers: { "user-agent": ua, "accept-encoding": "gzip" }, ...T() }).catch((e) => ({ status: String(e), headers: new Headers(), text: async () => "" })); const b = await r.text();
+    console.log("FETCH", p, ua.slice(0, 6), r.status, Date.now() - t + "ms", b.length, ["content-type", "cache-control", "x-vercel-cache", "x-matched-path", "x-robots-tag", "vary", "x-vercel-mitigated", "age"].map((k) => k + "=" + r.headers.get(k)).join(" "), p.includes("sitemap") ? "urls=" + (b.match(/<loc>/g) ?? []).length + " first=" + b.slice(0, 160).replace(/\n/g, "") : "dpl=" + (b.match(/\?dpl=/g) ?? []).length); }
 }
-
-process.exit(0);
-}
-const tpl = (u) => { const p = new URL(u).pathname.split("/").filter(Boolean); const reg = /^(us|uk|au|ca|nz|eu|sg|ae)$/.test(p[0]) ? p.shift() : "-"; return [reg, p.length === 0 ? "home" : p.length === 1 ? "/" + p[0] : "/" + p[0] + "/*"]; };
-const ins = async (h, p) => { for (let t = 0; t < 3; t++) { const r = await fetch("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", { method: "POST", headers: H, body: JSON.stringify({ inspectionUrl: `https://${h}${p}`, siteUrl: "sc-domain:" + h }), signal: AbortSignal.timeout(25000) }).catch(() => null); if (r?.ok) return (await r.json()).inspectionResult?.indexStatusResult ?? {}; await new Promise((f) => setTimeout(f, 2000)); } return { coverageState: "ERR" }; };
-for (const h of [process.env.PART]) {
-  const idx = await (await fetch(`https://${h}/sitemap.xml`)).text(); const urls = [];
-  const locs = (t) => [...t.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  if (idx.includes("<sitemapindex")) for (const c of locs(idx)) urls.push(...locs(await (await fetch(c)).text())); else urls.push(...locs(idx));
-  const paths = [...new Set(urls.map((u) => new URL(u).pathname))]; console.log(`## ${h} sitemap URLs ${paths.length}`);
-  const by = {}; for (const p of paths) { const k = tpl("https://x" + p).join(" "); by[k] = (by[k] ?? 0) + 1; } console.log(Object.entries(by).sort((a, b) => b[1] - a[1]).map((e) => e.join("=")).join("; "));
-  const set = new Set(paths); const prods = paths.filter((p) => p.startsWith("/us/p/")).map((p) => p.slice(3)).filter((r) => ["au", "uk", "ca"].every((g) => set.has(`/${g}${r}`)));
-  const sample = prods.filter((_, i) => i % Math.max(1, Math.floor(prods.length / 40)) === 0).slice(0, 40);
-  const jobs = sample.flatMap((r) => ["us", "au", "uk", "ca"].map((g) => [g, r])); const out = {};
-  await Promise.all(Array.from({ length: 40 }, async () => { while (jobs.length) { const [g, r] = jobs.shift(); (out[r] ??= {})[g] = await ins(h, `/${g}${r}`); } }));
-  const st = {}; let canonOther = 0;
-  for (const r of sample) { const line = ["us", "au", "uk", "ca"].map((g) => { const o = out[r][g]; (st[g] ??= {})[o.coverageState] = (st[g][o.coverageState] ?? 0) + 1; const gc = o.googleCanonical ? new URL(o.googleCanonical).pathname : ""; const other = gc && gc !== `/${g}${r}`; if (other) canonOther++; return `${g}:${(o.coverageState ?? "?").slice(0, 14)}${other ? "->" + gc : ""}@${(o.lastCrawlTime ?? "never").slice(0, 10)}`; }); console.log(r, line.join(" | ")); }
-  console.log("STATE", JSON.stringify(st), "canonical elsewhere", canonOther);
-  const hub = paths.filter((p) => !p.includes("/p/")); const hs = hub.filter((_, i) => i % Math.max(1, Math.floor(hub.length / 100)) === 0).slice(0, 100); const hst = {}; const hj = [...hs];
-  await Promise.all(Array.from({ length: 40 }, async () => { while (hj.length) { const p = hj.shift(); const o = await ins(h, p); const k = tpl("https://x" + p).join(" "); (hst[k] ??= {})[o.coverageState] = (hst[k][o.coverageState] ?? 0) + 1; } }));
-  console.log("NON-PRODUCT", Object.entries(hst).map(([k, v]) => k + " " + JSON.stringify(v)).join("\n  "));
-}
+const rows = []; for (let st = 0; ; st += 25000) { const j = await (await fetch(`${G}/searchAnalytics/query`, { method: "POST", headers: H, body: JSON.stringify({ rowLimit: 25000, startRow: st, dataState: "all", startDate: day(90), endDate: day(1), dimensions: ["page"] }) })).json(); rows.push(...(j.rows ?? [])); if ((j.rows ?? []).length < 25000) break; }
+const m = {};
+for (const r of rows) { const [, g, k, slug] = new URL(r.keys[0]).pathname.match(/^\/(us|uk|au|ca|nz|eu|sg)\/(p|guides|type|sets|pokemon)\/([^/]+)$/) ?? []; if (!g) continue; ((m[k] ??= {})[slug] ??= {})[g] = [r.clicks, r.impressions, Math.round(r.position)]; }
+for (const k of Object.keys(m)) { const by = {}; for (const v of Object.values(m[k])) for (const [g, a] of Object.entries(v)) { const e = (by[g] ??= [0, 0, 0, 0]); e[0]++; e[1] += a[0]; e[2] += a[1]; if (a[0]) e[3]++; } console.log("KIND", k, JSON.stringify(by), "(pages, clicks, impr, pages with a click)"); }
+for (const k of Object.keys(m)) for (const [slug, v] of Object.entries(m[k])) { const c = Object.values(v).reduce((a, x) => a + x[0], 0); const i = Object.values(v).reduce((a, x) => a + x[1], 0); if (k === "guides" || c > 0 || i >= 150) console.log("ROW", k, slug, Object.entries(v).map(([g, a]) => g + ":" + a.join("/")).join(" ")); }
+let n = 0; for (const p of (process.env.INS ?? "").split(",").filter(Boolean)) { const j = await (await fetch("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", { method: "POST", headers: H, body: JSON.stringify({ inspectionUrl: `https://${h}${p}`, siteUrl: site }), ...T() })).json(); const o = j.inspectionResult?.indexStatusResult ?? {}; console.log("INS", p, o.coverageState, o.lastCrawlTime, o.crawledAs, "sitemap=" + JSON.stringify(o.sitemap ?? null), "ref=" + JSON.stringify((o.referringUrls ?? []).slice(0, 3))); }
