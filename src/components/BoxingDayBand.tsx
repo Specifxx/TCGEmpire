@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCountry } from "@/components/CountryProvider";
 import { InlineAds } from "@/components/InlineAds";
 import { COUNTRIES, type Country } from "@/lib/country";
-import type { BoxingPush } from "@/lib/boxing-push";
+import { pushForMarket, type BoxingPush } from "@/lib/boxing-push";
 
 // The Boxing Day band (owner, 2026-12-25: "boxing day deals need to be more fancy and more ads to maximise our earning potential"):
 // a bold red band with the visitor's market's real numbers from today's Top Deals (how many store prices sit under TCGplayer's
@@ -13,8 +13,9 @@ import type { BoxingPush } from "@/lib/boxing-push";
 
 export type BoxingStats = Record<Country, { total: number; best: number | null; photos: { src: string; alt: string }[] }>;
 
-export function BoxingDayBand({ push, stats, part = "all", className = "" }: { push: BoxingPush; stats: BoxingStats; part?: "all" | "band" | "rest"; className?: string }) {
+export function BoxingDayBand({ push: season, stats, part = "all", className = "" }: { push: BoxingPush; stats: BoxingStats; part?: "all" | "band" | "rest"; className?: string }) {
   const { country } = useCountry();
+  const push = pushForMarket(season, country);
   const s = stats[country] ?? stats.US;
   const where = COUNTRIES[country]?.adjective ?? "US";
   // The ad tiles alone, lower on the page, under the band at the top (owner, 2026-12-25: "it should go at the top").
