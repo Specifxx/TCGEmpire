@@ -68,6 +68,8 @@ const CLICKS_PER_PAGE = Number(process.env.CLICKS ?? 4);
 // A person's browser. Our /go routes untag requests that look like bots (lib/bot-click.ts), which would read as a leak.
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 const GO = /^\/(?:[a-z]{2}\/)?(go|out|api\/go|api\/out|l|r)(\/|$)/;
+/** The page types that carry a price table, with or without a market in front. */
+const PRODUCT_SEG = /^(?:\/singles)?\/(?:[a-z]{2}\/)?(product|p|card|sealed|set|figure|kit)\/[^/]+/i;
 const SKIP_SEG = /^(about|terms|privacy|contact|login|signin|sign-in|account|admin|api|our-sites|premium|disclosure|methodology|cookies|feedback|advertise|creators|press|careers|_next|cdn-cgi|auth|me|profile|settings|watching|dashboard|alerts)$/i;
 const TRACK = /\/_vercel\/insights\/event|\/api\/(click|clicks|track|event|events|buy|out-click|beacon|analytics)|google-analytics\.com\/(g\/)?collect|\/g\/collect|plausible\.io\/api\/event|\/api\/v\d\/click/i;
 // Every analytics request the audit's pages make is answered here and never reaches the site's stats (Lena's A42, 25 Dec:
@@ -293,7 +295,11 @@ function internalPages(found: Array<{ href: string }>, origin: URL, basePath: st
     bySeg.set(seg, list);
   }
   // Two per section, deepest first (a product or a guide beats its hub), sections in turn so every page type is read.
+  // Product pages go first: a site with more sections than the page cap (Scent's menu) never had its price tables opened, so its
+  // eBay and Amazon rows went untested (2026-12-25).
+  const buyFirst = (p: string) => (PRODUCT_SEG.test(p) ? 0 : 1);
   const lists = [...bySeg.values()].map((l) => l.sort((a, b) => b.split("/").length - a.split("/").length).slice(0, 2));
+  lists.sort((a, b) => buyFirst(a[0]!) - buyFirst(b[0]!));
   const out: string[] = [];
   for (let i = 0; i < 2; i++) for (const l of lists) if (l[i]) out.push(l[i]!);
   return out;
