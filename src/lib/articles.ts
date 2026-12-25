@@ -9774,6 +9774,8 @@ Buying from overseas, or curious about other markets? See **[the US](/blog/buy-r
     ],
     body: `If you **buy Riftbound cards in the US**, you already know the problem: TCGplayer says one price, eBay says another, and the local game store's webstore says a third. The US has the deepest Riftbound market in the world — which means the biggest spreads between sellers, and the most money left on the table if you only check one site.
 
+This page is the US close-up. For where to buy Riftbound cards in every market, start with our main **[where to buy Riftbound cards guide](/guides/where-to-buy-riftbound-cards)**: every store we track in six markets, in one place.
+
 ## Why US players use RiftCompare
 
 - **TCGplayer, eBay AND independent stores in one comparison.** We track live USD prices at ${storesIn("US")} US stores — The Mythic Store, Danireon Cards & Games, Gear Gaming, Misty Mountain Games, Hobbiesville, NP Collectibles, The CG Realm, Bards & Cards, PunkOuter Games, GG Legends, Cardboard and Die, Cape Fear Collectibles, Mystery MTG, OneStopTCG and more ([full list](/stores/tracked)) — alongside **TCGplayer's cheapest listing** and **eBay** listings, side by side. Where TCGplayer has no copy in stock, its market price appears below the comparison as a labelled reference, and the [Deal Finder](/tools/deal-finder) measures store prices against it.

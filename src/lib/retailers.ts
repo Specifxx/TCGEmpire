@@ -21,6 +21,9 @@ export interface RetailerInfo {
   // postage (lib/shipping.ts). Measured stores never use them.
   shippingFlatCents: number; // guessed postage per order — charged, labelled "est.", for an unmeasured store
   freeOverCents: number; // guessed free-shipping threshold — recorded, NEVER applied (no AU guess survived measurement)
+  // The page the store asked its profile's "Visit" button to open, as an ordinary link (lib/store-visit.ts).
+  // Only for a store that pays us nothing; omitted = its home page.
+  visitPath?: string;
   shippingNote: string; // the guess as text — not displayed; the probe compares against it
   // Market the store serves. Omitted = "AU" (the original Australian stores).
   // US/UK/SG/CA stores are scraped with ?country=US/GB/SG/CA and priced in
@@ -362,6 +365,7 @@ export const RETAILERS: Record<string, RetailerInfo> = {
     key: "quackopens",
     name: "Quack Opens",
     base: "https://www.quackopens.com.au",
+    visitPath: "/collections/riftbound-singles", // the owner's request, 2026-12-24
     // The store shelves Riftbound in ONE mixed collection — singles and sealed
     // together — so there is no `-singles` handle to point at. That is fine and
     // deliberately not worked around: resolveCardId only ever matches a real

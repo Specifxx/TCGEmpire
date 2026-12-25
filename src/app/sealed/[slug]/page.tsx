@@ -139,6 +139,8 @@ export default async function SealedProductPage({ params }: { params: { slug: st
       <Breadcrumbs
         trail={[
           { name: "Sealed", href: "/sealed" },
+          // The set crumb (2026-12-25, held for the freeze): hub > set > product, the same /sets page the chips link.
+          ...(set ? [{ name: set.name, href: `/sets/${set.slug}` }] : []),
           { name: g.name, href: `/sealed/${params.slug}` },
         ]}
       />

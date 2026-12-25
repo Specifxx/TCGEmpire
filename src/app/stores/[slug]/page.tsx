@@ -12,6 +12,7 @@ import { formatMoney } from "@/lib/format";
 import { shippingPolicyUrl } from "@/lib/retailers";
 import { STORE_PAGES, storeBySlug, storePageName, STORE_THIN_THRESHOLD } from "@/lib/store-pages";
 import { formatMeasuredDate, shippingSummary, type StoreShippingSummary } from "@/lib/shipping";
+import { storeVisitLink } from "@/lib/store-visit";
 import { storeBadgeHtml } from "@/lib/store-badge";
 import { badgeMonth, storeClaim } from "@/lib/store-wins";
 import { StoreCheapestBadge } from "@/components/StoreCheapestBadge";
@@ -144,6 +145,7 @@ export default async function StorePage({ params }: { params: { slug: string } }
     console.error(`stores/${store.key}: store-wins unreadable:`, e);
   }
   const policyUrl = shippingPolicyUrl(store.key);
+  const visit = storeVisitLink(store, verified != null);
   const siblings = STORE_PAGES.filter((s) => (s.country ?? "AU") === country && s.slug !== store.slug);
   // The market's buying guide and the all-markets one, for "Is it the
   // cheapest?". Resolved against the PUBLISHED articles (in memory, no query),
@@ -288,9 +290,9 @@ export default async function StorePage({ params }: { params: { slug: string } }
         <StoreShipping summary={shippingSummary(store.key)} storeName={store.name} policyUrl={policyUrl} />
         <div className="mt-4 flex flex-wrap gap-2">
           <a
-            href={store.base}
+            href={visit.href}
             target="_blank"
-            rel="sponsored nofollow noopener noreferrer"
+            rel={visit.rel}
             className="btn-buy text-sm"
           >
             Visit {store.name} →

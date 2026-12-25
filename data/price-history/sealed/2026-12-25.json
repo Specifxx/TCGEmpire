@@ -28,7 +28,7 @@
       "CA": 119999,
       "EU": 71400,
       "UK": 71999,
-      "US": 81380
+      "US": 81350
     },
     "LGC|Booster Pack": {
       "AU": 999,
@@ -117,7 +117,7 @@
       "AU": 258000,
       "CA": 119999,
       "EU": 58500,
-      "US": 87995
+      "US": 89999
     },
     "OGN|Booster Pack": {
       "AU": 1900,
@@ -212,7 +212,7 @@
       "EU": 3195,
       "SG": 4145,
       "UK": 2399,
-      "US": 3494
+      "US": 3446
     },
     "OGS|Proving Grounds Case": {
       "US": 24999
@@ -265,7 +265,7 @@
     },
     "RAD|Pre-Rift Kit": {
       "AU": 5000,
-      "CA": 2999,
+      "CA": 3995,
       "EU": 2500,
       "UK": 2495,
       "US": 1799
@@ -330,11 +330,11 @@
     },
     "SFD|Booster Box": {
       "AU": 26900,
-      "CA": 19220,
+      "CA": 19086,
       "EU": 8990,
       "SG": 15056,
       "UK": 8499,
-      "US": 14941
+      "US": 14950
     },
     "SFD|Booster Case": {
       "AU": 174000,
@@ -345,7 +345,7 @@
     },
     "SFD|Booster Pack": {
       "AU": 1200,
-      "CA": 881,
+      "CA": 875,
       "EU": 687,
       "UK": 449,
       "US": 600
@@ -379,7 +379,7 @@
     },
     "SFD|Champion Deck (Fiora) Display": {
       "AU": 4000,
-      "US": 9883
+      "US": 9133
     },
     "SFD|Champion Deck (Rumble)": {
       "AU": 2700,
@@ -441,7 +441,7 @@
       "AU": 144999,
       "EU": 59399,
       "UK": 65950,
-      "US": 89600
+      "US": 89000
     },
     "UNL|Booster Pack": {
       "AU": 1100,
@@ -473,7 +473,7 @@
     "UNL|Champion Deck (Vex) Display": {
       "AU": 4000,
       "CA": 18346,
-      "US": 12499
+      "US": 11899
     },
     "UNL|Champion Deck (Vi)": {
       "AU": 2500,
@@ -520,7 +520,7 @@
     },
     "VEN|Booster Box": {
       "AU": 17495,
-      "CA": 13999,
+      "CA": 12999,
       "EU": 8700,
       "SG": 12057,
       "UK": 7499,
@@ -535,7 +535,7 @@
     },
     "VEN|Booster Pack": {
       "AU": 1000,
-      "CA": 647,
+      "CA": 643,
       "EU": 450,
       "SG": 800,
       "UK": 399,
@@ -550,7 +550,7 @@
       "US": 2800
     },
     "VEN|Bundle Case": {
-      "US": 47999
+      "US": 46999
     },
     "VEN|Champion Deck": {
       "CA": 3699
@@ -589,7 +589,7 @@
     },
     "VEN|Sleeved Booster": {
       "EU": 3750,
-      "US": 775
+      "US": 749
     },
     "VEN|Sleeved Booster (Art Set)": {
       "US": 2380
