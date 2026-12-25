@@ -150,7 +150,7 @@ export function lastUpgradeFeature(): UpgradeFeature {
 }
 
 /** A click through to checkout. */
-export function trackUpgradeCta(ctx: UpgradeContext, plan: "plus" | "premium", billingPeriod: "monthly" | "annual"): void {
+export function trackUpgradeCta(ctx: UpgradeContext, plan: "plus" | "premium" | "gold", billingPeriod: "monthly" | "annual"): void {
   trackEvent("upgrade_cta_click", { ...ctx, plan, billing_period: billingPeriod });
 }
 

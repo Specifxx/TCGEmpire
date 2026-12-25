@@ -35,8 +35,9 @@
 import type Stripe from "stripe";
 import { prisma } from "../src/lib/db";
 import { stripe, stripeEnabled } from "../src/lib/stripe";
-import { tierFromPriceId, normalizeTier, plusPriceIdsConfigured } from "../src/lib/premium";
-import { ENTITLED_STATUSES, priceIdFromSubscription } from "../src/lib/stripe-entitlement";
+import { plusPriceIdsConfigured } from "../src/lib/premium";
+import { storedTierFor } from "../src/lib/plan-stored-tier";
+import { ENTITLED_STATUSES } from "../src/lib/stripe-entitlement";
 
 const FIX = process.env.FIX === "1";
 
@@ -123,8 +124,8 @@ async function main() {
     // none in the environment every price resolves to "premium", and FIX
     // would have stamped every Plus subscriber Premium. The maintenance step
     // forwards STRIPE_PLUS_PRICE_ID / _ANNUAL_ / _LEGACY_PRICE_IDS for this.
-    const liveTier = tierFromPriceId(priceIdFromSubscription(sub));
-    const storedTier = normalizeTier(user.premiumTier);
+    const liveTier = await storedTierFor(user.id, sub);
+    const storedTier = user.premiumTier ?? "premium";
     if (liveTier !== storedTier && plusPriceIdsConfigured()) {
       issue = true;
       problems.push({

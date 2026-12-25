@@ -4,7 +4,7 @@ import { prisma } from "./db";
 import { stripe, stripeEnabled } from "./stripe";
 import { sendEmail, emailShell } from "./email";
 import { SUPPORT_EMAIL, SITE_URL } from "./site";
-import { tierFromPriceId, normalizeTier } from "./premium";
+import { storedTierFor } from "./plan-stored-tier";
 import {
   customerIdOf,
   entitledUntilFromSubscription,
@@ -156,8 +156,8 @@ export async function runStripeReconcile({ notify = true }: { notify?: boolean }
         // switch (Plus → Premium mid-cycle) would never get picked up here.
         // Without this, the reconcile would silently grant full Premium
         // access to every Plus subscriber the moment it ran.
-        const tier = tierFromPriceId(priceIdFromSubscription(sub));
-        const tierChange = normalizeTier(user.premiumTier) !== tier;
+        const tier = await storedTierFor(user.id, sub);
+        const tierChange = (user.premiumTier ?? "premium") !== tier;
         if (!next && !link && !tierChange) continue;
         await prisma.user.update({
           where: { id: user.id },

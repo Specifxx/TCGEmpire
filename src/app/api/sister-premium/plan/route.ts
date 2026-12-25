@@ -4,6 +4,8 @@ import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { stripeEnabled } from "@/lib/stripe";
 import { getPremiumSubscriptionDetails, premiumAnnualEnabled } from "@/lib/premium";
 import { switchCustomerToAnnual } from "@/lib/premium-switch-annual";
+import { upgradeCustomerToGold } from "@/lib/plan-upgrade";
+import { planLevel } from "@/lib/plan-level";
 import { premiumCors, premiumSiteForOrigin, verifyPremiumSession } from "@/lib/sister-premium";
 
 export const dynamic = "force-dynamic";
@@ -13,8 +15,8 @@ export const dynamic = "force-dynamic";
 // (monthly or annual, so the card can mark it), and a monthly subscriber can move to annual IN PLACE (the same Stripe step as
 // Rift's own button, lib/premium-switch-annual.ts): never a checkout, so never a second subscription. Read only on /premium,
 // by a signed-in member; the Stripe read is the same one Rift's own /premium makes.
-//   { token }                        -> { ok, plan: "monthly" | "annual" | null, trialing, cancelling, canSwitchAnnual }
-//   { token, action: "switch-annual" } -> { ok } | { ok, already } | { error }
+//   { token }                        -> { ok, level, canUpgradeGold, plan: "monthly" | "annual" | null, trialing, cancelling, canSwitchAnnual }
+//   { token, action: "switch-annual" | "upgrade-gold" } -> { ok } | { ok, already } | { error }
 export function OPTIONS(req: Request) {
   const origin = req.headers.get("origin");
   return new NextResponse(null, { status: premiumSiteForOrigin(origin) ? 204 : 403, headers: premiumCors(origin) });
@@ -26,19 +28,21 @@ export async function POST(req: Request) {
   const site = premiumSiteForOrigin(origin);
   if (!site) return NextResponse.json({ error: "Not allowed" }, { status: 403, headers });
   const body = (await req.json().catch(() => null)) as { token?: unknown; action?: unknown } | null;
-  const switching = body?.action === "switch-annual";
+  const upgrading = body?.action === "upgrade-gold";
+  const switching = body?.action === "switch-annual" || upgrading;
   if (!rateLimit(`sister-premium-plan:${switching ? "switch:" : ""}${clientIp(req)}`, switching ? 5 : 20, 10 * 60_000).ok) {
     return NextResponse.json({ error: "Too many tries." }, { status: 429, headers });
   }
   const email = await verifyPremiumSession(body?.token, site);
   if (!email) return NextResponse.json({ error: "Sign in again" }, { status: 401, headers });
-  const user = await prisma.user.findUnique({ where: { email }, select: { stripeCustomerId: true } });
+  const user = await prisma.user.findUnique({ where: { email }, select: { stripeCustomerId: true, premiumUntil: true, premiumTier: true, isAdmin: true } });
+  const level = planLevel(user);
   if (!user?.stripeCustomerId || !stripeEnabled()) {
     if (switching) return NextResponse.json({ error: "No subscription on this account." }, { status: 400, headers });
-    return NextResponse.json({ ok: true, plan: null, trialing: false, cancelling: false, canSwitchAnnual: false }, { headers });
+    return NextResponse.json({ ok: true, level, plan: null, trialing: false, cancelling: false, canSwitchAnnual: false }, { headers });
   }
   if (switching) {
-    const r = await switchCustomerToAnnual(user.stripeCustomerId);
+    const r = upgrading ? await upgradeCustomerToGold(user.stripeCustomerId) : await switchCustomerToAnnual(user.stripeCustomerId);
     return NextResponse.json(r.body, { status: r.status, headers });
   }
   const d = await getPremiumSubscriptionDetails(user.stripeCustomerId);
@@ -48,10 +52,12 @@ export async function POST(req: Request) {
   return NextResponse.json(
     {
       ok: true,
+      level,
+      canUpgradeGold: level === "silver" && !!d && d.status === "active" && !cancelling,
       plan,
       trialing,
       cancelling,
-      canSwitchAnnual: plan === "monthly" && d?.status === "active" && !cancelling && d?.tier === "premium" && premiumAnnualEnabled(),
+      canSwitchAnnual: plan === "monthly" && d?.status === "active" && !cancelling && level !== "diamond" && d?.tier === "premium" && premiumAnnualEnabled(),
     },
     { headers },
   );

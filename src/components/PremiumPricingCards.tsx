@@ -232,7 +232,7 @@ export function PremiumPricingCards({
         <PremiumTicks
           showPlus={plusLive}
           prices={{ plus: shownMonthly("plus", plusAnnualLive), premium: shownMonthly("premium", annualLive) }}
-          selected={picked}
+          selected={picked === "gold" ? "premium" : picked}
           onSelect={(t) => t !== "free" && setPicked(t)}
           only={tickRows}
         />
@@ -246,7 +246,7 @@ export function PremiumPricingCards({
                 only={TICK_ROWS.map((r) => r.name).filter((n) => !tickRows.includes(n))}
                 showPlus={plusLive}
                 prices={{ plus: shownMonthly("plus", plusAnnualLive), premium: shownMonthly("premium", annualLive) }}
-                selected={picked}
+                selected={picked === "gold" ? "premium" : picked}
                 onSelect={(t) => t !== "free" && setPicked(t)}
               />
             </div>

@@ -235,6 +235,10 @@ longer lands on its entry.
 
 ## Premium & monetisation
 
+- **Four plans: Bronze (free), Silver, Gold, Diamond (owner, 2026-12-25):** Silver is the old Premium at its old price; Gold US$9.99 / 79.99 adds nine
+  market tools; Diamond US$79.99 / 799.99 is for stores. Levels come from `lib/plan-level.ts`; the tools use only our own store prices and store counts.
+  [2026-12-25](../DECISIONS.md#2026-12-25-bronze-silver-gold-and-diamond)
+
 - **Traffic first (owner, 2026-12-11):** growth work goes to DexCompare, MTG Compare and RiftCompare (hooks: Rip the Box,
   TCG Prices); every other site is on autopilot (imports and fixes only) until 18 Jan 2027; Premium price and features frozen
   until May 2027 (except where the owner asks: 16 and 22 Dec); at most one bold A/B test per focus site at a time. [2026-12-11](../DECISIONS.md#L27827)
@@ -1098,7 +1102,7 @@ longer lands on its entry.
   [2026-09-28](../DECISIONS.md#L14549)
 - **The look (owner, 2026-12-25):** a full-screen hero with a hand of five real cards, CSS scroll motion that never hides anything, and
   card, box and set pages lit by their own picture. One block in globals.css, `show:start`
-  ([2026-12-25](../DECISIONS.md#L30545)).
+  ([2026-12-25](../DECISIONS.md#L30572)).
 - **Homepage order (all six homes, owner 2026-12-25):** the hero (words, the search, the market switch, the hand of cards, six ways in, one
   line of numbers; no chips, creators badge or Premium link), boxes and cases, the giveaway, Premium, guides, Today's Top Deals, the tabbed popular-cards shelf, Most popular first since 2026-11-20 (it
   carries the ItemList on `/`), the one ad block, the set grid with the next set's one-line countdown, then the reference text and FAQ folded in `<details>`. One guides section, `HomeReads`, high on the page (the bottom

@@ -2,9 +2,11 @@ import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import { stripe } from "@/lib/stripe";
 import { SITE_URL } from "@/lib/site";
+import { DIAMOND_ANNUAL_PRICE_ID } from "@/lib/plan-level";
 import { rateLimit, tooManyRequests } from "@/lib/rate-limit";
 import {
   STORE_PLAN_AMOUNT,
+  STORE_PLAN_ANNUAL_AMOUNT,
   STORE_PLAN_PRICE_ID,
   amountCents,
   storeCheckoutMetadata,
@@ -37,14 +39,17 @@ export async function POST(req: Request) {
   const url = validateStoreUrl(body?.storeUrl);
   if (!url.ok) return NextResponse.json({ error: url.error }, { status: 400 });
 
+  const annual = body?.plan === "annual";
+  const priceId = annual ? DIAMOND_ANNUAL_PRICE_ID : STORE_PLAN_PRICE_ID;
+
   // NEVER CHARGE MORE THAN THE PAGE SAYS (lib/store-plan.ts storePriceProblem):
   // read the Price first and refuse unless it is monthly, USD and at most the
   // amount the sales page displays.
   try {
-    const price = await stripe().prices.retrieve(STORE_PLAN_PRICE_ID);
-    const problem = storePriceProblem(price, amountCents(STORE_PLAN_AMOUNT));
+    const price = await stripe().prices.retrieve(priceId);
+    const problem = annual ? storePriceProblem(price, amountCents(STORE_PLAN_ANNUAL_AMOUNT), "year") : storePriceProblem(price, amountCents(STORE_PLAN_AMOUNT));
     if (problem) {
-      console.error(`stores checkout refused: STRIPE_STORE_PRICE_ID ${STORE_PLAN_PRICE_ID} does not match the page (${problem})`);
+      console.error(`stores checkout refused: price ${priceId} does not match the page (${problem})`);
       return NextResponse.json({ error: "The Stores plan can't be bought right now. Email us and we'll sort it out." }, { status: 503 });
     }
   } catch (e) {
@@ -57,7 +62,7 @@ export async function POST(req: Request) {
   try {
     const session = await stripe().checkout.sessions.create({
       mode: "subscription",
-      line_items: [{ price: STORE_PLAN_PRICE_ID, quantity: 1 }],
+      line_items: [{ price: priceId, quantity: 1 }],
       // The account's existing Stripe customer when it has one, so one billing
       // portal shows both this plan and any Premium subscription.
       ...(user.stripeCustomerId ? { customer: user.stripeCustomerId } : { customer_email: user.email }),

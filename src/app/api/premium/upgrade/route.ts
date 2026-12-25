@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { stripe } from "@/lib/stripe";
 import { plusConfigured, tierFromPriceId, priceIdFor, introDiscountsForPriceChange } from "@/lib/premium";
+import { upgradeCustomerToGold } from "@/lib/plan-upgrade";
 import { APP_NO_PURCHASE, isAppUserAgent } from "@/lib/app-auth";
 
 export const dynamic = "force-dynamic";
@@ -26,6 +27,14 @@ export async function POST(req: Request) {
   if (isAppUserAgent(req.headers.get("user-agent"))) return NextResponse.json({ error: APP_NO_PURCHASE }, { status: 403 });
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Sign in first" }, { status: 401 });
+  // Silver to Gold (2026-12-25): its own step, lib/plan-upgrade.ts.
+  const body = (await req.json().catch(() => null)) as { to?: unknown } | null;
+  if (body?.to === "gold") {
+    const me = await prisma.user.findUnique({ where: { id: user.id }, select: { stripeCustomerId: true } });
+    if (!me?.stripeCustomerId) return NextResponse.json({ error: "No subscription found on this account" }, { status: 400 });
+    const r = await upgradeCustomerToGold(me.stripeCustomerId);
+    return NextResponse.json(r.body, { status: r.status });
+  }
   // plusConfigured, not premiumPlusEnabled: Plus is off sale since 2026-10-23
   // but its grandfathered members must still be able to move up to Premium.
   if (!plusConfigured()) {

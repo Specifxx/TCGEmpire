@@ -20,6 +20,7 @@ export interface Me {
   // Still its own flag rather than `premium`, so the line can move again
   // without touching every ad placement.
   adFree: boolean;
+  level: "silver" | "gold" | "diamond" | null; // which of the four plans (lib/plan-level.ts); null on Bronze
   tier: "plus" | "premium" | null; // which paid tier, or null if not entitled
   // A paying viewer still inside the free trial: plan switches (Plus →
   // Premium) aren't offered, because the switch routes handle paid
@@ -57,6 +58,7 @@ const EMPTY_ME: Me = {
   tier: null,
   trialing: false,
   interval: null,
+  level: null,
   premiumCheckout: false,
   premiumPlus: false,
   trialEligible: false,
@@ -84,6 +86,7 @@ export function fetchMe(): Promise<Me> {
         premium: !!d.premium,
         adFree: !!d.adFree,
         tier: d.tier === "plus" || d.tier === "premium" ? d.tier : null,
+        level: d.level === "silver" || d.level === "gold" || d.level === "diamond" ? d.level : null,
         trialing: !!d.trialing,
         interval: d.interval === "month" || d.interval === "year" ? d.interval : null,
         premiumCheckout: !!d.premiumCheckout,

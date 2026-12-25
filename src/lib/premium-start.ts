@@ -47,7 +47,7 @@ export function parseCheckoutSelection(
   plusEnabled: boolean
 ): { tier: PremiumTierKey; plan: "monthly" | "annual" } {
   return {
-    tier: tierRaw === "plus" && plusEnabled ? "plus" : "premium",
+    tier: tierRaw === "gold" ? "gold" : tierRaw === "plus" && plusEnabled ? "plus" : "premium",
     plan: planRaw === "annual" ? "annual" : "monthly",
   };
 }

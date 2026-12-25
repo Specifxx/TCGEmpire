@@ -3,6 +3,7 @@ import { getCurrentUser, renewSessionIfOld } from "@/lib/auth";
 import { analyticsUserId } from "@/lib/ga-user-id";
 import { enabledProviders } from "@/lib/oauth";
 import { isPremium, premiumCheckoutEnabled, trialOfferedTo, premiumAnnualEnabled, premiumPlusEnabled, plusAnnualEnabled, premiumTierOf, PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS, introEligibleFor } from "@/lib/premium";
+import { planLevel } from "@/lib/plan-level";
 import { billingStateFor } from "@/lib/billing-state";
 import { scanAccess, scanConfig } from "@/lib/scan/caps";
 
@@ -56,6 +57,8 @@ export async function GET() {
       // Which paid tier ("plus" | "premium"), or null if not entitled at all —
       // for surfaces that need to NAME the tier rather than just gate on it.
       tier: premiumTierOf(user),
+      // Which of the four plans (lib/plan-level.ts): "silver", "gold", "diamond", or null on Bronze.
+      level: planLevel(user),
       // Mid-trial, a plan switch isn't offered (the switch routes handle paid
       // subscriptions only), and an upgrade quote uses the subscriber's own
       // billing interval — annual subscribers stay annual. Plus viewers only;
