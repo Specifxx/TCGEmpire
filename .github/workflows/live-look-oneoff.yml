@@ -1,0 +1,24 @@
+name: Live look (one-off)
+on:
+  push:
+    branches: [claude/live-look-oneoff]
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        site: [riftcompare.com, dexcompare.io, mtgcompare.app, tcgprices.app, gundamcompare.com, opcompare.app, lorcanacompare.com, cyberpunkcompare.com, ygocompare.com, fabcompare.app, swucompare.com, wargamecompare.com, scentcompare.app, figurecompare.com, www.camcompare.app, compareempire.com, tcgreleasedates.com, ripthebox.com, brickcompare.app]
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: oneoff }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: mkdir -p /tmp/w && cp oneoff/look.js /tmp/w && cd /tmp/w && npm init -y >/dev/null && npm i playwright@1.56 >/dev/null && npx playwright install --with-deps chromium >/dev/null && SITE=${{ matrix.site }} timeout 600 node look.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "look-${{ matrix.site }}", path: /tmp/w/out, retention-days: 3 }
