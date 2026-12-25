@@ -1,6 +1,6 @@
 {
-  "startedAt": "2026-12-25T01:55:11.237Z",
-  "finishedAt": "2026-12-25T01:55:12.242Z",
+  "startedAt": "2026-12-25T12:12:21.490Z",
+  "finishedAt": "2026-12-25T12:12:23.087Z",
   "ok": true,
   "summary": {
     "groups": {
@@ -27,8 +27,8 @@
       "written": 0
     },
     "ebay": {
-      "enabled": true,
-      "remaining": 2140,
+      "enabled": false,
+      "remaining": null,
       "budget": 0,
       "searched": 0,
       "matched": 0
