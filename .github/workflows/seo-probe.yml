@@ -6,27 +6,6 @@ on:
 permissions:
   contents: read
 jobs:
-  run:
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
-    strategy:
-      fail-fast: false
-      matrix:
-        sites:
-          - riftcompare.com,opcompare.app,tcgprices.app
-          - gundamcompare.com,lorcanacompare.com,ygocompare.com,cyberpunkcompare.com
-          - fabcompare.app,swucompare.com,tcgreleasedates.com,ripthebox.com
-          - figurecompare.com,wargamecompare.com,scentcompare.app,brickcompare.app
-          - compareempire.com,camcompare.app,pikacompare.com
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - env:
-          GSC_SA_KEY: ${{ secrets.GSC_SA_KEY }}
-          SITES: ${{ matrix.sites }}
-        run: node traffic.mjs
   resend:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -37,5 +16,6 @@ jobs:
           node-version: 20
       - env:
           GSC_SA_KEY: ${{ secrets.GSC_SA_KEY }}
-          ONLY: dexcompare.io,mtgcompare.app
+          ONLY: mtgcompare.app
         run: node probe.mjs
+      - run: node canon.mjs
