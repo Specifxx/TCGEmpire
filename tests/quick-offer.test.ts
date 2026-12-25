@@ -192,7 +192,7 @@ test("the box: Foil is named; unknown postage says checkout", () => {
 test("QuickView: one request per card (and attempt), failure shown with Retry and the full page, never as sold out", () => {
   const qv = src("components/QuickView.tsx");
   assert.doesNotMatch(qv, /setPrices\(\[\]\)/, "a failure is never turned into an empty list");
-  assert.match(qv, /loadQuickPrices<RetailerPrice, AdListing, GradedRow>\(`\/api\/card\/\$\{ref\}`, \{ signal: controller\.signal \}\)/);
+  assert.match(qv, /loadQuickPrices<RetailerPrice, AdListing, GradedRow>\(cardApi\(ref\), \{ signal: controller\.signal, fetchImpl: cardFetch \}\)/);
   assert.match(qv, /return \(\) => controller\.abort\(\);\s*\}, \[card\.id, card\.slug, attempt, priceMarket\]\);/);
   assert.match(qv, /const priceMarket = INTL_ENABLED \? "" : country;/);
   assert.match(qv, /if \(priceError\) return \([\s\S]*?role="alert"[\s\S]*?onClick=\{\(\) => setAttempt\(\(n\) => n \+ 1\)\}>Retry<\/button>[\s\S]*?href=\{href\}/);
