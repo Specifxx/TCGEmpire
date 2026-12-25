@@ -30,6 +30,10 @@ jobs:
       CRON_SECRET: ${{ secrets.CRON_SECRET }}
       SITE_URL: "https://riftcompare.com"
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/warm-pages.mjs
+          sparse-checkout-cone-mode: false
       - name: Purge content cache on the new deployment
         run: |
           if [ -z "$CRON_SECRET" ]; then echo "::warning::No CRON_SECRET secret: cannot purge."; exit 0; fi
@@ -45,3 +49,11 @@ jobs:
           at=$(curl -s --max-time 60 -A "RiftCompareOpsMonitor/1.0" "$SITE_URL/" | grep -oE 'freshnessAt\\?"\s*:\s*\\?"[0-9TZ:.-]+' | head -1 | grep -oE '[0-9]{4}-[0-9-]+T[0-9:.]+Z' || true)
           echo "Live home freshnessAt: ${at:-unknown}"
           [ -n "$at" ] && echo "Age: $(( ( $(date +%s) - $(date -d "$at" +%s) ) / 3600 )) h" || true
+      # The purge and the release leave every page to be built by its next visitor: 0.5 to 9 s of waiting, measured 2026-12-25.
+      - name: Open the main pages, so no visitor waits for them
+        if: always()
+        continue-on-error: true
+        run: >-
+          node scripts/warm-pages.mjs /au /uk /ca /sg /eu /price-guide /graded /singles /cards /sealed /browse /sets /sets/legacy /domains
+          /champions /gallery /stores /movers /market /market/report /alerts /deck-builder /guides
+          /legacy-preorders@AU,UK,CA,EU,SG /radiance-preorders /boxing-day@AU,UK,CA,EU,SG /january-sales@AU,UK,CA,EU,SG /tools/deal-finder@AU,UK

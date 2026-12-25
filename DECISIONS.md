@@ -30619,6 +30619,24 @@ Owner: "Singles … should take you directly to like the database where you can 
 - A page opens with 50 cards, not 100: 100 was half a megabyte of HTML.
 - For search: the figures in words on the domain, champion and facet pages moved under the cards (all of it is still in the HTML), and `/browse` now links every set's and domain's own page.
 
+## 2026-12-25: The first visitor after a release no longer waits
+
+Bill: "some pages take a bit longer to load … that might cause more people to bounce". 908 kinds of page timed on 19 sites, and 270 menu
+clicks in a real browser. Most take 0.2 to 0.8 s. RiftCompare's slow ones had three causes:
+
+- **A release empties every saved page** (and `post-release-purge.yml` the Data Cache with it), so the next visitor to each page waited
+  while it was built: the price guide 9.2 s after a click, `/au` 4.4 s, a domain page 4.1 s, `/sets/legacy` and `/graded` 2.3 s. The same
+  workflow now opens the main pages once after its purge (`scripts/warm-pages.mjs`: a short list plus every link on the home page, 90 at
+  most, three at a time). It is not a build-time prewarm: nothing is prerendered, no route gained a list of pages, and these are pages
+  visitors open within the hour anyway. Never fatal.
+- **The sale and pre-order pages asked the stores again on every visit.** `fetch()` keeps only a 200, so a store that refuses us or times
+  out was asked each time: 0.7 s on every visit, 2.6 s at worst. `withLiveStock` now holds all the answers of a page in one entry for
+  the same six hours, "no clear answer" included, under its own tag, so a release does not throw them away. What a row shows is unchanged.
+- **`/domains/<domain>`, `/pull-rates/<set>` and `/tools/pull-tracker/<set>` were never saved at all**: Next ignores `revalidate` on a
+  `[slug]` page without `generateStaticParams`. They have the empty one `/decks/[slug]` has. The two routes made of members' own codes
+  (`/d/<code>`, `/tools/pull-tracker/<set>/s/<code>`) stay as they are: every code would be a page written for one reader. `tests/pull-tracker.test.ts` now asks for the empty list, where it
+  used to refuse the function altogether: what it guards, no page prerendered at build, is the same.
+
 ## 2026-12-25: US visitors read "After-Christmas deals", not "Boxing Day"
 
 Owner: "I'm really focused on the US." Americans do not shop "Boxing Day"; the days after Christmas are after-Christmas sales. The deals
