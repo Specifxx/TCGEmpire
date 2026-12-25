@@ -30431,6 +30431,18 @@ and `/api/*-view` beacons): the click test still sees the request, so it still p
 Checked against a local server: 2/2 clicks tracked, 0 analytics hits received. Server-side `/go` hops (plain fetch, no
 analytics) are unchanged.
 
+## 2026-12-25: the Deploy, Disarm and Show Off guides answer from the printed rules
+
+The three Radiance keyword guides still told readers "not confirmed by Riot" in the body, two months after the core rules of 16 October 2026 and the set's
+release. Deploy and Disarm had 1,110 Google impressions in 28 days at positions 10 to 11, and no click.
+
+- **Written from Riot's Radiance patch notes and the printed cards**, with a table of every card that has the keyword, worked examples and what to buy. Address, title and search title are
+  unchanged.
+- **Deploy gear is killed when an opponent holds, not when they conquer.** A hold is still controlling the battlefield at the start of your own turn.
+  The old FAQ said losing the battlefield killed it.
+- The card gallery shows every match (it stopped at eight under a title that promised every card), and the button under it opens the card list for
+  that keyword, not the old leak article.
+
 ## 2026-12-24: One deck is not a display of four
 
 Australian shops title a single deck "Champion Deck Display – Unleashed: Vi", the words another shop uses for the display of four. So seven of Australia's
