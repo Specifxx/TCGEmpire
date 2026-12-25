@@ -36,7 +36,7 @@ test("the in-page ad block (2026-11-13) renders once per home, from HomeSections
     const src = read(f);
     assert.ok(src.indexOf('<InlineAds pageType="homepage" at="top"') > -1 && src.indexOf('<InlineAds pageType="homepage" at="top"') < src.indexOf("<CinematicHero"), `${f}: the phone strip sits above the hero`);
   }
-  assert.match(sections, /\{showEbayPicks && <InlineAds pageType="homepage" arm="low" at="bottom" \/>\}/);
+  assert.match(sections, /\{showEbayPicks && <InlineAds pageType="homepage" arm="low" at="bottom" home=\{adPair\} \/>\}/);
   assert.ok(sections.indexOf('arm="low" at="bottom"') > sections.indexOf("<TodaysTopDeals"), "the wide block follows the deals");
 });
 

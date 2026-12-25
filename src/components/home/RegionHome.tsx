@@ -16,8 +16,10 @@ import { HomeBoxShelf } from "./HomeBoxShelf";
 import { getHomeBoxLine, getHomeShelves } from "@/lib/home-box-load";
 import { HomeFeaturedListing } from "./HomeFeaturedListing";
 import { HomeSections } from "./HomeSections";
+import { HomePremiumBand } from "./HomePremiumBand";
 import { HomeReads } from "./HomeReads";
 import { webPage, faqPage, breadcrumb, ldJson } from "@/lib/jsonld";
+import { PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS } from "@/lib/trial-config";
 
 // Every market, so the cross-market strips on a region page show them all.
 // Derived rather than hand-listed would be better still, but this file needs a
@@ -67,7 +69,6 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
     // The box shelf (hb1, lib/home-box-boot.ts), from the self-caching sealed groups.
     getHomeShelves(),
   ]);
-  const trendingCards = popularCards.slice(0, 6);
   const stat = statsByCountry[region];
   const storeWord = stat.stores === 1 ? "store" : "stores";
   const guideSlug = COUNTRY_GUIDE_SLUGS[region];
@@ -96,14 +97,14 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
   ];
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="home-flow flex flex-col gap-10">
       {/* Phones only: the compact TCGplayer strip at the very top, above the hero (owner, 2026-12-10: "the ad position on mobile phone
           is still at the very bottom. It needs to be at the top"). Under the hero it sat behind the giveaway card and the bottom menu. */}
       <InlineAds pageType="homepage" at="top" className="container-app -mb-6 mt-3 w-full" />
       <CinematicHero
         totalCards={totalCards}
         statsByCountry={statsByCountry}
-        trendingCards={trendingCards}
+        trendingCards={popularCards}
         freshness={freshness}
         freshnessAt={freshnessAt}
         region={{ code: region, adjective: info.adjective }}
@@ -112,9 +113,16 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/home/FlagshipSisters.tsx). */}
       <FlagshipSisters className="-mt-6 max-md:hidden" />
 
-      {/* The giveaway, right under the hero as on "/" (owner, 2026-12-15): Australian, UK, Canadian, EU and Singapore visitors land on
+      {/* Cases and booster boxes where the popular cards were, the cards pushed down below them (owner, 2026-12-18, on /au: "I need
+          boxes and cases to show up here instead pls - and shift the cards down"). The region homes never had the shelf before.
+          This region's own shelf and currency. */}
+      <HomeBoxShelf shelves={homeShelves} market={region} />
+
+      {/* The giveaway, after the first product row as on "/" (owner, 2026-12-15): Australian, UK, Canadian, EU and Singapore visitors land on
           their region's home, which never had it, so the owner could not see it on his phone or computer. */}
       <GiveawayHomeBanner />
+
+      <HomePremiumBand trialDays={PREMIUM_TRIAL_DAYS} trialFeeCents={PREMIUM_TRIAL_FEE_CENTS} />
 
       {/* A featured eBay listing, until it ends, as on "/" (owner, 2026-11-07). */}
       <HomeFeaturedListing />
@@ -129,11 +137,6 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
       {/* The full "/" feature set — Top Deals, eBay Picks, popular cards, How
           It Works, Explore, reviews, partners — see HomeSections.tsx and this
           file's own header comment for why this exists here now. */}
-      {/* Cases and booster boxes where the popular cards were, the cards pushed down below them (owner, 2026-12-18, on /au: "I need
-          boxes and cases to show up here instead pls - and shift the cards down"). The region homes never had the shelf before.
-          This region's own shelf and currency. */}
-      <HomeBoxShelf shelves={homeShelves} market={region} />
-
       {/* The newest guides and posts with their photos (owner, 2026-12-20). */}
       <HomeReads />
 

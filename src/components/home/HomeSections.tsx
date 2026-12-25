@@ -47,6 +47,8 @@ export interface HomeSectionsProps {
   /** Render eBay Picks here. All six homes render it themselves, directly under
    *  the editorial band, and pass false (owner, 2026-10-06). */
   showEbayPicks?: boolean;
+  /** The eBay and TCGplayer pair in the ad block's place, at every width (owner, 2026-12-25: "ads are there on the homepage"). */
+  adPair?: boolean;
   /** false where the page shows ReviewsSection itself, higher up (the main homepage, 2026-11-03). */
   showReviews?: boolean;
   // ALL FIVE markets, not just `country` — TodaysTopDeals/MarketPulse localise
@@ -78,6 +80,7 @@ export function HomeSections({
   popularItemList = true,
   showTopDeals = true,
   showEbayPicks = true,
+  adPair = true,
   showReviews = true,
   topDealsByCountry,
   moversByCountry,
@@ -196,7 +199,7 @@ export function HomeSections({
 
       {/* The two ad banners, below the chase cards and Today's Top Deals for every visitor (owner, 2026-11-19: ads that can hurt
           indexing out, the rest placed lower). The top-vs-low position test ended here; "low" stays in the tags so clicks compare. */}
-      {showEbayPicks && <InlineAds pageType="homepage" arm="low" at="bottom" />}
+      {showEbayPicks && <InlineAds pageType="homepage" arm="low" at="bottom" home={adPair} />}
 
       {/* Real, consented, approved reviews — renders NOTHING when there are
           none (see ReviewsSection); no placeholder or seeded example. Moved up

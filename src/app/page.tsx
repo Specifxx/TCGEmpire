@@ -366,7 +366,7 @@ export default async function HomePage() {
       <CinematicHero
         totalCards={totalCards}
         statsByCountry={statsByCountry}
-        trendingCards={popularCards.slice(0, 6)}
+        trendingCards={popularCards}
         freshness={freshness}
         freshnessAt={freshnessAt}
         rating={rating}
@@ -379,20 +379,24 @@ export default async function HomePage() {
           the "box" arm; nothing in the "off" arm. Browser only, its height reserved before the first paint. */}
       <HomeBoxShelf shelves={homeShelves} />
 
+      {/* The giveaway, after the first product row while it is open (owner, 2026-11-22: "we got to feature it on our homepage"). */}
+      <GiveawayHomeBanner />
+
       {/* "Cheapest in the US now" (US buy-row A/B from 3 Dec, lib/us-row.ts): US visitors only, browser only, half of them. */}
       <UsCheapestRow pick={usRowPick} page="home" />
 
+      {/* Premium, above the guides (owner, 2026-12-25: "make sure that people are using premium"). */}
+      <HomePremiumBand trialDays={PREMIUM_TRIAL_DAYS} trialFeeCents={PREMIUM_TRIAL_FEE_CENTS} />
+
       {/* The newest guides and posts with their photos, high on the page again (owner, 2026-12-20: "very easily accessible"). */}
       <HomeReads />
-
-      {/* The giveaway, right under the hero while it is open (owner, 2026-11-22: "we got to feature it on our homepage"). */}
-      <GiveawayHomeBanner />
 
       {/* The reviews section, the sealed shelf and Welcome back left the front page 2026-11-13 (owner). */}
 
       {/* A featured eBay listing, until it ends (owner, 2026-11-07). */}
       <HomeFeaturedListing />
 
+      {/* The sale's own ad tiles; HomeSections' eBay and TCGplayer pair stands down while they run (adPair). */}
       {push && (
         <div className="container-app w-full">
           <BoxingDayBand part="rest" push={push} stats={boxingStats} />
@@ -436,6 +440,7 @@ export default async function HomePage() {
           the SAME feature set, not a stripped-down page. See HomeSections.tsx. */}
       <HomeSections
         showReviews={false}
+        adPair={!push}
         country={country}
         totalCards={totalCards}
         storeCount={storeCount}
@@ -449,8 +454,6 @@ export default async function HomePage() {
         moversByCountry={moversByCountry}
         recentlyUpdated={recentlyUpdated}
       />
-
-      <HomePremiumBand trialDays={PREMIUM_TRIAL_DAYS} trialFeeCents={PREMIUM_TRIAL_FEE_CENTS} />
 
       {/* The "Guides, news & market updates" band that closed the page went 2026-12-25 (owner: "why do we have 2 guide sections …
           get rid of the guides at the bottom"). HomeReads, high on the page, is the one guides section. */}

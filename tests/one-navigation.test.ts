@@ -42,7 +42,7 @@ test("the content column is 1200px and centred; the hero breaks out to the windo
   const css = codeOnly(read("src/app/globals.css"));
   assert.match(css, /\.container-app \{\s*@apply mx-auto w-full max-w-\[1200px\] px-4 sm:px-6;/);
   const hero = codeOnly(read("src/components/home/CinematicHero.tsx"));
-  assert.match(hero, /id="rc-hero" className="relative left-1\/2 z-10 -mt-6 flex min-h-\[30vh\] w-screen -translate-x-1\/2 items-center"/);
+  assert.match(hero, /id="rc-hero" className="relative left-1\/2 z-10 -mt-6 flex w-screen -translate-x-1\/2 flex-col items-center"/);
   // The corner nudges are a plain left-4 again: nothing pushes them right of a rail.
   assert.doesNotMatch(css, /\.above-bottombar\.left-4 \{\s*left:/);
 });

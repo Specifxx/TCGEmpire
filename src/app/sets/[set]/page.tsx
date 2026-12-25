@@ -1,3 +1,6 @@
+import { priceField } from "@/lib/country";
+import { cardImageSrc } from "@/lib/card-image-url";
+import { PageFan, PageStage } from "@/components/PageStage";
 import { ShareButton } from "@/components/ShareButton";
 import type { Metadata } from "next";
 import { notFoundMetadata } from "@/lib/not-found-metadata";
@@ -406,6 +409,12 @@ export default async function SetPage({
   // filtered and paged grid, the intro, the price guide. The same function
   // /api/set-view runs for the visitor's market.
   const view = await buildSetView(set, country, query);
+  // The heading's fan and the page's light: the set's three dearest portrait cards in this view that have a picture.
+  const fan = [...view.cards]
+    .filter((c) => c.orientation !== "landscape")
+    .sort((x, y) => (y[priceField(country)] ?? 0) - (x[priceField(country)] ?? 0))
+    .flatMap((c) => cardImageSrc(c) ?? [])
+    .slice(0, 3);
   const { totalInSet, page, totalPages } = view;
 
   const radianceReveals = set.slug === "radiance" ? await getRadianceReveals(country) : null;
@@ -489,14 +498,16 @@ export default async function SetPage({
     <SetViewProvider baseline={view} query={query} pinned={pinned} setSlug={set.slug}>
     <MarketPinProvider baseline={country} pinned={pinned}>
     <div className="flex flex-col gap-8">
+      <PageStage src={fan[0]} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumb, collection, ...(faqLd ? [faqLd] : [])]) }}
       />
 
       {/* Breadcrumb + hero */}
-      <section className="card-surface relative overflow-hidden">
-        <div className="relative border-l-2 border-brand-500 bg-ink-900 px-6 py-8">
+      <section className="page-head card-surface relative overflow-hidden">
+        <PageFan srcs={fan} />
+        <div className="relative px-6 py-8">
           <nav className="mb-3 flex items-center gap-1.5 text-xs text-slate-500" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-slate-300">Home</Link>
             <span>/</span>
