@@ -30442,3 +30442,26 @@ release. Deploy and Disarm had 1,110 Google impressions in 28 days at positions 
   The old FAQ said losing the battlefield killed it.
 - The card gallery shows every match (it stopped at eight under a title that promised every card), and the button under it opens the card list for
   that keyword, not the old leak article.
+
+## 2026-12-24: One deck is not a display of four
+
+Australian shops title a single deck "Champion Deck Display – Unleashed: Vi", the words another shop uses for the display of four. So seven of Australia's
+deck display pages opened at one deck's price: Radiance's Showdown display at A$42 (a real one is A$310), Vendetta's at A$60 (A$194.95). Two of Canada's
+did too. The 22 December entry left these alone because the title does not say which it is. The price does.
+
+- **A "Deck Display" row under twice the middle shop price of the single deck** in the same market is one deck (`oneDeckAsDisplay`), once three shops
+  have that deck in stock, or against the American middle price, converted, where they do not. On the export of 23 December those rows stand at 0.76 to 1.46 times, the displays under the same words at 3.8 times and up.
+- **A shop's row moves to the single deck's page** and the shop keeps the better of its two rows there, so its offer is not lost (`planDeckDisplays`); an eBay row goes. It runs
+  before the eBay search, so eBay's listings are held against real displays, and again in the clean-up. A display
+  page a market loses this way is still searched on eBay there.
+- **Left alone:** TCGplayer and Cardmarket, which file by product, a title that states a count ("4CT", "Display of 4"), and a title in other words ("Zed vs Shen
+  Display").
+- **cardhub's A$9,999.00, sold out, is no price for a display.** With the one-deck rows gone, eBay's real displays (A$157) would have been held against
+  it and refused.
+- **Checked on all 5,359 rows of 23 December, every changed one read:** 22 move, 10 go. Nine display pages change their lowest price, seven in Australia
+  and two in Canada, and no other page does. Three are left with nothing in stock there: Lee Sin's and Vi's in Australia, Vendetta's in Canada. Rows
+  follow at the next sealed import.
+- **Cost:** a real display marked down that far under these words, with no count, is read as one deck; and a shop that lists both under these words
+  shows only the cheaper one.
+- A set's display page that no shop fills any more goes to the set (`deckDisplaySlugRedirect`), never a 404.
+- `tests/ebay-sealed-one-product.test.ts`.

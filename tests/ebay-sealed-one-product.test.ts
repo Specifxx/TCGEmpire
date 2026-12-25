@@ -4,7 +4,7 @@ import { namesSeveralSets, partOfSealedProduct, wrongSealedEbayProduct } from ".
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { sealedFloorCents } from "../src/lib/ebay";
-import { classifySealed, isSetCatchAll, isTrackableSealedTitle, middleShopPrice, shopReference } from "../src/lib/sealed-import";
+import { oneDeckAsDisplay, planDeckDisplays, deckDisplaySlugRedirect, classifySealed, isSetCatchAll, isTrackableSealedTitle, middleShopPrice, shopReference } from "../src/lib/sealed-import";
 
 // Real eBay titles from the 21 Nov 2026 sealed export, each filed under the group the search asked for while being
 // another product (DECISIONS.md, 2026-11-22). Kept: real eBay and store titles of the same types from that export.
@@ -188,4 +188,56 @@ test("a box, case or pack whose set no shop names is never searched on eBay", ()
 test("classifySealed still names the champion from the shared list", () => {
   assert.equal(classifySealed("Riftbound Origin Jinx champion deck"), "Champion Deck (Jinx)");
   assert.equal(classifySealed("Riftbound Legacy Champion Deck Ashe English (PRESALE)"), "Champion Deck (Ashe)");
+});
+
+test("one deck a shop titles 'Deck Display' never prices the display of four (24 Dec 2026)", () => {
+  const row = (title: string, priceCents: number, retailer = "shop", productType = "Showdown Decks Display") => ({ title, priceCents, retailer, productType });
+  const au = "Riftbound: League of Legends TCG – Showdown Deck Display – Radiance: Evelynn vs Seraphine";
+  // Australia, 23 Dec: the single deck is A$55 in the middle; the same title is one deck at A$42 to 75 and four at A$310.
+  for (const c of [4200, 4500, 6000, 7500]) assert.ok(oneDeckAsDisplay(row(au, c), 5500), String(c));
+  assert.ok(!oneDeckAsDisplay(row(au, 31000), 5500));
+  assert.ok(oneDeckAsDisplay(row("Riftbound: League of Legends TCG – Champion Deck Display – Set One: Origins – Lee Sin", 4000, "shop", "Champion Deck (Lee Sin) Display"), 3995));
+  // A stated count, TCGplayer's own product, a product that is no deck display, and a market with too few shops are left alone.
+  for (const t of ["Riftbound Radiance Showdown Deck Display 4CT", "Showdown Deck Display of 4", "Showdown Deck Display (x4)", "Champion Deck Display – Spiritforged ( set of 2 )"]) {
+    assert.ok(!oneDeckAsDisplay(row(t, 4000), 5500), t);
+  }
+  for (const shop of ["tcgplayer", "cardmarket"]) assert.ok(!oneDeckAsDisplay(row(au, 4002, shop), 5500), shop);
+  assert.ok(!oneDeckAsDisplay(row(au, 4000, "shop", "Showdown Decks"), 5500));
+  assert.ok(!oneDeckAsDisplay(row(au, 4000), null));
+  // A set number, an age or "1x" is no count of four.
+  for (const t of ["Riftbound TCG: Set 3 - Unleashed - Champion Deck Display - Vi", "1x Riftbound Champion Deck Display Unleashed: Vi", "Champion Deck Display – Unleashed: Vi (Ages 14+)",
+    "Riftbound Set 2 Deck Display Fiora", "Champion Deck Display – Unleashed: Vi (2 Player)"]) {
+    assert.ok(oneDeckAsDisplay(row(t, 4000), 3650), t);
+  }
+});
+
+test("a shop's one deck moves to the single deck's page, and a sold-out A$9,999 is no price (24 Dec 2026)", () => {
+  const r = (id: string, retailer: string, groupKey: string, priceCents: number, inStock = true, title = "Riftbound – Champion Deck Display – Unleashed: Vi") =>
+    ({ id, retailer, groupKey, productType: groupKey.split("|")[1], priceCents, inStock, country: "AU", title });
+  const deck = "UNL|Champion Deck (Vi)";
+  const display = `${deck} Display`;
+  const plan = planDeckDisplays([
+    r("a", "one", deck, 3500), r("b", "two", deck, 3650), r("c", "three", deck, 4500),
+    r("d", "reef", display, 4000), r("e", "one", display, 4000), r("f", "ebay", display, 4900),
+    r("g", "mayhem", display, 16800, false), r("h", "cardhub", display, 999900, false), r("i", "tcgplayer", display, 3250),
+  ]);
+  assert.deepEqual(plan.refile.map((x) => [x.id, x.groupKey, x.productType]), [["d", deck, "Champion Deck (Vi)"]]);
+  assert.deepEqual(plan.drop, ["e", "f", "h"]);
+  assert.deepEqual(plan.emptied, []);
+  // A shop whose own deck row is sold out keeps the one in stock.
+  const swap = planDeckDisplays([r("a", "one", deck, 3500), r("b", "two", deck, 3650), r("c", "three", deck, 4500), r("s", "reef", deck, 4500, false), r("d", "reef", display, 4000)]);
+  assert.deepEqual([swap.drop, swap.refile.map((x) => x.id), swap.emptied], [["s"], ["d"], [`AU|${display}`]]);
+  // Two shops only: the American middle price stands in, converted; with none there either, nothing is judged.
+  const two = [r("a", "one", deck, 3500), r("b", "two", deck, 3650), r("d", "reef", display, 4000), r("g", "mayhem", display, 16800)];
+  const us = [1999, 2099, 2199].map((c, n) => ({ ...r(`u${n}`, `us${n}`, deck, c), country: "US" }));
+  assert.deepEqual(planDeckDisplays([...two, ...us]).refile.map((x) => x.id), ["d"]);
+  assert.deepEqual(planDeckDisplays(two), { drop: [], refile: [], emptied: [] });
+  // A page left with no row anywhere goes to its set.
+  assert.equal(deckDisplaySlugRedirect("ven-champion-deck-display"), "/sets/vendetta");
+  assert.equal(deckDisplaySlugRedirect("unl-bundle-case"), null);
+  assert.match(readFileSync(join(process.cwd(), "src/app/sealed/[slug]/page.tsx"), "utf8"), /deckDisplaySlugRedirect\(params\.slug\)/);
+  const src = readFileSync(join(process.cwd(), "src/lib/sealed-import.ts"), "utf8");
+  const at = src.indexOf("await fileDeckDisplays();", src.indexOf("export async function importSealed"));
+  assert.ok(at > 0 && at < src.indexOf("await refreshEbaySealedMarket("), "before the eBay pass");
+  assert.match(src.slice(src.indexOf("export async function cleanupStaleSealed")), /^.*\n\s*const \{ dropped: displays \} = await fileDeckDisplays\(\);/);
 });
