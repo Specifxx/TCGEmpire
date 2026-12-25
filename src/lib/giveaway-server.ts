@@ -459,7 +459,7 @@ export async function giveawayAction(
     }
     return v.status === "refused" ? { ok: false, status: 422, error: v.reason } : { ok: true };
   }
-  // Follows @tcgprices.app on Instagram (lib/giveaway.ts IG_FOLLOW_POINTS): the entrant's own word, one handle to one entry a round, and
+  // Follows @riftcompare on Instagram (lib/giveaway.ts IG_FOLLOW_POINTS): the entrant's own word, one handle to one entry a round, and
   // the winner's handle checked by hand in the follower list before the prize is posted (Instagram gives no way to read followers).
   if (action === "ig-follow") {
     if (weightsOf(g).igFollow <= 0) return { ok: false, status: 409, error: "Instagram points start with the next giveaway." };
