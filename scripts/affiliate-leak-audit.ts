@@ -69,7 +69,7 @@ const CLICKS_PER_PAGE = Number(process.env.CLICKS ?? 4);
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 const GO = /^\/(?:[a-z]{2}\/)?(go|out|api\/go|api\/out|l|r)(\/|$)/;
 /** The page types that carry a price table, with or without a market in front. */
-const PRODUCT_SEG = /^(?:\/singles)?\/(?:[a-z]{2}\/)?(product|p|card|sealed|set|figure|kit)\/[^/]+/i;
+const PRODUCT_SEG = /^(?:\/singles)?\/(?:[a-z]{2}\/)?(product|p|card|sealed|set|figure|kit|cameras|lenses)\/[^/]+/i;
 const SKIP_SEG = /^(about|terms|privacy|contact|login|signin|sign-in|account|admin|api|our-sites|premium|disclosure|methodology|cookies|feedback|advertise|creators|press|careers|_next|cdn-cgi|auth|me|profile|settings|watching|dashboard|alerts)$/i;
 const TRACK = /\/_vercel\/insights\/event|\/api\/(click|clicks|track|event|events|buy|out-click|beacon|analytics)|google-analytics\.com\/(g\/)?collect|\/g\/collect|plausible\.io\/api\/event|\/api\/v\d\/click/i;
 // Every analytics request the audit's pages make is answered here and never reaches the site's stats (Lena's A42, 25 Dec:
