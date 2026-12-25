@@ -30493,6 +30493,15 @@ mute (2026-12-25, "The leak audit answers its own analytics requests") also answ
 script load and still answers every event and page view itself. The 20 leaks were TCGplayer photo addresses in `/api/v1/sealed.json`: their two photo
 servers are now ignored (`classifyLink`). They had also filled the list's 20 places, so a real leak in that feed would not have been shown.
 `tests/affiliate-gaps.test.ts`.
+## 2026-12-25: The card pop-up opens on the click
+
+Bill, 25 Dec: "when I click the pricing, it takes ages to load". Three causes. A plain `/card/<slug>` link (not a tile) kept the pop-up shut until
+`/api/card/<slug>` had answered, then asked for the same thing again; 89% of those answers are worked out by a server, not the CDN, up to a
+second or more on a fresh one; and a fresh server read some 190 day files before its first price chart. Now the pop-up opens on the click with the
+link's own picture and name, one request serves both steps (`lib/quick-card-request.ts`), and a mouse resting 70 ms on a card link asks for the
+prices ahead, as DexCompare and MTG Compare do. The build writes the card and TCGplayer series into the deploy's pack as one file each
+(`packPriceHistory`), used only when its stamp matches the day files; first history read 216 ms to 25 ms locally. The day files stay the source.
+
 ## 2026-12-25: A/B reader: an 80/20 holdout is read at 80/20, not 50/50; m1 cut
 
 The uneven-arms rule of 21 Dec assumed every coin was 50/50. The boxes and cases holdout (bx-all, bx-rc, bx-dex, bx-mtg) and OP's

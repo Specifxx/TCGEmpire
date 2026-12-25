@@ -33,6 +33,8 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { gunzipSync, gzipSync } from "node:zlib";
+import { packDir } from "./public-data/format";
 
 // PRICE_HISTORY_DIR in the environment points the store elsewhere: tests use a
 // fixture directory, and nothing in production sets it.
@@ -115,15 +117,17 @@ function newestHash(sub: string, days: string[]): string {
   }
 }
 
-function cardIndex(): CardIndex {
-  const days = historyDays(CARD_HISTORY_SUBDIR);
-  const last = days[days.length - 1] ?? "none";
-  const version = `${last}.${days.length}.${newestHash(CARD_HISTORY_SUBDIR, days)}`;
-  if (cardMemo && cardMemo.stamp === version) return cardMemo;
+// ONE FILE FOR A FRESH SERVER (2026-12-25, DECISIONS.md "The card pop-up opens on the click"). Reading a day per file meant some
+// 190 small files before a new server instance could draw its first chart. `npm run build` also writes the two series the pop-up
+// reads as one file each into the deploy's pack (scripts/pack-public-data.ts). It is used only when its stamp says it was made from
+// exactly the day files here; otherwise, and always in the importer, the day files are read as before.
+type PackedSeries = { stamp: string; days: string[]; byCard: Record<string, [number[], number[]]> };
+const packedFile = (sub: string) => path.join(packDir(), `history-${sub}.json.gz`);
+
+function readSeries(sub: string, days: string[]): Map<string, Series> {
   const byCard = new Map<string, Series>();
-  let points = 0;
   for (const iso of days) {
-    const file = readDay<CardDayFile>(CARD_HISTORY_SUBDIR, iso);
+    const file = readDay<CardDayFile>(sub, iso);
     if (!file?.prices) continue;
     const t = dayDate(iso).getTime();
     for (const [cardId, cents] of Object.entries(file.prices)) {
@@ -132,9 +136,46 @@ function cardIndex(): CardIndex {
       if (!s) byCard.set(cardId, (s = { t: [], c: [] }));
       s.t.push(t);
       s.c.push(cents);
-      points++;
     }
   }
+  return byCard;
+}
+
+function readPackedSeries(sub: string, stamp: string): Map<string, Series> | null {
+  try {
+    const packed = JSON.parse(gunzipSync(fs.readFileSync(packedFile(sub))).toString("utf8")) as PackedSeries;
+    if (packed.stamp !== stamp) return null;
+    const t = packed.days.map((iso) => dayDate(iso).getTime());
+    return new Map(Object.entries(packed.byCard).map(([id, [at, c]]) => [id, { t: at.map((i) => t[i]), c }]));
+  } catch {
+    return null; // no pack (a script, a test, `next dev`): the day files answer
+  }
+}
+
+/** Writes the pack's one-file copies (build only). Returns the bytes written. */
+export function packPriceHistory(): number {
+  let bytes = 0;
+  for (const sub of [CARD_HISTORY_SUBDIR, TCG_MARKET_HISTORY_SUBDIR]) {
+    const days = historyDays(sub);
+    const at = new Map(days.map((iso, i) => [dayDate(iso).getTime(), i]));
+    const byCard: PackedSeries["byCard"] = {};
+    for (const [id, s] of readSeries(sub, days)) byCard[id] = [s.t.map((t) => at.get(t)!), s.c];
+    const out = gzipSync(JSON.stringify({ stamp: seriesStamp(sub, days), days, byCard } satisfies PackedSeries), { level: 9 });
+    fs.writeFileSync(packedFile(sub), out);
+    bytes += out.length;
+  }
+  return bytes;
+}
+
+const seriesStamp = (sub: string, days: string[]) => `${days[days.length - 1] ?? "none"}.${days.length}.${newestHash(sub, days)}`;
+
+function cardIndex(): CardIndex {
+  const days = historyDays(CARD_HISTORY_SUBDIR);
+  const version = seriesStamp(CARD_HISTORY_SUBDIR, days);
+  if (cardMemo && cardMemo.stamp === version) return cardMemo;
+  const byCard = readPackedSeries(CARD_HISTORY_SUBDIR, version) ?? readSeries(CARD_HISTORY_SUBDIR, days);
+  let points = 0;
+  for (const s of byCard.values()) points += s.t.length;
   cardMemo = { stamp: version, version, days, byCard, points };
   return cardMemo;
 }
@@ -149,21 +190,9 @@ export function resetPriceHistoryStore(): void {
 let tcgMarketMemo: { stamp: string; byCard: Map<string, Series> } | null = null;
 function tcgMarketIndex(): Map<string, Series> {
   const days = historyDays(TCG_MARKET_HISTORY_SUBDIR);
-  const stamp = `${days[days.length - 1] ?? "none"}.${days.length}.${newestHash(TCG_MARKET_HISTORY_SUBDIR, days)}`;
+  const stamp = seriesStamp(TCG_MARKET_HISTORY_SUBDIR, days);
   if (tcgMarketMemo && tcgMarketMemo.stamp === stamp) return tcgMarketMemo.byCard;
-  const byCard = new Map<string, Series>();
-  for (const iso of days) {
-    const file = readDay<CardDayFile>(TCG_MARKET_HISTORY_SUBDIR, iso);
-    if (!file?.prices) continue;
-    const t = dayDate(iso).getTime();
-    for (const [cardId, cents] of Object.entries(file.prices)) {
-      if (!Number.isInteger(cents) || cents <= 0) continue;
-      let s = byCard.get(cardId);
-      if (!s) byCard.set(cardId, (s = { t: [], c: [] }));
-      s.t.push(t);
-      s.c.push(cents);
-    }
-  }
+  const byCard = readPackedSeries(TCG_MARKET_HISTORY_SUBDIR, stamp) ?? readSeries(TCG_MARKET_HISTORY_SUBDIR, days);
   tcgMarketMemo = { stamp, byCard };
   return byCard;
 }
