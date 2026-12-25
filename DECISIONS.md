@@ -30550,4 +30550,4 @@ the model for the layout. Our own names and words throughout ("some of the copie
 - **The home page** shows two or three real rows of three tools and blurs the rest (`PremiumPeek`, inside `HomePremiumBand`).
 - **Rolling back:** `ProLanding` and `ProPricePicker` are still in the repo, unused; put them back in `app/premium/page.tsx`.
 
-`tests/plans.test.ts`, `tests/plan-level.test.ts`.
+`tests/plans.test.ts`.
