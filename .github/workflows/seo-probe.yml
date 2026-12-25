@@ -1,4 +1,4 @@
-# One-off, read-only (25 Dec 2026): Search Console counts for the SEO redesign. Branch only, never merged.
+# One-off (25 Dec 2026): resubmit the sitemaps after the SEO redesign. Branch only, never merged.
 name: SEO probe
 on:
   push:
