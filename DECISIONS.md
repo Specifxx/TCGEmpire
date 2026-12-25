@@ -30524,3 +30524,15 @@ today's Top Deals (`savingsVsMarketTotal`, the biggest gap in its top list), a l
 labelled Ad, under the page type `boxing-home` (`InlineAds` `boxing` prop: the one mount drawn while `INLINE_ADS_ON` stays false).
 Browser-only tiles, nothing fixed or over the page, no pop-up, no "was" price; the band's title is a `<p>`, so the h2 outline is
 unchanged. It switches itself off on 1 Jan. Read `boxing-home` buy clicks on 27 Dec and 2 Jan; delete `BoxingDayBand` after the sales.
+
+## 2026-12-25: a TCGplayer price stays in US$ in every region (owner)
+
+Owner: "even let's say if rifcompare is in Australian mode ... you can only buy it in USD and it ships to Australia. We should keep the
+USD there. Like we should indicate it like in the native currency." TCGplayer's ad tiles (rails, inline block, phone strips, dock,
+takeover, deals bubble) show the US$ price TCGplayer charges, written "US$" outside the US, and say so in the block's note. This reverses
+the ≈ conversion of 2026-12-10 (his earlier ask); a price in a currency the shop does not charge is not a price anyone pays. The history
+chart's TCGplayer line is still converted, and labelled so: two currencies cannot share one axis. `tests/ad-native-currency.test.ts`.
+Here it also covers TCGplayer's own rows. Its UK, SG, CA and EU rows are stored converted so that they can be ranked among the local
+shops; they still rank by that figure, but the row shows the US$ price with "≈" and the local figure small under it, the postage in US$, and the
+cart line in US$ (`lib/native-price.ts`: the card's own US row, else worked back through the rate, else the row reads as before). The
+Australian reference block shows US$ only. Headline "from" figures and rankings stay in the visitor's currency. `tests/native-price.test.ts`.

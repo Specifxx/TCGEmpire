@@ -13,7 +13,7 @@ export interface BubbleTile {
   href: string;
   image: string | null;
   name: string;
-  /** Already formatted ("≈" where converted). */
+  /** Already formatted ("US$" outside the US). */
   price?: string | null;
 }
 
@@ -23,7 +23,7 @@ export interface DealsBubbleProps {
   siteName: string;
   /** "sealed Riftbound": "Sealed Riftbound in stock on TCGplayer today". */
   what: string;
-  converted?: boolean;
+  inUsd?: boolean;
   /** Which store fills it (lib/deals-bubble.ts bubbleStore; owner, 2026-12-21: half eBay, half TCGplayer). Default TCGplayer. */
   store?: BubbleStore;
   /** "Shop all" on the bubble's store, already tagged. */
@@ -308,7 +308,7 @@ export function DealsBubble(p: DealsBubbleProps) {
             </p>
             <h2>Deals on {shop}</h2>
             <p className="pbub-note">
-              {EBAY ? `${cap(p.what)}, Buy It Now on eBay` : `${cap(p.what)} in stock today${p.converted ? " · prices ≈ converted from US$" : ""}`}
+              {EBAY ? `${cap(p.what)}, Buy It Now on eBay` : `${cap(p.what)} in stock today${p.inUsd ? " · prices in US$" : ""}`}
             </p>
           </div>
           <button type="button" className="pbub-x" aria-label="Close" onClick={() => closeSheet("x")}>

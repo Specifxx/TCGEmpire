@@ -4,18 +4,11 @@ import { useCountry } from "./CountryProvider";
 import { OutboundLink } from "./OutboundLink";
 import { AffiliateDisclosure } from "./AffiliateDisclosure";
 import { formatMoney } from "@/lib/format";
-import { convertUsdCents } from "@/lib/fx";
 import { CartAddButton } from "@/components/cart/CartAddButton";
 
-// TCGplayer MARKET PRICE, converted into the visitor's currency — a reference anchor
-// shown on every card that TCGplayer prices, ESPECIALLY the low-data ones with no
-// local store listings yet. TCGplayer publishes a single USD "market price" (the
-// English fair-market value); that USD figure is already serialized onto every card
-// page (the US row in the market data), so this component just converts it to the
-// active market's currency client-side and links to the product via our affiliate
-// deep link. Works for Australia too: the market price is a REFERENCE, not a buyable
-// AU listing, so it's shown even though TCGplayer doesn't ship here — hence the
-// explicit caveat and the "check on TCGplayer" framing rather than "buy".
+// TCGplayer MARKET PRICE in US$, the currency TCGplayer charges, in every market (owner, 2026-12-25: "you can only buy it in USD and
+// it ships to Australia. We should keep the USD there"; it was converted before). Shown on every card TCGplayer prices, ESPECIALLY
+// the low-data ones with no local store listings yet, with our affiliate deep link. A REFERENCE beside the local stores, never a row.
 //
 // Client component so it localizes after hydration (identical pattern to
 // CardPriceMetrics) without reading cookies server-side — the card page stays ISR.
@@ -50,17 +43,8 @@ export function TcgMarketPrice({
   productUrl?: string | null;
   image?: string | null;
 }) {
-  const { country, currency: cur } = useCountry();
+  const { country } = useCountry();
   if (usdCents == null && usdCentsFoil == null) return null;
-
-  // Convert the USD market price into the visitor's DISPLAY currency (EUR for a
-  // European shopper browsing the UK market, otherwise the market's own currency);
-  // keep the original USD alongside it for honesty. (The parent only renders this
-  // block in markets where TCGplayer isn't natively listed — AU — so the
-  // currency is never USD here.)
-  const local = (usd: number | null) => (usd == null ? null : convertUsdCents(usd, cur));
-  const std = local(usdCents);
-  const foil = local(usdCentsFoil);
 
   return (
     <div
@@ -73,24 +57,10 @@ export function TcgMarketPrice({
           <span className="text-sm font-bold text-white">TCGplayer</span>
         </div>
         <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          {std != null && (
-            <span className={`num font-extrabold text-accent ${compact ? "text-xl" : "text-2xl"}`}>
-              {formatMoney(std, cur)}
-              {usdCents != null && (
-                <span className="ml-1.5 align-middle text-xs font-medium text-slate-500">
-                  {formatMoney(usdCents, "USD")}
-                </span>
-              )}
-            </span>
+          {usdCents != null && (
+            <span className={`num font-extrabold text-accent ${compact ? "text-xl" : "text-2xl"}`}>{formatMoney(usdCents, "USD")}</span>
           )}
-          {foil != null && (
-            <span className="num text-sm font-bold text-gold">
-              ✦ Foil {formatMoney(foil, cur)}
-              {usdCentsFoil != null && (
-                <span className="ml-1 text-[11px] font-medium text-slate-500">{formatMoney(usdCentsFoil, "USD")}</span>
-              )}
-            </span>
-          )}
+          {usdCentsFoil != null && <span className="num text-sm font-bold text-gold">✦ Foil {formatMoney(usdCentsFoil, "USD")}</span>}
         </div>
         {href && disclosure && <AffiliateDisclosure partner="tcgplayer" tight />}
       </div>
@@ -102,8 +72,8 @@ export function TcgMarketPrice({
               productUrl={productUrl}
               storeName="TCGplayer"
               title={cartTitle}
-              priceCents={std ?? 0}
-              currency={cur}
+              priceCents={usdCents ?? 0}
+              currency="USD"
               image={image}
               className="text-slate-300"
             />

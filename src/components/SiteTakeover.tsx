@@ -5,7 +5,7 @@
 // effect on earnings (on Dex it took about a third of the page's other buy clicks).
 //   Tiles are SEALED only, cases first, then boxes, then bundles (owner, 2026-12-18: "boxes and not cards … cases are
 //   important"; lib/takeover-sealed.ts, /api/takeover-picks, CDN-held per market, no eBay call).
-//   • TCGplayer arm: TCGplayer's own US listing of each product, US$ shown ≈ in the visitor's currency; sub id rc-<page>-tcg_takeover.
+//   • TCGplayer arm: TCGplayer's own US listing of each product, in US$, the currency it charges; sub id rc-<page>-tcg_takeover.
 //   • eBay arm: the eBay listing the sealed import holds for the visitor's market, else a tagged eBay search for that product;
 //     EPN customid takeover_<market>.
 import { useCountryMaybe } from "./CountryProvider";
@@ -13,7 +13,7 @@ import { NoPopupsForPremium } from "./NoPopupsForPremium";
 import { TakeoverKit, type KitConfig, type KitTile } from "./TakeoverKit";
 import { CORE_QUIET } from "@/lib/core-quiet";
 import { affiliateUrl, ebaySearchUrl, impactUrl } from "@/lib/affiliate";
-import { adPriceFromUsd } from "@/lib/fx";
+import { adPriceUsd } from "@/lib/fx";
 import { currencyOf, type Country } from "@/lib/country";
 import { formatMoney } from "@/lib/format";
 import { TCG_SEARCH } from "./PhoneDockAds";
@@ -60,7 +60,7 @@ export function riftTakeoverTiles(d: Picks, store: KitStore, country: string, pa
   if (store === "tcgplayer") {
     return d.tcg
       .filter((p) => p.url && p.imageUrl && p.priceCents)
-      .map((p) => ({ key: p.key, href: affiliateUrl(p.url, "tcg_takeover", path), image: p.imageUrl, name: p.name, price: adPriceFromUsd(p.priceCents!, currencyOf(country as Country)) }));
+      .map((p) => ({ key: p.key, href: affiliateUrl(p.url, "tcg_takeover", path), image: p.imageUrl, name: p.name, price: adPriceUsd(p.priceCents!) }));
   }
   const src = `takeover_${country.toLowerCase()}`;
   return d.ebay
@@ -78,7 +78,7 @@ export function riftTakeoverTiles(d: Picks, store: KitStore, country: string, pa
 function bubbleTiles(d: Picks, country: string, path: string): BubbleTile[] {
   return d.tcg
     .filter((p) => p.url && p.imageUrl && p.priceCents)
-    .map((p) => ({ key: p.key, href: affiliateUrl(p.url, "tcg_bubble", path), image: p.imageUrl, name: p.name, price: adPriceFromUsd(p.priceCents!, currencyOf(country as Country)) }));
+    .map((p) => ({ key: p.key, href: affiliateUrl(p.url, "tcg_bubble", path), image: p.imageUrl, name: p.name, price: adPriceUsd(p.priceCents!) }));
 }
 
 /** The bubble's eBay half (owner, 2026-12-21, card "Add eBay picks to the new deals bubble, half and half with TCGplayer?" -> "Yes,
@@ -179,7 +179,7 @@ function RiftTakeover() {
         siteName="RiftCompare"
         what="sealed Riftbound"
         store={store}
-        converted={store === "tcgplayer" && country !== "US"}
+        inUsd={store === "tcgplayer" && country !== "US"}
         allHref={store === "ebay" ? ebaySearchUrl(country, "Riftbound sealed", `bubble_${country.toLowerCase()}`) : impactUrl(TCG_SEARCH, "rc-bubble-tcg_all")}
         view={view}
         load={() => loadPicks(country).then((d) => (store === "ebay" ? bubbleEbayTiles(d, country, path) : bubbleTiles(d, country, path)))}
@@ -196,7 +196,7 @@ function RiftTakeover() {
         site="rc"
         siteName="RiftCompare"
         what="sealed Riftbound"
-        converted={country !== "US"}
+        inUsd={country !== "US"}
         allHref={impactUrl(TCG_SEARCH, "rc-bubble-tcg_all")}
         view={view}
         load={() => loadPicks(country).then((d) => bubbleTiles(d, country, path))}
@@ -219,7 +219,7 @@ function RiftKit({ country }: { country: string }) {
     holdout: TAKEOVER_HOLDOUT,
     siteName: "RiftCompare",
     what: "Riftbound",
-    converted: country !== "US",
+    inUsd: country !== "US",
     allHref: (s) =>
       s === "ebay"
         ? ebaySearchUrl(country, "Riftbound", `takeover_${country.toLowerCase()}`)

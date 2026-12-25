@@ -39,13 +39,14 @@ import { EbayTabs, type EbayTab } from "./EbayTabs";
 import { EbayGradedLive, type GradedRow } from "./EbayGradedLive";
 import { AffiliateDisclosure, PaidLinkTag } from "./AffiliateDisclosure";
 import { AmazonAccessories } from "./AmazonAccessories";
-import { timeAgo } from "@/lib/format";
+import { formatMoney, timeAgo } from "@/lib/format";
 import { buyButtonClass, buyButtonLabel } from "./CardMarketSection";
 import { useCountry } from "./CountryProvider";
 import { PriceChart } from "./PriceChart";
 import type { PricePoint } from "@/lib/price-history";
 import { lastKnownLabel, lastKnownPrice, lastKnownTitle, type LastKnownPrice } from "@/lib/last-known-price";
 import { hasAnyMarketPrice, pinMarketplaces } from "@/lib/market-rows";
+import { nativeUsdCents, nativeUsdShip } from "@/lib/native-price";
 import { ShareButton } from "@/components/ShareButton";
 import { Dialog } from "./ui/Dialog";
 import { Spinner } from "./ui/Skeleton";
@@ -342,7 +343,7 @@ function QuickViewModal({
       // said "-card". Built once per row, like the card page's
       // MarketRow.buyHref, so the Paid-link tag and the button can never test
       // two different URLs.
-      return { ...p, ship, delivered: p.priceCents + (ship ?? 0), buyHref: affiliateUrl(p.url, p.retailer, href) };
+      return { ...p, ship, delivered: p.priceCents + (ship ?? 0), buyHref: affiliateUrl(p.url, p.retailer, href), usd: nativeUsdCents(p, prices ?? []), usdShip: nativeUsdShip(p, ship) };
     })
     .sort((a, b) => a.priceCents - b.priceCents || a.delivered - b.delivered);
 
@@ -856,7 +857,8 @@ function QuickViewModal({
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className={`${big ? "text-lg font-extrabold" : "text-sm font-bold"} text-white`}>{fmt(p.priceCents)}</div>
+                        <div className={`${big ? "text-lg font-extrabold" : "text-sm font-bold"} text-white`}>{p.usd != null ? formatMoney(p.usd, "USD") : fmt(p.priceCents)}</div>
+                        {p.usd != null && <div className="text-[10px] text-slate-500">≈ {fmt(p.priceCents)}</div>}
                         <div className="text-[10px] text-slate-500">
                           {p.ship == null ? (
                             shippingPolicyUrl(p.retailer) ? (
@@ -869,7 +871,7 @@ function QuickViewModal({
                           ) : p.ship === 0 ? (
                             "free post"
                           ) : (
-                            `≈ ${fmt(p.delivered)} del.`
+                            `≈ ${p.usd != null && p.usdShip != null ? formatMoney(p.usd + p.usdShip, "USD") : fmt(p.delivered)} del.`
                           )}
                         </div>
                       </div>
@@ -882,8 +884,8 @@ function QuickViewModal({
                         storeName={p.retailerName}
                         title={cardDisplayName(card.name, card)}
                         detail={[p.condition, p.isFoil ? "Foil" : null].filter(Boolean).join(" · ") || null}
-                        priceCents={p.priceCents}
-                        currency={COUNTRIES[country].currency}
+                        priceCents={p.usd ?? p.priceCents}
+                        currency={p.usd != null ? "USD" : COUNTRIES[country].currency}
                         image={cardImageSrc(card)}
                         className="text-slate-300"
                       />
