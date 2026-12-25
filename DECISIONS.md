@@ -30466,6 +30466,18 @@ did too. The 22 December entry left these alone because the title does not say w
 - A set's display page that no shop fills any more goes to the set (`deckDisplaySlugRedirect`), never a 404.
 - `tests/ebay-sealed-one-product.test.ts`.
 
+## 2026-12-25: Riftbound does have a rotation plan, and an Origins reprint page
+
+`/guides/riftbound-format-legality-rotation` said Riot had published no rotation policy and called other sites' dates inventions. That was wrong. Riot's
+organized play post of 28 July 2025 sets it out, and its Rules Hub (updated 23 November 2026) repeats that rotation starts in 2028.
+
+- **The facts, as Riot gives them:** sets 1 to 5 leave Standard at the start of 2028 with Set 10, sets 6 to 9 at the start of 2029 with Set 14. No exact day,
+  and "intend" is Riot's word. Proving Grounds is not named, and the page says so.
+- **Seven other articles repeated the claim** and are corrected. The address is unchanged; the guide carries a dated correction line.
+- **New guide `/guides/is-riftbound-origins-still-being-printed`:** no more reprints planned, not called out of print, maybe one more if prices spike. The December
+  quotes come from another site's transcript of an interview and the page says so. Its prices are dated: TCGplayer's market price and our own store reads.
+- **Next time a guide says "nobody knows":** check Riot's Rules Hub and organized play posts first.
+
 ## 2026-12-25: An earnings read that fails once is asked for again
 
 The earnings dashboard showed "eBay Partner Network could not be read" and an empty day on 25 Dec; a refresh minutes later read it
@@ -30481,15 +30493,13 @@ mute (2026-12-25, "The leak audit answers its own analytics requests") also answ
 script load and still answers every event and page view itself. The 20 leaks were TCGplayer photo addresses in `/api/v1/sealed.json`: their two photo
 servers are now ignored (`classifyLink`). They had also filled the list's 20 places, so a real leak in that feed would not have been shown.
 `tests/affiliate-gaps.test.ts`.
+## 2026-12-25: A/B reader: an 80/20 holdout is read at 80/20, not 50/50; m1 cut
 
-## 2026-12-25: Riftbound does have a rotation plan, and an Origins reprint page
+The uneven-arms rule of 21 Dec assumed every coin was 50/50. The boxes and cases holdout (bx-all, bx-rc, bx-dex, bx-mtg) and OP's
+op-meta give 80% to the variant, so their exposures were always flagged "uneven" and the goals were compared as counts at 50/50:
+the 80% arm's four times larger count read as a +380% lead on buy and an EARLY CALL "ship it to everyone" on 25 Dec. Read per
+exposure the boxes programme is flat (buy +13%, p 0.20; paid -9%; sealed -11%). Tests now carry `variantShare` (0.8 for those five);
+`unevenArms` tests the control's share against it and `evenedCounts` sets each arm to its share of the total.
 
-`/guides/riftbound-format-legality-rotation` said Riot had published no rotation policy and called other sites' dates inventions. That was wrong. Riot's
-organized play post of 28 July 2025 sets it out, and its Rules Hub (updated 23 November 2026) repeats that rotation starts in 2028.
-
-- **The facts, as Riot gives them:** sets 1 to 5 leave Standard at the start of 2028 with Set 10, sets 6 to 9 at the start of 2029 with Set 14. No exact day,
-  and "intend" is Riot's word. Proving Grounds is not named, and the page says so.
-- **Seven other articles repeated the claim** and are corrected. The address is unchanged; the guide carries a dated correction line.
-- **New guide `/guides/is-riftbound-origins-still-being-printed`:** no more reprints planned, not called out of print, maybe one more if prices spike. The December
-  quotes come from another site's transcript of an interview and the page says so. Its prices are dated: TCGplayer's market price and our own store reads.
-- **Next time a guide says "nobody knows":** check Riot's Rules Hub and organized play posts first.
+m1 (quick view "Compare with another product") is cut under the 20 Dec rule: buy -10% (p 0.049) pooled, -21% on MTG (p 0.001) with
+visitors even, paid -15%. Dex and MTG `lib/xp.ts` end it 25 Dec 05:00 UTC; `to` here is 2026-12-24.

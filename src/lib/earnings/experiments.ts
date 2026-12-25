@@ -58,6 +58,10 @@ export interface Experiment {
   /** The exposure stage, and its sampling weight (bar_test's `seen` is sent by 1 in 10 visitors with w: 10). */
   seen: string;
   seenWeight?: number;
+  /** The share of visitors the coin gives arms[1] when it is not half (bx: 0.8, op-meta: 0.8). The uneven-arms check and the evened
+   *  counts use it; without it a 80/20 holdout reads as "uneven" and its goals as counts at 50/50, which multiplies arms[1]'s lead
+   *  by four (bx-all read +380% on buy on 25 Dec; per exposure it was +13%). Set before the test starts. */
+  variantShare?: number;
   /** Goal stages, the FIRST decides. `back` and `switch` (th1, once a browser) are divided by `first`, every other goal by the exposure. */
   goals: string[];
   /** A goal the variant must not lose (GUARD below). Set before the test starts. */
@@ -166,7 +170,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // while the clicks were counted, so the first week's rates are not rates (OpCompare DECISIONS.md, 2026-12-11).
   // op-meta (owner, 2026-12-21: tournament decks, OpCompare lib/meta-decks.ts): the "This week's tournament decks" strip on /decks
   // and /deck for 80% of browsers vs a 20% holdout (small, the owner dislikes half-and-half; kept so the cut rule can see harm).
-  { id: "op-meta", area: "growth", what: 'OP "This week\'s tournament decks" strip on /decks and /deck (on, 80%) vs none (off, 20%)', sites: ["oc"], event: "op_meta", kit: false, arms: ["off", "on"], seen: "seen", goals: ["buy", "paid", "cart"], guard: "paid", from: "2026-12-21", to: "2027-01-17", sequential: true },
+  { id: "op-meta", area: "growth", what: 'OP "This week\'s tournament decks" strip on /decks and /deck (on, 80%) vs none (off, 20%)', sites: ["oc"], event: "op_meta", kit: false, arms: ["off", "on"], seen: "seen", goals: ["buy", "paid", "cart"], guard: "paid", from: "2026-12-21", to: "2027-01-17", variantShare: 0.8, sequential: true },
   // RiftCompare's twin (TCGEmpire #902, 2026-12-08, lib/sealed-buy-test.ts): the same event and arms on Rift's sealed pages, where
   // the Watch button stays in both arms. It was never added here, so nothing read it; added 22 Dec at its planned end.
   { id: "rc-sealed-buy", area: "growth", what: "Rift sealed page: a large buy button above Watch (buy) vs Watch alone (watch)", sites: ["rc"], event: "sealed_buy", kit: false, arms: ["watch", "buy"], seen: "seen", goals: ["paid", "store"], from: "2026-12-08", to: "2026-12-22" },
@@ -203,7 +207,8 @@ export const EXPERIMENTS: readonly Experiment[] = [
   { id: "v1", area: "growth", what: 'a "View deals" button on every buyable product tile (b) vs today\'s tile (a)', sites: ["tcgprices"], event: "xp", kit: true, arms: ["a", "b"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-18", to: "2026-12-31", sequential: true },
   // m1 (Dex/MTG lib/xp.ts, components/CompareTwo.tsx; UI pass 16 Dec): a "Compare with another product" button in the quick view (on)
   // vs none (off). Exposure: a quick view whose prices loaded, both arms. Runs beside k1 (independent coin, same quick view).
-  { id: "m1", area: "growth", what: 'quick view "Compare with another product" side-by-side (on) vs none (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-17", to: "2026-12-30", sequential: true },
+  { id: "m1", area: "growth", what: 'quick view "Compare with another product" side-by-side (on) vs none (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["buy", "paid"], from: "2026-12-17", to: "2026-12-24", sequential: true },
+  // m1 CUT 25 Dec (20 Dec cut rule): buy -10% (p 0.049), MTG -21% (p 0.001) with even visitors; paid -15%.
   // wt1, the winter look (owner, 2026-12-17: "light blue and snowflakes ... we need to be constantly changing until we optimize";
   // DexCompare, MTG Compare and TCG Prices lib/xp.ts wt1, globals.css winter-wt1): ice-blue / midnight-blue surfaces, a light snowfall
   // in the top band and Penny in winter gear, site-wide (on) vs today's look (off). Exposure: every page. `deep` = a second page in
@@ -271,10 +276,10 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // k = "<arm>:<stage>"; sealed = the visit's first paid click on a sealed product (the deciding goal), case = its first case click,
   // buy guards. Starts Tue 22 Dec (weekend rhythm), final read 16 Jan 2027; then the holdout drops to 5% as a standing control. A site
   // joins bx-all when it carries the boot script (Rift, Dex, MTG on 18 Dec; the sites moving onto the Dex engine when swept).
-  { id: "bx-all", area: "revenue", what: "boxes and cases programme, every placement (on, 80%) vs the 20% holdout (hold), pooled", sites: ["rc", "dex", "mtg"], event: "bx", kit: false, arms: ["hold", "on"], seen: "seen", goals: ["sealed", "paid", "buy", "case"], guard: "buy", from: "2026-12-22", to: "2027-01-15", sequential: true },
-  { id: "bx-rc", area: "revenue", what: "boxes and cases programme on Rift (on vs hold)", sites: ["rc"], event: "bx", kit: false, arms: ["hold", "on"], seen: "seen", goals: ["sealed", "paid", "buy", "case"], guard: "buy", from: "2026-12-22", to: "2027-01-15", sequential: true },
-  { id: "bx-dex", area: "revenue", what: "boxes and cases programme on Dex (on vs hold)", sites: ["dex"], event: "bx", kit: false, arms: ["hold", "on"], seen: "seen", goals: ["sealed", "paid", "buy", "case"], guard: "buy", from: "2026-12-22", to: "2027-01-15", sequential: true },
-  { id: "bx-mtg", area: "revenue", what: "boxes and cases programme on MTG (on vs hold)", sites: ["mtg"], event: "bx", kit: false, arms: ["hold", "on"], seen: "seen", goals: ["sealed", "paid", "buy", "case"], guard: "buy", from: "2026-12-22", to: "2027-01-15", sequential: true },
+  { id: "bx-all", area: "revenue", what: "boxes and cases programme, every placement (on, 80%) vs the 20% holdout (hold), pooled", sites: ["rc", "dex", "mtg"], event: "bx", kit: false, arms: ["hold", "on"], seen: "seen", goals: ["sealed", "paid", "buy", "case"], guard: "buy", from: "2026-12-22", to: "2027-01-15", variantShare: 0.8, sequential: true },
+  { id: "bx-rc", area: "revenue", what: "boxes and cases programme on Rift (on vs hold)", sites: ["rc"], event: "bx", kit: false, arms: ["hold", "on"], seen: "seen", goals: ["sealed", "paid", "buy", "case"], guard: "buy", from: "2026-12-22", to: "2027-01-15", variantShare: 0.8, sequential: true },
+  { id: "bx-dex", area: "revenue", what: "boxes and cases programme on Dex (on vs hold)", sites: ["dex"], event: "bx", kit: false, arms: ["hold", "on"], seen: "seen", goals: ["sealed", "paid", "buy", "case"], guard: "buy", from: "2026-12-22", to: "2027-01-15", variantShare: 0.8, sequential: true },
+  { id: "bx-mtg", area: "revenue", what: "boxes and cases programme on MTG (on vs hold)", sites: ["mtg"], event: "bx", kit: false, arms: ["hold", "on"], seen: "seen", goals: ["sealed", "paid", "buy", "case"], guard: "buy", from: "2026-12-22", to: "2027-01-15", variantShare: 0.8, sequential: true },
   // cm1, the case step-up (Dex/MTG lib/xp.ts cm1, components/CaseLine.tsx): on a booster box's price list and quick view, one line under
   // the paid rows, "Case of 6: $X at TCGplayer (≈ $Y a box)" with its buy button (line) vs today (off, the 17 Dec case link stays).
   // Starts 2 Jan, after f1 and k1 end on 31 Dec. Paid clicks decide, buy guards, case clicks are the second metric.
@@ -362,11 +367,12 @@ export const SRM_P = 0.001;
 export const SRM_MIN_SEEN = 400;
 
 /** The exposure counts of two 50/50 arms differ more than chance allows. Pure. */
-export function unevenArms(seenA: number, seenB: number): { p: number } | null {
+export function unevenArms(seenA: number, seenB: number, shareB = 0.5): { p: number } | null {
   const n = seenA + seenB;
   if (n < SRM_MIN_SEEN) return null;
-  // One-sample test of seenA/n against 0.5: z = (a - n/2) / sqrt(n/4).
-  const z = Math.abs(seenA - n / 2) / Math.sqrt(n / 4);
+  // One-sample test of seenA/n against the control's share: z = (a - n·q) / sqrt(n·q·(1-q)), q = 1 - shareB (0.5 for most tests).
+  const q = 1 - shareB;
+  const z = Math.abs(seenA - n * q) / Math.sqrt(n * q * (1 - q));
   const p = 2 * (1 - normalCdf(z));
   return p < SRM_P ? { p } : null;
 }
@@ -383,9 +389,11 @@ export function evenedCounts(x: Experiment, c: Record<string, Record<string, num
   const [a, b] = x.arms;
   const sa = c[a]?.[x.seen] ?? 0;
   const sb = c[b]?.[x.seen] ?? 0;
-  if (!unevenArms(sa, sb)) return c;
-  const mean = Math.round((sa + sb) / 2);
-  return { ...c, [a]: { ...c[a], [x.seen]: mean }, [b]: { ...c[b], [x.seen]: mean } };
+  const shareB = x.variantShare ?? 0.5;
+  if (!unevenArms(sa, sb, shareB)) return c;
+  // Each arm's exposures become its share of the total, the coin's split (the mean for a 50/50 coin).
+  const n = sa + sb;
+  return { ...c, [a]: { ...c[a], [x.seen]: Math.round(n * (1 - shareB)) }, [b]: { ...c[b], [x.seen]: Math.round(n * shareB) } };
 }
 export type Verdict = { kind: "waiting" | "running" | "stop" | "call" | "no-call"; arm?: string; line: string };
 
@@ -399,9 +407,11 @@ export function readExperiment(x: Experiment, data: ExperimentsData | null, toda
   if (!data || data.status !== "ok" || today < x.from || x.seenWeight || x.beforeAfter) return r;
   const c = armCounts(x, data, sites);
   const [sa, sb] = [c[x.arms[0]][x.seen] ?? 0, c[x.arms[1]][x.seen] ?? 0];
-  const uneven = unevenArms(sa, sb);
+  const shareB = x.variantShare ?? 0.5;
+  const uneven = unevenArms(sa, sb, shareB);
   if (!uneven) return r;
-  return { parts: r.parts, verdict: { ...r.verdict, line: `ARMS UNEVEN (${num(sa)} ${x.arms[0]} vs ${num(sb)} ${x.arms[1]} seen, p ${uneven.p.toExponential(1)} for a 50/50 coin): extra views with no buys in one arm (automated browsers), so the goals are read as counts at the coin's even split. ${r.verdict.line}` } };
+  const coin = shareB === 0.5 ? "50/50" : `${Math.round((1 - shareB) * 100)}/${Math.round(shareB * 100)}`;
+  return { parts: r.parts, verdict: { ...r.verdict, line: `ARMS UNEVEN (${num(sa)} ${x.arms[0]} vs ${num(sb)} ${x.arms[1]} seen, p ${uneven.p.toExponential(1)} for a ${coin} coin): extra views with no buys in one arm (automated browsers), so the goals are read as counts at the coin's split. ${r.verdict.line}` } };
 }
 
 /** The money metrics a test counts, the cut rule's list: its first goal, its guard, paid, buy (only those it sends). Pure. */
