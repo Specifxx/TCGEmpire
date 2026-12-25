@@ -173,7 +173,7 @@ export function BfModeBar({
         <a href={link} className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1" style={{ color: "#14532d", textDecoration: "none" }}>
           <span
             className="rounded px-1.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider"
-            style={{ background: "#c0392b", color: "#fff" }}
+            style={{ background: "linear-gradient(90deg, #4338ca, #0e7490)", color: "#fff" }}
           >
             <span className="sm:hidden">{chipShort}</span>
             <span className="hidden sm:inline">{chip}</span>
