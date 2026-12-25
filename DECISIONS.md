@@ -30606,6 +30606,13 @@ shops; they still rank by that figure, but the row shows the US$ price with "≈
 cart line in US$ (`lib/native-price.ts`: the card's own US row, else worked back through the rate, else the row reads as before). The
 Australian reference block shows US$ only. Headline "from" figures and rankings stay in the visitor's currency. `tests/native-price.test.ts`.
 
+## 2026-12-25: US visitors read "After-Christmas deals", not "Boxing Day"
+
+Owner: "I'm really focused on the US." Americans do not shop "Boxing Day"; the days after Christmas are after-Christmas sales. The deals
+band and the offer bar keep their dates, deals, links and placements, and only the name changes for the US (`pushForMarket` by the
+market on the page, `usTimeZone` in the offer bar, which knows no market). Canada and every other market keep Boxing Day and Boxing
+Week. The page stays `/boxing-day`. `tests/boxing-push.test.ts`.
+
 ## 2026-12-25: /premium is a member's dashboard (owner)
 
 Owner: "for users who are already premium ... Can we design the premium dashboard a bit better? And like when they click premium, they
