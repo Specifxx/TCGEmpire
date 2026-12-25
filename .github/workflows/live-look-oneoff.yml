@@ -18,7 +18,7 @@ jobs:
         with: { sparse-checkout: oneoff }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: mkdir -p /tmp/w && cp oneoff/look.js /tmp/w && cd /tmp/w && npm init -y >/dev/null && npm i playwright@1.56 >/dev/null && SITE=${{ matrix.site }} timeout 600 node look.js
+      - run: mkdir -p /tmp/w && cp oneoff/*.js /tmp/w && cd /tmp/w && npm init -y >/dev/null && npm i playwright@1.56 >/dev/null && SITE=${{ matrix.site }} timeout 600 node look.js; SITE=${{ matrix.site }} timeout 200 node member.js
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "look-${{ matrix.site }}", path: /tmp/w/out, retention-days: 3 }
