@@ -235,6 +235,10 @@ longer lands on its entry.
 
 ## Premium & monetisation
 
+- **Four plans: Bronze (free), Silver, Gold, Diamond (owner, 2026-12-25):** Silver is the old Premium at its old price; Gold US$9.99 / 79.99 adds nine
+  market tools; Diamond US$79.99 / 799.99 is for stores. Levels come from `lib/plan-level.ts`; the tools use only our own store prices and store counts.
+  [2026-12-25](../DECISIONS.md#2026-12-25-bronze-silver-gold-and-diamond)
+
 - **Traffic first (owner, 2026-12-11):** growth work goes to DexCompare, MTG Compare and RiftCompare (hooks: Rip the Box,
   TCG Prices); every other site is on autopilot (imports and fixes only) until 18 Jan 2027; Premium price and features frozen
   until May 2027 (except where the owner asks: 16 and 22 Dec); at most one bold A/B test per focus site at a time. [2026-12-11](../DECISIONS.md#L27827)

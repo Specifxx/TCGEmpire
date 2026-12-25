@@ -52,8 +52,8 @@ test("the intro offer is OFF by default: only NEXT_PUBLIC_PREMIUM_INTRO_OFFER=1 
   const route = read("src/app/api/premium/checkout/route.ts");
   const calls = route.match(/ensureIntroCoupon\(/g) ?? [];
   assert.equal(calls.length, 1, "checkout has exactly one ensureIntroCoupon call…");
-  const callAt = route.indexOf("ensureIntroCoupon(tier, priceId)");
-  assert.match(route.slice(Math.max(0, callAt - 200), callAt), /if \(introOfferEnabled\(\) && plan === "monthly"/, "…and it sits inside the intro switch");
+  const callAt = route.indexOf("ensureIntroCoupon(tier as PremiumTier, priceId)");
+  assert.match(route.slice(Math.max(0, callAt - 200), callAt), /if \(!gold && introOfferEnabled\(\) && plan === "monthly"/, "…and it sits inside the intro switch");
 });
 
 test("the trial is OFF (owner, 2026-12-03; was a free 14 days from 2026-11-05), hard-coded so no environment value revives it", () => {
@@ -67,7 +67,7 @@ test("the trial is OFF (owner, 2026-12-03; was a free 14 days from 2026-11-05), 
   // Checkout adds trial_period_days only for a trial-eligible account, which
   // needs premiumTrialEnabled() — so with 0 the subscription starts paid.
   const route = read("src/app/api/premium/checkout/route.ts");
-  assert.match(route, /const trialEligible = await trialOfferedTo\(dbUser\);/);
+  assert.match(route, /const trialEligible = !gold && \(await trialOfferedTo\(dbUser\)\);/);
   assert.match(route, /trial: trialEligible \? \{ days: PREMIUM_TRIAL_DAYS, feeCents: PREMIUM_TRIAL_FEE_CENTS \} : null/);
   const builder = read("src/lib/checkout-params.ts");
   assert.match(builder, /\.\.\.\(trial\s*\?\s*\{\s*trial_period_days: trial\.days/);

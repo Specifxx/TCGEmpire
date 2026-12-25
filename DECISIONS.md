@@ -30533,3 +30533,30 @@ today's Top Deals (`savingsVsMarketTotal`, the biggest gap in its top list), a l
 labelled Ad, under the page type `boxing-home` (`InlineAds` `boxing` prop: the one mount drawn while `INLINE_ADS_ON` stays false).
 Browser-only tiles, nothing fixed or over the page, no pop-up, no "was" price; the band's title is a `<p>`, so the h2 outline is
 unchanged. It switches itself off on 1 Jan. Read `boxing-home` buy clicks on 27 Dec and 2 Jan; delete `BoxingDayBand` after the sales.
+
+## 2026-12-25: Bronze, Silver, Gold and Diamond
+
+Owner, 25 Dec: "for premium, we want something that people actually want and will actually pay for", then "Bronze is free tier. Bronze, silver,
+gold, and then diamond. And then diamond is the LGS functionality, and it should be quite a lot more expensive than the other ones. And I
+think silver should start at our lowest price currently", with a Premium drop-down in the navigation, on phones too, and MTGStocks' plan page as
+the model for the layout. Our own names and words throughout ("some of the copied features we should rename").
+
+- **Plans.** Bronze is free. Silver is today's Premium, unchanged: US$4.99 a month or 39.99 a year, 5.99 / 49.99 from 1 January 2027 for new
+  members. Gold is 9.99 / 79.99, Diamond 79.99 / 799.99. Every existing Premium member is on Silver and keeps every feature and their price. The
+  one-off passes are Silver passes. Gold and Diamond do not rise on 1 January.
+- **Where a level comes from.** `lib/plan-level.ts` is the one map from a Stripe price to a level; the Gold and Diamond price ids are in it. Gold and Diamond are
+  stored as their own words in `User.premiumTier`, which every older check already reads as Premium; `level` ("silver" | "gold" | "diamond") is what the
+  new tools read, here and in the sister sites' member check. Gold is an upgrade in place with Stripe's own proration, never a second subscription. Diamond is a store's plan: it carries the verified mark.
+- **Eleven tools, `/premium/<tool>`** (`lib/plans.ts`, `lib/gold-tools.ts`): Movers Board, Momentum Score, Steady Climbers, Budget Risers, Vanishing
+  Stock, Price Gaps, Floor Finder, Set Heat and Store Match-up (Gold); Store Pricing Report and Stock Gaps (Diamond). All noindex. Everyone sees the
+  top five rows; the rest is blurred. The lock is in the browser, like the older tools: the file is public prices, not a secret.
+- **Only our own store prices and store counts go in.** Left out because we may not use the data: TCGplayer's low against market and its sales pace (their API
+  terms), Card Kingdom's buylist (theirs), anything from eBay's API or Amazon's. Left out for cost or policy: text messages, an open API, an
+  "ad-free" promise (in-page ads stay for members), testimonials (we have none to quote).
+- **The files** are written by `scripts/build-gold.ts` after each import: `data/price-history/insights/gold-<MARKET>.json`, served by `/api/gold/<market>` from the CDN for six hours.
+- **The look** (owner: "it shouldn't just be one solid color, and I hate the color red"): a dark sky with price lines, real product photos, drawn medals.
+  All of it is in `components/plans/plans.css`, under the prefix `pl-`.
+- **The home page** shows two or three real rows of three tools and blurs the rest (`PremiumPeek`, inside `HomePremiumBand`).
+- **Rolling back:** `ProLanding` and `ProPricePicker` are still in the repo, unused; put them back in `app/premium/page.tsx`.
+
+`tests/plans.test.ts`.

@@ -5,6 +5,7 @@ import type Stripe from "stripe";
 import { stripe } from "@/lib/stripe";
 import { isPremium, premiumCheckoutEnabled, trialOfferedTo, premiumPlusEnabled, PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS, priceIdFor, priceCurrencyOf, ensureIntroCoupon, forgetIntroCoupons, hasEverPaid, type PremiumTier } from "@/lib/premium";
 import { introOfferEnabled } from "@/lib/site";
+import { goldPriceId } from "@/lib/plan-level";
 import { buildCheckoutSessionParams } from "@/lib/checkout-params";
 import { parseCheckoutSelection, sanitizeBackPath } from "@/lib/premium-start";
 import { isPremiumSurface } from "@/lib/premium-surface";
@@ -58,9 +59,10 @@ export async function POST(req: Request) {
   // one rule, not two copies of it.
   const body = await req.json().catch(() => null);
   const sel = parseCheckoutSelection(body?.tier, body?.plan, premiumPlusEnabled());
-  const tier: PremiumTier = sel.tier;
+  const tier = sel.tier;
+  const gold = tier === "gold";
   const plan: "monthly" | "annual" = sel.plan;
-  const priceId = priceIdFor(tier, plan);
+  const priceId = gold ? goldPriceId(plan) : priceIdFor(tier as PremiumTier, plan);
 
   // Where the visitor was before they started buying — the deck/card page a
   // blur-wall interrupted. Carried through Stripe so both the success and the
@@ -90,7 +92,7 @@ export async function POST(req: Request) {
   // gets the plain checkout: no trial, no $1 line. The webhook independently
   // re-checks by card fingerprint, so this gate can't be bypassed for a second
   // trial by re-hitting the endpoint.
-  const trialEligible = await trialOfferedTo(dbUser);
+  const trialEligible = !gold && (await trialOfferedTo(dbUser));
 
   // First 3 months half price (lib/site.ts intro block), monthly plans only,
   // for anyone who has never paid — people who cancelled a trial included.
@@ -99,8 +101,8 @@ export async function POST(req: Request) {
   // shows the real amount before anything is charged, and the error is logged
   // for the maintenance check.
   let introCoupon: string | null = null;
-  if (introOfferEnabled() && plan === "monthly" && !(await hasEverPaid(dbUser?.stripeCustomerId))) {
-    introCoupon = await ensureIntroCoupon(tier, priceId).catch((e) => {
+  if (!gold && introOfferEnabled() && plan === "monthly" && !(await hasEverPaid(dbUser?.stripeCustomerId))) {
+    introCoupon = await ensureIntroCoupon(tier as PremiumTier, priceId).catch((e) => {
       console.error("intro coupon unavailable — checkout continues at full price:", e);
       return null;
     });

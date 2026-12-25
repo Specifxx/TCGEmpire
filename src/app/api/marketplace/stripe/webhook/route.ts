@@ -5,7 +5,8 @@ import { sendSignInLinkEmail } from "@/lib/email";
 import type Stripe from "stripe";
 import { prisma } from "@/lib/db";
 import { stripe, stripeEnabled, STRIPE_WEBHOOK_SECRET } from "@/lib/stripe";
-import { PREMIUM_TRIAL_DAYS, tierFromPriceId, normalizeTier, type PremiumTier } from "@/lib/premium";
+import { PREMIUM_TRIAL_DAYS, normalizeTier } from "@/lib/premium";
+import { storedTierFor, type StoredTier } from "@/lib/plan-stored-tier";
 import {
   customerIdOf,
   entitledUntilFromSubscription,
@@ -232,7 +233,7 @@ async function premiumStarted(session: Stripe.Checkout.Session) {
     const grace = new Date(Date.now() + (intendedTrial ? PREMIUM_TRIAL_DAYS || 3 : 32) * 86400_000);
     // No subscription object to read a price off — this is the one path that
     // must trust checkout's own session.metadata.tier stamp.
-    const graceTier = normalizeTier(session.metadata?.tier);
+    const graceTier: StoredTier = session.metadata?.tier === "gold" ? "gold" : normalizeTier(session.metadata?.tier);
     await stampPremium(userId, grace, customerId, `checkout ${session.id} (grace — subscription unreadable)`, graceTier);
     if (intendedTrial) {
       await prisma.user.update({ where: { id: userId }, data: { trialStartedAt: new Date() } }).catch(() => {});
@@ -279,10 +280,10 @@ async function premiumStarted(session: Stripe.Checkout.Session) {
   }
 
   // Price first (the live source of truth, and what a switch would change) —
-  // tierFromPriceId already resolves an unrecognized/absent price id to the
+  // storedTierFor (lib/plan-stored-tier.ts) already resolves an unrecognized/absent price id to the
   // grandfathered "premium" default, so no separate metadata fallback is
   // needed here (unlike the grace path above, which has no subscription at all).
-  const tier = tierFromPriceId(priceIdFromSubscription(sub));
+  const tier = await storedTierFor(userId, sub);
   await stampPremium(userId, until, customerId, `checkout ${session.id}`, tier);
   if (isTrial) {
     await prisma.user.update({ where: { id: userId }, data: { trialStartedAt: new Date() } }).catch(() => {});
@@ -382,7 +383,7 @@ async function stampFromSubscription(sub: unknown, eventId: string, fallbackCust
     console.error(`stripe webhook ${eventId}: entitled subscription has no resolvable user (customer ${customerId ?? "?"})`);
     return;
   }
-  const tier = tierFromPriceId(priceIdFromSubscription(sub));
+  const tier = await storedTierFor(userId, sub as Stripe.Subscription);
   await stampPremium(userId, until, customerId, `event ${eventId}`, tier);
 }
 
@@ -394,7 +395,7 @@ async function stampFromSubscription(sub: unknown, eventId: string, fallbackCust
  * the tier change entirely. premiumUntil stays extend-only; premiumTier does
  * not, because it describes what the CURRENT period is, not how much of it
  * remains. */
-async function stampPremium(userId: string, until: Date, customerId: string | null, source: string, tier: PremiumTier) {
+async function stampPremium(userId: string, until: Date, customerId: string | null, source: string, tier: StoredTier) {
   const u = await prisma.user.findUnique({ where: { id: userId }, select: { premiumUntil: true, stripeCustomerId: true, premiumTier: true } });
   if (!u) {
     console.error(`stripe webhook: ${source} names unknown user ${userId}`);
@@ -404,7 +405,7 @@ async function stampPremium(userId: string, until: Date, customerId: string | nu
   await passSupersededBySubscription(userId, until);
   const next = extendedPremiumUntil(u.premiumUntil, until);
   const linkCustomer = customerId && !u.stripeCustomerId;
-  const tierChange = normalizeTier(u.premiumTier) !== tier;
+  const tierChange = (u.premiumTier ?? "premium") !== tier;
   if (!next && !linkCustomer && !tierChange) return; // nothing to change — idempotent overlap
   await prisma.user.update({
     where: { id: userId },
@@ -418,7 +419,7 @@ async function stampPremium(userId: string, until: Date, customerId: string | nu
 
 // ── The Stores plan (2026-10-23, lib/store-plan.ts) ───────────────────────────
 // A retailer's $79.99/month plan. It INCLUDES Premium for the buying account:
-// tierFromPriceId resolves any price that is not a Plus price to "premium", so
+// storedTierFor (lib/plan-stored-tier.ts) reads it as "diamond", so
 // stampFromSubscription grants it exactly as for a Premium subscription, and
 // renews it the same way. What this branch adds is the StorePlanSubscription
 // row the owner links to a tracked store at /admin/store-partners, and the

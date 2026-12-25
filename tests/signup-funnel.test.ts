@@ -259,7 +259,8 @@ test("the header row has the slack to actually RENDER the wider signed-out CTA",
   // watch list, the light and dark mode, the country and the accounts."
   // Premium is GetPremiumLink since 2026-10-15 (lg:inline-flex, its own class).
   assert.equal((src.match(/lg:block lg:px-2\.5/g) ?? []).length, 2, "Sealed and Guides; Blog joins from 1180px (2026-12-17, measured so Log in / Sign up still fits at 1024)");
-  assert.equal((src.match(/<GetPremiumLink\b/g) ?? []).length, 2, "…plus the Premium button (phone slot and lg row)");
+  assert.equal((src.match(/<GetPremiumLink\b/g) ?? []).length, 1, "…plus the Premium button (phone slot)");
+  assert.equal((src.match(/<PremiumMenu\b/g) ?? []).length, 1, "and the Premium drop-down from lg (2026-12-25), measured at 1024-1440");
   assert.doesNotMatch(src, /Join our Discord/, "the Discord icon left the row (2026-11-13); the footer row and the menu carry it");
   assert.match(src, /<HeaderWatchButton className="hidden sm:inline-flex" onlyWhenWatching \/>/, "the watchlist shows once a card is watched");
 
