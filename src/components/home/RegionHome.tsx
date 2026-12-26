@@ -30,7 +30,7 @@ const COUNTRY_CODES: Country[] = COUNTRY_LIST.map((c) => c.code);
 // Region home pages (/au, /uk, /sg, /ca — see app/au/page.tsx etc): the
 // homepage's own hero/search/stat building blocks, reused rather than
 // duplicated, PLUS the exact same feature set as "/" (Market Pulse, the
-// popular-cards carousel, Today's Top Deals, How It Works, Explore, reviews,
+// popular-cards carousel, Today's Top Deals, How It Works, Explore,
 // partners — see HomeSections.tsx), PLUS genuinely region-specific content
 // below all of that (real counts from THIS market, a link to that market's
 // own buying guide, a region-scoped FAQ).
@@ -135,7 +135,7 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
           so the deals render once. */}
 
       {/* The full "/" feature set — Top Deals, eBay Picks, popular cards, How
-          It Works, Explore, reviews, partners — see HomeSections.tsx and this
+          It Works, Explore, partners — see HomeSections.tsx and this
           file's own header comment for why this exists here now. */}
       {/* The newest guides and posts with their photos (owner, 2026-12-20). */}
       <HomeReads />
