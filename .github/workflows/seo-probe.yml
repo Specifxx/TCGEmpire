@@ -16,6 +16,5 @@ jobs:
           node-version: 20
       - env:
           GSC_SA_KEY: ${{ secrets.GSC_SA_KEY }}
-          ONLY: mtgcompare.app
+          ONLY: gundamcompare.com,www.gundamcompare.com,ygocompare.com,www.ygocompare.com,lorcanacompare.com,www.lorcanacompare.com,cyberpunkcompare.com,www.cyberpunkcompare.com,tcgprices.app,www.tcgprices.app,fabcompare.app,www.fabcompare.app,swucompare.com,www.swucompare.com,brickcompare.app,www.brickcompare.app,camcompare.app,www.camcompare.app,camcompare.com,www.camcompare.com,compareempire.com,www.compareempire.com,wargamecompare.com,www.wargamecompare.com,figurecompare.com,www.figurecompare.com,opcompare.com,www.opcompare.com,opcompare.app,www.opcompare.app,scentcompare.app,www.scentcompare.app
         run: node probe.mjs
-      - run: node canon.mjs
