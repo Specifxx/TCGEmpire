@@ -12,10 +12,15 @@ import {
   premiumTrialFee,
   trialDaysPhrase,
   tierAnnualAmount,
+  PREMIUM_NEXT_PRICE_AMOUNT,
+  PREMIUM_NEXT_ANNUAL_AMOUNT,
+  premiumPriceIncreaseAnnounced,
   tierMonthlyAmount,
   type PremiumTierKey,
 } from "./site";
 import { premiumStartHref } from "./premium-start";
+import { DIAMOND_PRICE, GOLD_TOOLS, TIER_NAME, usd } from "./plans";
+import { PLAN_SITE } from "./plan-config";
 import { MONEY_BACK_DAYS, MONEY_BACK_LINE } from "./premium-plan-copy";
 import { PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS } from "./trial-config";
 import { DECK_WATCH_LIMIT, PLUS_TARGET_ALERT_LIMIT, SEALED_CHECK_CADENCE, SEALED_WATCH_LIMIT_PLUS } from "./alert-limits";
@@ -103,7 +108,9 @@ export type MarketingCampaign = "premium-offer" | "watch-recap" | "premium-gift-
 // sends is mail a person asked for or needs: sign-in, verification and password links, receipts and Premium/billing notices,
 // the price, restock, release, deal and watch alerts they set, and the weekly digests they turned on themselves. Adding a
 // campaign back needs the owner's own yes (DECISIONS.md, 2026-12-22).
-export const MARKETING_ALLOWED: ReadonlySet<MarketingCampaign> = new Set<MarketingCampaign>([]);
+// Bill, 2026-12-26: "lets update our premium email to include more features and send a batch of 100 to the most recent users".
+// Only that one batch: lib/premium-offer.ts stops the campaign for good at PREMIUM_OFFER_CAP accounts. Everything else stays off.
+export const MARKETING_ALLOWED: ReadonlySet<MarketingCampaign> = new Set<MarketingCampaign>(["premium-offer"]);
 
 // Bill, 2026-11-09: email is for accounts, billing and the alerts people asked for. Every promotional,
 // news or announcement send passes `marketing: true` and is refused here, whichever provider carries it.
@@ -1680,11 +1687,11 @@ export function escapeHtml(s: string): string {
 // checkout surface (lib/premium-surface.ts) that /admin/premium and
 // scripts/funnel-report.ts group by; the utm_* trio is for GA4.
 export const PRICE_DROP_SRC = "price-drop-email" as const;
-export const PRICE_DROP_CAMPAIGN = "premium-showcase-2026-11";
+export const PRICE_DROP_CAMPAIGN = "premium-plans-2026-12";
 const PRICE_DROP_UTM = `utm_source=email&utm_medium=email&utm_campaign=${PRICE_DROP_CAMPAIGN}`;
 
-/** The four subscribe links, each opening checkout for exactly that tier and plan. */
-export function priceDropLinks(): { plusAnnual: string; plusMonthly: string; premiumAnnual: string; premiumMonthly: string; compare: string } {
+/** The subscribe links, each opening checkout for exactly that tier and plan. */
+export function priceDropLinks(): { plusAnnual: string; plusMonthly: string; premiumAnnual: string; premiumMonthly: string; goldAnnual: string; goldMonthly: string; compare: string } {
   const start = (tier: PremiumTierKey, plan: "monthly" | "annual") =>
     `${SITE_URL}${premiumStartHref({ tier, plan, src: PRICE_DROP_SRC })}&${PRICE_DROP_UTM}`;
   return {
@@ -1692,6 +1699,8 @@ export function priceDropLinks(): { plusAnnual: string; plusMonthly: string; pre
     plusMonthly: start("plus", "monthly"),
     premiumAnnual: start("premium", "annual"),
     premiumMonthly: start("premium", "monthly"),
+    goldAnnual: start("gold", "annual"),
+    goldMonthly: start("gold", "monthly"),
     compare: `${SITE_URL}/premium?src=${PRICE_DROP_SRC}&${PRICE_DROP_UTM}`,
   };
 }
@@ -1740,6 +1749,10 @@ export interface PremiumEmailDeal {
   belowPct: number;
 }
 
+// 2026-12-26 (owner: "update our premium email to include more features"): the email now shows the whole Silver, Gold and
+// Diamond line-up of 25 December. The Gold tools' names and lines are lib/plans.ts's own, so the email says what the site says.
+const GOLD_ONLY_TOOLS = GOLD_TOOLS.filter((t) => t.tier === "gold");
+
 // Subject-line test E1 (Premium team, 2026-11-22; ops/premium/tests.md): every
 // account is put in arm "a" or "b" by premiumOfferArm() in lib/premium-offer.ts,
 // fixed by its id, so each batch splits about 50/50 and the read needs no stored
@@ -1749,7 +1762,7 @@ export interface PremiumEmailDeal {
 export type PremiumOfferSubjectArm = "a" | "b";
 
 export function premiumOfferSubject(arm: PremiumOfferSubjectArm = "a", deals: PremiumEmailDeal[] = []): string {
-  const a = `Riftbound cards under market today, and what ${TIER_NAMES.premium} unlocks`;
+  const a = `${GOLD_ONLY_TOOLS.length} new Riftbound price tools in ${TIER_NAMES.premium}`;
   if (arm !== "b") return a;
   const top = deals.reduce<PremiumEmailDeal | null>((best, d) => (!best || d.belowPct > best.belowPct ? d : best), null);
   if (!top || !(top.belowPct >= 1)) return a;
@@ -1767,15 +1780,23 @@ export function premiumEmailFeedbackUrl(): string {
 }
 
 /** Where the snippet's "see every deal" and the feature rows point. */
-export function premiumEmailToolLinks(): { dealFinder: string; scan: string; alerts: string; basket: string; demand: string } {
-  const q = `src=${PRICE_DROP_SRC}&${PRICE_DROP_UTM}`;
+export function premiumEmailToolLinks(): { dealFinder: string; scan: string; alerts: string; basket: string; demand: string; rising: string; insights: string; stores: string } {
+  const to = (path: string) => `${SITE_URL}${path}?src=${PRICE_DROP_SRC}&${PRICE_DROP_UTM}`;
   return {
-    dealFinder: `${SITE_URL}/tools/deal-finder?${q}`,
-    scan: `${SITE_URL}/scan?${q}`,
-    alerts: `${SITE_URL}/alerts?${q}`,
-    basket: `${SITE_URL}/tools/best-basket?${q}`,
-    demand: `${SITE_URL}/tools/demand?${q}`,
+    dealFinder: to("/tools/deal-finder"),
+    scan: to("/scan"),
+    alerts: to("/alerts"),
+    basket: to("/tools/best-basket"),
+    demand: to("/tools/demand"),
+    rising: to("/tools/rising"),
+    insights: to("/market/insights"),
+    stores: to(PLAN_SITE.toolHref("store-report")),
   };
+}
+
+/** The nine Gold tools with their pages, as the Premium menu lists them. */
+export function premiumEmailGoldTools(): { title: string; line: string; url: string }[] {
+  return GOLD_ONLY_TOOLS.map((t) => ({ title: t.name, line: t.line, url: `${SITE_URL}${PLAN_SITE.toolHref(t.id)}?src=${PRICE_DROP_SRC}&${PRICE_DROP_UTM}` }));
 }
 
 // One tier's price line: "$6.99/month, or $3.99/mo billed yearly ($47.88 a year)".
@@ -1785,55 +1806,56 @@ function priceDropTierLine(tier: PremiumTierKey): string {
   return effective ? `${monthly}, or ${effective}/mo billed yearly (${tierAnnualAmount(tier)} a year)` : monthly;
 }
 
-// What each tier includes — the 2026-09-25 lineup as TierComparisonTable and
-// PremiumPricingCards state it. No ad-free benefit is listed: Premium sees
-// all ads (owner, 2026-12-02) (tests/ad-free-tier.test.ts).
-export const PRICE_DROP_PLUS_INCLUDES = `Every deal in Deal Finder (including "only my cards"), the full Rising Cards list, target-price alerts on up to ${PLUS_TARGET_ALERT_LIMIT} cards, and sealed watches on up to ${SEALED_WATCH_LIMIT_PLUS} products (back in stock, at RRP, or at your price).`;
-// While Plus is off sale (PLUS_ON_SALE, 2026-10-23) the email sells Premium
-// alone, so Premium's line names everything rather than "everything in Plus".
-export const PRICE_DROP_PREMIUM_INCLUDES = PLUS_ON_SALE
-  ? `Everything in Plus, plus unlimited target-price alerts and sealed watches, a deck price watch (up to ${DECK_WATCH_LIMIT} saved lists re-priced delivered after every price update, emailed at your price), Best Basket's store-by-store plan and Buy this list for your deck or watchlist, and Demand Finder: the cards players search for and open most.`
-  : `Every deal in Deal Finder (including "only my cards"), the full Rising Cards list, unlimited target-price alerts and sealed watches (back in stock, at RRP, or at your price), a deck price watch (up to ${DECK_WATCH_LIMIT} saved lists re-priced delivered after every price update, emailed at your price), Best Basket's store-by-store plan and Buy this list for your deck or watchlist, and Demand Finder: the cards players search for and open most.`;
-
-// The feature list, one row each: title, one line, link. Facts only, each one a
-// Premium feature as /premium states it.
-function premiumEmailFeatures(): { icon: string; title: string; line: string; url: string }[] {
+// What Silver includes, one row each: title, one line, link. Facts only, each one as /premium states it. "No pop-up ads" is not
+// listed: pop-ups are off for everyone. No ad-free benefit either (owner, 2026-12-02).
+function premiumEmailFeatures(): { title: string; line: string; url: string }[] {
   const t = premiumEmailToolLinks();
   return [
-    { icon: "🔎", title: "Every deal in Deal Finder", line: `Cards selling below TCGplayer market right now, the whole list, including "only my cards".`, url: t.dealFinder },
-    { icon: "📷", title: `${DEFAULT_SCAN_PREMIUM_PER_DAY} card scans a day`, line: `Point your phone at a card and see its price in every store (free accounts get ${DEFAULT_SCAN_FREE_PER_DAY}).`, url: t.scan },
-    { icon: "🔔", title: "Unlimited price alerts and sealed watches", line: "An email when a card hits your price, or sealed is back in stock or at RRP.", url: t.alerts },
-    { icon: "🧺", title: "Best Basket and deck price watch", line: `The cheapest store-by-store plan for your deck, and up to ${DECK_WATCH_LIMIT} saved lists re-priced after every update.`, url: t.basket },
-    { icon: "📈", title: "Demand Finder and the full Rising Cards list", line: "The cards players search for and open most, before the price moves.", url: t.demand },
+    { title: "Every deal in Deal Finder", line: `Cards selling below TCGplayer market right now, the whole list, including "only my cards".`, url: t.dealFinder },
+    { title: "Best Basket", line: "The cheapest delivered order for your whole list, store by store with postage counted.", url: t.basket },
+    { title: "Unlimited price and restock alerts", line: "An email when a card hits your price, or a sealed product is back in stock.", url: t.alerts },
+    { title: "Market Insights", line: "Where prices may go next, checked against what past calls got right.", url: t.insights },
+    { title: "Rising Cards", line: "The full list of cards on the way up.", url: t.rising },
+    { title: "Demand Finder", line: "What players are searching for this week.", url: t.demand },
+    { title: `${DEFAULT_SCAN_PREMIUM_PER_DAY} card scans a day`, line: `Point your phone at a card and see its price in every store (free accounts get ${DEFAULT_SCAN_FREE_PER_DAY}).`, url: t.scan },
+    { title: "Deck watch and full price history", line: `Up to ${DECK_WATCH_LIMIT} decks re-priced after every update, and every chart in full with a CSV download.`, url: t.basket },
   ];
 }
 
+// The email's palette is the Premium pages' own night sky (components/plans/plans.css). Every gradient has a flat colour behind it
+// for the mail apps that drop gradients.
+const PE = { bg: "#0a0d1f", card: "#131730", raise: "#1b2040", line: "#2a3157", ink: "#f3f5ff", mut: "#b4bbda", faint: "#8f98bf", up: "#54dca6", link: "#b3beff", gold: "#ffd166" } as const;
+
+const peKicker = (label: string, color: string) => `<div style="font-size:12px;font-weight:700;color:${color}">${label}</div>`;
+const peTitle = (label: string) => `<div style="margin-top:3px;font-size:19px;line-height:1.3;font-weight:800;color:${PE.ink}">${label}</div>`;
+
 function dealSnippetHtml(deals: PremiumEmailDeal[], seeAll: string): string {
   const rows = deals
-    .map((d) => {
+    .map((d, i) => {
+      const top = i ? `border-top:1px solid ${PE.line};` : "";
       const img = d.imageUrl
-        ? `<img src="${escapeHtml(d.imageUrl)}" width="44" alt="" style="display:block;width:44px;height:auto;border-radius:4px;border:0">`
-        : `<div style="width:44px;height:61px;border-radius:4px;background:#1b2536"></div>`;
+        ? `<img src="${escapeHtml(d.imageUrl)}" width="48" alt="" style="display:block;width:48px;height:auto;border-radius:4px;border:0">`
+        : `<div style="width:48px;height:67px;border-radius:4px;background:${PE.line}"></div>`;
       return `<tr>
-        <td width="56" style="padding:8px 0 8px 12px;vertical-align:middle"><a href="${d.href}">${img}</a></td>
-        <td style="padding:8px 8px;vertical-align:middle">
-          <a href="${d.href}" style="color:#fff;font-size:14px;font-weight:700;text-decoration:none">${escapeHtml(d.name)}</a>
-          <div style="font-size:12px;color:#9aa4b2;margin-top:2px">${escapeHtml(d.setName)} · ${escapeHtml(d.store)}</div>
-          <div style="font-size:12px;color:#9aa4b2;margin-top:2px">TCGplayer market ${escapeHtml(d.market)}</div>
+        <td width="60" style="${top}padding:10px 0 10px 12px;vertical-align:middle"><a href="${d.href}">${img}</a></td>
+        <td style="${top}padding:10px 8px;vertical-align:middle">
+          <a href="${d.href}" style="color:${PE.ink};font-size:15px;font-weight:700;text-decoration:none">${escapeHtml(d.name)}</a>
+          <div style="font-size:13px;color:${PE.mut};margin-top:2px">${escapeHtml(d.setName)} · ${escapeHtml(d.store)}</div>
+          <div style="font-size:13px;color:${PE.mut};margin-top:2px">TCGplayer market ${escapeHtml(d.market)}</div>
         </td>
-        <td align="right" style="padding:8px 12px 8px 4px;vertical-align:middle;white-space:nowrap">
-          <div style="font-size:16px;font-weight:800;color:#fff">${escapeHtml(d.price)}</div>
-          <div style="display:inline-block;margin-top:4px;background:#11331f;color:#34d17e;font-size:12px;font-weight:700;padding:2px 7px;border-radius:999px">${d.belowPct.toFixed(0)}% below</div>
+        <td align="right" style="${top}padding:10px 12px 10px 4px;vertical-align:middle;white-space:nowrap">
+          <div style="font-size:18px;font-weight:800;color:${PE.ink}">${escapeHtml(d.price)}</div>
+          <div style="margin-top:3px;color:${PE.up};font-size:13px;font-weight:700">${d.belowPct.toFixed(0)}% below</div>
         </td>
       </tr>`;
     })
-    .join(`<tr><td colspan="3" style="border-top:1px solid #233047;font-size:0;line-height:0">&nbsp;</td></tr>`);
-  return `<tr><td style="padding:12px 32px 4px">
-      <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#34d17e">Live from Deal Finder</div>
-      <div style="margin-top:4px;font-size:16px;font-weight:800;color:#fff">Today's biggest gaps below market (US)</div>
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:10px;background:#0f1520;border:1px solid #233047;border-radius:12px">${rows}</table>
-      <div style="margin-top:8px;font-size:12px;line-height:1.5;color:#6b7585">Store prices from our last update; they move. Free accounts see the top 3, ${TIER_NAMES.premium} shows every one.
-        <a href="${seeAll}" style="color:#34d17e;text-decoration:underline">See every deal</a></div>
+    .join("");
+  return `<tr><td style="padding:24px 24px 0">
+      ${peKicker("Live from Deal Finder", PE.up)}
+      ${peTitle("Today's biggest gaps below market (US)")}
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px;background:${PE.raise};border-radius:14px">${rows}</table>
+      <div style="margin-top:8px;font-size:13px;line-height:1.5;color:${PE.faint}">Store prices from our last update; they move. Free accounts see the top 3, ${TIER_NAME.silver} shows every one.
+        <a href="${seeAll}" style="color:${PE.link};text-decoration:underline">See every deal</a></div>
     </td></tr>`;
 }
 
@@ -1845,81 +1867,133 @@ export function buildPremiumOfferEmail(opts: PremiumOfferEmailOpts): BuiltEmail 
   const greetingText = first ? `Hi ${first},` : "Hi there,";
   const links = priceDropLinks();
   const tools = premiumEmailToolLinks();
+  const gold = premiumEmailGoldTools();
   const feedback = premiumEmailFeedbackUrl();
   const subject = premiumOfferSubject(opts.subjectArm ?? "a", opts.deals ?? []);
-  const heading = `Pay less for every Riftbound card with ${TIER_NAMES.premium}`;
-  const premiumLine = priceDropTierLine("premium");
-  const hasAnnual = !!premiumEffectiveMonthly("premium");
+  const heading = "Know when to buy, and when to wait";
+  const intro = `${TIER_NAMES.premium} on ${SITE_NAME} just got much bigger: ${gold.length} new price tools for Riftbound cards and sealed, on top of the deals, alerts and buying plans it already had.`;
+  const freeLine = "The top 5 rows of every new tool are free to look at.";
   const deals = (opts.deals ?? []).slice(0, 3);
   const features = premiumEmailFeatures();
+  const plans = [
+    { key: "premium" as const, name: TIER_NAME.silver, color: "#d5dcec", what: "Everything in the list above: every deal, alert, buying plan and insight.", monthly: links.premiumMonthly, annual: links.premiumAnnual },
+    { key: "gold" as const, name: TIER_NAME.gold, color: PE.gold, what: `Everything in ${TIER_NAME.silver}, plus all ${gold.length} new tools and a CSV download of every list.`, monthly: links.goldMonthly, annual: links.goldAnnual },
+  ];
+  // The decided rise (lib/site.ts), said once as a fact; it disappears by itself on the day the new price starts.
+  const riseLine = premiumPriceIncreaseAnnounced()
+    ? `${TIER_NAME.silver} goes up to ${PREMIUM_NEXT_PRICE_AMOUNT} a month or ${PREMIUM_NEXT_ANNUAL_AMOUNT} a year for new members on 1 January 2027. If you join at today's price, you keep it for as long as you stay subscribed.`
+    : "";
+  const moneyBack = `${MONEY_BACK_LINE} on your first monthly or yearly payment.`;
+  const storeLine = `Run a game store? ${TIER_NAME.diamond} (${usd(DIAMOND_PRICE.month)} a month) ranks your prices against every rival and shows what they stock that you don't.`;
 
-  const btn = (url: string, label: string, primary: boolean) =>
-    primary
-      ? `<a href="${url}" style="display:inline-block;margin:4px 6px 4px 0;background:#1ea65c;color:#0b1a10;font-weight:800;font-size:14px;text-decoration:none;padding:12px 20px;border-radius:10px">${label}</a>`
-      : `<a href="${url}" style="display:inline-block;margin:4px 6px 4px 0;border:1px solid #1ea65c;color:#34d17e;font-weight:700;font-size:14px;text-decoration:none;padding:11px 19px;border-radius:10px">${label}</a>`;
+  // Two tools side by side; the odd one out at the end takes the whole width.
+  const toolCell = (t: { title: string; line: string; url: string }, wide: boolean) =>
+    `<td${wide ? ' colspan="2"' : ' width="50%"'} style="padding:5px;vertical-align:top"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${PE.raise};border-radius:12px"><tr><td${wide ? "" : ' height="62"'} style="padding:12px 13px;vertical-align:top">
+          <a href="${t.url}" style="color:${PE.gold};font-size:15px;font-weight:700;text-decoration:none">${escapeHtml(t.title)}</a>
+          <div style="font-size:13px;line-height:1.45;color:${PE.mut};margin-top:3px">${escapeHtml(t.line)}</div>
+        </td></tr></table></td>`;
+  const toolRows: string[] = [];
+  for (let i = 0; i < gold.length; i += 2) {
+    const pair = gold.slice(i, i + 2);
+    toolRows.push(`<tr>${pair.map((t) => toolCell(t, pair.length === 1)).join("")}</tr>`);
+  }
   const featureRows = features
     .map(
-      (f) => `<tr>
-        <td width="34" style="padding:9px 0 9px 0;vertical-align:top;font-size:18px;line-height:1">${f.icon}</td>
-        <td style="padding:8px 0;vertical-align:top">
-          <a href="${f.url}" style="color:#fff;font-size:14px;font-weight:700;text-decoration:none">${escapeHtml(f.title)}</a>
-          <div style="font-size:13px;line-height:1.5;color:#b8c0cc;margin-top:2px">${escapeHtml(f.line)}</div>
-        </td>
-      </tr>`,
+      (f, i) => `<tr><td style="padding:11px 0;${i ? `border-top:1px solid ${PE.line}` : ""}">
+          <a href="${f.url}" style="color:${PE.ink};font-size:15px;font-weight:700;text-decoration:none">${escapeHtml(f.title)}</a>
+          <div style="font-size:14px;line-height:1.5;color:${PE.mut};margin-top:2px">${escapeHtml(f.line)}</div>
+        </td></tr>`,
     )
     .join("");
+  const planRows = plans
+    .map(
+      (p) => `<tr><td style="padding:0 0 12px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${PE.raise};border:1px solid ${PE.line};border-radius:14px"><tr><td style="padding:16px 18px">
+          <div style="font-size:18px;font-weight:800;color:${p.color}">${p.name}</div>
+          <div style="margin-top:4px;font-size:15px;line-height:1.5;color:${PE.ink}">${priceDropTierLine(p.key)}</div>
+          <div style="margin-top:4px;font-size:14px;line-height:1.5;color:${PE.mut}">${p.what}</div>
+          <div style="margin-top:10px">
+            <a href="${p.monthly}" style="display:inline-block;margin:4px 8px 4px 0;background:#f4f6ff;color:#12152b;font-weight:800;font-size:15px;text-decoration:none;padding:12px 18px;border-radius:10px">Get ${p.name}</a>
+            <a href="${p.annual}" style="display:inline-block;margin:4px 0;color:${PE.link};font-weight:700;font-size:15px;text-decoration:underline;padding:12px 4px">Pay yearly (${tierAnnualAmount(p.key)})</a>
+          </div>
+        </td></tr></table></td></tr>`,
+    )
+    .join("");
+  const small = (html: string) => `<div style="margin-top:8px;font-size:14px;line-height:1.6;color:${PE.mut}">${html}</div>`;
 
-  const inner = `
-    <tr><td style="padding:8px 32px 4px;font-size:14px;line-height:1.6;color:#b8c0cc">${greeting}</td></tr>
-    <tr><td style="padding:4px 32px 4px;font-size:14px;line-height:1.6;color:#b8c0cc">
-      ${SITE_NAME} compares Riftbound card prices across stores every day. ${TIER_NAMES.premium} is the part that does the hunting for you:
-      the deals below market, alerts at your price, and a scanner in your pocket.
-    </td></tr>
-    ${deals.length ? dealSnippetHtml(deals, tools.dealFinder) : ""}
-    <tr><td style="padding:14px 32px 4px">
-      <div style="font-size:16px;font-weight:800;color:#fff">What you get with ${TIER_NAMES.premium}</div>
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:6px">${featureRows}</table>
-    </td></tr>
-    <tr><td style="padding:10px 32px 8px">
-      <div style="background:#0f1520;border:1px solid #1ea65c;border-radius:12px;padding:16px 18px">
-        <div style="font-size:16px;font-weight:800;color:#fff">${TIER_NAMES.premium}</div>
-        <div style="margin-top:4px;font-size:14px;line-height:1.6;color:#e6ebf2">${premiumLine}</div>
-        <div style="margin-top:10px">
-          ${btn(links.premiumMonthly, `Get ${TIER_NAMES.premium} monthly`, true)}
-          ${hasAnnual ? btn(links.premiumAnnual, `Get ${TIER_NAMES.premium} yearly (${tierAnnualAmount("premium")})`, false) : ""}
-        </div>
-        <div style="margin-top:8px;font-size:12px;line-height:1.6;color:#9aa4b2">${escapeHtml(PRICE_DROP_PREMIUM_INCLUDES)}</div>
-      </div>
-    </td></tr>
-    <tr><td style="padding:8px 32px 16px;font-size:13px;line-height:1.6;color:#9aa4b2">
-      Cancel from your account page any time. Price comparison, your watchlist and your portfolio stay free either way.
-      <a href="${links.compare}" style="color:#34d17e;text-decoration:underline">See everything ${TIER_NAMES.premium} includes</a>.
-      Something missing or annoying? <a href="${feedback}" style="color:#34d17e;text-decoration:underline">Tell us</a>, we read every note.
-    </td></tr>`;
+  const oneClick = opts.oneClickUrl ?? opts.unsubUrl;
+  const headers = {
+    "List-Unsubscribe": `<${oneClick}>`,
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+  };
+  const preheader = `${gold.slice(0, 3).map((t) => t.title).join(", ")} and ${gold.length - 3} more. The top 5 rows of each are free.`;
+  const html = `<!doctype html><html lang="en"><head>${EMAIL_HEAD}</head><body style="margin:0;background:${PE.bg};font-family:Arial,Helvetica,sans-serif"><div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;font-size:1px;line-height:1px">${escapeHtml(preheader)}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${PE.bg}"><tr><td align="center" style="padding:20px 8px">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;max-width:580px;background:${PE.card};border-radius:20px">
+      <tr><td bgcolor="#2c3392" style="padding:26px 24px 30px;border-radius:20px 20px 0 0;background-color:#2c3392;background-image:radial-gradient(circle at 100% 0%,rgba(17,170,164,.95),rgba(17,170,164,0) 58%),radial-gradient(circle at 78% 120%,rgba(168,107,216,.9),rgba(168,107,216,0) 55%),linear-gradient(135deg,#151a4a,#3b41bd)">
+        <a href="${BRAND_HOME}" style="font-size:18px;font-weight:800;color:#fff;text-decoration:none">${SITE_NAME}</a>
+        <h1 style="margin:26px 0 0;font-size:31px;line-height:1.12;font-weight:800;color:#fff">${heading}</h1>
+        <div style="margin-top:14px;font-size:16px;line-height:1.55;color:#e4e8ff">${greeting}</div>
+        <div style="margin-top:6px;font-size:16px;line-height:1.55;color:#e4e8ff">${intro}</div>
+        <div style="margin-top:20px"><a href="${links.compare}" style="display:inline-block;background:#fff;color:#12152b;font-weight:800;font-size:16px;text-decoration:none;padding:14px 22px;border-radius:12px">See the new tools</a></div>
+        <div style="margin-top:12px;font-size:14px;color:#d3d9ff">${freeLine}</div>
+      </td></tr>
+      <tr><td style="padding:26px 19px 0">
+        <div style="padding:0 5px">${peKicker(`New in ${TIER_NAME.gold}`, PE.gold)}${peTitle(`${gold.length} tools that read the market for you`)}</div>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:9px">${toolRows.join("")}</table>
+        <div style="padding:4px 5px 0;font-size:13px;line-height:1.5;color:${PE.faint}">Built from independent stores' own prices, updated daily. They show what has happened, not a promise about what comes next.</div>
+      </td></tr>
+      ${deals.length ? dealSnippetHtml(deals, tools.dealFinder) : ""}
+      <tr><td style="padding:26px 24px 0">
+        ${peKicker(`In ${TIER_NAME.silver} and ${TIER_NAME.gold}`, "#d5dcec")}
+        ${peTitle("Pay less, without the searching")}
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:6px">${featureRows}</table>
+      </td></tr>
+      <tr><td style="padding:22px 24px 0">
+        ${peTitle("Pick a plan")}
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px">${planRows}</table>
+        ${riseLine ? small(riseLine) : ""}
+        ${small(`${moneyBack} Cancel from your account page any time. Price comparison, your watchlist and your portfolio stay free either way.`)}
+        ${small(`<a href="${links.compare}" style="color:${PE.link};text-decoration:underline">Compare every plan</a>, one-off passes included.`)}
+        ${small(`${storeLine} <a href="${tools.stores}" style="color:${PE.link};text-decoration:underline">See the store report</a>`)}
+        ${small(`Something missing or annoying? <a href="${feedback}" style="color:${PE.link};text-decoration:underline">Tell us</a>, we read every note.`)}
+        <div style="height:22px;line-height:22px;font-size:0">&nbsp;</div>
+      </td></tr>
+      ${announcementFooter(opts.unsubUrl)}
+      ${mailingAddressRow(PE.faint)}
+    </table></td></tr></table></body></html>`;
 
   const text = [
     greetingText,
     "",
-    `${SITE_NAME} compares Riftbound card prices across stores every day. ${TIER_NAMES.premium} is the part that does the hunting for you: the deals below market, alerts at your price, and a scanner in your pocket.`,
+    intro,
+    `${freeLine} See the new tools: ${links.compare}`,
+    "",
+    `NEW IN ${TIER_NAME.gold.toUpperCase()}`,
+    ...gold.map((t) => `- ${t.title}: ${t.line}. ${t.url}`),
+    "Built from independent stores' own prices, updated daily. They show what has happened, not a promise about what comes next.",
     "",
     ...(deals.length
       ? [
           "LIVE FROM DEAL FINDER: TODAY'S BIGGEST GAPS BELOW MARKET (US)",
           ...deals.map((d) => `- ${d.name} (${d.setName}): ${d.price} at ${d.store}, ${d.belowPct.toFixed(0)}% below TCGplayer market ${d.market}. ${d.href}`),
-          `Store prices from our last update; they move. Free accounts see the top 3, ${TIER_NAMES.premium} shows every one: ${tools.dealFinder}`,
+          `Store prices from our last update; they move. Free accounts see the top 3, ${TIER_NAME.silver} shows every one: ${tools.dealFinder}`,
           "",
         ]
       : []),
-    `WHAT YOU GET WITH ${TIER_NAMES.premium.toUpperCase()}`,
+    `IN ${TIER_NAME.silver.toUpperCase()} AND ${TIER_NAME.gold.toUpperCase()}`,
     ...features.map((f) => `- ${f.title}: ${f.line} ${f.url}`),
     "",
-    `${TIER_NAMES.premium.toUpperCase()}: ${premiumLine}`,
-    PRICE_DROP_PREMIUM_INCLUDES,
-    `Get ${TIER_NAMES.premium} monthly: ${links.premiumMonthly}`,
-    ...(hasAnnual ? [`Get ${TIER_NAMES.premium} yearly (${tierAnnualAmount("premium")}): ${links.premiumAnnual}`] : []),
-    "",
-    "Cancel from your account page any time. Price comparison, your watchlist and your portfolio stay free either way.",
-    `See everything ${TIER_NAMES.premium} includes: ${links.compare}`,
+    ...plans.flatMap((p) => [
+      `${p.name.toUpperCase()}: ${priceDropTierLine(p.key)}`,
+      p.what,
+      `Get ${p.name} monthly: ${p.monthly}`,
+      `Get ${p.name} yearly (${tierAnnualAmount(p.key)}): ${p.annual}`,
+      "",
+    ]),
+    ...(riseLine ? [riseLine] : []),
+    `${moneyBack} Cancel from your account page any time. Price comparison, your watchlist and your portfolio stay free either way.`,
+    `Compare every plan, one-off passes included: ${links.compare}`,
+    `${storeLine} ${tools.stores}`,
     `Something missing or annoying? Tell us: ${feedback}`,
     "",
     "—",
@@ -1928,15 +2002,7 @@ export function buildPremiumOfferEmail(opts: PremiumOfferEmailOpts): BuiltEmail 
     `Sent by ${SITE_NAME}, ${SITE_URL}. Questions: ${SITE_URL}/contact`,
   ].join("\n");
 
-  const oneClick = opts.oneClickUrl ?? opts.unsubUrl;
-  const headers = {
-    "List-Unsubscribe": `<${oneClick}>`,
-    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-  };
-  const preheader = deals.length
-    ? `${deals[0].name} is ${deals[0].belowPct.toFixed(0)}% below market right now. Here's what ${TIER_NAMES.premium} finds for you.`
-    : `Deal Finder, the card scanner and price alerts: what ${TIER_NAMES.premium} finds for you, ${tierMonthlyAmount("premium")}/${PREMIUM_PRICE_PERIOD}.`;
-  return { subject, heading, preheader, html: emailShell(heading, inner, announcementFooter(opts.unsubUrl), preheader), text, headers };
+  return { subject, heading, preheader, html, text, headers };
 }
 
 export async function sendPremiumOfferEmail(to: string, opts: PremiumOfferEmailOpts): Promise<boolean> {

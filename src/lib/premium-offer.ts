@@ -58,8 +58,14 @@ import { SITE_URL } from "./site";
 // belongs to the feedback email, so everyone it reached can get this one, once.
 // NEWEST FIRST: loadUsers reads accounts newest first and priceDropAudience keeps
 // that order, so each batch goes to the most recent sign-ups still pending.
-export const PREMIUM_OFFER_CAMPAIGN = "premium-showcase-2026-11";
-export const PREMIUM_OFFER_SINCE = new Date("2026-11-21T22:00:00Z");
+//
+// 2026-12-26: the campaign is the PLANS email (owner: "lets update our premium email to include more features and send a batch of
+// 100 to the most recent users"). A stamp from before PREMIUM_OFFER_SINCE belongs to the November email. ONE batch only: marketing
+// mail has been off since 2026-12-22 and this is the owner's single exception, so once PREMIUM_OFFER_CAP accounts carry this
+// campaign's stamp nothing more is sent, by the workflow, the admin button or a re-send. Raising it needs the owner's own yes.
+export const PREMIUM_OFFER_CAMPAIGN = "premium-plans-2026-12";
+export const PREMIUM_OFFER_SINCE = new Date("2026-12-26T00:00:00Z");
+export const PREMIUM_OFFER_CAP = 100;
 
 export type PremiumOfferProvider = "brevo" | "resend";
 
@@ -78,6 +84,7 @@ export interface PremiumOfferResult {
   sent?: number;
   failed?: number;
   remaining?: number; // still pending after this run (batch cap hit)
+  room?: number; // how many more this campaign may ever send (PREMIUM_OFFER_CAP less those already sent)
   // WHY sends failed — the first few distinct reasons (provider + HTTP status
   // + response body, or "opt-out row could not be written"). Never includes a
   // recipient address: this lands in a workflow log.
@@ -215,9 +222,8 @@ export const prismaPriceDropDeps: PriceDropDeps = {
       },
     }),
   loadOptedOut: async () => {
-    const rows = await prisma.announcementOptOut
-      .findMany({ where: { optedOutAt: { not: null } }, select: { email: true } })
-      .catch(() => [] as { email: string }[]);
+    // No fallback: if the opt-outs cannot be read the run must fail, never email someone who opted out.
+    const rows = await prisma.announcementOptOut.findMany({ where: { optedOutAt: { not: null } }, select: { email: true } });
     return new Set(rows.map((o) => o.email.trim().toLowerCase()));
   },
   // optedOutAt stays null — the row means "was emailed", never "opted out".
@@ -301,6 +307,9 @@ export async function runPremiumOfferBlast(opts: PremiumOfferOpts, deps: PriceDr
   // Exclusions are computed at BUILD time, not per send, so the dry run
   // reports the true reachable audience.
   const a = priceDropAudience(rows, optedOut, { only, resend: opts.resend });
+  // Counted over every account, whatever is ticked and whoever has paid or opted out since.
+  const already = rows.filter((u) => u.priceDropEmailSentAt != null && u.priceDropEmailSentAt >= PREMIUM_OFFER_SINCE).length;
+  const room = Math.max(0, PREMIUM_OFFER_CAP - already);
   const base = {
     ok: true,
     dryRun,
@@ -312,11 +321,12 @@ export async function runPremiumOfferBlast(opts: PremiumOfferOpts, deps: PriceDr
     audienceSize: a.audience.length,
     alreadySent: a.audience.length - a.pending.length,
     pending: a.pending.length,
+    room,
   };
 
   if (dryRun) return { ...base, sent: 0, failed: 0, remaining: a.pending.length };
 
-  const batch = a.pending.slice(0, limit);
+  const batch = a.pending.slice(0, Math.min(limit, room));
   // One snippet for the whole run, so every email in a batch shows the same deals.
   const deals = batch.length && deps.loadDeals ? await deps.loadDeals().catch(() => [] as PremiumEmailDeal[]) : [];
   let sent = 0;
@@ -356,6 +366,7 @@ export async function runPremiumOfferBlast(opts: PremiumOfferOpts, deps: PriceDr
 
   return {
     ...base,
+    room: room - sent,
     sent,
     failed,
     remaining: a.pending.length - sent,

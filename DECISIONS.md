@@ -30704,3 +30704,15 @@ Owner: "the premium button on mobile is still a bit glitchy". Tapped on every si
 - **On a phone the menu is a sheet from the header to the foot of the screen.** Its own list scrolls, never the page under it, and "See Premium plans" stays in reach above any bottom bar.
 - **A star button opens the same menu;** it does not jump to the plan page. The button never sits on another control or disappears on a common phone size.
 - Check it by tapping and scrolling at 360, 393 and 430px, not from a photo. `tests/premium-menu-phone.test.ts` pins the parts a test can read.
+
+## 2026-12-26: The Premium email shows every plan, and one batch of 100 goes out
+
+Owner: "lets update our premium email to include more features and send a batch of 100 to the most recent users". Marketing mail has been off since 22 December.
+
+- **One batch, held by code.** `MARKETING_ALLOWED` lets only `premium-offer` through, and `PREMIUM_OFFER_CAP` (100) counts every account that got this campaign, so no
+  second batch, admin button or re-send can go past it. The newest accounts go first; paying members, admins and anyone who opted out never get it. An account the
+  November email reached can get this one. A larger number needs the owner's own yes.
+- **Opt-outs fail closed.** A failed read of the opt-out table used to count as "nobody opted out". It now stops the run.
+- **The email.** The nine Gold tools with the site's own names and lines, eight Silver features, three live deals, Silver and Gold prices with their checkout links, one
+  line for stores (Diamond), the 30-day guarantee, and Silver's rise on 1 January as one plain sentence that disappears that day. The look is the Premium pages' own
+  night-sky gradient. Pop-ups are not mentioned: they are off for everyone.

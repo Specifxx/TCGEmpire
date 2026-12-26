@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
-import { listPremiumOfferAudience, loadEmailDeals, premiumOfferArmRead, runPremiumOfferBlast, DEFAULT_BATCH, type PremiumOfferArmRead, type PremiumOfferResult } from "@/lib/premium-offer";
+import { listPremiumOfferAudience, loadEmailDeals, premiumOfferArmRead, runPremiumOfferBlast, DEFAULT_BATCH, PREMIUM_OFFER_CAP, type PremiumOfferArmRead, type PremiumOfferResult } from "@/lib/premium-offer";
 import { buildPremiumOfferEmail, premiumOfferSubject, type PremiumEmailDeal } from "@/lib/email";
 import { listPremiumWinbackAudience, WINBACK_TRIAL_DAYS } from "@/lib/premium-winback";
 import { PremiumWinbackConsole, type WinbackConsoleRow } from "@/components/admin/PremiumWinbackConsole";
@@ -86,11 +86,11 @@ export default async function PremiumOfferAdminPage({ searchParams }: { searchPa
       </nav>
       <h1 className="text-2xl font-bold text-white">Premium email</h1>
       <p className="mt-1 max-w-3xl text-sm text-slate-400">
-        The Premium showcase email to every account that is not paying, <strong className="text-slate-200">newest members first</strong>.
+        The Premium plans email to every account that is not paying, <strong className="text-slate-200">newest members first</strong>.
         Subject test: half of each batch gets A <em>&ldquo;{premiumOfferSubject("a", deals)}&rdquo;</em>, half gets B{" "}
         <em>&ldquo;{premiumOfferSubject("b", deals)}&rdquo;</em>. It shows today&apos;s top Deal Finder rows (real US store prices
-        below TCGplayer market, read when the batch sends), lists what Premium includes, and offers it at {PREMIUM_PRICE_AMOUNT}/month
-        or {PREMIUM_ANNUAL_AMOUNT}/year, each button opening checkout for that plan. No trial and no affiliate links. Never emailed,
+        below TCGplayer market, read when the batch sends), lists the nine Gold tools and what Silver includes, and offers Silver at {PREMIUM_PRICE_AMOUNT}/month
+        or {PREMIUM_ANNUAL_AMOUNT}/year, each button opening checkout for that plan. No trial and no affiliate links. This campaign stops for good at {PREMIUM_OFFER_CAP} accounts. Never emailed,
         whatever is ticked: paying accounts, admins, seed accounts and anyone who opted out of announcements. Accounts that got an
         earlier campaign can get this one, once.
       </p>
