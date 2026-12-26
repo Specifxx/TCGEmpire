@@ -30682,6 +30682,12 @@ against the lowest of 27 to 30 November. A gap of 40% or more is left out as one
 weekend, so the guide gives the prices either side of it and says why. The shops' sale terms were read on their own pages on 25 December and
 carry that date. The two pages link to each other.
 
+## 2026-12-26: No star rating on the home page (owner)
+
+Bill: "I think we can get rid of our rating from our website homepages - i think its pointless for now. 39 is too few and a rating
+under 4.5 isnt particularly good". The home page no longer shows the score or the reviews beside it. Visitors can still rate the site
+from the footer, and the scores keep being collected, so the block can come back when the number helps. The hero's rating line and the region homes' reviews are gone; the Premium page keeps its rating and reviews.
+
 ## 2026-12-26: The ban list guide answers "when is the next ban?"
 
 Riot said in its November announcement that from 2027 bans are announced on the Friday two weeks before each Continental and the Friday

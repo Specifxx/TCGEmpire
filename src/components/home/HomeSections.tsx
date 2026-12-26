@@ -2,7 +2,6 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { Reveal } from "@/components/Reveal";
 import { InlineAds } from "@/components/InlineAds";
-import { ReviewsSection } from "@/components/ReviewsSection";
 import { NextSetCountdownCard } from "@/components/home/NextSetCountdownCard";
 import { SETS, hasSetGallery, hasSetHub, newestReleasedSet, nextUpcomingSet, showsAsNew } from "@/lib/constants";
 import { preordersHrefForSet, spoilersHrefForSet } from "@/lib/release-calendar";
@@ -49,8 +48,6 @@ export interface HomeSectionsProps {
   showEbayPicks?: boolean;
   /** The eBay and TCGplayer pair in the ad block's place, at every width (owner, 2026-12-25: "ads are there on the homepage"). */
   adPair?: boolean;
-  /** false where the page shows ReviewsSection itself, higher up (the main homepage, 2026-11-03). */
-  showReviews?: boolean;
   // ALL FIVE markets, not just `country` — TodaysTopDeals/MarketPulse localise
   // to the VISITOR's own market client-side (useCountry()), which can differ
   // from the page's URL/baseline market (e.g. a bookmarked /au visited by
@@ -61,8 +58,8 @@ export interface HomeSectionsProps {
 }
 
 // Everything below the hero that used to exist ONLY on "/" — Today's Top
-// Deals, Market Pulse, the popular-cards carousel, How It Works, Explore, the
-// reviews and every other feature section. Factored out so the four region
+// Deals, Market Pulse, the popular-cards carousel, How It Works, Explore
+// and every other feature section. Factored out so the four region
 // home pages (/au, /uk, /sg, /ca — see RegionHome.tsx) render the exact
 // same feature set as "/" instead of a stripped-down page: a visitor who
 // picks a market in the hero toggle must land on the SAME site, not a thinner
@@ -81,7 +78,6 @@ export function HomeSections({
   showTopDeals = true,
   showEbayPicks = true,
   adPair = true,
-  showReviews = true,
   topDealsByCountry,
   moversByCountry,
   recentlyUpdated,
@@ -200,12 +196,6 @@ export function HomeSections({
       {/* The two ad banners, below the chase cards and Today's Top Deals for every visitor (owner, 2026-11-19: ads that can hurt
           indexing out, the rest placed lower). The top-vs-low position test ended here; "low" stays in the tags so clicks compare. */}
       {showEbayPicks && <InlineAds pageType="homepage" arm="low" at="bottom" home={adPair} />}
-
-      {/* Real, consented, approved reviews — renders NOTHING when there are
-          none (see ReviewsSection); no placeholder or seeded example. Moved up
-          from the bottom of the page on 2026-10-27 (owner: "feedback and trust
-          is very important … display it and be transparent"). */}
-      {showReviews && <ReviewsSection />}
 
 
       {/* Explore by set: one compact row of tiles, then the next set's one line. */}
