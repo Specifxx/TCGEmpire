@@ -30737,3 +30737,15 @@ Owner: "lets update our premium email to include more features and send a batch 
 - **The email.** The nine Gold tools with the site's own names and lines, eight Silver features, three live deals, Silver and Gold prices with their checkout links, one
   line for stores (Diamond), the 30-day guarantee, and Silver's rise on 1 January as one plain sentence that disappears that day. The look is the Premium pages' own
   night-sky gradient. Pop-ups are not mentioned: they are off for everyone.
+
+## 2026-12-26 — /boxing-day opens as a poster, with its own link picture (owner)
+
+Owner, 26 Dec: posts must link to "a Boxing Day like landing page … very nice, very cool … very understandable, and very artistic and graphic", and
+"the link thumbnail should also mention Boxing Day". The address is unchanged and the day's live deal lists stay under it.
+
+- `components/boxing/` draws it (the same files on every card site; styles in `boxing.css`, imported by the page, never by the component).
+  `content/boxing-day.json` holds each product's cheapest in-stock shop, read on the shop's own page on 26 December, beside our lowest price of
+  Black Friday weekend. From 27 December 06:00 UTC the site's own lowest price stands in (`withLivePrices`); one far from what we read is left out.
+- Never a "was" price, a countdown or a converted price: a higher price says so ("Cheaper on Black Friday").
+- `/bd26/share.jpg` is one fixed picture (the open box, "Boxing Day", the site's name) and names no price. The cut-out product photos in
+  `public/bd26/` are drawn once for this page, like the other share pictures; product pages still hotlink theirs.

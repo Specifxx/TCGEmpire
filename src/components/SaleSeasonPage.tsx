@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { getSealedGroups } from "@/lib/sealed-import";
 import { withLiveStock } from "@/lib/preorder-live-stock";
 import { getCountry, getDisplayCurrency } from "@/lib/get-country";
@@ -81,7 +82,8 @@ export function saleMetadata(slug: SaleSlug): Metadata {
   };
 }
 
-export async function SaleSeasonPage({ slug }: { slug: SaleSlug }) {
+/** `lead` is a page's own opening with its own h1 (/boxing-day, components/boxing): it stands across the page in place of the plain header. */
+export async function SaleSeasonPage({ slug, lead }: { slug: SaleSlug; lead?: ReactNode }) {
   const PATH = `/${slug}` as SalePath;
   const name = SALE_SEASONS[slug].name;
   const country = getCountry();
@@ -115,8 +117,11 @@ export async function SaleSeasonPage({ slug }: { slug: SaleSlug }) {
     faqPage(qa),
   );
 
+  const Title = lead ? "h2" : "h1";
   return (
-    <div className="mx-auto max-w-4xl">
+    <>
+    {lead}
+    <div className={`mx-auto max-w-4xl${lead ? " pt-10" : ""}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <Breadcrumbs trail={[{ name: SALE_SEASONS[slug].linkLabel, href: PATH }]} />
 
@@ -124,7 +129,7 @@ export async function SaleSeasonPage({ slug }: { slug: SaleSlug }) {
         <span className="chip mb-2 inline-flex bg-gold/15 text-[11px] font-bold uppercase tracking-wide text-gold [font-feature-settings:'lnum'_1]">
           {saleWhen(slug, year)}
         </span>
-        <h1 className="font-display text-2xl font-extrabold text-white sm:text-4xl">Riftbound {SALE_SEASONS[slug].linkLabel}</h1>
+        <Title className="font-display text-2xl font-extrabold text-white sm:text-4xl">{lead ? "More deals today" : `Riftbound ${SALE_SEASONS[slug].linkLabel}`}</Title>
         <p className="mt-2 text-sm leading-relaxed text-slate-300">
           {topDeal && <>{topDeal} </>}
           {rows.length ? `${rows.length} ${rows.length === 1 ? "deal" : "deals"} in ${info.adjective} stores today` : `Sealed Riftbound in ${info.adjective} stores`}, in {currency}.{" "}
@@ -177,6 +182,7 @@ export async function SaleSeasonPage({ slug }: { slug: SaleSlug }) {
 
       <HubFaq faqs={qa} />
     </div>
+    </>
   );
 }
 

@@ -1,0 +1,97 @@
+/* The Boxing Day landing page (components/boxing, owner 2026-12-26). Its own light and colours, the same in the light and the dark theme.
+   Motion moves things and never hides them; none of it for a visitor who asked for less. */
+:root:has(.bxl) { overflow-x: clip; }
+.bxl { width: 100vw; margin-top: var(--bxl-up, 0); margin-inline: calc(50% - 50vw); font-family: var(--font-sans), system-ui, sans-serif; color: #16153f; }
+.bxl button, .bxl a { font: inherit; color: inherit; text-decoration: none; }
+.bxl button { cursor: pointer; }
+
+/* The poster. */
+.bxl-hero { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: center; min-height: min(calc(100svh - 60px), 980px); padding: clamp(1.75rem, 5svh, 3.5rem) 1rem 0; color: #fff; text-align: center; view-timeline: --bxl block; }
+.bxl-sky { position: absolute; inset: 0; z-index: -3; background:
+  radial-gradient(60% 46% at 50% 88%, rgb(var(--l2) / .95), transparent 72%),
+  radial-gradient(52% 70% at 4% 22%, rgb(var(--l1) / .75), transparent 70%),
+  radial-gradient(52% 70% at 98% 20%, rgb(var(--l3) / .75), transparent 70%),
+  linear-gradient(180deg, #12103a 0%, #2a2174 48%, #57389c 78%, #7f4a9e 100%); }
+.bxl-sky::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgb(255 255 255 / .5) 1px, transparent 1.4px), radial-gradient(rgb(255 236 180 / .6) 1.4px, transparent 1.9px); background-size: 74px 74px, 131px 131px; background-position: 12px 20px, 60px 44px; -webkit-mask-image: linear-gradient(#000, transparent 66%); mask-image: linear-gradient(#000, transparent 66%); }
+.bxl-rays { position: absolute; left: 50%; bottom: 8%; width: 190vmax; height: 190vmax; z-index: -2; transform: translate(-50%, 50%); background: repeating-conic-gradient(from 0deg, rgb(255 240 200 / .13) 0 5deg, transparent 5deg 14deg); -webkit-mask-image: radial-gradient(closest-side, #000 8%, transparent 68%); mask-image: radial-gradient(closest-side, #000 8%, transparent 68%); }
+.bxl-copy { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
+.bxl-title { margin: 0; font-family: var(--font-display), var(--font-sans), system-ui, sans-serif; color: #fff; }
+.bxl-over { display: block; font-size: clamp(1rem, .85rem + .7vw, 1.5rem); font-weight: 700; letter-spacing: -.01em; }
+.bxl-day { display: block; margin-top: .1em; font-size: clamp(3.9rem, 15.5vw, 11.5rem); font-weight: 800; line-height: .86; letter-spacing: -.055em; background: linear-gradient(180deg, #fff 30%, #ffe3a1 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .06em .12em; white-space: nowrap; }
+.bxl-lead { max-width: 40rem; margin: .5rem 0 0; font-size: clamp(1rem, .92rem + .4vw, 1.25rem); line-height: 1.45; color: rgb(255 255 255 / .88); text-wrap: balance; }
+.bxl-lead b { color: #fff; font-weight: 750; }
+.bxl-picks { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 1.1rem; }
+.bxl-pick { min-height: 2.75rem; padding: 0 1rem; border-radius: 999px; border: 1px solid rgb(255 255 255 / .34) !important; background: rgb(255 255 255 / .14); font-weight: 650 !important; color: #fff !important; transition: background .15s, color .15s; }
+.bxl-pick:hover { background: rgb(255 255 255 / .28); }
+.bxl[data-r="US"] [data-pick="US"], .bxl[data-r="CA"] [data-pick="CA"], .bxl[data-r="UK"] [data-pick="UK"], .bxl[data-r="EU"] [data-pick="EU"], .bxl[data-r="AU"] [data-pick="AU"], .bxl[data-r="NZ"] [data-pick="NZ"] { background: #fff; color: #1d1b56 !important; border-color: #fff !important; }
+
+@media (max-width: 640px) {
+  .bxl-hero { min-height: min(calc(100svh - 60px), 690px); }
+  .bxl-sky { background: radial-gradient(90% 40% at 50% 90%, rgb(var(--l2) / .9), transparent 74%), radial-gradient(120% 44% at -10% 12%, rgb(var(--l1) / .8), transparent 72%), radial-gradient(120% 44% at 112% 26%, rgb(var(--l3) / .7), transparent 72%), linear-gradient(180deg, #12103a 0%, #2a2174 48%, #57389c 78%, #7f4a9e 100%); }
+  .bxl-pick { padding: 0 .85rem; }
+}
+
+/* The open box and what comes out of it. Sizes hang on the box's width, so a phone and a wide window see the same picture. */
+.bxl-art { --w: min(126vw, 900px, 100svh); position: relative; flex: none; width: var(--w); height: calc(var(--w) * .53); margin-inline: calc(50% - var(--w) / 2); margin-top: auto; }
+.bxl-box { position: absolute; left: 0; bottom: calc(var(--w) * -.06); width: 100%; height: calc(var(--w) * .42); overflow: visible; }
+.bxl-front { z-index: 8; filter: drop-shadow(0 -10px 30px rgb(20 16 70 / .35)); }
+.bxl-num { font-family: var(--font-display), var(--font-sans), system-ui, sans-serif; }
+.bxl-p { position: absolute; bottom: 21%; left: 50%; width: calc(var(--w) * .27); height: calc(var(--w) * .29); max-width: none; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 100%; transform: translate(calc(-50% + var(--w) * var(--x)), calc(var(--w) * var(--y))) rotate(var(--t)); filter: drop-shadow(0 14px 16px rgb(18 12 60 / .45)); }
+.bxl-p0 { --x: 0; --y: -.075; --t: 0deg; z-index: 6; width: calc(var(--w) * .3); height: calc(var(--w) * .33); }
+.bxl-p1 { --x: -.195; --y: -.045; --t: -9deg; z-index: 5; }
+.bxl-p2 { --x: .195; --y: -.045; --t: 9deg; z-index: 5; }
+.bxl-p3 { --x: -.335; --y: -.105; --t: -21deg; z-index: 4; width: calc(var(--w) * .22); height: calc(var(--w) * .24); }
+.bxl-p4 { --x: .335; --y: -.105; --t: 21deg; z-index: 4; width: calc(var(--w) * .22); height: calc(var(--w) * .24); }
+@media (prefers-reduced-motion: no-preference) {
+  .bxl-p { animation: bxl-out .9s cubic-bezier(.16, 1.2, .3, 1) both; }
+  .bxl-p1, .bxl-p2 { animation-delay: .08s; }
+  .bxl-p3, .bxl-p4 { animation-delay: .16s; }
+  @supports (animation-timeline: view()) {
+    .bxl-art { animation: bxl-lift linear both; animation-timeline: --bxl; animation-range: exit 0% exit 100%; }
+    .bxl-rays { animation: bxl-turn linear both; animation-timeline: --bxl; animation-range: exit 0% exit 100%; }
+    .bxl-card { animation: bxl-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  }
+}
+@keyframes bxl-out { from { transform: translate(calc(-50% + var(--w) * var(--x) * .35), calc(var(--w) * .16)) rotate(0deg) scale(.8); } }
+@keyframes bxl-lift { to { transform: translateY(-9%) scale(1.09); } }
+@keyframes bxl-turn { to { transform: translate(-50%, 50%) rotate(26deg); } }
+@keyframes bxl-rise { from { transform: translateY(46px); } }
+
+/* The prices. */
+.bxl-board { scroll-margin-top: 56px; padding: clamp(1.25rem, 3vw, 2.5rem) 1rem clamp(2.5rem, 6vw, 4.5rem); background: linear-gradient(180deg, #efe8ff 0%, #f7f5ff 30%, #fff8ea 100%); }
+.bxl-in { max-width: 1120px; margin: 0 auto; }
+.bxl-tabs { display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; margin: 0 -1rem; padding: .25rem 1rem; }
+.bxl-tab { flex: none; min-height: 2.75rem; padding: 0 1rem; border-radius: 999px; border: 1px solid #cfc8ee !important; background: rgb(255 255 255 / .6); font-weight: 650 !important; white-space: nowrap; }
+.bxl[data-r] .bxl-tab { color: #3b3870 !important; }
+.bxl[data-r="US"] .bxl-tab[data-pick="US"], .bxl[data-r="CA"] .bxl-tab[data-pick="CA"], .bxl[data-r="UK"] .bxl-tab[data-pick="UK"], .bxl[data-r="EU"] .bxl-tab[data-pick="EU"], .bxl[data-r="AU"] .bxl-tab[data-pick="AU"], .bxl[data-r="NZ"] .bxl-tab[data-pick="NZ"] { background: linear-gradient(100deg, #3c43c8, #7a3fc0); color: #fff !important; border-color: transparent !important; }
+.bxl-region { display: none; }
+.bxl[data-r="US"] [data-region="US"], .bxl[data-r="CA"] [data-region="CA"], .bxl[data-r="UK"] [data-region="UK"], .bxl[data-r="EU"] [data-region="EU"], .bxl[data-r="AU"] [data-region="AU"], .bxl[data-r="NZ"] [data-region="NZ"] { display: block; }
+.bxl-h2 { margin: 1.4rem 0 1.1rem; font-family: var(--font-display), var(--font-sans), system-ui, sans-serif; font-size: clamp(1.6rem, 1.1rem + 2.2vw, 2.75rem); font-weight: 800; line-height: 1.05; letter-spacing: -.03em; color: #16153f; text-wrap: balance; }
+.bxl-h2 em { font-style: normal; color: #0b7d5b; }
+.bxl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+@media (min-width: 720px) { .bxl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; } }
+@media (min-width: 1060px) { .bxl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.bxl-card { display: flex; flex-direction: column; border-radius: 1.4rem; background: #fff; overflow: hidden; color: #16153f !important; box-shadow: 0 0 0 1px rgb(60 50 130 / .08), 0 22px 40px -30px rgb(40 26 110 / .6); }
+.bxl-shot { position: relative; display: grid; place-items: center; aspect-ratio: 1 / .86; background: radial-gradient(90% 80% at 50% 105%, #e2dcf5, transparent 70%), linear-gradient(160deg, #f1eefb, #e9edfb); }
+.bxl-down .bxl-shot { background: radial-gradient(80% 70% at 50% 108%, #ffd98b, transparent 72%), radial-gradient(80% 90% at 0% 0%, #a9e8dc, transparent 70%), radial-gradient(80% 90% at 100% 0%, #c9c2ff, transparent 70%), #eef0ff; }
+.bxl-shot img { position: absolute; left: 13%; top: 10%; width: 74%; height: 80%; max-width: none; object-fit: contain; filter: drop-shadow(0 12px 12px rgb(30 20 80 / .3)); transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+.bxl-card:hover .bxl-shot img { transform: translateY(-4%) scale(1.05); }
+.bxl-off { position: absolute; left: .6rem; top: .6rem; padding: .25rem .6rem; border-radius: 999px; background: #0b7d5b; color: #fff; font-size: .8125rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+.bxl-body { display: flex; flex-direction: column; flex: 1; padding: .8rem .9rem .95rem; line-height: 1.3; }
+.bxl-game { font-size: .8125rem; font-weight: 650; color: #6a4bb8; }
+.bxl-name { font-size: .9375rem; font-weight: 650; text-wrap: balance; }
+.bxl-price { margin-top: auto; padding-top: .55rem; font-family: var(--font-display), var(--font-sans), system-ui, sans-serif; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.bxl-shop, .bxl-bf { font-size: .8125rem; color: #5d5a80; overflow-wrap: anywhere; }
+.bxl-bf { margin-top: .3rem; }
+.bxl-down .bxl-bf { color: #0b6b4f; font-weight: 650; }
+.bxl-go { margin-top: .75rem; display: grid; place-items: center; min-height: 2.6rem; border-radius: 999px; background: #ece9fb; color: #2c2a78; font-size: .875rem; font-weight: 700; }
+.bxl-down .bxl-go { background: #26246e; color: #fff; }
+.bxl-note { max-width: 46rem; margin: 1.5rem 0 0; font-size: .8125rem; line-height: 1.5; color: #5d5a80; }
+.bxl :is(a, button):focus-visible { outline: 3px solid #ffb938; outline-offset: 2px; }
+
+.bxl-more { margin: 1.75rem 0 0; text-align: center; }
+.bxl-more a { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.6rem; border-radius: 999px; border: 1.5px solid #26246e; color: #26246e; font-weight: 700; }
+.bxl-more a:hover { background: #26246e; color: #fff; }
+/* Some sites pad the top of every page; the poster starts right under the header there. */
+.py-6 > .bxl, main.py-6 > div > .bxl { --bxl-up: -1.5rem; }
+@media (max-width: 640px) { main.container-app .bxl-board { scroll-margin-top: 132px; } }

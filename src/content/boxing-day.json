@@ -1,0 +1,12 @@
+{
+  "game": "Riftbound",
+  "poster": [711365,693380,678150,635368,661934],
+  "lights": ["20 150 160","255 190 90","90 80 235"],
+  "items": [
+    {"id":711365,"name":"Radiance booster box","slug":"rad-booster-box","r":{"US":[84.95,"Galactic Toys & Collectibles",null],"CA":[119.99,"Abyss Game Store",119.99],"UK":[75,"Roll N Play",80],"EU":[94.5,"Timetwister Games",99.95],"AU":[169.95,"Grand J Games",174.95]}},
+    {"id":693380,"name":"Vendetta booster box","slug":"ven-booster-box","r":{"US":[99.99,"Unplugged Gaming",99.99],"CA":[129.99,"Face to Face Games",130],"UK":[79.99,"Impact League TCG",94.95],"EU":[109.5,"Timetwister Games",120],"AU":[174.95,"Grand J Games",174.95]}},
+    {"id":678150,"name":"Unleashed booster box","slug":"unl-booster-box","r":{"US":[139.99,"Double Infinity Gaming",134],"CA":[199.95,"Cartes Léo",169.99],"UK":[99.99,"Impact League TCG",99.99],"EU":[130.5,"Timetwister Games",139.9],"AU":[229.99,"The Combat Company",239.99]}},
+    {"id":661934,"name":"Spiritforged booster box","slug":"sfd-booster-box","r":{"US":[149.95,"Realgoodeal",134],"CA":[199.95,"Cartes Léo",189.98],"UK":[99.99,"Impact League TCG",99.99],"EU":[129.5,"Timetwister Games",null],"AU":[269,"Fluke & Box",280]}},
+    {"id":635368,"name":"Origins booster box","slug":"ogn-booster-box","r":{"US":[129.99,"Brick & Board Games and Cards",129.99],"CA":[179.95,"Exor Games",149.99],"EU":[149.9,"La Gilda di Busto",null],"AU":[349,"Fluke & Box",399]}}
+  ]
+}
