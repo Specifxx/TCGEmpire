@@ -149,13 +149,13 @@ export default async function SealedProductPage({ params }: { params: { slug: st
           { name: g.name, href: `/sealed/${params.slug}` },
         ]}
       />
-      <header className="mb-5">
-        <div className="flex flex-wrap items-center gap-1.5">
+      <header className="relative mb-5">
+        <div className="flex min-h-11 flex-wrap items-center gap-1.5 pr-28 sm:min-h-0 sm:pr-0">
           <span className="chip bg-brand-500/15 font-semibold text-brand-300">{g.productType}</span>
           {g.setCode && <span className="chip bg-ink-800 text-slate-300">{set?.name ?? g.setCode}</span>}
           {preorder && <span className="chip bg-amber-500/15 font-semibold text-amber-300">Pre-order</span>}
         </div>
-        <h1 className="mt-2 text-2xl font-extrabold leading-tight text-white sm:text-3xl">{g.name} prices</h1>
+        <h1 className="pp-title mt-2 text-white">{g.name} prices</h1>
         {/* The answer first (2026-12-14, AEO): one plain sentence in the server HTML, the baseline market's cheapest open
             store offer with the day it was read. The price card below follows the visitor's own market. */}
         {answer && (
@@ -169,7 +169,10 @@ export default async function SealedProductPage({ params }: { params: { slug: st
           Every store we track that lists the {g.name}, cheapest in-stock first, with eBay and TCGplayer
           {listedIn > 1 ? `, in your market (we track it in ${listedIn} markets).` : "."}
         </p>
-        <ShareButton className="mt-2" name={g.name} medium="sealed" />
+        {/* Phones: at the end of the chips, so the photo and the price start a row higher. */}
+        <div className="absolute right-0 top-0 sm:static sm:mt-2">
+          <ShareButton name={g.name} medium="sealed" />
+        </div>
         {answer && answer.rows.length > 0 && (
           <details className="mt-2 max-w-xl text-sm">
             <summary className="cursor-pointer text-slate-300 hover:text-white">

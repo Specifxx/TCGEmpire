@@ -506,9 +506,9 @@ export default async function SetPage({
       />
 
       {/* Breadcrumb + hero */}
-      <section className="page-head card-surface relative overflow-hidden">
+      <section className="page-head relative">
         <PageFan srcs={fan} />
-        <div className="relative px-6 py-8">
+        <div className="relative py-2 sm:py-4">
           <nav className="mb-3 flex items-center gap-1.5 text-xs text-slate-500" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-slate-300">Home</Link>
             <span>/</span>
@@ -532,7 +532,7 @@ export default async function SetPage({
 
           {/* Mirrors the title's list-first framing (see generateMetadata) — an
               H1 that disagrees with the title is its own intent mismatch. */}
-          <h1 className="text-2xl font-extrabold text-white sm:text-3xl">
+          <h1 className="pp-title text-white">
             Riftbound {set.name} card list &amp; prices
           </h1>
           <ShareButton className="mt-3" name={`Riftbound ${set.name} card list & prices`} medium="set" />
