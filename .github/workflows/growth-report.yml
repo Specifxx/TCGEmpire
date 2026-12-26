@@ -35,5 +35,4 @@ jobs:
       - run: npx prisma generate
       - env:
           DATABASE_URL: ${{ secrets.RM11 || vars.RM11 }}
-          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
         run: npx tsx scripts/tmp-daily-ledger.ts
