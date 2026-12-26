@@ -530,6 +530,8 @@ export const JOBS: { file: string; title: string; staleH: number; scheduledSince
   // Daily (2026-11-02): the sister sites' price alerts (lib/sister-alerts). Fails when a site
   // that has alerts could not be checked, so a broken feed shows here.
   { file: "sister-alerts.yml", title: "Sister-site price alerts job", staleH: 36 },
+  // Every three hours (2026-12-26): the same check on a DexCompare launch day; otherwise it reads the feed and stops. Fails when the feed cannot be read.
+  { file: "launch-day-alerts.yml", title: "Launch-day price alerts job", staleH: 36, scheduledSince: "2026-12-27T00:00:00Z" },
   // Twice a day (2026-12-21): web push notifications for DexCompare's MSRP and pre-order pages (lib/web-push). Fails when the site's feed cannot be read.
   { file: "web-push.yml", title: "Web push alerts job", staleH: 36, scheduledSince: "2026-12-22T00:00:00Z" },
   // Daily (2026-12-09): Store spotlight numbers and next-four-weeks offers (lib/sister-ads/server.ts).

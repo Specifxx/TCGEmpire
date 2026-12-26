@@ -1,0 +1,50 @@
+name: Launch-day price alerts
+
+# On a DexCompare launch day the sister sites' alert check runs every three hours
+# instead of twice a day (DECISIONS.md, 2026-12-26). DexCompare's own feed says
+# when: `launchDay` is true on a Pokémon set's release day and the day after.
+# On every other day this reads the feed and stops.
+#
+# Its own workflow, never a third schedule in sister-alerts.yml: a green "nothing
+# to do" there would hide a failed daily check from the ops monitor, which reads
+# a workflow's latest run. The two share a concurrency group, so they never overlap.
+# Two hours after DexCompare's launch-day imports (01, 04, 07 ... 22 UTC). 02:20 and
+# 14:20 stay sister-alerts.yml's.
+
+on:
+  schedule:
+    - cron: "20 0,3,6,9,12,15,18,21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sister-alerts
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Is today a launch day?
+        id: day
+        run: |
+          curl -fsS --compressed --retry 3 --retry-delay 10 --max-time 60 -o feed.json https://dexcompare.io/alert-feed.json \
+            || { echo "::error::DexCompare's alert feed could not be read, so a launch day would be missed."; exit 1; }
+          launch=$(jq -r 'if type == "object" and has("items") then (.launchDay == true) else error("not an alert feed") end' feed.json)
+          echo "launch=$launch" >> "$GITHUB_OUTPUT"
+          echo "Launch day: $launch"
+      - name: Run the sister-site alert check on Vercel
+        if: steps.day.outputs.launch == 'true'
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          [ -n "$CRON_SECRET" ] || { echo "::error::CRON_SECRET is not set as an Actions secret."; exit 1; }
+          code=$(curl -sS --max-time 150 -o response.json -w "%{http_code}" -X POST \
+            "https://riftcompare.com/api/cron/sister-alerts?dry=0" -H "Authorization: Bearer $CRON_SECRET")
+          echo "HTTP $code"
+          cat response.json
+          echo
+          [ "$code" = "200" ] || { echo "::error::Launch-day alert check failed (HTTP $code)"; exit 1; }

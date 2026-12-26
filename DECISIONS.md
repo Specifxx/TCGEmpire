@@ -30751,3 +30751,14 @@ Owner, 26 Dec: posts must link to "a Boxing Day like landing page … very nice,
   `public/bd26/` are drawn once for this page, like the other share pictures; product pages still hotlink theirs.
 
 Same day (owner: "make each thumbnail a different graphic rather than a standard one"): this site's link picture is its own drawing (`public/bd26/link.jpg`), under a new file name so no app keeps the first one. Never reuse another site's.
+
+## 2026-12-26: Launch days check the sister sites' price alerts every three hours
+
+Owner: "be ready for big card launches for dexcompare - lets start now". A set's first boxes sell out in hours, and the alert check ran twice a day.
+
+- `launch-day-alerts.yml` reads DexCompare's `/alert-feed.json` every three hours and calls the same `/api/cron/sister-alerts` only when the feed
+  says `launchDay` (a Pokémon set came out today or yesterday). DexCompare refreshes its prices about two hours before each check
+  (CompareEmpire `dexcompare-launch-day.yml`), and its feed now follows its live prices instead of its last build.
+- Nothing about who gets mail changes: requested alerts only, one email an alert in three days, the same daily caps.
+- **Its own workflow, not more times in `sister-alerts.yml`:** the ops monitor reads a workflow's latest run, so a green "not a launch day"
+  would hide a failed daily check. Both share the `sister-alerts` concurrency group.
