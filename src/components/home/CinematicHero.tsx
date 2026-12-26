@@ -1,7 +1,5 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { SiteRatingBadge } from "@/components/SiteRatingBadge";
-import type { SiteRating } from "@/lib/site-rating";
 import { ParallaxRoot } from "./ParallaxRoot";
 import { CountryHeroToggle } from "@/components/CountryHeroToggle";
 import { SearchBar } from "@/components/SearchBar";
@@ -81,7 +79,6 @@ export function CinematicHero({
   freshness,
   freshnessAt,
   region,
-  rating,
   answer,
 }: {
   totalCards: number;
@@ -95,8 +92,6 @@ export function CinematicHero({
   freshnessAt?: string | null;
   // Set only by RegionHome (/au, /uk, /sg, /ca, /eu). Undefined on "/" itself.
   region?: HeroRegion;
-  /** The site's rating, shown only once enough real ratings exist (SiteRatingBadge decides). */
-  rating?: SiteRating | null;
   /** Today's price, store and day in one sentence (lib/home-box-load.ts getHomeBoxLine): what an AI answer reads first. */
   answer?: string | null;
 }) {
@@ -121,7 +116,7 @@ export function CinematicHero({
       <div className="rb-hero-content container-app relative z-20 w-full text-center">
         {/* The one eyebrow, in season only: each of these renders nothing outside its own season. */}
         {/* Phones show only the title, the cards and the start-here row (owner, 2026-12-21: a visitor's phone had "a search bar and
-            21 things I could click" before any product), so the eyebrow and the rating line are md and up. */}
+            21 things I could click" before any product), so the eyebrow is md and up. */}
         <div className="rb-rise hero-gift max-md:hidden" style={riseAt(0)}>
           <NocturneComing />
           <ChristmasGifts />
@@ -151,7 +146,6 @@ export function CinematicHero({
         </div>
 
         <div className="rb-rise" style={riseAt(4)}>
-          <SiteRatingBadge rating={rating} className="mt-3 max-md:hidden" />
           <HeroStats totalCards={totalCards} statsByCountry={statsByCountry} freshness={freshness} freshnessAt={freshnessAt} lockCountry={region?.code} />
         </div>
       </div>
