@@ -30775,3 +30775,14 @@ Owner: "Premium is still super glitchy on mobile phones and also I don't want tw
 - `PremiumMenu` is now ONE link for everyone, the same width before and after the account answers (this browser remembers the last
   plan). For a visitor a tap opens the list; a member goes to the dashboard. A tap before the scripts arrive still leads there. The
   list hangs from `<body>` and on a phone is a sheet under the header with its own scroll. `tests/premium-menu-phone.test.ts`.
+
+## 2026-12-26 · The growth report opens with each day's profit or loss
+
+Owner: "We've been making straight losses for the past couple days this is bad."
+
+- The dashboard puts a bill on the day it was paid, so a monthly plan makes one day look terrible and hides a real loss on the others.
+  The daily email now starts with a "DAY BY DAY" list (`src/lib/earnings/daily-ledger.ts`): earned, less that day's hosting, less every
+  plan spread over the days it covers. A bill logged as one-off whose label names its period ("21 Dec to 21 Jan") is spread too, so keep
+  the period in the label when logging one. Other one-off bills are named beside their day and never in the result.
+- The last two days are marked "still filling" and a day without a hosting line says so: neither is a verdict yet.
+- Amounts stay in the owner's email and never reach a log or this file (public repository). `tests/daily-ledger.test.ts`.

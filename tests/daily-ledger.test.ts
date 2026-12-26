@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { dailyLedger, dailyLedgerText, type LedgerCost } from "../src/lib/earnings/daily-ledger";
+import { dailyLedger, dailyLedgerText, labelPeriod, type LedgerCost } from "../src/lib/earnings/daily-ledger";
 
 const today = "2026-12-27";
 const entry = (label: string, recurrence: "once" | "monthly" | "yearly", startDay: string, amountCents: number, days: string[]): LedgerCost => ({
@@ -36,4 +36,19 @@ test("an invoice the billing API replaced is not counted twice, and a lapsed pla
 
 test("the last two days are marked as still filling", () => {
   assert.deepEqual(dailyLedger(sources, [], today, 4).map((r) => r.filling), [false, false, true, true]);
+});
+
+test("a one-off bill that names its period is spread over it, not dropped", () => {
+  const label = "Claude plan invoice 2026-12 (Ultra, 21 Dec to 21 Jan; receipt 1)";
+  assert.deepEqual(labelPeriod(label, "2026-12-21"), { from: "2026-12-21", to: "2027-01-21", days: 31 });
+  assert.equal(labelPeriod("Travel eSIM 7 days", "2026-12-21"), null);
+  const rows = dailyLedger(sources, [vercel, entry(label, "once", "2026-12-21", 18600, ["2026-12-21"])], today, 7);
+  assert.deepEqual(rows.map((r) => r.plans), [0, 600, 600, 600, 600, 600, 600]);
+  assert.ok(rows.every((r) => r.oneOff.length === 0));
+});
+
+test("a day with no hosting line yet says so", () => {
+  const text = dailyLedgerText(dailyLedger(sources, [vercel], today, 2));
+  assert.match(text, /2026-12-25: .*\(hosting not in yet\)/);
+  assert.doesNotMatch(text.split("\n").find((l) => l.includes("2026-12-26"))!, /not in yet/);
 });
