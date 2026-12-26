@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { NavbarShell } from "./NavbarShell";
 import { SearchBar } from "./SearchBar";
 import { HeaderSearchSlot } from "./HeaderSearchSlot";
+import { PhoneSearch } from "./PhoneSearch";
 import { CountrySwitcher } from "./CountrySwitcher";
 import { ThemeToggle } from "./ThemeToggle";
 import { NavUser } from "./NavUser";
@@ -25,8 +26,9 @@ import { HeaderCollectionLinks } from "./HeaderCollectionLinks";
 //   • the brand (the mark; the word from xl),
 //   • Database: /browse, the product's front door, at every width (owner,
 //     2026-09-19/21: "that's the most important one"),
-//   • the ONE card search: inline from lg, on its own full-width row below it
-//     ("search for cards … should always be visible", owner 2026-09-21),
+//   • the ONE card search: inline from lg; below it a button that lays the same
+//     box over the row (PhoneSearch; owner, 2026-12-26: "I don't want two rows
+//     for the header"), and the home page's hero shows the big one,
 //   • the three mega menus (Singles, Sealed, Deals & market) from 1440px; from
 //     lg to 1439px the row has no room for them, so the plain Sealed link stands in,
 //   • Premium (a drop-down of everything in it, the plans last; owner, 2026-12-25),
@@ -42,9 +44,10 @@ import { HeaderCollectionLinks } from "./HeaderCollectionLinks";
 //
 // WIDTHS (tests/mobile-header-fit.test.ts, header-mobile-space.test.ts measure
 // the phone row; scripts/mobile-check.ts --url <dev> is the check to re-run):
-//   • below sm the row is logo, Database, the flag (from 360px), the
-//     account control and the menu; Premium (from 350px) and the cart sit beside
-//     the search one row down. Nothing in it may wrap or shrink: `whitespace-nowrap` and
+//   • below sm the row is logo, Database, Premium (its star, or a member's
+//     medal, until 430px gives it the word), the search button, the flag (from
+//     360px), the account control and the menu; the cart is in the bar at the
+//     foot of the screen. ONE row, always. Nothing in it may wrap or shrink: `whitespace-nowrap` and
 //     `shrink-0` on Database and Premium are load-bearing.
 //   • from lg the search is the row's one flexible element (`min-w-0`), so the
 //     right-hand cluster can stay `shrink-0` without clipping the account control.
@@ -54,7 +57,7 @@ export function Navbar() {
       {/* px-2 below sm: the phone row needs every pixel (see WIDTHS). max-w-[1600px]: on a very wide screen the row
           stops before the window's edges, and the card search keeps room for its words (at 1400px it read "Search cards &"). */}
       <div className="mx-auto w-full max-w-[1600px] px-2 sm:px-6">
-        <div className="flex h-16 w-full items-center justify-between gap-1 sm:gap-4">
+        <div className="relative flex h-16 w-full items-center justify-between gap-1 sm:gap-4">
           {/* min-w-0 (not shrink-0): on a very narrow phone the worst case is a truncated label, never a sideways-scrolling page. */}
           <div className="flex min-w-0 items-center gap-0.5 sm:gap-3 lg:flex-1">
             <Link href="/" prefetch={false} className="tap-link min-w-11 shrink-0 gap-2" aria-label="RiftCompare home">
@@ -65,7 +68,7 @@ export function Navbar() {
             </Link>
             <Link
               href="/browse"
-              className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg px-1 text-xs font-semibold text-slate-100 hover:bg-ink-800 hover:text-white sm:px-2.5 sm:text-sm"
+              className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg px-1 text-xs font-semibold max-[389px]:px-0.5 text-slate-100 hover:bg-ink-800 hover:text-white sm:px-2.5 sm:text-sm"
             >
               Database
             </Link>
@@ -97,9 +100,17 @@ export function Navbar() {
             {/* Collection, and Scan once the scanner is open to this viewer (owner, 2026-11-19), from lg. */}
             <HeaderCollectionLinks />
             {/* Premium is a drop-down of everything in it, the plans last (owner, 2026-12-25). Below lg it stands beside the search. */}
-            <PremiumMenu className="max-lg:hidden shrink-0" />
+            <PremiumMenu fit className="shrink-0" />
             {/* Light/dark switch, lg and up; below lg the menu carries it, in words. */}
             <ThemeToggle className="hidden lg:grid" />
+            {/* Below lg the search is a button here: it lays the box over this row (owner, 2026-12-26: "I don't want two rows for the header"). */}
+            <PhoneSearch button="tap-icon lg:hidden rounded-lg text-slate-200 hover:bg-ink-800 hover:text-white max-sm:!w-10" bar="lg:hidden bg-ink-950 text-slate-200">
+              <HeaderSearchSlot mobile>
+                <Suspense fallback={<div className="input" />}>
+                  <SearchBar />
+                </Suspense>
+              </HeaderSearchSlot>
+            </PhoneSearch>
             {/* The market switcher at every width from 360px (owner, 2026-09-30); under that it is in the menu's top bar. */}
             <CountrySwitcher className="hidden min-[360px]:block sm:ml-1" />
             <NavUser />
@@ -110,21 +121,6 @@ export function Navbar() {
             {/* LAST in the row, at every width: the one way into the full index. */}
             <HeaderMenuButton />
           </nav>
-        </div>
-
-        {/* Below lg the search has a full-width row of its own, so it is never cramped on a phone or tablet. */}
-        <div className="flex items-center gap-2 pb-3 lg:hidden">
-          <div className="min-w-0 flex-1">
-            <HeaderSearchSlot mobile>
-              <Suspense fallback={<div className="input" />}>
-                <SearchBar />
-              </Suspense>
-            </HeaderSearchSlot>
-          </div>
-          {/* Premium stands beside the search on a phone and tablet: the row above had no room for it (it was squeezed against
-              the flag, and gone under 400px). */}
-          <PremiumMenu className="hidden shrink-0 min-[350px]:block lg:hidden" />
-          <CartHeaderLink className="shrink-0 text-slate-300 hover:text-white sm:hidden" />
         </div>
       </div>
     </NavbarShell>

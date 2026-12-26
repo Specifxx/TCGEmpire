@@ -30762,3 +30762,16 @@ Owner: "be ready for big card launches for dexcompare - lets start now". A set's
 - Nothing about who gets mail changes: requested alerts only, one email an alert in three days, the same daily caps.
 - **Its own workflow, not more times in `sister-alerts.yml`:** the ops monitor reads a workflow's latest run, so a green "not a launch day"
   would hide a failed daily check. Both share the `sister-alerts` concurrency group.
+
+## 2026-12-26 · The phone header is one row, and Premium is one steady button
+
+Owner: "Premium is still super glitchy on mobile phones and also I don't want two rows for the header. Fix pls".
+
+- One row on a phone: logo, Database, Premium (its star or medal until 430px), search, flag, Sign up or the account, menu. The search
+  button lays the same box over the row (`PhoneSearch`); the home page's hero shows its big search on phones again. The cart is in
+  the bottom bar, "Log in" in the menu (Sign up opens the same screen). This replaces the search row of 2026-09-21.
+- What glitched: the button was a `<button>` until the account answered, then a wider link in its place, so it moved under the finger
+  and a tap in between was lost; and its panel was fixed inside a blurred header, which is the box such a child is placed in.
+- `PremiumMenu` is now ONE link for everyone, the same width before and after the account answers (this browser remembers the last
+  plan). For a visitor a tap opens the list; a member goes to the dashboard. A tap before the scripts arrive still leads there. The
+  list hangs from `<body>` and on a phone is a sheet under the header with its own scroll. `tests/premium-menu-phone.test.ts`.

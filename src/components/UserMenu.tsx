@@ -95,13 +95,14 @@ export function UserMenu({ user }: { user: MenuUser | null }) {
     // go to the same OAuth screen with the ?next= return path and rel=nofollow;
     // the split names the two audiences, not two flows. Room was made by moving
     // the Discord icon into the menu below xl (Navbar.tsx).
+    // Below sm only the button stands (2026-12-26): the phone header is one row, both go to the same screen, and the menu has Log in.
     return (
       <>
         <Link
           href={loginHref}
           rel="nofollow"
           onClick={() => markSignupSource("navbar")}
-          className="tap-link whitespace-nowrap rounded-lg px-1.5 text-xs font-semibold text-slate-200 hover:bg-ink-800 hover:text-white sm:px-2"
+          className="tap-link hidden whitespace-nowrap rounded-lg px-2 text-xs font-semibold text-slate-200 hover:bg-ink-800 hover:text-white sm:inline-flex"
         >
           Log in
         </Link>
@@ -112,12 +113,12 @@ export function UserMenu({ user }: { user: MenuUser | null }) {
             markSignupSource("header");
             trackSignupCta("header");
           }}
-          className="btn-primary whitespace-nowrap px-2.5 py-1.5 text-xs"
+          className="btn-primary whitespace-nowrap px-1.5 py-1.5 text-xs min-[430px]:px-2.5"
         >
           {/* One flex child: .btn is a gapped flex row, so a loose "free"
               span would sit a whole gap away from "Sign up". */}
           <span>
-            Sign up<span className="hidden min-[420px]:inline">&nbsp;free</span>
+            Sign up<span className="hidden sm:inline">&nbsp;free</span>
           </span>
         </Link>
       </>

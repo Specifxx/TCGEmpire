@@ -63,10 +63,11 @@ test("the header row is the calm one: brand, Database, the one search, four menu
   assert.match(nav, /className="tap-link min-w-11 shrink-0 gap-2" aria-label="RiftCompare home"/);
   assert.match(nav, /<span className="hidden text-lg font-extrabold tracking-tight text-white xl:block">/);
   assert.match(nav, /href="\/browse"[\s\S]{0,260}?>\s*Database\s*</, "Database stays, at every width (owner, 2026-09-21)");
-  // ONE card search: inline from lg, on its own row below it.
-  assert.equal((nav.match(/<HeaderSearchSlot\b/g) ?? []).length, 2, "the inline slot and the phone row, never both on screen");
+  // ONE card search: inline from lg; below it a button that lays it over the row (owner, 2026-12-26: "I don't want two rows for the header").
+  assert.equal((nav.match(/<HeaderSearchSlot\b/g) ?? []).length, 2, "the inline slot and the phone button's box, never both on screen");
   assert.match(nav, /<div className="hidden min-w-0 flex-1 lg:block lg:w-\[36rem\]">\s*<HeaderSearchSlot>/);
-  assert.match(nav, /<div className="flex items-center gap-2 pb-3 lg:hidden">[\s\S]{0,120}?<HeaderSearchSlot mobile>/);
+  assert.match(nav, /<PhoneSearch button="[^"]*lg:hidden[^"]*" bar="lg:hidden[^"]*">\s*<HeaderSearchSlot mobile>/);
+  assert.doesNotMatch(nav, /pb-3 lg:hidden/, "no second row");
   // The three mega menus from 1440px; the plain Sealed link stands in from lg to 1439px.
   assert.match(nav, /<HeaderMegaMenu menus=\{HEADER_MENUS\} className="hidden min-\[1440px\]:flex" \/>/);
   assert.deepEqual(HEADER_MENUS.map((m) => m.label), ["Singles", "Sealed", "Guides", "Deals & market"]);
@@ -76,13 +77,12 @@ test("the header row is the calm one: brand, Database, the one search, four menu
   // Tools and the Discord icon left the row on 2026-11-13 (the menu and the footer row carry them).
   assert.doesNotMatch(nav, /<Link href="\/tools"/, "Tools is in the menu and the footer, not the row");
   assert.doesNotMatch(nav, /DISCORD_URL|Join our Discord/, "the Discord icon is in the footer row, not the header");
-  // Still here: Premium (twice: the phone slot and the lg row), theme, market, account, cart, the watchlist once used.
-  assert.match(nav, /<PremiumMenu className="hidden shrink-0 min-\[350px\]:block lg:hidden" \/>/, "the phone slot is the same drop-down (owner, 2026-12-25)");
-  assert.match(nav, /<PremiumMenu className="max-lg:hidden/, "the lg row: the Premium drop-down (owner, 2026-12-25)");
+  // Still here: Premium (once, at every width), theme, market, account, cart, the watchlist once used.
+  assert.match(nav, /<PremiumMenu fit className="shrink-0" \/>/);
   assert.match(nav, /<ThemeToggle className="hidden lg:grid" \/>/);
   assert.match(nav, /<CountrySwitcher /);
   assert.match(nav, /<NavUser \/>/);
-  assert.equal((nav.match(/<CartHeaderLink\b/g) ?? []).length, 2, "beside the search on a phone, in the row from sm");
+  assert.equal((nav.match(/<CartHeaderLink\b/g) ?? []).length, 1, "in the row from sm; a phone has it in the bar at the foot of the screen");
   assert.match(nav, /<HeaderWatchButton className="hidden sm:inline-flex" onlyWhenWatching \/>/);
 });
 

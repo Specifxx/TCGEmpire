@@ -7,6 +7,7 @@ import { PremiumMenuList } from "./plans/PremiumMenu";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMegaMenu } from "./MegaMenuProvider";
+import { useMe } from "@/lib/use-me";
 import { NAV_GROUPS, inSeason, type NavGroupLink } from "./nav-groups";
 import { searchNav } from "./nav-search";
 import { cardHref } from "@/lib/card-url";
@@ -77,6 +78,7 @@ function FeatureLink({ l, pathname, onClick }: { l: NavGroupLink; pathname: stri
 // single accent (brand green). Fully prefers-reduced-motion safe.
 export function CinematicNavMenu() {
   const { open, setOpen } = useMegaMenu();
+  const { user, loaded } = useMe();
   const pathname = usePathname();
   const dialogRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -418,6 +420,12 @@ export function CinematicNavMenu() {
                   shows from sm up (ThemeToggle.tsx). Below lg only: from lg the
                   header's own icon is visible, and two switches in view at
                   once would be one too many. */}
+              {/* Phones: the one-row header shows a new visitor "Sign up" (2026-12-26); someone with an account finds the word they look for here. */}
+              {loaded && !user && (
+                <Link href="/login?src=navbar" rel="nofollow" onClick={close} className="mt-3 flex min-h-11 items-center justify-center rounded-lg border border-ink-700 bg-ink-850 text-sm font-semibold text-slate-100 sm:hidden">
+                  Log in
+                </Link>
+              )}
               <div className="mt-3 lg:hidden">
                 <ThemeToggle variant="row" />
               </div>

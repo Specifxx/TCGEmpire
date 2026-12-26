@@ -1011,7 +1011,7 @@ longer lands on its entry.
   content column is 1200px, centred. `tests/one-navigation.test.ts`. [2026-11-13](../DECISIONS.md#L23574)
 - **Menu order (2026-11-09; the rail had the same order until 2026-11-13):** Prices leads with the singles dimensions (set, domain, champion, type and rarity), then sealed, then market; seasonal sale pages live in Deals & value; no one-link groups. [2026-11-09](../DECISIONS.md)
 - **Header (2026-11-13):** one row: brand (the word from xl), "Database" (→ `/browse`, every width), the ONE card search
-  (inline from lg, its own row below), the three menus from 1440px (the plain Sealed link from lg to 1439px), Pricing,
+  (inline from lg; below it a button that lays the box over the row, owner 2026-12-26: never a second row), the three menus from 1440px (the plain Sealed link from lg to 1439px), Pricing,
   theme (from lg), market, account, cart, and the menu button last. Blog, Tools and the Discord icon left the row (menu
   and footer row); the watchlist heart shows only once a card is watched. [2026-11-13](../DECISIONS.md#L23574),
   [2026-09-21](../DECISIONS.md#L9368), [2026-09-23](../DECISIONS.md#L11201)

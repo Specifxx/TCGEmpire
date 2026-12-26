@@ -34,8 +34,8 @@ import { useMegaMenu } from "./MegaMenuProvider";
  *
  * ── WHAT IT HAD TO ABSORB ───────────────────────────────────────────────────
  * The deleted bar carried five targets: Home, Search, Watch, Binder, Menu. Home
- * is the logo immediately to the left of this button; Search is the full-width
- * box on the header's second row plus the Database link; Watch and Binder are
+ * is the logo immediately to the left of this button; Search is the header's
+ * search button plus the Database link; Watch and Binder are
  * both in the overlay this opens (nav-groups.ts), one tap further than before.
  * Nothing became unreachable.
  *
@@ -57,7 +57,7 @@ export function HeaderMenuButton({ className = "" }: { className?: string }) {
       title="Menu: every page"
       aria-expanded={open}
       aria-haspopup="dialog"
-      className={`tap-icon rounded-lg text-slate-200 transition-colors hover:bg-ink-800 hover:text-white ${className}`}
+      className={`tap-icon max-sm:!w-11 rounded-lg text-slate-200 transition-colors hover:bg-ink-800 hover:text-white ${className}`}
     >
       <NavIcon name="menu" className="h-5 w-5" />
     </button>
