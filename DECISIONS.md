@@ -30682,6 +30682,25 @@ against the lowest of 27 to 30 November. A gap of 40% or more is left out as one
 weekend, so the guide gives the prices either side of it and says why. The shops' sale terms were read on their own pages on 25 December and
 carry that date. The two pages link to each other.
 
+## 2026-12-26: Leaked Legacy Legends get one labelled page, and stay out of the reveal log
+
+Owner: "All the legends for riftbound legacy have been leaked so we need to research it and make a blog post with real images and get it
+indexed". `/guides/riftbound-legacy-legends` (`lib/content/legacy-legends-article.ts`) is the Legends page planned since 9 December.
+
+- **Not all twelve leaked.** Photos of store display cards show five (Karma, Vladimir, Illaoi, Heimerdinger, Tryndamere); Riot has shown two
+  (Lux, Singed); Ashe and Garen are names only and three are unnamed. The page says so.
+- **Leaks live on that page only.** The reveal log, the catalogue, the galleries, the feed and `LEGACY_LEGENDS_CONFIRMED` still take a card only
+  when Riot or a partner shows it. Each photo's caption says "leaked, not confirmed by Riot" and names the video it was seen in. A card
+  drawn by a fan from the photos (a mock-up) is never used.
+- **The missing three as Chaos Legends is our inference**, from the order of domain pairs in Origins, Spiritforged and Unleashed, and is labelled as ours.
+- When Riot shows a Legend: put the official picture and wording on the page and change its row's status.
+
+## 2026-12-26: No star rating on the home page (owner)
+
+Bill: "I think we can get rid of our rating from our website homepages - i think its pointless for now. 39 is too few and a rating
+under 4.5 isnt particularly good". The home page no longer shows the score or the reviews beside it. Visitors can still rate the site
+from the footer, and the scores keep being collected, so the block can come back when the number helps. The hero's rating line and the region homes' reviews are gone; the Premium page keeps its rating and reviews.
+
 ## 2026-12-26: The ban list guide answers "when is the next ban?"
 
 Riot said in its November announcement that from 2027 bans are announced on the Friday two weeks before each Continental and the Friday
@@ -30697,3 +30716,15 @@ feedback in full into a public job log. It now prints only each open row's id, d
 are read in the "[RiftCompare inbox]" email the row sent, or on /admin/messages. A bare star rating has no words to act on and already counts in the
 site's score, so it is no longer listed as open, in the audit or in the admin count (28 of them had piled up since 3 November). OP Compare's audit
 follows the same rule.
+
+## 2026-12-26: The Premium email shows every plan, and one batch of 100 goes out
+
+Owner: "lets update our premium email to include more features and send a batch of 100 to the most recent users". Marketing mail has been off since 22 December.
+
+- **One batch, held by code.** `MARKETING_ALLOWED` lets only `premium-offer` through, and `PREMIUM_OFFER_CAP` (100) counts every account that got this campaign, so no
+  second batch, admin button or re-send can go past it. The newest accounts go first; paying members, admins and anyone who opted out never get it. An account the
+  November email reached can get this one. A larger number needs the owner's own yes.
+- **Opt-outs fail closed.** A failed read of the opt-out table used to count as "nobody opted out". It now stops the run.
+- **The email.** The nine Gold tools with the site's own names and lines, eight Silver features, three live deals, Silver and Gold prices with their checkout links, one
+  line for stores (Diamond), the 30-day guarantee, and Silver's rise on 1 January as one plain sentence that disappears that day. The look is the Premium pages' own
+  night-sky gradient. Pop-ups are not mentioned: they are off for everyone.

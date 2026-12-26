@@ -4,9 +4,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { brevoPayload, buildPremiumOfferEmail, feedbackStarLinks, premiumEmailFeedbackUrl, premiumEmailToolLinks, premiumOfferSubject, priceDropLinks, PRICE_DROP_CAMPAIGN, PRICE_DROP_SRC, type PremiumEmailDeal, type PremiumOfferEmailOpts } from "../src/lib/email";
+import { brevoPayload, buildPremiumOfferEmail, feedbackStarLinks, premiumEmailFeedbackUrl, premiumEmailGoldTools, premiumEmailToolLinks, premiumOfferSubject, priceDropLinks, PRICE_DROP_CAMPAIGN, PRICE_DROP_SRC, type PremiumEmailDeal, type PremiumOfferEmailOpts } from "../src/lib/email";
 import {
   DEFAULT_BATCH,
+  PREMIUM_OFFER_CAP,
   announcementUnsubUrls,
   premiumOfferArm,
   premiumOfferArmRead,
@@ -23,9 +24,10 @@ import {
   annualSavingPct,
   premiumEffectiveMonthly,
 } from "../src/lib/site";
+import { premiumPriceIncreaseAnnounced } from "../src/lib/site";
+import { DIAMOND_PRICE, GOLD_PRICE, GOLD_TOOLS, usd } from "../src/lib/plans";
 import { isPremiumClickSource, isPremiumSurface } from "../src/lib/premium-surface";
 import { parseStartSrc } from "../src/lib/premium-start";
-import { PLUS_TARGET_ALERT_LIMIT } from "../src/lib/alert-limits";
 
 const ROOT = process.cwd();
 const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
@@ -179,6 +181,31 @@ test("a live run refuses without a configured provider, and the default batch st
   assert.equal(run.remaining, 10);
 });
 
+test("one batch only (Bill, 2026-12-26): newest first, never past PREMIUM_OFFER_CAP in all, a re-send included", async () => {
+  assert.equal(PREMIUM_OFFER_CAP, 100);
+  const many = Array.from({ length: 150 }, (_, i) => user(`u${i}`, i < 5 ? { priceDropEmailSentAt: new Date("2026-11-22T06:00:00Z") } : {}));
+  const f = fakeDeps(many, new Set(["u3@example.com"]));
+  const dry = await runPremiumOfferBlast({ dryRun: true, limit: 100 }, f.deps);
+  assert.equal(dry.room, 100, "November's stamps belong to the last email and take no room");
+  const first = await runPremiumOfferBlast({ dryRun: false, limit: 300 }, f.deps);
+  assert.equal(first.sent, 100);
+  assert.equal(first.room, 0);
+  assert.deepEqual(f.sent.map((s) => s.to), many.filter((u) => u.id !== "u3").slice(0, 100).map((u) => u.email), "the newest 100 who can be emailed");
+  for (const again of [{ limit: 100 }, { userIds: ["u149"] }, { userIds: ["u0"], resend: true }]) {
+    assert.equal((await runPremiumOfferBlast({ dryRun: false, ...again }, f.deps)).sent, 0);
+  }
+  assert.equal(f.sent.length, 100);
+});
+
+test("opt-outs that cannot be read stop the run: nobody is emailed", async () => {
+  const f = fakeDeps(ROWS);
+  await assert.rejects(runPremiumOfferBlast({ dryRun: false }, { ...f.deps, loadOptedOut: async () => { throw new Error("db down"); } }));
+  assert.equal(f.sent.length, 0);
+  const lib = read("src/lib/premium-offer.ts");
+  const at = lib.indexOf("loadOptedOut: async () =>");
+  assert.doesNotMatch(lib.slice(at, lib.indexOf("optOutToken:", at)), /\.catch\(/);
+});
+
 // ── The email ────────────────────────────────────────────────────────────────
 
 const email = buildPremiumOfferEmail({
@@ -192,7 +219,7 @@ test("the prices are the site's own constants (2026-11-05: $4.99, $3.33 billed y
   assert.equal(premiumEffectiveMonthly("plus"), "$2.00");
   assert.equal(annualSavingPct("premium"), 33, "$39.99 against 12 × $4.99");
   assert.equal(annualSavingPct("plus"), 33);
-  assert.equal(premiumOfferSubject(), "Riftbound cards under market today, and what Premium unlocks");
+  assert.equal(premiumOfferSubject(), "9 new Riftbound price tools in Premium");
   assert.equal(email.subject, premiumOfferSubject());
   for (const body of [email.html, email.text]) {
     for (const amount of [PREMIUM_PRICE_AMOUNT, PREMIUM_ANNUAL_AMOUNT]) {
@@ -215,7 +242,7 @@ test("the prices are the site's own constants (2026-11-05: $4.99, $3.33 billed y
 
 test("a yearly plan's per-month figure never appears without 'billed yearly'", () => {
   for (const body of [email.html, email.text]) {
-    for (const eff of [premiumEffectiveMonthly("premium"), premiumEffectiveMonthly("plus"), "$1.99"]) {
+    for (const eff of [premiumEffectiveMonthly("premium"), premiumEffectiveMonthly("gold"), premiumEffectiveMonthly("plus"), "$1.99"]) {
       let at = body.indexOf(eff);
       while (at >= 0) {
         assert.equal(body.slice(at, at + eff.length + "/mo billed yearly".length), `${eff}/mo billed yearly`, `${eff} must be followed by "/mo billed yearly"`);
@@ -237,6 +264,8 @@ test("the Premium subscribe links through /premium/start with tier, plan, src an
   const expect = [
     [links.premiumAnnual, "premium", "annual"],
     [links.premiumMonthly, "premium", "monthly"],
+    [links.goldAnnual, "gold", "annual"],
+    [links.goldMonthly, "gold", "monthly"],
   ] as const;
   for (const [url, tier, plan] of expect) {
     const u = new URL(url);
@@ -244,7 +273,7 @@ test("the Premium subscribe links through /premium/start with tier, plan, src an
     assert.equal(u.searchParams.get("tier"), tier);
     assert.equal(u.searchParams.get("plan"), plan);
     assert.equal(u.searchParams.get("src"), "price-drop-email");
-    assert.equal(u.searchParams.get("utm_campaign"), "premium-showcase-2026-11");
+    assert.equal(u.searchParams.get("utm_campaign"), "premium-plans-2026-12");
     assert.equal(u.searchParams.get("utm_source"), "email");
     assert.ok(email.html.includes(url), `the html carries ${tier} ${plan}`);
     assert.ok(email.text.includes(url), `the text part carries ${tier} ${plan}`);
@@ -254,7 +283,7 @@ test("the Premium subscribe links through /premium/start with tier, plan, src an
   assert.equal(compare.searchParams.get("src"), "price-drop-email");
   assert.ok(email.html.includes(links.compare));
   assert.equal(PRICE_DROP_SRC, "price-drop-email");
-  assert.equal(PRICE_DROP_CAMPAIGN, "premium-showcase-2026-11");
+  assert.equal(PRICE_DROP_CAMPAIGN, "premium-plans-2026-12");
 });
 
 test("the attribution source is valid end to end: click allow-list, start step, launcher, /premium beacon", () => {
@@ -271,17 +300,21 @@ test("the attribution source is valid end to end: click allow-list, start step, 
   assert.match(start, /const selfQuery = new URLSearchParams\(\{ tier, plan, src \}\);/);
 });
 
-test("each tier's one-line summary matches the current lineup", () => {
+test("it sells Silver and Gold with all nine Gold tools, and mentions Diamond for stores (owner, 2026-12-25 and 26)", () => {
+  const gold = GOLD_TOOLS.filter((t) => t.tier === "gold");
+  assert.equal(gold.length, 9);
   for (const body of [email.html, email.text]) {
-    assert.doesNotMatch(body, /No ads on any page/, "Premium keeps the ads (owner, 2026-12-01)");
-    assert.ok(!body.includes(`target-price alerts on up to ${PLUS_TARGET_ALERT_LIMIT} cards`), "Plus's capped line is not sold");
+    for (const t of gold) assert.ok(body.includes(t.name) && body.includes(t.line), t.name);
+    for (const t of premiumEmailGoldTools()) assert.ok(body.includes(t.url), t.url);
+    for (const p of [GOLD_PRICE.month, GOLD_PRICE.year, DIAMOND_PRICE.month]) assert.ok(body.includes(usd(p)), usd(p));
     assert.match(body, /only my cards/);
-    assert.match(body, /full Rising Cards list/);
-    assert.match(body, /unlimited target-price alerts and sealed watches/);
-    assert.doesNotMatch(body, /Everything in Plus/, "Premium is described on its own while Plus is off sale");
-    assert.match(body, /Best Basket's store-by-store plan and Buy this list/);
+    assert.match(body, /Best Basket/);
+    assert.match(body, /Market Insights/);
     assert.match(body, /Demand Finder/);
     assert.match(body, /cancel from your account page/i);
+    assert.match(body, /30-day money-back guarantee on your first monthly or yearly payment/);
+    assert.doesNotMatch(body, /No ads on any page|No pop-up ads/, "Premium keeps the ads (owner, 2026-12-01)");
+    assert.equal(/goes up to \$5\.99 a month or \$49\.99 a year for new members on 1 January 2027/.test(body), premiumPriceIncreaseAnnounced(), "the rise is said while it is still ahead, and never after");
   }
 });
 
@@ -331,7 +364,7 @@ test("the Deal Finder snippet: real rows only, escaped, linked to our card pages
   assert.doesNotMatch(withDeals.html, /<Loose Cannon>/);
   assert.match(withDeals.html, /50% below/);
   assert.match(withDeals.text, /\$10\.00 at Store A, 50% below TCGplayer market \$20\.00/);
-  assert.match(withDeals.preheader, /Jinx <Loose Cannon> is 50% below market/);
+  assert.match(withDeals.preheader, /^Movers Board, Momentum Score, Steady Climbers and 6 more/);
   // Every LINK is ours; the card image is the only other host.
   const hrefs = [...withDeals.html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
   for (const h of hrefs) assert.equal(new URL(h).hostname, "riftcompare.com", h);
@@ -411,6 +444,7 @@ test("the cron route fails CLOSED, defaults to a dry run, needs no deadline and 
   assert.match(src, /if \(!secret\) return false;/);
   assert.match(src, /const dryRun = p\.get\("dry"\) !== "0";/);
   assert.doesNotMatch(src, /p\.get\("until"\)/);
+  assert.match(src, /sendPremiumOfferTest\(CONTACT_EMAIL, via\)/, "a test copy goes to our own inbox, never an address from the request");
   assert.match(src, /Math\.min\(limitRaw, 300\)/);
 });
 
@@ -455,7 +489,7 @@ const e1Deals: PremiumEmailDeal[] = [
 ];
 
 test("E1: arm B leads with the batch's real biggest gap; A and a deal-less B keep the original subject", () => {
-  const a = "Riftbound cards under market today, and what Premium unlocks";
+  const a = "9 new Riftbound price tools in Premium";
   assert.equal(premiumOfferSubject("a", e1Deals), a);
   assert.equal(premiumOfferSubject("b", e1Deals), "Ahri, Alluring is 38% under TCGplayer market today");
   assert.equal(premiumOfferSubject("b", []), a);

@@ -1571,6 +1571,20 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
       "alt": "Tryndamere, Wrathful (Legacy) card"
     }
   ],
+  "riftbound-legacy-legends": [
+    {
+      "src": "/legacy-legends/vladimir-crimson-reaper-leaked.jpg",
+      "alt": "Vladimir, Crimson Reaper (Legacy): leaked photo of a store display card"
+    },
+    {
+      "src": "/legacy-legends/karma-enlightened-one-leaked.jpg",
+      "alt": "Karma, Enlightened One (Legacy): leaked photo of a store display card"
+    },
+    {
+      "src": "/legacy-legends/illaoi-kraken-priestess-leaked.jpg",
+      "alt": "Illaoi, Kraken Priestess (Legacy): leaked photo of a store display card"
+    }
+  ],
   "riftbound-legacy-booster-box-vs-vault-bundle": [
     {
       "src": "https://cdn.shopify.com/s/files/1/0263/9009/files/lol_riftbound-s6-render-vault-front.jpg?v=1797214040&width=1000",

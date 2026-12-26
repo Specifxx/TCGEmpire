@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-25T16:19:43.446Z",
+ "generatedAt": "2026-12-26T00:50:45.457Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -586,6 +586,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
+   "title": "Riftbound Unleashed Champion Deck (Vex)",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Unleashed%20Champion%20Deck%20(Vex)",
+   "cents": 1999,
+   "currency": "USD",
+   "store": "JWW Sports Cards & Gaming",
+   "image": "https://cdn.shopify.com/s/files/1/0711/3811/5887/files/678155_in_1000x1000_dbeb2b99-ae06-4969-91cc-0f14f9915107.jpg?v=1776089236",
+   "refCents": 3100,
+   "refLabel": "median store price",
+   "savingPct": 36
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
    "title": "Riftbound Radiance Booster Pack",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Booster%20Pack",
    "cents": 395,
@@ -593,20 +607,6 @@
    "store": "Galactic Toys & Collectibles",
    "image": "https://cdn.shopify.com/s/files/1/0878/5254/files/810155276195_1.jpg?v=1793072711",
    "refCents": 599,
-   "refLabel": "median store price",
-   "savingPct": 34
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Riftbound Unleashed Champion Deck (Vex)",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Unleashed%20Champion%20Deck%20(Vex)",
-   "cents": 1999,
-   "currency": "USD",
-   "store": "JWW Sports Cards & Gaming",
-   "image": "https://cdn.shopify.com/s/files/1/0711/3811/5887/files/678155_in_1000x1000_dbeb2b99-ae06-4969-91cc-0f14f9915107.jpg?v=1776089236",
-   "refCents": 3050,
    "refLabel": "median store price",
    "savingPct": 34
   }

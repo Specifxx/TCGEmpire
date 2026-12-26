@@ -111,7 +111,7 @@ export const SET_GUIDES: Readonly<Record<string, readonly GuideRef[]>> = {
   // Coming soon since 2026-10-25: the three Legacy posts already published.
   LGC: [
     { slug: "riftbound-legacy-spoilers-set-6", reason: "What Riot has shown of Legacy so far: its Legends, regions and release dates" },
-    { slug: "riftbound-legacy-mechanics-explained", reason: "What the first Legacy cards do: United, Repeat on a Legend, +1 counters and gear that fights" },
+    { slug: "riftbound-legacy-legends", reason: "The twelve Legacy Legends: two official, five leaked with photos, and what the numbers say about the rest" },
     { slug: "riftbound-legacy-booster-box-vs-vault-bundle", reason: "Legacy box, Vault Bundle or Champion Deck: price per pack and which one suits you" },
   ],
   // Coming soon since 2026-11-05: nothing written about The Reckoning yet beyond

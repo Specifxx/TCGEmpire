@@ -28,7 +28,7 @@
       "CA": 119999,
       "EU": 71400,
       "UK": 71999,
-      "US": 81350
+      "US": 81300
     },
     "LGC|Booster Pack": {
       "AU": 999,
@@ -111,13 +111,13 @@
       "EU": 14990,
       "SG": 20000,
       "UK": 15000,
-      "US": 12499
+      "US": 12999
     },
     "OGN|Booster Case": {
       "AU": 258000,
       "CA": 119999,
       "EU": 58500,
-      "US": 89999
+      "US": 92399
     },
     "OGN|Booster Pack": {
       "AU": 1900,
@@ -212,7 +212,7 @@
       "EU": 3195,
       "SG": 4155,
       "UK": 2399,
-      "US": 3446
+      "US": 3999
     },
     "OGS|Proving Grounds Case": {
       "US": 24999
@@ -249,7 +249,7 @@
       "US": 2795
     },
     "RAD|Bundle Case": {
-      "US": 37999
+      "US": 39109
     },
     "RAD|Champion Deck": {
       "EU": 2990
@@ -727,7 +727,7 @@
     },
     "riftboundxkdacouturecollectionsealedprom": {
       "CA": 34999,
-      "US": 22500
+      "US": 23199
     },
     "riftboundxt12025worldchampionplayerbundl": {
       "US": 17999
