@@ -1,0 +1,53 @@
+# One-off (2026-12-26, owner's yes): read the public pages where the Legacy Legends were posted, once, then delete this file.
+# No sign-in. A site that refuses (401, 403, 429) is not asked again.
+name: One-off Legacy legends read
+on:
+  push:
+    branches: ["claude/project-thread-1j9k3b"]
+    paths: [".github/workflows/oneoff-legacy-legends-read.yml"]
+permissions:
+  contents: read
+jobs:
+  read:
+    if: github.event.deleted != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - run: npm init -y >/dev/null && npm i playwright@1.56 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+      - run: |
+          cat > r.cjs <<'J'
+          const {chromium}=require('playwright');
+          const urls=[
+           'https://www.reddit.com/r/riftboundtcg/search/?q=legacy+legends&sort=new',
+           'https://www.reddit.com/r/riftboundtcg/search/?q=leak&sort=new',
+           'https://www.reddit.com/r/riftboundtcg/new/',
+           'https://riftbound.gg/',
+           'https://riftbound.gg/spoilers/',
+           'https://riftbound.zone/en/riftbound-legacy-legend-domains-proving-grounds-2/',
+           'https://riftbound.zone/en/spoilers/',
+           'https://riftbound.org/previews/lgc-legacy',
+           'https://riftbound.org/news',
+           'https://riftwatch.gg/sets/lgc/',
+           'https://riftwatch.gg/news/',
+           'https://riftbound.news/',
+           'https://bsky.app/search?q=riftbound%20legacy%20legends',
+           'https://www.youtube.com/results?search_query=riftbound+legacy+legends+leaked&sp=CAI%253D'];
+          const refused=new Set(), seen=new Set(urls);
+          (async()=>{const b=await chromium.launch();let extra=0;
+           for(let i=0;i<urls.length;i++){const u=urls[i],h=new URL(u).host;
+             if(refused.has(h)){console.log('===== SKIP',u);continue}
+             const p=await b.newPage();try{
+             const r=await p.goto(u,{timeout:45000,waitUntil:'domcontentloaded'});
+             const st=r?r.status():0;if([401,403,429].includes(st))refused.add(h);
+             await p.waitForTimeout(6000);
+             const t=await p.evaluate(()=>document.body.innerText);
+             const im=await p.evaluate(()=>[...document.images].map(i=>(i.currentSrc||i.src)+' | '+(i.alt||'')).filter(s=>/legac|lgc|redd\.it|leak|legend/i.test(s)).slice(0,60));
+             const ln=await p.evaluate(()=>[...document.querySelectorAll('a[href]')].map(a=>a.href+' | '+(a.innerText||a.getAttribute('aria-label')||'').trim().replace(/\s+/g,' ').slice(0,140)).filter(s=>/leak|legacy.*legend|legend.*legacy|all.*legends/i.test(s)));
+             const links=[...new Set(ln)].slice(0,40);
+             console.log('=====',u,st,'\n'+t.slice(0,12000)+'\nIMGS\n'+im.join('\n')+'\nLINKS\n'+links.join('\n'));
+             for(const l of links){const x=l.split(' | ')[0].split('#')[0];
+               if(extra<25&&!seen.has(x)&&/reddit\.com\/r\/riftboundtcg\/comments|riftbound\.(gg|zone|org|news)\/|riftwatch\.gg\//.test(x)){seen.add(x);urls.push(x);extra++}}
+           }catch(e){console.log('=====',u,'ERR',String(e).slice(0,200))}await p.close()}
+           await b.close()})();
+          J
+          node r.cjs
