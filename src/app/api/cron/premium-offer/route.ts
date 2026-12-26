@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { runPremiumOfferBlast, type PremiumOfferProvider } from "@/lib/premium-offer";
+import { runPremiumOfferBlast, sendPremiumOfferTest, type PremiumOfferProvider } from "@/lib/premium-offer";
+import { CONTACT_EMAIL } from "@/lib/site";
 import { liveRoute } from "@/lib/public-data/live-route";
 
 // The one-off PRICE-DROP announcement (2026-09-27) to every account not
@@ -38,6 +39,12 @@ async function handle(req: Request) {
   // Never more than a day of Brevo's free tier in one call.
   const limit = Number.isFinite(limitRaw) && limitRaw > 0 ? Math.min(limitRaw, 300) : undefined;
   const via: PremiumOfferProvider = p.get("via") === "resend" ? "resend" : "brevo";
+
+  // One copy to the site's own inbox, never an address from the request: no stamp, no opt-out row, takes no room.
+  if (p.get("test") === "1") {
+    const r = await sendPremiumOfferTest(CONTACT_EMAIL, via);
+    return NextResponse.json({ ...r, test: true }, { status: r.ok ? 200 : 400 });
+  }
 
   const result = await runPremiumOfferBlast({ dryRun, limit, via });
   return NextResponse.json(result, { status: result.ok ? 200 : 400 });
