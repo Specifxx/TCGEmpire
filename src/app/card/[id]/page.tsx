@@ -14,7 +14,7 @@ import { prisma } from "@/lib/db";
 import { Prisma } from "@prisma/client";
 import { CardImage } from "@/components/CardImage";
 import { DomainBadge, RarityBadge, VariantBadge, OvernumberedBadge, PromoBadge, SignatureBadge, CrystalRoseBadge } from "@/components/Badge";
-import { displayRarity, isUltimate, isOvernumbered, isSignature, isCrystalRose, normaliseCondition, isFallbackRetailer } from "@/lib/constants";
+import { domainInfo, displayRarity, isUltimate, isOvernumbered, isSignature, isCrystalRose, normaliseCondition, isFallbackRetailer } from "@/lib/constants";
 import { PriceWatchButton } from "@/components/PriceWatchButton";
 import { BuyFollowUp } from "@/components/BuyFollowUp";
 import { PriceDropAlertCta } from "@/components/PriceDropAlertCta";
@@ -1066,7 +1066,7 @@ export default async function CardPage({ params }: { params: { id: string } }) {
           {/* Phones (owner, 2026-12-10: ads "should appear without having to scroll"): the compact TCGplayer strip sits in the empty
               space beside the small card art, so it is on the first screen without pushing the price down. md:block undoes it. */}
           <div className="flex items-start gap-3 md:block">
-            <div className="card-surface mx-auto w-[104px] max-w-[104px] shrink-0 p-2 sm:w-[220px] sm:max-w-[220px] sm:p-4 md:w-auto lg:max-w-[160px] xl:max-w-[320px]">
+            <div className="pp-art card-surface mx-auto w-[124px] max-w-[124px] shrink-0 p-0 sm:w-[220px] sm:max-w-[220px] md:w-auto lg:max-w-[160px] xl:max-w-[320px]" style={{ "--dc": domainInfo(card.domain).color } as React.CSSProperties}>
               <CardImage card={card} full priority className="aspect-[5/7] w-full" />
             </div>
             <InlineAds at="top" pageType="card_detail" className="min-w-0 flex-1" />
@@ -1077,7 +1077,7 @@ export default async function CardPage({ params }: { params: { id: string } }) {
         <div className="min-w-0">
           {/* p-4 on phones (was a flat p-5) — one more small contributor to the
               same above-the-fold budget as the smaller image above. */}
-          <div className="card-surface p-4 sm:p-5">
+          <div className="pp-info">
             <div className="flex flex-wrap items-center gap-2">
               <DomainBadge domain={card.domain} href={`/domains/${domainSlug(card.domain)}`} />
               <RarityBadge rarity={displayRarity(card)} />
@@ -1431,7 +1431,7 @@ export default async function CardPage({ params }: { params: { id: string } }) {
               column, so an AdSense reviewer (or a reader) hits real, original
               writing well before any affiliate content. See docs/adsense-
               remediation.md § Phase 8. */}
-          <section id="about-card" className="card-surface mt-6 scroll-mt-header p-5">
+          <section id="about-card" className="pp-read scroll-mt-header">
             <h2 className="font-bold text-white">About {card.name}</h2>
             {/* max-w-3xl (2026-09-23): a measure cap, left-aligned, so the
                 card-surface still fills its row. At 1920 the paragraphs ran
@@ -1490,7 +1490,7 @@ export default async function CardPage({ params }: { params: { id: string } }) {
             </div>
           </section>
 
-          <section id="card-faq" className="card-surface mt-6 scroll-mt-header p-5">
+          <section id="card-faq" className="pp-read scroll-mt-header">
             <h2 className="font-bold text-white">Frequently asked questions</h2>
             <dl className="mt-3 space-y-4">
               {faqs.map((f) => (
@@ -1547,7 +1547,7 @@ export default async function CardPage({ params }: { params: { id: string } }) {
               Signature, Overnumbered, Crystal Rose, Promo) already exist in the badge
               row and the About prose above; this just gives them one crawlable,
               explicitly-headed answer for "is this printing rare/special" queries. */}
-          <section id="card-details" className="card-surface mt-6 scroll-mt-header p-5">
+          <section id="card-details" className="pp-read scroll-mt-header">
             <h2 className="font-bold text-white">Card details</h2>
             {/* WHAT THIS CARD IS, as data rather than as prose.
                 This list used to carry four cells — Rarity, Printing, Set and a
@@ -1624,7 +1624,7 @@ export default async function CardPage({ params }: { params: { id: string } }) {
               site (~1,400 renders), so it's also the highest-leverage place to
               route a reader toward the tools rather than dead-ending on one
               card's price. */}
-          <section className="card-surface mt-6 p-5">
+          <section className="pp-read">
             <h2 className="font-bold text-white">Do more with this price</h2>
             <div className="mt-3 flex flex-wrap gap-2">
               <Link href="/deck" className="chip border border-ink-700 hover:border-brand-500 hover:bg-ink-800">
@@ -1654,7 +1654,7 @@ export default async function CardPage({ params }: { params: { id: string } }) {
               shortest path a reader — or a reviewer — has to something a person
               actually wrote, and it's chosen from this card's own attributes
               rather than being the same three links on all 1,400 pages. */}
-          <RelatedGuides guides={relatedGuides} />
+          <RelatedGuides guides={relatedGuides} className="pp-read" />
 
           {/* ── AFFILIATE BLOCK — deliberately LAST of the in-column sections ──
               eBay carries this card in every market and pays a commission, so it

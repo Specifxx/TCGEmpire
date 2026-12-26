@@ -64,8 +64,8 @@ export function SealedProductView({
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)]">
       {/* flex-wrap, and the alert form on a row of its own (2026-11-14): beside the 112px photo on a phone the form had
           a 190px column, its label ran to four lines and its field read "you@e". From lg the card is one column as before. */}
-      <div data-sealed-price="" className="card-surface flex flex-wrap gap-4 p-4 lg:flex-col lg:flex-nowrap">
-        <div className="grid aspect-square w-28 shrink-0 self-start place-items-center sm:w-40 lg:w-full overflow-hidden rounded-lg border border-ink-800 bg-ink-950 p-3">
+      <div data-sealed-price="" className="flex flex-wrap gap-4 lg:sticky lg:top-36 lg:flex-col lg:flex-nowrap lg:self-start xl:top-20">
+        <div className="pp-plate grid aspect-square w-32 shrink-0 self-start place-items-center overflow-hidden p-3 sm:w-40 lg:w-full">
           {group.imageUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={group.imageUrl} alt={sealedImageAlt(group.name)} className="max-h-full max-w-full object-contain" />
@@ -73,11 +73,11 @@ export function SealedProductView({
             <span className="px-2 text-center text-sm font-bold text-slate-600">{group.productType}</span>
           )}
         </div>
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 lg:flex-none">
           {lowest != null ? (
             <>
               <div className="text-xs uppercase tracking-wide text-slate-500">Cheapest price in {COUNTRIES[shownMarket].place}</div>
-              <div className="num text-3xl font-extrabold text-accent">{fmt(lowest)}</div>
+              <div className="pp-price num font-extrabold text-accent">{fmt(lowest)}</div>
             </>
           ) : (
             <div className="text-lg font-extrabold text-down">Currently unavailable</div>
@@ -99,7 +99,7 @@ export function SealedProductView({
               {group.atMsrp ? (
                 <span className="chip bg-emerald-500/15 font-semibold text-emerald-400">✓ In stock at MSRP ({fmt(group.msrpCents)})</span>
               ) : group.overMsrpPct != null && group.overMsrpPct > 0 ? (
-                <span className="chip bg-red-500/15 font-semibold text-red-400">
+                <span className="chip bg-amber-500/15 font-semibold text-amber-300">
                   {Math.round(group.overMsrpPct)}% over MSRP ({fmt(group.msrpCents)})
                 </span>
               ) : null}

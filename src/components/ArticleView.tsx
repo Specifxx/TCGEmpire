@@ -523,7 +523,7 @@ export async function ArticleView({ article }: { article: Article }) {
         ))}
       </div>
 
-      <h1 className="text-3xl font-extrabold leading-tight text-white">{heading}</h1>
+      <h1 className="pp-title text-white">{heading}</h1>
       <div className="mt-3 text-sm text-slate-500">
         {/* The byline links to a real author page with a real bio, and to the
             editorial policy. Anonymous long-form content at scale is one of the
@@ -574,7 +574,7 @@ export async function ArticleView({ article }: { article: Article }) {
           card photo is shown whole, letterboxed, rather than cropped or stretched
           to banner-tall. */}
       {!revealsLead && article.hero && (
-        <div className="mt-5 overflow-hidden rounded-xl border border-ink-700 bg-ink-900">
+        <div className="guide-photo mt-5">
           <Picture
             src={article.hero.src}
             alt={article.hero.alt}
@@ -582,7 +582,7 @@ export async function ArticleView({ article }: { article: Article }) {
             sizes="(max-width: 768px) 100vw, 768px"
             width={744}
             height={1039}
-            className="h-auto max-h-[480px] w-full object-contain"
+            className="h-auto w-full object-contain"
           />
         </div>
       )}
