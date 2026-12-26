@@ -27,7 +27,6 @@ import { PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS } from "@/lib/trial-config"
 import { COUNTRIES } from "@/lib/country";
 import { homeMetadata } from "@/lib/home-metadata";
 import { webPage, faqPage, webApplication } from "@/lib/jsonld";
-import { getSiteRating } from "@/lib/site-rating";
 import { rankItems, type RankFacts } from "@/lib/home-rank";
 import { HOME_DEMAND } from "@/lib/home-demand";
 import type { CardTileData } from "@/components/CardTile";
@@ -330,8 +329,6 @@ export default async function HomePage() {
   // are ordered by what visitors did with each card (page views and buy clicks, data/demand.json) times what a click can earn
   // (stores in stock, price), and the first 12 shown; the hero's six trending cards are the head of that list.
   const popularCards = rankItems(popularPool, cardFacts, HOME_DEMAND).slice(0, 12);
-  // One memoised aggregate; null (hidden) until 100 real ratings exist.
-  const rating = await getSiteRating();
   // The US buy-row A/B (lib/us-row.ts): its product, read from the self-caching US sealed groups.
   const usRowPick = await getUsRowPick();
   // The box-first home A/B (hb1, lib/home-box-boot.ts): every market's shelf, from the self-caching sealed groups.
@@ -370,7 +367,6 @@ export default async function HomePage() {
         trendingCards={popularCards}
         freshness={freshness}
         freshnessAt={freshnessAt}
-        rating={rating}
         answer={await getHomeBoxLine(country)}
       />
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/home/FlagshipSisters.tsx). */}
@@ -440,7 +436,6 @@ export default async function HomePage() {
           HomeSections, so a visitor who picks a market in the hero toggle gets
           the SAME feature set, not a stripped-down page. See HomeSections.tsx. */}
       <HomeSections
-        showReviews={false}
         adPair={!push}
         country={country}
         totalCards={totalCards}

@@ -30695,6 +30695,12 @@ indexed". `/guides/riftbound-legacy-legends` (`lib/content/legacy-legends-articl
 - **The missing three as Chaos Legends is our inference**, from the order of domain pairs in Origins, Spiritforged and Unleashed, and is labelled as ours.
 - When Riot shows a Legend: put the official picture and wording on the page and change its row's status.
 
+## 2026-12-26: No star rating on the home page (owner)
+
+Bill: "I think we can get rid of our rating from our website homepages - i think its pointless for now. 39 is too few and a rating
+under 4.5 isnt particularly good". The home page no longer shows the score or the reviews beside it. Visitors can still rate the site
+from the footer, and the scores keep being collected, so the block can come back when the number helps. The hero's rating line and the region homes' reviews are gone; the Premium page keeps its rating and reviews.
+
 ## 2026-12-26: The ban list guide answers "when is the next ban?"
 
 Riot said in its November announcement that from 2027 bans are announced on the Friday two weeks before each Continental and the Friday

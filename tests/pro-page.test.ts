@@ -145,14 +145,14 @@ test("the rating shown is real and only shown once there are enough", () => {
   assert.ok(landing.indexOf("<ReviewsSection") < landing.indexOf('id="features"'), "reviews sit under the hero, above the feature panels (owner, 2026-11-03)");
   const home = read("src/app/page.tsx");
   assert.doesNotMatch(home, /<ReviewsSection/, "the reviews section left the homepage (owner, 2026-11-13)");
-  assert.match(home, /showReviews=\{false\}/, "and only once");
+  for (const f of ["src/app/page.tsx", "src/components/home/CinematicHero.tsx", "src/components/home/HomeSections.tsx", "src/components/home/RegionHome.tsx"])
+    assert.doesNotMatch(read(f), /<ReviewsSection|SiteRatingBadge|getSiteRating/, `${f}: no rating on a home page (owner, 2026-12-26)`);
   const reviews = read("src/components/ReviewsSection.tsx");
   assert.match(reviews, /if \(reviews\.length < MIN_REVIEWS_TO_DISPLAY\) return null;/, "no reviews, no section");
   assert.doesNotMatch(reviews, /itemprop|itemscope|aggregateRating|application\/ld\+json/i, "plain HTML, never self-serving review markup");
   const badge = read("src/components/SiteRatingBadge.tsx");
   assert.match(badge, /if \(!rating\) return null;/, "no rating line without a rating");
   assert.doesNotMatch(badge, /itemprop|aggregateRating|application\/ld\+json/i, "plain HTML, never review markup");
-  assert.match(read("src/components/home/CinematicHero.tsx"), /<SiteRatingBadge rating=\{rating\}/, "the homepage hero shows it too");
   assert.match(read("src/lib/site-rating.ts"), /NOT: \{ source: "rating-review" \}/, "a review's stars are not counted twice");
   const form = read("src/components/RatingReviewForm.tsx");
   assert.match(form, /useState\(true\); \/\/ opt-out/, "a review is shown unless its writer unticks it (owner, 2026-10-27)");
