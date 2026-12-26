@@ -30694,3 +30694,11 @@ indexed". `/guides/riftbound-legacy-legends` (`lib/content/legacy-legends-articl
   drawn by a fan from the photos (a mock-up) is never used.
 - **The missing three as Chaos Legends is our inference**, from the order of domain pairs in Origins, Spiritforged and Unleashed, and is labelled as ours.
 - When Riot shows a Legend: put the official picture and wording on the page and change its row's status.
+
+## 2026-12-26: The ban list guide answers "when is the next ban?"
+
+Riot said in its November announcement that from 2027 bans are announced on the Friday two weeks before each Continental and the Friday
+two weeks after, and scheduled the first one, Dallas, for 26 to 28 March 2027. That makes 12 March and 9 April 2027. The ban list guide opens
+its text with those two dates and a small calendar, and the November ban article repeats them. Both say that we worked the dates out and that Riot may
+ban nothing on either day. When Riot names the next Continental, or after 9 April, change the section, its FAQ entry and the article's line.
+`BANLIST_UPDATED` stays the last wave's date: no card changed.
