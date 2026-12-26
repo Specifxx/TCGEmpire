@@ -19,6 +19,12 @@ import { MAX_PACKS_PER_MEMBER_SET, MIN_MEMBERS, MIN_PACKS, onePerText, PULL_RATE
 // cached tally read and the tracker's cached card list; no static prewarming.
 export const revalidate = 21600;
 
+// Empty on purpose, as on /decks/[slug]: without it Next ignores `revalidate` on a [slug] page and builds it again on every visit
+// (2026-12-25). Nothing is prerendered at build.
+export function generateStaticParams() {
+  return [];
+}
+
 const tierLabel = (k: string) => PULL_TIERS.find((t) => t.key === k)?.label ?? k;
 
 export async function generateMetadata({ params }: { params: { set: string } }): Promise<Metadata> {

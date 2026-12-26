@@ -18,6 +18,12 @@ import { faqPage, ldJson } from "@/lib/jsonld";
 // Radiance, the box price to pre-fill what was paid. No static prewarming.
 export const revalidate = 21600;
 
+// Empty on purpose, as on /decks/[slug]: without it Next ignores `revalidate` on a [slug] page and builds it again on every visit
+// (2026-12-25). Nothing is prerendered at build.
+export function generateStaticParams() {
+  return [];
+}
+
 export function generateMetadata({ params }: { params: { set: string } }): Metadata {
   const set = setBySlug(params.set);
   if (!set || !isPullSet(set.slug)) return {};

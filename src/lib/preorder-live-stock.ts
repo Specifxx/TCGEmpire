@@ -25,6 +25,8 @@
 // revalidate. Lower would drag every pre-order page under six hours (CLAUDE.md,
 // rule 5), so a sell-out now shows within about six hours of the page's next
 // regeneration, not a day or more.
+import { createHash } from "node:crypto";
+import { cachedOrDirect } from "./price-history";
 import { headlineOffer, offerStock, openStoreCount } from "./sealed-offers";
 import type { SealedGroup } from "./sealed-import";
 
@@ -50,6 +52,8 @@ function reportedSoldOut(url: string, now: number): boolean {
 }
 const TIMEOUT_MS = 4000;
 const REVALIDATE_S = 21600;
+/** Its own tag: a release purges CONTENT_TAG, and asking every store again would make the first visitor wait for the slowest one. */
+export const LIVE_STOCK_TAG = "live-stock";
 
 /** Marketplaces and feeds, never a Shopify product page. */
 const MARKETPLACE = /^(ebay|tcgplayer|cardmarket)/;
@@ -86,33 +90,48 @@ export async function shopifyAvailable(url: string): Promise<boolean | null> {
 }
 
 /**
+ * Every store's answer in ONE held entry (2026-12-25, DECISIONS.md "The first visitor after a release no longer waits"). fetch()
+ * keeps only a 200, so a store that refuses us or times out was asked again on every single visit, and the sale pages took 0.7 s
+ * each time and 2.6 s at worst. Here "no clear answer" is held too: it leaves the row as stored, as it always did.
+ */
+async function heldAnswers(urls: string[]): Promise<(boolean | null)[]> {
+  if (!urls.length) return [];
+  const key = createHash("sha256").update(urls.join("\n")).digest("hex").slice(0, 24);
+  return cachedOrDirect(() => Promise.all(urls.map(shopifyAvailable)), ["live-stock-v1", key], { revalidate: REVALIDATE_S, tags: [LIVE_STOCK_TAG] });
+}
+
+/**
  * The groups with every re-checked offer that its store now calls unavailable
  * turned sold out, and each touched group's headline recomputed. Pure apart
  * from `check`, which tests replace.
  */
 export async function withLiveStock(
   groups: SealedGroup[],
-  check: (url: string) => Promise<boolean | null> = shopifyAvailable,
+  check?: (url: string) => Promise<boolean | null>,
   now: number = Date.now(),
 ): Promise<SealedGroup[]> {
-  return Promise.all(
-    groups.map(async (g) => {
-      const reported = g.listings.filter((l) => offerStock(l, now) === "open" && reportedSoldOut(l.url, now));
-      const candidates = g.listings
-        .filter((l) => !MARKETPLACE.test(l.retailer) && offerStock(l, now) === "open" && !reported.includes(l))
-        .sort((a, b) => a.priceCents - b.priceCents)
-        .slice(0, LIVE_CHECKS_PER_GROUP);
-      const answers = await Promise.all(candidates.map((l) => check(l.url)));
-      const gone = new Set([...reported, ...candidates.filter((_, i) => answers[i] === false)].map((l) => l.url));
-      if (!gone.size) return g;
-      const checkedAt = new Date(now).toISOString();
-      const listings = g.listings.map((l) => (gone.has(l.url) ? { ...l, inStock: false, lastSeen: checkedAt } : l));
-      return {
-        ...g,
-        listings,
-        lowestPriceCents: headlineOffer(listings, now)?.priceCents ?? null,
-        storeCount: openStoreCount(listings, now),
-      };
-    }),
-  );
+  const plans = groups.map((g) => {
+    const reported = g.listings.filter((l) => offerStock(l, now) === "open" && reportedSoldOut(l.url, now));
+    const candidates = g.listings
+      .filter((l) => !MARKETPLACE.test(l.retailer) && offerStock(l, now) === "open" && !reported.includes(l))
+      .sort((a, b) => a.priceCents - b.priceCents)
+      .slice(0, LIVE_CHECKS_PER_GROUP);
+    return { g, reported, candidates };
+  });
+  // Sorted, so the same stores make the same entry whatever order the page lists them in.
+  const urls = [...new Set(plans.flatMap((p) => p.candidates.map((l) => l.url)))].sort();
+  const answers = check ? await Promise.all(urls.map(check)) : await heldAnswers(urls);
+  const closed = new Set(urls.filter((_, i) => answers[i] === false));
+  return plans.map(({ g, reported, candidates }) => {
+    const gone = new Set([...reported, ...candidates.filter((l) => closed.has(l.url))].map((l) => l.url));
+    if (!gone.size) return g;
+    const checkedAt = new Date(now).toISOString();
+    const listings = g.listings.map((l) => (gone.has(l.url) ? { ...l, inStock: false, lastSeen: checkedAt } : l));
+    return {
+      ...g,
+      listings,
+      lowestPriceCents: headlineOffer(listings, now)?.priceCents ?? null,
+      storeCount: openStoreCount(listings, now),
+    };
+  });
 }
