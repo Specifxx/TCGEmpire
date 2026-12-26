@@ -117,6 +117,12 @@ const HAND: Record<string, Photo[]> = {
     { src: "/legacy-spoilers/lgc-252-singed-mad-chemist.jpg", alt: "Singed, Mad Chemist (Legacy, Showcase 252/239) card" },
     { src: "/legacy-spoilers/lgc-029-tryndamere-wrathful.jpg", alt: "Tryndamere, Wrathful (Legacy) card" },
   ],
+  // Photos of store display cards, labelled as leaks on the page, until Riot shows the cards.
+  "riftbound-legacy-legends": [
+    { src: "/legacy-legends/vladimir-crimson-reaper-leaked.jpg", alt: "Vladimir, Crimson Reaper (Legacy): leaked photo of a store display card" },
+    { src: "/legacy-legends/karma-enlightened-one-leaked.jpg", alt: "Karma, Enlightened One (Legacy): leaked photo of a store display card" },
+    { src: "/legacy-legends/illaoi-kraken-priestess-leaked.jpg", alt: "Illaoi, Kraken Priestess (Legacy): leaked photo of a store display card" },
+  ],
   // Legacy's first chase card and two signed Radiance Legends, until Legacy shows a Signature of its own.
   "riftbound-legacy-signature-cards": [
     { src: "/legacy-spoilers/lgc-252-singed-mad-chemist.jpg", alt: "Singed, Mad Chemist (Legacy, Showcase 252/239) card" },

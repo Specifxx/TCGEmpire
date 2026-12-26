@@ -29,7 +29,7 @@ export function isRealPhoto(src: string | undefined): boolean {
   if (!src) return false;
   if (/^https:\/\/(cdn\.riftscribe\.gg\/cards|tcgplayer-cdn\.tcgplayer\.com\/product|cdn\.shopify\.com)\//.test(src)) return true;
   if (/^https:\/\/cmsassets\.rgpub\.io\/.*game_data_live/.test(src)) return true;
-  if (/^\/(radiance-spoilers|signature-cards|collab-cards|legacy-reveals|legacy-spoilers|nexus-night-promos|t1-worlds-cards|card-images)\//.test(src)) return true;
+  if (/^\/(radiance-spoilers|signature-cards|collab-cards|legacy-reveals|legacy-spoilers|legacy-legends|nexus-night-promos|t1-worlds-cards|card-images)\//.test(src)) return true;
   const blog = src.match(/^\/blog\/([^/?#]+)$/);
   return !!blog && REAL_BLOG_FILES.has(blog[1]);
 }
