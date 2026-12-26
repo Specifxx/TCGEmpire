@@ -12,13 +12,11 @@
  * ACTED on (a store added to retailers.ts, a card page corrected) from the repo
  * rather than transcribed out of a web page by hand.
  *
- * NO PII IN THE LOG. Job logs are visible to every repo collaborator, and these
- * tables are the one place on this site where members of the public typed their
- * own email address into a form. Addresses and IPs are therefore NEVER printed —
- * an address is reduced to its domain (`@gmail.com`) purely so a reply-needed row
- * is distinguishable from an anonymous one. Same rule audit-users states in its
- * own header. Message BODIES are printed: they are the thing being actioned, and
- * they were sent to be read.
+ * NOTHING A VISITOR TYPED IS PRINTED (2026-12-26). This repo is public, so its
+ * job logs are public too. A message, a subject, a note and an email address are
+ * never printed: only the row's id, date, status and what it is about (the shop,
+ * the card, the page). Read the words themselves in the "[RiftCompare inbox]"
+ * email each row sent, or on /admin/messages, matched by date.
  *
  * Usage:  npx tsx scripts/audit-inbox.ts          # open items only
  *         ALL=1 npx tsx scripts/audit-inbox.ts    # every row, whatever its status
@@ -28,14 +26,6 @@ import { issueLabel } from "../src/lib/price-report";
 
 const ALL = process.env.ALL === "1";
 
-// An address becomes "@domain" and nothing else. Enough to tell "this person
-// wants a reply" from "anonymous"; not enough to identify anyone.
-const emailDomain = (e: string | null | undefined) => {
-  if (!e) return "(none)";
-  const at = e.lastIndexOf("@");
-  return at === -1 ? "(malformed)" : `@${e.slice(at + 1)}`;
-};
-
 const day = (d: Date) => new Date(d).toISOString().slice(0, 10);
 const line = (s: string) => console.log(s);
 const rule = (title: string) => {
@@ -44,10 +34,6 @@ const rule = (title: string) => {
   console.log(title);
   console.log("═".repeat(78));
 };
-
-// A body can be long and can contain newlines; both wreck a log. Collapsed to
-// single-spaced text, never truncated — the whole point is to read what they said.
-const body = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
 
 async function main() {
   rule(`INBOX${ALL ? " (every row)" : " (open items only)"}`);
@@ -60,8 +46,7 @@ async function main() {
   rule(`CONTACT MESSAGES — ${messages.length}`);
   if (!messages.length) line("(none)");
   for (const m of messages) {
-    line(`- [${day(m.createdAt)}] ${emailDomain(m.email)} · subject: ${body(m.subject) || "(none)"}`);
-    line(`    ${body(m.message)}`);
+    line(`- [${new Date(m.createdAt).toISOString().slice(0, 16)}Z] id: ${m.id}`);
   }
 
   // ── Store suggestions ─────────────────────────────────────────────────────
@@ -74,7 +59,6 @@ async function main() {
   for (const s of suggestions) {
     line(`- [${day(s.createdAt)}] ${s.status.toUpperCase()} · ${s.country} · ${s.storeName}`);
     line(`    url:  ${s.storeUrl}`);
-    line(`    from: ${emailDomain(s.email)}${s.note ? ` · note: ${body(s.note)}` : ""}`);
     line(`    id:   ${s.id}`);
   }
 
@@ -90,9 +74,8 @@ async function main() {
     const stars = f.rating == null ? "no rating" : `${f.rating}/5`;
     line(
       `- [${day(f.createdAt)}] ${f.status} · ${stars} · source:${f.source} · page:${f.page ?? "(none)"}` +
-        ` · consentPublic:${f.consentPublic} · ${f.userId ? "signed-in" : "anonymous"} · ${emailDomain(f.email)}`,
+        ` · consentPublic:${f.consentPublic} · ${f.userId ? "signed-in" : "anonymous"}${f.email ? " · wants a reply" : ""}`,
     );
-    line(`    ${body(f.message)}`);
     line(`    id:   ${f.id}`);
   }
 
@@ -129,8 +112,7 @@ async function main() {
     line(`    what:   ${what}`);
     line(`    store:  ${r.retailerName} (${r.retailer}) · ${r.country}`);
     line(`    we said ${shown} · they say ${claimed}`);
-    if (r.note) line(`    note:   ${body(r.note)}`);
-    line(`    page:   ${r.page ?? "(none)"} · from ${emailDomain(r.email)}`);
+    line(`    page:   ${r.page ?? "(none)"}${r.email ? " · wants a reply" : ""}`);
     line(`    id:     ${r.id}`);
   }
 
