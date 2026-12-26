@@ -30747,5 +30747,7 @@ Owner, 26 Dec: posts must link to "a Boxing Day like landing page … very nice,
   `content/boxing-day.json` holds each product's cheapest in-stock shop, read on the shop's own page on 26 December, beside our lowest price of
   Black Friday weekend. From 27 December 06:00 UTC the site's own lowest price stands in (`withLivePrices`); one far from what we read is left out.
 - Never a "was" price, a countdown or a converted price: a higher price says so ("Cheaper on Black Friday").
-- `/bd26/share.jpg` is one fixed picture (the open box, "Boxing Day", the site's name) and names no price. The cut-out product photos in
+- `/bd26/link.jpg` is one fixed picture (the open box, "Boxing Day", the site's name) and names no price. The cut-out product photos in
   `public/bd26/` are drawn once for this page, like the other share pictures; product pages still hotlink theirs.
+
+Same day (owner: "make each thumbnail a different graphic rather than a standard one"): this site's link picture is its own drawing (`public/bd26/link.jpg`), under a new file name so no app keeps the first one. Never reuse another site's.

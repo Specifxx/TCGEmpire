@@ -4,7 +4,7 @@ import { boxingCount, boxingMoney, boxingPct, boxingRegions, boxingRows, LIVE_FR
 
 // The Boxing Day landing page (owner, 2026-12-26: "a very nice, very cool page, very understandable, and very artistic and graphic … and
 // the link thumbnail should also mention Boxing Day"). A poster first: the day's name, and real boxes rising out of an open one, the same
-// picture as the link's (/bd26/share.jpg). Then one board a region: today's cheapest shop beside the lowest price of Black Friday weekend.
+// picture as the link's (/bd26/link.jpg). Then one board a region: today's cheapest shop beside the lowest price of Black Friday weekend.
 // Every region is in the HTML; RegionBoard shows the visitor's. Nothing is converted, and no price is called a sale. Styles: boxing.css.
 
 export interface BoxingLandingProps {
