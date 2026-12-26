@@ -135,7 +135,7 @@ export function CinematicHero({
 
         {/* The main action. z-20 keeps its dropdown above the parts below it. The Suspense is the guard for
             SearchBar's useSearchParams; the real input is in the server HTML. */}
-        <div className="rb-rise relative z-20 mt-6 hidden sm:block" style={riseAt(2)}>
+        <div className="rb-rise relative z-20 mt-5 sm:mt-6" style={riseAt(2)}>
           <Suspense fallback={<div className="input mx-auto h-14 max-w-2xl" />}>
             <SearchBar variant="hero" autoFocusDesktop trendingCards={trendingCards.slice(0, 6)} />
           </Suspense>

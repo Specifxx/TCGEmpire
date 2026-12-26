@@ -248,20 +248,29 @@
 
 /* The drop-down. */
 /* No weight, so a header's own "hidden below this width" class wins. */
-:where(.pl-menu) { position: relative; display: inline-flex; }
-.pl-menu-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; border: 0; border-radius: 99px; padding: 6px 15px; font-size: 0.9rem !important; font-weight: 700; white-space: nowrap; color: #14172b !important; background: linear-gradient(100deg, #ffe9b0, #f3c65a 50%, #ffe08a); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-.pl-menu-btn svg { transition: transform 0.15s; }
-.pl-menu-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
-/* Beside the logo on a phone it shares the row with Log in and Sign up. */
-@media (max-width: 639px) { .pl-menu-btn { gap: 6px; min-height: 44px; padding: 6px 12px; font-size: 0.84rem !important; } }
-/* The star alone. The ring round it keeps a full tap target. */
-.pl-menu-btn.is-compact { position: relative; justify-content: center; width: 38px; min-height: 38px; padding: 0; }
+:where(.pl-menu) { position: relative; display: inline-flex; flex: none; }
+.pl .pl-menu-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; border: 0; border-radius: 99px; padding: 6px 13px 6px 15px; font-size: 0.9rem !important; font-weight: 700; line-height: 1.2; white-space: nowrap; color: #14172b !important; background: linear-gradient(100deg, #ffe9b0, #f3c65a 50%, #ffe08a); touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+.pl .pl-menu-btn:active, .pl .pl-menu-btn.is-going { background: linear-gradient(100deg, #f7d98c, #e2ac35 50%, #f3c65a); }
+/* One box for the arrow, the star or a member's medal: the button is the same width whichever it holds. */
+.pl-menu-mark { display: grid; place-items: center; flex: none; width: 18px; height: 20px; }
+.pl-menu-mark svg { width: 18px; height: 18px; }
+.pl-menu-mark .is-arrow { width: 11px; height: 11px; transition: transform 0.15s; }
+.pl-menu-btn[aria-expanded="true"] .is-arrow { transform: rotate(180deg); }
+.pl-menu-mark .is-star { display: none; }
+/* The star alone: a full 44px target drawn as a smaller disc's worth of row. */
+.pl .pl-menu-btn.is-compact { position: relative; width: 38px; min-height: 38px; padding: 0; }
 .pl-menu-btn.is-compact::after { content: ""; position: absolute; inset: -3px; }
-.pl-menu-btn[aria-expanded="true"].is-compact svg { transform: none; }
-/* A tap leaves :hover on in a phone, so the button must not move for it. */
-@media (hover: none) { .pl-menu-btn { transform: none !important; } }
-.pl-menu-panel { position: fixed; z-index: 80; left: 50%; transform: translateX(-50%); width: min(1040px, calc(100vw - 24px)); padding-top: 8px; }
-.pl-menu-panel[hidden] { display: none; }
+.is-compact .pl-menu-word, .is-compact .is-arrow { display: none; }
+.is-compact .is-star { display: block; }
+@media (max-width: 639px) { .pl .pl-menu-btn.is-fit { min-height: 38px; padding: 6px 9px 6px 12px; gap: 4px; font-size: 0.82rem !important; } }
+@media (max-width: 429px) {
+  .pl .pl-menu-btn.is-fit { position: relative; width: 40px; min-height: 40px; padding: 0; }
+  .is-fit::after { content: ""; position: absolute; inset: -2px; }
+  .is-fit .pl-menu-word, .is-fit .is-arrow { display: none; }
+  .is-fit .is-star { display: block; }
+}
+/* On <body>, above every bar: the header itself stays in view over it. */
+.pl-menu-panel { position: fixed; z-index: 200; left: 50%; transform: translateX(-50%); width: min(1040px, calc(100vw - 24px)); padding-top: 8px; text-align: left; white-space: normal; }
 .pl-menu-grid { display: grid; gap: 6px 22px; max-height: calc(100vh - var(--pl-top, 64px) - 20px); max-height: calc(100dvh - var(--pl-top, 64px) - 20px); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--p-line); border-radius: 18px; padding: 18px; background: radial-gradient(50% 70% at 0 0, color-mix(in srgb, #6a6be0 20%, transparent), transparent 70%), radial-gradient(45% 70% at 100% 0, color-mix(in srgb, #2bb7ad 16%, transparent), transparent 70%), var(--p-bg); box-shadow: var(--p-shade); }
 @media (min-width: 760px) { .pl-menu-grid { grid-template-columns: 1fr 1.9fr 1fr; } .pl-menu-grid .is-gold ul { display: grid; grid-template-columns: 1fr 1fr; } }
 .pl-menu-head { display: flex; align-items: center; gap: 8px; padding: 0 9px 6px !important; font-weight: 800; }
@@ -271,12 +280,15 @@
 .pl-menu-grid b { display: block; font-size: 0.92rem; font-weight: 650; }
 .pl-menu-grid small { display: block; font-size: 0.79rem; color: var(--p-mut); line-height: 1.35; }
 .pl-menu-all { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; margin-top: 6px; border-radius: 12px; font-weight: 800; color: #2b1c00 !important; background: linear-gradient(100deg, #ffe9b0, #f3c65a 50%, #ffe08a); }
-/* On a phone it is a sheet from edge to edge under the bar: its own scroll, the plans button always in reach. */
+/* On a phone it is a sheet that fills the screen under the bar: its own scroll, the plans button always in reach. */
 @media (max-width: 759px) {
-  .pl-menu-panel { left: 0; transform: none; width: 100%; padding-top: 0; }
-  .pl-menu-grid { max-height: calc(100vh - var(--pl-top, 64px)); max-height: calc(100dvh - var(--pl-top, 64px)); border-width: 1px 0; border-radius: 0 0 18px 18px; padding: 14px 14px 0; }
+  .pl-menu-panel { left: 0; right: 0; bottom: 0; transform: none; width: auto; padding-top: 0; }
+  .pl-menu-grid { height: 100%; max-height: none; align-content: start; border-width: 1px 0 0; border-radius: 0; padding: 14px 14px 0; }
   .pl-menu-all { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); margin-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 0 0 8px var(--p-bg), 0 20px 0 8px var(--p-bg); }
 }
+.pl-menu-extra { display: grid; grid-column: 1 / -1; margin-bottom: 6px; border-bottom: 1px solid var(--p-line); }
+.pl-menu-extra a { display: flex; align-items: center; min-height: 46px; padding: 0 9px; font-weight: 700; }
+@media (min-width: 760px) { .pl-menu-extra { display: none; } }
 
 /* The phone menu's row. */
 .pl-mlist summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; cursor: pointer; list-style: none; font-size: 1.06rem; font-weight: 700; }

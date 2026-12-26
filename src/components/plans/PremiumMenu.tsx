@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { GOLD_TOOLS, TIER_NAME, type IconName, type PlanLevel } from "@/lib/plans";
 import { PLAN_SITE } from "@/lib/plan-config";
 import { Medal, PlanIcon } from "./PlanArt";
@@ -22,12 +23,13 @@ const GROUPS = (region?: string): { tier: PlanLevel; items: Item[] }[] => [
 ];
 
 /** The panel: Gold in the middle and widest, Silver and Diamond beside it. */
-export function PremiumPanelList({ region }: { region?: string }) {
+export function PremiumPanelList({ region, extra }: { region?: string; extra?: ReactNode }) {
   const { level } = usePlan();
   // Two menus stand in one page (phone and computer); a hidden one's gradients cannot be drawn, so each has its own.
   const uid = useId().replace(/:/g, "");
   return (
     <div className="pl-menu-grid">
+      {extra && <div className="pl-menu-extra">{extra}</div>}
       {GROUPS(region).map((g) => (
         <div key={g.tier} className={`is-${g.tier}`}>
           <p className="pl-menu-head"><Medal tier={g.tier} size={20} uid={uid} />{TIER_NAME[g.tier]}</p>
@@ -48,19 +50,48 @@ export function PremiumPanelList({ region }: { region?: string }) {
   );
 }
 
+/** The plan this browser last had. Before the account answers, a member's button already carries their medal and already leads to
+ *  their dashboard, so nothing changes under a finger once the page has loaded. The account's answer always wins. */
+const LAST_LEVEL = "pl-level";
+function useKnownLevel(): PlanLevel | null {
+  const { ready, level } = usePlan();
+  const [last, setLast] = useState<PlanLevel | null>(null);
+  useEffect(() => {
+    try {
+      if (!ready) {
+        const kept = localStorage.getItem(LAST_LEVEL);
+        if (kept === "silver" || kept === "gold" || kept === "diamond") setLast(kept);
+      } else if (level) localStorage.setItem(LAST_LEVEL, level);
+      else localStorage.removeItem(LAST_LEVEL);
+    } catch {
+      /* storage blocked: the account's answer is enough */
+    }
+  }, [ready, level]);
+  return ready ? level : last;
+}
+
+const phone = () => window.matchMedia("(max-width: 759px)").matches;
+
 /**
- * The header's own Premium item. Hover or press opens it; the label is a button, so a tap never leaves the page. The panel hangs
- * from the bar (position fixed under it), so it is never cut off by the header's own width. `compact` is the star alone, for a
- * phone header with no room for the word.
+ * The header's own Premium item: ONE element for everyone, the same size before and after the account answers (owner, 2026-12-26:
+ * "Premium is still super glitchy on mobile phones": it was a button that turned into a wider link a moment after the page, and a
+ * tap in between was lost). For a visitor a press opens the list; for a member it goes to their dashboard. The list hangs from the
+ * page, not from the header (a blurred bar is the box its fixed children are placed in), and on a phone it is a sheet that fills
+ * the screen under the bar. `compact`: the star alone. `fit`: the star alone where a phone's row has no room for the word.
  */
-export function PremiumMenu({ region, className = "", label, compact = false }: { region?: string; className?: string; label?: ReactNode; compact?: boolean }) {
-  const { level } = usePlan();
+export function PremiumMenu({ region, className = "", label, compact = false, fit = false, extra }: { region?: string; className?: string; label?: ReactNode; compact?: boolean; fit?: boolean; /** Rows above the list on a phone, for a site with no phone menu. */ extra?: ReactNode }) {
+  const level = useKnownLevel();
   const [open, setOpen] = useState(false);
+  const [going, setGoing] = useState(false);
   const [top, setTop] = useState(64);
   const wrap = useRef<HTMLDivElement>(null);
-  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const panel = useRef<HTMLDivElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const hovered = useRef(false);
+  const byKey = useRef(false);
   const id = useId();
+  const uid = id.replace(/:/g, "");
+  const inside = (t: EventTarget | null) => !!t && (!!wrap.current?.contains(t as Node) || !!panel.current?.contains(t as Node));
   const place = () => {
     const bar = wrap.current?.closest("header");
     if (bar) setTop(Math.max(0, Math.round(bar.getBoundingClientRect().bottom)));
@@ -76,33 +107,58 @@ export function PremiumMenu({ region, className = "", label, compact = false }: 
   };
   useEffect(() => {
     if (!open) return;
+    if (byKey.current) panel.current?.querySelector("a")?.focus();
+    byKey.current = false;
     const key = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       setOpen(false);
       wrap.current?.querySelector<HTMLElement>(".pl-menu-btn")?.focus();
     };
-    const out = (e: PointerEvent) => !wrap.current?.contains(e.target as Node) && setOpen(false);
-    // A phone's page moves a few pixels by itself (the address bar folding, a picture arriving), and that used to snap the menu shut
-    // under the finger. The panel now keeps to the bar, and only a real scroll of the page away from it closes it.
+    const out = (e: PointerEvent) => !inside(e.target) && setOpen(false);
     const from = window.scrollY;
-    const moved = () => (Math.abs(window.scrollY - from) > 80 ? setOpen(false) : place());
-    // Over the phone's bottom bar, which covered the plans button.
-    const bar = wrap.current?.closest<HTMLElement>("header");
-    const layer = bar?.style.zIndex ?? "";
-    if (bar) bar.style.zIndex = "200";
+    // On a phone the page behind the sheet does not move at all; a computer's page may, and a real scroll away closes the list.
+    const moved = () => (!phone() && Math.abs(window.scrollY - from) > 80 ? setOpen(false) : place());
+    const hold = (e: TouchEvent) => {
+      if (!phone()) return;
+      const list = panel.current?.querySelector(".pl-menu-grid");
+      if (!list?.contains(e.target as Node) || list.scrollHeight <= list.clientHeight) e.preventDefault();
+    };
     document.addEventListener("keydown", key);
     document.addEventListener("pointerdown", out);
+    document.addEventListener("touchmove", hold, { passive: false });
     window.addEventListener("scroll", moved, { passive: true });
     window.addEventListener("resize", place);
     return () => {
-      if (bar) bar.style.zIndex = layer;
       document.removeEventListener("keydown", key);
       document.removeEventListener("pointerdown", out);
+      document.removeEventListener("touchmove", hold);
       window.removeEventListener("scroll", moved);
       window.removeEventListener("resize", place);
     };
   }, [open]);
-  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => {
+    // Back from the dashboard: the page may come back as it was left.
+    const back = () => setGoing(false);
+    window.addEventListener("pageshow", back);
+    return () => {
+      window.removeEventListener("pageshow", back);
+      clearTimeout(timer.current);
+    };
+  }, []);
+  const press = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (level) return setGoing(true);
+    e.preventDefault();
+    // Hovering has already opened it for a mouse: the first press keeps it open. Every other press toggles. Never read the
+    // click's own pointerType: not every phone browser sends one, and a second tap then did not close the menu.
+    if (open && !hovered.current) setOpen(false);
+    else {
+      if (compact && !open) planClick("nav:premium-star");
+      byKey.current = e.detail === 0;
+      show();
+    }
+    hovered.current = false;
+  };
   return (
     <div
       ref={wrap}
@@ -113,38 +169,40 @@ export function PremiumMenu({ region, className = "", label, compact = false }: 
         show();
       }}
       onPointerLeave={(e) => e.pointerType === "mouse" && hideSoon()}
-      onBlur={(e) => e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node) && setOpen(false)}
+      onBlur={(e) => e.relatedTarget && !inside(e.relatedTarget) && setOpen(false)}
     >
-      {level ? (
-        <a href={PLAN_SITE.plansHref} className={`pl-menu-btn is-member${compact ? " is-compact" : ""}`} aria-label={compact ? "Premium dashboard" : undefined} data-premium-home>
-          <Medal tier={level} size={20} uid={id.replace(/:/g, "")} />
-          {compact ? null : label ?? "Premium"}
-        </a>
-      ) : (
-      <button
-        type="button"
-        className={`pl-menu-btn premium-cta${compact ? " is-compact" : ""}`}
-        aria-label={compact ? "Premium" : undefined}
-        aria-expanded={open}
-        aria-controls={id}
-        // Hovering has already opened it for a mouse: the first press keeps it open. Every other press toggles. Never read the
-        // click's own pointerType: not every phone browser sends one, and a second tap then did not close the menu.
-        onClick={() => {
-          if (open && !hovered.current) setOpen(false);
-          else {
-            if (compact && !open) planClick("nav:premium-star");
-            show();
-          }
-          hovered.current = false;
+      {/* A real link, so a tap before the page's scripts arrive still leads somewhere: to the plans, or a member's dashboard. */}
+      <a
+        href={PLAN_SITE.plansHref}
+        className={`pl-menu-btn${level ? " is-member" : ""}${compact ? " is-compact" : ""}${fit ? " is-fit" : ""}${going ? " is-going" : ""}`}
+        aria-label={level ? "Premium dashboard" : "Premium"}
+        {...(level ? { "data-premium-home": "" } : { role: "button", "aria-expanded": open, "aria-controls": id })}
+        onKeyDown={(e) => {
+          if (e.key !== " " || level) return;
+          e.preventDefault();
+          e.currentTarget.click();
         }}
+        onClick={press}
       >
-        {compact ? <svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z" /></svg> : label ?? "Premium"}
-        {!compact && <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m1.5 3 3.5 3.5L8.5 3" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>}
-      </button>
-      )}
-      <div id={id} className="pl-menu-panel" hidden={!open} style={{ top, "--pl-top": `${top}px` } as CSSProperties} onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
-        <PremiumPanelList region={region} />
-      </div>
+        <span className="pl-menu-word">{label ?? "Premium"}</span>
+        <span className="pl-menu-mark" aria-hidden="true">
+          {level ? (
+            <Medal tier={level} size={20} uid={uid} />
+          ) : (
+            <>
+              <svg className="is-star" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z" /></svg>
+              <svg className="is-arrow" viewBox="0 0 10 10"><path d="m1.5 3 3.5 3.5L8.5 3" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </>
+          )}
+        </span>
+      </a>
+      {open &&
+        createPortal(
+          <div ref={panel} id={id} className="pl pl-menu-panel" style={{ top, "--pl-top": `${top}px` } as CSSProperties} onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
+            <PremiumPanelList region={region} extra={extra} />
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

@@ -191,9 +191,11 @@ test("the signed-out navbar names BOTH logging in and signing up, not just an ic
   // hid below sm behind an unlabeled glyph, so phones were never asked to sign
   // up. Both still open the same OAuth screen; the split names two audiences.
   assert.match(src, />\s*Log in\s*<\/Link>/, "a visible Log in link");
-  assert.match(src, /Sign up<span className="hidden min-\[420px\]:inline">&nbsp;free<\/span>/, "a visible Sign up free button");
-  assert.match(src, /className="btn-primary whitespace-nowrap px-2\.5 py-1\.5 text-xs"/, "sign-up is the primary");
-  assert.doesNotMatch(src, /sm:hidden|hidden whitespace-nowrap px-3/, "neither control hides at any width");
+  assert.match(src, /Sign up<span className="hidden sm:inline">&nbsp;free<\/span>/, "a visible Sign up free button");
+  assert.match(src, /className="btn-primary whitespace-nowrap px-1\.5 py-1\.5 text-xs min-\[430px\]:px-2\.5"/, "sign-up is the primary");
+  // 2026-12-26 (owner: one header row on a phone): below sm the row has room for the button only; the menu there has "Log in".
+  assert.doesNotMatch(src, /sm:hidden/, "the button shows at every width");
+  assert.match(read("src/components/CinematicNavMenu.tsx"), /href="\/login\?src=navbar"[\s\S]{0,260}?Log in/, "the phone menu names it");
   const links = src.match(/href=\{loginHref\}/g) ?? [];
   assert.equal(links.length, 2, "both go to /login with the return path");
   assert.match(src, /trackSignupCta\("header"\)/);
@@ -259,7 +261,7 @@ test("the header row has the slack to actually RENDER the wider signed-out CTA",
   // watch list, the light and dark mode, the country and the accounts."
   // Premium is the PremiumMenu drop-down since 2026-12-25 (GetPremiumLink before).
   assert.equal((src.match(/lg:block lg:px-2\.5/g) ?? []).length, 2, "Sealed and Guides; Blog joins from 1180px (2026-12-17, measured so Log in / Sign up still fits at 1024)");
-  assert.equal((src.match(/<PremiumMenu\b/g) ?? []).length, 2, "the Premium drop-down: the phone slot, and from lg (2026-12-25), measured at 400-1440");
+  assert.equal((src.match(/<PremiumMenu\b/g) ?? []).length, 1, "the Premium drop-down: one, at every width (2026-12-26), measured at 320-1440");
   assert.doesNotMatch(src, /Join our Discord/, "the Discord icon left the row (2026-11-13); the footer row and the menu carry it");
   assert.match(src, /<HeaderWatchButton className="hidden sm:inline-flex" onlyWhenWatching \/>/, "the watchlist shows once a card is watched");
 

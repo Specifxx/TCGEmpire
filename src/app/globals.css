@@ -677,19 +677,13 @@ html[data-bb="box"][data-bb-empty] .bb-slot {
     }
   }
 
-  /* In-page anchor landing offset that clears the sticky header. Below xl the
-     header is two rows, about 125px (the logo row plus Navbar's full-width search
-     row), so 9rem = 144px. From 1280px it is one row of about 65px, so 6rem. Put
+  /* In-page anchor landing offset that clears the sticky header: one row of
+     about 65px at every width (2026-12-26), so 6rem. Put
      it on the element that CARRIES the id. Do NOT also add html
      scroll-padding-top: scroll-padding and scroll-margin add together.
      (2026-09-23: scroll-mt-24 left a guide's h2 at top 96 under a 125px header.) */
   .scroll-mt-header {
-    scroll-margin-top: 9rem;
-  }
-  @media (min-width: 1280px) {
-    .scroll-mt-header {
-      scroll-margin-top: 6rem;
-    }
+    scroll-margin-top: 6rem;
   }
 }
 
@@ -2640,7 +2634,7 @@ main [class~="uppercase"][class~="tracking-wide"]:not(.btn, .chip, button) { tex
 .show-dock > .rb-way { border: 0; background: transparent; border-radius: 0.95rem !important; min-height: 4rem; }
 .show-dock > .rb-way:hover, .show-dock > .rb-way:focus-visible { background: rgb(var(--c-white) / 0.08); }
 @media (max-width: 639px) {
-  #rc-hero { min-height: calc(100svh - 12.5rem); padding-top: 1.75rem; }
+  #rc-hero { min-height: calc(100svh - 9rem); padding-top: 1.75rem; }
   #rc-hero .hero-sub { display: block; }
   #rc-hero .hero-sub > span { display: none; }
   .show-hand { --w: 45vw; height: calc(var(--w) * 1.52); }
