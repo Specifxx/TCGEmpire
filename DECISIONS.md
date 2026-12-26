@@ -30709,6 +30709,14 @@ its text with those two dates and a small calendar, and the November ban article
 ban nothing on either day. When Riot names the next Continental, or after 9 April, change the section, its FAQ entry and the article's line.
 `BANLIST_UPDATED` stays the last wave's date: no card changed.
 
+## 2026-12-26: The inbox audit prints no visitor's words
+
+Bill asked for every website inbox to be actioned and closed. This repo is public, and `audit-inbox` printed contact messages, notes and
+feedback in full into a public job log. It now prints only each open row's id, date and what it is about (the shop, the card, the page); the words
+are read in the "[RiftCompare inbox]" email the row sent, or on /admin/messages. A bare star rating has no words to act on and already counts in the
+site's score, so it is no longer listed as open, in the audit or in the admin count (28 of them had piled up since 3 November). OP Compare's audit
+follows the same rule.
+
 ## 2026-12-26: the Premium button on a phone
 
 Owner: "the premium button on mobile is still a bit glitchy". Tapped on every site in an iPhone browser. Rules that came out of it:
