@@ -66,7 +66,7 @@ test("the header row is the calm one: brand, Database, the one search, four menu
   // ONE card search: inline from lg, on its own row below it.
   assert.equal((nav.match(/<HeaderSearchSlot\b/g) ?? []).length, 2, "the inline slot and the phone row, never both on screen");
   assert.match(nav, /<div className="hidden min-w-0 flex-1 lg:block lg:w-\[36rem\]">\s*<HeaderSearchSlot>/);
-  assert.match(nav, /<div className="flex items-center gap-1 pb-3 lg:hidden">[\s\S]{0,120}?<HeaderSearchSlot mobile>/);
+  assert.match(nav, /<div className="flex items-center gap-2 pb-3 lg:hidden">[\s\S]{0,120}?<HeaderSearchSlot mobile>/);
   // The three mega menus from 1440px; the plain Sealed link stands in from lg to 1439px.
   assert.match(nav, /<HeaderMegaMenu menus=\{HEADER_MENUS\} className="hidden min-\[1440px\]:flex" \/>/);
   assert.deepEqual(HEADER_MENUS.map((m) => m.label), ["Singles", "Sealed", "Guides", "Deals & market"]);
@@ -77,7 +77,7 @@ test("the header row is the calm one: brand, Database, the one search, four menu
   assert.doesNotMatch(nav, /<Link href="\/tools"/, "Tools is in the menu and the footer, not the row");
   assert.doesNotMatch(nav, /DISCORD_URL|Join our Discord/, "the Discord icon is in the footer row, not the header");
   // Still here: Premium (twice: the phone slot and the lg row), theme, market, account, cart, the watchlist once used.
-  assert.match(nav, /<PremiumMenu className="hidden shrink-0 min-\[400px\]:block lg:hidden" \/>/, "the phone slot is the same drop-down (owner, 2026-12-25)");
+  assert.match(nav, /<PremiumMenu className="hidden shrink-0 min-\[350px\]:block lg:hidden" \/>/, "the phone slot is the same drop-down (owner, 2026-12-25)");
   assert.match(nav, /<PremiumMenu className="max-lg:hidden/, "the lg row: the Premium drop-down (owner, 2026-12-25)");
   assert.match(nav, /<ThemeToggle className="hidden lg:grid" \/>/);
   assert.match(nav, /<CountrySwitcher /);

@@ -42,9 +42,9 @@ import { HeaderCollectionLinks } from "./HeaderCollectionLinks";
 //
 // WIDTHS (tests/mobile-header-fit.test.ts, header-mobile-space.test.ts measure
 // the phone row; scripts/mobile-check.ts --url <dev> is the check to re-run):
-//   • below sm the row is logo, Database, Premium (from 400px), the flag (from
-//     360px), the account control and the menu; the cart sits beside the search
-//     one row down. Nothing in it may wrap or shrink: `whitespace-nowrap` and
+//   • below sm the row is logo, Database, the flag (from 360px), the
+//     account control and the menu; Premium (from 350px) and the cart sit beside
+//     the search one row down. Nothing in it may wrap or shrink: `whitespace-nowrap` and
 //     `shrink-0` on Database and Premium are load-bearing.
 //   • from lg the search is the row's one flexible element (`min-w-0`), so the
 //     right-hand cluster can stay `shrink-0` without clipping the account control.
@@ -69,8 +69,6 @@ export function Navbar() {
             >
               Database
             </Link>
-            {/* The same drop-down on a phone and tablet (from 400px; under that the menu's own Premium list has everything). */}
-            <PremiumMenu className="hidden shrink-0 min-[400px]:block lg:hidden" />
             {/* The card search, inline from lg (it waited for xl while the rail took 17rem of this row). lg:w-[36rem] lets it
                 grow: the cluster sizes to its max-content, and min-w-0 still lets it give when the row is tight. The Suspense
                 is the guard CinematicHero's comment describes; the real input is in the server HTML. */}
@@ -98,7 +96,7 @@ export function Navbar() {
             </Link>
             {/* Collection, and Scan once the scanner is open to this viewer (owner, 2026-11-19), from lg. */}
             <HeaderCollectionLinks />
-            {/* Premium is a drop-down of everything in it, the plans last (owner, 2026-12-25). Below lg it stands beside Database. */}
+            {/* Premium is a drop-down of everything in it, the plans last (owner, 2026-12-25). Below lg it stands beside the search. */}
             <PremiumMenu className="max-lg:hidden shrink-0" />
             {/* Light/dark switch, lg and up; below lg the menu carries it, in words. */}
             <ThemeToggle className="hidden lg:grid" />
@@ -115,7 +113,7 @@ export function Navbar() {
         </div>
 
         {/* Below lg the search has a full-width row of its own, so it is never cramped on a phone or tablet. */}
-        <div className="flex items-center gap-1 pb-3 lg:hidden">
+        <div className="flex items-center gap-2 pb-3 lg:hidden">
           <div className="min-w-0 flex-1">
             <HeaderSearchSlot mobile>
               <Suspense fallback={<div className="input" />}>
@@ -123,6 +121,9 @@ export function Navbar() {
               </Suspense>
             </HeaderSearchSlot>
           </div>
+          {/* Premium stands beside the search on a phone and tablet: the row above had no room for it (it was squeezed against
+              the flag, and gone under 400px). */}
+          <PremiumMenu className="hidden shrink-0 min-[350px]:block lg:hidden" />
           <CartHeaderLink className="shrink-0 text-slate-300 hover:text-white sm:hidden" />
         </div>
       </div>

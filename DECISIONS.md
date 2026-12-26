@@ -30709,6 +30709,15 @@ its text with those two dates and a small calendar, and the November ban article
 ban nothing on either day. When Riot names the next Continental, or after 9 April, change the section, its FAQ entry and the article's line.
 `BANLIST_UPDATED` stays the last wave's date: no card changed.
 
+## 2026-12-26: the Premium button on a phone
+
+Owner: "the premium button on mobile is still a bit glitchy". Tapped on every site in an iPhone browser. Rules that came out of it:
+
+- **An open menu survives a small scroll.** It used to shut after 3px, which is a thumb resting on the screen. It shuts after 80px of page scroll, a tap outside, Escape or a second tap on the button.
+- **On a phone the menu is a sheet from the header to the foot of the screen.** Its own list scrolls, never the page under it, and "See Premium plans" stays in reach above any bottom bar.
+- **A star button opens the same menu;** it does not jump to the plan page. The button never sits on another control or disappears on a common phone size.
+- Check it by tapping and scrolling at 360, 393 and 430px, not from a photo. `tests/premium-menu-phone.test.ts` pins the parts a test can read.
+
 ## 2026-12-26: The Premium email shows every plan, and one batch of 100 goes out
 
 Owner: "lets update our premium email to include more features and send a batch of 100 to the most recent users". Marketing mail has been off since 22 December.
