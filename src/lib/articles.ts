@@ -7846,6 +7846,10 @@ For the full picture, read the **[Empower](/guides/riftbound-empower-explained)*
     },
     faq: [
       {
+        q: "When is the next Riftbound ban announcement?",
+        a: "Friday 12 March 2027, then Friday 9 April 2027. Riot says that from 2027 bans are announced on the Friday two weeks before each Continental event and the Friday two weeks after it, and the Dallas Continental runs 26 to 28 March 2027. We worked out the two dates from that rule; Riot may announce no bans on either day.",
+      },
+      {
         q: "What cards are banned in Riftbound?",
         a: "There have been four waves of bans so far: Riot banned seven cards from competitive constructed play on 31 March 2026, four more effective 24 July 2026, two more effective 18 September 2026, and ten more effective 23 November 2026 (Riven, Broken Blade, Zhonya's Hourglass, Stellacorn Herder, Nocturne, Horrifying, Rhasa the Sunderer, Brynhir Thundersong, Dazzling Aurora, Baited Hook, Emperor's Dais and Star Spring). The July wave also introduced a separate Constructed 2v2 ban list. The table at the top of this page lists every card.",
       },
@@ -7937,6 +7941,20 @@ For the full picture, read the **[Empower](/guides/riftbound-empower-explained)*
       },
     ],
     body: `Riftbound's first banlist landed on **31 March 2026**, when Riot Games banned seven cards from competitive constructed play. On **17 July 2026** Riot announced a second wave — four more bans, effective **24 July 2026** — plus a brand-new **Constructed 2v2 ban list**. On **15 September 2026** Riot announced a third wave — two more bans, effective **18 September 2026** — the first wave to hit the Standard and 2v2 ban lists together from day one, rather than needing a separate 2v2-only addendum. On **13 November 2026** Riot announced the fourth and largest wave: eight cards and two battlefields, effective **23 November 2026**, again on both lists. Here's the complete, current picture: every banned card, why each was banned, and what it means if you own one.
+
+## When is the next Riftbound ban announcement?
+
+**Friday 12 March 2027, then Friday 9 April 2027.** Riot has said that from 2027 it will announce bans on the Friday two weeks before each Continental event and the Friday two weeks after it. The first 2027 Continental it has scheduled is **Dallas, 26 to 28 March 2027**, so those are the two Fridays. We worked the dates out from Riot's rule; Riot has not published them as dates itself, and it may announce no bans on either day.
+
+| Date | What happens |
+|---|---|
+| 5 to 7 February 2027 | Madrid Regional, played on the current list |
+| 12 to 14 February 2027 | Philadelphia Regional, played on the current list |
+| **Friday 12 March 2027** | Ban window before Dallas |
+| 26 to 28 March 2027 | Dallas Continental |
+| **Friday 9 April 2027** | Ban window after Dallas |
+
+"The current list" means the one at the top of this page, in force since 23 November 2026. Sources: [Riot's ban announcement](https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026/) and [Riot's early 2027 event dates](https://playriftbound.com/en-us/news/organizedplay/riftbound-premier-play-early-2027-events).
 
 ## November 2026 update: 10 more bans, led by Riven
 
@@ -8105,7 +8123,7 @@ For the complete, always-current picture — including March's original 7 bans �
       "Riot bans Riven, Broken Blade, Baited Hook, Dazzling Aurora and seven more Riftbound cards from 23 November 2026. The list, Riot's reasons and prices.",
     author: "RiftCompare",
     date: "2026-11-14",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     readMins: 8,
     tags: ["banlist", "news", "competitive", "meta", "radiance"],
     shop: [
@@ -8116,7 +8134,7 @@ For the complete, always-current picture — including March's original 7 bans �
       "**Riven drove the wave:** Riot says Riven decks were 43% of registered decks at the European Regional Championship and took three of the top four places.",
       "**The money is in three Origins cards.** On 13 November, before the news, the cheapest Baited Hook we tracked was $30.37, Dazzling Aurora $15.82 and Zhonya's Hourglass $8.85; the other seven cards together cost under $7.",
       "**The global ban list is over.** Lists now follow each regional circuit, and these bans wait for Radiance's release in Korea and the Traditional Chinese regions.",
-      "**From 2027 bans come in set windows:** the Friday two weeks before each Continental event and the Friday two weeks after.",
+      "**From 2027 bans come in set windows:** the Friday two weeks before each Continental event and the Friday two weeks after. For Dallas (26 to 28 March) that is **12 March and 9 April 2027**.",
     ],
     faq: [
       {
@@ -8256,6 +8274,8 @@ We are not going to tell you where these prices go next. A ban usually removes t
 ## What changes from 2027: ban windows
 
 The announcement also changes how bans are scheduled. From 2027, Riot says it will use **ban windows**: an announcement on the Friday two weeks before each Continental event, and another on the Friday two weeks after it. The aim is that players know in advance which Fridays can bring a ban, instead of a wave arriving whenever a problem gets bad enough.
+
+**The first two windows are Friday 12 March and Friday 9 April 2027.** We worked those out from Riot's rule and its [event dates](https://playriftbound.com/en-us/news/organizedplay/riftbound-premier-play-early-2027-events): the Dallas Continental runs 26 to 28 March 2027. The Madrid Regional (5 to 7 February) and the Philadelphia Regional (12 to 14 February) come before them. The **[ban list](/guides/riftbound-banlist-explained)** has the full calendar.
 
 Two more signals for next year:
 

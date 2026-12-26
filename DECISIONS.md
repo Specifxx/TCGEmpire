@@ -30687,3 +30687,11 @@ carry that date. The two pages link to each other.
 Bill: "I think we can get rid of our rating from our website homepages - i think its pointless for now. 39 is too few and a rating
 under 4.5 isnt particularly good". The home page no longer shows the score or the reviews beside it. Visitors can still rate the site
 from the footer, and the scores keep being collected, so the block can come back when the number helps. The hero's rating line and the region homes' reviews are gone; the Premium page keeps its rating and reviews.
+
+## 2026-12-26: The ban list guide answers "when is the next ban?"
+
+Riot said in its November announcement that from 2027 bans are announced on the Friday two weeks before each Continental and the Friday
+two weeks after, and scheduled the first one, Dallas, for 26 to 28 March 2027. That makes 12 March and 9 April 2027. The ban list guide opens
+its text with those two dates and a small calendar, and the November ban article repeats them. Both say that we worked the dates out and that Riot may
+ban nothing on either day. When Riot names the next Continental, or after 9 April, change the section, its FAQ entry and the article's line.
+`BANLIST_UPDATED` stays the last wave's date: no card changed.
