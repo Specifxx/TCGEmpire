@@ -64,7 +64,8 @@ async function main() {
 
   // ── Feedback ──────────────────────────────────────────────────────────────
   const feedback = await prisma.feedback.findMany({
-    where: ALL ? {} : { status: "NEW" },
+    // A bare star rating has no words to act on and already counts in the site's score.
+    where: ALL ? {} : { status: "NEW", message: { not: "" } },
     orderBy: { createdAt: "desc" },
     take: 500,
   });
