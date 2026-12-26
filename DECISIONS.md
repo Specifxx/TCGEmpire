@@ -30681,3 +30681,16 @@ the deals of the day; the guide answers the buying question from our own daily s
 against the lowest of 27 to 30 November. A gap of 40% or more is left out as one odd listing: Radiance in the US was one store's US$57.88 that
 weekend, so the guide gives the prices either side of it and says why. The shops' sale terms were read on their own pages on 25 December and
 carry that date. The two pages link to each other.
+
+## 2026-12-26: Leaked Legacy Legends get one labelled page, and stay out of the reveal log
+
+Owner: "All the legends for riftbound legacy have been leaked so we need to research it and make a blog post with real images and get it
+indexed". `/guides/riftbound-legacy-legends` (`lib/content/legacy-legends-article.ts`) is the Legends page planned since 9 December.
+
+- **Not all twelve leaked.** Photos of store display cards show five (Karma, Vladimir, Illaoi, Heimerdinger, Tryndamere); Riot has shown two
+  (Lux, Singed); Ashe and Garen are names only and three are unnamed. The page says so.
+- **Leaks live on that page only.** The reveal log, the catalogue, the galleries, the feed and `LEGACY_LEGENDS_CONFIRMED` still take a card only
+  when Riot or a partner shows it. Each photo's caption says "leaked, not confirmed by Riot" and names the video it was seen in. A card
+  drawn by a fan from the photos (a mock-up) is never used.
+- **The missing three as Chaos Legends is our inference**, from the order of domain pairs in Origins, Spiritforged and Unleashed, and is labelled as ours.
+- When Riot shows a Legend: put the official picture and wording on the page and change its row's status.

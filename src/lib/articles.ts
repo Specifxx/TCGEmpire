@@ -13,6 +13,7 @@ import { RIOT_DRAWINGS_ARTICLES } from "./content/riot-drawings-articles";
 import { COLLECTION_ARTICLES } from "./content/collection-articles";
 import { TREND_ARTICLES } from "./content/trend-articles";
 import { LEGACY_DECEMBER_ARTICLES } from "./content/legacy-december-articles";
+import { LEGACY_LEGENDS_ARTICLES } from "./content/legacy-legends-article";
 import { BOX_CHOICE_ARTICLES } from "./content/box-choice-articles";
 import { BOXING_DAY_ARTICLES } from "./content/boxing-day-articles";
 import { monthYear } from "./content/month-year";
@@ -13401,11 +13402,9 @@ That doesn't make top-two by 2028 a sure thing, and it's genuinely possible to b
   },
   // PREVIEW-SEASON NOTE (2026-12-09, DECISIONS "Legacy release push"): Google
   // sends every Legacy query here, so new reveals go in this post first, newest
-  // on top, under "When and where to watch". The day the FIRST Legacy Legend
-  // card is revealed, write /guides/riftbound-legacy-legends on the pattern of
-  // /guides/riftbound-radiance-legends (lib/content/radiance-tier-guides.ts),
-  // tag it "legacy", and add it to the legacy links in app/sets/[set]/page.tsx;
-  // before that it would only repeat this post and the Champion Decks post.
+  // on top, under "When and where to watch". The Legends have their
+  // own page since 2026-12-26, /guides/riftbound-legacy-legends (lib/content/
+  // legacy-legends-article.ts): when Riot shows a Legend, change it there too.
   // 14 Dec 2026: Legacy's first new champion, read off the Convergence Fest stage
   // reveal images (13 Dec). Same pattern as the K'Sante and Seraphine Radiance
   // spoiler posts. No hero: we do not re-host Riot's card art before its gallery
@@ -13605,7 +13604,7 @@ There is no Legacy single to buy yet, and no honest price for one. What you can 
       },
       {
         q: "Are there Riftbound Legacy leaks?",
-        a: "Not on this page. Every card here was shown in public, by Riot or by one of its preview partners, and is credited to where it was shown. We do not publish datamined files, private-server screenshots or stolen product, and we have not seen a full Legacy card list that Riot has confirmed.",
+        a: "Not on this page. Every card here was shown in public, by Riot or by one of its preview partners, and is credited to where it was shown. We do not publish datamined files, private-server screenshots or stolen product, and we have not seen a full Legacy card list that Riot has confirmed. Photos of five Legends on store display cards have been going round since 24 December: they are on our Legacy Legends page, labelled as leaks, because Riot has not confirmed them.",
       },
       {
         q: "Which champions are in Riftbound Legacy?",
@@ -13633,6 +13632,8 @@ Tap a card's name for its own page. Where a card prints a symbol we write the wo
 ### What the first cards tell us
 
 **Singed is a Legend, and he is new to Riftbound** ([what Mad Chemist does](/blog/riftbound-singed-legend-mad-chemist)). He is the first of the "four more friends" Riot promised, and he has never had a Riftbound card in any form. His Legend wants a friendly token to die every turn, which lines up with the Scrap tokens that Heimerdinger's *Upgrade!!!* makes and the Ionian token from *Conflicted Conscript*. His second printing, 252/239, is the first Legacy chase card anyone has seen.
+
+**Five more Legends have leaked.** Photos of store display cards for Karma, Vladimir, Illaoi, Heimerdinger and Tryndamere appeared on 24 December. Riot has not confirmed them, so they are not in the list above. [All twelve Legacy Legends](/guides/riftbound-legacy-legends) has the photos, the text and what is still unknown.
 
 **"United" is a new word.** Lux's Legend gives your spells and abilities Repeat during a showdown where you or an ally is United. The reminder text on the card says what that means: the showdown began with two or more friendly units. So Lux pays you for attacking and defending in groups. Riot has not published Legacy's rules update yet, so treat the exact wording as provisional. [Legacy's mechanics explained](/blog/riftbound-legacy-mechanics-explained) goes through each one.
 
@@ -13736,6 +13737,7 @@ The numbered list as it fills, with filters, is on [the Legacy card list](/sets/
   ...BOXING_DAY_ARTICLES,
   ...BOX_CHOICE_ARTICLES,
   ...LEGACY_DECEMBER_ARTICLES,
+  ...LEGACY_LEGENDS_ARTICLES,
   {
     slug: "riftbound-gift-of-the-rift-bundle",
     category: "blog",
