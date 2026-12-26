@@ -126,17 +126,20 @@ test("the wordmark, not a nav control, is what pays for the tablet band", () => 
   assert.doesNotMatch(code, /tracking-tight text-white sm:block/, "the wordmark must not turn back on at sm");
 });
 
-test("the phone slot is the Premium drop-down, from 400px (owner, 2026-12-25; a plain link before)", () => {
+test("the phone slot is the Premium drop-down, beside the search from 350px (owner, 2026-12-25 and 26)", () => {
   // Owner, 25 Dec: "we do want like premium to be like a drop down on the navigation pane ... And on mobile phone as well". The
-  // same pill as the desktop row's; below 400px the menu's own Premium list (CinematicNavMenu) has everything.
+  // same pill as the desktop row's; below 350px the menu's own Premium list (CinematicNavMenu) has everything. 26 Dec: "still a
+  // bit glitchy": squeezed between Database and the flag it was cramped, and gone on every phone under 400px. It moved a row down.
   const code = readCode(NAVBAR);
-  const row = code.slice(code.indexOf("h-16 w-full items-center"), code.indexOf("<HeaderSearchSlot>"));
+  const top = code.slice(code.indexOf("h-16 w-full items-center"), code.indexOf("<HeaderSearchSlot>"));
+  assert.doesNotMatch(top, /<PremiumMenu/, "not in the crowded top row");
+  const row = code.slice(code.indexOf("<HeaderSearchSlot mobile>"));
   const cls = /<PremiumMenu className="([^"]*)"/.exec(row)?.[1] ?? "";
   // shrink-0 here and nowrap in the stylesheet: BOTH are load-bearing, see the next test.
-  for (const t of ["hidden", "min-[400px]:block", "shrink-0", "lg:hidden"]) assert.ok(cls.split(/\s+/).includes(t), `the pill must keep "${t}" (has: ${cls})`);
+  for (const t of ["hidden", "min-[350px]:block", "shrink-0", "lg:hidden"]) assert.ok(cls.split(/\s+/).includes(t), `the pill must keep "${t}" (has: ${cls})`);
   const css = readFileSync(new URL("../src/components/plans/plans.css", import.meta.url), "utf8");
   assert.match(css, /\.pl-menu-btn \{[^}]*white-space: nowrap/);
-  assert.match(css, /@media \(max-width: 639px\) \{ \.pl-menu-btn \{ gap: 4px; min-height: 44px; padding: 6px 8px; font-size: 0\.76rem/, "the small pill, still a full tap target");
+  assert.match(css, /@media \(max-width: 639px\) \{ \.pl-menu-btn \{ gap: 6px; min-height: 44px;/, "a full tap target");
 });
 
 test("Pricing (was Premium) cannot wrap AND cannot shrink — two screenshots' worth of bugs", () => {
