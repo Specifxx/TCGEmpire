@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { GOLD_TOOLS, TIER_NAME, type IconName, type PlanLevel } from "@/lib/plans";
 import { PLAN_SITE } from "@/lib/plan-config";
 import { Medal, PlanIcon } from "./PlanArt";
@@ -50,19 +50,24 @@ export function PremiumPanelList({ region }: { region?: string }) {
 
 /**
  * The header's own Premium item. Hover or press opens it; the label is a button, so a tap never leaves the page. The panel hangs
- * from the bar (position fixed under it), so it is never cut off by the header's own width.
+ * from the bar (position fixed under it), so it is never cut off by the header's own width. `compact` is the star alone, for a
+ * phone header with no room for the word.
  */
-export function PremiumMenu({ region, className = "", label }: { region?: string; className?: string; label?: ReactNode }) {
+export function PremiumMenu({ region, className = "", label, compact = false }: { region?: string; className?: string; label?: ReactNode; compact?: boolean }) {
   const { level } = usePlan();
   const [open, setOpen] = useState(false);
   const [top, setTop] = useState(64);
   const wrap = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>();
+  const hovered = useRef(false);
   const id = useId();
+  const place = () => {
+    const bar = wrap.current?.closest("header");
+    if (bar) setTop(Math.max(0, Math.round(bar.getBoundingClientRect().bottom)));
+  };
   const show = () => {
     clearTimeout(timer.current);
-    const bar = wrap.current?.closest("header");
-    if (bar) setTop(Math.round(bar.getBoundingClientRect().bottom));
+    place();
     setOpen(true);
   };
   const hideSoon = () => {
@@ -77,14 +82,24 @@ export function PremiumMenu({ region, className = "", label }: { region?: string
       wrap.current?.querySelector<HTMLElement>(".pl-menu-btn")?.focus();
     };
     const out = (e: PointerEvent) => !wrap.current?.contains(e.target as Node) && setOpen(false);
-    const shut = () => setOpen(false);
+    // A phone's page moves a few pixels by itself (the address bar folding, a picture arriving), and that used to snap the menu shut
+    // under the finger. The panel now keeps to the bar, and only a real scroll of the page away from it closes it.
+    const from = window.scrollY;
+    const moved = () => (Math.abs(window.scrollY - from) > 80 ? setOpen(false) : place());
+    // Over the phone's bottom bar, which covered the plans button.
+    const bar = wrap.current?.closest<HTMLElement>("header");
+    const layer = bar?.style.zIndex ?? "";
+    if (bar) bar.style.zIndex = "200";
     document.addEventListener("keydown", key);
     document.addEventListener("pointerdown", out);
-    window.addEventListener("scroll", shut, { passive: true });
+    window.addEventListener("scroll", moved, { passive: true });
+    window.addEventListener("resize", place);
     return () => {
+      if (bar) bar.style.zIndex = layer;
       document.removeEventListener("keydown", key);
       document.removeEventListener("pointerdown", out);
-      window.removeEventListener("scroll", shut);
+      window.removeEventListener("scroll", moved);
+      window.removeEventListener("resize", place);
     };
   }, [open]);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -92,29 +107,42 @@ export function PremiumMenu({ region, className = "", label }: { region?: string
     <div
       ref={wrap}
       className={`pl pl-menu ${className}`}
-      onPointerEnter={(e) => e.pointerType === "mouse" && show()}
+      onPointerEnter={(e) => {
+        if (e.pointerType !== "mouse") return;
+        hovered.current = !open;
+        show();
+      }}
       onPointerLeave={(e) => e.pointerType === "mouse" && hideSoon()}
       onBlur={(e) => e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node) && setOpen(false)}
     >
       {level ? (
-        <a href={PLAN_SITE.plansHref} className="pl-menu-btn is-member" data-premium-home>
-          <Medal tier={level} size={20} uid="nav" />
-          {label ?? "Premium"}
+        <a href={PLAN_SITE.plansHref} className={`pl-menu-btn is-member${compact ? " is-compact" : ""}`} aria-label={compact ? "Premium dashboard" : undefined} data-premium-home>
+          <Medal tier={level} size={20} uid={id.replace(/:/g, "")} />
+          {compact ? null : label ?? "Premium"}
         </a>
       ) : (
       <button
         type="button"
-        className="pl-menu-btn premium-cta"
+        className={`pl-menu-btn premium-cta${compact ? " is-compact" : ""}`}
+        aria-label={compact ? "Premium" : undefined}
         aria-expanded={open}
         aria-controls={id}
-        // A mouse has already opened it by hovering: the press keeps it open. Touch and keyboard toggle.
-        onClick={(e) => (open && (e.nativeEvent as PointerEvent).pointerType !== "mouse" ? setOpen(false) : show())}
+        // Hovering has already opened it for a mouse: the first press keeps it open. Every other press toggles. Never read the
+        // click's own pointerType: not every phone browser sends one, and a second tap then did not close the menu.
+        onClick={() => {
+          if (open && !hovered.current) setOpen(false);
+          else {
+            if (compact && !open) planClick("nav:premium-star");
+            show();
+          }
+          hovered.current = false;
+        }}
       >
-        {label ?? "Premium"}
-        <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m1.5 3 3.5 3.5L8.5 3" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        {compact ? <svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z" /></svg> : label ?? "Premium"}
+        {!compact && <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m1.5 3 3.5 3.5L8.5 3" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>}
       </button>
       )}
-      <div id={id} className="pl-menu-panel" hidden={!open} style={{ top }} onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
+      <div id={id} className="pl-menu-panel" hidden={!open} style={{ top, "--pl-top": `${top}px` } as CSSProperties} onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
         <PremiumPanelList region={region} />
       </div>
     </div>
