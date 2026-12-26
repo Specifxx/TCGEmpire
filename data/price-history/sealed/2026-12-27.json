@@ -28,7 +28,7 @@
       "CA": 119999,
       "EU": 71400,
       "UK": 71999,
-      "US": 81300
+      "US": 82797
     },
     "LGC|Booster Pack": {
       "AU": 999,
@@ -44,7 +44,7 @@
       "US": 3499
     },
     "LGC|Bundle Case": {
-      "US": 79833
+      "US": 79831
     },
     "LGC|Champion Deck": {
       "AU": 3600,
@@ -97,7 +97,7 @@
     "LGC|Pre-Rift Kit": {
       "CA": 3999,
       "EU": 3790,
-      "US": 6990
+      "US": 6988
     },
     "LGC|Proving Grounds 2nd Edition": {
       "CA": 4499,
@@ -168,7 +168,7 @@
       "CA": 8499,
       "EU": 3990,
       "SG": 6912,
-      "US": 4499
+      "US": 4599
     },
     "OGN|Champion Deck (Viktor) Display": {
       "US": 39999
@@ -179,7 +179,7 @@
       "EU": 3190,
       "SG": 3397,
       "UK": 1700,
-      "US": 2449
+      "US": 2149
     },
     "OGN|Sealed": {
       "EU": 180000
@@ -208,7 +208,7 @@
     },
     "OGS|Proving Grounds": {
       "AU": 9995,
-      "CA": 4395,
+      "CA": 4995,
       "EU": 3195,
       "SG": 4146,
       "UK": 2399,
@@ -231,7 +231,7 @@
       "EU": 50000,
       "SG": 71456,
       "UK": 44999,
-      "US": 49996
+      "US": 48996
     },
     "RAD|Booster Pack": {
       "AU": 999,
@@ -258,7 +258,7 @@
     "RAD|Nexus Night Pack": {
       "EU": 290,
       "UK": 400,
-      "US": 440
+      "US": 500
     },
     "RAD|Pre-Rift Event Kit": {
       "EU": 80800,
@@ -342,7 +342,7 @@
       "CA": 124999,
       "EU": 59789,
       "UK": 66750,
-      "US": 97400
+      "US": 99895
     },
     "SFD|Booster Pack": {
       "AU": 1200,
@@ -452,7 +452,6 @@
       "US": 599
     },
     "UNL|Bundle": {
-      "CA": 6999,
       "EU": 7250,
       "SG": 9497,
       "US": 5000
@@ -621,7 +620,7 @@
       "EU": 10990,
       "SG": 18408,
       "UK": 10000,
-      "US": 9499
+      "US": 8999
     },
     "leagueoflegendsriftboundstarterdecks": {
       "CA": 7499,
@@ -724,15 +723,14 @@
       "CA": 139999
     },
     "riftboundworldsbundle2026": {
-      "US": 16500
+      "US": 16800
     },
     "riftboundxkdacouturecollection": {
-      "CA": 35000,
       "US": 23000
     },
     "riftboundxkdacouturecollectionsealedprom": {
       "CA": 34999,
-      "US": 23199
+      "US": 23549
     },
     "riftboundxt12025worldchampionplayerbundl": {
       "US": 17999
