@@ -30681,3 +30681,11 @@ the deals of the day; the guide answers the buying question from our own daily s
 against the lowest of 27 to 30 November. A gap of 40% or more is left out as one odd listing: Radiance in the US was one store's US$57.88 that
 weekend, so the guide gives the prices either side of it and says why. The shops' sale terms were read on their own pages on 25 December and
 carry that date. The two pages link to each other.
+
+## 2026-12-26: The ban list guide answers "when is the next ban?"
+
+Riot said in its November announcement that from 2027 bans are announced on the Friday two weeks before each Continental and the Friday
+two weeks after, and scheduled the first one, Dallas, for 26 to 28 March 2027. That makes 12 March and 9 April 2027. The ban list guide opens
+its text with those two dates and a small calendar, and the November ban article repeats them. Both say that we worked the dates out and that Riot may
+ban nothing on either day. When Riot names the next Continental, or after 9 April, change the section, its FAQ entry and the article's line.
+`BANLIST_UPDATED` stays the last wave's date: no card changed.
