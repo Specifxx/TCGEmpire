@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "at": "2026-12-25T21:23:10Z",
+  "site": "scentcompare",
+  "kind": "suggest-store",
+  "page": "/list-your-store",
+  "product": null,
+  "store": "Pasteur Pharmacy",
+  "storeUrl": "pasteurpharmacy.com",
+  "region": "US",
+  "shown": null,
+  "actual": null,
+  "issue": "owner",
+  "note": "Store owner request. Platform: shopify. Established US pharmacy and beauty retailer with fragrances and grooming products. Please review and index our eligible perfume and cologne variants with supported barcodes, and refresh their prices and stock daily. All purchases are completed on our US storefront.",
+  "resolution": "Accepted: added in a pull request on 26 Dec 2026.",
+  "closedAt": "2026-12-26"
+}
