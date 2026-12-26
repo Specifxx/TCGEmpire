@@ -3,7 +3,7 @@ on: { push: { branches: [claude/premium-phone-oneoff] } }
 permissions: { contents: write }
 jobs:
   look:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     strategy:
       fail-fast: false
@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { sparse-checkout: oneoff }
       - run: |
-          mkdir -p /tmp/w && cp oneoff/*.js /tmp/w && cd /tmp/w && npm init -y >/dev/null && npm i playwright@1.56 >/dev/null && npx playwright install --with-deps webkit >/dev/null 2>&1
+          mkdir -p /tmp/w && cp oneoff/*.js /tmp/w && cd /tmp/w && npm init -y >/dev/null && npm i playwright 2>&1 | tail -3 && npx playwright install --with-deps webkit 2>&1 | tail -5
           for s in ${{ matrix.group }}; do SITE=$s timeout 170 node pb.js || true; done
       - uses: actions/upload-artifact@v4
         if: always()
@@ -21,7 +21,7 @@ jobs:
   collect:
     needs: look
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@v4
         with: { path: all, merge-multiple: true }
