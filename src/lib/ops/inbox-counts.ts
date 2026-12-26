@@ -1,7 +1,7 @@
 // How many things are waiting in the inbox, for the admin badge and the monitor.
 //
 // "New" per queue:
-//   feedback, wrong-price reports  status NEW        (the admin already works these)
+//   feedback, wrong-price reports  status NEW        (feedback with words only: a bare star rating has nothing to action)
 //   store suggestions              status pending
 //   support tickets                status OPEN
 //   contact messages               created since the owner last opened the Inbox page.
@@ -22,7 +22,7 @@ export async function getInboxCounts(): Promise<InboxCounts> {
 
   const [contact, feedback, sugg, reports, support] = await Promise.all([
     prisma.contactMessage.aggregate({ where: { createdAt: { gt: seen } }, _count: { _all: true }, _min: { createdAt: true } }),
-    prisma.feedback.aggregate({ where: { status: "NEW" }, _count: { _all: true }, _min: { createdAt: true } }),
+    prisma.feedback.aggregate({ where: { status: "NEW", message: { not: "" } }, _count: { _all: true }, _min: { createdAt: true } }),
     prisma.storeSuggestion.aggregate({ where: { status: "pending" }, _count: { _all: true }, _min: { createdAt: true } }),
     prisma.priceReport.aggregate({ where: { status: "NEW" }, _count: { _all: true }, _min: { createdAt: true } }),
     prisma.supportTicket.aggregate({ where: { status: "OPEN" }, _count: { _all: true }, _min: { createdAt: true } }),
