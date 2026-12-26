@@ -30695,3 +30695,15 @@ two weeks after, and scheduled the first one, Dallas, for 26 to 28 March 2027. T
 its text with those two dates and a small calendar, and the November ban article repeats them. Both say that we worked the dates out and that Riot may
 ban nothing on either day. When Riot names the next Continental, or after 9 April, change the section, its FAQ entry and the article's line.
 `BANLIST_UPDATED` stays the last wave's date: no card changed.
+
+## 2026-12-26: The Premium email shows every plan, and one batch of 100 goes out
+
+Owner: "lets update our premium email to include more features and send a batch of 100 to the most recent users". Marketing mail has been off since 22 December.
+
+- **One batch, held by code.** `MARKETING_ALLOWED` lets only `premium-offer` through, and `PREMIUM_OFFER_CAP` (100) counts every account that got this campaign, so no
+  second batch, admin button or re-send can go past it. The newest accounts go first; paying members, admins and anyone who opted out never get it. An account the
+  November email reached can get this one. A larger number needs the owner's own yes.
+- **Opt-outs fail closed.** A failed read of the opt-out table used to count as "nobody opted out". It now stops the run.
+- **The email.** The nine Gold tools with the site's own names and lines, eight Silver features, three live deals, Silver and Gold prices with their checkout links, one
+  line for stores (Diamond), the 30-day guarantee, and Silver's rise on 1 January as one plain sentence that disappears that day. The look is the Premium pages' own
+  night-sky gradient. Pop-ups are not mentioned: they are off for everyone.
