@@ -58,6 +58,17 @@ export function Card({ title, aside, children, className = "", ...rest }: { titl
   );
 }
 
+/** One figure of a view's headline row. */
+export function Tile({ label, value, tone = "text-white", children, ...rest }: { label: string; value: string; tone?: string; children: ReactNode } & Record<`data-${string}`, string | undefined>) {
+  return (
+    <div {...rest} className="card-surface min-w-0 rounded-2xl border border-ink-700 p-3 sm:p-4">
+      <div className="truncate text-xs font-semibold text-slate-400">{label}</div>
+      <div className={`num mt-1 truncate text-2xl font-extrabold ${tone}`}>{value}</div>
+      <div className="mt-1 truncate text-xs text-slate-400">{children}</div>
+    </div>
+  );
+}
+
 /** A section that opens on a tap, with its one figure on the closed line. */
 export function Fold({ title, aside, open, children, id, ...rest }: { title: ReactNode; aside?: ReactNode; open?: boolean; children: ReactNode; id?: string } & Record<`data-${string}`, string | undefined>) {
   return (

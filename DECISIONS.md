@@ -30775,3 +30775,14 @@ Owner: "Premium is still super glitchy on mobile phones and also I don't want tw
 - `PremiumMenu` is now ONE link for everyone, the same width before and after the account answers (this browser remembers the last
   plan). For a visitor a tap opens the list; a member goes to the dashboard. A tap before the scripts arrive still leads there. The
   list hangs from `<body>` and on a phone is a sheet under the header with its own scroll. `tests/premium-menu-phone.test.ts`.
+
+## 2026-12-27 · Daily profit is a day's earnings less the 30-day average cost
+
+Owner: "I want the earnings dashboard to start off with by source first ... another tab, like, you know, daily profits, which ... averages
+out all of our costs over the last 30 days and then subtracts like the earnings."
+
+- `/admin/earnings` opens its graph by source; the clicks graph still opens by site. A split in the address wins over both.
+- New view `?view=profit`. Every cost dated in the last 30 days, one-off and yearly bills too, is added up and shared equally between the
+  30 days; a day's profit is what it earned less that share. The 30 days end today, so they add up to the overview's "Profit, 30 days".
+- The three newest days are pale and out of "days in profit": the networks are still adding sales to them.
+- The sum lives only in `src/lib/earnings/daily-profit.ts`. Anything else that states a day's profit (the owner's email) calls it.

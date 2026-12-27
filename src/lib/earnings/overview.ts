@@ -10,6 +10,7 @@ import { STORED_OVERDUE_MS } from "./stored";
 /** The dashboard's views. Each loads only what it shows. */
 export const VIEWS = [
   { key: "overview", label: "Overview" },
+  { key: "profit", label: "Daily profit" },
   { key: "sites", label: "Sites" },
   { key: "selling", label: "Selling" },
   { key: "clicks", label: "Clicks" },
