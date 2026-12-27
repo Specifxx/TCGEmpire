@@ -17,7 +17,7 @@ import { TrialPriceBlock } from "./TrialPriceBlock";
 import { TierComparisonTable } from "./TierComparisonTable";
 import { planSwitchPriceLabel } from "@/lib/plan-switch-price";
 import { MONEY_BACK_LINE, PREMIUM_PROMISE } from "@/lib/premium-plan-copy";
-import { PAB2, pabCurrent, pabEnsureArm, pabKey } from "@/lib/premium-ab";
+import { PAB2, PAB4, pabCurrent, pabEnsureArm, pabKey } from "@/lib/premium-ab";
 import { dfn1Checkout } from "@/lib/deal-finder-name";
 import {
   PREMIUM_PRICE_LABEL,
@@ -129,14 +129,18 @@ function PremiumDialog({ onClose, initialTier }: { onClose: () => void; initialT
   // P2 (lib/premium-ab.ts, 7-14 Dec): arm B opens on Annual. Once per open, before any
   // click, so a visitor's own choice is never overridden; pab_seen is the exposure.
   // Only for someone being sold to: never a member, and only once /api/me has answered.
+  // P9 (PAB4, 29 Dec - 5 Jan): arm B shows the Day Pass as a button in place of the small pass line. Same exposure rule.
   const pabDone = useRef(false);
+  const [passButton, setPassButton] = useState(false);
   useEffect(() => {
-    if (pabDone.current || !loaded || premium || !premiumCheckout || pabCurrent()?.key !== PAB2.key) return;
+    const key = pabCurrent()?.key;
+    if (pabDone.current || !loaded || premium || !premiumCheckout || (key !== PAB2.key && key !== PAB4.key)) return;
     pabDone.current = true;
     const arm = pabEnsureArm();
     if (!arm) return;
     trackEvent("pab_seen", { pk: pabKey() });
-    if (arm === "b") setPlan("annual");
+    if (arm === "b" && key === PAB2.key) setPlan("annual");
+    if (arm === "b" && key === PAB4.key) setPassButton(true);
   }, [loaded, premium, premiumCheckout]);
   const annualForSellTier = sellTier === "plus" ? plusAnnual : premiumAnnual;
   const activePlan = annualForSellTier ? plan : "monthly";
@@ -485,7 +489,17 @@ function PremiumDialog({ onClose, initialTier }: { onClose: () => void; initialT
             <p className="mt-3 text-center text-[11px] font-medium text-gold/80 [[data-theme=light]_&]:text-gold">{premiumLockInLine()}</p>
           )}
           {/* One-off passes (lib/premium-pass.ts, 2026-12-11): the cheapest way in, one line, on /premium. */}
-          {!premium && (
+          {!premium && passButton && (
+            <Link
+              href="/premium?tab=passes&src=dialog"
+              onClick={onClose}
+              data-pass-link
+              className="mt-3 flex min-h-11 w-full items-center justify-center rounded-lg border border-gold/50 px-4 text-sm font-semibold text-gold transition hover:bg-gold/10"
+            >
+              Try a day for {PASSES.day.label}, no subscription →
+            </Link>
+          )}
+          {!premium && !passButton && (
             <p className="mt-3 text-center text-xs text-slate-400" data-pass-link>
               <Link href="/premium#passes" onClick={onClose} className="font-semibold text-gold hover:underline">
                 Or a one-off pass from {PASSES.day.label}, no subscription →

@@ -142,6 +142,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // P2 (Premium team): the upgrade pop-up opens on Annual (b) or Monthly (a), 7 to 20 Dec (lib/premium-ab.ts PAB2). Its read had
   // waited on a browser since 3 Dec; this line reads it from Vercel's API like every other test (action A27, call 21 Dec).
   // P4 (Premium team, action A27): a new account's welcome toast offers the Day Pass (b) or today's setup link (a), 21 to 27 Dec.
+  { id: "pab4", area: "revenue", what: "Rift upgrade pop-up shows a Day Pass button (b) vs the small pass line (a)", sites: ["rc"], event: "pab4", kit: false, arms: ["a", "b"], seen: "seen", goals: ["checkout"], from: "2026-12-29", to: "2027-01-04", pkEvents: { prefix: "pab4", stages: { seen: "pab_seen", checkout: "premium_checkout_started" } } },
   { id: "pab3", area: "revenue", what: "Rift welcome toast offers the US$0.99 Day Pass (b) vs the setup link (a)", sites: ["rc"], event: "pab3", kit: false, arms: ["a", "b"], seen: "seen", goals: ["checkout"], from: "2026-12-21", to: "2026-12-27", pkEvents: { prefix: "pab3", stages: { seen: "pab_seen", checkout: "premium_checkout_started" } } },
   { id: "pab2", area: "revenue", what: "Rift upgrade pop-up opens on Annual (b) vs Monthly (a)", sites: ["rc"], event: "pab2", kit: false, arms: ["a", "b"], seen: "seen", goals: ["checkout"], from: "2026-12-07", to: "2026-12-20", pkEvents: { prefix: "pab2", stages: { seen: "pab_seen", checkout: "premium_checkout_started" } } },
   // The test kit's first wave (lib/xp.ts, DECISIONS.md "The test kit", 2026-12-03).
