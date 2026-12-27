@@ -1,0 +1,152 @@
+{
+  "title": "RiftCompare Hot 40: Mordekaiser, Dominating remains at #1, Baron Nashor moves into the top 3 (global, 27 December 2026)",
+  "url": "https://riftcompare.com/rising/3sBp7cLB0bKk6KqaETD-UX7Si6hZc5Ye",
+  "takenAt": "2026-12-27T21:37:30.750Z",
+  "comparedWith": "2026-12-21",
+  "cards": 40,
+  "top": [
+    {
+      "place": 1,
+      "card": "Mordekaiser, Dominating",
+      "number": "RAD 137/167",
+      "price": "US$16.00",
+      "week": "+0.0%",
+      "move": "same"
+    },
+    {
+      "place": 2,
+      "card": "Baron Nashor",
+      "number": "UNL 147/219",
+      "price": "US$37.40",
+      "week": "+1.4%",
+      "move": "up 6"
+    },
+    {
+      "place": 3,
+      "card": "Thousand-Tailed Watcher",
+      "number": "OGN 116/298",
+      "price": "US$13.00",
+      "week": "+0.0%",
+      "move": "up 2"
+    },
+    {
+      "place": 4,
+      "card": "Astral Heron",
+      "number": "VEN 044/166",
+      "price": "US$21.75",
+      "week": "+29.9%",
+      "move": "up 94"
+    },
+    {
+      "place": 5,
+      "card": "Blade of the Exile",
+      "number": "RAD 150/167",
+      "price": "US$6.99",
+      "week": "+15.4%",
+      "move": "up 5"
+    },
+    {
+      "place": 6,
+      "card": "Falling Star",
+      "number": "OGN 029/298",
+      "price": "US$12.50",
+      "week": "+8.7%",
+      "move": "down 2"
+    },
+    {
+      "place": 7,
+      "card": "Rift Herald",
+      "number": "UNL 179/219",
+      "price": "US$13.99",
+      "week": "+0.0%",
+      "move": "down 1"
+    },
+    {
+      "place": 8,
+      "card": "Ahri, Nine-Tailed Fox (Showcase, Overnumbered)",
+      "number": "OGN 303/298",
+      "price": "US$193.00",
+      "week": "+0.0%",
+      "move": "down 1"
+    },
+    {
+      "place": 9,
+      "card": "Defy",
+      "number": "OGN 045/298",
+      "price": "US$0.68",
+      "week": "+36.0%",
+      "move": "up 8"
+    },
+    {
+      "place": 10,
+      "card": "Shady Spectacles",
+      "number": "VEN 137/166",
+      "price": "US$4.70",
+      "week": "+15.7%",
+      "move": "up 151"
+    }
+  ],
+  "climbers": [
+    {
+      "place": 35,
+      "card": "Neeko, Blending In",
+      "number": "RAD 167/167",
+      "price": "US$4.04",
+      "week": "+32.7%",
+      "move": "up 199"
+    },
+    {
+      "place": 10,
+      "card": "Shady Spectacles",
+      "number": "VEN 137/166",
+      "price": "US$4.70",
+      "week": "+15.7%",
+      "move": "up 151"
+    },
+    {
+      "place": 4,
+      "card": "Astral Heron",
+      "number": "VEN 044/166",
+      "price": "US$21.75",
+      "week": "+29.9%",
+      "move": "up 94"
+    }
+  ],
+  "drops": [
+    {
+      "card": "Galio, Indefatigable (Showcase, Signature, Promo)",
+      "number": "T1S 003*/005",
+      "from": "US$14,000.00",
+      "now": "US$6,000.00",
+      "change": "−57.1%"
+    },
+    {
+      "card": "Fury Rune (Showcase)",
+      "number": "SFD R01b",
+      "from": "US$9.75",
+      "now": "US$5.46",
+      "change": "−44.0%"
+    },
+    {
+      "card": "Miss Fortune, Buccaneer (Showcase, Promo)",
+      "number": "T1A 004/005",
+      "from": "US$67.00",
+      "now": "US$38.00",
+      "change": "−43.3%"
+    },
+    {
+      "card": "Order Rune (Promo)",
+      "number": "VEN R06B",
+      "from": "US$4.89",
+      "now": "US$3.33",
+      "change": "−31.9%"
+    },
+    {
+      "card": "Seraphine, Not Alone (Showcase, Promo)",
+      "number": "T1A 005/005",
+      "from": "US$74.97",
+      "now": "US$51.92",
+      "change": "−30.7%"
+    }
+  ]
+}
