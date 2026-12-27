@@ -30786,3 +30786,15 @@ out all of our costs over the last 30 days and then subtracts like the earnings.
   30 days; a day's profit is what it earned less that share. The 30 days end today, so they add up to the overview's "Profit, 30 days".
 - The three newest days are pale and out of "days in profit": the networks are still adding sales to them.
 - The sum lives only in `src/lib/earnings/daily-profit.ts`. Anything else that states a day's profit (the owner's email) calls it.
+
+## 2026-12-27 · No more emails to the owner
+
+Owner: "I dont want to receive emails - they dont do anything and I dont do much on it".
+
+- The ops monitor still runs every check about every three hours and still fills `/admin/health` and `/admin/hq`. Its alert, reminder and
+  "back to normal" emails and the Monday report ("Empire weekly") are off: `scripts/ops-monitor.ts` sends only while the repository
+  variable `OPS_EMAIL` is `on`, and it is unset. Nothing is recorded as told while it is off.
+- Red goes to the project instead: each run prints `OPEN RED | ...` lines, and one existing scheduled task reads them twice a day and has
+  them fixed. With no Monday email as the sign of life, that task also treats a monitor with no real run for 12 hours as red.
+- `growth-report.yml` stays: it has no schedule and mails the business inbox, never the owner, only when a job asks for the figures.
+- Not touched: members' emails, and visitors' messages to the site's inbox.

@@ -3,8 +3,10 @@
  *
  * Checks the things that quietly break a site nobody is watching (database transfer
  * limits, eBay, store prices, scheduled jobs, the live site, Stripe, email, the
- * inbox), stores the result for /admin/health, and emails the owner only when
- * something is RED. It also reads every sister site's status for Empire HQ
+ * inbox) and stores the result for /admin/health. NO EMAIL (owner, 2026-12-27:
+ * "I dont want to receive emails"): every red is printed in this run's log, which the
+ * project's own agents read twice a day and act on. The mail described below is sent
+ * only while the repository variable OPS_EMAIL is "on"; it is unset. It also reads every sister site's status for Empire HQ
  * (lib/hq/collect.ts) and, on Sunday evening (Monday in Sydney), asks the site to
  * send the ONE Monday report (/api/cron/weekly-report), falling back to its own
  * plain digest so silence is never ambiguous. Owner, 2026-11-02; DECISIONS.md,
@@ -28,7 +30,7 @@
  *       STRIPE_SECRET_KEY · CRON_SECRET · GITHUB_TOKEN · RESEND_API_KEY (optional) ·
  *       VERCEL_API_TOKEN/TEAM_ID (reads the firewall settings) ·
  *       OWNER_ALERT_EMAIL (optional) · DRY_RUN=1 prints and sends nothing ·
- *       OPS_DIGEST=1 sends the weekly digest now.
+ *       OPS_DIGEST=1 sends the weekly digest now · OPS_EMAIL=on lets any of the mail out.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -52,6 +54,8 @@ import { HQ_SNAPSHOT_KEY } from "../src/lib/hq/load";
 const STATE_FILE = process.env.OPS_STATE_FILE || ".ops-state/state.json";
 const DRY_RUN = process.env.DRY_RUN === "1";
 const FORCE_DIGEST = process.env.OPS_DIGEST === "1";
+/** Off since 2026-12-27 (owner: no emails). Nothing is marked as delivered while it is off. */
+const EMAIL_ON = process.env.OPS_EMAIL === "on";
 
 type Delivery = "sent" | "unavailable" | "failed";
 
@@ -184,8 +188,15 @@ async function main() {
   }
   for (const h of sisters) console.log(`  HQ [${h.severity.padEnd(7)}] ${h.key.padEnd(10)} ${h.summary}`);
 
+  // What the project reads (docs/ops-monitor.md): one line per red, here and on the sister sites.
+  const red = [...results.filter((r) => r.severity === "crit").map((r) => `${r.title}: ${r.summary}`), ...sisters.filter((h) => h.severity === "crit").map((h) => `${h.key}: ${h.summary}`)];
+  for (const line of red) console.log(`OPEN RED | ${line}`);
+  console.log(`OPEN RED TOTAL | ${red.length}`);
+
   let urgentUndelivered = false;
-  if (!planIsEmpty(plan)) {
+  if (!EMAIL_ON) {
+    console.log("Owner email is off (OPS_EMAIL is not \"on\"): no alert and no Monday report is sent.");
+  } else if (!planIsEmpty(plan)) {
     const outcome = await deliver(buildAlertEmail(plan));
     if (outcome === "sent") saved = markDelivered(saved, plan, now);
     else if (planIsUrgent(plan) && outcome === "failed") urgentUndelivered = true;
@@ -196,7 +207,7 @@ async function main() {
 
   // The Sunday schedule forces the digest (OPS_DIGEST=1); a skipped Sunday is caught up once the last one is
   // 6.5 days old. The very first run only starts the clock, so nothing arrives as a surprise on day one.
-  if (digestDue(saved, now, FORCE_DIGEST)) {
+  if (EMAIL_ON && digestDue(saved, now, FORCE_DIGEST)) {
     // The one Monday report is built by the site (it alone holds the reporting keys); this
     // monitor's own digest is the fallback, so a Monday without any email still means "stopped".
     const weekly = await weeklyReport();

@@ -92,10 +92,10 @@ and keep any cron or alert reader inside `liveRoute` / `withLiveData`.
 ## The site watches itself
 
 `.github/workflows/ops-monitor.yml` runs `scripts/ops-monitor.ts` every three hours and
-emails the owner only when something is RED (Neon transfer limits, eBay, price imports,
+prints every RED in its log as `OPEN RED | ...`, which the project reads twice a day. **No email to the owner, ever (owner, 2026-12-27:
+"I dont want to receive emails"): alerts and the Monday report are off (`OPS_EMAIL`), and never add another.** It checks (Neon transfer limits, eBay, price imports,
 scheduled jobs, the live site, Stripe, email, the inbox); `/admin/health` shows the same.
-It also collects every sister site's status for Empire HQ (`/admin/hq`) and sends the ONE
-Monday report (`src/lib/hq/`). A step only the owner can do goes in
+It also collects every sister site's status for Empire HQ (`/admin/hq`, `src/lib/hq/`). A step only the owner can do goes in
 `data/hq/owner-steps.json` (his weekly queue), not in a separate prompt.
 It runs in GitHub Actions on purpose, so it works when the database or the deploy is what
 broke. **When you add a scheduled job, an external API or anything with a limit, add a check
