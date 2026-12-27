@@ -62,9 +62,12 @@ function Suggested() {
       load={async () => {
         const d = await loadPicks(country);
         const rows = (ebay ? d.ebay : d.tcg.filter((p) => p.url && p.priceCents)).filter((p) => p.imageUrl).map((p) => ({ ...p, slug: p.key, set: p.key.split("-")[0] }));
-        // Boxes and bundles before cases: a suggestion for whoever looks at a box, not a US$900 case first.
-        const boxesFirst = [...rows].sort((a, b) => Number(/-case$/.test(a.key)) - Number(/-case$/.test(b.key)));
-        const { items, personal } = suggestOrder(withoutThisPage(boxesFirst, path), s.seen);
+        // Boxes and bundles first, cases after them: whoever looks at a US$100 box is not shown a US$650 case first.
+        const isCase = (p: { key: string }) => /-case$/.test(p.key);
+        const pool = withoutThisPage(rows, path);
+        const boxes = suggestOrder(pool.filter((p) => !isCase(p)), s.seen);
+        const personal = boxes.personal;
+        const items = [...boxes.items, ...suggestOrder(pool.filter(isCase), s.seen).items];
         return {
           personal,
           items: items.map((p) => ({

@@ -102,7 +102,7 @@ function overBuyButton(lift: number): boolean {
   return [...document.querySelectorAll<HTMLElement>('a[target="_blank"]')].some((a) => {
     if (a.closest(".sfy")) return false;
     const r = a.getBoundingClientRect();
-    if (r.width < 72 || r.height < 30 || r.bottom <= top || r.top >= bottom || r.right <= left) return false;
+    if (r.width < 52 || r.height < 30 || r.bottom <= top || r.top >= bottom || r.right <= left) return false;
     const s = getComputedStyle(a);
     return s.backgroundImage !== "none" || !/^(transparent|rgba\(.*, 0\))$/.test(s.backgroundColor);
   });
