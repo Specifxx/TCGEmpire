@@ -30799,7 +30799,7 @@ Owner: "I dont want to receive emails - they dont do anything and I dont do much
 - `growth-report.yml` stays: it has no schedule and mails the business inbox, never the owner, only when a job asks for the figures.
 - Not touched: members' emails, and visitors' messages to the site's inbox.
 
-## 2026-12-27 — dfn1: "Flip Finder" cut early, Deal Finder vs Arbitrage Finder runs on
+## 2026-12-27 · dfn1: "Flip Finder" cut early, Deal Finder vs Arbitrage Finder runs on
 
 - The 20 Dec cut rule fired on dfn1-flip. The stored counts (no Vercel calls) had the control's views inflated (2,377 deal vs 1,669
   flip vs 1,955 arb seen), so the arms were read as goal counts at the coin's even third each: buy clicks deal 250, flip 196, arb 263

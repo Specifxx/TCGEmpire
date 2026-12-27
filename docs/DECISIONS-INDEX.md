@@ -26,7 +26,7 @@ Months: [December 2026](#december-2026) · [November 2026](#november-2026) · [O
 
 | Date | Entry | Line |
 | --- | --- | ---: |
-| 2026-12-27 | [2026-12-27 — dfn1: "Flip Finder" cut early, Deal Finder vs Arbitrage Finder runs on](../DECISIONS.md#L30802) | 30802 |
+| 2026-12-27 | [2026-12-27 · dfn1: "Flip Finder" cut early, Deal Finder vs Arbitrage Finder runs on](../DECISIONS.md#L30802) | 30802 |
 | 2026-12-27 | [2026-12-27 · No more emails to the owner](../DECISIONS.md#L30790) | 30790 |
 | 2026-12-27 | [2026-12-27 · Daily profit is a day's earnings less the 30-day average cost](../DECISIONS.md#L30779) | 30779 |
 | 2026-12-26 | [2026-12-26 · The phone header is one row, and Premium is one steady button](../DECISIONS.md#L30766) | 30766 |
