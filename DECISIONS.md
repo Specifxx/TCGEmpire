@@ -30826,8 +30826,17 @@ this one is.
 
 RiftCompare has no `lib/xp.ts` kit: `lib/sg1.ts` is the twin (events `rift_sg1p`, `rift_sg1d`). The reader is `lib/earnings/experiments.ts`.
 
-## 2026-12-27 · Amazon.de is no longer read, so the earnings page stops asking for it
+## 2026-12-27 · Boxing Day look off, and the in-page ad where people decide
 
-- Owner, 26 Dec 2026: "forget about amazon germany". The evening read skips it, but the dashboard still called it late and asked
-  for a sign-in. `AMAZON_READ_STORES` (`lib/earnings/amazon.ts`) is every store but Amazon.de: the late notice, the Setup box and
-  its Chrome prompt, and the weekly report's gap line use it. Amazon.de's saved figures still count in every total.
+The owner, 27 Dec: "boxing day is now over so the sites should now go back to default theme with smarter ad placements".
+
+- **Look:** the Boxing Day and Boxing Week dressing ends on 26 Dec (it was set to run on to 31 Dec, then a January sales bar). The deal band and its ad row on the home page are gone; the usual hero leads again, with the home page's ordinary ad row.
+  The `/boxing-day` and January sales pages keep their addresses and plain text links: Reddit posts point at them.
+- **Ads, what was wrong:** the side rails and the phone top strip went off on 21 Dec, but the in-page TCGplayer block still hid itself on
+  phones (for the top strip) and on wide windows (for the rails). Neither was there, so those visitors had no in-page ad at all.
+- **Ads, now:** the block hides only while another TCGplayer block really shows (`phoneTcgHide`). On a product or set page it leads with
+  that set's own products and names the set when three or more are from it, else "Popular sealed". One block a page, moved from the very end to
+  right after the prices (product) or the products (set). Never above prices or content, never beside a buy button, never floating.
+- **Kept off:** the top banner, the side rails and the eBay strips. Tags are unchanged (`tcg_phone`), so clicks compare by date: before 27 Dec
+  against after. No A/B test. The switch for the rails
+  moved to `lib/gutter-switch.ts` so both blocks can read it without importing each other.

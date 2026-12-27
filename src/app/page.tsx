@@ -339,7 +339,7 @@ export default async function HomePage() {
   // client-side to whichever market the VISITOR is actually in (see its own
   // doc comment) — not just the AU baseline this page's ISR render bakes in.
   const topDealsByCountry = Object.fromEntries(COUNTRY_CODES.map((c, i) => [c, topDealsArr[i]])) as Record<Country, TopDeals>;
-  // Boxing Day and Boxing Week (24-31 Dec; owner, 2026-12-25: "more fancy and more ads"): the red band's real numbers per market.
+  // Boxing Day (24-26 Dec; owner, 2026-12-25: "more fancy and more ads"): the red band's real numbers per market.
   const push = boxingPush();
   const boxingStats = Object.fromEntries(
     COUNTRY_CODES.map((c, i) => {

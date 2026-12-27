@@ -20,7 +20,7 @@ test("the season follows New York's calendar every year", () => {
   assert.equal(offerPhase(Date.parse("2026-12-24T04:59:00Z")), "lastOrders");
   assert.equal(offerPhase(Date.parse("2026-12-24T05:00:00Z")), "boxingDay", "Boxing Day sales from Christmas Eve (owner, 2026-12-23)");
   assert.equal(offerPhase(Date.parse("2026-12-27T04:59:00Z")), "boxingDay");
-  assert.equal(offerPhase(Date.parse("2026-12-27T05:00:00Z")), "afterChristmas");
+  assert.equal(offerPhase(Date.parse("2026-12-27T05:00:00Z")), "everyday");
   assert.equal(offerPhase(Date.parse("2027-01-03T12:00:00Z")), "newYear");
   assert.equal(offerPhase(Date.parse("2027-01-08T06:00:00Z")), "everyday");
   assert.equal(offerPhase(Date.parse("2027-06-01T12:00:00Z")), "everyday");
@@ -58,7 +58,7 @@ test("the named shopping days land on their own dates every year, and none is gu
   assert.equal(at("2026-12-15T17:00:00Z"), "lastOrders");
   assert.equal(at("2027-12-13T17:00:00Z"), "greenMonday");
   assert.equal(at("2026-12-26T17:00:00Z"), "boxingDay");
-  assert.equal(at("2026-12-27T17:00:00Z"), "afterChristmas");
+  assert.equal(at("2026-12-27T17:00:00Z"), "everyday");
   assert.equal(at("2027-02-06T17:00:00Z"), "lunarNewYear");
   assert.equal(at("2027-02-08T17:00:00Z"), "lunarNewYear");
   assert.equal(at("2027-02-09T17:00:00Z"), "valentines");
@@ -90,10 +90,9 @@ test("the offer bar shows only while something dated is true, and its paid butto
   assert.equal(offerBarPaid("boxingDay", false, true, ms("2026-12-26T12:00:00Z")), false);
   assert.equal(offerBarDue("everyday", true, false, ms("2027-03-01T12:00:00Z")), true);
   assert.equal(offerBarPaid("christmas", true, true, ms("2026-12-05T12:00:00Z")), false);
-  // Boxing Week and the January sales' first week carry the bar too (owner, 2026-12-23: "leverage as much Boxing Day promotions as possible").
-  assert.equal(offerBarDue("afterChristmas", false, false, ms("2026-12-28T12:00:00Z")), true);
-  assert.equal(offerBarDue("newYear", false, false, ms("2027-01-03T12:00:00Z")), true);
-  assert.equal(offerBarPaid("afterChristmas", false, true, ms("2026-12-28T12:00:00Z")), false);
+  // The day after Boxing Day the bar is gone, and January has none (owner, 2026-12-27: "go back to default theme").
+  assert.equal(offerBarDue(offerPhase(ms("2026-12-27T12:00:00Z")), false, true, ms("2026-12-27T12:00:00Z")), false);
+  assert.equal(offerBarDue("newYear", false, true, ms("2027-01-03T12:00:00Z")), false);
   for (const p of ["everyday", "valentines", "lunarNewYear", "singlesDay", "greenMonday"] as const)
     assert.equal(offerBarDue(p, false, false, ms("2027-01-03T12:00:00Z")), false, p);
   assert.match(readFileSync("src/components/BfModeBar.tsx", "utf8"), /offerBarDue\(/);
@@ -104,7 +103,7 @@ test("in the browser the named days start at the visitor's own midnight (owner, 
   assert.equal(offerPhase(Date.parse("2026-12-23T13:00:00Z"), 660), "boxingDay");
   assert.equal(offerPhase(Date.parse("2026-12-23T13:00:00Z")), "lastOrders");
   assert.equal(offerPhase(Date.parse("2026-12-26T12:59:00Z"), 660), "boxingDay");
-  assert.equal(offerPhase(Date.parse("2026-12-26T13:00:00Z"), 660), "afterChristmas");
+  assert.equal(offerPhase(Date.parse("2026-12-26T13:00:00Z"), 660), "everyday");
   // London (0): its own Boxing Day; Toronto (-300) is New York's calendar.
   assert.equal(offerPhase(Date.parse("2026-12-24T00:00:00Z"), 0), "boxingDay");
   assert.equal(offerPhase(Date.parse("2026-12-24T04:59:00Z"), -300), "lastOrders");

@@ -1425,6 +1425,10 @@ export default async function CardPage({ params }: { params: { id: string } }) {
             )}
           </section>
 
+          {/* The page's one ad block, after the prices and their history and before the reading matter (owner, 2026-12-27: "smarter ad
+              placements"), this card's set first. It sat at the very end of the page until then. Never above a price. */}
+          <InlineAds setCode={card.setCode} pageType="card_detail" className="mt-6" at="bottom" />
+
           {/* ── OUR OWN ANALYSIS ────────────────────────────────────────────
               Still leads over the FAQ, the prices-by-market table and — most
               importantly — the affiliate eBay block at the very bottom of the
@@ -1820,8 +1824,6 @@ export default async function CardPage({ params }: { params: { id: string } }) {
           Play online on Rift Atlas
         </a>
       </p>
-      {/* Ads sit below the page's own content, never above it (2026-11-19, core-update quality pass). */}
-      <InlineAds setCode={card.setCode} pageType="card_detail" className="mt-8" at="bottom" />
     </div>
   );
 }
