@@ -126,4 +126,6 @@ export const ARM_KEYS: Record<string, string> = {
   pb: "pb1-arm",
   dbp: "db1p-arm",
   dbd: "db1d-arm",
+  sgp: "sg1p-arm",
+  sgd: "sg1d-arm",
 };
