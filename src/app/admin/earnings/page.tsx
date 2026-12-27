@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ClicksView } from "@/components/admin/earnings/ClicksView";
 import { EarningsNav, NavBody, NavLink, Skeleton } from "@/components/admin/earnings/EarningsNav";
 import { OverviewView, loadOverview } from "@/components/admin/earnings/OverviewView";
+import { ProfitView } from "@/components/admin/earnings/ProfitView";
 import { SellingView } from "@/components/admin/earnings/SellingView";
 import { SetupView } from "@/components/admin/earnings/SetupView";
 import { SitesView } from "@/components/admin/earnings/SitesView";
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
 // 7, 30 and 90 days and all time, on its own and combined, then costs and profit. Every figure is read from the source's
 // own reporting API (lib/earnings/sources.ts) or typed in under Setup; combined totals convert at the site's reference
 // rates (lib/fx.ts), so they are a guide, not an accounting figure.
-// Six views since 2026-12-22 (owner: "tidy up our earnings dashboard and make it better especially one phone"; the
+// Seven views (Daily profit joined 2026-12-27), split up since 2026-12-22 (owner: "tidy up our earnings dashboard and make it better especially one phone"; the
 // analytics page is one of them, "so everything's like there"): each loads and draws only its own part (components/admin/earnings), so the first screen is short and quick on a phone.
 
 const DISPLAY = ["AUD", "USD"] as const;
@@ -49,7 +50,8 @@ export default async function EarningsPage({ searchParams }: { searchParams: Sea
   const view: ViewKey = isViewKey(searchParams.view) ? searchParams.view : "overview";
   const range: RangeKey = isRangeKey(searchParams.range) ? searchParams.range : "30d";
   const display = (DISPLAY as readonly string[]).includes(String(searchParams.cur)) ? String(searchParams.cur) : "AUD"; // the owner's currency (2026-10-25)
-  const split: SplitKey = searchParams.split === "source" ? "source" : "site";
+  // Earnings open by source (owner, 2026-12-27); the clicks graph still opens by site.
+  const split: SplitKey = searchParams.split === "source" || searchParams.split === "site" ? searchParams.split : view === "clicks" ? "site" : "source";
   const fresh = searchParams.fresh === "1";
   const frame: Frame = {
     today: dayIn(Date.now()),
@@ -92,7 +94,14 @@ export default async function EarningsPage({ searchParams }: { searchParams: Sea
         <nav aria-label="Earnings views" className="mt-2 flex border-b border-ink-700">
           {VIEWS.map((v) => (
             <NavLink key={v.key} kind="view" active={v.key === view} href={frame.href({ view: v.key })} on={tab(true)} off={tab(false)}>
-              {v.label}
+              {v.key === "profit" ? (
+                <>
+                  <span className="hidden sm:inline">Daily profit</span>
+                  <span className="sm:hidden">Profit</span>
+                </>
+              ) : (
+                v.label
+              )}
             </NavLink>
           ))}
         </nav>
@@ -117,6 +126,7 @@ async function Figures({ frame, view, split, fresh }: { frame: Frame; view: View
   return (
     <>
       {view === "overview" && <OverviewView ctx={ctx} split={split} own={own!} />}
+      {view === "profit" && <ProfitView ctx={ctx} />}
       {view === "sites" && <SitesView ctx={ctx} />}
       {view === "selling" && <SellingView ctx={ctx} />}
       {view === "clicks" && <ClicksView ctx={ctx} split={split} />}

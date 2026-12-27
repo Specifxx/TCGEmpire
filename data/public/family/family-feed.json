@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-26T15:37:26.140Z",
+ "generatedAt": "2026-12-26T23:54:14.818Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -166,6 +166,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "Riftbound Radiance Showdown Decks",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Showdown%20Decks",
+   "cents": 2295,
+   "currency": "CAD",
+   "store": "Taps Games",
+   "image": "https://cdn.shopify.com/s/files/1/0556/6962/0933/files/raw_0be7d005-d414-49e1-abfa-ee82c801a306.png?v=1784302489",
+   "refCents": 3947,
+   "refLabel": "median store price",
+   "savingPct": 42
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "Riftbound Unleashed Champion Deck (Vi)",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Unleashed%20Champion%20Deck%20(Vi)",
    "cents": 1499,
@@ -201,20 +215,6 @@
    "store": "Fantasy Forged",
    "image": "https://cdn.shopify.com/s/files/1/0549/9876/1695/files/i22_5bc1e35a-a97f-474c-97b0-63d3b6928526.png?v=1789756715",
    "refCents": 2999,
-   "refLabel": "median store price",
-   "savingPct": 37
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "Riftbound Radiance Showdown Decks",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Showdown%20Decks",
-   "cents": 2500,
-   "currency": "CAD",
-   "store": "Infinity Cards & Collectibles",
-   "image": "https://cdn.shopify.com/s/files/1/0451/6161/1427/files/RadianceShowdownDeck_1905x_2956ede1-78cd-40b3-bdab-c514d485f591.webp?v=1791062846",
-   "refCents": 3947,
    "refLabel": "median store price",
    "savingPct": 37
   },

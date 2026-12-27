@@ -30776,13 +30776,23 @@ Owner: "Premium is still super glitchy on mobile phones and also I don't want tw
   plan). For a visitor a tap opens the list; a member goes to the dashboard. A tap before the scripts arrive still leads there. The
   list hangs from `<body>` and on a phone is a sheet under the header with its own scroll. `tests/premium-menu-phone.test.ts`.
 
-## 2026-12-26 · The growth report opens with each day's profit or loss
+## 2026-12-27 · Daily profit is a day's earnings less the 30-day average cost
+
+Owner: "I want the earnings dashboard to start off with by source first ... another tab, like, you know, daily profits, which ... averages
+out all of our costs over the last 30 days and then subtracts like the earnings."
+
+- `/admin/earnings` opens its graph by source; the clicks graph still opens by site. A split in the address wins over both.
+- New view `?view=profit`. Every cost dated in the last 30 days, one-off and yearly bills too, is added up and shared equally between the
+  30 days; a day's profit is what it earned less that share. The 30 days end today, so they add up to the overview's "Profit, 30 days".
+- The three newest days are pale and out of "days in profit": the networks are still adding sales to them.
+- The sum lives only in `src/lib/earnings/daily-profit.ts`. Anything else that states a day's profit (the owner's email) calls it.
+
+## 2026-12-27 · The growth report opens with each day's profit or loss
 
 Owner: "We've been making straight losses for the past couple days this is bad."
 
-- The dashboard puts a bill on the day it was paid, so a monthly plan makes one day look terrible and hides a real loss on the others.
-  The daily email now starts with a "DAY BY DAY" list (`src/lib/earnings/daily-ledger.ts`): earned, less that day's hosting, less every
-  plan spread over the days it covers. A bill logged as one-off whose label names its period ("21 Dec to 21 Jan") is spread too, so keep
-  the period in the label when logging one. Other one-off bills are named beside their day and never in the result.
-- The last two days are marked "still filling" and a day without a hosting line says so: neither is a verdict yet.
+- The daily email starts with a "DAY BY DAY" list of the last 14 days (`src/lib/earnings/daily-ledger.ts`). The sum is
+  `daily-profit.ts`, the one the Daily profit tab shows, so the email and the page never give two answers for one day.
+- The three newest days are marked "still filling": not a verdict yet. A cost that could not be read is named there, because it makes
+  the profit look too high.
 - Amounts stay in the owner's email and never reach a log or this file (public repository). `tests/daily-ledger.test.ts`.

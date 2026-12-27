@@ -296,6 +296,8 @@ longer lands on its entry.
   ("Amazon figures" too) are under Setup. Checkpoint amounts live in a private row, never in the source. The chart is stacked by site
   or by source, and ranges switch in the browser from figures sent once (`lib/earnings/board.ts`); the header is sent before any read.
   Clicks and visitors are the same graph (`SplitCard.tsx`, `lib/earnings/traffic.ts`); `/admin/analytics` redirects to the Visitors view. [2026-12-22](../DECISIONS.md)
+  Since 2026-12-27 the earnings graph opens **by source**, and `?view=profit` shows each day's profit: its earnings less the average
+  daily cost of the last 30 days, every bill included (`lib/earnings/daily-profit.ts`, the one place that sum is made). [2026-12-27](../DECISIONS.md)
 - **Earnings dashboard (2026-10-24):** `/admin/earnings` shows Stripe, TCGplayer
   (Impact API), eBay Partner Network (Performance by Day report), AdSense
   (Management API) and Mediavine (entered by hand) for today / 7 / 30 / 90 days /
