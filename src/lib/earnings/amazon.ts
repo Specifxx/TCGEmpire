@@ -26,6 +26,9 @@ export const AMAZON_STORES = [
   { key: "de", label: "Amazon.de", currency: "EUR" },
 ] as const;
 export type AmazonStoreKey = (typeof AMAZON_STORES)[number]["key"];
+/** The stores still read. Amazon.de was dropped (owner, 26 Dec 2026: "forget about amazon germany"): its saved figures still count,
+ *  but it is never called late, never asks for a sign-in and is left out of the read prompt. */
+export const AMAZON_READ_STORES = AMAZON_STORES.filter((s) => s.key !== "de");
 export const amazonStore = (key: string) => AMAZON_STORES.find((s) => s.key === key) ?? null;
 export const amazonStoreForCurrency = (currency: string) => AMAZON_STORES.find((s) => s.currency === currency) ?? null;
 
@@ -33,7 +36,7 @@ export const amazonStoreForCurrency = (currency: string) => AMAZON_STORES.find((
  *  week looks like a collapse (21 Dec 2026: A$30 and 186 clicks, of which only Australia was real). Says so when a country's reports
  *  end more than a day before the week did, with our own count of Amazon clicks beside it. Null when complete. Pure. */
 export function amazonGapLine(throughBy: Record<string, string> | undefined, weekTo: string, ownClicks: number | null): string | null {
-  const short = Object.entries(throughBy ?? {}).filter(([, day]) => Date.parse(weekTo) - Date.parse(day) > 864e5);
+  const short = Object.entries(throughBy ?? {}).filter(([label, day]) => AMAZON_READ_STORES.some((s) => s.label === label) && Date.parse(weekTo) - Date.parse(day) > 864e5);
   if (!short.length) return null;
   return `Not the whole week: ${short.map(([label, day]) => `${label} is read only to ${day}`).join(", ")}.${ownClicks != null ? ` Our own count of Amazon clicks this week: ${ownClicks}.` : ""}`;
 }
@@ -494,6 +497,14 @@ export interface AmazonCoverage {
   label: string;
   /** The last day an entry covers, or null before the first one. */
   to: string | null;
+}
+
+/** How far each store still read reaches, from its newest and oldest saved day. */
+export function amazonCoverageOf(rows: readonly { currency: string; _min: { day: string | null }; _max: { day: string | null } }[]) {
+  return AMAZON_READ_STORES.map((st) => {
+    const r = rows.find((x) => x.currency === st.currency);
+    return { key: st.key as AmazonStoreKey, label: st.label as string, from: r?._min.day ?? null, to: r?._max.day ?? null };
+  });
 }
 
 /** The day each store's next report should start. */

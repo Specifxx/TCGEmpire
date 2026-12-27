@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { EarningsForecast } from "@/components/admin/EarningsForecast";
-import { AMAZON_STORES } from "@/lib/earnings/amazon";
+import { AMAZON_READ_STORES } from "@/lib/earnings/amazon";
 import { amazonStoreCoverage } from "@/lib/earnings/amazon-coverage";
 import { earningsBoard } from "@/lib/earnings/board";
 import { addDays, forecastQuarters, type RangeKey } from "@/lib/earnings/core";
@@ -112,7 +112,7 @@ export async function OverviewView({ ctx, split, own }: { ctx: EarningsCtx; spli
         {forecast ? <EarningsForecast forecast={forecast} money={money} shortDay={shortDay} /> : <p className="text-sm text-slate-500">Needs at least 30 days of earnings to project.</p>}
       </Fold>
       <p className="mt-3 text-xs text-slate-500">
-        {AMAZON_STORES.length} Amazon stores are read from Chrome each evening; everything else comes from each network every three hours.
+        {AMAZON_READ_STORES.length} Amazon stores are read from Chrome each evening; everything else comes from each network every three hours.
       </p>
     </>
   );
