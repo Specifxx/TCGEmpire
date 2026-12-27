@@ -30775,3 +30775,9 @@ Owner: "Premium is still super glitchy on mobile phones and also I don't want tw
 - `PremiumMenu` is now ONE link for everyone, the same width before and after the account answers (this browser remembers the last
   plan). For a visitor a tap opens the list; a member goes to the dashboard. A tap before the scripts arrive still leads there. The
   list hangs from `<body>` and on a phone is a sheet under the header with its own scroll. `tests/premium-menu-phone.test.ts`.
+
+## 2026-12-27: Nothing that arrives late may push the Premium button
+
+Live check of the phone header in an iPhone browser: every tap worked, but the button stepped 6 to 14px sideways when "Sign up" appeared
+(up to 5 seconds after the page). The account's empty space on a phone (`NavUser`) is now an unseen copy of that button, so it is always
+the same width. Change the two together; `tests/premium-menu-phone.test.ts` compares them.
