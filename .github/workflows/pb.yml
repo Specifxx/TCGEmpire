@@ -4,11 +4,11 @@ permissions: { contents: write }
 jobs:
   look:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 5
     strategy:
       fail-fast: false
       matrix:
-        group: ["riftcompare.com opcompare.app", "dexcompare.io mtgcompare.app", "tcgprices.app gundamcompare.com", "lorcanacompare.com cyberpunkcompare.com", "ygocompare.com fabcompare.app", "swucompare.com wargamecompare.com", "scentcompare.app figurecompare.com", "www.camcompare.app compareempire.com", "tcgreleasedates.com ripthebox.com", "brickcompare.app"]
+        group: ["riftcompare.com", "riftcompare.com/", "www.camcompare.app", "www.camcompare.app/", "opcompare.app"]
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: oneoff }
