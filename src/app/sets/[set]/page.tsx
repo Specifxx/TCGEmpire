@@ -725,6 +725,10 @@ export default async function SetPage({
         />
       )}
 
+      {/* The page's one ad block, right after the set's cards and prices (owner, 2026-12-27: "smarter ad placements"), this set first.
+          It sat at the very end of the page until then. */}
+      <InlineAds pageType="set_hub" setCode={set.code} className="mt-8" at="bottom" />
+
       {/* The set's own guides, after the price read-out and ahead of the eBay
           block (2026-09-26, "Blog and tools, joined up"): our own writing
           leads the commercial one. Released sets only: a set still in preview
@@ -777,8 +781,6 @@ export default async function SetPage({
         </section>
       )}
 
-      {/* Ads sit below the page's own content, never above it (2026-11-19, core-update quality pass). */}
-      <InlineAds pageType="set_hub" setCode={set.code} className="mt-8" at="bottom" />
       {/* One block per page (DECISIONS.md "Sites that grow each other"): the next set's page shows other games' pre-orders. */}
       <FamilyDeals kind={set.comingSoon ? "preorder" : "deal"} country={country} allMarkets className="" />
     </div>

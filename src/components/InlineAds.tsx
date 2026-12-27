@@ -9,6 +9,7 @@ import { inlinePicksUrl } from "@/lib/inline-picks-url";
 import { AD_USD_NOTE } from "@/lib/fx";
 import { railTiles, TCG_SEARCH, type MiniData, type Tile } from "./PhoneDockAds";
 import { CORE_QUIET } from "@/lib/core-quiet";
+import { GUTTER_ADS_ON } from "@/lib/gutter-switch";
 /** = GutterAds GUTTER_MIN (kept here, not imported: GutterAds imports this file). tests/phone-tcg-ads.test.ts pins them equal. */
 export const PHONE_TCG_UNTIL = 1440;
 
@@ -102,7 +103,7 @@ export function InlineAds(props: { setCode?: string; pageType: string; className
   // The Boxing Day band (owner, 2026-12-25: "more ads … we dont want to miss it") draws its tiles while the other mounts stay off.
   // The home page's one ad block (owner, 2026-12-25: "ads are there on the homepage"): below the products, never in the hero.
   if (props.boxing || props.home) return <InlineAdsOn {...props} />;
-  if (!INLINE_ADS_ON) return PHONE_TCG_ON ? <PhoneTcgAds pageType={props.pageType} className={props.className} at={props.at} /> : null;
+  if (!INLINE_ADS_ON) return PHONE_TCG_ON ? <PhoneTcgAds pageType={props.pageType} className={props.className} at={props.at} setCode={props.setCode} /> : null;
   if (props.at === "top") return null;
   return <InlineAdsOn {...props} />;
 }
@@ -168,7 +169,9 @@ function InlineAdsOn({ setCode = "", pageType, className = "", arm = "" }: { set
 //   • Small "Ad" label; rel sponsored through OutboundLink; tagged tcg_phone, retailer tcgplayer_phone, surface phone_tcg_ads, so its
 //     clicks read on their own (read 22 Dec: tcgplayer_phone buy_click per 1,000 narrow visitors).
 //   • Not a pop-up, not fixed, never over the page, no prompt. Its height is reserved in the server HTML (an empty box, no content, no
-//     SEO change) and hidden from GUTTER_MIN up by CSS, so nothing moves (CLS 0). Browser only: nothing is fetched on a wide window.
+//     SEO change), so nothing moves (CLS 0). It hides only where another block really draws (phoneTcgHide): the rails and the phone's
+//     top strip went off on 21 Dec 2026 while this still gave way to both, so phones and wide windows had no block (found 2026-12-27).
+//   • On a card, sealed or set page that set's own box and case lead (`setCode`, the page's one fetch; owner, 2026-12-27).
 //   • TCGplayer only: no eBay, no Amazon. Shown to everyone, Premium members included (owner, 2026-12-02).
 export const PHONE_TCG_ON = true;
 export const PHONE_TCG_MAX = 8;
@@ -190,8 +193,11 @@ export const PHONE_TOP_UNTIL = 768;
 /** The compact strip's height: padding 16 + head 20 + gap 6 + tiles 120. Also the card page's art box height on a phone (104px wide). */
 export const PHONE_TOP_H = 162;
 /** OFF for good (owner, 2026-12-21: "The top banner ad … adds nothing … we probably should just get rid of it completely"; a visitor's
- *  phone showed a search bar and 21 things to tap before any product). Not moved: `at="top"` draws nothing, the bottom block keeps md+. */
-export const PHONE_TOP_ON = false;
+ *  phone showed a search bar and 21 things to tap before any product). Not moved: `at="top"` draws nothing, and since 2026-12-27 the bottom block shows on phones too. */
+export const PHONE_TOP_ON: boolean = false;
+const TOP_DRAWS = PHONE_TOP_ON && !CORE_QUIET;
+/** The widths this mount leaves to another block that is really on: phones to the top strip, GUTTER_MIN up to the side rails. */
+export const phoneTcgHide = (at?: AdSpot): string => `${at === "bottom" && TOP_DRAWS ? "max-md:hidden " : ""}${GUTTER_ADS_ON ? "min-[1440px]:hidden " : ""}`;
 
 function useBand(at: AdSpot | undefined): boolean | null {
   const [inBand, setInBand] = useState<boolean | null>(null);
@@ -200,7 +206,7 @@ function useBand(at: AdSpot | undefined): boolean | null {
     const wide = window.matchMedia(`(min-width: ${PHONE_TCG_UNTIL}px)`);
     const tab = window.matchMedia(`(min-width: ${PHONE_TOP_UNTIL}px)`);
     // Core update quiet mode (lib/core-quiet.ts): no top strip; the bottom one covers phones again (the 2026-12-08 placement).
-    const update = () => setInBand(at === "top" ? PHONE_TOP_ON && !CORE_QUIET && !tab.matches : at === "bottom" ? (CORE_QUIET || tab.matches) && !wide.matches : !wide.matches);
+    const update = () => setInBand(at === "top" ? TOP_DRAWS && !tab.matches : (at !== "bottom" || !TOP_DRAWS || tab.matches) && !(GUTTER_ADS_ON && wide.matches));
     update();
     wide.addEventListener("change", update);
     tab.addEventListener("change", update);
@@ -212,22 +218,22 @@ function useBand(at: AdSpot | undefined): boolean | null {
   return inBand;
 }
 
-function PhoneTcgAds({ pageType, className = "", at }: { pageType: string; className?: string; at?: AdSpot }) {
+function PhoneTcgAds({ pageType, className = "", at, setCode = "" }: { pageType: string; className?: string; at?: AdSpot; setCode?: string }) {
   const { country } = useCountry();
   const narrow = useBand(at);
   const [data, setData] = useState<MiniData | null | undefined>(undefined);
   useEffect(() => {
     if (!narrow) return;
     let live = true;
-    load("").then((d) => live && setData(d));
+    load(setCode).then((d) => live && setData(d));
     return () => {
       live = false;
     };
-  }, [narrow]);
+  }, [narrow, setCode]);
   const tiles = data ? phoneTcgTiles(data, country) : [];
   if (narrow === false || data === null || (data && tiles.length === 0) || ((CORE_QUIET || !PHONE_TOP_ON) && at === "top")) return null;
   if (at === "top") return <PhoneTopStrip tiles={data ? tiles : null} pageType={pageType} className={className} country={country} />;
-  const box = `phone-tcg-ads ${at === "bottom" && !CORE_QUIET ? "max-md:hidden " : ""}min-[1440px]:hidden ${className}`;
+  const box = `phone-tcg-ads ${phoneTcgHide(at)}${className}`;
   if (!data) return <div className={box} style={{ height: PHONE_TCG_H }} aria-hidden="true" />;
   const pt = `phone-${pageType}`;
   return (
