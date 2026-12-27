@@ -24,6 +24,7 @@ jobs:
       - run: npx prisma generate
       - name: Read
         env:
+          RM3: ${{ secrets.RM3 || vars.RM3 }}
           RM12: ${{ secrets.RM12 || vars.RM12 }}
           RM11: ${{ secrets.RM11 || vars.RM11 }}
         run: npx tsx scripts/ab-guard-read.ts
