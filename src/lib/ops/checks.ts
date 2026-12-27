@@ -511,8 +511,8 @@ export const JOBS: { file: string; title: string; staleH: number; scheduledSince
   { file: "traffic-gates.yml", title: "Traffic gates job (ads and pop-ups by visitors)", staleH: 36, scheduledSince: "2026-12-19T00:00:00Z" },
   // Weekly (2026-10-15): a week and a day before it reads as late.
   { file: "promo-art.yml", title: "Promo art job (weekly)", staleH: 200 },
-  // Three times a week (2026-10-26): the longest gap is three days.
-  { file: "social-packs.yml", title: "Social packs job", staleH: 80 },
+  // social-packs.yml left out since 2026-12-27: switched off with the automated reels and posts on 2026-12-20 (owner), so it no
+  // longer runs and its staleness was a false red. Put the row back if the workflow is ever enabled again.
   // Daily (2026-10-27); a green no-op until the channel's secrets exist.
   { file: "telegram-deals.yml", title: "Telegram deals job", staleH: 36 },
   // Daily (2026-11-02); a green dry run until the Bluesky account's secrets exist.

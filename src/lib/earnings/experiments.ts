@@ -268,7 +268,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // TCGEmpire lib/deal-finder-name-boot.ts, OpCompare the same): the Premium tool drawn as "Flip Finder" or "Arbitrage Finder" in the
   // menus, Premium page, upsells and the tool's own heading, vs "Deal Finder" (today). Server HTML and SEO unchanged. Coin `dfn1-arm`,
   // a third each, one event `dfn` k = "<arm>:<stage>" on Rift and OP (pooled; OP from its 21 Dec release). A/B/C: one line per variant.
-  { id: "dfn1-flip", compares: 2, area: "revenue", what: 'Premium tool named "Flip Finder" (flip) vs "Deal Finder" (deal)', sites: ["rc", "oc"], event: "dfn", kit: false, arms: ["deal", "flip"], seen: "seen", goals: ["open", "prem", "checkout", "buy"], guard: "buy", from: "2026-12-19", to: "2027-01-01", sequential: true },
+  { id: "dfn1-flip", compares: 2, area: "revenue", what: 'Premium tool named "Flip Finder" (flip) vs "Deal Finder" (deal)', sites: ["rc", "oc"], event: "dfn", kit: false, arms: ["deal", "flip"], seen: "seen", goals: ["open", "prem", "checkout", "buy"], guard: "buy", from: "2026-12-19", to: "2026-12-27", sequential: true },
   { id: "dfn1-arb", compares: 2, area: "revenue", what: 'Premium tool named "Arbitrage Finder" (arb) vs "Deal Finder" (deal)', sites: ["rc", "oc"], event: "dfn", kit: false, arms: ["deal", "arb"], seen: "seen", goals: ["open", "prem", "checkout", "buy"], guard: "buy", from: "2026-12-19", to: "2027-01-01", sequential: true },
   // THE BOXES AND CASES PROGRAMME (owner, 2026-12-18: "we need boxes and cases everywhere"; lib/bx-boot.ts, plan
   // strategy/boxes-cases-plan-2026-12-18.md): ONE 20% holdout (`bx-arm`) hides every always-on placement of the programme (search
