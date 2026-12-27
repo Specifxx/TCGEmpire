@@ -30798,3 +30798,12 @@ Owner: "I dont want to receive emails - they dont do anything and I dont do much
   them fixed. With no Monday email as the sign of life, that task also treats a monitor with no real run for 12 hours as red.
 - `growth-report.yml` stays: it has no schedule and mails the business inbox, never the owner, only when a job asks for the figures.
 - Not touched: members' emails, and visitors' messages to the site's inbox.
+
+## 2026-12-27 — dfn1: "Flip Finder" cut early, Deal Finder vs Arbitrage Finder runs on
+
+- The 20 Dec cut rule fired on dfn1-flip. The stored counts (no Vercel calls) had the control's views inflated (2,377 deal vs 1,669
+  flip vs 1,955 arb seen), so the arms were read as goal counts at the coin's even third each: buy clicks deal 250, flip 196, arb 263
+  (flip -22%, p 0.007). Rift alone was close (185 / 168 / 191); OP carried the loss (65 / 28 / 72). The name change is CSS only, so
+  part of OP's gap may be noise, but the rule does not wait for a cause: deal is the answer for flip.
+- `DFN1_FLIP_END` (2026-12-27 09:00Z) in `lib/deal-finder-name-boot.ts`, the same on OP Compare: from then a flip browser sees
+  "Deal Finder" and is not counted. Deal vs Arbitrage Finder runs to 1 Jan as before. Reader `dfn1-flip` ends 2026-12-27.
