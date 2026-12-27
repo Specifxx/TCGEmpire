@@ -12,7 +12,8 @@ test("every link is tagged instagram / social / bio with its own slot", () => {
 test("the deals link follows the season", () => {
   assert.equal(dealsLink("2026-11-29").href, "/black-friday");
   assert.equal(dealsLink("2026-12-10").title, "Christmas gift deals");
-  assert.equal(dealsLink("2026-12-27").href, "/boxing-day");
+  assert.equal(dealsLink("2026-12-26").href, "/boxing-day");
+  assert.equal(dealsLink("2026-12-27").href, "/sealed"); // back to the everyday look the day after (owner, 2026-12-27)
   assert.equal(dealsLink("2027-01-12").href, "/january-sales");
   assert.equal(dealsLink("2027-03-01").href, "/sealed");
 });

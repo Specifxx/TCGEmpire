@@ -4,8 +4,8 @@ export type Item = { title: string; what: string; href: string; slot: string; ho
 // The deals page for the time of year (Sydney dates; the pages exist all year).
 export function dealsLink(day: string): Item {
   const md = day.slice(5);
-  if (md >= "11-20" || md <= "01-01") {
-    if (md >= "12-26" || md <= "01-01") return { title: "Boxing Day deals", what: "The cheapest stores on every box today", href: "/boxing-day", slot: "deals", hot: true };
+  if (md >= "11-20" && md <= "12-26") {
+    if (md === "12-26") return { title: "Boxing Day deals", what: "The cheapest stores on every box today", href: "/boxing-day", slot: "deals", hot: true };
     if (md >= "12-02") return { title: "Christmas gift deals", what: "Boxes and decks under the usual price, in stock today", href: "/black-friday", slot: "deals", hot: true };
     return { title: "Black Friday deals", what: "Today's real store prices, cheapest first", href: "/black-friday", slot: "deals", hot: true };
   }

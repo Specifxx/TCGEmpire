@@ -17,6 +17,7 @@ import { AD_USD_NOTE } from "@/lib/fx";
 import { useCountry } from "./CountryProvider";
 import { adBlockAllowed } from "@/lib/ad-routes";
 import { load } from "./InlineAds";
+import { GUTTER_ADS_ON } from "@/lib/gutter-switch";
 import { setOfPath } from "@/lib/path-set";
 import { railTiles, type MiniData, type Tile } from "./PhoneDockAds";
 import { activeFeatured, type FeaturedTile } from "@/lib/featured-tile";
@@ -40,10 +41,6 @@ export function splitSides<T>(tiles: T[]): { left: T[]; right: T[] } {
   });
   return { left, right };
 }
-
-/** ON since 2026-12-06 (owner: side rails on the empty wide-screen sides of every TCG compare site). */
-// Side rails OFF (owner, 2026-12-21: "too much of us, repels people"; 6-20 Dec they earned A$128 tagged). Flip to true to restore.
-export const GUTTER_ADS_ON = false;
 
 export function GutterAds() {
   if (!GUTTER_ADS_ON) return null;
