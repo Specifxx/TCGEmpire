@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { NETWORK_GROUPS, SOURCE_GROUPS, SITE_GROUPS, groupSites, runningSplits } from "../src/components/admin/earnings/split";
+import { AMAZON_STORES, amazonCoverageOf, amazonGapLine } from "../src/lib/earnings/amazon";
 import { earningsBoard } from "../src/lib/earnings/board";
 import { SOURCE_LABELS, addDays, type SourceResult } from "../src/lib/earnings/core";
 import { CLICK_NETWORKS } from "../src/lib/earnings/network-clicks";
@@ -59,6 +60,16 @@ test("late Amazon stores share one line with their sign-in pages; errors come fi
   assert.deepEqual(amazon.links.map((l) => l.label), ["Amazon.com", "Amazon.co.uk"]);
   assert.ok(amazon.links.every((l) => l.href.startsWith("https://")));
   assert.ok(!flags.some((f) => f.text.includes("Amazon.com.au")), "a store read yesterday is not late");
+});
+
+test("Amazon.de is no longer read, so its old last day is never a notice (owner, 26 Dec 2026)", () => {
+  const span = (currency: string, day: string) => ({ currency, _min: { day: "2030-01-01" }, _max: { day } });
+  const amazon = amazonCoverageOf([span("AUD", "2030-06-29"), span("USD", "2030-06-20"), span("EUR", "2030-06-01")]);
+  assert.deepEqual(amazon.map((a) => a.key), ["au", "us", "uk", "ca"]);
+  const flags = earningsFlags({ sources: [], costs: [], amazon, stored: [], today, now: 0, shortDay: (d) => d });
+  assert.deepEqual(flags.map((f) => f.id), ["amazon:2030-06-20"], "a store still read is flagged as before");
+  assert.equal(amazonGapLine({ "Amazon.com.au": "2030-06-29", "Amazon.de": "2030-06-01" }, "2030-06-30", null), null);
+  assert.ok(AMAZON_STORES.some((s) => s.key === "de"), "its saved figures still count");
 });
 
 test("every view sits behind the page's one gate, and the targets route has the same gate", () => {

@@ -30807,3 +30807,9 @@ Owner: "I dont want to receive emails - they dont do anything and I dont do much
   part of OP's gap may be noise, but the rule does not wait for a cause: deal is the answer for flip.
 - `DFN1_FLIP_END` (2026-12-27 09:00Z) in `lib/deal-finder-name-boot.ts`, the same on OP Compare: from then a flip browser sees
   "Deal Finder" and is not counted. Deal vs Arbitrage Finder runs to 1 Jan as before. Reader `dfn1-flip` ends 2026-12-27.
+
+## 2026-12-27 · Amazon.de is no longer read, so the earnings page stops asking for it
+
+- Owner, 26 Dec 2026: "forget about amazon germany". The evening read skips it, but the dashboard still called it late and asked
+  for a sign-in. `AMAZON_READ_STORES` (`lib/earnings/amazon.ts`) is every store but Amazon.de: the late notice, the Setup box and
+  its Chrome prompt, and the weekly report's gap line use it. Amazon.de's saved figures still count in every total.
