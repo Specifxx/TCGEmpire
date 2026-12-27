@@ -8,7 +8,6 @@ import { addDays, dayIn } from "@/lib/earnings/core";
 import { readClickCounts } from "@/lib/click-counter";
 import { loadShareCounts } from "@/lib/analytics/vercel";
 import { buildGrowthReport, growthReportHtml, growthReportText, WEEKS } from "@/lib/earnings/growth-report";
-import { dailyLedgerText } from "@/lib/earnings/daily-ledger";
 import { prisma } from "@/lib/db";
 import { stripeEnabled } from "@/lib/stripe";
 import { computeSubscriptionMetrics, fetchAllSubscriptions } from "@/lib/subscription-metrics";
@@ -79,8 +78,7 @@ async function handlePOST(req: Request) {
     premiumSection(),
   ]);
   const vercel = costs.find((c) => c.key === "vercel");
-  const unread = costs.length ? costs.filter((c) => !c.entry && c.status === "error").map((c) => c.label) : ["every cost"];
-  const text = `${dailyLedgerText({ sources, costs, today, unread })}\n\n${growthReportText(
+  const text = `${growthReportText(
     buildGrowthReport(sources, clicks, today, {
       vercel: vercel?.status === "ok" ? vercel.projects ?? [] : null,
       other: costs.filter((c) => c.key !== "vercel").flatMap((c) => c.days),

@@ -146,7 +146,7 @@ longer lands on its entry.
 - **The site watches itself (2026-10-14):** `ops-monitor.yml` (GitHub Actions, every
   3 h) checks Neon transfer limits, eBay, price imports, scheduled
   jobs, the live site, Stripe, email and the inbox, stores the result for
-  `/admin/health`, and emails the owner only when something is RED; amber waits for
+  `/admin/health`, and prints every RED in its log for the project to read (**no owner email since [2026-12-27](../DECISIONS.md#2026-12-27-no-more-emails-to-the-owner)**); amber waits for
   Empire HQ (`/admin/hq`, every site in one row, sisters' `ops-status` files) and the
   one Monday report, which replaced the Sunday digest and the growth report email
   [2026-11-02](../DECISIONS.md#L21386). The report shows each site's visitors, buy clicks and

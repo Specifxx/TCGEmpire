@@ -1,7 +1,10 @@
 # The ops monitor
 
-The site checks itself every three hours and emails the owner only when something
-needs a look. This is the one-page guide: what it watches, what you will receive,
+**No email since 2026-12-27 (owner: "I dont want to receive emails").** Alerts and the Monday report are off unless the repository
+variable `OPS_EMAIL` is `on`. Every run prints `OPEN RED | <problem>` lines and `OPEN RED TOTAL | <n>` in its log; the project's
+agents read them twice a day and fix what is red. The two email rows below say what `on` would bring back.
+
+The site checks itself every three hours. This is the one-page guide: what it watches, what you will receive,
 and the one-time setup. DECISIONS.md, "The site watches itself" (2026-10-14), has the
 reasoning.
 
