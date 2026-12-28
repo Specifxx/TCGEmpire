@@ -8,6 +8,8 @@
 //   • When: it opens itself ONCE a visit, from the visit's SECOND page. Never on the landing page, never while typing, never over
 //     another dialog or prompt, never for Premium, never on the pages in deals-bubble.ts NEVER. If another prompt already had the
 //     visit (lib/prompt-slot.ts) it starts minimised.
+//   • Never on a buy button of the page's own, at any width: it waits as a tab until none is near, a card that opened itself becomes
+//     the tab as soon as one scrolls under it, and the tab hides while it would lie on one.
 //   • No timer and no lock: ✕ and "minimise" work at once. No backdrop, no scroll lock, no focus taken: the page stays usable.
 //   • Minimised it is a small tab on the right edge, phone and desktop. A visitor who minimised it keeps it minimised on later pages
 //     and later visits until they open it. On a phone, scrolling a screen past it minimises it too. ✕ removes it for the visit,
@@ -47,6 +49,8 @@ export const SUGGEST = {
   PHONE_MAX_W: 767,
   /** From this width the card sits beside the page, not over it. */
   CLEAR_W: 1840,
+  /** It opens only with no buy button this many px below the screen either. */
+  CLEAR_BELOW: 240,
 } as const;
 
 /** The sg1 test id for a window `w` px wide. Pure. */
