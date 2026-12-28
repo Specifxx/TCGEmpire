@@ -12,7 +12,7 @@ async function main() {
   const key = randomBytes(32), iv = randomBytes(12);
   const c = createCipheriv("aes-256-gcm", key, iv);
   const data = Buffer.concat([c.update(gzipSync(body)), c.final()]);
-  writeFileSync("loop-read.enc.json", JSON.stringify({ k: publicEncrypt(readFileSync("scripts/loop-read.pub.pem"), key).toString("base64"), iv: iv.toString("base64"), tag: c.getAuthTag().toString("base64"), d: data.toString("base64") }));
+  writeFileSync("loop-read.enc.json", JSON.stringify({ k: publicEncrypt(readFileSync("scripts/loop-read.pub.txt"), key).toString("base64"), iv: iv.toString("base64"), tag: c.getAuthTag().toString("base64"), d: data.toString("base64") }));
   console.log(`stored copy: ${s ? "read" : "none"}`);
   process.exit(0);
 }
