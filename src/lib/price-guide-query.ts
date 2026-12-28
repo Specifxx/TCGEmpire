@@ -24,7 +24,8 @@
 //     everywhere except a UK-market visitor shown euros, who types euros.
 
 import { dollarsToCents, normalizeSearch } from "./format";
-import { parseSearchQuery } from "./search-query";
+import { parseSearchQuery, readPrinting } from "./search-query";
+import { searchWords } from "./search-words";
 import { isPreorderSetCode, SETS, ULTIMATE_PRINTS } from "./constants";
 import type { Country } from "./country";
 
@@ -273,6 +274,19 @@ export function guidePredicate(query: GuideQuery, country: Country, opts: GuideF
     } else if (strippedName !== raw) {
       or.push((r) => r.nn.includes(strippedName));
     }
+    // Every word of the name in any order, then the number or set typed beside it (buildCardWhere's alternatives three and four).
+    const words = searchWords(parsed.name);
+    if (words.length >= 2 || (words.length === 1 && words[0] !== strippedName)) or.push((r) => words.every((w) => r.nn.includes(w)) && scoped.every(([, pred]) => pred(r)));
+    const printing = readPrinting(parsed.name);
+    if (printing)
+      or.push(
+        (r) =>
+          printing.words.every((w) => r.nn.includes(w)) &&
+          (!printing.setCode || r.set === printing.setCode) &&
+          (!printing.numbers.length || printing.numbers.some((n) => r.no.startsWith(n))) &&
+          (!printing.total || r.no.endsWith(`/${printing.total}`)) &&
+          scoped.every(([, pred]) => pred(r)),
+      );
     const slugs = parsed.aliasSlugs;
     if (slugs.length) or.push((r) => r.slug != null && slugs.includes(r.slug));
     where.set("OR", (r) => or.some((pred) => pred(r)));

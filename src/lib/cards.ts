@@ -1,6 +1,6 @@
 import { Prisma } from "@prisma/client";
 import { dollarsToCents, normalizeSearch } from "./format";
-import { parseSearchQuery } from "./search-query";
+import { parseSearchQuery, readPrinting } from "./search-query";
 import { searchWords } from "./search-words";
 import { DEFAULT_COUNTRY, priceField, type Country } from "./country";
 import { ALL_FALLBACK_RETAILERS, ULTIMATE_PRINTS } from "./constants";
@@ -162,7 +162,21 @@ export function buildCardWhere(query: CardQuery, country: Country = DEFAULT_COUN
     // or more only (one word is the substring match already), and it can only
     // add rows. lib/search-words.ts.
     const words = searchWords(parsed.name);
-    if (words.length >= 2) or.push({ AND: [...words.map((w) => ({ nameNormalized: { contains: w } })), ...scopedClauses] });
+    if (words.length >= 2 || (words.length === 1 && words[0] !== strippedName)) or.push({ AND: [...words.map((w) => ({ nameNormalized: { contains: w } })), ...scopedClauses] });
+    // ALTERNATIVE FOUR (2026-12-28): the number or the set typed beside the name ("ahri 303a", "calm rune unleashed"), which
+    // is how people ask for one printing and found nothing. lib/search-query.ts readPrinting.
+    const printing = readPrinting(parsed.name);
+    if (printing) {
+      or.push({
+        AND: [
+          ...printing.words.map((w) => ({ nameNormalized: { contains: w } })),
+          ...(printing.setCode ? [{ setCode: printing.setCode }] : []),
+          ...(printing.numbers.length ? [{ OR: printing.numbers.map((n) => ({ collectorNumber: { startsWith: n } })) }] : []),
+          ...(printing.total ? [{ collectorNumber: { endsWith: `/${printing.total}` } }] : []),
+          ...scopedClauses,
+        ],
+      });
+    }
     // A community nickname resolves to specific printings by slug — a unique
     // column, so this is an indexed lookup of a handful of ids, not a scan.
     if (parsed.aliasSlugs.length) or.push({ slug: { in: parsed.aliasSlugs } });

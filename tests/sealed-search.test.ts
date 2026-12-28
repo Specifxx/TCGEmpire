@@ -150,6 +150,8 @@ test("a one-letter typo still finds the product, ranked below exact matches", ()
 
 test("shoppers' shorthand is read as the words it stands for", () => {
   assert.deepEqual(sealedSearchTokens("origins bb"), ["origin", "booster", "box"]);
+  assert.deepEqual(sealedSearchTokens("booster display"), ["booster", "box"]);
+  assert.deepEqual(sealedSearchTokens("champion deck display"), ["champion", "deck", "display"], "only a booster display is a box");
   assert.deepEqual(names("origins bb"), ["Origins Booster Box", "Riftbound Booster Box (OGN)"]);
   assert.ok(names("pg").includes("Proving Grounds Kit"));
 });

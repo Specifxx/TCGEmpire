@@ -148,7 +148,7 @@ longer lands on its entry.
   jobs, the live site, Stripe, email and the inbox, stores the result for
   `/admin/health`, and prints every RED in its log for the project to read (**no owner email since [2026-12-27](../DECISIONS.md#2026-12-27-no-more-emails-to-the-owner)**); amber waits for
   Empire HQ (`/admin/hq`, every site in one row, sisters' `ops-status` files) and the
-  one Monday report, which replaced the Sunday digest and the growth report email
+  one Monday report (off since 27 Dec; the weekly data list and the A/B lines are in the growth report instead, [2026-12-28](../DECISIONS.md#2026-12-28--the-weekly-data-list-has-a-new-home-and-the-search-reads-a-number-or-a-set-beside-a-name)), which replaced the Sunday digest and the growth report email
   [2026-11-02](../DECISIONS.md#L21386). The report shows each site's visitors, buy clicks and
   
   [2026-11-10](../DECISIONS.md#L23298). Its

@@ -18,7 +18,8 @@ const STOP = new Set(["the", "of", "a", "an", "and", "in", "to", "for", "on"]);
 export function searchWords(q: string): string[] {
   const out: string[] = [];
   for (const raw of q.toLowerCase().split(/\s+/)) {
-    const w = raw.replace(/[^a-z0-9]/g, "");
+    // "Bloodharbor Ripper" is typed the British way too.
+    const w = raw.replace(/[^a-z0-9]/g, "").replace(/harbour/g, "harbor");
     if (w.length < 2 || STOP.has(w) || out.includes(w)) continue;
     out.push(w);
   }
