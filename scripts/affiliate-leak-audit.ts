@@ -19,7 +19,7 @@
 // Usage: npx tsx scripts/affiliate-leak-audit.ts   (SITES=swucompare,fab… to narrow; PAGES=18; PARALLEL=3)
 import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { chromium, type Browser, type BrowserContext, type Page } from "playwright";
-import { classifyLink, hostOf, FAMILY_HOSTS } from "../src/lib/affiliate-gaps";
+import { classifyLink, hostOf, FAMILY_HOSTS, KNOWN_TCGPLAYER_VANITY } from "../src/lib/affiliate-gaps";
 
 type Market = { id: string; tz: string; locale: string };
 const MARKETS: Market[] = [
@@ -104,11 +104,7 @@ interface SiteResult {
   error?: string;
 }
 
-/**
- * Impact vanity links set as TCGPLAYER_IMPACT_LINK in the Vercel projects of the former card-engine sites (Gundam, Lorcana,
- * YGO). Read live 2026-12-19: each lands on tcgplayer.com with an Impact irclickid and keeps the site's subId1/sharedid.
- */
-const KNOWN_VANITY = ["/0G7gk3", "/zz3A6m", "/dygnMj"];
+const KNOWN_VANITY = KNOWN_TCGPLAYER_VANITY; // lib/affiliate-gaps.ts
 
 /** Where an Impact vanity link lands: Impact answers with a redirect that names the account (…/c/<account>/…, irclickid). */
 async function impactVanity(url: string): Promise<string | null> {
@@ -449,7 +445,8 @@ async function auditSite(browser: Browser, entry: string): Promise<SiteResult> {
       }
       let kind = classifyLink(dest);
       // Impact vanity links (partner.tcgplayer.com/<code>, set per site in Vercel): read where they point before judging.
-      if (kind === "tcgplayer-wrong-account" && /^\/[A-Za-z0-9]{4,10}\/?$/.test(new URL(dest).pathname)) {
+      // A known code classifies as tcgplayer; it is still read live here, so a code that stops landing with an irclickid fails.
+      if ((kind === "tcgplayer-wrong-account" || kind === "tcgplayer") && /(^|\.)partner\.tcgplayer\.com$/.test(new URL(dest).hostname) && /^\/[A-Za-z0-9]{4,10}\/?$/.test(new URL(dest).pathname)) {
         const code = new URL(dest).pathname;
         if (!vanity.has(code)) vanity.set(code, await impactVanity(dest));
         const v = vanity.get(code)!;

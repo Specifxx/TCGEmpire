@@ -59,6 +59,13 @@ export function hostOf(url: string): string {
 }
 
 /** What an outbound URL is, after any /go redirect has been followed. */
+/**
+ * Impact vanity links set as TCGPLAYER_IMPACT_LINK in the Vercel projects of Gundam, Lorcana and YGO. Read live 2026-12-19: each
+ * lands on tcgplayer.com with an Impact irclickid and keeps the site's subId1/sharedid. The weekly leak audit re-reads them live;
+ * any other code is "wrong account" until someone checks it is ours.
+ */
+export const KNOWN_TCGPLAYER_VANITY = ["/0G7gk3", "/zz3A6m", "/dygnMj"];
+
 export function classifyLink(url: string): LinkKind {
   let u: URL;
   try {
@@ -82,7 +89,10 @@ export function classifyLink(url: string): LinkKind {
     return amazonTagFits(h, tag) ? "amazon" : "amazon-wrong-tag";
   }
   if (u.pathname === "/out/tcgplayer") return "tcgplayer";
-  if (/(^|\.)partner\.tcgplayer\.com$/.test(h)) return /^\/c\/7385758\//.test(u.pathname) ? "tcgplayer" : "tcgplayer-wrong-account";
+  if (/(^|\.)partner\.tcgplayer\.com$/.test(h)) {
+    if (/^\/c\/7385758\//.test(u.pathname)) return "tcgplayer";
+    return KNOWN_TCGPLAYER_VANITY.includes(u.pathname.replace(/\/$/, "")) ? "tcgplayer" : "tcgplayer-wrong-account";
+  }
   if (/\.(pxf|sjv)\.io$/.test(h)) return /^\/c\/7385758\//.test(u.pathname) || !/^\/c\/\d+\//.test(u.pathname) ? "tcgplayer" : "tcgplayer-wrong-account";
   // Their photo servers: a feed's picture address is not a buy link (20 false leaks on Rift's /api/v1/sealed.json, 25 Dec).
   if (/^(tcgplayer-cdn|product-images)\.tcgplayer\.com$/.test(h)) return "ignore";
