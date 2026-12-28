@@ -8,6 +8,7 @@ import { NavIcon } from "@/components/NavIcon";
 import { PremiumNudgeCard } from "@/components/PremiumNudgeCard";
 import { getPremiumNudge, nudgeCopy as watchedNudgeCopy } from "@/lib/premium-nudge";
 import { isPremium, premiumCheckoutEnabled, premiumTierOf } from "@/lib/premium";
+import { PremiumRiseLine } from "@/components/PremiumRiseLine";
 import { PLUS_ON_SALE, ENTRY_TIER_NAME } from "@/lib/site";
 import { DECK_WATCH_LIMIT, FREE_SEALED_WATCH_LIMIT, FREE_TARGET_ALERT_LIMIT, PLUS_TARGET_ALERT_LIMIT, SEALED_CHECK_CADENCE, SEALED_RRP_ONLY, SEALED_WATCH_LIMIT_PLUS, sealedWatchLimit } from "@/lib/alert-limits";
 import { getCountry } from "@/lib/get-country";
@@ -130,6 +131,8 @@ export default async function WatchingPage() {
       </div>
 
       <Watchlist />
+
+      <PremiumRiseLine member={member || !premiumCheckoutEnabled()} className="mt-6" />
 
       {digestArm === "offer" && <WatchDigestToggle initialOn={digestOn} />}
 

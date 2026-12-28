@@ -5,6 +5,7 @@ import { scanAccess, scanConfig } from "@/lib/scan/caps";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { getPortfolio, isPremium, premiumCheckoutEnabled, premiumTierOf, PORTFOLIO_FREE, type Portfolio } from "@/lib/premium";
+import { PremiumRiseLine } from "@/components/PremiumRiseLine";
 import { getPremiumNudge, nudgeCopy } from "@/lib/premium-nudge";
 import { PremiumNudgeCard } from "@/components/PremiumNudgeCard";
 import { getCountry } from "@/lib/get-country";
@@ -246,6 +247,8 @@ export default async function PortfolioPage() {
           <span className="btn-primary shrink-0 text-sm">See it</span>
         </Link>
       )}
+
+      <PremiumRiseLine member={premium || !premiumCheckoutEnabled()} className="" />
 
       {/* Headline value — always shown, even before the first card is added,
           so a brand-new free account has a reason to come back. */}
