@@ -2350,15 +2350,6 @@ table tbody tr:hover { background: rgb(var(--c-ink-850) / 0.7); }
   }
 }
 
-/* The sealed buy test (lib/sealed-buy-test.ts, 2026-12-08). Without the boot script's mark (control, no script, before the start)
-   the price card is today's. html[data-sb="buy"] shows the buy buttons above the Watch button. Set before first paint. */
-.sb-buy {
-  display: none;
-}
-html[data-sb="buy"] .sb-buy {
-  display: flex;
-}
-
 /* On phones the event title is already a complete link. Keep the separate
    paid placement and dismissal button intact. */
 @media (max-width: 639px) {

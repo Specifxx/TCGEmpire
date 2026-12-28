@@ -10,7 +10,6 @@ import { isPreorderSetCode, SETS } from "@/lib/constants";
 import { pageAlternates } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SealedProductView } from "@/components/SealedProductView";
-import { SEALED_BUY_BOOT } from "@/lib/sealed-buy-test";
 import { InlineAds } from "@/components/InlineAds";
 import { bfStripByMarket } from "@/lib/bf-strip-sealed";
 import { DiscordCta } from "@/components/DiscordCta";
@@ -204,8 +203,6 @@ export default async function SealedProductPage({ params }: { params: { slug: st
       {/* Phones only: the compact TCGplayer strip on the first screen (owner, 2026-12-10: ads "should appear without having to scroll"). */}
       <InlineAds at="top" pageType="sealed_page" className="mt-4" />
 
-      {/* The sealed buy test (lib/sealed-buy-test.ts): picks the arm before the price card paints. */}
-      <script dangerouslySetInnerHTML={{ __html: SEALED_BUY_BOOT }} />
       <SealedProductView byMarket={byMarket} bf={bfStripByMarket(byMarket, g.setCode)} />
       {caseTcg && caseByMarket.US && (
         <CaseLine input={{ box: { priceCents: boxTcg?.priceCents ?? null }, kase: { name: caseByMarket.US.name, url: caseTcg.url, priceCents: caseTcg.priceCents, inStock: caseTcg.inStock } }} />

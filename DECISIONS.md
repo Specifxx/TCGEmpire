@@ -31045,3 +31045,12 @@ price history, and then you have the price row … if they don't have TCG Player
 - **The row shows a listing, not the average,** when TCGplayer has one in stock, so it agrees with the list beside it; with none it is the market
   price and says "Market price" (`tcgReferenceRows`, `tcgUsdNote`).
 - `tests/quick-view-layout.test.ts`, `tests/tcg-reference-quickview.test.ts`.
+
+## 2026-12-28 · The sealed buy button test ended: Watch stays on Rift
+
+The 50/50 test from 2026-12-08 (a large "Buy at <store>" button, plus the paid option beside it, above Watch on `/sealed/<slug>`)
+ended on 22 Dec. The A/B reader (`rc-sealed-buy`, added late in #1239 because it had never been registered) found no difference:
+paid clicks watch 4.8% (6/125) vs buy 4.4% (6/135), p 0.891; store clicks 16.0% vs 14.1%, p 0.664. By the programme's rule the
+control stays, so the button, its boot script, its CSS, its surfaces and `lib/sealed-buy-test.ts` are removed. OP Compare's twin
+(`op-sealed-buy`) DID win on paid clicks (3.7% vs 12.2%, p 0.024) and already ships "buy" to everyone there; OP's Watch was its
+only main action, where Rift's sealed page already led with prices, which is the likely reason the two differ.
