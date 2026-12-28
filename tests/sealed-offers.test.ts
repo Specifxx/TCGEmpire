@@ -74,7 +74,7 @@ test("the sealed quick view renders the fallback with its last price and last-ch
   assert.match(src, /staleMarketplaceFallbacks\(listings\)/, "the board computes the fallbacks from its listings");
   assert.match(src, /Last known price/, "the fallback row says it is the last known price");
   assert.match(src, /data-stale-marketplace/, "the fallback row is marked for the tests and the analytics");
-  assert.match(src, /headlineOffer\(rankOffers\(group\.listings\)\)\?\.priceCents \?\? null/, "the header is the board's own live best row, not the baked import price");
+  assert.match(src, /const best = headlineOffer\(rankOffers\(group\.listings\)\);\s*const lowest = best\?\.priceCents \?\? null;/, "the header is the board's own live best row, not the baked import price");
   assert.doesNotMatch(src, /const lowest = group\.lowestPriceCents;/, "the baked price must not feed the header any more");
   assert.match(src, /fallbackEbay \? fallbackRow\(fallbackEbay, "eBay"\) : !pin\.ebay && ebaySearchRow/, "the fallback stands in for the search row");
 });

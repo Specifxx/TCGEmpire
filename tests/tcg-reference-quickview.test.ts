@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-import { tcgReferenceRows, type TcgRefRow } from "../src/lib/tcg-reference";
+import { TCGPLAYER_AU_NOTE } from "../src/lib/constants";
+import { tcgReferenceRows, tcgUsdNote, type TcgRefRow } from "../src/lib/tcg-reference";
 
 // THE TCGPLAYER REFERENCE PRICE IN THE CARD POPUP.
 //
@@ -123,28 +124,18 @@ test("the popup still strips fallback retailers from its buyable list", () => {
   assert.match(code, /\.filter\(\(p\) => !isFallbackRetailer\(p\.retailer\)\)/);
 });
 
-test("the reference block renders outside the price-comparison list", () => {
+test("TCGplayer's US$ price is a pinned row right after eBay, never one of the ranked rows (owner, 2026-12-28)", () => {
   const code = codeOnly(read(QUICKVIEW));
-  const cmp = code.indexOf("Price comparison");
-  const block = code.indexOf("<TcgMarketPrice");
-  assert.ok(cmp > 0 && block > 0, "both surfaces must exist");
-  assert.ok(block > cmp, "the reference must come after the comparison, not inside it");
-  // Not inside the <ul> of rows: the rows map over `inStock`, which the filter
-  // above has already emptied of fallback retailers.
-  const list = code.slice(code.indexOf("inStock.slice(0, 6).map"), cmp + code.slice(cmp).indexOf("</ul>"));
-  assert.doesNotMatch(list, /TcgMarketPrice/);
-});
-
-test("it carries its own affiliate disclosure rather than borrowing the list's", () => {
-  const code = codeOnly(read(QUICKVIEW));
-  const block = code.slice(code.indexOf("<TcgMarketPrice"), code.indexOf("<TcgMarketPrice") + 400);
-  // `disclosure` defaults true in TcgMarketPrice; passing false here would be
-  // the bug, because this block can render when the list above it is empty and
-  // that list's disclosure is conditional on it being non-empty.
-  assert.doesNotMatch(block, /disclosure=\{false\}/);
-  assert.doesNotMatch(block, /disclosure=/, "leave the default on");
-  const tcg = codeOnly(read("src/components/TcgMarketPrice.tsx"));
-  assert.match(tcg, /disclosure = true/);
+  assert.doesNotMatch(code, /<TcgMarketPrice/, "no separate section");
+  assert.match(code, /const tcgUsdRow = tcgRef && tcgUsd != null/);
+  assert.match(code, /\.\.\.qvStoresList\.slice\(0, usdAt\), \{ usd: true as const, pinned: true \}, \.\.\.qvStoresList\.slice\(usdAt\)/);
+  assert.match(code, /formatMoney\(tcgUsd, "USD"\)/, "in US$, never converted");
+  // The headline, the store count and "Best price" read `inStock` and Fetch only.
+  assert.match(code, /quickOffer\(inStock, fetchHere,/);
+  const row = code.slice(code.indexOf("const tcgUsdRow"), code.indexOf("const cardmarketRef"));
+  assert.match(row, /<PaidLinkTag \/>/);
+  assert.match(row, /\{tcgRef\.note\}/);
+  assert.doesNotMatch(row, /BestPriceTag|Cheapest|price=\{/);
 });
 
 // ── 4. One copy of the rule ────────────────────────────────────────────────
@@ -178,4 +169,20 @@ test("the shared selector reads the fallback list rather than naming markets", (
   assert.match(code, /isFallbackRetailer/);
   // No market name may be hardcoded — that is what makes a new market safe.
   assert.doesNotMatch(code, /"AU"|"UK"|"SG"|"CA"|"EU"|"US"/);
+});
+
+test("a live US listing is the row's price; the market average only when there is none, and it says so (2026-12-28)", () => {
+  const market = row({ retailer: "tcgplayer_market", priceCents: 110674 });
+  const live = row({ priceCents: 46998, inStock: true });
+  const ref = tcgReferenceRows([market, live], "AU");
+  assert.equal(ref?.std?.priceCents, 46998);
+  assert.equal(tcgUsdNote(ref!.std!, "AU"), TCGPLAYER_AU_NOTE);
+  const none = tcgReferenceRows([market, row({ priceCents: 46998, inStock: false })], "AU");
+  assert.equal(none?.std?.priceCents, 110674);
+  assert.equal(tcgUsdNote(none!.std!, "AU"), `Market price, ${TCGPLAYER_AU_NOTE}`);
+  assert.equal(tcgUsdNote(none!.std!, "UK"), "Market price, US$");
+  // Never a listing for one printing beside an average for the other.
+  const foil = tcgReferenceRows([market, row({ isFoil: true, priceCents: 5000, inStock: true })], "AU");
+  assert.equal(foil?.std, null);
+  assert.equal(foil?.foil?.priceCents, 5000);
 });

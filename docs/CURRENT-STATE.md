@@ -946,6 +946,9 @@ longer lands on its entry.
 - **Product pages: stores first, marketplaces below** (owner's UX review, [2026-11-24](../DECISIONS.md#2026-11-24-the-owners-ux-review-on-riftcompare-p0-p1-p2)):
   the card page and the sealed product page draw the stores in price order, then eBay, TCGplayer and Amazon under a labelled
   "Marketplaces · Ad" block. The quick views keep the pinned order below.
+  Every quick view (cards, sealed, Pokémon) puts the listings first (owner, 2026-12-28): photo, name, cheapest price and TCGplayer's listings on
+  the left, eBay's listings on the right above the history and the price rows; one column on a phone (`QuickLayout`, `QuickAds`,
+  `tests/quick-view-layout.test.ts`). A block with nothing to show is not drawn. [2026-12-28](../DECISIONS.md#L30986)
 - **eBay and TCGplayer lead every price list** (owner, 2026-10-27; product pages since 2026-11-24: above): the
   QuickView draws the cheapest eBay row and the
   cheapest TCGplayer row, eBay always on top since [2026-11-06](../DECISIONS.md#2026-11-06--ebay-and-amazon-rows-are-full-price-rows-on-top-outlined) (no
@@ -1329,7 +1332,9 @@ longer lands on its entry.
   (last-sold) price, in stock either way.
   It is shown in US$, the currency TCGplayer charges, in every market, as are its ads; the converted figure only ranks the
   row and sits small under it (`lib/native-price.ts`). [2026-12-25](../DECISIONS.md#L30537)
-  In Australia it stays a reference, never a row. Other references (Cardmarket;
+  In Australia it is a row too since 2026-12-28 (owner), right after eBay, in US$ with "ships to Australia, check shipping at checkout", on the
+  card page, the sealed page and every quick view: display only, never the best price, a ranking, a saving, an alert, a basket, history or
+  JSON-LD (`tcgReferenceRows`, `sealedTcgUsd`, `board.tcgUsd`). [2026-12-28](../DECISIONS.md#L30986) Other references (Cardmarket;
   `tcgplayer_market`) still sit below the comparison, never in it. Its search is read by product id, never in TCGplayer's own shifting
   order, and again until every id has come back; a product under a wrong number is pinned in `PROMO_PRODUCT_OVERRIDES` ([2026-12-22](../DECISIONS.md#L29953)).
   [2026-09-18](../DECISIONS.md#L8181), [2026-09-19](../DECISIONS.md#L8747),

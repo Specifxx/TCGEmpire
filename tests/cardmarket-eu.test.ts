@@ -593,7 +593,7 @@ test("the Cardmarket reference block is not the last thing on either surface", (
   // first, on the card page and in the popup alike.
   // The card page's TCGplayer reference moved INTO the comparison's pinned
   // rows on 2026-10-27 ("eBay and TCGplayer lead every price list"), so there
-  // Cardmarket is the first block after the panel; the popup keeps both blocks.
+  // Cardmarket is the first block after the panel; the popup's moved in too (owner, 2026-12-28).
   {
     const src = read("src/components/CardMarketSection.tsx");
     const cm = src.indexOf("<CardmarketPrice");
@@ -603,10 +603,9 @@ test("the Cardmarket reference block is not the last thing on either surface", (
   for (const f of ["src/components/QuickView.tsx"]) {
     const src = read(f);
     const cm = src.indexOf("<CardmarketPrice");
-    const tcg = src.indexOf("<TcgMarketPrice");
     assert.ok(cm > 0, `${f} must render the Cardmarket reference block`);
-    assert.ok(tcg > 0, `${f} must still render the TCGplayer one`);
-    assert.ok(cm < tcg, `${f} renders Cardmarket AFTER TCGplayer`);
+    assert.doesNotMatch(src, /<TcgMarketPrice/, `${f}: TCGplayer is a pinned row, not a separate block`);
+    assert.match(src, /data-tcg-usd-row/);
   }
 });
 

@@ -212,6 +212,7 @@ export function OutboundLink({
     | "ebay_banner"
     | "ebay_picks"
     | "tcg_strip"
+    | "tcg_quickview" // TCGplayer's list under the photo in every quick view (components/QuickAds.tsx, owner, 2026-12-28)
     | "inline_ads"
     | "phone_tcg_ads"
     | "gutter_ads"

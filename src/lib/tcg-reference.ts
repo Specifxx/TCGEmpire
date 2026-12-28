@@ -1,4 +1,4 @@
-import { isFallbackRetailer, TCGPLAYER_MARKET_RETAILER } from "./constants";
+import { isFallbackRetailer, TCGPLAYER_AU_NOTE, TCGPLAYER_MARKET_RETAILER } from "./constants";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // "Should this surface show the TCGplayer reference price, and from which row?"
@@ -9,6 +9,10 @@ import { isFallbackRetailer, TCGPLAYER_MARKET_RETAILER } from "./constants";
 // local listing. What survives is a clearly-labelled reference block, and until
 // now only the full card page had one — the QuickView popup, which is where most
 // visitors actually compare prices, showed no TCGplayer figure at all.
+//
+// SINCE 2026-12-28 (owner: "It should be in the price rows") neither surface has
+// a separate block: both draw the figure as one pinned US$ row right after eBay,
+// display only, never part of the comparison (constants.ts, THE RULE).
 //
 // WHY THIS IS A SHARED FUNCTION AND NOT COPIED INTO THE SECOND CALLER. The
 // predicate below has already been wrong once in this codebase, in exactly the
@@ -67,19 +71,31 @@ export function tcgReferenceRows<T extends TcgRefRow>(
     (r) => r.retailer.startsWith("tcgplayer") && r.country === country && !isFallbackRetailer(r.retailer) && r.inStock !== false,
   );
   if (shownNatively) return null;
-  // The single USD market price. Since 2026-09-23 that is the US reference row
-  // TCGPLAYER_MARKET_RETAILER — the "tcgplayer" row became the cheapest English
-  // listing, and this block is labelled "TCGplayer market price". Falls back to
-  // the "tcgplayer" row per printing when no market row is present (see
-  // lib/tcg-market-rows.ts). The converted per-market variants (tcgplayer_au,
-  // _uk, _sg, _ca) are the SAME market number after an FX hop, so quoting one of
-  // those instead would double-convert: TcgMarketPrice converts from USD.
-  const pick = (foil: boolean) =>
-    rows.find((r) => r.retailer === TCGPLAYER_MARKET_RETAILER && r.isFoil === foil) ??
-    rows.find((r) => r.retailer === "tcgplayer" && r.isFoil === foil) ??
-    null;
+  // A live US listing first (2026-12-28): the figure is a price row with a buy button now, and the pop-up's TCGplayer list shows
+  // the same listing, so the two must agree. Only with none in stock is it the US market average (TCGPLAYER_MARKET_RETAILER, or
+  // the "tcgplayer" row written out of stock at that average), which tcgUsdNote labels "Market price". Never one of each in one row.
+  // The converted per-market variants (tcgplayer_au, _uk, _sg, _ca) are never read: they are this US$ number after an FX hop.
+  const live = rows.filter((r) => r.retailer === "tcgplayer" && r.inStock === true);
+  const pick = (foil: boolean) => {
+    if (live.length) return live.filter((r) => r.isFoil === foil).sort((a, b) => a.priceCents - b.priceCents)[0] ?? null;
+    return (
+      rows.find((r) => r.retailer === TCGPLAYER_MARKET_RETAILER && r.isFoil === foil) ??
+      rows.find((r) => r.retailer === "tcgplayer" && r.isFoil === foil) ??
+      null
+    );
+  };
   const std = pick(false);
   const foil = pick(true);
   if (!std && !foil) return null;
   return { std, foil };
+}
+
+/** Markets TCGplayer posts to that say so on the row (owner, 2026-12-28). */
+const COUNTRY_NOTES: Record<string, string> = { AU: TCGPLAYER_AU_NOTE };
+
+/** The short line under the row: what the US$ figure is, and in Australia that TCGplayer ships there. */
+export function tcgUsdNote(row: TcgRefRow, country: string): string {
+  const listing = row.retailer === "tcgplayer" && row.inStock === true;
+  const base = COUNTRY_NOTES[country] ?? (listing ? "Listing price, US$" : "US$");
+  return listing ? base : `Market price, ${base}`;
 }

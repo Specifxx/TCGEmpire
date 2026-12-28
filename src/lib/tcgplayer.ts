@@ -640,8 +640,8 @@ export const TCG_US_MARKET: TcgMarket = { retailer: TCGPLAYER_MARKET_RETAILER, c
 export const TCG_UK: TcgMarket = { retailer: TCGPLAYER_UK_RETAILER, country: "UK", currency: "GBP", fx: USD_TO_GBP, basis: "listing" };
 // Singapore reference price (TCGplayer ships internationally; SGD-converted).
 export const TCG_SG: TcgMarket = { retailer: TCGPLAYER_SG_RETAILER, country: "SG", currency: "SGD", fx: USD_TO.SGD, basis: "listing" };
-// AU reference price (AUD-converted) — a fallback-only source for the main price
-// comparison (see AU_FALLBACK_RETAILERS), but a real buy source for the Deal Finder.
+// AU reference price (AUD-converted), never drawn or compared (see AU_FALLBACK_RETAILERS): Australian visitors see the US row's
+// own US$ price as a display-only pinned row (2026-12-28, constants.ts THE RULE). A real buy source for the Deal Finder.
 export const TCG_AU: TcgMarket = { retailer: TCGPLAYER_AU_RETAILER, country: "AU", currency: "AUD", fx: USD_TO.AUD, basis: "market" };
 // Canada reference price (CAD-converted). CA was the only tracked market with no
 // TCGplayer row — see the note on CA_FALLBACK_RETAILERS in constants.ts.

@@ -100,6 +100,9 @@ export const TCGPLAYER_EU_RETAILER = "tcgplayer_eu";
 // — price-import.ts already imports sealed-import.ts's importSealed().
 export const EBAY_CA_RETAILER = "ebay_ca";
 
+/** The line on TCGplayer's US$ row in Australia (owner, 2026-12-28), wherever that row is drawn. */
+export const TCGPLAYER_AU_NOTE = "US$, ships to Australia, check shipping at checkout";
+
 // ─────────────────────────────────────────────────────────────────────────────
 // THE RULE: a converted reference price is never a row in the price comparison.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -109,7 +112,8 @@ export const EBAY_CA_RETAILER = "ebay_ca";
 // English Near-Mint listing, else TCGplayer's market price, built from recent
 // sales) converted to the local currency, and they are ordinary comparison
 // rows: they count as a store and can set the "from" price. Australia is
-// unchanged — TCGplayer stays out of the AU comparison (AU_FALLBACK_RETAILERS).
+// different — TCGplayer stays out of the AU comparison (AU_FALLBACK_RETAILERS)
+// and is only drawn there as a US$ row (2026-12-28, below).
 // Cardmarket is unchanged too. The text below is the original rule; read it
 // for Cardmarket and Australia.
 //
@@ -125,11 +129,18 @@ export const EBAY_CA_RETAILER = "ebay_ca";
 //   • the QuickView price list                 (components/QuickView.tsx)
 //   • the lowestPriceCents* columns            (price-import.ts)
 // They survive only in the Deal Finder (arbitrage needs a sell-side reference)
-// and in the card page's clearly-labelled TcgMarketPrice block.
+// and in Cardmarket's labelled reference block.
 //
-// AUSTRALIA, EXPLICITLY — a standing product rule, not an implementation
-// detail: TCGplayer must never appear as a price-comparison row there, covered
-// by AU_FALLBACK_RETAILERS above.
+// AMENDED 2026-12-28 FOR AUSTRALIA, by the owner: "Australian stores do see TCG
+// Player, and it needs to be at the very, very top as well, because TCG Player
+// does ship to Australia ... It should be in the price rows." So Australian
+// visitors see ONE TCGplayer row, pinned right after eBay, on the card page, the
+// sealed page, the Pokémon board and every quick view. It is DISPLAY ONLY: the
+// price is TCGplayer's own US$ price, never converted, with TCGPLAYER_AU_NOTE
+// beside it. Being another currency it is never the best price and never enters
+// the ranking, the store count, savings, alerts, baskets, history or JSON-LD.
+// The converted AUD row (AU_FALLBACK_RETAILERS) is still stored for the Deal
+// Finder and still excluded from the comparison: isFallbackRetailer is unchanged.
 //
 // Use this union rather than hand-listing the per-market arrays. Three call
 // sites did the latter and every one of them was missing a market by the time CA

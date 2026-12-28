@@ -200,7 +200,8 @@ test("QuickView: one request per card (and attempt), failure shown with Retry an
   assert.match(qv, /unpriced=\{prices !== null && inStock\.length === 0 && fetchHere\.length === 0 &&/, "Fetch-only stock is stock");
   assert.match(qv, /quickOffer\(inStock, fetchHere, \(u\) => affiliateUrl\(u, "fetchtcg", href\)\)/);
   assert.match(qv, /if \(offer\) return <QuickOfferBox offer=\{offer\}/);
+  assert.match(src("components/QuickLayout.tsx"), /w-20 shrink-0 sm:w-28 lg:mx-auto lg:w-44/);
   assert.match(qv, /key=\{displayCard\.id\}/, "the modal remounts per card, so no previous card's link survives");
-  assert.match(qv, /w-20 shrink-0 sm:mx-auto sm:w-full/, "a thumbnail on phones (2026-12-22), desktop unchanged");
+  assert.match(qv, /<QuickHead photo=/, "a thumbnail on phones (2026-12-22)");
 });
 

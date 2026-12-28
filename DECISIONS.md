@@ -30982,3 +30982,24 @@ cheaper, that directly links them to our affiliates." `lib/cheaper-watch.ts` fin
 - **Not more mail than people signed up for.** It is an item in the watch email they asked for, under the same one-a-week cap, pause, snooze and daily
   budget, and may open at most 10 emails a run (`CHEAPER_SEND_CAP`). eBay links in email still open our card page (EPN has not approved email).
 - **Not the bell.** `NotificationBell` left the header on 2026-09-19, so a `Notification` row reaches nobody.
+
+## 2026-12-28 · Quick views: the listings first, and TCGplayer a price row in Australia (owner)
+
+"why did they add listings at the very bottom of the quick view now? They should be at the very, very top … for TCG Player it can be on the
+left side … under the image of the product, and then the eBay live ad listing should be on the actual right side, and then you have all the
+price history, and then you have the price row … if they don't have TCG Player or eBay, that's fine. Just don't put it there."
+
+- **One frame for the card, sealed and Pokémon quick views** (`QuickLayout`). Computer: the photo, name, one line with the cheapest price and
+  its store, then TCGplayer's listings on the left; eBay's listings, a compact history, the price rows and the rest on the right. Phone: the
+  same in one column, eBay straight under the name. A block with nothing in it is not drawn.
+- **Nothing new is asked of eBay.** Cards show the listings the import already stored (four at most today), sealed and Pokémon the prices we
+  hold for the product and its set. TCGplayer: the product's own US price first, then its set's sealed products; Pokémon only the product
+  itself. The sealed pop-up reads one new route, `/api/sealed-quick/[slug]`, kept six hours by the CDN. New placement: `tcg_quickview`.
+- **Gone from the pop-ups:** the big offer box (now the one line) and the TCGplayer market box at the bottom (now a row).
+- **Australia:** "we should have it so that Australian stores do see TCG Player, and it needs to be at the very, very top as well, because TCG
+  Player does ship to Australia … It should be in the price rows." TCGplayer is a row right after eBay on the card page, the sealed page and
+  every quick view, in US$, with "US$, ships to Australia, check shipping at checkout". It is DISPLAY ONLY: another currency is never the best price, never
+  ranked, and never in savings, alerts, baskets, history or JSON-LD (THE RULE in `constants.ts` says so now).
+- **The row shows a listing, not the average,** when TCGplayer has one in stock, so it agrees with the list beside it; with none it is the market
+  price and says "Market price" (`tcgReferenceRows`, `tcgUsdNote`).
+- `tests/quick-view-layout.test.ts`, `tests/tcg-reference-quickview.test.ts`.
