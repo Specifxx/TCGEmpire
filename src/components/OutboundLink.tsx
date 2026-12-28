@@ -13,7 +13,6 @@ import { dockArmNow } from "@/lib/dock-arm";
 import { adLookNow } from "@/lib/ad-look";
 import { topArmNow } from "@/lib/top-pair";
 import { barTestClick } from "@/lib/bar-test";
-import { sealedBuyClick } from "@/lib/sealed-buy-test";
 import { ebayBtnNow } from "@/lib/ebay-btn";
 import { ebayPopNow } from "@/lib/ebay-pop";
 import { isNativeApp, openExternal } from "@/lib/native";
@@ -172,7 +171,6 @@ export function OutboundLink({
    *  - `search_box`: the header search's "Search eBay for …" link;
    *  - `card_top_buy`, `sticky_buy_bar`: the card page's phone buy block under
    *    the name and its sticky bottom bar (CardMobileBuy, 2026-09-26);
-   *  - `sealed_hero_buy`, `sealed_hero_paid`: the sealed page's buy button test (lib/sealed-buy-test.ts, 2026-12-08).
    *  - `price_table_ebay`: the eBay button on each row of the homepage's
    *    "Riftbound card prices today" table (PriceRowEbay, 2026-09-26);
    *  - `hot40_ebay`: the "Cheapest on eBay" link on a Hot 40 snapshot row
@@ -228,8 +226,6 @@ export function OutboundLink({
     | "card_top_pair"
     | "table_pinned"
     | "sticky_buy_bar"
-    | "sealed_hero_buy"
-    | "sealed_hero_paid"
     | "price_table_ebay"
     | "price_guide_ebay"
     | "price_guide_tcgplayer"
@@ -275,7 +271,6 @@ export function OutboundLink({
     // store's checkout with the item in it, or its product page?
     const checkout = isCheckoutLink(href);
     barTestClick(e.currentTarget, isPaidLink(href));
-    sealedBuyClick(e.currentTarget, isPaidLink(href));
     f1Click(isPaidLink(href));
     tg1Click(isPaidLink(href), isTcgHref(href));
     qv0Click(isPaidLink(href), isTcgHref(href));
