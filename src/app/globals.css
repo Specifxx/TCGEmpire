@@ -2996,6 +2996,14 @@ div.ha-browse { position: relative; z-index: 20; width: 100%; margin-block: 0; }
 @media (prefers-reduced-motion: reduce) { .pp-art > *, .pp-plate img { transition: none !important; transform: none !important; } }
 /* stage:end */
 
+/* Quick views (owner, 2026-12-28): eBay's tiles, four in view on a computer, two and a bit on a phone. */
+.qv-ebay-tile { flex: 0 0 8.5rem; min-width: 0; }
+@media (min-width: 640px) { .qv-ebay-tile { flex-basis: calc((100% - 1.5rem) / 4); } }
+/* The Close button sits over the panel's top right corner, so the search link keeps clear of it. */
+@media (min-width: 1024px) { [data-qv="ebay"] [data-quick-ebay] > div:first-of-type { padding-right: 2.75rem; } }
+.qv-tcg-blue { color: #5aa5ff; }
+:root[data-theme="light"] .qv-tcg-blue { color: #1a5fc8; }
+
 @media (prefers-reduced-motion: reduce) {
   .gw-flash { animation: none; }
   .gw-prize, .gw-prize:hover { transform: none; transition: none; }

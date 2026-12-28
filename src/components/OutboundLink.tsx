@@ -210,6 +210,7 @@ export function OutboundLink({
     | "ebay_banner"
     | "ebay_picks"
     | "tcg_strip"
+    | "tcg_quickview" // TCGplayer's list under the photo in every quick view (components/QuickAds.tsx, owner, 2026-12-28)
     | "inline_ads"
     | "phone_tcg_ads"
     | "home_hero_ad" // the home hero's display cases, a slim strip on phones (components/HomeAds.tsx, owner 2026-12-28)
@@ -253,7 +254,8 @@ export function OutboundLink({
     | "card_box" // "open the set" under a card's price comparison (cb1, components/card/CardSetBox.tsx, 2026-12-17)
     | "guide_box" // "open the set" after a set guide's first section (boxes and cases W6, components/GuideSetBox.tsx, 2026-12-18)
     | "case_line" // the case line under a booster box price list (boxes and cases W2, components/CaseLine.tsx; bx-only from 2 Jan)
-    | "featured_tile"; // a sponsor's Featured tile, top of the left rail (boxes and cases W11, lib/featured-tile.ts; off while empty)
+    | "featured_tile" // a sponsor's Featured tile, top of the left rail (boxes and cases W11, lib/featured-tile.ts; off while empty)
+    | "watch_cheaper"; // a watched card's cheaper eBay or TCGplayer copy (components/CheaperFindLine.tsx, 2026-12-28)
 }) {
   // Record that a buy link exists on this page (lib/buy-intent.ts). Built so
   // the signup popup (removed 2026-09-30) could stay off the buy path; kept as

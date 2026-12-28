@@ -25,8 +25,12 @@ import { SISTER_REGIONS, sisterSite, type SisterAlertSite, type SisterRegion } f
 import { claimMailSlot, mailLane } from "./sister-alerts/mail-cap";
 import { DIGEST_MAIL_CEILING } from "./sister-alerts/digest";
 
-/** Sites whose /collection syncs here and may send the weekly stash email. Each must also be a sister alert site (its feed). */
-export const STASH_SITES = new Set<string>(["tcgprices", "brick"]);
+/**
+ * Sites whose /collection syncs here and may send the weekly stash email. Each must also be a sister alert site (its feed).
+ * DexCompare and MTG Compare since 2026-12-28 (owner: "make our accounts … better"). MTG Compare's single cards (`card:<id>:<finish>`)
+ * sync like anything else; its feed holds sealed only, so the weekly email leaves cards out.
+ */
+export const STASH_SITES = new Set<string>(["tcgprices", "brick", "dex", "mtg"]);
 
 export const STASH_MAX_ITEMS = 300;
 export const STASH_MAX_QTY = 99;

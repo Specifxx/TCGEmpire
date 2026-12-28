@@ -185,7 +185,7 @@ longer lands on its entry.
   a watch list; back-in-stock watches (`RESTOCK_TARGET_CENTS`) are free for everyone since 2026-11-18 (owner; [entry](../DECISIONS.md#2026-11-18-back-in-stock-alerts-on-the-sister-sites-are-free-for-everyone-owner)). Same Stripe, price and trial as Rift.
   [2026-11-10](../DECISIONS.md#L23131)
 - **The weekly watched-cards email on Rift (2026-11-18):** opt-in only, offered on `/watching` to half the accounts (`watchDigestArm`), the other half the control; `lib/watch-digest.ts`, `WatchDigestSub`, sent after the 07:00 alert run through Brevo, no affiliate links ([entry](../DECISIONS.md#2026-11-18-the-weekly-your-watched-cards-email-opt-in-tested-by-arm-retention-lever-3)).
-- **A member's sister-site collection follows them, with an opt-in weekly value email (2026-11-26):** `SisterStash` via `/api/sister-premium/stash` (premium-session token, compare-and-set on `rev`, `STASH_SITES`: TCG Prices), valued weekly from the site's feed, names and links from the feed only, inside the digest's 20 of 30 daily mails; stopping the email never deletes the list ([entry](../DECISIONS.md#2026-11-26--a-signed-in-members-collection-follows-them-and-a-weekly-stash-email)).
+- **A member's sister-site collection follows them, with an opt-in weekly value email (2026-11-26):** `SisterStash` via `/api/sister-premium/stash` (premium-session token, compare-and-set on `rev`, `STASH_SITES`: TCG Prices, BrickCompare and, since [2026-12-28](../DECISIONS.md#2026-12-28--dexcompare-and-mtg-compare-collections-follow-their-members), DexCompare and MTG Compare), valued weekly from the site's feed, names and links from the feed only, inside the digest's 20 of 30 daily mails; stopping the email never deletes the list ([entry](../DECISIONS.md#2026-11-26--a-signed-in-members-collection-follows-them-and-a-weekly-stash-email)).
 - **Marketing mail is off, but for one capped batch of 100 (owner, 2026-12-26):** `MARKETING_ALLOWED` holds only `premium-offer`, stopped by `PREMIUM_OFFER_CAP` (DECISIONS.md, 2026-12-26).
 - **The weekly price-drop email, "TCG Price Drops" (2026-12-03):** the fourth campaign in `MARKETING_ALLOWED`; accounts and newsletter subscribers who have not opted out (never alert-only addresses), real drops only from the card sites and Rift movers, links to our own pages tagged `utm_source=weekly-drop` (no eBay or Amazon link in email), one-click opt-out, at most 240 a day, live since 2026-12-12 (owner) unless repository variable `WEEKLY_DROP_LIVE` is set to `off` ([go-live](../DECISIONS.md#2026-12-12-the-weekly-price-drop-email-goes-live)) ([entry](../DECISIONS.md#2026-12-03-the-weekly-price-drop-email-tcg-price-drops-to-the-owned-list)).
 - **"Pick one to watch" (2026-12-11):** the sixth campaign in `MARKETING_ALLOWED`; ONE email per account that watches nothing on any site, three most-clicked products of its own site with signed one-tap Watch links (GET shows a button, POST adds the watch), one-click opt-out, no eBay or Amazon link, dispatch only through `watch-starter-send.yml`, at most 200 a batch ([entry](../DECISIONS.md#2026-12-11-pick-one-to-watch-one-email-to-accounts-that-set-up-nothing)).
@@ -947,6 +947,9 @@ longer lands on its entry.
 - **Product pages: stores first, marketplaces below** (owner's UX review, [2026-11-24](../DECISIONS.md#2026-11-24-the-owners-ux-review-on-riftcompare-p0-p1-p2)):
   the card page and the sealed product page draw the stores in price order, then eBay, TCGplayer and Amazon under a labelled
   "Marketplaces · Ad" block. The quick views keep the pinned order below.
+  Every quick view (cards, sealed, Pokémon) puts the listings first (owner, 2026-12-28): photo, name, cheapest price and TCGplayer's listings on
+  the left, eBay's listings on the right above the history and the price rows; one column on a phone (`QuickLayout`, `QuickAds`,
+  `tests/quick-view-layout.test.ts`). A block with nothing to show is not drawn. [2026-12-28](../DECISIONS.md#L30986)
 - **eBay and TCGplayer lead every price list** (owner, 2026-10-27; product pages since 2026-11-24: above): the
   QuickView draws the cheapest eBay row and the
   cheapest TCGplayer row, eBay always on top since [2026-11-06](../DECISIONS.md#2026-11-06--ebay-and-amazon-rows-are-full-price-rows-on-top-outlined) (no
@@ -1330,7 +1333,9 @@ longer lands on its entry.
   (last-sold) price, in stock either way.
   It is shown in US$, the currency TCGplayer charges, in every market, as are its ads; the converted figure only ranks the
   row and sits small under it (`lib/native-price.ts`). [2026-12-25](../DECISIONS.md#L30537)
-  In Australia it stays a reference, never a row. Other references (Cardmarket;
+  In Australia it is a row too since 2026-12-28 (owner), right after eBay, in US$ with "ships to Australia, check shipping at checkout", on the
+  card page, the sealed page and every quick view: display only, never the best price, a ranking, a saving, an alert, a basket, history or
+  JSON-LD (`tcgReferenceRows`, `sealedTcgUsd`, `board.tcgUsd`). [2026-12-28](../DECISIONS.md#L30986) Other references (Cardmarket;
   `tcgplayer_market`) still sit below the comparison, never in it. Its search is read by product id, never in TCGplayer's own shifting
   order, and again until every id has come back; a product under a wrong number is pinned in `PROMO_PRODUCT_OVERRIDES` ([2026-12-22](../DECISIONS.md#L29953)).
   [2026-09-18](../DECISIONS.md#L8181), [2026-09-19](../DECISIONS.md#L8747),
@@ -1440,8 +1445,9 @@ longer lands on its entry.
   [2026-09-25](../DECISIONS.md#L13258), [2026-09-25](../DECISIONS.md#L13394)
 - **Alerts read the alert price, never Card.lowestPriceCents\*:** the
   cheapest in-stock Near Mint (or unstated) copy seen within 36h at a store,
-  CardTrader or TCGplayer US's listing (`lib/alert-price.ts`). No eBay (no
-  opt-in), no reference or `derived` rows. `unknown`, never sold out, when
+  CardTrader or TCGplayer US's listing (`lib/alert-price.ts`). No eBay (a
+  much cheaper eBay copy is a separate labelled notice since 2026-12-28,
+  `lib/cheaper-watch.ts`, and never a baseline), no reference or `derived` rows. `unknown`, never sold out, when
   only stale rows claim stock, when a stale store is cheaper than every fresh
   copy, or when an in-stock row up to 14 days old survives a failing feed. A
   drop must be ≥5% and ≥50 minor units of the reference: the price last

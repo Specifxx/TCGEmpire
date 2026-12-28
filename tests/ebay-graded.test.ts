@@ -485,12 +485,12 @@ test("a market whose only eBay copies are slabs opens on the Graded tab", () => 
   const quick = read("src/components/QuickView.tsx");
   assert.match(
     quick,
-    /const adListingsHere = adListings\.some\(\(l\) => l\.country === country\);/,
+    /const ebayTiles: QuickEbayTile\[\] = adListings\s*\.filter\(\(l\) => l\.country === country\)/,
     "the popup must know whether THIS market has raw listings",
   );
   assert.match(
     quick,
-    /ebayTab \?\? \(!adListingsHere && gradedHere\.length > 0 \? "graded" : "listings"\)/,
+    /ebayTab \?\? \(ebayTiles\.length === 0 && gradedHere\.length > 0 \? "graded" : "listings"\)/,
     "the popup follows the same rule as the card page",
   );
 });

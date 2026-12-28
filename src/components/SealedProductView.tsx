@@ -7,6 +7,7 @@ import { sealedImageAlt } from "@/lib/image-alt";
 import { useCountry } from "./CountryProvider";
 import { CheckedAgo } from "./CheckedAgo";
 import { SealedOffers } from "./SealedQuickView";
+import { sealedTcgUsd } from "@/lib/sealed-quick";
 import { StoreSpotlight } from "./advertise/StoreSpotlight";
 import { SealedWatchButton } from "./SealedWatchButton";
 import { SealedBuyFollowUp } from "./SealedBuyFollowUp";
@@ -116,7 +117,7 @@ export function SealedProductView({
             No store we track in {COUNTRIES[country].place} lists this right now. These are {COUNTRIES[shownMarket].place} prices, in {currency}.
           </p>
         )}
-        <SealedOffers key={`${group.groupKey}-${shownMarket}`} group={group} currency={currency} amazon source="sealed-page" />
+        <SealedOffers key={`${group.groupKey}-${shownMarket}`} group={group} currency={currency} amazon source="sealed-page" tcgUsd={own && country === "AU" ? sealedTcgUsd(byMarket.US) : null} />
         {/* A store's paid spotlight (owner, 2026-12-09; on Rift from 2026-12-11): under the table, never in it; only for a
             visitor in the store's own market, where that store has this in stock. Same-origin feed, CDN-held six hours. */}
         {own && (

@@ -15,7 +15,7 @@ import { ReportPriceButton } from "./ReportPriceButton";
 import { StoreCodeChip } from "./StoreCodeChip";
 import { COUNTRIES, COUNTRY_LIST, DEFAULT_COUNTRY } from "@/lib/country";
 import { normaliseCondition, CONDITIONS, cardmarketRetailerFor } from "@/lib/constants";
-import { tcgReferenceRows } from "@/lib/tcg-reference";
+import { tcgReferenceRows, tcgUsdNote } from "@/lib/tcg-reference";
 import { FETCH_PINNED, affiliateUrl, isPaidLink } from "@/lib/affiliate";
 import { bestTreatment } from "@/lib/best-price";
 import { BestPriceTag, BestPriceNote } from "./BestPriceTag";
@@ -448,6 +448,7 @@ export function CardPriceComparison({
       // helper returns rows rather than a finished block.
       href: src.buyHref,
       productUrl: rowStoreUrl(src),
+      note: tcgUsdNote(src, country),
     };
   }, [rows, country]);
   // Cardmarket reference price — same shape as the TCGplayer block above, but
@@ -878,7 +879,9 @@ export function CardPriceComparison({
                         <span className="min-w-0 truncate font-semibold text-white">TCGplayer</span>
                         <StoreVote url="https://www.tcgplayer.com" name="TCGplayer" className="shrink-0 text-slate-400" />
                       </div>
+                      {/* Display only: TCGplayer's own US$ price, never ranked or the best price (constants.ts, THE RULE, 2026-12-28). */}
                       <p className="mt-0.5 text-xs text-slate-500">
+                        {tcg.note}{" "}
                         {isPaidLink(tcg.href) && <PaidLinkTag />}
                       </p>
                     </div>

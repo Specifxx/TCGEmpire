@@ -30984,3 +30984,64 @@ stock, price gaps, bigger savings, price drops, rising cards".
   tool, one saving, one rising card, every price drop. Rising still says "Score", never a price change.
 - **Deleted with it:** the shelf, its boot script and surfaces, and the "cheapest US box" row, which was written to go when hb1 ended and had been
   hidden from everyone since. `tests/home-moving.test.ts`.
+
+## 2026-12-28 · DexCompare and MTG Compare collections follow their members
+
+Owner, 28 Dec: "I want to focus a lot on retention on dex compare and mtg compare now ... we got to make our accounts like better". On both sites
+a collection lived in one browser, so signing in on a phone showed an empty page to a member with thirty boxes on their computer.
+
+- `STASH_SITES` now holds `dex` and `mtg`: the same service, token, revision check and limits TCG Prices has used since 26 November.
+- The weekly value email comes with it, on the same terms: off until the member switches it on, on their own collection page. No campaign, no
+  default, and it stays inside the digest's share of the daily mail cap. MTG Compare's single cards sync but are not in its feed, so the email leaves them out.
+- **Why this one first:** 58% of accounts with a price watch and 56% of those with a collection come back after a week, against 20% of those
+  with neither. That is a correlation, not a proof. In the December giveaway 2 of 112 Dex entrants and 1 of 73 on MTG held a watch.
+
+## 2026-12-28 · A shop's own page tells its owner about the Store spotlight
+
+The owner asked for more partners. Cold pitches to shops have brought no paying customer; the shops that were interested wrote to us first. A shop
+owner reading their own store page was offered a badge to paste and never told the Spotlight exists. The badge section now ends with two sentences
+and a link to `/advertise#store-spotlight`, the same on RiftCompare, DexCompare, MTG Compare, OP Compare and TCG Prices. Existing pages only: no pop-up,
+no email, and the order of stores never changes. Read it by visits to `/advertise` and applications in the inbox.
+
+## 2026-12-28 · The price rise is said where free accounts already are
+
+Silver goes from US$4.99 to US$5.99 a month (US$39.99 to US$49.99 a year) for new members on 1 January, Sydney time. Only the plan page and the
+upgrade dialog said so, and member emails stay off (owner, 21 Dec). `PremiumRiseLine` puts the same sentence, as one line of plain text with a link, on
+the dashboard, watchlist and binder of free accounts. It goes by itself at the cutover. Clicks are counted as `nudge:price-rise`.
+
+## 2026-12-28 · A watched card that is much cheaper on eBay or TCGplayer
+
+Owner: "for people with items on their watch list ... we can notify them when we see like an eBay price that's cheaper, or like a TCG player price that's
+cheaper, that directly links them to our affiliates." `lib/cheaper-watch.ts` finds it; the watchlist (page and drawer) and the weekly alert email say it.
+
+- **Separate from the alert price.** That still never contains eBay (2026-09-25): drops, targets, restocks and baselines are unchanged, and a find writes
+  none of them. It has its own columns (`cheaperNotifiedAt`, `cheaperNotifiedCents`).
+- **What counts.** eBay's row for the watch's own market, with stated postage, against the cheapest other copy in stock, TCGplayer included. TCGplayer in the
+  US only, against the cheapest other shop. Same finish, Near Mint or unstated, seen inside 36 hours. Over 60% under is a wrong printing more often than a
+  bargain, so nothing is said.
+- **Where.** On the list from 10% and 1.00 under: a tagged link labelled Ad, surface `watch_cheaper`, for the newest 60 watches. By email from 15% and
+  2.00 under, eBay postage known, only when nothing else fired for the card, once per card per 30 days unless it falls 10% more.
+- **Not more mail than people signed up for.** It is an item in the watch email they asked for, under the same one-a-week cap, pause, snooze and daily
+  budget, and may open at most 10 emails a run (`CHEAPER_SEND_CAP`). eBay links in email still open our card page (EPN has not approved email).
+- **Not the bell.** `NotificationBell` left the header on 2026-09-19, so a `Notification` row reaches nobody.
+
+## 2026-12-28 · Quick views: the listings first, and TCGplayer a price row in Australia (owner)
+
+"why did they add listings at the very bottom of the quick view now? They should be at the very, very top … for TCG Player it can be on the
+left side … under the image of the product, and then the eBay live ad listing should be on the actual right side, and then you have all the
+price history, and then you have the price row … if they don't have TCG Player or eBay, that's fine. Just don't put it there."
+
+- **One frame for the card, sealed and Pokémon quick views** (`QuickLayout`). Computer: the photo, name, one line with the cheapest price and
+  its store, then TCGplayer's listings on the left; eBay's listings, a compact history, the price rows and the rest on the right. Phone: the
+  same in one column, eBay straight under the name. A block with nothing in it is not drawn.
+- **Nothing new is asked of eBay.** Cards show the listings the import already stored (four at most today), sealed and Pokémon the prices we
+  hold for the product and its set. TCGplayer: the product's own US price first, then its set's sealed products; Pokémon only the product
+  itself. The sealed pop-up reads one new route, `/api/sealed-quick/[slug]`, kept six hours by the CDN. New placement: `tcg_quickview`.
+- **Gone from the pop-ups:** the big offer box (now the one line) and the TCGplayer market box at the bottom (now a row).
+- **Australia:** "we should have it so that Australian stores do see TCG Player, and it needs to be at the very, very top as well, because TCG
+  Player does ship to Australia … It should be in the price rows." TCGplayer is a row right after eBay on the card page, the sealed page and
+  every quick view, in US$, with "US$, ships to Australia, check shipping at checkout". It is DISPLAY ONLY: another currency is never the best price, never
+  ranked, and never in savings, alerts, baskets, history or JSON-LD (THE RULE in `constants.ts` says so now).
+- **The row shows a listing, not the average,** when TCGplayer has one in stock, so it agrees with the list beside it; with none it is the market
+  price and says "Market price" (`tcgReferenceRows`, `tcgUsdNote`).
+- `tests/quick-view-layout.test.ts`, `tests/tcg-reference-quickview.test.ts`.

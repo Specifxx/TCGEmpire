@@ -8,6 +8,7 @@ import { CheckedAgo } from "../CheckedAgo";
 import { AffiliateDisclosure, PaidLinkTag } from "../AffiliateDisclosure";
 import { COUNTRIES } from "@/lib/country";
 import { formatMoney } from "@/lib/format";
+import { TCGPLAYER_AU_NOTE } from "@/lib/constants";
 import { gbpCentsToEur } from "@/lib/fx";
 import { offerStock, offerStockLabel } from "@/lib/sealed-offers";
 import type { PkBoard } from "@/lib/pokemon/types";
@@ -64,6 +65,23 @@ export function PokemonBoardView({
   const dexStoresOpen = dex?.kind === "product" && dex.inStock > 0;
   const dexFirst = dexStoresOpen && (board.listings.length === 0 || dexCheaper);
   const dexLast = dex != null && !dexStoresOpen;
+  // Australia: TCGplayer's US$ price is a row right after eBay (owner, 2026-12-28), so its separate reference box goes there.
+  const references = board.tcgUsd ? board.references.filter((r) => r.source !== "tcgplayer_market") : board.references;
+  const tcgUsdRow = board.tcgUsd ? (
+    <li key="tcgplayer-usd" data-tcg-usd-row className="flex items-center gap-3 py-2.5">
+      <div className="min-w-0 flex-1">
+        <div className="truncate text-sm font-semibold text-white">TCGplayer</div>
+        <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-400">
+          <span>{TCGPLAYER_AU_NOTE}</span>
+          <PaidLinkTag />
+        </div>
+      </div>
+      <div className="num text-right text-sm font-bold text-white">{formatMoney(board.tcgUsd.priceCents, "USD")}</div>
+      <OutboundLink href={board.tcgUsd.href} retailer="pkmn_tcgplayer" country={board.market} kind="sealed" pageType={pageType} surface={surface} className="btn-primary px-3 py-1.5 text-xs">
+        View →
+      </OutboundLink>
+    </li>
+  ) : null;
   const stores = dex ? (
     <DexStoresBlock
       market={board.market}
@@ -90,10 +108,11 @@ export function PokemonBoardView({
           <p className="mt-2 px-1 text-xs text-slate-500">No TCGplayer or eBay listing we track in {place} for this one yet.</p>
         ) : (
           <p className="rounded-lg border border-ink-800 bg-ink-950/40 px-3 py-4 text-sm text-slate-400">
-            No listing we track in {place} for this one yet. eBay below is the quickest place to look.
+            No {tcgUsdRow ? "local " : ""}listing we track in {place} for this one yet. eBay below is the quickest place to look.
           </p>
         )
-      ) : (
+      ) : null}
+      {(board.listings.length > 0 || tcgUsdRow) && (
         <ul className="divide-y divide-ink-800">
           {board.listings.map((l) => {
             const state = offerStock(l);
@@ -147,6 +166,8 @@ export function PokemonBoardView({
               </li>
             );
           })}
+          {/* Australia's only ranked source is eBay, so this is the row right after it. */}
+          {tcgUsdRow}
         </ul>
       )}
 
@@ -173,11 +194,11 @@ export function PokemonBoardView({
 
       {dexLast && stores}
 
-      {board.references.length > 0 && (
+      {references.length > 0 && (
         <div className="mt-3">
           <h3 className="mb-1 px-1 text-xs font-semibold uppercase tracking-wide text-slate-400">Reference prices</h3>
           <ul className="space-y-1">
-            {board.references.map((r) => (
+            {references.map((r) => (
               <li key={r.source} className="flex items-center justify-between gap-3 rounded-md bg-ink-950/40 px-3 py-2 text-sm">
                 <span className="min-w-0">
                   <span className="text-slate-200">{r.label}</span>

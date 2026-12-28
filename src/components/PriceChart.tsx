@@ -11,7 +11,7 @@ import { ENTRY_TIER_NAME } from "@/lib/site";
 // a stats header. Pure SVG + a thin pointer layer — no chart library.
 //
 // Drawn in real CSS pixels: the viewBox is the wrapper's MEASURED width by the
-// svg's own CSS height (h-48 = 192, compact h-36 = 144), so one user unit is
+// svg's own CSS height (h-48 = 192, compact h-36 = 144, a phone's compact 110), so one user unit is
 // one pixel. The old fixed 640x200 viewBox with preserveAspectRatio="none"
 // stretched everything by width/640 horizontally — 10px labels squashed to
 // half width on a phone and stretched 1.5x at 1920, dots drawn as ellipses.
@@ -105,7 +105,9 @@ export function PriceChart({
   // mismatch), then switch to 1:1 pixels once the wrapper's width is known.
   const [measuredW, setMeasuredW] = useState<number | null>(null);
   const W = measuredW ?? FALLBACK_W;
-  const H = compact ? 144 : 192;
+  // A phone's compact chart is shorter (owner, 2026-12-28: it sits above the price rows in the quick views). Measured before the first
+  // paint (ResizeObserver runs before it), so nothing jumps; the svg's CSS height below follows the same number.
+  const H = compact ? (measuredW != null && measuredW < 480 ? 110 : 144) : 192;
   const hasChart = points.length >= 2;
   // Above the early return below: hooks must run on every render. Re-subscribes
   // when the chart mounts (the wrapper does not exist in the empty state). The
@@ -263,7 +265,7 @@ export function PriceChart({
             and the dot rings are the card surface in both themes. */}
         <svg
           viewBox={`0 0 ${W} ${H}`}
-          className={`${compact ? "h-36 w-full" : "h-48 w-full"} text-brand-400`}
+          className={`${H === 110 ? "h-[110px] w-full" : compact ? "h-36 w-full" : "h-48 w-full"} text-brand-400`}
           preserveAspectRatio={measuredW == null ? "none" : undefined}
           role="img"
           aria-label="Price history chart"

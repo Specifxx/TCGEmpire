@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { pokemonEnabled } from "@/lib/pokemon/gate";
 import { getPokemonProduct } from "@/lib/pokemon/data";
 import { allBoards } from "@/lib/pokemon/board";
+import { quickExtras } from "@/lib/pokemon/quick";
+import { pokemonData } from "@/lib/pokemon/store";
 import { COUNTRY_LIST } from "@/lib/country";
 import { getDexMarkets } from "@/lib/pokemon/dexcompare-data";
 import { dexLinkFor } from "@/lib/pokemon/dexcompare";
@@ -27,7 +29,7 @@ export async function GET(_req: Request, { params }: { params: { slug: string } 
   const tables = await getDexMarkets(COUNTRY_LIST.map((c) => c.code));
   const dex = Object.fromEntries(COUNTRY_LIST.map((c) => [c.code, dexLinkFor(tables[c.code] ?? null, detail)]));
   return NextResponse.json(
-    { slug: detail.slug, name: detail.name, boards, dex },
+    { slug: detail.slug, name: detail.name, boards, dex, quick: quickExtras(detail, pokemonData(), COUNTRY_LIST.map((c) => c.code)) },
     { headers: { "Cache-Control": "public, s-maxage=21600, stale-while-revalidate=86400" } },
   );
 }

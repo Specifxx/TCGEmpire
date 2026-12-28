@@ -57,6 +57,8 @@ export type Row = {
   pendingLowCents: number | null;
   dropAnchorCents: number | null;
   snoozedUntil: Date | null;
+  cheaperNotifiedAt?: Date | null;
+  cheaperNotifiedCents?: number | null;
   createdAt: Date;
   unsubToken: string;
   userId: string | null;

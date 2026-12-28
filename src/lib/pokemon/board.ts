@@ -10,7 +10,8 @@
 //    once a row is 72h old. Only an open row sets the headline.
 //  • Reference prices (TCGplayer market, Cardmarket trend) sit below the
 //    comparison, never in it. Outside their own market they are converted with
-//    lib/fx.ts and marked "≈": a reference, never a quote.
+//    lib/fx.ts and marked "≈": a reference, never a quote. In Australia TCGplayer is
+//    instead one US$ row right after eBay (`tcgUsd`, owner, 2026-12-28), display only.
 
 import { COUNTRIES, COUNTRY_LIST, type Country } from "../country";
 import { convertCents } from "../fx";
@@ -105,11 +106,15 @@ export function buildBoard(
     });
   }
 
+  // Australia's TCGplayer row (owner, 2026-12-28): the US listing, else the US market price, in US$ as TCGplayer charges it.
+  const usTcg = market === "AU" ? rows.find((r) => r.source === "tcgplayer" && r.market === "US" && r.inStock && r.priceCents > 0) ?? tcgMarket : undefined;
+
   return {
     market,
     currency,
     listings: ranked,
     references,
+    tcgUsd: usTcg ? { priceCents: usTcg.priceCents, href: affiliateUrl(usTcg.url, "pkmn_tcgplayer", opts.page), checkedAt: usTcg.checkedAt } : null,
     headline: headlineOffer(ranked, now),
     ebaySearch: {
       label: `Search ${ebayLabel(market)}`,
