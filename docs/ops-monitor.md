@@ -47,6 +47,8 @@ Everything works without this except the Neon limit tracking. Do these in order 
    Neon console → Account settings → API keys → Create. Then GitHub → the repository →
    Settings → Secrets and variables → Actions → New repository secret → name `NEON_API_KEY`.
    If your databases live in a Neon *organisation*, also add `NEON_ORG_ID`.
+   The same key feeds "Main database: monthly compute hours" (`neon:compute`): the free plan also stops a project at
+   100 compute hours a month, which the main database reaches in 8 to 15 days because it never sleeps.
 2. **Check these Actions secrets exist** (the other workflows already use them):
    `RM8`, `CRON_SECRET`, `EBAY_CLIENT_ID`, `EBAY_CLIENT_SECRET`, `STRIPE_SECRET_KEY`.
 3. **Optional:** add `RESEND_API_KEY` as an Actions secret so alerts can be sent without

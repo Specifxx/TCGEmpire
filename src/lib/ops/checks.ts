@@ -96,6 +96,52 @@ export async function databaseReachable(d: OpsDeps): Promise<CheckResult> {
   });
 }
 
+/**
+ * The free plan also stops a project after 100 compute hours a month (2026-12-14: RM6 reached 80 with its
+ * transfer at 44%, and nothing here was watching). The main database never sleeps, so the hours it has been
+ * awake give its rate even on a project that went live mid-month.
+ */
+export const NEON_FREE_COMPUTE_SECONDS = 100 * 3600;
+export async function neonCompute(d: OpsDeps): Promise<CheckResult> {
+  const id = "neon:compute";
+  const title = "Main database: monthly compute hours";
+  const key = d.env.NEON_API_KEY;
+  if (!key) return unknown(d, id, "databases", title, "Not connected. Add a Neon API key to watch the monthly compute limit (docs/ops-monitor.md).");
+  const ep = endpointIdFromUrl(d.databaseUrls.operational);
+  if (!ep) return unknown(d, id, "databases", title, "This database's address is not a Neon address, so its usage cannot be looked up.");
+  try {
+    let projectId: string | null | undefined = d.state.neonProjects[ep];
+    if (!projectId) {
+      projectId = await findProjectForEndpoint(key, ep, d.fetch, d.env.NEON_ORG_ID);
+      if (projectId) d.state.neonProjects[ep] = projectId;
+    }
+    if (!projectId) return unknown(d, id, "databases", title, "Could not find this database among the projects the Neon key can see.");
+    const u = await projectUsage(key, projectId, d.fetch);
+    const limit = Number(d.env.NEON_COMPUTE_LIMIT_SECONDS) || u.computeQuotaSeconds || NEON_FREE_COMPUTE_SECONDS;
+    const sampleKey = `${projectId}:compute`;
+    const prev = d.state.samples[sampleKey] ?? [];
+    const sample = { t: d.now.getTime(), b: u.computeSeconds };
+    const awakeRate = u.activeSeconds >= 12 * 3600 ? (u.computeSeconds / u.activeSeconds) * 86400 : null;
+    const recent = recentRatePerDay(prev, sample) ?? awakeRate;
+    d.state.samples[sampleKey] = pushSample(prev, sample);
+    const v = neonUsage({ usedBytes: u.computeSeconds, limitBytes: limit, periodStart: u.periodStart, periodEnd: u.periodEnd, now: d.now, recentBytesPerDay: recent });
+    const h = (sec: number) => (sec / 3600).toFixed(1);
+    const parts = [`${h(u.computeSeconds)} of ${h(limit)} compute hours used (${Math.round(v.pct * 100)}%)`];
+    if (v.burnPerDay != null) parts.push(`about ${h(v.burnPerDay)} a day`);
+    if (v.daysToExhaust != null && v.severity !== "ok") parts.push(`runs out in ~${v.daysToExhaust < 10 ? v.daysToExhaust.toFixed(1) : Math.round(v.daysToExhaust)} days`);
+    if (v.daysLeftInPeriod != null) parts.push(`resets in ${Math.ceil(v.daysLeftInPeriod)} days`);
+    const action =
+      v.severity === "warn"
+        ? "It is on pace to run out of compute hours before it resets. No action until it turns red; then the database is moved to a rested one."
+        : v.severity === "crit"
+          ? "Close to the compute limit. Tell Claude now: \"perform a full migration to the next database, the current one is almost at its compute limit\" (about 15 minutes, no downtime)."
+          : undefined;
+    return result(d, { id, area: "databases", title, severity: v.severity, summary: parts.join(" · "), action, metric: { value: u.computeSeconds, limit, unit: "seconds" } });
+  } catch (e) {
+    return unknown(d, id, "databases", title, `Could not read usage from Neon (${msg(e)}).`);
+  }
+}
+
 export async function neonTransfer(d: OpsDeps, which: "operational" | "history"): Promise<CheckResult> {
   const id = `neon:${which}`;
   const title = which === "operational" ? "Main database: monthly transfer" : "History database: monthly transfer";
@@ -1745,6 +1791,7 @@ export async function runChecks(d: OpsDeps): Promise<CheckResult[]> {
 
   await add("db:operational", "databases", "Main database answering", () => databaseReachable(d));
   await add("neon:operational", "databases", "Main database: monthly transfer", () => neonTransfer(d, "operational"));
+  await add("neon:compute", "databases", "Main database: monthly compute hours", () => neonCompute(d));
   await add("neon:history", "databases", "History database: monthly transfer", () => neonTransfer(d, "history"));
   await add("data:public-snapshot", "databases", "Safety-net copy of prices", async () => publicSnapshot(d));
 

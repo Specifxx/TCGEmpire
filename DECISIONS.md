@@ -31045,3 +31045,19 @@ price history, and then you have the price row … if they don't have TCG Player
 - **The row shows a listing, not the average,** when TCGplayer has one in stock, so it agrees with the list beside it; with none it is the market
   price and says "Market price" (`tcgReferenceRows`, `tcgUsdNote`).
 - `tests/quick-view-layout.test.ts`, `tests/tcg-reference-quickview.test.ts`.
+
+## 2026-12-29: The ops monitor watches the main database's compute hours
+
+Three times in December the main database was moved because its Neon project was about to reach the free plan's 100 compute hours a
+month (RM6 on 14 Dec, RM12 on 21 Dec), not its 5 GB of transfer, and each time a hand-run probe or a scheduled check found it: the
+monitor only watched transfer. On 28 Dec RM11 stood at 46.1 hours (about 6.7 a day, down from 11.5 to 12 in mid-December) and reaches
+the 1 Jan reset, so no fourth move was needed.
+
+- **New check `neon:compute`** ("Main database: monthly compute hours", `neonCompute` in `src/lib/ops/checks.ts`): the project's
+  `compute_time_seconds` against 100 hours (`NEON_COMPUTE_LIMIT_SECONDS`, or the plan's own quota when the API states one), judged by the
+  same rules as transfer (`neonUsage`): amber at 70% or when it is on pace to run out before the reset, red at 90% or within a day and a half.
+- **The rate** is the last 6 to 36 hours of samples (kept under `<project>:compute`, apart from the transfer samples); before there are any,
+  compute divided by the hours the database was awake. The period average would be wrong for a project that went live mid-month.
+- The main database only: the history database sleeps and has never come near the limit.
+- This is a watch, not the fix. A free project still lasts 8 to 15 days, so January needs moves again unless the compute is made smaller,
+  allowed to sleep, or paid for (the owner's call). `tests/ops-monitor.test.ts`.
