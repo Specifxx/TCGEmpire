@@ -30781,3 +30781,129 @@ Owner: "Premium is still super glitchy on mobile phones and also I don't want tw
 Live check of the phone header in an iPhone browser: every tap worked, but the button stepped 6 to 14px sideways when "Sign up" appeared
 (up to 5 seconds after the page). The account's empty space on a phone (`NavUser`) is now an unseen copy of that button, so it is always
 the same width. Change the two together; `tests/premium-menu-phone.test.ts` compares them.
+
+## 2026-12-27 · Daily profit is a day's earnings less the 30-day average cost
+
+Owner: "I want the earnings dashboard to start off with by source first ... another tab, like, you know, daily profits, which ... averages
+out all of our costs over the last 30 days and then subtracts like the earnings."
+
+- `/admin/earnings` opens its graph by source; the clicks graph still opens by site. A split in the address wins over both.
+- New view `?view=profit`. Every cost dated in the last 30 days, one-off and yearly bills too, is added up and shared equally between the
+  30 days; a day's profit is what it earned less that share. The 30 days end today, so they add up to the overview's "Profit, 30 days".
+- The three newest days are pale and out of "days in profit": the networks are still adding sales to them.
+- The sum lives only in `src/lib/earnings/daily-profit.ts`. Anything else that states a day's profit (the owner's email) calls it.
+
+## 2026-12-27 · No more emails to the owner
+
+Owner: "I dont want to receive emails - they dont do anything and I dont do much on it".
+
+- The ops monitor still runs every check about every three hours and still fills `/admin/health` and `/admin/hq`. Its alert, reminder and
+  "back to normal" emails and the Monday report ("Empire weekly") are off: `scripts/ops-monitor.ts` sends only while the repository
+  variable `OPS_EMAIL` is `on`, and it is unset. Nothing is recorded as told while it is off.
+- Red goes to the project instead: each run prints `OPEN RED | ...` lines, and one existing scheduled task reads them twice a day and has
+  them fixed. With no Monday email as the sign of life, that task also treats a monitor with no real run for 12 hours as red.
+- `growth-report.yml` stays: it has no schedule and mails the business inbox, never the owner, only when a job asks for the figures.
+- Not touched: members' emails, and visitors' messages to the site's inbox.
+
+## 2026-12-27 · dfn1: "Flip Finder" cut early, Deal Finder vs Arbitrage Finder runs on
+
+- The 20 Dec cut rule fired on dfn1-flip. The stored counts (no Vercel calls) had the control's views inflated (2,377 deal vs 1,669
+  flip vs 1,955 arb seen), so the arms were read as goal counts at the coin's even third each: buy clicks deal 250, flip 196, arb 263
+  (flip -22%, p 0.007). Rift alone was close (185 / 168 / 191); OP carried the loss (65 / 28 / 72). The name change is CSS only, so
+  part of OP's gap may be noise, but the rule does not wait for a cause: deal is the answer for flip.
+- `DFN1_FLIP_END` (2026-12-27 09:00Z) in `lib/deal-finder-name-boot.ts`, the same on OP Compare: from then a flip browser sees
+  "Deal Finder" and is not counted. Deal vs Arbitrage Finder runs to 1 Jan as before. Reader `dfn1-flip` ends 2026-12-27.
+
+## 2026-12-27 · "Suggested for you": the pop-up comes back friendly, with no timer, and minimises to the side (test sg1)
+
+Owner, 27 Dec: pop-ups may be good after all, without a timer, "more friendly, like, you know, suggested products for you", and "something
+that like people can minimize off to the side" on phone and PC. No earlier pop-up was ever compared with its absence on total earnings, so
+this one is.
+
+- `lib/suggest-panel.ts` (rules, storage, the test's dates) and `components/SuggestPanel.tsx` are the same files on RiftCompare, DexCompare,
+  MTG Compare and TCG Prices; `components/SuggestedForYou.tsx` is each site's own tiles: the sets this browser opened first, then what is
+  popular. The list of what was opened stays in the browser. US visitors get TCGplayer, everyone else their own eBay.
+- It opens itself once a visit, never on the visit's first page, never on top of one of the page's own buy buttons (it waits as a tab until
+  the button has scrolled away), never while typing or beside another prompt, never for Premium members. No timer, no backdrop, no scroll lock. Minimised or
+  scrolled past, it is a tab on the right edge; closed, it is gone for the visit; "Don't show again" is for good.
+- Test sg1 (`sg1p` phones, `sg1d` desktops), 29 Dec to 11 Jan, half the visitors get nothing. Both arms are counted from the visit's second page.
+  It is judged on buy clicks and estimated earnings of the whole visit, never on the panel's own clicks: earlier pop-ups mostly moved sales
+  from the price rows. After 11 Jan nobody sees it unless the test is won. `?sfy=1` shows it at any time, uncounted.
+
+RiftCompare has no `lib/xp.ts` kit: `lib/sg1.ts` is the twin (events `rift_sg1p`, `rift_sg1d`). The reader is `lib/earnings/experiments.ts`.
+
+## 2026-12-27 · Boxing Day look off, and the in-page ad where people decide
+
+The owner, 27 Dec: "boxing day is now over so the sites should now go back to default theme with smarter ad placements".
+
+- **Look:** the Boxing Day and Boxing Week dressing ends on 26 Dec (it was set to run on to 31 Dec, then a January sales bar). The deal band and its ad row on the home page are gone; the usual hero leads again, with the home page's ordinary ad row.
+  The `/boxing-day` and January sales pages keep their addresses and plain text links: Reddit posts point at them.
+- **Ads, what was wrong:** the side rails and the phone top strip went off on 21 Dec, but the in-page TCGplayer block still hid itself on
+  phones (for the top strip) and on wide windows (for the rails). Neither was there, so those visitors had no in-page ad at all.
+- **Ads, now:** the block hides only while another TCGplayer block really shows (`phoneTcgHide`). On a product or set page it leads with
+  that set's own products and names the set when three or more are from it, else "Popular sealed". One block a page, moved from the very end to
+  right after the prices (product) or the products (set). Never above prices or content, never beside a buy button, never floating.
+- **Kept off:** the top banner, the side rails and the eBay strips. Tags are unchanged (`tcg_phone`), so clicks compare by date: before 27 Dec
+  against after. No A/B test. The switch for the rails
+  moved to `lib/gutter-switch.ts` so both blocks can read it without importing each other.
+
+## 2026-12-28 · "Suggested for you" gives way to buy buttons at every width
+
+Asked by the ExCo before test sg1 starts: the panel must not cover the best-price button. Measured on built sites by scrolling product pages:
+the card only looked for buy buttons at the moment it opened, so a short scroll brought them under it up to 1440px wide and on phones (from
+1840px it stands beside the page and covered none), and the small tab lay on price rows' buttons at 1280px and on phones.
+
+- A card that opened itself becomes the tab as soon as a buy button is under it, and it opens only with none just below the screen either
+  (`CLEAR_BELOW`). The tab hides while it would lie on one. A card the visitor opened stays until they minimise it or, on a phone, scroll on.
+- After: no buy button covered at 390, 1280, 1440 or 1920px on RiftCompare, DexCompare, MTG Compare and TCG Prices. The price is that the
+  card shows less on pages full of prices, on phones above all; sg1 counts both arms alike, so its result stays fair.
+
+## 2026-12-28 · The weekly data list has a new home, and the search reads a number or a set beside a name
+
+From the weekly data loop.
+
+- **The list reached nobody.** "What the data says, what we change" and the A/B programme's lines were printed in the Monday email, off since
+  27 Dec. They are now in the growth report (`growth-report.yml`, sent to the business inbox only), read from the stored copies: no Vercel
+  call, and a line says so when a copy is missing or old.
+- **"Others" is not a search.** Vercel puts every value past the first hundred in one row of that name; it topped RiftCompare's failed searches
+  with 181. `missedSearches` drops it. The hundred rows were mostly half-typed words, because the box reported 180 ms after a letter: it now
+  waits until the words have stood for 1.5 s, as the sister sites do. So counts of `search_no_results` before and after this release do not compare.
+- **Failed searches are kept to 80 characters**, not 40: DexCompare's top one had its last words cut off.
+- **What people typed and we did not read** (`lib/search-query.ts`, checked against 23 to 26 Dec's own list): a name with its number
+  ("ahri 303a", "Teemo 307", "RAD 174a", "038 167"), a name with its set ("calm rune unleashed"), "legacy" alone, half-typed "overnum" and "alternate", "psa 10", "foil", the
+  British "Bloodharbour", and "booster display" for a booster box. The number and the set are one more alternative beside the whole phrase
+  (`readPrinting`), so they only add cards; a number no such card has still finds nothing. `/price-guide` reads them the same way, and gained the
+  any-order words `/browse` has had since 12 Nov.
+
+## 2026-12-28 · RiftCompare has the free price file too
+
+A developer building a card news site for an Australian client asked for the file the sister sites have had since 8 Nov. The owner wanted
+that enquiry acted on.
+
+- `/prices.json`: every card's cheapest in-stock price per market, the same shape and licence as TCG Prices, DexCompare, MTG Compare and
+  OP Compare (free for any use with a visible link). Singles only for now.
+- **Store prices only.** It reads the store-only day file (`data/price-history/store-cards`), not the series behind `/api/v1/cards.json`,
+  which takes the cheapest row of any retailer, TCGplayer and eBay included: their terms do not let us pass their prices on.
+- One static file written at the build: no function, no database, noindex. A release is what changes it, so once a day.
+
+## 2026-12-28 · Three sites could not save a report, and nothing said so
+
+- **The fault.** TCG Prices, FabCompare and SWUCompare had no `REPORTS_GITHUB_TOKEN` in Vercel, so their wrong-price and feedback forms
+  answered 503 (checked live). Only store suggestions got through, by way of RiftCompare. The daily triage saw empty inboxes, which look like
+  no complaints. The key is one shared variable of the Vercel team, linked to each site's project; the three were never linked. They are
+  now, so one renewal reaches every site. It works from each site's next release.
+- **FabCompare and SWUCompare were on no list.** `SITE_REPOS` (writer and triage) did not name them, so even with the key they had nowhere to
+  file. They now file on this repo's `reports` branch, as TCG Prices does.
+- **The check.** The ops monitor asks Vercel every three hours which projects the key is linked to, never its value (`lib/ops/report-forms.ts`), and is
+  red for a site that has it neither that way nor as its own. A site in `SITE_REPOS` must be listed there or say why not (`tests/report-forms.test.ts`). CamCompare is not
+  checked: its project is in another Vercel team.
+
+## 2026-12-28 · The AI-search audit reads a product page's own heading block
+
+`scripts/aeo-audit.ts` threw away every `<header>`, also one inside `<main>`. TCG Prices, SWU, FaB, YGO, Lorcana, Cyberpunk and Gundam product
+pages keep the h1 and the dated price sentence there, so the audit said they had no answer line when they did.
+
+- With a `<main>`, only footer, nav and aside are dropped; without one, the `<header>` still goes, since it can only be the site's bar
+  (`scripts/page-text.ts`, `tests/page-text.test.ts`).
+- Those seven sites' scores from before this fix do not compare with later ones: the change is the measurement. On the same day the old reader
+  gave TCG Prices 65 and Gundam 77, the new one 74 and 86; the other five moved only in the GEO score or not at all. The audit's summary says so.

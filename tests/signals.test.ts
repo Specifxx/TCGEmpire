@@ -41,7 +41,7 @@ test("only pages past Google's good line are slow", () => {
 });
 
 test("half-typed words fold into the word they became", () => {
-  assert.deepEqual(missedSearches({ "lost": 4, "lost ci": 3, "lost citadel": 6, "zz": 9, "one off": 1 }), [{ q: "lost citadel", count: 6 }]);
+  assert.deepEqual(missedSearches({ "lost": 4, "lost ci": 3, "lost citadel": 6, "zz": 9, "one off": 1, Others: 181 }), [{ q: "lost citadel", count: 6 }]);
 });
 
 test("the lines: a ranked list, then each site's buy rate against a week before", () => {
@@ -78,6 +78,8 @@ test("wired: refresh, Monday email, dashboard and the ops check", () => {
   const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
   assert.match(read("src/app/api/cron/earnings-refresh/route.ts"), /storeSignals\(\)/);
   assert.match(read("src/app/api/cron/weekly-report/route.ts"), /signals: signalLines\(signals\)/);
+  // The Monday email is off since 27 Dec 2026: the growth report is where the weekly loop reads the list.
+  assert.match(read("src/app/api/cron/growth-report/route.ts"), /signalLines\(signals\)[\s\S]*experimentLines\(await loadExperiments\(\), today\)[\s\S]*await loopSections\(today\)/);
   assert.match(read("src/components/admin/earnings/ClicksView.tsx"), /signalLines\(signals\)/);
   assert.match(read("src/lib/ops/checks.ts"), /"analytics:signals"/);
 });

@@ -201,6 +201,18 @@ test("the monitor script marks mail delivered only after it was, and fails the j
   }
 });
 
+test("no email to the owner while OPS_EMAIL is off; every red is printed for the project (owner, 2026-12-27)", () => {
+  const s = code("scripts/ops-monitor.ts");
+  assert.match(s, /const EMAIL_ON = process\.env\.OPS_EMAIL === "on";/, "off unless switched on");
+  const gate = s.indexOf("if (!EMAIL_ON)");
+  assert.ok(gate > 0 && s.indexOf("await deliver(buildAlertEmail(plan))") > gate, "alerts sit behind the switch");
+  assert.match(s, /if \(EMAIL_ON && digestDue\(/, "so does the Monday report");
+  assert.equal(s.match(/await (deliver|weeklyReport)\(/g)?.length, 3, "a new send needs the switch too");
+  assert.match(s, /OPEN RED \| \$\{line\}/);
+  assert.match(s, /OPEN RED TOTAL \|/);
+  assert.match(read(".github/workflows/ops-monitor.yml"), /OPS_EMAIL: \$\{\{ vars\.OPS_EMAIL \}\}/);
+});
+
 test("no check puts a connection string or key into a result", () => {
   const src = code("src/lib/ops/checks.ts");
   // Credentials appear in request headers (Authorization: Bearer ${key}); they must never appear in the TEXT a

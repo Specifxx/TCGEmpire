@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { EarningsForecast } from "@/components/admin/EarningsForecast";
-import { AMAZON_STORES } from "@/lib/earnings/amazon";
+import { AMAZON_READ_STORES } from "@/lib/earnings/amazon";
 import { amazonStoreCoverage } from "@/lib/earnings/amazon-coverage";
 import { earningsBoard } from "@/lib/earnings/board";
 import { addDays, forecastQuarters, type RangeKey } from "@/lib/earnings/core";
@@ -9,7 +9,7 @@ import { STORED_SOURCES } from "@/lib/earnings/sources";
 import { readStored } from "@/lib/earnings/stored";
 import { OverviewBoard } from "./OverviewBoard";
 import type { SplitKey } from "./split";
-import { Card, Change, Fold, shortDay, wholeMoney, type EarningsCtx } from "./ui";
+import { Card, Change, Fold, Tile, shortDay, wholeMoney, type EarningsCtx } from "./ui";
 
 // The dashboard's first screen (2026-12-22): what needs a look, the four numbers, the next checkpoint, then the board
 // (OverviewBoard) whose range and split switch in the browser. Nothing here waits on an analytics query.
@@ -112,18 +112,8 @@ export async function OverviewView({ ctx, split, own }: { ctx: EarningsCtx; spli
         {forecast ? <EarningsForecast forecast={forecast} money={money} shortDay={shortDay} /> : <p className="text-sm text-slate-500">Needs at least 30 days of earnings to project.</p>}
       </Fold>
       <p className="mt-3 text-xs text-slate-500">
-        {AMAZON_STORES.length} Amazon stores are read from Chrome each evening; everything else comes from each network every three hours.
+        {AMAZON_READ_STORES.length} Amazon stores are read from Chrome each evening; everything else comes from each network every three hours.
       </p>
     </>
-  );
-}
-
-function Tile({ label, value, tone = "text-white", children, ...rest }: { label: string; value: string; tone?: string; children: React.ReactNode } & Record<`data-${string}`, string | undefined>) {
-  return (
-    <div {...rest} className="card-surface min-w-0 rounded-2xl border border-ink-700 p-3 sm:p-4">
-      <div className="truncate text-xs font-semibold text-slate-400">{label}</div>
-      <div className={`num mt-1 truncate text-2xl font-extrabold ${tone}`}>{value}</div>
-      <div className="mt-1 truncate text-xs text-slate-400">{children}</div>
-    </div>
   );
 }

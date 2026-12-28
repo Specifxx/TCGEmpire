@@ -19,8 +19,12 @@
 export const DFN1_KEY = "dfn1-arm";
 export const DFN1_START = "2026-12-19T00:00:00Z";
 export const DFN1_END = "2027-01-02T00:00:00Z";
+// FLIP CUT (2026-12-27, the 20 Dec cut rule): "Flip Finder" lost buy clicks (196 vs 250 for Deal Finder, counts at the coin's
+// even split, p 0.007; OP 28 vs 65). From DFN1_FLIP_END a flip browser sees "Deal Finder" again and is no longer counted;
+// deal vs arb runs on to DFN1_END.
+export const DFN1_FLIP_END = "2026-12-27T09:00:00Z";
 export const DFN1_ARMS = ["deal", "flip", "arb"] as const;
 export type Dfn1Arm = (typeof DFN1_ARMS)[number];
 export const DFN1_NAMES: Record<Dfn1Arm, string> = { deal: "Deal Finder", flip: "Flip Finder", arb: "Arbitrage Finder" };
 
-export const DFN1_BOOT_SCRIPT = `(function(){try{var n=Date.now();if(n<${Date.parse(DFN1_START)}||n>=${Date.parse(DFN1_END)})return;var v=localStorage.getItem("${DFN1_KEY}");if(v!=="deal"&&v!=="flip"&&v!=="arb"){if(navigator.webdriver||/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent||""))return;var r=Math.random();v=r<1/3?"deal":r<2/3?"flip":"arb";localStorage.setItem("${DFN1_KEY}",v);}document.documentElement.setAttribute("data-dfn",v);}catch(e){}})();`;
+export const DFN1_BOOT_SCRIPT = `(function(){try{var n=Date.now();if(n<${Date.parse(DFN1_START)}||n>=${Date.parse(DFN1_END)})return;var v=localStorage.getItem("${DFN1_KEY}");if(v!=="deal"&&v!=="flip"&&v!=="arb"){if(navigator.webdriver||/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent||""))return;var r=Math.random();v=r<1/3?"deal":r<2/3?"flip":"arb";localStorage.setItem("${DFN1_KEY}",v);}if(v==="flip"&&n>=${Date.parse(DFN1_FLIP_END)})return;document.documentElement.setAttribute("data-dfn",v);}catch(e){}})();`;

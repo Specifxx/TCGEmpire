@@ -3,7 +3,8 @@ name: Ops monitor
 # The site watches itself. Every three hours this checks the things that quietly break
 # a site nobody is looking at (database transfer limits, eBay, store prices, scheduled
 # jobs, the live site, Stripe, email, the inbox), stores the result for /admin/health,
-# and emails the owner ONLY when something is RED. It also reads every sister site's status
+# and lists every RED in this run's log, which the project's agents read twice a day. It sends NO
+# email (owner, 2026-12-27) unless the variable OPS_EMAIL is "on"; the mail below is what that brings back. It also reads every sister site's status
 # for Empire HQ (/admin/hq), and Sundays it asks the site to send the ONE Monday report
 # (every site, earnings, the owner's steps; its own digest is the fallback), so silence is
 # never ambiguous: no Monday email means this has stopped.
@@ -122,6 +123,8 @@ jobs:
           # Reads the live firewall settings (lib/ops/firewall.ts); this job never changes them.
           VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
           VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+          # Owner, 2026-12-27: no emails. Unset = off; "on" would send alerts and the Monday report again.
+          OPS_EMAIL: ${{ vars.OPS_EMAIL }}
           OPS_DIGEST: ${{ (github.event.schedule == '0 21 * * 0' || inputs.digest) && '1' || '' }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
         run: npx tsx scripts/ops-monitor.ts

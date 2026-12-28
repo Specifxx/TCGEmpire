@@ -143,7 +143,7 @@ export const NAV_GROUPS: NavGroup[] = [
       // how to look a card or product up; these are deals).
       { href: "/black-friday", season: ["11-01", "12-02"], label: "Black Friday", keywords: ["black friday", "black friday deals", "sale", "discount", "cheap booster box", "christmas", "holiday"] },
       { href: "/cyber-monday", season: ["11-20", "12-04"], label: "Cyber Monday", keywords: ["cyber monday", "cyber monday deals", "cyber week", "online sale"] },
-      { href: "/boxing-day", season: ["12-10", "12-31"], label: "Boxing Day", keywords: ["boxing day", "boxing day sale", "boxing day sales", "boxing day deals", "end of year sale"] },
+      { href: "/boxing-day", season: ["12-10", "12-26"], label: "Boxing Day", keywords: ["boxing day", "boxing day sale", "boxing day sales", "boxing day deals", "end of year sale"] },
       { href: "/january-sales", season: ["12-20", "01-31"], label: "January sales", keywords: ["january sale", "january sales", "new year sale", "after christmas sale"] },
       { href: "/lunar-new-year", season: ["01-10", "02-20"], label: "Lunar New Year", keywords: ["lunar new year", "chinese new year", "cny sale", "lunar new year sale"] },
       { href: "/tools", label: "All Tools", keywords: ["tools", "calculators", "utilities"] },

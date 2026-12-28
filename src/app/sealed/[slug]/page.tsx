@@ -239,6 +239,9 @@ export default async function SealedProductPage({ params }: { params: { slug: st
           <span className="text-slate-200">Compare case prices →</span>
         </Link>
       )}
+      {/* The page's one ad block, after the prices and what the box holds, before the questions (owner, 2026-12-27: "smarter ad
+          placements"), this set first. It sat at the very end of the page until then. Never above a price. */}
+      <InlineAds setCode={g.setCode ?? ""} pageType="sealed_page" className="mt-6" at="bottom" />
       <DiscordCta className="mt-6" />
 
       {/* GEO (Bill, 18 Dec 2026): the page's questions, answered from the same store rows as the answer line, and FAQPage. */}
@@ -281,8 +284,6 @@ export default async function SealedProductPage({ params }: { params: { slug: st
           </Link>
         )}
       </nav>
-      {/* Below the page's own content from tablet width up (2026-11-19); on phones the strip is at the top instead (2026-12-10). */}
-      <InlineAds setCode={g.setCode ?? ""} pageType="sealed_page" className="mt-8" at="bottom" />
     </div>
   );
 }

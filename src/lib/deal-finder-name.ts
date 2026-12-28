@@ -1,6 +1,6 @@
 // dfn1, the Deal Finder name A/B: the browser side. The rules and dates are in lib/deal-finder-name-boot.ts.
 import { trackEvent } from "./analytics";
-import { DFN1_END, DFN1_KEY, DFN1_START, type Dfn1Arm } from "./deal-finder-name-boot";
+import { DFN1_END, DFN1_FLIP_END, DFN1_KEY, DFN1_START, type Dfn1Arm } from "./deal-finder-name-boot";
 
 const SEEN = "dfn1-seen";
 
@@ -9,6 +9,7 @@ export function dfn1ArmNow(now: number = Date.now()): Dfn1Arm | null {
   if (now < Date.parse(DFN1_START) || now >= Date.parse(DFN1_END)) return null;
   try {
     const v = localStorage.getItem(DFN1_KEY);
+    if (v === "flip" && now >= Date.parse(DFN1_FLIP_END)) return null;
     return v === "deal" || v === "flip" || v === "arb" ? v : null;
   } catch {
     return null;

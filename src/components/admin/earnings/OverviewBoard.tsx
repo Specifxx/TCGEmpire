@@ -49,8 +49,8 @@ export function OverviewBoard({ board, display, range: startRange, split: startS
         controls={
           <SplitPicker
             options={[
-              { key: "site", label: "By site" },
               { key: "source", label: "By source" },
+              { key: "site", label: "By site" },
             ]}
             value={split}
             onPick={pickSplit}

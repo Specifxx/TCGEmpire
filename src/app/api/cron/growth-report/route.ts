@@ -18,6 +18,27 @@ import { loadAmazonClicks } from "@/lib/earnings/amazon-clicks";
 import { AMAZON_PRODUCT_KEYS, allItems, sellingReportText } from "@/lib/earnings/top-items";
 import { loadTopClicks } from "@/lib/earnings/top-clicks";
 import type { AmazonStoredProducts } from "@/lib/earnings/amazon";
+import { loadSignals, signalLines, signalProblems } from "@/lib/analytics/signals";
+import { experimentLines, loadExperiments } from "@/lib/earnings/experiments";
+
+// WHAT THE DATA SAYS and the A/B PROGRAMME (lib/analytics/signals.ts, lib/earnings/experiments.ts): the weekly data loop's list.
+// It used to ride the Monday email, which has been off since 27 Dec 2026 (owner: no emails). Read from the stored
+// copies only, never from Vercel. Never fails the report, and says so when a copy is missing or old.
+async function loopSections(today: string): Promise<string> {
+  const read = async (title: string, lines: () => Promise<string[]>) => {
+    const got = await lines().catch(() => ["Could not be read this time."]);
+    return `${title}\n${(got.length ? got : ["Nothing stored yet."]).join("\n")}`;
+  };
+  return (
+    await Promise.all([
+      read("WHAT THE DATA SAYS, WHAT WE CHANGE", async () => {
+        const signals = await loadSignals();
+        return [...signalProblems(signals, Date.now()).map((p) => `Problem: ${p}.`), ...signalLines(signals)];
+      }),
+      read("A/B PROGRAMME", async () => experimentLines(await loadExperiments(), today)),
+    ])
+  ).join("\n\n");
+}
 
 // WHAT'S SELLING (lib/earnings/top-items.ts): the top products and sets sold, then the most-clicked items. Never fails the report.
 async function sellingSection(sources: Awaited<ReturnType<typeof loadEarnings>>, today: string): Promise<string> {
@@ -83,7 +104,7 @@ async function handlePOST(req: Request) {
       vercel: vercel?.status === "ok" ? vercel.projects ?? [] : null,
       other: costs.filter((c) => c.key !== "vercel").flatMap((c) => c.days),
     }, shares?.status === "ok" ? shares.sites : null),
-  )}\n\n${await reportedClicksSection(sources, today)}\n\n${await sellingSection(sources, today)}\n\n${premium}`;
+  )}\n\n${await reportedClicksSection(sources, today)}\n\n${await sellingSection(sources, today)}\n\n${await loopSections(today)}\n\n${premium}`;
   const subject = `Growth report ${today}`;
   const to = growthReportEmail();
   if (await sendEmail(to, subject, growthReportHtml(text), { text })) return NextResponse.json({ ok: true, via: "resend" });

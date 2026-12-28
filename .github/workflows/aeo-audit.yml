@@ -14,7 +14,7 @@ on:
         required: false
   push:
     branches: ["claude/**"]
-    paths: [".github/workflows/aeo-audit.yml", "scripts/aeo-audit.ts", "scripts/aeo-firewall.mjs"]
+    paths: [".github/workflows/aeo-audit.yml", "scripts/aeo-audit.ts", "scripts/page-text.ts", "scripts/aeo-firewall.mjs"]
 
 permissions:
   contents: write

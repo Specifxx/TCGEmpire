@@ -71,7 +71,7 @@ export default async function AdminHealthPage({ searchParams }: { searchParams: 
       </nav>
       <h1 className="text-2xl font-bold text-white">Health &amp; limits</h1>
       <p className="mt-1 text-sm text-slate-400">
-        Checked every three hours from GitHub, independent of this site and its database. You are emailed only when something needs a look, plus a short all-clear every Monday.
+        Checked every three hours from GitHub, independent of this site and its database. No email is sent: Claude reads the red ones twice a day and fixes them.
       </p>
 
       <div className={`mt-5 rounded-xl border p-4 text-sm font-semibold ${banner.tone}`}>

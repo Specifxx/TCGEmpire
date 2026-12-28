@@ -69,7 +69,7 @@ test("the card page's banners sit below the content, never above the price table
   // From tablet width up (at="bottom"). On phones the compact strip sits on the first screen instead (owner, 2026-12-10), beside the
   // card art, under the sealed header, under the set title: never inside the price table or beside a buy button.
   const B = 'at="bottom"';
-  assert.ok(s.indexOf(B) > s.indexOf("<EbayCardPanel"), "the banners follow the price table (owner, 2026-11-19)");
+  assert.ok(s.indexOf(B) > s.indexOf("<CardPriceComparison"), "the block follows the price table (owner, 2026-11-19; right after it since 2026-12-27)");
   assert.ok(s.indexOf(B) > s.indexOf("<PriceDropAlertCta"), "and the alert and price tiles");
   assert.ok(s.indexOf('at="top"') < s.indexOf("<EbayCardPanel") && s.indexOf('at="top"') < s.indexOf("<h1"), "the phone strip sits beside the art, before the title and prices");
   const sealed = code("src/app/sealed/[slug]/page.tsx");

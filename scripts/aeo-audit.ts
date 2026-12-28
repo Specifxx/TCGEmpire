@@ -30,6 +30,7 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { agentLinks } from "./agent-links";
+import { pageBody, pageText } from "./page-text";
 
 type SiteDef = { origin: string; alias?: string; game?: string };
 const ALL: SiteDef[] = [
@@ -222,14 +223,8 @@ function readPage(html: string, url: string, final: string) {
   for (const m of html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
     try { flatten(JSON.parse(m[1]), ld); } catch { ldErrors++; }
   }
-  const mainAt = html.search(/<main\b/i);
-  const bodyHtml = mainAt > 0 ? html.slice(mainAt) : html.slice(Math.max(0, html.search(/<body/i)));
-  const text = decode(
-    bodyHtml
-      .replace(/<(script|style|svg|noscript|template)[\s\S]*?<\/\1>/gi, " ")
-      .replace(/<(header|footer|nav|aside)\b[\s\S]*?<\/\1>/gi, " ")
-      .replace(/<[^>]+>/g, " "),
-  );
+  const { mainAt, body: bodyHtml } = pageBody(html);
+  const text = decode(pageText(html));
   // text after the h1, when there is one: the answer should follow the heading
   const h1Text = h1s[0] ?? "";
   const afterH1 = h1Text && text.includes(h1Text) ? text.slice(text.indexOf(h1Text) + h1Text.length) : text;
@@ -453,6 +448,9 @@ function geoScore(r: Record<string, any>) {
   return { score: Math.round((pts / max) * 100), notes };
 }
 
+// A score that moves because the audit reads differently is not a site that changed: the weekly comparison has to say so.
+const READER_NOTE = "_Reader fixed 28 Dec 2026: text in a `<header>` inside `<main>` is now read. Scores from before the fix do not compare for TCG Prices, SWU, FaB, YGO, Lorcana, Cyberpunk and Gundam: that jump is the measurement, not the sites. Same day, old reader to new: TCG Prices 65 to 74, Gundam 77 to 86; GEO TCG Prices 75 to 85, SWU 75 to 85, FaB 75 to 85, Cyberpunk 71 to 81, Gundam 61 to 71._";
+
 async function main() {
   mkdirSync(OUT, { recursive: true });
   const rows: string[] = ["| Site | AEO score | Sitemap URLs | llms.txt | Schema types (sample) | Findings |", "|---|---|---|---|---|---|"];
@@ -489,7 +487,7 @@ async function main() {
     console.log(`\n## ${r.origin} reach ${JSON.stringify(r.reach)} spoofRefused=${r.spoofRefused ?? "-"} alias=${JSON.stringify(r.alias)} entity=${JSON.stringify(r.entity)} sitemapGroups=${JSON.stringify(r.sitemap?.groups)}`);
     for (const p of (r.pages ?? []) as any[]) console.log(`  ${p.url} | ${p.title} | h1=${p.h1} noindex=${p.noindex} canon=${p.selfCanonical} kb=${p.kb} main@${p.mainStartsAtKb} ld=[${p.ldTypes}] probs=[${p.schemaProblems}] answer=${p.answer ?? "-"} age=${p.answerAge ?? "-"}`);
   }
-  const md = `# AEO audit ${new Date().toISOString().slice(0, 10)}\n\n${rows.join("\n")}\n\n## GEO (worth citing once read)\n\n${geoRows.join("\n")}\n\n## Buy links an AI shopping agent would hand out (sampled pages)\n\n${linkRows.join("\n")}\n`;
+  const md = `# AEO audit ${new Date().toISOString().slice(0, 10)}\n\n${READER_NOTE}\n\n${rows.join("\n")}\n\n## GEO (worth citing once read)\n\n${geoRows.join("\n")}\n\n## Buy links an AI shopping agent would hand out (sampled pages)\n\n${linkRows.join("\n")}\n`;
   writeFileSync(`${OUT}/summary.md`, md);
   console.log(md);
 }

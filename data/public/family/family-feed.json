@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-26T23:54:14.818Z",
+ "generatedAt": "2026-12-28T00:21:57.327Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -40,20 +40,6 @@
    "store": "PokéBox",
    "image": "https://cdn.shopify.com/s/files/1/0531/3124/7773/files/287972_1.jpg?v=1796627111",
    "releaseDate": "2027-01-29"
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "AU",
-   "title": "Riftbound Vendetta Showdown Decks",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Vendetta%20Showdown%20Decks",
-   "cents": 3500,
-   "currency": "AUD",
-   "store": "Raptor Games",
-   "image": "https://cdn.shopify.com/s/files/1/0602/7021/5324/files/lol_riftbound-s4-render-showdown-right.jpg?v=1781502452",
-   "refCents": 5499,
-   "refLabel": "median store price",
-   "savingPct": 36
   },
   {
    "kind": "deal",
@@ -125,6 +111,20 @@
    "savingPct": 29
   },
   {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "AU",
+   "title": "Riftbound Unleashed Champion Deck (Vex)",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Unleashed%20Champion%20Deck%20(Vex)",
+   "cents": 2900,
+   "currency": "AUD",
+   "store": "Raptor Games",
+   "image": "https://cdn.shopify.com/s/files/1/0602/7021/5324/files/lol_riftbound-s3-render-championdeck-vex-right.jpg?v=1765954713",
+   "refCents": 4000,
+   "refLabel": "median store price",
+   "savingPct": 28
+  },
+  {
    "kind": "preorder",
    "cluster": "cards",
    "region": "CA",
@@ -158,7 +158,7 @@
    "currency": "CAD",
    "store": "Let's Play! Cards and Games",
    "image": "https://cdn.shopify.com/s/files/1/0327/1016/4618/files/raw_6d171276-5129-4dca-8c31-f68a469fb880.png?v=1770835313",
-   "refCents": 4139,
+   "refCents": 4145,
    "refLabel": "median store price",
    "savingPct": 45
   },
@@ -222,15 +222,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "Riftbound Origins Champion Deck (Lee Sin)",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%20Champion%20Deck%20(Lee%20Sin)",
-   "cents": 2899,
+   "title": "Riftbound Vendetta Bundle",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Vendetta%20Bundle",
+   "cents": 3499,
    "currency": "CAD",
-   "store": "Enter the Battlefield",
-   "image": "https://cdn.shopify.com/s/files/1/0496/0098/7297/files/raw_c57a235e-7f6e-4697-b56d-2b98bec803a5.png?v=1746227150",
-   "refCents": 4497,
+   "store": "Royalty Cards and Collectibles",
+   "image": "https://cdn.shopify.com/s/files/1/0550/9506/6810/files/697970.jpg?v=1785515791",
+   "refCents": 5597,
    "refLabel": "median store price",
-   "savingPct": 36
+   "savingPct": 37
   },
   {
    "kind": "preorder",

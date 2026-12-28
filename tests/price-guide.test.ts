@@ -73,6 +73,18 @@ const SPECS: Spec[] = [
   { id: "fury-rune", name: "Fury Rune", set: "OGN", no: "R1", dom: "Fury", ty: "Rune", r: "Common", p: [10, 5, 5, 10, 10, 5] },
 ];
 
+// The printings asked for by number or set (searches of 23 to 26 Dec 2026), kept apart so the sorting tests keep their order.
+const NUMBERED: Spec[] = [
+  { id: "ahri-303", name: "Ahri, Nine-Tailed Fox", set: "OGN", no: "303/298", dom: "Calm", ty: "Legend", r: "Showcase", over: true, p: [900, 800, 700, null, null, null] },
+  { id: "ahri-303a", name: "Ahri, Nine-Tailed Fox", set: "OGN", no: "303a/298", dom: "Calm", ty: "Legend", r: "Showcase", variant: "a", over: true, p: [9900, 8800, 7700, null, null, null] },
+  { id: "ahri-low", name: "Ahri, Alluring", set: "OGN", no: "066/298", dom: "Calm", ty: "Unit", r: "Rare", p: [90, 80, 70, null, null, null] },
+  { id: "seraphine", name: "Seraphine, Starry-Eyed Songstress", set: "RAD", no: "174a*/167", dom: "Mind", ty: "Legend", r: "Showcase", variant: "a", p: [null, null, null, null, null, null] },
+  { id: "body-ven", name: "Body Rune", set: "VEN", no: "R04a", dom: "Body", ty: "Rune", r: "Showcase", variant: "a", p: [90, 80, 70, null, null, null] },
+  { id: "body-rad", name: "Body Rune", set: "RAD", no: "R04A", dom: "Body", ty: "Rune", r: "Showcase", p: [90, 80, 70, null, null, null] },
+  { id: "body-rad-plain", name: "Body Rune", set: "RAD", no: "R04", dom: "Body", ty: "Rune", r: "Common", p: [9, 8, 7, null, null, null] },
+  { id: "pyke", name: "Pyke, Bloodharbor Ripper", set: "SFD", no: "038/221", dom: "Chaos", ty: "Legend", r: "Rare", p: [90, 80, 70, null, null, null] },
+];
+
 const prismaCard = (s: Spec): Record<string, unknown> & { id: string } => {
   const out: Record<string, unknown> & { id: string } = {
     id: s.id,
@@ -124,6 +136,7 @@ function matchField(v: unknown, f: unknown): boolean {
   const o = f as W;
   if ("in" in o && !(o.in as unknown[]).includes(v)) return false;
   if ("contains" in o && !(typeof v === "string" && v.includes(o.contains as string))) return false;
+  if ("endsWith" in o && !(typeof v === "string" && v.endsWith(o.endsWith as string))) return false;
   if ("startsWith" in o && !(typeof v === "string" && v.startsWith(o.startsWith as string))) return false;
   if ("not" in o) {
     if (o.not === null) {
@@ -146,6 +159,8 @@ function matchWhere(card: W, where: W): boolean {
 
 const CARDS = SPECS.map(prismaCard);
 const ROWS = SPECS.map(guideRow);
+const ALL_CARDS = [...SPECS, ...NUMBERED].map(prismaCard);
+const ALL_ROWS = [...SPECS, ...NUMBERED].map(guideRow);
 const ids = (xs: { id: unknown }[]) => xs.map((x) => String(x.id)).sort();
 
 const PARITY: GuideQuery[] = [
@@ -184,13 +199,15 @@ const PARITY: GuideQuery[] = [
   { min: "100" },
   { max: "0.5", q: "akali" },
   { q: "zzzz" },
+  ...["ahri nine tailed fox 303a", "ahri 303", "ahri 66", "seraphine 174a", "RAD 174a", "174a/167", "038 221", "Body Rune  (R04a) - Vendetta Foil", "body rune r04a", "body rune radiance",
+    "radiance", "blood harbour ripper", "bloodharbour", "blade of exile", "alternater art", "alternate a", "akali overnum", "akali psa 10", "ahri 999", "ahri origins 303a", "kennen legend 250"].map((q) => ({ q })),
 ];
 
 test("in-memory filters return exactly the cards buildCardWhere returns (every market)", () => {
   for (const country of GUIDE_MARKETS) {
     for (const q of PARITY) {
-      const want = ids(CARDS.filter((c) => matchWhere(c, buildCardWhere(q as CardQuery, country) as W)));
-      const got = ids(filterGuideRows(ROWS, q, country));
+      const want = ids(ALL_CARDS.filter((c) => matchWhere(c, buildCardWhere(q as CardQuery, country) as W)));
+      const got = ids(filterGuideRows(ALL_ROWS, q, country));
       assert.deepEqual(got, want, `${country} ${JSON.stringify(q)}`);
     }
   }
@@ -209,6 +226,24 @@ test("the parity fixtures exercise the cases that matter", () => {
   assert.deepEqual(f({ ult: "1" }), ["nashor"]);
   assert.deepEqual(f({ q: "kaisa" }), ["kaisa"]);
   assert.ok(!f({ priced: "1" }).includes("kaisa") && f({ priced: "1" }, "AU").includes("kaisa"), "priced reads the market's own column");
+});
+
+test("a card asked for by its number or its set is found", () => {
+  const f = (q: GuideQuery) => ids(filterGuideRows(ALL_ROWS, q, "US"));
+  // Real searches that found nothing, 23 to 26 Dec 2026: the number or the set typed beside the name, half-typed words, graded.
+  assert.deepEqual(f({ q: "ahri nine tailed fox 303a" }), ["ahri-303a"]);
+  assert.deepEqual(f({ q: "ahri 303" }), ["ahri-303", "ahri-303a"]);
+  assert.deepEqual(f({ q: "ahri 66" }), ["ahri-low"], "numbers are stored with three digits");
+  for (const q of ["seraphine 174a", "RAD 174a", "174a/167"]) assert.deepEqual(f({ q }), ["seraphine"], q);
+  assert.deepEqual(f({ q: "Body Rune  (R04a) - Vendetta Foil" }), ["body-ven"]);
+  assert.deepEqual(f({ q: "body rune r04a" }), ["body-rad", "body-ven"], "R04a in one set, R04A in another");
+  assert.deepEqual(f({ q: "body rune radiance" }), ["body-rad", "body-rad-plain"]);
+  assert.deepEqual(f({ q: "038 221" }), ["pyke"]);
+  for (const q of ["blood harbour ripper", "bloodharbour"]) assert.deepEqual(f({ q }), ["pyke"], q);
+  assert.deepEqual(f({ q: "akali overnum" }), ["akali-over"]);
+  assert.deepEqual(f({ q: "akali psa 10" }), f({ q: "akali" }));
+  assert.deepEqual(f({ q: "alternater art" }), f({ variant: "alt" }));
+  assert.deepEqual(f({ q: "ahri 999" }), [], "a number no such card has finds nothing, never another printing");
 });
 
 test("a UK visitor shown euros filters on the euro figure they see", () => {

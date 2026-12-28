@@ -16,19 +16,30 @@ export interface ChartColumn {
   filling: boolean;
 }
 
-export function EarningsChart({ columns, at, onPick, axis, name }: { name: string; columns: ChartColumn[]; at: number | null; onPick: (at: number | null) => void; axis: (value: number) => string }) {
-  const peak = Math.max(1, ...columns.map((c) => c.value));
-  const n = columns.length;
+/** Picking one of `n` equal columns by finger, mouse or arrow keys. */
+export function pickHandlers(n: number, at: number | null, onPick: (at: number | null) => void) {
   const pick = (e: PointerEvent<HTMLDivElement>) => {
     const box = e.currentTarget.getBoundingClientRect();
     onPick(Math.min(n - 1, Math.max(0, Math.floor(((e.clientX - box.left) / box.width) * n))));
   };
-  const key = (e: KeyboardEvent) => {
-    if (e.key === "Escape") onPick(null);
-    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-    e.preventDefault();
-    onPick(at == null ? n - 1 : Math.min(n - 1, Math.max(0, at + (e.key === "ArrowLeft" ? -1 : 1))));
+  return {
+    onPointerDown: pick,
+    onPointerMove: pick,
+    onPointerLeave: (e: PointerEvent<HTMLDivElement>) => {
+      if (e.pointerType === "mouse") onPick(null);
+    },
+    onKeyDown: (e: KeyboardEvent) => {
+      if (e.key === "Escape") onPick(null);
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      onPick(at == null ? n - 1 : Math.min(n - 1, Math.max(0, at + (e.key === "ArrowLeft" ? -1 : 1))));
+    },
   };
+}
+
+export function EarningsChart({ columns, at, onPick, axis, name }: { name: string; columns: ChartColumn[]; at: number | null; onPick: (at: number | null) => void; axis: (value: number) => string }) {
+  const peak = Math.max(1, ...columns.map((c) => c.value));
+  const n = columns.length;
   return (
     <div>
       <div className="mt-3 flex gap-2">
@@ -36,10 +47,7 @@ export function EarningsChart({ columns, at, onPick, axis, name }: { name: strin
           role="group"
           tabIndex={0}
           aria-label={`${name}. Left and right arrows read each column.`}
-          onPointerDown={pick}
-          onPointerMove={pick}
-          onPointerLeave={(e) => e.pointerType === "mouse" && onPick(null)}
-          onKeyDown={key}
+          {...pickHandlers(n, at, onPick)}
           className="relative h-44 min-w-0 flex-1 cursor-crosshair touch-pan-y select-none border-b border-ink-600 sm:h-56"
         >
           <span aria-hidden className="absolute inset-x-0 top-0 border-t border-dashed border-ink-700" />

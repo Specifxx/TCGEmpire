@@ -146,9 +146,9 @@ longer lands on its entry.
 - **The site watches itself (2026-10-14):** `ops-monitor.yml` (GitHub Actions, every
   3 h) checks Neon transfer limits, eBay, price imports, scheduled
   jobs, the live site, Stripe, email and the inbox, stores the result for
-  `/admin/health`, and emails the owner only when something is RED; amber waits for
+  `/admin/health`, and prints every RED in its log for the project to read (**no owner email since [2026-12-27](../DECISIONS.md#2026-12-27-no-more-emails-to-the-owner)**); amber waits for
   Empire HQ (`/admin/hq`, every site in one row, sisters' `ops-status` files) and the
-  one Monday report, which replaced the Sunday digest and the growth report email
+  one Monday report (off since 27 Dec; the weekly data list and the A/B lines are in the growth report instead, [2026-12-28](../DECISIONS.md#2026-12-28--the-weekly-data-list-has-a-new-home-and-the-search-reads-a-number-or-a-set-beside-a-name)), which replaced the Sunday digest and the growth report email
   [2026-11-02](../DECISIONS.md#L21386). The report shows each site's visitors, buy clicks and
   
   [2026-11-10](../DECISIONS.md#L23298). Its
@@ -296,6 +296,8 @@ longer lands on its entry.
   ("Amazon figures" too) are under Setup. Checkpoint amounts live in a private row, never in the source. The chart is stacked by site
   or by source, and ranges switch in the browser from figures sent once (`lib/earnings/board.ts`); the header is sent before any read.
   Clicks and visitors are the same graph (`SplitCard.tsx`, `lib/earnings/traffic.ts`); `/admin/analytics` redirects to the Visitors view. [2026-12-22](../DECISIONS.md)
+  Since 2026-12-27 the earnings graph opens **by source**, and `?view=profit` shows each day's profit: its earnings less the average
+  daily cost of the last 30 days, every bill included (`lib/earnings/daily-profit.ts`, the one place that sum is made). [2026-12-27](../DECISIONS.md)
 - **Earnings dashboard (2026-10-24):** `/admin/earnings` shows Stripe, TCGplayer
   (Impact API), eBay Partner Network (Performance by Day report), AdSense
   (Management API) and Mediavine (entered by hand) for today / 7 / 30 / 90 days /
@@ -837,6 +839,8 @@ longer lands on its entry.
   cheapest first, same URL, no redirect ([2026-10-24](../DECISIONS.md#L19340)). All 219 official printings plus 16
   Signatures are in the catalogue; all nine Legends are named everywhere
   (`RADIANCE_LEGENDS_CONFIRMED`). [2026-10-22](../DECISIONS.md#L18959)
+- **"Suggested for you" (owner, 2026-12-27):** one floating ad, a test (sg1, 29 Dec to 11 Jan, half see it): no timer, opens itself once a visit from the
+  second page, never over a buy button, minimises to a tab on the right edge ([2026-12-27](../DECISIONS.md#2026-12-27--suggested-for-you-the-pop-up-comes-back-friendly-with-no-timer-and-minimises-to-the-side-test-sg1)).
 - **No-click ad placements off (owner, 2026-12-03):** `InlineAds`, `GutterAds`, `PhoneDockAds` and Journey (`MEDIAVINE_ON`) are
   switched off: about 1 click per 1,000 visitors, under the pop-up bar ([2026-12-03](../DECISIONS.md#2026-12-03-ad-placements-that-get-no-clicks-are-switched-off-owner)).
 - **AdSense off; Journey on articles only (owner, 2026-11-03; Journey off since 2026-12-03):**

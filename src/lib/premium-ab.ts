@@ -31,8 +31,16 @@
 // 11 Dec rule). 9 of the 13 paying members on 15 Dec subscribed on the day they made their account. Exposure: pab_seen {pk} when
 // the toast shows (SignupWelcome). Goal: premium_checkout_started with pk, which a pass checkout now sends too (PremiumPasses).
 
+//
+// pab4 (P9, 29 Dec 2026 - 5 Jan 2027; growth plan lever 2): the upgrade dialog, where most checkouts start. A is today's
+// dialog, whose only pass mention is one small text line under the plan button. B shows a full-width secondary button,
+// "Try a day for US$0.99", in its place: the one-off pass (never renews, nothing to cancel) as the low-commitment step,
+// since no trial exists any more and the pass has had almost no starts. Price, plans and the plan button are unchanged.
+// Exposure: pab_seen {pk} when the dialog opens to sell (as P2). Goal: premium_checkout_started with pk (plan or pass).
+// The 1 Jan price rise falls inside the window and reaches both arms alike.
+
 export interface PabTest {
-  key: "pab1" | "pab2" | "pab3";
+  key: "pab1" | "pab2" | "pab3" | "pab4";
   start: number;
   end: number;
 }
@@ -55,8 +63,14 @@ export const PAB3: PabTest = {
   end: Date.UTC(2026, 11, 28), // Mon 28 Dec 2026 00:00 UTC
 };
 
+export const PAB4: PabTest = {
+  key: "pab4",
+  start: Date.UTC(2026, 11, 29), // Tue 29 Dec 2026 00:00 UTC (a day after P4: the code rides the 28 Dec release)
+  end: Date.UTC(2027, 0, 5), // Tue 5 Jan 2027 00:00 UTC
+};
+
 /** Every /premium test, in order. Windows never overlap (tests/premium-ab.test.ts). */
-export const PAB_TESTS: readonly PabTest[] = [PAB1, PAB2, PAB3];
+export const PAB_TESTS: readonly PabTest[] = [PAB1, PAB2, PAB3, PAB4];
 
 export type PabArm = "a" | "b";
 
