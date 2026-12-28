@@ -576,6 +576,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/stores/suggest" prefetch={false} className="tap-link text-slate-300 hover:text-brand-400">Suggest a store</Link>
             {/* Advertise with us (owner, 2026-12-07): the companies' page, one server-rendered link on every page. */}
             <Link href="/advertise" prefetch={false} className="tap-link text-slate-300 hover:text-brand-400">Advertise</Link>
+            <Link href="/advertise#use-our-prices" prefetch={false} className="tap-link text-slate-300 hover:text-brand-400">Use our prices</Link>
             <Link href="/feedback" className="tap-link text-slate-300 hover:text-brand-400">Send feedback</Link>
             <FeedbackLink className="tap-link text-slate-300 hover:text-brand-400" />
             <Link href="/privacy" className="tap-link text-slate-300 hover:text-brand-400">Privacy policy</Link>

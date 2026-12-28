@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
-import { adCorsHeaders, adSiteForOrigin, validateEnquiry } from "@/lib/sister-ads/packages";
-import { sendEnquiry } from "@/lib/sister-ads/server";
+import { adCorsHeaders, adSiteForOrigin, validateDataRequest, validateEnquiry } from "@/lib/sister-ads/packages";
+import { sendDataRequest, sendEnquiry } from "@/lib/sister-ads/server";
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +23,13 @@ export async function POST(req: Request) {
   const body = await req.json().catch(() => null);
   // A filled honeypot is a bot: answer as if it worked and send nothing.
   if (typeof body?.fax === "string" && body.fax.trim()) return NextResponse.json({ ok: true }, { headers });
+  // "Use our prices" (owner, 2026-12-28): the same door, limits and honeypot, its own fields.
+  if (body?.kind === "data") {
+    const d = validateDataRequest(body);
+    if (!d.ok) return NextResponse.json({ error: d.error }, { status: 400, headers });
+    await sendDataRequest(site.key, d.request);
+    return NextResponse.json({ ok: true }, { headers });
+  }
   const v = validateEnquiry(body);
   if (!v.ok) return NextResponse.json({ error: v.error }, { status: 400, headers });
   await sendEnquiry(site.key, v.enquiry);
