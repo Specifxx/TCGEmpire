@@ -1,0 +1,22 @@
+# One-off (2026-12-28), never merged: gives TCG Prices, FabCompare and SWUCompare the reports token their /api/report needs.
+name: One-off reports token
+on:
+  push:
+    branches: ["claude/reports-token-oneoff-raoha9"]
+    paths: ["oneoff/run.txt"]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node oneoff/reports-token.mjs
+        env:
+          VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+          REPORTS_GITHUB_TOKEN: ${{ secrets.REPORTS_GITHUB_TOKEN }}
