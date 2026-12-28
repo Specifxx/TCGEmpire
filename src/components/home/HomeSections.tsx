@@ -7,7 +7,6 @@ import { SETS, hasSetGallery, hasSetHub, newestReleasedSet, nextUpcomingSet, sho
 import { preordersHrefForSet, spoilersHrefForSet } from "@/lib/release-calendar";
 import { SITE_URL } from "@/lib/site";
 import type { Country } from "@/lib/country";
-import { topDealsForGrid, type TopDeals } from "@/lib/top-deals";
 import type { PriceMovers } from "@/lib/price-history";
 import type { CardTileData } from "@/components/CardTile";
 import type { RecentUpdate } from "@/lib/price-history";
@@ -17,7 +16,6 @@ import type { RecentUpdate } from "@/lib/price-history";
 // the browser has to parse/compile before the hero above them can hydrate and
 // paint. Both are well below the LCP candidate (the hero stat line), so
 // neither needs to be ready any earlier than "whenever it's scrolled to."
-const TodaysTopDeals = dynamic(() => import("@/components/TodaysTopDeals").then((m) => m.TodaysTopDeals));
 const PopularCardsCarousel = dynamic(() =>
   import("@/components/home/PopularCardsCarousel").then((m) => m.PopularCardsCarousel),
 );
@@ -41,18 +39,11 @@ export interface HomeSectionsProps {
    *  owns that markup (2026-09-24); the carousel came back on 2026-09-26 as a
    *  visual shelf, not as a second list for search engines. */
   popularItemList?: boolean;
-  /** Render Today's Top Deals here (the region homes). "/" renders it itself, directly under the hero (2026-09-30). */
-  showTopDeals?: boolean;
   /** Render eBay Picks here. All six homes render it themselves, directly under
    *  the editorial band, and pass false (owner, 2026-10-06). */
   showEbayPicks?: boolean;
   /** The eBay and TCGplayer pair in the ad block's place, at every width (owner, 2026-12-25: "ads are there on the homepage"). */
   adPair?: boolean;
-  // ALL FIVE markets, not just `country` — TodaysTopDeals/MarketPulse localise
-  // to the VISITOR's own market client-side (useCountry()), which can differ
-  // from the page's URL/baseline market (e.g. a bookmarked /au visited by
-  // someone whose cookie says UK), same as the homepage always has.
-  topDealsByCountry: Record<Country, TopDeals>;
   moversByCountry: Record<Country, PriceMovers>;
   recentlyUpdated: RecentUpdate[];
 }
@@ -75,15 +66,11 @@ export function HomeSections({
   storeWord,
   popularCards,
   popularItemList = true,
-  showTopDeals = true,
   showEbayPicks = true,
   adPair = true,
-  topDealsByCountry,
   moversByCountry,
   recentlyUpdated,
 }: HomeSectionsProps) {
-  const COUNTRY_CODES: Country[] = ["US", "AU", "UK", "SG", "CA", "EU"];
-  const anyDeals = COUNTRY_CODES.some((c) => topDealsByCountry[c].hasAny);
   // Biggest movers tab: both directions, ranked by the size of the move, for
   // THIS page's own market. Trimmed to {card, pct} — the only two fields
   // PopularCardsCarousel's "Biggest movers" tab reads (see its own Tab type) —
@@ -124,28 +111,6 @@ export function HomeSections({
           recently viewed from the homepage"). It stays where it is useful
           elsewhere: the search box's empty state and the card page. */}
 
-      {/* Today's Top Deals — THE TOP CONTENT SLOT as of 2026-09-21, owner's
-          explicit instruction ("put today's top deals at the very top just
-          under recently viewed"). The first section here; it follows the
-          hero, the editorial band and the price table, which render above
-          this component (2026-09-28 order: see page.tsx).
-
-          THIS COMPLETES THE REVERSAL of the 2026-09-16 "game before money"
-          pass, and is flagged rather than buried. That pass moved the playable
-          sections (Riftle, the pack simulator) ABOVE the commercial run after
-          repeated feedback that the site read as "too greedy/capitalistic/
-          money focused… for a card GAME", and tests/game-before-money.test.ts
-          pinned Top Deals below them. 2026-09-17 already reversed half of it
-          by promoting eBay Picks into the top slot; this moves the larger
-          commercial block above the playable ones too, which is the half that
-          test still held. See DECISIONS.md.
-
-          What survives that pass is what does not depend on this page's
-          section order: Games still outrank the money tools in the nav, the
-          "how it works" story still ends past the till at something playable,
-          and nothing was removed to make room — all still pinned by the same
-          test file. Hidden entirely if no market has data. */}
-
       {/* THE 2026-11-13 ORDER (owner: "we're making things too complicated, and before it was simplicity that was
           driving it"; DECISIONS.md "Minimal redesign"): Top Deals, the chase cards, the one ad block, the sets. Nothing
           else. The next-set countdown is one line under the set grid now; the Pokémon line, the three return-visit
@@ -185,13 +150,6 @@ export function HomeSections({
         storeCount={storeCount}
         storeWord={storeWord}
       />
-
-      {/* Today's Top Deals sit BELOW the popular-cards strip on every home (owner, 2026-11-16; the chase tab left it 2026-11-20). */}
-      {showTopDeals && anyDeals && (
-        <Reveal>
-          <TodaysTopDeals dealsByCountry={Object.fromEntries(Object.entries(topDealsByCountry).map(([c, d]) => [c, topDealsForGrid(d)])) as Record<Country, TopDeals>} />
-        </Reveal>
-      )}
 
       {/* The two ad banners, below the chase cards and Today's Top Deals for every visitor (owner, 2026-11-19: ads that can hurt
           indexing out, the rest placed lower). The top-vs-low position test ended here; "low" stays in the tags so clicks compare. */}

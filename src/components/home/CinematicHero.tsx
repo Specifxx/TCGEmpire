@@ -9,7 +9,9 @@ import { NocturneComing } from "./NocturneComing";
 import { HalloweenDecor } from "./HalloweenDecor";
 import { ChristmasGifts } from "./ChristmasGifts";
 import { HeroCards } from "./HeroCards";
-import { heroCards } from "@/lib/hero-cards";
+import { HeroAd } from "@/components/HomeAds";
+import { GiveawaySign } from "@/components/giveaway/GiveawaySign";
+import { heroCards, heroDrift } from "@/lib/hero-cards";
 import { cardArtThumb, cardImageSrc } from "@/lib/card-image-url";
 import type { CardTileData } from "@/components/CardTile";
 import type { Country } from "@/lib/country";
@@ -59,16 +61,18 @@ const riseAt = (i: number) => ({ "--rise": i }) as React.CSSProperties;
 //   3. the buy phrase and one short line,
 //   4. the card search, the page's main action (from sm; a phone has the header's own full-width search directly above this),
 //   5. the market switch and one quiet line of numbers,
-//   6. the hand: five of today's most wanted cards, real art with the visitor's price, fanned in 3D (HeroCards),
-//   7. the six ways in, on a glass bar over the foot of the hand.
+//   6. the cards: five of today's most wanted, real art with the visitor's price, settled across the whole width (HeroCards),
+//   7. the six ways in, on a glass bar over the foot of the cards.
+// Beside the words: the giveaway's small sign at the top right, and one TCGplayer and one eBay display case (HeroAd; a strip on phones).
 //
-// The stage's colour is the middle card's own art, enlarged and blurred (the same small file the hand already loads, so no extra
-// download), so it changes with the cards. It breaks out of the centred column to fill the window; ParallaxRoot is a plain server
+// The stage's colour is the middle card's own art, enlarged and blurred (the same small file the cards already load, so no extra
+// download), so it changes with them. It breaks out of the centred column to fill the window; ParallaxRoot is a plain server
 // element kept for the stable `#rc-hero` marker other components watch.
 //
-// MOTION is CSS only (globals.css, `show:start`): the parts rise in one after another (`.rb-rise`), the cards are dealt, and scrolling
-// opens the hand while the words move slower than the page. Never the h1, which is the LCP element and paints at once. Nothing starts
-// invisible, and all of it is off under prefers-reduced-motion.
+// MOTION is CSS only (globals.css, `show:start`; owner, 2026-12-28: "one where the cards are falling down and shifting and blurring in and
+// out", "more gradient colours lighting up, fading, blurring"): the cards fall in blurred and come into focus as they settle, more fall
+// large and soft in front of the lens or small and dim behind, two lights breathe, and scrolling lets everything fall on, apart and out
+// of focus. The words, the search and the buttons never blur or move. Off under prefers-reduced-motion, which gets the settled picture.
 //
 // SERVER/CLIENT: this is a server component. The interactive leaves (SearchBar, CountryHeroToggle, HeroStats, HeroCards) are their own
 // client components, so the h1 and the copy are in the HTML without waiting for hydration.
@@ -98,6 +102,7 @@ export function CinematicHero({
   // "US" on the root page (US first, owner 2026-09-24); a region page passes its own.
   const heroAdjective = region?.adjective ?? "US";
   const hand = heroCards(trendingCards);
+  const drift = heroDrift(trendingCards);
   const glowSrc = hand.length ? cardImageSrc(hand[Math.floor(hand.length / 2)]) : null;
   const glow = glowSrc ? cardArtThumb(glowSrc) : null;
   return (
@@ -108,10 +113,21 @@ export function CinematicHero({
           // eslint-disable-next-line @next/next/no-img-element
           <img src={glow} alt="" aria-hidden="true" width={320} height={447} decoding="async" className="show-glow" />
         )}
+        <div className="show-light" />
+        <div className="show-light show-light-b" />
         <div className="show-beam" />
         <div className="show-floor" />
+        {/* Out of focus on purpose: big ones close to the lens, small ones far behind. Pictures only; the five cards below are the links. */}
+        {drift.map((c) => (
+          <span key={c.id} className="show-drift">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={cardArtThumb(cardImageSrc(c)!)} alt="" aria-hidden="true" width={160} height={224} loading="lazy" decoding="async" />
+          </span>
+        ))}
         <HalloweenDecor />
       </div>
+
+      <GiveawaySign />
 
       <div className="rb-hero-content container-app relative z-20 w-full text-center">
         {/* The one eyebrow, in season only: each of these renders nothing outside its own season. */}
@@ -150,6 +166,7 @@ export function CinematicHero({
         </div>
       </div>
 
+      <HeroAd />
       <HeroCards cards={hand} />
 
       <nav aria-label="Start here" className="show-dock hero-ways">

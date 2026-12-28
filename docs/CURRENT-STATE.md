@@ -414,7 +414,7 @@ longer lands on its entry.
   OFF since 2026-12-22: no uninvited card at all, the giveaway corner card included ([2026-12-22](../DECISIONS.md#2026-12-22-nothing-uninvited-floats-over-the-page-any-more-owner-i-want-all-the-intrusive-stuff-removed)).
   Before that, while a giveaway is open its corner card shares that one slot (from a visit's second page, at most three times two
   days apart, never on the home page, giveaway, account or Premium pages, never after an entry), and the home page
-  carries its banner under the hero ([2026-11-22](../DECISIONS.md#2026-11-22-giveaway-on-the-home-page-and-one-corner-card); entries are points, one RiftCompare account for five sites' giveaways (Rift, Dex, MTG, YGO, OP), every two months, drawn from a public drand number, the winner claiming by a private address form ([2026-11-22](../DECISIONS.md#2026-11-22-giveaways-on-five-sites-by-points-drawn-in-public)); winners are announced in a public Winners spotlight by the name they chose, claim by a private form that also confirms their email, get reminders at 7 and 2 days, and a prize unclaimed after 14 days is redrawn automatically (twice at most), and the next round opens the second the last closes ([2026-12-03](../DECISIONS.md#2026-12-03-giveaway-winners-in-the-spotlight-a-contact-and-fallback-system-and-the-next-round-straight-away)); from the rounds after December 2026 a check-in compounds (1, 2, 3 ... up to 10 a day, a missed day starts again), and one shared-account Member rewards balance (streak + contribution points, spent only on cash-free rewards: 7 days of Premium a month, never for payers, never touching tickets) sits on the profile page, no prompt ([2026-11-26](../DECISIONS.md#2026-11-26-compounding-daily-streaks-and-member-rewards));
+  carries a small sign at the hero's top right since 2026-12-28 ([2026-11-22](../DECISIONS.md#2026-11-22-giveaway-on-the-home-page-and-one-corner-card); entries are points, one RiftCompare account for five sites' giveaways (Rift, Dex, MTG, YGO, OP), every two months, drawn from a public drand number, the winner claiming by a private address form ([2026-11-22](../DECISIONS.md#2026-11-22-giveaways-on-five-sites-by-points-drawn-in-public)); winners are announced in a public Winners spotlight by the name they chose, claim by a private form that also confirms their email, get reminders at 7 and 2 days, and a prize unclaimed after 14 days is redrawn automatically (twice at most), and the next round opens the second the last closes ([2026-12-03](../DECISIONS.md#2026-12-03-giveaway-winners-in-the-spotlight-a-contact-and-fallback-system-and-the-next-round-straight-away)); from the rounds after December 2026 a check-in compounds (1, 2, 3 ... up to 10 a day, a missed day starts again), and one shared-account Member rewards balance (streak + contribution points, spent only on cash-free rewards: 7 days of Premium a month, never for payers, never touching tickets) sits on the profile page, no prompt ([2026-11-26](../DECISIONS.md#2026-11-26-compounding-daily-streaks-and-member-rewards));
   a tapped star counts even when the form is closed unsent ([2026-10-28](../DECISIONS.md#L20608)); one rating-and-review form everywhere (corner card,
   footer panel, a "Rate us" row at the end of every page except the home pages (2026-11-13), /feedback), reviews
   shown unless unticked, still admin-approved ([2026-10-27](../DECISIONS.md#L20240)); no floating button ([2026-10-27](../DECISIONS.md#L20201)); the Premium page shows the
@@ -841,8 +841,9 @@ longer lands on its entry.
   cheapest first, same URL, no redirect ([2026-10-24](../DECISIONS.md#L19340)). All 219 official printings plus 16
   Signatures are in the catalogue; all nine Legends are named everywhere
   (`RADIANCE_LEGENDS_CONFIRMED`). [2026-10-22](../DECISIONS.md#L18959)
-- **"Suggested for you" (owner, 2026-12-27):** one floating ad, a test (sg1, 29 Dec to 11 Jan, half see it): no timer, opens itself once a visit from the
-  second page, never over a buy button, minimises to a tab on the right edge ([2026-12-27](../DECISIONS.md#2026-12-27--suggested-for-you-the-pop-up-comes-back-friendly-with-no-timer-and-minimises-to-the-side-test-sg1)).
+- **"Suggested for you" (owner, 2026-12-27 and 28):** one floating ad for every visitor who isn't Premium, TCGplayer and eBay taking turns: no timer, opens
+  itself once a visit from the second page, never over a buy button, minimises to a tab on the right edge. The test sg1 ended 28 Dec
+  ([2026-12-28](../DECISIONS.md#2026-12-28--ads-right-under-the-hero-falling-cards-a-small-giveaway-sign-and-suggested-for-you-for-everyone-owner)).
 - **No-click ad placements off (owner, 2026-12-03):** `InlineAds`, `GutterAds`, `PhoneDockAds` and Journey (`MEDIAVINE_ON`) are
   switched off: about 1 click per 1,000 visitors, under the pop-up bar ([2026-12-03](../DECISIONS.md#2026-12-03-ad-placements-that-get-no-clicks-are-switched-off-owner)).
 - **AdSense off; Journey on articles only (owner, 2026-11-03; Journey off since 2026-12-03):**
@@ -948,7 +949,7 @@ longer lands on its entry.
   "Marketplaces · Ad" block. The quick views keep the pinned order below.
   Every quick view (cards, sealed, Pokémon) puts the listings first (owner, 2026-12-28): photo, name, cheapest price and TCGplayer's listings on
   the left, eBay's listings on the right above the history and the price rows; one column on a phone (`QuickLayout`, `QuickAds`,
-  `tests/quick-view-layout.test.ts`). A block with nothing to show is not drawn. [2026-12-28](../DECISIONS.md#L30986)
+  `tests/quick-view-layout.test.ts`). A block with nothing to show is not drawn. [2026-12-28](../DECISIONS.md#L31028)
 - **eBay and TCGplayer lead every price list** (owner, 2026-10-27; product pages since 2026-11-24: above): the
   QuickView draws the cheapest eBay row and the
   cheapest TCGplayer row, eBay always on top since [2026-11-06](../DECISIONS.md#2026-11-06--ebay-and-amazon-rows-are-full-price-rows-on-top-outlined) (no
@@ -1027,7 +1028,7 @@ longer lands on its entry.
 - **Footer:** the always-visible row is Home, Blog, Guides, Tools, About us,
   Editorial policy, Methodology, Who writes this, Contact & feedback, Privacy
   policy, Terms of service (the site map stays collapsed on `/`). Privacy and
-  Terms are also in the menu's Help group (`hideInFooter`). The footer's share band is gone (2026-11-13). Since 2026-11-19 every page's ad block sits below its own content (on phones, since 2026-12-10, the home, card, sealed, set, /browse and /sealed pages carry a compact TCGplayer strip on the first screen instead: [2026-12-10](../DECISIONS.md#2026-12-10-phone-ads-on-the-first-screen)) (`InlineAdsZone` after `{children}`; the
+  Terms are also in the menu's Help group (`hideInFooter`). The footer's share band is gone (2026-11-13). Since 2026-11-19 every page's ad block sits below its own content (on phones, since 2026-12-10, the card, sealed, set, /browse and /sealed pages carry a compact TCGplayer strip on the first screen instead: [2026-12-10](../DECISIONS.md#2026-12-10-phone-ads-on-the-first-screen)) (`InlineAdsZone` after `{children}`; the
   home position test ended) and the site map is the short `FOOTER_KEEP` list. `InlineAdsZone` (2026-11-13: the footer banner pair is gone, one block per page)
   renders no ad block on /about, /authors(/*), /contact, /editorial-policy,
   /methodology, /privacy, /support and /terms, nor on `/pokemon` (another game:
@@ -1113,11 +1114,11 @@ longer lands on its entry.
   [2026-09-30](../DECISIONS.md#L15905)
   [2026-09-16](../DECISIONS.md#L7031), [2026-09-18](../DECISIONS.md#L8417),
   [2026-09-28](../DECISIONS.md#L14549)
-- **The look (owner, 2026-12-25):** a full-screen hero with a hand of five real cards, CSS scroll motion that never hides anything, and
+- **The look (owner, 2026-12-25):** a full-screen hero whose five real cards fall in blurred and settle sharp (2026-12-28), CSS scroll motion that never hides the page, and
   card, box and set pages lit by their own picture. One block in globals.css, `show:start`
   ([2026-12-25](../DECISIONS.md#L30577)).
-- **Homepage order (all six homes, owner 2026-12-25):** the hero (words, the search, the market switch, the hand of cards, six ways in, one
-  line of numbers; no chips, creators badge or Premium link), boxes and cases, the giveaway, Premium, guides, Today's Top Deals, the tabbed popular-cards shelf, Most popular first since 2026-11-20 (it
+- **Homepage order (all six homes, owner 2026-12-28, [entry](../DECISIONS.md#2026-12-28--ads-right-under-the-hero-falling-cards-a-small-giveaway-sign-and-suggested-for-you-for-everyone-owner)):** the hero (words, the search, the market switch, falling cards, six ways in, one
+  line of numbers, the giveaway's small sign, a TCGplayer and an eBay display case; no chips, creators badge or Premium link), TCGplayer and eBay side by side (`HomeAds`), the sister sites, "See what's moving before you buy" (one section of six boards that shift as the page scrolls: movers, vanishing stock, price gaps, biggest savings, price drops, rising cards; it took the place of the boxes shelf, the Premium block and Today's Top Deals, [entry](../DECISIONS.md#2026-12-28--one-moving-section-on-the-home-page-movers-vanishing-stock-price-gaps-savings-drops-rising-owner)), guides, the tabbed popular-cards shelf, Most popular first since 2026-11-20 (it
   carries the ItemList on `/`), the one ad block, the set grid with the next set's one-line countdown, then the reference text and FAQ folded in `<details>`. One guides section, `HomeReads`, high on the page (the bottom
   one went 2026-12-25, owner). Off the homes since 2026-11-13: the
   Pokémon line, the return-visit cards (Riftle, pack simulator, watch a card), the free-account strip, the partners
@@ -1334,7 +1335,7 @@ longer lands on its entry.
   row and sits small under it (`lib/native-price.ts`). [2026-12-25](../DECISIONS.md#L30537)
   In Australia it is a row too since 2026-12-28 (owner), right after eBay, in US$ with "ships to Australia, check shipping at checkout", on the
   card page, the sealed page and every quick view: display only, never the best price, a ranking, a saving, an alert, a basket, history or
-  JSON-LD (`tcgReferenceRows`, `sealedTcgUsd`, `board.tcgUsd`). [2026-12-28](../DECISIONS.md#L30986) Other references (Cardmarket;
+  JSON-LD (`tcgReferenceRows`, `sealedTcgUsd`, `board.tcgUsd`). [2026-12-28](../DECISIONS.md#L31028) Other references (Cardmarket;
   `tcgplayer_market`) still sit below the comparison, never in it. Its search is read by product id, never in TCGplayer's own shifting
   order, and again until every id has come back; a product under a wrong number is pinned in `PROMO_PRODUCT_OVERRIDES` ([2026-12-22](../DECISIONS.md#L29953)).
   [2026-09-18](../DECISIONS.md#L8181), [2026-09-19](../DECISIONS.md#L8747),

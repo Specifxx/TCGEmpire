@@ -186,7 +186,7 @@ test("Rising Cards is never sold as a buy-now-or-wait answer, and no copy promis
   // pick is ranked on demand and stock alone — while five pitch surfaces sold
   // it as "whether to buy one now or wait". The per-signal breakdown those
   // lines promised was removed from the page in the same change.
-  for (const f of [...PITCH_SURFACES, "src/app/llms.txt/route.ts", "src/lib/dashboard-tools.ts", "src/components/TodaysTopDeals.tsx"]) {
+  for (const f of [...PITCH_SURFACES, "src/app/llms.txt/route.ts", "src/lib/dashboard-tools.ts", "src/components/home/MovingBoards.tsx"]) {
     assert.doesNotMatch(code(f), /buy (it|one) now|bought now|or leave it|most likely to rise/i, `${f} sells Rising Cards as a timing answer`);
   }
   const walk = (d: string): string[] =>

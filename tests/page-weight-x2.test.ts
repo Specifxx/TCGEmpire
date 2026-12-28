@@ -3,7 +3,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { packedStoreUrl, rowStoreUrl, withoutUtm } from "../src/lib/market-rows";
-import { topDealsForGrid, type TopDeals } from "../src/lib/top-deals";
+import { movingBoards } from "../src/lib/home-moving";
+import type { TopDeals } from "../src/lib/top-deals";
 
 const read = (p: string) => readFileSync(p, "utf8");
 
@@ -25,12 +26,10 @@ test("a store URL left out of a card row is rebuilt exactly, and kept whenever i
   assert.equal(withoutUtm("not a url"), null);
 });
 
-test("Today's Top Deals gets only the columns it draws", () => {
-  const d = { savingsVsMarket: [1], priceDrops: [2], risingCards: [3], cheapestSealed: [4], cheapestOnEbay: [5], hasAny: true } as unknown as TopDeals;
-  const g = topDealsForGrid(d);
-  assert.deepEqual([g.savingsVsMarket, g.priceDrops, g.risingCards], [[1], [2], [3]]);
-  assert.deepEqual([g.cheapestSealed, g.cheapestOnEbay], [[], []]);
-  assert.doesNotMatch(read("src/components/TodaysTopDeals.tsx"), /cheapestSealed|cheapestOnEbay/, "if the grid draws them again, stop stripping them");
+test("the home page's moving section carries only the deals it draws", () => {
+  const d = { currency: "USD", savingsVsMarket: [], priceDrops: [], risingCards: [], cheapestSealed: [{ href: "/sealed/x" }], cheapestOnEbay: [{ href: "/card/y" }] } as unknown as TopDeals;
+  assert.deepEqual(movingBoards(null, d, "USD"), []);
+  assert.doesNotMatch(read("src/lib/home-moving.ts"), /cheapestSealed|cheapestOnEbay/);
 });
 
 test("the homepage has no sealed shelf (owner, 2026-11-13) and a plain sealed tile opens no quick view", () => {

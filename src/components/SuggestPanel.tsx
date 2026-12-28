@@ -1,11 +1,11 @@
 "use client";
 // "Suggested for you" (lib/suggest-panel.ts has the rules and why; the same file on RiftCompare, DexCompare, MTG Compare and TCG
 // Prices). A small card that opens once a visit and minimises to a tab on the right edge: on a phone a low card above the bottom menu
-// with a sideways row of products, on a desktop a corner card with a short list. Not a dialog: no backdrop, no scroll lock, focus is
+// with a sideways row of products, on a desktop a low corner card with two large photos in view and an arrow to the rest. Not a dialog: no backdrop, no scroll lock, focus is
 // never taken, and it steps aside while the visitor types or another dialog or prompt is open. Its styles are its own (`sfy…`) and it
 // follows the page's light or dark theme by reading the page's background.
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { SUGGEST, countSuggestView, noteMinimised, noteOff, noteOpened, noteSeen, readStart, sg1Id, sg1Live, suggestPreview, type SuggestMode } from "@/lib/suggest-panel";
+import { SUGGEST, countSuggestView, noteMinimised, noteOff, noteOpened, noteSeen, readStart, suggestPreview, type SuggestMode, type SuggestStore } from "@/lib/suggest-panel";
 import { bubbleLift, bubblePathAllowed } from "@/lib/deals-bubble";
 
 export interface SuggestItem {
@@ -13,40 +13,25 @@ export interface SuggestItem {
   href: string;
   image: string | null;
   name: string;
+  store: SuggestStore;
   /** Already formatted, in the seller's own currency; null: the link is a search. */
   price?: string | null;
 }
 
-/** The site's own test kit (lib/xp.ts, or RiftCompare's lib/sg1.ts). */
-export interface SuggestTest {
-  /** This browser's arm of test `id`, or null when it is not in the test. */
-  arm: (id: string) => string | null;
-  /** A page that counts: the visit's `view`-th, both arms. */
-  seen: (id: string, arm: string, view: number) => void;
-}
-
 /**
- * The test and the visit's page count: the page's number and what this browser opened (newest first) for a browser that gets the panel
- * here, else null. `ready` false: this page is about to be replaced (a region redirect), so it is not counted.
+ * The visit's page count: the page's number and what this browser opened (newest first) where the panel may show, else null.
+ * `ready` false: this page is about to be replaced (a region redirect), so it is not counted.
  */
-export function useSuggest(path: string, test: SuggestTest, ready: () => boolean = () => true): { view: number; seen: string[] } | null {
+export function useSuggest(path: string, ready: () => boolean = () => true): { view: number; seen: string[] } | null {
   const [state, setState] = useState<{ path: string; view: number; seen: string[] } | null>(null);
-  const kit = useRef({ test, ready });
-  kit.current = { test, ready };
-  // Its device's test is chosen once per page load: a window resized across 768px stays with its first test.
-  const id = useRef("");
+  const ok = useRef(ready);
+  ok.current = ready;
   useEffect(() => {
-    const { test: t, ready: ok } = kit.current;
-    if (!ok() || document.documentElement.matches(".capacitor-native")) return;
-    const preview = suggestPreview();
-    id.current ||= sg1Id(window.innerWidth);
-    const arm = preview ? "suggest" : sg1Live(Date.now()) ? t.arm(id.current) : null;
-    if (!arm) return;
+    if (!ok.current() || document.documentElement.matches(".capacitor-native")) return;
+    suggestPreview();
     const view = countSuggestView();
-    const allowed = bubblePathAllowed(path);
-    if (!preview && allowed && view >= SUGGEST.FROM_VIEW) t.seen(id.current, arm, view);
-    const seen = arm === "suggest" ? noteSeen(path) : [];
-    setState(arm === "suggest" && allowed ? { path, view, seen } : null);
+    const seen = noteSeen(path);
+    setState(bubblePathAllowed(path) ? { path, view, seen } : null);
   }, [path]);
   return state && state.path === path ? state : null;
 }
@@ -54,7 +39,6 @@ export function useSuggest(path: string, test: SuggestTest, ready: () => boolean
 export interface SuggestPanelProps {
   /** Event value prefix ("rc", "dex", "mtg", "tcgp"). */
   site: string;
-  store: "tcgplayer" | "ebay";
   path: string;
   /** The page's number in the visit (1 = landing). */
   view: number;
@@ -108,7 +92,7 @@ function buyButtonIn(left: number, top: number, bottom: number): boolean {
 function overBuyButton(lift: number): boolean {
   const phone = window.innerWidth <= SUGGEST.PHONE_MAX_W;
   const bottom = window.innerHeight - REST - lift;
-  return buyButtonIn(phone ? 0 : window.innerWidth - 348, bottom - (phone ? 172 : 428), window.innerHeight + SUGGEST.CLEAR_BELOW);
+  return buyButtonIn(phone ? 0 : window.innerWidth - 372, bottom - (phone ? 186 : 306), window.innerHeight + SUGGEST.CLEAR_BELOW);
 }
 
 /** The card or tab as it stands lies on a buy button. Read from its size, not its place: it may be sliding in or out. */
@@ -165,12 +149,15 @@ export function SuggestPanel(p: SuggestPanelProps) {
   const byVisitor = useRef(false);
   const pr = useRef(p);
   pr.current = p;
-  const shop = p.store === "ebay" ? "eBay" : "TCGplayer";
 
-  const say = useCallback((k: string, detail?: string) => {
+  const list = useRef<HTMLUListElement>(null);
+  const [more, setMore] = useState(true);
+
+  // Events `suggest` {k, v}: v = "<site>:<version>-<shop clicked, or mix>:<phone|desk>[:<detail>]".
+  const say = useCallback((k: string, detail?: string, store: SuggestStore | "mix" = "mix") => {
     const q = pr.current;
     const device = window.innerWidth > SUGGEST.PHONE_MAX_W ? "desk" : "phone";
-    q.onEvent(k, `${q.site}:${SUGGEST.VERSION}-${q.store}:${device}${detail ? `:${detail}` : ""}`);
+    q.onEvent(k, `${q.site}:${SUGGEST.VERSION}-${store}:${device}${detail ? `:${detail}` : ""}`);
   }, []);
 
   // One run per page. A card left open on the last page is a tab on this one: it only ever opens itself once a visit.
@@ -288,7 +275,7 @@ export function SuggestPanel(p: SuggestPanelProps) {
     say("open");
   };
   const pick = (i: number) => {
-    say("click", String(i + 1));
+    say("click", String(i + 1), items[i].store);
     try {
       p.onPick?.(i);
     } catch {
@@ -322,7 +309,7 @@ export function SuggestPanel(p: SuggestPanelProps) {
             <div className="sfy-title">
               <p className="sfy-h">Suggested for you</p>
               <p className="sfy-sub">
-                <span className="sfy-ad">Ad</span> {personal ? "Like what you viewed" : "Popular right now"} · {shop}
+                <span className="sfy-ad">Ad</span> {personal ? "Like what you viewed" : "Popular right now"}
               </p>
             </div>
             <button type="button" className="sfy-btn" data-sfy-focus aria-label="Minimise to the side" title="Minimise" onClick={() => minimise("button")}>
@@ -336,7 +323,15 @@ export function SuggestPanel(p: SuggestPanelProps) {
               </svg>
             </button>
           </header>
-          <ul className="sfy-list">
+          <div className="sfy-shelf">
+          <ul
+            ref={list}
+            className="sfy-list"
+            onScroll={(e) => {
+              const l = e.currentTarget;
+              setMore(l.scrollLeft + l.clientWidth < l.scrollWidth - 8);
+            }}
+          >
             {items.map((t, i) => {
               const body = (
                 <>
@@ -346,7 +341,9 @@ export function SuggestPanel(p: SuggestPanelProps) {
                   </span>
                   <span className="sfy-info">
                     <span className="sfy-name">{t.name}</span>
-                    {t.price ? <span className="sfy-price">{t.price}</span> : <span className="sfy-find">See it on {shop}</span>}
+                    <span className="sfy-buy">
+                      {t.price ? <b className="sfy-price">{t.price}</b> : <b className="sfy-find">See price</b>} <span className="sfy-shop">on {t.store === "ebay" ? "eBay" : "TCGplayer"}</span>
+                    </span>
                   </span>
                 </>
               );
@@ -363,6 +360,12 @@ export function SuggestPanel(p: SuggestPanelProps) {
               );
             })}
           </ul>
+          <button type="button" className="sfy-next" aria-label="More suggestions" hidden={!more || items.length < 3} onClick={() => list.current?.scrollBy({ left: list.current.clientWidth - 40, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+          </div>
           <p className="sfy-fine">
             <span>We may earn a commission.</span>
             <button type="button" onClick={() => off(true)}>
@@ -391,21 +394,26 @@ const CSS = `
 .sfy-title{flex:1;min-width:0}
 .sfy .sfy-h{font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--i)}
 .sfy .sfy-sub{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sfy-ad{flex:none;padding:0 4px;border:1px solid currentColor;border-radius:4px;font-size:9.5px;font-weight:600;line-height:13px}
+.sfy-ad{flex:none;padding:0 5px;border:1px solid currentColor;border-radius:4px;font-size:11px;font-weight:600;line-height:15px}
 .sfy .sfy-btn{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;color:var(--m)}
 .sfy .sfy-btn:hover{background:var(--h);color:var(--i)}
-.sfy-list{display:flex;gap:8px;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none}
-.sfy .sfy-list{padding:4px 12px 0}
+.sfy-shelf{position:relative}
+.sfy-list{display:flex;gap:10px;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none}
+.sfy .sfy-list{padding:4px 12px 2px}
 .sfy-list::-webkit-scrollbar{display:none}
-.sfy-list li{flex:none;width:212px;margin:0;scroll-snap-align:start;scroll-margin-left:12px}
-.sfy .sfy-row{display:flex;align-items:center;gap:10px;height:100%;padding:8px;border-radius:12px;background:var(--h);color:var(--i);text-decoration:none}
-.sfy-img{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:9px;background:#fff;overflow:hidden}
-.sfy-img img{width:50px;height:50px;object-fit:contain}
-.sfy-info{display:flex;flex-direction:column;min-width:0;gap:2px}
-.sfy-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;font-weight:500;line-height:1.25}
-.sfy-price{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
-.sfy-find{font-size:12px;font-weight:600;color:var(--m)}
-.sfy .sfy-fine{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 6px 0 14px;font-size:11px;color:var(--m)}
+.sfy-list li{flex:none;width:236px;margin:0;scroll-snap-align:start;scroll-margin-left:12px}
+.sfy .sfy-row{display:flex;align-items:center;gap:11px;height:100%;color:var(--i);text-decoration:none}
+.sfy-img{flex:none;display:grid;place-items:center;width:84px;height:84px;border-radius:12px;background:radial-gradient(90% 75% at 50% 30%,#fff 35%,#eef0f4 78%,#e2e6ec);overflow:hidden}
+.sfy-img img{width:74px;height:74px;object-fit:contain;mix-blend-mode:multiply;transition:transform .25s ease}
+.sfy-row:hover .sfy-img img{transform:scale(1.05)}
+.sfy-info{display:flex;flex-direction:column;min-width:0;gap:4px}
+.sfy-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;font-weight:500;line-height:1.3}
+.sfy-buy{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 5px;font-size:12px;color:var(--m)}
+.sfy-price{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--i)}
+.sfy-find{font-size:13px;font-weight:600;color:var(--i)}
+.sfy-shop{flex-basis:100%;white-space:nowrap}
+.sfy .sfy-next{display:none}
+.sfy .sfy-fine{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 6px 0 14px;font-size:12px;color:var(--m)}
 .sfy .sfy-fine button{white-space:nowrap;min-height:32px;padding:0 8px;text-decoration:underline;text-underline-offset:2px}
 .sfy-tab{display:flex;align-items:center;gap:4px;height:52px;margin-bottom:64px!important;padding:0 7px 0 5px!important;border:1px solid var(--l)!important;border-right:0!important;border-radius:14px 0 0 14px;background:var(--b)!important;color:var(--m)!important;animation:sfy-tab .24s ease-out both}
 .sfy-tabimg{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:#fff;overflow:hidden}
@@ -413,19 +421,20 @@ const CSS = `
 .sfy-tabtext{display:none;padding:0 5px 0 3px;font-size:13px;font-weight:600;color:var(--i)}
 @media (min-width:768px){
 .sfy{left:auto}
-.sfy-card{width:324px;margin:0 16px 8px 0}
-.sfy-head{padding:8px 6px 6px 16px}
+.sfy-card{width:348px;margin:0 16px 8px 0;border-radius:18px}
+.sfy-head{padding:10px 8px 8px 16px}
 .sfy .sfy-btn{width:36px;height:36px}
-.sfy-list{display:block;max-height:min(316px,calc(100vh - 260px));overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
-.sfy .sfy-list{padding:0 8px}
-.sfy-list li{width:auto}
-.sfy .sfy-row{height:auto;padding:7px 8px;background:none}
-.sfy .sfy-row:hover{background:var(--h)}
-.sfy-name{font-size:13px}
-.sfy .sfy-fine{margin-top:4px;padding:2px 8px 4px 16px;border-top:1px solid var(--l)}
+.sfy .sfy-list{padding:0 16px 2px;scroll-padding-left:16px}
+.sfy-list li{width:146px;scroll-margin-left:16px}
+.sfy .sfy-row{flex-direction:column;align-items:stretch;gap:8px}
+.sfy-img{width:146px;height:124px;border-radius:14px}
+.sfy-img img{width:112px;height:112px}
+.sfy .sfy-next{position:absolute;right:10px;top:44px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--b);color:var(--i);box-shadow:0 0 0 1px var(--l),0 4px 14px rgba(10,14,22,.22)}
+.sfy .sfy-next[hidden]{display:none}
+.sfy .sfy-fine{margin-top:8px;padding:2px 8px 4px 16px;border-top:1px solid var(--l)}
 .sfy-tabtext{display:block}
 }
 @keyframes sfy-in{from{opacity:0;transform:translate3d(24px,12px,0) scale(.96)}to{opacity:1;transform:none}}
 @keyframes sfy-tab{from{opacity:0;transform:translate3d(100%,0,0)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.sfy,.sfy-card,.sfy-tab{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.sfy,.sfy-card,.sfy-tab,.sfy-img img{animation:none!important;transition:none!important}}
 `;

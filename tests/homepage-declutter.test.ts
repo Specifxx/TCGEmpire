@@ -20,8 +20,8 @@ test("Today's Top Deals no longer fetches or renders an Undervalued column", () 
   assert.doesNotMatch(dealsCode, /dealType:\s*"undervalued"/, "no branch may still produce an undervalued deal");
   assert.doesNotMatch(dealsCode, /undervalued:\s*Deal\[\]/, "TopDeals must not declare an undervalued field");
 
-  const uiCode = readCode("src/components/TodaysTopDeals.tsx");
-  assert.doesNotMatch(uiCode, /key:\s*"undervalued"/, "the COLUMNS list must not include an undervalued entry");
+  const uiCode = readCode("src/lib/home-moving.ts");
+  assert.doesNotMatch(uiCode, /undervalued/, "the boards must not include an undervalued entry");
 });
 
 test("the Value Finder left the product with its loader — the homepage feed never took it back", () => {
@@ -35,7 +35,7 @@ test("the Value Finder left the product with its loader — the homepage feed ne
 });
 
 test("the deal badge is a plain percentage — no 'was $X' reference price cluttering the row", () => {
-  const code = readCode("src/components/TodaysTopDeals.tsx");
+  const code = readCode("src/components/home/MovingBoards.tsx");
   assert.doesNotMatch(code, /was \$\{formatMoney/, 'no "was $X" text anywhere in the component');
 });
 
@@ -54,21 +54,21 @@ test("Deal carries a QuickView-ready card object for the two card-based deal typ
 });
 
 test("clicking a card deal opens QuickView instead of always navigating, matching CardTile/MarketPulse", () => {
-  const code = readCode("src/components/TodaysTopDeals.tsx");
+  const code = readCode("src/components/home/MovingBoards.tsx");
   assert.match(code, /useQuickView/, "must import and use the shared QuickView hook");
-  assert.match(code, /open\(deal\.card\)/, "a plain click on a card deal must open the popup");
+  assert.match(code, /open\(row\.card\)/, "a plain click on a card deal must open the popup");
   assert.match(code, /e\.preventDefault\(\)/, "navigation must be prevented when the popup opens");
   assert.match(
     code,
     /e\.metaKey \|\| e\.ctrlKey \|\| e\.shiftKey \|\| e\.altKey \|\| e\.button !== 0/,
     "a modified click (new-tab intent) must fall through to normal navigation"
   );
-  assert.match(code, /downRef/, "a scroll/drag gesture on touch must not be mistaken for a tap that opens the popup");
-  assert.match(code, /if \(!deal\.card\) return;/, "a deal with no QuickView payload (e.g. a fallback row) must fall through to a normal navigation, not silently no-op");
+  assert.match(code, /Math\.abs\(e\.clientX - d\.x\) > 8/, "a scroll/drag gesture on touch must not be mistaken for a tap that opens the popup");
+  assert.match(code, /if \(!row\.card\) return;/, "a deal with no QuickView payload (e.g. a fallback row) must fall through to a normal navigation, not silently no-op");
 });
 
 test("deal images render as a plain <img>, not next/image — any CDN host works, matching the bug this fixes", () => {
-  const code = readCode("src/components/TodaysTopDeals.tsx");
+  const code = readCode("src/components/home/MovingBoards.tsx");
   assert.doesNotMatch(code, /from "next\/image"/, "must not import next/image — its host allow-list is exactly what broke Vendetta/legacy-hosted deal images");
   assert.match(code, /<img\b/, "must render the thumbnail with a plain img tag");
 });
@@ -126,12 +126,11 @@ test("where the rail remains, a new visitor and a crawler see nothing of it", ()
   );
 });
 
-test("the homepage carries one Premium block: a look inside the Gold tools, real rows, its own surface (owner, 2026-12-25)", () => {
-  const band = readCode("src/components/home/HomePremiumBand.tsx");
-  assert.match(band, /previewOf\(id, f\)/, "the first rows only, from the prepared file");
-  assert.doesNotMatch(band, /prisma|unstable_cache/, "no query");
-  const peek = readCode("src/components/plans/PremiumPeek.tsx");
-  assert.match(peek, /planClick\("nav:home"\)/);
-  assert.doesNotMatch(peek + band, /no ads|ad-free|remove ads/i, "Premium does not remove ads");
-  assert.match(readCode("src/app/page.tsx"), /<HomePremiumBand /);
+test("Premium on the home page is inside the moving section: real rows, its own surface, no second block (owner, 2026-12-28)", () => {
+  assert.match(readCode("src/lib/home-moving.ts"), /previewOf\(g\.tool, gold!\)/, "the first rows only, from the prepared file");
+  assert.doesNotMatch(readCode("src/components/home/HomeMoving.tsx") + readCode("src/lib/home-moving.ts"), /prisma|unstable_cache/, "no query");
+  const boards = readCode("src/components/home/MovingBoards.tsx");
+  assert.match(boards, /planClick\("nav:home"\)/);
+  assert.doesNotMatch(boards, /no ads|ad-free|remove ads/i, "Premium does not remove ads");
+  for (const f of ["src/app/page.tsx", "src/components/home/RegionHome.tsx"]) assert.doesNotMatch(readCode(f), /<HomePremiumBand|<PremiumPeek/, f);
 });

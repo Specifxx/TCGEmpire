@@ -1,7 +1,7 @@
 // Where the giveaway is shown uninvited (owner, 2026-11-22: "we're not actually, can't find the giveaway. We got to feature
 // it on our homepage ... have a pop-up or whatever to enter our giveaway"). DECISIONS.md, 2026-11-22 "Giveaway: on the home
 // page and one corner card". Pure, so the tests hold the rules:
-//   • the home page carries a banner under the hero while the giveaway is open (GiveawayHomeBanner);
+//   • the home page carries a small sign in the hero while the giveaway is open (GiveawaySign);
 //   • every other page may show ONE small corner card (GiveawayPrompt), never a modal, and it keeps the house rule
 //     "one interruption per visit, never on arrival" (lib/rate-prompt.ts): never the first page of a visit, never in a
 //     visit where the rating card or the Pricing callout already showed, never on the giveaway, account, sign-in or

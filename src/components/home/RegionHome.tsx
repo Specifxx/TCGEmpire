@@ -1,4 +1,3 @@
-import { GiveawayHomeBanner } from "@/components/giveaway/GiveawayHomeBanner";
 import Link from "next/link";
 import { getPopularCards } from "@/lib/cheapest-cards";
 import { getHomeStats } from "@/lib/home-stats";
@@ -9,17 +8,15 @@ import { COUNTRIES, COUNTRY_LIST, type Country } from "@/lib/country";
 import { COUNTRY_GUIDE_SLUGS } from "@/lib/seo";
 import { comparePricesPath, type CompareRegion } from "@/lib/compare-prices";
 import { ebayLabel } from "@/lib/affiliate";
-import { InlineAds } from "@/components/InlineAds";
+import { BrowseAds } from "@/components/HomeAds";
 import { CinematicHero } from "./CinematicHero";
 import { FlagshipSisters } from "./FlagshipSisters";
-import { HomeBoxShelf } from "./HomeBoxShelf";
-import { getHomeBoxLine, getHomeShelves } from "@/lib/home-box-load";
+import { getHomeBoxLine } from "@/lib/home-box-load";
 import { HomeFeaturedListing } from "./HomeFeaturedListing";
 import { HomeSections } from "./HomeSections";
-import { HomePremiumBand } from "./HomePremiumBand";
+import { HomeMoving } from "./HomeMoving";
 import { HomeReads } from "./HomeReads";
 import { webPage, faqPage, breadcrumb, ldJson } from "@/lib/jsonld";
-import { PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS } from "@/lib/trial-config";
 
 // Every market, so the cross-market strips on a region page show them all.
 // Derived rather than hand-listed would be better still, but this file needs a
@@ -59,15 +56,12 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
     topDealsArr,
     recentlyUpdated,
     moversArr,
-    homeShelves,
   ] = await Promise.all([
     getHomeStats(),
     getPopularCards(12, region, undefined, FEATURE_FLOOR_CENTS[region].card),
     Promise.all(COUNTRY_CODES.map((c) => getCachedTopDeals(c))),
     getRecentlyUpdated(region, 24),
     Promise.all(COUNTRY_CODES.map((c) => getPriceMovers(c, 30).then((m) => featuredMovers(m, c, 6)))),
-    // The box shelf (hb1, lib/home-box-boot.ts), from the self-caching sealed groups.
-    getHomeShelves(),
   ]);
   const stat = statsByCountry[region];
   const storeWord = stat.stores === 1 ? "store" : "stores";
@@ -98,9 +92,6 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
 
   return (
     <div className="home-flow flex flex-col gap-10">
-      {/* Phones only: the compact TCGplayer strip at the very top, above the hero (owner, 2026-12-10: "the ad position on mobile phone
-          is still at the very bottom. It needs to be at the top"). Under the hero it sat behind the giveaway card and the bottom menu. */}
-      <InlineAds pageType="homepage" at="top" className="container-app -mb-6 mt-3 w-full" />
       <CinematicHero
         totalCards={totalCards}
         statsByCountry={statsByCountry}
@@ -110,31 +101,21 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
         region={{ code: region, adjective: info.adjective }}
         answer={await getHomeBoxLine(region)}
       />
+      {/* TCGplayer and eBay right under the hero (owner, 2026-12-28; components/HomeAds.tsx). The phone's ad strip is in the hero itself. */}
+      <BrowseAds />
+
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/home/FlagshipSisters.tsx). */}
-      <FlagshipSisters className="-mt-6 max-md:hidden" />
+      <FlagshipSisters className="-mt-4 max-md:hidden" />
 
-      {/* Cases and booster boxes where the popular cards were, the cards pushed down below them (owner, 2026-12-18, on /au: "I need
-          boxes and cases to show up here instead pls - and shift the cards down"). The region homes never had the shelf before.
-          This region's own shelf and currency. */}
-      <HomeBoxShelf shelves={homeShelves} market={region} />
-
-      {/* The giveaway, after the first product row as on "/" (owner, 2026-12-15): Australian, UK, Canadian, EU and Singapore visitors land on
-          their region's home, which never had it, so the owner could not see it on his phone or computer. */}
-      <GiveawayHomeBanner />
-
-      <HomePremiumBand trialDays={PREMIUM_TRIAL_DAYS} trialFeeCents={PREMIUM_TRIAL_FEE_CENTS} />
+      {/* One section of moving prices (owner, 2026-12-28; HomeMoving.tsx), in place of the boxes shelf, Today's Top Deals and the Premium block. */}
+      <HomeMoving dealsByCountry={topDealsByCountry} />
 
       {/* A featured eBay listing, until it ends, as on "/" (owner, 2026-11-07). */}
       <HomeFeaturedListing />
 
       {/* The K/DA and Worlds drawing row was removed 2026-11-12 (owner): the events are over. */}
 
-      {/* Today's Top Deals straight under the hero, as on "/" (owner's tidy-up,
-          2026-10-19): the editorial band moved to the bottom of the page and
-          the price guide callout went. HomeSections gets showTopDeals={false}
-          so the deals render once. */}
-
-      {/* The full "/" feature set — Top Deals, eBay Picks, popular cards, How
+      {/* The full "/" feature set — eBay Picks, popular cards, How
           It Works, Explore, partners — see HomeSections.tsx and this
           file's own header comment for why this exists here now. */}
       {/* The newest guides and posts with their photos (owner, 2026-12-20). */}
@@ -149,8 +130,6 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
         // is gone (2026-10-02, as on "/" since 2026-09-30).
         popularCards={popularCards}
         popularItemList
-        showTopDeals
-        topDealsByCountry={topDealsByCountry}
         moversByCountry={moversByCountry}
         recentlyUpdated={recentlyUpdated}
       />

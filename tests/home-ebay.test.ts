@@ -19,29 +19,29 @@ const code = (p: string) => read(p).replace(/(^|[^:])\/\/.*$/gm, "$1").replace(/
 // second band on every home: hero, editorial band, eBay Picks, Today's Top
 // Deals, price guide. All six share one structure (DECISIONS.md, 2026-10-02),
 // so "/" and the five region homes move together.
-test("the in-page ad block (2026-11-13) renders once per home, from HomeSections, after Today's Top Deals (2026-11-19)", () => {
+test("the in-page ad block (2026-11-13) renders once per home, from HomeSections, below the content (2026-11-19)", () => {
   // Owner, 2026-11-13: the eBay and TCGplayer strips under the hero became ONE horizontal block between sections.
   for (const f of ["src/app/page.tsx", "src/components/home/RegionHome.tsx"]) {
     const src = code(f);
-    assert.doesNotMatch(src.replace(/<InlineAds pageType="homepage" at="top"[^>]*\/>/, ""), /<(EbayPicks|TcgplayerPicks|InlineAds)\b/, `${f}: HomeSections draws it, once (the phone top strip above the hero aside)`);
-    assert.doesNotMatch(src, /<TodaysTopDeals/, `${f}: HomeSections draws Top Deals once, under the chase cards (owner, 2026-11-16)`);
+    assert.doesNotMatch(src, /<(EbayPicks|TcgplayerPicks|InlineAds)\b/, `${f}: HomeSections draws it, once`);
+    assert.doesNotMatch(src, /<TodaysTopDeals/, `${f}: its boards moved into the moving section (owner, 2026-12-28)`);
     assert.doesNotMatch(src, /showEbayPicks=\{false\}/, `${f}: HomeSections must render the block`);
   }
   const sections = code("src/components/home/HomeSections.tsx");
   assert.match(sections, /showEbayPicks = true,/);
   // 2026-11-19 (core-update quality pass): the position test ended; the pair follows the deals for every visitor, below the content.
-  // 2026-12-10 (owner: phone ads "should appear without having to scroll"): a compact phone-only strip under the hero, the block below for wider screens.
+  // 2026-12-28 (owner): the first screen's ads are the hero's own strip and the pair under it (tests/home-ads.test.ts).
   assert.equal(sections.match(/<InlineAds\b/g)?.length, 1);
   for (const f of ["src/app/page.tsx", "src/components/home/RegionHome.tsx"]) {
     const src = read(f);
-    assert.ok(src.indexOf('<InlineAds pageType="homepage" at="top"') > -1 && src.indexOf('<InlineAds pageType="homepage" at="top"') < src.indexOf("<CinematicHero"), `${f}: the phone strip sits above the hero`);
+    assert.ok(src.indexOf("<BrowseAds") > src.indexOf("<CinematicHero"), `${f}: TCGplayer and eBay right under the hero`);
   }
   assert.match(sections, /\{showEbayPicks && <InlineAds pageType="homepage" arm="low" at="bottom" home=\{adPair\} \/>\}/);
-  assert.ok(sections.indexOf('arm="low" at="bottom"') > sections.indexOf("<TodaysTopDeals"), "the wide block follows the deals");
+  assert.ok(sections.indexOf('arm="low" at="bottom"') > sections.indexOf("<PopularCardsCarousel"), "the wide block follows the cards");
 });
 
-test("Cheapest on eBay left Today's Top Deals for Deal Finder (2026-09-30)", () => {
-  const src = read("src/components/TodaysTopDeals.tsx");
+test("Cheapest on eBay is in Deal Finder, not on the home page (2026-09-30)", () => {
+  const src = read("src/components/home/MovingBoards.tsx");
   assert.doesNotMatch(src, /<CheapestOnEbay\b/);
   assert.match(read("src/app/tools/deal-finder/page.tsx"), /<CheapestOnEbay\b/);
 });
@@ -52,7 +52,7 @@ test("the Most popular shelf is back and carries the ItemList on every home", ()
   }
   // No home has a price table any more (2026-10-02), so the shelf always carries it.
   for (const f of ["src/app/page.tsx", "src/components/home/RegionHome.tsx"]) {
-    assert.match(code(f), /\bpopularItemList\n\s*showTopDeals\n/, f);
+    assert.match(code(f), /\bpopularItemList\n/, f);
   }
   const home = code("src/components/home/HomeSections.tsx");
   assert.match(home, /popularItemList = true,/);
@@ -82,11 +82,10 @@ test("a Singapore Picks click still says Singapore to EPN after the re-tag", () 
 
 // Owner, 2026-09-30: "Remove the plus tags on both biggest savings and rising
 // cards. Get rid of cheapest sealed."
-test("Today's Top Deals: no Cheapest sealed column, no tier chip on the gated columns", () => {
-  const src = read("src/components/TodaysTopDeals.tsx");
-  const cols = src.slice(src.indexOf("const COLUMNS: ColumnDef[] = ["), src.indexOf("];", src.indexOf("const COLUMNS: ColumnDef[] = [")));
-  assert.doesNotMatch(cols, /cheapestSealed/);
-  assert.match(cols, /savingsVsMarket/);
-  assert.match(cols, /risingCards/);
-  assert.doesNotMatch(src, /<span className="chip bg-gold\/20 text-gold">/);
+test("the moving section: no Cheapest sealed board, no tier chip on the gated boards", () => {
+  const src = read("src/lib/home-moving.ts");
+  assert.doesNotMatch(src, /cheapestSealed/);
+  assert.match(src, /of: "savingsVsMarket"/);
+  assert.match(src, /of: "risingCards"/);
+  assert.doesNotMatch(read("src/components/home/MovingBoards.tsx"), /className="chip/);
 });

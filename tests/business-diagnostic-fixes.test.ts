@@ -37,15 +37,11 @@ test("the homepage deal badge is a plain percentage, not a 'was $X' reference pr
   // being misread as a before→after price pair. That fix was correct but
   // added a second dollar figure to a row that's supposed to be readable at
   // a glance — the percentage alone answers "how big a deal is this," and
-  // the exact reference price is one click away via QuickView. See
-  // TodaysTopDeals.tsx's PctBadge for the current reasoning.
-  const src = readCode("src/components/TodaysTopDeals.tsx");
-  const badgeAt = src.indexOf("function PctBadge");
-  assert.ok(badgeAt >= 0, "expected the PctBadge component");
-  const body = src.slice(badgeAt, badgeAt + 500);
-  assert.doesNotMatch(body, /was \$/, 'the badge must not render a "was $X" reference price');
-  assert.doesNotMatch(body, /deal\.refCents/, "the badge must not read refCents at all — it's a plain percentage now");
-  assert.match(body, /Save \$\{deal\.pctLabel\}%/, "savings-vs-market must still show its percentage");
+  // the exact reference price is one click away via QuickView.
+  // Since 2026-12-28 the badge is written in lib/home-moving.ts.
+  const src = readCode("src/lib/home-moving.ts");
+  assert.doesNotMatch(src + readCode("src/components/home/MovingBoards.tsx"), /was \$|refCents/, 'no "was $X" reference price');
+  assert.match(src, /Save \$\{d\.pctLabel\}%/, "savings-vs-market must still show its percentage");
 });
 
 test("every Deal-producing branch in top-deals.ts still populates refCents (kept for other consumers), and undervalued is gone", () => {

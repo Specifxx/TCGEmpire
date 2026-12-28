@@ -48,8 +48,8 @@ test("giveaway card: only while the giveaway is open; a new giveaway starts fres
   assert.deepEqual(parsePromptState("not json", G), freshPromptState(G));
 });
 
-test("the rating card stands down in a visit the giveaway card took, and the home page carries the banner", () => {
+test("the rating card stands down in a visit the giveaway card took, and the home page carries the sign", () => {
   assert.match(readFileSync("src/components/RateUsPrompt.tsx", "utf8"), /GIVEAWAY_PROMPT_SESSION_KEY/);
-  assert.match(readFileSync("src/app/page.tsx", "utf8"), /<GiveawayHomeBanner \/>/);
+  assert.match(readFileSync("src/components/home/CinematicHero.tsx", "utf8"), /<GiveawaySign \/>/);
   assert.match(readFileSync("src/app/layout.tsx", "utf8"), /<GiveawayPrompt \/>/);
 });

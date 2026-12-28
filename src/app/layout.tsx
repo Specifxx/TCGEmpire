@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import localFont from "next/font/local";
+import "@/components/home-ads.css";
 import "./globals.css";
 // The cart list's styles (components/cart): imported here, never from a component, so node tests can load them.
 import "@/components/cart/cart.css";
@@ -18,7 +19,6 @@ import { CHRISTMAS_FESTIVE_LAYER, SEASON_BOOT_SCRIPT } from "@/lib/season";
 import { F1_BOOT_SCRIPT } from "@/lib/fold-test-boot";
 import { TG1_BOOT_SCRIPT } from "@/lib/tcg-glow-boot";
 import { QV0_BOOT_SCRIPT } from "@/lib/qv-holdout-boot";
-import { HB1_BOOT_SCRIPT } from "@/lib/home-box-boot";
 import { CB1_BOOT_SCRIPT } from "@/lib/card-box-boot";
 import { BB1_BOOT_SCRIPT } from "@/lib/browse-box-boot";
 import { DFN1_BOOT_SCRIPT } from "@/lib/deal-finder-name-boot";
@@ -405,7 +405,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: TG1_BOOT_SCRIPT }} />
         {/* qv0, the quick view holdout (lib/qv-holdout-boot.ts, 29 Dec 2026 to 12 Jan 2027): data-qv0 on <html>. */}
         <script dangerouslySetInnerHTML={{ __html: QV0_BOOT_SCRIPT }} />
-        <script dangerouslySetInnerHTML={{ __html: HB1_BOOT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: CB1_BOOT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: BB1_BOOT_SCRIPT }} />
         {/* dfn1, the Deal Finder name A/B (lib/deal-finder-name-boot.ts, 19 Dec 2026 to 1 Jan 2027): data-dfn on <html>. */}

@@ -13,6 +13,6 @@ export const TG1_START = "2026-12-19T00:00:00Z";
 export const TG1_END = "2027-01-02T00:00:00Z";
 export type Tg1Arm = "off" | "glow";
 /** The OutboundLink surfaces that are rows of a price list (card table, sealed list, the quick views, the US row). */
-export const TG1_SURFACES: ReadonlySet<string> = new Set(["table", "table_pinned", "sealed_row", "sealed_pinned", "modal", "us_row"]);
+export const TG1_SURFACES: ReadonlySet<string> = new Set(["table", "table_pinned", "sealed_row", "sealed_pinned", "modal"]);
 
 export const TG1_BOOT_SCRIPT = `(function(){try{var n=Date.now();if(n<${Date.parse(TG1_START)}||n>=${Date.parse(TG1_END)})return;var v=localStorage.getItem("${TG1_KEY}");if(v!=="off"&&v!=="glow"){v=Math.random()<0.5?"off":"glow";localStorage.setItem("${TG1_KEY}",v);}document.documentElement.setAttribute("data-tg1",v);}catch(e){}})();`;

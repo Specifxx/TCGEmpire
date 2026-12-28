@@ -59,7 +59,6 @@ const classNamesOf = (src: string) =>
 // ─────────────────────────────────────────────────────────────────────────────
 
 const GRIDS: { file: string; anchor: string; what: string }[] = [
-  { file: "src/components/TodaysTopDeals.tsx", anchor: "items-stretch gap-4", what: "homepage Today's Top Deals (372px at 320)" },
   { file: "src/app/sets/page.tsx", anchor: "gap-3 sm:grid-cols-2 lg:grid-cols-3", what: "/sets released sets (334px at 320)" },
   { file: "src/components/FilterableArticles.tsx", anchor: "gap-2 sm:grid-cols-2 lg:grid-cols-3", what: "/blog and /guides 'Browse by topic' (322px at 320)" },
   { file: "src/components/PriceWatch.tsx", anchor: "gap-4 xl:grid-cols-3", what: "/movers panels (693px at every phone width)" },
