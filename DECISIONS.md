@@ -30880,6 +30880,18 @@ that enquiry acted on.
   which takes the cheapest row of any retailer, TCGplayer and eBay included: their terms do not let us pass their prices on.
 - One static file written at the build: no function, no database, noindex. A release is what changes it, so once a day.
 
+## 2026-12-28 · Three sites could not save a report, and nothing said so
+
+- **The fault.** TCG Prices, FabCompare and SWUCompare had no `REPORTS_GITHUB_TOKEN` in Vercel, so their wrong-price and feedback forms
+  answered 503 (checked live). Only store suggestions got through, by way of RiftCompare. The daily triage saw empty inboxes, which look like
+  no complaints. The key is one shared variable of the Vercel team, linked to each site's project; the three were never linked. They are
+  now, so one renewal reaches every site. It works from each site's next release.
+- **FabCompare and SWUCompare were on no list.** `SITE_REPOS` (writer and triage) did not name them, so even with the key they had nowhere to
+  file. They now file on this repo's `reports` branch, as TCG Prices does.
+- **The check.** The ops monitor asks Vercel every three hours which projects the key is linked to, never its value (`lib/ops/report-forms.ts`), and is
+  red for a site that has it neither that way nor as its own. A site in `SITE_REPOS` must be listed there or say why not (`tests/report-forms.test.ts`). CamCompare is not
+  checked: its project is in another Vercel team.
+
 ## 2026-12-28 · The AI-search audit reads a product page's own heading block
 
 `scripts/aeo-audit.ts` threw away every `<header>`, also one inside `<main>`. TCG Prices, SWU, FaB, YGO, Lorcana, Cyberpunk and Gundam product

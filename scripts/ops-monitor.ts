@@ -28,7 +28,7 @@
  *
  * Env:  DATABASE_URL (+DB_SOURCE_NAME) · NEON_API_KEY · EBAY_CLIENT_ID/SECRET ·
  *       STRIPE_SECRET_KEY · CRON_SECRET · GITHUB_TOKEN · RESEND_API_KEY (optional) ·
- *       VERCEL_API_TOKEN/TEAM_ID (reads the firewall settings) ·
+ *       VERCEL_API_TOKEN/TEAM_ID (reads the firewall settings and which sites hold the reports key) ·
  *       OWNER_ALERT_EMAIL (optional) · DRY_RUN=1 prints and sends nothing ·
  *       OPS_DIGEST=1 sends the weekly digest now · OPS_EMAIL=on lets any of the mail out.
  */

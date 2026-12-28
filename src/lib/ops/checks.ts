@@ -28,6 +28,7 @@ import { NeonApiError, endpointIdFromUrl, findProjectForEndpoint, projectUsage }
 import { COUNTRIES } from "../country";
 import { STORE_PLAN_LINK_SLA_HOURS, unlinkedTooLong } from "../store-plan";
 import { FIREWALL_WANTED, firewallDrift, readFirewall } from "./firewall";
+import { REPORTS_TOKEN_KEY, REPORT_FORM_PROJECTS, hasReportsToken, reportsTokenProjects, type ProjectEnv, type SharedEnv } from "./report-forms";
 import { CLOSED_SHOPS_RAW_URL, parseClosedShops } from "../closed-shops";
 import { AI_READS_RAW_URL, judgeReads, parseAiReads } from "../hq/ai-reads";
 
@@ -1589,6 +1590,62 @@ export async function firewallSettings(d: OpsDeps): Promise<CheckResult> {
 }
 
 /**
+ * Can every site save a visitor's report (./report-forms.ts; DECISIONS.md 2026-12-28)? Red names each site whose Vercel project has no
+ * reports token: its wrong-price and feedback forms answer 503. A project that cannot be read is amber, never a false red.
+ */
+export async function reportFormsCheck(d: OpsDeps): Promise<CheckResult> {
+  const id = "site:report-forms";
+  const area: OpsArea = "site";
+  const title = "Report forms can save (every site)";
+  const token = d.env.VERCEL_API_TOKEN;
+  if (!token) return unknown(d, id, area, title, "This job has no Vercel key, so the sites' settings were not read.");
+  const vercel = async <T,>(path: string): Promise<T> => {
+    const url = new URL(`https://api.vercel.com${path}`);
+    if (d.env.VERCEL_TEAM_ID) url.searchParams.set("teamId", d.env.VERCEL_TEAM_ID);
+    return retry(d, async () => {
+      const r = await d.fetch(url.toString(), { method: "GET", headers: { Authorization: `Bearer ${token}` } });
+      if (!r.ok) throw new Error(`Vercel answered HTTP ${r.status} on ${path.split("?")[0]}`);
+      return (await r.json()) as T;
+    });
+  };
+  // The team's shared variable, and the projects it is linked to. A project's own list never shows a shared one.
+  const shared = await vercel<{ data?: SharedEnv[] }>("/v1/env?limit=100");
+  if (!Array.isArray(shared.data)) return unknown(d, id, area, title, "Vercel's list of shared variables could not be read.");
+  const linked = reportsTokenProjects(shared.data);
+  const missing: string[] = [];
+  const unread: string[] = [];
+  const sites = Object.values(REPORT_FORM_PROJECTS);
+  await Promise.all(
+    sites.map(async ({ site, project }) => {
+      try {
+        const { id: projectId } = await vercel<{ id: string }>(`/v9/projects/${project}`);
+        if (linked.has(projectId)) return;
+        const own = await vercel<{ envs?: ProjectEnv[] }>(`/v9/projects/${project}/env`);
+        if (!Array.isArray(own.envs)) unread.push(site);
+        else if (!hasReportsToken(own.envs)) missing.push(site);
+      } catch {
+        unread.push(site);
+      }
+    }),
+  );
+  missing.sort();
+  unread.sort();
+  if (!missing.length && !unread.length) return result(d, { id, area, title, severity: "ok", summary: `All ${sites.length} sites hold the key their report and feedback forms save with.` });
+  const said = [
+    missing.length ? `Wrong-price reports and feedback cannot be saved on ${missing.join(", ")}: no ${REPORTS_TOKEN_KEY} in Vercel` : null,
+    unread.length ? `Not read: ${unread.join(", ")}` : null,
+  ].filter(Boolean);
+  return result(d, {
+    id,
+    area,
+    title,
+    severity: missing.length ? "crit" : "warn",
+    summary: `${said.join(". ")}.`,
+    action: 'Tell Claude: "the report forms check is flagged". It links the team\'s shared key to the site\'s Vercel project with a one-off job; the form works from that site\'s next release.',
+  });
+}
+
+/**
  * Can AI assistants open our pages (DECISIONS.md 2026-12-22 "How often AI assistants open our pages")? ai-reads.yml counts, once a
  * day, what each assistant and search engine asked every site for and what our own firewall refused. Red when a site turns away most of
  * what ChatGPT, Claude, Perplexity, Google or Bing asks for: people stop finding us there. A counter that has stopped is only amber, so
@@ -1712,6 +1769,7 @@ export async function runChecks(d: OpsDeps): Promise<CheckResult[]> {
   await add("site:store-votes", "site", "Store thumbs up / down (every site)", () => storeVotes(d));
   await add("site:pull-rates", "site", "Community pull rates", () => pullRates(d));
   await add("site:firewall", "site", "Firewall settings (Dex, MTG, TCG Prices)", () => firewallSettings(d));
+  await add("site:report-forms", "site", "Report forms can save (every site)", () => reportFormsCheck(d));
   await add("site:ai-readers", "site", "AI assistants can open our pages", () => aiReadersCheck(d));
   await add("data:closed-shops", "data", "Shops that take no orders (every card site)", () => closedShopsCheck(d));
   await add("discord:bot", "site", "Discord price bot", () => discordBot(d));
