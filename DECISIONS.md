@@ -30900,10 +30900,10 @@ that enquiry acted on.
 
 ## 2026-12-28 · The AI-search audit reads a product page's own heading block
 
-`scripts/aeo-audit.ts` threw away every `<header>`, also one inside `<main>`. TCG Prices, SWU, FaB, YGO, Lorcana, Cyberpunk and Gundam product
-pages keep the h1 and the dated price sentence there, so the audit said they had no answer line when they did.
+`scripts/aeo-audit.ts` threw away every `<header>`, also one inside `<main>`. TCG Prices, SWU, FaB, YGO, Lorcana, Cyberpunk, Gundam and CamCompare
+product pages keep the h1 and the dated price sentence there, so the audit said they had no answer line when they did.
 
 - With a `<main>`, only footer, nav and aside are dropped; without one, the `<header>` still goes, since it can only be the site's bar
   (`scripts/page-text.ts`, `tests/page-text.test.ts`).
-- Those seven sites' scores from before this fix do not compare with later ones: the change is the measurement. On the same day the old reader
-  gave TCG Prices 65 and Gundam 77, the new one 74 and 86; the other five moved only in the GEO score or not at all. The audit's summary says so.
+- Those eight sites' scores from before this fix do not compare with later ones: the change is the measurement. On the same day the old reader
+  gave TCG Prices 65, Gundam 77 and CamCompare 80, the new one 74, 86 and 89; the other five moved only in the GEO score or not at all. The audit's summary says so.
