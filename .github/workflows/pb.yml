@@ -8,7 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: ["riftcompare.com", "riftcompare.com/", "www.camcompare.app", "www.camcompare.app/", "opcompare.app"]
+        group: ["opcompare.app", "scentcompare.app"]
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: oneoff }
