@@ -1,6 +1,6 @@
 {
   "origin": "https://brickcompare.app",
-  "at": "2026-12-28T11:45:57.626Z",
+  "at": "2026-12-28T13:07:11.355Z",
   "home": {
     "status": 200,
     "final": "https://brickcompare.app/",
@@ -31,7 +31,7 @@
     "status": 200,
     "type": "text/plain; charset=utf-8",
     "kb": 11,
-    "links": 94
+    "links": 93
   },
   "llmsFull": 308,
   "alias": {
@@ -49,12 +49,12 @@
     "vsPages": 86
   },
   "sitemap": {
-    "urls": 3084,
+    "urls": 3083,
     "files": 1,
     "status": {},
     "groups": {
-      "/*/set": 2325,
-      "/set": 492,
+      "/*/set": 2326,
+      "/set": 490,
       "/*/themes": 145,
       "/themes": 34,
       "/*/years": 32,
@@ -83,18 +83,18 @@
       "url": "https://brickcompare.app/",
       "final": "https://brickcompare.app/",
       "title": "BrickCompare: compare LEGO set prices in the US",
-      "description": "Today's lowest prices for sealed LEGO sets at 33 stores in the US, LEGO sets retiring soon, the biggest discounts under RRP, price history and your collection's value.",
+      "description": "Today's lowest prices for sealed LEGO sets at 34 stores in the US, LEGO sets retiring soon, the biggest discounts under RRP, price history and your collection's value.",
       "canonical": "https://brickcompare.app",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Find the cheapest LEGO sets in the US",
-      "kb": 373,
-      "mainStartsAtKb": 12,
-      "textChars": 13900,
+      "kb": 378,
+      "mainStartsAtKb": 15,
+      "textChars": 14183,
       "priceInHtml": true,
       "answer": " Cheapest LEGO Pikachu and Poké Ball (72152) in the US on December 27, 2026: US$159.99 at LEGO.com, 20% under RRP.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "ContactPoint",
@@ -105,11 +105,11 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 0,
-        "tagged": 0,
+        "total": 3,
+        "tagged": 3,
         "ebay": [
-          0,
-          0
+          3,
+          3
         ],
         "tcgplayer": [
           0,
@@ -136,18 +136,18 @@
     {
       "url": "https://brickcompare.app/au/set/10281-bonsai-tree",
       "final": "https://brickcompare.app/au/set/10281-bonsai-tree",
-      "title": "LEGO 10281 Bonsai Tree price: from A$85.00 at 4 stores (AU)",
-      "description": "Compare Botanicals 10281 Bonsai Tree prices across Australia stores. Cheapest in-stock price today A$85.00, RRP A$99.99, 878 pieces, 2021. Price history and alerts.",
+      "title": "LEGO 10281 Bonsai Tree price: from A$99.99 at 3 stores (AU)",
+      "description": "Compare Botanicals 10281 Bonsai Tree prices across Australia stores. Cheapest in-stock price today A$99.99, RRP A$99.99, 878 pieces, 2021. Price history and alerts.",
       "canonical": "https://brickcompare.app/au/set/10281-bonsai-tree",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "LEGO Botanicals 10281 Bonsai Tree",
-      "kb": 92,
-      "mainStartsAtKb": 12,
-      "textChars": 3449,
+      "kb": 94,
+      "mainStartsAtKb": 14,
+      "textChars": 3558,
       "priceInHtml": true,
-      "answer": " BrickCompare checked 5 stores A$85.00 at Toys R Us 15 % under RRP Ad Check on eBay Check on Amazon See all 5 store prices ↓ Set number 10281 Theme Botanicals Released 2021 Pieces 878 Minifigures — RRP ( AU ) A$99.99 Per",
+      "answer": " BrickCompare checked 4 stores A$99.99 at Discount Toy Co Ad Check on eBay Check on Amazon See all 4 store prices ↓ Set number 10281 Theme Botanicals Released 2021 Pieces 878 Minifigures — RRP ( AU ) A$99.99 Per 100 piec",
       "answerAge": 1,
       "ldTypes": [
         "Product",
@@ -163,19 +163,19 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 4,
-        "tagged": 4,
+        "total": 7,
+        "tagged": 7,
         "ebay": [
-          2,
-          2
+          4,
+          4
         ],
         "tcgplayer": [
           0,
           0
         ],
         "amazon": [
-          2,
-          2
+          3,
+          3
         ],
         "untaggedSample": []
       },
@@ -192,20 +192,20 @@
       }
     },
     {
-      "url": "https://brickcompare.app/uk/set/21066-new-york-city-the-big-apple",
-      "final": "https://brickcompare.app/uk/set/21066-new-york-city-the-big-apple",
-      "title": "LEGO 21066 New York City – The Big Apple price: from £120.00 at 5 stores (UK)",
-      "description": "Compare Architecture 21066 New York City – The Big Apple prices across United Kingdom stores. Cheapest in-stock price today £120.00, RRP £129.99, 1,465 pieces, 2026. Price history and alerts.",
-      "canonical": "https://brickcompare.app/uk/set/21066-new-york-city-the-big-apple",
+      "url": "https://brickcompare.app/uk/set/21268-the-baby-pig-house",
+      "final": "https://brickcompare.app/uk/set/21268-the-baby-pig-house",
+      "title": "LEGO 21268 The Baby Pig House price: from £17.50 at 2 stores (UK)",
+      "description": "Compare Minecraft 21268 The Baby Pig House prices across United Kingdom stores. Cheapest in-stock price today £17.50, 238 pieces, 2025. Price history and alerts.",
+      "canonical": "https://brickcompare.app/uk/set/21268-the-baby-pig-house",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "LEGO Architecture 21066 New York City – The Big Apple",
-      "kb": 99,
-      "mainStartsAtKb": 12,
-      "textChars": 3768,
+      "h1Text": "LEGO Minecraft 21268 The Baby Pig House",
+      "kb": 95,
+      "mainStartsAtKb": 14,
+      "textChars": 3661,
       "priceInHtml": true,
-      "answer": " BrickCompare checked 9 stores £120.00 at Starlings 8 % under RRP Ad Check on eBay Check on Amazon See all 9 store prices ↓ Set number 21066 Theme Architecture Released 2026 Pieces 1,465 Minifigures 1 RRP ( UK ) £129.99 ",
+      "answer": " BrickCompare checked 4 stores £17.50 at Brick Shack Ad Check on eBay Check on Amazon See all 4 store prices ↓ Set number 21268 Theme Minecraft Released 2025 Pieces 238 Minifigures 2 RRP ( UK ) — Per 100 pieces £7.35 Ret",
       "answerAge": 2,
       "ldTypes": [
         "Product",
@@ -221,19 +221,19 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 4,
-        "tagged": 4,
+        "total": 7,
+        "tagged": 7,
         "ebay": [
-          2,
-          2
+          4,
+          4
         ],
         "tcgplayer": [
           0,
           0
         ],
         "amazon": [
-          2,
-          2
+          3,
+          3
         ],
         "untaggedSample": []
       },
@@ -250,20 +250,20 @@
       }
     },
     {
-      "url": "https://brickcompare.app/ca/set/75637-buggy-the-clown-s-circus-tent",
-      "final": "https://brickcompare.app/ca/set/75637-buggy-the-clown-s-circus-tent",
-      "title": "LEGO 75637 Buggy the Clown's Circus Tent price: from C$64.99 at 3 stores (CA)",
-      "description": "Compare One Piece 75637 Buggy the Clown's Circus Tent prices across Canada stores. Cheapest in-stock price today C$64.99, RRP C$64.99, 572 pieces, 2025, retiring soon. Price history and alerts.",
-      "canonical": "https://brickcompare.app/ca/set/75637-buggy-the-clown-s-circus-tent",
+      "url": "https://brickcompare.app/ca/set/75638-battle-at-arlong-park",
+      "final": "https://brickcompare.app/ca/set/75638-battle-at-arlong-park",
+      "title": "LEGO 75638 Battle at Arlong Park price: from C$99.95 at 2 stores (CA)",
+      "description": "Compare One Piece 75638 Battle at Arlong Park prices across Canada stores. Cheapest in-stock price today C$99.95, 923 pieces, 2025. Price history and alerts.",
+      "canonical": "https://brickcompare.app/ca/set/75638-battle-at-arlong-park",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "LEGO One Piece 75637 Buggy the Clown's Circus Tent",
-      "kb": 97,
-      "mainStartsAtKb": 12,
-      "textChars": 3814,
+      "h1Text": "LEGO One Piece 75638 Battle at Arlong Park",
+      "kb": 98,
+      "mainStartsAtKb": 15,
+      "textChars": 3888,
       "priceInHtml": true,
-      "answer": " BrickCompare checked 5 stores C$64.99 at Card Caster Retiring soon Ad Check on eBay Check on Amazon See all 5 store prices ↓ Set number 75637 Theme One Piece Released 2025 Pieces 572 Minifigures 4 RRP ( CA ) C$64.99 Per",
+      "answer": " BrickCompare checked 3 stores C$99.95 at Nabema Collectibles Ad Check on eBay Check on Amazon See all 3 store prices ↓ Set number 75638 Theme One Piece Released 2025 Pieces 923 Minifigures 5 RRP ( CA ) — Per 100 pieces ",
       "answerAge": 1,
       "ldTypes": [
         "Product",
@@ -279,19 +279,19 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 4,
-        "tagged": 4,
+        "total": 7,
+        "tagged": 7,
         "ebay": [
-          2,
-          2
+          4,
+          4
         ],
         "tcgplayer": [
           0,
           0
         ],
         "amazon": [
-          2,
-          2
+          3,
+          3
         ],
         "untaggedSample": []
       },
@@ -317,9 +317,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "LEGO Botanicals 10280 Flower Bouquet",
-      "kb": 93,
-      "mainStartsAtKb": 12,
-      "textChars": 3567,
+      "kb": 97,
+      "mainStartsAtKb": 14,
+      "textChars": 3767,
       "priceInHtml": true,
       "answer": " BrickCompare checked 7 stores US$54.99 at Dx Games & More Ad Check on eBay Check on Amazon See all 7 store prices ↓ Set number 10280 Theme Botanicals Released 2021 Pieces 756 Minifigures — RRP ( US ) — Per 100 pieces US",
       "answerAge": 1,
@@ -337,19 +337,19 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 4,
-        "tagged": 4,
+        "total": 7,
+        "tagged": 7,
         "ebay": [
-          2,
-          2
+          4,
+          4
         ],
         "tcgplayer": [
           0,
           0
         ],
         "amazon": [
-          2,
-          2
+          3,
+          3
         ],
         "untaggedSample": []
       },
@@ -366,20 +366,20 @@
       }
     },
     {
-      "url": "https://brickcompare.app/set/40812-snowman-ornaments",
-      "final": "https://brickcompare.app/set/40812-snowman-ornaments",
-      "title": "LEGO 40812 Snowman Ornaments price: from US$12.99 at 2 stores (US)",
-      "description": "Compare Seasonal 40812 Snowman Ornaments prices across United States stores. Cheapest in-stock price today US$12.99, 168 pieces, 2025. Price history and alerts.",
-      "canonical": "https://brickcompare.app/set/40812-snowman-ornaments",
+      "url": "https://brickcompare.app/set/40808-easter-bunny-and-chick-egg-hunt",
+      "final": "https://brickcompare.app/set/40808-easter-bunny-and-chick-egg-hunt",
+      "title": "LEGO 40808 Easter Bunny and Chick Egg Hunt price: from US$12.99 at 2 stores (US)",
+      "description": "Compare Seasonal 40808 Easter Bunny and Chick Egg Hunt prices across United States stores. Cheapest in-stock price today US$12.99, 140 pieces, 2025. Price history and alerts.",
+      "canonical": "https://brickcompare.app/set/40808-easter-bunny-and-chick-egg-hunt",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "LEGO Seasonal 40812 Snowman Ornaments",
-      "kb": 89,
-      "mainStartsAtKb": 12,
-      "textChars": 3407,
+      "h1Text": "LEGO Seasonal 40808 Easter Bunny and Chick Egg Hunt",
+      "kb": 93,
+      "mainStartsAtKb": 15,
+      "textChars": 3611,
       "priceInHtml": true,
-      "answer": " BrickCompare checked 4 stores US$12.99 at Kollect Korner Ad Check on eBay Check on Amazon See all 4 store prices ↓ Set number 40812 Theme Seasonal Released 2025 Pieces 168 Minifigures — RRP ( US ) — Per 100 pieces US$7.",
+      "answer": " BrickCompare checked 3 stores US$12.99 at Josh's Cards Ad Check on eBay Check on Amazon See all 3 store prices ↓ Set number 40808 Theme Seasonal Released 2025 Pieces 140 Minifigures — RRP ( US ) — Per 100 pieces US$9.28",
       "answerAge": 1,
       "ldTypes": [
         "Product",
@@ -395,19 +395,19 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 4,
-        "tagged": 4,
+        "total": 7,
+        "tagged": 7,
         "ebay": [
-          2,
-          2
+          4,
+          4
         ],
         "tcgplayer": [
           0,
           0
         ],
         "amazon": [
-          2,
-          2
+          3,
+          3
         ],
         "untaggedSample": []
       },
@@ -424,20 +424,20 @@
       }
     },
     {
-      "url": "https://brickcompare.app/set/75325-the-mandalorian-s-n-1-starfighter",
-      "final": "https://brickcompare.app/set/75325-the-mandalorian-s-n-1-starfighter",
-      "title": "LEGO 75325 The Mandalorian's N-1 Starfighter price: from US$59.99 at 2 stores (US)",
-      "description": "Compare Star Wars 75325 The Mandalorian's N-1 Starfighter prices across United States stores. Cheapest in-stock price today US$59.99, 412 pieces, 2022. Price history and alerts.",
-      "canonical": "https://brickcompare.app/set/75325-the-mandalorian-s-n-1-starfighter",
+      "url": "https://brickcompare.app/set/75254-at-st-raider",
+      "final": "https://brickcompare.app/set/75254-at-st-raider",
+      "title": "LEGO 75254 AT-ST Raider price: from US$69.99 at 2 stores (US)",
+      "description": "Compare Star Wars 75254 AT-ST Raider prices across United States stores. Cheapest in-stock price today US$69.99, 540 pieces, 2019. Price history and alerts.",
+      "canonical": "https://brickcompare.app/set/75254-at-st-raider",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "LEGO Star Wars 75325 The Mandalorian's N-1 Starfighter",
-      "kb": 92,
-      "mainStartsAtKb": 11,
-      "textChars": 3826,
+      "h1Text": "LEGO Star Wars 75254 AT-ST Raider",
+      "kb": 95,
+      "mainStartsAtKb": 14,
+      "textChars": 3871,
       "priceInHtml": true,
-      "answer": "Taylor's Cheapest US$59.99 In stock 2026-12-26 link Cosmic Destroyer’s Collectibles US$59.99 In stock 2026-12-27 link Atlantis Games & Comics US$59.99 Out of stock 2026-12-27 link Red Raccoon Games US$59.99 Out of stock ",
+      "answer": "Taylor's Cheapest US$69.99 In stock 2026-12-27 link Toynk Toys US$79.99 In stock 2026-12-28 link USA Gundam Store US$49.99 Out of stock 2026-12-28 link ≈ US$68.24 is our estimate, 2.5% under the lowest of 2 in-stock stor",
       "answerAge": 2,
       "ldTypes": [
         "Product",
@@ -453,19 +453,19 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 4,
-        "tagged": 4,
+        "total": 7,
+        "tagged": 7,
         "ebay": [
-          2,
-          2
+          4,
+          4
         ],
         "tcgplayer": [
           0,
           0
         ],
         "amazon": [
-          2,
-          2
+          3,
+          3
         ],
         "untaggedSample": []
       },
@@ -491,9 +491,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "LEGO themes in Australia",
-      "kb": 234,
-      "mainStartsAtKb": 12,
-      "textChars": 3355,
+      "kb": 236,
+      "mainStartsAtKb": 14,
+      "textChars": 3354,
       "priceInHtml": false,
       "answer": null,
       "answerAge": null,
@@ -540,22 +540,22 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "LEGO Harry Potter sets in the UK",
-      "kb": 349,
-      "mainStartsAtKb": 12,
-      "textChars": 11646,
+      "kb": 358,
+      "mainStartsAtKb": 14,
+      "textChars": 12736,
       "priceInHtml": true,
-      "answer": " Biggest discount in the UK on 27 December 2026: 76470 Enchanted Flying Ford Anglia, £41.99 at LEGO.com, 40% under RRP.",
+      "answer": " Biggest discount in the UK on 28 December 2026: 76470 Enchanted Flying Ford Anglia, £41.99 at LEGO.com, 40% under RRP.",
       "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 0,
-        "tagged": 0,
+        "total": 1,
+        "tagged": 1,
         "ebay": [
-          0,
-          0
+          1,
+          1
         ],
         "tcgplayer": [
           0,
@@ -589,22 +589,22 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "LEGO Other sets in Canada",
-      "kb": 139,
-      "mainStartsAtKb": 12,
-      "textChars": 3339,
+      "kb": 143,
+      "mainStartsAtKb": 14,
+      "textChars": 3591,
       "priceInHtml": true,
-      "answer": " Biggest discount in Canada on December 27, 2026: 40814 Baby Elephant in the Sky, C$31.99 at LEGO.com, 20% under RRP.",
+      "answer": " Biggest discount in Canada on December 28, 2026: 40814 Baby Elephant in the Sky, C$31.99 at LEGO.com, 20% under RRP.",
       "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 0,
-        "tagged": 0,
+        "total": 1,
+        "tagged": 1,
         "ebay": [
-          0,
-          0
+          1,
+          1
         ],
         "tcgplayer": [
           0,
@@ -638,9 +638,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "LEGO themes in the US",
-      "kb": 176,
-      "mainStartsAtKb": 12,
-      "textChars": 2229,
+      "kb": 179,
+      "mainStartsAtKb": 14,
+      "textChars": 2231,
       "priceInHtml": false,
       "answer": null,
       "answerAge": null,
@@ -687,22 +687,22 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "LEGO Minecraft sets in the US",
-      "kb": 288,
-      "mainStartsAtKb": 11,
-      "textChars": 9220,
+      "kb": 290,
+      "mainStartsAtKb": 14,
+      "textChars": 9729,
       "priceInHtml": true,
-      "answer": " Biggest discount in the US on December 27, 2026: 21266 The Nether Lava Battle, US$5.99 at LEGO.com, 40% under RRP.",
+      "answer": " Biggest discount in the US on December 28, 2026: 21266 The Nether Lava Battle, US$5.99 at LEGO.com, 40% under RRP.",
       "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 0,
-        "tagged": 0,
+        "total": 1,
+        "tagged": 1,
         "ebay": [
-          0,
-          0
+          1,
+          1
         ],
         "tcgplayer": [
           0,
@@ -736,22 +736,22 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "LEGO Classic sets in the US",
-      "kb": 117,
-      "mainStartsAtKb": 11,
-      "textChars": 2512,
+      "kb": 120,
+      "mainStartsAtKb": 14,
+      "textChars": 2684,
       "priceInHtml": true,
       "answer": " Biggest discount in the US on December 27, 2026: 11041 Creative Dinosaurs, US$27.99 at LEGO.com, 20% under RRP.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 0,
-        "tagged": 0,
+        "total": 1,
+        "tagged": 1,
         "ebay": [
-          0,
-          0
+          1,
+          1
         ],
         "tcgplayer": [
           0,
@@ -785,22 +785,22 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "LEGO sets from 2026 in Australia",
-      "kb": 876,
-      "mainStartsAtKb": 12,
-      "textChars": 32288,
+      "kb": 899,
+      "mainStartsAtKb": 14,
+      "textChars": 35555,
       "priceInHtml": true,
-      "answer": " Biggest discount in Australia on 27 December 2026: 43018 Lionel Messi – Celebration, A$179.99 at Hobbyco, 40% under RRP.",
+      "answer": " Biggest discount in Australia on 28 December 2026: 43018 Lionel Messi – Celebration, A$179.99 at Hobbyco, 40% under RRP.",
       "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 0,
-        "tagged": 0,
+        "total": 2,
+        "tagged": 2,
         "ebay": [
-          0,
-          0
+          2,
+          2
         ],
         "tcgplayer": [
           0,
@@ -834,22 +834,22 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "LEGO sets from 2024 in the UK",
-      "kb": 826,
-      "mainStartsAtKb": 12,
-      "textChars": 26684,
+      "kb": 850,
+      "mainStartsAtKb": 14,
+      "textChars": 29950,
       "priceInHtml": true,
-      "answer": " Biggest discount in the UK on 27 December 2026: 40743 Christmas Table Decoration, £19.99 at LEGO.com, 50% under RRP.",
+      "answer": " Biggest discount in the UK on 28 December 2026: 40743 Christmas Table Decoration, £19.99 at LEGO.com, 50% under RRP.",
       "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 0,
-        "tagged": 0,
+        "total": 2,
+        "tagged": 2,
         "ebay": [
-          0,
-          0
+          2,
+          2
         ],
         "tcgplayer": [
           0,
@@ -883,22 +883,22 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "LEGO sets from 2022 in Canada",
-      "kb": 317,
-      "mainStartsAtKb": 12,
-      "textChars": 9740,
+      "kb": 327,
+      "mainStartsAtKb": 14,
+      "textChars": 10933,
       "priceInHtml": true,
-      "answer": " Cheapest in stock in Canada on December 27, 2026: 30503 Build Your Own Animals - Make It Yours, C$6.99 at A & C Games.",
+      "answer": " Cheapest in stock in Canada on December 28, 2026: 30503 Build Your Own Animals - Make It Yours, C$6.99 at A & C Games.",
       "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 0,
-        "tagged": 0,
+        "total": 2,
+        "tagged": 2,
         "ebay": [
-          0,
-          0
+          2,
+          2
         ],
         "tcgplayer": [
           0,
@@ -932,22 +932,22 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "LEGO sets under A$25 in Australia",
-      "kb": 480,
-      "mainStartsAtKb": 12,
-      "textChars": 15262,
+      "kb": 495,
+      "mainStartsAtKb": 15,
+      "textChars": 17097,
       "priceInHtml": true,
       "answer": " Biggest discount in Australia on 28 December 2026: 77251 McLaren F1 Team MCL38 Race Car, A$23.99 at LEGO.com, 40% under RRP.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 0,
-        "tagged": 0,
+        "total": 2,
+        "tagged": 2,
         "ebay": [
-          0,
-          0
+          2,
+          2
         ],
         "tcgplayer": [
           0,
@@ -975,28 +975,28 @@
       "url": "https://brickcompare.app/uk/price/25-to-50",
       "final": "https://brickcompare.app/uk/price/25-to-50",
       "title": "LEGO sets £25 to £50 in the UK: today's lowest prices",
-      "description": "366 sealed LEGO sets you can buy for £25 to £50 in the UK today, biggest discounts first.",
+      "description": "364 sealed LEGO sets you can buy for £25 to £50 in the UK today, biggest discounts first.",
       "canonical": "https://brickcompare.app/uk/price/25-to-50",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "LEGO sets £25 to £50 in the UK",
-      "kb": 842,
-      "mainStartsAtKb": 12,
-      "textChars": 27414,
+      "kb": 864,
+      "mainStartsAtKb": 15,
+      "textChars": 30551,
       "priceInHtml": true,
       "answer": " Biggest discount in the UK on 27 December 2026: 10461 Grandpa Pig's Garden and Greenhouse, £37.49 at LEGO.com, 50% under RRP.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 0,
-        "tagged": 0,
+        "total": 2,
+        "tagged": 2,
         "ebay": [
-          0,
-          0
+          2,
+          2
         ],
         "tcgplayer": [
           0,
@@ -1024,28 +1024,28 @@
       "url": "https://brickcompare.app/ca/price/50-to-100",
       "final": "https://brickcompare.app/ca/price/50-to-100",
       "title": "LEGO sets C$50 to C$100 in Canada: today's lowest prices",
-      "description": "313 sealed LEGO sets you can buy for C$50 to C$100 in Canada today, biggest discounts first.",
+      "description": "311 sealed LEGO sets you can buy for C$50 to C$100 in Canada today, biggest discounts first.",
       "canonical": "https://brickcompare.app/ca/price/50-to-100",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "LEGO sets C$50 to C$100 in Canada",
-      "kb": 839,
-      "mainStartsAtKb": 12,
-      "textChars": 28376,
+      "kb": 863,
+      "mainStartsAtKb": 15,
+      "textChars": 31589,
       "priceInHtml": true,
-      "answer": " Biggest discount in Canada on December 27, 2026: 10345 Flower Arrangement, C$83.99 at LEGO.com, 40% under RRP.",
+      "answer": " Biggest discount in Canada on December 28, 2026: 10345 Flower Arrangement, C$83.99 at LEGO.com, 40% under RRP.",
       "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 0,
-        "tagged": 0,
+        "total": 2,
+        "tagged": 2,
         "ebay": [
-          0,
-          0
+          2,
+          2
         ],
         "tcgplayer": [
           0,
@@ -1079,22 +1079,22 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "LEGO sets from 2026 in the US",
-      "kb": 838,
-      "mainStartsAtKb": 12,
-      "textChars": 30724,
+      "kb": 862,
+      "mainStartsAtKb": 14,
+      "textChars": 33985,
       "priceInHtml": true,
-      "answer": "(price and date near the top, not in one sentence) December 27, 2026",
+      "answer": "(price and date near the top, not in one sentence) December 28, 2026",
       "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 0,
-        "tagged": 0,
+        "total": 2,
+        "tagged": 2,
         "ebay": [
-          0,
-          0
+          2,
+          2
         ],
         "tcgplayer": [
           0,
@@ -1128,22 +1128,22 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "LEGO sets from 2024 in the US",
-      "kb": 813,
-      "mainStartsAtKb": 12,
-      "textChars": 27582,
+      "kb": 836,
+      "mainStartsAtKb": 14,
+      "textChars": 30814,
       "priceInHtml": true,
-      "answer": " Biggest discount in the US on December 27, 2026: 40749 Joy, Sadness & Anxiety, US$17.49 at LEGO.com, 30% under RRP.",
+      "answer": " Biggest discount in the US on December 28, 2026: 40749 Joy, Sadness & Anxiety, US$17.49 at LEGO.com, 30% under RRP.",
       "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 0,
-        "tagged": 0,
+        "total": 2,
+        "tagged": 2,
         "ebay": [
-          0,
-          0
+          2,
+          2
         ],
         "tcgplayer": [
           0,
@@ -1177,22 +1177,22 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "LEGO sets from 2022 in the US",
-      "kb": 431,
-      "mainStartsAtKb": 12,
-      "textChars": 13822,
+      "kb": 445,
+      "mainStartsAtKb": 14,
+      "textChars": 15542,
       "priceInHtml": true,
-      "answer": " Biggest discount in the US on December 26, 2026: 40524 Sunflowers, US$12.99 at O.P.",
+      "answer": " Biggest discount in the US on December 27, 2026: 40524 Sunflowers, US$12.99 at O.P.",
       "answerAge": 2,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 0,
-        "tagged": 0,
+        "total": 2,
+        "tagged": 2,
         "ebay": [
-          0,
-          0
+          2,
+          2
         ],
         "tcgplayer": [
           0,
@@ -1220,28 +1220,28 @@
       "url": "https://brickcompare.app/price/under-25",
       "final": "https://brickcompare.app/price/under-25",
       "title": "LEGO sets under US$25 in the US: today's lowest prices",
-      "description": "305 sealed LEGO sets you can buy for under US$25 in the US today, biggest discounts first.",
+      "description": "301 sealed LEGO sets you can buy for under US$25 in the US today, biggest discounts first.",
       "canonical": "https://brickcompare.app/price/under-25",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "LEGO sets under US$25 in the US",
-      "kb": 814,
-      "mainStartsAtKb": 12,
-      "textChars": 26341,
+      "kb": 837,
+      "mainStartsAtKb": 15,
+      "textChars": 29511,
       "priceInHtml": true,
       "answer": " Biggest discount in the US on December 27, 2026: 40884 Drift & Raven Figures, US$12.49 at LEGO.com, 50% under RRP.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 0,
-        "tagged": 0,
+        "total": 2,
+        "tagged": 2,
         "ebay": [
-          0,
-          0
+          2,
+          2
         ],
         "tcgplayer": [
           0,
@@ -1269,28 +1269,28 @@
       "url": "https://brickcompare.app/price/25-to-50",
       "final": "https://brickcompare.app/price/25-to-50",
       "title": "LEGO sets US$25 to US$50 in the US: today's lowest prices",
-      "description": "295 sealed LEGO sets you can buy for US$25 to US$50 in the US today, biggest discounts first.",
+      "description": "296 sealed LEGO sets you can buy for US$25 to US$50 in the US today, biggest discounts first.",
       "canonical": "https://brickcompare.app/price/25-to-50",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "LEGO sets US$25 to US$50 in the US",
-      "kb": 820,
-      "mainStartsAtKb": 12,
-      "textChars": 28872,
+      "kb": 846,
+      "mainStartsAtKb": 15,
+      "textChars": 32092,
       "priceInHtml": true,
-      "answer": " Biggest discount in the US on December 27, 2026: 10353 Williams Racing FW14B & Nigel Mansell, US$39.99 at LEGO.com, 50% under RRP.",
+      "answer": " Biggest discount in the US on December 28, 2026: 10353 Williams Racing FW14B & Nigel Mansell, US$39.99 at LEGO.com, 50% under RRP.",
       "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 0,
-        "tagged": 0,
+        "total": 2,
+        "tagged": 2,
         "ebay": [
-          0,
-          0
+          2,
+          2
         ],
         "tcgplayer": [
           0,
@@ -1324,22 +1324,22 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "LEGO sets US$50 to US$100 in the US",
-      "kb": 787,
-      "mainStartsAtKb": 12,
-      "textChars": 27766,
+      "kb": 809,
+      "mainStartsAtKb": 15,
+      "textChars": 30774,
       "priceInHtml": true,
-      "answer": " Biggest discount in the US on December 27, 2026: 10345 Flower Arrangement, US$65.99 at LEGO.com, 40% under RRP.",
+      "answer": " Biggest discount in the US on December 28, 2026: 10345 Flower Arrangement, US$65.99 at LEGO.com, 40% under RRP.",
       "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 0,
-        "tagged": 0,
+        "total": 2,
+        "tagged": 2,
         "ebay": [
-          0,
-          0
+          2,
+          2
         ],
         "tcgplayer": [
           0,
@@ -1386,8 +1386,8 @@
     "no open data (/prices.json or Dataset schema)"
   ],
   "agentLinks": {
-    "total": 24,
-    "tagged": 24,
+    "total": 73,
+    "tagged": 73,
     "pct": 100
   }
 }

@@ -1,6 +1,6 @@
 {
   "origin": "https://ygocompare.com",
-  "at": "2026-12-28T11:45:11.499Z",
+  "at": "2026-12-28T13:06:26.734Z",
   "home": {
     "status": 200,
     "final": "https://ygocompare.com/",
@@ -88,7 +88,7 @@
       "textChars": 8618,
       "priceInHtml": true,
       "answer": "Glorious Victors Booster Box [1st Edition] in US stores , checked by YGO Compare on 28 December 2026 : $40.00 at Skybox Collectibles .",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -145,7 +145,7 @@
       "textChars": 1990,
       "priceInHtml": true,
       "answer": " Share Checked by YGO Compare on 28 December 2026 : C$89.95 at Shopverse in Canada.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -200,7 +200,7 @@
       "textChars": 2444,
       "priceInHtml": true,
       "answer": " Share Checked by YGO Compare on 28 December 2026 : $9.99 at Paragon City Games is the cheapest in-stock price in US stores for Brothers of Legend Blister Pack [1st Edition].",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -255,7 +255,7 @@
       "textChars": 2465,
       "priceInHtml": true,
       "answer": " Share Checked by YGO Compare on 28 December 2026 : $160.69 on TCGplayer.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -310,7 +310,7 @@
       "textChars": 26387,
       "priceInHtml": true,
       "answer": "Cheapest in US stores , checked by YGO Compare on 28 December 2026 : Booster Box [1st Edition] $40.00 at Skybox Collectibles , Booster Pack [1st Edition] $2.99 at Cash Cards Unlimited .",
-      "answerAge": 24,
+      "answerAge": 25,
       "ldTypes": [
         "ItemList",
         "ListItem"
@@ -362,7 +362,7 @@
       "textChars": 2282,
       "priceInHtml": true,
       "answer": " Share Cheapest prices in US stores , checked by YGO Compare on 28 December 2026 : Mini Box [1st Edition] $39.95 at Realgoodeal , Pack [1st Edition] $8.99 at Collectors Emporium NY .",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "ItemList",
         "ListItem",
@@ -415,7 +415,7 @@
       "textChars": 1677,
       "priceInHtml": true,
       "answer": "Star Pack - Battle Royal prices in US stores , checked by YGO Compare on 28 December 2026 : Booster Pack $0.99 at Galaxy Games LLC .",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "ItemList",
         "ListItem",
@@ -468,7 +468,7 @@
       "textChars": 2753,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 7 Dec 2026",
-      "answerAge": 21,
+      "answerAge": 22,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -517,7 +517,7 @@
       "textChars": 4543,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 27 November 2026",
-      "answerAge": 31,
+      "answerAge": 32,
       "ldTypes": [
         "Article",
         "Organization",
@@ -633,7 +633,7 @@
       "textChars": 7853,
       "priceInHtml": true,
       "answer": "Glorious Victors Booster Box [1st Edition] in US stores , checked by YGO Compare on 28 December 2026 : $40.00 at Skybox Collectibles .",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -682,7 +682,7 @@
       "textChars": 35943,
       "priceInHtml": true,
       "answer": "Glorious Victors Booster Pack [1st Edition] in US stores , checked by YGO Compare on 28 December 2026 : $2.99 at Cash Cards Unlimited .",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -735,7 +735,7 @@
       "textChars": 10118,
       "priceInHtml": true,
       "answer": "25th Anniversary Tin: Dueling Heroes in US stores , checked by YGO Compare on 28 December 2026 : $13.95 at Over the Brick .",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -788,7 +788,7 @@
       "textChars": 1928,
       "priceInHtml": true,
       "answer": "Immortal Phoenix pre-orders in US stores , checked by YGO Compare on 28 December 2026 : Booster Box [1st Edition] $60.00 at Skybox Collectibles .",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -841,7 +841,7 @@
       "textChars": 2569,
       "priceInHtml": true,
       "answer": " Cheapest pre-orders in US stores , checked by YGO Compare on 28 December 2026 : Structure Deck: HERO Force (All Foil Edition) Deck $12.49 at Holo Horse Games LLC .",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -897,7 +897,7 @@
       "textChars": 3585,
       "priceInHtml": true,
       "answer": "Glorious Victors prices in US stores , checked by YGO Compare on 28 December 2026 : Booster Box [1st Edition] $40.00 at Skybox Collectibles , Booster Pack [1st Edition] $2.99 at Cash Cards Unlimited .",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -953,7 +953,7 @@
       "textChars": 6893,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 28 December 2026",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -1104,7 +1104,7 @@
       "textChars": 8618,
       "priceInHtml": true,
       "answer": "Glorious Victors Booster Box [1st Edition] in US stores , checked by YGO Compare on 28 December 2026 : $40.00 at Skybox Collectibles .",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -1161,7 +1161,7 @@
       "textChars": 12802,
       "priceInHtml": true,
       "answer": " Share Biggest riser this week , checked by YGO Compare on 28 December 2026 : Metal Raiders Booster Pack - Worldwide English [Unlimited Edition], up 74.3% to US$10.46 ; biggest faller, Lord of the Tachyon Galaxy Booster ",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],

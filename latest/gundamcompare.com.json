@@ -1,6 +1,6 @@
 {
   "origin": "https://gundamcompare.com",
-  "at": "2026-12-28T11:44:52.294Z",
+  "at": "2026-12-28T13:06:09.919Z",
   "home": {
     "status": 200,
     "final": "https://gundamcompare.com/",
@@ -84,7 +84,7 @@
       "textChars": 7167,
       "priceInHtml": true,
       "answer": " Buy Gundam booster boxes, decks and Gunpla at the best price Cheapest Gundam Stardust Trails Booster Box in US stores on 27 December 2026 : $69.99 at wolcow gaming.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -142,7 +142,7 @@
       "textChars": 3284,
       "priceInHtml": true,
       "answer": " Checked by Gundam Compare on 27 December 2026 : $11.57 at Galactic Toys is the cheapest in-stock price in US shops for 1/1 Zakupla-kun DX Set.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Product",
         "Brand",
@@ -197,7 +197,7 @@
       "textChars": 3627,
       "priceInHtml": true,
       "answer": " Checked by Gundam Compare on 27 December 2026 : $24.92 at Galactic Toys is the cheapest in-stock price in US shops for HG 1/144 Gundam Gp-02A.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Product",
         "Brand",
@@ -252,7 +252,7 @@
       "textChars": 3464,
       "priceInHtml": true,
       "answer": " Checked by Gundam Compare on 27 December 2026 : $62.99 at Nerdzoic Toy Store is the cheapest in-stock price in US shops for MG 1/100 Gundam Seven Sword/G.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Product",
         "Brand",
@@ -307,7 +307,7 @@
       "textChars": 13875,
       "priceInHtml": true,
       "answer": " Half of the 1,035 kits in stock in US shops cost $21.99 or less, checked by Gundam Compare on 27 December 2026 .",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -359,7 +359,7 @@
       "textChars": 2631,
       "priceInHtml": true,
       "answer": " Half of the 11 kits in stock in US shops cost $290.00 or less, checked by Gundam Compare on 27 December 2026 .",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -411,7 +411,7 @@
       "textChars": 646,
       "priceInHtml": true,
       "answer": " In stock in US shops, checked by Gundam Compare on 27 December 2026 : Mega Size 1/48 Ms-06S Zaku Ii, $100.99 at Toy Arena ; Mega Size 1/48 RX-78-2 Gundam, $94.99 at All Access Card Shop ; Mega Size 1/48 Model Unicorn Gu",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -463,7 +463,7 @@
       "textChars": 3110,
       "priceInHtml": true,
       "answer": null,
-      "answerAge": 11,
+      "answerAge": 12,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -512,7 +512,7 @@
       "textChars": 3119,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 30 October 2026",
-      "answerAge": 59,
+      "answerAge": 60,
       "ldTypes": [
         "Article",
         "Organization",
@@ -677,7 +677,7 @@
       "textChars": 2101,
       "priceInHtml": true,
       "answer": " Top US deal, checked by Gundam Compare on 27 December 2026 : Gundam Stardust Trails Booster Box, US$69.99 at wolcow gaming, 12% under TCGplayer's market price.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -779,7 +779,7 @@
       "textChars": 7167,
       "priceInHtml": true,
       "answer": " Buy Gundam booster boxes, decks and Gunpla at the best price Cheapest Gundam Stardust Trails Booster Box in US stores on 27 December 2026 : $69.99 at wolcow gaming.",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -886,7 +886,7 @@
       "textChars": 9340,
       "priceInHtml": true,
       "answer": " Top deals, checked by Gundam Compare on 27 December 2026 : in the UK, Gundam Stardust Trails Booster Box £84.45 (24% under the store median) ; in the US, Eternal Nexus Booster Box US$79.95 (33% under) ; in Australia, St",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],

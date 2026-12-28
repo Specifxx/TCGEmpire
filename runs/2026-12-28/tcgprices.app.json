@@ -1,6 +1,6 @@
 {
   "origin": "https://tcgprices.app",
-  "at": "2026-12-28T11:44:08.476Z",
+  "at": "2026-12-28T13:05:48.970Z",
   "home": {
     "status": 200,
     "final": "https://tcgprices.app/",
@@ -100,7 +100,7 @@
       "textChars": 6010,
       "priceInHtml": true,
       "answer": "Cheapest in US stores, checked by TCG Prices on 28 December 2026 : Pokémon Delta Reign Booster Box US$159.99 , MTG Star Trek Play Booster Display US$104.95 , One Piece The Dominance of God (OP18) Booster Box US$149.99 .",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -157,7 +157,7 @@
       "textChars": 7771,
       "priceInHtml": true,
       "answer": " Cheapest in-stock price for Stardust Trails Booster Box in US stores, checked by TCG Prices on 28 December 2026 : US$69.99 at wolcow gaming, before shipping.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -215,7 +215,7 @@
       "textChars": 5729,
       "priceInHtml": true,
       "answer": " Cheapest in-stock price for Future Card Buddyfight Booster Box in US stores, checked by TCG Prices on 28 December 2026 : US$44.99 at Jersey's Cards & Comics ( US$37.99 on TCGplayer), before shipping.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -273,7 +273,7 @@
       "textChars": 6886,
       "priceInHtml": true,
       "answer": "Booster Box in US stores, checked by TCG Prices on 28 December 2026 : US$24.99 at Progress CCG ( US$22.00 on TCGplayer), before shipping.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -380,7 +380,7 @@
       "textChars": 3978,
       "priceInHtml": true,
       "answer": " Cheapest Dragon Ball Super booster box in stock in US stores, checked by TCG Prices on 28 December 2026 : Mythic Booster Box, US$100.95 at Cardboard and Die.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "ItemList",
         "ListItem",
@@ -436,7 +436,7 @@
       "textChars": 5156,
       "priceInHtml": true,
       "answer": " Cheapest Digimon booster box in stock in US stores, checked by TCG Prices on 28 December 2026 : Timeless Bonds Booster Box, US$39.99 at CardsHQ.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -492,7 +492,7 @@
       "textChars": 8177,
       "priceInHtml": true,
       "answer": null,
-      "answerAge": 3,
+      "answerAge": 4,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -541,7 +541,7 @@
       "textChars": 4809,
       "priceInHtml": true,
       "answer": "Unova Heavy Hitters Premium Collection: TCGplayer market $118.48 Pokémon: Unova Heavy Hitters Premium Collection ICv2 reported on 17 September 2026 that the collection reaches retail on 4 December 2026 at a retail price ",
-      "answerAge": 102,
+      "answerAge": 103,
       "ldTypes": [
         "Article",
         "Organization",
@@ -657,7 +657,7 @@
       "textChars": 3216,
       "priceInHtml": true,
       "answer": " Most valuable card by game on 28 December 2026 , at TCGplayer's market price: Pokémon, Gengar ex (EX FireRed & LeafGreen) US$5,500 ; Yu-Gi-Oh!, Borreload Liberator Dragon (GMR) (Magnificent Maestros) US$2,500 ; Pokémon ",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -706,7 +706,7 @@
       "textChars": 12163,
       "priceInHtml": true,
       "answer": " Most valuable Weiß Schwarz card on 28 December 2026 : Renowned Actress, Mai Sakurajima (ABR) (Rascal Does Not Dream of Santa Claus), US$1,691 at TCGplayer's market price.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -758,7 +758,7 @@
       "textChars": 6694,
       "priceInHtml": true,
       "answer": " Most valuable UniVersus card on 28 December 2026 : Grog Strongjaw, Mighty Half-Giant (Serial Numbered) (Critical Role: Heroes of Exandria), US$620.48 at TCGplayer's market price.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -810,7 +810,7 @@
       "textChars": 9668,
       "priceInHtml": true,
       "answer": " Cheapest booster box pre-orders in US stores, checked by TCG Prices on 28 December 2026 : MTG Nauctis: The Sunken Realm US$114.95 , Pokémon Flowing Fists US$159.95 , Riftbound Legacy US$109.99 .",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -863,7 +863,7 @@
       "textChars": 3881,
       "priceInHtml": true,
       "answer": " TCGplayer's market price for Shadowverse Evolve Granblue Fantasy (CP05) on 28 December 2026 : Booster Box US$99.99 .",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -919,7 +919,7 @@
       "textChars": 3891,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -975,7 +975,7 @@
       "textChars": 15060,
       "priceInHtml": true,
       "answer": " Cheapest in US stores, checked by TCG Prices on 28 December 2026 : Pokémon Delta Reign Booster Box US$159.99 , MTG Star Trek Play Booster Display US$104.95 , One Piece The Dominance of God (OP18) Booster Box US$149.99 .",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -1024,7 +1024,7 @@
       "textChars": 67390,
       "priceInHtml": true,
       "answer": " Cheapest in US stores, checked by TCG Prices on 28 December 2026 : Pokémon Delta Reign Sleeved Booster Pack US$4.99 , MTG Marvel's Spider-Man Play Booster Pack US$3.99 , One Piece The Dominance of God (OP18) Booster Pac",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -1077,7 +1077,7 @@
       "textChars": 575,
       "priceInHtml": true,
       "answer": "Rising Rampage (RIRA) Special Edition Box in US stores, checked by TCG Prices on 28 December 2026 : US$16.95 at Realgoodeal.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -1130,7 +1130,7 @@
       "textChars": 26977,
       "priceInHtml": true,
       "answer": " Top US deal , checked by TCG Prices on 28 December 2026 : One Piece The Dominance of God (OP18) Booster Box, US$149.99 at On-Board Gaming, 10% under TCGplayer's market price.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -1281,7 +1281,7 @@
       "textChars": 4552,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 2026-12-28",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Dataset",
         "Organization",
@@ -1334,7 +1334,7 @@
       "textChars": 2482,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 2026-12-28",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -1383,7 +1383,7 @@
       "textChars": 2906,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": 27,
+      "answerAge": 28,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -1435,7 +1435,7 @@
   "notes": [
     "robots blocks sampled pages for meta-externalagent (2)",
     "10 of 24 pages carry no Product/ItemList/Article/FAQ schema",
-    "2 pages show an answer date older than 3 days"
+    "3 pages show an answer date older than 3 days"
   ],
   "geoScore": 85,
   "geoNotes": [

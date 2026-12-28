@@ -1,6 +1,6 @@
 {
   "origin": "https://www.fabcompare.app",
-  "at": "2026-12-28T11:45:33.465Z",
+  "at": "2026-12-28T13:06:47.008Z",
   "home": {
     "status": 200,
     "final": "https://www.fabcompare.app/",
@@ -83,7 +83,7 @@
       "textChars": 5871,
       "priceInHtml": true,
       "answer": " Cheapest Flesh and Blood Mastery Pack Assassin Booster Box in US stores, checked by FabCompare on 28 December 2026 : US$49.99 at Dio's Treasures.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -140,7 +140,7 @@
       "textChars": 6999,
       "priceInHtml": true,
       "answer": " Share Cheapest in-stock price for Usurp the Shadow Throne Booster Box in US stores, checked by FabCompare on 28 December 2026 : US$73.99 at Blue Mist, before shipping.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -198,7 +198,7 @@
       "textChars": 5273,
       "priceInHtml": true,
       "answer": " Share Cheapest in-stock price for Heavy Hitters Booster Pack in US stores, checked by FabCompare on 28 December 2026 : US$3.95 at Lazarus Games ( US$3.46 on TCGplayer), before shipping.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -256,7 +256,7 @@
       "textChars": 4522,
       "priceInHtml": true,
       "answer": " Share Cheapest in-stock price for Armory Deck: Azalea in US stores, checked by FabCompare on 28 December 2026 : US$48.00 at Stomping Grounds ( US$39.99 on TCGplayer), before shipping.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -314,7 +314,7 @@
       "textChars": 4223,
       "priceInHtml": true,
       "answer": "Cheapest prices in US stores, checked by FabCompare on 28 December 2026 : Booster Box US$49.99 at Dio's Treasures, Booster Pack US$5.00 at Dio's Treasures.",
-      "answerAge": 45,
+      "answerAge": 46,
       "ldTypes": [
         "ItemList",
         "ListItem"
@@ -366,7 +366,7 @@
       "textChars": 2523,
       "priceInHtml": true,
       "answer": " Cheapest Flesh and Blood Compendium of Rathe prices in US stores, checked by FabCompare on 28 December 2026 : Booster Box US$64.99 at Zulus Games, Case US$350.00 at GuuBuu Hobby.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "ItemList",
         "ListItem",
@@ -419,7 +419,7 @@
       "textChars": 2492,
       "priceInHtml": true,
       "answer": " Cheapest Flesh and Blood Part the Mistveil prices in US stores, checked by FabCompare on 28 December 2026 : Booster Box US$65.00 at Stomping Grounds, Collection US$40.00 at Swords and Spoons.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "ItemList",
         "ListItem",
@@ -472,7 +472,7 @@
       "textChars": 6101,
       "priceInHtml": true,
       "answer": " Cheapest Flesh and Blood booster box in stock in US stores, checked by FabCompare on 28 December 2026 : Omens of the Third Age Booster Box, US$35.99 at Blue Mist.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -521,7 +521,7 @@
       "textChars": 2563,
       "priceInHtml": true,
       "answer": " Cheapest Flesh and Blood booster pack in stock in US stores, checked by FabCompare on 28 December 2026 : Omens of the Third Age Booster Pack, US$2.50 at Lazarus Games.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -574,7 +574,7 @@
       "textChars": 734,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 28 December 2026",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -627,7 +627,7 @@
       "textChars": 1703,
       "priceInHtml": true,
       "answer": " Cheapest booster box pre-orders in US stores, checked by FabCompare on 28 December 2026 : Flesh and Blood Outbreak US$109.99 .",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -680,7 +680,7 @@
       "textChars": 1677,
       "priceInHtml": true,
       "answer": " Cheapest Flesh and Blood Armory Deck: Min pre-orders in US stores, checked by FabCompare on 28 December 2026 : Starter Deck US$29.99 at Many Realms.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -736,7 +736,7 @@
       "textChars": 1887,
       "priceInHtml": true,
       "answer": " Cheapest Flesh and Blood Silver Age: Outbreak pre-orders in US stores, checked by FabCompare on 28 December 2026 : Deck - A-01, First Cogwarden US$24.99 at WildCardCyclone.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -792,7 +792,7 @@
       "textChars": 802,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": -46,
+      "answerAge": -45,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -841,7 +841,7 @@
       "textChars": 3403,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 12 February 2027",
-      "answerAge": -46,
+      "answerAge": -45,
       "ldTypes": [
         "Article",
         "Organization",
@@ -957,7 +957,7 @@
       "textChars": 5871,
       "priceInHtml": true,
       "answer": " Cheapest Flesh and Blood Mastery Pack Assassin Booster Box in US stores, checked by FabCompare on 28 December 2026 : US$49.99 at Dio's Treasures.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "WebSite",

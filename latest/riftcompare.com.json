@@ -1,6 +1,6 @@
 {
   "origin": "https://riftcompare.com",
-  "at": "2026-12-28T11:43:07.735Z",
+  "at": "2026-12-28T13:04:57.181Z",
   "home": {
     "status": 200,
     "final": "https://riftcompare.com/",
@@ -147,7 +147,7 @@
       "textChars": 10446,
       "priceInHtml": true,
       "answer": "Cheapest Radiance booster box in US stores on 28 Dec 2026: US$84.95 at Galactic Toys & Collectibles.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "Person",
@@ -212,7 +212,7 @@
       "textChars": 10240,
       "priceInHtml": true,
       "answer": " 255/298 Watch price Share As of 27 Dec 2026: US$10,000.00 at TCGplayer is the cheapest in-stock price in US stores for Ahri, Nine-Tailed Fox (Metal Prize Wall) (OGN 255/298).",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "Person",
@@ -279,7 +279,7 @@
       "textChars": 7737,
       "priceInHtml": true,
       "answer": " 288/298 Watch price Share As of 27 Dec 2026: US$0.76 at TCGplayer is the cheapest in-stock price in US stores for Startipped Peak (OGN 288/298).",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "Person",
@@ -346,7 +346,7 @@
       "textChars": 9591,
       "priceInHtml": true,
       "answer": " 209/219 Watch price Share As of 27 Dec 2026: US$0.07 at TCGplayer is the cheapest in-stock price in US stores for Dusk Rose Lab (UNL 209/219).",
-      "answerAge": 1,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "Person",
@@ -413,7 +413,7 @@
       "textChars": 45556,
       "priceInHtml": true,
       "answer": " free from US$100.00 — measured 16 Oct 2026 See live prices & stock → ATOMILI COLLECTABLES No postage: Has no shipping zone at all (Shopify lists no ship-to countries): local pickup in Houston only See live prices & stoc",
-      "answerAge": 73,
+      "answerAge": 74,
       "ldTypes": [
         "Organization",
         "Person",
@@ -593,7 +593,7 @@
       "textChars": 13115,
       "priceInHtml": true,
       "answer": " Cheapest Radiance booster box in US stores on 28 Dec 2026: US$84.95 at Galactic Toys & Collectibles.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "Person",
@@ -655,7 +655,7 @@
       "textChars": 6444,
       "priceInHtml": true,
       "answer": " Cheapest in-stock price for the Vendetta Showdown Decks in the United States (checked 28 Dec 2026): US$8.00 at TCGplayer.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "Person",
@@ -720,7 +720,7 @@
       "textChars": 2326,
       "priceInHtml": true,
       "answer": " Cheapest in-stock price for the Vendetta Sleeved Booster in the United States (checked 28 Dec 2026): US$7.49 at Common Lands.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "Person",
@@ -785,7 +785,7 @@
       "textChars": 19166,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 22 Dec 2026",
-      "answerAge": 6,
+      "answerAge": 7,
       "ldTypes": [
         "Organization",
         "Person",
@@ -846,7 +846,7 @@
       "textChars": 22242,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 26 Sept 2026",
-      "answerAge": 93,
+      "answerAge": 94,
       "ldTypes": [
         "Organization",
         "Person",
@@ -909,7 +909,7 @@
       "textChars": 9384,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": 146,
+      "answerAge": 147,
       "ldTypes": [
         "Organization",
         "Person",
@@ -972,7 +972,7 @@
       "textChars": 16809,
       "priceInHtml": true,
       "answer": null,
-      "answerAge": 2,
+      "answerAge": 3,
       "ldTypes": [
         "Organization",
         "Person",
@@ -1032,7 +1032,7 @@
       "textChars": 14794,
       "priceInHtml": true,
       "answer": null,
-      "answerAge": 111,
+      "answerAge": 112,
       "ldTypes": [
         "Organization",
         "Person",
@@ -1095,7 +1095,7 @@
       "textChars": 6463,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 26 July 2026",
-      "answerAge": 155,
+      "answerAge": 156,
       "ldTypes": [
         "Organization",
         "Person",
@@ -1460,7 +1460,7 @@
       "textChars": 2692,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) Sep 27, 2026",
-      "answerAge": 92,
+      "answerAge": 93,
       "ldTypes": [
         "Organization",
         "Person",

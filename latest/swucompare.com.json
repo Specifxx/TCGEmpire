@@ -1,6 +1,6 @@
 {
   "origin": "https://swucompare.com",
-  "at": "2026-12-28T11:45:22.995Z",
+  "at": "2026-12-28T13:06:36.933Z",
   "home": {
     "status": 200,
     "final": "https://swucompare.com/",
@@ -78,7 +78,7 @@
       "textChars": 5886,
       "priceInHtml": true,
       "answer": " Cheapest Star Wars Unlimited Homeworlds Booster Display in US stores, checked by SWUCompare on 28 December 2026 : US$64.99 at Zulus Games.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -135,7 +135,7 @@
       "textChars": 6691,
       "priceInHtml": true,
       "answer": " Share Cheapest in-stock price for Jump to Lightspeed - Booster Pack in US stores, checked by SWUCompare on 28 December 2026 : US$2.50 at Grognard Games, before shipping.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -193,7 +193,7 @@
       "textChars": 6452,
       "priceInHtml": true,
       "answer": " Share Cheapest in-stock price for Jump to Lightspeed - Spotlight Deck: Boba Fett in US stores, checked by SWUCompare on 28 December 2026 : US$24.99 at Alpha Omega Hobby ( US$13.75 on TCGplayer), before shipping.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -251,7 +251,7 @@
       "textChars": 6247,
       "priceInHtml": true,
       "answer": " Share Cheapest in-stock price in US stores, checked by SWUCompare on 28 December 2026 : US$169.99 at Game-O-Storus ( US$159.99 on TCGplayer), before shipping.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Product",
         "Brand",
@@ -309,7 +309,7 @@
       "textChars": 1269,
       "priceInHtml": true,
       "answer": "Cheapest prices in US stores, checked by SWUCompare on 28 December 2026 : Booster Box US$67.99 at Riftgate, Collection US$24.99 at Games and Stuff.",
-      "answerAge": 38,
+      "answerAge": 39,
       "ldTypes": [
         "ItemList",
         "ListItem"
@@ -361,7 +361,7 @@
       "textChars": 2523,
       "priceInHtml": true,
       "answer": " Cheapest Star Wars Unlimited Twin Suns prices in US stores, checked by SWUCompare on 28 December 2026 : Against the Odds Deck US$19.95 at Galactic Toys & Collectibles.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "ItemList",
         "ListItem",
@@ -414,7 +414,7 @@
       "textChars": 3604,
       "priceInHtml": true,
       "answer": " Cheapest prices in US stores, checked by SWUCompare on 28 December 2026 : Booster Display US$53.95 at Lazarus Games, Spotlight Deck: Han Solo US$10.00 at Eternal Games Chesterfield.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "ItemList",
         "ListItem",
@@ -467,7 +467,7 @@
       "textChars": 6038,
       "priceInHtml": true,
       "answer": " Cheapest Star Wars Unlimited booster box in stock in US stores, checked by SWUCompare on 28 December 2026 : Twilight of the Republic - Booster Display, US$29.99 at Gamezenter.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -516,7 +516,7 @@
       "textChars": 2884,
       "priceInHtml": true,
       "answer": " Cheapest Star Wars Unlimited booster pack in stock in US stores, checked by SWUCompare on 28 December 2026 : Twilight of the Republic - Booster Pack, US$1.99 at CardsHQ.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -569,7 +569,7 @@
       "textChars": 664,
       "priceInHtml": true,
       "answer": " Cheapest Star Wars Unlimited collection in stock in US stores, checked by SWUCompare on 28 December 2026 : Icons 2027 Edition - Starter Box, US$24.99 at Games and Stuff.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -622,7 +622,7 @@
       "textChars": 1528,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": 10,
+      "answerAge": 11,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -671,7 +671,7 @@
       "textChars": 4300,
       "priceInHtml": true,
       "answer": "Homeworlds - Booster Display: TCGplayer market $56.05 The two boxes side by side Ashes of the Empire Homeworlds Set number 8 9 Released 17 July 2026 9 October 2026 Booster display (24 packs) $69.41 $56.05 Booster pack $6",
-      "answerAge": 164,
+      "answerAge": 165,
       "ldTypes": [
         "Article",
         "Organization",
@@ -729,7 +729,7 @@
       "textChars": 4818,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 20 November 2026",
-      "answerAge": 38,
+      "answerAge": 39,
       "ldTypes": [
         "Article",
         "Organization",
@@ -787,7 +787,7 @@
       "textChars": 1411,
       "priceInHtml": true,
       "answer": " Cheapest booster box pre-orders in US stores, checked by SWUCompare on 28 December 2026 : Star Wars Unlimited Legacy of Skywalker US$84.95 .",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -840,7 +840,7 @@
       "textChars": 1735,
       "priceInHtml": true,
       "answer": " Cheapest Star Wars Unlimited Legacy of Skywalker pre-orders in US stores, checked by SWUCompare on 28 December 2026 : Booster Box US$84.95 at Lazarus Games.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -896,7 +896,7 @@
       "textChars": 3271,
       "priceInHtml": true,
       "answer": " Cheapest Star Wars Unlimited Icons 2027 Edition prices in US stores, checked by SWUCompare on 28 December 2026 : Booster Box US$67.99 at Riftgate, Collection US$24.99 at Games and Stuff.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -952,7 +952,7 @@
       "textChars": 5886,
       "priceInHtml": true,
       "answer": " Cheapest Star Wars Unlimited Homeworlds Booster Display in US stores, checked by SWUCompare on 28 December 2026 : US$64.99 at Zulus Games.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "WebSite",
