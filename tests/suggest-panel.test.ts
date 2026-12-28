@@ -44,6 +44,14 @@ test("sg1: phones and desktops apart, 14 days", () => {
   assert.equal(SUGGEST.FROM_VIEW, 2);
 });
 
+test("never left on a buy button: the card gives way at every width, the tab hides (ExCo, 2026-12-28)", () => {
+  const panel = src("src/components/SuggestPanel.tsx");
+  assert.match(panel, /mode === "card" && !byVisitor\.current && onBuy\) minimise\("buy"\)/);
+  assert.match(panel, /mode === "tab" && onBuy/);
+  assert.match(panel, /how !== "scroll" && how !== "buy"/, "giving way is not the visitor's choice to minimise");
+  assert.ok(SUGGEST.CLEAR_BELOW > 0);
+});
+
 test("no timer, no lock, no backdrop; Ad label; never Amazon, never Premium, one prompt a visit", () => {
   const panel = src("src/components/SuggestPanel.tsx");
   assert.doesNotMatch(panel, /aria-modal|overflow = "hidden"|disabled=/, "not a dialog, nothing locked");

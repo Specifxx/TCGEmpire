@@ -30841,6 +30841,17 @@ The owner, 27 Dec: "boxing day is now over so the sites should now go back to de
   against after. No A/B test. The switch for the rails
   moved to `lib/gutter-switch.ts` so both blocks can read it without importing each other.
 
+## 2026-12-28 · "Suggested for you" gives way to buy buttons at every width
+
+Asked by the ExCo before test sg1 starts: the panel must not cover the best-price button. Measured on built sites by scrolling product pages:
+the card only looked for buy buttons at the moment it opened, so a short scroll brought them under it up to 1440px wide and on phones (from
+1840px it stands beside the page and covered none), and the small tab lay on price rows' buttons at 1280px and on phones.
+
+- A card that opened itself becomes the tab as soon as a buy button is under it, and it opens only with none just below the screen either
+  (`CLEAR_BELOW`). The tab hides while it would lie on one. A card the visitor opened stays until they minimise it or, on a phone, scroll on.
+- After: no buy button covered at 390, 1280, 1440 or 1920px on RiftCompare, DexCompare, MTG Compare and TCG Prices. The price is that the
+  card shows less on pages full of prices, on phones above all; sg1 counts both arms alike, so its result stays fair.
+
 ## 2026-12-28 · The weekly data list has a new home, and the search reads a number or a set beside a name
 
 From the weekly data loop.

@@ -93,12 +93,8 @@ function interrupted(): boolean {
   });
 }
 
-/** One of the page's own buy buttons (the best price's, a price row's) sits where the open card would be: those links earn more than this. */
-function overBuyButton(lift: number): boolean {
-  const phone = window.innerWidth <= SUGGEST.PHONE_MAX_W;
-  const bottom = window.innerHeight - REST - lift;
-  const top = bottom - (phone ? 172 : 428);
-  const left = phone ? 0 : window.innerWidth - 348;
+/** One of the page's own buy buttons (the best price's, a price row's) lies in this box of the screen: those links earn more than this. */
+function buyButtonIn(left: number, top: number, bottom: number): boolean {
   return [...document.querySelectorAll<HTMLElement>('a[target="_blank"]')].some((a) => {
     if (a.closest(".sfy")) return false;
     const r = a.getBoundingClientRect();
@@ -106,6 +102,22 @@ function overBuyButton(lift: number): boolean {
     const s = getComputedStyle(a);
     return s.backgroundImage !== "none" || !/^(transparent|rgba\(.*, 0\))$/.test(s.backgroundColor);
   });
+}
+
+/** Where the card would open, and a little below it: a button about to scroll in would close it again at once. */
+function overBuyButton(lift: number): boolean {
+  const phone = window.innerWidth <= SUGGEST.PHONE_MAX_W;
+  const bottom = window.innerHeight - REST - lift;
+  return buyButtonIn(phone ? 0 : window.innerWidth - 348, bottom - (phone ? 172 : 428), window.innerHeight + SUGGEST.CLEAR_BELOW);
+}
+
+/** The card or tab as it stands lies on a buy button. Read from its size, not its place: it may be sliding in or out. */
+function onBuyButton(self: HTMLElement | null, lift: number): boolean {
+  const el = self?.querySelector<HTMLElement>(".sfy-card, .sfy-tab");
+  if (!el) return false;
+  const s = getComputedStyle(el);
+  const bottom = window.innerHeight - REST - lift - (parseFloat(s.marginBottom) || 0);
+  return buyButtonIn(window.innerWidth - el.offsetWidth - (parseFloat(s.marginRight) || 0), bottom - el.offsetHeight, bottom);
 }
 
 function pageIsDark(): boolean {
@@ -209,7 +221,7 @@ export function SuggestPanel(p: SuggestPanelProps) {
 
   const minimise = useCallback(
     (how: string) => {
-      if (how !== "scroll") {
+      if (how !== "scroll" && how !== "buy") {
         noteMinimised(true);
         focusNext.current = true;
       }
@@ -220,16 +232,20 @@ export function SuggestPanel(p: SuggestPanelProps) {
   );
 
   // Above any bar at the foot, out of the way while something else needs the screen, and minimised once the visitor scrolls a
-  // screen past it (on a desktop only a card that opened itself and lies over the page, not beside it).
+  // screen past it (on a desktop only a card that opened itself and lies over the page, not beside it). At every width a card that
+  // opened itself gives way as soon as a buy button scrolls under it, and the tab hides while it would lie on one.
   useEffect(() => {
     if (mode === "off") return;
     let raf = 0;
     const measure = () => {
       raf = 0;
-      setLift(bubbleLift(window.innerHeight, footBarTop(root.current), REST));
-      setAside(typing() || interrupted());
+      const up = bubbleLift(window.innerHeight, footBarTop(root.current), REST);
+      const onBuy = onBuyButton(root.current, up);
+      setLift(up);
+      setAside(typing() || interrupted() || (mode === "tab" && onBuy));
       setDark(pageIsDark());
-      if (mode === "card" && (window.innerWidth <= SUGGEST.PHONE_MAX_W || (window.innerWidth < SUGGEST.CLEAR_W && !byVisitor.current)) && Math.abs(window.scrollY - openedAt.current) > window.innerHeight) minimise("scroll");
+      if (mode === "card" && !byVisitor.current && onBuy) minimise("buy");
+      else if (mode === "card" && (window.innerWidth <= SUGGEST.PHONE_MAX_W || (window.innerWidth < SUGGEST.CLEAR_W && !byVisitor.current)) && Math.abs(window.scrollY - openedAt.current) > window.innerHeight) minimise("scroll");
     };
     const ask = () => {
       if (!raf) raf = window.requestAnimationFrame(measure);
