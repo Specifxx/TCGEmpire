@@ -1,6 +1,33 @@
 [
   {
     "domains": [
+      "riftcompare.com",
+      "tcg-empire.vercel.app->riftcompare.com"
+    ],
+    "lastProd": "2026-12-28T00:22:47.800Z bce4a7c data: daily prices release [deploy]",
+    "project": "riftcompare",
+    "id": "prj_NMS9kruWolaGmFVwhwgBhJu6cBO6",
+    "firewallStatus": 200,
+    "enabled": true,
+    "aiBots": "on:log",
+    "botProtection": "off:challenge",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": [
+      {
+        "name": "AI crawlers: heavy paths only",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(card/|api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(card/|api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"u"
+      },
+      {
+        "name": "Block scrapers",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
+      }
+    ]
+  },
+  {
+    "domains": [
       "www.swucompare.com->swucompare.com",
       "swucompare.com",
       "swucompare.vercel.app"
@@ -138,33 +165,6 @@
         "name": "AI crawlers: heavy paths only",
         "action": "deny",
         "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\""
-      }
-    ]
-  },
-  {
-    "domains": [
-      "riftcompare.com",
-      "tcg-empire.vercel.app->riftcompare.com"
-    ],
-    "lastProd": "2026-12-28T00:22:47.800Z bce4a7c data: daily prices release [deploy]",
-    "project": "riftcompare",
-    "id": "prj_NMS9kruWolaGmFVwhwgBhJu6cBO6",
-    "firewallStatus": 200,
-    "enabled": true,
-    "aiBots": "on:log",
-    "botProtection": "off:challenge",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": [
-      {
-        "name": "AI crawlers: heavy paths only",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(card/|api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(card/|api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"u"
-      },
-      {
-        "name": "Block scrapers",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
       }
     ]
   },
