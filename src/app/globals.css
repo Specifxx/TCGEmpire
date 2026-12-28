@@ -2809,8 +2809,20 @@ main h2 { letter-spacing: -0.022em; text-wrap: balance; }
 :is(.deck-set,.deck-domain,.deck-price,.deck-all):hover { border-color: rgb(var(--c-ink-600)); color: rgb(var(--c-white)); }
 .deck-domain[aria-pressed="true"] { border-color: var(--dc); background: color-mix(in srgb, var(--dc) 22%, rgb(var(--c-ink-850))); color: rgb(var(--c-white)); }
 :is(.deck-set,.deck-price)[aria-pressed="true"] { border-color: rgb(var(--c-brand-400)); background: rgb(var(--c-brand-400) / .16); color: rgb(var(--c-white)); }
+/* Below 1024px (2026-12-28): every kind of filter is a button in view; no row of them runs off the side. */
+.deck-facets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: 1.125rem 0 1rem; }
+.deck-facet { display: flex; align-items: center; justify-content: center; gap: .375rem; min-height: 2.75rem; padding: 0 .5rem; border-radius: .75rem; border: 1px solid rgb(var(--c-ink-700)); background: rgb(var(--c-ink-850)); color: rgb(var(--c-white)); font-size: .875rem; font-weight: 600; white-space: nowrap; }
+.deck-facet svg { width: 1rem; height: 1rem; flex: none; fill: none; stroke: rgb(var(--c-slate-500)); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.deck-facet i { min-width: 1.25rem; padding: 0 .3125rem; border-radius: 999px; background: rgb(var(--c-brand-400)); color: rgb(var(--c-ink-950)); font-style: normal; font-size: .75rem; line-height: 1.25rem; text-align: center; }
+.deck-facet[data-on] { border-color: rgb(var(--c-brand-400)); background: rgb(var(--c-brand-400) / .16); }
+.deck-quick { margin-bottom: .625rem; }
+.deck-quick .deck-group { flex-wrap: wrap; }
+@media (min-width: 640px) and (max-width: 1023.98px) { .deck-facets { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (max-width: 1023.98px) { .deck-sets, .deck-bar { display: none; } }
 @media (min-width: 1024px) {
+  .deck-facets { display: none; }
   .deck-sets { margin-inline: 0; padding-inline: 0; flex-wrap: wrap; }
+  .deck-row { flex-wrap: wrap; -webkit-mask-image: none; mask-image: none; }
   .deck-bar { position: sticky; top: 4.0625rem; z-index: 35; margin-inline: -1rem; padding: .625rem 1rem; background: rgb(var(--c-ink-950) / .55); backdrop-filter: blur(18px); border-radius: 0 0 1rem 1rem; }
 }
 .deck-sheet { width: min(24rem, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; overflow-y: auto; border: 0; border-left: 1px solid rgb(var(--c-ink-700)); background: rgb(var(--c-ink-900)); color: rgb(var(--c-slate-300)); }

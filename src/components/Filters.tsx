@@ -38,6 +38,7 @@ export function Filters({
   hidePreorderSets = false,
   currency,
   search = true,
+  priceQuick,
   onDone,
 }: {
   basePath?: string;
@@ -50,6 +51,8 @@ export function Filters({
    * page already has its own box for the same `q`: /price-guide's toolbar.
    */
   search?: boolean;
+  /** The sheet's one-tap price ranges, drawn above the two price boxes. */
+  priceQuick?: React.ReactNode;
   /** Drawn inside the card database's sheet (browse/FilterDeck.tsx): always open, and "Show results" closes the sheet. */
   onDone?: () => void;
 }) {
@@ -72,6 +75,13 @@ export function Filters({
 
   const [min, setMin] = useState(params.get("min") ?? "");
   const [max, setMax] = useState(params.get("max") ?? "");
+  // The boxes follow a price set elsewhere (a one-tap range, a chip taken off, Back).
+  const urlMin = params.get("min") ?? "";
+  const urlMax = params.get("max") ?? "";
+  useEffect(() => {
+    setMin(urlMin);
+    setMax(urlMax);
+  }, [urlMin, urlMax]);
   const [mobileOpen, setMobileOpen] = useState(!!onDone);
 
   function update(mutate: (p: URLSearchParams) => void, facet?: string) {
@@ -106,6 +116,9 @@ export function Filters({
     if (nextVal) p.set(key, nextVal);
     else p.delete(key);
   }
+
+  // The sheet has the whole width of a phone: two to a line, every choice in view with little scrolling.
+  const list = onDone ? "grid grid-cols-2 gap-x-3 gap-y-1" : "flex flex-col gap-1";
 
   const activeCount =
     ["domain", "rarity", "type", "set"].reduce(
@@ -182,7 +195,8 @@ export function Filters({
               priceField(country) (lib/cards.ts buildCardWhere), so a US visitor
               typing 5 filters on US$5. This label said "(AUD)" for everyone until
               2026-09-23. A UK visitor with EUR display still filters GBP. */}
-          <Section title={`Price (${priceCurrency})`} defaultOpen>
+          <Section title={`Price (${priceCurrency})`} facet="price" defaultOpen>
+            {priceQuick && <div className="deck-quick">{priceQuick}</div>}
             <div className="flex items-center gap-2">
               <input type="number" aria-label="Minimum price" placeholder="Min" value={min} onChange={(e) => setMin(e.target.value)} className="input" />
               <span className="text-slate-500">–</span>
@@ -209,8 +223,8 @@ export function Filters({
           </Section>
 
           {!hideSet && (
-            <Section title="Set" defaultOpen>
-              <div className="flex flex-col gap-1">
+            <Section title="Set" facet="set" defaultOpen>
+              <div className={list}>
                 {setOptions.map((s) => (
                   <Check key={s.code} checked={isActive("set", s.code)} onChange={() => update((p) => setCsv(p, "set", s.code), "set")} label={`${s.name} (${s.code})`} />
                 ))}
@@ -218,8 +232,8 @@ export function Filters({
             </Section>
           )}
 
-          <Section title="Domain">
-            <div className="flex flex-col gap-1">
+          <Section title="Domain" facet="domain" defaultOpen={!!onDone}>
+            <div className={list}>
               {DOMAIN_KEYS.map((k) => {
                 const d = domainInfo(k);
                 return <Check key={k} checked={isActive("domain", k)} onChange={() => update((p) => setCsv(p, "domain", k), "domain")} label={d.label} dot={d.color} />;
@@ -227,24 +241,24 @@ export function Filters({
             </div>
           </Section>
 
-          <Section title="Rarity">
-            <div className="flex flex-col gap-1">
+          <Section title="Rarity" facet="rarity" defaultOpen={!!onDone}>
+            <div className={list}>
               {RARITY_KEYS.map((k) => (
                 <Check key={k} checked={isActive("rarity", k)} onChange={() => update((p) => setCsv(p, "rarity", k), "rarity")} label={k} dot={rarityInfo(k).color} />
               ))}
             </div>
           </Section>
 
-          <Section title="Card type">
-            <div className="flex flex-col gap-1">
+          <Section title="Card type" facet="type" defaultOpen={!!onDone}>
+            <div className={list}>
               {CARD_TYPES.map((k) => (
                 <Check key={k} checked={isActive("type", k)} onChange={() => update((p) => setCsv(p, "type", k), "type")} label={k} />
               ))}
             </div>
           </Section>
 
-          <Section title="Printing" last defaultOpen>
-            <div className="flex flex-col gap-1">
+          <Section title="Printing" facet="printing" last defaultOpen>
+            <div className={list}>
               {/* Normal hides all special prints; it's mutually exclusive with the
                   alt-art / signature / promo toggles below. */}
               <Check
@@ -290,17 +304,20 @@ export function Filters({
 function Section({
   title,
   children,
+  facet,
   defaultOpen = false,
   last,
 }: {
   title: string;
+  /** What the card database's buttons call this part (browse/FilterDeck.tsx opens the sheet at it). */
+  facet: string;
   children: React.ReactNode;
   defaultOpen?: boolean;
   last?: boolean;
 }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <div className={last ? "" : "border-b border-ink-700"}>
+    <div data-facet={facet} className={last ? "" : "border-b border-ink-700"}>
       <button
         type="button"
         aria-expanded={open}
