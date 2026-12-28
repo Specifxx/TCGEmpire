@@ -1,7 +1,7 @@
 /**
  * The words of a page as a crawler without JavaScript reads them, for scripts/aeo-audit.ts: the site's menus and footer out,
- * the page's own words in. A <header> INSIDE <main> is the page's own heading block: TCG Prices, SWU, FaB, YGO, Lorcana and
- * Cyberpunk product pages keep the h1 and the dated price sentence there, so it is dropped only when the page has no <main>
+ * the page's own words in. A <header> INSIDE <main> is the page's own heading block: TCG Prices, SWU, FaB, YGO, Lorcana, Cyberpunk
+ * and Gundam product pages keep the h1 and the dated price sentence there, so it is dropped only when the page has no <main>
  * and it can only be the site's own bar. Pinned by tests/page-text.test.ts.
  */
 export function pageBody(html: string): { mainAt: number; body: string } {
