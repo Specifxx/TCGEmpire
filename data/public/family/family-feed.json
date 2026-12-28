@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-27T15:45:47.797Z",
+ "generatedAt": "2026-12-28T00:21:57.327Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -222,15 +222,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "Riftbound Origins Champion Deck (Lee Sin)",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%20Champion%20Deck%20(Lee%20Sin)",
-   "cents": 2899,
+   "title": "Riftbound Vendetta Bundle",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Vendetta%20Bundle",
+   "cents": 3499,
    "currency": "CAD",
-   "store": "Enter the Battlefield",
-   "image": "https://cdn.shopify.com/s/files/1/0496/0098/7297/files/raw_c57a235e-7f6e-4697-b56d-2b98bec803a5.png?v=1746227150",
-   "refCents": 4497,
+   "store": "Royalty Cards and Collectibles",
+   "image": "https://cdn.shopify.com/s/files/1/0550/9506/6810/files/697970.jpg?v=1785515791",
+   "refCents": 5597,
    "refLabel": "median store price",
-   "savingPct": 36
+   "savingPct": 37
   },
   {
    "kind": "preorder",
