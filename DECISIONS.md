@@ -30869,6 +30869,7 @@ From the weekly data loop.
   (`readPrinting`), so they only add cards; a number no such card has still finds nothing. `/price-guide` reads them the same way, and gained the
   any-order words `/browse` has had since 12 Nov.
 
+<<<<<<< HEAD
 ## 2026-12-28 · Three sites could not save a report, and nothing said so
 
 - **The fault.** TCG Prices, FabCompare and SWUCompare had no `REPORTS_GITHUB_TOKEN` in Vercel, so their wrong-price and feedback forms
@@ -30880,3 +30881,15 @@ From the weekly data loop.
 - **The check.** The ops monitor asks Vercel every three hours which projects the key is linked to, never its value (`lib/ops/report-forms.ts`), and is
   red for a site that has it neither that way nor as its own. A site in `SITE_REPOS` must be listed there or say why not (`tests/report-forms.test.ts`). CamCompare is not
   checked: its project is in another Vercel team.
+=======
+## 2026-12-28 · RiftCompare has the free price file too
+
+A developer building a card news site for an Australian client asked for the file the sister sites have had since 8 Nov. The owner wanted
+that enquiry acted on.
+
+- `/prices.json`: every card's cheapest in-stock price per market, the same shape and licence as TCG Prices, DexCompare, MTG Compare and
+  OP Compare (free for any use with a visible link). Singles only for now.
+- **Store prices only.** It reads the store-only day file (`data/price-history/store-cards`), not the series behind `/api/v1/cards.json`,
+  which takes the cheapest row of any retailer, TCGplayer and eBay included: their terms do not let us pass their prices on.
+- One static file written at the build: no function, no database, noindex. A release is what changes it, so once a day.
+>>>>>>> origin/main
