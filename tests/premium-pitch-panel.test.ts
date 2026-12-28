@@ -109,8 +109,8 @@ test("/premium's CTA is one big green button, with the price in the line beneath
   assert.match(src, /const thenPrice = priceLabel \|\|/, "the price must appear in the small print under the button");
 
   // The dialog and the gated-tool wall keep gold — the split is one page deep.
-  assert.match(read("src/components/PremiumDialog.tsx"), /bg-gold/, "the dialog keeps the gold Premium button");
-  assert.match(read("src/components/PremiumButton.tsx"), /bg-gold/, "the tool-wall button keeps the gold Premium button");
+  assert.match(read("src/components/PremiumDialog.tsx"), /bg-white px-4 py-2.5 text-sm font-bold text-ink-950/, "the dialog has one plain solid button (owner, 2026-12-28: more subtle)");
+  assert.match(read("src/components/PremiumButton.tsx"), /bg-white px-4 py-2 text-sm font-bold text-ink-950/, "and so has the tool wall");
 });
 
 test("TrialPriceBlock kept its compact size and its honesty contract — still used by the dialog's trial flow", () => {

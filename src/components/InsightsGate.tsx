@@ -49,7 +49,7 @@ export function InsightsGate({ rows, groups, noun }: { rows: ReactNode[]; groups
             trackEvent("market_insights", { k: "lock" });
             gate.press(() => undefined);
           }}
-          className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-amber-400/40 bg-amber-400/10 px-3 py-2 text-sm font-semibold text-amber-200 hover:bg-amber-400/20"
+          className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-ink-600 px-3 py-2 text-sm font-semibold text-white hover:bg-ink-800"
         >
           <LockIcon />
           {hidden} more {noun} and the screen are in Premium

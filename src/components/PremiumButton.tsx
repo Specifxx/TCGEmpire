@@ -15,7 +15,7 @@ import { planSwitchPriceLabel } from "@/lib/plan-switch-price";
 // navbar "✦ Premium") and/or `className` to override the styling (e.g. a ghost
 // variant).
 const GOLD =
-  "inline-flex items-center justify-center gap-1.5 rounded-lg bg-gold px-4 py-2 text-sm font-bold text-ink-950 transition hover:brightness-110";
+  "inline-flex items-center justify-center gap-1.5 rounded-lg bg-white px-4 py-2 text-sm font-bold text-ink-950 transition hover:opacity-90";
 
 // `surface` names the wall this button sits on ("gate:deal-finder") so the
 // click and any checkout it leads to are attributed to it — see

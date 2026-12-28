@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
 // Premium stays quiet (owner, 2026-12-28: "premium has too much now and looks way too flashy. I want it more subtle and the same vibe
@@ -31,4 +31,10 @@ test("the menu is one short column of names, then the plans", () => {
 
 test("the full comparison is on the plan page, folded until it is asked for", () => {
   assert.match(read("PlanPage.tsx"), /<details className="pl-compare" id="compare"/);
+});
+
+test("the header's own Premium link is plain text, never a coloured pill", () => {
+  const f = new URL("../src/components/premium/AccountHeaderLink.tsx", import.meta.url);
+  if (!existsSync(f)) return;
+  assert.doesNotMatch(readFileSync(f, "utf8"), /href="\/premium"[\s\S]{0,300}(?:gradient|bg-\[#|bg-amber)/);
 });

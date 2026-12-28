@@ -138,7 +138,7 @@ async function KindBlock({ kind, file, market }: { kind: InsightKind; file: Insi
       <h2 className="text-xl font-extrabold text-white">{label}</h2>
       <div className="mt-3 grid max-w-3xl grid-cols-3 gap-2 text-center">
         {(["dip", "thin", "spike"] as const).map((k) => (
-          <a key={k} href={`#${kind}-${k}`} className="card-surface px-2 py-3 hover:border-amber-400/40">
+          <a key={k} href={`#${kind}-${k}`} className="card-surface px-2 py-3 hover:border-ink-600">
             <div className="num text-2xl font-extrabold text-white">{m.counts[k]}</div>
             <div className="mt-1 text-[11px] text-slate-400">{KIND[k].title}</div>
           </a>
@@ -212,7 +212,7 @@ export default async function InsightsPage({ searchParams }: { searchParams: { m
       </nav>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="text-xs font-bold uppercase tracking-wide text-amber-300">Premium · Market Insights</div>
+          <div className="text-xs font-bold uppercase tracking-wide text-slate-300">Premium · Market Insights</div>
           <h1 className="mt-1 text-2xl font-extrabold text-white sm:text-3xl">Where Riftbound prices may go next in {c.place}</h1>
         </div>
         <MarketSwitcher value={market} basePath="/market/insights" />
@@ -246,11 +246,11 @@ export default async function InsightsPage({ searchParams }: { searchParams: { m
         </p>
         <p>
           What it cannot see: reprints, new set announcements, tournament results and spoilers. Prices exclude shipping. See also{" "}
-          <Link href="/movers" prefetch={false} className="font-semibold text-amber-300 hover:underline">
+          <Link href="/movers" prefetch={false} className="font-semibold text-slate-300 hover:underline">
             today&rsquo;s movers
           </Link>{" "}
           and{" "}
-          <Link href="/market" prefetch={false} className="font-semibold text-amber-300 hover:underline">
+          <Link href="/market" prefetch={false} className="font-semibold text-slate-300 hover:underline">
             the RiftCompare Index
           </Link>
           .

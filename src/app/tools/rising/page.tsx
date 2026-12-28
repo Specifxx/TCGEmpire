@@ -379,7 +379,7 @@ export default async function RisingPage({ searchParams }: { searchParams: { sco
             </p>
           </div>
           {access === "top3" && hiddenCount > 0 && (
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-gold/30 bg-gold/5 px-4 py-3">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-ink-700 bg-ink-900/60 px-4 py-3">
               <p className="text-sm text-slate-300">
                 <strong className="text-white">{hiddenCount} more ranked picks</strong>
                 {where} — {ENTRY_TIER_NAME} shows every one, and can email you when one hits your price.

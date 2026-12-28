@@ -30919,4 +30919,5 @@ place of, the gradients, medals and graphics of 25 Dec. The same change on every
   the cards, and the questions are down to four. The art, the photo fan, the ribbon, the medals and "What's inside" are gone.
 - **Home page:** one tool, two real rows and two faded ones, one button. No tabs.
 - **Dashboard:** a plain heading, and the tools as a list of names.
+- **Older gold pieces** went too: the gold Premium buttons and boxes in the dialog, the tools and the limits are plain now.
 - Plans, prices, what each plan includes, checkout, and every address are unchanged. `tests/premium-quiet.test.ts` keeps the look.

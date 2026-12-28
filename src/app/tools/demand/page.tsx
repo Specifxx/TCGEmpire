@@ -270,7 +270,7 @@ export default async function DemandFinderPage({ searchParams }: { searchParams:
       )}
 
       {access === "free" && !result.failed && (
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-gold/30 bg-gold/5 px-4 py-3">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-ink-700 bg-ink-900/60 px-4 py-3">
           <p className="text-sm text-slate-300">
             {tier === "plus" ? (
               <>

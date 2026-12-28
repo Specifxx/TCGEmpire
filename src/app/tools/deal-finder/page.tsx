@@ -839,7 +839,7 @@ function LockedPreview() {
 function MorePremium({ more, unit }: { more: number; unit: string }) {
   if (more <= 0) return null;
   return (
-    <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-gold/30 bg-gold/5 px-4 py-3">
+    <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-ink-700 bg-ink-900/60 px-4 py-3">
       <p className="text-sm text-slate-300">
         <strong className="text-white">
           {more.toLocaleString()} more {more === 1 ? unit.replace(/s$/, "") : unit}

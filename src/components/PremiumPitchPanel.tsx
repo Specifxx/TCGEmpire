@@ -81,7 +81,7 @@ export function PremiumPitchPanel({
     );
   }
   return (
-    <div className="relative overflow-hidden bg-gradient-to-br from-ink-900 via-ink-950 to-ink-950">
+    <div className="relative overflow-hidden bg-ink-950">
       {/* The site's own mark, not a stock character — bled large and faint off
           the top-right corner as a watermark, the same spot the retired
           artwork occupied. Wrapped rather than relying on BrandLogo's own

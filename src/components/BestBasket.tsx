@@ -1040,7 +1040,7 @@ function PreviewCard({
           </span>
         </div>
       ) : freePlans ? (
-        <div className="mt-4 rounded-lg border border-gold/30 bg-gold/[0.06] p-3" data-free-plan-spent>
+        <div className="mt-4 rounded-lg border border-ink-700 bg-ink-900/60 p-3" data-free-plan-spent>
           <p className="text-sm text-slate-200">
             You&apos;ve used {Math.min(freePlans.used, freePlans.limit)} of {freePlans.limit} free store-by-store plans this month. They reset on{" "}
             {resetLabel(new Date(freePlans.resetsAt))} (UTC). Premium plans as many lists as you like.

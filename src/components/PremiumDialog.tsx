@@ -45,7 +45,7 @@ import {
 // A site-wide Premium upsell dialog so users can subscribe / start the trial from
 // wherever they hit a wall — no navigating to /premium first. Any client component
 // can trigger it via usePremiumDialog().open(). Styled as a compact market-terminal
-// panel (ink surfaces, gold accent, monospace figures) — deliberately not the green
+// panel (ink surfaces, plain ink accent since 2026-12-28, monospace figures) — deliberately not the green
 // "bubble" look.
 // `open(surface)` names WHERE the dialog was opened from — "gate:deal-finder",
 // "gate:portfolio" … (lib/premium-surface.ts) — so the click beacon, and the
@@ -63,7 +63,7 @@ export function usePremiumDialog() {
 }
 
 const GOLD_BTN =
-  "inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-ink-950 transition hover:brightness-110 disabled:opacity-50 aria-busy:pointer-events-none aria-busy:opacity-70";
+  "inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-bold text-ink-950 transition hover:opacity-90 disabled:opacity-50 aria-busy:pointer-events-none aria-busy:opacity-70";
 
 // The click's context: the feature the dialog was last opened for in this tab.
 function clickContext(signedIn: boolean) {
@@ -307,7 +307,7 @@ function PremiumDialog({ onClose, initialTier }: { onClose: () => void; initialT
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">RiftCompare</span>
             {/* The plan being sold: a Plus gate opens on Plus (QA, 2026-09-25). */}
-            <span className="rounded border border-gold/40 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold">
+            <span className="rounded border border-ink-600 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-200">
               {TIER_NAMES[sellTier]}
             </span>
           </div>
@@ -343,7 +343,7 @@ function PremiumDialog({ onClose, initialTier }: { onClose: () => void; initialT
               opens this dialog on Plus, and Premium's lock-in over a Plus
               checkout quoted the wrong price (QA, 2026-09-25). */}
           {!premium && sellTier === "premium" && premiumPriceIncreaseAnnounced() && (
-            <div className="mt-3 rounded-lg border border-gold/40 bg-gold/10 px-3 py-2 text-center text-xs font-semibold text-gold">
+            <div className="mt-3 rounded-lg border border-ink-700 bg-ink-900/60 px-3 py-2 text-center text-xs font-semibold text-slate-200">
               {premiumLockInHeadline()} It rises to {PREMIUM_NEXT_PRICE_AMOUNT}/{PREMIUM_PRICE_PERIOD}.
             </div>
           )}
@@ -380,7 +380,7 @@ function PremiumDialog({ onClose, initialTier }: { onClose: () => void; initialT
               // follows the subscriber's own interval — the route keeps it, so
               // an annual Plus member is billed Premium's yearly price.
               <div className="text-center">
-                <p className="text-sm font-semibold text-gold">✓ You&apos;re on Plus</p>
+                <p className="text-sm font-semibold text-slate-200">✓ You&apos;re on Plus</p>
                 <p className="mt-1 text-xs text-slate-400">
                   Premium plans the order: Best Basket&apos;s store-by-store plan for a deck, a list or the rest of a set, at
                   the minimum condition you set, a deck price watch that re-prices a saved list after every price update,
@@ -389,7 +389,7 @@ function PremiumDialog({ onClose, initialTier }: { onClose: () => void; initialT
                 {trialing ? (
                   <p className="mt-3 rounded-lg border border-ink-700 px-3 py-2 text-xs text-slate-300">
                     Plan changes open once your trial has converted — upgrade from{" "}
-                    <Link href="/premium" onClick={onClose} className="font-semibold text-gold hover:underline">
+                    <Link href="/premium" onClick={onClose} className="font-semibold text-white underline underline-offset-2">
                       your membership page
                     </Link>{" "}
                     then.
@@ -403,7 +403,7 @@ function PremiumDialog({ onClose, initialTier }: { onClose: () => void; initialT
               </div>
             ) : premium ? (
               <div className="text-center">
-                <p className="text-sm font-semibold text-gold">✓ You&apos;re Premium</p>
+                <p className="text-sm font-semibold text-slate-200">✓ You&apos;re Premium</p>
                 <Link href="/tools" onClick={onClose} className="btn-ghost mt-2 text-sm">Go to your tools →</Link>
               </div>
             ) : !premiumCheckout ? (
@@ -486,7 +486,7 @@ function PremiumDialog({ onClose, initialTier }: { onClose: () => void; initialT
               state this line would be a third "cancel anytime" under the
               button's own "· cancel anytime" caption. */}
           {!premium && sellTier === "premium" && premiumPriceIncreaseAnnounced() && (
-            <p className="mt-3 text-center text-[11px] font-medium text-gold/80 [[data-theme=light]_&]:text-gold">{premiumLockInLine()}</p>
+            <p className="mt-3 text-center text-[11px] font-medium text-slate-200">{premiumLockInLine()}</p>
           )}
           {/* One-off passes (lib/premium-pass.ts, 2026-12-11): the cheapest way in, one line, on /premium. */}
           {!premium && passButton && (
@@ -494,14 +494,14 @@ function PremiumDialog({ onClose, initialTier }: { onClose: () => void; initialT
               href="/premium?tab=passes&src=dialog"
               onClick={onClose}
               data-pass-link
-              className="mt-3 flex min-h-11 w-full items-center justify-center rounded-lg border border-gold/50 px-4 text-sm font-semibold text-gold transition hover:bg-gold/10"
+              className="mt-3 flex min-h-11 w-full items-center justify-center rounded-lg border border-ink-600 px-4 text-sm font-semibold text-white transition hover:bg-ink-800"
             >
               Try a day for {PASSES.day.label}, no subscription →
             </Link>
           )}
           {!premium && !passButton && (
             <p className="mt-3 text-center text-xs text-slate-400" data-pass-link>
-              <Link href="/premium#passes" onClick={onClose} className="font-semibold text-gold hover:underline">
+              <Link href="/premium#passes" onClick={onClose} className="font-semibold text-white underline underline-offset-2">
                 Or a one-off pass from {PASSES.day.label}, no subscription →
               </Link>
             </p>
