@@ -30943,6 +30943,19 @@ place of, the gradients, medals and graphics of 25 Dec. The same change on every
 - **Older gold pieces** went too: the gold Premium buttons and boxes in the dialog, the tools and the limits are plain now.
 - Plans, prices, what each plan includes, checkout, and every address are unchanged. `tests/premium-quiet.test.ts` keeps the look.
 
+## 2026-12-28 · A shop's own page tells its owner about the Store spotlight
+
+The owner asked for more partners. Cold pitches to shops have brought no paying customer; the shops that were interested wrote to us first. A shop
+owner reading their own store page was offered a badge to paste and never told the Spotlight exists. The badge section now ends with two sentences
+and a link to `/advertise#store-spotlight`, the same on RiftCompare, DexCompare, MTG Compare, OP Compare and TCG Prices. Existing pages only: no pop-up,
+no email, and the order of stores never changes. Read it by visits to `/advertise` and applications in the inbox.
+
+## 2026-12-28 · The price rise is said where free accounts already are
+
+Silver goes from US$4.99 to US$5.99 a month (US$39.99 to US$49.99 a year) for new members on 1 January, Sydney time. Only the plan page and the
+upgrade dialog said so, and member emails stay off (owner, 21 Dec). `PremiumRiseLine` puts the same sentence, as one line of plain text with a link, on
+the dashboard, watchlist and binder of free accounts. It goes by itself at the cutover. Clicks are counted as `nudge:price-rise`.
+
 ## 2026-12-28 · A watched card that is much cheaper on eBay or TCGplayer
 
 Owner: "for people with items on their watch list ... we can notify them when we see like an eBay price that's cheaper, or like a TCG player price that's

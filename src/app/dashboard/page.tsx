@@ -18,6 +18,7 @@ import { WelcomeChecklist } from "@/components/WelcomeChecklist";
 import { MemberBriefCard } from "@/components/MemberBriefCard";
 import { getMemberBrief } from "@/lib/member-brief";
 import { portfolioMovers } from "@/lib/portfolio-movers";
+import { PremiumRiseLine } from "@/components/PremiumRiseLine";
 import { PremiumSetup } from "@/components/PremiumSetup";
 import { HeardAboutUs } from "@/components/HeardAboutUs";
 import { getWelcomePicks } from "@/lib/welcome-picks";
@@ -105,6 +106,8 @@ export default async function DashboardPage() {
             hub showed this button). */}
         {premiumCheckoutEnabled() && tier != null && user.stripeCustomerId && <ManageSubscriptionButton />}
       </div>
+
+      <PremiumRiseLine member={!isFree || !premiumCheckoutEnabled()} />
 
       {/* The three-step setup checklist, FIRST on the page for a new account
           (2026-09-29). It renders nothing outside its 7-day window, once

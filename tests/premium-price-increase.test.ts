@@ -385,7 +385,7 @@ test("the dialog's Premium lock-in copy shows only while Premium is the plan sel
   assert.match(src, /\{TIER_NAMES\[sellTier\]\}\s*<\/span>/, "the header badge names the plan being sold");
 });
 
-test("the announcement names the decided 1 January 2027 date and the $5.99 / $49.99 prices (2026-12-08)", () => {
+test("the announcement names the decided 1 January 2027 date and the $5.99 / $49.99 prices (2026-12-08)", { skip: Date.now() >= PREMIUM_RISE_CUTOVER_MS && "the rise has happened" }, () => {
   assert.ok(premiumPriceIncreaseAnnounced(), "announced until the cutover");
   assert.match(premiumLockInLine(), /1 January 2027/);
   assert.match(premiumLockInLine(), /\$5\.99\/month or \$49\.99\/year/);
@@ -399,4 +399,15 @@ test("the 1 Jan 2027 cutover switches new checkouts to the rise Prices by date, 
   assert.match(premium, /PREMIUM_RISE_PRICE_ID = "price_[A-Za-z0-9]+"/);
   assert.match(premium, /PREMIUM_RISE_ANNUAL_PRICE_ID = "price_[A-Za-z0-9]+"/);
   assert.match(premium, /if \(Date\.now\(\) >= PREMIUM_RISE_CUTOVER_MS\)/);
+});
+
+test("a free account's own pages carry the rise as one plain line, drawn on each visit, never for a member (2026-12-28)", () => {
+  const line = read("src/components/PremiumRiseLine.tsx");
+  assert.match(line, /if \(member \|\| !premiumPriceIncreaseAnnounced\(\)\) return null;/);
+  assert.doesNotMatch(line, /"use client"|fixed|gradient|<button/, "one line of text, no pop-up");
+  for (const page of ["dashboard", "watching", "portfolio"]) {
+    const src = read(`src/app/${page}/page.tsx`);
+    assert.match(src, /<PremiumRiseLine member=\{[^}]*!premiumCheckoutEnabled\(\)\}/, page);
+    assert.match(src, /export const dynamic = "force-dynamic"/, `${page} is drawn per visit, so the line goes at the cutover`);
+  }
 });
