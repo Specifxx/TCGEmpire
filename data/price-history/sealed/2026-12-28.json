@@ -28,7 +28,7 @@
       "CA": 119999,
       "EU": 71400,
       "UK": 71999,
-      "US": 81200
+      "US": 83185
     },
     "LGC|Booster Pack": {
       "AU": 999,
@@ -115,9 +115,9 @@
     },
     "OGN|Booster Case": {
       "AU": 249995,
-      "CA": 134999,
+      "CA": 139999,
       "EU": 58500,
-      "US": 92395
+      "US": 92300
     },
     "OGN|Booster Pack": {
       "AU": 1900,
@@ -165,7 +165,7 @@
     },
     "OGN|Champion Deck (Viktor)": {
       "AU": 4000,
-      "CA": 8499,
+      "CA": 8999,
       "EU": 3990,
       "SG": 6912,
       "US": 4599
@@ -219,11 +219,11 @@
     },
     "RAD|Booster Box": {
       "AU": 16995,
-      "CA": 11999,
+      "CA": 12795,
       "EU": 7900,
       "SG": 10854,
       "UK": 7199,
-      "US": 8495
+      "US": 7645
     },
     "RAD|Booster Case": {
       "AU": 110000,
@@ -335,11 +335,11 @@
       "EU": 8990,
       "SG": 15070,
       "UK": 9430,
-      "US": 14950
+      "US": 14995
     },
     "SFD|Booster Case": {
       "AU": 174000,
-      "CA": 124999,
+      "CA": 162499,
       "EU": 59789,
       "UK": 66750,
       "US": 99895
@@ -352,7 +352,7 @@
       "US": 600
     },
     "SFD|Bulk Runes": {
-      "US": 1599
+      "US": 999
     },
     "SFD|Bulk Runes Case": {
       "US": 7399
@@ -523,14 +523,14 @@
       "EU": 8300,
       "SG": 12061,
       "UK": 7499,
-      "US": 9999
+      "US": 9189
     },
     "VEN|Booster Case": {
       "AU": 125870,
       "CA": 94999,
       "EU": 56900,
       "UK": 49999,
-      "US": 62000
+      "US": 61997
     },
     "VEN|Booster Pack": {
       "AU": 1000,
@@ -546,7 +546,7 @@
       "EU": 2750,
       "SG": 4219,
       "UK": 2000,
-      "US": 2800
+      "US": 3495
     },
     "VEN|Bundle Case": {
       "US": 46999
@@ -579,7 +579,7 @@
       "EU": 1500,
       "SG": 2259,
       "UK": 1615,
-      "US": 1000
+      "US": 800
     },
     "VEN|Showdown Decks Display": {
       "AU": 19495,
@@ -656,7 +656,7 @@
     "riftboundleagueoflegendsarcaneboxset": {
       "AU": 117894,
       "CA": 97000,
-      "US": 34149
+      "US": 35000
     },
     "riftboundleagueoflegendsarcaneboxseteng": {
       "EU": 54499
@@ -716,8 +716,8 @@
       "CA": 145000
     },
     "riftboundworldsbundle2025": {
-      "CA": 149999,
-      "US": 59900
+      "CA": 92499,
+      "US": 59700
     },
     "riftboundworldsbundle2025rwb": {
       "CA": 139999
@@ -726,7 +726,7 @@
       "US": 16500
     },
     "riftboundxkdacouturecollection": {
-      "US": 23000
+      "US": 24999
     },
     "riftboundxkdacouturecollectionsealedprom": {
       "CA": 34999,
