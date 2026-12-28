@@ -30868,3 +30868,12 @@ From the weekly data loop.
   British "Bloodharbour", and "booster display" for a booster box. The number and the set are one more alternative beside the whole phrase
   (`readPrinting`), so they only add cards; a number no such card has still finds nothing. `/price-guide` reads them the same way, and gained the
   any-order words `/browse` has had since 12 Nov.
+
+## 2026-12-28 · The AI-search audit reads a product page's own heading block
+
+`scripts/aeo-audit.ts` threw away every `<header>`, also one inside `<main>`. TCG Prices, SWU, FaB, YGO, Lorcana and Cyberpunk product pages
+keep the h1 and the dated price sentence there, so the audit said they had no answer line when they did.
+
+- With a `<main>`, only footer, nav and aside are dropped; without one, the `<header>` still goes, since it can only be the site's bar
+  (`scripts/page-text.ts`, `tests/page-text.test.ts`).
+- Those six sites' scores from before this fix do not compare with later ones: the change is the measurement. The audit's summary says so.
