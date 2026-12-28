@@ -11,6 +11,8 @@ import { Filters } from "../Filters";
 // The card database's filters (owner, 2026-12-25: the CSFloat/Skinport column can go, "there is probably a better design"). The three
 // questions a buyer asks first are one tap each, in view: which set, which domain, how much. Everything else (rarity, type, printing, an
 // exact price, a name) is the same Filters panel as before, in a sheet behind "All filters", so the cards get the page's whole width.
+// Below 1024px the pills would run off the side of the screen (a phone showed 2 of 12, a visitor could not find the rest, 2026-12-28), so
+// there each question is one named button, all in view, and opens the sheet at its own part.
 // It writes the same query string as the panel (lib/filter-params.ts); nothing here is a new URL shape.
 
 /** One drawn mark per domain, so a filter reads without its word. */
@@ -37,6 +39,17 @@ export function FilterDeck({ basePath = "/browse", currency, hideSet = false }: 
   const sp = useMemo(() => new URLSearchParams(optimistic), [optimistic]);
   const sheet = useRef<HTMLDialogElement>(null);
   const [opened, setOpened] = useState(false);
+  const openAt = (facet?: string) => {
+    setOpened(true);
+    sheet.current?.showModal();
+    // Once the panel is drawn (its first open) bring the part that was asked for to the top of the sheet.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!sheet.current) return;
+      const part = facet ? sheet.current.querySelector(`[data-facet="${facet}"]`) : null;
+      if (part) part.scrollIntoView({ block: "start" });
+      else sheet.current.scrollTop = 0;
+    }));
+  };
 
   function update(facet: string, mutate: (p: URLSearchParams) => void) {
     const next = new URLSearchParams(optimistic);
@@ -63,10 +76,57 @@ export function FilterDeck({ basePath = "/browse", currency, hideSet = false }: 
   const short = sym.slice(-1);
   const bucketOn = (b: (typeof BUCKETS)[number]) => (sp.get("min") ?? "") === (b.min ?? "") && (sp.get("max") ?? "") === (b.max ?? "");
   const bucketLabel = (b: (typeof BUCKETS)[number]) => (!b.min ? `Under ${sym}${b.max}` : !b.max ? `${short}${b.min}+` : `${short}${b.min}–${b.max}`);
-  const hidden = ["rarity", "type", "variant", "sig", "over", "ult", "promo", "printing", "priced"].reduce((n, k) => n + (sp.get(k)?.split(",").filter(Boolean).length ?? 0), 0);
+  const count = (...keys: string[]) => keys.reduce((n, k) => n + (sp.get(k)?.split(",").filter(Boolean).length ?? 0), 0);
+  const printings = count("variant", "sig", "over", "ult", "promo", "printing");
+  const hidden = count("rarity", "type", "priced") + printings;
+  const facets: { key: string; label: string; n: number }[] = [
+    ...(hideSet ? [] : [{ key: "set", label: "Set", n: count("set") }]),
+    { key: "domain", label: "Domain", n: count("domain") },
+    { key: "price", label: "Price", n: (sp.get("min") || sp.get("max") ? 1 : 0) + count("priced") },
+    { key: "rarity", label: "Rarity", n: count("rarity") },
+    { key: "type", label: "Type", n: count("type") },
+    // A set's page has room for it; on the whole list it is in the sheet and counted on "All filters".
+    ...(hideSet ? [{ key: "printing", label: "Printing", n: printings }] : []),
+  ];
+  const buckets = (
+    <div className="deck-group" role="group" aria-label={`Price in ${currency}`}>
+      {BUCKETS.map((b) => (
+        <button
+          key={`${b.min ?? ""}-${b.max ?? ""}`}
+          type="button"
+          aria-pressed={bucketOn(b)}
+          onClick={() => {
+            const on = bucketOn(b);
+            update("price", (p) => {
+              p.delete("min");
+              p.delete("max");
+              if (on) return;
+              if (b.min) p.set("min", b.min);
+              if (b.max) p.set("max", b.max);
+            });
+          }}
+          className="deck-price"
+        >
+          {bucketLabel(b)}
+        </button>
+      ))}
+    </div>
+  );
 
   return (
     <>
+      <div className="deck-facets" role="group" aria-label="Filters">
+        {facets.map((f) => (
+          <button key={f.key} type="button" className="deck-facet" aria-haspopup="dialog" data-on={f.n > 0 || undefined} onClick={() => openAt(f.key)}>
+            {f.label}
+            {f.n > 0 ? <i>{f.n}</i> : <svg aria-hidden viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>}
+          </button>
+        ))}
+        <button type="button" className="deck-facet" aria-haspopup="dialog" onClick={() => openAt()}>
+          All filters
+          {!hideSet && printings > 0 && <i>{printings}</i>}
+        </button>
+      </div>
       {!hideSet && <div className="deck-sets" role="group" aria-label="Set">
         {SETS.map((s) => (
           <button key={s.code} type="button" aria-pressed={has("set", s.code)} onClick={() => toggle("set", s.code)} className="deck-set">
@@ -88,37 +148,13 @@ export function FilterDeck({ basePath = "/browse", currency, hideSet = false }: 
               );
             })}
           </div>
-          <div className="deck-group" role="group" aria-label={`Price in ${currency}`}>
-            {BUCKETS.map((b) => (
-              <button
-                key={`${b.min ?? ""}-${b.max ?? ""}`}
-                type="button"
-                aria-pressed={bucketOn(b)}
-                onClick={() => {
-                  const on = bucketOn(b);
-                  update("price", (p) => {
-                    p.delete("min");
-                    p.delete("max");
-                    if (on) return;
-                    if (b.min) p.set("min", b.min);
-                    if (b.max) p.set("max", b.max);
-                  });
-                }}
-                className="deck-price"
-              >
-                {bucketLabel(b)}
-              </button>
-            ))}
-          </div>
+          {buckets}
         </div>
         <button
           type="button"
           className="deck-all"
           aria-haspopup="dialog"
-          onClick={() => {
-            setOpened(true);
-            sheet.current?.showModal();
-          }}
+          onClick={() => openAt()}
         >
           <svg aria-hidden viewBox="0 0 24 24"><path d="M4 7h10m4 0h2M4 17h2m4 0h10M14 7a2 2 0 1 0 4 0 2 2 0 0 0-4 0ZM6 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z" /></svg>
           All filters
@@ -133,7 +169,7 @@ export function FilterDeck({ basePath = "/browse", currency, hideSet = false }: 
           if (e.target === e.currentTarget) e.currentTarget.close();
         }}
       >
-        {opened && <Filters basePath={basePath} hideSet={hideSet} currency={currency} onDone={() => sheet.current?.close()} />}
+        {opened && <Filters basePath={basePath} hideSet={hideSet} currency={currency} priceQuick={buckets} onDone={() => sheet.current?.close()} />}
       </dialog>
     </>
   );
