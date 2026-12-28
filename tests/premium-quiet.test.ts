@@ -38,3 +38,7 @@ test("the header's own Premium link is plain text, never a coloured pill", () =>
   if (!existsSync(f)) return;
   assert.doesNotMatch(readFileSync(f, "utf8"), /href="\/premium"[\s\S]{0,300}(?:gradient|bg-\[#|bg-amber)/);
 });
+
+test("the plans, the tools and the dashboard sit on the plain page, without the site's coloured glow", () => {
+  assert.match(css, /^body:has\(\.pl-cards, \.pl-tool, \.pl-home\) \{ background-image: none !important; \}$/m);
+});

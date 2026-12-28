@@ -246,4 +246,7 @@
 .pl-mlist ul { margin: 0 0 8px 2px; border-left: 1px solid var(--p-line); padding-left: 14px; }
 .pl-mlist li a { display: flex; align-items: center; min-height: 44px; font-size: 0.96rem; color: var(--p-mut); }
 .pl-mlist li .pl-mlist-all { font-weight: 600; color: var(--p-ink); }
+/* The plans, the tools and the dashboard sit on the plain page: the site's coloured glow behind every page is off here. */
+body:has(.pl-cards, .pl-tool, .pl-home) { background-image: none !important; }
+body:has(.pl-cards, .pl-tool, .pl-home)::before, body:has(.pl-cards, .pl-tool, .pl-home)::after { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .pl *, .pl *::before { animation: none !important; transition: none !important; } }
