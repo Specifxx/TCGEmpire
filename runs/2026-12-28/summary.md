@@ -4,11 +4,11 @@ _Reader fixed 28 Dec 2026: text in a `<header>` inside `<main>` is now read. Sco
 
 | Site | AEO score | Sitemap URLs | llms.txt | Schema types (sample) | Findings |
 |---|---|---|---|---|---|
-| riftcompare.com | 83 | 2596 | 200 | Organization, Person, Country, ContactPoint, WebSite, SearchAction, EntryPoint, ItemList | robots blocks sampled pages for meta-externalagent (3)<br>7 pages show an answer date older than 3 days |
+| riftcompare.com | 83 | 2595 | 200 | Organization, Person, Country, ContactPoint, WebSite, SearchAction, EntryPoint, ItemList | robots blocks sampled pages for meta-externalagent (3)<br>7 pages show an answer date older than 3 days |
 | dexcompare.io | 95 | 168 | 200 | FAQPage, Question, Answer, Organization, ContactPoint, WebSite, SearchAction, EntryPoint | 1 pages show an answer date older than 3 days<br>duplicate titles: DexCompare — Pokémon sealed prices & stock from 960 stores |
 | mtgcompare.app | 88 | 3103 | 200 | BreadcrumbList, ListItem, Organization, ContactPoint, WebSite, SearchAction, EntryPoint, Product | 5 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>2 pages show an answer date older than 3 days |
 | opcompare.app | 74 | 1234 | 200 | Organization, Country, ContactPoint, WebSite, SearchAction, EntryPoint, ItemList, ListItem | robots blocks sampled pages for meta-externalagent (3)<br>11 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>7 pages show an answer date older than 3 days |
-| tcgprices.app | 74 | 283 | 200 | Organization, WebSite, ItemList, ListItem, FAQPage, Question, Answer, Product | robots blocks sampled pages for meta-externalagent (2)<br>10 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>3 pages show an answer date older than 3 days |
+| tcgprices.app | 74 | 281 | 200 | Organization, WebSite, ItemList, ListItem, FAQPage, Question, Answer, Product | robots blocks sampled pages for meta-externalagent (2)<br>10 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>3 pages show an answer date older than 3 days |
 | lorcanacompare.com | 84 | 225 | 200 | Organization, WebSite, SearchAction, ItemList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>5 of 19 pages carry no Product/ItemList/Article/FAQ schema<br>2 pages show an answer date older than 3 days<br>duplicate titles: Lorcana Booster Box Prices — 617 Stores | Lorcana Compare |
 | gundamcompare.com | 84 | 1081 | 200 | Organization, WebSite, SearchAction, ItemList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>9 of 16 pages carry no Product/ItemList/Article/FAQ schema<br>2 pages show an answer date older than 3 days<br>duplicate titles: Gundam Booster Box Prices — 393 Stores | Gundam Compare |
 | cyberpunkcompare.com | 84 | 54 | 200 | Organization, WebSite, SearchAction, ItemList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>8 of 18 pages carry no Product/ItemList/Article/FAQ schema<br>4 pages show an answer date older than 3 days<br>duplicate titles: Cyberpunk TCG Booster Box Prices | Cyberpunk Compare |
@@ -21,7 +21,7 @@ _Reader fixed 28 Dec 2026: text in a `<header>` inside `<main>` is now read. Sco
 | tcgreleasedates.com | 85 | 110 | 200 | WebSite, Organization, BreadcrumbList, ListItem | home schema has no sameAs<br>24 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>14 pages show an answer date older than 3 days |
 | compareempire.com | 89 | 571 | 200 | Organization, ContactPoint, WebSite, BreadcrumbList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>9 of 24 pages carry no Product/ItemList/Article/FAQ schema |
 | kaeyoung.com | 0 | - | - |  | home returned 503 |
-| scentcompare.app | 86 | 451 | 200 | Organization, WebSite, FAQPage, Question, Answer, Product, Brand, AggregateOffer | home schema has no sameAs<br>16 of 19 pages carry no Product/ItemList/Article/FAQ schema<br>1 pages show an answer date older than 3 days |
+| scentcompare.app | 86 | 452 | 200 | Organization, WebSite, FAQPage, Question, Answer, Product, Brand, AggregateOffer | home schema has no sameAs<br>16 of 19 pages carry no Product/ItemList/Article/FAQ schema<br>1 pages show an answer date older than 3 days |
 | www.camcompare.app | 89 | 2821 | 200 | Organization, WebSite, FAQPage, Question, Answer, BreadcrumbList, ListItem, ItemList | home schema has no sameAs<br>12 of 24 pages carry no Product/ItemList/Article/FAQ schema |
 
 ## GEO (worth citing once read)
@@ -31,7 +31,7 @@ _Reader fixed 28 Dec 2026: text in a `<header>` inside `<main>` is now read. Sco
 | riftcompare.com | 100 | clean |
 | dexcompare.io | 100 | clean |
 | mtgcompare.app | 85 | 13 of 24 pages have no question heading or FAQ to quote |
-| opcompare.app | 65 | 13 of 24 pages have no question heading or FAQ to quote<br>2 of 6 product pages carry no fresh date (schema dateModified/priceValidUntil or a visible date within 3 days)<br>2 of 6 product answer lines don't name the store ("$X at Store") |
+| opcompare.app | 75 | 13 of 24 pages have no question heading or FAQ to quote<br>2 of 6 product pages carry no fresh date (schema dateModified/priceValidUntil or a visible date within 3 days) |
 | tcgprices.app | 85 | 12 of 24 pages have no question heading or FAQ to quote |
 | lorcanacompare.com | 86 | 2 of 3 product answer lines don't name the store ("$X at Store")<br>home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord) |
 | gundamcompare.com | 71 | 9 of 16 pages have no question heading or FAQ to quote<br>3 of 3 product pages have no FAQPage<br>home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord) |
@@ -55,7 +55,7 @@ _Reader fixed 28 Dec 2026: text in a `<header>` inside `<main>` is now read. Sco
 | riftcompare.com | 53 | 100% | 30/30 | 23/23 | - |  |
 | dexcompare.io | 121 | 100% | 64/64 | 54/54 | 3/3 |  |
 | mtgcompare.app | 171 | 100% | 83/83 | 86/86 | 2/2 |  |
-| opcompare.app | 212 | 100% | 141/141 | 71/71 | - |  |
+| opcompare.app | 209 | 100% | 138/138 | 71/71 | - |  |
 | tcgprices.app | 0 | - | - | - | - |  |
 | lorcanacompare.com | 0 | - | - | - | - |  |
 | gundamcompare.com | 0 | - | - | - | - |  |
