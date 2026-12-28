@@ -107,6 +107,7 @@ export function GET() {
   // Machine-readable data endpoints first — the highest-value surface for agents.
   lines.push("## Data (machine-readable)");
   lines.push(`- [RiftCompare Index (JSON)](${abs("/api/v1/index.json")}): the live index level, deltas, key stats and constituents.`);
+  lines.push(`- [Price file (JSON)](${abs("/prices.json")}): every card's cheapest in-stock store price in each market, in that market's own currency, with a link to its page. Free to use with a visible link; open to every origin.`);
   lines.push(`- [Per-card prices (JSON)](${abs("/api/v1/card/<id>/prices.json")}): the lowest in-stock price for one card in each of the six markets.`);
   lines.push(`- [Per-card listings (JSON)](${abs("/api/v1/card/<id>/listings.json")}?market=US): every store's listing for one card in one market, cheapest first by item price (\`ship\` is null where the store quotes postage only at checkout) — pass \`?market=\`.`);
   lines.push(`- [Sealed products (JSON)](${abs("/api/v1/sealed.json")}?market=US): booster boxes, packs and bundles with each store's price in one market; every link opens the product's page.`);

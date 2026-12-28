@@ -30868,3 +30868,14 @@ From the weekly data loop.
   British "Bloodharbour", and "booster display" for a booster box. The number and the set are one more alternative beside the whole phrase
   (`readPrinting`), so they only add cards; a number no such card has still finds nothing. `/price-guide` reads them the same way, and gained the
   any-order words `/browse` has had since 12 Nov.
+
+## 2026-12-28 · RiftCompare has the free price file too
+
+A developer building a card news site for an Australian client asked for the file the sister sites have had since 8 Nov. The owner wanted
+that enquiry acted on.
+
+- `/prices.json`: every card's cheapest in-stock price per market, the same shape and licence as TCG Prices, DexCompare, MTG Compare and
+  OP Compare (free for any use with a visible link). Singles only for now.
+- **Store prices only.** It reads the store-only day file (`data/price-history/store-cards`), not the series behind `/api/v1/cards.json`,
+  which takes the cheapest row of any retailer, TCGplayer and eBay included: their terms do not let us pass their prices on.
+- One static file written at the build: no function, no database, noindex. A release is what changes it, so once a day.
