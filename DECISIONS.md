@@ -30942,3 +30942,19 @@ place of, the gradients, medals and graphics of 25 Dec. The same change on every
 - **Dashboard:** a plain heading, and the tools as a list of names.
 - **Older gold pieces** went too: the gold Premium buttons and boxes in the dialog, the tools and the limits are plain now.
 - Plans, prices, what each plan includes, checkout, and every address are unchanged. `tests/premium-quiet.test.ts` keeps the look.
+
+## 2026-12-28 · A watched card that is much cheaper on eBay or TCGplayer
+
+Owner: "for people with items on their watch list ... we can notify them when we see like an eBay price that's cheaper, or like a TCG player price that's
+cheaper, that directly links them to our affiliates." `lib/cheaper-watch.ts` finds it; the watchlist (page and drawer) and the weekly alert email say it.
+
+- **Separate from the alert price.** That still never contains eBay (2026-09-25): drops, targets, restocks and baselines are unchanged, and a find writes
+  none of them. It has its own columns (`cheaperNotifiedAt`, `cheaperNotifiedCents`).
+- **What counts.** eBay's row for the watch's own market, with stated postage, against the cheapest other copy in stock, TCGplayer included. TCGplayer in the
+  US only, against the cheapest other shop. Same finish, Near Mint or unstated, seen inside 36 hours. Over 60% under is a wrong printing more often than a
+  bargain, so nothing is said.
+- **Where.** On the list from 10% and 1.00 under: a tagged link labelled Ad, surface `watch_cheaper`, for the newest 60 watches. By email from 15% and
+  2.00 under, eBay postage known, only when nothing else fired for the card, once per card per 30 days unless it falls 10% more.
+- **Not more mail than people signed up for.** It is an item in the watch email they asked for, under the same one-a-week cap, pause, snooze and daily
+  budget, and may open at most 10 emails a run (`CHEAPER_SEND_CAP`). eBay links in email still open our card page (EPN has not approved email).
+- **Not the bell.** `NotificationBell` left the header on 2026-09-19, so a `Notification` row reaches nobody.

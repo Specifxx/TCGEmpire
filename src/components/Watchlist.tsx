@@ -7,6 +7,7 @@ import { CardImage } from "./CardImage";
 import { PriceWatchButton } from "./PriceWatchButton";
 import { TargetPriceField } from "./TargetPriceField";
 import { BulkTargets } from "./BulkTargets";
+import { CheaperFindLine, type CheaperLine } from "./CheaperFindLine";
 import { PremiumButton } from "./PremiumButton";
 import { VariantBadge, OvernumberedBadge, SignatureBadge, CrystalRoseBadge, UltimateBadge } from "./Badge";
 import { useCountry } from "./CountryProvider";
@@ -43,6 +44,8 @@ interface WatchItem {
   // Set by an alert email's "Snooze 30 days": no email about this card until then.
   snoozedUntil?: string | null;
   createdAt: string;
+  // An eBay or TCGplayer copy under the cheapest shop, when there is one (lib/cheaper-watch.ts).
+  cheaper?: CheaperLine | null;
   card: CardTileData;
 }
 
@@ -235,8 +238,8 @@ export function Watchlist({
             // the whole grid cell, pushing the baseline line and the "Notify me
             // at" field out of the cell and under the next row, the ad block
             // or the footer (QA, 2026-09-25). Here the tile fills only the
-            // first, 1fr track; the two lines below keep their own space.
-            <div key={it.id} className="grid grid-rows-[1fr_auto_auto]">
+            // first, 1fr track; the lines below keep their own space.
+            <div key={it.id} className="grid grid-rows-[1fr_auto_auto_auto]">
               <CardTile card={it.card} />
               <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-500">
                 {text != null ? (
@@ -265,6 +268,7 @@ export function Watchlist({
                 onSaved={(cents) => onTargetSaved(it.id, cents)}
                 className="mt-2"
               />
+              <CheaperFindLine find={it.cheaper} market={it.market} cardId={it.cardId} cardName={cardDisplayName(it.card.name, it.card)} className="mt-2" />
             </div>
           );
         })}
@@ -373,6 +377,7 @@ function WatchRow({
           <PriceWatchButton cardId={card.id} />
         </div>
       </div>
+      <CheaperFindLine find={item.cheaper} market={item.market} cardId={card.id} cardName={name} className="mt-3" />
       {/* Below the row, outside its link: an input inside a link would follow
           the link on every tap. */}
       <TargetPriceField

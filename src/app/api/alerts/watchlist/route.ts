@@ -10,6 +10,13 @@ import { alertBaselineSeed, alertPairKey, computeAlertPrices } from "@/lib/alert
 import { FREE_LIMIT_STATUS, freeLimitBody } from "@/lib/free-limits";
 import { watchAllowance } from "@/lib/free-limits-server";
 import { rewardWatch } from "@/lib/coins-server";
+import { findCheaper } from "@/lib/cheaper-watch";
+import { affiliateUrl } from "@/lib/affiliate";
+import { COUNTRIES, currencyOf, type Country } from "@/lib/country";
+import type { CheaperLine } from "@/components/CheaperFindLine";
+
+/** Watches, newest first, checked for a cheaper eBay or TCGplayer copy per request: bounds the listings read. */
+const CHEAPER_LOOKUP = 60;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // The ACCOUNT-scoped half of price watches.
@@ -99,7 +106,31 @@ export async function GET(req: Request) {
     .then((r) => r != null)
     .catch(() => null);
 
-  return NextResponse.json({ items, paused }, { headers: { "Cache-Control": "no-store" } });
+  // A cheaper eBay or TCGplayer copy per watch (owner, 2026-12-28; lib/cheaper-watch.ts), as a tagged link. An extra: a
+  // failed read leaves the list exactly as it was.
+  const pairs = items
+    .filter((i) => Object.prototype.hasOwnProperty.call(COUNTRIES, i.market))
+    .slice(0, CHEAPER_LOOKUP)
+    .map((i) => ({ cardId: i.cardId, market: i.market as Country }));
+  const finds = pairs.length ? await findCheaper(prisma, pairs).catch(() => null) : null;
+  const withFinds = items.map((i) => {
+    const f = finds?.get(alertPairKey(i.market, i.cardId));
+    if (!f) return i;
+    const cheaper: CheaperLine = {
+      retailer: f.retailer,
+      name: f.name,
+      href: affiliateUrl(f.url, f.retailer, "/watching"),
+      totalCents: f.totalCents,
+      postageKnown: f.postageCents != null,
+      shopName: f.shopName,
+      shopCents: f.shopCents,
+      savePct: f.savePct,
+      currency: currencyOf(i.market as Country),
+    };
+    return { ...i, cheaper };
+  });
+
+  return NextResponse.json({ items: withFinds, paused }, { headers: { "Cache-Control": "no-store" } });
 }
 
 const schema = z.object({

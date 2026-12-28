@@ -27,6 +27,7 @@ import { shippingFor } from "./shipping";
 import { formatMoney } from "./format";
 import { DROP_MIN_CENTS, DROP_MIN_PCT } from "./alert-thresholds";
 import { recentlyEmailedAddresses } from "./alert-budget";
+import { findCheaper, shouldEmailCheaper, type CheaperFind } from "./cheaper-watch";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // PRICE ALERTS — what fires, and when (rules as of 2026-09-25, DECISIONS.md
@@ -50,6 +51,11 @@ import { recentlyEmailedAddresses } from "./alert-budget";
 //                seen sold out by two runs (soldOutRuns), now priced again.
 //   • LISTED     never priced when watched, priced now — labelled PRE-ORDER
 //                while the card's set has not released (isPreorderSetCode).
+//   • CHEAPER    an eBay or TCGplayer copy at least 15% (and 2.00) under the
+//                cheapest shop (lib/cheaper-watch.ts; owner, 2026-12-28). Sent
+//                only when nothing above fired for the card, once per card per
+//                30 days unless it falls a further 10%. Never a baseline: it
+//                moves no price, anchor or watermark.
 //   At most one digest per address per week; no reminders.
 // PLUS (targets up to PLUS_TARGET_ALERT_LIMIT) / PREMIUM (unlimited) — every
 // run, i.e. after both imports, with no weekly cap:
@@ -78,6 +84,7 @@ export interface AlertRunSummary {
   restocks: number; // watches back in stock after being sold out for RESTOCK_MIN_SOLDOUT_MS
   targets: number; // honoured targets (paid, or a free account's one) at or below, worth telling (sent or deferred)
   belowMarket: number; // entitled watches ≥ BELOW_MARKET_MIN_PCT under TCGplayer market, material vs the reference
+  cheaper: number; // watches with an eBay or TCGplayer copy well under the shops, worth telling (sent or deferred)
   suppressed: number; // drops NOT emailed: not material against the reference — anti-spam
   outlierHeld: number; // new lows > OUTLIER_DROP_PCT under the last price, held for one run
   cooldown: number; // paid triggers skipped inside their PAID_COOLDOWN_MS per-card cooldown (baseline held)
@@ -175,6 +182,9 @@ export const FIRST_PRICE_SEND_CAP = 25;
 // Most NEW digests the paid triggers may open in one run, beside the budget —
 // a bug must not be able to spend the day's quota on one run.
 export const PAID_SEND_CAP = 30;
+
+/** Digests a "cheaper on eBay / TCGplayer" item may open per run: it trickles out, it never floods. */
+export const CHEAPER_SEND_CAP = 10;
 
 // Most NEW drop digests one run may open to an address we have NEVER emailed
 // (review, 2026-09-25). /api/alerts/subscribe enrols any posted address with no
@@ -469,6 +479,8 @@ export async function runPriceAlerts(deps: AlertRunDeps = {}, opts: AlertRunOpti
       pendingLowCents: true,
       dropAnchorCents: true,
       snoozedUntil: true,
+      cheaperNotifiedAt: true,
+      cheaperNotifiedCents: true,
       createdAt: true,
       unsubToken: true,
       // Whether this watch belongs to an account — decides if the email
@@ -503,6 +515,7 @@ export async function runPriceAlerts(deps: AlertRunDeps = {}, opts: AlertRunOpti
     restocks: 0,
     targets: 0,
     belowMarket: 0,
+    cheaper: 0,
     suppressed: 0,
     outlierHeld: 0,
     cooldown: 0,
@@ -582,6 +595,12 @@ export async function runPriceAlerts(deps: AlertRunDeps = {}, opts: AlertRunOpti
     tcgByMarket.set(market, await loadTcgMarket(market, [...ids]).catch(() => new Map<string, TcgMarketRef>()));
   }
 
+  // Cheaper on eBay or TCGplayer: the daily run only. A failed read switches it off for this run.
+  const cheaperBy =
+    baselineOnly || scope !== "all"
+      ? new Map<string, CheaperFind>()
+      : await findCheaper(db, rows.map((a) => ({ cardId: a.card.id, market: a.market })), now).catch(() => new Map<string, CheaperFind>());
+
   // THE DAILY BUDGET: distinct addresses emailed in the last
   // ALERT_BUDGET_WINDOW_MS, by any run. (A baseline pass sends nothing.)
   const budget = deps.dailyBudget ?? alertDailyBudget();
@@ -617,7 +636,7 @@ export async function runPriceAlerts(deps: AlertRunDeps = {}, opts: AlertRunOpti
     a: Row & { market: Country };
     item: PriceDropItem;
     paid: boolean; // exempt from the weekly cap
-    cap: "paid" | "first" | "drop";
+    cap: "paid" | "first" | "drop" | "cheaper";
     order: number;
   }
   const candidates: Candidate[] = [];
@@ -679,6 +698,37 @@ export async function runPriceAlerts(deps: AlertRunDeps = {}, opts: AlertRunOpti
       releasedOn: preorder ? setByCode(a.card.setCode)?.releasedOn ?? null : null,
       actions,
       ...extra,
+    };
+  };
+
+  // The find leads the item's stores (its Buy opens our card page for eBay, the tagged listing for TCGplayer:
+  // emailBuyUrl); the shops it beats follow, so the comparison is in the email.
+  const cheaperItem = (a: Row & { market: Country }, ap: AlertPrice, f: CheaperFind): PriceDropItem => {
+    const item = buildItem(a, ap, "cheaper", { cents: null, basis: null }, { condition: f.condition, checkedAt: f.checkedAt });
+    const lead: AlertStore = {
+      retailer: f.retailer,
+      name: f.name,
+      url: affiliateUrl(f.url, f.retailer, "/email-alert-cheaper"),
+      priceCents: f.priceCents,
+      condition: f.condition,
+      postageCents: f.postageCents,
+      postageBasis: f.postageCents == null ? null : "listing",
+      postageUpTo: false,
+      deliveredCents: f.postageCents == null ? null : f.totalCents,
+    };
+    return {
+      ...item,
+      currentCents: f.priceCents,
+      stores: [lead, ...item.stores.filter((s) => s.retailer !== f.retailer)].slice(0, 3),
+      cheaper: {
+        venue: f.name,
+        totalCents: f.totalCents,
+        postageKnown: f.postageCents != null,
+        shopName: f.shopName,
+        shopCents: f.shopCents,
+        saveCents: f.saveCents,
+        savePct: f.savePct,
+      },
     };
   };
 
@@ -836,6 +886,14 @@ export async function runPriceAlerts(deps: AlertRunDeps = {}, opts: AlertRunOpti
       }
     }
 
+    if (!cand) {
+      const find = cheaperBy.get(alertPairKey(a.market, a.card.id));
+      if (find && shouldEmailCheaper({ find, cheaperNotifiedAt: a.cheaperNotifiedAt, cheaperNotifiedCents: a.cheaperNotifiedCents, now })) {
+        summary.cheaper++;
+        cand = { a, item: cheaperItem(a, ap, find), paid: false, cap: "cheaper", order };
+      }
+    }
+
     if (!cand) return;
     // SNOOZED ("Snooze 30 days" in the email): not emailed, but the baseline
     // advances so nothing backs up behind the snooze.
@@ -872,7 +930,7 @@ export async function runPriceAlerts(deps: AlertRunDeps = {}, opts: AlertRunOpti
   const byEmail = new Map<string, { token: string; items: PriceDropItem[]; anonymous: boolean; userId: string | null }>();
   const notifiedIds = new Set<string>();
   const deferred: Candidate[] = [];
-  const opened = { paid: 0, first: 0, drop: 0, firstContact: 0, budget: 0 };
+  const opened = { paid: 0, first: 0, drop: 0, cheaper: 0, firstContact: 0, budget: 0 };
   const queue = (c: Candidate) => {
     const { a, item } = c;
     const bucket = byEmail.get(a.email) ?? { token: a.unsubToken, items: [], anonymous: true, userId: null };
@@ -899,6 +957,7 @@ export async function runPriceAlerts(deps: AlertRunDeps = {}, opts: AlertRunOpti
     if (!c.paid && quiet(email)) reason = "week";
     else if (c.cap === "paid" && opened.paid >= PAID_SEND_CAP) reason = "cap";
     else if (c.cap === "first" && opened.first >= FIRST_PRICE_SEND_CAP) reason = "cap";
+    else if (c.cap === "cheaper" && opened.cheaper >= CHEAPER_SEND_CAP) reason = "cap";
     else if (c.cap === "drop" && firstContact && opened.firstContact >= FIRST_CONTACT_SEND_CAP) reason = "cap";
     else if (opensBudget && opened.budget >= runBudget) reason = "budget";
     if (reason) {
@@ -908,6 +967,7 @@ export async function runPriceAlerts(deps: AlertRunDeps = {}, opts: AlertRunOpti
     }
     if (c.cap === "paid") opened.paid++;
     else if (c.cap === "first") opened.first++;
+    else if (c.cap === "cheaper") opened.cheaper++;
     else if (firstContact) opened.firstContact++;
     if (opensBudget) opened.budget++;
     queue(c);
@@ -920,7 +980,8 @@ export async function runPriceAlerts(deps: AlertRunDeps = {}, opts: AlertRunOpti
       continue;
     }
     summary.deferred++;
-    heldIds.add(c.a.id);
+    // A cheaper find re-detects by itself (nothing was written): its baseline must go on moving.
+    if (c.item.kind !== "cheaper") heldIds.add(c.a.id);
   }
 
   // ── What one digest can show ───────────────────────────────────────────────
@@ -931,6 +992,7 @@ export async function runPriceAlerts(deps: AlertRunDeps = {}, opts: AlertRunOpti
   // lastNotifiedAt or watermark written — so they re-detect next run, instead
   // of a later alert quoting "the price we last emailed you" that never was.
   const overflowIds = new Set<string>();
+  const cheaperIds = new Set(candidates.filter((c) => c.item.kind === "cheaper").map((c) => c.a.id));
   for (const bucket of byEmail.values()) {
     const shown = new Set(renderedAlertItems(bucket.items));
     for (const item of bucket.items) {
@@ -941,7 +1003,7 @@ export async function runPriceAlerts(deps: AlertRunDeps = {}, opts: AlertRunOpti
   }
   for (const id of overflowIds) {
     notifiedIds.delete(id);
-    heldIds.add(id);
+    if (!cheaperIds.has(id)) heldIds.add(id);
   }
 
   // ── Send one digest per address ────────────────────────────────────────────
@@ -968,7 +1030,9 @@ export async function runPriceAlerts(deps: AlertRunDeps = {}, opts: AlertRunOpti
   const itemById = new Map<string, PriceDropItem>();
   for (const b of byEmail.values()) for (const i of b.items) if (notifiedIds.has(i.alertId)) itemById.set(i.alertId, i);
   for (const a of rows) {
-    if (failedEmails.has(a.email) && notifiedIds.has(a.id)) heldIds.add(a.id);
+    if (!failedEmails.has(a.email) || !notifiedIds.has(a.id)) continue;
+    if (cheaperIds.has(a.id)) notifiedIds.delete(a.id);
+    else heldIds.add(a.id);
   }
   const writes: { id: string; data: Record<string, unknown> }[] = [];
   for (const a of rows) {
@@ -976,7 +1040,15 @@ export async function runPriceAlerts(deps: AlertRunDeps = {}, opts: AlertRunOpti
     const data: Record<string, unknown> = { ...(always.get(a.id) ?? {}) };
     if (!held) Object.assign(data, base.get(a.id) ?? {});
     const item = !held && notifiedIds.has(a.id) ? itemById.get(a.id) : undefined;
-    if (item) {
+    if (item?.kind === "cheaper") {
+      // Told about a copy elsewhere, not about the watch's own price: the anchor and the emailed-price watermark stay as they
+      // were. lastNotifiedAt still moves (the weekly cap and the daily budget count this email), so a watermark that had
+      // already lapsed is cleared rather than brought back to life by the new date.
+      data.lastNotifiedAt = now;
+      data.cheaperNotifiedAt = now;
+      data.cheaperNotifiedCents = item.cheaper!.totalCents;
+      if (a.lowestEmailedCents != null && liveWatermark({ ...a, now }) == null) data.lowestEmailedCents = null;
+    } else if (item) {
       // What we just told them. It becomes the reference for 30 days
       // (WATERMARK_TTL_MS) — the next alert on this card must be a material
       // move from it. A pre-order price is not a buying price yet and never
@@ -1013,6 +1085,8 @@ function notificationTitle(items: PriceDropItem[]): string {
           ? `${lead.name} is ${Math.round(lead.tcgMarket?.belowPct ?? 0)}% under TCGplayer market: ${price}${at}`
           : lead.kind === "preorder"
             ? `${lead.name} is open for pre-order from ${price}${at}`
+            : lead.kind === "cheaper" && lead.cheaper
+              ? `${lead.name} is ${lead.cheaper.savePct}% cheaper on ${lead.cheaper.venue}`
             : lead.kind === "listed"
               ? `${lead.name} is now listed from ${price}${at}`
               : `${lead.name} dropped to ${price}${at}`;

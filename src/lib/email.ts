@@ -348,7 +348,7 @@ export interface AlertCard {
 // stores named under it are the same rows, and the condition is always NM or
 // unstated.
 
-export type AlertKind = "drop" | "target" | "below_market" | "restock" | "listed" | "preorder";
+export type AlertKind = "drop" | "target" | "below_market" | "restock" | "listed" | "preorder" | "cheaper";
 
 // One store behind an alert, cheapest first (up to 3 per item). `url` is the
 // exact listing, affiliate-wrapped with loc /email-alert-<kind>.
@@ -384,6 +384,8 @@ export interface PriceDropItem extends AlertCard {
   //   restock      — back in stock after being sold out ≥20h
   //   listed       — its first price in this market (no reference)
   //   preorder     — listed or restocked while the set is unreleased
+  //   cheaper      — an eBay or TCGplayer copy well under the cheapest shop
+  //                  (lib/cheaper-watch.ts): stores[0] is that copy, `cheaper` the shop it beats
   kind: AlertKind;
   alertId: string; // PriceAlert.id — what the per-card action links sign
   cardId: string;
@@ -407,6 +409,7 @@ export interface PriceDropItem extends AlertCard {
   soldOutAt: Date | null; // on a restock item: when it sold out
   preorder: boolean; // the card's set has not released yet
   releasedOn: string | null; // ISO date the set ships, when preorder
+  cheaper?: { venue: string; totalCents: number; postageKnown: boolean; shopName: string; shopCents: number; saveCents: number; savePct: number } | null;
   // The per-card one-tap links (lib/alert-actions.ts alertActionLinks), built
   // by the run, which knows the row's entitlement and target. Absent → the row
   // renders no action line (a hand-built item in a test, say).
@@ -428,6 +431,7 @@ export const ALERT_KIND_PRIORITY: Record<AlertKind, number> = {
   drop: 3,
   listed: 4,
   preorder: 4,
+  cheaper: 5,
 };
 
 /** Rows rendered in full; the rest of a big digest is listed one line each. */
@@ -437,6 +441,7 @@ export const ALERT_EMAIL_COMPACT_ROWS = 30;
 
 // The money a row saves against what it is measured from, for ordering.
 function savingCents(i: PriceDropItem): number {
+  if (i.kind === "cheaper" && i.cheaper) return i.cheaper.saveCents;
   if (i.kind === "below_market" && i.tcgMarket) return i.tcgMarket.belowCents;
   if (i.kind === "target" && i.targetCents != null) return Math.max(0, i.targetCents - i.currentCents);
   return i.change && i.change.cents > 0 ? i.change.cents : 0;
@@ -594,6 +599,14 @@ export function alertHeadline(item: PriceDropItem): { html: string; text: string
       const ships = item.releasedOn ? ` · ships ~${isoDayLabel(item.releasedOn)}` : "";
       return { html: `Open for pre-order at ${nowHtml}${ships}`, text: `Open for pre-order at ${now}${ships}` };
     }
+    case "cheaper": {
+      const c = item.cheaper;
+      if (!c) return { html: `Now ${nowHtml}`, text: `Now ${now}` };
+      const total = m(c.totalCents);
+      const post = c.postageKnown ? "with postage" : "plus postage";
+      const tail = ` on ${c.venue}, ${post} · cheapest shop ${m(c.shopCents)} at ${c.shopName} · save ${m(c.saveCents)} (${c.savePct}%) · Ad`;
+      return { html: `<strong style="color:#34d17e">${total}</strong>${escapeHtml(tail)}`, text: `${total}${tail}` };
+    }
     case "listed":
       return { html: `Now in stock · from ${nowHtml}`, text: `Now in stock · from ${now}` };
     case "drop": {
@@ -723,6 +736,10 @@ export function priceDropCopy(items: PriceDropItem[]): { heading: string; intro:
     case "drop":
       subject = `${lead.name}: ${price}${at}${lead.change && lead.change.pct > 0 ? `, ${lead.change.pct}% off` : ""}`;
       single = "A card you're watching got cheaper";
+      break;
+    case "cheaper":
+      subject = `${lead.name}: ${lead.cheaper ? `${lead.cheaper.savePct}% cheaper on ${lead.cheaper.venue}` : "a cheaper copy"}`;
+      single = `We found a card you're watching for less`;
       break;
     case "preorder":
       subject = `${lead.name} is open for pre-order from ${price}${at}`;

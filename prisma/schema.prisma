@@ -960,6 +960,11 @@ model PriceAlert {
   // emailed by ANY trigger, but its baselines still advance so nothing backs
   // up behind the snooze.
   snoozedUntil       DateTime?
+  // "CHEAPER ON EBAY / TCGPLAYER" (owner, 2026-12-28; lib/cheaper-watch.ts): when
+  // this watch was last told about such a copy, and its price with postage. Told
+  // again only after 30 days or a further 10% down. Additive/nullable, no backfill.
+  cheaperNotifiedAt    DateTime?
+  cheaperNotifiedCents Int?
 
   card Card  @relation(fields: [cardId], references: [id], onDelete: Cascade)
   // Cascade, matching every other User relation in this schema. A price watch is

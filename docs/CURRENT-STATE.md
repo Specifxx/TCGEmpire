@@ -1439,8 +1439,9 @@ longer lands on its entry.
   [2026-09-25](../DECISIONS.md#L13258), [2026-09-25](../DECISIONS.md#L13394)
 - **Alerts read the alert price, never Card.lowestPriceCents\*:** the
   cheapest in-stock Near Mint (or unstated) copy seen within 36h at a store,
-  CardTrader or TCGplayer US's listing (`lib/alert-price.ts`). No eBay (no
-  opt-in), no reference or `derived` rows. `unknown`, never sold out, when
+  CardTrader or TCGplayer US's listing (`lib/alert-price.ts`). No eBay (a
+  much cheaper eBay copy is a separate labelled notice since 2026-12-28,
+  `lib/cheaper-watch.ts`, and never a baseline), no reference or `derived` rows. `unknown`, never sold out, when
   only stale rows claim stock, when a stale store is cheaper than every fresh
   copy, or when an in-stock row up to 14 days old survives a failing feed. A
   drop must be ≥5% and ≥50 minor units of the reference: the price last
