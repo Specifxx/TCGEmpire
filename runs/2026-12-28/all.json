@@ -1,7 +1,7 @@
 [
   {
     "origin": "https://riftcompare.com",
-    "at": "2026-12-28T22:09:13.980Z",
+    "at": "2026-12-28T23:05:55.073Z",
     "home": {
       "status": 200,
       "final": "https://riftcompare.com/",
@@ -1724,7 +1724,7 @@
   },
   {
     "origin": "https://dexcompare.io",
-    "at": "2026-12-28T22:09:31.852Z",
+    "at": "2026-12-28T23:06:12.841Z",
     "home": {
       "status": 200,
       "final": "https://dexcompare.io/",
@@ -2685,7 +2685,7 @@
         "h1Text": "Pokémon Elite Trainer Boxes in the US",
         "kb": 540,
         "mainStartsAtKb": 46,
-        "textChars": 10252,
+        "textChars": 10253,
         "priceInHtml": true,
         "answer": " The lowest in-stock price DexCompare found in the US on 28 Dec 2026 is $54.99 USD for Delta Reign Elite Trainer Box .",
         "answerAge": 1,
@@ -3059,7 +3059,7 @@
   },
   {
     "origin": "https://mtgcompare.app",
-    "at": "2026-12-28T22:09:45.120Z",
+    "at": "2026-12-28T23:06:26.391Z",
     "home": {
       "status": 200,
       "final": "https://mtgcompare.app/",
@@ -3108,11 +3108,11 @@
       "vsPages": 11
     },
     "sitemap": {
-      "urls": 3103,
+      "urls": 3100,
       "files": 1,
       "status": {},
       "groups": {
-        "/*/p": 1953,
+        "/*/p": 1950,
         "/card-prices": 354,
         "/*/sets": 331,
         "/*/type": 149,
@@ -4483,7 +4483,7 @@
         "h1Text": "MTG Nauctis: The Sunken Realm pre-order prices in United States",
         "kb": 1493,
         "mainStartsAtKb": 46,
-        "textChars": 87821,
+        "textChars": 88070,
         "priceInHtml": true,
         "answer": " Cheapest Nauctis: The Sunken Realm pre-orders in US stores on 28 Dec 2026 : Play Booster Box $107.99 at Collector Store , Collector Booster Box $349.99 at Collector Store .",
         "answerAge": 1,
@@ -4694,7 +4694,7 @@
   },
   {
     "origin": "https://opcompare.app",
-    "at": "2026-12-28T22:10:01.013Z",
+    "at": "2026-12-28T23:06:45.083Z",
     "home": {
       "status": 200,
       "final": "https://opcompare.app/",
@@ -6360,7 +6360,7 @@
   },
   {
     "origin": "https://tcgprices.app",
-    "at": "2026-12-28T22:10:18.387Z",
+    "at": "2026-12-28T23:07:03.834Z",
     "home": {
       "status": 200,
       "final": "https://tcgprices.app/",
@@ -6514,7 +6514,7 @@
         "h1Text": "Stardust Trails Booster Box price",
         "kb": 433,
         "mainStartsAtKb": 31,
-        "textChars": 7874,
+        "textChars": 7766,
         "priceInHtml": true,
         "answer": " Cheapest in-stock price for Stardust Trails Booster Box in US stores, checked by TCG Prices on 28 December 2026 : US$69.99 at wolcow gaming, before shipping.",
         "answerAge": 1,
@@ -6572,7 +6572,7 @@
         "h1Text": "Future Card Buddyfight Booster Box price",
         "kb": 307,
         "mainStartsAtKb": 31,
-        "textChars": 5784,
+        "textChars": 5700,
         "priceInHtml": true,
         "answer": " Cheapest in-stock price for Future Card Buddyfight Booster Box in US stores, checked by TCG Prices on 28 December 2026 : US$44.99 at Jersey's Cards & Comics ( US$37.99 on TCGplayer), before shipping.",
         "answerAge": 1,
@@ -6630,7 +6630,7 @@
         "h1Text": "GODDESS OF VICTORY: NIKKE Precious Booster Box price",
         "kb": 318,
         "mainStartsAtKb": 31,
-        "textChars": 6514,
+        "textChars": 6418,
         "priceInHtml": true,
         "answer": " Cheapest in-stock price for GODDESS OF VICTORY: NIKKE Precious Booster Box in US stores, checked by TCG Prices on 28 December 2026 : US$49.99 at GuuBuu Hobby, before shipping.",
         "answerAge": 1,
@@ -7809,7 +7809,7 @@
   },
   {
     "origin": "https://lorcanacompare.com",
-    "at": "2026-12-28T22:10:59.413Z",
+    "at": "2026-12-28T23:07:24.464Z",
     "home": {
       "status": 200,
       "final": "https://lorcanacompare.com/",
@@ -7895,7 +7895,7 @@
         "h1Text": "Lorcana Booster Box Prices",
         "kb": 278,
         "mainStartsAtKb": 24,
-        "textChars": 6681,
+        "textChars": 6675,
         "priceInHtml": true,
         "answer": " Buy Lorcana booster boxes, decks at the best price Cheapest Lorcana Hyperia City Booster Box in US stores on 28 December 2026 : $119.99 at Games and Stuff.",
         "answerAge": 1,
@@ -8875,7 +8875,7 @@
         "h1Text": "Lorcana Booster Box Prices",
         "kb": 278,
         "mainStartsAtKb": 24,
-        "textChars": 6681,
+        "textChars": 6675,
         "priceInHtml": true,
         "answer": " Buy Lorcana booster boxes, decks at the best price Cheapest Lorcana Hyperia City Booster Box in US stores on 28 December 2026 : $119.99 at Games and Stuff.",
         "answerAge": 1,
@@ -9007,7 +9007,7 @@
   },
   {
     "origin": "https://gundamcompare.com",
-    "at": "2026-12-28T22:11:11.981Z",
+    "at": "2026-12-28T23:07:35.836Z",
     "home": {
       "status": 200,
       "final": "https://gundamcompare.com/",
@@ -10014,7 +10014,7 @@
   },
   {
     "origin": "https://cyberpunkcompare.com",
-    "at": "2026-12-28T22:11:23.655Z",
+    "at": "2026-12-28T23:07:47.457Z",
     "home": {
       "status": 200,
       "final": "https://cyberpunkcompare.com/",
@@ -11146,7 +11146,7 @@
   },
   {
     "origin": "https://ygocompare.com",
-    "at": "2026-12-28T22:11:35.128Z",
+    "at": "2026-12-28T23:07:59.332Z",
     "home": {
       "status": 200,
       "final": "https://ygocompare.com/",
@@ -11231,7 +11231,7 @@
         "h1Text": "Yu-Gi-Oh! Booster Box Prices",
         "kb": 269,
         "mainStartsAtKb": 25,
-        "textChars": 8215,
+        "textChars": 8247,
         "priceInHtml": true,
         "answer": "Glorious Victors Booster Box [1st Edition] in US stores , checked by YGO Compare on 28 December 2026 : $40.00 at Skybox Collectibles .",
         "answerAge": 1,
@@ -11335,17 +11335,17 @@
         "url": "https://ygocompare.com/card/brothers-of-legend-blister-pack-1st-edition",
         "final": "https://ygocompare.com/card/brothers-of-legend-blister-pack-1st-edition",
         "title": "Brothers of Legend Blister Pack [1st Edition] Price",
-        "description": "Brothers of Legend Blister Pack [1st Edition] (Brothers of Legend) cheapest $9.98 at eBay. Compare 3 live prices from TCGplayer, eBay and Yu-Gi-Oh! stores, with price history.",
+        "description": "Brothers of Legend Blister Pack [1st Edition] (Brothers of Legend) cheapest $8.71 at TCGplayer. Compare 3 live prices from TCGplayer, eBay and Yu-Gi-Oh! stores, with price history.",
         "canonical": "https://ygocompare.com/card/brothers-of-legend-blister-pack-1st-edition",
         "selfCanonical": true,
         "noindex": false,
         "h1": 1,
         "h1Text": "Brothers of Legend Blister Pack [1st Edition] price",
-        "kb": 186,
+        "kb": 187,
         "mainStartsAtKb": 23,
-        "textChars": 2444,
+        "textChars": 2734,
         "priceInHtml": true,
-        "answer": " Share Checked by YGO Compare on 28 December 2026 : $9.99 at Paragon City Games is the cheapest in-stock price in US stores for Brothers of Legend Blister Pack [1st Edition].",
+        "answer": " Share Checked by YGO Compare on 28 December 2026 : $9.99 at Paragon City Games ( $8.71 on TCGplayer) is the cheapest in-stock price in US stores for Brothers of Legend Blister Pack [1st Edition].",
         "answerAge": 1,
         "ldTypes": [
           "Product",
@@ -11660,7 +11660,7 @@
         "h1Text": "Yu-Gi-Oh! Black Friday 2026: the prices to beat",
         "kb": 137,
         "mainStartsAtKb": 23,
-        "textChars": 4543,
+        "textChars": 4528,
         "priceInHtml": true,
         "answer": "(price and date near the top, not in one sentence) 27 November 2026",
         "answerAge": 32,
@@ -11825,7 +11825,7 @@
         "h1Text": "Yu-Gi-Oh! booster packs",
         "kb": 456,
         "mainStartsAtKb": 23,
-        "textChars": 35944,
+        "textChars": 35951,
         "priceInHtml": true,
         "answer": "Glorious Victors Booster Pack [1st Edition] in US stores , checked by YGO Compare on 28 December 2026 : $2.99 at Cash Cards Unlimited .",
         "answerAge": 1,
@@ -12094,7 +12094,7 @@
         "noindex": false,
         "h1": 1,
         "h1Text": "Yu-Gi-Oh! Deal Finder",
-        "kb": 290,
+        "kb": 291,
         "mainStartsAtKb": 23,
         "textChars": 6879,
         "priceInHtml": true,
@@ -12247,7 +12247,7 @@
         "h1Text": "Yu-Gi-Oh! Booster Box Prices",
         "kb": 269,
         "mainStartsAtKb": 25,
-        "textChars": 8215,
+        "textChars": 8247,
         "priceInHtml": true,
         "answer": "Glorious Victors Booster Box [1st Edition] in US stores , checked by YGO Compare on 28 December 2026 : $40.00 at Skybox Collectibles .",
         "answerAge": 1,
@@ -12304,7 +12304,7 @@
         "h1Text": "Yu-Gi-Oh! price movers",
         "kb": 286,
         "mainStartsAtKb": 23,
-        "textChars": 12802,
+        "textChars": 12832,
         "priceInHtml": true,
         "answer": " Share Biggest riser this week , checked by YGO Compare on 28 December 2026 : Metal Raiders Booster Pack - Worldwide English [Unlimited Edition], up 74.3% to US$10.46 ; biggest faller, Lord of the Tachyon Galaxy Booster ",
         "answerAge": 1,
@@ -12378,7 +12378,7 @@
   },
   {
     "origin": "https://swucompare.com",
-    "at": "2026-12-28T22:11:48.815Z",
+    "at": "2026-12-28T23:08:14.468Z",
     "home": {
       "status": 200,
       "final": "https://swucompare.com/",
@@ -13504,7 +13504,7 @@
   },
   {
     "origin": "https://www.fabcompare.app",
-    "at": "2026-12-28T22:12:00.953Z",
+    "at": "2026-12-28T23:08:27.764Z",
     "home": {
       "status": 200,
       "final": "https://www.fabcompare.app/",
@@ -14635,7 +14635,7 @@
   },
   {
     "origin": "https://wargamecompare.com",
-    "at": "2026-12-28T22:12:13.084Z",
+    "at": "2026-12-28T23:08:40.393Z",
     "home": {
       "status": 200,
       "final": "https://wargamecompare.com/",
@@ -16094,7 +16094,7 @@
   },
   {
     "origin": "https://brickcompare.app",
-    "at": "2026-12-28T22:12:27.867Z",
+    "at": "2026-12-28T23:08:57.426Z",
     "home": {
       "status": 200,
       "final": "https://brickcompare.app/",
@@ -17487,7 +17487,7 @@
   },
   {
     "origin": "https://ripthebox.com",
-    "at": "2026-12-28T22:12:44.077Z",
+    "at": "2026-12-28T23:09:13.778Z",
     "home": {
       "status": 200,
       "final": "https://ripthebox.com/",
@@ -18130,7 +18130,7 @@
   },
   {
     "origin": "https://tcgreleasedates.com",
-    "at": "2026-12-28T22:12:51.800Z",
+    "at": "2026-12-28T23:09:20.709Z",
     "home": {
       "status": 200,
       "final": "https://tcgreleasedates.com/",
@@ -19546,7 +19546,7 @@
   },
   {
     "origin": "https://compareempire.com",
-    "at": "2026-12-28T22:13:06.603Z",
+    "at": "2026-12-28T23:09:35.107Z",
     "home": {
       "status": 200,
       "final": "https://compareempire.com/",
@@ -21128,7 +21128,7 @@
   },
   {
     "origin": "https://kaeyoung.com",
-    "at": "2026-12-28T22:13:22.547Z",
+    "at": "2026-12-28T23:09:52.368Z",
     "home": {
       "status": 503,
       "final": "https://kaeyoung.com/",
@@ -21151,7 +21151,7 @@
   },
   {
     "origin": "https://scentcompare.app",
-    "at": "2026-12-28T22:13:22.858Z",
+    "at": "2026-12-28T23:09:52.463Z",
     "home": {
       "status": 200,
       "final": "https://scentcompare.app/",
@@ -22316,7 +22316,7 @@
   },
   {
     "origin": "https://www.camcompare.app",
-    "at": "2026-12-28T22:13:35.288Z",
+    "at": "2026-12-28T23:10:04.895Z",
     "home": {
       "status": 200,
       "final": "https://www.camcompare.app/",

@@ -1,6 +1,6 @@
 {
   "origin": "https://mtgcompare.app",
-  "at": "2026-12-28T22:09:45.120Z",
+  "at": "2026-12-28T23:06:26.391Z",
   "home": {
     "status": 200,
     "final": "https://mtgcompare.app/",
@@ -49,11 +49,11 @@
     "vsPages": 11
   },
   "sitemap": {
-    "urls": 3103,
+    "urls": 3100,
     "files": 1,
     "status": {},
     "groups": {
-      "/*/p": 1953,
+      "/*/p": 1950,
       "/card-prices": 354,
       "/*/sets": 331,
       "/*/type": 149,
@@ -1424,7 +1424,7 @@
       "h1Text": "MTG Nauctis: The Sunken Realm pre-order prices in United States",
       "kb": 1493,
       "mainStartsAtKb": 46,
-      "textChars": 87821,
+      "textChars": 88070,
       "priceInHtml": true,
       "answer": " Cheapest Nauctis: The Sunken Realm pre-orders in US stores on 28 Dec 2026 : Play Booster Box $107.99 at Collector Store , Collector Booster Box $349.99 at Collector Store .",
       "answerAge": 1,
