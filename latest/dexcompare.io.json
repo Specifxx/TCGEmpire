@@ -1,6 +1,6 @@
 {
   "origin": "https://dexcompare.io",
-  "at": "2026-12-28T09:18:25.134Z",
+  "at": "2026-12-28T09:34:11.758Z",
   "home": {
     "status": 200,
     "final": "https://dexcompare.io/",
@@ -961,7 +961,7 @@
       "h1Text": "Pokémon Elite Trainer Boxes in the US",
       "kb": 537,
       "mainStartsAtKb": 45,
-      "textChars": 10224,
+      "textChars": 10223,
       "priceInHtml": true,
       "answer": " The lowest in-stock price DexCompare found in the US on 28 Dec 2026 is $53.00 USD for Perfect Order Elite Trainer Box .",
       "answerAge": 0,

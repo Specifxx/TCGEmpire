@@ -1,7 +1,7 @@
 [
   {
     "origin": "https://riftcompare.com",
-    "at": "2026-12-28T09:18:08.880Z",
+    "at": "2026-12-28T09:33:57.222Z",
     "home": {
       "status": 200,
       "final": "https://riftcompare.com/",
@@ -1726,7 +1726,7 @@
   },
   {
     "origin": "https://dexcompare.io",
-    "at": "2026-12-28T09:18:25.134Z",
+    "at": "2026-12-28T09:34:11.758Z",
     "home": {
       "status": 200,
       "final": "https://dexcompare.io/",
@@ -2687,7 +2687,7 @@
         "h1Text": "Pokémon Elite Trainer Boxes in the US",
         "kb": 537,
         "mainStartsAtKb": 45,
-        "textChars": 10224,
+        "textChars": 10223,
         "priceInHtml": true,
         "answer": " The lowest in-stock price DexCompare found in the US on 28 Dec 2026 is $53.00 USD for Perfect Order Elite Trainer Box .",
         "answerAge": 0,
@@ -3061,7 +3061,7 @@
   },
   {
     "origin": "https://mtgcompare.app",
-    "at": "2026-12-28T09:18:39.079Z",
+    "at": "2026-12-28T09:34:23.964Z",
     "home": {
       "status": 200,
       "final": "https://mtgcompare.app/",
@@ -3940,7 +3940,7 @@
         "h1Text": "Best MTG Booster Boxes to Buy Right Now (December 2026)",
         "kb": 526,
         "mainStartsAtKb": 45,
-        "textChars": 16562,
+        "textChars": 16557,
         "priceInHtml": true,
         "answer": " Best Play Booster box in the US on 28 Dec 2026 : Aetherdrift, $99.00 on TCGplayer , $99.95 at Geekery Games ($3.30 a pack, 71 stores).",
         "answerAge": 0,
@@ -4696,7 +4696,7 @@
   },
   {
     "origin": "https://opcompare.app",
-    "at": "2026-12-28T09:18:57.718Z",
+    "at": "2026-12-28T09:34:39.226Z",
     "home": {
       "status": 200,
       "final": "https://opcompare.app/",
@@ -5044,18 +5044,18 @@
         "url": "https://opcompare.app/card/mamaragan-op15-078",
         "final": "https://opcompare.app/card/mamaragan-op15-078",
         "title": "Mamaragan OP15-078 Price — OP15-EB04 | OP Compare",
-        "description": "Mamaragan OP15-078: Purple Event Super Rare (OP15-078, OP15-EB04: Adventure on Kami's Island). [Main] DON!! 2: Draw 1 card. Then, rest up to 1 of your opponent's Characters with 5000 power or less. TCGplayer market price US$33.07, cheapest US listing US$29.00. Live prices compared across stores in the US, Australia, th",
+        "description": "Mamaragan OP15-078: Purple Event Super Rare (OP15-078, OP15-EB04: Adventure on Kami's Island). [Main] DON!! 2: Draw 1 card. Then, rest up to 1 of your opponent's Characters with 5000 power or less. TCGplayer market price US$32.30, cheapest US listing US$29.00. Live prices compared across stores in the US, Australia, th",
         "canonical": "https://opcompare.app/card/mamaragan-op15-078",
         "selfCanonical": true,
         "noindex": false,
         "h1": 1,
         "h1Text": "Mamaragan",
-        "kb": 632,
+        "kb": 633,
         "mainStartsAtKb": 52,
-        "textChars": 15442,
+        "textChars": 15429,
         "priceInHtml": true,
-        "answer": " OP15-078 As of 27 Dec 2026: US$29.00 at Epic Trading Collectibles is the cheapest in-stock price in US stores for Mamaragan OP15-078.",
-        "answerAge": 1,
+        "answer": " OP15-078 As of 28 Dec 2026: US$29.00 at Epic Trading Collectibles is the cheapest in-stock price in US stores for Mamaragan OP15-078.",
+        "answerAge": 0,
         "ldTypes": [
           "Organization",
           "Country",
@@ -6367,7 +6367,7 @@
   },
   {
     "origin": "https://tcgprices.app",
-    "at": "2026-12-28T09:19:16.141Z",
+    "at": "2026-12-28T09:34:55.075Z",
     "home": {
       "status": 200,
       "final": "https://tcgprices.app/",
@@ -7816,7 +7816,7 @@
   },
   {
     "origin": "https://lorcanacompare.com",
-    "at": "2026-12-28T09:19:37.978Z",
+    "at": "2026-12-28T09:35:12.192Z",
     "home": {
       "status": 200,
       "final": "https://lorcanacompare.com/",
@@ -9014,7 +9014,7 @@
   },
   {
     "origin": "https://gundamcompare.com",
-    "at": "2026-12-28T09:19:51.069Z",
+    "at": "2026-12-28T09:35:23.103Z",
     "home": {
       "status": 200,
       "final": "https://gundamcompare.com/",
@@ -10408,7 +10408,7 @@
   },
   {
     "origin": "https://cyberpunkcompare.com",
-    "at": "2026-12-28T09:20:08.005Z",
+    "at": "2026-12-28T09:35:35.910Z",
     "home": {
       "status": 200,
       "final": "https://cyberpunkcompare.com/",
@@ -11540,7 +11540,7 @@
   },
   {
     "origin": "https://ygocompare.com",
-    "at": "2026-12-28T09:20:21.216Z",
+    "at": "2026-12-28T09:35:47.120Z",
     "home": {
       "status": 200,
       "final": "https://ygocompare.com/",
@@ -12772,7 +12772,7 @@
   },
   {
     "origin": "https://swucompare.com",
-    "at": "2026-12-28T09:20:35.875Z",
+    "at": "2026-12-28T09:35:59.109Z",
     "home": {
       "status": 200,
       "final": "https://swucompare.com/",
@@ -13898,7 +13898,7 @@
   },
   {
     "origin": "https://www.fabcompare.app",
-    "at": "2026-12-28T09:20:49.113Z",
+    "at": "2026-12-28T09:36:09.411Z",
     "home": {
       "status": 200,
       "final": "https://www.fabcompare.app/",
@@ -15029,7 +15029,7 @@
   },
   {
     "origin": "https://wargamecompare.com",
-    "at": "2026-12-28T09:21:02.482Z",
+    "at": "2026-12-28T09:36:20.306Z",
     "home": {
       "status": 200,
       "final": "https://wargamecompare.com/",
@@ -16488,7 +16488,7 @@
   },
   {
     "origin": "https://brickcompare.app",
-    "at": "2026-12-28T09:21:20.247Z",
+    "at": "2026-12-28T09:36:35.292Z",
     "home": {
       "status": 200,
       "final": "https://brickcompare.app/",
@@ -17881,7 +17881,7 @@
   },
   {
     "origin": "https://ripthebox.com",
-    "at": "2026-12-28T09:21:37.889Z",
+    "at": "2026-12-28T09:36:50.233Z",
     "home": {
       "status": 200,
       "final": "https://ripthebox.com/",
@@ -18524,7 +18524,7 @@
   },
   {
     "origin": "https://tcgreleasedates.com",
-    "at": "2026-12-28T09:21:45.722Z",
+    "at": "2026-12-28T09:36:57.524Z",
     "home": {
       "status": 200,
       "final": "https://tcgreleasedates.com/",
@@ -19940,7 +19940,7 @@
   },
   {
     "origin": "https://compareempire.com",
-    "at": "2026-12-28T09:22:00.694Z",
+    "at": "2026-12-28T09:37:10.281Z",
     "home": {
       "status": 200,
       "final": "https://compareempire.com/",
@@ -21522,7 +21522,7 @@
   },
   {
     "origin": "https://kaeyoung.com",
-    "at": "2026-12-28T09:22:19.369Z",
+    "at": "2026-12-28T09:37:24.545Z",
     "home": {
       "status": 503,
       "final": "https://kaeyoung.com/",
@@ -21545,7 +21545,7 @@
   },
   {
     "origin": "https://scentcompare.app",
-    "at": "2026-12-28T09:22:19.549Z",
+    "at": "2026-12-28T09:37:24.908Z",
     "home": {
       "status": 200,
       "final": "https://scentcompare.app/",
@@ -22710,7 +22710,7 @@
   },
   {
     "origin": "https://www.camcompare.app",
-    "at": "2026-12-28T09:22:32.506Z",
+    "at": "2026-12-28T09:37:35.957Z",
     "home": {
       "status": 200,
       "final": "https://www.camcompare.app/",
