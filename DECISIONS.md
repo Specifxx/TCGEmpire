@@ -30966,3 +30966,21 @@ the pop-up ads for non-premium users ... some eBay ... and some TCG Player ... T
   TCGplayer and eBay taking turns in every market, with larger photos and a cleaner card. Its rules stand: no timer, no backdrop, never on
   the page a visit starts on, never while typing, never over a buy button, one prompt a visit, no Amazon, nothing in the server's HTML.
   `tests/home-ads.test.ts`, `tests/show-look.test.ts`, `tests/suggest-panel.test.ts`.
+
+## 2026-12-28 · One moving section on the home page: movers, vanishing stock, price gaps, savings, drops, rising (owner)
+
+"the cases and booster boxes first ... I don't think that actually draws people in ... have all of that inside the see what's moving before you
+buy ... and get rid of the need to have multiple of the same thing. And more scroll animations where it's shifting between the movers, vanishing
+stock, price gaps, bigger savings, price drops, rising cards".
+
+- **"See what's moving before you buy"** (`components/home/HomeMoving.tsx`, `MovingBoards.tsx`, `lib/home-moving.ts`), on all six homes under the
+  sister sites. Up to six boards of four real products stand side by side: the middle one sharp, its neighbours out of focus at the edges. Scrolling
+  the page moves the next board into the middle, one at a time. Nothing is pinned, nothing runs on a timer, the page's own scroll is never
+  held. A tap on a tab, a sideways swipe or an arrow key takes over for good. Reduced motion: plain tabs. A board with fewer than two real
+  products is not drawn.
+- **It replaces** the boxes and cases shelf (hb1, whose read ended 25 Dec), Today's Top Deals and the Premium block; one link under it goes to
+  booster boxes and cases, one to every card, one to the plans. Every row is a link in the server's HTML; a card opens its quick view.
+- **No new data, no new query:** the prepared Gold files and the page's own cached deals. What is readable without a plan is unchanged: two rows of a Gold
+  tool, one saving, one rising card, every price drop. Rising still says "Score", never a price change.
+- **Deleted with it:** the shelf, its boot script and surfaces, and the "cheapest US box" row, which was written to go when hb1 ended and had been
+  hidden from everyone since. `tests/home-moving.test.ts`.

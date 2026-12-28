@@ -340,7 +340,7 @@ test("Cheapest on eBay (in Deal Finder since 2026-09-30): free, measured, disclo
   // and later that day, "then there should be a cheapest on eBay column": it is
   // Deal Finder's ?view=ebay tab, the whole ranking paged, rendered once, for
   // every visitor (no access split), its links tagged with the Deal Finder.
-  const home = code("src/components/TodaysTopDeals.tsx");
+  const home = code("src/components/home/MovingBoards.tsx");
   assert.doesNotMatch(home, /<CheapestOnEbay\b|cheapestOnEbay/, "no longer on the homepage");
   const df = code("src/app/tools/deal-finder/page.tsx");
   assert.equal(df.split("<CheapestOnEbay").length - 1, 1, "rendered once in Deal Finder");
@@ -351,15 +351,6 @@ test("Cheapest on eBay (in Deal Finder since 2026-09-30): free, measured, disclo
   const ebayView = between(df, '{view === "ebay" && cheapestEbay && (', '{view === "vs-ebay" && (');
   assert.match(ebayView, /<CheapestOnEbay/);
   assert.doesNotMatch(ebayView, /access|LockedPreview|MorePremium|PremiumButton/, "free for everyone");
-});
-
-test("TodaysTopDeals discloses the Cheapest sealed column's paid links and names the page on them", () => {
-  const src = code("src/components/TodaysTopDeals.tsx");
-  assert.match(src, /kind="sealed" pageType="homepage"/, "the sealed row's buy_click names the homepage");
-  assert.match(src, /\{gridHasPaidLink && <AffiliateDisclosure partner="both" tight \/>\}/);
-  assert.match(src, /isPaidLink\(d\.outboundUrl\)/, "shown whenever a paid link is on screen");
-  const deals = code("src/lib/top-deals.ts");
-  assert.match(deals, /affiliateUrl\(best\.url, best\.retailer, "\/"\)/, "the sealed link carries its page");
 });
 
 // ── Search ───────────────────────────────────────────────────────────────────
@@ -442,7 +433,7 @@ test("/movers: an eBay CTA straight after the movers lists, the page still stati
 
 test("nothing this package added claims an eBay guarantee, urgency or scarcity", () => {
   for (const f of [
-    "src/components/TodaysTopDeals.tsx",
+    "src/components/home/MovingBoards.tsx",
     "src/components/SearchBar.tsx",
     "src/components/browse/BrowseMarketBoard.tsx",
     "src/app/tools/deal-finder/page.tsx",

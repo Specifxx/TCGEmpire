@@ -32,9 +32,9 @@ test("the motion never hides the page: the cards fall in blurred but visible, fa
   assert.doesNotMatch(block, /(rb-hero-content|hero-ways|show-dock)[^{]*\{[^}]*(animation|[;{ ]filter: blur)/);
 });
 
-test("every home: the hero, TCGplayer and eBay, Premium, one guides section, in that order (owner, 2026-12-28)", () => {
+test("every home: the hero, TCGplayer and eBay, what is moving, one guides section, in that order (owner, 2026-12-28)", () => {
   for (const [name, src] of [["/", home], ["region", region]] as const) {
-    const at = ["<CinematicHero", "<BrowseAds", "<FlagshipSisters", "<HomeBoxShelf", "<HomePremiumBand", "<HomeReads", "<HomeSections"].map((s) => src.indexOf(s));
+    const at = ["<CinematicHero", "<BrowseAds", "<FlagshipSisters", "<HomeMoving", "<HomeReads", "<HomeSections"].map((s) => src.indexOf(s));
     assert.ok(at.every((n) => n > 0), `${name}: ${at}`);
     assert.deepEqual([...at].sort((a, b) => a - b), at, name);
     assert.equal(src.split("<HomeReads").length, 2, name);

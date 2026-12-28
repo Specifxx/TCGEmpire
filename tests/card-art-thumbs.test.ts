@@ -45,7 +45,7 @@ test("grid/list thumbnails never render a raw imageThumbUrl as their src", () =>
     "src/components/CardSearch.tsx", "src/components/BestBasket.tsx", "src/components/TradeCalculator.tsx",
     "src/components/DeckBuilder.tsx", "src/app/market/page.tsx", "src/app/tools/demand/page.tsx",
     "src/app/tools/rising/page.tsx", "src/app/tools/deal-finder/page.tsx", "src/app/market/records/page.tsx",
-    "src/components/ArticleTopValue.tsx", "src/components/TodaysTopDeals.tsx", "src/components/Riftle.tsx",
+    "src/components/ArticleTopValue.tsx", "src/components/home/MovingBoards.tsx", "src/components/Riftle.tsx",
     "src/app/admin/rising/page.tsx", "src/app/c/[token]/page.tsx", "src/app/games/page.tsx",
     "src/components/price-guide/PriceGuideTable.tsx",
   ];

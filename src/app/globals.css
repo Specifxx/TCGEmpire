@@ -397,24 +397,6 @@ html:not([data-bx="on"]) .bx-only {
   display: none !important;
 }
 
-/* hb1, the box-first home A/B (lib/home-box-boot.ts): <html data-hb> is set before the first paint on the home page. The shelf
-   (components/home/HomeBoxShelf.tsx) draws in the browser, so its height is reserved here in the box arm and nothing moves; in
-   the off arm, and outside the test, the slot takes no room at all. The US buy-row test steps aside in the box arm. */
-.hb-slot {
-  display: none;
-}
-html[data-hb="box"] .hb-slot {
-  display: block;
-  height: 24rem;
-  overflow: hidden;
-}
-html[data-hb="box"][data-hb-empty] .hb-slot {
-  display: none;
-}
-html[data-hb="box"] [data-us-row] {
-  display: none;
-}
-
 /* cb1, "open the set" on card pages (lib/card-box-boot.ts): <html data-cb> is set before the first paint on a card page. The block
    (components/card/CardSetBox.tsx) draws in the browser, so its height is reserved here in the box arm; in the off arm, outside
    the test, and in a market with no open box (data-cb-empty), the slot takes no room. */
@@ -2737,7 +2719,7 @@ div.ha-browse { position: relative; z-index: 20; width: 100%; margin-block: 0; }
   @media (hover: hover) and (pointer: fine) {
     .show-card:hover { translate: 0 -7%; scale: 1.05; }
     .show-hand > li:hover { z-index: 9; }
-    .ct-tile:hover, .hb-row > li:hover { translate: 0 -6px !important; }
+    .ct-tile:hover { translate: 0 -6px !important; }
     .group:hover .ct-art { transform: scale(1.04) !important; }
   }
   @supports (animation-timeline: view()) {
@@ -2774,6 +2756,68 @@ div.ha-browse { position: relative; z-index: 20; width: 100%; margin-block: 0; }
 @keyframes show-tile { from { transform: perspective(900px) translateY(3.5rem) rotateX(-26deg) scale(0.92); } }
 @keyframes show-rise { from { transform: translateY(4rem) scale(0.95); } }
 /* show:end */
+
+/* moving:start (owner, 2026-12-28: "more scroll animations where it's shifting between the movers, vanishing stock, price gaps ..."). The home
+   page's boards of moving prices (components/home/MovingBoards.tsx): the middle one sharp, its neighbours out of focus at the edges, by each
+   board's own place in the sideways scroller. Quiet otherwise: one surface, one line, no gradient words. */
+.mv { --bw: min(58rem, 100vw - 2.75rem); position: relative; }
+.mv-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.15rem 1.5rem; }
+.mv-head h2 { font-size: clamp(1.375rem, 2.6vw, 2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; color: rgb(var(--c-white)); }
+.mv-head p { font-size: 0.875rem; color: rgb(var(--c-slate-400)); }
+.mv-tabs { display: flex; gap: 0.25rem; margin-top: 1rem; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid rgb(var(--c-ink-700)); }
+.mv-tabs > button { position: relative; flex: none; min-height: 2.75rem; padding: 0 0.9rem; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; color: rgb(var(--c-slate-400)); transition: color 0.25s; }
+.mv-tabs > button::after { content: ""; position: absolute; inset: auto 0.9rem 0; height: 2px; border-radius: 2px; background: rgb(var(--c-brand-400)); transform: scaleX(0); transition: transform 0.45s var(--show-ease); }
+.mv-tabs > button[aria-selected="true"] { color: rgb(var(--c-white)); }
+.mv-tabs > button[aria-selected="true"]::after { transform: none; }
+.mv-tabs > button:hover { color: rgb(var(--c-white)); }
+.mv-tabs > button:focus-visible { outline: 2px solid rgb(var(--c-brand-400)); outline-offset: -3px; border-radius: 0.5rem; }
+/* The scroller runs from edge to edge of the window; the first and last boards can stand in the middle. */
+.mv-track { display: flex; gap: 1.25rem; width: 100vw; margin-inline: calc(50% - 50vw); padding: 1.25rem calc(50vw - var(--bw) / 2); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.mv-track::-webkit-scrollbar, .mv-tabs::-webkit-scrollbar { display: none; }
+.mv-board { flex: none; display: flex; flex-direction: column; width: var(--bw); scroll-snap-align: center; border-radius: 1.5rem; padding: 1.35rem 1.5rem 0.75rem; background: rgb(var(--c-ink-900)); box-shadow: 0 0 0 1px rgb(var(--show-edge) / 0.09), 0 30px 50px -40px rgb(0 0 0 / 0.9); }
+:root[data-theme="light"] .mv-board { box-shadow: 0 0 0 1px rgb(16 40 56 / 0.1), 0 28px 44px -38px rgb(16 40 56 / 0.5); }
+.mv-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.75rem; }
+.mv-top h3 { font-size: 1.125rem; font-weight: 700; color: rgb(var(--c-white)); }
+.mv-top p { font-size: 0.875rem; color: rgb(var(--c-slate-400)); }
+.mv-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.mv-item > a { display: block; }
+.mv-pic { position: relative; display: block; aspect-ratio: 744 / 1039; border-radius: 0.6rem; background: rgb(var(--c-ink-800)); box-shadow: 0 16px 24px -16px rgb(0 0 0 / 0.75); transition: translate 0.35s var(--show-ease); }
+.mv-pic img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.mv-box { background: radial-gradient(90% 70% at 50% 40%, #fff 34%, #eef2f6 78%, #dbe2ea); }
+.mv-box img { padding: 8%; object-fit: contain; mix-blend-mode: multiply; }
+.mv-badge { position: absolute; left: 0.45rem; bottom: 0.45rem; max-width: calc(100% - 0.9rem); border-radius: 999px; padding: 0.2rem 0.6rem; font-size: 0.8125rem; font-weight: 700; line-height: 1.25; white-space: nowrap; color: rgb(var(--c-white)); background: rgb(var(--c-ink-900) / 0.94); box-shadow: 0 0 0 1px rgb(var(--c-white) / 0.12); }
+.mv-badge[data-tone="up"], .mv-badge[data-tone="down"] { color: rgb(var(--c-brand-400)); }
+.mv-badge[data-tone="warn"] { color: rgb(var(--c-gold)); }
+.mv-price { display: block; margin-top: 0.7rem; font-size: 1.0625rem; font-weight: 700; line-height: 1.3; color: rgb(var(--c-white)); }
+.mv-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 0.875rem; font-weight: 500; line-height: 1.35; color: rgb(var(--c-slate-200)); }
+.mv-sub { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; line-height: 1.5; color: rgb(var(--c-slate-400)); }
+.mv-item.is-faded { pointer-events: none; user-select: none; filter: blur(7px); opacity: 0.55; }
+.mv-item > a:focus-visible, .mv-all:focus-visible, .mv-foot a:focus-visible { outline: 2px solid rgb(var(--c-brand-400)); outline-offset: 3px; border-radius: 0.5rem; }
+.mv-all { display: inline-flex; align-items: center; gap: 0.35rem; align-self: flex-start; min-height: 2.75rem; margin-top: auto; padding-top: 0.35rem; font-size: 0.875rem; font-weight: 600; color: rgb(var(--c-brand-300)); }
+.mv-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; font-size: 0.875rem; color: rgb(var(--c-slate-400)); }
+.mv-foot a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.mv-foot a, .mv-all { text-underline-offset: 3px; }
+.mv-foot a:hover, .mv-all:hover { color: rgb(var(--c-white)); text-decoration: underline; }
+@media (hover: hover) and (pointer: fine) { .mv-item > a:hover .mv-pic { translate: 0 -5px; } }
+@media (max-width: 767px) {
+  .mv-tabs { margin-inline: -1rem; padding-inline: 0.35rem; }
+  .mv-track { gap: 0.75rem; padding-block: 1rem 0.75rem; }
+  .mv-board { border-radius: 1.2rem; padding: 1rem 1rem 0.4rem; }
+  .mv-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 0.85rem; margin-top: 0.75rem; }
+  .mv-pic { aspect-ratio: 1 / 1.08; }
+  .mv-pic:not(.mv-box) img { object-position: 50% 12%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .mv-board { animation: moving-focus linear both; animation-timeline: view(inline); animation-range: cover; }
+  }
+}
+@keyframes moving-focus {
+  from { transform: scale(0.86) rotate(-1.2deg); filter: blur(12px); opacity: 0.4; }
+  42%, 58% { transform: none; filter: blur(0); opacity: 1; }
+  to { transform: scale(0.86) rotate(1.2deg); filter: blur(12px); opacity: 0.4; }
+}
+/* moving:end */
 
 /* join:start (owner, 2026-12-25: the solid colour block beside the sign-in form is "annoying … too bright … it should be a lighter color, even
    in dark mode, more friendly, welcoming", "more graphic and artistic"). A pale painted panel in the site's own tints, the same by day and by

@@ -19,14 +19,14 @@ test("every home has one guides section, HomeReads, and no band at the bottom (o
     const src = code(f);
     assert.equal(src.split("<HomeReads").length - 1, 1, `${f}: one guides section`);
     assert.doesNotMatch(src, /<EditorialHub|<PriceGuideCallout|<PriceTodayTable|getPriceTable\(/);
-    assert.doesNotMatch(src, /<TodaysTopDeals/, "the deals render once, inside HomeSections, under the chase cards");
+    assert.doesNotMatch(src, /<TodaysTopDeals/, "the deals are boards of the moving section (owner, 2026-12-28)");
   }
 });
 
-test("the newest guides and posts sit high on every home, under the box shelf and before HomeSections (owner, 2026-12-20)", () => {
+test("the newest guides and posts sit high on every home, under the moving section and before HomeSections (owner, 2026-12-20)", () => {
   for (const f of ["src/app/page.tsx", "src/components/home/RegionHome.tsx"]) {
     const src = code(f);
-    const order = ["<CinematicHero", "<HomeBoxShelf", "<HomeReads", "<HomeSections"].map((t) => src.indexOf(t));
+    const order = ["<CinematicHero", "<HomeMoving", "<HomeReads", "<HomeSections"].map((t) => src.indexOf(t));
     assert.ok(order.every((v, i) => v >= 0 && (i === 0 || v > order[i - 1])), `${f}: ${order}`);
   }
   const reads = code("src/components/home/HomeReads.tsx");

@@ -29,14 +29,13 @@ test("no change is invented: too few points, stale data, outliers and zero bases
   assert.equal(sevenDayChange([{ t: now - 8 * DAY, v: 0 }, { t: now - DAY, v: 900 }], now), null);
 });
 
-test("every home: Today's Top Deals, then HomeSections; no price table and no price guide callout", () => {
+test("every home: one moving section; no price table and no price guide callout", () => {
   for (const f of ["src/app/page.tsx", "src/components/home/RegionHome.tsx"]) {
     const src = read(f);
     assert.doesNotMatch(src, /<PriceTodayTable|getPriceTable\(/, f);
     // The price guide callout left the homepage on 2026-10-19 (owner).
     assert.doesNotMatch(src, /<PriceGuideCallout/, f);
-    assert.doesNotMatch(src, /<TodaysTopDeals/, `${f}: the deals render once, inside HomeSections`);
-    assert.match(src, /\bshowTopDeals\b/, `${f}: HomeSections draws them`);
+    assert.equal(src.split("<HomeMoving ").length, 2, `${f}: the deals are boards of the one moving section`);
   }
   const c = read("src/components/home/PriceGuideCallout.tsx");
   assert.match(c, /href="\/price-guide"/);

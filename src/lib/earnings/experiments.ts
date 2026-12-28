@@ -229,6 +229,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // seen = a visit that drew the home, buy/paid = that visit's first buy and paid click anywhere, nav = it went on to another page.
   // NO HOLDOUT since 2026-12-18 (owner: "can we not do half and half? Lets just change it to boxes for now and see how it performs in
   // 7 days"): every home visitor gets the shelf, counted as arm "all" from the release that carries it. Read as before/after.
+  // Rift's shelf left the home on 28 Dec 2026 (owner: one section of moving prices, components/home/HomeMoving.tsx).
   { id: "hb1", area: "growth", what: "Rift home: cases and booster boxes shelf under the hero for every visitor (no holdout)", sites: ["rc"], event: "home_box", kit: false, arms: ["off", "all"], seen: "seen", goals: ["buy", "paid", "nav"], from: "2026-12-18", to: "2026-12-25", beforeAfter: "compare with 10-17 Dec: Vercel buy_click on the home paths per home visitor, and paid clicks per home visitor (ops/home-box-read)" },
   { id: "op-hb1", area: "growth", what: "OP home: cases and booster boxes under the hero for every visitor (no holdout)", sites: ["oc"], event: "op_hb1", kit: false, arms: ["off", "all"], seen: "seen", goals: ["buy", "paid", "nav"], from: "2026-12-18", to: "2026-12-25", beforeAfter: "compare with 10-17 Dec: Vercel buy_click on the home paths per home visitor, and paid clicks per home visitor (ops/home-box-read)" },
   // cb1, "open the set" on card pages (owner, 2026-12-17: TCGplayer earnings; lib/card-box-boot.ts): under a card's price

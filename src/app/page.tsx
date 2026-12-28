@@ -4,7 +4,7 @@ import { ADSENSE_SERVING } from "@/lib/adsense";
 import Link from "next/link";
 import { getPopularCards } from "@/lib/cheapest-cards";
 import { DEFAULT_COUNTRY, type Country } from "@/lib/country";
-import { getCachedTopDeals, topDealsForGrid, type TopDeals } from "@/lib/top-deals";
+import { getCachedTopDeals, type TopDeals } from "@/lib/top-deals";
 import { getRecentlyUpdated, getPriceMovers, type PriceMovers } from "@/lib/price-history";
 import { FEATURE_FLOOR_CENTS, featuredMovers } from "@/lib/featured-floor";
 import { getHomeStats } from "@/lib/home-stats";
@@ -15,14 +15,10 @@ import { CinematicHero } from "@/components/home/CinematicHero";
 import { FlagshipSisters } from "@/components/home/FlagshipSisters";
 import { HomeSections } from "@/components/home/HomeSections";
 import { HomeFeaturedListing } from "@/components/home/HomeFeaturedListing";
-import { UsCheapestRow } from "@/components/UsCheapestRow";
-import { getUsRowPick } from "@/lib/us-row-pick";
-import { HomeBoxShelf } from "@/components/home/HomeBoxShelf";
-import { getHomeBoxLine, getHomeShelves } from "@/lib/home-box-load";
+import { getHomeBoxLine } from "@/lib/home-box-load";
 import { RIOT_DRAWINGS } from "@/lib/riot-drawings";
+import { HomeMoving } from "@/components/home/HomeMoving";
 import { HomeReads } from "@/components/home/HomeReads";
-import { HomePremiumBand } from "@/components/home/HomePremiumBand";
-import { PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS } from "@/lib/trial-config";
 import { COUNTRIES } from "@/lib/country";
 import { homeMetadata } from "@/lib/home-metadata";
 import { webPage, faqPage, webApplication } from "@/lib/jsonld";
@@ -328,10 +324,6 @@ export default async function HomePage() {
   // are ordered by what visitors did with each card (page views and buy clicks, data/demand.json) times what a click can earn
   // (stores in stock, price), and the first 12 shown; the hero's six trending cards are the head of that list.
   const popularCards = rankItems(popularPool, cardFacts, HOME_DEMAND).slice(0, 12);
-  // The US buy-row A/B (lib/us-row.ts): its product, read from the self-caching US sealed groups.
-  const usRowPick = await getUsRowPick();
-  // The box-first home A/B (hb1, lib/home-box-boot.ts): every market's shelf, from the self-caching sealed groups.
-  const homeShelves = await getHomeShelves();
   const storeCount = statsByCountry[country].stores;
   const storeWord = storeCount === 1 ? "store" : "stores";
   // Per-market Top Deals/movers, so HomeSections' sections can localise
@@ -371,15 +363,8 @@ export default async function HomePage() {
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/home/FlagshipSisters.tsx). */}
       <FlagshipSisters className="-mt-4 max-md:hidden" />
 
-      {/* hb1, the box-first home A/B (owner, 2026-12-17; lib/home-box-boot.ts): booster boxes and cases right under the hero in
-          the "box" arm; nothing in the "off" arm. Browser only, its height reserved before the first paint. */}
-      <HomeBoxShelf shelves={homeShelves} />
-
-      {/* "Cheapest in the US now" (US buy-row A/B from 3 Dec, lib/us-row.ts): US visitors only, browser only, half of them. */}
-      <UsCheapestRow pick={usRowPick} page="home" />
-
-      {/* Premium, above the guides (owner, 2026-12-25: "make sure that people are using premium"). */}
-      <HomePremiumBand trialDays={PREMIUM_TRIAL_DAYS} trialFeeCents={PREMIUM_TRIAL_FEE_CENTS} />
+      {/* One section of moving prices (owner, 2026-12-28; HomeMoving.tsx), in place of the boxes shelf, Today's Top Deals and the Premium block. */}
+      <HomeMoving dealsByCountry={topDealsByCountry} />
 
       {/* The newest guides and posts with their photos, high on the page again (owner, 2026-12-20: "very easily accessible"). */}
       <HomeReads />
@@ -397,16 +382,6 @@ export default async function HomePage() {
       )}
 
       {/* The K/DA and Worlds drawing row was removed 2026-11-12 (owner): the events are over. */}
-
-      {/* Today's Top Deals, straight under the hero since 2026-10-19 (owner's
-          tidy-up: the editorial band moved to the bottom of the page and the
-          price guide callout went). HomeSections gets showTopDeals={false} so
-          it appears once. */}
-      {/* No <Reveal> wrapper: it is in or near the first screen, where a
-          scroll-in fade would hide real content until hydration. The .rb-sd
-          wrapper is different: pure CSS, tied to the scroll position, so it
-          needs no hydration and anything already on screen is already in
-          place (globals.css, "Scroll motion"). */}
 
       {/* REMOVED 2026-09-30: "Riftbound card prices today", the price table
           (PriceTodayTable, lib/price-table.ts), on the owner's instruction ("get
@@ -441,8 +416,6 @@ export default async function HomePage() {
         // ItemList for these cards now the price table is gone (2026-09-30).
         popularCards={popularCards}
         popularItemList
-        showTopDeals
-        topDealsByCountry={topDealsByCountry}
         moversByCountry={moversByCountry}
         recentlyUpdated={recentlyUpdated}
       />
