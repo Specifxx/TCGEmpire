@@ -1,6 +1,6 @@
 {
   "origin": "https://scentcompare.app",
-  "at": "2026-12-28T06:20:55.921Z",
+  "at": "2026-12-28T08:35:26.436Z",
   "home": {
     "status": 200,
     "final": "https://scentcompare.app/",
@@ -325,10 +325,10 @@
       "h1Text": "Perfume brands",
       "kb": 146,
       "mainStartsAtKb": 37,
-      "textChars": 2747,
+      "textChars": 3855,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Typical lowest price in US stores on 25 December 2026: Lattafa US$19.00, Versace US$62.00, Carolina Herrera US$79.09, Dolce & Gabbana US$57.34, Parfums de Marly US$235.00.",
+      "answerAge": 3,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -374,9 +374,9 @@
       "h1Text": "Afnan prices",
       "kb": 118,
       "mainStartsAtKb": 37,
-      "textChars": 3247,
+      "textChars": 4286,
       "priceInHtml": true,
-      "answer": "(price and date near the top, not in one sentence) 25 December 2026",
+      "answer": " Half of the 6 Afnan fragrances in US stores cost US$34.99 or less on 25 December 2026.",
       "answerAge": 3,
       "ldTypes": [
         "BreadcrumbList",
@@ -426,9 +426,9 @@
       "h1Text": "Ariana Grande prices",
       "kb": 111,
       "mainStartsAtKb": 37,
-      "textChars": 2299,
+      "textChars": 3121,
       "priceInHtml": true,
-      "answer": "(price and date near the top, not in one sentence) 25 December 2026",
+      "answer": " Half of the 5 Ariana Grande fragrances in US stores cost US$36.99 or less on 25 December 2026.",
       "answerAge": 3,
       "ldTypes": [
         "BreadcrumbList",
@@ -478,10 +478,10 @@
       "h1Text": "Love a perfume? Find the same notes for less",
       "kb": 166,
       "mainStartsAtKb": 37,
-      "textChars": 4534,
-      "priceInHtml": false,
-      "answer": null,
-      "answerAge": null,
+      "textChars": 6067,
+      "priceInHtml": true,
+      "answer": " Closest cheaper match by notes in US stores on 25 December 2026: Armaf Club De Nuit Intense Man Eau de Toilette 105ml, US$24.89 at Aura Fragrance, 92% less per ml than Creed Aventus (100ml) at US$315.00.",
+      "answerAge": 3,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -515,7 +515,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -530,10 +530,10 @@
       "h1Text": "Love Intense Cafe? The same notes for less",
       "kb": 116,
       "mainStartsAtKb": 37,
-      "textChars": 2263,
+      "textChars": 3117,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " A close, cheaper match by notes in UK stores on 25 December 2026: Armaf Club de Nuit Untold Eau de Parfum 105ml, £36.95 at Justmylook, 57% less per ml than Montale Intense Cafe (100ml) at £81.95.",
+      "answerAge": 3,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -567,7 +567,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -582,10 +582,10 @@
       "h1Text": "Love Emporio Armani Stronger With You Parfum? The same notes for less",
       "kb": 130,
       "mainStartsAtKb": 38,
-      "textChars": 3908,
+      "textChars": 5575,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " A close, cheaper match by notes in US stores on 25 December 2026: Azzaro Forever Wanted Elixir Parfum for Men (100ml), US$76.98 at Aura Fragrance, 25% less per ml than Giorgio Armani Emporio Armani Stronger With You Par",
+      "answerAge": 3,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -619,7 +619,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -634,7 +634,7 @@
       "h1Text": "The fragrance price blog",
       "kb": 149,
       "mainStartsAtKb": 37,
-      "textChars": 4143,
+      "textChars": 4344,
       "priceInHtml": false,
       "answer": null,
       "answerAge": 21,
@@ -683,7 +683,7 @@
       "h1Text": "Body mist or perfume: what you are paying for, and when the mist is enough",
       "kb": 162,
       "mainStartsAtKb": 37,
-      "textChars": 3902,
+      "textChars": 4185,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -735,7 +735,7 @@
       "h1Text": "Eau de parfum or eau de toilette: which one to buy, and what each costs",
       "kb": 416,
       "mainStartsAtKb": 37,
-      "textChars": 15766,
+      "textChars": 16101,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -787,7 +787,7 @@
       "h1Text": "Price guides",
       "kb": 101,
       "mainStartsAtKb": 37,
-      "textChars": 2321,
+      "textChars": 2422,
       "priceInHtml": false,
       "answer": null,
       "answerAge": null,
@@ -836,10 +836,10 @@
       "h1Text": "Cheapest fragrance gift sets today: the most-stocked, compared",
       "kb": 149,
       "mainStartsAtKb": 37,
-      "textChars": 2654,
+      "textChars": 3567,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Cheapest of the 3 most-stocked in US stores on 25 December 2026: Lattafa Yara 4 Piece Gift Set (0.85 oz.) 25ml, US$38.00 at Fragrance Market; Armaf Club de Nuit Intense Man 4 pcs gift set for men 105ml, US$46.99 at Perf",
+      "answerAge": 3,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -873,7 +873,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -888,10 +888,10 @@
       "h1Text": "Where to buy perfume in the UK",
       "kb": 219,
       "mainStartsAtKb": 37,
-      "textChars": 5522,
+      "textChars": 5834,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Lowest prices in UK stores on 25 December 2026: Jean Paul Gaultier Le Male Eau de Toilette 125ml, £61.50 at Justmylook; Lancôme La Vie Est Belle EDP 100ml, £90.95 at Justmylook.",
+      "answerAge": 3,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -925,7 +925,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -940,10 +940,10 @@
       "h1Text": "Perfume discount codes",
       "kb": 116,
       "mainStartsAtKb": 37,
-      "textChars": 1031,
+      "textChars": 1234,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": "(price and date near the top, not in one sentence) 25 Dec 2026",
+      "answerAge": 3,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -989,10 +989,10 @@
       "h1Text": "HottPerfume discount codes",
       "kb": 220,
       "mainStartsAtKb": 37,
-      "textChars": 4615,
+      "textChars": 4969,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": "(price and date near the top, not in one sentence) 25 Dec 2026",
+      "answerAge": 3,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -1041,7 +1041,7 @@
       "h1Text": "Fragrance Click discount codes",
       "kb": 120,
       "mainStartsAtKb": 37,
-      "textChars": 1693,
+      "textChars": 2056,
       "priceInHtml": false,
       "answer": null,
       "answerAge": 3,
@@ -1093,10 +1093,10 @@
       "h1Text": "Women's perfumes prices",
       "kb": 182,
       "mainStartsAtKb": 37,
-      "textChars": 9735,
+      "textChars": 10648,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Cheapest Versace Bright Crystal edt 90ml in US stores on 25 December 2026: US$59.99 at Triple Traders.",
+      "answerAge": 3,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -1130,7 +1130,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     }
   ],

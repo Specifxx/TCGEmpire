@@ -1,6 +1,6 @@
 {
   "origin": "https://www.camcompare.app",
-  "at": "2026-12-28T06:21:07.077Z",
+  "at": "2026-12-28T08:35:39.715Z",
   "home": {
     "status": 200,
     "final": "https://www.camcompare.app/",
@@ -331,10 +331,10 @@
       "h1Text": "Lenses",
       "kb": 751,
       "mainStartsAtKb": 43,
-      "textChars": 20678,
+      "textChars": 20907,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Cheapest store price for a new Canon RF 16-28mm F2.8 IS STM in the UK on 28 December 2026: £729 at HDEW Cameras, in stock at 3 stores.",
+      "answerAge": 0,
       "ldTypes": [
         "ItemList",
         "ListItem"
@@ -368,7 +368,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -383,10 +383,10 @@
       "h1Text": "Sony E 35mm F1.8 OSS",
       "kb": 328,
       "mainStartsAtKb": 41,
-      "textChars": 8251,
+      "textChars": 8860,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Cheapest store price for a new Sony E 35mm F1.8 OSS in the UK on 28 December 2026: £319 at Harrison Cameras.",
+      "answerAge": 0,
       "ldTypes": [
         "Product",
         "Brand",
@@ -426,7 +426,7 @@
         "orgName": "Harrison Cameras",
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -441,10 +441,10 @@
       "h1Text": "Canon RF 100-400mm F5.6-8 IS USM",
       "kb": 325,
       "mainStartsAtKb": 42,
-      "textChars": 8480,
+      "textChars": 9122,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Cheapest store price for a new Canon RF 100-400mm F5.6-8 IS USM in Australia on 28 December 2026: A$1,099 at Camera House, in stock at 2 stores.",
+      "answerAge": 0,
       "ldTypes": [
         "Product",
         "Brand",
@@ -484,7 +484,7 @@
         "orgName": "Cash Converters",
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -499,10 +499,10 @@
       "h1Text": "Lenses",
       "kb": 747,
       "mainStartsAtKb": 44,
-      "textChars": 22074,
+      "textChars": 22294,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Cheapest store price for a new Sony FE 24-70mm F2.8 GM II in the US on December 28, 2026: $2,348 at Abt, in stock at 9 stores.",
+      "answerAge": 0,
       "ldTypes": [
         "ItemList",
         "ListItem"
@@ -536,7 +536,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -551,10 +551,10 @@
       "h1Text": "Canon RF 15-30mm F4.5-6.3 IS STM",
       "kb": 315,
       "mainStartsAtKb": 41,
-      "textChars": 8248,
+      "textChars": 8875,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Cheapest store price for a new Canon RF 15-30mm F4.5-6.3 IS STM in the US on December 28, 2026: $549.01 at Camera Wholesalers, in stock at 5 stores.",
+      "answerAge": 0,
       "ldTypes": [
         "Product",
         "Brand",
@@ -594,7 +594,7 @@
         "orgName": "Camera Wholesalers",
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -609,10 +609,10 @@
       "h1Text": "Laowa 24mm f/14 2X Macro Probe",
       "kb": 332,
       "mainStartsAtKb": 41,
-      "textChars": 8426,
+      "textChars": 9122,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Cheapest store price for a new Laowa 24mm f/14 2X Macro Probe in the US on December 28, 2026: $999 at Dodd Camera, in stock at 3 stores.",
+      "answerAge": 0,
       "ldTypes": [
         "Product",
         "Brand",
@@ -652,7 +652,7 @@
         "orgName": "Camera West",
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -667,10 +667,10 @@
       "h1Text": "Cameras",
       "kb": 543,
       "mainStartsAtKb": 44,
-      "textChars": 10680,
+      "textChars": 10899,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Cheapest store price for a new Ricoh GR IV in the US on December 28, 2026: $1,596.95 at Focus Camera, in stock at 2 stores.",
+      "answerAge": 0,
       "ldTypes": [
         "ItemList",
         "ListItem"
@@ -704,7 +704,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -719,10 +719,10 @@
       "h1Text": "Fujifilm X-S20",
       "kb": 452,
       "mainStartsAtKb": 41,
-      "textChars": 15253,
+      "textChars": 15811,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Cheapest store price for a new Fujifilm X-S20 body in the US on December 28, 2026: $1,399 at Pictureline, in stock at 3 stores.",
+      "answerAge": 0,
       "ldTypes": [
         "Product",
         "Brand",
@@ -762,7 +762,7 @@
         "orgName": "Pictureline",
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -777,10 +777,10 @@
       "h1Text": "Canon EOS R",
       "kb": 428,
       "mainStartsAtKb": 41,
-      "textChars": 14180,
+      "textChars": 14842,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Cheapest store price for a new Canon EOS R body in the US on December 28, 2026: $1,749 at Camera Wholesalers.",
+      "answerAge": 0,
       "ldTypes": [
         "Product",
         "Brand",
@@ -820,7 +820,7 @@
         "orgName": "Precision Camera",
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -835,10 +835,10 @@
       "h1Text": "Cameras",
       "kb": 546,
       "mainStartsAtKb": 43,
-      "textChars": 9833,
+      "textChars": 10057,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Cheapest store price for a new Fujifilm X100VI in the UK on 28 December 2026: £1,749 at Harrison Cameras, in stock at 2 stores.",
+      "answerAge": 0,
       "ldTypes": [
         "ItemList",
         "ListItem"
@@ -872,7 +872,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -887,10 +887,10 @@
       "h1Text": "Sony α7",
       "kb": 421,
       "mainStartsAtKb": 41,
-      "textChars": 13470,
+      "textChars": 14111,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Cheapest store price for a used Sony α7 body in the UK on 28 December 2026: £260 at Harrison Cameras.",
+      "answerAge": 0,
       "ldTypes": [
         "Product",
         "Brand",
@@ -930,7 +930,7 @@
         "orgName": "adams-discount-electronics",
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -945,9 +945,9 @@
       "h1Text": "DJI Osmo Action 4",
       "kb": 336,
       "mainStartsAtKb": 42,
-      "textChars": 9343,
+      "textChars": 9970,
       "priceInHtml": true,
-      "answer": " New A$278 as of 2026-12-28 02:21 UTC Buy on Amazon → at Amazon.com.au Paid link All 8 New 8 Kits 4 Amazon.com.au Best price New ",
+      "answer": " Cheapest store price for a new DJI Osmo Action 4 in Australia on 28 December 2026: A$297.97 at Camera Electronic, in stock at 3 stores.",
       "answerAge": 0,
       "ldTypes": [
         "Product",
@@ -988,7 +988,7 @@
         "orgName": "Camera Electronic",
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -1202,10 +1202,10 @@
       "h1Text": "Laowa",
       "kb": 352,
       "mainStartsAtKb": 44,
-      "textChars": 8473,
+      "textChars": 8895,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " A used Laowa 85mm f/5.6 2X Ultra Macro APO typically costs €396.19 in Europe (asking prices, 28 December 2026).",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -1254,10 +1254,10 @@
       "h1Text": "Samyang",
       "kb": 140,
       "mainStartsAtKb": 44,
-      "textChars": 1142,
+      "textChars": 1537,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Cheapest store price for a used Samyang AF 14mm F2.8 FE in Australia on 28 December 2026: A$699.95 at Ted's Cameras.",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -1291,7 +1291,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -1355,10 +1355,10 @@
       "h1Text": "Nikon Z",
       "kb": 446,
       "mainStartsAtKb": 44,
-      "textChars": 12616,
+      "textChars": 12940,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " A used Nikon ZR typically costs €2,053.95 in Europe (asking prices, 28 December 2026).",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -1407,10 +1407,10 @@
       "h1Text": "Micro Four Thirds",
       "kb": 425,
       "mainStartsAtKb": 44,
-      "textChars": 13426,
+      "textChars": 13801,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Cheapest store price for a new OM System OM-5 Mark II body in Australia on 28 December 2026: A$1,349 at Camera Electronic, in stock at 4 stores.",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -1444,7 +1444,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     }
   ],
@@ -1459,17 +1459,15 @@
     ],
     "sameAs": false
   },
-  "score": 80,
+  "score": 89,
   "notes": [
     "home schema has no sameAs",
-    "12 of 24 pages carry no Product/ItemList/Article/FAQ schema",
-    "7 of 8 product pages lack a dated price sentence under the h1"
+    "12 of 24 pages carry no Product/ItemList/Article/FAQ schema"
   ],
-  "geoScore": 53,
+  "geoScore": 63,
   "geoNotes": [
     "21 of 24 pages have no question heading or FAQ to quote",
     "8 of 8 product pages have no FAQPage",
-    "8 of 8 product answer lines don't name the store (\"$X at Store\")",
     "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)",
     "no open data (/prices.json or Dataset schema)"
   ],

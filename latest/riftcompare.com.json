@@ -1,6 +1,6 @@
 {
   "origin": "https://riftcompare.com",
-  "at": "2026-12-28T06:17:12.683Z",
+  "at": "2026-12-28T08:31:04.375Z",
   "home": {
     "status": 200,
     "final": "https://riftcompare.com/",
@@ -144,7 +144,7 @@
       "h1Text": "Riftbound Card Prices",
       "kb": 654,
       "mainStartsAtKb": 38,
-      "textChars": 10366,
+      "textChars": 10445,
       "priceInHtml": true,
       "answer": "Cheapest Radiance booster box in US stores on 28 Dec 2026: US$84.95 at Galactic Toys & Collectibles.",
       "answerAge": 0,
@@ -652,9 +652,9 @@
       "h1Text": "Vendetta Showdown Decks prices",
       "kb": 589,
       "mainStartsAtKb": 35,
-      "textChars": 5552,
+      "textChars": 6444,
       "priceInHtml": true,
-      "answer": "(price and date near the top, not in one sentence) 28 Dec 2026",
+      "answer": " Cheapest in-stock price for the Vendetta Showdown Decks in the United States (checked 28 Dec 2026): US$8.00 at TCGplayer.",
       "answerAge": 0,
       "ldTypes": [
         "Organization",
@@ -702,7 +702,7 @@
         "orgName": "RiftCompare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -717,9 +717,9 @@
       "h1Text": "Vendetta Sleeved Booster prices",
       "kb": 304,
       "mainStartsAtKb": 35,
-      "textChars": 1684,
+      "textChars": 2326,
       "priceInHtml": true,
-      "answer": "Cheapest in-stock price for the Vendetta Sleeved Booster in the United States (checked 28 Dec 2026): US$7.49 at Common Lands.",
+      "answer": " Cheapest in-stock price for the Vendetta Sleeved Booster in the United States (checked 28 Dec 2026): US$7.49 at Common Lands.",
       "answerAge": 0,
       "ldTypes": [
         "Organization",
@@ -782,7 +782,7 @@
       "h1Text": "Blog",
       "kb": 459,
       "mainStartsAtKb": 35,
-      "textChars": 18348,
+      "textChars": 19166,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 22 Dec 2026",
       "answerAge": 6,
@@ -969,10 +969,10 @@
       "h1Text": "Guides",
       "kb": 447,
       "mainStartsAtKb": 35,
-      "textChars": 15967,
+      "textChars": 16809,
       "priceInHtml": true,
       "answer": null,
-      "answerAge": null,
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "Person",
@@ -1457,10 +1457,10 @@
       "h1Text": "Mel, Soul's Reflection — Tier 3",
       "kb": 354,
       "mainStartsAtKb": 34,
-      "textChars": 2152,
+      "textChars": 2692,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": "(price and date near the top, not in one sentence) Sep 27, 2026",
+      "answerAge": 92,
       "ldTypes": [
         "Organization",
         "Person",
@@ -1711,7 +1711,7 @@
   "score": 83,
   "notes": [
     "robots blocks sampled pages for meta-externalagent (3)",
-    "6 pages show an answer date older than 3 days"
+    "7 pages show an answer date older than 3 days"
   ],
   "geoScore": 92,
   "geoNotes": [

@@ -1,6 +1,6 @@
 {
   "origin": "https://www.fabcompare.app",
-  "at": "2026-12-28T06:19:41.136Z",
+  "at": "2026-12-28T08:33:53.068Z",
   "home": {
     "status": 200,
     "final": "https://www.fabcompare.app/",
@@ -137,9 +137,9 @@
       "h1Text": "Usurp the Shadow Throne Booster Box price",
       "kb": 353,
       "mainStartsAtKb": 25,
-      "textChars": 6615,
+      "textChars": 6999,
       "priceInHtml": true,
-      "answer": " lowest price Now $73.99 Low $73.99 High $79.95 ▼ 7.5 % 7D 30D All Cheapest US listing TCGplayer market Product facts Set Usurp the Shadow Throne TCGplayer ID 705070 Type Booster Box Where to buy it now: 93 stores in sto",
+      "answer": " Share Cheapest in-stock price for Usurp the Shadow Throne Booster Box in US stores, checked by FabCompare on 28 December 2026 : US$73.99 at Blue Mist, before shipping.",
       "answerAge": 0,
       "ldTypes": [
         "Product",
@@ -180,7 +180,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -195,9 +195,9 @@
       "h1Text": "Heavy Hitters Booster Pack price",
       "kb": 277,
       "mainStartsAtKb": 25,
-      "textChars": 4941,
+      "textChars": 5273,
       "priceInHtml": true,
-      "answer": " lowest price Now $3.95 Low $3.95 High $3.95 7D 30D All Cheapest US listing TCGplayer market Product facts Set Heavy Hitters TCGplayer ID 528085 Type Booster Pack Where to buy it now: 24 stores in stock worldwide Prices ",
+      "answer": " Share Cheapest in-stock price for Heavy Hitters Booster Pack in US stores, checked by FabCompare on 28 December 2026 : US$3.95 at Lazarus Games ( US$3.46 on TCGplayer), before shipping.",
       "answerAge": 0,
       "ldTypes": [
         "Product",
@@ -238,7 +238,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -253,9 +253,9 @@
       "h1Text": "Armory Deck: Azalea price",
       "kb": 248,
       "mainStartsAtKb": 25,
-      "textChars": 4204,
+      "textChars": 4522,
       "priceInHtml": true,
-      "answer": " lowest price Now $48.00 Low $39.09 High $48.00 ▲ 22.8 % 7D 30D All Cheapest US listing TCGplayer market Product facts Set Armory Deck: Azalea TCGplayer ID 558192 Type Starter Deck Where to buy it now: 9 stores in stock ",
+      "answer": " Share Cheapest in-stock price for Armory Deck: Azalea in US stores, checked by FabCompare on 28 December 2026 : US$48.00 at Stomping Grounds ( US$39.99 on TCGplayer), before shipping.",
       "answerAge": 0,
       "ldTypes": [
         "Product",
@@ -296,7 +296,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -363,10 +363,10 @@
       "h1Text": "Flesh and Blood Compendium of Rathe booster box & sealed prices",
       "kb": 192,
       "mainStartsAtKb": 25,
-      "textChars": 2224,
+      "textChars": 2523,
       "priceInHtml": true,
-      "answer": " compare pack prices Buy now ↗ Compendium of Rathe Booster Box Case $350.00 at GuuBuu Hobby Compare 6 stores Buy now ↗ Compendium of Rathe Booster Pack $3.99 at Games and Stuff Compare 80 stores Buy now ↗ Flesh and Blood",
-      "answerAge": 318,
+      "answer": " Cheapest Flesh and Blood Compendium of Rathe prices in US stores, checked by FabCompare on 28 December 2026 : Booster Box US$64.99 at Zulus Games, Case US$350.00 at GuuBuu Hobby.",
+      "answerAge": 0,
       "ldTypes": [
         "ItemList",
         "ListItem",
@@ -416,10 +416,10 @@
       "h1Text": "Flesh and Blood Part the Mistveil booster box & sealed prices",
       "kb": 194,
       "mainStartsAtKb": 25,
-      "textChars": 2182,
+      "textChars": 2492,
       "priceInHtml": true,
-      "answer": " compare pack prices Buy now ↗ Part the Mistveil Booster Box Case $399.96 at Stevenson Games Compare 3 stores Buy now ↗ Part the Mistveil Booster Pack $3.99 at Dino's Cards & Collectibles Compare 6 stores Buy now ↗ Part ",
-      "answerAge": 955,
+      "answer": " Cheapest Flesh and Blood Part the Mistveil prices in US stores, checked by FabCompare on 28 December 2026 : Booster Box US$65.00 at Stomping Grounds, Collection US$40.00 at Swords and Spoons.",
+      "answerAge": 0,
       "ldTypes": [
         "ItemList",
         "ListItem",
@@ -469,10 +469,10 @@
       "h1Text": "Flesh and Blood booster box and sealed prices",
       "kb": 344,
       "mainStartsAtKb": 26,
-      "textChars": 5693,
+      "textChars": 6101,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Cheapest Flesh and Blood booster box in stock in US stores, checked by FabCompare on 28 December 2026 : Omens of the Third Age Booster Box, US$35.99 at Blue Mist.",
+      "answerAge": 0,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -503,7 +503,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -518,10 +518,10 @@
       "h1Text": "Flesh and Blood booster packs",
       "kb": 231,
       "mainStartsAtKb": 25,
-      "textChars": 2246,
+      "textChars": 2558,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": " Cheapest Flesh and Blood booster pack in stock in US stores, checked by FabCompare on 28 December 2026 : Omens of the Third Age Booster Pack, US$2.50 at Lazarus Games.",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -556,7 +556,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -571,10 +571,10 @@
       "h1Text": "Flesh and Blood collections and gift sets",
       "kb": 180,
       "mainStartsAtKb": 25,
-      "textChars": 400,
+      "textChars": 734,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
+      "answer": "(price and date near the top, not in one sentence) 28 December 2026",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -624,10 +624,10 @@
       "h1Text": "Flesh and Blood pre-orders",
       "kb": 156,
       "mainStartsAtKb": 25,
-      "textChars": 1270,
+      "textChars": 1703,
       "priceInHtml": true,
-      "answer": " Armory Deck: Min $84.98 on TCGplayer Compare every store → Out 5 February 2027 ",
-      "answerAge": -39,
+      "answer": " Cheapest booster box pre-orders in US stores, checked by FabCompare on 28 December 2026 : Flesh and Blood Outbreak US$109.99 .",
+      "answerAge": 0,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -677,10 +677,10 @@
       "h1Text": "Armory Deck: Min pre-order prices",
       "kb": 179,
       "mainStartsAtKb": 25,
-      "textChars": 1340,
+      "textChars": 1677,
       "priceInHtml": true,
-      "answer": "(price and date near the top, not in one sentence) 5 February 2027",
-      "answerAge": -39,
+      "answer": " Cheapest Flesh and Blood Armory Deck: Min pre-orders in US stores, checked by FabCompare on 28 December 2026 : Starter Deck US$29.99 at Many Realms.",
+      "answerAge": 0,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -718,7 +718,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -733,10 +733,10 @@
       "h1Text": "Silver Age: Outbreak pre-order prices",
       "kb": 179,
       "mainStartsAtKb": 25,
-      "textChars": 1517,
+      "textChars": 1887,
       "priceInHtml": true,
-      "answer": "(price and date near the top, not in one sentence) 5 February 2027",
-      "answerAge": -39,
+      "answer": " Cheapest Flesh and Blood Silver Age: Outbreak pre-orders in US stores, checked by FabCompare on 28 December 2026 : Deck - A-01, First Cogwarden US$24.99 at WildCardCyclone.",
+      "answerAge": 0,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -774,7 +774,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": false
+        "answerNamesStore": true
       }
     },
     {
@@ -1011,7 +1011,7 @@
       "h1Text": "Flesh and Blood deals, 26 December 2026 Boxing Day",
       "kb": 333,
       "mainStartsAtKb": 26,
-      "textChars": 11897,
+      "textChars": 12167,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1116,13 +1116,12 @@
   "score": 86,
   "notes": [
     "4 of 18 pages carry no Product/ItemList/Article/FAQ schema",
-    "3 pages show an answer date older than 3 days",
+    "1 pages show an answer date older than 3 days",
     "duplicate titles: Flesh and Blood Booster Box Prices — 283 Stores | FabCompare"
   ],
-  "geoScore": 75,
+  "geoScore": 85,
   "geoNotes": [
-    "9 of 18 pages have no question heading or FAQ to quote",
-    "3 of 3 product answer lines don't name the store (\"$X at Store\")"
+    "9 of 18 pages have no question heading or FAQ to quote"
   ],
   "agentLinks": {
     "total": 0,
