@@ -85,12 +85,15 @@ export const SITE_REPOS: Record<string, string> = {
   wargamecompare: "Specifxx/wargamecompare",
   figurecompare: "Specifxx/figurecompare",
   kaeyoung: "Specifxx/Kaeyoung",
-  // These four have no `reports` branch of their own (and the sites' write token may not reach their repos): they file on
+  // These have no `reports` branch of their own (and the sites' write token may not reach their repos): they file on
   // RiftCompare's, under their own inbox/<site>/ folder, where the daily triage reads them (2026-11-18).
   tcgpricescompare: "Specifxx/TCGEmpire",
   scentcompare: "Specifxx/TCGEmpire",
   waxcompare: "Specifxx/TCGEmpire",
   motorcompare: "Specifxx/TCGEmpire",
+  // Copies of TCG Prices' engine, filed with it (2026-12-28).
+  fabcompare: "Specifxx/TCGEmpire",
+  swucompare: "Specifxx/TCGEmpire",
 };
 export const reportsRepo = (site: string) => (process.env.REPORTS_REPO || SITE_REPOS[site] || "").trim();
 export const reportsBranch = () => (process.env.REPORTS_BRANCH || "reports").trim();

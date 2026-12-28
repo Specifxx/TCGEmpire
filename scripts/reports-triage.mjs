@@ -45,6 +45,9 @@ export const SITE_REPOS = {
   scentcompare: "Specifxx/TCGEmpire",
   waxcompare: "Specifxx/TCGEmpire",
   motorcompare: "Specifxx/TCGEmpire",
+  // Copies of TCG Prices' engine, filed with it (2026-12-28).
+  fabcompare: "Specifxx/TCGEmpire",
+  swucompare: "Specifxx/TCGEmpire",
 };
 
 const SITE_NAMES = {
@@ -66,6 +69,8 @@ const SITE_NAMES = {
   scentcompare: "ScentCompare",
   waxcompare: "SportsCardCompare",
   motorcompare: "MotorCompare",
+  fabcompare: "FabCompare",
+  swucompare: "SWUCompare",
 };
 const SITE_URLS = {
   riftcompare: "https://riftcompare.com",
@@ -86,6 +91,8 @@ const SITE_URLS = {
   scentcompare: "https://scentcompare.app",
   waxcompare: "https://sportscardcompare.com",
   motorcompare: "https://motorcompare.app",
+  fabcompare: "https://fabcompare.app",
+  swucompare: "https://swucompare.com",
 };
 
 // ---- read every site's reports branch ----------------------------------------

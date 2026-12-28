@@ -44,10 +44,10 @@ test("repeat wrong prices are flagged first and notes are never quoted", () => {
   assert.match(body, /\[report\]\(u1\)/);
 });
 
-test("the triage knows the same eighteen sites as the writer", () => {
+test("the triage knows the same twenty sites as the writer", () => {
   const src = readFileSync("src/lib/reports-github.ts", "utf8");
   for (const [site, repo] of Object.entries(SITE_REPOS as Record<string, string>)) assert.ok(src.includes(`${site}: "${repo}"`), site);
-  assert.equal(Object.keys(SITE_REPOS).length, 18);
+  assert.equal(Object.keys(SITE_REPOS).length, 20);
 });
 
 test("a store owner's own request is flagged first and asks for a reply within two days", () => {
