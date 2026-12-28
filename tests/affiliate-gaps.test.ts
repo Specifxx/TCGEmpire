@@ -60,4 +60,8 @@ test("TCGplayer must go through our Impact account", () => {
   assert.equal(classifyLink("https://partner.tcgplayer.com/c/7385758/1780961/21018?u=x"), "tcgplayer");
   assert.equal(classifyLink("https://partner.tcgplayer.com/c/1111111/1780961/21018?u=x"), "tcgplayer-wrong-account");
   assert.equal(classifyLink("https://tcgplayer.pxf.io/c/7385758/1780961/21018"), "tcgplayer");
+  // Our own Impact vanity codes (Gundam, Lorcana, YGO) count; an unknown code does not.
+  assert.equal(classifyLink("https://partner.tcgplayer.com/zz3A6m?subId1=lorcana-us-card_bar-1&u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F1"), "tcgplayer");
+  assert.equal(classifyLink("https://partner.tcgplayer.com/0G7gk3/?subId1=gundam-us-x"), "tcgplayer");
+  assert.equal(classifyLink("https://partner.tcgplayer.com/Xx9Yy8?subId1=x"), "tcgplayer-wrong-account");
 });
