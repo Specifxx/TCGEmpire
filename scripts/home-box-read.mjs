@@ -14,13 +14,9 @@ const get = async (p, q) => {
 // [project name regex, after-window start, after-window end (exclusive)]; the before-window is the same length just before the
 // after-window start minus one buffer day (the release day itself is left out of both, except Rift, released 18 Dec ~01:20Z).
 const SITES = [
-  ["rift", /^(tcg-empire|riftcompare)/i, "2026-12-18", "2026-12-24", "2026-12-12"],
-  ["op", /^(opcompare|op-compare)/i, "2026-12-22", "2026-12-24", "2026-12-15"],
-  ["mtg", /^mtgcompare/i, "2026-12-19", "2026-12-24", "2026-12-13"],
-  ["tcgp", /^(tcgcompare|tcgprices)/i, "2026-12-19", "2026-12-24", "2026-12-13"],
-  ["lorcana", /^lorcana/i, "2026-12-19", "2026-12-24", "2026-12-13"],
-  ["cyberpunk", /^cyberpunk/i, "2026-12-19", "2026-12-24", "2026-12-13"],
-  ["gundam", /^gundam/i, "2026-12-19", "2026-12-24", "2026-12-13"],
+  // 29 Dec re-read: OP only, 7 days after its 21 Dec release vs the 7 before (spans Christmas). Seven queries in all: the
+  // Web Analytics budget is shared (CLAUDE.md, 2026-12-20), so no per-path loop and no retry.
+  ["op", /^(opcompare|op-compare)/i, "2026-12-22", "2026-12-29", "2026-12-15"],
 ];
 const HOME = /^\/((au|uk|ca|eu|sg|us|nz)\/?)?$/;
 const addDays = (d, n) => new Date(Date.parse(d) + n * 86400000).toISOString().slice(0, 10);
@@ -47,11 +43,12 @@ for (const [site, re, aFrom, aTo, bFrom] of SITES) {
       const er = rowsOf(e).filter((r) => HOME.test(String(keyOf(r, "requestPath") ?? "")));
       const clicks = er.reduce((a, r) => a + (Number(r.count ?? r.visitors) || 0), 0);
       // Paid split: buy_click on each home path by retailer.
-      const paths = er.map((r) => String(keyOf(r, "requestPath")));
+      const homeFilter = er.map((r) => `requestPath eq '${keyOf(r, "requestPath")}'`).join(" or ");
       const ret = {};
-      for (const path of paths) {
-        const x = await get("/v1/query/web-analytics/events/aggregate", { projectId: p.id, since, until, by: "eventData/retailer", limit: "100", filter: `eventName eq 'buy_click' and requestPath eq '${path}'` });
+      if (homeFilter) {
+        const x = await get("/v1/query/web-analytics/events/aggregate", { projectId: p.id, since, until, by: "eventData/retailer", limit: "100", filter: `eventName eq 'buy_click' and (${homeFilter})` });
         for (const r of rowsOf(x)) { const k = String(keyOf(r, "eventData") ?? "?").toLowerCase(); ret[k] = (ret[k] || 0) + (Number(r.count ?? r.visitors) || 0); }
+        if (x.status !== 200) ret[`status_${x.status}`] = 0;
       }
       const paid = Object.entries(ret).filter(([k]) => /tcgplayer|ebay|amazon|impact/.test(k)).reduce((a, [, c]) => a + c, 0);
       const per100 = (x) => (vis ? ((100 * x) / vis).toFixed(1) : "-");
@@ -59,7 +56,7 @@ for (const [site, re, aFrom, aTo, bFrom] of SITES) {
     }
     const ev = site === "rift" ? "home_box" : site === "op" ? "op_hb1" : null;
     if (ev) {
-      const k = await get("/v1/query/web-analytics/events/aggregate", { projectId: p.id, since: "2026-12-18", until: "2026-12-24", by: "eventData/k", limit: "100", filter: `eventName eq '${ev}'` });
+      const k = await get("/v1/query/web-analytics/events/aggregate", { projectId: p.id, since: "2026-12-22", until: "2026-12-29", by: "eventData/k", limit: "100", filter: `eventName eq '${ev}'` });
       out.push(`  ${ev} by k 18..24 Dec (${k.status}): ${rowsOf(k).map((r) => `${keyOf(r, "eventData")}=${r.count ?? r.visitors}`).join(" ")}`);
     }
   }
