@@ -64,6 +64,13 @@ export default function ContactPage() {
               Suggest a store →
             </Link>
           </p>
+
+          <p className="mt-3 text-sm text-slate-400">
+            Want our shop prices for your own site or app?{" "}
+            <Link href="/advertise#use-our-prices" className="font-semibold text-brand-300 hover:underline">
+              Use our prices →
+            </Link>
+          </p>
         </div>
       </div>
     </div>
