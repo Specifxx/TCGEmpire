@@ -25,6 +25,7 @@
 // the site's best Google page in October. It opens with the chase cards from the live reveal log (components/sets/LegacyChase.tsx).
 // Its Signature prices are medians of data/price-history/cards/<day>.json, the cheapest in-stock listing per card, and
 // tests/legacy-signatures.test.ts recounts every one of them.
+import { LEGACY_FROM_RIOT_FAQ } from "@/lib/sets/legacy";
 import type { Article } from "../articles";
 import { LEGACY_CHASE_PRICES_HEADING, LEGACY_CHASE_TABLE_HEADING, LEGACY_SET_CODE } from "../sets/legacy";
 
@@ -238,7 +239,7 @@ We will re-run this count as those dates pass. Until then, the **[Legacy spoiler
       "Where to pre-order Riftbound Legacy in the US, UK, Europe, Canada, Singapore and Australia: which stores are open, what each product is, marketplace gaps.",
     author: "RiftCompare",
     date: DAY,
-    updated: "2026-12-13",
+    updated: "2026-12-29",
     readMins: 9,
     tags: ["legacy", "where to buy", "preorders", "sealed", "prices", "release"],
     hero: HERO,
@@ -254,10 +255,7 @@ We will re-run this count as those dates pass. Until then, the **[Legacy spoiler
         q: "Where can I pre-order Riftbound Legacy?",
         a: "From local game stores and online hobby stores. On 31 October 2026 RiftCompare tracked Legacy pre-orders at 22 stores across the US, UK, eurozone, Canada and Singapore. The Legacy pre-order page compares every one of them in your market, cheapest first. Marketplaces such as TCGplayer and eBay list it too, at higher prices before release.",
       },
-      {
-        q: "Can I buy Riftbound Legacy from Riot directly?",
-        a: "Riot has not announced a Merch Store sale or draw for Legacy. For Radiance it ran a draw for one Booster Display per selected entrant in North America and Europe; if it does the same for Legacy, the set page and pre-order page will say so.",
-      },
+      LEGACY_FROM_RIOT_FAQ,
       {
         q: "How much is a Riftbound Legacy booster box?",
         a: "The US distributor MSRP is US$120 for the 24-pack Booster Display. On 31 October 2026 store pre-orders ran from £90 to £119.95 in the UK, €119 to €129.95 in the eurozone, US$144 to US$159.99 in the US, C$169.95 to C$229.99 in Canada and S$200 in Singapore, many of them already sold out.",
@@ -301,6 +299,17 @@ The picture has changed since October. Our sealed import on **6 December 2026** 
 | Australia | 1 | 0 | sold out | |
 
 Two things follow. A sold-out pre-order in October was not the end of it: stores have reopened and new ones have listed. And the cheapest open US box is now within US$10 of the US$120 MSRP, well under what a marketplace seller asks (TCGplayer's cheapest listing was US$144.13 the same day). The first card previews are at Convergence Fest from **13 December**, and stores sometimes re-price after them, so **[the live Legacy pre-order comparison](/legacy-preorders)** is the table to trust. The rest of this post is the October read, kept for the record.
+
+## Riot's own drawing: sign up 6 to 8 January
+
+Riot is not taking Legacy pre-orders, but its Merch Store is holding a [drawing for the Legacy booster box](https://playriftbound.com/en-us/news/announcements/january-merch-store-update), announced on 14 December 2026.
+
+- **Who:** players in North America and Europe.
+- **Sign up:** by email, from **6 to 8 January 2027** (9:00 AM Pacific, 17:00 UTC).
+- **Picked:** from 11 January. Each person picked can buy **one** Booster Display.
+- **Sent:** from the week Legacy launches. Riot has not given a price.
+
+Signing up is not an order, so if you want a box for certain, a store pre-order is the surer way.
 
 ## What you are buying
 

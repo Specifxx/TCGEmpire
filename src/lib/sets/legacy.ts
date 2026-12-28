@@ -48,6 +48,30 @@ export const LEGACY_RELEASE_DATE = setByCode(LEGACY_SET_CODE)?.releasedOn ?? "20
 export const LEGACY_PREVIEW_START = "2026-12-13";
 export const LEGACY_PRERIFT_START = "2027-01-22";
 export const LEGACY_PRERIFT_END = "2027-01-28";
+
+// Riot's Merch Store DRAWING for the Legacy box (playriftbound.com, "January Merch Store Update", 14 Dec 2026, read
+// 28 Dec): an email sign-up, North America and Europe only, one Booster Display per selected player. Riot's page gives
+// no price. Riot's days are Pacific; sign-ups run 9:00 AM to 9:00 AM Pacific (17:00 UTC in January).
+export const LEGACY_MERCH_DRAW = {
+  regions: "North America and Europe",
+  signupOpens: "2027-01-06T17:00:00Z",
+  signupCloses: "2027-01-08T17:00:00Z",
+  sourceUrl: "https://playriftbound.com/en-us/news/announcements/january-merch-store-update",
+} as const;
+
+/** "before" sign-ups, "open", or "closed", so no page invites an entry after the window. */
+export function legacyDrawState(now: number = Date.now()): "before" | "open" | "closed" {
+  if (now < Date.parse(LEGACY_MERCH_DRAW.signupOpens)) return "before";
+  return now < Date.parse(LEGACY_MERCH_DRAW.signupCloses) ? "open" : "closed";
+}
+
+/** The one answer to "can I buy Legacy from Riot?", on /legacy-preorders, /sets/legacy and the where-to-buy guide.
+ *  Absolute dates, so it stays true after the window closes. */
+export const LEGACY_FROM_RIOT_FAQ = {
+  q: "Can I buy Riftbound Legacy from Riot directly?",
+  a: "Only through a drawing. Riot's Merch Store takes email sign-ups from 6 to 8 January 2027 (9:00 AM Pacific, 17:00 UTC), in North America and Europe only. Riot starts picking names on 11 January, and each person picked can buy one Legacy Booster Display, with orders going out from launch week. Riot has not given a price. Signing up is not an order, so a store pre-order is the surer way to get a box.",
+};
+
 /** Proving Grounds 2nd Edition (PG2): a boxed starter, not a set. */
 export const PROVING_GROUNDS_2_DATE = "2027-02-19";
 
@@ -159,6 +183,7 @@ export const LEGACY_FAQ: LegacyFaq[] = [
     q: "How much is a Legacy booster box?",
     a: "The US distributor list price is US$120 for the 24-pack Booster Display. The UK distributor's RRP is £4.99 a pack (£119.76 for 24), and no other market has a list price. Stores set their own pre-order prices, so RiftCompare compares every tracked store's live pre-order price in your market, cheapest first.",
   },
+  LEGACY_FROM_RIOT_FAQ,
   {
     q: "Is Proving Grounds 2nd Edition part of Legacy?",
     a: "No, it is a separate US$40 boxed starter due 19 February 2027, with Heimerdinger, Karma, Vladimir and Illaoi Champion Decks. Riot says every card in it can also be pulled from booster packs.",
