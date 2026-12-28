@@ -522,7 +522,7 @@ export function DeckBuilder({ initialList }: { initialList?: string }) {
         {/* Bulk pricing past a deck is Premium's (2026-10-25, lib/deck.ts
             FREE_BULK_LINES): the first lines are priced, the rest wait. */}
         {bulkLimit && (
-          <div className="rounded-xl border border-gold/40 bg-gold/5 p-4" data-bulk-limit>
+          <div className="rounded-xl border border-ink-700 bg-ink-900/60 p-4" data-bulk-limit>
             <p className="text-sm font-semibold text-white">
               Priced the first {bulkLimit.limit} of {bulkLimit.lines} lines.
             </p>

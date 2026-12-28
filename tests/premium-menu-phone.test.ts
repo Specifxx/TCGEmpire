@@ -23,8 +23,15 @@ test("the list hangs from the page, a second tap closes it, and a phone's page s
   assert.doesNotMatch(code, /nativeEvent/, "a click's pointerType is not there in every phone browser");
 });
 
-test("on a phone the list fills the screen under the bar, scrolls by itself and keeps the plans button in reach", () => {
+test("on a phone the list spans the screen under the bar, scrolls by itself and keeps the plans button in reach", () => {
   assert.match(css, /\.pl-menu-grid \{[^}]*overscroll-behavior: contain/);
-  assert.match(css, /\.pl-menu-panel \{ left: 0; right: 0; bottom: 0; transform: none/);
+  assert.match(css, /\.pl-menu-panel \{ left: 0; right: 0; width: auto/);
   assert.match(css, /\.pl-menu-all \{ position: sticky/);
+});
+
+test("the account's space on a phone is an unseen copy of the Sign up button, so Premium does not step aside for it", () => {
+  const read = (f: string) => readFileSync(new URL(`../src/components/${f}`, import.meta.url), "utf8");
+  const size = "whitespace-nowrap px-1.5 py-1.5 text-xs min-[430px]:px-2.5";
+  assert.ok(read("UserMenu.tsx").includes(`btn-primary ${size}`), "the real button");
+  assert.ok(read("NavUser.tsx").includes(`btn-primary invisible ${size}`), "its copy, the same size");
 });

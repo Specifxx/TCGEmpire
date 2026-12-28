@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { PREVIEW_ROWS, isGoldFile, viewOf, type GoldFile, type GoldKind, type ToolView } from "@/lib/gold-tools";
 import { GOLD_TOOLS, TIER_NAME, has, toolById, type GoldTool } from "@/lib/plans";
 import { PLAN_SITE } from "@/lib/plan-config";
-import { LockGlyph, Medal, PlanIcon, Spark } from "./PlanArt";
+import { LockGlyph, Spark } from "./PlanArt";
 import { planClick, track, usePlan } from "./plan-adapter";
 import "./plans.css";
 
@@ -145,7 +145,7 @@ export function ToolPage({
   return (
     <div className="pl pl-tool">
       <header className="pl-tool-top">
-        <h1><i className={`pl-chip is-${tool.tier}`}><PlanIcon name={tool.icon} size={22} /></i>{tool.name}</h1>
+        <h1>{tool.name}</h1>
         <nav ref={tabs} aria-label={`${TIER_NAME[tool.tier]} tools`}>
           {siblings.map((t) => (
             <a key={t.id} href={`${PLAN_SITE.toolHref(t.id, region)}${region ? "" : `?market=${market}`}`} aria-current={t.id === id ? "page" : undefined}>{t.name}</a>
@@ -220,15 +220,7 @@ export function ToolPage({
 
       <details className="pl-how"><summary>How this is worked out</summary><p>{tool.how}</p><p>Independent stores&rsquo; public prices only, before postage. Not financial advice.</p></details>
 
-      <nav className="pl-more" aria-label="More tools">
-        {GOLD_TOOLS.filter((t) => t.id !== id).slice(0, 6).map((t) => (
-          <a key={t.id} href={PLAN_SITE.toolHref(t.id, region)} className={`pl-tile is-${t.tier}`}>
-            <i><PlanIcon name={t.icon} /></i>
-            <span><b>{t.name}</b><small>{t.line}</small></span>
-          </a>
-        ))}
-        <a href={PLAN_SITE.plansHref} className="pl-tile is-plans"><Medal tier="gold" size={32} uid="more" /><span><b>See Premium plans</b><small>Bronze, Silver, Gold and Diamond</small></span></a>
-      </nav>
+      <a href={PLAN_SITE.plansHref} className="pl-text">{plan.level ? "Your dashboard" : "See Premium plans"}</a>
     </div>
   );
 }

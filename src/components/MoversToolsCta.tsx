@@ -47,7 +47,7 @@ export function MoversToolsCta() {
         {isPlus && !trialing && (
           <p className="mt-2 text-xs text-slate-500">
             Buying a whole deck? Plus gets {FREE_PLANS_PER_MONTH} store-by-store plans a month; Premium plans without a limit —{" "}
-            <Link href="/premium#top-pricing" className="font-semibold text-gold hover:underline">
+            <Link href="/premium#top-pricing" className="font-semibold text-white underline underline-offset-2">
               upgrade for {planSwitchPriceLabel("premium", interval, premiumAnnual)}
             </Link>
             .
@@ -59,7 +59,7 @@ export function MoversToolsCta() {
 
   return (
     <section className="card-surface relative overflow-hidden p-5">
-      <span className={`chip absolute right-4 top-4 ${PLUS_ON_SALE ? "bg-slate-500/15 text-slate-200" : "bg-gold/15 text-gold"}`}>{ENTRY_TIER_NAME}</span>
+      <span className={`chip absolute right-4 top-4 ${PLUS_ON_SALE ? "bg-slate-500/15 text-slate-200" : "bg-ink-800 text-slate-200"}`}>{ENTRY_TIER_NAME}</span>
       <h2 className="text-lg font-bold text-white">Know what a card should cost</h2>
       <p className="mt-1 max-w-xl text-sm text-slate-400">
         Movers tell you a price changed. {ENTRY_TIER_NAME} tells you whether today&apos;s price is a good one: the{" "}

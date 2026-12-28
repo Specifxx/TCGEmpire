@@ -39,7 +39,7 @@ export async function PremiumSetup({
   if (!offerTargets && !offerDeals && !offerWatch) return null;
 
   return (
-    <section aria-labelledby="premium-setup-h" className={place === "welcome" ? "mt-4 rounded-xl border border-gold/40 p-4" : "card-surface mt-6 border-l-2 border-gold p-5"} data-premium-setup={place}>
+    <section aria-labelledby="premium-setup-h" className={place === "welcome" ? "mt-4 rounded-xl border border-ink-600 p-4" : "card-surface mt-6 border-l-2 border-ink-600 p-5"} data-premium-setup={place}>
       <h2 id="premium-setup-h" className="text-lg font-extrabold text-white">
         Put Premium to work
       </h2>

@@ -230,8 +230,8 @@ function DealRow({ deal, currency, country }: { deal: Deal; currency: string; co
 function LockedTeaser({ count, surface, tierName }: { count: number; surface: string; tierName: string }) {
   return (
     <li className="flex flex-1 flex-col items-center justify-center gap-1.5 px-3 py-6 text-center">
-      <NavIcon name="lock" className="h-5 w-5 text-gold" />
-      <PremiumButton surface={surface} tier="plus" className="text-xs font-bold text-gold hover:underline">
+      <NavIcon name="lock" className="h-5 w-5 text-slate-200" />
+      <PremiumButton surface={surface} tier="plus" className="text-xs font-bold text-white underline underline-offset-2">
         Unlock {count} more with {tierName} →
       </PremiumButton>
     </li>

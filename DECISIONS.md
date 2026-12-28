@@ -30776,6 +30776,12 @@ Owner: "Premium is still super glitchy on mobile phones and also I don't want tw
   plan). For a visitor a tap opens the list; a member goes to the dashboard. A tap before the scripts arrive still leads there. The
   list hangs from `<body>` and on a phone is a sheet under the header with its own scroll. `tests/premium-menu-phone.test.ts`.
 
+## 2026-12-27: Nothing that arrives late may push the Premium button
+
+Live check of the phone header in an iPhone browser: every tap worked, but the button stepped 6 to 14px sideways when "Sign up" appeared
+(up to 5 seconds after the page). The account's empty space on a phone (`NavUser`) is now an unseen copy of that button, so it is always
+the same width. Change the two together; `tests/premium-menu-phone.test.ts` compares them.
+
 ## 2026-12-27 · Daily profit is a day's earnings less the 30-day average cost
 
 Owner: "I want the earnings dashboard to start off with by source first ... another tab, like, you know, daily profits, which ... averages
@@ -30922,3 +30928,17 @@ came from people who wrote to us first. So the four main card sites (RiftCompare
 - **What we may hand over:** only shop prices we collected ourselves. Never eBay, TCGplayer or Amazon figures, never visitor data.
 - **How:** it posts to RiftCompare's `/api/sister-ads/enquiry` with `kind: "data"` (same origins, limit and honeypot). Nothing is stored; the
   company inbox gets it. `tests/use-our-prices.test.ts`.
+
+## 2026-12-28 · Premium, quieter (owner)
+
+"i feel like premium has too much now and looks way too flashy. I want it more subtle and the same vibe as mtgstocks". Newer than, and in
+place of, the gradients, medals and graphics of 25 Dec. The same change on every site.
+
+- **Header:** plain "Premium" text with a small arrow. The menu is one column of about ten names, a line, then "See Premium plans". The other
+  tools are one press away, on the plan page, the dashboard and along the top of every tool.
+- **Plan page:** a headline, two lines, the billing switch and four flat cards. Only Gold has a solid button. The full comparison is folded under
+  the cards, and the questions are down to four. The art, the photo fan, the ribbon, the medals and "What's inside" are gone.
+- **Home page:** one tool, two real rows and two faded ones, one button. No tabs.
+- **Dashboard:** a plain heading, and the tools as a list of names.
+- **Older gold pieces** went too: the gold Premium buttons and boxes in the dialog, the tools and the limits are plain now.
+- Plans, prices, what each plan includes, checkout, and every address are unchanged. `tests/premium-quiet.test.ts` keeps the look.

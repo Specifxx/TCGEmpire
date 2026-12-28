@@ -96,7 +96,7 @@ export function DealAlertBox({ market, currency }: { market: string; currency: s
         <h2 id="deal-alert-h" className="text-base font-extrabold text-white">
           Email me new deals
         </h2>
-        {!isMember && <span className="text-xs font-semibold text-amber-300">Premium</span>}
+        {!isMember && <span className="text-xs font-semibold text-slate-300">Premium</span>}
       </div>
       <p className="mt-1 text-sm text-slate-400">
         One email a day when a store in your market lists a card this far under TCGplayer&apos;s market price. Only deals

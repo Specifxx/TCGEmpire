@@ -5,7 +5,6 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { isGoldFile, viewOf, type GoldFile, type ToolId } from "@/lib/gold-tools";
 import { GOLD_TOOLS, TIER_NAME, has, toolById, type PlanLevel } from "@/lib/plans";
 import { PLAN_SITE } from "@/lib/plan-config";
-import { HeroArt, Medal, PlanIcon } from "./PlanArt";
 import { ToolRows } from "./ToolPage";
 import { keepPlan, openBilling, signOut, track, useMemberInfo, useMyWatches, type MemberInfo } from "./plan-adapter";
 import "./plans.css";
@@ -58,9 +57,8 @@ function useGold(market: string): GoldFile | null {
   return file;
 }
 
-export function MemberHome({ member: given, photos, region, views, welcome = false, extra, plans }: {
+export function MemberHome({ member: given, region, views, welcome = false, extra, plans }: {
   member?: MemberInfo | null;
-  photos: { src: string; name: string }[];
   region?: string;
   /** The member's own pages; the first one holds their watches. */
   views: HomeLink[];
@@ -103,29 +101,16 @@ export function MemberHome({ member: given, photos, region, views, welcome = fal
   return (
     <div className={`pl pl-home is-${m.level}`} data-member-home={m.level}>
       <section className="pl-you" aria-labelledby="pl-you-h">
-        <HeroArt />
-        <div className="pl-you-in">
-          <Medal tier={m.level} size={72} uid="you" />
-          <div className="pl-you-text">
-            <p className="pl-you-kick">{welcome ? "Welcome aboard" : `${PLAN_SITE.name} Premium`}</p>
-            <h1 id="pl-you-h">{m.source === "pass" ? `${TIER_NAME[m.level]} pass` : `${TIER_NAME[m.level]} member`}</h1>
-            <p className="pl-you-line">{line}</p>
-            {m.who && <p className="pl-you-who">{m.who}</p>}
-          </div>
-          <div className="pl-you-act">
-            {m.ending && m.canKeep && <button type="button" className="is-main" disabled={!!busy} onClick={() => run("keep", keepPlan)}>{busy === "keep" ? "Keeping…" : `Keep ${TIER_NAME[m.level]}`}</button>}
-            <button type="button" className={m.ending && m.canKeep ? undefined : "is-main"} aria-expanded={open} aria-controls="plans" onClick={() => { track("premium_change_plan", { level: m.level }); show(); }}>Change plan</button>
-            {m.canManage && <button type="button" disabled={!!busy} onClick={() => run("billing", openBilling)}>{busy === "billing" ? "Opening…" : "Billing"}</button>}
-          </div>
+        <div className="pl-you-text">
+          <h1 id="pl-you-h">{m.source === "pass" ? `${TIER_NAME[m.level]} pass` : `${TIER_NAME[m.level]} member`}</h1>
+          <p className="pl-you-line">{welcome ? "Welcome aboard. " : ""}{line}</p>
+          {m.who && <p className="pl-you-who">{m.who}</p>}
         </div>
-        {photos.length > 0 && (
-          <div className="pl-you-fan" aria-hidden="true">
-            {photos.slice(0, 3).map((p) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={p.src} src={p.src} alt={p.name} decoding="async" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.style.display = "none"; }} />
-            ))}
-          </div>
-        )}
+        <div className="pl-you-act">
+          {m.ending && m.canKeep && <button type="button" className="is-main" disabled={!!busy} onClick={() => run("keep", keepPlan)}>{busy === "keep" ? "Keeping…" : `Keep ${TIER_NAME[m.level]}`}</button>}
+          <button type="button" aria-expanded={open} aria-controls="plans" onClick={() => { track("premium_change_plan", { level: m.level }); show(); }}>Change plan</button>
+          {m.canManage && <button type="button" disabled={!!busy} onClick={() => run("billing", openBilling)}>{busy === "billing" ? "Opening…" : "Billing"}</button>}
+        </div>
       </section>
       {note && <p className="pl-error" role="alert">{note}</p>}
 
@@ -172,7 +157,6 @@ function Today({ market, region, level, watchHref, onUpgrade }: { market: string
         {(file ? counts : [null, null, null, null]).map((c, i) =>
           c ? (
             <a key={c.t} href={PLAN_SITE.toolHref(c.t, region)}>
-              <PlanIcon name={toolById(c.t)!.icon} size={22} />
               <b>{c.n.toLocaleString("en-US")}</b>
               <span>{LABEL[c.t]}</span>
             </a>
@@ -190,8 +174,7 @@ function Today({ market, region, level, watchHref, onUpgrade }: { market: string
           {shown.length > 1 && (
             <div className="pl-peek-tabs" role="group" aria-label="Tools">
               {shown.map((b) => {
-                const t = toolById(b.id)!;
-                return <button key={b.id} type="button" aria-pressed={b.id === on?.id} onClick={() => { setId(b.id); track("premium_home_tab", { tool: b.id }); }}><PlanIcon name={t.icon} size={17} />{t.name}</button>;
+                return <button key={b.id} type="button" aria-pressed={b.id === on?.id} onClick={() => { setId(b.id); track("premium_home_tab", { tool: b.id }); }}>{toolById(b.id)!.name}</button>;
               })}
             </div>
           )}
@@ -235,7 +218,6 @@ function Today({ market, region, level, watchHref, onUpgrade }: { market: string
             <div className="pl-ghost is-tall" />
           ) : watches.total === 0 ? (
             <div className="pl-none">
-              <PlanIcon name="bell" size={30} />
               <b>Nothing watched yet</b>
               <p>Tap the bell on any product and we email you when it drops.</p>
               <a href="/">Find something to watch</a>
@@ -264,23 +246,19 @@ function Tools({ level, region, onUpgrade }: { level: PlanLevel; region?: string
   return (
     <section className="pl-mine" aria-labelledby="pl-mine-h">
       <h2 id="pl-mine-h">Your tools</h2>
-      <div className="pl-tiles">
+      <div className="pl-links">
         {PLAN_SITE.silver.map((f) => (
-          <a key={f.name} href={PLAN_SITE.itemHref(f.href, region)} className="pl-tile is-silver"><i><PlanIcon name={f.icon} /></i><span><b>{f.name}</b><small>{f.line}</small></span></a>
+          <a key={f.name} href={PLAN_SITE.itemHref(f.href, region)}>{f.name}</a>
         ))}
         {mine.map((t) => (
-          <a key={t.id} href={PLAN_SITE.toolHref(t.id, region)} className={`pl-tile is-${t.tier}`} onClick={() => track("premium_tool_open", { tool: t.id, from: "home" })}><i><PlanIcon name={t.icon} /></i><span><b>{t.name}</b><small>{t.line}</small></span></a>
+          <a key={t.id} href={PLAN_SITE.toolHref(t.id, region)} onClick={() => track("premium_tool_open", { tool: t.id, from: "home" })}>{t.name}</a>
         ))}
       </div>
       {level === "silver" && (
-        <div className="pl-next">
-          <Medal tier="gold" size={54} uid="next" />
-          <div>
-            <h3>Add the {GOLD_TOOLS.filter((t) => t.tier === "gold").length} Gold tools</h3>
-            <p>See every price move, what is selling out and which store is far below the rest.</p>
-          </div>
-          <button type="button" className="pl-unlock" onClick={() => { track("premium_locked_click", { feature: "member-gold" }); onUpgrade(); }}>See Gold</button>
-        </div>
+        <p className="pl-next">
+          Gold adds {GOLD_TOOLS.filter((t) => t.tier === "gold").length} more: price moves, what is selling out, and stores priced well below the rest.{" "}
+          <button type="button" onClick={() => { track("premium_locked_click", { feature: "member-gold" }); onUpgrade(); }}>See Gold</button>
+        </p>
       )}
     </section>
   );

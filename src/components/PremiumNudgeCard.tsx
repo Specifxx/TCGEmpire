@@ -33,12 +33,11 @@ export function PremiumNudgeCard({
 }) {
   return (
     <section
-      className={`flex flex-wrap items-center justify-between gap-3 rounded-lg border border-gold/30 bg-gold/5 px-4 py-3 ${className}`}
+      className={`flex flex-wrap items-center justify-between gap-3 rounded-lg border border-ink-700 bg-ink-900/60 px-4 py-3 ${className}`}
       aria-label={member ? "Your cards in our lists" : `What ${ENTRY_TIER_NAME} would show you`}
     >
       <div className="min-w-0 flex-1">
         <p className="text-sm font-bold text-white">
-          <span aria-hidden className="text-gold">✦ </span>
           {heading}
         </p>
         <p className="mt-0.5 text-xs leading-relaxed text-slate-400">{line}</p>

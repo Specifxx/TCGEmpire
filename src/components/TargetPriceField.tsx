@@ -185,7 +185,7 @@ export function TargetPriceField({
           <>
             {FREE_ALERT_IN_USE}{" "}
             <span onClickCapture={onUpgradeClick}>
-              <PremiumButton surface="gate:target-limit" className="font-semibold text-gold underline-offset-2 hover:underline">
+              <PremiumButton surface="gate:target-limit" className="font-semibold text-white underline underline-offset-2">
                 See {ENTRY_TIER_NAME}
               </PremiumButton>
             </span>
@@ -194,7 +194,7 @@ export function TargetPriceField({
           <>
             All {finiteLimit} target prices are in use — clear one, or{" "}
             <span onClickCapture={onUpgradeClick}>
-              <PremiumButton surface="gate:target-limit" className="font-semibold text-gold underline-offset-2 hover:underline">
+              <PremiumButton surface="gate:target-limit" className="font-semibold text-white underline underline-offset-2">
                 go unlimited with Premium
               </PremiumButton>
             </span>

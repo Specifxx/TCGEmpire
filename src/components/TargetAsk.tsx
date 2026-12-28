@@ -45,7 +45,7 @@ export function TargetAsk({ cardId, market }: { cardId: string; market: string }
     return (
       <p className="mt-2 text-sm text-slate-300" role="status">
         {FREE_ALERT_IN_USE}{" "}
-        <PremiumButton surface="gate:target-limit" className="font-semibold text-gold underline-offset-2 hover:underline">
+        <PremiumButton surface="gate:target-limit" className="font-semibold text-white underline underline-offset-2">
           See {ENTRY_TIER_NAME}
         </PremiumButton>
       </p>
