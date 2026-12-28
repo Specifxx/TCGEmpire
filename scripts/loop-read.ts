@@ -16,4 +16,4 @@ async function main() {
   console.log(`stored copy: ${s ? "read" : "none"}`);
   process.exit(0);
 }
-main().catch((e) => { console.error(e instanceof Error ? e.name : "failed"); process.exit(1); });
+main().catch((e) => { console.error(e instanceof Error ? String(e.stack).replace(/postgres\S+/g,"") : "failed"); process.exit(1); });
