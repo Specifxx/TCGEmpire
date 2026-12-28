@@ -27,7 +27,6 @@ import { PremiumPricingCards } from "@/components/PremiumPricingCards";
 import { PremiumPlanTable } from "@/components/premium/PremiumPlanTable";
 import { PlanPage } from "@/components/plans/PlanPage";
 import type { MemberInfo } from "@/components/plans/plan-adapter";
-import { planPhotos } from "@/lib/plan-photos";
 import { newPlanOfPrice, planLevel } from "@/lib/plan-level";
 import { MemberDashboard } from "@/components/premium/MemberDashboard";
 import { MemberExtras } from "@/components/premium/MemberExtras";
@@ -202,10 +201,9 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
   const creator = savedCode ? await findActiveAffiliate(savedCode).catch(() => null) : null;
   // The Collectr-style page, for anyone who has not bought while Premium is the one plan.
   const landing = !already && !plusLive;
-  // What Silver costs today (the display amounts turn over with the announced rise), and real product photos for the header.
+  // What Silver costs today (the display amounts turn over with the announced rise).
   const amount = (v: string) => Number(v.replace(/[^0-9.]/g, ""));
   const silverPrice = { month: amount(tierMonthlyAmount("premium")), year: amount(PREMIUM_ANNUAL_AMOUNT) };
-  const photos = planPhotos();
   // One-off passes (lib/premium-pass.ts, 2026-12-11): what this account may buy (none for a subscriber), or the open list
   // for a signed-out visitor; and where a member's Premium comes from, so a pass shows its end and no billing button.
   const passUser = user ? await prisma.user.findUnique({ where: { id: user.id }, select: PASS_USER_SELECT }).catch(() => null) : null;
@@ -357,7 +355,6 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
           <CtaZone location="pricing">
             <PlanPage
               silver={silverPrice}
-              photos={photos}
               note={riseNote}
               passes={passOffers.length > 0}
               guarantee={MONEY_BACK_LINE}
@@ -381,7 +378,6 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
       {memberInfo && user && (
         <MemberDashboard
           member={memberInfo}
-          photos={photos}
           region={market}
           silver={silverPrice}
           note={memberRiseNote || null}

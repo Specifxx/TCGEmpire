@@ -2,19 +2,19 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
-  DIAMOND_PRICE, GOLD_PRICE, GOLD_TOOLS, PASS_LINE, RANK, TIERS, TIER_NAME, TOOL_COMPARE, perMonth, savingPct, usd, yearSaving,
+  DIAMOND_PRICE, GOLD_PRICE, PASS_LINE, RANK, TIERS, TIER_NAME, TOOL_COMPARE, perMonth, savingPct, usd, yearSaving,
   type CompareCell, type Tier, type TierPrice,
 } from "@/lib/plans";
 import { PLAN_SITE } from "@/lib/plan-config";
-import { HeroArt, Medal, PlanIcon } from "./PlanArt";
 import {
-  buyPass, downgradeToSilver, openBilling, startDiamond, startPlan, switchToAnnual, track, upgradeToGold, useCanBuy, useMemberInfo, usePlan, type MemberInfo,
+  buyPass, downgradeToSilver, openBilling, startDiamond, startPlan, switchToAnnual, upgradeToGold, useCanBuy, useMemberInfo, usePlan, type MemberInfo,
 } from "./plan-adapter";
 import "./plans.css";
 
-// THE PLAN PAGE (owner, 2026-12-25: laid out like the best one in the trade, "bronze, silver, gold, and then diamond"; no solid
-// colour blocks). Headline, billing switch, four cards, one-off passes, the comparison, what is included, questions. Every price
-// comes from lib/plans.ts or the server; nothing here is a testimonial or a number we cannot show.
+// THE PLAN PAGE (owner, 2026-12-25: "bronze, silver, gold, and then diamond"; 2026-12-28: "too much now and looks way too flashy. I
+// want it more subtle"). A headline, the billing switch, four plain cards, one-off passes, the comparison folded away and four
+// questions. No art, no gradients, nothing said twice. Every price comes from lib/plans.ts or the server; nothing here is a
+// testimonial or a number we cannot show.
 
 type Billing = "month" | "year";
 const TAGLINE: Record<Tier, string> = {
@@ -34,7 +34,6 @@ function Check({ on = true }: { on?: boolean }) {
 
 export function PlanPage({
   silver,
-  photos,
   member: given,
   note,
   passes = true,
@@ -45,8 +44,6 @@ export function PlanPage({
   embedded = false,
 }: {
   silver: TierPrice;
-  /** Real product photos for the hero's fan. */
-  photos: { src: string; name: string }[];
   /** The member's own plan, when the server knows it. Left out on sites that ask in the browser. */
   member?: MemberInfo | null;
   /** The price-rise line, when one is due. */
@@ -69,7 +66,7 @@ export function PlanPage({
   /** A change to a paid plan waits for a second press, under a line that says what happens to the money. */
   const [sure, setSure] = useState<{ tier: Tier; text: string; yes: string; doing: string; fn: () => Promise<string | null> } | null>(null);
   const [asked, setAsked] = useState<Tier | null>(null);
-  const top = useRef<HTMLDivElement>(null);
+  const table = useRef<HTMLDetailsElement>(null);
   const level = member?.level ?? state.level;
   const price: Record<Exclude<Tier, "bronze">, TierPrice> = useMemo(() => ({ silver, gold: GOLD_PRICE, diamond: DIAMOND_PRICE }), [silver]);
 
@@ -81,6 +78,7 @@ export function PlanPage({
       if (p === "diamond") setStore(true);
     }
     if (q.get("billing") === "monthly") setBilling("month");
+    if (location.hash === "#compare" && table.current) table.current.open = true;
   }, []);
 
   // A member's switch opens on the way they already pay.
@@ -145,14 +143,10 @@ export function PlanPage({
     const p = t === "bronze" ? null : price[t];
     return (
       <article key={t} className={`pl-card is-${t} ${asked === t ? "is-asked" : ""}`} aria-labelledby={`pl-${t}`} data-tier={t}>
-        {t === "gold" && <p className="pl-ribbon">Every tool</p>}
-        <header>
-          <Medal tier={t} size={46} uid="card" />
-          <div>
-            <h2 id={`pl-${t}`}>{TIER_NAME[t]}</h2>
-            <p>{TAGLINE[t]}</p>
-          </div>
-        </header>
+        <div className="pl-card-top">
+          <h2 id={`pl-${t}`}>{TIER_NAME[t]}</h2>
+          <p>{TAGLINE[t]}</p>
+        </div>
         <div className="pl-price">
           <b>{p ? usd(billing === "year" ? perMonth(p) : p.month) : "$0"}</b>
           <span>{p ? "/mo" : "free for good"}</span>
@@ -193,17 +187,15 @@ export function PlanPage({
     <div className="pl-switch" role="radiogroup" aria-label="Billing">
       <button type="button" role="radio" aria-checked={billing === "year"} onClick={() => setBilling("year")}>
         <span>Yearly <em>Save up to {Math.max(savingPct(silver), savingPct(GOLD_PRICE))}%</em></span>
-        <small>One payment a year</small>
       </button>
       <button type="button" role="radio" aria-checked={billing === "month"} onClick={() => setBilling("month")}>
         <span>Monthly</span>
-        <small>Cancel any time</small>
       </button>
     </div>
   );
 
   return (
-    <div className={`pl ${embedded ? "is-embedded" : ""}`} ref={top}>
+    <div className={`pl ${embedded ? "is-embedded" : ""}`}>
       {embedded ? (
         <div className="pl-change-top">
           <h2>Change your plan</h2>
@@ -213,23 +205,10 @@ export function PlanPage({
         </div>
       ) : (
       <section className="pl-hero">
-        <HeroArt />
-        {photos.length > 0 && (
-          <div className="pl-fan" aria-hidden="true">
-            {photos.slice(0, 5).map((p, i) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={p.src} src={p.src} alt={p.name} loading={i < 3 ? "eager" : "lazy"} decoding="async" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.style.display = "none"; }} />
-            ))}
-          </div>
-        )}
-        <div className="pl-hero-in">
-          <h1>{PLAN_SITE.headline}</h1>
-          <p className="pl-lead">{PLAN_SITE.subline}</p>
-          <p className="pl-indie">{PLAN_SITE.independence}</p>
-          {billingSwitch}
-          {passesOn && <p className="pl-or"><a href="#passes">Or a one-off pass from {usd(PASS_LINE[0].price)}, no subscription</a></p>}
-          {note}
-        </div>
+        <h1>{PLAN_SITE.headline}</h1>
+        <p className="pl-lead">{PLAN_SITE.subline}</p>
+        {billingSwitch}
+        {note}
       </section>
       )}
 
@@ -252,16 +231,15 @@ export function PlanPage({
         </section>
       )}
 
-      <section className="pl-compare" id="compare" aria-labelledby="pl-compare-h">
-        <h2 id="pl-compare-h">Compare the plans</h2>
-        <p className="pl-sub">Exactly what you get at each level.</p>
+      <details className="pl-compare" id="compare" ref={table}>
+        <summary>Compare every feature<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></summary>
         <div className="pl-table">
           <table>
             <thead>
               <tr>
                 <th scope="col"><span className="pl-sr">Feature</span></th>
                 {TIERS.map((t) => (
-                  <th key={t} scope="col" className={`is-${t}`}><Medal tier={t} size={26} uid="head" />{TIER_NAME[t]}</th>
+                  <th key={t} scope="col" className={`is-${t}`}>{TIER_NAME[t]}</th>
                 ))}
               </tr>
             </thead>
@@ -278,45 +256,20 @@ export function PlanPage({
             ))}
           </table>
         </div>
-      </section>
+      </details>
 
       {!embedded && (
-      <>
-      <section className="pl-inside" aria-labelledby="pl-inside-h">
-        <h2 id="pl-inside-h">What&rsquo;s inside</h2>
-        <p className="pl-sub">Open any of them now. The top rows are free to look at.</p>
-        <div className="pl-tiles">
-          {GOLD_TOOLS.map((t) => (
-            <a key={t.id} href={PLAN_SITE.toolHref(t.id, region)} className={`pl-tile is-${t.tier}`} onClick={() => track("premium_tool_open", { tool: t.id, from: "plans" })}>
-              <i><PlanIcon name={t.icon} /></i>
-              <span><b>{t.name}</b><small>{t.line}</small></span>
-              <em>{TIER_NAME[t.tier]}</em>
-            </a>
-          ))}
-          {PLAN_SITE.silver.map((f) => (
-            <a key={f.name} href={PLAN_SITE.itemHref(f.href, region)} className="pl-tile is-silver">
-              <i><PlanIcon name={f.icon} /></i>
-              <span><b>{f.name}</b><small>{f.line}</small></span>
-              <em>Silver</em>
-            </a>
-          ))}
-        </div>
-      </section>
-
       <section className="pl-faq" aria-labelledby="pl-faq-h">
         <h2 id="pl-faq-h">Questions</h2>
         {[
           ["Do I have to pay to compare prices?", "No. The cheapest price at every store stays free for everyone, with no account."],
-          ["Which prices are the tools built on?", "The public prices and stock of independent stores, read every day. Marketplaces such as TCGplayer, eBay and Amazon are shown on our price pages but are never used in these tools."],
+          ["Which prices are the tools built on?", "The public prices and stock of independent stores, read every day. Marketplaces are never used in them. They show what prices have done, not what comes next, and are not financial advice."],
           ["Can I change plan later?", "Yes. Silver moves up to Gold in one tap and you only pay the difference for the time left. You can cancel any time and keep your plan until the period you paid for ends."],
           ["Does one plan work on your other sites?", "Yes. Sign in with the same account on any Compare Empire card site that has Premium and your plan is there."],
-          ["Do you promise a price will go up?", "No. The tools show what prices and stock have done. Nobody knows what comes next, and this is not financial advice."],
-          ["What is Diamond for?", "Game stores that sell online. It compares your prices with every rival in your market and shows what they stock that you don't."],
         ].map(([q, a]) => (
           <details key={q}><summary>{q}</summary><p>{a}</p></details>
         ))}
       </section>
-      </>
       )}
       {after}
     </div>

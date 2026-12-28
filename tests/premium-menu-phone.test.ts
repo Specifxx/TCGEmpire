@@ -23,9 +23,9 @@ test("the list hangs from the page, a second tap closes it, and a phone's page s
   assert.doesNotMatch(code, /nativeEvent/, "a click's pointerType is not there in every phone browser");
 });
 
-test("on a phone the list fills the screen under the bar, scrolls by itself and keeps the plans button in reach", () => {
+test("on a phone the list spans the screen under the bar, scrolls by itself and keeps the plans button in reach", () => {
   assert.match(css, /\.pl-menu-grid \{[^}]*overscroll-behavior: contain/);
-  assert.match(css, /\.pl-menu-panel \{ left: 0; right: 0; bottom: 0; transform: none/);
+  assert.match(css, /\.pl-menu-panel \{ left: 0; right: 0; width: auto/);
   assert.match(css, /\.pl-menu-all \{ position: sticky/);
 });
 

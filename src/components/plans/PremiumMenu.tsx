@@ -2,9 +2,8 @@
 
 import { useEffect, useId, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { GOLD_TOOLS, TIER_NAME, type IconName, type PlanLevel } from "@/lib/plans";
+import { GOLD_TOOLS, TIER_NAME, type PlanLevel } from "@/lib/plans";
 import { PLAN_SITE } from "@/lib/plan-config";
-import { Medal, PlanIcon } from "./PlanArt";
 import { planClick, usePlan } from "./plan-adapter";
 import "./plans.css";
 
@@ -13,44 +12,30 @@ import "./plans.css";
 // The last line is always the plans. For a member the word itself is the way in (owner, 2026-12-25: "when they click premium, they
 // immediately enter the dashboard"): a press opens /premium, their dashboard; hovering still shows the list.
 
-interface Item { name: string; line: string; icon: IconName; href: string; isNew?: boolean }
-const GROUPS = (region?: string): { tier: PlanLevel; items: Item[] }[] => [
-  { tier: "silver", items: PLAN_SITE.silver.map((f) => ({ ...f, href: PLAN_SITE.itemHref(f.href, region) })) },
-  ...(["gold", "diamond"] as const).map((tier) => ({
-    tier,
-    items: GOLD_TOOLS.filter((t) => t.tier === tier).map((t) => ({ name: t.name, line: t.line, icon: t.icon, href: PLAN_SITE.toolHref(t.id, region), isNew: true })),
-  })),
+// The strongest few from each plan, names only (owner, 2026-12-28: "premium has too much now ... I want it more subtle"). The rest
+// are one press away, on the plans, the dashboard and along the top of every tool.
+const SHORT = ["movers", "vanishing-stock", "price-gaps", "floor-finder", "set-heat", "store-report"];
+interface Item { name: string; href: string }
+const items = (region?: string): Item[] => [
+  ...PLAN_SITE.silver.slice(0, 4).map((f) => ({ name: f.name, href: PLAN_SITE.itemHref(f.href, region) })),
+  ...GOLD_TOOLS.filter((t) => SHORT.includes(t.id)).map((t) => ({ name: t.name, href: PLAN_SITE.toolHref(t.id, region) })),
 ];
 
-/** The panel: Gold in the middle and widest, Silver and Diamond beside it. */
+/** The drop-down: one plain column of names, and the plans under a line. */
 export function PremiumPanelList({ region, extra }: { region?: string; extra?: ReactNode }) {
   const { level } = usePlan();
-  // Two menus stand in one page (phone and computer); a hidden one's gradients cannot be drawn, so each has its own.
-  const uid = useId().replace(/:/g, "");
   return (
     <div className="pl-menu-grid">
       {extra && <div className="pl-menu-extra">{extra}</div>}
-      {GROUPS(region).map((g) => (
-        <div key={g.tier} className={`is-${g.tier}`}>
-          <p className="pl-menu-head"><Medal tier={g.tier} size={20} uid={uid} />{TIER_NAME[g.tier]}</p>
-          <ul>
-            {g.items.map((i) => (
-              <li key={i.name}>
-                <a href={i.href}>
-                  <PlanIcon name={i.icon} size={18} />
-                  <span><b>{i.name}</b><small>{i.line}</small></span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-      <a className="pl-menu-all" href={PLAN_SITE.plansHref} onClick={() => !level && planClick("nav:premium-menu")}>{level ? "Open your dashboard" : "See Premium plans"}<span aria-hidden="true">→</span></a>
+      <ul>
+        {items(region).map((i) => <li key={i.name}><a href={i.href}>{i.name}</a></li>)}
+      </ul>
+      <a className="pl-menu-all" href={PLAN_SITE.plansHref} onClick={() => !level && planClick("nav:premium-menu")}>{level ? "Your dashboard" : "See Premium plans"}</a>
     </div>
   );
 }
 
-/** The plan this browser last had. Before the account answers, a member's button already carries their medal and already leads to
+/** The plan this browser last had. Before the account answers, a member's button already carries the star and already leads to
  *  their dashboard, so nothing changes under a finger once the page has loaded. The account's answer always wins. */
 const LAST_LEVEL = "pl-level";
 function useKnownLevel(): PlanLevel | null {
@@ -76,25 +61,29 @@ const phone = () => window.matchMedia("(max-width: 759px)").matches;
  * The header's own Premium item: ONE element for everyone, the same size before and after the account answers (owner, 2026-12-26:
  * "Premium is still super glitchy on mobile phones": it was a button that turned into a wider link a moment after the page, and a
  * tap in between was lost). For a visitor a press opens the list; for a member it goes to their dashboard. The list hangs from the
- * page, not from the header (a blurred bar is the box its fixed children are placed in), and on a phone it is a sheet that fills
- * the screen under the bar. `compact`: the star alone. `fit`: the star alone where a phone's row has no room for the word.
+ * page, not from the header (a blurred bar is the box its fixed children are placed in): under the word on a computer, as wide as the
+ * screen on a phone. `compact`: the star alone. `fit`: the star alone where a phone's row has no room for the word.
  */
 export function PremiumMenu({ region, className = "", label, compact = false, fit = false, extra }: { region?: string; className?: string; label?: ReactNode; compact?: boolean; fit?: boolean; /** Rows above the list on a phone, for a site with no phone menu. */ extra?: ReactNode }) {
   const level = useKnownLevel();
   const [open, setOpen] = useState(false);
   const [going, setGoing] = useState(false);
-  const [top, setTop] = useState(64);
+  const [at, setAt] = useState({ top: 64, left: 12 });
   const wrap = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const hovered = useRef(false);
   const byKey = useRef(false);
   const id = useId();
-  const uid = id.replace(/:/g, "");
   const inside = (t: EventTarget | null) => !!t && (!!wrap.current?.contains(t as Node) || !!panel.current?.contains(t as Node));
   const place = () => {
     const bar = wrap.current?.closest("header");
-    if (bar) setTop(Math.max(0, Math.round(bar.getBoundingClientRect().bottom)));
+    const word = wrap.current?.getBoundingClientRect();
+    if (!bar || !word) return;
+    const top = Math.max(0, Math.round(bar.getBoundingClientRect().bottom));
+    // Under the word, and never past the edge of the window.
+    const left = Math.max(12, Math.round(Math.min(word.left - 8, document.documentElement.clientWidth - 276)));
+    setAt((was) => (was.top === top && was.left === left ? was : { top, left }));
   };
   const show = () => {
     clearTimeout(timer.current);
@@ -186,19 +175,13 @@ export function PremiumMenu({ region, className = "", label, compact = false, fi
       >
         <span className="pl-menu-word">{label ?? "Premium"}</span>
         <span className="pl-menu-mark" aria-hidden="true">
-          {level ? (
-            <Medal tier={level} size={20} uid={uid} />
-          ) : (
-            <>
-              <svg className="is-star" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z" /></svg>
-              <svg className="is-arrow" viewBox="0 0 10 10"><path d="m1.5 3 3.5 3.5L8.5 3" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </>
-          )}
+          <svg className="is-star" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"><path d="M10 2l2.5 5 5.5.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.5-.8z" /></svg>
+          <svg className="is-arrow" viewBox="0 0 10 10"><path d="m1.5 3 3.5 3.5L8.5 3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </span>
       </a>
       {open &&
         createPortal(
-          <div ref={panel} id={id} className="pl pl-menu-panel" style={{ top, "--pl-top": `${top}px` } as CSSProperties} onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
+          <div ref={panel} id={id} className="pl pl-menu-panel" style={{ top: at.top, "--pl-top": `${at.top}px`, "--pl-left": `${at.left}px` } as CSSProperties} onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
             <PremiumPanelList region={region} extra={extra} />
           </div>,
           document.body,
@@ -208,7 +191,7 @@ export function PremiumMenu({ region, className = "", label, compact = false, fi
 }
 
 /**
- * The phone menu's Premium row: it opens in place into one indented list of everything, small "New" pills, and the plans last.
+ * The phone menu's Premium row: it opens in place into the same short list of names, and the plans last.
  * Plain <details>, so it works before the page's scripts do.
  */
 export function PremiumMenuList({ region, open = false, onNavigate }: { region?: string; open?: boolean; onNavigate?: () => void }) {
@@ -217,9 +200,7 @@ export function PremiumMenuList({ region, open = false, onNavigate }: { region?:
     <>
     {level && (
       <a className="pl pl-mhome" href={PLAN_SITE.plansHref} onClick={onNavigate} data-premium-home>
-        <Medal tier={level} size={30} uid="mnav" />
-        <span><b>Premium dashboard</b><small>{TIER_NAME[level]}</small></span>
-        <i aria-hidden="true">→</i>
+        <b>Premium dashboard</b><small>{TIER_NAME[level]}</small>
       </a>
     )}
     <details className="pl pl-mlist" open={open || undefined} data-premium-mobile>
@@ -228,14 +209,8 @@ export function PremiumMenuList({ region, open = false, onNavigate }: { region?:
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </summary>
       <ul onClick={(e) => (e.target as HTMLElement).closest("a") && onNavigate?.()}>
-        {[...GROUPS(region)].sort((a, b) => ["gold", "silver", "diamond"].indexOf(a.tier) - ["gold", "silver", "diamond"].indexOf(b.tier)).flatMap((g) =>
-          g.items.map((i) => (
-            <li key={i.name}>
-              <a href={i.href}><PlanIcon name={i.icon} size={18} />{i.name}{i.isNew && <em>New</em>}{g.tier === "diamond" && <small>Stores</small>}</a>
-            </li>
-          )),
-        )}
-        <li><a className="pl-mlist-all" href={PLAN_SITE.plansHref} onClick={() => !level && planClick("nav:menu")}>{level ? "Open your dashboard" : "See Premium plans"}<span aria-hidden="true">→</span></a></li>
+        {items(region).map((i) => <li key={i.name}><a href={i.href}>{i.name}</a></li>)}
+        <li><a className="pl-mlist-all" href={PLAN_SITE.plansHref} onClick={() => !level && planClick("nav:menu")}>{level ? "Your dashboard" : "See Premium plans"}</a></li>
       </ul>
     </details>
     </>

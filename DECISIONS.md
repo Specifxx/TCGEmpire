@@ -30907,3 +30907,16 @@ product pages keep the h1 and the dated price sentence there, so the audit said 
   (`scripts/page-text.ts`, `tests/page-text.test.ts`).
 - Those eight sites' scores from before this fix do not compare with later ones: the change is the measurement. On the same day the old reader
   gave TCG Prices 65, Gundam 77 and CamCompare 80, the new one 74, 86 and 89; the other five moved only in the GEO score or not at all. The audit's summary says so.
+
+## 2026-12-28 · Premium, quieter (owner)
+
+"i feel like premium has too much now and looks way too flashy. I want it more subtle and the same vibe as mtgstocks". Newer than, and in
+place of, the gradients, medals and graphics of 25 Dec. The same change on every site.
+
+- **Header:** plain "Premium" text with a small arrow. The menu is one column of about ten names, a line, then "See Premium plans". The other
+  tools are one press away, on the plan page, the dashboard and along the top of every tool.
+- **Plan page:** a headline, two lines, the billing switch and four flat cards. Only Gold has a solid button. The full comparison is folded under
+  the cards, and the questions are down to four. The art, the photo fan, the ribbon, the medals and "What's inside" are gone.
+- **Home page:** one tool, two real rows and two faded ones, one button. No tabs.
+- **Dashboard:** a plain heading, and the tools as a list of names.
+- Plans, prices, what each plan includes, checkout, and every address are unchanged. `tests/premium-quiet.test.ts` keeps the look.

@@ -11,7 +11,6 @@ export const PLAN_SITE = {
   name: "RiftCompare",
   headline: "Know when to buy, and when to wait",
   subline: "Daily price tools, alerts and buying plans for Riftbound, built from the real prices of independent stores.",
-  independence: "We don't sell cards. Comparing prices stays free for everyone.",
   plansHref: "/premium",
   /** Where the tools live. `region` is only used on sites with the market in the URL. */
   toolHref: (id: string, _region?: string) => `/premium/${id}`,
@@ -30,7 +29,7 @@ export const PLAN_SITE = {
   bullets: {
     bronze: ["Compare prices at every store", "Watch cards and track your binder", "1 target-price alert", "Top rows of every Premium tool"],
     silver: ["Unlimited price and restock alerts", "Best Basket: the cheapest delivered order", "Every deal, riser and insight in full", "Full price history with CSV", "No pop-up ads"],
-    gold: ["Everything in Silver", "Movers Board and Momentum Score", "Vanishing Stock and Price Gaps", "Floor Finder, Steady Climbers, Budget Risers", "Set Heat and Store Match-up", "CSV download of every list"],
+    gold: ["Everything in Silver", "Every price move, by day, week or month", "What is selling out, and what is at its lowest", "Stores priced well below the rest", "CSV download of every list"],
     diamond: ["Everything in Gold", "Your prices ranked against every rival", "Stock Gaps: what you should be selling", "What buyers search for, week by week", "Verified mark on your store"],
   },
   compare: [

@@ -6,9 +6,8 @@ import { PlanPage } from "@/components/plans/PlanPage";
 import type { MemberInfo } from "@/components/plans/plan-adapter";
 
 /** Rift's member dashboard on /premium: the shared MemberHome, with this member's own cards and alerts (drawn on the server) in it. */
-export function MemberDashboard({ member, photos, region, silver, note, passes, guarantee, checkoutLive, children }: {
+export function MemberDashboard({ member, region, silver, note, passes, guarantee, checkoutLive, children }: {
   member: MemberInfo;
-  photos: { src: string; name: string }[];
   region: string;
   silver: { month: number; year: number };
   note: ReactNode;
@@ -20,7 +19,6 @@ export function MemberDashboard({ member, photos, region, silver, note, passes, 
   return (
     <MemberHome
       member={member}
-      photos={photos}
       region={region}
       views={[
         { href: "/watching", label: "Watchlist" },
@@ -30,7 +28,7 @@ export function MemberDashboard({ member, photos, region, silver, note, passes, 
       ]}
       extra={children}
       plans={(m) => (
-        <PlanPage embedded silver={silver} photos={photos} member={m} note={note} passes={passes} guarantee={guarantee} checkoutLive={checkoutLive} />
+        <PlanPage embedded silver={silver} member={m} note={note} passes={passes} guarantee={guarantee} checkoutLive={checkoutLive} />
       )}
     />
   );
