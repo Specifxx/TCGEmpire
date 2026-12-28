@@ -68,6 +68,9 @@ export interface PkBoard {
   currency: string;
   listings: PkListing[];
   references: PkReference[];
+  /** Australia only (owner, 2026-12-28): TCGplayer's own US$ price, drawn as a row right after eBay. Display only: never in `listings`
+   *  or `headline`, because it is another currency (lib/constants.ts, THE RULE). null elsewhere and when TCGplayer has no price. */
+  tcgUsd: { priceCents: number; href: string; checkedAt: string } | null;
   /** Cheapest OPEN listing, or null. */
   headline: PkListing | null;
   /** Always present: a search of this market's eBay for the product. */
@@ -139,6 +142,26 @@ export interface PkCatalog {
 export interface PkPricePointView {
   day: string;
   cents: number;
+}
+
+/** One listing tile of the quick view's ad blocks (lib/pokemon/quick.ts). */
+export interface PkQuickTile {
+  slug: string;
+  name: string;
+  imageUrl: string | null;
+  priceCents: number;
+  currency: string;
+  shippingCents: number | null;
+  href: string;
+}
+
+/** What /api/pokemon/product adds for the quick view: this product's listing first, then its set's. */
+export interface PkQuickExtras {
+  tcg: PkQuickTile[];
+  ebay: Partial<Record<Country, PkQuickTile[]>>;
+  /** TCGplayer's market price a day, US cents. */
+  history: PkPricePointView[];
+  seeAllHref: string;
 }
 
 /** A product's own page: identity, every market's board, the price series. */

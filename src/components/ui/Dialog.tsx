@@ -83,7 +83,7 @@ export function useEscapeLayer(active: boolean, onEscape: () => void) {
   }, [active]);
 }
 
-export type DialogSize = "md" | "lg" | "xl" | "2xl" | "3xl";
+export type DialogSize = "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl";
 export type DialogPlacement = "center" | "top" | "sheet" | "right";
 export type DialogZ = "overlay" | "modal" | "sheet";
 
@@ -96,6 +96,7 @@ const SIZE_CLASS: Record<DialogSize, string> = {
   xl: "max-w-xl",
   "2xl": "max-w-2xl",
   "3xl": "max-w-3xl",
+  "4xl": "max-w-4xl",
 };
 const Z_CLASS: Record<DialogZ, string> = {
   overlay: "z-overlay",

@@ -9,13 +9,16 @@ import { kindInfo } from "@/lib/pokemon/kinds";
 import { pokemonEbayQuery } from "@/lib/pokemon/ebay-query";
 import { formatDay, pokemonImageAlt, sourceWord } from "@/lib/pokemon/format";
 import { formatPerPack } from "@/lib/pokemon/value";
-import type { PkBoard, PkTile } from "@/lib/pokemon/types";
+import type { PkBoard, PkQuickExtras, PkTile } from "@/lib/pokemon/types";
 import type { Country } from "@/lib/country";
 import { dexOpen, storesWord, type DexLink } from "@/lib/pokemon/dexcompare";
 import { useCountry } from "../CountryProvider";
 import { OutboundLink } from "../OutboundLink";
 import { AffiliateDisclosure } from "../AffiliateDisclosure";
 import { Dialog } from "../ui/Dialog";
+import { QuickEbayListings, QuickTcgListings } from "../QuickAds";
+import { QuickHistory } from "../QuickHistory";
+import { QuickCheapest, QuickHead, QuickLayout } from "../QuickLayout";
 import { PokemonBoardView } from "./PokemonBoardView";
 import { closeQuickViewUrl, onQuickViewHistory, openQuickViewUrl } from "@/lib/quick-view-url";
 
@@ -28,7 +31,7 @@ import { closeQuickViewUrl, onQuickViewHistory, openQuickViewUrl } from "@/lib/q
 
 type Opened = { tile: PkTile; currency: string };
 type Boards = Record<Country, PkBoard>;
-type Loaded = { boards: Boards; dex: Partial<Record<Country, DexLink | null>> };
+type Loaded = { boards: Boards; dex: Partial<Record<Country, DexLink | null>>; quick: PkQuickExtras | null };
 
 const Ctx = createContext<{ open: (tile: PkTile, currency: string) => void }>({ open: () => {} });
 export const usePokemonQuickView = () => useContext(Ctx);
@@ -56,7 +59,7 @@ export function PokemonQuickViewProvider({ children }: { children: React.ReactNo
   return (
     <Ctx.Provider value={{ open }}>
       {children}
-      <Dialog open={!!state} onClose={close} size="2xl" z="overlay" labelledBy="pokemon-quickview-title">
+      <Dialog open={!!state} onClose={close} size="4xl" z="overlay" labelledBy="pokemon-quickview-title">
         {shown && <QuickViewPanel key={shown.tile.slug} tile={shown.tile} currency={shown.currency} onClose={close} onLeave={hide} />}
       </Dialog>
     </Ctx.Provider>
@@ -75,8 +78,8 @@ function QuickViewPanel({ tile, currency, onClose, onLeave }: { tile: PkTile; cu
     let alive = true;
     fetch(`/api/pokemon/product/${encodeURIComponent(tile.slug)}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((d: { boards: Boards; dex?: Loaded["dex"] }) => {
-        const next = { boards: d.boards, dex: d.dex ?? {} };
+      .then((d: { boards: Boards; dex?: Loaded["dex"]; quick?: PkQuickExtras }) => {
+        const next = { boards: d.boards, dex: d.dex ?? {}, quick: d.quick ?? null };
         cache.set(tile.slug, next);
         if (alive) setLoaded(next);
       })
@@ -97,66 +100,69 @@ function QuickViewPanel({ tile, currency, onClose, onLeave }: { tile: PkTile; cu
   // fetched board carries the same search, built on the server.
   const ebayHref = ebaySearchUrl(country, pokemonEbayQuery(tile.name), "pkmn-quickview");
 
+  const waiting = !loaded && !failed;
+  const quick = loaded?.quick ?? null;
+  const ebayTiles = (quick?.ebay[country] ?? []).map((t) => ({ ...t, key: t.slug, title: t.name }));
+  const tcgTiles = (quick?.tcg ?? []).map((t) => ({ ...t, key: t.slug, sealed: true }));
+
   return (
-    <div className="max-h-[88vh] overflow-hidden rounded-lg border border-ink-700 bg-ink-900 shadow-2xl">
-      <button
-        onClick={onClose}
-        aria-label="Close"
-        className="tap-icon absolute right-3 top-3 z-20 rounded-full bg-ink-950/80 text-slate-300 hover:text-white"
-      >
-        ✕
-      </button>
-      <div className="max-h-[88vh] overflow-y-auto">
-        <div className="flex gap-4 border-b border-ink-800 p-5">
-          <div className="grid aspect-square w-28 shrink-0 place-items-center overflow-hidden rounded-lg border border-ink-800 bg-white/95 p-2 sm:w-32">
-            {tile.imageUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={tile.imageUrl} alt={pokemonImageAlt(tile.name)} className="max-h-full max-w-full object-contain" />
-            ) : (
-              <span className="px-1 text-center text-xs font-bold text-slate-600">{kind.label}</span>
-            )}
-          </div>
-          <div className="min-w-0 flex-1 pr-8">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="chip bg-brand-500/15 font-semibold text-brand-300">{kind.label}</span>
-              {tile.presale && <span className="chip bg-sky-500/15 font-semibold text-sky-300">Pre-order</span>}
-              {tile.setName && <span className="chip bg-ink-800 text-slate-300">{tile.setName}</span>}
-            </div>
-            <h2 id="pokemon-quickview-title" className="mt-1.5 text-lg font-extrabold leading-tight text-white">
-              {tile.name}
-            </h2>
-            {released && <p className={`mt-1 text-xs ${tile.presale ? "text-sky-300" : "text-slate-400"}`}>TCGplayer lists {released}</p>}
-            <div className="mt-2">
-              {tile.lowCents != null ? (
-                <>
-                  <div className="text-[11px] uppercase tracking-wide text-slate-500">Cheapest we track {sourceWord(tile.lowSource)}</div>
-                  <div className="num text-2xl font-extrabold text-accent">{formatMoney(tile.lowCents, currency)}</div>
-                  {/* Here, not in PokemonBoardView: the board is shared with the
-                      product page, whose hero renders its own per-pack line. */}
-                  {tile.perPackCents != null && tile.packCount != null && (
-                    <div className="num text-xs text-slate-300">
-                      {formatPerPack(tile.perPackCents, currency)} · {tile.packCount} {tile.packCount === 1 ? "booster pack" : "booster packs"}
-                    </div>
-                  )}
-                </>
-              ) : stores ? (
-                <>
-                  <div className="text-[11px] uppercase tracking-wide text-slate-500">
-                    Cheapest of {storesWord(stores.inStock)} · DexCompare
-                  </div>
-                  <div className="num text-2xl font-extrabold text-accent">{formatMoney(stores.cents as number, currency)}</div>
-                </>
+    <QuickLayout
+      onClose={onClose}
+      head={
+        <QuickHead
+          photo={
+            <div className="grid aspect-square w-full place-items-center overflow-hidden rounded-lg border border-ink-800 bg-white p-2">
+              {tile.imageUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={tile.imageUrl} alt={pokemonImageAlt(tile.name)} className="max-h-full max-w-full object-contain" />
               ) : (
-                <div className="text-sm font-semibold text-slate-400">No tracked listing in your market</div>
+                <span className="px-1 text-center text-xs font-bold text-slate-600">{kind.label}</span>
               )}
             </div>
-            <Link href={`/pokemon/sealed/${tile.slug}`} onClick={onLeave} data-quickview-fullpage className="btn-primary mt-2 min-h-11 w-full text-sm">
-              See full page: price history and details →
-            </Link>
-          </div>
-        </div>
-
-        <div className="p-4">
+          }
+        >
+          <h2 id="pokemon-quickview-title" className="break-words text-base font-extrabold leading-tight text-white lg:text-lg">
+            {tile.name}
+          </h2>
+          {released && <p className={`mt-1 text-xs ${tile.presale ? "text-sky-300" : "text-slate-400"}`}>TCGplayer lists {released}</p>}
+          {tile.lowCents != null ? (
+            <>
+              <QuickCheapest price={formatMoney(tile.lowCents, currency)} store={sourceWord(tile.lowSource)} />
+              {/* Here, not in PokemonBoardView: the board is shared with the
+                  product page, whose hero renders its own per-pack line. */}
+              {tile.perPackCents != null && tile.packCount != null && (
+                <p className="num text-xs text-slate-300">
+                  {formatPerPack(tile.perPackCents, currency)} · {tile.packCount} {tile.packCount === 1 ? "booster pack" : "booster packs"}
+                </p>
+              )}
+            </>
+          ) : stores ? (
+            <QuickCheapest price={formatMoney(stores.cents as number, currency)} store={`of ${storesWord(stores.inStock)} · DexCompare`} />
+          ) : (
+            <p className="mt-1.5 text-sm font-semibold text-slate-400">No tracked listing in your market</p>
+          )}
+          <Link href={`/pokemon/sealed/${tile.slug}`} onClick={onLeave} data-quickview-fullpage className="btn-primary mt-2 min-h-11 w-full text-center text-xs">
+            <span className="sm:hidden">See full page →</span>
+            <span className="hidden sm:inline">See full page: price history and details →</span>
+          </Link>
+        </QuickHead>
+      }
+      ebay={
+        waiting || ebayTiles.length > 0 ? (
+          <>
+            <QuickEbayListings tiles={ebayTiles} loading={waiting} searchHref={ebayHref} country={country} pageType="pokemon_quickview" kind="sealed" />
+            <AffiliateDisclosure partner="ebay" tight />
+          </>
+        ) : null
+      }
+      tcg={quick || waiting ? <QuickTcgListings tiles={tcgTiles} loading={waiting} seeAllHref={quick?.seeAllHref ?? "#"} country={country} pageType="pokemon_quickview" /> : null}
+      history={
+        waiting || quick ? (
+          <QuickHistory points={quick ? quick.history.map((h) => ({ t: Date.parse(h.day), v: h.cents })) : null} where="TCGplayer market price, US$" currency="USD" />
+        ) : null
+      }
+      rows={
+        <>
           {board ? (
             <PokemonBoardView
               // The board's own tagged Amazon search, as on the full page (owner, 2026-11-06: a visitor-opened view of this one
@@ -189,8 +195,8 @@ function QuickViewPanel({ tile, currency, onClose, onLeave }: { tile: PkTile; cu
               <AffiliateDisclosure partner="ebay" tight />
             </div>
           )}
-        </div>
-      </div>
-    </div>
+        </>
+      }
+    />
   );
 }

@@ -79,7 +79,7 @@ test("Amazon is the second row, right under eBay; the quick view has its tagged 
   assert.match(qv, /const amazonStore = amazon && amazonSellsSealed\(group\) \? amazonFor\(country\) : null;/, "only for set products Amazon sells (2026-11-12)");
   assert.match(qv, /<AffiliateDisclosure partner="amazon" \/>/, "Amazon's statement beside its link");
   const modal = qv.slice(qv.indexOf("function SealedQuickViewModal"), qv.indexOf("export function SealedOffers"));
-  assert.match(modal, /<SealedOffers group=\{group\} currency=\{currency\} amazon \/>/, "the quick view carries the Amazon link");
+  assert.match(modal, /<SealedOffers group=\{group\} currency=\{currency\} amazon tcgUsd=/, "the quick view carries the Amazon link");
   assert.match(qv, /priced=\{source === "sealed-page"\}/, "Amazon's price stays on the product page");
   assert.match(read("src/components/AmazonLiveSlot.tsx"), /if \(!priced\) return;/, "the quick view never asks for Amazon's price");
   assert.match(read("src/components/SealedProductView.tsx"), /<SealedOffers [^>]*amazon source="sealed-page"/);
@@ -91,7 +91,7 @@ test("tiles and the quick view link to the page, and the sitemap lists every pro
   const tile = read("src/components/SealedTile.tsx");
   assert.match(tile, /href=\{sealedPath\(g\.groupKey\)\}/);
   assert.match(tile, /e\.preventDefault\(\);\s*open\(g, currency\);/, "a plain click still opens the quick view");
-  assert.match(read("src/components/SealedQuickView.tsx"), /href=\{sealedPath\(group\.groupKey\)\}/);
+  assert.match(read("src/components/SealedQuickView.tsx"), /const page = sealedPath\(group\.groupKey\);[\s\S]*<Link href=\{page\}[^>]*data-quickview-fullpage/);
   assert.match(read("src/lib/sitemap-sections.ts"), /\$\{SITE_URL\}\/sealed\/\$\{r\.slug\}/);
 });
 

@@ -181,14 +181,11 @@ test("QuickView's pre-release card searches its plain name and says nothing ship
   assert.match(qv, /const preRelease = isPreorderSetCode\(card\.setCode\);/);
   assert.match(qv, /const ebayCardQuery = preRelease \? card\.name : cardSearchName\(card\.name, card\);/);
   assert.match(qv, /buildEbaySearchUrl\(country, riftboundEbayQuery\(ebayCardQuery\), "quickview"\)/);
-  // The carousel and its fallback CTA get the same query, the flag, and names.
-  const carousel = /<EbayAdCarouselLive[\s\S]*?\/>/.exec(qv)?.[0] ?? "";
-  assert.match(carousel, /query=\{ebayCardQuery\}/);
-  assert.match(carousel, /\bbare\b/, "the panel's one disclosure still covers it");
-  assert.match(carousel, /preRelease=\{preRelease\}/);
-  assert.match(carousel, /pageType="quickview"/);
-  assert.match(carousel, /source="quickview-panel"/);
-  // …and the carousel threads all three to its no-listings CTA, still bare
+  // The listings block's search link gets the same query and its own source; the panel's one disclosure covers it.
+  const block = /<QuickEbayListings\s+tiles=\{ebayTiles\}[\s\S]*?\/>/.exec(qv)?.[0] ?? "";
+  assert.match(block, /searchHref=\{buildEbaySearchUrl\(country, riftboundEbayQuery\(ebayCardQuery\), "quickview-panel"\)\}/);
+  assert.match(block, /pageType="quickview"/);
+  // The card page's carousel threads all three to its no-listings CTA, still bare
   // (tests/ebay-graded.test.ts pins `bare={bare}`).
   const live = read("src/components/EbayAdCarouselLive.tsx");
   const cta = /<EbayBuyCta [^>]*\/>/.exec(live)?.[0] ?? "";

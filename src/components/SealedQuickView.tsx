@@ -19,7 +19,12 @@ import { sealedImageAlt } from "@/lib/image-alt";
 import { Dialog } from "./ui/Dialog";
 import { CheckedAgo } from "./CheckedAgo";
 import { headlineOffer, offerStock, offerStockLabel, rankOffers, staleMarketplaceFallbacks } from "@/lib/sealed-offers";
-import { isPreorderSetCode } from "@/lib/constants";
+import { TCGPLAYER_AU_NOTE, isPreorderSetCode } from "@/lib/constants";
+import { COUNTRIES } from "@/lib/country";
+import { EMPTY_SEALED_QUICK, type SealedQuick, type SealedTcgUsd } from "@/lib/sealed-quick";
+import { QuickEbayListings, QuickTcgListings, type QuickEbayTile, type QuickTcgTile } from "./QuickAds";
+import { QuickHistory } from "./QuickHistory";
+import { QuickCheapest, QuickHead, QuickLayout } from "./QuickLayout";
 import { SealedWatchButton } from "./SealedWatchButton";
 import { PaidLinkTag } from "./AffiliateDisclosure";
 import { PIN_OUTLINE, pinMarketplaces } from "@/lib/market-rows";
@@ -39,8 +44,9 @@ import { visitStep } from "@/lib/visit-signals";
 
 // Quick-view popup for sealed products — the sealed twin of QuickView.tsx (cards).
 // Clicking a SealedTile opens this instead of expanding the whole /sealed page, so
-// the full price board appears instantly, in place. Everything it shows is already
-// on the SealedGroup the tile holds, so it needs NO network fetch. Since 2026-11-03
+// the full price board appears instantly, in place: the price rows are already on the
+// SealedGroup the tile holds. The listings around them and the history come from
+// /api/sealed-quick (2026-12-28). Since 2026-11-03
 // each product also has its own page, /sealed/<slug> (app/sealed/[slug]), which
 // draws the same board (SealedOffers below) plus the Amazon row; the modal links to
 // it. No history push: the tile is a real link to that page, so a new tab still works.
@@ -84,7 +90,7 @@ export function SealedQuickViewProvider({ children }: { children: React.ReactNod
   return (
     <Ctx.Provider value={{ open }}>
       {children}
-      <Dialog open={!!state} onClose={close} size="2xl" z="overlay" labelledBy="sealed-quickview-title">
+      <Dialog open={!!state} onClose={close} size="4xl" z="overlay" labelledBy="sealed-quickview-title">
         {displayState && (
           <SealedQuickViewModal key={displayState.group.groupKey} group={displayState.group} currency={displayState.currency} onClose={close} />
         )}
@@ -96,6 +102,28 @@ export function SealedQuickViewProvider({ children }: { children: React.ReactNod
 function SealedQuickViewModal({ group, currency, onClose }: { group: SealedGroup; currency: string; onClose: () => void }) {
   const { country } = useCountry();
   const fmt = (cents: number) => formatMoney(cents, currency);
+  const slug = sealedSlug(group.groupKey);
+  const page = sealedPath(group.groupKey);
+
+  // What the tile does not carry (TCGplayer's US$ price, the set's other products, eBay's other listings, the history):
+  // /api/sealed-quick/<slug>, one CDN-held answer per market. The price rows never wait for it.
+  const [extra, setExtra] = useState<SealedQuick | null>(null);
+  useEffect(() => {
+    const ac = new AbortController();
+    const timer = setTimeout(() => ac.abort(), 8000);
+    let alive = true;
+    setExtra(null);
+    fetch(`/api/sealed-quick/${encodeURIComponent(slug)}?country=${country}`, { signal: ac.signal })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((d: SealedQuick) => alive && setExtra({ ...EMPTY_SEALED_QUICK, ...d }))
+      .catch(() => alive && setExtra(EMPTY_SEALED_QUICK))
+      .finally(() => clearTimeout(timer));
+    return () => {
+      alive = false;
+      clearTimeout(timer);
+      ac.abort();
+    };
+  }, [slug, country]);
 
   // The tab's title and description follow the product while its quick view is open (Fiverr review F8, 2026-11-17: the tab kept the list's
   // title); both go back on close. Only the browser's document is touched, never the server's HTML.
@@ -118,22 +146,29 @@ function SealedQuickViewModal({ group, currency, onClose }: { group: SealedGroup
   // window crossed after the import), so the header and the board's BEST PRICE
   // mark would disagree. headlineOffer is fresh-only, like the board; null
   // when nothing is orderable right now.
-  const lowest = headlineOffer(rankOffers(group.listings))?.priceCents ?? null;
+  const best = headlineOffer(rankOffers(group.listings));
+  const lowest = best?.priceCents ?? null;
+
+  // eBay: this product's own stored listing first, then other sealed products' (the page's set first).
+  const ownEbay = rankOffers(group.listings).find((l) => l.retailer.startsWith("ebay") && offerStock(l) === "open") ?? null;
+  const ebayTiles: QuickEbayTile[] = [
+    ...(ownEbay ? [{ key: slug, title: group.name, imageUrl: group.imageUrl, priceCents: ownEbay.priceCents, currency, shippingCents: null, href: affiliateUrl(ownEbay.url, ownEbay.retailer, page) }] : []),
+    ...(extra?.ebay ?? []).map((l) => ({ key: l.slug, title: l.name, imageUrl: l.imageUrl, priceCents: l.priceCents, currency: COUNTRIES[country].currency, shippingCents: null, href: affiliateUrl(l.url, "ebay", page) })),
+  ];
+  const tcgTiles: QuickTcgTile[] = extra
+    ? [
+        ...(extra.tcg ? [{ key: slug, name: group.name, imageUrl: group.imageUrl, priceCents: extra.tcg.priceCents, href: affiliateUrl(extra.tcg.url, "tcg_quickview", page), sealed: true }] : []),
+        ...extra.more.map((p) => ({ key: p.cardId, name: p.name, imageUrl: p.imageUrl, priceCents: p.priceCents, href: affiliateUrl(p.url, "tcg_quickview", page), sealed: true })),
+      ]
+    : [];
 
   return (
-    <div className="max-h-[88vh] overflow-hidden rounded-lg border border-ink-700 bg-ink-900 shadow-2xl">
-        <button
-          onClick={onClose}
-          aria-label="Close"
-          className="absolute right-3 top-3 z-20 tap-icon  rounded-full bg-ink-950/80 text-slate-300 hover:text-white"
-        >
-          ✕
-        </button>
-
-        <div className="max-h-[88vh] overflow-y-auto">
-          {/* Header: image + identity + cheapest price */}
-          <div className="flex gap-4 border-b border-ink-800 p-5">
-            <div className="grid aspect-square w-20 shrink-0 place-items-center overflow-hidden rounded-lg border border-ink-800 bg-ink-950 p-2 sm:w-32">
+    <QuickLayout
+      onClose={onClose}
+      head={
+        <QuickHead
+          photo={
+            <div className="grid aspect-square w-full place-items-center overflow-hidden rounded-lg border border-ink-800 bg-white p-2">
               {group.imageUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={group.imageUrl} alt={sealedImageAlt(group.name)} className="max-h-full max-w-full object-contain" />
@@ -141,66 +176,65 @@ function SealedQuickViewModal({ group, currency, onClose }: { group: SealedGroup
                 <span className="px-1 text-center text-xs font-bold text-slate-600">{group.productType}</span>
               )}
             </div>
-            <div className="min-w-0 flex-1 pr-8">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="chip bg-brand-500/15 font-semibold text-brand-300">{group.productType}</span>
-                {group.setCode && <span className="chip bg-ink-800 text-slate-300">{group.setCode}</span>}
-              </div>
-              <h2 id="sealed-quickview-title" className="mt-1.5 text-lg font-extrabold leading-tight text-white">{group.name}</h2>
-              <div className="mt-2">
-                {lowest != null ? (
-                  <>
-                    <div className="text-xs uppercase tracking-wide text-slate-500">Cheapest price</div>
-                    <div className="num text-2xl font-extrabold text-accent">{fmt(lowest)}</div>
-                  </>
-                ) : (
-                  <div className="text-lg font-extrabold text-down">Currently unavailable</div>
-                )}
-              </div>
-              <p className="mt-1 text-xs text-slate-500">
-                {group.storeCount} {group.storeCount === 1 ? "store" : "stores"} in stock
-              </p>
-              {/* Availability-at-MSRP signal (A4). */}
-              {lowest != null && group.msrpCents != null && (
-                <div className="mt-1.5">
-                  {group.atMsrp ? (
-                    <span className="chip bg-emerald-500/15 font-semibold text-emerald-400">
-                      ✓ In stock at MSRP ({fmt(group.msrpCents)})
-                    </span>
-                  ) : group.overMsrpPct != null && group.overMsrpPct > 0 ? (
-                    <span className="chip bg-red-500/15 font-semibold text-red-400">
-                      {Math.round(group.overMsrpPct)}% over MSRP ({fmt(group.msrpCents)})
-                    </span>
-                  ) : null}
-                </div>
-              )}
-            </div>
-          </div>
-          {/* No discovery tip here (2026-09-29 review): the watch button above
-              already says what Plus does for this box and sells it in place, and
-              this is an overlay — one Plus line per view. */}
-
-          {/* "See full page" (owner, 2026-11-18): a real button right under the header, visible without scrolling on a phone. */}
-          <div className="border-b border-ink-800 px-4 pb-4 pt-0 sm:px-5">
-            <Link href={sealedPath(group.groupKey)} prefetch={false} onClick={onClose} data-quickview-fullpage className="btn-primary min-h-11 w-full text-sm">
-              See full page: price history and details →
-            </Link>
-          </div>
-
-          {/* Price comparison — every tracked store, cheapest in-stock first */}
-          <div className="p-4">
-            <SealedOffers group={group} currency={currency} amazon />
-            {/* Watch it (Plus/Premium, 2026-09-29): restock, at-RRP, target and drop emails from lib/sealed-watch.ts. Under the
-                rows since 2026-12-22: in the header its email form filled the first screen, and no shop button was in view on a
-                phone (one on a laptop). */}
-            <SealedWatchButton groupKey={group.groupKey} name={group.name} market={country} className="mt-4" />
-            {/* Card-care picks on Amazon, under the comparison (owner, 2026-12-16), as on the sealed page: never a pre-order. */}
-            {!isPreorderSetCode(group.setCode) && <AmazonAccessories pageType="quickview" kind="sealed" placement="quickview" className="mt-4" />}
-          </div>
-        </div>
-    </div>
+          }
+        >
+          <h2 id="sealed-quickview-title" className="break-words text-base font-extrabold leading-tight text-white lg:text-lg">{group.name}</h2>
+          {lowest != null ? (
+            <QuickCheapest price={fmt(lowest)} store={best!.retailerName} />
+          ) : (
+            <p className="mt-1.5 text-sm font-extrabold text-down">Currently unavailable</p>
+          )}
+          {/* Availability-at-MSRP signal (A4). */}
+          {lowest != null && group.msrpCents != null && (group.atMsrp || (group.overMsrpPct ?? 0) > 0) && (
+            <p className={`text-xs font-semibold ${group.atMsrp ? "text-up" : "text-down"}`}>
+              {group.atMsrp ? "In stock at MSRP" : `${Math.round(group.overMsrpPct!)}% over MSRP`} ({fmt(group.msrpCents)})
+            </p>
+          )}
+          <Link href={page} prefetch={false} onClick={onClose} data-quickview-fullpage className="btn-primary mt-2 min-h-11 w-full text-center text-xs">
+            <span className="sm:hidden">See full page →</span>
+            <span className="hidden sm:inline">See full page: price history and details →</span>
+          </Link>
+        </QuickHead>
+      }
+      ebay={
+        extra === null || ebayTiles.length > 0 ? (
+          <>
+            <QuickEbayListings
+              tiles={ebayTiles}
+              loading={extra === null}
+              searchHref={ebaySearchUrl(country, riftboundEbayQuery(group.name), "sealed-quickview")}
+              country={country}
+              pageType="quickview"
+              kind="sealed"
+            />
+            <AffiliateDisclosure partner="ebay" tight />
+          </>
+        ) : null
+      }
+      tcg={
+        <QuickTcgListings
+          tiles={tcgTiles}
+          loading={extra === null}
+          seeAllHref={affiliateUrl(TCG_SEALED_SEARCH, "tcg_quickview", page)}
+          country={country}
+          pageType="quickview"
+        />
+      }
+      history={<QuickHistory points={extra ? extra.history : null} where={country} currency={COUNTRIES[country].currency} nowOverrideCents={lowest} />}
+      rows={<SealedOffers group={group} currency={currency} amazon tcgUsd={country === "AU" ? extra?.tcg ?? null : null} />}
+      rest={
+        <>
+          {/* Watch it (Plus/Premium, 2026-09-29): restock, at-RRP, target and drop emails from lib/sealed-watch.ts. */}
+          <SealedWatchButton groupKey={group.groupKey} name={group.name} market={country} />
+          {/* Card-care picks on Amazon, under everything else (owner, 2026-12-16), as on the sealed page: never a pre-order. */}
+          {!isPreorderSetCode(group.setCode) && <AmazonAccessories pageType="quickview" kind="sealed" placement="quickview" className="mt-4" />}
+        </>
+      }
+    />
   );
 }
+
+const TCG_SEALED_SEARCH = "https://www.tcgplayer.com/search/riftbound-league-of-legends-trading-card-game/product?ProductTypeName=Sealed+Products";
 
 /**
  * A sealed product's price comparison: every tracked store, cheapest in-stock first. The quick view and the product
@@ -219,7 +253,7 @@ function SealedQuickViewModal({ group, currency, onClose }: { group: SealedGroup
  * Release 2026-12-02: mobile bug fixes live (BUG-01 product-page links, BUG-02 cheapest-first Sponsored board,
  * BUG-05 sort label, BUG-07 bigger labels and tap targets, BUG-08 "as of" stock).
  */
-export function SealedOffers({ group, currency, amazon = false, source = "sealed-quickview" }: { group: SealedGroup; currency: string; amazon?: boolean; source?: "sealed-quickview" | "sealed-page" }) {
+export function SealedOffers({ group, currency, amazon = false, source = "sealed-quickview", tcgUsd = null }: { group: SealedGroup; currency: string; amazon?: boolean; source?: "sealed-quickview" | "sealed-page"; /** Australia only: TCGplayer's US$ listing, drawn as a pinned row and nothing else. */ tcgUsd?: SealedTcgUsd | null }) {
   const { country } = useCountry();
   const { filter, setFilter, expanded, setExpanded } = useRowFilter();
   const anchor = useAnchor();
@@ -367,6 +401,28 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
     );
   };
 
+  // Australia's TCGplayer row (owner, 2026-12-28: "It should be in the price rows"), right after eBay, in TCGplayer's own US$.
+  // DISPLAY ONLY (constants.ts, THE RULE): it never joins `listings`, so it is never the best price, a store or a saving.
+  const tcgUsdRow = tcgUsd ? (
+    <li key="tcgplayer-usd" data-tcg-usd-row className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2.5 sm:flex-nowrap">
+      <div className="min-w-0 flex-1">
+        <div className="flex min-w-0 items-center gap-1.5">
+          <span className="truncate text-sm font-semibold text-white">TCGplayer</span>
+          <StoreVote url="https://www.tcgplayer.com" name="TCGplayer" className="shrink-0 text-slate-400" />
+        </div>
+        <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-400">
+          <span>{TCGPLAYER_AU_NOTE}</span>
+          <PaidLinkTag />
+        </div>
+      </div>
+      <div className="num text-right text-sm font-bold text-white">{formatMoney(tcgUsd.priceCents, "USD")}</div>
+      <CartAddButton href={affiliateUrl(tcgUsd.url, "tcgplayer", "/sealed")} productUrl={tcgUsd.url} storeName="TCGplayer" title={group.name} priceCents={tcgUsd.priceCents} currency="USD" image={group.imageUrl} className="hidden text-slate-300 sm:inline-flex" />
+      <OutboundLink href={affiliateUrl(tcgUsd.url, "tcgplayer", "/sealed")} retailer="tcgplayer" country={country} kind="sealed" pageType="sealed" surface="sealed_pinned" className="btn-buy px-3 py-1.5 text-xs">
+        View →
+      </OutboundLink>
+    </li>
+  ) : null;
+
   // One store row. The link goes to the store's PRODUCT page, not its
   // checkout (mobile test BUG-01, 2026-12-02): affiliateUrl() used to turn a
   // Shopify product URL into a cart permalink that opens checkout with the
@@ -473,7 +529,7 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
             Search on eBay →
           </OutboundLink>
         </div>
-        {(amazonRow || checkRow) && <ul className="mt-3 border-t border-ink-800 text-left empty:hidden">{amazonRow}{checkRow}</ul>}
+        {(tcgUsdRow || amazonRow || checkRow) && <ul className="mt-3 border-t border-ink-800 text-left empty:hidden">{tcgUsdRow}{amazonRow}{checkRow}</ul>}
       </div>
     ) : (
       <ul className="divide-y divide-ink-800">
@@ -483,6 +539,7 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
             (stores first, a "Sponsored" block below). "Best price" stays on the cheapest row, whoever it is. */}
         {!pin.ebay && fallbackEbay ? fallbackRow(fallbackEbay, "eBay") : !pin.ebay && ebaySearchRow}
         {lead.map((l) => renderRow(l))}
+        {tcgUsdRow}
         {!pin.tcgplayer && fallbackTcgplayer && fallbackRow(fallbackTcgplayer, "TCGplayer")}
         {amazonRow}
         {checkRow}

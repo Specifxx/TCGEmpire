@@ -9,14 +9,13 @@ import { CardImage } from "./CardImage";
 import { DomainBadge, RarityBadge, VariantBadge, OvernumberedBadge, PromoBadge, SignatureBadge, CrystalRoseBadge } from "./Badge";
 import { PriceWatchButton } from "./PriceWatchButton";
 import { BanNotice } from "./BanNotice";
-import { isFallbackRetailer, displayRarity, isUltimate, isOvernumbered, isSignature, isCrystalRose, normaliseCondition, CONDITIONS, cardmarketRetailerFor, hasNoRetailChannel, isPreorderSetCode } from "@/lib/constants";
+import { isFallbackRetailer, displayRarity, isUltimate, isOvernumbered, isSignature, isCrystalRose, normaliseCondition, CONDITIONS, cardmarketRetailerFor, TCGPLAYER_MARKET_RETAILER, hasNoRetailChannel, isPreorderSetCode } from "@/lib/constants";
 import { COUNTRIES, INTL_ENABLED } from "@/lib/country";
 import { quickOffer } from "@/lib/quick-offer";
 import { loadQuickPrices } from "@/lib/quick-prices";
 import { cardApi, cardFetch, warmCard } from "@/lib/quick-card-request";
 import { QuickOfferBox } from "./QuickOfferBox";
-import { tcgReferenceRows } from "@/lib/tcg-reference";
-import { TcgMarketPrice } from "./TcgMarketPrice";
+import { tcgReferenceRows, tcgUsdNote } from "@/lib/tcg-reference";
 import { CardmarketPrice } from "./CardmarketPrice";
 import { cardHref } from "@/lib/card-url";
 import { qv0Seen, qv0Skips } from "@/lib/qv-holdout";
@@ -35,7 +34,10 @@ import { StoreCodeChip } from "./StoreCodeChip";
 import { FeaturedListingBox } from "./FeaturedListingBox";
 import { featuredListingFor } from "@/lib/featured-listings";
 import { ReportPriceButton } from "./ReportPriceButton";
-import { EbayAdCarouselLive, type AdListing } from "./EbayAdCarouselLive";
+import type { AdListing } from "./EbayAdCarouselLive";
+import { QUICK_EBAY_MAX, QuickEbayListings, QuickTcgListings, useSetTcgPicks, type QuickEbayTile, type QuickTcgTile } from "./QuickAds";
+import { QuickHistory } from "./QuickHistory";
+import { QuickCheapest, QuickHead, QuickLayout } from "./QuickLayout";
 import { EbayTabs, type EbayTab } from "./EbayTabs";
 import { EbayGradedLive, type GradedRow } from "./EbayGradedLive";
 import { AffiliateDisclosure, PaidLinkTag } from "./AffiliateDisclosure";
@@ -43,7 +45,6 @@ import { AmazonAccessories } from "./AmazonAccessories";
 import { formatMoney, timeAgo } from "@/lib/format";
 import { buyButtonClass, buyButtonLabel } from "./CardMarketSection";
 import { useCountry } from "./CountryProvider";
-import { PriceChart } from "./PriceChart";
 import type { PricePoint } from "@/lib/price-history";
 import { lastKnownLabel, lastKnownPrice, lastKnownTitle, type LastKnownPrice } from "@/lib/last-known-price";
 import { hasAnyMarketPrice, pinMarketplaces } from "@/lib/market-rows";
@@ -216,7 +217,7 @@ export function QuickViewProvider({
   return (
     <Ctx.Provider value={{ open }}>
       {children}
-      <Dialog open={!!card || !!waiting} onClose={close} size="3xl" z="overlay" labelledBy="quickview-title">
+      <Dialog open={!!card || !!waiting} onClose={close} size="4xl" z="overlay" labelledBy="quickview-title">
         {/* Keyed by card so switching cards remounts the modal (resets
             collection state, prices and chart instead of leaking them across
             cards) — displayCard, not card, so the key stays stable through
@@ -246,28 +247,34 @@ function waitingFor(a: HTMLAnchorElement, href: string): Waiting {
 
 /** The pop-up in the moment before a plain link's card has loaded: the same shell, so nothing moves when the card arrives. */
 function QuickViewWaiting({ waiting, onClose }: { waiting: Waiting; onClose: () => void }) {
+  const { country } = useCountry();
   return (
-    <div className="h-[88vh] overflow-hidden rounded-2xl border border-ink-700 bg-ink-900 shadow-2xl">
-      <button onClick={onClose} aria-label="Close" className="absolute right-3 top-3 z-20 tap-icon  rounded-full bg-ink-950/80 text-slate-300 hover:text-white">
-        ✕
-      </button>
-      <div className="grid max-h-[88vh] content-start gap-0 overflow-y-auto sm:grid-cols-[260px_1fr]">
-        <div className="bg-ink-950/40 p-3 pr-14 max-sm:flex max-sm:items-center max-sm:gap-3 sm:p-4">
-          <div className="aspect-[5/7] w-20 shrink-0 overflow-hidden rounded-xl bg-ink-800 sm:mx-auto sm:w-full">
-            {/* eslint-disable-next-line @next/next/no-img-element -- the picture the link already shows, from the browser's own cache */}
-            {waiting.img && <img src={waiting.img} alt="" aria-hidden="true" className="h-full w-full object-cover" />}
-          </div>
-          <a href={waiting.href} className="btn-primary flex min-h-11 w-full justify-center text-sm max-sm:min-w-0 max-sm:flex-1 max-sm:text-center sm:mt-3">
-            See full page: price history and details →
-          </a>
-        </div>
-        <div className="flex min-w-0 flex-col p-4 max-sm:pt-1 sm:p-5">
-          <h2 id="quickview-title" className="break-words pr-10 text-lg font-extrabold text-white sm:text-xl">{waiting.name || "Card prices"}</h2>
-          <p role="status" className="mt-4 flex items-center gap-2 text-sm text-slate-400">
+    <div className="min-h-[60vh]">
+      <QuickLayout
+        onClose={onClose}
+        head={
+          <QuickHead
+            photo={
+              <div className="aspect-[5/7] w-full overflow-hidden rounded-xl bg-ink-800">
+                {/* eslint-disable-next-line @next/next/no-img-element -- the picture the link already shows, from the browser's own cache */}
+                {waiting.img && <img src={waiting.img} alt="" aria-hidden="true" className="h-full w-full object-cover" />}
+              </div>
+            }
+          >
+            <h2 id="quickview-title" className="break-words text-base font-extrabold leading-tight text-white lg:text-lg">{waiting.name || "Card prices"}</h2>
+            <a href={waiting.href} className="btn-primary mt-2 flex min-h-11 w-full justify-center text-center text-xs">
+              <span className="sm:hidden">See full page →</span>
+              <span className="hidden sm:inline">See full page: price history and details →</span>
+            </a>
+          </QuickHead>
+        }
+        ebay={<QuickEbayListings tiles={[]} loading searchHref={buildEbaySearchUrl(country, riftboundEbayQuery(waiting.name), "quickview-panel")} country={country} pageType="quickview" />}
+        rows={
+          <p role="status" className="flex items-center gap-2 text-sm text-slate-400">
             <Spinner /> Loading prices…
           </p>
-        </div>
-      </div>
+        }
+      />
     </div>
   );
 }
@@ -310,6 +317,7 @@ function QuickViewModal({
   const href = cardHref(card);
   const { country, currency, fmt, price } = useCountry();
   const lowest = price(card);
+  const setPicks = useSetTcgPicks(card.setCode);
 
   async function addToCollection() {
     setColl("saving");
@@ -492,21 +500,10 @@ function QuickViewModal({
     return [...byRetailer.values()];
   })();
 
-  // TCGPLAYER REFERENCE PRICE. Asked for directly: the popup is where most
-  // visitors actually compare prices, and it was the one surface carrying no
-  // TCGplayer figure at all — the full card page has had this block for months.
-  //
-  // NOT a comparison row, and that distinction is a standing product rule rather
-  // than a styling choice (constants.ts, "THE RULE"): TCGplayer's AU/UK/SG/CA
-  // prices are its USD market price through an FX rate, so they must never sit in
-  // the list above where they could undercut the real local stores this site
-  // exists to compare. `inStock` still filters them out, untouched. This is the
-  // labelled reference block, below the comparison, exactly as on the page.
-  //
-  // The selection rule is shared with CardMarketSection (lib/tcg-reference.ts)
-  // instead of copied — see that file's header for the bug a second copy caused.
-  // Costs no request: the USD row is already in the /api/card response the modal
-  // fetches for the comparison list.
+  // TCGPLAYER'S US$ PRICE WHERE IT IS NOT A LOCAL ROW (Australia; elsewhere a card with no local TCGplayer listing). Drawn as an
+  // ordinary pinned row right after eBay (owner, 2026-12-28: "It should be in the price rows"), as on the card page. DISPLAY ONLY
+  // (constants.ts, THE RULE): it is another currency, so it never joins `inStock`, and so never the best price, the store count,
+  // savings or the headline. The selection rule is shared with CardMarketSection (lib/tcg-reference.ts). Costs no request.
   const tcgRef = (() => {
     const ref = tcgReferenceRows(prices ?? [], country);
     if (!ref) return null;
@@ -519,8 +516,55 @@ function QuickViewModal({
       // comparison rows' buy buttons make.
       href: affiliateUrl(src.url, src.retailer),
       productUrl: src.url,
+      note: tcgUsdNote(src, country),
     };
   })();
+
+  const tcgUsd = tcgRef ? tcgRef.usdCents ?? tcgRef.usdCentsFoil : null;
+  const tcgUsdRow = tcgRef && tcgUsd != null ? (
+    <li key="tcgplayer-usd" data-tcg-usd-row className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2 md:flex-nowrap">
+      <div className="min-w-0 flex-1">
+        <span className="flex min-w-0 items-center gap-1.5">
+          <span className="min-w-0 truncate text-sm font-semibold text-white">TCGplayer</span>
+          <StoreVote url="https://www.tcgplayer.com" name="TCGplayer" className="shrink-0 text-slate-400" />
+        </span>
+        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-slate-400">
+          {tcgRef.usdCents == null && <span className="font-semibold text-gold">✦ Foil</span>}
+          <span>{tcgRef.note}</span>
+          <PaidLinkTag />
+        </div>
+      </div>
+      <div className="text-right">
+        <div className="text-sm font-bold text-white">{formatMoney(tcgUsd, "USD")}</div>
+        {tcgRef.usdCents != null && tcgRef.usdCentsFoil != null && <div className="text-xs text-slate-400">✦ Foil {formatMoney(tcgRef.usdCentsFoil, "USD")}</div>}
+      </div>
+      <div className="order-last flex w-full basis-full items-stretch gap-2 md:order-none md:w-auto md:basis-auto">
+        <CartAddButton
+          href={tcgRef.href}
+          productUrl={tcgRef.productUrl}
+          storeName="TCGplayer"
+          title={cardDisplayName(card.name, card)}
+          detail={tcgRef.usdCents == null ? "Foil" : null}
+          priceCents={tcgUsd}
+          currency="USD"
+          image={cardImageSrc(card)}
+          className="text-slate-300"
+        />
+        <OutboundLink
+          href={tcgRef.href}
+          retailer="tcgplayer"
+          country={country}
+          cardId={card.id}
+          cardName={cardDisplayName(card.name, card)}
+          pageType="card_detail"
+          surface="modal"
+          className={`${buyButtonClass("tcgplayer")} flex-1 justify-center px-3 py-1.5 text-xs md:flex-none`}
+        >
+          {buyButtonLabel("tcgplayer")}
+        </OutboundLink>
+      </div>
+    </li>
+  ) : null;
 
   // CARDMARKET REFERENCE PRICE, UK/EU only. Same reasoning as the TCGplayer block
   // above and the same shape, added for the same reason: "I'd use the app to check
@@ -552,9 +596,6 @@ function QuickViewModal({
   // specifically.)
   const ebayMkt = { label: ebayLabel(country) };
   const gradedHere = graded.filter((g) => g.country === country);
-  // The same filter EbayAdCarouselLive applies before falling back to the
-  // generic CTA — "the Listings tab has nothing of its own in this market".
-  const adListingsHere = adListings.some((l) => l.country === country);
   const hasEbay = (prices ?? []).some((p) => p.retailer.startsWith("ebay") && p.inStock && p.country === country);
   // PRE-RELEASE CARDS (2026-09-26, "Pushing eBay clicks" in DECISIONS.md) —
   // spoiler traffic for an unreleased set opens this popup on cards no store
@@ -571,70 +612,39 @@ function QuickViewModal({
       ? buildEbaySearchUrl(country, riftboundEbayQuery(ebayCardQuery), "quickview")
       : null;
 
+  // eBay's live listings for this card (the import's own, up to eight); with none stored, the one eBay row of the price table.
+  const ebayTiles: QuickEbayTile[] = adListings
+    .filter((l) => l.country === country)
+    .sort((a, b) => a.rank - b.rank)
+    .slice(0, QUICK_EBAY_MAX)
+    .map((l) => ({ key: `ad-${l.rank}`, title: l.title, imageUrl: l.imageUrl, priceCents: l.priceCents, currency: l.currency, shippingCents: l.shippingCents, href: l.url }));
+  if (ebayTiles.length === 0) {
+    const one = inStock.find((p) => p.retailer.startsWith("ebay"));
+    if (one) ebayTiles.push({ key: one.id, title: cardDisplayName(card.name, card), imageUrl: cardImageSrc(card), priceCents: one.priceCents, currency: COUNTRIES[country].currency, shippingCents: one.ship, href: one.buyHref });
+  }
+  // TCGplayer's list: this card's own US price first, then its set's sealed products.
+  const ownTcg = (() => {
+    const us = (prices ?? []).filter((p) => p.country === "US" && p.url && p.priceCents > 0 && p.inStock);
+    const pick = (retailer: string) => us.filter((p) => p.retailer === retailer).sort((a, b) => Number(a.isFoil) - Number(b.isFoil) || a.priceCents - b.priceCents)[0];
+    return pick("tcgplayer") ?? pick(TCGPLAYER_MARKET_RETAILER) ?? null;
+  })();
+  const tcgTiles: QuickTcgTile[] = [
+    ...(ownTcg
+      ? [{ key: card.slug ?? card.id, name: `${cardDisplayName(card.name, card)}${ownTcg.isFoil ? " (foil)" : ""}`, imageUrl: cardImageSrc(card), priceCents: ownTcg.priceCents, href: affiliateUrl(ownTcg.url, "tcg_quickview", href), market: ownTcg.retailer !== "tcgplayer" }]
+      : []),
+    ...(setPicks ?? []).map((p) => ({ key: p.cardId, name: p.name, imageUrl: p.imageUrl, priceCents: p.priceCents, href: affiliateUrl(p.url, "tcg_quickview", href), market: p.market, sealed: true })),
+  ];
+
   return (
-    <div className="max-h-[88vh] overflow-hidden rounded-2xl border border-ink-700 bg-ink-900 shadow-2xl">
-        <button
-          onClick={onClose}
-          aria-label="Close"
-          className="absolute right-3 top-3 z-20 tap-icon  rounded-full bg-ink-950/80 text-slate-300 hover:text-white"
-        >
-          ✕
-        </button>
-
-        <div className="grid max-h-[88vh] gap-0 overflow-y-auto sm:grid-cols-[260px_1fr]">
-          {/* Card image — shows instantly from the tile data. Capped on phones so the
-              price comparison sits closer to the top (less scrolling on mobile). */}
-          {/* Phones (2026-12-22): a thumbnail with the full-page button beside it, so the price rows start on the first screen. */}
-          <div className="bg-ink-950/40 p-3 pr-14 max-sm:flex max-sm:items-center max-sm:gap-3 sm:p-4">
-            <CardImage card={card} full sizes="(max-width: 640px) 80px, 320px" className="aspect-[5/7] w-20 shrink-0 sm:mx-auto sm:w-full" />
-            {/* Plain anchor = a real navigation to the full page (the URL is already
-                /card/slug via history, so this loads the full server-rendered page). */}
-            <a href={href} data-quickview-fullpage className="btn-primary flex min-h-11 w-full justify-center text-sm max-sm:min-w-0 max-sm:flex-1 max-sm:text-center sm:mt-3">
-              See full page: price history and details →
-            </a>
-          </div>
-
-          {/* Details + live prices */}
-          <div className="flex min-w-0 flex-col p-4 max-sm:pt-1 sm:p-5">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <DomainBadge domain={card.domain} />
-              <RarityBadge rarity={displayRarity(card)} />
-              <span className="chip bg-ink-800 text-slate-300">{card.type}</span>
-              <VariantBadge variant={card.variant} />
-              <SignatureBadge show={isSignature(card.collectorNumber)} />
-              <OvernumberedBadge show={isOvernumbered(card.collectorNumber) && !isUltimate(card.setCode, card.collectorNumber)} />
-              <CrystalRoseBadge show={isCrystalRose(card.setCode, card.collectorNumber)} />
-              <PromoBadge show={card.isPromo} />
-            </div>
-            {/* The title WRAPS and never ellipsises (2026-09-23; was `truncate`):
-                the part that was cut is the printing qualifier — "(Showcase,
-                Signature)" read "Showcas…" even at 1440 — and that is the only
-                thing telling the Ahri printings apart. The row wraps too: the
-                11rem basis lets the labelled Watch button drop under the title
-                in the 640–767 band, where the details column is only ~346px
-                (the modal goes side by side at sm), instead of squeezing the
-                title to ~150px. Below sm the button is a 48px heart square.
-                limitInline: at the free watchlist limit the upgrade panel
-                wraps onto its own line here, inside the dialog, rather than
-                as a popover the dialog's own layer would cover. */}
-            <div className="mt-2 flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
-              <div className="min-w-0 flex-1 basis-44">
-                <h2 id="quickview-title" className="break-words text-lg font-extrabold text-white sm:text-xl">{cardDisplayName(card.name, card)}</h2>
-                <p className="font-mono text-xs text-slate-500">{card.setName} ({card.setCode}) · {card.collectorNumber}</p>
-                <BanNotice name={card.name} compact />
-              </div>
-              <div className="flex shrink-0 items-start gap-2">
-                <PriceWatchButton cardId={card.id} variant="responsive" limitInline />
-                <ShareButton responsive name={cardDisplayName(card.name, card)} prices={inStock} path={href} medium="card" />
-              </div>
-            </div>
-
-            {/* LAST KNOWN PRICE (2026-10-18, lib/last-known-price.ts): where this
-                box would read "—", once the listings have loaded and show no
-                market with the card in stock (and the tile's own per-market
-                columns agree, so a failed listings fetch can never pass for
-                "nothing in stock"), the history's newest recorded day for this
-                market. Muted, never the accent, labelled in words. */}
+    <QuickLayout
+      onClose={onClose}
+      head={
+        // The photo shows instantly from the tile data, beside the name on a phone, so eBay's listings start on the first screen.
+        <QuickHead photo={<CardImage card={card} full sizes="(max-width: 640px) 80px, 176px" className="aspect-[5/7] w-full" />}>
+          {/* The name wraps and is never cut (2026-09-23): the end of it is the printing ("Showcase, Signature"). */}
+          <h2 id="quickview-title" className="break-words text-base font-extrabold leading-tight text-white lg:text-lg">{cardDisplayName(card.name, card)}</h2>
+          <p className="mt-0.5 font-mono text-xs text-slate-400">{card.setName} ({card.setCode}) · {card.collectorNumber}</p>
+          <BanNotice name={card.name} compact />
             {(() => {
               if (priceError) return (
                 <div role="alert" className="mt-3 rounded-lg bg-ink-950/50 p-3 text-sm text-slate-300">
@@ -651,72 +661,46 @@ function QuickViewModal({
                   ? lastKnownPrice({ slotIsEmpty: true, rows: prices, recorded: recorded.price })
                   : null;
               return known ? (
-                <div className="mt-3 rounded-lg bg-ink-950/50 p-3" title={lastKnownTitle(known.day)}>
-                  <div className="text-[11px] uppercase tracking-wide text-slate-500">No live price</div>
-                  <div className="text-2xl font-extrabold text-slate-400">{fmt(known.cents)}</div>
-                  <div className="text-[11px] text-slate-500">{lastKnownLabel(known.day)}</div>
-                </div>
+                <QuickCheapest label="No live price" price={fmt(known.cents)} store={lastKnownLabel(known.day)} muted title={lastKnownTitle(known.day)} />
               ) : (
-                <div className="mt-3 rounded-lg bg-ink-950/50 p-3">
-                  <div className="text-[11px] uppercase tracking-wide text-slate-500">Cheapest price</div>
-                  <div className="text-2xl font-extrabold text-accent">
-                    {lowest != null ? fmt(lowest) : "—"}
-                  </div>
-                </div>
+                <QuickCheapest price={lowest != null ? fmt(lowest) : "—"} />
               );
             })()}
 
-            {/* The price comparison comes right after the price, before the eBay listings, the alert and the collection buttons
-                (CSS order; phones 2026-12-22, every width since 2026-12-23: a laptop's first screen had no shop button either). With "View deal" gone, the first screen of the
-                panel had no whole shop button on a phone. */}
-            <div className="order-2">
-            {/* The card page's featured listing, here too (owner, 2026-10-19;
-                lib/featured-listings.ts). Labelled and above the comparison. */}
-            {(() => {
-              const featured = featuredListingFor(card.slug);
-              return featured ? <FeaturedListingBox listing={featured} className="mt-3" pageType="quickview" /> : null;
-            })()}
-
-            {/* Always-present eBay buy-path — the widest singles inventory in every
-                market and our commission source; sits above the local comparison.
-                Real live listings (image/price/free-shipping) when we have cached
-                ones for this market, falling back to the generic search CTA
-                otherwise (same behaviour as the full card page's carousel). */}
-            {/* Tabs appear only for what this card actually has in this market,
-                so an ordinary card shows exactly the compact carousel it always
-                did with no tab chrome (EbayTabs hides the tablist for one tab).
-                Chase cards gain a Graded tab.
-
-                marketCents is derived here from the card's own price column
-                rather than sent by the API: `price(card)` is already the
-                visitor-market figure the modal displays above, so deriving it
-                guarantees the "× raw" multiple cites the same number the user
-                is looking at. */}
+          {/* Plain anchor = a real navigation to the full page (the URL is already /card/slug via history). */}
+          <a href={href} data-quickview-fullpage className="btn-primary mt-2 flex min-h-11 w-full justify-center text-center text-xs">
+            <span className="sm:hidden">See full page →</span>
+            <span className="hidden sm:inline">See full page: price history and details →</span>
+          </a>
+        </QuickHead>
+      }
+      ebay={
+        // eBay first on the right (owner, 2026-12-28), Graded beside it when this market has slabs. Nothing found = nothing drawn: the
+        // price rows below still carry eBay's row or its search.
+        prices === null || ebayTiles.length > 0 || gradedHere.length > 0 ? (
+          <>
             <EbayTabs
-              className="mt-3"
               label={`eBay listings for ${card.name}`}
-              active={ebayTab ?? (!adListingsHere && gradedHere.length > 0 ? "graded" : "listings")}
+              active={ebayTab ?? (ebayTiles.length === 0 && gradedHere.length > 0 ? "graded" : "listings")}
               onActiveChange={setEbayTab}
               tabs={[
-                {
-                  key: "listings",
-                  label: "Listings",
-                  // pageType "quickview" and its own EPN source (2026-09-26):
-                  // the fallback CTA used to report as the site-wide
-                  // "card-cta", and "quickview" alone is already the no-listing
-                  // search further down.
-                  content: (
-                    <EbayAdCarouselLive
-                      listings={adListings}
-                      query={ebayCardQuery}
-                      compact
-                      bare
-                      preRelease={preRelease}
-                      source="quickview-panel"
-                      pageType="quickview"
-                    />
-                  ),
-                },
+                ...(prices === null || ebayTiles.length > 0
+                  ? [
+                      {
+                        key: "listings",
+                        label: "Listings",
+                        content: (
+                          <QuickEbayListings
+                            tiles={ebayTiles}
+                            loading={prices === null && !priceError}
+                            searchHref={buildEbaySearchUrl(country, riftboundEbayQuery(ebayCardQuery), "quickview-panel")}
+                            country={country}
+                            pageType="quickview"
+                          />
+                        ),
+                      } satisfies EbayTab,
+                    ]
+                  : []),
                 ...(gradedHere.length > 0
                   ? [
                       {
@@ -733,77 +717,41 @@ function QuickViewModal({
                   : []),
               ]}
             />
-            {/* One disclosure for the whole panel — every tab is affiliate-tagged
-                and each inner component is rendered `bare` for that reason. */}
+            {/* One disclosure for the whole panel. */}
             <AffiliateDisclosure partner="ebay" tight />
+          </>
+        ) : null
+      }
+      tcg={
+        <QuickTcgListings
+          tiles={prices === null && !priceError ? [] : tcgTiles}
+          loading={setPicks === null || (prices === null && !priceError)}
+          seeAllHref={affiliateUrl(`https://www.tcgplayer.com/search/riftbound-league-of-legends-trading-card-game/product?q=${encodeURIComponent(card.setName)}`, "tcg_quickview", href)}
+          country={country}
+          pageType="quickview"
+        />
+      }
+      history={
+        // The visitor's market, free for everyone. nowOverrideCents: the live cheapest row, so "Now" never disagrees with the header.
+        <QuickHistory
+          points={history}
+          where={country}
+          reference={marketHistory}
+          referenceLabel={country === "US" ? "TCGplayer market" : "TCGplayer market (converted)"}
+          currency={currency}
+          nowOverrideCents={inStock[0]?.priceCents ?? null}
+          rawCardHistory
+        />
+      }
+      rows={
+        <>
+            {/* The card page's featured listing, here too (owner, 2026-10-19;
+                lib/featured-listings.ts). Labelled and above the comparison. */}
+            {(() => {
+              const featured = featuredListingFor(card.slug);
+              return featured ? <FeaturedListingBox listing={featured} className="mt-3" pageType="quickview" /> : null;
+            })()}
 
-            {/* The card page's one-click price-drop alert, compact (2026-09-25).
-                Most card taps open this modal, not the card page, and on phones
-                the heart above is an unlabelled icon that opens a second modal.
-                Below the eBay tabs on purpose so the commission path keeps its
-                place; ghost buttons only (see the collection row's comment).
-                OAuth returns to the card page, where SignupWelcome completes
-                the stashed watch. The heart stays. */}
-            {/* `unpriced` mirrors the card page's rule (priceState.isEmpty &&
-                !noRetailChannel): prices loaded, nothing in stock in this market,
-                and not a never-at-retail printing that no store will ever list.
-                `pending` holds the row's skeleton until the prices arrive, so it
-                renders once, with the notice that will actually fire. */}
-            {!priceError && <PriceDropAlertCta
-              compact
-              placement="quickview_alert"
-              cardId={card.id}
-              cardPath={href}
-              providers={providers}
-              unpriced={prices !== null && inStock.length === 0 && fetchHere.length === 0 && !hasNoRetailChannel(card.setCode)}
-              preorder={isPreorderSetCode(card.setCode)}
-              pending={prices === null}
-            />}
-
-            {/* Add to collection — track & value your whole collection in your profile */}
-            <div className="mt-3 flex items-center gap-2">
-              {coll === "signin" ? (
-                <a rel="nofollow" href={`/login?next=${encodeURIComponent(cardHref(card))}&src=quickview`} className="btn-ghost flex-1 justify-center text-sm">Sign in to track your collection</a>
-              ) : coll === "added" ? (
-                <div className="flex flex-1 items-center justify-between rounded-lg border border-brand-500/30 bg-brand-500/10 px-3 py-2 text-sm">
-                  <span className="font-semibold text-brand-300">✓ Added to your collection</span>
-                  <button onClick={addToCollection} className="text-xs text-slate-300 hover:text-white">Add another +1</button>
-                </div>
-              ) : (
-                <>
-                  {/* btn-ghost, not btn-primary: the in-stock retailer buy buttons
-                      above are the page's only primary (filled) CTA — this is a
-                      secondary action and shouldn't compete with them visually. */}
-                  <button onClick={addToCollection} disabled={coll === "saving" || coll === "full"} aria-busy={coll === "saving"} className="btn-ghost flex-1 justify-center gap-1.5 text-sm">
-                    {coll === "saving" && <Spinner size="sm" />}
-                    {coll === "saving" ? "Adding…" : coll === "error" ? "Try again" : coll === "full" ? `You already have ${QUANTITY_CAP}` : "＋ Add to collection"}
-                  </button>
-                  {/* The shared .btn base (2026-09-23) so the toggle gets the
-                      same 44px / 48px-on-touch floor as the "Add to collection"
-                      button beside it — it measured 65x36 next to a 48px one.
-                      Its own px-3 and colour utilities still win over .btn;
-                      aria-pressed says which state it is in. */}
-                  <button
-                    onClick={() => {
-                      setCollFoil((f) => !f);
-                      // The cap is per row, and foil is a different row.
-                      if (coll === "full") setColl("idle");
-                    }}
-                    title="Mark as foil"
-                    aria-pressed={collFoil}
-                    className={`btn shrink-0 px-3 ${collFoil ? "bg-gold/20 text-gold ring-1 ring-gold/40" : "bg-ink-800 text-slate-400 hover:text-slate-200"}`}
-                  >
-                    ✦ Foil
-                  </button>
-                </>
-              )}
-            </div>
-            {collLimit && (
-              <FreeLimitPanel kind="portfolio" count={collLimit.count} onClose={() => setCollLimit(null)} className="mt-2" />
-            )}
-
-            </div>
-            <div className="order-1 mt-2 sm:mt-4">
               <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-400">Price comparison</div>
               {priceError ? (
                 <div className="py-4 text-sm text-slate-500">
@@ -817,6 +765,7 @@ function QuickViewModal({
               ) : inStock.length === 0 && fetchHere.length === 0 ? (
                 <div className="py-4 text-sm text-slate-500">
                   <p>{tcgRef ? "No local store has it in stock right now." : "No in-stock listings right now."}</p>
+                  {tcgUsdRow && <ul className="mt-2 border-y border-ink-800">{tcgUsdRow}</ul>}
                   {/* Never a dead end: a zero-stock modal still offers the
                       affiliate eBay search. An OutboundLink, like the fallback
                       further down (2026-09-26): as a bare <a> this was the one
@@ -865,7 +814,8 @@ function QuickViewModal({
                       stays the PRICE rank, so "Cheapest" stays on the cheapest. f1 (lib/fold-test.ts): the pinned
                       rows and the first store after them always show; the rest folds in the test's "fold" arm. */}
                   {(() => {
-                  const qvList = (() => {
+                  // TCGplayer's US$ row (tcgUsdRow) goes right after eBay's; it is no rank and no store.
+                  const qvStoresList = (() => {
                     const pin = pinMarketplaces(inStock);
                     const lead = (pin.tcgFirst ? [pin.tcgplayer, pin.ebay] : [pin.ebay, pin.tcgplayer]).filter((p): p is (typeof inStock)[number] => p != null);
                     // Fetch TCG pays us now (owner, 2026-12-14): its AU rows close the pinned block, under eBay and TCGplayer, as on the card page.
@@ -882,10 +832,13 @@ function QuickViewModal({
                     }
                     return [...lead.map((p) => ({ p, pinned: true })), { fetch: true as const }, ...pin.rest.map((p) => ({ p, pinned: false }))].slice(0, 7);
                   })();
+                  const usdAt = qvStoresList.filter((x) => "p" in x && x.pinned && x.p.retailer.startsWith("ebay")).length;
+                  const qvList = tcgUsdRow ? [...qvStoresList.slice(0, usdAt), { usd: true as const, pinned: true }, ...qvStoresList.slice(usdAt)] : qvStoresList;
                   const qvFirstStore = qvList.findIndex((x) => "fetch" in x || !x.pinned);
                   const qvKeep = qvFirstStore < 0 ? qvList.length : qvFirstStore + 1;
                   const qvStores = inStock.length - inStock.filter((p) => p.retailer.startsWith("ebay") || p.retailer.startsWith("tcgplayer")).length + fetchHere.length;
                   const qvNodes = qvList.map((x) => {
+                    if ("usd" in x) return tcgUsdRow;
                     if ("fetch" in x) return typeof x.fetch === "number" ? fetchLis[x.fetch] : fetchLis;
                     const { p, pinned } = x;
                     const i = inStock.indexOf(p);
@@ -1013,16 +966,12 @@ function QuickViewModal({
                   retailer is a partner (eBay, TCGplayer) — disclose right here,
                   under the list, not only in the page footer. */}
               {prices && inStock.length > 0 && <AffiliateDisclosure partner="both" tight />}
-            </div>
-            <div className="order-3">
-
-            {/* Below the comparison, never inside it — see the tcgRef comment
-                above. Renders its own affiliate disclosure (the default) rather
-                than leaning on the list's: the disclosure above belongs to the
-                rows above it, and this block can appear when that list is empty,
-                which is in fact the case it matters most in. */}
-            {/* Cardmarket first, above TCGplayer, exactly as on the card page —
-                see CardMarketSection's note on that ordering. */}
+        </>
+      }
+      rest={
+        <>
+            {/* Cardmarket's reference (UK and EU): below the comparison, never inside it. TCGplayer's US$ price is a row of the
+                list above (tcgUsdRow), never a separate box (owner, 2026-12-28). */}
             {cardmarketRef && (
               <CardmarketPrice
                 priceCents={cardmarketRef.priceCents}
@@ -1034,18 +983,6 @@ function QuickViewModal({
                 href={cardmarketRef.href}
                 isEu={cardmarketRef.isEu}
                 compact
-              />
-            )}
-
-            {tcgRef && (
-              <TcgMarketPrice
-                usdCents={tcgRef.usdCents}
-                usdCentsFoil={tcgRef.usdCentsFoil}
-                href={tcgRef.href}
-                compact
-                cartTitle={cardDisplayName(card.name, card)}
-                productUrl={tcgRef.productUrl}
-                image={cardImageSrc(card)}
               />
             )}
 
@@ -1106,39 +1043,93 @@ function QuickViewModal({
             )}
             {ebaySearchUrl && ebayMkt && <AffiliateDisclosure partner="ebay" tight />}
 
+            <div className="mt-3 flex flex-wrap items-start justify-between gap-2">
+              <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+              <DomainBadge domain={card.domain} />
+              <RarityBadge rarity={displayRarity(card)} />
+              <span className="chip bg-ink-800 text-slate-300">{card.type}</span>
+              <VariantBadge variant={card.variant} />
+              <SignatureBadge show={isSignature(card.collectorNumber)} />
+              <OvernumberedBadge show={isOvernumbered(card.collectorNumber) && !isUltimate(card.setCode, card.collectorNumber)} />
+              <CrystalRoseBadge show={isCrystalRose(card.setCode, card.collectorNumber)} />
+              <PromoBadge show={card.isPromo} />
+              </div>
+              <div className="flex shrink-0 items-start gap-2">
+                <PriceWatchButton cardId={card.id} variant="responsive" limitInline />
+                <ShareButton responsive name={cardDisplayName(card.name, card)} prices={inStock} path={href} medium="card" />
+              </div>
+            </div>
+            {/* The card page's one-click price-drop alert, compact (2026-09-25).
+                Most card taps open this modal, not the card page, and on phones
+                the heart above is an unlabelled icon that opens a second modal.
+                Below the eBay tabs on purpose so the commission path keeps its
+                place; ghost buttons only (see the collection row's comment).
+                OAuth returns to the card page, where SignupWelcome completes
+                the stashed watch. The heart stays. */}
+            {/* `unpriced` mirrors the card page's rule (priceState.isEmpty &&
+                !noRetailChannel): prices loaded, nothing in stock in this market,
+                and not a never-at-retail printing that no store will ever list.
+                `pending` holds the row's skeleton until the prices arrive, so it
+                renders once, with the notice that will actually fire. */}
+            {!priceError && <PriceDropAlertCta
+              compact
+              placement="quickview_alert"
+              cardId={card.id}
+              cardPath={href}
+              providers={providers}
+              unpriced={prices !== null && inStock.length === 0 && fetchHere.length === 0 && !hasNoRetailChannel(card.setCode)}
+              preorder={isPreorderSetCode(card.setCode)}
+              pending={prices === null}
+            />}
+
+            {/* Add to collection — track & value your whole collection in your profile */}
+            <div className="mt-3 flex items-center gap-2">
+              {coll === "signin" ? (
+                <a rel="nofollow" href={`/login?next=${encodeURIComponent(cardHref(card))}&src=quickview`} className="btn-ghost flex-1 justify-center text-sm">Sign in to track your collection</a>
+              ) : coll === "added" ? (
+                <div className="flex flex-1 items-center justify-between rounded-lg border border-brand-500/30 bg-brand-500/10 px-3 py-2 text-sm">
+                  <span className="font-semibold text-brand-300">✓ Added to your collection</span>
+                  <button onClick={addToCollection} className="text-xs text-slate-300 hover:text-white">Add another +1</button>
+                </div>
+              ) : (
+                <>
+                  {/* btn-ghost, not btn-primary: the in-stock retailer buy buttons
+                      above are the page's only primary (filled) CTA — this is a
+                      secondary action and shouldn't compete with them visually. */}
+                  <button onClick={addToCollection} disabled={coll === "saving" || coll === "full"} aria-busy={coll === "saving"} className="btn-ghost flex-1 justify-center gap-1.5 text-sm">
+                    {coll === "saving" && <Spinner size="sm" />}
+                    {coll === "saving" ? "Adding…" : coll === "error" ? "Try again" : coll === "full" ? `You already have ${QUANTITY_CAP}` : "＋ Add to collection"}
+                  </button>
+                  {/* The shared .btn base (2026-09-23) so the toggle gets the
+                      same 44px / 48px-on-touch floor as the "Add to collection"
+                      button beside it — it measured 65x36 next to a 48px one.
+                      Its own px-3 and colour utilities still win over .btn;
+                      aria-pressed says which state it is in. */}
+                  <button
+                    onClick={() => {
+                      setCollFoil((f) => !f);
+                      // The cap is per row, and foil is a different row.
+                      if (coll === "full") setColl("idle");
+                    }}
+                    title="Mark as foil"
+                    aria-pressed={collFoil}
+                    className={`btn shrink-0 px-3 ${collFoil ? "bg-gold/20 text-gold ring-1 ring-gold/40" : "bg-ink-800 text-slate-400 hover:text-slate-200"}`}
+                  >
+                    ✦ Foil
+                  </button>
+                </>
+              )}
+            </div>
+            {collLimit && (
+              <FreeLimitPanel kind="portfolio" count={collLimit.count} onClose={() => setCollLimit(null)} className="mt-2" />
+            )}
+
             {/* Card-care picks on Amazon (owner, 2026-12-16: "more amazon links on riftcompare quickviews"): under every buy
                 path, above the history, so the comparison stays first. Own sub-tag and surface (amazon_accessory_qv). */}
             <AmazonAccessories pageType="quickview" placement="quickview" className="mt-4" />
 
-            {/* Price history — free for everyone, right in the preview (viewer's
-                market). With <2 points (new markets still accumulating) PriceChart
-                renders a "still collecting" note rather than the section vanishing. */}
-            {history && (
-              <div className="mt-5 border-t border-ink-800 pt-4">
-                <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-400">
-                  Price history <span className="font-normal normal-case text-slate-600">· {country}</span>
-                </div>
-                {/* nowOverrideCents: the same "Now disagrees with the header
-                    cheapest price" fix as the full card page — history is a
-                    daily import snapshot, inStock[0] is this modal's own
-                    live cheapest row, already sorted price-ascending above. */}
-                <PriceChart
-                  points={history}
-                  reference={marketHistory}
-                  referenceLabel={country === "US" ? "TCGplayer market" : "TCGplayer market (converted)"}
-                  currency={currency}
-                  compact
-                  nowOverrideCents={inStock[0]?.priceCents ?? null}
-                  rawCardHistory
-                />
-              </div>
-            )}
-
-            {/* AI Tips is gated off every purchase surface (this modal has a
-                buy button above) — same reasoning as the full card page. */}
-            </div>
-          </div>
-        </div>
-    </div>
+        </>
+      }
+    />
   );
 }
