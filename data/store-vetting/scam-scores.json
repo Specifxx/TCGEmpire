@@ -1,6 +1,6 @@
 {
- "at": "2026-12-21T12:19:18.929Z",
- "checked": 2572,
+ "at": "2026-12-28T13:41:03.860Z",
+ "checked": 2577,
  "stores": [
   {
    "host": "grandlinecards.shop",
@@ -11,7 +11,7 @@
    "score": 25,
    "verdict": "ok",
    "signals": [
-    "domain 329 days old",
+    "domain 336 days old",
     "asks for crypto, Zelle, gift-card or bank-transfer payment"
    ]
   },
@@ -24,23 +24,37 @@
    "score": 25,
    "verdict": "ok",
    "signals": [
-    "domain 48 days old"
+    "domain 55 days old"
    ]
   },
   {
-   "host": "primepulltcg.com",
+   "host": "tcgnerdcastle.com",
    "sites": [
-    "dexcompare",
+    "mtgcompare",
     "tcgprices"
    ],
    "score": 25,
    "verdict": "ok",
    "signals": [
-    "domain 75 days old"
+    "domain 35 days old"
    ]
   },
   {
    "host": "kaizencards.de",
+   "sites": [
+    "mtgcompare",
+    "dexcompare",
+    "tcgprices"
+   ],
+   "score": 23,
+   "verdict": "ok",
+   "signals": [
+    "no contact or policy links",
+    "contact only via WhatsApp or Telegram"
+   ]
+  },
+  {
+   "host": "manavortex.es",
    "sites": [
     "mtgcompare",
     "dexcompare",
@@ -69,20 +83,6 @@
    ]
   },
   {
-   "host": "manavortex.es",
-   "sites": [
-    "mtgcompare",
-    "dexcompare",
-    "tcgprices"
-   ],
-   "score": 23,
-   "verdict": "ok",
-   "signals": [
-    "no contact or policy links",
-    "contact only via WhatsApp or Telegram"
-   ]
-  },
-  {
    "host": "shop.peterrogers-photo.co.uk",
    "sites": [
     "compareempire"
@@ -102,7 +102,7 @@
    "score": 18,
    "verdict": "ok",
    "signals": [
-    "domain 137 days old",
+    "domain 144 days old",
     "contact only via WhatsApp or Telegram"
    ]
   },
@@ -120,7 +120,7 @@
    "score": 18,
    "verdict": "ok",
    "signals": [
-    "domain 350 days old",
+    "domain 357 days old",
     "contact only via WhatsApp or Telegram"
    ]
   },
@@ -138,7 +138,7 @@
    "score": 18,
    "verdict": "ok",
    "signals": [
-    "domain 244 days old",
+    "domain 251 days old",
     "contact only via WhatsApp or Telegram"
    ]
   },
@@ -157,17 +157,6 @@
    "host": "bandegames.com",
    "sites": [
     "mtgcompare"
-   ],
-   "score": 15,
-   "verdict": "ok",
-   "signals": [
-    "asks for crypto, Zelle, gift-card or bank-transfer payment"
-   ]
-  },
-  {
-   "host": "bydash.com",
-   "sites": [
-    "compareempire"
    ],
    "score": 15,
    "verdict": "ok",
@@ -256,6 +245,18 @@
    ]
   },
   {
+   "host": "dragoneyegaming.net",
+   "sites": [
+    "gundamcompare",
+    "cyberpunkcompare"
+   ],
+   "score": 15,
+   "verdict": "ok",
+   "signals": [
+    "no contact or policy links"
+   ]
+  },
+  {
    "host": "finanime.fi",
    "sites": [
     "figurecompare"
@@ -287,6 +288,17 @@
    "host": "goldcoasthifi.com.au",
    "sites": [
     "compareempire"
+   ],
+   "score": 15,
+   "verdict": "ok",
+   "signals": [
+    "asks for crypto, Zelle, gift-card or bank-transfer payment"
+   ]
+  },
+  {
+   "host": "hlj.com",
+   "sites": [
+    "figurecompare"
    ],
    "score": 15,
    "verdict": "ok",
@@ -356,23 +368,6 @@
    ]
   },
   {
-   "host": "larrysgamestore.com",
-   "sites": [
-    "riftcompare",
-    "mtgcompare",
-    "dexcompare",
-    "lorcanacompare",
-    "ygocompare",
-    "wargamecompare",
-    "tcgprices"
-   ],
-   "score": 15,
-   "verdict": "ok",
-   "signals": [
-    "asks for crypto, Zelle, gift-card or bank-transfer payment"
-   ]
-  },
-  {
    "host": "lowes.com",
    "sites": [
     "compareempire"
@@ -419,8 +414,7 @@
     "mtgcompare",
     "dexcompare",
     "ygocompare",
-    "bandaicompare",
-    "tcgprices"
+    "bandaicompare"
    ],
    "score": 15,
    "verdict": "ok",
@@ -494,6 +488,29 @@
    ]
   },
   {
+   "host": "superiorsportsinvestments.com",
+   "sites": [
+    "waxcompare"
+   ],
+   "score": 15,
+   "verdict": "ok",
+   "signals": [
+    "asks for crypto, Zelle, gift-card or bank-transfer payment"
+   ]
+  },
+  {
+   "host": "swagykarp.fi",
+   "sites": [
+    "dexcompare",
+    "tcgprices"
+   ],
+   "score": 15,
+   "verdict": "ok",
+   "signals": [
+    "no contact or policy links"
+   ]
+  },
+  {
    "host": "thevacuumshop.com.au",
    "sites": [
     "compareempire"
@@ -559,14 +576,26 @@
    ]
   },
   {
-   "host": "walmart.ca",
+   "host": "wayfair.com",
    "sites": [
     "compareempire"
    ],
    "score": 15,
    "verdict": "ok",
    "signals": [
-    "no contact or policy links"
+    "asks for crypto, Zelle, gift-card or bank-transfer payment"
+   ]
+  },
+  {
+   "host": "wnygaming.com",
+   "sites": [
+    "lorcanacompare",
+    "ygocompare"
+   ],
+   "score": 15,
+   "verdict": "ok",
+   "signals": [
+    "asks for crypto, Zelle, gift-card or bank-transfer payment"
    ]
   },
   {
@@ -582,7 +611,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 168 days old"
+    "domain 175 days old"
    ]
   },
   {
@@ -597,7 +626,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 236 days old"
+    "domain 243 days old"
    ]
   },
   {
@@ -608,7 +637,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 185 days old"
+    "domain 192 days old"
    ]
   },
   {
@@ -621,20 +650,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 130 days old"
-   ]
-  },
-  {
-   "host": "boostrclub.com",
-   "sites": [
-    "dexcompare",
-    "gundamcompare",
-    "ygocompare"
-   ],
-   "score": 10,
-   "verdict": "ok",
-   "signals": [
-    "domain 310 days old"
+    "domain 138 days old"
    ]
   },
   {
@@ -647,7 +663,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 304 days old"
+    "domain 311 days old"
    ]
   },
   {
@@ -661,7 +677,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 233 days old"
+    "domain 240 days old"
    ]
   },
   {
@@ -674,7 +690,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 245 days old"
+    "domain 252 days old"
    ]
   },
   {
@@ -685,7 +701,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 299 days old"
+    "domain 306 days old"
    ]
   },
   {
@@ -693,13 +709,12 @@
    "sites": [
     "ygocompare",
     "bandaicompare",
-    "wargamecompare",
-    "tcgprices"
+    "wargamecompare"
    ],
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 352 days old"
+    "domain 359 days old"
    ]
   },
   {
@@ -710,7 +725,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 304 days old"
+    "domain 311 days old"
    ]
   },
   {
@@ -722,7 +737,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 257 days old"
+    "domain 264 days old"
    ]
   },
   {
@@ -734,7 +749,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 188 days old"
+    "domain 195 days old"
    ]
   },
   {
@@ -746,7 +761,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 144 days old"
+    "domain 151 days old"
    ]
   },
   {
@@ -760,7 +775,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 174 days old"
+    "domain 181 days old"
    ]
   },
   {
@@ -772,7 +787,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 180 days old"
+    "domain 187 days old"
    ]
   },
   {
@@ -783,7 +798,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 257 days old"
+    "domain 264 days old"
    ]
   },
   {
@@ -794,7 +809,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 91 days old"
+    "domain 98 days old"
    ]
   },
   {
@@ -806,7 +821,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 145 days old"
+    "domain 152 days old"
    ]
   },
   {
@@ -820,7 +835,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 346 days old"
+    "domain 353 days old"
    ]
   },
   {
@@ -831,21 +846,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 270 days old"
-   ]
-  },
-  {
-   "host": "lemantcg.fr",
-   "sites": [
-    "mtgcompare",
-    "lorcanacompare",
-    "ygocompare",
-    "tcgprices"
-   ],
-   "score": 10,
-   "verdict": "ok",
-   "signals": [
-    "domain 364 days old"
+    "domain 277 days old"
    ]
   },
   {
@@ -857,7 +858,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 258 days old"
+    "domain 265 days old"
    ]
   },
   {
@@ -869,7 +870,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 306 days old"
+    "domain 313 days old"
    ]
   },
   {
@@ -887,7 +888,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 243 days old"
+    "domain 250 days old"
    ]
   },
   {
@@ -901,7 +902,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 178 days old"
+    "domain 185 days old"
    ]
   },
   {
@@ -915,7 +916,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 285 days old"
+    "domain 292 days old"
    ]
   },
   {
@@ -931,7 +932,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 352 days old"
+    "domain 359 days old"
    ]
   },
   {
@@ -949,7 +950,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 325 days old"
+    "domain 332 days old"
    ]
   },
   {
@@ -967,7 +968,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 290 days old"
+    "domain 297 days old"
    ]
   },
   {
@@ -984,7 +985,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 299 days old"
+    "domain 306 days old"
    ]
   },
   {
@@ -995,7 +996,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 292 days old"
+    "domain 299 days old"
    ]
   },
   {
@@ -1006,7 +1007,19 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 175 days old"
+    "domain 182 days old"
+   ]
+  },
+  {
+   "host": "piratecards.shop",
+   "sites": [
+    "opcompare",
+    "tcgprices"
+   ],
+   "score": 10,
+   "verdict": "ok",
+   "signals": [
+    "domain 200 days old"
    ]
   },
   {
@@ -1018,7 +1031,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 333 days old"
+    "domain 340 days old"
    ]
   },
   {
@@ -1029,7 +1042,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 112 days old"
+    "domain 119 days old"
    ]
   },
   {
@@ -1046,18 +1059,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 269 days old"
-   ]
-  },
-  {
-   "host": "qollectorau.com",
-   "sites": [
-    "tcgprices"
-   ],
-   "score": 10,
-   "verdict": "ok",
-   "signals": [
-    "domain 284 days old"
+    "domain 276 days old"
    ]
   },
   {
@@ -1072,7 +1074,18 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 189 days old"
+    "domain 196 days old"
+   ]
+  },
+  {
+   "host": "raretcg.co.uk",
+   "sites": [
+    "tcgprices"
+   ],
+   "score": 10,
+   "verdict": "ok",
+   "signals": [
+    "domain 215 days old"
    ]
   },
   {
@@ -1084,7 +1097,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 200 days old"
+    "domain 207 days old"
    ]
   },
   {
@@ -1097,18 +1110,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 345 days old"
-   ]
-  },
-  {
-   "host": "raretcg.co.uk",
-   "sites": [
-    "tcgprices"
-   ],
-   "score": 10,
-   "verdict": "ok",
-   "signals": [
-    "domain 208 days old"
+    "domain 352 days old"
    ]
   },
   {
@@ -1121,7 +1123,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 350 days old"
+    "domain 357 days old"
    ]
   },
   {
@@ -1135,7 +1137,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 313 days old"
+    "domain 320 days old"
    ]
   },
   {
@@ -1152,7 +1154,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 219 days old"
+    "domain 226 days old"
    ]
   },
   {
@@ -1168,7 +1170,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 209 days old"
+    "domain 216 days old"
    ]
   },
   {
@@ -1184,7 +1186,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 235 days old"
+    "domain 242 days old"
    ]
   },
   {
@@ -1196,7 +1198,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 150 days old"
+    "domain 157 days old"
    ]
   },
   {
@@ -1208,7 +1210,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 184 days old"
+    "domain 191 days old"
    ]
   },
   {
@@ -1219,7 +1221,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 194 days old"
+    "domain 201 days old"
    ]
   },
   {
@@ -1230,7 +1232,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 353 days old"
+    "domain 360 days old"
    ]
   },
   {
@@ -1242,7 +1244,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 229 days old"
+    "domain 236 days old"
    ]
   },
   {
@@ -1253,7 +1255,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 319 days old"
+    "domain 326 days old"
    ]
   },
   {
@@ -1266,7 +1268,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 222 days old"
+    "domain 229 days old"
    ]
   },
   {
@@ -1279,7 +1281,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 348 days old"
+    "domain 355 days old"
    ]
   },
   {
@@ -1294,18 +1296,18 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 264 days old"
+    "domain 271 days old"
    ]
   },
   {
-   "host": "treasurevaultau.com",
+   "host": "truetoys.co.uk",
    "sites": [
-    "dexcompare"
+    "compareempire"
    ],
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 329 days old"
+    "domain 292 days old"
    ]
   },
   {
@@ -1322,18 +1324,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 249 days old"
-   ]
-  },
-  {
-   "host": "truetoys.co.uk",
-   "sites": [
-    "compareempire"
-   ],
-   "score": 10,
-   "verdict": "ok",
-   "signals": [
-    "domain 285 days old"
+    "domain 256 days old"
    ]
   },
   {
@@ -1344,7 +1335,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 285 days old"
+    "domain 292 days old"
    ]
   },
   {
@@ -1355,7 +1346,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 207 days old"
+    "domain 214 days old"
    ]
   },
   {
@@ -1368,7 +1359,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 248 days old"
+    "domain 255 days old"
    ]
   },
   {
@@ -1382,7 +1373,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 130 days old"
+    "domain 137 days old"
    ]
   },
   {
@@ -1395,7 +1386,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 309 days old"
+    "domain 316 days old"
    ]
   },
   {
@@ -1412,30 +1403,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 235 days old"
-   ]
-  },
-  {
-   "host": "withmuu-us.com",
-   "sites": [
-    "kaeyoung"
-   ],
-   "score": 10,
-   "verdict": "ok",
-   "signals": [
-    "domain 332 days old"
-   ]
-  },
-  {
-   "host": "wyattswarehouse.com",
-   "sites": [
-    "mtgcompare",
-    "dexcompare"
-   ],
-   "score": 10,
-   "verdict": "ok",
-   "signals": [
-    "domain 362 days old"
+    "domain 242 days old"
    ]
   },
   {
@@ -1448,7 +1416,18 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 264 days old"
+    "domain 271 days old"
+   ]
+  },
+  {
+   "host": "withmuu-us.com",
+   "sites": [
+    "kaeyoung"
+   ],
+   "score": 10,
+   "verdict": "ok",
+   "signals": [
+    "domain 339 days old"
    ]
   },
   {
@@ -1462,7 +1441,7 @@
    "score": 10,
    "verdict": "ok",
    "signals": [
-    "domain 228 days old"
+    "domain 235 days old"
    ]
   },
   {
@@ -1483,13 +1462,9 @@
    ]
   },
   {
-   "host": "1uprm.com",
+   "host": "amp3.co.uk",
    "sites": [
-    "opcompare",
-    "gundamcompare",
-    "lorcanacompare",
-    "ygocompare",
-    "bandaicompare"
+    "compareempire"
    ],
    "score": 8,
    "verdict": "ok",
@@ -1520,9 +1495,13 @@
    ]
   },
   {
-   "host": "amp3.co.uk",
+   "host": "1uprm.com",
    "sites": [
-    "compareempire"
+    "opcompare",
+    "gundamcompare",
+    "lorcanacompare",
+    "ygocompare",
+    "bandaicompare"
    ],
    "score": 8,
    "verdict": "ok",
@@ -1537,17 +1516,6 @@
     "gundamcompare",
     "ygocompare",
     "tcgprices"
-   ],
-   "score": 8,
-   "verdict": "ok",
-   "signals": [
-    "contact only via WhatsApp or Telegram"
-   ]
-  },
-  {
-   "host": "assemblycoffee.co.uk",
-   "sites": [
-    "compareempire"
    ],
    "score": 8,
    "verdict": "ok",
@@ -1685,17 +1653,6 @@
    ]
   },
   {
-   "host": "chriscoffee.com",
-   "sites": [
-    "compareempire"
-   ],
-   "score": 8,
-   "verdict": "ok",
-   "signals": [
-    "contact only via WhatsApp or Telegram"
-   ]
-  },
-  {
    "host": "daimonjitcg.com",
    "sites": [
     "mtgcompare",
@@ -1741,6 +1698,19 @@
    "host": "dronesdirect.com.au",
    "sites": [
     "compareempire"
+   ],
+   "score": 8,
+   "verdict": "ok",
+   "signals": [
+    "contact only via WhatsApp or Telegram"
+   ]
+  },
+  {
+   "host": "dxcollection.com.sg",
+   "sites": [
+    "mtgcompare",
+    "dexcompare",
+    "tcgprices"
    ],
    "score": 8,
    "verdict": "ok",
@@ -1850,24 +1820,6 @@
    ]
   },
   {
-   "host": "ikigaicomicstienda.com",
-   "sites": [
-    "riftcompare",
-    "mtgcompare",
-    "dexcompare",
-    "lorcanacompare",
-    "ygocompare",
-    "cyberpunkcompare",
-    "bandaicompare",
-    "tcgprices"
-   ],
-   "score": 8,
-   "verdict": "ok",
-   "signals": [
-    "contact only via WhatsApp or Telegram"
-   ]
-  },
-  {
    "host": "impactleaguetcg.co.uk",
    "sites": [
     "riftcompare",
@@ -1904,11 +1856,10 @@
    ]
   },
   {
-   "host": "kaiofcards.com",
+   "host": "kaibacards.at",
    "sites": [
-    "opcompare",
     "gundamcompare",
-    "lorcanacompare",
+    "ygocompare",
     "bandaicompare",
     "tcgprices"
    ],
@@ -1919,10 +1870,11 @@
    ]
   },
   {
-   "host": "kaibacards.at",
+   "host": "kaiofcards.com",
    "sites": [
+    "opcompare",
     "gundamcompare",
-    "ygocompare",
+    "lorcanacompare",
     "bandaicompare",
     "tcgprices"
    ],
@@ -1947,12 +1899,9 @@
    ]
   },
   {
-   "host": "keyitemscollect.com",
+   "host": "kenkyohobby.com",
    "sites": [
-    "opcompare",
     "dexcompare",
-    "ygocompare",
-    "figurecompare",
     "tcgprices"
    ],
    "score": 8,
@@ -1962,9 +1911,12 @@
    ]
   },
   {
-   "host": "kenkyohobby.com",
+   "host": "keyitemscollect.com",
    "sites": [
+    "opcompare",
     "dexcompare",
+    "ygocompare",
+    "figurecompare",
     "tcgprices"
    ],
    "score": 8,
@@ -2090,6 +2042,17 @@
    ]
   },
   {
+   "host": "mightytoys.com.au",
+   "sites": [
+    "opcompare"
+   ],
+   "score": 8,
+   "verdict": "ok",
+   "signals": [
+    "contact only via WhatsApp or Telegram"
+   ]
+  },
+  {
    "host": "mikiscardshop.at",
    "sites": [
     "mtgcompare",
@@ -2105,9 +2068,11 @@
    ]
   },
   {
-   "host": "mightytoys.com.au",
+   "host": "mistcards.nl",
    "sites": [
-    "opcompare"
+    "opcompare",
+    "dexcompare",
+    "tcgprices"
    ],
    "score": 8,
    "verdict": "ok",
@@ -2126,19 +2091,6 @@
     "ygocompare",
     "cyberpunkcompare",
     "bandaicompare",
-    "tcgprices"
-   ],
-   "score": 8,
-   "verdict": "ok",
-   "signals": [
-    "contact only via WhatsApp or Telegram"
-   ]
-  },
-  {
-   "host": "mistcards.nl",
-   "sites": [
-    "opcompare",
-    "dexcompare",
     "tcgprices"
    ],
    "score": 8,
@@ -2277,6 +2229,21 @@
    ]
   },
   {
+   "host": "pokefamily.nl",
+   "sites": [
+    "opcompare",
+    "dexcompare",
+    "bandaicompare",
+    "tcgprices",
+    "waxcompare"
+   ],
+   "score": 8,
+   "verdict": "ok",
+   "signals": [
+    "contact only via WhatsApp or Telegram"
+   ]
+  },
+  {
    "host": "pokestock.com",
    "sites": [
     "dexcompare",
@@ -2294,8 +2261,7 @@
     "opcompare",
     "lorcanacompare",
     "ygocompare",
-    "bandaicompare",
-    "tcgprices"
+    "bandaicompare"
    ],
    "score": 8,
    "verdict": "ok",
@@ -2377,12 +2343,9 @@
    ]
   },
   {
-   "host": "secretwonderscollectibles.be",
+   "host": "sg.narwal.com",
    "sites": [
-    "dexcompare",
-    "ygocompare",
-    "bandaicompare",
-    "tcgprices"
+    "compareempire"
    ],
    "score": 8,
    "verdict": "ok",
@@ -2391,9 +2354,12 @@
    ]
   },
   {
-   "host": "sg.narwal.com",
+   "host": "secretwonderscollectibles.be",
    "sites": [
-    "compareempire"
+    "dexcompare",
+    "ygocompare",
+    "bandaicompare",
+    "tcgprices"
    ],
    "score": 8,
    "verdict": "ok",
@@ -2609,9 +2575,10 @@
    ]
   },
   {
-   "host": "tozostore.com",
+   "host": "toyspace.com.sg",
    "sites": [
-    "compareempire"
+    "dexcompare",
+    "tcgprices"
    ],
    "score": 8,
    "verdict": "ok",
@@ -2620,10 +2587,9 @@
    ]
   },
   {
-   "host": "toyspace.com.sg",
+   "host": "tozostore.com",
    "sites": [
-    "dexcompare",
-    "tcgprices"
+    "compareempire"
    ],
    "score": 8,
    "verdict": "ok",
