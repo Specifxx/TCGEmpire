@@ -381,6 +381,12 @@ export default async function StorePage({ params }: { params: { slug: string } }
         <pre className="mt-3 overflow-x-auto rounded-lg border border-ink-800 bg-ink-950 p-3 text-xs leading-relaxed text-slate-300">
           <code>{storeBadgeHtml(store)}</code>
         </pre>
+        {/* The paid half of the same reader (2026-12-28): a shop owner on their own page was never told the Spotlight exists. */}
+        <p className="mt-4 border-t border-ink-800 pt-4 text-sm text-slate-400">
+          Want more of these shoppers? The Store spotlight puts {store.name} and a line of your own under the price table, marked as an ad,
+          on the products you have in stock, for shoppers in your market. New stores get their first four weeks free.{" "}
+          <Link href="/advertise#store-spotlight" className="font-semibold text-brand-400 hover:underline">See how it works</Link>
+        </p>
       </section>
 
       {siblings.length > 0 && (
