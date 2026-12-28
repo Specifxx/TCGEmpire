@@ -79,10 +79,12 @@ test("Instagram: only post or reel links (a story can't be checked), and handles
   assert.equal(igHandle(""), null);
 });
 
-test("the home banner is on every region home, and the phone order no longer pushes it down", () => {
-  assert.match(readFileSync("src/components/home/RegionHome.tsx", "utf8"), /<GiveawayHomeBanner \/>/);
-  assert.match(readFileSync("src/app/page.tsx", "utf8"), /<GiveawayHomeBanner \/>/);
-  assert.doesNotMatch(readFileSync("src/app/globals.css", "utf8"), /\.home-flow > \.home-give\s*\{\s*order/);
+test("the giveaway is one small sign in the hero of every home, never a band again (owner, 2026-12-28)", () => {
+  assert.match(readFileSync("src/components/home/CinematicHero.tsx", "utf8"), /<GiveawaySign \/>/);
+  for (const f of ["src/components/home/RegionHome.tsx", "src/app/page.tsx"]) assert.match(readFileSync(f, "utf8"), /<CinematicHero/);
+  const sign = readFileSync("src/components/giveaway/GiveawaySign.tsx", "utf8");
+  assert.match(sign, /"\/giveaway#winners" : "\/giveaway"/);
+  assert.match(sign, /WINNER_WINDOW_MS/);
 });
 
 test("winners are named only once they claim and say yes", () => {

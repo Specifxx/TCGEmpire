@@ -23,18 +23,18 @@ test("the in-page ad block (2026-11-13) renders once per home, from HomeSections
   // Owner, 2026-11-13: the eBay and TCGplayer strips under the hero became ONE horizontal block between sections.
   for (const f of ["src/app/page.tsx", "src/components/home/RegionHome.tsx"]) {
     const src = code(f);
-    assert.doesNotMatch(src.replace(/<InlineAds pageType="homepage" at="top"[^>]*\/>/, ""), /<(EbayPicks|TcgplayerPicks|InlineAds)\b/, `${f}: HomeSections draws it, once (the phone top strip above the hero aside)`);
+    assert.doesNotMatch(src, /<(EbayPicks|TcgplayerPicks|InlineAds)\b/, `${f}: HomeSections draws it, once`);
     assert.doesNotMatch(src, /<TodaysTopDeals/, `${f}: HomeSections draws Top Deals once, under the chase cards (owner, 2026-11-16)`);
     assert.doesNotMatch(src, /showEbayPicks=\{false\}/, `${f}: HomeSections must render the block`);
   }
   const sections = code("src/components/home/HomeSections.tsx");
   assert.match(sections, /showEbayPicks = true,/);
   // 2026-11-19 (core-update quality pass): the position test ended; the pair follows the deals for every visitor, below the content.
-  // 2026-12-10 (owner: phone ads "should appear without having to scroll"): a compact phone-only strip under the hero, the block below for wider screens.
+  // 2026-12-28 (owner): the first screen's ads are the hero's own strip and the pair under it (tests/home-ads.test.ts).
   assert.equal(sections.match(/<InlineAds\b/g)?.length, 1);
   for (const f of ["src/app/page.tsx", "src/components/home/RegionHome.tsx"]) {
     const src = read(f);
-    assert.ok(src.indexOf('<InlineAds pageType="homepage" at="top"') > -1 && src.indexOf('<InlineAds pageType="homepage" at="top"') < src.indexOf("<CinematicHero"), `${f}: the phone strip sits above the hero`);
+    assert.ok(src.indexOf("<BrowseAds") > src.indexOf("<CinematicHero"), `${f}: TCGplayer and eBay right under the hero`);
   }
   assert.match(sections, /\{showEbayPicks && <InlineAds pageType="homepage" arm="low" at="bottom" home=\{adPair\} \/>\}/);
   assert.ok(sections.indexOf('arm="low" at="bottom"') > sections.indexOf("<TodaysTopDeals"), "the wide block follows the deals");

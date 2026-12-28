@@ -1,4 +1,3 @@
-import { GiveawayHomeBanner } from "@/components/giveaway/GiveawayHomeBanner";
 import Link from "next/link";
 import { getPopularCards } from "@/lib/cheapest-cards";
 import { getHomeStats } from "@/lib/home-stats";
@@ -9,7 +8,7 @@ import { COUNTRIES, COUNTRY_LIST, type Country } from "@/lib/country";
 import { COUNTRY_GUIDE_SLUGS } from "@/lib/seo";
 import { comparePricesPath, type CompareRegion } from "@/lib/compare-prices";
 import { ebayLabel } from "@/lib/affiliate";
-import { InlineAds } from "@/components/InlineAds";
+import { BrowseAds } from "@/components/HomeAds";
 import { CinematicHero } from "./CinematicHero";
 import { FlagshipSisters } from "./FlagshipSisters";
 import { HomeBoxShelf } from "./HomeBoxShelf";
@@ -98,9 +97,6 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
 
   return (
     <div className="home-flow flex flex-col gap-10">
-      {/* Phones only: the compact TCGplayer strip at the very top, above the hero (owner, 2026-12-10: "the ad position on mobile phone
-          is still at the very bottom. It needs to be at the top"). Under the hero it sat behind the giveaway card and the bottom menu. */}
-      <InlineAds pageType="homepage" at="top" className="container-app -mb-6 mt-3 w-full" />
       <CinematicHero
         totalCards={totalCards}
         statsByCountry={statsByCountry}
@@ -110,17 +106,16 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
         region={{ code: region, adjective: info.adjective }}
         answer={await getHomeBoxLine(region)}
       />
+      {/* TCGplayer and eBay right under the hero (owner, 2026-12-28; components/HomeAds.tsx). The phone's ad strip is in the hero itself. */}
+      <BrowseAds />
+
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/home/FlagshipSisters.tsx). */}
-      <FlagshipSisters className="-mt-6 max-md:hidden" />
+      <FlagshipSisters className="-mt-4 max-md:hidden" />
 
       {/* Cases and booster boxes where the popular cards were, the cards pushed down below them (owner, 2026-12-18, on /au: "I need
           boxes and cases to show up here instead pls - and shift the cards down"). The region homes never had the shelf before.
           This region's own shelf and currency. */}
       <HomeBoxShelf shelves={homeShelves} market={region} />
-
-      {/* The giveaway, after the first product row as on "/" (owner, 2026-12-15): Australian, UK, Canadian, EU and Singapore visitors land on
-          their region's home, which never had it, so the owner could not see it on his phone or computer. */}
-      <GiveawayHomeBanner />
 
       <HomePremiumBand trialDays={PREMIUM_TRIAL_DAYS} trialFeeCents={PREMIUM_TRIAL_FEE_CENTS} />
 

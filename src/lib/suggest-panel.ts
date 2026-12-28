@@ -1,10 +1,15 @@
 // SUGGESTED FOR YOU (owner, 2026-12-27: "maybe the pop-up ads are actually a good thing. It's just that … we probably shouldn't put a
 // timer on that, and we should make it more friendly, like … suggested products for you … something that like people can minimize off
-// to the side on like a mobile phone or like on PC as well"). The same file on RiftCompare, DexCompare, MTG Compare and TCG Prices;
-// the panel itself is components/SuggestPanel.tsx (shared too), each site's tiles are its own components/SuggestedForYou.tsx.
+// to the side on like a mobile phone or like on PC as well"; 2026-12-28: "let's bring back the pop-up ads for non-premium users … some
+// eBay pop-up ads and some TCG Player pop-up ads … they should be lighter … also look much nicer"). The same file on RiftCompare,
+// DexCompare, MTG Compare and TCG Prices; the panel is components/SuggestPanel.tsx (shared too), each site's tiles are its own
+// components/SuggestedForYou.tsx.
 //
+//   • Who: every visitor who is not a Premium member, in every market. Test sg1 (half saw nothing) was closed by the owner on
+//     2026-12-28, before its first day: there is no coin and no control any more. The `suggest` events below still count its use.
 //   • What: a small card of products picked for this visitor (the sets and kinds of product they opened here, then what is popular;
 //     never the product whose page they are on, so it adds a choice instead of taking a click off that page's own price list).
+//     TCGplayer (always US$) and eBay (the visitor's own eBay) take turns, never the same product twice (mixStores). Never Amazon.
 //   • When: it opens itself ONCE a visit, from the visit's SECOND page. Never on the landing page, never while typing, never over
 //     another dialog or prompt, never for Premium, never on the pages in deals-bubble.ts NEVER. If another prompt already had the
 //     visit (lib/prompt-slot.ts) it starts minimised.
@@ -15,35 +20,17 @@
 //     and later visits until they open it. On a phone, scrolling a screen past it minimises it too. ✕ removes it for the visit,
 //     "Don't show again" for good.
 //   • Drawn in the browser only: no server HTML, no layout shift, nothing a crawler sees. Labelled Ad, every link rel sponsored.
-//     US visitors see TCGplayer, everybody else their own eBay (TCGplayer's sellers are in the US). Never Amazon.
 //
-// Test sg1, against nothing: "hold" (the control) or "suggest", 50/50, a coin per device (sg1p under 768px, sg1d from 768px).
-// Exposure: the visit's 2nd page on an allowed path, both arms. Judged on the whole visit: estimated earnings and buy clicks per
-// visitor, never the panel's own clicks (the old pop-ups earned well themselves while the price rows lost as much). Sequential.
-// `?sfy=1` on any page shows it in that tab before or outside the test, uncounted (for checking).
-// Pure apart from the small storage helpers.
-
-export const SG1 = {
-  phone: "sg1p",
-  desk: "sg1d",
-  arms: ["hold", "suggest"] as const,
-  start: "2026-12-29T00:00:00Z",
-  end: "2027-01-12T00:00:00Z",
-};
-export type Sg1Arm = (typeof SG1.arms)[number];
-
-export function sg1Live(now: number): boolean {
-  return now >= Date.parse(SG1.start) && now < Date.parse(SG1.end);
-}
+// `?sfy=1` on any page shows it in that tab (for checking). Pure apart from the small storage helpers.
 
 export const SUGGEST = {
   /** On every event, so a later change of settings reads apart. */
-  VERSION: "s1",
+  VERSION: "s2",
   /** The visit's page it may first show on (1 = landing). */
   FROM_VIEW: 2,
   /** Wait after a page draws before it comes in. */
   APPEAR_MS: 1500,
-  MAX: 8,
+  MAX: 10,
   /** Fewer products than this and nothing shows. */
   MIN: 3,
   PHONE_MAX_W: 767,
@@ -53,9 +40,30 @@ export const SUGGEST = {
   CLEAR_BELOW: 240,
 } as const;
 
-/** The sg1 test id for a window `w` px wide. Pure. */
-export function sg1Id(w: number): string {
-  return w > SUGGEST.PHONE_MAX_W ? SG1.desk : SG1.phone;
+export type SuggestStore = "tcgplayer" | "ebay";
+
+/**
+ * One list from both shops, taking turns from the start (TCGplayer first), each shop's own order kept, no product twice; when one
+ * runs out the other goes on. Pure.
+ */
+export function mixStores<T extends { key: string }>(tcg: readonly T[], ebay: readonly T[]): (T & { store: SuggestStore })[] {
+  const out: (T & { store: SuggestStore })[] = [];
+  const taken = new Set<string>();
+  const left = { tcgplayer: [...tcg], ebay: [...ebay] };
+  const next = (store: SuggestStore): boolean => {
+    let t = left[store].shift();
+    while (t && taken.has(t.key)) t = left[store].shift();
+    if (!t) return false;
+    taken.add(t.key);
+    out.push({ ...t, store });
+    return true;
+  };
+  for (let more = true; more; ) {
+    const a = next("tcgplayer");
+    const b = next("ebay");
+    more = a || b;
+  }
+  return out;
 }
 
 export type SuggestMode = "off" | "tab" | "card";

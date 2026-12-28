@@ -8,9 +8,9 @@ import { heroCards } from "@/lib/hero-cards";
 import { cardThumbProps } from "@/lib/card-image-url";
 
 /**
- * The hero's hand of cards (owner, 2026-12-25: "one massive screen … much better scroll animations"): today's most wanted cards, real art,
- * fanned in 3D under the headline, each a link to its price page with the visitor's own cheapest price on it. The hand opens as the page
- * scrolls. All of the motion is CSS (globals.css, `show:start`); this is a client component only for the price's market.
+ * The hero's five real cards (owner, 2026-12-28: "cards are falling down and shifting and blurring in and out"): today's most wanted, real
+ * art, fallen into place across the whole screen, each a link to its price page with the visitor's own cheapest price on it. All of the
+ * motion is CSS (globals.css, `show:start`); this is a client component only for the price's market.
  */
 export function HeroCards({ cards }: { cards: CardTileData[] }) {
   const { price, fmt } = useCountry();

@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { SG1, SUGGEST, addSeen, sg1Id, sg1Live, slugsOf, startMode, suggestOrder, withoutThisPage } from "../src/lib/suggest-panel";
+import { SUGGEST, addSeen, mixStores, slugsOf, startMode, suggestOrder, withoutThisPage } from "../src/lib/suggest-panel";
 
 const src = (f: string) => readFileSync(f, "utf8");
 
@@ -35,13 +35,23 @@ test("slugs are read from product, card and set pages only", () => {
   assert.equal(addSeen(Array.from({ length: 12 }, (_, i) => `s${i}`), "/sets/new-set").length, 12);
 });
 
-test("sg1: phones and desktops apart, 14 days", () => {
-  assert.equal(sg1Id(390), "sg1p");
-  assert.equal(sg1Id(1440), "sg1d");
-  assert.equal(Date.parse(SG1.end) - Date.parse(SG1.start), 14 * 864e5);
-  assert.equal(sg1Live(Date.parse(SG1.start) - 1), false);
-  assert.equal(sg1Live(Date.parse(SG1.start)), true);
+test("TCGplayer and eBay take turns, no product twice, and one shop alone still fills the panel", () => {
+  const t = ["a", "b", "c"].map((key) => ({ key }));
+  const e = ["a", "d", "b", "e"].map((key) => ({ key }));
+  assert.deepEqual(mixStores(t, e).map((x) => `${x.store[0]}:${x.key}`), ["t:a", "e:d", "t:b", "e:e", "t:c"]);
+  assert.deepEqual(mixStores([], t).map((x) => x.store), ["ebay", "ebay", "ebay"]);
+  assert.deepEqual(mixStores(t, []).length, 3);
+});
+
+test("no coin and no control since 2026-12-28: every visitor who isn't Premium, from the 2nd page, both shops in every market", () => {
   assert.equal(SUGGEST.FROM_VIEW, 2);
+  for (const f of ["src/lib/suggest-panel.ts", "src/components/SuggestPanel.tsx", "src/components/SuggestedForYou.tsx", "src/components/OutboundLink.tsx"]) {
+    assert.doesNotMatch(src(f), /sg1(?:Arm|Live|Click|p-arm)|SG1/, f);
+  }
+  const site = src("src/components/SuggestedForYou.tsx");
+  assert.match(site, /mixStores\(tcg\.items, ebay\)/);
+  assert.match(site, /"tcg_suggest"/);
+  assert.match(site, /adPriceUsd\(p\.priceCents\)/, "TCGplayer is always US$");
 });
 
 test("never left on a buy button: the card gives way at every width, the tab hides (ExCo, 2026-12-28)", () => {
@@ -64,10 +74,6 @@ test("no timer, no lock, no backdrop; Ad label; never Amazon, never Premium, one
   assert.doesNotMatch(site, /amazon/i);
 });
 
-test("sg1 (Rift): half and half, every buy click counted, read per device and per site group", async () => {
-  const { drawSg1 } = await import("../src/lib/sg1");
-  assert.equal(drawSg1(0.1), "hold");
-  assert.equal(drawSg1(0.9), "suggest");
-  assert.match(src("src/components/OutboundLink.tsx"), /sg1Click\(isPaidLink\(href\), isTcgHref\(href\)\)/);
-  for (const id of ["sg1p", "sg1d", "rc-sg1p", "rc-sg1d"]) assert.match(src("src/lib/earnings/experiments.ts"), new RegExp(`id: "${id}"`));
+test("sg1 is closed in the experiment list, on every site group", () => {
+  for (const id of ["sg1p", "sg1d", "rc-sg1p", "rc-sg1d"]) assert.match(src("src/lib/earnings/experiments.ts"), new RegExp(`id: "${id}".*to: "2026-12-28"`));
 });

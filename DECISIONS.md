@@ -30942,3 +30942,27 @@ place of, the gradients, medals and graphics of 25 Dec. The same change on every
 - **Dashboard:** a plain heading, and the tools as a list of names.
 - **Older gold pieces** went too: the gold Premium buttons and boxes in the dialog, the tools and the limits are plain now.
 - Plans, prices, what each plan includes, checkout, and every address are unchanged. `tests/premium-quiet.test.ts` keeps the look.
+
+## 2026-12-28 · Ads right under the hero, falling cards, a small giveaway sign, and "Suggested for you" for everyone (owner)
+
+"let's also move the ad positions to the very, very top ... browse on eBay, browse on TCG Player ... like right under the hero", "maybe we can
+have some ads in the hero somewhere that actually look really really cool". Of the hero: "I don't really like the scroll animation ... these cards
+and they kind of fan out. I like more of like the falling cards and like the gradients ... blur and unblurred kind of effect. And it should cover
+more of the side of the hero." Of the giveaway: "just like a very small section on the top right of the hero". Of the pop-up: "let's bring back
+the pop-up ads for non-premium users ... some eBay ... and some TCG Player ... They shouldn't be as intrusive."
+
+- **`HomeAds.tsx`, every home page.** `BrowseAds` right under the hero: "Browse Riftbound on TCGplayer" and "Live Riftbound listings on eBay", six
+  real products a side at most. `HomeAdsKit.tsx` and `home-ads.css` draw both places and are the same files on DexCompare and MTG Compare. `HeroAd`
+  inside the hero: one TCGplayer and one eBay display case either side of the headline from 1200px, one slim strip under that. It takes the place of
+  the phone's strip above the hero. TCGplayer in US$; eBay only the listings the import already holds, with the seller's price, never a search dressed
+  as a product. No new eBay call. Browser only, height held. Placements `tcg_hero`, `hero_<market>`, `tcg_browse`, `browse_<market>`; surfaces
+  `home_hero_ad`, `home_browse_ads`. The lower pair on the page stays.
+- **The hero.** Five real cards (still links with prices) fall in blurred across the whole width and sharpen as they settle; seven more hang out of
+  focus around them, big ones close, small ones far. Scrolling lets them fall on, apart and out of focus. Two lights in the site's green and blue
+  breathe. The words, the search and the buttons never move or blur. CSS only, off under reduced motion, eight layers on a phone. It replaces the
+  fan of 25 Dec; a keyframe may now fade a card, but only on its way off the screen.
+- **The giveaway** is a small sign at the hero's top right (a pill above the headline on phones). Same open, winner and none states. The wide band is gone.
+- **"Suggested for you"** ends its half-and-half test (sg1, a day after it began: no result to read) and shows to every visitor who isn't Premium,
+  TCGplayer and eBay taking turns in every market, with larger photos and a cleaner card. Its rules stand: no timer, no backdrop, never on
+  the page a visit starts on, never while typing, never over a buy button, one prompt a visit, no Amazon, nothing in the server's HTML.
+  `tests/home-ads.test.ts`, `tests/show-look.test.ts`, `tests/suggest-panel.test.ts`.

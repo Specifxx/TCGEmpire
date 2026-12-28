@@ -8,14 +8,13 @@ import { getCachedTopDeals, topDealsForGrid, type TopDeals } from "@/lib/top-dea
 import { getRecentlyUpdated, getPriceMovers, type PriceMovers } from "@/lib/price-history";
 import { FEATURE_FLOOR_CENTS, featuredMovers } from "@/lib/featured-floor";
 import { getHomeStats } from "@/lib/home-stats";
-import { InlineAds } from "@/components/InlineAds";
+import { BrowseAds } from "@/components/HomeAds";
 import { BoxingDayBand } from "@/components/BoxingDayBand";
 import { boxingPush } from "@/lib/boxing-push";
 import { CinematicHero } from "@/components/home/CinematicHero";
 import { FlagshipSisters } from "@/components/home/FlagshipSisters";
 import { HomeSections } from "@/components/home/HomeSections";
 import { HomeFeaturedListing } from "@/components/home/HomeFeaturedListing";
-import { GiveawayHomeBanner } from "@/components/giveaway/GiveawayHomeBanner";
 import { UsCheapestRow } from "@/components/UsCheapestRow";
 import { getUsRowPick } from "@/lib/us-row-pick";
 import { HomeBoxShelf } from "@/components/home/HomeBoxShelf";
@@ -351,9 +350,6 @@ export default async function HomePage() {
 
   return (
     <div className="home-flow flex flex-col gap-10">
-      {/* Phones only: the compact TCGplayer strip at the very top, above the hero (owner, 2026-12-10: "the ad position on mobile phone
-          is still at the very bottom. It needs to be at the top"). Under the hero it sat behind the giveaway card and the bottom menu. */}
-      <InlineAds pageType="homepage" at="top" className="container-app -mb-6 mt-3 w-full" />
       {/* Boxing Day at the very top (owner, 2026-12-25: "the Boxing Day stuff, it should go at the top"); its ad tiles stay lower. */}
       {push && (
         <div className="container-app mt-3 w-full">
@@ -369,15 +365,15 @@ export default async function HomePage() {
         freshnessAt={freshnessAt}
         answer={await getHomeBoxLine(country)}
       />
+      {/* TCGplayer and eBay right under the hero (owner, 2026-12-28; components/HomeAds.tsx). The phone's ad strip is in the hero itself. */}
+      <BrowseAds />
+
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/home/FlagshipSisters.tsx). */}
-      <FlagshipSisters className="-mt-6 max-md:hidden" />
+      <FlagshipSisters className="-mt-4 max-md:hidden" />
 
       {/* hb1, the box-first home A/B (owner, 2026-12-17; lib/home-box-boot.ts): booster boxes and cases right under the hero in
           the "box" arm; nothing in the "off" arm. Browser only, its height reserved before the first paint. */}
       <HomeBoxShelf shelves={homeShelves} />
-
-      {/* The giveaway, after the first product row while it is open (owner, 2026-11-22: "we got to feature it on our homepage"). */}
-      <GiveawayHomeBanner />
 
       {/* "Cheapest in the US now" (US buy-row A/B from 3 Dec, lib/us-row.ts): US visitors only, browser only, half of them. */}
       <UsCheapestRow pick={usRowPick} page="home" />
