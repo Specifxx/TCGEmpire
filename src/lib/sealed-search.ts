@@ -45,6 +45,7 @@ export const SEALED_SYNONYMS: Record<string, string> = {
 /** The words a query is made of, folded, shorthand spelled out, stemmed. [] when there is nothing to match. */
 export function sealedSearchTokens(q: string): string[] {
   return fold(q)
+    .replace(/\bbooster displays?(?: box)?\b/g, "booster box") // the trade's word for it; a Champion Deck Display keeps its own
     .split(" ")
     .filter(Boolean)
     .flatMap((w) => (SEALED_SYNONYMS[w] ?? w).split(" "))

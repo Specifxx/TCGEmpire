@@ -356,6 +356,8 @@ export function SearchBar({
       return;
     }
     setLoading(true);
+    let missTimer: ReturnType<typeof setTimeout> | undefined;
+    let left = false;
     const t = setTimeout(async () => {
       abortRef.current?.abort();
       const ctrl = new AbortController();
@@ -387,14 +389,11 @@ export function SearchBar({
         setPopular(Array.isArray(data.popular) ? data.popular : []);
         const nextGuides: { title: string; href: string }[] = Array.isArray(data.guides) ? data.guides : [];
         setGuides(nextGuides);
-        // A free product-gap report: every distinct, debounced-settled query
-        // that came back completely empty. Firing per settled query (not per
-        // keystroke — the 180ms debounce above already collapses a fast typist
-        // down to the strings they actually paused on) keeps this from
-        // flooding GA4 while still catching every real miss, including
-        // transient ones the visitor typed past on the way to a hit.
-        if (nextResults.length === 0 && nextSealed.length === 0) {
-          trackEvent("search_no_results", { query: missWords(q), variant, guides: nextGuides.length });
+        // A free product-gap report: a query that came back completely empty, once its words have stood for 1.5 s (as on
+        // the sister sites). At the 180 ms of the search itself, half-typed words filled the hundred rows Vercel lists
+        // ("orianna pilt", "orianna pilto"...) and hid the searches people meant (2026-12-28).
+        if (!left && nextResults.length === 0 && nextSealed.length === 0) {
+          missTimer = setTimeout(() => trackEvent("search_no_results", { query: missWords(q), variant, guides: nextGuides.length }), 1500);
         }
       } catch {
         /* aborted or failed — ignore */
@@ -402,7 +401,11 @@ export function SearchBar({
         setLoading(false);
       }
     }, 180);
-    return () => clearTimeout(t);
+    return () => {
+      left = true;
+      clearTimeout(t);
+      clearTimeout(missTimer);
+    };
   }, [value, variant]);
 
   // Close on outside click.

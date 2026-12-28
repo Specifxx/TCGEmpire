@@ -153,7 +153,8 @@ export function slowPages(sites: Record<string, SiteSignals>): Finding[] {
 
 /** Searches that found nothing, folded so half-typed words count toward the longer word they became. Pure. */
 export function missedSearches(misses: Counts, min = 3): { q: string; count: number }[] {
-  const rows = Object.entries(misses).filter(([q]) => q.trim().length >= 3).sort((a, b) => b[0].length - a[0].length);
+  // "Others" is Vercel's own row for every value past the first hundred, not a search.
+  const rows = Object.entries(misses).filter(([q]) => q !== "Others" && q.trim().length >= 3).sort((a, b) => b[0].length - a[0].length);
   const kept: { q: string; count: number }[] = [];
   for (const [q, count] of rows) {
     const longer = kept.find((k) => k.q.startsWith(q));

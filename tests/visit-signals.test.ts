@@ -37,7 +37,8 @@ test("searches that may name a person are never sent", () => {
   assert.equal(missWords("0412 345 678"), "");
   assert.equal(missWords("  Play-Booster  BOX! "), "play booster box");
   assert.equal(missWords("op 09 case"), "op 09 case");
-  assert.ok(missWords("x".repeat(90)).length <= 40);
+  assert.ok(missWords("x".repeat(90)).length <= 80);
+  assert.equal(missWords("30th Celebration Ultra-Premium Collection (Day and Night)"), "30th celebration ultra premium collection day and night", "the last words of a long name are kept");
 });
 
 test("a broken record is no record", () => {

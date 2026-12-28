@@ -30840,3 +30840,20 @@ The owner, 27 Dec: "boxing day is now over so the sites should now go back to de
 - **Kept off:** the top banner, the side rails and the eBay strips. Tags are unchanged (`tcg_phone`), so clicks compare by date: before 27 Dec
   against after. No A/B test. The switch for the rails
   moved to `lib/gutter-switch.ts` so both blocks can read it without importing each other.
+
+## 2026-12-28 · The weekly data list has a new home, and the search reads a number or a set beside a name
+
+From the weekly data loop.
+
+- **The list reached nobody.** "What the data says, what we change" and the A/B programme's lines were printed in the Monday email, off since
+  27 Dec. They are now in the growth report (`growth-report.yml`, sent to the business inbox only), read from the stored copies: no Vercel
+  call, and a line says so when a copy is missing or old.
+- **"Others" is not a search.** Vercel puts every value past the first hundred in one row of that name; it topped RiftCompare's failed searches
+  with 181. `missedSearches` drops it. The hundred rows were mostly half-typed words, because the box reported 180 ms after a letter: it now
+  waits until the words have stood for 1.5 s, as the sister sites do. So counts of `search_no_results` before and after this release do not compare.
+- **Failed searches are kept to 80 characters**, not 40: DexCompare's top one had its last words cut off.
+- **What people typed and we did not read** (`lib/search-query.ts`, checked against 23 to 26 Dec's own list): a name with its number
+  ("ahri 303a", "Teemo 307", "RAD 174a", "038 167"), a name with its set ("calm rune unleashed"), "legacy" alone, half-typed "overnum" and "alternate", "psa 10", "foil", the
+  British "Bloodharbour", and "booster display" for a booster box. The number and the set are one more alternative beside the whole phrase
+  (`readPrinting`), so they only add cards; a number no such card has still finds nothing. `/price-guide` reads them the same way, and gained the
+  any-order words `/browse` has had since 12 Nov.

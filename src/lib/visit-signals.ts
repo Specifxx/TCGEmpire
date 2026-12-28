@@ -61,11 +61,12 @@ export function bucket(value: number, edges: readonly number[]): string {
   return `${edges[edges.length - 1]}+`;
 }
 
-/** The words of a search that found nothing, safe to count: letters and digits only, 40 characters. "" when the visitor may have
+/** The words of a search that found nothing, safe to count: letters and digits only, 80 characters (at 40 the word that
+ *  made a long name fail was cut off). "" when the visitor may have
  *  typed something about a person (an email address, a phone or order number), which is never sent. */
 export function missWords(q: string): string {
   if (/@/.test(q) || /\d[\d\s().-]{5,}\d/.test(q)) return "";
-  return q.toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, " ").replace(/\s+/g, " ").trim().slice(0, 40).trim();
+  return q.toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, " ").replace(/\s+/g, " ").trim().slice(0, 80).trim();
 }
 
 /** Say that this visit reached a step. Safe anywhere in the browser; counted once a visit, and only in a sampled visit. */

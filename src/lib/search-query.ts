@@ -23,6 +23,8 @@
 // people mean as a filter, which is a judgement, not a schema fact.
 
 import { aliasSlugsFor } from "@/lib/content/card-aliases";
+import { SETS } from "@/lib/constants";
+import { searchWords } from "@/lib/search-words";
 
 /**
  * The CardQuery fields a typed phrase may fill in. Structurally a subset of
@@ -74,7 +76,13 @@ export interface ParsedSearchQuery {
 // Multi-word forms, stripped BEFORE single tokens so "alternate art" is not seen
 // as the two unmapped tokens "alternate" and "art". Matched on a space-padded
 // string, so each pattern is anchored to whole words.
+// Half-typed and misspelt forms are read too ("alternater art", "alternate a", "overnum"): the dropdown searches as people type,
+// and no card name contains "altern" or "overnu" (checked 2026-12-28).
 const PHRASES: ReadonlyArray<readonly [RegExp, SearchQueryFilters]> = [
+  [/ altern[a-z]*(?: a(?:rt?)?)? /g, { variant: "alt" }],
+  [/ overnu[a-z]* /g, { over: "1" }],
+  // A graded copy is still that card; its page has the graded prices ("yasuo psa 10"). No card name holds these words.
+  [/ (?:psa|bgs|cgc|sgc)(?: ?(?:10|\d(?:\.5)?))? /g, {}],
   [/ (?:alternate|alt) art /g, { variant: "alt" }],
   // The Crystal Rose alt-arts are a Vendetta-only line (lib/constants.ts
   // isCrystalRose), so the set IS the filter — there is no "crystal rose" column.
@@ -95,6 +103,7 @@ const TOKENS: Record<string, SearchQueryFilters | null> = {
   showcase: { rarity: "Showcase" },
   riftbound: null,
   card: null,
+  foil: null, // in no card name (checked 2026-12-28)
 };
 
 // The ambiguous half. Singular AND plural where both are safe; nothing here is
@@ -163,4 +172,51 @@ export function parseSearchQuery(raw: string): ParsedSearchQuery {
   }
 
   return { name: kept.join(" "), filters, scoped, aliasSlugs };
+}
+
+/** What is left of a typed name once a collector number and a set are read out of it (`readPrinting`). */
+export interface PrintingReading {
+  /** Every one of these is in the card's name. */
+  words: string[];
+  /** The collector number starts with one of these. */
+  numbers: string[];
+  /** The number after the slash, when it was typed. */
+  total: string | null;
+  setCode: string | null;
+}
+
+// "303a", "#242", "(r04a)", "174*/167", "sp1": a number as it is printed on a card, with or without the size of the set.
+const NUMBER = /^[#(]*([a-z]{0,2})(\d{1,3})([a-z]?)(\*?)(?:\/(\d{1,3}))?\)*$/;
+const SET_BY_WORD = new Map(SETS.flatMap((s) => [s.code, s.slug].map((w) => [w.toLowerCase(), s.code] as const)));
+
+/** The ways a number is stored: "27" is "027/298", and a letter is upper case in some sets and lower case in others. */
+function storedNumbers(prefix: string, digits: string, letter: string, star: string): string[] {
+  const forms = prefix ? [digits, digits.padStart(2, "0")] : [digits.padStart(3, "0")];
+  const letters = letter ? [letter, letter.toUpperCase()] : [""];
+  return [...new Set(forms.flatMap((d) => letters.map((l) => `${prefix.toUpperCase()}${d}${l}${star}`)))];
+}
+
+/**
+ * A name typed with the number or the set of the printing ("ahri 303a", "Teemo 307", "RAD 174a", "body rune (r04a) vendetta"),
+ * which no card name contains. Null when it holds neither. Like the scoped words, an ALTERNATIVE only: buildCardWhere and
+ * guidePredicate try the whole phrase first, so this adds cards and never takes one away. PURE.
+ */
+export function readPrinting(name: string): PrintingReading | null {
+  const out: PrintingReading = { words: [], numbers: [], total: null, setCode: null };
+  const left: string[] = [];
+  for (const token of name.toLowerCase().split(/\s+/).filter(Boolean)) {
+    const n = NUMBER.exec(token);
+    if (n && !out.numbers.length) {
+      out.numbers = storedNumbers(n[1], n[2], n[3], n[4]);
+      out.total = n[5] ?? null;
+    } else if (/^\d{1,3}$/.test(token) && out.numbers.length && !out.total) out.total = token; // "038 167"
+    else if (!out.setCode && SET_BY_WORD.has(token)) out.setCode = SET_BY_WORD.get(token)!;
+    else left.push(token);
+  }
+  // A number alone is the plain match on the collector number, unless the set or the set's size narrows it.
+  if (!out.setCode && !(out.numbers.length && (left.length || out.total))) return null;
+  out.words = searchWords(left.join(" "));
+  // A word that carries no letters or digits ("-") says nothing; one that was dropped for being a single letter does.
+  if (left.some((w) => /^[a-z0-9]$/.test(w) && !out.words.length)) return null;
+  return out;
 }
