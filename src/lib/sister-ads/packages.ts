@@ -260,6 +260,37 @@ export function validateEnquiry(body: any): { ok: true; enquiry: Enquiry } | { o
   return { ok: true, enquiry: { company, email, website, scope: s.key, tier: tier as Tier, message } };
 }
 
+// ── "Use our prices" (owner, 2026-12-28) ─────────────────────────────────────
+// The box on the /advertise pages for people who want our shop prices: a free sample for a credit link, or a price they name.
+// Nothing is agreed here: the owner approves any price before we answer.
+
+export interface DataRequest {
+  company: string;
+  email: string;
+  website: string | null;
+  message: string;
+  /** What they offer, in US cents; null for the free sample. */
+  offer: { cents: number; per: "month" | "once" } | null;
+}
+
+export function validateDataRequest(body: any): { ok: true; request: DataRequest } | { ok: false; error: string } {
+  const company = cleanText(body?.company, 80);
+  if (company.length < 2) return { ok: false, error: "Tell us your name or company." };
+  const email = String(body?.email ?? "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 200) return { ok: false, error: "Enter an email address we can reach you on." };
+  const rawSite = String(body?.website ?? "").trim();
+  const website = rawSite ? cleanUrl(/^https?:\/\//i.test(rawSite) ? rawSite.replace(/^http:/i, "https:") : `https://${rawSite}`, 300) : null;
+  if (rawSite && !website) return { ok: false, error: "That website address doesn't look right. Leave it empty if you have none." };
+  const message = cleanText(body?.message, 1000);
+  if (message.length < 10) return { ok: false, error: "Tell us which prices you want and what for." };
+  if (body?.plan !== "free" && body?.plan !== "offer") return { ok: false, error: "Choose the free sample or name your price." };
+  if (body.plan === "free") return { ok: true, request: { company, email, website, message, offer: null } };
+  const usdAmount = Number(body?.offerUsd);
+  if (!Number.isFinite(usdAmount) || usdAmount < 1 || usdAmount > 100_000) return { ok: false, error: "Enter your price in US dollars, from 1 up." };
+  const per = body?.offerPer === "once" ? "once" : "month";
+  return { ok: true, request: { company, email, website, message, offer: { cents: Math.round(usdAmount * 100), per } } };
+}
+
 // ── An owner's grant (2026-12-16, Pullstar) ────────────────────────────────────
 // A package placed by hand from /admin/sister-ads: four free weeks for a new partner, or four weeks paid outside Stripe
 // Checkout (a manual invoice or PayPal, when the advertiser can't use a card checkout). No card hold, no Stripe call; the

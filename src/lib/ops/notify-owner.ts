@@ -19,7 +19,7 @@ import { inboxEmail } from "./owner";
 export const MAX_PER_HOUR = 8;
 export const MAX_PER_DAY = 25;
 
-export type InboxKind = "contact" | "feedback" | "store-suggestion" | "price-report" | "support" | "affiliate" | "creator-profile" | "store-plan" | "sister-alert" | "sister-ad" | "giveaway" | "giveaway-winner" | "checkup" | "pull-log" | "partner";
+export type InboxKind = "contact" | "feedback" | "store-suggestion" | "price-report" | "support" | "affiliate" | "creator-profile" | "store-plan" | "sister-alert" | "sister-ad" | "giveaway" | "giveaway-winner" | "checkup" | "pull-log" | "partner" | "data-request";
 
 export interface InboxItem {
   kind: InboxKind;
@@ -45,6 +45,8 @@ const LABEL: Record<InboxKind, string> = {
   // A new address set its first price alert on a sister site (lib/sister-alerts, 2026-11-02).
   "sister-alert": "Sister-site price alert",
   "sister-ad": "Paid featured listing",
+  // The "Use our prices" box on the four main card sites' /advertise pages (2026-12-28).
+  "data-request": "Wants our prices",
   // A prize-draw entry milestone (lib/giveaway.ts): the first entry and every 50th, not each one.
   giveaway: "Giveaway entries",
   // A draw's winner, then their postal address once they claim (lib/giveaway-run.ts, 2026-11-22).

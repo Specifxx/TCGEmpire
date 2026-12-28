@@ -7,7 +7,7 @@ import { notifyOwnerBounded } from "../ops/notify-owner";
 import { sisterSite } from "../sister-alerts/sites";
 import { WEEK_MS, WEEK_PRICE_CENTS, amountFor, startFor, type AdInput, type AdRegion, type PublicAd } from "./core";
 import { OWNER_GRANTS, RENEWAL_NOTICE_DAYS, SPOTLIGHT, SPOTLIGHT_SITE_NAMES, SPOTLIGHT_SITES, SPOTLIGHT_PRICE_CENTS, spotlightPriceCents, usdText, SPOTLIGHT_WEEKS, foldStoreTraffic, isSpotlightSite, monthKey, storeClickKey, storeOrdersKey, storeSalesKey, type StoreTraffic, renewalsDue, spotlightStart, urlIsStore, type SpotlightApplication, type PublicSpotlight, type SpotlightInput } from "./spotlight";
-import { PACKAGE_WEEKS, TIERS, TIER_INFO, adSite, packagePrice, scope as scopeOf, scopesCovering, usd, type Enquiry, type PackageGrant, type ScopeKey, type Tier } from "./packages";
+import { PACKAGE_WEEKS, TIERS, TIER_INFO, adSite, packagePrice, scope as scopeOf, scopesCovering, usd, type DataRequest, type Enquiry, type PackageGrant, type ScopeKey, type Tier } from "./packages";
 
 /** A site an ad can be ordered from or drawn on: a sister site, or RiftCompare / OP Compare (packages.ts). */
 function siteOf(key: string): { key: string; name: string; url: string } | null {
@@ -239,6 +239,18 @@ export async function sendEnquiry(siteKey: string, e: Enquiry): Promise<void> {
     from: `${e.company} <${e.email}>`,
     fields: [["Asked on", siteName(siteKey)], ["Wants", `${TIER_INFO[e.tier].name} · ${scopeOf(e.scope)?.name ?? e.scope}${price ? ` · ${usd(price)} per four weeks` : ""}`], ["Website", e.website]],
     body: e.message,
+  });
+}
+
+/** Someone wants our shop prices ("Use our prices", 2026-12-28): nothing is stored, the owner is told (bounded) and approves any price. */
+export async function sendDataRequest(siteKey: string, r: DataRequest): Promise<void> {
+  const wants = r.offer ? `Offers US$${(r.offer.cents / 100).toFixed(2)} ${r.offer.per === "month" ? "a month" : "once"}` : "Free sample for a credit link";
+  await notifyOwnerBounded({
+    kind: "data-request",
+    headline: `${r.company}: ${wants} (${siteName(siteKey)})`,
+    from: `${r.company} <${r.email}>`,
+    fields: [["Asked on", siteName(siteKey)], ["Wants", wants], ["Website", r.website]],
+    body: r.message,
   });
 }
 
