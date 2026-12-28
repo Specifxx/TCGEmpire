@@ -174,7 +174,8 @@ export default async function WatchingPage() {
         </summary>
         {/* Matches the code (lib/price-alerts.ts, lib/alert-price.ts): the
             price is the cheapest in-stock Near Mint copy at a store we track,
-            never eBay; "watching from" is PriceAlert.startPriceCents (older
+            never eBay (an eBay or TCGplayer copy well under the shops is its own,
+            labelled notice: lib/cheaper-watch.ts); "watching from" is PriceAlert.startPriceCents (older
             watches show their last-checked price, labelled as such); the free
             email is the weekly digest — a new low at least 5% and 50 minor
             units under the price we last emailed (for 30 days, then the drop
@@ -190,6 +191,10 @@ export default async function WatchingPage() {
           <li>
             A new low: the cheapest Near Mint copy at a store, at least 5% under the price we last told you. Also when a card is
             first listed, opens for pre-order or is back in stock. At most one email a week, naming the stores and postage.
+          </li>
+          <li>
+            A much cheaper copy elsewhere: when eBay (postage counted), or TCGplayer in the US, is at least 15% under the cheapest
+            shop, we show it on the card here and can add it to that same weekly email. Those links pay us a commission.
           </li>
           <li>
             {member ? (
