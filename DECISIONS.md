@@ -30891,3 +30891,13 @@ that enquiry acted on.
 - **The check.** The ops monitor asks Vercel every three hours which projects the key is linked to, never its value (`lib/ops/report-forms.ts`), and is
   red for a site that has it neither that way nor as its own. A site in `SITE_REPOS` must be listed there or say why not (`tests/report-forms.test.ts`). CamCompare is not
   checked: its project is in another Vercel team.
+
+## 2026-12-28 · The AI-search audit reads a product page's own heading block
+
+`scripts/aeo-audit.ts` threw away every `<header>`, also one inside `<main>`. TCG Prices, SWU, FaB, YGO, Lorcana, Cyberpunk and Gundam product
+pages keep the h1 and the dated price sentence there, so the audit said they had no answer line when they did.
+
+- With a `<main>`, only footer, nav and aside are dropped; without one, the `<header>` still goes, since it can only be the site's bar
+  (`scripts/page-text.ts`, `tests/page-text.test.ts`).
+- Those seven sites' scores from before this fix do not compare with later ones: the change is the measurement. On the same day the old reader
+  gave TCG Prices 65 and Gundam 77, the new one 74 and 86; the other five moved only in the GEO score or not at all. The audit's summary says so.
