@@ -4,7 +4,8 @@
 //
 //   GET /projects                       the projects the key can see (ids and names)
 //   GET /projects/{id}/endpoints        each project's compute endpoints (the "ep-…" ids)
-//   GET /projects/{id}                  data_transfer_bytes, consumption_period_start/end,
+//   GET /projects/{id}                  data_transfer_bytes, compute_time_seconds, active_time_seconds,
+//                                       consumption_period_start/end,
 //                                       settings.quota.data_transfer_bytes
 //
 // A database's connection string carries its endpoint id as the first label of the host
@@ -52,6 +53,12 @@ export interface NeonProjectUsage {
   quotaBytes: number | null;
   periodStart: Date | null;
   periodEnd: Date | null;
+  /** Compute used this period, in CU-seconds (the free plan allows 100 CU-hours a month per project). */
+  computeSeconds: number;
+  /** Seconds the compute was awake this period. */
+  activeSeconds: number;
+  /** The plan's own compute quota when the API states one, else null. */
+  computeQuotaSeconds: number | null;
 }
 
 interface ProjectDetail {
@@ -59,9 +66,11 @@ interface ProjectDetail {
     id?: string;
     name?: string;
     data_transfer_bytes?: number;
+    compute_time_seconds?: number;
+    active_time_seconds?: number;
     consumption_period_start?: string;
     consumption_period_end?: string;
-    settings?: { quota?: { data_transfer_bytes?: number } };
+    settings?: { quota?: { data_transfer_bytes?: number; compute_time_seconds?: number } };
   };
 }
 
@@ -69,6 +78,7 @@ export async function projectUsage(apiKey: string, projectId: string, f: FetchLi
   const d = await get<ProjectDetail>(apiKey, `/projects/${encodeURIComponent(projectId)}`, f);
   const p = d.project ?? {};
   const q = p.settings?.quota?.data_transfer_bytes;
+  const cq = p.settings?.quota?.compute_time_seconds;
   const date = (s?: string) => (s ? new Date(s) : null);
   return {
     projectId,
@@ -77,6 +87,9 @@ export async function projectUsage(apiKey: string, projectId: string, f: FetchLi
     quotaBytes: typeof q === "number" && q > 0 ? q : null,
     periodStart: date(p.consumption_period_start),
     periodEnd: date(p.consumption_period_end),
+    computeSeconds: Number(p.compute_time_seconds ?? 0),
+    activeSeconds: Number(p.active_time_seconds ?? 0),
+    computeQuotaSeconds: typeof cq === "number" && cq > 0 ? cq : null,
   };
 }
 

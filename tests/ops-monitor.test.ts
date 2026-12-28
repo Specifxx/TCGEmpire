@@ -18,6 +18,7 @@ import {
   ebayQuota,
   inboxWaiting,
   neonTransfer,
+  neonCompute,
   priceFreshness,
   runChecks,
   scheduledJobs,
@@ -281,6 +282,42 @@ test("neon: without a key it says so (unknown, not an alert); with one it reads 
   await neonTransfer(d, "operational");
   assert.ok(calls.slice(before).every((u) => !u.includes("/projects?")), "the second run does not walk the project list again");
   assert.ok(!JSON.stringify(res).includes("postgresql://"), "no connection string in a result");
+});
+
+test("neon: compute hours are watched too (the free plan stops a project at 100 a month)", async () => {
+  assert.equal((await neonCompute(deps())).severity, "unknown");
+  const project = (computeH: number, activeH: number) => {
+    const { f } = fakeFetch({
+      "https://console.neon.tech/api/v2/projects/proj-mine": json({
+        project: {
+          id: "proj-mine",
+          compute_time_seconds: computeH * 3600,
+          active_time_seconds: activeH * 3600,
+          consumption_period_start: new Date(NOW.getTime() - 14 * DAY).toISOString(),
+          consumption_period_end: new Date(NOW.getTime() + 16 * DAY).toISOString(),
+        },
+      }),
+    });
+    const d = deps({
+      env: { NEON_API_KEY: "k" },
+      fetch: f,
+      databaseUrls: { operational: "postgresql://u:p@ep-young-surf-ayw7zkrh-pooler.c-5.us-east-2.aws.neon.tech/neondb", history: null },
+    });
+    d.state.neonProjects["ep-young-surf-ayw7zkrh"] = "proj-mine";
+    return d;
+  };
+  // RM6 on 14 Dec 2026: 80.1 hours after 167 hours awake, about 11.5 a day.
+  const hot = project(80.1, 167);
+  const warn = await neonCompute(hot);
+  assert.equal(warn.severity, "warn");
+  assert.match(warn.summary, /80\.1 of 100\.0 compute hours/);
+  assert.match(warn.summary, /about 11\.5 a day/);
+  assert.equal(hot.state.samples["proj-mine:compute"]!.length, 1, "its samples are kept apart from the transfer samples");
+  assert.equal(hot.state.samples["proj-mine"], undefined);
+  const crit = await neonCompute(project(91, 190));
+  assert.equal(crit.severity, "crit");
+  assert.match(crit.action!, /full migration/);
+  assert.equal((await neonCompute(project(10, 30))).severity, "ok");
 });
 
 test("neon: a rejected key is a warning to fix the key, not an outage", async () => {
