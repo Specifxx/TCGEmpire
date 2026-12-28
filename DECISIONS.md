@@ -30910,3 +30910,15 @@ product pages keep the h1 and the dated price sentence there, so the audit said 
   (`scripts/page-text.ts`, `tests/page-text.test.ts`).
 - Those eight sites' scores from before this fix do not compare with later ones: the change is the measurement. On the same day the old reader
   gave TCG Prices 65, Gundam 77 and CamCompare 80, the new one 74, 86 and 89; the other five moved only in the GEO score or not at all. The audit's summary says so.
+
+## 2026-12-28 · A box for people who want our prices
+
+The owner's card, 28 Dec: "Yes, add the box". The paid data offer on TCG Prices had been seen by a few dozen people, while the real interest
+came from people who wrote to us first. So the four main card sites (RiftCompare, DexCompare, MTG Compare, OP Compare) now ask.
+
+- **Where:** one form at `/advertise#use-our-prices`, with a link from the footer and the contact page. No new page, no sitemap entry, no pop-up.
+- **What it offers:** a free sample for a visible credit link, or a price the person names (owner: "whatever price they want to pay"). The
+  owner approves any price before we answer; the form says nothing is agreed until then.
+- **What we may hand over:** only shop prices we collected ourselves. Never eBay, TCGplayer or Amazon figures, never visitor data.
+- **How:** it posts to RiftCompare's `/api/sister-ads/enquiry` with `kind: "data"` (same origins, limit and honeypot). Nothing is stored; the
+  company inbox gets it. `tests/use-our-prices.test.ts`.

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { AdvertiseKit } from "@/components/advertise/AdvertiseKit";
 import { SpotlightSignup } from "@/components/advertise/SpotlightSignup";
+import { UseOurPrices } from "@/components/advertise/UseOurPrices";
 import { adSite } from "@/lib/sister-ads/packages";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
 import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 
 // ADVERTISE WITH US (owner, 2026-12-07: "an advertise with us page and tiers for companies",
@@ -30,6 +31,8 @@ export default function AdvertisePage() {
       {/* The Store spotlight for card shops we list (owner, 2026-12-11: free listing + paid Spotlight). */}
       <div className="adv" style={{ ["--adv-accent" as string]: adSite("rift")?.accent }}>
         <SpotlightSignup contactEmail={CONTACT_EMAIL} api="" />
+        {/* People who want our shop prices for their own site or app (owner, 2026-12-28). */}
+        <UseOurPrices contactEmail={CONTACT_EMAIL} siteName={SITE_NAME} api="" />
       </div>
     </>
   );

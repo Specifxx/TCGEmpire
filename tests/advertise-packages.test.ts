@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { pageKind, tierNeeded, AD_SITES, SCOPES, TIERS, adCorsHeaders, adSiteForOrigin, audience, faq, packagePrice, packagesOn, roundDown, rulePrice, endIn9, ALL9_DISCOUNT, scopesCovering, scopesFor, tierAtLeast, usd, validateEnquiry } from "../src/lib/sister-ads/packages";
+import { pageKind, tierNeeded, AD_SITES, SCOPES, TIERS, adCorsHeaders, adSiteForOrigin, audience, faq, packagePrice, packagesOn, roundDown, rulePrice, endIn9, ALL9_DISCOUNT, scopesCovering, scopesFor, tierAtLeast, usd, validateDataRequest, validateEnquiry } from "../src/lib/sister-ads/packages";
 
 test("the prices follow the 2026-12-18 rate rule (US cents for four weeks)", () => {
   const gold = Object.fromEntries(SCOPES.map((s) => [s.key, s.price.gold]));
@@ -116,4 +116,18 @@ test("Bronze shows on browse pages, Silver on the home page too, Gold on product
   assert.equal(tierNeeded("none"), null);
   const box = readFileSync("src/components/advertise/SponsorAds.tsx", "utf8");
   assert.ok(box.includes('rel="sponsored nofollow noopener noreferrer"') && box.includes(">Ad</span>"));
+});
+
+test("a request for our prices is a free sample or a price they name, with what it is for", () => {
+  const good = { company: "Deck App", email: "Hi@Example.com", website: "deckapp.example", message: "Daily box prices for my app", plan: "free" };
+  const free = validateDataRequest(good);
+  assert.ok(free.ok);
+  if (free.ok) assert.deepEqual(free.request, { company: "Deck App", email: "hi@example.com", website: "https://deckapp.example/", message: "Daily box prices for my app", offer: null });
+  const paid = validateDataRequest({ ...good, plan: "offer", offerUsd: "19.99", offerPer: "month" });
+  assert.ok(paid.ok && paid.request.offer?.cents === 1_999 && paid.request.offer.per === "month");
+  const once = validateDataRequest({ ...good, plan: "offer", offerUsd: 50, offerPer: "once" });
+  assert.ok(once.ok && once.request.offer?.per === "once");
+  for (const bad of [{ company: "" }, { email: "nope" }, { message: "hi" }, { plan: "gold" }, { website: "javascript:alert(1)" }, { plan: "offer" }, { plan: "offer", offerUsd: "0" }, { plan: "offer", offerUsd: "lots" }]) {
+    assert.equal(validateDataRequest({ ...good, ...bad }).ok, false, JSON.stringify(bad));
+  }
 });
