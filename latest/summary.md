@@ -22,7 +22,7 @@ _Reader fixed 28 Dec 2026: text in a `<header>` inside `<main>` is now read. Sco
 | compareempire.com | 89 | 571 | 200 | Organization, ContactPoint, WebSite, BreadcrumbList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>9 of 24 pages carry no Product/ItemList/Article/FAQ schema |
 | kaeyoung.com | 0 | - | - |  | home returned 503 |
 | scentcompare.app | 86 | 452 | 200 | Organization, WebSite, FAQPage, Question, Answer, Product, Brand, AggregateOffer | home schema has no sameAs<br>16 of 19 pages carry no Product/ItemList/Article/FAQ schema<br>1 pages show an answer date older than 3 days |
-| www.camcompare.app | 89 | 2821 | 200 | Organization, WebSite, FAQPage, Question, Answer, BreadcrumbList, ListItem, ItemList | home schema has no sameAs<br>12 of 24 pages carry no Product/ItemList/Article/FAQ schema |
+| www.camcompare.app | 89 | 2825 | 200 | Organization, WebSite, FAQPage, Question, Answer, BreadcrumbList, ListItem, ItemList | home schema has no sameAs<br>12 of 24 pages carry no Product/ItemList/Article/FAQ schema |
 
 ## GEO (worth citing once read)
 
@@ -70,4 +70,4 @@ _Reader fixed 28 Dec 2026: text in a `<header>` inside `<main>` is now read. Sco
 | compareempire.com | 57 | 100% | 41/41 | - | 16/16 |  |
 | kaeyoung.com | 0 | - | - | - | - |  |
 | scentcompare.app | 38 | 100% | 23/23 | - | 15/15 |  |
-| www.camcompare.app | 84 | 100% | 82/82 | - | 2/2 |  |
+| www.camcompare.app | 83 | 100% | 83/83 | - | - |  |
