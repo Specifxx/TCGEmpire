@@ -30942,3 +30942,14 @@ place of, the gradients, medals and graphics of 25 Dec. The same change on every
 - **Dashboard:** a plain heading, and the tools as a list of names.
 - **Older gold pieces** went too: the gold Premium buttons and boxes in the dialog, the tools and the limits are plain now.
 - Plans, prices, what each plan includes, checkout, and every address are unchanged. `tests/premium-quiet.test.ts` keeps the look.
+
+## 2026-12-28 · DexCompare and MTG Compare collections follow their members
+
+Owner, 28 Dec: "I want to focus a lot on retention on dex compare and mtg compare now ... we got to make our accounts like better". On both sites
+a collection lived in one browser, so signing in on a phone showed an empty page to a member with thirty boxes on their computer.
+
+- `STASH_SITES` now holds `dex` and `mtg`: the same service, token, revision check and limits TCG Prices has used since 26 November.
+- The weekly value email comes with it, on the same terms: off until the member switches it on, on their own collection page. No campaign, no
+  default, and it stays inside the digest's share of the daily mail cap. MTG Compare's single cards sync but are not in its feed, so the email leaves them out.
+- **Why this one first:** 58% of accounts with a price watch and 56% of those with a collection come back after a week, against 20% of those
+  with neither. That is a correlation, not a proof. In the December giveaway 2 of 112 Dex entrants and 1 of 73 on MTG held a watch.

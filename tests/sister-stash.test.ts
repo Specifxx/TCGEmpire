@@ -47,6 +47,13 @@ test("the stash is private and only for sites that have both accounts and an ale
   }
 });
 
+test("DexCompare and MTG Compare sync their collections, single cards included (2026-12-28)", () => {
+  assert.ok(STASH_SITES.has("dex") && STASH_SITES.has("mtg"));
+  const got = parseStashItems([{ id: "card:512345:1", m: "US", q: 2, a: 900, at: "2026-12-01T00:00:00Z", n: "Sol Ring (foil)", h: "/card-prices/commander-masters/sol-ring" }]);
+  assert.equal(got[0]?.id, "card:512345:1");
+  assert.equal(got[0]?.h, "/card-prices/commander-masters/sol-ring");
+});
+
 test("a stored list is validated: junk dropped, quantities clamped, one row per product and market, a hard cap", () => {
   const got = parseStashItems([
     { id: "box", m: "US", q: 2, a: 14000, at: "2026-11-01T00:00:00Z", n: "Box <b>", h: "/card/box", img: "https://tcgplayer-cdn.tcgplayer.com/x.jpg" },
