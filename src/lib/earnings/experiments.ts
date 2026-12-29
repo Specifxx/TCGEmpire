@@ -235,7 +235,8 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // cb1, "open the set" on card pages (owner, 2026-12-17: TCGplayer earnings; lib/card-box-boot.ts): under a card's price
   // comparison, its set's booster box with the paid row (TCGplayer, else eBay) as the button vs today's card page. Coin `cb1-arm`,
   // one event `card_box` k = "<arm>:<stage>"; seen = a visit that drew a card page whose set has an open box in its market.
-  { id: "cb1", area: "revenue", what: "Rift card pages: the set's booster box under the price comparison, paid row first (box) vs today (off)", sites: ["rc"], event: "card_box", kit: false, arms: ["off", "box"], seen: "seen", goals: ["paid", "buy"], guard: "buy", from: "2026-12-18", to: "2027-01-01", sequential: true },
+  // cb1 CUT 29 Dec 2026 by the cut rule (paid clickers per seen visitor 7.2% box vs 11.8% off, buy flat): ends now, everyone gets "off".
+  { id: "cb1", area: "revenue", what: "Rift card pages: the set's booster box under the price comparison, paid row first (box) vs today (off)", sites: ["rc"], event: "card_box", kit: false, arms: ["off", "box"], seen: "seen", goals: ["paid", "buy"], guard: "buy", from: "2026-12-18", to: "2026-12-29", sequential: true },
   // tt1 (Dex/MTG lib/xp.ts, components/TileTcg.tsx; owner 18 Dec: "how do we boost our tcgplayer revenue … A/B tests starting
   // immediately"): a US product tile TCGplayer has in stock carries "or TCGplayer $… ↗ · Ad" under its View deals button (on) vs today's
   // tile (off). Exposure: a US tile with TCGplayer in stock was drawn. Paid clicks are the money; buy guards.
