@@ -28,3 +28,4 @@ for(const w of [375,393]){const c=await b.newContext({viewport:{width:w,height:7
  }catch(e){r.err=String(e).slice(0,200)}
  await c.close()}
 fs.writeFileSync(`out/${n}.json`,JSON.stringify(R));await b.close()})()
+// 29 Dec last check
