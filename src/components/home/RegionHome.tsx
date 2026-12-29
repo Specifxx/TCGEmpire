@@ -14,6 +14,7 @@ import { FlagshipSisters } from "./FlagshipSisters";
 import { getHomeBoxLine } from "@/lib/home-box-load";
 import { HomeFeaturedListing } from "./HomeFeaturedListing";
 import { HomeSections } from "./HomeSections";
+import { HomeStory } from "./HomeStory";
 import { HomeMoving } from "./HomeMoving";
 import { HomeReads } from "./HomeReads";
 import { webPage, faqPage, breadcrumb, ldJson } from "@/lib/jsonld";
@@ -106,6 +107,9 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
 
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/home/FlagshipSisters.tsx). */}
       <FlagshipSisters className="-mt-4 max-md:hidden" />
+
+      {/* What the site does, shown while the page scrolls (owner, 2026-12-29). */}
+      <HomeStory lockCountry={region} />
 
       {/* One section of moving prices (owner, 2026-12-28; HomeMoving.tsx), in place of the boxes shelf, Today's Top Deals and the Premium block. */}
       <HomeMoving dealsByCountry={topDealsByCountry} />
