@@ -31137,3 +31137,12 @@ not the answer." The ops monitor flagged cb1 on 29 Dec. Vercel `card_box`, 18-29
   visits) paid is 8.2% vs 2.7%, p < 0.001, but box visitors came back far more often, so the visit count leans on a few heavy readers.
 - No measure favours the box, and it ends in 3 days anyway, so it is cut now: `CB1_END` is 29 Dec and the reader line ends there. Every
   browser gets "off", the block and its reserved height stay hidden. The code stays for now; take it out with the next tidy-up.
+
+## 2026-12-29 · lb1: does a leaderboard ad add money? (owner)
+
+"Let's have a leaderboard ad to either eBay or TCGPlayer that's nicely designed and do some testing to see if it actually earns money on
+tcgprices and dexcompare"
+
+- `lb1` runs on DexCompare and TCG Prices from 31 Dec 2026 to 13 Jan 2027: a third of visitors see no bar, a third eBay's, a third TCGplayer's.
+- Two reader lines, `lb1-ebay` and `lb1-tcg`, each against the same visitors with no bar, at half the usual p bounds. Paid clicks decide, buy
+  clicks guard, and the whole-visit rule applies: a bar whose clicks only replace clicks further down the page is not kept.
