@@ -1,11 +1,54 @@
 [
   {
     "domains": [
+      "tcgsinglesdb.com",
+      "tcgprices.app",
+      "tcgprices-sand.vercel.app"
+    ],
+    "lastProd": "2026-12-29T00:56:33.650Z 352e777 [owner-now] [urgent] [deploy] Home page: says it is a price ",
+    "project": "tcgprices",
+    "id": "prj_auZ6GypWLqLj34JaTVHbSDNtgyfo",
+    "firewallStatus": 200,
+    "enabled": true,
+    "aiBots": "-",
+    "botProtection": "on:log",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": [
+      {
+        "name": "Deny ExaSearchBot",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"ExaSearchBot\"}]}]"
+      },
+      {
+        "name": "Deny ExaSearchBot",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"ExaSearchBot\"}]}]"
+      }
+    ]
+  },
+  {
+    "domains": [
+      "brickcompare.app",
+      "brickcompare.vercel.app"
+    ],
+    "lastProd": "2026-12-29T00:54:58.751Z fc005ab data: prices 2026-12-29T00:54Z [deploy]",
+    "project": "brickcompare",
+    "id": "prj_WtpIKSlpqz0yNoeiNF9ykpYqkpQ1",
+    "firewallStatus": 404,
+    "aiBots": "-",
+    "botProtection": "-",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": []
+  },
+  {
+    "domains": [
       "www.mtgcompare.app->mtgcompare.app",
       "mtgcompare.app",
       "mtgcompare.vercel.app"
     ],
-    "lastProd": "2026-12-28T14:12:20.872Z baf29ec [owner-now] [urgent] [deploy] Quick view and home page: the ",
+    "lastProd": "2026-12-29T00:47:53.426Z 4d78ae4 [owner-now] [urgent] [deploy] Home page: smooth on phones, a",
     "project": "mtgcompare",
     "id": "prj_fay7eVljU76NB9TAUVEKR0guKOn3",
     "firewallStatus": 200,
@@ -34,7 +77,7 @@
       "dexcompare.app",
       "www.dexcompare.app->dexcompare.app"
     ],
-    "lastProd": "2026-12-28T14:12:19.640Z 2a24d12 [owner-now] [urgent] [deploy] Quick view and home page: the ",
+    "lastProd": "2026-12-29T00:47:50.950Z 10d272c [owner-now] [urgent] [deploy] Home page: smooth on phones, a",
     "project": "dexcompare",
     "id": "prj_xvK64IKlsjEZQuzGGNqgs3E3Rqad",
     "firewallStatus": 200,
@@ -55,37 +98,6 @@
         "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
       }
     ]
-  },
-  {
-    "domains": [
-      "www.pikacompare.com->pikacompare.com",
-      "pikacompare.com",
-      "pikacompare.vercel.app"
-    ],
-    "lastProd": "2026-12-28T00:47:14.194Z 35fbb41 DexCompare data: 2026-12-28T00:46Z (dexcompare-sealed-import",
-    "project": "pikacompare",
-    "id": "prj_F4QxKyoTJGz0uGYEwAugFF7OF3Qf",
-    "firewallStatus": 404,
-    "aiBots": "-",
-    "botProtection": "-",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": []
-  },
-  {
-    "domains": [
-      "scentcompare.app",
-      "scentcompare-pi.vercel.app"
-    ],
-    "lastProd": "2026-12-28T23:39:14.136Z abc9485 [owner-now] [urgent] [deploy] The Christmas line is off, and",
-    "project": "scentcompare",
-    "id": "prj_pJUOv9hKHtvdzpA5ARyGUrgPe0nX",
-    "firewallStatus": 404,
-    "aiBots": "-",
-    "botProtection": "-",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": []
   },
   {
     "domains": [
@@ -116,12 +128,127 @@
   },
   {
     "domains": [
+      "www.swucompare.com->swucompare.com",
+      "swucompare.com",
+      "swucompare.vercel.app"
+    ],
+    "lastProd": "2026-12-29T00:47:38.937Z d8a9f82 [owner-now] [urgent] [deploy] Home page: smooth on phones, a",
+    "project": "swucompare",
+    "id": "prj_Kr9ywHXurkgz9ynoS2ra3KHyyiU7",
+    "firewallStatus": 404,
+    "aiBots": "-",
+    "botProtection": "-",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": []
+  },
+  {
+    "domains": [
+      "fabcompare.app->www.fabcompare.app",
+      "www.fabcompare.app",
+      "fabcompare.vercel.app"
+    ],
+    "lastProd": "2026-12-29T00:47:35.785Z f482393 [owner-now] [urgent] [deploy] Home page: smooth on phones, a",
+    "project": "fabcompare",
+    "id": "prj_NlcQejHxJ97ARug7tXqd0h2kuuhl",
+    "firewallStatus": 404,
+    "aiBots": "-",
+    "botProtection": "-",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": []
+  },
+  {
+    "domains": [
+      "cyberpunkcompare.com",
+      "cyberpunkcompare.vercel.app"
+    ],
+    "lastProd": "2026-12-29T00:47:32.675Z 0786e62 [owner-now] [urgent] [deploy] Home page: smooth on phones, a",
+    "project": "cyberpunkcompare",
+    "id": "prj_t5kTsnsNX4Lq9c88ZA6zZBSVmZiD",
+    "firewallStatus": 200,
+    "enabled": true,
+    "aiBots": "-",
+    "botProtection": "-",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": [
+      {
+        "name": "Block scrapers",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
+      },
+      {
+        "name": "AI crawlers: heavy paths only",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\""
+      }
+    ]
+  },
+  {
+    "domains": [
       "ygocompare.com",
       "ygocompare.vercel.app"
     ],
-    "lastProd": "2026-12-28T22:52:52.187Z 7a9b411 data: daily prices 2026-12-28 [deploy]",
+    "lastProd": "2026-12-29T00:47:29.207Z 323a69c [owner-now] [urgent] [deploy] Home page: smooth on phones, a",
     "project": "ygocompare",
     "id": "prj_Rc4pNHwfbnQ38cU2Az6WD9QbrT1X",
+    "firewallStatus": 200,
+    "enabled": true,
+    "aiBots": "-",
+    "botProtection": "-",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": [
+      {
+        "name": "Block scrapers",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
+      },
+      {
+        "name": "AI crawlers: heavy paths only",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\""
+      }
+    ]
+  },
+  {
+    "domains": [
+      "lorcanacompare.com",
+      "www.lorcanacompare.com->lorcanacompare.com",
+      "lorcana-compare.vercel.app"
+    ],
+    "lastProd": "2026-12-29T00:47:25.914Z e7b82f2 [owner-now] [urgent] [deploy] Home page: smooth on phones, a",
+    "project": "lorcana-compare",
+    "id": "prj_jvUbQHAQbN8v9S2WP2kknCpGwZQu",
+    "firewallStatus": 200,
+    "enabled": true,
+    "aiBots": "-",
+    "botProtection": "-",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": [
+      {
+        "name": "Block scrapers",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
+      },
+      {
+        "name": "AI crawlers: heavy paths only",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\""
+      }
+    ]
+  },
+  {
+    "domains": [
+      "gundamcompare.com",
+      "www.gundamcompare.com->gundamcompare.com",
+      "gundam-compare.vercel.app"
+    ],
+    "lastProd": "2026-12-29T00:47:22.771Z 4d1302d [owner-now] [urgent] [deploy] Home page: smooth on phones, a",
+    "project": "gundam-compare",
+    "id": "prj_0MtlaaCE7EU68JDITKkoe99HJdQK",
     "firewallStatus": 200,
     "enabled": true,
     "aiBots": "-",
@@ -147,7 +274,7 @@
       "opcompare.app",
       "opcompare.vercel.app"
     ],
-    "lastProd": "2026-12-28T14:45:41.741Z e89594f [owner-now] [urgent] [deploy] Home page: ads at the top, fal",
+    "lastProd": "2026-12-29T00:47:17.896Z 978ac93 [owner-now] [urgent] [deploy] Home page: smooth on phones, a",
     "project": "opcompare",
     "id": "prj_baPAg7GC8zmeNQdEMJ2QvIBd4Vd0",
     "firewallStatus": 200,
@@ -171,31 +298,62 @@
   },
   {
     "domains": [
-      "tcgsinglesdb.com",
-      "tcgprices.app",
-      "tcgprices-sand.vercel.app"
+      "www.pikacompare.com->pikacompare.com",
+      "pikacompare.com",
+      "pikacompare.vercel.app"
     ],
-    "lastProd": "2026-12-28T21:40:41.304Z b178748 data: daily prices 2026-12-28 [deploy]",
-    "project": "tcgprices",
-    "id": "prj_auZ6GypWLqLj34JaTVHbSDNtgyfo",
+    "lastProd": "2026-12-28T00:47:14.194Z 35fbb41 DexCompare data: 2026-12-28T00:46Z (dexcompare-sealed-import",
+    "project": "pikacompare",
+    "id": "prj_F4QxKyoTJGz0uGYEwAugFF7OF3Qf",
+    "firewallStatus": 404,
+    "aiBots": "-",
+    "botProtection": "-",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": []
+  },
+  {
+    "domains": [
+      "compareempire.com",
+      "www.compareempire.com->compareempire.com",
+      "compareempiretake2.vercel.app"
+    ],
+    "lastProd": "2026-12-28T13:12:28.173Z e54dfa6 [owner-now] [urgent] [deploy] Quick view: ad listings first,",
+    "project": "compareempiretake2",
+    "id": "prj_AqAX5KSEjOYrAtuXeB4Gzm7WTu9O",
     "firewallStatus": 200,
     "enabled": true,
     "aiBots": "-",
-    "botProtection": "on:log",
+    "botProtection": "-",
     "botFilter": "-",
     "attackMode": false,
     "uaRules": [
       {
-        "name": "Deny ExaSearchBot",
+        "name": "Block scrapers",
         "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"ExaSearchBot\"}]}]"
+        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
       },
       {
-        "name": "Deny ExaSearchBot",
+        "name": "AI crawlers: heavy paths only",
         "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"ExaSearchBot\"}]}]"
+        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\""
       }
     ]
+  },
+  {
+    "domains": [
+      "scentcompare.app",
+      "scentcompare-pi.vercel.app"
+    ],
+    "lastProd": "2026-12-28T23:39:14.136Z abc9485 [owner-now] [urgent] [deploy] The Christmas line is off, and",
+    "project": "scentcompare",
+    "id": "prj_pJUOv9hKHtvdzpA5ARyGUrgPe0nX",
+    "firewallStatus": 404,
+    "aiBots": "-",
+    "botProtection": "-",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": []
   },
   {
     "domains": [
@@ -222,170 +380,12 @@
   },
   {
     "domains": [
-      "lorcanacompare.com",
-      "www.lorcanacompare.com->lorcanacompare.com",
-      "lorcana-compare.vercel.app"
-    ],
-    "lastProd": "2026-12-28T16:50:54.940Z 8305a38 data: daily prices 2026-12-28 [deploy]",
-    "project": "lorcana-compare",
-    "id": "prj_jvUbQHAQbN8v9S2WP2kknCpGwZQu",
-    "firewallStatus": 200,
-    "enabled": true,
-    "aiBots": "-",
-    "botProtection": "-",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": [
-      {
-        "name": "Block scrapers",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
-      },
-      {
-        "name": "AI crawlers: heavy paths only",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\""
-      }
-    ]
-  },
-  {
-    "domains": [
-      "fabcompare.app->www.fabcompare.app",
-      "www.fabcompare.app",
-      "fabcompare.vercel.app"
-    ],
-    "lastProd": "2026-12-28T14:17:03.731Z b343299 [owner-now] [urgent] [deploy] Quick view and home page: the ",
-    "project": "fabcompare",
-    "id": "prj_NlcQejHxJ97ARug7tXqd0h2kuuhl",
-    "firewallStatus": 404,
-    "aiBots": "-",
-    "botProtection": "-",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": []
-  },
-  {
-    "domains": [
-      "www.swucompare.com->swucompare.com",
-      "swucompare.com",
-      "swucompare.vercel.app"
-    ],
-    "lastProd": "2026-12-28T14:16:29.653Z cf5c80e [owner-now] [urgent] [deploy] Quick view and home page: the ",
-    "project": "swucompare",
-    "id": "prj_Kr9ywHXurkgz9ynoS2ra3KHyyiU7",
-    "firewallStatus": 404,
-    "aiBots": "-",
-    "botProtection": "-",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": []
-  },
-  {
-    "domains": [
-      "gundamcompare.com",
-      "www.gundamcompare.com->gundamcompare.com",
-      "gundam-compare.vercel.app"
-    ],
-    "lastProd": "2026-12-28T14:14:54.876Z 68258bf [owner-now] [urgent] [deploy] Home page: ads at the top, fal",
-    "project": "gundam-compare",
-    "id": "prj_0MtlaaCE7EU68JDITKkoe99HJdQK",
-    "firewallStatus": 200,
-    "enabled": true,
-    "aiBots": "-",
-    "botProtection": "-",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": [
-      {
-        "name": "Block scrapers",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
-      },
-      {
-        "name": "AI crawlers: heavy paths only",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\""
-      }
-    ]
-  },
-  {
-    "domains": [
-      "cyberpunkcompare.com",
-      "cyberpunkcompare.vercel.app"
-    ],
-    "lastProd": "2026-12-28T14:14:38.962Z 6b155dd [owner-now] [urgent] [deploy] Home page: ads at the top, fal",
-    "project": "cyberpunkcompare",
-    "id": "prj_t5kTsnsNX4Lq9c88ZA6zZBSVmZiD",
-    "firewallStatus": 200,
-    "enabled": true,
-    "aiBots": "-",
-    "botProtection": "-",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": [
-      {
-        "name": "Block scrapers",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
-      },
-      {
-        "name": "AI crawlers: heavy paths only",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\""
-      }
-    ]
-  },
-  {
-    "domains": [
-      "brickcompare.app",
-      "brickcompare.vercel.app"
-    ],
-    "lastProd": "2026-12-28T13:12:45.809Z e06a141 [owner-now] [urgent] [deploy] Quick view: ad listings first,",
-    "project": "brickcompare",
-    "id": "prj_WtpIKSlpqz0yNoeiNF9ykpYqkpQ1",
-    "firewallStatus": 404,
-    "aiBots": "-",
-    "botProtection": "-",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": []
-  },
-  {
-    "domains": [
       "wargamecompare.com",
       "wargamecompare.vercel.app"
     ],
     "lastProd": "2026-12-28T13:12:31.588Z 2b00f46 [owner-now] [urgent] [deploy] Quick view: ad listings first,",
     "project": "wargamecompare",
     "id": "prj_4a9I2gWukjVxBpxhC8zNLLOQfHR0",
-    "firewallStatus": 200,
-    "enabled": true,
-    "aiBots": "-",
-    "botProtection": "-",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": [
-      {
-        "name": "Block scrapers",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
-      },
-      {
-        "name": "AI crawlers: heavy paths only",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\""
-      }
-    ]
-  },
-  {
-    "domains": [
-      "compareempire.com",
-      "www.compareempire.com->compareempire.com",
-      "compareempiretake2.vercel.app"
-    ],
-    "lastProd": "2026-12-28T13:12:28.173Z e54dfa6 [owner-now] [urgent] [deploy] Quick view: ad listings first,",
-    "project": "compareempiretake2",
-    "id": "prj_AqAX5KSEjOYrAtuXeB4Gzm7WTu9O",
     "firewallStatus": 200,
     "enabled": true,
     "aiBots": "-",

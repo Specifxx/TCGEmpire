@@ -1,6 +1,6 @@
 {
   "origin": "https://opcompare.app",
-  "at": "2026-12-29T00:33:45.971Z",
+  "at": "2026-12-29T01:06:55.667Z",
   "home": {
     "status": 200,
     "final": "https://opcompare.app/",
@@ -50,12 +50,12 @@
     "vsPages": 2
   },
   "sitemap": {
-    "urls": 1233,
+    "urls": 1234,
     "files": 2,
     "status": {},
     "groups": {
       "/stores": 401,
-      "/card": 300,
+      "/card": 301,
       "/leaders": 154,
       "/sealed": 148,
       "/sets": 93,
@@ -114,11 +114,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Compare One Piece booster box & card prices",
-      "kb": 551,
+      "kb": 553,
       "mainStartsAtKb": 34,
-      "textChars": 15515,
+      "textChars": 15637,
       "priceInHtml": true,
-      "answer": " Booster boxes, cases and decks at the best price Cheapest EB05 One Piece Heroines Edition Vol.2 Booster Box in US stores on 28 Dec 2026: US$174.99 at On-Board Gaming.",
+      "answer": " Every store’s price on boxes, cases and decks Cheapest EB05 One Piece Heroines Edition Vol.2 Booster Box in US stores on 28 Dec 2026: US$174.99 at On-Board Gaming.",
       "answerAge": 1,
       "ldTypes": [
         "Organization",

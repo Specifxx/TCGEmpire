@@ -1,6 +1,6 @@
 {
   "origin": "https://ygocompare.com",
-  "at": "2026-12-29T00:34:47.433Z",
+  "at": "2026-12-29T01:08:42.881Z",
   "home": {
     "status": 200,
     "final": "https://ygocompare.com/",
@@ -49,7 +49,7 @@
     "vsPages": 1
   },
   "sitemap": {
-    "urls": 921,
+    "urls": 920,
     "files": 1,
     "status": {},
     "groups": {
@@ -57,7 +57,7 @@
       "/sets": 227,
       "/blog": 12,
       "/sealed": 10,
-      "/preorders": 6,
+      "/preorders": 5,
       "/tools": 4,
       "/": 1,
       "/movers": 1,
@@ -83,9 +83,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Yu-Gi-Oh! Booster Box Prices",
-      "kb": 269,
+      "kb": 270,
       "mainStartsAtKb": 25,
-      "textChars": 8247,
+      "textChars": 8375,
       "priceInHtml": true,
       "answer": "Glorious Victors Booster Box [1st Edition] in US stores , checked by YGO Compare on 28 December 2026 : $40.00 at Skybox Collectibles .",
       "answerAge": 1,
@@ -783,9 +783,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Yu-Gi-Oh! pre-orders",
-      "kb": 127,
+      "kb": 124,
       "mainStartsAtKb": 23,
-      "textChars": 1928,
+      "textChars": 1767,
       "priceInHtml": true,
       "answer": "Immortal Phoenix pre-orders in US stores , checked by YGO Compare on 28 December 2026 : Booster Box [1st Edition] $60.00 at Skybox Collectibles .",
       "answerAge": 1,
@@ -793,6 +793,62 @@
         "FAQPage",
         "Question",
         "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "YGO Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://ygocompare.com/preorders/immortal-phoenix",
+      "final": "https://ygocompare.com/preorders/immortal-phoenix",
+      "title": "Yu-Gi-Oh! Immortal Phoenix Booster Box Pre-Order Prices",
+      "description": "Immortal Phoenix pre-order prices: booster boxes, packs and sealed from every Yu-Gi-Oh! store we track, cheapest first, in your currency. Out 29 January 2027.",
+      "canonical": "https://ygocompare.com/preorders/immortal-phoenix",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Immortal Phoenix pre-order prices",
+      "kb": 154,
+      "mainStartsAtKb": 23,
+      "textChars": 2488,
+      "priceInHtml": true,
+      "answer": "Immortal Phoenix pre-orders in US stores , checked by YGO Compare on 28 December 2026 : Booster Box [1st Edition] $60.00 at Skybox Collectibles .",
+      "answerAge": 1,
+      "ldTypes": [
+        "FAQPage",
+        "Question",
+        "Answer",
+        "ItemList",
+        "ListItem",
+        "BreadcrumbList"
       ],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -883,62 +939,6 @@
       }
     },
     {
-      "url": "https://ygocompare.com/preorders/glorious-victors",
-      "final": "https://ygocompare.com/preorders/glorious-victors",
-      "title": "Yu-Gi-Oh! Glorious Victors Booster Box Prices | YGO Compare",
-      "description": "Glorious Victors booster box and sealed prices from every Yu-Gi-Oh! store we track, in-stock first, in your currency, updated daily. Released 4 December 2026.",
-      "canonical": "https://ygocompare.com/preorders/glorious-victors",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Glorious Victors booster box prices",
-      "kb": 210,
-      "mainStartsAtKb": 23,
-      "textChars": 3525,
-      "priceInHtml": true,
-      "answer": "Glorious Victors prices in US stores , checked by YGO Compare on 28 December 2026 : Booster Box [1st Edition] $40.00 at Skybox Collectibles , Booster Pack [1st Edition] $2.99 at Cash Cards Unlimited .",
-      "answerAge": 1,
-      "ldTypes": [
-        "FAQPage",
-        "Question",
-        "Answer",
-        "ItemList",
-        "ListItem",
-        "BreadcrumbList"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 0,
-        "tagged": 0,
-        "ebay": [
-          0,
-          0
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 4,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "YGO Compare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": true
-      }
-    },
-    {
       "url": "https://ygocompare.com/tools/deal-finder",
       "final": "https://ygocompare.com/tools/deal-finder",
       "title": "Yu-Gi-Oh! Deal Finder — cards selling below market | YGO Compare",
@@ -950,7 +950,7 @@
       "h1Text": "Yu-Gi-Oh! Deal Finder",
       "kb": 291,
       "mainStartsAtKb": 23,
-      "textChars": 6879,
+      "textChars": 6862,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 28 December 2026",
       "answerAge": 1,
@@ -1099,9 +1099,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Yu-Gi-Oh! Booster Box Prices",
-      "kb": 269,
+      "kb": 270,
       "mainStartsAtKb": 25,
-      "textChars": 8247,
+      "textChars": 8375,
       "priceInHtml": true,
       "answer": "Glorious Victors Booster Box [1st Edition] in US stores , checked by YGO Compare on 28 December 2026 : $40.00 at Skybox Collectibles .",
       "answerAge": 1,

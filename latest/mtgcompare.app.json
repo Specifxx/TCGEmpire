@@ -1,6 +1,6 @@
 {
   "origin": "https://mtgcompare.app",
-  "at": "2026-12-29T00:33:31.071Z",
+  "at": "2026-12-29T01:06:35.245Z",
   "home": {
     "status": 200,
     "final": "https://mtgcompare.app/",
@@ -49,11 +49,11 @@
     "vsPages": 11
   },
   "sitemap": {
-    "urls": 3100,
+    "urls": 3153,
     "files": 1,
     "status": {},
     "groups": {
-      "/*/p": 1950,
+      "/*/p": 2004,
       "/card-prices": 354,
       "/*/sets": 331,
       "/*/type": 149,
@@ -75,8 +75,8 @@
       "/*/stores": 7,
       "/*/this-week": 7,
       "/*/daily": 7,
-      "/*/price-moves": 6,
       "/*/releases": 5,
+      "/*/price-moves": 5,
       "/": 1,
       "/us": 1,
       "/au": 1,
@@ -113,9 +113,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "MTG booster box, bundle & Commander deck prices, cheapest first.",
-      "kb": 397,
+      "kb": 398,
       "mainStartsAtKb": 45,
-      "textChars": 3940,
+      "textChars": 4086,
       "priceInHtml": true,
       "answer": " Cheapest Star Trek Play Booster Box in US stores on 29 Dec 2026 : $104.99 at Gator's Card Den.",
       "answerAge": 0,
@@ -224,21 +224,21 @@
       }
     },
     {
-      "url": "https://mtgcompare.app/us/p/foundations-play-booster-box",
-      "final": "https://mtgcompare.app/us/p/foundations-play-booster-box",
-      "title": "MTG Foundations Play Booster Box price in the US",
-      "description": "MTG Foundations Play Booster Box: in stock at 18 US stores and on TCGplayer, from $164.99 today. At $4.58 a pack this is the cheapest way to buy Foundations…",
-      "canonical": "https://mtgcompare.app/us/p/foundations-play-booster-box",
+      "url": "https://mtgcompare.app/us/p/bloomburrow-commander-deck-animated-army",
+      "final": "https://mtgcompare.app/us/p/bloomburrow-commander-deck-animated-army",
+      "title": "MTG Bloomburrow Commander Deck - Animated Army price, US",
+      "description": "MTG Bloomburrow Commander Deck - Animated Army: in stock at 2 US stores and on TCGplayer, from $89.82 today. Every store's price and stock, checked about…",
+      "canonical": "https://mtgcompare.app/us/p/bloomburrow-commander-deck-animated-army",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "MTG Foundations Play Booster Box",
-      "kb": 592,
+      "h1Text": "MTG Bloomburrow Commander Deck - Animated Army",
+      "kb": 527,
       "mainStartsAtKb": 45,
-      "textChars": 15420,
+      "textChars": 11737,
       "priceInHtml": true,
-      "answer": " Cheapest in-stock price for MTG Foundations Play Booster Box in US stores (checked by MTG Compare 28 Dec 2026 ): $164.99 at Time Travelers Online , 18 of 69 US stores in stock.",
-      "answerAge": 1,
+      "answer": " Cheapest in-stock price for MTG Bloomburrow Commander Deck - Animated Army in US stores (checked by MTG Compare 29 Dec 2026 ): $90.00 at Dynamic Card Collectors ( $89.82 on TCGplayer) , 2 of 34 US stores in stock.",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -259,15 +259,79 @@
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 31,
-        "tagged": 31,
+        "total": 30,
+        "tagged": 30,
         "ebay": [
           15,
           15
         ],
         "tcgplayer": [
+          14,
+          14
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "MTG Compare",
+        "orgName": "MTG Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://mtgcompare.app/uk/p/the-hobbit-play-booster-box",
+      "final": "https://mtgcompare.app/uk/p/the-hobbit-play-booster-box",
+      "title": "MTG The Hobbit Play Booster Box price in the UK",
+      "description": "MTG The Hobbit Play Booster Box: in stock at 21 UK stores, from £129.95 today. At £4.33 a pack this is the cheapest way to buy The Hobbit packs in the UK…",
+      "canonical": "https://mtgcompare.app/uk/p/the-hobbit-play-booster-box",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "MTG The Hobbit Play Booster Box",
+      "kb": 552,
+      "mainStartsAtKb": 45,
+      "textChars": 14390,
+      "priceInHtml": true,
+      "answer": " Cheapest in-stock price for MTG The Hobbit Play Booster Box in UK stores (checked by MTG Compare 29 Dec 2026 ): £129.95 at Collectors Kingdom , 21 of 33 UK stores in stock.",
+      "answerAge": 0,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Product",
+        "Brand",
+        "Thing",
+        "AggregateOffer",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 30,
+        "tagged": 30,
+        "ebay": [
           15,
           15
+        ],
+        "tcgplayer": [
+          14,
+          14
         ],
         "amazon": [
           1,
@@ -288,66 +352,6 @@
       }
     },
     {
-      "url": "https://mtgcompare.app/uk/p/foundations-commander-deck-reign-of-dragons",
-      "final": "https://mtgcompare.app/uk/p/foundations-commander-deck-reign-of-dragons",
-      "title": "MTG Foundations Commander Deck - Reign of Dragons price, UK",
-      "description": "MTG Foundations Commander Deck - Reign of Dragons: compare price and stock across UK stores. Every store's price and stock, checked about twice a day.",
-      "canonical": "https://mtgcompare.app/uk/p/foundations-commander-deck-reign-of-dragons",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "MTG Foundations Commander Deck - Reign of Dragons",
-      "kb": 525,
-      "mainStartsAtKb": 45,
-      "textChars": 11584,
-      "priceInHtml": true,
-      "answer": "(price and date near the top, not in one sentence) 29 Dec 2026",
-      "answerAge": 0,
-      "ldTypes": [
-        "BreadcrumbList",
-        "ListItem",
-        "FAQPage",
-        "Question",
-        "Answer",
-        "Organization",
-        "ContactPoint",
-        "WebSite",
-        "SearchAction",
-        "EntryPoint"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": true,
-      "buyLinks": {
-        "total": 32,
-        "tagged": 32,
-        "ebay": [
-          17,
-          17
-        ],
-        "tcgplayer": [
-          14,
-          14
-        ],
-        "amazon": [
-          1,
-          1
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 2,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "MTG Compare",
-        "orgName": "MTG Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
       "url": "https://mtgcompare.app/card-prices",
       "final": "https://mtgcompare.app/card-prices",
       "title": "MTG Card Prices: Every Magic Card by Set | MTG Compare",
@@ -361,8 +365,8 @@
       "mainStartsAtKb": 44,
       "textChars": 16905,
       "priceInHtml": true,
-      "answer": "(price and date near the top, not in one sentence) 27 Dec 2026",
-      "answerAge": 2,
+      "answer": "(price and date near the top, not in one sentence) 29 Dec 2026",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -532,7 +536,7 @@
       "h1Text": "Magic: The Gathering sets in order",
       "kb": 396,
       "mainStartsAtKb": 45,
-      "textChars": 5671,
+      "textChars": 5670,
       "priceInHtml": false,
       "answer": null,
       "answerAge": -38,
@@ -812,8 +816,8 @@
     {
       "url": "https://mtgcompare.app/nz/type/bundles",
       "final": "https://mtgcompare.app/nz/type/bundles",
-      "title": "MTG Bundle prices in New Zealand: from NZ$74.99",
-      "description": "Reality Fracture Bundle from NZ$74.99 in New Zealand. Compare 24 MTG bundle by price and availability before shipping.",
+      "title": "MTG Bundle prices in New Zealand: from NZ$75.00",
+      "description": "Aetherdrift Bundle from NZ$75.00 in New Zealand. Compare 24 MTG bundle by price and availability before shipping.",
       "canonical": "https://mtgcompare.app/nz/type/bundles",
       "selfCanonical": true,
       "noindex": false,
@@ -821,10 +825,10 @@
       "h1Text": "MTG Bundles in New Zealand",
       "kb": 410,
       "mainStartsAtKb": 46,
-      "textChars": 3576,
+      "textChars": 3554,
       "priceInHtml": true,
-      "answer": " The lowest in-stock price MTG Compare found in New Zealand on 28 Dec 2026 is NZ$74.99 NZD for Reality Fracture Bundle .",
-      "answerAge": 1,
+      "answer": " The lowest in-stock price MTG Compare found in New Zealand on 29 Dec 2026 is NZ$75.00 NZD for Aetherdrift Bundle .",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -877,12 +881,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Best MTG Booster Boxes to Buy Right Now (December 2026)",
-      "kb": 526,
+      "kb": 530,
       "mainStartsAtKb": 45,
-      "textChars": 16438,
+      "textChars": 16583,
       "priceInHtml": true,
-      "answer": " Best Play Booster box in the US on 28 Dec 2026 : Aetherdrift, $99.95 at Geekery Games ($3.33 a pack, 72 stores).",
-      "answerAge": 1,
+      "answer": " Best Play Booster box in the US on 29 Dec 2026 : Aetherdrift, $99.95 at Geekery Games ($3.33 a pack, 74 stores).",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -1253,7 +1257,7 @@
       "mainStartsAtKb": 44,
       "textChars": 932,
       "priceInHtml": true,
-      "answer": " Best on 29 Dec 2026 : Star Trek Play Booster Box, with US$101 of cards in an average box and the cheapest US box at US$105 (96% back).",
+      "answer": " Best on 29 Dec 2026 : Star Trek Play Booster Box, with US$102 of cards in an average box and the cheapest US box at US$105 (97% back).",
       "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
@@ -1300,7 +1304,7 @@
       "url": "https://mtgcompare.app/au/box-value/star-trek",
       "final": "https://mtgcompare.app/au/box-value/star-trek",
       "title": "Is an MTG Star Trek Box Worth Opening? Expected Value (AU) | MTG Compare",
-      "description": "Is a Star Trek box worth opening? On average a Play Booster Box opens to about $101 in cards (box $105); a Collector Booster Box opens to about $296 in cards (box $380). Worked out from Wizards' published pull rates and TCGplayer prices, with the best pulls and their odds.",
+      "description": "Is a Star Trek box worth opening? On average a Play Booster Box opens to about $102 in cards (box $105); a Collector Booster Box opens to about $296 in cards (box $380). Worked out from Wizards' published pull rates and TCGplayer prices, with the best pulls and their odds.",
       "canonical": "https://mtgcompare.app/au/box-value/star-trek",
       "selfCanonical": true,
       "noindex": false,
@@ -1358,13 +1362,13 @@
       "url": "https://mtgcompare.app/uk/box-value/lorwyn-eclipsed",
       "final": "https://mtgcompare.app/uk/box-value/lorwyn-eclipsed",
       "title": "Is an MTG Lorwyn Eclipsed Box Worth Opening? Expected Value (UK) | MTG Compare",
-      "description": "Is a Lorwyn Eclipsed box worth opening? On average a Play Booster Box opens to about $68 in cards (box $100); a Collector Booster Box opens to about $165 in cards (box $400). Worked out from Wizards' published pull rates and TCGplayer prices, with the best pulls and their odds.",
+      "description": "Is a Lorwyn Eclipsed box worth opening? On average a Play Booster Box opens to about $69 in cards (box $100); a Collector Booster Box opens to about $166 in cards (box $400). Worked out from Wizards' published pull rates and TCGplayer prices, with the best pulls and their odds.",
       "canonical": "https://mtgcompare.app/uk/box-value/lorwyn-eclipsed",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Is a MTG Lorwyn Eclipsed box worth opening?",
-      "kb": 324,
+      "kb": 325,
       "mainStartsAtKb": 45,
       "textChars": 3496,
       "priceInHtml": true,
@@ -1422,12 +1426,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "MTG Nauctis: The Sunken Realm pre-order prices in United States",
-      "kb": 1493,
+      "kb": 1496,
       "mainStartsAtKb": 46,
-      "textChars": 88070,
+      "textChars": 88027,
       "priceInHtml": true,
-      "answer": " Cheapest Nauctis: The Sunken Realm pre-orders in US stores on 28 Dec 2026 : Play Booster Box $107.99 at Collector Store , Collector Booster Box $349.99 at Collector Store .",
-      "answerAge": 1,
+      "answer": " Cheapest Nauctis: The Sunken Realm pre-orders in US stores on 29 Dec 2026 : Play Booster Box $107.99 at Collector Store , Collector Booster Box $375 at Card x Cards .",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -1628,8 +1632,8 @@
     "13 of 24 pages have no question heading or FAQ to quote"
   ],
   "agentLinks": {
-    "total": 173,
-    "tagged": 173,
+    "total": 170,
+    "tagged": 170,
     "pct": 100
   }
 }
