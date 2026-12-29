@@ -13,7 +13,7 @@ import { cardThumbProps } from "@/lib/card-image-url";
  * motion is CSS (globals.css, `show:start`); this is a client component only for the price's market.
  */
 export function HeroCards({ cards }: { cards: CardTileData[] }) {
-  const { price, fmt } = useCountry();
+  const { country, price, fmt } = useCountry();
   const hand = heroCards(cards);
   if (hand.length < 3) return null;
   const mid = (hand.length - 1) / 2;
@@ -21,6 +21,7 @@ export function HeroCards({ cards }: { cards: CardTileData[] }) {
     <ul className="show-hand" aria-label="Most wanted cards today">
       {hand.map((c, n) => {
         const cents = price(c);
+        const stores = c.storeCounts?.[country] ?? 0;
         const name = cardDisplayName(c.name, c);
         const img = cardThumbProps(c, "(max-width: 767px) 100px, 200px");
         return (
@@ -28,7 +29,17 @@ export function HeroCards({ cards }: { cards: CardTileData[] }) {
             <CardQuickLink card={c} className="show-card">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img {...img} alt={name} width={300} height={419} decoding="async" />
-              {cents != null && <span className="show-price num">{fmt(cents)}</span>}
+              {cents != null && (
+                <span className="show-price num">
+                  {fmt(cents)}
+                  {stores > 0 && (
+                    <span className="show-stores">
+                      {" "}
+                      · {stores} {stores === 1 ? "store" : "stores"}
+                    </span>
+                  )}
+                </span>
+              )}
             </CardQuickLink>
           </li>
         );

@@ -31054,3 +31054,16 @@ paid clicks watch 4.8% (6/125) vs buy 4.4% (6/135), p 0.891; store clicks 16.0% 
 control stays, so the button, its boot script, its CSS, its surfaces and `lib/sealed-buy-test.ts` are removed. OP Compare's twin
 (`op-sealed-buy`) DID win on paid clicks (3.7% vs 12.2%, p 0.024) and already ships "buy" to everyone there; OP's Watch was its
 only main action, where Rift's sealed page already led with prices, which is the likely reason the two differ.
+
+## 2026-12-29 · The home page says what we are, and stops lagging on phones (owner)
+
+"I want people to know we are a price comparison website not a store"; "the dynamic home page is quite laggy on phone so make it better".
+
+- **A line above the headline at every width:** "Price comparison site · N stores" (`components/home/CompareTag.tsx`). Above the h1, not after it: assistants
+  keep about 200 characters from the h1, and those stay today's price.
+- **Every product in the hero says how many stores its price was picked from** ("lowest of 38 stores"; a phone's side cards say "16 stores"), in the visitor's market.
+- **Phones and tablets (under 1024px) draw the same picture for less work.** The cards never stop falling, and a photo enlarged six times under a blur
+  filter, masks over the stage and floor, the glass bar's backdrop blur and two breathing lights were all drawn again for every frame. Plain
+  gradients stand in for them there; the falling cards, their blur-in and the scroll motion stay. A computer is unchanged.
+- Measured on a phone screen with a processor slowed four times: Gundam 13 to 60 frames a second at rest and 26 to 42 while scrolling the hero, Rift 10 to 60
+  and 22 to 44. Never put a filter, mask or backdrop blur back on the stage under 1024px: `tests/hero-phone.test.ts`.

@@ -2746,6 +2746,36 @@ div.ha-browse { position: relative; z-index: 20; width: 100%; margin-block: 0; }
 @keyframes show-slide { from { transform: translateX(1.25rem); } }
 @keyframes show-tile { from { transform: perspective(900px) translateY(3.5rem) rotateX(-26deg) scale(0.92); } }
 @keyframes show-rise { from { transform: translateY(4rem) scale(0.95); } }
+
+/* 6. Phones and tablets draw the same picture for a fraction of the work (owner, 2026-12-29: "quite laggy on phone"). The cards never stop
+   falling, so anything soft that lies over or under them was drawn again 60 times a second: the enlarged blurred photo, the masks, the glass
+   bar's blur, the breathing lights. Plain gradients stand in for them. Never put a filter, a mask or a backdrop blur on the stage here:
+   a slowed phone went from 10-14 frames a second to 60. DECISIONS.md, 2026-12-29. */
+@media (max-width: 1023.98px) {
+  .show-stage { -webkit-mask-image: none; mask-image: none; }
+  .show-stage::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 9rem; background: linear-gradient(rgb(var(--c-ink-950)), transparent); }
+  .show-stage > .show-glow, .show-floor { display: none; }
+  .show-light { animation: none !important; }
+  .show-card::after { animation: none !important; mix-blend-mode: normal; opacity: 0.55; }
+  .show-dock { background: rgb(var(--c-ink-900)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .show-card { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.3), 0 14px 26px -10px rgb(0 0 0 / 0.6); }
+  :root[data-theme="light"] .show-card { box-shadow: 0 0 0 1px rgb(24 30 60 / 0.1), 0 14px 26px -12px rgb(24 30 60 / 0.4); }
+}
+@media (max-width: 1023.98px) and (prefers-reduced-motion: no-preference) {
+  .show-hand > li { animation-name: show-part-phone !important; }
+}
+@keyframes show-part-phone {
+  45% { opacity: 1; }
+  to { transform: translate(calc(var(--i) * var(--step) * 1.2), calc((0.1 + var(--lift) * 2.2) * var(--w))) rotate(calc(var(--turn) * 2.6deg)) scale(calc(1.2 - var(--a) * 0.1)); opacity: 0; }
+}
+
+/* What this site is, on its first screen (owner, 2026-12-29: "I want people to know we are a price comparison website not a store"):
+   components/home/CompareTag.tsx above the headline, and how many stores each price was picked from (.show-stores). */
+.cmp-tag.cmp-tag { display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 0.5rem; margin: 0 auto 0.875rem; padding: 0.375rem 0.875rem; border-radius: 999px; font-size: 0.9375rem; font-weight: 600; line-height: 1.3; letter-spacing: 0; text-transform: none; color: rgb(var(--c-white)); background: rgb(var(--c-brand-400) / 0.16); box-shadow: 0 0 0 1px rgb(var(--c-brand-400) / 0.45) inset; }
+.cmp-tag svg { flex: none; color: rgb(var(--c-brand-400)); }
+.show-stores { font-weight: 500; opacity: 0.8; }
+@media (max-width: 767px) { .cmp-tag.cmp-tag { margin-bottom: 0.625rem; font-size: 0.875rem; } }
+@media (max-width: 639px) { .show-hand > li:not(:nth-child(3)) .show-stores { display: none; } }
 /* show:end */
 
 /* moving:start (owner, 2026-12-28: "more scroll animations where it's shifting between the movers, vanishing stock, price gaps ..."). The home
