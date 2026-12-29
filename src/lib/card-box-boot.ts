@@ -15,7 +15,9 @@
 // (lib/earnings/experiments.ts, cb1) from 21 Dec, end 1 Jan. The winner ships as an ordinary change.
 export const CB1_KEY = "cb1-arm";
 export const CB1_START = "2026-12-18T00:00:00Z";
-export const CB1_END = "2027-01-02T00:00:00Z";
+// CUT 29 Dec 2026 by the cut rule (owner, 20 Dec): paid clickers per seen visitor 7.2% (box) vs 11.8% (off), buy flat; everyone
+// gets "off" and the block stays hidden. DECISIONS.md, 2026-12-29.
+export const CB1_END = "2026-12-29T00:00:00Z";
 export type Cb1Arm = "off" | "box";
 
 export const CB1_BOOT_SCRIPT = `(function(){try{var n=Date.now();if(n<${Date.parse(CB1_START)}||n>=${Date.parse(CB1_END)})return;var v=localStorage.getItem("${CB1_KEY}");if(v!=="off"&&v!=="box"){if(location.pathname.indexOf("/card/")!==0)return;v=Math.random()<0.5?"off":"box";localStorage.setItem("${CB1_KEY}",v);}document.documentElement.setAttribute("data-cb",v);}catch(e){}})();`;

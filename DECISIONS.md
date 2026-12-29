@@ -31126,3 +31126,14 @@ dynamic visual way", and "some suggestions in the search bar for people to click
 - `HomeStory` moves from right under the hero to below the ads, the moving prices, the product rows and the guides, just above the page's closing
   text and questions. This replaces the place given in the entry above. The story itself and the searches under the search box are unchanged.
 - Never put it above an ad, a price row or a product row again. `tests/home-story-place.test.ts`.
+
+## 2026-12-29 · cb1 cut: the set's box on card pages costs paid clicks (owner's cut rule)
+
+The owner's rule (20 Dec): "if they're significantly underperforming, we need to cut them early ... the one that fucked everything up is
+not the answer." The ops monitor flagged cb1 on 29 Dec. Vercel `card_box`, 18-29 Dec, counted by visitor (the coin is per browser):
+
+- off: 296 visitors saw a card page with a box, 65 clicked to buy (22.0%), 35 clicked a paid link (11.8%).
+- box: 222 visitors, 46 buy (20.7%), 16 paid (7.2%). Paid clickers 39% fewer, buy flat. By visitor that is p ≈ 0.1; by visit (571 vs 825
+  visits) paid is 8.2% vs 2.7%, p < 0.001, but box visitors came back far more often, so the visit count leans on a few heavy readers.
+- No measure favours the box, and it ends in 3 days anyway, so it is cut now: `CB1_END` is 29 Dec and the reader line ends there. Every
+  browser gets "off", the block and its reserved height stay hidden. The code stays for now; take it out with the next tidy-up.
