@@ -364,9 +364,6 @@ export default async function HomePage() {
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/home/FlagshipSisters.tsx). */}
       <FlagshipSisters className="-mt-4 max-md:hidden" />
 
-      {/* What the site does, shown while the page scrolls (owner, 2026-12-29). */}
-      <HomeStory />
-
       {/* One section of moving prices (owner, 2026-12-28; HomeMoving.tsx), in place of the boxes shelf, Today's Top Deals and the Premium block. */}
       <HomeMoving dealsByCountry={topDealsByCountry} />
 
@@ -426,6 +423,10 @@ export default async function HomePage() {
 
       {/* The "Guides, news & market updates" band that closed the page went 2026-12-25 (owner: "why do we have 2 guide sections …
           get rid of the guides at the bottom"). HomeReads, high on the page, is the one guides section. */}
+
+      {/* What the site does, shown while the page scrolls: after the ads, the prices and the guides, which stay the page's
+          main focus (owner, 2026-12-29). */}
+      <HomeStory />
 
       {/* About + FAQ: the page's reference text, FOLDED since 2026-11-13 (owner: "cull the features that we show";
           DECISIONS.md "Minimal redesign"). Two native <details>, closed: every word is still in the server HTML for
