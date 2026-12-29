@@ -5,9 +5,6 @@
     "2025riftboundworldsbundle": {
       "US": 61999
     },
-    "2026riftboundworldsbundle": {
-      "US": 14699
-    },
     "KDA|K/DA Couture Collection|EN": {
       "AU": 37170,
       "CA": 38900,
@@ -25,13 +22,13 @@
       "EU": 11900,
       "SG": 18000,
       "UK": 10495,
-      "US": 11999
+      "US": 10899
     },
     "LGC|Booster Case": {
       "CA": 114999,
       "EU": 71400,
       "UK": 71999,
-      "US": 81599
+      "US": 81090
     },
     "LGC|Booster Pack": {
       "AU": 999,
@@ -111,23 +108,23 @@
     },
     "OGN|Booster Box": {
       "AU": 34000,
-      "CA": 16900,
+      "CA": 19499,
       "EU": 16990,
       "SG": 20000,
       "UK": 15000,
-      "US": 13850
+      "US": 13950
     },
     "OGN|Booster Case": {
       "AU": 249995,
       "CA": 139999,
       "EU": 58500,
-      "US": 90000
+      "US": 92300
     },
     "OGN|Booster Pack": {
       "AU": 1900,
       "CA": 999,
       "EU": 1015,
-      "UK": 599,
+      "UK": 700,
       "US": 500
     },
     "OGN|Box Set": {
@@ -161,7 +158,7 @@
       "EU": 2495,
       "SG": 2200,
       "UK": 1500,
-      "US": 2999
+      "US": 3300
     },
     "OGN|Champion Deck (Lee Sin) Display": {
       "AU": 15364,
@@ -224,7 +221,7 @@
     "RAD|Booster Box": {
       "AU": 16995,
       "CA": 12795,
-      "EU": 7900,
+      "EU": 7500,
       "SG": 10854,
       "UK": 7199,
       "US": 8495
@@ -260,7 +257,7 @@
       "EU": 2990
     },
     "RAD|Nexus Night Pack": {
-      "EU": 290,
+      "EU": 280,
       "UK": 400,
       "US": 445
     },
@@ -335,7 +332,7 @@
     },
     "SFD|Booster Box": {
       "AU": 26900,
-      "CA": 19985,
+      "CA": 20074,
       "EU": 8990,
       "SG": 15070,
       "UK": 9430,
@@ -349,7 +346,7 @@
     },
     "SFD|Booster Pack": {
       "AU": 1200,
-      "CA": 916,
+      "CA": 920,
       "EU": 687,
       "UK": 449,
       "US": 600
@@ -386,7 +383,7 @@
       "US": 9133
     },
     "SFD|Champion Deck (Rumble)": {
-      "AU": 2700,
+      "AU": 2795,
       "CA": 1899,
       "EU": 1990,
       "SG": 2123,
@@ -503,7 +500,7 @@
     },
     "UNL|Pre-Rift Kit": {
       "AU": 6900,
-      "CA": 5648,
+      "CA": 4409,
       "EU": 2750,
       "UK": 4500,
       "US": 3919
@@ -524,7 +521,7 @@
     "VEN|Booster Box": {
       "AU": 17495,
       "CA": 12999,
-      "EU": 8890,
+      "EU": 8900,
       "SG": 12061,
       "UK": 7499,
       "US": 9800
@@ -624,7 +621,7 @@
       "EU": 10990,
       "SG": 18408,
       "UK": 10000,
-      "US": 9499
+      "US": 8599
     },
     "leagueoflegendsriftboundstarterdecks": {
       "CA": 7499,
@@ -634,7 +631,7 @@
       "EU": 490
     },
     "legacyboosterbox": {
-      "EU": 10000
+      "EU": 9999
     },
     "legacyvault": {
       "EU": 3000
@@ -724,13 +721,13 @@
     },
     "riftboundworldsbundle2025": {
       "CA": 92499,
-      "US": 59700
+      "US": 59749
     },
     "riftboundworldsbundle2025rwb": {
       "CA": 139999
     },
     "riftboundworldsbundle2026": {
-      "US": 16500
+      "US": 15501
     },
     "riftboundxkdacouturecollection": {
       "US": 24999
@@ -746,7 +743,7 @@
       "EU": 51000
     },
     "riftboundxt1worlds2025championplayerbund": {
-      "EU": 10300
+      "EU": 10000
     },
     "riftboundxworlds2026edition": {
       "EU": 60000
@@ -762,7 +759,7 @@
       "CA": 25000,
       "EU": 10500,
       "UK": 8286,
-      "US": 14000
+      "US": 13990
     },
     "t1worldschampionsignatureeditionbundle": {
       "US": 598501
