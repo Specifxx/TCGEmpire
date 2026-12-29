@@ -2778,29 +2778,41 @@ div.ha-browse { position: relative; z-index: 20; width: 100%; margin-block: 0; }
 @media (max-width: 639px) { .show-hand > li:not(:nth-child(3)) .show-stores { display: none; } }
 /* show:end */
 
-/* moving:start (owner, 2026-12-28: "more scroll animations where it's shifting between the movers, vanishing stock, price gaps ..."). The home
-   page's boards of moving prices (components/home/MovingBoards.tsx): the middle one sharp, its neighbours out of focus at the edges, by each
-   board's own place in the sideways scroller. Quiet otherwise: one surface, one line, no gradient words. */
-.mv { --bw: min(58rem, 100vw - 2.75rem); position: relative; }
+/* moving:start (owner, 2026-12-28: "shifting between the movers, vanishing stock, price gaps ..."; 2026-12-29: the sideways shift was "way too
+   crazy and shifts way too fast"). The home page's boards of moving prices (components/home/MovingBoards.tsx) lie on top of each other on one
+   stage. The stage stands still while the page scrolls `.mv-run`, and one board fades into the next where it is (use-moving-stage.ts). Only
+   opacity and transform move: no blur, no tilt, no sideways slide. */
+.mv { position: relative; }
 .mv-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.15rem 1.5rem; }
 .mv-head h2 { font-size: clamp(1.375rem, 2.6vw, 2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; color: rgb(var(--c-white)); }
 .mv-head p { font-size: 0.875rem; color: rgb(var(--c-slate-400)); }
-.mv-tabs { display: flex; gap: 0.25rem; margin-top: 1rem; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid rgb(var(--c-ink-700)); }
-.mv-tabs > button { position: relative; flex: none; min-height: 2.75rem; padding: 0 0.9rem; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; color: rgb(var(--c-slate-400)); transition: color 0.25s; }
-.mv-tabs > button::after { content: ""; position: absolute; inset: auto 0.9rem 0; height: 2px; border-radius: 2px; background: rgb(var(--c-brand-400)); transform: scaleX(0); transition: transform 0.45s var(--show-ease); }
+.mv-stage { position: relative; }
+.mv-tabs { margin-top: 0.75rem; }
+.mv-pin[data-pin="on"] > .mv-stage { position: sticky; top: var(--mv-top, 5rem); }
+.mv-pin[data-pin="on"] > .mv-run { height: calc(var(--n) * 38svh); }
+.mv-tabs { position: relative; display: flex; gap: 0.25rem; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid rgb(var(--c-ink-700)); }
+.mv-tabs::-webkit-scrollbar { display: none; }
+.mv-tabs > button { position: relative; flex: none; min-height: 2.75rem; padding: 0 0.9rem; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; color: rgb(var(--c-slate-400)); transition: color 0.5s; }
+.mv-tabs > button::before, .mv-tabs > button::after { content: ""; position: absolute; inset: auto 0.9rem 0; height: 2px; border-radius: 2px; background: rgb(var(--c-brand-400)); opacity: 0; transition: opacity 0.5s; }
+.mv-tabs > button::after { transform: scaleX(var(--mv-p, 1)); transform-origin: left; }
 .mv-tabs > button[aria-selected="true"] { color: rgb(var(--c-white)); }
-.mv-tabs > button[aria-selected="true"]::after { transform: none; }
+.mv-tabs > button[aria-selected="true"]::before { opacity: 0.28; }
+.mv-tabs > button[aria-selected="true"]::after { opacity: 1; }
 .mv-tabs > button:hover { color: rgb(var(--c-white)); }
 .mv-tabs > button:focus-visible { outline: 2px solid rgb(var(--c-brand-400)); outline-offset: -3px; border-radius: 0.5rem; }
-/* The scroller runs from edge to edge of the window; the first and last boards can stand in the middle. */
-.mv-track { display: flex; gap: 1.25rem; width: 100vw; margin-inline: calc(50% - 50vw); padding: 1.25rem calc(50vw - var(--bw) / 2); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.mv-track::-webkit-scrollbar, .mv-tabs::-webkit-scrollbar { display: none; }
-.mv-board { flex: none; display: flex; flex-direction: column; width: var(--bw); scroll-snap-align: center; border-radius: 1.5rem; padding: 1.35rem 1.5rem 0.75rem; background: rgb(var(--c-ink-900)); box-shadow: 0 0 0 1px rgb(var(--show-edge) / 0.09), 0 30px 50px -40px rgb(0 0 0 / 0.9); }
-:root[data-theme="light"] .mv-board { box-shadow: 0 0 0 1px rgb(16 40 56 / 0.1), 0 28px 44px -38px rgb(16 40 56 / 0.5); }
-.mv-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.75rem; }
-.mv-top h3 { font-size: 1.125rem; font-weight: 700; color: rgb(var(--c-white)); }
-.mv-top p { font-size: 0.875rem; color: rgb(var(--c-slate-400)); }
-.mv-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.mv-boards { display: grid; min-height: min(46svh, 30rem); margin-top: 1rem; border-radius: 1.5rem; background: rgb(var(--c-ink-900)); box-shadow: 0 0 0 1px rgb(var(--show-edge) / 0.09), 0 30px 50px -40px rgb(0 0 0 / 0.9); touch-action: pan-y; }
+:root[data-theme="light"] .mv-boards { box-shadow: 0 0 0 1px rgb(16 40 56 / 0.1), 0 28px 44px -38px rgb(16 40 56 / 0.5); }
+/* A waiting board stays in the page, hidden: the one before has gone up, the one after comes from below. */
+.mv-board { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(15rem, 1fr) minmax(0, 118svh); gap: 0 2.25rem; align-items: center; min-width: 0; border-radius: inherit; padding: 1.75rem 2rem 1.5rem; visibility: hidden; opacity: 0;
+  background: radial-gradient(60% 90% at 0% 0%, rgb(var(--mv-tint) / 0.13), transparent 70%); }
+.mv-board[data-on] { visibility: visible; opacity: 1; }
+.mv-board { --mv-tint: var(--c-brand-400); }
+.mv-board:nth-child(3n + 2) { --mv-tint: var(--c-gold); }
+.mv-board:nth-child(3n) { --mv-tint: var(--c-slate-400); }
+.mv-count { display: block; font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; color: rgb(var(--c-slate-400)); }
+.mv-top h3 { margin-top: 0.35rem; font-size: clamp(1.75rem, 2.6vw, 2.375rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; color: rgb(var(--c-white)); }
+.mv-top p { margin-top: 0.6rem; font-size: 0.9375rem; line-height: 1.5; color: rgb(var(--c-slate-400)); }
+.mv-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
 .mv-item > a { display: block; }
 .mv-pic { position: relative; display: block; aspect-ratio: 744 / 1039; border-radius: 0.6rem; background: rgb(var(--c-ink-800)); box-shadow: 0 16px 24px -16px rgb(0 0 0 / 0.75); transition: translate 0.35s var(--show-ease); }
 .mv-pic img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
@@ -2814,30 +2826,49 @@ div.ha-browse { position: relative; z-index: 20; width: 100%; margin-block: 0; }
 .mv-sub { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; line-height: 1.5; color: rgb(var(--c-slate-400)); }
 .mv-item.is-faded { pointer-events: none; user-select: none; filter: blur(7px); opacity: 0.55; }
 .mv-item > a:focus-visible, .mv-all:focus-visible, .mv-foot a:focus-visible { outline: 2px solid rgb(var(--c-brand-400)); outline-offset: 3px; border-radius: 0.5rem; }
-.mv-all { display: inline-flex; align-items: center; gap: 0.35rem; align-self: flex-start; min-height: 2.75rem; margin-top: auto; padding-top: 0.35rem; font-size: 0.875rem; font-weight: 600; color: rgb(var(--c-brand-300)); }
-.mv-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; font-size: 0.875rem; color: rgb(var(--c-slate-400)); }
+.mv-all { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; margin-top: 0.6rem; font-size: 0.9375rem; font-weight: 600; color: rgb(var(--c-brand-300)); }
+.mv-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; margin-top: 0.5rem; font-size: 0.875rem; color: rgb(var(--c-slate-400)); }
 .mv-foot a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .mv-foot a, .mv-all { text-underline-offset: 3px; }
 .mv-foot a:hover, .mv-all:hover { color: rgb(var(--c-white)); text-decoration: underline; }
 @media (hover: hover) and (pointer: fine) { .mv-item > a:hover .mv-pic { translate: 0 -5px; } }
+@media (max-width: 1023.98px) {
+  .mv-boards { min-height: 0; }
+  .mv-board { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 1rem; padding: 1.25rem 1.25rem 0.75rem; }
+  .mv-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 1rem; }
+  .mv-top h3 { margin-top: 0; font-size: 1.5rem; }
+  .mv-top p { grid-column: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 0.15rem; font-size: 0.875rem; }
+  .mv-count { display: none; }
+  .mv-all { grid-area: 1 / 2 / span 2; margin-top: 0; font-size: 0.875rem; white-space: nowrap; }
+}
+/* On a phone the four products are a list, so the whole board is in sight at once. */
 @media (max-width: 767px) {
   .mv-tabs { margin-inline: -1rem; padding-inline: 0.35rem; }
-  .mv-track { gap: 0.75rem; padding-block: 1rem 0.75rem; }
-  .mv-board { border-radius: 1.2rem; padding: 1rem 1rem 0.4rem; }
-  .mv-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 0.85rem; margin-top: 0.75rem; }
-  .mv-pic { aspect-ratio: 1 / 1.08; }
-  .mv-pic:not(.mv-box) img { object-position: 50% 12%; }
+  .mv-head p { display: none; }
+  .mv-tabs { margin-top: 0.35rem; }
+  .mv-boards { margin-top: 0.75rem; border-radius: 1.2rem; }
+  .mv-board { gap: 0.6rem; padding: 0.9rem 1rem 0.5rem; }
+  .mv-top h3 { font-size: 1.25rem; }
+  .mv-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .mv-item + .mv-item { border-top: 1px solid rgb(var(--c-ink-700)); }
+  .mv-item > a { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto; grid-template-rows: 1fr auto auto 1fr; gap: 0 0.85rem; min-height: 4.5rem; padding: 0.3rem 0; }
+  .mv-pic { display: contents; }
+  .mv-pic img, .mv-box img { grid-area: 1 / 1 / -1 / 2; align-self: center; width: 3.5rem; height: 3.5rem; padding: 0.25rem; border-radius: 0.7rem; background: #fff; object-fit: contain; mix-blend-mode: normal; }
+  .mv-name { grid-area: 2 / 2; margin: 0; }
+  .mv-sub { grid-area: 3 / 2; margin: 0; }
+  .mv-price { grid-area: 2 / 3; margin: 0; text-align: right; }
+  .mv-badge { grid-area: 3 / 3; position: static; justify-self: end; max-width: none; padding: 0; background: none; box-shadow: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .mv-board { animation: moving-focus linear both; animation-timeline: view(inline); animation-range: cover; }
-  }
+  .mv-board { transform: translateY(1.75rem); transition: opacity 0.3s ease-out, transform 0.5s ease-out, visibility 0s 0.5s; }
+  .mv-board[data-past] { transform: translateY(-1.25rem); }
+  .mv-board[data-on] { transform: none; transition: opacity 0.7s 0.16s ease-out, transform 0.95s 0.1s var(--show-ease), visibility 0s; }
+  .mv-item { transform: translateY(0.9rem); transition: transform 0.5s ease-out; }
+  .mv-board[data-past] .mv-item { transform: translateY(-0.5rem); }
+  .mv-board[data-on] .mv-item { transform: none; transition: transform 1s calc(0.12s + var(--i, 0) * 0.06s) var(--show-ease); }
 }
-@keyframes moving-focus {
-  from { transform: scale(0.86) rotate(-1.2deg); filter: blur(12px); opacity: 0.4; }
-  42%, 58% { transform: none; filter: blur(0); opacity: 1; }
-  to { transform: scale(0.86) rotate(1.2deg); filter: blur(12px); opacity: 0.4; }
-}
+/* Without scripts every board is simply there, one under the other. */
+@media (scripting: none) { .mv-board { grid-area: auto; visibility: visible; opacity: 1; transform: none; } }
 /* moving:end */
 
 /* join:start (owner, 2026-12-25: the solid colour block beside the sign-in form is "annoying … too bright … it should be a lighter color, even
