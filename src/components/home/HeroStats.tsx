@@ -1,5 +1,6 @@
 "use client";
 
+import { CompareTag } from "@/components/home/CompareTag";
 import { useCountry } from "@/components/CountryProvider";
 import { UpdatedAgo } from "@/components/home/UpdatedAgo";
 import type { Country } from "@/lib/country";
@@ -90,5 +91,18 @@ export function HeroStats({
         )}
       </p>
     </div>
+  );
+}
+
+/** The line above the headline (CompareTag), with the store count of the visitor's own market. */
+export function MarketCompareTag({ statsByCountry, lockCountry }: { statsByCountry: Record<Country, MarketStat>; lockCountry?: Country }) {
+  const { country: switcherCountry } = useCountry();
+  const country = lockCountry ?? switcherCountry;
+  const n = statsByCountry[country]?.stores ?? 0;
+  return (
+    <CompareTag>
+      Price comparison site
+      {n > 0 && ` · ${n.toLocaleString("en-US")} ${country} ${n === 1 ? "store" : "stores"}`}
+    </CompareTag>
   );
 }

@@ -4,7 +4,7 @@ import { ParallaxRoot } from "./ParallaxRoot";
 import { CountryHeroToggle } from "@/components/CountryHeroToggle";
 import { SearchBar } from "@/components/SearchBar";
 import { NavIcon, type NavIconName } from "@/components/NavIcon";
-import { HeroStats, type MarketStat } from "./HeroStats";
+import { HeroStats, MarketCompareTag, type MarketStat } from "./HeroStats";
 import { NocturneComing } from "./NocturneComing";
 import { HalloweenDecor } from "./HalloweenDecor";
 import { ChristmasGifts } from "./ChristmasGifts";
@@ -138,6 +138,7 @@ export function CinematicHero({
           <ChristmasGifts />
         </div>
 
+        <MarketCompareTag statsByCountry={statsByCountry} lockCountry={region?.code} />
         <h1 className={`mx-auto max-w-6xl text-[2.6rem] font-extrabold leading-[1.02] tracking-tight text-white sm:text-6xl ${region ? "lg:text-[4rem]" : "lg:text-7xl"}`}>
           <span className="rb-flame-text rb-flame-live">Riftbound</span> Card Prices{region ? ` in ${SHORT_PLACE[region.code]}` : ""}
         </h1>
