@@ -31067,3 +31067,11 @@ only main action, where Rift's sealed page already led with prices, which is the
   gradients stand in for them there; the falling cards, their blur-in and the scroll motion stay. A computer is unchanged.
 - Measured on a phone screen with a processor slowed four times: Gundam 13 to 60 frames a second at rest and 26 to 42 while scrolling the hero, Rift 10 to 60
   and 22 to 44. Never put a filter, mask or backdrop blur back on the stage under 1024px: `tests/hero-phone.test.ts`.
+
+## 2026-12-29 · Riot's Legacy box drawing is on the Legacy pages
+
+Riot announced on 14 December 2026 that its Merch Store is holding a drawing for the Legacy Booster Display ("January Merch Store Update"): email
+sign-ups 6 to 8 January 2027, North America and Europe, one display per person picked, names from 11 January, no price given. Our where-to-buy
+guide still said Riot had announced none. The guide, `/legacy-preorders` and `/sets/legacy` now give the same answer from one place
+(`LEGACY_FROM_RIOT_FAQ`, `LEGACY_MERCH_DRAW` in `lib/sets/legacy.ts`). The pre-order page's block says "closed" by itself after the window and goes on
+release day. No new page. `tests/legacy-merch-draw.test.ts`.
