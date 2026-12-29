@@ -31075,3 +31075,15 @@ sign-ups 6 to 8 January 2027, North America and Europe, one display per person p
 guide still said Riot had announced none. The guide, `/legacy-preorders` and `/sets/legacy` now give the same answer from one place
 (`LEGACY_FROM_RIOT_FAQ`, `LEGACY_MERCH_DRAW` in `lib/sets/legacy.ts`). The pre-order page's block says "closed" by itself after the window and goes on
 release day. No new page. `tests/legacy-merch-draw.test.ts`.
+
+## 2026-12-29 · New-year guide: what each box did, with blocks that move as you scroll (owner)
+
+"We do need more blog posts and more guides across all of our websites ... 2026 in review, what to look for in 2027 ... make them really cool, dynamic, like have
+some scroll animations on the actual blog posts."
+
+- `/blog/riftbound-box-prices-2026-did-waiting-pay` (`lib/content/year-in-boxes-article.ts`): all five boxes on Radiance's release day against now, Radiance week by
+  week, and a Legacy pre-order answer. It links the 2027 roadmap and does not repeat its calendar. Every price is an independent store's
+  (`data/price-history/store-sealed`), never a marketplace's: `data/price-history/sealed` has marketplace rows and, in October, days whose low was not a box.
+- **Moving blocks:** `lib/story.ts` writes a photo shelf, a timeline and price bars as plain HTML, `styles/story.css` moves them with the browser's own scroll
+  timelines. No script; the words and numbers are in the page and nothing is hidden before it scrolls in. Off for reduced motion, and blur only on computers.
+  Place one with `[[story:N]]` in an article's body and the HTML in its `story` list.

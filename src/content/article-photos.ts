@@ -3,6 +3,20 @@
 export type ArticlePhoto = { src: string; alt: string };
 
 export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
+  "riftbound-box-prices-2026-did-waiting-pay": [
+    {
+      "src": "https://tcgplayer-cdn.tcgplayer.com/product/711365_in_1000x1000.jpg",
+      "alt": "Radiance booster box: product photo"
+    },
+    {
+      "src": "https://tcgplayer-cdn.tcgplayer.com/product/661934_in_1000x1000.jpg",
+      "alt": "Spirit Forged booster box: product photo"
+    },
+    {
+      "src": "https://tcgplayer-cdn.tcgplayer.com/product/635368_in_1000x1000.jpg",
+      "alt": "Origins booster box: product photo"
+    }
+  ],
   "is-riftbound-origins-still-being-printed": [
     {
       "src": "https://tcgplayer-cdn.tcgplayer.com/product/635368_in_1000x1000.jpg",
