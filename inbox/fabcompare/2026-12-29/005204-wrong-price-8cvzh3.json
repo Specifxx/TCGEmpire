@@ -1,0 +1,17 @@
+{
+ "v": 1,
+ "at": "2026-12-29T00:52:04Z",
+ "site": "fabcompare",
+ "kind": "wrong-price",
+ "page": "/",
+ "product": "TEST ONLY",
+ "store": "TEST ONLY",
+ "storeUrl": null,
+ "region": null,
+ "shown": null,
+ "actual": null,
+ "issue": null,
+ "note": "Our own check that this form saves. Nothing to fix.",
+ "key": "wrong-price|test only|test only|",
+ "ref": "8CVZH3"
+}
