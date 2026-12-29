@@ -1,1 +1,1 @@
-fabcompare swucompare
+fabcompare
