@@ -250,6 +250,12 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // vs today (off). TCGplayer clicks decide; paid clicks guard, because eBay's untagged app sales make an eBay click worth more than
   // its tags say. RiftCompare's twin is rc-tg1 (lib/tcg-glow.ts), its own coin `tg1-arm`, event `rift_tg1` k = "<arm>:<stage>".
   { id: "tg1", area: "revenue", what: "price lists: the TCGplayer row glows (soft blue wash, left edge, ring on its button) vs today (off)", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["off", "glow"], seen: "seen", goals: ["tcg", "paid", "buy", "ebay"], guard: "paid", from: "2026-12-19", to: "2027-01-01", sequential: true },
+  // lb1, the leaderboard ad (owner, 2026-12-29: "a leaderboard ad to either eBay or TCGPlayer that's nicely designed and do some testing to
+  // see if it actually earns money on tcgprices and dexcompare"; both sites' lib/xp.ts lb1, components/Leaderboard.tsx): one wide ad bar
+  // above the title of the shopping pages. A third of visitors each: none (off, the control), eBay's, TCGplayer's. Exposure: a shopping page,
+  // every arm alike. Two lines against the same control, at half the p bounds. The whole visit decides, never the bar's own clicks.
+  { id: "lb1-ebay", kitId: "lb1", compares: 2, area: "revenue", what: "leaderboard ad above the title of shopping pages: eBay's (ebay) vs none (off)", sites: ["dex", "tcgprices"], event: "xp", kit: true, arms: ["off", "ebay"], seen: "seen", goals: ["paid", "buy", "tcg", "ebay"], guard: "buy", from: "2026-12-31", to: "2027-01-13", sequential: true },
+  { id: "lb1-tcg", kitId: "lb1", compares: 2, area: "revenue", what: "leaderboard ad above the title of shopping pages: TCGplayer's (tcg) vs none (off)", sites: ["dex", "tcgprices"], event: "xp", kit: true, arms: ["off", "tcg"], seen: "seen", goals: ["paid", "buy", "tcg", "ebay"], guard: "buy", from: "2026-12-31", to: "2027-01-13", sequential: true },
   // rc-qv0, the quick view holdout (owner 22 Dec, card "Rift 50/50 test, 29 Dec-12 Jan"; lib/qv-holdout-boot.ts): a tap on a card or
   // sealed quick view entry opens the pop-up (on, the control) or goes straight to the product page (off). Seen = the visit's first such
   // tap in either arm; buy/paid/tcg = the rest of the visit, wherever the click happens (whole visit). Coin `qv0-arm`, event `rift_qv0`.
