@@ -17,6 +17,7 @@ import { faqPage, ldJson, webPage } from "@/lib/jsonld";
 import { pageAlternates, pageOpenGraph } from "@/lib/seo";
 import { setByCode, isPreorderSetCode } from "@/lib/constants";
 import { releaseDateLabel } from "@/lib/release-calendar";
+import { LEGACY_FROM_RIOT_FAQ, LEGACY_MERCH_DRAW, legacyDrawState } from "@/lib/sets/legacy";
 import { SITE_URL } from "@/lib/site";
 import { FamilyDeals } from "@/components/FamilyDeals";
 import { MsrpAlertSignup } from "@/components/MsrpAlertSignup";
@@ -33,8 +34,7 @@ import { buyButtonClass } from "@/lib/buy-button-class";
 // ─────────────────────────────────────────────────────────────────────────────
 // Built 2026-10-25, two days after Radiance released (owner: "create the Legacy
 // pre-orders webpage as well … just in advance"). The same machinery as
-// /radiance-preorders, with none of Radiance's own content (its merch-store
-// draw, its product sheet, its card art): getPreorderGroups() returns every
+// /radiance-preorders, with none of Radiance's own content (its product sheet, its card art): getPreorderGroups() returns every
 // group whose set is still a pre-order, so this page keeps only LGC's.
 //
 // Stores were already listing Legacy when this was built (the public sealed
@@ -116,6 +116,7 @@ const FAQS = [
     q: "Which Legacy products can I pre-order?",
     a: "Riot has announced booster packs and displays, four Champion Decks (Tryndamere, Ashe, Lux and Garen), a Vault Bundle and Pre-Rift kits. Stores open pre-orders on their own schedules; this page lists whichever of them our tracked stores are taking, and leaves out sold-out stores.",
   },
+  LEGACY_FROM_RIOT_FAQ,
   {
     q: "What is in a Legacy booster pack?",
     a: "14 cards: 6 Commons, 3 Uncommons, 1 Legend or Battlefield, 1 foil, 2 Rares or better and 1 Rune or Token. The Legend-or-Battlefield slot is new: Riot replaced one Common slot with it, at roughly 50/50, so a Legacy pack has six Commons instead of seven. Many store pages copy the US distributor's sheet, which lists two Rune or Token slots and an insert as well; that adds up to more than the 14 cards the same sheet states, and Riot has announced only the one change.",
@@ -145,8 +146,8 @@ const RELEASED_FAQS = [
     q: "How much is a Riftbound Legacy booster box?",
     a: "It depends on the store. This page lists every tracked store with a Legacy booster box, pack, Vault Bundle or Champion Deck in stock in your market, in your currency, cheapest first, refreshed daily; sold-out stores are left out.",
   },
-  FAQS[3],
-  FAQS[6],
+  FAQS[4],
+  FAQS[7],
 ];
 
 export function generateMetadata(): Metadata {
@@ -205,6 +206,7 @@ export default async function LegacyPreordersPage() {
   const listed = preorderTableGroups(groups);
   const ebay = ebayLabel(country);
   const now = Date.now();
+  const draw = legacyDrawState(now);
   const allListings = listed.flatMap((g) => g.listings);
   const storesOpen = openStoreCount(allListings, now);
   const openOffers = allListings.filter((l) => offerStock(l, now) === "open").length;
@@ -413,6 +415,32 @@ export default async function LegacyPreordersPage() {
           restocks. Set-generic; the restock email links back to this page. */}
       {set?.comingSoon && (
         <ReleaseAlertSignup setCode={SET_CODE} setName="Legacy" source="preorders" className="mt-6 max-w-lg" />
+      )}
+
+      {/* Riot's Merch Store drawing (announced 14 Dec 2026): what it is and when, and gone on release day. */}
+      {stillUpcoming && (
+        <section className="card-surface mt-8 p-6">
+          <h2 className="text-xl font-extrabold text-white">Buying from Riot: the Merch Store drawing</h2>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-400 [font-feature-settings:'lnum'_1]">
+            {draw === "closed" ? (
+              <>Sign-ups closed on <strong className="text-slate-200">8 January 2027</strong>. Riot picks names from 11 January</>
+            ) : (
+              <>
+                Riot is not taking pre-orders. Its Merch Store is holding a drawing for players in{" "}
+                <strong className="text-slate-200">{LEGACY_MERCH_DRAW.regions}</strong>: sign up by email{" "}
+                <strong className="text-slate-200">
+                  {draw === "open" ? "now, until 8 January 2027" : "from 6 to 8 January 2027"}
+                </strong>{" "}
+                (9:00 AM Pacific, 17:00 UTC). Riot picks names from 11 January
+              </>
+            )}
+            , and each person picked can buy one Legacy Booster Display, sent from launch week. Riot has not given a price.
+            Signing up is not an order, so a store pre-order is the surer way to get a box.{" "}
+            <a href={LEGACY_MERCH_DRAW.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-brand-300 underline-offset-2 hover:underline">
+              Riot&apos;s announcement ↗
+            </a>
+          </p>
+        </section>
       )}
 
       <section className="card-surface mt-8 p-6">

@@ -31054,3 +31054,11 @@ paid clicks watch 4.8% (6/125) vs buy 4.4% (6/135), p 0.891; store clicks 16.0% 
 control stays, so the button, its boot script, its CSS, its surfaces and `lib/sealed-buy-test.ts` are removed. OP Compare's twin
 (`op-sealed-buy`) DID win on paid clicks (3.7% vs 12.2%, p 0.024) and already ships "buy" to everyone there; OP's Watch was its
 only main action, where Rift's sealed page already led with prices, which is the likely reason the two differ.
+
+## 2026-12-29 · Riot's Legacy box drawing is on the Legacy pages
+
+Riot announced on 14 December 2026 that its Merch Store is holding a drawing for the Legacy Booster Display ("January Merch Store Update"): email
+sign-ups 6 to 8 January 2027, North America and Europe, one display per person picked, names from 11 January, no price given. Our where-to-buy
+guide still said Riot had announced none. The guide, `/legacy-preorders` and `/sets/legacy` now give the same answer from one place
+(`LEGACY_FROM_RIOT_FAQ`, `LEGACY_MERCH_DRAW` in `lib/sets/legacy.ts`). The pre-order page's block says "closed" by itself after the window and goes on
+release day. No new page. `tests/legacy-merch-draw.test.ts`.
