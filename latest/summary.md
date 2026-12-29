@@ -1,4 +1,4 @@
-# AEO audit 2026-12-28
+# AEO audit 2026-12-29
 
 _Reader fixed 28 Dec 2026: text in a `<header>` inside `<main>` is now read. Scores from before the fix do not compare for TCG Prices, SWU, FaB, YGO, Lorcana, Cyberpunk, Gundam and CamCompare: that jump is the measurement, not the sites. Same day, old reader to new: TCG Prices 65 to 74, Gundam 77 to 86, CamCompare 80 to 89; GEO TCG Prices 75 to 85, SWU 75 to 85, FaB 75 to 85, Cyberpunk 71 to 81, Gundam 61 to 71, CamCompare 53 to 63._
 
@@ -7,7 +7,7 @@ _Reader fixed 28 Dec 2026: text in a `<header>` inside `<main>` is now read. Sco
 | riftcompare.com | 83 | 2595 | 200 | Organization, Person, Country, ContactPoint, WebSite, SearchAction, EntryPoint, ItemList | robots blocks sampled pages for meta-externalagent (3)<br>7 pages show an answer date older than 3 days |
 | dexcompare.io | 95 | 168 | 200 | FAQPage, Question, Answer, Organization, ContactPoint, WebSite, SearchAction, EntryPoint | 1 pages show an answer date older than 3 days<br>duplicate titles: DexCompare — Pokémon sealed prices & stock from 960 stores |
 | mtgcompare.app | 88 | 3100 | 200 | BreadcrumbList, ListItem, Organization, ContactPoint, WebSite, SearchAction, EntryPoint, Product | 5 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>2 pages show an answer date older than 3 days |
-| opcompare.app | 74 | 1234 | 200 | Organization, Country, ContactPoint, WebSite, SearchAction, EntryPoint, ItemList, ListItem | robots blocks sampled pages for meta-externalagent (3)<br>11 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>7 pages show an answer date older than 3 days |
+| opcompare.app | 74 | 1233 | 200 | Organization, Country, ContactPoint, WebSite, SearchAction, EntryPoint, ItemList, ListItem | robots blocks sampled pages for meta-externalagent (3)<br>11 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>7 pages show an answer date older than 3 days |
 | tcgprices.app | 74 | 281 | 200 | Organization, WebSite, ItemList, ListItem, FAQPage, Question, Answer, Product | robots blocks sampled pages for meta-externalagent (2)<br>10 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>3 pages show an answer date older than 3 days |
 | lorcanacompare.com | 84 | 225 | 200 | Organization, WebSite, SearchAction, ItemList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>5 of 19 pages carry no Product/ItemList/Article/FAQ schema<br>2 pages show an answer date older than 3 days<br>duplicate titles: Lorcana Booster Box Prices — 617 Stores | Lorcana Compare |
 | gundamcompare.com | 84 | 1081 | 200 | Organization, WebSite, SearchAction, ItemList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>9 of 16 pages carry no Product/ItemList/Article/FAQ schema<br>2 pages show an answer date older than 3 days<br>duplicate titles: Gundam Booster Box Prices — 393 Stores | Gundam Compare |
@@ -54,8 +54,8 @@ _Reader fixed 28 Dec 2026: text in a `<header>` inside `<main>` is now read. Sco
 |---|---|---|---|---|---|---|
 | riftcompare.com | 53 | 100% | 30/30 | 23/23 | - |  |
 | dexcompare.io | 121 | 100% | 64/64 | 54/54 | 3/3 |  |
-| mtgcompare.app | 171 | 100% | 83/83 | 86/86 | 2/2 |  |
-| opcompare.app | 209 | 100% | 138/138 | 71/71 | - |  |
+| mtgcompare.app | 173 | 100% | 84/84 | 87/87 | 2/2 |  |
+| opcompare.app | 212 | 100% | 141/141 | 71/71 | - |  |
 | tcgprices.app | 0 | - | - | - | - |  |
 | lorcanacompare.com | 0 | - | - | - | - |  |
 | gundamcompare.com | 0 | - | - | - | - |  |

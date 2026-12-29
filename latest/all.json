@@ -1,7 +1,7 @@
 [
   {
     "origin": "https://riftcompare.com",
-    "at": "2026-12-28T23:51:34.952Z",
+    "at": "2026-12-29T00:33:06.703Z",
     "home": {
       "status": 200,
       "final": "https://riftcompare.com/",
@@ -1724,7 +1724,7 @@
   },
   {
     "origin": "https://dexcompare.io",
-    "at": "2026-12-28T23:51:52.041Z",
+    "at": "2026-12-29T00:33:20.157Z",
     "home": {
       "status": 200,
       "final": "https://dexcompare.io/",
@@ -1883,7 +1883,7 @@
         "h1Text": "Best Pokémon Booster Boxes to Buy Right Now (December 2026)",
         "kb": 476,
         "mainStartsAtKb": 45,
-        "textChars": 14851,
+        "textChars": 14847,
         "priceInHtml": true,
         "answer": " Best booster box in the US on 28 Dec 2026 : Perfect Order, $159.95 at MH Deals Plus ($4.44 a pack, 72 stores).",
         "answerAge": 1,
@@ -2067,7 +2067,7 @@
         "h1Text": "Pokémon Delta Reign Elite Trainer Box",
         "kb": 641,
         "mainStartsAtKb": 45,
-        "textChars": 16153,
+        "textChars": 16138,
         "priceInHtml": true,
         "answer": " Cheapest in-stock price for Pokémon Delta Reign Elite Trainer Box in US stores (checked by DexCompare 28 Dec 2026 ): $54.99 at Gator's Card Den , 99 of 138 US stores in stock.",
         "answerAge": 1,
@@ -2131,7 +2131,7 @@
         "h1Text": "Pokémon Ascended Heroes Booster Bundle",
         "kb": 590,
         "mainStartsAtKb": 45,
-        "textChars": 16221,
+        "textChars": 16206,
         "priceInHtml": true,
         "answer": " Cheapest in-stock price for Pokémon Ascended Heroes Booster Bundle in US stores (checked by DexCompare 28 Dec 2026 ): $73.99 at Miniature Market , 35 of 83 US stores in stock.",
         "answerAge": 1,
@@ -2195,7 +2195,7 @@
         "h1Text": "Phantasmal Flames Pokémon Center Elite Trainer Box",
         "kb": 545,
         "mainStartsAtKb": 46,
-        "textChars": 15206,
+        "textChars": 15198,
         "priceInHtml": true,
         "answer": " Cheapest in-stock price for Phantasmal Flames Pokémon Center Elite Trainer Box in US stores (checked by DexCompare 28 Dec 2026 ): $223.72 at Croma TCG ( $218.89 on TCGplayer) , 17 of 41 US stores in stock.",
         "answerAge": 1,
@@ -2685,7 +2685,7 @@
         "h1Text": "Pokémon Elite Trainer Boxes in the US",
         "kb": 540,
         "mainStartsAtKb": 46,
-        "textChars": 10253,
+        "textChars": 10252,
         "priceInHtml": true,
         "answer": " The lowest in-stock price DexCompare found in the US on 28 Dec 2026 is $54.99 USD for Delta Reign Elite Trainer Box .",
         "answerAge": 1,
@@ -3059,7 +3059,7 @@
   },
   {
     "origin": "https://mtgcompare.app",
-    "at": "2026-12-28T23:52:07.614Z",
+    "at": "2026-12-29T00:33:31.071Z",
     "home": {
       "status": 200,
       "final": "https://mtgcompare.app/",
@@ -3174,10 +3174,10 @@
         "h1Text": "MTG booster box, bundle & Commander deck prices, cheapest first.",
         "kb": 397,
         "mainStartsAtKb": 45,
-        "textChars": 4029,
+        "textChars": 3940,
         "priceInHtml": true,
-        "answer": " Cheapest Star Trek Play Booster Box in US stores on 28 Dec 2026 : $104.95 at Josh's Cards.",
-        "answerAge": 1,
+        "answer": " Cheapest Star Trek Play Booster Box in US stores on 29 Dec 2026 : $104.99 at Gator's Card Den.",
+        "answerAge": 0,
         "ldTypes": [
           "BreadcrumbList",
           "ListItem",
@@ -3229,12 +3229,12 @@
         "noindex": false,
         "h1": 1,
         "h1Text": "MTG Secret Lair: Ultimate Edition Box",
-        "kb": 431,
+        "kb": 432,
         "mainStartsAtKb": 45,
-        "textChars": 9170,
+        "textChars": 9163,
         "priceInHtml": true,
-        "answer": " Cheapest in-stock price for MTG Secret Lair: Ultimate Edition Box in Australian stores (checked by MTG Compare 28 Dec 2026 ): A$490 at Pro Gamers , 3 of 3 Australian stores in stock.",
-        "answerAge": 1,
+        "answer": " Cheapest in-stock price for MTG Secret Lair: Ultimate Edition Box in Australian stores (checked by MTG Compare 29 Dec 2026 ): A$490 at Pro Gamers , 3 of 3 Australian stores in stock.",
+        "answerAge": 0,
         "ldTypes": [
           "BreadcrumbList",
           "ListItem",
@@ -3294,7 +3294,7 @@
         "h1Text": "MTG Foundations Play Booster Box",
         "kb": 592,
         "mainStartsAtKb": 45,
-        "textChars": 15435,
+        "textChars": 15420,
         "priceInHtml": true,
         "answer": " Cheapest in-stock price for MTG Foundations Play Booster Box in US stores (checked by MTG Compare 28 Dec 2026 ): $164.99 at Time Travelers Online , 18 of 69 US stores in stock.",
         "answerAge": 1,
@@ -3358,10 +3358,10 @@
         "h1Text": "MTG Foundations Commander Deck - Reign of Dragons",
         "kb": 525,
         "mainStartsAtKb": 45,
-        "textChars": 11594,
+        "textChars": 11584,
         "priceInHtml": true,
-        "answer": "(price and date near the top, not in one sentence) 28 Dec 2026",
-        "answerAge": 1,
+        "answer": "(price and date near the top, not in one sentence) 29 Dec 2026",
+        "answerAge": 0,
         "ldTypes": [
           "BreadcrumbList",
           "ListItem",
@@ -3648,10 +3648,10 @@
         "h1Text": "MTG Ravnica Allegiance",
         "kb": 375,
         "mainStartsAtKb": 47,
-        "textChars": 2991,
+        "textChars": 2992,
         "priceInHtml": true,
-        "answer": " Cheapest MTG Ravnica Allegiance prices in the US on 28 Dec 2026 : Bundle $75.98 (on TCGplayer) , Draft Booster Box $160 (5 stores) .",
-        "answerAge": 1,
+        "answer": " Cheapest MTG Ravnica Allegiance prices in the US on 29 Dec 2026 : Bundle $75.98 (1 store) , Draft Booster Box $160 (5 stores) .",
+        "answerAge": 0,
         "ldTypes": [
           "BreadcrumbList",
           "ListItem",
@@ -3706,10 +3706,10 @@
         "h1Text": "MTG Innistrad: Midnight Hunt",
         "kb": 379,
         "mainStartsAtKb": 47,
-        "textChars": 3513,
+        "textChars": 3512,
         "priceInHtml": true,
-        "answer": " Cheapest MTG Innistrad: Midnight Hunt prices in Canada on 28 Dec 2026 : Collector Booster Box C$319.99 (9 stores) , Commander Deck C$59.99 (2 stores) .",
-        "answerAge": 1,
+        "answer": " Cheapest MTG Innistrad: Midnight Hunt prices in Canada on 29 Dec 2026 : Collector Booster Box C$319.99 (9 stores) , Commander Deck C$59.99 (2 stores) .",
+        "answerAge": 0,
         "ldTypes": [
           "BreadcrumbList",
           "ListItem",
@@ -3764,10 +3764,10 @@
         "h1Text": "MTG Play Booster Boxes in Australia",
         "kb": 420,
         "mainStartsAtKb": 46,
-        "textChars": 4338,
+        "textChars": 4337,
         "priceInHtml": true,
-        "answer": " The lowest in-stock price MTG Compare found in Australia on 28 Dec 2026 is A$174.95 AUD for Teenage Mutant Ninja Turtles Play Booster Box .",
-        "answerAge": 1,
+        "answer": " The lowest in-stock price MTG Compare found in Australia on 29 Dec 2026 is A$174.95 AUD for Teenage Mutant Ninja Turtles Play Booster Box .",
+        "answerAge": 0,
         "ldTypes": [
           "BreadcrumbList",
           "ListItem",
@@ -3814,18 +3814,18 @@
         "url": "https://mtgcompare.app/uk/type/collector-booster-boxes",
         "final": "https://mtgcompare.app/uk/type/collector-booster-boxes",
         "title": "MTG Collector Booster Box prices in the UK: from £229.95",
-        "description": "MTG Collector Booster Boxes compared across UK stores: 15 in stock today from £229.95, cheapest first, with 53 products listed in the UK. Prices in GBP.",
+        "description": "MTG Collector Booster Boxes compared across UK stores: 14 in stock today from £229.95, cheapest first, with 53 products listed in the UK. Prices in GBP.",
         "canonical": "https://mtgcompare.app/uk/type/collector-booster-boxes",
         "selfCanonical": true,
         "noindex": false,
         "h1": 1,
         "h1Text": "MTG Collector Booster Boxes in the UK",
-        "kb": 462,
+        "kb": 458,
         "mainStartsAtKb": 47,
-        "textChars": 4729,
+        "textChars": 4581,
         "priceInHtml": true,
-        "answer": " The lowest in-stock price MTG Compare found in the UK on 28 Dec 2026 is £229.95 GBP for March of the Machine: The Aftermath Collector Booster Box .",
-        "answerAge": 1,
+        "answer": " The lowest in-stock price MTG Compare found in the UK on 29 Dec 2026 is £229.95 GBP for March of the Machine: The Aftermath Collector Booster Box .",
+        "answerAge": 0,
         "ldTypes": [
           "BreadcrumbList",
           "ListItem",
@@ -3938,7 +3938,7 @@
         "h1Text": "Best MTG Booster Boxes to Buy Right Now (December 2026)",
         "kb": 526,
         "mainStartsAtKb": 45,
-        "textChars": 16443,
+        "textChars": 16438,
         "priceInHtml": true,
         "answer": " Best Play Booster box in the US on 28 Dec 2026 : Aetherdrift, $99.95 at Geekery Games ($3.33 a pack, 72 stores).",
         "answerAge": 1,
@@ -4002,10 +4002,10 @@
         "h1Text": "Darkhold Destiny MTG: which product to buy in the US",
         "kb": 495,
         "mainStartsAtKb": 45,
-        "textChars": 12564,
+        "textChars": 12558,
         "priceInHtml": true,
-        "answer": " Cheapest Darkhold Destiny pre-orders in the US on 28 Dec 2026 : Play Booster Box $127.99 (10 stores) , Collector Booster Box $455 (7 stores) .",
-        "answerAge": 1,
+        "answer": " Cheapest Darkhold Destiny pre-orders in the US on 29 Dec 2026 : Play Booster Box $127.99 (10 stores) , Collector Booster Box $455 (7 stores) .",
+        "answerAge": 0,
         "ldTypes": [
           "BreadcrumbList",
           "ListItem",
@@ -4065,10 +4065,10 @@
         "h1Text": "Star Trek MTG: which product to buy in the UK",
         "kb": 482,
         "mainStartsAtKb": 45,
-        "textChars": 10699,
+        "textChars": 10690,
         "priceInHtml": true,
-        "answer": " Cheapest Star Trek prices in the UK on 28 Dec 2026 : Play Booster Box £119 (27 stores) , Collector Booster Box £389.95 (7 stores) .",
-        "answerAge": 1,
+        "answer": " Cheapest Star Trek prices in the UK on 29 Dec 2026 : Play Booster Box £119 (27 stores) , Collector Booster Box £389.95 (7 stores) .",
+        "answerAge": 0,
         "ldTypes": [
           "BreadcrumbList",
           "ListItem",
@@ -4312,8 +4312,8 @@
         "mainStartsAtKb": 44,
         "textChars": 932,
         "priceInHtml": true,
-        "answer": " Best on 28 Dec 2026 : Star Trek Play Booster Box, with US$101 of cards in an average box and the cheapest US box at US$105 (96% back).",
-        "answerAge": 1,
+        "answer": " Best on 29 Dec 2026 : Star Trek Play Booster Box, with US$101 of cards in an average box and the cheapest US box at US$105 (96% back).",
+        "answerAge": 0,
         "ldTypes": [
           "BreadcrumbList",
           "ListItem",
@@ -4425,7 +4425,7 @@
         "h1Text": "Is a MTG Lorwyn Eclipsed box worth opening?",
         "kb": 324,
         "mainStartsAtKb": 45,
-        "textChars": 3495,
+        "textChars": 3496,
         "priceInHtml": true,
         "answer": null,
         "answerAge": null,
@@ -4547,10 +4547,10 @@
         "h1Text": "MTG Nauctis: The Sunken Realm pre-order prices in United Kingdom",
         "kb": 1135,
         "mainStartsAtKb": 46,
-        "textChars": 67763,
+        "textChars": 67627,
         "priceInHtml": true,
-        "answer": " Cheapest Nauctis: The Sunken Realm pre-orders in UK stores on 28 Dec 2026 : Play Booster Box £119.95 at Retro Gamer Bros.",
-        "answerAge": 1,
+        "answer": " Cheapest Nauctis: The Sunken Realm pre-orders in UK stores on 29 Dec 2026 : Play Booster Box £119.95 at Retro Gamer Bros.",
+        "answerAge": 0,
         "ldTypes": [
           "BreadcrumbList",
           "ListItem",
@@ -4609,12 +4609,12 @@
         "noindex": false,
         "h1": 1,
         "h1Text": "MTG Nauctis: The Sunken Realm pre-order prices in New Zealand",
-        "kb": 581,
+        "kb": 613,
         "mainStartsAtKb": 45,
-        "textChars": 30554,
+        "textChars": 33266,
         "priceInHtml": true,
-        "answer": " Cheapest Nauctis: The Sunken Realm pre-orders in New Zealand stores on 28 Dec 2026 : Play Booster Box NZ$320 at Card Merchant , Bundle NZ$109.99 at Pop Stop .",
-        "answerAge": 1,
+        "answer": " Cheapest Nauctis: The Sunken Realm pre-orders in New Zealand stores on 29 Dec 2026 : Play Booster Box NZ$320 at Card Merchant , Collector Booster Box NZ$715 at Card Merchant .",
+        "answerAge": 0,
         "ldTypes": [
           "BreadcrumbList",
           "ListItem",
@@ -4635,15 +4635,15 @@
         "schemaProblems": [],
         "sameAs": true,
         "buyLinks": {
-          "total": 16,
-          "tagged": 16,
+          "total": 18,
+          "tagged": 18,
           "ebay": [
-            8,
-            8
+            9,
+            9
           ],
           "tcgplayer": [
-            8,
-            8
+            9,
+            9
           ],
           "amazon": [
             0,
@@ -4687,14 +4687,14 @@
       "13 of 24 pages have no question heading or FAQ to quote"
     ],
     "agentLinks": {
-      "total": 171,
-      "tagged": 171,
+      "total": 173,
+      "tagged": 173,
       "pct": 100
     }
   },
   {
     "origin": "https://opcompare.app",
-    "at": "2026-12-28T23:52:26.910Z",
+    "at": "2026-12-29T00:33:45.971Z",
     "home": {
       "status": 200,
       "final": "https://opcompare.app/",
@@ -4744,12 +4744,12 @@
       "vsPages": 2
     },
     "sitemap": {
-      "urls": 1234,
+      "urls": 1233,
       "files": 2,
       "status": {},
       "groups": {
         "/stores": 401,
-        "/card": 301,
+        "/card": 300,
         "/leaders": 154,
         "/sealed": 148,
         "/sets": 93,
@@ -4793,8 +4793,8 @@
     "robotsBlocked": {
       "meta-externalagent": [
         "/card/mamaragan-op15-078",
-        "/card/trafalgar-law-op05-069-manga",
-        "/card/st-jaygarcia-saturn-op13-083-parallel"
+        "/card/monkey-d-dragon-op07-001-sp",
+        "/card/charlotte-pudding-op17-109-sp"
       ]
     },
     "pages": [
@@ -5048,7 +5048,7 @@
         "noindex": false,
         "h1": 1,
         "h1Text": "Mamaragan",
-        "kb": 610,
+        "kb": 611,
         "mainStartsAtKb": 32,
         "textChars": 15365,
         "priceInHtml": true,
@@ -5107,20 +5107,20 @@
         }
       },
       {
-        "url": "https://opcompare.app/card/trafalgar-law-op05-069-manga",
-        "final": "https://opcompare.app/card/trafalgar-law-op05-069-manga",
-        "title": "Trafalgar Law (Manga) OP05-069 Price — PRB01 | OP Compare",
-        "description": "Trafalgar Law (Manga) OP05-069: the Manga printing of a purple character super rare (OP05-069, Premium Booster -The Best-). [When Attacking] If your opponent has more DON!! cards on their field than you, look at 5 cards from the top o TCGplayer market price US$1,100, cheapest US listing US$900.00. Live prices compared",
-        "canonical": "https://opcompare.app/card/trafalgar-law-op05-069-manga",
+        "url": "https://opcompare.app/card/monkey-d-dragon-op07-001-sp",
+        "final": "https://opcompare.app/card/monkey-d-dragon-op07-001-sp",
+        "title": "Monkey.D.Dragon (SP) OP07-001 Price — EB02 | OP Compare",
+        "description": "Monkey.D.Dragon (SP) OP07-001: the SP printing of a red leader leader (OP07-001, Extra Booster Anime 25th Collection). [Activate: Main] [Once Per Turn] Give up to 2 total of your currently given DON!! cards to 1 of your Character TCGplayer market price US$1,100, cheapest US listing US$899.69. Live prices compared acros",
+        "canonical": "https://opcompare.app/card/monkey-d-dragon-op07-001-sp",
         "selfCanonical": true,
         "noindex": false,
         "h1": 1,
-        "h1Text": "Trafalgar Law Manga",
-        "kb": 434,
+        "h1Text": "Monkey.D.Dragon SP",
+        "kb": 386,
         "mainStartsAtKb": 32,
-        "textChars": 10955,
+        "textChars": 10610,
         "priceInHtml": true,
-        "answer": " OP05-069 As of 28 Dec 2026: US$900.00 at TCGplayer is the cheapest in-stock price in US stores for Trafalgar Law (Manga) OP05-069.",
+        "answer": " OP07-001 As of 28 Dec 2026: US$899.69 at TCGplayer is the cheapest in-stock price in US stores for Monkey.D.Dragon (SP) OP07-001.",
         "answerAge": 1,
         "ldTypes": [
           "Organization",
@@ -5159,7 +5159,7 @@
           "untaggedSample": []
         },
         "geo": {
-          "qHeads": 5,
+          "qHeads": 6,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -5171,20 +5171,20 @@
         }
       },
       {
-        "url": "https://opcompare.app/card/st-jaygarcia-saturn-op13-083-parallel",
-        "final": "https://opcompare.app/card/st-jaygarcia-saturn-op13-083-parallel",
-        "title": "St. Jaygarcia Saturn (Parallel) OP13-083 Price | OP Compare",
-        "description": "St. Jaygarcia Saturn (Parallel) OP13-083: the Parallel (alternate-art) printing of a black character rare (OP13-083, Carrying On His Will). If you have 7 or more cards in your trash, this Character cannot be removed from the field by your opponent's TCGplayer market price US$320.32, cheapest US listing US$200.00. Live",
-        "canonical": "https://opcompare.app/card/st-jaygarcia-saturn-op13-083-parallel",
+        "url": "https://opcompare.app/card/charlotte-pudding-op17-109-sp",
+        "final": "https://opcompare.app/card/charlotte-pudding-op17-109-sp",
+        "title": "Charlotte Pudding (SP) OP17-109 Price — EB05 | OP Compare",
+        "description": "Charlotte Pudding (SP) OP17-109: the SP printing of a yellow character rare (OP17-109, Extra Booster One Piece Heroines Edition Vol. 2). [On Play] You may trash 1 card with a [Trigger] from your hand: Draw 3 cards. TCGplayer market price US$319.18, cheapest US listing US$319.20. Live prices compared across stores in th",
+        "canonical": "https://opcompare.app/card/charlotte-pudding-op17-109-sp",
         "selfCanonical": true,
         "noindex": false,
         "h1": 1,
-        "h1Text": "St. Jaygarcia Saturn Parallel",
-        "kb": 374,
+        "h1Text": "Charlotte Pudding SP",
+        "kb": 486,
         "mainStartsAtKb": 32,
-        "textChars": 9634,
+        "textChars": 13226,
         "priceInHtml": true,
-        "answer": " OP13-083 As of 28 Dec 2026: US$200.00 at TCGplayer is the cheapest in-stock price in US stores for St.",
+        "answer": " OP17-109 As of 28 Dec 2026: US$319.20 at Holo Haven is the cheapest in-stock price in US stores for Charlotte Pudding (SP) OP17-109.",
         "answerAge": 1,
         "ldTypes": [
           "Organization",
@@ -5196,6 +5196,10 @@
           "Product",
           "Brand",
           "AggregateOffer",
+          "Offer",
+          "OfferShippingDetails",
+          "MonetaryAmount",
+          "DefinedRegion",
           "FAQPage",
           "Question",
           "Answer",
@@ -5206,11 +5210,11 @@
         "schemaProblems": [],
         "sameAs": true,
         "buyLinks": {
-          "total": 6,
-          "tagged": 6,
+          "total": 9,
+          "tagged": 9,
           "ebay": [
-            5,
-            5
+            8,
+            8
           ],
           "tcgplayer": [
             1,
@@ -5223,7 +5227,7 @@
           "untaggedSample": []
         },
         "geo": {
-          "qHeads": 5,
+          "qHeads": 6,
           "faq": true,
           "freshLd": true,
           "metaDesc": true,
@@ -5534,21 +5538,21 @@
         }
       },
       {
-        "url": "https://opcompare.app/sealed/starter-deck-9-yamato",
-        "final": "https://opcompare.app/sealed/starter-deck-9-yamato",
-        "title": "ST09 Starter Deck 9: Yamato Price & Where to Buy",
-        "description": "One Piece ST-09 Starter Deck 9: Yamato: from US$20.00 at Mantis Game Studio, in stock, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$13.53.",
-        "canonical": "https://opcompare.app/sealed/starter-deck-9-yamato",
+        "url": "https://opcompare.app/sealed/the-time-of-battle-booster-pack",
+        "final": "https://opcompare.app/sealed/the-time-of-battle-booster-pack",
+        "title": "OP16 The Time of Battle Booster Pack Price & Where to Buy",
+        "description": "One Piece OP-16 The Time of Battle Booster Pack: from US$6.99 at Cards N MO, in stock, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$7.00.",
+        "canonical": "https://opcompare.app/sealed/the-time-of-battle-booster-pack",
         "selfCanonical": true,
         "noindex": false,
         "h1": 1,
-        "h1Text": "ST09 Starter Deck 9: Yamato",
-        "kb": 361,
+        "h1Text": "OP16 The Time of Battle Booster Pack",
+        "kb": 459,
         "mainStartsAtKb": 31,
-        "textChars": 5891,
+        "textChars": 7442,
         "priceInHtml": true,
-        "answer": " released 11 August 2023 As of 28 December 2026: US$20.00 at Mantis Game Studio is the cheapest price in US stores (US$11.99 on TCGplayer) for ST09 Starter Deck 9: Yamato (ST-09 Starter Deck 9: Yamato), in stock at 2 sto",
-        "answerAge": 1236,
+        "answer": " released 12 June 2026 As of 28 December 2026: US$6.99 at Cards N MO is the cheapest price in US stores (US$6.00 on TCGplayer) for OP16 The Time of Battle Booster Pack (OP-16 The Time of Battle), in stock at 14 stores OP",
+        "answerAge": 200,
         "ldTypes": [
           "Organization",
           "Country",
@@ -5843,7 +5847,7 @@
         "h1Text": "OP11 Most Valuable Cards: Top 20 One Piece Cards by Price",
         "kb": 425,
         "mainStartsAtKb": 32,
-        "textChars": 10911,
+        "textChars": 10924,
         "priceInHtml": true,
         "answer": "(price and date near the top, not in one sentence) 28 Dec 2026",
         "answerAge": 1,
@@ -5906,7 +5910,7 @@
         "h1Text": "EB05 Chase Cards: SP, Manga & Secret Rare Prices",
         "kb": 435,
         "mainStartsAtKb": 32,
-        "textChars": 9686,
+        "textChars": 9699,
         "priceInHtml": true,
         "answer": "Bandai: 75+2 card types, “6 types of SP cards”, out 30 October 2026 at US$4.99 a pack.",
         "answerAge": 66,
@@ -5969,7 +5973,7 @@
         "h1Text": "One Piece Card Game Boxing Day Deals 2026: Cheaper Than Black Friday?",
         "kb": 327,
         "mainStartsAtKb": 32,
-        "textChars": 7833,
+        "textChars": 7846,
         "priceInHtml": true,
         "answer": " How we research this Share: X Reddit Facebook Copy link The short version Best against Black Friday in the United States on 28 Dec 2026 : Starter Deck 33: BLUE Kuzan at US$10.79 , against US$14.99 .",
         "answerAge": 4,
@@ -6032,7 +6036,7 @@
         "h1Text": "Spandam Leader OP18-079: Effect, CP Cards & Prices",
         "kb": 378,
         "mainStartsAtKb": 32,
-        "textChars": 9636,
+        "textChars": 9649,
         "priceInHtml": true,
         "answer": "(price and date near the top, not in one sentence) 20 November 2026",
         "answerAge": 39,
@@ -6095,7 +6099,7 @@
         "h1Text": "OP17 Booster Box Price Today (December 2026)",
         "kb": 324,
         "mainStartsAtKb": 32,
-        "textChars": 6528,
+        "textChars": 6541,
         "priceInHtml": true,
         "answer": " On 28 Dec 2026 the OP17 booster box costs US$212.40 at TCGplayer's market price , about US$8.85 a pack .",
         "answerAge": 1,
@@ -6353,14 +6357,14 @@
       "2 of 6 product pages carry no fresh date (schema dateModified/priceValidUntil or a visible date within 3 days)"
     ],
     "agentLinks": {
-      "total": 209,
-      "tagged": 209,
+      "total": 212,
+      "tagged": 212,
       "pct": 100
     }
   },
   {
     "origin": "https://tcgprices.app",
-    "at": "2026-12-28T23:52:46.996Z",
+    "at": "2026-12-29T00:34:01.916Z",
     "home": {
       "status": 200,
       "final": "https://tcgprices.app/",
@@ -7218,9 +7222,9 @@
         "noindex": false,
         "h1": 1,
         "h1Text": "CP05: Granblue Fantasy pre-order prices",
-        "kb": 212,
+        "kb": 209,
         "mainStartsAtKb": 30,
-        "textChars": 3881,
+        "textChars": 3624,
         "priceInHtml": true,
         "answer": " TCGplayer's market price for Shadowverse Evolve Granblue Fantasy (CP05) on 28 December 2026 : Booster Box US$99.99 .",
         "answerAge": 1,
@@ -7274,9 +7278,9 @@
         "noindex": false,
         "h1": 1,
         "h1Text": "UE27ST: Umamusume: Pretty Derby Starter Deck pre-order prices",
-        "kb": 209,
+        "kb": 207,
         "mainStartsAtKb": 30,
-        "textChars": 3891,
+        "textChars": 3634,
         "priceInHtml": false,
         "answer": null,
         "answerAge": 1,
@@ -7809,7 +7813,7 @@
   },
   {
     "origin": "https://lorcanacompare.com",
-    "at": "2026-12-28T23:53:07.946Z",
+    "at": "2026-12-29T00:34:18.742Z",
     "home": {
       "status": 200,
       "final": "https://lorcanacompare.com/",
@@ -9007,7 +9011,7 @@
   },
   {
     "origin": "https://gundamcompare.com",
-    "at": "2026-12-28T23:53:20.984Z",
+    "at": "2026-12-29T00:34:28.568Z",
     "home": {
       "status": 200,
       "final": "https://gundamcompare.com/",
@@ -10014,7 +10018,7 @@
   },
   {
     "origin": "https://cyberpunkcompare.com",
-    "at": "2026-12-28T23:53:32.514Z",
+    "at": "2026-12-29T00:34:37.726Z",
     "home": {
       "status": 200,
       "final": "https://cyberpunkcompare.com/",
@@ -11146,7 +11150,7 @@
   },
   {
     "origin": "https://ygocompare.com",
-    "at": "2026-12-28T23:53:45.350Z",
+    "at": "2026-12-29T00:34:47.433Z",
     "home": {
       "status": 200,
       "final": "https://ygocompare.com/",
@@ -11982,9 +11986,9 @@
         "noindex": false,
         "h1": 1,
         "h1Text": "Structure Deck: HERO Force (All Foil Edition) pre-order prices",
-        "kb": 152,
+        "kb": 151,
         "mainStartsAtKb": 23,
-        "textChars": 2574,
+        "textChars": 2525,
         "priceInHtml": true,
         "answer": " Cheapest pre-orders in US stores , checked by YGO Compare on 28 December 2026 : Structure Deck: HERO Force (All Foil Edition) Deck $19.99 at Saga Concepts .",
         "answerAge": 1,
@@ -12040,7 +12044,7 @@
         "h1Text": "Glorious Victors booster box prices",
         "kb": 210,
         "mainStartsAtKb": 23,
-        "textChars": 3574,
+        "textChars": 3525,
         "priceInHtml": true,
         "answer": "Glorious Victors prices in US stores , checked by YGO Compare on 28 December 2026 : Booster Box [1st Edition] $40.00 at Skybox Collectibles , Booster Pack [1st Edition] $2.99 at Cash Cards Unlimited .",
         "answerAge": 1,
@@ -12378,7 +12382,7 @@
   },
   {
     "origin": "https://swucompare.com",
-    "at": "2026-12-28T23:53:59.936Z",
+    "at": "2026-12-29T00:34:58.059Z",
     "home": {
       "status": 200,
       "final": "https://swucompare.com/",
@@ -13504,7 +13508,7 @@
   },
   {
     "origin": "https://www.fabcompare.app",
-    "at": "2026-12-28T23:54:13.196Z",
+    "at": "2026-12-29T00:35:08.408Z",
     "home": {
       "status": 200,
       "final": "https://www.fabcompare.app/",
@@ -14181,7 +14185,7 @@
         "h1Text": "Armory Deck: Min pre-order prices",
         "kb": 180,
         "mainStartsAtKb": 25,
-        "textChars": 1677,
+        "textChars": 1627,
         "priceInHtml": true,
         "answer": " Cheapest Flesh and Blood Armory Deck: Min pre-orders in US stores, checked by FabCompare on 28 December 2026 : Starter Deck US$29.99 at Many Realms.",
         "answerAge": 1,
@@ -14237,7 +14241,7 @@
         "h1Text": "Silver Age: Outbreak pre-order prices",
         "kb": 180,
         "mainStartsAtKb": 25,
-        "textChars": 1887,
+        "textChars": 1837,
         "priceInHtml": true,
         "answer": " Cheapest Flesh and Blood Silver Age: Outbreak pre-orders in US stores, checked by FabCompare on 28 December 2026 : Deck - A-01, First Cogwarden US$24.99 at WildCardCyclone.",
         "answerAge": 1,
@@ -14635,7 +14639,7 @@
   },
   {
     "origin": "https://wargamecompare.com",
-    "at": "2026-12-28T23:54:26.487Z",
+    "at": "2026-12-29T00:35:18.545Z",
     "home": {
       "status": 200,
       "final": "https://wargamecompare.com/",
@@ -16094,7 +16098,7 @@
   },
   {
     "origin": "https://brickcompare.app",
-    "at": "2026-12-28T23:54:47.403Z",
+    "at": "2026-12-29T00:35:31.677Z",
     "home": {
       "status": 200,
       "final": "https://brickcompare.app/",
@@ -17487,7 +17491,7 @@
   },
   {
     "origin": "https://ripthebox.com",
-    "at": "2026-12-28T23:55:06.991Z",
+    "at": "2026-12-29T00:35:45.321Z",
     "home": {
       "status": 200,
       "final": "https://ripthebox.com/",
@@ -18130,7 +18134,7 @@
   },
   {
     "origin": "https://tcgreleasedates.com",
-    "at": "2026-12-28T23:55:14.313Z",
+    "at": "2026-12-29T00:35:51.476Z",
     "home": {
       "status": 200,
       "final": "https://tcgreleasedates.com/",
@@ -19546,7 +19550,7 @@
   },
   {
     "origin": "https://compareempire.com",
-    "at": "2026-12-28T23:55:29.344Z",
+    "at": "2026-12-29T00:36:03.501Z",
     "home": {
       "status": 200,
       "final": "https://compareempire.com/",
@@ -21128,7 +21132,7 @@
   },
   {
     "origin": "https://kaeyoung.com",
-    "at": "2026-12-28T23:55:47.010Z",
+    "at": "2026-12-29T00:36:17.544Z",
     "home": {
       "status": 503,
       "final": "https://kaeyoung.com/",
@@ -21151,7 +21155,7 @@
   },
   {
     "origin": "https://scentcompare.app",
-    "at": "2026-12-28T23:55:47.236Z",
+    "at": "2026-12-29T00:36:17.651Z",
     "home": {
       "status": 200,
       "final": "https://scentcompare.app/",
@@ -22316,7 +22320,7 @@
   },
   {
     "origin": "https://www.camcompare.app",
-    "at": "2026-12-28T23:56:03.508Z",
+    "at": "2026-12-29T00:36:27.803Z",
     "home": {
       "status": 200,
       "final": "https://www.camcompare.app/",

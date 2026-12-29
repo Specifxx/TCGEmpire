@@ -1,6 +1,6 @@
 {
   "origin": "https://opcompare.app",
-  "at": "2026-12-28T23:52:26.910Z",
+  "at": "2026-12-29T00:33:45.971Z",
   "home": {
     "status": 200,
     "final": "https://opcompare.app/",
@@ -50,12 +50,12 @@
     "vsPages": 2
   },
   "sitemap": {
-    "urls": 1234,
+    "urls": 1233,
     "files": 2,
     "status": {},
     "groups": {
       "/stores": 401,
-      "/card": 301,
+      "/card": 300,
       "/leaders": 154,
       "/sealed": 148,
       "/sets": 93,
@@ -99,8 +99,8 @@
   "robotsBlocked": {
     "meta-externalagent": [
       "/card/mamaragan-op15-078",
-      "/card/trafalgar-law-op05-069-manga",
-      "/card/st-jaygarcia-saturn-op13-083-parallel"
+      "/card/monkey-d-dragon-op07-001-sp",
+      "/card/charlotte-pudding-op17-109-sp"
     ]
   },
   "pages": [
@@ -354,7 +354,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Mamaragan",
-      "kb": 610,
+      "kb": 611,
       "mainStartsAtKb": 32,
       "textChars": 15365,
       "priceInHtml": true,
@@ -413,20 +413,20 @@
       }
     },
     {
-      "url": "https://opcompare.app/card/trafalgar-law-op05-069-manga",
-      "final": "https://opcompare.app/card/trafalgar-law-op05-069-manga",
-      "title": "Trafalgar Law (Manga) OP05-069 Price — PRB01 | OP Compare",
-      "description": "Trafalgar Law (Manga) OP05-069: the Manga printing of a purple character super rare (OP05-069, Premium Booster -The Best-). [When Attacking] If your opponent has more DON!! cards on their field than you, look at 5 cards from the top o TCGplayer market price US$1,100, cheapest US listing US$900.00. Live prices compared",
-      "canonical": "https://opcompare.app/card/trafalgar-law-op05-069-manga",
+      "url": "https://opcompare.app/card/monkey-d-dragon-op07-001-sp",
+      "final": "https://opcompare.app/card/monkey-d-dragon-op07-001-sp",
+      "title": "Monkey.D.Dragon (SP) OP07-001 Price — EB02 | OP Compare",
+      "description": "Monkey.D.Dragon (SP) OP07-001: the SP printing of a red leader leader (OP07-001, Extra Booster Anime 25th Collection). [Activate: Main] [Once Per Turn] Give up to 2 total of your currently given DON!! cards to 1 of your Character TCGplayer market price US$1,100, cheapest US listing US$899.69. Live prices compared acros",
+      "canonical": "https://opcompare.app/card/monkey-d-dragon-op07-001-sp",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Trafalgar Law Manga",
-      "kb": 434,
+      "h1Text": "Monkey.D.Dragon SP",
+      "kb": 386,
       "mainStartsAtKb": 32,
-      "textChars": 10955,
+      "textChars": 10610,
       "priceInHtml": true,
-      "answer": " OP05-069 As of 28 Dec 2026: US$900.00 at TCGplayer is the cheapest in-stock price in US stores for Trafalgar Law (Manga) OP05-069.",
+      "answer": " OP07-001 As of 28 Dec 2026: US$899.69 at TCGplayer is the cheapest in-stock price in US stores for Monkey.D.Dragon (SP) OP07-001.",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -465,7 +465,7 @@
         "untaggedSample": []
       },
       "geo": {
-        "qHeads": 5,
+        "qHeads": 6,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -477,20 +477,20 @@
       }
     },
     {
-      "url": "https://opcompare.app/card/st-jaygarcia-saturn-op13-083-parallel",
-      "final": "https://opcompare.app/card/st-jaygarcia-saturn-op13-083-parallel",
-      "title": "St. Jaygarcia Saturn (Parallel) OP13-083 Price | OP Compare",
-      "description": "St. Jaygarcia Saturn (Parallel) OP13-083: the Parallel (alternate-art) printing of a black character rare (OP13-083, Carrying On His Will). If you have 7 or more cards in your trash, this Character cannot be removed from the field by your opponent's TCGplayer market price US$320.32, cheapest US listing US$200.00. Live",
-      "canonical": "https://opcompare.app/card/st-jaygarcia-saturn-op13-083-parallel",
+      "url": "https://opcompare.app/card/charlotte-pudding-op17-109-sp",
+      "final": "https://opcompare.app/card/charlotte-pudding-op17-109-sp",
+      "title": "Charlotte Pudding (SP) OP17-109 Price — EB05 | OP Compare",
+      "description": "Charlotte Pudding (SP) OP17-109: the SP printing of a yellow character rare (OP17-109, Extra Booster One Piece Heroines Edition Vol. 2). [On Play] You may trash 1 card with a [Trigger] from your hand: Draw 3 cards. TCGplayer market price US$319.18, cheapest US listing US$319.20. Live prices compared across stores in th",
+      "canonical": "https://opcompare.app/card/charlotte-pudding-op17-109-sp",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "St. Jaygarcia Saturn Parallel",
-      "kb": 374,
+      "h1Text": "Charlotte Pudding SP",
+      "kb": 486,
       "mainStartsAtKb": 32,
-      "textChars": 9634,
+      "textChars": 13226,
       "priceInHtml": true,
-      "answer": " OP13-083 As of 28 Dec 2026: US$200.00 at TCGplayer is the cheapest in-stock price in US stores for St.",
+      "answer": " OP17-109 As of 28 Dec 2026: US$319.20 at Holo Haven is the cheapest in-stock price in US stores for Charlotte Pudding (SP) OP17-109.",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -502,6 +502,10 @@
         "Product",
         "Brand",
         "AggregateOffer",
+        "Offer",
+        "OfferShippingDetails",
+        "MonetaryAmount",
+        "DefinedRegion",
         "FAQPage",
         "Question",
         "Answer",
@@ -512,11 +516,11 @@
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 6,
-        "tagged": 6,
+        "total": 9,
+        "tagged": 9,
         "ebay": [
-          5,
-          5
+          8,
+          8
         ],
         "tcgplayer": [
           1,
@@ -529,7 +533,7 @@
         "untaggedSample": []
       },
       "geo": {
-        "qHeads": 5,
+        "qHeads": 6,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -840,21 +844,21 @@
       }
     },
     {
-      "url": "https://opcompare.app/sealed/starter-deck-9-yamato",
-      "final": "https://opcompare.app/sealed/starter-deck-9-yamato",
-      "title": "ST09 Starter Deck 9: Yamato Price & Where to Buy",
-      "description": "One Piece ST-09 Starter Deck 9: Yamato: from US$20.00 at Mantis Game Studio, in stock, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$13.53.",
-      "canonical": "https://opcompare.app/sealed/starter-deck-9-yamato",
+      "url": "https://opcompare.app/sealed/the-time-of-battle-booster-pack",
+      "final": "https://opcompare.app/sealed/the-time-of-battle-booster-pack",
+      "title": "OP16 The Time of Battle Booster Pack Price & Where to Buy",
+      "description": "One Piece OP-16 The Time of Battle Booster Pack: from US$6.99 at Cards N MO, in stock, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$7.00.",
+      "canonical": "https://opcompare.app/sealed/the-time-of-battle-booster-pack",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "ST09 Starter Deck 9: Yamato",
-      "kb": 361,
+      "h1Text": "OP16 The Time of Battle Booster Pack",
+      "kb": 459,
       "mainStartsAtKb": 31,
-      "textChars": 5891,
+      "textChars": 7442,
       "priceInHtml": true,
-      "answer": " released 11 August 2023 As of 28 December 2026: US$20.00 at Mantis Game Studio is the cheapest price in US stores (US$11.99 on TCGplayer) for ST09 Starter Deck 9: Yamato (ST-09 Starter Deck 9: Yamato), in stock at 2 sto",
-      "answerAge": 1236,
+      "answer": " released 12 June 2026 As of 28 December 2026: US$6.99 at Cards N MO is the cheapest price in US stores (US$6.00 on TCGplayer) for OP16 The Time of Battle Booster Pack (OP-16 The Time of Battle), in stock at 14 stores OP",
+      "answerAge": 200,
       "ldTypes": [
         "Organization",
         "Country",
@@ -1149,7 +1153,7 @@
       "h1Text": "OP11 Most Valuable Cards: Top 20 One Piece Cards by Price",
       "kb": 425,
       "mainStartsAtKb": 32,
-      "textChars": 10911,
+      "textChars": 10924,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 28 Dec 2026",
       "answerAge": 1,
@@ -1212,7 +1216,7 @@
       "h1Text": "EB05 Chase Cards: SP, Manga & Secret Rare Prices",
       "kb": 435,
       "mainStartsAtKb": 32,
-      "textChars": 9686,
+      "textChars": 9699,
       "priceInHtml": true,
       "answer": "Bandai: 75+2 card types, “6 types of SP cards”, out 30 October 2026 at US$4.99 a pack.",
       "answerAge": 66,
@@ -1275,7 +1279,7 @@
       "h1Text": "One Piece Card Game Boxing Day Deals 2026: Cheaper Than Black Friday?",
       "kb": 327,
       "mainStartsAtKb": 32,
-      "textChars": 7833,
+      "textChars": 7846,
       "priceInHtml": true,
       "answer": " How we research this Share: X Reddit Facebook Copy link The short version Best against Black Friday in the United States on 28 Dec 2026 : Starter Deck 33: BLUE Kuzan at US$10.79 , against US$14.99 .",
       "answerAge": 4,
@@ -1338,7 +1342,7 @@
       "h1Text": "Spandam Leader OP18-079: Effect, CP Cards & Prices",
       "kb": 378,
       "mainStartsAtKb": 32,
-      "textChars": 9636,
+      "textChars": 9649,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 20 November 2026",
       "answerAge": 39,
@@ -1401,7 +1405,7 @@
       "h1Text": "OP17 Booster Box Price Today (December 2026)",
       "kb": 324,
       "mainStartsAtKb": 32,
-      "textChars": 6528,
+      "textChars": 6541,
       "priceInHtml": true,
       "answer": " On 28 Dec 2026 the OP17 booster box costs US$212.40 at TCGplayer's market price , about US$8.85 a pack .",
       "answerAge": 1,
@@ -1659,8 +1663,8 @@
     "2 of 6 product pages carry no fresh date (schema dateModified/priceValidUntil or a visible date within 3 days)"
   ],
   "agentLinks": {
-    "total": 209,
-    "tagged": 209,
+    "total": 212,
+    "tagged": 212,
     "pct": 100
   }
 }
