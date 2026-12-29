@@ -106,6 +106,11 @@ const HAND: Record<string, Photo[]> = {
   "is-riftbound-origins-still-being-printed": [
     { src: "https://tcgplayer-cdn.tcgplayer.com/product/635368_in_1000x1000.jpg", alt: "Origins booster box: product photo" },
   ],
+  "riftbound-box-prices-2026-did-waiting-pay": [
+    { src: tcg("711365"), alt: "Radiance booster box: product photo" },
+    { src: tcg("661934"), alt: "Spirit Forged booster box: product photo" },
+    { src: tcg("635368"), alt: "Origins booster box: product photo" },
+  ],
   "riftbound-legacy-champion-decks": [
     { src: `${DECK}_02_ChampionDeck-Tryndamere.jpg?v=1795723072${W}`, alt: "Legacy Champion Deck, Tryndamere: product photo" },
     { src: `${DECK}_03_ChampionDeck-Ashe.jpg?v=1795723156${W}`, alt: "Legacy Champion Deck, Ashe: product photo" },

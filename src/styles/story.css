@@ -1,0 +1,58 @@
+/* The moving blocks of a guide (src/lib/story.ts). Everything is laid out and readable with no motion at all: the animations at the end only
+   change transform, opacity of decoration and (on a computer) blur, are driven by the page's own scroll, and need no script. */
+:root { --st-accent: rgb(var(--c-brand-400)); --st-page: rgb(var(--c-ink-950)); }
+.st.st { --a: var(--st-accent, #2563eb); --line: color-mix(in srgb, currentColor 16%, transparent); --soft: color-mix(in srgb, currentColor 68%, transparent); margin: 1.75rem 0; max-width: 100%; }
+.st.st img { display: block; width: 100%; height: 100%; margin: 0; border: 0; border-radius: 0; object-fit: contain; box-shadow: none; }
+.st.st p, .st.st h3, .st.st ul, .st.st ol, .st.st li { margin: 0; padding: 0; list-style: none; }
+.st.st li::before, .st.st li::marker { content: none; }
+
+.st.st-shelf { overflow: clip; padding: .75rem 0; }
+.st.st .st-row { display: flex; justify-content: center; gap: .75rem; }
+.st.st .st-card { flex: 0 1 9.5rem; min-width: 0; aspect-ratio: 1; padding: .5rem; background: #fff; border: 1px solid var(--line); border-radius: .75rem; }
+@media (max-width: 640px) { .st.st .st-card { flex: 0 0 7rem; } }
+
+.st.st-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 1rem 1.5rem; border-block: 1px solid var(--line); padding: 1.1rem 0; }
+.st.st-figs strong { display: block; font-size: 1.75rem; line-height: 1.15; font-weight: 750; letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: inherit; }
+.st.st-figs span { display: block; margin-top: .2rem; font-size: .875rem; line-height: 1.35; color: var(--soft); }
+
+.st.st-time { position: relative; }
+.st.st .st-rail { position: absolute; left: .4rem; top: .5rem; bottom: .5rem; width: 3px; border-radius: 3px; background: var(--line); }
+.st.st .st-fill { display: block; width: 100%; height: 100%; border-radius: inherit; background: var(--a); transform-origin: 50% 0; }
+.st.st .st-stop { position: relative; display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.1rem; align-items: center; padding: .9rem 0 .9rem 2rem; }
+.st.st .st-bare { grid-template-columns: minmax(0, 1fr); }
+.st.st .st-dot { position: absolute; left: 0; top: 50%; width: 1rem; height: 1rem; margin-top: -.5rem; border-radius: 50%; background: var(--a); border: 3px solid var(--st-page, #fff); box-shadow: 0 0 0 1px var(--a); }
+.st.st .st-soon .st-dot { background: var(--st-page, #fff); }
+.st.st .st-photo { display: block; aspect-ratio: 1; padding: .5rem; background: #fff; border: 1px solid var(--line); border-radius: .75rem; }
+.st.st .st-when { font-size: .8125rem; line-height: 1.3; font-weight: 700; color: var(--a); }
+.st.st .st-text h3 { margin: .15rem 0 .3rem; font-size: 1.125rem; line-height: 1.3; font-weight: 700; }
+.st.st .st-text p:last-child { line-height: 1.6; }
+@media (max-width: 640px) { .st.st .st-stop { grid-template-columns: 5.25rem minmax(0, 1fr); gap: .85rem; padding-left: 1.6rem; align-items: start; } .st.st .st-bare { grid-template-columns: minmax(0, 1fr); } .st.st .st-photo { padding: .3rem; } .st.st .st-dot { top: 1.6rem; } }
+
+.st.st-bars figcaption { margin: 0 0 .9rem; font-size: .875rem; line-height: 1.45; color: var(--soft); text-align: left; }
+.st.st-bars li { padding: .5rem 0; }
+.st.st .st-label { display: flex; justify-content: space-between; gap: 1rem; line-height: 1.35; font-size: 1rem; }
+.st.st .st-label strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st.st .st-track { position: relative; display: block; height: .75rem; margin-top: .35rem; border-radius: .25rem; background: color-mix(in srgb, currentColor 7%, transparent); }
+.st.st .st-bar, .st.st .st-was { position: absolute; inset: 0 auto 0 0; border-radius: .25rem; transform-origin: 0 50%; }
+.st.st .st-bar { background: var(--a); }
+.st.st .st-was { background: color-mix(in srgb, var(--a) 28%, transparent); }
+.st.st .st-note { margin-top: .25rem; font-size: .8125rem; line-height: 1.4; color: var(--soft); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 40%) {
+    .st.st .st-fill { animation: st-draw linear both; animation-timeline: view(block 45% 54%); }
+    .st.st .st-photo { animation: st-drop linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+    .st.st .st-stop:nth-child(even) .st-photo { --r: 7deg; }
+    .st.st .st-dot { animation: st-pop linear both; animation-timeline: view(); animation-range: entry 100% cover 45%; }
+    .st.st .st-bar, .st.st .st-was { animation: st-grow linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+    .st.st .st-card { animation: st-float linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    .st.st .st-c0 { --y: 18px; --r: -4deg; } .st.st .st-c1 { --y: -14px; --r: 3deg; } .st.st .st-c2 { --y: 24px; --r: -2deg; } .st.st .st-c3 { --y: -20px; --r: 4deg; } .st.st .st-c4 { --y: 14px; --r: -3deg; }
+  }
+  @keyframes st-draw { from { transform: scaleY(0); } }
+  @keyframes st-drop { from { transform: translateY(-46px) rotate(var(--r, -7deg)) scale(.86); filter: blur(var(--st-blur, 0px)); } }
+  @keyframes st-pop { from { transform: scale(.35); } }
+  @keyframes st-grow { from { transform: scaleX(.04); } }
+  @keyframes st-float { from { transform: translateY(var(--y)) rotate(var(--r)); } to { transform: translateY(calc(var(--y) * -1)) rotate(calc(var(--r) * -.5)); } }
+}
+/* Blur only on a computer: a phone redraws a blurred photo on every frame. */
+@media (min-width: 1024px) and (hover: hover) { .st.st { --st-blur: 7px; } }

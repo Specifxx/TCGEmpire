@@ -16,6 +16,7 @@ import { LEGACY_DECEMBER_ARTICLES } from "./content/legacy-december-articles";
 import { LEGACY_LEGENDS_ARTICLES } from "./content/legacy-legends-article";
 import { BOX_CHOICE_ARTICLES } from "./content/box-choice-articles";
 import { BOXING_DAY_ARTICLES } from "./content/boxing-day-articles";
+import { YEAR_IN_BOXES_ARTICLES } from "./content/year-in-boxes-article";
 import { monthYear } from "./content/month-year";
 import { REACTION_REMINDERS } from "./keywords";
 import { DECK_WATCH_LIMIT, SEALED_CHECK_CADENCE } from "./alert-limits";
@@ -205,6 +206,8 @@ export interface Article {
   // reveal log, and places a second live part in `body` at a `[[reveals]]` line: "legacy" shows every card and then their text;
   // "legacy-chase" the Signatures and other chase prints, then which Legend has which (LegacyChase.tsx).
   reveals?: "legacy" | "legacy-chase";
+  /** Scroll-driven blocks (lib/story.ts, ready HTML), positioned in `body` with `[[story:N]]` markers on their own line. */
+  story?: string[];
   // Card-image close-ups, positioned in `body` with `[[closeup:N]]` markers.
   closeups?: ArticleCloseUp[];
   // Override for the "Ready to buy?" CTA at the end of the article — lets a guide
@@ -11074,7 +11077,7 @@ Find your nearest Riftbound local game store and show up for their weekly Nexus 
     },
     body: `Riot published two announcements on 4 August 2026 — a product and set rundown through 2027, and an August State of the Game. Between them, the Riftbound release calendar is now visible about fifteen months ahead, which is the longest runway the game has had.
 
-This post is the buyer's-eye view: what is coming, when, and which of it should change what you do with your money. If you want the mechanical detail on Legacy specifically, that has [its own post](/blog/riftbound-legacy-pack-changes-and-card-templating).
+This post is the buyer's-eye view: what is coming, when, and which of it should change what you do with your money. If you want the mechanical detail on Legacy specifically, that has [its own post](/blog/riftbound-legacy-pack-changes-and-card-templating). What boxes did this year, set by set, is in [Riftbound box prices in 2026](/blog/riftbound-box-prices-2026-did-waiting-pay).
 
 ## The calendar at a glance
 
@@ -13754,6 +13757,7 @@ The numbered list as it fills, with filters, is on [the Legacy card list](/sets/
   ...RIOT_DRAWINGS_ARTICLES,
   ...COLLECTION_ARTICLES,
   ...TREND_ARTICLES,
+  ...YEAR_IN_BOXES_ARTICLES,
   ...BOXING_DAY_ARTICLES,
   ...BOX_CHOICE_ARTICLES,
   ...LEGACY_DECEMBER_ARTICLES,

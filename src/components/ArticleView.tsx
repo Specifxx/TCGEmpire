@@ -1,3 +1,4 @@
+import "@/styles/story.css";
 import { Fragment } from "react";
 import { LegacyChaseLead, LegacyChaseTable } from "@/components/sets/LegacyChase";
 import { LegacyRevealLead, LegacyRevealText } from "@/components/sets/LegacyRevealLead";
@@ -400,7 +401,7 @@ export async function ArticleView({ article }: { article: Article }) {
   // the viewer's market. Resolved here, at ISR render time.
   const mentions = await resolveArticleCardMentions(article.body);
   const cards = mentions.cards;
-  const bodyParts = mentions.body.split(/^\[\[(embed|closeup|shop|reveals)(?::(\d+))?\]\]$/m);
+  const bodyParts = mentions.body.split(/^\[\[(embed|closeup|shop|reveals|story)(?::(\d+))?\]\]$/m);
   const placed = new Set<number>();
   for (let i = 1; i < bodyParts.length; i += 3) {
     if (bodyParts[i] === "embed") placed.add(parseInt(bodyParts[i + 1], 10));
@@ -681,6 +682,10 @@ export async function ArticleView({ article }: { article: Article }) {
           if (part === "embed") {
             const e = embeds[n];
             return e && !waits(e) ? <EmbedGallery key={i} embed={e} cards={embedsCards[n] ?? []} /> : null;
+          }
+          if (part === "story") {
+            const html = article.story?.[n];
+            return html ? <div key={i} dangerouslySetInnerHTML={{ __html: html }} /> : null;
           }
           const cu = closeups[n];
           return cu ? <CardCloseUpFig key={i} cu={cu} card={closeupCards[n]?.[0]} /> : null;
