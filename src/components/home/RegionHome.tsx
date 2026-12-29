@@ -108,9 +108,6 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/home/FlagshipSisters.tsx). */}
       <FlagshipSisters className="-mt-4 max-md:hidden" />
 
-      {/* What the site does, shown while the page scrolls (owner, 2026-12-29). */}
-      <HomeStory lockCountry={region} />
-
       {/* One section of moving prices (owner, 2026-12-28; HomeMoving.tsx), in place of the boxes shelf, Today's Top Deals and the Premium block. */}
       <HomeMoving dealsByCountry={topDealsByCountry} />
 
@@ -137,6 +134,10 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
         moversByCountry={moversByCountry}
         recentlyUpdated={recentlyUpdated}
       />
+
+      {/* What the site does, shown while the page scrolls: after the ads, the prices and the guides, which stay the page's
+          main focus (owner, 2026-12-29). */}
+      <HomeStory lockCountry={region} />
 
       <section className="container-app">
         <h2 className="text-xl font-extrabold text-white">Buying Riftbound cards in {info.place}</h2>
