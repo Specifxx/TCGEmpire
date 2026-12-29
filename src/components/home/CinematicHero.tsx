@@ -1,3 +1,5 @@
+import { heroTries } from "./HomeStory";
+import { SearchTries } from "./SearchTries";
 import { Suspense } from "react";
 import Link from "next/link";
 import { ParallaxRoot } from "./ParallaxRoot";
@@ -156,6 +158,7 @@ export function CinematicHero({
           <Suspense fallback={<div className="input mx-auto h-14 max-w-2xl" />}>
             <SearchBar variant="hero" autoFocusDesktop trendingCards={trendingCards.slice(0, 6)} />
           </Suspense>
+          <SearchTries words={heroTries(trendingCards)} />
         </div>
 
         <div className="rb-rise hero-markets" style={riseAt(3)}>
