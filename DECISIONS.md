@@ -31313,3 +31313,9 @@ have it. Asking by email stays off (owner, 4 November).
 Google counts a keyword-rich, followed link handed out inside a widget as link spam, and every snippet we gave away had one ("X price on
 RiftCompare"). The line under each widget now names only RiftCompare, with `rel="nofollow"`, and so does the store badge. It still brings readers; it no
 longer asks search engines for anything. Links worth having come from pages people quote, not from widgets.
+
+## 2026-12-30 · The Gift of the Rift article says what the bundle costs (owner: "take a look at google trends and lets target some important keywords")
+
+"Gift of the Rift" was the fastest-rising Riftbound search on Google Trends this month (US), and our article still said Riot had not given a price. It now
+opens with Riot's US$109 (its 22 October 2026 announcement) and what the stores we compare asked on 30 December, by market, and links the bundle's own page for
+today's prices. Same address, no new page. The table is dated on the page: it is a reading of that day, not a live block.

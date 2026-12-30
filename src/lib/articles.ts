@@ -13765,12 +13765,12 @@ The numbered list as it fills, with filters, is on [the Legacy card list](/sets/
   {
     slug: "riftbound-gift-of-the-rift-bundle",
     category: "blog",
-    title: "Riftbound Gift of the Rift Bundle: Contents",
+    title: "Riftbound Gift of the Rift: Price and Contents",
     excerpt:
-      "What is in the Gift of the Rift anniversary bundle, where to buy it, and an honest read on why the usual limited-promo argument does not fit.",
+      "The Gift of the Rift Bundle is US$109 from Riot. What stores ask for it now, what is in the box, and whether it is worth buying.",
     author: "RiftCompare",
     date: "2026-09-12",
-    updated: CORRECTED,
+    updated: "2026-12-30",
     readMins: 9,
     tags: ["sealed", "buying", "collecting", "promos", "news"],
     hero: {
@@ -13783,11 +13783,10 @@ The numbered list as it fills, with filters, is on [the Legacy card list](/sets/
       { label: "Radiance boosters", query: "Riftbound Radiance booster" },
     ],
     summary: [
+      "**Riot's price is US$109, and stores are close to it.** On 30 December 2026, 33 US stores we compare had it in stock from US$94.99, most at about US$110. [Every store's price today](/sealed/giftoftheriftbundle).",
       "**One box, sixteen packs, five sets**: 3× Origins, 3× Spiritforged, 3× Unleashed, 3× Vendetta and 4× Radiance, plus 36 foil runes, 100 sleeves, a 2,000-card storage box and an exclusive **alt-art Akali** promo.",
-      "**It lands 4 December 2026**, and unlike the event-only gift boxes it is confirmed for wide distribution through local game stores and mass retailers — so it should not be hard to find at launch.",
-      "**Riot has not announced a price.** The only real numbers are retailer pre-orders: two Canadian stores listed it at **C$160.00** and **C$199.95**, both already showing unavailable.",
-      "**The “it will be scarce” case is weaker than it looks for the box, and stronger than it looks for the promo.** Wide retail distribution is the single biggest thing that stops a launch premium; a one-per-box exclusive card is a different market with its own demand.",
-      "**A December release is the awkward part.** Holiday product gets over-ordered and then marked down in January — which is an argument for patience, not panic.",
+      "**It has been out since 4 December 2026**, sold at local game stores and other retailers, with no drawing to enter.",
+      "**There is no need to pay far over US$109 in the US.** Another 21 US stores had sold out, but the ones with stock had not raised the price much.",
     ],
     faq: [
       {
@@ -13796,11 +13795,11 @@ The numbered list as it fills, with filters, is on [the Legacy card list](/sets/
       },
       {
         q: "When does the Gift of the Rift Bundle release?",
-        a: "4 December 2026. Pre-orders opened at some stores well ahead of that and several have already filled their allocation, so the listing you find may show as unavailable rather than sold out permanently.",
+        a: "It came out on 4 December 2026, at local game stores and other retailers. It is not one of Riot's drawing products, so any store can sell it.",
       },
       {
         q: "How much does the Gift of the Rift Bundle cost?",
-        a: "Riot has not announced an official price. The observable figures are retailer pre-order listings — two Canadian stores priced it at C$160.00 and C$199.95. Treat those as a street-price band from two shops, not an MSRP, and expect variation by market.",
+        a: "Riot's price is US$109. On 30 December 2026 the 33 US stores we compare with stock asked US$94.99 to US$140, most of them about US$110. In the UK the distributor's price is £99.99.",
       },
       {
         q: "Is the Gift of the Rift Bundle worth buying?",
@@ -13808,7 +13807,7 @@ The numbered list as it fills, with filters, is on [the Legacy card list](/sets/
       },
       {
         q: "Will the Gift of the Rift Bundle go up in value?",
-        a: "Nobody honestly knows, and the two halves of the product behave differently. The sealed box is confirmed for wide retail distribution, which historically suppresses any launch-day premium; its case for appreciating is slow sealed attrition once printing stops, measured in years. The alt-art Akali promo has its own single-card market driven by players who want the art but not sixteen packs, and that is where price discovery usually happens first.",
+        a: "Nobody honestly knows. Four weeks after release it was still selling at about Riot's price, which is what wide distribution usually does. The sealed box and the alt-art Akali promo are separate markets and can move in opposite directions.",
       },
       {
         q: "Is the Chinese version of the bundle different?",
@@ -13830,9 +13829,9 @@ It is also the first Riftbound product where the interesting question is not "wh
 | Sleeves | 100× sleeves printed with the Akali promo art |
 | Storage box | 1× 2,000-card storage box |
 
-Radiance gets four packs rather than three, which makes sense — it is the newest set when this lands, and the one buyers are most likely to still be chasing.
+Radiance gets four packs rather than three, which makes sense — it was the newest set when the bundle came out, and the one buyers are most likely to still be chasing.
 
-The detail worth pausing on is at the other end of that list. **Those three Origins packs will be about fourteen months old on release day.** A box that contains still-sealed packs from a set that has long since cycled off retail shelves is doing something more unusual than a normal bundle: it is a vehicle for out-of-print pack supply, sold at current retail.
+The detail worth pausing on is at the other end of that list. **Those three Origins packs were about fourteen months old on release day.** A box that contains still-sealed packs from a set that has long since cycled off retail shelves is doing something more unusual than a normal bundle: it is a vehicle for out-of-print pack supply, sold at current retail.
 
 ## The foil runes are quietly the best part
 
@@ -13846,7 +13845,7 @@ It is also the part with the least resale story, precisely because it is useful.
 
 Riftbound has already had limited, event-only products — the Secret Garden Gift Box being the obvious comparison. Those were genuinely hard to get, and priced accordingly almost immediately.
 
-This one is explicitly not that. **The Gift of the Rift Bundle is confirmed for wide distribution through local game stores and mass retailers.** That is one sentence, and it is the single most important fact in this article for anyone thinking about resale, because broad retail availability is exactly what prevents a launch-day premium.
+This one is explicitly not that. **The Gift of the Rift Bundle is sold widely, through local game stores and other retailers.** That is one sentence, and it is the single most important fact in this article for anyone thinking about resale, because broad retail availability is exactly what prevents a launch-day premium.
 
 If you have seen people talk about this box the way they talked about the event exclusives, that is the gap in the reasoning.
 
@@ -13862,26 +13861,27 @@ The Chinese release swaps Akali for an exclusive **Kennen** promo. If you are bu
 
 [[shop]]
 
-## When and where to buy
+## What it costs, and where to buy it
 
-**Release date: 4 December 2026.** Distribution is local game stores and mass retailers.
+**Riot's price is US$109**, in [its own announcement of 22 October 2026](https://playriftbound.com/en-us/news/announcements/riftbounds-2026-drawings). The bundle went on sale on 4 December at local game stores and other retailers. There is no drawing.
 
-Pre-orders opened at a number of stores well before release, and some have already filled their allocation — a listing showing "unavailable" right now more often means "this shop's pre-order window closed" than "this product is gone forever". With wide retail distribution confirmed, walking into a store in December is a perfectly reasonable plan.
+This is what the stores we compare were asking on 30 December 2026, before delivery:
 
-On price, the honest position is that **Riot has not announced one.** What can be observed is what shops are charging:
+| Market | Stores with stock | Lowest | Middle price | Sold out |
+| --- | --- | --- | --- | --- |
+| United States | 33 | US$94.99 | US$109.99 | 21 |
+| Canada | 13 | C$146.99 | C$169.99 | 21 |
+| United Kingdom | 3 | £100.00 | £119.99 | 9 |
 
-| Retailer listing | Price | Status |
-| --- | --- | --- |
-| Canadian LGS (pre-order) | C$160.00 | Unavailable |
-| Canadian LGS (pre-order) | C$199.95 | Unavailable |
+So the box did not run away from its price. Six of the 33 US stores were at or under US$109, and most of the rest sat a dollar or two above it. The ones worth skipping are the listings at US$130 and up: the same sealed box is a click away for less.
 
-Two shops, one country, a C$40 spread. That is a street-price band, not an MSRP, and it is thin evidence — but it is real evidence, which is more than a guess. Expect your market to differ.
+Prices move every day, so [compare every store on the bundle's own page](/sealed/giftoftheriftbundle) before you buy, and check delivery: on a box this heavy it can matter more than a five-dollar difference in price.
 
 ## Where the price might go — three honest scenarios
 
 This is speculation. It is labelled as such because anyone telling you confidently what a sealed product will be worth in 2028 is guessing too, just less openly.
 
-**Scenario one: flat, then soft. (Most likely near-term.)** A December release means retailers order for Christmas. Holiday product is routinely over-ordered, and January is when the unsold stock gets discounted. Combine that with confirmed wide distribution and the most probable first six months are "available at or below launch price". If you want one and you are not in a hurry, **the post-holiday window is historically the buyer's moment**, not release week.
+**Scenario one: flat, then soft. (What the first month looks like.)** Stores order extra for Christmas, and January is when unsold stock gets discounted. Four weeks in, the lowest US price was already US$14 under Riot's. If you want one and are in no hurry, watching the price through January costs you nothing.
 
 **Scenario two: the slow sealed grind.** This is the real long-term case, and it has nothing to do with launch-day scarcity. Anniversary products do not get reprinted. Once the print run ends, sealed supply only ever goes down, because the entire purpose of the product is to be opened. That is a compounding squeeze — but it works on a timescale of years, and it rewards patience rather than flipping.
 
@@ -13899,24 +13899,23 @@ That is genuinely not knowable today. Anyone modelling it is modelling their own
 
 **If you are a player who wants cards:** no. Sixteen packs spread across five sets is close to the least efficient way to obtain any specific card — you are buying a thin slice of five different pools. Work out what you actually want and price the singles; our [box EV tool](/tools/box-ev) exists for exactly this comparison, and [Best Basket](/tools/best-basket) will find the cheapest split across stores once you know your list.
 
-**If you are buying to flip:** this is the weakest case of the three, and the confirmed wide retail distribution is why. A product that is easy to buy in December is hard to sell at a premium in January.
+**If you are buying to flip:** this is the weakest case of the three, and the confirmed wide retail distribution is why. A product that 33 US stores still have at about its list price is hard to sell at a premium.
 
 **If you want the Akali and nothing else:** wait and buy the single. You will almost certainly pay less than a box costs, and you will not end up with 100 sleeves you did not want.
 
 ## What would change this read
 
-Three things would move the analysis, and they are worth watching:
+Two things would move the analysis, and they are worth watching:
 
-- **An official price well above the C$160–200 band.** A high MSRP changes the value calculation on the contents outright.
-- **Any signal that distribution is narrower than announced.** "Wide retail" is the load-bearing fact here; if allocations turn out tight, scenario one weakens considerably.
+- **The stores with stock running out.** 21 US stores had none left on 30 December. If most of the other 33 follow and Riot prints no more, scenario one weakens considerably.
 - **Akali's standing in the meta through Radiance.** The promo's ceiling tracks whether people are still building her.
 
-We will update this post as the price is confirmed and as the first store listings appear. If you want to track the Akali promo's actual market rather than opinions about it, put it on a [watchlist](/alerts) and let the price tell you.
+To follow the bundle's own price, set an alert on [its page](/sealed/giftoftheriftbundle) and let the price tell you.
 `,
     browseCta: {
-      href: "/sealed",
-      label: "Compare Riftbound sealed prices",
-      blurb: "Booster boxes, bundles and gift sets across every store we track, cheapest first.",
+      href: "/sealed/giftoftheriftbundle",
+      label: "Compare Gift of the Rift prices",
+      blurb: "Every store we compare that lists the bundle, in your own market.",
     },
   },
   // ── Accessories: the sleeve/deck-box/binder cluster (backlog item 14, which
