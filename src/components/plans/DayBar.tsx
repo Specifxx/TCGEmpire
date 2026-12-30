@@ -3,7 +3,6 @@
 
 import { useEffect, useState } from "react";
 import { ACCOUNT_HREF, SIGN_IN_HREF, afterClaim, askLoyalty, track, useAccount } from "./day-bar-adapter";
-import "./day-bar.css";
 
 // A DAY OF PREMIUM FOR COMING BACK (owner, 2026-12-30: "there should be like a progress bar towards like 1 day of premium, and they
 // can claim it"). One slim row: how far along, today's check-in, and the claim. The same file on every site with accounts; only
@@ -54,8 +53,9 @@ export function keepDay(who: string, s: DayState): void {
   }
 }
 
-/** A small dot on the account link while today's check-in is waiting. From this browser's own copy: it asks for nothing. */
-export function CheckInDot() {
+/** A small dot on the account link while today's check-in is waiting. From this browser's own copy: it asks for nothing. `pin` puts it
+ *  on the link's corner, so a tight header row keeps its width. */
+export function CheckInDot({ pin = false }: { pin?: boolean }) {
   const who = useAccount();
   const [on, setOn] = useState(false);
   useEffect(() => {
@@ -68,7 +68,7 @@ export function CheckInDot() {
     window.addEventListener(CHANGED, look);
     return () => window.removeEventListener(CHANGED, look);
   }, [who]);
-  return on ? <span className="pl-daily-dot" data-checkin-dot><span className="pl-sr"> (today&apos;s check-in is waiting)</span></span> : null;
+  return on ? <span className={`pl-daily-dot${pin ? " is-pin" : ""}`} data-checkin-dot><span className="pl-sr"> (today&apos;s check-in is waiting)</span></span> : null;
 }
 
 const when = (iso: string) => new Date(iso).toLocaleString("en-GB", { weekday: "short", hour: "numeric", minute: "2-digit", hour12: true });
