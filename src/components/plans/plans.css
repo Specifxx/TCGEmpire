@@ -238,7 +238,10 @@
 .pl-menu-extra a { display: flex; align-items: center; min-height: 44px; padding: 0 8px; font-weight: 600; }
 @media (min-width: 760px) { .pl-menu-extra { display: none; } }
 
-/* The phone menu's row. */
+/* The phone menu's row: the word is a link over all of it but the arrow, which opens the list. */
+.pl-mrow { position: relative; }
+.pl-mrow-go { position: absolute; inset: 0 56px auto 0; display: flex; align-items: center; gap: 10px; min-height: 52px; font-size: 1rem; font-weight: 600; color: var(--p-ink); text-decoration: none; }
+.pl-mrow-go small { font-size: 0.82rem; font-weight: 400; letter-spacing: 0; color: var(--p-mut); }
 .pl-mlist summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; cursor: pointer; list-style: none; font-size: 1rem; font-weight: 600; }
 .pl-mlist summary::-webkit-details-marker { display: none; }
 .pl-mlist summary svg { transition: transform 0.15s; color: var(--p-mut); }
