@@ -199,8 +199,8 @@ const nextConfig = {
     },
     // With the pack bundled, data/public/ never is, even if the tracer follows
     // the reader's path.join(process.cwd(), "data", "public") on its own.
-    // The store-only series (lib/store-history.ts, ~170 KB a day) is read by scripts, never by a page yet: keep it out of
-    // every function bundle until a page needs it, and then include it for that route alone.
+    // The store-only CARD series (lib/store-history.ts, ~160 KB a day) is read by scripts, never by a page: keep it out of every
+    // function bundle. The sealed one (~10 KB a day, under 1 MB) is in, for the members' sealed chart (api/sealed-quick/[slug]/history).
     // The link pictures (lib/og/kit-og.tsx) read photos from public/ by a path known only when they run, so the tracer takes the
     // whole folder: 184 MB in every function that draws one. The library that draws them reads PNG and JPEG only, so our WebP and
     // AVIF copies stay out (165 MB); visitors get those files from the CDN, never from a function.
@@ -208,7 +208,6 @@ const nextConfig = {
       "/**": [
         ...(PUBLIC_DATA_PACKED ? ["./data/public/**"] : []),
         "./data/price-history/store-cards/**",
-        "./data/price-history/store-sealed/**",
         "./public/**/*.webp",
         "./public/**/*.avif",
       ],

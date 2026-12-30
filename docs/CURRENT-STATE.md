@@ -404,7 +404,7 @@ longer lands on its entry.
   ([2026-11-05](../DECISIONS.md#2026-11-05--premium-goes-back-to-what-worked-in-august-499-a-month-14-days-free-and-its-name),
   [2026-11-03](../DECISIONS.md#a-3-day-free-trial-on-pro-2026-11-03)). Before it: $6.99/mo or $47.88/yr, Collectr's model
   ([2026-10-26](../DECISIONS.md#pro-collectrs-model-699-or-399-a-month-yearly--2026-10-26)). `FREE_LIMITS_ON = false`: free watchlist and portfolio
-  are unlimited and no copy quotes a limit; free price history is 90 days.
+  are unlimited and no copy quotes a limit; free price history is 7 days (90 until 2026-12-30).
   `/premium` keeps Collectr's plan and page order for non-members, drawn in the site's own theme since 2026-11-02 (orange button, flat panels, one Free/Pro table; no gold or mock-ups) ([2026-11-02](../DECISIONS.md#the-pro-page-in-the-sites-own-theme)). The rating drive's
   centred pop-up is gone (2026-11-03, owner: visitors lost to "too many pop ups"):
   ONE uninvited interruption per visit, never on a visit's first page. A
@@ -639,7 +639,8 @@ longer lands on its entry.
   500 Plus / unlimited Premium**; the numbers above are the first week's.
   [2026-10-15](../DECISIONS.md#L17125)
 - **Paid history, graded tracking, auction alerts (2026-10-09):** free sees a
-  card's last 30 days (`FREE_HISTORY_DAYS`); Plus and Premium see the whole
+  card's last 7 days (`FREE_HISTORY_DAYS`, 1D and 7D, 7D first, since
+  [2026-12-30](../DECISIONS.md#2026-12-30--price-charts-1-and-7-days-free-the-full-history-is-premium-owner); a longer range opens a Premium line in place); Plus and Premium see the whole
   series and a CSV (`/history/full`, `/history.csv`, `private, no-store`). It is
   a convenience gate: the series stays public in `data/price-history/` and the
   v1 API is uncapped. Plus also gets graded history per grade (a public day file
