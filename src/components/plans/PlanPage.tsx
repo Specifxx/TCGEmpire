@@ -15,8 +15,8 @@ import "./plans.css";
 
 // THE PLAN PAGE (owner, 2026-12-25: "bronze, silver, gold, and then diamond"; 2026-12-28: "too much now and looks way too flashy. I
 // want it more subtle"; 2026-12-30: "a premium dashboard that even non-premium users can see" and a 7-day trial). The offer and its
-// button, every feature with its icon, the scroll show (PremiumShow.tsx), then four plain cards, one-off passes, the comparison folded
-// away and the questions. No gradients. Every price comes from lib/plans.ts or the server; nothing here is a
+// button, the scroll show (PremiumShow.tsx), four plain cards, the ways in without a plan, every feature by plan with the comparison
+// folded under it, and the questions: one order, one heading each. No gradients. Every price comes from lib/plans.ts or the server; nothing here is a
 // testimonial or a number we cannot show.
 
 type Billing = "month" | "year";
@@ -241,35 +241,36 @@ export function PlanPage({
         {note}
       </section>
       )}
-      {!embedded && (
-        <>
-          <PremiumBoard file={gold} region={region} />
-          <PremiumShow file={gold} region={region} />
-        </>
-      )}
+      {!embedded && <PremiumShow file={gold} region={region} />}
 
       {error && <p className="pl-error" role="alert">{error}</p>}
-      {!embedded && <div className="pv-choose" id="top-pricing"><h2>Choose your plan</h2>{billingSwitch}</div>}
+      {!embedded && <div className="pv-choose pv-part" id="top-pricing"><h2>Choose your plan</h2>{billingSwitch}</div>}
       <section className="pl-cards" id={embedded ? "top-pricing" : undefined} aria-label="Plans">{(embedded ? TIERS.filter((t) => t !== "bronze") : TIERS).map(card)}</section>
       {trial && <p className="pl-terms" data-trial-terms>{TRIAL_DAYS} days free on your first Silver or Gold plan. We ask for a card and charge nothing today. Your plan starts after {TRIAL_DAYS} days unless you cancel.</p>}
       <p className="pl-terms" data-premium-terms>{guarantee} on Silver and Gold · Cancel any time · Secure payment by Stripe · Prices in US dollars</p>
 
-      {passesOn && (
-        <section className="pl-passes" id="passes" aria-labelledby="pl-passes-h">
-          <div>
-            <h2 id="pl-passes-h">Just need it for a day?</h2>
-            <p>A pass opens everything in Silver. Pay once, it ends by itself.</p>
-          </div>
-          {PASS_LINE.map((p) => (
-            <button key={p.id} type="button" disabled={!!busy} onClick={() => run(`pass-${p.id}`, () => buyPass(p.id, state))}>
-              <b>{usd(p.price)}</b>
-              <span>{busy === `pass-${p.id}` ? "Opening…" : `${p.name} pass`}</span>
-            </button>
-          ))}
+      {(passesOn || !member) && (
+        <section className="pv-part pv-other" aria-labelledby="pv-other-h">
+          <h2 id="pv-other-h">Not ready for a plan?</h2>
+          {passesOn && (
+            <div className="pl-passes" id="passes" role="group" aria-labelledby="pl-passes-h">
+              <div>
+                <h3 id="pl-passes-h">One-off pass</h3>
+                <p>Opens everything in Silver. Pay once, it ends by itself.</p>
+              </div>
+              {PASS_LINE.map((p) => (
+                <button key={p.id} type="button" disabled={!!busy} onClick={() => run(`pass-${p.id}`, () => buyPass(p.id, state))}>
+                  <b>{usd(p.price)}</b>
+                  <span>{busy === `pass-${p.id}` ? "Opening…" : `${p.name} pass`}</span>
+                </button>
+              ))}
+            </div>
+          )}
+          {!member && <DayBar place="premium" className="pl-daily-plans" />}
         </section>
       )}
 
-      {!member && <DayBar place="premium" className="pl-daily-plans" />}
+      {!embedded && <PremiumBoard file={gold} region={region} />}
 
       <details className="pl-compare" id="compare" ref={table}>
         <summary>Compare every feature<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></summary>
@@ -299,7 +300,7 @@ export function PlanPage({
       </details>
 
       {!embedded && (
-      <section className="pl-faq" aria-labelledby="pl-faq-h">
+      <section className="pl-faq pv-part" aria-labelledby="pl-faq-h">
         <h2 id="pl-faq-h">Questions</h2>
         {[
           ...(trial ? [["How does the free trial work?", `You add a card and pay $0 today. After ${TRIAL_DAYS} days your plan starts at the price shown. Cancel before then under Billing and you pay nothing. One trial per person, on Silver or Gold.`]] : []),

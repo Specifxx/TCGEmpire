@@ -31256,3 +31256,13 @@ standard."
 **Later the same day.** The live check found the sealed page's answer line still naming one store ("US$39.99 at The Castle Games"): the sentence is
 built in `lib/sealed-answer.ts`, which the page test does not read. The answer lines (sealed, sold-out card, first line of the lists, most searched card),
 the first FAQ answer and the share texts now give the price, the day and how many stores have it, and name none (`tests/first-line.test.ts`).
+
+## 2026-12-30 · The Premium page has one order (owner: "the scroll organisation is messy")
+
+Every feature was told twice before the plans, and the plans started more than six screens down on a computer. The page is now, on every site:
+
+- The offer with the price note; "What Premium does"; the four plans; "Not ready for a plan?" (the ways in without one); "Every feature, by plan" with the
+  folded comparison under it; the questions. One heading each, one gap between them.
+- The scroll show keeps the list of its features in view and changes only what is inside one still card. One feature leaves before the next arrives, and each
+  takes about half a screen of scroll. A screen under 620px high, no scripts or reduced motion: plain cards one under the other.
+- `PremiumShow.tsx` and `show.css` are the same files on every site (OP Compare's import differs). `tests/premium-open.test.ts` pins the order.
