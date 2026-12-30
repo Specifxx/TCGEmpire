@@ -31252,3 +31252,7 @@ standard."
 - `/legacy-preorders` and every sale page: the summary box with one store and its button is gone; the stores table follows straight on.
 - Expect fewer one-tap clicks to stores from the release date: the short cuts to one store are gone. It is not a fault.
 - `tests/no-price-spotlight.test.ts`.
+
+**Later the same day.** The live check found the sealed page's answer line still naming one store ("US$39.99 at The Castle Games"): the sentence is
+built in `lib/sealed-answer.ts`, which the page test does not read. The answer lines (sealed, sold-out card, first line of the lists, most searched card),
+the first FAQ answer and the share texts now give the price, the day and how many stores have it, and name none (`tests/first-line.test.ts`).

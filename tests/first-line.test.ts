@@ -6,7 +6,7 @@ import * as React from "react";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { HubIntro } from "../src/components/HubIntro";
-import { boxLine, endStop, lastChecked } from "../src/lib/sealed-answer";
+import { boxLine, lastChecked } from "../src/lib/sealed-answer";
 import type { SealedGroup } from "../src/lib/sealed-import";
 
 // tsx compiles JSX with the classic runtime (React.createElement), as in tests/products-first.test.ts.
@@ -18,22 +18,22 @@ const row = (retailer: string, priceCents: number, over: Record<string, unknown>
   ({ retailer, retailerName: retailer, priceCents, inStock: true, lastSeen: "2026-12-22T07:10:00.000Z", url: "https://x", ...over }) as unknown as SealedGroup["listings"][number];
 const line = (rows: ReturnType<typeof row>[], country: "US" | "UK" | "EU" = "US") => boxLine("Radiance booster box", rows, country, NOW);
 
-test("the line names the box, the country's stores, the day, the price and the store", () => {
-  assert.equal(line([row("Shop B", 8999), row("Shop A", 8495)]), "Cheapest Radiance booster box in US stores on 22 Dec 2026: US$84.95 at Shop A.");
-  assert.equal(line([row("Shop A", 7500), row("Shop B", 7999)], "UK"), "Cheapest Radiance booster box in UK stores on 22 Dec 2026: £75.00 at Shop A.");
+test("the line names the box, the country's stores, the day and the price, and no store", () => {
+  assert.equal(line([row("Shop B", 8999), row("Shop A", 8495)]), "Radiance booster box in US stores on 22 Dec 2026: from US$84.95, 2 stores with it.");
+  assert.equal(line([row("Shop A", 7500), row("Shop B", 7999)], "UK"), "Radiance booster box in UK stores on 22 Dec 2026: from £75.00, 2 stores with it.");
 });
 
 test("stores only: eBay, Amazon, TCGplayer and Cardmarket are never the cheapest store", () => {
   const rows = [row("ebay", 4230), row("amazon", 5000), row("tcgplayer", 6000), row("cardmarket", 6100), row("Shop A", 7500), row("Shop B", 7999)];
-  assert.match(line(rows, "EU")!, /at Shop A\.$/);
+  assert.match(line(rows, "EU")!, /from €75\.00, 2 stores with it\.$/);
   assert.equal(line(rows.slice(0, 4)), null);
 });
 
 test("a price no second store comes near, a sold-out row and an old read are not said", () => {
   assert.equal(line([row("Shop A", 5000), row("Shop B", 9000)]), null, "a lone low price is the likeliest misread");
   assert.equal(line([row("Shop A", 5000), row("Shop A", 5100)]), null, "the same store twice is one store");
-  assert.match(line([row("Shop A", 5000, { inStock: false }), row("Shop B", 8495), row("Shop C", 8999)])!, /at Shop B\.$/);
-  assert.match(line([row("Shop A", 5000, { lastSeen: "2026-12-18T07:00:00.000Z" }), row("Shop B", 8495), row("Shop C", 8999)])!, /at Shop B\.$/);
+  assert.match(line([row("Shop A", 5000, { inStock: false }), row("Shop B", 8495), row("Shop C", 8999)])!, /from US\$84\.95, 2 stores with it\.$/);
+  assert.match(line([row("Shop A", 5000, { lastSeen: "2026-12-18T07:00:00.000Z" }), row("Shop B", 8495), row("Shop C", 8999)])!, /from US\$84\.95, 2 stores with it\.$/);
   assert.equal(line([]), null);
   assert.equal(boxLine("x", undefined, "US", NOW), null);
 });
@@ -43,11 +43,9 @@ test("the day is the newest read of an open offer", () => {
   assert.equal(lastChecked([row("a", 1, { inStock: false })], NOW), null);
 });
 
-test("a shop's name that ends in a full stop ends the sentence", () => {
-  assert.equal(endStop("MasterSet Co."), "MasterSet Co.");
-  assert.equal(endStop("Roll N Play"), "Roll N Play.");
-  assert.match(line([row("MasterSet Co.", 8495), row("Shop B", 8999)])!, /at MasterSet Co\.$/);
-  for (const f of ["src/lib/sealed-answer.ts", "src/lib/card-answer.ts"]) assert.doesNotMatch(read(f), /retailerName\}\. /, f);
+test("no first sentence names the store with the lowest price (owner, 2026-12-30)", () => {
+  for (const f of ["sealed-answer", "card-answer", "wanted-card-line", "deal-line", "share-link"])
+    assert.doesNotMatch(read(`src/lib/${f}.ts`), /\$\{[^}]*(?:retailerName|storeName|\.store)/, f);
 });
 
 test("the home pages, /sealed, Radiance and Legacy say it straight after the heading", () => {

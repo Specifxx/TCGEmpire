@@ -39,7 +39,7 @@ export function cardAnswer(view: MarketView, opts: { name: string }): string | n
     const last = gone[0];
     const day = dayOf(last.lastSeen);
     return (
-      `${fmt(last.priceCents)} at ${last.retailerName}${day ? ` on ${day}` : ""} was the last ${adjective} store price we saw for ${opts.name}. ` +
+      `${fmt(last.priceCents)}${day ? ` on ${day}` : ""} was the last ${adjective} store price we saw for ${opts.name}. ` +
       `No ${adjective} store we track has it in stock right now.`
     );
   }

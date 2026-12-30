@@ -21,12 +21,12 @@ const wanted = (name: string, rows: MarketRow[], country: Country = "US") => ({ 
 /** 25 cards from 1 to 25 cents: half of them cost 13 cents or less. */
 const PRICES = Array.from({ length: 25 }, (_, i) => i + 1);
 
-test("a list of cards opens with its most searched card, the price, the store and the day", () => {
+test("a list of cards opens with its most searched card, the price and the day, naming no store", () => {
   const w = pickWanted([wanted("Falling Star", [card("tcgplayer", 1000, "US", "TCGplayer"), card("a", 1100), card("b", 1500)])], PRICES);
   const line = wantedCardLine(w, COUNTRIES.US, "Origins");
   assert.equal(
     line,
-    "Falling Star, RiftCompare's most searched Origins card, is US$10.00 at TCGplayer, the lowest of 3 US stores on 22 Dec 2026. " +
+    "Falling Star, RiftCompare's most searched Origins card, costs from US$10.00 across 3 US stores on 22 Dec 2026. " +
       "Half of the 25 cards in stock cost US$0.13 or less.",
   );
   const read = `Riftbound Origins card list & prices ${line}`;
@@ -41,13 +41,13 @@ test("a card whose lowest price is eBay's, converted or alone is passed over, an
   const good = wanted("Backed", [card("a", 1000), card("b", 1200)]);
   const w = pickWanted([ebayFirst, alone, good], PRICES);
   assert.equal(w?.name, "Backed");
-  assert.match(wantedCardLine(w, COUNTRIES.US, "Origins") ?? "", /^Backed, one of RiftCompare's most searched Origins cards, is US\$10\.00 at a, /);
+  assert.match(wantedCardLine(w, COUNTRIES.US, "Origins") ?? "", /^Backed, one of RiftCompare's most searched Origins cards, costs from US\$10\.00 across 2 US stores /);
   assert.equal(pickWanted([ebayFirst, alone], PRICES), null, "no line rather than a doubtful one");
   // TCGplayer's price in pounds is its US price converted: never "the lowest of 3 UK stores", and never counted as one.
   const converted = wanted("Converted", [card("tcgplayer_uk", 500, "UK"), card("a", 550, "UK"), card("b", 560, "UK")], "UK");
   assert.equal(pickWanted([converted], PRICES), null);
   const uk = pickWanted([wanted("Pounds", [card("a", 500, "UK"), card("b", 560, "UK"), card("tcgplayer_uk", 700, "UK")], "UK")], PRICES);
-  assert.match(wantedCardLine(uk, COUNTRIES.UK, "Origins") ?? "", /£5\.00 at a, the lowest of 2 UK stores/);
+  assert.match(wantedCardLine(uk, COUNTRIES.UK, "Origins") ?? "", /from £5\.00 across 2 UK stores/);
 });
 
 test("'half of the cards' needs enough cards to mean something", () => {
