@@ -211,6 +211,30 @@ async function grantPass(sessionId: string, kind: PassKind, userId: string, now:
   return "granted";
 }
 
+/**
+ * Premium days earned with member points (lib/loyalty.ts), extend-only. Kept as a pass is: it ends, nothing renews, and its holder
+ * may still buy a pass or a plan while it runs. Time that a gift or a plan already gave stays that gift's or plan's.
+ */
+export async function grantEarnedDays(userId: string, days: number, now: number = Date.now()): Promise<Date | null> {
+  const u = await prisma.user.findUnique({ where: { id: userId }, select: { premiumUntil: true } });
+  if (!u || days <= 0) return null;
+  const current = u.premiumUntil ? u.premiumUntil.getTime() : null;
+  const active = current !== null && current > now;
+  const asPass = !active || (await premiumSourceFor({ id: userId, premiumUntil: u.premiumUntil }, now)) === "pass";
+  const until = (active ? current : now) + days * 86_400_000;
+  const endSec = Math.floor(until / 1000);
+  await prisma.$transaction([
+    prisma.user.update({ where: { id: userId }, data: { premiumUntil: new Date(until), ...(active ? {} : { premiumTier: "premium" }) }, select: { id: true } }),
+    ...(asPass
+      ? [
+          prisma.counter.upsert({ where: { key: passHolderKey(userId) }, create: { key: passHolderKey(userId), value: Math.floor(now / 1000) }, update: {} }),
+          prisma.counter.upsert({ where: { key: passEndKey(userId) }, create: { key: passEndKey(userId), value: endSec }, update: { value: endSec } }),
+        ]
+      : []),
+  ]);
+  return new Date(until);
+}
+
 /** checkout.session.expired for a Founder checkout that was never paid: its reserved seat goes back. */
 export async function passExpired(session: Stripe.Checkout.Session): Promise<void> {
   if (session.metadata?.kind !== "premium_pass" || session.metadata?.pass !== "founder" || session.payment_status === "paid") return;

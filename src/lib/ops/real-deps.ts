@@ -29,6 +29,16 @@ const opsDb = (): NonNullable<OpsDeps["db"]> => ({
   sisterAdOldestPending: async () =>
     (await prisma.sisterAd.aggregate({ where: { status: "pending" }, _min: { paidAt: true } }))._min.paidAt,
   ebayAdsNewest: async () => (await prisma.ebayAdListing.aggregate({ _max: { updatedAt: true } }))._max.updatedAt,
+  loyalty: async () => {
+    const week = { gte: new Date(Date.now() - 7 * 86_400_000) };
+    const [newest, checkins7d, members, claims7d] = await Promise.all([
+      prisma.loyaltyDay.aggregate({ _max: { createdAt: true } }),
+      prisma.loyaltyDay.count({ where: { createdAt: week } }),
+      prisma.loyaltyDay.groupBy({ by: ["userId"], where: { createdAt: week } }),
+      prisma.loyaltyRedemption.count({ where: { createdAt: week } }),
+    ]);
+    return { newest: newest._max.createdAt, checkins7d, members7d: members.length, claims7d };
+  },
   storeHealthNewest: async () => (await prisma.storeHealthSnapshot.aggregate({ _max: { day: true } }))._max.day,
   inbox: getInboxCounts,
   // Two Counter rows by key (lib/premium-pass-server.ts).

@@ -1,3 +1,4 @@
+import { DayBar } from "@/components/plans/DayBar";
 import Link from "next/link";
 import { getPopularCards } from "@/lib/cheapest-cards";
 import { getHomeStats } from "@/lib/home-stats";
@@ -108,6 +109,8 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/home/FlagshipSisters.tsx). */}
       <FlagshipSisters className="-mt-4 max-md:hidden" />
 
+      {/* A free day of Premium for coming back (owner, 2026-12-30; components/plans/DayBar.tsx): one slim row, as tall in every state. */}
+      <div className="container-app w-full"><DayBar place="home" className="pl-daily-home" /></div>
       {/* One section of moving prices (owner, 2026-12-28; HomeMoving.tsx), in place of the boxes shelf, Today's Top Deals and the Premium block. */}
       <HomeMoving dealsByCountry={topDealsByCountry} />
 

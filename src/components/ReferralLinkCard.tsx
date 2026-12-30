@@ -34,7 +34,7 @@ export function ReferralLinkCard({ url }: { url: string }) {
         Share your link, or tap Share on any page while signed in. When a friend creates a free account and confirms their email,
         and checks in on {INVITE.qualifyDays} different days, you earn{" "}
         <span className="font-semibold text-gold">{INVITE.points} member points</span>
-        {" "}(up to {INVITE.monthlyCap} friends a month). Points buy Premium days in your member rewards.
+        {" "}(up to {INVITE.monthlyCap} friends a month). Points earn you days of Premium in your member rewards.
       </p>
       <div className="mt-3 flex gap-2">
         <input

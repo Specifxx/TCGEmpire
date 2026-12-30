@@ -32,6 +32,8 @@ export interface OpsDeps {
     sealedNewest(): Promise<Date | null>;
     auctions(): Promise<{ newestUpdate: Date | null; count: number }>;
     ebayAdsNewest(): Promise<Date | null>;
+    /** Member check-ins (LoyaltyDay) and the free Premium days claimed: the last day's, and the week's. */
+    loyalty?(): Promise<{ newest: Date | null; checkins7d: number; members7d: number; claims7d: number }>;
     /** Members' featured listings (lib/featured/): the oldest still waiting for its eBay check. Optional: older deps lack it. */
     featuredOldestPending?(): Promise<Date | null>;
     /** Sister sites' paid featured listings (lib/sister-ads/): the oldest paid one still waiting for the owner's approval. Optional. */

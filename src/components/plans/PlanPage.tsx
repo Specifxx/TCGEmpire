@@ -10,6 +10,7 @@ import {
   buyPass, downgradeToSilver, openBilling, startDiamond, startPlan, switchToAnnual, upgradeToGold, useCanBuy, useMemberInfo, usePlan, type MemberInfo,
 } from "./plan-adapter";
 import { PremiumBoard, PremiumShow, useGoldFile } from "./PremiumShow";
+import { DayBar } from "./DayBar";
 import "./plans.css";
 
 // THE PLAN PAGE (owner, 2026-12-25: "bronze, silver, gold, and then diamond"; 2026-12-28: "too much now and looks way too flashy. I
@@ -267,6 +268,8 @@ export function PlanPage({
           ))}
         </section>
       )}
+
+      {!member && <DayBar place="premium" className="pl-daily-plans" />}
 
       <details className="pl-compare" id="compare" ref={table}>
         <summary>Compare every feature<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></summary>
