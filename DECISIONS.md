@@ -31269,3 +31269,13 @@ already have the ads we should probably put it on the sides."
 - **Narrower (phones, tablets, small laptops): one compact strip right under the page's title**, before the list, and no second one below it.
 - **Item pages on computers:** a smaller photo and name, so TCGplayer's own listings under them are in the first screen.
 - Watch: people leaving after one page, and TCGplayer clicks per 100 visits, against 21-30 December. Undo: the two switches (`GUTTER_ADS_ON`, `PHONE_TOP_ON`).
+
+## 2026-12-30 · The Premium page has one order (owner: "the scroll organisation is messy")
+
+Every feature was told twice before the plans, and the plans started more than six screens down on a computer. The page is now, on every site:
+
+- The offer with the price note; "What Premium does"; the four plans; "Not ready for a plan?" (the ways in without one); "Every feature, by plan" with the
+  folded comparison under it; the questions. One heading each, one gap between them.
+- The scroll show keeps the list of its features in view and changes only what is inside one still card. One feature leaves before the next arrives, and each
+  takes about half a screen of scroll. A screen under 620px high, no scripts or reduced motion: plain cards one under the other.
+- `PremiumShow.tsx` and `show.css` are the same files on every site (OP Compare's import differs). `tests/premium-open.test.ts` pins the order.
