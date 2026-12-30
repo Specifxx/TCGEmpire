@@ -468,7 +468,7 @@ async function legacyGalleryEntry(day: Date | undefined): Promise<SitemapEntry[]
   const { LEGACY_GALLERY_PATH, getLegacyGallery } = await import("@/lib/reveals/legacy-gallery");
   const gallery = await getLegacyGallery().catch(() => null);
   const newest = gallery?.newest ? new Date(`${gallery.newest}T12:00:00Z`) : day;
-  const images = (gallery?.cards ?? []).map((c) => c.full ?? c.img).map((src) => (src.startsWith("/") ? `${SITE_URL}${src}` : src));
+  const images = (gallery?.cards ?? []).flatMap((c) => c.full ?? c.img ?? []).map((src) => (src.startsWith("/") ? `${SITE_URL}${src}` : src));
   return [{ url: `${SITE_URL}${LEGACY_GALLERY_PATH}`, changeFrequency: "daily", priority: 0.9, lastModified: newest, images: images.slice(0, 1000) }];
 }
 

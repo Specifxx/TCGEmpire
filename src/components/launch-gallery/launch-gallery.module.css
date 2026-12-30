@@ -37,6 +37,18 @@
   display: block; width: 100%; height: auto; aspect-ratio: 600 / 838; object-fit: cover; border-radius: 4.6% / 3.3%; background: var(--lg-line);
   box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 24px -12px rgba(0, 0, 0, .55); transition: transform .18s ease;
 }
+.words {
+  display: flex; flex-direction: column; aspect-ratio: 600 / 838; overflow: hidden; padding: 14px 14px 12px; border: 1px solid var(--lg-line); border-top-width: 6px;
+  border-radius: 12px; background: var(--lg-surface); color: var(--lg-ink);
+}
+.wordsName { font-size: 17px; font-weight: 800; line-height: 1.2; }
+.wordsLine { margin-top: 6px; color: var(--lg-soft); font-size: 13px; line-height: 1.4; }
+.wordsText { flex: 1; min-height: 0; margin-top: 10px; overflow: hidden; font-size: 13px; line-height: 1.45; white-space: pre-line; }
+.wordsFoot { margin-top: auto; padding-top: 8px; color: var(--lg-soft); font-size: 12px; }
+.bigWords { width: min(100%, 420px); }
+.bigWords .words { aspect-ratio: auto; min-height: min(60dvh, 480px); padding: 22px 20px; }
+.bigWords .wordsName { font-size: 24px; }
+.bigWords .wordsLine, .bigWords .wordsText { font-size: 15px; }
 .tile:hover .art { transform: translateY(-4px); }
 .tile:focus-visible { outline: 3px solid var(--lg-accent); outline-offset: 4px; border-radius: 8px; }
 .name { display: block; margin-top: 10px; font-size: 15px; font-weight: 700; line-height: 1.25; }

@@ -65,8 +65,8 @@ export function LegacyGalleryPage({ gallery }: { gallery: LegacyGallery }) {
         item: {
           "@type": "ImageObject",
           name: c.leaked ? `${c.name} (leaked, not confirmed)` : c.name,
-          contentUrl: abs(c.full ?? c.img),
-          thumbnailUrl: abs(c.img),
+          contentUrl: abs(c.full ?? c.img!),
+          thumbnailUrl: abs(c.img!),
           url: `${SITE_URL}${LEGACY_GALLERY_PATH}#${c.id}`,
           creditText: c.credit,
         },

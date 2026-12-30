@@ -31199,6 +31199,12 @@ have that there. Yeah, have the same format, please."
   `pkmn_tcg_item`), sealed eBay searches `sealed-page`.
 - `tests/item-page-order.test.ts`.
 
+## 2026-12-30: Premium in the phone menu opens the page
+
+The live check after the Premium release found that on sites whose phone header has no Premium link, pressing "Premium" in the phone menu
+still only opened a list. The owner asked for the page ("if I click on it, it should take me to the page"), so the word is now a link to
+`/premium` and only the arrow beside it opens the list (`PremiumMenuList`, `tests/premium-menu-phone.test.ts`).
+
 ## 2026-12-30 · Legacy's card gallery is a page of its own, with the leaks in it (owner)
 
 "We got to have like a card gallery that has pretty much all the leaks that is formatted in a much nicer way. We crop the images ... and we
