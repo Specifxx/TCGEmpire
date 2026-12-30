@@ -54,7 +54,7 @@ test("store history: a day file round-trips and is valid JSON", () => {
 test("store history: kept out of every function bundle until a page reads it", () => {
   const cfg = fs.readFileSync("next.config.js", "utf8");
   assert.match(cfg, /"\.\/data\/price-history\/store-cards\/\*\*"/);
-  assert.match(cfg, /"\.\/data\/price-history\/store-sealed\/\*\*"/);
+  // The sealed one is bundled since 2026-12-30: the members' sealed chart reads it (tests/price-chart-free-window.test.ts).
   const wf = fs.readFileSync(".github/workflows/refresh-prices.yml", "utf8");
   assert.match(wf, /record-store-history\.ts/);
 });

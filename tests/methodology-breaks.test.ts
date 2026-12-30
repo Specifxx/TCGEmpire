@@ -304,9 +304,9 @@ test("the card chart's ▲/▼ arrow never measures across a break; the Index an
   assert.match(chart, /const trend = rawCardHistory \? dropBreakWindow\(data\) : data;/);
   assert.match(chart, /const delta = tLast - tFirst;/);
   for (const f of ["src/components/LocalizedPriceHistory.tsx", "src/components/QuickView.tsx"]) {
-    assert.match(read(f), /<(PriceChart|QuickHistory)[^>]*\brawCardHistory\b/, `${f} draws a raw card series`);
+    assert.match(read(f), /<(GatedPriceChart|QuickHistory)[^>]*\brawCardHistory\b/, `${f} draws a raw card series`);
   }
-  assert.match(read("src/components/QuickHistory.tsx"), /<PriceChart points=\{points\} compact \{\.\.\.chart\}/, "and QuickHistory hands it on");
+  assert.match(read("src/components/QuickHistory.tsx"), /<GatedPriceChart points=\{points\} compact \{\.\.\.chart\}/, "and QuickHistory hands it on");
   // Chain-linked series already hold a break flat; cutting them would hide real moves.
   for (const f of ["src/components/IndexChart.tsx", "src/app/portfolio/page.tsx"]) {
     assert.doesNotMatch(read(f), /rawCardHistory/, `${f} is chain-linked, not raw`);

@@ -4,8 +4,8 @@ import type { MarketRow } from "@/lib/market-rows";
 import { LocalizedPriceHistory } from "./LocalizedPriceHistory";
 import { olderFrom, recentWindow } from "@/lib/history-access";
 
-// Price-history chart on the card page. The last 30 days are free for everyone;
-// the full series is Plus (lib/history-access.ts), fetched by the client from
+// Price-history chart on the card page. The last 7 days are free for everyone;
+// the full series is Premium's (lib/history-access.ts), fetched by the client from
 // /api/card/[id]/history/full because this ISR page cannot know who is looking. Real per-market history
 // exists for every market (AU/US/UK/SG/CA/EU — see getPriceHistory/historySource for
 // how CA/EU get theirs), but this /card route is cookie-free ISR, so we SSR the

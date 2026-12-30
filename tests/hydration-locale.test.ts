@@ -69,7 +69,7 @@ test("the price chart and the history note print their days with formatDayUtc, n
   assert.match(chart, /\{formatDayUtc\(hp\.t, true\)\}/, "the hover tooltip names the same day as the axis");
   assert.doesNotMatch(chart, /toLocale(Date|Time)?String\(/);
   const history = codeOnly(read("src/components/LocalizedPriceHistory.tsx"));
-  assert.match(history, /\{formatDayUtc\(older, true\)\}/, "the 'full history since' line, also in the server HTML");
+  assert.match(codeOnly(read("src/components/GatedPriceChart.tsx")), /formatDayUtc\(older\)/, "the padlock's \"full history since\" line");
   assert.doesNotMatch(history, /toLocale(Date|Time)?String\(/);
 });
 

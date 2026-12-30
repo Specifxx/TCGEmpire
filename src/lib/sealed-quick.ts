@@ -19,10 +19,13 @@ export interface SealedQuick {
   more: TcgPick[];
   /** The visitor's market, its own currency. */
   ebay: { slug: string; name: string; imageUrl: string; priceCents: number; url: string }[];
+  /** The free week (lib/history-access.ts). */
   history: { t: number; v: number }[];
+  /** When the shops' own series past that week starts (members read it from ./history), or null. */
+  olderFrom: number | null;
 }
 
-export const EMPTY_SEALED_QUICK: SealedQuick = { tcg: null, more: [], ebay: [], history: [] };
+export const EMPTY_SEALED_QUICK: SealedQuick = { tcg: null, more: [], ebay: [], history: [], olderFrom: null };
 
 type Listing = { retailer: string; priceCents: number; url: string; inStock: boolean; lastSeen: string };
 type Group = Omit<TakeoverSealedGroup, "listings"> & { listings: Listing[] };
@@ -46,6 +49,7 @@ export function buildSealedQuick(opts: {
   mine: readonly Group[];
   demand: DemandFile | null | undefined;
   history: SealedQuick["history"];
+  olderFrom?: number | null;
   now?: number;
 }): SealedQuick {
   const now = opts.now ?? Date.now();
@@ -65,5 +69,6 @@ export function buildSealedQuick(opts: {
     more: sealedTcgPicks(live(opts.us).filter((g) => !is(g)), opts.demand, MORE, undefined, undefined, set),
     ebay,
     history: opts.history,
+    olderFrom: opts.olderFrom ?? null,
   };
 }

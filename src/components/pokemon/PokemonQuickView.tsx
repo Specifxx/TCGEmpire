@@ -158,7 +158,7 @@ function QuickViewPanel({ tile, currency, onClose, onLeave }: { tile: PkTile; cu
       tcg={quick || waiting ? <QuickTcgListings tiles={tcgTiles} loading={waiting} seeAllHref={quick?.seeAllHref ?? "#"} country={country} pageType="pokemon_quickview" /> : null}
       history={
         waiting || quick ? (
-          <QuickHistory points={quick ? quick.history.map((h) => ({ t: Date.parse(h.day), v: h.cents })) : null} where="TCGplayer market price, US$" currency="USD" />
+          <QuickHistory points={quick ? quick.history.map((h) => ({ t: Date.parse(h.day), v: h.cents })) : null} where="TCGplayer market price, US$" currency="USD" older={null} />
         ) : null
       }
       rows={
