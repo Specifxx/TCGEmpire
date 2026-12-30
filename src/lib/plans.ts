@@ -17,6 +17,8 @@ export interface TierPrice {
 }
 export const GOLD_PRICE: TierPrice = { month: 9.99, year: 79.99 };
 export const DIAMOND_PRICE: TierPrice = { month: 79.99, year: 799.99 };
+/** Free days on a first Silver or Gold plan (owner, 2026-12-30: "7-day trial ... $0 today"). Stripe is told by TCGEmpire src/lib/trial-config.ts. */
+export const TRIAL_DAYS = 7;
 /** Silver goes from 4.99 / 39.99 to 5.99 / 49.99 for new members on 1 January 2027, Sydney time. */
 export const SILVER_NOW: TierPrice = { month: 4.99, year: 39.99 };
 export const SILVER_NEXT: TierPrice = { month: 5.99, year: 49.99 };
@@ -26,6 +28,8 @@ export const PASS_LINE = [
   { id: "month", name: "Month", price: 6.99, days: 30 },
 ] as const;
 
+/** The anchor of a feature on the Premium dashboard; the header's list leads a visitor to it. */
+export const featureId = (name: string) => `pf-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 export const usd = (n: number) => `$${n.toFixed(2)}`;
 export const perMonth = (p: TierPrice) => Math.floor((p.year / 12) * 100) / 100;
 export const yearSaving = (p: TierPrice) => Math.round((p.month * 12 - p.year) * 100) / 100;

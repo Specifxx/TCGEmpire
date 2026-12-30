@@ -64,7 +64,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: true, url: s.url }, { headers });
     }
     const priceId = tier === "gold" ? goldPriceId(plan) : priceIdFor("premium", plan);
-    const trialEligible = tier !== "gold" && (await trialOfferedTo(user));
+    const trialEligible = await trialOfferedTo(user);
     const currency = trialEligible && PREMIUM_TRIAL_FEE_CENTS > 0 ? await priceCurrencyOf(priceId) : "usd";
     prisma.premiumClick.create({ data: { userId: user.id, source: "checkout", surface: `sister-${site.key}`, tier } }).catch(() => {});
     const params = (adaptivePricing: boolean): Stripe.Checkout.SessionCreateParams =>

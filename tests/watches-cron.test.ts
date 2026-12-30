@@ -72,7 +72,7 @@ test("the tier table carries both watches, from the constants; the copy version 
   // then "one-table-2026-10-25": /premium is the plan table and the comparison, nothing else
   // then "pro-theme-2026-11-02": the page restyled in the site theme
   // then "pro-trial-2026-11-03": a free 3-day trial
-  assert.equal(PREMIUM_COPY_VERSION, "pro-499-14day-2026-11-05");
+  assert.equal(PREMIUM_COPY_VERSION, "dashboard-499-7day-2026-12-30");
   // Every surface that quotes a watch number reads the constant.
   for (const f of ["src/app/premium/page.tsx", "src/app/llms.txt/route.ts", "src/lib/email.ts", "src/lib/articles.ts", "src/app/watching/page.tsx"]) {
     assert.match(read(f), /DECK_WATCH_LIMIT/, `${f} quotes the deck watch limit from the constant`);

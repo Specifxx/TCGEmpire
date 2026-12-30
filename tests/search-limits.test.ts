@@ -126,7 +126,7 @@ test("/browse refuses a search before querying, and counts an allowed one from t
   assert.match(cdn, /const \{ q: _q, \.\.\.rest \} = searchParams;/, "the CDN page drops q");
   assert.match(read("src/app/api/browse-view/route.ts"), /if \(url\.searchParams\.get\("q"\)\) return new Response\([^)]*status: 400/);
   const cfg = read("next.config.js");
-  assert.match(cfg, /beforeFiles: \[\{ source: BROWSE_PATH, has: BROWSE_SEARCH_QUERY, destination: "\/browse\/search" \}\]/);
+  assert.match(cfg, /beforeFiles: \[\s*\{ source: BROWSE_PATH, has: BROWSE_SEARCH_QUERY, destination: "\/browse\/search" \}/);
   assert.match(page, /searchQ\.length >= 2 && page === 1 \? await quotaContext\(\)/, "only a text search's first page is metered");
 });
 

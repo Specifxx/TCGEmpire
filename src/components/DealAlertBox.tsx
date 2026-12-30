@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePremiumDialog } from "@/components/PremiumDialog";
+import { usePremiumPage } from "@/components/usePremiumPage";
 import { DEAL_ALERT_DEFAULT_PCT, DEAL_ALERT_PCTS, DEAL_ALERT_SURFACE } from "@/lib/deal-alerts";
 
 // "Email me new deals" on the Deal Finder (lib/deal-alerts.ts; owner, 2026-12-16, Pricempire's Smart Alerts).
@@ -22,7 +22,7 @@ function symbolFor(currency: string): string {
 
 export function DealAlertBox({ market, currency }: { market: string; currency: string }) {
   const currencySymbol = symbolFor(currency);
-  const { open } = usePremiumDialog();
+  const { open } = usePremiumPage();
   const [me, setMe] = useState<{ signedIn: boolean; premium: boolean } | null>(null);
   const [saved, setSaved] = useState<Saved>(null);
   const [pct, setPct] = useState<number>(DEAL_ALERT_DEFAULT_PCT);

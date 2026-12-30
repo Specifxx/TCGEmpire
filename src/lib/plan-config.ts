@@ -19,6 +19,7 @@ export const PLAN_SITE = {
   itemHref: (href: string, _region?: string) => href,
   kinds: ["single", "sealed"] as const,
   silver: [
+    { name: "Full Price History", line: "Every price we have on record, not just the last 7 days", icon: "chart", href: "" },
     { name: "Market Insights", line: "Where prices may go next, back-tested", icon: "pulse", href: "/market/insights" },
     { name: "Deal Finder", line: "Every deal below market, not just the top 3", icon: "tag", href: "/tools/deal-finder" },
     { name: "Best Basket", line: "The cheapest delivered order for a whole list", icon: "basket", href: "/tools/best-basket" },

@@ -20,8 +20,8 @@ import { premiumTrialFee, trialButtonLabel, trialThenLine, trialOfferLead } from
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ");
 const ENDS = new Date("2026-10-30T12:00:00Z");
 
-test("the trial is OFF from 2026-12-03 (owner), whatever the environment says (14 days free from 2026-11-05, 3 from 2026-11-03, none from 2026-10-26, 30 free before, the $1 first month before that)", () => {
-  assert.equal(PREMIUM_TRIAL_DAYS, 0);
+test("the trial is 7 days, free, from 2026-12-30 (owner; none from 2026-12-03, 14 free days before)", () => {
+  assert.equal(PREMIUM_TRIAL_DAYS, 7);
   assert.equal(PREMIUM_TRIAL_FEE_CENTS, 0);
   // The free-trial copy still exists for a length set in the environment.
   assert.equal(trialButtonLabel(30, 0), "Start 30-day free trial");
@@ -131,9 +131,10 @@ const stripComments = (s: string) =>
   s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\{\/\*[\s\S]*?\*\/\}/g, "").replace(/^\s*\/\/.*$/gm, "");
 
 test("every remaining 'free trial' / '$0 today' / 'nothing charged' line is the fee-0 or no-trial branch of a fee check", () => {
-  const FEE_GUARD = /PREMIUM_TRIAL_FEE_CENTS|trialFeeCents|feeCents|\bpaid\b|premiumTrialEnabled\(\)/;
+  const FEE_GUARD = /PREMIUM_TRIAL_FEE_CENTS|trialFeeCents|feeCents|\bpaid\b|premiumTrialEnabled\(\)|\btrial (\?|&&)/;
   const allowed = new Set([
     "src/components/TrialPriceBlock.tsx",
+    "src/components/plans/PlanPage.tsx", // every line behind `trial`, off when the service says no (2026-12-30)
     "src/components/PremiumActivationPoller.tsx",
     "src/app/premium/page.tsx",
     "src/app/premium/start/page.tsx",

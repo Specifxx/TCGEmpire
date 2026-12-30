@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   PREMIUM_PRICE_AMOUNT,
@@ -170,7 +170,7 @@ test("the announced copy names the decided 1 January 2027 date; the steady state
   }
   for (const f of [
     "src/app/premium/page.tsx",
-    "src/components/PremiumDialog.tsx",
+    "src/app/premium/plans/page.tsx",
     // SignupPromoPopup dropped 2026-09-16: it quotes no price, so it has no
     // price-increase banner to hard-code a date into. PremiumSlideIn dropped
     // 2026-09-28: removed.
@@ -191,7 +191,7 @@ test("every surface that pitches a price shares the ONE lock-in helper, rather t
   // the day the real increase lands and the others don't get updated with it.
   for (const [file, fn] of [
     ["src/app/premium/page.tsx", "premiumLockInLine"],
-    ["src/components/PremiumDialog.tsx", "premiumLockInLine"],
+    ["src/app/premium/plans/page.tsx", "premiumLockInLine"],
     // SignupPromoPopup dropped 2026-09-16: no price pitch, no lock-in copy.
   ] as const) {
     const src = read(file);
@@ -213,7 +213,7 @@ test("the full-banner treatment is gated on NOT already being Premium", () => {
   // (announced and steady), so the anchor is the shared headline helper rather
   // than the announced branch's literal text — but the gate it must sit behind
   // is unchanged, and that is the whole point of this test.
-  for (const file of ["src/app/premium/page.tsx", "src/components/PremiumDialog.tsx"]) {
+  for (const file of ["src/app/premium/page.tsx"]) {
     const src = read(file);
     // The JSX call, not the import line at the top of the file.
     const bannerAt = src.indexOf("{premiumLockInHeadline()}");
@@ -232,12 +232,7 @@ test("in the steady state no surface renders the lock-in banner, the FAQ entry o
   const captionAt = page.lastIndexOf("{premiumLockInLine()}");
   assert.match(page.slice(Math.max(0, captionAt - 300), captionAt), /premiumPriceIncreaseAnnounced\(\) && \(/, "/premium caption is announced-only");
 
-  const dialog = read("src/components/PremiumDialog.tsx");
-  for (const call of ["{premiumLockInHeadline()}", "{premiumLockInLine()}"]) {
-    const at = dialog.indexOf(call);
-    assert.match(dialog.slice(Math.max(0, at - 900), at), /premiumPriceIncreaseAnnounced\(\) && \(/, `dialog ${call} is announced-only`);
-  }
-  for (const f of ["src/app/premium/page.tsx", "src/components/PremiumDialog.tsx", "src/lib/site.ts"]) {
+  for (const f of ["src/app/premium/page.tsx", "src/app/premium/plans/page.tsx", "src/lib/site.ts"]) {
     // Code only: the comments are free to quote the retired copy as history.
     const code = read(f)
       .replace(/\/\*[\s\S]*?\*\//g, "")
@@ -308,9 +303,9 @@ test("the Premium-explained article states the price the site actually charges, 
   assert.ok(!haystack.includes("$9.99"), "article must not still quote the retired $9.99 price anywhere");
   assert.ok(!haystack.includes("$79.99"), "article must not still quote the retired $79.99 annual price anywhere");
   assert.ok(!/half price for their first/i.test(haystack), "no intro while it is off");
-  // The trial is off from 2026-12-03 (owner): the article must not promise one.
-  assert.ok(!/14[- ]days?\b[^.]{0,40}free|free[^.]{0,20}14[- ]day/i.test(haystack), "the article must not promise a free trial now that it is off");
-  assert.ok(/no (free )?trial/i.test(haystack), "the article says there is no trial");
+  // 7 days free from 2026-12-30 (owner), read from lib/trial-config.ts.
+  assert.ok(!/14[- ]days?\b[^.]{0,40}free|free[^.]{0,20}14[- ]day/i.test(haystack), "the article must not promise a free trial of another length");
+  assert.ok(/7-day free trial|7 days free|7 days of Premium free/i.test(haystack) && !/no (free )?trial/i.test(haystack), "the article states the 7-day trial");
   assert.ok(!haystack.includes("$6.99") && !haystack.includes("$47.88"), "the retired $6.99 / $47.88 Premium prices are not quoted");
 });
 
@@ -340,12 +335,10 @@ test("every literal 'Premium' nav entry point navigates straight to /premium, no
   assert.match(read("src/components/plans/PremiumMenu.tsx"), /<a className="pl-menu-all" href=\{PLAN_SITE\.plansHref\}/);
 });
 
-test("PremiumButton (the gated-tool-wall CTA) still opens the dialog — this instruction never touched it", () => {
-  // The one deliberate exception, pinned so a future pass doesn't "finish the
-  // job" by ripping the dialog out of the ~10 tool pages that still want a
-  // one-click, stay-on-the-page checkout.
+test("PremiumButton, the button on a lock, is a plain link to /premium (owner, 2026-12-30: take them directly to the page)", () => {
   const src = read("src/components/PremiumButton.tsx");
-  assert.match(src, /usePremiumDialog/, "PremiumButton must still open the shared dialog");
+  assert.match(src, /<a href=\{premiumPageHref\(surface\)\} onClick=\{\(\) => count\(surface\)\}/);
+  assert.ok(!existsSync("src/components/PremiumDialog.tsx"), "no Premium pop-up anywhere");
   // The Bulk Pricer and Value Finder pages were the other two here until they
   // left the product on 2026-09-25 (both URLs 301 to free pages now).
   const usages = [
@@ -354,7 +347,7 @@ test("PremiumButton (the gated-tool-wall CTA) still opens the dialog — this in
     "src/app/tools/rising/page.tsx",
   ];
   for (const f of usages) {
-    assert.match(read(f), /<PremiumButton/, `${f} must still use the dialog-opening PremiumButton`);
+    assert.match(read(f), /<PremiumButton/, `${f} must use PremiumButton`);
   }
 });
 
@@ -373,17 +366,6 @@ test("the premium-interest beacon still fires from every retired dialog entry po
 // "SignupPromoPopup shows NO price at all" lived here from 2026-09-16 until the
 // popup was removed on 2026-09-30. Its replacement, InlineSignupPrompt, carries
 // the same no-price guarantee in tests/signup-inline.test.ts.
-
-test("the dialog's Premium lock-in copy shows only while Premium is the plan selected", () => {
-  // QA, 2026-09-25: every Plus gate opens the dialog on Plus, which then led
-  // with "Lock in $9.99/month" over a $4.99 Plus checkout, under a PREMIUM badge.
-  const src = read("src/components/PremiumDialog.tsx");
-  const bannerAt = src.indexOf("{premiumLockInHeadline()}");
-  assert.match(src.slice(Math.max(0, bannerAt - 900), bannerAt), /!premium && sellTier === "premium"/);
-  const lineAt = src.indexOf("{premiumLockInLine()}");
-  assert.match(src.slice(Math.max(0, lineAt - 300), lineAt), /!premium && sellTier === "premium"/);
-  assert.match(src, /\{TIER_NAMES\[sellTier\]\}\s*<\/span>/, "the header badge names the plan being sold");
-});
 
 test("the announcement names the decided 1 January 2027 date and the $5.99 / $49.99 prices (2026-12-08)", { skip: Date.now() >= PREMIUM_RISE_CUTOVER_MS && "the rise has happened" }, () => {
   assert.ok(premiumPriceIncreaseAnnounced(), "announced until the cutover");

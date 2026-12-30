@@ -22,6 +22,8 @@ export interface PlanState {
   ready: boolean;
   signedIn: boolean;
   level: PlanLevel | null;
+  /** False once the account has had its free days; left out while we do not know, which means offer them. */
+  trial?: boolean;
 }
 export interface MemberInfo {
   level: PlanLevel;
@@ -49,7 +51,7 @@ export interface MyWatches {
 
 export function usePlan(): PlanState {
   const me = useMe();
-  return { ready: me.loaded, signedIn: !!me.user, level: me.level };
+  return { ready: me.loaded, signedIn: !!me.user, level: me.level, trial: me.user ? me.trialEligible : undefined };
 }
 
 /** Rift's server page passes the member's details in, so nothing is loaded here. */

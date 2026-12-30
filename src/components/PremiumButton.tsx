@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect } from "react";
-import { usePremiumDialog } from "./PremiumDialog";
+import { premiumPageHref, usePremiumPage } from "./usePremiumPage";
 import { marketFromCookie, trackUpgradeOpen, upgradeContext } from "@/lib/upgrade-intent";
 import { useMe } from "@/lib/use-me";
 import { PREMIUM_PRICE_LABEL, trialButtonLabel, introOfferEnabled, tierIntroMonthlyAmount, tierMonthlyAmount, INTRO_MONTHS, type PremiumTierKey } from "@/lib/site";
 import { planSwitchPriceLabel } from "@/lib/plan-switch-price";
 
-// Opens the site-wide Premium dialog (one click to subscribe / start the trial),
-// so gated features don't have to send the user off to /premium. Defaults to a
+// The button on a lock: a link to /premium (owner, 2026-12-30; it opened a dialog until then). Defaults to a
 // trial-aware label — "Start 30 days for $1" for anyone still eligible (the $1 first
 // month, 2026-09-30; "Start 30 days free" only if the fee is configured to 0),
 // "Upgrade now · $X/mo" otherwise; pass `children` for custom text (e.g. the
@@ -36,7 +35,7 @@ export function PremiumButton({
   surface?: string;
   tier?: PremiumTierKey;
 }) {
-  const { open } = usePremiumDialog();
+  const { count } = usePremiumPage();
   const { user, premium, tier, trialing, interval, trialEligible, trialDays, trialFeeCents, introEligible, premiumPlus, premiumAnnual, premiumCheckout, loaded } = useMe();
   // A Plus subscriber hitting a Premium-only gate is already paying — the
   // pitch is an upgrade, not a first subscription, and it names the real
@@ -50,8 +49,8 @@ export function PremiumButton({
   // accounts that already trialed see the plain "Upgrade now · $X/mo".
   const trialOffer = trialDays > 0 && (trialEligible || (!user && premiumCheckout));
   // …except mid-trial (2026-09-25): the upgrade route only handles ACTIVE
-  // subscriptions, so the button must not offer one. It still opens the
-  // dialog, which says when a plan change becomes possible.
+  // subscriptions, so the button must not offer one. /premium says when a
+  // plan change becomes possible.
   const upgradeLater = isPlusUpgrade && trialing;
   // Quote Plus only when Plus is actually on sale; otherwise checkout sells
   // Premium and the label must say Premium's price.
@@ -66,7 +65,8 @@ export function PremiumButton({
     trackUpgradeOpen(upgradeContext(surface, marketFromCookie(), signedIn), { inline: true, surface });
   }, [loaded, surface, signedIn, premium, tier]);
   return (
-    <button type="button" onClick={() => open(surface, { tier: sellTier })} className={className ?? GOLD}>
+    // eslint-disable-next-line @next/next/no-html-link-for-pages -- a plain link: nothing to prefetch from every lock on a page
+    <a href={premiumPageHref(surface)} onClick={() => count(surface)} className={className ?? GOLD}>
       {children ?? (
         upgradeLater ? (
           <>
@@ -95,6 +95,6 @@ export function PremiumButton({
           </>
         )
       )}
-    </button>
+    </a>
   );
 }

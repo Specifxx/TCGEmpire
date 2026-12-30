@@ -173,7 +173,7 @@ test("the launcher fires the funnel event BEFORE the fetch, and opens checkout e
 // ── The buy buttons ──────────────────────────────────────────────────────────
 
 test("no Premium buy button routes through /login any more", () => {
-  for (const f of ["src/components/PremiumCta.tsx", "src/components/PremiumDialog.tsx"]) {
+  for (const f of ["src/components/PremiumCta.tsx", "src/components/plans/PlanPage.tsx"]) {
     assert.ok(!/\/login\?next=\/premium/.test(code(f)), `${f} must send buyers to the start step, not the login wall`);
   }
 });
@@ -193,24 +193,6 @@ test("PremiumCta's signed-out CTA attributes the signup and records the funnel s
   // "A card is required. $1 today for your first 30 days, then …" (lib/site.ts trialDisclosure).
   assert.match(signedOutBlock, /trialDisclosure\(trialDays, trialFeeCents, thenPrice\)/);
   assert.match(trialDisclosure(30, 100, "$2.99/month"), /card is required/i);
-});
-
-test("the wall dialog signs a visitor in IN PLACE, keeping both the tier choice and the page they were on", () => {
-  const src = code("src/components/PremiumDialog.tsx");
-  assert.match(src, /<AuthForm/, "the dialog must render the provider buttons itself");
-  assert.match(src, /source="premium_dialog"/);
-  assert.match(src, /premiumStartHref\(\{ tier: sellTier, plan: activePlan, back: pathname, src: "dialog" \}\)/,
-    "the tier, the plan and the page behind the wall must all survive the OAuth round trip");
-  assert.match(src, /providers \} = useMe\(\)|providers,/, "providers come from /api/me — the layout mounts the provider as a bare literal");
-  // The selection is shown to signed-out visitors too, so the choice happens
-  // BEFORE sign-in rather than being asked for again afterwards on /premium.
-  assert.match(src, /const selector = \(/);
-  const signedOutAt = src.indexOf(") : !user ? (");
-  assert.ok(signedOutAt >= 0, "expected the signed-out branch");
-  assert.match(src.slice(signedOutAt, signedOutAt + 1200), /\{selector\}/, "the signed-out branch must render the tier/plan selection");
-  // A signed-out visitor has by definition never trialed, so the $0-today
-  // framing applies to them — trialEligible alone can't answer for them.
-  assert.match(src, /const showTrial = trialEligible \|\| \(!user && trialDays > 0\)/);
 });
 
 // ── The post-purchase page ───────────────────────────────────────────────────

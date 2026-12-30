@@ -30,16 +30,3 @@ test("/premium stays reachable from the menu and the rail, as a plain nav entry"
   assert.ok(links.some((l) => l.href === "/premium"), "NAV_GROUPS must still list /premium");
 });
 
-test("CinematicNavMenu is mounted inside the Premium dialog provider", () => {
-  // usePremiumDialog() only has real context inside PremiumDialogProvider —
-  // the tool walls and at-the-limit panels rendered inside the menu's pages
-  // rely on it.
-  const layout = read("src/app/layout.tsx");
-  const providerAt = layout.indexOf("<PremiumDialogProvider>");
-  const megaMenuAt = layout.indexOf("<MegaMenuProvider>");
-  const providerCloseAt = layout.indexOf("</PremiumDialogProvider>");
-  assert.ok(
-    providerAt >= 0 && megaMenuAt > providerAt && megaMenuAt < providerCloseAt,
-    "MegaMenuProvider (which renders CinematicNavMenu) must sit inside <PremiumDialogProvider>"
-  );
-});
