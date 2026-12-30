@@ -212,7 +212,7 @@ function SaleRow({ row, view, fmt, page, country, position, alertBar, discordHre
             className="btn-primary min-h-11 min-w-0 flex-1 px-3 py-1.5 text-center text-sm leading-tight md:flex-none"
             aria-label={`Buy ${row.name} at ${row.storeName}`}
           >
-            Buy at {row.storeName}
+            View deal
           </OutboundLink>
           <OutboundLink
             href={row.ebayHref}

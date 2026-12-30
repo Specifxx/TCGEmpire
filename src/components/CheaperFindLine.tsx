@@ -48,7 +48,7 @@ export function CheaperFindLine({
       <span className="num font-semibold text-white">{total}</span> on {find.name}
       {find.postageKnown ? " with postage" : ", plus postage"}
       <span className="block text-slate-400">
-        {find.savePct}% under the cheapest shop ({formatMoney(find.shopCents, find.currency)} at {find.shopName}){" "}
+        {find.savePct}% under the cheapest shop ({formatMoney(find.shopCents, find.currency)}){" "}
         <span className="text-[10px] text-slate-500">Ad</span>
       </span>
     </OutboundLink>

@@ -7,7 +7,7 @@ import { formatMoney } from "@/lib/format";
 import { ebaySearchUrl } from "@/lib/affiliate";
 import { kindInfo } from "@/lib/pokemon/kinds";
 import { pokemonEbayQuery } from "@/lib/pokemon/ebay-query";
-import { formatDay, pokemonImageAlt, sourceWord } from "@/lib/pokemon/format";
+import { formatDay, pokemonImageAlt } from "@/lib/pokemon/format";
 import { formatPerPack } from "@/lib/pokemon/value";
 import type { PkBoard, PkQuickExtras, PkTile } from "@/lib/pokemon/types";
 import type { Country } from "@/lib/country";
@@ -127,7 +127,7 @@ function QuickViewPanel({ tile, currency, onClose, onLeave }: { tile: PkTile; cu
           {released && <p className={`mt-1 text-xs ${tile.presale ? "text-sky-300" : "text-slate-400"}`}>TCGplayer lists {released}</p>}
           {tile.lowCents != null ? (
             <>
-              <QuickCheapest price={formatMoney(tile.lowCents, currency)} store={sourceWord(tile.lowSource)} />
+              <QuickCheapest price={formatMoney(tile.lowCents, currency)} />
               {/* Here, not in PokemonBoardView: the board is shared with the
                   product page, whose hero renders its own per-pack line. */}
               {tile.perPackCents != null && tile.packCount != null && (
@@ -137,7 +137,7 @@ function QuickViewPanel({ tile, currency, onClose, onLeave }: { tile: PkTile; cu
               )}
             </>
           ) : stores ? (
-            <QuickCheapest price={formatMoney(stores.cents as number, currency)} store={`of ${storesWord(stores.inStock)} · DexCompare`} />
+            <QuickCheapest price={formatMoney(stores.cents as number, currency)} store={`· ${storesWord(stores.inStock)} · DexCompare`} />
           ) : (
             <p className="mt-1.5 text-sm font-semibold text-slate-400">No tracked listing in your market</p>
           )}

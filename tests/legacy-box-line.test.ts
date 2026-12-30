@@ -2,13 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-// The Legacy landing pages answer the visit first (DECISIONS.md, 2026-12-22): the cheapest open box, its store and a link.
+// The Legacy landing pages answer the visit first (DECISIONS.md, 2026-12-22): the lowest open box price, then every store's row.
 const read = (p: string) => readFileSync(p, "utf8");
 
-test("the Legacy line names the store, links it and keeps the comparison link", () => {
+test("the Legacy line gives a price and opens the comparison; it names and links no store (owner, 2026-12-30)", () => {
   const view = read("src/components/LegacyPreorderCtaView.tsx");
-  assert.match(view, /surface="preorder_cta_box"/);
-  assert.match(view, /offer\.paid && <PaidLinkTag/, "a paid link carries its tag");
+  assert.doesNotMatch(view, /retailerName|offer\.href|preorder_cta_box/);
   assert.match(view, /href="\/legacy-preorders"/);
   assert.match(read("src/lib/radiance-cta.ts"), /headlineOffer\(box\.listings\)/, "never a sold-out or stale offer");
 });
@@ -19,11 +18,11 @@ test("/sets/legacy shows the line above the reveal gallery", () => {
   assert.ok(line > 0 && line < page.indexOf("<LegacyRevealGallery"));
 });
 
-test("/legacy-preorders: the box price and button, then the email sign-up, then the table", () => {
+test("/legacy-preorders: prices with no store named, then the email sign-up, then the table", () => {
   const page = read("src/app/legacy-preorders/page.tsx");
-  const button = page.indexOf('surface="preorder_cta_box"');
+  assert.doesNotMatch(page, /<OutboundLink|bestBox\.retailerName/);
   const signup = page.indexOf("<MsrpAlertSignup");
-  assert.ok(button > 0 && button < signup && signup < page.indexOf("<PreorderPriceTable groups"));
+  assert.ok(signup > page.indexOf("Booster box from") && signup < page.indexOf("<PreorderPriceTable groups"));
 });
 
 test("a Legacy post never opens with another set's box", () => {

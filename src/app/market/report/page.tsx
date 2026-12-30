@@ -168,7 +168,7 @@ export default async function MarketReportPage() {
                 <span className="text-slate-500">on {site.name}</span>
                 {top ? (
                   <p className="mt-1 text-slate-400">
-                    Best US store deal today: {top.title}, <span className="num text-slate-200">{familyMoney(top.cents, top.currency)}</span> at {top.store} ({top.savingPct}% under the {top.refLabel}).
+                    Best US store deal today: {top.title}, <span className="num text-slate-200">{familyMoney(top.cents, top.currency)}</span> ({top.savingPct}% under the {top.refLabel}).
                   </p>
                 ) : null}
               </li>

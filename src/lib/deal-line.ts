@@ -26,7 +26,7 @@ export function boxesFirst(a: Pick<SealedGroup, "productType" | "setCode">, b: P
 }
 
 /** The deal a sale page's first sentence names, with the sentence: "Top Riftbound deal in US stores on 22 Dec 2026: Radiance Booster
- *  Box, US$84.95 at Galactic Toys, 23% under the median store." */
+ *  Box, US$84.95, 23% under the median store." */
 export function topDeal(deals: readonly SealedDeal[], country: Country, now: number = Date.now()): { groupKey: string; line: string } | null {
   const { adjective, currency } = COUNTRIES[country];
   for (const d of [...deals].sort((a, b) => boxesFirst(a.group, b.group))) {
@@ -39,7 +39,7 @@ export function topDeal(deals: readonly SealedDeal[], country: Country, now: num
     // The same words as the deal's own tile.
     const off =
       d.underMedianPct != null && d.underMedianPct >= UNDER_MEDIAN_PCT ? `${d.underMedianPct}% under the median store` : `${d.underMsrpPct}% under MSRP`;
-    const line = `Top Riftbound deal in ${adjective} stores on ${day}: ${d.group.name}, ${formatMoney(best.priceCents, currency)} at ${best.retailerName}, ${off}.`;
+    const line = `Top Riftbound deal in ${adjective} stores on ${day}: ${d.group.name}, ${formatMoney(best.priceCents, currency)}, ${off}.`;
     return { groupKey: d.group.groupKey, line };
   }
   return null;

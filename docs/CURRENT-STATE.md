@@ -954,6 +954,7 @@ longer lands on its entry.
   the left, eBay's listings on the right above the history and the price rows; one column on a phone (`QuickLayout`, `QuickAds`,
   `tests/quick-view-layout.test.ts`). A block with nothing to show is not drawn. [2026-12-28](../DECISIONS.md#L31028)
 - The card, sealed and Pokémon pages have the same order, with no best-price box (owner, 2026-12-30). [2026-12-30](../DECISIONS.md#L31150)
+- No page names one store as the cheapest or the place to buy: "From $X · N stores" and the rows (owner, 2026-12-30). [2026-12-30](../DECISIONS.md#L31243)
 - **eBay and TCGplayer lead every price list** (owner, 2026-10-27; product pages since 2026-11-24: above): the
   QuickView draws the cheapest eBay row and the
   cheapest TCGplayer row, eBay always on top since [2026-11-06](../DECISIONS.md#2026-11-06--ebay-and-amazon-rows-are-full-price-rows-on-top-outlined) (no

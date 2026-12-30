@@ -17,7 +17,7 @@ function steps(s: Story, site: string, hint: string): { title: string; body: str
   return [
     { title: "Search for it", body: hint },
     { title: "See what every store asks", body: `${s.stores} stores in ${s.place} have this one in stock today. Here are ${s.rows.length} of them.` },
-    { title: "The cheapest goes on top", body: `${dearest.store} asks ${dearest.more.slice(1)} more for the same thing. You buy from the store, never from us.` },
+    { title: "Every price in one list", body: `The highest here asks ${dearest.more.slice(1)} more than the lowest for the same thing. You pick the store, and buy from it, never from us.` },
     s.line
       ? { title: "Buy now, or wait", body: `See its cheapest price for the last ${s.line.days} days. ${site} can email you when it drops.` }
       : { title: "Buy now, or wait", body: `Not today? ${site} can email you when the price drops.` },

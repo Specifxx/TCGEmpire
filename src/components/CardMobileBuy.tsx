@@ -37,10 +37,6 @@ function useCheapest(rows: MarketRow[]) {
   return { country, fmt, best: m.prices[0] ?? null, prices: m.prices };
 }
 
-function shortStore(name: string): string {
-  return name.length > 22 ? `${name.slice(0, 21)}…` : name;
-}
-
 export function CardTopBuy({ rows, displayName }: { rows: MarketRow[]; displayName: string }) {
   const { country, fmt, best, prices } = useCheapest(rows);
   const alt = useMemo(() => paidAlternative(prices), [prices]);
@@ -160,14 +156,12 @@ export function CardTopBuy({ rows, displayName }: { rows: MarketRow[]; displayNa
 
 export function CardStickyBuyBar({
   rows,
-  displayName,
   cardId,
 }: {
   rows: MarketRow[];
-  displayName: string;
   cardId: string;
 }) {
-  const { country, fmt, best } = useCheapest(rows);
+  const { fmt, best, prices } = useCheapest(rows);
   // Starts hidden: on first paint the top buy block is on screen.
   const [show, setShow] = useState(false);
 
@@ -202,26 +196,14 @@ export function CardStickyBuyBar({
     >
       <div className="mx-auto flex max-w-xl items-center gap-2">
         <div className="min-w-0 flex-1 text-sm">
+          <span className="text-slate-400">From </span>
           <span className="num font-bold text-white">{fmt(best.priceCents)}</span>
-          <span className="text-slate-400"> at {shortStore(best.retailerName)}</span>
+          <span className="text-slate-400"> · {prices.length} price{prices.length === 1 ? "" : "s"}</span>
         </div>
         <PriceWatchButton cardId={cardId} variant="icon" />
-        <OutboundLink
-          href={best.buyHref}
-          retailer={best.retailer}
-          country={country}
-          cardName={displayName}
-          price={best.priceCents / 100}
-          positionInList={1}
-          pageType="card_detail"
-          inStock
-          variant={best.isFoil ? "foil" : "nonfoil"}
-          condition={best.condition}
-          surface="sticky_buy_bar"
-          className={`${buyButtonClass(best.retailer)} shrink-0 justify-center`}
-        >
-          Buy →
-        </OutboundLink>
+        <a href={`#${PRICE_TABLE_ID}`} className="btn-primary shrink-0 justify-center">
+          See all prices
+        </a>
       </div>
     </div>
   );

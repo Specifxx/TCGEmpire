@@ -11,10 +11,10 @@ const row = (retailer: string, retailerName: string, priceCents: number, inStock
   lastSeen: "2026-12-16T03:00:00.000Z", buyHref: "https://example.com", policyUrl: null,
 });
 
-test("names the cheapest STORE, the place and the day; eBay and Amazon never", () => {
+test("gives the lowest store price without naming a store, the place and the day; eBay and Amazon never", () => {
   const v = computeMarket([row("ebay_us", "eBay", 900), row("amazon_us", "Amazon", 950), row("storea", "Store A", 1200), row("storeb", "Store B", 1500)], "US");
   const s = cardAnswer(v, { name: "Jinx, Rebel (OGN 1)" })!;
-  assert.match(s, /^As of 16 Dec 2026: US\$12\.00 at Store A is the cheapest in-stock price in US stores for Jinx, Rebel \(OGN 1\)\. 2 stores we track have it in stock\.$/);
+  assert.match(s, /^As of 16 Dec 2026: US\$12\.00 is the lowest in-stock price in US stores for Jinx, Rebel \(OGN 1\)\. 2 stores we track have it in stock\.$/);
   assert.doesNotMatch(s, /eBay|Amazon/);
 });
 

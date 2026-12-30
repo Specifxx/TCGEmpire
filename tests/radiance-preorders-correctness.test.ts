@@ -102,7 +102,7 @@ test("1a acceptance: the rendered US Booster Box row", () => {
   );
   // Headline is an in-stock store, not Many Realms.
   assert.match(html, /data-headline[^>]*>US\$129\.97</);
-  assert.match(html, /cheapest open · gamenerdz/);
+  assert.doesNotMatch(html.split("</summary>")[0], /gamenerdz/, "no store is named above the rows (owner, 2026-12-30)");
   assert.match(html, /4 stores taking pre-orders/);
   // Many Realms is listed, badged Sold out, and sorted below every open offer.
   // The open eBay row LEADS (owner, 2026-10-15: eBay rows to the top of each
@@ -116,9 +116,9 @@ test("1a acceptance: the rendered US Booster Box row", () => {
     rows.map((r) => `${r.store}:${r.state}`),
     [
       "ebay_us:open",
+      "tcgplayer:open",
       "gamenerdz:open",
       "punkouter:open",
-      "tcgplayer:open",
     ],
   );
   // Sold-out offers are left out since 2026-10-19 (owner: "make sure they're

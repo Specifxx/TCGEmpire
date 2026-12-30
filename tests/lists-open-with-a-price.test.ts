@@ -72,7 +72,7 @@ test("a sale page names the box people look for, not the widest gap", () => {
   );
   assert.equal(deals[0].group.name, "Origins Champion Deck", "the widest gap comes first in the list");
   const line = topDealLine(deals, "US", NOW);
-  assert.match(line ?? "", /^Top Riftbound deal in US stores on 22 Dec 2026: Radiance Booster Box, US\$84\.95 at Galactic Toys, \d+% under the median store\.$/);
+  assert.match(line ?? "", /^Top Riftbound deal in US stores on 22 Dec 2026: Radiance Booster Box, US\$84\.95, \d+% under the median store\.$/);
 });
 
 test("the sale list opens with the deal the first sentence names, then boxes, newest set first", () => {
