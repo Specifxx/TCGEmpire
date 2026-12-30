@@ -8,6 +8,7 @@ import { useMe } from "@/lib/use-me";
 import { useDismiss } from "@/lib/use-dismiss";
 import { markSignupSource } from "@/lib/signup-source";
 import { trackSignupCta } from "@/lib/growth-events";
+import { CheckInDot } from "@/components/plans/DayBar";
 import { AVATAR_PRESETS, Avatar, readUploadCache, writeUploadCache, type AvatarPreset } from "@/components/account/avatars";
 
 // Auth routes we never want to "return to" after sign-in (would loop).
@@ -171,7 +172,9 @@ export function UserMenu({ user }: { user: MenuUser | null }) {
           </span>
           {!user.emailVerified ? (
             <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-ink-950 bg-gold" title="Email not verified" />
-          ) : null}
+          ) : (
+            <span className="absolute -right-0.5 -top-0.5 flex text-brand-400"><CheckInDot /></span>
+          )}
         </span>
       </button>
 
@@ -213,7 +216,7 @@ export function UserMenu({ user }: { user: MenuUser | null }) {
                 Pricing
               </PremiumNavLink>
             )}
-            <MenuLink href="/profile" onClick={() => setOpen(false)}>Profile</MenuLink>
+            <MenuLink href="/profile" onClick={() => setOpen(false)}>Profile and daily check-in<CheckInDot /></MenuLink>
             {/* Invite a friend: the link and the reward (member points, 5 Dec 2026), one tap from every page. */}
             <MenuLink href="/profile#invite" onClick={() => setOpen(false)}>Invite friends · earn member points</MenuLink>
             <MenuLink href="/profile#collection" onClick={() => setOpen(false)}>My collection</MenuLink>

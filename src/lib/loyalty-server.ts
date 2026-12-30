@@ -1,8 +1,9 @@
 import { prisma } from "@/lib/db";
-import { getPremiumSubscriptionDetails, grantPremiumDays } from "@/lib/premium";
+import { getPremiumSubscriptionDetails, isPremium } from "@/lib/premium";
+import { grantEarnedDays, premiumSourceFor } from "@/lib/premium-pass-server";
 import { stripe, stripeEnabled } from "@/lib/stripe";
 import { checkinDay, checkinRuleOf, giveawayFor, giveawayState, type GiveawaySite } from "@/lib/giveaway";
-import { canRedeem, INVITE, invitePoints, LOYALTY_ENABLED, loyaltyState, redemptionSlot, REWARDS, rewardByKey, validRef, type InviteFriend, type LoyaltyState } from "@/lib/loyalty";
+import { canRedeem, INVITE, invitePoints, LOYALTY_ENABLED, loyaltyState, premiumDayGoal, redemptionSlot, REWARDS, rewardByKey, SLOT_TAKEN, validRef, type InviteFriend, type LoyaltyState, type PremiumDayGoal } from "@/lib/loyalty";
 
 // Server half of member rewards (lib/loyalty.ts is pure). Per member, uncached, select-limited, called only from /api/* routes
 // (/api/loyalty) and the giveaway's check-in: never from a page or the root layout.
@@ -42,6 +43,10 @@ export async function loyaltyCheckIn(userId: string, site: string): Promise<void
 }
 
 export interface MyLoyalty extends LoyaltyState {
+  /** The Premium day's progress bar, or null for a member whose plan already includes it. */
+  goal: PremiumDayGoal | null;
+  /** While Premium that will simply end (an earned day, a pass) is on: when it ends, ISO. */
+  premiumUntil: string | null;
   rewards: { key: string; title: string; points: number; available: boolean; reason: string | null }[];
   redeemed: { reward: string; points: number; at: string }[];
   invite: {
@@ -82,22 +87,28 @@ export async function myLoyalty(userId: string, now = new Date()): Promise<MyLoy
     prisma.contribution.aggregate({ where: { userId }, _sum: { points: true } }),
     prisma.loyaltyRedemption.aggregate({ where: { userId }, _sum: { points: true } }),
     prisma.loyaltyRedemption.findMany({ where: { userId }, select: { reward: true, points: true, slot: true, createdAt: true }, orderBy: { createdAt: "desc" }, take: 12 }),
-    prisma.user.findUnique({ where: { id: userId }, select: { emailVerified: true, stripeCustomerId: true } }),
+    prisma.user.findUnique({ where: { id: userId }, select: { id: true, emailVerified: true, stripeCustomerId: true, isAdmin: true, premiumUntil: true, premiumTier: true, premiumTierFloor: true } }),
     inviteFriends(userId),
     prisma.loyaltyReferral.findUnique({ where: { referredId: userId }, select: { id: true } }),
   ]);
   const inv = invitePoints(friends);
   const state = loyaltyState({ days: days.map((d) => d.day), contributionPoints: contrib._sum.points ?? 0, spent: spent._sum.points ?? 0, invitePoints: inv.points }, today);
   const slots = new Set(recent.map((r) => r.slot));
+  // Who the bar is for, without asking Stripe on every view: active Premium on a Stripe customer that is not a pass's time, or a
+  // lifetime, is a plan. Pressing Claim asks Stripe itself (redeemReward).
+  const active = !!user?.premiumUntil && user.premiumUntil > now;
+  const source = user && active ? await premiumSourceFor(user, now.getTime()) : null;
+  const onPlan = !!user && !user.isAdmin && isPremium(user) && (source === "lifetime" || (source === "subscription" && !!user.stripeCustomerId));
   const rewards = REWARDS.map((r) => {
-    // Stripe is asked only when the member presses Redeem (a Stripe customer may be a lapsed one); the card checks the rest.
     const check = !user?.emailVerified
       ? { ok: false as const, error: "Confirm your email address first." }
-      : canRedeem(r, { balance: state.balance, paying: false, slotTaken: slots.has(redemptionSlot(r, today)) });
+      : canRedeem(r, { balance: state.balance, paying: onPlan, slotTaken: slots.has(redemptionSlot(r, today)) });
     return { key: r.key, title: r.title, points: r.points, available: check.ok, reason: check.ok ? null : check.error };
   });
   return {
     ...state,
+    goal: onPlan ? null : premiumDayGoal(state, today, slots.has(redemptionSlot(REWARDS[0], today))),
+    premiumUntil: active && !onPlan ? user!.premiumUntil!.toISOString() : null,
     rewards,
     redeemed: recent.map((r) => ({ reward: r.reward, points: r.points, at: r.createdAt.toISOString() })),
     invite: {
@@ -151,14 +162,14 @@ export async function redeemReward(userId: string, rewardKey: unknown, site: str
     // The unique (userId, slot) makes two presses at once take one reward, never two.
     redemptionId = (await prisma.loyaltyRedemption.create({ data: { userId, reward: reward.key, points: reward.points, slot, site }, select: { id: true } })).id;
   } catch (e) {
-    if ((e as { code?: string })?.code === "P2002") return { ok: false, status: 409, error: "One Premium reward a month. Your next one opens on the 1st." };
+    if ((e as { code?: string })?.code === "P2002") return { ok: false, status: 409, error: SLOT_TAKEN };
     throw e;
   }
   try {
-    const until = reward.premiumDays > 0 ? await grantPremiumDays(userId, reward.premiumDays) : null;
+    const until = reward.premiumDays > 0 ? await grantEarnedDays(userId, reward.premiumDays) : null;
     return { ok: true, premiumUntil: until ? until.toISOString() : null };
   } catch (e) {
-    // The grant failed: give the points and the month's slot back, so a retry works.
+    // The grant failed: give the points and the week's slot back, so a retry works.
     await prisma.loyaltyRedemption.delete({ where: { id: redemptionId } }).catch(() => {});
     throw e;
   }

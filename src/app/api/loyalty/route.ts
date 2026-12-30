@@ -31,7 +31,7 @@ export async function POST(req: Request) {
     else if (body?.action === "redeem") {
       const r = await redeemReward(member.id, body.reward, member.site);
       if (!r.ok) return NextResponse.json({ error: r.error }, { status: r.status, headers });
-      note = r.premiumUntil ? `Done. Premium now runs to ${r.premiumUntil.slice(0, 10)}.` : "Done.";
+      note = r.premiumUntil ? "Your day of Premium is on." : "Done.";
     } else if (body?.action === "invite") {
       const r = await claimInvite(member.id, body.ref, member.site);
       if (!r.ok) return NextResponse.json({ error: r.error }, { status: r.status, headers });

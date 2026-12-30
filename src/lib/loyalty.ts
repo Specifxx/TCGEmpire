@@ -9,8 +9,8 @@
 // - Earn: a daily check-in on any of our sites (lib/streak.ts: 1, 2, 3 ... up to STREAK_CAP a day, a missed Sydney day starts
 //   again at 1; a giveaway check-in counts too), plus every community contribution point (lib/contributions.ts, capped a day).
 //   Nothing is earned for buying, and nothing for being Premium: points measure showing up and helping.
-// - Spend: only rewards that cost us no cash (Premium days, given only to members who are not paying for Premium, and at most one
-//   Premium reward a calendar month). A reward that costs money (booster packs, a store voucher we pay for) is added only with
+// - Spend: only rewards that cost us no cash (a day of Premium, given only to members who are not paying for Premium, and at most
+//   one a Sydney week). A reward that costs money (booster packs, a store voucher we pay for) is added only with
 //   the owner's yes on its budget; until then it is not shown, not promised, not teased.
 // - Points have no cash value, can't be bought, sold or moved, and spending them never touches giveaway tickets (those are
 //   counted separately from the same activity), so the giveaways stay free prize draws.
@@ -19,7 +19,7 @@
 //
 // Pure: no database, no node built-ins. The server half is lib/loyalty-server.ts.
 
-import { streakOutlook, streakPoints } from "./streak";
+import { streakDayPoints, streakOutlook, streakPoints } from "./streak";
 import { REFERRED_PREMIUM_DAYS } from "./premium-days";
 
 export const LOYALTY_ENABLED = true;
@@ -56,21 +56,34 @@ export interface Reward {
   cashCost: 0;
 }
 
-// Priced so the week of Premium needs about five weeks of daily visits: a member who comes back every day for a month has already
-// earned us more than the week costs (nothing in cash; see the plan's model). At most 7 Premium days a month, the cap the Premium
-// pricing plan set for loyalty milestones (2026-11-26), and extend-only on User.premiumUntil, as the referral week is.
-// Points no longer buy Premium (owner, 2026-12-06: the only way to get Premium is to purchase it). The 7-day reward is removed;
-// points still count toward levels and invites. Add a reward here only if it is not Premium.
-export const REWARDS: Reward[] = [];
+// THE PREMIUM DAY (owner, 2026-12-30: "there should be like a progress bar towards like 1 day of premium, and they can claim it").
+// This replaces the 6 December rule that Premium is only ever bought, for this reward alone: no invite, form or campaign grants
+// Premium. PREMIUM_DAY_POINTS is seven check-ins in a row from nothing (1+2+...+7), at most one a Sydney week, so a member can earn
+// about five days a month and never the month itself. Nothing is ever earned for pressing an eBay, Amazon or TCGplayer link.
+export const PREMIUM_DAY_POINTS = 28;
+
+export const REWARDS: Reward[] = [{ key: "premium-1", title: "1 day of Premium", points: PREMIUM_DAY_POINTS, premiumDays: 1, cashCost: 0 }];
 
 export function rewardByKey(key: unknown): Reward | null {
   return REWARDS.find((r) => r.key === key) ?? null;
 }
 
-/** "premium:2026-11": the one Premium reward a member can take per Sydney calendar month (unique per account, race-proof). */
-export function redemptionSlot(reward: Reward, sydneyDay: string): string {
-  return `${reward.premiumDays > 0 ? "premium" : reward.key}:${sydneyDay.slice(0, 7)}`;
+const DAY_MS = 86_400_000;
+const at = (day: string) => Date.parse(`${day}T00:00:00Z`);
+const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
+
+/** The Monday of a Sydney day's week, YYYY-MM-DD. */
+export function weekStart(sydneyDay: string): string {
+  const t = at(sydneyDay);
+  return iso(t - ((new Date(t).getUTCDay() + 6) % 7) * DAY_MS);
 }
+
+/** "premium-day:2026-12-28": the one Premium day a member can take per Sydney week (unique per account, race-proof). */
+export function redemptionSlot(reward: Reward, sydneyDay: string): string {
+  return reward.premiumDays > 0 ? `premium-day:${weekStart(sydneyDay)}` : `${reward.key}:${sydneyDay.slice(0, 7)}`;
+}
+
+export const SLOT_TAKEN = "One free day a week. Your next one opens on Monday.";
 
 export interface LoyaltyInput {
   /** Every Sydney day checked in (any site), YYYY-MM-DD. */
@@ -124,9 +137,40 @@ export type RedeemCheck = { ok: true } | { ok: false; error: string };
 /** Whether a member may take a reward now. The slot itself is enforced by a unique key on the server. */
 export function canRedeem(reward: Reward, s: { balance: number; paying: boolean; slotTaken: boolean }): RedeemCheck {
   if (s.balance < reward.points) return { ok: false, error: `You need ${reward.points - s.balance} more points.` };
-  if (reward.premiumDays > 0 && s.paying) return { ok: false, error: "You already have a Premium subscription, so save your points for the next reward." };
-  if (s.slotTaken) return { ok: false, error: "One Premium reward a month. Your next one opens on the 1st." };
+  if (reward.premiumDays > 0 && s.paying) return { ok: false, error: "Your plan already includes this." };
+  if (s.slotTaken) return { ok: false, error: SLOT_TAKEN };
   return { ok: true };
+}
+
+/** The progress bar: how far a member is from the Premium day. */
+export interface PremiumDayGoal {
+  reward: string;
+  points: number;
+  /** Points toward it, never more than it costs. */
+  have: number;
+  left: number;
+  /** Check-ins still needed if the streak holds, the next one (today's, or tomorrow's) included. */
+  visits: number;
+  /** Enough points and this week's day not taken yet. */
+  ready: boolean;
+  /** This week's day is taken: the Monday the next one opens, YYYY-MM-DD. */
+  opens: string | null;
+}
+
+export function premiumDayGoal(s: Pick<LoyaltyState, "balance" | "streak" | "checkedInToday">, today: string, slotTaken: boolean): PremiumDayGoal {
+  const reward = REWARDS[0];
+  const left = Math.max(0, reward.points - s.balance);
+  let visits = 0;
+  for (let got = 0, n = s.streak + 1; got < left; n++, visits++) got += streakDayPoints(n);
+  return {
+    reward: reward.key,
+    points: reward.points,
+    have: reward.points - left,
+    left,
+    visits,
+    ready: left === 0 && !slotTaken,
+    opens: slotTaken ? iso(at(weekStart(today)) + 7 * DAY_MS) : null,
+  };
 }
 
 // INVITES (owner, 2026-11-29: "lets add some loyalty and referral system on dexcompare"). A member's link (/?ref=<account>) gives a

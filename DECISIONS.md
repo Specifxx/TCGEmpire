@@ -31198,3 +31198,22 @@ have that there. Yeah, have the same format, please."
 - Card, sealed and Pokémon pages, all through `components/ItemLayout.tsx`. TCGplayer clicks from here carry `tcg_item` (Pokémon
   `pkmn_tcg_item`), sealed eBay searches `sealed-page`.
 - `tests/item-page-order.test.ts`.
+
+## 2026-12-30 A free day of Premium for coming back (owner)
+
+"I think we need a better loyalty system ... we could also give out premium to, the most loyal users ... there should be like a progress bar
+towards like 1 day of premium, and they can claim it ... across our websites."
+
+- **The reward:** 1 day of Premium for 28 points, which is exactly seven check-ins in a row from nothing (1+2+...+7). At most one a Sydney week
+  (`premium-day:<Monday>`, unique per account), so the most a member can earn is about five days a month. This replaces the 6 December rule that
+  Premium is only ever bought, for this reward alone: invites, forms and campaigns still grant none.
+- **Not for link clicks.** The owner also asked to reward members who press a lot of our links. Amazon bans any reward for using its links and
+  eBay allows it only with written approval, which we do not have, so points are for coming back and helping.
+- **The bar** (`components/plans/DayBar.tsx`, the same file on every site): one slim row on the home page under the ads, at the top of Member
+  rewards, and on /premium. It is served as the signed-out row and every state is as tall, so nothing moves. The check-in stays a press: giveaway
+  rules count it as one. The answer is kept in the browser for an hour. A small dot on the account button says today's check-in is waiting.
+- **A day is kept as a pass** (`grantEarnedDays`): it ends, nothing renews, the 7-day trial is not used up, and the member can still buy while it
+  runs. Stripe is asked only when Claim is pressed, and a live subscription, trials included, is refused.
+- A member on a plan sees their streak and level instead of the bar.
+- Ops check "Member check-ins" (`loyalty:checkins`): amber after 30 hours without one on any site. Read on 27 January: members checking in 7+ days a
+  month, claims, and how many who claimed went on to buy.

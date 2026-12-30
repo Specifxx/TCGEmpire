@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { currentStreak, streakDayPoints, streakOutlook, streakPoints, streakRuns, STREAK_CAP } from "../src/lib/streak";
-import { INVITE, invitePoints, levelFor, LEVELS, loyaltyState, REWARDS, rewardByKey, validRef } from "../src/lib/loyalty";
+import { canRedeem, INVITE, invitePoints, levelFor, LEVELS, loyaltyState, PREMIUM_DAY_POINTS, premiumDayGoal, redemptionSlot, REWARDS, rewardByKey, validRef, weekStart } from "../src/lib/loyalty";
 import { checkinOutlook, checkinPointsFor, checkinRuleOf, entryPoints, GIVEAWAYS, CHECKIN_POINTS } from "../src/lib/giveaway";
 
 // Compounding daily streaks and member rewards (owner, 2026-11-26). DECISIONS.md.
@@ -56,16 +56,47 @@ test("rewards: balance, levels and what can be taken", () => {
   assert.equal(loyaltyState({ days: [], contributionPoints: 50, spent: 80 }, "2026-12-03").balance, 0, "never negative");
   assert.equal(levelFor(0).level.key, "member");
   assert.equal(levelFor(LEVELS[LEVELS.length - 1].min).next, null);
-  // Purchase-only Premium (2026-12-06): no points reward grants Premium days.
-  assert.equal(rewardByKey("premium-7"), null, "points never buy Premium");
-  assert.equal(REWARDS.filter((r) => r.premiumDays > 0).length, 0);
-  assert.ok(REWARDS.filter((r) => r.premiumDays > 0).every((r) => r.premiumDays <= 7), "at most 7 Premium days a month");
+  assert.equal(rewardByKey("premium-7"), null, "the old week for 300 points stays gone");
+});
+
+// The day of Premium (owner, 2026-12-30), which replaced the 6 December purchase-only rule for this one reward.
+test("the Premium day: one day for seven check-ins in a row, once a Sydney week", () => {
+  assert.deepEqual(REWARDS.map((r) => [r.key, r.premiumDays, r.points]), [["premium-1", 1, PREMIUM_DAY_POINTS]]);
+  const week = ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07"];
+  assert.equal(streakPoints(week), PREMIUM_DAY_POINTS);
+  assert.ok(streakPoints(week.slice(0, 6)) < PREMIUM_DAY_POINTS);
+  const r = REWARDS[0];
+  assert.equal(weekStart("2026-12-30"), "2026-12-28");
+  assert.equal(weekStart("2026-12-28"), "2026-12-28");
+  assert.equal(weekStart("2027-01-03"), "2026-12-28", "a Sunday belongs to the week before it, across the new year");
+  assert.equal(redemptionSlot(r, "2027-01-03"), redemptionSlot(r, "2026-12-28"));
+  assert.notEqual(redemptionSlot(r, "2027-01-04"), redemptionSlot(r, "2027-01-03"));
+  assert.equal(canRedeem(r, { balance: 28, paying: false, slotTaken: false }).ok, true);
+  assert.equal(canRedeem(r, { balance: 27, paying: false, slotTaken: false }).ok, false);
+  assert.equal(canRedeem(r, { balance: 500, paying: true, slotTaken: false }).ok, false, "never for a member whose plan has it");
+  assert.equal(canRedeem(r, { balance: 500, paying: false, slotTaken: true }).ok, false, "one a week, however many points");
+});
+
+test("the progress bar: how far, how many check-ins, when it opens again", () => {
+  const goal = (balance: number, streak: number, checkedInToday = false, taken = false) => premiumDayGoal({ balance, streak, checkedInToday }, "2026-12-30", taken);
+  assert.deepEqual(goal(0, 0), { reward: "premium-1", points: 28, have: 0, left: 28, visits: 7, ready: false, opens: null });
+  assert.equal(goal(6, 3).visits, 4, "4 + 5 + 6 + 7 = 22");
+  assert.equal(goal(21, 6, true).visits, 1);
+  assert.equal(goal(20, 0).visits, 4, "1 + 2 + 3 + 4 covers 8");
+  assert.deepEqual([goal(90, 9).have, goal(90, 9).ready], [28, true]);
+  assert.deepEqual([goal(90, 9, true, true).ready, goal(90, 9, true, true).opens], [false, "2027-01-04"]);
+});
+
+test("the bar never rewards a paid link, and never checks in by itself", () => {
+  const bar = readFileSync("src/components/plans/DayBar.tsx", "utf8");
+  assert.ok(!/act\("checkin"\)/.test(bar.slice(bar.indexOf("useEffect"), bar.indexOf("const act ="))), "no check-in from an effect");
+  const server = readFileSync("src/lib/loyalty-server.ts", "utf8");
+  assert.ok(!/clickEvent|buyClick/i.test(server), "points never read buy clicks");
+  assert.match(server, /grantEarnedDays/, "kept as a pass, so the member can still buy");
 });
 
 test("rewards: nothing that costs cash until the owner approves a budget", () => {
   for (const r of REWARDS) assert.equal(r.cashCost, 0, r.key);
-  // A month of perfect check-ins (255) can't take the week of Premium on its own; about five weeks can.
-  assert.ok(REWARDS.every((r) => r.points >= 300));
 });
 
 test("rewards: the loyalty files never touch payments, and pages never import the server half", () => {
