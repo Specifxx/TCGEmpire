@@ -281,7 +281,7 @@ function PhoneTopStrip({ tiles, pageType, className, country }: { tiles: Tile[] 
       </div>
       <ul role="list" className="mt-1.5 flex h-[120px] shrink-0 snap-x gap-2 overflow-x-auto overflow-y-hidden">
         {tiles.map((t, i) => (
-          <li key={`top-${t.key}`} className="w-[84px] shrink-0 snap-start">
+          <li key={`top-${t.key}`} className="w-[84px] shrink-0 snap-start sm:w-auto sm:min-w-[84px] sm:flex-1">
             <OutboundLink href={t.href} retailer="tcgplayer_phone" country={country} cardId={t.cardId} cardName={t.name} price={t.cents / 100} pageType={pt} surface="phone_tcg_ads" className="group flex h-full flex-col" aria-label={`${t.name}, ${t.price}, on TCGplayer (sponsored)`}>
               <span className="relative block h-[78px] w-full overflow-hidden rounded-md bg-white/5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
