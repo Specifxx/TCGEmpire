@@ -31204,3 +31204,16 @@ have that there. Yeah, have the same format, please."
 The live check after the Premium release found that on sites whose phone header has no Premium link, pressing "Premium" in the phone menu
 still only opened a list. The owner asked for the page ("if I click on it, it should take me to the page"), so the word is now a link to
 `/premium` and only the arrow beside it opens the list (`PremiumMenuList`, `tests/premium-menu-phone.test.ts`).
+
+## 2026-12-30: Bing URL submission covers FigureCompare, Rip the Box and TCG Release Dates (owner: "Bing first")
+
+The owner picked "Bing first" from the 30 Dec opportunities review. Bing already sends more search visitors than Google on
+several sites (DexCompare in December: Bing 737 and DuckDuckGo 344 visitors against Google 556). `data/hq/bing-sites.json`
+(28 Dec) shows three live sites Bing barely holds: Rip the Box 1 page, TCG Release Dates 71, FigureCompare 198 (unpaused on
+18 Dec, so its 9 Dec removal from this list no longer applies). All three join `TARGETS` in `scripts/bing-submit.ts`.
+
+- **FabCompare and SWUCompare stay out on purpose.** The 20 Dec shared-engine check found their pages are one-to-one copies of
+  TCG Prices pages; submitting them would push duplicates to Bing.
+- **The job itself is still switched off** (`bing-submit.yml`, disabled by hand in early December; its last summary is 8 Dec).
+  This change only decides what it works on once someone turns it back on in the Actions tab. Turning it on is the owner's call.
+- `tests/bing-submit.test.ts` pins the three new hosts and the two left out.

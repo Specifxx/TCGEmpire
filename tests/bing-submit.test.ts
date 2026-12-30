@@ -33,7 +33,9 @@ test("never Dex or Compare Empire, and every small site from the plan is a targe
   assert.equal(eligibility("dexcompare.app", true, 0).go, false);
   assert.equal(eligibility("compareempire.com", true, 0).go, false);
   assert.ok(!hosts.includes("bandaicompare.com"), "merged into TCG Prices: every page is a redirect");
-  for (const h of ["sportscardcompare.com", "motorcompare.app", "figurecompare.com"]) assert.ok(!hosts.includes(h), `${h} is paused (2026-12-09)`);
+  for (const h of ["sportscardcompare.com", "motorcompare.app"]) assert.ok(!hosts.includes(h), `${h} is paused (2026-12-09)`);
+  for (const h of ["figurecompare.com", "ripthebox.com", "tcgreleasedates.com"]) assert.ok(hosts.includes(h), `${h} was added 2026-12-30`);
+  for (const h of ["fabcompare.app", "swucompare.com"]) assert.ok(!hosts.includes(h), `${h} copies TCG Prices pages (2026-12-20 check)`);
 });
 
 test("a site gets submissions only while verified, and until Bing holds most of its sitemap", () => {
