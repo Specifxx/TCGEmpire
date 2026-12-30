@@ -174,11 +174,12 @@ export function PremiumMenu({ region, className = "", label, compact = false, fi
 }
 
 /**
- * The phone menu's Premium row: it opens in place into the same short list of names, and the plans last.
- * Plain <details>, so it works before the page's scripts do.
+ * The phone menu's Premium row. The word is a link to the Premium page (owner, 2026-12-30: "if I click on it, it should take me to the
+ * page"); only the arrow at its end opens the same short list of names in place. A plain link and a plain <details>, side by side, so
+ * both work before the page's scripts do.
  */
 export function PremiumMenuList({ region, open = false, onNavigate }: { region?: string; open?: boolean; onNavigate?: () => void }) {
-  const { level } = usePlan();
+  const { level, trial } = usePlan();
   return (
     <>
     {level && (
@@ -186,9 +187,15 @@ export function PremiumMenuList({ region, open = false, onNavigate }: { region?:
         <b>Premium dashboard</b><small>{TIER_NAME[level]}</small>
       </a>
     )}
-    <details className="pl pl-mlist" open={open || undefined} data-premium-mobile>
-      <summary>
-        <span>{level ? "Premium tools" : "Premium"}</span>
+    <div className="pl pl-mrow">
+    {!level && (
+      <a className="pl-mrow-go" href={PLAN_SITE.plansHref} onClick={() => { planClick("nav:menu"); onNavigate?.(); }}>
+        Premium{trial !== false && <small>{TRIAL_DAYS} days free</small>}
+      </a>
+    )}
+    <details className="pl-mlist" open={open || undefined} data-premium-mobile>
+      <summary aria-label={level ? undefined : "What is in Premium"}>
+        <span>{level ? "Premium tools" : ""}</span>
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </summary>
       <ul onClick={(e) => (e.target as HTMLElement).closest("a") && onNavigate?.()}>
@@ -196,6 +203,7 @@ export function PremiumMenuList({ region, open = false, onNavigate }: { region?:
         <li><a className="pl-mlist-all" href={PLAN_SITE.plansHref} onClick={() => !level && planClick("nav:menu")}>{level ? "Your dashboard" : "See Premium plans"}</a></li>
       </ul>
     </details>
+    </div>
     </>
   );
 }
