@@ -1,6 +1,6 @@
 {
   "origin": "https://www.fabcompare.app",
-  "at": "2026-12-29T01:09:10.978Z",
+  "at": "2026-12-30T14:12:30.497Z",
   "home": {
     "status": 200,
     "final": "https://www.fabcompare.app/",
@@ -30,8 +30,8 @@
   "llms": {
     "status": 200,
     "type": "text/plain; charset=utf-8",
-    "kb": 7,
-    "links": 53
+    "kb": 8,
+    "links": 55
   },
   "llmsFull": 404,
   "alias": {
@@ -49,15 +49,15 @@
     "vsPages": 3
   },
   "sitemap": {
-    "urls": 163,
+    "urls": 165,
     "files": 1,
     "status": {},
     "groups": {
       "/card": 115,
       "/sets": 25,
       "/sealed": 9,
+      "/blog": 6,
       "/preorders": 4,
-      "/blog": 4,
       "/": 1,
       "/boxing-day": 1,
       "/stores": 1,
@@ -71,18 +71,18 @@
     {
       "url": "https://www.fabcompare.app/",
       "final": "https://www.fabcompare.app/",
-      "title": "Flesh and Blood Booster Box Prices — 283 Stores | FabCompare",
-      "description": "Compare booster box, case, pack, deck and pre-order prices for Flesh and Blood across TCGplayer, eBay and 283 online stores. Cheapest in-stock first, in your currency.",
+      "title": "Flesh and Blood Booster Box Prices — 282 Stores | FabCompare",
+      "description": "Compare booster box, case, pack, deck and pre-order prices for Flesh and Blood across TCGplayer, eBay and 282 online stores. Cheapest in-stock first, in your currency.",
       "canonical": "https://www.fabcompare.app",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Flesh and Blood Booster Box Prices",
-      "kb": 277,
+      "kb": 294,
       "mainStartsAtKb": 27,
-      "textChars": 6142,
+      "textChars": 6942,
       "priceInHtml": true,
-      "answer": " Cheapest Flesh and Blood Mastery Pack Assassin Booster Box in US stores, checked by FabCompare on 28 December 2026 : US$49.99 at Dio's Treasures.",
+      "answer": " Cheapest Flesh and Blood Mastery Pack Assassin Booster Box in US stores, checked by FabCompare on 30 December 2026 : US$49.99 .",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -122,24 +122,24 @@
         "orgName": "FabCompare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
       "url": "https://www.fabcompare.app/card/usurp-the-shadow-throne-booster-box",
       "final": "https://www.fabcompare.app/card/usurp-the-shadow-throne-booster-box",
       "title": "Flesh and Blood Usurp the Shadow Throne Booster Box Price",
-      "description": "Flesh and Blood Usurp the Shadow Throne Booster Box. In stock from US$73.99 at Blue Mist. TCGplayer market US$80.97.",
+      "description": "Flesh and Blood Usurp the Shadow Throne Booster Box. In stock from US$73.99. TCGplayer market US$80.97.",
       "canonical": "https://www.fabcompare.app/card/usurp-the-shadow-throne-booster-box",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Usurp the Shadow Throne Booster Box price",
-      "kb": 356,
+      "kb": 387,
       "mainStartsAtKb": 25,
-      "textChars": 6999,
+      "textChars": 6867,
       "priceInHtml": true,
-      "answer": " Share Cheapest in-stock price for Usurp the Shadow Throne Booster Box in US stores, checked by FabCompare on 28 December 2026 : US$73.99 at Blue Mist, before shipping.",
+      "answer": " Cheapest in-stock price for Usurp the Shadow Throne Booster Box in US stores, checked by FabCompare on 30 December 2026 : US$73.99 , before shipping.",
       "answerAge": 1,
       "ldTypes": [
         "Product",
@@ -180,24 +180,24 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
-      "url": "https://www.fabcompare.app/card/heavy-hitters-booster-pack",
-      "final": "https://www.fabcompare.app/card/heavy-hitters-booster-pack",
-      "title": "Flesh and Blood Heavy Hitters Booster Pack Price",
-      "description": "Flesh and Blood Heavy Hitters Booster Pack. In stock from US$3.95 at Lazarus Games. TCGplayer market US$4.74.",
-      "canonical": "https://www.fabcompare.app/card/heavy-hitters-booster-pack",
+      "url": "https://www.fabcompare.app/card/smash-palace-chorus-of-steel-box-set",
+      "final": "https://www.fabcompare.app/card/smash-palace-chorus-of-steel-box-set",
+      "title": "Flesh and Blood Smash Palace: Chorus of Steel Box Set Price",
+      "description": "Flesh and Blood Smash Palace: Chorus of Steel Box Set. In stock from US$49.95. TCGplayer market US$58.34.",
+      "canonical": "https://www.fabcompare.app/card/smash-palace-chorus-of-steel-box-set",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Heavy Hitters Booster Pack price",
-      "kb": 280,
+      "h1Text": "Smash Palace: Chorus of Steel Box Set price",
+      "kb": 317,
       "mainStartsAtKb": 25,
-      "textChars": 5273,
+      "textChars": 5727,
       "priceInHtml": true,
-      "answer": " Share Cheapest in-stock price for Heavy Hitters Booster Pack in US stores, checked by FabCompare on 28 December 2026 : US$3.95 at Lazarus Games ( US$3.46 on TCGplayer), before shipping.",
+      "answer": " Cheapest in-stock price for Smash Palace: Chorus of Steel Box Set in US stores, checked by FabCompare on 30 December 2026 : US$49.95 , before shipping.",
       "answerAge": 1,
       "ldTypes": [
         "Product",
@@ -238,24 +238,24 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
       "url": "https://www.fabcompare.app/card/armory-deck-azalea",
       "final": "https://www.fabcompare.app/card/armory-deck-azalea",
       "title": "Flesh and Blood Armory Deck: Azalea Price | FabCompare",
-      "description": "Flesh and Blood Armory Deck: Azalea. In stock from US$48.00 at Stomping Grounds. TCGplayer market US$50.42.",
+      "description": "Flesh and Blood Armory Deck: Azalea. In stock from US$48.00. TCGplayer market US$50.42.",
       "canonical": "https://www.fabcompare.app/card/armory-deck-azalea",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Armory Deck: Azalea price",
-      "kb": 251,
+      "kb": 283,
       "mainStartsAtKb": 25,
-      "textChars": 4522,
+      "textChars": 4429,
       "priceInHtml": true,
-      "answer": " Share Cheapest in-stock price for Armory Deck: Azalea in US stores, checked by FabCompare on 28 December 2026 : US$48.00 at Stomping Grounds ( US$39.99 on TCGplayer), before shipping.",
+      "answer": " Cheapest in-stock price for Armory Deck: Azalea in US stores, checked by FabCompare on 30 December 2026 : US$48.00 ( US$39.99 on TCGplayer), before shipping.",
       "answerAge": 1,
       "ldTypes": [
         "Product",
@@ -296,7 +296,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -309,12 +309,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Flesh and Blood sets in order",
-      "kb": 199,
-      "mainStartsAtKb": 25,
-      "textChars": 4223,
+      "kb": 205,
+      "mainStartsAtKb": 26,
+      "textChars": 4187,
       "priceInHtml": true,
-      "answer": "Cheapest prices in US stores, checked by FabCompare on 28 December 2026 : Booster Box US$49.99 at Dio's Treasures, Booster Pack US$5.00 at Dio's Treasures.",
-      "answerAge": 46,
+      "answer": "Cheapest prices in US stores, checked by FabCompare on 30 December 2026 : Booster Box US$49.99 , Booster Pack US$5.00 .",
+      "answerAge": 48,
       "ldTypes": [
         "ItemList",
         "ListItem"
@@ -348,7 +348,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -361,11 +361,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Flesh and Blood Compendium of Rathe booster box & sealed prices",
-      "kb": 193,
+      "kb": 194,
       "mainStartsAtKb": 25,
-      "textChars": 2523,
+      "textChars": 2433,
       "priceInHtml": true,
-      "answer": " Cheapest Flesh and Blood Compendium of Rathe prices in US stores, checked by FabCompare on 28 December 2026 : Booster Box US$64.99 at Zulus Games, Case US$350.00 at GuuBuu Hobby.",
+      "answer": " Cheapest Flesh and Blood Compendium of Rathe prices in US stores, checked by FabCompare on 30 December 2026 : Booster Box US$64.99 , Case US$350.00 .",
       "answerAge": 1,
       "ldTypes": [
         "ItemList",
@@ -401,7 +401,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -416,9 +416,9 @@
       "h1Text": "Flesh and Blood Part the Mistveil booster box & sealed prices",
       "kb": 195,
       "mainStartsAtKb": 25,
-      "textChars": 2492,
+      "textChars": 2340,
       "priceInHtml": true,
-      "answer": " Cheapest Flesh and Blood Part the Mistveil prices in US stores, checked by FabCompare on 28 December 2026 : Booster Box US$65.00 at Stomping Grounds, Collection US$40.00 at Swords and Spoons.",
+      "answer": " Cheapest Flesh and Blood Part the Mistveil prices in US stores, checked by FabCompare on 30 December 2026 : Booster Box US$65.00 , Collection US$40.00 .",
       "answerAge": 1,
       "ldTypes": [
         "ItemList",
@@ -454,24 +454,24 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
       "url": "https://www.fabcompare.app/sealed",
       "final": "https://www.fabcompare.app/sealed",
       "title": "Flesh and Blood Sealed Product & Pre-orders | FabCompare",
-      "description": "Newest box in stock in the US: Mastery Pack Assassin Booster Box from $49.99 at Dio's Treasures (TCGplayer market $50.22). Compare 149 sealed Flesh and Blood products across 283 stores and TCGplayer: booster boxes, cases, decks and pre-orders.",
+      "description": "Newest box in stock in the US: Mastery Pack Assassin Booster Box from $49.99 (TCGplayer market $50.35). Compare 149 sealed Flesh and Blood products across 282 stores and TCGplayer: booster boxes, cases, decks and pre-orders.",
       "canonical": "https://www.fabcompare.app/sealed",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Flesh and Blood booster box and sealed prices",
-      "kb": 346,
-      "mainStartsAtKb": 25,
-      "textChars": 6101,
+      "kb": 344,
+      "mainStartsAtKb": 26,
+      "textChars": 6090,
       "priceInHtml": true,
-      "answer": " Cheapest Flesh and Blood booster box in stock in US stores, checked by FabCompare on 28 December 2026 : Omens of the Third Age Booster Box, US$35.99 at Blue Mist.",
+      "answer": " Cheapest Flesh and Blood booster box in stock in US stores, checked by FabCompare on 30 December 2026 : Omens of the Third Age Booster Box, US$35.99 .",
       "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
@@ -503,7 +503,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -516,64 +516,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Flesh and Blood booster packs",
-      "kb": 233,
+      "kb": 231,
       "mainStartsAtKb": 25,
-      "textChars": 2563,
+      "textChars": 2547,
       "priceInHtml": true,
-      "answer": " Cheapest Flesh and Blood booster pack in stock in US stores, checked by FabCompare on 28 December 2026 : Omens of the Third Age Booster Pack, US$2.50 at Lazarus Games.",
-      "answerAge": 1,
-      "ldTypes": [
-        "BreadcrumbList",
-        "ListItem",
-        "ItemList"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 0,
-        "tagged": 0,
-        "ebay": [
-          0,
-          0
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "FabCompare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": true
-      }
-    },
-    {
-      "url": "https://www.fabcompare.app/sealed/collection",
-      "final": "https://www.fabcompare.app/sealed/collection",
-      "title": "Flesh and Blood collections and gift sets by set and price | FabCompare",
-      "description": "Compare prices for 5 Flesh and Blood collections and gift sets. Search by name, filter by stock or budget and sort by price to find a store.",
-      "canonical": "https://www.fabcompare.app/sealed/collection",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Flesh and Blood collections and gift sets",
-      "kb": 182,
-      "mainStartsAtKb": 25,
-      "textChars": 734,
-      "priceInHtml": true,
-      "answer": "(price and date near the top, not in one sentence) 28 December 2026",
+      "answer": " Cheapest Flesh and Blood booster pack in stock in US stores, checked by FabCompare on 30 December 2026 : Omens of the Third Age Booster Pack, US$2.50 .",
       "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
@@ -613,6 +560,224 @@
       }
     },
     {
+      "url": "https://www.fabcompare.app/sealed/collection",
+      "final": "https://www.fabcompare.app/sealed/collection",
+      "title": "Flesh and Blood collections and gift sets by set and price | FabCompare",
+      "description": "Compare prices for 5 Flesh and Blood collections and gift sets. Search by name, filter by stock or budget and sort by price to find a store.",
+      "canonical": "https://www.fabcompare.app/sealed/collection",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Flesh and Blood collections and gift sets",
+      "kb": 180,
+      "mainStartsAtKb": 25,
+      "textChars": 715,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 30 December 2026",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "FabCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.fabcompare.app/blog",
+      "final": "https://www.fabcompare.app/blog",
+      "title": "Flesh and Blood guides and price analysis | FabCompare",
+      "description": "Guides to buying Flesh and Blood cards: set price guides, most valuable cards, where to buy and pre-order advice.",
+      "canonical": "https://www.fabcompare.app/blog",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Flesh and Blood guides",
+      "kb": 164,
+      "mainStartsAtKb": 25,
+      "textChars": 1298,
+      "priceInHtml": true,
+      "answer": "Dec 30, 2026 The Cheapest Flesh and Blood Booster Box Going Into 2027 Omens of the Third Age is the cheapest Flesh and Blood box at US$39.",
+      "answerAge": -43,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "FabCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.fabcompare.app/blog/cheapest-flesh-and-blood-booster-box",
+      "final": "https://www.fabcompare.app/blog/cheapest-flesh-and-blood-booster-box",
+      "title": "The Cheapest Flesh and Blood Booster Box Going Into 2027 | FabCompare",
+      "description": "Omens of the Third Age is the cheapest Flesh and Blood box at US$39. All eight recent boxes ranked by price, what fell most, and what Outbreak costs on pre-order.",
+      "canonical": "https://www.fabcompare.app/blog/cheapest-flesh-and-blood-booster-box",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "The Cheapest Flesh and Blood Booster Box Going Into 2027",
+      "kb": 187,
+      "mainStartsAtKb": 26,
+      "textChars": 4145,
+      "priceInHtml": true,
+      "answer": "The one that fell most $80 14 November, the day after release $59 20 November $50 28 December Mastery Pack Assassin Booster Box came out on 13 November 2026.",
+      "answerAge": 48,
+      "ldTypes": [
+        "Article",
+        "Organization",
+        "ImageObject",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "FabCompare",
+        "orgName": "FabCompare",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.fabcompare.app/blog/flesh-and-blood-booster-box-vs-case",
+      "final": "https://www.fabcompare.app/blog/flesh-and-blood-booster-box-vs-case",
+      "title": "Flesh and Blood Booster Box vs Case: Is the Case Cheaper per Box? | FabCompare",
+      "description": "A Flesh and Blood booster case is four boxes. We compare today's case prices with four single boxes for each recent set, so you can see when the case saves money and when it costs more.",
+      "canonical": "https://www.fabcompare.app/blog/flesh-and-blood-booster-box-vs-case",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Flesh and Blood Booster Box vs Case: Is the Case Cheaper per Box?",
+      "kb": 177,
+      "mainStartsAtKb": 26,
+      "textChars": 3494,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Article",
+        "Organization",
+        "ImageObject",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "FabCompare",
+        "orgName": "FabCompare",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
       "url": "https://www.fabcompare.app/preorders",
       "final": "https://www.fabcompare.app/preorders",
       "title": "Flesh and Blood Pre-Orders: Every Upcoming Release Compared",
@@ -622,11 +787,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Flesh and Blood pre-orders",
-      "kb": 155,
-      "mainStartsAtKb": 25,
-      "textChars": 1524,
+      "kb": 161,
+      "mainStartsAtKb": 26,
+      "textChars": 1523,
       "priceInHtml": true,
-      "answer": " Cheapest booster box pre-orders in US stores, checked by FabCompare on 28 December 2026 : Flesh and Blood Outbreak US$109.99 .",
+      "answer": " Cheapest booster box pre-orders in US stores, checked by FabCompare on 30 December 2026 : Flesh and Blood Outbreak US$94.99 .",
       "answerAge": 1,
       "ldTypes": [
         "FAQPage",
@@ -675,11 +840,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Armory Deck: Min pre-order prices",
-      "kb": 180,
+      "kb": 183,
       "mainStartsAtKb": 25,
-      "textChars": 1627,
+      "textChars": 1561,
       "priceInHtml": true,
-      "answer": " Cheapest Flesh and Blood Armory Deck: Min pre-orders in US stores, checked by FabCompare on 28 December 2026 : Starter Deck US$29.99 at Many Realms.",
+      "answer": " Cheapest Flesh and Blood Armory Deck: Min pre-orders in US stores, checked by FabCompare on 30 December 2026 : Starter Deck US$29.99 .",
       "answerAge": 1,
       "ldTypes": [
         "FAQPage",
@@ -718,7 +883,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -731,11 +896,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Silver Age: Outbreak pre-order prices",
-      "kb": 180,
+      "kb": 188,
       "mainStartsAtKb": 25,
-      "textChars": 1837,
+      "textChars": 1884,
       "priceInHtml": true,
-      "answer": " Cheapest Flesh and Blood Silver Age: Outbreak pre-orders in US stores, checked by FabCompare on 28 December 2026 : Deck - A-01, First Cogwarden US$24.99 at WildCardCyclone.",
+      "answer": " Cheapest Flesh and Blood Silver Age: Outbreak pre-orders in US stores, checked by FabCompare on 30 December 2026 : Deck - Mortimer, Living Virus US$19.99 .",
       "answerAge": 1,
       "ldTypes": [
         "FAQPage",
@@ -774,189 +939,24 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
-      }
-    },
-    {
-      "url": "https://www.fabcompare.app/blog",
-      "final": "https://www.fabcompare.app/blog",
-      "title": "Flesh and Blood guides and price analysis | FabCompare",
-      "description": "Guides to buying Flesh and Blood cards: set price guides, most valuable cards, where to buy and pre-order advice.",
-      "canonical": "https://www.fabcompare.app/blog",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Flesh and Blood guides",
-      "kb": 151,
-      "mainStartsAtKb": 25,
-      "textChars": 802,
-      "priceInHtml": false,
-      "answer": null,
-      "answerAge": -45,
-      "ldTypes": [],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 0,
-        "tagged": 0,
-        "ebay": [
-          0,
-          0
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "FabCompare",
-        "orgName": null,
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://www.fabcompare.app/blog/flesh-and-blood-outbreak-booster-box-preorder-price",
-      "final": "https://www.fabcompare.app/blog/flesh-and-blood-outbreak-booster-box-preorder-price",
-      "title": "Flesh and Blood Outbreak Booster Box: Pre-order Price, Release Date and What's Inside | FabCompare",
-      "description": "Outbreak releases on 12 February 2027. What a booster box and a case hold, the MSRP, the pre-release kit, and where Outbreak pre-orders cost least today.",
-      "canonical": "https://www.fabcompare.app/blog/flesh-and-blood-outbreak-booster-box-preorder-price",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Flesh and Blood Outbreak Booster Box: Pre-order Price, Release Date and What's Inside",
-      "kb": 167,
-      "mainStartsAtKb": 26,
-      "textChars": 3403,
-      "priceInHtml": true,
-      "answer": "(price and date near the top, not in one sentence) 12 February 2027",
-      "answerAge": -45,
-      "ldTypes": [
-        "Article",
-        "Organization",
-        "ImageObject",
-        "FAQPage",
-        "Question",
-        "Answer",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 0,
-        "tagged": 0,
-        "ebay": [
-          0,
-          0
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 4,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "FabCompare",
-        "orgName": "FabCompare",
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://www.fabcompare.app/blog/flesh-and-blood-booster-box-vs-case",
-      "final": "https://www.fabcompare.app/blog/flesh-and-blood-booster-box-vs-case",
-      "title": "Flesh and Blood Booster Box vs Case: Is the Case Cheaper per Box? | FabCompare",
-      "description": "A Flesh and Blood booster case is four boxes. We compare today's case prices with four single boxes for each recent set, so you can see when the case saves money and when it costs more.",
-      "canonical": "https://www.fabcompare.app/blog/flesh-and-blood-booster-box-vs-case",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Flesh and Blood Booster Box vs Case: Is the Case Cheaper per Box?",
-      "kb": 170,
-      "mainStartsAtKb": 25,
-      "textChars": 3639,
-      "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
-      "ldTypes": [
-        "Article",
-        "Organization",
-        "ImageObject",
-        "FAQPage",
-        "Question",
-        "Answer",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 0,
-        "tagged": 0,
-        "ebay": [
-          0,
-          0
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 2,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "FabCompare",
-        "orgName": "FabCompare",
-        "orgLogo": false,
-        "dataset": false,
         "answerNamesStore": false
       }
     },
     {
       "url": "https://www.fabcompare.app",
       "final": "https://www.fabcompare.app",
-      "title": "Flesh and Blood Booster Box Prices — 283 Stores | FabCompare",
-      "description": "Compare booster box, case, pack, deck and pre-order prices for Flesh and Blood across TCGplayer, eBay and 283 online stores. Cheapest in-stock first, in your currency.",
+      "title": "Flesh and Blood Booster Box Prices — 282 Stores | FabCompare",
+      "description": "Compare booster box, case, pack, deck and pre-order prices for Flesh and Blood across TCGplayer, eBay and 282 online stores. Cheapest in-stock first, in your currency.",
       "canonical": "https://www.fabcompare.app",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Flesh and Blood Booster Box Prices",
-      "kb": 277,
+      "kb": 294,
       "mainStartsAtKb": 27,
-      "textChars": 6142,
+      "textChars": 6942,
       "priceInHtml": true,
-      "answer": " Cheapest Flesh and Blood Mastery Pack Assassin Booster Box in US stores, checked by FabCompare on 28 December 2026 : US$49.99 at Dio's Treasures.",
+      "answer": " Cheapest Flesh and Blood Mastery Pack Assassin Booster Box in US stores, checked by FabCompare on 30 December 2026 : US$49.99 .",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -996,7 +996,7 @@
         "orgName": "FabCompare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -1009,9 +1009,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Flesh and Blood deals, 26 December 2026 Boxing Day",
-      "kb": 334,
+      "kb": 339,
       "mainStartsAtKb": 26,
-      "textChars": 12167,
+      "textChars": 12209,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1058,9 +1058,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Flesh and Blood stores we compare",
-      "kb": 344,
+      "kb": 350,
       "mainStartsAtKb": 25,
-      "textChars": 11880,
+      "textChars": 11827,
       "priceInHtml": false,
       "answer": null,
       "answerAge": null,
@@ -1099,7 +1099,7 @@
     }
   ],
   "dupTitles": [
-    "Flesh and Blood Booster Box Prices — 283 Stores | FabCompare"
+    "Flesh and Blood Booster Box Prices — 282 Stores | FabCompare"
   ],
   "homeSchema": {
     "types": [
@@ -1116,12 +1116,13 @@
   "score": 86,
   "notes": [
     "4 of 18 pages carry no Product/ItemList/Article/FAQ schema",
-    "1 pages show an answer date older than 3 days",
-    "duplicate titles: Flesh and Blood Booster Box Prices — 283 Stores | FabCompare"
+    "2 pages show an answer date older than 3 days",
+    "duplicate titles: Flesh and Blood Booster Box Prices — 282 Stores | FabCompare"
   ],
-  "geoScore": 85,
+  "geoScore": 75,
   "geoNotes": [
-    "9 of 18 pages have no question heading or FAQ to quote"
+    "9 of 18 pages have no question heading or FAQ to quote",
+    "3 of 3 product answer lines don't name the store (\"$X at Store\")"
   ],
   "agentLinks": {
     "total": 0,

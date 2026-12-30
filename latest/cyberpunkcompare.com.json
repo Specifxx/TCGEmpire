@@ -1,6 +1,6 @@
 {
   "origin": "https://cyberpunkcompare.com",
-  "at": "2026-12-29T01:08:29.528Z",
+  "at": "2026-12-30T14:11:57.847Z",
   "home": {
     "status": 200,
     "final": "https://cyberpunkcompare.com/",
@@ -30,8 +30,8 @@
   "llms": {
     "status": 200,
     "type": "text/plain; charset=utf-8",
-    "kb": 6,
-    "links": 30
+    "kb": 7,
+    "links": 31
   },
   "llmsFull": 404,
   "alias": {
@@ -49,11 +49,11 @@
     "vsPages": 3
   },
   "sitemap": {
-    "urls": 54,
+    "urls": 55,
     "files": 1,
     "status": {},
     "groups": {
-      "/blog": 13,
+      "/blog": 14,
       "/card": 11,
       "/sets": 8,
       "/sealed": 6,
@@ -84,11 +84,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Cyberpunk TCG Booster Box Prices",
-      "kb": 256,
-      "mainStartsAtKb": 23,
-      "textChars": 5939,
+      "kb": 272,
+      "mainStartsAtKb": 24,
+      "textChars": 7215,
       "priceInHtml": true,
-      "answer": " Compare prices on Cyberpunk TCG booster boxes and decks Cheapest Welcome to Night City - Retail Booster Box in US stores on 28 December 2026 : $96.00 at Topspot Cards.",
+      "answer": " Compare prices on Cyberpunk TCG booster boxes and decks Cheapest Cyberpunk TCG Welcome to Night City - Retail Booster Box in US stores on 30 December 2026 : $96.00 .",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -129,25 +129,25 @@
         "orgName": "Cyberpunk Compare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
       "url": "https://cyberpunkcompare.com/blog",
       "final": "https://cyberpunkcompare.com/blog",
       "title": "Cyberpunk TCG Guides: Booster Boxes, Pre-orders & Where to Buy",
-      "description": "12 Cyberpunk TCG buying guides with today's prices: booster box or singles, one box against another, pre-order prices, gifts and where to buy cheapest.",
+      "description": "13 Cyberpunk TCG buying guides with today's prices: booster box or singles, one box against another, pre-order prices, gifts and where to buy cheapest.",
       "canonical": "https://cyberpunkcompare.com/blog",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Cyberpunk TCG guides",
-      "kb": 143,
+      "kb": 148,
       "mainStartsAtKb": 22,
-      "textChars": 3163,
+      "textChars": 3393,
       "priceInHtml": true,
-      "answer": "2026-12-07 Cyberpunk TCG starter decks: The Heist vs Embracing Power, and what each costs Both Retail starter decks have an MSRP of US$29.99.",
-      "answerAge": 12,
+      "answer": null,
+      "answerAge": 2,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -182,79 +182,21 @@
       }
     },
     {
-      "url": "https://cyberpunkcompare.com/blog/cyberpunk-tcg-retail-booster-box-price-now",
-      "final": "https://cyberpunkcompare.com/blog/cyberpunk-tcg-retail-booster-box-price-now",
-      "title": "Cyberpunk TCG Retail booster box: is now a good time to buy? | Cyberpunk Compare",
-      "description": "A month after release, what a Welcome to Night City Retail booster box and case cost at every store today, how that compares with Beta, and whether to buy or…",
-      "canonical": "https://cyberpunkcompare.com/blog/cyberpunk-tcg-retail-booster-box-price-now",
+      "url": "https://cyberpunkcompare.com/blog/cyberpunk-tcg-gift-guide-what-to-buy",
+      "final": "https://cyberpunkcompare.com/blog/cyberpunk-tcg-gift-guide-what-to-buy",
+      "title": "Cyberpunk TCG gift guide: what to buy at every budget | Cyberpunk Compare",
+      "description": "What to buy a Cyberpunk TCG player this Christmas: a starter deck, packs, a Retail booster box or a Beta box, with today's cheapest in-stock price for each.",
+      "canonical": "https://cyberpunkcompare.com/blog/cyberpunk-tcg-gift-guide-what-to-buy",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Cyberpunk TCG Retail booster box: is now a good time to buy?",
-      "kb": 123,
-      "mainStartsAtKb": 22,
-      "textChars": 3138,
+      "h1Text": "Cyberpunk TCG gift guide: what to buy at every budget",
+      "kb": 126,
+      "mainStartsAtKb": 23,
+      "textChars": 3593,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 6 November 2026",
-      "answerAge": 53,
-      "ldTypes": [
-        "Article",
-        "Organization",
-        "ImageObject",
-        "FAQPage",
-        "Question",
-        "Answer",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 0,
-        "tagged": 0,
-        "ebay": [
-          0,
-          0
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 5,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "Cyberpunk Compare",
-        "orgName": "Cyberpunk Compare",
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://cyberpunkcompare.com/blog/cyberpunk-tcg-retail-booster-box-price-launch-week",
-      "final": "https://cyberpunkcompare.com/blog/cyberpunk-tcg-retail-booster-box-price-launch-week",
-      "title": "Cyberpunk TCG Retail booster box price in launch week: is it under MSRP? | Cyberpunk Compare",
-      "description": "The Retail Welcome to Night City booster box launched on 6 November 2026 at US$119.90 MSRP. What stores actually charged that week, and how to find today's…",
-      "canonical": "https://cyberpunkcompare.com/blog/cyberpunk-tcg-retail-booster-box-price-launch-week",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Cyberpunk TCG Retail booster box price in launch week: is it under MSRP?",
-      "kb": 116,
-      "mainStartsAtKb": 22,
-      "textChars": 1842,
-      "priceInHtml": true,
-      "answer": " Share The Retail Welcome to Night City booster box launched on 6 November 2026 at US$119.90 MSRP.",
-      "answerAge": 53,
+      "answerAge": 55,
       "ldTypes": [
         "Article",
         "Organization",
@@ -294,24 +236,82 @@
         "orgName": "Cyberpunk Compare",
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://cyberpunkcompare.com/blog/cyberpunk-tcg-black-friday-2026",
+      "final": "https://cyberpunkcompare.com/blog/cyberpunk-tcg-black-friday-2026",
+      "title": "Cyberpunk TCG Black Friday 2026: the prices to beat | Cyberpunk Compare",
+      "description": "Cyberpunk TCG Black Friday and Cyber Monday 2026: today's prices for the newest sets' sealed product, the cheapest store for each, and five checks before you…",
+      "canonical": "https://cyberpunkcompare.com/blog/cyberpunk-tcg-black-friday-2026",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Cyberpunk TCG Black Friday 2026: the prices to beat",
+      "kb": 128,
+      "mainStartsAtKb": 23,
+      "textChars": 4478,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 27 November 2026",
+      "answerAge": 34,
+      "ldTypes": [
+        "Article",
+        "Organization",
+        "ImageObject",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "Cyberpunk Compare",
+        "orgName": "Cyberpunk Compare",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
       }
     },
     {
       "url": "https://cyberpunkcompare.com/card/starter-deck-embracing-power-retail",
       "final": "https://cyberpunkcompare.com/card/starter-deck-embracing-power-retail",
-      "title": "Starter Deck: Embracing Power - Retail Price: $23.94",
-      "description": "Starter Deck: Embracing Power - Retail from $20.00 in the US, in stock at 20 stores; TCGplayer market $23.94.",
+      "title": "Starter Deck: Embracing Power - Retail Price: $24.45",
+      "description": "Starter Deck: Embracing Power - Retail from $20.00 in the US, in stock at 19 stores; TCGplayer market $24.45.",
       "canonical": "https://cyberpunkcompare.com/card/starter-deck-embracing-power-retail",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Starter Deck: Embracing Power - Retail price",
-      "kb": 371,
-      "mainStartsAtKb": 22,
-      "textChars": 5886,
+      "kb": 413,
+      "mainStartsAtKb": 23,
+      "textChars": 6559,
       "priceInHtml": true,
-      "answer": " Share Checked by Cyberpunk Compare on 28 December 2026 : $20.00 at Topspot Cards is the cheapest in-stock price in US stores for Starter Deck: Embracing Power - Retail.",
+      "answer": " Checked by Cyberpunk Compare on 30 December 2026 : $20.00 is the cheapest in-stock price in US stores for Starter Deck: Embracing Power - Retail.",
       "answerAge": 1,
       "ldTypes": [
         "Product",
@@ -352,24 +352,24 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
       "url": "https://cyberpunkcompare.com/card/welcome-to-night-city-retail-booster-box",
       "final": "https://cyberpunkcompare.com/card/welcome-to-night-city-retail-booster-box",
-      "title": "Welcome to Night City - Retail Booster Box Price: $103.93",
-      "description": "Welcome to Night City - Retail Booster Box from $96.00 in the US, in stock at 20 stores; TCGplayer market $103.93.",
+      "title": "Welcome to Night City - Retail Booster Box Price: $112.40",
+      "description": "Welcome to Night City - Retail Booster Box from $96.00 in the US, in stock at 21 stores; TCGplayer market $112.40.",
       "canonical": "https://cyberpunkcompare.com/card/welcome-to-night-city-retail-booster-box",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Welcome to Night City - Retail Booster Box price",
-      "kb": 344,
-      "mainStartsAtKb": 22,
-      "textChars": 6732,
+      "kb": 389,
+      "mainStartsAtKb": 23,
+      "textChars": 7481,
       "priceInHtml": true,
-      "answer": " Share Checked by Cyberpunk Compare on 28 December 2026 : $96.00 at Topspot Cards is the cheapest in-stock price in US stores for Welcome to Night City - Retail Booster Box.",
+      "answer": " Checked by Cyberpunk Compare on 30 December 2026 : $96.00 is the cheapest in-stock price in US stores for Welcome to Night City - Retail Booster Box.",
       "answerAge": 1,
       "ldTypes": [
         "Product",
@@ -410,24 +410,24 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
       "url": "https://cyberpunkcompare.com/card/starter-deck-embracing-power-beta",
       "final": "https://cyberpunkcompare.com/card/starter-deck-embracing-power-beta",
-      "title": "Starter Deck: Embracing Power - Beta Price: $24.49",
-      "description": "Starter Deck: Embracing Power - Beta from $24.99 in the US, in stock at 14 stores; TCGplayer market $24.49.",
+      "title": "Starter Deck: Embracing Power - Beta Price: $24.31",
+      "description": "Starter Deck: Embracing Power - Beta from $24.99 in the US, in stock at 14 stores; TCGplayer market $24.31.",
       "canonical": "https://cyberpunkcompare.com/card/starter-deck-embracing-power-beta",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Starter Deck: Embracing Power - Beta price",
-      "kb": 309,
-      "mainStartsAtKb": 22,
-      "textChars": 5618,
+      "kb": 352,
+      "mainStartsAtKb": 23,
+      "textChars": 6469,
       "priceInHtml": true,
-      "answer": " Share Checked by Cyberpunk Compare on 28 December 2026 : $24.99 at Holo Horse Games LLC ( $24.98 on TCGplayer) is the cheapest in-stock price in US stores for Starter Deck: Embracing Power - Beta.",
+      "answer": " Checked by Cyberpunk Compare on 30 December 2026 : $24.99 ( $21.89 on TCGplayer) is the cheapest in-stock price in US stores for Starter Deck: Embracing Power - Beta.",
       "answerAge": 1,
       "ldTypes": [
         "Product",
@@ -468,7 +468,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -481,12 +481,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Cyberpunk TCG sets in order",
-      "kb": 115,
+      "kb": 116,
       "mainStartsAtKb": 22,
-      "textChars": 939,
+      "textChars": 889,
       "priceInHtml": true,
-      "answer": "Cheapest prices in US stores on 28 December 2026 : Booster Box $96.00 at Topspot Cards , Booster Pack $4.99 at CardsHQ .",
-      "answerAge": 53,
+      "answer": "Cheapest prices in US stores on 30 December 2026 : Booster Box $96.00 , Booster Pack $4.99 .",
+      "answerAge": 55,
       "ldTypes": [
         "ItemList",
         "ListItem"
@@ -520,7 +520,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -533,11 +533,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "The Heist - Retail Starter Deck booster box & sealed prices",
-      "kb": 122,
+      "kb": 120,
       "mainStartsAtKb": 22,
-      "textChars": 1536,
+      "textChars": 1500,
       "priceInHtml": true,
-      "answer": " Share Cheapest prices in US stores, checked by Cyberpunk Compare on 28 December 2026 : Starter Deck $22.00 at Creatorpult Games .",
+      "answer": " Share Cheapest prices in US stores, checked by Cyberpunk Compare on 30 December 2026 : Starter Deck $22.00 .",
       "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
@@ -572,7 +572,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -585,11 +585,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Embracing Power - Beta Starter Deck booster box & sealed prices",
-      "kb": 121,
+      "kb": 120,
       "mainStartsAtKb": 22,
-      "textChars": 1547,
+      "textChars": 1505,
       "priceInHtml": true,
-      "answer": " Share Cheapest prices in US stores, checked by Cyberpunk Compare on 28 December 2026 : Starter Deck $24.99 at Holo Horse Games LLC .",
+      "answer": " Share Cheapest prices in US stores, checked by Cyberpunk Compare on 30 December 2026 : Starter Deck $24.99 .",
       "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
@@ -624,7 +624,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -639,9 +639,9 @@
       "h1Text": "Cyberpunk TCG booster box and sealed prices",
       "kb": 161,
       "mainStartsAtKb": 22,
-      "textChars": 2009,
+      "textChars": 1995,
       "priceInHtml": true,
-      "answer": " Cheapest Cyberpunk TCG Welcome to Night City - Retail Booster Box in US stores, checked by Cyberpunk Compare on 28 December 2026 : $96.00 at Topspot Cards.",
+      "answer": " Cheapest Cyberpunk TCG Welcome to Night City - Retail Booster Box in US stores, checked by Cyberpunk Compare on 30 December 2026 : $96.00 .",
       "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
@@ -673,7 +673,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -688,9 +688,9 @@
       "h1Text": "Cyberpunk TCG cases",
       "kb": 128,
       "mainStartsAtKb": 22,
-      "textChars": 1624,
+      "textChars": 1573,
       "priceInHtml": true,
-      "answer": "The cheapest in stock in the US (checked 28 December 2026) is Welcome to Night City - Retail Booster Box Case: $570.00 at Topspot Cards.",
+      "answer": "The cheapest in stock in the US (checked 30 December 2026) is Welcome to Night City - Retail Booster Box Case: $570.00.",
       "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
@@ -729,7 +729,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -742,11 +742,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Cyberpunk TCG starter decks",
-      "kb": 136,
+      "kb": 135,
       "mainStartsAtKb": 22,
-      "textChars": 2021,
+      "textChars": 1856,
       "priceInHtml": true,
-      "answer": "The cheapest in stock in the US (checked 28 December 2026) is Starter Deck: Embracing Power - Retail: $20.00 at Topspot Cards.",
+      "answer": "The cheapest in stock in the US (checked 30 December 2026) is Starter Deck: Embracing Power - Retail: $20.00.",
       "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
@@ -785,7 +785,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -847,11 +847,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Cyberpunk TCG Deal Finder",
-      "kb": 113,
-      "mainStartsAtKb": 22,
-      "textChars": 1173,
+      "kb": 117,
+      "mainStartsAtKb": 23,
+      "textChars": 1467,
       "priceInHtml": true,
-      "answer": " Top US deal, checked by Cyberpunk Compare on 28 December 2026 : Cyberpunk TCG Welcome to Night City - Retail Booster Box, US$96.00 at Topspot Cards, 8% under TCGplayer's market price.",
+      "answer": " Top US deal, checked by Cyberpunk Compare on 30 December 2026 : Cyberpunk TCG Welcome to Night City - Retail Booster Box, US$96.00 , 15% under TCGplayer's market price.",
       "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
@@ -883,7 +883,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -896,8 +896,8 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Is this a good price?",
-      "kb": 105,
-      "mainStartsAtKb": 22,
+      "kb": 106,
+      "mainStartsAtKb": 23,
       "textChars": 1784,
       "priceInHtml": false,
       "answer": null,
@@ -949,11 +949,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Cyberpunk TCG Booster Box Prices",
-      "kb": 256,
-      "mainStartsAtKb": 23,
-      "textChars": 5939,
+      "kb": 272,
+      "mainStartsAtKb": 24,
+      "textChars": 7215,
       "priceInHtml": true,
-      "answer": " Compare prices on Cyberpunk TCG booster boxes and decks Cheapest Welcome to Night City - Retail Booster Box in US stores on 28 December 2026 : $96.00 at Topspot Cards.",
+      "answer": " Compare prices on Cyberpunk TCG booster boxes and decks Cheapest Cyberpunk TCG Welcome to Night City - Retail Booster Box in US stores on 30 December 2026 : $96.00 .",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -994,7 +994,7 @@
         "orgName": "Cyberpunk Compare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -1007,11 +1007,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Cyberpunk TCG price movers",
-      "kb": 140,
-      "mainStartsAtKb": 22,
-      "textChars": 3183,
+      "kb": 144,
+      "mainStartsAtKb": 23,
+      "textChars": 3181,
       "priceInHtml": true,
-      "answer": " Biggest riser this week, checked by Cyberpunk Compare on 28 December 2026 : Cyberpunk TCG Starter Deck: Embracing Power - Retail, up 29.5% to US$23.94 ; biggest faller, Welcome to Night City - Retail Booster Box Case, d",
+      "answer": " Biggest riser this week, checked by Cyberpunk Compare on 30 December 2026 : Cyberpunk TCG Starter Deck: Embracing Power - Retail, up 36.5% to US$24.45 ; biggest faller, Welcome to Night City - Retail Booster Pack, down ",
       "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
@@ -1049,18 +1049,18 @@
     {
       "url": "https://cyberpunkcompare.com/hot-100",
       "final": "https://cyberpunkcompare.com/hot-100",
-      "title": "Cyberpunk TCG Hot 7: Starter Deck: Embracing Power - Retail leads, up 29.5% (week to 28 December 2026) | Cyberpunk Compare",
+      "title": "Cyberpunk TCG Hot 7: Starter Deck: Embracing Power - Retail leads, up 36.5% (week to 30 December 2026) | Cyberpunk Compare",
       "description": "The Cyberpunk TCG products whose TCGplayer market price rose most in the last seven days, ranked, with each one's place on last week's chart, and the biggest…",
       "canonical": "https://cyberpunkcompare.com/hot-100",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Cyberpunk TCG Hot 7",
-      "kb": 153,
+      "kb": 152,
       "mainStartsAtKb": 23,
-      "textChars": 2359,
+      "textChars": 2315,
       "priceInHtml": true,
-      "answer": " Biggest riser this week, checked by Cyberpunk Compare on 28 December 2026 : Cyberpunk TCG Starter Deck: Embracing Power - Retail, up 29.5% to US$23.94 ; biggest faller, Welcome to Night City - Retail Booster Box Case, d",
+      "answer": " Biggest riser this week, checked by Cyberpunk Compare on 30 December 2026 : Cyberpunk TCG Starter Deck: Embracing Power - Retail, up 36.5% to US$24.45 ; biggest faller, Welcome to Night City - Retail Booster Pack, down ",
       "answerAge": 1,
       "ldTypes": [],
       "ldErrors": 0,
@@ -1116,12 +1116,13 @@
   "notes": [
     "home schema has no sameAs",
     "8 of 18 pages carry no Product/ItemList/Article/FAQ schema",
-    "4 pages show an answer date older than 3 days",
+    "3 pages show an answer date older than 3 days",
     "duplicate titles: Cyberpunk TCG Booster Box Prices | Cyberpunk Compare"
   ],
-  "geoScore": 81,
+  "geoScore": 71,
   "geoNotes": [
     "9 of 18 pages have no question heading or FAQ to quote",
+    "3 of 3 product answer lines don't name the store (\"$X at Store\")",
     "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)"
   ],
   "agentLinks": {

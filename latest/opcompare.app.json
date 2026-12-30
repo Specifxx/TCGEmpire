@@ -1,6 +1,6 @@
 {
   "origin": "https://opcompare.app",
-  "at": "2026-12-29T01:06:55.667Z",
+  "at": "2026-12-30T14:10:49.873Z",
   "home": {
     "status": 200,
     "final": "https://opcompare.app/",
@@ -32,7 +32,7 @@
     "status": 200,
     "type": "text/plain; charset=utf-8",
     "kb": 20,
-    "links": 88
+    "links": 89
   },
   "llmsFull": 200,
   "alias": {
@@ -50,16 +50,16 @@
     "vsPages": 2
   },
   "sitemap": {
-    "urls": 1234,
+    "urls": 1241,
     "files": 2,
     "status": {},
     "groups": {
-      "/stores": 401,
-      "/card": 301,
+      "/stores": 398,
+      "/card": 308,
       "/leaders": 154,
-      "/sealed": 148,
+      "/sealed": 150,
       "/sets": 93,
-      "/blog": 32,
+      "/blog": 33,
       "/guides": 28,
       "/cards": 20,
       "/tools": 9,
@@ -99,26 +99,26 @@
   "robotsBlocked": {
     "meta-externalagent": [
       "/card/mamaragan-op15-078",
-      "/card/monkey-d-dragon-op07-001-sp",
-      "/card/charlotte-pudding-op17-109-sp"
+      "/card/shanks-op09-004-sp-gold",
+      "/card/monkey-d-luffy-st31-004-sp"
     ]
   },
   "pages": [
     {
       "url": "https://opcompare.app/",
       "final": "https://opcompare.app/",
-      "title": "One Piece Card Prices: Live Price Guide, 474 Stores + eBay",
-      "description": "Compare One Piece Card Game prices for 7,664 cards across 474 stores in six markets + eBay, cheapest first, in your currency. Updated twice a day.",
+      "title": "One Piece Card Prices: Live Price Guide, 470 Stores + eBay",
+      "description": "Compare One Piece Card Game prices for 7,670 cards across 470 stores in six markets + eBay, cheapest first, in your currency. Updated twice a day.",
       "canonical": "https://opcompare.app",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Compare One Piece booster box & card prices",
-      "kb": 553,
+      "kb": 569,
       "mainStartsAtKb": 34,
-      "textChars": 15637,
+      "textChars": 17350,
       "priceInHtml": true,
-      "answer": " Every store’s price on boxes, cases and decks Cheapest EB05 One Piece Heroines Edition Vol.2 Booster Box in US stores on 28 Dec 2026: US$174.99 at On-Board Gaming.",
+      "answer": " Every store’s price on boxes, cases and decks Cheapest EB05 One Piece Heroines Edition Vol.2 Booster Box in US stores on 30 Dec 2026: US$174.99.",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -165,7 +165,7 @@
         "orgName": "OP Compare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -178,9 +178,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Stores we track",
-      "kb": 663,
+      "kb": 654,
       "mainStartsAtKb": 32,
-      "textChars": 24034,
+      "textChars": 24040,
       "priceInHtml": false,
       "answer": null,
       "answerAge": null,
@@ -227,18 +227,18 @@
       }
     },
     {
-      "url": "https://opcompare.app/stores/pcatoys",
-      "final": "https://opcompare.app/stores/pcatoys",
-      "title": "PCA Designer Toys and Collectibles — One Piece Prices (US) | OP Compare",
-      "description": "Compare 186 One Piece listings at PCA Designer Toys and Collectibles in the United States, including Monkey.D.Luffy (Parallel). 0 at the lowest tracked price before postage.",
-      "canonical": "https://opcompare.app/stores/pcatoys",
+      "url": "https://opcompare.app/stores/progressccg",
+      "final": "https://opcompare.app/stores/progressccg",
+      "title": "Progress CCG — One Piece Prices (US) | OP Compare",
+      "description": "Compare 74 One Piece listings at Progress CCG in the United States, including Kouzuki Oden (SP). 2 at the lowest tracked price before postage.",
+      "canonical": "https://opcompare.app/stores/progressccg",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "PCA Designer Toys and Collectibles",
-      "kb": 324,
+      "h1Text": "Progress CCG",
+      "kb": 321,
       "mainStartsAtKb": 32,
-      "textChars": 3333,
+      "textChars": 3527,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -289,15 +289,15 @@
       "url": "https://opcompare.app/stores/cardboardhero",
       "final": "https://opcompare.app/stores/cardboardhero",
       "title": "Cardboard Hero — One Piece Prices (CA) | OP Compare",
-      "description": "Compare 476 One Piece listings at Cardboard Hero in Canada, including Nami (Alternate Art). 231 at the lowest tracked price before postage.",
+      "description": "Compare 481 One Piece listings at Cardboard Hero in Canada, including Ms. All Sunday (SP). 243 at the lowest tracked price before postage.",
       "canonical": "https://opcompare.app/stores/cardboardhero",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Cardboard Hero",
-      "kb": 382,
+      "kb": 373,
       "mainStartsAtKb": 32,
-      "textChars": 4797,
+      "textChars": 4811,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -348,17 +348,85 @@
       "url": "https://opcompare.app/card/mamaragan-op15-078",
       "final": "https://opcompare.app/card/mamaragan-op15-078",
       "title": "Mamaragan OP15-078 Price — OP15-EB04 | OP Compare",
-      "description": "Mamaragan OP15-078: Purple Event Super Rare (OP15-078, OP15-EB04: Adventure on Kami's Island). [Main] DON!! 2: Draw 1 card. Then, rest up to 1 of your opponent's Characters with 5000 power or less. TCGplayer market price US$32.30, cheapest US listing US$29.00. Live prices compared across stores in the US, Australia, th",
+      "description": "Mamaragan OP15-078: Purple Event Super Rare (OP15-078, OP15-EB04: Adventure on Kami's Island). [Main] DON!! 2: Draw 1 card. Then, rest up to 1 of your opponent's Characters with 5000 power or less. TCGplayer market price US$31.98, cheapest US listing US$29.00. Live prices compared across stores in the US, Australia, th",
       "canonical": "https://opcompare.app/card/mamaragan-op15-078",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Mamaragan",
-      "kb": 611,
+      "kb": 582,
       "mainStartsAtKb": 32,
-      "textChars": 15365,
+      "textChars": 14642,
       "priceInHtml": true,
-      "answer": " OP15-078 As of 28 Dec 2026: US$29.00 at Epic Trading Collectibles is the cheapest in-stock price in US stores for Mamaragan OP15-078.",
+      "answer": " OP15-078 As of 30 Dec 2026: US$29.00 is the cheapest in-stock price in US stores for Mamaragan OP15-078.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "Offer",
+        "OfferShippingDetails",
+        "MonetaryAmount",
+        "DefinedRegion",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 20,
+        "tagged": 20,
+        "ebay": [
+          13,
+          13
+        ],
+        "tcgplayer": [
+          7,
+          7
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/card/shanks-op09-004-sp-gold",
+      "final": "https://opcompare.app/card/shanks-op09-004-sp-gold",
+      "title": "Shanks (SP · Gold) OP09-004 Price — OP13 | OP Compare",
+      "description": "Shanks (SP · Gold) OP09-004: the SP printing of a red character super rare (OP09-004, Carrying On His Will). Give all of your opponent's Characters 1000 power. TCGplayer market price US$1,147, cheapest US listing US$885.67. Live prices compared across stores in the US, Australia, the UK, Singapore, Canada and the EU.",
+      "canonical": "https://opcompare.app/card/shanks-op09-004-sp-gold",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Shanks SP · Gold",
+      "kb": 461,
+      "mainStartsAtKb": 32,
+      "textChars": 11673,
+      "priceInHtml": true,
+      "answer": " OP09-004 As of 30 Dec 2026: US$885.67 is the cheapest in-stock price in US stores for Shanks (SP ",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -387,76 +455,12 @@
         "total": 14,
         "tagged": 14,
         "ebay": [
-          13,
-          13
+          7,
+          7
         ],
         "tcgplayer": [
-          1,
-          1
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 5,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": true
-      }
-    },
-    {
-      "url": "https://opcompare.app/card/monkey-d-dragon-op07-001-sp",
-      "final": "https://opcompare.app/card/monkey-d-dragon-op07-001-sp",
-      "title": "Monkey.D.Dragon (SP) OP07-001 Price — EB02 | OP Compare",
-      "description": "Monkey.D.Dragon (SP) OP07-001: the SP printing of a red leader leader (OP07-001, Extra Booster Anime 25th Collection). [Activate: Main] [Once Per Turn] Give up to 2 total of your currently given DON!! cards to 1 of your Character TCGplayer market price US$1,100, cheapest US listing US$899.69. Live prices compared acros",
-      "canonical": "https://opcompare.app/card/monkey-d-dragon-op07-001-sp",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Monkey.D.Dragon SP",
-      "kb": 386,
-      "mainStartsAtKb": 32,
-      "textChars": 10610,
-      "priceInHtml": true,
-      "answer": " OP07-001 As of 28 Dec 2026: US$899.69 at TCGplayer is the cheapest in-stock price in US stores for Monkey.D.Dragon (SP) OP07-001.",
-      "answerAge": 1,
-      "ldTypes": [
-        "Organization",
-        "Country",
-        "ContactPoint",
-        "WebSite",
-        "SearchAction",
-        "EntryPoint",
-        "Product",
-        "Brand",
-        "AggregateOffer",
-        "FAQPage",
-        "Question",
-        "Answer",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": true,
-      "buyLinks": {
-        "total": 6,
-        "tagged": 6,
-        "ebay": [
-          5,
-          5
-        ],
-        "tcgplayer": [
-          1,
-          1
+          7,
+          7
         ],
         "amazon": [
           0,
@@ -473,24 +477,24 @@
         "orgName": "OP Compare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
-      "url": "https://opcompare.app/card/charlotte-pudding-op17-109-sp",
-      "final": "https://opcompare.app/card/charlotte-pudding-op17-109-sp",
-      "title": "Charlotte Pudding (SP) OP17-109 Price — EB05 | OP Compare",
-      "description": "Charlotte Pudding (SP) OP17-109: the SP printing of a yellow character rare (OP17-109, Extra Booster One Piece Heroines Edition Vol. 2). [On Play] You may trash 1 card with a [Trigger] from your hand: Draw 3 cards. TCGplayer market price US$319.18, cheapest US listing US$319.20. Live prices compared across stores in th",
-      "canonical": "https://opcompare.app/card/charlotte-pudding-op17-109-sp",
+      "url": "https://opcompare.app/card/monkey-d-luffy-st31-004-sp",
+      "final": "https://opcompare.app/card/monkey-d-luffy-st31-004-sp",
+      "title": "Monkey.D.Luffy (SP) ST31-004 Price — OP17 | OP Compare",
+      "description": "Monkey.D.Luffy (SP) ST31-004: the SP printing of a red character super rare (ST31-004, The World's Strongest Warriors). If you have a total of 3 or more given DON!! cards, this Character gains [Rush]. (This card can attack on the TCGplayer market price US$331.37, cheapest US listing US$280.00. Live prices compared acro",
+      "canonical": "https://opcompare.app/card/monkey-d-luffy-st31-004-sp",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Charlotte Pudding SP",
-      "kb": 486,
+      "h1Text": "Monkey.D.Luffy SP",
+      "kb": 480,
       "mainStartsAtKb": 32,
-      "textChars": 13226,
+      "textChars": 12671,
       "priceInHtml": true,
-      "answer": " OP17-109 As of 28 Dec 2026: US$319.20 at Holo Haven is the cheapest in-stock price in US stores for Charlotte Pudding (SP) OP17-109.",
+      "answer": " ST31-004 As of 30 Dec 2026: US$280.00 is the cheapest in-stock price in US stores for Monkey.D.Luffy (SP) ST31-004.",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -516,15 +520,15 @@
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 9,
-        "tagged": 9,
+        "total": 16,
+        "tagged": 16,
         "ebay": [
-          8,
-          8
+          9,
+          9
         ],
         "tcgplayer": [
-          1,
-          1
+          7,
+          7
         ],
         "amazon": [
           0,
@@ -541,7 +545,7 @@
         "orgName": "OP Compare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -554,11 +558,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "One Piece Leader cards",
-      "kb": 512,
+      "kb": 503,
       "mainStartsAtKb": 32,
-      "textChars": 10227,
+      "textChars": 10245,
       "priceInHtml": true,
-      "answer": " Half of the 153 One Piece Leaders in stock in the United States cost US$0.05 or less on 28 Dec 2026.",
+      "answer": " Half of the 153 One Piece Leaders in stock in the United States cost US$0.05 or less on 30 Dec 2026.",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -612,9 +616,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Uta ST11-001",
-      "kb": 272,
+      "kb": 262,
       "mainStartsAtKb": 32,
-      "textChars": 2912,
+      "textChars": 2929,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -670,9 +674,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Roronoa Zoro OP12-020",
-      "kb": 277,
+      "kb": 267,
       "mainStartsAtKb": 32,
-      "textChars": 3370,
+      "textChars": 3388,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -728,11 +732,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Compare One Piece sealed prices in the US",
-      "kb": 678,
+      "kb": 666,
       "mainStartsAtKb": 32,
-      "textChars": 12388,
+      "textChars": 12409,
       "priceInHtml": true,
-      "answer": " 301 products in stock at US stores on 28 December 2026 , booster boxes from US$149.99 .",
+      "answer": " 301 products in stock at US stores on 30 December 2026 , booster boxes from US$129.95 .",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -780,21 +784,21 @@
       }
     },
     {
-      "url": "https://opcompare.app/sealed/starter-deck-37-the-desert-princess-and-the-pirates",
-      "final": "https://opcompare.app/sealed/starter-deck-37-the-desert-princess-and-the-pirates",
-      "title": "ST37 Starter Deck 37: The Desert Princess and the Pira Price",
-      "description": "One Piece ST-37 Starter Deck 37: The Desert Princess and the Pirates: from US$14.95 at Josh's Cards, in stock, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$19.63.",
-      "canonical": "https://opcompare.app/sealed/starter-deck-37-the-desert-princess-and-the-pirates",
+      "url": "https://opcompare.app/sealed/starter-deck-23-red-shanks-display",
+      "final": "https://opcompare.app/sealed/starter-deck-23-red-shanks-display",
+      "title": "ST23 Starter Deck 23: RED Shanks Display Price",
+      "description": "One Piece ST-23 Starter Deck 23: RED Shanks Display: live prices, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$307.50.",
+      "canonical": "https://opcompare.app/sealed/starter-deck-23-red-shanks-display",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "ST37 Starter Deck 37: The Desert Princess and the Pirates",
-      "kb": 476,
-      "mainStartsAtKb": 32,
-      "textChars": 7627,
+      "h1Text": "ST23 Starter Deck 23: RED Shanks Display",
+      "kb": 286,
+      "mainStartsAtKb": 31,
+      "textChars": 4818,
       "priceInHtml": true,
-      "answer": " released 18 December 2026 As of 28 December 2026: US$14.95 at Josh's Cards is the cheapest price in US stores for ST37 Starter Deck 37: The Desert Princess and the Pirates (ST-37 Starter Deck 37: The Desert Princess and",
-      "answerAge": 11,
+      "answer": " released 6 June 2025 As of 30 December 2026: US$375.75 on TCGplayer for ST23 Starter Deck 23: RED Shanks Display (ST-23 Starter Deck 23: RED Shanks).",
+      "answerAge": 573,
       "ldTypes": [
         "Organization",
         "Country",
@@ -815,15 +819,15 @@
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 3,
-        "tagged": 3,
+        "total": 9,
+        "tagged": 9,
         "ebay": [
           2,
           2
         ],
         "tcgplayer": [
-          1,
-          1
+          7,
+          7
         ],
         "amazon": [
           0,
@@ -840,25 +844,25 @@
         "orgName": "OP Compare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
-      "url": "https://opcompare.app/sealed/the-time-of-battle-booster-pack",
-      "final": "https://opcompare.app/sealed/the-time-of-battle-booster-pack",
-      "title": "OP16 The Time of Battle Booster Pack Price & Where to Buy",
-      "description": "One Piece OP-16 The Time of Battle Booster Pack: from US$6.99 at Cards N MO, in stock, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$7.00.",
-      "canonical": "https://opcompare.app/sealed/the-time-of-battle-booster-pack",
+      "url": "https://opcompare.app/sealed/the-dominance-of-god-sleeved-booster-pack",
+      "final": "https://opcompare.app/sealed/the-dominance-of-god-sleeved-booster-pack",
+      "title": "OP18 The Dominance of God Sleeved Booster Pack Price",
+      "description": "One Piece OP-18 The Dominance of God Sleeved Booster Pack: from US$8.99 in stock, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$7.76.",
+      "canonical": "https://opcompare.app/sealed/the-dominance-of-god-sleeved-booster-pack",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "OP16 The Time of Battle Booster Pack",
-      "kb": 459,
-      "mainStartsAtKb": 31,
-      "textChars": 7442,
+      "h1Text": "OP18 The Dominance of God Sleeved Booster Pack",
+      "kb": 335,
+      "mainStartsAtKb": 32,
+      "textChars": 5868,
       "priceInHtml": true,
-      "answer": " released 12 June 2026 As of 28 December 2026: US$6.99 at Cards N MO is the cheapest price in US stores (US$6.00 on TCGplayer) for OP16 The Time of Battle Booster Pack (OP-16 The Time of Battle), in stock at 14 stores OP",
-      "answerAge": 200,
+      "answer": " released 20 November 2026 As of 30 December 2026: US$8.99 is the cheapest price in US stores (US$6.75 on TCGplayer) for OP18 The Dominance of God Sleeved Booster Pack (OP-18 The Dominance of God), in stock at 3 stores O",
+      "answerAge": 41,
       "ldTypes": [
         "Organization",
         "Country",
@@ -879,15 +883,15 @@
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 3,
-        "tagged": 3,
+        "total": 9,
+        "tagged": 9,
         "ebay": [
           2,
           2
         ],
         "tcgplayer": [
-          1,
-          1
+          7,
+          7
         ],
         "amazon": [
           0,
@@ -904,7 +908,7 @@
         "orgName": "OP Compare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -917,12 +921,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "One Piece sets — card lists & prices",
-      "kb": 428,
+      "kb": 418,
       "mainStartsAtKb": 32,
-      "textChars": 13188,
+      "textChars": 13212,
       "priceInHtml": true,
-      "answer": "Its booster box is US$149.99 at On-Board Gaming, the lowest of 16 US stores on 28 Dec 2026.",
-      "answerAge": 39,
+      "answer": "Its booster box is US$159.99, the lowest of 15 US stores on 30 Dec 2026 (US$159.97 on TCGplayer).",
+      "answerAge": 41,
       "ldTypes": [
         "Organization",
         "Country",
@@ -962,7 +966,7 @@
         "orgName": "OP Compare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -975,11 +979,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Premium Booster -The Best- Vol. 2 card list & prices",
-      "kb": 694,
+      "kb": 682,
       "mainStartsAtKb": 32,
-      "textChars": 29766,
+      "textChars": 29755,
       "priceInHtml": true,
-      "answer": " As of 28 Dec 2026, its most valuable card is Sanji (Manga) OP06-119, US$1,877 at TCGplayer's market price.",
+      "answer": " As of 30 Dec 2026, its most valuable card is Sanji (Manga) OP06-119, US$1,877 at TCGplayer's market price.",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -1034,11 +1038,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Extra Booster Memorial Collection card list & prices",
-      "kb": 507,
+      "kb": 495,
       "mainStartsAtKb": 32,
-      "textChars": 15138,
+      "textChars": 15182,
       "priceInHtml": true,
-      "answer": " As of 28 Dec 2026, its most valuable card is Tony Tony.Chopper (Alternate Art) EB01-006, US$81.34 at TCGplayer's market price.",
+      "answer": " As of 30 Dec 2026, its most valuable card is Tony Tony.Chopper (Alternate Art) EB01-006, US$80.97 at TCGplayer's market price.",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -1093,12 +1097,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Blog",
-      "kb": 323,
-      "mainStartsAtKb": 32,
-      "textChars": 9021,
+      "kb": 319,
+      "mainStartsAtKb": 33,
+      "textChars": 9298,
       "priceInHtml": true,
-      "answer": null,
-      "answerAge": 7,
+      "answer": "(price and date near the top, not in one sentence) 29 Dec 2026",
+      "answerAge": 2,
       "ldTypes": [
         "Organization",
         "Country",
@@ -1130,7 +1134,7 @@
         "untaggedSample": []
       },
       "geo": {
-        "qHeads": 2,
+        "qHeads": 3,
         "faq": false,
         "freshLd": false,
         "metaDesc": true,
@@ -1151,11 +1155,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "OP11 Most Valuable Cards: Top 20 One Piece Cards by Price",
-      "kb": 425,
-      "mainStartsAtKb": 32,
-      "textChars": 10924,
+      "kb": 413,
+      "mainStartsAtKb": 33,
+      "textChars": 10931,
       "priceInHtml": true,
-      "answer": "(price and date near the top, not in one sentence) 28 Dec 2026",
+      "answer": "(price and date near the top, not in one sentence) 30 Dec 2026",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -1205,21 +1209,21 @@
       }
     },
     {
-      "url": "https://opcompare.app/blog/eb05-chase-cards",
-      "final": "https://opcompare.app/blog/eb05-chase-cards",
-      "title": "EB05 Chase Cards: SP, Manga & Secret Rare Prices",
-      "description": "The chase cards in One Piece EB05 Heroines Edition Vol. 2: Secret Rares, the Manga Rare, the 6 SP cards and alt arts, with live prices in your currency.",
-      "canonical": "https://opcompare.app/blog/eb05-chase-cards",
+      "url": "https://opcompare.app/blog/eb05-card-list",
+      "final": "https://opcompare.app/blog/eb05-card-list",
+      "title": "EB05 Card List: All Heroines Vol. 2 Cards & Prices",
+      "description": "The full One Piece EB05 Heroines Edition Vol. 2 card list: every card by rarity with images, the Leaders, alt arts and SPs, and live prices.",
+      "canonical": "https://opcompare.app/blog/eb05-card-list",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "EB05 Chase Cards: SP, Manga & Secret Rare Prices",
-      "kb": 435,
+      "h1Text": "EB05 Card List: All Heroines Vol. 2 Cards & Prices",
+      "kb": 577,
       "mainStartsAtKb": 32,
-      "textChars": 9699,
+      "textChars": 12322,
       "priceInHtml": true,
-      "answer": "Bandai: 75+2 card types, “6 types of SP cards”, out 30 October 2026 at US$4.99 a pack.",
-      "answerAge": 66,
+      "answer": "Out 30 October 2026 (Bandai), US$4.99 a pack.",
+      "answerAge": 68,
       "ldTypes": [
         "Organization",
         "Country",
@@ -1256,7 +1260,7 @@
         "untaggedSample": []
       },
       "geo": {
-        "qHeads": 5,
+        "qHeads": 3,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -1264,7 +1268,7 @@
         "orgName": "OP Compare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -1277,12 +1281,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "One Piece Card Game Boxing Day Deals 2026: Cheaper Than Black Friday?",
-      "kb": 327,
+      "kb": 314,
       "mainStartsAtKb": 32,
-      "textChars": 7846,
+      "textChars": 7860,
       "priceInHtml": true,
-      "answer": " How we research this Share: X Reddit Facebook Copy link The short version Best against Black Friday in the United States on 28 Dec 2026 : Starter Deck 33: BLUE Kuzan at US$10.79 , against US$14.99 .",
-      "answerAge": 4,
+      "answer": " How we research this Share: X Reddit Facebook Copy link The short version Best against Black Friday in the United States on 30 Dec 2026 : Starter Deck 33: BLUE Kuzan at US$10.79 , against US$14.99 .",
+      "answerAge": 6,
       "ldTypes": [
         "Organization",
         "Country",
@@ -1340,12 +1344,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Spandam Leader OP18-079: Effect, CP Cards & Prices",
-      "kb": 378,
+      "kb": 365,
       "mainStartsAtKb": 32,
-      "textChars": 9649,
+      "textChars": 9667,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 20 November 2026",
-      "answerAge": 39,
+      "answerAge": 41,
       "ldTypes": [
         "Organization",
         "Country",
@@ -1403,11 +1407,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "OP17 Booster Box Price Today (December 2026)",
-      "kb": 324,
+      "kb": 311,
       "mainStartsAtKb": 32,
-      "textChars": 6541,
+      "textChars": 6558,
       "priceInHtml": true,
-      "answer": " On 28 Dec 2026 the OP17 booster box costs US$212.40 at TCGplayer's market price , about US$8.85 a pack .",
+      "answer": " On 30 Dec 2026 the OP17 booster box costs US$226.80 at TCGplayer's market price , about US$9.45 a pack .",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -1466,11 +1470,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "One Piece cards by type, rarity & printing",
-      "kb": 223,
+      "kb": 214,
       "mainStartsAtKb": 32,
-      "textChars": 3332,
+      "textChars": 3350,
       "priceInHtml": true,
-      "answer": " The median One Piece card costs US$0.13 as a standard print, US$10.53 as a parallel, US$103.94 as an SP and US$985.04 as a Manga rare (TCGplayer market prices, 28 Dec 2026).",
+      "answer": " The median One Piece card costs US$0.13 as a standard print, US$10.45 as a parallel, US$104.37 as an SP and US$985.04 as a Manga rare (TCGplayer market prices, 30 Dec 2026).",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -1524,9 +1528,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "One Piece leader cards",
-      "kb": 344,
+      "kb": 334,
       "mainStartsAtKb": 32,
-      "textChars": 4312,
+      "textChars": 4303,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1582,9 +1586,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "One Piece treasure Rare cards",
-      "kb": 235,
+      "kb": 226,
       "mainStartsAtKb": 32,
-      "textChars": 1812,
+      "textChars": 1830,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1655,16 +1659,17 @@
   "notes": [
     "robots blocks sampled pages for meta-externalagent (3)",
     "11 of 24 pages carry no Product/ItemList/Article/FAQ schema",
-    "7 pages show an answer date older than 3 days"
+    "6 pages show an answer date older than 3 days"
   ],
-  "geoScore": 75,
+  "geoScore": 65,
   "geoNotes": [
     "13 of 24 pages have no question heading or FAQ to quote",
-    "2 of 6 product pages carry no fresh date (schema dateModified/priceValidUntil or a visible date within 3 days)"
+    "2 of 6 product pages carry no fresh date (schema dateModified/priceValidUntil or a visible date within 3 days)",
+    "6 of 6 product answer lines don't name the store (\"$X at Store\")"
   ],
   "agentLinks": {
-    "total": 212,
-    "tagged": 212,
+    "total": 245,
+    "tagged": 245,
     "pct": 100
   }
 }

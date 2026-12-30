@@ -1,0 +1,1232 @@
+{
+  "origin": "https://ygocompare.com",
+  "at": "2026-12-30T14:12:08.303Z",
+  "home": {
+    "status": 200,
+    "final": "https://ygocompare.com/",
+    "chain": []
+  },
+  "robots": {
+    "status": 200,
+    "sitemaps": [
+      "https://ygocompare.com/sitemap.xml"
+    ]
+  },
+  "reach": {
+    "browser": 200,
+    "GPTBot": 200,
+    "OAI-SearchBot": 200,
+    "ChatGPT-User": 200,
+    "ClaudeBot": 200,
+    "Claude-SearchBot": 200,
+    "PerplexityBot": 200,
+    "Perplexity-User": 200,
+    "Googlebot": 200,
+    "bingbot": 200,
+    "Applebot-Extended": 200,
+    "meta-externalagent": 200,
+    "DuckAssistBot": 200
+  },
+  "llms": {
+    "status": 200,
+    "type": "text/plain; charset=utf-8",
+    "kb": 10,
+    "links": 63
+  },
+  "llmsFull": 404,
+  "alias": {
+    "host": "ygocompare.vercel.app",
+    "status": 308,
+    "location": "https://ygocompare.com/"
+  },
+  "entity": {
+    "about": 200,
+    "contact": 200
+  },
+  "geoSite": {
+    "methodology": 200,
+    "pricesJson": 200,
+    "vsPages": 1
+  },
+  "sitemap": {
+    "urls": 925,
+    "files": 1,
+    "status": {},
+    "groups": {
+      "/card": 655,
+      "/sets": 228,
+      "/blog": 13,
+      "/sealed": 10,
+      "/preorders": 5,
+      "/tools": 4,
+      "/": 1,
+      "/movers": 1,
+      "/price-report": 1,
+      "/boxing-day": 1,
+      "/january-sales": 1,
+      "/daily": 1,
+      "/stores": 1,
+      "/about": 1,
+      "/methodology": 1,
+      "/how-we-pick-stores": 1
+    }
+  },
+  "robotsBlocked": {},
+  "pages": [
+    {
+      "url": "https://ygocompare.com/",
+      "final": "https://ygocompare.com/",
+      "title": "Yu-Gi-Oh! Booster Box Prices — 613 Stores | YGO Compare",
+      "description": "YGOCompare: compare Yu-Gi-Oh! booster box, tin and structure deck prices across TCGplayer, eBay, Amazon and 613 stores. Cheapest in stock first, updated daily.",
+      "canonical": "https://ygocompare.com",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Yu-Gi-Oh! Booster Box Prices",
+      "kb": 284,
+      "mainStartsAtKb": 25,
+      "textChars": 9371,
+      "priceInHtml": true,
+      "answer": "Glorious Victors Booster Box [1st Edition] in US stores , checked by YGO Compare on 30 December 2026 : $40.00 .",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "WebSite",
+        "ItemList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "YGO Compare",
+        "orgName": "YGO Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ygocompare.com/card/maze-of-machines-booster-box-1st-edition",
+      "final": "https://ygocompare.com/card/maze-of-machines-booster-box-1st-edition",
+      "title": "Maze of Machines Booster Box [1st Edition] Price — Yu-Gi-Oh!",
+      "description": "Maze of Machines Booster Box [1st Edition] (Maze of Machines) cheapest $100.00. Compare 7 live prices from TCGplayer, eBay and Yu-Gi-Oh! stores, with price history.",
+      "canonical": "https://ygocompare.com/card/maze-of-machines-booster-box-1st-edition",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Maze of Machines Booster Box [1st Edition] price",
+      "kb": 225,
+      "mainStartsAtKb": 24,
+      "textChars": 3071,
+      "priceInHtml": true,
+      "answer": " Checked by YGO Compare on 30 December 2026 : $119.59 on TCGplayer.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 1,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "YGO Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ygocompare.com/card/dawn-of-majesty-booster-pack",
+      "final": "https://ygocompare.com/card/dawn-of-majesty-booster-pack",
+      "title": "Dawn of Majesty Booster Pack Price — Yu-Gi-Oh! | YGO Compare",
+      "description": "Dawn of Majesty Booster Pack (Dawn of Majesty) cheapest $2.00. Compare 28 live prices from TCGplayer, eBay and Yu-Gi-Oh! stores, with price history.",
+      "canonical": "https://ygocompare.com/card/dawn-of-majesty-booster-pack",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Dawn of Majesty Booster Pack price",
+      "kb": 259,
+      "mainStartsAtKb": 24,
+      "textChars": 4252,
+      "priceInHtml": true,
+      "answer": " Checked by YGO Compare on 30 December 2026 : $3.99 ( $2.00 on TCGplayer) is the cheapest in-stock price in US stores for Dawn of Majesty Booster Pack.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 1,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "YGO Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ygocompare.com/card/synchron-extreme-structure-deck-1st-edition",
+      "final": "https://ygocompare.com/card/synchron-extreme-structure-deck-1st-edition",
+      "title": "Synchron Extreme Structure Deck [1st Edition] Price",
+      "description": "Synchron Extreme Structure Deck [1st Edition] (Structure Deck: Synchron Extreme) cheapest $44.99. Compare 5 live prices from TCGplayer, eBay and Yu-Gi-Oh! stores, with price history.",
+      "canonical": "https://ygocompare.com/card/synchron-extreme-structure-deck-1st-edition",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Synchron Extreme Structure Deck [1st Edition] price",
+      "kb": 223,
+      "mainStartsAtKb": 24,
+      "textChars": 3350,
+      "priceInHtml": true,
+      "answer": " Checked by YGO Compare on 30 December 2026 : $44.99 on TCGplayer.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 1,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "YGO Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ygocompare.com/sets",
+      "final": "https://ygocompare.com/sets",
+      "title": "Yu-Gi-Oh! Sets in Order — Booster Box & Sealed Prices",
+      "description": "Every Yu-Gi-Oh! TCG set with sealed product, in release order, newest first: each set's booster boxes, packs, tins and decks compared across stores.",
+      "canonical": "https://ygocompare.com/sets",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Yu-Gi-Oh! sets in order",
+      "kb": 391,
+      "mainStartsAtKb": 23,
+      "textChars": 26340,
+      "priceInHtml": true,
+      "answer": "Cheapest in US stores , checked by YGO Compare on 30 December 2026 : Booster Box [1st Edition] $40.00 , Booster Pack [1st Edition] $2.99 .",
+      "answerAge": 27,
+      "ldTypes": [
+        "ItemList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "YGO Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ygocompare.com/sets/structure-deck-albaz-strike",
+      "final": "https://ygocompare.com/sets/structure-deck-albaz-strike",
+      "title": "Structure Deck: Albaz Strike Booster Box & Sealed Prices",
+      "description": "Structure Deck: Albaz Strike booster box, pack and sealed prices at every store we track: 2 sealed products, the cheapest in-stock price in the US, UK, Canada and Australia, beside TCGplayer, eBay and Amazon. Updated daily.",
+      "canonical": "https://ygocompare.com/sets/structure-deck-albaz-strike",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Structure Deck: Albaz Strike booster box & sealed prices",
+      "kb": 135,
+      "mainStartsAtKb": 24,
+      "textChars": 1587,
+      "priceInHtml": true,
+      "answer": " Share Cheapest prices in US stores , checked by YGO Compare on 30 December 2026 : Structure Deck [1st Edition] $14.95 .",
+      "answerAge": 1,
+      "ldTypes": [
+        "ItemList",
+        "ListItem",
+        "BreadcrumbList"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "YGO Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ygocompare.com/sets/raging-tempest",
+      "final": "https://ygocompare.com/sets/raging-tempest",
+      "title": "Yu-Gi-Oh! Raging Tempest Booster Box & Sealed Prices",
+      "description": "Raging Tempest booster box, pack and sealed prices at every store we track: 4 sealed products, the cheapest in-stock price in the US, UK, Canada and Australia, beside TCGplayer, eBay and Amazon. Updated daily.",
+      "canonical": "https://ygocompare.com/sets/raging-tempest",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Raging Tempest booster box & sealed prices",
+      "kb": 143,
+      "mainStartsAtKb": 24,
+      "textChars": 1845,
+      "priceInHtml": true,
+      "answer": "Raging Tempest prices in US stores , checked by YGO Compare on 30 December 2026 : Special Edition Individual Box $9.95 .",
+      "answerAge": 1,
+      "ldTypes": [
+        "ItemList",
+        "ListItem",
+        "BreadcrumbList"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "YGO Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ygocompare.com/blog",
+      "final": "https://ygocompare.com/blog",
+      "title": "Yu-Gi-Oh! guides and price analysis | YGO Compare",
+      "description": "Guides to buying Yu-Gi-Oh! TCG cards: set price guides, most valuable cards, where to buy and pre-order advice.",
+      "canonical": "https://ygocompare.com/blog",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Yu-Gi-Oh! guides",
+      "kb": 137,
+      "mainStartsAtKb": 23,
+      "textChars": 2980,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 29 Dec 2026",
+      "answerAge": 2,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "YGO Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ygocompare.com/blog/magnificent-maestros-price",
+      "final": "https://ygocompare.com/blog/magnificent-maestros-price",
+      "title": "Magnificent Maestros price: display, box or pack? | YGO Compare",
+      "description": "Magnificent Maestros is out: what the display, the tuckbox and a pack cost today at the cheapest store and on TCGplayer, what is in the set, and what comes next.",
+      "canonical": "https://ygocompare.com/blog/magnificent-maestros-price",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Magnificent Maestros price: display, box or pack?",
+      "kb": 138,
+      "mainStartsAtKb": 24,
+      "textChars": 4591,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 13 November 2026",
+      "answerAge": 48,
+      "ldTypes": [
+        "Article",
+        "Organization",
+        "ImageObject",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "YGO Compare",
+        "orgName": "YGO Compare",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ygocompare.com/blog/yu-gi-oh-tcg-release-schedule-late-2026",
+      "final": "https://ygocompare.com/blog/yu-gi-oh-tcg-release-schedule-late-2026",
+      "title": "Yu-Gi-Oh! TCG release schedule: Magnificent Maestros and Glorious Victors | YGO Compare",
+      "description": "The Yu-Gi-Oh! TCG release schedule: Magnificent Maestros (out 13 November 2026), Glorious Victors (4 December 2026) and Immortal Phoenix (29 January 2027), what's in them, and where to buy cheapest.",
+      "canonical": "https://ygocompare.com/blog/yu-gi-oh-tcg-release-schedule-late-2026",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Yu-Gi-Oh! TCG release schedule: Magnificent Maestros and Glorious Victors",
+      "kb": 132,
+      "mainStartsAtKb": 24,
+      "textChars": 2803,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 13 November 2026",
+      "answerAge": 48,
+      "ldTypes": [
+        "Article",
+        "Organization",
+        "ImageObject",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "YGO Compare",
+        "orgName": "YGO Compare",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ygocompare.com/sealed",
+      "final": "https://ygocompare.com/sealed",
+      "title": "Yu-Gi-Oh! booster box prices — cheapest sealed product | YGO Compare",
+      "description": "Compare Yu-Gi-Oh! TCG booster box, booster pack, starter deck and sealed product prices across TCGplayer, eBay and 613 stores.",
+      "canonical": "https://ygocompare.com/sealed",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Yu-Gi-Oh! booster box and sealed prices",
+      "kb": 354,
+      "mainStartsAtKb": 23,
+      "textChars": 7860,
+      "priceInHtml": true,
+      "answer": "Glorious Victors Booster Box [1st Edition] in US stores , checked by YGO Compare on 30 December 2026 : $40.00 .",
+      "answerAge": 1,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "YGO Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ygocompare.com/sealed/booster-pack",
+      "final": "https://ygocompare.com/sealed/booster-pack",
+      "title": "Yu-Gi-Oh! booster packs — prices for every set | YGO Compare",
+      "description": "Compare prices for all 416 Yu-Gi-Oh! TCG booster packs across TCGplayer, eBay and 613 stores, most popular first.",
+      "canonical": "https://ygocompare.com/sealed/booster-pack",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Yu-Gi-Oh! booster packs",
+      "kb": 449,
+      "mainStartsAtKb": 24,
+      "textChars": 34917,
+      "priceInHtml": true,
+      "answer": "Glorious Victors Booster Pack [1st Edition] in US stores , checked by YGO Compare on 30 December 2026 : $2.99 .",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "YGO Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ygocompare.com/sealed/tin",
+      "final": "https://ygocompare.com/sealed/tin",
+      "title": "Yu-Gi-Oh! tins — prices for every set | YGO Compare",
+      "description": "Compare prices for all 109 Yu-Gi-Oh! TCG tins across TCGplayer, eBay and 613 stores, most popular first.",
+      "canonical": "https://ygocompare.com/sealed/tin",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Yu-Gi-Oh! tins",
+      "kb": 241,
+      "mainStartsAtKb": 24,
+      "textChars": 9888,
+      "priceInHtml": true,
+      "answer": "25th Anniversary Tin: Dueling Mirrors in US stores , checked by YGO Compare on 30 December 2026 : $34.99 .",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "YGO Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ygocompare.com/preorders",
+      "final": "https://ygocompare.com/preorders",
+      "title": "Yu-Gi-Oh! Pre-Orders: Every Upcoming Release Compared",
+      "description": "Every upcoming Yu-Gi-Oh! TCG release with its release date and a page comparing every store's booster box and sealed pre-order prices, cheapest first. Updated daily.",
+      "canonical": "https://ygocompare.com/preorders",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Yu-Gi-Oh! pre-orders",
+      "kb": 126,
+      "mainStartsAtKb": 23,
+      "textChars": 1810,
+      "priceInHtml": true,
+      "answer": "Immortal Phoenix pre-orders in US stores , checked by YGO Compare on 30 December 2026 : Booster Box [1st Edition] $60.00 .",
+      "answerAge": 1,
+      "ldTypes": [
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "YGO Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ygocompare.com/preorders/immortal-phoenix",
+      "final": "https://ygocompare.com/preorders/immortal-phoenix",
+      "title": "Yu-Gi-Oh! Immortal Phoenix Booster Box Pre-Order Prices",
+      "description": "Immortal Phoenix pre-order prices: booster boxes, packs and sealed from every Yu-Gi-Oh! store we track, cheapest first, in your currency. Out 29 January 2027.",
+      "canonical": "https://ygocompare.com/preorders/immortal-phoenix",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Immortal Phoenix pre-order prices",
+      "kb": 156,
+      "mainStartsAtKb": 23,
+      "textChars": 2504,
+      "priceInHtml": true,
+      "answer": "Immortal Phoenix pre-orders in US stores , checked by YGO Compare on 30 December 2026 : Booster Box [1st Edition] $60.00 .",
+      "answerAge": 1,
+      "ldTypes": [
+        "FAQPage",
+        "Question",
+        "Answer",
+        "ItemList",
+        "ListItem",
+        "BreadcrumbList"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "YGO Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ygocompare.com/preorders/structure-deck-hero-force-all-foil-edition",
+      "final": "https://ygocompare.com/preorders/structure-deck-hero-force-all-foil-edition",
+      "title": "Structure Deck: HERO Force (All Foil Edition) Pre-Orders",
+      "description": "Structure Deck: HERO Force (All Foil Edition) pre-order prices: booster boxes, packs and sealed from every Yu-Gi-Oh! store we track, cheapest first, in your currency. Out 26 February 2027.",
+      "canonical": "https://ygocompare.com/preorders/structure-deck-hero-force-all-foil-edition",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Structure Deck: HERO Force (All Foil Edition) pre-order prices",
+      "kb": 153,
+      "mainStartsAtKb": 24,
+      "textChars": 2491,
+      "priceInHtml": true,
+      "answer": " Cheapest pre-orders in US stores , checked by YGO Compare on 30 December 2026 : Structure Deck: HERO Force (All Foil Edition) Deck $19.99 .",
+      "answerAge": 1,
+      "ldTypes": [
+        "FAQPage",
+        "Question",
+        "Answer",
+        "ItemList",
+        "ListItem",
+        "BreadcrumbList"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "YGO Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ygocompare.com/tools/deal-finder",
+      "final": "https://ygocompare.com/tools/deal-finder",
+      "title": "Yu-Gi-Oh! Deal Finder — cards selling below market | YGO Compare",
+      "description": "Every in-stock Yu-Gi-Oh! TCG card and sealed product listed below its TCGplayer market price at stores and on eBay, in the US, UK, Canada, Australia and Europe. Free, updated daily.",
+      "canonical": "https://ygocompare.com/tools/deal-finder",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Yu-Gi-Oh! Deal Finder",
+      "kb": 293,
+      "mainStartsAtKb": 24,
+      "textChars": 6840,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 30 December 2026",
+      "answerAge": 1,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "YGO Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ygocompare.com/tools/is-this-a-good-price",
+      "final": "https://ygocompare.com/tools/is-this-a-good-price",
+      "title": "Is this a good price? Yu-Gi-Oh! price checker | YGO Compare",
+      "description": "Paste a store's link to a Yu-Gi-Oh! TCG booster box, tin or deck and see if it's a good price against every store YGO Compare compares. Free, no account.",
+      "canonical": "https://ygocompare.com/tools/is-this-a-good-price",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Is this a good price?",
+      "kb": 119,
+      "mainStartsAtKb": 24,
+      "textChars": 1778,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "YGO Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ygocompare.com/tools",
+      "final": "https://ygocompare.com/tools",
+      "title": "Free Yu-Gi-Oh! price tools | YGO Compare",
+      "description": "Free Yu-Gi-Oh! TCG tools: Deal Finder, Rising Cards, Demand Finder, Best Basket, a trade calculator and a selling-fee calculator. No account needed.",
+      "canonical": "https://ygocompare.com/tools",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Free Yu-Gi-Oh! price tools",
+      "kb": 110,
+      "mainStartsAtKb": 23,
+      "textChars": 541,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "YGO Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ygocompare.com",
+      "final": "https://ygocompare.com",
+      "title": "Yu-Gi-Oh! Booster Box Prices — 613 Stores | YGO Compare",
+      "description": "YGOCompare: compare Yu-Gi-Oh! booster box, tin and structure deck prices across TCGplayer, eBay, Amazon and 613 stores. Cheapest in stock first, updated daily.",
+      "canonical": "https://ygocompare.com",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Yu-Gi-Oh! Booster Box Prices",
+      "kb": 284,
+      "mainStartsAtKb": 25,
+      "textChars": 9371,
+      "priceInHtml": true,
+      "answer": "Glorious Victors Booster Box [1st Edition] in US stores , checked by YGO Compare on 30 December 2026 : $40.00 .",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "WebSite",
+        "ItemList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "YGO Compare",
+        "orgName": "YGO Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://ygocompare.com/movers",
+      "final": "https://ygocompare.com/movers",
+      "title": "Yu-Gi-Oh! price movers — biggest risers and fallers | YGO Compare",
+      "description": "The Yu-Gi-Oh! TCG cards whose prices moved most this week and this month, from daily TCGplayer market prices.",
+      "canonical": "https://ygocompare.com/movers",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Yu-Gi-Oh! price movers",
+      "kb": 289,
+      "mainStartsAtKb": 24,
+      "textChars": 12580,
+      "priceInHtml": true,
+      "answer": " Share Biggest riser this week , checked by YGO Compare on 30 December 2026 : Abyss Rising - Booster Pack, up 28.0% to US$9.04 ; biggest faller, Lord of the Tachyon Galaxy Booster Box, down 39.3% to US$169.98 (TCGplayer ",
+      "answerAge": 1,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "YGO Compare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    }
+  ],
+  "dupTitles": [
+    "Yu-Gi-Oh! Booster Box Prices — 613 Stores | YGO Compare"
+  ],
+  "homeSchema": {
+    "types": [
+      "Organization",
+      "WebSite",
+      "ItemList",
+      "ListItem",
+      "FAQPage",
+      "Question",
+      "Answer"
+    ],
+    "sameAs": false
+  },
+  "score": 84,
+  "notes": [
+    "home schema has no sameAs",
+    "5 of 20 pages carry no Product/ItemList/Article/FAQ schema",
+    "3 pages show an answer date older than 3 days",
+    "duplicate titles: Yu-Gi-Oh! Booster Box Prices — 613 Stores | YGO Compare"
+  ],
+  "geoScore": 76,
+  "geoNotes": [
+    "3 of 3 product pages have no FAQPage",
+    "3 of 3 product answer lines don't name the store (\"$X at Store\")",
+    "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)"
+  ],
+  "agentLinks": {
+    "total": 0,
+    "tagged": 0,
+    "pct": null
+  }
+}

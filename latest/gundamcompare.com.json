@@ -1,6 +1,6 @@
 {
   "origin": "https://gundamcompare.com",
-  "at": "2026-12-29T01:08:16.857Z",
+  "at": "2026-12-30T14:11:47.824Z",
   "home": {
     "status": 200,
     "final": "https://gundamcompare.com/",
@@ -30,8 +30,8 @@
   "llms": {
     "status": 200,
     "type": "text/plain; charset=utf-8",
-    "kb": 8,
-    "links": 48
+    "kb": 9,
+    "links": 50
   },
   "llmsFull": 404,
   "alias": {
@@ -49,13 +49,13 @@
     "vsPages": 2
   },
   "sitemap": {
-    "urls": 1081,
+    "urls": 1073,
     "files": 1,
     "status": {},
     "groups": {
-      "/kit": 1037,
+      "/kit": 1027,
       "/kits": 19,
-      "/blog": 13,
+      "/blog": 15,
       "/tools": 4,
       "/": 1,
       "/boxing-day": 1,
@@ -79,11 +79,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Gundam Booster Box Prices",
-      "kb": 302,
+      "kb": 318,
       "mainStartsAtKb": 27,
-      "textChars": 7136,
+      "textChars": 8254,
       "priceInHtml": true,
-      "answer": " Compare prices on Gundam booster boxes, decks and Gunpla Cheapest Gundam Stardust Trails Booster Box in US stores on 27 December 2026 : $69.99 at wolcow gaming.",
+      "answer": " Compare prices on Gundam booster boxes, decks and Gunpla Cheapest Gundam Stardust Trails Booster Box in US stores, checked by Gundam Compare on 29 December 2026 : $69.99 .",
       "answerAge": 2,
       "ldTypes": [
         "Organization",
@@ -124,7 +124,7 @@
         "orgName": "Gundam Compare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -139,9 +139,9 @@
       "h1Text": "1/1 Zakupla-kun DX Set price",
       "kb": 195,
       "mainStartsAtKb": 25,
-      "textChars": 3284,
+      "textChars": 3242,
       "priceInHtml": true,
-      "answer": " Checked by Gundam Compare on 27 December 2026 : $11.57 at Galactic Toys is the cheapest in-stock price in US shops for 1/1 Zakupla-kun DX Set.",
+      "answer": " Checked by Gundam Compare on 29 December 2026 : $11.57 is the cheapest in-stock price in US shops for 1/1 Zakupla-kun DX Set.",
       "answerAge": 2,
       "ldTypes": [
         "Product",
@@ -179,7 +179,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -192,11 +192,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "HG 1/144 Gundam Gp-02A price",
-      "kb": 211,
+      "kb": 234,
       "mainStartsAtKb": 25,
-      "textChars": 3627,
+      "textChars": 3920,
       "priceInHtml": true,
-      "answer": " Checked by Gundam Compare on 27 December 2026 : $24.92 at Galactic Toys is the cheapest in-stock price in US shops for HG 1/144 Gundam Gp-02A.",
+      "answer": " Checked by Gundam Compare on 29 December 2026 : $24.92 is the cheapest in-stock price in US shops for HG 1/144 Gundam Gp-02A.",
       "answerAge": 2,
       "ldTypes": [
         "Product",
@@ -234,24 +234,24 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
-      "url": "https://gundamcompare.com/kit/mg-1-100-gundam-seven-sword-g",
-      "final": "https://gundamcompare.com/kit/mg-1-100-gundam-seven-sword-g",
-      "title": "MG 1/100 Gundam Seven Sword/G Price: $62.99 (25 shops)",
-      "description": "MG 1/100 Gundam Seven Sword/G from $62.99 in the US, in stock at 2 hobby shops today. Master Grade 1/100 model kit, matched by JAN barcode.",
-      "canonical": "https://gundamcompare.com/kit/mg-1-100-gundam-seven-sword-g",
+      "url": "https://gundamcompare.com/kit/mg-1-100-gundam-virtue",
+      "final": "https://gundamcompare.com/kit/mg-1-100-gundam-virtue",
+      "title": "MG 1/100 Gundam Virtue Price: $89.99 (23 shops)",
+      "description": "MG 1/100 Gundam Virtue from $89.99 in the US, in stock at 1 hobby shop today. Master Grade 1/100 model kit, matched by JAN barcode.",
+      "canonical": "https://gundamcompare.com/kit/mg-1-100-gundam-virtue",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "MG 1/100 Gundam Seven Sword/G price",
-      "kb": 204,
+      "h1Text": "MG 1/100 Gundam Virtue price",
+      "kb": 221,
       "mainStartsAtKb": 25,
-      "textChars": 3464,
+      "textChars": 3606,
       "priceInHtml": true,
-      "answer": " Checked by Gundam Compare on 27 December 2026 : $62.99 at Nerdzoic Toy Store is the cheapest in-stock price in US shops for MG 1/100 Gundam Seven Sword/G.",
+      "answer": " Checked by Gundam Compare on 29 December 2026 : $89.99 is the cheapest in-stock price in US shops for MG 1/100 Gundam Virtue.",
       "answerAge": 2,
       "ldTypes": [
         "Product",
@@ -289,7 +289,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -302,11 +302,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Gunpla prices",
-      "kb": 683,
+      "kb": 681,
       "mainStartsAtKb": 25,
-      "textChars": 13875,
+      "textChars": 13854,
       "priceInHtml": true,
-      "answer": " Half of the 1,035 kits in stock in US shops cost $21.99 or less, checked by Gundam Compare on 27 December 2026 .",
+      "answer": " Half of the 1,031 kits in stock in US shops cost $21.99 or less, checked by Gundam Compare on 29 December 2026 .",
       "answerAge": 2,
       "ldTypes": [
         "BreadcrumbList",
@@ -354,11 +354,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Perfect Grade (PG) Gunpla prices",
-      "kb": 210,
+      "kb": 208,
       "mainStartsAtKb": 25,
-      "textChars": 2631,
+      "textChars": 2614,
       "priceInHtml": true,
-      "answer": " Half of the 11 kits in stock in US shops cost $290.00 or less, checked by Gundam Compare on 27 December 2026 .",
+      "answer": " Half of the 11 kits in stock in US shops cost $290.00 or less, checked by Gundam Compare on 29 December 2026 .",
       "answerAge": 2,
       "ldTypes": [
         "BreadcrumbList",
@@ -406,11 +406,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Mega Size Gunpla prices",
-      "kb": 133,
+      "kb": 132,
       "mainStartsAtKb": 25,
-      "textChars": 646,
+      "textChars": 585,
       "priceInHtml": true,
-      "answer": " In stock in US shops, checked by Gundam Compare on 27 December 2026 : Mega Size 1/48 Ms-06S Zaku Ii, $100.99 at Toy Arena ; Mega Size 1/48 RX-78-2 Gundam, $94.99 at All Access Card Shop ; Mega Size 1/48 Model Unicorn Gu",
+      "answer": " In stock in US shops, checked by Gundam Compare on 29 December 2026 : Mega Size 1/48 Ms-06S Zaku Ii, $100.99 ; Mega Size 1/48 RX-78-2 Gundam, $94.99 ; Mega Size 1/48 Model Unicorn Gundam, $124.99 .",
       "answerAge": 2,
       "ldTypes": [
         "BreadcrumbList",
@@ -445,25 +445,25 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
       "url": "https://gundamcompare.com/blog",
       "final": "https://gundamcompare.com/blog",
       "title": "Gundam Card Game Guides: Booster Boxes, Ban List & Gunpla",
-      "description": "12 Gundam Card Game guides with today's prices: booster box vs box, pre-orders, box or singles, the ban list, Gunpla grades and where to buy cheapest.",
+      "description": "14 Gundam Card Game guides with today's prices: booster box vs box, pre-orders, box or singles, the ban list, Gunpla grades and where to buy cheapest.",
       "canonical": "https://gundamcompare.com/blog",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Gundam guides",
-      "kb": 153,
+      "kb": 160,
       "mainStartsAtKb": 25,
-      "textChars": 3110,
+      "textChars": 3575,
       "priceInHtml": true,
       "answer": null,
-      "answerAge": 12,
+      "answerAge": -29,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -498,21 +498,21 @@
       }
     },
     {
-      "url": "https://gundamcompare.com/blog/stardust-trails-vs-freedom-ascension-booster-box",
-      "final": "https://gundamcompare.com/blog/stardust-trails-vs-freedom-ascension-booster-box",
-      "title": "Stardust Trails or Freedom Ascension: which booster box to buy now? | Gundam Compare",
-      "description": "Gundam Card Game GD06 Stardust Trails vs GD05 Freedom Ascension: today's booster box price at every store, the most valuable cards in each, and which box suits you.",
-      "canonical": "https://gundamcompare.com/blog/stardust-trails-vs-freedom-ascension-booster-box",
+      "url": "https://gundamcompare.com/blog/blazing-fist-gd07-pre-order-prices",
+      "final": "https://gundamcompare.com/blog/blazing-fist-gd07-pre-order-prices",
+      "title": "Blazing Fist (GD07) pre-order prices: where to buy the booster box | Gundam Compare",
+      "description": "Gundam Card Game GD07 Blazing Fist is listed for 29 January 2027. Booster box pre-order prices at every store we track, compared with the last two sets, updated daily.",
+      "canonical": "https://gundamcompare.com/blog/blazing-fist-gd07-pre-order-prices",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Stardust Trails or Freedom Ascension: which booster box to buy now?",
-      "kb": 135,
-      "mainStartsAtKb": 25,
-      "textChars": 3119,
+      "h1Text": "Blazing Fist (GD07) pre-order prices: where to buy the booster box",
+      "kb": 139,
+      "mainStartsAtKb": 26,
+      "textChars": 4318,
       "priceInHtml": true,
-      "answer": "(price and date near the top, not in one sentence) 30 October 2026",
-      "answerAge": 60,
+      "answer": "(price and date near the top, not in one sentence) 29 January 2027",
+      "answerAge": -29,
       "ldTypes": [
         "Article",
         "Organization",
@@ -544,7 +544,7 @@
         "untaggedSample": []
       },
       "geo": {
-        "qHeads": 4,
+        "qHeads": 6,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -565,8 +565,8 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Gundam Card Game gift guide 2026: what to buy at every budget",
-      "kb": 134,
-      "mainStartsAtKb": 25,
+      "kb": 135,
+      "mainStartsAtKb": 26,
       "textChars": 3926,
       "priceInHtml": true,
       "answer": null,
@@ -623,7 +623,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Free Gundam price tools",
-      "kb": 109,
+      "kb": 108,
       "mainStartsAtKb": 25,
       "textChars": 514,
       "priceInHtml": false,
@@ -672,11 +672,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Gundam Deal Finder",
-      "kb": 161,
-      "mainStartsAtKb": 25,
-      "textChars": 2084,
+      "kb": 158,
+      "mainStartsAtKb": 26,
+      "textChars": 1790,
       "priceInHtml": true,
-      "answer": " Top US deal, checked by Gundam Compare on 27 December 2026 : Gundam Stardust Trails Booster Box, US$69.99 at wolcow gaming, 12% under TCGplayer's market price.",
+      "answer": " Top US deal, checked by Gundam Compare on 29 December 2026 : Gundam Stardust Trails Booster Box, US$69.99 , 11% under TCGplayer's market price.",
       "answerAge": 2,
       "ldTypes": [],
       "ldErrors": 0,
@@ -708,7 +708,7 @@
         "orgName": null,
         "orgLogo": false,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -774,11 +774,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Gundam Booster Box Prices",
-      "kb": 302,
+      "kb": 318,
       "mainStartsAtKb": 27,
-      "textChars": 7136,
+      "textChars": 8254,
       "priceInHtml": true,
-      "answer": " Compare prices on Gundam booster boxes, decks and Gunpla Cheapest Gundam Stardust Trails Booster Box in US stores on 27 December 2026 : $69.99 at wolcow gaming.",
+      "answer": " Compare prices on Gundam booster boxes, decks and Gunpla Cheapest Gundam Stardust Trails Booster Box in US stores, checked by Gundam Compare on 29 December 2026 : $69.99 .",
       "answerAge": 2,
       "ldTypes": [
         "Organization",
@@ -819,7 +819,7 @@
         "orgName": "Gundam Compare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -832,9 +832,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Gundam Card Game deals, 26 December 2026 Boxing Day",
-      "kb": 328,
+      "kb": 323,
       "mainStartsAtKb": 26,
-      "textChars": 12649,
+      "textChars": 12403,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -881,11 +881,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Gundam January sales 2027",
-      "kb": 272,
-      "mainStartsAtKb": 25,
-      "textChars": 9340,
+      "kb": 267,
+      "mainStartsAtKb": 26,
+      "textChars": 9127,
       "priceInHtml": true,
-      "answer": " Top deals, checked by Gundam Compare on 27 December 2026 : in the UK, Gundam Stardust Trails Booster Box £84.45 (24% under the store median) ; in the US, Eternal Nexus Booster Box US$79.95 (33% under) ; in Australia, St",
+      "answer": " Top deals, checked by Gundam Compare on 29 December 2026 : in the UK, Gundam Stardust Trails Booster Box £84.45 (24% under the store median) ; in the US, Eternal Nexus Booster Box US$79.95 (33% under) ; in Australia, St",
       "answerAge": 2,
       "ldTypes": [],
       "ldErrors": 0,
@@ -930,7 +930,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Gundam Price Duel",
-      "kb": 141,
+      "kb": 139,
       "mainStartsAtKb": 25,
       "textChars": 195,
       "priceInHtml": false,
@@ -986,17 +986,17 @@
     ],
     "sameAs": false
   },
-  "score": 84,
+  "score": 87,
   "notes": [
     "home schema has no sameAs",
     "9 of 16 pages carry no Product/ItemList/Article/FAQ schema",
-    "2 pages show an answer date older than 3 days",
     "duplicate titles: Gundam Booster Box Prices — 393 Stores | Gundam Compare"
   ],
-  "geoScore": 71,
+  "geoScore": 61,
   "geoNotes": [
     "9 of 16 pages have no question heading or FAQ to quote",
     "3 of 3 product pages have no FAQPage",
+    "3 of 3 product answer lines don't name the store (\"$X at Store\")",
     "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)"
   ],
   "agentLinks": {

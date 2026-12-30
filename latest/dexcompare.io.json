@@ -1,6 +1,6 @@
 {
   "origin": "https://dexcompare.io",
-  "at": "2026-12-29T01:06:19.449Z",
+  "at": "2026-12-30T14:10:22.208Z",
   "home": {
     "status": 200,
     "final": "https://dexcompare.io/",
@@ -30,8 +30,8 @@
   "llms": {
     "status": 200,
     "type": "text/plain; charset=utf-8",
-    "kb": 25,
-    "links": 131
+    "kb": 26,
+    "links": 133
   },
   "llmsFull": 308,
   "entity": {
@@ -44,11 +44,11 @@
     "vsPages": 10
   },
   "sitemap": {
-    "urls": 168,
+    "urls": 171,
     "files": 1,
     "status": {},
     "groups": {
-      "/*/guides": 56,
+      "/*/guides": 58,
       "/*/p": 52,
       "/*/sets": 15,
       "/*/tools": 7,
@@ -74,6 +74,7 @@
       "/*/out-of-print": 1,
       "/*/missed-the-drawing": 1,
       "/guides": 1,
+      "/*/price-moves": 1,
       "/creators": 1,
       "/about": 1,
       "/widgets": 1,
@@ -99,11 +100,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Compare Pokémon sealed prices, cheapest first.",
-      "kb": 439,
+      "kb": 469,
       "mainStartsAtKb": 46,
-      "textChars": 14035,
+      "textChars": 15110,
       "priceInHtml": true,
-      "answer": " Cheapest Delta Reign Booster Box in US stores on 28 Dec 2026 : $159.99 at STG Cards and Collectables.",
+      "answer": " Cheapest Delta Reign Booster Box in US stores on 30 Dec 2026 : $159.99 .",
       "answerAge": 1,
       "ldTypes": [
         "FAQPage",
@@ -144,7 +145,7 @@
         "orgName": "DexCompare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -157,11 +158,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Best Pokémon Booster Boxes to Buy Right Now (December 2026)",
-      "kb": 476,
-      "mainStartsAtKb": 45,
-      "textChars": 14847,
+      "kb": 487,
+      "mainStartsAtKb": 46,
+      "textChars": 14751,
       "priceInHtml": true,
-      "answer": " Best booster box in the US on 28 Dec 2026 : Perfect Order, $159.95 at MH Deals Plus ($4.44 a pack, 73 stores).",
+      "answer": " Best booster box in the US on 30 Dec 2026 : Perfect Order, $159.95 ($4.44 a pack, 73 stores).",
       "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
@@ -206,24 +207,24 @@
         "orgName": "DexCompare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
-      "url": "https://dexcompare.io/us/guides/pokemon-mega-evolution-sealed-price-guide",
-      "final": "https://dexcompare.io/us/guides/pokemon-mega-evolution-sealed-price-guide",
-      "title": "Pokémon Mega Evolution sealed price guide | DexCompare",
-      "description": "Every Mega Evolution set's booster box, Elite Trainer Box and bundle at today's cheapest store price, with the price per pack and release dates.",
-      "canonical": "https://dexcompare.io/us/guides/pokemon-mega-evolution-sealed-price-guide",
+      "url": "https://dexcompare.io/us/guides/pokemon-chaos-rising-vs-perfect-order",
+      "final": "https://dexcompare.io/us/guides/pokemon-chaos-rising-vs-perfect-order",
+      "title": "Chaos Rising or Perfect Order? Which Pokémon Set Is Cheaper",
+      "description": "Chaos Rising or Perfect Order? Each set's booster box, ETB and bundle price today, the price per pack, which set is cheaper and how many stores have them.",
+      "canonical": "https://dexcompare.io/us/guides/pokemon-chaos-rising-vs-perfect-order",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Pokémon Mega Evolution sealed price guide",
-      "kb": 603,
-      "mainStartsAtKb": 45,
-      "textChars": 21742,
+      "h1Text": "Chaos Rising or Perfect Order? Which Pokémon Set Is Cheaper",
+      "kb": 512,
+      "mainStartsAtKb": 46,
+      "textChars": 15303,
       "priceInHtml": true,
-      "answer": " The cheapest pack in a Mega Evolution booster box, Elite Trainer Box or bundle costs $4.17 in the US on 28 Dec 2026 , in Delta Reign ’s booster bundle at $24.99 .",
+      "answer": " Too close to call in the US on 30 Dec 2026: the cheapest pack is $4.44 in Chaos Rising and $4.44 in Perfect Order, within 3% of each other.",
       "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
@@ -271,21 +272,21 @@
       }
     },
     {
-      "url": "https://dexcompare.io/us/guides/pokemon-day-2027-collection",
-      "final": "https://dexcompare.io/us/guides/pokemon-day-2027-collection",
-      "title": "Pokémon Day 2027 collection: what's inside and price | DexCompare",
-      "description": "The Pokémon Day 2027 collection: 3 packs, a stamped foil Pikachu promo and a coin, US$14.99 MSRP, out 29 January. Today's pre-order prices.",
-      "canonical": "https://dexcompare.io/us/guides/pokemon-day-2027-collection",
+      "url": "https://dexcompare.io/us/guides/flowing-fists-card-gallery",
+      "final": "https://dexcompare.io/us/guides/flowing-fists-card-gallery",
+      "title": "Flowing Fists card gallery: every Pokémon card so far",
+      "description": "Every Pokémon TCG Flowing Fists card seen so far, large and sharp: Mega Lucario Z ex, the secret rares and the Japanese Aura Seeker cards behind the set.",
+      "canonical": "https://dexcompare.io/us/guides/flowing-fists-card-gallery",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Pokémon Day 2027 collection: what's inside and price",
-      "kb": 391,
-      "mainStartsAtKb": 45,
-      "textChars": 8334,
+      "h1Text": "Flowing Fists card gallery: every Pokémon card so far",
+      "kb": 562,
+      "mainStartsAtKb": 46,
+      "textChars": 12487,
       "priceInHtml": true,
-      "answer": " The Pokémon Day 2027 Collection is out on 29 January 2027 at a US retail price of US$14.99 ; pre-orders start at $24.99 in the US on 28 Dec 2026 , $10.00 over that .",
-      "answerAge": -31,
+      "answer": null,
+      "answerAge": 34,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -303,24 +304,28 @@
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 1,
-        "tagged": 1,
+        "total": 117,
+        "tagged": 3,
         "ebay": [
           0,
           0
         ],
         "tcgplayer": [
-          1,
-          1
+          117,
+          3
         ],
         "amazon": [
           0,
           0
         ],
-        "untaggedSample": []
+        "untaggedSample": [
+          "https://tcgplayer-cdn.tcgplayer.com/product/735498_in_1000x1000.jpg",
+          "https://tcgplayer-cdn.tcgplayer.com/product/735494_in_1000x1000.jpg",
+          "https://tcgplayer-cdn.tcgplayer.com/product/735495_in_1000x1000.jpg"
+        ]
       },
       "geo": {
-        "qHeads": 2,
+        "qHeads": 3,
         "faq": false,
         "freshLd": true,
         "metaDesc": true,
@@ -328,152 +333,24 @@
         "orgName": "DexCompare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
       "url": "https://dexcompare.io/us/p/delta-reign-elite-trainer-box",
       "final": "https://dexcompare.io/us/p/delta-reign-elite-trainer-box",
-      "title": "Pokémon Delta Reign Elite Trainer Box — from $54.99 at 99 US stores",
-      "description": "Pokémon Delta Reign Elite Trainer Box: in stock at 99 US stores and on TCGplayer, from $54.99 today. Every store's price and stock, checked about twice a day.",
+      "title": "Pokémon Delta Reign Elite Trainer Box — from $59.99 at 97 US stores",
+      "description": "Pokémon Delta Reign Elite Trainer Box: in stock at 97 US stores and on TCGplayer, from $59.99 today. Every store's price and stock, checked about twice a day.",
       "canonical": "https://dexcompare.io/us/p/delta-reign-elite-trainer-box",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Pokémon Delta Reign Elite Trainer Box",
-      "kb": 641,
-      "mainStartsAtKb": 45,
-      "textChars": 16205,
-      "priceInHtml": true,
-      "answer": " Cheapest in-stock price for Pokémon Delta Reign Elite Trainer Box in US stores (checked by DexCompare 28 Dec 2026 ): $54.99 at Gator's Card Den , 99 of 137 US stores in stock.",
-      "answerAge": 1,
-      "ldTypes": [
-        "BreadcrumbList",
-        "ListItem",
-        "Product",
-        "Brand",
-        "Thing",
-        "AggregateOffer",
-        "FAQPage",
-        "Question",
-        "Answer",
-        "Organization",
-        "ContactPoint",
-        "WebSite",
-        "SearchAction",
-        "EntryPoint"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": true,
-      "buyLinks": {
-        "total": 25,
-        "tagged": 25,
-        "ebay": [
-          13,
-          13
-        ],
-        "tcgplayer": [
-          11,
-          11
-        ],
-        "amazon": [
-          1,
-          1
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 6,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "DexCompare",
-        "orgName": "DexCompare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": true
-      }
-    },
-    {
-      "url": "https://dexcompare.io/us/p/ascended-heroes-booster-bundle",
-      "final": "https://dexcompare.io/us/p/ascended-heroes-booster-bundle",
-      "title": "Pokémon Ascended Heroes Booster Bundle — from $73.99 at 35 US stores",
-      "description": "Pokémon Ascended Heroes Booster Bundle: in stock at 35 US stores and on TCGplayer, from $73.99 today. Every store's price and stock, checked about twice a day.",
-      "canonical": "https://dexcompare.io/us/p/ascended-heroes-booster-bundle",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Pokémon Ascended Heroes Booster Bundle",
-      "kb": 591,
-      "mainStartsAtKb": 45,
-      "textChars": 16221,
-      "priceInHtml": true,
-      "answer": " Cheapest in-stock price for Pokémon Ascended Heroes Booster Bundle in US stores (checked by DexCompare 28 Dec 2026 ): $73.99 at Miniature Market , 35 of 84 US stores in stock.",
-      "answerAge": 1,
-      "ldTypes": [
-        "BreadcrumbList",
-        "ListItem",
-        "Product",
-        "Brand",
-        "Thing",
-        "AggregateOffer",
-        "FAQPage",
-        "Question",
-        "Answer",
-        "Organization",
-        "ContactPoint",
-        "WebSite",
-        "SearchAction",
-        "EntryPoint"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": true,
-      "buyLinks": {
-        "total": 25,
-        "tagged": 25,
-        "ebay": [
-          13,
-          13
-        ],
-        "tcgplayer": [
-          11,
-          11
-        ],
-        "amazon": [
-          1,
-          1
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 6,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "DexCompare",
-        "orgName": "DexCompare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": true
-      }
-    },
-    {
-      "url": "https://dexcompare.io/us/p/destined-rivals-pokemon-center-elite-trainer-box",
-      "final": "https://dexcompare.io/us/p/destined-rivals-pokemon-center-elite-trainer-box",
-      "title": "Destined Rivals Pokémon Center Elite Trainer Box — US from $354.99",
-      "description": "Destined Rivals Pokémon Center Elite Trainer Box: in stock at 17 US stores and on TCGplayer, from $354.99 today. Every store's price and stock, checked about twice a day.",
-      "canonical": "https://dexcompare.io/us/p/destined-rivals-pokemon-center-elite-trainer-box",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Destined Rivals Pokémon Center Elite Trainer Box",
-      "kb": 540,
+      "kb": 640,
       "mainStartsAtKb": 46,
-      "textChars": 15305,
+      "textChars": 15061,
       "priceInHtml": true,
-      "answer": " Cheapest in-stock price for Destined Rivals Pokémon Center Elite Trainer Box in US stores (checked by DexCompare 28 Dec 2026 ): $354.99 at Double Infinity Gaming , 17 of 29 US stores in stock.",
+      "answer": " Cheapest in-stock price for Pokémon Delta Reign Elite Trainer Box in US stores (checked by DexCompare 30 Dec 2026 ): $59.99 , 97 of 136 US stores in stock.",
       "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
@@ -495,16 +372,144 @@
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 24,
-        "tagged": 24,
+        "total": 30,
+        "tagged": 30,
         "ebay": [
           13,
           13
         ],
         "tcgplayer": [
+          16,
+          16
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://dexcompare.io/us/p/perfect-order-booster-bundle",
+      "final": "https://dexcompare.io/us/p/perfect-order-booster-bundle",
+      "title": "Pokémon Perfect Order Booster Bundle — from $29.99 at 35 US stores",
+      "description": "Pokémon Perfect Order Booster Bundle: in stock at 35 US stores and on TCGplayer, from $29.99 today. Every store's price and stock, checked about twice a day.",
+      "canonical": "https://dexcompare.io/us/p/perfect-order-booster-bundle",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Pokémon Perfect Order Booster Bundle",
+      "kb": 595,
+      "mainStartsAtKb": 46,
+      "textChars": 14873,
+      "priceInHtml": true,
+      "answer": " Cheapest in-stock price for Pokémon Perfect Order Booster Bundle in US stores (checked by DexCompare 30 Dec 2026 ): $29.99 , 35 of 90 US stores in stock.",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Product",
+        "Brand",
+        "Thing",
+        "AggregateOffer",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 30,
+        "tagged": 30,
+        "ebay": [
+          13,
+          13
+        ],
+        "tcgplayer": [
+          16,
+          16
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://dexcompare.io/us/p/phantasmal-flames-pokemon-center-elite-trainer-box",
+      "final": "https://dexcompare.io/us/p/phantasmal-flames-pokemon-center-elite-trainer-box",
+      "title": "Phantasmal Flames Pokémon Center Elite Trainer Box — US from $218",
+      "description": "Phantasmal Flames Pokémon Center Elite Trainer Box: in stock at 17 US stores and on TCGplayer, from $218 today. Every store's price and stock, checked about twice a day.",
+      "canonical": "https://dexcompare.io/us/p/phantasmal-flames-pokemon-center-elite-trainer-box",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Phantasmal Flames Pokémon Center Elite Trainer Box",
+      "kb": 548,
+      "mainStartsAtKb": 46,
+      "textChars": 14241,
+      "priceInHtml": true,
+      "answer": " Cheapest in-stock price for Phantasmal Flames Pokémon Center Elite Trainer Box in US stores (checked by DexCompare 30 Dec 2026 ): $222.56 ( $218 on TCGplayer) , 17 of 42 US stores in stock.",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Product",
+        "Brand",
+        "Thing",
+        "AggregateOffer",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 26,
+        "tagged": 26,
+        "ebay": [
           10,
           10
         ],
+        "tcgplayer": [
+          15,
+          15
+        ],
         "amazon": [
           1,
           1
@@ -512,7 +517,7 @@
         "untaggedSample": []
       },
       "geo": {
-        "qHeads": 6,
+        "qHeads": 5,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -520,7 +525,7 @@
         "orgName": "DexCompare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -533,12 +538,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Pokémon TCG sets in order",
-      "kb": 382,
-      "mainStartsAtKb": 44,
-      "textChars": 5017,
+      "kb": 393,
+      "mainStartsAtKb": 45,
+      "textChars": 5018,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": -39,
+      "answerAge": -37,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -590,11 +595,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Pokémon Chaos Rising: cheapest price and where to buy now",
-      "kb": 465,
+      "kb": 474,
       "mainStartsAtKb": 46,
-      "textChars": 8807,
+      "textChars": 8808,
       "priceInHtml": true,
-      "answer": " Cheapest Pokémon Chaos Rising prices in the US on 28 Dec 2026 : Booster Box $159.99 (62 stores) , Elite Trainer Box $64.99 (67 stores) .",
+      "answer": " Cheapest Pokémon Chaos Rising prices in the US on 30 Dec 2026 : Booster Box $159.99 (59 stores) , Elite Trainer Box $64.99 (66 stores) .",
       "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
@@ -651,11 +656,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Pokémon Black Bolt: cheapest price and where to buy now",
-      "kb": 409,
+      "kb": 420,
       "mainStartsAtKb": 46,
-      "textChars": 7690,
+      "textChars": 7732,
       "priceInHtml": true,
-      "answer": " Cheapest Pokémon Black Bolt prices in the US on 28 Dec 2026 : Elite Trainer Box $149.99 (15 stores) , Booster Bundle $90.00 (6 stores) .",
+      "answer": " Cheapest Pokémon Black Bolt prices in the US on 30 Dec 2026 : Elite Trainer Box $149.99 (16 stores) , Booster Bundle $95.00 (6 stores) .",
       "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
@@ -712,7 +717,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Is this a good price? Pokémon sealed link checker",
-      "kb": 270,
+      "kb": 279,
       "mainStartsAtKb": 45,
       "textChars": 2611,
       "priceInHtml": false,
@@ -774,7 +779,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Pokémon card trade calculator",
-      "kb": 274,
+      "kb": 284,
       "mainStartsAtKb": 45,
       "textChars": 2771,
       "priceInHtml": true,
@@ -836,7 +841,7 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Pokémon card grading value calculator",
-      "kb": 281,
+      "kb": 291,
       "mainStartsAtKb": 45,
       "textChars": 3762,
       "priceInHtml": true,
@@ -892,17 +897,17 @@
       "url": "https://dexcompare.io/us/type/booster-boxes",
       "final": "https://dexcompare.io/us/type/booster-boxes",
       "title": "Pokémon Booster Boxes in the US — from $159.95, 51 in stock",
-      "description": "Pokémon Booster Boxes compared across US stores and TCGplayer: 51 in stock today from $159.95, cheapest first, with 53 products listed in the US. Prices in USD.",
+      "description": "Perfect Order Booster Box from $159.95 in the US. Compare 53 Pokémon booster box by price and availability before shipping.",
       "canonical": "https://dexcompare.io/us/type/booster-boxes",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Pokémon Booster Boxes in the US",
-      "kb": 516,
+      "kb": 527,
       "mainStartsAtKb": 46,
-      "textChars": 9238,
+      "textChars": 9199,
       "priceInHtml": true,
-      "answer": " The lowest pre-order price DexCompare found in the US on 28 Dec 2026 is $159.95 USD for Flowing Fists Booster Box .",
+      "answer": " The lowest in-stock price DexCompare found in the US on 30 Dec 2026 is $159.95 USD for Perfect Order Booster Box .",
       "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
@@ -952,18 +957,18 @@
     {
       "url": "https://dexcompare.io/us/type/elite-trainer-boxes",
       "final": "https://dexcompare.io/us/type/elite-trainer-boxes",
-      "title": "Pokémon Elite Trainer Boxes in the US — from $54.99, 63 in stock",
-      "description": "Delta Reign Elite Trainer Box from $54.99 in the US. Compare 68 Pokémon elite trainer box by price and availability before shipping.",
+      "title": "Pokémon Elite Trainer Boxes in the US — from $59.99, 63 in stock",
+      "description": "Delta Reign Elite Trainer Box from $59.99 in the US. Compare 68 Pokémon elite trainer box by price and availability before shipping.",
       "canonical": "https://dexcompare.io/us/type/elite-trainer-boxes",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Pokémon Elite Trainer Boxes in the US",
-      "kb": 540,
+      "kb": 550,
       "mainStartsAtKb": 46,
-      "textChars": 10234,
+      "textChars": 10209,
       "priceInHtml": true,
-      "answer": " The lowest in-stock price DexCompare found in the US on 28 Dec 2026 is $54.99 USD for Delta Reign Elite Trainer Box .",
+      "answer": " The lowest in-stock price DexCompare found in the US on 30 Dec 2026 is $59.99 USD for Delta Reign Elite Trainer Box .",
       "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
@@ -1013,18 +1018,18 @@
     {
       "url": "https://dexcompare.io/us/type/pokemon-center-elite-trainer-boxes",
       "final": "https://dexcompare.io/us/type/pokemon-center-elite-trainer-boxes",
-      "title": "Pokémon Center ETB Prices in the US — from $98.96, 34 in stock",
-      "description": "Pokémon Center Elite Trainer Boxes (ETBs) compared across US stores and TCGplayer: 34 in stock today from $98.96, cheapest first, with 35 products listed in the US. Prices in USD.",
+      "title": "Pokémon Center ETB Prices in the US — from $102.98, 34 in stock",
+      "description": "Pokémon Center Elite Trainer Boxes (ETBs) compared across US stores and TCGplayer: 34 in stock today from $102.98, cheapest first, with 35 products listed in the US. Prices in USD.",
       "canonical": "https://dexcompare.io/us/type/pokemon-center-elite-trainer-boxes",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Pokémon Center Elite Trainer Boxes in the US",
-      "kb": 473,
+      "kb": 484,
       "mainStartsAtKb": 46,
-      "textChars": 9130,
+      "textChars": 9108,
       "priceInHtml": true,
-      "answer": " The lowest in-stock price DexCompare found in the US on 28 Dec 2026 is $98.96 USD for Perfect Order Pokémon Center Elite Trainer Box .",
+      "answer": " The lowest in-stock price DexCompare found in the US on 30 Dec 2026 is $102.98 USD for Perfect Order Pokémon Center Elite Trainer Box .",
       "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
@@ -1075,18 +1080,18 @@
       "url": "https://dexcompare.io/premium",
       "final": "https://dexcompare.io/premium",
       "title": "DexCompare Premium: Silver, Gold and Diamond plans | DexCompare",
-      "description": "Premium for DexCompare: 200 price alerts, a year of collection value history, and Gold tools that show what is selling out and which prices are moving. US$4.99 a month or US$39.99 a year, cancel any time. Prices, your collection and the deals stay free.",
+      "description": "Premium for DexCompare: 200 price alerts, a year of collection value history, and Gold tools that show what is selling out and which prices are moving. 7 days free, then US$4.99 a month or US$39.99 a year, cancel any time. Prices, your collection and the deals stay free.",
       "canonical": "https://dexcompare.io/premium",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Know when to buy, and when to wait",
-      "kb": 259,
+      "kb": 279,
       "mainStartsAtKb": 45,
-      "textChars": 3493,
+      "textChars": 6046,
       "priceInHtml": true,
       "answer": "Silver goes to US$5.99 a month or US$49.99 a year on 1 January 2027.",
-      "answerAge": -3,
+      "answerAge": -1,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -1117,7 +1122,7 @@
         "untaggedSample": []
       },
       "geo": {
-        "qHeads": 5,
+        "qHeads": 6,
         "faq": false,
         "freshLd": false,
         "metaDesc": true,
@@ -1138,12 +1143,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "How to get an email when sold-out Pokémon product restocks",
-      "kb": 236,
-      "mainStartsAtKb": 44,
+      "kb": 242,
+      "mainStartsAtKb": 45,
       "textChars": 1922,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 10 November 2026",
-      "answerAge": 49,
+      "answerAge": 51,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -1195,11 +1200,11 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Compare Pokémon sealed prices, cheapest first.",
-      "kb": 439,
+      "kb": 469,
       "mainStartsAtKb": 46,
-      "textChars": 14035,
+      "textChars": 15110,
       "priceInHtml": true,
-      "answer": " Cheapest Delta Reign Booster Box in US stores on 28 Dec 2026 : $159.99 at STG Cards and Collectables.",
+      "answer": " Cheapest Delta Reign Booster Box in US stores on 30 Dec 2026 : $159.99 .",
       "answerAge": 1,
       "ldTypes": [
         "FAQPage",
@@ -1240,7 +1245,7 @@
         "orgName": "DexCompare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -1253,12 +1258,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Pokémon sealed price report, December 2026",
-      "kb": 362,
+      "kb": 367,
       "mainStartsAtKb": 44,
-      "textChars": 7445,
+      "textChars": 7431,
       "priceInHtml": true,
       "answer": "Product Release week Now Change Delta Reign Elite Trainer Box Out 6 November 2026 $75.00 $54.99 −27% Delta Reign Booster Bundle Out 6 November 2026 $30.76 $24.99 −19% Delta Reign Booster Box Out 6 November 2026 $180 $159",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -1322,14 +1327,16 @@
   },
   "score": 95,
   "notes": [
-    "1 pages show an answer date older than 3 days",
+    "2 pages show an answer date older than 3 days",
     "duplicate titles: DexCompare — Pokémon sealed prices & stock from 960 stores"
   ],
-  "geoScore": 100,
-  "geoNotes": [],
+  "geoScore": 90,
+  "geoNotes": [
+    "3 of 3 product answer lines don't name the store (\"$X at Store\")"
+  ],
   "agentLinks": {
-    "total": 125,
-    "tagged": 125,
-    "pct": 100
+    "total": 253,
+    "tagged": 139,
+    "pct": 55
   }
 }
