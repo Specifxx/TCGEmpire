@@ -24,7 +24,7 @@ test("it shows only where the rails do not, is TCGplayer only, labelled, sponsor
   assert.equal(PHONE_TCG_ON, true);
   assert.equal(PHONE_TCG_UNTIL, GUTTER_MIN, "the strip hands over to the rails at exactly their width");
   const s = code("src/components/InlineAds.tsx");
-  const strip = s.slice(s.indexOf("function PhoneTcgAds"));
+  const strip = s.slice(s.indexOf("function PhoneTcgAds"), s.indexOf("type StripTile"));
   assert.match(strip, /phoneTcgHide\(\)/);
   assert.match(strip, /load\(setCode\)/, "the page's own set leads its sealed picks");
   assert.match(strip, />Ad<\/span>/);
@@ -46,7 +46,7 @@ test("the listings lead the page: side rails on computers, one strip under the t
   assert.match(top, />Ad<\/span>/);
   assert.match(top, /height: PHONE_TOP_H/, "height reserved (CLS 0)");
   assert.match(top, /phone-top-/, "its clicks read on their own");
-  assert.doesNotMatch(top, /amazon|ebay|\bfixed\b|sticky/i);
+  assert.doesNotMatch(top, /amazon|\bfixed\b|sticky/i);
   assert.match(s, /at === "top" \? !TOP_DRAWS : at === "bottom" && TOP_DRAWS/, "never two on a page");
 });
 

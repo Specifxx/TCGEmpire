@@ -138,6 +138,8 @@ price rows. No best-price box, no jump links; an empty block is not drawn. `test
 "Why are the TCGPlayer ads listings at the bottom of every page. They should be higher up or on the sides"; homes "on the sides" too. From 1440px: the two side
 rails (`GutterAds`, `lib/gutter-switch.ts`), on a home page starting under the hero and its shop ads (`lib/use-rail-top.ts`), never following the scroll. Narrower:
 one strip right UNDER the page's title (`<InlineAds at="top">`; `HubIntro` places it), never above the title, and then none below the content. `tests/phone-tcg-ads.test.ts`.
+**eBay shares both spots (owner, the same day: "get more eBay ads more attention"):** the left rail is eBay with a solid button, the right TCGplayer; the strip takes
+turns, eBay first. Never TCGplayer alone again while eBay has something to show. `tests/ebay-attention.test.ts`.
 
 ## URL freeze, and no surprise navigation (owner, 2026-11-17; Grok growth report, items 5 and 9)
 
