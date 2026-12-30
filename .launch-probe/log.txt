@@ -1,0 +1,27 @@
+ERR HTTP Error 404: Not Found https://www.gundam-gcg.com/robots.txt
+b''
+ERR HTTP Error 404: Not Found https://en.onepiece-cardgame.com/robots.txt
+b''
+200 text/html; charset=utf-8 30527 https://lorcast.com/docs/api
+b'<!DOCTYPE html><!--5Nd0WnQ_QGdSLok4VCPKD--><html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="preload" href="/_next/static/media/e4af272ccee01ff0-s.p.woff2" as="font" crossorigin="" type="font/woff2"/><link rel="stylesheet" href="/_next/static/css/7c61d208ceb7b770.css" data-precedence="next"/><link rel="stylesheet" href="/_n'
+ERR HTTP Error 404: Not Found https://en.onepiece-cardgame.com/images/cardlist/card/EB06-001.png
+ERR HTTP Error 404: Not Found https://www.onepiece-cardgame.com/images/cardlist/card/EB06-001.png
+ERR HTTP Error 404: Not Found https://asia-en.onepiece-cardgame.com/images/cardlist/card/EB06-001.png
+200 image/png 271437 https://en.onepiece-cardgame.com/images/cardlist/card/EB05-001.png
+ERR HTTP Error 404: Not Found https://www.gundam-gcg.com/en/images/cards/card/GD07-001.webp
+ERR HTTP Error 404: Not Found https://www.gundam-gcg.com/jp/images/cards/card/GD07-001.webp
+200 image/webp 71122 https://www.gundam-gcg.com/en/images/cards/card/GD06-001.webp
+ERR HTTP Error 403: Forbidden https://tcgplayer-cdn.tcgplayer.com/product/735500_in_1000x1000.jpg
+ERR HTTP Error 403: Forbidden https://tcgplayer-cdn.tcgplayer.com/product/739898_in_1000x1000.jpg
+200 image/jpeg 120141 https://tcgplayer-cdn.tcgplayer.com/product/735498_in_1000x1000.jpg
+200 image/jpeg 83613 https://tcgplayer-cdn.tcgplayer.com/product/723486_in_1000x1000.jpg
+ERR HTTP Error 404: Not Found https://en.onepiece-cardgame.com/products/boosters/eb06.php
+200 text/html; charset=UTF-8 20648 https://www.gundam-gcg.com/en/products/gd07.html
+200 application/json 3814 https://api.lorcast.com/v0/sets
+[('PD1', 'PD1', '2026-07-28'), ("Hunny Rescue – Illumineer's Quest", 'Q3', '2026-10-02'), ('RPH', 'RPH', '2026-10-16'), ('Hyperia City', '14', '2026-10-16')]
+200 application/json; charset=utf-8 122998 https://api.scryfall.com/cards/search?q=set%3Anau&unique=prints&include_extras=true
+nau 24 [('Abyssal Lotus', '234', 'highres_scan'), ('Abyssal Lotus', '316', 'highres_scan'), ('Abyssal Lotus', '361', 'highres_scan'), ('Calmwater Mentor', '5', 'highres_scan'), ('Calmwater Mentor', '281', 'highres_scan'), ('Goramou the Coral-Taken', '220', 'highres_scan'), ('Goramou the Coral-Taken', '311', 'highres_scan'), ('Goramou the Coral-Taken', '329', 'highres_scan'), ('Ring of Unity', '238', 'highres_scan'), ('Ring of Unity', '317', 'highres_scan'), ('Ring of Unity', '360', 'highres_scan'), ('Ring of Unity', '376', 'highres_scan'), ('Salinae, the Ocean Mother', '70', 'highres_scan'), ('Salinae, the Ocean Mother', '321', 'highres_scan'), ('Salinae, the Ocean Mother', '353', 'highres_scan'), ('Salinae, the Ocean Mother', '369', 'highres_scan'), ('Salinae, the Ocean Mother', '409', 'highres_scan'), ('Shimmering Citadel', '260', 'highres_scan'), ('Shimmering Citadel', '346', 'highres_scan'), ('Tecton, Malignant Ruin', '121', 'highres_scan'), ('Tecton, Malignant Ruin', '341', 'highres_scan'), ('Tecton, Malignant Ruin', '354', 'highres_scan'), ('Tecton, Malignant Ruin', '370', 'highres_scan'), ('Tecton, Malignant Ruin', '410', 'highres_scan')]
+200 application/json; charset=utf-8 20634 https://api.scryfall.com/cards/search?q=set%3Anac&unique=prints&include_extras=true
+nac 4 [('Crucible of Worlds', '345', 'highres_scan'), ('Crucible of Worlds', '365', 'highres_scan'), ('The Noble Serpent', '6', 'highres_scan'), ('Xeketh, Revenist Faithful', '8', 'highres_scan')]
+200 application/json; charset=utf-8 4874 https://api.scryfall.com/cards/search?q=set%3Atnau&unique=prints&include_extras=true
+tnau 1 [('God Pack Celebration Card', '10', 'highres_scan')]
