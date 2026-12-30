@@ -31302,6 +31302,18 @@ Legacy has no eBay listings before it is out. `/api/mini-picks` now tops a set u
 newest released ones), per market and only to the five a side rail holds, so the page's own listings always show (`lib/ebay-top-up.ts`). No eBay call added.
 It also covers the days when Legacy becomes the set every page leads with. `tests/ebay-attention.test.ts`.
 
+## 2026-12-30 · A one-tap credit line on news posts and card galleries
+
+Outside sites link to us for dated news (the November ban list) and card pictures, and some of those credits name us with no address.
+`CopyCredit` on every blog post, Legacy's gallery and each set's gallery copies the page's name and address in one tap. Guides do not
+have it. Asking by email stays off (owner, 4 November).
+
+## 2026-12-30 · Our widgets' credit line is our name, nofollow
+
+Google counts a keyword-rich, followed link handed out inside a widget as link spam, and every snippet we gave away had one ("X price on
+RiftCompare"). The line under each widget now names only RiftCompare, with `rel="nofollow"`, and so does the store badge. It still brings readers; it no
+longer asks search engines for anything. Links worth having come from pages people quote, not from widgets.
+
 ## 2026-12-30 · The Gift of the Rift article says what the bundle costs (owner: "take a look at google trends and lets target some important keywords")
 
 "Gift of the Rift" was the fastest-rising Riftbound search on Google Trends this month (US), and our article still said Riot had not given a price. It now
